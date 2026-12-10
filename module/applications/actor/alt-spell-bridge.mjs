@@ -24,6 +24,7 @@ import {
   buildSpellChatCardViewModel,
   evaluatePsychicEmotionRestriction,
   resolveSpellCast,
+  sanitizePublicSpellResolution,
 } from "../../combat-next/spell-resolver.ts";
 import {
   buildSpellTargetInputFromToken,
@@ -830,6 +831,14 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
     durationSeconds,
     effectUuid: typeof spell?.flags?.["pf1-next"]?.effectUuid === "string" ? spell.flags["pf1-next"].effectUuid : null,
     effectLabel: typeof spell?.flags?.["pf1-next"]?.effectLabel === "string" ? spell.flags["pf1-next"].effectLabel : null,
+    shadowMagic: spell?.flags?.["pf1-next"]?.shadowMagic && typeof spell.flags["pf1-next"].shadowMagic === "object"
+      ? {
+          ...spell.flags["pf1-next"].shadowMagic,
+          ...(metamagicKeys.has("solid shadows") || metamagicKeys.has("solid-shadows")
+            ? { solidShadows: true }
+            : {}),
+        }
+      : null,
   };
 }
 
@@ -1785,8 +1794,10 @@ export async function executeSpellCast({
   runtime = null,
 } = {}) {
   const uiObj = runtime?.ui ?? globalThis.ui;
+  const gameObj = runtime?.game ?? globalThis.game;
+  const resolvedIsGM = isGM === undefined ? Boolean(gameObj?.user?.isGM) : Boolean(isGM);
 
-  if (actor?.isOwner === false) {
+  if (!resolvedIsGM && actor?.isOwner !== true) {
     uiObj?.notifications?.warn?.("Only the GM or owner can cast spells for this actor.");
     return { blocked: true, reason: "not-owner" };
   }
@@ -1795,13 +1806,10 @@ export async function executeSpellCast({
     return { blocked: true, reason: "missing-spell" };
   }
 
-  const gameObj = runtime?.game ?? globalThis.game;
   const ChatMsg = runtime?.ChatMessage ?? globalThis.ChatMessage;
   const renderTpl = runtime?.foundry?.applications?.handlebars?.renderTemplate
     ?? globalThis.foundry?.applications?.handlebars?.renderTemplate
     ?? globalThis.renderTemplate;
-
-  const resolvedIsGM = isGM === undefined ? Boolean(gameObj?.user?.isGM) : Boolean(isGM);
   const resolvedPrivacy = gmPrivacyMode === undefined
     ? (gameObj?.settings?.get?.("pf1", "showNpcDcAndAc") !== "always")
     : Boolean(gmPrivacyMode);
@@ -1901,6 +1909,7 @@ export async function executeSpellCast({
     ...(rolledDamage.parts.length > 0 ? { damageParts: rolledDamage.parts } : {}),
     ...(profile.conditions.length > 0 ? { conditions: profile.conditions } : {}),
     ...(profile.effectUuid ? { effectUuid: profile.effectUuid, effectLabel: profile.effectLabel ?? undefined } : {}),
+    ...(profile.shadowMagic ? { shadowMagic: profile.shadowMagic } : {}),
     ...(profile.templateSpec ? { template: { type: profile.templateSpec.type, distance: profile.templateSpec.distanceFt } } : {}),
     ...(selectiveExcluded.length > 0 ? { excludedTargetIds: selectiveExcluded } : {}),
     saveResolutionMode,
@@ -1931,8 +1940,16 @@ export async function executeSpellCast({
     }
   };
 
-  // 6. Render strictly player-safe redacted HTML BEFORE spending slots/rods so render errors spend nothing!
-  const persistedViewer = resolvedPrivacy ? "player" : "gm";
+  // 5b. Master Spec v2.5 L4.4 Shadow Magic cast-time legality gate (block BEFORE rendering or spending slots!)
+  if (resolution.blocked) {
+    await cleanupCreatedRegion();
+    const blockMsg = resolution.blockedReason ?? `Casting ${profile.spellName} is blocked by spell legality rules.`;
+    uiObj?.notifications?.warn?.(blockMsg);
+    return { blocked: true, reason: blockMsg, profile, resolution };
+  }
+
+  // 6. Render strictly player-safe redacted HTML unconditionally (GM hydrates privately via client store!)
+  const persistedViewer = "player";
   const persistedViewModel = buildSpellChatCardViewModel(resolution, {
     viewer: persistedViewer,
     gmPrivacyMode: resolvedPrivacy,
@@ -2115,7 +2132,7 @@ export async function executeSpellCast({
       visibleTargetRefs,
       regionGeometry: capture.regionGeometry,
     },
-    ...(resolvedPrivacy ? {} : { resolution }),
+    ...(resolvedPrivacy ? {} : { resolution: sanitizePublicSpellResolution(resolution) }),
   };
 
   // 7c. Master Spec v2.5 L6: Reserve ChatMessage `_id` before publication and request authoritative

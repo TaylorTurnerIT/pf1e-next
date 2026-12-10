@@ -280,56 +280,70 @@ export class FoundryHarness {
    */
   async joinAs(role = "gm", { viewport = { width: 1440, height: 960 }, timeoutMs = 60_000 } = {}) {
     if (!this.browser) throw new Error("Call harness.start() before joinAs().");
+    const existingSessions = [...this.sessions];
+    // Pause already-open PixiJS SwiftShader tickers briefly so a second headless client in the
+    // same Chromium process does not starve on software WebGL initialization during /join -> /game.
+    for (const prev of existingSessions) {
+      await prev.page.evaluate(() => globalThis.canvas?.app?.ticker?.stop?.()).catch(() => {});
+    }
+
     const userId = role === "player" ? HARNESS_PLAYER_ID : HARNESS_GM_ID;
     const context = await this.browser.newContext({ viewport });
     const page = await context.newPage();
     const session = new FoundrySessionClient({ role, userId, context, page, baseUrl: this.baseUrl });
     this.sessions.push(session);
 
-    await page.goto(`${this.baseUrl}/join`, { waitUntil: "domcontentloaded", timeout: timeoutMs });
-    await page.waitForSelector('select[name="userId"], select[name="userid"]', { timeout: timeoutMs });
-    const selectLoc = await page.$('select[name="userId"]') ? 'select[name="userId"]' : 'select[name="userid"]';
-    await page.selectOption(selectLoc, userId);
-    await Promise.all([
-      page.waitForURL((url) => url.pathname.includes("/game"), { timeout: timeoutMs }),
-      page.click('button[type="submit"][name="join"]'),
-    ]);
+    try {
+      await page.goto(`${this.baseUrl}/join`, { waitUntil: "domcontentloaded", timeout: timeoutMs });
+      await page.waitForSelector('select[name="userId"], select[name="userid"]', { timeout: timeoutMs });
+      const selectLoc = await page.$('select[name="userId"]') ? 'select[name="userId"]' : 'select[name="userid"]';
+      await page.selectOption(selectLoc, userId);
+      await Promise.all([
+        page.waitForURL((url) => url.pathname.includes("/game"), { timeout: timeoutMs }),
+        page.click('button[type="submit"][name="join"]'),
+      ]);
 
-    // Wait for full Foundry v14 + PF1e-Next readiness (game.ready + canvas.ready + pf1eNext)
-    await page.waitForFunction(
-      () => Boolean(
-        globalThis.game?.ready === true
-        && globalThis.pf1?.next
-        && globalThis.pf1eNext
-        && (!globalThis.canvas || globalThis.canvas.ready === true),
-      ),
-      undefined,
-      { timeout: timeoutMs },
-    );
+      // Wait for full Foundry v14 + PF1e-Next readiness (game.ready + canvas.ready + pf1eNext)
+      await page.waitForFunction(
+        () => Boolean(
+          globalThis.game?.ready === true
+          && globalThis.pf1?.next
+          && globalThis.pf1eNext
+          && (!globalThis.canvas || globalThis.canvas.ready === true),
+        ),
+        undefined,
+        { timeout: timeoutMs },
+      );
 
-    // Instrument ui.notifications cleanly so tests can assert exact user-facing toasts
-    await page.evaluate(() => {
-      globalThis.__pf1HarnessNotifications = [];
-      const notif = globalThis.ui?.notifications;
-      if (notif && !notif.__pf1HarnessWrapped) {
-        for (const level of ["info", "warn", "error"]) {
-          if (typeof notif[level] === "function") {
-            const orig = notif[level].bind(notif);
-            notif[level] = (msg, ...rest) => {
-              globalThis.__pf1HarnessNotifications.push({ level, message: String(msg ?? "") });
-              return orig(msg, ...rest);
-            };
+      // Instrument ui.notifications cleanly so tests can assert exact user-facing toasts
+      await page.evaluate(() => {
+        globalThis.__pf1HarnessNotifications = [];
+        const notif = globalThis.ui?.notifications;
+        if (notif && !notif.__pf1HarnessWrapped) {
+          for (const level of ["info", "warn", "error"]) {
+            if (typeof notif[level] === "function") {
+              const orig = notif[level].bind(notif);
+              notif[level] = (msg, ...rest) => {
+                globalThis.__pf1HarnessNotifications.push({ level, message: String(msg ?? "") });
+                return orig(msg, ...rest);
+              };
+            }
           }
+          notif.__pf1HarnessWrapped = true;
         }
-        notif.__pf1HarnessWrapped = true;
-      }
-      // Close any initial Foundry tour or welcome dialog if present
-      for (const app of Object.values(globalThis.ui?.windows ?? {})) {
-        if (typeof app?.close === "function") void app.close();
-      }
-    });
+        // Close any initial Foundry tour or welcome dialog if present
+        for (const app of Object.values(globalThis.ui?.windows ?? {})) {
+          if (typeof app?.close === "function") void app.close();
+        }
+      });
 
-    return session;
+      return session;
+    }
+    finally {
+      for (const prev of existingSessions) {
+        await prev.page.evaluate(() => globalThis.canvas?.app?.ticker?.start?.()).catch(() => {});
+      }
+    }
   }
 
   /** Tear down all browser sessions, stop Foundry server, and delete ephemeral shard dataPath. */

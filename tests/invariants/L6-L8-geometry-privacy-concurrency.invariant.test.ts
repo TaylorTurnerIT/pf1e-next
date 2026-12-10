@@ -33,6 +33,7 @@ import {
   clearPrePublicationCapturesForTests,
   deferAfterLocks,
   evaluateCardAutomationEligibility,
+  findPersistedGmSnapshot,
   findPersistedGmSpellSnapshot,
   getLocalGmSessionId,
   handlePF1NextChatAction,
@@ -42,17 +43,21 @@ import {
   handleSpellAoECaptureSocketMessage,
   handleSpellSaveSocketMessage,
   handleSpellSrSocketMessage,
+  hydrateAttackCardForViewer,
   hydrateNextCardForViewer,
   migrateLegacyGmSnapshots,
   persistPrivateGmSnapshot,
   pruneUnauthorizedChatButtons,
+  readHiddenOpReceipts,
   recomputeLiveDrPoolDamageForActor,
   reconcileHiddenOpReceipt,
   recordHiddenOpReceipt,
+  registerPF1NextRuntime,
   releaseGmWriterLease,
   requestPrePublicationSpellCapture,
   setLocalGmSessionIdForTests,
   withActorLock,
+  withCardLock,
   withOrderedLocks,
 } from "../../module/ux-next/foundry-bindings";
 import { commitSpellResources, executeSpellCast, placeAndCaptureSpellTemplate } from "../../module/applications/actor/alt-spell-bridge.mjs";
@@ -1145,8 +1150,30 @@ describe("L6–L8 — Geometry, Zero-Wire Confidentiality & Concurrency Invarian
         canvas: {
           tokens: {
             placeables: [
-              { id: "tok-orc", document: { id: "tok-orc", uuid: "Scene.s1.Token.tok-orc" }, actor: { id: "a-orc", uuid: "Actor.a-orc", name: "Orc", isOwner: true, applyDamage: orcApply } },
-              { id: "tok-pc", document: { id: "tok-pc", uuid: "Scene.s1.Token.tok-pc" }, actor: { id: "a-pc", uuid: "Actor.a-pc", name: "Valeros", isOwner: true, applyDamage: pcApply } },
+              {
+                id: "tok-orc",
+                document: { id: "tok-orc", uuid: "Scene.s1.Token.tok-orc" },
+                actor: {
+                  id: "a-orc",
+                  uuid: "Actor.a-orc",
+                  name: "Orc",
+                  isOwner: true,
+                  testUserPermission: (u: { id?: string; isGM?: boolean }) => Boolean(u?.isGM),
+                  applyDamage: orcApply,
+                },
+              },
+              {
+                id: "tok-pc",
+                document: { id: "tok-pc", uuid: "Scene.s1.Token.tok-pc" },
+                actor: {
+                  id: "a-pc",
+                  uuid: "Actor.a-pc",
+                  name: "Valeros",
+                  isOwner: true,
+                  testUserPermission: (u: { id?: string; isGM?: boolean }) => Boolean(u?.isGM || u?.id === "u-p1"),
+                  applyDamage: pcApply,
+                },
+              },
             ],
           },
         },
@@ -1170,19 +1197,16 @@ describe("L6–L8 — Geometry, Zero-Wire Confidentiality & Concurrency Invarian
       expect(orcApply).toHaveBeenCalledTimes(1);
       expect(pcApply).not.toHaveBeenCalled();
 
-      // 3. Authenticated pf1NextSpellSrRoll socket rejects canonical sceneId:tokenId conflict and sends reply with recipients!
+      // 3. Authenticated pf1NextSpellSrRoll socket enforces stored-target OWNER permission (NOT bare card authorship!),
+      //    rejects canonical sceneId:tokenId conflict, and sends reply strictly to [senderId]!
       const srPendingRes = {
         ...mixedRes,
         srApplies: true,
-        outcomes: mixedRes.outcomes.map((o) =>
-          o.targetId === "tok-orc"
-            ? {
-                ...o,
-                sr: { ...o.sr, status: "pending" as const, overcome: false, targetSr: 15 },
-                ...(o.targetState ? { targetState: { ...o.targetState, sr: 15 } } : {}),
-              }
-            : o,
-        ),
+        outcomes: mixedRes.outcomes.map((o) => ({
+          ...o,
+          sr: { ...o.sr, status: "pending" as const, overcome: false, targetSr: 15 },
+          ...(o.targetState ? { targetState: { ...o.targetState, sr: 15 } } : {}),
+        })),
       };
       await cacheGmSpellSnapshot("msg-sr", srPendingRes, gmRuntime);
       const srCard = {
@@ -1193,16 +1217,23 @@ describe("L6–L8 — Geometry, Zero-Wire Confidentiality & Concurrency Invarian
       };
       gmRuntime.game.messages.get = (id: string) => (id === "msg-sr" ? srCard : null);
       gmRuntime.foundry = { applications: { handlebars: { renderTemplate: async () => "<div class='pf1-next-card'>ok</div>" } } };
+      // Bare card author WITHOUT OWNER permission on stored target (tok-orc) MUST be rejected!
+      const unownedAuthorSr = await handleSpellSrSocketMessage(
+        { eventType: "pf1NextSpellSrRoll", requestId: "req-unowned", messageId: "msg-sr", targetId: "tok-orc", targetUuid: "Scene.s1.Token.tok-orc" },
+        "u-p1",
+        gmRuntime,
+      );
+      expect(unownedAuthorSr).toBe(false);
       // Conflicting targetUuid token ID must be rejected!
       const conflictSr = await handleSpellSrSocketMessage(
-        { eventType: "pf1NextSpellSrRoll", requestId: "req-1", messageId: "msg-sr", targetId: "tok-orc", targetUuid: "Scene.s1.Token.tok-DIFFERENT" },
+        { eventType: "pf1NextSpellSrRoll", requestId: "req-1", messageId: "msg-sr", targetId: "tok-pc", targetUuid: "Scene.s1.Token.tok-DIFFERENT" },
         "u-p1",
         gmRuntime,
       );
       expect(conflictSr).toBe(false);
-      // Matching request succeeds and emits reply to [senderId]!
+      // Stored-target owner (`u-p1` owns `tok-pc`) succeeds and emits reply to [senderId]!
       const validSr = await handleSpellSrSocketMessage(
-        { eventType: "pf1NextSpellSrRoll", requestId: "req-2", messageId: "msg-sr", targetId: "tok-orc", targetUuid: "Scene.s1.Token.tok-orc" },
+        { eventType: "pf1NextSpellSrRoll", requestId: "req-2", messageId: "msg-sr", targetId: "tok-pc", targetUuid: "Scene.s1.Token.tok-pc" },
         "u-p1",
         gmRuntime,
       );
@@ -1452,6 +1483,468 @@ describe("L6–L8 — Geometry, Zero-Wire Confidentiality & Concurrency Invarian
         restoreShims();
         clearLockStateForTests();
       }
+    });
+
+    it("Wave 5 polish: independent concurrent lock flows queue cleanly without false re-entrancy or lock-order errors", async () => {
+      clearLockStateForTests();
+      const events: string[] = [];
+      let releaseA!: () => void;
+      const holdA = new Promise<void>((r) => {
+        releaseA = r;
+      });
+
+      const flowA = withActorLock("Actor.X", async () => {
+        events.push("A-enter");
+        await holdA;
+        events.push("A-exit");
+      });
+
+      // Wait one tick so Flow A holds `actor:Actor.X`
+      await new Promise((r) => setTimeout(r, 5));
+
+      // Independent Flow B requesting the SAME actor lock MUST queue (NEVER throw re-entrancy)!
+      const flowB = withActorLock("Actor.X", async () => {
+        events.push("B-enter");
+      });
+
+      // Independent Flow C requesting an unrelated card lock MUST NOT throw lock-order violation!
+      const flowC = withCardLock("msg-unrelated", async () => {
+        events.push("C-enter");
+      });
+
+      await flowC;
+      expect(events).toEqual(["A-enter", "C-enter"]);
+
+      releaseA();
+      await Promise.all([flowA, flowB]);
+      expect(events).toEqual(["A-enter", "C-enter", "A-exit", "B-enter"]);
+
+      // True same-flow nested re-entry and card-inside-actor violations STILL reject loudly!
+      await withActorLock("Actor.Y", async (ctx) => {
+        await expect(withActorLock("Actor.Y", async () => undefined, ctx)).rejects.toThrow(/re-entrancy violation/i);
+        await expect(withCardLock("msg-bad", async () => undefined, ctx)).rejects.toThrow(/Lock order violation/i);
+      });
+      clearLockStateForTests();
+    });
+
+    it("Wave 5 polish: enforces unconditional hidden/SECRET redaction when gmPrivacyMode is false, display-only render replay, hidden-mutation gate, immune receipt cleanup, and watermark preservation", async () => {
+      clearGmSnapshotCache();
+      clearGmWriterStateForTests();
+      clearLockStateForTests();
+      setLocalGmSessionIdForTests("gm-w5-sess");
+
+      let clientStore: Record<string, Record<string, unknown>> = {};
+      const storeRuntime: any = {
+        systemId: "pf1-next",
+        game: {
+          world: { id: "w5" },
+          user: { id: "u-gm", isGM: true, isActiveGM: true },
+          users: { activeGM: { id: "u-gm", isSelf: true }, get: (id: string) => ({ id, isGM: id === "u-gm" }) },
+          messages: { contents: [], get: () => null },
+          settings: {
+            settings: new Set(["pf1.gmAttackSnapshots", "pf1.allowAutoHiddenTargetMutation"]),
+            get: (_ns: string, k: string) => (k === "gmAttackSnapshots" ? clientStore : k === "allowAutoHiddenTargetMutation" ? false : undefined),
+            set: async (_ns: string, k: string, v: unknown) => {
+              if (k === "gmAttackSnapshots") clientStore = v as Record<string, Record<string, unknown>>;
+            },
+          },
+          socket: { emit: vi.fn() },
+        },
+        ui: { notifications: { info: vi.fn(), warn: vi.fn(), error: vi.fn() } },
+      };
+
+      // 1. Unconditional hidden/SECRET target redaction even when gmPrivacyMode === false!
+      const createdMessages: any[] = [];
+      const spell = {
+        id: "sp-fb",
+        name: "Fireball",
+        system: {
+          level: 3,
+          school: "evocation",
+          sr: true,
+          preparation: { value: 2, max: 2 },
+          actions: {
+            a1: {
+              save: { type: "ref", description: "Reflex half" },
+              damage: { parts: [{ formula: "6d6", types: ["fire"] }] },
+            },
+          },
+        },
+        update: vi.fn(async () => ({})),
+      };
+      const caster = {
+        id: "act-wiz",
+        name: "Ezren",
+        type: "character",
+        isOwner: true,
+        system: { abilities: { int: { total: 18, mod: 4 } }, attributes: { spells: { spellbooks: { primary: { cl: { total: 6 }, ability: "int", spellPreparationMode: "prepared" } } } } },
+        items: [],
+      };
+      const hiddenTok = {
+        id: "tok-hid-spy",
+        name: "Invisible Assassin",
+        document: { id: "tok-hid-spy", uuid: "Scene.s1.Token.tok-hid-spy", hidden: true, disposition: -1 },
+        actor: {
+          id: "act-spy",
+          uuid: "Actor.act-spy",
+          name: "Invisible Assassin",
+          type: "npc",
+          isOwner: true,
+          system: { attributes: { savingThrows: { fort: { total: 2 }, ref: { total: 5 }, will: { total: 2 } }, sr: { total: 0 } } },
+          applyDamage: vi.fn(async () => true),
+          setCondition: vi.fn(async () => false),
+        },
+      };
+      const secretTok = {
+        id: "tok-sec-spy",
+        name: "Secret Lich",
+        document: { id: "tok-sec-spy", uuid: "Scene.s1.Token.tok-sec-spy", hidden: false, disposition: -2 },
+        actor: {
+          id: "act-lich",
+          uuid: "Actor.act-lich",
+          name: "Secret Lich",
+          type: "npc",
+          isOwner: true,
+          system: { attributes: { savingThrows: { fort: { total: 4 }, ref: { total: 3 }, will: { total: 8 } }, sr: { total: 18 } } },
+          applyDamage: vi.fn(async () => true),
+        },
+      };
+      const visibleTok = {
+        id: "tok-vis-orc",
+        name: "Visible Orc",
+        document: { id: "tok-vis-orc", uuid: "Scene.s1.Token.tok-vis-orc", hidden: false, disposition: -1 },
+        actor: {
+          id: "act-orc",
+          uuid: "Actor.act-orc",
+          name: "Visible Orc",
+          type: "npc",
+          isOwner: true,
+          system: { attributes: { savingThrows: { fort: { total: 2 }, ref: { total: 1 }, will: { total: 1 } }, sr: { total: 0 } } },
+          applyDamage: vi.fn(async () => true),
+        },
+      };
+      const castRes = await executeSpellCast({
+        actor: caster,
+        spell,
+        isGM: true,
+        gmPrivacyMode: false,
+        skipTemplate: true,
+        targets: [visibleTok, hiddenTok, secretTok],
+        rng: () => 0.4,
+        runtime: {
+          ...storeRuntime,
+          foundry: {
+            utils: { randomID: () => "msg-w5-uncond" },
+            applications: {
+              handlebars: {
+                renderTemplate: async (_tpl: string, vm: Record<string, unknown>) => JSON.stringify(vm),
+              },
+            },
+          },
+          ChatMessage: {
+            create: async (data: Record<string, unknown>) => {
+              const doc = { id: String(data._id ?? "msg-w5-uncond"), ...data, setFlag: vi.fn(async () => undefined) };
+              createdMessages.push(doc);
+              return doc;
+            },
+          },
+        },
+      });
+      expect(castRes.cast).toBe(true);
+      const posted = createdMessages[0]!;
+      expect(String(posted.content)).not.toContain("Invisible Assassin");
+      expect(String(posted.content)).not.toContain("Secret Lich");
+      expect(String(posted.content)).toContain("Visible Orc");
+      const pubRes = posted.flags["pf1-next"].resolution as { outcomes: Array<{ targetId: string }> };
+      expect(pubRes.outcomes.map((o) => o.targetId)).toEqual(["tok-vis-orc"]);
+
+      // 2. Render-time replay MUST NOT fabricate a local authoritative snapshot for strikes or spells!
+      const noSnapRuntime: any = {
+        ...storeRuntime,
+        foundry: { applications: { handlebars: { renderTemplate: async () => "<div class='pf1-next-card'>replay</div>" } } },
+        canvas: { tokens: { placeables: [visibleTok, hiddenTok], get: (id: string) => (id === "tok-vis-orc" ? visibleTok : id === "tok-hid-spy" ? hiddenTok : undefined) } },
+      };
+      const lateSpellCard = {
+        id: "msg-late-spell",
+        flags: {
+          "pf1-next": {
+            type: "spell-cast",
+            gmPrivacyMode: true,
+            spellReplay: {
+              spellId: "sp-1",
+              spellName: "Fireball",
+              spellLevel: 3,
+              caster: { id: "pc-1", name: "Ezren", casterLevel: 6, spellPenetrationBonus: 0, isNpc: false },
+              sr: false,
+              save: { type: "ref", dc: 18, effect: "half" },
+              rawDamageParts: [{ amount: 20, damageType: "fire" }],
+              visibleTargetRefs: [{ id: "tok-vis-orc", uuid: "Scene.s1.Token.tok-vis-orc" }],
+            },
+          },
+        },
+      };
+      const lateRoot = { querySelector: () => ({ outerHTML: "<div class='pf1-next-card'>orig</div>" }), querySelectorAll: () => [] };
+      expect(await hydrateNextCardForViewer(lateSpellCard, lateRoot, noSnapRuntime)).toBe(true);
+      expect(findPersistedGmSpellSnapshot("msg-late-spell", noSnapRuntime)).toBeNull();
+
+      const lateStrikeCard = {
+        id: "msg-late-strike",
+        flags: {
+          "pf1-next": {
+            type: "strike-attack",
+            gmPrivacyMode: true,
+            targetTokenId: "tok-vis-orc",
+            targetTokenUuid: "Scene.s1.Token.tok-vis-orc",
+            gmReplay: {
+              actionInput: { actionName: "Sword", attackerName: "Valeros", attackKind: "melee", baseAttackBonus: 6, damageInstances: [{ fixedAmount: 8, damageType: "slashing", category: "weapon-base" }] },
+              recordedAttacks: [{ d20: 14, concealmentRolls: [], damageDice: [], manyshotSecondaryDamageDice: [] }],
+              hadTarget: true,
+            },
+          },
+        },
+      };
+      expect(await hydrateAttackCardForViewer(lateStrikeCard, lateRoot, noSnapRuntime)).toBe(true);
+      expect(findPersistedGmSnapshot("msg-late-strike", noSnapRuntime)).toBeNull();
+
+      // 3. Direct Apply enforces `allowAutoHiddenTargetMutation: false` inside lock even on single hidden row!
+      const hooksMap = new Map<string, (...args: unknown[]) => unknown>();
+      let clickCb: ((e: unknown) => void) | null = null;
+      const hidRowBtn: any = {
+        dataset: { action: "pf1-next-apply-target-damage", targetId: "tok-hid-spy", targetUuid: "Scene.s1.Token.tok-hid-spy", value: "12", ratio: "1", preMitigated: "true" },
+        disabled: false,
+        textContent: "Apply",
+        classList: { add: vi.fn() },
+        querySelector: () => null,
+        closest: function (sel: string) {
+          return sel.includes("data-action") ? this : null;
+        },
+      };
+      registerPF1NextRuntime({
+        ...noSnapRuntime,
+        Hooks: { on: (name, fn) => hooksMap.set(name, fn) },
+      });
+      const renderHook = hooksMap.get("renderChatMessageHTML")!;
+      renderHook(posted, {
+        dataset: {},
+        addEventListener: (_t: string, fn: (e: unknown) => void) => {
+          clickCb = fn;
+        },
+        querySelector: () => null,
+        querySelectorAll: () => [hidRowBtn],
+      });
+      clickCb!({ target: hidRowBtn, preventDefault: vi.fn(), stopPropagation: vi.fn() });
+      await new Promise((r) => setTimeout(r, 15));
+      expect(hiddenTok.actor.applyDamage).not.toHaveBeenCalled();
+      expect(noSnapRuntime.ui.notifications.warn).toHaveBeenCalledWith(expect.stringContaining("Automatic hidden-target mutation is disabled"));
+
+      // 4. Immune hidden target clears its `"pending"` receipt cleanly (never stranded in quota)!
+      const immuneOutcome = await handlePF1NextChatAction(
+        {
+          action: "applyConditionNext",
+          targetId: "tok-hid-spy",
+          targetUuid: "Scene.s1.Token.tok-hid-spy",
+          attackIndex: null,
+          value: null,
+          ratio: 1,
+          conditionId: "shaken",
+          duration: "2 rounds",
+          messageId: "msg-w5-uncond",
+          opId: "msg-w5-uncond|apply-condition|-|Actor.act-spy|shaken",
+          cardTimestamp: 5000,
+          isHiddenOrSecret: true,
+        },
+        noSnapRuntime,
+      );
+      expect(immuneOutcome.applied).toBe(false);
+      expect(immuneOutcome.immuneOrSkippedCount).toBe(1);
+      expect(readHiddenOpReceipts("msg-w5-uncond", noSnapRuntime)["msg-w5-uncond|apply-condition|-|Actor.act-spy|shaken"]).toBeUndefined();
+
+      // 5. `cacheGmSpellSnapshot` preserves `hiddenReceiptsPrunedBefore` across snapshot refresh!
+      for (let i = 1; i <= MAX_APPLIED_OPS + 3; i += 1) {
+        await recordHiddenOpReceipt(
+          "msg-w5-uncond",
+          `op-evict-${i}`,
+          { state: "committed", cardTimestamp: i * 100, startedAt: i * 100 },
+          storeRuntime,
+        );
+      }
+      await cacheGmSpellSnapshot("msg-w5-uncond", castRes.resolution!, storeRuntime);
+      expect(checkHiddenOpReceiptEligibility("msg-w5-uncond", "op-evict-1", 100, storeRuntime)).toEqual({
+        allowed: false,
+        reason: "pruned-before-window",
+      });
+
+      // 6. Fail-closed ownership: undefined `isOwner` rejected for non-GM across Apply Effect, Concentration, Check, Confused, Stop Bleed, and executeSpellCast!
+      const unownedNoFlagActor = { id: "act-undef", name: "Guard", setCondition: vi.fn(), update: vi.fn() };
+      const playerUnownedRuntime: any = {
+        systemId: "pf1-next",
+        game: { user: { id: "u-p2", isGM: false }, users: { activeGM: { id: "u-gm" } } },
+        canvas: { tokens: { controlled: [{ id: "tok-u", actor: unownedNoFlagActor }], placeables: [{ id: "tok-u", document: { id: "tok-u" }, actor: unownedNoFlagActor }], get: () => ({ id: "tok-u", actor: unownedNoFlagActor }) } },
+        ui: { notifications: { info: vi.fn(), warn: vi.fn() } },
+      };
+      expect((await handlePF1NextSpellOrEnricherAction({ action: "pf1-next-apply-effect", uuid: "Compendium.pf1.buffs.Item.haste", targetId: "tok-u", targetUuid: null, attackIndex: null, value: null, ratio: 1, conditionId: null, duration: null }, null, playerUnownedRuntime)).applied).toBe(false);
+      expect((await handlePF1NextSpellOrEnricherAction({ action: "pf1-next-concentration", situation: "defensive", targetId: null, targetUuid: null, attackIndex: null, value: null, ratio: 1, conditionId: null, duration: null }, null, playerUnownedRuntime)).applied).toBe(false);
+      expect((await handlePF1NextSpellOrEnricherAction({ action: "pf1-next-check", checkType: "will", dc: 15, targetId: "tok-u", targetUuid: null, attackIndex: null, value: null, ratio: 1, conditionId: null, duration: null }, null, playerUnownedRuntime)).applied).toBe(false);
+      expect((await handlePF1NextSpellOrEnricherAction({ action: "pf1-next-confused", targetId: "tok-u", targetUuid: null, attackIndex: null, value: null, ratio: 1, conditionId: null, duration: null }, null, playerUnownedRuntime)).applied).toBe(false);
+      expect((await handlePF1NextSpellOrEnricherAction({ action: "pf1-next-stop-bleed", targetId: "tok-u", targetUuid: null, attackIndex: null, value: null, ratio: 1, conditionId: null, duration: null }, null, playerUnownedRuntime)).applied).toBe(false);
+      const blockedCast = await executeSpellCast({ actor: unownedNoFlagActor, spell, isGM: false, skipTemplate: true, runtime: playerUnownedRuntime });
+      expect(blockedCast.blocked).toBe(true);
+      expect(blockedCast.reason).toBe("not-owner");
+
+      // 7. Shadow Magic cast-time legality gate in `executeSpellCast` blocks >3rd-level mimicked Shadow Conjuration BEFORE spending slots!
+      const illegalShadowSpell = {
+        ...spell,
+        id: "sp-shad-bad",
+        name: "Shadow Conjuration",
+        flags: { "pf1-next": { shadowMagic: { spellKey: "shadow_conjuration", mimickedSpellLevel: 4 } } },
+        update: vi.fn(async () => ({})),
+      };
+      const shadowBlocked = await executeSpellCast({
+        actor: caster,
+        spell: illegalShadowSpell,
+        isGM: true,
+        skipTemplate: true,
+        targets: [visibleTok],
+        runtime: storeRuntime,
+      });
+      expect(shadowBlocked.blocked).toBe(true);
+      expect(illegalShadowSpell.update).not.toHaveBeenCalled();
+
+      // 8. Concurrent `acquireGmWriterLease` shares one lock request; secondary non-writer GM tab NEVER poisons `captureUnavailable`!
+      clearGmWriterStateForTests();
+      let webLockCalls = 0;
+      const webLockRuntime: any = {
+        ...storeRuntime,
+        requireWebLocks: true,
+        navigator: {
+          locks: {
+            request: async (_name: string, _opts: unknown, cb: (lock: unknown) => Promise<void>) => {
+              webLockCalls += 1;
+              if (webLockCalls > 1) {
+                await cb(null);
+                return;
+              }
+              await cb({ name: _name });
+            },
+          },
+        },
+      };
+      const [lease1, lease2] = await Promise.all([
+        acquireGmWriterLease(webLockRuntime),
+        acquireGmWriterLease(webLockRuntime),
+      ]);
+      expect(lease1.acquired).toBe(true);
+      expect(lease2.acquired).toBe(true);
+      expect(webLockCalls).toBe(1);
+      releaseGmWriterLease(webLockRuntime);
+
+      // Non-writer GM tab (Web Lock unavailable) MUST NOT stamp `captureUnavailable: true` on a player's capture-token card!
+      const nonWriterSetFlag = vi.fn(async () => undefined);
+      const nonWriterMsg: any = {
+        id: "msg-nonwriter-cap",
+        author: { id: "u-p1" },
+        flags: { "pf1-next": { type: "spell-cast", gmPrivacyMode: true, captureToken: "cap-from-writer" } },
+        setFlag: nonWriterSetFlag,
+      };
+      const secondaryTabRuntime: any = {
+        ...storeRuntime,
+        requireWebLocks: true,
+        navigator: {
+          locks: {
+            request: async (_name: string, _opts: unknown, cb: (lock: unknown) => Promise<void>) => {
+              await cb(null);
+            },
+          },
+        },
+      };
+      expect(await captureGmSpellSnapshotOnCreate(nonWriterMsg, secondaryTabRuntime)).toBe(false);
+      expect(nonWriterMsg.flags["pf1-next"].captureUnavailable).toBeUndefined();
+      expect(nonWriterSetFlag).not.toHaveBeenCalled();
+
+      // 9. Cone angle modulo wrap + horizontal line default unbounded elevation + AoE replay ignores off-area client visibleTargetRefs!
+      const wrappedConeGeom = {
+        type: "cone",
+        x: 100,
+        y: 100,
+        radius: 300,
+        angle: 90,
+        rotation: 350,
+        distanceFt: 15,
+        pxPerFt: 20,
+        originElevationFt: 0,
+      };
+      // Point at angle +10° (20° clockwise from 350°) is well inside a 90° cone (half-angle 45°)!
+      expect(testComposedRegionHorizontal([wrappedConeGeom], { x: 100 + 100 * Math.cos((10 * Math.PI) / 180), y: 100 + 100 * Math.sin((10 * Math.PI) / 180) })).toBe(true);
+
+      const defaultLineGeom = {
+        type: "line",
+        x: 0,
+        y: 100,
+        length: 400,
+        width: 100,
+        rotation: 0,
+        distanceFt: 20,
+        pxPerFt: 20,
+        originElevationFt: 0,
+        elevation: { bottom: null, top: null },
+      };
+      // Token at 20 ft elevation above a 5-ft wide horizontal line (default null bounds) MUST be excluded by vertical half-width!
+      expect(
+        evaluateReplayGeometryContainsToken(
+          defaultLineGeom,
+          { id: "tok-fly", center: { x: 200, y: 100 }, document: { id: "tok-fly", elevation: 20 } },
+          noSnapRuntime,
+        ),
+      ).toBe(false);
+
+      // AoE replay with geometry MUST NOT accept off-area tokens spoofed in client `visibleTargetRefs`!
+      const farOffAreaTok = {
+        id: "tok-far",
+        center: { x: 9000, y: 9000 },
+        document: { id: "tok-far", uuid: "Scene.s1.Token.tok-far", hidden: false, disposition: -1, elevation: 0 },
+        actor: visibleTok.actor,
+      };
+      const inAreaTok = {
+        id: "tok-near",
+        center: { x: 120, y: 100 },
+        document: { id: "tok-near", uuid: "Scene.s1.Token.tok-near", hidden: false, disposition: -1, elevation: 0 },
+        actor: visibleTok.actor,
+      };
+      const originScene = { id: "sc-aoe", tokens: [farOffAreaTok, inAreaTok], walls: [] };
+      const aoeRuntime: any = {
+        ...storeRuntime,
+        game: { ...storeRuntime.game, scenes: { get: (id: string) => (id === "sc-aoe" ? originScene : undefined) } },
+        foundry: { applications: { handlebars: { renderTemplate: async () => "<div class='pf1-next-card'>ok</div>" } } },
+      };
+      const aoeCard: any = {
+        id: "msg-aoe-spoof",
+        author: { id: "u-p1" },
+        flags: {
+          "pf1-next": {
+            type: "spell-cast",
+            gmPrivacyMode: true,
+            spellReplay: {
+              spellId: "sp-fb",
+              spellName: "Fireball",
+              spellLevel: 3,
+              caster: { id: "pc-1", name: "Ezren", casterLevel: 6, spellPenetrationBonus: 0, isNpc: false },
+              sr: false,
+              save: { type: "ref", dc: 18, effect: "half" },
+              rawDamageParts: [{ amount: 20, damageType: "fire" }],
+              visibleTargetRefs: [{ id: "tok-far", uuid: "Scene.s1.Token.tok-far" }],
+              regionGeometry: { type: "circle", x: 100, y: 100, radius: 100, distanceFt: 5, pxPerFt: 20, originElevationFt: 0, sceneId: "sc-aoe" },
+            },
+          },
+        },
+        update: vi.fn(async () => undefined),
+      };
+      expect(await captureGmSpellSnapshotOnCreate(aoeCard, aoeRuntime)).toBe(true);
+      const aoeSnap = findPersistedGmSpellSnapshot("msg-aoe-spoof", aoeRuntime);
+      expect(aoeSnap?.outcomes.map((o) => o.targetId)).toEqual(["tok-near"]);
+
+      clearGmWriterStateForTests();
+      clearLockStateForTests();
+      clearGmSnapshotCache();
     });
 
     it("Wave 5 gate: zero expectDefectWitness calls remain across all invariant suites", () => {

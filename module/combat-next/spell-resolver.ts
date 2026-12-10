@@ -2110,6 +2110,23 @@ function buildTargetDetailLines(
 }
 
 /**
+ * Produce a strictly player-safe public `SpellCastResolution` copy that unconditionally
+ * strips hidden and `SECRET` disposition targets (and any aggregate analytics derived from them),
+ * independent of `showNpcDcAndAc` / `gmPrivacyMode` (Master Spec v2.5 L7.1).
+ */
+export function sanitizePublicSpellResolution(resolution: SpellCastResolution): SpellCastResolution {
+  const visibleOutcomes = resolution.outcomes.filter((o) => !o.hidden && o.disposition !== "secret");
+  const strippedAny = visibleOutcomes.length !== resolution.outcomes.length;
+  const visibleSkipped = resolution.skippedTargets.filter((s) => s.disposition !== "secret");
+  return {
+    ...resolution,
+    outcomes: visibleOutcomes,
+    skippedTargets: strippedAny ? [] : visibleSkipped,
+    shadowAnalytics: strippedAny ? null : resolution.shadowAnalytics,
+  };
+}
+
+/**
  * Builds the compact, progressive-disclosure Handlebars view model for `spell-next-card.hbs`.
  * Strictly enforces GM Privacy Mode so players never see exact NPC Save bonuses, SR values,
  * NPC Evasion/Immunity/ER outcomes, hidden/SECRET tokens, or hidden NPC Spell DCs.
@@ -2122,6 +2139,10 @@ export function buildSpellChatCardViewModel(
   const gmPrivacyMode = options.gmPrivacyMode ?? true;
   const isPlayerWithPrivacy = viewer === "player" && gmPrivacyMode;
   const hideSpellDc = isPlayerWithPrivacy && resolution.caster.isNpc;
+  const visibleOutcomes = viewer === "player"
+    ? resolution.outcomes.filter((o) => !o.hidden && o.disposition !== "secret")
+    : resolution.outcomes;
+  const hasHiddenOmitted = visibleOutcomes.length !== resolution.outcomes.length;
 
   const saveAction = resolution.saveSpec
     ? {
@@ -2133,10 +2154,10 @@ export function buildSpellChatCardViewModel(
     }
     : null;
 
-  const hasPendingSrTarget = resolution.outcomes.some((o) => o.sr.status === "pending");
+  const hasPendingSrTarget = visibleOutcomes.some((o) => o.sr.status === "pending");
   const showSrCheckButton = resolution.srApplies
     && !hideSpellDc
-    && (resolution.outcomes.length === 0 || hasPendingSrTarget);
+    && (visibleOutcomes.length === 0 || hasPendingSrTarget);
   const srCheckAction = showSrCheckButton
     ? {
       label: `SR Check (+${resolution.caster.casterLevel + resolution.caster.spellPenetrationBonus})`,
@@ -2299,8 +2320,8 @@ export function buildSpellChatCardViewModel(
     }
     : null;
 
-  const hasRedactedNpcTarget = isPlayerWithPrivacy && resolution.outcomes.some((o) => o.isNpc);
-  const shadowTag = resolution.shadowAnalytics && !hasRedactedNpcTarget
+  const hasRedactedNpcTarget = isPlayerWithPrivacy && visibleOutcomes.some((o) => o.isNpc);
+  const shadowTag = resolution.shadowAnalytics && !hasRedactedNpcTarget && !hasHiddenOmitted
     ? `Shadow (${Math.round(resolution.shadowAnalytics.effectiveReality * 100)}%)`
     : null;
 

@@ -26,6 +26,7 @@ import {
   computeConcentrationDC,
   resolvePendingNpcTargets,
   resolveSpellCast,
+  sanitizePublicSpellResolution,
   type ConcentrationSituation,
   type SpellCastResolution,
 } from "../combat-next/spell-resolver";
@@ -53,6 +54,7 @@ import {
   buildCanonicalOpId,
   buildChatButtonKey,
   cacheGmSpellSnapshot,
+  extractSpatialTokenRef,
   findPersistedGmSpellSnapshot,
   handlePF1NextChatAction,
   hydrateAttackCardForViewer,
@@ -202,22 +204,9 @@ function resolveSpellReplayFromMessage(
     ?? (rawGeom?.sceneId ? (runtime.game?.scenes?.get?.(rawGeom.sceneId) as ReplaySceneLike | undefined) : undefined)
     ?? null;
 
-  // First capture all visible refs reported by the casting client (preferring originating scene when explicit!)
-  for (const ref of replay.visibleTargetRefs ?? []) {
-    if (originScene) {
-      const sceneTok = findTokenOnScene(originScene, ref.id, null, null);
-      if (sceneTok?.token) {
-        addToken(sceneTok.token);
-        continue;
-      }
-    }
-    if (!options?.explicitOriginScene) {
-      const found = resolveTokenByRef(ref.id, ref.uuid, runtime);
-      if (found?.token) addToken(found.token);
-    }
-  }
-
-  // Also include GM-side tokens inside the exact placed AoE geometry + 3D sphere + wall LoE / Spread Dijkstra (including hidden/SECRET foes!)
+  // When AoE geometry is present, derive targets STRICTLY from authoritative scene geometry + 3D sphere +
+  // wall LoE / Spread Dijkstra (NEVER trusting client-reported `visibleTargetRefs`, which could inject off-area tokens!).
+  // Use `visibleTargetRefs` ONLY for non-AoE targeted spells (`!rawGeom`).
   if (rawGeom) {
     if (originScene) {
       const captured = evaluateTokensOnSceneForGeometry(originScene, rawGeom, runtime as never, { isGM: true });
@@ -228,6 +217,20 @@ function resolveSpellReplayFromMessage(
         if (evaluateReplayGeometryContainsToken(rawGeom, tok as never, runtime as never)) {
           addToken(tok);
         }
+      }
+    }
+  } else {
+    for (const ref of replay.visibleTargetRefs ?? []) {
+      if (originScene) {
+        const sceneTok = findTokenOnScene(originScene, ref.id, null, null);
+        if (sceneTok?.token) {
+          addToken(sceneTok.token);
+          continue;
+        }
+      }
+      if (!options?.explicitOriginScene) {
+        const found = resolveTokenByRef(ref.id, ref.uuid, runtime);
+        if (found?.token) addToken(found.token);
       }
     }
   }
@@ -583,17 +586,17 @@ async function persistUpdatedSpellCard(
     return false;
   }
 
-  // Always persist player-safe redacted HTML into the public ChatMessage document FIRST;
+  // Always persist player-safe redacted HTML into the public ChatMessage document FIRST (independent of gmPrivacyMode!);
   // commit GM snapshot cache ONLY AFTER message.update succeeds so failed updates allow clean retry!
   const publicVm = buildSpellChatCardViewModel(resolution, {
-    viewer: gmPrivacyMode ? "player" : "gm",
+    viewer: "player",
     gmPrivacyMode,
   });
   const publicHtml = await renderTemplate(SPELL_NEXT_CARD_TEMPLATE, publicVm as unknown as Record<string, unknown>);
   const sessionId = runtime.game?.user?.isGM ? getLocalGmSessionId(runtime) : null;
   const updatePayload: Record<string, unknown> = { content: publicHtml };
   if (!gmPrivacyMode) {
-    updatePayload["flags.pf1-next.resolution"] = resolution;
+    updatePayload["flags.pf1-next.resolution"] = sanitizePublicSpellResolution(resolution);
   }
   if (sessionId) {
     updatePayload["flags.pf1-next.authoringGmSessionId"] = sessionId;
@@ -642,39 +645,49 @@ export async function captureGmSpellSnapshotOnCreate(
     return true;
   }
 
-  const rawCaptureToken = typeof pf1Flags.captureToken === "string" && pf1Flags.captureToken.trim().length > 0
-    ? pf1Flags.captureToken.trim()
-    : null;
-
-  let resolution: SpellCastResolution | null = null;
-  if (rawCaptureToken) {
-    const bound = bindPrePublicationSpellCapture({
-      captureToken: rawCaptureToken,
-      messageId,
-      authorId,
-      runtime,
-    });
-    if (!bound.bound) {
-      // Fail closed on missing capture, ID mismatch, author mismatch, or consumed token — NEVER fall back to canvas.scene!
-      pf1Flags.captureUnavailable = true;
-      if (typeof msg?.setFlag === "function") {
-        try {
-          await msg.setFlag("pf1-next", "captureUnavailable", true);
-        } catch {
-          // Non-fatal
-        }
-      }
-      return false;
-    }
-    resolution = bound.resolution;
-  } else {
-    resolution = resolveSpellReplayFromMessage(pf1Flags, runtime);
-  }
-  if (!resolution || isParentMessageDeleted(messageId)) {
-    return false;
-  }
+  // Run pre-publication binding and `captureUnavailable` flagging strictly INSIDE the exclusive GM writer
+  // and card lock so a secondary non-writer GM tab can NEVER poison a valid capture!
   const exec = await withExclusiveGmWriter(runtime, () =>
-    serializeSpellCardMutation(messageId, async () => {
+    withCardLock(messageId, async () => {
+      if (isParentMessageDeleted(messageId) || pf1Flags.captureUnavailable === true) {
+        return false;
+      }
+      if (findPersistedGmSpellSnapshot(messageId, runtime)) {
+        return true;
+      }
+
+      const rawCaptureToken = typeof pf1Flags.captureToken === "string" && pf1Flags.captureToken.trim().length > 0
+        ? pf1Flags.captureToken.trim()
+        : null;
+
+      let resolution: SpellCastResolution | null = null;
+      if (rawCaptureToken) {
+        const bound = bindPrePublicationSpellCapture({
+          captureToken: rawCaptureToken,
+          messageId,
+          authorId,
+          runtime,
+        });
+        if (!bound.bound) {
+          // Fail closed on missing capture, ID mismatch, author mismatch, or consumed token — NEVER fall back to canvas.scene!
+          pf1Flags.captureUnavailable = true;
+          if (typeof msg?.setFlag === "function") {
+            try {
+              await msg.setFlag("pf1-next", "captureUnavailable", true);
+            } catch {
+              // Non-fatal
+            }
+          }
+          return false;
+        }
+        resolution = bound.resolution;
+      } else {
+        resolution = resolveSpellReplayFromMessage(pf1Flags, runtime);
+      }
+      if (!resolution || isParentMessageDeleted(messageId)) {
+        return false;
+      }
+
       const persisted = await persistUpdatedSpellCard(msg!, resolution, runtime);
       if (!persisted) {
         await cacheGmSpellSnapshot(messageId, resolution, runtime);
@@ -734,10 +747,8 @@ export async function hydrateNextCardForViewer(
       : null);
 
   if (!resolution && pf1Flags.spellReplay) {
+    // Visual render-time fallback ONLY — NEVER fabricate or cache a local authoritative snapshot!
     resolution = resolveSpellReplayFromMessage(pf1Flags, runtime);
-    if (resolution && messageId) {
-      cacheGmSpellSnapshot(messageId, resolution, runtime);
-    }
   }
   if (!resolution) {
     pruneUnauthorizedChatButtons(htmlRoot, message, runtime);
@@ -1032,13 +1043,19 @@ export async function handleSpellSaveSocketMessage(
             : await rollD20Natural(runtime))
         : undefined;
 
-      // 5. Read authoritative save bonus + contextual aura modifiers from GM's actor document
+      // 5. Read authoritative save bonus + token-scoped contextual aura modifiers from GM's actor document
       const saveType = resolution.saveSpec?.type;
       const rawAuthoritative = saveType
         ? targetActor.system?.attributes?.savingThrows?.[saveType]?.total
         : undefined;
+      const spatialRef = extractSpatialTokenRef(found.token, storedOutcome.targetUuid, runtime);
       const contextualDelta = saveType
-        ? computeContextualSaveDeltaForActor(targetActor, saveType, resolution.spellContext)
+        ? computeContextualSaveDeltaForActor(
+            targetActor,
+            saveType,
+            resolution.spellContext,
+            spatialRef ? { tokenRef: spatialRef } : {},
+          )
         : 0;
       const authoritativeSaveBonus = typeof rawAuthoritative === "number" && Number.isFinite(rawAuthoritative)
         ? Math.trunc(rawAuthoritative) + contextualDelta
@@ -1119,26 +1136,27 @@ export async function handleSpellSrSocketMessage(
           : null);
       if (!resolution) return false;
 
-      // Verify sender owns the caster (or is card author / GM)
-      const msgAuthorId = typeof chatMsg.author === "string" ? chatMsg.author : (chatMsg.author?.id ?? chatMsg.user ?? null);
-      const casterUuid = typeof pf1Flags.casterActorUuid === "string" ? pf1Flags.casterActorUuid : null;
-      const casterDoc = casterUuid && typeof runtime.fromUuidSync === "function"
-        ? (runtime.fromUuidSync(casterUuid) as { testUserPermission?: (u: unknown, lvl: number) => boolean; ownership?: Record<string, number> } | null)
-        : null;
-      const ownsCaster = senderIsGm
-        || (msgAuthorId !== null && msgAuthorId === senderId)
-        || (casterDoc
-          ? (typeof casterDoc.testUserPermission === "function"
-              ? casterDoc.testUserPermission(sender, ownerLevel)
-              : Number(casterDoc.ownership?.[senderId] ?? 0) >= ownerLevel)
-          : false);
-      if (!ownsCaster) return false;
-
       const pendingRow = requestedTargetId
         ? resolution.outcomes.find((o) => o.targetId === requestedTargetId && o.sr.status === "pending")
         : resolution.outcomes.find((o) => o.sr.status === "pending");
       if (!pendingRow) return false;
       if (hasTargetRefConflict(requestedTargetId, requestedTargetUuid, pendingRow.targetId, pendingRow.targetUuid)) {
+        return false;
+      }
+
+      // Resolve stored row's actor strictly by canonical reference and verify live OWNER permission (L7.1)
+      const target = resolveTokenByRef(pendingRow.targetId, pendingRow.targetUuid ?? null, runtime);
+      const resolvedTokId = (target?.token as { id?: string; document?: { id?: string } } | undefined)?.id
+        ?? (target?.token as { document?: { id?: string } } | undefined)?.document?.id
+        ?? null;
+      const actor = target?.actor as {
+        testUserPermission?: (user: unknown, level: number) => boolean;
+      } | undefined;
+      if (
+        !actor
+        || (resolvedTokId && resolvedTokId !== pendingRow.targetId)
+        || (!senderIsGm && actor.testUserPermission?.(sender, ownerLevel) !== true)
+      ) {
         return false;
       }
 
@@ -1190,6 +1208,7 @@ export async function handlePF1NextSpellOrEnricherAction(
     // Resolve the rolling actor (explicit row target, or user's controlled token / assigned character)
     let targetTokenId = payload.targetId;
     let targetTokenUuid = payload.targetUuid;
+    let rollingToken: unknown = null;
     let rollingActor: unknown = null;
     if (targetTokenId || targetTokenUuid) {
       const found = resolveTokenByRef(targetTokenId, targetTokenUuid, runtime);
@@ -1197,11 +1216,13 @@ export async function handlePF1NextSpellOrEnricherAction(
         notify?.warn?.("Target token is no longer on the active scene.");
         return { applied: false, count: 0, staleTarget: true };
       }
+      rollingToken = found.token;
       rollingActor = found.actor;
     } else {
       const controlled = runtime.canvas?.tokens?.controlled ?? [];
       const tok = controlled[0] ?? null;
       if (tok?.actor) {
+        rollingToken = tok;
         rollingActor = tok.actor;
         targetTokenId = tok.id ?? null;
         targetTokenUuid = tok.document?.uuid ?? null;
@@ -1215,6 +1236,7 @@ export async function handlePF1NextSpellOrEnricherAction(
           ?? (runtime.canvas?.tokens?.placeables ?? []).find(
             (t) => (t.actor as { id?: string } | undefined)?.id === charActor.id,
           );
+        rollingToken = activeTok ?? null;
         targetTokenId = activeTok?.id ?? activeTok?.document?.id ?? null;
         targetTokenUuid = activeTok?.document?.uuid ?? null;
       }
@@ -1237,7 +1259,7 @@ export async function handlePF1NextSpellOrEnricherAction(
     const canEditCardDirectly = isGM || Boolean(msgAuthorId && runtime.game?.user?.id && msgAuthorId === runtime.game.user.id);
 
     // Non-author Player rolling on ANY GM-authored spell card (private OR non-private):
-    // pre-flight check active GM connection, then emit authorized socket request with `recipients` + `requestId`!
+    // pre-flight check active GM connection, emit authorized socket request with `recipients` + `requestId`, and await GM reply!
     if (!canEditCardDirectly && msgFlags?.type === "spell-cast" && msgId) {
       if (!hasActiveGM(runtime)) {
         notify?.warn?.("No active GM is currently connected to resolve this saving throw.");
@@ -1247,7 +1269,7 @@ export async function handlePF1NextSpellOrEnricherAction(
         notify?.warn?.("Place or select your character's token on the active scene before rolling this save.");
         return { applied: false, count: 0 };
       }
-      await emitAuthenticatedSpellActionRequest({
+      const reply = await emitAuthenticatedSpellActionRequest({
         eventType: "pf1NextSpellSaveRoll",
         replyEventType: "pf1NextSpellSaveRollReply",
         payload: {
@@ -1256,17 +1278,23 @@ export async function handlePF1NextSpellOrEnricherAction(
           targetUuid: targetTokenUuid,
         },
         runtime,
-        awaitReply: false,
+        awaitReply: true,
       });
-      notify?.info?.(`Saving throw request sent to GM for ${actorRec.name ?? "Target"}.`);
-      return { applied: true, count: 1 };
+      if (!reply.ok) {
+        notify?.warn?.(`Saving throw for ${actorRec.name ?? "Target"} was not applied (${reply.reason ?? "rejected"}).`);
+        return { applied: false, count: 0 };
+      }
+      notify?.info?.(`Saving throw resolved by GM for ${actorRec.name ?? "Target"}.`);
+      return { applied: true, count: 1, updatedCard: true };
     }
 
     const resolution = getSpellResolution();
+    const localSpatialRef = extractSpatialTokenRef(rollingToken, targetTokenUuid, runtime);
     const contextualDelta = computeContextualSaveDeltaForActor(
       rollingActor,
       saveType,
       resolution?.spellContext ?? (msgFlags?.spellReplay as SpellReplayPayload | undefined)?.spellContext,
+      localSpatialRef ? { tokenRef: localSpatialRef } : {},
     );
     const natural = await rollD20Natural(runtime);
     const saveBonus = getActorSaveBonus(rollingActor, saveType) + contextualDelta;
@@ -1431,7 +1459,6 @@ export async function handlePF1NextSpellOrEnricherAction(
         if (!resolution) {
           return { missing: true, totalAppliedTargets: 0, skippedHiddenCount: 0, pendingSaveCount: 0, pendingSrCount: 0 };
         }
-        const gmPrivacyActive = msgFlags?.gmPrivacyMode !== false;
         const publicAppliedMap = (msgFlags?.appliedButtons ?? {}) as Record<string, boolean>;
         const privateAppliedMap = readPrivateAppliedButtons(msgId, runtime);
         const newlyAppliedPublicKeys: Record<string, boolean> = {};
@@ -1508,7 +1535,7 @@ export async function handlePF1NextSpellOrEnricherAction(
           );
           if (res.applied || (res.mitigatedZeroCount ?? 0) > 0) {
             totalAppliedTargets += 1;
-            if (gmPrivacyActive && isHiddenOrSecret) {
+            if (isHiddenOrSecret) {
               newlyAppliedPrivateKeys[rowKey] = true;
             } else {
               newlyAppliedPublicKeys[rowKey] = true;
@@ -1580,7 +1607,7 @@ export async function handlePF1NextSpellOrEnricherAction(
         notify?.warn?.("No active GM is currently connected to resolve Spell Resistance.");
         return { applied: false, count: 0 };
       }
-      await emitAuthenticatedSpellActionRequest({
+      const reply = await emitAuthenticatedSpellActionRequest({
         eventType: "pf1NextSpellSrRoll",
         replyEventType: "pf1NextSpellSrRollReply",
         payload: {
@@ -1589,10 +1616,14 @@ export async function handlePF1NextSpellOrEnricherAction(
           targetUuid: payload.targetUuid ?? null,
         },
         runtime,
-        awaitReply: false,
+        awaitReply: true,
       });
-      notify?.info?.("Spell Resistance check request sent to GM.");
-      return { applied: true, count: 1 };
+      if (!reply.ok) {
+        notify?.warn?.(`Spell Resistance check was not applied (${reply.reason ?? "rejected"}).`);
+        return { applied: false, count: 0 };
+      }
+      notify?.info?.("Spell Resistance check resolved by GM.");
+      return { applied: true, count: 1, updatedCard: true };
     }
 
     const nat = await rollD20Natural(runtime);
@@ -1657,7 +1688,7 @@ export async function handlePF1NextSpellOrEnricherAction(
       return { applied: false, count: 0 };
     }
     const { actors } = resolveTargetActors(payload.targetId, payload.targetUuid, runtime);
-    const owned = actors.filter((a) => (a as { isOwner?: boolean }).isOwner !== false) as EnricherTargetActor[];
+    const owned = actors.filter((a) => isGM || (a as { isOwner?: boolean }).isOwner === true) as EnricherTargetActor[];
     if (owned.length === 0) {
       notify?.warn?.("Target or select an owned token before applying an effect.");
       return { applied: false, count: 0 };
@@ -1740,10 +1771,10 @@ export async function handlePF1NextSpellOrEnricherAction(
     const controlled = runtime.canvas?.tokens?.controlled?.[0]?.actor ?? runtime.game?.user?.character ?? null;
     const casterUuid = typeof msgFlags?.casterActorUuid === "string" ? msgFlags.casterActorUuid : null;
     const resolvedCaster = casterUuid ? resolveTokenByRef(null, casterUuid, runtime)?.actor : null;
-    const ownedCaster = resolvedCaster && (resolvedCaster as { isOwner?: boolean }).isOwner !== false
+    const ownedCaster = resolvedCaster && (isGM || (resolvedCaster as { isOwner?: boolean }).isOwner === true)
       ? resolvedCaster
       : null;
-    const ownedControlled = controlled && (controlled as { isOwner?: boolean }).isOwner !== false
+    const ownedControlled = controlled && (isGM || (controlled as { isOwner?: boolean }).isOwner === true)
       ? controlled
       : null;
     const actor = ownedCaster ?? ownedControlled;
@@ -1792,7 +1823,7 @@ export async function handlePF1NextSpellOrEnricherAction(
       notify?.warn?.("Select a token before rolling an inline check.");
       return { applied: false, count: 0 };
     }
-    const owned = targets.filter((a) => (a as { isOwner?: boolean }).isOwner !== false);
+    const owned = targets.filter((a) => isGM || (a as { isOwner?: boolean }).isOwner === true);
     if (owned.length === 0) {
       notify?.warn?.("Only the GM or owner can roll checks for selected tokens.");
       return { applied: false, count: 0, unauthorizedCount: targets.length };
@@ -1856,7 +1887,7 @@ export async function handlePF1NextSpellOrEnricherAction(
       return { applied: false, count: 0 };
     }
     const actorRec = targetActor as { name?: string; isOwner?: boolean };
-    if (actorRec.isOwner === false) {
+    if (!isGM && actorRec.isOwner !== true) {
       notify?.warn?.(`Only the GM or owner can roll Confused behavior for ${actorRec.name ?? "this actor"}.`);
       return { applied: false, count: 0, unauthorizedCount: 1 };
     }
@@ -1964,7 +1995,7 @@ export async function handlePF1NextSpellOrEnricherAction(
         setCondition?: (id: string, enabled: boolean) => Promise<unknown>;
         update?: (data: Record<string, unknown>) => Promise<unknown>;
       };
-      if (targetActor.isOwner === false) continue;
+      if (!isGM && targetActor.isOwner !== true) continue;
       if (typeof targetActor.setCondition === "function") {
         await targetActor.setCondition("bleed", false);
       }

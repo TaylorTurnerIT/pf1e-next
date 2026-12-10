@@ -2484,8 +2484,11 @@ export class ActorPF extends foundry.documents.Actor {
               }
               const priorNextFlags = priorAe.flags?.["pf1-next"];
               if (priorNextFlags && typeof priorNextFlags === "object") {
+                const clonedFlags = foundry.utils.deepClone(priorNextFlags);
+                delete clonedFlags.appliedOpId;
+                delete clonedFlags.escalationPredecessorIds;
                 inherited["flags.pf1-next"] = {
-                  ...foundry.utils.deepClone(priorNextFlags),
+                  ...clonedFlags,
                   autoDelete: true,
                 };
               }

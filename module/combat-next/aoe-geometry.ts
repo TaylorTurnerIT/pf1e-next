@@ -508,7 +508,7 @@ export function testSingleShape2D(
     const coneAngle = Math.max(1, Number(shape.angle ?? 90));
     const rotDeg = Number(shape.rotation ?? 0);
     const ptDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
-    let diff = ((ptDeg - rotDeg + 540) % 360) - 180;
+    let diff = ((((ptDeg - rotDeg) % 360) + 540) % 360) - 180;
     diff = Math.abs(diff);
     return diff <= coneAngle / 2 + 0.5;
   }
@@ -881,8 +881,11 @@ export function evaluateReplayGeometryContainsToken(
     return false;
   }
 
-  // Horizontal line vertical half-width band check (when no explicit elevation top/bottom overrides it)
-  if ((shapeType === "line" || shapeType === "ray") && !geom.elevation) {
+  // Horizontal line vertical half-width band check (when no explicit finite elevation top/bottom bounds override it)
+  const hasExplicitLineElevBounds =
+    (typeof geom.elevation?.bottom === "number" && Number.isFinite(geom.elevation.bottom))
+    || (typeof geom.elevation?.top === "number" && Number.isFinite(geom.elevation.top));
+  if ((shapeType === "line" || shapeType === "ray") && !hasExplicitLineElevBounds) {
     const lineWidthPx = Math.max(1, Number(geom.width ?? gridDistFt * pxPerFt));
     const halfWidthFt = (lineWidthPx / pxPerFt) / 2;
     if (Math.abs(tokElev - originElev) > Math.max(halfWidthFt, gridDistFt / 2) + 1e-6) {

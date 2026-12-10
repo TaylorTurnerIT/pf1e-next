@@ -392,9 +392,46 @@ export function extractChatActionPayload(dataset: Record<string, string | undefi
   };
 }
 
+export interface ResolvedSpatialTokenRef {
+  readonly sceneId: string;
+  readonly tokenId: string;
+}
+
 interface ResolvedTargetResult {
   readonly actors: unknown[];
   readonly staleTarget: boolean;
+  readonly tokenRefsByActor: WeakMap<object, ResolvedSpatialTokenRef>;
+}
+
+export function extractSpatialTokenRef(
+  tokenLike: unknown,
+  fallbackUuid?: string | null,
+  runtime?: FoundryRuntimeAdapter,
+): ResolvedSpatialTokenRef | null {
+  const tryUuid = (raw: unknown): ResolvedSpatialTokenRef | null => {
+    if (typeof raw !== "string") return null;
+    const m = /^Scene\.([^.]+)\.Token\.([^.]+)$/.exec(raw.trim());
+    return m ? { sceneId: m[1]!, tokenId: m[2]! } : null;
+  };
+  if (tokenLike && typeof tokenLike === "object") {
+    const rec = tokenLike as {
+      id?: string;
+      uuid?: string;
+      scene?: { id?: string };
+      parent?: { id?: string };
+      document?: { id?: string; uuid?: string; parent?: { id?: string } };
+    };
+    const fromDocUuid = tryUuid(rec.document?.uuid) ?? tryUuid(rec.uuid);
+    if (fromDocUuid) return fromDocUuid;
+    const tokenId = typeof rec.document?.id === "string" && rec.document.id
+      ? rec.document.id
+      : (typeof rec.id === "string" && rec.id ? rec.id : null);
+    const sceneId = rec.document?.parent?.id ?? rec.parent?.id ?? rec.scene?.id ?? runtime?.canvas?.scene?.id ?? null;
+    if (tokenId && sceneId) {
+      return { sceneId, tokenId };
+    }
+  }
+  return tryUuid(fallbackUuid);
 }
 
 export function dedupeTargetActors(rawActors: unknown[]): unknown[] {
@@ -458,28 +495,48 @@ export function resolveTargetActors(
   targetUuid: string | null,
   runtime: FoundryRuntimeAdapter,
 ): ResolvedTargetResult {
+  const tokenRefsByActor = new WeakMap<object, ResolvedSpatialTokenRef>();
+  const registerTokenRef = (tok: unknown, actor: unknown, fallbackUuid?: string | null): void => {
+    if (!actor || typeof actor !== "object") return;
+    if (tokenRefsByActor.has(actor)) return;
+    const ref = extractSpatialTokenRef(tok, fallbackUuid, runtime);
+    if (ref) tokenRefsByActor.set(actor, ref);
+  };
+
   // Explicit recipient on card: MUST resolve that exact target or fail with staleTarget (never redirect to controlled PC!)
   if (targetUuid || targetId) {
     const found = resolveTokenByRef(targetId, targetUuid, runtime);
+    if (found?.actor) {
+      registerTokenRef(found.token, found.actor, targetUuid);
+    }
     return {
       actors: found?.actor ? dedupeTargetActors([found.actor]) : [],
       staleTarget: !found?.actor,
+      tokenRefsByActor,
     };
   }
 
   // Untargeted card: prefer explicit user targets FIRST so a player never accidentally damages their own controlled PC
   const targeted = runtime.game?.user?.targets ? Array.from(runtime.game.user.targets) : [];
   if (targeted.length > 0) {
+    for (const tok of targeted) {
+      registerTokenRef(tok, tok.actor, tok.document?.uuid ?? tok.uuid ?? null);
+    }
     return {
       actors: dedupeTargetActors(targeted.map((t) => t.actor)),
       staleTarget: false,
+      tokenRefsByActor,
     };
   }
 
   const controlled = runtime.canvas?.tokens?.controlled ?? [];
+  for (const tok of controlled) {
+    registerTokenRef(tok, tok.actor, tok.document?.uuid ?? null);
+  }
   return {
     actors: dedupeTargetActors(controlled.map((t) => t.actor)),
     staleTarget: false,
+    tokenRefsByActor,
   };
 }
 
@@ -640,7 +697,7 @@ export async function handlePF1NextChatAction(
 ): Promise<ChatActionOutcome> {
   const notify = runtime.ui?.notifications ?? (globalThis as { ui?: FoundryRuntimeAdapter["ui"] }).ui?.notifications;
   const isGM = Boolean(runtime.game?.user?.isGM);
-  const { actors: targets, staleTarget } = resolveTargetActors(payload.targetId, payload.targetUuid, runtime);
+  const { actors: targets, staleTarget, tokenRefsByActor } = resolveTargetActors(payload.targetId, payload.targetUuid, runtime);
 
   if (staleTarget) {
     notify?.warn?.("Target token is no longer on the active scene. Target or select a token to apply manually.");
@@ -1035,11 +1092,15 @@ export async function handlePF1NextChatAction(
         }
 
         try {
+          const spatialTokenRef = tokenRefsByActor.get(actor as object) ?? null;
           if (typeof targetActor.setCondition === "function") {
             const enabledArg: boolean | Record<string, unknown> = parsedDurationData ?? true;
-            const condContext: Record<string, unknown> = opId && !isHiddenTarget
-              ? { pf1: { escalate: true, appliedOpId: opId, appliedOpsUpdate: nextVisibleAppliedOps } }
-              : { pf1: { escalate: true } };
+            const pf1Context: Record<string, unknown> = {
+              escalate: true,
+              ...(spatialTokenRef ? { spatialTokenRef } : {}),
+              ...(opId && !isHiddenTarget ? { appliedOpId: opId, appliedOpsUpdate: nextVisibleAppliedOps } : {}),
+            };
+            const condContext: Record<string, unknown> = { pf1: pf1Context };
             const res = await targetActor.setCondition(payload.conditionId!, enabledArg, condContext);
             let wasApplied = false;
             let resolvedCondName = payload.conditionId!;
@@ -1058,6 +1119,10 @@ export async function handlePF1NextChatAction(
               wasApplied = true;
             }
             if (!wasApplied) {
+              if (opId && isHiddenTarget && msgIdForReceipt) {
+                // Definitive no-mutation outcome (immune/skipped): clear the fail-closed pending receipt (L8).
+                await reconcileHiddenOpReceipt(msgIdForReceipt, opId, "authorize-retry", runtime);
+              }
               immuneOrSkippedCount += 1;
               skippedNames.push(actorName);
               continue;
@@ -1078,11 +1143,33 @@ export async function handlePF1NextChatAction(
             }
             continue;
           } else if (typeof targetActor.toggleStatusEffect === "function") {
-            const res = await targetActor.toggleStatusEffect(payload.conditionId!, { active: true });
-            if (res === false) {
-              immuneOrSkippedCount += 1;
-              skippedNames.push(actorName);
-              continue;
+            const actorWithEffects = targetActor as {
+              effects?: Iterable<{ flags?: Record<string, Record<string, unknown> | undefined> }>;
+            };
+            const existingMarked = opId && !isHiddenTarget && actorWithEffects.effects
+              ? Array.from(actorWithEffects.effects).find((e) => e?.flags?.["pf1-next"]?.appliedOpId === opId)
+              : null;
+            if (!existingMarked) {
+              const res = await targetActor.toggleStatusEffect(payload.conditionId!, { active: true });
+              if (res === false) {
+                if (opId && isHiddenTarget && msgIdForReceipt) {
+                  await reconcileHiddenOpReceipt(msgIdForReceipt, opId, "authorize-retry", runtime);
+                }
+                immuneOrSkippedCount += 1;
+                skippedNames.push(actorName);
+                continue;
+              }
+              if (opId && !isHiddenTarget && res && typeof res === "object") {
+                const effDoc = res as {
+                  setFlag?: (s: string, k: string, v: unknown) => Promise<unknown>;
+                  update?: (d: Record<string, unknown>) => Promise<unknown>;
+                };
+                if (typeof effDoc.setFlag === "function") {
+                  await effDoc.setFlag("pf1-next", "appliedOpId", opId);
+                } else if (typeof effDoc.update === "function") {
+                  await effDoc.update({ "flags.pf1-next.appliedOpId": opId });
+                }
+              }
             }
             if (nextVisibleAppliedOps && typeof targetActor.update === "function") {
               await targetActor.update({ "flags.pf1-next.appliedOps": nextVisibleAppliedOps });
@@ -1111,39 +1198,50 @@ export async function handlePF1NextChatAction(
       let fallbackApplied = 0;
       if (fallbackTargets.length > 0) {
         const fallbackDuration = parsedDuration ? { ...parsedDuration.buffDuration } : undefined;
-        const result = await applyToAllTargets(
-          fallbackTargets.map((f) => f.actor),
-          {
-            uuid: `Compendium.pf1-next.conditions.Item.${payload.conditionId}`,
-            name: payload.conditionId!,
-            type: "buff",
-            refreshDuration: Boolean(fallbackDuration),
-            system: {
-              active: true,
-              tag: payload.conditionId,
-              conditions: [payload.conditionId],
-              ...(fallbackDuration ? { duration: fallbackDuration } : {}),
-            },
-          },
-        );
-        fallbackApplied = result.appliedCount;
         for (const f of fallbackTargets) {
-          if (f.nextVisibleAppliedOps) {
-            const a = f.actor as { update?: (d: Record<string, unknown>) => Promise<unknown> };
-            if (typeof a.update === "function") {
-              await a.update({ "flags.pf1-next.appliedOps": f.nextVisibleAppliedOps });
+          const itemList = Array.isArray(f.actor.items) ? f.actor.items : [];
+          const existingMarkedItem = f.opId && !isHiddenTarget
+            ? itemList.find((item) => (item as { flags?: Record<string, Record<string, unknown> | undefined> })?.flags?.["pf1-next"]?.appliedOpId === f.opId)
+            : null;
+          let targetSucceeded = Boolean(existingMarkedItem);
+          if (!existingMarkedItem) {
+            const result = await applyToAllTargets(
+              [f.actor],
+              {
+                uuid: `Compendium.pf1-next.conditions.Item.${payload.conditionId}`,
+                name: payload.conditionId!,
+                type: "buff",
+                refreshDuration: Boolean(fallbackDuration),
+                ...(f.opId && !isHiddenTarget ? { flags: { "pf1-next": { appliedOpId: f.opId } } } : {}),
+                system: {
+                  active: true,
+                  tag: payload.conditionId,
+                  conditions: [payload.conditionId],
+                  ...(fallbackDuration ? { duration: fallbackDuration } : {}),
+                },
+              },
+            );
+            targetSucceeded = result.appliedCount > 0;
+          }
+          if (targetSucceeded) {
+            fallbackApplied += 1;
+            if (fallbackDuration) durationTrackedCount += 1;
+            if (f.nextVisibleAppliedOps) {
+              const a = f.actor as { update?: (d: Record<string, unknown>) => Promise<unknown> };
+              if (typeof a.update === "function") {
+                await a.update({ "flags.pf1-next.appliedOps": f.nextVisibleAppliedOps });
+              }
+            } else if (f.opId && isHiddenTarget && msgIdForReceipt) {
+              await recordHiddenOpReceipt(
+                msgIdForReceipt,
+                f.opId,
+                { state: "committed", cardTimestamp: cardTs, startedAt: Date.now() },
+                runtime,
+              );
             }
           } else if (f.opId && isHiddenTarget && msgIdForReceipt) {
-            await recordHiddenOpReceipt(
-              msgIdForReceipt,
-              f.opId,
-              { state: "committed", cardTimestamp: cardTs, startedAt: Date.now() },
-              runtime,
-            );
+            await reconcileHiddenOpReceipt(msgIdForReceipt, f.opId, "authorize-retry", runtime);
           }
-        }
-        if (fallbackDuration) {
-          durationTrackedCount += fallbackApplied;
         }
       }
 
@@ -2108,13 +2206,7 @@ export async function hydrateAttackCardForViewer(
         if (outcome.snapshot.tacticalBanner) {
           hydratedBanner = outcome.snapshot.tacticalBanner;
         }
-        // Freeze the GM snapshot in memory & GM's `scope: "client"` localStorage store
-        if (messageId) {
-          const key = buildPrivateSnapshotKey(messageId, runtime);
-          const viewSnap: CachedGmCardSnapshot = { ...outcome.snapshot, tacticalTags: [...hydratedTags] };
-          GM_SNAPSHOT_CACHE.set(key, viewSnap);
-          void persistPrivateGmSnapshot(messageId, viewSnap, runtime).catch(() => undefined);
-        }
+        // Display non-authoritative render replay visually ONLY — NEVER persist or cache it as an authoritative snapshot!
       }
     }
   }
@@ -2170,14 +2262,11 @@ export function cacheGmSpellSnapshot(
       (current) => {
         if (DELETED_PARENT_IDS.has(parentMessageId)) return null;
         const existing = current[key];
-        const prevApplied = existing?.appliedButtons;
-        const prevReceipts = existing?.hiddenReceipts;
         current[key] = {
+          ...existing,
           kind: "spell-cast",
           authoritative: true,
           resolution,
-          ...(prevApplied && typeof prevApplied === "object" ? { appliedButtons: prevApplied } : {}),
-          ...(prevReceipts && typeof prevReceipts === "object" ? { hiddenReceipts: prevReceipts } : {}),
           savedAt: Date.now(),
         };
         return current;

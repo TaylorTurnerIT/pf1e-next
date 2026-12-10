@@ -261,9 +261,16 @@ export async function runShardC(port = 30103) {
         return { passed, failures, snapTargetAc: snapPayload?.resolution?.targetAc ?? null };
       }, { attackMsgId: playerRoll.attackMsgId, npcId: setup.npcId, npcTokenId: setup.npcTokenId });
 
-      // Reload GM browser completely to prove whispered snapshot survives reload after token deletion!
-      await gm.page.reload({ waitUntil: "domcontentloaded" });
-      await gm.page.waitForFunction(() => Boolean(globalThis.game?.ready && globalThis.canvas?.ready), { timeout: 60000 });
+      // Reload GM browser completely to prove client-scoped snapshot survives reload after token deletion!
+      // Pause player's headless SwiftShader ticker briefly during reload so Chromium's shared GPU process does not stall navigation.
+      await player.page.evaluate(() => globalThis.canvas?.app?.ticker?.stop?.()).catch(() => {});
+      try {
+        await gm.page.reload({ waitUntil: "domcontentloaded", timeout: 60000 });
+        await gm.page.waitForFunction(() => Boolean(globalThis.game?.ready && globalThis.canvas?.ready), { timeout: 60000 });
+      }
+      finally {
+        await player.page.evaluate(() => globalThis.canvas?.app?.ticker?.start?.()).catch(() => {});
+      }
       await new Promise((r) => setTimeout(r, 500));
 
       const gmPostReload = await gm.eval(async ({ attackMsgId, npcId }) => {

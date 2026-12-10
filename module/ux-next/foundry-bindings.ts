@@ -27,6 +27,7 @@ import {
   type PrepareCharacterSheetInput,
   type SheetAbilityInput,
 } from "./sheets/character-sheet";
+import { migrateLegacyAuraManagedEffects } from "./canvas/foundry-aura-bridge.mjs";
 import {
   clearLockStateForTests,
   deferAfterLocks,
@@ -482,6 +483,20 @@ export function registerPF1NextRuntime(
         void acquireGmWriterLease(runtime).then((lease) => {
           if (lease.acquired) {
             void migrateLegacyGmSnapshots(runtime);
+            // Collect world + active-scene actors for idempotent legacy `auraManaged` cleanup (Master Spec v2.5 L2.6)
+            const actorsToMigrate = new Set<unknown>();
+            const worldActors = runtime.game?.actors as { contents?: unknown[]; [Symbol.iterator]?: () => Iterator<unknown> } | undefined;
+            if (Array.isArray(worldActors?.contents)) {
+              for (const a of worldActors.contents) if (a) actorsToMigrate.add(a);
+            } else if (typeof worldActors?.[Symbol.iterator] === "function") {
+              for (const a of worldActors as Iterable<unknown>) if (a) actorsToMigrate.add(a);
+            }
+            for (const tok of runtime.canvas?.tokens?.placeables ?? []) {
+              if (tok?.actor) actorsToMigrate.add(tok.actor);
+            }
+            if (actorsToMigrate.size > 0) {
+              void migrateLegacyAuraManagedEffects(actorsToMigrate, runtime);
+            }
           } else if (lease.message) {
             runtime.ui?.notifications?.warn?.(lease.message);
           }
@@ -490,10 +505,12 @@ export function registerPF1NextRuntime(
     });
 
     // Capture authoritative attack/spell-time GM snapshot immediately when ANY client creates a PF1e-Next card
-    // so player-authored rolls freeze target defenses before the GM even renders or scrolls chat!
+    // (deferred cleanly if invoked re-entrantly while a lock is held per Master Spec v2.5 L8).
     runtime.Hooks.on("createChatMessage", (message: unknown) => {
-      void captureGmAttackSnapshotOnCreate(message, runtime);
-      void captureGmSpellSnapshotOnCreate(message, runtime);
+      deferAfterLocks(() => {
+        void captureGmAttackSnapshotOnCreate(message, runtime);
+        void captureGmSpellSnapshotOnCreate(message, runtime);
+      });
     });
 
     runtime.Hooks.on("renderChatMessageHTML", (message: unknown, html: unknown) => {
@@ -628,14 +645,8 @@ export function registerPF1NextRuntime(
             && (msgFlags?.type === "strike-attack" || msgFlags?.type === "spell-cast")
           ) {
             const hasLocalSnap = msgFlags.type === "strike-attack"
-              ? Boolean(
-                  findPersistedGmSnapshot(clickedMsgIdForGate, runtime)
-                  || (msgFlags.gmPrivacyMode === false && msgFlags.resolution),
-                )
-              : Boolean(
-                  findPersistedGmSpellSnapshot(clickedMsgIdForGate, runtime)
-                  || (msgFlags.gmPrivacyMode === false && msgFlags.resolution),
-                );
+              ? findPersistedGmSnapshot(clickedMsgIdForGate, runtime)?.authoritative === true
+              : Boolean(findPersistedGmSpellSnapshot(clickedMsgIdForGate, runtime));
             const eligibility = evaluateCardAutomationEligibility({
               messageFlags: msgFlags,
               hasLocalSnapshot: hasLocalSnap,
@@ -844,13 +855,36 @@ export function registerPF1NextRuntime(
               : payload;
 
             const executeRowAction = async (): Promise<void> => {
+              if (msgFlags?.type === "strike-attack" || msgFlags?.type === "spell-cast") {
+                if (!runtime.game?.user?.isGM) {
+                  runtime.ui?.notifications?.warn?.("Ask the active GM to apply this card action.");
+                  return;
+                }
+
+                const hasLocalSnapshot = msgFlags.type === "strike-attack"
+                  ? findPersistedGmSnapshot(clickedMsgId, runtime)?.authoritative === true
+                  : Boolean(findPersistedGmSpellSnapshot(clickedMsgId, runtime));
+                const eligibility = evaluateCardAutomationEligibility({
+                  messageFlags: msgObj?.flags?.["pf1-next"],
+                  hasLocalSnapshot,
+                  runtime,
+                });
+                if (!eligibility.allowed) {
+                  runtime.ui?.notifications?.warn?.(eligibility.reason ?? "Auto-apply is paused.");
+                  return;
+                }
+
+                if (targetOutcomeIsHiddenOrSecret && !isAutoHiddenTargetMutationAllowed(runtime)) {
+                  runtime.ui?.notifications?.warn?.("Automatic hidden-target mutation is disabled.");
+                  return;
+                }
+              }
+
               const res = await handlePF1NextChatAction(effectivePayload, runtime);
               if (res.applied || (res.mitigatedZeroCount ?? 0) > 0) {
                 markChatButtonApplied(btn);
-                // Persist applied state durably; keep hidden/SECRET target receipts strictly in GM private store!
-                const storePrivately = msgFlags?.type === "spell-cast"
-                  && msgFlags?.gmPrivacyMode !== false
-                  && targetOutcomeIsHiddenOrSecret;
+                // Persist applied state durably; keep hidden/SECRET target receipts strictly in GM private store (unconditional)!
+                const storePrivately = targetOutcomeIsHiddenOrSecret;
                 if (storePrivately) {
                   await recordPrivateAppliedButtons(clickedMsgId, { [btnKey]: true }, runtime);
                 } else if (msgObj && typeof msgObj.setFlag === "function") {
@@ -891,7 +925,9 @@ export function registerPF1NextRuntime(
     // Automatically remove hidden `gm-snapshot` companion messages when their parent attack card is deleted,
     // and clear reverse index mappings cleanly if a companion message itself is deleted.
     runtime.Hooks.on("deleteChatMessage", (deletedMsg: unknown) => {
-      handleDeletedChatMessageSnapshot(deletedMsg, runtime);
+      deferAfterLocks(() => {
+        handleDeletedChatMessageSnapshot(deletedMsg, runtime);
+      });
     });
     registeredChatHook = true;
   }

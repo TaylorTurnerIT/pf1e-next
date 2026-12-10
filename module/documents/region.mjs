@@ -205,8 +205,11 @@ export class RegionDocumentPF extends foundry.documents.RegionDocument {
       && typeof primaryShape?.radius === "number" && primaryShape.radius > 0
       && typeof primaryShape?.x === "number" && typeof primaryShape?.y === "number";
     const sphericalPxPerFt = isSphericalShape ? primaryShape.radius / radiusFt : pxPerFt;
+    const hasExplicitElevBounds
+      = (typeof this.elevation?.top === "number" && Number.isFinite(this.elevation.top))
+        || (typeof this.elevation?.bottom === "number" && Number.isFinite(this.elevation.bottom));
     const isHorizontalLine = checkElevation && (primaryType === "line" || primaryType === "ray")
-      && !this.elevation?.top && !this.elevation?.bottom;
+      && !hasExplicitElevBounds;
     const lineHalfWidthFt = isHorizontalLine
       ? Math.max((Number(primaryShape?.width ?? gridPx) / pxPerFt) / 2, gridDistFt / 2)
       : null;

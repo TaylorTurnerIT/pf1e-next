@@ -1,4 +1,8 @@
-import { processActorCombatTurnEnd, processActorCombatTurnStart } from "../combat-next/foundry-clock-bridge.mjs";
+import {
+  expireSpellRegions,
+  processActorCombatTurnEnd,
+  processActorCombatTurnStart,
+} from "../combat-next/foundry-clock-bridge.mjs";
 
 /**
  * Duplicate Initiative context menu action handler
@@ -592,11 +596,18 @@ export class CombatPF extends foundry.documents.Combat {
 
     if (game.user.id !== userId) return;
 
-    // Remove End of combat effects
+    // Remove End of combat effects and combat-scoped spell regions
     const actors = new Set(this.combatants.map((c) => c.actor).filter(Boolean));
     for (const actor of actors) {
       actor.expireActiveEffects({ combat: this, event: "combat" });
     }
+    void expireSpellRegions({
+      combat: this,
+      event: "combatEnd",
+      gameObj: game,
+      canvasObj: typeof canvas === "undefined" ? undefined : canvas,
+      worldTime: Number(game.time?.worldTime ?? 0),
+    });
 
     // Show experience distributor after combat
     if (!this.started) return;

@@ -683,6 +683,7 @@ export interface EnricherEffectPayload {
   readonly durationSeconds?: number;
   readonly refreshDuration?: boolean;
   readonly system?: Readonly<Record<string, unknown>>;
+  readonly flags?: Readonly<Record<string, unknown>>;
   readonly conditions?: readonly string[];
 }
 
@@ -772,7 +773,10 @@ export async function applyToAllTargets(
           ...(Array.isArray(baseSystem.conditions) ? { conditions: [...(baseSystem.conditions as unknown[])] } : {}),
           ...(mergedDuration ? { duration: mergedDuration } : {}),
         };
-        const updateData: Record<string, unknown> = { system: updateSystem };
+        const updateData: Record<string, unknown> = {
+          system: updateSystem,
+          ...(effectPayload.flags ? { flags: cloneRecord(effectPayload.flags) } : {}),
+        };
         if (effectPayload.refreshDuration) {
           await existing.update(updateData, { pf1NextRefreshDuration: true });
         } else {
@@ -789,6 +793,7 @@ export async function applyToAllTargets(
             ...(resolvedLevel !== undefined ? { level: resolvedLevel } : {}),
             ...(mergedDuration ? { duration: mergedDuration } : {}),
           },
+          ...(effectPayload.flags ? { flags: cloneRecord(effectPayload.flags) } : {}),
           _stats: {
             compendiumSource: effectPayload.uuid,
             duplicateSource: effectPayload.uuid,

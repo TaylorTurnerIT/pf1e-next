@@ -74,6 +74,11 @@ let activeLeaseState: {
   channel: { postMessage?: (msg: unknown) => void; close?: () => void } | null;
   heartbeatTimer: ReturnType<typeof setInterval> | null;
 } | null = null;
+let pendingAcquire: {
+  worldId: string;
+  sessionId: string;
+  promise: Promise<GmWriterLeaseResult>;
+} | null = null;
 
 function generateSessionId(): string {
   const cryptoObj = (globalThis as { crypto?: { randomUUID?: () => string } }).crypto;
@@ -166,7 +171,7 @@ export async function acquireGmWriterLease(
   const sessionId = getLocalGmSessionId(runtime);
 
   if (!isActiveGmRuntime(runtime)) {
-    setAuthoritativeSpatialWriterReady(false);
+    releaseGmWriterLease(runtime);
     return Object.freeze({
       acquired: false,
       worldId,
@@ -187,57 +192,132 @@ export async function acquireGmWriterLease(
     });
   }
 
-  releaseGmWriterLease(runtime);
+  if (pendingAcquire && pendingAcquire.worldId === worldId && pendingAcquire.sessionId === sessionId) {
+    return pendingAcquire.promise;
+  }
 
-  const lockName = `pf1-next:gm-writer:${worldId}`;
-  const leaseKey = `pf1-next:gm-writer-lease:${worldId}`;
-  const channelName = `pf1-next:gm-writer-channel:${worldId}`;
-  const locks = resolveNavigatorLocks(runtime);
-  const inBrowser = typeof (globalThis as { window?: unknown }).window !== "undefined";
-  const storage = resolveLocalStorage(runtime);
+  const runAcquire = async (): Promise<GmWriterLeaseResult> => {
+    releaseGmWriterLease(runtime);
 
-  const publishLeaseMetadata = (): { postMessage?: (msg: unknown) => void; close?: () => void } | null => {
-    const payload = JSON.stringify({ worldId, sessionId, updatedAt: Date.now() });
-    try {
-      storage?.setItem?.(leaseKey, payload);
-    } catch {
-      // Non-fatal
-    }
-    const ChannelCtor = runtime.BroadcastChannel
-      ?? (globalThis as { BroadcastChannel?: GmWriterRuntimeLike["BroadcastChannel"] }).BroadcastChannel;
-    if (typeof ChannelCtor === "function") {
+    const lockName = `pf1-next:gm-writer:${worldId}`;
+    const leaseKey = `pf1-next:gm-writer-lease:${worldId}`;
+    const channelName = `pf1-next:gm-writer-channel:${worldId}`;
+    const locks = resolveNavigatorLocks(runtime);
+    const inBrowser = typeof (globalThis as { window?: unknown }).window !== "undefined";
+    const storage = resolveLocalStorage(runtime);
+
+    const publishLeaseMetadata = (): { postMessage?: (msg: unknown) => void; close?: () => void } | null => {
+      const payload = JSON.stringify({ worldId, sessionId, updatedAt: Date.now() });
       try {
-        const ch = new ChannelCtor(channelName);
-        ch.postMessage?.({ type: "gm-writer-lease", worldId, sessionId, active: true });
-        return ch;
+        storage?.setItem?.(leaseKey, payload);
       } catch {
-        return null;
+        // Non-fatal
       }
-    }
-    return null;
-  };
+      const ChannelCtor = runtime.BroadcastChannel
+        ?? (globalThis as { BroadcastChannel?: GmWriterRuntimeLike["BroadcastChannel"] }).BroadcastChannel;
+      if (typeof ChannelCtor === "function") {
+        try {
+          const ch = new ChannelCtor(channelName);
+          ch.postMessage?.({ type: "gm-writer-lease", worldId, sessionId, active: true });
+          return ch;
+        } catch {
+          return null;
+        }
+      }
+      return null;
+    };
 
-  if (!locks || typeof locks.request !== "function") {
-    if (runtime.requireWebLocks || inBrowser) {
+    if (!locks || typeof locks.request !== "function") {
+      if (runtime.requireWebLocks || inBrowser) {
+        setAuthoritativeSpatialWriterReady(false);
+        return Object.freeze({
+          acquired: false,
+          worldId,
+          sessionId,
+          reason: "web-locks-unavailable",
+          message: "Exclusive Web Locks API is unavailable; automatic GM writes are disabled to prevent duplicate multi-tab mutations.",
+        });
+      }
+      const ch = publishLeaseMetadata();
+      activeLeaseState = {
+        worldId,
+        sessionId,
+        releaseLock: null,
+        channel: ch,
+        heartbeatTimer: null,
+      };
+      setAuthoritativeSpatialWriterReady(true);
+      return Object.freeze({
+        acquired: true,
+        worldId,
+        sessionId,
+        reason: "ok",
+        message: null,
+      });
+    }
+
+    let acquired = false;
+    let releaseLockFn: (() => void) | null = null;
+    const resolved = new Promise<void>((resolveDecision) => {
+      void locks.request!(
+        lockName,
+        { mode: "exclusive", ifAvailable: true },
+        async (lock) => {
+          if (!lock) {
+            acquired = false;
+            resolveDecision();
+            return;
+          }
+          acquired = true;
+          const holdPromise = new Promise<void>((resolveRelease) => {
+            releaseLockFn = resolveRelease;
+          });
+          resolveDecision();
+          await holdPromise;
+        },
+      ).catch(() => {
+        acquired = false;
+        resolveDecision();
+      });
+    });
+
+    await resolved;
+
+    if (!acquired) {
       setAuthoritativeSpatialWriterReady(false);
       return Object.freeze({
         acquired: false,
         worldId,
         sessionId,
-        reason: "web-locks-unavailable",
-        message: "Exclusive Web Locks API is unavailable; automatic GM writes are disabled to prevent duplicate multi-tab mutations.",
+        reason: "held-by-another-tab",
+        message: "Another GM browser tab already holds the exclusive writer lock; automatic writes are paused on this tab.",
       });
     }
-    // Headless Node unit test environment without browser Web Locks (unless `requireWebLocks: true`)
+
     const ch = publishLeaseMetadata();
+    const heartbeatTimer = typeof setInterval === "function"
+      ? setInterval(() => {
+          try {
+            storage?.setItem?.(leaseKey, JSON.stringify({ worldId, sessionId, updatedAt: Date.now() }));
+            ch?.postMessage?.({ type: "gm-writer-heartbeat", worldId, sessionId, updatedAt: Date.now() });
+          } catch {
+            // Non-fatal
+          }
+        }, 15_000)
+      : null;
+    if (heartbeatTimer && typeof (heartbeatTimer as { unref?: () => void }).unref === "function") {
+      (heartbeatTimer as { unref: () => void }).unref();
+    }
+
     activeLeaseState = {
       worldId,
       sessionId,
-      releaseLock: null,
+      releaseLock: releaseLockFn,
       channel: ch,
-      heartbeatTimer: null,
+      heartbeatTimer,
     };
     setAuthoritativeSpatialWriterReady(true);
+
     return Object.freeze({
       acquired: true,
       worldId,
@@ -245,77 +325,15 @@ export async function acquireGmWriterLease(
       reason: "ok",
       message: null,
     });
-  }
-
-  let acquired = false;
-  let releaseLockFn: (() => void) | null = null;
-  const resolved = new Promise<void>((resolveDecision) => {
-    void locks.request!(
-      lockName,
-      { mode: "exclusive", ifAvailable: true },
-      async (lock) => {
-        if (!lock) {
-          acquired = false;
-          resolveDecision();
-          return;
-        }
-        acquired = true;
-        const holdPromise = new Promise<void>((resolveRelease) => {
-          releaseLockFn = resolveRelease;
-        });
-        resolveDecision();
-        await holdPromise;
-      },
-    ).catch(() => {
-      acquired = false;
-      resolveDecision();
-    });
-  });
-
-  await resolved;
-
-  if (!acquired) {
-    setAuthoritativeSpatialWriterReady(false);
-    return Object.freeze({
-      acquired: false,
-      worldId,
-      sessionId,
-      reason: "held-by-another-tab",
-      message: "Another GM browser tab already holds the exclusive writer lock; automatic writes are paused on this tab.",
-    });
-  }
-
-  const ch = publishLeaseMetadata();
-  const heartbeatTimer = typeof setInterval === "function"
-    ? setInterval(() => {
-        try {
-          storage?.setItem?.(leaseKey, JSON.stringify({ worldId, sessionId, updatedAt: Date.now() }));
-          ch?.postMessage?.({ type: "gm-writer-heartbeat", worldId, sessionId, updatedAt: Date.now() });
-        } catch {
-          // Non-fatal
-        }
-      }, 15_000)
-    : null;
-  if (heartbeatTimer && typeof (heartbeatTimer as { unref?: () => void }).unref === "function") {
-    (heartbeatTimer as { unref: () => void }).unref();
-  }
-
-  activeLeaseState = {
-    worldId,
-    sessionId,
-    releaseLock: releaseLockFn,
-    channel: ch,
-    heartbeatTimer,
   };
-  setAuthoritativeSpatialWriterReady(true);
 
-  return Object.freeze({
-    acquired: true,
-    worldId,
-    sessionId,
-    reason: "ok",
-    message: null,
+  const promise = runAcquire().finally(() => {
+    if (pendingAcquire?.promise === promise) {
+      pendingAcquire = null;
+    }
   });
+  pendingAcquire = { worldId, sessionId, promise };
+  return promise;
 }
 
 export function releaseGmWriterLease(runtime?: GmWriterRuntimeLike): void {
@@ -419,5 +437,6 @@ export function evaluateCardAutomationEligibility(params: {
 
 export function clearGmWriterStateForTests(): void {
   releaseGmWriterLease();
+  pendingAcquire = null;
   inMemoryFallbackSessionId = null;
 }

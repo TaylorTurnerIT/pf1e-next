@@ -14,6 +14,7 @@ import {
   getLocalGmSessionId,
   handlePF1NextChatAction,
   handlePF1NextSpellOrEnricherAction,
+  handleSpellActionReplySocketMessage,
   handleSpellSaveSocketMessage,
   hydrateAttackCardForViewer,
   hydrateNextCardForViewer,
@@ -815,7 +816,13 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       },
     });
 
-    // Attack time: Bandit is flat-footed (AC 14). Roll 11 + 5 = 16 -> HIT! Stored strictly in client store (ZERO whispered ChatMessages)!
+    // Attack time: Bandit is flat-footed (AC 14). Roll 11 + 5 = 16 -> HIT!
+    // Authoritative create-hook capture persists strictly in GM client store (ZERO whispered ChatMessages)!
+    const captured = await captureGmAttackSnapshotOnCreate(
+      { id: "msg-atk-1", author: { id: "player-1" }, flags: replayFlags },
+      makeGmRuntime(true),
+    );
+    expect(captured).toBe(true);
     const h1 = await hydrateAttackCardForViewer(
       { id: "msg-atk-1", flags: replayFlags },
       { querySelector: () => ({ outerHTML: "<article class=\"pf1-next-card\">orig</article>" }) },
@@ -927,6 +934,8 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     });
     const renderHook = hooksMap.get("renderChatMessageHTML");
     expect(renderHook).toBeDefined();
+    cacheGmAttackSnapshot("msg-fire", {} as never, []);
+    cacheGmAttackSnapshot("msg-clustered", {} as never, []);
     renderHook!(
       {
         id: "msg-fire",
@@ -1205,6 +1214,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
         "pf1-next": {
           type: "strike-attack",
           gmPrivacyMode: true,
+          authoringGmSessionId: getLocalGmSessionId(),
           targetTokenId: "tok-seelah",
           rawDamageInstancesByAttack: {
             "0": [{ label: "Claw", damageType: "slashing", amount: 12, traits: [] }],
@@ -1236,6 +1246,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       querySelectorAll: () => [pcApplyBtn],
     };
 
+    // Wave 5 L7.1 GM writer containment: non-GM direct click on a strike-attack card MUST fail closed (no local bypass!)
     registerPF1NextRuntime({
       systemId: "pf1-next",
       Hooks: { on: (name, fn) => hooksMap.set(name, fn) },
@@ -1243,8 +1254,34 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       canvas: { tokens: { get: (id) => (id === "tok-seelah" ? { id: "tok-seelah", actor: pcActor } : undefined), controlled: [] } },
       ui: { notifications: { warn, info } },
     });
-    const renderHook = hooksMap.get("renderChatMessageHTML")!;
-    renderHook(privacyMsg, htmlRoot);
+    const playerRenderHook = hooksMap.get("renderChatMessageHTML")!;
+    playerRenderHook(privacyMsg, htmlRoot);
+    clickCb!({ target: pcApplyBtn, preventDefault: vi.fn(), stopPropagation: vi.fn() });
+    await new Promise((r) => setTimeout(r, 10));
+    expect(pcActor.system.attributes.hp.value).toBe(40);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("Ask the active GM"));
+
+    // Authoritative GM Apply on a `preMitigated: "false"` card routes raw typed instances through ActorPF DR (12 - DR 5 = 7 HP)
+    // and persists durable `appliedButtons`!
+    const gmHooksMap = new Map<string, (...args: unknown[]) => unknown>();
+    const gmHtmlRoot = {
+      dataset: {} as Record<string, string>,
+      addEventListener: (_t: string, fn: (ev: unknown) => void) => {
+        clickCb = fn;
+      },
+      querySelector: () => null,
+      querySelectorAll: () => [pcApplyBtn],
+    };
+    cacheGmAttackSnapshot("msg-pc-priv", {} as never, []);
+    registerPF1NextRuntime({
+      systemId: "pf1-next",
+      Hooks: { on: (name, fn) => gmHooksMap.set(name, fn) },
+      game: { user: { id: "gm-1", isGM: true, isActiveGM: true }, users: { activeGM: { id: "gm-1", isSelf: true } }, messages: [] },
+      canvas: { tokens: { get: (id) => (id === "tok-seelah" ? { id: "tok-seelah", actor: pcActor } : undefined), controlled: [] } },
+      ui: { notifications: { warn, info } },
+    });
+    const renderHook = gmHooksMap.get("renderChatMessageHTML")!;
+    renderHook(privacyMsg, gmHtmlRoot);
 
     clickCb!({ target: pcApplyBtn, preventDefault: vi.fn(), stopPropagation: vi.fn() });
     await new Promise((r) => setTimeout(r, 10));
@@ -3919,7 +3956,20 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
         game: {
           user: { id: "user-p1", isGM: false },
           users: { activeGM: { id: "user-gm" } },
-          socket: { emit: (_ch: string, payload: unknown) => emitted.push(payload) },
+          socket: {
+            emit: (_ch: string, payload: unknown) => {
+              emitted.push(payload);
+              const reqId = (payload as { requestId?: string })?.requestId;
+              if (reqId) {
+                queueMicrotask(() => {
+                  handleSpellActionReplySocketMessage(
+                    { eventType: "pf1NextSpellSaveRollReply", requestId: reqId, ok: true },
+                    "user-gm",
+                  );
+                });
+              }
+            },
+          },
         },
         canvas: {
           tokens: {
