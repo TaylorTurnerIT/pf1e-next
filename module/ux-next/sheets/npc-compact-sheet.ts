@@ -994,6 +994,7 @@ export interface NpcCompactActionCallbacks {
     readonly skipDialog: boolean;
   }) => void | Promise<void>;
   readonly onAdjustHp?: (params: { readonly delta: number }) => void | Promise<void>;
+  readonly onOpenHpAdjust?: () => void | Promise<void>;
   readonly onInspectStat?: (params: { readonly target: string }) => void | Promise<void>;
 }
 
@@ -1054,6 +1055,10 @@ export function createNpcCompactActionHandlers(
       const delta = Number(target.dataset?.delta ?? "0");
       if (!Number.isFinite(delta) || delta === 0 || !callbacks.onAdjustHp) return;
       return callbacks.onAdjustHp({ delta });
+    },
+    "open-npc-hp-adjust": () => {
+      if (!callbacks.onOpenHpAdjust) return;
+      return callbacks.onOpenHpAdjust();
     },
     "inspect-npc-stat": (_event, target) => {
       const statTarget = target.dataset?.target;

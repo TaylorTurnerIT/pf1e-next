@@ -53,7 +53,12 @@
           </div>
         {{else}}
           <div data-tooltip-extended="hit-points">
-            <h4 class="attribute-name box-title high">{{localize "PF1.Health.HitPoints.Label"}}</h4>
+            <h4 class="attribute-name box-title high">
+              <span>{{localize "PF1.Health.HitPoints.Label"}}</span>
+              {{#if @root.editable}}
+                <button type="button" class="pf1-next-hp-adjust-trigger" data-action="openHpAdjust" title="Tracked Damage &amp; Healing (± HP)" aria-label="Tracked Damage and Healing">± HP</button>
+              {{/if}}
+            </h4>
             <div class="attribute-value multiple">
               <span class="text-box direct allow-relative hp-current-input" name="system.attributes.hp.value" data-dtype="Number">{{system.attributes.hp.value}}</span>
               <span class="sep"> / </span>

@@ -15,6 +15,12 @@
 
 import { ALT_SHEET_DEFAULT_THEME } from "./alt-helpers.mjs";
 import {
+  HP_ADJUST_DAMAGE_TYPES,
+  formatTrackedHpAuditCard,
+  previewTrackedHpAdjustment,
+} from "../../combat-next/hp-adjustment.ts";
+import { extractActorDefenses } from "../../combat-next/target-defense-adapter.ts";
+import {
   ACTIVE_STANCES_FLAG_KEY,
   STANCE_SUBOPTIONS_FLAG_KEY,
   buildPipelineBundleFromActor,
@@ -1904,6 +1910,338 @@ export class AltDisbeliefTrackerAppPF extends HandlebarsApplicationMixin(Applica
       observerIds: ctx.batchTargetIds,
       ...(this.#rng === undefined ? {} : { rng: this.#rng }),
     });
+  }
+
+  static #onClose() {
+    this.close();
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Tracked Manual Damage & Healing Popover (± HP)                            */
+/* -------------------------------------------------------------------------- */
+
+export const HP_ADJUST_POPOVER_TEMPLATE = "systems/pf1-next/templates/ux-next/hp-adjust-popover.hbs";
+
+export class AltHpAdjustPopoverPF extends HandlebarsApplicationMixin(ApplicationV2) {
+  #actor;
+  #mode = "damage";
+  #amountInput = "";
+  #damageType = "untyped";
+  #resolveDefenses = true;
+  #isMagicalHealing = true;
+  #dualHeal = true;
+  #reason = "";
+  #busy = false;
+  #abortController = null;
+
+  constructor(actor, options = {}) {
+    const safeKey = String(actor?.uuid ?? actor?.id ?? "actor").replaceAll(/[^a-zA-Z0-9_-]/g, "_");
+    super({ ...options, id: options.id ?? `pf1alt-hp-adjust-${safeKey}` });
+    this.#actor = actor;
+    const defaultDualHeal = globalThis.game?.settings?.get?.("pf1", "dualHeal");
+    if (typeof defaultDualHeal === "boolean") this.#dualHeal = defaultDualHeal;
+  }
+
+  static DEFAULT_OPTIONS = {
+    classes: ["pf1-alt", "pf1-next-app", "pf1-next-hp-adjust-app"],
+    tag: "div",
+    window: {
+      title: "Adjust Hit Points",
+      resizable: false,
+      minimizable: false,
+    },
+    position: { width: 360, height: "auto" },
+    actions: {
+      setMode: AltHpAdjustPopoverPF.#onSetMode,
+      bumpAmount: AltHpAdjustPopoverPF.#onBumpAmount,
+      apply: AltHpAdjustPopoverPF.#onApply,
+      close: AltHpAdjustPopoverPF.#onClose,
+    },
+  };
+
+  static PARTS = {
+    body: {
+      template: HP_ADJUST_POPOVER_TEMPLATE,
+    },
+  };
+
+  #buildActorSnapshot() {
+    const actor = this.#actor;
+    const hp = actor?.system?.attributes?.hp ?? {};
+    const isNpc = String(actor?.type ?? "").toLowerCase() === "npc";
+    const extracted = actor ? extractActorDefenses(actor) : null;
+    const defenses = extracted
+      ? {
+          ...(extracted.dr.length > 0 ? { dr: extracted.dr } : {}),
+          ...(extracted.energyResistance.length > 0 ? { energyResistance: extracted.energyResistance } : {}),
+          ...(extracted.energyImmunity.length > 0 ? { energyImmunity: extracted.energyImmunity } : {}),
+          ...(extracted.energyVulnerability.length > 0 ? { energyVulnerability: extracted.energyVulnerability } : {}),
+          ...(extracted.hardness > 0 ? { hardness: extracted.hardness } : {}),
+          ...(extracted.isObject ? { isObject: true } : {}),
+        }
+      : undefined;
+
+    return {
+      actorId: String(actor?.id ?? ""),
+      name: String(actor?.name ?? "Actor"),
+      isNpc,
+      hpCurrent: Number(hp.value ?? 0),
+      hpMax: Number(hp.max ?? hp.value ?? 0),
+      hpTemp: Number(hp.temp ?? 0),
+      hpNonlethal: Number(hp.nonlethal ?? 0),
+      isBleeding: Boolean(actor?.statuses?.has?.("bleed")),
+      bleedAmount: Number(actor?.flags?.["pf1-next"]?.bleedAmount ?? 0),
+      dualHeal: this.#dualHeal,
+      defenses,
+    };
+  }
+
+  #computePreview(snapshot) {
+    const parsed = Number.parseInt(String(this.#amountInput ?? "").trim(), 10);
+    return previewTrackedHpAdjustment(snapshot, {
+      mode: this.#mode,
+      amount: parsed,
+      damageType: this.#damageType,
+      resolveDefenses: this.#mode === "damage" ? this.#resolveDefenses : false,
+      isMagicalHealing: this.#isMagicalHealing,
+      dualHeal: this.#dualHeal,
+      reason: this.#reason,
+    });
+  }
+
+  async _prepareContext() {
+    const snapshot = this.#buildActorSnapshot();
+    const preview = this.#computePreview(snapshot);
+    const applyLabels = {
+      damage: "Apply Damage",
+      heal: "Apply Healing",
+      nonlethal: "Apply Nonlethal",
+      "temp-hp": "Set Temp HP",
+    };
+    const thresholdBadge = preview.nonlethalTransition.conditionToApply === "unconscious"
+      ? "Warning: Nonlethal exceeds HP (Unconscious)"
+      : (preview.nonlethalTransition.conditionToApply === "staggered"
+          ? "Warning: Nonlethal equals HP (Staggered)"
+          : null);
+
+    return {
+      actorId: snapshot.actorId,
+      actorName: snapshot.name,
+      isDamage: this.#mode === "damage",
+      isHeal: this.#mode === "heal",
+      isNonlethal: this.#mode === "nonlethal",
+      isTempHp: this.#mode === "temp-hp",
+      showDamageOptions: this.#mode === "damage",
+      amountInput: this.#amountInput,
+      damageTypes: HP_ADJUST_DAMAGE_TYPES.map((dt) => ({
+        ...dt,
+        selected: dt.value === this.#damageType,
+      })),
+      resolveDefenses: this.#resolveDefenses,
+      isMagicalHealing: this.#isMagicalHealing,
+      dualHeal: this.#dualHeal,
+      reason: this.#reason,
+      preview,
+      showTempPreview: preview.before.temp !== preview.after.temp || preview.after.temp > 0,
+      showNonlethalPreview: preview.before.nonlethal !== preview.after.nonlethal || preview.after.nonlethal > 0,
+      thresholdBadge,
+      applyButtonLabel: applyLabels[this.#mode] ?? "Apply",
+    };
+  }
+
+  _onRender(context, options) {
+    super._onRender?.(context, options);
+    this.#abortController?.abort();
+    this.#abortController = new AbortController();
+    const signal = this.#abortController.signal;
+    const root = this.element;
+    if (!root) return;
+
+    const amountEl = root.querySelector('input[name="amount"]');
+    amountEl?.addEventListener("input", (ev) => {
+      this.#amountInput = String(ev.target?.value ?? "");
+      this.#syncPreviewDom();
+    }, { signal });
+    amountEl?.addEventListener("keydown", (ev) => {
+      if (ev.key !== "Enter") return;
+      ev.preventDefault();
+      void AltHpAdjustPopoverPF.#onApply.call(this);
+    }, { signal });
+
+    root.querySelector('select[name="damageType"]')?.addEventListener("change", (ev) => {
+      this.#damageType = String(ev.target?.value ?? "untyped");
+      this.#syncPreviewDom();
+    }, { signal });
+
+    root.querySelector('input[name="resolveDefenses"]')?.addEventListener("change", (ev) => {
+      this.#resolveDefenses = Boolean(ev.target?.checked);
+      this.#syncPreviewDom();
+    }, { signal });
+
+    root.querySelector('input[name="isMagicalHealing"]')?.addEventListener("change", (ev) => {
+      this.#isMagicalHealing = Boolean(ev.target?.checked);
+      this.#syncPreviewDom();
+    }, { signal });
+
+    root.querySelector('input[name="dualHeal"]')?.addEventListener("change", (ev) => {
+      this.#dualHeal = Boolean(ev.target?.checked);
+      this.#syncPreviewDom();
+    }, { signal });
+
+    root.querySelector('input[name="reason"]')?.addEventListener("input", (ev) => {
+      this.#reason = String(ev.target?.value ?? "");
+    }, { signal });
+  }
+
+  async close(options) {
+    this.#abortController?.abort();
+    this.#abortController = null;
+    return super.close(options);
+  }
+
+  #syncPreviewDom() {
+    const root = this.element;
+    if (!root) return;
+    const snapshot = this.#buildActorSnapshot();
+    const preview = this.#computePreview(snapshot);
+    const applyBtn = root.querySelector('[data-action="apply"]');
+    if (applyBtn) applyBtn.disabled = !preview.valid;
+    const previewBox = root.querySelector(".pf1-hp-adjust-preview");
+    if (!previewBox) return;
+    previewBox.classList.toggle("is-invalid", !preview.valid);
+    if (!preview.valid) {
+      previewBox.textContent = preview.validationError ?? "Enter a positive whole number.";
+      return;
+    }
+    const parts = [`HP ${preview.before.hp} → ${preview.after.hp} / ${preview.after.max}`];
+    if (preview.before.temp !== preview.after.temp || preview.after.temp > 0) {
+      parts.push(`Temp ${preview.before.temp} → ${preview.after.temp}`);
+    }
+    if (preview.before.nonlethal !== preview.after.nonlethal || preview.after.nonlethal > 0) {
+      parts.push(`NL ${preview.before.nonlethal} → ${preview.after.nonlethal}`);
+    }
+    if (preview.defenseSummary) parts.push(preview.defenseSummary);
+    if (preview.bleedCleared) parts.push("Stops active Bleed");
+    if (preview.nonlethalTransition.conditionToApply === "unconscious") parts.push("Unconscious");
+    else if (preview.nonlethalTransition.conditionToApply === "staggered") parts.push("Staggered");
+    previewBox.textContent = parts.join(" · ");
+  }
+
+  static #onSetMode(_event, target) {
+    const mode = target?.dataset?.mode;
+    if (mode !== "damage" && mode !== "heal" && mode !== "nonlethal" && mode !== "temp-hp") return;
+    this.#mode = mode;
+    this.render({ force: true });
+  }
+
+  static #onBumpAmount(_event, target) {
+    const delta = Math.trunc(Number(target?.dataset?.delta ?? 0));
+    if (!Number.isFinite(delta) || delta <= 0) return;
+    const cur = Math.trunc(Number(this.#amountInput || 0));
+    const next = (Number.isFinite(cur) && cur > 0 ? cur : 0) + delta;
+    this.#amountInput = String(next);
+    const inputEl = this.element?.querySelector?.('input[name="amount"]');
+    if (inputEl) inputEl.value = this.#amountInput;
+    this.#syncPreviewDom();
+  }
+
+  static async #onApply() {
+    if (this.#busy) return;
+    const actor = this.#actor;
+    const isGM = Boolean(globalThis.game?.user?.isGM);
+    if (!actor || (!isGM && actor.isOwner !== true)) {
+      globalThis.ui?.notifications?.warn?.("Only the GM or owner can adjust HP for this actor.");
+      return;
+    }
+
+    const snapshot = this.#buildActorSnapshot();
+    const preview = this.#computePreview(snapshot);
+    if (!preview.valid) {
+      globalThis.ui?.notifications?.warn?.(preview.validationError ?? "Enter a positive whole number.");
+      return;
+    }
+
+    this.#busy = true;
+    try {
+      switch (preview.mode) {
+        case "temp-hp":
+          if (preview.tempHpReplaced && typeof actor.update === "function") {
+            await actor.update({ "system.attributes.hp.temp": preview.after.temp });
+          }
+          break;
+        case "damage":
+          if (typeof actor.applyDamage === "function") {
+            await actor.applyDamage(preview.rawAmount, {
+              resolveDefenses: this.#resolveDefenses,
+              damageInstances: [{ amount: preview.rawAmount, damageType: preview.damageType }],
+            });
+          }
+          else if (typeof actor.update === "function") {
+            await actor.update({
+              "system.attributes.hp.value": preview.after.hp,
+              "system.attributes.hp.temp": preview.after.temp,
+            });
+          }
+          break;
+        case "heal":
+          if (typeof actor.applyDamage === "function") {
+            await actor.applyDamage(-preview.rawAmount, {
+              dualHeal: this.#dualHeal,
+              mundaneHealing: !this.#isMagicalHealing,
+            });
+          }
+          else if (typeof actor.update === "function") {
+            await actor.update({
+              "system.attributes.hp.value": preview.after.hp,
+              "system.attributes.hp.nonlethal": preview.after.nonlethal,
+            });
+          }
+          break;
+        case "nonlethal":
+          if (typeof actor.applyDamage === "function") {
+            await actor.applyDamage(preview.rawAmount, {
+              asNonlethal: true,
+              resolveDefenses: false,
+            });
+          }
+          else if (typeof actor.update === "function") {
+            await actor.update({
+              "system.attributes.hp.value": preview.after.hp,
+              "system.attributes.hp.nonlethal": preview.after.nonlethal,
+            });
+          }
+          break;
+      }
+
+      const gmPrivacyMode = globalThis.game?.settings?.get?.("pf1", "showNpcDcAndAc") !== "always";
+      const audit = formatTrackedHpAuditCard(snapshot, preview, { gmPrivacyMode, viewer: "gm" });
+      if (typeof ChatMessage !== "undefined" && typeof ChatMessage.create === "function") {
+        const whisper = audit.whisperToGmOnly && typeof ChatMessage.getWhisperRecipients === "function"
+          ? ChatMessage.getWhisperRecipients("GM").map((u) => (typeof u === "string" ? u : u?.id)).filter(Boolean)
+          : [];
+        await ChatMessage.create({
+          content: audit.html,
+          ...(whisper.length > 0 ? { whisper } : {}),
+          flags: {
+            "pf1-next": {
+              isHpAuditCard: true,
+              mode: preview.mode,
+              actorId: snapshot.actorId,
+            },
+          },
+        });
+      }
+
+      await this.close();
+    }
+    catch (err) {
+      console.error("pf1-next | Tracked HP adjustment failed:", err);
+      globalThis.ui?.notifications?.warn?.(`HP adjustment failed: ${err?.message ?? "unexpected error"}`);
+    }
+    finally {
+      this.#busy = false;
+    }
   }
 
   static #onClose() {

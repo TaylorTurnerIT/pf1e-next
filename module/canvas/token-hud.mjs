@@ -16,6 +16,7 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
   static DEFAULT_OPTIONS = {
     actions: {
       useItem: { handler: this._onUseItem, buttons: [0, 2] },
+      openHpAdjust: { handler: this._onOpenHpAdjust, buttons: [0] },
     },
   };
 
@@ -89,6 +90,7 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
     super._onRender(context, options);
 
     this.addQuickActions(this, this.element);
+    this.#addHpAdjustButton(this.element);
 
     // HACK: Add separator between buffs and conditions
     // This is to avoid need for replacing and syncing the entire HBS file
@@ -201,6 +203,49 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
       const item = actor.items.get(target.dataset.itemId);
       return item.sheet.render(true, { focus: true });
     }
+  }
+
+  /**
+   * Inject a compact `± HP` Tracked Damage & Healing trigger into the Token HUD for owned actors.
+   *
+   * @param {HTMLElement} html
+   */
+  #addHpAdjustButton(html) {
+    const actor = this.actor;
+    if (!actor || (!actor.isOwner && !globalThis.game?.user?.isGM)) return;
+    const rightCol = html?.querySelector?.(".col.right");
+    if (!rightCol || rightCol.querySelector('[data-action="openHpAdjust"]')) return;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "control-icon pf1-next-hud-hp-btn";
+    btn.dataset.action = "openHpAdjust";
+    btn.title = "Tracked Damage & Healing (± HP)";
+    btn.setAttribute("aria-label", "Tracked Damage and Healing");
+    btn.innerHTML = '<i class="fa-solid fa-heart-pulse"></i>';
+    rightCol.prepend(btn);
+  }
+
+  /**
+   * Open the PF1e-Next tracked Damage & Healing popover for the HUD's token actor.
+   *
+   * @this {TokenHUDPF}
+   */
+  static async _onOpenHpAdjust() {
+    const actor = this.actor;
+    if (!actor || (!actor.isOwner && !globalThis.game?.user?.isGM)) return;
+    const PopoverClass = globalThis.pf1?.applications?.actor?.AltHpAdjustPopoverPF;
+    if (typeof PopoverClass !== "function") return;
+    const safeKey = String(actor.uuid ?? actor.id ?? "actor").replaceAll(/[^a-zA-Z0-9_-]/g, "_");
+    const id = `pf1alt-hp-adjust-${safeKey}`;
+    const existing = globalThis.foundry?.applications?.instances?.get?.(id);
+    if (existing) {
+      if (typeof existing.bringToFront === "function") existing.bringToFront();
+      else existing.render?.({ force: true });
+      return;
+    }
+    const app = new PopoverClass(actor, { id });
+    app.render({ force: true });
   }
 
   /**

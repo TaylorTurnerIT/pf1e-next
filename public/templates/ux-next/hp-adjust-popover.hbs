@@ -1,0 +1,95 @@
+{{! PF1e-Next Tracked Manual Damage & Healing Popover (± HP) }}
+<section class="pf1-next-hp-adjust" data-actor-id="{{actorId}}">
+  <header class="pf1-hp-adjust-header">
+    <div class="pf1-hp-adjust-title">
+      <strong>{{actorName}}</strong>
+      <span class="pf1-hp-adjust-current">HP {{preview.before.hp}}/{{preview.before.max}}{{#if preview.before.temp}} (+{{preview.before.temp}} temp){{/if}}{{#if preview.before.nonlethal}} · {{preview.before.nonlethal}} NL{{/if}}</span>
+    </div>
+  </header>
+
+  <div class="pf1-hp-adjust-modes" role="tablist" aria-label="HP Adjustment Mode">
+    <button type="button" class="pf1-hp-mode-btn {{#if isDamage}}is-active{{/if}}" data-action="setMode" data-mode="damage" role="tab" aria-selected="{{#if isDamage}}true{{else}}false{{/if}}">Damage</button>
+    <button type="button" class="pf1-hp-mode-btn {{#if isHeal}}is-active{{/if}}" data-action="setMode" data-mode="heal" role="tab" aria-selected="{{#if isHeal}}true{{else}}false{{/if}}">Heal</button>
+    <button type="button" class="pf1-hp-mode-btn {{#if isNonlethal}}is-active{{/if}}" data-action="setMode" data-mode="nonlethal" role="tab" aria-selected="{{#if isNonlethal}}true{{else}}false{{/if}}">Nonlethal</button>
+    <button type="button" class="pf1-hp-mode-btn {{#if isTempHp}}is-active{{/if}}" data-action="setMode" data-mode="temp-hp" role="tab" aria-selected="{{#if isTempHp}}true{{else}}false{{/if}}">Temp HP</button>
+  </div>
+
+  <div class="pf1-hp-adjust-amount-row">
+    <label class="pf1-hp-field">
+      <span>Amount</span>
+      <input type="number" name="amount" min="1" step="1" value="{{amountInput}}" placeholder="0" autocomplete="off" />
+    </label>
+    <div class="pf1-hp-presets" role="group" aria-label="Quick Add">
+      <button type="button" class="pf1-hp-preset-btn" data-action="bumpAmount" data-delta="5">+5</button>
+      <button type="button" class="pf1-hp-preset-btn" data-action="bumpAmount" data-delta="10">+10</button>
+      <button type="button" class="pf1-hp-preset-btn" data-action="bumpAmount" data-delta="20">+20</button>
+    </div>
+  </div>
+
+  {{#if showDamageOptions}}
+    <div class="pf1-hp-adjust-options-row">
+      <label class="pf1-hp-field">
+        <span>Type</span>
+        <select name="damageType">
+          {{#each damageTypes}}
+            <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+          {{/each}}
+        </select>
+      </label>
+      <label class="pf1-hp-check">
+        <input type="checkbox" name="resolveDefenses" {{#if resolveDefenses}}checked{{/if}} />
+        <span>Apply DR/ER</span>
+      </label>
+    </div>
+  {{/if}}
+
+  {{#if isHeal}}
+    <div class="pf1-hp-adjust-options-row">
+      <label class="pf1-hp-check">
+        <input type="checkbox" name="isMagicalHealing" {{#if isMagicalHealing}}checked{{/if}} />
+        <span>Magical healing (stops Bleed)</span>
+      </label>
+      <label class="pf1-hp-check">
+        <input type="checkbox" name="dualHeal" {{#if dualHeal}}checked{{/if}} />
+        <span>Dual-heal Nonlethal</span>
+      </label>
+    </div>
+  {{/if}}
+
+  <div class="pf1-hp-adjust-reason-row">
+    <label class="pf1-hp-field">
+      <span>Source / Note (optional)</span>
+      <input type="text" name="reason" value="{{reason}}" placeholder="e.g. Falling, Trap, Potion, False Life" />
+    </label>
+  </div>
+
+  <div class="pf1-hp-adjust-preview {{#unless preview.valid}}is-invalid{{/unless}}">
+    {{#if preview.valid}}
+      <div class="pf1-hp-preview-main">
+        <span>HP <strong>{{preview.before.hp}}</strong> → <strong>{{preview.after.hp}}</strong> / {{preview.after.max}}</span>
+        {{#if showTempPreview}}
+          <span>· Temp {{preview.before.temp}} → <strong>{{preview.after.temp}}</strong></span>
+        {{/if}}
+        {{#if showNonlethalPreview}}
+          <span>· NL {{preview.before.nonlethal}} → <strong>{{preview.after.nonlethal}}</strong></span>
+        {{/if}}
+      </div>
+      {{#if preview.defenseSummary}}
+        <div class="pf1-hp-preview-note">{{preview.defenseSummary}}</div>
+      {{/if}}
+      {{#if preview.bleedCleared}}
+        <div class="pf1-hp-preview-badge is-good">Stops active Bleed</div>
+      {{/if}}
+      {{#if thresholdBadge}}
+        <div class="pf1-hp-preview-badge is-warn">{{thresholdBadge}}</div>
+      {{/if}}
+    {{else}}
+      <div class="pf1-hp-preview-note">{{preview.validationError}}</div>
+    {{/if}}
+  </div>
+
+  <footer class="pf1-hp-adjust-footer">
+    <button type="button" class="pf1-hp-cancel-btn" data-action="close">Cancel</button>
+    <button type="button" class="pf1-hp-apply-btn" data-action="apply" {{#unless preview.valid}}disabled{{/unless}}>{{applyButtonLabel}}</button>
+  </footer>
+</section>

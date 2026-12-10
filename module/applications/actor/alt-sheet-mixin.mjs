@@ -26,7 +26,7 @@ import {
   normalizeAltSheetConfig,
 } from "./alt-helpers.mjs";
 import { AltAttackDialogPF } from "./alt-attack-dialog.mjs";
-import { AltBuilderAppPF, AltInspectorAppPF, AltMetamagicAppPF } from "./alt-next-apps.mjs";
+import { AltBuilderAppPF, AltHpAdjustPopoverPF, AltInspectorAppPF, AltMetamagicAppPF } from "./alt-next-apps.mjs";
 import { AltNoteEditorPF } from "./alt-note-editor.mjs";
 import { AltSettingsEditorPF } from "./alt-settings.mjs";
 import { executeSpellCast } from "./alt-spell-bridge.mjs";
@@ -138,6 +138,7 @@ export const AltSheetMixin = (BaseClass) =>
         useItem: AltActorSheetBase.#onUseAltItem,
         openBuilder: AltActorSheetBase.#onOpenBuilder,
         openInspector: AltActorSheetBase.#onOpenInspector,
+        openHpAdjust: AltActorSheetBase.#onOpenHpAdjust,
         editImage: AltActorSheetBase.#onEditImage,
       },
     };
@@ -1392,5 +1393,14 @@ export const AltSheetMixin = (BaseClass) =>
       Hooks.callAll("pf1NextOpenInspector", this.actor);
       const id = `pf1alt-build-inspector-${sanitizeWindowKey(this.actor)}`;
       await openSingletonWindow(id, () => new AltInspectorAppPF(this.actor, { id }));
+    }
+
+    static async #onOpenHpAdjust() {
+      if (!this.actor?.isOwner && !globalThis.game?.user?.isGM) {
+        ui.notifications?.warn?.("Only the GM or owner can adjust HP for this actor.");
+        return;
+      }
+      const id = `pf1alt-hp-adjust-${sanitizeWindowKey(this.actor)}`;
+      await openSingletonWindow(id, () => new AltHpAdjustPopoverPF(this.actor, { id }));
     }
   };

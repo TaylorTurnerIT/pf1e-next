@@ -366,6 +366,128 @@
   }
 }
 
+/* Tracked Manual Damage & Healing Trigger + Popover (± HP) */
+.pf1-next-hp-adjust-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 0.35rem;
+  padding: 0.08rem 0.38rem;
+  border-radius: 4px;
+  border: 1px solid var(--pf1-next-border, rgba(128, 128, 128, 0.35));
+  background: var(--pf1-next-surface-2, rgba(128, 128, 128, 0.14));
+  color: inherit;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.pf1-next-hp-adjust-trigger:hover {
+  border-color: var(--pf1-next-accent, #5c8ab5);
+}
+
+.pf1-next-hp-adjust {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.65rem;
+  font-size: 0.84rem;
+}
+
+.pf1-hp-adjust-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.pf1-hp-adjust-current {
+  font-size: 0.76rem;
+  color: var(--pf1-next-text-muted, #9f9c93);
+}
+
+.pf1-hp-adjust-modes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.3rem;
+}
+
+.pf1-hp-mode-btn,
+.pf1-hp-preset-btn,
+.pf1-hp-cancel-btn,
+.pf1-hp-apply-btn {
+  padding: 0.3rem 0.45rem;
+  border-radius: 5px;
+  border: 1px solid var(--pf1-next-border, rgba(128, 128, 128, 0.35));
+  background: var(--pf1-next-surface-2, rgba(128, 128, 128, 0.12));
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.78rem;
+}
+
+.pf1-hp-mode-btn.is-active,
+.pf1-hp-apply-btn {
+  border-color: var(--pf1-next-accent, #5c8ab5);
+  background: rgba(92, 138, 181, 0.22);
+  font-weight: 600;
+}
+
+.pf1-hp-adjust-amount-row,
+.pf1-hp-adjust-options-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.pf1-hp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+  font-size: 0.74rem;
+}
+
+.pf1-hp-presets {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.pf1-hp-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.pf1-hp-adjust-preview {
+  padding: 0.45rem 0.55rem;
+  border-radius: 5px;
+  border: 1px solid var(--pf1-next-border, rgba(128, 128, 128, 0.3));
+  background: var(--pf1-next-surface-1, rgba(128, 128, 128, 0.08));
+  font-size: 0.78rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.pf1-hp-preview-badge.is-good {
+  color: #5ca87a;
+  font-weight: 600;
+}
+
+.pf1-hp-preview-badge.is-warn {
+  color: #d4894a;
+  font-weight: 600;
+}
+
+.pf1-hp-adjust-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pf1-next-stance-dock .pf1-next-stance-pill,
   .pf1-next-stance-dock .pf1-next-situational-trigger {
