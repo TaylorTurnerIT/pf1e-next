@@ -53,19 +53,34 @@ export function projectFigmentOpacityByUser(marker, users = []) {
 
 /**
  * Computes the minimal privacy-safe per-observer opacity projection (`{ [observerId]: 0.3 }`)
- * so players controlling multiple tokens dynamically see `0.3` ONLY while controlling a
- * disbelieving observer, with zero DCs, spell names, or Mind Blank metadata exposed.
+ * filtered strictly to non-GM player-owned observers so NPC/hidden observer IDs, DCs, and
+ * spell names NEVER leak onto public Tile flags (Master Spec v2.5 L7.1).
  *
  * @param {import("../../combat-next/figment-manager.ts").FigmentMarker} marker
+ * @param {Iterable<{ id: string, isGM?: boolean }>} [users]
  * @returns {Record<string, number>}
  */
-export function projectFigmentOpacityByObserver(marker) {
+export function projectFigmentOpacityByObserver(marker, users = []) {
   const byObserver = {};
   if (!marker || !marker.observers) return byObserver;
+  const userList = Array.from(users ?? []).filter((u) => u?.id);
+  const gmIds = new Set(userList.filter((u) => u.isGM).map((u) => String(u.id)));
+  const nonGmIds = new Set(userList.filter((u) => !u.isGM).map((u) => String(u.id)));
+  const hasUserDirectory = userList.length > 0;
+
   for (const [observerId, obs] of Object.entries(marker.observers)) {
-    if (obs?.beliefState === "disbelieved") {
-      byObserver[observerId] = DISBELIEVED_OPACITY;
-    }
+    if (obs?.beliefState !== "disbelieved") continue;
+    if (obs?.hidden === true) continue;
+    const owners = Array.isArray(obs?.ownerUserIds)
+      ? obs.ownerUserIds.map(String).filter(Boolean)
+      : [];
+    if (owners.length === 0) continue;
+    const hasNonGmPlayerOwner = owners.some((uid) => {
+      if (gmIds.has(uid)) return false;
+      return hasUserDirectory ? nonGmIds.has(uid) : true;
+    });
+    if (!hasNonGmPlayerOwner) continue;
+    byObserver[observerId] = DISBELIEVED_OPACITY;
   }
   return byObserver;
 }

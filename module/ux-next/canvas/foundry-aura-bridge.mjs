@@ -338,13 +338,22 @@ function sanitizeAuraRulesForActor(rules, emitterById, appList) {
     }
   }
   let hiddenRuleIdx = 0;
+  const hiddenSourceTagMap = new Map();
+  let hiddenSourceGroupIdx = 0;
   return rules.map((rule) => {
     const cloned = structuredClone(rule);
     if (cloned?.id && hiddenRuleIds.has(cloned.id)) {
       hiddenRuleIdx += 1;
+      const origSource = String(cloned.sourceTag ?? cloned.id);
+      let opaqueSource = hiddenSourceTagMap.get(origSource);
+      if (!opaqueSource) {
+        hiddenSourceGroupIdx += 1;
+        opaqueSource = `aura:hidden:${hiddenSourceGroupIdx}`;
+        hiddenSourceTagMap.set(origSource, opaqueSource);
+      }
       cloned.id = `aura:hidden:${hiddenRuleIdx}`;
       cloned.label = "Active Aura Effect";
-      cloned.sourceTag = "aura:hidden";
+      cloned.sourceTag = opaqueSource;
     }
     return cloned;
   });

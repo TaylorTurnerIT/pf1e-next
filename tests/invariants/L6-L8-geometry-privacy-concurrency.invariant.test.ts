@@ -16,32 +16,48 @@ import {
   resolveSpellCast,
 } from "../../module/combat-next/spell-resolver";
 import {
+  MAX_APPLIED_OPS,
   MAX_PRIVATE_GM_SNAPSHOTS,
   acquireGmWriterLease,
   bindPrePublicationSpellCapture,
+  buildCanonicalOpId,
+  buildNextAppliedOpsLedger,
   buildPrivateSnapshotKey,
   cacheGmSpellSnapshot,
   captureGmSpellSnapshotOnCreate,
+  checkAppliedOpsEligibility,
+  checkHiddenOpReceiptEligibility,
   clearGmSnapshotCache,
   clearGmWriterStateForTests,
+  clearLockStateForTests,
   clearPrePublicationCapturesForTests,
+  deferAfterLocks,
   evaluateCardAutomationEligibility,
   findPersistedGmSpellSnapshot,
   getLocalGmSessionId,
+  handlePF1NextChatAction,
   handlePF1NextSpellOrEnricherAction,
+  handleSpellActionReplySocketMessage,
   handleSpellAoECaptureReplySocketMessage,
   handleSpellAoECaptureSocketMessage,
   handleSpellSaveSocketMessage,
+  handleSpellSrSocketMessage,
+  hydrateNextCardForViewer,
   migrateLegacyGmSnapshots,
   persistPrivateGmSnapshot,
   pruneUnauthorizedChatButtons,
+  recomputeLiveDrPoolDamageForActor,
+  reconcileHiddenOpReceipt,
   recordHiddenOpReceipt,
   releaseGmWriterLease,
   requestPrePublicationSpellCapture,
   setLocalGmSessionIdForTests,
+  withActorLock,
+  withOrderedLocks,
 } from "../../module/ux-next/foundry-bindings";
-import { placeAndCaptureSpellTemplate } from "../../module/applications/actor/alt-spell-bridge.mjs";
-import { expectDefectWitness } from "./_defect-witness";
+import { commitSpellResources, executeSpellCast, placeAndCaptureSpellTemplate } from "../../module/applications/actor/alt-spell-bridge.mjs";
+import { projectFigmentOpacityByObserver } from "../../module/ux-next/canvas/foundry-figment-bridge.mjs";
+import { installFoundryModuleShims } from "./_foundry-stub";
 
 /**
  * Domains L6, L7 & L8 — Foundry v14 Geometry/Spreads, Zero-Wire Confidentiality,
@@ -95,7 +111,7 @@ describe("L6–L8 — Geometry, Zero-Wire Confidentiality & Concurrency Invarian
         viewer: "player",
         gmPrivacyMode: true,
       });
-      expectDefectWitness(vm.caster.id, "npc-caster", "Actor.secretBoss123", "L7.1-B");
+      expect(vm.caster.id).toBe("npc-caster");
     });
 
     it("[L7.1-C] pruneUnauthorizedChatButtons prunes turn-tick action buttons (pf1-next-stop-bleed) for non-owners", () => {
@@ -132,7 +148,7 @@ describe("L6–L8 — Geometry, Zero-Wire Confidentiality & Concurrency Invarian
         } as never,
       );
       const isHiddenOrRemoved = fakeBtn.removed || fakeBtn.hidden || fakeBtn.disabled;
-      expectDefectWitness(isHiddenOrRemoved, true, false, "L7.1-C");
+      expect(isHiddenOrRemoved).toBe(true);
     });
 
     it("pending-only SR button stays hidden when all targets have SR 0 (holding boundary)", () => {
@@ -970,6 +986,472 @@ describe("L6–L8 — Geometry, Zero-Wire Confidentiality & Concurrency Invarian
 
       clearPrePublicationCapturesForTests();
       clearGmWriterStateForTests();
+    });
+  });
+
+  describe("Wave 4 (L7.1.3–4 & L8) — Strict Allowlist Privacy, Sockets, Lock Hierarchy, Eviction-Safe opIds, Crash-Safe Escalation & Live DR", () => {
+    it("redacts hidden/SECRET targets unconditionally, strips NPC rawDamageParts labels/rolls/speaker, and filters Figment observer projections to player-owned observers", async () => {
+      const resolution = resolveSpellCast({
+        spellName: "Fireball",
+        spellLevel: 3,
+        caster: { id: "npc-lich", name: "Secret Lich", publicName: "Caster", casterLevel: 12, spellPenetrationBonus: 2, isNpc: true },
+        sr: false,
+        save: { type: "ref", dc: 21, effect: "half" },
+        damageParts: [{ amount: 30, damageType: "fire", label: "10d6 fire" }],
+        targets: [
+          { id: "tok-vis", name: "Valeros", disposition: "friendly", isNpc: false, hidden: false, saves: { fort: 5, ref: 5, will: 5 }, sr: 0 },
+          { id: "tok-sec", name: "Hidden Assassin", disposition: "secret", isNpc: true, hidden: true, saves: { fort: 5, ref: 5, will: 5 }, sr: 0 },
+        ],
+      });
+      // Even with gmPrivacyMode: false, players MUST NOT see hidden/SECRET targets!
+      const playerNoPrivacy = buildSpellChatCardViewModel(resolution, { viewer: "player", gmPrivacyMode: false });
+      expect(playerNoPrivacy.targets.map((t) => t.targetId)).toEqual(["tok-vis"]);
+
+      // NPC cast under privacy omits rawDamageParts.label, omits ChatMessage.rolls, and strips speaker.actor/token
+      const createdPayloads: Record<string, unknown>[] = [];
+      const npcCaster = {
+        id: "act-lich",
+        uuid: "Actor.act-lich",
+        name: "Secret Lich",
+        type: "npc",
+        isOwner: true,
+        items: [],
+        statuses: new Set(),
+        system: { abilities: { int: { total: 20 } } },
+      };
+      const spell = {
+        id: "sp-fb",
+        name: "Fireball",
+        type: "spell",
+        system: {
+          level: 3,
+          profile: "primary",
+          preparation: { value: 2, max: 2 },
+          actions: { a1: { save: { type: "ref", description: "Reflex half" }, damage: { parts: [{ formula: "10d6", types: ["fire"] }] } } },
+          getProfile: () => ({
+            id: "primary",
+            type: "spellcasting",
+            flags: { "pf1-next": { isSpellLike: false } },
+            system: { class: "wizard", kind: "arcane", ability: "int", cl: { total: 10 }, spellPreparationMode: "prepared" },
+          }),
+        },
+        update: vi.fn(async () => ({})),
+      };
+      await executeSpellCast({
+        actor: npcCaster,
+        spell,
+        isGM: true,
+        gmPrivacyMode: true,
+        skipTemplate: true,
+        targets: [],
+        rng: () => 0.5,
+        runtime: {
+          ChatMessage: {
+            getSpeaker: () => ({ actor: "act-lich", token: "tok-lich", alias: "Secret Lich" }),
+            create: vi.fn(async (data: Record<string, unknown>) => {
+              createdPayloads.push(data);
+              return { id: "msg-npc-priv", ...data };
+            }),
+          },
+          game: { user: { id: "u-gm", isGM: true, isActiveGM: true } },
+          ui: { notifications: { info: vi.fn(), warn: vi.fn() } },
+        },
+      });
+      expect(createdPayloads).toHaveLength(1);
+      const posted = createdPayloads[0]!;
+      expect(posted.rolls).toBeUndefined();
+      expect((posted.speaker as Record<string, unknown>)?.actor).toBeUndefined();
+      expect((posted.speaker as Record<string, unknown>)?.token).toBeUndefined();
+      const flags = (posted.flags as Record<string, Record<string, unknown>>)["pf1-next"]!;
+      const parts = flags.rawDamageParts as Array<Record<string, unknown>>;
+      expect(parts).toHaveLength(1);
+      expect(parts[0]).toEqual({ amount: 40, damageType: "fire" });
+      expect("label" in parts[0]!).toBe(false);
+
+      // Figment observer projection excludes NPC-only & hidden observers, keeping only non-GM player-owned observers
+      const proj = projectFigmentOpacityByObserver(
+        {
+          id: "fig-1",
+          observers: {
+            "tok-pc": { beliefState: "disbelieved", ownerUserIds: ["u-p1"], hidden: false },
+            "tok-npc": { beliefState: "disbelieved", ownerUserIds: ["u-gm"], hidden: false },
+            "tok-hidden-pc": { beliefState: "disbelieved", ownerUserIds: ["u-p1"], hidden: true },
+            "tok-unowned": { beliefState: "disbelieved", ownerUserIds: [], hidden: false },
+          },
+        } as never,
+        [{ id: "u-gm", isGM: true }, { id: "u-p1", isGM: false }],
+      );
+      expect(proj).toEqual({ "tok-pc": 0.3 });
+    });
+
+    it("surfaces 0-HP Absorb on finite DR pools, keeps Apply All resumable while saves/SR are pending, routes authenticated SR sockets, and guards monotonic DOM hydration", async () => {
+      clearGmSnapshotCache();
+      clearGmWriterStateForTests();
+      setLocalGmSessionIdForTests("gm-w4-sess");
+
+      // 1. 0-HP DR-pool Absorb button + inclusion in Apply All targetCount
+      const absorbRes = resolveSpellCast({
+        spellName: "Stone Call",
+        spellLevel: 2,
+        caster: { id: "pc-1", name: "Druid", casterLevel: 6, spellPenetrationBonus: 0, isNpc: false },
+        sr: false,
+        damageParts: [{ amount: 8, damageType: "bludgeoning" }],
+        targets: [
+          {
+            id: "tok-stone",
+            targetUuid: "Scene.s1.Token.tok-stone",
+            name: "Golem",
+            disposition: "hostile",
+            isNpc: true,
+            saves: { fort: 5, ref: 2, will: 2 },
+            sr: 0,
+            defenses: { dr: [{ id: "stoneskin", value: 10, bypassLogic: "or", bypassTraits: ["adamantine"], poolRemaining: 60 }] },
+          },
+        ],
+      });
+      const absorbVm = buildSpellChatCardViewModel(absorbRes, { viewer: "gm", gmPrivacyMode: true });
+      expect(absorbVm.targets[0]?.finalHpDamage).toBe(0);
+      expect(absorbVm.targets[0]?.canApplyDamage).toBe(true);
+      expect(absorbVm.targets[0]?.applyDamageLabel).toBe("Absorb");
+      expect(absorbVm.actions.applyAll?.targetCount).toBe(1);
+      expect(absorbVm.actions.applyAll?.label).toBe("Apply All (Absorb)");
+
+      // 2. Resumable Apply All: PC save still pending -> applies resolved NPC only, returns fullyApplied: false!
+      const mixedRes = resolveSpellCast({
+        spellName: "Fireball",
+        spellLevel: 3,
+        saveResolutionMode: "auto-npc-prompt-pc",
+        caster: { id: "pc-1", name: "Ezren", casterLevel: 6, spellPenetrationBonus: 0, isNpc: false },
+        sr: false,
+        save: { type: "ref", dc: 18, effect: "half" },
+        damageParts: [{ amount: 24, damageType: "fire" }],
+        targets: [
+          { id: "tok-orc", targetUuid: "Scene.s1.Token.tok-orc", name: "Orc", disposition: "hostile", isNpc: true, saves: { fort: 2, ref: 1, will: 1 }, sr: 0 },
+          { id: "tok-pc", targetUuid: "Scene.s1.Token.tok-pc", name: "Valeros", disposition: "friendly", isNpc: false, saves: { fort: 5, ref: 4, will: 2 }, sr: 0 },
+        ],
+      });
+      const orcApply = vi.fn(async () => ({}));
+      const pcApply = vi.fn(async () => ({}));
+      const gmRuntime: any = {
+        systemId: "pf1-next",
+        game: {
+          world: { id: "w4" },
+          user: { id: "u-gm", isGM: true, isActiveGM: true },
+          users: { activeGM: { id: "u-gm", isSelf: true }, get: (id: string) => ({ id, isGM: id === "u-gm" }) },
+          messages: { contents: [], get: () => null },
+          settings: { settings: new Set(["pf1.gmAttackSnapshots"]), get: () => ({}), set: async () => undefined },
+          socket: { emit: vi.fn() },
+        },
+        canvas: {
+          tokens: {
+            placeables: [
+              { id: "tok-orc", document: { id: "tok-orc", uuid: "Scene.s1.Token.tok-orc" }, actor: { id: "a-orc", uuid: "Actor.a-orc", name: "Orc", isOwner: true, applyDamage: orcApply } },
+              { id: "tok-pc", document: { id: "tok-pc", uuid: "Scene.s1.Token.tok-pc" }, actor: { id: "a-pc", uuid: "Actor.a-pc", name: "Valeros", isOwner: true, applyDamage: pcApply } },
+            ],
+          },
+        },
+        ui: { notifications: { info: vi.fn(), warn: vi.fn() } },
+      };
+      await cacheGmSpellSnapshot("msg-resume", mixedRes, gmRuntime);
+      const cardMsg = {
+        id: "msg-resume",
+        timestamp: 1000,
+        flags: { "pf1-next": { type: "spell-cast", gmPrivacyMode: true, authoringGmSessionId: "gm-w4-sess" } },
+      };
+      const partial = await handlePF1NextSpellOrEnricherAction(
+        { action: "pf1-next-apply-all-damage", targetId: null, targetUuid: null, attackIndex: null, value: null, ratio: 1, conditionId: null, duration: null },
+        cardMsg,
+        gmRuntime,
+      );
+      expect(partial.applied).toBe(true);
+      expect(partial.count).toBe(1);
+      expect(partial.pendingSaveCount).toBe(1);
+      expect(partial.fullyApplied).toBe(false);
+      expect(orcApply).toHaveBeenCalledTimes(1);
+      expect(pcApply).not.toHaveBeenCalled();
+
+      // 3. Authenticated pf1NextSpellSrRoll socket rejects canonical sceneId:tokenId conflict and sends reply with recipients!
+      const srPendingRes = {
+        ...mixedRes,
+        srApplies: true,
+        outcomes: mixedRes.outcomes.map((o) =>
+          o.targetId === "tok-orc"
+            ? {
+                ...o,
+                sr: { ...o.sr, status: "pending" as const, overcome: false, targetSr: 15 },
+                ...(o.targetState ? { targetState: { ...o.targetState, sr: 15 } } : {}),
+              }
+            : o,
+        ),
+      };
+      await cacheGmSpellSnapshot("msg-sr", srPendingRes, gmRuntime);
+      const srCard = {
+        id: "msg-sr",
+        author: { id: "u-p1" },
+        flags: { "pf1-next": { type: "spell-cast", gmPrivacyMode: true, authoringGmSessionId: "gm-w4-sess" } },
+        update: vi.fn(async () => ({})),
+      };
+      gmRuntime.game.messages.get = (id: string) => (id === "msg-sr" ? srCard : null);
+      gmRuntime.foundry = { applications: { handlebars: { renderTemplate: async () => "<div class='pf1-next-card'>ok</div>" } } };
+      // Conflicting targetUuid token ID must be rejected!
+      const conflictSr = await handleSpellSrSocketMessage(
+        { eventType: "pf1NextSpellSrRoll", requestId: "req-1", messageId: "msg-sr", targetId: "tok-orc", targetUuid: "Scene.s1.Token.tok-DIFFERENT" },
+        "u-p1",
+        gmRuntime,
+      );
+      expect(conflictSr).toBe(false);
+      // Matching request succeeds and emits reply to [senderId]!
+      const validSr = await handleSpellSrSocketMessage(
+        { eventType: "pf1NextSpellSrRoll", requestId: "req-2", messageId: "msg-sr", targetId: "tok-orc", targetUuid: "Scene.s1.Token.tok-orc" },
+        "u-p1",
+        gmRuntime,
+      );
+      expect(validSr).toBe(true);
+      expect(gmRuntime.game.socket.emit).toHaveBeenCalledWith(
+        "system.pf1-next",
+        expect.objectContaining({ eventType: "pf1NextSpellSrRollReply", requestId: "req-2", ok: true }),
+        { recipients: ["u-p1"] },
+      );
+
+      // 4. Monotonic DOM hydration: slow render #1 NEVER overwrites fast render #2!
+      let resolveSlow!: (s: string) => void;
+      const slowPromise = new Promise<string>((r) => {
+        resolveSlow = r;
+      });
+      let renderCall = 0;
+      const cardEl = { outerHTML: "<div class='pf1-next-card'>initial</div>" };
+      const rootEl = { querySelector: () => cardEl, querySelectorAll: () => [] };
+      const hydraRuntime: any = {
+        ...gmRuntime,
+        foundry: {
+          applications: {
+            handlebars: {
+              renderTemplate: () => {
+                renderCall += 1;
+                return renderCall === 1 ? slowPromise : Promise.resolve("<div class='pf1-next-card'>NEWER</div>");
+              },
+            },
+          },
+        },
+      };
+      const h1 = hydrateNextCardForViewer(cardMsg, rootEl, hydraRuntime);
+      const h2 = hydrateNextCardForViewer(cardMsg, rootEl, hydraRuntime);
+      expect(await h2).toBe(true);
+      expect(cardEl.outerHTML).toContain("NEWER");
+      resolveSlow("<div class='pf1-next-card'>STALE_OLDER</div>");
+      expect(await h1).toBe(false);
+      expect(cardEl.outerHTML).toContain("NEWER");
+
+      // Silence unused import check for handleSpellActionReplySocketMessage
+      expect(handleSpellActionReplySocketMessage({ eventType: "other" }, "u-gm")).toBe(false);
+      clearGmWriterStateForTests();
+    });
+
+    it("enforces L8 lock hierarchy, eviction-safe opIds, crash-safe condition escalation, hidden pending receipts, relative-delta rollback, live finite DR recomputation, and fail-closed ownership", async () => {
+      clearLockStateForTests();
+      clearGmSnapshotCache();
+      clearGmWriterStateForTests();
+
+      // 1. Lock order violation (`card` inside `actor`) + same-key re-entry rejected + deferAfterLocks runs after release!
+      const deferredEvents: string[] = [];
+      await withActorLock("actor:A", async () => {
+        deferAfterLocks(() => {
+          deferredEvents.push("deferred-ran");
+        });
+        await expect(withOrderedLocks({ cardMessageId: "msg-1" }, async () => undefined)).rejects.toThrow(/Lock order violation/i);
+        await expect(withActorLock("actor:A", async () => undefined)).rejects.toThrow(/re-entrancy violation/i);
+        expect(deferredEvents).toEqual([]);
+      });
+      await new Promise((r) => setTimeout(r, 10));
+      expect(deferredEvents).toEqual(["deferred-ran"]);
+
+      // 2. Eviction-safe appliedOps ledger (> 100 entries advances prunedBefore and rejects older retries)
+      let ledger = { ids: {} as Record<string, number>, prunedBefore: 0 };
+      for (let i = 1; i <= MAX_APPLIED_OPS + 5; i += 1) {
+        const opId = buildCanonicalOpId({ messageId: `m-${i}`, semanticAction: "apply-damage", attackIndex: null, targetStorageKey: "Actor.a1" });
+        ledger = buildNextAppliedOpsLedger(ledger, opId, i * 100);
+      }
+      expect(Object.keys(ledger.ids)).toHaveLength(MAX_APPLIED_OPS);
+      expect(ledger.prunedBefore).toBe(500);
+      expect(checkAppliedOpsEligibility(ledger, "m-1|apply-damage|-|Actor.a1|-", 100)).toEqual({
+        allowed: false,
+        reason: "pruned-before-window",
+      });
+      expect(checkAppliedOpsEligibility(ledger, "m-105|apply-damage|-|Actor.a1|-", 10500)).toEqual({
+        allowed: false,
+        reason: "duplicate-op",
+      });
+
+      // 3. Hidden-target fail-closed `"pending"` receipt + GM reconciliation + ZERO bytes written on hidden actor
+      let clientStore: Record<string, Record<string, unknown>> = {};
+      const gmStoreRuntime: any = {
+        systemId: "pf1-next",
+        game: {
+          world: { id: "w-hid" },
+          user: { id: "u-gm", isGM: true, isActiveGM: true },
+          settings: {
+            settings: new Set(["pf1.gmAttackSnapshots"]),
+            get: () => clientStore,
+            set: async (_ns: string, _k: string, val: Record<string, Record<string, unknown>>) => {
+              clientStore = val;
+            },
+          },
+        },
+      };
+      await recordHiddenOpReceipt("msg-h", "op-h1", { state: "pending", cardTimestamp: 2000, startedAt: 2000 }, gmStoreRuntime);
+      expect(checkHiddenOpReceiptEligibility("msg-h", "op-h1", 2000, gmStoreRuntime)).toEqual({
+        allowed: false,
+        reason: "pending-reconciliation",
+      });
+      const cleared = await reconcileHiddenOpReceipt("msg-h", "op-h1", "authorize-retry", gmStoreRuntime);
+      expect(cleared).toEqual({ reconciled: true, state: "cleared" });
+      expect(checkHiddenOpReceiptEligibility("msg-h", "op-h1", 2000, gmStoreRuntime).allowed).toBe(true);
+
+      // 4. Relative-delta resource rollback under withActorLock (concurrent spend between commit & rollback!)
+      let prepVal = 3;
+      const spell = {
+        id: "sp-1",
+        system: { preparation: { value: prepVal, max: 3 } },
+        update: vi.fn(async (patch: Record<string, number>) => {
+          prepVal = patch["system.preparation.value"]!;
+          spell.system.preparation.value = prepVal;
+        }),
+      };
+      const actor = { id: "wiz-rb", uuid: "Actor.wiz-rb", items: [] };
+      const tx = await commitSpellResources(actor, spell, { isAtWill: false, usesSpellPoints: false, isSpontaneous: false, effectiveSlotLevel: 3, activeRodId: null });
+      expect(prepVal).toBe(2);
+      // Simulate concurrent second cast spending another slot -> live balance is now 1!
+      prepVal = 1;
+      spell.system.preparation.value = 1;
+      // Rollback refunds exact +1 -> live becomes 2 (NOT stale prevVal 3!), and second rollback call is a no-op!
+      await tx.rollback();
+      expect(prepVal).toBe(2);
+      await tx.rollback();
+      expect(prepVal).toBe(2);
+
+      // 5. Live finite DR pool recomputation inside actor lock (Stoneskin dropped to 10 remaining -> absorbs ONLY 10!)
+      const stoneskinActor = {
+        id: "a-stone",
+        uuid: "Actor.a-stone",
+        name: "Stoneskin Tank",
+        isOwner: true,
+        pf1eNext: {
+          stage4: {
+            derived: {
+              defenses: {
+                dr: [{ id: "buff:stoneskin", value: 10, bypassLogic: "or", bypassTraits: ["adamantine"], poolMax: 100 }],
+              },
+            },
+          },
+        },
+        flags: { "pf1-next": { drPoolRemaining: { "buff:stoneskin": 10 } } },
+        system: { traits: { dr: { value: [] } } },
+      };
+      const liveDr = recomputeLiveDrPoolDamageForActor(stoneskinActor, {
+        rawHitParts: [{ amount: 25, damageType: "slashing" }],
+      });
+      expect(liveDr.recomputed).toBe(true);
+      expect(liveDr.finalHpDamage).toBe(15);
+      expect((liveDr.drPoolUpdates[0] as { absorbed?: number })?.absorbed).toBe(10);
+
+      // 6. Fail-closed ownership: actor without `isOwner: true` is rejected for non-GM!
+      const unownedApply = vi.fn();
+      const failClosedOutcome = await handlePF1NextChatAction(
+        { action: "applyDamageNext", targetId: "tok-un", targetUuid: null, attackIndex: null, value: 10, ratio: 1, conditionId: null, duration: null },
+        {
+          systemId: "pf1-next",
+          game: { user: { id: "u-p", isGM: false } },
+          canvas: { tokens: { get: () => ({ id: "tok-un", actor: { id: "a-un", name: "Unowned", applyDamage: unownedApply } }) } },
+        } as never,
+      );
+      expect(failClosedOutcome.applied).toBe(false);
+      expect(failClosedOutcome.unauthorizedCount).toBe(1);
+      expect(unownedApply).not.toHaveBeenCalled();
+
+      // 7. Crash-safe condition escalation: creates marked replacement FIRST, resumes predecessor cleanup without re-escalating!
+      const restoreShims = installFoundryModuleShims();
+      const opOrder: string[] = [];
+      let liveEffects: any[] = [
+        { id: "eff-shaken", statuses: new Set(["shaken"]), duration: { rounds: 3 }, flags: {} },
+      ];
+      const fakePf1 = (globalThis as Record<string, unknown>).pf1;
+      (globalThis as Record<string, unknown>).pf1 = {
+        registry: {
+          conditions: {
+            get: (id: string) => ({ id, name: id, track: id === "shaken" || id === "frightened" || id === "panicked" ? "fear" : null, statuses: new Set([id]) }),
+            trackedConditions: () => [["shaken", "frightened", "panicked"]],
+          },
+        },
+        documents: {
+          ActiveEffectPF: {
+            fromStatusEffect: async (id: string) => {
+              const obj: any = { id: `eff-${id}`, statuses: [id], duration: {}, flags: {} };
+              return {
+                statuses: new Set([id]),
+                updateSource: (patch: Record<string, unknown>) => Object.assign(obj, patch),
+                toObject: () => structuredClone(obj),
+              };
+            },
+          },
+        },
+      };
+      try {
+        // @ts-expect-error -- PF1 document .mjs module
+        const { ActorPF } = await import("../../module/documents/actor.mjs");
+        const fakeActor: any = {
+          id: "a-esc",
+          name: "Fighter",
+          statuses: new Set(["shaken"]),
+          get effects() {
+            return liveEffects;
+          },
+          getConditionImmunities: () => new Set(),
+          getNonAuraManagedStatuses: () => new Set(liveEffects.flatMap((e) => Array.from(e.statuses))),
+          _conditionToggleNotify: () => undefined,
+          createEmbeddedDocuments: vi.fn(async (_t: string, docs: any[]) => {
+            opOrder.push("create");
+            for (const d of docs) {
+              liveEffects.push({ ...d, statuses: new Set(d.statuses) });
+            }
+            return docs;
+          }),
+          deleteEmbeddedDocuments: vi.fn(async (_t: string, ids: string[]) => {
+            opOrder.push("delete");
+            liveEffects = liveEffects.filter((e) => !ids.includes(e.id));
+            return ids;
+          }),
+          update: vi.fn(async () => {
+            opOrder.push("update-receipt");
+            return {};
+          }),
+        };
+
+        await ActorPF.prototype.setConditions.call(
+          fakeActor,
+          { shaken: true },
+          { pf1: { escalate: true, appliedOpId: "op-esc-1", appliedOpsUpdate: { ids: { "op-esc-1": 5000 }, prunedBefore: 0 } } },
+        );
+        // MUST create marked replacement FIRST, then delete predecessor, then commit actor receipt!
+        expect(opOrder).toEqual(["create", "delete", "update-receipt"]);
+        expect(liveEffects.map((e) => e.id)).toEqual(["eff-frightened"]);
+        expect(liveEffects[0]?.flags?.["pf1-next"]?.appliedOpId).toBe("op-esc-1");
+
+        // Simulate crash AFTER create & BEFORE delete (both eff-shaken AND marked eff-frightened exist!):
+        // Retrying with the same appliedOpId MUST delete ONLY eff-shaken and NOT escalate to panicked!
+        liveEffects.push({ id: "eff-shaken", statuses: new Set(["shaken"]), duration: { rounds: 3 }, flags: {} });
+        opOrder.length = 0;
+        await ActorPF.prototype.setConditions.call(
+          fakeActor,
+          { shaken: true },
+          { pf1: { escalate: true, appliedOpId: "op-esc-1", appliedOpsUpdate: { ids: { "op-esc-1": 5000 }, prunedBefore: 0 } } },
+        );
+        expect(opOrder).toEqual(["delete", "update-receipt"]);
+        expect(liveEffects.map((e) => e.id)).toEqual(["eff-frightened"]);
+      } finally {
+        (globalThis as Record<string, unknown>).pf1 = fakePf1;
+        restoreShims();
+        clearLockStateForTests();
+      }
     });
   });
 });

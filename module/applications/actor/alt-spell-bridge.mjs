@@ -34,6 +34,7 @@ import {
   classifyMetamagicRodItem,
   matchesMetamagicRodName,
 } from "../../engine/metamagic-resolver.ts";
+import { getActorLockKey, withActorLock } from "../../ux-next/actor-lock.ts";
 import {
   SPELL_NEXT_CARD_TEMPLATE,
   cacheGmSpellSnapshot,
@@ -41,21 +42,6 @@ import {
   hasActiveGM,
   requestPrePublicationSpellCapture,
 } from "../../ux-next/foundry-bindings.ts";
-
-const SPELL_RESOURCE_COMMIT_QUEUE = new Map();
-
-function serializeActorResourceCommit(actorKey, task) {
-  if (!actorKey) return task();
-  const prev = SPELL_RESOURCE_COMMIT_QUEUE.get(actorKey) ?? Promise.resolve();
-  const next = prev.catch(() => null).then(task);
-  SPELL_RESOURCE_COMMIT_QUEUE.set(actorKey, next);
-  next.finally(() => {
-    if (SPELL_RESOURCE_COMMIT_QUEUE.get(actorKey) === next) {
-      SPELL_RESOURCE_COMMIT_QUEUE.delete(actorKey);
-    }
-  });
-  return next;
-}
 
 const CANONICAL_FEAR_SPELLS = new Set([
   "cause fear",
@@ -1151,13 +1137,36 @@ export function validateSpellCastResources(actor, spell, profile) {
 }
 
 /**
- * Commit spell slot/preparation and metamagic rod charge atomically, returning a `rollback()`
- * callback if post-commit chat creation fails.
+ * Commit spell slot/preparation and metamagic rod charge atomically, returning a one-shot
+ * relative-delta `rollback()` callback (Master Spec v2.5 L8: re-acquires `withActorLock`,
+ * re-reads live balance, and refunds exact `+delta` clamped to `max` — NEVER writes stale `prevVal`).
  */
 export async function commitSpellResources(actor, spell, profile, { skipRodDebit = false } = {}) {
   const undoOps = [];
   let rodDebited = false;
   let rodRemainingUses = null;
+  let rolledBack = false;
+  const actorLockKey = actor ? getActorLockKey(actor) : null;
+
+  const clampRefund = (liveVal, delta, maxVal) => {
+    const next = liveVal + delta;
+    return typeof maxVal === "number" && Number.isFinite(maxVal) && maxVal > 0
+      ? Math.min(maxVal, next)
+      : next;
+  };
+
+  const runUndoUnlocked = async () => {
+    if (rolledBack) return;
+    rolledBack = true;
+    for (let i = undoOps.length - 1; i >= 0; i -= 1) {
+      try {
+        await undoOps[i]();
+      }
+      catch {
+        // Best-effort rollback
+      }
+    }
+  };
 
   try {
     if (!profile.isAtWill) {
@@ -1188,11 +1197,17 @@ export async function commitSpellResources(actor, spell, profile, { skipRodDebit
             && typeof profile.spellbook.profileItem.system?.spellPoints?.value === "number"
             && typeof profile.spellbook.profileItem.update === "function"
           ) {
-            const prevSp = profile.spellbook.profileItem.system.spellPoints.value;
+            const spDoc = profile.spellbook.profileItem;
+            const prevSp = spDoc.system.spellPoints.value;
             const nextSp = Math.max(0, prevSp - spCost);
-            await profile.spellbook.profileItem.update({ "system.spellPoints.value": nextSp });
-            if (prevSp !== nextSp) {
-              undoOps.push(async () => profile.spellbook.profileItem.update({ "system.spellPoints.value": prevSp }));
+            const delta = prevSp - nextSp;
+            await spDoc.update({ "system.spellPoints.value": nextSp });
+            if (delta > 0) {
+              undoOps.push(async () => {
+                const live = Number(spDoc.system?.spellPoints?.value ?? nextSp);
+                const maxSp = Number(spDoc.system?.spellPoints?.max);
+                await spDoc.update({ "system.spellPoints.value": clampRefund(live, delta, maxSp) });
+              });
             }
           }
           else if (
@@ -1203,9 +1218,15 @@ export async function commitSpellResources(actor, spell, profile, { skipRodDebit
             const path = `system.attributes.spells.spellbooks.${profile.spellbook.bookId}.spellPoints.value`;
             const prevSp = profile.spellbook.legacyBook.spellPoints.value;
             const nextSp = Math.max(0, prevSp - spCost);
+            const delta = prevSp - nextSp;
             await actor.update({ [path]: nextSp });
-            if (prevSp !== nextSp) {
-              undoOps.push(async () => actor.update({ [path]: prevSp }));
+            if (delta > 0) {
+              undoOps.push(async () => {
+                const liveBook = actor?.system?.attributes?.spells?.spellbooks?.[profile.spellbook.bookId];
+                const live = Number(liveBook?.spellPoints?.value ?? nextSp);
+                const maxSp = Number(liveBook?.spellPoints?.max);
+                await actor.update({ [path]: clampRefund(live, delta, maxSp) });
+              });
             }
           }
         }
@@ -1215,13 +1236,28 @@ export async function commitSpellResources(actor, spell, profile, { skipRodDebit
         if (slotInfo && typeof slotInfo.entry?.value === "number") {
           const prevVal = slotInfo.entry.value;
           const nextVal = Math.max(0, prevVal - 1);
+          const delta = prevVal - nextVal;
           if (slotInfo.sourceType === "item" && typeof slotInfo.doc?.update === "function") {
             await slotInfo.doc.update({ [slotInfo.path]: nextVal });
-            undoOps.push(async () => slotInfo.doc.update({ [slotInfo.path]: prevVal }));
+            if (delta > 0) {
+              undoOps.push(async () => {
+                const liveEntry = getSlotEntryForLevel(profile.spellbook, profile.effectiveSlotLevel)?.entry;
+                const live = Number(liveEntry?.value ?? nextVal);
+                const maxSlots = Number(liveEntry?.max);
+                await slotInfo.doc.update({ [slotInfo.path]: clampRefund(live, delta, maxSlots) });
+              });
+            }
           }
           else if (typeof actor?.update === "function") {
             await actor.update({ [slotInfo.path]: nextVal });
-            undoOps.push(async () => actor.update({ [slotInfo.path]: prevVal }));
+            if (delta > 0) {
+              undoOps.push(async () => {
+                const liveEntry = getSlotEntryForLevel(profile.spellbook, profile.effectiveSlotLevel)?.entry;
+                const live = Number(liveEntry?.value ?? nextVal);
+                const maxSlots = Number(liveEntry?.max);
+                await actor.update({ [slotInfo.path]: clampRefund(live, delta, maxSlots) });
+              });
+            }
           }
         }
         else if (typeof spell?.addCharges === "function") {
@@ -1232,13 +1268,26 @@ export async function commitSpellResources(actor, spell, profile, { skipRodDebit
       else if (typeof spell?.system?.preparation?.value === "number") {
         const prevPrep = spell.system.preparation.value;
         const nextPrep = Math.max(0, prevPrep - 1);
+        const delta = prevPrep - nextPrep;
         if (typeof spell.update === "function") {
           await spell.update({ "system.preparation.value": nextPrep });
-          undoOps.push(async () => spell.update({ "system.preparation.value": prevPrep }));
+          if (delta > 0) {
+            undoOps.push(async () => {
+              const live = Number(spell.system?.preparation?.value ?? nextPrep);
+              const maxPrep = Number(spell.system?.preparation?.max);
+              await spell.update({ "system.preparation.value": clampRefund(live, delta, maxPrep) });
+            });
+          }
         }
         else if (typeof actor?.updateEmbeddedDocuments === "function" && spell.id) {
           await actor.updateEmbeddedDocuments("Item", [{ _id: spell.id, "system.preparation.value": nextPrep }]);
-          undoOps.push(async () => actor.updateEmbeddedDocuments("Item", [{ _id: spell.id, "system.preparation.value": prevPrep }]));
+          if (delta > 0) {
+            undoOps.push(async () => {
+              const live = Number(spell.system?.preparation?.value ?? nextPrep);
+              const maxPrep = Number(spell.system?.preparation?.max);
+              await actor.updateEmbeddedDocuments("Item", [{ _id: spell.id, "system.preparation.value": clampRefund(live, delta, maxPrep) }]);
+            });
+          }
         }
       }
     }
@@ -1249,15 +1298,28 @@ export async function commitSpellResources(actor, spell, profile, { skipRodDebit
       if (rodDoc) {
         const prevUses = Number(rodDoc.system?.uses?.value ?? rodDoc.system?.uses?.max ?? 1);
         const nextUses = Math.max(0, prevUses - 1);
+        const delta = prevUses - nextUses;
         if (typeof rodDoc.update === "function") {
           await rodDoc.update({ "system.uses.value": nextUses });
-          undoOps.push(async () => rodDoc.update({ "system.uses.value": prevUses }));
+          if (delta > 0) {
+            undoOps.push(async () => {
+              const live = Number(rodDoc.system?.uses?.value ?? nextUses);
+              const maxUses = Number(rodDoc.system?.uses?.max);
+              await rodDoc.update({ "system.uses.value": clampRefund(live, delta, maxUses) });
+            });
+          }
           rodDebited = true;
           rodRemainingUses = nextUses;
         }
         else if (typeof actor?.updateEmbeddedDocuments === "function" && rodDoc.id) {
           await actor.updateEmbeddedDocuments("Item", [{ _id: rodDoc.id, "system.uses.value": nextUses }]);
-          undoOps.push(async () => actor.updateEmbeddedDocuments("Item", [{ _id: rodDoc.id, "system.uses.value": prevUses }]));
+          if (delta > 0) {
+            undoOps.push(async () => {
+              const live = Number(rodDoc.system?.uses?.value ?? nextUses);
+              const maxUses = Number(rodDoc.system?.uses?.max);
+              await actor.updateEmbeddedDocuments("Item", [{ _id: rodDoc.id, "system.uses.value": clampRefund(live, delta, maxUses) }]);
+            });
+          }
           rodDebited = true;
           rodRemainingUses = nextUses;
         }
@@ -1265,15 +1327,8 @@ export async function commitSpellResources(actor, spell, profile, { skipRodDebit
     }
   }
   catch (err) {
-    // Roll back any partial debit immediately
-    for (let i = undoOps.length - 1; i >= 0; i -= 1) {
-      try {
-        await undoOps[i]();
-      }
-      catch {
-        // Best-effort rollback
-      }
-    }
+    // Partial debit failure happens while the caller already holds the actor lock -> run unlocked immediately
+    await runUndoUnlocked();
     throw err;
   }
 
@@ -1281,13 +1336,12 @@ export async function commitSpellResources(actor, spell, profile, { skipRodDebit
     rodDebited,
     rodRemainingUses,
     rollback: async () => {
-      for (let i = undoOps.length - 1; i >= 0; i -= 1) {
-        try {
-          await undoOps[i]();
-        }
-        catch {
-          // Best-effort rollback
-        }
+      if (rolledBack) return;
+      if (actorLockKey) {
+        await withActorLock(actorLockKey, runUndoUnlocked);
+      }
+      else {
+        await runUndoUnlocked();
       }
     },
   };
@@ -1825,10 +1879,6 @@ export async function executeSpellCast({
     rawPublicCaster = "Caster";
   }
   const casterPublicName = rawPublicCaster === "Target" ? "Caster" : rawPublicCaster;
-  const casterIdentityRedacted = Boolean(
-    profile.casterIsNpc
-    && (casterTokenHidden || casterPublicName !== String(actor?.name ?? "Caster")),
-  );
 
   // 5. Resolve spell cast via pure TS engine
   const resolution = resolveSpellCast({
@@ -1900,11 +1950,11 @@ export async function executeSpellCast({
     return { blocked: true, reason: "render-failed", error: err };
   }
 
-  // 7. Serialize re-validation + atomic commit per actor so concurrent casts never double-spend!
-  const actorCommitKey = String(actor?.uuid ?? actor?.id ?? "");
+  // 7. Serialize re-validation + atomic commit per actor via canonical `withActorLock` so concurrent casts never double-spend!
+  const actorCommitKey = actor ? getActorLockKey(actor) : null;
   let resourceTx;
   try {
-    const commitOutcome = await serializeActorResourceCommit(actorCommitKey, async () => {
+    const commitOutcome = await withActorLock(actorCommitKey, async () => {
       const recheck = validateSpellCastResources(actor, spell, profile);
       if (!recheck.ok) {
         return { blocked: true, reason: recheck.reason };
@@ -2004,6 +2054,15 @@ export async function executeSpellCast({
   const visibleTargetIdSet = new Set(visibleTargetRefs.map((ref) => ref.id));
   const publicExcludedTargetIds = selectiveExcluded.filter((id) => visibleTargetIdSet.has(String(id)));
   const omitNpcCasterStats = resolvedPrivacy && profile.casterIsNpc;
+  // Strict allowlist public serializer (Master Spec v2.5 L7.1): under omitNpcCasterStats,
+  // copy ONLY `{ amount, damageType }` with ZERO formula `label`, omit `ChatMessage.rolls`,
+  // and strip `speaker.actor` / `speaker.token`!
+  const publicRawDamageParts = omitNpcCasterStats
+    ? rolledDamage.parts.map((p) => ({
+        amount: Math.max(0, Math.floor(p.amount)),
+        damageType: p.damageType,
+      }))
+    : rolledDamage.parts;
   const publicDamageFormulaLabel = omitNpcCasterStats && rolledDamage.parts.length > 0
     ? rolledDamage.parts.map((p) => `${Math.max(0, Math.floor(p.amount))} ${p.damageType}`).join(" + ")
     : rolledDamage.formulaLabel;
@@ -2015,7 +2074,7 @@ export async function executeSpellCast({
     spellId: profile.spellId,
     spellName: profile.spellName,
     ...(omitNpcCasterStats ? {} : { casterActorUuid: actor?.uuid ?? null }),
-    rawDamageParts: rolledDamage.parts,
+    rawDamageParts: publicRawDamageParts,
     saveSpec: profile.saveSpec && !omitNpcCasterStats
       ? profile.saveSpec
       : (profile.saveSpec ? { type: profile.saveSpec.type, effect: profile.saveSpec.effect, persistent: Boolean(profile.saveSpec.persistent) } : null),
@@ -2044,7 +2103,7 @@ export async function executeSpellCast({
         : profile.spellContext,
       sr: profile.sr,
       ...(profile.saveSpec && !omitNpcCasterStats ? { save: profile.saveSpec } : {}),
-      rawDamageParts: rolledDamage.parts,
+      rawDamageParts: publicRawDamageParts,
       conditions: profile.conditions,
       effectUuid: profile.effectUuid,
       effectLabel: profile.effectLabel,
@@ -2127,14 +2186,14 @@ export async function executeSpellCast({
       const baseSpeaker = typeof ChatMsg.getSpeaker === "function"
         ? ChatMsg.getSpeaker({ actor })
         : { alias: actor?.name ?? "Caster" };
-      const speaker = omitNpcCasterStats && casterIdentityRedacted
+      const speaker = omitNpcCasterStats
         ? { alias: casterPublicName }
-        : (omitNpcCasterStats ? { ...baseSpeaker, alias: casterPublicName } : baseSpeaker);
+        : baseSpeaker;
       const messageData = {
         ...(reservedMessageId ? { _id: reservedMessageId } : {}),
         speaker,
         content: htmlContent,
-        ...(rolledDamage.rolls.length > 0 ? { rolls: rolledDamage.rolls } : {}),
+        ...(!omitNpcCasterStats && rolledDamage.rolls.length > 0 ? { rolls: rolledDamage.rolls } : {}),
         flags: { "pf1-next": publicFlags },
       };
       if (typeof ChatMsg.applyMode === "function") {

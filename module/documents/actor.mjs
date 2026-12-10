@@ -2208,6 +2208,52 @@ export class ActorPF extends foundry.documents.Actor {
     const isInteractive = context.pf1?.interactive === true;
     const explicitEscalate = context.pf1?.escalate;
     const allowFearEscalation = context.pf1?.allowFearEscalation !== false;
+    const appliedOpId = typeof context.pf1?.appliedOpId === "string" && context.pf1.appliedOpId.length > 0
+      ? context.pf1.appliedOpId
+      : null;
+    const appliedOpsUpdate = context.pf1?.appliedOpsUpdate && typeof context.pf1.appliedOpsUpdate === "object"
+      ? context.pf1.appliedOpsUpdate
+      : null;
+
+    // Master Spec v2.5 L8: Crash-Safe Condition Escalation Retry Resume!
+    // If a prior attempt crashed AFTER creating the marked replacement ActiveEffect with `appliedOpId`
+    // and BEFORE deleting recorded predecessors or committing the Actor `appliedOps` receipt,
+    // resume cleanup of ONLY the recorded predecessor IDs and commit the receipt without re-escalating!
+    if (appliedOpId) {
+      const existingMarked = Array.from(this.effects ?? []).filter(
+        (ae) => ae?.flags?.["pf1-next"]?.appliedOpId === appliedOpId,
+      );
+      if (existingMarked.length > 0) {
+        const predecessorIds = new Set();
+        const resumedResult = {};
+        for (const eff of existingMarked) {
+          const recorded = eff?.flags?.["pf1-next"]?.escalationPredecessorIds;
+          if (Array.isArray(recorded)) {
+            for (const pid of recorded) {
+              if (typeof pid === "string" && pid.length > 0 && pid !== eff.id) {
+                predecessorIds.add(pid);
+              }
+            }
+          }
+          for (const st of eff.statuses ?? []) {
+            resumedResult[st] = true;
+          }
+        }
+        const liveEffectIds = new Set(Array.from(this.effects ?? [], (e) => e?.id).filter(Boolean));
+        const stillExistingPredecessors = Array.from(predecessorIds).filter((id) => liveEffectIds.has(id));
+        if (stillExistingPredecessors.length > 0 && typeof this.deleteEmbeddedDocuments === "function") {
+          const deleteContext = foundry.utils.deepClone(context);
+          deleteContext.pf1 ??= Object.create(null);
+          deleteContext.pf1.updateConditionTracks = false;
+          await this.deleteEmbeddedDocuments("ActiveEffect", stillExistingPredecessors, deleteContext);
+        }
+        if (appliedOpsUpdate && typeof this.update === "function") {
+          await this.update({ "flags.pf1-next.appliedOps": appliedOpsUpdate });
+        }
+        return resumedResult;
+      }
+    }
+
     const immunities = this.getConditionImmunities();
 
     // Master Spec v2.5 L2.6: resolve token-scoped spatial immunities & immunity stripping
@@ -2473,21 +2519,34 @@ export class ActorPF extends foundry.documents.Actor {
       }
     }
 
-    // Perform updates
-    // Inform update handlers they don't need to do work
+    // Perform updates — Master Spec v2.5 L8 Crash-Safe Condition Escalation:
+    // 1. Stamp `appliedOpId` + recorded predecessor IDs onto replacement ActiveEffects.
+    // 2. Create replacement ActiveEffects FIRST (so crash mid-operation never drops condition or re-escalates).
+    // 3. Delete ONLY the recorded predecessor IDs.
+    // 4. Commit Actor `appliedOps` receipt.
     context.pf1 ??= Object.create(null);
     context.pf1.updateConditionTracks = false;
 
-    if (toDelete.length) {
-      const deleteContext = foundry.utils.deepClone(context);
-      // Prevent double render
-      if (context.trender && toCreate.length) deleteContext.render = false;
-      // Without await the deletions may not happen at all, presumably due to race condition, if AEs are also created.
-      await this.deleteEmbeddedDocuments("ActiveEffect", toDelete, context);
+    if (appliedOpId && toCreate.length > 0) {
+      for (const aeData of toCreate) {
+        aeData.flags ??= {};
+        aeData.flags["pf1-next"] ??= {};
+        aeData.flags["pf1-next"].appliedOpId = appliedOpId;
+        aeData.flags["pf1-next"].escalationPredecessorIds = [...toDelete];
+      }
     }
+
     if (toCreate.length) {
       const createContext = foundry.utils.deepClone(context);
+      if (context.trender && toDelete.length) createContext.render = false;
       await this.createEmbeddedDocuments("ActiveEffect", toCreate, createContext);
+    }
+    if (toDelete.length) {
+      const deleteContext = foundry.utils.deepClone(context);
+      await this.deleteEmbeddedDocuments("ActiveEffect", toDelete, deleteContext);
+    }
+    if (appliedOpsUpdate && typeof this.update === "function") {
+      await this.update({ "flags.pf1-next.appliedOps": appliedOpsUpdate });
     }
 
     this._conditionToggleNotify(conditions);
@@ -2670,9 +2729,17 @@ export class ActorPF extends foundry.documents.Actor {
       }
     }
 
+    const appliedOpsUpdate = options.appliedOpsUpdate && typeof options.appliedOpsUpdate === "object"
+      ? options.appliedOpsUpdate
+      : null;
+
     if (value === 0) {
       if (nextDrPoolFlag && this.isOwner && typeof this.update === "function") {
-        await this.update({ "flags.pf1-next.drPoolRemaining": nextDrPoolFlag, ...staleDrPoolDeletes });
+        await this.update({
+          "flags.pf1-next.drPoolRemaining": nextDrPoolFlag,
+          ...staleDrPoolDeletes,
+          ...(appliedOpsUpdate ? { "flags.pf1-next.appliedOps": appliedOpsUpdate } : {}),
+        });
       }
       console.warn("Attempting to apply 0 damage.");
       return false;
@@ -2793,6 +2860,9 @@ export class ActorPF extends foundry.documents.Actor {
     if (nextDrPoolFlag) {
       updateData["flags.pf1-next.drPoolRemaining"] = nextDrPoolFlag;
       Object.assign(updateData, staleDrPoolDeletes);
+    }
+    if (appliedOpsUpdate) {
+      updateData["flags.pf1-next.appliedOps"] = appliedOpsUpdate;
     }
 
     // Track Regeneration suppression when lethal damage of a suppressing type (e.g. fire/acid for a Troll) lands

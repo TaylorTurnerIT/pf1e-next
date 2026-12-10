@@ -1881,7 +1881,7 @@ export class AltDisbeliefTrackerAppPF extends HandlebarsApplicationMixin(Applica
       if (marker && this.#placeableDoc && typeof this.#placeableDoc.update === "function") {
         const users = Array.from(globalThis.game?.users ?? []);
         const opacityByUser = projectFigmentOpacityByUser(marker, users);
-        const opacityByObserver = projectFigmentOpacityByObserver(marker);
+        const opacityByObserver = projectFigmentOpacityByObserver(marker, users);
         await this.#placeableDoc.update({
           "flags.pf1-next.isFigmentMarker": true,
           "flags.pf1-next.figmentMarkerId": marker.id,

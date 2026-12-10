@@ -34,7 +34,12 @@ import {
   computeContextualSaveDeltaForActor,
 } from "../combat-next/target-defense-adapter";
 import type { SaveKey } from "../engine/types";
-import { serializeSpellCardMutation } from "./actor-lock";
+import {
+  getActorLockKey,
+  serializeSpellCardMutation,
+  withCardLock,
+  withOrderedLocks,
+} from "./actor-lock";
 import {
   evaluateCardAutomationEligibility,
   getLocalGmSessionId,
@@ -45,6 +50,7 @@ import {
 import {
   DAMAGE_NEXT_CARD_TEMPLATE,
   SPELL_NEXT_CARD_TEMPLATE,
+  buildCanonicalOpId,
   buildChatButtonKey,
   cacheGmSpellSnapshot,
   findPersistedGmSpellSnapshot,
@@ -52,7 +58,9 @@ import {
   hydrateAttackCardForViewer,
   isAutoHiddenTargetMutationAllowed,
   isGmPrivacyEnforced,
+  isHydrationGenerationCurrent,
   isParentMessageDeleted,
+  nextHydrationGeneration,
   pruneUnauthorizedChatButtons,
   readMessageRecords,
   readPrivateAppliedButtons,
@@ -740,7 +748,11 @@ export async function hydrateNextCardForViewer(
     viewer: "gm",
     gmPrivacyMode: Boolean(pf1Flags.gmPrivacyMode),
   });
+  const hydrationGen = nextHydrationGeneration(messageId);
   const renderedHtml = await renderTemplate(SPELL_NEXT_CARD_TEMPLATE, gmVm as unknown as Record<string, unknown>);
+  if (!isHydrationGenerationCurrent(messageId, hydrationGen)) {
+    return false;
+  }
   const container = htmlRoot as { querySelector?: (sel: string) => { outerHTML: string } | null } | null;
   const existingCard = container?.querySelector?.(".pf1-next-card");
   if (existingCard) {
@@ -771,12 +783,127 @@ function getActorSaveBonus(actor: unknown, saveType: SaveKey): number {
   return Math.trunc(Number(sys?.attributes?.savingThrows?.[saveType]?.total ?? 0) || 0);
 }
 
+interface PendingSpellActionReply {
+  readonly requestId: string;
+  readonly expectedGmId: string;
+  readonly expectedEventType: "pf1NextSpellSaveRollReply" | "pf1NextSpellSrRollReply";
+  readonly resolve: (res: { readonly ok: boolean; readonly reason?: string }) => void;
+  readonly timer: ReturnType<typeof setTimeout> | null;
+}
+
+const OUTSTANDING_SPELL_ACTION_REPLIES = new Map<string, PendingSpellActionReply>();
+
+function parseCanonicalSceneTokenPair(uuid: string | null | undefined): { sceneId: string; tokenId: string } | null {
+  if (!uuid || typeof uuid !== "string") return null;
+  const m = /^Scene\.([^.]+)\.Token\.([^.]+)$/.exec(uuid.trim());
+  if (!m) return null;
+  return { sceneId: m[1]!, tokenId: m[2]! };
+}
+
+function hasTargetRefConflict(
+  requestedTargetId: string | null | undefined,
+  requestedTargetUuid: string | null | undefined,
+  storedTargetId: string,
+  storedTargetUuid: string | null | undefined,
+): boolean {
+  const reqPair = parseCanonicalSceneTokenPair(requestedTargetUuid);
+  const storedPair = parseCanonicalSceneTokenPair(storedTargetUuid);
+  if (requestedTargetId && reqPair && reqPair.tokenId !== requestedTargetId) {
+    return true;
+  }
+  if (requestedTargetUuid && storedTargetUuid) {
+    if (reqPair && storedPair) {
+      if (reqPair.sceneId !== storedPair.sceneId || reqPair.tokenId !== storedPair.tokenId) {
+        return true;
+      }
+    } else if (requestedTargetUuid !== storedTargetUuid) {
+      return true;
+    }
+  }
+  if (reqPair && reqPair.tokenId !== storedTargetId) {
+    return true;
+  }
+  return false;
+}
+
+export function handleSpellActionReplySocketMessage(
+  data: unknown,
+  senderId: string | undefined,
+): boolean {
+  if (!data || typeof data !== "object") return false;
+  const msg = data as { eventType?: string; requestId?: string; ok?: boolean; reason?: string };
+  if (
+    (msg.eventType !== "pf1NextSpellSaveRollReply" && msg.eventType !== "pf1NextSpellSrRollReply")
+    || !msg.requestId
+  ) {
+    return false;
+  }
+  const pending = OUTSTANDING_SPELL_ACTION_REPLIES.get(msg.requestId);
+  if (!pending || pending.expectedEventType !== msg.eventType) return false;
+  if (!senderId || senderId !== pending.expectedGmId) return false;
+  OUTSTANDING_SPELL_ACTION_REPLIES.delete(msg.requestId);
+  if (pending.timer) clearTimeout(pending.timer);
+  pending.resolve({ ok: msg.ok === true, ...(typeof msg.reason === "string" ? { reason: msg.reason } : {}) });
+  return true;
+}
+
+function emitAuthenticatedSpellActionRequest(params: {
+  readonly eventType: "pf1NextSpellSaveRoll" | "pf1NextSpellSrRoll";
+  readonly replyEventType: "pf1NextSpellSaveRollReply" | "pf1NextSpellSrRollReply";
+  readonly payload: Record<string, unknown>;
+  readonly runtime: FoundryRuntimeAdapter;
+  readonly awaitReply?: boolean;
+  readonly timeoutMs?: number;
+}): Promise<{ readonly sent: boolean; readonly ok?: boolean; readonly reason?: string }> {
+  const { runtime } = params;
+  const activeGmId = runtime.game?.users?.activeGM?.id ?? null;
+  const socket = runtime.game?.socket
+    ?? (globalThis as { game?: { socket?: { emit?: (ch: string, d: unknown, opts?: Record<string, unknown>, ack?: () => void) => void } } }).game?.socket;
+  if (!socket || typeof socket.emit !== "function") {
+    return Promise.resolve({ sent: false, ok: false, reason: "socket-unavailable" });
+  }
+  const channel = `system.${runtime.game?.system?.id ?? runtime.systemId}`;
+  const requestId = generateOpaqueToken("spreq", runtime);
+  const fullPayload = { eventType: params.eventType, requestId, ...params.payload };
+  const emitOpts = activeGmId ? { recipients: [activeGmId] } : undefined;
+
+  if (!params.awaitReply || !activeGmId) {
+    if (emitOpts) {
+      socket.emit(channel, fullPayload, emitOpts, () => undefined);
+    } else {
+      socket.emit(channel, fullPayload);
+    }
+    return Promise.resolve({ sent: true });
+  }
+
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => {
+      OUTSTANDING_SPELL_ACTION_REPLIES.delete(requestId);
+      resolve({ sent: true, ok: false, reason: "reply-timeout" });
+    }, Math.max(50, Math.floor(Number(params.timeoutMs ?? 4000))));
+    if (typeof (timer as { unref?: () => void }).unref === "function") {
+      (timer as { unref: () => void }).unref();
+    }
+    OUTSTANDING_SPELL_ACTION_REPLIES.set(requestId, {
+      requestId,
+      expectedGmId: activeGmId,
+      expectedEventType: params.replyEventType,
+      resolve: (r) => resolve({ sent: true, ok: r.ok, reason: r.reason }),
+      timer,
+    });
+    socket.emit!(channel, fullPayload, emitOpts, () => {
+      // Transport relay ack only — never resolves the action!
+    });
+  });
+}
+
 /**
  * Authoritative GM-side socket handler for quiet in-place PC saving throws clicked by
  * non-author players on GM-cast spell cards.
- * - Resolves the stored pending row FIRST and rejects mismatched `targetId` / `targetUuid`.
+ * - Uses Wave 3B's `recipients` + authenticated `requestId` reply contract.
+ * - Resolves the stored pending row FIRST and rejects canonical `sceneId:tokenId` conflicts.
  * - Verifies target actor ownership strictly against the stored row's actor.
- * - Generates authoritative d20 rolls on the GM client for non-GM senders (ignoring any client-forged dice or bonuses).
+ * - Generates authoritative d20 rolls on the GM client for non-GM senders.
  */
 export async function handleSpellSaveSocketMessage(
   data: unknown,
@@ -787,6 +914,7 @@ export async function handleSpellSaveSocketMessage(
   if (!data || typeof data !== "object") return false;
   const msg = data as {
     eventType?: string;
+    requestId?: string;
     messageId?: string;
     targetId?: string;
     targetUuid?: string | null;
@@ -799,14 +927,23 @@ export async function handleSpellSaveSocketMessage(
   }
 
   const sender = senderId ? runtime.game?.users?.get?.(senderId) : null;
-  if (!sender) return false;
+  if (!sender || !senderId) return false;
   const senderIsGm = Boolean((sender as { isGM?: boolean }).isGM);
+  const channel = `system.${runtime.game?.system?.id ?? runtime.systemId}`;
+  const sendReply = (ok: boolean, reason?: string): void => {
+    if (!msg.requestId) return;
+    runtime.game?.socket?.emit?.(
+      channel,
+      { eventType: "pf1NextSpellSaveRollReply", requestId: msg.requestId, ok, ...(reason ? { reason } : {}) },
+      { recipients: [senderId] },
+    );
+  };
 
-  // Validate explicit dice only if provided; non-GM senders ALWAYS use GM-generated rolls below
   if (
     msg.natural !== undefined
     && (typeof msg.natural !== "number" || !Number.isInteger(msg.natural) || msg.natural < 1 || msg.natural > 20)
   ) {
+    sendReply(false, "invalid-natural");
     return false;
   }
   if (
@@ -818,6 +955,7 @@ export async function handleSpellSaveSocketMessage(
       || msg.persistentNatural > 20
     )
   ) {
+    sendReply(false, "invalid-persistent-natural");
     return false;
   }
 
@@ -827,7 +965,7 @@ export async function handleSpellSaveSocketMessage(
   const ownerLevel = (globalThis as { CONST?: { DOCUMENT_OWNERSHIP_LEVELS?: { OWNER?: number } } }).CONST?.DOCUMENT_OWNERSHIP_LEVELS?.OWNER ?? 3;
 
   const exec = await withExclusiveGmWriter(runtime, () =>
-    serializeSpellCardMutation(messageId, async () => {
+    withCardLock(messageId, async () => {
       const chatMsg = (runtime.game?.messages?.get?.(messageId)
         ?? readMessageRecords(runtime).find((m) => m.id === messageId)) as MessageLikeRecord | undefined;
       if (!chatMsg) return false;
@@ -853,10 +991,10 @@ export async function handleSpellSaveSocketMessage(
         ?? resolveSpellReplayFromMessage(pf1Flags, runtime);
       if (!resolution) return false;
 
-      // 1. Resolve the stored pending outcome row FIRST; reject any `targetId` / `targetUuid` mismatch!
+      // 1. Resolve the stored pending outcome row FIRST; reject any canonical `sceneId:tokenId` conflict!
       const storedOutcome = resolution.outcomes.find((o) => o.targetId === requestedTargetId);
       if (!storedOutcome) return false;
-      if (requestedTargetUuid && storedOutcome.targetUuid && storedOutcome.targetUuid !== requestedTargetUuid) {
+      if (hasTargetRefConflict(requestedTargetId, requestedTargetUuid, storedOutcome.targetId, storedOutcome.targetUuid)) {
         return false;
       }
       if (!storedOutcome.sr.overcome || storedOutcome.save?.status !== "pending") {
@@ -914,7 +1052,105 @@ export async function handleSpellSaveSocketMessage(
       return persistUpdatedSpellCard(chatMsg, updated, runtime);
     }),
   );
-  return exec.executed ? exec.result : false;
+  const ok = exec.executed ? exec.result : false;
+  sendReply(ok, ok ? undefined : (exec.executed ? "save-rejected" : exec.reason));
+  return ok;
+}
+
+/**
+ * Authoritative GM-side socket handler for non-GM Spell Resistance checks (`pf1NextSpellSrRoll`,
+ * Master Spec v2.5 L7.1): validates server-supplied sender, caster ownership, stored pending SR row,
+ * canonical `sceneId:tokenId`, rolls authoritative GM d20, and replies via `recipients` + `requestId`.
+ */
+export async function handleSpellSrSocketMessage(
+  data: unknown,
+  senderId: string | undefined,
+  runtime: FoundryRuntimeAdapter,
+): Promise<boolean> {
+  if (!isActiveGmRuntime(runtime)) return false;
+  if (!data || typeof data !== "object") return false;
+  const msg = data as {
+    eventType?: string;
+    requestId?: string;
+    messageId?: string;
+    targetId?: string | null;
+    targetUuid?: string | null;
+  };
+  if (msg.eventType !== "pf1NextSpellSrRoll" || !msg.messageId) return false;
+
+  const sender = senderId ? runtime.game?.users?.get?.(senderId) : null;
+  if (!sender || !senderId) return false;
+  const senderIsGm = Boolean((sender as { isGM?: boolean }).isGM);
+  const ownerLevel = (globalThis as { CONST?: { DOCUMENT_OWNERSHIP_LEVELS?: { OWNER?: number } } }).CONST?.DOCUMENT_OWNERSHIP_LEVELS?.OWNER ?? 3;
+  const channel = `system.${runtime.game?.system?.id ?? runtime.systemId}`;
+  const sendReply = (ok: boolean, reason?: string): void => {
+    if (!msg.requestId) return;
+    runtime.game?.socket?.emit?.(
+      channel,
+      { eventType: "pf1NextSpellSrRollReply", requestId: msg.requestId, ok, ...(reason ? { reason } : {}) },
+      { recipients: [senderId] },
+    );
+  };
+
+  const messageId = msg.messageId;
+  const requestedTargetId = typeof msg.targetId === "string" && msg.targetId.trim() ? msg.targetId.trim() : null;
+  const requestedTargetUuid = typeof msg.targetUuid === "string" && msg.targetUuid.trim() ? msg.targetUuid.trim() : null;
+
+  const exec = await withExclusiveGmWriter(runtime, () =>
+    withCardLock(messageId, async () => {
+      const chatMsg = (runtime.game?.messages?.get?.(messageId)
+        ?? readMessageRecords(runtime).find((m) => m.id === messageId)) as MessageLikeRecord | undefined;
+      if (!chatMsg) return false;
+
+      const pf1Flags = chatMsg.flags?.["pf1-next"];
+      if (!pf1Flags || pf1Flags.type !== "spell-cast") return false;
+
+      const localSnapshot = findPersistedGmSpellSnapshot(messageId, runtime);
+      const eligibility = evaluateCardAutomationEligibility({
+        messageFlags: pf1Flags,
+        hasLocalSnapshot: Boolean(localSnapshot),
+        runtime,
+      });
+      if (!eligibility.allowed) return false;
+
+      const resolution = localSnapshot
+        ?? (pf1Flags.resolution && typeof pf1Flags.resolution === "object"
+          ? (pf1Flags.resolution as SpellCastResolution)
+          : null);
+      if (!resolution) return false;
+
+      // Verify sender owns the caster (or is card author / GM)
+      const msgAuthorId = typeof chatMsg.author === "string" ? chatMsg.author : (chatMsg.author?.id ?? chatMsg.user ?? null);
+      const casterUuid = typeof pf1Flags.casterActorUuid === "string" ? pf1Flags.casterActorUuid : null;
+      const casterDoc = casterUuid && typeof runtime.fromUuidSync === "function"
+        ? (runtime.fromUuidSync(casterUuid) as { testUserPermission?: (u: unknown, lvl: number) => boolean; ownership?: Record<string, number> } | null)
+        : null;
+      const ownsCaster = senderIsGm
+        || (msgAuthorId !== null && msgAuthorId === senderId)
+        || (casterDoc
+          ? (typeof casterDoc.testUserPermission === "function"
+              ? casterDoc.testUserPermission(sender, ownerLevel)
+              : Number(casterDoc.ownership?.[senderId] ?? 0) >= ownerLevel)
+          : false);
+      if (!ownsCaster) return false;
+
+      const pendingRow = requestedTargetId
+        ? resolution.outcomes.find((o) => o.targetId === requestedTargetId && o.sr.status === "pending")
+        : resolution.outcomes.find((o) => o.sr.status === "pending");
+      if (!pendingRow) return false;
+      if (hasTargetRefConflict(requestedTargetId, requestedTargetUuid, pendingRow.targetId, pendingRow.targetUuid)) {
+        return false;
+      }
+
+      const nat = await rollD20Natural(runtime);
+      const updated = applyTargetSrRoll(resolution, pendingRow.targetId, nat, { autoResolveSave: false });
+      if (updated === resolution) return false;
+      return persistUpdatedSpellCard(chatMsg, updated, runtime);
+    }),
+  );
+  const ok = exec.executed ? exec.result : false;
+  sendReply(ok, ok ? undefined : (exec.executed ? "sr-rejected" : exec.reason));
+  return ok;
 }
 
 /**
@@ -989,7 +1225,7 @@ export async function handlePF1NextSpellOrEnricherAction(
       return { applied: false, count: 0 };
     }
     const actorRec = rollingActor as { name?: string; isOwner?: boolean };
-    if (actorRec.isOwner === false) {
+    if (!isGM && actorRec.isOwner !== true) {
       notify?.warn?.(`Only the GM or owner can roll saves for ${actorRec.name ?? "this actor"}.`);
       return { applied: false, count: 0, unauthorizedCount: 1 };
     }
@@ -1001,7 +1237,7 @@ export async function handlePF1NextSpellOrEnricherAction(
     const canEditCardDirectly = isGM || Boolean(msgAuthorId && runtime.game?.user?.id && msgAuthorId === runtime.game.user.id);
 
     // Non-author Player rolling on ANY GM-authored spell card (private OR non-private):
-    // pre-flight check active GM connection, then emit authorized socket request (GM rolls d20 authoritatively!)
+    // pre-flight check active GM connection, then emit authorized socket request with `recipients` + `requestId`!
     if (!canEditCardDirectly && msgFlags?.type === "spell-cast" && msgId) {
       if (!hasActiveGM(runtime)) {
         notify?.warn?.("No active GM is currently connected to resolve this saving throw.");
@@ -1011,13 +1247,16 @@ export async function handlePF1NextSpellOrEnricherAction(
         notify?.warn?.("Place or select your character's token on the active scene before rolling this save.");
         return { applied: false, count: 0 };
       }
-      const socket = runtime.game?.socket ?? (globalThis as { game?: { socket?: { emit?: (ch: string, d: unknown) => void } } }).game?.socket;
-      const channel = `system.${runtime.game?.system?.id ?? runtime.systemId}`;
-      socket?.emit?.(channel, {
+      await emitAuthenticatedSpellActionRequest({
         eventType: "pf1NextSpellSaveRoll",
-        messageId: msgId,
-        targetId: targetTokenId,
-        targetUuid: targetTokenUuid,
+        replyEventType: "pf1NextSpellSaveRollReply",
+        payload: {
+          messageId: msgId,
+          targetId: targetTokenId,
+          targetUuid: targetTokenUuid,
+        },
+        runtime,
+        awaitReply: false,
       });
       notify?.info?.(`Saving throw request sent to GM for ${actorRec.name ?? "Target"}.`);
       return { applied: true, count: 1 };
@@ -1159,7 +1398,8 @@ export async function handlePF1NextSpellOrEnricherAction(
     return { applied: true, count: exec.result.count, updatedCard: true };
   }
 
-  // 3. GM Batch Apply All Resolved Spell Damage (serialized with per-target Apply, forwards regen parts & finite pools, keeps hidden receipts private!)
+  // 3. GM Batch Apply All Resolved Spell Damage (strict card -> sorted actors lock order, canonical opIds,
+  // live finite-DR recomputation, resumable when saves/SR still pending, hidden receipts strictly private!)
   if (payload.action === "pf1-next-apply-all-damage") {
     if (!isGM) {
       notify?.warn?.("Only the GM can batch-apply spell damage to all targets.");
@@ -1175,11 +1415,21 @@ export async function handlePF1NextSpellOrEnricherAction(
       return { applied: false, count: 0 };
     }
     const allowAutoHidden = isAutoHiddenTargetMutationAllowed(runtime);
+    const cardTimestamp = Number((message as { timestamp?: number } | null)?.timestamp ?? Date.now()) || Date.now();
+    const preResolution = getSpellResolution();
+    const targetActorKeys: string[] = [];
+    if (preResolution) {
+      for (const o of preResolution.outcomes) {
+        const found = resolveTokenByRef(o.targetId, o.targetUuid, runtime);
+        if (found?.actor) targetActorKeys.push(getActorLockKey(found.actor));
+      }
+    }
+
     const exec = await withExclusiveGmWriter(runtime, () =>
-      serializeSpellCardMutation(msgId, async () => {
+      withOrderedLocks({ cardMessageId: msgId, actorKeys: targetActorKeys }, async () => {
         const resolution = getSpellResolution();
         if (!resolution) {
-          return { missing: true, totalAppliedTargets: 0, skippedHiddenCount: 0 };
+          return { missing: true, totalAppliedTargets: 0, skippedHiddenCount: 0, pendingSaveCount: 0, pendingSrCount: 0 };
         }
         const gmPrivacyActive = msgFlags?.gmPrivacyMode !== false;
         const publicAppliedMap = (msgFlags?.appliedButtons ?? {}) as Record<string, boolean>;
@@ -1188,9 +1438,18 @@ export async function handlePF1NextSpellOrEnricherAction(
         const newlyAppliedPrivateKeys: Record<string, boolean> = {};
         let totalAppliedTargets = 0;
         let skippedHiddenCount = 0;
+        let pendingSaveCount = 0;
+        let pendingSrCount = 0;
 
         for (const outcome of resolution.outcomes) {
-          if (outcome.save?.status === "pending" || outcome.sr.status === "pending") continue;
+          if (outcome.sr.status === "pending") {
+            pendingSrCount += 1;
+            continue;
+          }
+          if (outcome.save?.status === "pending") {
+            pendingSaveCount += 1;
+            continue;
+          }
           const drPoolUpdates = (outcome.damage?.poolUpdates ?? [])
             .filter((u) => u.kind === "dr" && Number(u.absorbed ?? 0) > 0) as unknown as readonly Record<string, unknown>[];
           if (outcome.finalHpDamage <= 0 && drPoolUpdates.length === 0) continue;
@@ -1212,6 +1471,20 @@ export async function handlePF1NextSpellOrEnricherAction(
           const preMitigatedParts = (outcome.damage?.partBreakdowns ?? [])
             .filter((p) => p.finalDamage > 0)
             .map((p) => ({ damageType: p.damageType, finalAmount: p.finalDamage }));
+          const foundTok = resolveTokenByRef(outcome.targetId, outcome.targetUuid, runtime);
+          const actorRec = foundTok?.actor as { uuid?: string; id?: string } | undefined;
+          const targetStorageKey = String(actorRec?.uuid ?? actorRec?.id ?? outcome.targetUuid ?? outcome.targetId);
+          const opId = msgId
+            ? buildCanonicalOpId({
+                messageId: msgId,
+                semanticAction: "apply-damage",
+                attackIndex: null,
+                targetStorageKey,
+              })
+            : null;
+          const saveContext = outcome.save && (outcome.save.status === "pass" || outcome.save.status === "fail")
+            ? { saveType: outcome.save.saveType, saveEffect: outcome.save.effect, result: outcome.save.status }
+            : undefined;
 
           const res = await handlePF1NextChatAction(
             {
@@ -1223,8 +1496,13 @@ export async function handlePF1NextSpellOrEnricherAction(
               ratio: 1,
               conditionId: null,
               duration: null,
+              isSpellOrSupernatural: true,
+              ...(saveContext ? { saveContext } : {}),
+              ...(outcome.rawDamageParts.length > 0 ? { rawHitParts: outcome.rawDamageParts } : {}),
               ...(preMitigatedParts.length > 0 ? { preMitigatedParts } : {}),
               ...(drPoolUpdates.length > 0 ? { drPoolUpdates } : {}),
+              ...(opId ? { opId, messageId: msgId, cardTimestamp, isHiddenOrSecret } : {}),
+              _locksHeld: true,
             },
             runtime,
           );
@@ -1255,7 +1533,7 @@ export async function handlePF1NextSpellOrEnricherAction(
             // Non-fatal
           }
         }
-        return { missing: false, totalAppliedTargets, skippedHiddenCount };
+        return { missing: false, totalAppliedTargets, skippedHiddenCount, pendingSaveCount, pendingSrCount };
       }),
     );
 
@@ -1276,10 +1554,19 @@ export async function handlePF1NextSpellOrEnricherAction(
     if (batchResult.totalAppliedTargets === 0 && batchResult.skippedHiddenCount === 0) {
       notify?.info?.("No pending target damage remaining to apply.");
     }
-    return { applied: batchResult.totalAppliedTargets > 0, count: batchResult.totalAppliedTargets };
+    const fullyApplied = batchResult.pendingSaveCount === 0
+      && batchResult.pendingSrCount === 0
+      && batchResult.skippedHiddenCount === 0;
+    return {
+      applied: batchResult.totalAppliedTargets > 0,
+      count: batchResult.totalAppliedTargets,
+      pendingSaveCount: batchResult.pendingSaveCount,
+      pendingSrCount: batchResult.pendingSrCount,
+      fullyApplied,
+    };
   }
 
-  // 4. Caster Spell Resistance Check (`pf1-next-sr`) — strictly pending targets only!
+  // 4. Caster Spell Resistance Check (`pf1-next-sr`) — strictly pending targets only; non-GM routes over authorized socket!
   if (payload.action === "pf1-next-sr") {
     const resolution = getSpellResolution();
     const replayCaster = (msgFlags?.spellReplay as SpellReplayPayload | undefined)?.caster;
@@ -1287,6 +1574,27 @@ export async function handlePF1NextSpellOrEnricherAction(
       notify?.warn?.("Only the GM can roll Spell Resistance checks for hidden NPC casters.");
       return { applied: false, count: 0, unauthorizedCount: 1 };
     }
+
+    if (!isGM && msgFlags?.type === "spell-cast" && msgId) {
+      if (!hasActiveGM(runtime)) {
+        notify?.warn?.("No active GM is currently connected to resolve Spell Resistance.");
+        return { applied: false, count: 0 };
+      }
+      await emitAuthenticatedSpellActionRequest({
+        eventType: "pf1NextSpellSrRoll",
+        replyEventType: "pf1NextSpellSrRollReply",
+        payload: {
+          messageId: msgId,
+          targetId: payload.targetId ?? null,
+          targetUuid: payload.targetUuid ?? null,
+        },
+        runtime,
+        awaitReply: false,
+      });
+      notify?.info?.("Spell Resistance check request sent to GM.");
+      return { applied: true, count: 1 };
+    }
+
     const nat = await rollD20Natural(runtime);
     const cl = resolution?.caster.casterLevel ?? Number(replayCaster?.casterLevel ?? 1);
     const sp = resolution?.caster.spellPenetrationBonus ?? Number(replayCaster?.spellPenetrationBonus ?? 0);
@@ -1307,7 +1615,7 @@ export async function handlePF1NextSpellOrEnricherAction(
           return { applied: false, count: 0 };
         }
         const exec = await withExclusiveGmWriter(runtime, () =>
-          serializeSpellCardMutation(msgId, async () => {
+          withCardLock(msgId, async () => {
             const latest = getSpellResolution() ?? resolution;
             const updated = applyTargetSrRoll(latest, pendingTargetId, nat, { autoResolveSave: false });
             if (updated === latest) return "already-resolved";

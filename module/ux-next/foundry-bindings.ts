@@ -27,7 +27,17 @@ import {
   type PrepareCharacterSheetInput,
   type SheetAbilityInput,
 } from "./sheets/character-sheet";
-import { serializeSpellCardMutation } from "./actor-lock";
+import {
+  clearLockStateForTests,
+  deferAfterLocks,
+  getActorLockKey,
+  getCardLockKey,
+  isAnyLockHeld,
+  serializeSpellCardMutation,
+  withActorLock,
+  withCardLock,
+  withOrderedLocks,
+} from "./actor-lock";
 import {
   acquireGmWriterLease,
   clearGmWriterStateForTests,
@@ -45,15 +55,20 @@ import {
 import {
   ATTACK_NEXT_CARD_TEMPLATE,
   DAMAGE_NEXT_CARD_TEMPLATE,
+  MAX_APPLIED_OPS,
   MAX_PRIVATE_GM_SNAPSHOTS,
   MAX_PRIVATE_GM_STORE_BYTES,
   PF1_NEXT_TEMPLATE_PATHS,
   SPELL_NEXT_CARD_TEMPLATE,
+  buildCanonicalOpId,
   buildChatButtonKey,
+  buildNextAppliedOpsLedger,
   buildPrivateSnapshotKey,
   cacheGmAttackSnapshot,
   cacheGmSpellSnapshot,
   captureGmAttackSnapshotOnCreate,
+  checkAppliedOpsEligibility,
+  checkHiddenOpReceiptEligibility,
   clearGmSnapshotCache,
   discardGmAttackSnapshot,
   extractChatActionPayload,
@@ -69,11 +84,15 @@ import {
   migrateLegacyGmSnapshots,
   persistPrivateGmSnapshot,
   pruneUnauthorizedChatButtons,
+  readActorAppliedOps,
   readHiddenOpReceipts,
   readPrivateAppliedButtons,
+  recomputeLiveDrPoolDamageForActor,
+  reconcileHiddenOpReceipt,
   recordHiddenOpReceipt,
   recordPrivateAppliedButtons,
   restoreAppliedChatButtons,
+  type AppliedOpsLedger,
   type ChatActionOutcome,
   type ChatActionPayload,
   type FoundryEnricherEntry,
@@ -87,9 +106,11 @@ import {
   captureGmSpellSnapshotOnCreate,
   clearPrePublicationCapturesForTests,
   handlePF1NextSpellOrEnricherAction,
+  handleSpellActionReplySocketMessage,
   handleSpellAoECaptureReplySocketMessage,
   handleSpellAoECaptureSocketMessage,
   handleSpellSaveSocketMessage,
+  handleSpellSrSocketMessage,
   hydrateNextCardForViewer,
   requestPrePublicationSpellCapture,
 } from "./spell-card-controller";
@@ -97,48 +118,67 @@ import {
 export {
   ATTACK_NEXT_CARD_TEMPLATE,
   DAMAGE_NEXT_CARD_TEMPLATE,
+  MAX_APPLIED_OPS,
   MAX_PRIVATE_GM_SNAPSHOTS,
   MAX_PRIVATE_GM_STORE_BYTES,
   PF1_NEXT_TEMPLATE_PATHS,
   SPELL_NEXT_CARD_TEMPLATE,
   acquireGmWriterLease,
   bindPrePublicationSpellCapture,
+  buildCanonicalOpId,
+  buildNextAppliedOpsLedger,
   buildPrivateSnapshotKey,
   cacheGmAttackSnapshot,
   cacheGmSpellSnapshot,
   captureGmAttackSnapshotOnCreate,
   captureGmSpellSnapshotOnCreate,
+  checkAppliedOpsEligibility,
+  checkHiddenOpReceiptEligibility,
   clearGmSnapshotCache,
   clearGmWriterStateForTests,
+  clearLockStateForTests,
   clearPrePublicationCapturesForTests,
+  deferAfterLocks,
   discardGmAttackSnapshot,
   evaluateCardAutomationEligibility,
   extractChatActionPayload,
   findPersistedGmSnapshot,
   findPersistedGmSpellSnapshot,
+  getActorLockKey,
+  getCardLockKey,
   getLocalGmSessionId,
   handlePF1NextChatAction,
   handlePF1NextSpellOrEnricherAction,
+  handleSpellActionReplySocketMessage,
   handleSpellAoECaptureReplySocketMessage,
   handleSpellAoECaptureSocketMessage,
   handleSpellSaveSocketMessage,
+  handleSpellSrSocketMessage,
   hasActiveGM,
   hasPrivateClientSnapshotStore,
   hydrateAttackCardForViewer,
   hydrateNextCardForViewer,
   isActiveGmRuntime,
+  isAnyLockHeld,
   isAutoHiddenTargetMutationAllowed,
   isGmPrivacyEnforced,
   isGmWriterLeaseActive,
   migrateLegacyGmSnapshots,
   persistPrivateGmSnapshot,
   pruneUnauthorizedChatButtons,
+  readActorAppliedOps,
   readHiddenOpReceipts,
+  recomputeLiveDrPoolDamageForActor,
+  reconcileHiddenOpReceipt,
   recordHiddenOpReceipt,
   releaseGmWriterLease,
   requestPrePublicationSpellCapture,
   setLocalGmSessionIdForTests,
+  withActorLock,
+  withCardLock,
   withExclusiveGmWriter,
+  withOrderedLocks,
+  type AppliedOpsLedger,
   type CardAutomationEligibility,
   type ChatActionOutcome,
   type ChatActionPayload,
@@ -425,8 +465,10 @@ export function registerPF1NextRuntime(
     const channel = `system.${runtime.game?.system?.id ?? runtime.systemId}`;
     sock.on(channel, (payload: unknown, senderId?: string) => {
       void handleSpellSaveSocketMessage(payload, senderId, runtime);
+      void handleSpellSrSocketMessage(payload, senderId, runtime);
       void handleSpellAoECaptureSocketMessage(payload, senderId, runtime);
       handleSpellAoECaptureReplySocketMessage(payload, senderId);
+      handleSpellActionReplySocketMessage(payload, senderId);
     });
   };
   bindSystemSocket();
@@ -525,6 +567,7 @@ export function registerPF1NextRuntime(
               if (
                 basePayload.action === "pf1-next-apply-all-damage"
                 && res.applied
+                && res.fullyApplied !== false
               ) {
                 markChatButtonApplied(btn);
                 if (msgObj && typeof msgObj.setFlag === "function") {
@@ -721,9 +764,21 @@ export function registerPF1NextRuntime(
             }
           }
 
+          const cardTimestamp = Number((msgObj as { timestamp?: number } | null)?.timestamp ?? Date.now()) || Date.now();
+          const rawHitPartsForLiveDr = Array.isArray(typedInstances) && typedInstances.length > 0
+            ? typedInstances
+                .map((inst) => ({
+                  amount: Math.max(0, Math.floor(Number(inst?.amount ?? inst?.value ?? 0))),
+                  damageType: String(inst?.damageType ?? inst?.type ?? "untyped"),
+                  ...(Array.isArray(inst?.traits) ? { traits: inst.traits as readonly string[] } : {}),
+                }))
+                .filter((p) => p.amount > 0)
+            : undefined;
           const payload: ChatActionPayload = {
             ...basePayload,
             ...(msgFlags?.type === "spell-cast" ? { isSpellOrSupernatural: true } : {}),
+            ...(clickedMsgId ? { messageId: clickedMsgId, cardTimestamp, isHiddenOrSecret: targetOutcomeIsHiddenOrSecret } : {}),
+            ...(rawHitPartsForLiveDr && rawHitPartsForLiveDr.length > 0 ? { rawHitParts: rawHitPartsForLiveDr } : {}),
             ...(useTypedDefenses && typedInstances
               ? {
                   value: rawInstancesTotal !== null && rawInstancesTotal > 0 ? rawInstancesTotal : basePayload.value,
@@ -737,7 +792,8 @@ export function registerPF1NextRuntime(
           };
 
           const btnKey = buildChatButtonKey(btn.dataset);
-          const executeRowAction = async (): Promise<void> => {
+          const runAction = async (): Promise<void> => {
+            // Release/avoid holding ANY locks during UI confirmation prompts (Master Spec v2.5 L8)!
             const confirmFn =
               runtime.foundry?.applications?.api?.DialogV2?.confirm
               ?? (globalThis as { foundry?: { applications?: { api?: { DialogV2?: { confirm?: (o: Record<string, unknown>) => Promise<boolean> } } } } }).foundry?.applications?.api?.DialogV2?.confirm;
@@ -771,6 +827,7 @@ export function registerPF1NextRuntime(
               btn.dataset?.pf1Applied === "true"
               || Boolean(existingPublicApplied[btnKey])
               || Boolean(existingPrivateApplied[btnKey]);
+            let userConfirmedReapply = false;
             if (alreadyApplied) {
               if (typeof confirmFn === "function") {
                 const again = await confirmFn({
@@ -778,31 +835,38 @@ export function registerPF1NextRuntime(
                   content: "<p>This chat card action was already applied. Apply it again?</p>",
                 });
                 if (!again) return;
+                userConfirmedReapply = true;
               }
             }
-            const res = await handlePF1NextChatAction(payload, runtime);
-            if (res.applied || (res.mitigatedZeroCount ?? 0) > 0) {
-              markChatButtonApplied(btn);
-              // Persist applied state durably; keep hidden/SECRET target receipts strictly in GM private store!
-              const storePrivately = msgFlags?.type === "spell-cast"
-                && msgFlags?.gmPrivacyMode !== false
-                && targetOutcomeIsHiddenOrSecret;
-              if (storePrivately) {
-                await recordPrivateAppliedButtons(clickedMsgId, { [btnKey]: true }, runtime);
-              } else if (msgObj && typeof msgObj.setFlag === "function") {
-                try {
-                  const nextMap = { ...existingPublicApplied, [btnKey]: true };
-                  await msgObj.setFlag("pf1-next", "appliedButtons", nextMap);
-                } catch {
-                  // Non-author players without message-update rights still retain DOM session protection
+
+            const effectivePayload: ChatActionPayload = userConfirmedReapply
+              ? { ...payload, messageId: null, opId: null }
+              : payload;
+
+            const executeRowAction = async (): Promise<void> => {
+              const res = await handlePF1NextChatAction(effectivePayload, runtime);
+              if (res.applied || (res.mitigatedZeroCount ?? 0) > 0) {
+                markChatButtonApplied(btn);
+                // Persist applied state durably; keep hidden/SECRET target receipts strictly in GM private store!
+                const storePrivately = msgFlags?.type === "spell-cast"
+                  && msgFlags?.gmPrivacyMode !== false
+                  && targetOutcomeIsHiddenOrSecret;
+                if (storePrivately) {
+                  await recordPrivateAppliedButtons(clickedMsgId, { [btnKey]: true }, runtime);
+                } else if (msgObj && typeof msgObj.setFlag === "function") {
+                  try {
+                    const nextMap = { ...existingPublicApplied, [btnKey]: true };
+                    await msgObj.setFlag("pf1-next", "appliedButtons", nextMap);
+                  } catch {
+                    // Non-author players without message-update rights still retain DOM session protection
+                  }
                 }
               }
-            }
-          };
-          const runAction = async (): Promise<void> => {
+            };
+
             const invoke = (): Promise<void> =>
-              msgFlags?.type === "spell-cast"
-                ? serializeSpellCardMutation(clickedMsgId, executeRowAction)
+              clickedMsgId && (msgFlags?.type === "spell-cast" || msgFlags?.type === "strike-attack")
+                ? withCardLock(clickedMsgId, executeRowAction)
                 : executeRowAction();
             if (runtime.game?.user?.isGM && (msgFlags?.type === "strike-attack" || msgFlags?.type === "spell-cast")) {
               const exec = await withExclusiveGmWriter(runtime, invoke);

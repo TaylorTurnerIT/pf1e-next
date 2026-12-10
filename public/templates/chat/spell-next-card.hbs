@@ -74,8 +74,8 @@
                 </button>
               {{/if}}
               {{#if target.canApplyDamage}}
-                <button type="button" class="target-apply-btn" data-action="pf1-next-apply-target-damage" data-target-id="{{target.targetId}}"{{#if target.targetUuid}} data-target-uuid="{{target.targetUuid}}"{{/if}} data-damage="{{target.finalHpDamage}}" data-ratio="1" data-pre-mitigated="{{#if target.preMitigated}}true{{else}}false{{/if}}"{{#if target.saveContextJson}} data-save-context="{{target.saveContextJson}}"{{/if}} aria-label="Apply {{target.finalHpDamage}} damage to {{target.targetName}}">
-                  Apply
+                <button type="button" class="target-apply-btn" data-action="pf1-next-apply-target-damage" data-target-id="{{target.targetId}}"{{#if target.targetUuid}} data-target-uuid="{{target.targetUuid}}"{{/if}} data-damage="{{target.finalHpDamage}}" data-ratio="1" data-pre-mitigated="{{#if target.preMitigated}}true{{else}}false{{/if}}"{{#if target.saveContextJson}} data-save-context="{{target.saveContextJson}}"{{/if}} aria-label="{{#if target.applyDamageLabel}}{{target.applyDamageLabel}}{{else}}Apply{{/if}} {{target.finalHpDamage}} damage to {{target.targetName}}">
+                  {{#if target.applyDamageLabel}}{{target.applyDamageLabel}}{{else}}Apply{{/if}}
                 </button>
               {{/if}}
               {{#if target.canApplyHalf}}

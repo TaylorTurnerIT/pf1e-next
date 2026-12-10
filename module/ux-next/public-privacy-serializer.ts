@@ -29,10 +29,16 @@ import type {
 } from "../combat-next/spell-resolver";
 import {
   buildTargetCombatProfileFromToken,
+  extractActorDefenses,
   type TargetProfileOverrides,
 } from "../combat-next/target-defense-adapter";
-import type { DamagePart, SaveResolutionContext } from "../engine/resistance-dr";
+import {
+  resolveDamage,
+  type DamagePart,
+  type SaveResolutionContext,
+} from "../engine/resistance-dr";
 import type { SaveKey } from "../engine/types";
+import { getActorLockKey, withOrderedLocks } from "./actor-lock";
 import {
   getLocalGmSessionId,
   isActiveGmRuntime,
@@ -263,6 +269,13 @@ export interface ChatActionPayload {
   readonly templateType?: string | null;
   readonly distance?: number | null;
   readonly situation?: ConcentrationSituation | null;
+  /** Wave 4 L8 idempotency & live DR recomputation metadata (optional for direct callers). */
+  readonly opId?: string | null;
+  readonly messageId?: string | null;
+  readonly cardTimestamp?: number | null;
+  readonly isHiddenOrSecret?: boolean;
+  readonly rawHitParts?: readonly DamagePart[];
+  readonly _locksHeld?: boolean;
 }
 
 export interface ChatActionOutcome {
@@ -273,6 +286,11 @@ export interface ChatActionOutcome {
   readonly refusedCount?: number;
   readonly mitigatedZeroCount?: number;
   readonly immuneOrSkippedCount?: number;
+  readonly duplicateSkippedCount?: number;
+  readonly pendingReconcileCount?: number;
+  readonly pendingSaveCount?: number;
+  readonly pendingSrCount?: number;
+  readonly fullyApplied?: boolean;
   readonly updatedCard?: boolean;
 }
 
@@ -465,17 +483,163 @@ export function resolveTargetActors(
   };
 }
 
+export const MAX_APPLIED_OPS = 100;
+
+export interface AppliedOpsLedger {
+  readonly ids: Record<string, number>;
+  readonly prunedBefore: number;
+}
+
+/**
+ * Canonical L8 `opId` builder guaranteed to produce the EXACT same key whether invoked
+ * from a direct target row Apply button or from batch `Apply All`.
+ */
+export function buildCanonicalOpId(params: {
+  readonly messageId: string;
+  readonly semanticAction: string;
+  readonly attackIndex?: number | null;
+  readonly targetStorageKey: string;
+  readonly stableEffectKey?: string | null;
+}): string {
+  const atk = params.attackIndex !== null && params.attackIndex !== undefined ? String(params.attackIndex) : "-";
+  const eff = params.stableEffectKey ? String(params.stableEffectKey).trim().toLowerCase() : "-";
+  return `${params.messageId}|${params.semanticAction}|${atk}|${params.targetStorageKey}|${eff}`;
+}
+
+export function readActorAppliedOps(actor: unknown): AppliedOpsLedger {
+  const rec = actor as {
+    flags?: Record<string, Record<string, unknown> | undefined>;
+    getFlag?: (scope: string, key: string) => unknown;
+  } | null;
+  const raw = (rec?.flags?.["pf1-next"]?.appliedOps ?? rec?.getFlag?.("pf1-next", "appliedOps")) as Partial<AppliedOpsLedger> | undefined;
+  const ids: Record<string, number> = {};
+  if (raw?.ids && typeof raw.ids === "object") {
+    for (const [k, v] of Object.entries(raw.ids)) {
+      if (typeof v === "number" && Number.isFinite(v)) ids[k] = v;
+    }
+  }
+  const prunedBefore = typeof raw?.prunedBefore === "number" && Number.isFinite(raw.prunedBefore) ? raw.prunedBefore : 0;
+  return { ids, prunedBefore };
+}
+
+export function checkAppliedOpsEligibility(
+  ledger: AppliedOpsLedger | null | undefined,
+  opId: string,
+  cardTimestamp: number,
+): { readonly allowed: boolean; readonly reason: "ok" | "duplicate-op" | "pruned-before-window" } {
+  if (ledger?.ids && Object.prototype.hasOwnProperty.call(ledger.ids, opId)) {
+    return { allowed: false, reason: "duplicate-op" };
+  }
+  const prunedBefore = typeof ledger?.prunedBefore === "number" && Number.isFinite(ledger.prunedBefore) ? ledger.prunedBefore : 0;
+  if (prunedBefore > 0 && cardTimestamp > 0 && cardTimestamp <= prunedBefore) {
+    return { allowed: false, reason: "pruned-before-window" };
+  }
+  return { allowed: true, reason: "ok" };
+}
+
+export function buildNextAppliedOpsLedger(
+  existing: AppliedOpsLedger | null | undefined,
+  opId: string,
+  cardTimestamp: number,
+  maxEntries = MAX_APPLIED_OPS,
+): AppliedOpsLedger {
+  const ids: Record<string, number> = { ...(existing?.ids ?? {}) };
+  ids[opId] = cardTimestamp;
+  let prunedBefore = typeof existing?.prunedBefore === "number" && Number.isFinite(existing.prunedBefore) ? existing.prunedBefore : 0;
+
+  const keys = Object.keys(ids);
+  if (keys.length > maxEntries) {
+    const sorted = keys
+      .map((k) => ({ k, ts: ids[k] ?? 0 }))
+      .sort((a, b) => a.ts - b.ts || a.k.localeCompare(b.k));
+    const evictCount = keys.length - maxEntries;
+    for (let i = 0; i < evictCount; i += 1) {
+      const victim = sorted[i]!;
+      prunedBefore = Math.max(prunedBefore, victim.ts);
+      delete ids[victim.k];
+    }
+  }
+  return { ids, prunedBefore };
+}
+
+/**
+ * Recompute finite DR pool absorption and final HP damage against the target actor's
+ * CURRENT live `flags["pf1-next"].drPoolRemaining` (called strictly inside `withActorLock`).
+ */
+export function recomputeLiveDrPoolDamageForActor(
+  actor: unknown,
+  params: {
+    readonly rawHitParts: readonly DamagePart[];
+    readonly ratio?: number;
+    readonly saveContext?: SaveResolutionContext;
+    readonly isSpellOrSupernatural?: boolean;
+  },
+): {
+  readonly recomputed: boolean;
+  readonly finalHpDamage: number;
+  readonly drPoolUpdates: readonly Record<string, unknown>[];
+  readonly preMitigatedParts: readonly { readonly damageType: string; readonly finalAmount: number }[];
+} {
+  const liveDefenses = extractActorDefenses(actor);
+  const hasFinitePool = liveDefenses.dr.some((d) => typeof d.poolRemaining === "number")
+    || liveDefenses.energyResistance.some((e) => typeof e.poolRemaining === "number");
+  if (!hasFinitePool || params.rawHitParts.length === 0) {
+    return { recomputed: false, finalHpDamage: 0, drPoolUpdates: [], preMitigatedParts: [] };
+  }
+  const ratio = typeof params.ratio === "number" && Number.isFinite(params.ratio) && params.ratio > 0 ? params.ratio : 1;
+  const scaledParts: DamagePart[] = params.rawHitParts.map((p) => ({
+    ...p,
+    amount: Math.max(0, Math.floor(p.amount * ratio)),
+  }));
+  const res = resolveDamage(
+    {
+      parts: scaledParts,
+      ...(params.saveContext ? { save: params.saveContext } : {}),
+      ...(params.isSpellOrSupernatural ? { isSpellOrSupernatural: true } : {}),
+    },
+    liveDefenses,
+  );
+  const drPoolUpdates = (res.poolUpdates ?? [])
+    .filter((u) => u.kind === "dr" && Number(u.absorbed ?? 0) > 0) as unknown as readonly Record<string, unknown>[];
+  const preMitigatedParts = (res.partBreakdowns ?? [])
+    .filter((p) => p.finalDamage > 0)
+    .map((p) => ({ damageType: p.damageType, finalAmount: p.finalDamage }));
+  return {
+    recomputed: true,
+    finalHpDamage: res.finalHpDamage,
+    drPoolUpdates,
+    preMitigatedParts,
+  };
+}
+
+const HYDRATION_GENERATIONS = new Map<string, number>();
+
+export function nextHydrationGeneration(messageId: string | null): number {
+  if (!messageId) return 0;
+  const next = (HYDRATION_GENERATIONS.get(messageId) ?? 0) + 1;
+  HYDRATION_GENERATIONS.set(messageId, next);
+  return next;
+}
+
+export function isHydrationGenerationCurrent(messageId: string | null, gen: number): boolean {
+  if (!messageId || gen === 0) return true;
+  return HYDRATION_GENERATIONS.get(messageId) === gen;
+}
+
 /**
  * Dispatch a PF1e-Next chat card button action cleanly against resolved target actors.
- * - Never redirects a stale explicit target onto a controlled PC.
- * - Never counts refused (`false`) or unauthorized targets as applied.
- * - Preserves typed `damageInstances` for live DR/ER/Vulnerability when present.
+ * - Enforces fail-closed ownership (`Boolean(isGM || actor?.isOwner === true)`).
+ * - Acquires actor locks in lexicographical order (`card -> sorted actors`).
+ * - Enforces eviction-safe `opId` idempotency (atomic `appliedOps` on visible targets;
+ *   fail-closed `pending` -> `committed` in GM `scope: "client"` store for hidden targets).
+ * - Recomputes live finite DR pool balances (e.g., Stoneskin) inside the actor lock.
  */
 export async function handlePF1NextChatAction(
   payload: ChatActionPayload,
   runtime: FoundryRuntimeAdapter,
 ): Promise<ChatActionOutcome> {
   const notify = runtime.ui?.notifications ?? (globalThis as { ui?: FoundryRuntimeAdapter["ui"] }).ui?.notifications;
+  const isGM = Boolean(runtime.game?.user?.isGM);
   const { actors: targets, staleTarget } = resolveTargetActors(payload.targetId, payload.targetUuid, runtime);
 
   if (staleTarget) {
@@ -488,6 +652,19 @@ export async function handlePF1NextChatAction(
     return { applied: false, count: 0 };
   }
 
+  const runWithActorLocks = <T>(actorList: readonly unknown[], task: () => Promise<T>): Promise<T> => {
+    if (payload._locksHeld) return task();
+    const actorKeys = actorList.map((a) => getActorLockKey(a));
+    return withOrderedLocks({ actorKeys }, task);
+  };
+
+  const cardTs = typeof payload.cardTimestamp === "number" && Number.isFinite(payload.cardTimestamp) && payload.cardTimestamp > 0
+    ? payload.cardTimestamp
+    : Date.now();
+  const baseOpId = typeof payload.opId === "string" && payload.opId.length > 0 ? payload.opId : null;
+  const msgIdForReceipt = typeof payload.messageId === "string" && payload.messageId.length > 0 ? payload.messageId : null;
+  const isHiddenTarget = Boolean(payload.isHiddenOrSecret);
+
   if (
     payload.action === "applyDamageNext" ||
     payload.action === "pf1-next-apply-damage" ||
@@ -498,133 +675,245 @@ export async function handlePF1NextChatAction(
     if (
       delta <= 0
       && (!payload.damageInstances || payload.damageInstances.length === 0)
+      && (!payload.rawHitParts || payload.rawHitParts.length === 0)
       && (!payload.drPoolUpdates || payload.drPoolUpdates.length === 0)
     ) {
       notify?.info?.("No damage to apply (0).");
       return { applied: false, count: 0, refusedCount: targets.length };
     }
 
-    let appliedCount = 0;
-    let unauthorizedCount = 0;
-    let refusedCount = 0;
-    let mitigatedZeroCount = 0;
-    const appliedDetails: Array<{ name: string; applied: number }> = [];
-    const mitigatedZeroNames: string[] = [];
-    const unauthorizedNames: string[] = [];
+    return runWithActorLocks(targets, async () => {
+      let appliedCount = 0;
+      let unauthorizedCount = 0;
+      let refusedCount = 0;
+      let mitigatedZeroCount = 0;
+      let duplicateSkippedCount = 0;
+      let pendingReconcileCount = 0;
+      const appliedDetails: Array<{ name: string; applied: number }> = [];
+      const mitigatedZeroNames: string[] = [];
+      const unauthorizedNames: string[] = [];
 
-    for (const actor of targets) {
-      const targetActor = actor as {
-        name?: string;
-        isOwner?: boolean;
-        applyDamage?: (amount: number, options?: Record<string, unknown>) => Promise<unknown>;
-        update?: (data: Record<string, unknown>) => Promise<unknown>;
-        system?: { attributes?: { hp?: { value?: number; temp?: number } } };
-      };
-      const actorName = String(targetActor.name ?? "Target");
+      for (const actor of targets) {
+        const targetActor = actor as {
+          id?: string;
+          uuid?: string;
+          name?: string;
+          isOwner?: boolean;
+          applyDamage?: (amount: number, options?: Record<string, unknown>) => Promise<unknown>;
+          update?: (data: Record<string, unknown>) => Promise<unknown>;
+          system?: { attributes?: { hp?: { value?: number; temp?: number } } };
+          flags?: Record<string, Record<string, unknown> | undefined>;
+        };
+        const actorName = String(targetActor.name ?? "Target");
 
-      if (targetActor.isOwner === false) {
-        unauthorizedCount += 1;
-        unauthorizedNames.push(actorName);
-        continue;
-      }
+        // Strict fail-closed ownership (Master Spec v2.5 L8)
+        if (!isGM && targetActor.isOwner !== true) {
+          unauthorizedCount += 1;
+          unauthorizedNames.push(actorName);
+          continue;
+        }
 
-      try {
-        if (typeof targetActor.applyDamage === "function") {
-          const hpBefore = Number(targetActor.system?.attributes?.hp?.value ?? Number.NaN);
-          const tempBefore = Number(targetActor.system?.attributes?.hp?.temp ?? 0) || 0;
-          const hasTypedInstances = Array.isArray(payload.damageInstances) && payload.damageInstances.length > 0;
-          const hasPreMitigatedPools = !hasTypedInstances
-            && Array.isArray(payload.drPoolUpdates)
-            && payload.drPoolUpdates.length > 0;
-          const hasPreMitigatedParts = !hasTypedInstances
-            && Array.isArray(payload.preMitigatedParts)
-            && payload.preMitigatedParts.length > 0;
-          const applyOpts: Record<string, unknown> | undefined = hasTypedInstances
-            ? {
+        const targetStorageKey = String(targetActor.uuid ?? targetActor.id ?? "unknown");
+        const opId = baseOpId
+          ?? (msgIdForReceipt
+            ? buildCanonicalOpId({
+                messageId: msgIdForReceipt,
+                semanticAction: "apply-damage",
+                attackIndex: payload.attackIndex,
+                targetStorageKey,
+              })
+            : null);
+
+        // Idempotency receipt pre-check
+        let nextVisibleAppliedOps: AppliedOpsLedger | undefined;
+        if (opId) {
+          if (isHiddenTarget && msgIdForReceipt) {
+            const hiddenCheck = checkHiddenOpReceiptEligibility(msgIdForReceipt, opId, cardTs, runtime);
+            if (!hiddenCheck.allowed) {
+              if (hiddenCheck.reason === "pending-reconciliation") {
+                pendingReconcileCount += 1;
+                notify?.warn?.("A prior hidden-target operation is still pending reconciliation; retry blocked.");
+              } else {
+                duplicateSkippedCount += 1;
+              }
+              continue;
+            }
+            // Write fail-closed `"pending"` receipt in GM client store BEFORE first mutation (ZERO bytes on hidden actor!)
+            await recordHiddenOpReceipt(
+              msgIdForReceipt,
+              opId,
+              { state: "pending", cardTimestamp: cardTs, startedAt: Date.now() },
+              runtime,
+            );
+          } else {
+            const existingLedger = readActorAppliedOps(targetActor);
+            const visCheck = checkAppliedOpsEligibility(existingLedger, opId, cardTs);
+            if (!visCheck.allowed) {
+              duplicateSkippedCount += 1;
+              continue;
+            }
+            nextVisibleAppliedOps = buildNextAppliedOpsLedger(existingLedger, opId, cardTs);
+          }
+        }
+
+        try {
+          // Live finite DR pool recomputation inside actor lock (Master Spec v2.5 L8)
+          let effectiveDelta = delta;
+          let effectiveDrPoolUpdates = payload.drPoolUpdates;
+          let effectivePreMitigatedParts = payload.preMitigatedParts;
+          let liveRecomputed = false;
+          if (Array.isArray(payload.rawHitParts) && payload.rawHitParts.length > 0) {
+            const liveRes = recomputeLiveDrPoolDamageForActor(targetActor, {
+              rawHitParts: payload.rawHitParts,
+              ratio: payload.ratio,
+              saveContext: payload.saveContext,
+              isSpellOrSupernatural: payload.isSpellOrSupernatural,
+            });
+            if (liveRes.recomputed) {
+              liveRecomputed = true;
+              effectiveDelta = liveRes.finalHpDamage;
+              effectiveDrPoolUpdates = liveRes.drPoolUpdates;
+              effectivePreMitigatedParts = liveRes.preMitigatedParts;
+            }
+          }
+
+          if (typeof targetActor.applyDamage === "function") {
+            const hpBefore = Number(targetActor.system?.attributes?.hp?.value ?? Number.NaN);
+            const tempBefore = Number(targetActor.system?.attributes?.hp?.temp ?? 0) || 0;
+            const hasTypedInstances = !liveRecomputed && Array.isArray(payload.damageInstances) && payload.damageInstances.length > 0;
+            const hasPreMitigatedPools = !hasTypedInstances
+              && Array.isArray(effectiveDrPoolUpdates)
+              && effectiveDrPoolUpdates.length > 0;
+            const hasPreMitigatedParts = !hasTypedInstances
+              && Array.isArray(effectivePreMitigatedParts)
+              && effectivePreMitigatedParts.length > 0;
+
+            let applyOpts: Record<string, unknown> | undefined;
+            if (hasTypedInstances) {
+              applyOpts = {
                 ratio: payload.ratio,
                 damageInstances: payload.damageInstances,
                 resolveDefenses: payload.resolveDefenses !== false,
                 ...(payload.saveContext ? { save: payload.saveContext } : {}),
                 ...(payload.isSpellOrSupernatural ? { isSpellOrSupernatural: true } : {}),
-              }
-            : (hasPreMitigatedPools || hasPreMitigatedParts
-                ? {
-                    defenseBreakdown: {
-                      totalDamage: delta,
-                      ...(hasPreMitigatedPools ? { drPoolUpdates: payload.drPoolUpdates } : {}),
-                      ...(hasPreMitigatedParts ? { instances: payload.preMitigatedParts } : {}),
-                    },
-                  }
-                : undefined);
-          const res = applyOpts
-            ? await targetActor.applyDamage(hasTypedInstances ? payload.value : delta, applyOpts)
-            : await targetActor.applyDamage(delta);
-
-          const breakdown = applyOpts?.defenseBreakdown as { totalDamage?: number } | undefined;
-          if (res === false) {
-            if (breakdown && breakdown.totalDamage === 0) {
-              mitigatedZeroCount += 1;
-              mitigatedZeroNames.push(actorName);
-            } else {
-              refusedCount += 1;
+                ...(nextVisibleAppliedOps ? { appliedOpsUpdate: nextVisibleAppliedOps } : {}),
+              };
+            } else if (hasPreMitigatedPools || hasPreMitigatedParts || nextVisibleAppliedOps) {
+              applyOpts = {
+                ...(hasPreMitigatedPools || hasPreMitigatedParts
+                  ? {
+                      defenseBreakdown: {
+                        totalDamage: effectiveDelta,
+                        ...(hasPreMitigatedPools ? { drPoolUpdates: effectiveDrPoolUpdates } : {}),
+                        ...(hasPreMitigatedParts ? { instances: effectivePreMitigatedParts } : {}),
+                      },
+                    }
+                  : {}),
+                ...(nextVisibleAppliedOps ? { appliedOpsUpdate: nextVisibleAppliedOps } : {}),
+              };
             }
-            continue;
+
+            const res = applyOpts
+              ? await targetActor.applyDamage(hasTypedInstances && payload.value !== null ? payload.value : effectiveDelta, applyOpts)
+              : await targetActor.applyDamage(effectiveDelta);
+
+            const breakdown = applyOpts?.defenseBreakdown as { totalDamage?: number } | undefined;
+            if (res === false) {
+              if ((breakdown && breakdown.totalDamage === 0) || hasPreMitigatedPools) {
+                mitigatedZeroCount += 1;
+                mitigatedZeroNames.push(actorName);
+                if (opId && isHiddenTarget && msgIdForReceipt) {
+                  await recordHiddenOpReceipt(
+                    msgIdForReceipt,
+                    opId,
+                    { state: "committed", cardTimestamp: cardTs, startedAt: Date.now() },
+                    runtime,
+                  );
+                }
+              } else {
+                refusedCount += 1;
+              }
+              continue;
+            }
+
+            if (opId && isHiddenTarget && msgIdForReceipt) {
+              await recordHiddenOpReceipt(
+                msgIdForReceipt,
+                opId,
+                { state: "committed", cardTimestamp: cardTs, startedAt: Date.now() },
+                runtime,
+              );
+            }
+
+            const hpAfter = Number(targetActor.system?.attributes?.hp?.value ?? Number.NaN);
+            const tempAfter = Number(targetActor.system?.attributes?.hp?.temp ?? 0) || 0;
+            const observedLoss = Number.isFinite(hpBefore) && Number.isFinite(hpAfter)
+              ? (hpBefore + tempBefore) - (hpAfter + tempAfter)
+              : null;
+            const actualApplied =
+              typeof breakdown?.totalDamage === "number" && Number.isFinite(breakdown.totalDamage)
+                ? breakdown.totalDamage
+                : (observedLoss !== null && observedLoss > 0 ? observedLoss : effectiveDelta);
+
+            appliedCount += 1;
+            appliedDetails.push({ name: actorName, applied: actualApplied });
+          } else if (typeof targetActor.update === "function") {
+            const currentHp = Number(targetActor.system?.attributes?.hp?.value ?? 0);
+            const patch: Record<string, unknown> = { "system.attributes.hp.value": currentHp - effectiveDelta };
+            if (nextVisibleAppliedOps) {
+              patch["flags.pf1-next.appliedOps"] = nextVisibleAppliedOps;
+            }
+            await targetActor.update(patch);
+            if (opId && isHiddenTarget && msgIdForReceipt) {
+              await recordHiddenOpReceipt(
+                msgIdForReceipt,
+                opId,
+                { state: "committed", cardTimestamp: cardTs, startedAt: Date.now() },
+                runtime,
+              );
+            }
+            appliedCount += 1;
+            appliedDetails.push({ name: actorName, applied: effectiveDelta });
+          } else {
+            refusedCount += 1;
           }
-
-          const hpAfter = Number(targetActor.system?.attributes?.hp?.value ?? Number.NaN);
-          const tempAfter = Number(targetActor.system?.attributes?.hp?.temp ?? 0) || 0;
-          const observedLoss = Number.isFinite(hpBefore) && Number.isFinite(hpAfter)
-            ? (hpBefore + tempBefore) - (hpAfter + tempAfter)
-            : null;
-          const actualApplied =
-            typeof breakdown?.totalDamage === "number" && Number.isFinite(breakdown.totalDamage)
-              ? breakdown.totalDamage
-              : (observedLoss !== null && observedLoss > 0 ? observedLoss : delta);
-
-          appliedCount += 1;
-          appliedDetails.push({ name: actorName, applied: actualApplied });
-        } else if (typeof targetActor.update === "function") {
-          const currentHp = Number(targetActor.system?.attributes?.hp?.value ?? 0);
-          await targetActor.update({ "system.attributes.hp.value": currentHp - delta });
-          appliedCount += 1;
-          appliedDetails.push({ name: actorName, applied: delta });
-        } else {
+        } catch (err) {
           refusedCount += 1;
+          const msg = err instanceof Error ? err.message : String(err);
+          notify?.warn?.(`Could not apply damage to ${actorName}: ${msg}`);
         }
-      } catch (err) {
-        refusedCount += 1;
-        const msg = err instanceof Error ? err.message : String(err);
-        notify?.warn?.(`Could not apply damage to ${actorName}: ${msg}`);
       }
-    }
 
-    if (appliedCount > 0) {
-      const allSameAmount = appliedDetails.every((d) => d.applied === appliedDetails[0]!.applied);
-      if (allSameAmount) {
-        const appliedAmt = appliedDetails[0]!.applied;
-        const rawNote = appliedAmt !== delta ? ` (${delta} raw)` : "";
-        notify?.info?.(`Applied ${appliedAmt} damage${rawNote} to ${appliedDetails.map((d) => d.name).join(", ")}.`);
-      } else {
-        const perTarget = appliedDetails.map((d) => `${d.name}: ${d.applied}`).join("; ");
-        notify?.info?.(`Applied damage — ${perTarget}.`);
+      if (appliedCount > 0) {
+        const allSameAmount = appliedDetails.every((d) => d.applied === appliedDetails[0]!.applied);
+        if (allSameAmount) {
+          const appliedAmt = appliedDetails[0]!.applied;
+          const rawNote = appliedAmt !== delta ? ` (${delta} raw)` : "";
+          notify?.info?.(`Applied ${appliedAmt} damage${rawNote} to ${appliedDetails.map((d) => d.name).join(", ")}.`);
+        } else {
+          const perTarget = appliedDetails.map((d) => `${d.name}: ${d.applied}`).join("; ");
+          notify?.info?.(`Applied damage — ${perTarget}.`);
+        }
       }
-    }
-    if (mitigatedZeroCount > 0) {
-      notify?.info?.(`0 damage applied to ${mitigatedZeroNames.join(", ")} (mitigated by defenses).`);
-    }
-    if (unauthorizedCount > 0) {
-      notify?.warn?.(`Only the GM or owner can apply damage to ${unauthorizedNames.join(", ")}.`);
-    } else if (appliedCount === 0 && mitigatedZeroCount === 0 && refusedCount > 0) {
-      notify?.warn?.("Damage was not applied (refused or cancelled).");
-    }
+      if (mitigatedZeroCount > 0) {
+        notify?.info?.(`0 damage applied to ${mitigatedZeroNames.join(", ")} (mitigated by defenses).`);
+      }
+      if (unauthorizedCount > 0) {
+        notify?.warn?.(`Only the GM or owner can apply damage to ${unauthorizedNames.join(", ")}.`);
+      } else if (appliedCount === 0 && mitigatedZeroCount === 0 && refusedCount > 0) {
+        notify?.warn?.("Damage was not applied (refused or cancelled).");
+      }
 
-    return {
-      applied: appliedCount > 0,
-      count: appliedCount,
-      ...(unauthorizedCount > 0 ? { unauthorizedCount } : {}),
-      ...(refusedCount > 0 ? { refusedCount } : {}),
-      ...(mitigatedZeroCount > 0 ? { mitigatedZeroCount } : {}),
-    };
+      return {
+        applied: appliedCount > 0,
+        count: appliedCount,
+        ...(unauthorizedCount > 0 ? { unauthorizedCount } : {}),
+        ...(refusedCount > 0 ? { refusedCount } : {}),
+        ...(mitigatedZeroCount > 0 ? { mitigatedZeroCount } : {}),
+        ...(duplicateSkippedCount > 0 ? { duplicateSkippedCount } : {}),
+        ...(pendingReconcileCount > 0 ? { pendingReconcileCount } : {}),
+      };
+    });
   }
 
   if (payload.action === "applyConditionNext" && payload.conditionId) {
@@ -632,7 +921,7 @@ export async function handlePF1NextChatAction(
     const unauthorizedNames: string[] = [];
     for (const actor of targets) {
       const targetActor = actor as { name?: string; isOwner?: boolean };
-      if (targetActor.isOwner === false) {
+      if (!isGM && targetActor.isOwner !== true) {
         unauthorizedNames.push(String(targetActor.name ?? "Target"));
       } else {
         ownedTargets.push(actor);
@@ -646,155 +935,240 @@ export async function handlePF1NextChatAction(
       return { applied: false, count: 0, unauthorizedCount: unauthorizedNames.length };
     }
 
-    const parseConditionDuration = (raw?: string | null): {
-      readonly nativeData: Record<string, unknown>;
-      readonly buffDuration: { readonly value: string; readonly units: string };
-    } | null => {
-      if (!raw) return null;
-      const trimmed = raw.trim().toLowerCase();
-      const m = /^(\d+)\s*(round|rounds|rd|rds|minute|minutes|min|mins|hour|hours|hr|hrs|second|seconds|sec|secs)$/.exec(trimmed);
-      if (!m) return null;
-      const n = Number(m[1]);
-      if (!Number.isFinite(n) || n <= 0) return null;
-      const unit = m[2]!;
-      const runtimeConfig = (runtime.CONFIG ?? (globalThis as { CONFIG?: Record<string, unknown> }).CONFIG) as
-        | { time?: { roundTime?: unknown } }
-        | undefined;
-      const roundTime = Number(runtimeConfig?.time?.roundTime) || 6;
-      let totalSeconds = n;
-      let buffValue = String(n);
-      let buffUnits = "round";
-      if (unit.startsWith("r")) {
-        totalSeconds = n * roundTime;
-        buffUnits = "round";
-      } else if (unit.startsWith("m")) {
-        totalSeconds = n * 60;
-        buffUnits = "minute";
-      } else if (unit.startsWith("h")) {
-        totalSeconds = n * 3600;
-        buffUnits = "hour";
-      } else {
-        totalSeconds = n;
-        buffValue = String(Math.max(1, Math.ceil(n / roundTime)));
-        buffUnits = "round";
-      }
-      // PF1 v14 ActiveEffectPF#isExpired() and ActorSheet#setCondition expect `{ duration: { value, units: "seconds", expiry: null } }`.
-      return {
-        nativeData: { duration: { value: totalSeconds, units: "seconds", expiry: null } },
-        buffDuration: { value: buffValue, units: buffUnits },
-      };
-    };
-    const parsedDuration = parseConditionDuration(payload.duration);
-    const parsedDurationData = parsedDuration?.nativeData ?? null;
-
-    let nativeApplied = 0;
-    let durationTrackedCount = 0;
-    let immuneOrSkippedCount = 0;
-    const fallbackTargets: EnricherTargetActor[] = [];
-    const appliedNames: string[] = [];
-    const appliedConditionLabels: string[] = [];
-    const skippedNames: string[] = [];
-
-    for (const actor of ownedTargets) {
-      const targetActor = actor as {
-        name?: string;
-        setCondition?: (id: string, enabled: boolean | Record<string, unknown>, context?: Record<string, unknown>) => Promise<unknown>;
-        toggleStatusEffect?: (id: string, options?: Record<string, unknown>) => Promise<unknown>;
-      };
-      const actorName = String(targetActor.name ?? "Target");
-      try {
-        if (typeof targetActor.setCondition === "function") {
-          const enabledArg: boolean | Record<string, unknown> = parsedDurationData ?? true;
-          const res = await targetActor.setCondition(payload.conditionId, enabledArg, { pf1: { escalate: true } });
-          let wasApplied = false;
-          let resolvedCondName = payload.conditionId;
-          if (res === true) {
-            wasApplied = true;
-          } else if (res !== false && res !== null && res !== undefined && typeof res === "object" && !Array.isArray(res)) {
-            const rec = res as Record<string, unknown>;
-            const enabledEntry = Object.entries(rec).find(([, v]) => Boolean(v));
-            if (enabledEntry) {
-              wasApplied = true;
-              resolvedCondName = enabledEntry[0];
-            } else if (payload.conditionId in rec) {
-              wasApplied = Boolean(rec[payload.conditionId]);
-            }
-          } else if (res !== false && res !== null && res !== undefined) {
-            wasApplied = true;
-          }
-          if (!wasApplied) {
-            immuneOrSkippedCount += 1;
-            skippedNames.push(actorName);
-            continue;
-          }
-          nativeApplied += 1;
-          if (parsedDurationData) durationTrackedCount += 1;
-          appliedNames.push(actorName);
-          if (!appliedConditionLabels.includes(resolvedCondName)) {
-            appliedConditionLabels.push(resolvedCondName);
-          }
-          continue;
-        } else if (typeof targetActor.toggleStatusEffect === "function") {
-          const res = await targetActor.toggleStatusEffect(payload.conditionId, { active: true });
-          if (res === false) {
-            immuneOrSkippedCount += 1;
-            skippedNames.push(actorName);
-            continue;
-          }
-          nativeApplied += 1;
-          appliedNames.push(actorName);
-          if (!appliedConditionLabels.includes(payload.conditionId)) {
-            appliedConditionLabels.push(payload.conditionId);
-          }
-          continue;
+    return runWithActorLocks(ownedTargets, async () => {
+      const parseConditionDuration = (raw?: string | null): {
+        readonly nativeData: Record<string, unknown>;
+        readonly buffDuration: { readonly value: string; readonly units: string };
+      } | null => {
+        if (!raw) return null;
+        const trimmed = raw.trim().toLowerCase();
+        const m = /^(\d+)\s*(round|rounds|rd|rds|minute|minutes|min|mins|hour|hours|hr|hrs|second|seconds|sec|secs)$/.exec(trimmed);
+        if (!m) return null;
+        const n = Number(m[1]);
+        if (!Number.isFinite(n) || n <= 0) return null;
+        const unit = m[2]!;
+        const runtimeConfig = (runtime.CONFIG ?? (globalThis as { CONFIG?: Record<string, unknown> }).CONFIG) as
+          | { time?: { roundTime?: unknown } }
+          | undefined;
+        const roundTime = Number(runtimeConfig?.time?.roundTime) || 6;
+        let totalSeconds = n;
+        let buffValue = String(n);
+        let buffUnits = "round";
+        if (unit.startsWith("r")) {
+          totalSeconds = n * roundTime;
+          buffUnits = "round";
+        } else if (unit.startsWith("m")) {
+          totalSeconds = n * 60;
+          buffUnits = "minute";
+        } else if (unit.startsWith("h")) {
+          totalSeconds = n * 3600;
+          buffUnits = "hour";
+        } else {
+          totalSeconds = n;
+          buffValue = String(Math.max(1, Math.ceil(n / roundTime)));
+          buffUnits = "round";
         }
-        fallbackTargets.push(actor as EnricherTargetActor);
-      } catch (err) {
-        const msg = err instanceof Error ? err.message : String(err);
-        notify?.warn?.(`Could not apply ${payload.conditionId}: ${msg}`);
-      }
-    }
+        return {
+          nativeData: { duration: { value: totalSeconds, units: "seconds", expiry: null } },
+          buffDuration: { value: buffValue, units: buffUnits },
+        };
+      };
+      const parsedDuration = parseConditionDuration(payload.duration);
+      const parsedDurationData = parsedDuration?.nativeData ?? null;
 
-    let fallbackApplied = 0;
-    if (fallbackTargets.length > 0) {
-      const fallbackDuration = parsedDuration ? { ...parsedDuration.buffDuration } : undefined;
-      const result = await applyToAllTargets(fallbackTargets, {
-        uuid: `Compendium.pf1-next.conditions.Item.${payload.conditionId}`,
-        name: payload.conditionId,
-        type: "buff",
-        refreshDuration: Boolean(fallbackDuration),
-        system: {
-          active: true,
-          tag: payload.conditionId,
-          conditions: [payload.conditionId],
-          ...(fallbackDuration ? { duration: fallbackDuration } : {}),
-        },
-      });
-      fallbackApplied = result.appliedCount;
-      if (fallbackDuration) {
-        durationTrackedCount += fallbackApplied;
-      }
-    }
+      let nativeApplied = 0;
+      let durationTrackedCount = 0;
+      let immuneOrSkippedCount = 0;
+      let duplicateSkippedCount = 0;
+      let pendingReconcileCount = 0;
+      const fallbackTargets: Array<{ actor: EnricherTargetActor; opId: string | null; nextVisibleAppliedOps?: AppliedOpsLedger }> = [];
+      const appliedNames: string[] = [];
+      const appliedConditionLabels: string[] = [];
+      const skippedNames: string[] = [];
 
-    const totalApplied = nativeApplied + fallbackApplied;
-    const durationWasTracked = totalApplied > 0 && durationTrackedCount === totalApplied;
-    const durSuffix = payload.duration
-      ? (durationWasTracked ? ` (${payload.duration})` : ` (track duration: ${payload.duration})`)
-      : "";
-    if (totalApplied > 0) {
-      const targetList = appliedNames.length > 0 ? appliedNames.join(", ") : `${totalApplied} target(s)`;
-      const condSummary = appliedConditionLabels.length > 0 ? appliedConditionLabels.join("/") : payload.conditionId;
-      notify?.info?.(`Applied ${condSummary}${durSuffix} to ${targetList}.`);
-    }
-    if (immuneOrSkippedCount > 0) {
-      notify?.info?.(`${skippedNames.join(", ")}: immune or already affected by ${payload.conditionId}.`);
-    }
-    return {
-      applied: totalApplied > 0,
-      count: totalApplied,
-      ...(unauthorizedNames.length > 0 ? { unauthorizedCount: unauthorizedNames.length } : {}),
-      ...(immuneOrSkippedCount > 0 ? { immuneOrSkippedCount } : {}),
-    };
+      for (const actor of ownedTargets) {
+        const targetActor = actor as {
+          id?: string;
+          uuid?: string;
+          name?: string;
+          update?: (data: Record<string, unknown>) => Promise<unknown>;
+          setCondition?: (id: string, enabled: boolean | Record<string, unknown>, context?: Record<string, unknown>) => Promise<unknown>;
+          toggleStatusEffect?: (id: string, options?: Record<string, unknown>) => Promise<unknown>;
+        };
+        const actorName = String(targetActor.name ?? "Target");
+        const targetStorageKey = String(targetActor.uuid ?? targetActor.id ?? "unknown");
+        const opId = baseOpId
+          ?? (msgIdForReceipt
+            ? buildCanonicalOpId({
+                messageId: msgIdForReceipt,
+                semanticAction: "apply-condition",
+                attackIndex: payload.attackIndex,
+                targetStorageKey,
+                stableEffectKey: payload.conditionId,
+              })
+            : null);
+
+        let nextVisibleAppliedOps: AppliedOpsLedger | undefined;
+        if (opId) {
+          if (isHiddenTarget && msgIdForReceipt) {
+            const hiddenCheck = checkHiddenOpReceiptEligibility(msgIdForReceipt, opId, cardTs, runtime);
+            if (!hiddenCheck.allowed) {
+              if (hiddenCheck.reason === "pending-reconciliation") pendingReconcileCount += 1;
+              else duplicateSkippedCount += 1;
+              continue;
+            }
+            await recordHiddenOpReceipt(
+              msgIdForReceipt,
+              opId,
+              { state: "pending", cardTimestamp: cardTs, startedAt: Date.now() },
+              runtime,
+            );
+          } else {
+            const existingLedger = readActorAppliedOps(targetActor);
+            const visCheck = checkAppliedOpsEligibility(existingLedger, opId, cardTs);
+            if (!visCheck.allowed) {
+              duplicateSkippedCount += 1;
+              continue;
+            }
+            nextVisibleAppliedOps = buildNextAppliedOpsLedger(existingLedger, opId, cardTs);
+          }
+        }
+
+        try {
+          if (typeof targetActor.setCondition === "function") {
+            const enabledArg: boolean | Record<string, unknown> = parsedDurationData ?? true;
+            const condContext: Record<string, unknown> = opId && !isHiddenTarget
+              ? { pf1: { escalate: true, appliedOpId: opId, appliedOpsUpdate: nextVisibleAppliedOps } }
+              : { pf1: { escalate: true } };
+            const res = await targetActor.setCondition(payload.conditionId!, enabledArg, condContext);
+            let wasApplied = false;
+            let resolvedCondName = payload.conditionId!;
+            if (res === true) {
+              wasApplied = true;
+            } else if (res !== false && res !== null && res !== undefined && typeof res === "object" && !Array.isArray(res)) {
+              const rec = res as Record<string, unknown>;
+              const enabledEntry = Object.entries(rec).find(([, v]) => Boolean(v));
+              if (enabledEntry) {
+                wasApplied = true;
+                resolvedCondName = enabledEntry[0];
+              } else if (payload.conditionId! in rec) {
+                wasApplied = Boolean(rec[payload.conditionId!]);
+              }
+            } else if (res !== false && res !== null && res !== undefined) {
+              wasApplied = true;
+            }
+            if (!wasApplied) {
+              immuneOrSkippedCount += 1;
+              skippedNames.push(actorName);
+              continue;
+            }
+            if (opId && isHiddenTarget && msgIdForReceipt) {
+              await recordHiddenOpReceipt(
+                msgIdForReceipt,
+                opId,
+                { state: "committed", cardTimestamp: cardTs, startedAt: Date.now() },
+                runtime,
+              );
+            }
+            nativeApplied += 1;
+            if (parsedDurationData) durationTrackedCount += 1;
+            appliedNames.push(actorName);
+            if (!appliedConditionLabels.includes(resolvedCondName)) {
+              appliedConditionLabels.push(resolvedCondName);
+            }
+            continue;
+          } else if (typeof targetActor.toggleStatusEffect === "function") {
+            const res = await targetActor.toggleStatusEffect(payload.conditionId!, { active: true });
+            if (res === false) {
+              immuneOrSkippedCount += 1;
+              skippedNames.push(actorName);
+              continue;
+            }
+            if (nextVisibleAppliedOps && typeof targetActor.update === "function") {
+              await targetActor.update({ "flags.pf1-next.appliedOps": nextVisibleAppliedOps });
+            } else if (opId && isHiddenTarget && msgIdForReceipt) {
+              await recordHiddenOpReceipt(
+                msgIdForReceipt,
+                opId,
+                { state: "committed", cardTimestamp: cardTs, startedAt: Date.now() },
+                runtime,
+              );
+            }
+            nativeApplied += 1;
+            appliedNames.push(actorName);
+            if (!appliedConditionLabels.includes(payload.conditionId!)) {
+              appliedConditionLabels.push(payload.conditionId!);
+            }
+            continue;
+          }
+          fallbackTargets.push({ actor: actor as EnricherTargetActor, opId, nextVisibleAppliedOps });
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : String(err);
+          notify?.warn?.(`Could not apply ${payload.conditionId}: ${msg}`);
+        }
+      }
+
+      let fallbackApplied = 0;
+      if (fallbackTargets.length > 0) {
+        const fallbackDuration = parsedDuration ? { ...parsedDuration.buffDuration } : undefined;
+        const result = await applyToAllTargets(
+          fallbackTargets.map((f) => f.actor),
+          {
+            uuid: `Compendium.pf1-next.conditions.Item.${payload.conditionId}`,
+            name: payload.conditionId!,
+            type: "buff",
+            refreshDuration: Boolean(fallbackDuration),
+            system: {
+              active: true,
+              tag: payload.conditionId,
+              conditions: [payload.conditionId],
+              ...(fallbackDuration ? { duration: fallbackDuration } : {}),
+            },
+          },
+        );
+        fallbackApplied = result.appliedCount;
+        for (const f of fallbackTargets) {
+          if (f.nextVisibleAppliedOps) {
+            const a = f.actor as { update?: (d: Record<string, unknown>) => Promise<unknown> };
+            if (typeof a.update === "function") {
+              await a.update({ "flags.pf1-next.appliedOps": f.nextVisibleAppliedOps });
+            }
+          } else if (f.opId && isHiddenTarget && msgIdForReceipt) {
+            await recordHiddenOpReceipt(
+              msgIdForReceipt,
+              f.opId,
+              { state: "committed", cardTimestamp: cardTs, startedAt: Date.now() },
+              runtime,
+            );
+          }
+        }
+        if (fallbackDuration) {
+          durationTrackedCount += fallbackApplied;
+        }
+      }
+
+      const totalApplied = nativeApplied + fallbackApplied;
+      const durationWasTracked = totalApplied > 0 && durationTrackedCount === totalApplied;
+      const durSuffix = payload.duration
+        ? (durationWasTracked ? ` (${payload.duration})` : ` (track duration: ${payload.duration})`)
+        : "";
+      if (totalApplied > 0) {
+        const targetList = appliedNames.length > 0 ? appliedNames.join(", ") : `${totalApplied} target(s)`;
+        const condSummary = appliedConditionLabels.length > 0 ? appliedConditionLabels.join("/") : payload.conditionId;
+        notify?.info?.(`Applied ${condSummary}${durSuffix} to ${targetList}.`);
+      }
+      if (immuneOrSkippedCount > 0) {
+        notify?.info?.(`${skippedNames.join(", ")}: immune or already affected by ${payload.conditionId}.`);
+      }
+      return {
+        applied: totalApplied > 0,
+        count: totalApplied,
+        ...(unauthorizedNames.length > 0 ? { unauthorizedCount: unauthorizedNames.length } : {}),
+        ...(immuneOrSkippedCount > 0 ? { immuneOrSkippedCount } : {}),
+        ...(duplicateSkippedCount > 0 ? { duplicateSkippedCount } : {}),
+        ...(pendingReconcileCount > 0 ? { pendingReconcileCount } : {}),
+      };
+    });
   }
 
   return { applied: false, count: 0 };
@@ -875,9 +1249,9 @@ export function pruneUnauthorizedChatButtons(
 
   let hiddenCount = 0;
   for (const btn of container.querySelectorAll(
-    '[data-action="applyDamageNext"], [data-action="applyConditionNext"], [data-action="pf1-next-apply-target-damage"], [data-action="pf1-next-save"], [data-action="pf1-next-apply-all-damage"], [data-action="pf1-next-roll-npc-saves"], [data-action="pf1-next-sr"]',
+    '[data-action="applyDamageNext"], [data-action="applyConditionNext"], [data-action="pf1-next-apply-target-damage"], [data-action="pf1-next-save"], [data-action="pf1-next-apply-all-damage"], [data-action="pf1-next-roll-npc-saves"], [data-action="pf1-next-sr"], [data-action="pf1-next-check"], [data-action="pf1-next-confused"], [data-action="pf1-next-stop-bleed"], [data-action="pf1-next-concentration"], [data-pf1-next-action]',
   )) {
-    const btnAction = btn.dataset?.action?.trim() ?? "";
+    const btnAction = btn.dataset?.action?.trim() || btn.dataset?.pf1NextAction?.trim() || "";
     if (
       btnAction === "pf1-next-apply-all-damage"
       || btnAction === "pf1-next-roll-npc-saves"
@@ -889,12 +1263,24 @@ export function pruneUnauthorizedChatButtons(
       hiddenCount += 1;
       continue;
     }
-    const tId = btn.dataset?.targetId?.trim() || (btnAction !== "pf1-next-save" ? fallbackTargetId : null);
-    const tUuid = btn.dataset?.targetUuid?.trim() || (btnAction !== "pf1-next-save" ? fallbackTargetUuid : null);
+    const isTurnTickOrSelfAction =
+      btnAction === "pf1-next-check"
+      || btnAction === "pf1-next-confused"
+      || btnAction === "pf1-next-stop-bleed"
+      || btnAction === "pf1-next-concentration";
+    const tId = btn.dataset?.targetId?.trim() || (!isTurnTickOrSelfAction && btnAction !== "pf1-next-save" ? fallbackTargetId : null);
+    const tUuid = btn.dataset?.targetUuid?.trim()
+      || (btnAction === "pf1-next-concentration" ? (typeof msgFlags?.casterActorUuid === "string" ? msgFlags.casterActorUuid : null) : null)
+      || (!isTurnTickOrSelfAction && btnAction !== "pf1-next-save" ? fallbackTargetUuid : null);
     if (!tId && !tUuid) continue;
     const found = resolveTokenByRef(tId, tUuid, runtime);
-    const targetActor = found?.actor as { isOwner?: boolean } | undefined;
-    if (targetActor && targetActor.isOwner === false) {
+    let targetActor = found?.actor as { isOwner?: boolean } | undefined;
+    if (!targetActor && tUuid && typeof runtime.fromUuidSync === "function") {
+      const doc = runtime.fromUuidSync(tUuid) as { actor?: { isOwner?: boolean }; isOwner?: boolean } | null;
+      targetActor = doc?.actor ?? (doc && "isOwner" in doc ? (doc as { isOwner?: boolean }) : undefined);
+    }
+    const ownerAllowed = targetActor ? targetActor.isOwner === true : !isTurnTickOrSelfAction;
+    if (!ownerAllowed) {
       btn.disabled = true;
       btn.hidden = true;
       btn.setAttribute?.("aria-hidden", "true");
@@ -1746,7 +2132,11 @@ export async function hydrateAttackCardForViewer(
     tacticalTags: hydratedTags,
   });
 
+  const hydrationGen = nextHydrationGeneration(messageId);
   const renderedHtml = await renderTemplate(ATTACK_NEXT_CARD_TEMPLATE, cardContext as unknown as Record<string, unknown>);
+  if (!isHydrationGenerationCurrent(messageId, hydrationGen)) {
+    return false;
+  }
   const container = htmlRoot as {
     querySelector?: (sel: string) => { outerHTML: string } | null;
   } | null;
@@ -1859,6 +2249,35 @@ export function readHiddenOpReceipts(
   return {};
 }
 
+export function checkHiddenOpReceiptEligibility(
+  messageId: string | null,
+  opId: string,
+  cardTimestamp: number,
+  runtime?: FoundryRuntimeAdapter,
+): { readonly allowed: boolean; readonly reason: "ok" | "duplicate-op" | "pending-reconciliation" | "pruned-before-window" } {
+  if (!messageId || !runtime?.game?.user?.isGM || !hasPrivateClientSnapshotStore(runtime)) {
+    return { allowed: true, reason: "ok" };
+  }
+  const key = buildPrivateSnapshotKey(messageId, runtime);
+  const rec = readPrivateClientSnapshotMap(runtime)[key];
+  const receipts = (rec?.hiddenReceipts && typeof rec.hiddenReceipts === "object")
+    ? (rec.hiddenReceipts as Record<string, HiddenOpReceiptRecord>)
+    : {};
+  const existing = receipts[opId];
+  if (existing) {
+    return existing.state === "pending"
+      ? { allowed: false, reason: "pending-reconciliation" }
+      : { allowed: false, reason: "duplicate-op" };
+  }
+  const prunedBefore = typeof rec?.hiddenReceiptsPrunedBefore === "number" && Number.isFinite(rec.hiddenReceiptsPrunedBefore)
+    ? rec.hiddenReceiptsPrunedBefore
+    : 0;
+  if (prunedBefore > 0 && cardTimestamp > 0 && cardTimestamp <= prunedBefore) {
+    return { allowed: false, reason: "pruned-before-window" };
+  }
+  return { allowed: true, reason: "ok" };
+}
+
 export async function recordHiddenOpReceipt(
   messageId: string,
   opId: string,
@@ -1872,17 +2291,81 @@ export async function recordHiddenOpReceipt(
     (current) => {
       const prev = current[key] ?? {};
       const prevReceipts = (prev.hiddenReceipts && typeof prev.hiddenReceipts === "object")
-        ? (prev.hiddenReceipts as Record<string, HiddenOpReceiptRecord>)
+        ? { ...(prev.hiddenReceipts as Record<string, HiddenOpReceiptRecord>) }
         : {};
+      prevReceipts[opId] = receipt;
+
+      let prunedBefore = typeof prev.hiddenReceiptsPrunedBefore === "number" && Number.isFinite(prev.hiddenReceiptsPrunedBefore)
+        ? prev.hiddenReceiptsPrunedBefore
+        : 0;
+
+      // Prune ONLY committed receipts when count > MAX_APPLIED_OPS; NEVER evict `"pending"` receipts!
+      const committedEntries = Object.entries(prevReceipts)
+        .filter(([, r]) => r?.state === "committed")
+        .sort((a, b) => (a[1].cardTimestamp ?? 0) - (b[1].cardTimestamp ?? 0) || a[0].localeCompare(b[0]));
+      if (committedEntries.length > MAX_APPLIED_OPS) {
+        const excess = committedEntries.length - MAX_APPLIED_OPS;
+        for (let i = 0; i < excess; i += 1) {
+          const [victimKey, victimRec] = committedEntries[i]!;
+          prunedBefore = Math.max(prunedBefore, Number(victimRec.cardTimestamp ?? 0) || 0);
+          delete prevReceipts[victimKey];
+        }
+      }
+
       current[key] = {
         ...prev,
-        hiddenReceipts: { ...prevReceipts, [opId]: receipt },
+        hiddenReceipts: prevReceipts,
+        ...(prunedBefore > 0 ? { hiddenReceiptsPrunedBefore: prunedBefore } : {}),
         savedAt: Date.now(),
       };
       return current;
     },
     key,
   );
+}
+
+/**
+ * Explicit GM reconciliation helper for a stranded `"pending"` hidden-target receipt
+ * (Master Spec v2.5 L8):
+ * - `"confirm-committed"`: marks the receipt `"committed"` when the GM confirms the mutation landed.
+ * - `"authorize-retry"`: clears the `"pending"` receipt when the GM confirms no mutation occurred.
+ */
+export async function reconcileHiddenOpReceipt(
+  messageId: string,
+  opId: string,
+  decision: "confirm-committed" | "authorize-retry",
+  runtime: FoundryRuntimeAdapter,
+): Promise<{ readonly reconciled: boolean; readonly state: "committed" | "cleared" | "missing" }> {
+  if (!messageId || !opId || !runtime.game?.user?.isGM || !hasPrivateClientSnapshotStore(runtime)) {
+    return { reconciled: false, state: "missing" };
+  }
+  const key = buildPrivateSnapshotKey(messageId, runtime);
+  let outcome: { reconciled: boolean; state: "committed" | "cleared" | "missing" } = { reconciled: false, state: "missing" };
+  await enqueuePrivateSnapshotMutation(
+    runtime,
+    (current) => {
+      const prev = current[key];
+      if (!prev || !prev.hiddenReceipts || typeof prev.hiddenReceipts !== "object") return null;
+      const receipts = { ...(prev.hiddenReceipts as Record<string, HiddenOpReceiptRecord>) };
+      const existing = receipts[opId];
+      if (!existing) return null;
+      if (decision === "confirm-committed") {
+        receipts[opId] = { ...existing, state: "committed" };
+        outcome = { reconciled: true, state: "committed" };
+      } else {
+        delete receipts[opId];
+        outcome = { reconciled: true, state: "cleared" };
+      }
+      current[key] = {
+        ...prev,
+        hiddenReceipts: receipts,
+        savedAt: Date.now(),
+      };
+      return current;
+    },
+    key,
+  );
+  return outcome;
 }
 
 export function findPersistedGmSpellSnapshot(

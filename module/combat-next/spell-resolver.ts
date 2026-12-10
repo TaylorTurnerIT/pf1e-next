@@ -1820,6 +1820,8 @@ export interface SpellChatTargetRowView {
   readonly saveType: SaveKey | null;
   readonly rollSaveLabel: string | null;
   readonly canApplyDamage: boolean;
+  readonly applyDamageLabel: string;
+  readonly hasDrPoolAbsorption: boolean;
   readonly canApplyHalf: boolean;
   readonly preMitigated: boolean;
   readonly saveContextJson: string | null;
@@ -2186,8 +2188,8 @@ export function buildSpellChatCardViewModel(
   let gmPendingNpcCount = 0;
 
   for (const outcome of resolution.outcomes) {
-    // Hidden or SECRET disposition tokens are strictly omitted from player-facing views!
-    if (isPlayerWithPrivacy && (outcome.hidden || outcome.disposition === "secret")) {
+    // Hidden or SECRET disposition tokens are UNCONDITIONALLY omitted from player-facing views (independent of showNpcDcAndAc)!
+    if (viewer === "player" && (outcome.hidden || outcome.disposition === "secret")) {
       continue;
     }
 
@@ -2214,7 +2216,11 @@ export function buildSpellChatCardViewModel(
     const saveType = outcome.save?.saveType ?? null;
     const rollSaveLabel = canRollSave && saveType ? `Roll ${SAVE_LABELS[saveType]}` : null;
 
-    const canApplyDamage = !redactNpcMath && !isPending && outcome.finalHpDamage > 0;
+    const hasDrPoolAbsorption = Boolean(
+      outcome.damage?.poolUpdates?.some((u) => u.kind === "dr" && Number(u.absorbed ?? 0) > 0),
+    );
+    const canApplyDamage = !redactNpcMath && !isPending && (outcome.finalHpDamage > 0 || hasDrPoolAbsorption);
+    const applyDamageLabel = outcome.finalHpDamage <= 0 && hasDrPoolAbsorption ? "Absorb" : "Apply";
     const canApplyHalf = !redactNpcMath && !isPending && resolution.rawDamageTotal > 0 && outcome.sr.overcome;
     const exposedDamage = redactNpcMath ? 0 : outcome.finalHpDamage;
 
@@ -2238,7 +2244,7 @@ export function buildSpellChatCardViewModel(
       }));
 
     if (viewer === "gm") {
-      if (!isPending && outcome.finalHpDamage > 0) {
+      if (!isPending && (outcome.finalHpDamage > 0 || hasDrPoolAbsorption)) {
         gmApplyAllDamageTotal += outcome.finalHpDamage;
         gmApplyAllTargetCount += 1;
       }
@@ -2260,6 +2266,8 @@ export function buildSpellChatCardViewModel(
       saveType,
       rollSaveLabel,
       canApplyDamage,
+      applyDamageLabel,
+      hasDrPoolAbsorption,
       canApplyHalf,
       preMitigated: !redactNpcMath,
       saveContextJson,
@@ -2278,7 +2286,7 @@ export function buildSpellChatCardViewModel(
 
   const applyAllAction = viewer === "gm" && gmApplyAllTargetCount > 0
     ? {
-      label: `Apply All (${gmApplyAllDamageTotal})`,
+      label: gmApplyAllDamageTotal > 0 ? `Apply All (${gmApplyAllDamageTotal})` : "Apply All (Absorb)",
       totalDamage: gmApplyAllDamageTotal,
       targetCount: gmApplyAllTargetCount,
     }
@@ -2308,7 +2316,7 @@ export function buildSpellChatCardViewModel(
       damageFormulaLabel: redactedDamageLabel,
     },
     caster: {
-      id: resolution.caster.id,
+      id: hideSpellDc ? "npc-caster" : resolution.caster.id,
       name: hideSpellDc ? (resolution.caster.publicName || "Caster") : resolution.caster.name,
     },
     actions: {

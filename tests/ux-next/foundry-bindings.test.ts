@@ -120,7 +120,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
 
     const applyDamage = vi.fn(async () => undefined);
     const createEmbeddedDocuments = vi.fn(async (_type: string, docs: unknown[]) => docs);
-    const actor = { id: "npc-1", name: "Ogre", applyDamage, createEmbeddedDocuments };
+    const actor = { id: "npc-1", name: "Ogre", isOwner: true, applyDamage, createEmbeddedDocuments };
     const runtime: FoundryRuntimeAdapter = {
       systemId: "pf1-next",
       canvas: {
@@ -2609,7 +2609,15 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       await new Promise((r) => setTimeout(r, 10));
 
       expect(applyDamage).toHaveBeenCalledTimes(1);
-      expect(applyDamage).toHaveBeenCalledWith(9);
+      expect(applyDamage).toHaveBeenCalledWith(
+        9,
+        expect.objectContaining({
+          appliedOpsUpdate: expect.objectContaining({
+            ids: expect.objectContaining({ "msg-lazy-r14|apply-damage|-|act-s|-": expect.any(Number) }),
+            prunedBefore: 0,
+          }),
+        }),
+      );
     } finally {
       for (const [k, v] of Object.entries(saved)) {
         if (v === undefined) delete g[k];
@@ -3682,12 +3690,19 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       gmRuntime,
     );
     expect(applyAllRes.applied).toBe(true);
-    expect(pcApplyDamage).toHaveBeenCalledWith(10, {
-      defenseBreakdown: {
-        totalDamage: 10,
-        instances: [{ damageType: "fire", finalAmount: 10 }],
-      },
-    });
+    expect(pcApplyDamage).toHaveBeenCalledWith(
+      10,
+      expect.objectContaining({
+        defenseBreakdown: {
+          totalDamage: 10,
+          instances: [{ damageType: "fire", finalAmount: 10 }],
+        },
+        appliedOpsUpdate: expect.objectContaining({
+          ids: expect.objectContaining({ "msg-spell-1|apply-damage|-|act-pc|-": expect.any(Number) }),
+          prunedBefore: 0,
+        }),
+      }),
+    );
     expect(rogueApplyDamage).not.toHaveBeenCalled();
 
     // 5. Stop Bleed button clears bleed status and bleedAmount flag cleanly
@@ -3906,7 +3921,15 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
           users: { activeGM: { id: "user-gm" } },
           socket: { emit: (_ch: string, payload: unknown) => emitted.push(payload) },
         },
-        canvas: gmRuntime.canvas,
+        canvas: {
+          tokens: {
+            placeables: [
+              { id: "tok-p1", document: { id: "tok-p1", uuid: "Scene.s1.Token.tok-p1" }, actor: { ...p1Actor, isOwner: true } },
+              { id: "tok-p2", document: { id: "tok-p2", uuid: "Scene.s1.Token.tok-p2" }, actor: { ...p2Actor, isOwner: false } },
+            ],
+            controlled: [],
+          },
+        },
         ui: gmRuntime.ui,
       },
     );
