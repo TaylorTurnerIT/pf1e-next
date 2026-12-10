@@ -2902,7 +2902,12 @@ export class ActorPF extends foundry.documents.Actor {
         || Number(this.flags?.["pf1-next"]?.bleedAmount ?? 0) > 0,
       );
       if (isHealing && !asNonlethal && options.mundaneHealing !== true && wasBleeding) {
-        updateData["flags.pf1-next.-=bleedAmount"] = null;
+        // Only emit a flag deletion when `bleedAmount` is actually set; otherwise full-HP magical healing
+        // with only `statuses.has("bleed")` keeps `updateData` empty so Foundry does not return a no-op `undefined`
+        // that could be mistaken for a cancelled HP update (CRB p. 566: any magical healing stops bleed).
+        if (this.flags?.["pf1-next"]?.bleedAmount !== undefined) {
+          updateData["flags.pf1-next.-=bleedAmount"] = null;
+        }
         shouldClearBleedCondition = true;
         options.bleedStopped = true;
         if (callerOptions) callerOptions.bleedStopped = true;

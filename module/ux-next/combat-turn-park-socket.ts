@@ -1,0 +1,232 @@
+/**
+ * PF1e-Next Authorized GM Socket Relay for Non-GM Ready & Delay Turn-Park Actions.
+ *
+ * When a non-GM player triggers Ready or acts from Delay and the placement requires updating
+ * either `Combat.turn` or an unowned neighbor combatant (tied or 1-ULP adjacent initiative),
+ * Foundry v14 rejects direct client writes on unowned embedded Combatants. This helper routes
+ * the request to the active GM with strict server-side ownership verification, and fails closed
+ * cleanly when no active GM is connected.
+ *
+ * Provenance: original_book_verified: false.
+ */
+
+import { hasActiveGM, isActiveGmRuntime, type GmWriterRuntimeLike } from "./gm-writer";
+import type { DelayActionResult } from "./apps/combat-tracker-state";
+
+export const COMBAT_TURN_PARK_EVENT_TYPE = "pf1NextCombatTurnParkAction" as const;
+export const COMBAT_TURN_PARK_REPLY_TYPE = "pf1NextCombatTurnParkReply" as const;
+
+export interface CombatTurnParkSocketRuntime extends GmWriterRuntimeLike {
+  readonly systemId?: string;
+  readonly game?: GmWriterRuntimeLike["game"] & {
+    readonly system?: { readonly id?: string };
+    readonly socket?: {
+      readonly emit?: (
+        channel: string,
+        data: unknown,
+        options?: { readonly recipients?: readonly string[] },
+        ack?: () => void,
+      ) => void;
+    };
+    readonly users?: {
+      readonly activeGM?: { readonly id?: string; readonly isSelf?: boolean } | null;
+      readonly get?: (id: string) => { readonly id?: string; readonly isGM?: boolean; readonly active?: boolean } | undefined;
+      readonly [Symbol.iterator]?: () => Iterator<{ readonly id?: string; readonly isGM?: boolean; readonly active?: boolean }>;
+    };
+    readonly combats?: {
+      readonly get?: (id: string) => {
+        readonly id?: string;
+        readonly combatants?: {
+          readonly get?: (cid: string) => {
+            readonly id?: string;
+            readonly testUserPermission?: (user: unknown, level: string) => boolean;
+            readonly actor?: { readonly testUserPermission?: (user: unknown, level: string) => boolean } | null;
+          } | undefined;
+        };
+        readonly actFromDelay?: (combatantId: string, placement?: "before" | "after") => Promise<DelayActionResult | null>;
+        readonly triggerReady?: (combatantId: string) => Promise<DelayActionResult | null>;
+      } | undefined;
+    };
+  };
+}
+
+export interface CombatTurnParkDelegationResult {
+  readonly delegated: boolean;
+  readonly ok: boolean;
+  readonly plan: DelayActionResult | null;
+  readonly reason?: string;
+}
+
+interface PendingTurnParkEntry {
+  readonly requestId: string;
+  readonly expectedGmId: string;
+  readonly resolve: (result: CombatTurnParkDelegationResult) => void;
+  readonly timer: ReturnType<typeof setTimeout>;
+}
+
+const PENDING_TURN_PARK_REQUESTS = new Map<string, PendingTurnParkEntry>();
+let requestCounter = 0;
+
+function resolveActiveGmId(gameObj: CombatTurnParkSocketRuntime["game"]): string | null {
+  const users = gameObj?.users;
+  if (!users) return null;
+  if (users.activeGM?.id) return String(users.activeGM.id);
+  if (typeof users[Symbol.iterator] === "function") {
+    for (const u of users as Iterable<{ id?: string; isGM?: boolean; active?: boolean }>) {
+      if (u?.isGM && u?.active !== false && u?.id) return String(u.id);
+    }
+  }
+  return null;
+}
+
+export function requestGmCombatTurnParkAction(params: {
+  readonly action: "actFromDelay" | "triggerReady";
+  readonly combatId: string;
+  readonly combatantId: string;
+  readonly placement?: "before" | "after";
+  readonly runtime?: CombatTurnParkSocketRuntime;
+  readonly timeoutMs?: number;
+}): Promise<CombatTurnParkDelegationResult> {
+  const gameObj = params.runtime?.game
+    ?? (globalThis as { game?: CombatTurnParkSocketRuntime["game"] }).game;
+  if (!gameObj || !hasActiveGM({ game: gameObj })) {
+    return Promise.resolve({ delegated: false, ok: false, plan: null, reason: "no-active-gm" });
+  }
+  const activeGmId = resolveActiveGmId(gameObj);
+  const socket = gameObj.socket;
+  if (!activeGmId || !socket || typeof socket.emit !== "function") {
+    return Promise.resolve({ delegated: false, ok: false, plan: null, reason: "socket-unavailable" });
+  }
+
+  requestCounter += 1;
+  const requestId = `ctp-${Date.now()}-${requestCounter}`;
+  const systemId = String(gameObj.system?.id ?? params.runtime?.systemId ?? "pf1");
+  const channel = `system.${systemId}`;
+  const timeoutMs = Math.max(50, Number(params.timeoutMs ?? 4000));
+
+  return new Promise<CombatTurnParkDelegationResult>((resolve) => {
+    const timer = setTimeout(() => {
+      PENDING_TURN_PARK_REQUESTS.delete(requestId);
+      resolve({ delegated: true, ok: false, plan: null, reason: "timeout" });
+    }, timeoutMs);
+    if (typeof (timer as { unref?: () => void }).unref === "function") {
+      (timer as { unref: () => void }).unref();
+    }
+
+    PENDING_TURN_PARK_REQUESTS.set(requestId, {
+      requestId,
+      expectedGmId: activeGmId,
+      resolve,
+      timer,
+    });
+
+    try {
+      socket.emit!(
+        channel,
+        {
+          eventType: COMBAT_TURN_PARK_EVENT_TYPE,
+          requestId,
+          action: params.action,
+          combatId: params.combatId,
+          combatantId: params.combatantId,
+          ...(params.placement ? { placement: params.placement } : {}),
+        },
+        { recipients: [activeGmId] },
+        () => {
+          // Relay transport ack only; resolve exclusively on authenticated GM reply.
+        },
+      );
+    } catch {
+      clearTimeout(timer);
+      PENDING_TURN_PARK_REQUESTS.delete(requestId);
+      resolve({ delegated: true, ok: false, plan: null, reason: "socket-emit-failed" });
+    }
+  });
+}
+
+export function handleCombatTurnParkReplySocketMessage(payload: unknown, senderId?: string): boolean {
+  if (!payload || typeof payload !== "object") return false;
+  const msg = payload as Record<string, unknown>;
+  if (msg.eventType !== COMBAT_TURN_PARK_REPLY_TYPE) return false;
+  const requestId = typeof msg.requestId === "string" ? msg.requestId : "";
+  const pending = PENDING_TURN_PARK_REQUESTS.get(requestId);
+  if (!pending) return false;
+  if (senderId && pending.expectedGmId && senderId !== pending.expectedGmId) return false;
+
+  clearTimeout(pending.timer);
+  PENDING_TURN_PARK_REQUESTS.delete(requestId);
+  pending.resolve({
+    delegated: true,
+    ok: Boolean(msg.ok),
+    plan: (msg.plan && typeof msg.plan === "object" ? (msg.plan as DelayActionResult) : null),
+    ...(typeof msg.reason === "string" ? { reason: msg.reason } : {}),
+  });
+  return true;
+}
+
+export async function handleCombatTurnParkSocketMessage(
+  payload: unknown,
+  senderId: string | undefined,
+  runtime: CombatTurnParkSocketRuntime,
+): Promise<boolean> {
+  if (!payload || typeof payload !== "object") return false;
+  const msg = payload as Record<string, unknown>;
+  if (msg.eventType !== COMBAT_TURN_PARK_EVENT_TYPE) return false;
+  if (!isActiveGmRuntime(runtime)) return false;
+
+  const requestId = typeof msg.requestId === "string" ? msg.requestId : "";
+  const action = msg.action === "triggerReady" || msg.action === "actFromDelay" ? msg.action : null;
+  const combatId = typeof msg.combatId === "string" ? msg.combatId : "";
+  const combatantId = typeof msg.combatantId === "string" ? msg.combatantId : "";
+  const placement = msg.placement === "before" ? "before" : "after";
+
+  const systemId = String(runtime.game?.system?.id ?? runtime.systemId ?? "pf1");
+  const channel = `system.${systemId}`;
+  const sendReply = (ok: boolean, plan: DelayActionResult | null, reason?: string): void => {
+    if (!senderId || typeof runtime.game?.socket?.emit !== "function") return;
+    runtime.game.socket.emit(
+      channel,
+      {
+        eventType: COMBAT_TURN_PARK_REPLY_TYPE,
+        requestId,
+        ok,
+        plan,
+        ...(reason ? { reason } : {}),
+      },
+      { recipients: [senderId] },
+    );
+  };
+
+  if (!action || !combatId || !combatantId || !senderId) {
+    sendReply(false, null, "invalid-request");
+    return true;
+  }
+
+  const combat = runtime.game?.combats?.get?.(combatId);
+  const combatant = combat?.combatants?.get?.(combatantId);
+  const senderUser = runtime.game?.users?.get?.(senderId);
+  const authorized = Boolean(
+    combat
+    && combatant
+    && senderUser
+    && (
+      senderUser.isGM
+      || (typeof combatant.testUserPermission === "function" && combatant.testUserPermission(senderUser, "OWNER"))
+      || (typeof combatant.actor?.testUserPermission === "function" && combatant.actor.testUserPermission(senderUser, "OWNER"))
+    ),
+  );
+  if (!authorized || !combat) {
+    sendReply(false, null, "unauthorized");
+    return true;
+  }
+
+  try {
+    const plan = action === "triggerReady"
+      ? await combat.triggerReady?.(combatantId) ?? null
+      : await combat.actFromDelay?.(combatantId, placement) ?? null;
+    sendReply(Boolean(plan), plan, plan ? undefined : "action-rejected");
+  } catch {
+    sendReply(false, null, "execution-error");
+  }
+  return true;
+}

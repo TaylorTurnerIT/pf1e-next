@@ -64,6 +64,11 @@ import {
   withOrderedLocks,
 } from "./actor-lock";
 import {
+  handleCombatTurnParkReplySocketMessage,
+  handleCombatTurnParkSocketMessage,
+  type CombatTurnParkSocketRuntime,
+} from "./combat-turn-park-socket";
+import {
   acquireGmWriterLease,
   clearGmWriterStateForTests,
   evaluateCardAutomationEligibility,
@@ -914,6 +919,8 @@ export function registerPF1NextRuntime(
       void handleSpellAoECaptureSocketMessage(payload, senderId, runtime);
       handleSpellAoECaptureReplySocketMessage(payload, senderId);
       handleSpellActionReplySocketMessage(payload, senderId);
+      void handleCombatTurnParkSocketMessage(payload, senderId, runtime as unknown as CombatTurnParkSocketRuntime);
+      handleCombatTurnParkReplySocketMessage(payload, senderId);
     });
   };
   bindSystemSocket();
@@ -1947,8 +1954,14 @@ export function registerPF1NextRuntime(
         }
         return out;
       };
-      const persistResolvedTurnStartKind = async (actorRec: typeof activeActor, kind: string): Promise<void> => {
-        if (!actorRec || typeof actorRec.update !== "function") return;
+      const persistResolvedTurnStartKind = async (
+        actorRec: typeof activeActor,
+        kind: string,
+        isStillLive?: () => boolean,
+      ): Promise<boolean> => {
+        if (!actorRec) return false;
+        if (isStillLive && !isStillLive()) return false;
+        if (typeof actorRec.update !== "function") return true;
         const prev = readResolvedTurnStartKinds(actorRec);
         const kindsObj: Record<string, string> = {};
         for (const k of prev) kindsObj[k] = turnTokenForStrip;
@@ -1962,15 +1975,31 @@ export function registerPF1NextRuntime(
         const forcedReplacement = (globalThis as {
           foundry?: { data?: { operators?: { ForcedReplacement?: { create?: (val: unknown) => unknown } } } };
         }).foundry?.data?.operators?.ForcedReplacement;
-        await actorRec.update({
+        const updateRes = await actorRec.update({
           "flags.pf1-next.turnStartResolved": typeof forcedReplacement?.create === "function"
             ? forcedReplacement.create(nextRecord)
             : nextRecord,
         });
-        if (actorRec.flags && typeof actorRec.flags === "object") {
+        const liveFlag = actorRec.flags?.["pf1-next"]?.turnStartResolved as
+          | { combatId?: string | null; round?: number; turnToken?: string; kinds?: Record<string, unknown> }
+          | undefined;
+        const committed = (updateRes !== undefined && updateRes !== null && updateRes !== false)
+          || liveFlag?.kinds?.[kind] === turnTokenForStrip;
+        if (!committed) return false;
+        // Never overwrite a newer round's claim in memory if combat advanced during the awaited update!
+        if (isStillLive && !isStillLive()) return false;
+        const newerRoundInMemory = Boolean(
+          liveFlag
+          && liveFlag.combatId === combatIdForStrip
+          && Number.isFinite(Number(liveFlag.round))
+          && Number(liveFlag.round) > roundForStrip,
+        );
+        if (newerRoundInMemory) return false;
+        if (actorRec.flags && typeof actorRec.flags === "object" && liveFlag?.kinds?.[kind] !== turnTokenForStrip) {
           actorRec.flags["pf1-next"] ??= {};
           actorRec.flags["pf1-next"].turnStartResolved = nextRecord;
         }
+        return true;
       };
 
       const fhMatch = String(activeActor.flags?.["pf1-next"]?.fastHealing ?? activeActor.system?.traits?.fastHealing ?? "").match(/\d+/);
@@ -2205,9 +2234,11 @@ export function registerPF1NextRuntime(
                     // Re-check liveness after awaited status write so a mid-await round advance or deletion
                     // never allows this stale handler to overwrite a newer round's turnStartResolved claim!
                     if (!isStaleStabilizeTurn()) {
-                      await persistResolvedTurnStartKind(activeActor, kindKey);
+                      const persisted = await persistResolvedTurnStartKind(activeActor, kindKey, () => !isStaleStabilizeTurn());
+                      resolvedThisClick = persisted || isStaleStabilizeTurn();
+                    } else {
+                      resolvedThisClick = true;
                     }
-                    resolvedThisClick = true;
                   });
                 }
               } else {
@@ -2220,7 +2251,7 @@ export function registerPF1NextRuntime(
                   }
                   if (prompt.kind === "fast-healing" || prompt.kind === "regeneration") {
                     const healAmt = Math.max(1, Math.floor(Number(prompt.amount ?? 1)));
-                    await persistResolvedTurnStartKind(activeActor, kindKey);
+                    if (!(await persistResolvedTurnStartKind(activeActor, kindKey))) return;
                     if (typeof activeActor.applyDamage === "function") {
                       await activeActor.applyDamage(-healAmt);
                     }
@@ -2237,14 +2268,14 @@ export function registerPF1NextRuntime(
                       const parsed = Number.parseInt(formula, 10);
                       total = Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
                     }
-                    await persistResolvedTurnStartKind(activeActor, kindKey);
+                    if (!(await persistResolvedTurnStartKind(activeActor, kindKey))) return;
                     if (total > 0 && typeof activeActor.applyDamage === "function") {
                       await activeActor.applyDamage(total, { resolveDefenses: false });
                     }
                     resolvedThisClick = true;
                   } else if (prompt.kind === "concentration") {
+                    if (!(await persistResolvedTurnStartKind(activeActor, kindKey))) return;
                     runtime.ui?.notifications?.info?.(`Maintained concentration on ${prompt.label.replace(/^Maintain:\s*/, "")}.`);
-                    await persistResolvedTurnStartKind(activeActor, kindKey);
                     resolvedThisClick = true;
                   }
                 });

@@ -133,7 +133,7 @@ describe("PF1e-Next Foundry Core Runtime Behavior", () => {
     );
 
     g.foundry = {
-      documents: { Actor: StubDocument, Item: StubDocument, ActiveEffect: StubDocument, RegionDocument: StubDocument },
+      documents: { Actor: StubDocument, Item: StubDocument, ActiveEffect: StubDocument, RegionDocument: StubDocument, Combat: StubDocument },
       abstract: { TypeDataModel: StubDataModel, DataModel: StubDataModel },
       data: { fields: fieldProxy },
       dice: { Roll: StubBaseRoll, terms: { Die: class {}, NumericTerm: class {}, OperatorTerm: class {}, ParentheticalTerm: class {} } },
@@ -156,7 +156,7 @@ describe("PF1e-Next Foundry Core Runtime Behavior", () => {
       },
     };
     g.CONFIG = { Dice: { rolls: [] }, statusEffects: [] };
-    g.Hooks = { call: vi.fn(() => true), callAll: vi.fn() };
+    g.Hooks = { call: vi.fn(() => true), callAll: vi.fn(), on: vi.fn() };
     g.ui = { notifications: { info: vi.fn(), warn: vi.fn(), error: vi.fn() } };
     g.game = { settings: { get: vi.fn(() => false) }, i18n: { localize: (s: string) => s, format: (s: string) => s } };
     g._loc = (key: string) => key;
@@ -1081,6 +1081,268 @@ describe("PF1e-Next Foundry Core Runtime Behavior", () => {
       }
     } finally {
       (globalThis as Record<string, unknown>).game = origGame;
+    }
+  });
+
+  it("skips setConditions on cancelled ActorPF#applyDamage updates while still stopping Bleed on full-HP magical healing (Sol R6 + Opus P3-1)", async () => {
+    // @ts-expect-error -- PF1 document .mjs module
+    const { ActorPF } = await import("../../module/documents/actor.mjs");
+    const origGame = (globalThis as Record<string, unknown>).game;
+    (globalThis as Record<string, unknown>).game = {
+      settings: {
+        get: (ns: string, key: string) => {
+          if (ns === "pf1" && key === "healthConfig") {
+            return { getActorConfig: () => ({ rules: { useWoundsAndVigor: false } }) };
+          }
+          return undefined;
+        },
+      },
+      time: { worldTime: 100 },
+      combat: null,
+    };
+
+    try {
+      // 1. Cancelled non-empty HP update (`this.update` resolves `undefined`) MUST NOT call `setConditions`
+      const cancelledSetConditions = vi.fn(async () => true);
+      const cancelledUpdate = vi.fn(async () => undefined);
+      const bleedingHurt = {
+        id: "actor-cancel-dmg",
+        type: "character",
+        isOwner: true,
+        statuses: new Set(["bleed"]),
+        flags: { "pf1-next": { bleedAmount: 2 } },
+        system: { attributes: { hp: { value: 10, max: 20, temp: 0, nonlethal: 0 } }, traits: {} },
+        update: cancelledUpdate,
+        setConditions: cancelledSetConditions,
+        resolveDamageDefenses: ActorPF.prototype.resolveDamageDefenses,
+      };
+      const cancelRes = await ActorPF.prototype.applyDamage.call(bleedingHurt, -5, { resolveDefenses: false });
+      expect(cancelRes).toBeUndefined();
+      expect(cancelledUpdate).toHaveBeenCalledTimes(1);
+      expect(cancelledSetConditions).not.toHaveBeenCalled();
+
+      // 2. Full-HP magical healing on an actor with ONLY `statuses.has("bleed")` (no `bleedAmount` flag)
+      //    keeps `updateData` empty and STILL calls `setConditions({ bleed: false })` per CRB p. 566!
+      const fullHpSetConditions = vi.fn(async () => true);
+      const fullHpUpdate = vi.fn(async (patch: Record<string, unknown>) => {
+        expect(Object.keys(patch)).toHaveLength(0);
+        return undefined;
+      });
+      const bleedingFullHp = {
+        id: "actor-full-hp-bleed",
+        type: "character",
+        isOwner: true,
+        statuses: new Set(["bleed"]),
+        flags: { "pf1-next": {} },
+        system: { attributes: { hp: { value: 20, max: 20, temp: 0, nonlethal: 0 } }, traits: {} },
+        update: fullHpUpdate,
+        setConditions: fullHpSetConditions,
+        resolveDamageDefenses: ActorPF.prototype.resolveDamageDefenses,
+      };
+      await ActorPF.prototype.applyDamage.call(bleedingFullHp, -5, { resolveDefenses: false });
+      expect(fullHpSetConditions).toHaveBeenCalledWith({ bleed: false });
+    } finally {
+      (globalThis as Record<string, unknown>).game = origGame;
+    }
+  });
+
+  it("handles non-GM player Ready and Delay at 1-ULP unowned NPC boundaries safely via GM socket delegation and fails closed without an active GM (Sol R6 P2-1)", async () => {
+    // @ts-expect-error -- PF1 document .mjs module
+    const { CombatPF } = await import("../../module/documents/combat.mjs");
+    const {
+      handleCombatTurnParkReplySocketMessage,
+      handleCombatTurnParkSocketMessage,
+    } = await import("../../module/ux-next/combat-turn-park-socket");
+
+    const origGame = (globalThis as Record<string, unknown>).game;
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origChat = (globalThis as Record<string, unknown>).ChatMessage;
+
+    const makeCombat = (mode: "ready" | "delay") => {
+      const npcHigher = {
+        id: "c-npc",
+        name: "NPC Neighbor",
+        initiative: mode === "ready" ? 20.000000000000004 : 19.999999999999996,
+        isOwner: false,
+        flags: {},
+        getFlag: () => null,
+        testUserPermission: () => false,
+        update: vi.fn(async (patch: Record<string, unknown>) => {
+          if (typeof patch.initiative === "number") npcHigher.initiative = patch.initiative;
+          return npcHigher;
+        }),
+      };
+      const npcActive = {
+        id: "c-act",
+        name: "Active NPC",
+        initiative: 20,
+        isOwner: false,
+        flags: {},
+        getFlag: () => null,
+        testUserPermission: () => false,
+        update: vi.fn(async () => npcActive),
+      };
+      const pcMover = {
+        id: "c-pc",
+        name: "Player Hero",
+        initiative: mode === "ready" ? 10 : 25,
+        isOwner: true,
+        flags: { "pf1-next": { turnPark: { kind: mode, round: 1 } } },
+        getFlag: (_ns: string, k: string) => (k === "turnPark" ? (pcMover.flags["pf1-next"] as Record<string, unknown>).turnPark : null),
+        testUserPermission: (u: { id?: string }) => u?.id === "u-player",
+        update: vi.fn(async (patch: Record<string, unknown>) => {
+          if (typeof patch.initiative === "number") pcMover.initiative = patch.initiative;
+          return pcMover;
+        }),
+      };
+      const list = mode === "ready" ? [npcHigher, npcActive, pcMover] : [npcActive, npcHigher, pcMover];
+      const byId = new Map(list.map((c) => [c.id, c]));
+      const combatObj: Record<string, unknown> = {
+        id: `cmb-${mode}`,
+        started: true,
+        round: 1,
+        turn: mode === "ready" ? 1 : 0,
+        isOwner: false,
+        combatant: npcActive,
+        combatants: {
+          get: (id: string) => byId.get(id),
+          contents: list,
+          [Symbol.iterator]: () => list[Symbol.iterator](),
+        },
+        get turns() {
+          return [...list].sort((a, b) => Number(b.initiative) - Number(a.initiative));
+        },
+        _toTrackerSnapshot() {
+          return {
+            started: true,
+            round: 1,
+            turn: mode === "ready" ? 1 : 0,
+            combatants: list.map((c) => ({
+              id: c.id,
+              name: c.name,
+              initiative: c.initiative,
+              turnPark: c.getFlag("pf1-next", "turnPark"),
+            })),
+          };
+        },
+        updateEmbeddedDocuments: vi.fn(async (_type: string, patches: Array<Record<string, unknown>>) => {
+          const isGmNow = Boolean((globalThis as { game?: { user?: { isGM?: boolean } } }).game?.user?.isGM);
+          for (const p of patches) {
+            const target = byId.get(String(p._id));
+            if (!isGmNow && !target?.isOwner) {
+              throw new Error(`User lacks permission to update Combatant ${p._id}`);
+            }
+          }
+          for (const p of patches) {
+            const target = byId.get(String(p._id));
+            if (target && typeof p.initiative === "number") target.initiative = p.initiative;
+          }
+          return patches;
+        }),
+        update: vi.fn(async (patch: Record<string, unknown>) => {
+          if (typeof patch.turn === "number") combatObj.turn = patch.turn;
+          return combatObj;
+        }),
+        triggerReady: CombatPF.prototype.triggerReady,
+        actFromDelay: CombatPF.prototype.actFromDelay,
+      };
+      return { combatObj, npcHigher, npcActive, pcMover };
+    };
+
+    try {
+      (globalThis as Record<string, unknown>).ChatMessage = { create: vi.fn(async () => ({})) };
+      const warnSpy = vi.fn();
+      (globalThis as Record<string, unknown>).ui = { notifications: { warn: warnSpy, info: vi.fn() } };
+
+      // 1. Without an active GM: player Ready and Delay at 1-ULP unowned NPC fail closed cleanly (NO permission throw!)
+      for (const mode of ["ready", "delay"] as const) {
+        const { combatObj, npcHigher, pcMover } = makeCombat(mode);
+        (globalThis as Record<string, unknown>).game = {
+          user: { id: "u-player", isGM: false },
+          users: { activeGM: null },
+          system: { id: "pf1" },
+        };
+        const res = mode === "ready"
+          ? await CombatPF.prototype.triggerReady.call(combatObj, pcMover.id)
+          : await CombatPF.prototype.actFromDelay.call(combatObj, pcMover.id, "after");
+        expect(res).toBeNull();
+        expect(combatObj.updateEmbeddedDocuments).not.toHaveBeenCalled();
+        expect(npcHigher.initiative).toBe(mode === "ready" ? 20.000000000000004 : 19.999999999999996);
+      }
+      expect(warnSpy).toHaveBeenCalledTimes(2);
+
+      // 2. With an active GM connected over socket: player Ready and Delay at 1-ULP unowned NPC delegate to GM and succeed!
+      for (const mode of ["ready", "delay"] as const) {
+        const { combatObj, npcHigher, pcMover } = makeCombat(mode);
+        const gmUser = { id: "u-gm", isGM: true, isActiveGM: true, active: true };
+        const playerUser = { id: "u-player", isGM: false, active: true };
+        const otherPlayer = { id: "u-other", isGM: false, active: true };
+        const usersMap = new Map([
+          [gmUser.id, gmUser],
+          [playerUser.id, playerUser],
+          [otherPlayer.id, otherPlayer],
+        ]);
+        const gmSocket = {
+          emit: (_ch: string, payload: unknown) => {
+            handleCombatTurnParkReplySocketMessage(payload, gmUser.id);
+          },
+        };
+        const gmRuntime = {
+          systemId: "pf1",
+          game: {
+            user: gmUser,
+            users: { activeGM: gmUser, get: (id: string) => usersMap.get(id) },
+            combats: { get: (id: string) => (id === combatObj.id ? combatObj : undefined) },
+            system: { id: "pf1" },
+            socket: gmSocket,
+          },
+        };
+        const playerSocket = {
+          emit: (_ch: string, payload: unknown) => {
+            // Execute GM handler with GM active user context, then restore player context
+            const prevG = (globalThis as Record<string, unknown>).game;
+            (globalThis as Record<string, unknown>).game = gmRuntime.game;
+            void handleCombatTurnParkSocketMessage(payload, playerUser.id, gmRuntime as never).finally(() => {
+              (globalThis as Record<string, unknown>).game = prevG;
+            });
+          },
+        };
+        (globalThis as Record<string, unknown>).game = {
+          user: playerUser,
+          users: { activeGM: gmUser, get: (id: string) => usersMap.get(id) },
+          combats: { get: (id: string) => (id === combatObj.id ? combatObj : undefined) },
+          system: { id: "pf1" },
+          socket: playerSocket,
+        };
+        const res = mode === "ready"
+          ? await CombatPF.prototype.triggerReady.call(combatObj, pcMover.id)
+          : await CombatPF.prototype.actFromDelay.call(combatObj, pcMover.id, "after");
+        expect(res).not.toBeNull();
+        if (mode === "ready") {
+          expect(pcMover.initiative).toBeGreaterThan(20);
+          expect(npcHigher.initiative).toBeGreaterThan(pcMover.initiative);
+        } else {
+          expect(pcMover.initiative).toBeLessThan(20);
+          expect(npcHigher.initiative).toBeLessThan(pcMover.initiative);
+        }
+
+        // 3. Unauthorized non-owner player attempting to trigger another player's combatant over GM socket is rejected!
+        const replySpy = vi.fn();
+        await handleCombatTurnParkSocketMessage(
+          { eventType: "pf1NextCombatTurnParkAction", requestId: "unauth-1", action: "triggerReady", combatId: combatObj.id, combatantId: pcMover.id },
+          otherPlayer.id,
+          { ...gmRuntime, game: { ...gmRuntime.game, socket: { emit: replySpy } } } as never,
+        );
+        expect(replySpy).toHaveBeenCalledWith(
+          "system.pf1",
+          expect.objectContaining({ requestId: "unauth-1", ok: false, reason: "unauthorized" }),
+          expect.anything(),
+        );
+      }
+    } finally {
+      (globalThis as Record<string, unknown>).game = origGame;
+      (globalThis as Record<string, unknown>).ui = origUi;
+      (globalThis as Record<string, unknown>).ChatMessage = origChat;
     }
   });
 });

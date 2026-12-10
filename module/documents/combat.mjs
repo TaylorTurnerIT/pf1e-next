@@ -14,6 +14,7 @@ import {
   getUnresolvedHeldCombatants,
   resolveNextTurnWithReturnPointer,
 } from "../ux-next/apps/combat-tracker-state.ts";
+import { requestGmCombatTurnParkAction } from "../ux-next/combat-turn-park-socket.ts";
 
 /**
  * Duplicate Initiative context menu action handler
@@ -871,10 +872,32 @@ export class CombatPF extends foundry.documents.Combat {
   /** PF1e RAW Act Now from Delay (CRB p. 203): permanently updates initiative, clears flat-footed, & jumps turn to combatant. */
   async actFromDelay(combatantId, placement = "after") {
     const c = this.combatants.get(combatantId);
-    if (!c || (!c.isOwner && !game.user?.isGM)) return null;
+    const isGm = Boolean(game.user?.isGM);
+    if (!c || (!c.isOwner && !isGm)) return null;
     const plan = computeActFromDelayPlan(this._toTrackerSnapshot(), c.id, placement);
     if (!plan) return null;
     const tiedUpdates = Array.isArray(plan.tiedNeighborUpdates) ? plan.tiedNeighborUpdates : [];
+    const hasUnownedTied = !isGm && tiedUpdates.some((u) => !this.combatants.get(u.combatantId)?.isOwner);
+    if (!isGm && (hasUnownedTied || !this.isOwner)) {
+      const delegated = await requestGmCombatTurnParkAction({
+        action: "actFromDelay",
+        combatId: this.id,
+        combatantId: c.id,
+        placement: placement === "before" ? "before" : "after",
+      });
+      if (delegated.delegated) {
+        if (!delegated.ok) {
+          globalThis.ui?.notifications?.warn?.("Could not complete Act Now from Delay through the active GM.");
+        }
+        return delegated.plan;
+      }
+      if (hasUnownedTied) {
+        globalThis.ui?.notifications?.warn?.(
+          "An active GM is required to adjust tied or adjacent NPC initiatives.",
+        );
+        return null;
+      }
+    }
     const forcedDeletion = foundry?.data?.operators?.ForcedDeletion;
     const clearTurnParkPatch = typeof forcedDeletion?.create === "function"
       ? { "flags.pf1-next.turnPark": forcedDeletion.create() }
@@ -903,7 +926,7 @@ export class CombatPF extends foundry.documents.Combat {
       }
     }
     const nextIdx = (this.turns ?? []).findIndex((t) => t.id === c.id);
-    if (nextIdx !== -1) {
+    if (nextIdx !== -1 && (isGm || this.isOwner)) {
       await this.update({ turn: nextIdx });
     }
     await ChatMessage.create?.({ content: `<p>${plan.logMessage}</p>` });
@@ -913,12 +936,33 @@ export class CombatPF extends foundry.documents.Combat {
   /** PF1e RAW Trigger Readied Action (CRB p. 203): interrupts BEFORE triggering creature while keeping `combat.combatant` unchanged! */
   async triggerReady(combatantId) {
     const c = this.combatants.get(combatantId);
-    if (!c || (!c.isOwner && !game.user?.isGM)) return null;
+    const isGm = Boolean(game.user?.isGM);
+    if (!c || (!c.isOwner && !isGm)) return null;
     const plan = computeTriggerReadyPlan(this._toTrackerSnapshot(), c.id);
     if (!plan) return null;
 
     const activeId = this.combatant?.id ?? null;
     const tiedUpdates = Array.isArray(plan.tiedNeighborUpdates) ? plan.tiedNeighborUpdates : [];
+    const hasUnownedTied = !isGm && tiedUpdates.some((u) => !this.combatants.get(u.combatantId)?.isOwner);
+    if (!isGm && (hasUnownedTied || !this.isOwner)) {
+      const delegated = await requestGmCombatTurnParkAction({
+        action: "triggerReady",
+        combatId: this.id,
+        combatantId: c.id,
+      });
+      if (delegated.delegated) {
+        if (!delegated.ok) {
+          globalThis.ui?.notifications?.warn?.("Could not trigger Readied action through the active GM.");
+        }
+        return delegated.plan;
+      }
+      if (hasUnownedTied) {
+        globalThis.ui?.notifications?.warn?.(
+          "An active GM is required to adjust tied or adjacent NPC initiatives.",
+        );
+        return null;
+      }
+    }
     const forcedDeletion = foundry?.data?.operators?.ForcedDeletion;
     const clearTurnParkPatch = typeof forcedDeletion?.create === "function"
       ? { "flags.pf1-next.turnPark": forcedDeletion.create() }
@@ -974,7 +1018,7 @@ export class CombatPF extends foundry.documents.Combat {
     }
 
     const actualActiveTurn = activeId ? (this.turns ?? []).findIndex((t) => t.id === activeId) : -1;
-    if (actualActiveTurn >= 0 && actualActiveTurn !== this.turn) {
+    if (actualActiveTurn >= 0 && actualActiveTurn !== this.turn && (isGm || this.isOwner)) {
       await this.update({ turn: actualActiveTurn }, { turnEvents: false, pf1: { readyReindex: true } });
     }
 

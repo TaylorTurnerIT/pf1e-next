@@ -2598,4 +2598,87 @@ describe("Track A Round-3 Sign-Off Hardening — Foundry v14 Fidelity, Privacy, 
     expect(dPlan!.newInitiative).toBeLessThan(20);
     expect(dPlan!.newInitiative).toBeGreaterThan(bumpedLow);
   });
+
+  it("does not overwrite a newer round turnStartResolved claim in memory when Stabilize claim update is cancelled (Sol R6 P2-2)", async () => {
+    const prevDoc = (globalThis as Record<string, unknown>).document;
+    const hooks = new Map<string, ((...args: unknown[]) => unknown)[]>();
+    let clickFn: ((ev: unknown) => void) | null = null;
+    let mounted = false;
+    let stripRemoved = false;
+    const stabBtn = {
+      dataset: { promptId: "stabilize", promptKind: "stabilize", resolvedKey: "stabilize" },
+      disabled: false,
+      removed: false,
+      remove: function () { this.removed = true; },
+    };
+    const stripEl = {
+      addEventListener: (ev: string, fn: (e: unknown) => void) => { if (ev === "click") clickFn = fn; },
+      querySelectorAll: () => (stabBtn.removed ? [] : [stabBtn]),
+      remove: () => { stripRemoved = true; },
+    };
+    (globalThis as Record<string, unknown>).document = {
+      querySelector: (sel: string) => (sel === ".pf1-next-turn-strip" && mounted && !stripRemoved ? stripEl : null),
+      body: { insertAdjacentHTML: vi.fn(() => { mounted = true; stripRemoved = false; }) },
+    };
+
+    try {
+      const flagsObj: Record<string, unknown> = {};
+      const r3BleedClaim = {
+        combatId: "c-cancel-stab",
+        round: 3,
+        turnToken: "c-cancel-stab:3:cb-pc",
+        kinds: { bleed: "c-cancel-stab:3:cb-pc" },
+      };
+      const liveCombat = {
+        id: "c-cancel-stab",
+        started: true,
+        round: 2,
+        turn: 0,
+        combatant: { id: "cb-pc", actor: null as unknown },
+      };
+      const actor = {
+        id: "pc-cancel-stab",
+        uuid: "Actor.pc-cancel-stab",
+        name: "Cancelled Claim PC",
+        isOwner: true,
+        hasPlayerOwner: true,
+        statuses: new Set<string>(["dying"]),
+        system: {
+          attributes: { hp: { value: -2, max: 20 } },
+          abilities: { con: { total: 12, mod: 1 } },
+          traits: {},
+          rollAbility: vi.fn(async () => ({ roll: { total: 14 } })),
+        },
+        flags: { "pf1-next": flagsObj },
+        toggleStatusEffect: vi.fn(async () => true),
+        update: vi.fn(async () => {
+          // Simulate combat advancing to Round 3 & recording Round-3 Bleed while this Round-2 update is cancelled!
+          liveCombat.round = 3;
+          flagsObj.turnStartResolved = r3BleedClaim;
+          return undefined;
+        }),
+      };
+      liveCombat.combatant.actor = actor;
+
+      registerPF1NextRuntime({
+        systemId: "pf1",
+        Hooks: { on: (n, f) => { hooks.set(n, [...(hooks.get(n) ?? []), f]); } },
+        game: {
+          user: { id: "u-1", isGM: false },
+          combat: liveCombat,
+          combats: { get: (id: string) => (id === "c-cancel-stab" ? liveCombat : undefined) },
+          settings: { settings: new Map(), get: () => false },
+        } as never,
+        ui: { notifications: { info: vi.fn(), warn: vi.fn() } },
+      });
+      for (const fn of hooks.get("updateCombat") ?? []) fn(liveCombat, { round: 2, turn: 0 });
+      clickFn!({ preventDefault: vi.fn(), target: { closest: (s: string) => (s === ".pf1-next-turn-strip__btn" ? stabBtn : null) } });
+      await new Promise((r) => setTimeout(r, 25));
+
+      // Round-3 Bleed claim MUST remain completely intact in memory!
+      expect(flagsObj.turnStartResolved).toEqual(r3BleedClaim);
+    } finally {
+      (globalThis as Record<string, unknown>).document = prevDoc;
+    }
+  });
 });
