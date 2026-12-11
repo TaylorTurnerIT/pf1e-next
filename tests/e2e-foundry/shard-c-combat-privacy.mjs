@@ -484,21 +484,51 @@ export async function runShardC(port = 30103) {
           ),
         );
 
-        // 1c. Live Foundry v14 "before"-placement Act Now -> nextTurn back to cB does NOT replay cB's turn-start (preserves aoosUsed)!
+        // 1c. Live Foundry v14 "before"-placement Act Now -> nextTurn back to cB:
+        //     - Fires cA's native `_onEndTurn`
+        //     - Suppresses BOTH PF1 turn-start (preserves `aoosUsed === 1`) AND Foundry native `_onStartTurn` / `_clearMovementHistoryOnStartTurn` on cB!
         await uxCombat.update({ turn: uxCombat.turns.findIndex((t) => t.id === cB.id) });
         await new Promise((r) => setTimeout(r, 80));
         await cB.update({ "flags.pf1-next.aoosUsed": 1 });
         await cA.update({ "flags.pf1-next.turnPark": { kind: "delay", round: uxCombat.round, originalInit: cA.initiative, deferredTurnStart: false } });
         const actBeforeRes = await uxCombat.actFromDelay(cA.id, "before");
         await new Promise((r) => setTimeout(r, 120));
-        await uxCombat.nextTurn();
-        await new Promise((r) => setTimeout(r, 120));
+        const nativeEndTurnIds = [];
+        const nativeStartTurnIds = [];
+        let nativeMoveHistoryClears = 0;
+        const origOnEndTurn = uxCombat._onEndTurn.bind(uxCombat);
+        const origOnStartTurn = uxCombat._onStartTurn.bind(uxCombat);
+        const origClearMoveHistory = uxCombat._clearMovementHistoryOnStartTurn.bind(uxCombat);
+        uxCombat._onEndTurn = async (comb, ctx) => {
+          nativeEndTurnIds.push(comb?.id);
+          return origOnEndTurn(comb, ctx);
+        };
+        uxCombat._onStartTurn = async (comb, ctx) => {
+          nativeStartTurnIds.push(comb?.id);
+          return origOnStartTurn(comb, ctx);
+        };
+        uxCombat._clearMovementHistoryOnStartTurn = async (comb, ctx) => {
+          nativeMoveHistoryClears += 1;
+          return origClearMoveHistory(comb, ctx);
+        };
+        try {
+          await uxCombat.nextTurn();
+          await new Promise((r) => setTimeout(r, 150));
+        }
+        finally {
+          uxCombat._onEndTurn = origOnEndTurn;
+          uxCombat._onStartTurn = origOnStartTurn;
+          uxCombat._clearMovementHistoryOnStartTurn = origClearMoveHistory;
+        }
         ok(
           "phase2.delay_act_now_before_resumes_interrupted_without_double_turn_start",
           Boolean(
             actBeforeRes
             && uxCombat.combatant?.id === cB.id
-            && cB.getFlag("pf1-next", "aoosUsed") === 1,
+            && cB.getFlag("pf1-next", "aoosUsed") === 1
+            && nativeEndTurnIds.includes(cA.id)
+            && !nativeStartTurnIds.includes(cB.id)
+            && nativeMoveHistoryClears === 0,
           ),
         );
         await cA.update({ initiative: 20 });

@@ -31,10 +31,9 @@ import {
 function resolveLiveCombatant(combat, ref) {
   if (!ref) return null;
   if (ref.combatantId) {
-    const live = combat?.combatants?.get?.(ref.combatantId)
+    return combat?.combatants?.get?.(ref.combatantId)
       ?? combat?.turns?.find?.((t) => t?.id === ref.combatantId)
-      ?? null;
-    if (live) return live;
+      ?? (ref.combatant?.actor && ref.combatant?.id === ref.combatantId ? ref.combatant : null);
   }
   if (ref.combatant?.actor) return ref.combatant;
   if (typeof ref.turn === "number") return combat?.turns?.at?.(ref.turn) ?? null;
@@ -93,15 +92,16 @@ function predictActiveTurnAfterInitiativeUpdates(combat, initOverrides, activeId
 }
 
 /**
- * Apply the mover + tied-neighbor initiative update batch for Delay or Ready and return `true`
- * only when the write committed (not cancelled by `CombatantPF._preUpdateOperation` or hooks).
+ * Apply the mover + tied-neighbor initiative update batch for Delay or Ready and return
+ * `{ committed, partial }` where `committed` is `true` ONLY when every expected combatant
+ * in the batch committed (rejecting partial hook-filtered batches).
  *
  * @param {object} combat
  * @param {object} combatant
  * @param {number} newInitiative
  * @param {Array<{ combatantId: string; newInitiative: number }>} tiedUpdates
  * @param {object} updateOpts
- * @returns {Promise<boolean>}
+ * @returns {Promise<{ committed: boolean; partial: boolean }>}
  */
 async function applyTurnParkInitiativeUpdates(combat, combatant, newInitiative, tiedUpdates, updateOpts) {
   const clearTurnParkPatch = buildClearPf1NextFlagPatch("turnPark");
@@ -110,6 +110,20 @@ async function applyTurnParkInitiativeUpdates(combat, combatant, newInitiative, 
     "flags.pf1-next.hasActed": true,
     ...clearTurnParkPatch,
   };
+  const expectedIds = [combatant.id, ...tiedUpdates.map((u) => u.combatantId)];
+  const optsWithBatch = updateOpts?.pf1?.turnParkCheck
+    ? {
+        ...updateOpts,
+        pf1: {
+          ...updateOpts.pf1,
+          turnParkCheck: {
+            ...updateOpts.pf1.turnParkCheck,
+            expectedBatchIds: expectedIds,
+          },
+        },
+      }
+    : updateOpts;
+
   let result;
   if (tiedUpdates.length > 0 && typeof combat.updateEmbeddedDocuments === "function") {
     result = await combat.updateEmbeddedDocuments(
@@ -118,18 +132,110 @@ async function applyTurnParkInitiativeUpdates(combat, combatant, newInitiative, 
         { _id: combatant.id, ...moverFields },
         ...tiedUpdates.map((u) => ({ _id: u.combatantId, initiative: u.newInitiative })),
       ],
-      updateOpts,
+      optsWithBatch,
     );
-    return Array.isArray(result) ? result.length > 0 : Boolean(result);
+    if (!Array.isArray(result)) {
+      return { committed: Boolean(result), partial: false };
+    }
+    const returnedIds = new Set(result.map((d) => d?.id ?? d?._id).filter(Boolean));
+    const allCommitted = expectedIds.every((id) => returnedIds.has(id));
+    return { committed: allCommitted, partial: !allCommitted && result.length > 0 };
   }
-  result = await combatant.update(moverFields, updateOpts);
-  const moverCommitted = Array.isArray(result) ? result.length > 0 : (result !== undefined && result !== null && result !== false);
-  if (!moverCommitted) return false;
+  result = await combatant.update(moverFields, optsWithBatch);
+  const moverCommitted = Array.isArray(result)
+    ? result.some((d) => (d?.id ?? d?._id) === combatant.id)
+    : (result !== undefined && result !== null && result !== false);
+  if (!moverCommitted) return { committed: false, partial: false };
   for (const u of tiedUpdates) {
     const neighbor = combat.combatants.get(u.combatantId);
-    if (neighbor) await neighbor.update({ initiative: u.newInitiative }, { turnEvents: false });
+    if (neighbor) {
+      const nRes = await neighbor.update({ initiative: u.newInitiative }, { turnEvents: false });
+      if (nRes === undefined || nRes === null || nRes === false) {
+        return { committed: false, partial: true };
+      }
+    }
   }
-  return true;
+  return { committed: true, partial: false };
+}
+
+/**
+ * Roll back a Delay/Ready mover (`initiative`, `hasActed`, `turnPark`) and any shifted tied
+ * neighbors after an aborted/raced write while preserving independent newer initiative edits.
+ *
+ * @param {object} combat
+ * @param {{ id: string; initiative: number | null; hasActed: unknown; turnPark: object }} priorMover
+ * @param {number} plannedMoverInit
+ * @param {Array<{ id: string; initiative: number | null }>} priorTied
+ * @param {Map<string, number>} plannedTiedMap
+ */
+async function rollbackTurnParkInitiativeUpdates(combat, priorMover, plannedMoverInit, priorTied, plannedTiedMap) {
+  const patches = [];
+  const initOverrides = new Map();
+  const liveMover = combat?.combatants?.get?.(priorMover.id);
+  if (liveMover && liveMover.initiative === plannedMoverInit) {
+    const currentPark = liveMover.getFlag?.("pf1-next", "turnPark") ?? liveMover.flags?.["pf1-next"]?.turnPark;
+    const hasActedPatch = priorMover.hasActed === undefined
+      ? buildClearPf1NextFlagPatch("hasActed")
+      : { "flags.pf1-next.hasActed": priorMover.hasActed };
+    patches.push({
+      _id: liveMover.id,
+      initiative: priorMover.initiative,
+      ...hasActedPatch,
+      ...(!currentPark && priorMover.turnPark ? { "flags.pf1-next.turnPark": { ...priorMover.turnPark } } : {}),
+    });
+    initOverrides.set(liveMover.id, priorMover.initiative);
+  }
+  for (const prev of priorTied) {
+    const liveNeighbor = combat?.combatants?.get?.(prev.id);
+    if (liveNeighbor && liveNeighbor.initiative === plannedTiedMap.get(prev.id)) {
+      patches.push({ _id: liveNeighbor.id, initiative: prev.initiative });
+      initOverrides.set(liveNeighbor.id, prev.initiative);
+    }
+  }
+  if (patches.length === 0) return;
+
+  const desiredActiveId = (
+    combat?._pf1LastTurnState?.combatantId
+    && Number(combat.round ?? 0) === combat._pf1LastTurnState.round
+      ? combat._pf1LastTurnState.combatantId
+      : combat?.combatant?.id ?? null
+  );
+  const restoredTurn = predictActiveTurnAfterInitiativeUpdates(combat, initOverrides, desiredActiveId);
+  const rollbackOpts = {
+    ...(restoredTurn === -1 ? {} : { combatTurn: restoredTurn }),
+    turnEvents: false,
+  };
+  if (patches.length > 1 && typeof combat.updateEmbeddedDocuments === "function") {
+    await combat.updateEmbeddedDocuments("Combatant", patches, rollbackOpts);
+  }
+  else {
+    for (const p of patches) {
+      const target = combat.combatants?.get?.(p._id);
+      if (!target || typeof target.update !== "function") continue;
+      const { _id: _unusedId, ...fields } = p;
+      await target.update(fields, rollbackOpts);
+    }
+  }
+}
+
+/**
+ * Check whether `(combatant, round)` is marked as an interrupted `"before"`-Delay occurrence.
+ *
+ * @param {object} combat
+ * @param {object | null | undefined} combatant
+ * @param {number} round
+ * @returns {boolean}
+ */
+function isInterruptedBeforeDelay(combat, combatant, round) {
+  if (!combatant?.id) return false;
+  const key = `${Number(round)}:${combatant.id}`;
+  if (combat?._pf1InterruptedDelayTurns?.has?.(key)) return true;
+  const flagRound = Number(
+    combatant.getFlag?.("pf1-next", "delayInterruptedRound")
+    ?? combatant.flags?.["pf1-next"]?.delayInterruptedRound
+    ?? -1,
+  );
+  return flagRound === Number(round);
 }
 
 /**
@@ -337,6 +443,41 @@ export class CombatPF extends foundry.documents.Combat {
   }
 
   /**
+   * Suppress Foundry v14's native `#onStartTurn` (movement history reset, `turnStart` ActiveEffect refresh,
+   * and `TOKEN_TURN_START` Region events) when resuming a combatant whose turn was already opened prior
+   * to a `"before"`-placement Delay, while still firing native end-of-turn for the departing delayed combatant!
+   *
+   * @override
+   */
+  async _manageTurnEvents() {
+    const suppressed = this._pf1PendingNativeResumeSuppression;
+    if (!suppressed || !this.started) {
+      return super._manageTurnEvents();
+    }
+    const { current, previous } = this;
+    if (game.user?.isActiveGM && previous?.combatantId && previous.combatantId !== suppressed.combatantId) {
+      const prior = this.combatants?.get?.(previous.combatantId);
+      if (prior) {
+        const endCtx = { round: previous.round, turn: previous.turn, skipped: false };
+        await this._onEndTurn?.(prior, endCtx);
+        await globalThis.ActiveEffect?.registry?.refresh?.("turnEnd", { ...endCtx, combat: this });
+        const regionEv = globalThis.CONST?.REGION_EVENTS?.TOKEN_TURN_END;
+        if (regionEv && prior.token?.regions) {
+          await Promise.allSettled(
+            Array.from(prior.token.regions, (region) => region._triggerEvent(regionEv, {
+              token: prior.token,
+              combatant: prior,
+              combat: this,
+              ...endCtx,
+            })),
+          );
+        }
+      }
+    }
+    Hooks.callAll("combatTurnChange", this, previous, current);
+  }
+
+  /**
    * @override
    * @hidden
    * @param {object} changed - Update data
@@ -344,21 +485,76 @@ export class CombatPF extends foundry.documents.Combat {
    * @param {string} userId - Triggering user ID
    */
   _onUpdate(changed, context, userId) {
-    super._onUpdate(changed, context, userId);
+    const isTurnTransition = "turn" in changed || "round" in changed || Boolean(context.pf1?.delayActNow);
+    let incomingSnapshot = null;
 
-    if ("turn" in changed || "round" in changed || context.pf1?.delayActNow) {
+    if (isTurnTransition) {
+      context.pf1 ??= {};
+      const incomingCombatant = this.combatant ?? null;
+      const incomingRound = Number(this.round ?? 0);
+      incomingSnapshot = {
+        round: incomingRound,
+        turn: this.turn,
+        combatantId: incomingCombatant?.id ?? null,
+        tokenId: incomingCombatant?.tokenId ?? incomingCombatant?.token?.id ?? null,
+        actorUuid: incomingCombatant?.actor?.uuid ?? null,
+      };
+      context.pf1.incoming = incomingSnapshot;
+
+      // Synchronously record `"before"`-placement Delay interruption BEFORE any async work or subsequent update!
+      if (context.pf1.delayActNow && context.pf1.delayPlacement === "before") {
+        const depId = context.pf1.departingCombatantId ?? context.pf1.from?.combatantId ?? null;
+        const depRound = Number(context.pf1.departingRound ?? context.pf1.from?.round ?? incomingRound);
+        if (depId && depId !== incomingSnapshot.combatantId) {
+          this._pf1InterruptedDelayTurns ??= new Set();
+          this._pf1InterruptedDelayTurns.add(`${depRound}:${depId}`);
+        }
+      }
+      else if (
+        !context.pf1.readyReindex
+        && !context.pf1.delayActNow
+        && !context.pf1.heldTurnRun
+        && !context.pf1.resumeFromHeld
+        && !context.pf1.holdPark
+        && incomingCombatant?.id
+      ) {
+        const isForward = context.direction === 1
+          || (context.pf1.from && typeof this._isForwardTime === "function" ? this._isForwardTime(changed, context) : true);
+        if (isForward && isInterruptedBeforeDelay(this, incomingCombatant, incomingRound)) {
+          context.pf1.resumingInterruptedDelay = true;
+          this._pf1InterruptedDelayTurns?.delete?.(`${incomingRound}:${incomingCombatant.id}`);
+          this._pf1PendingNativeResumeSuppression = {
+            round: incomingRound,
+            combatantId: incomingCombatant.id,
+          };
+        }
+      }
+    }
+
+    try {
+      super._onUpdate(changed, context, userId);
+    }
+    finally {
+      this._pf1PendingNativeResumeSuppression = null;
+    }
+
+    if (isTurnTransition) {
       if (!context.pf1?.readyReindex) {
         this._pf1TurnEpoch = Number(this._pf1TurnEpoch ?? 0) + 1;
         this._pf1LastTurnState = {
-          round: Number(this.round ?? 0),
-          combatantId: this.combatant?.id ?? null,
+          round: incomingSnapshot.round,
+          combatantId: incomingSnapshot.combatantId,
         };
       }
-      context.pf1 ??= {};
       // Cache current world time in case it is repeatedly updated
       context.pf1.worldTime = game.time.worldTime;
 
-      this._onNewTurn(changed, context, userId);
+      // Serialize async `_onNewTurn` lifecycle processing in strict update arrival order so an immediate
+      // Next Turn cannot interleave with a pending flag write or deliver turn-start to the wrong combatant!
+      const prevLifecycle = this._pf1TurnLifecycleQueue ?? Promise.resolve();
+      this._pf1TurnLifecycleQueue = prevLifecycle
+        .catch(() => {})
+        .then(() => this._onNewTurn(changed, context, userId));
     }
   }
 
@@ -419,15 +615,14 @@ export class CombatPF extends foundry.documents.Combat {
     // Explicit PF1e RAW Act Now from Delay (CRB p. 195):
     // Works reliably for same-index reorders, "before" jumps (nextIdx < turn), and remote GM broadcasts!
     if (context.pf1?.delayActNow) {
+      const incomingId = context.pf1.incoming?.combatantId ?? this.combatant?.id ?? null;
       const departingId = context.pf1.departingCombatantId ?? context.pf1.from?.combatantId ?? null;
-      const departingRound = context.pf1.departingRound ?? context.pf1.from?.round ?? this.round;
-      const departingTurn = context.pf1.departingTurn ?? context.pf1.from?.turn ?? this.turn;
+      const departingRound = context.pf1.departingRound ?? context.pf1.from?.round ?? context.pf1.incoming?.round ?? this.round;
+      const departingTurn = context.pf1.departingTurn ?? context.pf1.from?.turn ?? context.pf1.incoming?.turn ?? this.turn;
       const departingCombatant = departingId ? resolveLiveCombatant(this, { combatantId: departingId }) : null;
       if (context.pf1.delayPlacement === "before") {
-        // Record the interrupted combatant's Round-R occurrence so advancing back to them does NOT replay turn-start!
-        if (departingId && departingId !== this.combatant?.id) {
-          this._pf1InterruptedDelayTurns ??= new Set();
-          this._pf1InterruptedDelayTurns.add(`${Number(departingRound)}:${departingId}`);
+        // Persist the interrupted combatant's Round-R occurrence on the active GM (already recorded synchronously in `_onUpdate`).
+        if (departingId && departingId !== incomingId) {
           if (game.user?.isActiveGM && departingCombatant && typeof departingCombatant.update === "function") {
             try {
               await departingCombatant.update({
@@ -441,7 +636,7 @@ export class CombatPF extends foundry.documents.Combat {
           }
         }
       }
-      else if (departingId && departingId !== this.combatant?.id) {
+      else if (departingId && departingId !== incomingId) {
         const from = {
           combatId: this.id ?? context.pf1.from?.combatId ?? null,
           turn: departingTurn,
@@ -496,8 +691,10 @@ export class CombatPF extends foundry.documents.Combat {
 
     // If returning to a combatant whose Round-R turn was already opened before a `"before"`-placement Delay,
     // resume their turn WITHOUT replaying start-of-turn resource/effect ticks a second time in the same round!
-    const incomingCombatant = this.combatant ?? null;
-    const incomingRound = Number(this.round ?? 0);
+    const incomingCombatant = (context.pf1?.incoming ? resolveLiveCombatant(this, context.pf1.incoming) : null)
+      ?? this.combatant
+      ?? null;
+    const incomingRound = Number(context.pf1?.incoming?.round ?? this.round ?? 0);
     const interruptKey = incomingCombatant?.id ? `${incomingRound}:${incomingCombatant.id}` : null;
     const interruptedFlagRound = Number(
       incomingCombatant?.getFlag?.("pf1-next", "delayInterruptedRound")
@@ -505,7 +702,8 @@ export class CombatPF extends foundry.documents.Combat {
       ?? -1,
     );
     const resumingInterruptedDelay = Boolean(
-      (interruptKey && this._pf1InterruptedDelayTurns?.has?.(interruptKey))
+      context.pf1?.resumingInterruptedDelay
+      || (interruptKey && this._pf1InterruptedDelayTurns?.has?.(interruptKey))
       || (incomingCombatant?.id && interruptedFlagRound === incomingRound),
     );
     if (resumingInterruptedDelay) {
@@ -808,12 +1006,14 @@ export class CombatPF extends foundry.documents.Combat {
    * @param {options} context Context options
    */
   async _processTurnStart(changed, context) {
-    const combatant = this.combatant ?? null;
+    const combatant = (context?.pf1?.incoming ? resolveLiveCombatant(this, context.pf1.incoming) : null)
+      ?? this.combatant
+      ?? null;
     const actor = combatant?.actor;
     if (!actor) return;
 
     const worldTime = context.pf1?.worldTime ?? game.time?.worldTime ?? 0;
-    const incomingRound = this.round;
+    const incomingRound = context?.pf1?.incoming?.round ?? this.round;
     const activeCombatantId = combatant.id ?? null;
     const activeTokenId = combatant.tokenId ?? combatant.token?.id ?? null;
     const activeActorUuid = actor.uuid ?? null;
@@ -1072,24 +1272,97 @@ export class CombatPF extends foundry.documents.Combat {
     return super.startCombat();
   }
 
+  /**
+   * Prompt the GM outside `exec:` when unresolved held turns exist on a round wrap, then re-acquire
+   * `exec:` and re-verify `(expectedRound, expectedTurn, expectedActiveId)` before advancing the round.
+   *
+   * @internal
+   * @param {{ expectedRound: number; expectedTurn: number | null; expectedActiveId: string | null }} wrapCheck
+   * @returns {Promise<CombatPF | null>}
+   */
+  async _confirmDeferredRoundWrap(wrapCheck) {
+    const DialogV2 = globalThis.foundry?.applications?.api?.DialogV2;
+    const unresolved = getUnresolvedHeldCombatants(this._toTrackerSnapshot());
+    if (game.user?.isGM && unresolved.length > 0 && typeof DialogV2?.confirm === "function") {
+      const names = unresolved.map((c) => c.name).join(", ");
+      const proceed = await DialogV2.confirm({
+        window: { title: "Unresolved Held Turns" },
+        content: `<p>${names} still ${unresolved.length === 1 ? "has" : "have"} a held turn from Round ${this.round}. Advance to Round ${this.round + 1} anyway?</p>`,
+        yes: { label: "Skip Held & Advance" },
+        no: { label: "Stay in Round" },
+      });
+      if (!proceed) return this;
+    }
+    const combatKey = this.id ?? "combat";
+    return await withCombatTurnParkLock(`exec:${combatKey}`, async () => {
+      if (
+        Number(this.round ?? 0) !== wrapCheck.expectedRound
+        || this.turn !== wrapCheck.expectedTurn
+        || (this.combatant?.id ?? null) !== wrapCheck.expectedActiveId
+      ) {
+        return null;
+      }
+      return super.nextRound();
+    });
+  }
+
   /** @override */
-  async nextTurn() {
+  async nextTurn(options = {}) {
     if (this.round === 0) return this.nextRound();
     const combatKey = this.id ?? "combat";
-    const outcome = await withCombatTurnParkLock(`exec:${combatKey}`, async () => {
+    const isGm = Boolean(game.user?.isGM);
+
+    // Route non-GM player End Turn through the active GM's single authoritative `exec:` lock so a player's
+    // End Turn cannot race with a concurrent Delay/Ready write on the GM!
+    if (!isGm && !options?._lockHeld && hasActiveTurnParkGm(game)) {
+      const activeId = this.combatant?.id ?? null;
+      if (activeId) {
+        const delegated = await withCombatTurnParkLock(`relay:${combatKey}`, () => requestGmCombatTurnParkAction({
+          action: "nextTurn",
+          combatId: this.id,
+          combatantId: activeId,
+          expectedRound: Number(this.round ?? 0),
+          expectedActiveCombatantId: activeId,
+        }));
+        if (delegated.delegated) {
+          if (!delegated.ok && delegated.reason === "stale-turn") {
+            globalThis.ui?.notifications?.warn?.("Combat turn moved on before End Turn could be applied.");
+          }
+          return this;
+        }
+      }
+    }
+
+    const runLockedNextTurn = async () => {
+      if (options?.expectedRound !== undefined && Number(this.round ?? 0) !== options.expectedRound) {
+        return null;
+      }
+      if (options?.expectedActiveCombatantId !== undefined && (this.combatant?.id ?? null) !== options.expectedActiveCombatantId) {
+        return null;
+      }
       const snapshot = this._toTrackerSnapshot();
       const resolution = resolveNextTurnWithReturnPointer(snapshot);
       if (resolution.action === "resume-held-pointer" && resolution.nextCombatantId) {
         const targetIdx = (this.turns ?? []).findIndex((c) => c.id === resolution.nextCombatantId);
         if (resolution.clearResumePointer && typeof this.unsetFlag === "function") {
-          await this.unsetFlag("pf1-next", "resumeAfterHeld").catch(() => {});
+          try {
+            await this.unsetFlag("pf1-next", "resumeAfterHeld");
+          }
+          catch {
+            // Non-fatal
+          }
         }
         if (targetIdx !== -1) {
-          return { result: await this.update({ turn: targetIdx }, { pf1: { resumeFromHeld: true } }) };
+          return this.update({ turn: targetIdx }, { pf1: { resumeFromHeld: true } });
         }
       }
       else if (resolution.clearResumePointer && typeof this.unsetFlag === "function") {
-        await this.unsetFlag("pf1-next", "resumeAfterHeld").catch(() => {});
+        try {
+          await this.unsetFlag("pf1-next", "resumeAfterHeld");
+        }
+        catch {
+          // Non-fatal
+        }
       }
       const turn = this.turn ?? -1;
       const turns = Array.isArray(this.turns) ? this.turns : [];
@@ -1106,26 +1379,47 @@ export class CombatPF extends foundry.documents.Combat {
         nextTurn = turn + 1;
       }
       if (nextTurn === null || nextTurn >= turns.length) {
-        return { wrapToNextRound: true };
+        // Check if GM confirmation dialog is needed; if not, commit `super.nextRound()` ATOMICALLY under the same `exec:` lock!
+        const DialogV2 = globalThis.foundry?.applications?.api?.DialogV2;
+        const needsConfirm = Boolean(
+          game.user?.isGM
+          && typeof DialogV2?.confirm === "function"
+          && getUnresolvedHeldCombatants(snapshot).length > 0,
+        );
+        if (needsConfirm) {
+          return {
+            _needsConfirmRoundWrap: {
+              expectedRound: Number(this.round ?? 0),
+              expectedTurn: this.turn,
+              expectedActiveId: this.combatant?.id ?? null,
+            },
+          };
+        }
+        return super.nextRound();
       }
-      return { result: await super.nextTurn() };
-    });
-    if (outcome?.wrapToNextRound) return this.nextRound();
-    return outcome?.result;
+      return super.nextTurn();
+    };
+
+    if (options?._lockHeld) {
+      return runLockedNextTurn();
+    }
+    const outcome = await withCombatTurnParkLock(`exec:${combatKey}`, runLockedNextTurn);
+    if (outcome && typeof outcome === "object" && outcome._needsConfirmRoundWrap) {
+      return this._confirmDeferredRoundWrap(outcome._needsConfirmRoundWrap);
+    }
+    return outcome;
   }
 
   /** @override */
   async previousTurn() {
     if (this.round === 0) return this;
     const combatKey = this.id ?? "combat";
-    const outcome = await withCombatTurnParkLock(`exec:${combatKey}`, async () => {
+    return await withCombatTurnParkLock(`exec:${combatKey}`, async () => {
       if (this.turn === 0 || (this.turns?.length ?? 0) === 0) {
-        return { wrapToPreviousRound: true };
+        return super.previousRound();
       }
-      return { result: await super.previousTurn() };
+      return super.previousTurn();
     });
-    if (outcome?.wrapToPreviousRound) return this.previousRound();
-    return outcome?.result;
   }
 
   /** @override */
@@ -1136,6 +1430,7 @@ export class CombatPF extends foundry.documents.Combat {
         const names = unresolved.map((c) => c.name).join(", ");
         const DialogV2 = globalThis.foundry?.applications?.api?.DialogV2;
         if (typeof DialogV2?.confirm === "function") {
+          const capturedRound = Number(this.round ?? 0);
           const proceed = await DialogV2.confirm({
             window: { title: "Unresolved Held Turns" },
             content: `<p>${names} still ${unresolved.length === 1 ? "has" : "have"} a held turn from Round ${this.round}. Advance to Round ${this.round + 1} anyway?</p>`,
@@ -1143,6 +1438,11 @@ export class CombatPF extends foundry.documents.Combat {
             no: { label: "Stay in Round" },
           });
           if (!proceed) return this;
+          const combatKey = this.id ?? "combat";
+          return await withCombatTurnParkLock(`exec:${combatKey}`, async () => {
+            if (Number(this.round ?? 0) !== capturedRound) return this;
+            return super.nextRound();
+          });
         }
       }
     }
@@ -1160,7 +1460,8 @@ export class CombatPF extends foundry.documents.Combat {
   /**
    * PF1e RAW Delay (CRB p. 203): voluntarily delay turn (GM or owning player). Preserves Round-1 flat-footed until acting.
    *
-   * @param combatantId
+   * @param {string} combatantId
+   * @returns {Promise<object | null>}
    */
   async delayCombatant(combatantId) {
     const c = this.combatants.get(combatantId);
@@ -1184,9 +1485,10 @@ export class CombatPF extends foundry.documents.Combat {
   /**
    * PF1e RAW Act Now from Delay (CRB p. 203): permanently updates initiative, clears flat-footed, & jumps turn to combatant.
    *
-   * @param combatantId
-   * @param placement
-   * @param options
+   * @param {string} combatantId
+   * @param {"before" | "after"} placement
+   * @param {object} options
+   * @returns {Promise<object | null>}
    */
   async actFromDelay(combatantId, placement = "after", options = {}) {
     const normalizedPlacement = placement === "before" ? "before" : "after";
@@ -1216,12 +1518,25 @@ export class CombatPF extends foundry.documents.Combat {
       }
       const initialTurn = this.turn;
       const epochBeforeWrite = Number(this._pf1TurnEpoch ?? 0);
+      const priorMoverState = {
+        id: c.id,
+        initiative: c.initiative,
+        hasActed: c.getFlag?.("pf1-next", "hasActed") ?? c.flags?.["pf1-next"]?.hasActed,
+        turnPark: { ...parkFlag },
+      };
+      const priorTiedStates = tiedUpdates
+        .map((u) => {
+          const n = this.combatants.get(u.combatantId);
+          return n ? { id: n.id, initiative: n.initiative } : null;
+        })
+        .filter(Boolean);
+      const plannedTiedMap = new Map(tiedUpdates.map((u) => [u.combatantId, u.newInitiative]));
 
       const initOverrides = new Map([[c.id, plan.newInitiative]]);
       for (const u of tiedUpdates) initOverrides.set(u.combatantId, u.newInitiative);
       const predictedActiveTurn = predictActiveTurnAfterInitiativeUpdates(this, initOverrides, initialActiveId);
       const delayInitUpdateOpts = {
-        ...(predictedActiveTurn >= 0 ? { combatTurn: predictedActiveTurn } : {}),
+        ...(predictedActiveTurn === -1 ? {} : { combatTurn: predictedActiveTurn }),
         turnEvents: false,
         pf1: {
           turnParkCheck: {
@@ -1230,26 +1545,31 @@ export class CombatPF extends foundry.documents.Combat {
           },
         },
       };
-      const committed = await applyTurnParkInitiativeUpdates(this, c, plan.newInitiative, tiedUpdates, delayInitUpdateOpts);
-      if (!committed) return null;
+      const writeStatus = await applyTurnParkInitiativeUpdates(this, c, plan.newInitiative, tiedUpdates, delayInitUpdateOpts);
+      if (!writeStatus.committed) {
+        if (writeStatus.partial) {
+          await rollbackTurnParkInitiativeUpdates(this, priorMoverState, plan.newInitiative, priorTiedStates, plannedTiedMap);
+        }
+        return null;
+      }
 
       // Detect any concurrent turn/round advance that committed while the embedded write was in flight,
       // even if Foundry's server `combatTurn` reverted `this.turn` back to `initialActiveId`!
       const epochChanged = Number(this._pf1TurnEpoch ?? 0) !== epochBeforeWrite;
-      if (epochChanged) {
-        await restoreOverwrittenExternalTurn(this);
-        globalThis.ui?.notifications?.warn?.("Combat moved on while processing Act Now; turn order was not reverted.");
-        return null;
-      }
       const tiedIds = new Set(tiedUpdates.map((u) => u.combatantId));
-      const canJumpTurn = isCombatTurnParkLive(this, c.id)
+      const canJumpTurn = !epochChanged
+        && isCombatTurnParkLive(this, c.id)
         && Number(this.round ?? 0) === initialRound
         && (
           this.combatant?.id === initialActiveId
           || (this.turn === initialTurn && (this.combatant?.id === c.id || tiedIds.has(this.combatant?.id)))
         );
       if (!canJumpTurn) {
-        globalThis.ui?.notifications?.warn?.("Combat moved on while processing Act Now; turn order was not reverted.");
+        await rollbackTurnParkInitiativeUpdates(this, priorMoverState, plan.newInitiative, priorTiedStates, plannedTiedMap);
+        if (epochChanged) {
+          await restoreOverwrittenExternalTurn(this);
+        }
+        globalThis.ui?.notifications?.warn?.("Combat moved on while processing Act Now; Delay was preserved and turn order was not reverted.");
         return null;
       }
 
@@ -1321,8 +1641,9 @@ export class CombatPF extends foundry.documents.Combat {
   /**
    * PF1e RAW Trigger Readied Action (CRB p. 203): interrupts BEFORE triggering creature while keeping `combat.combatant` unchanged!
    *
-   * @param combatantId
-   * @param options
+   * @param {string} combatantId
+   * @param {object} options
+   * @returns {Promise<object | null>}
    */
   async triggerReady(combatantId, options = {}) {
     const combatKey = this.id ?? "combat";
@@ -1352,12 +1673,25 @@ export class CombatPF extends foundry.documents.Combat {
       }
       const initialTurn = this.turn;
       const epochBeforeWrite = Number(this._pf1TurnEpoch ?? 0);
+      const priorMoverState = {
+        id: c.id,
+        initiative: c.initiative,
+        hasActed: c.getFlag?.("pf1-next", "hasActed") ?? c.flags?.["pf1-next"]?.hasActed,
+        turnPark: { ...parkFlag },
+      };
+      const priorTiedStates = tiedUpdates
+        .map((u) => {
+          const n = this.combatants.get(u.combatantId);
+          return n ? { id: n.id, initiative: n.initiative } : null;
+        })
+        .filter(Boolean);
+      const plannedTiedMap = new Map(tiedUpdates.map((u) => [u.combatantId, u.newInitiative]));
 
       const initOverrides = new Map([[c.id, plan.newInitiative]]);
       for (const u of tiedUpdates) initOverrides.set(u.combatantId, u.newInitiative);
       const predictedActiveTurn = predictActiveTurnAfterInitiativeUpdates(this, initOverrides, activeId);
       const readyUpdateOpts = {
-        ...(predictedActiveTurn >= 0 ? { combatTurn: predictedActiveTurn } : {}),
+        ...(predictedActiveTurn === -1 ? {} : { combatTurn: predictedActiveTurn }),
         turnEvents: false,
         pf1: {
           turnParkCheck: {
@@ -1366,15 +1700,21 @@ export class CombatPF extends foundry.documents.Combat {
           },
         },
       };
-      const committed = await applyTurnParkInitiativeUpdates(this, c, plan.newInitiative, tiedUpdates, readyUpdateOpts);
-      if (!committed) return null;
+      const writeStatus = await applyTurnParkInitiativeUpdates(this, c, plan.newInitiative, tiedUpdates, readyUpdateOpts);
+      if (!writeStatus.committed) {
+        if (writeStatus.partial) {
+          await rollbackTurnParkInitiativeUpdates(this, priorMoverState, plan.newInitiative, priorTiedStates, plannedTiedMap);
+        }
+        return null;
+      }
 
-      // If an external turn advance committed during the awaited initiative write, restore that newer turn
-      // instead of letting Foundry's captured `combatTurn` or Ready's fallback reindex leave the old combatant active!
+      // If an external turn advance committed during the awaited initiative write, roll back mover + tied
+      // initiatives and restore that newer turn so Ready is preserved and the newer turn is never overwritten!
       const epochChanged = Number(this._pf1TurnEpoch ?? 0) !== epochBeforeWrite;
       if (epochChanged) {
+        await rollbackTurnParkInitiativeUpdates(this, priorMoverState, plan.newInitiative, priorTiedStates, plannedTiedMap);
         await restoreOverwrittenExternalTurn(this);
-        globalThis.ui?.notifications?.warn?.("Combat moved on while processing Readied Action; turn order was not reverted.");
+        globalThis.ui?.notifications?.warn?.("Combat moved on while processing Readied Action; Ready was preserved and turn order was not reverted.");
         return null;
       }
 
@@ -1386,7 +1726,7 @@ export class CombatPF extends foundry.documents.Combat {
         && Number(this.round ?? 0) === initialRound
         && this.turn === initialTurn
         && (this.combatant?.id === c.id || this.combatant?.id === activeId || tiedIds.has(this.combatant?.id));
-      if (canFallbackReindex && actualActiveTurn >= 0 && actualActiveTurn !== this.turn) {
+      if (canFallbackReindex && actualActiveTurn !== -1 && actualActiveTurn !== this.turn) {
         await this.update({ turn: actualActiveTurn }, { turnEvents: false, pf1: { readyReindex: true } });
       }
 

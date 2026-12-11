@@ -88,6 +88,18 @@ class StubDocument {
     const self = this as unknown as { turn?: number; update?: (d: Record<string, unknown>, o?: Record<string, unknown>) => Promise<unknown> };
     return self.update?.({ turn: Number(self.turn ?? 0) + 1 }, { direction: 1 });
   }
+
+  async nextRound() {
+    const self = this as unknown as { round?: number; update?: (d: Record<string, unknown>, o?: Record<string, unknown>) => Promise<unknown> };
+    return self.update?.({ round: Number(self.round ?? 0) + 1, turn: 0 }, { direction: 1 });
+  }
+
+  async _manageTurnEvents() {
+    const self = this as unknown as {
+      _nativeManageTurnEventsCalled?: () => void;
+    };
+    self._nativeManageTurnEventsCalled?.();
+  }
 }
 
 class StubDataModel {
@@ -2245,23 +2257,36 @@ describe("PF1e-Next Foundry Core Runtime Behavior", () => {
 
       // 2. Wire-level ordering where Next Turn (B -> C) commits & fires `_onUpdate` FIRST, and THEN
       //    Foundry v14 server applies the in-flight embedded update's stale `combatTurn` reverting `turn` back to B!
-      //    Verify BOTH `actFromDelay` AND `triggerReady` detect `_pf1TurnEpoch` mismatch and restore C cleanly!
+      //    Verify BOTH `actFromDelay` AND `triggerReady` detect `_pf1TurnEpoch` mismatch, ROLL BACK A's
+      //    initiative/hasActed/turnPark, AND restore C cleanly! (Sol R10 P1-1 / Opus R10 P2-1)
       for (const mode of ["delay", "ready"] as const) {
+        const origInit = mode === "delay" ? 20 : 5;
+        let firstWriteDone = false;
         const cA = {
           id: "c-a",
           name: "Mover A",
-          initiative: mode === "delay" ? 20 : 5,
+          initiative: origInit,
           isOwner: true,
-          flags: { "pf1-next": { turnPark: { kind: mode, round: 1 } } } as Record<string, Record<string, unknown>>,
+          flags: { "pf1-next": { hasActed: false, turnPark: { kind: mode, round: 1 } } } as Record<string, Record<string, unknown>>,
           getFlag: (_ns: string, k: string) => cA.flags["pf1-next"]?.[k] ?? null,
           update: vi.fn(async (patch: Record<string, unknown>, opts?: { combatTurn?: number }) => {
-            // Step A: Concurrent Next Turn (B -> C) commits on the server & broadcasts `_onUpdate` FIRST!
-            const cIdxBeforeSort = (combat.turns as typeof list).findIndex((t) => t.id === "c-c");
-            combat.turn = cIdxBeforeSort;
-            CombatPF.prototype._onUpdate.call(combat, { turn: cIdxBeforeSort }, { direction: 1 }, gmUser.id);
-            // Step B: In-flight embedded Combatant write lands next and Foundry server blindly applies stale `combatTurn` (back to B!)
+            if (!firstWriteDone) {
+              firstWriteDone = true;
+              // Step A: Concurrent Next Turn (B -> C) commits on the server & broadcasts `_onUpdate` FIRST!
+              const cIdxBeforeSort = (combat.turns as typeof list).findIndex((t) => t.id === "c-c");
+              combat.turn = cIdxBeforeSort;
+              CombatPF.prototype._onUpdate.call(combat, { turn: cIdxBeforeSort }, { direction: 1 }, gmUser.id);
+            }
+            // Apply patch faithfully (both forward write AND rollback write!)
+            const pf = cA.flags["pf1-next"]!;
             if (typeof patch.initiative === "number") cA.initiative = patch.initiative;
-            delete cA.flags["pf1-next"]!.turnPark;
+            for (const [k, v] of Object.entries(patch)) {
+              if (k.startsWith("flags.pf1-next.-=")) {
+                delete pf[k.slice("flags.pf1-next.-=".length)];
+              } else if (k.startsWith("flags.pf1-next.")) {
+                pf[k.slice("flags.pf1-next.".length)] = v;
+              }
+            }
             if (typeof opts?.combatTurn === "number") combat.turn = opts.combatTurn;
             return cA;
           }),
@@ -2306,8 +2331,11 @@ describe("PF1e-Next Foundry Core Runtime Behavior", () => {
           ? await CombatPF.prototype.actFromDelay.call(combat, "c-a", "after")
           : await CombatPF.prototype.triggerReady.call(combat, "c-a");
         expect(res).toBeNull();
-        // C MUST be restored as the active combatant — neither jumped to A nor reverted to B!
+        // C MUST be restored as active AND A MUST retain its original initiative, hasActed, and turnPark!
         expect((combat.combatant as { id: string }).id).toBe("c-c");
+        expect(cA.initiative).toBe(origInit);
+        expect(cA.flags["pf1-next"]?.hasActed).toBe(false);
+        expect(cA.flags["pf1-next"]?.turnPark).toEqual({ kind: mode, round: 1 });
       }
 
       // 3. Authoritative GM serialization: `combat.nextTurn()` starting first commits B -> C before concurrent `actFromDelay` runs!
@@ -2372,6 +2400,331 @@ describe("PF1e-Next Foundry Core Runtime Behavior", () => {
       expect(delayOutcome).toBeNull();
       expect(sA.update).not.toHaveBeenCalled();
       expect((serialCombat.combatant as { id: string }).id).toBe("s-c");
+    } finally {
+      (globalThis as Record<string, unknown>).game = origGame;
+      (globalThis as Record<string, unknown>).ui = origUi;
+      (globalThis as Record<string, unknown>).ChatMessage = origChat;
+    }
+  });
+
+  it("serializes immediate Next Turn lifecycle order, atomic round wrap, partial batch rejection, native turn-start suppression, player nextTurn relay, and deleted combatant lookup (Round 11)", async () => {
+    // @ts-expect-error -- PF1 document .mjs module
+    const { CombatPF } = await import("../../module/documents/combat.mjs");
+    // @ts-expect-error -- PF1 document .mjs module
+    const { CombatantPF } = await import("../../module/documents/combatant.mjs");
+    const {
+      handleCombatTurnParkReplySocketMessage,
+      handleCombatTurnParkSocketMessage,
+    } = await import("../../module/ux-next/combat-turn-park-socket");
+    const origGame = (globalThis as Record<string, unknown>).game;
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origChat = (globalThis as Record<string, unknown>).ChatMessage;
+
+    try {
+      const gmUser = { id: "u-gm", isGM: true, isActiveGM: true, active: true };
+      const playerUser = { id: "u-player", isGM: false, active: true };
+      const chatCreateSpy = vi.fn(async () => ({}));
+      (globalThis as Record<string, unknown>).ui = { notifications: { warn: vi.fn(), info: vi.fn() } };
+      (globalThis as Record<string, unknown>).ChatMessage = { create: chatCreateSpy };
+
+      // 1. Sol R10 P1-2 + P2-5: Immediate Next Turn while `"before"` Delay's flag write is pending
+      //    - Captures incoming occurrence synchronously so Rogue A gets turn-start (NEVER Fighter B!)
+      //    - Serializes `_onNewTurn` strictly in update order
+      //    - Suppresses native `_manageTurnEvents` start-turn on Fighter B while firing native `_onEndTurn` on Rogue A!
+      let releaseFlagWrite!: () => void;
+      const flagWriteGate = new Promise<void>((r) => { releaseFlagWrite = r; });
+      const turnStartTargets: string[] = [];
+      const turnEndTargets: string[] = [];
+      const nativeEndTargets: string[] = [];
+      const nativeFallbackCalled = vi.fn();
+      const actRogue = { id: "a-r", uuid: "Actor.a-r", name: "Rogue", activeOwner: { isSelf: true }, effects: [], items: [], flags: {}, getFlag: () => null, expireActiveEffects: vi.fn(async () => undefined) };
+      const actFighter = { id: "a-f", uuid: "Actor.a-f", name: "Fighter", activeOwner: { isSelf: true }, effects: [], items: [], flags: {}, getFlag: () => null, expireActiveEffects: vi.fn(async () => undefined) };
+      const cRogue: Record<string, unknown> = {
+        id: "c-rogue",
+        name: "Rogue",
+        initiative: 17.5,
+        isOwner: true,
+        flags: { "pf1-next": {} } as Record<string, Record<string, unknown>>,
+        get actor() { return actRogue; },
+        getFlag: (_ns: string, k: string) => (cRogue.flags as Record<string, Record<string, unknown>>)["pf1-next"]?.[k] ?? null,
+        update: vi.fn(async () => cRogue),
+      };
+      const cFighter: Record<string, unknown> = {
+        id: "c-fighter",
+        name: "Fighter",
+        initiative: 15,
+        isOwner: true,
+        flags: { "pf1-next": { aoosUsed: 1 } } as Record<string, Record<string, unknown>>,
+        get actor() { return actFighter; },
+        getFlag: (_ns: string, k: string) => (cFighter.flags as Record<string, Record<string, unknown>>)["pf1-next"]?.[k] ?? null,
+        update: vi.fn(async (patch: Record<string, unknown>) => {
+          if ("flags.pf1-next.delayInterruptedRound" in patch) {
+            await flagWriteGate;
+          }
+          const pf = (cFighter.flags as Record<string, Record<string, unknown>>)["pf1-next"]!;
+          for (const [k, v] of Object.entries(patch)) {
+            if (k.startsWith("flags.pf1-next.-=")) delete pf[k.slice("flags.pf1-next.-=".length)];
+            else if (k.startsWith("flags.pf1-next.")) pf[k.slice("flags.pf1-next.".length)] = v;
+          }
+          return cFighter;
+        }),
+      };
+      const lcList = [cRogue, cFighter];
+      const lcMap = new Map(lcList.map((x) => [String(x.id), x]));
+      const lcCombat = Object.create(CombatPF.prototype) as Record<string, unknown>;
+      Object.assign(lcCombat, {
+        id: "cmb-lifecycle-order",
+        started: true,
+        round: 1,
+        turn: 0, // After before-Delay jump: Rogue is at 0
+        previous: { round: 1, turn: 0, combatantId: "c-rogue" },
+        current: { round: 1, turn: 1, combatantId: "c-fighter" },
+        combatants: { get: (id: string) => lcMap.get(id), contents: lcList, [Symbol.iterator]: () => lcList[Symbol.iterator]() },
+        _nativeManageTurnEventsCalled: nativeFallbackCalled,
+        _onEndTurn: vi.fn(async (comb: { id?: string }) => { nativeEndTargets.push(String(comb?.id)); }),
+        _processTurnStart: vi.fn(async (_ch: unknown, ctx: { pf1?: { incoming?: { combatantId?: string } } }) => {
+          turnStartTargets.push(String(ctx?.pf1?.incoming?.combatantId ?? (lcCombat.combatant as { id?: string })?.id));
+        }),
+        _processEndTurn: vi.fn(async (from: { combatantId?: string }) => {
+          turnEndTargets.push(String(from?.combatantId));
+        }),
+        _processInitiative: vi.fn(async () => undefined),
+      });
+      Object.defineProperties(lcCombat, {
+        turns: { configurable: true, get: () => lcList },
+        combatant: { configurable: true, get: () => lcList[lcCombat.turn as number] ?? null },
+      });
+      (globalThis as Record<string, unknown>).game = {
+        user: gmUser,
+        users: { activeGM: gmUser },
+        combats: { get: (id: string) => (id === lcCombat.id ? lcCombat : undefined) },
+        time: { worldTime: 500 },
+        system: { id: "pf1" },
+      };
+
+      // Update 1 (`before` Delay -> Rogue at turn 0) starts and blocks awaiting Fighter's flag write
+      CombatPF.prototype._onUpdate.call(
+        lcCombat,
+        { turn: 0 },
+        { direction: 1, pf1: { delayActNow: true, delayPlacement: "before", departingCombatantId: "c-fighter", departingRound: 1, departingTurn: 1 } },
+        gmUser.id,
+      );
+      // Immediately fire Update 2 (Next Turn Rogue -> Fighter at turn 1) BEFORE Update 1 finishes awaiting!
+      lcCombat.turn = 1;
+      CombatPF.prototype._onUpdate.call(
+        lcCombat,
+        { turn: 1 },
+        { direction: 1, pf1: { from: { combatId: lcCombat.id, round: 1, turn: 0, combatantId: "c-rogue" } } },
+        gmUser.id,
+      );
+      // Verify native `_manageTurnEvents` runs custom end-turn-only path (NOT super._manageTurnEvents!)
+      await CombatPF.prototype._manageTurnEvents.call(Object.assign(Object.create(CombatPF.prototype), {
+        started: true,
+        combatants: lcCombat.combatants,
+        previous: { round: 1, turn: 0, combatantId: "c-rogue" },
+        current: { round: 1, turn: 1, combatantId: "c-fighter" },
+        _pf1PendingNativeResumeSuppression: { round: 1, combatantId: "c-fighter" },
+        _onEndTurn: lcCombat._onEndTurn,
+        _nativeManageTurnEventsCalled: nativeFallbackCalled,
+      }));
+      expect(nativeEndTargets).toEqual(["c-rogue"]);
+      expect(nativeFallbackCalled).not.toHaveBeenCalled();
+
+      releaseFlagWrite();
+      await (lcCombat._pf1TurnLifecycleQueue as Promise<unknown>);
+      expect(turnStartTargets).toEqual(["c-rogue"]);
+      expect(turnEndTargets).toEqual(["c-rogue"]);
+      expect((cFighter.flags as Record<string, Record<string, unknown>>)["pf1-next"]?.delayInterruptedRound).toBeUndefined();
+
+      // 2. Sol R10 P2-3: Atomic round wrap under `exec:` lock — queued `"before"` Delay CANNOT sneak between
+      //    end-of-round decision and `super.nextRound()`!
+      let releaseWrap!: () => void;
+      const wrapGate = new Promise<void>((r) => { releaseWrap = r; });
+      const wA = {
+        id: "w-a",
+        name: "Wrap Delayer",
+        initiative: 20,
+        isOwner: true,
+        flags: { "pf1-next": { turnPark: { kind: "delay", round: 1 } } } as Record<string, Record<string, unknown>>,
+        getFlag: (_ns: string, k: string) => wA.flags["pf1-next"]?.[k] ?? null,
+        update: vi.fn(async () => wA),
+      };
+      const wB = { id: "w-b", name: "Last Fighter", initiative: 10, isOwner: true, flags: { "pf1-next": {} }, getFlag: () => null };
+      const wList = [wA, wB];
+      const wMap = new Map(wList.map((x) => [x.id, x]));
+      const wrapCombat = Object.create(CombatPF.prototype) as Record<string, unknown>;
+      Object.assign(wrapCombat, {
+        id: "cmb-atomic-wrap",
+        started: true,
+        round: 1,
+        turn: 1, // Last combatant active -> nextTurn wraps to Round 2!
+        settings: {},
+        combatants: { get: (id: string) => wMap.get(id), contents: wList, [Symbol.iterator]: () => wList[Symbol.iterator]() },
+        update: vi.fn(async (patch: Record<string, unknown>) => {
+          await wrapGate;
+          if (typeof patch.round === "number") wrapCombat.round = patch.round;
+          if (typeof patch.turn === "number") wrapCombat.turn = patch.turn;
+          return wrapCombat;
+        }),
+      });
+      Object.defineProperties(wrapCombat, {
+        turns: { configurable: true, get: () => wList },
+        combatant: { configurable: true, get: () => wList[wrapCombat.turn as number] ?? null },
+      });
+      (globalThis as Record<string, unknown>).game = {
+        user: gmUser,
+        users: { activeGM: gmUser },
+        combats: { get: (id: string) => (id === wrapCombat.id ? wrapCombat : undefined) },
+        time: { worldTime: 600 },
+        system: { id: "pf1" },
+      };
+      const wrapNextP = CombatPF.prototype.nextTurn.call(wrapCombat);
+      const wrapDelayP = CombatPF.prototype.actFromDelay.call(wrapCombat, "w-a", "before", { expectedRound: 1, expectedActiveCombatantId: "w-b" });
+      releaseWrap();
+      const [, wrapDelayRes] = await Promise.all([wrapNextP, wrapDelayP]);
+      expect(wrapCombat.round).toBe(2);
+      expect(wrapDelayRes).toBeNull();
+      expect(wA.update).not.toHaveBeenCalled();
+
+      // 3. Sol R10 P2-4: Partial tied-initiative batch rejected both in `_preUpdateOperation` AND in `applyTurnParkInitiativeUpdates`!
+      const partialBlocked = await CombatantPF._preUpdateOperation(
+        [{ id: "c-neighbor" }],
+        {
+          parent: { started: true, round: 1, combatant: { id: "c-act" } },
+          updates: [{ _id: "c-neighbor", initiative: 19.99 }],
+          pf1: { turnParkCheck: { expectedRound: 1, expectedActiveCombatantId: "c-act", expectedBatchIds: ["c-mover", "c-neighbor"] } },
+        },
+        gmUser,
+      );
+      expect(partialBlocked).toBe(false);
+
+      const pMover = {
+        id: "p-mover",
+        name: "Partial Mover",
+        initiative: 25,
+        isOwner: true,
+        flags: { "pf1-next": { turnPark: { kind: "delay", round: 1 } } } as Record<string, Record<string, unknown>>,
+        getFlag: (_ns: string, k: string) => pMover.flags["pf1-next"]?.[k] ?? null,
+      };
+      const pActive = { id: "p-act", name: "Active", initiative: 20, isOwner: true, flags: { "pf1-next": {} }, getFlag: () => null };
+      const pNeighbor = {
+        id: "p-nbr",
+        name: "Tied Neighbor",
+        initiative: 19.999999999999996,
+        isOwner: true,
+        flags: { "pf1-next": {} },
+        getFlag: () => null,
+        update: vi.fn(async (patch: Record<string, unknown>) => {
+          if (typeof patch.initiative === "number") pNeighbor.initiative = patch.initiative;
+          return pNeighbor;
+        }),
+      };
+      const pList = [pMover, pActive, pNeighbor];
+      const pMap = new Map(pList.map((x) => [x.id, x]));
+      const partialCombat: Record<string, unknown> = {
+        id: "cmb-partial-batch",
+        started: true,
+        round: 1,
+        turn: 1,
+        combatants: { get: (id: string) => pMap.get(id), contents: pList, [Symbol.iterator]: () => pList[Symbol.iterator]() },
+        get turns() { return [...pList].sort((a, b) => Number(b.initiative) - Number(a.initiative)); },
+        get combatant() { return pActive; },
+        _toTrackerSnapshot: CombatPF.prototype._toTrackerSnapshot,
+        // Emulate hook vetoing mover while neighbor commits!
+        updateEmbeddedDocuments: vi.fn(async (_type: string, patches: Array<Record<string, unknown>>) => {
+          const onlyNeighbor = patches.filter((p) => p._id === "p-nbr");
+          for (const p of onlyNeighbor) {
+            if (typeof p.initiative === "number") pNeighbor.initiative = p.initiative;
+          }
+          return onlyNeighbor.map((p) => ({ id: p._id, ...p }));
+        }),
+        update: vi.fn(async () => partialCombat),
+      };
+      (globalThis as Record<string, unknown>).game = {
+        user: gmUser,
+        users: { activeGM: gmUser },
+        combats: { get: (id: string) => (id === partialCombat.id ? partialCombat : undefined) },
+        system: { id: "pf1" },
+      };
+      chatCreateSpy.mockClear();
+      const partialRes = await CombatPF.prototype.actFromDelay.call(partialCombat, "p-mover", "after");
+      expect(partialRes).toBeNull();
+      expect(partialCombat.update).not.toHaveBeenCalled();
+      expect(chatCreateSpy).not.toHaveBeenCalled();
+      expect(pNeighbor.initiative).toBe(19.999999999999996); // Neighbor rolled back cleanly!
+
+      // 4. Opus R10 P2-2: Non-GM player `nextTurn()` routes through active GM's authoritative `exec:` lock!
+      const pEndA = {
+        id: "pe-a",
+        name: "Player A",
+        initiative: 20,
+        isOwner: true,
+        flags: { "pf1-next": {} },
+        getFlag: () => null,
+        testUserPermission: (u: { id?: string }) => u?.id === playerUser.id,
+      };
+      const pEndB = { id: "pe-b", name: "Foe B", initiative: 10, isOwner: false, flags: { "pf1-next": {} }, getFlag: () => null, testUserPermission: () => false };
+      const peList = [pEndA, pEndB];
+      const peMap = new Map(peList.map((x) => [x.id, x]));
+      const peCombat = Object.create(CombatPF.prototype) as Record<string, unknown>;
+      Object.assign(peCombat, {
+        id: "cmb-player-end",
+        started: true,
+        round: 1,
+        turn: 0,
+        settings: {},
+        combatants: { get: (id: string) => peMap.get(id), contents: peList, [Symbol.iterator]: () => peList[Symbol.iterator]() },
+        update: vi.fn(async (patch: Record<string, unknown>) => {
+          if (typeof patch.turn === "number") peCombat.turn = patch.turn;
+          return peCombat;
+        }),
+      });
+      Object.defineProperties(peCombat, {
+        turns: { configurable: true, get: () => peList },
+        combatant: { configurable: true, get: () => peList[peCombat.turn as number] ?? null },
+      });
+      const usersMap = new Map([[gmUser.id, gmUser], [playerUser.id, playerUser]]);
+      const gmRt = {
+        systemId: "pf1",
+        game: {
+          user: gmUser,
+          users: { activeGM: gmUser, get: (id: string) => usersMap.get(id) },
+          combats: { get: (id: string) => (id === peCombat.id ? peCombat : undefined) },
+          system: { id: "pf1" },
+          socket: { emit: (_ch: string, payload: unknown) => { handleCombatTurnParkReplySocketMessage(payload, gmUser.id); } },
+        },
+      };
+      (globalThis as Record<string, unknown>).game = {
+        user: playerUser,
+        users: { activeGM: gmUser, get: (id: string) => usersMap.get(id) },
+        combats: { get: (id: string) => (id === peCombat.id ? peCombat : undefined) },
+        system: { id: "pf1" },
+        socket: {
+          emit: (_ch: string, payload: unknown) => {
+            const prevG = (globalThis as Record<string, unknown>).game;
+            (globalThis as Record<string, unknown>).game = gmRt.game;
+            void handleCombatTurnParkSocketMessage(payload, playerUser.id, gmRt as never).finally(() => {
+              (globalThis as Record<string, unknown>).game = prevG;
+            });
+          },
+        },
+      };
+      await CombatPF.prototype.nextTurn.call(peCombat);
+      expect(peCombat.turn).toBe(1);
+      expect((peCombat.combatant as { id: string }).id).toBe("pe-b");
+
+      // 5. Opus R10 P3-1: Deleted `combatantId` in `_processEndTurn` does NOT fall back to a different combatant at `ref.turn`!
+      const survivorActor = { id: "a-surv", uuid: "Actor.a-surv", activeOwner: { isSelf: true }, expireActiveEffects: vi.fn(async () => undefined) };
+      const survivorComb = { id: "c-surv", actor: survivorActor };
+      const delCombat = {
+        id: "cmb-deleted-ref",
+        round: 1,
+        combatants: { get: (id: string) => (id === "c-surv" ? survivorComb : undefined) },
+        turns: [survivorComb],
+      };
+      (globalThis as Record<string, unknown>).game = { user: gmUser, time: { worldTime: 700 } };
+      await CombatPF.prototype._processEndTurn.call(delCombat, { combatantId: "c-deleted", turn: 0, round: 1 }, {});
+      expect(survivorActor.expireActiveEffects).not.toHaveBeenCalled();
     } finally {
       (globalThis as Record<string, unknown>).game = origGame;
       (globalThis as Record<string, unknown>).ui = origUi;

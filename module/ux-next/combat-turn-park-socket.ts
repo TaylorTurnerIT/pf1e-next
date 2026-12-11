@@ -93,6 +93,12 @@ export interface CombatTurnParkSocketRuntime extends GmWriterRuntimeLike {
           combatantId: string,
           options?: CombatTurnParkExecutionOptions,
         ) => Promise<DelayActionResult | null>;
+        readonly nextTurn?: (
+          options?: CombatTurnParkExecutionOptions,
+        ) => Promise<unknown>;
+        readonly _confirmDeferredRoundWrap?: (
+          wrapCheck: { readonly expectedRound: number; readonly expectedTurn: number | null; readonly expectedActiveId: string | null },
+        ) => Promise<unknown>;
       } | undefined;
     };
   };
@@ -138,7 +144,7 @@ export function hasActiveTurnParkGm(gameObj?: CombatTurnParkSocketRuntime["game"
 }
 
 export function requestGmCombatTurnParkAction(params: {
-  readonly action: "actFromDelay" | "triggerReady";
+  readonly action: "actFromDelay" | "triggerReady" | "nextTurn";
   readonly combatId: string;
   readonly combatantId: string;
   readonly placement?: "before" | "after";
@@ -239,7 +245,9 @@ export async function handleCombatTurnParkSocketMessage(
   if (!isActiveGmRuntime(runtime)) return false;
 
   const requestId = typeof msg.requestId === "string" ? msg.requestId : "";
-  const action = msg.action === "triggerReady" || msg.action === "actFromDelay" ? msg.action : null;
+  const action = msg.action === "triggerReady" || msg.action === "actFromDelay" || msg.action === "nextTurn"
+    ? msg.action
+    : null;
   const combatId = typeof msg.combatId === "string" ? msg.combatId : "";
   const combatantId = typeof msg.combatantId === "string" ? msg.combatantId : "";
   const placement = msg.placement === "before" ? "before" : "after";
@@ -272,7 +280,16 @@ export async function handleCombatTurnParkSocketMessage(
     return true;
   }
 
-  return await withCombatTurnParkLock(`exec:${combatId}`, async () => {
+  interface DeferredRoundWrap {
+    readonly combat: {
+      readonly _confirmDeferredRoundWrap?: (
+        wrapCheck: { readonly expectedRound: number; readonly expectedTurn: number | null; readonly expectedActiveId: string | null },
+      ) => Promise<unknown>;
+    };
+    readonly wrapCheck: { readonly expectedRound: number; readonly expectedTurn: number | null; readonly expectedActiveId: string | null };
+  }
+
+  const lockOutcome = await withCombatTurnParkLock<{ handled: boolean; deferredRoundWrap?: DeferredRoundWrap }>(`exec:${combatId}`, async () => {
     const combat = runtime.game?.combats?.get?.(combatId);
     const combatant = combat?.combatants?.get?.(combatantId);
     const senderUser = runtime.game?.users?.get?.(senderId);
@@ -288,7 +305,7 @@ export async function handleCombatTurnParkSocketMessage(
     );
     if (!authorized || !combat || !combatant) {
       sendReply(false, null, "unauthorized");
-      return true;
+      return { handled: true };
     }
 
     // Reject stale relayed requests if combat ended, moved rounds, or changed active combatant in flight!
@@ -298,7 +315,33 @@ export async function handleCombatTurnParkSocketMessage(
       || (expectedActiveCombatantId !== undefined && (combat.combatant?.id ?? null) !== expectedActiveCombatantId)
     ) {
       sendReply(false, null, "stale-turn");
-      return true;
+      return { handled: true };
+    }
+
+    const execOptions: CombatTurnParkExecutionOptions = {
+      _lockHeld: true,
+      ...(expectedRound !== undefined ? { expectedRound } : {}),
+      ...(expectedActiveCombatantId !== undefined ? { expectedActiveCombatantId } : {}),
+    };
+
+    if (action === "nextTurn") {
+      if ((combat.combatant?.id ?? null) !== combatantId) {
+        sendReply(false, null, "stale-turn");
+        return { handled: true };
+      }
+      try {
+        const res = await combat.nextTurn?.(execOptions) as
+          | { _needsConfirmRoundWrap?: { readonly expectedRound: number; readonly expectedTurn: number | null; readonly expectedActiveId: string | null } }
+          | null
+          | undefined;
+        if (res && typeof res === "object" && res._needsConfirmRoundWrap) {
+          return { handled: true, deferredRoundWrap: { combat, wrapCheck: res._needsConfirmRoundWrap } };
+        }
+        sendReply(Boolean(res), null, res ? undefined : "action-rejected");
+      } catch {
+        sendReply(false, null, "execution-error");
+      }
+      return { handled: true };
     }
 
     // Require an active matching Delay/Ready turnPark flag so consumed or absent parks can never replay!
@@ -310,14 +353,9 @@ export async function handleCombatTurnParkSocketMessage(
     const requiredParkKind = action === "triggerReady" ? "ready" : "delay";
     if (parkFlag?.kind !== requiredParkKind) {
       sendReply(false, null, "turn-park-consumed");
-      return true;
+      return { handled: true };
     }
 
-    const execOptions: CombatTurnParkExecutionOptions = {
-      _lockHeld: true,
-      ...(expectedRound !== undefined ? { expectedRound } : {}),
-      ...(expectedActiveCombatantId !== undefined ? { expectedActiveCombatantId } : {}),
-    };
     try {
       const plan = action === "triggerReady"
         ? await combat.triggerReady?.(combatantId, execOptions) ?? null
@@ -326,6 +364,17 @@ export async function handleCombatTurnParkSocketMessage(
     } catch {
       sendReply(false, null, "execution-error");
     }
-    return true;
+    return { handled: true };
   });
+
+  if (lockOutcome.deferredRoundWrap) {
+    const { combat, wrapCheck } = lockOutcome.deferredRoundWrap;
+    try {
+      const res = await combat._confirmDeferredRoundWrap?.(wrapCheck);
+      sendReply(Boolean(res), null, res ? undefined : "stale-turn");
+    } catch {
+      sendReply(false, null, "execution-error");
+    }
+  }
+  return lockOutcome.handled;
 }
