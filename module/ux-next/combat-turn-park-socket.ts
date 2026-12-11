@@ -127,6 +127,16 @@ function resolveActiveGmId(gameObj: CombatTurnParkSocketRuntime["game"]): string
   return null;
 }
 
+/**
+ * True when an active GM client and socket channel are available to serialize turn-park mutations
+ * under the GM's single authoritative `exec:<combatId>` lock.
+ */
+export function hasActiveTurnParkGm(gameObj?: CombatTurnParkSocketRuntime["game"]): boolean {
+  const g = gameObj ?? (globalThis as { game?: CombatTurnParkSocketRuntime["game"] }).game;
+  if (!g || !hasActiveGM({ game: g })) return false;
+  return Boolean(resolveActiveGmId(g) && typeof g.socket?.emit === "function");
+}
+
 export function requestGmCombatTurnParkAction(params: {
   readonly action: "actFromDelay" | "triggerReady";
   readonly combatId: string;

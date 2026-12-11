@@ -457,6 +457,53 @@ export async function runShardC(port = 30103) {
         await new Promise((r) => setTimeout(r, 100));
         ok("phase2.delay_preserves_round1_flat_footed", cA.getFlag("pf1-next", "hasActed") === false && cA.getFlag("pf1-next", "turnPark")?.kind === "delay");
 
+        // 1b. Live Foundry v14 same-index Act Now ("after" cB) with real Socket.IO JSON round-trip:
+        //     cA moves from index 0 (before cB) to index 1 (after cB) -> cA becomes active with hasActed=true
+        //     AND cB's `target-turn-end` ActiveEffect expires on the live Foundry v14 server!
+        const [endTurnProbe] = await uxActorB.createEmbeddedDocuments("ActiveEffect", [{
+          name: "Live Delay End-Turn Probe",
+          flags: {
+            "pf1-next": {
+              expiryTiming: "target-turn-end",
+              expiresOnRound: uxCombat.round,
+              originCombatId: uxCombat.id,
+              targetAnchor: { combatantId: cB.id, actorUuid: uxActorB.uuid },
+            },
+          },
+        }]);
+        const actAfterRes = await uxCombat.actFromDelay(cA.id, "after");
+        await new Promise((r) => setTimeout(r, 150));
+        ok(
+          "phase2.delay_act_now_after_same_index_expires_departing_turn_end",
+          Boolean(
+            actAfterRes
+            && uxCombat.combatant?.id === cA.id
+            && cA.getFlag("pf1-next", "hasActed") === true
+            && !cA.getFlag("pf1-next", "turnPark")
+            && !uxActorB.effects.get(endTurnProbe.id),
+          ),
+        );
+
+        // 1c. Live Foundry v14 "before"-placement Act Now -> nextTurn back to cB does NOT replay cB's turn-start (preserves aoosUsed)!
+        await uxCombat.update({ turn: uxCombat.turns.findIndex((t) => t.id === cB.id) });
+        await new Promise((r) => setTimeout(r, 80));
+        await cB.update({ "flags.pf1-next.aoosUsed": 1 });
+        await cA.update({ "flags.pf1-next.turnPark": { kind: "delay", round: uxCombat.round, originalInit: cA.initiative, deferredTurnStart: false } });
+        const actBeforeRes = await uxCombat.actFromDelay(cA.id, "before");
+        await new Promise((r) => setTimeout(r, 120));
+        await uxCombat.nextTurn();
+        await new Promise((r) => setTimeout(r, 120));
+        ok(
+          "phase2.delay_act_now_before_resumes_interrupted_without_double_turn_start",
+          Boolean(
+            actBeforeRes
+            && uxCombat.combatant?.id === cB.id
+            && cB.getFlag("pf1-next", "aoosUsed") === 1,
+          ),
+        );
+        await cA.update({ initiative: 20 });
+        await new Promise((r) => setTimeout(r, 60));
+
         // 2. Ready + triggerReady on LOWER-initiative readier (cB=10) interrupting HIGHER-initiative active (cA=20)
         //    must keep `combat.combatant.id === cA.id` (re-indexing `combat.turn` cleanly!)
         await uxCombat.update({ turn: uxCombat.turns.findIndex((t) => t.id === cA.id) });
