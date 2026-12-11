@@ -1,11 +1,11 @@
 /**
- * PF1e-Next Authorized GM Socket Relay for Non-GM Ready & Delay Turn-Park Actions.
+ * PF1e-Next Authorized GM Socket Relay & Per-Combat Serialization for Ready & Delay Turn-Park Actions.
  *
  * When a non-GM player triggers Ready or acts from Delay and the placement requires updating
- * either `Combat.turn` or an unowned neighbor combatant (tied or 1-ULP adjacent initiative),
- * Foundry v14 rejects direct client writes on unowned embedded Combatants. This helper routes
- * the request to the active GM with strict server-side ownership verification, and fails closed
- * cleanly when no active GM is connected.
+ * an unowned neighbor combatant (tied or 1-ULP adjacent initiative), Foundry v14 rejects direct
+ * client writes on unowned embedded Combatants. This helper routes the request to the active GM
+ * with strict server-side ownership, liveness, and per-combat serialization checks, and fails
+ * closed cleanly when no active GM is connected.
  *
  * Provenance: original_book_verified: false.
  */
@@ -15,6 +15,42 @@ import type { DelayActionResult } from "./apps/combat-tracker-state";
 
 export const COMBAT_TURN_PARK_EVENT_TYPE = "pf1NextCombatTurnParkAction" as const;
 export const COMBAT_TURN_PARK_REPLY_TYPE = "pf1NextCombatTurnParkReply" as const;
+
+export interface CombatTurnParkExecutionOptions {
+  readonly _lockHeld?: boolean;
+  readonly expectedRound?: number;
+  readonly expectedActiveCombatantId?: string | null;
+}
+
+const COMBAT_TURN_PARK_LOCKS = new Map<string, Promise<void>>();
+
+/**
+ * Serialize Ready/Delay turn-park operations per lock key (for example `exec:<combatId>` or
+ * `relay:<combatId>`) so rapid double-clicks or concurrent multi-client requests cannot observe
+ * the same un-cleared `turnPark` marker or interleave initiative/turn mutations.
+ */
+export async function withCombatTurnParkLock<T>(
+  lockKey: string,
+  fn: () => Promise<T>,
+): Promise<T> {
+  const key = lockKey || "combat-default";
+  const prev = COMBAT_TURN_PARK_LOCKS.get(key) ?? Promise.resolve();
+  let releaseCurrent!: () => void;
+  const current = new Promise<void>((resolve) => {
+    releaseCurrent = resolve;
+  });
+  const tail = prev.then(() => current, () => current);
+  COMBAT_TURN_PARK_LOCKS.set(key, tail);
+  await prev;
+  try {
+    return await fn();
+  } finally {
+    releaseCurrent();
+    if (COMBAT_TURN_PARK_LOCKS.get(key) === tail) {
+      COMBAT_TURN_PARK_LOCKS.delete(key);
+    }
+  }
+}
 
 export interface CombatTurnParkSocketRuntime extends GmWriterRuntimeLike {
   readonly systemId?: string;
@@ -48,8 +84,15 @@ export interface CombatTurnParkSocketRuntime extends GmWriterRuntimeLike {
             readonly actor?: { readonly testUserPermission?: (user: unknown, level: string) => boolean } | null;
           } | undefined;
         };
-        readonly actFromDelay?: (combatantId: string, placement?: "before" | "after") => Promise<DelayActionResult | null>;
-        readonly triggerReady?: (combatantId: string) => Promise<DelayActionResult | null>;
+        readonly actFromDelay?: (
+          combatantId: string,
+          placement?: "before" | "after",
+          options?: CombatTurnParkExecutionOptions,
+        ) => Promise<DelayActionResult | null>;
+        readonly triggerReady?: (
+          combatantId: string,
+          options?: CombatTurnParkExecutionOptions,
+        ) => Promise<DelayActionResult | null>;
       } | undefined;
     };
   };
@@ -219,53 +262,60 @@ export async function handleCombatTurnParkSocketMessage(
     return true;
   }
 
-  const combat = runtime.game?.combats?.get?.(combatId);
-  const combatant = combat?.combatants?.get?.(combatantId);
-  const senderUser = runtime.game?.users?.get?.(senderId);
-  const authorized = Boolean(
-    combat
-    && combatant
-    && senderUser
-    && (
-      senderUser.isGM
-      || (typeof combatant.testUserPermission === "function" && combatant.testUserPermission(senderUser, "OWNER"))
-      || (typeof combatant.actor?.testUserPermission === "function" && combatant.actor.testUserPermission(senderUser, "OWNER"))
-    ),
-  );
-  if (!authorized || !combat || !combatant) {
-    sendReply(false, null, "unauthorized");
-    return true;
-  }
+  return await withCombatTurnParkLock(`exec:${combatId}`, async () => {
+    const combat = runtime.game?.combats?.get?.(combatId);
+    const combatant = combat?.combatants?.get?.(combatantId);
+    const senderUser = runtime.game?.users?.get?.(senderId);
+    const authorized = Boolean(
+      combat
+      && combatant
+      && senderUser
+      && (
+        senderUser.isGM
+        || (typeof combatant.testUserPermission === "function" && combatant.testUserPermission(senderUser, "OWNER"))
+        || (typeof combatant.actor?.testUserPermission === "function" && combatant.actor.testUserPermission(senderUser, "OWNER"))
+      ),
+    );
+    if (!authorized || !combat || !combatant) {
+      sendReply(false, null, "unauthorized");
+      return true;
+    }
 
-  // Reject stale relayed requests if combat ended, moved rounds, or changed active combatant in flight!
-  if (
-    combat.started === false
-    || (expectedRound !== undefined && Number(combat.round ?? 0) !== expectedRound)
-    || (expectedActiveCombatantId !== undefined && (combat.combatant?.id ?? null) !== expectedActiveCombatantId)
-  ) {
-    sendReply(false, null, "stale-turn");
-    return true;
-  }
+    // Reject stale relayed requests if combat ended, moved rounds, or changed active combatant in flight!
+    if (
+      combat.started === false
+      || (expectedRound !== undefined && Number(combat.round ?? 0) !== expectedRound)
+      || (expectedActiveCombatantId !== undefined && (combat.combatant?.id ?? null) !== expectedActiveCombatantId)
+    ) {
+      sendReply(false, null, "stale-turn");
+      return true;
+    }
 
-  // Require an active matching Delay/Ready turnPark flag so consumed or absent parks can never replay!
-  const parkFlag = (
-    typeof combatant.getFlag === "function"
-      ? combatant.getFlag("pf1-next", "turnPark")
-      : combatant.flags?.["pf1-next"]?.turnPark
-  ) as { kind?: string } | null | undefined;
-  const requiredParkKind = action === "triggerReady" ? "ready" : "delay";
-  if (parkFlag?.kind !== requiredParkKind) {
-    sendReply(false, null, "turn-park-consumed");
-    return true;
-  }
+    // Require an active matching Delay/Ready turnPark flag so consumed or absent parks can never replay!
+    const parkFlag = (
+      typeof combatant.getFlag === "function"
+        ? combatant.getFlag("pf1-next", "turnPark")
+        : combatant.flags?.["pf1-next"]?.turnPark
+    ) as { kind?: string } | null | undefined;
+    const requiredParkKind = action === "triggerReady" ? "ready" : "delay";
+    if (parkFlag?.kind !== requiredParkKind) {
+      sendReply(false, null, "turn-park-consumed");
+      return true;
+    }
 
-  try {
-    const plan = action === "triggerReady"
-      ? await combat.triggerReady?.(combatantId) ?? null
-      : await combat.actFromDelay?.(combatantId, placement) ?? null;
-    sendReply(Boolean(plan), plan, plan ? undefined : "action-rejected");
-  } catch {
-    sendReply(false, null, "execution-error");
-  }
-  return true;
+    const execOptions: CombatTurnParkExecutionOptions = {
+      _lockHeld: true,
+      ...(expectedRound !== undefined ? { expectedRound } : {}),
+      ...(expectedActiveCombatantId !== undefined ? { expectedActiveCombatantId } : {}),
+    };
+    try {
+      const plan = action === "triggerReady"
+        ? await combat.triggerReady?.(combatantId, execOptions) ?? null
+        : await combat.actFromDelay?.(combatantId, placement, execOptions) ?? null;
+      sendReply(Boolean(plan), plan, plan ? undefined : "action-rejected");
+    } catch {
+      sendReply(false, null, "execution-error");
+    }
+    return true;
+  });
 }

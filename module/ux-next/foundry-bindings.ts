@@ -1860,9 +1860,9 @@ export function registerPF1NextRuntime(
         } | null;
       } | null;
       const ch = changed as { turn?: number; round?: number } | null;
-      const opts = options as { pf1?: { readyReindex?: boolean } } | null | undefined;
+      const opts = options as { pf1?: { readyReindex?: boolean; delayActNow?: boolean } } | null | undefined;
       if (opts?.pf1?.readyReindex) return;
-      if (!comb?.started || (ch?.turn === undefined && ch?.round === undefined)) return;
+      if (!comb?.started || (ch?.turn === undefined && ch?.round === undefined && !opts?.pf1?.delayActNow)) return;
 
       const isGM = Boolean(runtime.game?.user?.isGM);
       const activeComb = comb.combatant ?? null;

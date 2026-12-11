@@ -2682,78 +2682,142 @@ describe("Track A Round-3 Sign-Off Hardening — Foundry v14 Fidelity, Privacy, 
     }
   });
 
-  it("blocks stale non-Stabilize turn-start prompts (Fast Healing & Bleed) when combat advances during the claim write (Sol R7 P2-5)", async () => {
+  it("blocks stale non-Stabilize turn-start prompts (Fast Healing & Bleed) when combat advances during the claim write (Sol R7 P2-5 / R8 P3)", async () => {
+    const prevDoc = (globalThis as Record<string, unknown>).document;
+    for (const promptCase of ["fast-healing", "bleed"] as const) {
+      const hooks = new Map<string, ((...args: unknown[]) => unknown)[]>();
+      let clickFn: ((ev: unknown) => void) | null = null;
+      let mounted = false;
+      let stripRemoved = false;
+      const actionBtn = {
+        dataset: { promptId: promptCase, promptKind: promptCase, resolvedKey: promptCase },
+        disabled: false,
+        removed: false,
+        remove: function () { this.removed = true; },
+      };
+      const stripEl = {
+        addEventListener: (ev: string, fn: (e: unknown) => void) => { if (ev === "click") clickFn = fn; },
+        querySelectorAll: () => (actionBtn.removed ? [] : [actionBtn]),
+        remove: () => { stripRemoved = true; },
+      };
+      (globalThis as Record<string, unknown>).document = {
+        querySelector: (sel: string) => (sel === ".pf1-next-turn-strip" && mounted && !stripRemoved ? stripEl : null),
+        body: { insertAdjacentHTML: vi.fn(() => { mounted = true; stripRemoved = false; }) },
+      };
+
+      try {
+        const flagsObj: Record<string, unknown> = promptCase === "bleed" ? { bleedFormula: "1d6" } : {};
+        const applyDamageSpy = vi.fn(async () => true);
+        const liveCombat = {
+          id: `c-stale-${promptCase}`,
+          started: true,
+          round: 2,
+          turn: 0,
+          combatant: { id: `cb-${promptCase}`, actor: null as unknown },
+        };
+        const actor = {
+          id: `pc-stale-${promptCase}`,
+          uuid: `Actor.pc-stale-${promptCase}`,
+          name: `Stale ${promptCase} PC`,
+          isOwner: true,
+          hasPlayerOwner: true,
+          statuses: new Set<string>(promptCase === "bleed" ? ["bleed"] : []),
+          system: {
+            attributes: { hp: { value: 10, max: 20 } },
+            abilities: { con: { total: 12, mod: 1 } },
+            traits: promptCase === "fast-healing" ? { fastHealing: "5" } : {},
+          },
+          flags: { "pf1-next": flagsObj },
+          applyDamage: applyDamageSpy,
+          update: vi.fn(async () => {
+            // Combat advances to Round 3 (with NO Round-3 claim yet) while the Round-2 claim awaits!
+            liveCombat.round = 3;
+            return actor;
+          }),
+        };
+        liveCombat.combatant.actor = actor;
+
+        class StubRoll {
+          total = 4;
+          async evaluate() { return this; }
+        }
+
+        registerPF1NextRuntime({
+          systemId: "pf1",
+          Hooks: { on: (n, f) => { hooks.set(n, [...(hooks.get(n) ?? []), f]); } },
+          Roll: StubRoll as never,
+          game: {
+            user: { id: "u-1", isGM: false },
+            combat: liveCombat,
+            combats: { get: (id: string) => (id === liveCombat.id ? liveCombat : undefined) },
+            settings: { settings: new Map(), get: () => false },
+          } as never,
+          ui: { notifications: { info: vi.fn(), warn: vi.fn() } },
+        });
+        for (const fn of hooks.get("updateCombat") ?? []) fn(liveCombat, { round: 2, turn: 0 });
+        expect(clickFn).not.toBeNull();
+        clickFn!({ preventDefault: vi.fn(), target: { closest: (s: string) => (s === ".pf1-next-turn-strip__btn" ? actionBtn : null) } });
+        await new Promise((r) => setTimeout(r, 25));
+
+        // Stale Round-2 Fast Healing AND Bleed MUST NOT call applyDamage after combat moved to Round 3!
+        expect(applyDamageSpy).not.toHaveBeenCalled();
+        expect(actionBtn.removed).toBe(true);
+      } finally {
+        (globalThis as Record<string, unknown>).document = prevDoc;
+      }
+    }
+  });
+
+  it("refreshes the Turn-Start Action Strip on delayActNow even when same-index update carries no turn diff (Sol R8 P2-1)", () => {
     const prevDoc = (globalThis as Record<string, unknown>).document;
     const hooks = new Map<string, ((...args: unknown[]) => unknown)[]>();
-    let clickFn: ((ev: unknown) => void) | null = null;
-    let mounted = false;
-    let stripRemoved = false;
-    const fhBtn = {
-      dataset: { promptId: "fast-healing", promptKind: "fast-healing", resolvedKey: "fast-healing" },
-      disabled: false,
-      removed: false,
-      remove: function () { this.removed = true; },
-    };
-    const stripEl = {
-      addEventListener: (ev: string, fn: (e: unknown) => void) => { if (ev === "click") clickFn = fn; },
-      querySelectorAll: () => (fhBtn.removed ? [] : [fhBtn]),
-      remove: () => { stripRemoved = true; },
-    };
+    const insertedHtml: string[] = [];
+    const oldStripRemove = vi.fn();
     (globalThis as Record<string, unknown>).document = {
-      querySelector: (sel: string) => (sel === ".pf1-next-turn-strip" && mounted && !stripRemoved ? stripEl : null),
-      body: { insertAdjacentHTML: vi.fn(() => { mounted = true; stripRemoved = false; }) },
+      querySelector: (sel: string) => (sel === ".pf1-next-turn-strip" ? { remove: oldStripRemove, addEventListener: vi.fn() } : null),
+      body: { insertAdjacentHTML: vi.fn((_pos: string, html: string) => { insertedHtml.push(html); }) },
     };
 
     try {
-      const flagsObj: Record<string, unknown> = {};
-      const applyDamageSpy = vi.fn(async () => true);
-      const liveCombat = {
-        id: "c-stale-fh",
-        started: true,
-        round: 2,
-        turn: 0,
-        combatant: { id: "cb-fh", actor: null as unknown },
-      };
-      const actor = {
-        id: "pc-stale-fh",
-        uuid: "Actor.pc-stale-fh",
-        name: "Stale FH PC",
+      const delayedActor = {
+        id: "pc-delay-strip",
+        uuid: "Actor.pc-delay-strip",
+        name: "Delayed Striker",
         isOwner: true,
         hasPlayerOwner: true,
         statuses: new Set<string>(),
         system: {
-          attributes: { hp: { value: 10, max: 20 } },
-          abilities: { con: { total: 12, mod: 1 } },
+          attributes: { hp: { value: 12, max: 20 } },
+          abilities: { con: { total: 14, mod: 2 } },
           traits: { fastHealing: "5" },
         },
-        flags: { "pf1-next": flagsObj },
-        applyDamage: applyDamageSpy,
-        update: vi.fn(async () => {
-          // Combat advances to Round 3 (with NO Round-3 claim yet) while the Round-2 Fast Healing claim awaits!
-          liveCombat.round = 3;
-          return actor;
-        }),
+        flags: { "pf1-next": {} },
       };
-      liveCombat.combatant.actor = actor;
-
+      const liveCombat = {
+        id: "c-delay-strip",
+        started: true,
+        round: 1,
+        turn: 1,
+        combatant: { id: "cb-delay", actor: delayedActor },
+      };
       registerPF1NextRuntime({
         systemId: "pf1",
         Hooks: { on: (n, f) => { hooks.set(n, [...(hooks.get(n) ?? []), f]); } },
         game: {
           user: { id: "u-1", isGM: false },
           combat: liveCombat,
-          combats: { get: (id: string) => (id === "c-stale-fh" ? liveCombat : undefined) },
+          combats: { get: (id: string) => (id === liveCombat.id ? liveCombat : undefined) },
           settings: { settings: new Map(), get: () => false },
         } as never,
         ui: { notifications: { info: vi.fn(), warn: vi.fn() } },
       });
-      for (const fn of hooks.get("updateCombat") ?? []) fn(liveCombat, { round: 2, turn: 0 });
-      clickFn!({ preventDefault: vi.fn(), target: { closest: (s: string) => (s === ".pf1-next-turn-strip__btn" ? fhBtn : null) } });
-      await new Promise((r) => setTimeout(r, 25));
-
-      // Stale Round-2 Fast Healing MUST NOT call applyDamage after combat moved to Round 3!
-      expect(applyDamageSpy).not.toHaveBeenCalled();
-      expect(fhBtn.removed).toBe(true);
+      // Same-index update with empty changed `{ _id }` but `pf1.delayActNow: true` MUST tear down old strip and mount new actor's strip!
+      for (const fn of hooks.get("updateCombat") ?? []) {
+        fn(liveCombat, { _id: liveCombat.id }, { pf1: { delayActNow: true, delayPlacement: "after" } });
+      }
+      expect(oldStripRemove).toHaveBeenCalledTimes(1);
+      expect(insertedHtml.length).toBe(1);
+      expect(insertedHtml[0]).toContain("Delayed Striker");
     } finally {
       (globalThis as Record<string, unknown>).document = prevDoc;
     }

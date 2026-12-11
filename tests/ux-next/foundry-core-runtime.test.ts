@@ -75,6 +75,10 @@ class StubDocument {
   static getDefaultArtwork() {
     return { img: "", texture: { src: "" } };
   }
+
+  async _preUpdate() {}
+
+  _onUpdate() {}
 }
 
 class StubDataModel {
@@ -1152,6 +1156,7 @@ describe("PF1e-Next Foundry Core Runtime Behavior", () => {
     const {
       handleCombatTurnParkReplySocketMessage,
       handleCombatTurnParkSocketMessage,
+      requestGmCombatTurnParkAction,
     } = await import("../../module/ux-next/combat-turn-park-socket");
 
     const origGame = (globalThis as Record<string, unknown>).game;
@@ -1356,7 +1361,10 @@ describe("PF1e-Next Foundry Core Runtime Behavior", () => {
       };
       const directDelayPlan = await CombatPF.prototype.actFromDelay.call(openDelayCombat, openDelayPc.id, "after");
       expect(directDelayPlan).not.toBeNull();
-      expect(openDelayCombat.update).toHaveBeenCalledWith(expect.objectContaining({ turn: expect.any(Number) }));
+      expect(openDelayCombat.update).toHaveBeenCalledWith(
+        expect.objectContaining({ turn: expect.any(Number) }),
+        expect.objectContaining({ direction: 1, pf1: expect.objectContaining({ delayActNow: true, delayPlacement: "after" }) }),
+      );
 
       // Consumed Delay marker rejected directly AND over GM relay
       (openDelayPc.flags["pf1-next"] as Record<string, unknown>).turnPark = null;
@@ -1386,32 +1394,39 @@ describe("PF1e-Next Foundry Core Runtime Behavior", () => {
         expect.anything(),
       );
 
-      // Stale round / active combatant rejected (`stale-turn`)
+      // Stale round AND stale active combatant rejected (`stale-turn`, Sol R8 P3)
       (openDelayPc.flags["pf1-next"] as Record<string, unknown>).turnPark = { kind: "delay", round: 1 };
       openDelayCombat.round = 2;
       await handleCombatTurnParkSocketMessage(
-        { eventType: "pf1NextCombatTurnParkAction", requestId: "stale-1", action: "actFromDelay", combatId: openDelayCombat.id, combatantId: openDelayPc.id, expectedRound: 1, expectedActiveCombatantId: "c-act" },
+        { eventType: "pf1NextCombatTurnParkAction", requestId: "stale-round-1", action: "actFromDelay", combatId: openDelayCombat.id, combatantId: openDelayPc.id, expectedRound: 1, expectedActiveCombatantId: "c-act" },
         pUser4.id,
         gmRt4 as never,
       );
       expect(relayReplySpy).toHaveBeenCalledWith(
         "system.pf1",
-        expect.objectContaining({ requestId: "stale-1", ok: false, reason: "stale-turn" }),
+        expect.objectContaining({ requestId: "stale-round-1", ok: false, reason: "stale-turn" }),
+        expect.anything(),
+      );
+      openDelayCombat.round = 1;
+      openDelayCombat.combatant = { id: "c-other" };
+      await handleCombatTurnParkSocketMessage(
+        { eventType: "pf1NextCombatTurnParkAction", requestId: "stale-active-1", action: "actFromDelay", combatId: openDelayCombat.id, combatantId: openDelayPc.id, expectedRound: 1, expectedActiveCombatantId: "c-act" },
+        pUser4.id,
+        gmRt4 as never,
+      );
+      expect(relayReplySpy).toHaveBeenCalledWith(
+        "system.pf1",
+        expect.objectContaining({ requestId: "stale-active-1", ok: false, reason: "stale-turn" }),
         expect.anything(),
       );
 
-      // Hidden active combatant name MUST NOT leak into public chat on triggerReady!
+      // Hidden active combatant (`token.hidden === true`, `combatant.hidden === false`) masks name in public chat;
+      // hidden acting combatant whispers to GMs or skips public chat when zero GMs exist (Opus R8 N1 & N3)!
       const { combatObj: hidReadyCombat, npcActive: hidActive, pcMover: hidReadier } = makeCombat("ready");
       (hidActive as Record<string, unknown>).name = "Secret Assassin Boss";
-      (hidActive as Record<string, unknown>).hidden = true;
-      const origToSnap = hidReadyCombat._toTrackerSnapshot as () => Record<string, unknown>;
-      hidReadyCombat._toTrackerSnapshot = () => {
-        const s = origToSnap.call(hidReadyCombat) as { combatants: Array<Record<string, unknown>> };
-        for (const entry of s.combatants) {
-          if (entry.id === hidActive.id) entry.hidden = true;
-        }
-        return s;
-      };
+      (hidActive as Record<string, unknown>).hidden = false;
+      (hidActive as Record<string, unknown>).token = { hidden: true };
+      hidReadyCombat._toTrackerSnapshot = CombatPF.prototype._toTrackerSnapshot;
       (globalThis as Record<string, unknown>).game = { user: gmUser4, users: { activeGM: gmUser4 }, system: { id: "pf1" } };
       chatCreateSpy.mockClear();
       const hidPlan = await CombatPF.prototype.triggerReady.call(hidReadyCombat, hidReadier.id);
@@ -1421,6 +1436,493 @@ describe("PF1e-Next Foundry Core Runtime Behavior", () => {
       expect(chatCreateSpy).toHaveBeenCalledWith(
         expect.objectContaining({ content: expect.not.stringContaining("Secret Assassin Boss") }),
       );
+
+      // Hidden acting combatant with GM recipients whispers ONLY to GMs; with zero GMs skips public chat completely!
+      const { combatObj: hidMoverCombat, pcMover: hidMover } = makeCombat("ready");
+      (hidMover as Record<string, unknown>).token = { hidden: true };
+      (globalThis as Record<string, unknown>).ChatMessage = {
+        create: chatCreateSpy,
+        getWhisperRecipients: vi.fn(() => [{ id: "u-gm" }]),
+      };
+      chatCreateSpy.mockClear();
+      await CombatPF.prototype.triggerReady.call(hidMoverCombat, hidMover.id);
+      expect(chatCreateSpy).toHaveBeenCalledWith(expect.objectContaining({ whisper: ["u-gm"] }));
+
+      const { combatObj: noGmHiddenCombat, pcMover: noGmHiddenMover } = makeCombat("ready");
+      (noGmHiddenMover as Record<string, unknown>).hidden = true;
+      (globalThis as Record<string, unknown>).ChatMessage = {
+        create: chatCreateSpy,
+        getWhisperRecipients: vi.fn(() => []),
+      };
+      (globalThis as Record<string, unknown>).game = { user: gmUser4, users: [], system: { id: "pf1" } };
+      chatCreateSpy.mockClear();
+      await CombatPF.prototype.triggerReady.call(noGmHiddenCombat, noGmHiddenMover.id);
+      expect(chatCreateSpy).not.toHaveBeenCalled();
+
+      // Reply handler rejects undefined senderId when expectedGmId is set (Opus R8 N1)
+      let capturedReqId = "";
+      const fakeSocket = {
+        emit: (_ch: string, payload: { requestId?: string }) => {
+          capturedReqId = String(payload?.requestId ?? "");
+        },
+      };
+      const pendingReplyPromise = requestGmCombatTurnParkAction({
+        action: "actFromDelay",
+        combatId: "cmb-reply",
+        combatantId: "c-1",
+        timeoutMs: 60,
+        runtime: {
+          systemId: "pf1",
+          game: {
+            user: pUser4,
+            users: { activeGM: gmUser4, get: () => gmUser4 },
+            socket: fakeSocket,
+            system: { id: "pf1" },
+          },
+        } as never,
+      });
+      expect(capturedReqId).not.toBe("");
+      expect(
+        handleCombatTurnParkReplySocketMessage(
+          { eventType: "pf1NextCombatTurnParkReply", requestId: capturedReqId, ok: true, plan: null },
+          undefined,
+        ),
+      ).toBe(false);
+      expect(
+        handleCombatTurnParkReplySocketMessage(
+          { eventType: "pf1NextCombatTurnParkReply", requestId: capturedReqId, ok: true, plan: null },
+          gmUser4.id,
+        ),
+      ).toBe(true);
+      const replyRes = await pendingReplyPromise;
+      expect(replyRes.ok).toBe(true);
+    } finally {
+      (globalThis as Record<string, unknown>).game = origGame;
+      (globalThis as Record<string, unknown>).ui = origUi;
+      (globalThis as Record<string, unknown>).ChatMessage = origChat;
+    }
+  });
+
+  it("runs PF1 turn-end and turn-start lifecycle on same-index and before-placement Delay Act Now (Sol R8 P2-1)", async () => {
+    // @ts-expect-error -- PF1 document .mjs module
+    const { CombatPF } = await import("../../module/documents/combat.mjs");
+    const origGame = (globalThis as Record<string, unknown>).game;
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origChat = (globalThis as Record<string, unknown>).ChatMessage;
+
+    try {
+      const gmUser = { id: "u-gm", isGM: true, isActiveGM: true, active: true };
+      (globalThis as Record<string, unknown>).game = {
+        user: gmUser,
+        users: { activeGM: gmUser },
+        time: { worldTime: 100 },
+        system: { id: "pf1" },
+      };
+      (globalThis as Record<string, unknown>).ui = { notifications: { warn: vi.fn(), info: vi.fn() } };
+      (globalThis as Record<string, unknown>).ChatMessage = { create: vi.fn(async () => ({})) };
+
+      const makeDynamicCombat = (applyCombatTurnInStep1: boolean) => {
+        const cA = {
+          id: "c-a",
+          name: "Delayed Hero",
+          initiative: 20,
+          isOwner: true,
+          flags: { "pf1-next": { turnPark: { kind: "delay", round: 1 } } } as Record<string, Record<string, unknown>>,
+          getFlag: (_ns: string, k: string) => cA.flags["pf1-next"]?.[k] ?? null,
+          update: vi.fn(async (patch: Record<string, unknown>, opts?: { combatTurn?: number }) => {
+            if (typeof patch.initiative === "number") cA.initiative = patch.initiative;
+            if ("flags.pf1-next.-=turnPark" in patch || "flags.pf1-next.turnPark" in patch) {
+              delete cA.flags["pf1-next"]!.turnPark;
+            }
+            if (applyCombatTurnInStep1 && typeof opts?.combatTurn === "number") {
+              combat.turn = opts.combatTurn;
+            }
+            return cA;
+          }),
+        };
+        const cB = {
+          id: "c-b",
+          name: "Active Guard",
+          initiative: 15,
+          isOwner: true,
+          flags: { "pf1-next": {} } as Record<string, Record<string, unknown>>,
+          getFlag: () => null,
+          update: vi.fn(async () => cB),
+        };
+        const cC = {
+          id: "c-c",
+          name: "Rear Archer",
+          initiative: 10,
+          isOwner: true,
+          flags: { "pf1-next": {} } as Record<string, Record<string, unknown>>,
+          getFlag: () => null,
+          update: vi.fn(async () => cC),
+        };
+        const list = [cA, cB, cC];
+        const byId = new Map(list.map((x) => [x.id, x]));
+        const endTurnSpy = vi.fn(async (_from?: unknown, _ctx?: unknown) => undefined);
+        const startTurnSpy = vi.fn(async (_changed?: unknown, _ctx?: unknown, _uid?: unknown) => undefined);
+        const initSpy = vi.fn(async (_ctx?: unknown) => undefined);
+        const combat: Record<string, unknown> = {
+          id: "cmb-same-idx",
+          started: true,
+          round: 1,
+          turn: 1, // Active Guard (cB) is at index 1 while Delayed Hero (cA) is at index 0!
+          combatants: {
+            get: (id: string) => byId.get(id),
+            contents: list,
+            [Symbol.iterator]: () => list[Symbol.iterator](),
+          },
+          get turns() {
+            return [...list].sort((a, b) => Number(b.initiative) - Number(a.initiative));
+          },
+          get combatant() {
+            return (combat.turns as typeof list)[combat.turn as number] ?? null;
+          },
+          _toTrackerSnapshot: CombatPF.prototype._toTrackerSnapshot,
+          _processEndTurn: endTurnSpy,
+          _processTurnStart: startTurnSpy,
+          _processInitiative: initSpy,
+          _onNewTurn: CombatPF.prototype._onNewTurn,
+          update: vi.fn(async (patch: Record<string, unknown>, opts: Record<string, unknown> = {}) => {
+            const changed: Record<string, unknown> = { _id: combat.id };
+            // Emulate Foundry v14 ClientDatabaseBackend diff filtering:
+            // same numeric turn is dropped UNLESS `diff: false`, and even with `diff: false`
+            // server `updateSource` returns `{ _id }` without `"turn"` if value matches!
+            if (typeof patch.turn === "number" && patch.turn !== combat.turn) {
+              combat.turn = patch.turn;
+              changed.turn = patch.turn;
+            } else if (opts.diff !== false) {
+              return undefined;
+            }
+            CombatPF.prototype._onUpdate.call(combat, changed, opts, gmUser.id);
+            return combat;
+          }),
+        };
+        return { combat, cA, cB, endTurnSpy, startTurnSpy, initSpy };
+      };
+
+      // Case 1: Real Foundry v14 Step 1 applies `combatTurn: 0` (keeping B anchored), so Step 2 transitions `0 -> 1` cleanly!
+      const realCase = makeDynamicCombat(true);
+      const realPlan = await CombatPF.prototype.actFromDelay.call(realCase.combat, realCase.cA.id, "after");
+      expect(realPlan).not.toBeNull();
+      expect(realCase.cA.update).toHaveBeenCalledWith(
+        expect.objectContaining({ initiative: realPlan!.newInitiative }),
+        expect.objectContaining({ combatTurn: 0, turnEvents: false }),
+      );
+      expect(realCase.combat.turn).toBe(1);
+      expect((realCase.combat.combatant as { id: string }).id).toBe("c-a");
+      expect(realCase.endTurnSpy).toHaveBeenCalledTimes(1);
+      expect(realCase.endTurnSpy.mock.calls[0]?.[0]).toMatchObject({ combatantId: "c-b" });
+      expect(realCase.startTurnSpy).toHaveBeenCalledTimes(1);
+
+      // Case 2: Same-numeric-index fallback (Step 1 did NOT shift `turn` from 1 -> 0):
+      // `actFromDelay` passes `diff: false` + `pf1.delayActNow: true`, so `_onUpdate` STILL runs end-turn(B) & start-turn(A)!
+      const sameIdxCase = makeDynamicCombat(false);
+      const sameIdxPlan = await CombatPF.prototype.actFromDelay.call(sameIdxCase.combat, sameIdxCase.cA.id, "after");
+      expect(sameIdxPlan).not.toBeNull();
+      expect(sameIdxCase.combat.update).toHaveBeenCalledWith(
+        { turn: 1 },
+        expect.objectContaining({
+          diff: false,
+          direction: 1,
+          pf1: expect.objectContaining({ delayActNow: true, delayPlacement: "after", departingCombatantId: "c-b" }),
+        }),
+      );
+      expect(sameIdxCase.endTurnSpy).toHaveBeenCalledTimes(1);
+      expect(sameIdxCase.endTurnSpy.mock.calls[0]?.[0]).toMatchObject({ combatantId: "c-b" });
+      expect(sameIdxCase.startTurnSpy).toHaveBeenCalledTimes(1);
+
+      // Case 3: Placement `"before"` (nextIdx = 0 < turn = 1) runs `_processTurnStart(A)` without prematurely ending B's turn!
+      const beforeCase = makeDynamicCombat(true);
+      const beforePlan = await CombatPF.prototype.actFromDelay.call(beforeCase.combat, beforeCase.cA.id, "before");
+      expect(beforePlan).not.toBeNull();
+      expect(beforeCase.combat.turn).toBe(0);
+      expect((beforeCase.combat.combatant as { id: string }).id).toBe("c-a");
+      expect(beforeCase.endTurnSpy).not.toHaveBeenCalled();
+      expect(beforeCase.startTurnSpy).toHaveBeenCalledTimes(1);
+    } finally {
+      (globalThis as Record<string, unknown>).game = origGame;
+      (globalThis as Record<string, unknown>).ui = origUi;
+      (globalThis as Record<string, unknown>).ChatMessage = origChat;
+    }
+  });
+
+  it("serializes in-flight turn-park clicks and blocks stale turn overwrites across pending initiative writes (Sol R8 P2-2)", async () => {
+    // @ts-expect-error -- PF1 document .mjs module
+    const { CombatPF } = await import("../../module/documents/combat.mjs");
+    const { handleCombatTurnParkSocketMessage } = await import("../../module/ux-next/combat-turn-park-socket");
+    const origGame = (globalThis as Record<string, unknown>).game;
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origChat = (globalThis as Record<string, unknown>).ChatMessage;
+
+    try {
+      const gmUser = { id: "u-gm", isGM: true, isActiveGM: true, active: true };
+      const playerUser = { id: "u-player", isGM: false, active: true };
+      const chatCreateSpy = vi.fn(async () => ({}));
+      (globalThis as Record<string, unknown>).ui = { notifications: { warn: vi.fn(), info: vi.fn() } };
+      (globalThis as Record<string, unknown>).ChatMessage = { create: chatCreateSpy };
+
+      // 1. In-flight double-click race on direct `actFromDelay` AND relayed `handleCombatTurnParkSocketMessage`:
+      //    Two concurrent requests arrive while the first initiative write is pending -> ONLY first succeeds!
+      let releaseFirstWrite!: () => void;
+      const firstWriteGate = new Promise<void>((r) => { releaseFirstWrite = r; });
+      const cDelayed = {
+        id: "c-del",
+        name: "Concurrent Delayer",
+        initiative: 25,
+        isOwner: true,
+        flags: { "pf1-next": { turnPark: { kind: "delay", round: 1 } } } as Record<string, Record<string, unknown>>,
+        getFlag: (_ns: string, k: string) => cDelayed.flags["pf1-next"]?.[k] ?? null,
+        testUserPermission: (u: { id?: string }) => u?.id === playerUser.id,
+        update: vi.fn(async (patch: Record<string, unknown>) => {
+          await firstWriteGate;
+          if (typeof patch.initiative === "number") cDelayed.initiative = patch.initiative;
+          delete cDelayed.flags["pf1-next"]!.turnPark;
+          return cDelayed;
+        }),
+      };
+      const cActive = {
+        id: "c-act",
+        name: "Active Foe",
+        initiative: 15,
+        isOwner: true,
+        flags: { "pf1-next": {} },
+        getFlag: () => null,
+        testUserPermission: () => false,
+      };
+      const cLater = {
+        id: "c-lat",
+        name: "Slow Foe",
+        initiative: 5,
+        isOwner: true,
+        flags: { "pf1-next": {} },
+        getFlag: () => null,
+        testUserPermission: () => false,
+      };
+      const raceList = [cDelayed, cActive, cLater];
+      const raceMap = new Map(raceList.map((x) => [x.id, x]));
+      const raceCombat: Record<string, unknown> = {
+        id: "cmb-race",
+        started: true,
+        round: 1,
+        turn: 1,
+        combatants: {
+          get: (id: string) => raceMap.get(id),
+          contents: raceList,
+          [Symbol.iterator]: () => raceList[Symbol.iterator](),
+        },
+        get turns() {
+          return [...raceList].sort((a, b) => Number(b.initiative) - Number(a.initiative));
+        },
+        get combatant() {
+          return (raceCombat.turns as typeof raceList)[raceCombat.turn as number] ?? null;
+        },
+        _toTrackerSnapshot: CombatPF.prototype._toTrackerSnapshot,
+        update: vi.fn(async (patch: Record<string, unknown>) => {
+          if (typeof patch.turn === "number") raceCombat.turn = patch.turn;
+          return raceCombat;
+        }),
+        actFromDelay: CombatPF.prototype.actFromDelay,
+        triggerReady: CombatPF.prototype.triggerReady,
+      };
+      (globalThis as Record<string, unknown>).game = {
+        user: gmUser,
+        users: { activeGM: gmUser, get: (id: string) => (id === gmUser.id ? gmUser : (id === playerUser.id ? playerUser : undefined)) },
+        combats: { get: (id: string) => (id === raceCombat.id ? raceCombat : undefined) },
+        system: { id: "pf1" },
+      };
+
+      const relayReplies: Array<Record<string, unknown>> = [];
+      const relayRt = {
+        systemId: "pf1",
+        game: {
+          ...((globalThis as unknown as { game: Record<string, unknown> }).game),
+          socket: { emit: (_ch: string, payload: Record<string, unknown>) => { relayReplies.push(payload); } },
+        },
+      };
+
+      const p1 = CombatPF.prototype.actFromDelay.call(raceCombat, cDelayed.id, "after");
+      const p2 = CombatPF.prototype.actFromDelay.call(raceCombat, cDelayed.id, "after");
+      const p3 = handleCombatTurnParkSocketMessage(
+        {
+          eventType: "pf1NextCombatTurnParkAction",
+          requestId: "race-relay-1",
+          action: "actFromDelay",
+          combatId: raceCombat.id,
+          combatantId: cDelayed.id,
+          expectedRound: 1,
+          expectedActiveCombatantId: cActive.id,
+        },
+        playerUser.id,
+        relayRt as never,
+      );
+      releaseFirstWrite();
+      const [r1, r2] = await Promise.all([p1, p2, p3]);
+      expect(r1).not.toBeNull();
+      expect(r2).toBeNull();
+      expect(cDelayed.update).toHaveBeenCalledTimes(1);
+      expect(raceCombat.update).toHaveBeenCalledTimes(1);
+      expect(chatCreateSpy).toHaveBeenCalledTimes(1);
+      expect(relayReplies).toEqual([
+        expect.objectContaining({ requestId: "race-relay-1", ok: false, reason: "stale-turn" }),
+      ]);
+
+      // 1b. Concurrent Ready double-click via GM relay (active combatant stays unchanged -> second hits `turn-park-consumed`!)
+      let releaseReadyWrite!: () => void;
+      const readyWriteGate = new Promise<void>((r) => { releaseReadyWrite = r; });
+      const cRdyConc = {
+        id: "c-rdy-conc",
+        name: "Concurrent Readier",
+        initiative: 5,
+        isOwner: true,
+        flags: { "pf1-next": { turnPark: { kind: "ready", round: 1 } } } as Record<string, Record<string, unknown>>,
+        getFlag: (_ns: string, k: string) => cRdyConc.flags["pf1-next"]?.[k] ?? null,
+        testUserPermission: (u: { id?: string }) => u?.id === playerUser.id,
+        update: vi.fn(async (patch: Record<string, unknown>, opts?: { combatTurn?: number }) => {
+          await readyWriteGate;
+          if (typeof patch.initiative === "number") cRdyConc.initiative = patch.initiative;
+          delete cRdyConc.flags["pf1-next"]!.turnPark;
+          if (typeof opts?.combatTurn === "number") rdyConcCombat.turn = opts.combatTurn;
+          return cRdyConc;
+        }),
+      };
+      const cRdyAct = { id: "c-rdy-act", name: "Active Ogre", initiative: 15, isOwner: true, flags: { "pf1-next": {} }, getFlag: () => null, testUserPermission: () => false };
+      const rdyConcList = [cRdyAct, cRdyConc];
+      const rdyConcMap = new Map(rdyConcList.map((x) => [x.id, x]));
+      const rdyConcCombat: Record<string, unknown> = {
+        id: "cmb-rdy-conc",
+        started: true,
+        round: 1,
+        turn: 0,
+        combatants: {
+          get: (id: string) => rdyConcMap.get(id),
+          contents: rdyConcList,
+          [Symbol.iterator]: () => rdyConcList[Symbol.iterator](),
+        },
+        get turns() {
+          return [...rdyConcList].sort((a, b) => Number(b.initiative) - Number(a.initiative));
+        },
+        get combatant() {
+          return (rdyConcCombat.turns as typeof rdyConcList)[rdyConcCombat.turn as number] ?? null;
+        },
+        _toTrackerSnapshot: CombatPF.prototype._toTrackerSnapshot,
+        update: vi.fn(async (patch: Record<string, unknown>) => {
+          if (typeof patch.turn === "number") rdyConcCombat.turn = patch.turn;
+          return rdyConcCombat;
+        }),
+        triggerReady: CombatPF.prototype.triggerReady,
+      };
+      const rdyReplies: Array<Record<string, unknown>> = [];
+      const rdyRelayRt = {
+        systemId: "pf1",
+        game: {
+          user: gmUser,
+          users: { activeGM: gmUser, get: (id: string) => (id === gmUser.id ? gmUser : (id === playerUser.id ? playerUser : undefined)) },
+          combats: { get: (id: string) => (id === rdyConcCombat.id ? rdyConcCombat : undefined) },
+          system: { id: "pf1" },
+          socket: { emit: (_ch: string, payload: Record<string, unknown>) => { rdyReplies.push(payload); } },
+        },
+      };
+      (globalThis as Record<string, unknown>).game = rdyRelayRt.game;
+      const rr1 = handleCombatTurnParkSocketMessage(
+        { eventType: "pf1NextCombatTurnParkAction", requestId: "rdy-1", action: "triggerReady", combatId: rdyConcCombat.id, combatantId: cRdyConc.id, expectedRound: 1, expectedActiveCombatantId: cRdyAct.id },
+        playerUser.id,
+        rdyRelayRt as never,
+      );
+      const rr2 = handleCombatTurnParkSocketMessage(
+        { eventType: "pf1NextCombatTurnParkAction", requestId: "rdy-2", action: "triggerReady", combatId: rdyConcCombat.id, combatantId: cRdyConc.id, expectedRound: 1, expectedActiveCombatantId: cRdyAct.id },
+        playerUser.id,
+        rdyRelayRt as never,
+      );
+      releaseReadyWrite();
+      await Promise.all([rr1, rr2]);
+      expect(cRdyConc.update).toHaveBeenCalledTimes(1);
+      expect(rdyReplies).toEqual([
+        expect.objectContaining({ requestId: "rdy-1", ok: true }),
+        expect.objectContaining({ requestId: "rdy-2", ok: false, reason: "turn-park-consumed" }),
+      ]);
+      // Restore game pointing to raceCombat for step 2
+      (globalThis as Record<string, unknown>).game = {
+        user: gmUser,
+        users: { activeGM: gmUser, get: (id: string) => (id === gmUser.id ? gmUser : (id === playerUser.id ? playerUser : undefined)) },
+        combats: { get: (id: string) => (id === raceCombat.id ? raceCombat : undefined) },
+        system: { id: "pf1" },
+      };
+
+      // 2. External turn advance DURING a pending Delay initiative write MUST NOT be overwritten by Delay's turn update!
+      cDelayed.initiative = 25;
+      cDelayed.flags["pf1-next"]!.turnPark = { kind: "delay", round: 1 };
+      raceCombat.round = 1;
+      raceCombat.turn = 1;
+      (raceCombat.update as ReturnType<typeof vi.fn>).mockClear();
+      cDelayed.update = vi.fn(async (patch: Record<string, unknown>) => {
+        if (typeof patch.initiative === "number") cDelayed.initiative = patch.initiative;
+        delete cDelayed.flags["pf1-next"]!.turnPark;
+        // Simulate GM clicking Next Turn -> Round 2 (or moving to Slow Foe) mid-write!
+        raceCombat.round = 2;
+        raceCombat.turn = 0;
+        return cDelayed;
+      });
+      const abortedDelay = await CombatPF.prototype.actFromDelay.call(raceCombat, cDelayed.id, "after");
+      expect(abortedDelay).toBeNull();
+      expect(raceCombat.update).not.toHaveBeenCalled();
+      expect(raceCombat.round).toBe(2);
+      expect(raceCombat.turn).toBe(0);
+
+      // 3. External turn advance DURING a pending Ready initiative write MUST NOT be reverted by Ready's fallback reindex!
+      const cReadier = {
+        id: "c-rdy",
+        name: "Ready Archer",
+        initiative: 5,
+        isOwner: true,
+        flags: { "pf1-next": { turnPark: { kind: "ready", round: 1 } } } as Record<string, Record<string, unknown>>,
+        getFlag: (_ns: string, k: string) => cReadier.flags["pf1-next"]?.[k] ?? null,
+        update: vi.fn(async (patch: Record<string, unknown>) => {
+          if (typeof patch.initiative === "number") cReadier.initiative = patch.initiative;
+          delete cReadier.flags["pf1-next"]!.turnPark;
+          // Simulate GM advancing turn to cOther (turn 2 -> now index 2/3, or round 2) during the pending write!
+          readyCombat.turn = 2;
+          return cReadier;
+        }),
+      };
+      const cTrig = { id: "c-trig", name: "Triggering Ogre", initiative: 15, isOwner: true, flags: { "pf1-next": {} }, getFlag: () => null };
+      const cNext = { id: "c-next", name: "Following Goblin", initiative: 10, isOwner: true, flags: { "pf1-next": {} }, getFlag: () => null };
+      const readyList = [cTrig, cNext, cReadier];
+      const readyMap = new Map(readyList.map((x) => [x.id, x]));
+      const readyCombat: Record<string, unknown> = {
+        id: "cmb-ready-race",
+        started: true,
+        round: 1,
+        turn: 0, // Triggering Ogre at index 0
+        combatants: {
+          get: (id: string) => readyMap.get(id),
+          contents: readyList,
+          [Symbol.iterator]: () => readyList[Symbol.iterator](),
+        },
+        get turns() {
+          return [...readyList].sort((a, b) => Number(b.initiative) - Number(a.initiative));
+        },
+        get combatant() {
+          return (readyCombat.turns as typeof readyList)[readyCombat.turn as number] ?? null;
+        },
+        _toTrackerSnapshot: CombatPF.prototype._toTrackerSnapshot,
+        update: vi.fn(async (patch: Record<string, unknown>) => {
+          if (typeof patch.turn === "number") readyCombat.turn = patch.turn;
+          return readyCombat;
+        }),
+      };
+      (globalThis as Record<string, unknown>).game = {
+        user: gmUser,
+        users: { activeGM: gmUser },
+        combats: { get: (id: string) => (id === readyCombat.id ? readyCombat : undefined) },
+        system: { id: "pf1" },
+      };
+      const rdyRes = await CombatPF.prototype.triggerReady.call(readyCombat, cReadier.id);
+      expect(rdyRes).not.toBeNull();
+      // Fallback reindex MUST NOT overwrite the external turn advance to index 2 (Following Goblin)!
+      expect(readyCombat.update).not.toHaveBeenCalled();
+      expect(readyCombat.turn).toBe(2);
     } finally {
       (globalThis as Record<string, unknown>).game = origGame;
       (globalThis as Record<string, unknown>).ui = origUi;
