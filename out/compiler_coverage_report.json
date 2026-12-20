@@ -5,23 +5,24 @@
   "irTotalRecords": 20484,
   "original_book_verified": false,
   "validationGate": {
-    "totalRuleElementsValidated": 15117,
+    "totalRuleElementsValidated": 17465,
     "invalidRuleElements": 0,
     "danglingLegacyPf1Uuids": 0,
     "ruleElementCountsByKey": {
-      "ActionTrigger": 8,
+      "ActionTrigger": 26,
       "ArchetypeReplace": 67,
-      "Aura": 80,
-      "ChoiceSet": 89,
-      "CriticalSpec": 27,
-      "DamageDice": 96,
-      "FlatModifier": 6810,
+      "Aura": 116,
+      "ChoiceSet": 101,
+      "CriticalSpec": 30,
+      "DamageDice": 123,
+      "FlatModifier": 7214,
+      "GrantItem": 88,
       "MetamagicModifier": 93,
       "PolymorphForm": 111,
-      "ResistanceDR": 621,
-      "RollOption": 4827,
+      "ResistanceDR": 767,
+      "RollOption": 6428,
       "SpellEffectLink": 2274,
-      "StatReplacement": 14
+      "StatReplacement": 27
     }
   },
   "semanticParityGate": {
@@ -49,7 +50,7 @@
       "shapeCounts": {
         "ability": 743,
         "alignment": 41,
-        "any-of": 216,
+        "any-of": 227,
         "bab": 450,
         "character-level": 72,
         "class-feature": 428,
@@ -59,9 +60,10 @@
         "or:class-feature": 153,
         "or:class-level": 110,
         "or:feat": 30,
+        "or:proficiency": 24,
         "or:skill": 59,
         "or:spell-level": 1,
-        "proficiency": 7,
+        "proficiency": 126,
         "skill": 643,
         "spell-level": 15
       },
@@ -157,7 +159,7 @@
         "ChoiceSet": 68,
         "CriticalSpec": 12,
         "DamageDice": 63,
-        "FlatModifier": 3229,
+        "FlatModifier": 3230,
         "MetamagicModifier": 91,
         "ResistanceDR": 344,
         "RollOption": 3079,
@@ -192,6 +194,33 @@
       "validationErrors": 0,
       "curatedArchetypesApplied": 26
     },
+    "classAbilities": {
+      "totalYamlFiles": 3999,
+      "folderDocsSkipped": 11,
+      "totalScanned": 3988,
+      "compiledCount": 1971,
+      "curatedApplied": 71,
+      "wasProseOnlyCount": 356,
+      "totalRuleElements": 2291,
+      "ruleTypeCounts": {
+        "ActionTrigger": 9,
+        "Aura": 36,
+        "ChoiceSet": 7,
+        "DamageDice": 26,
+        "FlatModifier": 388,
+        "GrantItem": 88,
+        "ResistanceDR": 147,
+        "RollOption": 1582,
+        "StatReplacement": 8
+      },
+      "byAbilityType": {
+        "ex": 425,
+        "null": 159,
+        "sp": 276,
+        "su": 1111
+      },
+      "validationErrors": 0
+    },
     "eitr2021": {
       "totalFeatsCovered": 187,
       "universalCombatOptionsCount": 3,
@@ -206,11 +235,12 @@
   },
   "outputFileSizesBytes": {
     "compiled_archetype_rules.json": 64525,
-    "compiled_feats_prereqs.json": 893501,
-    "compiled_item_rules.json": 2383570,
+    "compiled_class_abilities.json": 2096880,
+    "compiled_feats_prereqs.json": 902305,
+    "compiled_item_rules.json": 2404029,
     "compiled_spell_effect_links.json": 1543365,
     "compiled_trait_rules.json": 1233513,
-    "eitr_2021_overrides.json": 40692,
-    "manifest.json": 1007
+    "eitr_2021_overrides.json": 41182,
+    "manifest.json": 1143
   }
 }

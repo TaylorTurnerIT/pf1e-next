@@ -569,3 +569,18 @@ export function validateRuleElement(
 export * from "./templates/core-mechanics";
 export * from "./eitr-ruleset";
 export * from "./compiled-index";
+export {
+  type PF1AbilityType,
+  type AntimagicSuppressionOptions,
+  type AbilityStateSkillKey,
+  type EncumbranceLoad,
+  type ParryWeaponHandedness,
+  type ParryWeaponInfo,
+  type AbilityStateExclusivityInput,
+  type AbilityStateExclusivityResult,
+  normalizeAbilityType,
+  abilityTypeToAuraPowerType,
+  isSuppressedByAntimagicField,
+  evaluateAbilityStateExclusivity,
+} from "./ability-type-amf";
+export type { SuppressedAntimagicDiagnostic } from "./pipeline";

@@ -57,6 +57,7 @@ export interface FoundryLikeItem {
   };
   readonly system?: {
     readonly tag?: string;
+    readonly abilityType?: string;
     readonly subType?: string;
     readonly slot?: string;
     readonly equipped?: boolean;
@@ -327,6 +328,9 @@ export function extractPipelineItemMetadata(
     isConstantMagicBonus,
     hasWildEnchant,
     isSizeSpell,
+    ...(typeof sys.abilityType === "string" && sys.abilityType.trim()
+      ? { abilityType: sys.abilityType.trim() }
+      : {}),
     ...(typeof item._stats?.createdTime === "number" ? { createdTime: item._stats.createdTime } : {}),
   };
 

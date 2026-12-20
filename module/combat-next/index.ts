@@ -91,3 +91,4 @@ export * from "./polymorph-manager";
 export * from "./aura-manager";
 export * from "./figment-manager";
 export * from "./encounter-tuner";
+export * from "./maneuver-inheritance";

@@ -345,6 +345,11 @@ export function readActorResourceValue(actor, change) {
       return typeof val === "number" && Number.isFinite(val) ? val : undefined;
     }
     case "spellSlot": {
+      if (change.slotField === "prepared" && isSafeHistoryPathSegment(change.itemId)) {
+        const item = getActorItemById(actor, change.itemId);
+        const val = item?.system?.preparation?.value;
+        return typeof val === "number" && Number.isFinite(val) ? val : undefined;
+      }
       const container = getSpellSlotContainer(actor, change.spellbook, change.spellLevel);
       if (!container) return;
       const field = change.slotField ?? "value";
@@ -450,7 +455,12 @@ export async function applyPlannedResourcePatches(actor, patches) {
         }
         break;
       case "spellSlot":
-        if (isSafeHistoryPathSegment(ch.spellbook) && Number.isInteger(ch.spellLevel) && ch.spellLevel >= 0 && ch.spellLevel <= 9) {
+        if (ch.slotField === "prepared" && isSafeHistoryPathSegment(ch.itemId)) {
+          const prev = itemUpdates.get(ch.itemId) ?? {};
+          prev["system.preparation.value"] = value;
+          itemUpdates.set(ch.itemId, prev);
+        }
+        else if (isSafeHistoryPathSegment(ch.spellbook) && Number.isInteger(ch.spellLevel) && ch.spellLevel >= 0 && ch.spellLevel <= 9) {
           actorUpdate[getSpellSlotPath(ch.spellbook, ch.spellLevel, ch.slotField ?? "value")] = value;
         }
         break;

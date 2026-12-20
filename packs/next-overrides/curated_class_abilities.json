@@ -1,0 +1,2792 @@
+{
+  "schemaVersion": "1.0.0",
+  "original_book_verified": false,
+  "description": "Curated 1PP PF1e core class abilities and subclass package Rule Elements for pf1-next (Wave C1).",
+  "classAbilities": [
+    {
+      "id": "WSqWT9ZIshtC5vlV",
+      "name": "Rage",
+      "tag": "rage",
+      "abilityType": "ex",
+      "classes": ["Barbarian"],
+      "uuid": "Compendium.pf1-next.class-abilities.WSqWT9ZIshtC5vlV",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "rage-toggle",
+          "label": "Rage",
+          "sourceTag": "class-feature:rage",
+          "domain": "all",
+          "option": "self:mode:rage",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "mutuallyExclusiveWith": ["self:mode:combat-expertise", "self:mode:defensive-stance"],
+          "resourceCost": { "poolTag": "rage-rounds", "amount": 1, "per": "round" },
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 32, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "rage-str-con",
+          "label": "Rage (Str/Con)",
+          "sourceTag": "class-feature:rage:abilities",
+          "selector": ["str", "con"],
+          "value": 4,
+          "bonusType": "morale",
+          "predicate": ["self:mode:rage"],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 32, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "rage-will",
+          "label": "Rage (Will)",
+          "sourceTag": "class-feature:rage:will",
+          "selector": "will",
+          "value": 2,
+          "bonusType": "morale",
+          "predicate": ["self:mode:rage"],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 32, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "rage-ac-penalty",
+          "label": "Rage (AC Penalty)",
+          "sourceTag": "class-feature:rage:ac-penalty",
+          "selector": "ac",
+          "value": -2,
+          "bonusType": "penalty",
+          "predicate": ["self:mode:rage"],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 32, "originalBookVerified": false }
+        },
+        {
+          "key": "ActionTrigger",
+          "id": "rage-post-fatigue",
+          "label": "Rage (Post-Rage Fatigue)",
+          "sourceTag": "class-feature:rage:fatigue",
+          "event": "on-turn-end",
+          "actionCost": "none",
+          "predicate": ["self:mode:rage-ended", { "not": "self:feature:tireless_rage" }],
+          "outcome": { "kind": "apply-condition", "conditionId": "fatigued", "duration": "2 * rounds-raged" },
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 32, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "2Az38ZPYwjYBKZd2",
+      "name": "Rage (UC)",
+      "tag": "rage",
+      "abilityType": "ex",
+      "classes": ["Barbarian (Unchained)"],
+      "uuid": "Compendium.pf1-next.class-abilities.2Az38ZPYwjYBKZd2",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "rage-uc-toggle",
+          "label": "Rage (Unchained)",
+          "sourceTag": "class-feature:rage-unchained",
+          "domain": "all",
+          "option": "self:mode:rage",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "mutuallyExclusiveWith": ["self:mode:combat-expertise", "self:mode:defensive-stance"],
+          "resourceCost": { "poolTag": "rage-rounds", "amount": 1, "per": "round" },
+          "citation": { "book": "Pathfinder Unchained", "page": 10, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "rage-uc-combat",
+          "label": "Rage (Unchained Melee/Thrown/Will)",
+          "sourceTag": "class-feature:rage-unchained:combat",
+          "selector": ["melee-attack", "melee-damage", "thrown-damage", "will"],
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": ["self:mode:rage"],
+          "citation": { "book": "Pathfinder Unchained", "page": 10, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "rage-uc-temp-hp",
+          "label": "Rage (Unchained Temporary HP)",
+          "sourceTag": "class-feature:rage-unchained:temp-hp",
+          "selector": "temp-hp",
+          "value": "2 * max(@classes.unchained_barbarian.level, @classes.barbarian.level)",
+          "bonusType": "untyped",
+          "predicate": ["self:mode:rage"],
+          "citation": { "book": "Pathfinder Unchained", "page": 10, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "rage-uc-ac-penalty",
+          "label": "Rage (Unchained AC Penalty)",
+          "sourceTag": "class-feature:rage-unchained:ac-penalty",
+          "selector": "ac",
+          "value": -2,
+          "bonusType": "penalty",
+          "predicate": ["self:mode:rage"],
+          "citation": { "book": "Pathfinder Unchained", "page": 10, "originalBookVerified": false }
+        },
+        {
+          "key": "ActionTrigger",
+          "id": "rage-uc-post-fatigue",
+          "label": "Rage (Unchained Post-Rage Fatigue)",
+          "sourceTag": "class-feature:rage-unchained:fatigue",
+          "event": "on-turn-end",
+          "actionCost": "none",
+          "predicate": ["self:mode:rage-ended", { "not": "self:feature:tireless_rage" }],
+          "outcome": { "kind": "apply-condition", "conditionId": "fatigued", "duration": "2 * rounds-raged" },
+          "citation": { "book": "Pathfinder Unchained", "page": 10, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "IWNz5tJCnpig4UtX",
+      "name": "Greater Rage",
+      "tag": "greaterRage",
+      "abilityType": "ex",
+      "classes": ["Barbarian"],
+      "uuid": "Compendium.pf1-next.class-abilities.IWNz5tJCnpig4UtX",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "greater-rage-str-con",
+          "label": "Greater Rage (Str/Con Upgrade)",
+          "sourceTag": "class-feature:rage:abilities",
+          "selector": ["str", "con"],
+          "value": 6,
+          "bonusType": "morale",
+          "specificityTier": 2,
+          "priority": 10,
+          "predicate": ["self:mode:rage"],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 34, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "greater-rage-will",
+          "label": "Greater Rage (Will Upgrade)",
+          "sourceTag": "class-feature:rage:will",
+          "selector": "will",
+          "value": 3,
+          "bonusType": "morale",
+          "specificityTier": 2,
+          "priority": 10,
+          "predicate": ["self:mode:rage"],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 34, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "0v0NLj0tuVAu2Cla",
+      "name": "Mighty Rage",
+      "tag": "mightyRage",
+      "abilityType": "ex",
+      "classes": ["Barbarian"],
+      "uuid": "Compendium.pf1-next.class-abilities.0v0NLj0tuVAu2Cla",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "mighty-rage-str-con",
+          "label": "Mighty Rage (Str/Con Upgrade)",
+          "sourceTag": "class-feature:rage:abilities",
+          "selector": ["str", "con"],
+          "value": 8,
+          "bonusType": "morale",
+          "specificityTier": 2,
+          "priority": 20,
+          "predicate": ["self:mode:rage"],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 34, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "mighty-rage-will",
+          "label": "Mighty Rage (Will Upgrade)",
+          "sourceTag": "class-feature:rage:will",
+          "selector": "will",
+          "value": 4,
+          "bonusType": "morale",
+          "specificityTier": 2,
+          "priority": 20,
+          "predicate": ["self:mode:rage"],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 34, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "5op6M5xchCJNsYRt",
+      "name": "Bloodrage",
+      "tag": "bloodrage",
+      "abilityType": "su",
+      "classes": ["Bloodrager"],
+      "uuid": "Compendium.pf1-next.class-abilities.5op6M5xchCJNsYRt",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "bloodrage-toggle",
+          "label": "Bloodrage",
+          "sourceTag": "class-feature:bloodrage",
+          "domain": "all",
+          "option": "self:mode:bloodrage",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "mutuallyExclusiveWith": ["self:mode:combat-expertise", "self:mode:defensive-stance"],
+          "resourceCost": { "poolTag": "bloodrage-rounds", "amount": 1, "per": "round" },
+          "citation": { "book": "Advanced Class Guide", "page": 16, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "bloodrage-str-con",
+          "label": "Bloodrage (Str/Con)",
+          "sourceTag": "class-feature:bloodrage:abilities",
+          "selector": ["str", "con"],
+          "value": 4,
+          "bonusType": "morale",
+          "predicate": ["self:mode:bloodrage"],
+          "citation": { "book": "Advanced Class Guide", "page": 16, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "bloodrage-will",
+          "label": "Bloodrage (Will)",
+          "sourceTag": "class-feature:bloodrage:will",
+          "selector": "will",
+          "value": 2,
+          "bonusType": "morale",
+          "predicate": ["self:mode:bloodrage"],
+          "citation": { "book": "Advanced Class Guide", "page": 16, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "bloodrage-ac-penalty",
+          "label": "Bloodrage (AC Penalty)",
+          "sourceTag": "class-feature:bloodrage:ac-penalty",
+          "selector": "ac",
+          "value": -2,
+          "bonusType": "penalty",
+          "predicate": ["self:mode:bloodrage"],
+          "citation": { "book": "Advanced Class Guide", "page": 16, "originalBookVerified": false }
+        },
+        {
+          "key": "ActionTrigger",
+          "id": "bloodrage-post-fatigue",
+          "label": "Bloodrage (Post-Bloodrage Fatigue)",
+          "sourceTag": "class-feature:bloodrage:fatigue",
+          "event": "on-turn-end",
+          "actionCost": "none",
+          "predicate": ["self:mode:bloodrage-ended", { "not": "self:feature:tireless_bloodrage" }],
+          "outcome": { "kind": "apply-condition", "conditionId": "fatigued", "duration": "2 * rounds-raged" },
+          "citation": { "book": "Advanced Class Guide", "page": 16, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "9EX00obqhGHcrOdp",
+      "name": "Fast Movement",
+      "tag": "fastMovement",
+      "abilityType": "ex",
+      "classes": ["Barbarian", "Barbarian (Unchained)", "Bloodrager"],
+      "uuid": "Compendium.pf1-next.class-abilities.9EX00obqhGHcrOdp",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "barbarian-fast-movement-speed",
+          "label": "Fast Movement (+10 ft.)",
+          "sourceTag": "class-feature:fast-movement",
+          "selector": "speed:land",
+          "value": 10,
+          "bonusType": "untyped",
+          "predicate": [{ "not": "self:armor:heavy" }, { "not": "self:load:heavy" }],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 32, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "RENIeTVjWB7Mq6Mw",
+      "name": "Damage Reduction",
+      "tag": "damageReduction",
+      "abilityType": "ex",
+      "classes": ["Barbarian", "Bloodrager"],
+      "uuid": "Compendium.pf1-next.class-abilities.RENIeTVjWB7Mq6Mw",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ResistanceDR",
+          "id": "barbarian-dr",
+          "label": "Damage Reduction (DR/-)",
+          "sourceTag": "class-feature:barbarian-dr",
+          "kind": "dr",
+          "value": "max(0, floor((max(@classes.barbarian.level, @classes.bloodrager.level) - 4) / 3))",
+          "bypass": { "logic": "none", "traits": [] },
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 34, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "SdKxQsjtFjvA1oYy",
+      "name": "Superstition",
+      "tag": "superstition",
+      "abilityType": "ex",
+      "classes": ["Barbarian", "Skald"],
+      "uuid": "Compendium.pf1-next.class-abilities.SdKxQsjtFjvA1oYy",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "superstition-saves",
+          "label": "Superstition (Saves vs Magic)",
+          "sourceTag": "class-feature:superstition",
+          "selector": "all-saves",
+          "value": "2 + floor(max(@classes.barbarian.level, @classes.skald.level) / 4)",
+          "bonusType": "morale",
+          "predicate": ["self:mode:rage", { "or": ["source:spell", "source:sla", "source:su"] }],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 34, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "K3o171F1ahaxeeOg",
+      "name": "Beast Totem, Lesser",
+      "tag": "beastTotemLesser",
+      "abilityType": "su",
+      "classes": ["Barbarian", "Barbarian (Unchained)", "Skald"],
+      "uuid": "Compendium.pf1-next.class-abilities.K3o171F1ahaxeeOg",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "DamageDice",
+          "id": "beast-totem-lesser-claws",
+          "label": "Beast Totem, Lesser (Claws)",
+          "sourceTag": "class-feature:beast-totem-lesser",
+          "selector": "weapon-damage",
+          "diceNumber": 1,
+          "dieSize": "d6",
+          "damageType": "slashing",
+          "category": "weapon-base",
+          "multiplyOnCrit": true,
+          "predicate": ["self:mode:rage", "item:natural:claw"],
+          "citation": { "book": "Advanced Player's Guide", "page": 75, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "TbrBLkKdCoktsbPs",
+      "name": "Beast Totem",
+      "tag": "beastTotem",
+      "abilityType": "su",
+      "classes": ["Barbarian", "Barbarian (Unchained)", "Skald"],
+      "uuid": "Compendium.pf1-next.class-abilities.TbrBLkKdCoktsbPs",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "beast-totem-natural-armor",
+          "label": "Beast Totem (Natural Armor)",
+          "sourceTag": "class-feature:beast-totem",
+          "selector": "ac",
+          "value": "1 + floor(max(@classes.barbarian.level, @classes.unchained_barbarian.level, @classes.skald.level) / 4)",
+          "bonusType": "naturalArmor",
+          "predicate": ["self:mode:rage"],
+          "citation": { "book": "Advanced Player's Guide", "page": 75, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "vP4OXXUk2aHQ8F7V",
+      "name": "Beast Totem, Greater",
+      "tag": "beastTotemGreater",
+      "abilityType": "su",
+      "classes": ["Barbarian", "Barbarian (Unchained)", "Skald"],
+      "uuid": "Compendium.pf1-next.class-abilities.vP4OXXUk2aHQ8F7V",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "beast-totem-greater-pounce",
+          "label": "Beast Totem, Greater (Pounce)",
+          "sourceTag": "class-feature:beast-totem-greater",
+          "domain": "attack",
+          "option": "self:feature:pounce",
+          "toggleable": false,
+          "defaultValue": true,
+          "predicate": ["self:mode:rage"],
+          "citation": { "book": "Advanced Player's Guide", "page": 75, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "PvZ0zUindfVX4U6T",
+      "name": "Reckless Abandon",
+      "tag": "recklessAbandon",
+      "abilityType": "ex",
+      "classes": ["Barbarian", "Skald"],
+      "uuid": "Compendium.pf1-next.class-abilities.PvZ0zUindfVX4U6T",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "reckless-abandon-toggle",
+          "label": "Reckless Abandon",
+          "sourceTag": "class-feature:reckless-abandon",
+          "domain": "all",
+          "option": "self:mode:reckless-abandon",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "predicate": ["self:mode:rage"],
+          "citation": { "book": "Advanced Player's Guide", "page": 76, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "reckless-abandon-attack",
+          "label": "Reckless Abandon (Attack Bonus)",
+          "sourceTag": "class-feature:reckless-abandon:attack",
+          "selector": "attack",
+          "value": "1 + floor(max(@classes.barbarian.level, @classes.skald.level) / 4)",
+          "bonusType": "untyped",
+          "predicate": ["self:mode:rage", "self:mode:reckless-abandon"],
+          "citation": { "book": "Advanced Player's Guide", "page": 76, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "reckless-abandon-ac-penalty",
+          "label": "Reckless Abandon (AC Penalty)",
+          "sourceTag": "class-feature:reckless-abandon:ac-penalty",
+          "selector": "ac",
+          "value": "-(1 + floor(max(@classes.barbarian.level, @classes.skald.level) / 4))",
+          "bonusType": "penalty",
+          "predicate": ["self:mode:rage", "self:mode:reckless-abandon"],
+          "citation": { "book": "Advanced Player's Guide", "page": 76, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "5BLx1VN6jJ4DfXcf",
+      "name": "Come and Get Me",
+      "tag": "comeAndGetMe",
+      "abilityType": "ex",
+      "classes": ["Barbarian", "Skald"],
+      "uuid": "Compendium.pf1-next.class-abilities.5BLx1VN6jJ4DfXcf",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "come-and-get-me-toggle",
+          "label": "Come and Get Me",
+          "sourceTag": "class-feature:come-and-get-me",
+          "domain": "all",
+          "option": "self:mode:come-and-get-me",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "predicate": ["self:mode:rage"],
+          "citation": { "book": "Advanced Player's Guide", "page": 75, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "come-and-get-me-ac-penalty",
+          "label": "Come and Get Me (AC Penalty)",
+          "sourceTag": "class-feature:come-and-get-me:ac-penalty",
+          "selector": "ac",
+          "value": -4,
+          "bonusType": "penalty",
+          "predicate": ["self:mode:rage", "self:mode:come-and-get-me"],
+          "citation": { "book": "Advanced Player's Guide", "page": 75, "originalBookVerified": false }
+        },
+        {
+          "key": "ActionTrigger",
+          "id": "come-and-get-me-aoo",
+          "label": "Come and Get Me (Pre-emptive AoO)",
+          "sourceTag": "class-feature:come-and-get-me:aoo",
+          "event": "on-attack-roll",
+          "actionCost": "free",
+          "predicate": ["self:mode:rage", "self:mode:come-and-get-me"],
+          "outcome": { "kind": "prompt-reaction", "promptLabel": "Come and Get Me AoO", "opposedRoll": "attack", "onSuccess": "melee-aoo-before-enemy-attack" },
+          "citation": { "book": "Advanced Player's Guide", "page": 75, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "2TsDfK0SKC8IGVx4",
+      "name": "Smite Evil",
+      "tag": "smiteEvil",
+      "abilityType": "su",
+      "classes": ["Paladin"],
+      "uuid": "Compendium.pf1-next.class-abilities.2TsDfK0SKC8IGVx4",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "smite-evil-toggle",
+          "label": "Smite Evil",
+          "sourceTag": "class-feature:smite-evil",
+          "domain": "all",
+          "option": "self:mode:smite-evil",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "swift",
+          "resourceCost": { "poolTag": "smite-evil", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 60, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "smite-evil-attack",
+          "label": "Smite Evil (Attack +Cha)",
+          "sourceTag": "class-feature:smite-evil:attack",
+          "selector": "attack",
+          "value": "max(0, @abilities.cha.mod)",
+          "bonusType": "untyped",
+          "abilitySource": "cha",
+          "abilityDerivation": "untypedAbilityMod",
+          "predicate": ["self:mode:smite-evil", "target:smited-by-self", "target:alignment:evil"],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 60, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "smite-evil-damage-base",
+          "label": "Smite Evil (Damage +Paladin Level)",
+          "sourceTag": "class-feature:smite-evil:damage",
+          "selector": "damage",
+          "value": "@classes.paladin.level",
+          "bonusType": "untyped",
+          "predicate": ["self:mode:smite-evil", "target:smited-by-self", "target:alignment:evil"],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 60, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "smite-evil-damage-first-hit",
+          "label": "Smite Evil (First Hit 2x Paladin Level vs Evil Outsider/Dragon/Undead)",
+          "sourceTag": "class-feature:smite-evil:damage",
+          "selector": "damage",
+          "value": "2 * @classes.paladin.level",
+          "bonusType": "untyped",
+          "predicate": [
+            "self:mode:smite-evil",
+            "target:smited-by-self",
+            "target:alignment:evil",
+            "attack:first-hit",
+            { "or": ["target:type:outsider", "target:type:dragon", "target:type:undead"] }
+          ],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 60, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "smite-evil-ac",
+          "label": "Smite Evil (Deflection AC +Cha)",
+          "sourceTag": "class-feature:smite-evil:ac",
+          "selector": "ac",
+          "value": "max(0, @abilities.cha.mod)",
+          "bonusType": "deflection",
+          "abilitySource": "cha",
+          "abilityDerivation": "typedFromAbility",
+          "predicate": ["self:mode:smite-evil", "target:smited-by-self", "target:alignment:evil"],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 60, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "smite-evil-dr-bypass",
+          "label": "Smite Evil (Bypass All DR)",
+          "sourceTag": "class-feature:smite-evil:dr-bypass",
+          "selector": "attack-bypass-dr-all",
+          "value": 1,
+          "bonusType": "untyped",
+          "predicate": ["self:mode:smite-evil", "target:smited-by-self", "target:alignment:evil"],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 60, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "eYuNS8kf9Z3V6kjO",
+      "name": "Divine Grace",
+      "tag": "divineGrace",
+      "abilityType": "su",
+      "classes": ["Paladin"],
+      "uuid": "Compendium.pf1-next.class-abilities.eYuNS8kf9Z3V6kjO",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "divine-grace-saves",
+          "label": "Divine Grace (+Cha to All Saves)",
+          "sourceTag": "class-feature:divine-grace",
+          "selector": "all-saves",
+          "value": "max(0, @abilities.cha.mod)",
+          "bonusType": "untyped",
+          "abilitySource": "cha",
+          "abilityDerivation": "untypedAbilityMod",
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 61, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "RNIkkvqaq2iVrahs",
+      "name": "Aura of Courage",
+      "tag": "auraOfCourage",
+      "abilityType": "su",
+      "classes": ["Paladin"],
+      "uuid": "Compendium.pf1-next.class-abilities.RNIkkvqaq2iVrahs",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ResistanceDR",
+          "id": "aura-of-courage-immunity",
+          "label": "Aura of Courage (Fear Immunity)",
+          "sourceTag": "class-feature:aura-of-courage:immunity",
+          "kind": "immunity",
+          "conditionOrTraitImmunities": ["fear"],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 61, "originalBookVerified": false }
+        },
+        {
+          "key": "Aura",
+          "id": "aura-of-courage-emanation",
+          "label": "Aura of Courage (10-ft.)",
+          "sourceTag": "class-feature:aura-of-courage",
+          "slug": "aura-of-courage",
+          "radiusFt": 10,
+          "shape": "emanation",
+          "affects": "allies",
+          "requiresLineOfEffect": true,
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "FlatModifier",
+                  "label": "Aura of Courage (Saves vs Fear)",
+                  "sourceTag": "class-feature:aura-of-courage:ally-save",
+                  "selector": "all-saves",
+                  "value": 4,
+                  "bonusType": "morale",
+                  "predicate": ["source:fear"],
+                  "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 61, "originalBookVerified": false }
+                }
+              ]
+            }
+          ],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 61, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "jiBCmy0kP1Uwaz0D",
+      "name": "Aura of Resolve",
+      "tag": "auraOfResolve",
+      "abilityType": "su",
+      "classes": ["Paladin"],
+      "uuid": "Compendium.pf1-next.class-abilities.jiBCmy0kP1Uwaz0D",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ResistanceDR",
+          "id": "aura-of-resolve-immunity",
+          "label": "Aura of Resolve (Charm Immunity)",
+          "sourceTag": "class-feature:aura-of-resolve:immunity",
+          "kind": "immunity",
+          "conditionOrTraitImmunities": ["charm"],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 62, "originalBookVerified": false }
+        },
+        {
+          "key": "Aura",
+          "id": "aura-of-resolve-emanation",
+          "label": "Aura of Resolve (10-ft.)",
+          "sourceTag": "class-feature:aura-of-resolve",
+          "slug": "aura-of-resolve",
+          "radiusFt": 10,
+          "shape": "emanation",
+          "affects": "allies",
+          "requiresLineOfEffect": true,
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "FlatModifier",
+                  "label": "Aura of Resolve (Saves vs Charm)",
+                  "sourceTag": "class-feature:aura-of-resolve:ally-save",
+                  "selector": "all-saves",
+                  "value": 4,
+                  "bonusType": "morale",
+                  "predicate": ["source:charm"],
+                  "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 62, "originalBookVerified": false }
+                }
+              ]
+            }
+          ],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 62, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "nzqkSBc6tvAqG8o2",
+      "name": "Aura of Good",
+      "tag": "auraOfGood",
+      "abilityType": "ex",
+      "classes": ["Paladin"],
+      "uuid": "Compendium.pf1-next.class-abilities.nzqkSBc6tvAqG8o2",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "Aura",
+          "id": "aura-of-good-emanation",
+          "label": "Aura of Good",
+          "sourceTag": "class-feature:aura-of-good",
+          "slug": "aura-of-good",
+          "radiusFt": 10,
+          "shape": "emanation",
+          "affects": "all",
+          "requiresLineOfEffect": false,
+          "effects": [],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 60, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "cUv3fmnuhtQjgQM5",
+      "name": "Aura of Faith",
+      "tag": "auraOfFaith",
+      "abilityType": "su",
+      "classes": ["Paladin"],
+      "uuid": "Compendium.pf1-next.class-abilities.cUv3fmnuhtQjgQM5",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "Aura",
+          "id": "aura-of-faith-emanation",
+          "label": "Aura of Faith (10-ft.)",
+          "sourceTag": "class-feature:aura-of-faith",
+          "slug": "aura-of-faith",
+          "radiusFt": 10,
+          "shape": "emanation",
+          "affects": "self-and-allies",
+          "requiresLineOfEffect": true,
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "label": "Aura of Faith (Good-Aligned Weapons)",
+                  "sourceTag": "class-feature:aura-of-faith:good-weapons",
+                  "domain": "attack",
+                  "option": "attack:aligned:good",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 63, "originalBookVerified": false }
+                }
+              ]
+            }
+          ],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 63, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "iFq0EX4yovswIox9",
+      "name": "Aura of Righteousness",
+      "tag": "auraOfRighteousness",
+      "abilityType": "su",
+      "classes": ["Paladin"],
+      "uuid": "Compendium.pf1-next.class-abilities.iFq0EX4yovswIox9",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ResistanceDR",
+          "id": "aura-of-righteousness-dr",
+          "label": "Aura of Righteousness (DR 5/evil)",
+          "sourceTag": "class-feature:aura-of-righteousness:dr",
+          "kind": "dr",
+          "value": 5,
+          "bypass": { "logic": "or", "traits": ["evil"] },
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 63, "originalBookVerified": false }
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "aura-of-righteousness-immunity",
+          "label": "Aura of Righteousness (Compulsion Immunity)",
+          "sourceTag": "class-feature:aura-of-righteousness:immunity",
+          "kind": "immunity",
+          "conditionOrTraitImmunities": ["compulsion"],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 63, "originalBookVerified": false }
+        },
+        {
+          "key": "Aura",
+          "id": "aura-of-righteousness-emanation",
+          "label": "Aura of Righteousness (10-ft.)",
+          "sourceTag": "class-feature:aura-of-righteousness",
+          "slug": "aura-of-righteousness",
+          "radiusFt": 10,
+          "shape": "emanation",
+          "affects": "allies",
+          "requiresLineOfEffect": true,
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "FlatModifier",
+                  "label": "Aura of Righteousness (Saves vs Compulsion)",
+                  "sourceTag": "class-feature:aura-of-righteousness:ally-save",
+                  "selector": "all-saves",
+                  "value": 4,
+                  "bonusType": "morale",
+                  "predicate": ["source:compulsion"],
+                  "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 63, "originalBookVerified": false }
+                }
+              ]
+            }
+          ],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 63, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "WhE4j0Jc82npdMCP",
+      "name": "Lay on Hands",
+      "tag": "layOnHands",
+      "abilityType": "su",
+      "classes": ["Paladin"],
+      "uuid": "Compendium.pf1-next.class-abilities.WhE4j0Jc82npdMCP",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "DamageDice",
+          "id": "lay-on-hands-dice",
+          "label": "Lay on Hands (Healing/Positive)",
+          "sourceTag": "class-feature:lay-on-hands:dice",
+          "selector": "lay-on-hands",
+          "diceNumber": "floor(@classes.paladin.level / 2)",
+          "dieSize": "d6",
+          "damageType": "positive",
+          "category": "energy",
+          "multiplyOnCrit": false,
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 61, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "lay-on-hands-pool",
+          "label": "Lay on Hands (Daily Uses)",
+          "sourceTag": "class-feature:lay-on-hands:pool",
+          "selector": "pool:lay-on-hands",
+          "value": "floor(@classes.paladin.level / 2) + max(0, @abilities.cha.mod)",
+          "bonusType": "untyped",
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 61, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "RzEzudurxQFirFoF",
+      "name": "Weapon Training",
+      "tag": "weaponTraining",
+      "abilityType": "ex",
+      "classes": ["Fighter"],
+      "uuid": "Compendium.pf1-next.class-abilities.RzEzudurxQFirFoF",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ChoiceSet",
+          "id": "weapon-training-choice",
+          "label": "Weapon Training",
+          "sourceTag": "class-feature:weapon-training",
+          "flag": "weaponTrainingGroup",
+          "prompt": "PF1.Choice.WeaponGroup",
+          "choices": { "query": "weapon-groups" },
+          "adjustName": true,
+          "rollOptionPrefix": "self:weapon-training",
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 56, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "weapon-training-bonus",
+          "label": "Weapon Training",
+          "sourceTag": "class-feature:weapon-training",
+          "selector": ["attack", "damage", "cmb"],
+          "value": {
+            "field": "class:fighter:level",
+            "brackets": [
+              { "start": 5, "end": 8, "value": 1 },
+              { "start": 9, "end": 12, "value": 2 },
+              { "start": 13, "end": 16, "value": 3 },
+              { "start": 17, "value": 4 }
+            ]
+          },
+          "bonusType": "untyped",
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 56, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "5JFfSqLMCpbRmERa",
+      "name": "Armor Training",
+      "tag": "armorTraining",
+      "abilityType": "ex",
+      "classes": ["Fighter"],
+      "uuid": "Compendium.pf1-next.class-abilities.5JFfSqLMCpbRmERa",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "armor-training-max-dex",
+          "label": "Armor Training (Max Dex)",
+          "sourceTag": "class-feature:armor-training:max-dex",
+          "selector": "armor-max-dex:armor",
+          "value": "clamp(floor((@classes.fighter.level + 1) / 4), 0, 4)",
+          "bonusType": "untyped",
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 55, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "armor-training-acp",
+          "label": "Armor Training (Armor Check Penalty Reduction)",
+          "sourceTag": "class-feature:armor-training:acp",
+          "selector": "armor-check-penalty:armor",
+          "value": "-clamp(floor((@classes.fighter.level + 1) / 4), 0, 4)",
+          "bonusType": "untyped",
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 55, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "h0Brxw6khcjlEf1T",
+      "name": "Bravery",
+      "tag": "bravery",
+      "abilityType": "ex",
+      "classes": ["Fighter"],
+      "uuid": "Compendium.pf1-next.class-abilities.h0Brxw6khcjlEf1T",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "bravery-will-fear",
+          "label": "Bravery (Will vs Fear)",
+          "sourceTag": "class-feature:bravery",
+          "selector": "will",
+          "value": "floor((@classes.fighter.level + 2) / 4)",
+          "bonusType": "untyped",
+          "predicate": ["source:fear"],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 55, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "XmALhWqXdN9yOmtd",
+      "name": "Favored Enemy",
+      "tag": "favoredEnemy",
+      "abilityType": "ex",
+      "classes": ["Ranger"],
+      "uuid": "Compendium.pf1-next.class-abilities.XmALhWqXdN9yOmtd",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ChoiceSet",
+          "id": "favored-enemy-choice",
+          "label": "Favored Enemy",
+          "sourceTag": "class-feature:favored-enemy",
+          "flag": "favoredEnemy",
+          "prompt": "PF1.Choice.FavoredEnemy",
+          "choices": { "query": "creature-types" },
+          "adjustName": true,
+          "rollOptionPrefix": "self:favored-enemy",
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 64, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "favored-enemy-bonus",
+          "label": "Favored Enemy",
+          "sourceTag": "class-feature:favored-enemy",
+          "selector": ["attack", "damage", "skill:blf", "skill:knw", "skill:per", "skill:sen", "skill:sur"],
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": ["target:favored-enemy"],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 64, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "U2YBSx1s8cT8iDq1",
+      "name": "Favored Terrain",
+      "tag": "favoredTerrain",
+      "abilityType": "ex",
+      "classes": ["Ranger"],
+      "uuid": "Compendium.pf1-next.class-abilities.U2YBSx1s8cT8iDq1",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "favored-terrain-toggle",
+          "label": "In Favored Terrain",
+          "sourceTag": "class-feature:favored-terrain",
+          "domain": "all",
+          "option": "self:env:favored-terrain",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "passive",
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 65, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "favored-terrain-bonus",
+          "label": "Favored Terrain (Init/Skills)",
+          "sourceTag": "class-feature:favored-terrain",
+          "selector": ["init", "skill:knw", "skill:per", "skill:ste", "skill:sur"],
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": ["self:env:favored-terrain"],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 65, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "5NS7Ec3WhKIkhygg",
+      "name": "Quarry",
+      "tag": "quarry",
+      "abilityType": "ex",
+      "classes": ["Ranger", "Slayer"],
+      "uuid": "Compendium.pf1-next.class-abilities.5NS7Ec3WhKIkhygg",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "quarry-toggle",
+          "label": "Quarry",
+          "sourceTag": "class-feature:quarry",
+          "domain": "all",
+          "option": "self:mode:quarry",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 67, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "quarry-attack",
+          "label": "Quarry (Attack Bonus)",
+          "sourceTag": "class-feature:quarry:attack",
+          "selector": "attack",
+          "value": 2,
+          "bonusType": "insight",
+          "predicate": ["self:mode:quarry", "target:quarry-by-self"],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 67, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "oRac7XDHBN0JzuyY",
+      "name": "Improved Quarry",
+      "tag": "improvedQuarry",
+      "abilityType": "ex",
+      "classes": ["Ranger", "Slayer"],
+      "uuid": "Compendium.pf1-next.class-abilities.oRac7XDHBN0JzuyY",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "improved-quarry-attack",
+          "label": "Improved Quarry (Attack Upgrade)",
+          "sourceTag": "class-feature:quarry:attack",
+          "selector": "attack",
+          "value": 4,
+          "bonusType": "insight",
+          "specificityTier": 2,
+          "priority": 10,
+          "predicate": ["self:mode:quarry", "target:quarry-by-self"],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 67, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "WNi2SBF6Z2zhBMCl",
+      "name": "Challenge (CAV)",
+      "tag": "challengeCav",
+      "abilityType": "ex",
+      "classes": ["Cavalier"],
+      "uuid": "Compendium.pf1-next.class-abilities.WNi2SBF6Z2zhBMCl",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "cavalier-challenge-toggle",
+          "label": "Challenge",
+          "sourceTag": "class-feature:cavalier-challenge",
+          "domain": "all",
+          "option": "self:mode:challenge",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "swift",
+          "resourceCost": { "poolTag": "cavalier-challenge", "amount": 1, "per": "use" },
+          "citation": { "book": "Advanced Player's Guide", "page": 33, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "cavalier-challenge-damage",
+          "label": "Challenge (Melee Damage)",
+          "sourceTag": "class-feature:cavalier-challenge:damage",
+          "selector": "melee-damage",
+          "value": "@classes.cavalier.level",
+          "bonusType": "untyped",
+          "predicate": ["self:mode:challenge", "target:challenged-by-self"],
+          "citation": { "book": "Advanced Player's Guide", "page": 33, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "cavalier-challenge-ac-penalty",
+          "label": "Challenge (AC Penalty vs Non-Challenged)",
+          "sourceTag": "class-feature:cavalier-challenge:ac-penalty",
+          "selector": "ac",
+          "value": -2,
+          "bonusType": "penalty",
+          "predicate": ["self:mode:challenge", { "not": "target:challenged-by-self" }],
+          "citation": { "book": "Advanced Player's Guide", "page": 33, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "qI4IouTn4uvDPSXv",
+      "name": "Judgment",
+      "tag": "judgment",
+      "abilityType": "su",
+      "classes": ["Inquisitor"],
+      "uuid": "Compendium.pf1-next.class-abilities.qI4IouTn4uvDPSXv",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "inquisitor-judgment-toggle",
+          "label": "Judgment",
+          "sourceTag": "class-feature:inquisitor-judgment",
+          "domain": "all",
+          "option": "self:mode:judgment",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "swift",
+          "suboptions": [
+            { "value": "destruction", "label": "Destruction (+Damage)" },
+            { "value": "justice", "label": "Justice (+Attack)" },
+            { "value": "protection", "label": "Protection (+AC)" },
+            { "value": "purity", "label": "Purity (+Saves)" },
+            { "value": "piercing", "label": "Piercing (+Concentration/SR)" },
+            { "value": "resiliency", "label": "Resiliency (DR/magic)" },
+            { "value": "resistance", "label": "Resistance (Energy)" },
+            { "value": "healing", "label": "Healing (Fast Healing)" },
+            { "value": "smiting", "label": "Smiting (DR Bypass)" }
+          ],
+          "resourceCost": { "poolTag": "inquisitor-judgment", "amount": 1, "per": "use" },
+          "citation": { "book": "Advanced Player's Guide", "page": 39, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "judgment-destruction",
+          "label": "Judgment: Destruction",
+          "sourceTag": "class-feature:inquisitor-judgment:destruction",
+          "selector": "damage",
+          "value": "1 + floor(@classes.inquisitor.level / 3)",
+          "bonusType": "sacred",
+          "predicate": ["self:mode:judgment:destruction"],
+          "citation": { "book": "Advanced Player's Guide", "page": 39, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "judgment-justice",
+          "label": "Judgment: Justice",
+          "sourceTag": "class-feature:inquisitor-judgment:justice",
+          "selector": "attack",
+          "value": "1 + floor(@classes.inquisitor.level / 5)",
+          "bonusType": "sacred",
+          "predicate": ["self:mode:judgment:justice"],
+          "citation": { "book": "Advanced Player's Guide", "page": 39, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "judgment-protection",
+          "label": "Judgment: Protection",
+          "sourceTag": "class-feature:inquisitor-judgment:protection",
+          "selector": "ac",
+          "value": "1 + floor(@classes.inquisitor.level / 5)",
+          "bonusType": "sacred",
+          "predicate": ["self:mode:judgment:protection"],
+          "citation": { "book": "Advanced Player's Guide", "page": 39, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "judgment-purity",
+          "label": "Judgment: Purity",
+          "sourceTag": "class-feature:inquisitor-judgment:purity",
+          "selector": "all-saves",
+          "value": "1 + floor(@classes.inquisitor.level / 5)",
+          "bonusType": "sacred",
+          "predicate": ["self:mode:judgment:purity"],
+          "citation": { "book": "Advanced Player's Guide", "page": 39, "originalBookVerified": false }
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "judgment-resiliency",
+          "label": "Judgment: Resiliency",
+          "sourceTag": "class-feature:inquisitor-judgment:resiliency",
+          "kind": "dr",
+          "value": "1 + floor(@classes.inquisitor.level / 5)",
+          "bypass": { "logic": "or", "traits": ["magic"] },
+          "predicate": ["self:mode:judgment:resiliency"],
+          "citation": { "book": "Advanced Player's Guide", "page": 39, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "MpvhQz62qw68D2pd",
+      "name": "Bane",
+      "tag": "bane",
+      "abilityType": "su",
+      "classes": ["Inquisitor"],
+      "uuid": "Compendium.pf1-next.class-abilities.MpvhQz62qw68D2pd",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "inquisitor-bane-toggle",
+          "label": "Bane",
+          "sourceTag": "class-feature:inquisitor-bane",
+          "domain": "attack",
+          "option": "self:mode:inquisitor-bane",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "swift",
+          "resourceCost": { "poolTag": "inquisitor-bane", "amount": 1, "per": "round" },
+          "citation": { "book": "Advanced Player's Guide", "page": 39, "originalBookVerified": false }
+        },
+        {
+          "key": "ChoiceSet",
+          "id": "inquisitor-bane-choice",
+          "label": "Bane Creature Type",
+          "sourceTag": "class-feature:inquisitor-bane",
+          "flag": "baneCreatureType",
+          "prompt": "PF1.Choice.BaneType",
+          "choices": { "query": "creature-types" },
+          "rollOptionPrefix": "self:bane-type",
+          "citation": { "book": "Advanced Player's Guide", "page": 39, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "inquisitor-bane-bonus",
+          "label": "Bane (+2 Effective Enhancement)",
+          "sourceTag": "class-feature:inquisitor-bane:bonus",
+          "selector": ["attack", "damage"],
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": ["self:mode:inquisitor-bane", "target:bane-matched"],
+          "citation": { "book": "Advanced Player's Guide", "page": 39, "originalBookVerified": false }
+        },
+        {
+          "key": "DamageDice",
+          "id": "inquisitor-bane-dice",
+          "label": "Bane (+2d6)",
+          "sourceTag": "class-feature:inquisitor-bane:dice",
+          "selector": "weapon-damage",
+          "diceNumber": 2,
+          "dieSize": "d6",
+          "damageType": "untyped",
+          "category": "weapon-base",
+          "multiplyOnCrit": false,
+          "predicate": ["self:mode:inquisitor-bane", "target:bane-matched"],
+          "citation": { "book": "Advanced Player's Guide", "page": 39, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "JnXrphJlr1ULx1MK",
+      "name": "Studied Target",
+      "tag": "studiedTarget",
+      "abilityType": "ex",
+      "classes": ["Slayer"],
+      "uuid": "Compendium.pf1-next.class-abilities.JnXrphJlr1ULx1MK",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "studied-target-toggle",
+          "label": "Studied Target",
+          "sourceTag": "class-feature:studied-target",
+          "domain": "all",
+          "option": "self:mode:studied-target",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "move",
+          "citation": { "book": "Advanced Class Guide", "page": 53, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "studied-target-bonus",
+          "label": "Studied Target",
+          "sourceTag": "class-feature:studied-target",
+          "selector": ["attack", "damage", "skill:blf", "skill:knw", "skill:per", "skill:sen", "skill:sur"],
+          "value": {
+            "field": "class:slayer:level",
+            "brackets": [
+              { "start": 1, "end": 4, "value": 1 },
+              { "start": 5, "end": 9, "value": 2 },
+              { "start": 10, "end": 14, "value": 3 },
+              { "start": 15, "end": 19, "value": 4 },
+              { "start": 20, "value": 5 }
+            ]
+          },
+          "bonusType": "untyped",
+          "predicate": ["self:mode:studied-target", "target:studied-by-self"],
+          "citation": { "book": "Advanced Class Guide", "page": 53, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "Drj7Yp0Ymke4lFZb",
+      "name": "Swashbuckler Deeds",
+      "tag": "swashbucklerDeeds",
+      "abilityType": "ex",
+      "classes": ["Swashbuckler"],
+      "uuid": "Compendium.pf1-next.class-abilities.Drj7Yp0Ymke4lFZb",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ActionTrigger",
+          "id": "opportune-parry-trigger",
+          "label": "Opportune Parry and Riposte (Parry)",
+          "sourceTag": "class-feature:opportune-parry-riposte:parry",
+          "event": "on-attack-roll",
+          "actionCost": "free",
+          "weaponPreconditions": { "meleeOnly": true, "handedness": ["light", "1h"], "damageTypes": ["piercing"] },
+          "resourceCost": { "poolTag": "panache", "amount": 1 },
+          "outcome": { "kind": "prompt-reaction", "promptLabel": "Opportune Parry", "opposedRoll": "attack", "onSuccess": "negate-attack-and-enable-riposte" },
+          "citation": { "book": "Advanced Class Guide", "page": 56, "originalBookVerified": false }
+        },
+        {
+          "key": "ActionTrigger",
+          "id": "opportune-riposte-trigger",
+          "label": "Opportune Parry and Riposte (Riposte)",
+          "sourceTag": "class-feature:opportune-parry-riposte:riposte",
+          "event": "on-attack-roll",
+          "actionCost": "immediate",
+          "weaponPreconditions": { "meleeOnly": true, "handedness": ["light", "1h"], "damageTypes": ["piercing"] },
+          "predicate": ["self:parry-succeeded"],
+          "outcome": { "kind": "prompt-reaction", "promptLabel": "Opportune Riposte", "opposedRoll": "attack", "onSuccess": "counter-attack" },
+          "citation": { "book": "Advanced Class Guide", "page": 56, "originalBookVerified": false }
+        },
+        {
+          "key": "RollOption",
+          "id": "precise-strike-toggle",
+          "label": "Precise Strike (Deed)",
+          "sourceTag": "class-feature:precise-strike",
+          "domain": "damage",
+          "option": "self:mode:precise-strike",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "passive",
+          "citation": { "book": "Advanced Class Guide", "page": 57, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "precise-strike-damage",
+          "label": "Precise Strike (+Swashbuckler Level Precision)",
+          "sourceTag": "class-feature:precise-strike:damage",
+          "selector": "melee-damage",
+          "value": "@classes.swashbuckler.level",
+          "bonusType": "untyped",
+          "predicate": ["self:mode:precise-strike", "item:melee", "item:piercing", { "not": "item:held:2h" }, { "gte": ["self:panache", 1] }],
+          "citation": { "book": "Advanced Class Guide", "page": 57, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "0gO5orp5nly2nFjy",
+      "name": "Swashbuckler Finesse",
+      "tag": "swashbucklerFinesse",
+      "abilityType": "ex",
+      "classes": ["Swashbuckler"],
+      "uuid": "Compendium.pf1-next.class-abilities.0gO5orp5nly2nFjy",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "StatReplacement",
+          "id": "swashbuckler-finesse-attack",
+          "label": "Swashbuckler Finesse (Dex to Melee Attack)",
+          "sourceTag": "class-feature:swashbuckler-finesse",
+          "target": "attack:melee",
+          "replacesAbility": "str",
+          "withAbility": "dex",
+          "mode": "replace-if-higher",
+          "predicate": [{ "or": ["item:light", "item:piercing"] }, "item:melee"],
+          "citation": { "book": "Advanced Class Guide", "page": 56, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "H9Rq9os7iM27l8Gt",
+      "name": "Nimble (SWA)",
+      "tag": "nimbleSwa",
+      "abilityType": "ex",
+      "classes": ["Swashbuckler"],
+      "uuid": "Compendium.pf1-next.class-abilities.H9Rq9os7iM27l8Gt",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "swashbuckler-nimble-ac",
+          "label": "Nimble (Dodge AC)",
+          "sourceTag": "class-feature:nimble",
+          "selector": "ac",
+          "value": "max(0, floor((@classes.swashbuckler.level + 1) / 4))",
+          "bonusType": "dodge",
+          "predicate": [{ "not": "self:armor:medium" }, { "not": "self:armor:heavy" }, "self:load:light"],
+          "citation": { "book": "Advanced Class Guide", "page": 58, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "etOoJgoeaBRenCir",
+      "name": "Charmed Life",
+      "tag": "charmedLife",
+      "abilityType": "ex",
+      "classes": ["Swashbuckler"],
+      "uuid": "Compendium.pf1-next.class-abilities.etOoJgoeaBRenCir",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ActionTrigger",
+          "id": "charmed-life-reaction",
+          "label": "Charmed Life (Immediate +Cha to Save)",
+          "sourceTag": "class-feature:charmed-life",
+          "event": "on-save-roll",
+          "actionCost": "immediate",
+          "resourceCost": { "poolTag": "charmed-life", "amount": 1 },
+          "outcome": { "kind": "prompt-reaction", "promptLabel": "Charmed Life (+Cha to Save)", "opposedRoll": "save", "onSuccess": "add-cha-mod-to-save" },
+          "citation": { "book": "Advanced Class Guide", "page": 58, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "h56K6HEBOItImPPL",
+      "name": "Inspire Courage",
+      "tag": "inspireCourage",
+      "abilityType": "su",
+      "classes": ["Bard"],
+      "uuid": "Compendium.pf1-next.class-abilities.h56K6HEBOItImPPL",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "inspire-courage-toggle",
+          "label": "Inspire Courage",
+          "sourceTag": "class-feature:inspire-courage",
+          "domain": "all",
+          "option": "self:mode:inspire-courage",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "bardic-performance", "amount": 1, "per": "round" },
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 37, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "inspire-courage-atk-dmg",
+          "label": "Inspire Courage (Attack & Damage)",
+          "sourceTag": "class-feature:inspire-courage:combat",
+          "selector": ["attack", "damage"],
+          "value": {
+            "field": "class:bard:level",
+            "brackets": [
+              { "start": 1, "end": 4, "value": 1 },
+              { "start": 5, "end": 10, "value": 2 },
+              { "start": 11, "end": 16, "value": 3 },
+              { "start": 17, "value": 4 }
+            ]
+          },
+          "bonusType": "competence",
+          "predicate": ["self:mode:inspire-courage"],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 37, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "inspire-courage-saves",
+          "label": "Inspire Courage (Saves vs Charm/Fear)",
+          "sourceTag": "class-feature:inspire-courage:saves",
+          "selector": "all-saves",
+          "value": {
+            "field": "class:bard:level",
+            "brackets": [
+              { "start": 1, "end": 4, "value": 1 },
+              { "start": 5, "end": 10, "value": 2 },
+              { "start": 11, "end": 16, "value": 3 },
+              { "start": 17, "value": 4 }
+            ]
+          },
+          "bonusType": "morale",
+          "predicate": ["self:mode:inspire-courage", { "or": ["source:charm", "source:fear"] }],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 37, "originalBookVerified": false }
+        },
+        {
+          "key": "Aura",
+          "id": "inspire-courage-aura",
+          "label": "Inspire Courage Aura (30-ft.)",
+          "sourceTag": "class-feature:inspire-courage:aura",
+          "slug": "inspire-courage",
+          "radiusFt": 30,
+          "shape": "emanation",
+          "affects": "self-and-allies",
+          "requiresLineOfEffect": false,
+          "predicate": ["self:mode:inspire-courage"],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "FlatModifier",
+                  "label": "Inspire Courage (Aura Attack & Damage)",
+                  "sourceTag": "class-feature:inspire-courage:combat",
+                  "selector": ["attack", "damage"],
+                  "value": {
+                    "field": "class:bard:level",
+                    "brackets": [
+                      { "start": 1, "end": 4, "value": 1 },
+                      { "start": 5, "end": 10, "value": 2 },
+                      { "start": 11, "end": 16, "value": 3 },
+                      { "start": 17, "value": 4 }
+                    ]
+                  },
+                  "bonusType": "competence",
+                  "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 37, "originalBookVerified": false }
+                }
+              ]
+            }
+          ],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 37, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "pmWnRksUzrKvNOvy",
+      "name": "Dirge of Doom",
+      "tag": "dirgeOfDoom",
+      "abilityType": "su",
+      "classes": ["Bard", "Skald"],
+      "uuid": "Compendium.pf1-next.class-abilities.pmWnRksUzrKvNOvy",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "dirge-of-doom-toggle",
+          "label": "Dirge of Doom",
+          "sourceTag": "class-feature:dirge-of-doom",
+          "domain": "all",
+          "option": "self:mode:dirge-of-doom",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "bardic-performance", "amount": 1, "per": "round" },
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 37, "originalBookVerified": false }
+        },
+        {
+          "key": "Aura",
+          "id": "dirge-of-doom-aura",
+          "label": "Dirge of Doom (30-ft. Shaken Aura)",
+          "sourceTag": "class-feature:dirge-of-doom:aura",
+          "slug": "dirge-of-doom",
+          "radiusFt": 30,
+          "shape": "emanation",
+          "affects": "enemies",
+          "requiresLineOfEffect": true,
+          "predicate": ["self:mode:dirge-of-doom"],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "label": "Shaken (Dirge of Doom)",
+                  "sourceTag": "class-feature:dirge-of-doom:shaken",
+                  "domain": "all",
+                  "option": "self:condition:shaken",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 37, "originalBookVerified": false }
+                }
+              ]
+            }
+          ],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 37, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "lj4yLDvoxGFHiwSk",
+      "name": "Spell Combat",
+      "tag": "spellCombat",
+      "abilityType": "ex",
+      "classes": ["Magus"],
+      "uuid": "Compendium.pf1-next.class-abilities.lj4yLDvoxGFHiwSk",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-combat-toggle",
+          "label": "Spell Combat",
+          "sourceTag": "class-feature:spell-combat",
+          "domain": "attack",
+          "option": "self:mode:spell-combat",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "citation": { "book": "Ultimate Magic", "page": 10, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "spell-combat-penalty",
+          "label": "Spell Combat (Attack Penalty)",
+          "sourceTag": "class-feature:spell-combat:penalty",
+          "selector": "melee-attack",
+          "value": -2,
+          "bonusType": "penalty",
+          "predicate": ["self:mode:spell-combat"],
+          "citation": { "book": "Ultimate Magic", "page": 10, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "kXXz1lO4i7CibHJ9",
+      "name": "Channel Energy",
+      "tag": "channelEnergy",
+      "abilityType": "su",
+      "classes": ["Cleric"],
+      "uuid": "Compendium.pf1-next.class-abilities.kXXz1lO4i7CibHJ9",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "DamageDice",
+          "id": "channel-energy-dice",
+          "label": "Channel Energy",
+          "sourceTag": "class-feature:channel-energy:dice",
+          "selector": "channel-energy",
+          "diceNumber": "ceil(@classes.cleric.level / 2)",
+          "dieSize": "d6",
+          "damageType": "positive",
+          "category": "energy",
+          "multiplyOnCrit": false,
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 40, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "channel-energy-pool",
+          "label": "Channel Energy (Daily Uses)",
+          "sourceTag": "class-feature:channel-energy:pool",
+          "selector": "pool:channel-energy",
+          "value": "3 + max(0, @abilities.cha.mod)",
+          "bonusType": "untyped",
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 40, "originalBookVerified": false }
+        },
+        {
+          "key": "Aura",
+          "id": "channel-energy-burst",
+          "label": "Channel Energy (30-ft. Burst)",
+          "sourceTag": "class-feature:channel-energy:aura",
+          "slug": "channel-energy",
+          "radiusFt": 30,
+          "shape": "emanation",
+          "affects": "all",
+          "requiresLineOfEffect": true,
+          "effects": [
+            { "save": { "type": "will", "dc": "10 + floor(@classes.cleric.level / 2) + @abilities.cha.mod" } }
+          ],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 40, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "u6q3Zk8XL1AMPxY4",
+      "name": "Energy Kinetic Blast",
+      "tag": "energyKineticBlast",
+      "abilityType": "sp",
+      "classes": ["Kineticist"],
+      "uuid": "Compendium.pf1-next.class-abilities.u6q3Zk8XL1AMPxY4",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "DamageDice",
+          "id": "kinetic-blast-energy-dice",
+          "label": "Energy Kinetic Blast",
+          "sourceTag": "class-feature:kinetic-blast-energy",
+          "selector": "kinetic-blast-damage",
+          "diceNumber": "ceil(@classes.kineticist.level / 2)",
+          "dieSize": "d6",
+          "damageType": "fire",
+          "category": "energy",
+          "multiplyOnCrit": true,
+          "citation": { "book": "Occult Adventures", "page": 11, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "3MqENnx0U6aWGZ4o",
+      "name": "Physical Kinetic Blast",
+      "tag": "physicalKineticBlast",
+      "abilityType": "sp",
+      "classes": ["Kineticist"],
+      "uuid": "Compendium.pf1-next.class-abilities.3MqENnx0U6aWGZ4o",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "DamageDice",
+          "id": "kinetic-blast-physical-dice",
+          "label": "Physical Kinetic Blast",
+          "sourceTag": "class-feature:kinetic-blast-physical",
+          "selector": "kinetic-blast-damage",
+          "diceNumber": "ceil(@classes.kineticist.level / 2)",
+          "dieSize": "d6",
+          "damageType": "bludgeoning",
+          "category": "weapon-base",
+          "multiplyOnCrit": true,
+          "citation": { "book": "Occult Adventures", "page": 11, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "6pjr8jMFSKqXkBKk",
+      "name": "Sneak Attack",
+      "tag": "sneakAttack",
+      "abilityType": "ex",
+      "classes": ["Rogue", "Ninja"],
+      "uuid": "Compendium.pf1-next.class-abilities.6pjr8jMFSKqXkBKk",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "sneak-attack-toggle",
+          "label": "Sneak Attack",
+          "sourceTag": "class-feature:sneak-attack",
+          "domain": "damage",
+          "option": "self:mode:sneak-attack",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "passive",
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 68, "originalBookVerified": false }
+        },
+        {
+          "key": "DamageDice",
+          "id": "sneak-attack-dice",
+          "label": "Sneak Attack",
+          "sourceTag": "class-feature:sneak-attack",
+          "selector": "weapon-damage",
+          "diceNumber": "ceil(max(@classes.rogue.level, @classes.ninja.level) / 2)",
+          "dieSize": "d6",
+          "damageType": "precision",
+          "category": "precision",
+          "multiplyOnCrit": false,
+          "predicate": [{ "or": ["self:mode:sneak-attack", "target:flanked", "target:denied-dex"] }],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 68, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "Wl3FUflcmvQP0PaQ",
+      "name": "Sneak Attack (SLA)",
+      "tag": "sneakAttackSlayer",
+      "abilityType": "ex",
+      "classes": ["Slayer"],
+      "uuid": "Compendium.pf1-next.class-abilities.Wl3FUflcmvQP0PaQ",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "sneak-attack-slayer-toggle",
+          "label": "Sneak Attack (Slayer)",
+          "sourceTag": "class-feature:sneak-attack-slayer",
+          "domain": "damage",
+          "option": "self:mode:sneak-attack",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "passive",
+          "citation": { "book": "Advanced Class Guide", "page": 53, "originalBookVerified": false }
+        },
+        {
+          "key": "DamageDice",
+          "id": "sneak-attack-slayer-dice",
+          "label": "Sneak Attack (Slayer)",
+          "sourceTag": "class-feature:sneak-attack-slayer",
+          "selector": "weapon-damage",
+          "diceNumber": "floor(@classes.slayer.level / 3)",
+          "dieSize": "d6",
+          "damageType": "precision",
+          "category": "precision",
+          "multiplyOnCrit": false,
+          "predicate": [{ "or": ["self:mode:sneak-attack", "target:flanked", "target:denied-dex"] }],
+          "citation": { "book": "Advanced Class Guide", "page": 53, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "rg0FL5INDBUt2oSK",
+      "name": "Sneak Attack (UC)",
+      "tag": "sneakAttackUc",
+      "abilityType": "ex",
+      "classes": ["Rogue (Unchained)"],
+      "uuid": "Compendium.pf1-next.class-abilities.rg0FL5INDBUt2oSK",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "sneak-attack-uc-toggle",
+          "label": "Sneak Attack (Unchained)",
+          "sourceTag": "class-feature:sneak-attack-uc",
+          "domain": "damage",
+          "option": "self:mode:sneak-attack",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "passive",
+          "citation": { "book": "Pathfinder Unchained", "page": 20, "originalBookVerified": false }
+        },
+        {
+          "key": "DamageDice",
+          "id": "sneak-attack-uc-dice",
+          "label": "Sneak Attack (Unchained)",
+          "sourceTag": "class-feature:sneak-attack-uc",
+          "selector": "weapon-damage",
+          "diceNumber": "ceil(@classes.unchained_rogue.level / 2)",
+          "dieSize": "d6",
+          "damageType": "precision",
+          "category": "precision",
+          "multiplyOnCrit": false,
+          "predicate": [{ "or": ["self:mode:sneak-attack", "target:flanked", "target:denied-dex"] }],
+          "citation": { "book": "Pathfinder Unchained", "page": 20, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "HmNDcFTlaEqr60Vw",
+      "name": "Finesse Training (UC)",
+      "tag": "finesseTrainingUc",
+      "abilityType": "ex",
+      "classes": ["Rogue (Unchained)"],
+      "uuid": "Compendium.pf1-next.class-abilities.HmNDcFTlaEqr60Vw",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "StatReplacement",
+          "id": "finesse-training-dex-dmg",
+          "label": "Finesse Training (Dex to Melee Damage)",
+          "sourceTag": "class-feature:finesse-training",
+          "target": "damage:melee",
+          "replacesAbility": "str",
+          "withAbility": "dex",
+          "mode": "replace-if-higher",
+          "predicate": [{ "or": ["item:light", "item:finesse"] }, "item:melee"],
+          "citation": { "book": "Pathfinder Unchained", "page": 21, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "4zVndIJ8NMWWzl1T",
+      "name": "AC Bonus (MNK)",
+      "tag": "monkAcBonus",
+      "abilityType": "ex",
+      "classes": ["Monk", "Monk (Unchained)"],
+      "uuid": "Compendium.pf1-next.class-abilities.4zVndIJ8NMWWzl1T",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "monk-ac-bonus-wis",
+          "label": "AC Bonus (Monk +Wis)",
+          "sourceTag": "class-feature:monk-ac-bonus:wis",
+          "selector": ["ac", "cmd"],
+          "value": "max(0, @abilities.wis.mod)",
+          "bonusType": "untyped",
+          "abilitySource": "wis",
+          "abilityDerivation": "untypedAbilityMod",
+          "predicate": ["self:unarmored", "self:no-shield", "self:load:light"],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 57, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "monk-ac-bonus-level",
+          "label": "AC Bonus (Monk Level Scaling)",
+          "sourceTag": "class-feature:monk-ac-bonus:level",
+          "selector": ["ac", "cmd"],
+          "value": "floor(max(@classes.monk.level, @classes.unchained_monk.level) / 4)",
+          "bonusType": "untyped",
+          "predicate": ["self:unarmored", "self:no-shield", "self:load:light"],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 57, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "CK5L0YJDENqBxLqv",
+      "name": "Fast Movement (MNK)",
+      "tag": "fastMovementMnk",
+      "abilityType": "ex",
+      "classes": ["Monk", "Monk (Unchained)"],
+      "uuid": "Compendium.pf1-next.class-abilities.CK5L0YJDENqBxLqv",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "monk-fast-movement-speed",
+          "label": "Fast Movement (Monk)",
+          "sourceTag": "class-feature:monk-fast-movement",
+          "selector": "speed:land",
+          "value": "floor(max(@classes.monk.level, @classes.unchained_monk.level) / 3) * 10",
+          "bonusType": "enhancement",
+          "predicate": ["self:unarmored", "self:no-shield", "self:load:light"],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 58, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "JKJoHy5NveXGaZqv",
+      "name": "Flurry of Blows",
+      "tag": "flurryOfBlows",
+      "abilityType": "ex",
+      "classes": ["Monk"],
+      "uuid": "Compendium.pf1-next.class-abilities.JKJoHy5NveXGaZqv",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "flurry-of-blows-toggle",
+          "label": "Flurry of Blows",
+          "sourceTag": "class-feature:flurry-of-blows",
+          "domain": "melee-attack",
+          "option": "self:mode:flurry-of-blows",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 57, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "flurry-of-blows-extra-attacks",
+          "label": "Flurry of Blows (Extra Attacks)",
+          "sourceTag": "class-feature:flurry-of-blows:extra-attacks",
+          "selector": "full-attack-extra-attacks",
+          "value": {
+            "field": "actor:level",
+            "brackets": [
+              { "start": 1, "end": 10, "value": 1 },
+              { "start": 11, "value": 2 }
+            ]
+          },
+          "bonusType": "untyped",
+          "predicate": ["self:mode:flurry-of-blows"],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 57, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "KQYCRLEdD4bGA5ak",
+      "name": "Evasion",
+      "tag": "evasion",
+      "abilityType": "ex",
+      "classes": ["Monk", "Monk (Unchained)", "Rogue", "Rogue (Unchained)"],
+      "uuid": "Compendium.pf1-next.class-abilities.KQYCRLEdD4bGA5ak",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ActionTrigger",
+          "id": "evasion-save-trigger",
+          "label": "Evasion (No Damage on Passed Reflex)",
+          "sourceTag": "class-feature:evasion",
+          "event": "on-save-pass",
+          "actionCost": "none",
+          "predicate": [{ "not": "self:armor:medium" }, { "not": "self:armor:heavy" }],
+          "outcome": { "kind": "modify-save-damage", "onPassMultiplier": 0 },
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 68, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "Cc2eFfhJYlClCGEH",
+      "name": "Improved Evasion",
+      "tag": "improvedEvasion",
+      "abilityType": "ex",
+      "classes": ["Monk", "Monk (Unchained)", "Ranger"],
+      "uuid": "Compendium.pf1-next.class-abilities.Cc2eFfhJYlClCGEH",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ActionTrigger",
+          "id": "improved-evasion-save-trigger",
+          "label": "Improved Evasion (0 on Pass, Half on Fail)",
+          "sourceTag": "class-feature:improved-evasion",
+          "event": "on-save-roll",
+          "actionCost": "none",
+          "predicate": [{ "not": "self:armor:medium" }, { "not": "self:armor:heavy" }],
+          "outcome": { "kind": "modify-save-damage", "onPassMultiplier": 0, "onFailMultiplier": 0.5 },
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 59, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "7WaQxnVaaoL4AGr8",
+      "name": "Uncanny Dodge",
+      "tag": "uncannyDodge",
+      "abilityType": "ex",
+      "classes": ["Barbarian", "Bloodrager", "Rogue", "Rogue (Unchained)", "Skald"],
+      "uuid": "Compendium.pf1-next.class-abilities.7WaQxnVaaoL4AGr8",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "uncanny-dodge-feature",
+          "label": "Uncanny Dodge",
+          "sourceTag": "class-feature:uncanny-dodge",
+          "domain": "all",
+          "option": "self:feature:uncanny-dodge",
+          "toggleable": false,
+          "defaultValue": true,
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 34, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "ZfnHhhTFQVo0Lj4P",
+      "name": "Improved Uncanny Dodge",
+      "tag": "improvedUncannyDodge",
+      "abilityType": "ex",
+      "classes": ["Barbarian", "Bloodrager", "Rogue", "Rogue (Unchained)", "Skald"],
+      "uuid": "Compendium.pf1-next.class-abilities.ZfnHhhTFQVo0Lj4P",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "improved-uncanny-dodge-feature",
+          "label": "Improved Uncanny Dodge",
+          "sourceTag": "class-feature:improved-uncanny-dodge",
+          "domain": "all",
+          "option": "self:feature:improved-uncanny-dodge",
+          "toggleable": false,
+          "defaultValue": true,
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 34, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "7gHiZBNHjwefbBLI",
+      "name": "Bomb",
+      "tag": "bomb",
+      "abilityType": "su",
+      "classes": ["Alchemist"],
+      "uuid": "Compendium.pf1-next.class-abilities.7gHiZBNHjwefbBLI",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "DamageDice",
+          "id": "alchemist-bomb-dice",
+          "label": "Alchemist Bombs (Fire)",
+          "sourceTag": "class-feature:alchemist-bombs:dice",
+          "selector": "bomb-damage",
+          "diceNumber": "ceil(@classes.alchemist.level / 2)",
+          "dieSize": "d6",
+          "damageType": "fire",
+          "category": "energy",
+          "multiplyOnCrit": false,
+          "citation": { "book": "Advanced Player's Guide", "page": 27, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "alchemist-bomb-int-dmg",
+          "label": "Alchemist Bombs (+Int Damage)",
+          "sourceTag": "class-feature:alchemist-bombs:int-damage",
+          "selector": "bomb-damage",
+          "value": "max(0, @abilities.int.mod)",
+          "bonusType": "untyped",
+          "abilitySource": "int",
+          "abilityDerivation": "untypedAbilityMod",
+          "citation": { "book": "Advanced Player's Guide", "page": 27, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "alchemist-bomb-pool",
+          "label": "Alchemist Bombs (Daily Uses)",
+          "sourceTag": "class-feature:alchemist-bombs:pool",
+          "selector": "pool:alchemist-bombs",
+          "value": "@classes.alchemist.level + max(0, @abilities.int.mod)",
+          "bonusType": "untyped",
+          "citation": { "book": "Advanced Player's Guide", "page": 27, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "zrTVb83VhkFnEv6G",
+      "name": "Mutagen",
+      "tag": "mutagen",
+      "abilityType": "su",
+      "classes": ["Alchemist"],
+      "uuid": "Compendium.pf1-next.class-abilities.zrTVb83VhkFnEv6G",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "alchemist-mutagen-toggle",
+          "label": "Mutagen",
+          "sourceTag": "class-feature:mutagen",
+          "domain": "all",
+          "option": "self:mode:mutagen",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "suboptions": [
+            { "value": "str", "label": "Strength (+4 Str / -2 Int / +2 NA)" },
+            { "value": "dex", "label": "Dexterity (+4 Dex / -2 Wis / +2 NA)" },
+            { "value": "con", "label": "Constitution (+4 Con / -2 Cha / +2 NA)" }
+          ],
+          "resourceCost": { "poolTag": "mutagen", "amount": 1, "per": "use" },
+          "citation": { "book": "Advanced Player's Guide", "page": 28, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "mutagen-natural-armor",
+          "label": "Mutagen (Natural Armor)",
+          "sourceTag": "class-feature:mutagen:na",
+          "selector": "ac",
+          "value": 2,
+          "bonusType": "naturalArmor",
+          "predicate": ["self:mode:mutagen"],
+          "citation": { "book": "Advanced Player's Guide", "page": 28, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "mutagen-str-bonus",
+          "label": "Mutagen (Str)",
+          "sourceTag": "class-feature:mutagen:str",
+          "selector": "str",
+          "value": 4,
+          "bonusType": "alchemical",
+          "predicate": ["self:mode:mutagen:str"],
+          "citation": { "book": "Advanced Player's Guide", "page": 28, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "mutagen-str-int-pen",
+          "label": "Mutagen (Int Penalty)",
+          "sourceTag": "class-feature:mutagen:int-pen",
+          "selector": "int",
+          "value": -2,
+          "bonusType": "penalty",
+          "predicate": ["self:mode:mutagen:str"],
+          "citation": { "book": "Advanced Player's Guide", "page": 28, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "mutagen-dex-bonus",
+          "label": "Mutagen (Dex)",
+          "sourceTag": "class-feature:mutagen:dex",
+          "selector": "dex",
+          "value": 4,
+          "bonusType": "alchemical",
+          "predicate": ["self:mode:mutagen:dex"],
+          "citation": { "book": "Advanced Player's Guide", "page": 28, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "mutagen-dex-wis-pen",
+          "label": "Mutagen (Wis Penalty)",
+          "sourceTag": "class-feature:mutagen:wis-pen",
+          "selector": "wis",
+          "value": -2,
+          "bonusType": "penalty",
+          "predicate": ["self:mode:mutagen:dex"],
+          "citation": { "book": "Advanced Player's Guide", "page": 28, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "mutagen-con-bonus",
+          "label": "Mutagen (Con)",
+          "sourceTag": "class-feature:mutagen:con",
+          "selector": "con",
+          "value": 4,
+          "bonusType": "alchemical",
+          "predicate": ["self:mode:mutagen:con"],
+          "citation": { "book": "Advanced Player's Guide", "page": 28, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "mutagen-con-cha-pen",
+          "label": "Mutagen (Cha Penalty)",
+          "sourceTag": "class-feature:mutagen:cha-pen",
+          "selector": "cha",
+          "value": -2,
+          "bonusType": "penalty",
+          "predicate": ["self:mode:mutagen:con"],
+          "citation": { "book": "Advanced Player's Guide", "page": 28, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "PUgOMIt9TXNUDUkv",
+      "name": "Cognatogen",
+      "tag": "cognatogen",
+      "abilityType": "su",
+      "classes": ["Alchemist"],
+      "uuid": "Compendium.pf1-next.class-abilities.PUgOMIt9TXNUDUkv",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "alchemist-cognatogen-toggle",
+          "label": "Cognatogen",
+          "sourceTag": "class-feature:cognatogen",
+          "domain": "all",
+          "option": "self:mode:cognatogen",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "suboptions": [
+            { "value": "int", "label": "Intelligence (+4 Int / -2 Str / +2 NA)" },
+            { "value": "wis", "label": "Wisdom (+4 Wis / -2 Dex / +2 NA)" },
+            { "value": "cha", "label": "Charisma (+4 Cha / -2 Con / +2 NA)" }
+          ],
+          "resourceCost": { "poolTag": "mutagen", "amount": 1, "per": "use" },
+          "citation": { "book": "Ultimate Magic", "page": 17, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "cognatogen-natural-armor",
+          "label": "Cognatogen (Natural Armor)",
+          "sourceTag": "class-feature:cognatogen:na",
+          "selector": "ac",
+          "value": 2,
+          "bonusType": "naturalArmor",
+          "predicate": ["self:mode:cognatogen"],
+          "citation": { "book": "Ultimate Magic", "page": 17, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "cognatogen-int-bonus",
+          "label": "Cognatogen (Int)",
+          "sourceTag": "class-feature:cognatogen:int",
+          "selector": "int",
+          "value": 4,
+          "bonusType": "alchemical",
+          "predicate": ["self:mode:cognatogen:int"],
+          "citation": { "book": "Ultimate Magic", "page": 17, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "cognatogen-int-str-pen",
+          "label": "Cognatogen (Str Penalty)",
+          "sourceTag": "class-feature:cognatogen:str-pen",
+          "selector": "str",
+          "value": -2,
+          "bonusType": "penalty",
+          "predicate": ["self:mode:cognatogen:int"],
+          "citation": { "book": "Ultimate Magic", "page": 17, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "cognatogen-wis-bonus",
+          "label": "Cognatogen (Wis)",
+          "sourceTag": "class-feature:cognatogen:wis",
+          "selector": "wis",
+          "value": 4,
+          "bonusType": "alchemical",
+          "predicate": ["self:mode:cognatogen:wis"],
+          "citation": { "book": "Ultimate Magic", "page": 17, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "cognatogen-wis-dex-pen",
+          "label": "Cognatogen (Dex Penalty)",
+          "sourceTag": "class-feature:cognatogen:dex-pen",
+          "selector": "dex",
+          "value": -2,
+          "bonusType": "penalty",
+          "predicate": ["self:mode:cognatogen:wis"],
+          "citation": { "book": "Ultimate Magic", "page": 17, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "cognatogen-cha-bonus",
+          "label": "Cognatogen (Cha)",
+          "sourceTag": "class-feature:cognatogen:cha",
+          "selector": "cha",
+          "value": 4,
+          "bonusType": "alchemical",
+          "predicate": ["self:mode:cognatogen:cha"],
+          "citation": { "book": "Ultimate Magic", "page": 17, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "cognatogen-cha-con-pen",
+          "label": "Cognatogen (Con Penalty)",
+          "sourceTag": "class-feature:cognatogen:con-pen",
+          "selector": "con",
+          "value": -2,
+          "bonusType": "penalty",
+          "predicate": ["self:mode:cognatogen:cha"],
+          "citation": { "book": "Ultimate Magic", "page": 17, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "4R0YV2SQZvZWsjoV",
+      "name": "Feral Mutagen",
+      "tag": "feralMutagen",
+      "abilityType": "su",
+      "classes": ["Alchemist"],
+      "uuid": "Compendium.pf1-next.class-abilities.4R0YV2SQZvZWsjoV",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "DamageDice",
+          "id": "feral-mutagen-claw",
+          "label": "Feral Mutagen (Claw)",
+          "sourceTag": "class-feature:feral-mutagen:claw",
+          "selector": "weapon-damage",
+          "diceNumber": 1,
+          "dieSize": "d6",
+          "damageType": "slashing",
+          "category": "weapon-base",
+          "multiplyOnCrit": true,
+          "predicate": ["self:mode:mutagen", "item:natural:claw"],
+          "citation": { "book": "Advanced Player's Guide", "page": 30, "originalBookVerified": false }
+        },
+        {
+          "key": "DamageDice",
+          "id": "feral-mutagen-bite",
+          "label": "Feral Mutagen (Bite)",
+          "sourceTag": "class-feature:feral-mutagen:bite",
+          "selector": "weapon-damage",
+          "diceNumber": 1,
+          "dieSize": "d8",
+          "damageType": "piercing",
+          "category": "weapon-base",
+          "multiplyOnCrit": true,
+          "predicate": ["self:mode:mutagen", "item:natural:bite"],
+          "citation": { "book": "Advanced Player's Guide", "page": 30, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "01lGus1TU5hTsrO3",
+      "name": "Infusion (Discovery)",
+      "tag": "infusionDiscovery",
+      "abilityType": "su",
+      "classes": ["Alchemist", "Investigator"],
+      "uuid": "Compendium.pf1-next.class-abilities.01lGus1TU5hTsrO3",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "alchemist-infusion-feature",
+          "label": "Infusion (Shareable Extracts)",
+          "sourceTag": "class-feature:infusion-discovery",
+          "domain": "all",
+          "option": "self:feature:alchemist-infusion",
+          "toggleable": false,
+          "defaultValue": true,
+          "citation": { "book": "Advanced Player's Guide", "page": 31, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "0B6RKa7mUmqhcXrs",
+      "name": "Preserve Organs",
+      "tag": "preserveOrgans",
+      "abilityType": "ex",
+      "classes": ["Alchemist"],
+      "uuid": "Compendium.pf1-next.class-abilities.0B6RKa7mUmqhcXrs",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "preserve-organs-feature",
+          "label": "Preserve Organs (25% Fortification vs Crit/Sneak Attack)",
+          "sourceTag": "class-feature:preserve-organs",
+          "domain": "all",
+          "option": "self:feature:preserve-organs",
+          "toggleable": false,
+          "defaultValue": true,
+          "citation": { "book": "Ultimate Magic", "page": 17, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "OxFf0dxqeyRdeWB3",
+      "name": "Sidestep Secret",
+      "tag": "sidestepSecret",
+      "abilityType": "su",
+      "classes": ["Oracle"],
+      "uuid": "Compendium.pf1-next.class-abilities.OxFf0dxqeyRdeWB3",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "StatReplacement",
+          "id": "sidestep-secret-ac",
+          "label": "Sidestep Secret (Cha replaces Dex for AC)",
+          "sourceTag": "class-feature:sidestep-secret:ac",
+          "target": "ac:dex",
+          "replacesAbility": "dex",
+          "withAbility": "cha",
+          "mode": "replace",
+          "respectsArmorMaxDex": true,
+          "denyWhenFlatFooted": true,
+          "citation": { "book": "Advanced Player's Guide", "page": 50, "originalBookVerified": false }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "sidestep-secret-ref",
+          "label": "Sidestep Secret (Cha replaces Dex for Reflex)",
+          "sourceTag": "class-feature:sidestep-secret:ref",
+          "target": "save:ref",
+          "replacesAbility": "dex",
+          "withAbility": "cha",
+          "mode": "replace",
+          "citation": { "book": "Advanced Player's Guide", "page": 50, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "uixzVg5UNv8LEqXI",
+      "name": "Nature's Whispers",
+      "tag": "naturesWhispers",
+      "abilityType": "ex",
+      "classes": ["Oracle"],
+      "uuid": "Compendium.pf1-next.class-abilities.uixzVg5UNv8LEqXI",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "StatReplacement",
+          "id": "natures-whispers-ac",
+          "label": "Nature's Whispers (Cha replaces Dex for AC)",
+          "sourceTag": "class-feature:natures-whispers:ac",
+          "target": "ac:dex",
+          "replacesAbility": "dex",
+          "withAbility": "cha",
+          "mode": "replace",
+          "respectsArmorMaxDex": true,
+          "denyWhenFlatFooted": true,
+          "citation": { "book": "Advanced Player's Guide", "page": 51, "originalBookVerified": false }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "natures-whispers-cmd",
+          "label": "Nature's Whispers (Cha replaces Dex for CMD)",
+          "sourceTag": "class-feature:natures-whispers:cmd",
+          "target": "cmd:dex",
+          "replacesAbility": "dex",
+          "withAbility": "cha",
+          "mode": "replace",
+          "denyWhenFlatFooted": true,
+          "citation": { "book": "Advanced Player's Guide", "page": 51, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "zrUJt7YpAJkf2NC6",
+      "name": "Domains",
+      "tag": "domains",
+      "abilityType": "su",
+      "classes": ["Cleric"],
+      "uuid": "Compendium.pf1-next.class-abilities.zrUJt7YpAJkf2NC6",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ChoiceSet",
+          "id": "cleric-domain-choice",
+          "label": "Cleric Domain Package",
+          "sourceTag": "class-feature:domains",
+          "flag": "clericDomain",
+          "prompt": "PF1.Choice.Domain",
+          "choices": [
+            { "value": "Rjh7zvCZr2BEgioo", "label": "Travel Domain (Agile Feet)" },
+            { "value": "kHXw5V06TkymXxF3", "label": "Protection Domain (Aura of Protection)" }
+          ],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 41, "originalBookVerified": false }
+        },
+        {
+          "key": "GrantItem",
+          "id": "cleric-domain-grant",
+          "label": "Grant Selected Domain Power",
+          "sourceTag": "class-feature:domains:grant",
+          "uuid": "Compendium.pf1-next.class-abilities.{choice:clericDomain}",
+          "minLevel": 1,
+          "inMemoryOnly": false,
+          "onDeleteActions": { "grantee": "detach", "granter": "cascade" },
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 41, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "F5mCXQR9VZfKfpTH",
+      "name": "Sorcerer Bloodline",
+      "tag": "sorcererBloodline",
+      "abilityType": "su",
+      "classes": ["Sorcerer"],
+      "uuid": "Compendium.pf1-next.class-abilities.F5mCXQR9VZfKfpTH",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "GrantItem",
+          "id": "sorcerer-eschew-materials-grant",
+          "label": "Sorcerer Bonus Feat (Eschew Materials)",
+          "sourceTag": "class-feature:sorcerer-bloodline:eschew",
+          "uuid": "Compendium.pf1-next.feats.ElqchQT5WB625HPg",
+          "minLevel": 1,
+          "trackAsBonusFeat": true,
+          "onDeleteActions": { "grantee": "detach", "granter": "cascade" },
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 73, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "Aq9rx7oWgv7A7kiV",
+      "name": "Bloodrager Bloodline",
+      "tag": "bloodragerBloodline",
+      "abilityType": "su",
+      "classes": ["Bloodrager"],
+      "uuid": "Compendium.pf1-next.class-abilities.Aq9rx7oWgv7A7kiV",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ChoiceSet",
+          "id": "bloodrager-bloodline-choice",
+          "label": "Bloodrager Bloodline",
+          "sourceTag": "class-feature:bloodrager-bloodline",
+          "flag": "bloodragerBloodline",
+          "prompt": "PF1.Choice.Bloodline",
+          "choices": [
+            { "value": "7D0gtn4Sf2kW3fQy", "label": "Abyssal Bloodrager Bloodline" },
+            { "value": "CMm74kETONnAlydH", "label": "Arcane Bloodrager Bloodline" }
+          ],
+          "citation": { "book": "Advanced Class Guide", "page": 16, "originalBookVerified": false }
+        },
+        {
+          "key": "GrantItem",
+          "id": "bloodrager-bloodline-grant",
+          "label": "Grant Selected Bloodrager Bloodline",
+          "sourceTag": "class-feature:bloodrager-bloodline:grant",
+          "uuid": "Compendium.pf1-next.class-abilities.{choice:bloodragerBloodline}",
+          "minLevel": 1,
+          "onDeleteActions": { "grantee": "detach", "granter": "cascade" },
+          "citation": { "book": "Advanced Class Guide", "page": 16, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "7D0gtn4Sf2kW3fQy",
+      "name": "Abyssal Bloodrager Bloodline",
+      "tag": "abyssalBloodragerBloodline",
+      "abilityType": "su",
+      "classes": ["Bloodrager"],
+      "uuid": "Compendium.pf1-next.class-abilities.7D0gtn4Sf2kW3fQy",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "GrantItem",
+          "id": "abyssal-bloodrager-demonic-bulk",
+          "label": "Demonic Bulk (Abyssal L4)",
+          "sourceTag": "class-feature:abyssal-bloodrager:demonic-bulk",
+          "uuid": "Compendium.pf1-next.class-abilities.j6zhUWW6CvRSfgdC",
+          "minLevel": 4,
+          "onDeleteActions": { "grantee": "detach", "granter": "cascade" },
+          "citation": { "book": "Advanced Class Guide", "page": 18, "originalBookVerified": false }
+        },
+        {
+          "key": "GrantItem",
+          "id": "abyssal-bloodrager-bloodrage",
+          "label": "Abyssal Bloodrage (Abyssal L12)",
+          "sourceTag": "class-feature:abyssal-bloodrager:abyssal-bloodrage",
+          "uuid": "Compendium.pf1-next.class-abilities.KjxrPdfhVvVHlY5r",
+          "minLevel": 12,
+          "onDeleteActions": { "grantee": "detach", "granter": "cascade" },
+          "citation": { "book": "Advanced Class Guide", "page": 18, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "CMm74kETONnAlydH",
+      "name": "Arcane Bloodrager Bloodline",
+      "tag": "arcaneBloodragerBloodline",
+      "abilityType": "su",
+      "classes": ["Bloodrager"],
+      "uuid": "Compendium.pf1-next.class-abilities.CMm74kETONnAlydH",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "GrantItem",
+          "id": "arcane-bloodrager-disruptive",
+          "label": "Disruptive Bloodrage (Arcane L1)",
+          "sourceTag": "class-feature:arcane-bloodrager:disruptive",
+          "uuid": "Compendium.pf1-next.class-abilities.7yxVkZxBXm72feiB",
+          "minLevel": 1,
+          "onDeleteActions": { "grantee": "detach", "granter": "cascade" },
+          "citation": { "book": "Advanced Class Guide", "page": 18, "originalBookVerified": false }
+        },
+        {
+          "key": "GrantItem",
+          "id": "arcane-bloodrager-bloodrage",
+          "label": "Arcane Bloodrage (Arcane L4)",
+          "sourceTag": "class-feature:arcane-bloodrager:arcane-bloodrage",
+          "uuid": "Compendium.pf1-next.class-abilities.MNpMVakwjOvfz3jU",
+          "minLevel": 4,
+          "onDeleteActions": { "grantee": "detach", "granter": "cascade" },
+          "citation": { "book": "Advanced Class Guide", "page": 18, "originalBookVerified": false }
+        },
+        {
+          "key": "GrantItem",
+          "id": "arcane-bloodrager-greater",
+          "label": "Greater Arcane Bloodrage (Arcane L8)",
+          "sourceTag": "class-feature:arcane-bloodrager:greater",
+          "uuid": "Compendium.pf1-next.class-abilities.E2AKtLeaQlAL73hJ",
+          "minLevel": 8,
+          "onDeleteActions": { "grantee": "detach", "granter": "cascade" },
+          "citation": { "book": "Advanced Class Guide", "page": 18, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "20JWTam2dn7jjZFV",
+      "name": "Arcane School",
+      "tag": "arcaneSchool",
+      "abilityType": "su",
+      "classes": ["Wizard"],
+      "uuid": "Compendium.pf1-next.class-abilities.20JWTam2dn7jjZFV",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ChoiceSet",
+          "id": "wizard-arcane-school-choice",
+          "label": "Arcane School Specialization",
+          "sourceTag": "class-feature:arcane-school",
+          "flag": "arcaneSchoolPower",
+          "prompt": "PF1.Choice.ArcaneSchool",
+          "choices": [
+            { "value": "S0CoHzJwn5NlgQU9", "label": "Divination (Forewarned)" },
+            { "value": "mv9UJny1ud4EYKTj", "label": "Evocation (Intense Spells)" },
+            { "value": "qIFUwyCjea79rUri", "label": "Abjuration (Protective Ward)" }
+          ],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 79, "originalBookVerified": false }
+        },
+        {
+          "key": "GrantItem",
+          "id": "wizard-arcane-school-grant",
+          "label": "Grant Arcane School Power",
+          "sourceTag": "class-feature:arcane-school:grant",
+          "uuid": "Compendium.pf1-next.class-abilities.{choice:arcaneSchoolPower}",
+          "minLevel": 1,
+          "onDeleteActions": { "grantee": "detach", "granter": "cascade" },
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 79, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "c3MSLdplxdRZrSxL",
+      "name": "Order",
+      "tag": "cavalierOrder",
+      "abilityType": "ex",
+      "classes": ["Cavalier"],
+      "uuid": "Compendium.pf1-next.class-abilities.c3MSLdplxdRZrSxL",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ChoiceSet",
+          "id": "cavalier-order-choice",
+          "label": "Cavalier Order",
+          "sourceTag": "class-feature:cavalier-order",
+          "flag": "cavalierOrderAbility",
+          "prompt": "PF1.Choice.CavalierOrder",
+          "choices": [
+            { "value": "tQAWkVNHvpZ3a98j", "label": "Order of the Dragon (Aid Allies)" },
+            { "value": "xcttF7UUhJnmwRu7", "label": "Order of the Cockatrice (Braggart)" }
+          ],
+          "citation": { "book": "Advanced Player's Guide", "page": 35, "originalBookVerified": false }
+        },
+        {
+          "key": "GrantItem",
+          "id": "cavalier-order-grant",
+          "label": "Grant Cavalier Order Ability",
+          "sourceTag": "class-feature:cavalier-order:grant",
+          "uuid": "Compendium.pf1-next.class-abilities.{choice:cavalierOrderAbility}",
+          "minLevel": 2,
+          "onDeleteActions": { "grantee": "detach", "granter": "cascade" },
+          "citation": { "book": "Advanced Player's Guide", "page": 35, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "a4CHHSYgHGOvJfhB",
+      "name": "Lore Mystery",
+      "tag": "loreMystery",
+      "abilityType": "su",
+      "classes": ["Oracle"],
+      "uuid": "Compendium.pf1-next.class-abilities.a4CHHSYgHGOvJfhB",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "GrantItem",
+          "id": "lore-mystery-sidestep-secret",
+          "label": "Lore Mystery (Sidestep Secret)",
+          "sourceTag": "class-feature:lore-mystery:sidestep-secret",
+          "uuid": "Compendium.pf1-next.class-abilities.OxFf0dxqeyRdeWB3",
+          "minLevel": 1,
+          "onDeleteActions": { "grantee": "detach", "granter": "cascade" },
+          "citation": { "book": "Advanced Player's Guide", "page": 50, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "agQIxngdEhTcwqPl",
+      "name": "Battle Mystery",
+      "tag": "battleMystery",
+      "abilityType": "su",
+      "classes": ["Oracle"],
+      "uuid": "Compendium.pf1-next.class-abilities.agQIxngdEhTcwqPl",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "GrantItem",
+          "id": "battle-mystery-skill-at-arms",
+          "label": "Battle Mystery (Skill at Arms)",
+          "sourceTag": "class-feature:battle-mystery:skill-at-arms",
+          "uuid": "Compendium.pf1-next.class-abilities.n0ddFS8ATboAlPcQ",
+          "minLevel": 1,
+          "onDeleteActions": { "grantee": "detach", "granter": "cascade" },
+          "citation": { "book": "Advanced Player's Guide", "page": 46, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "v2YFiXXQBB0uZJSN",
+      "name": "Life Mystery",
+      "tag": "lifeMystery",
+      "abilityType": "su",
+      "classes": ["Oracle"],
+      "uuid": "Compendium.pf1-next.class-abilities.v2YFiXXQBB0uZJSN",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "GrantItem",
+          "id": "life-mystery-channel",
+          "label": "Life Mystery (Channel)",
+          "sourceTag": "class-feature:life-mystery:channel",
+          "uuid": "Compendium.pf1-next.class-abilities.vXvF2dNAdD8B9lDY",
+          "minLevel": 1,
+          "onDeleteActions": { "grantee": "detach", "granter": "cascade" },
+          "citation": { "book": "Advanced Player's Guide", "page": 48, "originalBookVerified": false }
+        }
+      ]
+    }
+  ]
+}

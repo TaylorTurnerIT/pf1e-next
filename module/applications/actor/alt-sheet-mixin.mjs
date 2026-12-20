@@ -31,6 +31,15 @@ import { AltNoteEditorPF } from "./alt-note-editor.mjs";
 import { evaluateRageDropHazard } from "../../ux-next/apps/turn-start-strip.ts";
 import { findMatchingSpellRecallItem } from "../../ux-next/sheets/friction-helpers.ts";
 import { getActorLockKey, withActorLock } from "../../ux-next/actor-lock.ts";
+import {
+  bindSheetResourceHistoryControls,
+  recordActorResourceChange,
+} from "../ux-next/alt-resource-history-app.mjs";
+import {
+  HISTORY_REPLAY_UPDATE_OPTION,
+  canAccessActorHistory,
+  isGmUser,
+} from "../../ux-next/history/resource-history-engine.ts";
 import { AltSettingsEditorPF } from "./alt-settings.mjs";
 import { executeSpellCast } from "./alt-spell-bridge.mjs";
 import { computeBuffDurationBadge } from "../../combat-next/foundry-clock-bridge.mjs";
@@ -135,6 +144,7 @@ export const AltSheetMixin = (BaseClass) =>
     #gripOverrides = {};
     #expandedClassFeatures = new Set();
     #renderAbort = null;
+    #resourceHistoryBinding = null;
     #rolling = false;
     #reloading = false;
 
@@ -286,6 +296,43 @@ export const AltSheetMixin = (BaseClass) =>
       return buildPipelineBundleFromActor(this.actor, this.#activeStances, { ...this.#gripOverrides }, this.#stanceSuboptions);
     }
 
+    #disposeResourceHistoryBinding() {
+      const binding = this.#resourceHistoryBinding;
+      if (!binding) return;
+      this.#resourceHistoryBinding = null;
+      binding.dispose?.();
+    }
+
+    #syncResourceHistoryButtons() {
+      try {
+        this.#resourceHistoryBinding?.syncButtons?.();
+      }
+      catch {
+        // Best-effort UI button sync
+      }
+    }
+
+    async #recordSheetResourceChange(entryInput, options = {}) {
+      if (options?.[HISTORY_REPLAY_UPDATE_OPTION] === true) return null;
+      const isGM = typeof game !== "undefined" && isGmUser(game.user);
+      if (!canAccessActorHistory({
+        actorType: this.actor?.type,
+        isOwner: this.actor?.isOwner === true,
+        isGm: isGM,
+      })) {
+        return null;
+      }
+      try {
+        const res = await recordActorResourceChange(this.actor, entryInput, { runtime: globalThis });
+        this.#syncResourceHistoryButtons();
+        return res;
+      }
+      catch (err) {
+        console.warn("pf1-next | Resource history recording failed:", err);
+        return null;
+      }
+    }
+
     #getPlayModePermission() {
       return {
         isOwner: this.actor?.isOwner === true,
@@ -431,7 +478,14 @@ export const AltSheetMixin = (BaseClass) =>
       const activeBuffCount = items.filter((i) => i.type === "buff" && i.system?.active).length;
       const canEdit = Boolean(actor?.isOwner !== false && (context.editable ?? context.play ?? true));
       const noManeuvers = Boolean(actor?.system?.config?.noManeuvers);
-      const isGM = Boolean(typeof game !== "undefined" && game.user?.isGM);
+      const isGM = Boolean(typeof game !== "undefined" && isGmUser(game.user));
+      const showResourceHistoryControls = Boolean(
+        canEdit && canAccessActorHistory({
+          actorType: actor?.type,
+          isOwner: actor?.isOwner === true,
+          isGm: isGM,
+        }),
+      );
 
       const { rulesetVariant, preparedActor, bonusLedger, ownedStanceItems, strikeItems, unifiedStrikes } = this.#buildBundle();
 
@@ -488,6 +542,7 @@ export const AltSheetMixin = (BaseClass) =>
         strikes,
         activeBuffCount,
         isGM,
+        showResourceHistoryControls,
         inspectedStatKey: this.#inspectedStatKey,
         modifierPopover,
         modifierPopoverPosition: this.#inspectedStatKey ? this.#inspectedStatAnchor : null,
@@ -675,11 +730,24 @@ export const AltSheetMixin = (BaseClass) =>
     _onRender(context, options) {
       super._onRender?.(context, options);
       this.#renderAbort?.abort();
+      this.#disposeResourceHistoryBinding();
       this.#renderAbort = new AbortController();
       const { signal } = this.#renderAbort;
 
       const root = this.element;
       if (!root) return;
+
+      const historyControlsEl = typeof root.querySelector === "function"
+        ? root.querySelector(".pf1alt-resource-history-controls")
+        : null;
+      if (historyControlsEl) {
+        this.#resourceHistoryBinding = bindSheetResourceHistoryControls(
+          historyControlsEl,
+          this.actor,
+          { runtime: globalThis },
+        );
+        signal.addEventListener("abort", () => this.#disposeResourceHistoryBinding(), { once: true });
+      }
 
       // Single delegated change handler for stance suboption & familiar master <select>s (never triggered on click!)
       root.addEventListener("change", (ev) => {
@@ -772,6 +840,7 @@ export const AltSheetMixin = (BaseClass) =>
 
     _onClose(options) {
       this.#renderAbort?.abort();
+      this.#disposeResourceHistoryBinding();
       this.#renderAbort = null;
       return super._onClose?.(options);
     }
@@ -1477,7 +1546,7 @@ export const AltSheetMixin = (BaseClass) =>
       }
     }
 
-    static async #onToggleStance(_event, target) {
+    static async #onToggleStance(event, target) {
       if (this.actor?.isOwner === false) {
         ui.notifications?.warn?.("Only the GM or owner can toggle combat stances.");
         return;
@@ -1534,6 +1603,27 @@ export const AltSheetMixin = (BaseClass) =>
           this.#activeStances = nextStances;
           this.render({ parts: ["summary", "combat"] });
         }
+        const stanceChanges = disabledConflicts.map((conflictId) => ({
+          category: "stance",
+          key: `stance:${conflictId}`,
+          label: conflictId,
+          stateId: conflictId,
+          before: true,
+          after: false,
+        }));
+        stanceChanges.push({
+          category: "stance",
+          key: `stance:${toggleId}`,
+          label,
+          stateId: toggleId,
+          before: !enabling,
+          after: enabling,
+        });
+        await this.#recordSheetResourceChange({
+          label: `${label} ${enabling ? "On" : "Off"}`,
+          source: "sheet",
+          changes: stanceChanges,
+        }, event);
         this.#emitStackingCollisionWhisper(prevShadowed);
         const conflictNote = disabledConflicts.length > 0 ? " (disabled conflicting stance)" : "";
         ui.notifications?.info?.(`${label}: ${enabling ? "ON" : "OFF"}${conflictNote}`);
@@ -1851,9 +1941,30 @@ export const AltSheetMixin = (BaseClass) =>
             ui.notifications?.warn?.("Only the GM or owner can toggle active buffs or items.");
             return false;
           }
+          const item = id ? this.actor?.items?.get?.(id) : null;
+          const prevActive = item ? Boolean(item.system?.active) : undefined;
           const prevShadowed = this.#captureShadowedSnapshot();
           const handled = await super._onChange?.(event, target);
           if (handled) {
+            if (item && prevActive !== undefined) {
+              const nextActive = typeof target?.checked === "boolean"
+                ? target.checked
+                : Boolean(item.system?.active);
+              if (nextActive !== prevActive) {
+                await this.#recordSheetResourceChange({
+                  label: `${item.name ?? "Buff"} ${nextActive ? "On" : "Off"}`,
+                  source: "sheet",
+                  changes: [{
+                    category: "buff",
+                    key: `buff:${item.id}`,
+                    label: item.name ?? "Buff",
+                    itemId: item.id,
+                    before: prevActive,
+                    after: nextActive,
+                  }],
+                }, event);
+              }
+            }
             const whisper = this.#emitStackingCollisionWhisper(prevShadowed);
             if (whisper.hasNewCollisions) {
               this.render({ parts: ["summary", "combat", "inventory", "buffs"] });
@@ -1917,6 +2028,18 @@ export const AltSheetMixin = (BaseClass) =>
       if (plan.appliedDelta === 0) return;
       try {
         await this.actor.updateEmbeddedDocuments("Item", [plan.patch]);
+        await this.#recordSheetResourceChange({
+          label: `${item.name ?? "Item"} (${plan.appliedDelta > 0 ? "+" : ""}${plan.appliedDelta})`,
+          source: "sheet",
+          changes: [{
+            category: "ammo",
+            key: `ammo:${item.id}`,
+            label: item.name ?? "Item",
+            itemId: item.id,
+            before: plan.previousValue,
+            after: plan.nextValue,
+          }],
+        }, event);
         this.render({ parts: ["inventory"] });
       }
       catch (err) {
@@ -1939,6 +2062,26 @@ export const AltSheetMixin = (BaseClass) =>
       if (plan.appliedDelta === 0) return;
       try {
         await this.actor.updateEmbeddedDocuments("Item", [plan.patch]);
+        const spellbook = String(item.system?.profile || item.system?.spellbook || "primary");
+        const rawSpellLevel = Number(item.system?.level ?? 0);
+        const spellLevel = Number.isFinite(rawSpellLevel)
+          ? Math.max(0, Math.min(9, Math.trunc(rawSpellLevel)))
+          : 0;
+        await this.#recordSheetResourceChange({
+          label: `${item.name ?? "Spell"} prepared (${plan.appliedDelta > 0 ? "+" : ""}${plan.appliedDelta})`,
+          source: "sheet",
+          changes: [{
+            category: "spellSlot",
+            key: `spellPrep:${item.id}`,
+            label: item.name ?? "Spell",
+            itemId: item.id,
+            spellbook,
+            spellLevel,
+            slotField: "prepared",
+            before: plan.previousValue,
+            after: plan.nextValue,
+          }],
+        }, event);
         this.render({ parts: ["spells"] });
       }
       catch (err) {
@@ -1947,7 +2090,7 @@ export const AltSheetMixin = (BaseClass) =>
       }
     }
 
-    static async #onPlayToggleBuff(_event, target) {
+    static async #onPlayToggleBuff(event, target) {
       const perm = this.#getPlayModePermission();
       if (!perm.isOwner && !perm.isGM) {
         ui.notifications?.warn?.("Only the GM or owner can toggle active buffs in Play mode.");
@@ -1959,7 +2102,8 @@ export const AltSheetMixin = (BaseClass) =>
         ui.notifications?.warn?.("Buff could not be found on this actor.");
         return;
       }
-      const nextActive = !item.system?.active;
+      const prevActive = Boolean(item.system?.active);
+      const nextActive = !prevActive;
       const prevShadowed = this.#captureShadowedSnapshot();
       try {
         if (typeof item.setActive === "function") {
@@ -1968,6 +2112,18 @@ export const AltSheetMixin = (BaseClass) =>
         else {
           await this.actor.updateEmbeddedDocuments("Item", [{ _id: item.id, "system.active": nextActive }]);
         }
+        await this.#recordSheetResourceChange({
+          label: `${item.name ?? "Buff"} ${nextActive ? "On" : "Off"}`,
+          source: "sheet",
+          changes: [{
+            category: "buff",
+            key: `buff:${item.id}`,
+            label: item.name ?? "Buff",
+            itemId: item.id,
+            before: prevActive,
+            after: nextActive,
+          }],
+        }, event);
         this.#emitStackingCollisionWhisper(prevShadowed);
         this.render({ parts: ["summary", "combat", "buffs"] });
       }

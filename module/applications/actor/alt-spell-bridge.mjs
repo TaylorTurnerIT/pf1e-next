@@ -965,14 +965,92 @@ export async function rollSpellDamageParts(damageSpecs, options = {}) {
   return { parts, totalRaw, formulaLabel, rolls };
 }
 
+const SELECTIVE_INVISIBILITY_NAME_RE = /\b(invisib(?:le|ility)|vanish)\b/i;
+
+function isTokenInvisibleForSelective(token) {
+  const doc = token?.document ?? token;
+  if (token?.invisible === true || doc?.invisible === true) return true;
+  const hasInvis = (statuses) => Boolean(statuses?.has?.("invisible") || statuses?.has?.("invisibility"));
+  if (hasInvis(token?.actor?.statuses) || hasInvis(doc?.actor?.statuses) || hasInvis(token?.statuses)) {
+    return true;
+  }
+  if (
+    token?.actor?.system?.traits?.conditions?.invisible === true
+    || doc?.actor?.system?.traits?.conditions?.invisible === true
+  ) {
+    return true;
+  }
+  const effects = token?.actor?.effects ?? doc?.actor?.effects;
+  if (effects && typeof effects[Symbol.iterator] === "function") {
+    for (const eff of effects) {
+      if (!eff || eff.disabled === true) continue;
+      if (hasInvis(eff.statuses)) return true;
+      if (typeof eff.name === "string" && SELECTIVE_INVISIBILITY_NAME_RE.test(eff.name.trim())) return true;
+    }
+  }
+  const items = token?.actor?.items ?? doc?.actor?.items;
+  if (items && typeof items[Symbol.iterator] === "function") {
+    for (const item of items) {
+      if (!item || item.type !== "buff") continue;
+      const active = item.active === true || item.system?.active === true;
+      if (!active) continue;
+      if (typeof item.name === "string" && SELECTIVE_INVISIBILITY_NAME_RE.test(item.name.trim())) return true;
+    }
+  }
+  return false;
+}
+
+function isTokenHiddenOrSecretForPlayer(token) {
+  if (!token) return false;
+  const doc = token?.document ?? token;
+  if (doc?.hidden === true || token?.hidden === true) return true;
+  if (doc?.disposition === "secret" || token?.disposition === "secret") return true;
+  if (token?.visible === false || token?.isVisible === false) return true;
+  if (token?.isObserved === false || doc?.observed === false) return true;
+  const secretDisp = globalThis.CONST?.TOKEN_DISPOSITIONS?.SECRET ?? -2;
+  if (doc?.disposition === secretDisp || token?.disposition === secretDisp) return true;
+  const isOwnedByViewer = token?.isOwner === true || token?.actor?.isOwner === true || doc?.actor?.isOwner === true;
+  if (!isOwnedByViewer && isTokenInvisibleForSelective(token)) return true;
+  return false;
+}
+
 /**
  * Determine Selective Spell excluded target IDs (up to casting stat modifier allies).
+ * When `options.isGM === false`, strictly rejects hidden, invisible, unobserved, and SECRET tokens.
  */
-export function selectSelectiveExcludedIds(targetInputs, casterIsNpc, maxExclusions, explicitExcludedIds = []) {
+export function selectSelectiveExcludedIds(
+  targetInputs,
+  casterIsNpc,
+  maxExclusions,
+  explicitExcludedIds = [],
+  options = {},
+) {
   const cap = Math.max(0, Math.floor(Number(maxExclusions) || 0));
   if (cap <= 0) return [];
 
-  const eligibleIds = new Set((targetInputs ?? []).map((t) => String(t?.id ?? "")).filter(Boolean));
+  const isGM = options?.isGM === undefined ? true : Boolean(options.isGM);
+  const secretDisp = globalThis.CONST?.TOKEN_DISPOSITIONS?.SECRET ?? -2;
+  const eligibleIds = new Set(
+    (targetInputs ?? [])
+      .filter((t) => {
+        const id = String(t?.id ?? "");
+        if (!id) return false;
+        if (!isGM && (
+          t?.hidden === true
+          || t?.disposition === "secret"
+          || t?.disposition === secretDisp
+          || t?.invisible === true
+          || t?.visible === false
+          || t?.isVisible === false
+          || t?.isObserved === false
+          || t?.observed === false
+        )) {
+          return false;
+        }
+        return true;
+      })
+      .map((t) => String(t.id)),
+  );
   const explicitList = Array.isArray(explicitExcludedIds) ? explicitExcludedIds : [];
   if (explicitList.length > 0) {
     const excluded = new Set();
@@ -990,8 +1068,9 @@ export function selectSelectiveExcludedIds(targetInputs, casterIsNpc, maxExclusi
   const allyDisposition = casterIsNpc ? "hostile" : "friendly";
   for (const t of targetInputs ?? []) {
     if (excluded.size >= cap) break;
-    if (t.disposition === allyDisposition && !excluded.has(t.id)) {
-      excluded.add(t.id);
+    const id = String(t?.id ?? "");
+    if (t.disposition === allyDisposition && id && eligibleIds.has(id) && !excluded.has(id)) {
+      excluded.add(id);
     }
   }
   return Array.from(excluded);
@@ -1634,6 +1713,166 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
     };
   }
 
+  const selectiveMaxExclusions = Math.max(0, Math.floor(Number(profile.selectiveMaxExclusions ?? 0) || 0));
+  const abilityTemplateCls = options.abilityTemplateClass ?? globalThis.pf1?.canvas?.AbilityTemplate;
+  const hasAbilityTemplate = typeof abilityTemplateCls?.fromData === "function";
+  const hasExplicitTargets = Array.isArray(options.targets);
+  const shouldUseAbilityTemplate = Boolean(
+    profile.templateSpec
+    && !options.skipTemplate
+    && hasAbilityTemplate
+    && (
+      options.useAbilityTemplate === true
+      || (selectiveMaxExclusions > 0 && options.useAbilityTemplate !== false && !hasExplicitTargets)
+    ),
+  );
+
+  // Interactive AbilityTemplate placement path: used when explicitly requested
+  // OR automatically for live Selective Spell casts when no targets are pre-supplied.
+  if (shouldUseAbilityTemplate) {
+    const rawTplType = String(profile.templateSpec.type ?? "circle").toLowerCase();
+    let mappedTemplateType;
+    switch (rawTplType) {
+      case "cone":
+        mappedTemplateType = "cone";
+        break;
+      case "line":
+      case "ray":
+        mappedTemplateType = "ray";
+        break;
+      case "rect":
+      case "rectangle":
+        mappedTemplateType = "rect";
+        break;
+      default:
+        mappedTemplateType = "circle";
+        break;
+    }
+    const templateColor = profile.templateSpec.color ?? gameObj?.user?.color ?? "#3a7ca5";
+    const templateData = {
+      type: mappedTemplateType,
+      t: mappedTemplateType,
+      distance: profile.templateSpec.distanceFt,
+      x: casterOriginPx?.x ?? 0,
+      y: casterOriginPx?.y ?? 0,
+      color: templateColor,
+      fillColor: templateColor,
+      flags: {
+        "pf1-next": {
+          spellId: profile.spellId,
+          spellName: profile.spellName,
+          casterActorUuid: actor?.uuid ?? null,
+          selectiveMaxExclusions,
+        },
+      },
+    };
+    let template;
+    try {
+      template = abilityTemplateCls.fromData(templateData, {
+        action: options.action,
+        casterToken,
+        selectiveMaxExclusions,
+      });
+    }
+    catch {
+      template = null;
+    }
+    if (template && typeof template.drawPreview === "function") {
+      let placed;
+      try {
+        placed = await template.drawPreview(options.event ?? null);
+      }
+      catch {
+        return {
+          cancelled: true,
+          tokens: [],
+          regionGeometry: null,
+          regionId: null,
+          selectiveExcludedIds: [],
+        };
+      }
+      if (placed === false || placed === null || placed === undefined || placed?.result === false) {
+        return {
+          cancelled: true,
+          tokens: [],
+          regionGeometry: null,
+          regionId: null,
+          selectiveExcludedIds: [],
+        };
+      }
+      const doc = placed?.document ?? template?.document ?? placed;
+      const flagExcludedIds = doc?.flags?.["pf1-next"]?.selectiveExcludedIds
+        ?? (typeof doc?.getFlag === "function" ? doc.getFlag("pf1-next", "selectiveExcludedIds") : null);
+      const rawExcludedIds = Array.isArray(placed?.selectiveExcludedIds)
+        ? placed.selectiveExcludedIds
+        : (Array.isArray(flagExcludedIds) ? flagExcludedIds : []);
+
+      // Recover all visible tokens captured by the template (including Shift+Click excluded allies
+      // that AbilityTemplate._previewTargets removes from game.user.targets during aiming).
+      const placeables = Array.isArray(canvasObj?.tokens?.placeables) ? canvasObj.tokens.placeables : [];
+      const userTargets = Array.from(gameObj?.user?.targets ?? []);
+      const tokenById = new Map();
+      for (const tok of [...placeables, ...userTargets]) {
+        const tid = String(tok?.document?.id ?? tok?.id ?? "");
+        if (tid && !tokenById.has(tid)) tokenById.set(tid, tok);
+      }
+      let rawCap;
+      if (hasExplicitTargets) {
+        rawCap = options.targets;
+      }
+      else if (Array.isArray(placed?.targetSummary?.visibleTokenIds)) {
+        rawCap = placed.targetSummary.visibleTokenIds
+          .map((id) => tokenById.get(String(id)))
+          .filter(Boolean);
+      }
+      else {
+        const fromTemplate = typeof template.getTokensWithin === "function"
+          ? Array.from(template.getTokensWithin() ?? [])
+          : [];
+        rawCap = fromTemplate.length > 0 ? fromTemplate : userTargets;
+      }
+
+      const visibleTokens = rawCap.filter((t) => {
+        if (!t) return false;
+        if (!hasExplicitTargets && !isGM && isTokenHiddenOrSecretForPlayer(t)) {
+          return false;
+        }
+        return true;
+      });
+      const visibleIds = new Set(
+        visibleTokens.map((t) => String(t?.document?.id ?? t?.id ?? "")).filter(Boolean),
+      );
+      const sanitizedExcludedIds = [];
+      if (selectiveMaxExclusions > 0) {
+        const seen = new Set();
+        for (const rawId of rawExcludedIds) {
+          if (sanitizedExcludedIds.length >= selectiveMaxExclusions) break;
+          const id = String(rawId ?? "");
+          if (!id || seen.has(id)) continue;
+          if (!isGM) {
+            if (!visibleIds.has(id)) continue;
+            const candidateTok = tokenById.get(id)
+              ?? rawCap.find((t) => String(t?.document?.id ?? t?.id ?? "") === id)
+              ?? null;
+            if (candidateTok && isTokenHiddenOrSecretForPlayer(candidateTok)) continue;
+          }
+          seen.add(id);
+          sanitizedExcludedIds.push(id);
+        }
+      }
+
+      return {
+        cancelled: false,
+        tokens: visibleTokens,
+        regionGeometry: null,
+        regionId: null,
+        template: placed,
+        selectiveExcludedIds: sanitizedExcludedIds,
+        usedAbilityTemplate: true,
+      };
+    }
+  }
+
   if (
     profile.templateSpec
     && !options.skipTemplate
@@ -1661,7 +1900,6 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
     const resolvedLevelId = attachToCasterToken && casterToken?.document?.level
       ? casterToken.document.level
       : (canvasObj.level?.id ?? null);
-    const selectiveMaxExclusions = Math.max(0, Math.floor(Number(profile.selectiveMaxExclusions ?? 0) || 0));
     const regionData = {
       name: `${profile.spellName} (${actor?.name ?? "Caster"})`,
       color: profile.templateSpec.color ?? gameObj?.user?.color ?? "#3a7ca5",
@@ -1754,78 +1992,7 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
     return { cancelled: false, tokens: captured, regionGeometry, regionId, createdRegionDoc };
   }
 
-  // Optional AbilityTemplate placement path forwarding casterToken & selectiveMaxExclusions
-  const abilityTemplateCls = options.abilityTemplateClass ?? globalThis.pf1?.canvas?.AbilityTemplate;
-  if (
-    profile.templateSpec
-    && !options.skipTemplate
-    && options.useAbilityTemplate === true
-    && typeof abilityTemplateCls?.fromData === "function"
-  ) {
-    const selectiveMaxExclusions = Math.max(0, Math.floor(Number(profile.selectiveMaxExclusions ?? 0) || 0));
-    const templateData = {
-      t: profile.templateSpec.type === "cone"
-        ? "cone"
-        : (profile.templateSpec.type === "line" || profile.templateSpec.type === "ray" ? "ray" : "circle"),
-      distance: profile.templateSpec.distanceFt,
-      x: casterOriginPx?.x ?? 0,
-      y: casterOriginPx?.y ?? 0,
-      fillColor: profile.templateSpec.color ?? gameObj?.user?.color ?? "#3a7ca5",
-      flags: {
-        "pf1-next": {
-          spellId: profile.spellId,
-          spellName: profile.spellName,
-          casterActorUuid: actor?.uuid ?? null,
-          selectiveMaxExclusions,
-        },
-      },
-    };
-    const template = abilityTemplateCls.fromData(templateData, {
-      action: options.action,
-      casterToken,
-      selectiveMaxExclusions,
-    });
-    if (template && typeof template.drawPreview === "function") {
-      let placed;
-      try {
-        placed = await template.drawPreview(options.event ?? null);
-      }
-      catch {
-        return { cancelled: true, tokens: [], regionGeometry: null, regionId: null };
-      }
-      if (placed === false || placed === null) {
-        return { cancelled: true, tokens: [], regionGeometry: null, regionId: null };
-      }
-      const doc = placed?.document ?? placed;
-      const excludedIds = Array.isArray(doc?.flags?.["pf1-next"]?.selectiveExcludedIds)
-        ? doc.flags["pf1-next"].selectiveExcludedIds.map(String)
-        : [];
-      const excludedSet = new Set(excludedIds);
-      const hasExplicit = Array.isArray(options.targets);
-      const rawCap = hasExplicit ? options.targets : Array.from(gameObj?.user?.targets ?? []);
-      const secretDisp = globalThis.CONST?.TOKEN_DISPOSITIONS?.SECRET ?? -2;
-      const filteredTokens = rawCap.filter((t) => {
-        if (!t) return false;
-        const tid = String(t.document?.id ?? t.id ?? "");
-        if (tid && excludedSet.has(tid)) return false;
-        if (!hasExplicit && !isGM && (t.document?.hidden === true || t.document?.disposition === secretDisp)) {
-          return false;
-        }
-        return true;
-      });
-      return {
-        cancelled: false,
-        tokens: filteredTokens,
-        regionGeometry: null,
-        regionId: null,
-        template: placed,
-        selectiveExcludedIds: excludedIds,
-      };
-    }
-  }
-
   // Fallback: explicit `options.targets` or current `game.user.targets`
-  const hasExplicitTargets = Array.isArray(options.targets);
   const rawTargets = hasExplicitTargets
     ? options.targets
     : Array.from(gameObj?.user?.targets ?? []);
@@ -1863,6 +2030,10 @@ export async function executeSpellCast({
   placedRegion = null,
   skipTemplate = false,
   skipRodDebit = false,
+  useAbilityTemplate,
+  abilityTemplateClass = null,
+  action = null,
+  event = null,
   excludedTargetIds = [],
   rng = null,
   runtime = null,
@@ -1914,6 +2085,10 @@ export async function executeSpellCast({
     targets,
     placedRegion,
     skipTemplate,
+    ...(useAbilityTemplate === undefined ? {} : { useAbilityTemplate }),
+    ...(abilityTemplateClass ? { abilityTemplateClass } : {}),
+    ...(action === null ? {} : { action }),
+    ...(event === null ? {} : { event }),
   });
   if (capture.cancelled) {
     uiObj?.notifications?.info?.(`Cancelled casting ${profile.spellName}.`);
@@ -1928,11 +2103,29 @@ export async function executeSpellCast({
     }))
     .filter(Boolean);
 
+  const hiddenIdsForPlayer = resolvedIsGM
+    ? null
+    : new Set(
+        capture.tokens
+          .filter((tok) => isTokenHiddenOrSecretForPlayer(tok))
+          .map((tok) => String(tok?.document?.id ?? tok?.id ?? ""))
+          .filter(Boolean),
+      );
+  const selectiveTargetInputs = hiddenIdsForPlayer
+    ? targetInputs.filter((ti) => !hiddenIdsForPlayer.has(String(ti?.id ?? "")))
+    : targetInputs;
+  const rawExplicitExcluded = Array.isArray(excludedTargetIds) && excludedTargetIds.length > 0
+    ? excludedTargetIds
+    : (Array.isArray(capture.selectiveExcludedIds) ? capture.selectiveExcludedIds : []);
+  const explicitExcludedForSelection = hiddenIdsForPlayer
+    ? rawExplicitExcluded.filter((rawId) => !hiddenIdsForPlayer.has(String(rawId ?? "")))
+    : rawExplicitExcluded;
   const selectiveExcluded = selectSelectiveExcludedIds(
-    targetInputs,
+    selectiveTargetInputs,
     profile.casterIsNpc,
     profile.selectiveMaxExclusions,
-    excludedTargetIds,
+    explicitExcludedForSelection,
+    { isGM: resolvedIsGM },
   );
 
   // 4. Roll typed spell damage with PF1e Empower / Maximize rules

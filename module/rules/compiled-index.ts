@@ -42,6 +42,7 @@ export const COMPILED_PACK_FILENAMES = Object.freeze({
   itemRules: "compiled_item_rules.json",
   traitRules: "compiled_trait_rules.json",
   archetypeRules: "compiled_archetype_rules.json",
+  classAbilities: "compiled_class_abilities.json",
   eitrOverrides: "eitr_2021_overrides.json",
   manifest: "manifest.json",
 } as const);
@@ -172,6 +173,37 @@ export interface CompiledArchetypeRulesPack {
   readonly archetypes: readonly CompiledArchetypeEntry[];
 }
 
+export interface CompiledClassAbilityEntry {
+  readonly id: string;
+  readonly name: string;
+  readonly tag: string;
+  readonly abilityType: "ex" | "su" | "sp" | null;
+  readonly classes: readonly string[];
+  readonly uuid: string;
+  readonly source: string;
+  readonly wasProseOnly: boolean;
+  readonly original_book_verified: false;
+  readonly rules: readonly PF1RuleElementSource[];
+}
+
+export interface CompiledClassAbilitiesPack {
+  readonly schemaVersion: string;
+  readonly compiler?: string;
+  readonly original_book_verified: false;
+  readonly totalYamlFiles?: number;
+  readonly folderDocsSkipped?: number;
+  readonly totalScanned?: number;
+  readonly compiledCount: number;
+  readonly curatedApplied?: number;
+  readonly wasProseOnlyCount?: number;
+  readonly totalRuleElements?: number;
+  readonly invalidRuleElements?: number;
+  readonly danglingLegacyPf1Uuids?: number;
+  readonly ruleTypeCounts?: Readonly<Record<string, number>>;
+  readonly byAbilityType?: Readonly<Record<string, number>>;
+  readonly classAbilities: readonly CompiledClassAbilityEntry[];
+}
+
 export interface CompiledEitrUniversalOption {
   readonly optionId: string;
   readonly name: string;
@@ -261,6 +293,7 @@ export interface CompiledRuleIndexBundle {
   readonly itemRules?: CompiledItemRulesPack;
   readonly traitRules?: CompiledTraitRulesPack;
   readonly archetypeRules?: CompiledArchetypeRulesPack;
+  readonly classAbilities?: CompiledClassAbilitiesPack;
   readonly eitrOverrides?: CompiledEitrOverridesManifest;
   readonly manifest?: CompiledOverridesManifest;
 }
@@ -278,6 +311,7 @@ export interface CompiledRuleIndexStats {
   readonly traitEntryCount: number;
   readonly racialTraitEntryCount: number;
   readonly archetypeCount: number;
+  readonly classAbilityCount: number;
   readonly eitrFeatsCovered: number;
   readonly original_book_verified: false;
 }
@@ -381,6 +415,12 @@ export class CompiledRuleIndex {
   private readonly archetypeById = new Map<string, CompiledArchetypeEntry>();
   private readonly archetypeByNormName = new Map<string, CompiledArchetypeEntry>();
   private readonly archetypesByClass = new Map<string, CompiledArchetypeEntry[]>();
+
+  private readonly allClassAbilities: readonly CompiledClassAbilityEntry[];
+  private readonly classAbilityById = new Map<string, CompiledClassAbilityEntry>();
+  private readonly classAbilityByTag = new Map<string, CompiledClassAbilityEntry>();
+  private readonly classAbilityByNormName = new Map<string, CompiledClassAbilityEntry>();
+  private readonly classAbilityByUuid = new Map<string, CompiledClassAbilityEntry>();
 
   private readonly eitrRemovedSet = new Set<string>();
   private readonly eitrWeaponGroupByFeatId = new Map<string, CompiledEitrWeaponGroupUpgrade>();
@@ -491,6 +531,23 @@ export class CompiledRuleIndex {
       list.push(arch);
     }
 
+    // 5B. Index Class Abilities
+    this.allClassAbilities = bundle.classAbilities?.classAbilities ?? [];
+    for (let i = 0; i < this.allClassAbilities.length; i += 1) {
+      const ca = this.allClassAbilities[i]!;
+      this.classAbilityById.set(normalizeEntityId(ca.id), ca);
+      if (ca.tag) {
+        this.classAbilityByTag.set(normalizeEntityId(ca.tag), ca);
+      }
+      if (ca.uuid) {
+        this.classAbilityByUuid.set(ca.uuid, ca);
+      }
+      const nn = normalizeLookupName(ca.name);
+      if (nn && !this.classAbilityByNormName.has(nn)) {
+        this.classAbilityByNormName.set(nn, ca);
+      }
+    }
+
     // 6. Index EitR 2021 Overrides
     if (this.eitrOverrides) {
       for (const rem of this.eitrOverrides.removedFeats) {
@@ -514,6 +571,7 @@ export class CompiledRuleIndex {
       traitEntryCount: this.allTraits.length,
       racialTraitEntryCount: this.allRacialTraits.length,
       archetypeCount: this.allArchetypes.length,
+      classAbilityCount: this.allClassAbilities.length,
       eitrFeatsCovered: this.eitrOverrides?.totalFeatsCovered ?? 0,
       original_book_verified: false,
     };
@@ -590,6 +648,28 @@ export class CompiledRuleIndex {
 
   getAllCompiledArchetypes(): readonly CompiledArchetypeEntry[] {
     return this.allArchetypes;
+  }
+
+  getCompiledClassAbility(idOrTagOrNameOrUuid: string): CompiledClassAbilityEntry | undefined {
+    if (!idOrTagOrNameOrUuid || !idOrTagOrNameOrUuid.trim()) return undefined;
+    const raw = idOrTagOrNameOrUuid.trim();
+    if (raw.startsWith("Compendium.")) {
+      return this.classAbilityByUuid.get(normalizeUuidKey(raw));
+    }
+    const idKey = normalizeEntityId(raw);
+    return (
+      this.classAbilityById.get(idKey)
+      ?? this.classAbilityByTag.get(idKey)
+      ?? this.classAbilityByNormName.get(normalizeLookupName(raw))
+    );
+  }
+
+  getCompiledClassAbilityRules(idOrTagOrNameOrUuid: string): readonly PF1RuleElementSource[] {
+    return this.getCompiledClassAbility(idOrTagOrNameOrUuid)?.rules ?? [];
+  }
+
+  getAllCompiledClassAbilities(): readonly CompiledClassAbilityEntry[] {
+    return this.allClassAbilities;
   }
 
   getCompiledItemEntry(idOrNameOrUuid: string): CompiledItemRuleEntry | undefined {
@@ -675,6 +755,7 @@ export async function loadCompiledRuleIndex(
     itemRules,
     traitRules,
     archetypeRules,
+    classAbilities,
     eitrOverrides,
     manifest,
   ] = await Promise.all([
@@ -683,6 +764,9 @@ export async function loadCompiledRuleIndex(
     loader(COMPILED_PACK_FILENAMES.itemRules),
     loader(COMPILED_PACK_FILENAMES.traitRules),
     loader(COMPILED_PACK_FILENAMES.archetypeRules),
+    Promise.resolve()
+      .then(() => loader(COMPILED_PACK_FILENAMES.classAbilities))
+      .catch(() => undefined),
     loader(COMPILED_PACK_FILENAMES.eitrOverrides),
     loader(COMPILED_PACK_FILENAMES.manifest),
   ]);
@@ -693,6 +777,7 @@ export async function loadCompiledRuleIndex(
     itemRules: itemRules as CompiledItemRulesPack,
     traitRules: traitRules as CompiledTraitRulesPack,
     archetypeRules: archetypeRules as CompiledArchetypeRulesPack,
+    ...(classAbilities !== undefined ? { classAbilities: classAbilities as CompiledClassAbilitiesPack } : {}),
     eitrOverrides: eitrOverrides as CompiledEitrOverridesManifest,
     manifest: manifest as CompiledOverridesManifest,
   });
@@ -813,6 +898,26 @@ export function getCompiledArchetype(
   index: CompiledRuleIndex = defaultCompiledRuleIndex,
 ): CompiledArchetypeEntry | undefined {
   return index.getCompiledArchetype(idOrName);
+}
+
+export function getCompiledClassAbility(
+  idOrTagOrNameOrUuid: string,
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): CompiledClassAbilityEntry | undefined {
+  return index.getCompiledClassAbility(idOrTagOrNameOrUuid);
+}
+
+export function getCompiledClassAbilityRules(
+  idOrTagOrNameOrUuid: string,
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): readonly PF1RuleElementSource[] {
+  return index.getCompiledClassAbilityRules(idOrTagOrNameOrUuid);
+}
+
+export function getAllCompiledClassAbilities(
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): readonly CompiledClassAbilityEntry[] {
+  return index.getAllCompiledClassAbilities();
 }
 
 export function getCompiledItemRules(

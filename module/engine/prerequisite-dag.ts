@@ -123,6 +123,368 @@ export type ProficiencyKind =
   | "tower_shield"
   | "buckler";
 
+export type ProficiencyRequirementCode =
+  | ProficiencyKind
+  | "weapon:simple"
+  | "weapon:martial"
+  | "weapon:selected"
+  | `weapon:${string}`
+  | "armor:light"
+  | "armor:medium"
+  | "armor:heavy"
+  | "armor:selected"
+  | "shield:standard"
+  | "shield:light"
+  | "shield:heavy"
+  | "shield:tower"
+  | "shield:buckler"
+  | "shield:selected";
+
+const SIMPLE_WEAPONS_SET: ReadonlySet<string> = new Set([
+  "unarmed_strike",
+  "gauntlet",
+  "dagger",
+  "punching_dagger",
+  "spiked_gauntlet",
+  "light_mace",
+  "sickle",
+  "club",
+  "heavy_mace",
+  "morningstar",
+  "shortspear",
+  "longspear",
+  "quarterstaff",
+  "spear",
+  "heavy_crossbow",
+  "light_crossbow",
+  "dart",
+  "javelin",
+  "sling",
+  "blowgun",
+]);
+
+const MARTIAL_WEAPONS_SET: ReadonlySet<string> = new Set([
+  "throwing_axe",
+  "light_hammer",
+  "handaxe",
+  "kukri",
+  "light_pick",
+  "sap",
+  "light_shield",
+  "spiked_armor",
+  "armor_spikes",
+  "light_spiked_shield",
+  "short_sword",
+  "shortsword",
+  "battleaxe",
+  "flail",
+  "longsword",
+  "heavy_pick",
+  "rapier",
+  "scimitar",
+  "heavy_shield",
+  "heavy_spiked_shield",
+  "trident",
+  "warhammer",
+  "falchion",
+  "glaive",
+  "greataxe",
+  "greatclub",
+  "heavy_flail",
+  "greatsword",
+  "guisarme",
+  "halberd",
+  "lance",
+  "ranseur",
+  "scythe",
+  "shortbow",
+  "composite_shortbow",
+  "longbow",
+  "composite_longbow",
+  "starknife",
+  "earth_breaker",
+  "nodachi",
+  "hammer",
+]);
+
+/** Specific non-simple/non-all-martial class weapon proficiencies (PF1e CRB / APG / ACG). */
+const CLASS_SPECIFIC_WEAPON_PROFS: Readonly<Record<string, readonly string[]>> = Object.freeze({
+  bard: ["longsword", "rapier", "sap", "shortsword", "short_sword", "shortbow", "whip"],
+  druid: ["club", "dagger", "dart", "quarterstaff", "scimitar", "scythe", "sickle", "shortspear", "sling", "spear"],
+  monk: [
+    "club",
+    "light_crossbow",
+    "heavy_crossbow",
+    "dagger",
+    "handaxe",
+    "javelin",
+    "kama",
+    "nunchaku",
+    "quarterstaff",
+    "sai",
+    "shortspear",
+    "short_sword",
+    "shortsword",
+    "shuriken",
+    "siangham",
+    "sling",
+    "spear",
+    "temple_sword",
+    "unarmed_strike",
+  ],
+  unchained_monk: [
+    "club",
+    "light_crossbow",
+    "heavy_crossbow",
+    "dagger",
+    "handaxe",
+    "javelin",
+    "kama",
+    "nunchaku",
+    "quarterstaff",
+    "sai",
+    "shortspear",
+    "short_sword",
+    "shortsword",
+    "shuriken",
+    "siangham",
+    "sling",
+    "spear",
+    "temple_sword",
+    "unarmed_strike",
+  ],
+  rogue: ["hand_crossbow", "rapier", "sap", "shortbow", "shortsword", "short_sword"],
+  unchained_rogue: ["hand_crossbow", "rapier", "sap", "shortbow", "shortsword", "short_sword"],
+  wizard: ["club", "dagger", "heavy_crossbow", "light_crossbow", "quarterstaff"],
+  witch: ["club", "dagger", "heavy_crossbow", "light_crossbow", "quarterstaff"],
+  sorcerer: ["club", "dagger", "heavy_crossbow", "light_crossbow", "quarterstaff"],
+  gunslinger: ["firearm", "firearms"],
+});
+
+const DEITY_FAVORED_WEAPON_CLASSES: ReadonlySet<string> = new Set([
+  "cleric",
+  "warpriest",
+  "paladin",
+  "antipaladin",
+  "inquisitor",
+]);
+
+function normalizeWeaponSlug(raw: string): string {
+  return raw
+    .trim()
+    .toLowerCase()
+    .replace(/^weapon:/, "")
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "");
+}
+
+const FIREARM_WEAPONS_SET: ReadonlySet<string> = new Set([
+  "firearm",
+  "firearms",
+  "musket",
+  "pistol",
+  "blunderbuss",
+  "double_barreled_musket",
+  "double_barreled_pistol",
+  "pepperbox",
+  "rifle",
+  "shotgun",
+  "coat_pistol",
+  "dragoon_musket",
+  "dragoon_pistol",
+  "culverin",
+]);
+
+function normalizeArmorSelection(raw: string): ProficiencyRequirementCode {
+  const s = raw.trim().toLowerCase().replace(/\s+/g, "_");
+  if (s === "light" || s === "light_armor" || s === "armor:light") return "armor:light";
+  if (s === "medium" || s === "medium_armor" || s === "armor:medium") return "armor:medium";
+  if (s === "heavy" || s === "heavy_armor" || s === "armor:heavy") return "armor:heavy";
+  if (s === "selected" || s === "armor:selected") return "armor:selected";
+  return (s.startsWith("armor:") ? s : `armor:${s}`) as ProficiencyRequirementCode;
+}
+
+function normalizeShieldSelection(raw: string): ProficiencyRequirementCode {
+  const s = raw.trim().toLowerCase().replace(/\s+/g, "_");
+  if (s === "buckler" || s === "bucklers" || s === "shield:buckler") return "shield:buckler";
+  if (s === "light" || s === "light_shield" || s === "shield:light") return "shield:light";
+  if (s === "heavy" || s === "heavy_shield" || s === "shield:heavy") return "shield:heavy";
+  if (s === "tower" || s === "tower_shield" || s === "shield:tower") return "shield:tower";
+  if (s === "standard" || s === "shield" || s === "shield:standard") return "shield:standard";
+  if (s === "selected" || s === "shield:selected") return "shield:selected";
+  return (s.startsWith("shield:") ? s : `shield:${s}`) as ProficiencyRequirementCode;
+}
+
+function hasSpecificWeaponProficiency(
+  rawSlug: string,
+  state: ActorPrerequisiteState,
+  profs: ReadonlySet<ProficiencyRequirementCode>,
+  ownedFeats: ReadonlySet<string>,
+): boolean {
+  const slug = normalizeWeaponSlug(rawSlug);
+  if (!slug || slug === "selected") return false;
+  if (profs.has(`weapon:${slug}` as ProficiencyRequirementCode) || profs.has("weapon:all" as ProficiencyRequirementCode)) {
+    return true;
+  }
+
+  // Handle simple pluralization / alias (e.g. firearm <-> firearms, short_sword <-> shortsword)
+  const candidates = new Set<string>([slug]);
+  if (slug.endsWith("s") && slug.length > 3) candidates.add(slug.slice(0, -1));
+  else candidates.add(`${slug}s`);
+  if (slug === "short_sword") candidates.add("shortsword");
+  if (slug === "shortsword") candidates.add("short_sword");
+
+  for (const c of candidates) {
+    if (profs.has(`weapon:${c}` as ProficiencyRequirementCode)) return true;
+    if (ownedFeats.has(`feat:exotic_weapon_proficiency_${c}`)) return true;
+    if (ownedFeats.has(`feat:martial_weapon_proficiency_${c}`)) return true;
+    if (ownedFeats.has(`feat:simple_weapon_proficiency_${c}`)) return true;
+    if (ownedFeats.has(`feat:weapon_proficiency_${c}`)) return true;
+  }
+
+  // Generic crossbow prerequisite (e.g. Rapid Reload): satisfied by simple weapons or any crossbow prof/feat
+  if (slug === "crossbow") {
+    if (profs.has("simple_weapons") || profs.has("weapon:simple")) return true;
+    for (const p of profs) {
+      if (p.startsWith("weapon:") && p.includes("crossbow")) return true;
+    }
+    for (const fid of ownedFeats) {
+      if (fid.includes("proficiency") && fid.includes("crossbow")) return true;
+    }
+    for (const [rawCls, lvl] of Object.entries(state.classLevels)) {
+      if (lvl <= 0) continue;
+      const list = CLASS_SPECIFIC_WEAPON_PROFS[normalizeClassTag(rawCls)];
+      if (list && list.some((w) => w.includes("crossbow"))) return true;
+    }
+    return false;
+  }
+
+  // Specific firearm weapons (e.g. musket, pistol): satisfied by firearm proficiency (gunslinger or EWP firearms)
+  if (slug !== "firearm" && slug !== "firearms" && FIREARM_WEAPONS_SET.has(slug)) {
+    if (hasSpecificWeaponProficiency("firearm", state, profs, ownedFeats)) {
+      return true;
+    }
+  }
+
+  if (slug === "deity_favored") {
+    for (const [rawCls, lvl] of Object.entries(state.classLevels)) {
+      if (lvl > 0 && DEITY_FAVORED_WEAPON_CLASSES.has(normalizeClassTag(rawCls))) {
+        return true;
+      }
+    }
+    if (state.selectedWeapon) {
+      const { selectedWeapon: _omit, ...restState } = state;
+      return hasSpecificWeaponProficiency(state.selectedWeapon, restState, profs, ownedFeats);
+    }
+    return false;
+  }
+
+  for (const c of candidates) {
+    if (SIMPLE_WEAPONS_SET.has(c) && (profs.has("simple_weapons") || profs.has("weapon:simple"))) {
+      return true;
+    }
+    if (MARTIAL_WEAPONS_SET.has(c) && (profs.has("martial_weapons") || profs.has("weapon:martial"))) {
+      return true;
+    }
+  }
+
+  for (const [rawCls, lvl] of Object.entries(state.classLevels)) {
+    if (lvl <= 0) continue;
+    const cls = normalizeClassTag(rawCls);
+    const list = CLASS_SPECIFIC_WEAPON_PROFS[cls];
+    if (list && list.some((w) => candidates.has(w))) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+export function hasCanonicalProficiency(
+  requested: ProficiencyRequirementCode,
+  state: ActorPrerequisiteState,
+  profs: ReadonlySet<ProficiencyRequirementCode>,
+  ownedFeats: ReadonlySet<string>,
+): boolean {
+  if (profs.has(requested)) return true;
+
+  switch (requested) {
+    case "armor:light":
+      return profs.has("light_armor");
+    case "armor:medium":
+      return profs.has("medium_armor");
+    case "armor:heavy":
+      return profs.has("heavy_armor");
+    case "armor:selected":
+      if (state.selectedArmor) {
+        const target = normalizeArmorSelection(state.selectedArmor);
+        if (target === "armor:selected") return false;
+        const { selectedArmor: _omit, ...restState } = state;
+        return hasCanonicalProficiency(target, restState, profs, ownedFeats);
+      }
+      return profs.has("light_armor") || profs.has("medium_armor") || profs.has("heavy_armor");
+    case "shield:standard":
+    case "shield:light":
+    case "shield:heavy":
+      return profs.has("shield") || profs.has(requested);
+    case "shield:tower":
+      return profs.has("tower_shield");
+    case "shield:buckler":
+      return profs.has("buckler") || profs.has("shield");
+    case "shield:selected":
+      if (state.selectedShield) {
+        const target = normalizeShieldSelection(state.selectedShield);
+        if (target === "shield:selected") return false;
+        const { selectedShield: _omit, ...restState } = state;
+        return hasCanonicalProficiency(target, restState, profs, ownedFeats);
+      }
+      return profs.has("shield") || profs.has("tower_shield") || profs.has("buckler");
+    case "weapon:simple":
+      return profs.has("simple_weapons");
+    case "weapon:martial":
+      return profs.has("martial_weapons");
+    case "weapon:selected": {
+      if (state.selectedWeapon) {
+        const slug = normalizeWeaponSlug(state.selectedWeapon);
+        if (!slug || slug === "selected") return false;
+        const { selectedWeapon: _omit, ...restState } = state;
+        return hasSpecificWeaponProficiency(state.selectedWeapon, restState, profs, ownedFeats);
+      }
+      if (profs.has("simple_weapons") || profs.has("martial_weapons")) {
+        return true;
+      }
+      for (const p of profs) {
+        if (p.startsWith("weapon:") && p !== "weapon:selected") {
+          return true;
+        }
+      }
+      for (const [rawCls, lvl] of Object.entries(state.classLevels)) {
+        if (lvl > 0 && CLASS_SPECIFIC_WEAPON_PROFS[normalizeClassTag(rawCls)]?.length) {
+          return true;
+        }
+      }
+      for (const fid of ownedFeats) {
+        if (
+          fid.startsWith("feat:simple_weapon_proficiency") ||
+          fid.startsWith("feat:martial_weapon_proficiency") ||
+          fid.startsWith("feat:exotic_weapon_proficiency") ||
+          fid.startsWith("feat:weapon_proficiency")
+        ) {
+          return true;
+        }
+      }
+      return false;
+    }
+    default:
+      break;
+  }
+
+  if (requested.startsWith("weapon:")) {
+    return hasSpecificWeaponProficiency(requested.slice("weapon:".length), state, profs, ownedFeats);
+  }
+  return false;
+}
+
 const HEAVY_ARMOR_CLASSES: ReadonlySet<string> = new Set([
   "fighter",
   "paladin",
@@ -696,7 +1058,7 @@ export type PrerequisiteClause =
   | { readonly kind: "character-level"; readonly minLevel: number }
   | { readonly kind: "feat"; readonly featId: string }
   | { readonly kind: "class-feature"; readonly featureTag: string }
-  | { readonly kind: "proficiency"; readonly proficiency: ProficiencyKind }
+  | { readonly kind: "proficiency"; readonly proficiency: ProficiencyRequirementCode }
   | { readonly kind: "alignment"; readonly requirement: string }
   | {
       readonly kind: "spell-level";
@@ -737,7 +1099,11 @@ export interface ActorPrerequisiteState {
   /** Explicit extra class features granted outside baseClassFeatures. */
   readonly extraClassFeatures?: readonly string[];
   /** Explicit extra proficiencies granted by race/feats. */
-  readonly extraProficiencies?: readonly ProficiencyKind[];
+  readonly extraProficiencies?: readonly ProficiencyRequirementCode[];
+  /** Optional weapon/armor/shield selected for feats requiring "proficiency with selected ...". */
+  readonly selectedWeapon?: string;
+  readonly selectedArmor?: string;
+  readonly selectedShield?: string;
   /** Highest true spell level castable by tradition (excludes Alchemist extracts per Paizo FAQ 2013). */
   readonly maxSpellLevelByTradition?: Readonly<{
     readonly arcane?: number;
@@ -840,7 +1206,7 @@ function evaluateClause(
   state: ActorPrerequisiteState,
   ownedFeats: ReadonlySet<string>,
   activeFeatures: ReadonlySet<string>,
-  proficiencies: ReadonlySet<ProficiencyKind>,
+  proficiencies: ReadonlySet<ProficiencyRequirementCode>,
 ): { readonly ok: boolean; readonly summary: string; readonly detail: string } {
   switch (clause.kind) {
     case "bab": {
@@ -905,6 +1271,27 @@ function evaluateClause(
         };
       }
       if (
+        normFeat === "feat:weapon_proficiency_crossbow_type_chosen" &&
+        hasSpecificWeaponProficiency("crossbow", state, proficiencies, ownedFeats)
+      ) {
+        return {
+          ok: true,
+          summary: normFeat,
+          detail: "Satisfied by crossbow proficiency (simple weapons or crossbow feat)",
+        };
+      }
+      if (
+        (normFeat === "feat:exotic_weapon_proficiency_firearm" ||
+          normFeat === "feat:exotic_weapon_proficiency_firearms") &&
+        hasSpecificWeaponProficiency("firearm", state, proficiencies, ownedFeats)
+      ) {
+        return {
+          ok: true,
+          summary: normFeat,
+          detail: "Satisfied by firearm proficiency",
+        };
+      }
+      if (
         state.rulesetVariant === "eitr_2021" &&
         isEitrUniversalPrereqSatisfied(state.bab, normFeat)
       ) {
@@ -933,7 +1320,7 @@ function evaluateClause(
       };
     }
     case "proficiency": {
-      const ok = proficiencies.has(clause.proficiency);
+      const ok = hasCanonicalProficiency(clause.proficiency, state, proficiencies, ownedFeats);
       return {
         ok,
         summary: `proficiency ${clause.proficiency}`,
@@ -1039,7 +1426,7 @@ export function checkFeatPrerequisites(
   }
 
   const autoGrant = computeAutoGrantedProficienciesAndFeats(state.classLevels, archIds);
-  const profs = new Set<ProficiencyKind>(autoGrant.proficiencies);
+  const profs = new Set<ProficiencyRequirementCode>(autoGrant.proficiencies);
   for (const ep of state.extraProficiencies ?? []) {
     profs.add(ep);
   }
@@ -1062,6 +1449,8 @@ export function checkFeatPrerequisites(
     profs.add("buckler");
   } else if (ownedFeats.has("feat:shield_proficiency")) {
     profs.add("shield");
+    profs.add("buckler");
+  } else if (ownedFeats.has("feat:shield_proficiency_buckler")) {
     profs.add("buckler");
   }
   if (ownedFeats.has("feat:martial_weapon_proficiency")) {

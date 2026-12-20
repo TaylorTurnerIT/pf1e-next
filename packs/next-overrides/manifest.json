@@ -9,25 +9,30 @@
     "featPrereqBase1ppNodes": 2928,
     "featPrereqEitrNewNodes": 10,
     "spellEffectLinks": 2274,
-    "itemFeatBuffEntries": 4711,
+    "itemFeatBuffEntries": 4722,
     "traitEntries": 1524,
     "racialTraitEntries": 1112,
     "archetypes": 67,
+    "classAbilities": 1971,
+    "classAbilityCuratedApplied": 71,
     "eitrFeatsCovered": 187,
-    "totalValidatedRuleElements": 15117,
+    "totalValidatedRuleElements": 17465,
     "invalidRuleElements": 0,
     "danglingLegacyPf1Uuids": 0,
-    "curatedOverridesApplied": 42
+    "curatedOverridesApplied": 111
   },
   "files": {
     "compiled_archetype_rules.json": {
       "bytes": 64525
     },
+    "compiled_class_abilities.json": {
+      "bytes": 2096880
+    },
     "compiled_feats_prereqs.json": {
-      "bytes": 893501
+      "bytes": 902305
     },
     "compiled_item_rules.json": {
-      "bytes": 2383570
+      "bytes": 2404029
     },
     "compiled_spell_effect_links.json": {
       "bytes": 1543365
@@ -36,7 +41,7 @@
       "bytes": 1233513
     },
     "eitr_2021_overrides.json": {
-      "bytes": 40692
+      "bytes": 41182
     }
   }
 }

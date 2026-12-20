@@ -18,12 +18,20 @@
         "sourceTag": "archetype:fighter:weapon-master",
         "baseClassTag": "fighter",
         "replaces": [
-          { "featureTag": "class_feature:fighter:bravery" },
-          { "featureTag": "class_feature:fighter:armor_training" },
-          { "featureTag": "class_feature:fighter:armor_mastery" }
+          {
+            "featureTag": "class_feature:fighter:bravery"
+          },
+          {
+            "featureTag": "class_feature:fighter:armor_training"
+          },
+          {
+            "featureTag": "class_feature:fighter:armor_mastery"
+          }
         ],
         "alters": [
-          { "featureTag": "class_feature:fighter:weapon_training" }
+          {
+            "featureTag": "class_feature:fighter:weapon_training"
+          }
         ],
         "adds": [
           {
@@ -59,9 +67,15 @@
         "sourceTag": "archetype:barbarian:titan-mauler",
         "baseClassTag": "barbarian",
         "replaces": [
-          { "featureTag": "class_feature:barbarian:fast_movement" },
-          { "featureTag": "class_feature:barbarian:trap_sense" },
-          { "featureTag": "class_feature:barbarian:uncanny_dodge" }
+          {
+            "featureTag": "class_feature:barbarian:fast_movement"
+          },
+          {
+            "featureTag": "class_feature:barbarian:trap_sense"
+          },
+          {
+            "featureTag": "class_feature:barbarian:uncanny_dodge"
+          }
         ],
         "alters": [],
         "adds": [
@@ -98,14 +112,26 @@
         "sourceTag": "archetype:bard:arcane-duelist",
         "baseClassTag": "bard",
         "replaces": [
-          { "featureTag": "class_feature:bard:bardic_knowledge" },
-          { "featureTag": "class_feature:bard:well_versed" },
-          { "featureTag": "class_feature:bard:lore_master" },
-          { "featureTag": "class_feature:bard:versatile_performance" },
-          { "featureTag": "class_feature:bard:jack_of_all_trades" }
+          {
+            "featureTag": "class_feature:bard:bardic_knowledge"
+          },
+          {
+            "featureTag": "class_feature:bard:well_versed"
+          },
+          {
+            "featureTag": "class_feature:bard:lore_master"
+          },
+          {
+            "featureTag": "class_feature:bard:versatile_performance"
+          },
+          {
+            "featureTag": "class_feature:bard:jack_of_all_trades"
+          }
         ],
         "alters": [
-          { "featureTag": "class_feature:bard:bardic_performance" }
+          {
+            "featureTag": "class_feature:bard:bardic_performance"
+          }
         ],
         "adds": [
           {
@@ -141,8 +167,12 @@
         "sourceTag": "archetype:cleric:herald-caller",
         "baseClassTag": "cleric",
         "replaces": [
-          { "featureTag": "class_feature:cleric:domains" },
-          { "featureTag": "class_feature:cleric:weapon_armor_proficiency" }
+          {
+            "featureTag": "class_feature:cleric:domains"
+          },
+          {
+            "featureTag": "class_feature:cleric:weapon_armor_proficiency"
+          }
         ],
         "alters": [],
         "adds": [
@@ -174,10 +204,14 @@
         "sourceTag": "archetype:cleric:crusader",
         "baseClassTag": "cleric",
         "replaces": [
-          { "featureTag": "class_feature:cleric:domains" }
+          {
+            "featureTag": "class_feature:cleric:domains"
+          }
         ],
         "alters": [
-          { "featureTag": "class_feature:cleric:spells" }
+          {
+            "featureTag": "class_feature:cleric:spells"
+          }
         ],
         "adds": [
           {
@@ -209,8 +243,13 @@
         "baseClassTag": "druid",
         "replaces": [],
         "alters": [
-          { "featureTag": "class_feature:druid:nature_bond" },
-          { "featureTag": "class_feature:druid:wild_shape", "delayToLevel": 6 }
+          {
+            "featureTag": "class_feature:druid:nature_bond"
+          },
+          {
+            "featureTag": "class_feature:druid:wild_shape",
+            "delayToLevel": 6
+          }
         ],
         "adds": [
           {
@@ -241,10 +280,18 @@
         "sourceTag": "archetype:druid:nature-fang",
         "baseClassTag": "druid",
         "replaces": [
-          { "featureTag": "class_feature:druid:wild_empathy" },
-          { "featureTag": "class_feature:druid:woodland_stride" },
-          { "featureTag": "class_feature:druid:wild_shape" },
-          { "featureTag": "class_feature:druid:a_thousand_faces" }
+          {
+            "featureTag": "class_feature:druid:wild_empathy"
+          },
+          {
+            "featureTag": "class_feature:druid:woodland_stride"
+          },
+          {
+            "featureTag": "class_feature:druid:wild_shape"
+          },
+          {
+            "featureTag": "class_feature:druid:a_thousand_faces"
+          }
         ],
         "alters": [],
         "adds": [
@@ -281,11 +328,17 @@
         "sourceTag": "archetype:magus:hexcrafter",
         "baseClassTag": "magus",
         "replaces": [
-          { "featureTag": "class_feature:magus:spell_recall" }
+          {
+            "featureTag": "class_feature:magus:spell_recall"
+          }
         ],
         "alters": [
-          { "featureTag": "class_feature:magus:magus_arcana" },
-          { "featureTag": "class_feature:magus:spells" }
+          {
+            "featureTag": "class_feature:magus:magus_arcana"
+          },
+          {
+            "featureTag": "class_feature:magus:spells"
+          }
         ],
         "adds": [
           {
@@ -317,8 +370,12 @@
         "baseClassTag": "paladin",
         "replaces": [],
         "alters": [
-          { "featureTag": "class_feature:paladin:smite_evil" },
-          { "featureTag": "class_feature:paladin:divine_bond" }
+          {
+            "featureTag": "class_feature:paladin:smite_evil"
+          },
+          {
+            "featureTag": "class_feature:paladin:divine_bond"
+          }
         ],
         "adds": [
           {
@@ -349,11 +406,17 @@
         "sourceTag": "archetype:ranger:trapper",
         "baseClassTag": "ranger",
         "replaces": [
-          { "featureTag": "class_feature:ranger:spells" },
-          { "featureTag": "class_feature:ranger:endurance" }
+          {
+            "featureTag": "class_feature:ranger:spells"
+          },
+          {
+            "featureTag": "class_feature:ranger:endurance"
+          }
         ],
         "alters": [
-          { "featureTag": "class_feature:ranger:wild_empathy" }
+          {
+            "featureTag": "class_feature:ranger:wild_empathy"
+          }
         ],
         "adds": [
           {
@@ -384,7 +447,9 @@
         "sourceTag": "archetype:ranger:divine-tracker",
         "baseClassTag": "ranger",
         "replaces": [
-          { "featureTag": "class_feature:ranger:hunters_bond" }
+          {
+            "featureTag": "class_feature:ranger:hunters_bond"
+          }
         ],
         "alters": [],
         "adds": [
@@ -411,7 +476,9 @@
         "sourceTag": "archetype:ranger:skirmisher",
         "baseClassTag": "ranger",
         "replaces": [
-          { "featureTag": "class_feature:ranger:spells" }
+          {
+            "featureTag": "class_feature:ranger:spells"
+          }
         ],
         "alters": [],
         "adds": [
@@ -438,8 +505,12 @@
         "sourceTag": "archetype:rogue:scout",
         "baseClassTag": "rogue",
         "replaces": [
-          { "featureTag": "class_feature:rogue:uncanny_dodge" },
-          { "featureTag": "class_feature:rogue:improved_uncanny_dodge" }
+          {
+            "featureTag": "class_feature:rogue:uncanny_dodge"
+          },
+          {
+            "featureTag": "class_feature:rogue:improved_uncanny_dodge"
+          }
         ],
         "alters": [],
         "adds": [
@@ -471,12 +542,20 @@
         "sourceTag": "archetype:rogue:eldritch-scoundrel",
         "baseClassTag": "rogue",
         "replaces": [
-          { "featureTag": "class_feature:rogue:trapfinding" },
-          { "featureTag": "class_feature:rogue:trap_sense" }
+          {
+            "featureTag": "class_feature:rogue:trapfinding"
+          },
+          {
+            "featureTag": "class_feature:rogue:trap_sense"
+          }
         ],
         "alters": [
-          { "featureTag": "class_feature:rogue:sneak_attack" },
-          { "featureTag": "class_feature:rogue:rogue_talents" }
+          {
+            "featureTag": "class_feature:rogue:sneak_attack"
+          },
+          {
+            "featureTag": "class_feature:rogue:rogue_talents"
+          }
         ],
         "adds": [
           {
@@ -505,11 +584,17 @@
         "sourceTag": "archetype:witch:scarred-witch-doctor",
         "baseClassTag": "witch",
         "replaces": [
-          { "featureTag": "class_feature:witch:familiar" }
+          {
+            "featureTag": "class_feature:witch:familiar"
+          }
         ],
         "alters": [
-          { "featureTag": "class_feature:witch:spells" },
-          { "featureTag": "class_feature:witch:hex" }
+          {
+            "featureTag": "class_feature:witch:spells"
+          },
+          {
+            "featureTag": "class_feature:witch:hex"
+          }
         ],
         "adds": [
           {
@@ -540,10 +625,14 @@
         "sourceTag": "archetype:witch:invoker",
         "baseClassTag": "witch",
         "replaces": [
-          { "featureTag": "class_feature:witch:familiar" }
+          {
+            "featureTag": "class_feature:witch:familiar"
+          }
         ],
         "alters": [
-          { "featureTag": "class_feature:witch:hex" }
+          {
+            "featureTag": "class_feature:witch:hex"
+          }
         ],
         "adds": [
           {
@@ -570,7 +659,9 @@
         "baseClassTag": "witch",
         "replaces": [],
         "alters": [
-          { "featureTag": "class_feature:witch:hex" }
+          {
+            "featureTag": "class_feature:witch:hex"
+          }
         ],
         "adds": [
           {
@@ -596,9 +687,15 @@
         "sourceTag": "archetype:cavalier:gendarme",
         "baseClassTag": "cavalier",
         "replaces": [
-          { "featureTag": "class_feature:cavalier:tactician" },
-          { "featureTag": "class_feature:cavalier:greater_tactician" },
-          { "featureTag": "class_feature:cavalier:master_tactician" }
+          {
+            "featureTag": "class_feature:cavalier:tactician"
+          },
+          {
+            "featureTag": "class_feature:cavalier:greater_tactician"
+          },
+          {
+            "featureTag": "class_feature:cavalier:master_tactician"
+          }
         ],
         "alters": [],
         "adds": [
@@ -625,10 +722,14 @@
         "sourceTag": "archetype:cavalier:beast-rider",
         "baseClassTag": "cavalier",
         "replaces": [
-          { "featureTag": "class_feature:cavalier:expert_trainer" }
+          {
+            "featureTag": "class_feature:cavalier:expert_trainer"
+          }
         ],
         "alters": [
-          { "featureTag": "class_feature:cavalier:mount" }
+          {
+            "featureTag": "class_feature:cavalier:mount"
+          }
         ],
         "adds": [
           {
@@ -655,7 +756,9 @@
         "baseClassTag": "bloodrager",
         "replaces": [],
         "alters": [
-          { "featureTag": "class_feature:bloodrager:bloodline" }
+          {
+            "featureTag": "class_feature:bloodrager:bloodline"
+          }
         ],
         "adds": [
           {
@@ -682,8 +785,12 @@
         "baseClassTag": "bloodrager",
         "replaces": [],
         "alters": [
-          { "featureTag": "class_feature:bloodrager:bloodline" },
-          { "featureTag": "class_feature:bloodrager:spells" }
+          {
+            "featureTag": "class_feature:bloodrager:bloodline"
+          },
+          {
+            "featureTag": "class_feature:bloodrager:spells"
+          }
         ],
         "adds": [
           {
@@ -709,11 +816,17 @@
         "sourceTag": "archetype:warpriest:arsenal-chaplain",
         "baseClassTag": "warpriest",
         "replaces": [
-          { "featureTag": "class_feature:warpriest:blessings" },
-          { "featureTag": "class_feature:warpriest:sacred_armor" }
+          {
+            "featureTag": "class_feature:warpriest:blessings"
+          },
+          {
+            "featureTag": "class_feature:warpriest:sacred_armor"
+          }
         ],
         "alters": [
-          { "featureTag": "class_feature:warpriest:sacred_weapon" }
+          {
+            "featureTag": "class_feature:warpriest:sacred_weapon"
+          }
         ],
         "adds": [
           {
@@ -739,12 +852,20 @@
         "sourceTag": "archetype:hunter:feral-hunter",
         "baseClassTag": "hunter",
         "replaces": [
-          { "featureTag": "class_feature:hunter:animal_companion" },
-          { "featureTag": "class_feature:hunter:hunter_tactics" },
-          { "featureTag": "class_feature:hunter:teamwork_feat" }
+          {
+            "featureTag": "class_feature:hunter:animal_companion"
+          },
+          {
+            "featureTag": "class_feature:hunter:hunter_tactics"
+          },
+          {
+            "featureTag": "class_feature:hunter:teamwork_feat"
+          }
         ],
         "alters": [
-          { "featureTag": "class_feature:hunter:animal_focus" }
+          {
+            "featureTag": "class_feature:hunter:animal_focus"
+          }
         ],
         "adds": [
           {
@@ -775,10 +896,14 @@
         "sourceTag": "archetype:slayer:sniper",
         "baseClassTag": "slayer",
         "replaces": [
-          { "featureTag": "class_feature:slayer:track" }
+          {
+            "featureTag": "class_feature:slayer:track"
+          }
         ],
         "alters": [
-          { "featureTag": "class_feature:slayer:sneak_attack" }
+          {
+            "featureTag": "class_feature:slayer:sneak_attack"
+          }
         ],
         "adds": [
           {
@@ -809,12 +934,20 @@
         "sourceTag": "archetype:investigator:empiricist",
         "baseClassTag": "investigator",
         "replaces": [
-          { "featureTag": "class_feature:investigator:poison_lore" },
-          { "featureTag": "class_feature:investigator:poison_resistance" },
-          { "featureTag": "class_feature:investigator:poison_immunity" }
+          {
+            "featureTag": "class_feature:investigator:poison_lore"
+          },
+          {
+            "featureTag": "class_feature:investigator:poison_resistance"
+          },
+          {
+            "featureTag": "class_feature:investigator:poison_immunity"
+          }
         ],
         "alters": [
-          { "featureTag": "class_feature:investigator:keen_recollection" }
+          {
+            "featureTag": "class_feature:investigator:keen_recollection"
+          }
         ],
         "adds": [
           {
@@ -840,10 +973,18 @@
         "sourceTag": "archetype:arcanist:occultist",
         "baseClassTag": "arcanist",
         "replaces": [
-          { "featureTag": "class_feature:arcanist:arcanist_exploits", "atLevels": [1, 7] }
+          {
+            "featureTag": "class_feature:arcanist:arcanist_exploits",
+            "atLevels": [
+              1,
+              7
+            ]
+          }
         ],
         "alters": [
-          { "featureTag": "class_feature:arcanist:arcane_reservoir" }
+          {
+            "featureTag": "class_feature:arcanist:arcane_reservoir"
+          }
         ],
         "adds": [
           {
@@ -872,7 +1013,7 @@
         {
           "key": "FlatModifier",
           "selector": "hp-max",
-          "value": "max(3, @attributes.hd.total)",
+          "value": "max(3, @details.level.value)",
           "bonusType": "untyped",
           "label": "Toughness",
           "sourceTag": "feat:toughness"
@@ -967,17 +1108,24 @@
           "defaultValue": false,
           "placement": "combat-dock",
           "actionCost": "free",
-          "mutuallyExclusiveWith": ["self:mode:piranha-strike"],
+          "mutuallyExclusiveWith": [
+            "self:mode:piranha-strike"
+          ],
           "rulesetScope": "paizo_1pp",
           "label": "Power Attack",
           "sourceTag": "feat:power_attack"
         },
         {
           "key": "FlatModifier",
-          "selector": ["melee-attack", "cmb"],
+          "selector": [
+            "melee-attack",
+            "cmb"
+          ],
           "value": "-(1 + floor(@attributes.bab.total / 4))",
           "bonusType": "penalty",
-          "predicate": ["self:mode:power-attack"],
+          "predicate": [
+            "self:mode:power-attack"
+          ],
           "rulesetScope": "paizo_1pp",
           "label": "Power Attack",
           "sourceTag": "feat:power_attack"
@@ -987,7 +1135,12 @@
           "selector": "melee-damage",
           "value": "(1 + floor(@attributes.bab.total / 4)) * 2",
           "bonusType": "untyped",
-          "predicate": ["self:mode:power-attack", { "not": "item:held:2h" }],
+          "predicate": [
+            "self:mode:power-attack",
+            {
+              "not": "item:held:2h"
+            }
+          ],
           "rulesetScope": "paizo_1pp",
           "label": "Power Attack",
           "sourceTag": "feat:power_attack"
@@ -997,7 +1150,10 @@
           "selector": "melee-damage",
           "value": "(1 + floor(@attributes.bab.total / 4)) * 3",
           "bonusType": "untyped",
-          "predicate": ["self:mode:power-attack", "item:held:2h"],
+          "predicate": [
+            "self:mode:power-attack",
+            "item:held:2h"
+          ],
           "rulesetScope": "paizo_1pp",
           "label": "Power Attack (2H)",
           "sourceTag": "feat:power_attack"
@@ -1029,7 +1185,9 @@
           "selector": "ranged-attack",
           "value": "-(1 + floor(@attributes.bab.total / 4))",
           "bonusType": "penalty",
-          "predicate": ["self:mode:deadly-aim"],
+          "predicate": [
+            "self:mode:deadly-aim"
+          ],
           "rulesetScope": "paizo_1pp",
           "label": "Deadly Aim",
           "sourceTag": "feat:deadly_aim"
@@ -1039,7 +1197,9 @@
           "selector": "ranged-damage",
           "value": "(1 + floor(@attributes.bab.total / 4)) * 2",
           "bonusType": "untyped",
-          "predicate": ["self:mode:deadly-aim"],
+          "predicate": [
+            "self:mode:deadly-aim"
+          ],
           "rulesetScope": "paizo_1pp",
           "label": "Deadly Aim",
           "sourceTag": "feat:deadly_aim"
@@ -1062,7 +1222,9 @@
           "defaultValue": false,
           "placement": "combat-dock",
           "actionCost": "free",
-          "mutuallyExclusiveWith": ["self:mode:power-attack"],
+          "mutuallyExclusiveWith": [
+            "self:mode:power-attack"
+          ],
           "label": "Piranha Strike",
           "sourceTag": "feat:piranha_strike"
         },
@@ -1071,7 +1233,10 @@
           "selector": "melee-attack",
           "value": "-(1 + floor(@attributes.bab.total / 4))",
           "bonusType": "penalty",
-          "predicate": ["self:mode:piranha-strike", "item:light"],
+          "predicate": [
+            "self:mode:piranha-strike",
+            "item:light"
+          ],
           "label": "Piranha Strike",
           "sourceTag": "feat:piranha_strike"
         },
@@ -1080,7 +1245,10 @@
           "selector": "melee-damage",
           "value": "(1 + floor(@attributes.bab.total / 4)) * 2",
           "bonusType": "untyped",
-          "predicate": ["self:mode:piranha-strike", "item:light"],
+          "predicate": [
+            "self:mode:piranha-strike",
+            "item:light"
+          ],
           "label": "Piranha Strike",
           "sourceTag": "feat:piranha_strike"
         }
@@ -1100,7 +1268,9 @@
           "replacesAbility": "str",
           "withAbility": "dex",
           "mode": "replace-if-higher",
-          "predicate": ["item:finesse"],
+          "predicate": [
+            "item:finesse"
+          ],
           "label": "Weapon Finesse",
           "sourceTag": "feat:weapon_finesse"
         }
@@ -1130,7 +1300,12 @@
           "value": "1 + floor(@attributes.bab.total / 4)",
           "bonusType": "untyped",
           "predicate": [
-            { "or": ["self:mode:power-attack", "self:mode:risky-strike"] },
+            {
+              "or": [
+                "self:mode:power-attack",
+                "self:mode:risky-strike"
+              ]
+            },
             "item:held:2h",
             "attack:first-attack"
           ],
@@ -1205,7 +1380,9 @@
           "bonusType": "untyped",
           "minFloor": 1,
           "maxCap": 5,
-          "predicate": ["self:mode:arcane-strike"],
+          "predicate": [
+            "self:mode:arcane-strike"
+          ],
           "label": "Arcane Strike (Damage)",
           "sourceTag": "feat:arcane_strike:damage"
         },
@@ -1214,7 +1391,9 @@
           "selector": "attack-trait-magic",
           "value": 1,
           "bonusType": "untyped",
-          "predicate": ["self:mode:arcane-strike"],
+          "predicate": [
+            "self:mode:arcane-strike"
+          ],
           "label": "Arcane Strike (Magic DR Bypass)",
           "sourceTag": "feat:arcane_strike:magic"
         }
@@ -1244,7 +1423,9 @@
           "selector": "ac",
           "value": 1,
           "bonusType": "untyped",
-          "predicate": ["self:mode:shield-focus"],
+          "predicate": [
+            "self:mode:shield-focus"
+          ],
           "label": "Shield Focus (increases shield AC bonus)",
           "sourceTag": "feat:shield_focus"
         }
@@ -1274,7 +1455,9 @@
           "selector": "ac",
           "value": 1,
           "bonusType": "untyped",
-          "predicate": ["self:mode:armor-focus"],
+          "predicate": [
+            "self:mode:armor-focus"
+          ],
           "label": "Armor Focus (increases armor AC bonus)",
           "sourceTag": "feat:armor_focus"
         }
@@ -1304,7 +1487,9 @@
           "selector": "ac",
           "value": -2,
           "bonusType": "penalty",
-          "predicate": ["self:mode:lunge"],
+          "predicate": [
+            "self:mode:lunge"
+          ],
           "label": "Lunge",
           "sourceTag": "feat:lunge"
         },
@@ -1313,9 +1498,2438 @@
           "selector": "reach",
           "value": 5,
           "bonusType": "untyped",
-          "predicate": ["self:mode:lunge"],
+          "predicate": [
+            "self:mode:lunge"
+          ],
           "label": "Lunge",
           "sourceTag": "feat:lunge"
+        }
+      ]
+    },
+    {
+      "id": "feat:fencing_grace",
+      "name": "Fencing Grace",
+      "kind": "feat",
+      "pack": "pf1-content/pf-feats",
+      "uuid": "Compendium.pf-content.pf-feats.Item.VKiygqYNaKA9BkbE",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "damage",
+          "option": "self:mode:fencing-grace",
+          "toggleable": true,
+          "defaultValue": true,
+          "placement": "sheet-actions",
+          "actionCost": "passive",
+          "label": "Fencing Grace (rapier, off-hand free)",
+          "sourceTag": "feat:fencing_grace"
+        },
+        {
+          "key": "StatReplacement",
+          "target": "damage:melee",
+          "replacesAbility": "str",
+          "withAbility": "dex",
+          "mode": "replace",
+          "predicate": [
+            "self:mode:fencing-grace"
+          ],
+          "label": "Fencing Grace (Dex to rapier damage)",
+          "sourceTag": "feat:fencing_grace"
+        }
+      ]
+    },
+    {
+      "id": "feat:slashing_grace",
+      "name": "Slashing Grace",
+      "kind": "feat",
+      "pack": "pf1-content/pf-feats",
+      "uuid": "Compendium.pf-content.pf-feats.Item.lHpkh9WRLYgOP5kA",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ChoiceSet",
+          "flag": "weapon",
+          "prompt": "Choose a light or one-handed slashing weapon for Slashing Grace",
+          "choices": {
+            "query": "weapons"
+          },
+          "adjustName": true,
+          "rollOptionPrefix": "self:slashing-grace",
+          "label": "Slashing Grace",
+          "sourceTag": "feat:slashing_grace"
+        },
+        {
+          "key": "RollOption",
+          "domain": "damage",
+          "option": "self:mode:slashing-grace",
+          "toggleable": true,
+          "defaultValue": true,
+          "placement": "sheet-actions",
+          "actionCost": "passive",
+          "label": "Slashing Grace (chosen 1H/light slashing, off-hand free)",
+          "sourceTag": "feat:slashing_grace"
+        },
+        {
+          "key": "StatReplacement",
+          "target": "damage:melee",
+          "replacesAbility": "str",
+          "withAbility": "dex",
+          "mode": "replace",
+          "predicate": [
+            "self:mode:slashing-grace"
+          ],
+          "label": "Slashing Grace (Dex to damage)",
+          "sourceTag": "feat:slashing_grace"
+        }
+      ]
+    },
+    {
+      "id": "feat:dervish_dance",
+      "name": "Dervish Dance",
+      "kind": "feat",
+      "pack": "pf1-content/pf-feats",
+      "uuid": "Compendium.pf-content.pf-feats.Item.d6QNMzuR0Sy1CE4I",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "attack",
+          "option": "self:mode:dervish-dance",
+          "toggleable": true,
+          "defaultValue": true,
+          "placement": "sheet-actions",
+          "actionCost": "passive",
+          "label": "Dervish Dance (scimitar, off-hand empty)",
+          "sourceTag": "feat:dervish_dance"
+        },
+        {
+          "key": "StatReplacement",
+          "target": "attack:melee",
+          "replacesAbility": "str",
+          "withAbility": "dex",
+          "mode": "replace",
+          "predicate": [
+            "self:mode:dervish-dance"
+          ],
+          "label": "Dervish Dance (Dex to scimitar attack)",
+          "sourceTag": "feat:dervish_dance:attack"
+        },
+        {
+          "key": "StatReplacement",
+          "target": "damage:melee",
+          "replacesAbility": "str",
+          "withAbility": "dex",
+          "mode": "replace",
+          "predicate": [
+            "self:mode:dervish-dance"
+          ],
+          "label": "Dervish Dance (Dex to scimitar damage)",
+          "sourceTag": "feat:dervish_dance:damage"
+        }
+      ]
+    },
+    {
+      "id": "feat:starry_grace",
+      "name": "Starry Grace",
+      "kind": "feat",
+      "pack": "pf1-content/pf-feats",
+      "uuid": "Compendium.pf-content.pf-feats.Item.Gux7KiSpRLj6nKxW",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "damage",
+          "option": "self:mode:starry-grace",
+          "toggleable": true,
+          "defaultValue": true,
+          "placement": "sheet-actions",
+          "actionCost": "passive",
+          "label": "Starry Grace (starknife, off-hand free)",
+          "sourceTag": "feat:starry_grace"
+        },
+        {
+          "key": "StatReplacement",
+          "target": "damage:melee",
+          "replacesAbility": "str",
+          "withAbility": "dex",
+          "mode": "replace",
+          "predicate": [
+            "self:mode:starry-grace"
+          ],
+          "label": "Starry Grace (Dex to starknife damage)",
+          "sourceTag": "feat:starry_grace"
+        }
+      ]
+    },
+    {
+      "id": "feat:guided_hand",
+      "name": "Guided Hand",
+      "kind": "feat",
+      "pack": "pf1-content/pf-feats",
+      "uuid": "Compendium.pf-content.pf-feats.Item.DF7bGEfeRVLZi120",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "attack",
+          "option": "self:mode:guided-hand",
+          "toggleable": true,
+          "defaultValue": true,
+          "placement": "sheet-actions",
+          "actionCost": "passive",
+          "label": "Guided Hand (deity's favored weapon)",
+          "sourceTag": "feat:guided_hand"
+        },
+        {
+          "key": "StatReplacement",
+          "target": "attack:melee",
+          "replacesAbility": "str",
+          "withAbility": "wis",
+          "mode": "replace",
+          "predicate": [
+            "self:mode:guided-hand"
+          ],
+          "label": "Guided Hand (Wis to favored weapon melee attack)",
+          "sourceTag": "feat:guided_hand:melee"
+        },
+        {
+          "key": "StatReplacement",
+          "target": "attack:ranged",
+          "replacesAbility": "dex",
+          "withAbility": "wis",
+          "mode": "replace",
+          "predicate": [
+            "self:mode:guided-hand"
+          ],
+          "label": "Guided Hand (Wis to favored weapon ranged attack)",
+          "sourceTag": "feat:guided_hand:ranged"
+        }
+      ]
+    },
+    {
+      "id": "feat:steadfast_personality",
+      "name": "Steadfast Personality",
+      "kind": "feat",
+      "pack": "pf1-content/pf-feats",
+      "uuid": "Compendium.pf-content.pf-feats.Item.2Bqp14c8zjdjSMFm",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "will",
+          "option": "self:mode:steadfast-personality",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "roll-dialog",
+          "actionCost": "passive",
+          "label": "Steadfast Personality (vs. mind-affecting)",
+          "sourceTag": "feat:steadfast_personality"
+        },
+        {
+          "key": "StatReplacement",
+          "target": "save:will",
+          "replacesAbility": "wis",
+          "withAbility": "cha",
+          "mode": "replace-if-higher",
+          "predicate": [
+            "self:mode:steadfast-personality"
+          ],
+          "label": "Steadfast Personality (Cha to Will vs mind-affecting)",
+          "sourceTag": "feat:steadfast_personality"
+        }
+      ]
+    },
+    {
+      "id": "feat:noble_scion",
+      "name": "Noble Scion",
+      "kind": "feat",
+      "pack": "pf1-content/pf-feats",
+      "uuid": "Compendium.pf-content.pf-feats.Item.VniaMZaE2Rt4FjBD",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ChoiceSet",
+          "flag": "nobleScionBenefit",
+          "prompt": "Choose a Noble Scion benefit",
+          "choices": [
+            {
+              "value": "arts",
+              "label": "Scion of the Arts"
+            },
+            {
+              "value": "lore",
+              "label": "Scion of Lore"
+            },
+            {
+              "value": "magic",
+              "label": "Scion of Magic"
+            },
+            {
+              "value": "peace",
+              "label": "Scion of Peace"
+            },
+            {
+              "value": "war",
+              "label": "Scion of War"
+            }
+          ],
+          "adjustName": true,
+          "rollOptionPrefix": "self:choice:noble-scion",
+          "label": "Noble Scion",
+          "sourceTag": "feat:noble_scion"
+        },
+        {
+          "key": "StatReplacement",
+          "target": "init",
+          "replacesAbility": "dex",
+          "withAbility": "cha",
+          "mode": "replace",
+          "predicate": [
+            "self:choice:noble-scion:war"
+          ],
+          "label": "Noble Scion of War (Cha to Initiative)",
+          "sourceTag": "feat:noble_scion:war"
+        }
+      ]
+    },
+    {
+      "id": "feat:intimidating_prowess",
+      "name": "Intimidating Prowess",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.O0jbkTJcIji9BNiF",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "selector": "skill:intimidate",
+          "value": "max(0, @abilities.str.mod)",
+          "bonusType": "untyped",
+          "abilitySource": "str",
+          "abilityDerivation": "untypedAbilityMod",
+          "label": "Intimidating Prowess (Str to Intimidate)",
+          "sourceTag": "feat:intimidating_prowess"
+        }
+      ]
+    },
+    {
+      "id": "feat:agile_maneuvers",
+      "name": "Agile Maneuvers",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.lxDJhpqwtR3J4UXx",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "StatReplacement",
+          "target": "cmb",
+          "replacesAbility": "str",
+          "withAbility": "dex",
+          "mode": "replace",
+          "label": "Agile Maneuvers (Dex to CMB)",
+          "sourceTag": "feat:agile_maneuvers"
+        }
+      ]
+    },
+    {
+      "id": "feat:artful_dodge",
+      "name": "Artful Dodge",
+      "kind": "feat",
+      "pack": "pf1-content/pf-feats",
+      "uuid": "Compendium.pf-content.pf-feats.Item.iZenXZzhWC3wTByK",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "all",
+          "option": "self:feature:artful-dodge",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Artful Dodge (Int for combat feat prereqs)",
+          "sourceTag": "feat:artful_dodge"
+        },
+        {
+          "key": "RollOption",
+          "domain": "ac",
+          "option": "self:mode:artful-dodge-solo",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "label": "Artful Dodge (only creature threatening foe)",
+          "sourceTag": "feat:artful_dodge"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "ac",
+          "value": 1,
+          "bonusType": "dodge",
+          "predicate": [
+            "self:mode:artful-dodge-solo"
+          ],
+          "label": "Artful Dodge",
+          "sourceTag": "feat:artful_dodge"
+        }
+      ]
+    },
+    {
+      "id": "feat:cornugon_smash",
+      "name": "Cornugon Smash",
+      "kind": "feat",
+      "pack": "pf1-content/pf-feats",
+      "uuid": "Compendium.pf-content.pf-feats.Item.BOEgQVvJQ7FryWty",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "attack",
+          "option": "self:feature:cornugon-smash",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Cornugon Smash",
+          "sourceTag": "feat:cornugon_smash"
+        },
+        {
+          "key": "ActionTrigger",
+          "event": "on-hit",
+          "actionCost": "free",
+          "predicate": [
+            "self:mode:power-attack"
+          ],
+          "outcome": {
+            "kind": "apply-condition",
+            "conditionId": "shaken",
+            "duration": "1+floor(intimidate-margin/5)"
+          },
+          "label": "Cornugon Smash (free demoralize on Power Attack hit)",
+          "sourceTag": "feat:cornugon_smash"
+        }
+      ]
+    },
+    {
+      "id": "feat:dazzling_display",
+      "name": "Dazzling Display",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.3cq9YbgcMrAXC76j",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "attack",
+          "option": "self:mode:dazzling-display",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "label": "Dazzling Display (30-ft Intimidate)",
+          "sourceTag": "feat:dazzling_display"
+        }
+      ]
+    },
+    {
+      "id": "feat:shatter_defenses",
+      "name": "Shatter Defenses",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.kn854Ovz0BDA2Dgz",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "attack",
+          "option": "self:feature:shatter-defenses",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Shatter Defenses",
+          "sourceTag": "feat:shatter_defenses"
+        },
+        {
+          "key": "RollOption",
+          "domain": "attack",
+          "option": "self:mode:shatter-defenses-flat-footed",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "label": "Shatter Defenses (foe flat-footed to attacks)",
+          "sourceTag": "feat:shatter_defenses"
+        }
+      ]
+    },
+    {
+      "id": "feat:dragon_style",
+      "name": "Dragon Style",
+      "kind": "feat",
+      "pack": "pf1-content/pf-feats",
+      "uuid": "Compendium.pf-content.pf-feats.Item.VELtWb5IvSZzThdx",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "attack",
+          "option": "self:stance:dragon-style",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "swift",
+          "label": "Dragon Style",
+          "sourceTag": "feat:dragon_style"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "melee-damage",
+          "value": "floor(max(0, @abilities.str.mod) * 0.5)",
+          "bonusType": "untyped",
+          "predicate": [
+            "self:stance:dragon-style",
+            "item:unarmed",
+            "attack:first-attack"
+          ],
+          "label": "Dragon Style (1.5x Str first unarmed strike)",
+          "sourceTag": "feat:dragon_style:str"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": [
+            "fort",
+            "ref",
+            "will"
+          ],
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "self:stance:dragon-style",
+            "save:vs-sleep-paralysis-stunning"
+          ],
+          "label": "Dragon Style (+2 vs sleep/paralysis/stunning)",
+          "sourceTag": "feat:dragon_style:saves"
+        }
+      ]
+    },
+    {
+      "id": "feat:dragon_ferocity",
+      "name": "Dragon Ferocity",
+      "kind": "feat",
+      "pack": "pf1-content/pf-feats",
+      "uuid": "Compendium.pf-content.pf-feats.Item.ylnxyX4kccdSNziU",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "attack",
+          "option": "self:feature:dragon-ferocity",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Dragon Ferocity",
+          "sourceTag": "feat:dragon_ferocity"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "melee-damage",
+          "value": "floor(max(0, @abilities.str.mod) * 0.5)",
+          "bonusType": "untyped",
+          "predicate": [
+            "self:stance:dragon-style",
+            "item:unarmed"
+          ],
+          "label": "Dragon Ferocity (+0.5x Str unarmed strikes)",
+          "sourceTag": "feat:dragon_ferocity"
+        }
+      ]
+    },
+    {
+      "id": "feat:pummeling_style",
+      "name": "Pummeling Style",
+      "kind": "feat",
+      "pack": "pf1-content/pf-feats",
+      "uuid": "Compendium.pf-content.pf-feats.Item.cfMjSNPlWH9pwL55",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "attack",
+          "option": "self:stance:pummeling-style",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "swift",
+          "label": "Pummeling Style (pool unarmed damage vs DR)",
+          "sourceTag": "feat:pummeling_style"
+        }
+      ]
+    },
+    {
+      "id": "feat:boar_style",
+      "name": "Boar Style",
+      "kind": "feat",
+      "pack": "pf1-content/pf-feats",
+      "uuid": "Compendium.pf-content.pf-feats.Item.14LVyS60Qg1McdDO",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "attack",
+          "option": "self:stance:boar-style",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "swift",
+          "label": "Boar Style",
+          "sourceTag": "feat:boar_style"
+        },
+        {
+          "key": "DamageDice",
+          "selector": "melee-damage",
+          "diceNumber": 2,
+          "dieSize": "d6",
+          "damageType": "bleed",
+          "category": "bleed",
+          "multiplyOnCrit": false,
+          "predicate": [
+            "self:stance:boar-style",
+            "item:unarmed",
+            "attack:two-hits-this-round"
+          ],
+          "label": "Boar Style (rend 2d6 bleed)",
+          "sourceTag": "feat:boar_style"
+        }
+      ]
+    },
+    {
+      "id": "feat:step_up",
+      "name": "Step Up",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.Mz8ZG6nqW3NKFZhK",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "all",
+          "option": "self:feature:step-up",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Step Up",
+          "sourceTag": "feat:step_up"
+        },
+        {
+          "key": "ActionTrigger",
+          "event": "on-turn-end",
+          "actionCost": "immediate",
+          "predicate": [
+            "target:five-foot-step"
+          ],
+          "outcome": {
+            "kind": "prompt-reaction",
+            "promptLabel": "Step Up (follow adjacent foe's 5-ft step)",
+            "opposedRoll": "attack",
+            "onSuccess": "Move 5 ft adjacent to target without provoking AoO"
+          },
+          "label": "Step Up",
+          "sourceTag": "feat:step_up"
+        }
+      ]
+    },
+    {
+      "id": "feat:bodyguard",
+      "name": "Bodyguard",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.JSPFo2fBkNlrtVqi",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "all",
+          "option": "self:feature:bodyguard",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Bodyguard",
+          "sourceTag": "feat:bodyguard"
+        },
+        {
+          "key": "ActionTrigger",
+          "event": "on-attack-roll",
+          "actionCost": "free",
+          "predicate": [
+            "target:adjacent-ally"
+          ],
+          "outcome": {
+            "kind": "prompt-reaction",
+            "promptLabel": "Bodyguard (Aid Another AC via AoO)",
+            "opposedRoll": "attack",
+            "onSuccess": "Grant +2 AC to adjacent ally against the attack"
+          },
+          "label": "Bodyguard",
+          "sourceTag": "feat:bodyguard"
+        }
+      ]
+    },
+    {
+      "id": "feat:outflank",
+      "name": "Outflank",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.ln2Dhw97Fol1BCxU",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "melee-attack",
+          "option": "self:feature:outflank",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Outflank",
+          "sourceTag": "feat:outflank"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "melee-attack",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "attack:flanking",
+            "target:flanked-by-outflank-ally"
+          ],
+          "label": "Outflank (+2 additional flanking bonus)",
+          "sourceTag": "feat:outflank"
+        }
+      ]
+    },
+    {
+      "id": "feat:pack_flanking",
+      "name": "Pack Flanking",
+      "kind": "feat",
+      "pack": "pf1-content/pf-feats",
+      "uuid": "Compendium.pf-content.pf-feats.Item.TGUFjwD7G8iBPRXc",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "melee-attack",
+          "option": "self:feature:pack-flanking",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Pack Flanking",
+          "sourceTag": "feat:pack_flanking"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "melee-attack",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "attack:adjacent-to-companion",
+            "target:threatened-by-both",
+            {
+              "not": "attack:flanking"
+            }
+          ],
+          "label": "Pack Flanking (flank while adjacent to companion)",
+          "sourceTag": "feat:pack_flanking"
+        }
+      ]
+    },
+    {
+      "id": "feat:paired_opportunists",
+      "name": "Paired Opportunists",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.yW1RFRSh4Ma2uYc9",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "melee-attack",
+          "option": "self:feature:paired-opportunists",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Paired Opportunists",
+          "sourceTag": "feat:paired_opportunists"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "melee-attack",
+          "value": 4,
+          "bonusType": "circumstance",
+          "predicate": [
+            "attack:aoo",
+            "self:adjacent-to-paired-ally"
+          ],
+          "label": "Paired Opportunists (+4 circumstance on AoOs)",
+          "sourceTag": "feat:paired_opportunists"
+        }
+      ]
+    },
+    {
+      "id": "feat:clustered_shots",
+      "name": "Clustered Shots",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.6b29HYy9MgWVO7oW",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "ranged-damage",
+          "option": "self:mode:clustered-shots",
+          "toggleable": true,
+          "defaultValue": true,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "label": "Clustered Shots (apply DR once on full-round ranged)",
+          "sourceTag": "feat:clustered_shots"
+        }
+      ]
+    },
+    {
+      "id": "feat:snap_shot",
+      "name": "Snap Shot",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.tk0zKjZTUTvs0y7g",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "ranged-attack",
+          "option": "self:feature:snap-shot",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Snap Shot (threaten 5 ft with ranged weapon)",
+          "sourceTag": "feat:snap_shot"
+        }
+      ]
+    },
+    {
+      "id": "feat:point_blank_master",
+      "name": "Point-Blank Master",
+      "kind": "feat",
+      "pack": "pf1-content/pf-feats",
+      "uuid": "Compendium.pf-content.pf-feats.Item.3oyuOhVcwraqOu9p",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ChoiceSet",
+          "flag": "weapon",
+          "prompt": "Choose a ranged weapon for Point-Blank Master",
+          "choices": {
+            "query": "weapons"
+          },
+          "adjustName": true,
+          "rollOptionPrefix": "self:point-blank-master",
+          "eitrGroupUpgrade": true,
+          "label": "Point-Blank Master",
+          "sourceTag": "feat:point_blank_master"
+        },
+        {
+          "key": "RollOption",
+          "domain": "ranged-attack",
+          "option": "self:feature:point-blank-master",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Point-Blank Master (no AoO firing in melee)",
+          "sourceTag": "feat:point_blank_master"
+        }
+      ]
+    },
+    {
+      "id": "feat:improved_critical",
+      "name": "Improved Critical",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.TbOPtIL8Fv8obXtP",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ChoiceSet",
+          "flag": "weapon",
+          "prompt": "Choose a weapon for Improved Critical",
+          "choices": {
+            "query": "weapons"
+          },
+          "adjustName": true,
+          "rollOptionPrefix": "self:improved-critical",
+          "eitrGroupUpgrade": true,
+          "label": "Improved Critical",
+          "sourceTag": "feat:improved_critical"
+        },
+        {
+          "key": "CriticalSpec",
+          "selector": "weapon-attack",
+          "threatExpansionSource": "improved-critical",
+          "threatRangeMultiplier": 2,
+          "predicate": [
+            "item:matches:improved-critical"
+          ],
+          "label": "Improved Critical",
+          "sourceTag": "feat:improved_critical"
+        }
+      ]
+    },
+    {
+      "id": "feat:critical_focus",
+      "name": "Critical Focus",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.JNlMhMhcDO8wkXiw",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "CriticalSpec",
+          "selector": "weapon-attack",
+          "confirmBonus": 4,
+          "label": "Critical Focus (+4 confirm)",
+          "sourceTag": "feat:critical_focus"
+        }
+      ]
+    },
+    {
+      "id": "feat:staggering_critical",
+      "name": "Staggering Critical",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.nVNkWyzh4EVyxouV",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "CriticalSpec",
+          "selector": "weapon-attack",
+          "onCritApplyCondition": {
+            "conditionId": "staggered",
+            "duration": "1d4+1 rounds (1 round on Fort pass)",
+            "save": {
+              "type": "fort",
+              "dc": "10 + @attributes.bab.total"
+            }
+          },
+          "label": "Staggering Critical",
+          "sourceTag": "feat:staggering_critical"
+        }
+      ]
+    },
+    {
+      "id": "feat:sickening_critical",
+      "name": "Sickening Critical",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.Amz4lAaIp0x0ehPf",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "CriticalSpec",
+          "selector": "weapon-attack",
+          "onCritApplyCondition": {
+            "conditionId": "sickened",
+            "duration": "1 minute"
+          },
+          "label": "Sickening Critical",
+          "sourceTag": "feat:sickening_critical"
+        }
+      ]
+    },
+    {
+      "id": "feat:blinding_critical",
+      "name": "Blinding Critical",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.2Gd0V8lDe6BkG7nl",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "CriticalSpec",
+          "selector": "weapon-attack",
+          "onCritApplyCondition": {
+            "conditionId": "blinded",
+            "duration": "permanent (dazzled 1 min on Fort pass)",
+            "save": {
+              "type": "fort",
+              "dc": "10 + @attributes.bab.total"
+            }
+          },
+          "label": "Blinding Critical",
+          "sourceTag": "feat:blinding_critical"
+        }
+      ]
+    },
+    {
+      "id": "feat:improved_trip",
+      "name": "Improved Trip",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.gTrGPxzN054GfpkM",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "cmb",
+          "option": "self:feature:improved-trip",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Improved Trip (no AoO)",
+          "sourceTag": "feat:improved_trip"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmb",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "maneuver:trip"
+          ],
+          "label": "Improved Trip (+2 CMB)",
+          "sourceTag": "feat:improved_trip:cmb"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmd",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "defense:vs-trip"
+          ],
+          "label": "Improved Trip (+2 CMD vs Trip)",
+          "sourceTag": "feat:improved_trip:cmd"
+        }
+      ]
+    },
+    {
+      "id": "feat:greater_trip",
+      "name": "Greater Trip",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.lNyMFFQaOxxTOW7M",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "cmb",
+          "option": "self:feature:greater-trip",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Greater Trip",
+          "sourceTag": "feat:greater_trip"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmb",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "maneuver:trip"
+          ],
+          "label": "Greater Trip (+2 CMB, stacks with Improved)",
+          "sourceTag": "feat:greater_trip:cmb"
+        },
+        {
+          "key": "ActionTrigger",
+          "event": "on-hit",
+          "actionCost": "none",
+          "predicate": [
+            "maneuver:trip"
+          ],
+          "outcome": {
+            "kind": "prompt-reaction",
+            "promptLabel": "Greater Trip (target provokes AoOs)",
+            "opposedRoll": "attack",
+            "onSuccess": "Allies threatening target may take AoO on successful Trip"
+          },
+          "label": "Greater Trip (AoO provocation)",
+          "sourceTag": "feat:greater_trip:aoo"
+        }
+      ]
+    },
+    {
+      "id": "feat:improved_disarm",
+      "name": "Improved Disarm",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.711B9WNFgpdDKKf2",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "cmb",
+          "option": "self:feature:improved-disarm",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Improved Disarm (no AoO)",
+          "sourceTag": "feat:improved_disarm"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmb",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "maneuver:disarm"
+          ],
+          "label": "Improved Disarm (+2 CMB)",
+          "sourceTag": "feat:improved_disarm:cmb"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmd",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "defense:vs-disarm"
+          ],
+          "label": "Improved Disarm (+2 CMD vs Disarm)",
+          "sourceTag": "feat:improved_disarm:cmd"
+        }
+      ]
+    },
+    {
+      "id": "feat:greater_disarm",
+      "name": "Greater Disarm",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.1AY9Xjbg109TsnVl",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "cmb",
+          "option": "self:feature:greater-disarm",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Greater Disarm",
+          "sourceTag": "feat:greater_disarm"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmb",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "maneuver:disarm"
+          ],
+          "label": "Greater Disarm (+2 CMB, stacks with Improved)",
+          "sourceTag": "feat:greater_disarm:cmb"
+        }
+      ]
+    },
+    {
+      "id": "feat:improved_sunder",
+      "name": "Improved Sunder",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.lpXdFoT6OqS5vi2X",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "cmb",
+          "option": "self:feature:improved-sunder",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Improved Sunder (no AoO)",
+          "sourceTag": "feat:improved_sunder"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmb",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "maneuver:sunder"
+          ],
+          "label": "Improved Sunder (+2 CMB)",
+          "sourceTag": "feat:improved_sunder:cmb"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmd",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "defense:vs-sunder"
+          ],
+          "label": "Improved Sunder (+2 CMD vs Sunder)",
+          "sourceTag": "feat:improved_sunder:cmd"
+        }
+      ]
+    },
+    {
+      "id": "feat:greater_sunder",
+      "name": "Greater Sunder",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.wJNggbGTZBx7BW9W",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "cmb",
+          "option": "self:feature:greater-sunder",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Greater Sunder",
+          "sourceTag": "feat:greater_sunder"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmb",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "maneuver:sunder"
+          ],
+          "label": "Greater Sunder (+2 CMB, stacks with Improved)",
+          "sourceTag": "feat:greater_sunder:cmb"
+        }
+      ]
+    },
+    {
+      "id": "feat:improved_grapple",
+      "name": "Improved Grapple",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.ZmQkRk93nbHxsQSt",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "cmb",
+          "option": "self:feature:improved-grapple",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Improved Grapple (no AoO)",
+          "sourceTag": "feat:improved_grapple"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmb",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "maneuver:grapple"
+          ],
+          "label": "Improved Grapple (+2 CMB)",
+          "sourceTag": "feat:improved_grapple:cmb"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmd",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "defense:vs-grapple"
+          ],
+          "label": "Improved Grapple (+2 CMD vs Grapple)",
+          "sourceTag": "feat:improved_grapple:cmd"
+        }
+      ]
+    },
+    {
+      "id": "feat:greater_grapple",
+      "name": "Greater Grapple",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.hc7CRKHvhmKRzNKb",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "cmb",
+          "option": "self:feature:greater-grapple",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Greater Grapple",
+          "sourceTag": "feat:greater_grapple"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmb",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "maneuver:grapple"
+          ],
+          "label": "Greater Grapple (+2 CMB, stacks with Improved)",
+          "sourceTag": "feat:greater_grapple:cmb"
+        }
+      ]
+    },
+    {
+      "id": "feat:improved_bull_rush",
+      "name": "Improved Bull Rush",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.dn2KgHFQRbuoNRx0",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "cmb",
+          "option": "self:feature:improved-bull-rush",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Improved Bull Rush (no AoO)",
+          "sourceTag": "feat:improved_bull_rush"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmb",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "maneuver:bull-rush"
+          ],
+          "label": "Improved Bull Rush (+2 CMB)",
+          "sourceTag": "feat:improved_bull_rush:cmb"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmd",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "defense:vs-bull-rush"
+          ],
+          "label": "Improved Bull Rush (+2 CMD vs Bull Rush)",
+          "sourceTag": "feat:improved_bull_rush:cmd"
+        }
+      ]
+    },
+    {
+      "id": "feat:greater_bull_rush",
+      "name": "Greater Bull Rush",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.XGvS0hHv58XAeQij",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "cmb",
+          "option": "self:feature:greater-bull-rush",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Greater Bull Rush",
+          "sourceTag": "feat:greater_bull_rush"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmb",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "maneuver:bull-rush"
+          ],
+          "label": "Greater Bull Rush (+2 CMB, stacks with Improved)",
+          "sourceTag": "feat:greater_bull_rush:cmb"
+        },
+        {
+          "key": "ActionTrigger",
+          "event": "on-hit",
+          "actionCost": "none",
+          "predicate": [
+            "maneuver:bull-rush"
+          ],
+          "outcome": {
+            "kind": "prompt-reaction",
+            "promptLabel": "Greater Bull Rush (target provokes AoOs)",
+            "opposedRoll": "attack",
+            "onSuccess": "Allies threatening target may take AoO on successful Bull Rush"
+          },
+          "label": "Greater Bull Rush (AoO provocation)",
+          "sourceTag": "feat:greater_bull_rush:aoo"
+        }
+      ]
+    },
+    {
+      "id": "feat:improved_dirty_trick",
+      "name": "Improved Dirty Trick",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.LUOETW7Fm0oPKKWj",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "cmb",
+          "option": "self:feature:improved-dirty-trick",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Improved Dirty Trick (no AoO)",
+          "sourceTag": "feat:improved_dirty_trick"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmb",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "maneuver:dirty-trick"
+          ],
+          "label": "Improved Dirty Trick (+2 CMB)",
+          "sourceTag": "feat:improved_dirty_trick:cmb"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmd",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "defense:vs-dirty-trick"
+          ],
+          "label": "Improved Dirty Trick (+2 CMD vs Dirty Trick)",
+          "sourceTag": "feat:improved_dirty_trick:cmd"
+        }
+      ]
+    },
+    {
+      "id": "feat:greater_dirty_trick",
+      "name": "Greater Dirty Trick",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.mY29nl8eCF5GjchB",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "cmb",
+          "option": "self:feature:greater-dirty-trick",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Greater Dirty Trick",
+          "sourceTag": "feat:greater_dirty_trick"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmb",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "maneuver:dirty-trick"
+          ],
+          "label": "Greater Dirty Trick (+2 CMB, stacks with Improved)",
+          "sourceTag": "feat:greater_dirty_trick:cmb"
+        }
+      ]
+    },
+    {
+      "id": "feat:improved_overrun",
+      "name": "Improved Overrun",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.go4xOiSUP8R1QJ5N",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "cmb",
+          "option": "self:feature:improved-overrun",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Improved Overrun (no AoO)",
+          "sourceTag": "feat:improved_overrun"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmb",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "maneuver:overrun"
+          ],
+          "label": "Improved Overrun (+2 CMB)",
+          "sourceTag": "feat:improved_overrun:cmb"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmd",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "defense:vs-overrun"
+          ],
+          "label": "Improved Overrun (+2 CMD vs Overrun)",
+          "sourceTag": "feat:improved_overrun:cmd"
+        }
+      ]
+    },
+    {
+      "id": "feat:greater_overrun",
+      "name": "Greater Overrun",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.tkWfEP1fD7CZt8Kw",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "cmb",
+          "option": "self:feature:greater-overrun",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Greater Overrun",
+          "sourceTag": "feat:greater_overrun"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmb",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "maneuver:overrun"
+          ],
+          "label": "Greater Overrun (+2 CMB, stacks with Improved)",
+          "sourceTag": "feat:greater_overrun:cmb"
+        },
+        {
+          "key": "ActionTrigger",
+          "event": "on-hit",
+          "actionCost": "none",
+          "predicate": [
+            "maneuver:overrun"
+          ],
+          "outcome": {
+            "kind": "prompt-reaction",
+            "promptLabel": "Greater Overrun (target provokes AoOs)",
+            "opposedRoll": "attack",
+            "onSuccess": "Allies threatening target may take AoO on successful Overrun"
+          },
+          "label": "Greater Overrun (AoO provocation)",
+          "sourceTag": "feat:greater_overrun:aoo"
+        }
+      ]
+    },
+    {
+      "id": "feat:improved_drag",
+      "name": "Improved Drag",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.e1zIVW9AcrmRrYvx",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "cmb",
+          "option": "self:feature:improved-drag",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Improved Drag (no AoO)",
+          "sourceTag": "feat:improved_drag"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmb",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "maneuver:drag"
+          ],
+          "label": "Improved Drag (+2 CMB)",
+          "sourceTag": "feat:improved_drag:cmb"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmd",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "defense:vs-drag"
+          ],
+          "label": "Improved Drag (+2 CMD vs Drag)",
+          "sourceTag": "feat:improved_drag:cmd"
+        }
+      ]
+    },
+    {
+      "id": "feat:greater_drag",
+      "name": "Greater Drag",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.0X4q0Ypx3L05Sqzg",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "cmb",
+          "option": "self:feature:greater-drag",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Greater Drag",
+          "sourceTag": "feat:greater_drag"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmb",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "maneuver:drag"
+          ],
+          "label": "Greater Drag (+2 CMB, stacks with Improved)",
+          "sourceTag": "feat:greater_drag:cmb"
+        },
+        {
+          "key": "ActionTrigger",
+          "event": "on-hit",
+          "actionCost": "none",
+          "predicate": [
+            "maneuver:drag"
+          ],
+          "outcome": {
+            "kind": "prompt-reaction",
+            "promptLabel": "Greater Drag (target provokes AoOs)",
+            "opposedRoll": "attack",
+            "onSuccess": "Allies threatening target may take AoO on successful Drag"
+          },
+          "label": "Greater Drag (AoO provocation)",
+          "sourceTag": "feat:greater_drag:aoo"
+        }
+      ]
+    },
+    {
+      "id": "feat:improved_reposition",
+      "name": "Improved Reposition",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.CYHloH6aEnfgdxAV",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "cmb",
+          "option": "self:feature:improved-reposition",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Improved Reposition (no AoO)",
+          "sourceTag": "feat:improved_reposition"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmb",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "maneuver:reposition"
+          ],
+          "label": "Improved Reposition (+2 CMB)",
+          "sourceTag": "feat:improved_reposition:cmb"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmd",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "defense:vs-reposition"
+          ],
+          "label": "Improved Reposition (+2 CMD vs Reposition)",
+          "sourceTag": "feat:improved_reposition:cmd"
+        }
+      ]
+    },
+    {
+      "id": "feat:greater_reposition",
+      "name": "Greater Reposition",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.HbfpROYGuhT2OLIQ",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "cmb",
+          "option": "self:feature:greater-reposition",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Greater Reposition",
+          "sourceTag": "feat:greater_reposition"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmb",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "maneuver:reposition"
+          ],
+          "label": "Greater Reposition (+2 CMB, stacks with Improved)",
+          "sourceTag": "feat:greater_reposition:cmb"
+        },
+        {
+          "key": "ActionTrigger",
+          "event": "on-hit",
+          "actionCost": "none",
+          "predicate": [
+            "maneuver:reposition"
+          ],
+          "outcome": {
+            "kind": "prompt-reaction",
+            "promptLabel": "Greater Reposition (target provokes AoOs)",
+            "opposedRoll": "attack",
+            "onSuccess": "Allies threatening target may take AoO on successful Reposition"
+          },
+          "label": "Greater Reposition (AoO provocation)",
+          "sourceTag": "feat:greater_reposition:aoo"
+        }
+      ]
+    },
+    {
+      "id": "feat:improved_steal",
+      "name": "Improved Steal",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.Kbuy0bkPlOYz5yaO",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "cmb",
+          "option": "self:feature:improved-steal",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Improved Steal (no AoO)",
+          "sourceTag": "feat:improved_steal"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmb",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "maneuver:steal"
+          ],
+          "label": "Improved Steal (+2 CMB)",
+          "sourceTag": "feat:improved_steal:cmb"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmd",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "defense:vs-steal"
+          ],
+          "label": "Improved Steal (+2 CMD vs Steal)",
+          "sourceTag": "feat:improved_steal:cmd"
+        }
+      ]
+    },
+    {
+      "id": "feat:greater_steal",
+      "name": "Greater Steal",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.XxZgIRc2UMLXHtZh",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "cmb",
+          "option": "self:feature:greater-steal",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Greater Steal",
+          "sourceTag": "feat:greater_steal"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "cmb",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "maneuver:steal"
+          ],
+          "label": "Greater Steal (+2 CMB, stacks with Improved)",
+          "sourceTag": "feat:greater_steal:cmb"
+        }
+      ]
+    },
+    {
+      "id": "feat:fury_s_fall",
+      "name": "Fury's Fall",
+      "kind": "feat",
+      "pack": "pf1-content/pf-feats",
+      "uuid": "Compendium.pf-content.pf-feats.Item.xeeJzl0wLx3cxk2I",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "selector": "cmb",
+          "value": "max(0, @abilities.dex.mod)",
+          "bonusType": "untyped",
+          "abilitySource": "dex",
+          "abilityDerivation": "untypedAbilityMod",
+          "predicate": [
+            "maneuver:trip"
+          ],
+          "label": "Fury's Fall (add Dex mod to Trip CMB)",
+          "sourceTag": "feat:fury_s_fall"
+        }
+      ]
+    },
+    {
+      "id": "feat:spell_focus",
+      "name": "Spell Focus",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.V2zY7BltkpSXwejy",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ChoiceSet",
+          "flag": "spellSchool",
+          "prompt": "Choose a school of magic for Spell Focus",
+          "choices": {
+            "query": "spell-schools"
+          },
+          "adjustName": true,
+          "rollOptionPrefix": "self:choice:spell-focus",
+          "label": "Spell Focus",
+          "sourceTag": "feat:spell_focus"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "spell-dc",
+          "value": 1,
+          "bonusType": "untyped",
+          "predicate": [
+            "spell:matches:spell-focus"
+          ],
+          "label": "Spell Focus (+1 DC)",
+          "sourceTag": "feat:spell_focus"
+        }
+      ]
+    },
+    {
+      "id": "feat:greater_spell_focus",
+      "name": "Greater Spell Focus",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.LSykiaxYWzva2boF",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ChoiceSet",
+          "flag": "spellSchool",
+          "prompt": "Choose a school of magic for Greater Spell Focus",
+          "choices": {
+            "query": "spell-schools"
+          },
+          "adjustName": true,
+          "rollOptionPrefix": "self:choice:greater-spell-focus",
+          "label": "Greater Spell Focus",
+          "sourceTag": "feat:greater_spell_focus"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "spell-dc",
+          "value": 1,
+          "bonusType": "untyped",
+          "predicate": [
+            "spell:matches:greater-spell-focus"
+          ],
+          "label": "Greater Spell Focus (+1 DC, stacks with Spell Focus)",
+          "sourceTag": "feat:greater_spell_focus"
+        }
+      ]
+    },
+    {
+      "id": "feat:spell_penetration",
+      "name": "Spell Penetration",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.nWFr8SNcjcMqsXSH",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "selector": "spell-penetration",
+          "value": 2,
+          "bonusType": "untyped",
+          "label": "Spell Penetration (+2 vs SR)",
+          "sourceTag": "feat:spell_penetration"
+        }
+      ]
+    },
+    {
+      "id": "feat:greater_spell_penetration",
+      "name": "Greater Spell Penetration",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.3HjwKckDBDDPcY2c",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "selector": "spell-penetration",
+          "value": 2,
+          "bonusType": "untyped",
+          "label": "Greater Spell Penetration (+2 vs SR, stacks)",
+          "sourceTag": "feat:greater_spell_penetration"
+        }
+      ]
+    },
+    {
+      "id": "feat:elemental_focus",
+      "name": "Elemental Focus",
+      "kind": "feat",
+      "pack": "pf1-content/pf-feats",
+      "uuid": "Compendium.pf-content.pf-feats.Item.1frgqDSnQFiTq0MC",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ChoiceSet",
+          "flag": "energyType",
+          "prompt": "Choose an energy type for Elemental Focus",
+          "choices": {
+            "query": "energy-types"
+          },
+          "adjustName": true,
+          "rollOptionPrefix": "self:choice:elemental-focus",
+          "label": "Elemental Focus",
+          "sourceTag": "feat:elemental_focus"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "spell-dc",
+          "value": 1,
+          "bonusType": "untyped",
+          "predicate": [
+            "spell:matches:elemental-focus"
+          ],
+          "label": "Elemental Focus (+1 DC)",
+          "sourceTag": "feat:elemental_focus"
+        }
+      ]
+    },
+    {
+      "id": "feat:greater_elemental_focus",
+      "name": "Greater Elemental Focus",
+      "kind": "feat",
+      "pack": "pf1-content/pf-feats",
+      "uuid": "Compendium.pf-content.pf-feats.Item.l4yE4RGFbORuDfp7",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ChoiceSet",
+          "flag": "energyType",
+          "prompt": "Choose an energy type for Greater Elemental Focus",
+          "choices": {
+            "query": "energy-types"
+          },
+          "adjustName": true,
+          "rollOptionPrefix": "self:choice:greater-elemental-focus",
+          "label": "Greater Elemental Focus",
+          "sourceTag": "feat:greater_elemental_focus"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "spell-dc",
+          "value": 1,
+          "bonusType": "untyped",
+          "predicate": [
+            "spell:matches:greater-elemental-focus"
+          ],
+          "label": "Greater Elemental Focus (+1 DC, stacks)",
+          "sourceTag": "feat:greater_elemental_focus"
+        }
+      ]
+    },
+    {
+      "id": "feat:varisian_tattoo",
+      "name": "Varisian Tattoo",
+      "kind": "feat",
+      "pack": "pf1-content/pf-feats",
+      "uuid": "Compendium.pf-content.pf-feats.Item.HZcLHUmCoWirryD0",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ChoiceSet",
+          "flag": "spellSchool",
+          "prompt": "Choose a school of magic for Varisian Tattoo",
+          "choices": {
+            "query": "spell-schools"
+          },
+          "adjustName": true,
+          "rollOptionPrefix": "self:choice:varisian-tattoo",
+          "label": "Varisian Tattoo",
+          "sourceTag": "feat:varisian_tattoo"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "caster-level",
+          "value": 1,
+          "bonusType": "untyped",
+          "predicate": [
+            "spell:matches:varisian-tattoo"
+          ],
+          "label": "Varisian Tattoo (+1 CL for chosen school)",
+          "sourceTag": "feat:varisian_tattoo"
+        }
+      ]
+    },
+    {
+      "id": "feat:spell_perfection",
+      "name": "Spell Perfection",
+      "kind": "feat",
+      "pack": "pf1-content/pf-feats",
+      "uuid": "Compendium.pf-content.pf-feats.Item.b19QTzVuFd0hlmrG",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ChoiceSet",
+          "flag": "spell",
+          "prompt": "Choose a perfected spell for Spell Perfection",
+          "choices": {
+            "query": "compendium",
+            "pack": "pf1-next.spells"
+          },
+          "adjustName": true,
+          "rollOptionPrefix": "self:choice:spell-perfection",
+          "label": "Spell Perfection",
+          "sourceTag": "feat:spell_perfection"
+        },
+        {
+          "key": "RollOption",
+          "domain": "all",
+          "option": "self:feature:spell-perfection",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Spell Perfection",
+          "sourceTag": "feat:spell_perfection"
+        }
+      ]
+    },
+    {
+      "id": "feat:dazing_spell",
+      "name": "Dazing Spell",
+      "kind": "feat",
+      "pack": "pf1-content/pf-feats",
+      "uuid": "Compendium.pf-content.pf-feats.Item.m9ry4ibY8FG8ICxG",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "MetamagicModifier",
+          "metamagicId": "dazing",
+          "slotLevelAdjust": 3,
+          "spontaneousCastingTime": "full-round",
+          "effects": {
+            "addConditionOnFail": {
+              "conditionId": "dazed",
+              "durationFormula": "@spell.level"
+            }
+          },
+          "label": "Dazing Spell (+3 slot)",
+          "sourceTag": "feat:dazing_spell"
+        }
+      ]
+    },
+    {
+      "id": "feat:rime_spell",
+      "name": "Rime Spell",
+      "kind": "feat",
+      "pack": "pf1-content/pf-feats",
+      "uuid": "Compendium.pf-content.pf-feats.Item.Yf5GiVswoPGIJ9IO",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "MetamagicModifier",
+          "metamagicId": "rime",
+          "slotLevelAdjust": 1,
+          "spontaneousCastingTime": "full-round",
+          "effects": {
+            "addConditionOnFail": {
+              "conditionId": "entangled",
+              "durationFormula": "@spell.level"
+            }
+          },
+          "label": "Rime Spell (+1 slot)",
+          "sourceTag": "feat:rime_spell"
+        }
+      ]
+    },
+    {
+      "id": "feat:toppling_spell",
+      "name": "Toppling Spell",
+      "kind": "feat",
+      "pack": "pf1-content/pf-feats",
+      "uuid": "Compendium.pf-content.pf-feats.Item.K6rgNzSTp55bWV5B",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "MetamagicModifier",
+          "metamagicId": "toppling",
+          "slotLevelAdjust": 1,
+          "spontaneousCastingTime": "full-round",
+          "effects": {},
+          "label": "Toppling Spell (+1 slot)",
+          "sourceTag": "feat:toppling_spell"
+        },
+        {
+          "key": "ActionTrigger",
+          "event": "on-hit",
+          "actionCost": "free",
+          "predicate": [
+            "spell:descriptor:force",
+            "metamagic:toppling"
+          ],
+          "outcome": {
+            "kind": "free-maneuver",
+            "maneuver": "trip",
+            "bonus": "@details.level.value"
+          },
+          "label": "Toppling Spell (free trip on force spell)",
+          "sourceTag": "feat:toppling_spell:trip"
+        }
+      ]
+    },
+    {
+      "id": "feat:piercing_spell",
+      "name": "Piercing Spell",
+      "kind": "feat",
+      "pack": "pf1-content/pf-feats",
+      "uuid": "Compendium.pf-content.pf-feats.Item.7eTYCX2xwYPUqDZC",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "MetamagicModifier",
+          "metamagicId": "piercing",
+          "slotLevelAdjust": 1,
+          "spontaneousCastingTime": "full-round",
+          "effects": {},
+          "label": "Piercing Spell (+1 slot)",
+          "sourceTag": "feat:piercing_spell"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "spell-penetration",
+          "value": 5,
+          "bonusType": "untyped",
+          "predicate": [
+            "metamagic:piercing"
+          ],
+          "label": "Piercing Spell (treat target SR as 5 lower)",
+          "sourceTag": "feat:piercing_spell:sr"
+        }
+      ]
+    },
+    {
+      "id": "feat:weapon_focus",
+      "name": "Weapon Focus",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.n250dFlbykAIAg5Z",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ChoiceSet",
+          "flag": "weapon",
+          "prompt": "Choose a weapon for Weapon Focus",
+          "choices": {
+            "query": "weapons"
+          },
+          "adjustName": true,
+          "rollOptionPrefix": "self:weapon-focus",
+          "eitrGroupUpgrade": true,
+          "label": "Weapon Focus",
+          "sourceTag": "feat:weapon_focus"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "weapon-attack",
+          "value": 1,
+          "bonusType": "untyped",
+          "predicate": [
+            "item:matches:weapon-focus"
+          ],
+          "label": "Weapon Focus (+1 attack)",
+          "sourceTag": "feat:weapon_focus"
+        }
+      ]
+    },
+    {
+      "id": "feat:greater_weapon_focus",
+      "name": "Greater Weapon Focus",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.IER2MzJrjSvxMlNS",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ChoiceSet",
+          "flag": "weapon",
+          "prompt": "Choose a weapon for Greater Weapon Focus",
+          "choices": {
+            "query": "weapons"
+          },
+          "adjustName": true,
+          "rollOptionPrefix": "self:greater-weapon-focus",
+          "eitrGroupUpgrade": true,
+          "label": "Greater Weapon Focus",
+          "sourceTag": "feat:greater_weapon_focus"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "weapon-attack",
+          "value": 1,
+          "bonusType": "untyped",
+          "predicate": [
+            "item:matches:greater-weapon-focus"
+          ],
+          "label": "Greater Weapon Focus (+1 attack, stacks)",
+          "sourceTag": "feat:greater_weapon_focus"
+        }
+      ]
+    },
+    {
+      "id": "feat:weapon_specialization",
+      "name": "Weapon Specialization",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.YLCvMNeAF9V31m1h",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ChoiceSet",
+          "flag": "weapon",
+          "prompt": "Choose a weapon for Weapon Specialization",
+          "choices": {
+            "query": "weapons"
+          },
+          "adjustName": true,
+          "rollOptionPrefix": "self:weapon-specialization",
+          "eitrGroupUpgrade": true,
+          "label": "Weapon Specialization",
+          "sourceTag": "feat:weapon_specialization"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "weapon-damage",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "item:matches:weapon-specialization"
+          ],
+          "label": "Weapon Specialization (+2 damage)",
+          "sourceTag": "feat:weapon_specialization"
+        }
+      ]
+    },
+    {
+      "id": "feat:greater_weapon_specialization",
+      "name": "Greater Weapon Specialization",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.asmQDyDYTtuXg8b4",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ChoiceSet",
+          "flag": "weapon",
+          "prompt": "Choose a weapon for Greater Weapon Specialization",
+          "choices": {
+            "query": "weapons"
+          },
+          "adjustName": true,
+          "rollOptionPrefix": "self:greater-weapon-specialization",
+          "eitrGroupUpgrade": true,
+          "label": "Greater Weapon Specialization",
+          "sourceTag": "feat:greater_weapon_specialization"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "weapon-damage",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "item:matches:greater-weapon-specialization"
+          ],
+          "label": "Greater Weapon Specialization (+2 damage, stacks)",
+          "sourceTag": "feat:greater_weapon_specialization"
+        }
+      ]
+    },
+    {
+      "id": "feat:dodge",
+      "name": "Dodge",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.JreaiTHdyWFNj3Tb",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "selector": "ac",
+          "value": 1,
+          "bonusType": "dodge",
+          "label": "Dodge (+1 dodge AC)",
+          "sourceTag": "feat:dodge"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "ac",
+          "value": 4,
+          "bonusType": "dodge",
+          "predicate": [
+            "attack:aoo-movement"
+          ],
+          "rulesetScope": "eitr_2021",
+          "label": "Dodge (EitR Mobility +4 dodge AC vs movement AoO)",
+          "sourceTag": "feat:dodge_eitr_mobility"
+        }
+      ]
+    },
+    {
+      "id": "feat:combat_expertise",
+      "name": "Combat Expertise",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.NFxHebU1XhEs5WJh",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "ac",
+          "option": "self:mode:combat-expertise",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "rulesetScope": "paizo_1pp",
+          "label": "Combat Expertise",
+          "sourceTag": "feat:combat_expertise",
+          "mutuallyExclusiveWith": [
+            "self:mode:rage",
+            "self:mode:bloodrage"
+          ]
+        },
+        {
+          "key": "FlatModifier",
+          "selector": [
+            "melee-attack",
+            "cmb"
+          ],
+          "value": "-(1 + floor(@attributes.bab.total / 4))",
+          "bonusType": "penalty",
+          "predicate": [
+            "self:mode:combat-expertise"
+          ],
+          "rulesetScope": "paizo_1pp",
+          "label": "Combat Expertise (attack penalty)",
+          "sourceTag": "feat:combat_expertise"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "ac",
+          "value": "1 + floor(@attributes.bab.total / 4)",
+          "bonusType": "dodge",
+          "predicate": [
+            "self:mode:combat-expertise"
+          ],
+          "rulesetScope": "paizo_1pp",
+          "label": "Combat Expertise (dodge AC)",
+          "sourceTag": "feat:combat_expertise"
         }
       ]
     }

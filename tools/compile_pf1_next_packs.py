@@ -2950,7 +2950,7 @@ def build_curated_feat_templates() -> Dict[str, List[Dict[str, Any]]]:
             {
                 "key": "FlatModifier",
                 "selector": "hp-max",
-                "value": "max(3, @attributes.hd.total)",
+                "value": "max(3, @details.level.value)",
                 "bonusType": "untyped",
                 "label": "Toughness",
                 "sourceTag": "feat:toughness",
@@ -3168,6 +3168,246 @@ def normalize_feat_types(raw_type: str) -> List[str]:
     return out or ["general"]
 
 
+def _normalize_single_proficiency_token(raw: str) -> Optional[str]:
+    """Map a single normalized proficiency noun phrase to canonical `<domain>:<slug>`."""
+    t = raw.strip().lower()
+    t = re.sub(r"^(?:and|or)\s+", "", t).strip()
+    t = re.sub(r"^(?:the|a|an|your|at least one|one|all)\s+", "", t).strip()
+    t = re.sub(r"\s+(?:feat|class feature)$", "", t).strip()
+    t = re.sub(r"[.;:]+$", "", t).strip()
+    if not t:
+        return None
+    # Strip trailing trailing sourcebook tags like `uc`, `apg`, `acg` stuck to parens
+    t = re.sub(r"\s*(?:\b(?:uc|apg|um|acg|crb|arg)\b)$", "", t).strip()
+
+    # Exact canonical armor/shield/weapon category mappings
+    if re.fullmatch(r"(?:selected|chosen)\s+armor", t):
+        return "armor:selected"
+    if re.fullmatch(r"light\s+armor", t):
+        return "armor:light"
+    if re.fullmatch(r"medium\s+armor", t):
+        return "armor:medium"
+    if re.fullmatch(r"heavy\s+armor", t):
+        return "armor:heavy"
+    if t == "armor":
+        return "armor:light"
+
+    if re.fullmatch(r"(?:selected|chosen)\s+shield", t):
+        return "shield:selected"
+    if re.fullmatch(r"tower\s+shields?", t):
+        return "shield:tower"
+    if re.fullmatch(r"bucklers?", t):
+        return "shield:buckler"
+    if re.fullmatch(r"light\s+shields?", t):
+        return "shield:light"
+    if re.fullmatch(r"heavy\s+shields?", t):
+        return "shield:heavy"
+    if re.fullmatch(r"shields?", t):
+        return "shield:standard"
+
+    if re.fullmatch(r"(?:selected|chosen)\s+weapon|weapon", t):
+        return "weapon:selected"
+    if re.fullmatch(r"martial\s+weapons?", t):
+        return "weapon:martial"
+    if re.fullmatch(r"simple\s+weapons?", t):
+        return "weapon:simple"
+    if "deity's favored weapon" in t or "deity favored weapon" in t:
+        return "weapon:deity_favored"
+    if t in ("firearm", "firearms"):
+        return "weapon:firearm"
+    if t in ("siege engine", "siege engines"):
+        return "weapon:siege_engine"
+    if t == "firearm siege engine":
+        return "weapon:firearm_siege_engine"
+    if t in ("crossbow type chosen", "crossbow"):
+        return "weapon:crossbow"
+    if t == "at least one firearm":
+        return "weapon:firearm"
+
+    # Guard against accidental non-proficiency trailing text
+    if len(t) > 40 or any(kw in t for kw in ("ranks", "level", "bonus", "worshiper", "alignment", "size ")):
+        return None
+
+    slug = slugify(t)
+    return f"weapon:{slug}" if slug else None
+
+
+def _parse_proficiency_phrase_group(phrase: str) -> List[Dict[str, Any]]:
+    """
+    Parse a phrase after `proficiency with` / `proficient with` / `proficient in`
+    into canonical `proficiency` (or `any-of` of `proficiency`) PrerequisiteClause nodes.
+    """
+    p = re.sub(r"\s+", " ", phrase.strip().lower()).rstrip(".;:")
+    if not p:
+        return []
+
+    # Handle shared trailing noun: "medium or heavy armor" / "light or heavy shields"
+    m_shared_armor = re.fullmatch(
+        r"(light|medium|heavy)(?:\s*,\s*|\s+or\s+)(light|medium|heavy)\s+armor",
+        p,
+    )
+    if m_shared_armor:
+        return [{
+            "kind": "any-of",
+            "clauses": [
+                {"kind": "proficiency", "proficiency": f"armor:{m_shared_armor.group(1)}"},
+                {"kind": "proficiency", "proficiency": f"armor:{m_shared_armor.group(2)}"},
+            ],
+        }]
+
+    m_shared_shield = re.fullmatch(
+        r"(light|heavy|tower|buckler)(?:\s*,\s*|\s+or\s+)(light|heavy|tower|buckler)(?:\s*,\s*or\s+(light|heavy|tower|buckler))?\s+shields?",
+        p,
+    )
+    if m_shared_shield:
+        opts = [m_shared_shield.group(1), m_shared_shield.group(2)]
+        if m_shared_shield.group(3):
+            opts.append(m_shared_shield.group(3))
+        return [{
+            "kind": "any-of",
+            "clauses": [{"kind": "proficiency", "proficiency": f"shield:{o}"} for o in opts],
+        }]
+
+    # Multi-item Oxford comma "or" list: e.g. "light crossbow, heavy crossbow, or musket"
+    if " or " in p:
+        parts = [x.strip() for x in re.split(r",\s*(?:or\s+)?|\s+or\s+", p) if x.strip()]
+        resolved: List[str] = []
+        for part in parts:
+            tok = _normalize_single_proficiency_token(part)
+            if tok and tok not in resolved:
+                resolved.append(tok)
+        if len(resolved) > 1:
+            return [{
+                "kind": "any-of",
+                "clauses": [{"kind": "proficiency", "proficiency": t} for t in resolved],
+            }]
+        if len(resolved) == 1:
+            return [{"kind": "proficiency", "proficiency": resolved[0]}]
+        return []
+
+    # Conjunction "and": e.g. "bucklers and light shields"
+    if " and " in p:
+        parts = [x.strip() for x in re.split(r",\s*(?:and\s+)?|\s+and\s+", p) if x.strip()]
+        out: List[Dict[str, Any]] = []
+        for part in parts:
+            tok = _normalize_single_proficiency_token(part)
+            if tok:
+                out.append({"kind": "proficiency", "proficiency": tok})
+        return out
+
+    tok = _normalize_single_proficiency_token(p)
+    return [{"kind": "proficiency", "proficiency": tok}] if tok else []
+
+
+def _parse_proficiency_feat_name(raw_pf: str) -> Optional[str]:
+    """Extract canonical proficiency code from a structured proficiency feat name."""
+    s = raw_pf.strip().lower()
+    if s == "light armor proficiency" or s == "armor proficiency, light":
+        return "armor:light"
+    if s == "medium armor proficiency" or s == "armor proficiency, medium":
+        return "armor:medium"
+    if s == "heavy armor proficiency" or s == "armor proficiency, heavy":
+        return "armor:heavy"
+    if s == "tower shield proficiency":
+        return "shield:tower"
+    if s == "shield proficiency":
+        return "shield:standard"
+    m_sh = re.fullmatch(r"shield proficiency\s*\(([^)]+)\)", s)
+    if m_sh:
+        return _normalize_single_proficiency_token(m_sh.group(1))
+    if s == "martial weapon proficiency":
+        return "weapon:martial"
+    if s == "simple weapon proficiency":
+        return "weapon:simple"
+    m_wp = re.fullmatch(r"(?:exotic|martial|simple)?\s*weapon proficiency\s*\(([^)]+)\)", s)
+    if m_wp:
+        return _normalize_single_proficiency_token(m_wp.group(1))
+    return None
+
+
+def parse_textual_proficiencies(prereq_text: str, prereq_feats: Sequence[str]) -> List[Dict[str, Any]]:
+    """
+    Generalized Stage 2A proficiency-clause parser covering:
+    - `proficiency with ...` / `proficient with ...` / `proficient in ...`
+    - `<light|medium|heavy> armor proficiency` / `<tower >shield proficiency`
+    - multi-item `or` lists (including across commas like "light crossbow, heavy crossbow, or musket")
+    - structured proficiency prerequisite feat entries (`Shield Proficiency`, `Exotic Weapon Proficiency (...)`, etc.)
+    """
+    out: List[Dict[str, Any]] = []
+    seen_codes: Set[str] = set()
+    seen_sigs: Set[str] = set()
+
+    def add_node(node: Dict[str, Any]) -> None:
+        sig = json.dumps(node, sort_keys=True, separators=(",", ":"))
+        if sig in seen_sigs:
+            return
+        seen_sigs.add(sig)
+        if node.get("kind") == "proficiency":
+            code = str(node["proficiency"])
+            if code in seen_codes:
+                return
+            seen_codes.add(code)
+        out.append(node)
+
+    ptxt = re.sub(r"\s+", " ", (prereq_text or "").lower()).strip().rstrip(".")
+
+    # 1. Special full-list pattern: "proficiency with A, B, or C" (spanning commas before next `;` or `.`)
+    for seg in [s.strip() for s in re.split(r";+", ptxt) if s.strip()]:
+        m_list = re.search(
+            r"\bproficien(?:t|cy)\s+(?:with|in)\s+([^;]+?)(?=$|,\s*(?:size|base attack|str|dex|con|int|wis|cha|dazzling|greater|shatter|point-blank|perform|sleight|worshiper|urdefhan|hobgoblin|gnome|fighter|monk|gunslinger|alchemist|ability|character|improved|two-weapon|combat|endurance|great|iron|enhanced|alertness|dodge|mobility|shot|spring|swift|saving|bodyguard|lucky|acrobatics|knowledge|profession|channel|spell|weapon focus|armor focus|shield focus)\b)",
+            seg,
+        )
+        if m_list:
+            cand = m_list.group(1).strip().rstrip(",")
+            # Only treat as a multi-item comma-or list if it genuinely contains ", " + " or "
+            if "," in cand and " or " in cand:
+                for node in _parse_proficiency_phrase_group(cand):
+                    add_node(node)
+                continue
+
+        # 2. Clause-by-clause extraction split on commas
+        for clause in [c.strip() for c in seg.split(",") if c.strip()]:
+            m_with = re.search(r"\bproficien(?:t|cy)\s+(?:with|in)\s+(.+)$", clause)
+            if m_with:
+                for node in _parse_proficiency_phrase_group(m_with.group(1)):
+                    add_node(node)
+                continue
+            if re.search(r"\bheavy\s+armor\s+proficiency\b", clause):
+                add_node({"kind": "proficiency", "proficiency": "armor:heavy"})
+            elif re.search(r"\bmedium\s+armor\s+proficiency\b", clause):
+                add_node({"kind": "proficiency", "proficiency": "armor:medium"})
+            elif re.search(r"\blight\s+armor\s+proficiency\b", clause):
+                add_node({"kind": "proficiency", "proficiency": "armor:light"})
+            if re.search(r"\btower\s+shield\s+proficiency\b(?!\s*\()", clause):
+                add_node({"kind": "proficiency", "proficiency": "shield:tower"})
+            elif re.search(r"\bshield\s+proficiency\b(?!\s*\()", clause):
+                add_node({"kind": "proficiency", "proficiency": "shield:standard"})
+
+    # 3. Structured proficiency feats in prereq_feats (covers Shield Focus, Net Adept, Aldori feats, etc.)
+    for raw_pf in prereq_feats:
+        s_pf = str(raw_pf).strip()
+        if not s_pf:
+            continue
+        if "|" in s_pf:
+            alts = [_parse_proficiency_feat_name(a) for a in s_pf.split("|")]
+            alts_clean = [a for a in alts if a]
+            if len(alts_clean) > 1:
+                # Only add if none of the alternatives are already covered
+                if not any(a in seen_codes for a in alts_clean):
+                    add_node({
+                        "kind": "any-of",
+                        "clauses": [{"kind": "proficiency", "proficiency": a} for a in alts_clean],
+                    })
+            elif len(alts_clean) == 1:
+                add_node({"kind": "proficiency", "proficiency": alts_clean[0]})
+        else:
+            code = _parse_proficiency_feat_name(s_pf)
+            if code:
+                add_node({"kind": "proficiency", "proficiency": code})
+
+    return out
+
+
 def parse_feat_prerequisites(
     name: str,
     bab: int,
@@ -3353,17 +3593,9 @@ def parse_feat_prerequisites(
             if allowed and 0 < len(allowed) < len(ALIGN_ALL):
                 push({"kind": "alignment", "requirement": seg})
 
-    # Explicit armor/shield/weapon proficiencies
-    if "heavy armor proficiency" in ptxt and not any(c.get("featId") == "feat:heavy_armor_proficiency" for c in clauses):
-        push({"kind": "proficiency", "proficiency": "heavy_armor"})
-    elif "medium armor proficiency" in ptxt and not any(c.get("featId") == "feat:medium_armor_proficiency" for c in clauses):
-        push({"kind": "proficiency", "proficiency": "medium_armor"})
-    elif "light armor proficiency" in ptxt and not any(c.get("featId") == "feat:light_armor_proficiency" for c in clauses):
-        push({"kind": "proficiency", "proficiency": "light_armor"})
-    if "tower shield proficiency" in ptxt and not any(c.get("featId") == "feat:tower_shield_proficiency" for c in clauses):
-        push({"kind": "proficiency", "proficiency": "tower_shield"})
-    elif "shield proficiency" in ptxt and not any(c.get("featId") == "feat:shield_proficiency" for c in clauses):
-        push({"kind": "proficiency", "proficiency": "shield"})
+    # Shape 5: Generalized weapon / armor / shield proficiency prerequisites
+    for prof_node in parse_textual_proficiencies(prereq_text, prereq_feats):
+        push(prof_node)
 
     return clauses, caster_level_min
 
@@ -5477,6 +5709,35 @@ def compile_all(
     archetypes_pack, archetypes_cov = compile_archetypes_pack(ir_dir, class_ability_uuid_by_norm)
     eitr_pack, eitr_cov = compile_eitr_manifest(eitr_raw)
 
+    # Stage 2F: Compile Class Abilities (`compiled_class_abilities.json`)
+    tools_dir_str = str(Path(__file__).resolve().parent)
+    if tools_dir_str not in sys.path:
+        sys.path.insert(0, tools_dir_str)
+    from compile_class_abilities import (
+        DEFAULT_CURATED_PATH as DEFAULT_CURATED_CLASS_ABILITIES_PATH,
+        compile_class_abilities,
+    )
+
+    class_abilities_out = out_dir / "compiled_class_abilities.json"
+    class_abilities_pack = compile_class_abilities(
+        packs_dir=core_packs_dir / "class-abilities",
+        feats_dir=core_packs_dir / "feats",
+        curated_path=DEFAULT_CURATED_CLASS_ABILITIES_PATH,
+        out_path=class_abilities_out,
+    )
+    class_abilities_cov = {
+        "totalYamlFiles": class_abilities_pack["totalYamlFiles"],
+        "folderDocsSkipped": class_abilities_pack["folderDocsSkipped"],
+        "totalScanned": class_abilities_pack["totalScanned"],
+        "compiledCount": class_abilities_pack["compiledCount"],
+        "curatedApplied": class_abilities_pack["curatedApplied"],
+        "wasProseOnlyCount": class_abilities_pack["wasProseOnlyCount"],
+        "totalRuleElements": class_abilities_pack["totalRuleElements"],
+        "ruleTypeCounts": class_abilities_pack["ruleTypeCounts"],
+        "byAbilityType": class_abilities_pack["byAbilityType"],
+        "validationErrors": 0,
+    }
+
     # ------------------------------------------------------------------
     # Stage 5 (pre-gate merge if curated overrides exist)
     # ------------------------------------------------------------------
@@ -5515,6 +5776,16 @@ def compile_all(
             if errs:
                 invalid_rules.append(f"{fname}:{r.get('sourceTag', r.get('label', '?'))}: {errs}")
 
+    # Validate Stage 2F class abilities pack through the same Stage 3 gate (keeping its exact indent=2 file)
+    ca_fname = "compiled_class_abilities.json"
+    dangling_pf1_refs.extend(check_dangling_pf1_uuids(class_abilities_pack, ca_fname))
+    for r in collect_all_rules_recursive(class_abilities_pack):
+        total_rules_validated += 1
+        global_rule_key_counts[r["key"]] += 1
+        errs = validate_rule_element_py(r)
+        if errs:
+            invalid_rules.append(f"{ca_fname}:{r.get('sourceTag', r.get('label', '?'))}: {errs}")
+
     if invalid_rules:
         raise RuntimeError(f"Stage 3 schema gate failed with {len(invalid_rules)} invalid rules: {invalid_rules[:5]}")
     if dangling_pf1_refs:
@@ -5533,6 +5804,7 @@ def compile_all(
     file_sizes: Dict[str, int] = {}
     for fname, pack_data in all_packs.items():
         file_sizes[fname] = write_compact_json(out_dir / fname, pack_data)
+    file_sizes[ca_fname] = class_abilities_out.stat().st_size
 
     manifest_obj = {
         "schemaVersion": SCHEMA_VERSION,
@@ -5549,6 +5821,8 @@ def compile_all(
             "traitEntries": traits_pack["compiledTraitsCount"],
             "racialTraitEntries": traits_pack["compiledRacialTraitsCount"],
             "archetypes": archetypes_pack["totalCount"],
+            "classAbilities": class_abilities_pack["compiledCount"],
+            "classAbilityCuratedApplied": class_abilities_pack["curatedApplied"],
             "eitrFeatsCovered": eitr_pack["totalFeatsCovered"],
             "totalValidatedRuleElements": total_rules_validated,
             "invalidRuleElements": 0,
@@ -5587,6 +5861,7 @@ def compile_all(
             "itemsFeatsBuffs": items_cov,
             "traitsAndRacialTraits": traits_cov,
             "archetypes": archetypes_cov,
+            "classAbilities": class_abilities_cov,
             "eitr2021": eitr_cov,
         },
         "outputFileSizesBytes": dict(sorted(file_sizes.items())),
@@ -5625,6 +5900,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     print(f"  Primary Backlog (I/F/B) : {dom['itemsFeatsBuffs']['primaryProseOnlyAutomated']}/{dom['itemsFeatsBuffs']['primaryProseOnlyBacklog']} prose-only ({dom['itemsFeatsBuffs']['primaryProseOnlyAutomationPct']}%) | {dom['itemsFeatsBuffs']['overallAutomatedDocs']}/{dom['itemsFeatsBuffs']['totalDocs']} overall ({dom['itemsFeatsBuffs']['overallAutomationPct']}%)")
     print(f"  Traits / Racial Traits  : {dom['traitsAndRacialTraits']['compiledTraits']} traits ({dom['traitsAndRacialTraits']['traitsAutomationPct']}%) | {dom['traitsAndRacialTraits']['compiledRacialTraits']} racial traits ({dom['traitsAndRacialTraits']['racialTraitsAutomationPct']}%)")
     print(f"  Archetypes              : {dom['archetypes']['totalArchetypes']} compiled ({dom['archetypes']['delayedFeaturesCompiled']} delayed features)")
+    print(f"  Class Abilities         : {dom['classAbilities']['compiledCount']} compiled ({dom['classAbilities']['curatedApplied']} curated, {dom['classAbilities']['totalRuleElements']} rules)")
     print(f"  EitR 2021 Overrides     : {dom['eitr2021']['totalFeatsCovered']} feats ({dom['eitr2021']['weaponGroupUpgradesCount']} weapon-group upgrades, {dom['eitr2021']['removedFeatsCount']} removed)")
     print(f"  Validated Rule Elements : {report['validationGate']['totalRuleElementsValidated']} (0 invalid, 0 dangling pf1 UUIDs)")
     print(f"  Semantic Parity Checks  : {report['semanticParityGate']['passed']}/{report['semanticParityGate']['total']} passed")

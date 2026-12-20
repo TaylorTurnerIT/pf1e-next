@@ -34,6 +34,7 @@ import {
   setDefaultCompiledRuleIndex,
   toFeatDefinition,
   type CompiledArchetypeRulesPack,
+  type CompiledClassAbilitiesPack,
   type CompiledEitrOverridesManifest,
   type CompiledFeatsPrereqsPack,
   type CompiledItemRulesPack,
@@ -100,6 +101,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
   let itemsPack: CompiledItemRulesPack;
   let traitsPack: CompiledTraitRulesPack;
   let archetypesPack: CompiledArchetypeRulesPack;
+  let classAbilitiesPack: CompiledClassAbilitiesPack;
   let eitrPack: CompiledEitrOverridesManifest;
   let manifest: CompiledOverridesManifest;
   let coverageReport: Record<string, any>;
@@ -122,6 +124,9 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
     archetypesPack = readJson<CompiledArchetypeRulesPack>(
       path.join(OVERRIDES_DIR, COMPILED_PACK_FILENAMES.archetypeRules),
     );
+    classAbilitiesPack = readJson<CompiledClassAbilitiesPack>(
+      path.join(OVERRIDES_DIR, COMPILED_PACK_FILENAMES.classAbilities),
+    );
     eitrPack = readJson<CompiledEitrOverridesManifest>(
       path.join(OVERRIDES_DIR, COMPILED_PACK_FILENAMES.eitrOverrides),
     );
@@ -136,6 +141,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       itemRules: itemsPack,
       traitRules: traitsPack,
       archetypeRules: archetypesPack,
+      classAbilities: classAbilitiesPack,
       eitrOverrides: eitrPack,
       manifest,
     };
@@ -150,6 +156,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       [COMPILED_PACK_FILENAMES.itemRules, itemsPack],
       [COMPILED_PACK_FILENAMES.traitRules, traitsPack],
       [COMPILED_PACK_FILENAMES.archetypeRules, archetypesPack],
+      [COMPILED_PACK_FILENAMES.classAbilities, classAbilitiesPack],
       [COMPILED_PACK_FILENAMES.eitrOverrides, eitrPack],
     ];
 
@@ -187,6 +194,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       itemsPack,
       traitsPack,
       archetypesPack,
+      classAbilitiesPack,
       eitrPack,
       manifest,
     };
@@ -199,6 +207,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
     expect(itemsPack.original_book_verified).toBe(false);
     expect(traitsPack.original_book_verified).toBe(false);
     expect(archetypesPack.original_book_verified).toBe(false);
+    expect(classAbilitiesPack.original_book_verified).toBe(false);
     expect(eitrPack.original_book_verified).toBe(false);
     expect(manifest.original_book_verified).toBe(false);
     expect(coverageReport.original_book_verified).toBe(false);
@@ -501,9 +510,10 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       "systems/pf1-next/packs/next-overrides",
       mockFetch,
     );
-    expect(fetchedUrls).toHaveLength(7);
+    expect(fetchedUrls).toHaveLength(8);
     expect(fetchedUrls[0]).toContain("systems/pf1-next/packs/next-overrides/");
     expect(loadedFromUrl.getStats().archetypeCount).toBe(67);
+    expect(loadedFromUrl.getStats().classAbilityCount).toBe(classAbilitiesPack.compiledCount);
     expect(loadedFromUrl.getEitrOverrides()?.totalFeatsCovered).toBe(187);
 
     // Cleanly restores default singleton state

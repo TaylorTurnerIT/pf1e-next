@@ -18,6 +18,7 @@
 import {
   EITR_REMOVED_FEAT_IDS,
   computeAutoGrantedProficienciesAndFeats,
+  hasCanonicalProficiency,
   isEitrUniversalPrereqSatisfied,
   normalizeClassTag,
   normalizeFeatId,
@@ -29,6 +30,7 @@ import {
   type PF1Alignment,
   type PrerequisiteClause,
   type ProficiencyKind,
+  type ProficiencyRequirementCode,
 } from "../../engine/prerequisite-dag";
 import {
   ABILITY_KEYS,
@@ -241,7 +243,7 @@ const SKILL_ABBR_TO_NAME: Readonly<Record<string, string>> = Object.freeze({
 
 const ALIGNMENT_PARSE_CACHE = new Map<string, ReadonlySet<PF1Alignment>>();
 
-const PROFICIENCY_LABELS: Readonly<Record<ProficiencyKind, string>> = Object.freeze({
+const PROFICIENCY_LABELS: Readonly<Partial<Record<ProficiencyRequirementCode, string>>> = Object.freeze({
   simple_weapons: "Simple Weapons",
   martial_weapons: "Martial Weapons",
   light_armor: "Light Armor",
@@ -365,7 +367,8 @@ interface PreparedPrereqContext {
   readonly autoGrantedFeats: ReadonlySet<string>;
   readonly ownedFeats: ReadonlySet<string>;
   readonly activeFeatures: ReadonlySet<string>;
-  readonly proficiencies: ReadonlySet<ProficiencyKind>;
+  readonly proficiencies: ReadonlySet<ProficiencyRequirementCode>;
+  readonly actorState: ActorPrerequisiteState;
   readonly maxSpellArcane: number;
   readonly maxSpellDivine: number;
   readonly maxSpellPsychic: number;
@@ -413,7 +416,7 @@ function preparePrereqContext(
   }
 
   const autoGrant = computeAutoGrantedProficienciesAndFeats(classLevels, archIds);
-  const profs = new Set<ProficiencyKind>(autoGrant.proficiencies);
+  const profs = new Set<ProficiencyRequirementCode>(autoGrant.proficiencies);
   if (snapshot.extraProficiencies) {
     for (const ep of snapshot.extraProficiencies) {
       profs.add(ep);
@@ -456,6 +459,8 @@ function preparePrereqContext(
     profs.add("buckler");
   } else if (ownedFeats.has("feat:shield_proficiency")) {
     profs.add("shield");
+    profs.add("buckler");
+  } else if (ownedFeats.has("feat:shield_proficiency_buckler")) {
     profs.add("buckler");
   }
   if (ownedFeats.has("feat:martial_weapon_proficiency")) {
@@ -513,10 +518,29 @@ function preparePrereqContext(
   const maxSpellPsychic = Math.max(0, Number(snapshot.maxSpellLevelByTradition?.psychic ?? 0));
   const maxSpellAny = Math.max(maxSpellArcane, maxSpellDivine, maxSpellPsychic);
 
-  return {
+  const actorState: ActorPrerequisiteState = {
     rulesetVariant,
     characterLevel: Math.max(1, Math.trunc(Number(snapshot.characterLevel) || 1)),
     bab: Math.trunc(Number(snapshot.bab) || 0),
+    alignment: snapshot.alignment,
+    abilities: snapshot.abilities,
+    classLevels,
+    ...(snapshot.effectiveClassLevels !== undefined ? { effectiveClassLevels: snapshot.effectiveClassLevels } : {}),
+    skillRanks: snapshot.skillRanks,
+    ownedFeats: snapshot.ownedFeats,
+    ...(snapshot.baseClassFeatures !== undefined ? { baseClassFeatures: snapshot.baseClassFeatures } : {}),
+    ...(snapshot.archetypes !== undefined ? { archetypes: snapshot.archetypes } : {}),
+    ...(snapshot.archetypeIds !== undefined ? { archetypeIds: snapshot.archetypeIds } : {}),
+    ...(snapshot.extraClassFeatures !== undefined ? { extraClassFeatures: snapshot.extraClassFeatures } : {}),
+    ...(snapshot.extraProficiencies !== undefined ? { extraProficiencies: snapshot.extraProficiencies } : {}),
+    ...(snapshot.maxSpellLevelByTradition !== undefined ? { maxSpellLevelByTradition: snapshot.maxSpellLevelByTradition } : {}),
+    ...(snapshot.casterLevel !== undefined ? { casterLevel: snapshot.casterLevel } : {}),
+  };
+
+  return {
+    rulesetVariant,
+    characterLevel: actorState.characterLevel,
+    bab: actorState.bab,
     alignment: snapshot.alignment,
     abilities: snapshot.abilities,
     effectiveClassLevels,
@@ -526,6 +550,7 @@ function preparePrereqContext(
     ownedFeats,
     activeFeatures,
     proficiencies: profs,
+    actorState,
     maxSpellArcane,
     maxSpellDivine,
     maxSpellPsychic,
@@ -555,6 +580,19 @@ function evaluateClauseFast(clause: PrerequisiteClause, ctx: PreparedPrereqConte
     case "feat": {
       const normFeat = fastNormalizeFeatId(clause.featId);
       if (ctx.ownedFeats.has(normFeat)) return true;
+      if (
+        normFeat === "feat:weapon_proficiency_crossbow_type_chosen" &&
+        hasCanonicalProficiency("weapon:crossbow", ctx.actorState, ctx.proficiencies, ctx.ownedFeats)
+      ) {
+        return true;
+      }
+      if (
+        (normFeat === "feat:exotic_weapon_proficiency_firearm" ||
+          normFeat === "feat:exotic_weapon_proficiency_firearms") &&
+        hasCanonicalProficiency("weapon:firearm", ctx.actorState, ctx.proficiencies, ctx.ownedFeats)
+      ) {
+        return true;
+      }
       return (
         ctx.rulesetVariant === "eitr_2021" &&
         isEitrUniversalPrereqSatisfied(ctx.bab, normFeat)
@@ -569,7 +607,7 @@ function evaluateClauseFast(clause: PrerequisiteClause, ctx: PreparedPrereqConte
       return colonIdx >= 0 && ctx.activeFeatures.has(norm.slice(colonIdx + 1));
     }
     case "proficiency":
-      return ctx.proficiencies.has(clause.proficiency);
+      return hasCanonicalProficiency(clause.proficiency, ctx.actorState, ctx.proficiencies, ctx.ownedFeats);
     case "alignment":
       return getCachedAlignmentSet(clause.requirement).has(ctx.alignment);
     case "spell-level": {

@@ -672,7 +672,7 @@ describe("planActorItemMaterialization deduplication", () => {
 });
 
 describe("auditCompendiumAvailability diagnostics", () => {
-  it("reports all 9,266 missing pf-content bindings when runtime packs are empty", () => {
+  it("reports all 9,273 missing pf-content bindings when runtime packs are empty", () => {
     const audit = auditCompendiumAvailability([], fullIndex);
 
     expect(audit.pfContentActive).toBe(false);
@@ -680,9 +680,9 @@ describe("auditCompendiumAvailability diagnostics", () => {
     expect(audit.nativeCount).toBe(0);
     expect(audit.companionCount).toBe(0);
     expect(audit.syntheticCount).toBe(audit.totalBindings);
-    expect(audit.missingPfContentBindings).toBe(9266);
+    expect(audit.missingPfContentBindings).toBe(9273);
     expect(audit.original_book_verified).toBe(false);
-    expect(audit.summary).toContain("9266 missing pf-content bindings");
+    expect(audit.summary).toContain("9273 missing pf-content bindings");
   });
 
   it("classifies native packs accurately without cross-category name leakage", () => {
