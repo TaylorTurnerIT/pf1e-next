@@ -1,3 +1,5 @@
+import * as PF1CONST from "../../const.mjs";
+
 const { api } = foundry.applications;
 
 /**
@@ -198,7 +200,7 @@ export class CampaignSetup extends api.HandlebarsApplicationMixin(api.Applicatio
     formData = foundry.utils.expandObject(formData.object);
 
     /** @type {pf1.applications.settings.HealthConfigModel} */
-    const health = game.settings.get("pf1", "healthConfig").toObject();
+    const health = game.settings.get(PF1CONST.SYSTEM_ID, "healthConfig").toObject();
     health.pc.rules.woundThresholds = formData.health.woundThresholds;
     health.pc.rules.woundsAndVigor = formData.health.woundsAndVigor ?? false;
     health.npc.rules.woundThresholds = formData.health.woundThresholds;
@@ -212,9 +214,9 @@ export class CampaignSetup extends api.HandlebarsApplicationMixin(api.Applicatio
     health.maximized = 1;
     health.rounding = "down";
 
-    const pHP = game.settings.set("pf1", "healthConfig", health);
+    const pHP = game.settings.set(PF1CONST.SYSTEM_ID, "healthConfig", health);
 
-    const experience = game.settings.get("pf1", "experienceConfig").toObject();
+    const experience = game.settings.get(PF1CONST.SYSTEM_ID, "experienceConfig").toObject();
     if (formData.experience === "disabled") {
       experience.disable = true;
     }
@@ -222,10 +224,10 @@ export class CampaignSetup extends api.HandlebarsApplicationMixin(api.Applicatio
       experience.disable = false;
       experience.track = formData.experience;
     }
-    const pXP = game.settings.set("pf1", "experienceConfig", experience);
+    const pXP = game.settings.set(PF1CONST.SYSTEM_ID, "experienceConfig", experience);
 
-    const pAE = game.settings.set("pf1", "unchainedActionEconomy", formData.optional.revisedActionEconomy);
-    const pFBB = game.settings.set("pf1", "useFractionalBaseBonuses", formData.optional.fractionalBaseBonuses);
+    const pAE = game.settings.set(PF1CONST.SYSTEM_ID, "unchainedActionEconomy", formData.optional.revisedActionEconomy);
+    const pFBB = game.settings.set(PF1CONST.SYSTEM_ID, "useFractionalBaseBonuses", formData.optional.fractionalBaseBonuses);
 
     const skPreset = pf1.config.skillPresets[formData.optional.skills];
     const skillConfig = {
@@ -234,19 +236,19 @@ export class CampaignSetup extends api.HandlebarsApplicationMixin(api.Applicatio
       consolidated: skPreset.consolidated ?? false,
       sets: skPreset.sets ?? false,
     };
-    const pSP = game.settings.set("pf1", "skills", skillConfig);
+    const pSP = game.settings.set(PF1CONST.SYSTEM_ID, "skills", skillConfig);
 
-    const pU = game.settings.set("pf1", "units", formData.systemOfUnits);
-    const pOIR = game.settings.set("pf1", "obscureInlineRolls", formData.options.obfuscateRolls);
-    const pODC = game.settings.set("pf1", "obscureSaveDCs", formData.options.obfuscateDCs);
+    const pU = game.settings.set(PF1CONST.SYSTEM_ID, "units", formData.systemOfUnits);
+    const pOIR = game.settings.set(PF1CONST.SYSTEM_ID, "obscureInlineRolls", formData.options.obfuscateRolls);
+    const pODC = game.settings.set(PF1CONST.SYSTEM_ID, "obscureSaveDCs", formData.options.obfuscateDCs);
 
-    const pCW = game.settings.set("pf1", "coinWeight", formData.weightlessCurrency ? 0 : game.settings.settings.get("pf1.coinWeight").default);
+    const pCW = game.settings.set(PF1CONST.SYSTEM_ID, "coinWeight", formData.weightlessCurrency ? 0 : game.settings.settings.get(`${PF1CONST.SYSTEM_ID}.coinWeight`).default);
 
     await Promise.all([pHP, pXP, pAE, pFBB, pSP, pU, pOIR, pODC, pCW]);
 
     await this._doEvent(this._onSave, { async: true, handlerArgs: [formData], eventName: "save" });
 
-    await game.settings.set("pf1", "firstLaunch", false);
+    await game.settings.set(PF1CONST.SYSTEM_ID, "firstLaunch", false);
 
     console.debug("PF1 | Campaign configured.");
 
@@ -268,7 +270,7 @@ export class CampaignSetup extends api.HandlebarsApplicationMixin(api.Applicatio
    * @param {HTMLElement} target
    */
   static #onDismiss(event, target) {
-    game.settings.set("pf1", "firstLaunch", false);
+    game.settings.set(PF1CONST.SYSTEM_ID, "firstLaunch", false);
     console.debug("PF1 | Campaign setup dismissed.");
     this.close({ force: true });
   }

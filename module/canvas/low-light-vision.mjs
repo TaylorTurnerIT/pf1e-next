@@ -4,6 +4,8 @@
  * @param {AmbientLightConfig} app - The LightConfig app
  * @param {HTMLElement} html - The application HTML element
  */
+import * as PF1CONST from "../const.mjs";
+
 export function addLowLightVisionToLightConfig(app, html) {
   /** @type {AmbientLightDocument} */
   const light = app.document;
@@ -80,7 +82,7 @@ export const LLVMixin = (Base) =>
       const token = this.object?.document;
       if (token && !hasSystemVision(token)) return result;
 
-      const requiresSelection = game.user.isGM || game.settings.get("pf1", "lowLightVisionMode");
+      const requiresSelection = game.user.isGM || game.settings.get(PF1CONST.SYSTEM_ID, "lowLightVisionMode");
       const relevantTokens = canvas.tokens.placeables.filter((token) => {
         const tokenDoc = token.document;
         return (

@@ -544,9 +544,9 @@ export class TacticalOverlayController {
     if (this.#altHeld) return true;
     const settings = this.#runtime.game?.settings;
     if (!settings) return false;
-    if (settings.settings && !settings.settings.has("pf1.tacticalOverlaysEnabled")) return false;
+    if (settings.settings && !settings.settings.has("pf1-next.tacticalOverlaysEnabled")) return false;
     try {
-      return Boolean(settings.get("pf1", "tacticalOverlaysEnabled"));
+      return Boolean(settings.get("pf1-next", "tacticalOverlaysEnabled"));
     } catch {
       return false;
     }

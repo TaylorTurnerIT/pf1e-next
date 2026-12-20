@@ -8,6 +8,8 @@
  * @param {PointerEvent} event - Triggering event
  * @param {HTMLElement} target - Button
  */
+import * as PF1CONST from "../../const.mjs";
+
 function onOpenCompendiumBrowser(event, target) {
   event.preventDefault();
 
@@ -63,14 +65,14 @@ function toggleCompendiumVisibility(html, entries) {
       icon: '<i class="fa-solid fa-low-vision"></i>',
       visible: (li) => {
         const { pack: packId } = li.dataset;
-        const hidden = new Set(game.settings.get("pf1", "hiddenCompendiums"));
+        const hidden = new Set(game.settings.get(PF1CONST.SYSTEM_ID, "hiddenCompendiums"));
         return !hidden.has(packId);
       },
       onClick: (event, li) => {
         const { pack: packId } = li.dataset;
-        const hidden = new Set(game.settings.get("pf1", "hiddenCompendiums"));
+        const hidden = new Set(game.settings.get(PF1CONST.SYSTEM_ID, "hiddenCompendiums"));
         hidden.add(packId);
-        game.settings.set("pf1", "hiddenCompendiums", [...hidden]);
+        game.settings.set(PF1CONST.SYSTEM_ID, "hiddenCompendiums", [...hidden]);
       },
     },
     {
@@ -78,14 +80,14 @@ function toggleCompendiumVisibility(html, entries) {
       icon: '<i class="fa-solid fa-eye"></i>',
       visible: (li) => {
         const { pack: packId } = li.dataset;
-        const hidden = new Set(game.settings.get("pf1", "hiddenCompendiums"));
+        const hidden = new Set(game.settings.get(PF1CONST.SYSTEM_ID, "hiddenCompendiums"));
         return hidden.has(packId);
       },
       onClick: (event, li) => {
         const { pack: packId } = li.dataset;
-        const hidden = new Set(game.settings.get("pf1", "hiddenCompendiums"));
+        const hidden = new Set(game.settings.get(PF1CONST.SYSTEM_ID, "hiddenCompendiums"));
         hidden.delete(packId);
-        game.settings.set("pf1", "hiddenCompendiums", [...hidden]);
+        game.settings.set(PF1CONST.SYSTEM_ID, "hiddenCompendiums", [...hidden]);
       },
     },
   );
@@ -98,7 +100,7 @@ function toggleCompendiumVisibility(html, entries) {
  * @param {HTMLElement} html
  */
 function displayCompendiumVisibility(app, html) {
-  const hiddenPacks = game.settings.get("pf1", "hiddenCompendiums");
+  const hiddenPacks = game.settings.get(PF1CONST.SYSTEM_ID, "hiddenCompendiums");
 
   for (const li of html.querySelectorAll("li[data-pack]")) {
     const { pack: packId } = li.dataset;

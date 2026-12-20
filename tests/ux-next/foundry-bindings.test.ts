@@ -797,7 +797,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
         users: { activeGM: { isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] },
         messages: Object.assign(storedMessages, { contents: storedMessages }),
         settings: {
-          settings: new Set(["pf1.gmAttackSnapshots"]),
+          settings: new Set(["pf1-next.gmAttackSnapshots"]),
           get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? gmClientStore : undefined),
           set: gmSettingsSet,
         },
@@ -1440,7 +1440,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
         users: { activeGM: { isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] },
         messages: [],
         settings: {
-          settings: new Set(["pf1.gmAttackSnapshots"]),
+          settings: new Set(["pf1-next.gmAttackSnapshots"]),
           get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? gmClientStore : undefined),
           set: gmSettingsSet,
         },
@@ -1497,7 +1497,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
         users: { activeGM: { isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] },
         messages: [],
         settings: {
-          settings: new Set(["pf1.gmAttackSnapshots"]),
+          settings: new Set(["pf1-next.gmAttackSnapshots"]),
           get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? gmClientStore : undefined),
           set: gmSettingsSet,
         },
@@ -1546,7 +1546,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
         users: { activeGM: { isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] },
         messages: [],
         settings: {
-          settings: new Set(["pf1.gmAttackSnapshots"]),
+          settings: new Set(["pf1-next.gmAttackSnapshots"]),
           get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? gmClientStore : undefined),
           set: gmSettingsSet,
         },
@@ -1607,7 +1607,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
         users: { activeGM: { isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] },
         messages: [],
         settings: {
-          settings: new Set(["pf1.gmAttackSnapshots"]),
+          settings: new Set(["pf1-next.gmAttackSnapshots"]),
           get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? gmClientStore : undefined),
           set: vi.fn(async (_ns: string, key: string, val: unknown) => {
             if (key === "gmAttackSnapshots") gmClientStore = val as Record<string, any>;
@@ -1707,7 +1707,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
         users: { activeGM: { isSelf: true } },
         messages: [],
         settings: {
-          settings: new Set(["pf1.gmAttackSnapshots"]),
+          settings: new Set(["pf1-next.gmAttackSnapshots"]),
           get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? gmClientStore : undefined),
           set: setSpy,
         },
@@ -2141,7 +2141,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
         users: { activeGM: { isSelf: true } },
         messages: [],
         settings: {
-          settings: new Set(["pf1.gmAttackSnapshots"]),
+          settings: new Set(["pf1-next.gmAttackSnapshots"]),
           get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? gmClientStore : undefined),
           set: async (_ns: string, key: string, val: unknown) => {
             if (key === "gmAttackSnapshots") gmClientStore = val as Record<string, any>;
@@ -2287,7 +2287,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
         users: { activeGM: { id: "gm-1", isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] },
         messages: { contents: messages },
         settings: {
-          settings: new Set(["pf1.gmAttackSnapshots"]),
+          settings: new Set(["pf1-next.gmAttackSnapshots"]),
           get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? gmClientStore : undefined),
           set: async (_ns: string, key: string, val: unknown) => {
             if (key === "gmAttackSnapshots") gmClientStore = val as Record<string, any>;
@@ -2677,7 +2677,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
         users: { activeGM: { isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] },
         messages: [],
         settings: {
-          settings: new Set(["pf1.gmAttackSnapshots"]),
+          settings: new Set(["pf1-next.gmAttackSnapshots"]),
           get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? gmClientStore : undefined),
           set: vi.fn(async (_ns: string, key: string, val: unknown) => {
             setCalls += 1;
@@ -3392,7 +3392,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
         users: { activeGM: { isSelf: true } },
         messages: { contents: [] },
         settings: {
-          settings: new Set(["pf1.gmAttackSnapshots"]),
+          settings: new Set(["pf1-next.gmAttackSnapshots"]),
           get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? gmClientStore : undefined),
           set: async (_ns: string, key: string, val: unknown) => {
             if (key === "gmAttackSnapshots") gmClientStore = val as Record<string, any>;
@@ -3482,7 +3482,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
         users: { activeGM: { isSelf: true } },
         messages: { contents: [] },
         settings: {
-          settings: new Set(["pf1.gmAttackSnapshots"]),
+          settings: new Set(["pf1-next.gmAttackSnapshots"]),
           get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? storedSnapshots : undefined),
           set: setSettingSpy,
         },
@@ -3639,7 +3639,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
           get: (id: string) => (id === "msg-spell-1" ? spellMessage : null),
         },
         settings: {
-          settings: new Set(["pf1.gmAttackSnapshots"]),
+          settings: new Set(["pf1-next.gmAttackSnapshots"]),
           get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? storedSnapshots : "gm-only"),
           set: vi.fn(async (_ns: string, _key: string, val: Record<string, unknown>) => {
             Object.assign(storedSnapshots, val);
@@ -3825,7 +3825,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
         },
         messages: { contents: [spellMsg], get: (id: string) => (id === "msg-concurrent-1" ? spellMsg : null) },
         settings: {
-          settings: new Set(["pf1.gmAttackSnapshots"]),
+          settings: new Set(["pf1-next.gmAttackSnapshots"]),
           get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? storedSnapshots : "gm-only"),
           set: vi.fn(async (_ns: string, _key: string, val: Record<string, unknown>) => {
             Object.assign(storedSnapshots, val);
@@ -4085,7 +4085,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
         users: { activeGM: { isSelf: true } },
         messages: { contents: [replayMsg], get: (id: string) => (id === "msg-cone-replay" ? replayMsg : null) },
         settings: {
-          settings: new Set(["pf1.gmAttackSnapshots"]),
+          settings: new Set(["pf1-next.gmAttackSnapshots"]),
           get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? stored : "gm-only"),
           set: vi.fn(async (_ns: string, _key: string, val: Record<string, unknown>) => {
             Object.assign(stored, val);

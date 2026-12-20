@@ -1,3 +1,4 @@
+import * as PF1CONST from "../const.mjs";
 import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
 
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
@@ -137,7 +138,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
    */
   static _isConscious(actor) {
     /** @type {pf1.applications.settings.HealthConfigModel} */
-    const hpConfig = game.settings.get("pf1", "healthConfig");
+    const hpConfig = game.settings.get(PF1CONST.SYSTEM_ID, "healthConfig");
     const actorHpConfig = hpConfig.getActorConfig(this.actor);
 
     const vigor = actorHpConfig.rules.useWoundsAndVigor;

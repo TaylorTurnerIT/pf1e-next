@@ -7,6 +7,8 @@
  *
  * @type {Record<string,string>}
  */
+import * as PF1CONST from "../const.mjs";
+
 export let classes;
 
 /**
@@ -65,7 +67,7 @@ export async function generateClassCache() {
     system: 2_000,
   };
 
-  const hiddenPacks = game.settings.get("pf1", "hiddenCompendiums");
+  const hiddenPacks = game.settings.get(PF1CONST.SYSTEM_ID, "hiddenCompendiums");
 
   // Sort packs by above criteria, higher priority last so they override earlier entries
   let packs = [...game.packs]
@@ -153,7 +155,7 @@ export async function generateSkillCache() {
   const skills = {};
   const systemId = game.system?.id || pf1.const.SYSTEM_ID;
   const normalizePackId = (pid) => (game.packs.has(pid) ? pid : String(pid).replace(/^pf1\./, `${systemId}.`));
-  let { packs } = game.settings.get("pf1", "skills");
+  let { packs } = game.settings.get(PF1CONST.SYSTEM_ID, "skills");
   const configPacks = new Set([...packs].map(normalizePackId));
   packs = new Set(configPacks);
 
@@ -217,12 +219,15 @@ export async function regenerateCache(doc) {
   if (this.pack) {
     cache = this.system._getCompendiumCache?.();
     if (cache) {
-      return this.update({ flags: { pf1: { cache } } }, { render: false });
+      return this.update({ flags: { [PF1CONST.SYSTEM_ID]: { cache } } }, { render: false });
     }
   }
 
   // Remove compendium cache when not in compendium or if pack cache would be empty
-  if (this.flags?.pf1?.cache) {
-    return this.update({ flags: { pf1: { cache: _del } } }, { render: false });
+  if (this.flags?.["pf1-next"]?.cache || this.flags?.pf1?.cache) {
+    const clearFlags = {};
+    if (this.flags?.["pf1-next"]?.cache) clearFlags[PF1CONST.SYSTEM_ID] = { cache: _del };
+    if (this.flags?.pf1?.cache) clearFlags.pf1 = { cache: _del };
+    return this.update({ flags: clearFlags }, { render: false });
   }
 }

@@ -1,6 +1,8 @@
 /**
  * Wound Threshold tests
  */
+import * as PF1CONST from "../const.mjs";
+
 export function registerWoundThresholdsTests() {
   quench.registerBatch(
     "pf1.actor.woundThresholds",
@@ -17,18 +19,18 @@ export function registerWoundThresholdsTests() {
 
       // Restore altered settings
       after(async () => {
-        if (hpCfgOrig) await game.settings.set("pf1", "healthConfig", hpCfgOrig);
+        if (hpCfgOrig) await game.settings.set(PF1CONST.SYSTEM_ID, "healthConfig", hpCfgOrig);
       });
 
       before(async () => {
         // Backup & Adjust settings
-        const h = game.settings.get("pf1", "healthConfig");
+        const h = game.settings.get(PF1CONST.SYSTEM_ID, "healthConfig");
         hpCfgOrig = h.toObject();
 
         const cfg = h.toObject();
         cfg.pc.rules.useWoundsAndVigor = false;
         cfg.pc.rules.useWoundThresholds = 1;
-        await game.settings.set("pf1", "healthConfig", cfg);
+        await game.settings.set(PF1CONST.SYSTEM_ID, "healthConfig", cfg);
 
         // Create actor
         const cpack = game.packs.get("pf1-next.classes");
@@ -70,7 +72,7 @@ export function registerWoundThresholdsTests() {
 
       // Check that settings were correctly changed
       it("Rule configuration", () => {
-        const h = game.settings.get("pf1", "healthConfig");
+        const h = game.settings.get(PF1CONST.SYSTEM_ID, "healthConfig");
 
         expect(h.pc.rules.useWoundsAndVigor, "Wounds & Vigor is disabled").to.be.false;
         expect(h.pc.rules.useWoundThresholds, "Wound Thresholds set to normal").to.equal(1);

@@ -1,3 +1,4 @@
+import * as PF1CONST from "../../const.mjs";
 import { BaseCharacterModel } from "./abstract/base-character-model.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
@@ -25,12 +26,12 @@ export class CharacterModel extends BaseCharacterModel {
     }
 
     // Enable vision by default
-    if (game.settings.get("pf1", "characterVision") && data.prototypeToken?.sight?.enabled === undefined) {
+    if (game.settings.get(PF1CONST.SYSTEM_ID, "characterVision") && data.prototypeToken?.sight?.enabled === undefined) {
       tokenUpdate.sight = { enabled: true };
     }
 
     if (data.prototypeToken?.disposition === undefined) {
-      const disposition = game.settings.get("pf1", "pcDisposition");
+      const disposition = game.settings.get(PF1CONST.SYSTEM_ID, "pcDisposition");
       if (disposition !== "NONE") {
         tokenUpdate.disposition = CONST.TOKEN_DISPOSITIONS[disposition];
       }
@@ -95,7 +96,7 @@ export class CharacterModel extends BaseCharacterModel {
     if (!Number.isInteger(level) || !(level >= 0)) throw new Error(`Level "${level}" must be zero or greater integer.`);
     if (level === 0) return 0; // Explicit case for absolute minimum.
 
-    const config = game.settings.get("pf1", "experienceConfig");
+    const config = game.settings.get(PF1CONST.SYSTEM_ID, "experienceConfig");
     const track = config.track;
 
     // Preset experience tracks

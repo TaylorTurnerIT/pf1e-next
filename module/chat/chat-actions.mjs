@@ -1,6 +1,8 @@
 /**
  * Chat Message actions for chat log and chat popouts
  */
+import * as PF1CONST from "../const.mjs";
+
 export class Actions {
   /**
    * `data-action` ID mapping to actual functions
@@ -188,7 +190,7 @@ export class Actions {
     }
     else {
       // Collapse
-      const keepHeader = game.settings.get("pf1", "keepCardHeader");
+      const keepHeader = game.settings.get(PF1CONST.SYSTEM_ID, "keepCardHeader");
       if (keepHeader && desc) desc.classList.toggle("hidden");
       else content.classList.toggle("hidden");
     }

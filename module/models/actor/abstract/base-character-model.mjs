@@ -1,3 +1,4 @@
+import * as PF1CONST from "../../../const.mjs";
 import { BaseActorModel } from "./base-actor-model.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
@@ -1693,7 +1694,7 @@ export class BaseCharacterModel extends BaseActorModel {
    * @returns {number} - Total coin weight in lbs
    */
   getCoinWeight() {
-    const divisor = game.settings.get("pf1", "coinWeight");
+    const divisor = game.settings.get(PF1CONST.SYSTEM_ID, "coinWeight");
     if (!divisor) return 0;
 
     let totalCoins = 0;
@@ -2324,7 +2325,7 @@ export class BaseCharacterModel extends BaseActorModel {
     const [racialHD, pcClasses, npcClasses] = Actor.implementation._getCategorizedClasses(allClasses);
 
     /** @type {pf1.applications.settings.HealthConfigModel} */
-    const healthConfig = game.settings.get("pf1", "healthConfig");
+    const healthConfig = game.settings.get(PF1CONST.SYSTEM_ID, "healthConfig");
     const actorHealthConfig = healthConfig.getActorConfig(this.parent);
 
     /**
@@ -2511,7 +2512,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
     // Round health
     /** @type {pf1.applications.settings.HealthConfigModel} */
-    const healthConfig = game.settings.get("pf1", "healthConfig");
+    const healthConfig = game.settings.get(PF1CONST.SYSTEM_ID, "healthConfig");
     const round = { up: Math.ceil, nearest: Math.round, down: Math.floor }[healthConfig.rounding];
     for (const k of ["hp", "vigor"]) {
       this.attributes[k].max = round(this.attributes[k].max);
@@ -3324,7 +3325,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
     const sourceUser = game.user.id === userId;
 
-    if (changed.flags?.pf1?.visionSharing === undefined) {
+    if (changed.flags?.["pf1-next"]?.visionSharing === undefined && changed.flags?.pf1?.visionSharing === undefined) {
       if (changed.system?.traits?.senses !== undefined) {
         let refreshLighting = false;
         if (changed.system.traits.senses.ll) {
@@ -3354,7 +3355,7 @@ export class BaseCharacterModel extends BaseActorModel {
     if (!deltas) return;
 
     // TODO: Maybe allow if the token has visible HP bar regardless?
-    if (!game.user.isGM && !this.parent.testUserPermission(game.user, game.settings.get("pf1", "healthPermission")))
+    if (!game.user.isGM && !this.parent.testUserPermission(game.user, game.settings.get(PF1CONST.SYSTEM_ID, "healthPermission")))
       return;
 
     // TODO: Support multiple tokens?
@@ -4310,7 +4311,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
     // Add wound threshold data
     /** @type {pf1.applications.settings.HealthConfigModel} */
-    const hpConfig = game.settings.get("pf1", "healthConfig");
+    const hpConfig = game.settings.get(PF1CONST.SYSTEM_ID, "healthConfig");
     const actorHpConfig = hpConfig.getActorConfig(actor);
 
     if (actorHpConfig.rules.useWoundThresholds !== 0) {

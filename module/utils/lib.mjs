@@ -1,3 +1,4 @@
+import * as PF1CONST from "../const.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
 /**
@@ -661,8 +662,8 @@ export function overlandSpeed(speed) {
  * @returns {UnitSystem} Effective system of units
  */
 export const getDistanceSystem = () => {
-  let system = game.settings.get("pf1", "distanceUnits"); // override
-  if (system === "default") system = game.settings.get("pf1", "units");
+  let system = game.settings.get(PF1CONST.SYSTEM_ID, "distanceUnits"); // override
+  if (system === "default") system = game.settings.get(PF1CONST.SYSTEM_ID, "units");
   return system;
 };
 
@@ -670,8 +671,8 @@ export const getDistanceSystem = () => {
  * @returns {UnitSystem} Effective system of units
  */
 export const getWeightSystem = () => {
-  let system = game.settings.get("pf1", "weightUnits"); // override
-  if (system === "default") system = game.settings.get("pf1", "units");
+  let system = game.settings.get(PF1CONST.SYSTEM_ID, "weightUnits"); // override
+  if (system === "default") system = game.settings.get(PF1CONST.SYSTEM_ID, "units");
   return system;
 };
 

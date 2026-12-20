@@ -1,3 +1,4 @@
+import * as PF1CONST from "../const.mjs";
 import { NoAutocomplete } from "./mixins/no-autocomplete.mjs";
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -176,7 +177,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       asNonlethal: options.asNonlethal ?? false,
       asWounds: options.asWounds ?? false,
       critMult: options.critMult ?? 0,
-      dualHeal: options.dualHeal ?? game.settings.get("pf1", "dualHeal"),
+      dualHeal: options.dualHeal ?? game.settings.get(PF1CONST.SYSTEM_ID, "dualHeal"),
     };
 
     // TODO: Preserve arbitrary options
@@ -592,7 +593,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     });
 
     /** @type {pf1.applications.settings.HealthConfigModel} */
-    const hpconfig = game.settings.get("pf1", "healthConfig");
+    const hpconfig = game.settings.get(PF1CONST.SYSTEM_ID, "healthConfig");
 
     for (const actor of this.options.targets) {
       const defs = actor.getDefenses();

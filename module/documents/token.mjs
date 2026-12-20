@@ -19,13 +19,17 @@ export class TokenDocumentPF extends foundry.documents.TokenDocument {
 
     if (context.recursive === false) return;
 
-    const flags = changed.flags?.pf1;
+    const flags = changed.flags?.["pf1-next"];
     if (flags) {
       // Delete flags instead of turning them false
       const deleteFlags = ["staticSize", "disableLowLight", "customVisionRules"];
       for (const flag of deleteFlags) {
         if (flags[flag] === false) {
           flags[flag] = _del;
+          if (this.flags?.pf1?.[flag] !== undefined) {
+            changed.flags.pf1 ??= {};
+            changed.flags.pf1[flag] = _del;
+          }
         }
       }
     }

@@ -1,3 +1,4 @@
+import { MIGRATION_SCHEMA_VERSION, SYSTEM_ID } from "../const.mjs";
 import { isMigrated, initializeStateAndDialog } from "./migration-utils.mjs";
 
 /**
@@ -52,11 +53,16 @@ export async function migrate({
   _state.start();
 
   const sMsgId = ui.notifications.info("PF1.Migration.Start", {
-    format: { version: game.system.version },
+    format: { version: MIGRATION_SCHEMA_VERSION },
     permanent: true,
     console: false,
   });
   console.log("PF1 | Migration | Starting...");
+
+  // One-time idempotent copy of legacy "pf1" world settings into "pf1-next" (never clobbers existing values)
+  if (isActiveGM) {
+    await pf1.migrations.settings?.migrate?.();
+  }
 
   // Pre-register  migration categories so they all show on the dialog immediately
   if (dialog) {
@@ -112,12 +118,12 @@ export async function migrate({
   // Remove start message
   ui.notifications.remove(sMsgId);
 
-  ui.notifications.success("PF1.Migration.End", { format: { version: game.system.version }, console: false });
+  ui.notifications.success("PF1.Migration.End", { format: { version: MIGRATION_SCHEMA_VERSION }, console: false });
   console.log(`PF1 | Migration | Completed! (in ${td} s)`);
 
   if (isActiveGM) {
-    // Set the migration as complete
-    await game.settings.set("pf1", "systemMigrationVersion", game.system.version);
+    // Set the migration schema version as complete (decoupled from game.system.version)
+    await game.settings.set(SYSTEM_ID, "systemMigrationVersion", MIGRATION_SCHEMA_VERSION);
   }
 
   _state.finish();

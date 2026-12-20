@@ -21,7 +21,7 @@ export async function runShardF(port = 30106) {
 
       // 1. GM sets up actors, tokens, and casts a multi-target Empowered Fireball
       const setup = await gm.eval(async () => {
-        await game.settings.set("pf1", "showNpcDcAndAc", "gm-only");
+        await game.settings.set("pf1-next", "showNpcDcAndAc", "gm-only");
         const gridPx = canvas.scene.grid.size || 100;
         const playerUser = game.users.find((u) => !u.isGM);
         if (!playerUser) throw new Error("No player user found in harness world");
@@ -335,7 +335,7 @@ export async function runShardF(port = 30106) {
         ok("disbelief_tracker_blocked_for_player", !dtApp.rendered);
 
         // Opt-in tactical overlays setting defaults strictly to false
-        ok("tactical_overlays_default_off", game.settings.get("pf1", "tacticalOverlaysEnabled") === false);
+        ok("tactical_overlays_default_off", game.settings.get("pf1-next", "tacticalOverlaysEnabled") === false);
 
         return { passed, failures };
       }, { messageId: setup.messageId, valerosTokenId: setup.valerosTokenId });

@@ -141,8 +141,14 @@ async function _getLeafUpdates(leaf, collection, updates, ids, importOptions, pa
   ids.add(itemData._id);
 
   // Manage container references
-  if (parentId) foundry.utils.setProperty(itemData, "flags.pf1.container", parentId);
-  else foundry.utils.deleteProperty(itemData, "flags.pf1.container");
+  if (parentId) {
+    foundry.utils.setProperty(itemData, "flags.pf1-next.container", parentId);
+    foundry.utils.deleteProperty(itemData, "flags.pf1.container");
+  }
+  else {
+    foundry.utils.deleteProperty(itemData, "flags.pf1-next.container");
+    foundry.utils.deleteProperty(itemData, "flags.pf1.container");
+  }
   delete itemData.system?.links?.children;
   delete itemData.system?.links?.charges;
 
@@ -280,7 +286,7 @@ function _inContainer(child, container) {
 }
 
 function getContainerId(entry) {
-  return entry.flags?.pf1?.container;
+  return entry.flags?.["pf1-next"]?.container ?? entry.flags?.pf1?.container;
 }
 
 /**
@@ -306,11 +312,17 @@ export async function swap(item, target, additionalData) {
   const updateData = {};
 
   if (target) {
-    foundry.utils.setProperty(updateData, "flags.pf1.container", target.id);
+    foundry.utils.setProperty(updateData, "flags.pf1-next.container", target.id);
+    if (item.flags?.pf1?.container !== undefined) {
+      foundry.utils.setProperty(updateData, "flags.pf1.container", _del);
+    }
     updateData.folder = target.folder?.id;
   }
   else {
-    foundry.utils.setProperty(updateData, "flags.pf1.container", _del);
+    foundry.utils.setProperty(updateData, "flags.pf1-next.container", _del);
+    if (item.flags?.pf1?.container !== undefined) {
+      foundry.utils.setProperty(updateData, "flags.pf1.container", _del);
+    }
   }
 
   if (additionalData) foundry.utils.mergeObject(updateData, additionalData);
@@ -387,7 +399,8 @@ export async function duplicate(container) {
     e.id = e.entry._id = itemId;
     e.parentId = parentId;
     if (parentId) {
-      foundry.utils.setProperty(e.entry, "flags.pf1.container", parentId);
+      foundry.utils.setProperty(e.entry, "flags.pf1-next.container", parentId);
+      foundry.utils.deleteProperty(e.entry, "flags.pf1.container");
     }
 
     delete e.entry.system?.links?.children;
@@ -448,5 +461,6 @@ export function markParent(itemData, parent) {
   if (foundry.utils.getType(itemData) !== "Object")
     throw new Error("Item data must be plain data");
 
-  foundry.utils.setProperty(itemData, "flags.pf1.container", parent.id);
+  foundry.utils.setProperty(itemData, "flags.pf1-next.container", parent.id);
+  foundry.utils.deleteProperty(itemData, "flags.pf1.container");
 }

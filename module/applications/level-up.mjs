@@ -1,3 +1,4 @@
+import * as PF1CONST from "../const.mjs";
 import { NoAutocomplete } from "./mixins/no-autocomplete.mjs";
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -68,7 +69,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   _mold;
 
   /** @type {pf1.applications.settings.HealthConfigModel} */
-  #HP_CONFIG = game.settings.get("pf1", "healthConfig");
+  #HP_CONFIG = game.settings.get(PF1CONST.SYSTEM_ID, "healthConfig");
 
   /**
    * Level-Up state
@@ -137,7 +138,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     },
   };
 
-  #useBackgroundSkills = game.settings.get("pf1", "skills").background;
+  #useBackgroundSkills = game.settings.get(PF1CONST.SYSTEM_ID, "skills").background;
 
   /** @hidden */
   static DEFAULT_OPTIONS = {
@@ -1462,7 +1463,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         {
           system: { changes },
           flags: {
-            pf1: {
+            [PF1CONST.SYSTEM_ID]: {
               levelUp: true,
             },
           },

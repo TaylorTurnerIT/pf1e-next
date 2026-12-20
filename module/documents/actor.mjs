@@ -1,3 +1,4 @@
+import * as PF1CONST from "../const.mjs";
 import { RollPF } from "@dice/roll.mjs";
 import { DEFAULT_TOKEN_SPATIAL_REGISTRY } from "@root/combat-next/aura-manager.ts";
 import {
@@ -68,7 +69,7 @@ export class ActorPF extends foundry.documents.Actor {
    */
   async getTokenDocument(data = {}, options = {}) {
     // Apply actor size
-    const staticSize = this.prototypeToken.flags?.pf1?.staticSize ?? false;
+    const staticSize = this.prototypeToken.flags?.["pf1-next"]?.staticSize ?? this.prototypeToken.flags?.pf1?.staticSize ?? false;
     if (!staticSize) {
       const size = this.system.getTokenSize?.();
       if (size) {
@@ -238,12 +239,15 @@ export class ActorPF extends foundry.documents.Actor {
     if (this.pack) {
       const cache = this.system._getCompendiumCache?.();
       if (cache) {
-        this.updateSource({ flags: { pf1: { cache } } });
+        this.updateSource({ flags: { [PF1CONST.SYSTEM_ID]: { cache } } });
       }
     }
     // Remove compendium cache when not in compendium
-    else if (this.flags?.pf1?.cache) {
-      this.updateSource({ flags: { pf1: { cache: _del } } });
+    else if (this.flags?.["pf1-next"]?.cache || this.flags?.pf1?.cache) {
+      const clearFlags = {};
+      if (this.flags?.["pf1-next"]?.cache) clearFlags[PF1CONST.SYSTEM_ID] = { cache: _del };
+      if (this.flags?.pf1?.cache) clearFlags.pf1 = { cache: _del };
+      this.updateSource({ flags: clearFlags });
     }
   }
 
@@ -773,7 +777,7 @@ export class ActorPF extends foundry.documents.Actor {
       [pf1.config.defaultSkillSet]: { skills: [], background: false, id: pf1.config.defaultSkillSet },
     };
 
-    const settings = game.settings.get("pf1", "skills");
+    const settings = game.settings.get(PF1CONST.SYSTEM_ID, "skills");
 
     // Create non-default sets
     if (settings.sets) {
@@ -1569,7 +1573,7 @@ export class ActorPF extends foundry.documents.Actor {
   _preparePf1eNext(spatialOptions = {}) {
     let rulesetVariant = "paizo_1pp";
     try {
-      const configured = globalThis.game?.settings?.get?.("pf1", "rulesetVariant");
+      const configured = globalThis.game?.settings?.get?.(PF1CONST.SYSTEM_ID, "rulesetVariant");
       if (configured === "eitr_2021" || configured === "paizo_1pp") {
         rulesetVariant = configured;
       }
@@ -1721,8 +1725,8 @@ export class ActorPF extends foundry.documents.Actor {
       hasUncannyDodge: typeof this._hasUncannyDodge === "boolean" ? this._hasUncannyDodge : hasUncannyDodge(this),
       conditions: [...effectiveStatuses],
       inAntimagicField,
-      rollOptionToggles: this.flags?.pf1?.rollOptions ?? {},
-      storedChoices: this.flags?.pf1?.choices ?? {},
+      rollOptionToggles: this.flags?.["pf1-next"]?.rollOptions ?? this.flags?.pf1?.rollOptions ?? {},
+      storedChoices: this.flags?.["pf1-next"]?.choices ?? this.flags?.pf1?.choices ?? {},
     });
 
     this.pf1eNext = Object.freeze({
@@ -2639,7 +2643,7 @@ export class ActorPF extends foundry.documents.Actor {
     // Apply defaults
     options.asWounds ??= false;
     options.asNonlethal ??= false;
-    options.dualHeal ??= game.settings.get("pf1", "dualHeal");
+    options.dualHeal ??= game.settings.get(PF1CONST.SYSTEM_ID, "dualHeal");
     options.reduction ??= 0;
     options.ratio ??= 1;
 
@@ -2803,7 +2807,7 @@ export class ActorPF extends foundry.documents.Actor {
     }
 
     /** @type {pf1.applications.settings.HealthConfigModel} */
-    const healthConfig = game.settings.get("pf1", "healthConfig");
+    const healthConfig = game.settings.get(PF1CONST.SYSTEM_ID, "healthConfig");
 
     const useWoundsAndVigor = healthConfig.getActorConfig(this).rules?.useWoundsAndVigor ?? false,
       hp = useWoundsAndVigor ? this.system.attributes.vigor : this.system.attributes.hp;
@@ -3126,7 +3130,7 @@ export class ActorPF extends foundry.documents.Actor {
    */
   async addTempHP(value, { set = false } = {}) {
     /** @type {pf1.applications.settings.HealthConfigModel} */
-    const healthConfig = game.settings.get("pf1", "healthConfig");
+    const healthConfig = game.settings.get(PF1CONST.SYSTEM_ID, "healthConfig");
     const hpActorConfig = healthConfig.getActorConfig(this);
     const vigor = hpActorConfig.rules.useWoundsAndVigor;
 
@@ -3739,7 +3743,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @returns {number} Multiplier
    */
   getWoundThresholdMultiplier({ healthConfig } = {}) {
-    healthConfig ??= game.settings.get("pf1", "healthConfig").getActorConfig(this);
+    healthConfig ??= game.settings.get(PF1CONST.SYSTEM_ID, "healthConfig").getActorConfig(this);
 
     return healthConfig.rules.useWoundThresholds;
   }
@@ -3755,7 +3759,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @returns {{level:number,penalty:number,multiplier:number,valid:boolean}} - Wound threshold info
    */
   getWoundThresholdData({ healthConfig } = {}) {
-    healthConfig ??= game.settings.get("pf1", "healthConfig").getActorConfig(this);
+    healthConfig ??= game.settings.get(PF1CONST.SYSTEM_ID, "healthConfig").getActorConfig(this);
 
     /** @type {{level:number,mod:number}} */
     const wt = this.system.attributes?.woundThresholds ?? {};
@@ -3781,7 +3785,7 @@ export class ActorPF extends foundry.documents.Actor {
    */
   updateWoundThreshold() {
     /** @type {pf1.applications.settings.HealthConfigModel} */
-    const hpConfig = game.settings.get("pf1", "healthConfig");
+    const hpConfig = game.settings.get(PF1CONST.SYSTEM_ID, "healthConfig");
     const hpActorConfig = hpConfig.getActorConfig(this);
     const usage = hpActorConfig.rules.useWoundThresholds;
     const vigor = hpActorConfig.rules.useWoundsAndVigor;
@@ -4078,10 +4082,10 @@ export class ActorPF extends foundry.documents.Actor {
   async rollInitiative(options = {}) {
     options.token ||= this.token;
 
-    options.skipDialog ??= game.settings.get("pf1", "skipRollDialogs");
+    options.skipDialog ??= game.settings.get(PF1CONST.SYSTEM_ID, "skipRollDialogs");
     if (options.event?.shiftKey) options.skipDialog = !options.skipDialog;
 
-    options.tiebreaker ??= game.settings.get("pf1", "initiativeTiebreaker");
+    options.tiebreaker ??= game.settings.get(PF1CONST.SYSTEM_ID, "initiativeTiebreaker");
 
     const { token = null, rerollInitiative = false, updateCombat = true } = options;
 
@@ -4411,7 +4415,7 @@ export class ActorPF extends foundry.documents.Actor {
 
     /** @type {pf1.documents.TokenDocumentPF[]} */
     let tokens = this.getDependentTokens({ scenes: [scene] }).filter((t) => t.sight.enabled);
-    const needSelection = game.settings.get("pf1", "lowLightVisionMode");
+    const needSelection = game.settings.get(PF1CONST.SYSTEM_ID, "lowLightVisionMode");
     if (needSelection) tokens = tokens.filter((t) => t.object?.controlled ?? false);
 
     // Skip refresh if no tokens with vision present on scene
@@ -4761,7 +4765,7 @@ export class ActorPF extends foundry.documents.Actor {
     }
 
     // If still no skill matches, check consolidated skill equivalency
-    if (!skill && game.settings.get("pf1", "skills").consolidated) {
+    if (!skill && game.settings.get(PF1CONST.SYSTEM_ID, "skills").consolidated) {
       const [mainId] = skillId.split(".", 1);
 
       for (const [sklId, coreSkills] of Object.entries(pf1.config.consolidatedSkillConversion)) {

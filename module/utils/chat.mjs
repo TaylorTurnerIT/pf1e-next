@@ -4,6 +4,8 @@
  * @param {ChatMessage} cm - Chat message instance
  * @param {HTMLElement} html - HTML element
  */
+import * as PF1CONST from "../const.mjs";
+
 export function hideRollInfo(cm, html) {
   const whisper = cm.whisper || [];
   const isBlind = whisper.length > 0 && cm.blind;
@@ -129,7 +131,7 @@ export function hideGMSensitiveInfo(cm, html) {
     }
   }
 
-  const showDCs = !game.settings.get("pf1", "obscureSaveDCs");
+  const showDCs = !game.settings.get(PF1CONST.SYSTEM_ID, "obscureSaveDCs");
   if (!showDCs) for (const elem of html.querySelectorAll(".difficulty-class .threshold.sensitive")) elem.remove();
 
   // Message author, regardless of actor ownership, sees the rest
@@ -158,7 +160,7 @@ export function hideGMSensitiveInfo(cm, html) {
     delete elem.dataset["gm-sensitive-inner"];
   }
 
-  if (game.settings.get("pf1", "obscureInlineRolls")) {
+  if (game.settings.get(PF1CONST.SYSTEM_ID, "obscureInlineRolls")) {
     // Turn rolls into raw strings
     /** @type {HTMLElement[]} */
     const inlineEls = html.querySelectorAll(".inline-roll");
@@ -379,7 +381,7 @@ export function addListeners(cm, html) {
  */
 export function parseActivationLabel(activation) {
   /** @type {boolean} */
-  const isUnchainedActionEconomy = game.settings.get("pf1", "unchainedActionEconomy");
+  const isUnchainedActionEconomy = game.settings.get(PF1CONST.SYSTEM_ID, "unchainedActionEconomy");
   const activationTypes = isUnchainedActionEconomy
     ? pf1.config.abilityActivationTypes_unchained
     : pf1.config.abilityActivationTypes;
@@ -450,11 +452,11 @@ function messageContentVisibility(cm, html) {
   pf1.utils.chat.alterTargetDefense(cm, html);
 
   // Automatically collapse the content if user has enabled it
-  const autoCollapse = game.settings.get("pf1", "autoCollapseItemCards");
+  const autoCollapse = game.settings.get(PF1CONST.SYSTEM_ID, "autoCollapseItemCards");
 
   if (autoCollapse && hasDesc) {
     const content = html.querySelector(".card-content");
-    const keepHeader = game.settings.get("pf1", "keepCardHeader");
+    const keepHeader = game.settings.get(PF1CONST.SYSTEM_ID, "keepCardHeader");
     const desc = content.querySelector(".description-body");
 
     if (keepHeader && desc) desc.classList.add("hidden");
@@ -462,7 +464,7 @@ function messageContentVisibility(cm, html) {
   }
 
   // Optionally hide chat buttons
-  if (game.settings.get("pf1", "hideChatButtons")) {
+  if (game.settings.get(PF1CONST.SYSTEM_ID, "hideChatButtons")) {
     for (const button of html.querySelectorAll(".card-buttons")) button.remove();
   }
 

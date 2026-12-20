@@ -16,6 +16,7 @@
  * Provenance: `original_book_verified: false`.
  */
 
+import { PF1E_NEXT_MIGRATION_SCHEMA_VERSION } from "../engine/index";
 import {
   ABILITY_KEYS,
   DEFAULT_PROVENANCE,
@@ -41,7 +42,7 @@ import {
 
 export const ROGUELIKE_BRIDGE_VERSION = "1.0.0" as const;
 export const PF1_NEXT_SYSTEM_ID = "pf1-next" as const;
-export const PF1_NEXT_SYSTEM_VERSION = "12.0.0-next.0" as const;
+export const PF1_NEXT_SYSTEM_VERSION = PF1E_NEXT_MIGRATION_SCHEMA_VERSION;
 export const PF1_NEXT_CORE_VERSION = "14.370" as const;
 export const PF1_NEXT_FLAG_NAMESPACE = "pf1-next" as const;
 

@@ -1,3 +1,4 @@
+import * as PF1CONST from "../const.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
 /** @import { AmmoUsage } from "./chat-attack"; */
@@ -218,7 +219,7 @@ export class ChatAttack {
 
     // Armor as DR
     if (!noAttack) {
-      if (critical && !game.settings.get("pf1", "critConfirm")) {
+      if (critical && !game.settings.get(PF1CONST.SYSTEM_ID, "critConfirm")) {
         // Defense DC
         this.critConfirm = this.actionUse?.getDefenseDC(this.attack) ?? RollPF.safeRollSync("0");
         this.critConfirm.armorAsDR = true;

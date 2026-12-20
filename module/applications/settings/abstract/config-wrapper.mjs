@@ -1,3 +1,5 @@
+import * as PF1CONST from "../../../const.mjs";
+
 const { api } = foundry.applications;
 
 /**
@@ -37,7 +39,7 @@ export class ConfigWrapper extends api.HandlebarsApplicationMixin(api.Applicatio
   #SETTINGS = foundry.utils.deepClone(this.constructor.SETTINGS).map((group) => {
     group.label = `${this.constructor.PREFIX}${group.id}`;
     group.entries = group.keys.map((key) => {
-      const setting = game.settings.settings.get(`pf1.${key}`);
+      const setting = game.settings.settings.get(`${PF1CONST.SYSTEM_ID}.${key}`);
       if (setting.config === true) console.error(key, "still visible");
 
       const classes = [];
@@ -47,7 +49,7 @@ export class ConfigWrapper extends api.HandlebarsApplicationMixin(api.Applicatio
       return {
         key,
         setting,
-        value: game.settings.get("pf1", key),
+        value: game.settings.get(PF1CONST.SYSTEM_ID, key),
         classes: classes.join(" "),
         dataset: {
 
@@ -130,13 +132,13 @@ export class ConfigWrapper extends api.HandlebarsApplicationMixin(api.Applicatio
 
     // Commit
     for (const [key, value] of Object.entries(formData)) {
-      const oldValue = game.settings.get("pf1", key, value);
+      const oldValue = game.settings.get(PF1CONST.SYSTEM_ID, key, value);
       if (oldValue !== value) {
-        const setting = game.settings.settings.get(`pf1.${key}`);
+        const setting = game.settings.settings.get(`${PF1CONST.SYSTEM_ID}.${key}`);
         if (setting.requiresReload)
           requiresReload = true;
       }
-      game.settings.set("pf1", key, value);
+      game.settings.set(PF1CONST.SYSTEM_ID, key, value);
     }
 
     this.close();

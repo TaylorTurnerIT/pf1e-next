@@ -1,3 +1,4 @@
+import * as PF1CONST from "../../const.mjs";
 import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
 import { BaseFilter } from "./filters/base-filter.mjs";
 import fuzzysort from "fuzzysort";
@@ -315,10 +316,10 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * @abstract
    */
   static _prepareIndexing() {
-    const containerPath = "flags.pf1.container";
-
-    if (!CONFIG.Item.compendiumIndexFields.includes(containerPath)) {
-      CONFIG.Item.compendiumIndexFields.push(containerPath);
+    for (const containerPath of ["flags.pf1-next.container", "flags.pf1.container"]) {
+      if (!CONFIG.Item.compendiumIndexFields.includes(containerPath)) {
+        CONFIG.Item.compendiumIndexFields.push(containerPath);
+      }
     }
   }
 
@@ -405,7 +406,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * @param {Array<string>} fields
    */
   _getAdditionalIndexFields(fields) {
-    fields.push("flags.pf1.cache");
+    fields.push("flags.pf1-next.cache", "flags.pf1.cache");
 
     for (const filter of this.filters) {
       const af = filter.constructor.auxFields ?? [];
@@ -460,7 +461,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   _applyFilterOptions(options) {
     // Apply configured source filters only on first render, ignore for re-renders
     if (options.isFirstRender && !options.filters?.source) {
-      const sourceFilters = [...game.settings.get("pf1", "sources").sources];
+      const sourceFilters = [...game.settings.get(PF1CONST.SYSTEM_ID, "sources").sources];
       if (sourceFilters.length) {
         options.filters ??= {};
         options.filters.source = sourceFilters;
@@ -501,7 +502,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * @returns {boolean} Whether the compendium should be included
    */
   isPackIncluded(pack) {
-    const hiddenPacks = game.settings.get("pf1", "hiddenCompendiums");
+    const hiddenPacks = game.settings.get(PF1CONST.SYSTEM_ID, "hiddenCompendiums");
 
     // Only include enabled packs with the right document type made for PF1
     if (hiddenPacks.has(pack.collection)) return false;
@@ -814,7 +815,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
       context.loadingInfo = this._loadingInfo;
     }
 
-    this.#VIEW_MODE ??= game.settings.get("pf1", "compendiumViewMode");
+    this.#VIEW_MODE ??= game.settings.get(PF1CONST.SYSTEM_ID, "compendiumViewMode");
     context.viewMode = this.#VIEW_MODE;
 
     return context;
@@ -1356,14 +1357,17 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
         const cache = doc.pack ? doc.system._getCompendiumCache?.() : null;
         if (cache) {
           // Skip if identical to existing data
-          if (foundry.utils.isEmpty(foundry.utils.diffObject(doc.flags?.pf1?.cache ?? {}, cache)))
+          if (foundry.utils.isEmpty(foundry.utils.diffObject(doc.flags?.["pf1-next"]?.cache ?? {}, cache)))
             continue;
 
-          updates.push({ _id: doc.id, flags: { pf1: { cache } } });
+          updates.push({ _id: doc.id, flags: { [PF1CONST.SYSTEM_ID]: { cache } } });
         }
         // Remove cache
-        else if (doc.flags?.pf1?.cache) {
-          updates.push({ _id: doc.id, flags: { pf1: { cache: _del } } });
+        else if (doc.flags?.["pf1-next"]?.cache || doc.flags?.pf1?.cache) {
+          const clearFlags = {};
+          if (doc.flags?.["pf1-next"]?.cache) clearFlags[PF1CONST.SYSTEM_ID] = { cache: _del };
+          if (doc.flags?.pf1?.cache) clearFlags.pf1 = { cache: _del };
+          updates.push({ _id: doc.id, flags: clearFlags });
         }
       }
 

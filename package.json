@@ -82,9 +82,11 @@
     "harness:smoke": "node tools/foundry-harness/cli.mjs smoke",
     "harness:oracle": "node tools/foundry-harness/oracle-validator.mjs",
     "typecheck:next": "tsc --noEmit -p tsconfig.next.json",
+    "prerelease": "node ./tools/release.mjs prerelease",
     "patch": "node ./tools/release.mjs patch",
     "minor": "node ./tools/release.mjs minor",
     "major": "node ./tools/release.mjs major",
+    "release:package": "node ./tools/release.mjs package",
     "addlog": "node ./tools/changelog.mjs add",
     "prepare": "npx husky"
   },

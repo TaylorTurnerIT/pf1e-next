@@ -1,3 +1,4 @@
+import * as PF1CONST from "../../const.mjs";
 import { RollPF } from "../../dice/roll.mjs";
 import { ActionItemModel } from "./abstract/action-item-model.mjs";
 
@@ -1196,7 +1197,7 @@ export class SpellModel extends ActionItemModel {
   /** @inheritDoc */
   getDefaultChargeFormula() {
     if (this.spellPoints.enabled) {
-      return this.spellPoints.cost || game.settings.get("pf1", "spellPointCost") || "0";
+      return this.spellPoints.cost || game.settings.get(PF1CONST.SYSTEM_ID, "spellPointCost") || "0";
     }
     else {
       return super.getDefaultChargeFormula();

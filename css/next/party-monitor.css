@@ -1,0 +1,188 @@
+/**
+ * PF1e-Next Live GM Party Monitor Window Shell & Collapsed Viewport Edge Tab.
+ *
+ * Complements the inner `@scope (.pf1-next-party-monitor)` styles in `gm-cockpit.css`.
+ * Strictly cool slate-grey, steel-blue, emerald, and muted crimson tokens from `tokens.css`.
+ * Zero amber, yellow, gold, or parchment hex colors.
+ */
+
+.pf1-next-party-monitor-window {
+  --pm-shell-bg: var(--pf1n-bg-surface, #f2f5f8);
+  --pm-shell-elevated: var(--pf1n-bg-elevated, #ffffff);
+  --pm-shell-border: var(--pf1n-border-strong, #9fb0c2);
+  --pm-shell-ink: var(--pf1n-ink, #16202a);
+  --pm-shell-accent: var(--pf1n-accent, #2c606d);
+  --pm-shell-accent-bg: var(--pf1n-accent-surface, rgba(48, 107, 121, 0.12));
+  --pm-shell-accent-border: var(--pf1n-accent-border, rgba(44, 96, 109, 0.48));
+  --pm-shell-shadow: var(--pf1n-shadow-md, 0 10px 26px rgba(18, 30, 44, 0.14));
+  background: var(--pm-shell-bg);
+  border: 1px solid var(--pm-shell-border);
+  color: var(--pm-shell-ink);
+  box-shadow: var(--pm-shell-shadow);
+}
+
+.theme-dark .pf1-next-party-monitor-window,
+.pf1-next-party-monitor-window.theme-dark {
+  --pm-shell-bg: var(--pf1n-bg-surface, #161b22);
+  --pm-shell-elevated: var(--pf1n-bg-elevated, #1d242e);
+  --pm-shell-border: var(--pf1n-border-strong, #3c4b5e);
+  --pm-shell-ink: var(--pf1n-ink, #e6edf3);
+  --pm-shell-accent: var(--pf1n-accent, #6eb8cc);
+  --pm-shell-accent-bg: var(--pf1n-accent-surface, rgba(92, 155, 171, 0.18));
+  --pm-shell-accent-border: var(--pf1n-accent-border, rgba(110, 184, 204, 0.54));
+  --pm-shell-shadow: var(--pf1n-shadow-md, 0 12px 32px rgba(0, 0, 0, 0.52));
+}
+
+.pf1-next-party-monitor-window .window-content {
+  padding: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--pm-shell-bg);
+}
+
+.pf1-next-party-monitor-window .pf1-next-party-monitor {
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+/* Collapsed GM-Only Viewport Edge Tab (Anti-Clutter Contract) */
+.pf1-pm-edge-tab {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  z-index: 64;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 4.5rem;
+  padding: 0.55rem 0.38rem;
+  border: 1px solid var(--pf1n-border-strong, #9fb0c2);
+  border-right: 0;
+  border-radius: var(--pf1n-radius-md, 6px) 0 0 var(--pf1n-radius-md, 6px);
+  background: var(--pf1n-bg-elevated, #f2f5f8);
+  color: var(--pf1n-ink, #16202a);
+  font-family: var(--pf1n-font-sans, system-ui, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: var(--pf1n-shadow-sm, 0 2px 6px rgba(18, 30, 44, 0.08));
+  transition:
+    background-color var(--pf1n-transition-fast, 120ms ease),
+    border-color var(--pf1n-transition-fast, 120ms ease),
+    color var(--pf1n-transition-fast, 120ms ease),
+    padding-right var(--pf1n-transition-fast, 120ms ease);
+}
+
+.theme-dark .pf1-pm-edge-tab {
+  background: var(--pf1n-bg-elevated, #1d242e);
+  border-color: var(--pf1n-border-strong, #3c4b5e);
+  color: var(--pf1n-ink, #e6edf3);
+  box-shadow: var(--pf1n-shadow-sm, 0 2px 10px rgba(0, 0, 0, 0.36));
+}
+
+.pf1-pm-edge-tab:hover {
+  background: var(--pf1n-accent-surface, rgba(48, 107, 121, 0.12));
+  border-color: var(--pf1n-accent-border, rgba(44, 96, 109, 0.48));
+  color: var(--pf1n-accent, #2c606d);
+  padding-right: 0.52rem;
+}
+
+.theme-dark .pf1-pm-edge-tab:hover {
+  background: var(--pf1n-accent-surface, rgba(92, 155, 171, 0.18));
+  border-color: var(--pf1n-accent-border, rgba(110, 184, 204, 0.54));
+  color: var(--pf1n-accent, #6eb8cc);
+}
+
+.pf1-pm-edge-tab.is-expanded {
+  background: var(--pf1n-primary, #2c606d);
+  border-color: var(--pf1n-primary, #2c606d);
+  color: var(--pf1n-primary-ink, #f4f9fc);
+}
+
+.theme-dark .pf1-pm-edge-tab.is-expanded {
+  background: var(--pf1n-primary, #2e6e82);
+  border-color: var(--pf1n-accent, #6eb8cc);
+  color: var(--pf1n-primary-ink, #f4f9fc);
+}
+
+.pf1-pm-edge-tab:focus-visible {
+  outline: 2px solid var(--pf1n-accent, #2c606d);
+  outline-offset: 2px;
+}
+
+.theme-dark .pf1-pm-edge-tab:focus-visible {
+  outline-color: var(--pf1n-accent, #6eb8cc);
+}
+
+/* Secret GM Blind Chat Card Styling */
+.pf1-pm-chat-secret-roll {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--pf1n-accent-border, rgba(44, 96, 109, 0.48));
+  border-left: 3px solid var(--pf1n-violet, #4c52a8);
+  border-radius: var(--pf1n-radius-sm, 4px);
+  background: var(--pf1n-bg-surface, #f2f5f8);
+  color: var(--pf1n-ink, #16202a);
+  font-size: 0.78rem;
+}
+
+.theme-dark .pf1-pm-chat-secret-roll {
+  border-color: var(--pf1n-accent-border, rgba(110, 184, 204, 0.54));
+  border-left-color: var(--pf1n-violet, #9ca4f8);
+  background: var(--pf1n-bg-surface, #161b22);
+  color: var(--pf1n-ink, #e6edf3);
+}
+
+.pf1-pm-chat-secret-roll header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.pf1-pm-chat-secret-roll ul {
+  margin: 0;
+  padding-left: 1rem;
+  display: grid;
+  gap: 0.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pf1-pm-chat-secret-roll .pf1-pm-gm-badge {
+  padding: 0.06rem 0.35rem;
+  border-radius: var(--pf1n-radius-pill, 999px);
+  background: var(--pf1n-violet-surface, rgba(76, 82, 168, 0.11));
+  color: var(--pf1n-violet, #4c52a8);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.theme-dark .pf1-pm-chat-secret-roll .pf1-pm-gm-badge {
+  background: var(--pf1n-violet-surface, rgba(156, 164, 248, 0.18));
+  color: var(--pf1n-violet, #9ca4f8);
+}
+
+@media (max-width: 720px) {
+  .pf1-pm-edge-tab {
+    top: auto;
+    bottom: 5.5rem;
+    transform: none;
+    min-height: 3.5rem;
+    padding: 0.42rem 0.3rem;
+    font-size: 0.66rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf1-pm-edge-tab {
+    transition: none;
+  }
+}

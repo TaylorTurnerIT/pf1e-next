@@ -18,6 +18,7 @@
  *   Authoritative GM resolutions live strictly in GM's private `scope: "user"` store.
  */
 
+import * as PF1CONST from "../../const.mjs";
 import { encodeElevationBound } from "../../combat-next/aoe-geometry.ts";
 import { evaluateActionConditionRestrictions } from "../../combat-next/conditions-next.ts";
 import {
@@ -1811,7 +1812,7 @@ export async function executeSpellCast({
     ?? globalThis.foundry?.applications?.handlebars?.renderTemplate
     ?? globalThis.renderTemplate;
   const resolvedPrivacy = gmPrivacyMode === undefined
-    ? (gameObj?.settings?.get?.("pf1", "showNpcDcAndAc") !== "always")
+    ? (gameObj?.settings?.get?.(PF1CONST.SYSTEM_ID, "showNpcDcAndAc") !== "always")
     : Boolean(gmPrivacyMode);
 
   const profile = extractSpellActionProfile(spell, actor, { pf1NextMetamagic, actionId });

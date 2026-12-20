@@ -1,5 +1,10 @@
-import { initializeStateAndDialog } from "./migration-utils.mjs";
-import { isMigrated } from "./migration-utils.mjs";
+import {
+  copyLegacyDocumentFlags,
+  hasCurrentMigrationMarker,
+  initializeStateAndDialog,
+  isMigrated,
+  setMigratedVersion,
+} from "./migration-utils.mjs";
 
 const ICON_MAP = /** @type {const} */ ({
   gladius: "gladius",
@@ -168,6 +173,8 @@ async function _migrateMessage(cm, { legacy = false, commit = true, _state } = {
 
   if (foundry.utils.isEmpty(updateData)) return null;
 
+  if (!hasCurrentMigrationMarker(cm)) setMigratedVersion(updateData);
+
   if (commit) return cm.update(updateData);
   return updateData;
 }
@@ -184,6 +191,9 @@ function _migrateMessageData(cmData, { legacy = false } = {}) {
   const updateData = {};
 
   const flags = cmData.flags?.pf1;
+
+  // Copy non-skipped legacy pf1 flags to pf1-next without overwriting existing values
+  copyLegacyDocumentFlags(cmData, updateData);
 
   const metadata = flags?.metadata;
   if (metadata) {

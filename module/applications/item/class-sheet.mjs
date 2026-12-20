@@ -1,3 +1,4 @@
+import * as PF1CONST from "../../const.mjs";
 import { ItemSheetPF } from "./abstract/item-sheet.mjs";
 
 /**
@@ -134,7 +135,7 @@ export class ClassSheetPF extends ItemSheetPF {
     context.isPCClass = !context.isNPCClass && !context.isRacialHD;
 
     /** @type {pf1.applications.settings.HealthConfigModel} */
-    const healthConfig = game.settings.get("pf1", "healthConfig");
+    const healthConfig = game.settings.get(PF1CONST.SYSTEM_ID, "healthConfig");
     context.healthConfig = actor ? healthConfig.getClassHD(item, actor.type) : null;
     context.actorHealthConfig = healthConfig.getActorConfig(actor);
 

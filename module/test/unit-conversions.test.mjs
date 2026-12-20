@@ -1,4 +1,6 @@
 // Metric-Imperial equivalencies
+import * as PF1CONST from "../const.mjs";
+
 const conversions = [
   [
     [9, "m"],
@@ -37,13 +39,13 @@ export function registerUnitConversionTests() {
     async (context) => {
       const { describe, it, expect, before, after } = context;
 
-      const origDistance = game.settings.get("pf1", "distanceUnits");
+      const origDistance = game.settings.get(PF1CONST.SYSTEM_ID, "distanceUnits");
 
       describe("distance", () => {
         describe("imperial", () => {
           before(async () => {
             console.debug("Set Distance System: imperial");
-            await game.settings.set("pf1", "distanceUnits", "imperial");
+            await game.settings.set(PF1CONST.SYSTEM_ID, "distanceUnits", "imperial");
           });
 
           it("typeless (30 = 30 ft)", () => {
@@ -111,7 +113,7 @@ export function registerUnitConversionTests() {
         describe("metric", () => {
           before(async () => {
             console.debug("Set Distance System: metric");
-            await game.settings.set("pf1", "distanceUnits", "metric");
+            await game.settings.set(PF1CONST.SYSTEM_ID, "distanceUnits", "metric");
           });
 
           it("typeless (30 = 9 m)", () => {
@@ -164,7 +166,7 @@ export function registerUnitConversionTests() {
 
       after(async () => {
         console.debug(`Restoring Original Distance System: ${origDistance}`);
-        await game.settings.set("pf1", "distanceUnits", origDistance);
+        await game.settings.set(PF1CONST.SYSTEM_ID, "distanceUnits", origDistance);
       });
     },
     {

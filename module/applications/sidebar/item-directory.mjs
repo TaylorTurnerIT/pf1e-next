@@ -22,7 +22,7 @@ export class ItemDirectoryPF extends foundry.applications.sidebar.tabs.ItemDirec
 
   /** @hidden */
   static DEFAULT_OPTIONS = {
-    renderUpdateKeys: ["system.unidentified.name", "system.identified", "flags.pf1.container"],
+    renderUpdateKeys: ["system.unidentified.name", "system.identified", "flags.pf1-next.container", "flags.pf1.container"],
   };
 
   /**
@@ -83,7 +83,10 @@ export class ItemDirectoryPF extends foundry.applications.sidebar.tabs.ItemDirec
    */
   _createDroppedEntry(entry, updates = {}) {
     if (entry.inContainer) {
-      foundry.utils.setProperty(updates, "flags.pf1.container", _del);
+      foundry.utils.setProperty(updates, "flags.pf1-next.container", _del);
+      if (entry.flags?.pf1?.container !== undefined) {
+        foundry.utils.setProperty(updates, "flags.pf1.container", _del);
+      }
     }
     return super._createDroppedEntry(entry, updates);
   }

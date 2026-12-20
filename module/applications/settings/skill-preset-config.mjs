@@ -3,6 +3,8 @@
  *
  * @hideconstructor
  */
+import * as PF1CONST from "../../const.mjs";
+
 export class SkillPresetConfigModel extends foundry.abstract.DataModel {
   static defineSchema() {
     const { fields } = foundry.data;
@@ -14,7 +16,9 @@ export class SkillPresetConfigModel extends foundry.abstract.DataModel {
       }),
       consolidated: new fields.BooleanField({ initial: false }),
       background: new fields.BooleanField({ initial: () => {
-        const bgsk = game.settings.storage.get("world").find((i) => i.key === "pf1.allowBackgroundSkills");
+        const worldSettings = game.settings.storage.get("world");
+        const bgsk = worldSettings.find((i) => i.key === `${PF1CONST.SYSTEM_ID}.allowBackgroundSkills`)
+          ?? worldSettings.find((i) => i.key === `${PF1CONST.LEGACY_SYSTEM_ID}.allowBackgroundSkills`);
         return bgsk?.value ?? false;
       } }),
       sets: new fields.BooleanField({ initial: false }),
@@ -27,7 +31,7 @@ export class SkillPresetConfig extends foundry.applications.api.HandlebarsApplic
   #preset = "custom";
 
   /** @type {SkillPresetConfigModel} */
-  #config = game.settings.get("pf1", "skills");
+  #config = game.settings.get(PF1CONST.SYSTEM_ID, "skills");
 
   /** @type {Set<string>} */
   #packs = this.#config.packs;
@@ -219,7 +223,7 @@ export class SkillPresetConfig extends foundry.applications.api.HandlebarsApplic
    * @param {HTMLElement} target
    */
   static #onSave(event, target) {
-    game.settings.set("pf1", "skills", {
+    game.settings.set(PF1CONST.SYSTEM_ID, "skills", {
       packs: [...this.#packs],
       background: this.#background,
       consolidated: this.#consolidated,

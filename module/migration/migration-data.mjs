@@ -104,7 +104,7 @@ export const moved = /** @type {const} */ ({
 });
 
 export const SHEET_RENAMES = /** @type {const} */ ({
-  ActorSheetPFCharacter: "CharacterSheetPF ",
+  ActorSheetPFCharacter: "CharacterSheetPF",
   ActorSheetPFNPC: "NPCSheetPF",
   ActorSheetPFNPCLoot: "LootSheetPF",
   ActorSheetPFNPCLite: "NPCLiteSheetPF",

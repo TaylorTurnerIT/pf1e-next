@@ -60,6 +60,7 @@ import * as pf1eNextOverlayLayer from "./ux-next/canvas/foundry-overlay-layer.mj
 import * as pf1eNextFigmentBridge from "./ux-next/canvas/foundry-figment-bridge.mjs";
 import * as pf1eNextClockBridge from "./combat-next/foundry-clock-bridge.mjs";
 import * as pf1eNextSpellBridge from "./applications/actor/alt-spell-bridge.mjs";
+import { registerPartyMonitorUI } from "./applications/ux-next/alt-party-monitor-app.mjs";
 
 const pf1eNext = Object.freeze({
   systemId: PF1CONST.SYSTEM_ID,
@@ -309,6 +310,7 @@ Hooks.once("init", function pf1Init() {
   pf1eNextAuraBridge.registerCanvasAuraBridge();
   pf1eNextOverlayLayer.registerCanvasOverlayLayer();
   pf1eNextFigmentBridge.registerCanvasFigmentBridge();
+  pf1.applications.partyMonitorUI = registerPartyMonitorUI();
 
   for (const app of Object.values(applications.item)) {
     if (!app.SHEET_CONFIG) continue;
@@ -344,7 +346,7 @@ Hooks.once("init", function pf1Init() {
 
   // Initialize conditions for world
   // Clear core effects, except for "dead" if core effects are unwanted
-  if (!game.settings.get("pf1", "coreEffects")) {
+  if (!game.settings.get(PF1CONST.SYSTEM_ID, "coreEffects")) {
     CONFIG.statusEffects = {};
   }
 
@@ -362,7 +364,7 @@ Hooks.once("init", function pf1Init() {
   pf1.applications.compendiumBrowser.CompendiumBrowser.registerDefault();
 
   // Delay pack preparation after babele is ready if it is in use
-  if (game.modules.get("babele")?.active && game.settings.get("pf1", "integration").babele)
+  if (game.modules.get("babele")?.active && game.settings.get(PF1CONST.SYSTEM_ID, "integration").babele)
     Hooks.once("babele.ready", preparePacks);
   else Hooks.once("ready", preparePacks);
 
@@ -745,12 +747,12 @@ Hooks.once("ready", async () => {
   if (needMigration) await pf1.migrations.autoMigrate();
 
   // Show changelog
-  if (!game.settings.get("pf1", "dontShowChangelog")) {
-    const v = game.settings.get("pf1", "changelogVersion");
+  if (!game.settings.get(PF1CONST.SYSTEM_ID, "dontShowChangelog")) {
+    const v = game.settings.get(PF1CONST.SYSTEM_ID, "changelogVersion");
 
     if (foundry.utils.isNewerVersion(game.system.version, v)) {
       new pf1.applications.ChangeLog().render(true);
-      game.settings.set("pf1", "changelogVersion", game.system.version);
+      game.settings.set(PF1CONST.SYSTEM_ID, "changelogVersion", game.system.version);
     }
   }
 
@@ -758,7 +760,7 @@ Hooks.once("ready", async () => {
   Hooks.callAll("pf1.ready");
 
   // First launch
-  const firstLaunch = game.settings.get("pf1", "firstLaunch");
+  const firstLaunch = game.settings.get(PF1CONST.SYSTEM_ID, "firstLaunch");
   if (firstLaunch) {
     if (pf1.utils.internal.isNewWorld()) {
       Hooks.callAll("pf1.nue.firstLaunch");
@@ -769,7 +771,7 @@ Hooks.once("ready", async () => {
     }
     // Unset first launch marker
     else if (game.user.isActiveGM) {
-      game.settings.set("pf1", "firstLaunch", false);
+      game.settings.set(PF1CONST.SYSTEM_ID, "firstLaunch", false);
     }
   }
 

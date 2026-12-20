@@ -1,3 +1,4 @@
+import * as PF1CONST from "../const.mjs";
 import { createTestActor } from "./actor-utils.mjs";
 import { fetchPackEntryData } from "./utils.mjs";
 
@@ -31,8 +32,8 @@ export const registerItemWeightTests = () => {
         items.worldAcid = await game.items.importFromCompendium(pack, acid.id);
         items.embeddedAcid = await Item.implementation.create(acid.toObject(), { parent: actor });
 
-        settingUnits = game.settings.get("pf1", "units");
-        settingWeightUnits = game.settings.get("pf1", "weightUnits");
+        settingUnits = game.settings.get(PF1CONST.SYSTEM_ID, "units");
+        settingWeightUnits = game.settings.get(PF1CONST.SYSTEM_ID, "weightUnits");
       });
 
       after(async () => {
@@ -42,22 +43,22 @@ export const registerItemWeightTests = () => {
         await actor.sheet.close({ submit: false });
         await actor.delete();
 
-        await game.settings.set("pf1", "units", settingUnits);
-        await game.settings.set("pf1", "weightUnits", settingWeightUnits);
+        await game.settings.set(PF1CONST.SYSTEM_ID, "units", settingUnits);
+        await game.settings.set(PF1CONST.SYSTEM_ID, "weightUnits", settingWeightUnits);
       });
 
       for (const { units, weightUnits } of configurations) {
         describe(`Using ${units} units and ${weightUnits} weight units:`, function () {
           this.timeout(15_000); // These are slow tests
           before(async () => {
-            await game.settings.set("pf1", "units", units);
-            await game.settings.set("pf1", "weightUnits", weightUnits);
+            await game.settings.set(PF1CONST.SYSTEM_ID, "units", units);
+            await game.settings.set(PF1CONST.SYSTEM_ID, "weightUnits", weightUnits);
             actor.reset();
           });
 
           it("Settings should be applied correctly", () => {
-            expect(game.settings.get("pf1", "weightUnits")).to.equal(weightUnits);
-            expect(game.settings.get("pf1", "units")).to.equal(units);
+            expect(game.settings.get(PF1CONST.SYSTEM_ID, "weightUnits")).to.equal(weightUnits);
+            expect(game.settings.get(PF1CONST.SYSTEM_ID, "units")).to.equal(units);
             let expectedSystem = weightUnits;
             if (expectedSystem === "default") expectedSystem = units;
             expect(pf1.utils.getWeightSystem()).to.equal(expectedSystem);
@@ -171,8 +172,8 @@ const getPresentationForWeight = (weight) => pf1.utils.convertWeight(weight).toF
  * @returns {string} The weight's presentation
  */
 const getCarriedPresentationForWeight = (weight) => {
-  let usystem = game.settings.get("pf1", "weightUnits"); // override
-  if (usystem === "default") usystem = game.settings.get("pf1", "units");
+  let usystem = game.settings.get(PF1CONST.SYSTEM_ID, "weightUnits"); // override
+  if (usystem === "default") usystem = game.settings.get(PF1CONST.SYSTEM_ID, "units");
   const displayWeight = pf1.utils.limitPrecision(pf1.utils.convertWeight(weight), 1, "round");
   if (usystem === "metric") return _loc("PF1.CarryLabelKg", { kg: displayWeight });
   else return _loc("PF1.Carry.Label", { lbs: displayWeight });

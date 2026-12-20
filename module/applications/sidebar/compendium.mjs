@@ -18,7 +18,7 @@ export class CompendiumPF extends foundry.applications.sidebar.apps.Compendium {
    */
   async _preparePartContext(partId, context, options) {
     if (partId === "directory" && options.isFirstRender) {
-      await this.collection.getIndex({ fields: ["flags.pf1.container"] });
+      await this.collection.getIndex({ fields: ["flags.pf1-next.container", "flags.pf1.container"] });
     }
 
     context = await super._preparePartContext(partId, context, options);
@@ -97,7 +97,10 @@ export class CompendiumPF extends foundry.applications.sidebar.apps.Compendium {
   async _createDroppedEntry(entry, updates = {}) {
     const isItemPack = this.collection.documentName === "Item";
     if (isItemPack) {
-      foundry.utils.setProperty(updates, "flags.pf1.container", _del);
+      foundry.utils.setProperty(updates, "flags.pf1-next.container", _del);
+      if (entry.flags?.pf1?.container !== undefined) {
+        foundry.utils.setProperty(updates, "flags.pf1.container", _del);
+      }
     }
 
     if (isItemPack && entry.type === "container") {

@@ -13,7 +13,7 @@
  *    and interactive Build Inspector, Character Builder, and Metamagic Drawer windows.
  */
 
-import { SYSTEM_PATH } from "../../const.mjs";
+import { SYSTEM_ID, SYSTEM_PATH } from "../../const.mjs";
 import {
   ALT_SHEET_DEFAULT_THEME,
   ALT_SHEET_FLAG_KEY,
@@ -68,6 +68,15 @@ import {
 } from "../../ux-next/sheets/strikes-part.ts";
 
 const ALT_TPL_BASE = `${SYSTEM_PATH}/templates/actors/alt`;
+
+function shouldSkipStrikeRollDialog(event) {
+  const reverse = Boolean(event?.shiftKey);
+  const getter = globalThis.pf1?.utils?.internal?.getSkipDialog;
+  if (typeof getter === "function") {
+    return Boolean(getter("skipRollDialogs", reverse));
+  }
+  return reverse;
+}
 
 function sanitizeWindowKey(actor) {
   return String(actor?.uuid ?? actor?.id ?? "actor").replaceAll(/[^a-zA-Z0-9_-]/g, "_");
@@ -771,7 +780,7 @@ export const AltSheetMixin = (BaseClass) =>
         return;
       }
 
-      if (event?.shiftKey) {
+      if (shouldSkipStrikeRollDialog(event)) {
         if (this.#rolling) return;
         this.#rolling = true;
         if (target && "disabled" in target) target.disabled = true;
@@ -782,7 +791,7 @@ export const AltSheetMixin = (BaseClass) =>
             strike,
             activeStances: this.#activeStances,
           });
-          const gmSetting = game?.settings?.get?.("pf1", "showNpcDcAndAc");
+          const gmSetting = game?.settings?.get?.(SYSTEM_ID, "showNpcDcAndAc");
           const gmPrivacyMode = gmSetting !== "always";
           const formState = buildDefaultAttackFormState(tactical, strike, this.actor, this.#activeStances);
           await executeStrikeAttackRoll({
@@ -840,7 +849,7 @@ export const AltSheetMixin = (BaseClass) =>
         return;
       }
 
-      if (event?.shiftKey) {
+      if (shouldSkipStrikeRollDialog(event)) {
         if (this.#rolling) return;
         this.#rolling = true;
         if (target && "disabled" in target) target.disabled = true;
@@ -851,7 +860,7 @@ export const AltSheetMixin = (BaseClass) =>
             strike,
             activeStances: this.#activeStances,
           });
-          const gmSetting = game?.settings?.get?.("pf1", "showNpcDcAndAc");
+          const gmSetting = game?.settings?.get?.(SYSTEM_ID, "showNpcDcAndAc");
           const gmPrivacyMode = gmSetting !== "always";
           const formState = buildDefaultAttackFormState(tactical, strike, this.actor, this.#activeStances);
           await executeStrikeAttackRoll({
@@ -951,7 +960,7 @@ export const AltSheetMixin = (BaseClass) =>
         return;
       }
 
-      if (event?.shiftKey) {
+      if (shouldSkipStrikeRollDialog(event)) {
         if (this.#rolling) return;
         this.#rolling = true;
         if (target && "disabled" in target) target.disabled = true;
@@ -962,7 +971,7 @@ export const AltSheetMixin = (BaseClass) =>
             strike,
             activeStances: this.#activeStances,
           });
-          const gmSetting = game?.settings?.get?.("pf1", "showNpcDcAndAc");
+          const gmSetting = game?.settings?.get?.(SYSTEM_ID, "showNpcDcAndAc");
           const gmPrivacyMode = gmSetting !== "always";
           const formState = buildDefaultAttackFormState(tactical, strike, this.actor, this.#activeStances);
           await executeStrikeAttackRoll({

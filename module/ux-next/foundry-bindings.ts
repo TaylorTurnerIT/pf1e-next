@@ -1901,8 +1901,8 @@ export function registerPF1NextRuntime(
       let autoPan = false;
       try {
         const settings = runtime.game?.settings as { get?: (s: string, k: string) => unknown; settings?: { has?: (k: string) => boolean } } | undefined;
-        if (settings?.settings?.has?.("pf1.autoPanOnTurn")) {
-          autoPan = Boolean(settings.get?.("pf1", "autoPanOnTurn"));
+        if (settings?.settings?.has?.("pf1-next.autoPanOnTurn")) {
+          autoPan = Boolean(settings.get?.("pf1-next", "autoPanOnTurn"));
         }
       } catch {
         autoPan = false;
@@ -2052,7 +2052,7 @@ export function registerPF1NextRuntime(
         }
         let autoApplyBleed = false;
         try {
-          autoApplyBleed = Boolean(runtime.game?.settings?.get?.("pf1", "autoApplyDamage"));
+          autoApplyBleed = Boolean(runtime.game?.settings?.get?.("pf1-next", "autoApplyDamage"));
         } catch {
           autoApplyBleed = false;
         }

@@ -24,6 +24,7 @@ import {
   resolveBonusLedger,
   type BonusLedgerEntry,
 } from "../engine/bonus-ledger";
+import { PF1E_NEXT_MIGRATION_SCHEMA_VERSION } from "../engine/index";
 import {
   ABILITY_KEYS,
   createRuleCitation,
@@ -56,7 +57,55 @@ import {
 export const LEGACY_BACKUP_NAMESPACE = "pf1-next" as const;
 export const LEGACY_SYSTEM_ID_VALUE = "pf1" as const;
 export const NEXT_SYSTEM_ID_VALUE = "pf1-next" as const;
-export const IMPORTER_SCHEMA_VERSION = "12.0.0-next.0" as const;
+export const IMPORTER_SCHEMA_VERSION = PF1E_NEXT_MIGRATION_SCHEMA_VERSION;
+
+const SKIP_LEGACY_COPY_FLAG_KEYS: ReadonlySet<string> = new Set([
+  "migration",
+  "legacyBackup",
+  "migrationMeta",
+]);
+
+/**
+ * Copies legacy `flags.pf1.*` keys into `flags["pf1-next"].*` on a cloned document
+ * without overwriting any key already set on `flags["pf1-next"]` (even if `false`,
+ * `0`, `""`, or `null`). Leaves `flags.pf1` intact for lossless rollback.
+ */
+export function copyLegacyPf1FlagsToNext<T extends Record<string, unknown>>(
+  doc: T,
+): { readonly document: T; readonly copiedKeys: readonly string[] } {
+  const cloned = deepClone(doc) as Record<string, unknown>;
+  const flags = isPlainRecord(cloned.flags) ? { ...cloned.flags } : undefined;
+  if (!flags) {
+    return { document: cloned as T, copiedKeys: [] };
+  }
+
+  const legacyFlags = isPlainRecord(flags[LEGACY_SYSTEM_ID_VALUE])
+    ? (flags[LEGACY_SYSTEM_ID_VALUE] as Record<string, unknown>)
+    : undefined;
+  if (!legacyFlags) {
+    return { document: cloned as T, copiedKeys: [] };
+  }
+
+  const nextFlags = isPlainRecord(flags[NEXT_SYSTEM_ID_VALUE])
+    ? { ...(flags[NEXT_SYSTEM_ID_VALUE] as Record<string, unknown>) }
+    : {};
+  const copiedKeys: string[] = [];
+
+  for (const [key, value] of Object.entries(legacyFlags)) {
+    if (value === undefined) continue;
+    if (SKIP_LEGACY_COPY_FLAG_KEYS.has(key)) continue;
+    if (Object.hasOwn(nextFlags, key) && nextFlags[key] !== undefined) continue;
+    nextFlags[key] = deepClone(value);
+    copiedKeys.push(key);
+  }
+
+  if (copiedKeys.length > 0) {
+    flags[NEXT_SYSTEM_ID_VALUE] = nextFlags;
+    cloned.flags = flags;
+  }
+
+  return { document: cloned as T, copiedKeys };
+}
 
 export type Pf1ImportKind = "world" | "actor" | "item" | "pack";
 
@@ -1866,7 +1915,7 @@ export class Pf1Importer implements Pf1WorldImporter {
     const liftLegacyRules = options?.liftLegacyRules ?? true;
 
     const rewriteRes = this.rewriter.rewriteDocument(originalSnapshot, options?.uuidOptions);
-    const migrated = deepClone(rewriteRes.value) as Record<string, unknown>;
+    const migrated = copyLegacyPf1FlagsToNext(deepClone(rewriteRes.value) as Record<string, unknown>).document;
     updateStatsSystemId(migrated);
 
     const adapted = this.adapter.adaptItem(migrated as LegacyItemDocumentInput);
@@ -1917,7 +1966,7 @@ export class Pf1Importer implements Pf1WorldImporter {
     const liftLegacyRules = options?.liftLegacyRules ?? true;
 
     const rewriteRes = this.rewriter.rewriteDocument(originalSnapshot, options?.uuidOptions);
-    const migrated = deepClone(rewriteRes.value) as Record<string, unknown>;
+    const migrated = copyLegacyPf1FlagsToNext(deepClone(rewriteRes.value) as Record<string, unknown>).document;
     updateStatsSystemId(migrated);
 
     const diagnostics: LegacyAdapterDiagnostic[] = [];
@@ -1943,7 +1992,7 @@ export class Pf1Importer implements Pf1WorldImporter {
     if (Array.isArray(migrated.items)) {
       migrated.items = migrated.items.map((rawItem) => {
         if (!isPlainRecord(rawItem)) return rawItem;
-        const clonedItem = { ...rawItem };
+        const clonedItem = copyLegacyPf1FlagsToNext({ ...rawItem }).document;
         updateStatsSystemId(clonedItem);
         const adapted = this.adapter.adaptItem(clonedItem as LegacyItemDocumentInput);
         diagnostics.push(...adapted.diagnostics);
@@ -2008,7 +2057,7 @@ export class Pf1Importer implements Pf1WorldImporter {
     const originalWorld = deepClone(world);
     const preview = this.previewImportMigration(originalWorld, options);
 
-    const migratedWorld = deepClone(originalWorld) as Record<string, unknown>;
+    const migratedWorld = copyLegacyPf1FlagsToNext(deepClone(originalWorld) as Record<string, unknown>).document;
     migratedWorld.system = NEXT_SYSTEM_ID_VALUE;
 
     let liftedRulesCount = 0;

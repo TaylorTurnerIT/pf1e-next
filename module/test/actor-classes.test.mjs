@@ -1,3 +1,4 @@
+import * as PF1CONST from "../const.mjs";
 import { createTestActor, addCompendiumItemToActor, unitTest_renderActorSheet } from "./actor-utils.mjs";
 
 export const registerActorItemClassTests = () => {
@@ -68,12 +69,12 @@ export const registerActorItemClassTests = () => {
           });
 
           describe("has appropriate hit points", () => {
-            const previousHealthConfig = game.settings.get("pf1", "healthConfig").toObject();
+            const previousHealthConfig = game.settings.get(PF1CONST.SYSTEM_ID, "healthConfig").toObject();
 
             before(async () => {
               // Set HP to automatic calculation
               await game.settings.set(
-                "pf1",
+                PF1CONST.SYSTEM_ID,
                 "healthConfig",
                 foundry.utils.mergeObject(
                   previousHealthConfig,
@@ -98,7 +99,7 @@ export const registerActorItemClassTests = () => {
               actor.reset(); // Ensure setting change takes hold
             });
             after(async () => {
-              await game.settings.set("pf1", "healthConfig", previousHealthConfig);
+              await game.settings.set(PF1CONST.SYSTEM_ID, "healthConfig", previousHealthConfig);
             });
             /**
              * Combined with base Con (16),
@@ -144,11 +145,11 @@ export const registerActorItemClassTests = () => {
           });
 
           describe("has appropriate hit points", () => {
-            const previousHealthConfig = game.settings.get("pf1", "healthConfig").toObject();
+            const previousHealthConfig = game.settings.get(PF1CONST.SYSTEM_ID, "healthConfig").toObject();
             before(async () => {
               // Set HP to automatic calculation
               await game.settings.set(
-                "pf1",
+                PF1CONST.SYSTEM_ID,
                 "healthConfig",
                 foundry.utils.mergeObject(
                   previousHealthConfig,
@@ -174,7 +175,7 @@ export const registerActorItemClassTests = () => {
               actor.reset();
             });
             after(async () => {
-              await game.settings.set("pf1", "healthConfig", previousHealthConfig);
+              await game.settings.set(PF1CONST.SYSTEM_ID, "healthConfig", previousHealthConfig);
             });
             /**
              * Combined with base Con (16),
@@ -186,11 +187,11 @@ export const registerActorItemClassTests = () => {
           });
 
           describe("has appropriate wounds/vigor", () => {
-            const previousHealthConfig = game.settings.get("pf1", "healthConfig").toObject();
+            const previousHealthConfig = game.settings.get(PF1CONST.SYSTEM_ID, "healthConfig").toObject();
             before(async () => {
               // Set wounds/vigor
               await game.settings.set(
-                "pf1",
+                PF1CONST.SYSTEM_ID,
                 "healthConfig",
                 foundry.utils.mergeObject(
                   previousHealthConfig,
@@ -208,7 +209,7 @@ export const registerActorItemClassTests = () => {
               actor.reset();
             });
             after(async () => {
-              await game.settings.set("pf1", "healthConfig", previousHealthConfig);
+              await game.settings.set(PF1CONST.SYSTEM_ID, "healthConfig", previousHealthConfig);
             });
 
             describe("wounds", () => {
@@ -226,13 +227,13 @@ export const registerActorItemClassTests = () => {
 
           describe("has appropriate BAB", () => {
             describe("under regular rules", () => {
-              const prevSetting = game.settings.get("pf1", "useFractionalBaseBonuses");
+              const prevSetting = game.settings.get(PF1CONST.SYSTEM_ID, "useFractionalBaseBonuses");
               before(async () => {
-                if (prevSetting) await game.settings.set("pf1", "useFractionalBaseBonuses", false);
+                if (prevSetting) await game.settings.set(PF1CONST.SYSTEM_ID, "useFractionalBaseBonuses", false);
                 actor.reset();
               });
               after(async () => {
-                if (prevSetting) await game.settings.set("pf1", "useFractionalBaseBonuses", true);
+                if (prevSetting) await game.settings.set(PF1CONST.SYSTEM_ID, "useFractionalBaseBonuses", true);
               });
 
               it("has appropriate BAB", () => {
@@ -241,13 +242,13 @@ export const registerActorItemClassTests = () => {
             });
 
             describe("under Fractional Base Bonuses", () => {
-              const prevSetting = game.settings.get("pf1", "useFractionalBaseBonuses");
+              const prevSetting = game.settings.get(PF1CONST.SYSTEM_ID, "useFractionalBaseBonuses");
               before(async () => {
-                if (!prevSetting) await game.settings.set("pf1", "useFractionalBaseBonuses", true);
+                if (!prevSetting) await game.settings.set(PF1CONST.SYSTEM_ID, "useFractionalBaseBonuses", true);
                 actor.reset();
               });
               after(async () => {
-                if (!prevSetting) await game.settings.set("pf1", "useFractionalBaseBonuses", false);
+                if (!prevSetting) await game.settings.set(PF1CONST.SYSTEM_ID, "useFractionalBaseBonuses", false);
               });
 
               it("has appropriate BAB", () => {
@@ -258,13 +259,13 @@ export const registerActorItemClassTests = () => {
 
           describe("has appropriate saving throws", () => {
             describe("under regular rules", () => {
-              const prevSetting = game.settings.get("pf1", "useFractionalBaseBonuses");
+              const prevSetting = game.settings.get(PF1CONST.SYSTEM_ID, "useFractionalBaseBonuses");
               before(async () => {
-                if (prevSetting) await game.settings.set("pf1", "useFractionalBaseBonuses", false);
+                if (prevSetting) await game.settings.set(PF1CONST.SYSTEM_ID, "useFractionalBaseBonuses", false);
                 actor.reset();
               });
               after(async () => {
-                if (prevSetting) await game.settings.set("pf1", "useFractionalBaseBonuses", true);
+                if (prevSetting) await game.settings.set(PF1CONST.SYSTEM_ID, "useFractionalBaseBonuses", true);
               });
 
               it("has appropriate Fortitude", () => {
@@ -279,13 +280,13 @@ export const registerActorItemClassTests = () => {
             });
 
             describe("under Fractional Base Bonuses", () => {
-              const prevSetting = game.settings.get("pf1", "useFractionalBaseBonuses");
+              const prevSetting = game.settings.get(PF1CONST.SYSTEM_ID, "useFractionalBaseBonuses");
               before(async () => {
-                if (!prevSetting) await game.settings.set("pf1", "useFractionalBaseBonuses", true);
+                if (!prevSetting) await game.settings.set(PF1CONST.SYSTEM_ID, "useFractionalBaseBonuses", true);
                 actor.reset();
               });
               after(async () => {
-                if (!prevSetting) await game.settings.set("pf1", "useFractionalBaseBonuses", false);
+                if (!prevSetting) await game.settings.set(PF1CONST.SYSTEM_ID, "useFractionalBaseBonuses", false);
               });
 
               it("has appropriate Fortitude", () => {

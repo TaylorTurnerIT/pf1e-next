@@ -1240,8 +1240,8 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
       settings: {
         get: (ns: string, key: string) => {
           if (ns === "core" && key === "messageMode") return currentMsgMode;
-          if (ns === "pf1" && key === "rulesetVariant") return currentRuleset;
-          if (ns === "pf1" && key === "showNpcDcAndAc") return "gm-only";
+          if (ns === "pf1-next" && key === "rulesetVariant") return currentRuleset;
+          if (ns === "pf1-next" && key === "showNpcDcAndAc") return "gm-only";
           throw new Error(`Unregistered setting ${ns}.${key}`);
         },
       },
@@ -1856,7 +1856,7 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
       users: { activeGM: { isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] },
       messages: storedMsgs,
       settings: {
-        settings: new Set(["pf1.gmAttackSnapshots"]),
+        settings: new Set(["pf1-next.gmAttackSnapshots"]),
         get: (_ns: string, k: string) =>
           k === "gmAttackSnapshots" ? gmClientSnapStore : (k === "messageMode" ? "public" : "gm-only"),
         set: async (_ns: string, k: string, v: Record<string, unknown>) => {
@@ -2707,7 +2707,7 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
       users: { activeGM: { isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] },
       messages: storedMessages,
       settings: {
-        settings: new Set(["pf1.gmAttackSnapshots"]),
+        settings: new Set(["pf1-next.gmAttackSnapshots"]),
         get: (_ns: string, k: string) =>
           k === "gmAttackSnapshots" ? gmClientSnapStore : (k === "messageMode" ? "public" : "gm-only"),
         set: async (_ns: string, k: string, v: Record<string, unknown>) => {

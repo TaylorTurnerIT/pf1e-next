@@ -20,7 +20,7 @@ export const createTestActor = async (data = {}) => {
         },
       },
       flags: {
-        pf1: {
+        "pf1-next": {
           forTesting: true,
         },
       },
@@ -45,7 +45,7 @@ export const addCompendiumItemToActor = async (actor, packName, itemName, extraD
   const data = foundry.utils.mergeObject(packItemData, extraData, { inplace: false });
   foundry.utils.mergeObject(data, {
     flags: {
-      pf1: {
+      "pf1-next": {
         forTesting: true,
       },
     },

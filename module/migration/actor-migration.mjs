@@ -1,6 +1,13 @@
+import { LEGACY_SYSTEM_ID, SYSTEM_ID } from "../const.mjs";
 import * as _items from "./item-migration.mjs";
 import * as _aes from "./ae-migration.mjs";
-import { contextMarker, setMigratedVersion, clearEmptyValues } from "./migration-utils.mjs";
+import {
+  contextMarker,
+  copyLegacyDocumentFlags,
+  hasCurrentMigrationMarker,
+  setMigratedVersion,
+  clearEmptyValues,
+} from "./migration-utils.mjs";
 import * as migrationData from "./migration-data.mjs";
 import * as commonMigration from "./common-migration.mjs";
 
@@ -157,8 +164,14 @@ async function _migrateData(actor, { prune = false, legacy = false, marker = tru
 
   if (foundry.utils.isEmpty(updateData.system)) delete updateData.system;
 
+  // Copy non-skipped legacy pf1 flags to pf1-next without overwriting existing values
+  copyLegacyDocumentFlags(actorData, updateData);
+  if (actorData.prototypeToken) {
+    copyLegacyDocumentFlags(actorData.prototypeToken, updateData, { targetPrefix: "prototypeToken." });
+  }
+
   // Record migrated version
-  if (marker && actor.flags?.pf1?.migration !== game.system.version) setMigratedVersion(updateData);
+  if (marker && !hasCurrentMigrationMarker(actor)) setMigratedVersion(updateData);
 
   const operations = [];
 
@@ -471,8 +484,11 @@ async function _migrateResourceLinkedItems(actor) {
  * @since PF1 v10
  */
 function _migrateFlags(actorData, updateData) {
-  const flags = actorData.flags?.pf1;
-  if (!flags) return;
+  const legacyFlags = actorData.flags?.[LEGACY_SYSTEM_ID];
+  if (!legacyFlags) return;
+
+  // Never clobber an already-set pf1-next visionSharing flag
+  if (actorData.flags?.[SYSTEM_ID]?.visionSharing !== undefined) return;
 
   const getUniformValue = (v) => {
     if (v === "true" || v === "yes" || v === true) return true;
@@ -480,96 +496,66 @@ function _migrateFlags(actorData, updateData) {
     return null;
   };
 
-  const flagUpdates = {};
+  const hasUserLookup = typeof game.users?.get === "function";
+  const nextVisionSharing = {};
 
-  // visionPermission to visionSharing
-  if (flags.visionPermission) {
-    flagUpdates.visionSharing.default = getUniformValue(flags.visionPermission.default);
-    flagUpdates.visionSharing.users = Object.fromEntries(
-      Object.entries(flags.visionPermission?.users ?? {}).map(([uid, data]) => [uid, getUniformValue(data.level)]),
-    );
-
-    // Cleanup pointless users
-    for (const [uid, shared] of Object.entries(flagUpdates.visionSharing.users ?? {})) {
-      if (shared === null) {
-        delete flagUpdates.visionSharing.users[uid];
-      }
-    }
-    if (foundry.utils.isEmpty(flagUpdates.visionSharing.users)) {
-      delete flagUpdates.visionSharing.users;
+  // Legacy visionPermission -> normalized pf1-next visionSharing
+  if (legacyFlags.visionPermission) {
+    if (getUniformValue(legacyFlags.visionPermission.default) === true) {
+      nextVisionSharing.default = true;
     }
 
-    // Cleanup pointless default
-    if (flagUpdates.visionSharing.default !== true) {
-      delete flagUpdates.visionSharing.default;
+    const users = {};
+    for (const [uid, data] of Object.entries(legacyFlags.visionPermission?.users ?? {})) {
+      const shared = getUniformValue(data?.level);
+      if (shared === null) continue;
+      if (hasUserLookup && !game.users.get(uid)) continue;
+      users[uid] = shared;
     }
-
-    flagUpdates.visionPermission = _del;
+    if (!foundry.utils.isEmpty(users)) {
+      nextVisionSharing.users = users;
+    }
   }
 
-  // Cleanup vision sharing
+  // Legacy visionSharing cleanup -> normalized pf1-next visionSharing (takes precedence over visionPermission)
   // Added with PF1 v11.4
-  if (flags.visionSharing) {
-    let noDefault = false,
-      noUsers = false;
-
-    if (flags.visionSharing.default !== undefined) {
-      const _default = getUniformValue(flags.visionSharing.default);
-      // Remove redundant value
-      if (_default !== true) {
-        flagUpdates.visionSharing ??= {};
-        flagUpdates.visionSharing.default = _del;
-        noDefault = true;
+  if (legacyFlags.visionSharing) {
+    if (legacyFlags.visionSharing.default !== undefined) {
+      if (getUniformValue(legacyFlags.visionSharing.default) === true) {
+        nextVisionSharing.default = true;
       }
-      // Fix value
-      else if (_default !== flags.visionSharing.default) {
-        flagUpdates.visionSharing ??= {};
-        flagUpdates.visionSharing.default = _default;
+      else {
+        delete nextVisionSharing.default;
       }
     }
 
-    let users = 0; // Count retained users
-    for (const [uid, _enabled] of Object.entries(flags.visionSharing.users ?? {})) {
-      users++;
-      const enabled = getUniformValue(_enabled);
-      // Remove redundant value
-      if (enabled === null || !game.users.get(uid)) {
-        flagUpdates.visionSharing ??= {};
-        flagUpdates.visionSharing.users ??= {};
-        flagUpdates.visionSharing.users[uid] = _del;
-        users--;
+    const users = { ...nextVisionSharing.users };
+    for (const [uid, rawEnabled] of Object.entries(legacyFlags.visionSharing.users ?? {})) {
+      const enabled = getUniformValue(rawEnabled);
+      if (enabled === null || (hasUserLookup && !game.users.get(uid))) {
+        delete users[uid];
       }
-      // Fix value
-      else if (_enabled !== enabled) {
-        flagUpdates.visionSharing ??= {};
-        flagUpdates.visionSharing.users ??= {};
-        flagUpdates.visionSharing.users[uid] = enabled;
+      else {
+        users[uid] = enabled;
       }
     }
-
-    // Delete users if no user configs remain
-    if (!users) {
-      delete flagUpdates.visionSharing?.users;
-      flagUpdates.visionSharing ??= {};
-      flagUpdates.visionSharing.users = _del;
-      noUsers = true;
+    if (foundry.utils.isEmpty(users)) {
+      delete nextVisionSharing.users;
     }
-
-    // Delete flags if nothing is left
-    if (noDefault && noUsers) {
-      delete flagUpdates.visionSharing;
-      flagUpdates.visionSharing = _del;
+    else {
+      nextVisionSharing.users = users;
     }
   }
 
-  if (!foundry.utils.isEmpty(flagUpdates)) {
-    updateData.flags ??= {};
-    updateData.flags.pf1 = flagUpdates;
+  if (!foundry.utils.isEmpty(nextVisionSharing)) {
+    foundry.utils.setProperty(updateData, `flags.${SYSTEM_ID}.visionSharing`, nextVisionSharing);
   }
 }
 
+const CURRENT_SHEET_NAMES = new Set(Object.values(migrationData.SHEET_RENAMES));
+
 /**
- * Update non-default sheet choices to match new sheet names.
+ * Update non-default sheet choices to match new sheet names and pf1-next scope.
  *
  * @param {object} actorData
  * @param {object} updateData
@@ -579,12 +565,13 @@ function _migrateSheetSelection(actorData, updateData) {
   if (!forcedSheet) return;
 
   const [scope, sheetName] = forcedSheet.split(".", 2);
-  if (scope !== "pf1") return;
+  if (scope !== LEGACY_SYSTEM_ID) return;
 
-  const newName = migrationData.SHEET_RENAMES[sheetName];
+  const newName = migrationData.SHEET_RENAMES[sheetName]
+    ?? (CURRENT_SHEET_NAMES.has(sheetName) ? sheetName : undefined);
   if (!newName) return;
 
-  foundry.utils.setProperty(updateData, "flags.core.sheetClass", `pf1.${newName}`);
+  foundry.utils.setProperty(updateData, "flags.core.sheetClass", `${SYSTEM_ID}.${newName}`);
 }
 
 /**

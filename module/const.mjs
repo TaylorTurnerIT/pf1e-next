@@ -31,6 +31,18 @@ export const LEGACY_SYSTEM_ID = "pf1";
 export const SYSTEM_PATH = `systems/${SYSTEM_ID}`;
 
 /**
+ * Monotonic migration schema version decoupled from the public `game.system.version`.
+ *
+ * Bump this constant only when world, document, or compendium migration steps change.
+ * Keeping it independent from the package version ensures releases such as `0.1.0-alpha.1`
+ * or `0.1.0` do not re-trigger migrations or fail minimum-version checks against inherited
+ * PF1 schema thresholds (`SUPPORTED_MINIMUM_VERSION = "0.82.5"` and `MUST_COMMIT` `11.5`/`12.0`).
+ *
+ * @readonly
+ */
+export const MIGRATION_SCHEMA_VERSION = "12.0.0";
+
+/**
  * @readonly
  */
 export const re = /** @type {const} */ ({

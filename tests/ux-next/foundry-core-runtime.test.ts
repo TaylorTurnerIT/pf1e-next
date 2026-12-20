@@ -1117,7 +1117,7 @@ describe("PF1e-Next Foundry Core Runtime Behavior", () => {
     (globalThis as Record<string, unknown>).game = {
       settings: {
         get: (ns: string, key: string) => {
-          if (ns === "pf1" && key === "healthConfig") {
+          if (ns === "pf1-next" && key === "healthConfig") {
             return { getActorConfig: () => ({ rules: { useWoundsAndVigor: false } }) };
           }
           return undefined;

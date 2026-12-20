@@ -1,3 +1,4 @@
+import * as PF1CONST from "../const.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
 const formatTextNotes = (notes) => notes?.map((text) => ({ text })) ?? [];
@@ -175,7 +176,7 @@ export class ActionUse {
 
     // Adjust area template usage if skipping
     if (config.areaTemplate && useOptions.skipDialog) {
-      config.areaTemplate = game.settings.get("pf1", "placeMeasureTemplateOnQuickRolls");
+      config.areaTemplate = game.settings.get(PF1CONST.SYSTEM_ID, "placeMeasureTemplateOnQuickRolls");
     }
     // User override
     if (this.action.hasTemplate && typeof overrides.areaTemplate === "boolean") {
@@ -1792,7 +1793,7 @@ export class ActionUse {
    * @category Module Integration
    */
   async handleDiceSoNice() {
-    if (!game.settings.get("pf1", "integration").diceSoNice) return;
+    if (!game.settings.get(PF1CONST.SYSTEM_ID, "integration").diceSoNice) return;
     if (!game.dice3d?.isEnabled()) return;
 
     // Define fake chat message for DSN common visibility options for whole attack
@@ -1880,7 +1881,7 @@ export class ActionUse {
     // Set attack sound
     if (this.action.soundEffect) messageData.sound = this.action.soundEffect;
     // Set dice sound if neither attack sound nor Dice so Nice are available
-    else if (!game.settings.get("pf1", "integration").diceSoNice || !game.dice3d?.isEnabled())
+    else if (!game.settings.get(PF1CONST.SYSTEM_ID, "integration").diceSoNice || !game.dice3d?.isEnabled())
       messageData.sound = CONFIG.sounds.dice;
 
     // Get extra text
@@ -2054,7 +2055,7 @@ export class ActionUse {
     const metadata = this.generateChatMetadata();
 
     // Get target info
-    if (!game.settings.get("pf1", "disableAttackCardTargets")) {
+    if (!game.settings.get(PF1CONST.SYSTEM_ID, "disableAttackCardTargets")) {
       templateData.targets
         = this.shared.targets?.map((t) => {
           const src = t.document.texture.src;
@@ -2751,7 +2752,7 @@ export class ActionUse {
     }
 
     // Deselect targets
-    if (game.settings.get("pf1", "clearTargetsAfterAttack") && game.user.targets.size) {
+    if (game.settings.get(PF1CONST.SYSTEM_ID, "clearTargetsAfterAttack") && game.user.targets.size) {
       canvas.tokens?.setTargets([]);
     }
 

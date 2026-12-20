@@ -6,7 +6,12 @@
  */
 
 export const PF1E_NEXT_SYSTEM_ID = "pf1-next" as const;
-export const PF1E_NEXT_ENGINE_VERSION = "12.0.0-next.0" as const;
+/**
+ * Canonical monotonic migration schema version, mirrored from `module/const.mjs`
+ * (`MIGRATION_SCHEMA_VERSION`) to keep pure-TS engine modules free of `.mjs` imports.
+ */
+export const PF1E_NEXT_MIGRATION_SCHEMA_VERSION = "12.0.0" as const;
+export const PF1E_NEXT_ENGINE_VERSION = PF1E_NEXT_MIGRATION_SCHEMA_VERSION;
 
 export * from "./types";
 export * from "./bonus-ledger";

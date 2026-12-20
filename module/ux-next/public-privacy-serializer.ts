@@ -311,14 +311,14 @@ export interface ChatActionOutcome {
 }
 
 /**
- * Unified GM Privacy lookup reconciling `pf1.showNpcDcAndAc` and legacy `pf1.obscureSaveDCs`.
+ * Unified GM Privacy lookup reconciling `pf1-next.showNpcDcAndAc` and legacy `pf1-next.obscureSaveDCs`.
  */
 export function isGmPrivacyEnforced(runtime: FoundryRuntimeAdapter): boolean {
   if (runtime.game?.user?.isGM) return false;
-  const showSetting = runtime.game?.settings?.get?.("pf1", "showNpcDcAndAc");
+  const showSetting = runtime.game?.settings?.get?.("pf1-next", "showNpcDcAndAc");
   if (showSetting === "always") return false;
   if (showSetting === "gm-only") return true;
-  const legacyObscure = runtime.game?.settings?.get?.("pf1", "obscureSaveDCs");
+  const legacyObscure = runtime.game?.settings?.get?.("pf1-next", "obscureSaveDCs");
   if (typeof legacyObscure === "boolean") return legacyObscure;
   return true;
 }
@@ -1672,7 +1672,7 @@ function hasPendingHiddenReceipt(rec: Record<string, unknown> | undefined): bool
  */
 export function isAutoHiddenTargetMutationAllowed(runtime?: FoundryRuntimeAdapter): boolean {
   try {
-    const val = runtime?.game?.settings?.get?.("pf1", "allowAutoHiddenTargetMutation");
+    const val = runtime?.game?.settings?.get?.("pf1-next", "allowAutoHiddenTargetMutation");
     if (val === false) return false;
   } catch {
     // Default to allowed when setting is unregistered in unit fixtures
@@ -1759,13 +1759,13 @@ export function hasPrivateClientSnapshotStore(runtime: FoundryRuntimeAdapter): b
   if (!runtime.game?.user?.isGM) return false;
   const settings = runtime.game.settings;
   if (!settings || typeof settings.get !== "function" || typeof settings.set !== "function") return false;
-  return Boolean(settings.settings?.has?.("pf1.gmAttackSnapshots"));
+  return Boolean(settings.settings?.has?.("pf1-next.gmAttackSnapshots"));
 }
 
 function readPrivateClientSnapshotMap(runtime: FoundryRuntimeAdapter): Record<string, Record<string, unknown>> {
   if (!hasPrivateClientSnapshotStore(runtime)) return {};
   try {
-    const raw = runtime.game?.settings?.get?.("pf1", "gmAttackSnapshots");
+    const raw = runtime.game?.settings?.get?.("pf1-next", "gmAttackSnapshots");
     if (raw && typeof raw === "object" && !Array.isArray(raw)) {
       return raw as Record<string, Record<string, unknown>>;
     }
@@ -1855,7 +1855,7 @@ function enqueuePrivateSnapshotMutation(
     }
 
     // 3. Durable write — propagate storage/quota errors so callers fail closed!
-    await runtime.game?.settings?.set?.("pf1", "gmAttackSnapshots", next);
+    await runtime.game?.settings?.set?.("pf1-next", "gmAttackSnapshots", next);
   });
   gmSnapshotStoreQueue = run.catch(() => undefined);
   return run;
@@ -2054,7 +2054,7 @@ export async function migrateLegacyGmSnapshots(
     if (!bucket) continue;
     const docs = collectSettingsFromBucket(bucket);
     for (const doc of docs) {
-      if (doc?.key !== "pf1.gmAttackSnapshots") continue;
+      if (doc?.key !== "pf1-next.gmAttackSnapshots" && doc?.key !== "pf1.gmAttackSnapshots") continue;
       if (typeof doc.delete === "function") {
         try {
           await doc.delete();
@@ -2068,13 +2068,16 @@ export async function migrateLegacyGmSnapshots(
       }
     }
     // Also support plain Map<settingKey, value> test mocks on world storage
-    if (
-      docs.length === 0
-      && typeof (bucket as { has?: (k: string) => boolean; delete?: (k: string) => boolean }).has === "function"
-      && (bucket as { has: (k: string) => boolean }).has("pf1.gmAttackSnapshots")
-    ) {
-      if ((bucket as { delete?: (k: string) => boolean }).delete?.("pf1.gmAttackSnapshots")) {
-        clearedWorldSettings += 1;
+    if (docs.length === 0) {
+      for (const legacyKey of ["pf1-next.gmAttackSnapshots", "pf1.gmAttackSnapshots"]) {
+        if (
+          typeof (bucket as { has?: (k: string) => boolean; delete?: (k: string) => boolean }).has === "function"
+          && (bucket as { has: (k: string) => boolean }).has(legacyKey)
+        ) {
+          if ((bucket as { delete?: (k: string) => boolean }).delete?.(legacyKey)) {
+            clearedWorldSettings += 1;
+          }
+        }
       }
     }
   }

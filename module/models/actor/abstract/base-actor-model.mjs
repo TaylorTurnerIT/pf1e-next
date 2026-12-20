@@ -160,7 +160,7 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
   _onUpdate(changed, context, userId) {
     super._onUpdate(changed, context, userId);
 
-    if (changed.flags?.pf1?.visionSharing) {
+    if (changed.flags?.["pf1-next"]?.visionSharing ?? changed.flags?.pf1?.visionSharing) {
       this.parent._updateVision(true, true);
     }
   }

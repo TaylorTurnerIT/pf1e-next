@@ -1142,33 +1142,33 @@ describe("Phase 2-2: PF1e-Next World & Client Settings (`module/settings.mjs`)",
     const src = fs.readFileSync(path.join(REPO_ROOT, "module/settings.mjs"), "utf8");
 
     // Existing upstream settings preserved
-    expect(src).toContain('game.settings.register("pf1", "systemMigrationVersion"');
-    expect(src).toContain('game.settings.register("pf1", "disableAttackCardTargets"');
-    expect(src).toContain('game.settings.register("pf1", "hiddenCompendiums"');
+    expect(src).toContain('game.settings.register(PF1CONST.SYSTEM_ID, "systemMigrationVersion"');
+    expect(src).toContain('game.settings.register(PF1CONST.SYSTEM_ID, "disableAttackCardTargets"');
+    expect(src).toContain('game.settings.register(PF1CONST.SYSTEM_ID, "hiddenCompendiums"');
 
     // 1. rulesetVariant (world, default paizo_1pp, choices paizo_1pp | eitr_2021)
-    expect(src).toContain('game.settings.register("pf1", "rulesetVariant"');
+    expect(src).toContain('game.settings.register(PF1CONST.SYSTEM_ID, "rulesetVariant"');
     expect(src).toContain('initial: "paizo_1pp"');
     expect(src).toContain('paizo_1pp: "PF1.SETTINGS.Next.RulesetVariant.Paizo1PP"');
     expect(src).toContain('eitr_2021: "PF1.SETTINGS.Next.RulesetVariant.EitR2021"');
 
     // 2. showNpcDcAndAc (world, default gm-only, choices gm-only | always)
-    expect(src).toContain('game.settings.register("pf1", "showNpcDcAndAc"');
+    expect(src).toContain('game.settings.register(PF1CONST.SYSTEM_ID, "showNpcDcAndAc"');
     expect(src).toContain('initial: "gm-only"');
     expect(src).toContain('"gm-only": "PF1.SETTINGS.Next.ShowNpcDcAndAc.GmOnly"');
     expect(src).toContain('always: "PF1.SETTINGS.Next.ShowNpcDcAndAc.Always"');
 
     // 3. autoApplyDamage (world, Boolean, default false)
-    expect(src).toContain('game.settings.register("pf1", "autoApplyDamage"');
+    expect(src).toContain('game.settings.register(PF1CONST.SYSTEM_ID, "autoApplyDamage"');
 
     // 4. tacticalOverlaysEnabled (client, Boolean, default false — opt-in zero clutter)
-    expect(src).toContain('game.settings.register("pf1", "tacticalOverlaysEnabled"');
+    expect(src).toContain('game.settings.register(PF1CONST.SYSTEM_ID, "tacticalOverlaysEnabled"');
     expect(src).toMatch(/tacticalOverlaysEnabled[\s\S]*?scope:\s*"client"[\s\S]*?BooleanField\(\{\s*initial:\s*false\s*\}\)/);
 
     // Cached on pf1.settings
-    expect(src).toContain('rulesetVariant: game.settings.get("pf1", "rulesetVariant")');
-    expect(src).toContain('showNpcDcAndAc: game.settings.get("pf1", "showNpcDcAndAc")');
-    expect(src).toContain('autoApplyDamage: game.settings.get("pf1", "autoApplyDamage")');
-    expect(src).toContain('tacticalOverlaysEnabled: game.settings.get("pf1", "tacticalOverlaysEnabled")');
+    expect(src).toContain('rulesetVariant: game.settings.get(PF1CONST.SYSTEM_ID, "rulesetVariant")');
+    expect(src).toContain('showNpcDcAndAc: game.settings.get(PF1CONST.SYSTEM_ID, "showNpcDcAndAc")');
+    expect(src).toContain('autoApplyDamage: game.settings.get(PF1CONST.SYSTEM_ID, "autoApplyDamage")');
+    expect(src).toContain('tacticalOverlaysEnabled: game.settings.get(PF1CONST.SYSTEM_ID, "tacticalOverlaysEnabled")');
   });
 });

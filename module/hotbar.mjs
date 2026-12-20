@@ -24,7 +24,7 @@ async function invokeMacroWizard(data, slot) {
       img: result.img,
       command: result.script,
       flags: {
-        pf1: {
+        "pf1-next": {
           macro: {
             uuid: doc.uuid,
             type: result.type || result.scriptType,

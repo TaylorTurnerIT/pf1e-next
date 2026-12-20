@@ -5,11 +5,13 @@
  * @param {object} [context]
  * @returns {Promise<PromptFormData | null>} - A promise that resolves when the dialog is closed, representing dialog data, or null if cancelled.
  */
+import * as PF1CONST from "../const.mjs";
+
 export async function prompt(options = {}, context = {}) {
   const { speaker, flavor = "" } = options;
 
   const hasDC = Number.isFinite(options.dc);
-  const visibleDC = game.user.isGM || !hasDC || !game.settings.get("pf1", "obscureSaveDCs");
+  const visibleDC = game.user.isGM || !hasDC || !game.settings.get(PF1CONST.SYSTEM_ID, "obscureSaveDCs");
 
   let title = options.title || (speaker?.alias ? `${speaker.alias}: ${flavor}` : flavor);
   // Display DC, if allowed

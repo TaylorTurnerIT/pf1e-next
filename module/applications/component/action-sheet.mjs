@@ -1,3 +1,5 @@
+import * as PF1CONST from "../../const.mjs";
+
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
 
 /**
@@ -348,7 +350,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     const action = this.action;
     const item = this.item;
 
-    context.settings.revisedActions = game.settings.get("pf1", "unchainedActionEconomy");
+    context.settings.revisedActions = game.settings.get(PF1CONST.SYSTEM_ID, "unchainedActionEconomy");
 
     context.choices.limitedUsePeriods = { ...pf1.config.limitedUsePeriods };
     if (!item.isPhysical) delete context.choices.limitedUsePeriods.single;

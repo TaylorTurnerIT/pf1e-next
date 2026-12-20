@@ -47,7 +47,7 @@ export function resolveRollDataPath(rollData: FormulaRollData, path: string): un
 }
 
 /**
- * Interpolate `{item|flags.pf1.choices.<flag>}` or `{choice:<flag>}` templates.
+ * Interpolate `{item|flags.pf1-next.choices.<flag>}` (or legacy `{item|flags.pf1.choices.<flag>}`) or `{choice:<flag>}` templates.
  */
 export function interpolateChoiceTemplate(
   template: string,
@@ -56,7 +56,7 @@ export function interpolateChoiceTemplate(
   if (!template.includes("{")) return template;
 
   return template.replace(
-    /\{(?:item\|flags\.pf1\.choices\.|choice:)([a-zA-Z0-9_.-]+)\}/g,
+    /\{(?:item\|flags\.pf1(?:-next)?\.choices\.|choice:)([a-zA-Z0-9_.-]+)\}/g,
     (match, flagName: string) => {
       const value = choices[flagName];
       return value !== undefined ? value : match;

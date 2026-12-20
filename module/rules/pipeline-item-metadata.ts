@@ -48,6 +48,7 @@ export interface FoundryLikeItem {
   readonly flags?: {
     readonly pf1?: { readonly choices?: Record<string, string> };
     readonly "pf1-next"?: {
+      readonly choices?: Record<string, string>;
       readonly rules?: readonly PF1RuleElementSource[];
       readonly isSizeSpell?: boolean;
       readonly hasWildEnchant?: boolean;
@@ -320,7 +321,7 @@ export function extractPipelineItemMetadata(
     ...(item.uuid ? { uuid: item.uuid } : {}),
     enabled,
     rules,
-    choices: item.flags?.pf1?.choices ?? {},
+    choices: item.flags?.["pf1-next"]?.choices ?? item.flags?.pf1?.choices ?? {},
     isPhysicalGear,
     isArmorOrShield,
     isConstantMagicBonus,

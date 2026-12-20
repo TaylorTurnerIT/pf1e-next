@@ -1,3 +1,4 @@
+import { MIGRATION_SCHEMA_VERSION, SYSTEM_ID } from "../const.mjs";
 import { isMigrated } from "./migration-utils.mjs";
 
 /**
@@ -62,7 +63,7 @@ export async function migrate(scene, { fast = true, legacy = false, marker = tru
       }
       catch (err) {
         _tracker?.recordError(token, err);
-        console.error(`PF1 | Migration | Scene: ${scene.name} | Token: ${actors.token.uuid}\nError:\n`, err);
+        console.error(`PF1 | Migration | Scene: ${scene.name} | Token: ${token.uuid}\nError:\n`, err);
       }
     }
 
@@ -90,8 +91,8 @@ export async function migrate(scene, { fast = true, legacy = false, marker = tru
     progressBar.update({ pct: 1 });
     await pf1.utils.yieldRender();
 
-    // Mark last migrated version
-    if (game.user.isGM) await scene.setFlag("pf1-next", "migration", game.system.version);
+    // Mark last migrated schema version
+    if (game.user.isGM) await scene.setFlag(SYSTEM_ID, "migration", MIGRATION_SCHEMA_VERSION);
   }
   catch (err) {
     _tracker?.recordError(scene, err);

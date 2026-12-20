@@ -1,3 +1,4 @@
+import * as PF1CONST from "../../const.mjs";
 import { BaseCharacterSheetPF } from "./abstract/base-character-sheet.mjs";
 
 /**
@@ -44,7 +45,7 @@ export class CharacterSheetPF extends BaseCharacterSheetPF {
     const context = await super._prepareContext(options);
     context.isCharacter = true;
 
-    const xpSettings = game.settings.get("pf1", "experienceConfig");
+    const xpSettings = game.settings.get(PF1CONST.SYSTEM_ID, "experienceConfig");
 
     // Experience Tracking
     context.disableExperience = xpSettings.disable;

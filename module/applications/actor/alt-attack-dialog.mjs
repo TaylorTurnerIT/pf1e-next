@@ -12,6 +12,7 @@
  */
 
 import { SYSTEM_PATH } from "../../const.mjs";
+import * as PF1CONST from "../../const.mjs";
 import { ALT_SHEET_DEFAULT_THEME } from "./alt-helpers.mjs";
 import { buildRollOptionsDockViewModel } from "../../ux-next/sheets/roll-options-dock.ts";
 import {
@@ -718,7 +719,7 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       }
 
       const effectiveStancesForSubmit = new Set(submitPlan.effectiveStances);
-      const gmSetting = typeof game === "undefined" ? "gm-only" : game.settings?.get?.("pf1", "showNpcDcAndAc");
+      const gmSetting = typeof game === "undefined" ? "gm-only" : game.settings?.get?.(PF1CONST.SYSTEM_ID, "showNpcDcAndAc");
       const gmPrivacyMode = gmSetting !== "always";
 
       const result = await executeStrikeAttackRoll({

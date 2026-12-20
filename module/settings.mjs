@@ -1,3 +1,4 @@
+import * as PF1CONST from "./const.mjs";
 import {
   ExperienceConfig,
   ExperienceConfigModel,
@@ -75,13 +76,13 @@ export function registerSystemSettings() {
   /**
    * Track the system version upon which point a migration was last applied
    */
-  game.settings.register("pf1", "systemMigrationVersion", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "systemMigrationVersion", {
     scope: "world",
     type: new fields.StringField({ initial: "0.0.0" }),
     config: false,
     onChange: (value) => {
       // Remove interaction blocker if updated to current version
-      if (value === game.system.version) {
+      if (value === PF1CONST.MIGRATION_SCHEMA_VERSION) {
         foundry.applications.instances.get("pf1-interaction-blocker")?.close({ force: true });
       }
     },
@@ -90,7 +91,7 @@ export function registerSystemSettings() {
   /**
    * Is this the first launch of the world?
    */
-  game.settings.register("pf1", "firstLaunch", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "firstLaunch", {
     scope: "world",
     type: new fields.BooleanField({ initial: true }),
     config: false,
@@ -99,7 +100,7 @@ export function registerSystemSettings() {
   /**
    * Track when the last changelog was shown
    */
-  game.settings.register("pf1", "changelogVersion", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "changelogVersion", {
     scope: "client",
     type: new fields.StringField({ initial: "0.74.9" }),
     config: false,
@@ -109,14 +110,14 @@ export function registerSystemSettings() {
    * Don't automatically show changelog
    */
   // cSpell:disable-next-line
-  game.settings.register("pf1", "dontShowChangelog", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "dontShowChangelog", {
     scope: "client",
     type: new fields.BooleanField({ initial: false }),
     config: false,
   });
 
   // Rules configuration
-  game.settings.registerMenu("pf1", "rules", {
+  game.settings.registerMenu(PF1CONST.SYSTEM_ID, "rules", {
     name: "PF1.Application.Settings.Rules.Title",
     label: "PF1.Application.Settings.Rules.Button",
     hint: "PF1.Application.Settings.Rules.Hint",
@@ -126,7 +127,7 @@ export function registerSystemSettings() {
   });
 
   // Health configuration
-  game.settings.registerMenu("pf1", "healthConfig", {
+  game.settings.registerMenu(PF1CONST.SYSTEM_ID, "healthConfig", {
     name: "PF1.Application.Settings.Health.Title",
     label: "PF1.Application.Settings.Health.Label",
     hint: "PF1.Application.Settings.Health.Hint",
@@ -134,7 +135,7 @@ export function registerSystemSettings() {
     type: HealthConfig,
     restricted: true,
   });
-  game.settings.register("pf1", "healthConfig", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "healthConfig", {
     scope: "world",
     default: new HealthConfigModel(),
     type: HealthConfigModel,
@@ -144,7 +145,7 @@ export function registerSystemSettings() {
   });
 
   // Experience configuration
-  game.settings.registerMenu("pf1", "experienceConfig", {
+  game.settings.registerMenu(PF1CONST.SYSTEM_ID, "experienceConfig", {
     name: "PF1.Application.Settings.Experience.Title",
     label: "PF1.Application.Settings.Experience.Label",
     hint: "PF1.Application.Settings.Experience.Hint",
@@ -153,7 +154,7 @@ export function registerSystemSettings() {
     restricted: true,
   });
 
-  game.settings.register("pf1", "experienceConfig", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "experienceConfig", {
     scope: "world",
     default: new ExperienceConfigModel(),
     type: ExperienceConfigModel,
@@ -161,7 +162,7 @@ export function registerSystemSettings() {
     onChange: () => pf1.utils.refreshActors({ renderOnly: true }),
   });
 
-  game.settings.register("pf1", "skills", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "skills", {
     type: SkillPresetConfigModel,
     default: new SkillPresetConfigModel(),
     config: false,
@@ -173,7 +174,7 @@ export function registerSystemSettings() {
     scope: "world",
   });
 
-  game.settings.registerMenu("pf1", "skills", {
+  game.settings.registerMenu(PF1CONST.SYSTEM_ID, "skills", {
     name: "PF1.Application.Settings.SkillPresets.Title",
     label: "PF1.Application.Settings.SkillPresets.Button",
     hint: "PF1.Application.Settings.SkillPresets.Hint",
@@ -182,7 +183,7 @@ export function registerSystemSettings() {
     restricted: false,
   });
 
-  game.settings.registerMenu("pf1", "ux", {
+  game.settings.registerMenu(PF1CONST.SYSTEM_ID, "ux", {
     name: "PF1.Application.Settings.UX.Title",
     label: "PF1.Application.Settings.UX.Button",
     hint: "PF1.Application.Settings.UX.Hint",
@@ -192,7 +193,7 @@ export function registerSystemSettings() {
   });
 
   // Default source filters
-  game.settings.register("pf1", "sources", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "sources", {
     scope: "world",
     default: new SourcesConfigModel(),
     type: SourcesConfigModel,
@@ -200,7 +201,7 @@ export function registerSystemSettings() {
     requiresReload: false,
   });
 
-  game.settings.registerMenu("pf1", "sources", {
+  game.settings.registerMenu(PF1CONST.SYSTEM_ID, "sources", {
     name: "PF1.Application.Settings.Sources.Title",
     label: "PF1.Application.Settings.Sources.Button",
     hint: "PF1.Application.Settings.Sources.Hint",
@@ -212,7 +213,7 @@ export function registerSystemSettings() {
   // Additional menus
 
   /*
-  game.settings.registerMenu("pf1", "transparency", {
+  game.settings.registerMenu(PF1CONST.SYSTEM_ID, "transparency", {
     name: "Transparency",
     hint: "Control what information is public.",
     icon: "fa-solid fa-eye",
@@ -225,7 +226,7 @@ export function registerSystemSettings() {
   /**
    * Option to automatically collapse Item Card descriptions
    */
-  game.settings.register("pf1", "autoCollapseItemCards", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "autoCollapseItemCards", {
     name: "PF1.SETTINGS.Chat.AutoCollapse",
     hint: "PF1.SETTINGS.Chat.AutoCollapseHint",
     scope: "client",
@@ -234,7 +235,7 @@ export function registerSystemSettings() {
     onChange: () => ui.chat.render(), // BUG: This doesn't work
   });
 
-  game.settings.register("pf1", "keepCardHeader", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "keepCardHeader", {
     name: "PF1.SETTINGS.Chat.KeepHeader",
     hint: "PF1.SETTINGS.Chat.KeepHeaderHint",
     scope: "client",
@@ -246,7 +247,7 @@ export function registerSystemSettings() {
   /**
    * Option to hide chat buttons
    */
-  game.settings.register("pf1", "hideChatButtons", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "hideChatButtons", {
     name: "PF1.SETTINGS.Chat.HideButtons",
     hint: "PF1.SETTINGS.Chat.HideButtonsHint",
     scope: "client",
@@ -258,7 +259,7 @@ export function registerSystemSettings() {
   /**
    * Use Dual Heal by default
    */
-  game.settings.register("pf1", "dualHeal", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "dualHeal", {
     name: "PF1.SETTINGS.DualHealDefault",
     hint: "PF1.SETTINGS.DualHealDefaultHint",
     scope: "client",
@@ -269,7 +270,7 @@ export function registerSystemSettings() {
   /**
    * Skip action dialog
    */
-  game.settings.register("pf1", "skipActionDialogs", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "skipActionDialogs", {
     name: "PF1.SETTINGS.SkipDialogs.Action",
     hint: "PF1.SETTINGS.SkipDialogs.ActionHint",
     scope: "client",
@@ -280,7 +281,7 @@ export function registerSystemSettings() {
   /**
    * Skip roll confirmation dialogs.
    */
-  game.settings.register("pf1", "skipRollDialogs", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "skipRollDialogs", {
     name: "PF1.SETTINGS.SkipDialogs.Roll",
     hint: "PF1.SETTINGS.SkipDialogs.RollHint",
     scope: "client",
@@ -291,7 +292,7 @@ export function registerSystemSettings() {
   /**
    * Skip destructive action confirmation dialogs.
    */
-  game.settings.register("pf1", "skipDestructivePrompts", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "skipDestructivePrompts", {
     name: "PF1.SETTINGS.SkipDialogs.Destructive",
     hint: "PF1.SETTINGS.SkipDialogs.DestructiveHint",
     scope: "client",
@@ -302,7 +303,7 @@ export function registerSystemSettings() {
   /**
    * Skip apply damage dialog.
    */
-  game.settings.register("pf1", "skipApplyDamageDialogs", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "skipApplyDamageDialogs", {
     name: "PF1.SETTINGS.SkipDialogs.ApplyDamage",
     hint: "PF1.SETTINGS.SkipDialogs.ApplyDamageHint",
     scope: "client",
@@ -313,7 +314,7 @@ export function registerSystemSettings() {
   /*
    * When skipping an action dialog prompt still place the template if one is configured
    */
-  game.settings.register("pf1", "placeMeasureTemplateOnQuickRolls", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "placeMeasureTemplateOnQuickRolls", {
     name: "PF1.SETTINGS.MeasureOnQuickUse",
     hint: "PF1.SETTINGS.MeasureOnQuickUseHint",
     scope: "client",
@@ -324,7 +325,7 @@ export function registerSystemSettings() {
   /**
    * Invert filter Shift-clicking
    */
-  game.settings.register("pf1", "invertSectionFilterShiftBehaviour", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "invertSectionFilterShiftBehaviour", {
     name: "PF1.SETTINGS.Sheet.InvertFilters",
     hint: "PF1.SETTINGS.Sheet.InvertFiltersHint",
     scope: "client",
@@ -335,7 +336,7 @@ export function registerSystemSettings() {
   /**
    * Clear targets after attack
    */
-  game.settings.register("pf1", "clearTargetsAfterAttack", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "clearTargetsAfterAttack", {
     name: "PF1.SETTINGS.Chat.ClearTargets",
     hint: "PF1.SETTINGS.Chat.ClearTargetsHint",
     scope: "client",
@@ -343,7 +344,7 @@ export function registerSystemSettings() {
     config: false, // in ux menu
   });
 
-  game.settings.register("pf1", "compendiumViewMode", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "compendiumViewMode", {
     name: "PF1.CompendiumBrowser.Settings.ViewMode",
     hint: "PF1.CompendiumBrowser.Settings.ViewModeHint",
     scope: "client",
@@ -360,7 +361,7 @@ export function registerSystemSettings() {
   });
 
   /*
-  game.settings.registerMenu("pf1", "accessibility", {
+  game.settings.registerMenu(PF1CONST.SYSTEM_ID, "accessibility", {
     name: "Accessibility",
     hint: "Accessibility options",
     icon: "fa-solid fa-eye",
@@ -368,7 +369,7 @@ export function registerSystemSettings() {
   });
   */
 
-  game.settings.register("pf1", "performance", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "performance", {
     scope: "client",
     default: new PerformanceConfigModel(),
     type: PerformanceConfigModel,
@@ -378,7 +379,7 @@ export function registerSystemSettings() {
     },
   });
 
-  game.settings.registerMenu("pf1", "performance", {
+  game.settings.registerMenu(PF1CONST.SYSTEM_ID, "performance", {
     name: "PF1.Application.Settings.Performance.Title",
     label: "PF1.Application.Settings.Performance.Button",
     hint: "PF1.Application.Settings.Performance.Hint",
@@ -387,7 +388,7 @@ export function registerSystemSettings() {
     type: PerformanceConfig,
   });
 
-  game.settings.register("pf1", "integration", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "integration", {
     type: IntegrationConfigModel,
     default: new IntegrationConfigModel(),
     scope: "world",
@@ -395,7 +396,7 @@ export function registerSystemSettings() {
     requiresReload: true,
   });
 
-  game.settings.registerMenu("pf1", "integration", {
+  game.settings.registerMenu(PF1CONST.SYSTEM_ID, "integration", {
     name: "PF1.Application.Settings.Integration.Title",
     label: "PF1.Application.Settings.Integration.Label",
     hint: "PF1.Application.Settings.Integration.Hint",
@@ -409,7 +410,7 @@ export function registerSystemSettings() {
   /**
    * System of Units
    */
-  game.settings.register("pf1", "units", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "units", {
     name: "PF1.SETTINGS.Units.System",
     hint: "PF1.SETTINGS.Units.SystemHint",
     scope: "world",
@@ -433,7 +434,7 @@ export function registerSystemSettings() {
   /**
    * System of units override for distances.
    */
-  game.settings.register("pf1", "distanceUnits", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "distanceUnits", {
     name: "PF1.SETTINGS.Units.Distance",
     hint: "PF1.SETTINGS.Units.DistanceHint",
     scope: "world",
@@ -457,7 +458,7 @@ export function registerSystemSettings() {
   /**
    * System of units override for weights.
    */
-  game.settings.register("pf1", "weightUnits", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "weightUnits", {
     name: "PF1.SETTINGS.Units.Weight",
     hint: "PF1.SETTINGS.Units.WeightHint",
     scope: "world",
@@ -481,7 +482,7 @@ export function registerSystemSettings() {
   /**
    * Overland speed variant for metric.
    */
-  game.settings.register("pf1", "overlandMetricVariant", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "overlandMetricVariant", {
     name: "PF1.SETTINGS.OverlandVariant.Label",
     hint: "PF1.SETTINGS.OverlandVariant.Hint",
     scope: "world",
@@ -505,7 +506,7 @@ export function registerSystemSettings() {
   /**
    * Option to use the Fractional Base Bonuses optional ruleset.
    */
-  game.settings.register("pf1", "useFractionalBaseBonuses", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "useFractionalBaseBonuses", {
     name: "PF1.SETTINGS.VariantRules.FractionalBaseBonuses",
     hint: "PF1.SETTINGS.VariantRules.FractionalBaseBonusesHint",
     scope: "world",
@@ -522,7 +523,7 @@ export function registerSystemSettings() {
   /**
    * Option to automatically apply armor weight and cost multipliers to weapons
    */
-  game.settings.register("pf1", "armorMultiplierToWeapons", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "armorMultiplierToWeapons", {
     name: "PF1.SETTINGS.RulesAsInterpreted.ArmorMultiplierToWeapons",
     hint: "PF1.SETTINGS.RulesAsInterpreted.ArmorMultiplierToWeaponsHint",
     scope: "world",
@@ -534,7 +535,7 @@ export function registerSystemSettings() {
   /**
    * Unchained action economy
    */
-  game.settings.register("pf1", "unchainedActionEconomy", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "unchainedActionEconomy", {
     name: "PF1.SETTINGS.RevisedActionEconomy.Name",
     hint: "PF1.SETTINGS.RevisedActionEconomy.Hint",
     scope: "world",
@@ -546,7 +547,7 @@ export function registerSystemSettings() {
   /**
    * Cybertech
    */
-  game.settings.register("pf1", "cybertech", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "cybertech", {
     name: "PF1.SETTINGS.Cybertech",
     hint: "PF1.SETTINGS.CybertechHint",
     scope: "world",
@@ -560,7 +561,7 @@ export function registerSystemSettings() {
   /**
    * Critical confirmation rolls
    */
-  game.settings.register("pf1", "critConfirm", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "critConfirm", {
     name: "PF1.SETTINGS.CriticalConfirm",
     hint: "PF1.SETTINGS.CriticalConfirmHint",
     scope: "world",
@@ -571,7 +572,7 @@ export function registerSystemSettings() {
   /**
    * Scrolling health required permission
    */
-  game.settings.register("pf1", "healthPermission", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "healthPermission", {
     name: "PF1.SETTINGS.HealthDisplay.Label",
     hint: "PF1.SETTINGS.HealthDisplay.Hint",
     scope: "world",
@@ -596,7 +597,7 @@ export function registerSystemSettings() {
    *
    * Formerly: "Low-light Vision Mode"
    */
-  game.settings.register("pf1", "lowLightVisionMode", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "lowLightVisionMode", {
     name: "PF1.SETTINGS.Vision.RequiresSelection",
     hint: "PF1.SETTINGS.Vision.RequiresSelectionHint",
     scope: "world",
@@ -614,7 +615,7 @@ export function registerSystemSettings() {
   /**
    * Shared Vision sharing style.
    */
-  game.settings.register("pf1", "sharedVisionMode", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "sharedVisionMode", {
     name: "PF1.SETTINGS.Vision.Sharing",
     hint: "PF1.SETTINGS.Vision.SharingHint",
     scope: "world",
@@ -629,7 +630,7 @@ export function registerSystemSettings() {
     onChange: () => canvas.perception.update({ refreshLighting: true, refreshVision: true }, true),
   });
 
-  game.settings.register("pf1", "guaranteedVision", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "guaranteedVision", {
     name: "PF1.SETTINGS.Vision.Guaranteed",
     hint: "PF1.SETTINGS.Vision.GuaranteedHint",
     scope: "world",
@@ -649,7 +650,7 @@ export function registerSystemSettings() {
   /**
    * Enable vision for player characters by default.
    */
-  game.settings.register("pf1", "characterVision", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "characterVision", {
     name: "PF1.SETTINGS.Vision.PCDefault",
     hint: "PF1.SETTINGS.Vision.PCDefaultHint",
     scope: "world",
@@ -657,7 +658,7 @@ export function registerSystemSettings() {
     config: true,
   });
 
-  game.settings.register("pf1", "pcDisposition", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "pcDisposition", {
     name: "PF1.SETTINGS.Token.PCDisposition",
     hint: "PF1.SETTINGS.Token.PCDispositionHint",
     scope: "world",
@@ -674,7 +675,7 @@ export function registerSystemSettings() {
     config: true,
   });
 
-  game.settings.register("pf1", "npcDisposition", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "npcDisposition", {
     name: "PF1.SETTINGS.Token.NPCDisposition",
     hint: "PF1.SETTINGS.Token.NPCDispositionHint",
     scope: "world",
@@ -691,7 +692,7 @@ export function registerSystemSettings() {
     config: true,
   });
 
-  game.settings.register("pf1", "systemVision", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "systemVision", {
     name: "PF1.SETTINGS.Vision.SystemControl",
     hint: "PF1.SETTINGS.Vision.SystemControlHint",
     scope: "world",
@@ -716,7 +717,7 @@ export function registerSystemSettings() {
   /**
    * Set coin weight
    */
-  game.settings.register("pf1", "coinWeight", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "coinWeight", {
     name: "PF1.SETTINGS.Houserules.CoinDivisor",
     hint: "PF1.SETTINGS.Houserules.CoinDivisorHint",
     scope: "world",
@@ -728,7 +729,7 @@ export function registerSystemSettings() {
   /**
    * Default spell point cost
    */
-  game.settings.register("pf1", "spellPointCost", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "spellPointCost", {
     name: "PF1.SETTINGS.Houserules.SpellPointCost",
     hint: "PF1.SETTINGS.Houserules.SpellPointCostHint",
     scope: "world",
@@ -740,7 +741,7 @@ export function registerSystemSettings() {
   /**
    * Alternative reach corner rule
    */
-  game.settings.register("pf1", "eitr", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "eitr", {
     name: "PF1.SETTINGS.Houserules.EitR",
     hint: "PF1.SETTINGS.Houserules.EitRHint",
     scope: "world",
@@ -764,7 +765,7 @@ export function registerSystemSettings() {
   /**
    * Alternative reach corner rule
    */
-  game.settings.register("pf1", "alternativeReachCornerRule", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "alternativeReachCornerRule", {
     name: "PF1.SETTINGS.Houserules.AltReach",
     hint: "PF1.SETTINGS.Houserules.AltReachHint",
     scope: "world",
@@ -778,7 +779,7 @@ export function registerSystemSettings() {
   /**
    * Allow proficiencies on NPCs.
    */
-  game.settings.register("pf1", "npcProficiencies", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "npcProficiencies", {
     name: "PF1.SETTINGS.Houserules.NPCProficiencies",
     hint: "PF1.SETTINGS.Houserules.NPCProficienciesHint",
     scope: "world",
@@ -795,7 +796,7 @@ export function registerSystemSettings() {
   /**
    * Display default token conditions alongside system ones
    */
-  game.settings.register("pf1", "coreEffects", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "coreEffects", {
     name: "PF1.SETTINGS.CoreEffects.Label",
     hint: "PF1.SETTINGS.CoreEffects.Hint",
     scope: "world",
@@ -807,7 +808,7 @@ export function registerSystemSettings() {
   /**
    * Hide token conditions
    */
-  game.settings.register("pf1", "hideTokenConditions", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "hideTokenConditions", {
     name: "PF1.SETTINGS.HideEffects.Label",
     hint: "PF1.SETTINGS.HideEffects.Hint",
     scope: "world",
@@ -821,7 +822,7 @@ export function registerSystemSettings() {
   /**
    * Obfuscate roll details from non-observers.
    */
-  game.settings.register("pf1", "obscureInlineRolls", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "obscureInlineRolls", {
     name: "PF1.SETTINGS.Chat.ObscureInlineRolls",
     hint: "PF1.SETTINGS.Chat.ObscureInlineRollsHint",
     scope: "world",
@@ -833,7 +834,7 @@ export function registerSystemSettings() {
   /**
    * Hide DCs.
    */
-  game.settings.register("pf1", "obscureSaveDCs", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "obscureSaveDCs", {
     name: "PF1.SETTINGS.Chat.ObscureSaveDCs",
     hint: "PF1.SETTINGS.Chat.ObscureSaveDCsHint",
     scope: "world",
@@ -844,7 +845,7 @@ export function registerSystemSettings() {
 
   // COMBAT
 
-  game.settings.register("pf1", "initiativeTiebreaker", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "initiativeTiebreaker", {
     name: "PF1.SETTINGS.InitTiebreaker.Label",
     hint: "PF1.SETTINGS.InitTiebreaker.Hint",
     scope: "world",
@@ -858,7 +859,7 @@ export function registerSystemSettings() {
   /**
    * Disable targets for attack cards
    */
-  game.settings.register("pf1", "disableAttackCardTargets", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "disableAttackCardTargets", {
     name: "PF1.SETTINGS.Chat.NoTargets",
     hint: "PF1.SETTINGS.Chat.NoTargetsHint",
     scope: "world",
@@ -869,7 +870,7 @@ export function registerSystemSettings() {
   /**
    * Compendiums hidden from Compendium Browser
    */
-  game.settings.register("pf1", "hiddenCompendiums", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "hiddenCompendiums", {
     scope: "world",
     type: new fields.SetField(new fields.StringField({ blank: false, required: true })),
     config: false,
@@ -880,7 +881,7 @@ export function registerSystemSettings() {
   /**
    * Active ruleset variant (strict Paizo 1PP RAW default vs optional EitR 2021)
    */
-  game.settings.register("pf1", "rulesetVariant", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "rulesetVariant", {
     name: "PF1.SETTINGS.Next.RulesetVariant.Label",
     hint: "PF1.SETTINGS.Next.RulesetVariant.Hint",
     scope: "world",
@@ -903,7 +904,7 @@ export function registerSystemSettings() {
   /**
    * Visibility of NPC DCs and AC on combat cards
    */
-  game.settings.register("pf1", "showNpcDcAndAc", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "showNpcDcAndAc", {
     name: "PF1.SETTINGS.Next.ShowNpcDcAndAc.Label",
     hint: "PF1.SETTINGS.Next.ShowNpcDcAndAc.Hint",
     scope: "world",
@@ -925,7 +926,7 @@ export function registerSystemSettings() {
   /**
    * Automatically apply resolved damage from combat cards
    */
-  game.settings.register("pf1", "autoApplyDamage", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "autoApplyDamage", {
     name: "PF1.SETTINGS.Next.AutoApplyDamage.Label",
     hint: "PF1.SETTINGS.Next.AutoApplyDamage.Hint",
     scope: "world",
@@ -939,7 +940,7 @@ export function registerSystemSettings() {
   /**
    * Opt-in canvas tactical overlays (AoO, flanking, cover, reach)
    */
-  game.settings.register("pf1", "tacticalOverlaysEnabled", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "tacticalOverlaysEnabled", {
     name: "PF1.SETTINGS.Next.TacticalOverlays.Label",
     hint: "PF1.SETTINGS.Next.TacticalOverlays.Hint",
     scope: "client",
@@ -953,7 +954,7 @@ export function registerSystemSettings() {
   /**
    * Opt-in gentle viewport pan & token selection when an owned combatant's turn starts
    */
-  game.settings.register("pf1", "autoPanOnTurn", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "autoPanOnTurn", {
     name: "PF1.SETTINGS.Next.AutoPanOnTurn.Label",
     hint: "PF1.SETTINGS.Next.AutoPanOnTurn.Hint",
     scope: "client",
@@ -970,7 +971,7 @@ export function registerSystemSettings() {
    * NEVER writes secret target stats, hidden tokens, or private receipts to the world
    * database or replicates them over the WebSocket wire.
    */
-  game.settings.register("pf1", "gmAttackSnapshots", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "gmAttackSnapshots", {
     scope: "client",
     config: false,
     type: new fields.ObjectField({ initial: {} }),
@@ -982,7 +983,7 @@ export function registerSystemSettings() {
    * automatic HP/condition document mutations on hidden/SECRET targets so even ordinary
    * Foundry actor updates stay off the wire until applied manually.
    */
-  game.settings.register("pf1", "allowAutoHiddenTargetMutation", {
+  game.settings.register(PF1CONST.SYSTEM_ID, "allowAutoHiddenTargetMutation", {
     name: "Allow Automatic Hidden-Target Document Mutation",
     hint: "When disabled, automatic chat-card Apply All skips hidden/SECRET targets so their Actor updates stay off the wire until applied manually.",
     scope: "world",
@@ -995,33 +996,33 @@ export function registerSystemSettings() {
   Object.defineProperty(pf1, "settings", {
     value: {
       // System vision
-      vision: game.settings.get("pf1", "systemVision"),
+      vision: game.settings.get(PF1CONST.SYSTEM_ID, "systemVision"),
       // Performance settings
-      performance: game.settings.get("pf1", "performance"),
+      performance: game.settings.get(PF1CONST.SYSTEM_ID, "performance"),
       // Weight system of units
       weight: new SystemOfUnits(pf1.utils.getWeightSystem(), false),
       // Distance system of units
       distance: new SystemOfUnits(pf1.utils.getDistanceSystem(), true),
       // Alt 10 ft diagonal reach
-      altReach: game.settings.get("pf1", "alternativeReachCornerRule"),
+      altReach: game.settings.get(PF1CONST.SYSTEM_ID, "alternativeReachCornerRule"),
       // Fractional bonuses
-      fractional: game.settings.get("pf1", "useFractionalBaseBonuses"),
+      fractional: game.settings.get(PF1CONST.SYSTEM_ID, "useFractionalBaseBonuses"),
       // NPC proficiencies
-      npcProficiencies: game.settings.get("pf1", "npcProficiencies"),
+      npcProficiencies: game.settings.get(PF1CONST.SYSTEM_ID, "npcProficiencies"),
       // Overland variant
-      overlandVariant: game.settings.get("pf1", "overlandMetricVariant"),
+      overlandVariant: game.settings.get(PF1CONST.SYSTEM_ID, "overlandMetricVariant"),
       // Hide conditions
-      hideConditions: game.settings.get("pf1", "hideTokenConditions"),
+      hideConditions: game.settings.get(PF1CONST.SYSTEM_ID, "hideTokenConditions"),
       // Elephant in the Room
-      eitr: game.settings.get("pf1", "eitr"),
+      eitr: game.settings.get(PF1CONST.SYSTEM_ID, "eitr"),
       // PF1e-Next ruleset variant
-      rulesetVariant: game.settings.get("pf1", "rulesetVariant"),
+      rulesetVariant: game.settings.get(PF1CONST.SYSTEM_ID, "rulesetVariant"),
       // PF1e-Next NPC DC & AC visibility
-      showNpcDcAndAc: game.settings.get("pf1", "showNpcDcAndAc"),
+      showNpcDcAndAc: game.settings.get(PF1CONST.SYSTEM_ID, "showNpcDcAndAc"),
       // PF1e-Next auto-apply damage
-      autoApplyDamage: game.settings.get("pf1", "autoApplyDamage"),
+      autoApplyDamage: game.settings.get(PF1CONST.SYSTEM_ID, "autoApplyDamage"),
       // PF1e-Next opt-in canvas tactical overlays
-      tacticalOverlaysEnabled: game.settings.get("pf1", "tacticalOverlaysEnabled"),
+      tacticalOverlaysEnabled: game.settings.get(PF1CONST.SYSTEM_ID, "tacticalOverlaysEnabled"),
     },
     enumerable: false,
     writable: false,

@@ -8,6 +8,8 @@
  * @param {number} [clearValue] - What to change the variable to if the user simply erased the value.
  * @returns {number} The resulting new value.
  */
+import * as PF1CONST from "../const.mjs";
+
 export const adjustNumberByStringCommand = (initialValue, cmdStr, maxValue, clearValue) => {
   let result;
   const re = cmdStr.match(/(?<abs>=)?(?<op>[+-]+)?(?<value>\d+)/);
@@ -460,7 +462,7 @@ export function decimalPlaces(n) {
  */
 export function getSkipDialog(key, reverse = false) {
   /** @type {boolean} */
-  const setting = game.settings.get("pf1", key);
+  const setting = game.settings.get(PF1CONST.SYSTEM_ID, key);
   return reverse === true ? !setting : setting;
 }
 
@@ -650,7 +652,7 @@ export function callHook(hookId, ...args) {
  * @returns {SkillItem[]}
  */
 export async function getSkillSet() {
-  const { packs } = game.settings.get("pf1", "skills");
+  const { packs } = game.settings.get(PF1CONST.SYSTEM_ID, "skills");
   const systemId = game.system?.id || pf1.const.SYSTEM_ID;
 
   const t0 = performance.now();

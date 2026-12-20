@@ -1,3 +1,5 @@
+import * as PF1CONST from "../../../const.mjs";
+
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
 
@@ -359,7 +361,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     context.hasAttack = item.hasAttack;
     context.hasDamage = item.hasDamage;
 
-    context.unchainedActionEconomy = game.settings.get("pf1", "unchainedActionEconomy");
+    context.unchainedActionEconomy = game.settings.get(PF1CONST.SYSTEM_ID, "unchainedActionEconomy");
 
     // Identification information
     context.identify ??= {};

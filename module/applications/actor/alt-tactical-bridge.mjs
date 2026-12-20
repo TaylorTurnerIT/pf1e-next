@@ -1059,13 +1059,13 @@ export function buildReconciledActorBonusLedger(actor, preparedActor, spatialOpt
 
 /**
  * Resolve configured ruleset variant (`paizo_1pp` or `eitr_2021`).
- * Registered under system scope `"pf1"` in `module/settings.mjs` (falls back to `"pf1-next"` for tests).
+ * Registered under system scope `"pf1-next"` in `module/settings.mjs` (with legacy `"pf1"` fallback for unmigrated tests).
  */
 export function resolveActiveRulesetVariant() {
   if (typeof game === "undefined" || typeof game.settings?.get !== "function") {
     return "paizo_1pp";
   }
-  for (const scope of ["pf1", "pf1-next"]) {
+  for (const scope of ["pf1-next", "pf1"]) {
     try {
       const setting = game.settings.get(scope, "rulesetVariant");
       if (setting === "eitr_2021") return "eitr_2021";

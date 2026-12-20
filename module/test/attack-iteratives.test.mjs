@@ -1,3 +1,5 @@
+import * as PF1CONST from "../const.mjs";
+
 const iteratives = [
   [1],
   [2],
@@ -89,9 +91,9 @@ export const registerAttackIterativesTests = () => {
       let unchainedWasEnabled;
 
       before(async () => {
-        unchainedWasEnabled = game.settings.get("pf1", "unchainedActionEconomy");
+        unchainedWasEnabled = game.settings.get(PF1CONST.SYSTEM_ID, "unchainedActionEconomy");
         // These tests fail if unchained is enabled
-        await game.settings.set("pf1", "unchainedActionEconomy", false);
+        await game.settings.set(PF1CONST.SYSTEM_ID, "unchainedActionEconomy", false);
 
         // Monk
         const baseCls = await fromUuid("Compendium.pf1-next.classes.Item.W8dxwZ1CZiwLKsqr");
@@ -115,7 +117,7 @@ export const registerAttackIterativesTests = () => {
       });
 
       after(async () => {
-        game.settings.set("pf1", "unchainedActionEconomy", unchainedWasEnabled);
+        game.settings.set(PF1CONST.SYSTEM_ID, "unchainedActionEconomy", unchainedWasEnabled);
       });
 
       describe("flurry (chained)", () => {

@@ -1,3 +1,4 @@
+import * as PF1CONST from "../const.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
 const affirmative = new Set(["yes", "true", "1", "y"]);
@@ -37,7 +38,7 @@ export async function findItem(name, { type } = {}) {
     system: 4_000,
   };
 
-  const hiddenPacks = game.settings.get("pf1", "hiddenCompendiums");
+  const hiddenPacks = game.settings.get(PF1CONST.SYSTEM_ID, "hiddenCompendiums");
 
   // Sort packs by above criteria
   const packs = [...game.packs]

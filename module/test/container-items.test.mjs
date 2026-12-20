@@ -1,3 +1,4 @@
+import * as PF1CONST from "../const.mjs";
 import { createTestActor } from "./actor-utils.mjs";
 import { fetchPackEntryData } from "./utils.mjs";
 
@@ -32,8 +33,8 @@ export const registerContainerItemTests = () => {
         actor = await createTestActor({});
         shared.actor = actor;
 
-        settingUnits = game.settings.get("pf1", "units");
-        settingWeightUnits = game.settings.get("pf1", "weightUnits");
+        settingUnits = game.settings.get(PF1CONST.SYSTEM_ID, "units");
+        settingWeightUnits = game.settings.get(PF1CONST.SYSTEM_ID, "weightUnits");
       });
       after(async () => {
         await actor.delete();
@@ -42,8 +43,8 @@ export const registerContainerItemTests = () => {
         await ChatMessage.deleteDocuments(messages.map((o) => o.id));
 
         // Reset settings
-        await game.settings.set("pf1", "units", settingUnits);
-        await game.settings.set("pf1", "weightUnits", settingWeightUnits);
+        await game.settings.set(PF1CONST.SYSTEM_ID, "units", settingUnits);
+        await game.settings.set(PF1CONST.SYSTEM_ID, "weightUnits", settingWeightUnits);
       });
 
       describe("basic container item", () => {
@@ -78,14 +79,14 @@ export const registerContainerItemTests = () => {
         describe(`Using ${units} units and ${weightUnits} weight units:`, function () {
           this.timeout(15_000); // These are too slow tests
           before(async () => {
-            await game.settings.set("pf1", "units", units);
-            await game.settings.set("pf1", "weightUnits", weightUnits);
+            await game.settings.set(PF1CONST.SYSTEM_ID, "units", units);
+            await game.settings.set(PF1CONST.SYSTEM_ID, "weightUnits", weightUnits);
             actor.reset();
           });
 
           it("Settings should be applied correctly", () => {
-            expect(game.settings.get("pf1", "weightUnits")).to.equal(weightUnits);
-            expect(game.settings.get("pf1", "units")).to.equal(units);
+            expect(game.settings.get(PF1CONST.SYSTEM_ID, "weightUnits")).to.equal(weightUnits);
+            expect(game.settings.get(PF1CONST.SYSTEM_ID, "units")).to.equal(units);
           });
 
           describe("alchemist's fire in a container", () => {

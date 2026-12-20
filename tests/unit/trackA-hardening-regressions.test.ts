@@ -1178,7 +1178,7 @@ describe("Track A Round-3 Sign-Off Hardening — Foundry v14 Fidelity, Privacy, 
         user: { id: "gm-1", isGM: true, isActiveGM: true },
         users: { activeGM: { id: "gm-1", isSelf: true } },
         settings: {
-          settings: new Map([["pf1.gmAttackSnapshots", true], ["pf1.allowAutoHiddenTargetMutation", true]]),
+          settings: new Map([["pf1-next.gmAttackSnapshots", true], ["pf1-next.allowAutoHiddenTargetMutation", true]]),
           get: (_s: string, k: string) => (k === "gmAttackSnapshots" ? clientStore : k === "allowAutoHiddenTargetMutation" ? allowHiddenAuto : undefined),
           set: async (_s: string, k: string, v: unknown) => {
             if (k === "gmAttackSnapshots") {

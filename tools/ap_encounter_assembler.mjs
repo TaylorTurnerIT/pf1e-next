@@ -25,11 +25,12 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
+import { MIGRATION_SCHEMA_VERSION, SYSTEM_ID } from "../module/const.mjs";
 
 export const ASSEMBLER_VERSION = "1.0.0";
-export const PF1_NEXT_SYSTEM_ID = "pf1-next";
+export const PF1_NEXT_SYSTEM_ID = SYSTEM_ID;
 export const FOUNDRY_CORE_VERSION = "14.370";
-export const PF1_NEXT_SYSTEM_VERSION = "12.0.0-next.0";
+export const PF1_NEXT_SYSTEM_VERSION = MIGRATION_SCHEMA_VERSION;
 
 /**
  * Valid Foundry v14 WallDocument enum values.

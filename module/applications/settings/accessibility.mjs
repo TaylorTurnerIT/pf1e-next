@@ -1,3 +1,5 @@
+import * as PF1CONST from "../../const.mjs";
+
 const { api } = foundry.applications;
 
 export class AccessibilitySettings extends api.HandlebarsApplicationMixin(api.ApplicationV2) {
@@ -41,12 +43,12 @@ export class AccessibilitySettings extends api.HandlebarsApplicationMixin(api.Ap
   #SETTINGS = foundry.utils.deepClone(this.constructor.SETTINGS).map((group) => {
     group.label = `PF1.Application.Settings.Accessibility.Groups.${group.id}`;
     group.entries = group.keys.map((key) => {
-      const setting = game.settings.settings.get(`pf1.${key}`);
+      const setting = game.settings.settings.get(`${PF1CONST.SYSTEM_ID}.${key}`);
       if (setting.config === true) console.error(key, "is visible");
       return {
         key,
         setting,
-        value: game.settings.get("pf1", key),
+        value: game.settings.get(PF1CONST.SYSTEM_ID, key),
       };
     });
     return group;
@@ -114,7 +116,7 @@ export class AccessibilitySettings extends api.HandlebarsApplicationMixin(api.Ap
 
     // Commit
     for (const [key, value] of Object.entries(formData)) {
-      game.settings.set("pf1", key, value);
+      game.settings.set(PF1CONST.SYSTEM_ID, key, value);
     }
 
     this.close();

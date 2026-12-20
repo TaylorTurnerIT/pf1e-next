@@ -1,4 +1,10 @@
-import { contextMarker, setMigratedVersion } from "./migration-utils.mjs";
+import { LEGACY_SYSTEM_ID, SYSTEM_ID } from "../const.mjs";
+import {
+  contextMarker,
+  copyLegacyDocumentFlags,
+  hasCurrentMigrationMarker,
+  setMigratedVersion,
+} from "./migration-utils.mjs";
 import { materialChanges } from "./migration-data.mjs";
 import * as _action from "./action-migration.mjs";
 import * as commonMigration from "./common-migration.mjs";
@@ -46,9 +52,10 @@ export async function migrate(item, { commit = true, legacy, prune = false, mark
     }
   }
 
+  if (marker && !hasCurrentMigrationMarker(item)) setMigratedVersion(itemUpdate);
+
   if (!foundry.utils.isEmpty(itemUpdate)) {
     itemUpdate._id = item.id;
-    if (marker && item.flags?.pf1?.migration !== game.system.version) setMigratedVersion(updateData);
 
     operations.unshift({
       action: "update",
@@ -205,6 +212,9 @@ async function _migrateData(item, { marker = true, legacy = false, prune = false
 
   if (foundry.utils.isEmpty(updateData.system)) delete updateData.system;
 
+  // Copy non-skipped legacy pf1 flags (e.g. container) to pf1-next without overwriting existing values
+  copyLegacyDocumentFlags(itemData, updateData);
+
   if (mutate) {
     item.updateSource(updateData);
 
@@ -299,7 +309,7 @@ async function _migrateContainer(container, { legacy, actor, pack, reservedIds =
  */
 function _extractEmbeddedContainerContents(container, item, items, ids, collection, _depth = 0) {
   // Mark parent item
-  foundry.utils.setProperty(item, "flags.pf1.container", container._id);
+  foundry.utils.setProperty(item, `flags.${SYSTEM_ID}.container`, container._id);
 
   // Inherit folder if outside of actors, otherwise delete folder
   if (collection instanceof foundry.abstract.EmbeddedCollection) {
@@ -769,9 +779,9 @@ function _migrateActiveEffects(itemData, { mutate = false } = {}) {
     const effectUpdate = mutate ? effect : {};
 
     // Convert method of tracker identification
-    if (itemType === "buff" && effect.flags?.pf1?.tracker && originalEffectType === "base") {
+    if (itemType === "buff" && (effect.flags?.[SYSTEM_ID]?.tracker ?? effect.flags?.[LEGACY_SYSTEM_ID]?.tracker) && originalEffectType === "base") {
       effectUpdate.type = "buff";
-      foundry.utils.setProperty(effectUpdate, "flags.pf1-next.tracker", _del);
+      foundry.utils.setProperty(effectUpdate, `flags.${SYSTEM_ID}.tracker`, _del);
     }
 
     // Flags initiative duration to system data

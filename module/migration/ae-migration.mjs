@@ -1,3 +1,6 @@
+import { LEGACY_SYSTEM_ID } from "../const.mjs";
+import { copyLegacyDocumentFlags } from "./migration-utils.mjs";
+
 /**
  * Migrate Active Effect data
  *
@@ -16,11 +19,14 @@ export async function migrate(ae, { legacy = false, commit = true } = {}) {
   }
 
   // Convert visibility toggle
-  if (ae.flags?.pf1?.show !== undefined) {
-    if (ae.flags?.pf1?.show) updateData.showIcon = CONST.ACTIVE_EFFECT_SHOW_ICON.ALWAYS;
+  if (ae.flags?.[LEGACY_SYSTEM_ID]?.show !== undefined) {
+    if (ae.flags[LEGACY_SYSTEM_ID].show) updateData.showIcon = CONST.ACTIVE_EFFECT_SHOW_ICON.ALWAYS;
     else updateData.showIcon = CONST.ACTIVE_EFFECT_SHOW_ICON.CONDITIONAL;
-    foundry.utils.setProperty(updateData, "flags.pf1.show", _del);
+    foundry.utils.setProperty(updateData, `flags.${LEGACY_SYSTEM_ID}.show`, _del);
   }
+
+  // Copy any remaining non-skipped legacy pf1 flags to pf1-next without overwriting existing values
+  copyLegacyDocumentFlags(ae, updateData);
 
   if (foundry.utils.isEmpty(updateData)) {
     return null;

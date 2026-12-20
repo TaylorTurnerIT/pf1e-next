@@ -1,3 +1,4 @@
+import * as PF1CONST from "../../const.mjs";
 import { PhysicalItemModel } from "./abstract/physical-item-model.mjs";
 
 /**
@@ -209,7 +210,7 @@ export class WeaponModel extends PhysicalItemModel {
     if (this.subType === "siege") return 1;
 
     // Use same as armor, even though Paizo has only stats for halving for small and nothing else.
-    if (game.settings.get("pf1", "armorMultiplierToWeapons")) {
+    if (game.settings.get(PF1CONST.SYSTEM_ID, "armorMultiplierToWeapons")) {
       return this._getArmorWeightMultiplier();
     }
 
@@ -236,7 +237,7 @@ export class WeaponModel extends PhysicalItemModel {
     if (this.subType === "siege") return 1;
 
     // Same deal as with weight, Paizo never gave rules for this
-    if (game.settings.get("pf1", "armorMultiplierToWeapons")) {
+    if (game.settings.get(PF1CONST.SYSTEM_ID, "armorMultiplierToWeapons")) {
       return this._getArmorCostMultiplier();
     }
 

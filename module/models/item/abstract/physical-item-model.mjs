@@ -240,8 +240,8 @@ export class PhysicalItemModel extends ActionItemModel {
     if (context.diff === false || context.recursive === false) return;
     if (context.pf1?.action === "migration") return;
 
-    if (changed.flags?.pf1?.container) {
-      const oldContainer = this.parent.flags.pf1?.container;
+    if (changed.flags?.["pf1-next"]?.container ?? changed.flags?.pf1?.container) {
+      const oldContainer = this.parent.flags?.["pf1-next"]?.container ?? this.parent.flags?.pf1?.container;
       if (oldContainer) {
         foundry.utils.setProperty(context, "pf1.priorContainer", oldContainer);
       }

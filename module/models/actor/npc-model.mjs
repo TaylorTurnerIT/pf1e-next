@@ -1,3 +1,4 @@
+import * as PF1CONST from "../../const.mjs";
 import { BaseCharacterModel } from "./abstract/base-character-model.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
@@ -105,7 +106,7 @@ export class NPCModel extends BaseCharacterModel {
     const tokenUpdate = {};
 
     if (data.prototypeToken?.disposition === undefined) {
-      const disposition = game.settings.get("pf1", "npcDisposition");
+      const disposition = game.settings.get(PF1CONST.SYSTEM_ID, "npcDisposition");
       if (disposition !== "NONE") {
         tokenUpdate.disposition = CONST.TOKEN_DISPOSITIONS[disposition];
       }

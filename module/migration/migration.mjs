@@ -2,7 +2,9 @@
  * Primary migration handling
  */
 
+import { MIGRATION_SCHEMA_VERSION, SYSTEM_ID } from "../const.mjs";
 import { isMigrated, initializeStateAndDialog } from "./migration-utils.mjs";
+import { getLegacyWorldSettingValue } from "./setting-migration.mjs";
 
 /** @import {SystemData,UpdateData,ItemData} from "./migration" */
 
@@ -230,7 +232,17 @@ export async function migrateModules({ unlock = true, server = true, fast = true
  * @returns {{need:boolean,from:string}} - Details
  */
 export function check() {
-  let previousMigration = game.settings.get("pf1", "systemMigrationVersion");
+  const activeMigration = game.settings.get(SYSTEM_ID, "systemMigrationVersion");
+  const hasActiveMigration = typeof activeMigration === "string" && activeMigration.length > 0 && activeMigration !== "0.0.0";
+
+  let previousMigration = hasActiveMigration ? activeMigration : "0.0.0";
+  // Fallback to legacy PF1 world setting only when pf1-next has not recorded a schema version yet
+  if (!hasActiveMigration) {
+    const legacyMigration = getLegacyWorldSettingValue("systemMigrationVersion");
+    if (typeof legacyMigration === "string" && legacyMigration.length > 0 && legacyMigration !== "0.0.0") {
+      previousMigration = legacyMigration;
+    }
+  }
 
   // Ensure version has at least 2 parts in all cases
   const parts = previousMigration.split(".");
@@ -238,7 +250,9 @@ export function check() {
   previousMigration = parts.join(".");
 
   return {
-    need: Object.keys(MUST_COMMIT).some((v) => foundry.utils.isNewerVersion(v, previousMigration)),
+    // Always migrate imported legacy worlds until pf1-next.systemMigrationVersion is stamped,
+    // even if legacy pf1.systemMigrationVersion is already >= 12.0.
+    need: !hasActiveMigration || Object.keys(MUST_COMMIT).some((v) => foundry.utils.isNewerVersion(v, previousMigration)),
     from: previousMigration,
   };
 }
@@ -254,7 +268,7 @@ export function check() {
 export async function autoMigrate() {
   const { from, need } = check();
   if (need !== true) {
-    console.debug("PF1 | Auto-migration already completed for version %s", game.system.version);
+    console.debug("PF1 | Auto-migration already completed for schema version %s (system version %s)", MIGRATION_SCHEMA_VERSION, game.system.version);
     return;
   }
 
@@ -280,7 +294,7 @@ export async function autoMigrate() {
       return void ui.notifications.error("PF1.Migration.Unsupported", { format: { version: from }, permanent: true });
     }
 
-    console.debug("PF1 | Migration |", from, "to", game.system.version);
+    console.debug("PF1 | Migration |", from, "to schema", MIGRATION_SCHEMA_VERSION, `(system ${game.system.version})`);
   }
 
   await pf1.migrations.world.migrate(options);

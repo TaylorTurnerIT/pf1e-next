@@ -17,6 +17,7 @@
  *   suppression), Fast Healing, Bleed (`Stop Bleed`), Burning, Dying, Confused, Concentration.
  */
 
+import * as PF1CONST from "../const.mjs";
 import {
   SECONDS_PER_ROUND,
   formatShortDurationLabel,
@@ -871,7 +872,7 @@ export async function processActorCombatTurnStart(actor, {
   const maxHp = Number(hpObj.max ?? currentHp);
   const conScore = Number(actor.system?.abilities?.con?.total ?? 10) || 10;
   const statuses = actor.statuses instanceof Set ? actor.statuses : new Set();
-  const autoApply = Boolean(gameObj?.settings?.get?.("pf1", "autoApplyDamage"));
+  const autoApply = Boolean(gameObj?.settings?.get?.(PF1CONST.SYSTEM_ID, "autoApplyDamage"));
   const actorUuid = actor.uuid ?? "";
   const actorToken = typeof actor.getActiveTokens === "function" ? actor.getActiveTokens()[0] : null;
   const targetRefAttr = actorToken?.document?.uuid

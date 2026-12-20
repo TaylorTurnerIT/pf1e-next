@@ -1,3 +1,4 @@
+import * as PF1CONST from "../const.mjs";
 import { createTestActor, addCompendiumItemToActor } from "./actor-utils.mjs";
 
 export const registerActorRestTests = () => {
@@ -19,9 +20,9 @@ export const registerActorRestTests = () => {
       let healthConfig;
 
       before(async () => {
-        healthConfig = game.settings.get("pf1", "healthConfig").toObject();
+        healthConfig = game.settings.get(PF1CONST.SYSTEM_ID, "healthConfig").toObject();
         await game.settings.set(
-          "pf1",
+          PF1CONST.SYSTEM_ID,
           "healthConfig",
           foundry.utils.mergeObject(
             healthConfig,
@@ -58,7 +59,7 @@ export const registerActorRestTests = () => {
         actor = await createTestActor({ system: { abilities: { con: { value: 14 } } } });
       });
       after(async () => {
-        await game.settings.set("pf1", "healthConfig", healthConfig);
+        await game.settings.set(PF1CONST.SYSTEM_ID, "healthConfig", healthConfig);
         await actor.delete();
       });
 

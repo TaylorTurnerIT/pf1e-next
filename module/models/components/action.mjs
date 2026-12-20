@@ -1,3 +1,4 @@
+import * as PF1CONST from "../../const.mjs";
 import { RollPF } from "@dice/roll.mjs";
 import { DamageRoll } from "@dice/damage-roll.mjs";
 
@@ -649,7 +650,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     this.tag ||= pf1.utils.createTag(this.name);
 
     // Override activation
-    if (game.settings.get("pf1", "unchainedActionEconomy")) {
+    if (game.settings.get(PF1CONST.SYSTEM_ID, "unchainedActionEconomy")) {
       /** @type {Activation} */
       this.activation = this.activation.unchained;
     }
@@ -2466,7 +2467,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     // Extra attacks
     if (full) {
       /** @type {boolean} */
-      const revisedActions = game.settings.get("pf1", "unchainedActionEconomy");
+      const revisedActions = game.settings.get(PF1CONST.SYSTEM_ID, "unchainedActionEconomy");
 
       let attackCount = 0;
 
@@ -2650,7 +2651,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @param {Event} [options.event] - Triggering event
    * @param {string} [options.actionId] - The ID of the action to use, defaults to the first action
    * @param {number} [options.cost=null] - Cost override. Replaces charge cost or slot cost as appropriate.
-   * @param {boolean} [options.skipDialog=game.settings.get("pf1", "skipActionDialogs")] - Whether to skip the dialog for this action
+   * @param {boolean} [options.skipDialog=game.settings.get(PF1CONST.SYSTEM_ID, "skipActionDialogs")] - Whether to skip the dialog for this action
    * @param {boolean} [options.chatMessage=true] - Whether to send a chat message for this action
    * @param {string} [options.dice=pf1.dice.D20RollPF.STANDARD_ROLL] - The base dice to roll for this action
    * @param {string} [options.messageMode] - The mode to use for the chat message

@@ -1,3 +1,4 @@
+import * as PF1CONST from "../../const.mjs";
 import { BaseItemModel } from "./abstract/base-item-model.mjs";
 
 import { RollPF } from "@dice/roll.mjs";
@@ -415,7 +416,7 @@ export class ClassModel extends BaseItemModel {
     if (!this.subType) console.warn(`${item.name} lacks class type`, item);
 
     /** @type {pf1.applications.settings.HealthConfigModel} */
-    const hpConfig = game.settings.get("pf1", "healthConfig");
+    const hpConfig = game.settings.get(PF1CONST.SYSTEM_ID, "healthConfig");
     const classHpConfig = hpConfig.getClassHD(item);
 
     const isBaseClass = (this.subType || "base") === "base";

@@ -1,3 +1,5 @@
+import * as PF1CONST from "../const.mjs";
+
 const { api } = foundry.applications;
 
 /**
@@ -376,7 +378,7 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
     if (!sourceDoc.isOwner || !destDoc.isOwner) {
       if (!game.users.activeGM) return void this._onFail("PF1.Application.CurrencyTransfer.GMRequired");
 
-      game.socket.emit("system.pf1", {
+      game.socket.emit(`system.${game.system?.id ?? PF1CONST.SYSTEM_ID}`, {
         eventType: "currencyTransfer",
         data: {
           sourceActor: sourceDoc.actor?.uuid ?? sourceDoc.uuid,
@@ -396,15 +398,30 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
       destCurrency[c] += amount[c];
     }
 
-    if (sourceDoc === destDoc)
-      return sourceDoc.update({
+    if (sourceDoc === destDoc) {
+      return await sourceDoc.update({
         "system.altCurrency": sourceAlt ? sourceCurrency : destCurrency,
         "system.currency": destAlt ? sourceCurrency : destCurrency,
       });
-    if (sourceAlt) sourceDoc.update({ "system.altCurrency": sourceCurrency });
-    else sourceDoc.update({ "system.currency": sourceCurrency });
-    if (destAlt) destDoc.update({ "system.altCurrency": destCurrency });
-    else destDoc.update({ "system.currency": destCurrency });
+    }
+
+    const sourcePath = sourceAlt ? "system.altCurrency" : "system.currency";
+    const destPath = destAlt ? "system.altCurrency" : "system.currency";
+    const prevSource = foundry.utils.deepClone(sourceAlt ? sourceDoc.system.altCurrency : sourceDoc.system.currency);
+
+    await sourceDoc.update({ [sourcePath]: sourceCurrency });
+    try {
+      await destDoc.update({ [destPath]: destCurrency });
+    }
+    catch (err) {
+      try {
+        await sourceDoc.update({ [sourcePath]: prevSource });
+      }
+      catch {
+        // Best-effort rollback; rethrow original destination write error
+      }
+      throw err;
+    }
     return amount;
   }
 

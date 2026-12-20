@@ -13,6 +13,7 @@
  * - Honest persistence and zero unescaped HTML construction
  */
 
+import * as PF1CONST from "../../const.mjs";
 import { ALT_SHEET_DEFAULT_THEME } from "./alt-helpers.mjs";
 import {
   HP_ADJUST_DAMAGE_TYPES,
@@ -434,7 +435,7 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
     // Align default rulesetVariant with pf1.rulesetVariant when savedPlan does not pin one
     let worldRuleset = "paizo_1pp";
     try {
-      const configured = globalThis.game?.settings?.get?.("pf1", "rulesetVariant");
+      const configured = globalThis.game?.settings?.get?.(PF1CONST.SYSTEM_ID, "rulesetVariant");
       if (configured === "paizo_1pp" || configured === "eitr_2021") {
         worldRuleset = configured;
       }
@@ -2023,7 +2024,7 @@ export class AltHpAdjustPopoverPF extends HandlebarsApplicationMixin(Application
     const safeKey = String(actor?.uuid ?? actor?.id ?? "actor").replaceAll(/[^a-zA-Z0-9_-]/g, "_");
     super({ ...options, id: options.id ?? `pf1alt-hp-adjust-${safeKey}` });
     this.#actor = actor;
-    const defaultDualHeal = globalThis.game?.settings?.get?.("pf1", "dualHeal");
+    const defaultDualHeal = globalThis.game?.settings?.get?.(PF1CONST.SYSTEM_ID, "dualHeal");
     if (typeof defaultDualHeal === "boolean") this.#dualHeal = defaultDualHeal;
   }
 
@@ -2298,7 +2299,7 @@ export class AltHpAdjustPopoverPF extends HandlebarsApplicationMixin(Application
           break;
       }
 
-      const gmPrivacyMode = globalThis.game?.settings?.get?.("pf1", "showNpcDcAndAc") !== "always";
+      const gmPrivacyMode = globalThis.game?.settings?.get?.(PF1CONST.SYSTEM_ID, "showNpcDcAndAc") !== "always";
       const audit = formatTrackedHpAuditCard(snapshot, preview, { gmPrivacyMode, viewer: "gm" });
       if (typeof ChatMessage !== "undefined" && typeof ChatMessage.create === "function") {
         const whisper = audit.whisperToGmOnly && typeof ChatMessage.getWhisperRecipients === "function"

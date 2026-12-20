@@ -484,7 +484,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
       sort,
       folder: container.folder?.id,
       flags: {
-        pf1: {
+        "pf1-next": {
           container: container.id,
         },
       },
@@ -671,7 +671,8 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
 
     return item.update(
       {
-        "flags.pf1.container": _del,
+        "flags.pf1-next.container": _del,
+        ...(item.flags?.pf1?.container === undefined ? {} : { "flags.pf1.container": _del }),
       },
       {
         pf1: {
@@ -862,7 +863,8 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
       itemData.folder = folder;
     }
 
-    foundry.utils.setProperty(updates[0], "flags.pf1.container", this.item.id);
+    foundry.utils.setProperty(updates[0], "flags.pf1-next.container", this.item.id);
+    foundry.utils.deleteProperty(updates[0], "flags.pf1.container");
 
     // Create documents
     const context = { keepId: true, pf1: { action: "importContainer", origin: item.uuid } };

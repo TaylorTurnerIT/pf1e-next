@@ -17,6 +17,7 @@ import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { MIGRATION_SCHEMA_VERSION, SYSTEM_ID } from "../../module/const.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = path.resolve(__dirname, "../..");
@@ -55,8 +56,8 @@ function loadClassicLevel() {
 function makeStats(now) {
   return {
     coreVersion: "14.371",
-    systemId: "pf1-next",
-    systemVersion: "12.0.0-next.0",
+    systemId: SYSTEM_ID,
+    systemVersion: MIGRATION_SCHEMA_VERSION,
     createdTime: now,
     modifiedTime: now,
     lastModifiedBy: HARNESS_GM_ID,
@@ -90,6 +91,7 @@ function cloneSystemDist(targetSystemDir) {
  * @param {number} [options.port=30100]
  * @param {string} [options.rulesetVariant="paizo_1pp"]
  * @param {string} [options.showNpcDcAndAc="gm-only"]
+ * @param {boolean} [options.seedMigrationVersion=true]
  * @param {string} [options.dataPath]
  * @returns {Promise<{ worldId: string, dataPath: string, worldDir: string, port: number }>}
  */
@@ -99,6 +101,7 @@ export async function seedHarnessShard({
   port = 30100,
   rulesetVariant = "paizo_1pp",
   showNpcDcAndAc = "gm-only",
+  seedMigrationVersion = true,
   dataPath = path.join(HARNESS_TMP_ROOT, worldId),
 } = {}) {
   if (PROTECTED_WORLDS.has(worldId)) {
@@ -167,14 +170,14 @@ export async function seedHarnessShard({
   // Write world.json
   const worldJson = {
     title,
-    system: "pf1-next",
+    system: SYSTEM_ID,
     id: worldId,
     coreVersion: "14.371",
     compatibility: {
       minimum: "14",
       verified: "14",
     },
-    systemVersion: "12.0.0-next.0",
+    systemVersion: MIGRATION_SCHEMA_VERSION,
     lastPlayed: new Date().toUTCString(),
     playtime: 0,
     description: "Automated PF1e-Next Foundry VTT v14 validation harness world.",
@@ -291,16 +294,16 @@ export async function seedHarnessShard({
   // 3. World settings (suppress first-launch popups, set PF1e rules defaults)
   const settingsDb = new ClassicLevel(path.join(worldDataDir, "settings"), { valueEncoding: "json" });
   const initialSettings = [
-    ["pf1.firstLaunch", false],
-    ["pf1.systemMigrationVersion", "12.0.0-next.0"],
-    ["pf1.units", "imperial"],
-    ["pf1.distanceUnits", "default"],
-    ["pf1.weightUnits", "default"],
-    ["pf1.showNpcDcAndAc", showNpcDcAndAc],
-    ["pf1.rulesetVariant", rulesetVariant],
-    ["pf1.autoApplyDamage", false],
-    ["pf1.obscureSaveDCs", true],
-    ["pf1.initiativeTiebreaker", true],
+    [`${SYSTEM_ID}.firstLaunch`, false],
+    ...(seedMigrationVersion ? [[`${SYSTEM_ID}.systemMigrationVersion`, MIGRATION_SCHEMA_VERSION]] : []),
+    [`${SYSTEM_ID}.units`, "imperial"],
+    [`${SYSTEM_ID}.distanceUnits`, "default"],
+    [`${SYSTEM_ID}.weightUnits`, "default"],
+    [`${SYSTEM_ID}.showNpcDcAndAc`, showNpcDcAndAc],
+    [`${SYSTEM_ID}.rulesetVariant`, rulesetVariant],
+    [`${SYSTEM_ID}.autoApplyDamage`, false],
+    [`${SYSTEM_ID}.obscureSaveDCs`, true],
+    [`${SYSTEM_ID}.initiativeTiebreaker`, true],
     ["core.gridDiagonals", 4],
     ["core.nue.shownTips", true],
     ["core.time", 0],

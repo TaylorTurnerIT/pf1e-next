@@ -1,31 +1,31 @@
 {
   "id": "pf1-next",
   "title": "Pathfinder 1e Next (PF1e-Next)",
-  "description": "An independent GPL-3.0 + OGL v1.0a fork of foundryvtt-pathfinder1 (pf1 v11.11) combining Wrath of the Righteous-inspired UI/UX and PF2e-style declarative Rule Elements on strict Paizo 1PP RAW.",
-  "version": "12.0.0-next.0",
+  "description": "An independent GPL-3.0 + OGL v1.0a fork of foundryvtt-pathfinder1 (pf1 v11.11) combining Wrath of the Righteous-inspired UI/UX and PF2e-style declarative Rule Elements on strict Paizo 1PP RAW. Uses Paizo trademarks and copyrights under Paizo's Community Use Policy; not published, endorsed, or approved by Paizo Inc.",
+  "version": "0.1.0-alpha.1",
+  "license": "LICENSE.txt",
+  "url": "https://github.com/OWNER/pf1e-next",
+  "manifest": "https://github.com/OWNER/pf1e-next/releases/latest/download/system.json",
+  "download": "https://github.com/OWNER/pf1e-next/releases/download/v0.1.0-alpha.1/pf1-next-0.1.0-alpha.1.zip",
+  "bugs": "https://github.com/OWNER/pf1e-next/issues",
+  "changelog": "https://github.com/OWNER/pf1e-next/blob/main/CHANGELOG.md",
   "authors": [
     {
-      "name": "Furyspark",
-      "discord": "Furyspark#7513"
+      "name": "PF1e-Next Maintainers (independent GPL-3.0 + OGL v1.0a fork of foundryvtt-pathfinder1 v11.11)"
     },
     {
-      "name": "Noon",
-      "discord": "Noon#3951"
+      "name": "Furyspark (upstream foundryvtt-pathfinder1 author)"
     },
     {
-      "name": "Ethaks",
-      "discord": "Ethaks#2903",
-      "ko-fi": "ethaks",
+      "name": "Noon (upstream foundryvtt-pathfinder1 author)"
+    },
+    {
+      "name": "Ethaks (upstream foundryvtt-pathfinder1 author)",
       "url": "https://gitlab.com/Ethaks"
     },
     {
-      "name": "MKAh",
-      "discord": "Mana#4176",
-      "ko-fi": "mkahvi",
+      "name": "MKAh (upstream foundryvtt-pathfinder1 author)",
       "url": "https://gitlab.com/mkahvi"
-    },
-    {
-      "name": "PF1e-Next Maintainers (independent GPL-3.0 + OGL v1.0a fork of foundryvtt-pathfinder1 v11.11)"
     }
   ],
   "esmodules": ["pf1.mjs"],
@@ -446,25 +446,7 @@
     "verified": "14",
     "maximum": "14"
   },
-  "relationships": {
-    "recommends": [
-      {
-        "id": "pf-content",
-        "type": "module",
-        "reason": "Enormous amount of extra content: feats, traits, equipment, and so forth."
-      },
-      {
-        "id": "pf1-statblock-converter",
-        "type": "module",
-        "reason": "Allows converting statblocks, including Statblock Library content, into usable actors."
-      },
-      {
-        "id": "statblock-library",
-        "type": "module",
-        "reason": "A library of all official statblocks, for use with SBC."
-      }
-    ]
-  },
+  "relationships": {},
   "media": [
     {
       "type": "setup",

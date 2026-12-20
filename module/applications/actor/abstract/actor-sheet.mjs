@@ -1,4 +1,5 @@
 import { RollPF } from "@dice/roll.mjs";
+import * as PF1CONST from "../../../const.mjs";
 
 /**
  * Abstract actor sheet for all actor types.
@@ -364,11 +365,11 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           overland: isMetricDist ? pf1.config.measureUnitsShort.km : pf1.config.measureUnitsShort.mi,
         },
       },
-      unchainedActions: game.settings.get("pf1", "unchainedActionEconomy"),
+      unchainedActions: game.settings.get(PF1CONST.SYSTEM_ID, "unchainedActionEconomy"),
       choices: {},
       settings: {
         metric: pf1.settings.distance.metric,
-        cybertech: game.settings.get("pf1", "cybertech"),
+        cybertech: game.settings.get(PF1CONST.SYSTEM_ID, "cybertech"),
       },
       tabs: {},
       labels: this.actor.getLabels() ?? {},
@@ -479,7 +480,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     }
 
     /** @type {pf1.applications.settings.HealthConfigModel} */
-    const hpConfig = game.settings.get("pf1", "healthConfig");
+    const hpConfig = game.settings.get(PF1CONST.SYSTEM_ID, "healthConfig");
     context.healthConfig = hpConfig.getActorConfig(this.actor);
     context.useWoundsAndVigor = context.healthConfig.rules.useWoundsAndVigor;
 
@@ -810,7 +811,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     // Generic listeners
     html.addEventListener("click", this.#onClick.bind(this), { signal: this.#controller.signal });
     html.addEventListener("change", this.#onChange.bind(this), { signal: this.#controller.signal });
-    html.addEventListener("wheel", this.#onWheel.bind(this), { signal: this.#controller.signal, passive: true });
+    html.addEventListener("wheel", this.#onWheel.bind(this), { signal: this.#controller.signal, passive: false });
 
     html.addEventListener("pointerenter", this._onPointerEnter.bind(this), {
       signal: this.#controller.signal,
@@ -978,6 +979,15 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     this.#PENDING.leave = {};
   }
 
+  static #getWheelKey(target) {
+    const directName = target?.name || target?.getAttribute?.("name");
+    if (directName) return directName;
+    const updateTarget = target?.dataset?.for;
+    if (!updateTarget) return "";
+    const dataPath = target.dataset?.path;
+    return dataPath ? `${updateTarget}:${dataPath}` : updateTarget;
+  }
+
   /**
    * Wheel Handler
    *
@@ -985,24 +995,27 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    */
   #onWheel(event) {
     if (!event.ctrlKey) return; // Require control to be held
+    if (!this.isEditable || this.actor?.isOwner === false) return;
 
     const target = event.target;
-    if (!target.classList.contains("wheel-adjust")) return;
+    if (!target?.classList?.contains?.("wheel-adjust")) return;
 
-    const { min, max } = target.dataset;
-    const name = target.name || target.getAttribute("name");
-    const wheelStep = target.dataset.wheelStep || target.step;
-    if (!wheelStep || !name) return;
+    const { min, max } = target.dataset ?? {};
+    const key = this.constructor.#getWheelKey(target);
+    const wheelStep = target.dataset?.wheelStep || target.step;
+    if (!wheelStep || !key) return;
 
-    const isInput = target instanceof HTMLInputElement;
+    const isInput = typeof HTMLInputElement !== "undefined" && target instanceof HTMLInputElement;
     const value = isInput ? parseFloat(target.value) : parseFloat(target.textContent);
     if (Number.isNaN(value)) return;
+
+    event.preventDefault?.();
 
     const increase = -Math.sign(event.deltaY);
     const amount = parseFloat(wheelStep) || 1;
 
-    const minValue = min?.length ? parseInt(min) : -Infinity;
-    const maxValue = max?.length ? parseInt(max) : Infinity;
+    const minValue = min?.length ? parseFloat(min) : -Infinity;
+    const maxValue = max?.length ? parseFloat(max) : Infinity;
     const newValue = Math.clamp(value + amount * increase, minValue, maxValue);
 
     if (isInput) {
@@ -1012,8 +1025,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       target.textContent = newValue;
     }
 
-    if (!this.#PENDING.leave[name]) {
-      this.#PENDING.leave[name] = true;
+    if (!this.#PENDING.leave[key]) {
+      this.#PENDING.leave[key] = true;
 
       target.addEventListener("pointerleave", () => this._onFinishWheelUpdate(target), {
         passive: true,
@@ -1030,6 +1043,19 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   static WHEEL_UPDATE_SCOPES = ["item"];
 
   /**
+   * Allowed `data-path` attributes for item-scoped wheel adjustments.
+   *
+   * @hidden
+   * @internal
+   */
+  static ALLOWED_WHEEL_ITEM_PATHS = new Set([
+    "system.level",
+    "system.preparation.value",
+    "system.preparation.max",
+    "system.uses.value",
+  ]);
+
+  /**
    * Finalize Wheel Update
    *
    * @protected
@@ -1037,21 +1063,28 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @returns {object | void} - object with wheel element info, undefined if this is not valid element
    */
   async _onFinishWheelUpdate(target) {
-    const updateTarget = target.dataset.for;
-    delete this.#PENDING.leave[updateTarget];
+    const updateTarget = target.dataset?.for;
+    const pendingKey = this.constructor.#getWheelKey(target);
+    if (pendingKey) delete this.#PENDING.leave[pendingKey];
+    if (updateTarget && updateTarget !== pendingKey) delete this.#PENDING.leave[updateTarget];
 
-    const isInput = target instanceof HTMLInputElement;
+    if (!this.isEditable || this.actor?.isOwner === false) return;
+
+    const isInput = typeof HTMLInputElement !== "undefined" && target instanceof HTMLInputElement;
 
     const strValue = isInput ? target.value : target.textContent;
     let value = parseFloat(strValue);
     if (Number.isNaN(value)) throw new Error("Wheel update resulted in invalid value!");
 
     // Direct update?
-    if (target.name) {
-      value = this._preCommitSpanTextValue(target.name, value, strValue, target);
-      console.debug("PF1 | Updating", target.name, "to", value, `[${strValue}]`);
-      return this.actor.update({ [target.name]: value });
+    const directName = target.name || target.getAttribute?.("name");
+    if (directName) {
+      value = this._preCommitSpanTextValue(directName, value, strValue, target);
+      console.debug("PF1 | Updating", directName, "to", value, `[${strValue}]`);
+      return this.actor.update({ [directName]: value });
     }
+
+    if (!updateTarget) return;
 
     // Indirect update
     const [scope, id, subject] = updateTarget.split(".");
@@ -1062,6 +1095,18 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     if (scope === "item") {
       const item = this.actor.items.get(id);
       if (!item) throw new Error(`Item "${id}" not found!`);
+
+      const dataPath = target.dataset?.path;
+      if (!subject && dataPath) {
+        if (!this.constructor.ALLOWED_WHEEL_ITEM_PATHS.has(dataPath))
+          throw new Error(`Unhandled! ${updateTarget} (${dataPath})`);
+        if (dataPath === "system.uses.value") {
+          item.addCharges(value - item.charges);
+          return;
+        }
+        item.update({ [dataPath]: value });
+        return;
+      }
 
       switch (subject) {
         case "uses":
@@ -2867,7 +2912,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       if (created?.length) await item.delete();
     }
     else {
-      game.socket.emit("system.pf1", {
+      game.socket.emit(`system.${game.system?.id ?? PF1CONST.SYSTEM_ID}`, {
         eventType: "giveItem",
         target: recipient.uuid,
         uuid: item.uuid,
@@ -3336,7 +3381,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     this._filters.sections[category] ??= new Set();
     const set = this._filters.sections[category];
 
-    const tabLikeFilters = game.settings.get("pf1", "invertSectionFilterShiftBehaviour")
+    const tabLikeFilters = game.settings.get(PF1CONST.SYSTEM_ID, "invertSectionFilterShiftBehaviour")
       ? !event.shiftKey
       : event.shiftKey;
 
@@ -3585,6 +3630,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       : sourceItem.clone({}, { addSource: true }).toObject();
 
     // No matter where it is from, container must not persist
+    delete itemData.flags?.[PF1CONST.SYSTEM_ID]?.container;
     delete itemData.flags?.pf1?.container;
 
     // Make item unidentified if ALT is held

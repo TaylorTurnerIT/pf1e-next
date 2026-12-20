@@ -117,7 +117,7 @@ export async function runOracleValidationOnSession(gm, oracle) {
     // ------------------------------------------------------------------
     for (const build of oracleData.builds) {
       const buildFailures = [];
-      await game.settings.set("pf1", "rulesetVariant", build.foundry_ruleset);
+      await game.settings.set(game.system?.id ?? "pf1-next", "rulesetVariant", build.foundry_ruleset);
 
       const embeddedItems = [];
       for (const [clsKey, clsLvl] of Object.entries(build.class_levels)) {
@@ -402,7 +402,7 @@ export async function runOracleValidationOnSession(gm, oracle) {
     }
 
     // Restore default ruleset
-    await game.settings.set("pf1", "rulesetVariant", "paizo_1pp");
+    await game.settings.set(game.system?.id ?? "pf1-next", "rulesetVariant", "paizo_1pp");
 
     // ------------------------------------------------------------------
     // PART 2: Run all 15 curated negative trap assertions inside live Foundry

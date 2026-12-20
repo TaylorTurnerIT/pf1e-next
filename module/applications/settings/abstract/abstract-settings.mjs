@@ -1,3 +1,4 @@
+import * as PF1CONST from "../../../const.mjs";
 import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -75,7 +76,7 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
     context.id = this.id;
 
     if (!this.settings) {
-      const settings = game.settings.get("pf1", this.options.configKey);
+      const settings = game.settings.get(PF1CONST.SYSTEM_ID, this.options.configKey);
       this.settings = new this.model(settings.toObject());
       this.fields = this.settings.fields;
     }
@@ -159,9 +160,9 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
   static async _onCommitChanges(event, form, formData) {
     formData = foundry.utils.expandObject(formData.object);
 
-    const oldData = pf1.utils.deepClone(game.settings.get("pf1", this.options.configKey) ?? {});
-    await game.settings.set("pf1", this.options.configKey, formData);
-    const newData = pf1.utils.deepClone(game.settings.get("pf1", this.options.configKey) ?? {});
+    const oldData = pf1.utils.deepClone(game.settings.get(PF1CONST.SYSTEM_ID, this.options.configKey) ?? {});
+    await game.settings.set(PF1CONST.SYSTEM_ID, this.options.configKey, formData);
+    const newData = pf1.utils.deepClone(game.settings.get(PF1CONST.SYSTEM_ID, this.options.configKey) ?? {});
 
     if (this.options.requiresReload) {
       const diff = foundry.utils.diffObject(oldData, newData);

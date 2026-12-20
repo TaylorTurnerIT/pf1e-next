@@ -9,7 +9,7 @@ async function addTokenConfigSettings(app, html) {
 
   const token = app.token;
 
-  const flags = token.flags?.pf1 ?? {};
+  const flags = { ...token.flags?.pf1, ...token.flags?.["pf1-next"] };
 
   // Add static size checkbox
   const sizingTemplateData = { flags, appId: app.id };

@@ -75,12 +75,12 @@ describe("L6–L8 — Geometry, Zero-Wire Confidentiality & Concurrency Invarian
     it("[L7.1-A] module/settings.mjs registers pf1.gmAttackSnapshots with scope: 'client' (NOT 'user') and allowAutoHiddenTargetMutation world toggle", () => {
       const settingsPath = path.resolve(process.cwd(), "module/settings.mjs");
       const source = fs.readFileSync(settingsPath, "utf8");
-      const blockMatch = source.match(/register\("pf1",\s*"gmAttackSnapshots",\s*\{[\s\S]*?\}\);/);
+      const blockMatch = source.match(/register\(PF1CONST\.SYSTEM_ID,\s*"gmAttackSnapshots",\s*\{[\s\S]*?\}\);/);
       expect(blockMatch).not.toBeNull();
       const scopeMatch = blockMatch![0].match(/scope:\s*"([^"]+)"/);
       expect(scopeMatch?.[1]).toBe("client");
 
-      const hiddenToggleMatch = source.match(/register\("pf1",\s*"allowAutoHiddenTargetMutation",\s*\{[\s\S]*?\}\);/);
+      const hiddenToggleMatch = source.match(/register\(PF1CONST\.SYSTEM_ID,\s*"allowAutoHiddenTargetMutation",\s*\{[\s\S]*?\}\);/);
       expect(hiddenToggleMatch).not.toBeNull();
       expect(hiddenToggleMatch![0]).toMatch(/scope:\s*"world"/);
       expect(hiddenToggleMatch![0]).toMatch(/default:\s*true/);
@@ -304,7 +304,7 @@ describe("L6–L8 — Geometry, Zero-Wire Confidentiality & Concurrency Invarian
           world: { id: "w-alpha" },
           user: { id: "gm-1", isGM: true, isActiveGM: true },
           settings: {
-            settings: new Set(["pf1.gmAttackSnapshots"]),
+            settings: new Set(["pf1-next.gmAttackSnapshots"]),
             get: (_ns: string, k: string) => (k === "gmAttackSnapshots" ? store : undefined),
             set: async (_ns: string, k: string, val: Record<string, Record<string, unknown>>) => {
               if (failWrite) throw new Error("QuotaExceededError");
@@ -511,7 +511,7 @@ describe("L6–L8 — Geometry, Zero-Wire Confidentiality & Concurrency Invarian
           users: { activeGM: { isSelf: true }, get: () => ({ id: "p-1", isGM: false }) },
           messages: { contents: [], get: () => null },
           settings: {
-            settings: new Set(["pf1.gmAttackSnapshots"]),
+            settings: new Set(["pf1-next.gmAttackSnapshots"]),
             get: (_ns: string, k: string) => (k === "allowAutoHiddenTargetMutation" ? allowAutoHidden : {}),
             set: async () => undefined,
           },
@@ -839,7 +839,7 @@ describe("L6–L8 — Geometry, Zero-Wire Confidentiality & Concurrency Invarian
             get: (id: string) => (id === "scene-origin" ? originScene : undefined),
           },
           settings: {
-            settings: new Set(["pf1.gmAttackSnapshots"]),
+            settings: new Set(["pf1-next.gmAttackSnapshots"]),
             get: () => ({}),
             set: async () => undefined,
           },
@@ -1144,7 +1144,7 @@ describe("L6–L8 — Geometry, Zero-Wire Confidentiality & Concurrency Invarian
           user: { id: "u-gm", isGM: true, isActiveGM: true },
           users: { activeGM: { id: "u-gm", isSelf: true }, get: (id: string) => ({ id, isGM: id === "u-gm" }) },
           messages: { contents: [], get: () => null },
-          settings: { settings: new Set(["pf1.gmAttackSnapshots"]), get: () => ({}), set: async () => undefined },
+          settings: { settings: new Set(["pf1-next.gmAttackSnapshots"]), get: () => ({}), set: async () => undefined },
           socket: { emit: vi.fn() },
         },
         canvas: {
@@ -1321,7 +1321,7 @@ describe("L6–L8 — Geometry, Zero-Wire Confidentiality & Concurrency Invarian
           world: { id: "w-hid" },
           user: { id: "u-gm", isGM: true, isActiveGM: true },
           settings: {
-            settings: new Set(["pf1.gmAttackSnapshots"]),
+            settings: new Set(["pf1-next.gmAttackSnapshots"]),
             get: () => clientStore,
             set: async (_ns: string, _k: string, val: Record<string, Record<string, unknown>>) => {
               clientStore = val;
@@ -1542,7 +1542,7 @@ describe("L6–L8 — Geometry, Zero-Wire Confidentiality & Concurrency Invarian
           users: { activeGM: { id: "u-gm", isSelf: true }, get: (id: string) => ({ id, isGM: id === "u-gm" }) },
           messages: { contents: [], get: () => null },
           settings: {
-            settings: new Set(["pf1.gmAttackSnapshots", "pf1.allowAutoHiddenTargetMutation"]),
+            settings: new Set(["pf1-next.gmAttackSnapshots", "pf1-next.allowAutoHiddenTargetMutation"]),
             get: (_ns: string, k: string) => (k === "gmAttackSnapshots" ? clientStore : k === "allowAutoHiddenTargetMutation" ? false : undefined),
             set: async (_ns: string, k: string, v: unknown) => {
               if (k === "gmAttackSnapshots") clientStore = v as Record<string, Record<string, unknown>>;
@@ -2071,8 +2071,8 @@ describe("L6–L8 — Geometry, Zero-Wire Confidentiality & Concurrency Invarian
           users: { activeGM: { id: "u-gm" } },
           settings: {
             settings: new Map([
-              ["pf1.gmAttackSnapshots", {}],
-              ["pf1.allowAutoHiddenTargetMutation", {}],
+              ["pf1-next.gmAttackSnapshots", {}],
+              ["pf1-next.allowAutoHiddenTargetMutation", {}],
             ]),
             get: (_ns: string, key: string) => {
               if (key === "gmAttackSnapshots") return privateSetting;

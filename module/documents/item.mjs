@@ -159,12 +159,15 @@ export class ItemPF extends foundry.documents.Item {
     if (this.pack) {
       const cache = this.system._getCompendiumCache?.();
       if (cache) {
-        this.updateSource({ flags: { pf1: { cache } } });
+        this.updateSource({ flags: { "pf1-next": { cache } } });
       }
     }
     // Remove compendium cache when not in compendium
-    else if (this.flags?.pf1?.cache) {
-      this.updateSource({ flags: { pf1: { cache: _del } } });
+    else if (this.flags?.["pf1-next"]?.cache || this.flags?.pf1?.cache) {
+      const clearFlags = {};
+      if (this.flags?.["pf1-next"]?.cache) clearFlags["pf1-next"] = { cache: _del };
+      if (this.flags?.pf1?.cache) clearFlags.pf1 = { cache: _del };
+      this.updateSource({ flags: clearFlags });
     }
   }
 
@@ -851,7 +854,7 @@ export class ItemPF extends foundry.documents.Item {
    * @returns {pf1.documents.ItemPF<pf1.models.item.ContainerModel> | object | void}
    */
   get container() {
-    const containerId = this.flags?.pf1?.container;
+    const containerId = this.flags?.["pf1-next"]?.container ?? this.flags?.pf1?.container;
     let container = this.collection.get(containerId);
     // HACK: Get index entry instead if in compendium
     if (this.collection instanceof foundry.documents.collections.CompendiumCollection) {
@@ -899,7 +902,7 @@ export class ItemPF extends foundry.documents.Item {
    * @returns {pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel> | object | void}
    */
   static getContainer(entry, collection) {
-    const containerId = entry.flags?.pf1?.container;
+    const containerId = entry.flags?.["pf1-next"]?.container ?? entry.flags?.pf1?.container;
     if (!containerId) return;
 
     const isDocument = entry instanceof Item;
@@ -929,7 +932,7 @@ export class ItemPF extends foundry.documents.Item {
    * @type {boolean}
    */
   static hasContainer(entry) {
-    return entry.flags?.pf1?.container?.length > 0;
+    return (entry.flags?.["pf1-next"]?.container ?? entry.flags?.pf1?.container)?.length > 0;
   }
 
   /**

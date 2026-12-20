@@ -1,3 +1,4 @@
+import * as PF1CONST from "../const.mjs";
 import {
   expireSpellRegions,
   processActorCombatTurnEnd,
@@ -1158,7 +1159,7 @@ export class CombatPF extends foundry.documents.Combat {
 
     // Show experience distributor after combat
     if (!this.started) return;
-    const xpCfg = game.settings.get("pf1", "experienceConfig");
+    const xpCfg = game.settings.get(PF1CONST.SYSTEM_ID, "experienceConfig");
     if (xpCfg.disable) return;
 
     const openUI = xpCfg.openDistributor;

@@ -1,3 +1,4 @@
+import * as PF1CONST from "../../../const.mjs";
 import { ActorSheetPF } from "./actor-sheet.mjs";
 
 /**
@@ -12,7 +13,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
    * @hidden
    */
   _settings = Object.freeze({
-    skills: game.settings.get("pf1", "skills"),
+    skills: game.settings.get(PF1CONST.SYSTEM_ID, "skills"),
   });
 
   static DEFAULT_OPTIONS = {

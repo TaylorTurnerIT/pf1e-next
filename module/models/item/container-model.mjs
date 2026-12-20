@@ -1,3 +1,4 @@
+import * as PF1CONST from "../../const.mjs";
 import { PhysicalItemModel } from "./abstract/physical-item-model.mjs";
 
 /**
@@ -365,7 +366,7 @@ export class ContainerModel extends PhysicalItemModel {
    * @returns {number} Weight of coins on the item.
    */
   getCoinWeight() {
-    const divisor = game.settings.get("pf1", "coinWeight");
+    const divisor = game.settings.get(PF1CONST.SYSTEM_ID, "coinWeight");
 
     if (!divisor) return 0;
 

@@ -1,3 +1,5 @@
+import * as PF1CONST from "../const.mjs";
+
 export class TokenPF extends foundry.canvas.placeables.Token {
   get actorVision() {
     const ll = this.actor.system.traits?.senses?.ll ?? {};
@@ -61,7 +63,7 @@ export class TokenPF extends foundry.canvas.placeables.Token {
     if (this.actor?.sharesVision === true) return true;
 
     // If a non-GM user controls no other tokens with sight, display sight
-    const guarantee = game.settings.get("pf1", "guaranteedVision");
+    const guarantee = game.settings.get(PF1CONST.SYSTEM_ID, "guaranteedVision");
     const canObserve = this.actor?.testUserPermission(game.user, guarantee) ?? false;
     if (!canObserve) return false;
     return this.layer.controlled.every((t) => !(!t.document.hidden && t.hasSight));

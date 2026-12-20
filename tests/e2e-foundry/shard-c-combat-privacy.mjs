@@ -18,7 +18,7 @@ export async function runShardC(port = 30103) {
 
       // 1. GM sets up Player-owned PC and secret GM-only NPC (displayName: OWNER)
       const setup = await gm.eval(async () => {
-        await game.settings.set("pf1", "showNpcDcAndAc", "gm-only");
+        await game.settings.set("pf1-next", "showNpcDcAndAc", "gm-only");
         const gridPx = canvas.scene.grid.size || 100;
         const playerUser = game.users.find((u) => !u.isGM);
         if (!playerUser) throw new Error("No player user found in harness world");
@@ -189,7 +189,7 @@ export async function runShardC(port = 30103) {
           // Player must NOT see any GM-only snapshot messages OR any secret NPC data in private GM settings!
           const leakedSnapshots = game.messages.contents.filter((m) => m.flags?.["pf1-next"]?.type === "gm-snapshot");
           ok("privacy.player_sees_zero_gm_snapshots", leakedSnapshots.length === 0);
-          const playerSnapStore = game.settings.get("pf1", "gmAttackSnapshots") ?? {};
+          const playerSnapStore = game.settings.get("pf1-next", "gmAttackSnapshots") ?? {};
           ok("privacy.player_sees_zero_private_settings_snapshots", !JSON.stringify(playerSnapStore).includes("Xanthir Secret Boss"));
 
           // Check player chat card DOM: secret name must NOT appear, enemy Apply buttons must be pruned!
@@ -221,7 +221,7 @@ export async function runShardC(port = 30103) {
         const waitMs = (ms = 180) => new Promise((r) => setTimeout(r, ms));
         await waitMs(250);
 
-        const gmPrivateStore = game.settings.get("pf1", "gmAttackSnapshots") ?? {};
+        const gmPrivateStore = game.settings.get("pf1-next", "gmAttackSnapshots") ?? {};
         const scopedKey = game.world?.id ? `${game.world.id}:${attackMsgId}` : attackMsgId;
         const snapPayload = gmPrivateStore[scopedKey] ?? null;
         ok("gm.snapshot_private_store_persisted", Boolean(snapPayload));
@@ -233,7 +233,7 @@ export async function runShardC(port = 30103) {
           ? worldStorage
           : (worldStorage?.contents ?? (typeof worldStorage?.values === "function" ? Array.from(worldStorage.values()) : []));
         const worldSerialized = JSON.stringify(worldDocs.map((d) => ({ key: d?.key, value: d?.value })));
-        ok("privacy.world_settings_zero_gm_snapshots", !worldDocs.some((d) => d?.key === "pf1.gmAttackSnapshots"));
+        ok("privacy.world_settings_zero_gm_snapshots", !worldDocs.some((d) => d?.key === "pf1-next.gmAttackSnapshots" || d?.key === "pf1.gmAttackSnapshots"));
         ok("privacy.world_settings_zero_secret_boss", !worldSerialized.includes("Xanthir Secret Boss"));
 
         const cardEl = document.querySelector(`li.chat-message[data-message-id="${attackMsgId}"]`);

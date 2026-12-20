@@ -1,4 +1,5 @@
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
+import * as PF1CONST from "../const.mjs";
 import { Singleton } from "./mixins/singleton.mjs";
 
 const LOG_TYPES = new Set([
@@ -496,7 +497,7 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
         break;
       }
       case "footer":
-        context.dontShowAgain = game.settings.get("pf1", "dontShowChangelog");
+        context.dontShowAgain = game.settings.get(PF1CONST.SYSTEM_ID, "dontShowChangelog");
         context.link = game.system.changelog;
         break;
     }
@@ -558,7 +559,7 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
    * @returns {Promise<void>} - A promise that resolves when the setting is updated.
    */
   static async _toggleUpdateDisplay(_event) {
-    game.settings.set("pf1", "dontShowChangelog", !game.settings.get("pf1", "dontShowChangelog"));
+    game.settings.set(PF1CONST.SYSTEM_ID, "dontShowChangelog", !game.settings.get(PF1CONST.SYSTEM_ID, "dontShowChangelog"));
   }
 
   /**

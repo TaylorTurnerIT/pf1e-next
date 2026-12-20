@@ -1,3 +1,4 @@
+import * as PF1CONST from "../const.mjs";
 import { NoAutocomplete } from "./mixins/no-autocomplete.mjs";
 import { DragDrop } from "@app/mixins/drag-drop.mjs";
 
@@ -399,7 +400,7 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
 
     if (["npc", "character", "haunt", "trap"].includes(actor.type)) {
     /** @type {pf1.applications.settings.HealthConfigModel} */
-      const hpConfig = game.settings.get("pf1", "healthConfig");
+      const hpConfig = game.settings.get(PF1CONST.SYSTEM_ID, "healthConfig");
       const healthConfig = hpConfig.getActorConfig(actor);
       const useWoundsAndVigor = healthConfig.rules.useWoundsAndVigor ?? false;
 
@@ -418,7 +419,7 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
       return;
 
     /** @type {pf1.applications.settings.HealthConfigModel} */
-    const hpConfig = game.settings.get("pf1", "healthConfig");
+    const hpConfig = game.settings.get(PF1CONST.SYSTEM_ID, "healthConfig");
     const healthConfig = hpConfig.getActorConfig(actor);
     const useWoundsAndVigor = healthConfig.rules.useWoundsAndVigor ?? false;
 

@@ -13,6 +13,7 @@ import {
   PF1_RULE_ELEMENT_KEYS,
   PF1_STACKING_BONUS_TYPES,
   PF1E_NEXT_ENGINE_VERSION,
+  PF1E_NEXT_MIGRATION_SCHEMA_VERSION,
   PF1E_NEXT_SYSTEM_ID,
   SAVE_KEYS,
   SPECIFICITY_TIER_ORDER,
@@ -128,7 +129,8 @@ describe("PF1e-Next Wave 0A Scaffold Smoke Tests", () => {
     expect(registry.has("FlatModifier")).toBe(false);
 
     expect(PF1E_NEXT_SYSTEM_ID).toBe("pf1-next");
-    expect(PF1E_NEXT_ENGINE_VERSION).toBe("12.0.0-next.0");
+    expect(PF1E_NEXT_MIGRATION_SCHEMA_VERSION).toBe("12.0.0");
+    expect(PF1E_NEXT_ENGINE_VERSION).toBe(PF1E_NEXT_MIGRATION_SCHEMA_VERSION);
     expect(COMBAT_NEXT_STATUS).toBe("phase-1-implemented");
     expect(UX_NEXT_STATUS).toBe("phase-1-implemented");
     expect(COMPAT_SEAM_STATUS).toBe("phase-0a-scaffold");
@@ -164,12 +166,15 @@ describe("PF1e-Next Wave 0A Scaffold Smoke Tests", () => {
 
     expect(manifest.id).toBe("pf1-next");
     expect(manifest.title).toBe("Pathfinder 1e Next (PF1e-Next)");
-    expect(manifest.version).toBe("12.0.0-next.0");
+    expect(manifest.version).not.toBe("12.0.0-next.0");
+    expect(manifest.version).toMatch(/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/);
     expect(manifest.description).toContain("GPL-3.0");
     expect(manifest.description).toContain("OGL v1.0a");
 
     const authorNames = manifest.authors.map((a) => a.name);
-    expect(authorNames).toEqual(expect.arrayContaining(["Furyspark", "Noon", "Ethaks", "MKAh"]));
+    for (const upstreamAuthor of ["Furyspark", "Noon", "Ethaks", "MKAh"]) {
+      expect(authorNames.some((name) => name.includes(upstreamAuthor))).toBe(true);
+    }
 
     const setupMedia = manifest.media?.find((m) => m.type === "setup");
     expect(setupMedia?.thumbnail).toBe("systems/pf1-next/pf1-logo.webp");

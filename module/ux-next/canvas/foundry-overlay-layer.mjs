@@ -10,6 +10,7 @@
  * Provenance: original_book_verified: false.
  */
 
+import * as PF1CONST from "../../const.mjs";
 import {
   buildTacticalOverlayFrame,
   computeReachRing,
@@ -40,7 +41,7 @@ export function isTacticalOverlaysEnabled(runtime = {}) {
   const gameRef = runtime.game ?? globalThis.game;
   try {
     if (typeof gameRef?.settings?.get === "function") {
-      return Boolean(gameRef.settings.get("pf1", "tacticalOverlaysEnabled"));
+      return Boolean(gameRef.settings.get(PF1CONST.SYSTEM_ID, "tacticalOverlaysEnabled"));
     }
   }
   catch {
