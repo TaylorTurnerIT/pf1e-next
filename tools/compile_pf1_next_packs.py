@@ -53,6 +53,7 @@ DEFAULT_CORE_PACKS_DIR = REPO_ROOT / "packs"
 DEFAULT_OUT_DIR = REPO_ROOT / "packs" / "next-overrides"
 DEFAULT_REPORT_PATH = REPO_ROOT / "out" / "compiler_coverage_report.json"
 DEFAULT_CURATED_DIR = REPO_ROOT / "packs" / "overrides"
+DEFAULT_CURATED_FILE = DEFAULT_OUT_DIR / "curated_overrides.json"
 
 SCHEMA_VERSION = "1.0.0"
 
@@ -5193,6 +5194,148 @@ def run_semantic_parity_gate(
 # ---------------------------------------------------------------------------
 
 
+def apply_curated_overrides_file(
+    curated_file: Path,
+    archetypes_pack: Dict[str, Any],
+    items_pack: Dict[str, Any],
+) -> Tuple[int, int]:
+    """Deterministically merge `packs/next-overrides/curated_overrides.json`."""
+    if not curated_file.exists():
+        return 0, 0
+    payload = json.loads(curated_file.read_text(encoding="utf-8"))
+    if payload.get("original_book_verified") is not False:
+        raise ValueError(f"Curated overrides root {curated_file} must set original_book_verified: false")
+
+    applied = 0
+    applied_archetypes = 0
+
+    # 1. Merge curated archetypes (idempotent upsert by archetypeId, sorted deterministically)
+    arch_by_id: Dict[str, Dict[str, Any]] = {}
+    for entry in archetypes_pack["archetypes"]:
+        aid = entry["archetypeId"]
+        if aid in arch_by_id:
+            raise ValueError(f"Duplicate base archetypeId detected: {aid}")
+        arch_by_id[aid] = entry
+
+    seen_curated_arch: Set[str] = set()
+    for arch in payload.get("archetypes", []):
+        if arch.get("original_book_verified") is not False:
+            raise ValueError(f"Curated archetype {arch.get('archetypeId')} must set original_book_verified: false")
+        aid = str(arch.get("archetypeId") or "").strip()
+        if not aid:
+            raise ValueError("Curated archetype is missing archetypeId")
+        if aid in seen_curated_arch:
+            raise ValueError(f"Duplicate curated archetypeId in {curated_file}: {aid}")
+        seen_curated_arch.add(aid)
+        rule = arch.get("rule")
+        if not isinstance(rule, dict) or rule.get("key") != "ArchetypeReplace":
+            raise ValueError(f"Curated archetype {aid} must contain an ArchetypeReplace rule")
+        errs = validate_rule_element_py(rule)
+        if errs:
+            raise ValueError(f"Curated archetype {aid} contains invalid rule: {errs}")
+        dangling = check_dangling_pf1_uuids(arch, aid)
+        if dangling:
+            raise ValueError(f"Curated archetype {aid} contains dangling Compendium.pf1. refs: {dangling}")
+
+        # Keep clean CompiledArchetypeEntry schema (and preserve original_book_verified: false)
+        merged_entry: Dict[str, Any] = {
+            "archetypeId": aid,
+            "name": str(arch["name"]).strip(),
+            "baseClass": str(arch["baseClass"]).strip(),
+            "baseClassTag": str(arch["baseClassTag"]).strip(),
+            "sourceBook": str(arch.get("sourceBook") or "").strip(),
+            "stackingNotes": str(arch.get("stackingNotes") or "").strip(),
+            "original_book_verified": False,
+            "rule": rule,
+        }
+        if arch.get("mutuallyExclusiveWith"):
+            merged_entry["mutuallyExclusiveWith"] = list(arch["mutuallyExclusiveWith"])
+        if "unchainedMonkCompatible" in arch:
+            merged_entry["unchainedMonkCompatible"] = bool(arch["unchainedMonkCompatible"])
+
+        arch_by_id[aid] = merged_entry
+        applied += 1
+        applied_archetypes += 1
+
+    archetypes_pack["archetypes"] = [arch_by_id[k] for k in sorted(arch_by_id.keys())]
+    archetypes_pack["totalCount"] = len(archetypes_pack["archetypes"])
+
+    # 2. Merge curated Rule Element overrides into items_pack (prefer exact (id, pack), then pf1-core/* id)
+    seen_curated_rules: Set[Tuple[str, str]] = set()
+    items_list: List[Dict[str, Any]] = items_pack["items"]
+    exact_idx: Dict[Tuple[str, str], int] = {
+        (it["id"], it["pack"]): i for i, it in enumerate(items_list)
+    }
+    first_core_idx: Dict[str, int] = {}
+    first_any_idx: Dict[str, int] = {}
+    for i, it in enumerate(items_list):
+        if it["pack"].startswith("pf1-core/") and it["id"] not in first_core_idx:
+            first_core_idx[it["id"]] = i
+        if it["id"] not in first_any_idx:
+            first_any_idx[it["id"]] = i
+
+    for ov in payload.get("ruleOverrides", []):
+        if ov.get("original_book_verified") is not False:
+            raise ValueError(f"Curated ruleOverride {ov.get('id')} must set original_book_verified: false")
+        oid = str(ov.get("id") or "").strip()
+        opack = str(ov.get("pack") or "").strip()
+        okind = str(ov.get("kind") or "").strip()
+        if not oid or not opack or okind not in ("item", "feat", "buff"):
+            raise ValueError(f"Curated ruleOverride has invalid id/pack/kind: {ov}")
+        dedup_key = (oid, opack)
+        if dedup_key in seen_curated_rules:
+            raise ValueError(f"Duplicate curated ruleOverride ({oid}, {opack}) in {curated_file}")
+        seen_curated_rules.add(dedup_key)
+
+        rules = ov.get("rules")
+        if not isinstance(rules, list) or not rules:
+            raise ValueError(f"Curated ruleOverride {oid} must have a non-empty rules array")
+        for r in rules:
+            errs = validate_rule_element_py(r)
+            if errs:
+                raise ValueError(f"Curated ruleOverride {oid} contains invalid rule: {errs}")
+        dangling = check_dangling_pf1_uuids(ov, oid)
+        if dangling:
+            raise ValueError(f"Curated ruleOverride {oid} contains dangling Compendium.pf1. refs: {dangling}")
+
+        target_i = exact_idx.get((oid, opack))
+        if target_i is None:
+            target_i = first_core_idx.get(oid)
+        if target_i is None:
+            target_i = first_any_idx.get(oid)
+
+        if target_i is not None:
+            existing = items_list[target_i]
+            existing["rules"] = rules
+            existing["original_book_verified"] = False
+            if ov.get("uuid"):
+                existing["uuid"] = str(ov["uuid"]).strip()
+            if ov.get("name"):
+                existing["name"] = str(ov["name"]).strip()
+        else:
+            new_entry = {
+                "id": oid,
+                "name": str(ov["name"]).strip(),
+                "uuid": str(ov["uuid"]).strip(),
+                "pack": opack,
+                "kind": okind,
+                "wasProseOnly": bool(ov.get("wasProseOnly", False)),
+                "original_book_verified": False,
+                "rules": rules,
+            }
+            items_list.append(new_entry)
+            new_i = len(items_list) - 1
+            exact_idx[(oid, opack)] = new_i
+            if opack.startswith("pf1-core/") and oid not in first_core_idx:
+                first_core_idx[oid] = new_i
+            first_any_idx.setdefault(oid, new_i)
+
+        applied += 1
+
+    items_pack["compiledCount"] = len(items_list)
+    return applied, applied_archetypes
+
+
 def apply_curated_overrides(
     curated_dir: Path,
     items_pack: Dict[str, Any],
@@ -5251,6 +5394,7 @@ def compile_all(
     out_dir: Path,
     report_path: Path,
     curated_dir: Path,
+    curated_file: Optional[Path] = None,
 ) -> Dict[str, Any]:
     # ------------------------------------------------------------------
     # Stage 1: Stable UUID Reconciliation & Pack Indexing
@@ -5336,7 +5480,14 @@ def compile_all(
     # ------------------------------------------------------------------
     # Stage 5 (pre-gate merge if curated overrides exist)
     # ------------------------------------------------------------------
+    curated_json_path = curated_file if curated_file is not None else DEFAULT_CURATED_FILE
     curated_applied = apply_curated_overrides(curated_dir, items_pack, spells_pack, traits_pack)
+    file_applied, curated_arch_count = apply_curated_overrides_file(
+        curated_json_path, archetypes_pack, items_pack
+    )
+    curated_applied += file_applied
+    archetypes_cov["totalArchetypes"] = archetypes_pack["totalCount"]
+    archetypes_cov["curatedArchetypesApplied"] = curated_arch_count
 
     # ------------------------------------------------------------------
     # Stage 3: Strict Schema, Formula & UUID Validation Gate
@@ -5452,6 +5603,7 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     ap.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR, help="Output directory for compiled packs")
     ap.add_argument("--report-path", type=Path, default=DEFAULT_REPORT_PATH, help="Output coverage report JSON path")
     ap.add_argument("--curated-dir", type=Path, default=DEFAULT_CURATED_DIR, help="Optional curated overrides dir")
+    ap.add_argument("--curated-file", type=Path, default=DEFAULT_CURATED_FILE, help="Optional curated_overrides.json bundle path")
     return ap.parse_args(argv)
 
 
@@ -5464,6 +5616,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         out_dir=args.out_dir,
         report_path=args.report_path,
         curated_dir=args.curated_dir,
+        curated_file=args.curated_file,
     )
     dom = report["domains"]
     print("=== PF1e-Next 5-Stage Compendium Compiler Complete ===")

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Parallel 8-Shard Live Foundry VTT v14 Validation Swarm Runner.
+ * Parallel 9-Shard Live Foundry VTT v14 Validation Swarm Runner.
  *
- * Spawns Shards A–H concurrently against isolated APFS-cloned Foundry worlds
- * on ports 30101–30108 and aggregates pass/fail counts and browser runtime errors.
+ * Spawns Shards A–I concurrently against isolated APFS-cloned Foundry worlds
+ * on ports 30101–30109 and aggregates pass/fail counts and browser runtime errors.
  */
 import { spawn } from "node:child_process";
 import path from "node:path";
@@ -20,6 +20,7 @@ const SHARDS = [
   { id: "F", name: "shard-f-spells-auras-live", file: "tests/e2e-foundry/shard-f-spells-auras-live.mjs", port: 30106 },
   { id: "G", name: "shard-g-migration-lifecycle", file: "tests/e2e-foundry/shard-g-migration-lifecycle.mjs", port: 30107 },
   { id: "H", name: "shard-h-socket-security", file: "tests/e2e-foundry/shard-h-socket-security.mjs", port: 30108 },
+  { id: "I", name: "shard-i-stage2-3-apps", file: "tests/e2e-foundry/shard-i-stage2-3-apps.mjs", port: 30109 },
 ];
 
 function runShardProcess(shard) {

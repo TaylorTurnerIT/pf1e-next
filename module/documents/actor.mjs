@@ -4461,8 +4461,16 @@ export class ActorPF extends foundry.documents.Actor {
     const size = this.system.getTokenSize?.();
     if (!size) return null;
 
-    // Get relevant tokens
-    const tokens = this.getDependentTokens({ scenes: [scene] }).filter((token) => !token.getFlag("pf1-next", "staticSize"));
+    // Get relevant tokens (filter out null-id/unpersisted dependent tokens returned by Foundry v14)
+    const seenIds = new Set();
+    const tokens = this.getDependentTokens({ scenes: [scene] }).filter((token) => {
+      if (typeof token?.id !== "string" || token.id.length === 0) return false;
+      if (token.parent && token.parent !== scene) return false;
+      if (seenIds.has(token.id)) return false;
+      if (token.getFlag?.("pf1-next", "staticSize")) return false;
+      seenIds.add(token.id);
+      return true;
+    });
     if (!tokens.length) return null;
 
     const { scaleX, scaleY } = this.prototypeToken?.texture ?? {};
@@ -4476,6 +4484,7 @@ export class ActorPF extends foundry.documents.Actor {
         scaleY: size.scale * (scaleY || 1),
       },
     }));
+    if (!updates.length) return null;
 
     return TokenDocument.implementation.updateDocuments(updates, { parent: scene });
   }

@@ -47,6 +47,8 @@ export * from "./apps/party-monitor";
 export * from "./apps/character-builder";
 export * from "./apps/content-resolver";
 export * from "./apps/actor-builder-commit-service";
+export * from "./apps/feat-spotlight";
+export * from "./chat/auto-apply-policy";
 export * from "./history/resource-history-engine";
 export * from "./sheets/play-mode-helpers";
 export {

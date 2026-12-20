@@ -69,10 +69,10 @@ const FULL_INDEX: CompiledRuleIndex = createCompiledRuleIndex({
 });
 
 describe("Phase 3-1: Guided WotR-Style Character Builder & Archetype Diff Swapper", () => {
-  it("loads the real 2,938-feat DAG, 41 compiled archetypes, and EitR manifest cleanly", () => {
+  it("loads the real 2,938-feat DAG, 67 compiled archetypes, and EitR manifest cleanly", () => {
     const stats = THREE_PACK_INDEX.getStats();
     expect(stats.featPrereqCount).toBe(2938);
-    expect(stats.archetypeCount).toBe(41);
+    expect(stats.archetypeCount).toBe(67);
     expect(stats.eitrFeatsCovered).toBeGreaterThanOrEqual(180);
     expect(stats.original_book_verified).toBe(false);
   });

@@ -938,6 +938,27 @@ export function registerSystemSettings() {
   });
 
   /**
+   * Fail-closed GM-routed automatic damage application policy (default strictly "off")
+   */
+  game.settings.register(PF1CONST.SYSTEM_ID, "autoApplyFastPlayMode", {
+    name: "Auto-Apply Fast-Play Mode",
+    hint: "Controls optional GM-routed automatic damage application. Default is Off.",
+    scope: "world",
+    type: new fields.StringField({
+      initial: "off",
+      required: true,
+      blank: false,
+      choices: {
+        off: "Off (Manual Only)",
+        "gm-only": "GM-Originated Rolls Only",
+        "authenticated-owner": "GM and Authenticated Actor Owner",
+      },
+    }),
+    default: "off",
+    config: true,
+  });
+
+  /**
    * Opt-in canvas tactical overlays (AoO, flanking, cover, reach)
    */
   game.settings.register(PF1CONST.SYSTEM_ID, "tacticalOverlaysEnabled", {

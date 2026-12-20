@@ -34,8 +34,12 @@ import {
 import { classifySpellProfile } from "./alt-spell-bridge.mjs";
 import {
   ensureDefaultCompiledRuleIndex,
+  getDefaultCompiledRuleIndex,
   hasDefaultCompiledRuleIndex,
 } from "../../rules/compiled-index.ts";
+import {
+  computeBuilderFeatSpotlight,
+} from "../../ux-next/apps/feat-spotlight.ts";
 import {
   rollbackLastArchetypeApplication,
 } from "../../ux-next/apps/actor-archetype-service.ts";
@@ -373,6 +377,7 @@ export class AltInspectorAppPF extends HandlebarsApplicationMixin(ApplicationV2)
 
 export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
   #state;
+  #initialBuilderState;
   #initialAbilityCaps;
   #renderAbort = null;
   #searchTimer = null;
@@ -511,6 +516,7 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
       ...(Array.isArray(savedPlan?.selectedSpellIds) ? { selectedSpellIds: savedPlan.selectedSpellIds } : {}),
       ...(builderWarnings.length > 0 ? { warnings: builderWarnings } : {}),
     });
+    this.#initialBuilderState = this.#state;
   }
 
   static DEFAULT_OPTIONS = {
@@ -586,11 +592,18 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
     const rawCommitBackup = this.actor?.getFlag?.("pf1-next", "lastBuilderCommitBackup")
       ?? this.actor?.flags?.["pf1-next"]?.lastBuilderCommitBackup;
     const hasBuilderCommitUndo = isOwner && Boolean(rawCommitBackup?.snapshotId);
+    const featSpotlight = computeBuilderFeatSpotlight(
+      this.actor,
+      this.#state,
+      getDefaultCompiledRuleIndex(),
+      { baselineState: this.#initialBuilderState },
+    );
     return {
       ...ctx,
       isOwner,
       hasArchetypeUndo,
       hasBuilderCommitUndo,
+      featSpotlight,
       canFinalize: Boolean(ctx.canFinalize && isOwner && !this.#finalizing),
       finalizeLabel: this.actor ? "Save Build Plan" : "Create Character",
       finalizeHint: this.actor

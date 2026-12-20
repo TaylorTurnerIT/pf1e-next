@@ -1,0 +1,1323 @@
+{
+  "schemaVersion": "1.0.0",
+  "description": "Curated PF1e 1PP iconic archetypes and high-impact core feat Rule Element overrides merged deterministically by tools/compile_pf1_next_packs.py.",
+  "original_book_verified": false,
+  "archetypes": [
+    {
+      "archetypeId": "archetype:fighter:weapon-master",
+      "name": "Weapon Master",
+      "baseClass": "Fighter",
+      "baseClassTag": "fighter",
+      "sourceBook": "Advanced Player's Guide",
+      "stackingNotes": "Replaces bravery, armor training, and armor mastery; alters weapon training to focus on a single weapon. Conflicts with Two-Handed Fighter, Archer, and Mutation Warrior.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:fighter:weapon-master",
+        "label": "Weapon Master",
+        "sourceTag": "archetype:fighter:weapon-master",
+        "baseClassTag": "fighter",
+        "replaces": [
+          { "featureTag": "class_feature:fighter:bravery" },
+          { "featureTag": "class_feature:fighter:armor_training" },
+          { "featureTag": "class_feature:fighter:armor_mastery" }
+        ],
+        "alters": [
+          { "featureTag": "class_feature:fighter:weapon_training" }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_fighter_weapon_master_weapon_guard",
+            "featureTag": "archetype_feature:fighter:weapon-master:weapon_guard",
+            "level": 2
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_fighter_weapon_master_reliable_strike",
+            "featureTag": "archetype_feature:fighter:weapon-master:reliable_strike",
+            "level": 5
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_fighter_weapon_master_mirror_move",
+            "featureTag": "archetype_feature:fighter:weapon-master:mirror_move",
+            "level": 9
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:barbarian:titan-mauler",
+      "name": "Titan Mauler",
+      "baseClass": "Barbarian",
+      "baseClassTag": "barbarian",
+      "sourceBook": "Ultimate Combat",
+      "stackingNotes": "Replaces fast movement, trap sense, and uncanny dodge. Conflicts with Urban Barbarian on fast movement and Invulnerable Rager on trap sense and uncanny dodge.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:barbarian:titan-mauler",
+        "label": "Titan Mauler",
+        "sourceTag": "archetype:barbarian:titan-mauler",
+        "baseClassTag": "barbarian",
+        "replaces": [
+          { "featureTag": "class_feature:barbarian:fast_movement" },
+          { "featureTag": "class_feature:barbarian:trap_sense" },
+          { "featureTag": "class_feature:barbarian:uncanny_dodge" }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_barbarian_titan_mauler_big_game_hunter",
+            "featureTag": "archetype_feature:barbarian:titan-mauler:big_game_hunter",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_barbarian_titan_mauler_jotungrip",
+            "featureTag": "archetype_feature:barbarian:titan-mauler:jotungrip",
+            "level": 2
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_barbarian_titan_mauler_massive_weapons",
+            "featureTag": "archetype_feature:barbarian:titan-mauler:massive_weapons",
+            "level": 3
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:bard:arcane-duelist",
+      "name": "Arcane Duelist",
+      "baseClass": "Bard",
+      "baseClassTag": "bard",
+      "sourceBook": "Advanced Player's Guide",
+      "stackingNotes": "Replaces bardic knowledge, well-versed, lore master, versatile performance, and jack-of-all-trades; alters bardic performance. Conflicts with Dirge Bard on bardic performance and versatile performance.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:bard:arcane-duelist",
+        "label": "Arcane Duelist",
+        "sourceTag": "archetype:bard:arcane-duelist",
+        "baseClassTag": "bard",
+        "replaces": [
+          { "featureTag": "class_feature:bard:bardic_knowledge" },
+          { "featureTag": "class_feature:bard:well_versed" },
+          { "featureTag": "class_feature:bard:lore_master" },
+          { "featureTag": "class_feature:bard:versatile_performance" },
+          { "featureTag": "class_feature:bard:jack_of_all_trades" }
+        ],
+        "alters": [
+          { "featureTag": "class_feature:bard:bardic_performance" }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_bard_arcane_duelist_rallying_cry",
+            "featureTag": "archetype_feature:bard:arcane-duelist:rallying_cry",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_bard_arcane_duelist_arcane_strike",
+            "featureTag": "archetype_feature:bard:arcane-duelist:arcane_strike",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_bard_arcane_duelist_arcane_bond",
+            "featureTag": "archetype_feature:bard:arcane-duelist:arcane_bond",
+            "level": 5
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:cleric:herald-caller",
+      "name": "Herald Caller",
+      "baseClass": "Cleric",
+      "baseClassTag": "cleric",
+      "sourceBook": "Monster Summoner's Handbook",
+      "stackingNotes": "Replaces one domain and medium armor/shield proficiencies. Conflicts with Evangelist on domains and Ecclesitheurge on weapon/armor proficiency.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:cleric:herald-caller",
+        "label": "Herald Caller",
+        "sourceTag": "archetype:cleric:herald-caller",
+        "baseClassTag": "cleric",
+        "replaces": [
+          { "featureTag": "class_feature:cleric:domains" },
+          { "featureTag": "class_feature:cleric:weapon_armor_proficiency" }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_cleric_herald_caller_call_heralds",
+            "featureTag": "archetype_feature:cleric:herald-caller:call_heralds",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_cleric_herald_caller_augment_summoning",
+            "featureTag": "archetype_feature:cleric:herald-caller:augment_summoning",
+            "level": 4
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:cleric:crusader",
+      "name": "Crusader",
+      "baseClass": "Cleric",
+      "baseClassTag": "cleric",
+      "sourceBook": "Ultimate Combat",
+      "stackingNotes": "Replaces one domain and alters diminished spellcasting. Conflicts with Evangelist and Herald Caller on domains.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:cleric:crusader",
+        "label": "Crusader",
+        "sourceTag": "archetype:cleric:crusader",
+        "baseClassTag": "cleric",
+        "replaces": [
+          { "featureTag": "class_feature:cleric:domains" }
+        ],
+        "alters": [
+          { "featureTag": "class_feature:cleric:spells" }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_cleric_crusader_bonus_feats",
+            "featureTag": "archetype_feature:cleric:crusader:bonus_feats",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_cleric_crusader_legions_blessing",
+            "featureTag": "archetype_feature:cleric:crusader:legions_blessing",
+            "level": 8
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:druid:goliath-druid",
+      "name": "Goliath Druid",
+      "baseClass": "Druid",
+      "baseClassTag": "druid",
+      "sourceBook": "Giant Hunter's Handbook",
+      "stackingNotes": "Alters nature bond and wild shape (delayed to level 6, focused on giant forms). Conflicts with Cave Druid on nature bond and wild shape.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:druid:goliath-druid",
+        "label": "Goliath Druid",
+        "sourceTag": "archetype:druid:goliath-druid",
+        "baseClassTag": "druid",
+        "replaces": [],
+        "alters": [
+          { "featureTag": "class_feature:druid:nature_bond" },
+          { "featureTag": "class_feature:druid:wild_shape", "delayToLevel": 6 }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_druid_goliath_druid_face_of_the_giant",
+            "featureTag": "archetype_feature:druid:goliath-druid:face_of_the_giant",
+            "level": 4
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_druid_goliath_druid_giant_wild_shape",
+            "featureTag": "archetype_feature:druid:goliath-druid:giant_wild_shape",
+            "level": 6
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:druid:nature-fang",
+      "name": "Nature Fang",
+      "baseClass": "Druid",
+      "baseClassTag": "druid",
+      "sourceBook": "Advanced Class Guide",
+      "stackingNotes": "Replaces wild empathy, woodland stride, wild shape, and a thousand faces with studied target, sneak attack, and slayer talents. Conflicts with Cave Druid and Goliath Druid on wild shape.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:druid:nature-fang",
+        "label": "Nature Fang",
+        "sourceTag": "archetype:druid:nature-fang",
+        "baseClassTag": "druid",
+        "replaces": [
+          { "featureTag": "class_feature:druid:wild_empathy" },
+          { "featureTag": "class_feature:druid:woodland_stride" },
+          { "featureTag": "class_feature:druid:wild_shape" },
+          { "featureTag": "class_feature:druid:a_thousand_faces" }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.JnXrphJlr1ULx1MK",
+            "featureTag": "archetype_feature:druid:nature-fang:studied_target",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.6pjr8jMFSKqXkBKk",
+            "featureTag": "archetype_feature:druid:nature-fang:sneak_attack",
+            "level": 4
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_druid_nature_fang_slayer_talents",
+            "featureTag": "archetype_feature:druid:nature-fang:slayer_talents",
+            "level": 4
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:magus:hexcrafter",
+      "name": "Hexcrafter",
+      "baseClass": "Magus",
+      "baseClassTag": "magus",
+      "sourceBook": "Ultimate Magic",
+      "stackingNotes": "Replaces spell recall and alters magus arcana and spell list (adds curse spells). Conflicts with Bladebound on magus arcana and Kensai/Eldritch Scion on spell recall.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:magus:hexcrafter",
+        "label": "Hexcrafter",
+        "sourceTag": "archetype:magus:hexcrafter",
+        "baseClassTag": "magus",
+        "replaces": [
+          { "featureTag": "class_feature:magus:spell_recall" }
+        ],
+        "alters": [
+          { "featureTag": "class_feature:magus:magus_arcana" },
+          { "featureTag": "class_feature:magus:spells" }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_magus_hexcrafter_hex_arcana",
+            "featureTag": "archetype_feature:magus:hexcrafter:hex_arcana",
+            "level": 4
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_magus_hexcrafter_hex_magus",
+            "featureTag": "archetype_feature:magus:hexcrafter:hex_magus",
+            "level": 4
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:paladin:sacred-servant",
+      "name": "Sacred Servant",
+      "baseClass": "Paladin",
+      "baseClassTag": "paladin",
+      "sourceBook": "Advanced Player's Guide",
+      "stackingNotes": "Alters smite evil and divine bond; grants a cleric domain at 4th level. Stacks with Divine Hunter (no overlapping features) and conflicts with Hospitaler on smite evil.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:paladin:sacred-servant",
+        "label": "Sacred Servant",
+        "sourceTag": "archetype:paladin:sacred-servant",
+        "baseClassTag": "paladin",
+        "replaces": [],
+        "alters": [
+          { "featureTag": "class_feature:paladin:smite_evil" },
+          { "featureTag": "class_feature:paladin:divine_bond" }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_paladin_sacred_servant_domain",
+            "featureTag": "archetype_feature:paladin:sacred-servant:domain",
+            "level": 4
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_paladin_sacred_servant_call_celestial_ally",
+            "featureTag": "archetype_feature:paladin:sacred-servant:call_celestial_ally",
+            "level": 5
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:ranger:trapper",
+      "name": "Trapper",
+      "baseClass": "Ranger",
+      "baseClassTag": "ranger",
+      "sourceBook": "Ultimate Magic",
+      "stackingNotes": "Replaces spells and endurance; alters wild empathy. Stacks with Divine Tracker; conflicts with Skirmisher on spells.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:ranger:trapper",
+        "label": "Trapper",
+        "sourceTag": "archetype:ranger:trapper",
+        "baseClassTag": "ranger",
+        "replaces": [
+          { "featureTag": "class_feature:ranger:spells" },
+          { "featureTag": "class_feature:ranger:endurance" }
+        ],
+        "alters": [
+          { "featureTag": "class_feature:ranger:wild_empathy" }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_ranger_trapper_trapfinding",
+            "featureTag": "archetype_feature:ranger:trapper:trapfinding",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_ranger_trapper_ranger_traps",
+            "featureTag": "archetype_feature:ranger:trapper:ranger_traps",
+            "level": 5
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:ranger:divine-tracker",
+      "name": "Divine Tracker",
+      "baseClass": "Ranger",
+      "baseClassTag": "ranger",
+      "sourceBook": "Advanced Class Guide",
+      "stackingNotes": "Replaces hunter's bond with warpriest blessings. Stacks cleanly with Trapper and Skirmisher.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:ranger:divine-tracker",
+        "label": "Divine Tracker",
+        "sourceTag": "archetype:ranger:divine-tracker",
+        "baseClassTag": "ranger",
+        "replaces": [
+          { "featureTag": "class_feature:ranger:hunters_bond" }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_ranger_divine_tracker_blessings",
+            "featureTag": "archetype_feature:ranger:divine-tracker:blessings",
+            "level": 4
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:ranger:skirmisher",
+      "name": "Skirmisher",
+      "baseClass": "Ranger",
+      "baseClassTag": "ranger",
+      "sourceBook": "Advanced Player's Guide",
+      "stackingNotes": "Replaces spells with hunter's tricks. Stacks with Divine Tracker; conflicts with Trapper on spells.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:ranger:skirmisher",
+        "label": "Skirmisher",
+        "sourceTag": "archetype:ranger:skirmisher",
+        "baseClassTag": "ranger",
+        "replaces": [
+          { "featureTag": "class_feature:ranger:spells" }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_ranger_skirmisher_hunters_tricks",
+            "featureTag": "archetype_feature:ranger:skirmisher:hunters_tricks",
+            "level": 5
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:rogue:scout",
+      "name": "Scout",
+      "baseClass": "Rogue",
+      "baseClassTag": "rogue",
+      "sourceBook": "Advanced Player's Guide",
+      "stackingNotes": "Replaces uncanny dodge and improved uncanny dodge. Stacks cleanly with Knife Master.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:rogue:scout",
+        "label": "Scout",
+        "sourceTag": "archetype:rogue:scout",
+        "baseClassTag": "rogue",
+        "replaces": [
+          { "featureTag": "class_feature:rogue:uncanny_dodge" },
+          { "featureTag": "class_feature:rogue:improved_uncanny_dodge" }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_rogue_scout_scouts_charge",
+            "featureTag": "archetype_feature:rogue:scout:scouts_charge",
+            "level": 4
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_rogue_scout_skirmisher",
+            "featureTag": "archetype_feature:rogue:scout:skirmisher",
+            "level": 8
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:rogue:eldritch-scoundrel",
+      "name": "Eldritch Scoundrel",
+      "baseClass": "Rogue",
+      "baseClassTag": "rogue",
+      "sourceBook": "Arcane Anthology",
+      "stackingNotes": "Replaces trapfinding and trap sense; alters sneak attack progression and rogue talents for wizard spellcasting. Conflicts with Knife Master on trapfinding, trap sense, and sneak attack.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:rogue:eldritch-scoundrel",
+        "label": "Eldritch Scoundrel",
+        "sourceTag": "archetype:rogue:eldritch-scoundrel",
+        "baseClassTag": "rogue",
+        "replaces": [
+          { "featureTag": "class_feature:rogue:trapfinding" },
+          { "featureTag": "class_feature:rogue:trap_sense" }
+        ],
+        "alters": [
+          { "featureTag": "class_feature:rogue:sneak_attack" },
+          { "featureTag": "class_feature:rogue:rogue_talents" }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_rogue_eldritch_scoundrel_eldritch_spells",
+            "featureTag": "archetype_feature:rogue:eldritch-scoundrel:eldritch_spells",
+            "level": 1
+          }
+        ],
+        "overrides": {
+          "castingAbility": "int"
+        }
+      }
+    },
+    {
+      "archetypeId": "archetype:witch:scarred-witch-doctor",
+      "name": "Scarred Witch Doctor",
+      "baseClass": "Witch",
+      "baseClassTag": "witch",
+      "sourceBook": "Advanced Race Guide",
+      "stackingNotes": "Replaces familiar with fetish mask; alters spells and hexes. Conflicts with Invoker on familiar and hex and Hex Channeler on hex.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:witch:scarred-witch-doctor",
+        "label": "Scarred Witch Doctor",
+        "sourceTag": "archetype:witch:scarred-witch-doctor",
+        "baseClassTag": "witch",
+        "replaces": [
+          { "featureTag": "class_feature:witch:familiar" }
+        ],
+        "alters": [
+          { "featureTag": "class_feature:witch:spells" },
+          { "featureTag": "class_feature:witch:hex" }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_witch_scarred_witch_doctor_fetish_mask",
+            "featureTag": "archetype_feature:witch:scarred-witch-doctor:fetish_mask",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_witch_scarred_witch_doctor_scarshield",
+            "featureTag": "archetype_feature:witch:scarred-witch-doctor:scarshield",
+            "level": 2
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:witch:invoker",
+      "name": "Invoker",
+      "baseClass": "Witch",
+      "baseClassTag": "witch",
+      "sourceBook": "Occult Origins",
+      "stackingNotes": "Replaces familiar and alters hex progression. Conflicts with Scarred Witch Doctor and Hex Channeler on hex.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:witch:invoker",
+        "label": "Invoker",
+        "sourceTag": "archetype:witch:invoker",
+        "baseClassTag": "witch",
+        "replaces": [
+          { "featureTag": "class_feature:witch:familiar" }
+        ],
+        "alters": [
+          { "featureTag": "class_feature:witch:hex" }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_witch_invoker_invoke_patron",
+            "featureTag": "archetype_feature:witch:invoker:invoke_patron",
+            "level": 1
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:witch:hex-channeler",
+      "name": "Hex Channeler",
+      "baseClass": "Witch",
+      "baseClassTag": "witch",
+      "sourceBook": "Ultimate Magic",
+      "stackingNotes": "Alters hex to grant channel energy scaling with sacrificed hexes. Conflicts with Scarred Witch Doctor and Invoker on hex.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:witch:hex-channeler",
+        "label": "Hex Channeler",
+        "sourceTag": "archetype:witch:hex-channeler",
+        "baseClassTag": "witch",
+        "replaces": [],
+        "alters": [
+          { "featureTag": "class_feature:witch:hex" }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_witch_hex_channeler_channel_energy",
+            "featureTag": "archetype_feature:witch:hex-channeler:channel_energy",
+            "level": 2
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:cavalier:gendarme",
+      "name": "Gendarme",
+      "baseClass": "Cavalier",
+      "baseClassTag": "cavalier",
+      "sourceBook": "Ultimate Combat",
+      "stackingNotes": "Replaces tactician, greater tactician, and master tactician with bonus combat feats. Stacks cleanly with Beast Rider.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:cavalier:gendarme",
+        "label": "Gendarme",
+        "sourceTag": "archetype:cavalier:gendarme",
+        "baseClassTag": "cavalier",
+        "replaces": [
+          { "featureTag": "class_feature:cavalier:tactician" },
+          { "featureTag": "class_feature:cavalier:greater_tactician" },
+          { "featureTag": "class_feature:cavalier:master_tactician" }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_cavalier_gendarme_bonus_combat_feats",
+            "featureTag": "archetype_feature:cavalier:gendarme:bonus_combat_feats",
+            "level": 1
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:cavalier:beast-rider",
+      "name": "Beast Rider",
+      "baseClass": "Cavalier",
+      "baseClassTag": "cavalier",
+      "sourceBook": "Ultimate Combat",
+      "stackingNotes": "Replaces expert trainer and alters mount options. Stacks cleanly with Gendarme.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:cavalier:beast-rider",
+        "label": "Beast Rider",
+        "sourceTag": "archetype:cavalier:beast-rider",
+        "baseClassTag": "cavalier",
+        "replaces": [
+          { "featureTag": "class_feature:cavalier:expert_trainer" }
+        ],
+        "alters": [
+          { "featureTag": "class_feature:cavalier:mount" }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_cavalier_beast_rider_exotic_mount",
+            "featureTag": "archetype_feature:cavalier:beast-rider:exotic_mount",
+            "level": 4
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:bloodrager:primalist",
+      "name": "Primalist",
+      "baseClass": "Bloodrager",
+      "baseClassTag": "bloodrager",
+      "sourceBook": "Advanced Class Guide",
+      "stackingNotes": "Alters bloodline by optionally trading bloodline powers for barbarian rage powers. Conflicts with Crossblooded Rager on bloodline.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:bloodrager:primalist",
+        "label": "Primalist",
+        "sourceTag": "archetype:bloodrager:primalist",
+        "baseClassTag": "bloodrager",
+        "replaces": [],
+        "alters": [
+          { "featureTag": "class_feature:bloodrager:bloodline" }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_bloodrager_primalist_rage_powers",
+            "featureTag": "archetype_feature:bloodrager:primalist:rage_powers",
+            "level": 4
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:bloodrager:crossblooded-rager",
+      "name": "Crossblooded Rager",
+      "baseClass": "Bloodrager",
+      "baseClassTag": "bloodrager",
+      "sourceBook": "Advanced Class Guide",
+      "stackingNotes": "Alters bloodline and spells known to combine two bloodlines. Conflicts with Primalist on bloodline.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:bloodrager:crossblooded-rager",
+        "label": "Crossblooded Rager",
+        "sourceTag": "archetype:bloodrager:crossblooded-rager",
+        "baseClassTag": "bloodrager",
+        "replaces": [],
+        "alters": [
+          { "featureTag": "class_feature:bloodrager:bloodline" },
+          { "featureTag": "class_feature:bloodrager:spells" }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_bloodrager_crossblooded_rager_dual_bloodline",
+            "featureTag": "archetype_feature:bloodrager:crossblooded-rager:dual_bloodline",
+            "level": 1
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:warpriest:arsenal-chaplain",
+      "name": "Arsenal Chaplain",
+      "baseClass": "Warpriest",
+      "baseClassTag": "warpriest",
+      "sourceBook": "Weapon Master's Handbook",
+      "stackingNotes": "Replaces one blessing and sacred armor; alters sacred weapon; grants fighter-style weapon training at level 5.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:warpriest:arsenal-chaplain",
+        "label": "Arsenal Chaplain",
+        "sourceTag": "archetype:warpriest:arsenal-chaplain",
+        "baseClassTag": "warpriest",
+        "replaces": [
+          { "featureTag": "class_feature:warpriest:blessings" },
+          { "featureTag": "class_feature:warpriest:sacred_armor" }
+        ],
+        "alters": [
+          { "featureTag": "class_feature:warpriest:sacred_weapon" }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_warpriest_arsenal_chaplain_weapon_training",
+            "featureTag": "archetype_feature:warpriest:arsenal-chaplain:weapon_training",
+            "level": 5
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:hunter:feral-hunter",
+      "name": "Feral Hunter",
+      "baseClass": "Hunter",
+      "baseClassTag": "hunter",
+      "sourceBook": "Advanced Class Guide",
+      "stackingNotes": "Replaces animal companion, hunter tactics, and teamwork feats; alters animal focus; grants wild shape at level 4.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:hunter:feral-hunter",
+        "label": "Feral Hunter",
+        "sourceTag": "archetype:hunter:feral-hunter",
+        "baseClassTag": "hunter",
+        "replaces": [
+          { "featureTag": "class_feature:hunter:animal_companion" },
+          { "featureTag": "class_feature:hunter:hunter_tactics" },
+          { "featureTag": "class_feature:hunter:teamwork_feat" }
+        ],
+        "alters": [
+          { "featureTag": "class_feature:hunter:animal_focus" }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_hunter_feral_hunter_feral_focus",
+            "featureTag": "archetype_feature:hunter:feral-hunter:feral_focus",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_hunter_feral_hunter_wild_shape",
+            "featureTag": "archetype_feature:hunter:feral-hunter:wild_shape",
+            "level": 4
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:slayer:sniper",
+      "name": "Sniper",
+      "baseClass": "Slayer",
+      "baseClassTag": "slayer",
+      "sourceBook": "Advanced Class Guide",
+      "stackingNotes": "Replaces track and alters sneak attack progression for long-range precision strikes.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:slayer:sniper",
+        "label": "Sniper",
+        "sourceTag": "archetype:slayer:sniper",
+        "baseClassTag": "slayer",
+        "replaces": [
+          { "featureTag": "class_feature:slayer:track" }
+        ],
+        "alters": [
+          { "featureTag": "class_feature:slayer:sneak_attack" }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_slayer_sniper_accuracy",
+            "featureTag": "archetype_feature:slayer:sniper:accuracy",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_slayer_sniper_deadly_snipe",
+            "featureTag": "archetype_feature:slayer:sniper:deadly_snipe",
+            "level": 2
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:investigator:empiricist",
+      "name": "Empiricist",
+      "baseClass": "Investigator",
+      "baseClassTag": "investigator",
+      "sourceBook": "Advanced Class Guide",
+      "stackingNotes": "Replaces poison lore, poison resistance, and poison immunity; alters keen recollection; grants Intelligence-based social and perception checks via ceaseless observation.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:investigator:empiricist",
+        "label": "Empiricist",
+        "sourceTag": "archetype:investigator:empiricist",
+        "baseClassTag": "investigator",
+        "replaces": [
+          { "featureTag": "class_feature:investigator:poison_lore" },
+          { "featureTag": "class_feature:investigator:poison_resistance" },
+          { "featureTag": "class_feature:investigator:poison_immunity" }
+        ],
+        "alters": [
+          { "featureTag": "class_feature:investigator:keen_recollection" }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_investigator_empiricist_ceaseless_observation",
+            "featureTag": "archetype_feature:investigator:empiricist:ceaseless_observation",
+            "level": 2
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:arcanist:occultist",
+      "name": "Occultist",
+      "baseClass": "Arcanist",
+      "baseClassTag": "arcanist",
+      "sourceBook": "Advanced Class Guide",
+      "stackingNotes": "Replaces 1st- and 7th-level arcanist exploits; alters arcane reservoir to spend points on summon monster spell-like abilities.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:arcanist:occultist",
+        "label": "Occultist",
+        "sourceTag": "archetype:arcanist:occultist",
+        "baseClassTag": "arcanist",
+        "replaces": [
+          { "featureTag": "class_feature:arcanist:arcanist_exploits", "atLevels": [1, 7] }
+        ],
+        "alters": [
+          { "featureTag": "class_feature:arcanist:arcane_reservoir" }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_arcanist_occultist_conjurers_focus",
+            "featureTag": "archetype_feature:arcanist:occultist:conjurers_focus",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_arcanist_occultist_planar_contact",
+            "featureTag": "archetype_feature:arcanist:occultist:planar_contact",
+            "level": 7
+          }
+        ]
+      }
+    }
+  ],
+  "ruleOverrides": [
+    {
+      "id": "feat:toughness",
+      "name": "Toughness",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.8snLqsJN4LLL00Nq",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "selector": "hp-max",
+          "value": "max(3, @attributes.hd.total)",
+          "bonusType": "untyped",
+          "label": "Toughness",
+          "sourceTag": "feat:toughness"
+        }
+      ]
+    },
+    {
+      "id": "feat:improved_initiative",
+      "name": "Improved Initiative",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.Uuiu3p982omhMEPj",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "selector": "init",
+          "value": 4,
+          "bonusType": "untyped",
+          "label": "Improved Initiative",
+          "sourceTag": "feat:improved_initiative"
+        }
+      ]
+    },
+    {
+      "id": "feat:iron_will",
+      "name": "Iron Will",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.iAbIGhm7T2OK9Brt",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "selector": "will",
+          "value": 2,
+          "bonusType": "untyped",
+          "label": "Iron Will",
+          "sourceTag": "feat:iron_will"
+        }
+      ]
+    },
+    {
+      "id": "feat:great_fortitude",
+      "name": "Great Fortitude",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.fVRnBIHR4Jq6btvm",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "selector": "fort",
+          "value": 2,
+          "bonusType": "untyped",
+          "label": "Great Fortitude",
+          "sourceTag": "feat:great_fortitude"
+        }
+      ]
+    },
+    {
+      "id": "feat:lightning_reflexes",
+      "name": "Lightning Reflexes",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.0bZf3SDkvVOe2ujH",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "selector": "ref",
+          "value": 2,
+          "bonusType": "untyped",
+          "label": "Lightning Reflexes",
+          "sourceTag": "feat:lightning_reflexes"
+        }
+      ]
+    },
+    {
+      "id": "feat:power_attack",
+      "name": "Power Attack",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.FUW5mIXHNBBIQ1Sq",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "attack",
+          "option": "self:mode:power-attack",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "mutuallyExclusiveWith": ["self:mode:piranha-strike"],
+          "rulesetScope": "paizo_1pp",
+          "label": "Power Attack",
+          "sourceTag": "feat:power_attack"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": ["melee-attack", "cmb"],
+          "value": "-(1 + floor(@attributes.bab.total / 4))",
+          "bonusType": "penalty",
+          "predicate": ["self:mode:power-attack"],
+          "rulesetScope": "paizo_1pp",
+          "label": "Power Attack",
+          "sourceTag": "feat:power_attack"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "melee-damage",
+          "value": "(1 + floor(@attributes.bab.total / 4)) * 2",
+          "bonusType": "untyped",
+          "predicate": ["self:mode:power-attack", { "not": "item:held:2h" }],
+          "rulesetScope": "paizo_1pp",
+          "label": "Power Attack",
+          "sourceTag": "feat:power_attack"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "melee-damage",
+          "value": "(1 + floor(@attributes.bab.total / 4)) * 3",
+          "bonusType": "untyped",
+          "predicate": ["self:mode:power-attack", "item:held:2h"],
+          "rulesetScope": "paizo_1pp",
+          "label": "Power Attack (2H)",
+          "sourceTag": "feat:power_attack"
+        }
+      ]
+    },
+    {
+      "id": "feat:deadly_aim",
+      "name": "Deadly Aim",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.K4FEFu94JKOP2l51",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "attack",
+          "option": "self:mode:deadly-aim",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "rulesetScope": "paizo_1pp",
+          "label": "Deadly Aim",
+          "sourceTag": "feat:deadly_aim"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "ranged-attack",
+          "value": "-(1 + floor(@attributes.bab.total / 4))",
+          "bonusType": "penalty",
+          "predicate": ["self:mode:deadly-aim"],
+          "rulesetScope": "paizo_1pp",
+          "label": "Deadly Aim",
+          "sourceTag": "feat:deadly_aim"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "ranged-damage",
+          "value": "(1 + floor(@attributes.bab.total / 4)) * 2",
+          "bonusType": "untyped",
+          "predicate": ["self:mode:deadly-aim"],
+          "rulesetScope": "paizo_1pp",
+          "label": "Deadly Aim",
+          "sourceTag": "feat:deadly_aim"
+        }
+      ]
+    },
+    {
+      "id": "feat:piranha_strike",
+      "name": "Piranha Strike",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.5xhMBEM8iB0xrE3X",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "attack",
+          "option": "self:mode:piranha-strike",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "mutuallyExclusiveWith": ["self:mode:power-attack"],
+          "label": "Piranha Strike",
+          "sourceTag": "feat:piranha_strike"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "melee-attack",
+          "value": "-(1 + floor(@attributes.bab.total / 4))",
+          "bonusType": "penalty",
+          "predicate": ["self:mode:piranha-strike", "item:light"],
+          "label": "Piranha Strike",
+          "sourceTag": "feat:piranha_strike"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "melee-damage",
+          "value": "(1 + floor(@attributes.bab.total / 4)) * 2",
+          "bonusType": "untyped",
+          "predicate": ["self:mode:piranha-strike", "item:light"],
+          "label": "Piranha Strike",
+          "sourceTag": "feat:piranha_strike"
+        }
+      ]
+    },
+    {
+      "id": "feat:weapon_finesse",
+      "name": "Weapon Finesse",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.vWiTqHC4Y3Xn1Pme",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "StatReplacement",
+          "target": "attack:melee",
+          "replacesAbility": "str",
+          "withAbility": "dex",
+          "mode": "replace-if-higher",
+          "predicate": ["item:finesse"],
+          "label": "Weapon Finesse",
+          "sourceTag": "feat:weapon_finesse"
+        }
+      ]
+    },
+    {
+      "id": "feat:furious_focus",
+      "name": "Furious Focus",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.UcEIgufLJlIfhHmu",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "attack",
+          "option": "self:feature:furious-focus",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Furious Focus",
+          "sourceTag": "feat:furious_focus"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "melee-attack",
+          "value": "1 + floor(@attributes.bab.total / 4)",
+          "bonusType": "untyped",
+          "predicate": [
+            { "or": ["self:mode:power-attack", "self:mode:risky-strike"] },
+            "item:held:2h",
+            "attack:first-attack"
+          ],
+          "label": "Furious Focus (offset PA penalty)",
+          "sourceTag": "feat:furious_focus"
+        }
+      ]
+    },
+    {
+      "id": "feat:combat_reflexes",
+      "name": "Combat Reflexes",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.h9nHYLxXvIXBTmup",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "attack",
+          "option": "self:feature:combat-reflexes",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Combat Reflexes",
+          "sourceTag": "feat:combat_reflexes"
+        }
+      ]
+    },
+    {
+      "id": "feat:precise_shot",
+      "name": "Precise Shot",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.53urYIbYYpQuoSLd",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "attack",
+          "option": "self:feature:precise-shot",
+          "defaultValue": true,
+          "placement": "hidden",
+          "actionCost": "passive",
+          "label": "Precise Shot",
+          "sourceTag": "feat:precise_shot"
+        }
+      ]
+    },
+    {
+      "id": "feat:arcane_strike",
+      "name": "Arcane Strike",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.QvlxYVVsBDlykPKe",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "damage",
+          "option": "self:mode:arcane-strike",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "swift",
+          "label": "Arcane Strike",
+          "sourceTag": "feat:arcane_strike"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "damage",
+          "value": "min(5, 1 + floor(@details.level.value / 5))",
+          "bonusType": "untyped",
+          "minFloor": 1,
+          "maxCap": 5,
+          "predicate": ["self:mode:arcane-strike"],
+          "label": "Arcane Strike (Damage)",
+          "sourceTag": "feat:arcane_strike:damage"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "attack-trait-magic",
+          "value": 1,
+          "bonusType": "untyped",
+          "predicate": ["self:mode:arcane-strike"],
+          "label": "Arcane Strike (Magic DR Bypass)",
+          "sourceTag": "feat:arcane_strike:magic"
+        }
+      ]
+    },
+    {
+      "id": "feat:shield_focus",
+      "name": "Shield Focus",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.7mD4ZksvKFaorAfj",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "ac",
+          "option": "self:mode:shield-focus",
+          "toggleable": true,
+          "defaultValue": true,
+          "placement": "sheet-actions",
+          "actionCost": "passive",
+          "label": "Shield Focus (using shield)",
+          "sourceTag": "feat:shield_focus"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "ac",
+          "value": 1,
+          "bonusType": "untyped",
+          "predicate": ["self:mode:shield-focus"],
+          "label": "Shield Focus (increases shield AC bonus)",
+          "sourceTag": "feat:shield_focus"
+        }
+      ]
+    },
+    {
+      "id": "feat:armor_focus",
+      "name": "Armor Focus",
+      "kind": "feat",
+      "pack": "pf1-content/pf-feats",
+      "uuid": "Compendium.pf-content.pf-feats.Item.zBrrZynIB0EXagds",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "ac",
+          "option": "self:mode:armor-focus",
+          "toggleable": true,
+          "defaultValue": true,
+          "placement": "sheet-actions",
+          "actionCost": "passive",
+          "label": "Armor Focus (wearing armor)",
+          "sourceTag": "feat:armor_focus"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "ac",
+          "value": 1,
+          "bonusType": "untyped",
+          "predicate": ["self:mode:armor-focus"],
+          "label": "Armor Focus (increases armor AC bonus)",
+          "sourceTag": "feat:armor_focus"
+        }
+      ]
+    },
+    {
+      "id": "feat:lunge",
+      "name": "Lunge",
+      "kind": "feat",
+      "pack": "pf1-core/feats",
+      "uuid": "Compendium.pf1-next.feats.Item.xq2TFr7bsYBBHOi5",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "domain": "attack",
+          "option": "self:mode:lunge",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "label": "Lunge",
+          "sourceTag": "feat:lunge"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "ac",
+          "value": -2,
+          "bonusType": "penalty",
+          "predicate": ["self:mode:lunge"],
+          "label": "Lunge",
+          "sourceTag": "feat:lunge"
+        },
+        {
+          "key": "FlatModifier",
+          "selector": "reach",
+          "value": 5,
+          "bonusType": "untyped",
+          "predicate": ["self:mode:lunge"],
+          "label": "Lunge",
+          "sourceTag": "feat:lunge"
+        }
+      ]
+    }
+  ]
+}

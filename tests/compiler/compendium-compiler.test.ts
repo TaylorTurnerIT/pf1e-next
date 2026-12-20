@@ -408,7 +408,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
 
   it("compiles >= 40 IR archetypes including Cave Druid L6 wild shape delay and enforces Natural Spell gate", () => {
     expect(archetypesPack.totalCount).toBeGreaterThanOrEqual(40);
-    expect(archetypesPack.totalCount).toBe(41);
+    expect(archetypesPack.totalCount).toBe(67);
 
     const druidArchs = getCompiledArchetypesForClass("druid");
     const caveDruid = druidArchs.find((a) => a.archetypeId === "archetype:druid:cave-druid");
@@ -503,7 +503,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
     );
     expect(fetchedUrls).toHaveLength(7);
     expect(fetchedUrls[0]).toContain("systems/pf1-next/packs/next-overrides/");
-    expect(loadedFromUrl.getStats().archetypeCount).toBe(41);
+    expect(loadedFromUrl.getStats().archetypeCount).toBe(67);
     expect(loadedFromUrl.getEitrOverrides()?.totalFeatsCovered).toBe(187);
 
     // Cleanly restores default singleton state

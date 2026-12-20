@@ -12,22 +12,22 @@
     "itemFeatBuffEntries": 4711,
     "traitEntries": 1524,
     "racialTraitEntries": 1112,
-    "archetypes": 41,
+    "archetypes": 67,
     "eitrFeatsCovered": 187,
-    "totalValidatedRuleElements": 15088,
+    "totalValidatedRuleElements": 15117,
     "invalidRuleElements": 0,
     "danglingLegacyPf1Uuids": 0,
-    "curatedOverridesApplied": 0
+    "curatedOverridesApplied": 42
   },
   "files": {
     "compiled_archetype_rules.json": {
-      "bytes": 39171
+      "bytes": 64525
     },
     "compiled_feats_prereqs.json": {
       "bytes": 893501
     },
     "compiled_item_rules.json": {
-      "bytes": 2382110
+      "bytes": 2383570
     },
     "compiled_spell_effect_links.json": {
       "bytes": 1543365

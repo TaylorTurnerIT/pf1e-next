@@ -524,6 +524,35 @@
           </section>
           {{/if}}
 
+          {{#if featSpotlight.visible}}
+          <details class="pf1b-disclosure pf1b-feat-spotlight" data-section="feat-spotlight">
+            <summary class="pf1b-disclosure-summary">
+              <span>Newly Unlocked Feats ({{featSpotlight.totalUnlockedCount}})</span>
+            </summary>
+            <ul class="pf1b-selected-list" role="list">
+              {{#each featSpotlight.feats}}
+              <li class="pf1b-selected-chip pf1b-spotlight-chip" data-feat-id="{{featId}}">
+                <button
+                  type="button"
+                  class="pf1b-btn pf1b-btn--subtle pf1b-spotlight-pick"
+                  data-action="pickFeat"
+                  data-feat-id="{{featId}}"
+                  aria-label="Pick newly unlocked feat {{name}}"
+                >
+                  <span class="pf1b-feat-name">{{name}}</span>
+                  {{#each unlockReasons}}
+                  <span class="pf1b-feat-status is-recommended">{{this}}</span>
+                  {{/each}}
+                </button>
+              </li>
+              {{/each}}
+            </ul>
+            {{#if featSpotlight.hasMore}}
+            <p class="pf1b-muted">+{{featSpotlight.remainingCount}} more unlocked (use search below).</p>
+            {{/if}}
+          </details>
+          {{/if}}
+
           <div class="pf1b-browser-controls">
             <input
               type="search"
@@ -845,6 +874,15 @@
         data-action="undoLastArchetype"
       >
         Undo Last Archetype
+      </button>
+      {{/if}}
+      {{#if hasBuilderCommitUndo}}
+      <button
+        type="button"
+        class="pf1b-btn pf1b-btn--subtle"
+        data-action="undoLastBuilderCommit"
+      >
+        Undo Last Build Commit
       </button>
       {{/if}}
       <button
