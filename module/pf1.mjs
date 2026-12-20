@@ -61,6 +61,9 @@ import * as pf1eNextFigmentBridge from "./ux-next/canvas/foundry-figment-bridge.
 import * as pf1eNextClockBridge from "./combat-next/foundry-clock-bridge.mjs";
 import * as pf1eNextSpellBridge from "./applications/actor/alt-spell-bridge.mjs";
 import { registerPartyMonitorUI } from "./applications/ux-next/alt-party-monitor-app.mjs";
+import { registerMigrationWorkbenchUI } from "./applications/ux-next/alt-migration-workbench-app.mjs";
+import { registerResourceHistoryUI } from "./applications/ux-next/alt-resource-history-app.mjs";
+import { registerPolymorphUI } from "./applications/ux-next/alt-polymorph-app.mjs";
 
 const pf1eNext = Object.freeze({
   systemId: PF1CONST.SYSTEM_ID,
@@ -311,6 +314,12 @@ Hooks.once("init", function pf1Init() {
   pf1eNextOverlayLayer.registerCanvasOverlayLayer();
   pf1eNextFigmentBridge.registerCanvasFigmentBridge();
   pf1.applications.partyMonitorUI = registerPartyMonitorUI();
+  pf1.applications.migrationWorkbenchUI = registerMigrationWorkbenchUI();
+  pf1.applications.resourceHistoryUI = registerResourceHistoryUI();
+  pf1.applications.polymorphUI = registerPolymorphUI();
+  pf1.applications.disbeliefTrackerLauncher = pf1eNextFigmentBridge.attachDisbeliefTrackerLauncher(
+    () => (pf1.applications.disbeliefTrackerState ??= pf1eNextCombat.createFigmentManagerState()),
+  );
 
   for (const app of Object.values(applications.item)) {
     if (!app.SHEET_CONFIG) continue;

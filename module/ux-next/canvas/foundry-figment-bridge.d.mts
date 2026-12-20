@@ -1,4 +1,9 @@
-import type { FigmentManagerState, FigmentMarker } from "../../combat-next/figment-manager";
+import type {
+  ConcealSpellInput,
+  FigmentManagerState,
+  FigmentMarker,
+  ShadowGambitInput,
+} from "../../combat-next/figment-manager";
 
 export function projectFigmentOpacityByUser(
   marker: FigmentMarker,
@@ -19,6 +24,62 @@ export function openDisbeliefTrackerForMarker(
   managerState: FigmentManagerState,
   runtime?: Record<string, any>,
 ): Promise<{ opened: boolean; reason: string | null; app: any }>;
+export function attachDisbeliefTrackerLauncher(
+  managerStateOrGetter: FigmentManagerState | (() => FigmentManagerState),
+  runtime?: Record<string, any>,
+): {
+  attached: boolean;
+  deferred?: boolean;
+  reason: string | null;
+  invokeForPlaceable: (
+    placeableOrDoc: any,
+    extraRuntime?: Record<string, any>,
+  ) => Promise<{ opened: boolean; reason: string | null; app: any }>;
+  dispose: () => void;
+};
+export function dismissFleetingSpell(
+  state: FigmentManagerState,
+  markerId: string,
+  options?: { actor?: any },
+  runtime?: Record<string, any>,
+): {
+  ok: boolean;
+  reason: string | null;
+  state: FigmentManagerState;
+  marker: FigmentMarker | null;
+  actionCostUsed: string;
+  lingerTriggered: boolean;
+  lingerRemainingRounds: number;
+  removedMarkerId: string | null;
+  removedEffectIds: string[];
+  error?: string;
+};
+export function resolveShadowGambitTrigger(
+  state: FigmentManagerState,
+  input: ShadowGambitInput & { actor?: any },
+  runtime?: Record<string, any>,
+): {
+  ok: boolean;
+  reason: string | null;
+  state: FigmentManagerState;
+  marker: FigmentMarker | null;
+  figmentConsumed: boolean;
+  finalHpDamage: number;
+  removedMarkerId: string | null;
+  removedEffectIds: string[];
+  error?: string;
+};
+export function buildConcealSpellState(
+  input: ConcealSpellInput & { actor?: any },
+  runtime?: Record<string, any>,
+): {
+  ok: boolean;
+  reason: string | null;
+  viewer: "gm" | "player";
+  cardPayload: Record<string, any> | null;
+  resolution: Record<string, any> | null;
+  originalBookVerified: false;
+};
 export function registerCanvasFigmentBridge(
   runtime?: Record<string, any>,
 ): { registered: boolean; dispose: () => void };

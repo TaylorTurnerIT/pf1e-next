@@ -102,10 +102,17 @@ export async function runShardA(port = 30101) {
         ok("builder.dom.finalize_enabled", Boolean(finalizeBtn && !finalizeBtn.disabled));
         if (finalizeBtn) {
           finalizeBtn.click();
-          await new Promise((r) => setTimeout(r, 250));
+          const deadline = Date.now() + 5000;
+          while (Date.now() < deadline) {
+            if (!builder.rendered && actor.getFlag("pf1-next", "buildPlan")) break;
+            await new Promise((r) => setTimeout(r, 50));
+          }
         }
         const savedPlan = actor.getFlag("pf1-next", "buildPlan");
         ok("builder.saved_build_plan_flag", Boolean(savedPlan && Number(savedPlan.classLevels?.druid) >= 1));
+        const liveRace = actor.items.find((i) => i.type === "race" && String(i.name ?? "").toLowerCase() === "human");
+        const liveClass = actor.items.find((i) => i.type === "class" && (i.system?.tag === "druid" || String(i.name ?? "").toLowerCase() === "druid"));
+        ok("builder.committed_race_and_class", Boolean(liveRace && liveClass && Number(liveClass.system?.level ?? 0) >= 1));
         if (builder.rendered) await builder.close();
 
         // 2. Live AltInspectorAppPF role switching & stacking audit sections

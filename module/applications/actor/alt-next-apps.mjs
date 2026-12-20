@@ -37,10 +37,13 @@ import {
   hasDefaultCompiledRuleIndex,
 } from "../../rules/compiled-index.ts";
 import {
-  applyArchetypesToLiveActor,
   rollbackLastArchetypeApplication,
-  validateActorArchetypeSelection,
 } from "../../ux-next/apps/actor-archetype-service.ts";
+import {
+  applyBuilderCommitToLiveActor,
+  rollbackLastBuilderCommit,
+} from "../../ux-next/apps/actor-builder-commit-service.ts";
+import { resolveBuilderContentItem } from "../../ux-next/apps/content-resolver.ts";
 import {
   BUILD_INSPECTOR_TEMPLATE,
   createBuildInspectorState,
@@ -533,6 +536,7 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
       adjustClassLevel: AltBuilderAppPF.#onAdjustClassLevel,
       toggleArchetype: AltBuilderAppPF.#onToggleArchetype,
       undoLastArchetype: AltBuilderAppPF.#onUndoLastArchetype,
+      undoLastBuilderCommit: AltBuilderAppPF.#onUndoLastBuilderCommit,
       adjustAbility: AltBuilderAppPF.#onAdjustAbility,
       adjustSkillRank: AltBuilderAppPF.#onAdjustSkillRank,
       filterFeatStatus: AltBuilderAppPF.#onFilterFeatStatus,
@@ -579,15 +583,19 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
     const rawArchHistory = this.actor?.getFlag?.("pf1-next", "archetypeHistory")
       ?? this.actor?.flags?.["pf1-next"]?.archetypeHistory;
     const hasArchetypeUndo = isOwner && Array.isArray(rawArchHistory) && rawArchHistory.length > 0;
+    const rawCommitBackup = this.actor?.getFlag?.("pf1-next", "lastBuilderCommitBackup")
+      ?? this.actor?.flags?.["pf1-next"]?.lastBuilderCommitBackup;
+    const hasBuilderCommitUndo = isOwner && Boolean(rawCommitBackup?.snapshotId);
     return {
       ...ctx,
       isOwner,
       hasArchetypeUndo,
+      hasBuilderCommitUndo,
       canFinalize: Boolean(ctx.canFinalize && isOwner && !this.#finalizing),
       finalizeLabel: this.actor ? "Save Build Plan" : "Create Character",
       finalizeHint: this.actor
         ? (isOwner
-            ? "Updates name, alignment, and base ability scores; keeps existing class, feat, and spell items unchanged."
+            ? "Commits identity, base abilities, race, classes, feats, ChoiceSets, skill ranks, spells, and archetypes with rollback safety."
             : "Read-only preview (only the GM or owner can save changes to this character).")
         : "",
     };
@@ -830,7 +838,7 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
         if (changedSummary.length > 0 && typeof foundry?.applications?.api?.DialogV2?.confirm === "function") {
           const confirmed = await foundry.applications.api.DialogV2.confirm({
             window: { title: "Save Build Plan" },
-            content: `<p>Update <strong>${escapeHtmlBasic(this.actor.name)}</strong> with these changes and save the build plan?</p><p>${changedSummary.join(" &middot; ")}</p><p><em>Existing class, feat, and spell items stay unchanged.</em></p>`,
+            content: `<p>Update <strong>${escapeHtmlBasic(this.actor.name)}</strong> with these changes and save the build plan?</p><p>${changedSummary.join(" &middot; ")}</p><p><em>Commits race, classes, feats, ChoiceSets, skill ranks, spells, and archetypes with automatic rollback safety.</em></p>`,
           });
           if (!confirmed) return;
         }
@@ -863,51 +871,60 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
           selectedSpellIds: [...this.#state.selectedSpellIds],
         };
 
-        const liveClassItems = Array.from(this.actor.items ?? []).filter((i) => i?.type === "class");
-        const prevLiveArchetypes = this.actor.getFlag?.("pf1-next", "activeArchetypeIds")
-          ?? this.actor.flags?.["pf1-next"]?.activeArchetypeIds
-          ?? [];
-        const hasLiveArchetypeWork = liveClassItems.length > 0 && (
-          this.#state.activeArchetypeIds.length > 0
-          || (Array.isArray(prevLiveArchetypes) && prevLiveArchetypes.length > 0)
-        );
-        if (hasLiveArchetypeWork) {
-          const liveValidation = validateActorArchetypeSelection(this.actor, this.#state.activeArchetypeIds, {
-            rulesetVariant: result.rulesetVariant,
+        const resolveItemPayload = async (req) => {
+          const resolved = await resolveBuilderContentItem({
+            kind: req.kind,
+            id: req.id,
+            ...(req.tag ? { slug: req.tag } : {}),
+            name: req.name,
+            ...(req.uuid ? { uuid: req.uuid } : {}),
+            ...(req.level === undefined ? {} : { level: req.level }),
+            ...(req.school ? { school: req.school } : {}),
+            ...(req.featSpec?.choiceSelections && Object.keys(req.featSpec.choiceSelections).length > 0
+              ? { choices: req.featSpec.choiceSelections }
+              : {}),
+            ...(Array.isArray(req.rules) && req.rules.length > 0 ? { extraRules: req.rules } : {}),
           });
-          if (!liveValidation.valid) {
-            ui.notifications?.warn?.(`Cannot apply live archetypes: ${liveValidation.errors.join("; ")}`);
-            return;
+          // Keep exact classDef/raceDef stats (HD/BAB/saves/skillsPerLevel/size) when content-resolver falls back to Tier-3 synthetic
+          if (resolved?.syntheticFallback === true && (req.kind === "class" || req.kind === "race")) {
+            return null;
           }
-        }
-
-        const updateData = {
-          name: result.name,
-          "system.details.alignment": pf1Align,
-          "flags.pf1-next.buildPlan": buildPlan,
+          return resolved?.itemData ?? null;
         };
-        // Write base abilities (not derived totals) so existing racial/item bonuses are never double-counted
-        for (const [ab, score] of Object.entries(this.#state.baseAbilities ?? {})) {
-          updateData[`system.abilities.${ab}.value`] = Number(score);
-        }
-        await this.actor.update(updateData);
 
-        let archNote = "existing class/feat/spell items kept unchanged";
-        if (hasLiveArchetypeWork) {
-          const archOutcome = await applyArchetypesToLiveActor(this.actor, this.#state.activeArchetypeIds, {
-            rulesetVariant: result.rulesetVariant,
-          });
-          if (archOutcome.applied) {
-            const s = archOutcome.summary;
-            archNote = `live archetypes synced (${s.suppressedCount} replaced, ${s.delayedCount} delayed, ${s.createdCount} granted)`;
-          }
-          else {
-            ui.notifications?.warn?.(`Build plan saved, but live archetype sync failed: ${archOutcome.errors.join("; ")}`);
-          }
+        const commitOutcome = await applyBuilderCommitToLiveActor(this.actor, this.#state, {
+          rulesetVariant: result.rulesetVariant,
+          finalized: result,
+          buildPlan,
+          resolveItemPayload,
+        });
+        if (!commitOutcome.applied) {
+          const reason = commitOutcome.errors?.length > 0
+            ? commitOutcome.errors.join("; ")
+            : "unexpected error";
+          const suffix = commitOutcome.rolledBack ? " (changes rolled back)" : "";
+          ui.notifications?.warn?.(`Could not save build plan: ${reason}${suffix}`);
+          return;
         }
 
+        const s = commitOutcome.summary;
+        const details = [];
+        if (s.raceCreated > 0) details.push(s.raceReplaced > 0 ? "race replaced" : "race added");
+        if (s.classesCreated > 0 || s.classesUpdated > 0) {
+          details.push(`classes +${s.classesCreated}/${s.classesUpdated} updated`);
+        }
+        if (s.featsCreated > 0) details.push(`${s.featsCreated} feat(s) added`);
+        if (s.choicesPersisted > 0) details.push(`${s.choicesPersisted} choice(s) saved`);
+        if (s.skillsUpdated > 0) details.push(`${s.skillsUpdated} skill(s) updated`);
+        if (s.spellsCreated > 0) details.push(`${s.spellsCreated} spell(s) added`);
+        if (s.archetypesSynced) {
+          details.push(
+            `archetypes synced (${s.archetypesSuppressed} replaced, ${s.archetypesDelayed} delayed, ${s.archetypesCreated} granted)`,
+          );
+        }
+        const summaryNote = details.length > 0 ? details.join(", ") : "base abilities & build plan synced";
         ui.notifications?.info?.(
-          `Saved ${result.name}'s build plan (${result.alignment}, base abilities updated; ${archNote}).`,
+          `Saved ${result.name}'s build plan (${result.alignment}; ${summaryNote}).`,
         );
       }
       await this.close();
@@ -935,6 +952,22 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
     const nextIds = this.actor.getFlag?.("pf1-next", "activeArchetypeIds") ?? [];
     this.#state = { ...this.#state, activeArchetypeIds: Array.isArray(nextIds) ? [...nextIds] : [] };
     ui.notifications?.info?.("Reverted the most recent live archetype application.");
+    await this.render({ force: false });
+  }
+
+  static async #onUndoLastBuilderCommit() {
+    if (!this.actor || this.actor.isOwner === false) {
+      ui.notifications?.warn?.("Only the GM or owner can undo the last builder commit on this actor.");
+      return;
+    }
+    const outcome = await rollbackLastBuilderCommit(this.actor);
+    if (!outcome.restored) {
+      ui.notifications?.warn?.(outcome.error ?? "Could not undo last builder commit.");
+      return;
+    }
+    const nextIds = this.actor.getFlag?.("pf1-next", "activeArchetypeIds") ?? [];
+    this.#state = { ...this.#state, activeArchetypeIds: Array.isArray(nextIds) ? [...nextIds] : [] };
+    ui.notifications?.info?.("Reverted the most recent character builder commit.");
     await this.render({ force: false });
   }
 

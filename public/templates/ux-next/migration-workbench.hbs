@@ -1,0 +1,295 @@
+{{! PF1e-Next GM-Only Legacy pf1 Migration & Import Workbench }}
+{{#if authorized}}
+<section class="pf1-next-migration-workbench" data-active-tab="{{activeTab}}" aria-label="PF1 Migration Workbench">
+  <header class="pf1-mw-header">
+    <nav class="pf1-mw-tabs" role="tablist" aria-label="Migration Workbench Modes">
+      <button
+        type="button"
+        role="tab"
+        class="pf1-mw-tab{{#if isImportTab}} is-active{{/if}}"
+        data-action="switch-mw-tab"
+        data-tab="import"
+        aria-selected="{{#if isImportTab}}true{{else}}false{{/if}}"
+      >
+        JSON Importer
+      </button>
+      <button
+        type="button"
+        role="tab"
+        class="pf1-mw-tab{{#if isPreviewTab}} is-active{{/if}}"
+        data-action="switch-mw-tab"
+        data-tab="preview"
+        aria-selected="{{#if isPreviewTab}}true{{else}}false{{/if}}"
+      >
+        Dry-Run Preview
+      </button>
+      <button
+        type="button"
+        role="tab"
+        class="pf1-mw-tab{{#if isRollbackTab}} is-active{{/if}}"
+        data-action="switch-mw-tab"
+        data-tab="rollback"
+        aria-selected="{{#if isRollbackTab}}true{{else}}false{{/if}}"
+      >
+        Rollback &amp; Guide
+      </button>
+    </nav>
+
+    <div class="pf1-mw-provenance-badges">
+      <span class="pf1-mw-badge pf1-mw-badge--neutral">GM Only</span>
+      <span class="pf1-mw-badge pf1-mw-badge--info" title="Entries have not been verified against physical or official Paizo sourcebooks">
+        original_book_verified: false
+      </span>
+    </div>
+  </header>
+
+  {{#if hasError}}
+    <div class="pf1-mw-banner pf1-mw-banner--error" role="alert">
+      <strong>Validation / Import Error:</strong> {{errorMessage}}
+    </div>
+  {{/if}}
+
+  {{#if isImportTab}}
+    <section class="pf1-mw-panel" role="tabpanel" aria-label="JSON Export Drop-In Importer">
+      <div class="pf1-mw-dropzone" data-mw-dropzone>
+        <p class="pf1-mw-drop-title">Drop a legacy <code>pf1</code> JSON export here</p>
+        <p class="pf1-mw-drop-sub">Supports single Actor, single Item, <code>pf-content</code> Item array, or World JSON bundle (max 5 MiB).</p>
+        <label class="pf1-mw-file-label">
+          <span>Choose JSON File</span>
+          <input type="file" accept=".json,application/json" data-mw-file-input />
+        </label>
+      </div>
+
+      <label class="pf1-mw-field">
+        <span class="pf1-mw-field-label">Or paste JSON export</span>
+        <textarea
+          class="pf1-mw-textarea"
+          data-mw-json-input
+          rows="10"
+          spellcheck="false"
+          placeholder='{"name": "Legacy Fighter", "type": "character", "system": {...}, "items": [...]}'
+        >{{draftJson}}</textarea>
+      </label>
+
+      <footer class="pf1-mw-actions">
+        <button type="button" class="pf1-mw-btn pf1-mw-btn--primary" data-action="run-mw-preview">
+          Run Dry-Run Preview
+        </button>
+      </footer>
+    </section>
+  {{/if}}
+
+  {{#if isPreviewTab}}
+    <section class="pf1-mw-panel" role="tabpanel" aria-label="Dry-Run Preview and Commit">
+      {{#if hasPreview}}
+        <div class="pf1-mw-preview-head">
+          <div>
+            <h2 class="pf1-mw-heading">{{preview.inputKindLabel}}</h2>
+            {{#if preview.worldSummary}}
+              <p class="pf1-mw-subtext">
+                {{preview.worldSummary.title}} ({{preview.worldSummary.sourceSystem}} → {{preview.worldSummary.targetSystem}})
+              </p>
+            {{/if}}
+          </div>
+          <div class="pf1-mw-head-badges">
+            {{#if preview.hasLegacyBackupSnapshot}}
+              <span class="pf1-mw-badge pf1-mw-badge--ok">legacyBackup Verified ({{preview.backupVerifiedCount}})</span>
+            {{else}}
+              <span class="pf1-mw-badge pf1-mw-badge--error">Backup Missing</span>
+            {{/if}}
+            {{#if isCommitted}}
+              <span class="pf1-mw-badge pf1-mw-badge--ok">Committed</span>
+            {{/if}}
+          </div>
+        </div>
+
+        {{#if hasCommitResult}}
+          {{#if commitResult.ok}}
+            <div class="pf1-mw-banner pf1-mw-banner--ok" role="status">
+              Created {{commitResult.createdActorsCount}} actor(s) and {{commitResult.createdItemsCount}} item(s) with <code>legacyBackup</code> snapshots.
+              {{#if commitResult.skippedPackCount}}
+                ({{commitResult.skippedPackCount}} pack entry doc(s) skipped — not auto-created as compendia.)
+              {{/if}}
+            </div>
+          {{/if}}
+        {{/if}}
+
+        <div class="pf1-mw-kpi-grid" role="list" aria-label="Dry-Run Summary Metrics">
+          <div class="pf1-mw-kpi" role="listitem">
+            <span class="pf1-mw-kpi-label">Actors</span>
+            <span class="pf1-mw-kpi-value">{{preview.actorCount}}</span>
+          </div>
+          <div class="pf1-mw-kpi" role="listitem">
+            <span class="pf1-mw-kpi-label">Items</span>
+            <span class="pf1-mw-kpi-value">{{preview.itemCount}}</span>
+          </div>
+          <div class="pf1-mw-kpi" role="listitem">
+            <span class="pf1-mw-kpi-label">Rules Lifted</span>
+            <span class="pf1-mw-kpi-value">{{preview.liftedRulesCount}}</span>
+          </div>
+          <div class="pf1-mw-kpi" role="listitem">
+            <span class="pf1-mw-kpi-label">UUID Rewrites</span>
+            <span class="pf1-mw-kpi-value">{{preview.rewrittenUuidCount}}</span>
+          </div>
+          <div class="pf1-mw-kpi{{#if preview.warningCount}} is-warn{{/if}}" role="listitem">
+            <span class="pf1-mw-kpi-label">Warnings</span>
+            <span class="pf1-mw-kpi-value">{{preview.warningCount}}</span>
+          </div>
+          <div class="pf1-mw-kpi{{#if preview.hasCollisions}} is-warn{{/if}}" role="listitem">
+            <span class="pf1-mw-kpi-label">Collisions</span>
+            <span class="pf1-mw-kpi-value">{{preview.collisionCount}}</span>
+          </div>
+        </div>
+
+        {{#if preview.hasStatRows}}
+          <div class="pf1-mw-block">
+            <h3 class="pf1-mw-block-heading">Before vs After Stat Preview (In-Memory)</h3>
+            <table class="pf1-mw-table">
+              <thead>
+                <tr>
+                  <th scope="col">Stat</th>
+                  <th scope="col">Legacy</th>
+                  <th scope="col">PF1e-Next</th>
+                  <th scope="col">Delta</th>
+                </tr>
+              </thead>
+              <tbody>
+                {{#each preview.statRows}}
+                  <tr class="{{#if changed}}is-changed{{/if}}">
+                    <td>{{label}}</td>
+                    <td class="pf1-mw-num">{{before}}</td>
+                    <td class="pf1-mw-num">{{after}}</td>
+                    <td class="pf1-mw-num">{{deltaFormatted}}</td>
+                  </tr>
+                {{/each}}
+              </tbody>
+            </table>
+          </div>
+        {{/if}}
+
+        {{#if preview.hasCollisions}}
+          <div class="pf1-mw-block">
+            <h3 class="pf1-mw-block-heading">Existing World Collisions</h3>
+            <ul class="pf1-mw-list" role="list">
+              {{#each preview.collisions}}
+                <li class="pf1-mw-list-item is-warn">
+                  <span class="pf1-mw-badge pf1-mw-badge--warn">{{matchBy}}</span>
+                  <strong>{{docKind}}:</strong> {{incomingName}} matches existing "{{existingName}}" ({{existingId}}).
+                </li>
+              {{/each}}
+            </ul>
+          </div>
+        {{/if}}
+
+        {{#if preview.warningCount}}
+          <div class="pf1-mw-block">
+            <h3 class="pf1-mw-block-heading">Diagnostics &amp; Warnings</h3>
+            <ul class="pf1-mw-list" role="list">
+              {{#each preview.warnings}}
+                <li class="pf1-mw-list-item is-{{severity}}">
+                  <span class="pf1-mw-badge pf1-mw-badge--{{severity}}">{{severity}}</span>
+                  <strong>{{title}}:</strong> {{message}}
+                </li>
+              {{/each}}
+            </ul>
+          </div>
+        {{/if}}
+
+        <footer class="pf1-mw-actions">
+          <button type="button" class="pf1-mw-btn" data-action="clear-mw-staged">
+            Clear Preview
+          </button>
+          <button
+            type="button"
+            class="pf1-mw-btn pf1-mw-btn--primary"
+            data-action="commit-mw-import"
+            {{#unless canCommit}}disabled{{/unless}}
+          >
+            {{#if isCommitInFlight}}Committing…{{else}}{{#if isCommitted}}Committed{{else}}Commit Import{{/if}}{{/if}}
+          </button>
+        </footer>
+      {{else}}
+        <div class="pf1-mw-empty-state">
+          <p>No dry-run preview is staged yet. Drop or paste a PF1e JSON export in the JSON Importer tab.</p>
+          <button type="button" class="pf1-mw-btn" data-action="switch-mw-tab" data-tab="import">
+            Go to JSON Importer
+          </button>
+        </div>
+      {{/if}}
+    </section>
+  {{/if}}
+
+  {{#if isRollbackTab}}
+    <section class="pf1-mw-panel" role="tabpanel" aria-label="Rollback and World-Swap Guide">
+      <div class="pf1-mw-block">
+        <div class="pf1-mw-block-head-row">
+          <h2 class="pf1-mw-heading">Rollback Snapshots (<code>flags["pf1-next"].legacyBackup</code>)</h2>
+          <button type="button" class="pf1-mw-btn" data-action="refresh-mw-rollback">
+            Refresh
+          </button>
+        </div>
+
+        {{#if hasRollbackResult}}
+          {{#if rollbackResult.ok}}
+            <div class="pf1-mw-banner pf1-mw-banner--ok" role="status">
+              Restored {{rollbackResult.docType}} "{{rollbackResult.name}}" from its <code>legacyBackup</code> snapshot.
+            </div>
+          {{/if}}
+        {{/if}}
+
+        {{#if hasRollbackCandidates}}
+          <table class="pf1-mw-table">
+            <thead>
+              <tr>
+                <th scope="col">Document</th>
+                <th scope="col">Type</th>
+                <th scope="col">Format</th>
+                <th scope="col">Rules</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{#each rollbackCandidates}}
+                <tr>
+                  <td>{{name}}</td>
+                  <td>{{docType}} ({{subType}})</td>
+                  <td>{{sourceFormat}}</td>
+                  <td class="pf1-mw-num">{{liftedRulesCount}}</td>
+                  <td>
+                    <button
+                      type="button"
+                      class="pf1-mw-btn pf1-mw-btn--danger"
+                      data-action="rollback-mw-doc"
+                      data-doc-type="{{docType}}"
+                      data-doc-id="{{id}}"
+                    >
+                      Rollback
+                    </button>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        {{else}}
+          <p class="pf1-mw-subtext">No world Actors or Items currently carry a <code>flags["pf1-next"].legacyBackup</code> snapshot.</p>
+        {{/if}}
+      </div>
+
+      <div class="pf1-mw-block">
+        <h2 class="pf1-mw-heading">World-Swap Checklist (<code>pf1</code> → <code>pf1-next</code>)</h2>
+        <ol class="pf1-mw-checklist">
+          {{#each worldSwapChecklist}}
+            <li class="pf1-mw-check-item">
+              <span class="pf1-mw-step-num">{{step}}</span>
+              <div>
+                <strong>{{title}}</strong>
+                <p>{{detail}}</p>
+              </div>
+            </li>
+          {{/each}}
+        </ol>
+      </div>
+    </section>
+  {{/if}}
+</section>
+{{/if}}

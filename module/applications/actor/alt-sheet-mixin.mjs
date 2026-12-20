@@ -51,6 +51,7 @@ import {
   getTrackedLoadedAmmoMeta,
   hasTrackedMagazine,
   mergeDrawnAmmoMetas,
+  normalizeSizeKey,
   toggleStanceWithExclusivity,
 } from "./alt-tactical-bridge.mjs";
 import {
@@ -66,6 +67,22 @@ import {
   prepareStrikesContext,
   toggleInspectedStrike,
 } from "../../ux-next/sheets/strikes-part.ts";
+import {
+  MASTER_ACTOR_ID_FLAG_KEY,
+  PINNED_SKILLS_FLAG_KEY,
+  buildAnchoredStatBreakdown,
+  collectHiddenSourcePrivacy,
+  computeAnchoredPopoverPosition,
+  detectNewStackingCollisions,
+  filterEligibleFamiliarMasters,
+  filterRedundantLegacyWeaponRows,
+  planFamiliarMasterUpdate,
+  planPlayModeCarryToggle,
+  planPlayModeEquipToggle,
+  planPlayModePrepareAdjustment,
+  planPlayModeQuantityAdjustment,
+  planPlayModeSkillPinToggle,
+} from "../../ux-next/sheets/play-mode-helpers.ts";
 
 const ALT_TPL_BASE = `${SYSTEM_PATH}/templates/actors/alt`;
 
@@ -109,7 +126,10 @@ export const AltSheetMixin = (BaseClass) =>
   class AltActorSheetBase extends BaseClass {
     #conditionsExposed = false;
     #inspectedStatKey = null;
+    #inspectedStatAnchor = null;
     #inspectedStrikeId = null;
+    #stackingWhisper = null;
+    #showLegacyWeapons = false;
     #activeStances = new Set();
     #stanceSuboptions = {};
     #gripOverrides = {};
@@ -151,6 +171,15 @@ export const AltSheetMixin = (BaseClass) =>
         openBuilder: AltActorSheetBase.#onOpenBuilder,
         openInspector: AltActorSheetBase.#onOpenInspector,
         openHpAdjust: AltActorSheetBase.#onOpenHpAdjust,
+        playToggleEquip: AltActorSheetBase.#onPlayToggleEquip,
+        playToggleCarry: AltActorSheetBase.#onPlayToggleCarry,
+        playAdjustQuantity: AltActorSheetBase.#onPlayAdjustQuantity,
+        playAdjustPrepare: AltActorSheetBase.#onPlayAdjustPrepare,
+        playToggleBuff: AltActorSheetBase.#onPlayToggleBuff,
+        playToggleSkillPin: AltActorSheetBase.#onPlayToggleSkillPin,
+        selectFamiliarMaster: AltActorSheetBase.#onSelectFamiliarMaster,
+        dismissStackingWhisper: AltActorSheetBase.#onDismissStackingWhisper,
+        toggleShowLegacyWeapons: AltActorSheetBase.#onToggleShowLegacyWeapons,
         editImage: AltActorSheetBase.#onEditImage,
       },
     };
@@ -257,6 +286,141 @@ export const AltSheetMixin = (BaseClass) =>
       return buildPipelineBundleFromActor(this.actor, this.#activeStances, { ...this.#gripOverrides }, this.#stanceSuboptions);
     }
 
+    #getPlayModePermission() {
+      return {
+        isOwner: this.actor?.isOwner === true,
+        isGM: typeof game !== "undefined" && game.user?.isGM === true,
+      };
+    }
+
+    #captureShadowedSnapshot() {
+      try {
+        const bundle = this.#buildBundle();
+        return bundle?.bonusLedger?.getShadowedDiagnostics?.() ?? [];
+      }
+      catch {
+        return [];
+      }
+    }
+
+    #collectHiddenSourcePrivacy() {
+      return collectHiddenSourcePrivacy(Array.from(this.actor?.items ?? []));
+    }
+
+    #emitStackingCollisionWhisper(prevShadowed) {
+      const nextShadowed = this.#captureShadowedSnapshot();
+      const viewerIsGM = typeof game !== "undefined" && game.user?.isGM === true;
+      const { hiddenSourceTags, hiddenSourceLabels } = this.#collectHiddenSourcePrivacy();
+      const result = detectNewStackingCollisions(prevShadowed, nextShadowed, {
+        viewerIsGM,
+        hiddenSourceTags,
+        hiddenSourceLabels,
+      });
+      if (result.hasNewCollisions) {
+        this.#stackingWhisper = result;
+        if (result.headline) {
+          ui.notifications?.info?.(`Stacking notice: ${result.headline}`);
+        }
+      }
+      return result;
+    }
+
+    #buildDerivedCombatFallbackEntries() {
+      const sys = this.actor?.system ?? {};
+      const attack = sys.attributes?.attack ?? {};
+      const bab = Number(sys.attributes?.bab?.total ?? 0);
+      const strMod = Number(sys.abilities?.str?.mod ?? 0);
+      const dexMod = Number(sys.abilities?.dex?.mod ?? 0);
+      const sizeKey = normalizeSizeKey(sys.traits?.size?.value ?? sys.traits?.size);
+      const sizeMap = { fine: -8, dim: -4, tiny: -2, sm: -1, med: 0, lg: 1, huge: 2, grg: 4, col: 8 };
+      const sizeCmd = sizeMap[sizeKey] ?? 0;
+      const out = [];
+
+      const pushDerived = (target, value, bonusType, sourceTag, sourceLabel) => {
+        if (!Number.isFinite(value) || value === 0) return;
+        out.push({ target, value, bonusType, sourceTag, sourceLabel });
+      };
+
+      // CMD = 10 + BAB + STR + DEX + Size + Misc delta
+      const cmdTotal = Number(sys.attributes?.cmd?.total ?? (10 + bab + strMod + dexMod + sizeCmd));
+      pushDerived("cmd", bab, "untyped", "cmd:bab", "BAB");
+      pushDerived("cmd", strMod, "untyped", "cmd:str", "Strength");
+      pushDerived("cmd", dexMod, "untyped", "cmd:dex", "Dexterity");
+      pushDerived("cmd", sizeCmd, "size", "cmd:size", "Size");
+      pushDerived("cmd", cmdTotal - (10 + bab + strMod + dexMod + sizeCmd), "untyped", "cmd:misc", "Deflection / Dodge / Misc");
+
+      // Flat-Footed CMD = 10 + BAB + STR + (negative DEX only) + Size + Misc delta
+      const ffDexMod = Math.min(dexMod, 0);
+      const cmdFfBase = 10 + bab + strMod + ffDexMod + sizeCmd;
+      const cmdFfTotal = Number(sys.attributes?.cmd?.flatFootedTotal ?? cmdFfBase);
+      pushDerived("cmd:flat-footed", bab, "untyped", "cmd-ff:bab", "BAB");
+      pushDerived("cmd:flat-footed", strMod, "untyped", "cmd-ff:str", "Strength");
+      pushDerived("cmd:flat-footed", ffDexMod, "untyped", "cmd-ff:dex", "Dexterity (Penalty)");
+      pushDerived("cmd:flat-footed", sizeCmd, "size", "cmd-ff:size", "Size");
+      pushDerived("cmd:flat-footed", cmdFfTotal - cmdFfBase, "untyped", "cmd-ff:misc", "Deflection / Misc");
+
+      // CMB = BAB + STR + Size + Misc delta
+      const cmbTotal = Number(sys.attributes?.cmb?.total ?? (bab + strMod + sizeCmd));
+      pushDerived("cmb", bab, "untyped", "cmb:bab", "BAB");
+      pushDerived("cmb", strMod, "untyped", "cmb:str", "Strength");
+      pushDerived("cmb", sizeCmd, "size", "cmb:size", "Size");
+      pushDerived("cmb", cmbTotal - (bab + strMod + sizeCmd), "untyped", "cmb:misc", "Feats / Buffs / Misc");
+
+      // Generic Melee / Ranged Attack (matches actor-sheet.mjs:3164-3183)
+      const sizeAtk = -sizeCmd;
+      const rawShared = attack.shared;
+      const shared = typeof rawShared === "number" && Number.isFinite(rawShared) ? rawShared : bab;
+      const general = Number(attack.general ?? 0) || 0;
+
+      const meleeAblKey = typeof attack.meleeAbility === "string" && attack.meleeAbility ? attack.meleeAbility : "str";
+      const meleeAblMod = Number(sys.abilities?.[meleeAblKey]?.mod ?? strMod) || 0;
+      const meleeMisc = Number(attack.melee ?? 0) || 0;
+      pushDerived("melee", shared, "untyped", "melee:shared", rawShared === undefined ? "BAB" : "Base Attack");
+      pushDerived("melee", meleeAblMod, "untyped", `melee:${meleeAblKey}`, meleeAblKey.toUpperCase());
+      pushDerived("melee", sizeAtk, "size", "melee:size", "Size");
+      pushDerived("melee", general + meleeMisc, "untyped", "melee:misc", "Feats / Buffs / Misc");
+
+      const rangedAblKey = typeof attack.rangedAbility === "string" && attack.rangedAbility ? attack.rangedAbility : "dex";
+      const rangedAblMod = Number(sys.abilities?.[rangedAblKey]?.mod ?? dexMod) || 0;
+      const rangedMisc = Number(attack.ranged ?? 0) || 0;
+      pushDerived("ranged", shared, "untyped", "ranged:shared", rawShared === undefined ? "BAB" : "Base Attack");
+      pushDerived("ranged", rangedAblMod, "untyped", `ranged:${rangedAblKey}`, rangedAblKey.toUpperCase());
+      pushDerived("ranged", sizeAtk, "size", "ranged:size", "Size");
+      pushDerived("ranged", general + rangedMisc, "untyped", "ranged:misc", "Feats / Buffs / Misc");
+
+      return out;
+    }
+
+    #resolveLinkedMasterSkills(context) {
+      const rollDataSkills = context?.rollData?._linked?.skills;
+      if (rollDataSkills && typeof rollDataSkills === "object") {
+        return rollDataSkills;
+      }
+      const masterId = this.actor?.getFlag?.(ALT_SHEET_FLAG_SCOPE, MASTER_ACTOR_ID_FLAG_KEY)
+        ?? this.actor?.flags?.[ALT_SHEET_FLAG_SCOPE]?.[MASTER_ACTOR_ID_FLAG_KEY];
+      if (!masterId || typeof masterId !== "string" || masterId === this.actor?.id) {
+        return null;
+      }
+      const masterActor = typeof game === "undefined" ? null : game.actors?.get?.(masterId);
+      if (!masterActor) return null;
+      const isGM = typeof game !== "undefined" && game.user?.isGM === true;
+      if (!isGM && masterActor.isOwner !== true) return null;
+
+      const skillsMap = {};
+      for (const item of Array.from(masterActor.items ?? [])) {
+        if (item?.type !== "skill") continue;
+        const id = String(item.system?.fullIdentifier ?? item.system?.identifier ?? "");
+        if (!id) continue;
+        skillsMap[id] = { rank: Number(item.system?.rank ?? 0) };
+      }
+      if (Object.keys(skillsMap).length === 0 && masterActor.system?.skills) {
+        for (const [key, val] of Object.entries(masterActor.system.skills)) {
+          skillsMap[key] = { rank: Number(val?.rank ?? 0) };
+        }
+      }
+      return Object.keys(skillsMap).length > 0 ? skillsMap : null;
+    }
+
     /**
      * Evaluate the PF1e-Next 5-stage pipeline and prepare Stance Dock, Unified Strikes,
      * reconciled Modifier Popover, and Buff Clock view models directly inside the Alt Sheet.
@@ -267,6 +431,7 @@ export const AltSheetMixin = (BaseClass) =>
       const activeBuffCount = items.filter((i) => i.type === "buff" && i.system?.active).length;
       const canEdit = Boolean(actor?.isOwner !== false && (context.editable ?? context.play ?? true));
       const noManeuvers = Boolean(actor?.system?.config?.noManeuvers);
+      const isGM = Boolean(typeof game !== "undefined" && game.user?.isGM);
 
       const { rulesetVariant, preparedActor, bonusLedger, ownedStanceItems, strikeItems, unifiedStrikes } = this.#buildBundle();
 
@@ -299,25 +464,22 @@ export const AltSheetMixin = (BaseClass) =>
 
       let modifierPopover = null;
       if (this.#inspectedStatKey) {
-        const targetMap = {
-          "ac.normal": { target: "ac", baseValue: 10, label: "Armor Class" },
-          "ac.touch": { target: "ac:touch", baseValue: 10, label: "Touch AC" },
-          "ac.flatFooted": { target: "ac:flat-footed", baseValue: 10, label: "Flat-Footed AC" },
-          "save.fort": { target: "fort", label: "Fortitude" },
-          "save.ref": { target: "ref", label: "Reflex" },
-          "save.will": { target: "will", label: "Will" },
-          init: { target: "init", label: "Initiative" },
-          bab: { target: "bab", label: "Base Attack Bonus" },
-        };
-        const mapping = targetMap[this.#inspectedStatKey] ?? {
-          target: this.#inspectedStatKey.replace(/^ability\./, ""),
-          label: this.#inspectedStatKey.replace(/^ability\./, "").toUpperCase(),
-        };
-        modifierPopover = buildModifierBreakdownView(bonusLedger, mapping.target, {
-          targetLabel: mapping.label,
-          baseValue: mapping.baseValue,
+        modifierPopover = buildAnchoredStatBreakdown(bonusLedger, this.#inspectedStatKey, {
+          fallbackEntries: this.#buildDerivedCombatFallbackEntries(),
         });
       }
+
+      const rawCandidates = typeof game !== "undefined" && game.actors
+        ? Array.from(game.actors.values?.() ?? game.actors)
+        : [];
+      const masterActorId = actor?.getFlag?.(ALT_SHEET_FLAG_SCOPE, MASTER_ACTOR_ID_FLAG_KEY)
+        ?? actor?.flags?.[ALT_SHEET_FLAG_SCOPE]?.[MASTER_ACTOR_ID_FLAG_KEY]
+        ?? null;
+      const familiarMasterOptions = filterEligibleFamiliarMasters(rawCandidates, actor, { isGM });
+
+      const rawPinnedSkills = actor?.getFlag?.(ALT_SHEET_FLAG_SCOPE, PINNED_SKILLS_FLAG_KEY)
+        ?? actor?.flags?.[ALT_SHEET_FLAG_SCOPE]?.[PINNED_SKILLS_FLAG_KEY];
+      const pinnedSkills = Array.isArray(rawPinnedSkills) ? rawPinnedSkills : [];
 
       return {
         rulesetVariant,
@@ -325,9 +487,16 @@ export const AltSheetMixin = (BaseClass) =>
         showStanceDock,
         strikes,
         activeBuffCount,
-        isGM: Boolean(typeof game !== "undefined" && game.user?.isGM),
+        isGM,
         inspectedStatKey: this.#inspectedStatKey,
         modifierPopover,
+        modifierPopoverPosition: this.#inspectedStatKey ? this.#inspectedStatAnchor : null,
+        stackingWhisper: this.#stackingWhisper,
+        showLegacyWeapons: this.#showLegacyWeapons,
+        legacyWeaponsHiddenCount: 0,
+        masterActorId,
+        familiarMasterOptions,
+        pinnedSkills,
       };
     }
 
@@ -419,18 +588,57 @@ export const AltSheetMixin = (BaseClass) =>
       context = await super._preparePartContext(partId, context, options);
 
       if (partId === "summary" || partId === "skills") {
-        const linkedSkills = context.rollData?._linked?.skills ?? null;
+        const linkedSkills = this.#resolveLinkedMasterSkills(context);
         const rawSets = context.skills?.sets ?? this.actor.getSkillTree?.({ sort: true, sets: true }) ?? {};
+        const pinnedList = context.pf1Next?.pinnedSkills
+          ?? this.actor?.getFlag?.(ALT_SHEET_FLAG_SCOPE, PINNED_SKILLS_FLAG_KEY)
+          ?? [];
+        const pinnedSet = new Set(Array.isArray(pinnedList) ? pinnedList : []);
         const altSkillsSets = {};
         const allFlat = [];
         for (const [setKey, setVal] of Object.entries(rawSets)) {
           const entries = Array.isArray(setVal) ? setVal : (Array.isArray(setVal?.skills) ? setVal.skills : []);
-          const rows = buildAltSkillRows(entries, context.altSheet, linkedSkills);
+          const rows = buildAltSkillRows(entries, context.altSheet, linkedSkills).map((row) => (
+            pinnedSet.has(row.fullIdentifier) && !row.alwaysShown
+              ? { ...row, alwaysShown: true }
+              : row
+          ));
           altSkillsSets[setKey] = rows;
           allFlat.push(...rows);
         }
         context.altSkillsSets = altSkillsSets;
         context.altKnownSkills = buildAltKnownSkills(allFlat);
+      }
+
+      if (partId === "combat" && Array.isArray(context.attacks)) {
+        const activeStrikes = context.pf1Next?.strikes?.strikes ?? [];
+        if (activeStrikes.length > 0) {
+          const prevAttacks = context.attacks;
+          let totalHidden = 0;
+          const mappedAttacks = prevAttacks.map((section) => {
+            if (!Array.isArray(section?.items)) return section;
+            const filtered = filterRedundantLegacyWeaponRows(section.items, activeStrikes, {
+              showLegacy: this.#showLegacyWeapons,
+            });
+            totalHidden += filtered.hiddenCount;
+            return {
+              ...section,
+              items: [...filtered.rows],
+              pf1NextHiddenLegacyCount: filtered.hiddenCount,
+            };
+          });
+          if ("noEmpty" in prevAttacks) {
+            mappedAttacks.noEmpty = prevAttacks.noEmpty;
+          }
+          context.attacks = mappedAttacks;
+          if (context.pf1Next) {
+            context.pf1Next = {
+              ...context.pf1Next,
+              legacyWeaponsHiddenCount: totalHidden,
+              showLegacyWeapons: this.#showLegacyWeapons,
+            };
+          }
+        }
       }
 
       if (partId === "features") {
@@ -473,12 +681,18 @@ export const AltSheetMixin = (BaseClass) =>
       const root = this.element;
       if (!root) return;
 
-      // Single delegated change handler for stance suboption <select>s (never triggered on click!)
+      // Single delegated change handler for stance suboption & familiar master <select>s (never triggered on click!)
       root.addEventListener("change", (ev) => {
         const selectEl = ev.target?.closest?.("select[data-stance-suboption]");
         if (selectEl) {
           ev.stopPropagation();
           void AltActorSheetBase.#onSelectRollSuboption.call(this, ev, selectEl);
+          return;
+        }
+        const masterSelectEl = ev.target?.closest?.('select[data-familiar-master], select[data-action="selectFamiliarMaster"]');
+        if (masterSelectEl) {
+          ev.stopPropagation();
+          void AltActorSheetBase.#onSelectFamiliarMaster.call(this, ev, masterSelectEl);
         }
       }, { signal });
 
@@ -726,7 +940,7 @@ export const AltSheetMixin = (BaseClass) =>
 
       // Compute exact Familiar master-rank delta so roll matches displayed `masterMod`!
       const rollData = this.actor.getRollData?.() ?? {};
-      const linkedSkills = rollData?._linked?.skills ?? null;
+      const linkedSkills = this.#resolveLinkedMasterSkills({ rollData });
       const rawSets = this.actor.getSkillTree?.({ sort: true, sets: true }) ?? {};
       const altConfig = this.getAltSheetConfig();
       let masterDelta = 0;
@@ -748,13 +962,32 @@ export const AltSheetMixin = (BaseClass) =>
     }
 
     static #onInspectStat(_event, target) {
-      const key = target.dataset.statKey || null;
-      this.#inspectedStatKey = this.#inspectedStatKey === key ? null : key;
+      const key = target?.dataset?.statKey || null;
+      const isClosing = this.#inspectedStatKey === key;
+      this.#inspectedStatKey = isClosing ? null : key;
+      if (isClosing || !key) {
+        this.#inspectedStatAnchor = null;
+      }
+      else {
+        const rect = typeof target?.getBoundingClientRect === "function"
+          ? target.getBoundingClientRect()
+          : null;
+        const vpW = Number(globalThis.window?.innerWidth) || 1_280;
+        const vpH = Number(globalThis.window?.innerHeight) || 800;
+        this.#inspectedStatAnchor = rect
+          ? computeAnchoredPopoverPosition(
+              { left: rect.left, top: rect.top, width: rect.width, height: rect.height },
+              { width: 320, height: 260 },
+              { width: vpW, height: vpH },
+            )
+          : null;
+      }
       this.render({ parts: ["summary", "combat", "attributes"] });
     }
 
     static #onCloseModifierPopover() {
       this.#inspectedStatKey = null;
+      this.#inspectedStatAnchor = null;
       this.render({ parts: ["summary", "combat", "attributes"] });
     }
 
@@ -1291,6 +1524,7 @@ export const AltSheetMixin = (BaseClass) =>
           }
         }
       }
+      const prevShadowed = this.#captureShadowedSnapshot();
       try {
         if (typeof this.actor.setFlag === "function") {
           await this.actor.setFlag(ALT_SHEET_FLAG_SCOPE, ACTIVE_STANCES_FLAG_KEY, Array.from(nextStances));
@@ -1300,6 +1534,7 @@ export const AltSheetMixin = (BaseClass) =>
           this.#activeStances = nextStances;
           this.render({ parts: ["summary", "combat"] });
         }
+        this.#emitStackingCollisionWhisper(prevShadowed);
         const conflictNote = disabledConflicts.length > 0 ? " (disabled conflicting stance)" : "";
         ui.notifications?.info?.(`${label}: ${enabling ? "ON" : "OFF"}${conflictNote}`);
       }
@@ -1604,5 +1839,190 @@ export const AltSheetMixin = (BaseClass) =>
       }
       const id = `pf1alt-hp-adjust-${sanitizeWindowKey(this.actor)}`;
       await openSingletonWindow(id, () => new AltHpAdjustPopoverPF(this.actor, { id }));
+    }
+
+    async _onChange(event, target) {
+      const updateTarget = target?.dataset?.for;
+      if (typeof updateTarget === "string") {
+        const [scope, id, subject] = updateTarget.split(".");
+        if (scope === "item" && subject === "active") {
+          const perm = this.#getPlayModePermission();
+          if (!perm.isOwner && !perm.isGM) {
+            ui.notifications?.warn?.("Only the GM or owner can toggle active buffs or items.");
+            return false;
+          }
+          const prevShadowed = this.#captureShadowedSnapshot();
+          const handled = await super._onChange?.(event, target);
+          if (handled) {
+            const whisper = this.#emitStackingCollisionWhisper(prevShadowed);
+            if (whisper.hasNewCollisions) {
+              this.render({ parts: ["summary", "combat", "inventory", "buffs"] });
+            }
+          }
+          return handled;
+        }
+      }
+      return super._onChange?.(event, target);
+    }
+
+    static async #onPlayToggleEquip(_event, target) {
+      const itemId = target?.dataset?.itemId || target?.closest?.("[data-item-id]")?.dataset?.itemId;
+      const item = itemId ? this.actor?.items?.get?.(itemId) : null;
+      const plan = planPlayModeEquipToggle(this.#getPlayModePermission(), item);
+      if (!plan.allowed) {
+        ui.notifications?.warn?.(plan.message);
+        return;
+      }
+      const prevShadowed = this.#captureShadowedSnapshot();
+      try {
+        await this.actor.updateEmbeddedDocuments("Item", [plan.patch]);
+        this.#emitStackingCollisionWhisper(prevShadowed);
+        this.render({ parts: ["summary", "combat", "inventory"] });
+      }
+      catch (err) {
+        console.error("pf1-next | Play-mode equip toggle failed:", err);
+        ui.notifications?.warn?.(`Could not toggle equipped state: ${err?.message ?? "unexpected error"}`);
+      }
+    }
+
+    static async #onPlayToggleCarry(_event, target) {
+      const itemId = target?.dataset?.itemId || target?.closest?.("[data-item-id]")?.dataset?.itemId;
+      const item = itemId ? this.actor?.items?.get?.(itemId) : null;
+      const plan = planPlayModeCarryToggle(this.#getPlayModePermission(), item);
+      if (!plan.allowed) {
+        ui.notifications?.warn?.(plan.message);
+        return;
+      }
+      try {
+        await this.actor.updateEmbeddedDocuments("Item", [plan.patch]);
+        this.render({ parts: ["inventory"] });
+      }
+      catch (err) {
+        console.error("pf1-next | Play-mode carry toggle failed:", err);
+        ui.notifications?.warn?.(`Could not toggle carried state: ${err?.message ?? "unexpected error"}`);
+      }
+    }
+
+    static async #onPlayAdjustQuantity(event, target) {
+      const itemId = target?.dataset?.itemId || target?.closest?.("[data-item-id]")?.dataset?.itemId;
+      const item = itemId ? this.actor?.items?.get?.(itemId) : null;
+      const rawStep = Number(target?.dataset?.quantity ?? target?.dataset?.delta ?? 0);
+      const multiplier = event?.ctrlKey || event?.metaKey ? 10 : (event?.shiftKey ? 5 : 1);
+      const delta = Number.isFinite(rawStep) ? rawStep * multiplier : rawStep;
+      const plan = planPlayModeQuantityAdjustment(this.#getPlayModePermission(), item, delta);
+      if (!plan.allowed) {
+        ui.notifications?.warn?.(plan.message);
+        return;
+      }
+      if (plan.appliedDelta === 0) return;
+      try {
+        await this.actor.updateEmbeddedDocuments("Item", [plan.patch]);
+        this.render({ parts: ["inventory"] });
+      }
+      catch (err) {
+        console.error("pf1-next | Play-mode quantity update failed:", err);
+        ui.notifications?.warn?.(`Could not adjust quantity: ${err?.message ?? "unexpected error"}`);
+      }
+    }
+
+    static async #onPlayAdjustPrepare(event, target) {
+      const itemId = target?.dataset?.itemId || target?.closest?.("[data-item-id]")?.dataset?.itemId;
+      const item = itemId ? this.actor?.items?.get?.(itemId) : null;
+      const rawStep = Number(target?.dataset?.delta ?? target?.dataset?.prepare ?? 0);
+      const multiplier = event?.ctrlKey || event?.metaKey ? 10 : (event?.shiftKey ? 5 : 1);
+      const delta = Number.isFinite(rawStep) ? rawStep * multiplier : rawStep;
+      const plan = planPlayModePrepareAdjustment(this.#getPlayModePermission(), item, delta);
+      if (!plan.allowed) {
+        ui.notifications?.warn?.(plan.message);
+        return;
+      }
+      if (plan.appliedDelta === 0) return;
+      try {
+        await this.actor.updateEmbeddedDocuments("Item", [plan.patch]);
+        this.render({ parts: ["spells"] });
+      }
+      catch (err) {
+        console.error("pf1-next | Play-mode spell preparation update failed:", err);
+        ui.notifications?.warn?.(`Could not adjust prepared count: ${err?.message ?? "unexpected error"}`);
+      }
+    }
+
+    static async #onPlayToggleBuff(_event, target) {
+      const perm = this.#getPlayModePermission();
+      if (!perm.isOwner && !perm.isGM) {
+        ui.notifications?.warn?.("Only the GM or owner can toggle active buffs in Play mode.");
+        return;
+      }
+      const itemId = target?.dataset?.itemId || target?.closest?.("[data-item-id]")?.dataset?.itemId;
+      const item = itemId ? this.actor?.items?.get?.(itemId) : null;
+      if (!item) {
+        ui.notifications?.warn?.("Buff could not be found on this actor.");
+        return;
+      }
+      const nextActive = !item.system?.active;
+      const prevShadowed = this.#captureShadowedSnapshot();
+      try {
+        if (typeof item.setActive === "function") {
+          await item.setActive(nextActive);
+        }
+        else {
+          await this.actor.updateEmbeddedDocuments("Item", [{ _id: item.id, "system.active": nextActive }]);
+        }
+        this.#emitStackingCollisionWhisper(prevShadowed);
+        this.render({ parts: ["summary", "combat", "buffs"] });
+      }
+      catch (err) {
+        console.error("pf1-next | Play-mode buff toggle failed:", err);
+        ui.notifications?.warn?.(`Could not toggle buff: ${err?.message ?? "unexpected error"}`);
+      }
+    }
+
+    static async #onPlayToggleSkillPin(_event, target) {
+      const skillId = target?.dataset?.skill || target?.closest?.("[data-skill]")?.dataset?.skill;
+      const currentPinned = this.actor?.getFlag?.(ALT_SHEET_FLAG_SCOPE, PINNED_SKILLS_FLAG_KEY)
+        ?? this.actor?.flags?.[ALT_SHEET_FLAG_SCOPE]?.[PINNED_SKILLS_FLAG_KEY];
+      const plan = planPlayModeSkillPinToggle(this.#getPlayModePermission(), currentPinned, skillId);
+      if (!plan.allowed) {
+        ui.notifications?.warn?.(plan.message);
+        return;
+      }
+      try {
+        await this.actor.setFlag(ALT_SHEET_FLAG_SCOPE, PINNED_SKILLS_FLAG_KEY, [...plan.nextPinnedSkills]);
+        this.render({ parts: ["summary", "skills"] });
+      }
+      catch (err) {
+        console.error("pf1-next | Play-mode skill pin failed:", err);
+        ui.notifications?.warn?.(`Could not update pinned skills: ${err?.message ?? "unexpected error"}`);
+      }
+    }
+
+    static async #onSelectFamiliarMaster(_event, target) {
+      const masterActorId = target?.value ?? target?.dataset?.masterActorId ?? "";
+      const candidates = typeof game !== "undefined" && game.actors
+        ? Array.from(game.actors.values?.() ?? game.actors)
+        : [];
+      const plan = planFamiliarMasterUpdate(this.#getPlayModePermission(), this.actor, masterActorId, candidates);
+      if (!plan.allowed) {
+        ui.notifications?.warn?.(plan.message);
+        return;
+      }
+      try {
+        await this.actor.setFlag(ALT_SHEET_FLAG_SCOPE, MASTER_ACTOR_ID_FLAG_KEY, plan.masterActorId);
+        this.render({ parts: ["summary", "skills"] });
+      }
+      catch (err) {
+        console.error("pf1-next | Familiar master link update failed:", err);
+        ui.notifications?.warn?.(`Could not update Familiar master: ${err?.message ?? "unexpected error"}`);
+      }
+    }
+
+    static #onDismissStackingWhisper() {
+      this.#stackingWhisper = null;
+      this.render({ parts: ["summary", "combat", "inventory", "buffs"] });
+    }
+
+    static #onToggleShowLegacyWeapons() {
+      this.#showLegacyWeapons = !this.#showLegacyWeapons;
+      this.render({ parts: ["combat"] });
     }
   };

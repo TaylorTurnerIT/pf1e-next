@@ -1,0 +1,490 @@
+/**
+ * PF1e-Next Live Polymorph & Wild Shape Manager Stylesheet.
+ *
+ * Uses strictly cool slate-grey, steel-blue, emerald, slate-info, violet,
+ * and muted crimson tokens from `css/next/tokens.css` across light and dark modes.
+ */
+
+.pf1-next-polymorph-window {
+  --poly-bg: var(--pf1n-bg-surface, #f2f5f8);
+  --poly-elevated: var(--pf1n-bg-elevated, #ffffff);
+  --poly-header-bg: var(--pf1n-box-header-bg, #d7dfe8);
+  --poly-border: var(--pf1n-border-subtle, #cad3de);
+  --poly-border-strong: var(--pf1n-border-strong, #9fb0c2);
+  --poly-ink: var(--pf1n-ink, #16202a);
+  --poly-muted: var(--pf1n-ink-muted, #4c5d6e);
+  --poly-accent: var(--pf1n-accent, #2c606d);
+  --poly-accent-bg: var(--pf1n-accent-surface, rgba(48, 107, 121, 0.12));
+  --poly-accent-border: var(--pf1n-accent-border, rgba(44, 96, 109, 0.48));
+  --poly-primary: var(--pf1n-primary, #2c606d);
+  --poly-primary-hover: var(--pf1n-primary-hover, #214c57);
+  --poly-primary-ink: var(--pf1n-primary-ink, #ffffff);
+  --poly-info: var(--pf1n-slate-info, #3a6b8c);
+  --poly-info-bg: var(--pf1n-slate-info-surface, rgba(58, 107, 140, 0.13));
+  --poly-green: var(--pf1n-green, #1e7348);
+  --poly-green-bg: var(--pf1n-green-surface, rgba(30, 115, 72, 0.11));
+  --poly-violet: var(--pf1n-violet, #4c52a8);
+  --poly-violet-bg: var(--pf1n-violet-surface, rgba(76, 82, 168, 0.11));
+  --poly-crimson: var(--pf1n-crimson, #9f2d2d);
+  --poly-crimson-bg: var(--pf1n-crimson-surface, rgba(159, 45, 45, 0.11));
+  --poly-shadow: var(--pf1n-shadow-md, 0 10px 26px rgba(18, 30, 44, 0.14));
+
+  background: var(--poly-bg);
+  border: 1px solid var(--poly-border-strong);
+  color: var(--poly-ink);
+  box-shadow: var(--poly-shadow);
+}
+
+.theme-dark .pf1-next-polymorph-window,
+.pf1-next-polymorph-window.theme-dark {
+  --poly-bg: var(--pf1n-bg-surface, #161b22);
+  --poly-elevated: var(--pf1n-bg-elevated, #1d242e);
+  --poly-header-bg: var(--pf1n-box-header-bg, #232c38);
+  --poly-border: var(--pf1n-border-subtle, #2a3442);
+  --poly-border-strong: var(--pf1n-border-strong, #3c4b5e);
+  --poly-ink: var(--pf1n-ink, #e6edf3);
+  --poly-muted: var(--pf1n-ink-muted, #93a5b8);
+  --poly-accent: var(--pf1n-accent, #6eb8cc);
+  --poly-accent-bg: var(--pf1n-accent-surface, rgba(92, 155, 171, 0.18));
+  --poly-accent-border: var(--pf1n-accent-border, rgba(110, 184, 204, 0.54));
+  --poly-primary: var(--pf1n-primary, #2e6e82);
+  --poly-primary-hover: var(--pf1n-primary-hover, #3a859c);
+  --poly-primary-ink: var(--pf1n-primary-ink, #f4f9fc);
+  --poly-info: var(--pf1n-slate-info, #7ab8d9);
+  --poly-info-bg: var(--pf1n-slate-info-surface, rgba(122, 184, 217, 0.16));
+  --poly-green: var(--pf1n-green, #53c987);
+  --poly-green-bg: var(--pf1n-green-surface, rgba(83, 201, 135, 0.15));
+  --poly-violet: var(--pf1n-violet, #9ca4f8);
+  --poly-violet-bg: var(--pf1n-violet-surface, rgba(156, 164, 248, 0.18));
+  --poly-crimson: var(--pf1n-crimson, #b54343);
+  --poly-crimson-bg: var(--pf1n-crimson-surface, rgba(181, 67, 67, 0.18));
+  --poly-shadow: var(--pf1n-shadow-md, 0 12px 32px rgba(0, 0, 0, 0.52));
+}
+
+.pf1-next-polymorph-window .window-content {
+  padding: 0;
+  background: var(--poly-bg);
+  overflow: hidden;
+}
+
+.pf1-poly-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 460px;
+  font-family: var(--pf1n-font-sans, system-ui, sans-serif);
+  color: var(--poly-ink);
+}
+
+.pf1-poly-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  background: var(--poly-header-bg);
+  border-bottom: 1px solid var(--poly-border);
+}
+
+.pf1-poly-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.pf1-poly-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--poly-ink);
+}
+
+.pf1-poly-status-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pf1-poly-badge,
+.pf1-poly-size-chip,
+.pf1-poly-mini-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.45rem;
+  border-radius: var(--pf1n-radius-pill, 999px);
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: var(--poly-elevated);
+  border: 1px solid var(--poly-border);
+  color: var(--poly-muted);
+}
+
+.pf1-poly-badge.is-active {
+  background: var(--poly-accent-bg);
+  border-color: var(--poly-accent-border);
+  color: var(--poly-accent);
+}
+
+.pf1-poly-mini-tag.is-eligible {
+  background: var(--poly-green-bg);
+  border-color: var(--poly-green);
+  color: var(--poly-green);
+}
+
+.pf1-poly-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  background: var(--poly-elevated);
+  border-bottom: 1px solid var(--poly-border);
+}
+
+.pf1-poly-family-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.pf1-poly-tab {
+  padding: 0.24rem 0.55rem;
+  border-radius: var(--pf1n-radius-sm, 4px);
+  border: 1px solid var(--poly-border);
+  background: var(--poly-bg);
+  color: var(--poly-muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pf1-poly-tab:hover {
+  border-color: var(--poly-accent-border);
+  color: var(--poly-accent);
+}
+
+.pf1-poly-tab.is-active {
+  background: var(--poly-primary);
+  border-color: var(--poly-primary);
+  color: var(--poly-primary-ink);
+}
+
+.pf1-poly-search-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.pf1-poly-search {
+  width: 11.5rem;
+  padding: 0.25rem 1.4rem 0.25rem 0.5rem;
+  border-radius: var(--pf1n-radius-sm, 4px);
+  border: 1px solid var(--poly-border);
+  background: var(--poly-bg);
+  color: var(--poly-ink);
+  font-size: 0.76rem;
+}
+
+.pf1-poly-clear-btn {
+  position: absolute;
+  right: 0.2rem;
+  border: 0;
+  background: transparent;
+  color: var(--poly-muted);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.pf1-poly-workspace {
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+
+.pf1-poly-catalog {
+  border-right: 1px solid var(--poly-border);
+  overflow-y: auto;
+  padding: 0.45rem;
+  background: var(--poly-bg);
+}
+
+.pf1-poly-form-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.28rem;
+}
+
+.pf1-poly-form-item {
+  width: 100%;
+  text-align: left;
+  padding: 0.45rem 0.55rem;
+  border-radius: var(--pf1n-radius-sm, 4px);
+  border: 1px solid var(--poly-border);
+  background: var(--poly-elevated);
+  color: var(--poly-ink);
+  cursor: pointer;
+  display: grid;
+  gap: 0.16rem;
+}
+
+.pf1-poly-form-item:hover {
+  border-color: var(--poly-accent-border);
+  background: var(--poly-accent-bg);
+}
+
+.pf1-poly-form-item.is-selected {
+  border-color: var(--poly-accent);
+  background: var(--poly-accent-bg);
+  box-shadow: inset 3px 0 0 var(--poly-accent);
+}
+
+.pf1-poly-form-item.is-current {
+  border-color: var(--poly-green);
+}
+
+.pf1-poly-form-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.pf1-poly-form-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.69rem;
+  color: var(--poly-muted);
+}
+
+.pf1-poly-preview {
+  overflow-y: auto;
+  padding: 0.85rem;
+  display: grid;
+  align-content: start;
+  gap: 0.65rem;
+}
+
+.pf1-poly-preview-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.pf1-poly-preview-title {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--poly-ink);
+}
+
+.pf1-poly-preview-sub {
+  margin: 0.15rem 0 0;
+  font-size: 0.76rem;
+  color: var(--poly-muted);
+}
+
+.pf1-poly-btn {
+  padding: 0.36rem 0.78rem;
+  border-radius: var(--pf1n-radius-sm, 4px);
+  border: 1px solid var(--poly-border-strong);
+  background: var(--poly-elevated);
+  color: var(--poly-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pf1-poly-btn.is-primary {
+  background: var(--poly-primary);
+  border-color: var(--poly-primary);
+  color: var(--poly-primary-ink);
+}
+
+.pf1-poly-btn.is-primary:hover {
+  background: var(--poly-primary-hover);
+}
+
+.pf1-poly-btn.is-revert {
+  background: var(--poly-crimson-bg);
+  border-color: var(--poly-crimson);
+  color: var(--poly-crimson);
+}
+
+.pf1-poly-warnings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.pf1-poly-notice {
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--pf1n-radius-sm, 4px);
+  font-size: 0.76rem;
+  border: 1px solid var(--poly-border);
+}
+
+.pf1-poly-notice.is-info {
+  background: var(--poly-info-bg);
+  border-color: var(--poly-info);
+  color: var(--poly-ink);
+}
+
+.pf1-poly-notice.is-warning {
+  background: var(--poly-violet-bg);
+  border-left: 3px solid var(--poly-violet);
+  border-color: var(--poly-violet);
+  color: var(--poly-ink);
+}
+
+.pf1-poly-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.pf1-poly-card {
+  padding: 0.6rem 0.7rem;
+  border-radius: var(--pf1n-radius-md, 6px);
+  border: 1px solid var(--poly-border);
+  background: var(--poly-elevated);
+}
+
+.pf1-poly-card-wide {
+  grid-column: 1 / -1;
+}
+
+.pf1-poly-card-title {
+  margin: 0 0 0.4rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--poly-muted);
+}
+
+.pf1-poly-kv {
+  margin: 0;
+  display: grid;
+  gap: 0.24rem;
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pf1-poly-kv > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pf1-poly-kv dt {
+  color: var(--poly-muted);
+}
+
+.pf1-poly-kv dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.pf1-poly-stat-list,
+.pf1-poly-attack-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pf1-poly-stat-list li,
+.pf1-poly-attack-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pf1-poly-stat-key {
+  font-weight: 700;
+  color: var(--poly-accent);
+}
+
+.pf1-poly-stat-range,
+.pf1-poly-atk-role,
+.pf1-poly-muted {
+  color: var(--poly-muted);
+  font-size: 0.72rem;
+}
+
+.pf1-poly-chip-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.pf1-poly-sense-row {
+  margin-top: 0.35rem;
+}
+
+.pf1-poly-chip {
+  padding: 0.14rem 0.45rem;
+  border-radius: var(--pf1n-radius-pill, 999px);
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: var(--poly-bg);
+  border: 1px solid var(--poly-border);
+  color: var(--poly-ink);
+}
+
+.pf1-poly-chip.is-sense {
+  background: var(--poly-accent-bg);
+  border-color: var(--poly-accent-border);
+  color: var(--poly-accent);
+}
+
+.pf1-poly-good-note {
+  margin: 0.3rem 0 0;
+  font-size: 0.74rem;
+  color: var(--poly-green);
+}
+
+.pf1-poly-empty,
+.pf1-poly-unauthorized {
+  margin: 0;
+  padding: 1rem;
+  font-size: 0.82rem;
+  color: var(--poly-muted);
+}
+
+.pf1-poly-btn:focus-visible,
+.pf1-poly-tab:focus-visible,
+.pf1-poly-form-item:focus-visible,
+.pf1-poly-search:focus-visible {
+  outline: 2px solid var(--poly-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .pf1-poly-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .pf1-poly-catalog {
+    border-right: 0;
+    border-bottom: 1px solid var(--poly-border);
+    max-height: 170px;
+  }
+
+  .pf1-poly-grid {
+    grid-template-columns: 1fr;
+  }
+}

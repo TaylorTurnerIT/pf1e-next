@@ -9,3 +9,6 @@
 @import "builder.css";
 @import "turn-strip.css";
 @import "party-monitor.css";
+@import "migration-workbench.css";
+@import "resource-history.css";
+@import "polymorph-manager.css";

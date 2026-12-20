@@ -5,6 +5,12 @@
   Original work: foundryvtt-pf1-alt-sheet (GPL-3.0). Modified 2026-12-07.
 --}}
 <section class="tab details summary {{@root.tabs.primary.summary.cssClass}}" data-group="primary" data-tab="summary">
+  {{#if pf1Next.stackingWhisper.hasNewCollisions}}
+    <div class="pf1alt-next-stacking-whisper flexrow" role="status" aria-live="polite" style="align-items: center; justify-content: space-between; gap: 8px; padding: 4px 10px;">
+      <span class="pf1alt-next-stacking-whisper-text">{{pf1Next.stackingWhisper.headline}}</span>
+      <button type="button" class="pf1alt-next-stacking-whisper-dismiss" data-action="dismissStackingWhisper" aria-label="Dismiss stacking notice">×</button>
+    </div>
+  {{/if}}
   <div class="tri-column">
     {{!-- Column 1: Ability Scores --}}
     <div class="ability-scores-simple">
@@ -166,7 +172,7 @@
 
   {{!-- Click-to-Inspect PF1e-Next Modifier Popover (shown on demand when user clicks a stat) --}}
   {{#if pf1Next.modifierPopover}}
-    <div class="pf1alt-next-summary-popover">
+    <div class="pf1alt-next-summary-popover"{{#if pf1Next.modifierPopoverPosition}} data-anchored="true" style="position: fixed; left: {{pf1Next.modifierPopoverPosition.left}}px; top: {{pf1Next.modifierPopoverPosition.top}}px; max-width: {{pf1Next.modifierPopoverPosition.maxWidth}}px; z-index: 60;"{{/if}}>
       {{> "systems/pf1-next/templates/ux-next/modifier-popover.hbs" pf1Next.modifierPopover}}
     </div>
   {{/if}}

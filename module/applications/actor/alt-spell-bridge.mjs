@@ -1637,6 +1637,7 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
   if (
     profile.templateSpec
     && !options.skipTemplate
+    && options.useAbilityTemplate !== true
     && canvasObj?.scene
     && canvasObj?.regions
     && typeof canvasObj.regions.placeRegion === "function"
@@ -1660,6 +1661,7 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
     const resolvedLevelId = attachToCasterToken && casterToken?.document?.level
       ? casterToken.document.level
       : (canvasObj.level?.id ?? null);
+    const selectiveMaxExclusions = Math.max(0, Math.floor(Number(profile.selectiveMaxExclusions ?? 0) || 0));
     const regionData = {
       name: `${profile.spellName} (${actor?.name ?? "Caster"})`,
       color: profile.templateSpec.color ?? gameObj?.user?.color ?? "#3a7ca5",
@@ -1678,6 +1680,7 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
           casterActorUuid: actor?.uuid ?? null,
           ...anchorMeta,
           isInstantaneous: profile.isInstantaneous,
+          selectiveMaxExclusions,
           created: currentWorldTime,
           duration: profile.durationSeconds,
           expiresAtWorldTime: profile.durationSeconds === null ? null : currentWorldTime + profile.durationSeconds,
@@ -1749,6 +1752,76 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
     }
 
     return { cancelled: false, tokens: captured, regionGeometry, regionId, createdRegionDoc };
+  }
+
+  // Optional AbilityTemplate placement path forwarding casterToken & selectiveMaxExclusions
+  const abilityTemplateCls = options.abilityTemplateClass ?? globalThis.pf1?.canvas?.AbilityTemplate;
+  if (
+    profile.templateSpec
+    && !options.skipTemplate
+    && options.useAbilityTemplate === true
+    && typeof abilityTemplateCls?.fromData === "function"
+  ) {
+    const selectiveMaxExclusions = Math.max(0, Math.floor(Number(profile.selectiveMaxExclusions ?? 0) || 0));
+    const templateData = {
+      t: profile.templateSpec.type === "cone"
+        ? "cone"
+        : (profile.templateSpec.type === "line" || profile.templateSpec.type === "ray" ? "ray" : "circle"),
+      distance: profile.templateSpec.distanceFt,
+      x: casterOriginPx?.x ?? 0,
+      y: casterOriginPx?.y ?? 0,
+      fillColor: profile.templateSpec.color ?? gameObj?.user?.color ?? "#3a7ca5",
+      flags: {
+        "pf1-next": {
+          spellId: profile.spellId,
+          spellName: profile.spellName,
+          casterActorUuid: actor?.uuid ?? null,
+          selectiveMaxExclusions,
+        },
+      },
+    };
+    const template = abilityTemplateCls.fromData(templateData, {
+      action: options.action,
+      casterToken,
+      selectiveMaxExclusions,
+    });
+    if (template && typeof template.drawPreview === "function") {
+      let placed;
+      try {
+        placed = await template.drawPreview(options.event ?? null);
+      }
+      catch {
+        return { cancelled: true, tokens: [], regionGeometry: null, regionId: null };
+      }
+      if (placed === false || placed === null) {
+        return { cancelled: true, tokens: [], regionGeometry: null, regionId: null };
+      }
+      const doc = placed?.document ?? placed;
+      const excludedIds = Array.isArray(doc?.flags?.["pf1-next"]?.selectiveExcludedIds)
+        ? doc.flags["pf1-next"].selectiveExcludedIds.map(String)
+        : [];
+      const excludedSet = new Set(excludedIds);
+      const hasExplicit = Array.isArray(options.targets);
+      const rawCap = hasExplicit ? options.targets : Array.from(gameObj?.user?.targets ?? []);
+      const secretDisp = globalThis.CONST?.TOKEN_DISPOSITIONS?.SECRET ?? -2;
+      const filteredTokens = rawCap.filter((t) => {
+        if (!t) return false;
+        const tid = String(t.document?.id ?? t.id ?? "");
+        if (tid && excludedSet.has(tid)) return false;
+        if (!hasExplicit && !isGM && (t.document?.hidden === true || t.document?.disposition === secretDisp)) {
+          return false;
+        }
+        return true;
+      });
+      return {
+        cancelled: false,
+        tokens: filteredTokens,
+        regionGeometry: null,
+        regionId: null,
+        template: placed,
+        selectiveExcludedIds: excludedIds,
+      };
+    }
   }
 
   // Fallback: explicit `options.targets` or current `game.user.targets`

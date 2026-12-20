@@ -45,5 +45,29 @@ export * from "./apps/metamagic-drawer";
 export * from "./apps/build-inspector";
 export * from "./apps/party-monitor";
 export * from "./apps/character-builder";
+export * from "./apps/content-resolver";
+export * from "./apps/actor-builder-commit-service";
+export * from "./history/resource-history-engine";
+export * from "./sheets/play-mode-helpers";
+export {
+  REST_8H_DURATION_SECONDS,
+  LAST_PREPARED_SPELLS_FLAG,
+  normalizePreparedSpellsSnapshot,
+  snapshotPreparedSpells,
+  buildNonClobberingPreparedSpellsFlagUpdate,
+  planKeepYesterdaysPreparations,
+  buildSmartRestSummary,
+  type ActorItemLike,
+  type ActorSnapshotLike,
+  type ExpendedSpellSlotEntry,
+  type DepletedDailyItemEntry,
+  type ExpiringRestBuffEntry,
+  type SmartRestSummary,
+  type PreparedSpellEntry,
+  type LastPreparedSpellsSnapshot,
+  type PreparedSpellItemUpdate,
+  type CappedPreparationEntry,
+  type KeepPreparationsPlan,
+} from "./apps/smart-rest-helpers";
 export * from "./canvas/tactical-overlays";
 export * from "./foundry-bindings";

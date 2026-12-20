@@ -55,7 +55,13 @@
           </label>
           <label class="checkbox skill-as" data-tooltip="{{localize "PF1AS.Skill.AlwaysShowTooltip"}}">
             <abbr>{{localize "PF1AS.Skill.AlwaysShow"}}</abbr>
-            <input type="checkbox" class="altsheet-skill-checkbox" data-action="toggleAltConfig" data-altsheet-config-path="skills.{{skill.fullIdentifier}}.as" {{checked skill.alwaysShown}} {{disabled (not @root.edit)}} />
+            {{#if @root.edit}}
+              <input type="checkbox" class="altsheet-skill-checkbox" data-action="toggleAltConfig" data-altsheet-config-path="skills.{{skill.fullIdentifier}}.as" {{checked skill.alwaysShown}} />
+            {{else}}
+              <button type="button" class="pf1alt-skill-pin-btn{{#if skill.alwaysShown}} is-pinned{{/if}}" {{#if @root.editable}}data-action="playToggleSkillPin" data-skill="{{skill.fullIdentifier}}"{{else}}disabled{{/if}} aria-pressed="{{#if skill.alwaysShown}}true{{else}}false{{/if}}" aria-label="Pin {{skill.displayName}} to Summary">
+                <i class="fa-solid fa-thumbtack" aria-hidden="true"></i>
+              </button>
+            {{/if}}
           </label>
           <div class="controls">
             {{#if @root.edit}}

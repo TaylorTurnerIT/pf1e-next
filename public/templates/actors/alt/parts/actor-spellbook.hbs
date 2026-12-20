@@ -102,9 +102,15 @@
                     <i class="fa-solid fa-circle-check"></i>
                   </a>
                 {{else}}
+                  {{#if @root.editable}}
+                    <a class="item-control pf1alt-prepare-dec" data-action="playAdjustPrepare" data-item-id="{{item.id}}" data-delta="-1" role="button" tabindex="0" aria-label="Decrease prepared {{item.name}}"><i class="fa-solid fa-minus"></i></a>
+                  {{/if}}
                   <span class="text-box wheel-adjust" data-for="item.{{item.id}}" data-path="system.preparation.value" data-wheel-step="1" data-min="0" data-dtype="Number">{{item.system.preparation.value}}</span>
                   <span class="sep"> / </span>
                   <span class="text-box wheel-adjust" data-for="item.{{item.id}}" data-path="system.preparation.max" data-wheel-step="1" data-min="0" data-dtype="Number">{{item.system.preparation.max}}</span>
+                  {{#if @root.editable}}
+                    <a class="item-control pf1alt-prepare-inc" data-action="playAdjustPrepare" data-item-id="{{item.id}}" data-delta="1" role="button" tabindex="0" aria-label="Increase prepared {{item.name}}"><i class="fa-solid fa-plus"></i></a>
+                  {{/if}}
                 {{/if}}
               </div>
 

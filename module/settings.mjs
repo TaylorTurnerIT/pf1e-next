@@ -979,6 +979,19 @@ export function registerSystemSettings() {
   });
 
   /**
+   * Private GM-only NPC combat & resource undo/redo history stored strictly in client
+   * `window.localStorage` (`scope: "client"`, Master Spec v2.5 L7.1) so Foundry VTT
+   * NEVER writes NPC history, buff names, or hidden combat deltas to the world DB
+   * or replicates them over WebSockets to player clients.
+   */
+  game.settings.register(PF1CONST.SYSTEM_ID, "gmNpcResourceHistory", {
+    scope: "client",
+    config: false,
+    type: new fields.ObjectField({ initial: {} }),
+    default: {},
+  });
+
+  /**
    * Optional table privacy toggle (Master Spec v2.5 L7.1): allows GMs to disable
    * automatic HP/condition document mutations on hidden/SECRET targets so even ordinary
    * Foundry actor updates stay off the wire until applied manually.

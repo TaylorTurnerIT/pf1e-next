@@ -38,7 +38,7 @@
     </ul>
 
     {{#if pf1Next.modifierPopover}}
-      <div class="pf1alt-next-summary-popover">
+      <div class="pf1alt-next-summary-popover"{{#if pf1Next.modifierPopoverPosition}} data-anchored="true" style="position: fixed; left: {{pf1Next.modifierPopoverPosition.left}}px; top: {{pf1Next.modifierPopoverPosition.top}}px; max-width: {{pf1Next.modifierPopoverPosition.maxWidth}}px; z-index: 60;"{{/if}}>
         {{> "systems/pf1-next/templates/ux-next/modifier-popover.hbs" pf1Next.modifierPopover}}
       </div>
     {{/if}}

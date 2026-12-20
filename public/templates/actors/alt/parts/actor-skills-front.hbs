@@ -22,6 +22,17 @@
           <span class="value">{{system.attributes.acp.skill}}</span>
         </div>
       </li>
+      {{#if (eq altSheet.links.mode "familiar")}}
+        <li class="flexrow pf1alt-familiar-master-row" style="align-items: center; gap: 6px; margin-top: 4px;">
+          <label for="pf1alt-familiar-master-{{@root.document.id}}">Familiar Master</label>
+          <select id="pf1alt-familiar-master-{{@root.document.id}}" data-familiar-master="true" {{disabled (not @root.editable)}}>
+            <option value="">— None —</option>
+            {{#each pf1Next.familiarMasterOptions as |master|}}
+              <option value="{{master.id}}" {{#if (eq master.id @root.pf1Next.masterActorId)}}selected{{/if}}>{{master.name}}</option>
+            {{/each}}
+          </select>
+        </li>
+      {{/if}}
     </ol>
   </div>
 

@@ -1,0 +1,129 @@
+{{! PF1e-Next Per-Character Combat & Resource Undo/Redo Timeline Drawer }}
+{{#if authorized}}
+<section class="pf1-next-resource-history" data-actor-uuid="{{actorUuid}}" data-storage="{{#if isNpc}}gm-only{{else}}pc-flag{{/if}}" aria-label="Resource History">
+  <header class="pf1-rh-header">
+    <div class="pf1-rh-title-block">
+      <h2 class="pf1-rh-title">{{actorName}}</h2>
+      <div class="pf1-rh-meta">
+        <span class="pf1-rh-storage-badge{{#if isNpc}} is-gm-only{{/if}}">{{storageLabel}}</span>
+        <span class="pf1-rh-counter">{{undoCount}}/{{maxEntries}} steps</span>
+      </div>
+    </div>
+
+    <div class="pf1-rh-controls" role="group" aria-label="History Actions">
+      <button
+        type="button"
+        class="pf1-rh-btn"
+        data-action="history-undo"
+        title="{{nextUndoLabel}}"
+        aria-label="{{nextUndoLabel}}"
+        {{#unless canUndo}}disabled{{/unless}}
+      >
+        Undo
+      </button>
+      <button
+        type="button"
+        class="pf1-rh-btn"
+        data-action="history-redo"
+        title="{{nextRedoLabel}}"
+        aria-label="{{nextRedoLabel}}"
+        {{#unless canRedo}}disabled{{/unless}}
+      >
+        Redo
+      </button>
+      <button
+        type="button"
+        class="pf1-rh-btn pf1-rh-btn-danger"
+        data-action="history-clear"
+        title="Clear resource history"
+        aria-label="Clear resource history"
+        {{#unless hasEntries}}disabled{{/unless}}
+      >
+        Clear
+      </button>
+    </div>
+  </header>
+
+  {{#if hasWarning}}
+    <div class="pf1-rh-warning" role="alert">
+      <span class="pf1-rh-warning-text">{{lastWarning}}</span>
+      <button
+        type="button"
+        class="pf1-rh-dismiss-btn"
+        data-action="history-dismiss-warning"
+        aria-label="Dismiss drift warning"
+      >
+        ×
+      </button>
+    </div>
+  {{/if}}
+
+  {{#if hasEntries}}
+    <div class="pf1-rh-timeline">
+      {{#if hasRedoEntries}}
+        <section class="pf1-rh-section" aria-label="Redo Stack">
+          <h3 class="pf1-rh-section-heading">Undone (Redo) · {{redoCount}}</h3>
+          <ol class="pf1-rh-list" role="list">
+            {{#each redoEntries}}
+              <li class="pf1-rh-row is-redo{{#if isTop}} is-top{{/if}}" data-entry-id="{{id}}">
+                <div class="pf1-rh-row-main">
+                  <span class="pf1-rh-row-label">{{label}}</span>
+                  <span class="pf1-rh-row-delta">{{deltaSummary}}</span>
+                </div>
+                <div class="pf1-rh-row-foot">
+                  <span class="pf1-rh-row-meta">
+                    {{#if hasCombatInfo}}{{combatLabel}} · {{/if}}{{userLabel}}{{#if timeLabel}} · {{timeLabel}}{{/if}}
+                  </span>
+                  <button
+                    type="button"
+                    class="pf1-rh-jump-btn"
+                    data-action="history-jump"
+                    data-entry-id="{{id}}"
+                  >
+                    Redo to here
+                  </button>
+                </div>
+              </li>
+            {{/each}}
+          </ol>
+        </section>
+      {{/if}}
+
+      {{#if hasUndoEntries}}
+        <section class="pf1-rh-section" aria-label="Undo Stack">
+          <h3 class="pf1-rh-section-heading">Applied (Undo) · {{undoCount}}</h3>
+          <ol class="pf1-rh-list" role="list">
+            {{#each undoEntries}}
+              <li class="pf1-rh-row is-undo{{#if isTop}} is-top{{/if}}" data-entry-id="{{id}}">
+                <div class="pf1-rh-row-main">
+                  <span class="pf1-rh-row-label">{{label}}</span>
+                  <span class="pf1-rh-row-delta">{{deltaSummary}}</span>
+                </div>
+                <div class="pf1-rh-row-foot">
+                  <span class="pf1-rh-row-meta">
+                    {{#if hasCombatInfo}}{{combatLabel}} · {{/if}}{{userLabel}}{{#if timeLabel}} · {{timeLabel}}{{/if}}
+                  </span>
+                  <button
+                    type="button"
+                    class="pf1-rh-jump-btn"
+                    data-action="history-jump"
+                    data-entry-id="{{id}}"
+                  >
+                    Undo to here
+                  </button>
+                </div>
+              </li>
+            {{/each}}
+          </ol>
+        </section>
+      {{/if}}
+    </div>
+  {{else}}
+    <p class="pf1-rh-empty">No combat or resource changes recorded yet.</p>
+  {{/if}}
+</section>
+{{else}}
+<section class="pf1-next-resource-history is-denied" role="alert">
+  <p class="pf1-rh-denied">{{deniedReason}}</p>
+</section>
+{{/if}}

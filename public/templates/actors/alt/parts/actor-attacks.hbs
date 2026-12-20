@@ -5,6 +5,12 @@
   Original work: foundryvtt-pf1-alt-sheet (GPL-3.0). Modified 2026-12-07.
 --}}
 <section class="tab attacks combat flexcol {{@root.tabs.primary.combat.cssClass}}" data-group="primary" data-tab="combat">
+  {{#if pf1Next.stackingWhisper.hasNewCollisions}}
+    <div class="pf1alt-next-stacking-whisper flexrow" role="status" aria-live="polite" style="align-items: center; justify-content: space-between; gap: 8px; padding: 4px 10px;">
+      <span class="pf1alt-next-stacking-whisper-text">{{pf1Next.stackingWhisper.headline}}</span>
+      <button type="button" class="pf1alt-next-stacking-whisper-dismiss" data-action="dismissStackingWhisper" aria-label="Dismiss stacking notice">×</button>
+    </div>
+  {{/if}}
   {{!-- Row 1: Armor Class | Saving Throws --}}
   <ul class="attributes armor-class flexrow" style="flex: none">
     <li>
@@ -60,20 +66,20 @@
     <div class="pf1alt-combat-stat-group">
       <h3 class="block-header">{{localize "PF1AS.CombatManeuvers"}}</h3>
       <ul class="attributes misc-base flexrow">
-        <li class="attribute cmd" data-attribute="cmd">
+        <li class="attribute cmd {{#if (or (eq @root.pf1Next.inspectedStatKey "cmd") (eq @root.pf1Next.inspectedStatKey "cmd.flatFooted"))}}is-inspected{{/if}}" data-attribute="cmd">
           <h4 class="attribute-name box-title">{{localize "PF1.CMD.Abbr"}} ({{localize "PF1AS.FFShort"}})
             <a class="note-editor small" data-action="openAltNoteEditor" data-for="system.attributes.cmdNotes" data-title="{{localize "PF1.CMD.Notes"}}" role="button" tabindex="0" aria-label="{{localize "PF1.CMD.Notes"}}"><i class="fa-solid fa-edit"></i></a>
           </h4>
           <div class="attribute-value">
-            <span class="large" data-tooltip-extended="cmd.total">{{#if system.config.noManeuvers}}<i class="fa-solid fa-minus"></i>{{else}}{{system.attributes.cmd.total}}{{/if}}</span>
-            <span class="large" data-tooltip-extended="cmd.flatFootedTotal"> ({{#if system.config.noManeuvers}}<i class="fa-solid fa-minus"></i>{{else}}{{system.attributes.cmd.flatFootedTotal}}{{/if}})</span>
+            <span class="large" data-action="inspectStat" data-stat-key="cmd" role="button" tabindex="0" data-tooltip-extended="cmd.total">{{#if system.config.noManeuvers}}<i class="fa-solid fa-minus"></i>{{else}}{{system.attributes.cmd.total}}{{/if}}</span>
+            <span class="large" data-action="inspectStat" data-stat-key="cmd.flatFooted" role="button" tabindex="0" data-tooltip-extended="cmd.flatFootedTotal"> ({{#if system.config.noManeuvers}}<i class="fa-solid fa-minus"></i>{{else}}{{system.attributes.cmd.flatFootedTotal}}{{/if}})</span>
           </div>
         </li>
-        <li class="attribute cmb attack" data-attribute="cmb">
+        <li class="attribute cmb attack {{#if (eq @root.pf1Next.inspectedStatKey "cmb")}}is-inspected{{/if}}" data-attribute="cmb">
           <h4 class="attribute-name box-title">
             <span class="{{#if (and @root.play (not system.config.noManeuvers))}}rollable{{else}}disabled{{/if}}" {{#if (and @root.play (not system.config.noManeuvers))}}data-action="useGenericAttack" role="button" tabindex="0"{{/if}} data-type="cmb" data-range="melee">{{localize "PF1.CMB.Abbr"}}</span>
           </h4>
-          <div class="attribute-value" data-tooltip-extended="cmb">
+          <div class="attribute-value" data-action="inspectStat" data-stat-key="cmb" role="button" tabindex="0" data-tooltip-extended="cmb">
             <span class="large">{{#if system.config.noManeuvers}}<i class="fa-solid fa-minus"></i>{{else}}{{numberFormat system.attributes.cmb.total decimals=0 sign=true}}{{/if}}</span>
           </div>
         </li>
@@ -83,15 +89,15 @@
     <div class="pf1alt-combat-stat-group">
       <h3 class="block-header">{{localize "PF1AS.AttackBonuses"}}</h3>
       <ul class="attributes misc-base flexrow">
-        <li class="attribute attack melee" data-attribute="melee" data-tooltip-extended="generic.attack.melee">
+        <li class="attribute attack melee {{#if (eq @root.pf1Next.inspectedStatKey "melee")}}is-inspected{{/if}}" data-attribute="melee" data-tooltip-extended="generic.attack.melee">
           <h4 class="attribute-name box-title {{#if @root.play}}rollable{{else}}disabled{{/if}}" {{#if @root.play}}data-action="useGenericAttack" role="button" tabindex="0"{{/if}} data-type="weapon" data-range="melee">{{localize "PF1.Melee"}}</h4>
-          <div class="attribute-value">
+          <div class="attribute-value" data-action="inspectStat" data-stat-key="melee" role="button" tabindex="0">
             <span class="large">{{numberFormat genericAttacks.melee.modifier decimals=0 sign=true}}</span>
           </div>
         </li>
-        <li class="attribute attack ranged" data-attribute="ranged" data-tooltip-extended="generic.attack.ranged">
+        <li class="attribute attack ranged {{#if (eq @root.pf1Next.inspectedStatKey "ranged")}}is-inspected{{/if}}" data-attribute="ranged" data-tooltip-extended="generic.attack.ranged">
           <h4 class="attribute-name box-title {{#if @root.play}}rollable{{else}}disabled{{/if}}" {{#if @root.play}}data-action="useGenericAttack" role="button" tabindex="0"{{/if}} data-type="weapon" data-range="ranged">{{localize "PF1.Ranged"}}</h4>
-          <div class="attribute-value">
+          <div class="attribute-value" data-action="inspectStat" data-stat-key="ranged" role="button" tabindex="0">
             <span class="large">{{numberFormat genericAttacks.ranged.modifier decimals=0 sign=true}}</span>
           </div>
         </li>
@@ -101,7 +107,7 @@
 
   {{!-- Click-to-Inspect PF1e-Next Modifier Popover on Combat Tab --}}
   {{#if pf1Next.modifierPopover}}
-    <div class="pf1alt-next-summary-popover">
+    <div class="pf1alt-next-summary-popover"{{#if pf1Next.modifierPopoverPosition}} data-anchored="true" style="position: fixed; left: {{pf1Next.modifierPopoverPosition.left}}px; top: {{pf1Next.modifierPopoverPosition.top}}px; max-width: {{pf1Next.modifierPopoverPosition.maxWidth}}px; z-index: 60;"{{/if}}>
       {{> "systems/pf1-next/templates/ux-next/modifier-popover.hbs" pf1Next.modifierPopover}}
     </div>
   {{/if}}
@@ -115,6 +121,14 @@
       {{#if pf1Next.strikes.strikes.length}}
         {{> "systems/pf1-next/templates/actors/parts/strikes-next.hbs" pf1Next.strikes}}
       {{/if}}
+    </div>
+  {{/if}}
+
+  {{#if (or pf1Next.legacyWeaponsHiddenCount pf1Next.showLegacyWeapons)}}
+    <div class="pf1alt-next-legacy-toggle flexrow" style="justify-content: flex-end; padding: 2px 4px;">
+      <button type="button" class="pf1alt-next-tool" data-action="toggleShowLegacyWeapons" aria-pressed="{{#if pf1Next.showLegacyWeapons}}true{{else}}false{{/if}}">
+        {{#if pf1Next.showLegacyWeapons}}Hide redundant legacy weapons{{else}}Show hidden legacy weapons ({{pf1Next.legacyWeaponsHiddenCount}}){{/if}}
+      </button>
     </div>
   {{/if}}
 

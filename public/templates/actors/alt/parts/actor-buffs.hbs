@@ -4,6 +4,12 @@
   Original work: foundryvtt-pf1-alt-sheet (GPL-3.0). Modified 2026-12-07.
 --}}
 <section class="tab buffs flexcol {{@root.tabs.primary.buffs.cssClass}}" data-group="primary" data-tab="buffs">
+  {{#if pf1Next.stackingWhisper.hasNewCollisions}}
+    <div class="pf1alt-next-stacking-whisper flexrow" role="status" aria-live="polite" style="align-items: center; justify-content: space-between; gap: 8px; padding: 4px 10px;">
+      <span class="pf1alt-next-stacking-whisper-text">{{pf1Next.stackingWhisper.headline}}</span>
+      <button type="button" class="pf1alt-next-stacking-whisper-dismiss" data-action="dismissStackingWhisper" aria-label="Dismiss stacking notice">×</button>
+    </div>
+  {{/if}}
   <div class="flexrow" style="flex-grow: 0;">
     <h2 class="block-header" style="flex: 1; cursor: pointer;" data-action="toggleConditions" role="button" tabindex="0" aria-expanded="{{#if altConditionsExposed}}true{{else}}false{{/if}}">
       {{localize "PF1.ConditionPlural"}}
