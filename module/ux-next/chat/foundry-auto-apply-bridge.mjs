@@ -26,6 +26,7 @@
 import { recordActorResourceChange } from "../../applications/ux-next/alt-resource-history-app.mjs";
 import { extractActorDefenses } from "../../combat-next/target-defense-adapter.ts";
 import { deferAfterLocks, getActorLockKey, isAnyLockHeld, withActorLock } from "../actor-lock.ts";
+import { withExclusiveGmWriter } from "../gm-writer.ts";
 import { isPcActorType } from "../history/resource-history-engine.ts";
 import {
   buildCanonicalOpId,
@@ -37,6 +38,7 @@ import {
   findPersistedGmSnapshot,
   findPersistedGmSpellSnapshot,
   handlePF1NextChatAction,
+  isWorldGmPrivacyEnabled,
   readActorAppliedOps,
   readPrivateAppliedButtons,
   recordPrivateAppliedButtons,
@@ -58,6 +60,11 @@ const VALID_ACTIVE_MODES = new Set(["gm-only", "authenticated-owner"]);
 const PRIVATE_ROLL_MODES = new Set(["gmroll", "blindroll", "selfroll", "secret"]);
 const MISS_STATUSES = new Set(["miss", "fumble", "concealed-miss", "image-pop"]);
 const HIT_STATUSES = new Set(["hit", "crit", "critical", "crit-confirm", "crit-threat"]);
+const DEFAULT_SNAPSHOT_SETTLE_SCHEDULE_MS = Object.freeze([0, 10, 20, 40, 80, 150]);
+const SYNTHETIC_TOKEN_ACTOR_UUID_RE = /^Scene\.([^.]+)\.Token\.([^.]+)\.Actor\.([^.]+)$/;
+const SCENE_TOKEN_UUID_RE = /^Scene\.([^.]+)\.Token\.([^.]+)(?:\.Actor\.([^.]+))?$/;
+const BARE_ACTOR_UUID_RE = /^Actor\.([^.]+)$/;
+const INVISIBLE_OR_VANISH_RE = /\b(?:invisib|vanish)/i;
 
 const gmUndoReceiptStores = new WeakMap();
 
@@ -211,8 +218,32 @@ function resolveAuthenticatedSender(message, runtime) {
 }
 
 /**
- * Resolves an Actor document by explicit UUID (or `Actor.<id>`) using `runtime.fromUuidSync`
- * or `game.actors.get`. Returns `null` if unavailable.
+ * Resolves a token `{ token, actor }` from off-canvas or active scene collections.
+ *
+ * @param {string | null | undefined} sceneId
+ * @param {string | null | undefined} tokenId
+ * @param {any} runtime
+ * @returns {{ token: any, actor: any } | null}
+ */
+function resolveSceneTokenById(sceneId, tokenId, runtime) {
+  if (!sceneId || !tokenId) return null;
+  const sceneDoc = runtime?.game?.scenes?.get?.(sceneId)
+    ?? (runtime?.canvas?.scenes?.get?.(sceneId) ?? null);
+  const tokDoc = sceneDoc?.tokens?.get?.(tokenId)
+    ?? (runtime?.canvas?.scene?.id === sceneId ? runtime?.canvas?.tokens?.get?.(tokenId) : null)
+    ?? null;
+  if (tokDoc && typeof tokDoc === "object") {
+    const tokObj = tokDoc.object ?? tokDoc;
+    const actor = tokObj.actor ?? tokDoc.actor ?? null;
+    return { token: tokObj, actor };
+  }
+  return null;
+}
+
+/**
+ * Resolves an Actor document by explicit UUID (or `Actor.<id>` / synthetic token actor UUID)
+ * using `runtime.fromUuidSync`, `game.scenes`, `canvas.tokens`, or `game.actors.get`.
+ * Returns `null` if unavailable.
  *
  * @param {string | null} actorUuid
  * @param {any} runtime
@@ -231,10 +262,28 @@ function resolveActorByUuid(actorUuid, runtime) {
       }
     }
     catch {
-      // Fall through to game.actors lookup for explicit Actor.<id> UUIDs
+      // Fall through to scene/world actor lookup for explicit UUIDs
     }
   }
-  const actorMatch = /^Actor\.([^.]+)$/.exec(trimmed);
+  const synthMatch = SYNTHETIC_TOKEN_ACTOR_UUID_RE.exec(trimmed);
+  if (synthMatch) {
+    const [, sceneId, tokenId, actorId] = synthMatch;
+    if (typeof lookupUuid === "function") {
+      try {
+        const tokDoc = lookupUuid(`Scene.${sceneId}.Token.${tokenId}`);
+        if (tokDoc?.actor && typeof tokDoc.actor === "object") return tokDoc.actor;
+      }
+      catch {
+        // Fall through to scene lookup
+      }
+    }
+    const fromScene = resolveSceneTokenById(sceneId, tokenId, runtime);
+    if (fromScene?.actor && typeof fromScene.actor === "object") return fromScene.actor;
+    if (actorId && typeof runtime?.game?.actors?.get === "function") {
+      return runtime.game.actors.get(actorId) ?? null;
+    }
+  }
+  const actorMatch = BARE_ACTOR_UUID_RE.exec(trimmed);
   if (actorMatch && typeof runtime?.game?.actors?.get === "function") {
     return runtime.game.actors.get(actorMatch[1]) ?? null;
   }
@@ -242,8 +291,82 @@ function resolveActorByUuid(actorUuid, runtime) {
 }
 
 /**
- * Resolves a target `{ token, actor }` from explicit target references without ever
- * falling back to ambient `game.user.targets` or short-ID world actor collisions.
+ * Resolves the source actor UUID from `message.speaker.{scene, token, actor}`, preserving
+ * unlinked synthetic token actor UUIDs so self-damage guards cannot be bypassed.
+ *
+ * @param {any} message
+ * @param {any} runtime
+ * @returns {string | null}
+ */
+function resolveSpeakerSourceActorUuid(message, runtime) {
+  const speaker = message?.speaker;
+  if (!speaker || typeof speaker !== "object") return null;
+  const sceneId = typeof speaker.scene === "string" && speaker.scene.trim() ? speaker.scene.trim() : null;
+  const tokenId = typeof speaker.token === "string" && speaker.token.trim() ? speaker.token.trim() : null;
+  const actorId = typeof speaker.actor === "string" && speaker.actor.trim() ? speaker.actor.trim() : null;
+
+  if (sceneId && tokenId) {
+    const fromScene = resolveSceneTokenById(sceneId, tokenId, runtime);
+    if (fromScene?.actor) {
+      if (typeof fromScene.actor.uuid === "string" && fromScene.actor.uuid.trim()) {
+        return fromScene.actor.uuid.trim();
+      }
+      const resolvedActorId = typeof fromScene.actor.id === "string" && fromScene.actor.id.trim()
+        ? fromScene.actor.id.trim()
+        : actorId;
+      if (resolvedActorId) {
+        return `Scene.${sceneId}.Token.${tokenId}.Actor.${resolvedActorId}`;
+      }
+    }
+    const lookupUuid = runtime?.fromUuidSync ?? globalThis.fromUuidSync;
+    if (typeof lookupUuid === "function") {
+      try {
+        const tokDoc = lookupUuid(`Scene.${sceneId}.Token.${tokenId}`);
+        const tokActor = tokDoc?.actor ?? null;
+        if (tokActor && typeof tokActor.uuid === "string" && tokActor.uuid.trim()) {
+          return tokActor.uuid.trim();
+        }
+        const resolvedActorId = typeof tokActor?.id === "string" && tokActor.id.trim()
+          ? tokActor.id.trim()
+          : actorId;
+        if (resolvedActorId) {
+          return `Scene.${sceneId}.Token.${tokenId}.Actor.${resolvedActorId}`;
+        }
+      }
+      catch {
+        // Fall through to deterministic synthetic UUID
+      }
+    }
+    if (actorId) {
+      return `Scene.${sceneId}.Token.${tokenId}.Actor.${actorId}`;
+    }
+  }
+  else if (tokenId) {
+    const tok = runtime?.canvas?.tokens?.get?.(tokenId)
+      ?? (Array.isArray(runtime?.canvas?.tokens?.placeables)
+        ? runtime.canvas.tokens.placeables.find((t) => t?.id === tokenId || t?.document?.id === tokenId)
+        : null);
+    if (tok?.actor) {
+      if (typeof tok.actor.uuid === "string" && tok.actor.uuid.trim()) {
+        return tok.actor.uuid.trim();
+      }
+      const resolvedSceneId = tok.document?.parent?.id ?? runtime?.canvas?.scene?.id ?? null;
+      const resolvedActorId = typeof tok.actor.id === "string" && tok.actor.id.trim()
+        ? tok.actor.id.trim()
+        : actorId;
+      if (resolvedSceneId && resolvedActorId) {
+        return `Scene.${resolvedSceneId}.Token.${tokenId}.Actor.${resolvedActorId}`;
+      }
+    }
+  }
+
+  return actorId ? `Actor.${actorId}` : null;
+}
+
+/**
+ * Resolves a target `{ token, actor }` from explicit target references (including off-canvas
+ * `game.scenes` tokens) without ever falling back to ambient `game.user.targets` or
+ * short-ID world actor collisions.
  *
  * @param {string | null} targetId
  * @param {string | null} targetUuid
@@ -253,10 +376,40 @@ function resolveActorByUuid(actorUuid, runtime) {
 function resolveExplicitTarget(targetId, targetUuid, runtime) {
   const fromSerializer = resolveTokenByRef(targetId ?? null, targetUuid ?? null, runtime);
   if (fromSerializer?.actor) {
+    // When `fromUuidSync` returns an Actor directly for a synthetic token actor UUID,
+    // `resolveTokenByRef` yields `{ token: actor, actor }`; recover the real TokenDocument
+    // from `game.scenes` so Zero-Wire flags (`hidden`, `disposition`, `isVisible`, `observed`) are not masked.
+    if ((!fromSerializer.token || fromSerializer.token === fromSerializer.actor) && typeof targetUuid === "string" && targetUuid.trim().length > 0) {
+      const sceneMatch = SCENE_TOKEN_UUID_RE.exec(targetUuid.trim());
+      if (sceneMatch) {
+        const fromScene = resolveSceneTokenById(sceneMatch[1], sceneMatch[2], runtime);
+        if (fromScene?.token && fromScene.token !== fromSerializer.actor) {
+          return { token: fromScene.token, actor: fromScene.actor ?? fromSerializer.actor };
+        }
+      }
+    }
     return fromSerializer;
   }
   if (typeof targetUuid === "string" && targetUuid.trim().length > 0) {
-    const actor = resolveActorByUuid(targetUuid.trim(), runtime);
+    const trimmed = targetUuid.trim();
+    const sceneMatch = SCENE_TOKEN_UUID_RE.exec(trimmed);
+    if (sceneMatch) {
+      const [, sceneId, tokenId, actorId] = sceneMatch;
+      const fromScene = resolveSceneTokenById(sceneId, tokenId, runtime);
+      if (fromScene?.actor) {
+        return fromScene;
+      }
+      if (fromScene?.token) {
+        const linkedActorId = fromScene.token.actorId ?? fromScene.token.document?.actorId ?? actorId ?? null;
+        const linkedActor = linkedActorId && typeof runtime?.game?.actors?.get === "function"
+          ? runtime.game.actors.get(linkedActorId) ?? null
+          : null;
+        if (linkedActor) {
+          return { token: fromScene.token, actor: linkedActor };
+        }
+      }
+    }
+    const actor = resolveActorByUuid(trimmed, runtime);
     if (actor && (typeof actor.applyDamage === "function" || typeof actor.update === "function")) {
       return { token: null, actor };
     }
@@ -294,6 +447,34 @@ function isSourceActorOwnedBySender(sourceActor, senderId, senderUser, runtime) 
 }
 
 /**
+ * Normalizes `message.whisper` across arrays, `Set` instances, generic iterables, and non-empty strings.
+ *
+ * @param {unknown} rawWhisper
+ * @returns {boolean}
+ */
+function hasWhisperRecipients(rawWhisper) {
+  if (!rawWhisper) return false;
+  if (typeof rawWhisper === "string") {
+    return rawWhisper.trim().length > 0;
+  }
+  if (Array.isArray(rawWhisper)) {
+    return rawWhisper.length > 0;
+  }
+  if (rawWhisper instanceof Set) {
+    return rawWhisper.size > 0;
+  }
+  if (typeof rawWhisper === "object" && typeof rawWhisper[Symbol.iterator] === "function") {
+    for (const entry of rawWhisper) {
+      if (entry !== undefined && entry !== null && String(entry).trim().length > 0) {
+        return true;
+      }
+    }
+    return false;
+  }
+  return false;
+}
+
+/**
  * Resolves message-level roll privacy (`rollMode`, `isBlind`, `isSecret`).
  *
  * @param {any} message
@@ -302,7 +483,7 @@ function isSourceActorOwnedBySender(sourceActor, senderId, senderUser, runtime) 
  */
 function resolveMessageRollPrivacy(message, pf1Flags) {
   const isBlind = message?.blind === true || pf1Flags?.isBlind === true;
-  const isWhispered = Array.isArray(message?.whisper) && message.whisper.length > 0;
+  const isWhispered = hasWhisperRecipients(message?.whisper);
   const rawRollMode = message?.flags?.core?.rollMode
     ?? message?.rollMode
     ?? pf1Flags?.rollMode
@@ -570,18 +751,26 @@ export function extractAutoApplyCandidates(message, runtime = globalThis) {
   if (pf1Flags.ammoCommitPending === true || pf1Flags.ammoCommitFailed === true) return [];
   if (pf1Flags.captureUnavailable === true) return [];
 
+  const sender = resolveAuthenticatedSender(message, runtime);
+  const refuseInlineResolution = pf1Flags.gmPrivacyMode === true
+    || (!sender.isGM && isWorldGmPrivacyEnabled(runtime));
   const rollPrivacy = resolveMessageRollPrivacy(message, pf1Flags);
   const combat = runtime?.game?.combat;
   const round = typeof combat?.round === "number" && Number.isFinite(combat.round) ? Math.trunc(combat.round) : null;
   const turn = typeof combat?.turn === "number" && Number.isFinite(combat.turn) ? Math.trunc(combat.turn) : null;
 
+  const speakerTokenId = typeof message?.speaker?.token === "string" && message.speaker.token.trim()
+    ? message.speaker.token.trim()
+    : null;
   const candidates = [];
 
   if (cardType === "strike-attack") {
     const persisted = findPersistedGmSnapshot(messageId, runtime);
     const resolution = (persisted?.resolution && typeof persisted.resolution === "object")
       ? persisted.resolution
-      : (pf1Flags.resolution && typeof pf1Flags.resolution === "object" ? pf1Flags.resolution : null);
+      : (!refuseInlineResolution && pf1Flags.resolution && typeof pf1Flags.resolution === "object"
+          ? pf1Flags.resolution
+          : null);
     if (!resolution) return [];
 
     const targetTokenId = typeof pf1Flags.targetTokenId === "string" && pf1Flags.targetTokenId.trim()
@@ -596,7 +785,7 @@ export function extractAutoApplyCandidates(message, runtime = globalThis) {
 
     const sourceActorUuid = typeof pf1Flags.attackerActorUuid === "string" && pf1Flags.attackerActorUuid.trim()
       ? pf1Flags.attackerActorUuid.trim()
-      : (message?.speaker?.actor ? `Actor.${message.speaker.actor}` : null);
+      : resolveSpeakerSourceActorUuid(message, runtime);
 
     const resolvedTarget = resolveExplicitTarget(targetTokenId, targetTokenUuid, runtime);
     const targetActor = resolvedTarget?.actor ?? null;
@@ -633,6 +822,7 @@ export function extractAutoApplyCandidates(message, runtime = globalThis) {
         isClustered: true,
         hitIndex: 0,
         sourceActorUuid,
+        sourceSpeakerTokenId: speakerTokenId,
         targetActorUuid,
         targetActor,
         targetToken,
@@ -683,6 +873,7 @@ export function extractAutoApplyCandidates(message, runtime = globalThis) {
         isClustered: false,
         hitIndex,
         sourceActorUuid,
+        sourceSpeakerTokenId: speakerTokenId,
         targetActorUuid,
         targetActor,
         targetToken,
@@ -714,7 +905,9 @@ export function extractAutoApplyCandidates(message, runtime = globalThis) {
   const persistedSpell = findPersistedGmSpellSnapshot(messageId, runtime);
   const spellResolution = (persistedSpell && typeof persistedSpell === "object")
     ? persistedSpell
-    : (pf1Flags.resolution && typeof pf1Flags.resolution === "object" ? pf1Flags.resolution : null);
+    : (!refuseInlineResolution && pf1Flags.resolution && typeof pf1Flags.resolution === "object"
+        ? pf1Flags.resolution
+        : null);
   if (!spellResolution || spellResolution.blocked === true) return [];
 
   const outcomes = Array.isArray(spellResolution.outcomes) ? spellResolution.outcomes : [];
@@ -724,11 +917,17 @@ export function extractAutoApplyCandidates(message, runtime = globalThis) {
   if (typeof pf1Flags.casterActorUuid === "string" && pf1Flags.casterActorUuid.trim()) {
     sourceActorUuid = pf1Flags.casterActorUuid.trim();
   }
-  else if (typeof spellResolution.caster?.id === "string" && spellResolution.caster.id.trim()) {
-    sourceActorUuid = `Actor.${spellResolution.caster.id.trim()}`;
+  else if (typeof spellResolution.caster?.uuid === "string" && spellResolution.caster.uuid.trim()) {
+    sourceActorUuid = spellResolution.caster.uuid.trim();
   }
-  else if (message?.speaker?.actor) {
-    sourceActorUuid = `Actor.${message.speaker.actor}`;
+  else {
+    const fromSpeaker = resolveSpeakerSourceActorUuid(message, runtime);
+    if (fromSpeaker) {
+      sourceActorUuid = fromSpeaker;
+    }
+    else if (typeof spellResolution.caster?.id === "string" && spellResolution.caster.id.trim()) {
+      sourceActorUuid = `Actor.${spellResolution.caster.id.trim()}`;
+    }
   }
   const spellName = typeof spellResolution.spellName === "string" && spellResolution.spellName.trim()
     ? spellResolution.spellName.trim()
@@ -777,6 +976,7 @@ export function extractAutoApplyCandidates(message, runtime = globalThis) {
       isClustered: false,
       hitIndex: i,
       sourceActorUuid,
+      sourceSpeakerTokenId: speakerTokenId,
       targetActorUuid,
       targetActor,
       targetToken,
@@ -820,15 +1020,28 @@ export function extractAutoApplyCandidates(message, runtime = globalThis) {
  * @returns {boolean}
  */
 function isActorOrTokenInvisible(tok, tokDoc, actor) {
-  if (tok?.invisible === true || tokDoc?.invisible === true) return true;
+  if (
+    tok?.invisible === true
+    || tokDoc?.invisible === true
+    || tok?.visible === false
+    || tokDoc?.visible === false
+    || tok?.isVisible === false
+    || tokDoc?.isVisible === false
+    || tok?.observed === false
+    || tokDoc?.observed === false
+    || tok?.isObserved === false
+    || tokDoc?.isObserved === false
+  ) {
+    return true;
+  }
   const statuses = actor?.statuses;
   if (statuses instanceof Set || (statuses && typeof statuses.has === "function")) {
-    if (statuses.has("invisible") || statuses.has("invisibility")) return true;
+    if (statuses.has("invisible") || statuses.has("invisibility") || statuses.has("vanish")) return true;
   }
   else if (Array.isArray(statuses)) {
     if (statuses.some((s) => {
       const n = String(s ?? "").trim().toLowerCase();
-      return n === "invisible" || n === "invisibility";
+      return n === "invisible" || n === "invisibility" || n === "vanish";
     })) {
       return true;
     }
@@ -838,16 +1051,17 @@ function isActorOrTokenInvisible(tok, tokDoc, actor) {
   if (actor?.effects) {
     for (const eff of actor.effects) {
       if (!eff || eff.disabled === true) continue;
-      if (eff.statuses && typeof eff.statuses.has === "function" && (eff.statuses.has("invisible") || eff.statuses.has("invisibility"))) {
+      if (eff.statuses && typeof eff.statuses.has === "function" && (eff.statuses.has("invisible") || eff.statuses.has("invisibility") || eff.statuses.has("vanish"))) {
         return true;
       }
-      if (/\binvisib/i.test(String(eff.name ?? eff.label ?? ""))) return true;
+      if (INVISIBLE_OR_VANISH_RE.test(String(eff.name ?? eff.label ?? ""))) return true;
     }
   }
   if (actor?.items) {
     for (const item of actor.items) {
-      if (!item || item.type !== "buff" || item.system?.active !== true) continue;
-      if (/\binvisib/i.test(String(item.name ?? ""))) return true;
+      const isBuffActive = item?.system?.active === true || item?.active === true;
+      if (!item || item.type !== "buff" || !isBuffActive) continue;
+      if (INVISIBLE_OR_VANISH_RE.test(String(item.name ?? ""))) return true;
     }
   }
   return false;
@@ -863,9 +1077,16 @@ function isActorOrTokenInvisible(tok, tokDoc, actor) {
  */
 function buildTargetContext(candidate, sender, runtime) {
   const senderId = sender?.senderId ?? null;
-  const tok = candidate.targetToken;
-  const tokDoc = tok?.document ?? tok;
   const actor = candidate.targetActor;
+  let tok = candidate.targetToken;
+  if ((!tok || tok === actor) && typeof candidate.targetTokenUuid === "string") {
+    const sceneMatch = SCENE_TOKEN_UUID_RE.exec(candidate.targetTokenUuid.trim());
+    if (sceneMatch) {
+      const sceneTok = resolveSceneTokenById(sceneMatch[1], sceneMatch[2], runtime)?.token ?? null;
+      if (sceneTok) tok = sceneTok;
+    }
+  }
+  const tokDoc = tok?.document ?? tok;
   const meta = candidate.targetMeta ?? {};
 
   const rawDisposition = tokDoc?.disposition
@@ -1052,14 +1273,75 @@ async function persistPublicPcCardReceipt(message, receiptKey, buttonKey, undoRe
 }
 
 /**
+ * Waits in bounded steps (sync -> microtask -> macrotask backoff schedule) until `check()`
+ * returns truthy or the schedule expires.
+ *
+ * @param {() => boolean} check
+ * @param {readonly number[] | undefined} scheduleOverride
+ * @returns {Promise<boolean>}
+ */
+async function waitForGmSnapshot(check, scheduleOverride) {
+  if (check()) return true;
+  await Promise.resolve();
+  if (check()) return true;
+
+  const schedule = Array.isArray(scheduleOverride)
+    ? scheduleOverride
+    : DEFAULT_SNAPSHOT_SETTLE_SCHEDULE_MS;
+  for (const rawDelay of schedule) {
+    const delayMs = Number(rawDelay);
+    const waitMs = Number.isFinite(delayMs) && delayMs >= 0 ? delayMs : 0;
+    await new Promise((resolve) => {
+      setTimeout(resolve, waitMs);
+    });
+    if (check()) return true;
+  }
+  return check();
+}
+
+/**
+ * Matches a bare `Actor.<id>` source UUID against a synthetic token target UUID/actor ID
+ * when the card did not pin the caster to a different token.
+ *
+ * @param {Record<string, any>} candidate
+ * @returns {string | null}
+ */
+function resolveEffectiveSourceActorUuidForSelfGuard(candidate) {
+  const sourceUuid = candidate?.sourceActorUuid ?? null;
+  const targetUuid = candidate?.targetActorUuid ?? null;
+  if (!sourceUuid || !targetUuid || sourceUuid === targetUuid) return sourceUuid;
+
+  const bareSourceMatch = BARE_ACTOR_UUID_RE.exec(sourceUuid);
+  if (!bareSourceMatch) return sourceUuid;
+
+  // If speaker explicitly named a different token, do not treat two distinct unlinked tokens as self-damage.
+  if (candidate.sourceSpeakerTokenId && candidate.targetTokenId && candidate.sourceSpeakerTokenId !== candidate.targetTokenId) {
+    return sourceUuid;
+  }
+
+  const sourceActorId = bareSourceMatch[1];
+
+  const synthTargetMatch = SYNTHETIC_TOKEN_ACTOR_UUID_RE.exec(targetUuid);
+  if (synthTargetMatch && synthTargetMatch[3] === sourceActorId) {
+    return targetUuid;
+  }
+  const isUnpinnedOrSameToken = !candidate.sourceSpeakerTokenId
+    || (candidate.targetTokenId && candidate.sourceSpeakerTokenId === candidate.targetTokenId);
+  if (typeof candidate.targetActor?.id === "string" && candidate.targetActor.id.trim() === sourceActorId && isUnpinnedOrSameToken) {
+    return targetUuid;
+  }
+  return sourceUuid;
+}
+
+/**
  * Evaluates and executes auto-apply for a single newly created Foundry `ChatMessage`.
- * Fail-closed across mode, primary GM authority, sender auth, Zero-Wire privacy,
- * self-damage confirmation, and receipt idempotency.
+ * Fail-closed across mode, primary GM authority, exclusive single-tab GM writer lock,
+ * sender auth, Zero-Wire privacy, self-damage confirmation, and receipt idempotency.
  *
  * @param {any} message
  * @param {any} [runtime=globalThis]
  * @param {object} [options={}]
- * @returns {Promise<{ processed: boolean, applied: number, skipped: number, decisions: Array<object>, audits: Array<object> }>}
+ * @returns {Promise<{ processed: boolean, skippedReason?: string, applied: number, skipped: number, decisions: Array<object>, audits: Array<object> }>}
  */
 export async function processAutoApplyChatMessage(message, runtime = globalThis, options = {}) {
   const emptyResult = { processed: false, applied: 0, skipped: 0, decisions: [], audits: [] };
@@ -1083,305 +1365,347 @@ export async function processAutoApplyChatMessage(message, runtime = globalThis,
     return emptyResult;
   }
 
-  const sender = resolveAuthenticatedSender(message, runtime);
+  // 3. Single-tab exclusive GM writer lock (prevents two browser tabs on the same GM user from racing)
+  const exec = await withExclusiveGmWriter(runtime, async () => {
+    const sender = resolveAuthenticatedSender(message, runtime);
+    const requireAuthoritativeSnapshot = pf1Flags.gmPrivacyMode === true
+      || (!sender.isGM && isWorldGmPrivacyEnabled(runtime));
 
-  // Live `gmPrivacyMode: true` cards omit public `pf1Flags.resolution`; wait for or trigger
-  // authoritative GM snapshot capture before extracting candidates.
-  if (pf1Flags.gmPrivacyMode === true && !pf1Flags.resolution) {
-    const isSelfAuthor = Boolean(
-      sender.senderId && runtime?.game?.user?.id && sender.senderId === runtime.game.user.id,
-    );
-    if (pf1Flags.type === "strike-attack" && !findPersistedGmSnapshot(messageId, runtime)?.resolution) {
-      if (isSelfAuthor) {
-        await Promise.resolve();
-      }
-      else {
-        try {
-          await captureGmAttackSnapshotOnCreate(message, runtime);
+    // Live `gmPrivacyMode: true` cards (and ALL non-GM cards under active world GM privacy)
+    // must use authoritative GM snapshot capture instead of untrusted inline `pf1Flags.resolution`.
+    if (requireAuthoritativeSnapshot && (!pf1Flags.resolution || !sender.isGM)) {
+      const isSelfAuthor = Boolean(
+        sender.senderId && runtime?.game?.user?.id && sender.senderId === runtime.game.user.id,
+      );
+      if (pf1Flags.type === "strike-attack" && !findPersistedGmSnapshot(messageId, runtime)?.resolution) {
+        if (isSelfAuthor) {
+          await waitForGmSnapshot(
+            () => Boolean(findPersistedGmSnapshot(messageId, runtime)?.resolution),
+            options.snapshotSettleScheduleMs,
+          );
         }
-        catch {
-          // Non-fatal; extractAutoApplyCandidates re-checks snapshot cache cleanly
+        else {
+          try {
+            await captureGmAttackSnapshotOnCreate(message, runtime);
+          }
+          catch {
+            // Non-fatal; extractAutoApplyCandidates re-checks snapshot cache cleanly
+          }
+        }
+      }
+      else if (pf1Flags.type === "spell-cast" && !findPersistedGmSpellSnapshot(messageId, runtime)) {
+        if (isSelfAuthor) {
+          await waitForGmSnapshot(
+            () => Boolean(findPersistedGmSpellSnapshot(messageId, runtime)),
+            options.snapshotSettleScheduleMs,
+          );
+        }
+        else {
+          try {
+            await captureGmSpellSnapshotOnCreate(message, runtime);
+          }
+          catch {
+            // Non-fatal; extractAutoApplyCandidates re-checks snapshot cache cleanly
+          }
         }
       }
     }
-    else if (pf1Flags.type === "spell-cast" && !findPersistedGmSpellSnapshot(messageId, runtime)) {
-      if (isSelfAuthor) {
-        await Promise.resolve();
-      }
-      else {
-        try {
-          await captureGmSpellSnapshotOnCreate(message, runtime);
-        }
-        catch {
-          // Non-fatal; extractAutoApplyCandidates re-checks snapshot cache cleanly
-        }
-      }
+
+    const candidates = extractAutoApplyCandidates(message, runtime);
+    if (candidates.length === 0) {
+      return emptyResult;
     }
-  }
 
-  const candidates = extractAutoApplyCandidates(message, runtime);
-  if (candidates.length === 0) {
-    return emptyResult;
-  }
+    const ledger = options.ledger instanceof AutoApplyReceiptLedger
+      ? options.ledger
+      : new AutoApplyReceiptLedger();
+    const allowHiddenTargetMutation = readAllowHiddenTargetMutation(runtime);
+    const cardTimestamp = typeof message.timestamp === "number" && Number.isFinite(message.timestamp) && message.timestamp > 0
+      ? Math.trunc(message.timestamp)
+      : Date.now();
+    const undoStore = getGmUndoReceiptMap(runtime);
 
-  const ledger = options.ledger instanceof AutoApplyReceiptLedger
-    ? options.ledger
-    : new AutoApplyReceiptLedger();
-  const allowHiddenTargetMutation = readAllowHiddenTargetMutation(runtime);
-  const cardTimestamp = typeof message.timestamp === "number" && Number.isFinite(message.timestamp) && message.timestamp > 0
-    ? Math.trunc(message.timestamp)
-    : Date.now();
-  const undoStore = getGmUndoReceiptMap(runtime);
+    let applied = 0;
+    let skipped = 0;
+    const decisions = [];
+    const audits = [];
 
-  let applied = 0;
-  let skipped = 0;
-  const decisions = [];
-  const audits = [];
+    for (const candidate of candidates) {
+      const targetActor = candidate.targetActor;
+      const targetStorageKey = String(targetActor?.uuid ?? targetActor?.id ?? candidate.targetActorUuid ?? "unknown");
+      const targetContext = buildTargetContext(candidate, sender, runtime);
+      const sourceActor = resolveActorByUuid(candidate.sourceActorUuid, runtime);
+      const isOwnedBySender = isSourceActorOwnedBySender(sourceActor, sender.senderId, sender.senderUser, runtime);
+      const effectiveSourceActorUuid = resolveEffectiveSourceActorUuidForSelfGuard(candidate);
 
-  for (const candidate of candidates) {
-    const targetActor = candidate.targetActor;
-    const targetStorageKey = String(targetActor?.uuid ?? targetActor?.id ?? candidate.targetActorUuid ?? "unknown");
-    const targetContext = buildTargetContext(candidate, sender, runtime);
-    const sourceActor = resolveActorByUuid(candidate.sourceActorUuid, runtime);
-    const isOwnedBySender = isSourceActorOwnedBySender(sourceActor, sender.senderId, sender.senderUser, runtime);
+      const isSpellCard = candidate.cardType === "spell-cast";
+      const isClustered = candidate.isClustered === true;
+      const actionName = isSpellCard ? "pf1-next-apply-target-damage" : "applyDamageNext";
+      const opAttackIndex = (isSpellCard || isClustered) ? null : candidate.hitIndex;
 
-    const isSpellCard = candidate.cardType === "spell-cast";
-    const isClustered = candidate.isClustered === true;
-    const actionName = isSpellCard ? "pf1-next-apply-target-damage" : "applyDamageNext";
-    const opAttackIndex = (isSpellCard || isClustered) ? null : candidate.hitIndex;
-
-    const receiptKey = buildAutoApplyReceiptKey({
-      messageId,
-      hitIndex: candidate.hitIndex,
-      targetActorUuid: candidate.targetActorUuid,
-    });
-    const buttonKey = buildChatButtonKey({
-      action: actionName,
-      ...(isClustered ? { clustered: "true" } : {}),
-      ...((!isSpellCard && !isClustered) ? { attackIndex: String(candidate.hitIndex) } : {}),
-      targetId: candidate.targetTokenId ?? undefined,
-      targetUuid: candidate.targetTokenUuid ?? candidate.targetActorUuid ?? undefined,
-      ratio: "1",
-    });
-    const opId = buildCanonicalOpId({
-      messageId,
-      semanticAction: "apply-damage",
-      attackIndex: opAttackIndex,
-      targetStorageKey,
-    });
-
-    const targetIsPrivateRoll
-      = candidate.isBlind === true
-        || candidate.isSecret === true
-        || candidate.rollMode === SECRET_VISIBILITY_LEVEL
-        || (typeof candidate.rollMode === "string" && PRIVATE_ROLL_MODES.has(candidate.rollMode));
-    const targetIsHiddenOrSecret
-      = targetContext.hidden === true
-        || targetContext.invisibleToAttacker === true
-        || targetContext.isSecret === true
-        || targetContext.disposition === SECRET_VISIBILITY_LEVEL
-        || (typeof targetContext.disposition === "string" && targetContext.disposition.trim().toLowerCase() === "secret")
-        || targetContext.ownershipLevel === SECRET_VISIBILITY_LEVEL
-        || targetIsPrivateRoll;
-    const isPrivateHistory = targetContext.isNpc === true || targetIsHiddenOrSecret || !isPcActorType(targetContext.actorType);
-
-    // Pre-check persisted receipts across chat card flags, GM private store, and visible actor appliedOps
-    const alreadyPersisted = Boolean(
-      receiptKey
-      && hasPersistedApplyReceipt({
-        message,
+      const receiptKey = buildAutoApplyReceiptKey({
         messageId,
-        receiptKey,
-        buttonKey,
-        opId,
-        cardTimestamp,
-        targetActor,
-        isPrivateHistory,
-        runtime,
-      }),
-    );
-
-    const decision = evaluateAutoApplyEligibility({
-      mode,
-      activeGmIsSelf: true,
-      messageId,
-      sender: {
-        senderId: sender.senderId,
-        isGM: sender.isGM,
-      },
-      sourceActor: {
-        actorUuid: candidate.sourceActorUuid,
-        isOwnedBySender,
-      },
-      target: targetContext,
-      roll: {
-        hit: candidate.hit,
-        isAutoHit: candidate.isAutoHit,
-        criticalStatus: candidate.criticalStatus,
-        netDamage: candidate.netDamage,
-        saveForHalf: candidate.saveForHalf,
-        saveStatus: candidate.saveStatus,
-        hasUnresolvedSave: candidate.hasUnresolvedSave,
         hitIndex: candidate.hitIndex,
-        rollMode: candidate.rollMode,
-        isBlind: candidate.isBlind,
-        isSecret: candidate.isSecret,
-        label: candidate.label,
-        round: candidate.round,
-        turn: candidate.turn,
-      },
-      receiptLedger: alreadyPersisted
-        ? { has: () => true }
-        : ledger,
-      selfDamageConfirmed: false,
-      allowHiddenTargetMutation,
-    });
-    decisions.push(decision);
-
-    if (!decision.eligible || !targetActor) {
-      skipped += 1;
-      continue;
-    }
-
-    // Atomically claim receipt key BEFORE awaiting any mutation to prevent concurrent double-apply
-    if (!ledger.tryClaim(decision.receiptKey, {
-      messageId: decision.messageId,
-      hitIndex: decision.hitIndex,
-      targetActorUuid: decision.targetActorUuid,
-    })) {
-      skipped += 1;
-      continue;
-    }
-
-    let keptClaim = false;
-    try {
-      const outcome = await withActorLock(getActorLockKey(targetActor), async () => {
-        // Re-check persisted receipts inside the serialized per-actor lock
-        if (hasPersistedApplyReceipt({
-          message,
-          messageId,
-          receiptKey: decision.receiptKey,
-          buttonKey,
-          opId,
-          cardTimestamp,
-          targetActor,
-          isPrivateHistory: decision.gmOnlyHistory,
-          runtime,
-        })) {
-          return { duplicate: true, actionRes: null, beforeSnap: null, afterSnap: null };
-        }
-
-        const beforeSnap = readActorHealthSnapshot(targetActor);
-        const hiddenActorUuids = decision.gmOnlyHistory ? new Set([targetStorageKey]) : new Set();
-
-        const actionRes = await handlePF1NextChatAction(
-          {
-            action: actionName,
-            targetId: candidate.targetTokenId,
-            targetUuid: candidate.targetTokenUuid ?? candidate.targetActorUuid,
-            attackIndex: opAttackIndex,
-            value: decision.netDamage,
-            ratio: 1,
-            applyMode: "damage",
-            conditionId: null,
-            duration: null,
-            isSpellOrSupernatural: candidate.isSpellOrSupernatural,
-            ...(candidate.saveContext ? { saveContext: candidate.saveContext } : {}),
-            opId,
-            messageId,
-            cardTimestamp,
-            isHiddenOrSecret: decision.gmOnlyHistory,
-            hiddenActorUuids,
-            rawHitParts: candidate.rawHitParts,
-            pinnedActors: [targetActor],
-            _locksHeld: true,
-          },
-          runtime,
-        );
-
-        const afterSnap = readActorHealthSnapshot(targetActor);
-        return { duplicate: false, actionRes, beforeSnap, afterSnap };
+        targetActorUuid: candidate.targetActorUuid,
+      });
+      const buttonKey = buildChatButtonKey({
+        action: actionName,
+        ...(isClustered ? { clustered: "true" } : {}),
+        ...((!isSpellCard && !isClustered) ? { attackIndex: String(candidate.hitIndex) } : {}),
+        targetId: candidate.targetTokenId ?? undefined,
+        targetUuid: candidate.targetTokenUuid ?? candidate.targetActorUuid ?? undefined,
+        ratio: "1",
+      });
+      const opId = buildCanonicalOpId({
+        messageId,
+        semanticAction: "apply-damage",
+        attackIndex: opAttackIndex,
+        targetStorageKey,
       });
 
-      if (outcome.duplicate || (outcome.actionRes?.duplicateSkippedCount ?? 0) > 0) {
-        keptClaim = true;
-        skipped += 1;
-        continue;
-      }
+      const targetIsPrivateRoll
+        = candidate.isBlind === true
+          || candidate.isSecret === true
+          || candidate.rollMode === SECRET_VISIBILITY_LEVEL
+          || (typeof candidate.rollMode === "string" && PRIVATE_ROLL_MODES.has(candidate.rollMode));
+      const targetIsHiddenOrSecret
+        = targetContext.hidden === true
+          || targetContext.invisibleToAttacker === true
+          || targetContext.isSecret === true
+          || targetContext.disposition === SECRET_VISIBILITY_LEVEL
+          || (typeof targetContext.disposition === "string" && targetContext.disposition.trim().toLowerCase() === "secret")
+          || targetContext.ownershipLevel === SECRET_VISIBILITY_LEVEL
+          || targetIsPrivateRoll;
+      const isPrivateHistory = targetContext.isNpc === true || targetIsHiddenOrSecret || !isPcActorType(targetContext.actorType);
 
-      const actionRes = outcome.actionRes;
-      const didMutate = Boolean(actionRes?.applied || (actionRes?.mitigatedZeroCount ?? 0) > 0);
-      if (!didMutate) {
-        skipped += 1;
-        continue;
-      }
-
-      keptClaim = true;
-      const appliedAt = Date.now();
-      const undoReceipt = {
-        buttonKey,
-        appliedAt,
+      const evalRequestBase = {
+        mode,
+        activeGmIsSelf: true,
         messageId,
-        appliedOpIds: actionRes?.appliedOpIds?.length ? [...actionRes.appliedOpIds] : [opId],
-        entries: [{
-          actorUuid: decision.targetActorUuid,
-          before: outcome.beforeSnap,
-          after: outcome.afterSnap,
-        }],
+        sender: {
+          senderId: sender.senderId,
+          isGM: sender.isGM,
+        },
+        sourceActor: {
+          actorUuid: effectiveSourceActorUuid,
+          isOwnedBySender,
+        },
+        target: targetContext,
+        roll: {
+          hit: candidate.hit,
+          isAutoHit: candidate.isAutoHit,
+          criticalStatus: candidate.criticalStatus,
+          netDamage: candidate.netDamage,
+          saveForHalf: candidate.saveForHalf,
+          saveStatus: candidate.saveStatus,
+          hasUnresolvedSave: candidate.hasUnresolvedSave,
+          hitIndex: candidate.hitIndex,
+          rollMode: candidate.rollMode,
+          isBlind: candidate.isBlind,
+          isSecret: candidate.isSecret,
+          label: candidate.label,
+          round: candidate.round,
+          turn: candidate.turn,
+        },
+        selfDamageConfirmed: false,
+        allowHiddenTargetMutation,
       };
 
-      const audit = buildAutoApplyAuditRecord(decision, undoReceipt, {
-        userName: sender.userName,
-        targetIsNpc: targetContext.isNpc,
-        targetHidden: targetIsHiddenOrSecret,
+      // SECURITY: Evaluate mode/auth/Zero-Wire/self-damage gates BEFORE probing any receipt store
+      // so unauthorized or hidden-target probes can NEVER leak `duplicate-receipt`!
+      const preDecision = evaluateAutoApplyEligibility({
+        ...evalRequestBase,
+        receiptLedger: null,
       });
-
-      if (decision.gmOnlyHistory) {
-        // Keep ALL NPC, hidden, secret, and blind-roll receipts strictly in GM-local storage
-        await recordPrivateAppliedButtons(messageId, { [buttonKey]: true }, runtime);
-        undoStore.set(decision.receiptKey, audit?.applyHistoryRecord ?? undoReceipt);
-      }
-      else {
-        await persistPublicPcCardReceipt(
-          message,
-          decision.receiptKey,
-          buttonKey,
-          audit?.applyHistoryRecord ?? undoReceipt,
-        );
+      if (!preDecision.eligible || !targetActor) {
+        decisions.push(preDecision);
+        skipped += 1;
+        continue;
       }
 
-      if (audit) {
-        audits.push(audit);
-        // Zero-Wire privacy: NEVER write a hidden/secret PC's auto-apply history into broadcast `pc.flags`!
-        // NPCs always route inside `recordActorResourceChange` to client-scoped GM `gmNpcResourceHistory`.
-        const targetIsPc = isPcActorType(targetActor.type);
-        if (!audit.gmOnlyHistory || !targetIsPc) {
-          await recordActorResourceChange(targetActor, audit.resourceHistoryEntry, {
+      // Now that auth + Zero-Wire + roll gates passed, check in-memory ledger and persisted receipts
+      const alreadyPersisted = Boolean(
+        receiptKey
+        && (
+          ledger.has(receiptKey)
+          || hasPersistedApplyReceipt({
+            message,
+            messageId,
+            receiptKey,
+            buttonKey,
+            opId,
+            cardTimestamp,
+            targetActor,
+            isPrivateHistory,
             runtime,
-            npcStore: options.npcStore,
-          });
-        }
-        if (typeof options.onAuditRecord === "function") {
-          await options.onAuditRecord(audit, targetActor);
-        }
+          })
+        ),
+      );
+      if (alreadyPersisted) {
+        const dupDecision = evaluateAutoApplyEligibility({
+          ...evalRequestBase,
+          receiptLedger: { has: () => true },
+        });
+        decisions.push(dupDecision);
+        skipped += 1;
+        continue;
       }
 
-      applied += 1;
-    }
-    finally {
-      if (!keptClaim) {
-        ledger.release(decision.receiptKey);
+      const decision = preDecision;
+      decisions.push(decision);
+
+      // Atomically claim receipt key BEFORE awaiting any mutation to prevent concurrent double-apply
+      if (!ledger.tryClaim(decision.receiptKey, {
+        messageId: decision.messageId,
+        hitIndex: decision.hitIndex,
+        targetActorUuid: decision.targetActorUuid,
+      })) {
+        skipped += 1;
+        continue;
+      }
+
+      let keptClaim = false;
+      try {
+        const outcome = await withActorLock(getActorLockKey(targetActor), async () => {
+          // Re-check persisted receipts inside the serialized per-actor lock
+          if (hasPersistedApplyReceipt({
+            message,
+            messageId,
+            receiptKey: decision.receiptKey,
+            buttonKey,
+            opId,
+            cardTimestamp,
+            targetActor,
+            isPrivateHistory: decision.gmOnlyHistory,
+            runtime,
+          })) {
+            return { duplicate: true, actionRes: null, beforeSnap: null, afterSnap: null };
+          }
+
+          const beforeSnap = readActorHealthSnapshot(targetActor);
+          const hiddenActorUuids = decision.gmOnlyHistory ? new Set([targetStorageKey]) : new Set();
+
+          const actionRes = await handlePF1NextChatAction(
+            {
+              action: actionName,
+              targetId: candidate.targetTokenId,
+              targetUuid: candidate.targetTokenUuid ?? candidate.targetActorUuid,
+              attackIndex: opAttackIndex,
+              value: decision.netDamage,
+              ratio: 1,
+              applyMode: "damage",
+              conditionId: null,
+              duration: null,
+              isSpellOrSupernatural: candidate.isSpellOrSupernatural,
+              ...(candidate.saveContext ? { saveContext: candidate.saveContext } : {}),
+              opId,
+              messageId,
+              cardTimestamp,
+              isHiddenOrSecret: decision.gmOnlyHistory,
+              hiddenActorUuids,
+              rawHitParts: candidate.rawHitParts,
+              pinnedActors: [targetActor],
+              _locksHeld: true,
+            },
+            runtime,
+          );
+
+          const afterSnap = readActorHealthSnapshot(targetActor);
+          return { duplicate: false, actionRes, beforeSnap, afterSnap };
+        });
+
+        if (outcome.duplicate || (outcome.actionRes?.duplicateSkippedCount ?? 0) > 0) {
+          keptClaim = true;
+          skipped += 1;
+          continue;
+        }
+
+        const actionRes = outcome.actionRes;
+        const didMutate = Boolean(actionRes?.applied || (actionRes?.mitigatedZeroCount ?? 0) > 0);
+        if (!didMutate) {
+          skipped += 1;
+          continue;
+        }
+
+        keptClaim = true;
+        const appliedAt = Date.now();
+        const undoReceipt = {
+          buttonKey,
+          appliedAt,
+          messageId,
+          appliedOpIds: actionRes?.appliedOpIds?.length ? [...actionRes.appliedOpIds] : [opId],
+          entries: [{
+            actorUuid: decision.targetActorUuid,
+            before: outcome.beforeSnap,
+            after: outcome.afterSnap,
+          }],
+        };
+
+        const audit = buildAutoApplyAuditRecord(decision, undoReceipt, {
+          userName: sender.userName,
+          targetIsNpc: targetContext.isNpc,
+          targetHidden: targetIsHiddenOrSecret,
+        });
+
+        if (decision.gmOnlyHistory) {
+          // Keep ALL NPC, hidden, secret, and blind-roll receipts strictly in GM-local storage
+          await recordPrivateAppliedButtons(messageId, { [buttonKey]: true }, runtime);
+          undoStore.set(decision.receiptKey, audit?.applyHistoryRecord ?? undoReceipt);
+        }
+        else {
+          await persistPublicPcCardReceipt(
+            message,
+            decision.receiptKey,
+            buttonKey,
+            audit?.applyHistoryRecord ?? undoReceipt,
+          );
+        }
+
+        if (audit) {
+          audits.push(audit);
+          // Zero-Wire privacy: NEVER write a hidden/secret PC's auto-apply history into broadcast `pc.flags`!
+          // NPCs always route inside `recordActorResourceChange` to client-scoped GM `gmNpcResourceHistory`.
+          const targetIsPc = isPcActorType(targetActor.type);
+          if (!audit.gmOnlyHistory || !targetIsPc) {
+            await recordActorResourceChange(targetActor, audit.resourceHistoryEntry, {
+              runtime,
+              npcStore: options.npcStore,
+            });
+          }
+          if (typeof options.onAuditRecord === "function") {
+            await options.onAuditRecord(audit, targetActor);
+          }
+        }
+
+        applied += 1;
+      }
+      finally {
+        if (!keptClaim) {
+          ledger.release(decision.receiptKey);
+        }
       }
     }
+
+    return {
+      processed: true,
+      applied,
+      skipped,
+      decisions,
+      audits,
+    };
+  });
+
+  if (!exec.executed) {
+    return {
+      processed: false,
+      skippedReason: "gm-writer-lease-unavailable",
+      applied: 0,
+      skipped: 0,
+      decisions: [],
+      audits: [],
+    };
   }
-
-  return {
-    processed: true,
-    applied,
-    skipped,
-    decisions,
-    audits,
-  };
+  return exec.result;
 }
 
 /**
@@ -1408,6 +1732,7 @@ export function registerAutoApplyBridge(runtime = globalThis, options = {}) {
       ledger,
       npcStore: options.npcStore,
       onAuditRecord: options.onAuditRecord,
+      snapshotSettleScheduleMs: options.snapshotSettleScheduleMs,
     });
     if (isAnyLockHeld()) {
       return new Promise((resolve) => {

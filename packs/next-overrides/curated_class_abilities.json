@@ -100,11 +100,22 @@
         {
           "key": "FlatModifier",
           "id": "rage-uc-combat",
-          "label": "Rage (Unchained Melee/Thrown/Will)",
+          "label": "Rage (Unchained Melee/Thrown)",
           "sourceTag": "class-feature:rage-unchained:combat",
-          "selector": ["melee-attack", "melee-damage", "thrown-damage", "will"],
+          "selector": ["melee-attack", "melee-damage", "thrown-damage"],
           "value": 2,
           "bonusType": "untyped",
+          "predicate": ["self:mode:rage"],
+          "citation": { "book": "Pathfinder Unchained", "page": 10, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "rage-uc-will",
+          "label": "Rage (Unchained Will)",
+          "sourceTag": "class-feature:rage-unchained:will",
+          "selector": "will",
+          "value": 2,
+          "bonusType": "morale",
           "predicate": ["self:mode:rage"],
           "citation": { "book": "Pathfinder Unchained", "page": 10, "originalBookVerified": false }
         },
@@ -114,7 +125,7 @@
           "label": "Rage (Unchained Temporary HP)",
           "sourceTag": "class-feature:rage-unchained:temp-hp",
           "selector": "temp-hp",
-          "value": "2 * max(@classes.unchained_barbarian.level, @classes.barbarian.level)",
+          "value": "(2 + clamp(floor((max(@classes.unchained_barbarian.level, @classes.barbarian.level) - 1) / 10), 0, 1) + clamp(floor(max(@classes.unchained_barbarian.level, @classes.barbarian.level) / 20), 0, 1)) * max(@classes.unchained_barbarian.level, @classes.barbarian.level)",
           "bonusType": "untyped",
           "predicate": ["self:mode:rage"],
           "citation": { "book": "Pathfinder Unchained", "page": 10, "originalBookVerified": false }
@@ -2785,6 +2796,54 @@
           "minLevel": 1,
           "onDeleteActions": { "grantee": "detach", "granter": "cascade" },
           "citation": { "book": "Advanced Player's Guide", "page": 48, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "l52geoeGQcQz84AE",
+      "name": "Defensive Instinct",
+      "tag": "defensive_instinct",
+      "abilityType": "ex",
+      "classes": ["Shifter"],
+      "uuid": "Compendium.pf1-next.class-abilities.l52geoeGQcQz84AE",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "defensive-instinct-wis",
+          "label": "Defensive Instinct (Shifter +Wis)",
+          "sourceTag": "class-feature:defensive-instinct:wis",
+          "selector": ["ac", "cmd"],
+          "value": "max(0, @abilities.wis.mod)",
+          "bonusType": "untyped",
+          "abilitySource": "wis",
+          "abilityDerivation": "untypedAbilityMod",
+          "predicate": ["self:unarmored", "self:no-shield", "self:load:light"],
+          "citation": { "book": "Ultimate Wilderness", "page": 27, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "defensive-instinct-wis-nonmetal",
+          "label": "Defensive Instinct (Shifter +1/2 Wis, Nonmetal Armor)",
+          "sourceTag": "class-feature:defensive-instinct:wis-nonmetal",
+          "selector": "ac",
+          "value": "max(0, floor(@abilities.wis.mod / 2))",
+          "bonusType": "untyped",
+          "abilitySource": "wis",
+          "abilityDerivation": "untypedAbilityMod",
+          "predicate": ["self:armor:nonmetal", { "not": "self:unarmored" }, "self:no-shield", "self:load:light"],
+          "citation": { "book": "Ultimate Wilderness", "page": 27, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "defensive-instinct-level",
+          "label": "Defensive Instinct (Shifter Level Scaling)",
+          "sourceTag": "class-feature:defensive-instinct:level",
+          "selector": ["ac", "cmd"],
+          "value": "floor(@classes.shifter.level / 4)",
+          "bonusType": "untyped",
+          "predicate": ["self:unarmored", "self:no-shield", "self:load:light"],
+          "citation": { "book": "Ultimate Wilderness", "page": 27, "originalBookVerified": false }
         }
       ]
     }

@@ -14,9 +14,9 @@
     "racialTraitEntries": 1112,
     "archetypes": 67,
     "classAbilities": 1971,
-    "classAbilityCuratedApplied": 71,
+    "classAbilityCuratedApplied": 72,
     "eitrFeatsCovered": 187,
-    "totalValidatedRuleElements": 17465,
+    "totalValidatedRuleElements": 17467,
     "invalidRuleElements": 0,
     "danglingLegacyPf1Uuids": 0,
     "curatedOverridesApplied": 111
@@ -26,13 +26,13 @@
       "bytes": 64525
     },
     "compiled_class_abilities.json": {
-      "bytes": 2096880
+      "bytes": 2098599
     },
     "compiled_feats_prereqs.json": {
       "bytes": 902305
     },
     "compiled_item_rules.json": {
-      "bytes": 2404029
+      "bytes": 2404063
     },
     "compiled_spell_effect_links.json": {
       "bytes": 1543365

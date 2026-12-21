@@ -229,6 +229,15 @@ interface RuleEnvelope {
 
 const VALID_POWER_TYPES = new Set<AuraPowerType>(["Ex", "Su", "Sp", "spell", "magic-item", "mundane"]);
 
+const POWER_TYPE_TO_ABILITY_TYPE: Readonly<Record<AuraPowerType, PF1AbilityType>> = Object.freeze({
+  Ex: "ex",
+  Su: "su",
+  Sp: "sp",
+  spell: "spell",
+  mundane: "natural",
+  "magic-item": "none",
+});
+
 function inferEnvelopeAbilityType(
   rule: PF1RuleElementSource,
   item?: ActorItemInput | null,
@@ -237,6 +246,10 @@ function inferEnvelopeAbilityType(
   if (ruleAbilityType !== undefined) {
     const normalized = normalizeAbilityType(ruleAbilityType);
     if (normalized !== "none") return normalized;
+  }
+  const rulePower = (rule as { readonly powerType?: unknown }).powerType;
+  if (typeof rulePower === "string" && VALID_POWER_TYPES.has(rulePower as AuraPowerType)) {
+    return POWER_TYPE_TO_ABILITY_TYPE[rulePower as AuraPowerType];
   }
   if (item?.abilityType !== undefined) {
     const normalized = normalizeAbilityType(item.abilityType);
@@ -268,38 +281,76 @@ function inferEnvelopeAmfExempt(
   );
 }
 
+function matchPowerTypeMarker(label: string, tag: string): AuraPowerType | null {
+  if (/\(ex\)/.test(label) || tag.startsWith("ex:")) {
+    return "Ex";
+  }
+  if (/\(su\)/.test(label) || tag.startsWith("su:")) {
+    return "Su";
+  }
+  if (/\(sp\)/.test(label) || tag.startsWith("sp:")) {
+    return "Sp";
+  }
+  return null;
+}
+
 function inferEnvelopePowerType(
   rule: PF1RuleElementSource,
   item?: ActorItemInput | null,
   abilityType?: PF1AbilityType,
 ): AuraPowerType {
-  const resolvedAbilityType = abilityType ?? inferEnvelopeAbilityType(rule, item);
-  const fromAbilityType = abilityTypeToAuraPowerType(resolvedAbilityType);
-  if (fromAbilityType !== null) {
-    return fromAbilityType;
+  // 1. Explicit rule-level abilityType / powerType take highest precedence.
+  const ruleAbilityType = (rule as { readonly abilityType?: unknown }).abilityType;
+  if (ruleAbilityType !== undefined) {
+    const fromRuleAbilityType = abilityTypeToAuraPowerType(normalizeAbilityType(ruleAbilityType));
+    if (fromRuleAbilityType !== null) {
+      return fromRuleAbilityType;
+    }
   }
   const rulePower = (rule as { readonly powerType?: unknown }).powerType;
   if (typeof rulePower === "string" && VALID_POWER_TYPES.has(rulePower as AuraPowerType)) {
     return rulePower as AuraPowerType;
   }
+
+  // 2. Explicit item-level abilityType / powerType.
+  const resolvedAbilityType = abilityType ?? inferEnvelopeAbilityType(rule, item);
+  const fromAbilityType = abilityTypeToAuraPowerType(resolvedAbilityType);
+  if (fromAbilityType !== null) {
+    return fromAbilityType;
+  }
   if (item?.powerType && VALID_POWER_TYPES.has(item.powerType)) {
     return item.powerType;
   }
-  const lowerName = String(item?.name ?? rule.label ?? "").toLowerCase();
-  const lowerTag = String(rule.sourceTag ?? item?.tag ?? "").toLowerCase();
-  if (/\(ex\)|\bextraordinary\b|\bmundane\b/.test(lowerName) || lowerTag.startsWith("ex:")) {
-    return "Ex";
+
+  // 3. Rule-level parenthetical (Ex)/(Su)/(Sp) or prefix tag (ex:/su:/sp:) before item-level fallback.
+  // Restrict strictly to parenthetical tags so prose words like "spell-like", "mundane", or
+  // "extraordinary" never misclassify abilities or spells.
+  const lowerRuleLabel = String(rule.label ?? "").toLowerCase();
+  const lowerRuleTag = String(rule.sourceTag ?? "").toLowerCase();
+  const fromRuleMarker = matchPowerTypeMarker(lowerRuleLabel, lowerRuleTag);
+  if (fromRuleMarker !== null) {
+    return fromRuleMarker;
   }
-  if (/\(su\)|\bsupernatural\b/.test(lowerName) || lowerTag.startsWith("su:")) {
-    return "Su";
+
+  const lowerItemName = String(item?.name ?? "").toLowerCase();
+  const lowerItemTag = String(item?.tag ?? "").toLowerCase();
+  const fromItemMarker = matchPowerTypeMarker(lowerItemName, lowerItemTag);
+  if (fromItemMarker !== null) {
+    return fromItemMarker;
   }
-  if (/\(sp\)|\bspell-like\b/.test(lowerName) || lowerTag.startsWith("sp:")) {
-    return "Sp";
-  }
-  if (item?.type === "buff" || item?.type === "spell" || item?.isSizeSpell === true || lowerTag.startsWith("spell:") || lowerTag.startsWith("buff:")) {
+
+  if (
+    item?.type === "buff"
+    || item?.type === "spell"
+    || item?.isSizeSpell === true
+    || lowerRuleTag.startsWith("spell:")
+    || lowerRuleTag.startsWith("buff:")
+    || lowerItemTag.startsWith("spell:")
+    || lowerItemTag.startsWith("buff:")
+  ) {
     return "spell";
   }
-  if (item?.isConstantMagicBonus === true || lowerTag.startsWith("magic:")) {
+  if (item?.isConstantMagicBonus === true || lowerRuleTag.startsWith("magic:") || lowerItemTag.startsWith("magic:")) {
     return "magic-item";
   }
   return "mundane";
@@ -818,6 +869,20 @@ export function createActorPreparationPipeline(
       const suppressedAntimagicDiagnostics: SuppressedAntimagicDiagnostic[] = [];
       const pushEnvelopeWithAmfGate = (env: RuleEnvelope): void => {
         if (!inAntimagicField) {
+          envelopes.push(env);
+          return;
+        }
+        // Structural ArchetypeReplace rules permanently replace base class features and must never
+        // be suppressed in AMF; only their emitted magical patchRules in Step 1B are AMF-filtered.
+        if (env.rule.key === "ArchetypeReplace") {
+          envelopes.push(env);
+          return;
+        }
+        // CRB p. 241: an Antimagic Field Aura never suppresses itself in stage4.derived.auras.
+        if (
+          env.rule.key === "Aura"
+          && (env.rule as { readonly suppressesMagic?: boolean }).suppressesMagic === true
+        ) {
           envelopes.push(env);
           return;
         }

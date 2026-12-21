@@ -638,4 +638,131 @@ describe("Class Abilities Compiler (Wave C1)", () => {
       expect(entry.rules.some((r) => r.key === "DamageDice")).toBe(false);
     }
   });
+
+  it("enforces Rage (UC) morale Will bonus (non-stacking with Heroism) and bracketed temp HP scaling (L5/L11/L20)", () => {
+    const rageUc = mustEntryById("2Az38ZPYwjYBKZd2");
+    const combatRule = rageUc.rules.find((r) => r.id === "rage-uc-combat");
+    const willRule = rageUc.rules.find((r) => r.id === "rage-uc-will");
+    expect(combatRule?.key === "FlatModifier" ? combatRule.bonusType : undefined).toBe("untyped");
+    expect(combatRule?.key === "FlatModifier" ? combatRule.selector : undefined).toEqual([
+      "melee-attack",
+      "melee-damage",
+      "thrown-damage",
+    ]);
+    expect(willRule?.key === "FlatModifier" ? willRule.bonusType : undefined).toBe("morale");
+    expect(willRule?.key === "FlatModifier" ? willRule.selector : undefined).toBe("will");
+
+    const heroismWill: PF1RuleElementSource = {
+      key: "FlatModifier",
+      id: "heroism-will",
+      label: "Heroism (Will)",
+      sourceTag: "spell:heroism",
+      selector: "will",
+      value: 2,
+      bonusType: "morale",
+    };
+
+    const withHeroism = pipeline.prepare({
+      actorId: "ucbarb-heroism",
+      rulesetVariant: "paizo_1pp",
+      rules: [...rageUc.rules, heroismWill],
+      baseRollContext: emptyRollContext(),
+      baseAbilities: { str: 16, dex: 12, con: 14, int: 10, wis: 10, cha: 10 },
+      baseSaves: { fort: 4, ref: 1, will: 1 },
+      classes: { unchained_barbarian: 5 },
+      level: 5,
+      bab: 5,
+      rollOptionToggles: { "self:mode:rage": true },
+    });
+    // Morale +2 Rage Will does NOT stack with Morale +2 Heroism (1 + 2 = 3, NOT 5)
+    expect(withHeroism.stage4.derived.saves.will).toBe(3);
+    expect(withHeroism.stage3.totals.get("melee-attack")).toBe(2);
+    expect(withHeroism.stage3.totals.get("melee-damage")).toBe(2);
+    expect(withHeroism.stage3.totals.get("thrown-damage")).toBe(2);
+
+    // Temp HP scales 2*lvl (L1-10), 3*lvl (L11-19), 4*lvl (L20)
+    const runTempHp = (cls: Record<string, number>, lvl: number) =>
+      pipeline.prepare({
+        actorId: `ucbarb-thp-${lvl}`,
+        rulesetVariant: "paizo_1pp",
+        rules: rageUc.rules,
+        baseRollContext: emptyRollContext(),
+        classes: cls,
+        level: lvl,
+        bab: lvl,
+        rollOptionToggles: { "self:mode:rage": true },
+      }).stage3.totals.get("temp-hp");
+
+    expect(runTempHp({ unchained_barbarian: 5 }, 5)).toBe(10);
+    expect(runTempHp({ unchained_barbarian: 10 }, 10)).toBe(20);
+    expect(runTempHp({ unchained_barbarian: 11 }, 11)).toBe(33);
+    expect(runTempHp({ unchained_barbarian: 19 }, 19)).toBe(57);
+    expect(runTempHp({ unchained_barbarian: 20 }, 20)).toBe(80);
+    expect(runTempHp({ barbarian: 11 }, 11)).toBe(33);
+    expect(runTempHp({ barbarian: 20 }, 20)).toBe(80);
+  });
+
+  it("curates Defensive Instinct with armor gating and blocks Monk/Shifter WIS double-dip", () => {
+    const defInstinct = mustEntryById("l52geoeGQcQz84AE");
+    expect(defInstinct.source).toBe("curated");
+    expect(defInstinct.abilityType).toBe("ex");
+    expect(defInstinct.original_book_verified).toBe(false);
+
+    const monkAc = mustEntryById("4zVndIJ8NMWWzl1T");
+
+    // Unarmored Shifter 4 (WIS 18 => +4, floor(4/4) => +1, DEX 14 => +2)
+    const unarmored = pipeline.prepare({
+      actorId: "shifter-free",
+      rulesetVariant: "paizo_1pp",
+      rules: defInstinct.rules,
+      baseRollContext: emptyRollContext(["self:unarmored", "self:no-shield", "self:load:light"]),
+      baseAbilities: { str: 14, dex: 14, con: 12, int: 10, wis: 18, cha: 10 },
+      classes: { shifter: 4 },
+      level: 4,
+      bab: 4,
+    });
+    expect(unarmored.stage4.derived.ac.normal).toBe(17); // 10 + 2(Dex) + 4(Wis) + 1(lvl)
+    expect(unarmored.stage4.derived.cmd.total).toBe(23); // 10 + 4(BAB) + 2(Str) + 2(Dex) + 4(Wis) + 1(lvl)
+
+    // Full-Plate Shifter 4 receives 0 Defensive Instinct bonus
+    const fullPlate = pipeline.prepare({
+      actorId: "shifter-plate",
+      rulesetVariant: "paizo_1pp",
+      rules: defInstinct.rules,
+      baseRollContext: emptyRollContext(["self:no-shield", "self:load:light"]),
+      baseAbilities: { str: 14, dex: 14, con: 12, int: 10, wis: 18, cha: 10 },
+      classes: { shifter: 4 },
+      level: 4,
+      bab: 4,
+    });
+    expect(fullPlate.stage4.derived.ac.normal).toBe(12); // 10 + 2(Dex)
+    expect(fullPlate.stage4.derived.cmd.total).toBe(18); // 10 + 4 + 2 + 2
+
+    // Nonmetal armor Shifter 4 receives half WIS (+2) to AC only
+    const nonmetal = pipeline.prepare({
+      actorId: "shifter-nonmetal",
+      rulesetVariant: "paizo_1pp",
+      rules: defInstinct.rules,
+      baseRollContext: emptyRollContext(["self:armor:nonmetal", "self:no-shield", "self:load:light"]),
+      baseAbilities: { str: 14, dex: 14, con: 12, int: 10, wis: 18, cha: 10 },
+      classes: { shifter: 4 },
+      level: 4,
+      bab: 4,
+    });
+    expect(nonmetal.stage4.derived.ac.normal).toBe(14); // 10 + 2(Dex) + floor(4/2)
+
+    // Monk 1 / Shifter 4 unarmored cannot double-dip WIS (only +4 WIS + 1 Shifter level, NOT +9)
+    const monkShifter = pipeline.prepare({
+      actorId: "monk1-shifter4",
+      rulesetVariant: "paizo_1pp",
+      rules: [...monkAc.rules, ...defInstinct.rules],
+      baseRollContext: emptyRollContext(["self:unarmored", "self:no-shield", "self:load:light"]),
+      baseAbilities: { str: 14, dex: 14, con: 12, int: 10, wis: 18, cha: 10 },
+      classes: { monk: 1, shifter: 4 },
+      level: 5,
+      bab: 4,
+    });
+    expect(monkShifter.stage4.derived.ac.normal).toBe(17); // 10 + 2(Dex) + 4(Wis once) + 1(Shifter/4)
+    expect(monkShifter.stage4.derived.cmd.total).toBe(23); // 10 + 4 + 2 + 2 + 4(Wis once) + 1(Shifter/4)
+  });
 });

@@ -1908,7 +1908,12 @@
           "event": "on-hit",
           "actionCost": "free",
           "predicate": [
-            "self:mode:power-attack"
+            {
+              "or": [
+                "self:mode:power-attack",
+                "self:mode:risky-strike"
+              ]
+            }
           ],
           "outcome": {
             "kind": "apply-condition",

@@ -5,6 +5,8 @@ import {
   placeAndCaptureSpellTemplate,
   selectSelectiveExcludedIds,
 } from "../../module/applications/actor/alt-spell-bridge.mjs";
+import { findPersistedGmSpellSnapshot } from "../../module/ux-next/public-privacy-serializer";
+import { captureGmSpellSnapshotOnCreate } from "../../module/ux-next/spell-card-controller";
 
 function makeToken(
   id: string,
@@ -720,5 +722,360 @@ describe("Selective Spell live interactive AbilityTemplate routing", () => {
       selectiveExcludedIds: [],
     });
     expect(placeRegion).not.toHaveBeenCalled();
+  });
+
+  it("recovers in-template tokens via regionGeometry when preview template is destroyed or getTokensWithin() throws, with cleared targets", async () => {
+    const caster = makeWizard({ intMod: 3 });
+    const allyIn = makeToken("ally-in", "Valeros", { disposition: 1, isNpc: false, x: 250, y: 250 });
+    const foeIn = makeToken("foe-in", "Orc", { disposition: -1, x: 350, y: 300 });
+    const hiddenIn = makeToken("npc-hidden", "Hidden Assassin", { disposition: -1, hidden: true, x: 300, y: 320 });
+    const secretIn = makeToken("npc-secret", "Secret Spy", { disposition: -2, x: 310, y: 290 });
+    const foeOut = makeToken("foe-out", "Far Goblin", { disposition: -1, x: 1600, y: 1600 });
+
+    const spell = makeFireball();
+    const profile = extractSpellActionProfile(spell, caster, {
+      pf1NextMetamagic: {
+        appliedMetamagic: ["Selective Spell"],
+        appliedMetamagicKeys: ["selective"],
+        effectiveSlotLevel: 4,
+        effectiveDcSpellLevel: 3,
+      },
+    });
+
+    // Case A: template.destroyed === true -> must skip getTokensWithin() completely and capture via regionGeometry
+    const destroyedGetTokensSpy = vi.fn(() => {
+      throw new TypeError("Cannot read properties of null (reading 'contains')");
+    });
+    const fromDataDestroyed = vi.fn(() => ({
+      destroyed: true,
+      template: { destroyed: true },
+      document: { t: "circle", x: 300, y: 300, distance: 20, parent: { id: "scn-1" } },
+      getTokensWithin: destroyedGetTokensSpy,
+      drawPreview: vi.fn(async () => ({
+        result: true,
+        selectiveExcludedIds: ["ally-in"],
+        targetSummary: null,
+      })),
+    }));
+
+    const resDestroyed = await placeAndCaptureSpellTemplate(caster, profile, {
+      abilityTemplateClass: { fromData: fromDataDestroyed },
+      canvas: {
+        scene: { id: "scn-1", tokens: [allyIn, foeIn, hiddenIn, secretIn, foeOut] },
+        level: { id: "lvl-1" },
+        dimensions: { distancePixels: 20 },
+        grid: { distance: 5 },
+        tokens: { placeables: [allyIn, foeIn, hiddenIn, secretIn, foeOut] },
+      },
+      game: { user: { isGM: false, targets: new Set() } },
+      isGM: false,
+    });
+
+    expect(destroyedGetTokensSpy).not.toHaveBeenCalled();
+    expect(resDestroyed.cancelled).toBe(false);
+    expect(resDestroyed.tokens.map((t: any) => t.id)).toEqual(["ally-in", "foe-in"]);
+    expect(resDestroyed.selectiveExcludedIds).toEqual(["ally-in"]);
+    expect(resDestroyed.regionGeometry).toMatchObject({
+      type: "circle",
+      x: 300,
+      y: 300,
+      radius: 400,
+      distanceFt: 20,
+      pxPerFt: 20,
+      gridSizePx: 100,
+      gridDistanceFt: 5,
+      levelId: "lvl-1",
+      sceneId: "scn-1",
+    });
+
+    // Case B: template.template.destroyed === false, getTokensWithin() throws TypeError -> caught and falls back to regionGeometry (via scene.tokens when placeables is empty)
+    const throwingGetTokensSpy = vi.fn(() => {
+      throw new TypeError("Cannot read properties of undefined (reading 'x')");
+    });
+    const fromDataThrowing = vi.fn(() => ({
+      destroyed: false,
+      template: { destroyed: false },
+      document: { t: "circle", x: 300, y: 300, distance: 20, parent: { id: "scn-1" } },
+      getTokensWithin: throwingGetTokensSpy,
+      drawPreview: vi.fn(async () => ({
+        result: true,
+        selectiveExcludedIds: [],
+        targetSummary: null,
+      })),
+    }));
+
+    const resThrowing = await placeAndCaptureSpellTemplate(caster, profile, {
+      abilityTemplateClass: { fromData: fromDataThrowing },
+      canvas: {
+        scene: { id: "scn-1", tokens: [allyIn, foeIn, hiddenIn, secretIn, foeOut] },
+        level: { id: "lvl-1" },
+        dimensions: { distancePixels: 20 },
+        grid: { distance: 5 },
+        tokens: { placeables: [] },
+      },
+      game: { user: { isGM: false, targets: new Set() } },
+      isGM: false,
+    });
+
+    expect(throwingGetTokensSpy).toHaveBeenCalledTimes(1);
+    expect(resThrowing.cancelled).toBe(false);
+    expect(resThrowing.tokens.map((t: any) => t.id)).toEqual(["ally-in", "foe-in"]);
+  });
+
+  it("populates regionGeometry for AbilityTemplate shapes and enables GM captureGmSpellSnapshotOnCreate to capture hidden/SECRET NPCs inside player-placed Selective template", async () => {
+    const caster = makeWizard({ intMod: 3, slot4: 5 });
+    const casterToken = makeToken("tok-ezren", "Ezren", { disposition: 1, isNpc: false, isOwner: true, x: -600, y: -600 });
+    caster.getActiveTokens = () => [casterToken];
+
+    const allyIn = makeToken("ally-1", "Valeros", { disposition: 1, isNpc: false, x: 250, y: 250 });
+    const foeIn = makeToken("foe-1", "Goblin", { disposition: -1, x: 340, y: 280 });
+    const secretIn = makeToken("npc-secret", "Secret Assassin", { disposition: -2, hidden: true, x: 310, y: 310 });
+    const foeOut = makeToken("foe-out", "Far Orc", { disposition: -1, x: 1800, y: 1800 });
+
+    const spell = makeFireball();
+    const playerMessages: any[] = [];
+    const fromDataCircle = vi.fn(() => ({
+      destroyed: true,
+      document: { t: "circle", x: 300, y: 300, distance: 20, elevation: 0, parent: { id: "scn-1" } },
+      drawPreview: vi.fn(async () => ({
+        result: true,
+        selectiveExcludedIds: ["ally-1"],
+      })),
+    }));
+
+    const castRes = await executeSpellCast({
+      actor: caster,
+      spell,
+      isGM: false,
+      gmPrivacyMode: true,
+      abilityTemplateClass: { fromData: fromDataCircle },
+      pf1NextMetamagic: {
+        appliedMetamagic: ["Selective Spell"],
+        appliedMetamagicKeys: ["selective"],
+        effectiveSlotLevel: 4,
+        effectiveDcSpellLevel: 3,
+      },
+      rng: () => 0.5,
+      runtime: {
+        canvas: {
+          scene: { id: "scn-1", tokens: [casterToken, allyIn, foeIn, secretIn, foeOut] },
+          level: { id: "lvl-1" },
+          dimensions: { distancePixels: 20 },
+          grid: { distance: 5 },
+          tokens: { placeables: [casterToken, allyIn, foeIn, secretIn, foeOut] },
+        },
+        game: {
+          user: { id: "p1", isGM: false, targets: new Set() },
+          settings: { get: () => "gm-only" },
+        },
+        ui: { notifications: { warn: vi.fn(), info: vi.fn() } },
+        ChatMessage: {
+          create: vi.fn(async (data: any) => {
+            const msg = { id: "msg-sel-gm-cap", author: { id: "p1" }, ...data, setFlag: vi.fn(async () => {}), update: vi.fn(async () => {}) };
+            playerMessages.push(msg);
+            return msg;
+          }),
+        },
+      },
+    });
+
+    expect(castRes.cast).toBe(true);
+    const postedMsg = playerMessages[0];
+    const replayGeom = postedMsg.flags["pf1-next"].spellReplay.regionGeometry;
+    expect(replayGeom).toMatchObject({
+      type: "circle",
+      x: 300,
+      y: 300,
+      radius: 400,
+      sceneId: "scn-1",
+      levelId: "lvl-1",
+      pxPerFt: 20,
+      gridSizePx: 100,
+      gridDistanceFt: 5,
+    });
+    // Player client NEVER sees or leaks npc-secret
+    expect(castRes.resolution.outcomes.map((o: any) => o.targetId)).toEqual(["foe-1"]);
+    expect(castRes.resolution.skippedTargets.map((s: any) => s.targetId)).toEqual(["ally-1"]);
+
+    // GM client receives message and runs captureGmSpellSnapshotOnCreate -> MUST capture npc-secret!
+    const gmUserFlags: Record<string, any> = {};
+    const gmUser = {
+      id: "gm-1",
+      isGM: true,
+      active: true,
+      getFlag: vi.fn((scope: string, key: string) => gmUserFlags[`${scope}.${key}`]),
+      setFlag: vi.fn(async (scope: string, key: string, val: any) => {
+        gmUserFlags[`${scope}.${key}`] = val;
+      }),
+    };
+    const originScene = {
+      id: "scn-1",
+      dimensions: { distancePixels: 20, distance: 5, size: 100 },
+      grid: { distance: 5, size: 100 },
+      tokens: [casterToken, allyIn, foeIn, secretIn, foeOut],
+      walls: [],
+    };
+    const gmRuntime: any = {
+      systemId: "pf1-next",
+      game: {
+        user: gmUser,
+        users: [gmUser],
+        scenes: { get: (id: string) => (id === "scn-1" ? originScene : undefined) },
+        messages: { get: (id: string) => (id === postedMsg.id ? postedMsg : undefined) },
+      },
+      canvas: {
+        scene: originScene,
+        dimensions: { distancePixels: 20 },
+        grid: { distance: 5, size: 100 },
+        tokens: { placeables: [casterToken, allyIn, foeIn, secretIn, foeOut] },
+      },
+      ChatMessage: { get: (id: string) => (id === postedMsg.id ? postedMsg : undefined) },
+    };
+
+    const capturedOk = await captureGmSpellSnapshotOnCreate(postedMsg, gmRuntime);
+    expect(capturedOk).toBe(true);
+    const gmSnapshot = findPersistedGmSpellSnapshot(postedMsg.id, gmRuntime);
+    expect(gmSnapshot).not.toBeNull();
+    expect(gmSnapshot!.skippedTargets.map((s: any) => s.targetId)).toEqual(["ally-1"]);
+    expect(gmSnapshot!.outcomes.map((o: any) => o.targetId)).toEqual(["foe-1", "npc-secret"]);
+
+    // Verify ray -> line, cone -> cone, rect -> rectangle shape mapping
+    const mapShape = async (doc: Record<string, any>) => {
+      const profile = extractSpellActionProfile(spell, caster, {
+        pf1NextMetamagic: {
+          appliedMetamagic: ["Selective Spell"],
+          appliedMetamagicKeys: ["selective"],
+          effectiveSlotLevel: 4,
+          effectiveDcSpellLevel: 3,
+        },
+      });
+      const r = await placeAndCaptureSpellTemplate(caster, profile, {
+        abilityTemplateClass: {
+          fromData: vi.fn(() => ({
+            destroyed: true,
+            document: doc,
+            drawPreview: vi.fn(async () => ({ result: true, selectiveExcludedIds: [] })),
+          })),
+        },
+        canvas: {
+          scene: { id: "scn-1", tokens: [] },
+          level: { id: "lvl-1" },
+          dimensions: { distancePixels: 20 },
+          grid: { distance: 5 },
+          tokens: { placeables: [] },
+        },
+        game: { user: { isGM: false, targets: new Set() } },
+        isGM: false,
+      });
+      return r.regionGeometry;
+    };
+
+    const lineGeom = await mapShape({ t: "ray", x: 100, y: 100, distance: 30, direction: 0, width: 5, parent: { id: "scn-1" } });
+    expect(lineGeom).toMatchObject({ type: "line", x: 100, y: 100, length: 600, width: 100, rotation: 0 });
+    const coneGeom = await mapShape({ t: "cone", x: 100, y: 100, distance: 15, direction: 90, angle: 90, parent: { id: "scn-1" } });
+    expect(coneGeom).toMatchObject({ type: "cone", x: 100, y: 100, radius: 300, angle: 90, rotation: 90 });
+    const rectGeom = await mapShape({ t: "rect", x: 100, y: 100, distance: 20 * Math.SQRT2, direction: 45, parent: { id: "scn-1" } });
+    expect(rectGeom.type).toBe("rectangle");
+    expect(rectGeom.x).toBeCloseTo(100, 5);
+    expect(rectGeom.y).toBeCloseTo(100, 5);
+    expect(rectGeom.width).toBeCloseTo(400, 5);
+    expect(rectGeom.height).toBeCloseTo(400, 5);
+  });
+
+  it("fails closed to [] when all explicit Shift+Click exclusions are hidden or out-of-template, and still auto-excludes allies on genuine 0-pick confirm", async () => {
+    const caster = makeWizard({ intMod: 3, slot4: 5 });
+    const casterToken = makeToken("tok-ezren", "Ezren", { disposition: 1, isNpc: false, isOwner: true, x: -600, y: -600 });
+    caster.getActiveTokens = () => [casterToken];
+    const ally1 = makeToken("ally-1", "Valeros", { disposition: 1, isNpc: false, x: 250, y: 250 });
+    const ally2 = makeToken("ally-2", "Seoni", { disposition: 1, isNpc: false, x: 270, y: 260 });
+    const foe1 = makeToken("foe-1", "Goblin", { disposition: -1, x: 320, y: 280 });
+    const hiddenNpc = makeToken("npc-hidden", "Hidden Assassin", { disposition: -1, hidden: true, x: 300, y: 300 });
+    const outFoe = makeToken("out-of-template", "Far Bandit", { disposition: -1, x: 2000, y: 2000 });
+    const spell = makeFireball({ slotValue: 5 });
+
+    const runCast = async (excludedIds: string[], isGM = false) => {
+      const messages: any[] = [];
+      const fromData = vi.fn(() => ({
+        destroyed: true,
+        document: { t: "circle", x: 300, y: 300, distance: 20, parent: { id: "scn-1" } },
+        drawPreview: vi.fn(async () => ({
+          result: true,
+          selectiveExcludedIds: excludedIds,
+        })),
+      }));
+      const res = await executeSpellCast({
+        actor: caster,
+        spell,
+        isGM,
+        gmPrivacyMode: true,
+        abilityTemplateClass: { fromData },
+        pf1NextMetamagic: {
+          appliedMetamagic: ["Selective Spell"],
+          appliedMetamagicKeys: ["selective"],
+          effectiveSlotLevel: 4,
+          effectiveDcSpellLevel: 3,
+        },
+        rng: () => 0.5,
+        runtime: {
+          canvas: {
+            scene: { id: "scn-1", tokens: [casterToken, ally1, ally2, foe1, hiddenNpc, outFoe] },
+            level: { id: "lvl-1" },
+            dimensions: { distancePixels: 20 },
+            grid: { distance: 5 },
+            tokens: { placeables: [casterToken, ally1, ally2, foe1, hiddenNpc, outFoe] },
+          },
+          game: {
+            user: { id: isGM ? "gm-1" : "p1", isGM, targets: new Set() },
+            settings: { get: () => "gm-only" },
+          },
+          ui: { notifications: { warn: vi.fn(), info: vi.fn() } },
+          ChatMessage: {
+            create: vi.fn(async (data: any) => {
+              const msg = { id: `msg-fc-${messages.length + 1}`, ...data };
+              messages.push(msg);
+              return msg;
+            }),
+          },
+        },
+      });
+      return { res, msg: messages[0] };
+    };
+
+    // All-rejected hidden pick -> fails closed to [] (must NOT silently auto-exclude ally-1 / ally-2)
+    const hiddenOnly = await runCast(["npc-hidden"], false);
+    expect(hiddenOnly.res.cast).toBe(true);
+    expect(hiddenOnly.msg.flags["pf1-next"].spellReplay.excludedTargetIds).toEqual([]);
+    expect(hiddenOnly.res.resolution.skippedTargets).toEqual([]);
+    expect(hiddenOnly.res.resolution.outcomes.map((o: any) => o.targetId)).toEqual(["ally-1", "ally-2", "foe-1"]);
+
+    // All-rejected out-of-template pick -> fails closed to []
+    const outOnly = await runCast(["out-of-template"], false);
+    expect(outOnly.res.cast).toBe(true);
+    expect(outOnly.msg.flags["pf1-next"].spellReplay.excludedTargetIds).toEqual([]);
+    expect(outOnly.res.resolution.skippedTargets).toEqual([]);
+    expect(outOnly.res.resolution.outcomes.map((o: any) => o.targetId)).toEqual(["ally-1", "ally-2", "foe-1"]);
+
+    // GM-side bogus out-of-template IDs must NOT steal selectiveMaxExclusions (3) slots from valid in-template picks
+    const gmBogus = await runCast(["out-of-template", "bogus-1", "bogus-2", "ally-1", "ally-2"], true);
+    expect(gmBogus.res.cast).toBe(true);
+    expect(gmBogus.msg.flags["pf1-next"].spellReplay.excludedTargetIds).toEqual(["ally-1", "ally-2"]);
+
+    // Direct selectSelectiveExcludedIds with allowAutoFallback: false fails closed to []
+    expect(
+      selectSelectiveExcludedIds(
+        [{ id: "ally-1", disposition: "friendly" }],
+        false,
+        3,
+        [],
+        { isGM: false, allowAutoFallback: false },
+      ),
+    ).toEqual([]);
+
+    // Genuine 0-pick confirmation -> auto-excludes visible allies cleanly
+    const zeroPick = await runCast([], false);
+    expect(zeroPick.res.cast).toBe(true);
+    expect(zeroPick.msg.flags["pf1-next"].spellReplay.excludedTargetIds).toEqual(["ally-1", "ally-2"]);
+    expect(zeroPick.res.resolution.skippedTargets.map((s: any) => s.targetId)).toEqual(["ally-1", "ally-2"]);
+    expect(zeroPick.res.resolution.outcomes.map((o: any) => o.targetId)).toEqual(["foe-1"]);
   });
 });

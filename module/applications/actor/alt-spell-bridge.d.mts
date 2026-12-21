@@ -23,7 +23,7 @@ export function selectSelectiveExcludedIds(
   casterIsNpc: boolean,
   maxExclusions: number,
   explicitExcludedIds?: string[],
-  options?: { isGM?: boolean },
+  options?: { isGM?: boolean; allowAutoFallback?: boolean },
 ): string[];
 export function validateSpellCastResources(actor: any, spell: any, profile: any): { ok: boolean; reason?: string };
 export function commitSpellResources(

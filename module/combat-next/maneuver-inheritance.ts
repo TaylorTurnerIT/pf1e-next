@@ -88,7 +88,7 @@ export interface EvaluateManeuverBonusesInput {
   readonly weaponHasMatchingProperty?: boolean;
   /** Enhancement bonus on the weapon (e.g. +1..+5). */
   readonly weaponEnhancement?: number;
-  /** Weapon-specific feat/class bonuses (Weapon Focus, Weapon Training, Weapon Specialization). */
+  /** Weapon-specific attack/CMB feat or class bonuses (Weapon Focus, Weapon Training). Damage-only feats (Weapon Specialization) are rejected. */
   readonly weaponFeats?: readonly ManeuverBonusItem[];
 }
 
@@ -118,14 +118,27 @@ function sumBonusItems(items: readonly ManeuverBonusItem[] | undefined): number 
   return total;
 }
 
+const DAMAGE_ONLY_WEAPON_FEAT_RE = /^(?:greater-)?weapon-specialization(?:$|[:\-(])/;
+
+function isDamageOnlyWeaponFeat(label: string): boolean {
+  const normalized = label
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_]+/g, "-")
+    .replace(/^feat:/, "");
+  return DAMAGE_ONLY_WEAPON_FEAT_RE.test(normalized);
+}
+
 /**
  * Evaluate effective CMB with strict PF1e maneuver bonus inheritance:
  * - General attack bonuses (BAB, Haste, Inspire Courage, flanking, Prayer, size, etc.)
  *   ALWAYS apply to ALL combat maneuvers.
- * - Weapon enhancement bonuses and weapon-specific feats (*Weapon Focus*, *Weapon Training*,
- *   *Weapon Specialization*) apply ONLY to weapon maneuvers (`trip`, `disarm`, `sunder`)
- *   AND ONLY when actually using that weapon with a matching maneuver property/trait —
- *   NEVER to `grapple`, `bull-rush`, `overrun`, `dirty-trick`, `drag`, `reposition`, or `steal`.
+ * - Weapon enhancement bonuses and weapon-specific attack feats (*Weapon Focus*, *Weapon Training*)
+ *   apply ONLY to weapon maneuvers (`trip`, `disarm`, `sunder`) AND ONLY when actually using that
+ *   weapon with a matching maneuver property/trait — NEVER to `grapple`, `bull-rush`, `overrun`,
+ *   `dirty-trick`, `drag`, `reposition`, or `steal`.
+ * - Damage-only feats (*Weapon Specialization*, *Greater Weapon Specialization*) NEVER apply to
+ *   combat maneuver checks (CRB pp. 137, 198) and are always placed in `rejectedWeaponBonuses`.
  */
 export function evaluateManeuverBonuses(
   input: EvaluateManeuverBonusesInput,
@@ -139,16 +152,25 @@ export function evaluateManeuverBonuses(
   const generalBonusTotal = (input.generalBonus ?? 0) + sumBonusItems(generalItems);
 
   const weaponEnh = input.weaponEnhancement ?? 0;
-  const weaponFeatItems: ManeuverBonusItem[] = input.weaponFeats ? [...input.weaponFeats] : [];
-  const weaponFeatTotal = sumBonusItems(weaponFeatItems);
-  const rawWeaponBonusTotal = weaponEnh + weaponFeatTotal;
-
-  const allWeaponItems: ManeuverBonusItem[] = [];
-  if (weaponEnh !== 0) {
-    allWeaponItems.push({ label: "weapon-enhancement", value: weaponEnh });
+  const eligibleWeaponFeatItems: ManeuverBonusItem[] = [];
+  const damageOnlyWeaponFeatItems: ManeuverBonusItem[] = [];
+  for (const item of input.weaponFeats ?? []) {
+    if (isDamageOnlyWeaponFeat(item.label)) {
+      damageOnlyWeaponFeatItems.push(item);
+    } else {
+      eligibleWeaponFeatItems.push(item);
+    }
   }
-  for (let i = 0; i < weaponFeatItems.length; i += 1) {
-    allWeaponItems.push(weaponFeatItems[i]!);
+  const weaponFeatTotal = sumBonusItems(eligibleWeaponFeatItems);
+  const damageOnlyWeaponFeatTotal = sumBonusItems(damageOnlyWeaponFeatItems);
+  const eligibleWeaponBonusTotal = weaponEnh + weaponFeatTotal;
+
+  const eligibleWeaponItems: ManeuverBonusItem[] = [];
+  if (weaponEnh !== 0) {
+    eligibleWeaponItems.push({ label: "weapon-enhancement", value: weaponEnh });
+  }
+  for (let i = 0; i < eligibleWeaponFeatItems.length; i += 1) {
+    eligibleWeaponItems.push(eligibleWeaponFeatItems[i]!);
   }
 
   const weaponUsed = input.weaponUsed === true;
@@ -186,8 +208,13 @@ export function evaluateManeuverBonuses(
 
   const weaponEnhancementApplied = weaponBonusApplies ? weaponEnh : 0;
   const weaponFeatBonusApplied = weaponBonusApplies ? weaponFeatTotal : 0;
-  const weaponBonusApplied = weaponBonusApplies ? rawWeaponBonusTotal : 0;
-  const rejectedWeaponBonus = weaponBonusApplies ? 0 : rawWeaponBonusTotal;
+  const weaponBonusApplied = weaponBonusApplies ? eligibleWeaponBonusTotal : 0;
+  const rejectedWeaponBonus = weaponBonusApplies
+    ? damageOnlyWeaponFeatTotal
+    : eligibleWeaponBonusTotal + damageOnlyWeaponFeatTotal;
+  const rejectedWeaponBonuses: ManeuverBonusItem[] = weaponBonusApplies
+    ? damageOnlyWeaponFeatItems
+    : [...eligibleWeaponItems, ...damageOnlyWeaponFeatItems];
 
   return Object.freeze({
     maneuver: maneuverLabel,
@@ -200,8 +227,8 @@ export function evaluateManeuverBonuses(
     weaponBonusApplied,
     rejectedWeaponBonus,
     appliedGeneralBonuses: Object.freeze(generalItems),
-    appliedWeaponBonuses: Object.freeze(weaponBonusApplies ? allWeaponItems : []),
-    rejectedWeaponBonuses: Object.freeze(weaponBonusApplies ? [] : allWeaponItems),
+    appliedWeaponBonuses: Object.freeze(weaponBonusApplies ? eligibleWeaponItems : []),
+    rejectedWeaponBonuses: Object.freeze(rejectedWeaponBonuses),
     total: baseCMB + generalBonusTotal + weaponBonusApplied,
     reason,
   });

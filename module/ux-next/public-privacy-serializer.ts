@@ -311,16 +311,29 @@ export interface ChatActionOutcome {
 }
 
 /**
+ * Reads whether world-level GM privacy (`showNpcDcAndAc` / legacy `obscureSaveDCs`) is enabled,
+ * independent of whether the executing local user is a GM.
+ * Fails closed to `true` when unconfigured (matching live Foundry default `"gm-only"`).
+ */
+export function isWorldGmPrivacyEnabled(runtime: FoundryRuntimeAdapter): boolean {
+  try {
+    const showSetting = runtime.game?.settings?.get?.("pf1-next", "showNpcDcAndAc");
+    if (showSetting === "always") return false;
+    if (showSetting === "gm-only") return true;
+    const legacyObscure = runtime.game?.settings?.get?.("pf1-next", "obscureSaveDCs");
+    if (typeof legacyObscure === "boolean") return legacyObscure;
+  } catch {
+    return true;
+  }
+  return true;
+}
+
+/**
  * Unified GM Privacy lookup reconciling `pf1-next.showNpcDcAndAc` and legacy `pf1-next.obscureSaveDCs`.
  */
 export function isGmPrivacyEnforced(runtime: FoundryRuntimeAdapter): boolean {
   if (runtime.game?.user?.isGM) return false;
-  const showSetting = runtime.game?.settings?.get?.("pf1-next", "showNpcDcAndAc");
-  if (showSetting === "always") return false;
-  if (showSetting === "gm-only") return true;
-  const legacyObscure = runtime.game?.settings?.get?.("pf1-next", "obscureSaveDCs");
-  if (typeof legacyObscure === "boolean") return legacyObscure;
-  return true;
+  return isWorldGmPrivacyEnabled(runtime);
 }
 
 /**
@@ -1083,6 +1096,10 @@ export async function handlePF1NextChatAction(
                 }
               } else {
                 refusedCount += 1;
+                if (opId && isActorHidden && msgIdForReceipt) {
+                  // Clean non-throwing refusal with no mutation: clear `"pending"` receipt so retries are not stranded.
+                  await removeHiddenOpReceipts(msgIdForReceipt, [opId], runtime);
+                }
               }
               continue;
             }
@@ -1133,6 +1150,9 @@ export async function handlePF1NextChatAction(
             appliedDetails.push({ name: actorName, applied: effectiveDelta });
           } else {
             refusedCount += 1;
+            if (opId && isActorHidden && msgIdForReceipt) {
+              await removeHiddenOpReceipts(msgIdForReceipt, [opId], runtime);
+            }
           }
         } catch (err) {
           refusedCount += 1;
@@ -2104,6 +2124,7 @@ function resolveReplaySnapshotFromMessage(
   runtime: FoundryRuntimeAdapter,
   authoritative: boolean,
   source: "create-hook" | "render-replay",
+  forceGmPrivacyMode = false,
 ): { readonly status: "resolved"; readonly snapshot: CachedGmCardSnapshot } | { readonly status: "target-missing" } | { readonly status: "none" } {
   const replay = pf1Flags.gmReplay as {
     actionInput?: Omit<ActionAttackInput, "target" | "rng" | "recordedAttacks">;
@@ -2142,7 +2163,7 @@ function resolveReplaySnapshotFromMessage(
   const resolution = resolveAction({
     ...replay.actionInput,
     target: liveTarget,
-    gmPrivacyMode: Boolean(pf1Flags.gmPrivacyMode),
+    gmPrivacyMode: Boolean(pf1Flags.gmPrivacyMode) || forceGmPrivacyMode,
     ...(recordedAttacks ? { recordedAttacks } : {}),
     rng: deterministicReplayRng,
   });
@@ -2237,12 +2258,27 @@ export async function captureGmAttackSnapshotOnCreate(
     return false;
   }
 
+  // Authoritatively verify whether the message author is a GM (never trust client-supplied `msg.author.isGM`).
+  let authorIsGm = false;
+  if (authorId) {
+    const usersGet = runtime.game?.users?.get;
+    if (typeof usersGet === "function") {
+      const lookedUp = usersGet.call(runtime.game?.users, authorId) as { isGM?: boolean } | null | undefined;
+      authorIsGm = lookedUp?.isGM === true;
+    } else if (runtime.game?.user?.id && authorId === runtime.game.user.id && runtime.game.user.isGM === true) {
+      authorIsGm = true;
+    }
+  }
+  const forcePrivateCapture = !authorIsGm && isWorldGmPrivacyEnabled(runtime);
+
   const exec = await withExclusiveGmWriter(runtime, async () => {
     const key = buildPrivateSnapshotKey(messageId, runtime);
     const sessionId = getLocalGmSessionId(runtime);
 
-    // Non-private card with public resolution: cache locally and stamp session provenance unconditionally
-    if (pf1Flags.resolution && typeof pf1Flags.resolution === "object") {
+    // Non-private card with public resolution: cache locally and stamp session provenance unconditionally.
+    // SECURITY: When world GM privacy is active and the author is NOT a GM, NEVER trust forged
+    // `pf1Flags.gmPrivacyMode: false` or inline `pf1Flags.resolution` — fall through to replay capture.
+    if (!forcePrivateCapture && pf1Flags.resolution && typeof pf1Flags.resolution === "object") {
       if (pf1Flags.gmPrivacyMode) return false;
       const snap: CachedGmCardSnapshot = {
         resolution: pf1Flags.resolution as FullAttackResolutionResult,
@@ -2259,7 +2295,7 @@ export async function captureGmAttackSnapshotOnCreate(
       return true;
     }
 
-    if (!pf1Flags.gmPrivacyMode) return false;
+    if (!pf1Flags.gmPrivacyMode && !forcePrivateCapture) return false;
 
     const existing = findPersistedGmSnapshot(messageId, runtime);
     if (existing?.authoritative === true) {
@@ -2270,7 +2306,7 @@ export async function captureGmAttackSnapshotOnCreate(
       return true;
     }
 
-    const outcome = resolveReplaySnapshotFromMessage(pf1Flags, runtime, true, "create-hook");
+    const outcome = resolveReplaySnapshotFromMessage(pf1Flags, runtime, true, "create-hook", forcePrivateCapture);
     if (outcome.status !== "resolved" || DELETED_PARENT_IDS.has(messageId)) {
       return false;
     }

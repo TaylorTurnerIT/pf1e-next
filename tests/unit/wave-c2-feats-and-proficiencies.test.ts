@@ -421,6 +421,43 @@ describe("Content Wave C2: Curated Feats & Textual Proficiency Prerequisites", (
     const csOn = evaluateRollContext(tripper, "melee-attack", { event: "on-hit" });
     expect(csOn.actionTriggers.some((t) => t.label.includes("Cornugon Smash"))).toBe(true);
 
+    // Cornugon Smash also fires under eitr_2021 with Risky Strike active (and not when inactive)
+    const eitrRisky = pipeline.prepare({
+      actorId: "wave-c2-cs-eitr",
+      rulesetVariant: "eitr_2021",
+      rules: [...index.getCompiledItemRules("feat:cornugon_smash")],
+      baseRollContext: emptyCtx(["self:mode:risky-strike"]),
+      baseAbilities: { str: 18, dex: 14, con: 14, int: 10, wis: 10, cha: 12 },
+      level: 8,
+      bab: 8,
+    });
+    expect(
+      evaluateRollContext(eitrRisky, "melee-attack", { event: "on-hit" }).actionTriggers.some((t) =>
+        t.label.includes("Cornugon Smash"),
+      ),
+    ).toBe(true);
+
+    const eitrOff = pipeline.prepare({
+      actorId: "wave-c2-cs-eitr-off",
+      rulesetVariant: "eitr_2021",
+      rules: [...index.getCompiledItemRules("feat:cornugon_smash")],
+      baseRollContext: emptyCtx(),
+      baseAbilities: { str: 18, dex: 14, con: 14, int: 10, wis: 10, cha: 12 },
+      level: 8,
+      bab: 8,
+    });
+    expect(
+      evaluateRollContext(eitrOff, "melee-attack", { event: "on-hit" }).actionTriggers.some((t) =>
+        t.label.includes("Cornugon Smash"),
+      ),
+    ).toBe(false);
+    expect(
+      evaluateRollContext(eitrOff, "melee-attack", {
+        options: ["self:mode:risky-strike"],
+        event: "on-hit",
+      }).actionTriggers.some((t) => t.label.includes("Cornugon Smash")),
+    ).toBe(true);
+
     // 3. Improved Critical + Critical Focus + Blinding Critical (plus Keen non-stacking!)
     const critRules: CriticalSpecRule[] = [
       ...index.getCompiledItemRules("feat:improved_critical").filter((r): r is CriticalSpecRule => r.key === "CriticalSpec"),

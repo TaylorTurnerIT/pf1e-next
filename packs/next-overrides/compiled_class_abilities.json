@@ -6,9 +6,9 @@
   "folderDocsSkipped": 11,
   "totalScanned": 3988,
   "compiledCount": 1971,
-  "curatedApplied": 71,
+  "curatedApplied": 72,
   "wasProseOnlyCount": 356,
-  "totalRuleElements": 2291,
+  "totalRuleElements": 2293,
   "invalidRuleElements": 0,
   "danglingLegacyPf1Uuids": 0,
   "ruleTypeCounts": {
@@ -16,7 +16,7 @@
     "Aura": 36,
     "ChoiceSet": 7,
     "DamageDice": 26,
-    "FlatModifier": 388,
+    "FlatModifier": 390,
     "GrantItem": 88,
     "ResistanceDR": 147,
     "RollOption": 1582,
@@ -2763,16 +2763,32 @@
         {
           "key": "FlatModifier",
           "id": "rage-uc-combat",
-          "label": "Rage (Unchained Melee/Thrown/Will)",
+          "label": "Rage (Unchained Melee/Thrown)",
           "sourceTag": "class-feature:rage-unchained:combat",
           "selector": [
             "melee-attack",
             "melee-damage",
-            "thrown-damage",
-            "will"
+            "thrown-damage"
           ],
           "value": 2,
           "bonusType": "untyped",
+          "predicate": [
+            "self:mode:rage"
+          ],
+          "citation": {
+            "book": "Pathfinder Unchained",
+            "page": 10,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "rage-uc-will",
+          "label": "Rage (Unchained Will)",
+          "sourceTag": "class-feature:rage-unchained:will",
+          "selector": "will",
+          "value": 2,
+          "bonusType": "morale",
           "predicate": [
             "self:mode:rage"
           ],
@@ -2788,7 +2804,7 @@
           "label": "Rage (Unchained Temporary HP)",
           "sourceTag": "class-feature:rage-unchained:temp-hp",
           "selector": "temp-hp",
-          "value": "2 * max(@classes.unchained_barbarian.level, @classes.barbarian.level)",
+          "value": "(2 + clamp(floor((max(@classes.unchained_barbarian.level, @classes.barbarian.level) - 1) / 10), 0, 1) + clamp(floor(max(@classes.unchained_barbarian.level, @classes.barbarian.level) / 20), 0, 1)) * max(@classes.unchained_barbarian.level, @classes.barbarian.level)",
           "bonusType": "untyped",
           "predicate": [
             "self:mode:rage"
@@ -55341,41 +55357,79 @@
         "Shifter"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.l52geoeGQcQz84AE",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "FlatModifier",
-          "id": "l52geoeGQcQz84AE-ch-0",
-          "label": "Defensive Instinct (ac)",
-          "sourceTag": "class-feature:defensive_instinct:ac",
-          "selector": "ac",
-          "value": "@abilities.wis.mod + floor(@classes.shifter.level / 4)",
+          "id": "defensive-instinct-wis",
+          "label": "Defensive Instinct (Shifter +Wis)",
+          "sourceTag": "class-feature:defensive-instinct:wis",
+          "selector": [
+            "ac",
+            "cmd"
+          ],
+          "value": "max(0, @abilities.wis.mod)",
           "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO1140",
-            "originalBookVerified": false,
-            "page": 27
-          },
           "abilitySource": "wis",
-          "abilityDerivation": "untypedAbilityMod"
+          "abilityDerivation": "untypedAbilityMod",
+          "predicate": [
+            "self:unarmored",
+            "self:no-shield",
+            "self:load:light"
+          ],
+          "citation": {
+            "book": "Ultimate Wilderness",
+            "page": 27,
+            "originalBookVerified": false
+          }
         },
         {
           "key": "FlatModifier",
-          "id": "l52geoeGQcQz84AE-ch-1",
-          "label": "Defensive Instinct (cmd)",
-          "sourceTag": "class-feature:defensive_instinct:cmd",
-          "selector": "cmd",
-          "value": "@abilities.wis.mod + floor(@classes.shifter.level / 4)",
+          "id": "defensive-instinct-wis-nonmetal",
+          "label": "Defensive Instinct (Shifter +1/2 Wis, Nonmetal Armor)",
+          "sourceTag": "class-feature:defensive-instinct:wis-nonmetal",
+          "selector": "ac",
+          "value": "max(0, floor(@abilities.wis.mod / 2))",
           "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO1140",
-            "originalBookVerified": false,
-            "page": 27
-          },
           "abilitySource": "wis",
-          "abilityDerivation": "untypedAbilityMod"
+          "abilityDerivation": "untypedAbilityMod",
+          "predicate": [
+            "self:armor:nonmetal",
+            {
+              "not": "self:unarmored"
+            },
+            "self:no-shield",
+            "self:load:light"
+          ],
+          "citation": {
+            "book": "Ultimate Wilderness",
+            "page": 27,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "defensive-instinct-level",
+          "label": "Defensive Instinct (Shifter Level Scaling)",
+          "sourceTag": "class-feature:defensive-instinct:level",
+          "selector": [
+            "ac",
+            "cmd"
+          ],
+          "value": "floor(@classes.shifter.level / 4)",
+          "bonusType": "untyped",
+          "predicate": [
+            "self:unarmored",
+            "self:no-shield",
+            "self:load:light"
+          ],
+          "citation": {
+            "book": "Ultimate Wilderness",
+            "page": 27,
+            "originalBookVerified": false
+          }
         }
       ]
     },

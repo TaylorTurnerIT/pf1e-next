@@ -226,9 +226,13 @@ describe("Wave C1+C2 Algebraic Engine Parity (Track B Lean 4 Specs)", () => {
           ],
         });
         expect(applied.weaponBonusApplies).toBe(true);
-        expect(applied.weaponBonusApplied).toBe(6);
-        expect(applied.rejectedWeaponBonus).toBe(0);
-        expect(applied.total).toBe(6 + 3 + 6);
+        // Weapon Specialization is damage-only (CRB pp. 137, 198) and must be rejected from CMB.
+        expect(applied.weaponBonusApplied).toBe(4);
+        expect(applied.rejectedWeaponBonus).toBe(2);
+        expect(applied.rejectedWeaponBonuses).toEqual([
+          { label: "weapon-specialization", value: 2 },
+        ]);
+        expect(applied.total).toBe(6 + 3 + 4);
 
         // Negative trap: not using the weapon
         const unused = evaluateManeuverBonuses({
@@ -864,6 +868,337 @@ describe("Wave C1+C2 Algebraic Engine Parity (Track B Lean 4 Specs)", () => {
           evaluateAbilityStateExclusivity({ rage: true, requestedSkill: allowed }).requestedSkillAllowed,
         ).toBe(true);
       }
+    });
+
+    it("EG-07: rejects Weapon Specialization and Greater Weapon Specialization from trip/disarm/sunder CMB", () => {
+      for (const maneuver of WEAPON_MANEUVERS) {
+        const res = evaluateManeuverBonuses({
+          maneuver,
+          bab: 10,
+          abilityMod: 4,
+          weaponUsed: true,
+          weaponTraits: [maneuver],
+          weaponEnhancement: 3,
+          weaponFeats: [
+            { label: "weapon-focus", value: 1 },
+            { label: "weapon-training", value: 2 },
+            { label: "Weapon Specialization", value: 2 },
+            { label: "greater-weapon-specialization", value: 2 },
+            { label: "Weapon Specialization (Longsword)", value: 2 },
+            { label: "Weapon Specialization(Longsword)", value: 2 },
+            { label: "feat:weapon_specialization", value: 2 },
+            { label: "feat:weapon-specialization", value: 2 },
+            { label: "feat:greater_weapon_specialization", value: 2 },
+          ],
+        });
+        expect(res.weaponBonusApplies).toBe(true);
+        expect(res.weaponEnhancementApplied).toBe(3);
+        expect(res.weaponFeatBonusApplied).toBe(3);
+        expect(res.weaponBonusApplied).toBe(6);
+        expect(res.rejectedWeaponBonus).toBe(14);
+        expect(res.rejectedWeaponBonuses).toEqual([
+          { label: "Weapon Specialization", value: 2 },
+          { label: "greater-weapon-specialization", value: 2 },
+          { label: "Weapon Specialization (Longsword)", value: 2 },
+          { label: "Weapon Specialization(Longsword)", value: 2 },
+          { label: "feat:weapon_specialization", value: 2 },
+          { label: "feat:weapon-specialization", value: 2 },
+          { label: "feat:greater_weapon_specialization", value: 2 },
+        ]);
+        expect(res.total).toBe(10 + 4 + 6);
+      }
+    });
+
+    it("EG-08: inferEnvelopePowerType honors rule.label (Su)/(Ex)/(Sp) over item.name and avoids bare prose false positives", () => {
+      const pipeline = createActorPreparationPipeline();
+      const input = {
+        actorId: "actor-eg08-amf-markers",
+        rulesetVariant: "paizo_1pp" as const,
+        rules: [],
+        baseRollContext: { options: new Set<string>(), values: new Map<string, number | string>() },
+        baseAbilities: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 },
+        classes: { cleric: 5 },
+        level: 5,
+        items: [
+          {
+            id: "domain-container",
+            name: "Domain Features",
+            type: "feat",
+            rules: [
+              {
+                key: "FlatModifier" as const,
+                id: "protective-ward-su",
+                selector: "ac",
+                value: 2,
+                bonusType: "deflection" as const,
+                label: "Protective Ward (Su)",
+              },
+              {
+                key: "FlatModifier" as const,
+                id: "domain-ex-by-tag",
+                selector: "fort",
+                value: 1,
+                bonusType: "competence" as const,
+                sourceTag: "su:domain-ward",
+                label: "Domain Ward",
+              },
+            ],
+          },
+          {
+            id: "dwarf-hardy",
+            name: "Hardy",
+            type: "feat",
+            rules: [
+              {
+                key: "FlatModifier" as const,
+                id: "hardy-saves",
+                selector: "will",
+                value: 2,
+                bonusType: "racial" as const,
+                label: "Hardy (+2 vs spells and spell-like abilities)",
+              },
+            ],
+          },
+          {
+            id: "spell-mundane",
+            name: "Fascinated by the Mundane",
+            type: "spell",
+            rules: [
+              {
+                key: "FlatModifier" as const,
+                id: "mundane-spell-penalty",
+                selector: "ref",
+                value: -2,
+                bonusType: "penalty" as const,
+                label: "Fascinated by the Mundane",
+              },
+            ],
+          },
+          {
+            id: "spell-extraordinary",
+            name: "Extraordinary Concentration",
+            type: "spell",
+            rules: [
+              {
+                key: "FlatModifier" as const,
+                id: "extraordinary-spell-buff",
+                selector: "skill:concentration",
+                value: 4,
+                bonusType: "competence" as const,
+                label: "Extraordinary Concentration",
+              },
+            ],
+          },
+          {
+            id: "item-su-override",
+            name: "Domain Aura (Su)",
+            type: "feat",
+            rules: [
+              {
+                key: "FlatModifier" as const,
+                id: "rule-ex-overrides-item-su-name",
+                selector: "cmd",
+                value: 2,
+                bonusType: "untyped" as const,
+                label: "Physical Training (Ex)",
+              },
+            ],
+          },
+        ],
+      };
+
+      const outside = pipeline.prepare({ ...input, inAntimagicField: false });
+      expect(outside.stage4.derived.ac.normal).toBe(12);
+      expect(outside.stage4.derived.saves.fort).toBe(1);
+      expect(outside.stage4.derived.saves.will).toBe(2);
+      expect(outside.stage4.derived.saves.ref).toBe(-2);
+      expect(outside.stage3.totals.get("skill:concentration")).toBe(4);
+      // 10 + 2 (Protective Ward deflection applies to CMD) + 2 (Physical Training cmd)
+      expect(outside.stage4.derived.cmd.total).toBe(14);
+
+      const inside = pipeline.prepare({ ...input, inAntimagicField: true });
+      // Rule-level (Su) and su: prefix suppressed despite plain item.name "Domain Features"
+      expect(inside.stage4.derived.ac.normal).toBe(10);
+      expect(inside.stage4.derived.saves.fort).toBe(0);
+      // Dwarf Hardy prose "spell-like abilities" NOT falsely suppressed
+      expect(inside.stage4.derived.saves.will).toBe(2);
+      // Spells containing prose "Mundane" / "Extraordinary" ARE suppressed
+      expect(inside.stage4.derived.saves.ref).toBe(0);
+      expect(inside.stage3.totals.get("skill:concentration") ?? 0).toBe(0);
+      // Rule-level (Ex) overrides item.name "(Su)"
+      expect(inside.stage4.derived.cmd.total).toBe(12);
+      const suppressedIds = inside.stage4.derived.diagnostics.suppressedAntimagic.map((d) => d.ruleId);
+      expect(suppressedIds).toContain("protective-ward-su");
+      expect(suppressedIds).toContain("domain-ex-by-tag");
+      expect(suppressedIds).toContain("mundane-spell-penalty");
+      expect(suppressedIds).toContain("extraordinary-spell-buff");
+      expect(suppressedIds).not.toContain("hardy-saves");
+      expect(suppressedIds).not.toContain("rule-ex-overrides-item-su-name");
+    });
+
+    it("EG-09: never AMF-suppresses ArchetypeReplace itself or self-suppressing Aura(suppressesMagic: true)", () => {
+      const pipeline = createActorPreparationPipeline();
+      const input = {
+        actorId: "actor-eg09-amf-structural",
+        rulesetVariant: "paizo_1pp" as const,
+        rules: [],
+        baseRollContext: { options: new Set<string>(), values: new Map<string, number | string>() },
+        baseAbilities: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 },
+        classes: { fighter: 5 },
+        level: 5,
+        baseClassFeatures: [{ classTag: "fighter", featureTag: "bravery", minLevel: 2 }],
+        items: [
+          {
+            id: "su-archetype-item",
+            name: "Mystic Archetype (Su)",
+            type: "feat",
+            system: { abilityType: "su" },
+            rules: [
+              {
+                key: "ArchetypeReplace" as const,
+                id: "arch-su-replace",
+                sourceTag: "arch:mystic",
+                baseClassTag: "fighter",
+                replaces: [{ featureTag: "bravery" }],
+                adds: [],
+                alters: [],
+              },
+            ],
+          },
+          {
+            id: "amf-spell-item",
+            name: "Antimagic Field",
+            type: "spell",
+            rules: [
+              {
+                key: "Aura" as const,
+                id: "amf-self-aura",
+                slug: "antimagic-field",
+                label: "Antimagic Field",
+                radiusFt: 10,
+                shape: "emanation" as const,
+                affects: "all" as const,
+                suppressesMagic: true,
+                requiresLineOfEffect: true,
+                effects: [],
+              },
+              {
+                key: "Aura" as const,
+                id: "non-amf-spell-aura",
+                slug: "magic-circle",
+                label: "Magic Circle Against Evil",
+                radiusFt: 10,
+                shape: "emanation" as const,
+                affects: "allies" as const,
+                suppressesMagic: false,
+                requiresLineOfEffect: true,
+                effects: [],
+              },
+            ],
+          },
+        ],
+      };
+
+      const inside = pipeline.prepare({ ...input, inAntimagicField: true });
+      // ArchetypeReplace permanently replaced bravery even inside AMF
+      expect(inside.stage1.activeOptions.has("self:feature:bravery")).toBe(false);
+      // Antimagic Field aura survives its own AMF gate; ordinary spell aura is suppressed
+      expect(inside.stage4.derived.auras.map((a) => a.slug)).toEqual(["antimagic-field"]);
+      expect(
+        inside.stage4.derived.diagnostics.suppressedAntimagic.some((d) => d.ruleId === "arch-su-replace"),
+      ).toBe(false);
+      expect(
+        inside.stage4.derived.diagnostics.suppressedAntimagic.some((d) => d.ruleId === "amf-self-aura"),
+      ).toBe(false);
+      expect(
+        inside.stage4.derived.diagnostics.suppressedAntimagic.some((d) => d.ruleId === "non-amf-spell-aura"),
+      ).toBe(true);
+    });
+
+    it("AMF-01: explicit rule.powerType overrides item.abilityType in the AMF gate (Su/Ex/magic-item/mundane)", () => {
+      const pipeline = createActorPreparationPipeline();
+      const input = {
+        actorId: "actor-amf01-powertype-override",
+        rulesetVariant: "paizo_1pp" as const,
+        rules: [],
+        baseRollContext: { options: new Set<string>(), values: new Map<string, number | string>() },
+        baseAbilities: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 },
+        classes: { cleric: 5 },
+        level: 5,
+        items: [
+          {
+            id: "ex-item-with-su-and-magic-rules",
+            name: "Mixed Ex Item",
+            type: "feat",
+            abilityType: "ex" as const,
+            rules: [
+              {
+                key: "FlatModifier" as const,
+                id: "rule-powertype-su-on-ex-item",
+                selector: "will",
+                value: 3,
+                bonusType: "sacred" as const,
+                powerType: "Su",
+                label: "Su Rule On Ex Item",
+              } as never,
+              {
+                key: "FlatModifier" as const,
+                id: "rule-powertype-magic-on-ex-item",
+                selector: "ref",
+                value: 2,
+                bonusType: "resistance" as const,
+                powerType: "magic-item",
+                label: "Magic Item Rule On Ex Item",
+              } as never,
+            ],
+          },
+          {
+            id: "su-item-with-ex-and-mundane-rules",
+            name: "Mixed Su Item",
+            type: "feat",
+            abilityType: "su" as const,
+            rules: [
+              {
+                key: "FlatModifier" as const,
+                id: "rule-powertype-ex-on-su-item",
+                selector: "fort",
+                value: 2,
+                bonusType: "competence" as const,
+                powerType: "Ex",
+                label: "Ex Rule On Su Item",
+              } as never,
+              {
+                key: "FlatModifier" as const,
+                id: "rule-powertype-mundane-on-su-item",
+                selector: "ac",
+                value: 1,
+                bonusType: "natural" as const,
+                powerType: "mundane",
+                label: "Mundane Rule On Su Item",
+              } as never,
+            ],
+          },
+        ],
+      };
+
+      const outside = pipeline.prepare({ ...input, inAntimagicField: false });
+      expect(outside.stage4.derived.saves.will).toBe(3);
+      expect(outside.stage4.derived.saves.ref).toBe(2);
+      expect(outside.stage4.derived.saves.fort).toBe(2);
+      expect(outside.stage4.derived.ac.normal).toBe(11);
+
+      const inside = pipeline.prepare({ ...input, inAntimagicField: true });
+      // Su and magic-item rules on an Ex item are suppressed inside AMF
+      expect(inside.stage4.derived.saves.will).toBe(0);
+      expect(inside.stage4.derived.saves.ref).toBe(0);
+      // Ex and mundane rules on a Su item survive inside AMF
+      expect(inside.stage4.derived.saves.fort).toBe(2);
+      expect(inside.stage4.derived.ac.normal).toBe(11);
+      const suppressedIds = inside.stage4.derived.diagnostics.suppressedAntimagic.map((d) => d.ruleId);
+      expect(suppressedIds).toContain("rule-powertype-su-on-ex-item");
+      expect(suppressedIds).toContain("rule-powertype-magic-on-ex-item");
+      expect(suppressedIds).not.toContain("rule-powertype-ex-on-su-item");
+      expect(suppressedIds).not.toContain("rule-powertype-mundane-on-su-item");
     });
   });
 });

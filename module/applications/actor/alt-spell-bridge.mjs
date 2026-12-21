@@ -19,7 +19,11 @@
  */
 
 import * as PF1CONST from "../../const.mjs";
-import { encodeElevationBound } from "../../combat-next/aoe-geometry.ts";
+import {
+  encodeElevationBound,
+  evaluateReplayGeometryContainsToken,
+  evaluateTokensOnSceneForGeometry,
+} from "../../combat-next/aoe-geometry.ts";
 import { evaluateActionConditionRestrictions } from "../../combat-next/conditions-next.ts";
 import {
   buildSpellChatCardViewModel,
@@ -1029,6 +1033,7 @@ export function selectSelectiveExcludedIds(
   if (cap <= 0) return [];
 
   const isGM = options?.isGM === undefined ? true : Boolean(options.isGM);
+  const allowAutoFallback = options?.allowAutoFallback === undefined ? true : Boolean(options.allowAutoFallback);
   const secretDisp = globalThis.CONST?.TOKEN_DISPOSITIONS?.SECRET ?? -2;
   const eligibleIds = new Set(
     (targetInputs ?? [])
@@ -1062,6 +1067,9 @@ export function selectSelectiveExcludedIds(
       }
     }
     return Array.from(excluded);
+  }
+  if (!allowAutoFallback) {
+    return [];
   }
 
   const excluded = new Set();
@@ -1580,6 +1588,149 @@ function buildFullRegionGeometry(shape, {
   };
 }
 
+function hasFiniteNumericValue(value) {
+  return (
+    (typeof value === "number" || (typeof value === "string" && value.trim() !== ""))
+    && Number.isFinite(Number(value))
+  );
+}
+
+function buildRegionGeometryFromAbilityTemplate(doc, template, profile, {
+  canvasObj = null,
+  casterToken = null,
+  casterElevationFt = 0,
+  isSelfOriginTemplate = false,
+  distancePixels = 20,
+  gridWidthPx = 100,
+  gridDistance = 5,
+} = {}) {
+  if (!doc || !hasFiniteNumericValue(doc.x) || !hasFiniteNumericValue(doc.y)) {
+    return null;
+  }
+  const x = Number(doc.x);
+  const y = Number(doc.y);
+  const rawType = String(doc.t ?? doc.type ?? profile?.templateSpec?.type ?? "circle").toLowerCase();
+  let shapeType;
+  switch (rawType) {
+    case "ray":
+    case "line":
+      shapeType = "line";
+      break;
+    case "cone":
+      shapeType = "cone";
+      break;
+    case "rect":
+    case "rectangle":
+      shapeType = "rectangle";
+      break;
+    default:
+      shapeType = "circle";
+      break;
+  }
+
+  const docDist = hasFiniteNumericValue(doc.distance) && Number(doc.distance) > 0 ? Number(doc.distance) : null;
+  const specDist = hasFiniteNumericValue(profile?.templateSpec?.distanceFt) && Number(profile.templateSpec.distanceFt) > 0
+    ? Number(profile.templateSpec.distanceFt)
+    : null;
+  const directionDeg = hasFiniteNumericValue(doc.direction) ? Number(doc.direction) : 0;
+  const isHex = Boolean(canvasObj?.grid?.isHexagonal);
+  const angleDeg = hasFiniteNumericValue(doc.angle) && Number(doc.angle) > 0
+    ? Number(doc.angle)
+    : (isHex ? 60 : 90);
+  const docWidthFt = hasFiniteNumericValue(doc.width) && Number(doc.width) > 0 ? Number(doc.width) : null;
+  const lineWidthPx = Math.max(1, Math.round(docWidthFt === null ? gridWidthPx : docWidthFt * distancePixels));
+
+  let shape;
+  let effectiveDistanceFt;
+  switch (shapeType) {
+    case "line":
+      effectiveDistanceFt = docDist ?? specDist ?? 20;
+      shape = {
+        type: "line",
+        x,
+        y,
+        length: effectiveDistanceFt * distancePixels,
+        width: lineWidthPx,
+        rotation: directionDeg,
+      };
+      break;
+    case "cone":
+      effectiveDistanceFt = docDist ?? specDist ?? 20;
+      shape = {
+        type: "cone",
+        x,
+        y,
+        radius: effectiveDistanceFt * distancePixels,
+        angle: angleDeg,
+        rotation: directionDeg,
+      };
+      break;
+    case "rectangle":
+      if (docDist === null) {
+        effectiveDistanceFt = specDist ?? 20;
+        const sidePx = effectiveDistanceFt * distancePixels;
+        shape = {
+          type: "rectangle",
+          x,
+          y,
+          width: sidePx,
+          height: sidePx,
+        };
+      }
+      else {
+        const dirRad = (directionDeg * Math.PI) / 180;
+        const distPx = docDist * distancePixels;
+        const dx = distPx * Math.cos(dirRad);
+        const dy = distPx * Math.sin(dirRad);
+        const widthPx = Math.abs(dx);
+        const heightPx = Math.abs(dy);
+        effectiveDistanceFt = specDist ?? Math.max(widthPx, heightPx) / distancePixels;
+        shape = {
+          type: "rectangle",
+          x: dx >= 0 ? x : x + dx,
+          y: dy >= 0 ? y : y + dy,
+          width: widthPx,
+          height: heightPx,
+        };
+      }
+      break;
+    default:
+      effectiveDistanceFt = docDist ?? specDist ?? 20;
+      shape = {
+        type: "circle",
+        x,
+        y,
+        radius: effectiveDistanceFt * distancePixels,
+      };
+      break;
+  }
+
+  const docElev = hasFiniteNumericValue(doc.elevation) ? Number(doc.elevation) : 0;
+  const originElevationFt = isSelfOriginTemplate ? casterElevationFt : docElev;
+  const docLevel = typeof doc.level === "string"
+    ? doc.level
+    : (doc.level?.id ?? doc.levelId ?? null);
+  const resolvedLevelId = docLevel ?? casterToken?.document?.level ?? canvasObj?.level?.id ?? null;
+  const sceneId = doc.parent?.id ?? template?.document?.parent?.id ?? canvasObj?.scene?.id ?? null;
+
+  return buildFullRegionGeometry(shape, {
+    fallbackType: shapeType,
+    distanceFt: effectiveDistanceFt,
+    pxPerFt: distancePixels,
+    gridSizePx: gridWidthPx,
+    gridDistanceFt: gridDistance,
+    isSpread: Boolean(profile?.templateSpec?.isSpread),
+    originPx: isSelfOriginTemplate ? { x, y } : null,
+    originElevationFt,
+    elevation: null,
+    levels: resolvedLevelId ? [resolvedLevelId] : null,
+    restriction: null,
+    shapes: [shape],
+    levelId: resolvedLevelId,
+    sceneId,
+  });
+}
+
 /**
  * Place a Foundry v14 AoE Region template (or use a provided region), capture tokens inside its
  * 3D elevation + Line-of-Effect volume, and defer instantaneous deletion / duration flag stamping
@@ -1801,6 +1952,15 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
         };
       }
       const doc = placed?.document ?? template?.document ?? placed;
+      const regionGeometry = buildRegionGeometryFromAbilityTemplate(doc, template, profile, {
+        canvasObj,
+        casterToken,
+        casterElevationFt,
+        isSelfOriginTemplate,
+        distancePixels,
+        gridWidthPx,
+        gridDistance,
+      });
       const flagExcludedIds = doc?.flags?.["pf1-next"]?.selectiveExcludedIds
         ?? (typeof doc?.getFlag === "function" ? doc.getFlag("pf1-next", "selectiveExcludedIds") : null);
       const rawExcludedIds = Array.isArray(placed?.selectiveExcludedIds)
@@ -1810,26 +1970,94 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
       // Recover all visible tokens captured by the template (including Shift+Click excluded allies
       // that AbilityTemplate._previewTargets removes from game.user.targets during aiming).
       const placeables = Array.isArray(canvasObj?.tokens?.placeables) ? canvasObj.tokens.placeables : [];
+      const rawSceneTokens = canvasObj?.scene?.tokens;
+      let sceneTokens = [];
+      if (Array.isArray(rawSceneTokens)) {
+        sceneTokens = rawSceneTokens;
+      }
+      else if (Array.isArray(rawSceneTokens?.contents)) {
+        sceneTokens = rawSceneTokens.contents;
+      }
+      else if (rawSceneTokens && typeof rawSceneTokens[Symbol.iterator] === "function") {
+        sceneTokens = Array.from(rawSceneTokens);
+      }
       const userTargets = Array.from(gameObj?.user?.targets ?? []);
       const tokenById = new Map();
-      for (const tok of [...placeables, ...userTargets]) {
+      for (const tok of [...placeables, ...sceneTokens, ...userTargets]) {
         const tid = String(tok?.document?.id ?? tok?.id ?? "");
         if (tid && !tokenById.has(tid)) tokenById.set(tid, tok);
       }
+
+      const captureViaGeometry = () => {
+        if (!regionGeometry) return [];
+        const runtimeForGeom = { game: gameObj, canvas: canvasObj };
+        if (placeables.length > 0) {
+          const candidates = [...placeables];
+          const seenIds = new Set(candidates.map((t) => String(t?.document?.id ?? t?.id ?? "")).filter(Boolean));
+          for (const tok of sceneTokens) {
+            const tid = String(tok?.document?.id ?? tok?.id ?? "");
+            if (!tid || seenIds.has(tid)) continue;
+            seenIds.add(tid);
+            candidates.push(tok);
+          }
+          return candidates.filter((tok) => {
+            if (!tok) return false;
+            if (!isGM && isTokenHiddenOrSecretForPlayer(tok)) return false;
+            return evaluateReplayGeometryContainsToken(regionGeometry, tok, runtimeForGeom, {
+              originScene: canvasObj?.scene,
+            });
+          });
+        }
+        if (canvasObj?.scene && sceneTokens.length > 0) {
+          return evaluateTokensOnSceneForGeometry(canvasObj.scene, regionGeometry, runtimeForGeom, {
+            excludeHiddenForPlayers: !isGM,
+            isGM,
+          });
+        }
+        return [];
+      };
+
       let rawCap;
       if (hasExplicitTargets) {
         rawCap = options.targets;
       }
-      else if (Array.isArray(placed?.targetSummary?.visibleTokenIds)) {
-        rawCap = placed.targetSummary.visibleTokenIds
-          .map((id) => tokenById.get(String(id)))
-          .filter(Boolean);
-      }
       else {
-        const fromTemplate = typeof template.getTokensWithin === "function"
-          ? Array.from(template.getTokensWithin() ?? [])
-          : [];
-        rawCap = fromTemplate.length > 0 ? fromTemplate : userTargets;
+        let fromTemplate = [];
+        const templateDestroyed = template.destroyed === true || template.template?.destroyed === true;
+        if (!templateDestroyed && typeof template.getTokensWithin === "function") {
+          try {
+            fromTemplate = Array.from(template.getTokensWithin() ?? []);
+          }
+          catch {
+            fromTemplate = [];
+          }
+        }
+        if (fromTemplate.length > 0) {
+          rawCap = fromTemplate;
+        }
+        else if (regionGeometry) {
+          const fromGeometry = captureViaGeometry();
+          if (fromGeometry.length > 0) {
+            rawCap = fromGeometry;
+          }
+          else if (Array.isArray(placed?.targetSummary?.visibleTokenIds) && placed.targetSummary.visibleTokenIds.length > 0) {
+            rawCap = placed.targetSummary.visibleTokenIds
+              .map((id) => tokenById.get(String(id)))
+              .filter(Boolean);
+          }
+          else {
+            rawCap = userTargets;
+          }
+        }
+        else if (Array.isArray(placed?.targetSummary?.visibleTokenIds)) {
+          const fromSummary = placed.targetSummary.visibleTokenIds
+            .map((id) => tokenById.get(String(id)))
+            .filter(Boolean);
+          rawCap = fromSummary.length > 0 ? fromSummary : userTargets;
+        }
+        else {
+          rawCap = userTargets;
+        }
       }
 
       const visibleTokens = rawCap.filter((t) => {
@@ -1849,8 +2077,8 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
           if (sanitizedExcludedIds.length >= selectiveMaxExclusions) break;
           const id = String(rawId ?? "");
           if (!id || seen.has(id)) continue;
+          if (!visibleIds.has(id)) continue;
           if (!isGM) {
-            if (!visibleIds.has(id)) continue;
             const candidateTok = tokenById.get(id)
               ?? rawCap.find((t) => String(t?.document?.id ?? t?.id ?? "") === id)
               ?? null;
@@ -1864,10 +2092,11 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
       return {
         cancelled: false,
         tokens: visibleTokens,
-        regionGeometry: null,
+        regionGeometry,
         regionId: null,
         template: placed,
         selectiveExcludedIds: sanitizedExcludedIds,
+        hadExplicitSelectiveExclusions: rawExcludedIds.length > 0,
         usedAbilityTemplate: true,
       };
     }
@@ -2114,7 +2343,8 @@ export async function executeSpellCast({
   const selectiveTargetInputs = hiddenIdsForPlayer
     ? targetInputs.filter((ti) => !hiddenIdsForPlayer.has(String(ti?.id ?? "")))
     : targetInputs;
-  const rawExplicitExcluded = Array.isArray(excludedTargetIds) && excludedTargetIds.length > 0
+  const callerHasExplicit = Array.isArray(excludedTargetIds) && excludedTargetIds.length > 0;
+  const rawExplicitExcluded = callerHasExplicit
     ? excludedTargetIds
     : (Array.isArray(capture.selectiveExcludedIds) ? capture.selectiveExcludedIds : []);
   const explicitExcludedForSelection = hiddenIdsForPlayer
@@ -2125,7 +2355,10 @@ export async function executeSpellCast({
     profile.casterIsNpc,
     profile.selectiveMaxExclusions,
     explicitExcludedForSelection,
-    { isGM: resolvedIsGM },
+    {
+      isGM: resolvedIsGM,
+      allowAutoFallback: !(callerHasExplicit || capture.hadExplicitSelectiveExclusions === true),
+    },
   );
 
   // 4. Roll typed spell damage with PF1e Empower / Maximize rules
