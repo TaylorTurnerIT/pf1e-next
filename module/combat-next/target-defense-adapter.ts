@@ -139,6 +139,49 @@ export interface TargetProfileOverrides {
   readonly concealmentOverride?: number;
 }
 
+const CANONICAL_PF1_CREATURE_TYPES: ReadonlySet<string> = new Set([
+  "aberration",
+  "animal",
+  "construct",
+  "dragon",
+  "fey",
+  "humanoid",
+  "magical beast",
+  "monstrous humanoid",
+  "ooze",
+  "outsider",
+  "plant",
+  "undead",
+  "vermin",
+]);
+
+function unwrapTraitOrStringList(raw: unknown): string[] {
+  if (typeof raw === "string") {
+    const trimmed = raw.trim().toLowerCase();
+    return trimmed.length > 0 ? [trimmed] : [];
+  }
+  return unwrapTraitList(raw);
+}
+
+function getBuffConcealmentPercent(lowerName: string): { percent: number; isInvisibility: boolean } {
+  if (
+    /\b(?:see|purge|reveal|negate|counter|detect|locate|dispel|suppress)\s+invisibility\b/i.test(lowerName)
+    || /\binvisibility\s+(?:purge|alarm|ward|detector|bane|negation|suppression)\b/i.test(lowerName)
+  ) {
+    return { percent: 0, isInvisibility: false };
+  }
+  if (/(?:^|\b)(?:greater\s+|mass\s+|improved\s+|swift\s+)?invisibility\b/i.test(lowerName)) {
+    return { percent: 50, isInvisibility: true };
+  }
+  if (/\bdisplacement\b/i.test(lowerName) || /\bblink\b/i.test(lowerName)) {
+    return { percent: 50, isInvisibility: false };
+  }
+  if (/\bblur\b/i.test(lowerName)) {
+    return { percent: 20, isInvisibility: false };
+  }
+  return { percent: 0, isInvisibility: false };
+}
+
 export interface ExtendedTargetCombatProfile extends TargetCombatProfile {
   readonly tokenUuid: string | null;
   readonly alignment: string;
@@ -147,6 +190,17 @@ export interface ExtendedTargetCombatProfile extends TargetCombatProfile {
   readonly sr: number;
   readonly ghostTouchArmorBonus: number;
   readonly incorporealTouchAc: number;
+  readonly armorAcBonus: number;
+  readonly shieldAcBonus: number;
+  readonly creatureTypes: readonly string[];
+  readonly creatureSubtypes: readonly string[];
+  readonly isUndead: boolean;
+  readonly isConstruct: boolean;
+  readonly hasFreedomOfMovement: boolean;
+  readonly hasDeathWard: boolean;
+  readonly hasMindBlank: boolean;
+  readonly hasTrueSeeing: boolean;
+  readonly hasSeeInvisibility: boolean;
 }
 
 /**
@@ -1210,11 +1264,28 @@ export function buildTargetCombatProfileFromToken(
       items?: Iterable<Record<string, unknown>>;
       system?: {
         attributes?: {
-          ac?: { normal?: { total?: number }; touch?: { total?: number }; flatFooted?: { total?: number } };
+          ac?: {
+            normal?: {
+              total?: number;
+              armor?: number;
+              armorBonus?: number;
+              shield?: number;
+              shieldBonus?: number;
+            };
+            touch?: { total?: number };
+            flatFooted?: { total?: number };
+          };
           cmd?: { total?: number; flatFootedTotal?: number };
           conditions?: Record<string, unknown>;
         };
-        details?: { alignment?: string };
+        traits?: {
+          creatureTypes?: unknown;
+          creatureSubtypes?: unknown;
+        };
+        details?: {
+          alignment?: string;
+          race?: unknown;
+        };
       };
     };
   };
@@ -1227,18 +1298,17 @@ export function buildTargetCombatProfileFromToken(
 
   const coverBonus = COVER_AC_BONUSES[overrides.cover ?? "none"] ?? 0;
   const isProne = Boolean(overrides.targetProne ?? conds.prone ?? statuses.has("prone"));
-  const invisible = Boolean(conds.invisible ?? statuses.has("invisible"));
-
-  const autoConceal = invisible ? 50 : 0;
-  const concealmentPercent = overrides.concealmentOverride === undefined
-    ? Math.max(autoConceal, Number(overrides.concealmentPercent ?? 0))
-    : Number(overrides.concealmentOverride) || 0;
+  let invisible = Boolean(conds.invisible ?? statuses.has("invisible"));
 
   const extracted = extractActorDefenses(actor);
   const items = Array.from(actor?.items ?? []);
+  const isBrokenItem = (item: Record<string, unknown>): boolean => {
+    const itemSys = item.system as { broken?: boolean; isBroken?: boolean } | undefined;
+    return item.broken === true || item.isBroken === true || itemSys?.broken === true || itemSys?.isBroken === true;
+  };
   const isItemActive = (item: Record<string, unknown>): boolean => {
     const itemSys = item.system as { disabled?: boolean; active?: boolean; equipped?: boolean } | undefined;
-    if (itemSys?.disabled) return false;
+    if (item.isActive === false || itemSys?.disabled) return false;
     if (item.type === "buff" && itemSys?.active === false) return false;
     if (item.type === "equipment" && itemSys?.equipped === false) return false;
     return true;
@@ -1288,16 +1358,127 @@ export function buildTargetCombatProfileFromToken(
     ? new Set<DenyDexCause>([...baseDenyDexCauses, "flatFooted"])
     : baseDenyDexCauses;
 
+  let autoConceal = invisible ? 50 : 0;
   let mirrorImages = 0;
+  let armorAcBonus = 0;
+  let shieldAcBonus = 0;
+  let sawEquippedArmorItem = false;
+  let sawEquippedShieldItem = false;
+  let hasFreedomOfMovement = false;
+  let hasDeathWard = false;
+  let hasMindBlank = false;
+  let hasTrueSeeing = false;
+  let hasSeeInvisibility = false;
+  const creatureTypeSet = new Set<string>(extracted.creatureTypes);
+  const creatureSubtypeSet = new Set<string>(extracted.creatureSubtypes);
   const fortificationPercent = extracted.fortificationPercent;
+
   for (const item of items) {
+    const itemType = String(item.type ?? "").toLowerCase();
+    const itemSys = item.system as {
+      active?: boolean;
+      equipped?: boolean;
+      disabled?: boolean;
+      level?: number;
+      armor?: { value?: number | null; enh?: number | null };
+      creatureTypes?: unknown;
+      creatureSubtypes?: unknown;
+    } | undefined;
+
+    if (itemType === "race") {
+      for (const ct of unwrapTraitOrStringList(itemSys?.creatureTypes)) creatureTypeSet.add(ct);
+      for (const cst of unwrapTraitOrStringList(itemSys?.creatureSubtypes)) creatureSubtypeSet.add(cst);
+      continue;
+    }
+
+    if (itemType === "equipment") {
+      if (itemSys?.equipped !== true) continue;
+      const armorMeta = extractArmorEnchantmentsAndMaterial(item as unknown as FoundryLikeItem);
+      if (armorMeta.isArmorOrShield) {
+        // Track equipped armor/shield BEFORE active/broken skips so disabled/broken gear blocks ac.normal fallback.
+        if (armorMeta.kind === "armor") sawEquippedArmorItem = true;
+        else if (armorMeta.kind === "shield") sawEquippedShieldItem = true;
+        if (!isItemActive(item) || isBrokenItem(item)) continue;
+        const baseAc = Math.max(0, Math.floor(Number(itemSys.armor?.value ?? 0) || 0));
+        const enhAc = Math.max(0, Math.floor(Number(itemSys.armor?.enh ?? 0) || 0));
+        const totalAc = baseAc + enhAc;
+        if (armorMeta.kind === "armor") {
+          armorAcBonus = Math.max(armorAcBonus, totalAc);
+        } else if (armorMeta.kind === "shield") {
+          shieldAcBonus = Math.max(shieldAcBonus, totalAc);
+        }
+      }
+      continue;
+    }
+
     if (!isItemActive(item)) continue;
-    const itemSys = item.system as { active?: boolean; level?: number } | undefined;
+
     const name = String(item.name ?? "").toLowerCase();
-    if (item.type === "buff" && itemSys?.active && name.includes("mirror image")) {
-      mirrorImages = Math.max(mirrorImages, Number(itemSys.level ?? 4));
+    if (itemType === "buff" && itemSys?.active === true) {
+      if (name.includes("mirror image")) {
+        const rawCount = Number(itemSys.level ?? 4);
+        const count = Number.isFinite(rawCount) ? Math.floor(rawCount) : 0;
+        mirrorImages = Math.max(mirrorImages, count);
+      }
+      const buffConceal = getBuffConcealmentPercent(name);
+      if (buffConceal.percent > 0) {
+        autoConceal = Math.max(autoConceal, buffConceal.percent);
+      }
+      if (buffConceal.isInvisibility) {
+        invisible = true;
+      }
+      if (/\bfreedom\s+of\s+movement\b/i.test(name)) hasFreedomOfMovement = true;
+      if (/\bdeath\s+ward\b/i.test(name)) hasDeathWard = true;
+      if (/\bmind\s+blank\b/i.test(name)) hasMindBlank = true;
+      if (/\btrue\s+seeing\b/i.test(name)) hasTrueSeeing = true;
+      if (/\bsee\s+invisibility\b/i.test(name)) hasSeeInvisibility = true;
     }
   }
+
+  // Fallback to ac.normal breakdown only when no equipped item was seen for that slot
+  const acNormal = ac.normal;
+  if (!sawEquippedArmorItem && armorAcBonus === 0 && acNormal) {
+    const fallbackArmor = Number(acNormal.armorBonus ?? acNormal.armor ?? 0);
+    if (Number.isFinite(fallbackArmor) && fallbackArmor > 0) {
+      armorAcBonus = Math.floor(fallbackArmor);
+    }
+  }
+  if (!sawEquippedShieldItem && shieldAcBonus === 0 && acNormal) {
+    const fallbackShield = Number(acNormal.shieldBonus ?? acNormal.shield ?? 0);
+    if (Number.isFinite(fallbackShield) && fallbackShield > 0) {
+      shieldAcBonus = Math.floor(fallbackShield);
+    }
+  }
+
+  // Include creature type/subtype metadata from system.details.race (only canonical types for plain strings)
+  const detailsRace = sys.details?.race;
+  if (typeof detailsRace === "string") {
+    const raceLower = detailsRace.trim().toLowerCase();
+    if (CANONICAL_PF1_CREATURE_TYPES.has(raceLower)) {
+      creatureTypeSet.add(raceLower);
+    }
+  } else if (detailsRace && typeof detailsRace === "object") {
+    const raceRec = detailsRace as { creatureTypes?: unknown; creatureSubtypes?: unknown };
+    for (const ct of unwrapTraitOrStringList(raceRec.creatureTypes)) creatureTypeSet.add(ct);
+    for (const cst of unwrapTraitOrStringList(raceRec.creatureSubtypes)) creatureSubtypeSet.add(cst);
+  }
+
+  const creatureTypes = Array.from(creatureTypeSet);
+  const creatureSubtypes = Array.from(creatureSubtypeSet);
+  const isUndead = creatureTypes.includes("undead");
+  const isConstruct = creatureTypes.includes("construct");
+
+  // CRB p. 314: Mirror Image caps at 8 images max
+  mirrorImages = Math.min(8, Math.max(0, mirrorImages));
+
+  const clampConcealment = (raw: unknown): number => {
+    const n = Number(raw);
+    if (!Number.isFinite(n)) return 0;
+    return Math.min(100, Math.max(0, n));
+  };
+  const concealmentPercent = overrides.concealmentOverride === undefined
+    ? Math.max(clampConcealment(autoConceal), clampConcealment(overrides.concealmentPercent ?? 0))
+    : clampConcealment(overrides.concealmentOverride);
 
   const alignment = String(sys.details?.alignment ?? "").trim().toLowerCase();
   const isEvil = alignment === "le" || alignment === "ne" || alignment === "ce" || /\bevil\b/.test(alignment);
@@ -1326,6 +1507,17 @@ export function buildTargetCombatProfileFromToken(
     touchAc,
     incorporealTouchAc,
     ghostTouchArmorBonus,
+    armorAcBonus,
+    shieldAcBonus,
+    creatureTypes,
+    creatureSubtypes,
+    isUndead,
+    isConstruct,
+    hasFreedomOfMovement,
+    hasDeathWard,
+    hasMindBlank,
+    hasTrueSeeing,
+    hasSeeInvisibility,
     sr: extracted.sr,
     flatFootedAc: Number(ac.flatFooted?.total ?? 10) + coverBonus,
     cmd: Number(cmd.total ?? 10),

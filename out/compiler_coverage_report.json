@@ -5,23 +5,23 @@
   "irTotalRecords": 20484,
   "original_book_verified": false,
   "validationGate": {
-    "totalRuleElementsValidated": 17638,
+    "totalRuleElementsValidated": 18458,
     "invalidRuleElements": 0,
     "danglingLegacyPf1Uuids": 0,
     "ruleElementCountsByKey": {
       "ActionTrigger": 37,
       "ArchetypeReplace": 67,
-      "Aura": 116,
+      "Aura": 123,
       "ChoiceSet": 101,
       "CriticalSpec": 31,
-      "DamageDice": 154,
-      "FlatModifier": 7252,
+      "DamageDice": 159,
+      "FlatModifier": 7333,
       "GrantItem": 88,
       "MetamagicModifier": 93,
       "PolymorphForm": 111,
-      "ResistanceDR": 776,
-      "RollOption": 6510,
-      "SpellEffectLink": 2274,
+      "ResistanceDR": 785,
+      "RollOption": 6908,
+      "SpellEffectLink": 2594,
       "StatReplacement": 28
     }
   },
@@ -74,18 +74,22 @@
       "baselineCoreBuffs": 185,
       "baselineCoveragePct": 6.11,
       "applicableSpells": 2780,
-      "compiledSpellLinks": 2274,
-      "applicableCoveragePct": 81.8,
-      "allCoreSpellsCoveragePct": 75.1,
+      "compiledSpellLinks": 2594,
+      "applicableCoveragePct": 93.31,
+      "allCoreSpellsCoveragePct": 85.67,
       "skippedInstantaneousNonEffect": 248,
       "byLinkKind": {
-        "buff-defense": 423,
+        "buff-defense": 428,
         "content-buff-inline": 114,
         "core-buff-uuid": 70,
+        "curated-spell-overlay": 2,
         "debuff-condition": 1352,
         "figment-illusion": 206,
         "polymorph": 104,
-        "shadow-magic": 5
+        "shadow-magic": 5,
+        "structured-area-save": 45,
+        "structured-descriptor": 111,
+        "structured-subschool": 157
       },
       "validationErrors": 0
     },
@@ -241,6 +245,11 @@
       "rulesCount": 106,
       "validationErrors": 0
     },
+    "curatedSpellBuffs": {
+      "curatedSpellBuffs": 78,
+      "curatedSpellBuffRules": 180,
+      "validationErrors": 0
+    },
     "eitr2021": {
       "totalFeatsCovered": 187,
       "universalCombatOptionsCount": 3,
@@ -259,10 +268,11 @@
     "compiled_equipment_catalog.json": 2084531,
     "compiled_feats_prereqs.json": 902305,
     "compiled_item_rules.json": 2404063,
-    "compiled_spell_effect_links.json": 1543365,
+    "compiled_spell_effect_links.json": 1763651,
     "compiled_trait_rules.json": 1233513,
     "curated_consumables.json": 77779,
+    "curated_spell_buffs.json": 124764,
     "eitr_2021_overrides.json": 41182,
-    "manifest.json": 1418
+    "manifest.json": 1544
   }
 }

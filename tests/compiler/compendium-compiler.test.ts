@@ -44,6 +44,7 @@ import {
   type CompiledSpellEffectLinksPack,
   type CompiledTraitRulesPack,
   type CuratedConsumablesPack,
+  type CuratedSpellBuffsPack,
   type FetchLike,
 } from "../../module/rules/compiled-index";
 
@@ -106,6 +107,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
   let classAbilitiesPack: CompiledClassAbilitiesPack;
   let equipmentCatalogPack: CompiledEquipmentCatalogPack;
   let curatedConsumablesPack: CuratedConsumablesPack;
+  let curatedSpellBuffsPack: CuratedSpellBuffsPack;
   let eitrPack: CompiledEitrOverridesManifest;
   let manifest: CompiledOverridesManifest;
   let coverageReport: Record<string, any>;
@@ -137,6 +139,9 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
     curatedConsumablesPack = readJson<CuratedConsumablesPack>(
       path.join(OVERRIDES_DIR, COMPILED_PACK_FILENAMES.curatedConsumables),
     );
+    curatedSpellBuffsPack = readJson<CuratedSpellBuffsPack>(
+      path.join(OVERRIDES_DIR, COMPILED_PACK_FILENAMES.curatedSpellBuffs),
+    );
     eitrPack = readJson<CompiledEitrOverridesManifest>(
       path.join(OVERRIDES_DIR, COMPILED_PACK_FILENAMES.eitrOverrides),
     );
@@ -154,6 +159,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       classAbilities: classAbilitiesPack,
       equipmentCatalog: equipmentCatalogPack,
       curatedConsumables: curatedConsumablesPack,
+      curatedSpellBuffs: curatedSpellBuffsPack,
       eitrOverrides: eitrPack,
       manifest,
     };
@@ -171,6 +177,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       [COMPILED_PACK_FILENAMES.classAbilities, classAbilitiesPack],
       [COMPILED_PACK_FILENAMES.equipmentCatalog, equipmentCatalogPack],
       [COMPILED_PACK_FILENAMES.curatedConsumables, curatedConsumablesPack],
+      [COMPILED_PACK_FILENAMES.curatedSpellBuffs, curatedSpellBuffsPack],
       [COMPILED_PACK_FILENAMES.eitrOverrides, eitrPack],
     ];
 
@@ -197,6 +204,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
     expect(failures).toEqual([]);
     expect(totalValidated).toBeGreaterThanOrEqual(10000);
     expect(manifest.counts.invalidRuleElements).toBe(0);
+    expect(manifest.counts.totalValidatedRuleElements).toBe(totalValidated);
     expect(coverageReport.validationGate.invalidRuleElements).toBe(0);
     expect(coverageReport.validationGate.totalRuleElementsValidated).toBe(totalValidated);
   });
@@ -211,6 +219,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       classAbilitiesPack,
       equipmentCatalogPack,
       curatedConsumablesPack,
+      curatedSpellBuffsPack,
       eitrPack,
       manifest,
     };
@@ -226,6 +235,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
     expect(classAbilitiesPack.original_book_verified).toBe(false);
     expect(equipmentCatalogPack.original_book_verified).toBe(false);
     expect(curatedConsumablesPack.original_book_verified).toBe(false);
+    expect(curatedSpellBuffsPack.original_book_verified).toBe(false);
     expect(eitrPack.original_book_verified).toBe(false);
     expect(manifest.original_book_verified).toBe(false);
     expect(coverageReport.original_book_verified).toBe(false);
@@ -528,7 +538,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       "systems/pf1-next/packs/next-overrides",
       mockFetch,
     );
-    expect(fetchedUrls).toHaveLength(10);
+    expect(fetchedUrls).toHaveLength(11);
     expect(fetchedUrls[0]).toContain("systems/pf1-next/packs/next-overrides/");
     expect(loadedFromUrl.getStats().archetypeCount).toBe(67);
     expect(loadedFromUrl.getStats().classAbilityCount).toBe(classAbilitiesPack.compiledCount);
@@ -540,6 +550,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
         + equipmentCatalogPack.items.length,
     );
     expect(loadedFromUrl.getStats().curatedConsumableCount).toBe(curatedConsumablesPack.consumables.length);
+    expect(loadedFromUrl.getStats().curatedSpellBuffCount).toBe(curatedSpellBuffsPack.spellBuffs.length);
     expect(loadedFromUrl.getEitrOverrides()?.totalFeatsCovered).toBe(187);
 
     // Cleanly restores default singleton state

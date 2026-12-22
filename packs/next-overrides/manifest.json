@@ -8,7 +8,7 @@
     "featPrereqNodes": 2938,
     "featPrereqBase1ppNodes": 2928,
     "featPrereqEitrNewNodes": 10,
-    "spellEffectLinks": 2274,
+    "spellEffectLinks": 2594,
     "itemFeatBuffEntries": 4722,
     "traitEntries": 1524,
     "racialTraitEntries": 1112,
@@ -19,8 +19,10 @@
     "curatedEquipmentOverlayRules": 65,
     "curatedConsumables": 59,
     "curatedConsumableRules": 106,
+    "curatedSpellBuffs": 78,
+    "curatedSpellBuffRules": 180,
     "eitrFeatsCovered": 187,
-    "totalValidatedRuleElements": 17638,
+    "totalValidatedRuleElements": 18458,
     "invalidRuleElements": 0,
     "danglingLegacyPf1Uuids": 0,
     "curatedOverridesApplied": 111
@@ -42,13 +44,16 @@
       "bytes": 2404063
     },
     "compiled_spell_effect_links.json": {
-      "bytes": 1543365
+      "bytes": 1763651
     },
     "compiled_trait_rules.json": {
       "bytes": 1233513
     },
     "curated_consumables.json": {
       "bytes": 77779
+    },
+    "curated_spell_buffs.json": {
+      "bytes": 124764
     },
     "eitr_2021_overrides.json": {
       "bytes": 41182

@@ -4014,13 +4014,26 @@ def transpile_foundry_doc_changes(doc: Dict[str, Any], source_tag: str) -> List[
     return rules
 
 
+def _normalize_spell_descriptors(raw_descriptors: Sequence[str]) -> Set[str]:
+    """Normalize structured YAML spell descriptors (e.g. 'mind-affecting' -> 'mindaffecting')."""
+    out: Set[str] = set()
+    for raw in raw_descriptors:
+        for part in str(raw).lower().replace(" or ", ",").split(","):
+            tok = re.sub(r"[^a-z]+", "", part)
+            if tok and tok not in ("seetext", "none"):
+                out.add(tok)
+    return out
+
+
 def compile_spell_effect_links(
     core_spells: List[Dict[str, Any]],
     core_buffs: List[Dict[str, Any]],
     content_buffs: List[Dict[str, Any]],
     ir_spells_by_norm: Dict[str, Dict[str, Any]],
+    curated_spell_doc_ids: Optional[Set[str]] = None,
 ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """Compile validated `SpellEffectLink` rules across all 3,028 core spells."""
+    curated_ids: Set[str] = curated_spell_doc_ids or set()
     # Index core buffs by linked spell ID and by normalized name (spell buffs only for name match)
     core_buff_by_spell_id: Dict[str, Dict[str, Any]] = {}
     core_buff_by_norm: Dict[str, Dict[str, Any]] = {}
@@ -4050,6 +4063,53 @@ def compile_spell_effect_links(
         "hazard_zone",
         "grapple_zone",
     }
+    # Structured YAML spell classification sets (zero prose scraping)
+    STRUCTURED_TRACKED_SUBSCHOOLS: Set[str] = {
+        "compulsion",
+        "charm",
+    }
+    STRUCTURED_CONJ_DIV_HEAL_SUBSCHOOLS: Set[str] = {
+        "summoning",
+        "calling",
+        "creation",
+        "creation or calling",
+        "teleportation",
+        "scrying",
+        "healing",
+    }
+    STRUCTURED_CORE_DESCRIPTORS: Set[str] = {
+        "fear",
+        "mindaffecting",
+        "curse",
+        "poison",
+        "disease",
+        "pain",
+        "emotion",
+    }
+    STRUCTURED_EXT_DESCRIPTORS: Set[str] = {
+        "death",
+        "darkness",
+        "light",
+        "shadow",
+        "languagedependent",
+        "meditative",
+        "ruse",
+        "force",
+        "acid",
+        "cold",
+        "electricity",
+        "fire",
+        "sonic",
+        "air",
+        "earth",
+        "water",
+        "good",
+        "evil",
+        "lawful",
+        "chaotic",
+        "draconic",
+    }
+    STRUCTURED_COMBAT_IR_KINDS: Set[str] = {"damage", "heal", "summon"}
 
     compiled: List[Dict[str, Any]] = []
     stats = Counter()
@@ -4198,8 +4258,12 @@ def compile_spell_effect_links(
         applicable_total += 1
 
         # Only compile spells backed by genuine buff link, IR effect_kind, shadow/polymorph/figment,
-        # extracted mechanical rules/conditions, or combat compulsion/charm/curse/protection/abjuration tracking
-        has_grounded_effect = bool(
+        # extracted mechanical rules/conditions, curated spell overlay ID, or structured YAML fields
+        # (subschool, normalized descriptors, saveType, area/template, or combat IR kind).
+        subschools_norm = {s.lower().strip() for s in sp["subschool"]}
+        descriptors_norm = _normalize_spell_descriptors(sp["descriptors"])
+        is_curated_spell = sid in curated_ids
+        has_legacy_grounded = bool(
             matched_core_buff
             or matched_content_buff
             or shadow_info
@@ -4208,8 +4272,23 @@ def compile_spell_effect_links(
             or ir_kind in APPLICABLE_IR_KINDS
             or extracted_conditions
             or mech_rules
-            or any(s in sp["subschool"] for s in ("compulsion", "charm"))
-            or any(d in sp["descriptors"] for d in ("fear", "mind-affecting", "curse", "poison", "disease", "pain", "emotion"))
+            or (subschools_norm & STRUCTURED_TRACKED_SUBSCHOOLS)
+            or (descriptors_norm & STRUCTURED_CORE_DESCRIPTORS)
+        )
+        has_struct_subschool = bool(subschools_norm & STRUCTURED_CONJ_DIV_HEAL_SUBSCHOOLS)
+        has_struct_descriptor = bool(descriptors_norm & STRUCTURED_EXT_DESCRIPTORS)
+        has_struct_area_save = bool(
+            sp["saveType"] in SAVE_KEYS
+            or sp["areaVal"]
+            or sp["hasTemplate"]
+            or ir_kind in STRUCTURED_COMBAT_IR_KINDS
+        )
+        has_grounded_effect = bool(
+            has_legacy_grounded
+            or is_curated_spell
+            or has_struct_subschool
+            or has_struct_descriptor
+            or has_struct_area_save
         )
 
         if not has_grounded_effect:
@@ -4327,6 +4406,15 @@ def compile_spell_effect_links(
                     link_kind = "polymorph"
                 elif ie_subtype == "figment":
                     link_kind = "figment-illusion"
+                elif not has_legacy_grounded:
+                    if is_curated_spell:
+                        link_kind = "curated-spell-overlay"
+                    elif has_struct_subschool:
+                        link_kind = "structured-subschool"
+                    elif has_struct_descriptor:
+                        link_kind = "structured-descriptor"
+                    else:
+                        link_kind = "structured-area-save"
                 elif ie_subtype == "debuff":
                     link_kind = "debuff-condition"
                 else:
@@ -5687,12 +5775,26 @@ def compile_all(
             rec = json.loads(line)
             ir_buffs_by_norm[norm_name(rec["name"])] = rec
 
+    curated_spell_doc_ids: Set[str] = set()
+    csb_fname = "curated_spell_buffs.json"
+    csb_src = DEFAULT_OUT_DIR / csb_fname
+    if csb_src.exists():
+        csb_data = json.loads(csb_src.read_text(encoding="utf-8"))
+        for entry in csb_data.get("spellBuffs", []):
+            sdoc = entry.get("spellDocId")
+            if isinstance(sdoc, str) and sdoc.strip():
+                curated_spell_doc_ids.add(sdoc.strip())
+
     # ------------------------------------------------------------------
     # Stage 2: Generalized Rule-Shape Lowering
     # ------------------------------------------------------------------
     feats_pack = compile_feats_prereqs(ir_dir, eitr_raw, feat_uuid_by_norm, feat_desc_by_norm)
     spells_pack, spells_cov = compile_spell_effect_links(
-        core_spells, core_buffs, content_buffs, ir_spells_by_norm
+        core_spells,
+        core_buffs,
+        content_buffs,
+        ir_spells_by_norm,
+        curated_spell_doc_ids=curated_spell_doc_ids,
     )
     items_pack, items_cov = compile_item_feat_buff_pack(
         core_magic_items,
@@ -5782,6 +5884,24 @@ def compile_all(
         cons_out.write_bytes(cons_raw_bytes)
     consumables_count = len(consumables_pack.get("consumables", []))
 
+    # Stage 2H: Validate and copy Curated Spells & Buffs (`curated_spell_buffs.json`)
+    csb_out = out_dir / csb_fname
+    if not csb_src.exists():
+        raise FileNotFoundError(f"Required curated spell buffs file missing: {csb_src}")
+    csb_raw_bytes = csb_src.read_bytes()
+    spell_buffs_pack = json.loads(csb_raw_bytes.decode("utf-8"))
+    if spell_buffs_pack.get("original_book_verified") is not False:
+        raise ValueError(f"Curated spell buffs root {csb_src} must set original_book_verified: false")
+    for sb_entry in spell_buffs_pack.get("spellBuffs", []):
+        if sb_entry.get("original_book_verified") is not False:
+            raise ValueError(
+                f"Curated spell/buff {sb_entry.get('name', sb_entry.get('id'))} must set original_book_verified: false"
+            )
+    if csb_out.resolve() != csb_src.resolve():
+        csb_out.parent.mkdir(parents=True, exist_ok=True)
+        csb_out.write_bytes(csb_raw_bytes)
+    spell_buffs_count = len(spell_buffs_pack.get("spellBuffs", []))
+
     # ------------------------------------------------------------------
     # Stage 5 (pre-gate merge if curated overrides exist)
     # ------------------------------------------------------------------
@@ -5851,6 +5971,17 @@ def compile_all(
         if errs:
             invalid_rules.append(f"{cons_fname}:{r.get('sourceTag', r.get('label', '?'))}: {errs}")
 
+    # Validate Stage 2H curated spell buffs through the same Stage 3 gate
+    dangling_pf1_refs.extend(check_dangling_pf1_uuids(spell_buffs_pack, csb_fname))
+    spell_buff_rules_validated = 0
+    for r in collect_all_rules_recursive(spell_buffs_pack):
+        total_rules_validated += 1
+        spell_buff_rules_validated += 1
+        global_rule_key_counts[r["key"]] += 1
+        errs = validate_rule_element_py(r)
+        if errs:
+            invalid_rules.append(f"{csb_fname}:{r.get('sourceTag', r.get('label', '?'))}: {errs}")
+
     if invalid_rules:
         raise RuntimeError(f"Stage 3 schema gate failed with {len(invalid_rules)} invalid rules: {invalid_rules[:5]}")
     if dangling_pf1_refs:
@@ -5872,6 +6003,7 @@ def compile_all(
     file_sizes[ca_fname] = class_abilities_out.stat().st_size
     file_sizes[eq_fname] = eq_out.stat().st_size
     file_sizes[cons_fname] = cons_out.stat().st_size
+    file_sizes[csb_fname] = csb_out.stat().st_size
 
     manifest_obj = {
         "schemaVersion": SCHEMA_VERSION,
@@ -5894,6 +6026,8 @@ def compile_all(
             "curatedEquipmentOverlayRules": eq_overlay_rules_validated,
             "curatedConsumables": consumables_count,
             "curatedConsumableRules": consumable_rules_validated,
+            "curatedSpellBuffs": spell_buffs_count,
+            "curatedSpellBuffRules": spell_buff_rules_validated,
             "eitrFeatsCovered": eitr_pack["totalFeatsCovered"],
             "totalValidatedRuleElements": total_rules_validated,
             "invalidRuleElements": 0,
@@ -5941,6 +6075,11 @@ def compile_all(
             "curatedConsumables": {
                 "consumablesCount": consumables_count,
                 "rulesCount": consumable_rules_validated,
+                "validationErrors": 0,
+            },
+            "curatedSpellBuffs": {
+                "curatedSpellBuffs": spell_buffs_count,
+                "curatedSpellBuffRules": spell_buff_rules_validated,
                 "validationErrors": 0,
             },
             "eitr2021": eitr_cov,

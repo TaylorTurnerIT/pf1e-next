@@ -45,6 +45,7 @@ export const COMPILED_PACK_FILENAMES = Object.freeze({
   classAbilities: "compiled_class_abilities.json",
   equipmentCatalog: "compiled_equipment_catalog.json",
   curatedConsumables: "curated_consumables.json",
+  curatedSpellBuffs: "curated_spell_buffs.json",
   eitrOverrides: "eitr_2021_overrides.json",
   manifest: "manifest.json",
 } as const);
@@ -373,6 +374,25 @@ export interface CuratedConsumablesPack {
   readonly consumables: readonly CuratedConsumableEntry[];
 }
 
+export interface CuratedSpellBuffEntry {
+  readonly id: string;
+  readonly name: string;
+  readonly sourcePack: "spells" | "buffs";
+  readonly uuid: string;
+  readonly spellId: string;
+  readonly spellDocId: string;
+  readonly category: "buff" | "defense" | "concealment" | "hazard" | "debuff" | "utility";
+  readonly original_book_verified: false;
+  readonly rules: readonly PF1RuleElementSource[];
+}
+
+export interface CuratedSpellBuffsPack {
+  readonly schemaVersion: string;
+  readonly description?: string;
+  readonly original_book_verified: false;
+  readonly spellBuffs: readonly CuratedSpellBuffEntry[];
+}
+
 export interface CompiledRuleIndexBundle {
   readonly featsPrereqs?: CompiledFeatsPrereqsPack;
   readonly spellEffectLinks?: CompiledSpellEffectLinksPack;
@@ -382,6 +402,7 @@ export interface CompiledRuleIndexBundle {
   readonly classAbilities?: CompiledClassAbilitiesPack;
   readonly equipmentCatalog?: CompiledEquipmentCatalogPack;
   readonly curatedConsumables?: CuratedConsumablesPack;
+  readonly curatedSpellBuffs?: CuratedSpellBuffsPack;
   readonly eitrOverrides?: CompiledEitrOverridesManifest;
   readonly manifest?: CompiledOverridesManifest;
 }
@@ -402,6 +423,7 @@ export interface CompiledRuleIndexStats {
   readonly classAbilityCount: number;
   readonly equipmentCatalogCount: number;
   readonly curatedConsumableCount: number;
+  readonly curatedSpellBuffCount: number;
   readonly eitrFeatsCovered: number;
   readonly original_book_verified: false;
 }
@@ -539,6 +561,13 @@ export class CompiledRuleIndex {
   private readonly consumableById = new Map<string, CuratedConsumableEntry>();
   private readonly consumableByNormName = new Map<string, CuratedConsumableEntry>();
   private readonly consumableByUuid = new Map<string, CuratedConsumableEntry>();
+
+  private readonly allCuratedSpellBuffs: readonly CuratedSpellBuffEntry[];
+  private readonly spellBuffById = new Map<string, CuratedSpellBuffEntry>();
+  private readonly spellBuffBySpellId = new Map<string, CuratedSpellBuffEntry>();
+  private readonly spellBuffBySpellDocId = new Map<string, CuratedSpellBuffEntry>();
+  private readonly spellBuffByNormName = new Map<string, CuratedSpellBuffEntry>();
+  private readonly spellBuffByUuid = new Map<string, CuratedSpellBuffEntry>();
 
   private readonly eitrRemovedSet = new Set<string>();
   private readonly eitrWeaponGroupByFeatId = new Map<string, CompiledEitrWeaponGroupUpgrade>();
@@ -740,6 +769,48 @@ export class CompiledRuleIndex {
       }
     }
 
+    // 5E. Index Curated Spell & Buff Overlays
+    this.allCuratedSpellBuffs = bundle.curatedSpellBuffs?.spellBuffs ?? [];
+    for (let i = 0; i < this.allCuratedSpellBuffs.length; i += 1) {
+      const sb = this.allCuratedSpellBuffs[i]!;
+      this.spellBuffById.set(normalizeEntityId(sb.id), sb);
+      if (sb.spellId) {
+        const spIdKey = normalizeSpellId(sb.spellId);
+        if (!this.spellBuffBySpellId.has(spIdKey)) {
+          this.spellBuffBySpellId.set(spIdKey, sb);
+        }
+      }
+      if (sb.spellDocId) {
+        const docKey = normalizeEntityId(sb.spellDocId);
+        if (!this.spellBuffBySpellDocId.has(docKey)) {
+          this.spellBuffBySpellDocId.set(docKey, sb);
+        }
+      }
+      if (sb.uuid) {
+        for (const alias of expandCompendiumUuidAliases(sb.uuid)) {
+          if (!this.spellBuffByUuid.has(alias)) {
+            this.spellBuffByUuid.set(alias, sb);
+          }
+        }
+      }
+      const nn = normalizeLookupName(sb.name);
+      if (nn && !this.spellBuffByNormName.has(nn)) {
+        this.spellBuffByNormName.set(nn, sb);
+      }
+    }
+    // Second pass: index linked spells pack UUID aliases from spellDocId without overwriting direct sb.uuid entries
+    for (let i = 0; i < this.allCuratedSpellBuffs.length; i += 1) {
+      const sb = this.allCuratedSpellBuffs[i]!;
+      if (sb.spellDocId) {
+        const linkedSpellUuid = `Compendium.pf1-next.spells.${sb.spellDocId}`;
+        for (const alias of expandCompendiumUuidAliases(linkedSpellUuid)) {
+          if (!this.spellBuffByUuid.has(alias)) {
+            this.spellBuffByUuid.set(alias, sb);
+          }
+        }
+      }
+    }
+
     // 6. Index EitR 2021 Overrides
     if (this.eitrOverrides) {
       for (const rem of this.eitrOverrides.removedFeats) {
@@ -766,6 +837,7 @@ export class CompiledRuleIndex {
       classAbilityCount: this.allClassAbilities.length,
       equipmentCatalogCount: this.allEquipmentEntries.length,
       curatedConsumableCount: this.allCuratedConsumables.length,
+      curatedSpellBuffCount: this.allCuratedSpellBuffs.length,
       eitrFeatsCovered: this.eitrOverrides?.totalFeatsCovered ?? 0,
       original_book_verified: false,
     };
@@ -906,6 +978,25 @@ export class CompiledRuleIndex {
     return this.allCuratedConsumables;
   }
 
+  getCuratedSpellBuff(idOrNameOrUuid: string): CuratedSpellBuffEntry | undefined {
+    if (!idOrNameOrUuid || !idOrNameOrUuid.trim()) return undefined;
+    const raw = idOrNameOrUuid.trim();
+    if (raw.startsWith("Compendium.")) {
+      return this.spellBuffByUuid.get(normalizeUuidKey(raw));
+    }
+    const idKey = normalizeEntityId(raw);
+    return (
+      this.spellBuffById.get(idKey)
+      ?? this.spellBuffBySpellId.get(normalizeSpellId(raw))
+      ?? this.spellBuffBySpellDocId.get(idKey)
+      ?? this.spellBuffByNormName.get(normalizeLookupName(raw))
+    );
+  }
+
+  getAllCuratedSpellBuffs(): readonly CuratedSpellBuffEntry[] {
+    return this.allCuratedSpellBuffs;
+  }
+
   getCompiledItemEntry(idOrNameOrUuid: string): CompiledItemRuleEntry | undefined {
     if (!idOrNameOrUuid || !idOrNameOrUuid.trim()) return undefined;
     const raw = idOrNameOrUuid.trim();
@@ -992,6 +1083,7 @@ export async function loadCompiledRuleIndex(
     classAbilities,
     equipmentCatalog,
     curatedConsumables,
+    curatedSpellBuffs,
     eitrOverrides,
     manifest,
   ] = await Promise.all([
@@ -1009,6 +1101,9 @@ export async function loadCompiledRuleIndex(
     Promise.resolve()
       .then(() => loader(COMPILED_PACK_FILENAMES.curatedConsumables))
       .catch(() => undefined),
+    Promise.resolve()
+      .then(() => loader(COMPILED_PACK_FILENAMES.curatedSpellBuffs))
+      .catch(() => undefined),
     loader(COMPILED_PACK_FILENAMES.eitrOverrides),
     loader(COMPILED_PACK_FILENAMES.manifest),
   ]);
@@ -1022,6 +1117,7 @@ export async function loadCompiledRuleIndex(
     ...(classAbilities !== undefined ? { classAbilities: classAbilities as CompiledClassAbilitiesPack } : {}),
     ...(equipmentCatalog !== undefined ? { equipmentCatalog: equipmentCatalog as CompiledEquipmentCatalogPack } : {}),
     ...(curatedConsumables !== undefined ? { curatedConsumables: curatedConsumables as CuratedConsumablesPack } : {}),
+    ...(curatedSpellBuffs !== undefined ? { curatedSpellBuffs: curatedSpellBuffs as CuratedSpellBuffsPack } : {}),
     eitrOverrides: eitrOverrides as CompiledEitrOverridesManifest,
     manifest: manifest as CompiledOverridesManifest,
   });
@@ -1189,6 +1285,19 @@ export function getAllCuratedConsumables(
   index: CompiledRuleIndex = defaultCompiledRuleIndex,
 ): readonly CuratedConsumableEntry[] {
   return index.getAllCuratedConsumables();
+}
+
+export function getCuratedSpellBuff(
+  idOrNameOrUuid: string,
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): CuratedSpellBuffEntry | undefined {
+  return index.getCuratedSpellBuff(idOrNameOrUuid);
+}
+
+export function getAllCuratedSpellBuffs(
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): readonly CuratedSpellBuffEntry[] {
+  return index.getAllCuratedSpellBuffs();
 }
 
 export function getCompiledItemRules(

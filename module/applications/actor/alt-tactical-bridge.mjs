@@ -29,6 +29,7 @@ import {
   buildAttackChatCardContext,
   createSequenceRng,
   resolveAction,
+  strikeDamagePartsToInstances,
 } from "../../combat-next/action-resolver.ts";
 import { evaluateActionConditionRestrictions } from "../../combat-next/conditions-next.ts";
 import {
@@ -37,6 +38,7 @@ import {
 } from "../../ux-next/sheets/roll-options-dock.ts";
 import {
   buildTargetCombatProfileFromToken,
+  extractActorDefenses,
   hasWeaponProperty,
   unwrapTraitList,
 } from "../../combat-next/target-defense-adapter.ts";
@@ -1234,10 +1236,19 @@ export function buildPipelineBundleFromActor(
   };
 
   const preparedActor = DEFAULT_ACTOR_PREPARATION_PIPELINE.prepare(pipelineInput);
+  const canExposeTargetTypes = canExposeTargetCreatureTypes({
+    targetToken: spatialOptions?.targetToken ?? null,
+    isGM: spatialOptions?.isGM,
+    gmPrivacyMode: spatialOptions?.gmPrivacyMode,
+  });
+  const targetCreatureOptions = canExposeTargetTypes
+    ? collectTargetCreatureRollOptions(spatialOptions?.targetToken ?? null)
+    : [];
   const strikeRollOptions = {
     options: new Set([
       ...combinedOptions,
       ...preparedActor.stage1.rollOptions.filter((r) => r.enabled).map((r) => r.option),
+      ...targetCreatureOptions,
     ]),
     gripOverrides,
   };
@@ -1449,6 +1460,73 @@ function classifyTokenDisposition(doc) {
   const secretConst = globalThis.CONST?.TOKEN_DISPOSITIONS?.SECRET ?? -2;
   if (dispNum <= secretConst) return "secret";
   return "neutral";
+}
+
+/**
+ * Zero-Wire-safe visibility guard for injecting target creature types/subtypes into
+ * roll options for automatic `Bane` matching:
+ * - Never leaks when `gmPrivacyMode` is `true` (even if invoked on a GM client simulating a player roll).
+ * - Grants visibility to GM clients when `gmPrivacyMode !== true`.
+ * - Grants visibility to non-GM clients strictly when `gmPrivacyMode === false` AND the target
+ *   is neither hidden nor `SECRET` (`-2`) disposition.
+ */
+function canExposeTargetCreatureTypes({ targetToken, isGM, gmPrivacyMode }) {
+  if (!targetToken) return false;
+  if (gmPrivacyMode === true) return false;
+  const viewerIsGM = Boolean(isGM ?? (typeof game !== "undefined" && game.user?.isGM));
+  if (viewerIsGM) return true;
+  if (gmPrivacyMode !== false) return false;
+  const doc = targetToken.document ?? targetToken;
+  if (doc?.hidden === true || targetToken.hidden === true) return false;
+  if (classifyTokenDisposition(doc) === "secret") return false;
+  return true;
+}
+
+function collectTargetCreatureRollOptions(targetToken) {
+  if (!targetToken) return [];
+  const profile = buildTargetCombatProfileFromToken(targetToken);
+  if (!profile) return [];
+  const opts = [];
+  for (const t of profile.creatureTypes ?? []) {
+    const norm = String(t).trim().toLowerCase();
+    if (norm) opts.push(`target:type:${norm}`);
+  }
+  for (const s of profile.creatureSubtypes ?? []) {
+    const norm = String(s).trim().toLowerCase();
+    if (norm) opts.push(`target:subtype:${norm}`);
+  }
+  return opts;
+}
+
+function isActorOrStrikeIncorporeal(actor, strike) {
+  if (Array.isArray(strike?.traits) && strike.traits.some((t) => String(t).trim().toLowerCase() === "incorporeal")) {
+    return true;
+  }
+  if (!actor || typeof actor !== "object") return false;
+  if (extractActorDefenses(actor).incorporeal) return true;
+  const subtypes = unwrapTraitList(actor.system?.traits?.creatureSubtypes);
+  if (subtypes.includes("incorporeal")) return true;
+  const types = unwrapTraitList(actor.system?.traits?.creatureTypes);
+  if (types.includes("incorporeal")) return true;
+  if (actor.system?.attributes?.conditions?.incorporeal) return true;
+  if (actor.statuses instanceof Set && actor.statuses.has("incorporeal")) return true;
+  if (actor.system?.traits?.incorporeal) return true;
+  if (actor.flags?.["pf1-next"]?.defenses?.incorporeal) return true;
+  for (const item of Array.from(actor.items ?? [])) {
+    if (String(item?.type ?? "").toLowerCase() !== "race") continue;
+    const rawSubtypes = item.system?.creatureSubtypes;
+    const rawTypes = item.system?.creatureTypes;
+    const raceSubtypes = typeof rawSubtypes === "string"
+      ? [rawSubtypes.trim().toLowerCase()]
+      : unwrapTraitList(rawSubtypes);
+    const raceTypes = typeof rawTypes === "string"
+      ? [rawTypes.trim().toLowerCase()]
+      : unwrapTraitList(rawTypes);
+    if (raceSubtypes.includes("incorporeal") || raceTypes.includes("incorporeal")) {
+      return true;
+    }
+  }
+  return false;
 }
 
 function getViewerSafeTokenName(token, isViewerGM, fallback = "an enemy", { publicAudience = false } = {}) {
@@ -2826,9 +2904,49 @@ export async function executeStrikeAttackRoll({
     }
   }
 
+  // Zero-Wire-safe automatic Bane matching when caller has authoritative target visibility
+  let effectiveStrike = strike;
+  const canExposeTargetTypes = canExposeTargetCreatureTypes({
+    targetToken: tactical?.targetToken ?? null,
+    isGM,
+    gmPrivacyMode,
+  });
+  const targetCreatureRollOptions = canExposeTargetTypes
+    ? collectTargetCreatureRollOptions(tactical?.targetToken ?? null)
+    : [];
+  const sourceWeaponDoc = findStrikeSourceItem(actor, strike);
+  const hasActiveBaneDamagePart = (candidate) => (candidate?.damageParts ?? []).some(
+    (p) => p?.category !== "weapon-base" && /^bane$/i.test(String(p?.label ?? "").trim()),
+  );
+  if (
+    canExposeTargetTypes
+    && targetCreatureRollOptions.length > 0
+    && strike?.category !== "maneuver"
+    && mode !== "maneuver"
+    && sourceWeaponDoc
+    && !hasActiveBaneDamagePart(strike)
+    && extractMagicModQualities(sourceWeaponDoc.system).some((q) => /\bbane\b/i.test(q))
+  ) {
+    const matchedGripOverrides = strike?.sourceItemId && strike.grip
+      ? { [strike.sourceItemId]: strike.grip }
+      : {};
+    const matchedBundle = buildPipelineBundleFromActor(
+      actor,
+      activeStances,
+      matchedGripOverrides,
+      {},
+      { targetToken: tactical.targetToken, isGM, gmPrivacyMode },
+    );
+    const matchedStrike = matchedBundle.unifiedStrikes.find((s) => s.id === strike.id)
+      ?? matchedBundle.unifiedStrikes.find((s) => s.sourceItemId === strike.sourceItemId);
+    if (matchedStrike && hasActiveBaneDamagePart(matchedStrike)) {
+      effectiveStrike = matchedStrike;
+    }
+  }
+
   // Block melee attacks when no target was selected and no enemy is within legal melee reach
   if (tactical?.noMeleeEnemyInReach && !formState?.manualRangeOverride) {
-    const preview = computeAttackDialogPreview({ strike, mode, attackIndex, tactical, formState, activeStances, actor, skipAmmoPlan: true });
+    const preview = computeAttackDialogPreview({ strike: effectiveStrike, mode, attackIndex, tactical, formState, activeStances, actor, skipAmmoPlan: true });
     const warning = tactical.rangeMessage || "No enemy within melee reach — move closer to attack.";
     ui?.notifications?.warn?.(warning);
     return {
@@ -2844,19 +2962,19 @@ export async function executeStrikeAttackRoll({
     };
   }
 
-  const preview = computeAttackDialogPreview({ strike, mode, attackIndex, tactical, formState, activeStances, actor, skipAmmoPlan: true });
+  const preview = computeAttackDialogPreview({ strike: effectiveStrike, mode, attackIndex, tactical, formState, activeStances, actor, skipAmmoPlan: true });
 
   const isMelee = preview.isMelee;
-  const isManeuver = strike.category === "maneuver" || mode === "maneuver";
+  const isManeuver = effectiveStrike.category === "maneuver" || mode === "maneuver";
   const firearmRange = resolveFirearmRangeDecision({
-    isFirearm: Boolean(strike.isFirearm),
-    firearmEra: strike.firearmEra ?? null,
+    isFirearm: Boolean(effectiveStrike.isFirearm),
+    firearmEra: effectiveStrike.firearmEra ?? null,
     distanceFt: tactical?.distanceFt ?? null,
-    rangeIncrementFt: strike.rangeIncrementFt ?? null,
+    rangeIncrementFt: effectiveStrike.rangeIncrementFt ?? null,
   });
-  const isTouch = strike.isFirearm ? firearmRange.isFirearmTouch : Boolean(strike.isTouch);
+  const isTouch = effectiveStrike.isFirearm ? firearmRange.isFirearmTouch : Boolean(effectiveStrike.isTouch);
   const strikeRollOptions = [];
-  if (strike.isFirearm && firearmRange.isFirearmTouch) {
+  if (effectiveStrike.isFirearm && firearmRange.isFirearmTouch) {
     strikeRollOptions.push("attack:firearm-touch");
   }
   else if (isTouch) {
@@ -2865,6 +2983,9 @@ export async function executeStrikeAttackRoll({
   if (formState?.charge) strikeRollOptions.push("action:charge");
   else if (mode === "full" && (preview.previewChips?.length ?? 1) > 1) strikeRollOptions.push("action:full-attack");
   else strikeRollOptions.push("action:standard-attack");
+  if (targetCreatureRollOptions.length > 0) {
+    strikeRollOptions.push(...targetCreatureRollOptions);
+  }
 
   let attackKind = isMelee ? "melee" : "ranged";
   if (isManeuver) attackKind = "maneuver";
@@ -2952,7 +3073,7 @@ export async function executeStrikeAttackRoll({
   let slots = preview.previewChips.map((chip, idx) => ({
     label: mode === "full" && preview.previewChips.length > 1
       ? `Attack ${idx + 1}${chip.tag ? ` (${chip.tag})` : ""}`
-      : (isManeuver ? strike.label : `Attack${chip.tag ? ` (${chip.tag})` : ""}`),
+      : (isManeuver ? effectiveStrike.label : `Attack${chip.tag ? ` (${chip.tag})` : ""}`),
     iterativePenalty: Number(chip.bonus ?? 0) - firstBaseBonus,
     isManyshot: Boolean(chip.manyshot),
     isHaste: chip.kind === "haste",
@@ -2960,25 +3081,37 @@ export async function executeStrikeAttackRoll({
   }));
 
   // Plan ammunition BEFORE rolling (Manyshot = 2 arrows, abundant = 0 debit); debit AFTER ChatMessage succeeds!
-  const ammoPlan = planStrikeAmmunition(actor, strike, slots);
+  const ammoPlan = planStrikeAmmunition(actor, effectiveStrike, slots);
   if (ammoPlan.blocked) {
     ui?.notifications?.warn?.(ammoPlan.warning);
     return { blocked: true, reason: "out-of-ammo", warning: ammoPlan.warning, resolution: null, cardContext: null, persistedCardContext: null, preview, rolls: [], chatMessage: null };
   }
   slots = ammoPlan.fittedSlots;
 
-  // Combat Maneuvers deal NO HP damage
+  // Combat Maneuvers deal NO HP damage; forward Merciful (`nonlethal`) and Burst (`scaleWithCritMultiplier`) via shared converter
+  const rawStrikeParts = effectiveStrike.damageParts ?? [];
   const damageInstances = isManeuver
     ? []
-    : (strike.damageParts ?? []).map((part, idx) => ({
-        label: part.label || strike.label,
-        damageType: part.damageTypes?.[0] ?? "slashing",
-        secondaryDamageTypes: (part.damageTypes ?? []).slice(1),
-        category: part.category ?? "weapon-base",
-        formula: part.dice || "1d6",
-        flatBonus: Number(part.flat ?? 0) + (idx === 0 ? preview.situationalDamageDelta : 0),
-        multiplyOnCrit: part.multiplyOnCrit ?? (idx === 0),
-      }));
+    : strikeDamagePartsToInstances(rawStrikeParts).map((inst, idx) => {
+        const srcPart = rawStrikeParts[idx];
+        const hasExplicitType = Array.isArray(srcPart?.damageTypes) && srcPart.damageTypes.length > 0;
+        const adjustedFlat = Number(inst.flatBonus ?? 0) + (idx === 0 ? preview.situationalDamageDelta : 0);
+        const formula = inst.formula || (adjustedFlat === 0 ? "1d6" : undefined);
+        const nextInst = {
+          ...inst,
+          label: inst.label || effectiveStrike.label,
+          damageType: hasExplicitType ? inst.damageType : "slashing",
+          category: inst.category ?? "weapon-base",
+          ...(formula ? { formula } : {}),
+        };
+        if (adjustedFlat === 0) {
+          delete nextInst.flatBonus;
+        }
+        else {
+          nextInst.flatBonus = adjustedFlat;
+        }
+        return nextInst;
+      });
 
   // Only pass player-selected or attacker-condition (e.g. blinded 50%) overrides into target profile & GM replay (never store secret target stats!)
   const targetOverrides = {
@@ -2998,36 +3131,36 @@ export async function executeStrikeAttackRoll({
     : null;
 
   const clusteredShots = !isMelee && !isManeuver && mode === "full" && slots.length > 1
-    && Boolean(strike.clusteredShots || actorHasFeatOrFeature(actor, /clustered\s+shots/i));
+    && Boolean(effectiveStrike.clusteredShots || actorHasFeatOrFeature(actor, /clustered\s+shots/i));
 
-  const weaponItemDoc = findStrikeSourceItem(actor, strike);
+  const weaponItemDoc = findStrikeSourceItem(actor, effectiveStrike);
   const rawMaterial = typeof weaponItemDoc?.system?.material?.normal === "object"
     ? weaponItemDoc.system.material.normal?.value
     : weaponItemDoc?.system?.material?.normal;
   const weaponEnhancement = Number(weaponItemDoc?.system?.enh ?? 0) || 0;
   const isMagicalStrike = weaponEnhancement >= 1
-    || Boolean(strike.weaponBypassSpec?.isMagical)
-    || Boolean((strike.drBypassTraits ?? []).includes("magic"));
+    || Boolean(effectiveStrike.weaponBypassSpec?.isMagical)
+    || Boolean((effectiveStrike.drBypassTraits ?? []).includes("magic"));
 
   // For projectile weapons with per-slot ammo tracking, delegate EVERY drawn arrow to the canonical
   // `collectDrBypassTraits` from `strike-factory.ts` (preserving `holy`, `mithral`, `coldIron` addons,
   // `attackerDrTraits`, and CRB p. 468 launcher adamantine exclusion!).
-  let volleyTraits = strike.drBypassTraits ?? [];
+  let volleyTraits = effectiveStrike.drBypassTraits ?? [];
   let volleyEnhancement = weaponEnhancement;
   let volleyIsMagical = isMagicalStrike;
-  let isActualAdamantine = typeof strike.isActualAdamantine === "boolean"
-    ? strike.isActualAdamantine
-    : (!strike.ammo && String(rawMaterial ?? "").toLowerCase() === "adamantine");
+  let isActualAdamantine = typeof effectiveStrike.isActualAdamantine === "boolean"
+    ? effectiveStrike.isActualAdamantine
+    : (!effectiveStrike.ammo && String(rawMaterial ?? "").toLowerCase() === "adamantine");
   if (ammoPlan.hasPerSlotAmmo) {
-    const weaponSpec = resolveStrikeWeaponBypassSpec(strike, weaponItemDoc);
+    const weaponSpec = resolveStrikeWeaponBypassSpec(effectiveStrike, weaponItemDoc);
 
     const allDrawnArrowBypasses = [];
     slots = slots.map((rawSlot) => {
       const { ammoMeta, manyshotSecondaryAmmoMeta, ...baseSlot } = rawSlot;
-      const primaryBypass = resolveSlotAmmoBypass(weaponSpec, strike, ammoMeta);
+      const primaryBypass = resolveSlotAmmoBypass(weaponSpec, effectiveStrike, ammoMeta);
       allDrawnArrowBypasses.push(primaryBypass);
       const secondaryBypass = rawSlot.isManyshot
-        ? resolveSlotAmmoBypass(weaponSpec, strike, manyshotSecondaryAmmoMeta ?? ammoMeta)
+        ? resolveSlotAmmoBypass(weaponSpec, effectiveStrike, manyshotSecondaryAmmoMeta ?? ammoMeta)
         : null;
       if (secondaryBypass) {
         allDrawnArrowBypasses.push(secondaryBypass);
@@ -3063,24 +3196,33 @@ export async function executeStrikeAttackRoll({
     }
   }
 
+  const selfBacklashFormula = typeof effectiveStrike.selfBacklashFormula === "string" && effectiveStrike.selfBacklashFormula.trim()
+    ? effectiveStrike.selfBacklashFormula.trim()
+    : undefined;
+  const isIncorporealAttack = isActorOrStrikeIncorporeal(actor, effectiveStrike);
+
   const publicActionInput = {
-    actionName: `${strike.label}${mode === "full" && slots.length > 1 ? " (Full Attack)" : ""}`,
+    actionName: `${effectiveStrike.label}${mode === "full" && slots.length > 1 ? " (Full Attack)" : ""}`,
     attackerName: String(actor?.name ?? "Attacker"),
-    attackerImg: strike.img ?? actor?.img,
+    attackerImg: effectiveStrike.img ?? actor?.img,
     attackKind,
     defenseKind,
-    weaponGrip: strike.grip,
+    weaponGrip: effectiveStrike.grip,
     baseAttackBonus: firstBaseBonus,
     fullAttack: mode === "full" && slots.length > 1,
     attacks: slots,
-    critThreatMin: isManeuver ? 20 : (strike.critThreatMin ?? 20),
-    critMultiplier: strike.critMultiplier ?? 2,
-    critConfirmBonus: strike.critConfirmBonus ?? 0,
+    critThreatMin: isManeuver ? 20 : (effectiveStrike.critThreatMin ?? 20),
+    critMultiplier: effectiveStrike.critMultiplier ?? 2,
+    critConfirmBonus: effectiveStrike.critConfirmBonus ?? 0,
     damageInstances,
     traits: volleyTraits,
     ...(volleyEnhancement > 0 ? { enhancementBonus: volleyEnhancement } : {}),
     isActualAdamantine,
     isMagical: volleyIsMagical,
+    ...(selfBacklashFormula ? { selfBacklashFormula } : {}),
+    ...(effectiveStrike.ignoresArmorAndShieldAC ? { ignoresArmorAndShieldAC: true } : {}),
+    ...(effectiveStrike.cannotHarmConstructsOrUndead ? { cannotHarmConstructsOrUndead: true } : {}),
+    ...(isIncorporealAttack ? { isIncorporealAttack: true } : {}),
     attackModifiers,
     rollOptions: strikeRollOptions,
     ...(clusteredShots ? { toggles: { clusteredShots: true } } : {}),
@@ -3163,7 +3305,7 @@ export async function executeStrikeAttackRoll({
 
   // Collect attacker's raw rolled damage instances per attack (primary + Manyshot secondary with separate hitGroup + Clustered Shots!)
   // Project strictly attacker-side fields from full `auditLines` so `category` and `isPrecision` are preserved with ZERO target-defense leaks!
-  const primaryTypes = strike.damageParts?.[0]?.damageTypes ?? [];
+  const primaryTypes = effectiveStrike.damageParts?.[0]?.damageTypes ?? [];
   const primaryBaseType = String(primaryTypes[0] ?? "").toLowerCase();
   const primarySecondaryTypes = primaryTypes.slice(1);
 
@@ -3210,6 +3352,7 @@ export async function executeStrikeAttackRoll({
       isMagical: instMagical,
       ...(isMelee ? {} : { isRanged: true }),
       ...(line.isCritBonus ? { isCritBonus: true } : {}),
+      ...(line.nonlethal ? { nonlethal: true } : {}),
       ...(typeof line.partGhostTouch === "boolean" ? { partGhostTouch: line.partGhostTouch } : {}),
       ...(typeof line.partMagical === "boolean" ? { partMagical: line.partMagical } : {}),
       ...(hitGroup > 0 ? { hitGroup } : {}),
