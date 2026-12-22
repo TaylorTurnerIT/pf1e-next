@@ -54,12 +54,15 @@ import {
   formatDamageHeadline,
   resolveClusteredDamagePipeline,
   resolveDamagePipeline,
+  rollDiceFormula,
   type ClusteredHitDamageInput,
   type CombatRng,
   type DamageApplicationResult,
   type DamageInstanceSpec,
   type PredicatedDamageModifier,
 } from "./damage-pipeline";
+import type { StrikeDamagePart } from "./strike-factory";
+import { computeEffectiveTouchAc } from "./target-defense-adapter";
 import type { ActionResolutionOutcome, WeaponGrip } from "./index";
 
 export { createDefaultRng, createSeededRng, createSequenceRng, type CombatRng };
@@ -148,6 +151,18 @@ export interface TargetCombatProfile {
   readonly fortificationPercent?: number;
   /** Target DR, Hardness, Energy Resistance, Immunity, Vulnerability, and Incorporeal defenses. */
   readonly defense?: TargetDefenseProfile;
+  /** Optional Ghost Touch armor + shield AC bonus (counts vs incorporeal touch attacks per CRB p. 463). */
+  readonly ghostTouchArmorBonus?: number;
+  /** Optional armor AC bonus excluded by Brilliant Energy attacks (CRB p. 469). */
+  readonly armorAcBonus?: number;
+  /** Optional shield AC bonus excluded by Brilliant Energy attacks (CRB p. 469). */
+  readonly shieldAcBonus?: number;
+  /** Optional creature type tags (e.g., `"undead"`, `"construct"`) for Brilliant Energy immunity. */
+  readonly creatureTypes?: readonly string[];
+  /** Explicit flag marking target as undead (immune to Brilliant Energy). */
+  readonly isUndead?: boolean;
+  /** Explicit flag marking target as construct (immune to Brilliant Energy). */
+  readonly isConstruct?: boolean;
   readonly rollOptions?: readonly string[];
   readonly rollValues?: Readonly<Record<string, number | string>>;
 }
@@ -164,6 +179,7 @@ export interface RecordedAttackDice {
   readonly manyshotSecondaryDamageDiceByKey?: Readonly<Record<string, readonly number[]>>;
   readonly untargetedCritDamageDice?: readonly number[];
   readonly untargetedCritDamageDiceByKey?: Readonly<Record<string, readonly number[]>>;
+  readonly selfBacklashDice?: readonly number[];
 }
 
 export interface ActionAttackInput {
@@ -206,6 +222,14 @@ export interface ActionAttackInput {
   readonly ignoresMirrorImage?: boolean;
   /** Blind attacker suffers 50% concealment and cannot see Mirror Image figments. */
   readonly attackerBlind?: boolean;
+  /** True when the attack is an incorporeal touch attack (Ghost Touch armor/shield AC counts per CRB p. 463). */
+  readonly isIncorporealAttack?: boolean;
+  /** Self-inflicted backlash dice formula for `vicious` weapons (e.g. `"1d6"`). */
+  readonly selfBacklashFormula?: string;
+  /** True when the weapon has `brilliantEnergy` (ignores armor and shield bonuses to AC). */
+  readonly ignoresArmorAndShieldAC?: boolean;
+  /** True when the weapon has `brilliantEnergy` (cannot harm constructs or undead). */
+  readonly cannotHarmConstructsOrUndead?: boolean;
   readonly toggles?: ActionTacticalToggles;
   readonly attackModifiers?: readonly PredicatedAttackModifier[];
   readonly critConfirmModifiers?: readonly PredicatedAttackModifier[];
@@ -284,6 +308,14 @@ export interface AttackStepResult {
   readonly rawRolledDamage: number;
   /** Untargeted fallback crit damage preview when a threat occurs with no target. */
   readonly untargetedCritDamage: DamageApplicationResult | null;
+  /** Optional self-inflicted backlash formula (e.g. `"1d6"` for Vicious weapons). */
+  readonly selfBacklashFormula?: string;
+  /** Rolled self-inflicted backlash damage when the hit connects (0 on miss). */
+  readonly selfBacklashDamage?: number;
+  /** True when Brilliant Energy passed harmlessly through an undead or construct target. */
+  readonly brilliantEnergyImmune?: boolean;
+  /** Amount of armor + shield AC ignored by Brilliant Energy on this attack. */
+  readonly brilliantEnergyIgnoredAc?: number;
   readonly triggeredConditions: readonly ActionConditionSpec[];
 }
 
@@ -432,36 +464,126 @@ function getTargetDenyDexCauses(target: TargetCombatProfile): ReadonlySet<DenyDe
   return target.isFlatFooted ? new Set<DenyDexCause>(["flatFooted"]) : new Set<DenyDexCause>();
 }
 
+function isConstructOrUndeadTarget(target: TargetCombatProfile): boolean {
+  if (target.isUndead === true || target.isConstruct === true || target.defense?.isObject === true) {
+    return true;
+  }
+  if (
+    (target.creatureTypes ?? []).some((t) => {
+      const norm = t.trim().toLowerCase();
+      return norm === "undead" || norm === "construct";
+    })
+  ) {
+    return true;
+  }
+  return (target.rollOptions ?? []).some((opt) => {
+    const norm = opt.trim().toLowerCase();
+    return (
+      norm === "target:type:undead"
+      || norm === "target:type:construct"
+      || norm === "target:creature-type:undead"
+      || norm === "target:creature-type:construct"
+    );
+  });
+}
+
 function resolveTargetDefenseValue(
   target: TargetCombatProfile,
   defenseKind: TargetDefenseKind,
-): { readonly value: number; readonly effectiveKind: TargetDefenseKind; readonly label: string } {
+  options: {
+    readonly isIncorporealAttack?: boolean;
+    readonly ignoresArmorAndShieldAC?: boolean;
+  } = {},
+): {
+  readonly value: number;
+  readonly effectiveKind: TargetDefenseKind;
+  readonly label: string;
+  readonly brilliantEnergyIgnoredAc: number;
+} {
   const causes = getTargetDenyDexCauses(target);
   const hasUD = Boolean(target.hasUncannyDodge);
   const ffDenies = flatFootedDeniesDex(causes, hasUD);
   const flatFootedActive = ffDenies && causes.has("flatFooted");
+  const armorAndShieldAc = options.ignoresArmorAndShieldAC
+    ? Math.max(0, Number(target.armorAcBonus ?? 0) || 0)
+      + Math.max(0, Number(target.shieldAcBonus ?? 0) || 0)
+    : 0;
   switch (defenseKind) {
     case "touch":
-      return { value: target.touchAc, effectiveKind: "touch", label: "Touch AC" };
-    case "flat-footed":
       return {
-        value: ffDenies ? target.flatFootedAc : target.ac,
+        value: options.isIncorporealAttack
+          ? computeEffectiveTouchAc(target, { isIncorporealAttack: true })
+          : target.touchAc,
+        effectiveKind: "touch",
+        label: "Touch AC",
+        brilliantEnergyIgnoredAc: 0,
+      };
+    case "flat-footed": {
+      const baseValue = ffDenies ? target.flatFootedAc : target.ac;
+      return {
+        value: baseValue - armorAndShieldAc,
         effectiveKind: ffDenies ? "flat-footed" : "ac",
         label: ffDenies ? "Flat-Footed AC" : "AC",
+        brilliantEnergyIgnoredAc: armorAndShieldAc,
       };
+    }
     case "cmd": {
       if (flatFootedActive && target.flatFootedCmd !== undefined) {
-        return { value: target.flatFootedCmd, effectiveKind: "cmd", label: "FF CMD" };
+        return {
+          value: target.flatFootedCmd,
+          effectiveKind: "cmd",
+          label: "FF CMD",
+          brilliantEnergyIgnoredAc: 0,
+        };
       }
-      return { value: target.cmd ?? target.ac, effectiveKind: "cmd", label: "CMD" };
+      return {
+        value: target.cmd ?? target.ac,
+        effectiveKind: "cmd",
+        label: "CMD",
+        brilliantEnergyIgnoredAc: 0,
+      };
     }
     case "ac":
-    default:
-      if (flatFootedActive) {
-        return { value: target.flatFootedAc, effectiveKind: "flat-footed", label: "Flat-Footed AC" };
-      }
-      return { value: target.ac, effectiveKind: "ac", label: "AC" };
+    default: {
+      const baseValue = flatFootedActive ? target.flatFootedAc : target.ac;
+      return {
+        value: baseValue - armorAndShieldAc,
+        effectiveKind: flatFootedActive ? "flat-footed" : "ac",
+        label: flatFootedActive ? "Flat-Footed AC" : "AC",
+        brilliantEnergyIgnoredAc: armorAndShieldAc,
+      };
+    }
   }
+}
+
+/**
+ * Converts `UnifiedStrikeViewModel.damageParts` into `DamagePipeline` `DamageInstanceSpec`s,
+ * forwarding `nonlethal`, `scaleWithCritMultiplier`, and `multiplyOnCrit` flags.
+ */
+export function strikeDamagePartsToInstances(
+  parts: readonly StrikeDamagePart[],
+): readonly DamageInstanceSpec[] {
+  return parts.map((part, idx) => {
+    const damageType = part.damageTypes[0] ?? "untyped";
+    const secondaryDamageTypes = part.damageTypes.length > 1
+      ? part.damageTypes.slice(1)
+      : undefined;
+    const formula = part.dice || part.formula || undefined;
+    return {
+      id: `strike-part-${idx}`,
+      label: part.label,
+      damageType,
+      ...(secondaryDamageTypes ? { secondaryDamageTypes } : {}),
+      category: part.category,
+      ...(formula ? { formula } : {}),
+      ...(part.flat !== 0 ? { flatBonus: part.flat } : {}),
+      multiplyOnCrit: part.multiplyOnCrit,
+      ...(part.scaleWithCritMultiplier !== undefined
+        ? { scaleWithCritMultiplier: part.scaleWithCritMultiplier }
+        : {}),
+      ...(part.nonlethal !== undefined ? { nonlethal: part.nonlethal } : {}),
+    };
+  });
 }
 
 /**
@@ -868,6 +990,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     manyshotSecondaryDamageDiceByKey?: Record<string, number[]>;
     untargetedCritDamageDice?: number[];
     untargetedCritDamageDiceByKey?: Record<string, number[]>;
+    selfBacklashDice?: number[];
   }> = [];
   const makeScopedDamageRng = (
     replaySeq: readonly number[] | undefined,
@@ -925,6 +1048,32 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
   let totalRawDamage = 0;
   let totalFinalHpDamage = 0;
 
+  const selfBacklashFormula = input.selfBacklashFormula?.trim() || undefined;
+  const rollBacklashIfActive = (
+    label: string,
+    connects: boolean,
+    replayRec: RecordedAttackDice | undefined,
+    recEntry: { selfBacklashDice?: number[] },
+  ): {
+    readonly selfBacklashFormula?: string;
+    readonly selfBacklashDamage?: number;
+  } => {
+    if (!selfBacklashFormula) return {};
+    if (!connects) {
+      return { selfBacklashFormula, selfBacklashDamage: 0 };
+    }
+    const backlashBucket: number[] = [];
+    const scopedRng = makeScopedDamageRng(replayRec?.selfBacklashDice, backlashBucket);
+    const rolled = rollDiceFormula(selfBacklashFormula, scopedRng, `${label}:self-backlash`);
+    if (backlashBucket.length > 0) {
+      recEntry.selfBacklashDice = backlashBucket;
+    }
+    return {
+      selfBacklashFormula,
+      selfBacklashDamage: Math.max(0, Math.floor(rolled.total)),
+    };
+  };
+
   for (let i = 0; i < slots.length; i += 1) {
     const slot = slots[i]!;
     const replayRec = input.recordedAttacks?.[i];
@@ -947,6 +1096,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
       manyshotSecondaryDamageDiceByKey?: Record<string, number[]>;
       untargetedCritDamageDice?: number[];
       untargetedCritDamageDiceByKey?: Record<string, number[]>;
+      selfBacklashDice?: number[];
     } = { d20: naturalRoll };
     recordedAttacksOut.push(recEntry);
     const isNaturalOne = naturalRoll === 1;
@@ -1142,6 +1292,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         finalHpDamage: stepFinal,
         rawRolledDamage: stepRaw,
         untargetedCritDamage,
+        ...rollBacklashIfActive(label, !isNaturalOne, replayRec, recEntry),
         triggeredConditions: stepConditions,
       });
       continue;
@@ -1150,9 +1301,49 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     // ------------------------------------------------------------------
     // Target-Aware Stage-5 Resolution
     // ------------------------------------------------------------------
-    const resolvedDef = resolveTargetDefenseValue(target, defenseKind);
+    const resolvedDef = resolveTargetDefenseValue(target, defenseKind, {
+      isIncorporealAttack: input.isIncorporealAttack,
+      ignoresArmorAndShieldAC: input.ignoresArmorAndShieldAC,
+    });
     const targetDefenseValue = resolvedDef.value;
     const margin = totalAttack - targetDefenseValue;
+    const brilliantEnergyMeta = input.ignoresArmorAndShieldAC
+      ? { brilliantEnergyIgnoredAc: resolvedDef.brilliantEnergyIgnoredAc }
+      : {};
+
+    // 0. Brilliant Energy passes harmlessly through constructs and undead (CRB p. 469)
+    if (input.cannotHarmConstructsOrUndead && isConstructOrUndeadTarget(target)) {
+      missCount += 1;
+      attacks.push({
+        index: i,
+        label,
+        isManyshot,
+        arrowCount: isManyshot ? 2 : 1,
+        naturalRoll,
+        isNaturalOne,
+        isNaturalTwenty,
+        attackBonus,
+        iterativePenalty,
+        totalAttack,
+        defenseKind: resolvedDef.effectiveKind,
+        targetDefenseValue,
+        margin,
+        hitStatus: "miss",
+        concealment: null,
+        mirrorImage: null,
+        critConfirm: null,
+        fortification: null,
+        damage: null,
+        manyshotSecondaryDamage: null,
+        finalHpDamage: 0,
+        rawRolledDamage: 0,
+        untargetedCritDamage: null,
+        brilliantEnergyImmune: true,
+        ...rollBacklashIfActive(label, false, replayRec, recEntry),
+        triggeredConditions: [],
+      });
+      continue;
+    }
 
     // 1. Natural 1 Auto-Miss
     if (isNaturalOne) {
@@ -1181,6 +1372,8 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         finalHpDamage: 0,
         rawRolledDamage: 0,
         untargetedCritDamage: null,
+        ...brilliantEnergyMeta,
+        ...rollBacklashIfActive(label, false, replayRec, recEntry),
         triggeredConditions: [],
       });
       continue;
@@ -1227,6 +1420,8 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           finalHpDamage: 0,
           rawRolledDamage: 0,
           untargetedCritDamage: null,
+          ...brilliantEnergyMeta,
+          ...rollBacklashIfActive(label, false, replayRec, recEntry),
           triggeredConditions: [],
         });
         continue;
@@ -1257,6 +1452,8 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         finalHpDamage: 0,
         rawRolledDamage: 0,
         untargetedCritDamage: null,
+        ...brilliantEnergyMeta,
+        ...rollBacklashIfActive(label, false, replayRec, recEntry),
         triggeredConditions: [],
       });
       continue;
@@ -1314,6 +1511,8 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           finalHpDamage: 0,
           rawRolledDamage: 0,
           untargetedCritDamage: null,
+          ...brilliantEnergyMeta,
+          ...rollBacklashIfActive(label, false, replayRec, recEntry),
           triggeredConditions: [],
         });
         continue;
@@ -1365,6 +1564,8 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           finalHpDamage: 0,
           rawRolledDamage: 0,
           untargetedCritDamage: null,
+          ...brilliantEnergyMeta,
+          ...rollBacklashIfActive(label, false, replayRec, recEntry),
           triggeredConditions: [],
         });
         continue;
@@ -1564,6 +1765,8 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         finalHpDamage: 0,
         rawRolledDamage: 0,
         untargetedCritDamage: null,
+        ...brilliantEnergyMeta,
+        ...rollBacklashIfActive(label, true, replayRec, recEntry),
         triggeredConditions: stepConditions,
       });
     } else if (input.damageInstances.length === 0) {
@@ -1591,6 +1794,8 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         finalHpDamage: 0,
         rawRolledDamage: 0,
         untargetedCritDamage: null,
+        ...brilliantEnergyMeta,
+        ...rollBacklashIfActive(label, true, replayRec, recEntry),
         triggeredConditions: stepConditions,
       });
     } else {
@@ -1700,6 +1905,8 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         finalHpDamage: stepFinal,
         rawRolledDamage: stepRaw,
         untargetedCritDamage: null,
+        ...brilliantEnergyMeta,
+        ...rollBacklashIfActive(label, true, replayRec, recEntry),
         triggeredConditions: stepConditions,
       });
     }

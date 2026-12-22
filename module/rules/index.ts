@@ -569,6 +569,8 @@ export function validateRuleElement(
 export * from "./templates/core-mechanics";
 export * from "./eitr-ruleset";
 export * from "./compiled-index";
+export * from "./materials-and-enchantments";
+export * from "./consumables-engine";
 export {
   type PF1AbilityType,
   type AntimagicSuppressionOptions,

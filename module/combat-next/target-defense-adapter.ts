@@ -29,6 +29,10 @@ import {
 import { evaluatePredicate } from "../engine/predicate-evaluator";
 import type { PredicateStatement, SaveKey } from "../engine/types";
 import {
+  extractArmorEnchantmentsAndMaterial,
+  type FoundryLikeItem,
+} from "../rules/pipeline-item-metadata";
+import {
   normalizeDamageTrait,
   type DamageReductionSpec,
   type EnergyResistanceSpec,
@@ -80,6 +84,10 @@ export interface ExtractedActorDefenses {
   readonly creatureTypes: readonly string[];
   readonly creatureSubtypes: readonly string[];
   readonly sr: number;
+  readonly fortificationPercent: number;
+  readonly ghostTouchArmorBonus: number;
+  readonly ghostTouchArmorSlotBonus: number;
+  readonly ghostTouchShieldSlotBonus: number;
   readonly saves: TargetSaves;
   readonly saveFeatures: SaveDefenseFeatures;
 }
@@ -136,6 +144,23 @@ export interface ExtendedTargetCombatProfile extends TargetCombatProfile {
   readonly alignment: string;
   readonly isEvil: boolean;
   readonly isProne: boolean;
+  readonly sr: number;
+  readonly ghostTouchArmorBonus: number;
+  readonly incorporealTouchAc: number;
+}
+
+/**
+ * Computes effective Touch AC against either a normal touch attack (armor/shield excluded)
+ * or an incorporeal touch attack (Ghost Touch armor/shield AC bonuses count per CRB p. 463).
+ */
+export function computeEffectiveTouchAc(
+  target: Pick<ExtendedTargetCombatProfile, "touchAc"> & { readonly ghostTouchArmorBonus?: number },
+  options: { readonly isIncorporealAttack?: boolean } = {},
+): number {
+  if (options.isIncorporealAttack === true) {
+    return target.touchAc + Math.max(0, Number(target.ghostTouchArmorBonus ?? 0) || 0);
+  }
+  return target.touchAc;
 }
 
 /**
@@ -467,14 +492,6 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
       energyResMap.set(key, Math.max(energyResMap.get(key) ?? 0, value));
     }
   }
-  const energyResistance: ExtractedEnergyResistanceSpec[] = [
-    ...finiteErPools,
-    ...Array.from(energyResMap, ([energyType, value]) => ({
-      energyType,
-      value,
-      sourceLabel: `ER ${value} (${energyType})`,
-    })),
-  ];
 
   const nextDamageImmunities = nextDefenses?.damageImmunities
     ? Array.from(nextDefenses.damageImmunities, (s) => normalizeDamageTrait(String(s))).filter(Boolean)
@@ -513,7 +530,7 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
       will?: { total?: unknown };
     };
   };
-  const sr = Math.max(0, Math.floor(Number(attrs.sr?.total ?? 0) || 0));
+  let sr = Math.max(0, Math.floor(Number(attrs.sr?.total ?? 0) || 0));
   const saves: TargetSaves = {
     fort: Math.trunc(Number(attrs.savingThrows?.fort?.total ?? 0) || 0),
     ref: Math.trunc(Number(attrs.savingThrows?.ref?.total ?? 0) || 0),
@@ -521,11 +538,19 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
   };
 
   const actorItems = Array.from((actor as { items?: Iterable<Record<string, unknown>> } | null)?.items ?? []);
+  const isBrokenItem = (item: Record<string, unknown>): boolean => {
+    const itemSys = item.system as { broken?: boolean; isBroken?: boolean } | undefined;
+    return item.broken === true || item.isBroken === true || itemSys?.broken === true || itemSys?.isBroken === true;
+  };
   const isActiveActorItem = (item: Record<string, unknown>): boolean => {
-    const itemSys = item.system as { disabled?: boolean; active?: boolean; equipped?: boolean } | undefined;
+    const itemSys = item.system as {
+      disabled?: boolean;
+      active?: boolean;
+      equipped?: boolean;
+    } | undefined;
     if (itemSys?.disabled) return false;
     if (item.type === "buff" && itemSys?.active === false) return false;
-    if (item.type === "equipment" && itemSys?.equipped === false) return false;
+    if (item.type === "equipment" && itemSys?.equipped !== true) return false;
     return true;
   };
 
@@ -546,6 +571,11 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
     ((nextDefenses as { saveFeatures?: SaveDefenseFeatures } | undefined)?.saveFeatures?.armorCategory ?? "none")
   ] ?? 0;
 
+  let fortificationPercent = 0;
+  let ghostTouchArmorSlotBonus = 0;
+  let ghostTouchShieldSlotBonus = 0;
+  const itemDrSpecs: ExtractedDamageReductionSpec[] = [];
+
   for (const item of actorItems) {
     if (!isActiveActorItem(item)) continue;
     const itemName = String(item.name ?? "");
@@ -554,50 +584,52 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
       subType?: string;
       equipmentSubtype?: string;
       tag?: string;
-      armor?: {
-        category?: string;
-        subType?: string;
-        material?: {
-          base?: { value?: string };
-          normal?: { value?: string };
-          addon?: Iterable<string>;
-        };
-      };
-      material?: {
-        normal?: { value?: string };
-        base?: { value?: string };
-        addon?: Iterable<string>;
-      };
+      active?: boolean;
     };
     const subType = String(itemSys.subType ?? "").toLowerCase();
     const tag = String(itemSys.tag ?? "").toLowerCase();
 
-    if (itemType === "equipment" && subType === "armor") {
-      const rawCat = String(itemSys.equipmentSubtype ?? itemSys.armor?.category ?? itemSys.armor?.subType ?? "").toLowerCase();
-      let rank = 0;
-      if (rawCat.includes("heavy")) rank = 3;
-      else if (rawCat.includes("medium")) rank = 2;
-      else if (rawCat.includes("light")) rank = 1;
-      if (rank > 0) {
-        const matBase = String(
-          itemSys.armor?.material?.base?.value
-          ?? itemSys.armor?.material?.normal?.value
-          ?? itemSys.material?.normal?.value
-          ?? itemSys.material?.base?.value
-          ?? "",
-        ).toLowerCase();
-        const addonValues = [
-          ...(itemSys.armor?.material?.addon ? Array.from(itemSys.armor.material.addon) : []),
-          ...(itemSys.material?.addon ? Array.from(itemSys.material.addon) : []),
-        ].map((v) => String(v ?? "").trim().toLowerCase());
-        const isMithral = matBase === "mithral" || addonValues.includes("mithral") || /\bmithral\b/i.test(itemName);
-        if (isMithral && rank >= 2) {
-          // PF1e CRB p. 154: Mithral treats heavy armor as medium and medium armor as light for class features.
-          rank -= 1;
+    if (itemType === "equipment") {
+      const armorMeta = extractArmorEnchantmentsAndMaterial(item as unknown as FoundryLikeItem);
+      if (armorMeta.isArmorOrShield) {
+        // Broken equipped armor still restricts Evasion/Stalwart (it is still heavy/medium armor being worn).
+        if (armorMeta.kind === "armor") {
+          const rank = ARMOR_RANK[armorMeta.effectiveArmorCategory] ?? 0;
+          if (rank > maxArmorRank) maxArmorRank = rank;
         }
-        if (rank > maxArmorRank) maxArmorRank = rank;
+        // Broken armor/shields grant 0 DR, 0% Fortification, 0 ER, 0 SR, and 0 Ghost Touch AC.
+        if (isBrokenItem(item)) continue;
+
+        if (armorMeta.kind === "armor") {
+          if (armorMeta.ghostTouchAcBonus > ghostTouchArmorSlotBonus) {
+            ghostTouchArmorSlotBonus = armorMeta.ghostTouchAcBonus;
+          }
+        } else if (armorMeta.kind === "shield") {
+          if (armorMeta.ghostTouchAcBonus > ghostTouchShieldSlotBonus) {
+            ghostTouchShieldSlotBonus = armorMeta.ghostTouchAcBonus;
+          }
+        }
+
+        // Strict non-stacking max wins across all equipped armor & shields (CRB p. 469).
+        fortificationPercent = Math.max(fortificationPercent, armorMeta.fortificationPercent);
+        sr = Math.max(sr, armorMeta.sr);
+        for (const erSpec of armorMeta.energyResistance) {
+          energyResMap.set(erSpec.energyType, Math.max(energyResMap.get(erSpec.energyType) ?? 0, erSpec.value));
+        }
+        for (const drSpec of armorMeta.dr) {
+          itemDrSpecs.push(drSpec);
+        }
+        continue;
       }
-      continue;
+    }
+
+    if (itemType === "buff" || itemType === "feat") {
+      if (itemType !== "buff" || itemSys.active === true) {
+        const lowerName = itemName.toLowerCase();
+        if (lowerName.includes("heavy fortification")) fortificationPercent = Math.max(fortificationPercent, 75);
+        else if (lowerName.includes("moderate fortification")) fortificationPercent = Math.max(fortificationPercent, 50);
+        else if (lowerName.includes("light fortification")) fortificationPercent = Math.max(fortificationPercent, 25);
+      }
     }
 
     if (/\bimproved\s+evasion\b/i.test(itemName) || tag === "improvedevasion" || tag === "improved-evasion") {
@@ -620,6 +652,42 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
     }
   }
 
+  // Merge item DR (Adamantine armor DR 1/2/3/—, Invulnerability DR 5/magic) with actor DR.
+  // Same bypass signature takes max (non-stacking); distinct bypass types coexist so resolveDamage
+  // applies whichever non-bypassed DR mitigates the most per hit. Finite pools & stackExplicit stay intact.
+  const drSignature = (spec: ExtractedDamageReductionSpec): string => {
+    const normTraits = spec.bypassTraits.map(normalizeDamageTrait).sort().join(",");
+    return `${spec.bypassLogic}:${normTraits}`;
+  };
+  const constantDrBySig = new Map<string, number>();
+  const finalDr: ExtractedDamageReductionSpec[] = [];
+  for (const spec of [...dr, ...itemDrSpecs]) {
+    const isConstantStandard = spec.poolRemaining === undefined && spec.poolMax === undefined && !spec.stackExplicit;
+    if (!isConstantStandard) {
+      finalDr.push(spec);
+      continue;
+    }
+    const sig = drSignature(spec);
+    const existingIdx = constantDrBySig.get(sig);
+    if (existingIdx === undefined) {
+      constantDrBySig.set(sig, finalDr.length);
+      finalDr.push(spec);
+    } else if (spec.value > finalDr[existingIdx]!.value) {
+      finalDr[existingIdx] = spec;
+    }
+  }
+
+  // Rebuild constant energyResistance entries so armor/shield ER merges with max-wins per element.
+  const finalEnergyResistance: ExtractedEnergyResistanceSpec[] = [
+    ...finiteErPools,
+    ...Array.from(energyResMap, ([energyType, value]) => ({
+      energyType,
+      value,
+      sourceLabel: `ER ${value} (${energyType})`,
+    })),
+  ];
+  const ghostTouchArmorBonus = ghostTouchArmorSlotBonus + ghostTouchShieldSlotBonus;
+
   const actorStatuses = Array.from(
     (actor as { statuses?: Iterable<string> } | null)?.statuses ?? [],
     (s) => String(s ?? "").trim().toLowerCase(),
@@ -640,8 +708,8 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
   };
 
   return {
-    dr,
-    energyResistance,
+    dr: finalDr,
+    energyResistance: finalEnergyResistance,
     energyImmunity,
     energyVulnerability,
     conditionImmunity,
@@ -653,6 +721,10 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
     creatureTypes,
     creatureSubtypes,
     sr,
+    fortificationPercent,
+    ghostTouchArmorBonus,
+    ghostTouchArmorSlotBonus,
+    ghostTouchShieldSlotBonus,
     saves,
     saveFeatures,
   };
@@ -1217,23 +1289,21 @@ export function buildTargetCombatProfileFromToken(
     : baseDenyDexCauses;
 
   let mirrorImages = 0;
-  let fortificationPercent = 0;
+  const fortificationPercent = extracted.fortificationPercent;
   for (const item of items) {
     if (!isItemActive(item)) continue;
-    const itemSys = item.system as { active?: boolean; level?: number; equipped?: boolean } | undefined;
+    const itemSys = item.system as { active?: boolean; level?: number } | undefined;
     const name = String(item.name ?? "").toLowerCase();
     if (item.type === "buff" && itemSys?.active && name.includes("mirror image")) {
       mirrorImages = Math.max(mirrorImages, Number(itemSys.level ?? 4));
-    }
-    if (item.type === "equipment" || item.type === "buff" || item.type === "feat") {
-      if (name.includes("heavy fortification")) fortificationPercent = Math.max(fortificationPercent, 75);
-      else if (name.includes("moderate fortification")) fortificationPercent = Math.max(fortificationPercent, 50);
-      else if (name.includes("light fortification")) fortificationPercent = Math.max(fortificationPercent, 25);
     }
   }
 
   const alignment = String(sys.details?.alignment ?? "").trim().toLowerCase();
   const isEvil = alignment === "le" || alignment === "ne" || alignment === "ce" || /\bevil\b/.test(alignment);
+  const touchAc = Number(ac.touch?.total ?? 10) + coverBonus;
+  const ghostTouchArmorBonus = extracted.ghostTouchArmorBonus;
+  const incorporealTouchAc = touchAc + ghostTouchArmorBonus;
   const defense: TargetDefenseProfile = {
     ...(extracted.dr.length > 0 ? { dr: extracted.dr } : {}),
     ...(extracted.energyResistance.length > 0 ? { energyResistance: extracted.energyResistance } : {}),
@@ -1253,7 +1323,10 @@ export function buildTargetCombatProfileFromToken(
     alignment,
     isEvil,
     ac: Number(ac.normal?.total ?? 10) + coverBonus,
-    touchAc: Number(ac.touch?.total ?? 10) + coverBonus,
+    touchAc,
+    incorporealTouchAc,
+    ghostTouchArmorBonus,
+    sr: extracted.sr,
     flatFootedAc: Number(ac.flatFooted?.total ?? 10) + coverBonus,
     cmd: Number(cmd.total ?? 10),
     flatFootedCmd: Number(cmd.flatFootedTotal ?? 10),

@@ -40,6 +40,7 @@ export interface ActionResolutionOutcome {
 }
 
 export * from "./strike-factory";
+export * from "./target-defense-adapter";
 export * from "./damage-pipeline";
 export * from "./action-resolver";
 export {

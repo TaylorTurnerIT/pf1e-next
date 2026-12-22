@@ -133,8 +133,22 @@ const DAMAGE_TYPE_SHORT: Readonly<Record<string, string>> = Object.freeze({
   negative: "Neg",
   bleed: "Bleed",
   precision: "Precision",
+  nonlethal: "NL",
   untyped: "Untyped",
 });
+
+/**
+ * Normalizes a weapon special quality or material string to lowercase words
+ * separated by single spaces (handles camelCase, kebab-case, snake_case, and spaces).
+ */
+function normalizeQualityKey(raw: string): string {
+  return raw
+    .trim()
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/[-_]+/g, " ")
+    .replace(/\s+/g, " ")
+    .toLowerCase();
+}
 
 const ELEMENTAL_QUALITY_DICE: Readonly<
   Record<string, { readonly formula: string; readonly damageType: string; readonly label: string }>
@@ -148,6 +162,66 @@ const ELEMENTAL_QUALITY_DICE: Readonly<
   axiomatic: { formula: "2d6", damageType: "lawful", label: "Axiomatic" },
   anarchic: { formula: "2d6", damageType: "chaotic", label: "Anarchic" },
 });
+
+const BURST_QUALITY_DICE: Readonly<
+  Record<
+    string,
+    {
+      readonly baseFormula: string;
+      readonly burstFormula: string;
+      readonly damageType: string;
+      readonly baseLabel: string;
+      readonly burstLabel: string;
+    }
+  >
+> = Object.freeze({
+  "flaming burst": {
+    baseFormula: "1d6",
+    burstFormula: "1d10",
+    damageType: "fire",
+    baseLabel: "Flaming",
+    burstLabel: "Flaming Burst",
+  },
+  "icy burst": {
+    baseFormula: "1d6",
+    burstFormula: "1d10",
+    damageType: "cold",
+    baseLabel: "Frost",
+    burstLabel: "Icy Burst",
+  },
+  "shocking burst": {
+    baseFormula: "1d6",
+    burstFormula: "1d10",
+    damageType: "electricity",
+    baseLabel: "Shock",
+    burstLabel: "Shocking Burst",
+  },
+  "corrosive burst": {
+    baseFormula: "1d6",
+    burstFormula: "1d10",
+    damageType: "acid",
+    baseLabel: "Corrosive",
+    burstLabel: "Corrosive Burst",
+  },
+});
+
+function extractBaneType(raw: string): string | null {
+  const trimmed = raw.trim();
+  if (/^bane\s*:/i.test(trimmed)) {
+    const inner = trimmed.replace(/^bane\s*:\s*/i, "").trim();
+    return inner.length > 0 ? inner : null;
+  }
+  const parenMatch = /^bane\s*\(([\s\S]*)\)$/i.exec(trimmed);
+  if (parenMatch && parenMatch[1]) {
+    const inner = parenMatch[1].trim();
+    return inner.length > 0 ? inner : null;
+  }
+  return null;
+}
+
+function normalizeCreatureTag(raw: string): string {
+  return normalizeQualityKey(raw).replace(/[^a-z0-9\s]+/g, " ").replace(/\s+/g, " ").trim();
+}
 
 const QUALITY_TRAIT_MAP: Readonly<Record<string, readonly string[]>> = Object.freeze({
   holy: ["good"],
@@ -206,8 +280,10 @@ export interface StrikeDamagePart {
   readonly dice: string;
   readonly flat: number;
   readonly damageTypes: readonly string[];
-  readonly category: "weapon-base" | "precision" | "elemental" | "energy" | "bleed" | "vital-strike";
+  readonly category: "weapon-base" | "precision" | "elemental" | "energy" | "crit-burst" | "bleed" | "vital-strike";
   readonly multiplyOnCrit: boolean;
+  readonly scaleWithCritMultiplier?: boolean;
+  readonly nonlethal?: boolean;
   readonly label: string;
 }
 
@@ -249,6 +325,14 @@ export interface StrikeWeaponBypassSpec {
   readonly isNaturalAttack: boolean;
   readonly attackerDrTraits: readonly string[];
   readonly isMagical?: boolean;
+  /** True when the weapon is a projectile launcher (bow/crossbow/firearm) whose material never confers adamantine. */
+  readonly isProjectileLauncher?: boolean;
+  /** Hardness ignore threshold surfaced for actual adamantine weapons or loaded adamantine ammo (`20`). */
+  readonly ignoresHardnessBelow?: number;
+  /** True when the weapon has the `brilliantEnergy` quality (ignores armor and shield bonuses to AC). */
+  readonly ignoresArmorAndShieldAC?: boolean;
+  /** True when the weapon has the `brilliantEnergy` quality (cannot harm constructs, undead, or nonliving matter). */
+  readonly cannotHarmConstructsOrUndead?: boolean;
 }
 
 export interface UnifiedStrikeViewModel extends StrikeViewModel {
@@ -266,6 +350,18 @@ export interface UnifiedStrikeViewModel extends StrikeViewModel {
   readonly drBypassTraits: readonly string[];
   /** True ONLY when the striking weapon (or fired ammunition for projectile weapons) is physically Adamantine. */
   readonly isActualAdamantine?: boolean;
+  /** Hardness ignore threshold (`20` for actual adamantine melee weapons or loaded adamantine ammo). */
+  readonly ignoresHardnessBelow?: number;
+  /** Self-inflicted backlash dice formula for `vicious` weapons (e.g. `"1d6"`). */
+  readonly selfBacklashFormula?: string;
+  /** True when the strike deals nonlethal damage (e.g. active `merciful` enchantment). */
+  readonly nonlethal?: boolean;
+  /** True when the weapon has the `speed` quality. */
+  readonly hasSpeedWeapon?: boolean;
+  /** True when the weapon has the `brilliantEnergy` quality. */
+  readonly ignoresArmorAndShieldAC?: boolean;
+  /** True when the weapon has the `brilliantEnergy` quality. */
+  readonly cannotHarmConstructsOrUndead?: boolean;
   /** Canonical weapon-side bypass spec for per-shot ammunition resolution via `collectDrBypassTraits`. */
   readonly weaponBypassSpec?: StrikeWeaponBypassSpec;
   readonly proficient: boolean;
@@ -335,6 +431,9 @@ export interface StrikeItemSystemFallback {
     };
   readonly alignments?: readonly string[] | Readonly<Record<string, boolean>>;
   readonly specialQualities?: readonly string[];
+  readonly baneMatched?: boolean;
+  readonly baneType?: string;
+  readonly mercifulActive?: boolean;
   readonly ammo?: StrikeAmmoInput | { readonly type?: string; readonly quantity?: number; readonly capacity?: number };
   readonly rules?: readonly PF1RuleElementSource[];
   readonly description?: { readonly value?: string };
@@ -405,6 +504,9 @@ export interface StrikeItemInput {
   readonly isTouch?: boolean;
   readonly isRayOrSpellTouch?: boolean;
   readonly isSpeedWeapon?: boolean;
+  readonly baneMatched?: boolean;
+  readonly baneType?: string;
+  readonly mercifulActive?: boolean;
   readonly limbId?: string | null;
   readonly rangeIncrementFt?: number | null;
   readonly ammo?: StrikeAmmoInput | null;
@@ -469,6 +571,7 @@ export interface StrikeRollOptions {
   readonly pointBlankShot?: boolean;
   readonly fightingDefensively?: boolean;
   readonly combatExpertise?: boolean | number;
+  readonly raging?: boolean;
   readonly weaponFinesse?: boolean;
   readonly fencingGrace?: boolean;
   readonly slashingGrace?: boolean;
@@ -574,6 +677,15 @@ interface NormalizedStrikeItem {
   readonly isTouch: boolean;
   readonly isRayOrSpellTouch: boolean;
   readonly isSpeedWeapon: boolean;
+  readonly hasBane: boolean;
+  readonly baneMatched?: boolean;
+  readonly baneTypes: readonly string[];
+  readonly isFurious: boolean;
+  readonly isVicious: boolean;
+  readonly isMerciful: boolean;
+  readonly mercifulActive?: boolean;
+  readonly isMenacing: boolean;
+  readonly isBrilliantEnergy: boolean;
   readonly limbId: string | null;
   readonly rangeIncrementFt: number | null;
   readonly ammo: StrikeAmmoInput | null;
@@ -610,6 +722,7 @@ interface ResolvedRollFlags {
   readonly fightingDefensively: boolean;
   readonly combatExpertisePenalty: number;
   readonly defensiveStancePenalty: number;
+  readonly raging: boolean;
   readonly weaponFinesse: boolean;
   readonly fencingGrace: boolean;
   readonly slashingGrace: boolean;
@@ -850,9 +963,36 @@ function normalizeStrikeItem(item: StrikeItemInput): NormalizedStrikeItem {
   );
   const isSpeedWeapon = Boolean(
     item.isSpeedWeapon
-    || specialQualities.some((q) => q.trim().toLowerCase() === "speed")
+    || properties.has("speed")
+    || specialQualities.some((q) => normalizeQualityKey(q) === "speed")
     || /\bspeed\b/i.test(item.name),
   );
+  const baneTypesSet = new Set<string>();
+  const explicitBaneType = item.baneType ?? sys?.baneType;
+  if (typeof explicitBaneType === "string" && explicitBaneType.trim().length > 0) {
+    baneTypesSet.add(normalizeCreatureTag(explicitBaneType));
+  }
+  const hasQualityMatch = (targetKey: string): boolean =>
+    specialQualities.some((q) => normalizeQualityKey(q) === targetKey)
+    || [...properties].some((p) => normalizeQualityKey(p) === targetKey);
+  let hasBane = (item.baneMatched ?? sys?.baneMatched) !== undefined
+    || baneTypesSet.size > 0
+    || hasQualityMatch("bane");
+  for (const rawEntry of [...specialQualities, ...properties]) {
+    const extracted = extractBaneType(rawEntry);
+    if (extracted) {
+      hasBane = true;
+      const normType = normalizeCreatureTag(extracted);
+      if (normType) baneTypesSet.add(normType);
+    }
+  }
+  const baneMatched = item.baneMatched ?? sys?.baneMatched;
+  const isFurious = hasQualityMatch("furious");
+  const isVicious = hasQualityMatch("vicious");
+  const isMerciful = hasQualityMatch("merciful");
+  const mercifulActive = item.mercifulActive ?? sys?.mercifulActive;
+  const isMenacing = hasQualityMatch("menacing");
+  const isBrilliantEnergy = hasQualityMatch("brilliant energy");
   const limbId = typeof item.limbId === "string" && item.limbId.trim().length > 0 ? item.limbId.trim() : null;
   const isComposite = Boolean(
     item.isComposite
@@ -930,6 +1070,15 @@ function normalizeStrikeItem(item: StrikeItemInput): NormalizedStrikeItem {
     isTouch,
     isRayOrSpellTouch,
     isSpeedWeapon,
+    hasBane,
+    ...(baneMatched !== undefined ? { baneMatched } : {}),
+    baneTypes: [...baneTypesSet],
+    isFurious,
+    isVicious,
+    isMerciful,
+    ...(mercifulActive !== undefined ? { mercifulActive } : {}),
+    isMenacing,
+    isBrilliantEnergy,
     limbId,
     rangeIncrementFt,
     ammo,
@@ -1184,6 +1333,17 @@ function resolveRollFlags(
   const defensiveStancePenalty = defensiveStanceActive && combatExpertisePenalty === 0
     ? 1 + Math.floor(Math.max(0, actor.bab) / 4)
     : 0;
+  const standardRaging = structured.raging
+    ?? hasAnyOption(optionSet, [
+      "self:mode:rage",
+      "self:condition:raging",
+      "self:condition:rage",
+      "self:rage",
+      "mode:rage",
+      "raging",
+    ]);
+  const bloodraging = hasAnyOption(optionSet, ["self:mode:bloodrage"]);
+  const raging = Boolean(standardRaging || bloodraging);
   const occupiedLimbIds = new Set<string>(structured.occupiedLimbIds ?? []);
   const hasteAttackItemId = structured.hasteAttackItemId ?? null;
 
@@ -1218,6 +1378,7 @@ function resolveRollFlags(
   if (flurryOfBlows) optionSet.add("self:mode:flurry-of-blows");
   if (spellCombat) optionSet.add("self:mode:spell-combat");
   if (defensiveStanceActive) optionSet.add("self:mode:defensive-stance");
+  if (standardRaging) optionSet.add("self:mode:rage");
   if (!optionSet.has("action:full-attack") && !optionSet.has("action:charge") && !optionSet.has("action:spring-attack")) {
     optionSet.add("action:standard-attack");
   }
@@ -1247,6 +1408,7 @@ function resolveRollFlags(
     fightingDefensively,
     combatExpertisePenalty,
     defensiveStancePenalty,
+    raging,
     weaponFinesse,
     fencingGrace,
     slashingGrace,
@@ -1380,7 +1542,96 @@ function isWeaponFinessable(item: NormalizedStrikeItem): boolean {
 
 function isWeaponAgile(item: NormalizedStrikeItem): boolean {
   return item.properties.has("agile")
-    || item.specialQualities.some((q) => q.trim().toLowerCase() === "agile");
+    || item.specialQualities.some((q) => normalizeQualityKey(q) === "agile");
+}
+
+function isBaneMatched(item: NormalizedStrikeItem, optionSet: ReadonlySet<string>): boolean {
+  if (!item.hasBane) return false;
+  if (item.baneMatched === true) return true;
+  if (item.baneMatched === false) return false;
+
+  if (hasAnyOption(optionSet, ["target:bane-matched", "attack:bane-matched", "bane-matched", "baneMatched"])) {
+    return true;
+  }
+
+  if (item.baneTypes.length === 0) {
+    return false;
+  }
+
+  const targetTags = new Set<string>();
+  const targetSortedKeys = new Set<string>();
+  const atomicTypeTags: string[] = [];
+  const atomicSubtypeTags: string[] = [];
+  const sortWordsKey = (tag: string): string =>
+    tag.split(" ").filter((w) => w.length > 0).sort().join(" ");
+
+  for (const rawOpt of optionSet) {
+    const trimmedOpt = rawOpt.trim();
+    const lower = trimmedOpt.toLowerCase();
+    let matchedPrefix: string | null = null;
+    let isSubtype = false;
+    if (lower.startsWith("target:subtype:")) {
+      matchedPrefix = "target:subtype:";
+      isSubtype = true;
+    } else if (lower.startsWith("target:type:")) {
+      matchedPrefix = "target:type:";
+    } else if (lower.startsWith("target:creature-type:")) {
+      matchedPrefix = "target:creature-type:";
+    }
+    if (!matchedPrefix) continue;
+    const val = normalizeCreatureTag(trimmedOpt.slice(matchedPrefix.length));
+    if (!val) continue;
+    targetTags.add(val);
+    targetSortedKeys.add(sortWordsKey(val));
+    if (isSubtype) {
+      atomicSubtypeTags.push(val);
+    } else {
+      atomicTypeTags.push(val);
+    }
+  }
+  if (targetTags.size === 0) {
+    return false;
+  }
+
+  const removeSubsequence = (pool: string[], phrase: string): string[] | null => {
+    const phraseWords = phrase.split(" ").filter((w) => w.length > 0);
+    if (phraseWords.length === 0) return null;
+    const next = [...pool];
+    for (const word of phraseWords) {
+      const idx = next.indexOf(word);
+      if (idx === -1) return null;
+      next.splice(idx, 1);
+    }
+    return next;
+  };
+
+  for (const baneType of item.baneTypes) {
+    // 1. Exact atomic match (never splits "monstrous humanoid" -> "humanoid" or "magical beast" -> "beast")
+    if (targetTags.has(baneType) || targetSortedKeys.has(sortWordsKey(baneType))) {
+      return true;
+    }
+    // 2. Exact type + subtype combination (e.g. "humanoid goblinoid" or "outsider evil" vs type + subtype tags)
+    const baneWords = baneType.split(" ").filter((w) => w.length > 0);
+    for (const typeTag of atomicTypeTags) {
+      const afterType = removeSubsequence(baneWords, typeTag);
+      if (!afterType || afterType.length === 0) continue;
+      let remaining = afterType;
+      let matchedAnySubtype = false;
+      for (const subTag of atomicSubtypeTags) {
+        const afterSub = removeSubsequence(remaining, subTag);
+        if (afterSub) {
+          remaining = afterSub;
+          matchedAnySubtype = true;
+          if (remaining.length === 0) break;
+        }
+      }
+      if (matchedAnySubtype && remaining.length === 0) {
+        return true;
+      }
+    }
+  }
+
+  return false;
 }
 
 function isWeaponLightForOffhand(item: NormalizedStrikeItem): boolean {
@@ -1414,20 +1665,22 @@ export function collectDrBypassTraits(input: {
   readonly isNaturalAttack: boolean;
   readonly attackerDrTraits: readonly string[];
   readonly isMagical?: boolean;
+  readonly isProjectileLauncher?: boolean;
 }): { readonly drBypassTraits: string[]; readonly isActualAdamantine: boolean } {
   const explicitTraits: string[] = [];
 
-  // Per CRB p. 468, projectile launchers (bows/crossbows/firearms with ammo) take actual Adamantine
-  // strictly from their ammunition rather than the launcher; non-adamantine weapon addons/blanches
-  // (e.g. coldIron addon when ammo carries no explicit material) still flow into DR bypass traits.
+  // Per CRB p. 468, projectile launchers (bows/crossbows/firearms, even when unloaded) take actual
+  // Adamantine strictly from their ammunition rather than the launcher; non-adamantine weapon
+  // addons/blanches still flow into DR bypass traits when ammo carries no explicit material.
+  const suppressWeaponAdamantine = Boolean(input.ammo || input.isProjectileLauncher);
   const weaponExplicitTraits: string[] = [];
   for (const mat of input.materials) {
-    const key = mat.trim().toLowerCase();
-    const mapped = QUALITY_TRAIT_MAP[key];
+    const key = normalizeQualityKey(mat);
+    const mapped = QUALITY_TRAIT_MAP[key] ?? QUALITY_TRAIT_MAP[mat.trim().toLowerCase()];
     if (mapped) weaponExplicitTraits.push(...mapped);
     else weaponExplicitTraits.push(mat);
   }
-  if (!input.ammo) {
+  if (!suppressWeaponAdamantine) {
     explicitTraits.push(...weaponExplicitTraits);
   } else {
     for (const t of weaponExplicitTraits) {
@@ -1440,9 +1693,15 @@ export function collectDrBypassTraits(input: {
     explicitTraits.push(align);
   }
   for (const qual of input.specialQualities) {
-    const key = qual.trim().toLowerCase();
-    const mapped = QUALITY_TRAIT_MAP[key];
-    if (mapped) explicitTraits.push(...mapped);
+    const key = normalizeQualityKey(qual);
+    const mapped = QUALITY_TRAIT_MAP[key] ?? QUALITY_TRAIT_MAP[qual.trim().toLowerCase()];
+    if (mapped) {
+      for (const t of mapped) {
+        if (!suppressWeaponAdamantine || normalizeDamageTrait(t) !== "adamantine") {
+          explicitTraits.push(t);
+        }
+      }
+    }
   }
 
   // Ammunition contributes material/alignment/enhancement traits (CRB p. 468)
@@ -1452,13 +1711,15 @@ export function collectDrBypassTraits(input: {
       effectiveEnh = input.ammo.enh;
     }
     if (input.ammo.material) {
-      const mapped = QUALITY_TRAIT_MAP[input.ammo.material.trim().toLowerCase()];
+      const ammoMatKey = normalizeQualityKey(input.ammo.material);
+      const mapped = QUALITY_TRAIT_MAP[ammoMatKey] ?? QUALITY_TRAIT_MAP[input.ammo.material.trim().toLowerCase()];
       if (mapped) explicitTraits.push(...mapped);
       else explicitTraits.push(input.ammo.material);
     }
     if (input.ammo.traits) {
       for (const t of input.ammo.traits) {
-        const mapped = QUALITY_TRAIT_MAP[t.trim().toLowerCase()];
+        const traitKey = normalizeQualityKey(t);
+        const mapped = QUALITY_TRAIT_MAP[traitKey] ?? QUALITY_TRAIT_MAP[t.trim().toLowerCase()];
         if (mapped) explicitTraits.push(...mapped);
         else explicitTraits.push(t);
       }
@@ -1726,6 +1987,7 @@ function synthesizeWeaponLikeStrike(params: {
   readonly offhandIsLight: boolean;
   readonly hasPrimaryWeapon: boolean;
   readonly hasOffhandWeapon?: boolean;
+  readonly primaryHasSpeed?: boolean;
   readonly soleNaturalAttack: boolean;
   readonly singleNaturalType?: boolean;
   readonly grantHasteExtraAttack?: boolean;
@@ -1964,21 +2226,40 @@ function synthesizeWeaponLikeStrike(params: {
   }
 
   // 5. Weapon Enhancement & Masterwork (enhancement stacks with neither masterwork nor Greater Magic Weapon)
-  const effectiveEnh = Math.max(item.enh, item.ammo?.enh ?? 0);
+  // Bane (+2 vs matching target) and Furious (+2 while raging) increase effective weapon enhancement (CRB p. 469 / UE p. 141).
+  const baneActive = isBaneMatched(item, flags.optionSet);
+  const furiousActive = item.isFurious && flags.raging;
+  const situationalEnhBonus = (baneActive ? 2 : 0) + (furiousActive ? 2 : 0);
+  const mercifulActive = item.isMerciful
+    && item.mercifulActive !== false
+    && !hasAnyOption(flags.optionSet, ["weapon:merciful:off", "attack:merciful:off", "merciful:off"]);
+  const weaponOwnEffectiveEnh = item.enh + situationalEnhBonus;
+  const ammoEnh = item.ammo?.enh ?? 0;
+  const effectiveEnh = Math.max(weaponOwnEffectiveEnh, ammoEnh);
+  const enhLabelParts: string[] = [];
+  if (weaponOwnEffectiveEnh >= ammoEnh) {
+    if (item.enh > 0) enhLabelParts.push(`+${item.enh}`);
+    if (baneActive) enhLabelParts.push("Bane +2");
+    if (furiousActive) enhLabelParts.push("Furious +2");
+  }
+  const enhSourceLabel = situationalEnhBonus > 0 && weaponOwnEffectiveEnh >= ammoEnh
+    ? `Enhancement (+${effectiveEnh}, ${enhLabelParts.join(" + ")})`
+    : `Enhancement (+${effectiveEnh})`;
+
   if (effectiveEnh > 0) {
     attackEntries.push({
       target: atkLedgerTarget,
       value: effectiveEnh,
       bonusType: "enhancement",
       sourceTag: `weapon:enh:${item.id}`,
-      sourceLabel: `Enhancement (+${effectiveEnh})`,
+      sourceLabel: enhSourceLabel,
     });
     damageEntries.push({
       target: dmgLedgerTarget,
       value: effectiveEnh,
       bonusType: "enhancement",
       sourceTag: `weapon:enh:${item.id}`,
-      sourceLabel: `Enhancement (+${effectiveEnh})`,
+      sourceLabel: enhSourceLabel,
     });
   } else if ((item.masterwork || item.ammo?.masterwork) && !isNatural && !isUnarmed) {
     attackEntries.push({
@@ -1987,6 +2268,23 @@ function synthesizeWeaponLikeStrike(params: {
       bonusType: "enhancement",
       sourceTag: `weapon:masterwork:${item.id}`,
       sourceLabel: "Masterwork",
+    });
+  }
+
+  // 5b. Alchemical Silver -1 damage penalty (CRB p. 155): piercing/slashing ONLY; never Mithral, bludgeoning, or unloaded projectile launcher.
+  const hasSlashingOrPiercing = item.damageTypes.includes("slashing") || item.damageTypes.includes("piercing");
+  const activeMaterials = grip === "ranged" || item.ammo
+    ? (item.ammo?.material ? [normalizeDamageTrait(item.ammo.material)] : [])
+    : item.materials;
+  const isMithralWeapon = activeMaterials.includes("mithral");
+  const isAlchemicalSilverWeapon = !isMithralWeapon && activeMaterials.includes("alchemicalSilver");
+  if (isAlchemicalSilverWeapon && hasSlashingOrPiercing) {
+    damageEntries.push({
+      target: dmgLedgerTarget,
+      value: -1,
+      bonusType: "penalty",
+      sourceTag: "material:alchemical-silver",
+      sourceLabel: "Alchemical Silver",
     });
   }
 
@@ -2134,12 +2432,13 @@ function synthesizeWeaponLikeStrike(params: {
     0,
   );
   const arcanePoolBonus = Math.min(arcanePoolAtk, arcanePoolDmg);
+  const poolWithWeapon = Math.min(5, item.enh + arcanePoolBonus) + situationalEnhBonus;
   const stackedWeaponEnh = arcanePoolBonus > 0
-    ? Math.max(effectiveEnh, Math.min(5, item.enh + arcanePoolBonus))
+    ? Math.max(effectiveEnh, poolWithWeapon)
     : effectiveEnh;
   const weaponTierEnh = arcanePoolBonus > 0
-    ? Math.max(item.enh, Math.min(5, item.enh + arcanePoolBonus))
-    : item.enh;
+    ? Math.max(item.enh + situationalEnhBonus, poolWithWeapon)
+    : item.enh + situationalEnhBonus;
   if (arcanePoolBonus > 0) {
     const ownEnhTag = `weapon:enh:${item.id}`;
     const ownMwTag = `weapon:masterwork:${item.id}`;
@@ -2150,16 +2449,22 @@ function synthesizeWeaponLikeStrike(params: {
           list.splice(idx, 1);
         }
       }
-      const appliedPool = Math.max(0, Math.min(arcanePoolBonus, stackedWeaponEnh - item.enh));
+      const baseWithPool = Math.min(5, item.enh + arcanePoolBonus);
+      const appliedPool = Math.max(0, Math.min(arcanePoolBonus, baseWithPool - item.enh));
+      const parts: string[] = [];
+      if (item.enh > 0) parts.push(`Enhancement (+${item.enh})`);
+      if (appliedPool > 0) parts.push(`Arcane Pool (+${appliedPool})`);
+      if (baneActive) parts.push("Bane (+2)");
+      if (furiousActive) parts.push("Furious (+2)");
       list.push({
         target,
         value: stackedWeaponEnh,
         bonusType: "enhancement",
         sourceTag: ownEnhTag,
-        sourceLabel: item.enh > 0
+        sourceLabel: parts.length > 0
           ? (appliedPool < arcanePoolBonus
-              ? `Enhancement (+${item.enh}) + Arcane Pool (+${appliedPool}, capped at +${stackedWeaponEnh})`
-              : `Enhancement (+${item.enh}) + Arcane Pool (+${arcanePoolBonus})`)
+              ? `${parts.join(" + ")} (pool capped at +${baseWithPool})`
+              : parts.join(" + "))
           : `Arcane Pool (+${stackedWeaponEnh})`,
       });
     };
@@ -2318,7 +2623,7 @@ function synthesizeWeaponLikeStrike(params: {
     });
   }
 
-  // Flanking (+2 melee), Charge (+2 melee), High Ground (+1 melee)
+  // Flanking (+2 melee), Menacing (+2 additional while flanking -> +4 total), Charge (+2 melee), High Ground (+1 melee)
   if (!isRangedLike && flags.flanking) {
     addAtkIfAbsent({
       target: atkLedgerTarget,
@@ -2327,6 +2632,15 @@ function synthesizeWeaponLikeStrike(params: {
       sourceTag: "situation:flanking",
       sourceLabel: "Flanking",
     });
+    if (item.isMenacing) {
+      addAtkIfAbsent({
+        target: atkLedgerTarget,
+        value: 2,
+        bonusType: "untyped",
+        sourceTag: "weapon:menacing",
+        sourceLabel: "Menacing (Flanking)",
+      });
+    }
   }
   if (!isRangedLike && flags.charge) {
     addAtkIfAbsent({
@@ -2506,7 +2820,9 @@ function synthesizeWeaponLikeStrike(params: {
         projectiles: 1,
       });
     }
-    if ((flags.haste || item.isSpeedWeapon) && !params.hasPrimaryWeapon) {
+    const grantOffhandExtraAttack = (flags.haste && !params.hasPrimaryWeapon)
+      || (item.isSpeedWeapon && !flags.haste && !params.primaryHasSpeed);
+    if (grantOffhandExtraAttack) {
       chips.splice(1, 0, {
         index: 1,
         bonus: topAttackBonus,
@@ -2590,11 +2906,12 @@ function synthesizeWeaponLikeStrike(params: {
       damageTypes: item.damageTypes,
       category: "weapon-base",
       multiplyOnCrit: true,
+      ...(mercifulActive ? { nonlethal: true } : {}),
       label: item.name,
     },
   ];
 
-  // Weapon special qualities (Flaming/Frost/Shock/Corrosive/Holy/etc.) unless already present in extraDamageParts
+  // Weapon special qualities (Flaming/Frost/Shock/Corrosive/Burst/Holy/Bane/Vicious/Merciful) unless already present in extraDamageParts
   const seenQualityLabels = new Set<string>(item.extraDamageParts.map((p) => (p.label ?? "").toLowerCase()));
   for (let i = 0; i < item.extraDamageParts.length; i += 1) {
     const extra = item.extraDamageParts[i]!;
@@ -2617,7 +2934,38 @@ function synthesizeWeaponLikeStrike(params: {
   }
 
   for (let i = 0; i < item.specialQualities.length; i += 1) {
-    const qual = item.specialQualities[i]!.trim().toLowerCase();
+    const qual = normalizeQualityKey(item.specialQualities[i]!);
+    const burstSpec = BURST_QUALITY_DICE[qual];
+    if (burstSpec) {
+      const baseKey = burstSpec.baseLabel.toLowerCase();
+      if (!seenQualityLabels.has(baseKey)) {
+        damageParts.push({
+          formula: burstSpec.baseFormula,
+          dice: burstSpec.baseFormula,
+          flat: 0,
+          damageTypes: [burstSpec.damageType],
+          category: "elemental",
+          multiplyOnCrit: false,
+          label: burstSpec.baseLabel,
+        });
+        seenQualityLabels.add(baseKey);
+      }
+      const burstKey = burstSpec.burstLabel.toLowerCase();
+      if (!seenQualityLabels.has(burstKey)) {
+        damageParts.push({
+          formula: burstSpec.burstFormula,
+          dice: burstSpec.burstFormula,
+          flat: 0,
+          damageTypes: [burstSpec.damageType],
+          category: "crit-burst",
+          multiplyOnCrit: false,
+          scaleWithCritMultiplier: true,
+          label: burstSpec.burstLabel,
+        });
+        seenQualityLabels.add(burstKey);
+      }
+      continue;
+    }
     const spec = ELEMENTAL_QUALITY_DICE[qual];
     if (spec && !seenQualityLabels.has(spec.label.toLowerCase())) {
       damageParts.push({
@@ -2629,7 +2977,47 @@ function synthesizeWeaponLikeStrike(params: {
         multiplyOnCrit: false,
         label: spec.label,
       });
+      seenQualityLabels.add(spec.label.toLowerCase());
     }
+  }
+
+  // Bane (+2d6 untyped when matched), Vicious (+2d6 untyped + 1d6 self backlash), Merciful (+1d6 nonlethal when active)
+  if (baneActive && !seenQualityLabels.has("bane")) {
+    damageParts.push({
+      formula: "2d6",
+      dice: "2d6",
+      flat: 0,
+      damageTypes: ["untyped"],
+      category: "elemental",
+      multiplyOnCrit: false,
+      label: "Bane",
+    });
+    seenQualityLabels.add("bane");
+  }
+  if (item.isVicious && !seenQualityLabels.has("vicious")) {
+    damageParts.push({
+      formula: "2d6",
+      dice: "2d6",
+      flat: 0,
+      damageTypes: ["untyped"],
+      category: "elemental",
+      multiplyOnCrit: false,
+      label: "Vicious",
+    });
+    seenQualityLabels.add("vicious");
+  }
+  if (mercifulActive && !seenQualityLabels.has("merciful")) {
+    damageParts.push({
+      formula: "1d6",
+      dice: "1d6",
+      flat: 0,
+      damageTypes: ["nonlethal"],
+      category: "elemental",
+      multiplyOnCrit: false,
+      nonlethal: true,
+      label: "Merciful",
+    });
+    seenQualityLabels.add("merciful");
   }
 
   for (let i = 0; i < dmgDiceRes.extraDice.length; i += 1) {
@@ -2662,18 +3050,6 @@ function synthesizeWeaponLikeStrike(params: {
       label: extra.sourceLabel,
     });
   }
-
-  // Canonical damageFormula & concise damageSummary ("2d6+18 S")
-  const formulaSegments: string[] = [baseDamageFormula];
-  const summarySegments: string[] = [`${baseDamageFormula} ${formatDamageTypeShort(item.damageTypes)}`];
-  for (let i = 1; i < damageParts.length; i += 1) {
-    const part = damageParts[i]!;
-    const dtLabel = formatDamageTypeShort(part.damageTypes);
-    formulaSegments.push(`${part.formula}[${part.damageTypes[0] ?? "untyped"}]`);
-    summarySegments.push(`${part.formula} ${dtLabel}`);
-  }
-  const damageFormula = formulaSegments.join(" + ");
-  const damageSummary = summarySegments.join(" + ");
 
   // 13. Critical Spec Evaluation (Keen + Improved Critical never double-stack; broken forces 20/x2)
   const localCritRules: CriticalSpecRule[] = [...critSpecRules];
@@ -2717,6 +3093,28 @@ function synthesizeWeaponLikeStrike(params: {
       },
     );
 
+  // Canonical damageFormula & concise damageSummary ("2d6+18 S")
+  const formulaSegments: string[] = [baseDamageFormula];
+  const summarySegments: string[] = [`${baseDamageFormula} ${formatDamageTypeShort(item.damageTypes)}`];
+  for (let i = 1; i < damageParts.length; i += 1) {
+    const part = damageParts[i]!;
+    const dtLabel = formatDamageTypeShort(part.damageTypes);
+    if (part.category === "crit-burst") {
+      const burstDieMatch = /^(\d+)d(\d+)$/i.exec(part.formula.trim());
+      const burstMultCount = Math.min(3, Math.max(1, critRes.effectiveMultiplier - 1));
+      const scaledLabel = burstDieMatch
+        ? `${Number.parseInt(burstDieMatch[1]!, 10) * burstMultCount}d${burstDieMatch[2]!}`
+        : part.formula;
+      formulaSegments.push(`${part.formula}[${part.damageTypes[0] ?? "untyped"},crit]`);
+      summarySegments.push(`${scaledLabel} ${dtLabel} (crit)`);
+    } else {
+      formulaSegments.push(`${part.formula}[${part.damageTypes[0] ?? "untyped"}]`);
+      summarySegments.push(`${part.formula} ${dtLabel}`);
+    }
+  }
+  const damageFormula = formulaSegments.join(" + ");
+  const damageSummary = summarySegments.join(" + ");
+
   // 14. DR Bypass Traits & Strike Trait Tags
   const isMasterworkWeapon = Boolean(item.masterwork && !isNatural && !isUnarmed);
   const isMasterworkAny = Boolean((item.masterwork || item.ammo?.masterwork) && !isNatural && !isUnarmed);
@@ -2748,7 +3146,7 @@ function synthesizeWeaponLikeStrike(params: {
   // Magus Arcane Pool stacks with permanent weapon enhancement up to +5 (`weaponTierEnh`) above.
   const externalMagicEnh = Math.min(externalEnhAttack, externalEnhDamage);
   const isExternallyMagical = externalMagicEnh >= 1;
-  const weaponBypassSpec: StrikeWeaponBypassSpec = {
+  const baseWeaponBypassSpec: StrikeWeaponBypassSpec = {
     damageTypes: item.damageTypes,
     enh: weaponTierEnh,
     bakedAttackEnh: Math.max(stackedWeaponEnh, isMasterworkAny ? 1 : 0, externalEnhAttack),
@@ -2762,18 +3160,28 @@ function synthesizeWeaponLikeStrike(params: {
     isNaturalAttack: isNatural,
     attackerDrTraits: actor.attackerDrTraits,
     isMagical: weaponTierEnh >= 1 || isExternallyMagical,
+    ...(grip === "ranged" ? { isProjectileLauncher: true } : {}),
+    ...(item.isBrilliantEnergy
+      ? { ignoresArmorAndShieldAC: true, cannotHarmConstructsOrUndead: true }
+      : {}),
   };
   const { drBypassTraits, isActualAdamantine } = collectDrBypassTraits({
-    ...weaponBypassSpec,
+    ...baseWeaponBypassSpec,
     ammo: item.ammo,
     isMagical: weaponTierEnh >= 1 || (item.ammo?.enh ?? 0) >= 1 || isExternallyMagical,
   });
+  const weaponBypassSpec: StrikeWeaponBypassSpec = {
+    ...baseWeaponBypassSpec,
+    ...(isActualAdamantine ? { ignoresHardnessBelow: 20 } : {}),
+  };
 
   const traits = new Set<string>(drBypassTraits);
   if (item.properties.has("rch") || item.properties.has("reach")) traits.add("reach");
   if (isWeaponFinessable(item)) traits.add("finesse");
   if (isRangedLike && flags.clusteredShots) traits.add("clustered-shots");
   if (manyshotActiveOnFirst) traits.add("manyshot");
+  if (mercifulActive) traits.add("nonlethal");
+  if (item.isBrilliantEnergy) traits.add("brilliant-energy");
   if (isUnarmed) {
     traits.add("unarmed");
     if (!actor.improvedUnarmedStrike) traits.add("nonlethal");
@@ -2830,6 +3238,13 @@ function synthesizeWeaponLikeStrike(params: {
     traits: [...traits].sort(),
     drBypassTraits,
     isActualAdamantine,
+    ...(isActualAdamantine ? { ignoresHardnessBelow: 20 } : {}),
+    ...(item.isVicious ? { selfBacklashFormula: "1d6" } : {}),
+    ...(mercifulActive ? { nonlethal: true } : {}),
+    ...(item.isSpeedWeapon ? { hasSpeedWeapon: true } : {}),
+    ...(item.isBrilliantEnergy
+      ? { ignoresArmorAndShieldAC: true, cannotHarmConstructsOrUndead: true }
+      : {}),
     weaponBypassSpec,
     proficient: item.proficient,
     broken: item.broken,
@@ -3134,6 +3549,7 @@ export function buildUnifiedStrikes(
   const weaponGrips = new Map<string, WeaponGrip>();
   let hasOffhandWeapon = false;
   let hasPrimaryMeleeWeapon = false;
+  let primaryHasSpeed = false;
   let detectedOffhandIsLight: boolean | null = null;
 
   for (let i = 0; i < equippedWeapons.length; i += 1) {
@@ -3145,6 +3561,7 @@ export function buildUnifiedStrikes(
       detectedOffhandIsLight = isWeaponLightForOffhand(wep);
     } else if (grip === "1h" || grip === "2h") {
       hasPrimaryMeleeWeapon = true;
+      if (wep.isSpeedWeapon) primaryHasSpeed = true;
     }
   }
 
@@ -3178,6 +3595,7 @@ export function buildUnifiedStrikes(
         offhandIsLight: effectiveOffhandLight,
         hasPrimaryWeapon: hasPrimaryMeleeWeapon,
         hasOffhandWeapon,
+        primaryHasSpeed,
         soleNaturalAttack: false,
       }),
     );
@@ -3208,6 +3626,7 @@ export function buildUnifiedStrikes(
         offhandIsLight: effectiveOffhandLight,
         hasPrimaryWeapon: hasPrimaryMeleeWeapon,
         hasOffhandWeapon,
+        primaryHasSpeed,
         soleNaturalAttack: false,
       }),
     );

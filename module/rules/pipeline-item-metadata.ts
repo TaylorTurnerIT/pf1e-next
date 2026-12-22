@@ -36,6 +36,582 @@ const CONSTANT_WORN_SLOTS = new Set<string>([
   "wrists",
 ]);
 
+export type ArmorCategory = "none" | "light" | "medium" | "heavy";
+export type ArmorEnergyElement = "acid" | "cold" | "electricity" | "fire" | "sonic";
+export type FortificationPercent = 0 | 25 | 50 | 75 | 100;
+
+export interface MaterialSpecLike {
+  readonly base?: string | { readonly value?: string };
+  readonly normal?: string | { readonly value?: string };
+  readonly addon?: Iterable<string>;
+}
+
+const CANONICAL_MATERIAL_MAP: Readonly<Record<string, string>> = Object.freeze({
+  adamantine: "adamantine",
+  alchemicalsilver: "alchemicalSilver",
+  silver: "alchemicalSilver",
+  angelskin: "angelSkin",
+  aszite: "aszite",
+  blackwood: "blackwood",
+  blightburn: "blightburn",
+  blightquartz: "blightQuartz",
+  bloodcrystal: "bloodCrystal",
+  bone: "bone",
+  bronze: "bronze",
+  caphorite: "caphorite",
+  cloth: "cloth",
+  coldiron: "coldIron",
+  cryptstone: "cryptstone",
+  darkleaf: "darkleafCloth",
+  darkleafcloth: "darkleafCloth",
+  darkwood: "darkwood",
+  dragonhide: "dragonhide",
+  druchite: "druchite",
+  eelhide: "eelHide",
+  elysianbronze: "elysianBronze",
+  fireforgedsteel: "fireForgedSteel",
+  frostforgedsteel: "frostForgedSteel",
+  glass: "glass",
+  glaucite: "glaucite",
+  gold: "gold",
+  greenwood: "greenwood",
+  griffonmane: "griffonMane",
+  heatstoneplating: "heatstonePlating",
+  hide: "hide",
+  horacalcum: "horacalcum",
+  inubrix: "inubrix",
+  iron: "iron",
+  lazurite: "lazurite",
+  leaf: "leaf",
+  leather: "leather",
+  liquidglass: "liquidGlass",
+  livingsteel: "livingSteel",
+  mithral: "mithral",
+  mithril: "mithral",
+  nexavaransteel: "nexavaranSteel",
+  noqual: "noqual",
+  obsidian: "obsidian",
+  padded: "padded",
+  paueliel: "paueliel",
+  pyresteel: "pyreSteel",
+  siccatite: "siccatite",
+  silversheen: "silversheen",
+  singingsteel: "singingSteel",
+  spiresteel: "spireSteel",
+  steel: "steel",
+  stone: "stone",
+  sunsilk: "sunsilk",
+  sunsilver: "sunsilver",
+  throneglass: "throneglass",
+  viridium: "viridium",
+  voidglass: "voidglass",
+  whipwood: "whipwood",
+  wood: "wood",
+  wyroot: "wyroot",
+});
+
+const NON_METAL_MATERIALS = new Set<string>([
+  "angelSkin",
+  "blackwood",
+  "bloodCrystal",
+  "bone",
+  "cloth",
+  "darkleafCloth",
+  "darkwood",
+  "dragonhide",
+  "eelHide",
+  "glass",
+  "greenwood",
+  "griffonMane",
+  "hide",
+  "leaf",
+  "leather",
+  "obsidian",
+  "padded",
+  "paueliel",
+  "stone",
+  "sunsilk",
+  "voidglass",
+  "whipwood",
+  "wood",
+  "wyroot",
+]);
+
+const BASIC_FALLBACK_MATERIALS = new Set<string>(["steel", "iron", "wood", "leather", "cloth"]);
+
+const NAME_SPECIAL_MATERIALS: readonly (readonly [RegExp, string])[] = [
+  [/\badamantine\b/i, "adamantine"],
+  [/\bmithr[ai]l\b/i, "mithral"],
+  [/\bdragonhide\b/i, "dragonhide"],
+  [/\bdarkwood\b/i, "darkwood"],
+  [/\bdarkleaf(?:\s+cloth)?\b/i, "darkleafCloth"],
+  [/\bcold[\s_-]+iron\b/i, "coldIron"],
+  [/\balchemical[\s_-]+silver\b/i, "alchemicalSilver"],
+  [/\bliving[\s_-]+steel\b/i, "livingSteel"],
+  [/\bnoqual\b/i, "noqual"],
+  [/\bangelskin\b/i, "angelSkin"],
+  [/\bgreenwood\b/i, "greenwood"],
+  [/\beel[\s_-]+hide\b/i, "eelHide"],
+];
+
+const ARMOR_SUBTYPE_SHIELD = new Set<string>(["shield", "buckler", "lightshield", "heavyshield", "towershield"]);
+const ARMOR_SUBTYPE_ARMOR = new Set<string>(["armor", "lightarmor", "mediumarmor", "heavyarmor"]);
+
+const SHIELD_NAME_FALLBACK_RE = /\b(shield|buckler)\b/i;
+const NON_ARMOR_WONDROUS_NAME_RE =
+  /\b(amulet|bracers|ring|cloak|boots|belt|gloves|gauntlets|helm|helmet|hat|robe|mantle|vest|bag|backpack|pouch|talisman|ioun|cape|scarf|goggles|mask|necklace|periapt|brooch|circlet|crown|headband|diadem)\b/i;
+const ARMOR_NAME_FALLBACK_RE =
+  /(?:\b(?:armor|plate|breastplate|chain\s+shirt|chainmail|scale\s+mail|banded\s+mail|splint\s+mail|half[\s-]plate|studded\s+leather|hide\s+armor|leather\s+armor|padded\s+armor|leaf\s+armor|lamellar|o-yoroi|tatami-do|haramaki|brigandine|armored\s+kilt|do-maru|four-mirror|mountain\s+pattern|silken\s+ceremonial|quilted\s+cloth)\b|^(?:hide|leather|padded)$)/i;
+
+const HEAVY_ARMOR_NAME_RE =
+  /\b(full[\s-]plate|half[\s-]plate|splint[\s-]mail|banded[\s-]mail|o-yoroi|stone[\s-]plate|tatami-do|field[\s-]plate|hellknight[\s-]plate|gray[\s-]maiden[\s-]plate)\b/i;
+const MEDIUM_ARMOR_NAME_RE =
+  /\b(breastplate|chainmail|scale[\s-]mail|hide(?:\s+armor)?|do-maru|armored[\s-]coat|four-mirror|horn[\s-]lamellar|steel[\s-]lamellar|mountain[\s-]pattern)\b/i;
+const LIGHT_ARMOR_NAME_RE =
+  /\b(chain[\s-]shirt|studded[\s-]leather|leather(?:\s+armor)?|padded(?:\s+armor)?|leaf[\s-]armor|haramaki|silken[\s-]ceremonial|quilted[\s-]cloth|lamellar[\s-]cuirass|wooden[\s-]armor|hide[\s-]shirt|parade[\s-]armor|reinforced[\s-]tunic)\b/i;
+
+const ENERGY_RESIST_TIER_VALUES: Readonly<Record<string, number>> = Object.freeze({
+  minor: 10,
+  improved: 20,
+  greater: 30,
+});
+
+const CANONICAL_ENERGY_TYPES: Readonly<Record<string, ArmorEnergyElement>> = Object.freeze({
+  acid: "acid",
+  cold: "cold",
+  electricity: "electricity",
+  electric: "electricity",
+  fire: "fire",
+  sonic: "sonic",
+});
+
+/**
+ * Normalizes a PF1e material identifier across spaces, hyphens, underscores, and camelCase.
+ * Fails closed (`null`) on unrecognized strings.
+ */
+export function normalizeArmorMaterialId(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  const trimmed = raw.trim().toLowerCase();
+  if (!trimmed) return null;
+  const compact = trimmed.replace(/[\s_-]+/g, "");
+  return CANONICAL_MATERIAL_MAP[compact] ?? null;
+}
+
+function readMaterialSlot(slot: string | { readonly value?: string } | undefined): string | null {
+  if (typeof slot === "string") return normalizeArmorMaterialId(slot);
+  if (slot && typeof slot === "object" && typeof slot.value === "string") {
+    return normalizeArmorMaterialId(slot.value);
+  }
+  return null;
+}
+
+function readMaterialAddons(spec: MaterialSpecLike | string | undefined): string[] {
+  if (!spec || typeof spec === "string" || !spec.addon) return [];
+  const out: string[] = [];
+  for (const raw of spec.addon) {
+    const norm = normalizeArmorMaterialId(raw);
+    if (norm) out.push(norm);
+  }
+  return out;
+}
+
+function detectArmorOrShieldKind(item: FoundryLikeItem): "armor" | "shield" | null {
+  const type = String(item.type ?? "").toLowerCase();
+  if (type !== "equipment") return null;
+  const sys = item.system ?? {};
+  const sub = String(sys.subType ?? "").trim().toLowerCase();
+  const eqSub = String(sys.equipmentSubtype ?? "").trim().toLowerCase();
+
+  if (ARMOR_SUBTYPE_SHIELD.has(sub) || ARMOR_SUBTYPE_SHIELD.has(eqSub)) return "shield";
+  if (ARMOR_SUBTYPE_ARMOR.has(sub) || ARMOR_SUBTYPE_ARMOR.has(eqSub)) return "armor";
+  if (sub && sub !== "equipment") return null;
+
+  // Reject non-armor wondrous/worn slots and wondrous/container item names before fallback matching.
+  const slot = String(sys.slot ?? "").trim().toLowerCase();
+  if (slot && CONSTANT_WORN_SLOTS.has(slot)) return null;
+
+  const name = String(item.name ?? "").trim();
+  if (NON_ARMOR_WONDROUS_NAME_RE.test(name)) return null;
+  if (SHIELD_NAME_FALLBACK_RE.test(name)) return "shield";
+  if (ARMOR_NAME_FALLBACK_RE.test(name)) return "armor";
+  return null;
+}
+
+function resolveBaseArmorCategory(item: FoundryLikeItem, kind: "armor" | "shield"): ArmorCategory {
+  if (kind !== "armor") return "none";
+  const sys = item.system ?? {};
+  const rawCat = String(sys.equipmentSubtype ?? sys.armor?.category ?? sys.armor?.subType ?? "").trim().toLowerCase();
+  if (rawCat.includes("heavy") && !rawCat.includes("shield")) return "heavy";
+  if (rawCat.includes("medium")) return "medium";
+  if (rawCat.includes("light") && !rawCat.includes("shield")) return "light";
+
+  const name = String(item.name ?? "");
+  if (HEAVY_ARMOR_NAME_RE.test(name)) return "heavy";
+  if (MEDIUM_ARMOR_NAME_RE.test(name)) return "medium";
+  if (LIGHT_ARMOR_NAME_RE.test(name)) return "light";
+  return "none";
+}
+
+function resolveItemMaterialId(item: FoundryLikeItem): string | null {
+  const flagMat = normalizeArmorMaterialId(item.flags?.["pf1-next"]?.material);
+  if (flagMat) return flagMat;
+
+  const sys = item.system ?? {};
+  const armorMat = sys.armor?.material;
+  const sysMat = sys.material;
+
+  const explicitNormal =
+    readMaterialSlot(typeof armorMat === "object" ? armorMat.normal : undefined)
+    ?? readMaterialSlot(typeof sysMat === "object" ? sysMat.normal : undefined);
+  if (explicitNormal) return explicitNormal;
+
+  const addons = [...readMaterialAddons(armorMat), ...readMaterialAddons(sysMat)];
+  const specialAddon = addons.find((m) => !BASIC_FALLBACK_MATERIALS.has(m));
+  if (specialAddon) return specialAddon;
+
+  const baseMat =
+    readMaterialSlot(typeof armorMat === "object" ? armorMat.base : undefined)
+    ?? readMaterialSlot(typeof sysMat === "object" ? sysMat.base : undefined)
+    ?? (typeof sysMat === "string" ? normalizeArmorMaterialId(sysMat) : null);
+
+  const name = String(item.name ?? "");
+  const tagNormalized = String(sys.tag ?? "").replace(/[_-]+/g, " ");
+  if (!baseMat || BASIC_FALLBACK_MATERIALS.has(baseMat)) {
+    for (const [pattern, matId] of NAME_SPECIAL_MATERIALS) {
+      if (pattern.test(name) || (tagNormalized && pattern.test(tagNormalized))) {
+        return matId;
+      }
+    }
+  }
+
+  return baseMat ?? addons[0] ?? null;
+}
+
+function isArmorMaterialNonMetal(materialId: string | null, itemName: string): boolean {
+  if (materialId !== null) {
+    if (materialId === "leather" && /\bstudded[\s_-]+leather\b/i.test(itemName)) {
+      return false;
+    }
+    return NON_METAL_MATERIALS.has(materialId);
+  }
+  if (/\bstudded[\s_-]+leather\b/i.test(itemName)) return false;
+  if (/\b(?:dragonhide|darkwood|darkleaf|padded|leaf\s+armor|hide\s+armor|wooden\s+(?:armor|shield)|leather\s+armor)\b/i.test(itemName)) {
+    return true;
+  }
+  return false;
+}
+
+function capitalizeEnergy(energy: ArmorEnergyElement): string {
+  return energy.charAt(0).toUpperCase() + energy.slice(1);
+}
+
+function snapFortificationPercent(raw: number): FortificationPercent {
+  if (raw >= 100) return 100;
+  if (raw >= 75) return 75;
+  if (raw >= 50) return 50;
+  if (raw >= 25) return 25;
+  return 0;
+}
+
+function parseEnergyResistancesFromToken(
+  token: string,
+): readonly { readonly energyType: ArmorEnergyElement; readonly value: number; readonly enchantId: string }[] {
+  const cleaned = token.trim().toLowerCase();
+  if (!cleaned) return [];
+
+  const toEntry = (
+    energyRaw: string,
+    tierRaw: string | undefined,
+  ): { readonly energyType: ArmorEnergyElement; readonly value: number; readonly enchantId: string } | null => {
+    const energy = CANONICAL_ENERGY_TYPES[energyRaw];
+    if (!energy) return null;
+    const t = tierRaw ?? "minor";
+    const value = ENERGY_RESIST_TIER_VALUES[t] ?? Number(t);
+    if (!(value > 0 && Number.isFinite(value))) return null;
+    const tierLabel = value >= 30 ? "Greater" : value >= 20 ? "Improved" : "Minor";
+    return { energyType: energy, value, enchantId: `energyResistance${capitalizeEnergy(energy)}${tierLabel}` };
+  };
+
+  const results = new Map<ArmorEnergyElement, { readonly energyType: ArmorEnergyElement; readonly value: number; readonly enchantId: string }>();
+  const record = (entry: { readonly energyType: ArmorEnergyElement; readonly value: number; readonly enchantId: string } | null): void => {
+    if (!entry) return;
+    const prev = results.get(entry.energyType);
+    if (!prev || entry.value > prev.value) results.set(entry.energyType, entry);
+  };
+
+  // Structured colon form: `energyResistance:fire:20` / `energyResistance:cold:improved`
+  const colonMatch = cleaned.match(/^energy[\s_-]*resistance:(acid|cold|electricity|electric|fire|sonic)(?::(minor|improved|greater|10|20|30))?$/);
+  if (colonMatch) {
+    record(toEntry(colonMatch[1]!, colonMatch[2]));
+    return Array.from(results.values());
+  }
+
+  // Pattern: `improved energy resistance (fire)`, `improvedEnergyResistanceFire`,
+  // `energy resistance (improved fire)`, `energy resistance (fire) (greater)`,
+  // `energyResistanceFireImproved`, `energy-resistance-acid-greater`
+  const erRe =
+    /(?:^|[^a-z])(?:(minor|improved|greater)[\s_-]*)?energy[\s_-]*resistance(?:\s*\(\s*(?:(minor|improved|greater|10|20|30)\s+)?(acid|cold|electricity|electric|fire|sonic)(?:\s*[,;:\-]\s*(minor|improved|greater|10|20|30))?\s*\)(?:\s*\(\s*(minor|improved|greater|10|20|30)\s*\))?|[\s_:\[-]*(acid|cold|electricity|electric|fire|sonic)(?:(?:[\s_:\-]+|,\s*)(minor|improved|greater|10|20|30)(?!\s*(?:acid|cold|electricity|electric|fire|sonic)\b)|(minor|improved|greater|10|20|30))?)/g;
+  for (const m of cleaned.matchAll(erRe)) {
+    const energyRaw = m[3] ?? m[6];
+    const tierRaw = m[4] ?? m[5] ?? m[2] ?? m[7] ?? m[8] ?? m[1];
+    if (energyRaw) record(toEntry(energyRaw, tierRaw));
+  }
+
+  // Pattern: `improved fire resistance`, `minor cold resistance`, `fire resistance`,
+  // `fire resistance (improved)`, `improvedFireResistance`.
+  // Negative lookahead prevents stealing the tier prefix of a subsequent energy type after a comma.
+  const prefixRe =
+    /(?:^|[\s_,(])(?:(minor|improved|greater)[\s_-]*)?(acid|cold|electricity|electric|fire|sonic)[\s_-]*resistance(?:\s*\(\s*(minor|improved|greater|10|20|30)\s*\)|(?:[\s_:\-]+|,\s*)(minor|improved|greater|10|20|30)(?!\s*(?:acid|cold|electricity|electric|fire|sonic)\b)|(minor|improved|greater|10|20|30))?(?=$|[\s_,)\]])/g;
+  for (const m of cleaned.matchAll(prefixRe)) {
+    record(toEntry(m[2]!, m[3] ?? m[4] ?? m[5] ?? m[1]));
+  }
+
+  return Array.from(results.values());
+}
+
+function parseSpellResistanceFromToken(token: string, allowBareSr: boolean): number {
+  const cleaned = token.trim().toLowerCase();
+  if (!cleaned) return 0;
+  let maxSr = 0;
+
+  const compactMatch = cleaned.match(/^spellresistance(\d+)$/);
+  if (compactMatch) {
+    const val = Number(compactMatch[1]);
+    if (Number.isFinite(val) && val > maxSr) maxSr = Math.floor(val);
+  }
+
+  for (const m of cleaned.matchAll(/\bspell[\s_-]*resistance[\s_(\[:,-]*(\d+)\b/g)) {
+    const val = Number(m[1]);
+    if (Number.isFinite(val) && val > maxSr) maxSr = Math.floor(val);
+  }
+
+  if (allowBareSr) {
+    for (const m of cleaned.matchAll(/(?:^|[\s_,(:\[-])sr[\s_(\[:,-]*(13|15|17|19)(?=$|[\s_,)\]:;\-])/g)) {
+      const val = Number(m[1]);
+      if (Number.isFinite(val) && val > maxSr) maxSr = Math.floor(val);
+    }
+  }
+  return maxSr;
+}
+
+export interface ExtractedArmorDefenseMetadata {
+  readonly isArmorOrShield: boolean;
+  readonly kind: "armor" | "shield" | null;
+  readonly materialId: string | null;
+  readonly isNonMetal: boolean;
+  readonly requiredProficiencyCategory: ArmorCategory;
+  readonly effectiveArmorCategory: ArmorCategory;
+  readonly hasWildEnchant: boolean;
+  readonly hasGhostTouch: boolean;
+  readonly fortificationPercent: FortificationPercent;
+  readonly enchantments: readonly string[];
+  readonly dr: readonly {
+    readonly value: number;
+    readonly bypassLogic: "none" | "or" | "and";
+    readonly bypassTraits: readonly string[];
+    readonly sourceLabel: string;
+  }[];
+  readonly energyResistance: readonly {
+    readonly energyType: ArmorEnergyElement;
+    readonly value: number;
+    readonly sourceLabel: string;
+  }[];
+  readonly sr: number;
+  readonly ghostTouchAcBonus: number;
+}
+
+/**
+ * Extracts structured PF1e material, armor category (Mithral step-down without lowering required
+ * proficiency per `FeatSchedule.lean:240`), and defensive enchantment metadata from an armor or
+ * shield item. Reads ONLY structured flags/fields and canonical item names/tags (never prose).
+ */
+export function extractArmorEnchantmentsAndMaterial(item: FoundryLikeItem): ExtractedArmorDefenseMetadata {
+  const kind = detectArmorOrShieldKind(item);
+  if (!kind) {
+    return {
+      isArmorOrShield: false,
+      kind: null,
+      materialId: null,
+      isNonMetal: false,
+      requiredProficiencyCategory: "none",
+      effectiveArmorCategory: "none",
+      hasWildEnchant: false,
+      hasGhostTouch: false,
+      fortificationPercent: 0,
+      enchantments: [],
+      dr: [],
+      energyResistance: [],
+      sr: 0,
+      ghostTouchAcBonus: 0,
+    };
+  }
+
+  const name = String(item.name ?? "");
+  const sys = item.system ?? {};
+  const pf1NextFlags = item.flags?.["pf1-next"];
+  const materialId = resolveItemMaterialId(item);
+  const isNonMetal = isArmorMaterialNonMetal(materialId, name);
+  const requiredProficiencyCategory = resolveBaseArmorCategory(item, kind);
+  const effectiveArmorCategory: ArmorCategory =
+    materialId === "mithral" && requiredProficiencyCategory === "heavy"
+      ? "medium"
+      : materialId === "mithral" && requiredProficiencyCategory === "medium"
+        ? "light"
+        : requiredProficiencyCategory;
+
+  const structuredTokens: string[] = [];
+  if (Array.isArray(pf1NextFlags?.enchantments)) {
+    for (const e of pf1NextFlags.enchantments) {
+      if (typeof e === "string" && e.trim()) structuredTokens.push(e.trim());
+    }
+  }
+  if (Array.isArray(sys.specialAbilities)) {
+    for (const sa of sys.specialAbilities) {
+      if (typeof sa === "string" && sa.trim()) structuredTokens.push(sa.trim());
+    }
+  }
+  const tagText = typeof sys.tag === "string" ? sys.tag.replace(/[_-]+/g, " ") : "";
+  const allTextSources = [...structuredTokens, name, ...(tagText ? [tagText] : [])];
+
+  const enchantSet = new Set<string>();
+  const hasWildEnchant = detectItemWildEnchant(item);
+  if (hasWildEnchant) enchantSet.add("wild");
+
+  let hasGhostTouch = false;
+  if (pf1NextFlags?.hasGhostTouch === false) {
+    hasGhostTouch = false;
+  } else if (pf1NextFlags?.hasGhostTouch === true) {
+    hasGhostTouch = true;
+  } else {
+    hasGhostTouch = allTextSources.some((src) => /\bghost[\s_-]+touch\b/i.test(src) || src.replace(/[\s_-]+/g, "").toLowerCase() === "ghosttouch");
+  }
+  if (hasGhostTouch) enchantSet.add("ghostTouch");
+
+  let fortificationRaw = 0;
+  if (typeof pf1NextFlags?.fortificationPercent === "number" && Number.isFinite(pf1NextFlags.fortificationPercent)) {
+    fortificationRaw = Math.max(0, pf1NextFlags.fortificationPercent);
+  } else {
+    for (const src of allTextSources) {
+      const compact = src.trim().toLowerCase().replace(/[\s_-]+/g, "");
+      if (
+        compact === "fortificationheavy"
+        || compact === "heavyfortification"
+        || /\bheavy[\s_-]+fortification\b/i.test(src)
+        || /\bfortification\s*\(\s*heavy\s*\)/i.test(src)
+      ) {
+        fortificationRaw = Math.max(fortificationRaw, 75);
+      } else if (
+        compact === "fortificationmoderate"
+        || compact === "moderatefortification"
+        || /\bmoderate[\s_-]+fortification\b/i.test(src)
+        || /\bfortification\s*\(\s*moderate\s*\)/i.test(src)
+      ) {
+        fortificationRaw = Math.max(fortificationRaw, 50);
+      } else if (
+        compact === "fortificationlight"
+        || compact === "lightfortification"
+        || /\blight[\s_-]+fortification\b/i.test(src)
+        || /\bfortification\s*\(\s*light\s*\)/i.test(src)
+      ) {
+        fortificationRaw = Math.max(fortificationRaw, 25);
+      }
+    }
+  }
+  const fortificationPercent = snapFortificationPercent(fortificationRaw);
+  if (fortificationPercent >= 75) enchantSet.add("fortificationHeavy");
+  else if (fortificationPercent >= 50) enchantSet.add("fortificationModerate");
+  else if (fortificationPercent >= 25) enchantSet.add("fortificationLight");
+
+  const hasInvulnerability = allTextSources.some((src) => {
+    const compact = src.trim().toLowerCase().replace(/[\s_-]+/g, "");
+    return compact === "invulnerability" || compact === "ofinvulnerability" || /\b(?:of\s+)?invulnerability\b/i.test(src);
+  });
+  if (hasInvulnerability) enchantSet.add("invulnerability");
+
+  const dr: Array<{
+    readonly value: number;
+    readonly bypassLogic: "none" | "or" | "and";
+    readonly bypassTraits: readonly string[];
+    readonly sourceLabel: string;
+  }> = [];
+
+  // CRB p. 154: Adamantine ARMOR grants DR 1/- (light), 2/- (medium), 3/- (heavy).
+  // Adamantine shields do NOT grant DR!
+  if (kind === "armor" && materialId === "adamantine") {
+    const adamDr =
+      requiredProficiencyCategory === "heavy"
+        ? 3
+        : requiredProficiencyCategory === "medium"
+          ? 2
+          : requiredProficiencyCategory === "light"
+            ? 1
+            : 0;
+    if (adamDr > 0) {
+      dr.push({
+        value: adamDr,
+        bypassLogic: "none",
+        bypassTraits: [],
+        sourceLabel: `DR ${adamDr}/— (Adamantine ${requiredProficiencyCategory} armor)`,
+      });
+    }
+  }
+
+  if (hasInvulnerability) {
+    dr.push({
+      value: 5,
+      bypassLogic: "or",
+      bypassTraits: ["magic"],
+      sourceLabel: "DR 5/magic (Invulnerability)",
+    });
+  }
+
+  const erByElement = new Map<ArmorEnergyElement, number>();
+  const scanForEr = (src: string): void => {
+    for (const parsed of parseEnergyResistancesFromToken(src)) {
+      erByElement.set(parsed.energyType, Math.max(erByElement.get(parsed.energyType) ?? 0, parsed.value));
+      enchantSet.add(parsed.enchantId);
+    }
+  };
+  for (const src of structuredTokens) scanForEr(src);
+  scanForEr(name);
+  if (tagText) scanForEr(tagText);
+
+  const energyResistance = Array.from(erByElement, ([energyType, value]) => ({
+    energyType,
+    value,
+    sourceLabel: `ER ${value} (${energyType})`,
+  }));
+
+  let sr = 0;
+  for (const src of structuredTokens) {
+    sr = Math.max(sr, parseSpellResistanceFromToken(src, true));
+  }
+  sr = Math.max(sr, parseSpellResistanceFromToken(name, true));
+  if (tagText) sr = Math.max(sr, parseSpellResistanceFromToken(tagText, false));
+  if (sr > 0) enchantSet.add(`spellResistance${sr}`);
+
+  const baseAc = Math.max(0, Number(sys.armor?.value ?? 0) || 0);
+  const enhAc = Math.max(0, Number(sys.armor?.enh ?? 0) || 0);
+  const ghostTouchAcBonus = hasGhostTouch ? baseAc + enhAc : 0;
+
+  return {
+    isArmorOrShield: true,
+    kind,
+    materialId,
+    isNonMetal,
+    requiredProficiencyCategory,
+    effectiveArmorCategory,
+    hasWildEnchant,
+    hasGhostTouch,
+    fortificationPercent,
+    enchantments: Array.from(enchantSet),
+    dr,
+    energyResistance,
+    sr,
+    ghostTouchAcBonus,
+  };
+}
+
 export interface FoundryLikeItem {
   readonly id?: string;
   readonly _id?: string;
@@ -44,6 +620,8 @@ export interface FoundryLikeItem {
   readonly uuid?: string;
   readonly isActive?: boolean;
   readonly isPhysical?: boolean;
+  readonly broken?: boolean;
+  readonly isBroken?: boolean;
   readonly _stats?: { readonly createdTime?: number | null };
   readonly flags?: {
     readonly pf1?: { readonly choices?: Record<string, string> };
@@ -52,6 +630,10 @@ export interface FoundryLikeItem {
       readonly rules?: readonly PF1RuleElementSource[];
       readonly isSizeSpell?: boolean;
       readonly hasWildEnchant?: boolean;
+      readonly hasGhostTouch?: boolean;
+      readonly fortificationPercent?: number;
+      readonly material?: string;
+      readonly enchantments?: readonly string[];
       readonly isConstantMagicBonus?: boolean;
     };
   };
@@ -59,6 +641,7 @@ export interface FoundryLikeItem {
     readonly tag?: string;
     readonly abilityType?: string;
     readonly subType?: string;
+    readonly equipmentSubtype?: string;
     readonly slot?: string;
     readonly equipped?: boolean;
     readonly carried?: boolean;
@@ -72,12 +655,11 @@ export interface FoundryLikeItem {
       readonly enh?: number | null;
       readonly dex?: number | null;
       readonly acp?: number | null;
-      readonly material?: {
-        readonly base?: { readonly value?: string };
-        readonly normal?: { readonly value?: string };
-        readonly addon?: Iterable<string>;
-      };
+      readonly category?: string;
+      readonly subType?: string;
+      readonly material?: MaterialSpecLike;
     };
+    readonly material?: MaterialSpecLike | string;
     readonly spellFailure?: number | null;
     readonly specialAbilities?: readonly string[];
     readonly actions?: readonly { readonly activation?: { readonly type?: string } }[];
@@ -139,6 +721,11 @@ export function mergeDeduplicatedItemRules(item: FoundryLikeItem): readonly PF1R
 export function detectItemWildEnchant(item: FoundryLikeItem): boolean {
   if (item.flags?.["pf1-next"]?.hasWildEnchant === true) return true;
   if (item.flags?.["pf1-next"]?.hasWildEnchant === false) return false;
+
+  const flagEnchants = item.flags?.["pf1-next"]?.enchantments;
+  if (Array.isArray(flagEnchants) && flagEnchants.some((e) => String(e).trim().toLowerCase() === "wild")) {
+    return true;
+  }
 
   const lowerName = String(item.name ?? "").trim().toLowerCase();
   if (/\bwild\b/.test(lowerName)) return true;
@@ -271,6 +858,13 @@ export interface ExtractedPipelineItemMetadata {
   readonly isArmorOrShield: boolean;
   readonly isConstantMagicBonus: boolean;
   readonly hasWildEnchant: boolean;
+  readonly hasGhostTouch: boolean;
+  readonly fortificationPercent: FortificationPercent;
+  readonly materialId: string | null;
+  readonly isNonMetal: boolean;
+  readonly requiredProficiencyCategory: ArmorCategory;
+  readonly effectiveArmorCategory: ArmorCategory;
+  readonly enchantments: readonly string[];
   readonly isSizeSpell: boolean;
   readonly rules: readonly PF1RuleElementSource[];
 }
@@ -294,13 +888,26 @@ export function extractPipelineItemMetadata(
 
   const isEquipment = type === "equipment";
   const sub = String(sys.subType ?? "").toLowerCase();
-  const isArmorOrShield = isEquipment && (sub === "armor" || sub === "shield");
+  const eqSub = String(sys.equipmentSubtype ?? "").toLowerCase();
+  const isArmorOrShield =
+    isEquipment
+    && (sub === "armor" || sub === "shield" || ARMOR_SUBTYPE_ARMOR.has(eqSub) || ARMOR_SUBTYPE_SHIELD.has(eqSub));
   const isPhysicalGear =
     typeof item.isPhysical === "boolean"
       ? item.isPhysical
       : type === "equipment" || type === "weapon" || type === "consumable" || type === "loot" || type === "container";
 
-  const hasWildEnchant = isArmorOrShield ? detectItemWildEnchant(item) : false;
+  const armorMeta = isArmorOrShield
+    ? extractArmorEnchantmentsAndMaterial(item)
+    : null;
+  const hasWildEnchant = armorMeta ? armorMeta.hasWildEnchant : false;
+  const hasGhostTouch = armorMeta ? armorMeta.hasGhostTouch : false;
+  const fortificationPercent: FortificationPercent = armorMeta ? armorMeta.fortificationPercent : 0;
+  const materialId = armorMeta ? armorMeta.materialId : null;
+  const isNonMetal = armorMeta ? armorMeta.isNonMetal : false;
+  const requiredProficiencyCategory: ArmorCategory = armorMeta ? armorMeta.requiredProficiencyCategory : "none";
+  const effectiveArmorCategory: ArmorCategory = armorMeta ? armorMeta.effectiveArmorCategory : "none";
+  const enchantments = armorMeta ? armorMeta.enchantments : [];
   const isConstantMagicBonus = detectItemConstantMagicBonus(item, isArmorOrShield);
   const isSizeSpell = detectItemIsSizeSpell(item);
   const rules = mergeDeduplicatedItemRules(item);
@@ -336,7 +943,8 @@ export function extractPipelineItemMetadata(
 
   let equippedArmor: ActorEquipmentArmorInput | null = null;
   if (isArmorOrShield && Boolean(sys.equipped)) {
-    const kind: "armor" | "shield" = sub === "shield" ? "shield" : "armor";
+    const kind: "armor" | "shield" =
+      sub === "shield" || ARMOR_SUBTYPE_SHIELD.has(eqSub) ? "shield" : "armor";
     equippedArmor = {
       id,
       name,
@@ -344,7 +952,7 @@ export function extractPipelineItemMetadata(
       baseAC: Number(sys.armor?.value ?? 0) || 0,
       enhAC: Number(sys.armor?.enh ?? 0) || 0,
       maxDex: computeEffectiveArmorMaxDex(item, kind, actor),
-      isBroken: Boolean(sys.isBroken ?? sys.broken),
+      isBroken: Boolean(item.isBroken ?? item.broken ?? sys.isBroken ?? sys.broken),
       hasWildEnchant,
       equipped: true,
     };
@@ -358,6 +966,13 @@ export function extractPipelineItemMetadata(
     isArmorOrShield,
     isConstantMagicBonus,
     hasWildEnchant,
+    hasGhostTouch,
+    fortificationPercent,
+    materialId,
+    isNonMetal,
+    requiredProficiencyCategory,
+    effectiveArmorCategory,
+    enchantments,
     isSizeSpell,
     rules,
   };

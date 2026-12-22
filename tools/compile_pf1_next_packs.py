@@ -5738,6 +5738,50 @@ def compile_all(
         "validationErrors": 0,
     }
 
+    # Stage 2G: Compile Structured Equipment Catalog (`compiled_equipment_catalog.json`)
+    # and validate/copy Curated Consumables (`curated_consumables.json`)
+    from compile_equipment_catalog import (
+        DEFAULT_OVERLAYS_PATH as DEFAULT_EQUIPMENT_OVERLAYS_PATH,
+        compile_catalog as compile_equipment_catalog,
+    )
+
+    eq_fname = "compiled_equipment_catalog.json"
+    eq_out = out_dir / eq_fname
+    equipment_catalog_pack = compile_equipment_catalog(
+        packs_dir=core_packs_dir,
+        overlays_path=DEFAULT_EQUIPMENT_OVERLAYS_PATH,
+    )
+    eq_out.parent.mkdir(parents=True, exist_ok=True)
+    eq_rendered = json.dumps(equipment_catalog_pack, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+    eq_out.write_text(eq_rendered, encoding="utf-8")
+    eq_counts = equipment_catalog_pack["counts"]
+    eq_entries_total = (
+        int(eq_counts["weapons"])
+        + int(eq_counts["ammo"])
+        + int(eq_counts["armors"])
+        + int(eq_counts["shields"])
+        + int(eq_counts["items"])
+    )
+
+    cons_fname = "curated_consumables.json"
+    cons_src = DEFAULT_OUT_DIR / cons_fname
+    cons_out = out_dir / cons_fname
+    if not cons_src.exists():
+        raise FileNotFoundError(f"Required curated consumables file missing: {cons_src}")
+    cons_raw_bytes = cons_src.read_bytes()
+    consumables_pack = json.loads(cons_raw_bytes.decode("utf-8"))
+    if consumables_pack.get("original_book_verified") is not False:
+        raise ValueError(f"Curated consumables root {cons_src} must set original_book_verified: false")
+    for cons_entry in consumables_pack.get("consumables", []):
+        if cons_entry.get("original_book_verified") is not False:
+            raise ValueError(
+                f"Curated consumable {cons_entry.get('name', cons_entry.get('id'))} must set original_book_verified: false"
+            )
+    if cons_out.resolve() != cons_src.resolve():
+        cons_out.parent.mkdir(parents=True, exist_ok=True)
+        cons_out.write_bytes(cons_raw_bytes)
+    consumables_count = len(consumables_pack.get("consumables", []))
+
     # ------------------------------------------------------------------
     # Stage 5 (pre-gate merge if curated overrides exist)
     # ------------------------------------------------------------------
@@ -5786,6 +5830,27 @@ def compile_all(
         if errs:
             invalid_rules.append(f"{ca_fname}:{r.get('sourceTag', r.get('label', '?'))}: {errs}")
 
+    # Validate Stage 2G equipment catalog overlays + curated consumables through the same Stage 3 gate
+    dangling_pf1_refs.extend(check_dangling_pf1_uuids(equipment_catalog_pack, eq_fname))
+    eq_overlay_rules_validated = 0
+    for r in collect_all_rules_recursive(equipment_catalog_pack):
+        total_rules_validated += 1
+        eq_overlay_rules_validated += 1
+        global_rule_key_counts[r["key"]] += 1
+        errs = validate_rule_element_py(r)
+        if errs:
+            invalid_rules.append(f"{eq_fname}:{r.get('sourceTag', r.get('label', '?'))}: {errs}")
+
+    dangling_pf1_refs.extend(check_dangling_pf1_uuids(consumables_pack, cons_fname))
+    consumable_rules_validated = 0
+    for r in collect_all_rules_recursive(consumables_pack):
+        total_rules_validated += 1
+        consumable_rules_validated += 1
+        global_rule_key_counts[r["key"]] += 1
+        errs = validate_rule_element_py(r)
+        if errs:
+            invalid_rules.append(f"{cons_fname}:{r.get('sourceTag', r.get('label', '?'))}: {errs}")
+
     if invalid_rules:
         raise RuntimeError(f"Stage 3 schema gate failed with {len(invalid_rules)} invalid rules: {invalid_rules[:5]}")
     if dangling_pf1_refs:
@@ -5805,6 +5870,8 @@ def compile_all(
     for fname, pack_data in all_packs.items():
         file_sizes[fname] = write_compact_json(out_dir / fname, pack_data)
     file_sizes[ca_fname] = class_abilities_out.stat().st_size
+    file_sizes[eq_fname] = eq_out.stat().st_size
+    file_sizes[cons_fname] = cons_out.stat().st_size
 
     manifest_obj = {
         "schemaVersion": SCHEMA_VERSION,
@@ -5823,6 +5890,10 @@ def compile_all(
             "archetypes": archetypes_pack["totalCount"],
             "classAbilities": class_abilities_pack["compiledCount"],
             "classAbilityCuratedApplied": class_abilities_pack["curatedApplied"],
+            "equipmentCatalogEntries": eq_entries_total,
+            "curatedEquipmentOverlayRules": eq_overlay_rules_validated,
+            "curatedConsumables": consumables_count,
+            "curatedConsumableRules": consumable_rules_validated,
             "eitrFeatsCovered": eitr_pack["totalFeatsCovered"],
             "totalValidatedRuleElements": total_rules_validated,
             "invalidRuleElements": 0,
@@ -5862,6 +5933,16 @@ def compile_all(
             "traitsAndRacialTraits": traits_cov,
             "archetypes": archetypes_cov,
             "classAbilities": class_abilities_cov,
+            "equipmentCatalog": {
+                **eq_counts,
+                "totalEntries": eq_entries_total,
+                "validationErrors": 0,
+            },
+            "curatedConsumables": {
+                "consumablesCount": consumables_count,
+                "rulesCount": consumable_rules_validated,
+                "validationErrors": 0,
+            },
             "eitr2021": eitr_cov,
         },
         "outputFileSizesBytes": dict(sorted(file_sizes.items())),

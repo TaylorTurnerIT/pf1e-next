@@ -1,0 +1,1210 @@
+{
+  "schemaVersion": "1.0.0",
+  "description": "Curated PF1e-Next Rule Element overlays for special materials, iconic weapon enchantments, and iconic armor/shield enchantments. Zero speculative prose scraping; every rule uses canonical Rule Element schemas and live predicates.",
+  "original_book_verified": false,
+  "specialMaterials": {
+    "mithral": {
+      "id": "mithral",
+      "name": "Mithral",
+      "treatedAs": "alchemicalSilver",
+      "masterworkIncluded": true,
+      "isNonMetal": false,
+      "reducesMovementCategory": true,
+      "neverReducesProficiencyCategory": true,
+      "damagePenalty": 0,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "mat:mithral:flag",
+          "label": "Mithral Material",
+          "sourceTag": "material:mithral",
+          "domain": "equipment",
+          "option": "equipment:material:mithral",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "adamantine": {
+      "id": "adamantine",
+      "name": "Adamantine",
+      "treatedAs": null,
+      "masterworkIncluded": true,
+      "isNonMetal": false,
+      "ignoresHardnessBelow": 20,
+      "launcherDoesNotConferDrBypass": true,
+      "armorDrByCategory": {
+        "light": 1,
+        "medium": 2,
+        "heavy": 3
+      },
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ResistanceDR",
+          "id": "mat:adamantine:armor-dr-light",
+          "label": "Adamantine Light Armor DR 1/-",
+          "sourceTag": "material:adamantine:light",
+          "kind": "dr",
+          "value": 1,
+          "bypass": { "logic": "none", "traits": [] },
+          "predicate": ["self:armor:light"]
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "mat:adamantine:armor-dr-medium",
+          "label": "Adamantine Medium Armor DR 2/-",
+          "sourceTag": "material:adamantine:medium",
+          "kind": "dr",
+          "value": 2,
+          "bypass": { "logic": "none", "traits": [] },
+          "predicate": ["self:armor:medium"]
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "mat:adamantine:armor-dr-heavy",
+          "label": "Adamantine Heavy Armor DR 3/-",
+          "sourceTag": "material:adamantine:heavy",
+          "kind": "dr",
+          "value": 3,
+          "bypass": { "logic": "none", "traits": [] },
+          "predicate": ["self:armor:heavy"]
+        }
+      ]
+    },
+    "coldIron": {
+      "id": "coldIron",
+      "name": "Cold Iron",
+      "treatedAs": null,
+      "masterworkIncluded": false,
+      "isNonMetal": false,
+      "weaponEnchantmentSurchargeGp": 2000,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "mat:cold-iron:flag",
+          "label": "Cold Iron Material",
+          "sourceTag": "material:coldIron",
+          "domain": "equipment",
+          "option": "equipment:material:coldIron",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "alchemicalSilver": {
+      "id": "alchemicalSilver",
+      "name": "Alchemical Silver",
+      "treatedAs": null,
+      "masterworkIncluded": false,
+      "isNonMetal": false,
+      "slashingPiercingDamagePenalty": -1,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "mat:alchemical-silver:sp-penalty",
+          "label": "Alchemical Silver (-1 Slashing/Piercing)",
+          "sourceTag": "material:alchemicalSilver",
+          "selector": ["melee-damage", "ranged-damage"],
+          "value": -1,
+          "bonusType": "penalty",
+          "predicate": [{ "or": ["weapon:damage:slashing", "weapon:damage:piercing"] }]
+        }
+      ]
+    },
+    "darkwood": {
+      "id": "darkwood",
+      "name": "Darkwood",
+      "treatedAs": null,
+      "masterworkIncluded": true,
+      "isNonMetal": true,
+      "weightMultiplier": 0.5,
+      "shieldAcpReduction": 2,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "mat:darkwood:flag",
+          "label": "Darkwood Material (Non-Metal)",
+          "sourceTag": "material:darkwood",
+          "domain": "equipment",
+          "option": "equipment:material:non-metal",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "dragonhide": {
+      "id": "dragonhide",
+      "name": "Dragonhide",
+      "treatedAs": null,
+      "masterworkIncluded": true,
+      "isNonMetal": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "mat:dragonhide:flag",
+          "label": "Dragonhide Material (Non-Metal, Druid-Safe)",
+          "sourceTag": "material:dragonhide",
+          "domain": "equipment",
+          "option": "equipment:material:non-metal",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "angelSkin": {
+      "id": "angelSkin",
+      "name": "Angelskin",
+      "treatedAs": null,
+      "masterworkIncluded": true,
+      "isNonMetal": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "mat:angelskin:flag",
+          "label": "Angelskin Material (Non-Metal)",
+          "sourceTag": "material:angelSkin",
+          "domain": "equipment",
+          "option": "equipment:material:non-metal",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "greenwood": {
+      "id": "greenwood",
+      "name": "Greenwood",
+      "treatedAs": null,
+      "masterworkIncluded": true,
+      "isNonMetal": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "mat:greenwood:flag",
+          "label": "Greenwood Material (Non-Metal)",
+          "sourceTag": "material:greenwood",
+          "domain": "equipment",
+          "option": "equipment:material:non-metal",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "livingSteel": {
+      "id": "livingSteel",
+      "name": "Living Steel",
+      "treatedAs": null,
+      "masterworkIncluded": false,
+      "isNonMetal": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "mat:living-steel:flag",
+          "label": "Living Steel Material",
+          "sourceTag": "material:livingSteel",
+          "domain": "equipment",
+          "option": "equipment:material:livingSteel",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "horacalcum": {
+      "id": "horacalcum",
+      "name": "Horacalcum",
+      "treatedAs": null,
+      "masterworkIncluded": true,
+      "isNonMetal": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "mat:horacalcum:weapon-attack",
+          "label": "Horacalcum Weapon (+1 attack, does not stack with masterwork)",
+          "sourceTag": "material:horacalcum:attack",
+          "selector": ["melee-attack", "ranged-attack"],
+          "value": 1,
+          "bonusType": "enhancement",
+          "predicate": ["weapon:material:horacalcum"]
+        },
+        {
+          "key": "FlatModifier",
+          "id": "mat:horacalcum:armor-init",
+          "label": "Horacalcum Armor Initiative Bonus",
+          "sourceTag": "material:horacalcum:init",
+          "selector": "init",
+          "value": 1,
+          "bonusType": "circumstance",
+          "predicate": [{ "or": ["self:armor:light", "self:armor:medium", "self:armor:heavy"] }]
+        }
+      ]
+    }
+  },
+  "weaponEnchantments": {
+    "flaming": {
+      "id": "flaming",
+      "name": "Flaming",
+      "equivalentBonus": 1,
+      "flatPriceGp": 0,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "DamageDice",
+          "id": "ench:weapon:flaming:dmg",
+          "label": "Flaming (+1d6 fire)",
+          "sourceTag": "enchant:weapon:flaming",
+          "selector": "weapon-damage",
+          "diceNumber": 1,
+          "dieSize": "d6",
+          "damageType": "fire",
+          "category": "elemental",
+          "multiplyOnCrit": false
+        }
+      ]
+    },
+    "frost": {
+      "id": "frost",
+      "name": "Frost",
+      "equivalentBonus": 1,
+      "flatPriceGp": 0,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "DamageDice",
+          "id": "ench:weapon:frost:dmg",
+          "label": "Frost (+1d6 cold)",
+          "sourceTag": "enchant:weapon:frost",
+          "selector": "weapon-damage",
+          "diceNumber": 1,
+          "dieSize": "d6",
+          "damageType": "cold",
+          "category": "elemental",
+          "multiplyOnCrit": false
+        }
+      ]
+    },
+    "shock": {
+      "id": "shock",
+      "name": "Shock",
+      "equivalentBonus": 1,
+      "flatPriceGp": 0,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "DamageDice",
+          "id": "ench:weapon:shock:dmg",
+          "label": "Shock (+1d6 electricity)",
+          "sourceTag": "enchant:weapon:shock",
+          "selector": "weapon-damage",
+          "diceNumber": 1,
+          "dieSize": "d6",
+          "damageType": "electricity",
+          "category": "elemental",
+          "multiplyOnCrit": false
+        }
+      ]
+    },
+    "corrosive": {
+      "id": "corrosive",
+      "name": "Corrosive",
+      "equivalentBonus": 1,
+      "flatPriceGp": 0,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "DamageDice",
+          "id": "ench:weapon:corrosive:dmg",
+          "label": "Corrosive (+1d6 acid)",
+          "sourceTag": "enchant:weapon:corrosive",
+          "selector": "weapon-damage",
+          "diceNumber": 1,
+          "dieSize": "d6",
+          "damageType": "acid",
+          "category": "elemental",
+          "multiplyOnCrit": false
+        }
+      ]
+    },
+    "flamingBurst": {
+      "id": "flamingBurst",
+      "name": "Flaming Burst",
+      "equivalentBonus": 2,
+      "flatPriceGp": 0,
+      "burstCritDiceNote": "x2 -> 1d10, x3 -> 2d10, x4+ -> 3d10 (never multiplied again)",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "DamageDice",
+          "id": "ench:weapon:flaming-burst:dmg",
+          "label": "Flaming Burst (+1d6 fire)",
+          "sourceTag": "enchant:weapon:flamingBurst",
+          "selector": "weapon-damage",
+          "diceNumber": 1,
+          "dieSize": "d6",
+          "damageType": "fire",
+          "category": "elemental",
+          "multiplyOnCrit": false
+        }
+      ]
+    },
+    "icyBurst": {
+      "id": "icyBurst",
+      "name": "Icy Burst",
+      "equivalentBonus": 2,
+      "flatPriceGp": 0,
+      "burstCritDiceNote": "x2 -> 1d10, x3 -> 2d10, x4+ -> 3d10 (never multiplied again)",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "DamageDice",
+          "id": "ench:weapon:icy-burst:dmg",
+          "label": "Icy Burst (+1d6 cold)",
+          "sourceTag": "enchant:weapon:icyBurst",
+          "selector": "weapon-damage",
+          "diceNumber": 1,
+          "dieSize": "d6",
+          "damageType": "cold",
+          "category": "elemental",
+          "multiplyOnCrit": false
+        }
+      ]
+    },
+    "shockingBurst": {
+      "id": "shockingBurst",
+      "name": "Shocking Burst",
+      "equivalentBonus": 2,
+      "flatPriceGp": 0,
+      "burstCritDiceNote": "x2 -> 1d10, x3 -> 2d10, x4+ -> 3d10 (never multiplied again)",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "DamageDice",
+          "id": "ench:weapon:shocking-burst:dmg",
+          "label": "Shocking Burst (+1d6 electricity)",
+          "sourceTag": "enchant:weapon:shockingBurst",
+          "selector": "weapon-damage",
+          "diceNumber": 1,
+          "dieSize": "d6",
+          "damageType": "electricity",
+          "category": "elemental",
+          "multiplyOnCrit": false
+        }
+      ]
+    },
+    "corrosiveBurst": {
+      "id": "corrosiveBurst",
+      "name": "Corrosive Burst",
+      "equivalentBonus": 2,
+      "flatPriceGp": 0,
+      "burstCritDiceNote": "x2 -> 1d10, x3 -> 2d10, x4+ -> 3d10 (never multiplied again)",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "DamageDice",
+          "id": "ench:weapon:corrosive-burst:dmg",
+          "label": "Corrosive Burst (+1d6 acid)",
+          "sourceTag": "enchant:weapon:corrosiveBurst",
+          "selector": "weapon-damage",
+          "diceNumber": 1,
+          "dieSize": "d6",
+          "damageType": "acid",
+          "category": "elemental",
+          "multiplyOnCrit": false
+        }
+      ]
+    },
+    "holy": {
+      "id": "holy",
+      "name": "Holy",
+      "equivalentBonus": 2,
+      "flatPriceGp": 0,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ench:weapon:holy:toggle",
+          "label": "Target is Evil (Holy)",
+          "sourceTag": "enchant:weapon:holy",
+          "domain": "weapon",
+          "option": "target:alignment:evil",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock"
+        },
+        {
+          "key": "DamageDice",
+          "id": "ench:weapon:holy:dmg",
+          "label": "Holy (+2d6 vs evil)",
+          "sourceTag": "enchant:weapon:holy",
+          "selector": "weapon-damage",
+          "diceNumber": 2,
+          "dieSize": "d6",
+          "damageType": "good",
+          "category": "energy",
+          "multiplyOnCrit": false,
+          "predicate": ["target:alignment:evil"]
+        }
+      ]
+    },
+    "unholy": {
+      "id": "unholy",
+      "name": "Unholy",
+      "equivalentBonus": 2,
+      "flatPriceGp": 0,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ench:weapon:unholy:toggle",
+          "label": "Target is Good (Unholy)",
+          "sourceTag": "enchant:weapon:unholy",
+          "domain": "weapon",
+          "option": "target:alignment:good",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock"
+        },
+        {
+          "key": "DamageDice",
+          "id": "ench:weapon:unholy:dmg",
+          "label": "Unholy (+2d6 vs good)",
+          "sourceTag": "enchant:weapon:unholy",
+          "selector": "weapon-damage",
+          "diceNumber": 2,
+          "dieSize": "d6",
+          "damageType": "evil",
+          "category": "energy",
+          "multiplyOnCrit": false,
+          "predicate": ["target:alignment:good"]
+        }
+      ]
+    },
+    "axiomatic": {
+      "id": "axiomatic",
+      "name": "Axiomatic",
+      "equivalentBonus": 2,
+      "flatPriceGp": 0,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ench:weapon:axiomatic:toggle",
+          "label": "Target is Chaotic (Axiomatic)",
+          "sourceTag": "enchant:weapon:axiomatic",
+          "domain": "weapon",
+          "option": "target:alignment:chaotic",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock"
+        },
+        {
+          "key": "DamageDice",
+          "id": "ench:weapon:axiomatic:dmg",
+          "label": "Axiomatic (+2d6 vs chaotic)",
+          "sourceTag": "enchant:weapon:axiomatic",
+          "selector": "weapon-damage",
+          "diceNumber": 2,
+          "dieSize": "d6",
+          "damageType": "lawful",
+          "category": "energy",
+          "multiplyOnCrit": false,
+          "predicate": ["target:alignment:chaotic"]
+        }
+      ]
+    },
+    "anarchic": {
+      "id": "anarchic",
+      "name": "Anarchic",
+      "equivalentBonus": 2,
+      "flatPriceGp": 0,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ench:weapon:anarchic:toggle",
+          "label": "Target is Lawful (Anarchic)",
+          "sourceTag": "enchant:weapon:anarchic",
+          "domain": "weapon",
+          "option": "target:alignment:lawful",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock"
+        },
+        {
+          "key": "DamageDice",
+          "id": "ench:weapon:anarchic:dmg",
+          "label": "Anarchic (+2d6 vs lawful)",
+          "sourceTag": "enchant:weapon:anarchic",
+          "selector": "weapon-damage",
+          "diceNumber": 2,
+          "dieSize": "d6",
+          "damageType": "chaotic",
+          "category": "energy",
+          "multiplyOnCrit": false,
+          "predicate": ["target:alignment:lawful"]
+        }
+      ]
+    },
+    "bane": {
+      "id": "bane",
+      "name": "Bane",
+      "equivalentBonus": 1,
+      "flatPriceGp": 0,
+      "effectiveEnhancementDelta": 2,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ench:weapon:bane:toggle",
+          "label": "Bane Target Matches",
+          "sourceTag": "enchant:weapon:bane",
+          "domain": "weapon",
+          "option": "target:bane-matched",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "ench:weapon:bane:enh",
+          "label": "Bane (+2 effective enhancement vs target)",
+          "sourceTag": "enchant:weapon:bane:enh",
+          "selector": ["melee-attack", "ranged-attack", "melee-damage", "ranged-damage"],
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": ["target:bane-matched"]
+        },
+        {
+          "key": "DamageDice",
+          "id": "ench:weapon:bane:dmg",
+          "label": "Bane (+2d6 vs designated creature type)",
+          "sourceTag": "enchant:weapon:bane:dmg",
+          "selector": "weapon-damage",
+          "diceNumber": 2,
+          "dieSize": "d6",
+          "damageType": "untyped",
+          "category": "elemental",
+          "multiplyOnCrit": false,
+          "predicate": ["target:bane-matched"]
+        }
+      ]
+    },
+    "keen": {
+      "id": "keen",
+      "name": "Keen",
+      "equivalentBonus": 1,
+      "flatPriceGp": 0,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "CriticalSpec",
+          "id": "ench:weapon:keen:crit",
+          "label": "Keen (non-stacking threat double)",
+          "sourceTag": "enchant:weapon:keen",
+          "selector": "weapon-attack",
+          "threatExpansionSource": "keen",
+          "threatRangeMultiplier": 2
+        }
+      ]
+    },
+    "ghostTouch": {
+      "id": "ghostTouch",
+      "name": "Ghost Touch",
+      "equivalentBonus": 1,
+      "flatPriceGp": 0,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ench:weapon:ghost-touch:flag",
+          "label": "Ghost Touch Weapon",
+          "sourceTag": "enchant:weapon:ghostTouch",
+          "domain": "weapon",
+          "option": "weapon:trait:ghostTouch",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "agile": {
+      "id": "agile",
+      "name": "Agile",
+      "equivalentBonus": 1,
+      "flatPriceGp": 0,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "StatReplacement",
+          "id": "ench:weapon:agile:dex-dmg",
+          "label": "Agile (DEX to melee damage on light/finesseable weapons)",
+          "sourceTag": "enchant:weapon:agile",
+          "target": "damage:melee",
+          "replacesAbility": "str",
+          "withAbility": "dex",
+          "mode": "replace-if-higher",
+          "predicate": ["weapon:trait:finesseable"]
+        }
+      ]
+    },
+    "furious": {
+      "id": "furious",
+      "name": "Furious",
+      "equivalentBonus": 1,
+      "flatPriceGp": 0,
+      "effectiveEnhancementDelta": 2,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ench:weapon:furious:rage-flag",
+          "label": "Raging (Furious)",
+          "sourceTag": "enchant:weapon:furious",
+          "domain": "combat",
+          "option": "self:mode:rage",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "ench:weapon:furious:enh",
+          "label": "Furious (+2 effective enhancement while raging)",
+          "sourceTag": "enchant:weapon:furious:enh",
+          "selector": ["melee-attack", "melee-damage"],
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": ["self:mode:rage"]
+        }
+      ]
+    },
+    "vicious": {
+      "id": "vicious",
+      "name": "Vicious",
+      "equivalentBonus": 1,
+      "flatPriceGp": 0,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "DamageDice",
+          "id": "ench:weapon:vicious:dmg",
+          "label": "Vicious (+2d6 untyped damage)",
+          "sourceTag": "enchant:weapon:vicious",
+          "selector": "weapon-damage",
+          "diceNumber": 2,
+          "dieSize": "d6",
+          "damageType": "untyped",
+          "category": "elemental",
+          "multiplyOnCrit": false
+        },
+        {
+          "key": "ActionTrigger",
+          "id": "ench:weapon:vicious:backlash",
+          "label": "Vicious Backlash (1d6 untyped to wielder on hit)",
+          "sourceTag": "enchant:weapon:vicious:backlash",
+          "event": "on-hit",
+          "actionCost": "none",
+          "weaponPreconditions": { "meleeOnly": true },
+          "outcome": {
+            "kind": "apply-damage",
+            "formula": "1d6",
+            "damageType": "untyped"
+          }
+        }
+      ]
+    },
+    "merciful": {
+      "id": "merciful",
+      "name": "Merciful",
+      "equivalentBonus": 1,
+      "flatPriceGp": 0,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ench:weapon:merciful:toggle",
+          "label": "Merciful Mode Active (nonlethal +1d6)",
+          "sourceTag": "enchant:weapon:merciful",
+          "domain": "weapon",
+          "option": "weapon:enchant:merciful:active",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock"
+        },
+        {
+          "key": "DamageDice",
+          "id": "ench:weapon:merciful:dmg",
+          "label": "Merciful (+1d6 nonlethal)",
+          "sourceTag": "enchant:weapon:merciful:dmg",
+          "selector": "weapon-damage",
+          "diceNumber": 1,
+          "dieSize": "d6",
+          "damageType": "nonlethal",
+          "category": "elemental",
+          "multiplyOnCrit": false,
+          "predicate": ["weapon:enchant:merciful:active"]
+        }
+      ]
+    },
+    "menacing": {
+      "id": "menacing",
+      "name": "Menacing",
+      "equivalentBonus": 1,
+      "flatPriceGp": 0,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ench:weapon:menacing:toggle",
+          "label": "Flanking (Menacing)",
+          "sourceTag": "enchant:weapon:menacing",
+          "domain": "combat",
+          "option": "attack:flanking",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "ench:weapon:menacing:flank",
+          "label": "Menacing (+2 flanking bonus to melee attack)",
+          "sourceTag": "enchant:weapon:menacing:flank",
+          "selector": "melee-attack",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": ["attack:flanking"]
+        }
+      ]
+    },
+    "courageous": {
+      "id": "courageous",
+      "name": "Courageous",
+      "equivalentBonus": 1,
+      "flatPriceGp": 0,
+      "faqNote": "Paizo Courageous FAQ: adds morale bonus ONLY to fear saves (min +1 at +1/+2, +2 at +4); NEVER boosts attack, damage, ability scores, or non-fear saves.",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ench:weapon:courageous:fear-toggle",
+          "label": "Save vs. Fear (Courageous)",
+          "sourceTag": "enchant:weapon:courageous",
+          "domain": "save",
+          "option": "source:fear",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "roll-dialog"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "ench:weapon:courageous:fear-save",
+          "label": "Courageous (+1 min morale bonus vs fear only)",
+          "sourceTag": "enchant:weapon:courageous:fear",
+          "selector": "all-saves",
+          "value": 1,
+          "bonusType": "morale",
+          "predicate": ["source:fear"]
+        }
+      ]
+    },
+    "impact": {
+      "id": "impact",
+      "name": "Impact",
+      "equivalentBonus": 2,
+      "flatPriceGp": 0,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "DamageDice",
+          "id": "ench:weapon:impact:size-step",
+          "label": "Impact (+1 effective weapon size step)",
+          "sourceTag": "enchant:weapon:impact",
+          "selector": "weapon-damage",
+          "damageType": "physical",
+          "category": "weapon-base",
+          "sizeStepDelta": {
+            "steps": 1,
+            "kind": "effective"
+          }
+        }
+      ]
+    }
+  },
+  "armorShieldEnchantments": {
+    "fortificationLight": {
+      "id": "fortificationLight",
+      "name": "Fortification (Light)",
+      "equivalentBonus": 1,
+      "flatPriceGp": 0,
+      "fortificationPct": 25,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ench:armor:fort-light:flag",
+          "label": "Fortification 25%",
+          "sourceTag": "enchant:armor:fortificationLight",
+          "domain": "defense",
+          "option": "defense:fortification:25",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "fortificationModerate": {
+      "id": "fortificationModerate",
+      "name": "Fortification (Moderate)",
+      "equivalentBonus": 3,
+      "flatPriceGp": 0,
+      "fortificationPct": 50,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ench:armor:fort-mod:flag",
+          "label": "Fortification 50%",
+          "sourceTag": "enchant:armor:fortificationModerate",
+          "domain": "defense",
+          "option": "defense:fortification:50",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "fortificationHeavy": {
+      "id": "fortificationHeavy",
+      "name": "Fortification (Heavy)",
+      "equivalentBonus": 5,
+      "flatPriceGp": 0,
+      "fortificationPct": 75,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ench:armor:fort-heavy:flag",
+          "label": "Fortification 75%",
+          "sourceTag": "enchant:armor:fortificationHeavy",
+          "domain": "defense",
+          "option": "defense:fortification:75",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "invulnerability": {
+      "id": "invulnerability",
+      "name": "Invulnerability",
+      "equivalentBonus": 3,
+      "flatPriceGp": 0,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ResistanceDR",
+          "id": "ench:armor:invulnerability:dr",
+          "label": "Invulnerability (DR 5/magic)",
+          "sourceTag": "enchant:armor:invulnerability",
+          "kind": "dr",
+          "value": 5,
+          "bypass": { "logic": "or", "traits": ["magic"] }
+        }
+      ]
+    },
+    "ghostTouch": {
+      "id": "ghostTouch",
+      "name": "Ghost Touch (Armor/Shield)",
+      "equivalentBonus": 3,
+      "flatPriceGp": 0,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ench:armor:ghost-touch:flag",
+          "label": "Ghost Touch Armor/Shield",
+          "sourceTag": "enchant:armor:ghostTouch",
+          "domain": "defense",
+          "option": "defense:armor:ghostTouch",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "wild": {
+      "id": "wild",
+      "name": "Wild",
+      "equivalentBonus": 3,
+      "flatPriceGp": 0,
+      "faqNote": "Paizo Wild Armor FAQ (FeatSchedule.lean:246): preserves ACP, ASF, and speed reduction during Wild Shape.",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ench:armor:wild:flag",
+          "label": "Wild Armor/Shield (retains AC & penalties in Wild Shape)",
+          "sourceTag": "enchant:armor:wild",
+          "domain": "defense",
+          "option": "defense:armor:wild",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "comfort": {
+      "id": "comfort",
+      "name": "Comfort",
+      "equivalentBonus": 0,
+      "flatPriceGp": 5000,
+      "acpReduction": 1,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ench:armor:comfort:flag",
+          "label": "Comfort Armor (reduces ACP by 1, min 0)",
+          "sourceTag": "enchant:armor:comfort",
+          "domain": "defense",
+          "option": "defense:armor:comfort",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "shadow": {
+      "id": "shadow",
+      "name": "Shadow",
+      "equivalentBonus": 0,
+      "flatPriceGp": 3750,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "ench:armor:shadow:stealth",
+          "label": "Shadow (+5 competence Stealth)",
+          "sourceTag": "enchant:armor:shadow",
+          "selector": "skill:ste",
+          "value": 5,
+          "bonusType": "competence"
+        }
+      ]
+    },
+    "shadowImproved": {
+      "id": "shadowImproved",
+      "name": "Shadow (Improved)",
+      "equivalentBonus": 0,
+      "flatPriceGp": 15000,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "ench:armor:shadow-improved:stealth",
+          "label": "Shadow, Improved (+10 competence Stealth)",
+          "sourceTag": "enchant:armor:shadowImproved",
+          "selector": "skill:ste",
+          "value": 10,
+          "bonusType": "competence"
+        }
+      ]
+    },
+    "shadowGreater": {
+      "id": "shadowGreater",
+      "name": "Shadow (Greater)",
+      "equivalentBonus": 0,
+      "flatPriceGp": 33750,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "ench:armor:shadow-greater:stealth",
+          "label": "Shadow, Greater (+15 competence Stealth)",
+          "sourceTag": "enchant:armor:shadowGreater",
+          "selector": "skill:ste",
+          "value": 15,
+          "bonusType": "competence"
+        }
+      ]
+    },
+    "slick": {
+      "id": "slick",
+      "name": "Slick",
+      "equivalentBonus": 0,
+      "flatPriceGp": 3750,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "ench:armor:slick:escape",
+          "label": "Slick (+5 competence Escape Artist)",
+          "sourceTag": "enchant:armor:slick",
+          "selector": "skill:esc",
+          "value": 5,
+          "bonusType": "competence"
+        }
+      ]
+    },
+    "slickImproved": {
+      "id": "slickImproved",
+      "name": "Slick (Improved)",
+      "equivalentBonus": 0,
+      "flatPriceGp": 15000,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "ench:armor:slick-improved:escape",
+          "label": "Slick, Improved (+10 competence Escape Artist)",
+          "sourceTag": "enchant:armor:slickImproved",
+          "selector": "skill:esc",
+          "value": 10,
+          "bonusType": "competence"
+        }
+      ]
+    },
+    "slickGreater": {
+      "id": "slickGreater",
+      "name": "Slick (Greater)",
+      "equivalentBonus": 0,
+      "flatPriceGp": 33750,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "ench:armor:slick-greater:escape",
+          "label": "Slick, Greater (+15 competence Escape Artist)",
+          "sourceTag": "enchant:armor:slickGreater",
+          "selector": "skill:esc",
+          "value": 15,
+          "bonusType": "competence"
+        }
+      ]
+    },
+    "energyResistanceMinor": {
+      "id": "energyResistanceMinor",
+      "name": "Energy Resistance (Minor)",
+      "equivalentBonus": 0,
+      "flatPriceGp": 18000,
+      "energyTypeNote": "Default fire; substitute chosen energy type on item instance.",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ResistanceDR",
+          "id": "ench:armor:er-minor",
+          "label": "Energy Resistance 10",
+          "sourceTag": "enchant:armor:energyResistanceMinor",
+          "kind": "energy-resistance",
+          "value": 10,
+          "energyTypes": ["fire"]
+        }
+      ]
+    },
+    "energyResistanceImproved": {
+      "id": "energyResistanceImproved",
+      "name": "Energy Resistance (Improved)",
+      "equivalentBonus": 0,
+      "flatPriceGp": 42000,
+      "energyTypeNote": "Default fire; substitute chosen energy type on item instance.",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ResistanceDR",
+          "id": "ench:armor:er-improved",
+          "label": "Energy Resistance 20",
+          "sourceTag": "enchant:armor:energyResistanceImproved",
+          "kind": "energy-resistance",
+          "value": 20,
+          "energyTypes": ["fire"]
+        }
+      ]
+    },
+    "energyResistanceGreater": {
+      "id": "energyResistanceGreater",
+      "name": "Energy Resistance (Greater)",
+      "equivalentBonus": 0,
+      "flatPriceGp": 66000,
+      "energyTypeNote": "Default fire; substitute chosen energy type on item instance.",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ResistanceDR",
+          "id": "ench:armor:er-greater",
+          "label": "Energy Resistance 30",
+          "sourceTag": "enchant:armor:energyResistanceGreater",
+          "kind": "energy-resistance",
+          "value": 30,
+          "energyTypes": ["fire"]
+        }
+      ]
+    },
+    "brawling": {
+      "id": "brawling",
+      "name": "Brawling",
+      "equivalentBonus": 3,
+      "flatPriceGp": 0,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "ench:armor:brawling:unarmed-atk-dmg",
+          "label": "Brawling (+2 untyped unarmed attack & damage)",
+          "sourceTag": "enchant:armor:brawling:unarmed",
+          "selector": ["melee-attack", "melee-damage"],
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": ["weapon:category:unarmed"]
+        },
+        {
+          "key": "FlatModifier",
+          "id": "ench:armor:brawling:grapple",
+          "label": "Brawling (+2 untyped grapple CMB & CMD)",
+          "sourceTag": "enchant:armor:brawling:grapple",
+          "selector": ["cmb", "cmd"],
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": ["maneuver:grapple"]
+        }
+      ]
+    },
+    "bashing": {
+      "id": "bashing",
+      "name": "Bashing",
+      "equivalentBonus": 1,
+      "flatPriceGp": 0,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "DamageDice",
+          "id": "ench:shield:bashing:size-step",
+          "label": "Bashing (+2 effective shield bash size steps)",
+          "sourceTag": "enchant:shield:bashing",
+          "selector": "weapon-damage",
+          "damageType": "bludgeoning",
+          "category": "weapon-base",
+          "sizeStepDelta": {
+            "steps": 2,
+            "kind": "effective"
+          },
+          "predicate": ["weapon:category:shield-bash"]
+        }
+      ]
+    }
+  }
+}

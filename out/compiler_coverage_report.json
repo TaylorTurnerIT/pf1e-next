@@ -5,24 +5,24 @@
   "irTotalRecords": 20484,
   "original_book_verified": false,
   "validationGate": {
-    "totalRuleElementsValidated": 17467,
+    "totalRuleElementsValidated": 17638,
     "invalidRuleElements": 0,
     "danglingLegacyPf1Uuids": 0,
     "ruleElementCountsByKey": {
-      "ActionTrigger": 26,
+      "ActionTrigger": 37,
       "ArchetypeReplace": 67,
       "Aura": 116,
       "ChoiceSet": 101,
-      "CriticalSpec": 30,
-      "DamageDice": 123,
-      "FlatModifier": 7216,
+      "CriticalSpec": 31,
+      "DamageDice": 154,
+      "FlatModifier": 7252,
       "GrantItem": 88,
       "MetamagicModifier": 93,
       "PolymorphForm": 111,
-      "ResistanceDR": 767,
-      "RollOption": 6428,
+      "ResistanceDR": 776,
+      "RollOption": 6510,
       "SpellEffectLink": 2274,
-      "StatReplacement": 27
+      "StatReplacement": 28
     }
   },
   "semanticParityGate": {
@@ -221,6 +221,26 @@
       },
       "validationErrors": 0
     },
+    "equipmentCatalog": {
+      "weapons": 402,
+      "ammo": 97,
+      "armors": 55,
+      "shields": 15,
+      "items": 1691,
+      "curatedSpecialMaterials": 10,
+      "curatedWeaponEnchantments": 22,
+      "curatedArmorShieldEnchantments": 18,
+      "curatedOverlayRules": 65,
+      "legacyUuidCount": 0,
+      "unbalancedFormulas": 0,
+      "totalEntries": 2260,
+      "validationErrors": 0
+    },
+    "curatedConsumables": {
+      "consumablesCount": 59,
+      "rulesCount": 106,
+      "validationErrors": 0
+    },
     "eitr2021": {
       "totalFeatsCovered": 187,
       "universalCombatOptionsCount": 3,
@@ -236,11 +256,13 @@
   "outputFileSizesBytes": {
     "compiled_archetype_rules.json": 64525,
     "compiled_class_abilities.json": 2098599,
+    "compiled_equipment_catalog.json": 2084531,
     "compiled_feats_prereqs.json": 902305,
     "compiled_item_rules.json": 2404063,
     "compiled_spell_effect_links.json": 1543365,
     "compiled_trait_rules.json": 1233513,
+    "curated_consumables.json": 77779,
     "eitr_2021_overrides.json": 41182,
-    "manifest.json": 1143
+    "manifest.json": 1418
   }
 }

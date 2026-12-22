@@ -1,0 +1,2024 @@
+{
+  "schemaVersion": "1.0.0",
+  "description": "Curated PF1e 1PP iconic consumables, alchemical remedies, splash weapons, weapon blanches, elixirs, wondrous consumables, staves, and metamagic rods using verified packs/items IDs.",
+  "original_book_verified": false,
+  "consumables": [
+    {
+      "id": "ltqyzaiqjpdpjhdh",
+      "name": "Antitoxin",
+      "uuid": "Compendium.pf1-next.items.ltqyzaiqjpdpjhdh",
+      "consumableKind": "alchemical",
+      "priceGp": 50,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "antitoxin-toggle",
+          "label": "Antitoxin (Active)",
+          "sourceTag": "consumable:antitoxin",
+          "domain": "saving-throw",
+          "option": "self:item-active:antitoxin",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:antitoxin", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 158, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "antitoxin-fort-poison",
+          "label": "Antitoxin (vs. Poison)",
+          "sourceTag": "consumable:antitoxin",
+          "selector": "fort",
+          "value": 5,
+          "bonusType": "alchemical",
+          "predicate": ["self:item-active:antitoxin", "source:poison"],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 158, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "yvhmpqrbwaqjdfwb",
+      "name": "Antiplague",
+      "uuid": "Compendium.pf1-next.items.yvhmpqrbwaqjdfwb",
+      "consumableKind": "alchemical",
+      "priceGp": 50,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "antiplague-toggle",
+          "label": "Antiplague (Active)",
+          "sourceTag": "consumable:antiplague",
+          "domain": "saving-throw",
+          "option": "self:item-active:antiplague",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:antiplague", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 101, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "antiplague-fort-disease",
+          "label": "Antiplague (vs. Disease)",
+          "sourceTag": "consumable:antiplague",
+          "selector": "fort",
+          "value": 5,
+          "bonusType": "alchemical",
+          "predicate": ["self:item-active:antiplague", "source:disease"],
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 101, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "gyvnzdhtrtxxzvpg",
+      "name": "Bloodblock",
+      "uuid": "Compendium.pf1-next.items.gyvnzdhtrtxxzvpg",
+      "consumableKind": "alchemical",
+      "priceGp": 25,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "bloodblock-toggle",
+          "label": "Bloodblock (Active)",
+          "sourceTag": "consumable:bloodblock",
+          "domain": "skill",
+          "option": "self:item-active:bloodblock",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:bloodblock", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 103, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "bloodblock-heal",
+          "label": "Bloodblock (Heal)",
+          "sourceTag": "consumable:bloodblock",
+          "selector": "skill:hea",
+          "value": 5,
+          "bonusType": "alchemical",
+          "predicate": ["self:item-active:bloodblock"],
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 103, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "ewjpdizgdndjlkrx",
+      "name": "Bodybalm",
+      "uuid": "Compendium.pf1-next.items.ewjpdizgdndjlkrx",
+      "consumableKind": "alchemical",
+      "priceGp": 25,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "bodybalm-toggle",
+          "label": "Bodybalm (Active)",
+          "sourceTag": "consumable:bodybalm",
+          "domain": "skill",
+          "option": "self:item-active:bodybalm",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:bodybalm", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Advanced Player's Guide", "page": 184, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "bodybalm-heal-care",
+          "label": "Bodybalm (Care/Poison/Disease)",
+          "sourceTag": "consumable:bodybalm",
+          "selector": "skill:hea",
+          "value": 5,
+          "bonusType": "alchemical",
+          "predicate": ["self:item-active:bodybalm", { "or": ["source:poison", "source:disease", "action:long-term-care"] }],
+          "citation": { "book": "Pathfinder RPG Advanced Player's Guide", "page": 184, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "ylhwurdglurvqbdz",
+      "name": "Smelling Salts",
+      "uuid": "Compendium.pf1-next.items.ylhwurdglurvqbdz",
+      "consumableKind": "alchemical",
+      "priceGp": 25,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "smelling-salts-toggle",
+          "label": "Smelling Salts (Active)",
+          "sourceTag": "consumable:smelling-salts",
+          "domain": "saving-throw",
+          "option": "self:item-active:smelling-salts",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "citation": { "book": "Pathfinder RPG Advanced Player's Guide", "page": 184, "originalBookVerified": false }
+        },
+        {
+          "key": "ActionTrigger",
+          "id": "smelling-salts-revive",
+          "label": "Smelling Salts (New Save vs. Unconscious/Staggered)",
+          "sourceTag": "consumable:smelling-salts",
+          "event": "on-save-roll",
+          "actionCost": "free",
+          "predicate": ["self:item-active:smelling-salts", { "or": ["source:unconscious", "source:staggered"] }],
+          "outcome": { "kind": "prompt-reaction", "promptLabel": "Smelling Salts: Roll new save vs. unconscious or staggered", "opposedRoll": "save", "onSuccess": "End unconscious or staggered condition" },
+          "citation": { "book": "Pathfinder RPG Advanced Player's Guide", "page": 184, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "hohcxwqncmetform",
+      "name": "Soothe Syrup",
+      "uuid": "Compendium.pf1-next.items.hohcxwqncmetform",
+      "consumableKind": "alchemical",
+      "priceGp": 25,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "soothe-syrup-toggle",
+          "label": "Soothe Syrup (Active)",
+          "sourceTag": "consumable:soothe-syrup",
+          "domain": "saving-throw",
+          "option": "self:item-active:soothe-syrup",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:soothe-syrup", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Advanced Player's Guide", "page": 184, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "soothe-syrup-saves",
+          "label": "Soothe Syrup (vs. Nauseated/Sickened)",
+          "sourceTag": "consumable:soothe-syrup",
+          "selector": "all-saves",
+          "value": 5,
+          "bonusType": "alchemical",
+          "predicate": ["self:item-active:soothe-syrup", { "or": ["source:nauseated", "source:sickened"] }],
+          "citation": { "book": "Pathfinder RPG Advanced Player's Guide", "page": 184, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "vkkjrjgxubveplsz",
+      "name": "Stillgut",
+      "uuid": "Compendium.pf1-next.items.vkkjrjgxubveplsz",
+      "consumableKind": "alchemical",
+      "priceGp": 50,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "stillgut-toggle",
+          "label": "Stillgut (Active)",
+          "sourceTag": "consumable:stillgut",
+          "domain": "saving-throw",
+          "option": "self:item-active:stillgut",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "move",
+          "resourceCost": { "poolTag": "qty:stillgut", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 103, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "stillgut-fort",
+          "label": "Stillgut (vs. Nausea/Sickness)",
+          "sourceTag": "consumable:stillgut",
+          "selector": "fort",
+          "value": 5,
+          "bonusType": "alchemical",
+          "predicate": ["self:item-active:stillgut", { "or": ["source:nauseated", "source:sickened"] }],
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 103, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "nsdvnijfbvjmamwv",
+      "name": "Tonic, Twitch",
+      "uuid": "Compendium.pf1-next.items.nsdvnijfbvjmamwv",
+      "consumableKind": "alchemical",
+      "priceGp": 45,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "twitch-tonic-toggle",
+          "label": "Twitch Tonic (Active)",
+          "sourceTag": "consumable:twitch-tonic",
+          "domain": "saving-throw",
+          "option": "self:item-active:twitch-tonic",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:twitch-tonic", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Adventurer's Armory", "page": 19, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "twitch-tonic-saves",
+          "label": "Twitch Tonic (vs. Sleep/Paralysis/Staggered)",
+          "sourceTag": "consumable:twitch-tonic",
+          "selector": "all-saves",
+          "value": 2,
+          "bonusType": "alchemical",
+          "predicate": ["self:item-active:twitch-tonic", { "or": ["source:sleep", "source:paralysis", "source:staggered"] }],
+          "citation": { "book": "Pathfinder RPG Adventurer's Armory", "page": 19, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "pxnqjyslycsvekaz",
+      "name": "Clear Ear",
+      "uuid": "Compendium.pf1-next.items.pxnqjyslycsvekaz",
+      "consumableKind": "alchemical",
+      "priceGp": 15,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "clear-ear-toggle",
+          "label": "Clear Ear (Active)",
+          "sourceTag": "consumable:clear-ear",
+          "domain": "skill",
+          "option": "self:item-active:clear-ear",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:clear-ear", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Adventurer's Armory", "page": 26, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "clear-ear-bonus",
+          "label": "Clear Ear (Perception/Knowledge)",
+          "sourceTag": "consumable:clear-ear",
+          "selector": ["skill:per", "skill:knw"],
+          "value": 2,
+          "bonusType": "alchemical",
+          "predicate": ["self:item-active:clear-ear"],
+          "citation": { "book": "Pathfinder RPG Adventurer's Armory", "page": 26, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "clear-ear-cha-penalty",
+          "label": "Clear Ear (Charisma-based Checks)",
+          "sourceTag": "consumable:clear-ear",
+          "selector": ["ability-check:cha", "skill:blf", "skill:dip", "skill:dis", "skill:han", "skill:int", "skill:prf", "skill:umd"],
+          "value": -2,
+          "bonusType": "penalty",
+          "predicate": ["self:item-active:clear-ear"],
+          "citation": { "book": "Pathfinder RPG Adventurer's Armory", "page": 26, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "qwzjpiwflsycvcrb",
+      "name": "Tea, Meditation",
+      "uuid": "Compendium.pf1-next.items.qwzjpiwflsycvcrb",
+      "consumableKind": "alchemical",
+      "priceGp": 30,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "meditation-tea-toggle",
+          "label": "Meditation Tea (Active)",
+          "sourceTag": "consumable:meditation-tea",
+          "domain": "saving-throw",
+          "option": "self:item-active:meditation-tea",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:meditation-tea", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 103, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "meditation-tea-saves",
+          "label": "Meditation Tea (vs. Mind-Affecting)",
+          "sourceTag": "consumable:meditation-tea",
+          "selector": "all-saves",
+          "value": 2,
+          "bonusType": "alchemical",
+          "predicate": ["self:item-active:meditation-tea", "source:mind-affecting"],
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 103, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "bhbwogneeafjqsee",
+      "name": "Fury Drops",
+      "uuid": "Compendium.pf1-next.items.bhbwogneeafjqsee",
+      "consumableKind": "alchemical",
+      "priceGp": 50,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "fury-drops-toggle",
+          "label": "Fury Drops (Active)",
+          "sourceTag": "consumable:fury-drops",
+          "domain": "all",
+          "option": "self:item-active:fury-drops",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:fury-drops", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Adventurer's Armory", "page": 26, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "fury-drops-str-con",
+          "label": "Fury Drops (Str/Con)",
+          "sourceTag": "consumable:fury-drops",
+          "selector": ["str", "con"],
+          "value": 2,
+          "bonusType": "alchemical",
+          "predicate": ["self:item-active:fury-drops"],
+          "citation": { "book": "Pathfinder RPG Adventurer's Armory", "page": 26, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "fury-drops-will",
+          "label": "Fury Drops (Will)",
+          "sourceTag": "consumable:fury-drops",
+          "selector": "will",
+          "value": 1,
+          "bonusType": "alchemical",
+          "predicate": ["self:item-active:fury-drops"],
+          "citation": { "book": "Pathfinder RPG Adventurer's Armory", "page": 26, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "fury-drops-ac-penalty",
+          "label": "Fury Drops (AC Penalty)",
+          "sourceTag": "consumable:fury-drops",
+          "selector": "ac",
+          "value": -2,
+          "bonusType": "penalty",
+          "predicate": ["self:item-active:fury-drops"],
+          "citation": { "book": "Pathfinder RPG Adventurer's Armory", "page": 26, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "vwsnptdrtgzqprll",
+      "name": "Air Crystals",
+      "uuid": "Compendium.pf1-next.items.vwsnptdrtgzqprll",
+      "consumableKind": "alchemical",
+      "priceGp": 50,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "air-crystals-toggle",
+          "label": "Air Crystals (Breathable Air, 1 min)",
+          "sourceTag": "consumable:air-crystals",
+          "domain": "all",
+          "option": "self:item-active:air-crystals",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:air-crystals", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 100, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "qiaukendihhsvwod",
+      "name": "Alchemist's Kindness",
+      "uuid": "Compendium.pf1-next.items.qiaukendihhsvwod",
+      "consumableKind": "alchemical",
+      "priceGp": 1,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "alchemists-kindness-toggle",
+          "label": "Alchemist's Kindness (Hangover Cure)",
+          "sourceTag": "consumable:alchemists-kindness",
+          "domain": "all",
+          "option": "self:item-active:alchemists-kindness",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:alchemists-kindness", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 100, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "qdyvrjjqsrjhgway",
+      "name": "Barbarian Chew",
+      "uuid": "Compendium.pf1-next.items.qdyvrjjqsrjhgway",
+      "consumableKind": "alchemical",
+      "priceGp": 1,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "barbarian-chew-toggle",
+          "label": "Barbarian Chew (Active)",
+          "sourceTag": "consumable:barbarian-chew",
+          "domain": "all",
+          "option": "self:item-active:barbarian-chew",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:barbarian-chew", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Adventurer's Armory", "page": 26, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "barbarian-chew-rage-round",
+          "label": "Barbarian Chew (+1 Rage Round)",
+          "sourceTag": "consumable:barbarian-chew",
+          "selector": "rage-duration-rounds",
+          "value": 1,
+          "bonusType": "alchemical",
+          "predicate": ["self:item-active:barbarian-chew"],
+          "citation": { "book": "Pathfinder RPG Adventurer's Armory", "page": 26, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "towjvfazznprlghe",
+      "name": "Tonic, Medicinal",
+      "uuid": "Compendium.pf1-next.items.towjvfazznprlghe",
+      "consumableKind": "alchemical",
+      "priceGp": 0,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "medicinal-tonic-toggle",
+          "label": "Medicinal Tonic (Active)",
+          "sourceTag": "consumable:medicinal-tonic",
+          "domain": "all",
+          "option": "self:item-active:medicinal-tonic",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:medicinal-tonic", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Halflings of Golarion", "page": 20, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "medicinal-tonic-stealth",
+          "label": "Medicinal Tonic (Stealth)",
+          "sourceTag": "consumable:medicinal-tonic",
+          "selector": "skill:ste",
+          "value": 2,
+          "bonusType": "alchemical",
+          "predicate": ["self:item-active:medicinal-tonic"],
+          "citation": { "book": "Pathfinder RPG Halflings of Golarion", "page": 20, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "medicinal-tonic-init-penalty",
+          "label": "Medicinal Tonic (Initiative Penalty)",
+          "sourceTag": "consumable:medicinal-tonic",
+          "selector": "init",
+          "value": -4,
+          "bonusType": "penalty",
+          "predicate": ["self:item-active:medicinal-tonic"],
+          "citation": { "book": "Pathfinder RPG Halflings of Golarion", "page": 20, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "gqcqnlhpfqwcclch",
+      "name": "Troll Oil",
+      "uuid": "Compendium.pf1-next.items.gqcqnlhpfqwcclch",
+      "consumableKind": "alchemical",
+      "priceGp": 50,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "troll-oil-toggle",
+          "label": "Troll Oil (Auto-Stabilize, 1 hr)",
+          "sourceTag": "consumable:troll-oil",
+          "domain": "all",
+          "option": "self:item-active:troll-oil",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:troll-oil", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 103, "originalBookVerified": false }
+        },
+        {
+          "key": "ActionTrigger",
+          "id": "troll-oil-stabilize",
+          "label": "Troll Oil (Auto-Stabilize & 50% Bleed End)",
+          "sourceTag": "consumable:troll-oil",
+          "event": "on-turn-start",
+          "actionCost": "none",
+          "predicate": ["self:item-active:troll-oil", { "not": "source:fire" }, { "not": "source:acid" }],
+          "outcome": { "kind": "prompt-reaction", "promptLabel": "Troll Oil: Auto-stabilize; 50% chance to stop bleed", "opposedRoll": "save", "onSuccess": "Stabilize and end bleed" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 103, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "atwndyfmgtsrjpqy",
+      "name": "Troll Styptic",
+      "uuid": "Compendium.pf1-next.items.atwndyfmgtsrjpqy",
+      "consumableKind": "alchemical",
+      "priceGp": 100,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "troll-styptic-toggle",
+          "label": "Troll Styptic (Fast Healing 2)",
+          "sourceTag": "consumable:troll-styptic",
+          "domain": "all",
+          "option": "self:item-active:troll-styptic",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:troll-styptic", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 103, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "troll-styptic-fast-healing",
+          "label": "Troll Styptic (Fast Healing 2)",
+          "sourceTag": "consumable:troll-styptic",
+          "selector": "fast-healing",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": ["self:item-active:troll-styptic"],
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 103, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "gpgicmwuxszjxhlx",
+      "name": "Gel, Fire Ward",
+      "uuid": "Compendium.pf1-next.items.gpgicmwuxszjxhlx",
+      "consumableKind": "alchemical",
+      "priceGp": 150,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "fire-ward-gel-toggle",
+          "label": "Fire Ward Gel (Fire Resistance 5, Pool 20)",
+          "sourceTag": "consumable:fire-ward-gel",
+          "domain": "all",
+          "option": "self:item-active:fire-ward-gel",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:fire-ward-gel", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 101, "originalBookVerified": false }
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "fire-ward-gel-er",
+          "label": "Fire Ward Gel (ER Fire 5, 20 pool)",
+          "sourceTag": "consumable:fire-ward-gel",
+          "kind": "energy-resistance",
+          "value": 5,
+          "energyTypes": ["fire"],
+          "poolMax": 20,
+          "predicate": ["self:item-active:fire-ward-gel"],
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 101, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "nomzwqrxybndnala",
+      "name": "Gel, Frost Ward",
+      "uuid": "Compendium.pf1-next.items.nomzwqrxybndnala",
+      "consumableKind": "alchemical",
+      "priceGp": 150,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "frost-ward-gel-toggle",
+          "label": "Frost Ward Gel (Cold Resistance 5, Pool 20)",
+          "sourceTag": "consumable:frost-ward-gel",
+          "domain": "all",
+          "option": "self:item-active:frost-ward-gel",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:frost-ward-gel", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 101, "originalBookVerified": false }
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "frost-ward-gel-er",
+          "label": "Frost Ward Gel (ER Cold 5, 20 pool)",
+          "sourceTag": "consumable:frost-ward-gel",
+          "kind": "energy-resistance",
+          "value": 5,
+          "energyTypes": ["cold"],
+          "poolMax": 20,
+          "predicate": ["self:item-active:frost-ward-gel"],
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 101, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "sxvfysladoipddog",
+      "name": "Oil, Stalkers",
+      "uuid": "Compendium.pf1-next.items.sxvfysladoipddog",
+      "consumableKind": "alchemical",
+      "priceGp": 50,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "stalkers-oil-toggle",
+          "label": "Stalker's Oil (Active)",
+          "sourceTag": "consumable:stalkers-oil",
+          "domain": "skill",
+          "option": "self:item-active:stalkers-oil",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:stalkers-oil", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Adventurer's Armory 2", "page": 20, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "stalkers-oil-stealth",
+          "label": "Stalker's Oil (Stealth)",
+          "sourceTag": "consumable:stalkers-oil",
+          "selector": "skill:ste",
+          "value": 2,
+          "bonusType": "circumstance",
+          "predicate": ["self:item-active:stalkers-oil"],
+          "citation": { "book": "Pathfinder RPG Adventurer's Armory 2", "page": 20, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "lrjdzrmqexoutxoo",
+      "name": "Oil, Wing",
+      "uuid": "Compendium.pf1-next.items.lrjdzrmqexoutxoo",
+      "consumableKind": "alchemical",
+      "priceGp": 1,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "wing-oil-toggle",
+          "label": "Wing Oil (Active)",
+          "sourceTag": "consumable:wing-oil",
+          "domain": "saving-throw",
+          "option": "self:item-active:wing-oil",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:wing-oil", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Advanced Race Guide", "page": 165, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "wing-oil-cold-save",
+          "label": "Wing Oil (vs. Cold Weather)",
+          "sourceTag": "consumable:wing-oil",
+          "selector": "all-saves",
+          "value": 1,
+          "bonusType": "alchemical",
+          "predicate": ["self:item-active:wing-oil", "source:cold"],
+          "citation": { "book": "Pathfinder RPG Advanced Race Guide", "page": 165, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "sUw8RMVNvDOCBl4u",
+      "name": "Alchemist's Fire",
+      "uuid": "Compendium.pf1-next.items.sUw8RMVNvDOCBl4u",
+      "consumableKind": "alchemical",
+      "priceGp": 20,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "alchemists-fire-toggle",
+          "label": "Alchemist's Fire (Throw)",
+          "sourceTag": "consumable:alchemists-fire",
+          "domain": "damage",
+          "option": "self:item-active:alchemists-fire",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:alchemists-fire", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 158, "originalBookVerified": false }
+        },
+        {
+          "key": "DamageDice",
+          "id": "alchemists-fire-dmg",
+          "label": "Alchemist's Fire (Direct Hit)",
+          "sourceTag": "consumable:alchemists-fire",
+          "selector": "ranged-damage",
+          "diceNumber": 1,
+          "dieSize": "d6",
+          "damageType": "fire",
+          "category": "elemental",
+          "multiplyOnCrit": false,
+          "predicate": ["self:item-active:alchemists-fire"],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 158, "originalBookVerified": false }
+        },
+        {
+          "key": "ActionTrigger",
+          "id": "alchemists-fire-burn",
+          "label": "Alchemist's Fire (Burning Follow-Up)",
+          "sourceTag": "consumable:alchemists-fire",
+          "event": "on-hit",
+          "actionCost": "none",
+          "predicate": ["self:item-active:alchemists-fire"],
+          "outcome": {
+            "kind": "apply-condition",
+            "conditionId": "burning",
+            "duration": "1 round",
+            "save": { "type": "ref", "dc": "15" }
+          },
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 158, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "qozwdcnkxulxsepe",
+      "name": "Acid",
+      "uuid": "Compendium.pf1-next.items.qozwdcnkxulxsepe",
+      "consumableKind": "alchemical",
+      "priceGp": 10,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "acid-flask-toggle",
+          "label": "Acid Flask (Throw)",
+          "sourceTag": "consumable:acid",
+          "domain": "damage",
+          "option": "self:item-active:acid",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:acid", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 158, "originalBookVerified": false }
+        },
+        {
+          "key": "DamageDice",
+          "id": "acid-flask-dmg",
+          "label": "Acid Flask (Direct Hit)",
+          "sourceTag": "consumable:acid",
+          "selector": "ranged-damage",
+          "diceNumber": 1,
+          "dieSize": "d6",
+          "damageType": "acid",
+          "category": "elemental",
+          "multiplyOnCrit": false,
+          "predicate": ["self:item-active:acid"],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 158, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "jplmkdpgjrlouwzu",
+      "name": "Alkali Flask",
+      "uuid": "Compendium.pf1-next.items.jplmkdpgjrlouwzu",
+      "consumableKind": "alchemical",
+      "priceGp": 15,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "alkali-flask-toggle",
+          "label": "Alkali Flask (Throw)",
+          "sourceTag": "consumable:alkali-flask",
+          "domain": "damage",
+          "option": "self:item-active:alkali-flask",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:alkali-flask", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        },
+        {
+          "key": "DamageDice",
+          "id": "alkali-flask-base-dmg",
+          "label": "Alkali Flask (Direct Hit)",
+          "sourceTag": "consumable:alkali-flask",
+          "selector": "ranged-damage",
+          "diceNumber": 1,
+          "dieSize": "d6",
+          "damageType": "acid",
+          "category": "elemental",
+          "multiplyOnCrit": false,
+          "predicate": ["self:item-active:alkali-flask"],
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        },
+        {
+          "key": "DamageDice",
+          "id": "alkali-flask-ooze-dmg",
+          "label": "Alkali Flask (vs. Ooze Double Damage)",
+          "sourceTag": "consumable:alkali-flask:ooze",
+          "selector": "ranged-damage",
+          "diceNumber": 1,
+          "dieSize": "d6",
+          "damageType": "acid",
+          "category": "elemental",
+          "multiplyOnCrit": false,
+          "predicate": ["self:item-active:alkali-flask", "target:type:ooze"],
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "oFvr40xw5O2pmSxq",
+      "name": "Artokus's fire",
+      "uuid": "Compendium.pf1-next.items.oFvr40xw5O2pmSxq",
+      "consumableKind": "alchemical",
+      "priceGp": 100,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "artokus-fire-toggle",
+          "label": "Artokus's Fire (Throw)",
+          "sourceTag": "consumable:artokus-fire",
+          "domain": "damage",
+          "option": "self:item-active:artokus-fire",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:artokus-fire", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Mythic Adventures", "page": 144, "originalBookVerified": false }
+        },
+        {
+          "key": "DamageDice",
+          "id": "artokus-fire-dmg",
+          "label": "Artokus's Fire (Direct Hit)",
+          "sourceTag": "consumable:artokus-fire",
+          "selector": "ranged-damage",
+          "diceNumber": 2,
+          "dieSize": "d6",
+          "damageType": "fire",
+          "category": "elemental",
+          "multiplyOnCrit": false,
+          "predicate": ["self:item-active:artokus-fire"],
+          "citation": { "book": "Pathfinder RPG Mythic Adventures", "page": 144, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "mbhdwlzmycxkuobo",
+      "name": "Liquid Ice",
+      "uuid": "Compendium.pf1-next.items.mbhdwlzmycxkuobo",
+      "consumableKind": "alchemical",
+      "priceGp": 40,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "liquid-ice-toggle",
+          "label": "Liquid Ice (Throw)",
+          "sourceTag": "consumable:liquid-ice",
+          "domain": "damage",
+          "option": "self:item-active:liquid-ice",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:liquid-ice", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        },
+        {
+          "key": "DamageDice",
+          "id": "liquid-ice-dmg",
+          "label": "Liquid Ice (Direct Hit)",
+          "sourceTag": "consumable:liquid-ice",
+          "selector": "ranged-damage",
+          "diceNumber": 1,
+          "dieSize": "d6",
+          "damageType": "cold",
+          "category": "elemental",
+          "multiplyOnCrit": false,
+          "predicate": ["self:item-active:liquid-ice"],
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "CmjSKOVJuQnV8o3S",
+      "name": "Holy water",
+      "uuid": "Compendium.pf1-next.items.CmjSKOVJuQnV8o3S",
+      "consumableKind": "alchemical",
+      "priceGp": 25,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "holy-water-toggle",
+          "label": "Holy Water (Throw)",
+          "sourceTag": "consumable:holy-water",
+          "domain": "damage",
+          "option": "self:item-active:holy-water",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:holy-water", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 158, "originalBookVerified": false }
+        },
+        {
+          "key": "DamageDice",
+          "id": "holy-water-dmg",
+          "label": "Holy Water (vs. Undead / Evil Outsider)",
+          "sourceTag": "consumable:holy-water",
+          "selector": "ranged-damage",
+          "diceNumber": 2,
+          "dieSize": "d4",
+          "damageType": "untyped",
+          "category": "energy",
+          "multiplyOnCrit": false,
+          "predicate": ["self:item-active:holy-water", { "or": ["target:type:undead", { "and": ["target:type:outsider", "target:alignment:evil"] }] }],
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 158, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "4wl3M4JRW3XUlC9l",
+      "name": "Unholy water",
+      "uuid": "Compendium.pf1-next.items.4wl3M4JRW3XUlC9l",
+      "consumableKind": "alchemical",
+      "priceGp": 25,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "unholy-water-toggle",
+          "label": "Unholy Water (Throw)",
+          "sourceTag": "consumable:unholy-water",
+          "domain": "damage",
+          "option": "self:item-active:unholy-water",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:unholy-water", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        },
+        {
+          "key": "DamageDice",
+          "id": "unholy-water-dmg",
+          "label": "Unholy Water (vs. Good Outsider)",
+          "sourceTag": "consumable:unholy-water",
+          "selector": "ranged-damage",
+          "diceNumber": 2,
+          "dieSize": "d4",
+          "damageType": "untyped",
+          "category": "energy",
+          "multiplyOnCrit": false,
+          "predicate": ["self:item-active:unholy-water", { "and": ["target:type:outsider", "target:alignment:good"] }],
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "jh3v1L9a9IsbhXi4",
+      "name": "Shard gel",
+      "uuid": "Compendium.pf1-next.items.jh3v1L9a9IsbhXi4",
+      "consumableKind": "alchemical",
+      "priceGp": 25,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "shard-gel-toggle",
+          "label": "Shard Gel (Throw)",
+          "sourceTag": "consumable:shard-gel",
+          "domain": "damage",
+          "option": "self:item-active:shard-gel",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:shard-gel", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        },
+        {
+          "key": "DamageDice",
+          "id": "shard-gel-dmg",
+          "label": "Shard Gel (Direct Hit)",
+          "sourceTag": "consumable:shard-gel",
+          "selector": "ranged-damage",
+          "diceNumber": 1,
+          "dieSize": "d4",
+          "damageType": "piercing",
+          "category": "weapon-base",
+          "multiplyOnCrit": false,
+          "predicate": ["self:item-active:shard-gel"],
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "quWczlV4ixBJ1sdz",
+      "name": "Burst jar",
+      "uuid": "Compendium.pf1-next.items.quWczlV4ixBJ1sdz",
+      "consumableKind": "alchemical",
+      "priceGp": 35,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "burst-jar-toggle",
+          "label": "Burst Jar (Throw)",
+          "sourceTag": "consumable:burst-jar",
+          "domain": "damage",
+          "option": "self:item-active:burst-jar",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:burst-jar", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        },
+        {
+          "key": "ActionTrigger",
+          "id": "burst-jar-detonate",
+          "label": "Burst Jar (Delayed Concussive Burst)",
+          "sourceTag": "consumable:burst-jar",
+          "event": "on-turn-start",
+          "actionCost": "none",
+          "predicate": ["self:item-active:burst-jar"],
+          "outcome": { "kind": "apply-damage", "formula": "1", "damageType": "sonic" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "utncinnlwzscpzbd",
+      "name": "Tanglefoot Bag",
+      "uuid": "Compendium.pf1-next.items.utncinnlwzscpzbd",
+      "consumableKind": "alchemical",
+      "priceGp": 20,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "tanglefoot-bag-toggle",
+          "label": "Tanglefoot Bag (Throw)",
+          "sourceTag": "consumable:tanglefoot-bag",
+          "domain": "attack",
+          "option": "self:item-active:tanglefoot-bag",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:tanglefoot-bag", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 158, "originalBookVerified": false }
+        },
+        {
+          "key": "ActionTrigger",
+          "id": "tanglefoot-bag-entangle",
+          "label": "Tanglefoot Bag (Entangle)",
+          "sourceTag": "consumable:tanglefoot-bag",
+          "event": "on-hit",
+          "actionCost": "none",
+          "predicate": ["self:item-active:tanglefoot-bag"],
+          "outcome": {
+            "kind": "apply-condition",
+            "conditionId": "entangled",
+            "duration": "2d4 rounds",
+            "save": { "type": "ref", "dc": "15" }
+          },
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 158, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "akgicrcsuznrhvkk",
+      "name": "Thunderstone",
+      "uuid": "Compendium.pf1-next.items.akgicrcsuznrhvkk",
+      "consumableKind": "alchemical",
+      "priceGp": 30,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "thunderstone-toggle",
+          "label": "Thunderstone (Throw)",
+          "sourceTag": "consumable:thunderstone",
+          "domain": "attack",
+          "option": "self:item-active:thunderstone",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:thunderstone", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 158, "originalBookVerified": false }
+        },
+        {
+          "key": "ActionTrigger",
+          "id": "thunderstone-deafen",
+          "label": "Thunderstone (Deafening Bang)",
+          "sourceTag": "consumable:thunderstone",
+          "event": "on-hit",
+          "actionCost": "none",
+          "predicate": ["self:item-active:thunderstone"],
+          "outcome": {
+            "kind": "apply-condition",
+            "conditionId": "deafened",
+            "duration": "1 hour",
+            "save": { "type": "fort", "dc": "15" }
+          },
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 158, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "niubngvuabbkxgxa",
+      "name": "Flash powder",
+      "uuid": "Compendium.pf1-next.items.niubngvuabbkxgxa",
+      "consumableKind": "alchemical",
+      "priceGp": 50,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "flash-powder-toggle",
+          "label": "Flash Powder (Throw)",
+          "sourceTag": "consumable:flash-powder",
+          "domain": "attack",
+          "option": "self:item-active:flash-powder",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:flash-powder", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        },
+        {
+          "key": "ActionTrigger",
+          "id": "flash-powder-blind",
+          "label": "Flash Powder (Blind 1 round)",
+          "sourceTag": "consumable:flash-powder",
+          "event": "on-hit",
+          "actionCost": "none",
+          "predicate": ["self:item-active:flash-powder"],
+          "outcome": {
+            "kind": "apply-condition",
+            "conditionId": "blinded",
+            "duration": "1 round",
+            "save": { "type": "fort", "dc": "13" }
+          },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "2PN3qewFLwGkAfIv",
+      "name": "Ghast retch flask",
+      "uuid": "Compendium.pf1-next.items.2PN3qewFLwGkAfIv",
+      "consumableKind": "alchemical",
+      "priceGp": 50,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ghast-retch-toggle",
+          "label": "Ghast Retch Flask (Throw)",
+          "sourceTag": "consumable:ghast-retch-flask",
+          "domain": "attack",
+          "option": "self:item-active:ghast-retch-flask",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:ghast-retch-flask", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        },
+        {
+          "key": "ActionTrigger",
+          "id": "ghast-retch-nauseate",
+          "label": "Ghast Retch Flask (Nauseated 1r / Sickened 3r)",
+          "sourceTag": "consumable:ghast-retch-flask",
+          "event": "on-hit",
+          "actionCost": "none",
+          "predicate": ["self:item-active:ghast-retch-flask"],
+          "outcome": {
+            "kind": "apply-condition",
+            "conditionId": "nauseated",
+            "duration": "1 round",
+            "save": { "type": "fort", "dc": "12" }
+          },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "rcsdfrdqyocdmifw",
+      "name": "Sneezing Powder",
+      "uuid": "Compendium.pf1-next.items.rcsdfrdqyocdmifw",
+      "consumableKind": "alchemical",
+      "priceGp": 60,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "sneezing-powder-toggle",
+          "label": "Sneezing Powder (Throw)",
+          "sourceTag": "consumable:sneezing-powder",
+          "domain": "attack",
+          "option": "self:item-active:sneezing-powder",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:sneezing-powder", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        },
+        {
+          "key": "ActionTrigger",
+          "id": "sneezing-powder-stagger",
+          "label": "Sneezing Powder (Staggered 1d4+1 rounds)",
+          "sourceTag": "consumable:sneezing-powder",
+          "event": "on-hit",
+          "actionCost": "none",
+          "predicate": ["self:item-active:sneezing-powder"],
+          "outcome": {
+            "kind": "apply-condition",
+            "conditionId": "staggered",
+            "duration": "1d4+1 rounds",
+            "save": { "type": "fort", "dc": "12" }
+          },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "cezjqdjcjbgqsbdu",
+      "name": "Itching Powder",
+      "uuid": "Compendium.pf1-next.items.cezjqdjcjbgqsbdu",
+      "consumableKind": "alchemical",
+      "priceGp": 60,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "itching-powder-toggle",
+          "label": "Itching Powder (Throw)",
+          "sourceTag": "consumable:itching-powder",
+          "domain": "attack",
+          "option": "self:item-active:itching-powder",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:itching-powder", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        },
+        {
+          "key": "ActionTrigger",
+          "id": "itching-powder-penalty",
+          "label": "Itching Powder (DC 12 Fort or -2 atk/save/skill/ability)",
+          "sourceTag": "consumable:itching-powder",
+          "event": "on-hit",
+          "actionCost": "none",
+          "predicate": ["self:item-active:itching-powder"],
+          "outcome": {
+            "kind": "apply-condition",
+            "conditionId": "itching",
+            "duration": "until washed",
+            "save": { "type": "fort", "dc": "12" }
+          },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "szdqdqibnutahmno",
+      "name": "Unstable Accelerant",
+      "uuid": "Compendium.pf1-next.items.szdqdqibnutahmno",
+      "consumableKind": "alchemical",
+      "priceGp": 50,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "unstable-accelerant-toggle",
+          "label": "Unstable Accelerant (+1d6 Fire Bomb)",
+          "sourceTag": "consumable:unstable-accelerant",
+          "domain": "damage",
+          "option": "self:item-active:unstable-accelerant",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "resourceCost": { "poolTag": "qty:unstable-accelerant", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        },
+        {
+          "key": "DamageDice",
+          "id": "unstable-accelerant-bomb-dmg",
+          "label": "Unstable Accelerant (Bomb +1d6 Fire)",
+          "sourceTag": "consumable:unstable-accelerant",
+          "selector": "bomb-damage",
+          "diceNumber": 1,
+          "dieSize": "d6",
+          "damageType": "fire",
+          "category": "elemental",
+          "multiplyOnCrit": false,
+          "predicate": ["self:item-active:unstable-accelerant"],
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "50ofjPm8BcMLQblh",
+      "name": "Fuse grenade",
+      "uuid": "Compendium.pf1-next.items.50ofjPm8BcMLQblh",
+      "consumableKind": "alchemical",
+      "priceGp": 100,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "fuse-grenade-toggle",
+          "label": "Fuse Grenade (Lit)",
+          "sourceTag": "consumable:fuse-grenade",
+          "domain": "damage",
+          "option": "self:item-active:fuse-grenade",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "move",
+          "resourceCost": { "poolTag": "qty:fuse-grenade", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        },
+        {
+          "key": "DamageDice",
+          "id": "fuse-grenade-bludgeon",
+          "label": "Fuse Grenade (Bludgeoning)",
+          "sourceTag": "consumable:fuse-grenade",
+          "selector": "ranged-damage",
+          "diceNumber": 2,
+          "dieSize": "d6",
+          "damageType": "bludgeoning",
+          "category": "weapon-base",
+          "multiplyOnCrit": false,
+          "predicate": ["self:item-active:fuse-grenade"],
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        },
+        {
+          "key": "DamageDice",
+          "id": "fuse-grenade-fire",
+          "label": "Fuse Grenade (Fire)",
+          "sourceTag": "consumable:fuse-grenade",
+          "selector": "ranged-damage",
+          "diceNumber": 1,
+          "dieSize": "d6",
+          "damageType": "fire",
+          "category": "elemental",
+          "multiplyOnCrit": false,
+          "predicate": ["self:item-active:fuse-grenade"],
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "LYsaOuDqmVV36BGl",
+      "name": "Unerring grenade",
+      "uuid": "Compendium.pf1-next.items.LYsaOuDqmVV36BGl",
+      "consumableKind": "alchemical",
+      "priceGp": 266,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "unerring-grenade-toggle",
+          "label": "Unerring Grenade (+1 Fuse Grenade)",
+          "sourceTag": "consumable:unerring-grenade",
+          "domain": "attack",
+          "option": "self:item-active:unerring-grenade",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "move",
+          "resourceCost": { "poolTag": "qty:unerring-grenade", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "unerring-grenade-enh",
+          "label": "Unerring Grenade (+1 Enhancement)",
+          "sourceTag": "consumable:unerring-grenade",
+          "selector": ["ranged-attack", "ranged-damage"],
+          "value": 1,
+          "bonusType": "enhancement",
+          "predicate": ["self:item-active:unerring-grenade"],
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        },
+        {
+          "key": "DamageDice",
+          "id": "unerring-grenade-bludgeon",
+          "label": "Unerring Grenade (Bludgeoning)",
+          "sourceTag": "consumable:unerring-grenade",
+          "selector": "ranged-damage",
+          "diceNumber": 2,
+          "dieSize": "d6",
+          "damageType": "bludgeoning",
+          "category": "weapon-base",
+          "multiplyOnCrit": false,
+          "predicate": ["self:item-active:unerring-grenade"],
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        },
+        {
+          "key": "DamageDice",
+          "id": "unerring-grenade-fire",
+          "label": "Unerring Grenade (Fire)",
+          "sourceTag": "consumable:unerring-grenade",
+          "selector": "ranged-damage",
+          "diceNumber": 1,
+          "dieSize": "d6",
+          "damageType": "fire",
+          "category": "elemental",
+          "multiplyOnCrit": false,
+          "predicate": ["self:item-active:unerring-grenade"],
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 107, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "lzupxmcxhslzyiyj",
+      "name": "Smokestick",
+      "uuid": "Compendium.pf1-next.items.lzupxmcxhslzyiyj",
+      "consumableKind": "alchemical",
+      "priceGp": 20,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "smokestick-toggle",
+          "label": "Smokestick (10-ft Smoke Cube)",
+          "sourceTag": "consumable:smokestick",
+          "domain": "all",
+          "option": "self:item-active:smokestick",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:smokestick", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 158, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "antkhgbaltnwhkcp",
+      "name": "Smoke Pellet",
+      "uuid": "Compendium.pf1-next.items.antkhgbaltnwhkcp",
+      "consumableKind": "alchemical",
+      "priceGp": 25,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "smoke-pellet-toggle",
+          "label": "Smoke Pellet (5-ft Smoke Cloud, 1 round)",
+          "sourceTag": "consumable:smoke-pellet",
+          "domain": "all",
+          "option": "self:item-active:smoke-pellet",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:smoke-pellet", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 103, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "wsscyfbrjmgsvxlr",
+      "name": "Sunrod",
+      "uuid": "Compendium.pf1-next.items.wsscyfbrjmgsvxlr",
+      "consumableKind": "alchemical",
+      "priceGp": 2,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "sunrod-toggle",
+          "label": "Sunrod (30-ft Normal Light, 6 hours)",
+          "sourceTag": "consumable:sunrod",
+          "domain": "all",
+          "option": "self:item-active:sunrod",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:sunrod", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 158, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "bvtdtkfrvjesnawz",
+      "name": "Moonrod",
+      "uuid": "Compendium.pf1-next.items.bvtdtkfrvjesnawz",
+      "consumableKind": "alchemical",
+      "priceGp": 10,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "moonrod-toggle",
+          "label": "Moonrod (30-ft Dim Light)",
+          "sourceTag": "consumable:moonrod",
+          "domain": "all",
+          "option": "self:item-active:moonrod",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:moonrod", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 104, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "xgsctzhsqstfyqrw",
+      "name": "Darkflare",
+      "uuid": "Compendium.pf1-next.items.xgsctzhsqstfyqrw",
+      "consumableKind": "alchemical",
+      "priceGp": 1,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "darkflare-toggle",
+          "label": "Darkflare (Suppress Darkvision)",
+          "sourceTag": "consumable:darkflare",
+          "domain": "all",
+          "option": "self:item-active:darkflare",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:darkflare", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 103, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "tdocjgyuereurcno",
+      "name": "Tindertwig",
+      "uuid": "Compendium.pf1-next.items.tdocjgyuereurcno",
+      "consumableKind": "alchemical",
+      "priceGp": 1,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "tindertwig-toggle",
+          "label": "Tindertwig (Strike Flame, Move Action)",
+          "sourceTag": "consumable:tindertwig",
+          "domain": "all",
+          "option": "self:item-active:tindertwig",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "move",
+          "resourceCost": { "poolTag": "qty:tindertwig", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 158, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "xjfbxyldsnrkffpt",
+      "name": "Repellent, Vermin",
+      "uuid": "Compendium.pf1-next.items.xjfbxyldsnrkffpt",
+      "consumableKind": "alchemical",
+      "priceGp": 5,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "vermin-repellent-toggle",
+          "label": "Vermin Repellent (4 hours)",
+          "sourceTag": "consumable:vermin-repellent",
+          "domain": "all",
+          "option": "self:item-active:vermin-repellent",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:vermin-repellent", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 103, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "Vj6dDCcXeZla58sw",
+      "name": "Weapon Blanch",
+      "uuid": "Compendium.pf1-next.items.Vj6dDCcXeZla58sw",
+      "consumableKind": "alchemical",
+      "priceGp": 100,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "weapon-blanch-toggle",
+          "label": "Weapon Blanch (1 Hit / 10 Ammo)",
+          "sourceTag": "consumable:weapon-blanch",
+          "domain": "attack",
+          "option": "self:item-active:weapon-blanch",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "suboptions": [
+            { "value": "alchemicalSilver", "label": "Alchemical Silver (5 gp)" },
+            { "value": "coldIron", "label": "Cold Iron (20 gp)" },
+            { "value": "adamantine", "label": "Adamantine (100 gp)" },
+            { "value": "ghostSalt", "label": "Ghost Salt (200 gp)" }
+          ],
+          "resourceCost": { "poolTag": "qty:weapon-blanch", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 103, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "p3A1lmYFPjbujRzw",
+      "name": "Silversheen",
+      "uuid": "Compendium.pf1-next.items.p3A1lmYFPjbujRzw",
+      "consumableKind": "oil",
+      "priceGp": 250,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "silversheen-toggle",
+          "label": "Silversheen (Counts as Alchemical Silver, 1 hr)",
+          "sourceTag": "consumable:silversheen",
+          "domain": "attack",
+          "option": "self:item-active:silversheen",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:silversheen", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 530, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "uxshuaszlopzctha",
+      "name": "Bladeguard",
+      "uuid": "Compendium.pf1-next.items.uxshuaszlopzctha",
+      "consumableKind": "alchemical",
+      "priceGp": 40,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "bladeguard-toggle",
+          "label": "Bladeguard (Immune to Acid/Rust, 24 hr)",
+          "sourceTag": "consumable:bladeguard",
+          "domain": "all",
+          "option": "self:item-active:bladeguard",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:bladeguard", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 103, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "cegkskqzbdwnqwez",
+      "name": "Exemplar weapon salve",
+      "uuid": "Compendium.pf1-next.items.cegkskqzbdwnqwez",
+      "consumableKind": "alchemical",
+      "priceGp": 350,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "exemplar-salve-toggle",
+          "label": "Exemplar Weapon Salve (Masterwork)",
+          "sourceTag": "consumable:exemplar-weapon-salve",
+          "domain": "attack",
+          "option": "self:item-active:exemplar-weapon-salve",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:exemplar-weapon-salve", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Dirty Tactics Toolbox", "page": 20, "originalBookVerified": false }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "exemplar-salve-mwk",
+          "label": "Exemplar Weapon Salve (Masterwork Attack)",
+          "sourceTag": "consumable:exemplar-weapon-salve",
+          "selector": "melee-attack",
+          "value": 1,
+          "bonusType": "enhancement",
+          "predicate": ["self:item-active:exemplar-weapon-salve"],
+          "citation": { "book": "Pathfinder RPG Dirty Tactics Toolbox", "page": 20, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "sjnuvlnhhecnotky",
+      "name": "Alchemical Glue",
+      "uuid": "Compendium.pf1-next.items.sjnuvlnhhecnotky",
+      "consumableKind": "alchemical",
+      "priceGp": 20,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "alchemical-glue-toggle",
+          "label": "Alchemical Glue (Apply)",
+          "sourceTag": "consumable:alchemical-glue",
+          "domain": "all",
+          "option": "self:item-active:alchemical-glue",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:alchemical-glue", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 100, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "ytghtcmxpllctzkj",
+      "name": "Alchemical Solvent",
+      "uuid": "Compendium.pf1-next.items.ytghtcmxpllctzkj",
+      "consumableKind": "alchemical",
+      "priceGp": 20,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "alchemical-solvent-toggle",
+          "label": "Alchemical Solvent (Dissolve Adhesive)",
+          "sourceTag": "consumable:alchemical-solvent",
+          "domain": "all",
+          "option": "self:item-active:alchemical-solvent",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:alchemical-solvent", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Equipment", "page": 100, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "dycegcdbemfgwphs",
+      "name": "Paste, Blackfingers",
+      "uuid": "Compendium.pf1-next.items.dycegcdbemfgwphs",
+      "consumableKind": "alchemical",
+      "priceGp": 50,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "blackfingers-paste-toggle",
+          "label": "Blackfingers Paste (Poison Use, 1d6 hr)",
+          "sourceTag": "consumable:blackfingers-paste",
+          "domain": "all",
+          "option": "self:item-active:blackfingers-paste",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:blackfingers-paste", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Adventurer's Armory", "page": 19, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "z1Wf1DqtJQoVzbI9",
+      "name": "Seishinru, Spirit Elixir",
+      "uuid": "Compendium.pf1-next.items.z1Wf1DqtJQoVzbI9",
+      "consumableKind": "elixir",
+      "priceGp": 5500,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "seishinru-elixir-toggle",
+          "label": "Seishinru, Spirit Elixir (Roll 2d20 Take Higher, 10 rounds)",
+          "sourceTag": "consumable:seishinru-spirit-elixir",
+          "domain": "all",
+          "option": "self:item-active:seishinru-spirit-elixir",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:seishinru-spirit-elixir", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder Adventure Path #54", "page": 61, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "LhK9F6eKvWKfwQyw",
+      "name": "Ghost Powder",
+      "uuid": "Compendium.pf1-next.items.LhK9F6eKvWKfwQyw",
+      "consumableKind": "alchemical",
+      "priceGp": 1400,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ghost-powder-toggle",
+          "label": "Ghost Powder (50-ft Spirit Barrier)",
+          "sourceTag": "consumable:ghost-powder",
+          "domain": "all",
+          "option": "self:item-active:ghost-powder",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:ghost-powder", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Occult Adventures", "page": 258, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "ebSIq9mjwO3V8AQh",
+      "name": "Incense of Open Thoughts",
+      "uuid": "Compendium.pf1-next.items.ebSIq9mjwO3V8AQh",
+      "consumableKind": "alchemical",
+      "priceGp": 2800,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "incense-open-thoughts-toggle",
+          "label": "Incense of Open Thoughts (Telepathy Cloud)",
+          "sourceTag": "consumable:incense-of-open-thoughts",
+          "domain": "all",
+          "option": "self:item-active:incense-of-open-thoughts",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "qty:incense-of-open-thoughts", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Occult Adventures", "page": 259, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "75BtLXILwFjnYiej",
+      "name": "Staff of Healing",
+      "uuid": "Compendium.pf1-next.items.75BtLXILwFjnYiej",
+      "consumableKind": "staff",
+      "priceGp": 29600,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "staff-of-healing-toggle",
+          "label": "Staff of Healing (CL 8 / Wielder CL & DC)",
+          "sourceTag": "consumable:staff-of-healing",
+          "domain": "all",
+          "option": "self:item-active:staff-of-healing",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "resourceCost": { "poolTag": "charges:staff-of-healing", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Core Rulebook", "page": 494, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "N9hOIkIXM7BbjQNU",
+      "name": "Furious Metamagic Rod, Lesser",
+      "uuid": "Compendium.pf1-next.items.N9hOIkIXM7BbjQNU",
+      "consumableKind": "metamagic-rod",
+      "priceGp": 3000,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "furious-rod-lesser-toggle",
+          "label": "Furious Metamagic Rod, Lesser (SL <= 3, 3/day)",
+          "sourceTag": "consumable:furious-metamagic-rod-lesser",
+          "domain": "all",
+          "option": "self:item-active:furious-metamagic-rod-lesser",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "resourceCost": { "poolTag": "uses:furious-metamagic-rod-lesser", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Ultimate Wilderness", "page": 253, "originalBookVerified": false }
+        }
+      ]
+    },
+    {
+      "id": "nQWPtu5SMMxEmeOK",
+      "name": "Logical Metamagic Rod, Lesser",
+      "uuid": "Compendium.pf1-next.items.nQWPtu5SMMxEmeOK",
+      "consumableKind": "metamagic-rod",
+      "priceGp": 3000,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "logical-rod-lesser-toggle",
+          "label": "Logical Metamagic Rod, Lesser (SL <= 3, 3/day)",
+          "sourceTag": "consumable:logical-metamagic-rod-lesser",
+          "domain": "all",
+          "option": "self:item-active:logical-metamagic-rod-lesser",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "resourceCost": { "poolTag": "uses:logical-metamagic-rod-lesser", "amount": 1, "per": "use" },
+          "citation": { "book": "Pathfinder RPG Occult Adventures", "page": 254, "originalBookVerified": false }
+        }
+      ]
+    }
+  ]
+}

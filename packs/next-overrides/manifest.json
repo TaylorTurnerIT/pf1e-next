@@ -15,8 +15,12 @@
     "archetypes": 67,
     "classAbilities": 1971,
     "classAbilityCuratedApplied": 72,
+    "equipmentCatalogEntries": 2260,
+    "curatedEquipmentOverlayRules": 65,
+    "curatedConsumables": 59,
+    "curatedConsumableRules": 106,
     "eitrFeatsCovered": 187,
-    "totalValidatedRuleElements": 17467,
+    "totalValidatedRuleElements": 17638,
     "invalidRuleElements": 0,
     "danglingLegacyPf1Uuids": 0,
     "curatedOverridesApplied": 111
@@ -27,6 +31,9 @@
     },
     "compiled_class_abilities.json": {
       "bytes": 2098599
+    },
+    "compiled_equipment_catalog.json": {
+      "bytes": 2084531
     },
     "compiled_feats_prereqs.json": {
       "bytes": 902305
@@ -39,6 +46,9 @@
     },
     "compiled_trait_rules.json": {
       "bytes": 1233513
+    },
+    "curated_consumables.json": {
+      "bytes": 77779
     },
     "eitr_2021_overrides.json": {
       "bytes": 41182

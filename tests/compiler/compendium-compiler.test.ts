@@ -36,12 +36,14 @@ import {
   type CompiledArchetypeRulesPack,
   type CompiledClassAbilitiesPack,
   type CompiledEitrOverridesManifest,
+  type CompiledEquipmentCatalogPack,
   type CompiledFeatsPrereqsPack,
   type CompiledItemRulesPack,
   type CompiledOverridesManifest,
   type CompiledRuleIndexBundle,
   type CompiledSpellEffectLinksPack,
   type CompiledTraitRulesPack,
+  type CuratedConsumablesPack,
   type FetchLike,
 } from "../../module/rules/compiled-index";
 
@@ -102,6 +104,8 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
   let traitsPack: CompiledTraitRulesPack;
   let archetypesPack: CompiledArchetypeRulesPack;
   let classAbilitiesPack: CompiledClassAbilitiesPack;
+  let equipmentCatalogPack: CompiledEquipmentCatalogPack;
+  let curatedConsumablesPack: CuratedConsumablesPack;
   let eitrPack: CompiledEitrOverridesManifest;
   let manifest: CompiledOverridesManifest;
   let coverageReport: Record<string, any>;
@@ -127,6 +131,12 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
     classAbilitiesPack = readJson<CompiledClassAbilitiesPack>(
       path.join(OVERRIDES_DIR, COMPILED_PACK_FILENAMES.classAbilities),
     );
+    equipmentCatalogPack = readJson<CompiledEquipmentCatalogPack>(
+      path.join(OVERRIDES_DIR, COMPILED_PACK_FILENAMES.equipmentCatalog),
+    );
+    curatedConsumablesPack = readJson<CuratedConsumablesPack>(
+      path.join(OVERRIDES_DIR, COMPILED_PACK_FILENAMES.curatedConsumables),
+    );
     eitrPack = readJson<CompiledEitrOverridesManifest>(
       path.join(OVERRIDES_DIR, COMPILED_PACK_FILENAMES.eitrOverrides),
     );
@@ -142,6 +152,8 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       traitRules: traitsPack,
       archetypeRules: archetypesPack,
       classAbilities: classAbilitiesPack,
+      equipmentCatalog: equipmentCatalogPack,
+      curatedConsumables: curatedConsumablesPack,
       eitrOverrides: eitrPack,
       manifest,
     };
@@ -157,6 +169,8 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       [COMPILED_PACK_FILENAMES.traitRules, traitsPack],
       [COMPILED_PACK_FILENAMES.archetypeRules, archetypesPack],
       [COMPILED_PACK_FILENAMES.classAbilities, classAbilitiesPack],
+      [COMPILED_PACK_FILENAMES.equipmentCatalog, equipmentCatalogPack],
+      [COMPILED_PACK_FILENAMES.curatedConsumables, curatedConsumablesPack],
       [COMPILED_PACK_FILENAMES.eitrOverrides, eitrPack],
     ];
 
@@ -195,6 +209,8 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       traitsPack,
       archetypesPack,
       classAbilitiesPack,
+      equipmentCatalogPack,
+      curatedConsumablesPack,
       eitrPack,
       manifest,
     };
@@ -208,6 +224,8 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
     expect(traitsPack.original_book_verified).toBe(false);
     expect(archetypesPack.original_book_verified).toBe(false);
     expect(classAbilitiesPack.original_book_verified).toBe(false);
+    expect(equipmentCatalogPack.original_book_verified).toBe(false);
+    expect(curatedConsumablesPack.original_book_verified).toBe(false);
     expect(eitrPack.original_book_verified).toBe(false);
     expect(manifest.original_book_verified).toBe(false);
     expect(coverageReport.original_book_verified).toBe(false);
@@ -510,10 +528,18 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       "systems/pf1-next/packs/next-overrides",
       mockFetch,
     );
-    expect(fetchedUrls).toHaveLength(8);
+    expect(fetchedUrls).toHaveLength(10);
     expect(fetchedUrls[0]).toContain("systems/pf1-next/packs/next-overrides/");
     expect(loadedFromUrl.getStats().archetypeCount).toBe(67);
     expect(loadedFromUrl.getStats().classAbilityCount).toBe(classAbilitiesPack.compiledCount);
+    expect(loadedFromUrl.getStats().equipmentCatalogCount).toBe(
+      equipmentCatalogPack.weapons.length
+        + equipmentCatalogPack.ammo.length
+        + equipmentCatalogPack.armors.length
+        + equipmentCatalogPack.shields.length
+        + equipmentCatalogPack.items.length,
+    );
+    expect(loadedFromUrl.getStats().curatedConsumableCount).toBe(curatedConsumablesPack.consumables.length);
     expect(loadedFromUrl.getEitrOverrides()?.totalFeatsCovered).toBe(187);
 
     // Cleanly restores default singleton state

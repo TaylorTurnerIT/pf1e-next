@@ -43,6 +43,8 @@ export const COMPILED_PACK_FILENAMES = Object.freeze({
   traitRules: "compiled_trait_rules.json",
   archetypeRules: "compiled_archetype_rules.json",
   classAbilities: "compiled_class_abilities.json",
+  equipmentCatalog: "compiled_equipment_catalog.json",
+  curatedConsumables: "curated_consumables.json",
   eitrOverrides: "eitr_2021_overrides.json",
   manifest: "manifest.json",
 } as const);
@@ -287,6 +289,90 @@ export interface CompiledOverridesManifest {
   readonly files: Readonly<Record<string, { readonly bytes: number }>>;
 }
 
+export interface CompiledEquipmentMaterialRef {
+  readonly normal: string | null;
+  readonly addon: readonly string[];
+}
+
+export interface CompiledEquipmentEntry {
+  readonly id: string;
+  readonly name: string;
+  readonly tag: string;
+  readonly pack: string;
+  readonly itemType: string;
+  readonly subType: string | null;
+  readonly equipmentSubtype: string | null;
+  readonly uuid: string;
+  readonly price: number | null;
+  readonly priceUnit: string | null;
+  readonly weight: number | null;
+  readonly hp: number | null;
+  readonly hardness: number | null;
+  readonly masterwork: boolean;
+  readonly enh: number | null;
+  readonly material: CompiledEquipmentMaterialRef;
+  readonly weaponGroups: readonly string[];
+  readonly weaponProperties: readonly string[];
+  readonly damageFormula: string | null;
+  readonly damageTypes: readonly string[];
+  readonly critRange: number | null;
+  readonly critMultiplier: number | null;
+  readonly armorAc: number | null;
+  readonly armorAcp: number | null;
+  readonly armorMaxDex: number | null;
+  readonly armorAsf: number | null;
+  readonly equipmentSlot: string | null;
+  readonly auraSchool: string | null;
+  readonly cl: number | null;
+  readonly original_book_verified: false;
+}
+
+export interface CuratedEquipmentOverlayEntry {
+  readonly id: string;
+  readonly name: string;
+  readonly original_book_verified: false;
+  readonly rules: readonly PF1RuleElementSource[];
+  readonly [key: string]: unknown;
+}
+
+export interface CompiledEquipmentCatalogOverlays {
+  readonly schemaVersion: string;
+  readonly original_book_verified: false;
+  readonly specialMaterials: Readonly<Record<string, CuratedEquipmentOverlayEntry>>;
+  readonly weaponEnchantments: Readonly<Record<string, CuratedEquipmentOverlayEntry>>;
+  readonly armorShieldEnchantments: Readonly<Record<string, CuratedEquipmentOverlayEntry>>;
+}
+
+export interface CompiledEquipmentCatalogPack {
+  readonly schemaVersion: string;
+  readonly description?: string;
+  readonly original_book_verified: false;
+  readonly counts: Readonly<Record<string, number>>;
+  readonly weapons: readonly CompiledEquipmentEntry[];
+  readonly ammo: readonly CompiledEquipmentEntry[];
+  readonly armors: readonly CompiledEquipmentEntry[];
+  readonly shields: readonly CompiledEquipmentEntry[];
+  readonly items: readonly CompiledEquipmentEntry[];
+  readonly curatedOverlays: CompiledEquipmentCatalogOverlays;
+}
+
+export interface CuratedConsumableEntry {
+  readonly id: string;
+  readonly name: string;
+  readonly uuid: string;
+  readonly consumableKind: string;
+  readonly priceGp?: number;
+  readonly original_book_verified: false;
+  readonly rules: readonly PF1RuleElementSource[];
+}
+
+export interface CuratedConsumablesPack {
+  readonly schemaVersion: string;
+  readonly description?: string;
+  readonly original_book_verified: false;
+  readonly consumables: readonly CuratedConsumableEntry[];
+}
+
 export interface CompiledRuleIndexBundle {
   readonly featsPrereqs?: CompiledFeatsPrereqsPack;
   readonly spellEffectLinks?: CompiledSpellEffectLinksPack;
@@ -294,6 +380,8 @@ export interface CompiledRuleIndexBundle {
   readonly traitRules?: CompiledTraitRulesPack;
   readonly archetypeRules?: CompiledArchetypeRulesPack;
   readonly classAbilities?: CompiledClassAbilitiesPack;
+  readonly equipmentCatalog?: CompiledEquipmentCatalogPack;
+  readonly curatedConsumables?: CuratedConsumablesPack;
   readonly eitrOverrides?: CompiledEitrOverridesManifest;
   readonly manifest?: CompiledOverridesManifest;
 }
@@ -312,6 +400,8 @@ export interface CompiledRuleIndexStats {
   readonly racialTraitEntryCount: number;
   readonly archetypeCount: number;
   readonly classAbilityCount: number;
+  readonly equipmentCatalogCount: number;
+  readonly curatedConsumableCount: number;
   readonly eitrFeatsCovered: number;
   readonly original_book_verified: false;
 }
@@ -353,6 +443,21 @@ function normalizeUuidKey(raw: string): string {
     return `Compendium.pf1-next.${trimmed.slice("Compendium.pf1.".length)}`;
   }
   return trimmed;
+}
+
+function expandCompendiumUuidAliases(raw: string): readonly string[] {
+  const norm = normalizeUuidKey(raw);
+  const aliases = [norm];
+  const fourSeg = /^(Compendium\.pf1-next\.[^.]+)\.Item\.([^.]+)$/.exec(norm);
+  if (fourSeg) {
+    aliases.push(`${fourSeg[1]}.${fourSeg[2]}`);
+    return aliases;
+  }
+  const threeSeg = /^(Compendium\.pf1-next\.[^.]+)\.([^.]+)$/.exec(norm);
+  if (threeSeg) {
+    aliases.push(`${threeSeg[1]}.Item.${threeSeg[2]}`);
+  }
+  return aliases;
 }
 
 /**
@@ -421,6 +526,19 @@ export class CompiledRuleIndex {
   private readonly classAbilityByTag = new Map<string, CompiledClassAbilityEntry>();
   private readonly classAbilityByNormName = new Map<string, CompiledClassAbilityEntry>();
   private readonly classAbilityByUuid = new Map<string, CompiledClassAbilityEntry>();
+
+  private readonly allEquipmentEntries: readonly CompiledEquipmentEntry[];
+  private readonly equipmentById = new Map<string, CompiledEquipmentEntry>();
+  private readonly equipmentByTag = new Map<string, CompiledEquipmentEntry>();
+  private readonly equipmentByNormName = new Map<string, CompiledEquipmentEntry>();
+  private readonly equipmentByUuid = new Map<string, CompiledEquipmentEntry>();
+  private readonly curatedOverlayById = new Map<string, CuratedEquipmentOverlayEntry>();
+  private readonly curatedOverlayByNormName = new Map<string, CuratedEquipmentOverlayEntry>();
+
+  private readonly allCuratedConsumables: readonly CuratedConsumableEntry[];
+  private readonly consumableById = new Map<string, CuratedConsumableEntry>();
+  private readonly consumableByNormName = new Map<string, CuratedConsumableEntry>();
+  private readonly consumableByUuid = new Map<string, CuratedConsumableEntry>();
 
   private readonly eitrRemovedSet = new Set<string>();
   private readonly eitrWeaponGroupByFeatId = new Map<string, CompiledEitrWeaponGroupUpgrade>();
@@ -548,6 +666,80 @@ export class CompiledRuleIndex {
       }
     }
 
+    // 5C. Index Equipment Catalog & Curated Material/Enchantment Overlays
+    const eqPack = bundle.equipmentCatalog;
+    const eqEntries: CompiledEquipmentEntry[] = eqPack
+      ? [
+          ...(eqPack.weapons ?? []),
+          ...(eqPack.ammo ?? []),
+          ...(eqPack.armors ?? []),
+          ...(eqPack.shields ?? []),
+          ...(eqPack.items ?? []),
+        ]
+      : [];
+    this.allEquipmentEntries = eqEntries;
+    for (let i = 0; i < eqEntries.length; i += 1) {
+      const eq = eqEntries[i]!;
+      this.equipmentById.set(normalizeEntityId(eq.id), eq);
+      if (eq.tag) {
+        const tagKey = normalizeEntityId(eq.tag);
+        if (!this.equipmentByTag.has(tagKey)) {
+          this.equipmentByTag.set(tagKey, eq);
+        }
+      }
+      if (eq.uuid) {
+        for (const alias of expandCompendiumUuidAliases(eq.uuid)) {
+          if (!this.equipmentByUuid.has(alias)) {
+            this.equipmentByUuid.set(alias, eq);
+          }
+        }
+      }
+      const nn = normalizeLookupName(eq.name);
+      if (nn && !this.equipmentByNormName.has(nn)) {
+        this.equipmentByNormName.set(nn, eq);
+      }
+    }
+    if (eqPack?.curatedOverlays) {
+      const groups = [
+        eqPack.curatedOverlays.specialMaterials,
+        eqPack.curatedOverlays.weaponEnchantments,
+        eqPack.curatedOverlays.armorShieldEnchantments,
+      ];
+      for (const group of groups) {
+        if (!group) continue;
+        for (const [key, entry] of Object.entries(group)) {
+          this.curatedOverlayById.set(key, entry);
+          this.curatedOverlayById.set(normalizeEntityId(key), entry);
+          if (entry.id) {
+            this.curatedOverlayById.set(entry.id, entry);
+            this.curatedOverlayById.set(normalizeEntityId(entry.id), entry);
+          }
+          const nn = normalizeLookupName(entry.name);
+          if (nn && !this.curatedOverlayByNormName.has(nn)) {
+            this.curatedOverlayByNormName.set(nn, entry);
+          }
+        }
+      }
+    }
+
+    // 5D. Index Curated Consumables
+    this.allCuratedConsumables = bundle.curatedConsumables?.consumables ?? [];
+    for (let i = 0; i < this.allCuratedConsumables.length; i += 1) {
+      const cons = this.allCuratedConsumables[i]!;
+      this.consumableById.set(normalizeEntityId(cons.id), cons);
+      if (cons.uuid) {
+        for (const alias of expandCompendiumUuidAliases(cons.uuid)) {
+          if (!this.consumableByUuid.has(alias)) {
+            this.consumableByUuid.set(alias, cons);
+          }
+        }
+      }
+      const nn = normalizeLookupName(cons.name);
+      if (nn && !this.consumableByNormName.has(nn)) {
+        this.consumableByNormName.set(nn, cons);
+      }
+    }
+
     // 6. Index EitR 2021 Overrides
     if (this.eitrOverrides) {
       for (const rem of this.eitrOverrides.removedFeats) {
@@ -572,6 +764,8 @@ export class CompiledRuleIndex {
       racialTraitEntryCount: this.allRacialTraits.length,
       archetypeCount: this.allArchetypes.length,
       classAbilityCount: this.allClassAbilities.length,
+      equipmentCatalogCount: this.allEquipmentEntries.length,
+      curatedConsumableCount: this.allCuratedConsumables.length,
       eitrFeatsCovered: this.eitrOverrides?.totalFeatsCovered ?? 0,
       original_book_verified: false,
     };
@@ -672,6 +866,46 @@ export class CompiledRuleIndex {
     return this.allClassAbilities;
   }
 
+  getCompiledEquipmentEntry(idOrTagOrNameOrUuid: string): CompiledEquipmentEntry | undefined {
+    if (!idOrTagOrNameOrUuid || !idOrTagOrNameOrUuid.trim()) return undefined;
+    const raw = idOrTagOrNameOrUuid.trim();
+    if (raw.startsWith("Compendium.")) {
+      return this.equipmentByUuid.get(normalizeUuidKey(raw));
+    }
+    const idKey = normalizeEntityId(raw);
+    return (
+      this.equipmentById.get(idKey)
+      ?? this.equipmentByTag.get(idKey)
+      ?? this.equipmentByNormName.get(normalizeLookupName(raw))
+    );
+  }
+
+  getCuratedEquipmentOverlay(idOrName: string): CuratedEquipmentOverlayEntry | undefined {
+    if (!idOrName || !idOrName.trim()) return undefined;
+    const raw = idOrName.trim();
+    return (
+      this.curatedOverlayById.get(raw)
+      ?? this.curatedOverlayById.get(normalizeEntityId(raw))
+      ?? this.curatedOverlayByNormName.get(normalizeLookupName(raw))
+    );
+  }
+
+  getCuratedConsumable(idOrNameOrUuid: string): CuratedConsumableEntry | undefined {
+    if (!idOrNameOrUuid || !idOrNameOrUuid.trim()) return undefined;
+    const raw = idOrNameOrUuid.trim();
+    if (raw.startsWith("Compendium.")) {
+      return this.consumableByUuid.get(normalizeUuidKey(raw));
+    }
+    return (
+      this.consumableById.get(normalizeEntityId(raw))
+      ?? this.consumableByNormName.get(normalizeLookupName(raw))
+    );
+  }
+
+  getAllCuratedConsumables(): readonly CuratedConsumableEntry[] {
+    return this.allCuratedConsumables;
+  }
+
   getCompiledItemEntry(idOrNameOrUuid: string): CompiledItemRuleEntry | undefined {
     if (!idOrNameOrUuid || !idOrNameOrUuid.trim()) return undefined;
     const raw = idOrNameOrUuid.trim();
@@ -756,6 +990,8 @@ export async function loadCompiledRuleIndex(
     traitRules,
     archetypeRules,
     classAbilities,
+    equipmentCatalog,
+    curatedConsumables,
     eitrOverrides,
     manifest,
   ] = await Promise.all([
@@ -766,6 +1002,12 @@ export async function loadCompiledRuleIndex(
     loader(COMPILED_PACK_FILENAMES.archetypeRules),
     Promise.resolve()
       .then(() => loader(COMPILED_PACK_FILENAMES.classAbilities))
+      .catch(() => undefined),
+    Promise.resolve()
+      .then(() => loader(COMPILED_PACK_FILENAMES.equipmentCatalog))
+      .catch(() => undefined),
+    Promise.resolve()
+      .then(() => loader(COMPILED_PACK_FILENAMES.curatedConsumables))
       .catch(() => undefined),
     loader(COMPILED_PACK_FILENAMES.eitrOverrides),
     loader(COMPILED_PACK_FILENAMES.manifest),
@@ -778,6 +1020,8 @@ export async function loadCompiledRuleIndex(
     traitRules: traitRules as CompiledTraitRulesPack,
     archetypeRules: archetypeRules as CompiledArchetypeRulesPack,
     ...(classAbilities !== undefined ? { classAbilities: classAbilities as CompiledClassAbilitiesPack } : {}),
+    ...(equipmentCatalog !== undefined ? { equipmentCatalog: equipmentCatalog as CompiledEquipmentCatalogPack } : {}),
+    ...(curatedConsumables !== undefined ? { curatedConsumables: curatedConsumables as CuratedConsumablesPack } : {}),
     eitrOverrides: eitrOverrides as CompiledEitrOverridesManifest,
     manifest: manifest as CompiledOverridesManifest,
   });
@@ -918,6 +1162,33 @@ export function getAllCompiledClassAbilities(
   index: CompiledRuleIndex = defaultCompiledRuleIndex,
 ): readonly CompiledClassAbilityEntry[] {
   return index.getAllCompiledClassAbilities();
+}
+
+export function getCompiledEquipmentEntry(
+  idOrTagOrNameOrUuid: string,
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): CompiledEquipmentEntry | undefined {
+  return index.getCompiledEquipmentEntry(idOrTagOrNameOrUuid);
+}
+
+export function getCuratedEquipmentOverlay(
+  idOrName: string,
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): CuratedEquipmentOverlayEntry | undefined {
+  return index.getCuratedEquipmentOverlay(idOrName);
+}
+
+export function getCuratedConsumable(
+  idOrNameOrUuid: string,
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): CuratedConsumableEntry | undefined {
+  return index.getCuratedConsumable(idOrNameOrUuid);
+}
+
+export function getAllCuratedConsumables(
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): readonly CuratedConsumableEntry[] {
+  return index.getAllCuratedConsumables();
 }
 
 export function getCompiledItemRules(

@@ -245,8 +245,10 @@ export interface DamageInstanceSpec {
    * - `precision`, `elemental`, `energy`, `vital-strike`, `bleed` are NEVER multiplied (`false`).
    */
   readonly multiplyOnCrit?: boolean;
-  /** For `crit-burst` (e.g., Flaming Burst): scales dice `(critMultiplier - 1)` times (default `true`). */
+  /** For `crit-burst` (e.g., Flaming Burst): scales dice `(critMultiplier - 1)` times capped at 3 (default `true`). */
   readonly scaleWithCritMultiplier?: boolean;
+  /** True when this damage component deals nonlethal damage (e.g., Merciful weapon or unarmed). */
+  readonly nonlethal?: boolean;
   /** Overrides object halving when true (e.g., acid/sonic vs objects). */
   readonly fullDamageToObjects?: boolean;
   /** Optional Stage-5 predicate gating this damage component. */
@@ -314,6 +316,8 @@ export interface RolledDamageAuditLine {
   readonly finalAmount: number;
   readonly isPrecision: boolean;
   readonly isCritBonus: boolean;
+  /** True when this rolled line deals nonlethal damage (e.g., Merciful weapon or unarmed). */
+  readonly nonlethal?: boolean;
   /** Optional per-part Ghost Touch flag for mixed Clustered Shots parity on Apply. */
   readonly partGhostTouch?: boolean;
   /** Optional per-part magical flag for mixed Clustered Shots parity on Apply. */
@@ -381,6 +385,8 @@ export interface DamageCardView {
 export interface DamageApplicationResult {
   readonly totalRawDamage: number;
   readonly finalHpDamage: number;
+  /** Total post-defense nonlethal damage included in `finalHpDamage` (0 when none). */
+  readonly nonlethalDamage?: number;
   readonly isCritical: boolean;
   readonly critMultiplier: number;
   readonly clustered: boolean;
@@ -557,7 +563,38 @@ interface RolledPartEntry {
   readonly formula: string | null;
   readonly rolls: readonly number[];
   readonly flatBonus: number;
+  readonly nonlethal?: boolean;
+  readonly originalRawAmount?: number;
   readonly preDefenseNotes: readonly string[];
+}
+
+function applyNonlethalImmunity(
+  entries: readonly RolledPartEntry[],
+  targetDefense: TargetDefenseProfile,
+): RolledPartEntry[] {
+  const immuneToNonlethal = (targetDefense.energyImmunity ?? []).some(
+    (trait) => normalizeDamageTrait(trait) === "nonlethal",
+  );
+  if (!immuneToNonlethal) {
+    return [...entries];
+  }
+  return entries.map((entry) => {
+    if (!entry.nonlethal || normalizeDamageTrait(entry.part.damageType) === "nonlethal") {
+      return entry;
+    }
+    if (entry.part.amount <= 0) {
+      return entry;
+    }
+    return {
+      ...entry,
+      originalRawAmount: entry.originalRawAmount ?? entry.part.amount,
+      part: {
+        ...entry.part,
+        amount: 0,
+      },
+      preDefenseNotes: [...entry.preDefenseNotes, "immune to nonlethal"],
+    };
+  });
 }
 
 function buildRolledPartsForHit(
@@ -611,6 +648,7 @@ function buildRolledPartsForHit(
   const prefixLabel = (base: string): string => (options.hitPrefix ? `${options.hitPrefix}: ${base}` : base);
 
   let inferredPrimaryType = options.primaryDamageType;
+  let weaponBaseNonlethal = false;
 
   for (let instIdx = 0; instIdx < instances.length; instIdx += 1) {
     const spec = instances[instIdx]!;
@@ -621,11 +659,17 @@ function buildRolledPartsForHit(
     }
 
     const normType = normalizeDamageTrait(spec.damageType);
-    if (!inferredPrimaryType && spec.category === "weapon-base") {
-      inferredPrimaryType = normType;
+    if (spec.category === "weapon-base") {
+      if (!inferredPrimaryType) {
+        inferredPrimaryType = normType;
+      }
+      if (Boolean(spec.nonlethal) || normType === "nonlethal") {
+        weaponBaseNonlethal = true;
+      }
     }
 
     const isPrecision = spec.category === "precision";
+    const isNonlethal = Boolean(spec.nonlethal) || normType === "nonlethal";
     const baseLabel = spec.label ?? (isPrecision ? "Precision" : normType);
 
     // Crit-burst dice (e.g., Flaming Burst) apply ONLY on confirmed critical hits.
@@ -634,7 +678,10 @@ function buildRolledPartsForHit(
         continue;
       }
       const burstRng = makeKeyedRng(`${instIdx}:crit-burst`);
-      const repeatCount = spec.scaleWithCritMultiplier === false ? 1 : extraCritTimes;
+      // CRB p. 469: burst bonus dice scale as ×2 -> 1d10, ×3 -> 2d10, ×4+ -> 3d10 max.
+      const repeatCount = spec.scaleWithCritMultiplier === false
+        ? 1
+        : Math.min(3, Math.max(1, critMultiplier - 1));
       const rolls: number[] = [];
       let total = 0;
       let flatTotal = 0;
@@ -673,6 +720,7 @@ function buildRolledPartsForHit(
         formula: repeatCount > 1 && formulaStr ? `${repeatCount}×(${formulaStr})` : formulaStr,
         rolls,
         flatBonus: flatTotal,
+        ...(isNonlethal ? { nonlethal: true } : {}),
         preDefenseNotes: [],
       });
       continue;
@@ -694,6 +742,7 @@ function buildRolledPartsForHit(
         formula: spec.formula?.trim() ?? null,
         rolls: [],
         flatBonus: 0,
+        ...(isNonlethal ? { nonlethal: true } : {}),
         preDefenseNotes: [options.precisionSuppressionReason ?? "precision suppressed"],
       });
       continue;
@@ -753,6 +802,7 @@ function buildRolledPartsForHit(
       formula: baseRoll.formula,
       rolls: baseRoll.rolls,
       flatBonus: baseRoll.flat,
+      ...(isNonlethal ? { nonlethal: true } : {}),
       preDefenseNotes: [],
     });
 
@@ -787,6 +837,7 @@ function buildRolledPartsForHit(
             : null,
           rolls: critRolls,
           flatBonus: critFlat,
+          ...(isNonlethal ? { nonlethal: true } : {}),
           preDefenseNotes: [],
         });
       }
@@ -833,6 +884,7 @@ function buildRolledPartsForHit(
           formula: null,
           rolls: [],
           flatBonus: baseAmt,
+          ...(weaponBaseNonlethal ? { nonlethal: true } : {}),
           preDefenseNotes: resolved.winningModifiers.map(
             (m) => `${m.sourceLabel} ${m.effectiveValue >= 0 ? "+" : ""}${m.effectiveValue}`,
           ),
@@ -851,6 +903,7 @@ function buildRolledPartsForHit(
             formula: null,
             rolls: [],
             flatBonus: critBonusAmt,
+            ...(weaponBaseNonlethal ? { nonlethal: true } : {}),
             preDefenseNotes: [],
           });
         }
@@ -909,6 +962,7 @@ function buildRolledPartsForHit(
           formula: null,
           rolls: [],
           flatBonus: amt,
+          ...(weaponBaseNonlethal ? { nonlethal: true } : {}),
           preDefenseNotes: resolved.winningModifiers.map(
             (m) => `${m.sourceLabel} ${m.effectiveValue >= 0 ? "+" : ""}${m.effectiveValue}`,
           ),
@@ -933,6 +987,7 @@ function buildRolledPartsForHit(
           formula: null,
           rolls: [],
           flatBonus: amt,
+          ...(weaponBaseNonlethal ? { nonlethal: true } : {}),
           preDefenseNotes: resolved.winningModifiers.map(
             (m) => `${m.sourceLabel} ${m.effectiveValue >= 0 ? "+" : ""}${m.effectiveValue}`,
           ),
@@ -1086,8 +1141,14 @@ export function resolveDamagePipeline(input: DamagePipelineInput): DamageApplica
     recordedDiceByKey: input.recordedDiceByKey,
   });
 
+  const filteredEntries = applyNonlethalImmunity(rolledEntries, targetDefense);
+  const rawRestoredDelta = filteredEntries.reduce(
+    (sum, entry) => sum + ((entry.originalRawAmount ?? entry.part.amount) - entry.part.amount),
+    0,
+  );
+
   const attackPayload: IncomingDamageAttack = {
-    parts: rolledEntries.map((entry) => entry.part),
+    parts: filteredEntries.map((entry) => entry.part),
     enhancementBonus: input.enhancementBonus,
     traits: input.traits,
     isActualAdamantine: input.isActualAdamantine,
@@ -1102,9 +1163,13 @@ export function resolveDamagePipeline(input: DamagePipelineInput): DamageApplica
   };
 
   const resolution = DEFAULT_RESOLVER.resolve(attackPayload, targetDefense);
+  const totalRawDamage = resolution.totalRawDamage + rawRestoredDelta;
+  const effectiveResolution: DamageResolutionResult = rawRestoredDelta > 0
+    ? { ...resolution, totalRawDamage }
+    : resolution;
   const updatedDefenseProfile = applyPoolUpdatesToDefense(targetDefense, resolution.poolUpdates);
 
-  const auditLines: RolledDamageAuditLine[] = rolledEntries.map((entry, idx) => {
+  const auditLines: RolledDamageAuditLine[] = filteredEntries.map((entry, idx) => {
     const resolvedPart = resolution.partBreakdowns[idx];
     const adjustments = [
       ...entry.preDefenseNotes,
@@ -1118,13 +1183,19 @@ export function resolveDamagePipeline(input: DamagePipelineInput): DamageApplica
       formula: entry.formula,
       rolls: entry.rolls,
       flatBonus: entry.flatBonus,
-      rawAmount: resolvedPart?.rawAmount ?? entry.part.amount,
+      rawAmount: entry.originalRawAmount ?? resolvedPart?.rawAmount ?? entry.part.amount,
       finalAmount: resolvedPart?.finalDamage ?? 0,
       isPrecision: Boolean(entry.part.isPrecision),
       isCritBonus: Boolean(entry.part.isCritBonus),
+      ...(entry.nonlethal ? { nonlethal: true } : {}),
       adjustments,
     };
   });
+
+  const nonlethalDamage = auditLines.reduce(
+    (sum, line) => sum + ((line.nonlethal || line.damageType === "nonlethal") ? line.finalAmount : 0),
+    0,
+  );
 
   const defenseAudit: DamageDefenseAudit = {
     drApplied: resolution.drApplied,
@@ -1147,14 +1218,14 @@ export function resolveDamagePipeline(input: DamagePipelineInput): DamageApplica
   const finalDisplayTypes = extractDisplayTypes(auditLines, true);
   const summary: DamageCompactSummary = {
     finalDamage: resolution.finalHpDamage,
-    rawDamage: resolution.totalRawDamage,
+    rawDamage: totalRawDamage,
     displayTypes: finalDisplayTypes,
     headline: formatDamageHeadline(resolution.finalHpDamage, finalDisplayTypes),
-    defensesModifiedDamage: resolution.finalHpDamage !== resolution.totalRawDamage,
+    defensesModifiedDamage: resolution.finalHpDamage !== totalRawDamage,
   };
 
   const { gmView, playerView } = buildViews(
-    resolution.totalRawDamage,
+    totalRawDamage,
     resolution.finalHpDamage,
     displayTypes,
     auditLines,
@@ -1163,7 +1234,7 @@ export function resolveDamagePipeline(input: DamagePipelineInput): DamageApplica
   );
 
   const breakdown: DamageResolutionBreakdown = {
-    rawTotal: resolution.totalRawDamage,
+    rawTotal: totalRawDamage,
     finalTotal: resolution.finalHpDamage,
     drBlocked: resolution.drApplied,
     energyResistBlocked: resolution.energyResistedTotal,
@@ -1172,12 +1243,13 @@ export function resolveDamagePipeline(input: DamagePipelineInput): DamageApplica
   };
 
   return {
-    totalRawDamage: resolution.totalRawDamage,
+    totalRawDamage,
     finalHpDamage: resolution.finalHpDamage,
+    nonlethalDamage,
     isCritical,
     critMultiplier,
     clustered: false,
-    resolution,
+    resolution: effectiveResolution,
     breakdown,
     summary,
     auditLines,
@@ -1298,8 +1370,13 @@ export function resolveClusteredDamagePipeline(
   }
 
   // 1. Resolve all pooled physical (+ precision) parts ONCE against DR!
+  const filteredPhysicalEntries = applyNonlethalImmunity(physicalEntries, currentDefense);
+  const physicalRawDelta = filteredPhysicalEntries.reduce(
+    (sum, entry) => sum + ((entry.originalRawAmount ?? entry.part.amount) - entry.part.amount),
+    0,
+  );
   const physicalAttack: IncomingDamageAttack = {
-    parts: physicalEntries.map((e) => e.part),
+    parts: filteredPhysicalEntries.map((e) => e.part),
     enhancementBonus: input.enhancementBonus,
     traits: input.traits,
     isActualAdamantine: input.isActualAdamantine,
@@ -1319,8 +1396,8 @@ export function resolveClusteredDamagePipeline(
   const allPartBreakdowns = [...physicalResolution.partBreakdowns];
   const allPoolUpdates: PoolUpdate[] = [...physicalResolution.poolUpdates];
 
-  for (let i = 0; i < physicalEntries.length; i += 1) {
-    const entry = physicalEntries[i]!;
+  for (let i = 0; i < filteredPhysicalEntries.length; i += 1) {
+    const entry = filteredPhysicalEntries[i]!;
     const resolvedPart = physicalResolution.partBreakdowns[i];
     allAuditLines.push({
       label: entry.part.label ?? entry.part.damageType,
@@ -1330,10 +1407,11 @@ export function resolveClusteredDamagePipeline(
       formula: entry.formula,
       rolls: entry.rolls,
       flatBonus: entry.flatBonus,
-      rawAmount: resolvedPart?.rawAmount ?? entry.part.amount,
+      rawAmount: entry.originalRawAmount ?? resolvedPart?.rawAmount ?? entry.part.amount,
       finalAmount: resolvedPart?.finalDamage ?? 0,
       isPrecision: Boolean(entry.part.isPrecision),
       isCritBonus: Boolean(entry.part.isCritBonus),
+      ...(entry.nonlethal ? { nonlethal: true } : {}),
       ...(typeof entry.part.partGhostTouch === "boolean" ? { partGhostTouch: entry.part.partGhostTouch } : {}),
       ...(typeof entry.part.partMagical === "boolean" ? { partMagical: entry.part.partMagical } : {}),
       adjustments: [...entry.preDefenseNotes, ...(resolvedPart?.notes ?? [])],
@@ -1341,7 +1419,7 @@ export function resolveClusteredDamagePipeline(
   }
 
   // 2. Resolve non-physical / energy parts individually per hit (ER applies per arrow per RAW).
-  let totalRawDamage = physicalResolution.totalRawDamage;
+  let totalRawDamage = physicalResolution.totalRawDamage + physicalRawDelta;
   let finalHpDamage = physicalResolution.finalHpDamage;
   let energyResistedTotal = physicalResolution.energyResistedTotal;
   let vulnerabilityBonusTotal = physicalResolution.vulnerabilityBonusTotal;
@@ -1353,8 +1431,13 @@ export function resolveClusteredDamagePipeline(
   let energyHitGroup = 0;
   for (const energyHit of energyHits) {
     energyHitGroup += 1;
+    const filteredEnergyEntries = applyNonlethalImmunity(energyHit.entries, currentDefense);
+    const energyRawDelta = filteredEnergyEntries.reduce(
+      (sum, entry) => sum + ((entry.originalRawAmount ?? entry.part.amount) - entry.part.amount),
+      0,
+    );
     const energyAttack: IncomingDamageAttack = {
-      parts: energyHit.entries.map((e) => e.part),
+      parts: filteredEnergyEntries.map((e) => e.part),
       enhancementBonus: energyHit.enhancementBonus ?? input.enhancementBonus,
       traits: energyHit.traits ?? input.traits,
       isActualAdamantine: energyHit.isActualAdamantine ?? input.isActualAdamantine,
@@ -1370,7 +1453,7 @@ export function resolveClusteredDamagePipeline(
     const energyRes = DEFAULT_RESOLVER.resolve(energyAttack, currentDefense);
     currentDefense = applyPoolUpdatesToDefense(currentDefense, energyRes.poolUpdates);
 
-    totalRawDamage += energyRes.totalRawDamage;
+    totalRawDamage += energyRes.totalRawDamage + energyRawDelta;
     finalHpDamage += energyRes.finalHpDamage;
     energyResistedTotal += energyRes.energyResistedTotal;
     vulnerabilityBonusTotal += energyRes.vulnerabilityBonusTotal;
@@ -1382,8 +1465,8 @@ export function resolveClusteredDamagePipeline(
     allPartBreakdowns.push(...energyRes.partBreakdowns);
     allPoolUpdates.push(...energyRes.poolUpdates);
 
-    for (let i = 0; i < energyHit.entries.length; i += 1) {
-      const entry = energyHit.entries[i]!;
+    for (let i = 0; i < filteredEnergyEntries.length; i += 1) {
+      const entry = filteredEnergyEntries[i]!;
       const resolvedPart = energyRes.partBreakdowns[i];
       allAuditLines.push({
         label: entry.part.label ?? entry.part.damageType,
@@ -1393,10 +1476,11 @@ export function resolveClusteredDamagePipeline(
         formula: entry.formula,
         rolls: entry.rolls,
         flatBonus: entry.flatBonus,
-        rawAmount: resolvedPart?.rawAmount ?? entry.part.amount,
+        rawAmount: entry.originalRawAmount ?? resolvedPart?.rawAmount ?? entry.part.amount,
         finalAmount: resolvedPart?.finalDamage ?? 0,
         isPrecision: Boolean(entry.part.isPrecision),
         isCritBonus: Boolean(entry.part.isCritBonus),
+        ...(entry.nonlethal ? { nonlethal: true } : {}),
         ...(typeof entry.part.partGhostTouch === "boolean" ? { partGhostTouch: entry.part.partGhostTouch } : {}),
         ...(typeof entry.part.partMagical === "boolean" ? { partMagical: entry.part.partMagical } : {}),
         ...(energyHit.traits !== undefined ? { hitTraits: [...energyHit.traits] } : {}),
@@ -1474,9 +1558,15 @@ export function resolveClusteredDamagePipeline(
     vulnerabilityMultiplier: combinedResolution.vulnerabilityBonusTotal > 0 ? 1.5 : 1,
   };
 
+  const clusteredNonlethalDamage = allAuditLines.reduce(
+    (sum, line) => sum + ((line.nonlethal || line.damageType === "nonlethal") ? line.finalAmount : 0),
+    0,
+  );
+
   return {
     totalRawDamage,
     finalHpDamage,
+    nonlethalDamage: clusteredNonlethalDamage,
     isCritical: anyCrit,
     critMultiplier: maxCritMultiplier,
     clustered: true,
