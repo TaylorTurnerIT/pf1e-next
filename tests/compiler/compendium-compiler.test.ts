@@ -39,6 +39,7 @@ import {
   type CompiledEquipmentCatalogPack,
   type CompiledFeatsPrereqsPack,
   type CompiledItemRulesPack,
+  type CompiledMonsterCatalogPack,
   type CompiledOverridesManifest,
   type CompiledRuleIndexBundle,
   type CompiledSpellEffectLinksPack,
@@ -108,6 +109,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
   let equipmentCatalogPack: CompiledEquipmentCatalogPack;
   let curatedConsumablesPack: CuratedConsumablesPack;
   let curatedSpellBuffsPack: CuratedSpellBuffsPack;
+  let monsterCatalogPack: CompiledMonsterCatalogPack;
   let eitrPack: CompiledEitrOverridesManifest;
   let manifest: CompiledOverridesManifest;
   let coverageReport: Record<string, any>;
@@ -142,6 +144,9 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
     curatedSpellBuffsPack = readJson<CuratedSpellBuffsPack>(
       path.join(OVERRIDES_DIR, COMPILED_PACK_FILENAMES.curatedSpellBuffs),
     );
+    monsterCatalogPack = readJson<CompiledMonsterCatalogPack>(
+      path.join(OVERRIDES_DIR, COMPILED_PACK_FILENAMES.monsterCatalog),
+    );
     eitrPack = readJson<CompiledEitrOverridesManifest>(
       path.join(OVERRIDES_DIR, COMPILED_PACK_FILENAMES.eitrOverrides),
     );
@@ -160,6 +165,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       equipmentCatalog: equipmentCatalogPack,
       curatedConsumables: curatedConsumablesPack,
       curatedSpellBuffs: curatedSpellBuffsPack,
+      monsterCatalog: monsterCatalogPack,
       eitrOverrides: eitrPack,
       manifest,
     };
@@ -178,6 +184,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       [COMPILED_PACK_FILENAMES.equipmentCatalog, equipmentCatalogPack],
       [COMPILED_PACK_FILENAMES.curatedConsumables, curatedConsumablesPack],
       [COMPILED_PACK_FILENAMES.curatedSpellBuffs, curatedSpellBuffsPack],
+      [COMPILED_PACK_FILENAMES.monsterCatalog, monsterCatalogPack],
       [COMPILED_PACK_FILENAMES.eitrOverrides, eitrPack],
     ];
 
@@ -220,6 +227,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       equipmentCatalogPack,
       curatedConsumablesPack,
       curatedSpellBuffsPack,
+      monsterCatalogPack,
       eitrPack,
       manifest,
     };
@@ -236,6 +244,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
     expect(equipmentCatalogPack.original_book_verified).toBe(false);
     expect(curatedConsumablesPack.original_book_verified).toBe(false);
     expect(curatedSpellBuffsPack.original_book_verified).toBe(false);
+    expect(monsterCatalogPack.original_book_verified).toBe(false);
     expect(eitrPack.original_book_verified).toBe(false);
     expect(manifest.original_book_verified).toBe(false);
     expect(coverageReport.original_book_verified).toBe(false);
@@ -538,7 +547,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       "systems/pf1-next/packs/next-overrides",
       mockFetch,
     );
-    expect(fetchedUrls).toHaveLength(11);
+    expect(fetchedUrls).toHaveLength(12);
     expect(fetchedUrls[0]).toContain("systems/pf1-next/packs/next-overrides/");
     expect(loadedFromUrl.getStats().archetypeCount).toBe(67);
     expect(loadedFromUrl.getStats().classAbilityCount).toBe(classAbilitiesPack.compiledCount);
@@ -551,6 +560,23 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
     );
     expect(loadedFromUrl.getStats().curatedConsumableCount).toBe(curatedConsumablesPack.consumables.length);
     expect(loadedFromUrl.getStats().curatedSpellBuffCount).toBe(curatedSpellBuffsPack.spellBuffs.length);
+    expect(loadedFromUrl.getStats().monsterCatalogCount).toBe(
+      monsterCatalogPack.monsterTemplates.length
+        + monsterCatalogPack.templateAbilities.length
+        + monsterCatalogPack.monsterAbilities.length,
+    );
+    expect(loadedFromUrl.getStats().curatedMonsterOverlayCount).toBe(
+      Object.keys(monsterCatalogPack.curatedOverlays.templates).length
+        + Object.keys(monsterCatalogPack.curatedOverlays.abilities).length,
+    );
+    expect(manifest.counts.monsterCatalogEntries).toBe(430);
+    expect(manifest.counts.curatedMonsterTemplates).toBe(22);
+    expect(manifest.counts.curatedMonsterAbilities).toBe(40);
+    expect(manifest.counts.curatedMonsterOverlayRules).toBe(162);
+    expect(manifest.counts.totalValidatedRuleElements).toBe(18620);
+    expect(coverageReport.validationGate.totalRuleElementsValidated).toBe(18620);
+    expect(coverageReport.domains.monsterCatalog.monsterCatalogEntries).toBe(430);
+    expect(coverageReport.domains.monsterCatalog.curatedMonsterOverlayRules).toBe(162);
     expect(loadedFromUrl.getEitrOverrides()?.totalFeatsCovered).toBe(187);
 
     // Cleanly restores default singleton state

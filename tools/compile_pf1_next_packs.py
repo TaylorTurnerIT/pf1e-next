@@ -5902,6 +5902,38 @@ def compile_all(
         csb_out.write_bytes(csb_raw_bytes)
     spell_buffs_count = len(spell_buffs_pack.get("spellBuffs", []))
 
+    # Stage 2I: Compile Structured Monster Catalog (`compiled_monster_catalog.json`)
+    from compile_monster_catalog import (
+        DEFAULT_OVERLAYS_PATH as DEFAULT_MONSTER_OVERLAYS_PATH,
+        compile_catalog as compile_monster_catalog,
+    )
+
+    monster_fname = "compiled_monster_catalog.json"
+    monster_out = out_dir / monster_fname
+    monster_catalog_pack = compile_monster_catalog(
+        packs_dir=core_packs_dir,
+        overlays_path=DEFAULT_MONSTER_OVERLAYS_PATH,
+    )
+    if monster_catalog_pack.get("original_book_verified") is not False:
+        raise ValueError("Monster catalog root must set original_book_verified: false")
+    monster_counts = monster_catalog_pack["counts"]
+    if int(monster_counts["legacyUuidCount"]) != 0:
+        raise ValueError(
+            f"Monster catalog contains {monster_counts['legacyUuidCount']} legacy Compendium.pf1. UUID(s)"
+        )
+    if int(monster_counts["invalidCuratedIds"]) != 0:
+        raise ValueError(
+            f"Monster catalog contains {monster_counts['invalidCuratedIds']} invalid curated ID(s)"
+        )
+    monster_out.parent.mkdir(parents=True, exist_ok=True)
+    monster_rendered = json.dumps(monster_catalog_pack, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+    monster_out.write_text(monster_rendered, encoding="utf-8")
+    monster_entries_total = (
+        int(monster_counts["monsterTemplates"])
+        + int(monster_counts["templateAbilities"])
+        + int(monster_counts["monsterAbilities"])
+    )
+
     # ------------------------------------------------------------------
     # Stage 5 (pre-gate merge if curated overrides exist)
     # ------------------------------------------------------------------
@@ -5982,6 +6014,17 @@ def compile_all(
         if errs:
             invalid_rules.append(f"{csb_fname}:{r.get('sourceTag', r.get('label', '?'))}: {errs}")
 
+    # Validate Stage 2I monster catalog curated overlays through the same Stage 3 gate
+    dangling_pf1_refs.extend(check_dangling_pf1_uuids(monster_catalog_pack, monster_fname))
+    monster_overlay_rules_validated = 0
+    for r in collect_all_rules_recursive(monster_catalog_pack):
+        total_rules_validated += 1
+        monster_overlay_rules_validated += 1
+        global_rule_key_counts[r["key"]] += 1
+        errs = validate_rule_element_py(r)
+        if errs:
+            invalid_rules.append(f"{monster_fname}:{r.get('sourceTag', r.get('label', '?'))}: {errs}")
+
     if invalid_rules:
         raise RuntimeError(f"Stage 3 schema gate failed with {len(invalid_rules)} invalid rules: {invalid_rules[:5]}")
     if dangling_pf1_refs:
@@ -6004,6 +6047,7 @@ def compile_all(
     file_sizes[eq_fname] = eq_out.stat().st_size
     file_sizes[cons_fname] = cons_out.stat().st_size
     file_sizes[csb_fname] = csb_out.stat().st_size
+    file_sizes[monster_fname] = monster_out.stat().st_size
 
     manifest_obj = {
         "schemaVersion": SCHEMA_VERSION,
@@ -6028,6 +6072,10 @@ def compile_all(
             "curatedConsumableRules": consumable_rules_validated,
             "curatedSpellBuffs": spell_buffs_count,
             "curatedSpellBuffRules": spell_buff_rules_validated,
+            "monsterCatalogEntries": monster_entries_total,
+            "curatedMonsterTemplates": int(monster_counts["curatedTemplates"]),
+            "curatedMonsterAbilities": int(monster_counts["curatedAbilities"]),
+            "curatedMonsterOverlayRules": monster_overlay_rules_validated,
             "eitrFeatsCovered": eitr_pack["totalFeatsCovered"],
             "totalValidatedRuleElements": total_rules_validated,
             "invalidRuleElements": 0,
@@ -6082,6 +6130,14 @@ def compile_all(
                 "curatedSpellBuffRules": spell_buff_rules_validated,
                 "validationErrors": 0,
             },
+            "monsterCatalog": {
+                **monster_counts,
+                "monsterCatalogEntries": monster_entries_total,
+                "curatedMonsterTemplates": int(monster_counts["curatedTemplates"]),
+                "curatedMonsterAbilities": int(monster_counts["curatedAbilities"]),
+                "curatedMonsterOverlayRules": monster_overlay_rules_validated,
+                "validationErrors": 0,
+            },
             "eitr2021": eitr_cov,
         },
         "outputFileSizesBytes": dict(sorted(file_sizes.items())),
@@ -6121,6 +6177,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     print(f"  Traits / Racial Traits  : {dom['traitsAndRacialTraits']['compiledTraits']} traits ({dom['traitsAndRacialTraits']['traitsAutomationPct']}%) | {dom['traitsAndRacialTraits']['compiledRacialTraits']} racial traits ({dom['traitsAndRacialTraits']['racialTraitsAutomationPct']}%)")
     print(f"  Archetypes              : {dom['archetypes']['totalArchetypes']} compiled ({dom['archetypes']['delayedFeaturesCompiled']} delayed features)")
     print(f"  Class Abilities         : {dom['classAbilities']['compiledCount']} compiled ({dom['classAbilities']['curatedApplied']} curated, {dom['classAbilities']['totalRuleElements']} rules)")
+    print(f"  Monster Catalog         : {dom['monsterCatalog']['monsterCatalogEntries']} compiled ({dom['monsterCatalog']['curatedMonsterTemplates']} curated templates, {dom['monsterCatalog']['curatedMonsterAbilities']} curated abilities, {dom['monsterCatalog']['curatedMonsterOverlayRules']} rules)")
     print(f"  EitR 2021 Overrides     : {dom['eitr2021']['totalFeatsCovered']} feats ({dom['eitr2021']['weaponGroupUpgradesCount']} weapon-group upgrades, {dom['eitr2021']['removedFeatsCount']} removed)")
     print(f"  Validated Rule Elements : {report['validationGate']['totalRuleElementsValidated']} (0 invalid, 0 dangling pf1 UUIDs)")
     print(f"  Semantic Parity Checks  : {report['semanticParityGate']['passed']}/{report['semanticParityGate']['total']} passed")

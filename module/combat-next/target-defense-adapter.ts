@@ -81,6 +81,8 @@ export interface ExtractedActorDefenses {
   readonly isObject: boolean;
   readonly immuneCritical: boolean;
   readonly immunePrecision: boolean;
+  readonly swarmSize?: "fine" | "diminutive" | "tiny";
+  readonly regeneration?: { readonly amount: number; readonly suppressedBy: readonly string[] };
   readonly creatureTypes: readonly string[];
   readonly creatureSubtypes: readonly string[];
   readonly sr: number;
@@ -761,6 +763,99 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
     armorCategory: RANK_TO_ARMOR[maxArmorRank] ?? "none",
   };
 
+  // Extract Swarm constituent size ONLY for genuine swarms (creatureSubtypes/Types includes "swarm" or active "Swarm traits" item).
+  let swarmSize: "fine" | "diminutive" | "tiny" | undefined;
+  const hasSwarmTraitItem = actorItems.some(
+    (item) => isActiveActorItem(item) && /\bswarm\s+traits\b/i.test(String(item.name ?? "")),
+  );
+  const isSwarm =
+    creatureTypes.includes("swarm")
+    || creatureSubtypes.includes("swarm")
+    || hasSwarmTraitItem;
+  if (isSwarm) {
+    const parseSwarmSizeValue = (val: unknown): "fine" | "diminutive" | "tiny" | undefined => {
+      if (typeof val === "number" && Number.isFinite(val)) {
+        const idx = Math.trunc(val);
+        if (idx === 0) return "fine";
+        if (idx === 1) return "diminutive";
+        if (idx === 2) return "tiny";
+        return undefined;
+      }
+      if (typeof val === "string") {
+        const s = val.trim().toLowerCase();
+        if (s === "fine") return "fine";
+        if (s === "dim" || s === "diminutive") return "diminutive";
+        if (s === "tiny") return "tiny";
+      }
+      return undefined;
+    };
+    const rawSizeTrait = traits.size;
+    if (rawSizeTrait && typeof rawSizeTrait === "object") {
+      const sizeObj = rawSizeTrait as { value?: unknown; base?: unknown };
+      if (typeof sizeObj.value === "number" && Number.isFinite(sizeObj.value)) {
+        swarmSize = parseSwarmSizeValue(sizeObj.value);
+      } else if (typeof sizeObj.value === "string" && sizeObj.value.trim().length > 0) {
+        swarmSize = parseSwarmSizeValue(sizeObj.value);
+      } else {
+        swarmSize = parseSwarmSizeValue(sizeObj.base);
+      }
+    } else {
+      swarmSize = parseSwarmSizeValue(rawSizeTrait);
+    }
+  }
+
+  // Extract Regeneration from PF1e `system.traits.regen` (e.g. "5 (acid or fire)", "5/acid or fire",
+  // "10 (good weapons, good spells)") and/or structured `flags["pf1-next"].regeneration`.
+  // Single-pass longest-first regex prevents "cold iron" from also matching "cold".
+  const REGEN_TOKEN_RE = /\b(alchemical\s+silver|cold[\s_-]+iron|ghost[\s_-]+touch|adamantine|bludgeoning|piercing|slashing|silver(?:ed)?|electric(?:ity)?|epic|acid|fire|cold|sonic|force|positive|negative|good|evil|lawful|chaotic)\b/gi;
+  let regenAmount = 0;
+  const regenSuppressedSet = new Set<string>();
+  const addRegenToken = (raw: string): void => {
+    const norm = normalizeDamageTrait(raw);
+    if (norm && norm !== "none") regenSuppressedSet.add(norm);
+  };
+  const flagRegen = (
+    actorRec?.flags?.["pf1-next"]?.regeneration
+    ?? actorRec?.getFlag?.("pf1-next", "regeneration")
+  ) as { amount?: unknown; suppressedBy?: unknown; suppressedByDamageTypes?: unknown } | undefined;
+  if (flagRegen && typeof flagRegen === "object") {
+    const amt = Math.floor(Number(flagRegen.amount ?? 0));
+    if (Number.isFinite(amt) && amt > 0) {
+      regenAmount = Math.max(regenAmount, amt);
+      for (const list of [flagRegen.suppressedBy, flagRegen.suppressedByDamageTypes]) {
+        if (Array.isArray(list)) {
+          for (const entry of list) {
+            if (typeof entry === "string") addRegenToken(entry);
+          }
+        }
+      }
+    }
+  }
+  const rawRegenStr = typeof traits.regen === "string"
+    ? traits.regen.trim()
+    : (typeof traits.regen === "number" && Number.isFinite(traits.regen) ? String(traits.regen) : "");
+  if (rawRegenStr && !/^none$/i.test(rawRegenStr)) {
+    const leadMatch = /^(\d+)\b/.exec(rawRegenStr);
+    const parsedAmt = leadMatch ? Math.floor(Number(leadMatch[1])) : 0;
+    if (parsedAmt > 0) {
+      regenAmount = Math.max(regenAmount, parsedAmt);
+      const clause = (/\(([^)]+)\)/.exec(rawRegenStr)?.[1] ?? rawRegenStr.replace(/^\d+\s*\/?\s*/, "")).trim();
+      if (clause && !/^\s*none\s*$/i.test(clause)) {
+        for (const segment of clause.split(/\bor\b|\band\b|[,;/]+/i)) {
+          REGEN_TOKEN_RE.lastIndex = 0;
+          for (let match = REGEN_TOKEN_RE.exec(segment); match !== null; match = REGEN_TOKEN_RE.exec(segment)) {
+            const rawTok = match[1]!.toLowerCase();
+            if (rawTok === "silvered") addRegenToken("silver");
+            else addRegenToken(rawTok);
+          }
+        }
+      }
+    }
+  }
+  const regeneration = regenAmount > 0
+    ? { amount: regenAmount, suppressedBy: Array.from(regenSuppressedSet).sort() }
+    : undefined;
+
   return {
     dr: finalDr,
     energyResistance: finalEnergyResistance,
@@ -772,6 +867,8 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
     isObject,
     immuneCritical,
     immunePrecision,
+    ...(swarmSize ? { swarmSize } : {}),
+    ...(regeneration ? { regeneration } : {}),
     creatureTypes,
     creatureSubtypes,
     sr,
@@ -1495,6 +1592,8 @@ export function buildTargetCombatProfileFromToken(
     ...(extracted.incorporeal ? { incorporeal: true } : {}),
     ...(extracted.immuneCritical ? { immuneCritical: true } : {}),
     ...(extracted.immunePrecision ? { immunePrecision: true } : {}),
+    ...(extracted.swarmSize ? { swarmSize: extracted.swarmSize } : {}),
+    ...(extracted.regeneration ? { regeneration: extracted.regeneration } : {}),
   };
 
   return {

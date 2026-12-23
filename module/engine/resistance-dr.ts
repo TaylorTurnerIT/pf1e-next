@@ -135,6 +135,10 @@ export interface TargetDefenseProfile {
   readonly immunePrecision?: boolean;
   readonly immuneCritical?: boolean;
   readonly saveFeatures?: SaveDefenseFeatures;
+  /** PF1e Swarm subtype size (Bestiary p. 315): Fine/Diminutive immune to weapon damage, Tiny halves, all +50% AoE and immune to crit/precision. */
+  readonly swarmSize?: "fine" | "diminutive" | "tiny" | null;
+  /** PF1e Regeneration (Bestiary p. 303): suppressed when taking > 0 post-mitigation damage matching `suppressedBy`. */
+  readonly regeneration?: { readonly amount: number; readonly suppressedBy: readonly string[] } | null;
 }
 
 export interface DamagePart {
@@ -151,6 +155,8 @@ export interface DamagePart {
   readonly partGhostTouch?: boolean;
   /** Optional per-part magical override (used when Clustered Shots mixes magical and mundane hits vs Incorporeal). */
   readonly partMagical?: boolean;
+  /** Optional per-part bypass/material/alignment traits (used when Clustered Shots mixes ammo traits). */
+  readonly partTraits?: readonly string[];
   /** Overrides object energy/ranged halving when true (e.g., acid/sonic vs objects). */
   readonly fullDamageToObjects?: boolean;
   readonly label?: string;
@@ -183,6 +189,10 @@ export interface IncomingDamageAttack {
   readonly isRanged?: boolean;
   readonly ignoresDR?: boolean;
   readonly ignoresHardness?: boolean;
+  /** True when the damage originates from an area-of-effect spell or ability (+50% vs swarms). */
+  readonly isAreaEffect?: boolean;
+  /** True when the damage originates from a weapon attack (0 vs Fine/Diminutive swarm, half vs Tiny swarm). */
+  readonly isWeaponAttack?: boolean;
   readonly save?: SaveResolutionContext;
 }
 
@@ -233,6 +243,9 @@ export interface DamageResolutionResult {
   readonly incorporealReducedTotal: number;
   readonly precisionStripped: number;
   readonly criticalStripped: number;
+  readonly swarmAdjustedTotal?: number;
+  readonly regenerationSuppressed?: boolean;
+  readonly regenerationSuppressedBy?: readonly string[];
   readonly partBreakdowns: readonly DamagePartResolution[];
   readonly poolUpdates: readonly PoolUpdate[];
 }
@@ -462,6 +475,8 @@ export function resolveDamage(
   let incorporealReducedTotal = 0;
   let precisionStripped = 0;
   let criticalStripped = 0;
+  let swarmAdjustedTotal = 0;
+  const swarmSize = defense.swarmSize ?? null;
 
   interface WorkingPart {
     readonly part: DamagePart;
@@ -498,9 +513,13 @@ export function resolveDamage(
     const partHasGhostTouch = typeof part.partGhostTouch === "boolean" ? part.partGhostTouch : hasGhostTouch;
     const partIsMagical = typeof part.partMagical === "boolean" ? part.partMagical : isMagicalAttack;
     const targetPrecisionImmune =
-      Boolean(defense.immunePrecision) || (Boolean(defense.incorporeal) && !partHasGhostTouch);
+      Boolean(defense.immunePrecision)
+      || Boolean(swarmSize)
+      || (Boolean(defense.incorporeal) && !partHasGhostTouch);
     const targetCritImmune =
-      Boolean(defense.immuneCritical) || (Boolean(defense.incorporeal) && !partHasGhostTouch);
+      Boolean(defense.immuneCritical)
+      || Boolean(swarmSize)
+      || (Boolean(defense.incorporeal) && !partHasGhostTouch);
 
     // 1. Save multiplier (Evasion / Improved Evasion / Stalwart / Mettle / Half / Negates)
     let current = Math.floor(rawAmount * saveOutcome.multiplier);
@@ -516,18 +535,22 @@ export function resolveDamage(
       precisionStripped += current;
       current = 0;
       notes.push(
-        defense.incorporeal && !partHasGhostTouch
-          ? "immune to precision damage (incorporeal without ghost touch)"
-          : "immune to precision damage",
+        defense.immunePrecision
+          ? "immune to precision damage"
+          : swarmSize
+            ? "immune to precision damage (swarm)"
+            : "immune to precision damage (incorporeal without ghost touch)",
       );
     }
     if (part.isCritBonus && targetCritImmune && current > 0) {
       criticalStripped += current;
       current = 0;
       notes.push(
-        defense.incorporeal && !partHasGhostTouch
-          ? "immune to critical hits (incorporeal without ghost touch)"
-          : "immune to critical hits",
+        defense.immuneCritical
+          ? "immune to critical hits"
+          : swarmSize
+            ? "immune to critical hits (swarm)"
+            : "immune to critical hits (incorporeal without ghost touch)",
       );
     }
 
@@ -639,6 +662,33 @@ export function resolveDamage(
         notes.push("full damage vs incorporeal (force/ghost touch/channel)");
       }
       afterIncorporeal = current;
+    }
+
+    // 8b. Swarm weapon immunity / halving (Bestiary p. 315; non-AoE weapon or physical parts)
+    if (swarmSize && !attack.isAreaEffect && attack.isWeaponAttack !== false && current > 0) {
+      const isSwarmWeaponPart = attack.isWeaponAttack === true
+        ? !isEnergyPart(part) && normType !== "force" && normType !== "positive" && normType !== "negative"
+        : isPhysicalBucket;
+      if (isSwarmWeaponPart) {
+        if (swarmSize === "fine" || swarmSize === "diminutive") {
+          swarmAdjustedTotal -= current;
+          current = 0;
+          afterIncorporeal = 0;
+          notes.push("swarm immune to weapon damage");
+        } else {
+          // PF1e Bestiary p. 315: Tiny swarms halve slashing/piercing weapons; bludgeoning deals full damage.
+          const hasBludgeoning =
+            normType === "bludgeoning"
+            || (part.secondaryDamageTypes ?? []).some((s) => normalizeDamageTrait(s) === "bludgeoning");
+          if (!hasBludgeoning) {
+            const halved = Math.floor(current * 0.5);
+            swarmAdjustedTotal += halved - current;
+            current = halved;
+            afterIncorporeal = halved;
+            notes.push("tiny swarm halves weapon damage");
+          }
+        }
+      }
     }
 
     working.push({
@@ -774,6 +824,54 @@ export function resolveDamage(
     }
   }
 
+  // 10b. Swarm +50% AoE damage (Bestiary p. 315; applied after ER/DR/Hardness mitigation)
+  if (swarmSize && attack.isAreaEffect === true) {
+    for (const wp of working) {
+      if (wp.afterHardness <= 0) continue;
+      const boosted = Math.floor(wp.afterHardness * 1.5);
+      swarmAdjustedTotal += boosted - wp.afterHardness;
+      wp.afterHardness = boosted;
+      wp.notes.push("swarm +50% AoE damage");
+    }
+  }
+
+  // 10c. Regeneration suppression check (Bestiary p. 303; requires post-mitigation damage > 0)
+  let regenerationSuppressed = false;
+  const suppressedBySet = new Set<string>();
+  const regen = defense.regeneration;
+  if (regen && regen.amount > 0 && regen.suppressedBy.length > 0) {
+    const regenTriggers = new Set(regen.suppressedBy.map(normalizeDamageTrait).filter(Boolean));
+    const materialTraits = new Set(["alchemicalSilver", "coldIron", "adamantine"]);
+    const alignmentTraits = new Set(["good", "evil", "lawful", "chaotic"]);
+    for (const wp of working) {
+      if (wp.afterHardness <= 0) continue;
+      if (regenTriggers.has(wp.normType)) {
+        regenerationSuppressed = true;
+        suppressedBySet.add(wp.normType);
+      }
+      for (const sec of wp.part.secondaryDamageTypes ?? []) {
+        const normSec = normalizeDamageTrait(sec);
+        if (regenTriggers.has(normSec)) {
+          regenerationSuppressed = true;
+          suppressedBySet.add(normSec);
+        }
+      }
+      const partIsEnergy = isEnergyPart(wp.part);
+      const rawPartTraits = wp.part.partTraits !== undefined ? wp.part.partTraits : (attack.traits ?? []);
+      const skipAlignmentOnWeaponEnergyRider =
+        partIsEnergy && !attack.isSpellOrSupernatural && (attackHasPhysicalPart || attack.isWeaponAttack === true);
+      for (const rawTrait of rawPartTraits) {
+        const trait = normalizeDamageTrait(rawTrait);
+        if (!trait || !regenTriggers.has(trait)) continue;
+        // Material traits never carry onto energy parts; alignment traits do not carry onto weapon energy riders.
+        if (partIsEnergy && materialTraits.has(trait)) continue;
+        if (skipAlignmentOnWeaponEnergyRider && alignmentTraits.has(trait)) continue;
+        regenerationSuppressed = true;
+        suppressedBySet.add(trait);
+      }
+    }
+  }
+
   for (const pool of erPoolState) {
     if (pool.absorbed > 0 && pool.spec.poolRemaining !== undefined && pool.spec.poolRemaining !== null) {
       poolUpdates.push({
@@ -821,6 +919,9 @@ export function resolveDamage(
     incorporealReducedTotal,
     precisionStripped,
     criticalStripped,
+    swarmAdjustedTotal,
+    regenerationSuppressed,
+    regenerationSuppressedBy: [...suppressedBySet].sort(),
     partBreakdowns,
     poolUpdates,
   };

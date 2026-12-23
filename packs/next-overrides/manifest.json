@@ -21,8 +21,12 @@
     "curatedConsumableRules": 106,
     "curatedSpellBuffs": 78,
     "curatedSpellBuffRules": 180,
+    "monsterCatalogEntries": 430,
+    "curatedMonsterTemplates": 22,
+    "curatedMonsterAbilities": 40,
+    "curatedMonsterOverlayRules": 162,
     "eitrFeatsCovered": 187,
-    "totalValidatedRuleElements": 18458,
+    "totalValidatedRuleElements": 18620,
     "invalidRuleElements": 0,
     "danglingLegacyPf1Uuids": 0,
     "curatedOverridesApplied": 111
@@ -42,6 +46,9 @@
     },
     "compiled_item_rules.json": {
       "bytes": 2404063
+    },
+    "compiled_monster_catalog.json": {
+      "bytes": 341856
     },
     "compiled_spell_effect_links.json": {
       "bytes": 1763651

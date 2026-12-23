@@ -280,6 +280,8 @@ export interface DamagePipelineInput {
   readonly isRanged?: boolean;
   readonly ignoresDR?: boolean;
   readonly ignoresHardness?: boolean;
+  readonly isAreaEffect?: boolean;
+  readonly isWeaponAttack?: boolean;
   readonly save?: SaveResolutionContext;
   /** Suppresses precision damage (e.g., concealment without Shadow Strike or Fortification). */
   readonly suppressPrecision?: boolean;
@@ -347,6 +349,9 @@ export interface DamageDefenseAudit {
   readonly incorporealReducedTotal: number;
   readonly precisionStripped: number;
   readonly criticalStripped: number;
+  readonly swarmAdjustedTotal?: number;
+  readonly regenerationSuppressed?: boolean;
+  readonly regenerationSuppressedBy?: readonly string[];
   readonly saveMultiplier: number;
   readonly saveFeatureTriggered: DamageResolutionResult["saveFeatureTriggered"];
   readonly poolUpdates: readonly PoolUpdate[];
@@ -437,6 +442,8 @@ export interface ClusteredDamagePipelineInput {
   readonly isRanged?: boolean;
   readonly ignoresDR?: boolean;
   readonly ignoresHardness?: boolean;
+  readonly isAreaEffect?: boolean;
+  readonly isWeaponAttack?: boolean;
   readonly save?: SaveResolutionContext;
   readonly damageLedgerTarget?: string;
   readonly rollContext?: RollContext;
@@ -1009,7 +1016,7 @@ function buildQualitativeNotes(
     notes.push("Target appears unaffected");
     return notes;
   }
-  if (defenseAudit.vulnerabilityBonusTotal > 0) {
+  if (defenseAudit.vulnerabilityBonusTotal > 0 || (defenseAudit.swarmAdjustedTotal ?? 0) > 0) {
     notes.push("Target appears vulnerable");
   }
   if (
@@ -1018,7 +1025,8 @@ function buildQualitativeNotes(
     defenseAudit.hardnessApplied > 0 ||
     defenseAudit.incorporealReducedTotal > 0 ||
     defenseAudit.precisionStripped > 0 ||
-    defenseAudit.criticalStripped > 0
+    defenseAudit.criticalStripped > 0 ||
+    (defenseAudit.swarmAdjustedTotal ?? 0) < 0
   ) {
     notes.push("Damage partially reduced");
   }
@@ -1159,6 +1167,8 @@ export function resolveDamagePipeline(input: DamagePipelineInput): DamageApplica
     isRanged: input.isRanged,
     ignoresDR: input.ignoresDR,
     ignoresHardness: input.ignoresHardness,
+    isAreaEffect: input.isAreaEffect,
+    isWeaponAttack: input.isWeaponAttack,
     save: input.save,
   };
 
@@ -1209,6 +1219,9 @@ export function resolveDamagePipeline(input: DamagePipelineInput): DamageApplica
     incorporealReducedTotal: resolution.incorporealReducedTotal,
     precisionStripped: resolution.precisionStripped,
     criticalStripped: resolution.criticalStripped,
+    swarmAdjustedTotal: resolution.swarmAdjustedTotal ?? 0,
+    regenerationSuppressed: Boolean(resolution.regenerationSuppressed),
+    regenerationSuppressedBy: resolution.regenerationSuppressedBy ?? [],
     saveMultiplier: resolution.saveMultiplier,
     saveFeatureTriggered: resolution.saveFeatureTriggered,
     poolUpdates: resolution.poolUpdates,
@@ -1349,6 +1362,7 @@ export function resolveClusteredDamagePipeline(
             ...entry.part,
             ...(typeof hitGhostTouch === "boolean" ? { partGhostTouch: hitGhostTouch } : {}),
             ...(typeof hitMagical === "boolean" ? { partMagical: hitMagical } : {}),
+            ...(hit.traits !== undefined ? { partTraits: [...hit.traits] } : {}),
           },
         }
         : entry;
@@ -1387,6 +1401,8 @@ export function resolveClusteredDamagePipeline(
     isRanged: input.isRanged ?? true,
     ignoresDR: input.ignoresDR,
     ignoresHardness: input.ignoresHardness,
+    isAreaEffect: input.isAreaEffect,
+    isWeaponAttack: input.isWeaponAttack,
     save: input.save,
   };
   const physicalResolution = DEFAULT_RESOLVER.resolve(physicalAttack, currentDefense);
@@ -1427,6 +1443,9 @@ export function resolveClusteredDamagePipeline(
   let hardnessApplied = physicalResolution.hardnessApplied;
   let precisionStripped = physicalResolution.precisionStripped;
   let criticalStripped = physicalResolution.criticalStripped;
+  let swarmAdjustedTotal = physicalResolution.swarmAdjustedTotal ?? 0;
+  let regenerationSuppressed = Boolean(physicalResolution.regenerationSuppressed);
+  const regenSuppressedBySet = new Set<string>(physicalResolution.regenerationSuppressedBy ?? []);
 
   let energyHitGroup = 0;
   for (const energyHit of energyHits) {
@@ -1439,7 +1458,7 @@ export function resolveClusteredDamagePipeline(
     const energyAttack: IncomingDamageAttack = {
       parts: filteredEnergyEntries.map((e) => e.part),
       enhancementBonus: energyHit.enhancementBonus ?? input.enhancementBonus,
-      traits: energyHit.traits ?? input.traits,
+      traits: energyHit.traits ?? (input.isSpellOrSupernatural ? input.traits : undefined),
       isActualAdamantine: energyHit.isActualAdamantine ?? input.isActualAdamantine,
       isNaturalAttack: input.isNaturalAttack,
       attackerDrTraits: input.attackerDrTraits,
@@ -1448,6 +1467,8 @@ export function resolveClusteredDamagePipeline(
       isRanged: input.isRanged ?? true,
       ignoresDR: true,
       ignoresHardness: input.ignoresHardness,
+      isAreaEffect: input.isAreaEffect,
+      isWeaponAttack: input.isWeaponAttack ?? !input.isSpellOrSupernatural,
       save: input.save,
     };
     const energyRes = DEFAULT_RESOLVER.resolve(energyAttack, currentDefense);
@@ -1461,6 +1482,13 @@ export function resolveClusteredDamagePipeline(
     hardnessApplied += energyRes.hardnessApplied;
     precisionStripped += energyRes.precisionStripped;
     criticalStripped += energyRes.criticalStripped;
+    swarmAdjustedTotal += energyRes.swarmAdjustedTotal ?? 0;
+    if (energyRes.regenerationSuppressed) {
+      regenerationSuppressed = true;
+      for (const trait of energyRes.regenerationSuppressedBy ?? []) {
+        regenSuppressedBySet.add(trait);
+      }
+    }
 
     allPartBreakdowns.push(...energyRes.partBreakdowns);
     allPoolUpdates.push(...energyRes.poolUpdates);
@@ -1493,6 +1521,7 @@ export function resolveClusteredDamagePipeline(
     }
   }
 
+  const regenerationSuppressedBy = [...regenSuppressedBySet].sort();
   const combinedResolution: DamageResolutionResult = {
     totalRawDamage,
     finalHpDamage,
@@ -1509,6 +1538,9 @@ export function resolveClusteredDamagePipeline(
     incorporealReducedTotal,
     precisionStripped,
     criticalStripped,
+    swarmAdjustedTotal,
+    regenerationSuppressed,
+    regenerationSuppressedBy,
     partBreakdowns: allPartBreakdowns,
     poolUpdates: allPoolUpdates,
   };
@@ -1525,6 +1557,9 @@ export function resolveClusteredDamagePipeline(
     incorporealReducedTotal: combinedResolution.incorporealReducedTotal,
     precisionStripped: combinedResolution.precisionStripped,
     criticalStripped: combinedResolution.criticalStripped,
+    swarmAdjustedTotal,
+    regenerationSuppressed,
+    regenerationSuppressedBy,
     saveMultiplier: combinedResolution.saveMultiplier,
     saveFeatureTriggered: combinedResolution.saveFeatureTriggered,
     poolUpdates: allPoolUpdates,

@@ -212,6 +212,10 @@ export interface ActionAttackInput {
   readonly attackerDrTraits?: readonly string[];
   readonly isMagical?: boolean;
   readonly isSpellOrSupernatural?: boolean;
+  /** Explicit weapon-attack flag forwarded to DamagePipeline (defaults to `!isSpellOrSupernatural`). */
+  readonly isWeaponAttack?: boolean;
+  /** True when the attack originates from an area-of-effect spell or ability (+50% vs swarms). */
+  readonly isAreaEffect?: boolean;
   readonly ignoresDR?: boolean;
   readonly ignoresHardness?: boolean;
   /** True Seeing / Seeking bow bypasses concealment miss chance. */
@@ -874,6 +878,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
   const rng = input.rng ?? createDefaultRng();
   const isMelee = isMeleeKind(input.attackKind);
   const isRanged = isRangedKind(input.attackKind);
+  const isWeaponAttack = input.isWeaponAttack ?? !input.isSpellOrSupernatural;
   const gmPrivacyMode = Boolean(input.gmPrivacyMode);
   const toggles = input.toggles ?? {};
   const target = input.target ?? null;
@@ -1175,6 +1180,8 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
             attackerDrTraits: input.attackerDrTraits,
             isMagical: slotPrimaryMagical,
             isSpellOrSupernatural: input.isSpellOrSupernatural,
+            isWeaponAttack,
+            isAreaEffect: input.isAreaEffect,
             isRanged,
             ignoresDR: input.ignoresDR,
             ignoresHardness: input.ignoresHardness,
@@ -1208,6 +1215,8 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           attackerDrTraits: input.attackerDrTraits,
           isMagical: slotSecMagical,
           isSpellOrSupernatural: input.isSpellOrSupernatural,
+          isWeaponAttack,
+          isAreaEffect: input.isAreaEffect,
           isRanged,
           damageModifiers: combinedDamageModifiers.filter((m) => !m.isPrecision),
           rollContext,
@@ -1239,6 +1248,8 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
             attackerDrTraits: input.attackerDrTraits,
             isMagical: slotPrimaryMagical,
             isSpellOrSupernatural: input.isSpellOrSupernatural,
+            isWeaponAttack,
+            isAreaEffect: input.isAreaEffect,
             isRanged,
             damageModifiers: combinedDamageModifiers,
             rollContext,
@@ -1813,6 +1824,8 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         attackerDrTraits: input.attackerDrTraits,
         isMagical: slotPrimaryMagical,
         isSpellOrSupernatural: input.isSpellOrSupernatural,
+        isWeaponAttack,
+        isAreaEffect: input.isAreaEffect,
         isRanged,
         ignoresDR: input.ignoresDR,
         ignoresHardness: input.ignoresHardness,
@@ -1852,6 +1865,8 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           attackerDrTraits: input.attackerDrTraits,
           isMagical: slotSecMagical,
           isSpellOrSupernatural: input.isSpellOrSupernatural,
+          isWeaponAttack,
+          isAreaEffect: input.isAreaEffect,
           isRanged,
           ignoresDR: input.ignoresDR,
           ignoresHardness: input.ignoresHardness,
@@ -1942,6 +1957,8 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
       attackerDrTraits: input.attackerDrTraits,
       isMagical: hitMag,
       isSpellOrSupernatural: input.isSpellOrSupernatural,
+      isWeaponAttack,
+      isAreaEffect: input.isAreaEffect,
       isRanged: true,
       ignoresDR: input.ignoresDR,
       ignoresHardness: input.ignoresHardness,

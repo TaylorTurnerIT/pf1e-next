@@ -253,6 +253,12 @@ export interface EncounterMonsterProfile {
   readonly vulnerabilities?: readonly string[];
   readonly isMinion?: boolean;
   readonly isBoss?: boolean;
+  /** Optional PF1e Universal Monster Rules (UMR) threat flags. */
+  readonly hasRegeneration?: { readonly amount: number; readonly suppressedBy: readonly string[] };
+  readonly swarmSize?: "fine" | "diminutive" | "tiny";
+  readonly isIncorporeal?: boolean;
+  readonly hasEnergyDrain?: boolean;
+  readonly hasFrightfulPresence?: boolean;
 }
 
 export interface WeakSaveVulnerability {
@@ -272,7 +278,16 @@ export interface WeakSaveVulnerability {
 
 export interface EncounterThreatWarning {
   readonly severity: "HIGH" | "MODERATE";
-  readonly vector: "ac" | "touch-ac" | "sr" | "dr-immunity";
+  readonly vector:
+    | "ac"
+    | "touch-ac"
+    | "sr"
+    | "dr-immunity"
+    | "regeneration"
+    | "swarm"
+    | "incorporeal"
+    | "energy-drain"
+    | "frightful-presence";
   readonly pcId: string;
   readonly pcName: string;
   readonly ratePct: number;
@@ -321,7 +336,7 @@ export interface EncounterTweakSpec {
   readonly damageDelta?: number;
   readonly saveDelta?: number;
   readonly crDelta?: number;
-  readonly templateName?: "Advanced" | "Young";
+  readonly templateName?: "Advanced" | "Young" | "Giant" | "Celestial" | "Fiendish" | "Skeleton" | "Zombie";
 }
 
 export interface EncounterTweakSuggestion extends EncounterTweakSpec {
@@ -806,6 +821,81 @@ function auditPartyVulnerabilities(
           });
         }
       }
+    }
+  }
+
+  // PF1e Universal Monster Rules (UMR) high-lethality threat diagnostics
+  for (let mIdx = 0; mIdx < monsters.length; mIdx += 1) {
+    const monster = monsters[mIdx]!;
+
+    if (monster.hasRegeneration && monster.hasRegeneration.amount > 0) {
+      const suppressedBy = monster.hasRegeneration.suppressedBy.map(normalizeDamageTrait).filter(Boolean);
+      const triggerSet = new Set(suppressedBy);
+      const partyCanSuppress = party.some((pc) => {
+        const traits = [
+          ...(pc.damageTypes ?? []),
+          ...(pc.attackBypassTraits ?? []),
+        ].map(normalizeDamageTrait);
+        return traits.some((t) => triggerSet.has(t));
+      });
+      const triggerList = monster.hasRegeneration.suppressedBy.join(" or ") || "specific damage";
+      threats.push({
+        severity: partyCanSuppress ? "MODERATE" : "HIGH",
+        vector: "regeneration",
+        pcId: "party",
+        pcName: "Party",
+        ratePct: partyCanSuppress ? 50 : 100,
+        message: partyCanSuppress
+          ? `${monster.name}: Regeneration ${monster.hasRegeneration.amount} requires ${triggerList} to suppress; verify party keeps it suppressed to finish the foe.`
+          : `${monster.name}: Regeneration ${monster.hasRegeneration.amount} requires ${triggerList} to suppress, and no PC profile lists a matching damage type or trait.`,
+      });
+    }
+
+    if (monster.swarmSize) {
+      const isImmuneWeapons = monster.swarmSize === "fine" || monster.swarmSize === "diminutive";
+      threats.push({
+        severity: isImmuneWeapons ? "HIGH" : "MODERATE",
+        vector: "swarm",
+        pcId: "party",
+        pcName: "Party",
+        ratePct: isImmuneWeapons ? 100 : 50,
+        message: isImmuneWeapons
+          ? `${monster.name}: ${monster.swarmSize} swarm is immune to weapon damage, crits, and precision (takes +50% damage from area effects).`
+          : `${monster.name}: tiny swarm halves weapon damage and is immune to crits and precision (takes +50% damage from area effects).`,
+      });
+    }
+
+    if (monster.isIncorporeal) {
+      threats.push({
+        severity: "HIGH",
+        vector: "incorporeal",
+        pcId: "party",
+        pcName: "Party",
+        ratePct: 50,
+        message: `${monster.name}: Incorporeal ignores non-magical weapon attacks and halves magical/energy damage (50%); use force, ghost touch, or channel energy for full damage.`,
+      });
+    }
+
+    if (monster.hasEnergyDrain) {
+      threats.push({
+        severity: "HIGH",
+        vector: "energy-drain",
+        pcId: "party",
+        pcName: "Party",
+        ratePct: 100,
+        message: `${monster.name}: Energy Drain inflicts negative levels (-1 attacks/saves/checks/CL and -5 max HP each; risk of permanent level loss).`,
+      });
+    }
+
+    if (monster.hasFrightfulPresence) {
+      threats.push({
+        severity: "MODERATE",
+        vector: "frightful-presence",
+        pcId: "party",
+        pcName: "Party",
+        ratePct: 50,
+        message: `${monster.name}: Frightful Presence threatens area Will saves vs fear (shaken/panicked); consider fear immunity or Will save buffs.`,
+      });
     }
   }
 
@@ -1466,6 +1556,60 @@ function buildScaledMinion(
   };
 }
 
+function mergeTemplateDr(
+  existing: readonly EncounterMonsterDR[] | undefined,
+  addition: EncounterMonsterDR,
+): EncounterMonsterDR[] {
+  const out = existing ? existing.map((d) => ({ ...d })) : [];
+  const addBypass = parseDrBypass(addition);
+  const addKey = `${addBypass.logic}:${[...addBypass.traits].sort().join(",")}`;
+  const matchIdx = out.findIndex((d) => {
+    const cur = parseDrBypass(d);
+    return `${cur.logic}:${[...cur.traits].sort().join(",")}` === addKey;
+  });
+  if (matchIdx >= 0) {
+    out[matchIdx] = {
+      ...out[matchIdx]!,
+      value: Math.max(out[matchIdx]!.value, addition.value),
+    };
+  } else {
+    out.push({ ...addition });
+  }
+  return out;
+}
+
+function mergeTemplateEnergyResistances(
+  existing: Readonly<Record<string, number>> | undefined,
+  additions: Readonly<Record<string, number>>,
+): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const [k, v] of Object.entries(existing ?? {})) {
+    const key = normalizeDamageTrait(k);
+    out[key] = Math.max(out[key] ?? 0, v);
+  }
+  for (const [k, v] of Object.entries(additions)) {
+    const key = normalizeDamageTrait(k);
+    out[key] = Math.max(out[key] ?? 0, v);
+  }
+  return out;
+}
+
+function mergeTemplateImmunities(
+  existing: readonly string[] | undefined,
+  additions: readonly string[],
+): string[] {
+  const out: string[] = existing ? [...existing] : [];
+  const seen = new Set(out.map((s) => s.trim().toLowerCase()));
+  for (const item of additions) {
+    const norm = item.trim().toLowerCase();
+    if (norm && !seen.has(norm)) {
+      seen.add(norm);
+      out.push(item);
+    }
+  }
+  return out;
+}
+
 /**
  * Applies a concrete `EncounterTweakSpec` non-destructively to an encounter's monster roster.
  */
@@ -1481,6 +1625,9 @@ export function applyEncounterTweak(
     ...(m.specialAbilities
       ? { specialAbilities: m.specialAbilities.map((ab) => ({ ...ab })) }
       : {}),
+    ...(m.dr ? { dr: m.dr.map((d) => ({ ...d })) } : {}),
+    ...(m.energyResistances ? { energyResistances: { ...m.energyResistances } } : {}),
+    ...(m.immunities ? { immunities: [...m.immunities] } : {}),
   }));
 
   // 1. Remove minions if requested
@@ -1511,28 +1658,140 @@ export function applyEncounterTweak(
 
   // 2. Apply stat/template/DC adjustments
   result = result.map((m) => {
-    const acDelta = tweak.acDelta ?? 0;
-    const hpMult = tweak.hpMultiplier ?? 1;
-    const atkDelta = tweak.attackDelta ?? 0;
-    const dmgDelta = tweak.damageDelta ?? 0;
-    const saveDelta = tweak.saveDelta ?? 0;
-    const crDelta = tweak.crDelta ?? 0;
+    const tpl = tweak.templateName;
+    const isPlanarHigh = m.cr >= 11;
+    const isPlanarMid = m.cr >= 5;
+    const planarCrDelta = isPlanarMid ? 1 : 0;
+    const planarDrVal = isPlanarHigh ? 10 : isPlanarMid ? 5 : 0;
+    const planarErVal = isPlanarHigh ? 15 : isPlanarMid ? 10 : 5;
+
+    const acDelta = tweak.acDelta ?? (
+      tpl === "Advanced" ? 2
+        : tpl === "Young" ? -2
+          : tpl === "Giant" ? 1
+            : tpl === "Skeleton" ? 2
+              : 0
+    );
+    const touchAcDelta = tpl === "Giant" ? -2 : Math.trunc(acDelta / 2);
+    const flatFootedAcDelta = tpl === "Giant" ? 2 : acDelta;
+    const hpMult = tweak.hpMultiplier ?? (
+      tpl === "Advanced" ? 1.25
+        : tpl === "Young" ? 0.75
+          : tpl === "Giant" ? 1.25
+            : tpl === "Skeleton" ? 0.75
+              : 1
+    );
+    const atkDelta = tweak.attackDelta ?? (
+      tpl === "Advanced" ? 2
+        : tpl === "Young" ? -2
+          : tpl === "Giant" ? 1
+            : 0
+    );
+    const dmgDelta = tweak.damageDelta ?? (
+      tpl === "Advanced" ? 2
+        : tpl === "Young" ? -3
+          : tpl === "Giant" ? 2
+            : 0
+    );
+    const fortDelta = tweak.saveDelta ?? (
+      tpl === "Advanced" ? 2
+        : tpl === "Young" ? -2
+          : tpl === "Giant" ? 2
+            : tpl === "Skeleton" ? -2
+              : tpl === "Zombie" ? -1
+                : 0
+    );
+    const refDelta = tweak.saveDelta !== undefined
+      ? (tpl === "Young" ? 0 : tweak.saveDelta)
+      : (
+        tpl === "Advanced" ? 2
+          : tpl === "Young" ? 0
+            : tpl === "Giant" ? -1
+              : tpl === "Skeleton" ? 1
+                : tpl === "Zombie" ? -1
+                  : 0
+      );
+    const willDelta = tweak.saveDelta ?? (
+      tpl === "Advanced" ? 2
+        : tpl === "Young" ? -2
+          : tpl === "Skeleton" || tpl === "Zombie" ? 2
+            : 0
+    );
+    const crDelta = tweak.crDelta ?? (
+      tpl === "Advanced" ? 1
+        : tpl === "Young" ? -1
+          : tpl === "Giant" ? 1
+            : tpl === "Celestial" || tpl === "Fiendish" ? planarCrDelta
+              : tpl === "Skeleton" || tpl === "Zombie" ? (m.cr > 1 ? -1 : 0)
+                : 0
+    );
+    const defaultTemplateDcShift =
+      tpl === "Advanced" || tpl === "Giant" ? 2
+        : tpl === "Young" ? -2
+          : 0;
+
+    const updatedCr = Math.max(0.25, round1(m.cr + crDelta));
+
+    let updatedDr = m.dr;
+    let updatedEr = m.energyResistances;
+    let updatedSr = m.sr;
+    let updatedImmunities = m.immunities;
+    let updatedAttacksPerRound = m.attacksPerRound;
+    let updatedInitiative = m.initiative;
+
+    if (tpl === "Celestial") {
+      if (planarDrVal > 0) {
+        updatedDr = mergeTemplateDr(updatedDr, { value: planarDrVal, bypass: "evil" });
+      }
+      updatedEr = mergeTemplateEnergyResistances(updatedEr, {
+        acid: planarErVal,
+        cold: planarErVal,
+        electricity: planarErVal,
+      });
+      updatedSr = Math.max(m.sr ?? 0, Math.round(updatedCr + 5));
+    } else if (tpl === "Fiendish") {
+      if (planarDrVal > 0) {
+        updatedDr = mergeTemplateDr(updatedDr, { value: planarDrVal, bypass: "good" });
+      }
+      updatedEr = mergeTemplateEnergyResistances(updatedEr, {
+        cold: planarErVal,
+        fire: planarErVal,
+      });
+      updatedSr = Math.max(m.sr ?? 0, Math.round(updatedCr + 5));
+    } else if (tpl === "Skeleton") {
+      updatedDr = mergeTemplateDr(updatedDr, { value: 5, bypass: "bludgeoning" });
+      updatedImmunities = mergeTemplateImmunities(updatedImmunities, [
+        "cold",
+        "mind-affecting",
+        "bleed",
+        "poison",
+        "paralysis",
+        "death",
+      ]);
+    } else if (tpl === "Zombie") {
+      updatedDr = mergeTemplateDr(updatedDr, { value: 5, bypass: "slashing" });
+      updatedImmunities = mergeTemplateImmunities(updatedImmunities, [
+        "mind-affecting",
+        "bleed",
+        "poison",
+        "paralysis",
+        "death",
+      ]);
+      updatedAttacksPerRound = 1;
+      updatedInitiative = (m.initiative ?? 0) - 1;
+    }
 
     const updatedSpecials = m.specialAbilities?.map((ab) => {
-      if (tweak.targetAbilityName && ab.name !== tweak.targetAbilityName && tweak.templateName === undefined) {
+      if (tweak.targetAbilityName && ab.name !== tweak.targetAbilityName && tpl === undefined) {
         return ab;
       }
       const isTargeted = !tweak.targetAbilityName || ab.name === tweak.targetAbilityName;
       const dcShift = isTargeted
-        ? (tweak.dcDelta ?? 0)
-        : tweak.templateName === "Advanced"
-          ? 2
-          : tweak.templateName === "Young"
-            ? -2
-            : 0;
-      const avgDmgMult = tweak.templateName === "Young"
+        ? (tweak.dcDelta ?? defaultTemplateDcShift)
+        : defaultTemplateDcShift;
+      const avgDmgMult = tpl === "Young"
         ? 0.85
-        : tweak.templateName === "Advanced"
+        : tpl === "Advanced" || tpl === "Giant"
           ? 1.15
           : 1.0;
       return {
@@ -1544,31 +1803,37 @@ export function applyEncounterTweak(
       };
     });
 
-    const updatedName = tweak.templateName
-      ? `${tweak.templateName} ${m.name}`
+    const updatedName = tpl
+      ? `${tpl} ${m.name}`
       : m.name;
 
     return {
       ...m,
       name: updatedName,
-      cr: Math.max(0.25, round1(m.cr + crDelta)),
+      cr: updatedCr,
       hp: Math.max(4, Math.round(m.hp * hpMult)),
       ac: Math.max(8, Math.round(m.ac + acDelta)),
-      ...(m.touchAc !== undefined ? { touchAc: Math.max(6, Math.round(m.touchAc + Math.trunc(acDelta / 2))) } : {}),
-      ...(m.flatFootedAc !== undefined ? { flatFootedAc: Math.max(8, Math.round(m.flatFootedAc + acDelta)) } : {}),
+      ...(m.touchAc !== undefined ? { touchAc: Math.max(6, Math.round(m.touchAc + touchAcDelta)) } : {}),
+      ...(m.flatFootedAc !== undefined ? { flatFootedAc: Math.max(8, Math.round(m.flatFootedAc + flatFootedAcDelta)) } : {}),
       saves: {
-        fort: m.saves.fort + saveDelta,
-        ref: m.saves.ref + (tweak.templateName === "Young" ? 0 : saveDelta),
-        will: m.saves.will + saveDelta,
+        fort: m.saves.fort + fortDelta,
+        ref: m.saves.ref + refDelta,
+        will: m.saves.will + willDelta,
       },
       attackBonus: m.attackBonus + atkDelta,
       ...(m.iteratives ? { iteratives: m.iteratives.map((b) => b + atkDelta) } : {}),
+      ...(updatedAttacksPerRound !== undefined ? { attacksPerRound: updatedAttacksPerRound } : {}),
+      ...(updatedInitiative !== undefined ? { initiative: updatedInitiative } : {}),
       ...(m.damagePerHit !== undefined
         ? { damagePerHit: Math.max(2, round1(m.damagePerHit + dmgDelta)) }
         : {}),
       ...(m.dpr !== undefined
         ? { dpr: Math.max(2, round1(m.dpr * (dmgDelta >= 0 ? 1 + dmgDelta * 0.08 : Math.max(0.5, 1 + dmgDelta * 0.08)))) }
         : {}),
+      ...(updatedDr !== undefined ? { dr: updatedDr } : {}),
+      ...(updatedEr !== undefined ? { energyResistances: updatedEr } : {}),
+      ...(updatedSr !== undefined ? { sr: updatedSr } : {}),
+      ...(updatedImmunities !== undefined ? { immunities: updatedImmunities } : {}),
       ...(updatedSpecials ? { specialAbilities: updatedSpecials } : {}),
     };
   });

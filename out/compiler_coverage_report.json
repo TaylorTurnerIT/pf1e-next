@@ -5,22 +5,22 @@
   "irTotalRecords": 20484,
   "original_book_verified": false,
   "validationGate": {
-    "totalRuleElementsValidated": 18458,
+    "totalRuleElementsValidated": 18620,
     "invalidRuleElements": 0,
     "danglingLegacyPf1Uuids": 0,
     "ruleElementCountsByKey": {
-      "ActionTrigger": 37,
+      "ActionTrigger": 41,
       "ArchetypeReplace": 67,
-      "Aura": 123,
+      "Aura": 127,
       "ChoiceSet": 101,
       "CriticalSpec": 31,
-      "DamageDice": 159,
-      "FlatModifier": 7333,
+      "DamageDice": 161,
+      "FlatModifier": 7412,
       "GrantItem": 88,
       "MetamagicModifier": 93,
       "PolymorphForm": 111,
-      "ResistanceDR": 785,
-      "RollOption": 6908,
+      "ResistanceDR": 819,
+      "RollOption": 6947,
       "SpellEffectLink": 2594,
       "StatReplacement": 28
     }
@@ -250,6 +250,21 @@
       "curatedSpellBuffRules": 180,
       "validationErrors": 0
     },
+    "monsterCatalog": {
+      "monsterTemplates": 198,
+      "templateAbilities": 188,
+      "monsterAbilities": 44,
+      "curatedTemplates": 22,
+      "curatedAbilities": 40,
+      "curatedOverlayRules": 162,
+      "invalidCuratedIds": 0,
+      "legacyUuidCount": 0,
+      "monsterCatalogEntries": 430,
+      "curatedMonsterTemplates": 22,
+      "curatedMonsterAbilities": 40,
+      "curatedMonsterOverlayRules": 162,
+      "validationErrors": 0
+    },
     "eitr2021": {
       "totalFeatsCovered": 187,
       "universalCombatOptionsCount": 3,
@@ -268,11 +283,12 @@
     "compiled_equipment_catalog.json": 2084531,
     "compiled_feats_prereqs.json": 902305,
     "compiled_item_rules.json": 2404063,
+    "compiled_monster_catalog.json": 341856,
     "compiled_spell_effect_links.json": 1763651,
     "compiled_trait_rules.json": 1233513,
     "curated_consumables.json": 77779,
     "curated_spell_buffs.json": 124764,
     "eitr_2021_overrides.json": 41182,
-    "manifest.json": 1544
+    "manifest.json": 1755
   }
 }

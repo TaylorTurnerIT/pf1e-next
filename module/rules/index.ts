@@ -571,6 +571,7 @@ export * from "./eitr-ruleset";
 export * from "./compiled-index";
 export * from "./materials-and-enchantments";
 export * from "./consumables-engine";
+export * from "./monster-templates-engine";
 export {
   type PF1AbilityType,
   type AntimagicSuppressionOptions,

@@ -46,6 +46,7 @@ export const COMPILED_PACK_FILENAMES = Object.freeze({
   equipmentCatalog: "compiled_equipment_catalog.json",
   curatedConsumables: "curated_consumables.json",
   curatedSpellBuffs: "curated_spell_buffs.json",
+  monsterCatalog: "compiled_monster_catalog.json",
   eitrOverrides: "eitr_2021_overrides.json",
   manifest: "manifest.json",
 } as const);
@@ -393,6 +394,56 @@ export interface CuratedSpellBuffsPack {
   readonly spellBuffs: readonly CuratedSpellBuffEntry[];
 }
 
+export interface CompiledMonsterEntry {
+  readonly id: string;
+  readonly name: string;
+  readonly tag: string;
+  readonly pack: "monster-templates" | "template-abilities" | "monster-abilities" | string;
+  readonly uuid: string;
+  readonly itemType: string;
+  readonly subType: string | null;
+  readonly abilityType: string | null;
+  readonly crOffset: string | null;
+  readonly simple: boolean;
+  readonly acquired: boolean;
+  readonly inherited: boolean;
+  readonly summons: boolean;
+  readonly creatureTypes: readonly string[];
+  readonly structuredChangesCount: number;
+  readonly hasActions: boolean;
+  readonly hasDr: boolean;
+  readonly hasEres: boolean;
+  readonly original_book_verified: false;
+}
+
+export interface CuratedMonsterOverlayEntry {
+  readonly id: string;
+  readonly name: string;
+  readonly pack: "monster-templates" | "template-abilities" | "monster-abilities" | string;
+  readonly uuid: string;
+  readonly original_book_verified: false;
+  readonly rules: readonly PF1RuleElementSource[];
+  readonly [key: string]: unknown;
+}
+
+export interface CompiledMonsterCatalogOverlays {
+  readonly schemaVersion: string;
+  readonly original_book_verified: false;
+  readonly templates: Readonly<Record<string, CuratedMonsterOverlayEntry>>;
+  readonly abilities: Readonly<Record<string, CuratedMonsterOverlayEntry>>;
+}
+
+export interface CompiledMonsterCatalogPack {
+  readonly schemaVersion: string;
+  readonly description?: string;
+  readonly original_book_verified: false;
+  readonly counts: Readonly<Record<string, number>>;
+  readonly monsterTemplates: readonly CompiledMonsterEntry[];
+  readonly templateAbilities: readonly CompiledMonsterEntry[];
+  readonly monsterAbilities: readonly CompiledMonsterEntry[];
+  readonly curatedOverlays: CompiledMonsterCatalogOverlays;
+}
+
 export interface CompiledRuleIndexBundle {
   readonly featsPrereqs?: CompiledFeatsPrereqsPack;
   readonly spellEffectLinks?: CompiledSpellEffectLinksPack;
@@ -403,6 +454,7 @@ export interface CompiledRuleIndexBundle {
   readonly equipmentCatalog?: CompiledEquipmentCatalogPack;
   readonly curatedConsumables?: CuratedConsumablesPack;
   readonly curatedSpellBuffs?: CuratedSpellBuffsPack;
+  readonly monsterCatalog?: CompiledMonsterCatalogPack;
   readonly eitrOverrides?: CompiledEitrOverridesManifest;
   readonly manifest?: CompiledOverridesManifest;
 }
@@ -424,6 +476,8 @@ export interface CompiledRuleIndexStats {
   readonly equipmentCatalogCount: number;
   readonly curatedConsumableCount: number;
   readonly curatedSpellBuffCount: number;
+  readonly monsterCatalogCount: number;
+  readonly curatedMonsterOverlayCount: number;
   readonly eitrFeatsCovered: number;
   readonly original_book_verified: false;
 }
@@ -568,6 +622,17 @@ export class CompiledRuleIndex {
   private readonly spellBuffBySpellDocId = new Map<string, CuratedSpellBuffEntry>();
   private readonly spellBuffByNormName = new Map<string, CuratedSpellBuffEntry>();
   private readonly spellBuffByUuid = new Map<string, CuratedSpellBuffEntry>();
+
+  private readonly allMonsterEntries: readonly CompiledMonsterEntry[];
+  private readonly monsterById = new Map<string, CompiledMonsterEntry>();
+  private readonly monsterByTag = new Map<string, CompiledMonsterEntry>();
+  private readonly monsterByNormName = new Map<string, CompiledMonsterEntry>();
+  private readonly monsterByUuid = new Map<string, CompiledMonsterEntry>();
+  private readonly allCuratedMonsterOverlays: readonly CuratedMonsterOverlayEntry[];
+  private readonly curatedMonsterOverlayById = new Map<string, CuratedMonsterOverlayEntry>();
+  private readonly curatedMonsterOverlayByTag = new Map<string, CuratedMonsterOverlayEntry>();
+  private readonly curatedMonsterOverlayByNormName = new Map<string, CuratedMonsterOverlayEntry>();
+  private readonly curatedMonsterOverlayByUuid = new Map<string, CuratedMonsterOverlayEntry>();
 
   private readonly eitrRemovedSet = new Set<string>();
   private readonly eitrWeaponGroupByFeatId = new Map<string, CompiledEitrWeaponGroupUpgrade>();
@@ -811,6 +876,76 @@ export class CompiledRuleIndex {
       }
     }
 
+    // 5F. Index Monster Templates, Template Abilities, UMRs & Curated Monster Overlays
+    const monsterPack = bundle.monsterCatalog;
+    const monsterEntries: CompiledMonsterEntry[] = monsterPack
+      ? [
+          ...(monsterPack.monsterTemplates ?? []),
+          ...(monsterPack.templateAbilities ?? []),
+          ...(monsterPack.monsterAbilities ?? []),
+        ]
+      : [];
+    this.allMonsterEntries = monsterEntries;
+    for (let i = 0; i < monsterEntries.length; i += 1) {
+      const m = monsterEntries[i]!;
+      this.monsterById.set(normalizeEntityId(m.id), m);
+      if (m.tag) {
+        const tagKey = normalizeEntityId(m.tag);
+        if (!this.monsterByTag.has(tagKey)) {
+          this.monsterByTag.set(tagKey, m);
+        }
+      }
+      if (m.uuid) {
+        for (const alias of expandCompendiumUuidAliases(m.uuid)) {
+          if (!this.monsterByUuid.has(alias)) {
+            this.monsterByUuid.set(alias, m);
+          }
+        }
+      }
+      const nn = normalizeLookupName(m.name);
+      if (nn && !this.monsterByNormName.has(nn)) {
+        this.monsterByNormName.set(nn, m);
+      }
+    }
+    const monsterOverlayList: CuratedMonsterOverlayEntry[] = [];
+    if (monsterPack?.curatedOverlays) {
+      const overlayGroups = [
+        monsterPack.curatedOverlays.templates,
+        monsterPack.curatedOverlays.abilities,
+      ];
+      for (const group of overlayGroups) {
+        if (!group) continue;
+        for (const [key, entry] of Object.entries(group)) {
+          monsterOverlayList.push(entry);
+          this.curatedMonsterOverlayById.set(key, entry);
+          this.curatedMonsterOverlayById.set(normalizeEntityId(key), entry);
+          if (entry.id) {
+            this.curatedMonsterOverlayById.set(entry.id, entry);
+            this.curatedMonsterOverlayById.set(normalizeEntityId(entry.id), entry);
+          }
+          const linkedEntry = this.monsterById.get(normalizeEntityId(entry.id ?? key));
+          if (linkedEntry?.tag) {
+            const tagKey = normalizeEntityId(linkedEntry.tag);
+            if (!this.curatedMonsterOverlayByTag.has(tagKey)) {
+              this.curatedMonsterOverlayByTag.set(tagKey, entry);
+            }
+          }
+          if (entry.uuid) {
+            for (const alias of expandCompendiumUuidAliases(entry.uuid)) {
+              if (!this.curatedMonsterOverlayByUuid.has(alias)) {
+                this.curatedMonsterOverlayByUuid.set(alias, entry);
+              }
+            }
+          }
+          const nn = normalizeLookupName(entry.name);
+          if (nn && !this.curatedMonsterOverlayByNormName.has(nn)) {
+            this.curatedMonsterOverlayByNormName.set(nn, entry);
+          }
+        }
+      }
+    }
+    this.allCuratedMonsterOverlays = monsterOverlayList;
+
     // 6. Index EitR 2021 Overrides
     if (this.eitrOverrides) {
       for (const rem of this.eitrOverrides.removedFeats) {
@@ -838,6 +973,8 @@ export class CompiledRuleIndex {
       equipmentCatalogCount: this.allEquipmentEntries.length,
       curatedConsumableCount: this.allCuratedConsumables.length,
       curatedSpellBuffCount: this.allCuratedSpellBuffs.length,
+      monsterCatalogCount: this.allMonsterEntries.length,
+      curatedMonsterOverlayCount: this.allCuratedMonsterOverlays.length,
       eitrFeatsCovered: this.eitrOverrides?.totalFeatsCovered ?? 0,
       original_book_verified: false,
     };
@@ -997,6 +1134,39 @@ export class CompiledRuleIndex {
     return this.allCuratedSpellBuffs;
   }
 
+  getCompiledMonsterEntry(idOrTagOrNameOrUuid: string): CompiledMonsterEntry | undefined {
+    if (!idOrTagOrNameOrUuid || !idOrTagOrNameOrUuid.trim()) return undefined;
+    const raw = idOrTagOrNameOrUuid.trim();
+    if (raw.startsWith("Compendium.")) {
+      return this.monsterByUuid.get(normalizeUuidKey(raw));
+    }
+    const idKey = normalizeEntityId(raw);
+    return (
+      this.monsterById.get(idKey)
+      ?? this.monsterByTag.get(idKey)
+      ?? this.monsterByNormName.get(normalizeLookupName(raw))
+    );
+  }
+
+  getCuratedMonsterOverlay(idOrTagOrNameOrUuid: string): CuratedMonsterOverlayEntry | undefined {
+    if (!idOrTagOrNameOrUuid || !idOrTagOrNameOrUuid.trim()) return undefined;
+    const raw = idOrTagOrNameOrUuid.trim();
+    if (raw.startsWith("Compendium.")) {
+      return this.curatedMonsterOverlayByUuid.get(normalizeUuidKey(raw));
+    }
+    const idKey = normalizeEntityId(raw);
+    return (
+      this.curatedMonsterOverlayById.get(raw)
+      ?? this.curatedMonsterOverlayById.get(idKey)
+      ?? this.curatedMonsterOverlayByTag.get(idKey)
+      ?? this.curatedMonsterOverlayByNormName.get(normalizeLookupName(raw))
+    );
+  }
+
+  getAllCuratedMonsterOverlays(): readonly CuratedMonsterOverlayEntry[] {
+    return this.allCuratedMonsterOverlays;
+  }
+
   getCompiledItemEntry(idOrNameOrUuid: string): CompiledItemRuleEntry | undefined {
     if (!idOrNameOrUuid || !idOrNameOrUuid.trim()) return undefined;
     const raw = idOrNameOrUuid.trim();
@@ -1084,6 +1254,7 @@ export async function loadCompiledRuleIndex(
     equipmentCatalog,
     curatedConsumables,
     curatedSpellBuffs,
+    monsterCatalog,
     eitrOverrides,
     manifest,
   ] = await Promise.all([
@@ -1104,6 +1275,9 @@ export async function loadCompiledRuleIndex(
     Promise.resolve()
       .then(() => loader(COMPILED_PACK_FILENAMES.curatedSpellBuffs))
       .catch(() => undefined),
+    Promise.resolve()
+      .then(() => loader(COMPILED_PACK_FILENAMES.monsterCatalog))
+      .catch(() => undefined),
     loader(COMPILED_PACK_FILENAMES.eitrOverrides),
     loader(COMPILED_PACK_FILENAMES.manifest),
   ]);
@@ -1118,6 +1292,7 @@ export async function loadCompiledRuleIndex(
     ...(equipmentCatalog !== undefined ? { equipmentCatalog: equipmentCatalog as CompiledEquipmentCatalogPack } : {}),
     ...(curatedConsumables !== undefined ? { curatedConsumables: curatedConsumables as CuratedConsumablesPack } : {}),
     ...(curatedSpellBuffs !== undefined ? { curatedSpellBuffs: curatedSpellBuffs as CuratedSpellBuffsPack } : {}),
+    ...(monsterCatalog !== undefined ? { monsterCatalog: monsterCatalog as CompiledMonsterCatalogPack } : {}),
     eitrOverrides: eitrOverrides as CompiledEitrOverridesManifest,
     manifest: manifest as CompiledOverridesManifest,
   });
@@ -1298,6 +1473,26 @@ export function getAllCuratedSpellBuffs(
   index: CompiledRuleIndex = defaultCompiledRuleIndex,
 ): readonly CuratedSpellBuffEntry[] {
   return index.getAllCuratedSpellBuffs();
+}
+
+export function getCompiledMonsterEntry(
+  idOrTagOrNameOrUuid: string,
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): CompiledMonsterEntry | undefined {
+  return index.getCompiledMonsterEntry(idOrTagOrNameOrUuid);
+}
+
+export function getCuratedMonsterOverlay(
+  idOrTagOrNameOrUuid: string,
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): CuratedMonsterOverlayEntry | undefined {
+  return index.getCuratedMonsterOverlay(idOrTagOrNameOrUuid);
+}
+
+export function getAllCuratedMonsterOverlays(
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): readonly CuratedMonsterOverlayEntry[] {
+  return index.getAllCuratedMonsterOverlays();
 }
 
 export function getCompiledItemRules(

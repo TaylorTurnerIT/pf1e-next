@@ -288,7 +288,18 @@ export async function runShardB(port = 30102) {
         // ------------------------------------------------------------------
         await nearTok.update({ elevation: 0, disposition: CONST.TOKEN_DISPOSITIONS.NEUTRAL }, { animate: false });
         await farTok.update({ x: 18 * gridPx, y: 18 * gridPx }, { animate: false });
-        await waitMs(120);
+        for (
+          let i = 0;
+          i < 30
+          && (
+            Number(nearTok.object?.document?.elevation ?? nearTok.elevation) !== 0
+            || Number(nearTok.object?.document?.disposition ?? nearTok.disposition) !== CONST.TOKEN_DISPOSITIONS.NEUTRAL
+          );
+          i += 1
+        ) {
+          await waitMs(40);
+        }
+        await waitMs(80);
         const dlgNeut = new pf1.applications.actor.AltAttackDialogPF({ actor: hero, strikeId: swordItem.id, mode: "single" });
         await dlgNeut.render({ force: true });
         await waitMs(80);
@@ -297,8 +308,19 @@ export async function runShardB(port = 30102) {
         await dlgNeut.close();
 
         // Restore hostile Goblin at 5 ft and test Charge (-2 AC) automatic 1-round buff!
-        await nearTok.update({ disposition: CONST.TOKEN_DISPOSITIONS.HOSTILE }, { animate: false });
-        await waitMs(120);
+        await nearTok.update({ elevation: 0, disposition: CONST.TOKEN_DISPOSITIONS.HOSTILE }, { animate: false });
+        for (
+          let i = 0;
+          i < 30
+          && (
+            Number(nearTok.object?.document?.elevation ?? nearTok.elevation) !== 0
+            || Number(nearTok.object?.document?.disposition ?? nearTok.disposition) !== CONST.TOKEN_DISPOSITIONS.HOSTILE
+          );
+          i += 1
+        ) {
+          await waitMs(40);
+        }
+        await waitMs(80);
         const acBeforeCharge = hero.system.attributes.ac.normal.total;
         const dlgCharge = new pf1.applications.actor.AltAttackDialogPF({ actor: hero, strikeId: swordItem.id, mode: "single" });
         await dlgCharge.render({ force: true });
