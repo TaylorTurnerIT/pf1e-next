@@ -33,6 +33,7 @@ import {
   type MetricRelevance,
 } from "../../engine/benchpressing-advisor";
 import {
+  BASE_CLASS_FEATURE_UNLOCKS,
   EITR_WEAPON_GROUP_SCOPED_FEATS,
   PF1_ALIGNMENTS,
   computeAutoGrantedProficienciesAndFeats,
@@ -2768,10 +2769,15 @@ function computeArchetypeDiffMatrix(
   for (const [clsKey, lvl] of Object.entries(state.classLevels)) {
     if (lvl <= 0) continue;
     const def = resolveClassDef(clsKey);
+    const seenForClass = new Set<string>();
     for (const feat of def.baseFeatures) {
       const fClass = feat.featureTag.startsWith("class_feature:")
         ? feat.featureTag.split(":")[1] ?? def.tag
         : def.tag;
+      const shortTag = feat.featureTag.includes(":")
+        ? feat.featureTag.split(":").pop()!
+        : feat.featureTag;
+      seenForClass.add(`${normalizeClassTag(fClass)}|${normalizeFeatureTag(shortTag)}`);
       baseFeatureUnlocks.push({
         classTag: fClass,
         featureTag: feat.featureTag,
@@ -2783,11 +2789,31 @@ function computeArchetypeDiffMatrix(
         minLevel: feat.minLevel,
       });
       featureNameMap.set(normalizeFeatureTag(feat.featureTag), feat.name);
-      const shortTag = feat.featureTag.includes(":")
-        ? feat.featureTag.split(":").pop()!
-        : feat.featureTag;
       featureNameMap.set(normalizeFeatureTag(shortTag), feat.name);
       featureBaseLevelMap.set(`${fClass}::${normalizeFeatureTag(feat.featureTag)}`, feat.minLevel);
+    }
+
+    const normCls = normalizeClassTag(clsKey);
+    const canonicalUnlocks = BASE_CLASS_FEATURE_UNLOCKS[normCls];
+    if (canonicalUnlocks) {
+      for (const cu of canonicalUnlocks) {
+        const shortTag = cu.featureTag.includes(":")
+          ? cu.featureTag.split(":").pop()!
+          : cu.featureTag;
+        const dedupKey = `${normalizeClassTag(cu.classTag)}|${normalizeFeatureTag(shortTag)}`;
+        if (seenForClass.has(dedupKey)) continue;
+        seenForClass.add(dedupKey);
+        baseFeatureUnlocks.push(cu);
+        baseFeatureDescriptors.push({
+          classTag: cu.classTag,
+          featureTag: cu.featureTag,
+          minLevel: cu.unlockLevel,
+        });
+        const label = humanizeSlug(cu.featureTag);
+        featureNameMap.set(normalizeFeatureTag(cu.featureTag), label);
+        featureNameMap.set(normalizeFeatureTag(shortTag), label);
+        featureBaseLevelMap.set(`${cu.classTag}::${normalizeFeatureTag(cu.featureTag)}`, cu.unlockLevel);
+      }
     }
   }
 
@@ -3522,6 +3548,16 @@ function computeDerivedMechanics(
     psychic: maxPsychic,
   });
 
+  const ownedFeatChoices: Record<string, string[]> = {};
+  for (const sel of state.selectedFeats) {
+    const choice = sel.choiceValue?.trim();
+    if (!choice) continue;
+    const fid = normalizeFeatId(sel.featId);
+    const list = ownedFeatChoices[fid] ?? [];
+    if (!list.includes(choice)) list.push(choice);
+    ownedFeatChoices[fid] = list;
+  }
+
   const actorPrereqState: ActorPrerequisiteState = {
     rulesetVariant: state.rulesetVariant,
     characterLevel: level,
@@ -3531,6 +3567,7 @@ function computeDerivedMechanics(
     classLevels: expandedClassLevels,
     skillRanks: state.skillRanks,
     ownedFeats: prereqOwnedFeats,
+    ownedFeatChoices,
     baseClassFeatures: archInfo.baseFeatureUnlocks,
     archetypes: archInfo.allActiveArchetypes.map((a) => a.rule),
     archetypeIds: archInfo.allActiveArchetypes.map((a) => a.archetypeId),

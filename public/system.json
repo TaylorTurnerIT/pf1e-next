@@ -4,11 +4,11 @@
   "description": "An independent GPL-3.0 + OGL v1.0a fork of foundryvtt-pathfinder1 (pf1 v11.11) combining Wrath of the Righteous-inspired UI/UX and PF2e-style declarative Rule Elements on strict Paizo 1PP RAW. Uses Paizo trademarks and copyrights under Paizo's Community Use Policy; not published, endorsed, or approved by Paizo Inc.",
   "version": "0.1.0-alpha.1",
   "license": "LICENSE.txt",
-  "url": "https://github.com/OWNER/pf1e-next",
-  "manifest": "https://github.com/OWNER/pf1e-next/releases/latest/download/system.json",
-  "download": "https://github.com/OWNER/pf1e-next/releases/download/v0.1.0-alpha.1/pf1-next-0.1.0-alpha.1.zip",
-  "bugs": "https://github.com/OWNER/pf1e-next/issues",
-  "changelog": "https://github.com/OWNER/pf1e-next/blob/main/CHANGELOG.md",
+  "url": "https://github.com/TaylorTurnerIT/pf1e-next",
+  "manifest": "https://github.com/TaylorTurnerIT/pf1e-next/releases/latest/download/system.json",
+  "download": "https://github.com/TaylorTurnerIT/pf1e-next/releases/download/v0.1.0-alpha.1/pf1-next-0.1.0-alpha.1.zip",
+  "bugs": "https://github.com/TaylorTurnerIT/pf1e-next/issues",
+  "changelog": "https://github.com/TaylorTurnerIT/pf1e-next/blob/main/CHANGELOG.md",
   "authors": [
     {
       "name": "PF1e-Next Maintainers (independent GPL-3.0 + OGL v1.0a fork of foundryvtt-pathfinder1 v11.11)"

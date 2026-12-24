@@ -209,6 +209,7 @@ export function hasUncannyDodge(
   if (actor.items) {
     for (const item of actor.items) {
       if (!item) continue;
+      if (item.type === "skill") continue;
       if (item.isActive === false || item.enabled === false) continue;
       if (item.system?.disabled === true) continue;
       if (item.type === "buff" && item.system?.active === false) continue;

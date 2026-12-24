@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: Verify & Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check PF1e-Next TypeScript
+        run: npm run typecheck:next
+
+      - name: Run unit tests
+        run: npm run test:unit
+
+      - name: Run Lean-grounded invariant tests
+        run: npm run test:invariants
+
+      - name: Build production dist and compendiums
+        run: npm run build:ci

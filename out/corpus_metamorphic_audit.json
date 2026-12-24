@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "original_book_verified": false,
-  "durationMs": 4477,
+  "durationMs": 3637,
   "packsDir": "/Users/taylor/Projects/pf1e-next/packs/next-overrides",
   "totalPacksLoaded": 15,
   "packsLoaded": [
@@ -36,14 +36,14 @@
     },
     {
       "filename": "compiled_item_rules.json",
-      "mountedEntries": 4742,
-      "totalRules": 6996,
+      "mountedEntries": 4747,
+      "totalRules": 7002,
       "metadataRecords": 0
     },
     {
       "filename": "compiled_trait_rules.json",
-      "mountedEntries": 2650,
-      "totalRules": 3456,
+      "mountedEntries": 2675,
+      "totalRules": 3482,
       "metadataRecords": 0
     },
     {
@@ -55,7 +55,7 @@
     {
       "filename": "compiled_class_abilities.json",
       "mountedEntries": 2478,
-      "totalRules": 3203,
+      "totalRules": 3224,
       "metadataRecords": 0
     },
     {
@@ -114,12 +114,12 @@
     }
   ],
   "counts": {
-    "manifestTotalValidatedRuleElements": 20004,
+    "manifestTotalValidatedRuleElements": 20057,
     "manifestInvalidRuleElements": 0,
     "manifestDanglingLegacyPf1Uuids": 0,
-    "loadedRuleElements": 20004,
+    "loadedRuleElements": 20057,
     "nestedRulesAudited": 2750,
-    "mountedEntries": 13068,
+    "mountedEntries": 13098,
     "metadataOnlyRecords": 6238,
     "ruleKeyCounts": {
       "ActionTrigger": 47,
@@ -128,20 +128,20 @@
       "ChoiceSet": 104,
       "CriticalSpec": 31,
       "DamageDice": 162,
-      "FlatModifier": 7605,
+      "FlatModifier": 7623,
       "GrantItem": 681,
-      "MetamagicModifier": 108,
+      "MetamagicModifier": 109,
       "PolymorphForm": 124,
       "ResistanceDR": 861,
-      "RollOption": 7341,
+      "RollOption": 7375,
       "SpellEffectLink": 2600,
       "StatReplacement": 30
     },
-    "totalPipelineRuns": 82469
+    "totalPipelineRuns": 82649
   },
   "law1FormulaAndRuntime": {
-    "entriesChecked": 13068,
-    "formulaStringsChecked": 453,
+    "entriesChecked": 13098,
+    "formulaStringsChecked": 457,
     "abilityScoresTested": [
       8,
       10,
@@ -217,7 +217,7 @@
     ]
   },
   "law2SelectorsAndNoOps": {
-    "flatModifierSelectorInstances": 9333,
+    "flatModifierSelectorInstances": 9357,
     "uniqueFlatModifierSelectors": 150,
     "selectorClassificationCounts": {
       "PIPELINE_STAGE4_CONSUMED": 109,
@@ -225,14 +225,14 @@
       "UNREGISTERED_OR_DEAD_SELECTOR": 31
     },
     "selectorInstanceClassificationCounts": {
-      "PIPELINE_STAGE4_CONSUMED": 9169,
+      "PIPELINE_STAGE4_CONSUMED": 9193,
       "DOWNSTREAM_RESOLVER_CONSUMED": 91,
       "UNREGISTERED_OR_DEAD_SELECTOR": 73
     },
     "otherRuleSelectorsChecked": 223,
     "otherDeadSelectors": 0,
     "entryActivationCounts": {
-      "PRODUCED_EFFECT": 12052,
+      "PRODUCED_EFFECT": 12082,
       "SILENT_NOOP_WHEN_ACTIVE": 9,
       "EXPECTED_CONTEXTUAL_GATED": 451,
       "NON_PIPELINE_METADATA_RULE": 556
@@ -864,11 +864,11 @@
     ]
   },
   "law3Reversibility": {
-    "entriesChecked": 13068,
-    "entriesPassed": 13068,
+    "entriesChecked": 13098,
+    "entriesPassed": 13098,
     "entriesFailed": 0,
-    "stage5NonMutationChecked": 13068,
-    "stage5NonMutationPassed": 13068,
+    "stage5NonMutationChecked": 13098,
+    "stage5NonMutationPassed": 13098,
     "stage5NonMutationFailed": 0,
     "baseContextUnmutated": true,
     "findings": []
@@ -883,18 +883,18 @@
       "su": 95
     },
     "mountedAbilityTypeCounts": {
-      "ex": 512,
-      "null": 426,
+      "ex": 513,
+      "null": 425,
       "sp": 393,
       "spell": 2170,
       "su": 1256
     },
     "suSpSpellEntriesChecked": 3819,
-    "suSpSpellRulesSuppressed": 6967,
+    "suSpSpellRulesSuppressed": 6978,
     "suSpSpellLeaks": 0,
-    "exEntriesChecked": 512,
+    "exEntriesChecked": 513,
     "exRulesOverSuppressed": 0,
-    "nullEntriesChecked": 426,
+    "nullEntriesChecked": 425,
     "nullEntriesWithRulesSuppressed": 0,
     "exemptOrStructuralPreserved": 2,
     "findings": []

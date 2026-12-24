@@ -10706,6 +10706,1156 @@
           }
         }
       ]
+    },
+    {
+      "id": "trait:acadamae_neophyte",
+      "name": "Acadamae Neophyte",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "magic",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_acadamae_neophyte",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:acadamae_neophyte:active",
+          "label": "Acadamae Neophyte (extra Knowledge (planes) monster info)",
+          "sourceTag": "trait:acadamae_neophyte",
+          "domain": "spell",
+          "option": "self:trait:acadamae-neophyte",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Paizo PZO9458, p. 10",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:ascendant_recollection",
+      "name": "Ascendant Recollection",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "magic",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_ascendant_recollection",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:ascendant_recollection:active",
+          "label": "Ascendant Recollection (+1 effective sorcerer level for 1st-level bloodline power)",
+          "sourceTag": "trait:ascendant_recollection",
+          "domain": "spell",
+          "option": "self:trait:ascendant-recollection",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Campaign, p. 56",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:axe_to_grind",
+      "name": "Axe to Grind",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "combat",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_axe_to_grind",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:axe_to_grind:active",
+          "label": "Axe to Grind (+1 trait damage vs foe threatened only by you)",
+          "sourceTag": "trait:axe_to_grind",
+          "domain": "combat",
+          "option": "self:trait:axe-to-grind",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Campaign, p. 51",
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "trait:axe-to-grind:damage",
+          "label": "Axe to Grind (+1 trait damage)",
+          "sourceTag": "trait:axe_to_grind",
+          "selector": "damage",
+          "value": 1,
+          "bonusType": "trait",
+          "predicate": [
+            "self:trait:axe-to-grind"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Campaign, p. 51",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:balancer_s_banishing",
+      "name": "Balancer's Banishing",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "magic",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_balancer_s_banishing",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:balancer_s_banishing:active",
+          "label": "Balancer's Banishing (+1 DC banishing aligned outsiders while neutral)",
+          "sourceTag": "trait:balancer_s_banishing",
+          "domain": "spell",
+          "option": "self:trait:balancers-banishing",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Paizo PZO9443, p. 9",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:bloodthirsty",
+      "name": "Bloodthirsty",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "combat",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_bloodthirsty",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:bloodthirsty:active",
+          "label": "Bloodthirsty (+1 damage on crit confirm or drop to 0 HP)",
+          "sourceTag": "trait:bloodthirsty",
+          "domain": "combat",
+          "option": "self:trait:bloodthirsty",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Campaign, p. 52",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:born_under_the_stranger",
+      "name": "Born under the Stranger",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "combat",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_born_under_the_stranger",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:born_under_the_stranger:active",
+          "label": "Born under the Stranger (reduced feint penalties vs aberrations)",
+          "sourceTag": "trait:born_under_the_stranger",
+          "domain": "combat",
+          "option": "self:trait:born-under-the-stranger",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Paizo PZO9449, p. 31",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:desperate_speed",
+      "name": "Desperate Speed",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "magic",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_desperate_speed",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:desperate_speed:active",
+          "label": "Desperate Speed (+5 ft enhancement to one eidolon speed you lack)",
+          "sourceTag": "trait:desperate_speed",
+          "domain": "spell",
+          "option": "self:trait:desperate-speed",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Campaign, p. 56",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:diabolical_dabbler",
+      "name": "Diabolical Dabbler",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "magic",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_diabolical_dabbler",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:diabolical_dabbler:active",
+          "label": "Diabolical Dabbler (summoned fiendish animals +1 HP/HD)",
+          "sourceTag": "trait:diabolical_dabbler",
+          "domain": "spell",
+          "option": "self:trait:diabolical-dabbler",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Paizo PZO9407, p. 19",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:faith_s_hunter",
+      "name": "Faith's Hunter",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "combat",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_faith_s_hunter",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:faith_s_hunter:active",
+          "label": "Faith's Hunter (crit vs favored enemy extends divine spell +1 rd)",
+          "sourceTag": "trait:faith_s_hunter",
+          "domain": "combat",
+          "option": "self:trait:faiths-hunter",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Campaign, p. 53",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:greater_link",
+      "name": "Greater Link",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "magic",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_greater_link",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:greater_link:active",
+          "label": "Greater Link (extra Knowledge (planes) info)",
+          "sourceTag": "trait:greater_link",
+          "domain": "spell",
+          "option": "self:trait:greater-link",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Campaign, p. 57",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:horrifying_mind",
+      "name": "Horrifying Mind",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "magic",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_horrifying_mind",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:horrifying_mind:active",
+          "label": "Horrifying Mind (shaken retaliation vs mind-reading humanoids)",
+          "sourceTag": "trait:horrifying_mind",
+          "domain": "spell",
+          "option": "self:trait:horrifying-mind",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Paizo PZO9450, p. 9",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:jacket_training",
+      "name": "Jacket Training",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "combat",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_jacket_training",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:jacket_training:active",
+          "label": "Jacket Training (treat armored coat as light armor)",
+          "sourceTag": "trait:jacket_training",
+          "domain": "combat",
+          "option": "self:trait:jacket-training",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Paizo PZO9467, p. 2",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:larger_than_life",
+      "name": "Larger Than Life",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "combat",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_larger_than_life",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:larger_than_life:active",
+          "label": "Larger Than Life (+1 effective size for Intimidate with firearm)",
+          "sourceTag": "trait:larger_than_life",
+          "domain": "combat",
+          "option": "self:trait:larger-than-life",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Campaign, p. 53",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:less_effort",
+      "name": "Less Effort",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "magic",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_less_effort",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:less_effort:active",
+          "label": "Less Effort (+2 CL for duration of chosen abjuration/transmutation spell)",
+          "sourceTag": "trait:less_effort",
+          "domain": "spell",
+          "option": "self:trait:less-effort",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Paizo PZO9464, p. 10",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:merciful_scimitar",
+      "name": "Merciful Scimitar",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "combat",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_merciful_scimitar",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:merciful_scimitar:active",
+          "label": "Merciful Scimitar (no nonlethal penalty with scimitar)",
+          "sourceTag": "trait:merciful_scimitar",
+          "domain": "combat",
+          "option": "self:trait:merciful-scimitar",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Paizo PZO9463, p. 5",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:never_stop_shooting",
+      "name": "Never Stop Shooting",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "combat",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_never_stop_shooting",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:never_stop_shooting:active",
+          "label": "Never Stop Shooting (act disabled below 0 HP for firearm actions only)",
+          "sourceTag": "trait:never_stop_shooting",
+          "domain": "combat",
+          "option": "self:trait:never-stop-shooting",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Campaign, p. 53",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:pathfinder_s_focus",
+      "name": "Pathfinder's Focus",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "magic",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_pathfinder_s_focus",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:pathfinder_s_focus:active",
+          "label": "Pathfinder's Focus (compass arcane bond upgradable to wayfinder)",
+          "sourceTag": "trait:pathfinder_s_focus",
+          "domain": "spell",
+          "option": "self:trait:pathfinders-focus",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Paizo PZO9435, p. 13",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:scholar_of_the_analects",
+      "name": "Scholar of the Analects",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "magic",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_scholar_of_the_analects",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:scholar_of_the_analects:active",
+          "label": "Scholar of the Analects (read magic 3/day SLA)",
+          "sourceTag": "trait:scholar_of_the_analects",
+          "domain": "spell",
+          "option": "self:trait:scholar-of-the-analects",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "resourceCost": {
+            "poolTag": "uses:trait:scholar-of-the-analects",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Paizo PZO9465, p. 10",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:shadow_trained",
+      "name": "Shadow Trained",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "combat",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_shadow_trained",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:shadow_trained:active",
+          "label": "Shadow Trained (10% miss chance in dim light)",
+          "sourceTag": "trait:shadow_trained",
+          "domain": "combat",
+          "option": "self:trait:shadow-trained",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Paizo PZO9476, p. 3",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:tenacious_shifting",
+      "name": "Tenacious Shifting",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "magic",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_tenacious_shifting",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:tenacious_shifting:active",
+          "label": "Tenacious Shifting (self transmutation duration +2 rounds)",
+          "sourceTag": "trait:tenacious_shifting",
+          "domain": "spell",
+          "option": "self:trait:tenacious-shifting",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Campaign, p. 58",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:threatening_defender",
+      "name": "Threatening Defender",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "combat",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_threatening_defender",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:threatening_defender:active",
+          "label": "Threatening Defender (Combat Expertise melee attack penalty -1)",
+          "sourceTag": "trait:threatening_defender",
+          "domain": "combat",
+          "option": "self:trait:threatening-defender",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Paizo PZO9407, p. 19",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:unscathed",
+      "name": "Unscathed",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "magic",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_unscathed",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:unscathed:active",
+          "label": "Unscathed (+2 to each existing energy resistance type)",
+          "sourceTag": "trait:unscathed",
+          "domain": "spell",
+          "option": "self:trait:unscathed",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Campaign, p. 58",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:volatile_fuse",
+      "name": "Volatile Fuse",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "combat",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_volatile_fuse",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:volatile_fuse:active",
+          "label": "Volatile Fuse (25% delayed firearm misfire/explosion)",
+          "sourceTag": "trait:volatile_fuse",
+          "domain": "combat",
+          "option": "self:trait:volatile-fuse",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Paizo PZO9486, p. 4",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:wary_eye",
+      "name": "Wary Eye",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "combat",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_wary_eye",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:wary_eye:active",
+          "label": "Wary Eye (oppose init with Wis vs one foe to avoid flat-footed)",
+          "sourceTag": "trait:wary_eye",
+          "domain": "combat",
+          "option": "self:trait:wary-eye",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Paizo PZO9469, p. 6",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:weapon_of_peace",
+      "name": "Weapon of Peace",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "combat",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_weapon_of_peace",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:weapon_of_peace:active",
+          "label": "Weapon of Peace (-2 nonlethal penalty with lethal melee weapons)",
+          "sourceTag": "trait:weapon_of_peace",
+          "domain": "combat",
+          "option": "self:trait:weapon-of-peace",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Paizo PZO9431, p. 7",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:runestone_of_power_1st_level",
+      "name": "Runestone of Power, 1st-Level",
+      "kind": "item",
+      "pack": "pf1-content/pf-wondrous",
+      "uuid": "Compendium.pf1-next.items.Item.runestone_of_power_1st_level",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "runestone-of-power-1st-level:recall",
+          "label": "Runestone of Power (1st-level slot, 1/day)",
+          "sourceTag": "item:runestone_of_power_1st_level",
+          "domain": "spell",
+          "option": "self:item-active:runestone-of-power-1st-level",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": {
+            "poolTag": "uses:runestone-of-power-1st-level",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Advanced Class Guide",
+            "page": 229,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:runestone_of_power_2nd_level",
+      "name": "Runestone of Power, 2nd-Level",
+      "kind": "item",
+      "pack": "pf1-content/pf-wondrous",
+      "uuid": "Compendium.pf1-next.items.Item.runestone_of_power_2nd_level",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "runestone-of-power-2nd-level:recall",
+          "label": "Runestone of Power (2nd-level slot, 1/day)",
+          "sourceTag": "item:runestone_of_power_2nd_level",
+          "domain": "spell",
+          "option": "self:item-active:runestone-of-power-2nd-level",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": {
+            "poolTag": "uses:runestone-of-power-2nd-level",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Advanced Class Guide",
+            "page": 229,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:runestone_of_power_3rd_level",
+      "name": "Runestone of Power, 3rd-Level",
+      "kind": "item",
+      "pack": "pf1-content/pf-wondrous",
+      "uuid": "Compendium.pf1-next.items.Item.runestone_of_power_3rd_level",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "runestone-of-power-3rd-level:recall",
+          "label": "Runestone of Power (3rd-level slot, 1/day)",
+          "sourceTag": "item:runestone_of_power_3rd_level",
+          "domain": "spell",
+          "option": "self:item-active:runestone-of-power-3rd-level",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": {
+            "poolTag": "uses:runestone-of-power-3rd-level",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Advanced Class Guide",
+            "page": 229,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:runestone_of_power_4th_level",
+      "name": "Runestone of Power, 4th-Level",
+      "kind": "item",
+      "pack": "pf1-content/pf-wondrous",
+      "uuid": "Compendium.pf1-next.items.Item.runestone_of_power_4th_level",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "runestone-of-power-4th-level:recall",
+          "label": "Runestone of Power (4th-level slot, 1/day)",
+          "sourceTag": "item:runestone_of_power_4th_level",
+          "domain": "spell",
+          "option": "self:item-active:runestone-of-power-4th-level",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": {
+            "poolTag": "uses:runestone-of-power-4th-level",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Advanced Class Guide",
+            "page": 229,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:runestone_of_power_5th_level",
+      "name": "Runestone of Power, 5th-Level",
+      "kind": "item",
+      "pack": "pf1-content/pf-wondrous",
+      "uuid": "Compendium.pf1-next.items.Item.runestone_of_power_5th_level",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "runestone-of-power-5th-level:recall",
+          "label": "Runestone of Power (5th-level slot, 1/day)",
+          "sourceTag": "item:runestone_of_power_5th_level",
+          "domain": "spell",
+          "option": "self:item-active:runestone-of-power-5th-level",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": {
+            "poolTag": "uses:runestone-of-power-5th-level",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Advanced Class Guide",
+            "page": 229,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:page_of_spell_knowledge_1st_level",
+      "name": "Page of Spell Knowledge 1st-level",
+      "kind": "item",
+      "pack": "pf1-content/pf-wondrous",
+      "uuid": "Compendium.pf1-next.items.Item.page_of_spell_knowledge_1st_level",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "page-of-spell-knowledge-1st-level:known",
+          "label": "Page of Spell Knowledge (1st-level bonus spontaneous spell known)",
+          "sourceTag": "item:page_of_spell_knowledge_1st_level",
+          "domain": "spell",
+          "option": "self:item-active:page-of-spell-knowledge-1st-level",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Equipment",
+            "page": 312,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:page_of_spell_knowledge_2nd_level",
+      "name": "Page of Spell Knowledge 2nd-level",
+      "kind": "item",
+      "pack": "pf1-content/pf-wondrous",
+      "uuid": "Compendium.pf1-next.items.Item.page_of_spell_knowledge_2nd_level",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "page-of-spell-knowledge-2nd-level:known",
+          "label": "Page of Spell Knowledge (2nd-level bonus spontaneous spell known)",
+          "sourceTag": "item:page_of_spell_knowledge_2nd_level",
+          "domain": "spell",
+          "option": "self:item-active:page-of-spell-knowledge-2nd-level",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Equipment",
+            "page": 312,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:page_of_spell_knowledge_3rd_level",
+      "name": "Page of Spell Knowledge 3rd-level",
+      "kind": "item",
+      "pack": "pf1-content/pf-wondrous",
+      "uuid": "Compendium.pf1-next.items.Item.page_of_spell_knowledge_3rd_level",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "page-of-spell-knowledge-3rd-level:known",
+          "label": "Page of Spell Knowledge (3rd-level bonus spontaneous spell known)",
+          "sourceTag": "item:page_of_spell_knowledge_3rd_level",
+          "domain": "spell",
+          "option": "self:item-active:page-of-spell-knowledge-3rd-level",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Equipment",
+            "page": 312,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:boro_bead_1st_level",
+      "name": "Boro Bead 1st Level",
+      "kind": "item",
+      "pack": "pf1-content/pf-wondrous",
+      "uuid": "Compendium.pf1-next.items.Item.boro_bead_1st_level",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "boro-bead-1st-level:recall",
+          "label": "Boro Bead (1st-level extract recall, 1/day)",
+          "sourceTag": "item:boro_bead_1st_level",
+          "domain": "spell",
+          "option": "self:item-active:boro-bead-1st-level",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "predicate": [
+            {
+              "or": [
+                "self:class:alchemist",
+                "self:class:investigator"
+              ]
+            }
+          ],
+          "resourceCost": {
+            "poolTag": "uses:boro-bead-1st-level",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Equipment",
+            "page": 284,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:boro_bead_2nd_level",
+      "name": "Boro Bead 2nd Level",
+      "kind": "item",
+      "pack": "pf1-content/pf-wondrous",
+      "uuid": "Compendium.pf1-next.items.Item.boro_bead_2nd_level",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "boro-bead-2nd-level:recall",
+          "label": "Boro Bead (2nd-level extract recall, 1/day)",
+          "sourceTag": "item:boro_bead_2nd_level",
+          "domain": "spell",
+          "option": "self:item-active:boro-bead-2nd-level",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "predicate": [
+            {
+              "or": [
+                "self:class:alchemist",
+                "self:class:investigator"
+              ]
+            }
+          ],
+          "resourceCost": {
+            "poolTag": "uses:boro-bead-2nd-level",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Equipment",
+            "page": 284,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:boro_bead_3rd_level",
+      "name": "Boro Bead 3rd Level",
+      "kind": "item",
+      "pack": "pf1-content/pf-wondrous",
+      "uuid": "Compendium.pf1-next.items.Item.boro_bead_3rd_level",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "boro-bead-3rd-level:recall",
+          "label": "Boro Bead (3rd-level extract recall, 1/day)",
+          "sourceTag": "item:boro_bead_3rd_level",
+          "domain": "spell",
+          "option": "self:item-active:boro-bead-3rd-level",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "predicate": [
+            {
+              "or": [
+                "self:class:alchemist",
+                "self:class:investigator"
+              ]
+            }
+          ],
+          "resourceCost": {
+            "poolTag": "uses:boro-bead-3rd-level",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Equipment",
+            "page": 284,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:wand_of_cure_light_wounds",
+      "name": "Wand of Cure Light Wounds",
+      "kind": "item",
+      "pack": "pf1-core/magic-items",
+      "uuid": "Compendium.pf1-next.items.Item.wand_of_cure_light_wounds",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "wand-of-cure-light-wounds:cast",
+          "label": "Wand of Cure Light Wounds (CL 1, 1d8+1 healing, 50 charges)",
+          "sourceTag": "item:wand_of_cure_light_wounds",
+          "domain": "spell",
+          "option": "self:item-active:wand-of-cure-light-wounds",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": {
+            "poolTag": "uses:wand-of-cure-light-wounds",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 496,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:metamagic_rod_reach_lesser",
+      "name": "Metamagic Rod, Reach, Lesser",
+      "kind": "item",
+      "pack": "pf1-content/pf-wondrous",
+      "uuid": "Compendium.pf1-next.items.Item.metamagic_rod_reach_lesser",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "rod:metamagic-rod-reach-lesser:toggle",
+          "label": "Metamagic Rod, Reach, Lesser (3/day, up to 3rd-level spell)",
+          "sourceTag": "item:metamagic_rod_reach_lesser",
+          "domain": "spell",
+          "option": "self:item-active:metamagic-rod-reach-lesser",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "free",
+          "resourceCost": {
+            "poolTag": "uses:metamagic-rod-reach-lesser",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Advanced Player's Guide",
+            "page": 309,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "MetamagicModifier",
+          "id": "rod:metamagic-rod-reach-lesser:metamagic",
+          "label": "Metamagic Rod, Reach, Lesser (max spell lvl 3, 3/day)",
+          "sourceTag": "item:metamagic_rod_reach_lesser",
+          "metamagicId": "reach",
+          "slotLevelAdjust": 0,
+          "spontaneousCastingTime": "unchanged",
+          "effects": {},
+          "predicate": [
+            "self:item-active:metamagic-rod-reach-lesser"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Advanced Player's Guide",
+            "page": 309,
+            "originalBookVerified": false
+          }
+        }
+      ]
     }
   ]
 }

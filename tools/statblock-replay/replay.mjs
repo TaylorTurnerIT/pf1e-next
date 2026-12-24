@@ -105,7 +105,7 @@ const SIZE_MAP = {
   colossal: "col",
 };
 
-const ENERGY_TYPES = new Set(["acid", "cold", "electricity", "fire", "sonic", "negative energy", "positive energy"]);
+const ENERGY_TYPES = new Set(["acid", "cold", "electricity", "fire", "sonic", "negative energy", "positive energy", "divine power", "divine", "force"]);
 
 /**
  * Normalize a lookup key for case/punctuation-insensitive matching across packs.
@@ -221,7 +221,7 @@ export function parseBestiaryDrString(raw) {
 export function parseBestiaryResistanceString(raw) {
   const text = String(raw ?? "").toLowerCase();
   const entries = [];
-  const re = /(acid|cold|electricity|fire|sonic|negative energy|positive energy)\s+(\d+)/gi;
+  const re = /(acid|cold|electricity|fire|sonic|negative energy|positive energy|divine power|divine|force)\s+(\d+)/gi;
   let m;
   while ((m = re.exec(text)) !== null) {
     entries.push({ type: m[1].toLowerCase(), value: Number(m[2]) });
@@ -734,7 +734,9 @@ async function buildActorEmbeddedItems(build, indexes, includeExpectedSaveBuffs 
 }
 
 /**
- * Compute pre-gear ability scores from base, racial bonuses, and level-up bumps.
+ * Compute pre-gear ability scores from `base_abilities` (which already includes
+ * racial ability modifiers in Track B's schema) plus `level_up_bumps`.
+ * Matches `pf1_sys/export_foundry_oracle.py:63-70`.
  *
  * @param {object} build - Build specification.
  * @returns {Record<string, number>} Pre-gear ability scores.
@@ -742,7 +744,7 @@ async function buildActorEmbeddedItems(build, indexes, includeExpectedSaveBuffs 
 function computePreGearAbilities(build) {
   const out = {};
   for (const ab of ["str", "dex", "con", "int", "wis", "cha"]) {
-    out[ab] = Number(build.base_abilities?.[ab] ?? 10) + Number(build.racial_ability_bonuses?.[ab] ?? 0);
+    out[ab] = Number(build.base_abilities?.[ab] ?? 10);
   }
   for (const targetAb of Object.values(build.level_up_bumps ?? {})) {
     if (targetAb in out) out[targetAb] += 1;
@@ -833,6 +835,111 @@ async function replayCorpus1Inventory(oraclePath, indexes, tracker) {
 }
 
 /**
+ * Extract an explicit parameterized choice from a build feat row (name or purpose),
+ * returning null when no choice is declared. Strictly honest — never invents choices.
+ *
+ * @param {string} featName - Feat display name (e.g. `"Weapon Focus (Kinetic Blast)"` or `"Spell Focus"`).
+ * @param {string} [purpose] - Optional build feat purpose string.
+ * @returns {{ baseName: string, baseIdSlug: string, choice: string | null }} Parsed feat info.
+ */
+function parseParameterizedFeatRow(featName, purpose = "") {
+  const rawName = String(featName ?? "").trim();
+  const parenMatch = /^(.+?)\s*\(([^)]+)\)\s*$/.exec(rawName);
+  const baseName = parenMatch ? parenMatch[1].trim() : rawName;
+  const baseKey = normalizeLookupKey(baseName);
+  const baseIdSlug = baseKey.replaceAll(/\s+/g, "_");
+  if (parenMatch) {
+    return { baseName, baseIdSlug, choice: parenMatch[2].trim() };
+  }
+
+  const pText = String(purpose ?? "");
+  if (baseKey === "spell focus" || baseKey === "greater spell focus") {
+    const schoolMatch = /\b(abjuration|conjuration|divination|enchantment|evocation|illusion|necromancy|transmutation)\b/i.exec(pText);
+    if (schoolMatch) {
+      return { baseName, baseIdSlug, choice: schoolMatch[1].toLowerCase() };
+    }
+  }
+  if (
+    baseKey === "weapon focus"
+    || baseKey === "greater weapon focus"
+    || baseKey === "weapon specialization"
+    || baseKey === "greater weapon specialization"
+    || baseKey === "improved critical"
+  ) {
+    const wfParen = new RegExp(`${baseName.replaceAll(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*\\(([^)]+)\\)`, "i").exec(pText);
+    if (wfParen) {
+      return { baseName, baseIdSlug, choice: wfParen[1].trim() };
+    }
+    const withMatch = /\bwith\s+([a-z][a-z\s'-]{1,28}?)(?:\s+(?:for|to|and|when|in|on|against|while)\b|[.,;:()]|$)/i.exec(pText);
+    if (withMatch) {
+      return { baseName, baseIdSlug, choice: withMatch[1].trim() };
+    }
+  }
+  return { baseName, baseIdSlug, choice: null };
+}
+
+/**
+ * Derive explicit extra class features declared by a build (e.g. Oracle Life mystery
+ * granting `channel_energy` via the Channel revelation).
+ *
+ * @param {object} build - Standard-30 build entry.
+ * @returns {string[]} Extra active class feature tags.
+ */
+function deriveBuildDeclaredClassFeatures(build) {
+  const extras = [];
+  const hasOracle = Object.keys(build.class_levels ?? {}).some((k) => k.replace(/^class:/, "") === "oracle");
+  if (hasOracle) {
+    const metaText = [
+      String(build.mystery ?? ""),
+      String(build.oracle_mystery ?? ""),
+      String(build.name ?? ""),
+      String(build.summary ?? ""),
+      ...(Array.isArray(build.raw_notes) ? build.raw_notes.map(String) : []),
+    ].join(" ");
+    if (/\blife\b/i.test(metaText) && /\bchannel\b/i.test(metaText)) {
+      extras.push("channel_energy");
+    }
+  }
+  return extras;
+}
+
+/**
+ * Compute permanent worn ability enhancement bonuses from `gear_ability_bonuses`
+ * plus any explicit worn Headband/Belt item `ability_bonuses` (never double-counting).
+ *
+ * @param {object} build - Build specification.
+ * @returns {Record<string, number>} Effective permanent gear enhancement bonus per ability.
+ */
+function computePermanentGearAbilityBonuses(build) {
+  const out = {};
+  for (const ab of ["str", "dex", "con", "int", "wis", "cha"]) {
+    let best = Number(build.gear_ability_bonuses?.[ab] ?? 0);
+    for (const item of build.items ?? []) {
+      const slot = String(item?.slot ?? "").toLowerCase();
+      if (slot === "headband" || slot === "belt" || /\b(?:headband|belt)\b/i.test(String(item?.name ?? ""))) {
+        const itemBonus = Number(item?.ability_bonuses?.[ab] ?? 0);
+        if (itemBonus > best) best = itemBonus;
+      }
+    }
+    out[ab] = Number.isFinite(best) && best > 0 ? best : 0;
+  }
+  return out;
+}
+
+/**
+ * Convert raw build alignment string (e.g. `"NG"`, `"TN"`) to canonical `PF1Alignment`.
+ *
+ * @param {string} raw - Build alignment string.
+ * @returns {string} Canonical uppercase alignment code (`LG`..`CE`, `N`).
+ */
+function toCanonicalDagAlignment(raw) {
+  const up = String(raw ?? "N").trim().toUpperCase();
+  if (up === "TN" || up === "TRUE NEUTRAL") return "N";
+  if (["LG", "NG", "CG", "LN", "N", "CN", "LE", "NE", "CE"].includes(up)) return up;
+  return "N";
+}
+
+/**
  * Replay Corpus 2: All 30 Standard PF1e Builds through real Headless Foundry `ActorPF`
  * and `PrerequisiteDAG.validateSchedule`, logging every missing pack doc and stat mismatch.
  *
@@ -844,6 +951,7 @@ async function replayCorpus1Inventory(oraclePath, indexes, tracker) {
 async function replayCorpus2Standard30(trackBDir, indexes, tracker) {
   const { builds, loader } = loadStandard30Builds(trackBDir);
   const { PrerequisiteDAG, normalizeFeatId } = globalThis.pf1.next.engine;
+  const resolveBuilderContentItem = globalThis.pf1.next.ux?.resolveBuilderContentItem;
   const dag = new PrerequisiteDAG();
 
   const results = [];
@@ -861,6 +969,9 @@ async function replayCorpus2Standard30(trackBDir, indexes, tracker) {
   let racesMatched = 0;
   let totalTraits = 0;
   let traitsResolved = 0;
+  let contentMaterializedTotal = 0;
+  let contentMaterializedOk = 0;
+  let contentMaterializationBuildsOk = 0;
 
   for (const build of builds) {
     const preGear = computePreGearAbilities(build);
@@ -998,13 +1109,18 @@ async function replayCorpus2Standard30(trackBDir, indexes, tracker) {
     // Feat resolution + PrerequisiteDAG schedule validation.
     const scheduledPicks = [];
     const missingFeats = [];
+    const featChoicesByLevel = [];
+    let buildContentOk = true;
+    const materializationErrors = [];
     for (const fRow of build.feats_by_level ?? []) {
       totalFeatsChecked++;
       const fName = String(fRow.feat);
+      const parsedFeat = parseParameterizedFeatRow(fName, fRow.purpose);
       tracker.bumpFreq(fName);
       const fKey = normalizeLookupKey(fName);
-      const inPack = indexes.featPackByKey.has(fKey);
-      const compiledFeat = indexes.featByKey.get(fKey);
+      const baseKey = normalizeLookupKey(parsedFeat.baseName);
+      const inPack = indexes.featPackByKey.has(fKey) || (baseKey !== fKey && indexes.featPackByKey.has(baseKey));
+      const compiledFeat = indexes.featByKey.get(fKey) ?? (baseKey === fKey ? undefined : indexes.featByKey.get(baseKey));
       if (inPack) {
         featsInPack++;
       }
@@ -1020,10 +1136,15 @@ async function replayCorpus2Standard30(trackBDir, indexes, tracker) {
       }
       if (compiledFeat) {
         featsInCompiledPrereqs++;
+        const pickLevel = Number(fRow.level ?? 1);
+        const canonicalId = normalizeFeatId(compiledFeat.featId ?? parsedFeat.baseName);
+        if (parsedFeat.choice) {
+          featChoicesByLevel.push({ level: pickLevel, featId: canonicalId, choice: parsedFeat.choice });
+        }
         scheduledPicks.push({
-          takenLevel: Number(fRow.level ?? 1),
+          takenLevel: pickLevel,
           feat: {
-            id: normalizeFeatId(compiledFeat.featId ?? fName),
+            id: canonicalId,
             name: compiledFeat.name,
             prerequisites: compiledFeat.prerequisites ?? [],
             eitrStatus: compiledFeat.eitrStatus,
@@ -1042,10 +1163,55 @@ async function replayCorpus2Standard30(trackBDir, indexes, tracker) {
           entityId: build.build_id,
         });
       }
+
+      if (typeof resolveBuilderContentItem === "function") {
+        contentMaterializedTotal++;
+        try {
+          const mat = await resolveBuilderContentItem({
+            kind: "feat",
+            name: parsedFeat.baseName,
+            id: compiledFeat?.featId ?? normalizeFeatId(parsedFeat.baseName),
+            ...(parsedFeat.choice ? { choices: { selection: parsedFeat.choice } } : {}),
+          });
+          if (mat?.itemData.type && mat.itemData.name) {
+            contentMaterializedOk++;
+          }
+          else {
+            buildContentOk = false;
+            materializationErrors.push(`feat:${fName}:invalid_payload`);
+          }
+        }
+        catch (err) {
+          buildContentOk = false;
+          materializationErrors.push(`feat:${fName}:${err.message}`);
+        }
+      }
+    }
+
+    if (typeof resolveBuilderContentItem === "function") {
+      for (const tr of build.traits ?? []) {
+        contentMaterializedTotal++;
+        try {
+          const mat = await resolveBuilderContentItem({ kind: "trait", name: String(tr) });
+          if (mat?.itemData.type && mat.itemData.name) {
+            contentMaterializedOk++;
+          }
+          else {
+            buildContentOk = false;
+            materializationErrors.push(`trait:${tr}:invalid_payload`);
+          }
+        }
+        catch (err) {
+          buildContentOk = false;
+          materializationErrors.push(`trait:${tr}:${err.message}`);
+        }
+      }
     }
 
     const totalBuildLevel = Number(build.level ?? 12);
-    const primaryClassTag = Object.keys(build.class_levels ?? {})[0]?.replace(/^class:/, "") ?? "";
+    const gearAbilityBonuses = computePermanentGearAbilityBonuses(build);
+    const extraClassFeatures = deriveBuildDeclaredClassFeatures(build);
+    const dagAlignment = toCanonicalDagAlignment(build.alignment);
     let dagOk = false;
     let dagFailures = [];
     try {
@@ -1058,17 +1224,27 @@ async function replayCorpus2Standard30(trackBDir, indexes, tracker) {
         }
         const abilitiesAtLvl = {};
         for (const ab of ["str", "dex", "con", "int", "wis", "cha"]) {
-          abilitiesAtLvl[ab] = preGear[ab] + Number(build.gear_ability_bonuses?.[ab] ?? 0);
+          abilitiesAtLvl[ab] = preGear[ab] + (gearAbilityBonuses[ab] ?? 0);
+        }
+        const ownedFeatChoices = {};
+        for (const fc of featChoicesByLevel) {
+          if (fc.level <= lvl) {
+            ownedFeatChoices[fc.featId] ??= [];
+            if (!ownedFeatChoices[fc.featId].includes(fc.choice)) {
+              ownedFeatChoices[fc.featId].push(fc.choice);
+            }
+          }
         }
         return {
           rulesetVariant: "paizo_1pp",
-          level: lvl,
+          characterLevel: lvl,
           bab: scaledBab,
           abilities: abilitiesAtLvl,
           classLevels: classLevelsAtLvl,
           ownedFeats: priorFeats,
-          alignment: ALIGN_MAP[build.alignment] ?? "tn",
-          activeClassTag: primaryClassTag,
+          ownedFeatChoices,
+          extraClassFeatures,
+          alignment: dagAlignment,
           maxSpellLevelByTradition: {},
           skillRanks: build.skill_ranks ?? {},
         };
@@ -1115,7 +1291,26 @@ async function replayCorpus2Standard30(trackBDir, indexes, tracker) {
           detail: `slot=${item.slot ?? "unknown"}`,
         });
       }
+
+      if (typeof resolveBuilderContentItem === "function") {
+        contentMaterializedTotal++;
+        try {
+          const mat = await resolveBuilderContentItem({ kind: "item", name: rawName });
+          if (mat?.itemData.type && mat.itemData.name) {
+            contentMaterializedOk++;
+          }
+          else {
+            buildContentOk = false;
+            materializationErrors.push(`item:${rawName}:invalid_payload`);
+          }
+        }
+        catch (err) {
+          buildContentOk = false;
+          materializationErrors.push(`item:${rawName}:${err.message}`);
+        }
+      }
     }
+    if (buildContentOk) contentMaterializationBuildsOk++;
 
     const coreOk = mismatches.length === 0 && missingClasses.length === 0;
     if (coreOk) coreStatsMatched++;
@@ -1130,6 +1325,8 @@ async function replayCorpus2Standard30(trackBDir, indexes, tracker) {
       totalSaveDeltasVsSummary: totalSaveDeltas,
       dagValid: dagOk,
       dagFailures,
+      contentMaterializedOk: buildContentOk,
+      materializationErrors,
       missingFeats,
       missingItems,
     });
@@ -1141,6 +1338,12 @@ async function replayCorpus2Standard30(trackBDir, indexes, tracker) {
     coreStatsMatched,
     coreStatsFailed: results.length - coreStatsMatched,
     dagLegalBuilds,
+    contentMaterialization: {
+      buildsOk: contentMaterializationBuildsOk,
+      buildsTotal: results.length,
+      entriesOk: contentMaterializedOk,
+      entriesTotal: contentMaterializedTotal,
+    },
     racesMatched,
     archetypes: { total: archetypesTotal, resolved: archetypesResolved },
     traits: { total: totalTraits, resolved: traitsResolved },

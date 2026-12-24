@@ -61,13 +61,13 @@ For full world bundles or single items, use `pf1eNext.compat.importPf1World(bund
 
 ## Release Tooling & Manifest URLs
 
-`public/system.json` ships with placeholder GitHub URLs (`https://github.com/OWNER/pf1e-next/...`) and prerelease version `0.1.0-alpha.1`.
+`public/system.json` targets `https://github.com/TaylorTurnerIT/pf1e-next` at prerelease version `0.1.0-alpha.1`.
 
-Once the target GitHub repository exists, stamp real URLs and build a release archive:
+To restamp GitHub URLs and build a release archive:
 
 ```bash
 # Stamp real GitHub URLs into public/system.json
-node ./tools/release.mjs stamp --repo-url https://github.com/<org>/<repo> --write
+node ./tools/release.mjs stamp --repo-url https://github.com/TaylorTurnerIT/pf1e-next --write
 
 # Bump versions cleanly (supports prerelease, patch, minor, major)
 npm run prerelease -- --no-git   # 0.1.0-alpha.1 -> 0.1.0-alpha.2
@@ -75,7 +75,7 @@ npm run patch -- --no-git        # 0.1.0-alpha.2 -> 0.1.0
 
 # Build production dist/ (never dev build) and package release/pf1-next-<version>.zip + release/system.json
 npm run build:ci
-PF1_NEXT_REPO_URL=https://github.com/<org>/<repo> npm run release:package
+PF1_NEXT_REPO_URL=https://github.com/TaylorTurnerIT/pf1e-next npm run release:package
 ```
 
 `tools/release.mjs` ignores the 548 legacy upstream fragments in `changelogs/unreleased/` so they are never swallowed into or deleted by `pf1-next` releases. Place new `pf1-next` fragments in `changelogs/pf1-next-unreleased/` or prefix filenames with `pf1-next_` (or include `"system": "pf1-next"` in the JSON).

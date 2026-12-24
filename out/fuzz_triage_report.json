@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
   "original_book_verified": false,
-  "generatedAt": "2026-12-24T19:00:48.512Z",
+  "generatedAt": "2026-12-24T19:37:03.897Z",
   "config": {
-    "seed": 20261226,
+    "seed": 20261227,
     "requestedCount": 10000,
     "minutes": null,
     "workers": 6,
@@ -18,13 +18,13 @@
     "maxShrink": 40
   },
   "throughput": {
-    "wallMs": 34901.73,
-    "casesPerSec": 286.52,
-    "foundryBootMs": 2084.71,
+    "wallMs": 31055.55,
+    "casesPerSec": 322,
+    "foundryBootMs": 981.32,
     "foundryVersion": "14.371.0",
-    "foundryActorsCreated": 287,
-    "foundryEvalMs": 22024.24,
-    "foundryActorsPerSec": 13.03
+    "foundryActorsCreated": 313,
+    "foundryEvalMs": 20698.51,
+    "foundryActorsPerSec": 15.12
   },
   "summary": {
     "totalCases": 10000,
@@ -32,14 +32,14 @@
     "tier1RealDivergences": 0,
     "tier1UnimplementedGaps": 0,
     "tier1HydrationGaps": 31,
-    "foundrySampled": 287,
-    "foundryMatches": 287,
+    "foundrySampled": 313,
+    "foundryMatches": 313,
     "foundryRealDivergences": 0,
     "foundryUnimplementedGaps": 0,
     "foundryHydrationGaps": 0,
     "uniqueRealDivergenceCount": 0,
     "uniqueUnimplementedGapCount": 0,
-    "uniqueHydrationGapCount": 25,
+    "uniqueHydrationGapCount": 21,
     "workerErrorCount": 0
   },
   "byFamily": {
@@ -57,25 +57,25 @@
       "unimplementedGap": 0,
       "hydrationGap": 0
     },
-    "legality": {
-      "total": 2500,
-      "match": 2469,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 31
-    },
     "combat_spell": {
       "total": 2500,
       "match": 2500,
       "realDivergence": 0,
       "unimplementedGap": 0,
       "hydrationGap": 0
+    },
+    "legality": {
+      "total": 2500,
+      "match": 2469,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 31
     }
   },
   "bySubfamily": {
-    "derived_sheet/standard_sheet": {
-      "total": 1208,
-      "match": 1208,
+    "derived_sheet/amf_active": {
+      "total": 988,
+      "match": 988,
       "realDivergence": 0,
       "unimplementedGap": 0,
       "hydrationGap": 0
@@ -87,184 +87,79 @@
       "unimplementedGap": 0,
       "hydrationGap": 0
     },
-    "derived_sheet/amf_active": {
-      "total": 999,
-      "match": 999,
+    "derived_sheet/standard_sheet": {
+      "total": 1212,
+      "match": 1212,
       "realDivergence": 0,
       "unimplementedGap": 0,
       "hydrationGap": 0
     },
     "derived_sheet/fractional_multiclass": {
-      "total": 293,
-      "match": 293,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "legality/double_same_category_trait": {
-      "total": 90,
-      "match": 59,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 31
-    },
-    "combat_spell/miss_chance_mirror_image": {
-      "total": 273,
-      "match": 273,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "legality/legal_archetype_cave_druid": {
-      "total": 225,
-      "match": 225,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "combat_spell/energy_resist_vuln": {
-      "total": 268,
-      "match": 268,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "legality/missing_stat_prereq": {
-      "total": 110,
-      "match": 110,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "legality/legal_single_class": {
-      "total": 212,
-      "match": 212,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "combat_spell/swarm_incorporeal": {
-      "total": 310,
-      "match": 310,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "legality/missing_bab_power_attack": {
-      "total": 118,
-      "match": 118,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "combat_spell/illusion_senses_belief": {
-      "total": 283,
-      "match": 283,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "legality/missing_class_level_gwf": {
-      "total": 103,
-      "match": 103,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "combat_spell/dr_hardness_material": {
-      "total": 257,
-      "match": 257,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "combat_spell/shadow_magic_reality": {
-      "total": 261,
-      "match": 261,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "legality/alchemist_extract_spell_prereq": {
-      "total": 99,
-      "match": 99,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "combat_spell/combat_maneuver": {
-      "total": 276,
-      "match": 276,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "legality/metamagic_over_9th": {
-      "total": 119,
-      "match": 119,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "combat_spell/regeneration_suppression": {
-      "total": 285,
-      "match": 285,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "legality/legal_multiclass": {
-      "total": 244,
-      "match": 244,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "legality/legal_fighter_gwf": {
-      "total": 184,
-      "match": 184,
+      "total": 300,
+      "match": 300,
       "realDivergence": 0,
       "unimplementedGap": 0,
       "hydrationGap": 0
     },
     "combat_spell/metamagic_slot_rod": {
-      "total": 287,
-      "match": 287,
+      "total": 296,
+      "match": 296,
       "realDivergence": 0,
       "unimplementedGap": 0,
       "hydrationGap": 0
     },
-    "legality/conflicting_archetypes": {
-      "total": 96,
-      "match": 96,
+    "legality/alignment_restriction": {
+      "total": 95,
+      "match": 95,
       "realDivergence": 0,
       "unimplementedGap": 0,
       "hydrationGap": 0
     },
-    "legality/metamagic_below_original": {
-      "total": 102,
-      "match": 102,
+    "combat_spell/swarm_incorporeal": {
+      "total": 290,
+      "match": 290,
       "realDivergence": 0,
       "unimplementedGap": 0,
       "hydrationGap": 0
     },
-    "legality/legal_eitr_precise_shot": {
-      "total": 197,
-      "match": 197,
+    "legality/missing_class_level_gwf": {
+      "total": 117,
+      "match": 117,
       "realDivergence": 0,
       "unimplementedGap": 0,
       "hydrationGap": 0
     },
-    "legality/legal_archetype": {
-      "total": 202,
-      "match": 202,
+    "combat_spell/energy_resist_vuln": {
+      "total": 288,
+      "match": 288,
       "realDivergence": 0,
       "unimplementedGap": 0,
       "hydrationGap": 0
     },
-    "legality/missing_feat_prereq_rapid_shot": {
-      "total": 89,
-      "match": 89,
+    "legality/legal_single_class": {
+      "total": 185,
+      "match": 185,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "legality/legal_archetype_cave_druid": {
+      "total": 213,
+      "match": 213,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "combat_spell/shadow_magic_reality": {
+      "total": 256,
+      "match": 256,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "legality/legal_multiclass": {
+      "total": 186,
+      "match": 186,
       "realDivergence": 0,
       "unimplementedGap": 0,
       "hydrationGap": 0
@@ -276,16 +171,121 @@
       "unimplementedGap": 0,
       "hydrationGap": 0
     },
-    "legality/alignment_restriction": {
-      "total": 89,
-      "match": 89,
+    "combat_spell/combat_maneuver": {
+      "total": 297,
+      "match": 297,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "legality/metamagic_over_9th": {
+      "total": 132,
+      "match": 132,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "combat_spell/illusion_senses_belief": {
+      "total": 251,
+      "match": 251,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "combat_spell/regeneration_suppression": {
+      "total": 274,
+      "match": 274,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "legality/missing_feat_prereq_rapid_shot": {
+      "total": 114,
+      "match": 114,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "legality/double_same_category_trait": {
+      "total": 118,
+      "match": 87,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 31
+    },
+    "combat_spell/dr_hardness_material": {
+      "total": 272,
+      "match": 272,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "legality/legal_fighter_gwf": {
+      "total": 205,
+      "match": 205,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "legality/conflicting_archetypes": {
+      "total": 105,
+      "match": 105,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "legality/alchemist_extract_spell_prereq": {
+      "total": 86,
+      "match": 86,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "legality/missing_stat_prereq": {
+      "total": 101,
+      "match": 101,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "combat_spell/miss_chance_mirror_image": {
+      "total": 276,
+      "match": 276,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "legality/legal_archetype": {
+      "total": 215,
+      "match": 215,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "legality/legal_eitr_precise_shot": {
+      "total": 218,
+      "match": 218,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "legality/missing_bab_power_attack": {
+      "total": 93,
+      "match": 93,
       "realDivergence": 0,
       "unimplementedGap": 0,
       "hydrationGap": 0
     },
     "legality/missing_feat_prereq_1pp_eitr_delta": {
-      "total": 107,
-      "match": 107,
+      "total": 88,
+      "match": 88,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "legality/metamagic_below_original": {
+      "total": 115,
+      "match": 115,
       "realDivergence": 0,
       "unimplementedGap": 0,
       "hydrationGap": 0
@@ -296,334 +296,287 @@
   "unimplementedGaps": [],
   "hydrationGaps": [
     {
-      "key": "missing_trait::Unscathed",
+      "key": "missing_trait::Radiant Healer",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Unscathed",
-      "detail": "Trait \"Unscathed\" not found in CompiledRuleIndex character traits.",
+      "name": "Radiant Healer",
+      "detail": "Trait \"Radiant Healer\" not found in CompiledRuleIndex character traits.",
+      "count": 5,
+      "sampleCaseIds": [
+        "legality_20261227_0000888",
+        "legality_20261227_0005560",
+        "legality_20261227_0008828",
+        "legality_20261227_0008972",
+        "legality_20261227_0009052"
+      ],
+      "original_book_verified": false
+    },
+    {
+      "key": "missing_trait::Aeromantic Affinity",
+      "family": "legality",
+      "subfamily": "double_same_category_trait",
+      "kind": "missing_trait",
+      "name": "Aeromantic Affinity",
+      "detail": "Trait \"Aeromantic Affinity\" not found in CompiledRuleIndex character traits.",
       "count": 3,
       "sampleCaseIds": [
-        "legality_20261226_0000280",
-        "legality_20261226_0003980",
-        "legality_20261226_0008604"
+        "legality_20261227_0001028",
+        "legality_20261227_0004872",
+        "legality_20261227_0006200"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Weapon of Peace",
+      "key": "missing_trait::Red Mantis Bleeding",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Weapon of Peace",
-      "detail": "Trait \"Weapon of Peace\" not found in CompiledRuleIndex character traits.",
+      "name": "Red Mantis Bleeding",
+      "detail": "Trait \"Red Mantis Bleeding\" not found in CompiledRuleIndex character traits.",
       "count": 3,
       "sampleCaseIds": [
-        "legality_20261226_0000084",
-        "legality_20261226_0000292",
-        "legality_20261226_0004932"
+        "legality_20261227_0001728",
+        "legality_20261227_0002244",
+        "legality_20261227_0009316"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Bloodthirsty",
+      "key": "missing_trait::Dirty Fighter",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Bloodthirsty",
-      "detail": "Trait \"Bloodthirsty\" not found in CompiledRuleIndex character traits.",
+      "name": "Dirty Fighter",
+      "detail": "Trait \"Dirty Fighter\" not found in CompiledRuleIndex character traits.",
       "count": 2,
       "sampleCaseIds": [
-        "legality_20261226_0005504",
-        "legality_20261226_0009608"
+        "legality_20261227_0006320",
+        "legality_20261227_0009720"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Merciful Scimitar",
+      "key": "missing_trait::Enduring Mutagen",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Merciful Scimitar",
-      "detail": "Trait \"Merciful Scimitar\" not found in CompiledRuleIndex character traits.",
+      "name": "Enduring Mutagen",
+      "detail": "Trait \"Enduring Mutagen\" not found in CompiledRuleIndex character traits.",
       "count": 2,
       "sampleCaseIds": [
-        "legality_20261226_0006968",
-        "legality_20261226_0007084"
+        "legality_20261227_0004408",
+        "legality_20261227_0006708"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Shadow Trained",
+      "key": "missing_trait::Kin Guardian",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Shadow Trained",
-      "detail": "Trait \"Shadow Trained\" not found in CompiledRuleIndex character traits.",
+      "name": "Kin Guardian",
+      "detail": "Trait \"Kin Guardian\" not found in CompiledRuleIndex character traits.",
       "count": 2,
       "sampleCaseIds": [
-        "legality_20261226_0002188",
-        "legality_20261226_0009844"
+        "legality_20261227_0001376",
+        "legality_20261227_0004792"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Acadamae Neophyte",
+      "key": "missing_trait::Resilient Caster",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Acadamae Neophyte",
-      "detail": "Trait \"Acadamae Neophyte\" not found in CompiledRuleIndex character traits.",
-      "count": 1,
+      "name": "Resilient Caster",
+      "detail": "Trait \"Resilient Caster\" not found in CompiledRuleIndex character traits.",
+      "count": 2,
       "sampleCaseIds": [
-        "legality_20261226_0006776"
+        "legality_20261227_0008312",
+        "legality_20261227_0008116"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Ascendant Recollection",
+      "key": "missing_trait::Blackjacket Weapon Flair",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Ascendant Recollection",
-      "detail": "Trait \"Ascendant Recollection\" not found in CompiledRuleIndex character traits.",
+      "name": "Blackjacket Weapon Flair",
+      "detail": "Trait \"Blackjacket Weapon Flair\" not found in CompiledRuleIndex character traits.",
       "count": 1,
       "sampleCaseIds": [
-        "legality_20261226_0008004"
+        "legality_20261227_0000632"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Axe to Grind",
+      "key": "missing_trait::Dormant Defense",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Axe to Grind",
-      "detail": "Trait \"Axe to Grind\" not found in CompiledRuleIndex character traits.",
+      "name": "Dormant Defense",
+      "detail": "Trait \"Dormant Defense\" not found in CompiledRuleIndex character traits.",
       "count": 1,
       "sampleCaseIds": [
-        "legality_20261226_0007024"
+        "legality_20261227_0001116"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Balancer's Banishing",
+      "key": "missing_trait::Hedge Magician",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Balancer's Banishing",
-      "detail": "Trait \"Balancer's Banishing\" not found in CompiledRuleIndex character traits.",
+      "name": "Hedge Magician",
+      "detail": "Trait \"Hedge Magician\" not found in CompiledRuleIndex character traits.",
       "count": 1,
       "sampleCaseIds": [
-        "legality_20261226_0009276"
+        "legality_20261227_0006844"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Born under the Stranger",
+      "key": "missing_trait::Low Blow",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Born under the Stranger",
-      "detail": "Trait \"Born under the Stranger\" not found in CompiledRuleIndex character traits.",
+      "name": "Low Blow",
+      "detail": "Trait \"Low Blow\" not found in CompiledRuleIndex character traits.",
       "count": 1,
       "sampleCaseIds": [
-        "legality_20261226_0003620"
+        "legality_20261227_0007684"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Desperate Speed",
+      "key": "missing_trait::Martial Performer",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Desperate Speed",
-      "detail": "Trait \"Desperate Speed\" not found in CompiledRuleIndex character traits.",
+      "name": "Martial Performer",
+      "detail": "Trait \"Martial Performer\" not found in CompiledRuleIndex character traits.",
       "count": 1,
       "sampleCaseIds": [
-        "legality_20261226_0004320"
+        "legality_20261227_0000268"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Diabolical Dabbler",
+      "key": "missing_trait::Outer Dragon Blood",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Diabolical Dabbler",
-      "detail": "Trait \"Diabolical Dabbler\" not found in CompiledRuleIndex character traits.",
+      "name": "Outer Dragon Blood",
+      "detail": "Trait \"Outer Dragon Blood\" not found in CompiledRuleIndex character traits.",
       "count": 1,
       "sampleCaseIds": [
-        "legality_20261226_0003980"
+        "legality_20261227_0002492"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Faith's Hunter",
+      "key": "missing_trait::Roving Range",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Faith's Hunter",
-      "detail": "Trait \"Faith's Hunter\" not found in CompiledRuleIndex character traits.",
+      "name": "Roving Range",
+      "detail": "Trait \"Roving Range\" not found in CompiledRuleIndex character traits.",
       "count": 1,
       "sampleCaseIds": [
-        "legality_20261226_0006008"
+        "legality_20261227_0009296"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Greater Link",
+      "key": "missing_trait::Scorned by Magic",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Greater Link",
-      "detail": "Trait \"Greater Link\" not found in CompiledRuleIndex character traits.",
+      "name": "Scorned by Magic",
+      "detail": "Trait \"Scorned by Magic\" not found in CompiledRuleIndex character traits.",
       "count": 1,
       "sampleCaseIds": [
-        "legality_20261226_0001728"
+        "legality_20261227_0004872"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Horrifying Mind",
+      "key": "missing_trait::Shrouded Casting",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Horrifying Mind",
-      "detail": "Trait \"Horrifying Mind\" not found in CompiledRuleIndex character traits.",
+      "name": "Shrouded Casting",
+      "detail": "Trait \"Shrouded Casting\" not found in CompiledRuleIndex character traits.",
       "count": 1,
       "sampleCaseIds": [
-        "legality_20261226_0000180"
+        "legality_20261227_0008900"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Jacket Training",
+      "key": "missing_trait::Splash Attack",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Jacket Training",
-      "detail": "Trait \"Jacket Training\" not found in CompiledRuleIndex character traits.",
+      "name": "Splash Attack",
+      "detail": "Trait \"Splash Attack\" not found in CompiledRuleIndex character traits.",
       "count": 1,
       "sampleCaseIds": [
-        "legality_20261226_0004200"
+        "legality_20261227_0001728"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Larger Than Life",
+      "key": "missing_trait::Strong Arm, Supple Wrist",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Larger Than Life",
-      "detail": "Trait \"Larger Than Life\" not found in CompiledRuleIndex character traits.",
+      "name": "Strong Arm, Supple Wrist",
+      "detail": "Trait \"Strong Arm, Supple Wrist\" not found in CompiledRuleIndex character traits.",
       "count": 1,
       "sampleCaseIds": [
-        "legality_20261226_0003696"
+        "legality_20261227_0001344"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Less Effort",
+      "key": "missing_trait::Sun-Blessed",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Less Effort",
-      "detail": "Trait \"Less Effort\" not found in CompiledRuleIndex character traits.",
+      "name": "Sun-Blessed",
+      "detail": "Trait \"Sun-Blessed\" not found in CompiledRuleIndex character traits.",
       "count": 1,
       "sampleCaseIds": [
-        "legality_20261226_0007388"
+        "legality_20261227_0000072"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Never Stop Shooting",
+      "key": "missing_trait::Sworn Enemy",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Never Stop Shooting",
-      "detail": "Trait \"Never Stop Shooting\" not found in CompiledRuleIndex character traits.",
+      "name": "Sworn Enemy",
+      "detail": "Trait \"Sworn Enemy\" not found in CompiledRuleIndex character traits.",
       "count": 1,
       "sampleCaseIds": [
-        "legality_20261226_0002000"
+        "legality_20261227_0008260"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Pathfinder's Focus",
+      "key": "missing_trait::Undergrowth Specialist",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Pathfinder's Focus",
-      "detail": "Trait \"Pathfinder's Focus\" not found in CompiledRuleIndex character traits.",
+      "name": "Undergrowth Specialist",
+      "detail": "Trait \"Undergrowth Specialist\" not found in CompiledRuleIndex character traits.",
       "count": 1,
       "sampleCaseIds": [
-        "legality_20261226_0009404"
-      ],
-      "original_book_verified": false
-    },
-    {
-      "key": "missing_trait::Scholar of the Analects",
-      "family": "legality",
-      "subfamily": "double_same_category_trait",
-      "kind": "missing_trait",
-      "name": "Scholar of the Analects",
-      "detail": "Trait \"Scholar of the Analects\" not found in CompiledRuleIndex character traits.",
-      "count": 1,
-      "sampleCaseIds": [
-        "legality_20261226_0007952"
-      ],
-      "original_book_verified": false
-    },
-    {
-      "key": "missing_trait::Tenacious Shifting",
-      "family": "legality",
-      "subfamily": "double_same_category_trait",
-      "kind": "missing_trait",
-      "name": "Tenacious Shifting",
-      "detail": "Trait \"Tenacious Shifting\" not found in CompiledRuleIndex character traits.",
-      "count": 1,
-      "sampleCaseIds": [
-        "legality_20261226_0003140"
-      ],
-      "original_book_verified": false
-    },
-    {
-      "key": "missing_trait::Threatening Defender",
-      "family": "legality",
-      "subfamily": "double_same_category_trait",
-      "kind": "missing_trait",
-      "name": "Threatening Defender",
-      "detail": "Trait \"Threatening Defender\" not found in CompiledRuleIndex character traits.",
-      "count": 1,
-      "sampleCaseIds": [
-        "legality_20261226_0007872"
-      ],
-      "original_book_verified": false
-    },
-    {
-      "key": "missing_trait::Volatile Fuse",
-      "family": "legality",
-      "subfamily": "double_same_category_trait",
-      "kind": "missing_trait",
-      "name": "Volatile Fuse",
-      "detail": "Trait \"Volatile Fuse\" not found in CompiledRuleIndex character traits.",
-      "count": 1,
-      "sampleCaseIds": [
-        "legality_20261226_0009932"
-      ],
-      "original_book_verified": false
-    },
-    {
-      "key": "missing_trait::Wary Eye",
-      "family": "legality",
-      "subfamily": "double_same_category_trait",
-      "kind": "missing_trait",
-      "name": "Wary Eye",
-      "detail": "Trait \"Wary Eye\" not found in CompiledRuleIndex character traits.",
-      "count": 1,
-      "sampleCaseIds": [
-        "legality_20261226_0009716"
+        "legality_20261227_0004256"
       ],
       "original_book_verified": false
     }

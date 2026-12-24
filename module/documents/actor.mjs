@@ -583,7 +583,7 @@ export class ActorPF extends foundry.documents.Actor {
       statusIds: effectiveStatuses,
       hasNonStatusLoseDexFlag,
     });
-    this._hasUncannyDodge = hasUncannyDodge(this);
+    this._hasUncannyDodge = hasUncannyDodge(this._getNonSkillItemsView?.() ?? this);
     this._effectiveLoseDexToAC = effectiveDenyDex(this._denyDexCauses, this._hasUncannyDodge);
     this._flatFootedDeniesDex = flatFootedDeniesDex(this._denyDexCauses, this._hasUncannyDodge);
     this._effectiveDexZero = hasEffectiveDexZeroCause(this._denyDexCauses);
@@ -908,13 +908,37 @@ export class ActorPF extends foundry.documents.Actor {
   }
 
   /**
+   * Return a lightweight actor view with `skill` items excluded so internal rule/defense helpers
+   * never trigger deprecated `SkillModel#tag` warnings while scanning owned items.
+   *
+   * @internal
+   * @returns {object}
+   */
+  _getNonSkillItemsView() {
+    if (!this.items) return this;
+    const filtered = [];
+    for (const item of this.items) {
+      if (item?.type === "skill") continue;
+      filtered.push(item);
+    }
+    return {
+      items: filtered,
+      rollOptions: this.rollOptions,
+      pf1eNext: this.pf1eNext,
+      hasUncannyDodge: this.hasUncannyDodge,
+      system: this.system,
+    };
+  }
+
+  /**
    * True iff this actor effectively loses positive Dex and Dodge bonuses to AC/CMD (Master Spec v2.5 L1.2).
    *
    * @returns {boolean}
    */
   getEffectiveLoseDexToAC() {
     if (typeof this._effectiveLoseDexToAC === "boolean") return this._effectiveLoseDexToAC;
-    return effectiveDenyDex(this.getDenyDexCauses(), hasUncannyDodge(this));
+    const view = typeof this._getNonSkillItemsView === "function" ? this._getNonSkillItemsView() : this;
+    return effectiveDenyDex(this.getDenyDexCauses(), hasUncannyDodge(view));
   }
 
   /**
@@ -924,7 +948,8 @@ export class ActorPF extends foundry.documents.Actor {
    */
   getFlatFootedDeniesDex() {
     if (typeof this._flatFootedDeniesDex === "boolean") return this._flatFootedDeniesDex;
-    return flatFootedDeniesDex(this.getDenyDexCauses(), hasUncannyDodge(this));
+    const view = typeof this._getNonSkillItemsView === "function" ? this._getNonSkillItemsView() : this;
+    return flatFootedDeniesDex(this.getDenyDexCauses(), hasUncannyDodge(view));
   }
 
   /**
@@ -1617,11 +1642,12 @@ export class ActorPF extends foundry.documents.Actor {
       }
     }
 
+    const nonSkillView = typeof this._getNonSkillItemsView === "function" ? this._getNonSkillItemsView() : this;
     const items = [];
     const equippedArmors = [];
     if (this.items) {
-      for (const item of this.items) {
-        const extracted = extractPipelineItemMetadata(item, this);
+      for (const item of nonSkillView.items) {
+        const extracted = extractPipelineItemMetadata(item, nonSkillView);
         if (extracted.equippedArmor) {
           equippedArmors.push(extracted.equippedArmor);
         }
@@ -1722,7 +1748,7 @@ export class ActorPF extends foundry.documents.Actor {
             statusIds: effectiveStatuses,
             hasNonStatusLoseDexFlag: this._nonStatusLoseDexToAC ?? Boolean(this.changeFlags?.has?.("loseDexToAC")),
           }),
-      hasUncannyDodge: typeof this._hasUncannyDodge === "boolean" ? this._hasUncannyDodge : hasUncannyDodge(this),
+      hasUncannyDodge: typeof this._hasUncannyDodge === "boolean" ? this._hasUncannyDodge : hasUncannyDodge(nonSkillView),
       conditions: [...effectiveStatuses],
       inAntimagicField,
       rollOptionToggles: this.flags?.["pf1-next"]?.rollOptions ?? this.flags?.pf1?.rollOptions ?? {},

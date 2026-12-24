@@ -59,6 +59,7 @@ import {
   type FinalizedFeatSpec,
   type FinalizedSpellSpec,
 } from "./character-builder";
+import { resolveBuilderContentItem } from "./content-resolver";
 
 /* -------------------------------------------------------------------------- */
 /*  Public Types & Pluggable Content Resolver Contract                        */
@@ -789,6 +790,7 @@ function finalizeItemPayload(
 async function resolvePayloadForRequest(
   req: BuilderItemResolutionRequest,
   customResolver?: ResolveBuilderItemPayload,
+  index?: CompiledRuleIndex,
 ): Promise<Record<string, unknown>> {
   if (typeof customResolver === "function") {
     const resolved = await customResolver(req);
@@ -807,11 +809,36 @@ async function resolvePayloadForRequest(
         return finalizeItemPayload(doc.toObject(), req);
       }
     } catch {
-      // Fall back cleanly to structured compiled-index payload
+      // Fall back cleanly to Tier 1 -> Tier 2 -> Tier 3 content resolver
     }
   }
 
-  return buildDefaultItemPayload(req);
+  // Tier 1 -> Tier 2 -> Tier 3 resolution (supports pf-content fallback with validated system.rules)
+  try {
+    const resolved = await resolveBuilderContentItem(
+      {
+        kind: req.kind,
+        id: req.id,
+        ...(req.tag ? { slug: req.tag } : {}),
+        name: req.name,
+        ...(req.uuid ? { uuid: req.uuid } : {}),
+        ...(req.level === undefined ? {} : { level: req.level }),
+        ...(req.school ? { school: req.school } : {}),
+        ...(req.featSpec?.choiceSelections && Object.keys(req.featSpec.choiceSelections).length > 0
+          ? { choices: req.featSpec.choiceSelections }
+          : {}),
+        ...(req.rules && req.rules.length > 0 ? { extraRules: req.rules } : {}),
+      },
+      index ? { compiledIndex: index } : {},
+    );
+    if (resolved.syntheticFallback && (req.kind === "class" || req.kind === "race")) {
+      // Preserve exact classDef/raceDef HD/BAB/saves/skillsPerLevel/size on Tier-3 fallback
+      return buildDefaultItemPayload(req);
+    }
+    return finalizeItemPayload(resolved.itemData as Record<string, unknown>, req);
+  } catch {
+    return buildDefaultItemPayload(req);
+  }
 }
 
 /* -------------------------------------------------------------------------- */
@@ -1350,7 +1377,7 @@ export async function applyBuilderCommitToLiveActor(
     let resolvedPayloads: Record<string, unknown>[];
     try {
       resolvedPayloads = await Promise.all(
-        plan.itemsToCreateRequests.map((req) => resolvePayloadForRequest(req, options.resolveItemPayload)),
+        plan.itemsToCreateRequests.map((req) => resolvePayloadForRequest(req, options.resolveItemPayload, index)),
       );
     } catch (err) {
       return {

@@ -791,6 +791,7 @@ export function computeArmorTrainingMaxDexBonus(actor?: FoundryLikeActorContext 
 
   for (const item of actor.items) {
     if (!item) continue;
+    if (item.type === "skill") continue;
     const lowerName = String(item.name ?? "").trim().toLowerCase();
     const tag = String(item.system?.tag ?? "").trim().toLowerCase();
 

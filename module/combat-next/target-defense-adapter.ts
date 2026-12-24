@@ -653,6 +653,8 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
     if (!isActiveActorItem(item)) continue;
     const itemName = String(item.name ?? "");
     const itemType = String(item.type ?? "").toLowerCase();
+    // Skill items do not grant defensive traits; reading `.tag` on SkillModel emits deprecation warnings.
+    if (itemType === "skill") continue;
     const itemSys = (item.system ?? {}) as {
       subType?: string;
       equipmentSubtype?: string;

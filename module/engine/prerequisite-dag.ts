@@ -865,6 +865,506 @@ export interface BaseClassFeatureUnlock {
   readonly unlockLevel: number;
 }
 
+const u = (classTag: string, slug: string, unlockLevel: number): BaseClassFeatureUnlock =>
+  Object.freeze({
+    classTag,
+    featureTag: `class_feature:${classTag}:${slug}`,
+    unlockLevel,
+  });
+
+/**
+ * Canonical PF1e base/hybrid/unchained/occult class feature unlock table.
+ * Pure TypeScript source of truth shared by PrerequisiteDAG, Character Builder,
+ * and headless statblock replay.
+ *
+ * Official RAW equivalences preserved:
+ * - `bloodrager` grants `rage` (L1) alongside `bloodrage` (L1) per ACG p. 17.
+ * - `oracle` does NOT unconditionally grant `channel_energy` (requires Life mystery revelation).
+ * - `wizard` does NOT unconditionally grant `familiar` (Arcane Bond may be a bonded object).
+ *
+ * Provenance: original_book_verified: false.
+ */
+export const BASE_CLASS_FEATURE_UNLOCKS: Readonly<Record<string, readonly BaseClassFeatureUnlock[]>> =
+  Object.freeze({
+    barbarian: Object.freeze([
+      u("barbarian", "fast_movement", 1),
+      u("barbarian", "rage", 1),
+      u("barbarian", "rage_powers", 2),
+      u("barbarian", "uncanny_dodge", 2),
+      u("barbarian", "trap_sense", 3),
+      u("barbarian", "improved_uncanny_dodge", 5),
+      u("barbarian", "damage_reduction", 7),
+    ]),
+    unchained_barbarian: Object.freeze([
+      u("unchained_barbarian", "fast_movement", 1),
+      u("unchained_barbarian", "rage", 1),
+      u("unchained_barbarian", "rage_powers", 2),
+      u("unchained_barbarian", "uncanny_dodge", 2),
+      u("unchained_barbarian", "danger_sense", 3),
+      u("unchained_barbarian", "trap_sense", 3),
+      u("unchained_barbarian", "improved_uncanny_dodge", 5),
+      u("unchained_barbarian", "damage_reduction", 7),
+    ]),
+    bard: Object.freeze([
+      u("bard", "bardic_knowledge", 1),
+      u("bard", "bardic_performance", 1),
+      u("bard", "countersong", 1),
+      u("bard", "distraction", 1),
+      u("bard", "fascinate", 1),
+      u("bard", "inspire_courage", 1),
+      u("bard", "versatile_performance", 2),
+      u("bard", "well_versed", 2),
+      u("bard", "inspire_competence", 3),
+      u("bard", "lore_master", 5),
+      u("bard", "jack_of_all_trades", 10),
+    ]),
+    cleric: Object.freeze([
+      u("cleric", "aura", 1),
+      u("cleric", "channel_energy", 1),
+      u("cleric", "domains", 1),
+      u("cleric", "orisons", 1),
+      u("cleric", "spontaneous_casting", 1),
+    ]),
+    druid: Object.freeze([
+      u("druid", "nature_bond", 1),
+      u("druid", "animal_companion", 1),
+      u("druid", "nature_sense", 1),
+      u("druid", "wild_empathy", 1),
+      u("druid", "woodland_stride", 2),
+      u("druid", "trackless_step", 3),
+      u("druid", "resist_natures_lure", 4),
+      u("druid", "wild_shape", 4),
+      u("druid", "venom_immunity", 9),
+      u("druid", "a_thousand_faces", 13),
+      u("druid", "timeless_body", 15),
+    ]),
+    fighter: Object.freeze([
+      u("fighter", "bonus_feats", 1),
+      u("fighter", "bravery", 2),
+      u("fighter", "armor_training", 3),
+      u("fighter", "weapon_training", 5),
+      u("fighter", "armor_mastery", 19),
+      u("fighter", "weapon_mastery", 20),
+    ]),
+    monk: Object.freeze([
+      u("monk", "flurry_of_blows", 1),
+      u("monk", "stunning_fist", 1),
+      u("monk", "unarmed_strike", 1),
+      u("monk", "evasion", 2),
+      u("monk", "fast_movement", 3),
+      u("monk", "maneuver_training", 3),
+      u("monk", "still_mind", 3),
+      u("monk", "ki_pool", 4),
+      u("monk", "slow_fall", 4),
+      u("monk", "high_jump", 5),
+      u("monk", "purity_of_body", 5),
+      u("monk", "wholeness_of_body", 7),
+      u("monk", "improved_evasion", 9),
+      u("monk", "diamond_body", 11),
+      u("monk", "abundant_step", 12),
+      u("monk", "diamond_soul", 13),
+      u("monk", "quivering_palm", 15),
+    ]),
+    unchained_monk: Object.freeze([
+      u("unchained_monk", "flurry_of_blows", 1),
+      u("unchained_monk", "stunning_fist", 1),
+      u("unchained_monk", "unarmed_strike", 1),
+      u("unchained_monk", "evasion", 2),
+      u("unchained_monk", "fast_movement", 3),
+      u("unchained_monk", "ki_pool", 3),
+      u("unchained_monk", "ki_strike", 3),
+      u("unchained_monk", "still_mind", 4),
+      u("unchained_monk", "purity_of_body", 5),
+      u("unchained_monk", "style_strike", 5),
+      u("unchained_monk", "improved_evasion", 9),
+    ]),
+    paladin: Object.freeze([
+      u("paladin", "aura_of_good", 1),
+      u("paladin", "detect_evil", 1),
+      u("paladin", "smite_evil", 1),
+      u("paladin", "divine_grace", 2),
+      u("paladin", "lay_on_hands", 2),
+      u("paladin", "aura_of_courage", 3),
+      u("paladin", "divine_health", 3),
+      u("paladin", "mercy", 3),
+      u("paladin", "channel_energy", 4),
+      u("paladin", "divine_bond", 5),
+      u("paladin", "aura_of_resolve", 8),
+      u("paladin", "aura_of_justice", 11),
+    ]),
+    ranger: Object.freeze([
+      u("ranger", "favored_enemy", 1),
+      u("ranger", "track", 1),
+      u("ranger", "wild_empathy", 1),
+      u("ranger", "combat_style_feat", 2),
+      u("ranger", "endurance", 3),
+      u("ranger", "favored_terrain", 3),
+      u("ranger", "animal_companion", 4),
+      u("ranger", "hunters_bond", 4),
+      u("ranger", "woodland_stride", 7),
+      u("ranger", "swift_tracker", 8),
+      u("ranger", "evasion", 9),
+      u("ranger", "quarry", 11),
+      u("ranger", "camouflage", 12),
+      u("ranger", "improved_evasion", 16),
+    ]),
+    rogue: Object.freeze([
+      u("rogue", "sneak_attack", 1),
+      u("rogue", "trapfinding", 1),
+      u("rogue", "evasion", 2),
+      u("rogue", "rogue_talent", 2),
+      u("rogue", "trap_sense", 3),
+      u("rogue", "uncanny_dodge", 4),
+      u("rogue", "improved_uncanny_dodge", 8),
+      u("rogue", "advanced_talents", 10),
+    ]),
+    unchained_rogue: Object.freeze([
+      u("unchained_rogue", "finesse_training", 1),
+      u("unchained_rogue", "sneak_attack", 1),
+      u("unchained_rogue", "trapfinding", 1),
+      u("unchained_rogue", "evasion", 2),
+      u("unchained_rogue", "rogue_talent", 2),
+      u("unchained_rogue", "danger_sense", 3),
+      u("unchained_rogue", "trap_sense", 3),
+      u("unchained_rogue", "debilitating_injury", 4),
+      u("unchained_rogue", "uncanny_dodge", 4),
+      u("unchained_rogue", "rogues_edge", 5),
+      u("unchained_rogue", "improved_uncanny_dodge", 8),
+      u("unchained_rogue", "advanced_talents", 10),
+    ]),
+    sorcerer: Object.freeze([
+      u("sorcerer", "bloodline", 1),
+      u("sorcerer", "bloodline_power", 1),
+      u("sorcerer", "eschew_materials", 1),
+    ]),
+    wizard: Object.freeze([
+      u("wizard", "arcane_bond", 1),
+      u("wizard", "arcane_school", 1),
+      u("wizard", "scribe_scroll", 1),
+    ]),
+    alchemist: Object.freeze([
+      u("alchemist", "alchemy", 1),
+      u("alchemist", "bombs", 1),
+      u("alchemist", "brew_potion", 1),
+      u("alchemist", "mutagen", 1),
+      u("alchemist", "throw_anything", 1),
+      u("alchemist", "discovery", 2),
+      u("alchemist", "poison_resistance", 2),
+      u("alchemist", "poison_use", 2),
+      u("alchemist", "swift_alchemy", 3),
+      u("alchemist", "swift_poisoning", 6),
+    ]),
+    cavalier: Object.freeze([
+      u("cavalier", "challenge", 1),
+      u("cavalier", "mount", 1),
+      u("cavalier", "order", 1),
+      u("cavalier", "tactician", 1),
+      u("cavalier", "cavaliers_charge", 3),
+      u("cavalier", "banner", 5),
+      u("cavalier", "demanding_challenge", 12),
+    ]),
+    gunslinger: Object.freeze([
+      u("gunslinger", "deeds", 1),
+      u("gunslinger", "grit", 1),
+      u("gunslinger", "gunsmith", 1),
+      u("gunslinger", "nimble", 2),
+      u("gunslinger", "bonus_feats", 4),
+      u("gunslinger", "gun_training", 5),
+    ]),
+    inquisitor: Object.freeze([
+      u("inquisitor", "domain", 1),
+      u("inquisitor", "judgment", 1),
+      u("inquisitor", "monster_lore", 1),
+      u("inquisitor", "stern_gaze", 1),
+      u("inquisitor", "cunning_initiative", 2),
+      u("inquisitor", "detect_alignment", 2),
+      u("inquisitor", "track", 2),
+      u("inquisitor", "solo_tactics", 3),
+      u("inquisitor", "teamwork_feat", 3),
+      u("inquisitor", "bane", 5),
+      u("inquisitor", "discern_lies", 5),
+      u("inquisitor", "stalwart", 11),
+      u("inquisitor", "greater_bane", 12),
+    ]),
+    magus: Object.freeze([
+      u("magus", "arcane_pool", 1),
+      u("magus", "spell_combat", 1),
+      u("magus", "spellstrike", 2),
+      u("magus", "magus_arcana", 3),
+      u("magus", "spell_recall", 4),
+      u("magus", "knowledge_pool", 7),
+      u("magus", "medium_armor", 7),
+      u("magus", "improved_spell_combat", 8),
+      u("magus", "fighter_training", 10),
+      u("magus", "improved_spell_recall", 11),
+      u("magus", "heavy_armor", 13),
+    ]),
+    oracle: Object.freeze([
+      u("oracle", "mystery", 1),
+      u("oracle", "oracle_curse", 1),
+      u("oracle", "revelation", 1),
+    ]),
+    summoner: Object.freeze([
+      u("summoner", "eidolon", 1),
+      u("summoner", "life_link", 1),
+      u("summoner", "summon_monster", 1),
+      u("summoner", "bond_senses", 2),
+      u("summoner", "shield_ally", 4),
+      u("summoner", "makers_call", 6),
+      u("summoner", "transposition", 8),
+      u("summoner", "aspect", 10),
+      u("summoner", "greater_shield_ally", 12),
+    ]),
+    unchained_summoner: Object.freeze([
+      u("unchained_summoner", "eidolon", 1),
+      u("unchained_summoner", "life_link", 1),
+      u("unchained_summoner", "summon_monster", 1),
+      u("unchained_summoner", "bond_senses", 2),
+      u("unchained_summoner", "shield_ally", 4),
+      u("unchained_summoner", "makers_call", 6),
+      u("unchained_summoner", "transposition", 8),
+      u("unchained_summoner", "aspect", 10),
+      u("unchained_summoner", "greater_shield_ally", 12),
+    ]),
+    witch: Object.freeze([
+      u("witch", "familiar", 1),
+      u("witch", "hex", 1),
+      u("witch", "patron", 1),
+      u("witch", "major_hex", 10),
+    ]),
+    arcanist: Object.freeze([
+      u("arcanist", "arcane_reservoir", 1),
+      u("arcanist", "arcanist_exploit", 1),
+      u("arcanist", "consume_spells", 1),
+      u("arcanist", "greater_exploits", 11),
+    ]),
+    bloodrager: Object.freeze([
+      u("bloodrager", "bloodline", 1),
+      u("bloodrager", "bloodrage", 1),
+      u("bloodrager", "rage", 1),
+      u("bloodrager", "fast_movement", 1),
+      u("bloodrager", "uncanny_dodge", 2),
+      u("bloodrager", "blood_sanctuary", 3),
+      u("bloodrager", "improved_uncanny_dodge", 5),
+      u("bloodrager", "damage_reduction", 7),
+      u("bloodrager", "greater_bloodrage", 11),
+    ]),
+    brawler: Object.freeze([
+      u("brawler", "brawlers_cunning", 1),
+      u("brawler", "martial_flexibility", 1),
+      u("brawler", "martial_training", 1),
+      u("brawler", "unarmed_strike", 1),
+      u("brawler", "brawlers_flurry", 2),
+      u("brawler", "maneuver_training", 3),
+      u("brawler", "ac_bonus", 4),
+      u("brawler", "knockout", 4),
+    ]),
+    hunter: Object.freeze([
+      u("hunter", "animal_companion", 1),
+      u("hunter", "animal_focus", 1),
+      u("hunter", "nature_training", 1),
+      u("hunter", "wild_empathy", 1),
+      u("hunter", "precise_companion", 2),
+      u("hunter", "track", 2),
+      u("hunter", "hunters_tactics", 3),
+      u("hunter", "teamwork_feat", 3),
+      u("hunter", "woodland_stride", 5),
+      u("hunter", "second_animal_focus", 8),
+      u("hunter", "raise_animal_companion", 10),
+    ]),
+    investigator: Object.freeze([
+      u("investigator", "alchemy", 1),
+      u("investigator", "inspiration", 1),
+      u("investigator", "trapfinding", 1),
+      u("investigator", "poison_lore", 2),
+      u("investigator", "poison_resistance", 2),
+      u("investigator", "investigator_talent", 3),
+      u("investigator", "keen_recollection", 3),
+      u("investigator", "trap_sense", 3),
+      u("investigator", "studied_combat", 4),
+      u("investigator", "studied_strike", 4),
+      u("investigator", "swift_alchemy", 4),
+    ]),
+    shaman: Object.freeze([
+      u("shaman", "spirit", 1),
+      u("shaman", "spirit_animal", 1),
+      u("shaman", "hex", 2),
+      u("shaman", "wandering_spirit", 4),
+      u("shaman", "wandering_hex", 6),
+    ]),
+    skald: Object.freeze([
+      u("skald", "bardic_knowledge", 1),
+      u("skald", "raging_song", 1),
+      u("skald", "scribe_scroll", 1),
+      u("skald", "versatile_performance", 2),
+      u("skald", "well_versed", 2),
+      u("skald", "rage_powers", 3),
+      u("skald", "uncanny_dodge", 4),
+      u("skald", "spell_kenning", 5),
+      u("skald", "improved_uncanny_dodge", 8),
+      u("skald", "damage_reduction", 9),
+    ]),
+    slayer: Object.freeze([
+      u("slayer", "studied_target", 1),
+      u("slayer", "track", 1),
+      u("slayer", "slayer_talent", 2),
+      u("slayer", "sneak_attack", 3),
+      u("slayer", "stalker", 7),
+      u("slayer", "advanced_talents", 10),
+      u("slayer", "swift_tracker", 11),
+      u("slayer", "quarry", 14),
+    ]),
+    swashbuckler: Object.freeze([
+      u("swashbuckler", "deeds", 1),
+      u("swashbuckler", "panache", 1),
+      u("swashbuckler", "swashbuckler_finesse", 1),
+      u("swashbuckler", "charmed_life", 2),
+      u("swashbuckler", "nimble", 3),
+      u("swashbuckler", "swashbuckler_weapon_training", 5),
+    ]),
+    warpriest: Object.freeze([
+      u("warpriest", "aura", 1),
+      u("warpriest", "blessings", 1),
+      u("warpriest", "focus_weapon", 1),
+      u("warpriest", "sacred_weapon", 1),
+      u("warpriest", "fervor", 2),
+      u("warpriest", "channel_energy", 4),
+      u("warpriest", "sacred_armor", 7),
+    ]),
+    kineticist: Object.freeze([
+      u("kineticist", "burn", 1),
+      u("kineticist", "elemental_focus", 1),
+      u("kineticist", "gather_power", 1),
+      u("kineticist", "infusion", 1),
+      u("kineticist", "kinetic_blast", 1),
+      u("kineticist", "wild_talent", 2),
+      u("kineticist", "elemental_overflow", 3),
+      u("kineticist", "infusion_specialization", 5),
+      u("kineticist", "metakinesis", 5),
+      u("kineticist", "internal_buffer", 6),
+      u("kineticist", "composite_specialization", 7),
+    ]),
+    medium: Object.freeze([
+      u("medium", "champion_spirit", 1),
+      u("medium", "knacks", 1),
+      u("medium", "seance", 1),
+      u("medium", "spirit", 1),
+      u("medium", "spirit_bonus", 1),
+      u("medium", "spirit_power", 1),
+      u("medium", "spirit_surge", 1),
+      u("medium", "taboo", 1),
+      u("medium", "haunt_channeler", 2),
+      u("medium", "shared_seance", 2),
+    ]),
+    mesmerist: Object.freeze([
+      u("mesmerist", "consummate_liar", 1),
+      u("mesmerist", "hypnotic_stare", 1),
+      u("mesmerist", "knacks", 1),
+      u("mesmerist", "mesmerist_tricks", 1),
+      u("mesmerist", "painful_stare", 1),
+      u("mesmerist", "towering_ego", 2),
+      u("mesmerist", "bold_stare", 3),
+      u("mesmerist", "touch_treatment", 3),
+      u("mesmerist", "manifold_tricks", 5),
+    ]),
+    occultist: Object.freeze([
+      u("occultist", "focus_powers", 1),
+      u("occultist", "implements", 1),
+      u("occultist", "knacks", 1),
+      u("occultist", "mental_focus", 1),
+      u("occultist", "magic_item_skill", 2),
+      u("occultist", "object_reading", 2),
+      u("occultist", "shift_focus", 4),
+      u("occultist", "aura_sight", 5),
+    ]),
+    psychic: Object.freeze([
+      u("psychic", "knacks", 1),
+      u("psychic", "phrenic_amplification", 1),
+      u("psychic", "phrenic_pool", 1),
+      u("psychic", "psychic_discipline", 1),
+      u("psychic", "detect_thoughts", 2),
+    ]),
+    spiritualist: Object.freeze([
+      u("spiritualist", "etheric_tether", 1),
+      u("spiritualist", "knacks", 1),
+      u("spiritualist", "phantom", 1),
+      u("spiritualist", "shared_consciousness", 1),
+      u("spiritualist", "bonded_senses", 2),
+      u("spiritualist", "bonded_manifestation", 3),
+      u("spiritualist", "spiritual_interference", 4),
+      u("spiritualist", "detect_undead", 5),
+    ]),
+    vigilante: Object.freeze([
+      u("vigilante", "dual_identity", 1),
+      u("vigilante", "seamless_guise", 1),
+      u("vigilante", "social_talent", 1),
+      u("vigilante", "vigilante_specialization", 1),
+      u("vigilante", "vigilante_talent", 2),
+      u("vigilante", "unshakable", 3),
+      u("vigilante", "startling_appearance", 5),
+      u("vigilante", "frightening_appearance", 11),
+    ]),
+  });
+
+/**
+ * Merges caller-supplied base class feature unlocks with canonical `BASE_CLASS_FEATURE_UNLOCKS`
+ * for every class present in `classLevels`. Caller entries take precedence on duplicate
+ * `(classTag, shortFeatureName)` pairs so tests and custom overlays remain authoritative.
+ */
+function mergeBaseClassFeatures(
+  classLevels: Readonly<Record<string, number>>,
+  callerFeatures: readonly BaseClassFeatureUnlock[] = [],
+): BaseClassFeatureUnlock[] {
+  const merged: BaseClassFeatureUnlock[] = [];
+  const seen = new Set<string>();
+  const keyOf = (f: BaseClassFeatureUnlock): string => {
+    const cls = normalizeClassTag(f.classTag);
+    const fn = normalizeFeatureTag(f.featureTag);
+    const shortName = fn.includes(":") ? fn.split(":").pop()! : fn;
+    return `${cls}|${shortName}`;
+  };
+
+  for (const cf of callerFeatures) {
+    const key = keyOf(cf);
+    if (!seen.has(key)) {
+      seen.add(key);
+      merged.push(cf);
+    }
+  }
+
+  for (const [rawCls, lvl] of Object.entries(classLevels)) {
+    if (!(lvl > 0)) continue;
+    const normCls = normalizeClassTag(rawCls);
+    const canonical = BASE_CLASS_FEATURE_UNLOCKS[normCls];
+    if (!canonical) continue;
+    for (const bf of canonical) {
+      const key = keyOf(bf);
+      if (!seen.has(key)) {
+        seen.add(key);
+        merged.push(bf);
+      }
+    }
+  }
+
+  return merged;
+}
+
+/**
+ * Hydrates active class features from `classLevels` + `activeArchetypes` using canonical
+ * `BASE_CLASS_FEATURE_UNLOCKS` and `resolveClassFeaturesWithArchetypes()`.
+ */
+export function computeClassFeaturesForBuild(
+  classLevels: Readonly<Record<string, number>>,
+  activeArchetypes: readonly ArchetypeReplaceRule[] = [],
+  callerBaseFeatures: readonly BaseClassFeatureUnlock[] = [],
+): ResolvedClassFeaturesResult {
+  return resolveClassFeaturesWithArchetypes(
+    classLevels,
+    mergeBaseClassFeatures(classLevels, callerBaseFeatures),
+    activeArchetypes,
+  );
+}
+
 export interface ArchetypeConflict {
   readonly baseClassTag: string;
   readonly featureTag: string;
@@ -1171,6 +1671,11 @@ export interface ActorPrerequisiteState {
   readonly effectiveClassLevels?: Readonly<Record<string, number>>;
   readonly skillRanks: Readonly<Record<string, number>>;
   readonly ownedFeats: readonly string[];
+  /**
+   * Optional parameterized choice selections per base feat ID
+   * (e.g., `{ "feat:spell_focus": ["conjuration"], "feat:weapon_focus": ["rapier"] }`).
+   */
+  readonly ownedFeatChoices?: Readonly<Record<string, readonly string[]>>;
   readonly baseClassFeatures?: readonly BaseClassFeatureUnlock[];
   readonly archetypes?: readonly ArchetypeReplaceRule[];
   readonly archetypeIds?: readonly string[];
@@ -1200,6 +1705,80 @@ export interface PrerequisiteCheckResult {
   readonly archetypeConflicts: readonly ArchetypeConflict[];
 }
 
+/**
+ * Canonical PF1e effective Fighter-level calculation for combat feat prerequisites:
+ * - `fighter`: full level
+ * - `brawler` (Martial Training, ACG p. 23): full level
+ * - `swashbuckler` (Swashbuckler Finesse, ACG p. 56): full level
+ * - `warpriest` (Bonus Feats / Fighter Training, ACG p. 60): full level
+ * - `magus` (Fighter Training, UM p. 11): floor(magusLevel / 2) starting at L10
+ * Non-fighter classes (`cleric`, `wizard`, `rogue`, `cavalier`, `gunslinger`, `samurai`, etc.)
+ * strictly contribute `0`.
+ */
+export function computeEffectiveFighterLevel(
+  classLevels: Readonly<Record<string, number>>,
+): number {
+  let fighter = 0;
+  let brawler = 0;
+  let swash = 0;
+  let warpriest = 0;
+  let magus = 0;
+  for (const [rawCls, lvl] of Object.entries(classLevels)) {
+    if (!(lvl > 0)) continue;
+    const norm = normalizeClassTag(rawCls);
+    if (norm === "fighter") fighter += lvl;
+    else if (norm === "brawler") brawler += lvl;
+    else if (norm === "swashbuckler") swash += lvl;
+    else if (norm === "warpriest") warpriest += lvl;
+    else if (norm === "magus") magus += lvl;
+  }
+  const magusFighterEq = magus >= 10 ? Math.floor(magus / 2) : 0;
+  return fighter + brawler + swash + warpriest + magusFighterEq;
+}
+
+const PARAMETERIZED_FEAT_PREFIXES: readonly string[] = Object.freeze([
+  "feat:greater_weapon_specialization_",
+  "feat:greater_weapon_focus_",
+  "feat:greater_spell_focus_",
+  "feat:weapon_specialization_",
+  "feat:weapon_focus_",
+  "feat:spell_focus_",
+  "feat:improved_critical_",
+]);
+
+function normalizeChoiceSlug(raw: string): string {
+  return raw
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "");
+}
+
+function matchesParameterizedFeatPrereq(
+  requestedNormFeatId: string,
+  state: ActorPrerequisiteState,
+  ownedFeats: ReadonlySet<string>,
+): boolean {
+  const choices = state.ownedFeatChoices;
+  if (!choices) return false;
+
+  for (const prefix of PARAMETERIZED_FEAT_PREFIXES) {
+    if (!requestedNormFeatId.startsWith(prefix)) continue;
+    const baseFeatId = prefix.slice(0, -1);
+    if (!ownedFeats.has(baseFeatId)) return false;
+    const requiredChoice = normalizeChoiceSlug(requestedNormFeatId.slice(prefix.length));
+    if (!requiredChoice) return false;
+    for (const [rawFeatKey, rawValues] of Object.entries(choices)) {
+      if (normalizeFeatId(rawFeatKey) !== baseFeatId) continue;
+      if (rawValues.some((v) => normalizeChoiceSlug(v) === requiredChoice)) {
+        return true;
+      }
+    }
+    return false;
+  }
+  return false;
+}
+
 function getEffectiveClassLevel(
   state: ActorPrerequisiteState,
   requestedClass: string,
@@ -1207,31 +1786,20 @@ function getEffectiveClassLevel(
   const reqNorm = normalizeClassTag(requestedClass);
   let total = 0;
 
-  for (const [rawCls, lvl] of Object.entries(state.classLevels)) {
-    const norm = normalizeClassTag(rawCls);
-    if (norm === reqNorm || UNCHAINED_CLASS_EQUIVALENCES[norm] === reqNorm) {
-      total += lvl;
-    }
-  }
-
-  // Official Fighter-level equivalences for feat prerequisites (additive stacking per PF1e RAW:
-  // Brawler Martial Training, Swashbuckler Finesse, Magus Fighter Training 1/2 level at L10+).
   if (reqNorm === "fighter") {
-    let brawler = 0;
-    let swash = 0;
-    let magus = 0;
+    total = computeEffectiveFighterLevel(state.classLevels);
+  } else {
     for (const [rawCls, lvl] of Object.entries(state.classLevels)) {
       const norm = normalizeClassTag(rawCls);
-      if (norm === "brawler") brawler += lvl;
-      else if (norm === "swashbuckler") swash += lvl;
-      else if (norm === "magus") magus += lvl;
+      if (norm === reqNorm || UNCHAINED_CLASS_EQUIVALENCES[norm] === reqNorm) {
+        total += lvl;
+      }
     }
-    const magusFighterEq = magus >= 10 ? Math.floor(magus / 2) : 0;
-    total += brawler + swash + magusFighterEq;
-  } else if (reqNorm === "monk") {
-    // Brawler Martial Training counts Brawler levels as Monk levels for feat prerequisites (stacking with Monk).
-    for (const [rawCls, lvl] of Object.entries(state.classLevels)) {
-      if (normalizeClassTag(rawCls) === "brawler") total += lvl;
+    if (reqNorm === "monk") {
+      // Brawler Martial Training counts Brawler levels as Monk levels for feat prerequisites (stacking with Monk).
+      for (const [rawCls, lvl] of Object.entries(state.classLevels)) {
+        if (normalizeClassTag(rawCls) === "brawler") total += lvl;
+      }
     }
   }
 
@@ -1346,6 +1914,33 @@ function evaluateClause(
           ok: true,
           summary: normFeat,
           detail: `Satisfied by owned/auto-granted feat (${normFeat})`,
+        };
+      }
+      if (matchesParameterizedFeatPrereq(normFeat, state, ownedFeats)) {
+        return {
+          ok: true,
+          summary: normFeat,
+          detail: `Satisfied by parameterized feat choice (${normFeat})`,
+        };
+      }
+      if (
+        normFeat === "feat:evasion" &&
+        (activeFeatures.has("evasion") || activeFeatures.has("improved_evasion"))
+      ) {
+        return {
+          ok: true,
+          summary: normFeat,
+          detail: "Satisfied by active class feature evasion",
+        };
+      }
+      if (
+        normFeat === "feat:improved_evasion" &&
+        activeFeatures.has("improved_evasion")
+      ) {
+        return {
+          ok: true,
+          summary: normFeat,
+          detail: "Satisfied by active class feature improved_evasion",
         };
       }
       if (
@@ -1489,10 +2084,10 @@ export function checkFeatPrerequisites(
     ...(state.archetypes ?? []).map((a) => a.id ?? a.sourceTag ?? a.label ?? ""),
   ].filter((x) => x.length > 0);
 
-  const featureRes = resolveClassFeaturesWithArchetypes(
+  const featureRes = computeClassFeaturesForBuild(
     state.classLevels,
-    state.baseClassFeatures ?? [],
     state.archetypes ?? [],
+    state.baseClassFeatures ?? [],
   );
 
   const activeFeatures = new Set<string>(featureRes.activeFeatures);
@@ -1779,6 +2374,7 @@ export class PrerequisiteDAG {
   static readonly EITR_REMOVED_FEAT_IDS = EITR_REMOVED_FEAT_IDS;
   static readonly EITR_WEAPON_GROUP_SCOPED_FEATS = EITR_WEAPON_GROUP_SCOPED_FEATS;
   static readonly EITR_FEAT_ALIASES = EITR_FEAT_ALIASES;
+  static readonly BASE_CLASS_FEATURE_UNLOCKS = BASE_CLASS_FEATURE_UNLOCKS;
 
   static normalizeFeatId = normalizeFeatId;
   static normalizeClassTag = normalizeClassTag;
@@ -1786,6 +2382,8 @@ export class PrerequisiteDAG {
   static isEitrUniversalPrereqSatisfied = isEitrUniversalPrereqSatisfied;
   static parseAlignmentRequirement = parseAlignmentRequirement;
   static resolveClassFeaturesWithArchetypes = resolveClassFeaturesWithArchetypes;
+  static computeClassFeaturesForBuild = computeClassFeaturesForBuild;
+  static computeEffectiveFighterLevel = computeEffectiveFighterLevel;
   static computeAutoGrantedProficienciesAndFeats = computeAutoGrantedProficienciesAndFeats;
   static check = checkFeatPrerequisites;
   static validateSchedule = validateFeatSchedule;

@@ -503,9 +503,7 @@ describe("Class Abilities Compiler (Wave C1)", () => {
     // CA-01: Object/ally/mount/situational prose must NOT emit unconditional self bonuses or grants
     for (const id of [
       "8wPhoiyqd0HQvMl5", // Utility Shot (lock AC)
-      "2Og23i3rRXu5QQlg", // Ki Pool (ungated dodge AC)
       "7McdLINwwFaUzVsa", // Battle Lust (ally buff)
-      "Gd8xhOE25nKMyDzX", // Inspiring Command (ally buff)
       "FZgtnF8xHyunw4tj", // Stalwart Mount (mount Toughness/saves)
       "3JYJzQ47K9v3h6If", // Primal Mastery
       "7O9cKyFmInM4P9XP", // Drug Resistance
@@ -520,6 +518,23 @@ describe("Class Abilities Compiler (Wave C1)", () => {
         (r) => r.key === "FlatModifier" || r.key === "GrantItem",
       );
       expect(badRules, `Unexpected bonus/grant on ${entry.name} (${id})`).toEqual([]);
+    }
+
+    // Ki Pool (2Og23i3rRXu5QQlg) is curated and MUST gate its dodge AC bonus on toggle + monk level >= 4
+    const kiPool = mustEntryById("2Og23i3rRXu5QQlg");
+    const kiFlatMods = kiPool.rules.filter((r) => r.key === "FlatModifier");
+    expect(kiFlatMods.length).toBeGreaterThan(0);
+    for (const r of kiFlatMods) {
+      expect(r.predicate ?? []).toContain("self:ability:ki-pool:dodge-ac");
+      expect(r.predicate ?? []).toContainEqual({ gte: ["class:monk:level", 4] });
+    }
+
+    // Inspiring Command (Gd8xhOE25nKMyDzX) is curated and MUST gate its insight bonus on its toggle
+    const inspiringCommand = mustEntryById("Gd8xhOE25nKMyDzX");
+    const icFlatMods = inspiringCommand.rules.filter((r) => r.key === "FlatModifier");
+    expect(icFlatMods.length).toBeGreaterThan(0);
+    for (const r of icFlatMods) {
+      expect(r.predicate ?? []).toContain("self:ability:inspiring-command");
     }
 
     // Active-toggle prose modifiers must be gated on their RollOption toggle
@@ -792,7 +807,7 @@ describe("Class Abilities Compiler (Wave C1)", () => {
     expect(pack.subfolderCount ?? 0).toBeGreaterThanOrEqual(400);
     expect(pack.compiledCount).toBeGreaterThanOrEqual(2200);
     expect(pack.curatedApplied).toBeGreaterThanOrEqual(110);
-    expect(pack.wasProseOnlyCount).toBe(354);
+    expect(pack.wasProseOnlyCount).toBe(351);
     expect(pack.invalidRuleElements).toBe(0);
     expect(pack.danglingLegacyPf1Uuids).toBe(0);
   });

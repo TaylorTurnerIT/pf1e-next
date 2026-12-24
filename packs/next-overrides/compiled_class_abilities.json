@@ -10,9 +10,9 @@
   "subfolderScanned": 685,
   "subfolderCount": 474,
   "compiledCount": 2478,
-  "curatedApplied": 190,
-  "wasProseOnlyCount": 354,
-  "totalRuleElements": 3203,
+  "curatedApplied": 205,
+  "wasProseOnlyCount": 351,
+  "totalRuleElements": 3224,
   "invalidRuleElements": 0,
   "danglingLegacyPf1Uuids": 0,
   "ruleTypeCounts": {
@@ -20,15 +20,15 @@
     "Aura": 36,
     "ChoiceSet": 8,
     "DamageDice": 27,
-    "FlatModifier": 435,
+    "FlatModifier": 452,
     "GrantItem": 681,
     "ResistanceDR": 157,
-    "RollOption": 1836,
+    "RollOption": 1840,
     "StatReplacement": 8
   },
   "byAbilityType": {
-    "ex": 482,
-    "null": 371,
+    "ex": 483,
+    "null": 370,
     "sp": 393,
     "su": 1232
   },
@@ -4042,36 +4042,75 @@
     {
       "id": "2Og23i3rRXu5QQlg",
       "name": "Ki Pool",
-      "tag": "kiPool",
+      "tag": "ki_pool",
       "abilityType": "su",
       "classes": [
         "Monk"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.2Og23i3rRXu5QQlg",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "2Og23i3rRXu5QQlg-toggle",
+          "id": "ki-pool-active",
           "label": "Ki Pool",
-          "sourceTag": "class-feature:kiPool",
+          "sourceTag": "class-feature:ki-pool",
           "domain": "all",
           "option": "self:ability:ki-pool",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 59,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "RollOption",
+          "id": "ki-pool-dodge-toggle",
+          "label": "Ki Pool: +4 Dodge AC (1 rd)",
+          "sourceTag": "class-feature:ki-pool:dodge-ac",
+          "domain": "defense",
+          "option": "self:ability:ki-pool:dodge-ac",
           "toggleable": true,
           "defaultValue": false,
           "placement": "combat-dock",
           "actionCost": "swift",
-          "citation": {
-            "book": "Paizo PZO1110",
-            "originalBookVerified": false,
-            "page": 59
-          },
           "resourceCost": {
             "poolTag": "ki-pool",
             "amount": 1,
             "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 59,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "ki-pool-dodge-ac",
+          "label": "Ki Pool (+4 Dodge AC)",
+          "sourceTag": "class-feature:ki-pool:dodge-ac",
+          "selector": "ac",
+          "value": 4,
+          "bonusType": "dodge",
+          "predicate": [
+            "self:ability:ki-pool:dodge-ac",
+            {
+              "gte": [
+                "class:monk:level",
+                4
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 59,
+            "originalBookVerified": false
           }
         }
       ]
@@ -15072,37 +15111,51 @@
     {
       "id": "8hVa9HwekAWpgHid",
       "name": "Inspiring Word (Domain Power)",
-      "tag": "inspiringWord",
+      "tag": "inspiring_word_domain_power",
       "abilityType": "sp",
       "classes": [
-        "Cleric",
-        "Inquisitor"
+        "Cleric"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.8hVa9HwekAWpgHid",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "8hVa9HwekAWpgHid-toggle",
-          "label": "Inspiring Word (Domain Power)",
-          "sourceTag": "class-feature:inspiringWord",
-          "domain": "all",
+          "id": "inspiring-word-toggle",
+          "label": "Inspiring Word (+2 Morale Atk/Saves)",
+          "sourceTag": "class-feature:inspiring-word-domain-power",
+          "domain": "combat",
           "option": "self:ability:inspiring-word-domain-power",
           "toggleable": true,
           "defaultValue": false,
-          "placement": "sheet-actions",
+          "placement": "combat-dock",
           "actionCost": "standard",
           "citation": {
-            "book": "Paizo PZO1110",
-            "originalBookVerified": false,
-            "page": 46
-          },
-          "resourceCost": {
-            "poolTag": "inspiring-word-domain-power",
-            "amount": 1,
-            "per": "use"
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 46,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "inspiring-word-bonus",
+          "label": "Inspiring Word (+2 Morale)",
+          "sourceTag": "class-feature:inspiring-word-domain-power:bonus",
+          "selector": [
+            "attack",
+            "all-saves"
+          ],
+          "value": 2,
+          "bonusType": "morale",
+          "predicate": [
+            "self:ability:inspiring-word-domain-power"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 46,
+            "originalBookVerified": false
           }
         }
       ]
@@ -21095,22 +21148,52 @@
         "Cleric"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.CVyecjW52RuSAD1p",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "FlatModifier",
-          "id": "CVyecjW52RuSAD1p-ch-0",
-          "label": "Eyes of the Hawk (skill:perception)",
-          "sourceTag": "class-feature:eyes_of_the_hawk:skill:perception",
+          "id": "eyes-of-the-hawk-perception",
+          "label": "Eyes of the Hawk (Perception)",
+          "sourceTag": "class-feature:eyes-of-the-hawk:perception",
           "selector": "skill:perception",
           "value": "max(1, floor(@classes.cleric.level / 2))",
           "bonusType": "racial",
           "citation": {
-            "book": "Paizo PZO1115",
-            "originalBookVerified": false,
-            "page": 90
+            "book": "Pathfinder RPG Inner Sea Gods",
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "RollOption",
+          "id": "eyes-of-the-hawk-surprise-toggle",
+          "label": "Surprise Round Active (Eyes of the Hawk)",
+          "sourceTag": "class-feature:eyes-of-the-hawk:init",
+          "domain": "init",
+          "option": "self:condition:surprise-round",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Inner Sea Gods",
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "eyes-of-the-hawk-init",
+          "label": "Eyes of the Hawk (Surprise Round Init)",
+          "sourceTag": "class-feature:eyes-of-the-hawk:init",
+          "selector": "init",
+          "value": 2,
+          "bonusType": "racial",
+          "predicate": [
+            "self:condition:surprise-round"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Inner Sea Gods",
+            "originalBookVerified": false
           }
         }
       ]
@@ -22948,30 +23031,50 @@
       "tag": "acrobatic_master",
       "abilityType": "su",
       "classes": [
-        "Ninja",
-        "Rogue",
-        "Rogue (Unchained)"
+        "Ninja"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.DedYkveglWkTAvEp",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "DedYkveglWkTAvEp-toggle",
-          "label": "Acrobatic Master",
-          "sourceTag": "class-feature:acrobatic_master",
-          "domain": "all",
+          "id": "acrobatic-master-toggle",
+          "label": "Acrobatic Master (+20 Acrobatics, 1 ki)",
+          "sourceTag": "class-feature:acrobatic-master",
+          "domain": "skill",
           "option": "self:ability:acrobatic-master",
           "toggleable": true,
           "defaultValue": false,
           "placement": "combat-dock",
           "actionCost": "swift",
+          "resourceCost": {
+            "poolTag": "ki-pool",
+            "amount": 1,
+            "per": "use"
+          },
           "citation": {
-            "book": "Paizo PZO1118",
-            "originalBookVerified": false,
-            "page": 14
+            "book": "Pathfinder RPG Ultimate Combat",
+            "page": 14,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "acrobatic-master-bonus",
+          "label": "Acrobatic Master (+20 Acrobatics)",
+          "sourceTag": "class-feature:acrobatic-master:bonus",
+          "selector": "skill:acrobatics",
+          "value": 20,
+          "bonusType": "untyped",
+          "predicate": [
+            "self:ability:acrobatic-master"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Combat",
+            "page": 14,
+            "originalBookVerified": false
           }
         }
       ]
@@ -24397,36 +24500,73 @@
     {
       "id": "EeqvtQ3P2kuIHmRm",
       "name": "Wings of Terror",
-      "tag": "wingsOfTerror",
+      "tag": "wings_of_terror",
       "abilityType": "su",
       "classes": [
         "Oracle"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.EeqvtQ3P2kuIHmRm",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "EeqvtQ3P2kuIHmRm-toggle",
-          "label": "Wings of Terror",
-          "sourceTag": "class-feature:wingsOfTerror",
+          "id": "wings-of-terror-toggle",
+          "label": "Wings of Terror (Fly + Intimidate)",
+          "sourceTag": "class-feature:wings-of-terror",
           "domain": "all",
           "option": "self:ability:wings-of-terror",
           "toggleable": true,
           "defaultValue": false,
-          "placement": "sheet-actions",
-          "actionCost": "standard",
+          "placement": "combat-dock",
           "citation": {
-            "book": "Paizo PZO9237",
-            "originalBookVerified": false,
-            "page": 31
-          },
-          "resourceCost": {
-            "poolTag": "wings-of-terror",
-            "amount": 1,
-            "per": "use"
+            "book": "Pathfinder RPG Inner Sea Gods",
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "wings-of-terror-intimidate-7",
+          "label": "Wings of Terror (+4 Intimidate, L7+)",
+          "sourceTag": "class-feature:wings-of-terror:intimidate",
+          "selector": "skill:intimidate",
+          "value": 4,
+          "bonusType": "untyped",
+          "predicate": [
+            "self:ability:wings-of-terror",
+            {
+              "gte": [
+                "class:oracle:level",
+                7
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Inner Sea Gods",
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "wings-of-terror-intimidate-10",
+          "label": "Wings of Terror (+4 Intimidate upgrade, L10+)",
+          "sourceTag": "class-feature:wings-of-terror:intimidate-l10",
+          "selector": "skill:intimidate",
+          "value": 4,
+          "bonusType": "untyped",
+          "predicate": [
+            "self:ability:wings-of-terror",
+            {
+              "gte": [
+                "class:oracle:level",
+                10
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Inner Sea Gods",
+            "originalBookVerified": false
           }
         }
       ]
@@ -26099,30 +26239,68 @@
       "id": "FzpintpqgZUnzCGE",
       "name": "Ghoul Curse",
       "tag": "ghoul_curse",
-      "abilityType": null,
+      "abilityType": "ex",
       "classes": [
         "Oracle"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.FzpintpqgZUnzCGE",
-      "source": "compiled",
-      "wasProseOnly": true,
+      "source": "curated",
+      "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
-          "key": "ResistanceDR",
-          "id": "FzpintpqgZUnzCGE-imm-0",
-          "label": "Ghoul Curse (Immunity)",
-          "sourceTag": "class-feature:ghoul_curse:immunity",
-          "kind": "immunity",
+          "key": "RollOption",
+          "id": "ghoul-curse-fed-toggle",
+          "label": "Ghoul Curse (Fed Fresh Flesh: +1 Morale Saves)",
+          "sourceTag": "class-feature:ghoul-curse",
+          "domain": "all",
+          "option": "self:ability:ghoul-curse:fed",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
           "citation": {
-            "book": "Paizo PZO9297",
-            "originalBookVerified": false,
-            "page": 14
-          },
+            "book": "Pathfinder RPG Horror Adventures",
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "ghoul-curse-fed-saves",
+          "label": "Ghoul Curse (+1 Morale Saves)",
+          "sourceTag": "class-feature:ghoul-curse:saves",
+          "selector": "all-saves",
+          "value": 1,
+          "bonusType": "morale",
+          "predicate": [
+            "self:ability:ghoul-curse:fed"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Horror Adventures",
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "ghoul-curse-immunity-l10",
+          "label": "Ghoul Curse (Paralysis & Disease Immunity, L10+)",
+          "sourceTag": "class-feature:ghoul-curse:immunity",
+          "kind": "immunity",
           "conditionOrTraitImmunities": [
-            "disease",
-            "paralysis"
-          ]
+            "paralysis",
+            "disease"
+          ],
+          "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                10
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Horror Adventures",
+            "originalBookVerified": false
+          }
         }
       ]
     },
@@ -26986,25 +27164,46 @@
         "Cleric"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.Gd8xhOE25nKMyDzX",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "Gd8xhOE25nKMyDzX-toggle",
-          "label": "Inspiring Command",
-          "sourceTag": "class-feature:inspiring_command",
-          "domain": "all",
+          "id": "inspiring-command-toggle",
+          "label": "Inspiring Command (+2 Insight Atk/AC/CMD)",
+          "sourceTag": "class-feature:inspiring-command",
+          "domain": "combat",
           "option": "self:ability:inspiring-command",
           "toggleable": true,
           "defaultValue": false,
-          "placement": "sheet-actions",
+          "placement": "combat-dock",
           "actionCost": "standard",
           "citation": {
-            "book": "Paizo PZO1115",
-            "originalBookVerified": false,
-            "page": 93
+            "book": "Pathfinder RPG Advanced Player's Guide",
+            "page": 94,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "inspiring-command-bonus",
+          "label": "Inspiring Command (+2 Insight)",
+          "sourceTag": "class-feature:inspiring-command:bonus",
+          "selector": [
+            "attack",
+            "ac",
+            "cmd"
+          ],
+          "value": 2,
+          "bonusType": "insight",
+          "predicate": [
+            "self:ability:inspiring-command"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Advanced Player's Guide",
+            "page": 94,
+            "originalBookVerified": false
           }
         }
       ]
@@ -29039,30 +29238,40 @@
         "Sorcerer"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.HvK3Jn0trqpsDBO6",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "HvK3Jn0trqpsDBO6-toggle",
-          "label": "Safekeeping",
+          "id": "safekeeping-toggle",
+          "label": "Safekeeping (+2 Insight AC, 1 rd)",
           "sourceTag": "class-feature:safekeeping",
-          "domain": "all",
+          "domain": "defense",
           "option": "self:ability:safekeeping",
           "toggleable": true,
           "defaultValue": false,
-          "placement": "sheet-actions",
+          "placement": "combat-dock",
           "actionCost": "standard",
           "citation": {
-            "book": "Paizo PZO9495",
-            "originalBookVerified": false,
-            "page": 10
-          },
-          "resourceCost": {
-            "poolTag": "safekeeping",
-            "amount": 1,
-            "per": "use"
+            "book": "Pathfinder RPG Advanced Class Guide",
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "safekeeping-ac",
+          "label": "Safekeeping (+2 Insight AC)",
+          "sourceTag": "class-feature:safekeeping:ac",
+          "selector": "ac",
+          "value": 2,
+          "bonusType": "insight",
+          "predicate": [
+            "self:ability:safekeeping"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Advanced Class Guide",
+            "originalBookVerified": false
           }
         }
       ]
@@ -32222,22 +32431,75 @@
         "Sorcerer"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.K3aX1o5greborn8s",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "FlatModifier",
-          "id": "K3aX1o5greborn8s-ch-0",
-          "label": "Snakeskin (ac)",
+          "id": "snakeskin-natural-armor",
+          "label": "Snakeskin (Natural Armor)",
           "sourceTag": "class-feature:snakeskin:ac",
           "selector": "ac",
-          "value": "floor((@classes.sorcerer.level - 9) / 4) + 1",
-          "bonusType": "racial",
+          "value": "min(3, 1 + floor((@classes.sorcerer.level - 9) / 4))",
+          "bonusType": "naturalArmor",
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                9
+              ]
+            }
+          ],
           "citation": {
-            "book": "Paizo PZO1115",
-            "originalBookVerified": false,
-            "page": 139
+            "book": "Pathfinder RPG Ultimate Magic",
+            "page": 71,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "snakeskin-escape-artist",
+          "label": "Snakeskin (Escape Artist)",
+          "sourceTag": "class-feature:snakeskin:escape-artist",
+          "selector": "skill:escapeArtist",
+          "value": "min(4, 2 + floor((@classes.sorcerer.level - 9) / 4))",
+          "bonusType": "untyped",
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                9
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Magic",
+            "page": 71,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "snakeskin-poison-saves",
+          "label": "Snakeskin (Saves vs Poison)",
+          "sourceTag": "class-feature:snakeskin:poison",
+          "selector": "all-saves",
+          "value": "min(4, 2 + floor((@classes.sorcerer.level - 9) / 4))",
+          "bonusType": "racial",
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                9
+              ]
+            },
+            "source:poison"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Magic",
+            "page": 71,
+            "originalBookVerified": false
           }
         }
       ]
@@ -32320,36 +32582,46 @@
     {
       "id": "K5ODcIH3UVny1bDU",
       "name": "Silver Tongue",
-      "tag": "silverTongue",
+      "tag": "silver_tongue",
       "abilityType": "su",
       "classes": [
         "Sorcerer"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.K5ODcIH3UVny1bDU",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "K5ODcIH3UVny1bDU-toggle",
-          "label": "Silver Tongue",
-          "sourceTag": "class-feature:silverTongue",
-          "domain": "all",
+          "id": "silver-tongue-toggle",
+          "label": "Silver Tongue (+5 Bluff)",
+          "sourceTag": "class-feature:silver-tongue",
+          "domain": "skill",
           "option": "self:ability:silver-tongue",
           "toggleable": true,
           "defaultValue": false,
           "placement": "combat-dock",
           "actionCost": "swift",
           "citation": {
-            "book": "Paizo PZO1117",
-            "originalBookVerified": false,
-            "page": 68
-          },
-          "resourceCost": {
-            "poolTag": "silver-tongue",
-            "amount": 1,
-            "per": "use"
+            "book": "Pathfinder RPG Ultimate Magic",
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "silver-tongue-bluff",
+          "label": "Silver Tongue (+5 Bluff)",
+          "sourceTag": "class-feature:silver-tongue:bluff",
+          "selector": "skill:bluff",
+          "value": 5,
+          "bonusType": "untyped",
+          "predicate": [
+            "self:ability:silver-tongue"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Magic",
+            "originalBookVerified": false
           }
         }
       ]
@@ -59543,59 +59815,74 @@
     {
       "id": "bzsr39prsg5a1Ory",
       "name": "Torag's Boon",
-      "tag": "toragsBoon",
+      "tag": "torags_boon",
       "abilityType": "su",
       "classes": [
         "Oracle"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.bzsr39prsg5a1Ory",
-      "source": "compiled",
-      "wasProseOnly": true,
+      "source": "curated",
+      "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "bzsr39prsg5a1Ory-toggle",
-          "label": "Torag's Boon",
-          "sourceTag": "class-feature:toragsBoon",
-          "domain": "all",
+          "id": "torags-boon-toggle",
+          "label": "Torag's Boon (Deflection Shield)",
+          "sourceTag": "class-feature:torags-boon",
+          "domain": "defense",
           "option": "self:ability:torag-s-boon",
           "toggleable": true,
           "defaultValue": false,
-          "placement": "sheet-actions",
+          "placement": "combat-dock",
           "actionCost": "standard",
           "citation": {
-            "book": "Paizo PZO9293",
-            "originalBookVerified": false,
-            "page": 26
-          },
-          "resourceCost": {
-            "poolTag": "torag-s-boon",
-            "amount": 1,
-            "per": "use"
+            "book": "Pathfinder RPG Inner Sea Gods",
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "torags-boon-deflection-ac",
+          "label": "Torag's Boon (Deflection AC)",
+          "sourceTag": "class-feature:torags-boon:ac",
+          "selector": "ac",
+          "value": "min(7, 4 + max(0, floor((@classes.oracle.level - 3) / 4)))",
+          "bonusType": "deflection",
+          "predicate": [
+            "self:ability:torag-s-boon"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Inner Sea Gods",
+            "originalBookVerified": false
           }
         },
         {
           "key": "ResistanceDR",
-          "id": "bzsr39prsg5a1Ory-dr-0",
-          "label": "Torag's Boon (DR 2/chaotic)",
-          "sourceTag": "class-feature:toragsBoon:dr",
+          "id": "torags-boon-dr-chaos",
+          "label": "Torag's Boon (DR 2/chaos, L19+)",
+          "sourceTag": "class-feature:torags-boon:dr",
           "kind": "dr",
           "value": 2,
           "bypass": {
             "logic": "or",
             "traits": [
-              "chaotic"
+              "chaos"
             ]
           },
-          "citation": {
-            "book": "Paizo PZO9293",
-            "originalBookVerified": false,
-            "page": 26
-          },
           "predicate": [
-            "self:ability:torag-s-boon"
-          ]
+            "self:ability:torag-s-boon",
+            {
+              "gte": [
+                "class:oracle:level",
+                19
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Inner Sea Gods",
+            "originalBookVerified": false
+          }
         }
       ]
     },
@@ -61734,30 +62021,45 @@
         "Wizard"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.dcCZW51UewXFLLGo",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "dcCZW51UewXFLLGo-toggle",
-          "label": "Bolster",
+          "id": "bolster-toggle",
+          "label": "Bolster (Undead +Profane Atk/Saves)",
           "sourceTag": "class-feature:bolster",
-          "domain": "all",
+          "domain": "combat",
           "option": "self:ability:bolster",
           "toggleable": true,
           "defaultValue": false,
-          "placement": "sheet-actions",
+          "placement": "combat-dock",
           "actionCost": "standard",
           "citation": {
-            "book": "Paizo PZO1115",
-            "originalBookVerified": false,
-            "page": 147
-          },
-          "resourceCost": {
-            "poolTag": "bolster",
-            "amount": 1,
-            "per": "use"
+            "book": "Pathfinder RPG Advanced Player's Guide",
+            "page": 145,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "bolster-bonus",
+          "label": "Bolster (Profane Atk/Saves)",
+          "sourceTag": "class-feature:bolster:bonus",
+          "selector": [
+            "attack",
+            "all-saves"
+          ],
+          "value": "1 + floor(@classes.wizard.level / 5)",
+          "bonusType": "profane",
+          "predicate": [
+            "self:ability:bolster"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Advanced Player's Guide",
+            "page": 145,
+            "originalBookVerified": false
           }
         }
       ]
@@ -61771,22 +62073,44 @@
         "Oracle"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.deyqr0ldP3O9qlV3",
-      "source": "compiled",
-      "wasProseOnly": true,
+      "source": "curated",
+      "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
+          "key": "RollOption",
+          "id": "child-of-winter-toggle",
+          "label": "Child of Winter (Winter Months: +2 Init/Ref)",
+          "sourceTag": "class-feature:child-of-winter",
+          "domain": "all",
+          "option": "self:env:winter",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Magic",
+            "page": 58,
+            "originalBookVerified": false
+          }
+        },
+        {
           "key": "FlatModifier",
-          "id": "deyqr0ldP3O9qlV3-fm-0",
-          "label": "Child of Winter (+2 insight)",
-          "sourceTag": "class-feature:child_of_winter:init",
-          "selector": "init",
+          "id": "child-of-winter-init-ref",
+          "label": "Child of Winter (+2 Insight Init/Ref)",
+          "sourceTag": "class-feature:child-of-winter:bonus",
+          "selector": [
+            "init",
+            "ref"
+          ],
           "value": 2,
           "bonusType": "insight",
+          "predicate": [
+            "self:env:winter"
+          ],
           "citation": {
-            "book": "Paizo PZO9428",
-            "originalBookVerified": false,
-            "page": 27
+            "book": "Pathfinder RPG Ultimate Magic",
+            "page": 58,
+            "originalBookVerified": false
           }
         }
       ]
@@ -65367,30 +65691,70 @@
       "tag": "herbal_compound",
       "abilityType": "ex",
       "classes": [
-        "Ninja",
-        "Rogue",
-        "Rogue (Unchained)"
+        "Ninja"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.g2t1NFYbyCGvr4dF",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "g2t1NFYbyCGvr4dF-toggle",
-          "label": "Herbal Compound",
-          "sourceTag": "class-feature:herbal_compound",
+          "id": "herbal-compound-toggle",
+          "label": "Herbal Compound (-2 AC/Ref, +4 alchemical Will)",
+          "sourceTag": "class-feature:herbal-compound",
           "domain": "all",
           "option": "self:ability:herbal-compound",
           "toggleable": true,
           "defaultValue": false,
-          "placement": "sheet-actions",
+          "placement": "combat-dock",
           "actionCost": "move",
+          "resourceCost": {
+            "poolTag": "ki-pool",
+            "amount": 1,
+            "per": "use"
+          },
           "citation": {
-            "book": "Paizo PZO9493",
-            "originalBookVerified": false,
-            "page": 20
+            "book": "Pathfinder RPG Ultimate Combat",
+            "page": 15,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "herbal-compound-ac-penalty",
+          "label": "Herbal Compound (AC Penalty)",
+          "sourceTag": "class-feature:herbal-compound:ac",
+          "selector": [
+            "ac",
+            "ref"
+          ],
+          "value": -2,
+          "bonusType": "penalty",
+          "predicate": [
+            "self:ability:herbal-compound"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Combat",
+            "page": 15,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "herbal-compound-will-bonus",
+          "label": "Herbal Compound (Will Bonus)",
+          "sourceTag": "class-feature:herbal-compound:will",
+          "selector": "will",
+          "value": 4,
+          "bonusType": "alchemical",
+          "predicate": [
+            "self:ability:herbal-compound"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Combat",
+            "page": 15,
+            "originalBookVerified": false
           }
         }
       ]
@@ -71337,35 +71701,47 @@
       "tag": "master_of_disguise",
       "abilityType": "ex",
       "classes": [
-        "Rogue",
-        "Slayer",
-        "Ninja"
+        "Rogue"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.kFCiYXU4EgqwHDER",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "kFCiYXU4EgqwHDER-toggle",
-          "label": "Master of Disguise",
-          "sourceTag": "class-feature:master_of_disguise",
-          "domain": "all",
+          "id": "master-of-disguise-toggle",
+          "label": "Master of Disguise (+10 Disguise, 1/day)",
+          "sourceTag": "class-feature:master-of-disguise",
+          "domain": "skill",
           "option": "self:ability:master-of-disguise",
           "toggleable": true,
           "defaultValue": false,
-          "placement": "combat-dock",
-          "actionCost": "free",
-          "citation": {
-            "book": "Paizo PZO1115",
-            "originalBookVerified": false,
-            "page": 133
-          },
+          "placement": "sheet-actions",
           "resourceCost": {
-            "poolTag": "master-of-disguise",
+            "poolTag": "uses:master-of-disguise",
             "amount": 1,
             "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Combat",
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "master-of-disguise-bonus",
+          "label": "Master of Disguise (+10 Disguise)",
+          "sourceTag": "class-feature:master-of-disguise:bonus",
+          "selector": "skill:disguise",
+          "value": 10,
+          "bonusType": "untyped",
+          "predicate": [
+            "self:ability:master-of-disguise"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Combat",
+            "originalBookVerified": false
           }
         }
       ]

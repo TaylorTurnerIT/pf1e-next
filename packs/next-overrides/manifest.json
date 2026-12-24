@@ -9,14 +9,14 @@
     "featPrereqBase1ppNodes": 2928,
     "featPrereqEitrNewNodes": 10,
     "spellEffectLinks": 2600,
-    "itemFeatBuffEntries": 4742,
-    "traitEntries": 1538,
+    "itemFeatBuffEntries": 4747,
+    "traitEntries": 1563,
     "racialTraitEntries": 1112,
     "archetypes": 183,
     "classAbilities": 2478,
     "classAbilitiesCount": 2478,
     "classAbilitySubfolderCount": 474,
-    "classAbilityCuratedApplied": 190,
+    "classAbilityCuratedApplied": 205,
     "equipmentCatalogEntries": 2260,
     "curatedEquipmentOverlayRules": 80,
     "curatedConsumables": 59,
@@ -40,10 +40,10 @@
     "ultimateEquipmentResultsCount": 3851,
     "companionsRhdUeRules": 2,
     "eitrFeatsCovered": 187,
-    "totalValidatedRuleElements": 20004,
+    "totalValidatedRuleElements": 20057,
     "invalidRuleElements": 0,
     "danglingLegacyPf1Uuids": 0,
-    "curatedOverridesApplied": 271
+    "curatedOverridesApplied": 309
   },
   "files": {
     "compiled_archetype_rules.json": {
@@ -51,8 +51,8 @@
       "sha256": "43f44e709f75268666f2ac26d5700dc4b3f06008752f2fcbddc87227bb54c725"
     },
     "compiled_class_abilities.json": {
-      "bytes": 2813873,
-      "sha256": "1b6ecb80d65a2aa4e8ec4f3f29fa5649c38f0e007a9ab73d56ddadbc04fdf7c4"
+      "bytes": 2826132,
+      "sha256": "ad1d9756f8748bbb6a52511faf38e7c39823ecdb71619001335735ef7871cb32"
     },
     "compiled_companions_rhd_ue.json": {
       "bytes": 1524480,
@@ -67,8 +67,8 @@
       "sha256": "2440c35c9555eb5aea61d52b3a8d4fa383517f017cab1aa619f962bc38fa84e2"
     },
     "compiled_item_rules.json": {
-      "bytes": 2429885,
-      "sha256": "5773a2fde97119c0aaabbe8ec0a7327807ce7f1d8dd3edcf13596d1fd933158f"
+      "bytes": 2435593,
+      "sha256": "44ca827ae0841e9f5dda758eff5679c73303fc671b4ab3622bb93284bee7af9d"
     },
     "compiled_monster_catalog.json": {
       "bytes": 392483,
@@ -87,8 +87,8 @@
       "sha256": "7c29ddb2ff53e8f8c19acb4b38bc1c9b780697734e2e24365b8983acc9b8778e"
     },
     "compiled_trait_rules.json": {
-      "bytes": 1242713,
-      "sha256": "ed98f7222f6a85772e0accd7d2cbf2ec025c7f8d16c104f587abc528c7fcf65e"
+      "bytes": 1256828,
+      "sha256": "5162874cc532626853fdd29484f35adc0563377fa931a0871b1f1286d2bd23ae"
     },
     "curated_consumables.json": {
       "bytes": 77779,
