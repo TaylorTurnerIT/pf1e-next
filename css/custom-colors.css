@@ -1,9 +1,9 @@
 /* Color Variables Specific to PF1 */
 
 :root {
-  --pf1-header-bg: hsl(9, 100%, 12%);
-  --pf1-app-border-color: hsl(9, 82%, 13%);
-  --pf1-border-color: hsl(9, 88%, 30%);
+  --pf1-header-bg: var(--pf1n-box-header-bg, #232c38);
+  --pf1-app-border-color: var(--pf1n-border-strong, #5e7187);
+  --pf1-border-color: var(--pf1n-border-subtle, #2a3442);
   --pf1-border-dark: #555;
 
   --pf1-beige: #b5b3a4;
@@ -145,7 +145,7 @@
     --pf1-filter-hover-border: var(--pf1-rust);
 
     --pf1-nav-bg: var(--table-header-bg-color);
-    --pf1-nav-item-bg: #433744;
+    --pf1-nav-item-bg: var(--pf1n-bg-elevated, var(--color-cool-4));
     --pf1-control-color: var(--pf1-text-link);
 
     --pf1-item-list-bg: rgba(175, 175, 175, 0.1);

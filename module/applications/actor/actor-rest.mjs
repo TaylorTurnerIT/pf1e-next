@@ -26,7 +26,7 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
       submitOnChange: false,
       closeOnSubmit: true,
     },
-    classes: ["pf1", "actor-rest", "standard-form"],
+    classes: ["pf1", "pf1n-app", "actor-rest", "standard-form"],
     window: {
       icon: "fa-solid fa-bed",
       minimizable: false,

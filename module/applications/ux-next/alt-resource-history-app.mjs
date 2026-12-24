@@ -836,7 +836,8 @@ export class AltResourceHistoryAppPF extends BaseApplication {
   static DEFAULT_OPTIONS = {
     id: RESOURCE_HISTORY_APP_CONFIG.id,
     classes: [
-      ...RESOURCE_HISTORY_APP_CONFIG.classes,
+      "pf1n-app",
+      ...RESOURCE_HISTORY_APP_CONFIG.classes.filter((cls) => cls !== "pf1alt" && cls !== "pf1-alt" && cls !== "app"),
       ALT_SHEET_DEFAULT_THEME,
     ],
     window: {

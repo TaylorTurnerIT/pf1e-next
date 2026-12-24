@@ -524,7 +524,8 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
   static DEFAULT_OPTIONS = {
     id: SUBSYSTEMS_HUB_APP_CONFIG.id,
     classes: [
-      ...SUBSYSTEMS_HUB_APP_CONFIG.classes,
+      "pf1n-app",
+      ...SUBSYSTEMS_HUB_APP_CONFIG.classes.filter((cls) => cls !== "pf1alt" && cls !== "pf1-alt" && cls !== "app"),
       ALT_SHEET_DEFAULT_THEME,
     ],
     window: {

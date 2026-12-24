@@ -1610,8 +1610,7 @@ export class AltPolymorphAppPF extends BaseApplication {
   static DEFAULT_OPTIONS = {
     id: POLYMORPH_APP_CONFIG.id,
     classes: [
-      "pf1alt",
-      "app",
+      "pf1n-app",
       "pf1-next-polymorph-window",
       ALT_SHEET_DEFAULT_THEME,
     ],

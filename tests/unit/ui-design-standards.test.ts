@@ -4,7 +4,11 @@ import { describe, expect, it } from "vitest";
 
 const ROOT = process.cwd();
 
+const PF1_CSS_PATH = path.join(ROOT, "css/pf1.css");
+const PF1_SYSTEM_CSS_PATH = path.join(ROOT, "css/pf1.system.css");
 const TOKENS_PATH = path.join(ROOT, "css/next/tokens.css");
+const RESET_CSS_PATH = path.join(ROOT, "css/next/reset.css");
+const FOUNDRY_THEME_CSS_PATH = path.join(ROOT, "css/next/foundry-theme.css");
 const SUBSYSTEMS_CSS_PATH = path.join(ROOT, "css/next/subsystems-hub.css");
 const BUILDER_CSS_PATH = path.join(ROOT, "css/next/builder.css");
 const SUBSYSTEMS_HBS_PATH = path.join(ROOT, "public/templates/ux-next/subsystems-hub.hbs");
@@ -15,13 +19,14 @@ const PF1_MJS_PATH = path.join(ROOT, "module/pf1.mjs");
 const ALT_SHEET_MJS_PATH = path.join(ROOT, "module/applications/actor/alt-character-sheet.mjs");
 const ACTOR_HEADER_HBS_PATH = path.join(ROOT, "public/templates/actors/alt/alt-sheet.hbs");
 
-interface RGB {
+interface RGBA {
   readonly r: number;
   readonly g: number;
   readonly b: number;
+  readonly a: number;
 }
 
-function parseHexColor(raw: string): RGB {
+function parseHexColor(raw: string): RGBA {
   const cleaned = raw.trim().replace(/^#/, "");
   if (cleaned.length === 3) {
     const r = cleaned.charAt(0);
@@ -31,6 +36,7 @@ function parseHexColor(raw: string): RGB {
       r: Number.parseInt(r + r, 16),
       g: Number.parseInt(g + g, 16),
       b: Number.parseInt(b + b, 16),
+      a: 1,
     };
   }
   if (cleaned.length === 6) {
@@ -38,9 +44,79 @@ function parseHexColor(raw: string): RGB {
       r: Number.parseInt(cleaned.slice(0, 2), 16),
       g: Number.parseInt(cleaned.slice(2, 4), 16),
       b: Number.parseInt(cleaned.slice(4, 6), 16),
+      a: 1,
     };
   }
   throw new Error(`Unsupported hex color format: ${raw}`);
+}
+
+function parseRgbFunction(raw: string): RGBA | null {
+  const match = raw
+    .trim()
+    .match(/^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)$/i);
+  if (!match) return null;
+  return {
+    r: Number.parseFloat(match[1]!),
+    g: Number.parseFloat(match[2]!),
+    b: Number.parseFloat(match[3]!),
+    a: match[4] !== undefined ? Number.parseFloat(match[4]) : 1,
+  };
+}
+
+function compositeOver(fg: RGBA, bg: RGBA): RGBA {
+  const a = fg.a;
+  return {
+    r: fg.r * a + bg.r * (1 - a),
+    g: fg.g * a + bg.g * (1 - a),
+    b: fg.b * a + bg.b * (1 - a),
+    a: 1,
+  };
+}
+
+function resolveTokenColor(
+  tokens: Map<string, string>,
+  tokenOrValue: string,
+  baseBg?: RGBA,
+  depth = 0,
+): RGBA {
+  if (depth > 8) throw new Error(`Circular token reference: ${tokenOrValue}`);
+  const raw = tokenOrValue.startsWith("--pf1n-")
+    ? tokens.get(tokenOrValue)
+    : tokenOrValue;
+  if (!raw) throw new Error(`Missing token value for ${tokenOrValue}`);
+
+  const trimmed = raw.trim();
+  if (/^#[0-9a-fA-F]{3,6}$/.test(trimmed)) return parseHexColor(trimmed);
+
+  const rgba = parseRgbFunction(trimmed);
+  if (rgba) {
+    if (rgba.a < 1 && baseBg) return compositeOver(rgba, baseBg);
+    return rgba;
+  }
+
+  const varMatch = trimmed.match(/^var\(\s*(--pf1n-[a-z0-9-]+)\s*\)$/);
+  if (varMatch) {
+    return resolveTokenColor(tokens, varMatch[1]!, baseBg, depth + 1);
+  }
+
+  const colorMixMatch = trimmed.match(
+    /^color-mix\(\s*in\s+srgb\s*,\s*([^,]+?)\s+([\d.]+)%\s*,\s*transparent\s*\)$/i,
+  );
+  if (colorMixMatch) {
+    if (!baseBg) {
+      throw new Error(`Cannot resolve translucent color-mix(${trimmed}) without baseBg`);
+    }
+    const fg = resolveTokenColor(tokens, colorMixMatch[1]!.trim(), baseBg, depth + 1);
+    const alpha = Number.parseFloat(colorMixMatch[2]!) / 100;
+    return compositeOver({ r: fg.r, g: fg.g, b: fg.b, a: fg.a * alpha }, baseBg);
+  }
+
+  throw new Error(`Unsupported color expression for ${tokenOrValue}: ${trimmed}`);
+}
+
+function formatHex(color: RGBA): string {
+  const ch = (v: number) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0");
+  return `#${ch(color.r)}${ch(color.g)}${ch(color.b)}`;
 }
 
 function linearizeChannel(channel255: number): number {
@@ -48,7 +124,7 @@ function linearizeChannel(channel255: number): number {
   return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
 }
 
-function relativeLuminance(rgb: RGB): number {
+function relativeLuminance(rgb: RGBA): number {
   return (
     0.2126 * linearizeChannel(rgb.r)
     + 0.7152 * linearizeChannel(rgb.g)
@@ -56,9 +132,11 @@ function relativeLuminance(rgb: RGB): number {
   );
 }
 
-function wcagContrastRatio(fgHex: string, bgHex: string): number {
-  const l1 = relativeLuminance(parseHexColor(fgHex));
-  const l2 = relativeLuminance(parseHexColor(bgHex));
+function wcagContrastRatio(fg: RGBA | string, bg: RGBA | string): number {
+  const fgRgb = typeof fg === "string" ? parseHexColor(fg) : fg;
+  const bgRgb = typeof bg === "string" ? parseHexColor(bg) : bg;
+  const l1 = relativeLuminance(fgRgb);
+  const l2 = relativeLuminance(bgRgb);
   const lighter = Math.max(l1, l2);
   const darker = Math.min(l1, l2);
   return (lighter + 0.05) / (darker + 0.05);
@@ -116,7 +194,7 @@ function extractReducedMotionBlock(cssText: string): string {
   return "";
 }
 
-describe("UI Design Standards: Tokens, WCAG AA Contrast & Unslop Guards", () => {
+describe("UI Design Standards: Layers, Alpha-Composited WCAG AA Tokens & Unslop Guards", () => {
   it("computes accurate W3C relative luminance contrast ratios", () => {
     expect(wcagContrastRatio("#000000", "#ffffff")).toBeCloseTo(21, 2);
     expect(wcagContrastRatio("#767676", "#ffffff")).toBeGreaterThanOrEqual(4.5);
@@ -124,43 +202,254 @@ describe("UI Design Standards: Tokens, WCAG AA Contrast & Unslop Guards", () => 
     expect(wcagContrastRatio("#949494", "#ffffff")).toBeGreaterThanOrEqual(3.0);
   });
 
-  it("enforces WCAG AA contrast across :root, .theme-light, and .theme-dark in tokens.css", () => {
+  it("declares ordered cascade layers in css/pf1.css and zero duplicate imports in css/pf1.system.css", () => {
+    const pf1Css = stripCssComments(fs.readFileSync(PF1_CSS_PATH, "utf8"));
+    const pf1SystemCss = stripCssComments(fs.readFileSync(PF1_SYSTEM_CSS_PATH, "utf8"));
+
+    expect(pf1Css).toMatch(
+      /@layer\s+variables\.themes\s*,\s*system\.legacy\s*,\s*pf1n\.reset\s*,\s*pf1n\.tokens\s*,\s*pf1n\.base\s*,\s*pf1n\.layout\s*,\s*pf1n\.components\s*,\s*pf1n\.surfaces\s*,\s*pf1n\.utilities\s*,\s*pf1n\.overrides\s*;/,
+    );
+    expect(pf1Css).toContain("layer(system.legacy)");
+    expect(pf1Css).toContain('@import "next/_index.css";');
+    expect(pf1Css.indexOf("pf1.system.css")).toBeLessThan(pf1Css.indexOf("next/_index.css"));
+
+    const systemImports = [...pf1SystemCss.matchAll(/@import\s+"([^"]+)"[^;]*;/g)].map((m) => m[1]!);
+    const seen = new Set<string>();
+    const duplicates: string[] = [];
+    for (const imp of systemImports) {
+      if (seen.has(imp)) duplicates.push(imp);
+      seen.add(imp);
+    }
+    expect(duplicates, `Duplicate @imports in css/pf1.system.css: ${duplicates.join(", ")}`).toEqual([]);
+    expect(systemImports).not.toContain("next/_index.css");
+  });
+
+  it("enforces zero raw color literals and clean layer placement in reset.css and foundry-theme.css", () => {
+    for (const filePath of [RESET_CSS_PATH, FOUNDRY_THEME_CSS_PATH]) {
+      const css = stripCssComments(fs.readFileSync(filePath, "utf8"));
+      const rel = path.relative(ROOT, filePath);
+      expect(css.match(/#[0-9a-fA-F]{3,8}\b/g) ?? [], `${rel} contains raw hex color`).toEqual([]);
+      expect(css.match(/\brgba?\s*\(/gi) ?? [], `${rel} contains raw rgb()/rgba()`).toEqual([]);
+      expect(css.match(/\bhsla?\s*\(/gi) ?? [], `${rel} contains raw hsl()/hsla()`).toEqual([]);
+    }
+
+    const resetCss = stripCssComments(fs.readFileSync(RESET_CSS_PATH, "utf8"));
+    expect(resetCss).toContain(":where(.pf1n-app:not(.pf1alt))");
+
+    const themeCss = stripCssComments(fs.readFileSync(FOUNDRY_THEME_CSS_PATH, "utf8"));
+    expect(themeCss).toContain("@layer pf1n.base");
+    expect(themeCss).toContain("@layer pf1n.overrides");
+    expect(themeCss).toContain("#chat-message");
+    expect(themeCss).toContain('input[type="checkbox"]');
+    expect(themeCss).toContain("--color-whisper-background: var(--pf1n-whisper-bg)");
+    expect(themeCss).toContain("--color-blind-background: var(--pf1n-blind-bg)");
+    const overridesIdx = themeCss.indexOf("@layer pf1n.overrides");
+    const closeBtnIdx = themeCss.indexOf(".pf1b-close-btn");
+    expect(closeBtnIdx).toBeGreaterThan(overridesIdx);
+  });
+
+  it("enforces Option A fonts, 6-step >=12px type scale, removed radius-pill, zero duplicate light block, and dark alias re-declarations", () => {
     const tokensCss = fs.readFileSync(TOKENS_PATH, "utf8");
-    const textPairs: ReadonlyArray<readonly [string, string, string, number]> = [
-      ["ink on bg-surface", "--pf1n-ink", "--pf1n-bg-surface", 4.5],
-      ["ink on bg-elevated", "--pf1n-ink", "--pf1n-bg-elevated", 4.5],
-      ["ink on bg-canvas", "--pf1n-ink", "--pf1n-bg-canvas", 4.5],
-      ["ink-muted on bg-surface", "--pf1n-ink-muted", "--pf1n-bg-surface", 4.5],
-      ["ink-muted on bg-elevated", "--pf1n-ink-muted", "--pf1n-bg-elevated", 4.5],
-      ["box-header-ink on box-header-bg", "--pf1n-box-header-ink", "--pf1n-box-header-bg", 4.5],
-      ["primary-ink on primary", "--pf1n-primary-ink", "--pf1n-primary", 4.5],
-      ["accent-ink on accent", "--pf1n-accent-ink", "--pf1n-accent", 4.5],
-      ["crimson-ink on crimson", "--pf1n-crimson-ink", "--pf1n-crimson", 4.5],
-      ["ink-faint on bg-surface (large/meta)", "--pf1n-ink-faint", "--pf1n-bg-surface", 3.0],
-      ["accent on bg-surface (UI/links)", "--pf1n-accent", "--pf1n-bg-surface", 3.0],
-      ["accent on bg-elevated (UI/links)", "--pf1n-accent", "--pf1n-bg-elevated", 3.0],
-      ["green on bg-elevated", "--pf1n-green", "--pf1n-bg-elevated", 3.0],
-      ["blue on bg-elevated", "--pf1n-blue", "--pf1n-bg-elevated", 3.0],
-      ["red on bg-elevated", "--pf1n-red", "--pf1n-bg-elevated", 3.0],
-      ["violet on bg-elevated", "--pf1n-violet", "--pf1n-bg-elevated", 3.0],
-      ["amber on bg-elevated", "--pf1n-amber", "--pf1n-bg-elevated", 3.0],
-      ["border-strong on bg-surface (interactive boundary)", "--pf1n-border-strong", "--pf1n-bg-surface", 3.0],
-      ["border-strong on bg-elevated (interactive boundary)", "--pf1n-border-strong", "--pf1n-bg-elevated", 3.0],
-      ["border-strong on bg-canvas (interactive boundary)", "--pf1n-border-strong", "--pf1n-bg-canvas", 3.0],
+    expect(tokensCss).toContain(":root,\n.theme-light");
+    expect(tokensCss.match(/\.theme-light\s*\{/g) ?? []).toHaveLength(1);
+    expect(tokensCss).not.toContain("--pf1n-radius-pill");
+    expect(tokensCss).toContain("--pf1n-radius-tag:");
+
+    const light = parseTokenBlock(tokensCss, ":root,\n.theme-light");
+    const dark = parseTokenBlock(tokensCss, ".theme-dark");
+
+    // Every color alias referencing a theme-varying token must be explicitly re-declared in .theme-dark
+    // so CSS Custom Property computed-value inheritance does not lock descendants to light-mode hex values.
+    const requiredDarkAliases: string[] = [];
+    for (const [key, val] of light.entries()) {
+      const refs = [...val.matchAll(/var\(\s*(--pf1n-[a-z0-9-]+)\s*\)/g)].map((m) => m[1]!);
+      if (refs.some((ref) => dark.has(ref))) {
+        requiredDarkAliases.push(key);
+      }
+    }
+    const missingInDark = requiredDarkAliases.filter((k) => !dark.has(k));
+    expect(
+      missingInDark,
+      `.theme-dark is missing re-declarations for theme-varying aliases: ${missingInDark.join(", ")}`,
+    ).toEqual([]);
+
+    expect(light.get("--pf1n-font-display")).toContain('"Modesto Condensed"');
+    expect(light.get("--pf1n-font-sans")).toContain('"Signika"');
+    expect(light.get("--pf1n-font-mono")).toContain("ui-monospace");
+
+    const fsKeys = [...light.keys()].filter((k) => k.startsWith("--pf1n-fs-"));
+    expect(fsKeys.sort()).toEqual([
+      "--pf1n-fs-base",
+      "--pf1n-fs-lg",
+      "--pf1n-fs-md",
+      "--pf1n-fs-sm",
+      "--pf1n-fs-xl",
+      "--pf1n-fs-xs",
+    ]);
+    for (const key of fsKeys) {
+      const val = light.get(key)!;
+      const rem = val.match(/^([\d.]+)rem$/);
+      expect(rem, `${key} must use rem units (${val})`).not.toBeNull();
+      expect(Number.parseFloat(rem![1]!), `${key} (${val}) violates 0.75rem / 12px floor`).toBeGreaterThanOrEqual(0.75);
+    }
+  });
+
+  it("enforces WCAG AA contrast across ALL opaque & alpha-composited tokens in light and dark themes", () => {
+    const tokensCss = fs.readFileSync(TOKENS_PATH, "utf8");
+    const lightTokens = parseTokenBlock(tokensCss, ":root,\n.theme-light");
+    const darkTokens = parseTokenBlock(tokensCss, ".theme-dark");
+
+    const opaqueSurfaces = [
+      "--pf1n-bg-canvas",
+      "--pf1n-bg-surface",
+      "--pf1n-bg-elevated",
+      "--pf1n-box-header-bg",
+      "--pf1n-box-content-bg",
+      "--pf1n-whisper-bg",
+      "--pf1n-blind-bg",
+    ] as const;
+
+    const baseOverlaySurfaces = [
+      "--pf1n-bg-canvas",
+      "--pf1n-bg-surface",
+      "--pf1n-bg-elevated",
+      "--pf1n-box-header-bg",
+      "--pf1n-box-content-bg",
+    ] as const;
+
+    const translucentSurfaces = [
+      "--pf1n-zebra-odd",
+      "--pf1n-zebra-even",
+      "--pf1n-bg-subtle",
+      "--pf1n-bg-hover",
+      "--pf1n-bg-active",
+    ] as const;
+
+    const textTokens = [
+      "--pf1n-ink",
+      "--pf1n-ink-muted",
+      "--pf1n-ink-faint",
+      "--pf1n-rollable",
+      "--pf1n-accent",
+      "--pf1n-status-ok",
+      "--pf1n-status-warn",
+      "--pf1n-status-danger",
+      "--pf1n-green",
+      "--pf1n-amber",
+      "--pf1n-red",
+      "--pf1n-blue",
+      "--pf1n-slate-info",
+      "--pf1n-violet",
+    ] as const;
+
+    const themes: ReadonlyArray<readonly [string, Map<string, string>]> = [
+      ["light", lightTokens],
+      ["dark", darkTokens],
     ];
 
-    for (const selector of [":root", ".theme-light", ".theme-dark"]) {
-      const tokens = parseTokenBlock(tokensCss, selector);
-      for (const [label, fgToken, bgToken, minRatio] of textPairs) {
-        const fg = tokens.get(fgToken);
-        const bg = tokens.get(bgToken);
-        expect(fg, `${selector} missing ${fgToken}`).toMatch(/^#[0-9a-fA-F]{3,6}$/);
-        expect(bg, `${selector} missing ${bgToken}`).toMatch(/^#[0-9a-fA-F]{3,6}$/);
-        const ratio = wcagContrastRatio(fg!, bg!);
+    for (const [themeName, tokens] of themes) {
+      // 1. Every text/status token against every opaque surface (including whisper/blind) >= 4.5:1
+      for (const fgToken of textTokens) {
+        const fg = resolveTokenColor(tokens, fgToken);
+        for (const bgToken of opaqueSurfaces) {
+          const bg = resolveTokenColor(tokens, bgToken);
+          const ratio = wcagContrastRatio(fg, bg);
+          expect(
+            ratio,
+            `${themeName} ${fgToken} (${formatHex(fg)}) on ${bgToken} (${formatHex(bg)}) = ${ratio.toFixed(2)}:1 < 4.5:1`,
+          ).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+
+      // 2. ALL text/faint/status tokens against ALL translucent overlays on ALL opaque surfaces >= 4.5:1
+      for (const fgToken of textTokens) {
+        const fg = resolveTokenColor(tokens, fgToken);
+        for (const baseBgToken of baseOverlaySurfaces) {
+          const baseBg = resolveTokenColor(tokens, baseBgToken);
+          for (const overlayToken of translucentSurfaces) {
+            const compBg = resolveTokenColor(tokens, overlayToken, baseBg);
+            const ratio = wcagContrastRatio(fg, compBg);
+            expect(
+              ratio,
+              `${themeName} ${fgToken} on ${overlayToken}/${baseBgToken} (${formatHex(compBg)}) = ${ratio.toFixed(2)}:1 < 4.5:1`,
+            ).toBeGreaterThanOrEqual(4.5);
+          }
+        }
+      }
+
+      // 3. Semantic status text on its own alpha-composited color-mix() tinted surface >= 4.5:1
+      const statusTintPairs: ReadonlyArray<readonly [string, string]> = [
+        ["--pf1n-accent", "--pf1n-accent-surface"],
+        ["--pf1n-status-ok", "--pf1n-status-ok-surface"],
+        ["--pf1n-status-warn", "--pf1n-status-warn-surface"],
+        ["--pf1n-status-danger", "--pf1n-status-danger-surface"],
+        ["--pf1n-green", "--pf1n-green-surface"],
+        ["--pf1n-amber", "--pf1n-amber-surface"],
+        ["--pf1n-red", "--pf1n-red-surface"],
+        ["--pf1n-violet", "--pf1n-violet-surface"],
+      ];
+      for (const [fgToken, tintToken] of statusTintPairs) {
+        const fg = resolveTokenColor(tokens, fgToken);
+        for (const baseBgToken of baseOverlaySurfaces) {
+          const baseBg = resolveTokenColor(tokens, baseBgToken);
+          const compBg = resolveTokenColor(tokens, tintToken, baseBg);
+          const ratio = wcagContrastRatio(fg, compBg);
+          expect(
+            ratio,
+            `${themeName} ${fgToken} on ${tintToken}/${baseBgToken} (${formatHex(compBg)}) = ${ratio.toFixed(2)}:1 < 4.5:1`,
+          ).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+
+      // 4. Button / header / hover / disabled contrast checks
+      const explicitPairs: ReadonlyArray<readonly [string, string, number]> = [
+        ["--pf1n-box-header-ink", "--pf1n-box-header-bg", 4.5],
+        ["--pf1n-charname", "--pf1n-box-header-bg", 4.5],
+        ["--pf1n-primary-ink", "--pf1n-primary", 4.5],
+        ["--pf1n-primary-ink", "--pf1n-primary-hover", 4.5],
+        ["--pf1n-accent-ink", "--pf1n-accent", 4.5],
+        ["--pf1n-accent-ink", "--pf1n-accent-hover", 4.5],
+        ["--pf1n-crimson-ink", "--pf1n-crimson", 5.5],
+        ["--pf1n-crimson-ink", "--pf1n-crimson-hover", 5.5],
+        ["--pf1n-danger-fill-ink", "--pf1n-danger-fill", 5.5],
+        ["--pf1n-danger-fill-ink", "--pf1n-danger-fill-hover", 5.5],
+        ["--pf1n-disabled-ink", "--pf1n-disabled-bg", 4.5],
+      ];
+      for (const [fgToken, bgToken, minRatio] of explicitPairs) {
+        const fg = resolveTokenColor(tokens, fgToken);
+        const bg = resolveTokenColor(tokens, bgToken);
+        const ratio = wcagContrastRatio(fg, bg);
         expect(
           ratio,
-          `${selector} ${label} (${fg} on ${bg}) = ${ratio.toFixed(2)}:1 < ${minRatio}:1`,
+          `${themeName} ${fgToken} (${formatHex(fg)}) on ${bgToken} (${formatHex(bg)}) = ${ratio.toFixed(2)}:1 < ${minRatio}:1`,
         ).toBeGreaterThanOrEqual(minRatio);
+      }
+
+      // 5. Non-text control/disabled/chat boundary borders >= 3.0:1 across all opaque surfaces
+      for (const borderToken of ["--pf1n-border-control", "--pf1n-border-strong", "--pf1n-disabled-border"] as const) {
+        const fg = resolveTokenColor(tokens, borderToken);
+        for (const bgToken of [...opaqueSurfaces, "--pf1n-disabled-bg"] as const) {
+          const bg = resolveTokenColor(tokens, bgToken);
+          const ratio = wcagContrastRatio(fg, bg);
+          expect(
+            ratio,
+            `${themeName} ${borderToken} (${formatHex(fg)}) on ${bgToken} (${formatHex(bg)}) = ${ratio.toFixed(2)}:1 < 3.0:1`,
+          ).toBeGreaterThanOrEqual(3.0);
+        }
+      }
+      for (const [borderToken, bgToken] of [
+        ["--pf1n-whisper-border", "--pf1n-bg-surface"],
+        ["--pf1n-whisper-border", "--pf1n-whisper-bg"],
+        ["--pf1n-blind-border", "--pf1n-bg-surface"],
+        ["--pf1n-blind-border", "--pf1n-blind-bg"],
+      ] as const) {
+        const fg = resolveTokenColor(tokens, borderToken);
+        const bg = resolveTokenColor(tokens, bgToken);
+        const ratio = wcagContrastRatio(fg, bg);
+        expect(
+          ratio,
+          `${themeName} ${borderToken} (${formatHex(fg)}) on ${bgToken} (${formatHex(bg)}) = ${ratio.toFixed(2)}:1 < 3.0:1`,
+        ).toBeGreaterThanOrEqual(3.0);
       }
     }
   });
@@ -203,7 +492,6 @@ describe("UI Design Standards: Tokens, WCAG AA Contrast & Unslop Guards", () => 
     expect(c6c7Section).toContain(":focus-visible");
     expect(c6c7Section).toMatch(/@container\s*\(/);
 
-    // Whole file guards
     expect(css.match(/transition\s*:\s*all\b/gi) ?? []).toEqual([]);
     const reducedMotion = extractReducedMotionBlock(css);
     expect(reducedMotion, "missing @media (prefers-reduced-motion: reduce) in builder.css").not.toBe("");
@@ -222,7 +510,7 @@ describe("UI Design Standards: Tokens, WCAG AA Contrast & Unslop Guards", () => 
   });
 
   it("verifies live registration and AltCharacterSheetPF launcher wiring", () => {
-    expect(fs.readFileSync(CSS_INDEX_PATH, "utf8")).toContain('@import "subsystems-hub.css";');
+    expect(fs.readFileSync(CSS_INDEX_PATH, "utf8")).toContain('@import "subsystems-hub.css"');
     expect(fs.readFileSync(UX_INDEX_PATH, "utf8")).toContain('export * from "./apps/subsystems-hub";');
     const pf1Mjs = fs.readFileSync(PF1_MJS_PATH, "utf8");
     expect(pf1Mjs).toContain('import { registerSubsystemsHubUI } from "./applications/ux-next/alt-subsystems-hub-app.mjs";');

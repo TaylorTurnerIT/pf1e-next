@@ -1,2 +1,14 @@
+@layer variables.themes,
+system.legacy,
+pf1n.reset,
+pf1n.tokens,
+pf1n.base,
+pf1n.layout,
+pf1n.components,
+pf1n.surfaces,
+pf1n.utilities,
+pf1n.overrides;
+
 @import "pf1.variables.css" layer(variables.themes);
-@import "pf1.system.css" layer(system);
+@import "pf1.system.css" layer(system.legacy);
+@import "next/_index.css";

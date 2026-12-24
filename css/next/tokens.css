@@ -1,24 +1,40 @@
 /**
  * PF1e-Next Unified Design Token System — Slate-Grey & Steel-Blue Theme
  *
- * Merges the clean monochrome grey/steel-blue aesthetic of foundryvtt-pf1-alt-sheet
- * (`theme-default`, GPL-3.0) with PF1e-Next's calm progressive-disclosure hierarchy:
- * cool charcoal-slate + steel-cyan in dark mode, dove-grey + deep slate-teal in
- * light mode, hairline borders, subtle zebra rows, and tabular numerals.
- * Zero yellow, orange, gold, or parchment tones.
+ * Single calibrated WCAG AA (>= 4.5:1 text, >= 3.0:1 control boundaries) registry
+ * with a strict 4-hue semantic budget on neutral slate:
+ *   1. Steel-blue accent / primary (interactive)
+ *   2. Green ok / healthy
+ *   3. Amber warning / caution
+ *   4. Crimson danger / damage / error
+ * Zero yellow, orange, gold, or parchment tones. Zero duplicate light block.
+ * All theme-varying aliases are explicitly re-declared inside `.theme-dark` so
+ * descendant dark windows never inherit resolved light-mode computed values.
  */
 
-:root {
-  --pf1n-font-sans: var(--font-primary, "Signika", "Inter", system-ui, -apple-system, sans-serif);
-  --pf1n-font-display: var(--font-h1, "Modesto Condensed", "Signika", Georgia, serif);
-  --pf1n-font-mono: var(--font-mono, ui-monospace, "SFMono-Regular", Menlo, monospace);
+:root,
+.theme-light {
+  /* Option A Typography (User Approved) */
+  --pf1n-font-display: "Modesto Condensed", "Signika", Georgia, serif;
+  --pf1n-font-sans: "Signika", system-ui, -apple-system, sans-serif;
+  --pf1n-font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
 
+  /* Closed 6-Step Type Scale (Hard 12px Floor) */
+  --pf1n-fs-xs: 0.75rem;
+  --pf1n-fs-sm: 0.8125rem;
+  --pf1n-fs-base: 0.875rem;
+  --pf1n-fs-md: 1rem;
+  --pf1n-fs-lg: 1.125rem;
+  --pf1n-fs-xl: 1.375rem;
+
+  /* Corner Radii (no pill / 999px radius token) */
   --pf1n-radius-xs: 3px;
   --pf1n-radius-sm: 4px;
   --pf1n-radius-md: 6px;
   --pf1n-radius-lg: 8px;
-  --pf1n-radius-pill: 999px;
+  --pf1n-radius-tag: var(--pf1n-radius-xs);
 
+  /* Spacing Scale */
   --pf1n-space-1: 0.25rem;
   --pf1n-space-2: 0.5rem;
   --pf1n-space-3: 0.75rem;
@@ -26,91 +42,124 @@
   --pf1n-space-5: 1.25rem;
   --pf1n-space-6: 1.5rem;
 
+  /* Motion */
   --pf1n-transition-fast: 120ms cubic-bezier(0.2, 0, 0, 1);
   --pf1n-transition-med: 180ms cubic-bezier(0.2, 0, 0, 1);
 
-  /* Light defaults (Alt-Sheet Default Grey/Blue — zero parchment, zero yellow/orange) */
+  /* Neutral Slate Light Surfaces */
   --pf1n-bg-canvas: #e5e9ef;
   --pf1n-bg-surface: #f2f5f8;
   --pf1n-bg-elevated: #ffffff;
   --pf1n-bg-subtle: rgba(30, 48, 66, 0.048);
-  --pf1n-bg-hover: rgba(44, 96, 109, 0.095);
-  --pf1n-bg-active: rgba(44, 96, 109, 0.16);
+  --pf1n-bg-hover: color-mix(in srgb, var(--pf1n-accent) 9%, transparent);
+  --pf1n-bg-active: color-mix(in srgb, var(--pf1n-accent) 13%, transparent);
 
-  /* Alt-Sheet structural grey/blue surfaces */
+  /* Chat Whisper / Blind Surfaces (neutral slate within 4-hue budget) */
+  --pf1n-whisper-bg: #e4eaf1;
+  --pf1n-whisper-border: #5f7285;
+  --pf1n-blind-bg: #e9e6ef;
+  --pf1n-blind-border: #665f7a;
+
+  /* Structural Grey/Blue Surfaces */
   --pf1n-box-header-bg: #d7dfe8;
   --pf1n-box-header-ink: #162430;
   --pf1n-box-content-bg: #eaf0f5;
   --pf1n-zebra-odd: rgba(212, 220, 230, 0.34);
   --pf1n-zebra-even: rgba(168, 182, 198, 0.22);
   --pf1n-charname: #193f48;
-  --pf1n-rollable: #2c606d;
-  --pf1n-rollable-hover: #1d4a58;
+  --pf1n-rollable: #1c4652;
+  --pf1n-rollable-hover: #14333c;
   --pf1n-xp-bar: #5eb8d8;
   --pf1n-encumbrance-bar: #6c8aa5;
 
+  /* Borders */
   --pf1n-border-subtle: #cad3de;
-  --pf1n-border-strong: #738699;
+  --pf1n-border-strong: #64778a;
+  --pf1n-border-control: #64778a;
 
+  /* Ink Hierarchy (all >= 4.5:1 across every opaque & translucent light surface) */
   --pf1n-ink: #16202a;
-  --pf1n-ink-muted: #4c5d6e;
-  --pf1n-ink-faint: #708294;
+  --pf1n-ink-muted: #3a4a5a;
+  --pf1n-ink-faint: #415162;
 
-  /* Steel-Blue primary & accent controls */
+  /* Disabled State (contrast-safe, no opacity < 1 on text) */
+  --pf1n-disabled-bg: #dfe4ea;
+  --pf1n-disabled-ink: #465666;
+  --pf1n-disabled-border: #64778a;
+
+  /* 1. Interactive Accent / Primary (Steel-Blue) */
   --pf1n-primary: #2c606d;
-  --pf1n-primary-hover: #214c57;
+  --pf1n-primary-hover: #1f4954;
   --pf1n-primary-ink: #ffffff;
-  --pf1n-primary-surface: rgba(44, 96, 109, 0.12);
+  --pf1n-primary-surface: color-mix(in srgb, var(--pf1n-primary) 12%, transparent);
 
-  --pf1n-accent: #2c606d;
-  --pf1n-accent-hover: #1f4d5b;
+  --pf1n-accent: #1d4955;
+  --pf1n-accent-hover: #153640;
   --pf1n-accent-ink: #ffffff;
-  --pf1n-accent-surface: rgba(48, 107, 121, 0.12);
-  --pf1n-accent-border: rgba(44, 96, 109, 0.48);
+  --pf1n-accent-surface: color-mix(in srgb, var(--pf1n-accent) 12%, transparent);
+  --pf1n-accent-border: color-mix(in srgb, var(--pf1n-accent) 48%, transparent);
 
-  /* Legacy alias mapped cleanly to steel-blue (eliminates all yellow/gold accents) */
+  /* 2. OK / Healthy (Green) */
+  --pf1n-status-ok: #125632;
+  --pf1n-status-ok-surface: color-mix(in srgb, var(--pf1n-status-ok) 12%, transparent);
+
+  /* 3. Warning / Caution (Amber) */
+  --pf1n-status-warn: #6d3f12;
+  --pf1n-status-warn-surface: color-mix(in srgb, var(--pf1n-status-warn) 12%, transparent);
+
+  /* 4. Danger / Damage / Error (Crimson — text vs solid button fill separated) */
+  --pf1n-status-danger: #8e2020;
+  --pf1n-status-danger-surface: color-mix(in srgb, var(--pf1n-status-danger) 12%, transparent);
+
+  --pf1n-danger-fill: #9b2626;
+  --pf1n-danger-fill-hover: #7e1e1e;
+  --pf1n-danger-fill-ink: #ffffff;
+
+  /* Neutral Metadata Alias (prevents violet overload) */
+  --pf1n-meta-ink: var(--pf1n-ink-muted);
+  --pf1n-meta-surface: var(--pf1n-bg-subtle);
+
+  /* Legacy Aliases Mapped Strictly Onto 4-Hue / Neutral Budget */
   --pf1n-gold: var(--pf1n-accent);
   --pf1n-gold-surface: var(--pf1n-accent-surface);
   --pf1n-gold-border: var(--pf1n-accent-border);
-
-  /* Damage / Destructive crimson (strictly for damage apply, errors, red band) */
-  --pf1n-crimson: #9f2d2d;
-  --pf1n-crimson-hover: #832222;
-  --pf1n-crimson-ink: #ffffff;
-  --pf1n-crimson-surface: rgba(159, 45, 45, 0.11);
-
-  /* Semantic statuses (cool-balanced) */
-  --pf1n-green: #1e7348;
-  --pf1n-green-surface: rgba(30, 115, 72, 0.11);
-
-  --pf1n-blue: #23629e;
-  --pf1n-blue-surface: rgba(35, 98, 158, 0.12);
-
-  --pf1n-slate-info: #3a6b8c;
-  --pf1n-slate-info-surface: rgba(58, 107, 140, 0.13);
-
-  --pf1n-amber: #8a5628;
-  --pf1n-amber-surface: rgba(138, 86, 40, 0.11);
-
-  --pf1n-red: #a62a2a;
-  --pf1n-red-surface: rgba(166, 42, 42, 0.11);
-
-  --pf1n-violet: #4c52a8;
-  --pf1n-violet-surface: rgba(76, 82, 168, 0.11);
+  --pf1n-blue: var(--pf1n-accent);
+  --pf1n-blue-surface: var(--pf1n-accent-surface);
+  --pf1n-slate-info: var(--pf1n-accent);
+  --pf1n-slate-info-surface: var(--pf1n-accent-surface);
+  --pf1n-green: var(--pf1n-status-ok);
+  --pf1n-green-surface: var(--pf1n-status-ok-surface);
+  --pf1n-amber: var(--pf1n-status-warn);
+  --pf1n-amber-surface: var(--pf1n-status-warn-surface);
+  --pf1n-red: var(--pf1n-status-danger);
+  --pf1n-red-surface: var(--pf1n-status-danger-surface);
+  --pf1n-crimson: var(--pf1n-danger-fill);
+  --pf1n-crimson-hover: var(--pf1n-danger-fill-hover);
+  --pf1n-crimson-ink: var(--pf1n-danger-fill-ink);
+  --pf1n-crimson-surface: var(--pf1n-status-danger-surface);
+  --pf1n-violet: var(--pf1n-meta-ink);
+  --pf1n-violet-surface: var(--pf1n-meta-surface);
 
   --pf1n-shadow-sm: 0 2px 6px rgba(18, 30, 44, 0.08);
   --pf1n-shadow-md: 0 10px 26px rgba(18, 30, 44, 0.14);
 }
 
 .theme-dark {
+  /* Neutral Slate Dark Surfaces */
   --pf1n-bg-canvas: #0f1318;
   --pf1n-bg-surface: #161b22;
   --pf1n-bg-elevated: #1d242e;
   --pf1n-bg-subtle: rgba(148, 176, 206, 0.055);
-  --pf1n-bg-hover: rgba(110, 184, 204, 0.12);
-  --pf1n-bg-active: rgba(110, 184, 204, 0.22);
+  --pf1n-bg-hover: color-mix(in srgb, var(--pf1n-accent) 11%, transparent);
+  --pf1n-bg-active: color-mix(in srgb, var(--pf1n-accent) 15%, transparent);
 
-  /* Alt-Sheet structural dark slate-grey/steel-blue surfaces */
+  /* Chat Whisper / Blind Surfaces (neutral slate within 4-hue budget) */
+  --pf1n-whisper-bg: #1b222c;
+  --pf1n-whisper-border: #64788e;
+  --pf1n-blind-bg: #201f2a;
+  --pf1n-blind-border: #726a88;
+
+  /* Structural Dark Slate-Grey / Steel-Blue Surfaces */
   --pf1n-box-header-bg: #232c38;
   --pf1n-box-header-ink: #dbe7f3;
   --pf1n-box-content-bg: #1a212b;
@@ -118,127 +167,78 @@
   --pf1n-zebra-even: rgba(148, 176, 206, 0.095);
   --pf1n-charname: #8fd3e6;
   --pf1n-rollable: #6eb8cc;
-  --pf1n-rollable-hover: #9be0f2;
+  --pf1n-rollable-hover: #a2e0f0;
   --pf1n-xp-bar: #6eb8cc;
   --pf1n-encumbrance-bar: #6c8aa5;
 
+  /* Borders */
   --pf1n-border-subtle: #2a3442;
-  --pf1n-border-strong: #5e7187;
+  --pf1n-border-strong: #6c8299;
+  --pf1n-border-control: #6c8299;
 
+  /* Ink Hierarchy (all >= 4.5:1 across every opaque & translucent dark surface) */
   --pf1n-ink: #e6edf3;
-  --pf1n-ink-muted: #93a5b8;
-  --pf1n-ink-faint: #687a8e;
+  --pf1n-ink-muted: #a9bdd1;
+  --pf1n-ink-faint: #9fb3c7;
 
-  /* Steel-Blue primary & accent controls */
-  --pf1n-primary: #2e6e82;
-  --pf1n-primary-hover: #3a859c;
+  /* Disabled State (contrast-safe, no opacity < 1 on text) */
+  --pf1n-disabled-bg: #1a212a;
+  --pf1n-disabled-ink: #93a5b8;
+  --pf1n-disabled-border: #687d92;
+
+  /* 1. Interactive Accent / Primary (Steel-Blue) */
+  --pf1n-primary: #235c6e;
+  --pf1n-primary-hover: #1b4b5a;
   --pf1n-primary-ink: #f4f9fc;
-  --pf1n-primary-surface: rgba(92, 155, 171, 0.2);
+  --pf1n-primary-surface: color-mix(in srgb, var(--pf1n-accent) 15%, transparent);
 
-  --pf1n-accent: #6eb8cc;
-  --pf1n-accent-hover: #9be0f2;
+  --pf1n-accent: #7ec7db;
+  --pf1n-accent-hover: #a2e0f0;
   --pf1n-accent-ink: #0f1318;
-  --pf1n-accent-surface: rgba(92, 155, 171, 0.18);
-  --pf1n-accent-border: rgba(110, 184, 204, 0.54);
+  --pf1n-accent-surface: color-mix(in srgb, var(--pf1n-accent) 15%, transparent);
+  --pf1n-accent-border: color-mix(in srgb, var(--pf1n-accent) 54%, transparent);
 
-  /* Legacy alias mapped cleanly to steel-blue */
+  /* 2. OK / Healthy (Green) */
+  --pf1n-status-ok: #66db99;
+  --pf1n-status-ok-surface: color-mix(in srgb, var(--pf1n-status-ok) 15%, transparent);
+
+  /* 3. Warning / Caution (Amber) */
+  --pf1n-status-warn: #e3b874;
+  --pf1n-status-warn-surface: color-mix(in srgb, var(--pf1n-status-warn) 15%, transparent);
+
+  /* 4. Danger / Damage / Error (Crimson — text vs solid button fill separated) */
+  --pf1n-status-danger: #fa9e9e;
+  --pf1n-status-danger-surface: color-mix(in srgb, var(--pf1n-status-danger) 15%, transparent);
+
+  --pf1n-danger-fill: #a83434;
+  --pf1n-danger-fill-hover: #8f2929;
+  --pf1n-danger-fill-ink: #ffffff;
+
+  /* Neutral Metadata Alias (prevents violet overload) */
+  --pf1n-meta-ink: var(--pf1n-ink-muted);
+  --pf1n-meta-surface: var(--pf1n-bg-subtle);
+
+  /* Re-declare all legacy aliases in .theme-dark so computed values resolve dark */
   --pf1n-gold: var(--pf1n-accent);
   --pf1n-gold-surface: var(--pf1n-accent-surface);
   --pf1n-gold-border: var(--pf1n-accent-border);
-
-  /* Damage / Destructive crimson */
-  --pf1n-crimson: #b54343;
-  --pf1n-crimson-hover: #ca5252;
-  --pf1n-crimson-ink: #ffffff;
-  --pf1n-crimson-surface: rgba(181, 67, 67, 0.18);
-
-  /* Semantic statuses (cool-balanced) */
-  --pf1n-green: #53c987;
-  --pf1n-green-surface: rgba(83, 201, 135, 0.15);
-
-  --pf1n-blue: #6cb8f8;
-  --pf1n-blue-surface: rgba(108, 184, 248, 0.16);
-
-  --pf1n-slate-info: #7ab8d9;
-  --pf1n-slate-info-surface: rgba(122, 184, 217, 0.16);
-
-  --pf1n-amber: #d49d5a;
-  --pf1n-amber-surface: rgba(212, 157, 90, 0.15);
-
-  --pf1n-red: #ec7070;
-  --pf1n-red-surface: rgba(236, 112, 112, 0.16);
-
-  --pf1n-violet: #9ca4f8;
-  --pf1n-violet-surface: rgba(156, 164, 248, 0.18);
+  --pf1n-blue: var(--pf1n-accent);
+  --pf1n-blue-surface: var(--pf1n-accent-surface);
+  --pf1n-slate-info: var(--pf1n-accent);
+  --pf1n-slate-info-surface: var(--pf1n-accent-surface);
+  --pf1n-green: var(--pf1n-status-ok);
+  --pf1n-green-surface: var(--pf1n-status-ok-surface);
+  --pf1n-amber: var(--pf1n-status-warn);
+  --pf1n-amber-surface: var(--pf1n-status-warn-surface);
+  --pf1n-red: var(--pf1n-status-danger);
+  --pf1n-red-surface: var(--pf1n-status-danger-surface);
+  --pf1n-crimson: var(--pf1n-danger-fill);
+  --pf1n-crimson-hover: var(--pf1n-danger-fill-hover);
+  --pf1n-crimson-ink: var(--pf1n-danger-fill-ink);
+  --pf1n-crimson-surface: var(--pf1n-status-danger-surface);
+  --pf1n-violet: var(--pf1n-meta-ink);
+  --pf1n-violet-surface: var(--pf1n-meta-surface);
 
   --pf1n-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.36);
   --pf1n-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.52);
-}
-
-.theme-light {
-  --pf1n-bg-canvas: #e5e9ef;
-  --pf1n-bg-surface: #f2f5f8;
-  --pf1n-bg-elevated: #ffffff;
-  --pf1n-bg-subtle: rgba(30, 48, 66, 0.048);
-  --pf1n-bg-hover: rgba(44, 96, 109, 0.095);
-  --pf1n-bg-active: rgba(44, 96, 109, 0.16);
-
-  --pf1n-box-header-bg: #d7dfe8;
-  --pf1n-box-header-ink: #162430;
-  --pf1n-box-content-bg: #eaf0f5;
-  --pf1n-zebra-odd: rgba(212, 220, 230, 0.34);
-  --pf1n-zebra-even: rgba(168, 182, 198, 0.22);
-  --pf1n-charname: #193f48;
-  --pf1n-rollable: #2c606d;
-  --pf1n-rollable-hover: #1d4a58;
-  --pf1n-xp-bar: #5eb8d8;
-  --pf1n-encumbrance-bar: #6c8aa5;
-
-  --pf1n-border-subtle: #cad3de;
-  --pf1n-border-strong: #738699;
-
-  --pf1n-ink: #16202a;
-  --pf1n-ink-muted: #4c5d6e;
-  --pf1n-ink-faint: #708294;
-
-  --pf1n-primary: #2c606d;
-  --pf1n-primary-hover: #214c57;
-  --pf1n-primary-ink: #ffffff;
-  --pf1n-primary-surface: rgba(44, 96, 109, 0.12);
-
-  --pf1n-accent: #2c606d;
-  --pf1n-accent-hover: #1f4d5b;
-  --pf1n-accent-ink: #ffffff;
-  --pf1n-accent-surface: rgba(48, 107, 121, 0.12);
-  --pf1n-accent-border: rgba(44, 96, 109, 0.48);
-
-  --pf1n-gold: var(--pf1n-accent);
-  --pf1n-gold-surface: var(--pf1n-accent-surface);
-  --pf1n-gold-border: var(--pf1n-accent-border);
-
-  --pf1n-crimson: #9f2d2d;
-  --pf1n-crimson-hover: #832222;
-  --pf1n-crimson-ink: #ffffff;
-  --pf1n-crimson-surface: rgba(159, 45, 45, 0.11);
-
-  --pf1n-green: #1e7348;
-  --pf1n-green-surface: rgba(30, 115, 72, 0.11);
-
-  --pf1n-blue: #23629e;
-  --pf1n-blue-surface: rgba(35, 98, 158, 0.12);
-
-  --pf1n-slate-info: #3a6b8c;
-  --pf1n-slate-info-surface: rgba(58, 107, 140, 0.13);
-
-  --pf1n-amber: #8a5628;
-  --pf1n-amber-surface: rgba(138, 86, 40, 0.11);
-
-  --pf1n-red: #a62a2a;
-  --pf1n-red-surface: rgba(166, 42, 42, 0.11);
-
-  --pf1n-violet: #4c52a8;
-  --pf1n-violet-surface: rgba(76, 82, 168, 0.11);
-
-  --pf1n-shadow-sm: 0 2px 6px rgba(18, 30, 44, 0.08);
-  --pf1n-shadow-md: 0 10px 26px rgba(18, 30, 44, 0.14);
 }

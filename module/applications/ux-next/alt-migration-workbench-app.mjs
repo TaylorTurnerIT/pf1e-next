@@ -886,8 +886,7 @@ export class AltMigrationWorkbenchAppPF extends BaseApplication {
   static DEFAULT_OPTIONS = {
     id: MIGRATION_WORKBENCH_ID,
     classes: [
-      "pf1alt",
-      "app",
+      "pf1n-app",
       "pf1-next-migration-workbench-window",
       ALT_SHEET_DEFAULT_THEME,
     ],

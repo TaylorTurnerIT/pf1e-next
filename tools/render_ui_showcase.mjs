@@ -17,10 +17,11 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 
 const CSS_FILES = [
+  "css/next/reset.css",
   "css/next/tokens.css",
+  "css/next/foundry-theme.css",
   "css/alt-sheet/pf1-alt-sheet.css",
   "css/alt-sheet/pf1-alt-chat.css",
-  "css/next/character-sheet.css",
   "css/next/ux-core.css",
   "css/next/strikes.css",
   "css/next/chat-cards.css",

@@ -5,28 +5,93 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PF1e-Next — UI/UX Showcase</title>
   <style>
+/* === css/next/reset.css === */
+/**
+ * PF1e-Next Foundry v14 Containment Reset
+ *
+ * Scoped strictly to `:where(.pf1n-app:not(.pf1alt))` at zero specificity (0,0,0)
+ * inside `@layer pf1n.reset` so PF1e-Next surfaces are insulated from Foundry v14
+ * global element styles without `!important` or leaking to core UI.
+ * `:not(.pf1alt)` lifts in Phase 4 when the character sheet migrates to `@layer pf1n.surfaces`.
+ */
+
+:where(.pf1n-app:not(.pf1alt)) :where(button) {
+  width: auto;
+  height: auto;
+  margin: 0;
+  box-shadow: none;
+  line-height: 1.3;
+  font-family: inherit;
+}
+
+:where(.pf1n-app:not(.pf1alt)) :where(dl, dt, dd) {
+  margin: 0;
+  text-shadow: none;
+  font-weight: inherit;
+}
+
+:where(.pf1n-app:not(.pf1alt)) :where(table, thead, tbody, tr, th, td) {
+  border: 0;
+  background: transparent;
+}
+
+:where(.pf1n-app:not(.pf1alt)) :where(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  font-size: inherit;
+  border-bottom: none;
+  font-family: inherit;
+}
+
+:where(.pf1n-app:not(.pf1alt)) :where(ul, ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(.pf1n-app:not(.pf1alt)) :where(input, select, textarea) {
+  box-shadow: none;
+  font-family: inherit;
+}
+
+
 /* === css/next/tokens.css === */
 /**
  * PF1e-Next Unified Design Token System — Slate-Grey & Steel-Blue Theme
  *
- * Merges the clean monochrome grey/steel-blue aesthetic of foundryvtt-pf1-alt-sheet
- * (`theme-default`, GPL-3.0) with PF1e-Next's calm progressive-disclosure hierarchy:
- * cool charcoal-slate + steel-cyan in dark mode, dove-grey + deep slate-teal in
- * light mode, hairline borders, subtle zebra rows, and tabular numerals.
- * Zero yellow, orange, gold, or parchment tones.
+ * Single calibrated WCAG AA (>= 4.5:1 text, >= 3.0:1 control boundaries) registry
+ * with a strict 4-hue semantic budget on neutral slate:
+ *   1. Steel-blue accent / primary (interactive)
+ *   2. Green ok / healthy
+ *   3. Amber warning / caution
+ *   4. Crimson danger / damage / error
+ * Zero yellow, orange, gold, or parchment tones. Zero duplicate light block.
+ * All theme-varying aliases are explicitly re-declared inside `.theme-dark` so
+ * descendant dark windows never inherit resolved light-mode computed values.
  */
 
-:root {
-  --pf1n-font-sans: var(--font-primary, "Signika", "Inter", system-ui, -apple-system, sans-serif);
-  --pf1n-font-display: var(--font-h1, "Modesto Condensed", "Signika", Georgia, serif);
-  --pf1n-font-mono: var(--font-mono, ui-monospace, "SFMono-Regular", Menlo, monospace);
+:root,
+.theme-light {
+  /* Option A Typography (User Approved) */
+  --pf1n-font-display: "Modesto Condensed", "Signika", Georgia, serif;
+  --pf1n-font-sans: "Signika", system-ui, -apple-system, sans-serif;
+  --pf1n-font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
 
+  /* Closed 6-Step Type Scale (Hard 12px Floor) */
+  --pf1n-fs-xs: 0.75rem;
+  --pf1n-fs-sm: 0.8125rem;
+  --pf1n-fs-base: 0.875rem;
+  --pf1n-fs-md: 1rem;
+  --pf1n-fs-lg: 1.125rem;
+  --pf1n-fs-xl: 1.375rem;
+
+  /* Corner Radii (no pill / 999px radius token) */
   --pf1n-radius-xs: 3px;
   --pf1n-radius-sm: 4px;
   --pf1n-radius-md: 6px;
   --pf1n-radius-lg: 8px;
-  --pf1n-radius-pill: 999px;
+  --pf1n-radius-tag: var(--pf1n-radius-xs);
 
+  /* Spacing Scale */
   --pf1n-space-1: 0.25rem;
   --pf1n-space-2: 0.5rem;
   --pf1n-space-3: 0.75rem;
@@ -34,91 +99,124 @@
   --pf1n-space-5: 1.25rem;
   --pf1n-space-6: 1.5rem;
 
+  /* Motion */
   --pf1n-transition-fast: 120ms cubic-bezier(0.2, 0, 0, 1);
   --pf1n-transition-med: 180ms cubic-bezier(0.2, 0, 0, 1);
 
-  /* Light defaults (Alt-Sheet Default Grey/Blue — zero parchment, zero yellow/orange) */
+  /* Neutral Slate Light Surfaces */
   --pf1n-bg-canvas: #e5e9ef;
   --pf1n-bg-surface: #f2f5f8;
   --pf1n-bg-elevated: #ffffff;
   --pf1n-bg-subtle: rgba(30, 48, 66, 0.048);
-  --pf1n-bg-hover: rgba(44, 96, 109, 0.095);
-  --pf1n-bg-active: rgba(44, 96, 109, 0.16);
+  --pf1n-bg-hover: color-mix(in srgb, var(--pf1n-accent) 9%, transparent);
+  --pf1n-bg-active: color-mix(in srgb, var(--pf1n-accent) 13%, transparent);
 
-  /* Alt-Sheet structural grey/blue surfaces */
+  /* Chat Whisper / Blind Surfaces (neutral slate within 4-hue budget) */
+  --pf1n-whisper-bg: #e4eaf1;
+  --pf1n-whisper-border: #5f7285;
+  --pf1n-blind-bg: #e9e6ef;
+  --pf1n-blind-border: #665f7a;
+
+  /* Structural Grey/Blue Surfaces */
   --pf1n-box-header-bg: #d7dfe8;
   --pf1n-box-header-ink: #162430;
   --pf1n-box-content-bg: #eaf0f5;
   --pf1n-zebra-odd: rgba(212, 220, 230, 0.34);
   --pf1n-zebra-even: rgba(168, 182, 198, 0.22);
   --pf1n-charname: #193f48;
-  --pf1n-rollable: #2c606d;
-  --pf1n-rollable-hover: #1d4a58;
+  --pf1n-rollable: #1c4652;
+  --pf1n-rollable-hover: #14333c;
   --pf1n-xp-bar: #5eb8d8;
   --pf1n-encumbrance-bar: #6c8aa5;
 
+  /* Borders */
   --pf1n-border-subtle: #cad3de;
-  --pf1n-border-strong: #738699;
+  --pf1n-border-strong: #64778a;
+  --pf1n-border-control: #64778a;
 
+  /* Ink Hierarchy (all >= 4.5:1 across every opaque & translucent light surface) */
   --pf1n-ink: #16202a;
-  --pf1n-ink-muted: #4c5d6e;
-  --pf1n-ink-faint: #708294;
+  --pf1n-ink-muted: #3a4a5a;
+  --pf1n-ink-faint: #415162;
 
-  /* Steel-Blue primary & accent controls */
+  /* Disabled State (contrast-safe, no opacity < 1 on text) */
+  --pf1n-disabled-bg: #dfe4ea;
+  --pf1n-disabled-ink: #465666;
+  --pf1n-disabled-border: #64778a;
+
+  /* 1. Interactive Accent / Primary (Steel-Blue) */
   --pf1n-primary: #2c606d;
-  --pf1n-primary-hover: #214c57;
+  --pf1n-primary-hover: #1f4954;
   --pf1n-primary-ink: #ffffff;
-  --pf1n-primary-surface: rgba(44, 96, 109, 0.12);
+  --pf1n-primary-surface: color-mix(in srgb, var(--pf1n-primary) 12%, transparent);
 
-  --pf1n-accent: #2c606d;
-  --pf1n-accent-hover: #1f4d5b;
+  --pf1n-accent: #1d4955;
+  --pf1n-accent-hover: #153640;
   --pf1n-accent-ink: #ffffff;
-  --pf1n-accent-surface: rgba(48, 107, 121, 0.12);
-  --pf1n-accent-border: rgba(44, 96, 109, 0.48);
+  --pf1n-accent-surface: color-mix(in srgb, var(--pf1n-accent) 12%, transparent);
+  --pf1n-accent-border: color-mix(in srgb, var(--pf1n-accent) 48%, transparent);
 
-  /* Legacy alias mapped cleanly to steel-blue (eliminates all yellow/gold accents) */
+  /* 2. OK / Healthy (Green) */
+  --pf1n-status-ok: #125632;
+  --pf1n-status-ok-surface: color-mix(in srgb, var(--pf1n-status-ok) 12%, transparent);
+
+  /* 3. Warning / Caution (Amber) */
+  --pf1n-status-warn: #6d3f12;
+  --pf1n-status-warn-surface: color-mix(in srgb, var(--pf1n-status-warn) 12%, transparent);
+
+  /* 4. Danger / Damage / Error (Crimson — text vs solid button fill separated) */
+  --pf1n-status-danger: #8e2020;
+  --pf1n-status-danger-surface: color-mix(in srgb, var(--pf1n-status-danger) 12%, transparent);
+
+  --pf1n-danger-fill: #9b2626;
+  --pf1n-danger-fill-hover: #7e1e1e;
+  --pf1n-danger-fill-ink: #ffffff;
+
+  /* Neutral Metadata Alias (prevents violet overload) */
+  --pf1n-meta-ink: var(--pf1n-ink-muted);
+  --pf1n-meta-surface: var(--pf1n-bg-subtle);
+
+  /* Legacy Aliases Mapped Strictly Onto 4-Hue / Neutral Budget */
   --pf1n-gold: var(--pf1n-accent);
   --pf1n-gold-surface: var(--pf1n-accent-surface);
   --pf1n-gold-border: var(--pf1n-accent-border);
-
-  /* Damage / Destructive crimson (strictly for damage apply, errors, red band) */
-  --pf1n-crimson: #9f2d2d;
-  --pf1n-crimson-hover: #832222;
-  --pf1n-crimson-ink: #ffffff;
-  --pf1n-crimson-surface: rgba(159, 45, 45, 0.11);
-
-  /* Semantic statuses (cool-balanced) */
-  --pf1n-green: #1e7348;
-  --pf1n-green-surface: rgba(30, 115, 72, 0.11);
-
-  --pf1n-blue: #23629e;
-  --pf1n-blue-surface: rgba(35, 98, 158, 0.12);
-
-  --pf1n-slate-info: #3a6b8c;
-  --pf1n-slate-info-surface: rgba(58, 107, 140, 0.13);
-
-  --pf1n-amber: #8a5628;
-  --pf1n-amber-surface: rgba(138, 86, 40, 0.11);
-
-  --pf1n-red: #a62a2a;
-  --pf1n-red-surface: rgba(166, 42, 42, 0.11);
-
-  --pf1n-violet: #4c52a8;
-  --pf1n-violet-surface: rgba(76, 82, 168, 0.11);
+  --pf1n-blue: var(--pf1n-accent);
+  --pf1n-blue-surface: var(--pf1n-accent-surface);
+  --pf1n-slate-info: var(--pf1n-accent);
+  --pf1n-slate-info-surface: var(--pf1n-accent-surface);
+  --pf1n-green: var(--pf1n-status-ok);
+  --pf1n-green-surface: var(--pf1n-status-ok-surface);
+  --pf1n-amber: var(--pf1n-status-warn);
+  --pf1n-amber-surface: var(--pf1n-status-warn-surface);
+  --pf1n-red: var(--pf1n-status-danger);
+  --pf1n-red-surface: var(--pf1n-status-danger-surface);
+  --pf1n-crimson: var(--pf1n-danger-fill);
+  --pf1n-crimson-hover: var(--pf1n-danger-fill-hover);
+  --pf1n-crimson-ink: var(--pf1n-danger-fill-ink);
+  --pf1n-crimson-surface: var(--pf1n-status-danger-surface);
+  --pf1n-violet: var(--pf1n-meta-ink);
+  --pf1n-violet-surface: var(--pf1n-meta-surface);
 
   --pf1n-shadow-sm: 0 2px 6px rgba(18, 30, 44, 0.08);
   --pf1n-shadow-md: 0 10px 26px rgba(18, 30, 44, 0.14);
 }
 
 .theme-dark {
+  /* Neutral Slate Dark Surfaces */
   --pf1n-bg-canvas: #0f1318;
   --pf1n-bg-surface: #161b22;
   --pf1n-bg-elevated: #1d242e;
   --pf1n-bg-subtle: rgba(148, 176, 206, 0.055);
-  --pf1n-bg-hover: rgba(110, 184, 204, 0.12);
-  --pf1n-bg-active: rgba(110, 184, 204, 0.22);
+  --pf1n-bg-hover: color-mix(in srgb, var(--pf1n-accent) 11%, transparent);
+  --pf1n-bg-active: color-mix(in srgb, var(--pf1n-accent) 15%, transparent);
 
-  /* Alt-Sheet structural dark slate-grey/steel-blue surfaces */
+  /* Chat Whisper / Blind Surfaces (neutral slate within 4-hue budget) */
+  --pf1n-whisper-bg: #1b222c;
+  --pf1n-whisper-border: #64788e;
+  --pf1n-blind-bg: #201f2a;
+  --pf1n-blind-border: #726a88;
+
+  /* Structural Dark Slate-Grey / Steel-Blue Surfaces */
   --pf1n-box-header-bg: #232c38;
   --pf1n-box-header-ink: #dbe7f3;
   --pf1n-box-content-bg: #1a212b;
@@ -126,129 +224,239 @@
   --pf1n-zebra-even: rgba(148, 176, 206, 0.095);
   --pf1n-charname: #8fd3e6;
   --pf1n-rollable: #6eb8cc;
-  --pf1n-rollable-hover: #9be0f2;
+  --pf1n-rollable-hover: #a2e0f0;
   --pf1n-xp-bar: #6eb8cc;
   --pf1n-encumbrance-bar: #6c8aa5;
 
+  /* Borders */
   --pf1n-border-subtle: #2a3442;
-  --pf1n-border-strong: #5e7187;
+  --pf1n-border-strong: #6c8299;
+  --pf1n-border-control: #6c8299;
 
+  /* Ink Hierarchy (all >= 4.5:1 across every opaque & translucent dark surface) */
   --pf1n-ink: #e6edf3;
-  --pf1n-ink-muted: #93a5b8;
-  --pf1n-ink-faint: #687a8e;
+  --pf1n-ink-muted: #a9bdd1;
+  --pf1n-ink-faint: #9fb3c7;
 
-  /* Steel-Blue primary & accent controls */
-  --pf1n-primary: #2e6e82;
-  --pf1n-primary-hover: #3a859c;
+  /* Disabled State (contrast-safe, no opacity < 1 on text) */
+  --pf1n-disabled-bg: #1a212a;
+  --pf1n-disabled-ink: #93a5b8;
+  --pf1n-disabled-border: #687d92;
+
+  /* 1. Interactive Accent / Primary (Steel-Blue) */
+  --pf1n-primary: #235c6e;
+  --pf1n-primary-hover: #1b4b5a;
   --pf1n-primary-ink: #f4f9fc;
-  --pf1n-primary-surface: rgba(92, 155, 171, 0.2);
+  --pf1n-primary-surface: color-mix(in srgb, var(--pf1n-accent) 15%, transparent);
 
-  --pf1n-accent: #6eb8cc;
-  --pf1n-accent-hover: #9be0f2;
+  --pf1n-accent: #7ec7db;
+  --pf1n-accent-hover: #a2e0f0;
   --pf1n-accent-ink: #0f1318;
-  --pf1n-accent-surface: rgba(92, 155, 171, 0.18);
-  --pf1n-accent-border: rgba(110, 184, 204, 0.54);
+  --pf1n-accent-surface: color-mix(in srgb, var(--pf1n-accent) 15%, transparent);
+  --pf1n-accent-border: color-mix(in srgb, var(--pf1n-accent) 54%, transparent);
 
-  /* Legacy alias mapped cleanly to steel-blue */
+  /* 2. OK / Healthy (Green) */
+  --pf1n-status-ok: #66db99;
+  --pf1n-status-ok-surface: color-mix(in srgb, var(--pf1n-status-ok) 15%, transparent);
+
+  /* 3. Warning / Caution (Amber) */
+  --pf1n-status-warn: #e3b874;
+  --pf1n-status-warn-surface: color-mix(in srgb, var(--pf1n-status-warn) 15%, transparent);
+
+  /* 4. Danger / Damage / Error (Crimson — text vs solid button fill separated) */
+  --pf1n-status-danger: #fa9e9e;
+  --pf1n-status-danger-surface: color-mix(in srgb, var(--pf1n-status-danger) 15%, transparent);
+
+  --pf1n-danger-fill: #a83434;
+  --pf1n-danger-fill-hover: #8f2929;
+  --pf1n-danger-fill-ink: #ffffff;
+
+  /* Neutral Metadata Alias (prevents violet overload) */
+  --pf1n-meta-ink: var(--pf1n-ink-muted);
+  --pf1n-meta-surface: var(--pf1n-bg-subtle);
+
+  /* Re-declare all legacy aliases in .theme-dark so computed values resolve dark */
   --pf1n-gold: var(--pf1n-accent);
   --pf1n-gold-surface: var(--pf1n-accent-surface);
   --pf1n-gold-border: var(--pf1n-accent-border);
-
-  /* Damage / Destructive crimson */
-  --pf1n-crimson: #b54343;
-  --pf1n-crimson-hover: #ca5252;
-  --pf1n-crimson-ink: #ffffff;
-  --pf1n-crimson-surface: rgba(181, 67, 67, 0.18);
-
-  /* Semantic statuses (cool-balanced) */
-  --pf1n-green: #53c987;
-  --pf1n-green-surface: rgba(83, 201, 135, 0.15);
-
-  --pf1n-blue: #6cb8f8;
-  --pf1n-blue-surface: rgba(108, 184, 248, 0.16);
-
-  --pf1n-slate-info: #7ab8d9;
-  --pf1n-slate-info-surface: rgba(122, 184, 217, 0.16);
-
-  --pf1n-amber: #d49d5a;
-  --pf1n-amber-surface: rgba(212, 157, 90, 0.15);
-
-  --pf1n-red: #ec7070;
-  --pf1n-red-surface: rgba(236, 112, 112, 0.16);
-
-  --pf1n-violet: #9ca4f8;
-  --pf1n-violet-surface: rgba(156, 164, 248, 0.18);
+  --pf1n-blue: var(--pf1n-accent);
+  --pf1n-blue-surface: var(--pf1n-accent-surface);
+  --pf1n-slate-info: var(--pf1n-accent);
+  --pf1n-slate-info-surface: var(--pf1n-accent-surface);
+  --pf1n-green: var(--pf1n-status-ok);
+  --pf1n-green-surface: var(--pf1n-status-ok-surface);
+  --pf1n-amber: var(--pf1n-status-warn);
+  --pf1n-amber-surface: var(--pf1n-status-warn-surface);
+  --pf1n-red: var(--pf1n-status-danger);
+  --pf1n-red-surface: var(--pf1n-status-danger-surface);
+  --pf1n-crimson: var(--pf1n-danger-fill);
+  --pf1n-crimson-hover: var(--pf1n-danger-fill-hover);
+  --pf1n-crimson-ink: var(--pf1n-danger-fill-ink);
+  --pf1n-crimson-surface: var(--pf1n-status-danger-surface);
+  --pf1n-violet: var(--pf1n-meta-ink);
+  --pf1n-violet-surface: var(--pf1n-meta-surface);
 
   --pf1n-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.36);
   --pf1n-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.52);
 }
 
-.theme-light {
-  --pf1n-bg-canvas: #e5e9ef;
-  --pf1n-bg-surface: #f2f5f8;
-  --pf1n-bg-elevated: #ffffff;
-  --pf1n-bg-subtle: rgba(30, 48, 66, 0.048);
-  --pf1n-bg-hover: rgba(44, 96, 109, 0.095);
-  --pf1n-bg-active: rgba(44, 96, 109, 0.16);
 
-  --pf1n-box-header-bg: #d7dfe8;
-  --pf1n-box-header-ink: #162430;
-  --pf1n-box-content-bg: #eaf0f5;
-  --pf1n-zebra-odd: rgba(212, 220, 230, 0.34);
-  --pf1n-zebra-even: rgba(168, 182, 198, 0.22);
-  --pf1n-charname: #193f48;
-  --pf1n-rollable: #2c606d;
-  --pf1n-rollable-hover: #1d4a58;
-  --pf1n-xp-bar: #5eb8d8;
-  --pf1n-encumbrance-bar: #6c8aa5;
+/* === css/next/foundry-theme.css === */
+/**
+ * PF1e-Next System-Wide Foundry v14 Theme Layer
+ *
+ * Pure token consumer (0 raw color literals). Base styling lives in
+ * `@layer pf1n.base`; tool-window chrome overrides that must beat
+ * `@layer pf1n.surfaces` live in `@layer pf1n.overrides`.
+ */
 
-  --pf1n-border-subtle: #cad3de;
-  --pf1n-border-strong: #738699;
+@layer pf1n.base {
+  :root,
+  .theme-light,
+  .theme-dark {
+    --color-header-background: var(--pf1n-box-header-bg);
+    --pf1-app-border-color: var(--pf1n-border-strong);
+    --pf1-header-bg: var(--pf1n-box-header-bg);
+    --pf1-header-underline: var(--pf1n-border-subtle);
+    --checkbox-checked-color: var(--pf1n-primary);
+    --input-placeholder-color: var(--pf1n-ink-muted);
+    --color-border-highlight: var(--pf1n-accent);
+    --color-border-highlight-alt: var(--pf1n-accent);
+    --color-shadow-primary: var(--pf1n-accent);
+    --color-underline-header: transparent;
+    --color-scrollbar: var(--pf1n-border-strong);
+    --color-scrollbar-track: transparent;
+    --color-whisper-background: var(--pf1n-whisper-bg);
+    --color-whisper-border: var(--pf1n-whisper-border);
+    --color-blind-background: var(--pf1n-blind-bg);
+    --color-blind-border: var(--pf1n-blind-border);
+  }
 
-  --pf1n-ink: #16202a;
-  --pf1n-ink-muted: #4c5d6e;
-  --pf1n-ink-faint: #708294;
+  /* Direct element overrides (beat foundry2.css element-level declarations) */
+  input[type="checkbox"],
+  input[type="radio"] {
+    --checkbox-checked-color: var(--pf1n-primary);
+  }
 
-  --pf1n-primary: #2c606d;
-  --pf1n-primary-hover: #214c57;
-  --pf1n-primary-ink: #ffffff;
-  --pf1n-primary-surface: rgba(44, 96, 109, 0.12);
+  input,
+  select,
+  textarea,
+  search,
+  color-picker,
+  file-picker,
+  document-tags,
+  string-tags {
+    --input-placeholder-color: var(--pf1n-ink-muted);
+  }
 
-  --pf1n-accent: #2c606d;
-  --pf1n-accent-hover: #1f4d5b;
-  --pf1n-accent-ink: #ffffff;
-  --pf1n-accent-surface: rgba(48, 107, 121, 0.12);
-  --pf1n-accent-border: rgba(44, 96, 109, 0.48);
+  #chat-message {
+    --placeholder-color: var(--pf1n-ink-muted);
+  }
 
-  --pf1n-gold: var(--pf1n-accent);
-  --pf1n-gold-surface: var(--pf1n-accent-surface);
-  --pf1n-gold-border: var(--pf1n-accent-border);
+  .chat-message {
+    --color-whisper-background: var(--pf1n-whisper-bg);
+    --color-whisper-border: var(--pf1n-whisper-border);
+    --color-blind-background: var(--pf1n-blind-bg);
+    --color-blind-border: var(--pf1n-blind-border);
+  }
 
-  --pf1n-crimson: #9f2d2d;
-  --pf1n-crimson-hover: #832222;
-  --pf1n-crimson-ink: #ffffff;
-  --pf1n-crimson-surface: rgba(159, 45, 45, 0.11);
+  /* Unified Slate Window Chrome */
+  :is(.application.pf1n-app, .pf1.application, .pf1alt, .pf1-alt, #combat, #combat-popout) {
+    --color-header-background: var(--pf1n-box-header-bg);
+    --color-border-highlight: var(--pf1n-accent);
+    --color-border-highlight-alt: var(--pf1n-accent);
+    --color-shadow-primary: var(--pf1n-accent);
+    --color-underline-header: transparent;
+    --pf1-header-bg: var(--pf1n-box-header-bg);
+    --pf1-header-underline: var(--pf1n-border-subtle);
+    --color-scrollbar: var(--pf1n-border-strong);
+    --color-scrollbar-track: transparent;
+  }
 
-  --pf1n-green: #1e7348;
-  --pf1n-green-surface: rgba(30, 115, 72, 0.11);
+  :is(.application.pf1n-app, .pf1.application, .pf1alt, .pf1-alt, #combat, #combat-popout)
+    .window-header {
+    background: var(--pf1n-box-header-bg);
+    color: var(--pf1n-box-header-ink);
+    border-bottom: 1px solid var(--pf1n-border-strong);
+  }
 
-  --pf1n-blue: #23629e;
-  --pf1n-blue-surface: rgba(35, 98, 158, 0.12);
+  :is(.application.pf1n-app, .pf1.application, .pf1alt, .pf1-alt, #combat, #combat-popout)
+    .window-header
+    .window-title {
+    color: var(--pf1n-box-header-ink);
+    border-bottom: none;
+  }
 
-  --pf1n-slate-info: #3a6b8c;
-  --pf1n-slate-info-surface: rgba(58, 107, 140, 0.13);
+  :is(.application.pf1n-app, .pf1.application, .pf1alt, .pf1-alt, #combat, #combat-popout)
+    .window-header
+    .header-control {
+    background: transparent;
+    border-color: transparent;
+    color: var(--pf1n-box-header-ink);
+    box-shadow: none;
+    --button-background-color: transparent;
+    --button-text-color: var(--pf1n-box-header-ink);
+    --button-border-color: transparent;
+    --button-hover-background-color: var(--pf1n-bg-hover);
+    --button-hover-text-color: var(--pf1n-box-header-ink);
+    --button-hover-border-color: var(--pf1n-accent-border);
+    --button-focus-outline-color: var(--pf1n-accent);
+  }
 
-  --pf1n-amber: #8a5628;
-  --pf1n-amber-surface: rgba(138, 86, 40, 0.11);
+  :is(.application.pf1n-app, .pf1.application, .pf1alt, .pf1-alt, #combat, #combat-popout)
+    .window-header
+    .header-control:hover {
+    background: var(--pf1n-bg-hover);
+    border-color: var(--pf1n-accent-border);
+    color: var(--pf1n-box-header-ink);
+    box-shadow: none;
+  }
 
-  --pf1n-red: #a62a2a;
-  --pf1n-red-surface: rgba(166, 42, 42, 0.11);
+  :is(.application.pf1n-app, .pf1.application, .pf1alt, .pf1-alt, #combat, #combat-popout)
+    .window-header
+    .header-control:focus-visible {
+    outline: 2px solid var(--pf1n-accent);
+    outline-offset: 1px;
+  }
 
-  --pf1n-violet: #4c52a8;
-  --pf1n-violet-surface: rgba(76, 82, 168, 0.11);
+  /* Opaque window content eliminates GAME PAUSED / canvas bleed through dialogs */
+  :is(.application.pf1n-app, .pf1.application, .pf1alt, .pf1-alt) .window-content {
+    background: var(--pf1n-bg-surface);
+    color: var(--pf1n-ink);
+  }
 
-  --pf1n-shadow-sm: 0 2px 6px rgba(18, 30, 44, 0.08);
-  --pf1n-shadow-md: 0 10px 26px rgba(18, 30, 44, 0.14);
+  :where(.application.pf1n-app, .pf1.application, .pf1alt, .pf1-alt)
+    :where(.window-content)
+    :where(h1, h2, h3, h4) {
+    border-bottom: none;
+  }
+
+  /* Theme-Aware Blind & Whisper Chat Cards */
+  .chat-message.whisper {
+    background: var(--pf1n-whisper-bg);
+    border-color: var(--pf1n-whisper-border);
+    color: var(--pf1n-ink);
+  }
+
+  .chat-message.blind {
+    background: var(--pf1n-blind-bg);
+    border-color: var(--pf1n-blind-border);
+    color: var(--pf1n-ink);
+  }
+}
+
+/* Tool-window chrome overrides (must sit above @layer pf1n.surfaces) */
+@layer pf1n.overrides {
+  .pf1n-app:is(.pf1alt-attack-dialog-window, .pf1-next-drawer-window, .pf1-next-builder-window)
+    .window-content {
+    padding: 0;
+    overflow: auto;
+  }
+
+  .pf1n-app.pf1-next-drawer-window .pf1-next-drawer-close,
+  .pf1n-app.pf1-next-builder-window .pf1b-close-btn {
+    display: none;
+  }
 }
 
 
@@ -4826,830 +5034,6 @@
 }
 
 
-/* === css/next/character-sheet.css === */
-/**
- * PF1e-Next Merged Character Sheet Styles (`css/next/character-sheet.css`)
- *
- * Implements the calm slate-grey & steel-blue aesthetic of foundryvtt-pf1-alt-sheet
- * (`theme-default`, GPL-3.0) paired with PF1e-Next's progressive-disclosure widgets.
- * Strictly scoped to `.pf1-next-sheet` across both `.theme-dark` and `.theme-light`.
- */
-
-@scope (.pf1-next-sheet) {
-  :scope {
-    container-type: inline-size;
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    border: 1px solid var(--pf1n-border-strong);
-    border-radius: var(--pf1n-radius-lg);
-    background: var(--pf1n-bg-surface);
-    color: var(--pf1n-ink);
-    box-shadow: var(--pf1n-shadow-md);
-    font-family: var(--pf1n-font-sans);
-    font-size: 0.8125rem;
-    font-variant-numeric: tabular-nums;
-    line-height: 1.38;
-    overflow: hidden;
-  }
-
-  :scope.is-sidebar {
-    display: grid;
-    grid-template-columns: 14.5rem minmax(0, 1fr);
-    align-items: stretch;
-  }
-
-  /* Persistent Alt-Sheet Header */
-  .pf1ns-header {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 0.85rem;
-    padding: 0.8rem 1rem;
-    border-bottom: 1px solid var(--pf1n-border-subtle);
-    background: var(--pf1n-bg-elevated);
-  }
-
-  :scope.is-sidebar .pf1ns-header {
-    grid-template-columns: 1fr;
-    align-content: start;
-    border-bottom: none;
-    border-right: 1px solid var(--pf1n-border-subtle);
-  }
-
-  .pf1ns-portrait-wrap {
-    flex: 0 0 auto;
-  }
-
-  .pf1ns-portrait,
-  .pf1ns-monogram {
-    width: 3.5rem;
-    height: 3.5rem;
-    border-radius: var(--pf1n-radius-md);
-    border: 1px solid var(--pf1n-border-strong);
-    object-fit: cover;
-  }
-
-  .pf1ns-monogram {
-    display: grid;
-    place-items: center;
-    background: var(--pf1n-box-header-bg);
-    color: var(--pf1n-charname);
-    font-family: var(--pf1n-font-display);
-    font-size: 1.25rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-  }
-
-  .pf1ns-identity {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-  }
-
-  .pf1ns-name-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.45rem 0.9rem;
-  }
-
-  .pf1ns-charname {
-    margin: 0;
-    border: 0;
-    font-family: var(--pf1n-font-display);
-    font-size: 1.3rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    line-height: 1.15;
-    color: var(--pf1n-charname);
-  }
-
-  .pf1ns-level-block {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    min-width: 9.5rem;
-  }
-
-  .pf1ns-level-line {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem;
-    font-size: 0.74rem;
-  }
-
-  .pf1ns-level-label {
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--pf1n-ink);
-  }
-
-  .pf1ns-xp-text {
-    color: var(--pf1n-ink-muted);
-    font-size: 0.7rem;
-  }
-
-  .pf1ns-xp-track {
-    height: 5px;
-    border-radius: 999px;
-    background: var(--pf1n-border-subtle);
-    overflow: hidden;
-  }
-
-  .pf1ns-xp-fill {
-    display: block;
-    height: 100%;
-    border-radius: 999px;
-    background: var(--pf1n-xp-bar);
-  }
-
-  .pf1ns-meta-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.28rem;
-    font-size: 0.76rem;
-    color: var(--pf1n-ink-muted);
-  }
-
-  .pf1ns-meta-strong {
-    font-weight: 600;
-    color: var(--pf1n-ink);
-  }
-
-  .pf1ns-subtype-tag {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.05rem 0.4rem;
-    border-radius: var(--pf1n-radius-xs);
-    border: 1px solid var(--pf1n-border-subtle);
-    background: var(--pf1n-box-header-bg);
-    color: var(--pf1n-ink-muted);
-    font-size: 0.68rem;
-    font-weight: 600;
-  }
-
-  .pf1ns-sep {
-    opacity: 0.55;
-  }
-
-  .pf1ns-header-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.35rem;
-  }
-
-  .pf1ns-tool-btn,
-  .pf1ns-inline-btn {
-    appearance: none;
-    border: 1px solid var(--pf1n-border-strong);
-    border-radius: var(--pf1n-radius-sm);
-    background: var(--pf1n-bg-subtle);
-    color: var(--pf1n-ink);
-    font: inherit;
-    font-size: 0.74rem;
-    font-weight: 600;
-    padding: 0.28rem 0.62rem;
-    cursor: pointer;
-    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
-  }
-
-  .pf1ns-tool-btn:hover,
-  .pf1ns-inline-btn:hover {
-    background: var(--pf1n-bg-hover);
-    border-color: var(--pf1n-accent-border);
-    color: var(--pf1n-rollable-hover);
-  }
-
-  .pf1ns-tool-btn.is-active,
-  .pf1ns-inline-btn--primary {
-    border-color: var(--pf1n-primary);
-    background: var(--pf1n-primary);
-    color: var(--pf1n-primary-ink);
-  }
-
-  .pf1ns-inline-btn--primary:hover {
-    background: var(--pf1n-primary-hover);
-    border-color: var(--pf1n-primary-hover);
-    color: var(--pf1n-primary-ink);
-  }
-
-  /* Primary Navigation Strip (Alt-Sheet Tabs in Crisp Slate/Blue) */
-  .pf1ns-workspace {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-
-  .pf1ns-nav {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: stretch;
-    gap: 0.15rem;
-    padding: 0 0.9rem;
-    border-bottom: 1px solid var(--pf1n-border-strong);
-    background: var(--pf1n-box-header-bg);
-  }
-
-  .pf1ns-tab {
-    appearance: none;
-    border: none;
-    border-bottom: 2px solid transparent;
-    background: transparent;
-    color: var(--pf1n-ink-muted);
-    font: inherit;
-    font-size: 0.76rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    padding: 0.55rem 0.72rem;
-    cursor: pointer;
-    transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
-  }
-
-  .pf1ns-tab:hover {
-    color: var(--pf1n-ink);
-    background: var(--pf1n-bg-hover);
-  }
-
-  .pf1ns-tab.is-active {
-    color: var(--pf1n-rollable-hover);
-    border-bottom-color: var(--pf1n-accent);
-    background: var(--pf1n-bg-surface);
-  }
-
-  .pf1ns-body {
-    display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
-    padding: 0.85rem 1rem 1rem;
-  }
-
-  /* Alt-Sheet Boxed Container Pattern */
-  .pf1ns-box {
-    border: 1px solid var(--pf1n-border-subtle);
-    border-radius: var(--pf1n-radius-md);
-    background: var(--pf1n-box-content-bg);
-    overflow: hidden;
-  }
-
-  .pf1ns-box-head {
-    margin: 0;
-    padding: 0.34rem 0.65rem;
-    border-bottom: 1px solid var(--pf1n-border-subtle);
-    background: var(--pf1n-box-header-bg);
-    color: var(--pf1n-box-header-ink);
-    font-size: 0.71rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-
-  .pf1ns-box-head--split {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-  }
-
-  /* Summary 3-Column Front Page (Abilities | Vitals | Skills) */
-  .pf1ns-summary-grid {
-    display: grid;
-    grid-template-columns: 9.25rem minmax(14rem, 1.15fr) minmax(13rem, 1.25fr);
-    gap: 0.75rem;
-    align-items: stretch;
-  }
-
-  /* Abilities Column */
-  .pf1ns-abilities,
-  .pf1ns-skills {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .pf1ns-ability-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    flex: 1 1 auto;
-    display: grid;
-    grid-template-rows: repeat(6, minmax(0, 1fr));
-  }
-
-  .pf1ns-ability-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.38rem 0.6rem;
-    border-bottom: 1px solid var(--pf1n-border-subtle);
-  }
-
-  .pf1ns-ability-row:nth-child(even) {
-    background: var(--pf1n-zebra-odd);
-  }
-
-  .pf1ns-ability-row:last-child {
-    border-bottom: none;
-  }
-
-  .pf1ns-rollable-label {
-    appearance: none;
-    border: 0;
-    background: transparent;
-    padding: 0;
-    font: inherit;
-    font-weight: 700;
-    font-size: 0.82rem;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    color: var(--pf1n-rollable);
-    cursor: pointer;
-  }
-
-  .pf1ns-rollable-label:hover {
-    color: var(--pf1n-rollable-hover);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-
-  .pf1ns-ability-vals {
-    appearance: none;
-    border: 0;
-    background: transparent;
-    padding: 0;
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.45rem;
-    color: var(--pf1n-ink);
-    font: inherit;
-    cursor: pointer;
-  }
-
-  .pf1ns-ability-score {
-    font-weight: 700;
-    font-size: 0.9rem;
-  }
-
-  .pf1ns-ability-mod {
-    color: var(--pf1n-ink-muted);
-    font-weight: 600;
-    min-width: 1.7rem;
-    text-align: right;
-  }
-
-  .pf1ns-ability-row.is-damaged .pf1ns-ability-mod {
-    color: var(--pf1n-red);
-  }
-
-  /* Vitals & Defenses Center Column */
-  .pf1ns-vitals {
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-  }
-
-  .pf1ns-rest-btn {
-    appearance: none;
-    width: 100%;
-    padding: 0.34rem 0.65rem;
-    border: 1px solid var(--pf1n-primary);
-    border-radius: var(--pf1n-radius-sm);
-    background: var(--pf1n-primary);
-    color: var(--pf1n-primary-ink);
-    font: inherit;
-    font-size: 0.76rem;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    cursor: pointer;
-    transition: background-color 120ms ease;
-  }
-
-  .pf1ns-rest-btn:hover {
-    background: var(--pf1n-primary-hover);
-  }
-
-  .pf1ns-health-content {
-    padding: 0.45rem 0.65rem 0.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-
-  .pf1ns-hp-fraction {
-    font-size: 0.82rem;
-    font-weight: 500;
-    text-transform: none;
-    letter-spacing: 0;
-  }
-
-  .pf1ns-hp-track {
-    height: 6px;
-    border-radius: 999px;
-    background: var(--pf1n-border-subtle);
-    overflow: hidden;
-  }
-
-  .pf1ns-hp-fill {
-    display: block;
-    height: 100%;
-    border-radius: 999px;
-    background: var(--pf1n-green);
-  }
-
-  .pf1ns-health-box.is-bloodied .pf1ns-hp-fill {
-    background: var(--pf1n-amber);
-  }
-
-  .pf1ns-health-box.is-critical .pf1ns-hp-fill {
-    background: var(--pf1n-red);
-  }
-
-  .pf1ns-hp-sub {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.71rem;
-    color: var(--pf1n-ink-muted);
-  }
-
-  /* Boxed Stat Tiles (Alt Sheet signature dark/grey top strip + clean value) */
-  .pf1ns-tile-row {
-    display: grid;
-    gap: 0.4rem;
-  }
-
-  .pf1ns-tile-row--2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .pf1ns-tile-row--3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .pf1ns-tile-row--4 {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .pf1ns-stat-box {
-    appearance: none;
-    display: flex;
-    flex-direction: column;
-    padding: 0;
-    border: 1px solid var(--pf1n-border-subtle);
-    border-radius: var(--pf1n-radius-sm);
-    background: var(--pf1n-box-content-bg);
-    color: var(--pf1n-ink);
-    font: inherit;
-    overflow: hidden;
-    cursor: pointer;
-    transition: border-color 120ms ease, background-color 120ms ease;
-  }
-
-  .pf1ns-stat-box:hover {
-    border-color: var(--pf1n-accent-border);
-    background: var(--pf1n-bg-hover);
-  }
-
-  .pf1ns-stat-box.is-selected {
-    border-color: var(--pf1n-accent);
-    box-shadow: inset 0 0 0 1px var(--pf1n-accent-border);
-  }
-
-  .pf1ns-stat-head {
-    display: block;
-    width: 100%;
-    padding: 0.18rem 0.35rem;
-    background: var(--pf1n-box-header-bg);
-    border-bottom: 1px solid var(--pf1n-border-subtle);
-    color: var(--pf1n-ink-muted);
-    font-size: 0.66rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    text-align: center;
-  }
-
-  .pf1ns-stat-head.is-rollable {
-    color: var(--pf1n-rollable);
-  }
-
-  .pf1ns-stat-box:hover .pf1ns-stat-head.is-rollable {
-    color: var(--pf1n-rollable-hover);
-  }
-
-  .pf1ns-stat-val {
-    padding: 0.28rem 0.35rem;
-    font-size: 0.98rem;
-    font-weight: 700;
-    text-align: center;
-    line-height: 1.2;
-  }
-
-  /* Quick Skills Panel (Alt-Sheet Zebra List) */
-  .pf1ns-skill-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    flex: 1 1 auto;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .pf1ns-skill-row:nth-child(odd) {
-    background: var(--pf1n-zebra-odd);
-  }
-
-  .pf1ns-skill-row:nth-child(even) {
-    background: var(--pf1n-zebra-even);
-  }
-
-  .pf1ns-skill-btn {
-    appearance: none;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.33rem 0.62rem;
-    border: 0;
-    background: transparent;
-    color: var(--pf1n-ink);
-    font: inherit;
-    font-size: 0.78rem;
-    text-align: left;
-    cursor: pointer;
-    transition: background-color 110ms ease, color 110ms ease;
-  }
-
-  .pf1ns-skill-btn:hover {
-    background: var(--pf1n-bg-hover);
-    color: var(--pf1n-rollable-hover);
-  }
-
-  .pf1ns-skill-name {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .pf1ns-skill-mark {
-    color: var(--pf1n-rollable);
-    font-size: 0.75em;
-  }
-
-  .pf1ns-skill-mod {
-    font-weight: 700;
-    color: var(--pf1n-rollable);
-    flex: 0 0 auto;
-  }
-
-  .pf1ns-skill-row.is-negative .pf1ns-skill-mod {
-    color: var(--pf1n-red);
-  }
-
-  /* Quick Actions & PF1e-Next Strikes Band */
-  .pf1ns-quick-actions-body {
-    padding: 0.55rem 0.75rem 0.7rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-    background: var(--pf1n-bg-surface);
-  }
-
-  /* Combat Tab & Section Rules */
-  .pf1ns-combat-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
-  }
-
-  .pf1ns-combat-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-
-  .pf1ns-group-rule {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin: 0;
-    border: 0;
-    background: transparent;
-    color: var(--pf1n-ink-muted);
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  .pf1ns-group-rule::after {
-    content: "";
-    flex: 1 1 auto;
-    height: 1px;
-    background: var(--pf1n-border-subtle);
-  }
-
-  .pf1ns-group-toggle {
-    width: 100%;
-    padding: 0.15rem 0;
-    cursor: pointer;
-    text-align: left;
-  }
-
-  /* Buffs & Conditions */
-  .pf1ns-conditions-section {
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-  }
-
-  .pf1ns-condition-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(7.2rem, 1fr));
-    gap: 0.3rem;
-  }
-
-  .pf1ns-cond-btn {
-    appearance: none;
-    padding: 0.28rem 0.5rem;
-    border: 1px solid var(--pf1n-border-subtle);
-    border-radius: var(--pf1n-radius-sm);
-    background: var(--pf1n-box-content-bg);
-    color: var(--pf1n-ink-muted);
-    font: inherit;
-    font-size: 0.74rem;
-    font-weight: 500;
-    text-align: left;
-    cursor: pointer;
-    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
-  }
-
-  .pf1ns-cond-btn:hover {
-    background: var(--pf1n-bg-hover);
-    color: var(--pf1n-ink);
-  }
-
-  .pf1ns-cond-btn.is-active {
-    border-color: var(--pf1n-accent-border);
-    background: var(--pf1n-accent-surface);
-    color: var(--pf1n-rollable-hover);
-    font-weight: 700;
-  }
-
-  .pf1ns-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.78rem;
-  }
-
-  .pf1ns-table th {
-    padding: 0.32rem 0.6rem;
-    text-align: left;
-    font-size: 0.67rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--pf1n-ink-muted);
-    border-bottom: 1px solid var(--pf1n-border-subtle);
-  }
-
-  .pf1ns-table td {
-    padding: 0.38rem 0.6rem;
-    border-bottom: 1px solid var(--pf1n-border-subtle);
-    vertical-align: middle;
-  }
-
-  .pf1ns-table tbody tr:nth-child(odd) {
-    background: var(--pf1n-zebra-odd);
-  }
-
-  .pf1ns-table tbody tr:last-child td {
-    border-bottom: none;
-  }
-
-  .pf1ns-table .is-num {
-    text-align: right;
-  }
-
-  .pf1ns-table .is-center {
-    text-align: center;
-  }
-
-  .pf1ns-muted {
-    color: var(--pf1n-ink-muted);
-  }
-
-  .pf1ns-buff-name,
-  .pf1ns-spell-name {
-    font-weight: 600;
-  }
-
-  .pf1ns-buff-tags {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 0.22rem;
-    margin-left: 0.45rem;
-  }
-
-  .pf1ns-tag {
-    display: inline-flex;
-    padding: 0.04rem 0.38rem;
-    border: 1px solid var(--pf1n-accent-border);
-    border-radius: var(--pf1n-radius-xs);
-    background: var(--pf1n-accent-surface);
-    color: var(--pf1n-rollable);
-    font-size: 0.67rem;
-    font-weight: 600;
-  }
-
-  /* Spells Tab & Concentration Panel */
-  .pf1ns-spell-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.6rem;
-  }
-
-  .pf1ns-stat-box--inline {
-    min-width: 7.5rem;
-  }
-
-  .pf1ns-range-strip {
-    margin-inline-start: auto;
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 0.85rem;
-    font-size: 0.76rem;
-    color: var(--pf1n-ink-muted);
-  }
-
-  .pf1ns-range-strip strong {
-    color: var(--pf1n-ink);
-  }
-
-  .pf1ns-conc-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .pf1ns-conc-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.3rem 0.65rem;
-    border-bottom: 1px solid var(--pf1n-border-subtle);
-    font-size: 0.77rem;
-  }
-
-  .pf1ns-conc-row:last-child {
-    border-bottom: none;
-  }
-
-  .pf1ns-conc-row.is-auto strong {
-    color: var(--pf1n-green);
-  }
-
-  .pf1ns-dc-badge {
-    padding: 0.06rem 0.42rem;
-    border-radius: var(--pf1n-radius-pill);
-    border: 1px solid var(--pf1n-accent-border);
-    background: var(--pf1n-accent-surface);
-    color: var(--pf1n-rollable-hover);
-    font-size: 0.68rem;
-    font-weight: 700;
-    text-transform: none;
-  }
-
-  .pf1ns-spell-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.3rem;
-  }
-
-  @container (max-width: 640px) {
-    .pf1ns-summary-grid,
-    .pf1ns-combat-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .pf1ns-header {
-      grid-template-columns: auto minmax(0, 1fr);
-    }
-
-    .pf1ns-header-actions {
-      grid-column: 1 / -1;
-    }
-  }
-}
-
-
 /* === css/next/ux-core.css === */
 /**
  * PF1e-Next UX Core Styles — Character-Scoped Stance Dock & Click-to-Inspect Modifier Popover.
@@ -6028,7 +5412,7 @@
   padding: 0.08rem 0.38rem;
   border-radius: 4px;
   border: 1px solid var(--pf1-next-border, rgba(128, 128, 128, 0.35));
-  background: var(--pf1-next-surface-2, rgba(128, 128, 128, 0.14));
+  background: var(--pf1n-bg-surface, #161b22);
   color: inherit;
   font-size: 0.68rem;
   font-weight: 600;
@@ -6073,7 +5457,7 @@
   padding: 0.3rem 0.45rem;
   border-radius: 5px;
   border: 1px solid var(--pf1-next-border, rgba(128, 128, 128, 0.35));
-  background: var(--pf1-next-surface-2, rgba(128, 128, 128, 0.12));
+  background: var(--pf1n-bg-surface, #161b22);
   color: inherit;
   cursor: pointer;
   font-size: 0.78rem;
@@ -6118,7 +5502,7 @@
   padding: 0.45rem 0.55rem;
   border-radius: 5px;
   border: 1px solid var(--pf1-next-border, rgba(128, 128, 128, 0.3));
-  background: var(--pf1-next-surface-1, rgba(128, 128, 128, 0.08));
+  background: var(--pf1n-bg-subtle, rgba(148, 176, 206, 0.055));
   font-size: 0.78rem;
   display: flex;
   flex-direction: column;
@@ -6206,183 +5590,6 @@
   .pf1-next-stance-dock .pf1-next-situational-trigger {
     transition: none;
   }
-}
-
-/* -------------------------------------------------------------------------- */
-/*  Unified PF1e-Next ApplicationV2 Window Chrome (Slate-Grey / Steel-Blue)   */
-/*  Eliminates Foundry v14 maroon headers, cream control boxes, and red rules */
-/* -------------------------------------------------------------------------- */
-
-:is(.application, .pf1alt, .pf1-alt):is(
-  .pf1-next-drawer-window,
-  .pf1-next-build-inspector-window,
-  .pf1-next-builder-window,
-  .pf1-next-metamagic-window,
-  .pf1-next-subsystems-hub-window,
-  .pf1-next-resource-history-window,
-  .pf1-next-polymorph-window,
-  .pf1-next-party-monitor-window,
-  .pf1-next-migration-workbench-window,
-  .pf1-next-hp-adjust-app,
-  .pf1-next-app,
-  .pf1alt-next-window,
-  .pf1alt-disbelief-window,
-  .pf1alt-attack-dialog-window,
-  .pf1alt.app.note-editor,
-  .pf1alt.app.settings-editor
-) {
-  --color-header-background: var(--pf1n-box-header-bg);
-  --color-border-highlight: var(--pf1n-accent);
-  --color-border-highlight-alt: var(--pf1n-accent);
-  --color-shadow-primary: var(--pf1n-accent);
-  --color-underline-header: transparent;
-  --pf1-header-bg: var(--pf1n-box-header-bg);
-  --pf1-header-underline: var(--pf1n-border-subtle);
-  --color-scrollbar: var(--pf1n-border-strong);
-  --color-scrollbar-track: transparent;
-}
-
-:is(.application, .pf1alt, .pf1-alt):is(
-  .pf1-next-drawer-window,
-  .pf1-next-build-inspector-window,
-  .pf1-next-builder-window,
-  .pf1-next-metamagic-window,
-  .pf1-next-subsystems-hub-window,
-  .pf1-next-resource-history-window,
-  .pf1-next-polymorph-window,
-  .pf1-next-party-monitor-window,
-  .pf1-next-migration-workbench-window,
-  .pf1-next-hp-adjust-app,
-  .pf1-next-app,
-  .pf1alt-next-window,
-  .pf1alt-disbelief-window,
-  .pf1alt-attack-dialog-window,
-  .pf1alt.app.note-editor,
-  .pf1alt.app.settings-editor
-) .window-header {
-  background: var(--pf1n-box-header-bg);
-  color: var(--pf1n-box-header-ink);
-  border-bottom: 1px solid var(--pf1n-border-strong);
-}
-
-:is(.application, .pf1alt, .pf1-alt):is(
-  .pf1-next-drawer-window,
-  .pf1-next-build-inspector-window,
-  .pf1-next-builder-window,
-  .pf1-next-metamagic-window,
-  .pf1-next-subsystems-hub-window,
-  .pf1-next-resource-history-window,
-  .pf1-next-polymorph-window,
-  .pf1-next-party-monitor-window,
-  .pf1-next-migration-workbench-window,
-  .pf1-next-hp-adjust-app,
-  .pf1-next-app,
-  .pf1alt-next-window,
-  .pf1alt-disbelief-window,
-  .pf1alt-attack-dialog-window,
-  .pf1alt.app.note-editor,
-  .pf1alt.app.settings-editor
-) .window-header .window-title {
-  color: var(--pf1n-box-header-ink);
-  border-bottom: none;
-}
-
-:is(.application, .pf1alt, .pf1-alt):is(
-  .pf1-next-drawer-window,
-  .pf1-next-build-inspector-window,
-  .pf1-next-builder-window,
-  .pf1-next-metamagic-window,
-  .pf1-next-subsystems-hub-window,
-  .pf1-next-resource-history-window,
-  .pf1-next-polymorph-window,
-  .pf1-next-party-monitor-window,
-  .pf1-next-migration-workbench-window,
-  .pf1-next-hp-adjust-app,
-  .pf1-next-app,
-  .pf1alt-next-window,
-  .pf1alt-disbelief-window,
-  .pf1alt-attack-dialog-window,
-  .pf1alt.app.note-editor,
-  .pf1alt.app.settings-editor
-) .window-header .header-control {
-  background: transparent;
-  border-color: transparent;
-  color: var(--pf1n-box-header-ink);
-  box-shadow: none;
-  --button-background-color: transparent;
-  --button-text-color: var(--pf1n-box-header-ink);
-  --button-border-color: transparent;
-  --button-hover-background-color: var(--pf1n-bg-hover);
-  --button-hover-text-color: var(--pf1n-box-header-ink);
-  --button-hover-border-color: var(--pf1n-accent-border);
-  --button-focus-outline-color: var(--pf1n-accent);
-}
-
-:is(.application, .pf1alt, .pf1-alt):is(
-  .pf1-next-drawer-window,
-  .pf1-next-build-inspector-window,
-  .pf1-next-builder-window,
-  .pf1-next-metamagic-window,
-  .pf1-next-subsystems-hub-window,
-  .pf1-next-resource-history-window,
-  .pf1-next-polymorph-window,
-  .pf1-next-party-monitor-window,
-  .pf1-next-migration-workbench-window,
-  .pf1-next-hp-adjust-app,
-  .pf1-next-app,
-  .pf1alt-next-window,
-  .pf1alt-disbelief-window,
-  .pf1alt-attack-dialog-window,
-  .pf1alt.app.note-editor,
-  .pf1alt.app.settings-editor
-) .window-header .header-control:hover {
-  background: var(--pf1n-bg-hover);
-  border-color: var(--pf1n-accent-border);
-  color: var(--pf1n-box-header-ink);
-  box-shadow: none;
-}
-
-:is(.application, .pf1alt, .pf1-alt):is(
-  .pf1-next-drawer-window,
-  .pf1-next-build-inspector-window,
-  .pf1-next-builder-window,
-  .pf1-next-metamagic-window,
-  .pf1-next-subsystems-hub-window,
-  .pf1-next-resource-history-window,
-  .pf1-next-polymorph-window,
-  .pf1-next-party-monitor-window,
-  .pf1-next-migration-workbench-window,
-  .pf1-next-hp-adjust-app,
-  .pf1-next-app,
-  .pf1alt-next-window,
-  .pf1alt-disbelief-window,
-  .pf1alt-attack-dialog-window,
-  .pf1alt.app.note-editor,
-  .pf1alt.app.settings-editor
-) .window-header .header-control:focus-visible {
-  outline: 2px solid var(--pf1n-accent);
-  outline-offset: 1px;
-}
-
-:where(.application, .pf1alt, .pf1-alt):where(
-  .pf1-next-drawer-window,
-  .pf1-next-build-inspector-window,
-  .pf1-next-builder-window,
-  .pf1-next-metamagic-window,
-  .pf1-next-subsystems-hub-window,
-  .pf1-next-resource-history-window,
-  .pf1-next-polymorph-window,
-  .pf1-next-party-monitor-window,
-  .pf1-next-migration-workbench-window,
-  .pf1-next-hp-adjust-app,
-  .pf1-next-app,
-  .pf1alt-next-window,
-  .pf1alt-disbelief-window,
-  .pf1alt-attack-dialog-window,
-  .pf1alt.app.note-editor,
-  .pf1alt.app.settings-editor
-) :where(.window-content) :where(h1, h2, h3, h4) {
-  border-bottom: none;
 }
 
 
@@ -7493,7 +6700,7 @@
   border: 1px solid var(--pf1n-card-border);
   border-left: 3px solid var(--pf1n-fail-fg);
   border-radius: 5px;
-  background: var(--pf1n-card-surface-alt, rgba(28, 34, 42, 0.72));
+  background: var(--pf1n-bg-elevated, var(--pf1n-card-surface));
   font-size: 0.74rem;
 }
 
@@ -7506,7 +6713,7 @@
 }
 
 .pf1-next-pending-reconcile__label {
-  color: var(--pf1n-card-fg);
+  color: var(--pf1n-card-text);
   font-weight: 600;
 }
 
@@ -11434,6 +10641,8 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--pf1n-space-2, 0.5rem);
+    width: 100%;
+    flex: 1 1 auto;
     min-width: 0;
   }
 

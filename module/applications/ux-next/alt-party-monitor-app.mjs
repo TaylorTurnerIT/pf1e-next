@@ -616,8 +616,7 @@ export class AltPartyMonitorAppPF extends BaseApplication {
   static DEFAULT_OPTIONS = {
     id: PARTY_MONITOR_APP_CONFIG.id,
     classes: [
-      "pf1alt",
-      "app",
+      "pf1n-app",
       "pf1-next-party-monitor-window",
       ALT_SHEET_DEFAULT_THEME,
     ],

@@ -375,7 +375,7 @@
   padding: 0.08rem 0.38rem;
   border-radius: 4px;
   border: 1px solid var(--pf1-next-border, rgba(128, 128, 128, 0.35));
-  background: var(--pf1-next-surface-2, rgba(128, 128, 128, 0.14));
+  background: var(--pf1n-bg-surface, #161b22);
   color: inherit;
   font-size: 0.68rem;
   font-weight: 600;
@@ -420,7 +420,7 @@
   padding: 0.3rem 0.45rem;
   border-radius: 5px;
   border: 1px solid var(--pf1-next-border, rgba(128, 128, 128, 0.35));
-  background: var(--pf1-next-surface-2, rgba(128, 128, 128, 0.12));
+  background: var(--pf1n-bg-surface, #161b22);
   color: inherit;
   cursor: pointer;
   font-size: 0.78rem;
@@ -465,7 +465,7 @@
   padding: 0.45rem 0.55rem;
   border-radius: 5px;
   border: 1px solid var(--pf1-next-border, rgba(128, 128, 128, 0.3));
-  background: var(--pf1-next-surface-1, rgba(128, 128, 128, 0.08));
+  background: var(--pf1n-bg-subtle, rgba(148, 176, 206, 0.055));
   font-size: 0.78rem;
   display: flex;
   flex-direction: column;
@@ -553,192 +553,4 @@
   .pf1-next-stance-dock .pf1-next-situational-trigger {
     transition: none;
   }
-}
-
-/* -------------------------------------------------------------------------- */
-/*  Unified PF1e-Next ApplicationV2 Window Chrome (Slate-Grey / Steel-Blue)   */
-/*  Eliminates Foundry v14 maroon headers, cream control boxes, and red rules */
-/* -------------------------------------------------------------------------- */
-
-:is(.application, .pf1alt, .pf1-alt):is(
-  .pf1-next-drawer-window,
-  .pf1-next-build-inspector-window,
-  .pf1-next-builder-window,
-  .pf1-next-metamagic-window,
-  .pf1-next-subsystems-hub-window,
-  .pf1-next-resource-history-window,
-  .pf1-next-polymorph-window,
-  .pf1-next-party-monitor-window,
-  .pf1-next-migration-workbench-window,
-  .pf1-next-hp-adjust-app,
-  .pf1-next-app,
-  .pf1alt-next-window,
-  .pf1alt-disbelief-window,
-  .pf1alt-attack-dialog-window,
-  .pf1alt.app.note-editor,
-  .pf1alt.app.settings-editor
-) {
-  --color-header-background: var(--pf1n-box-header-bg);
-  --color-border-highlight: var(--pf1n-accent);
-  --color-border-highlight-alt: var(--pf1n-accent);
-  --color-shadow-primary: var(--pf1n-accent);
-  --color-underline-header: transparent;
-  --pf1-header-bg: var(--pf1n-box-header-bg);
-  --pf1-header-underline: var(--pf1n-border-subtle);
-  --color-scrollbar: var(--pf1n-border-strong);
-  --color-scrollbar-track: transparent;
-}
-
-:is(.application, .pf1alt, .pf1-alt):is(
-  .pf1-next-drawer-window,
-  .pf1-next-build-inspector-window,
-  .pf1-next-builder-window,
-  .pf1-next-metamagic-window,
-  .pf1-next-subsystems-hub-window,
-  .pf1-next-resource-history-window,
-  .pf1-next-polymorph-window,
-  .pf1-next-party-monitor-window,
-  .pf1-next-migration-workbench-window,
-  .pf1-next-hp-adjust-app,
-  .pf1-next-app,
-  .pf1alt-next-window,
-  .pf1alt-disbelief-window,
-  .pf1alt-attack-dialog-window,
-  .pf1alt.app.note-editor,
-  .pf1alt.app.settings-editor
-)
-  .window-header {
-  background: var(--pf1n-box-header-bg);
-  color: var(--pf1n-box-header-ink);
-  border-bottom: 1px solid var(--pf1n-border-strong);
-}
-
-:is(.application, .pf1alt, .pf1-alt):is(
-  .pf1-next-drawer-window,
-  .pf1-next-build-inspector-window,
-  .pf1-next-builder-window,
-  .pf1-next-metamagic-window,
-  .pf1-next-subsystems-hub-window,
-  .pf1-next-resource-history-window,
-  .pf1-next-polymorph-window,
-  .pf1-next-party-monitor-window,
-  .pf1-next-migration-workbench-window,
-  .pf1-next-hp-adjust-app,
-  .pf1-next-app,
-  .pf1alt-next-window,
-  .pf1alt-disbelief-window,
-  .pf1alt-attack-dialog-window,
-  .pf1alt.app.note-editor,
-  .pf1alt.app.settings-editor
-)
-  .window-header
-  .window-title {
-  color: var(--pf1n-box-header-ink);
-  border-bottom: none;
-}
-
-:is(.application, .pf1alt, .pf1-alt):is(
-  .pf1-next-drawer-window,
-  .pf1-next-build-inspector-window,
-  .pf1-next-builder-window,
-  .pf1-next-metamagic-window,
-  .pf1-next-subsystems-hub-window,
-  .pf1-next-resource-history-window,
-  .pf1-next-polymorph-window,
-  .pf1-next-party-monitor-window,
-  .pf1-next-migration-workbench-window,
-  .pf1-next-hp-adjust-app,
-  .pf1-next-app,
-  .pf1alt-next-window,
-  .pf1alt-disbelief-window,
-  .pf1alt-attack-dialog-window,
-  .pf1alt.app.note-editor,
-  .pf1alt.app.settings-editor
-)
-  .window-header
-  .header-control {
-  background: transparent;
-  border-color: transparent;
-  color: var(--pf1n-box-header-ink);
-  box-shadow: none;
-  --button-background-color: transparent;
-  --button-text-color: var(--pf1n-box-header-ink);
-  --button-border-color: transparent;
-  --button-hover-background-color: var(--pf1n-bg-hover);
-  --button-hover-text-color: var(--pf1n-box-header-ink);
-  --button-hover-border-color: var(--pf1n-accent-border);
-  --button-focus-outline-color: var(--pf1n-accent);
-}
-
-:is(.application, .pf1alt, .pf1-alt):is(
-  .pf1-next-drawer-window,
-  .pf1-next-build-inspector-window,
-  .pf1-next-builder-window,
-  .pf1-next-metamagic-window,
-  .pf1-next-subsystems-hub-window,
-  .pf1-next-resource-history-window,
-  .pf1-next-polymorph-window,
-  .pf1-next-party-monitor-window,
-  .pf1-next-migration-workbench-window,
-  .pf1-next-hp-adjust-app,
-  .pf1-next-app,
-  .pf1alt-next-window,
-  .pf1alt-disbelief-window,
-  .pf1alt-attack-dialog-window,
-  .pf1alt.app.note-editor,
-  .pf1alt.app.settings-editor
-)
-  .window-header
-  .header-control:hover {
-  background: var(--pf1n-bg-hover);
-  border-color: var(--pf1n-accent-border);
-  color: var(--pf1n-box-header-ink);
-  box-shadow: none;
-}
-
-:is(.application, .pf1alt, .pf1-alt):is(
-  .pf1-next-drawer-window,
-  .pf1-next-build-inspector-window,
-  .pf1-next-builder-window,
-  .pf1-next-metamagic-window,
-  .pf1-next-subsystems-hub-window,
-  .pf1-next-resource-history-window,
-  .pf1-next-polymorph-window,
-  .pf1-next-party-monitor-window,
-  .pf1-next-migration-workbench-window,
-  .pf1-next-hp-adjust-app,
-  .pf1-next-app,
-  .pf1alt-next-window,
-  .pf1alt-disbelief-window,
-  .pf1alt-attack-dialog-window,
-  .pf1alt.app.note-editor,
-  .pf1alt.app.settings-editor
-)
-  .window-header
-  .header-control:focus-visible {
-  outline: 2px solid var(--pf1n-accent);
-  outline-offset: 1px;
-}
-
-:where(.application, .pf1alt, .pf1-alt):where(
-  .pf1-next-drawer-window,
-  .pf1-next-build-inspector-window,
-  .pf1-next-builder-window,
-  .pf1-next-metamagic-window,
-  .pf1-next-subsystems-hub-window,
-  .pf1-next-resource-history-window,
-  .pf1-next-polymorph-window,
-  .pf1-next-party-monitor-window,
-  .pf1-next-migration-workbench-window,
-  .pf1-next-hp-adjust-app,
-  .pf1-next-app,
-  .pf1alt-next-window,
-  .pf1alt-disbelief-window,
-  .pf1alt-attack-dialog-window,
-  .pf1alt.app.note-editor,
-  .pf1alt.app.settings-editor
-)
-  :where(.window-content)
-  :where(h1, h2, h3, h4) {
-  border-bottom: none;
 }

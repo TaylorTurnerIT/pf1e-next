@@ -101,7 +101,7 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
   }
 
   static DEFAULT_OPTIONS = {
-    classes: ["pf1alt", "app", "pf1alt-attack-dialog-window", ALT_SHEET_DEFAULT_THEME],
+    classes: ["pf1n-app", "pf1alt-attack-dialog-window", ALT_SHEET_DEFAULT_THEME],
     window: {
       title: "Attack Options",
       resizable: true,

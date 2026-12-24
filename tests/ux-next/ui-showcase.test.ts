@@ -9,13 +9,16 @@ describe("PF1e-Next UI Design System & Visual Showcase Integrity", () => {
   it("bundles every CSS sheet listed in css/next/_index.css without missing imports", () => {
     const indexPath = path.join(ROOT, "css/next/_index.css");
     const content = fs.readFileSync(indexPath, "utf8");
-    const imports = [...content.matchAll(/@import\s+"([^"]+)";/g)]
+    const imports = [...content.matchAll(/@import\s+"([^"]+)"(?:\s+layer\([^)]+\))?;/g)]
       .map((m) => m[1])
       .filter((rel): rel is string => typeof rel === "string");
 
     expect(imports.length).toBeGreaterThanOrEqual(9);
-    expect(imports[0]).toBe("tokens.css");
-    expect(imports).toContain("character-sheet.css");
+    expect(imports).toContain("reset.css");
+    expect(imports).toContain("tokens.css");
+    expect(imports).toContain("foundry-theme.css");
+    expect(imports.indexOf("reset.css")).toBeLessThan(imports.indexOf("tokens.css"));
+    expect(imports).not.toContain("character-sheet.css");
     expect(imports).toContain("builder.css");
     expect(imports).toContain("gm-cockpit.css");
     expect(imports).toContain("creative-magic.css");

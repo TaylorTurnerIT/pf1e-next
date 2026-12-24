@@ -1,16 +1,15 @@
 /* Overrides for Foundry's color variables */
 
-/* TODO: Make this core style override optional? */
 body .application {
-  --color-header-background: var(--pf1-header-bg);
+  --color-header-background: var(--pf1n-box-header-bg, var(--color-cool-4));
 
   .window-content {
-    --color-border: var(--pf1-border-color);
+    --color-border: var(--pf1n-border-subtle, var(--pf1-border-color));
   }
 }
 
 .pf1 {
-  --color-scrollbar: darkred;
+  --color-scrollbar: var(--pf1n-border-strong, var(--color-cool-3));
   --color-scrollbar-track: transparent;
 }
 
@@ -18,9 +17,9 @@ body .application {
   .pf1,
   :scope.pf1 {
     &.application .window-content {
-      --color-scrollbar: rgb(102, 18, 18); /* darker red than dark red */
+      --color-scrollbar: var(--pf1n-border-strong, var(--color-cool-3));
 
-      --pf1-border-color: var(--color-dark-3);
+      --pf1-border-color: var(--pf1n-border-subtle, var(--color-dark-3));
     }
   }
 }

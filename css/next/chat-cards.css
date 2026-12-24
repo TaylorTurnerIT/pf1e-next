@@ -575,7 +575,7 @@
   border: 1px solid var(--pf1n-card-border);
   border-left: 3px solid var(--pf1n-fail-fg);
   border-radius: 5px;
-  background: var(--pf1n-card-surface-alt, rgba(28, 34, 42, 0.72));
+  background: var(--pf1n-bg-elevated, var(--pf1n-card-surface));
   font-size: 0.74rem;
 }
 
@@ -588,7 +588,7 @@
 }
 
 .pf1-next-pending-reconcile__label {
-  color: var(--pf1n-card-fg);
+  color: var(--pf1n-card-text);
   font-weight: 600;
 }
 

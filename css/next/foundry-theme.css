@@ -1,0 +1,152 @@
+/**
+ * PF1e-Next System-Wide Foundry v14 Theme Layer
+ *
+ * Pure token consumer (0 raw color literals). Base styling lives in
+ * `@layer pf1n.base`; tool-window chrome overrides that must beat
+ * `@layer pf1n.surfaces` live in `@layer pf1n.overrides`.
+ */
+
+@layer pf1n.base {
+  :root,
+  .theme-light,
+  .theme-dark {
+    --color-header-background: var(--pf1n-box-header-bg);
+    --pf1-app-border-color: var(--pf1n-border-strong);
+    --pf1-header-bg: var(--pf1n-box-header-bg);
+    --pf1-header-underline: var(--pf1n-border-subtle);
+    --checkbox-checked-color: var(--pf1n-primary);
+    --input-placeholder-color: var(--pf1n-ink-muted);
+    --color-border-highlight: var(--pf1n-accent);
+    --color-border-highlight-alt: var(--pf1n-accent);
+    --color-shadow-primary: var(--pf1n-accent);
+    --color-underline-header: transparent;
+    --color-scrollbar: var(--pf1n-border-strong);
+    --color-scrollbar-track: transparent;
+    --color-whisper-background: var(--pf1n-whisper-bg);
+    --color-whisper-border: var(--pf1n-whisper-border);
+    --color-blind-background: var(--pf1n-blind-bg);
+    --color-blind-border: var(--pf1n-blind-border);
+  }
+
+  /* Direct element overrides (beat foundry2.css element-level declarations) */
+  input[type="checkbox"],
+  input[type="radio"] {
+    --checkbox-checked-color: var(--pf1n-primary);
+  }
+
+  input,
+  select,
+  textarea,
+  search,
+  color-picker,
+  file-picker,
+  document-tags,
+  string-tags {
+    --input-placeholder-color: var(--pf1n-ink-muted);
+  }
+
+  #chat-message {
+    --placeholder-color: var(--pf1n-ink-muted);
+  }
+
+  .chat-message {
+    --color-whisper-background: var(--pf1n-whisper-bg);
+    --color-whisper-border: var(--pf1n-whisper-border);
+    --color-blind-background: var(--pf1n-blind-bg);
+    --color-blind-border: var(--pf1n-blind-border);
+  }
+
+  /* Unified Slate Window Chrome */
+  :is(.application.pf1n-app, .pf1.application, .pf1alt, .pf1-alt, #combat, #combat-popout) {
+    --color-header-background: var(--pf1n-box-header-bg);
+    --color-border-highlight: var(--pf1n-accent);
+    --color-border-highlight-alt: var(--pf1n-accent);
+    --color-shadow-primary: var(--pf1n-accent);
+    --color-underline-header: transparent;
+    --pf1-header-bg: var(--pf1n-box-header-bg);
+    --pf1-header-underline: var(--pf1n-border-subtle);
+    --color-scrollbar: var(--pf1n-border-strong);
+    --color-scrollbar-track: transparent;
+  }
+
+  :is(.application.pf1n-app, .pf1.application, .pf1alt, .pf1-alt, #combat, #combat-popout) .window-header {
+    background: var(--pf1n-box-header-bg);
+    color: var(--pf1n-box-header-ink);
+    border-bottom: 1px solid var(--pf1n-border-strong);
+  }
+
+  :is(.application.pf1n-app, .pf1.application, .pf1alt, .pf1-alt, #combat, #combat-popout)
+    .window-header
+    .window-title {
+    color: var(--pf1n-box-header-ink);
+    border-bottom: none;
+  }
+
+  :is(.application.pf1n-app, .pf1.application, .pf1alt, .pf1-alt, #combat, #combat-popout)
+    .window-header
+    .header-control {
+    background: transparent;
+    border-color: transparent;
+    color: var(--pf1n-box-header-ink);
+    box-shadow: none;
+    --button-background-color: transparent;
+    --button-text-color: var(--pf1n-box-header-ink);
+    --button-border-color: transparent;
+    --button-hover-background-color: var(--pf1n-bg-hover);
+    --button-hover-text-color: var(--pf1n-box-header-ink);
+    --button-hover-border-color: var(--pf1n-accent-border);
+    --button-focus-outline-color: var(--pf1n-accent);
+  }
+
+  :is(.application.pf1n-app, .pf1.application, .pf1alt, .pf1-alt, #combat, #combat-popout)
+    .window-header
+    .header-control:hover {
+    background: var(--pf1n-bg-hover);
+    border-color: var(--pf1n-accent-border);
+    color: var(--pf1n-box-header-ink);
+    box-shadow: none;
+  }
+
+  :is(.application.pf1n-app, .pf1.application, .pf1alt, .pf1-alt, #combat, #combat-popout)
+    .window-header
+    .header-control:focus-visible {
+    outline: 2px solid var(--pf1n-accent);
+    outline-offset: 1px;
+  }
+
+  /* Opaque window content eliminates GAME PAUSED / canvas bleed through dialogs */
+  :is(.application.pf1n-app, .pf1.application, .pf1alt, .pf1-alt) .window-content {
+    background: var(--pf1n-bg-surface);
+    color: var(--pf1n-ink);
+  }
+
+  :where(.application.pf1n-app, .pf1.application, .pf1alt, .pf1-alt) :where(.window-content) :where(h1, h2, h3, h4) {
+    border-bottom: none;
+  }
+
+  /* Theme-Aware Blind & Whisper Chat Cards */
+  .chat-message.whisper {
+    background: var(--pf1n-whisper-bg);
+    border-color: var(--pf1n-whisper-border);
+    color: var(--pf1n-ink);
+  }
+
+  .chat-message.blind {
+    background: var(--pf1n-blind-bg);
+    border-color: var(--pf1n-blind-border);
+    color: var(--pf1n-ink);
+  }
+}
+
+/* Tool-window chrome overrides (must sit above @layer pf1n.surfaces) */
+@layer pf1n.overrides {
+  .pf1n-app:is(.pf1alt-attack-dialog-window, .pf1-next-drawer-window, .pf1-next-builder-window) .window-content {
+    padding: 0;
+    overflow: auto;
+  }
+
+  .pf1n-app.pf1-next-drawer-window .pf1-next-drawer-close,
+  .pf1n-app.pf1-next-builder-window .pf1b-close-btn {
+    display: none;
+  }
+}

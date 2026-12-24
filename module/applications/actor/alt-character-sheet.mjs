@@ -18,6 +18,7 @@ export class AltCharacterSheetPF extends AltSheetMixin(CharacterSheetPF) {
   };
 
   static DEFAULT_OPTIONS = {
+    classes: ["pf1n-app"],
     actions: {
       openSubsystemsHub: AltCharacterSheetPF.#onOpenSubsystemsHub,
     },

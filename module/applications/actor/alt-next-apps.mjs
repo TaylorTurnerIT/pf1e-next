@@ -285,7 +285,7 @@ export class AltInspectorAppPF extends HandlebarsApplicationMixin(ApplicationV2)
   }
 
   static DEFAULT_OPTIONS = {
-    classes: ["pf1alt", "app", "pf1-next-drawer-window", "pf1-next-build-inspector-window", ALT_SHEET_DEFAULT_THEME],
+    classes: ["pf1n-app", "pf1-next-drawer-window", "pf1-next-build-inspector-window", ALT_SHEET_DEFAULT_THEME],
     window: {
       title: "Build Inspector",
       resizable: true,
@@ -547,7 +547,7 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static DEFAULT_OPTIONS = {
-    classes: ["pf1alt", "app", "pf1-next-builder-window", ALT_SHEET_DEFAULT_THEME],
+    classes: ["pf1n-app", "pf1-next-builder-window", ALT_SHEET_DEFAULT_THEME],
     window: {
       title: "Character Builder",
       resizable: true,
@@ -1510,7 +1510,7 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
   }
 
   static DEFAULT_OPTIONS = {
-    classes: ["pf1alt", "app", "pf1-next-drawer-window", "pf1-next-metamagic-window", ALT_SHEET_DEFAULT_THEME],
+    classes: ["pf1n-app", "pf1-next-drawer-window", "pf1-next-metamagic-window", ALT_SHEET_DEFAULT_THEME],
     window: {
       title: "Metamagic",
       resizable: true,
@@ -2204,7 +2204,7 @@ export class AltDisbeliefTrackerAppPF extends HandlebarsApplicationMixin(Applica
   }
 
   static DEFAULT_OPTIONS = {
-    classes: ["pf1-alt", "pf1alt-next-window", "pf1alt-disbelief-window", ALT_SHEET_DEFAULT_THEME],
+    classes: ["pf1n-app", "pf1alt-next-window", "pf1alt-disbelief-window", ALT_SHEET_DEFAULT_THEME],
     tag: "div",
     window: {
       title: "Disbelief Tracker",
@@ -2376,7 +2376,7 @@ export class AltHpAdjustPopoverPF extends HandlebarsApplicationMixin(Application
   }
 
   static DEFAULT_OPTIONS = {
-    classes: ["pf1-alt", "pf1-next-app", "pf1-next-hp-adjust-app"],
+    classes: ["pf1n-app", "pf1-next-app", "pf1-next-hp-adjust-app"],
     tag: "div",
     window: {
       title: "Adjust Hit Points",

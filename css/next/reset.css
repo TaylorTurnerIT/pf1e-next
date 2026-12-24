@@ -1,0 +1,46 @@
+/**
+ * PF1e-Next Foundry v14 Containment Reset
+ *
+ * Scoped strictly to `:where(.pf1n-app:not(.pf1alt))` at zero specificity (0,0,0)
+ * inside `@layer pf1n.reset` so PF1e-Next surfaces are insulated from Foundry v14
+ * global element styles without `!important` or leaking to core UI.
+ * `:not(.pf1alt)` lifts in Phase 4 when the character sheet migrates to `@layer pf1n.surfaces`.
+ */
+
+:where(.pf1n-app:not(.pf1alt)) :where(button) {
+  width: auto;
+  height: auto;
+  margin: 0;
+  box-shadow: none;
+  line-height: 1.3;
+  font-family: inherit;
+}
+
+:where(.pf1n-app:not(.pf1alt)) :where(dl, dt, dd) {
+  margin: 0;
+  text-shadow: none;
+  font-weight: inherit;
+}
+
+:where(.pf1n-app:not(.pf1alt)) :where(table, thead, tbody, tr, th, td) {
+  border: 0;
+  background: transparent;
+}
+
+:where(.pf1n-app:not(.pf1alt)) :where(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  font-size: inherit;
+  border-bottom: none;
+  font-family: inherit;
+}
+
+:where(.pf1n-app:not(.pf1alt)) :where(ul, ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(.pf1n-app:not(.pf1alt)) :where(input, select, textarea) {
+  box-shadow: none;
+  font-family: inherit;
+}

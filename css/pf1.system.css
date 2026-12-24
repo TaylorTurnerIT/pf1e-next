@@ -12,7 +12,6 @@
 @import "sheets/_index.css";
 @import "items.css";
 
-@import "sheets/_index.css";
 @import "canvas/_index.css";
 @import "chat/_index.css";
 
@@ -23,7 +22,6 @@
 @import "foundry/_index.css";
 @import "tooltips/_index.css";
 
-@import "apps/_index.css";
 @import "roll/_index.css";
 
 @import "icon-font.css";
@@ -36,5 +34,4 @@
 
 @import "foundry-fixes.css";
 
-@import "next/_index.css";
 @import "alt-sheet/_index.css";

@@ -15,4 +15,8 @@ export class AltNPCSheetPF extends AltSheetMixin(NPCSheetPF) {
     types: ["npc"],
     makeDefault: false,
   };
+
+  static DEFAULT_OPTIONS = {
+    classes: ["pf1n-app"],
+  };
 }
