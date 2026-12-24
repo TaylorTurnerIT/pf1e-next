@@ -1,0 +1,4643 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAtUtc": "2026-12-24T03:14:29.962Z",
+  "original_book_verified": false,
+  "headlessRuntime": {
+    "booted": true,
+    "foundryVersion": "14.371.0",
+    "foundryAppDir": "/Applications/Foundry Virtual Tabletop.app/Contents/Resources/app",
+    "systemId": "pf1-next",
+    "systemVersion": "0.1.0-alpha.1",
+    "bootMs": 921.76,
+    "ruleIndex": {
+      "featPrereqCount": 2938,
+      "spellEffectLinkCount": 2594,
+      "itemRuleEntryCount": 4722,
+      "traitEntryCount": 1524,
+      "racialTraitEntryCount": 1112,
+      "archetypeCount": 125,
+      "classAbilityCount": 2440,
+      "equipmentCatalogCount": 2260,
+      "curatedConsumableCount": 59,
+      "curatedSpellBuffCount": 78,
+      "monsterCatalogCount": 430,
+      "curatedMonsterOverlayCount": 62,
+      "racesCatalogCount": 80,
+      "eitrFeatsCovered": 187,
+      "original_book_verified": false
+    },
+    "world": {
+      "actors": 0,
+      "items": 0,
+      "combats": 0,
+      "scenes": 0,
+      "messages": 0
+    },
+    "compendiums": {
+      "registeredPacks": 25,
+      "loadedPacks": [
+        "pf1-next.classes",
+        "pf1-next.companion-features",
+        "pf1-next.mythic-paths",
+        "pf1-next.buffs",
+        "pf1-next.spells",
+        "pf1-next.feats",
+        "pf1-next.items",
+        "pf1-next.armors-and-shields",
+        "pf1-next.weapons-and-ammo",
+        "pf1-next.technology",
+        "pf1-next.monster-abilities",
+        "pf1-next.racial-hd",
+        "pf1-next.races",
+        "pf1-next.class-abilities",
+        "pf1-next.monster-templates",
+        "pf1-next.template-abilities",
+        "pf1-next.ultimate-equipment",
+        "pf1-next.skills-core",
+        "pf1-next.skills-background",
+        "pf1-next.skills-consolidated"
+      ],
+      "cachedDocumentCount": 11717
+    }
+  },
+  "packIndexCounts": {
+    "feats": 2938,
+    "archetypes": 125,
+    "races": 80,
+    "traits": 1524,
+    "itemPackEntries": 1927,
+    "compiledEquipEntries": 3486
+  },
+  "elapsedMs": 9575,
+  "summary": {
+    "corpus1Inventory10": "10/10",
+    "corpus2Standard30Core": "30/30",
+    "corpus2Standard30DagLegal": "11/30",
+    "corpus3aBasicMonsters": "15/15",
+    "corpus3bBestiary60": "55/60",
+    "totalUniqueGaps": 55,
+    "gapCountsByKind": {
+      "BASIC_MONSTER_VALIDATION_WARNING": 15,
+      "MISSING_ITEM": 49,
+      "BESTIARY_DR_AND_LOGIC_DROPPED": 5,
+      "MISSING_TRAIT": 4,
+      "BESTIARY_DR_MITIGATION_FAILED": 1,
+      "MISSING_FEAT_PACK_DOC": 25,
+      "MISSING_FEAT_PREREQ_NODE": 1,
+      "BESTIARY_ER_UNPARSED": 1
+    }
+  },
+  "corpus1Inventory10": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "builds": [
+      {
+        "buildId": "alchemist12_fast_bombs_eitr",
+        "ruleset": "elephant_in_the_room_2021",
+        "ok": true,
+        "mismatches": []
+      },
+      {
+        "buildId": "alchemist12_fast_bombs_nova",
+        "ruleset": "paizo_1pp",
+        "ok": true,
+        "mismatches": []
+      },
+      {
+        "buildId": "alchemist12_valet_craft_potion_champion",
+        "ruleset": "paizo_1pp",
+        "ok": true,
+        "mismatches": []
+      },
+      {
+        "buildId": "alchemist12_valet_craft_potion_eitr",
+        "ruleset": "elephant_in_the_room_2021",
+        "ok": true,
+        "mismatches": []
+      },
+      {
+        "buildId": "alchemist12_vivisectionist_potion_master",
+        "ruleset": "paizo_1pp",
+        "ok": true,
+        "mismatches": []
+      },
+      {
+        "buildId": "druid12_cave_ooze_shaper",
+        "ruleset": "paizo_1pp",
+        "ok": true,
+        "mismatches": []
+      },
+      {
+        "buildId": "fighter12_spring_heeled_reach_reaper",
+        "ruleset": "paizo_1pp",
+        "ok": true,
+        "mismatches": []
+      },
+      {
+        "buildId": "fighter12_spring_heeled_savage_reaper_eitr",
+        "ruleset": "elephant_in_the_room_2021",
+        "ok": true,
+        "mismatches": []
+      },
+      {
+        "buildId": "l12_11class_franken_save_dip",
+        "ruleset": "paizo_1pp",
+        "ok": true,
+        "mismatches": []
+      },
+      {
+        "buildId": "wizard12_metamagic_fireball_compressor",
+        "ruleset": "paizo_1pp",
+        "ok": true,
+        "mismatches": []
+      }
+    ]
+  },
+  "corpus2Standard30": {
+    "loader": "python:pf1_sys.standard_builds_30.load_standard_30",
+    "total": 30,
+    "coreStatsMatched": 30,
+    "coreStatsFailed": 0,
+    "dagLegalBuilds": 11,
+    "racesMatched": 30,
+    "archetypes": {
+      "total": 1,
+      "resolved": 1
+    },
+    "traits": {
+      "total": 60,
+      "resolved": 56
+    },
+    "feats": {
+      "total": 242,
+      "inCompiledPrereqs": 241,
+      "inPack": 217
+    },
+    "items": {
+      "total": 299,
+      "exactInPack": 179,
+      "baseOrExactInPack": 227,
+      "inCompiledEquip": 247
+    },
+    "builds": [
+      {
+        "buildId": "std_01_fighter_greatsword_2h",
+        "name": "Greatsword Weapon Master (Fighter 12)",
+        "classLevels": {
+          "class:fighter": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {
+          "will": {
+            "got": 9,
+            "summary": 11,
+            "delta": -2
+          }
+        },
+        "dagValid": true,
+        "dagFailures": [],
+        "missingFeats": [],
+        "missingItems": []
+      },
+      {
+        "buildId": "std_02_fighter_reach_trip",
+        "name": "Reach Polearm Tripper (Fighter 12)",
+        "classLevels": {
+          "class:fighter": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {
+          "will": {
+            "got": 9,
+            "summary": 11,
+            "delta": -2
+          }
+        },
+        "dagValid": true,
+        "dagFailures": [],
+        "missingFeats": [],
+        "missingItems": []
+      },
+      {
+        "buildId": "std_03_fighter_sword_and_board",
+        "name": "Dwarven Shield-Wall Tank (Fighter 12)",
+        "classLevels": {
+          "class:fighter": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {
+          "fort": {
+            "got": 15,
+            "summary": 14,
+            "delta": 1
+          },
+          "will": {
+            "got": 11,
+            "summary": 12,
+            "delta": -1
+          }
+        },
+        "dagValid": true,
+        "dagFailures": [],
+        "missingFeats": [],
+        "missingItems": [
+          "Sash of the War Champion"
+        ]
+      },
+      {
+        "buildId": "std_04_barbarian_invulnerable_rager",
+        "name": "Half-Orc Invulnerable Rager (Barbarian 12)",
+        "classLevels": {
+          "class:barbarian": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {
+          "fort": {
+            "got": 16,
+            "summary": 22,
+            "delta": -6
+          },
+          "ref": {
+            "got": 9,
+            "summary": 11,
+            "delta": -2
+          },
+          "will": {
+            "got": 7,
+            "summary": 14,
+            "delta": -7
+          }
+        },
+        "dagValid": false,
+        "dagFailures": [
+          "feat:raging_vitality: Missing active class feature rage"
+        ],
+        "missingFeats": [],
+        "missingItems": [
+          "+2 Furious Falchion"
+        ]
+      },
+      {
+        "buildId": "std_05_paladin_2h_smiter",
+        "name": "Greatsword Smite Tank (Paladin 12)",
+        "classLevels": {
+          "class:paladin": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {
+          "fort": {
+            "got": 15,
+            "summary": 18,
+            "delta": -3
+          },
+          "ref": {
+            "got": 8,
+            "summary": 11,
+            "delta": -3
+          },
+          "will": {
+            "got": 11,
+            "summary": 14,
+            "delta": -3
+          }
+        },
+        "dagValid": false,
+        "dagFailures": [
+          "feat:greater_mercy: Missing active class feature lay_on_hands; Missing active class feature mercy"
+        ],
+        "missingFeats": [],
+        "missingItems": []
+      },
+      {
+        "buildId": "std_06_cavalier_gendarme_charger",
+        "name": "Mounted Lance Charger (Cavalier 12)",
+        "classLevels": {
+          "class:cavalier": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {
+          "will": {
+            "got": 9,
+            "summary": 11,
+            "delta": -2
+          }
+        },
+        "dagValid": true,
+        "dagFailures": [],
+        "missingFeats": [],
+        "missingItems": []
+      },
+      {
+        "buildId": "std_07_ranger_switch_hitter",
+        "name": "Switch-Hitter Ranger (Ranger 12)",
+        "classLevels": {
+          "class:ranger": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {
+          "will": {
+            "got": 10,
+            "summary": 12,
+            "delta": -2
+          }
+        },
+        "dagValid": false,
+        "dagFailures": [
+          "feat:boon_companion: Requires one of: class feature animal_companion OR class feature familiar"
+        ],
+        "missingFeats": [],
+        "missingItems": [
+          "+3 Adaptive Composite Longbow"
+        ]
+      },
+      {
+        "buildId": "std_08_ranger_pure_archer",
+        "name": "Elven Longbow Turret (Ranger 12)",
+        "classLevels": {
+          "class:ranger": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {
+          "fort": {
+            "got": 13,
+            "summary": 14,
+            "delta": -1
+          },
+          "ref": {
+            "got": 19,
+            "summary": 18,
+            "delta": 1
+          },
+          "will": {
+            "got": 10,
+            "summary": 12,
+            "delta": -2
+          }
+        },
+        "dagValid": true,
+        "dagFailures": [],
+        "missingFeats": [],
+        "missingItems": [
+          "+3 Adaptive Composite Longbow",
+          "Celestial Armor"
+        ]
+      },
+      {
+        "buildId": "std_09_slayer_twf_kukri",
+        "name": "Twin-Kukri Studied Blender (Slayer 12)",
+        "classLevels": {
+          "class:slayer": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {
+          "ref": {
+            "got": 18,
+            "summary": 17,
+            "delta": 1
+          },
+          "will": {
+            "got": 9,
+            "summary": 11,
+            "delta": -2
+          }
+        },
+        "dagValid": false,
+        "dagFailures": [
+          "feat:accomplished_sneak_attacker: Missing active class feature sneak_attack"
+        ],
+        "missingFeats": [],
+        "missingItems": []
+      },
+      {
+        "buildId": "std_10_urogue_twf_finesse",
+        "name": "Halfling Finesse Shadowblade (Unchained Rogue 12)",
+        "classLevels": {
+          "class:unchained_rogue": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {
+          "fort": {
+            "got": 12,
+            "summary": 14,
+            "delta": -2
+          },
+          "will": {
+            "got": 11,
+            "summary": 14,
+            "delta": -3
+          }
+        },
+        "dagValid": false,
+        "dagFailures": [
+          "feat:twist_away: Missing prerequisite feat feat:evasion"
+        ],
+        "missingFeats": [],
+        "missingItems": [
+          "+3 Short Sword",
+          "+2 Short Sword"
+        ]
+      },
+      {
+        "buildId": "std_11_umonk_flying_kick_striker",
+        "name": "Dragon-Style Flying Kick Striker (Unchained Monk 12)",
+        "classLevels": {
+          "class:unchained_monk": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {
+          "will": {
+            "got": 12,
+            "summary": 14,
+            "delta": -2
+          }
+        },
+        "dagValid": true,
+        "dagFailures": [],
+        "missingFeats": [],
+        "missingItems": []
+      },
+      {
+        "buildId": "std_12_swashbuckler_rapier",
+        "name": "Fencing-Grace Rapier Duelist (Swashbuckler 12)",
+        "classLevels": {
+          "class:swashbuckler": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {
+          "fort": {
+            "got": 9,
+            "summary": 10,
+            "delta": -1
+          },
+          "ref": {
+            "got": 19,
+            "summary": 18,
+            "delta": 1
+          },
+          "will": {
+            "got": 9,
+            "summary": 11,
+            "delta": -2
+          }
+        },
+        "dagValid": false,
+        "dagFailures": [
+          "feat:fencing_grace: Missing prerequisite feat feat:weapon_focus_rapier",
+          "feat:extra_panache: Requires one of: class feature amateur_swashbuckler OR class feature panache"
+        ],
+        "missingFeats": [],
+        "missingItems": []
+      },
+      {
+        "buildId": "std_13_magus_shocking_scimitar",
+        "name": "Shocking Scimitar Magus (Magus 12)",
+        "classLevels": {
+          "class:magus": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {
+          "ref": {
+            "got": 15,
+            "summary": 14,
+            "delta": 1
+          }
+        },
+        "dagValid": true,
+        "dagFailures": [],
+        "missingFeats": [],
+        "missingItems": [
+          "Pearl of Power (1st-level) x4",
+          "Lesser Metamagic Rod of Extend"
+        ]
+      },
+      {
+        "buildId": "std_14_inquisitor_archer_bane",
+        "name": "Bane Longbow Inquisitor (Inquisitor 12)",
+        "classLevels": {
+          "class:inquisitor": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {
+          "ref": {
+            "got": 15,
+            "summary": 14,
+            "delta": 1
+          }
+        },
+        "dagValid": true,
+        "dagFailures": [],
+        "missingFeats": [],
+        "missingItems": [
+          "+3 Adaptive Composite Longbow",
+          "Bane Baldric"
+        ]
+      },
+      {
+        "buildId": "std_15_alchemist_standard_bomber",
+        "name": "Tactical Standard Bomber (Alchemist 12)",
+        "classLevels": {
+          "class:alchemist": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {
+          "fort": {
+            "got": 13,
+            "summary": 14,
+            "delta": -1
+          },
+          "ref": {
+            "got": 18,
+            "summary": 17,
+            "delta": 1
+          },
+          "will": {
+            "got": 9,
+            "summary": 11,
+            "delta": -2
+          }
+        },
+        "dagValid": false,
+        "dagFailures": [
+          "feat:extra_bombs: Missing active class feature bombs"
+        ],
+        "missingFeats": [],
+        "missingItems": [
+          "Boro Bead (1st-level) x2"
+        ]
+      },
+      {
+        "buildId": "std_16_bard_support_archer",
+        "name": "Inspire & Discordant Archer (Bard 12)",
+        "classLevels": {
+          "class:bard": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {},
+        "dagValid": false,
+        "dagFailures": [
+          "feat:lingering_performance: Missing active class feature bardic_performance",
+          "feat:discordant_voice: Missing active class feature bardic_performance"
+        ],
+        "missingFeats": [],
+        "missingItems": [
+          "Lesser Metamagic Rod of Extend"
+        ]
+      },
+      {
+        "buildId": "std_17_warpriest_fervor_2h",
+        "name": "Fervor Heavy-Armor 2H Striker (Warpriest 12)",
+        "classLevels": {
+          "class:warpriest": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {
+          "ref": {
+            "got": 8,
+            "summary": 10,
+            "delta": -2
+          }
+        },
+        "dagValid": false,
+        "dagFailures": [
+          "feat:weapon_specialization: Requires fighter level 4 (has 0)",
+          "feat:greater_weapon_focus: Requires fighter level 8 (has 0)",
+          "feat:greater_weapon_specialization: Requires fighter level 12 (has 0)"
+        ],
+        "missingFeats": [],
+        "missingItems": [
+          "Lesser Metamagic Rod of Extend",
+          "Pearl of Power (1st-level) x2"
+        ]
+      },
+      {
+        "buildId": "std_18_bloodrager_arcane_reach",
+        "name": "Arcane Reach Bloodrager (Bloodrager 12)",
+        "classLevels": {
+          "class:bloodrager": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {
+          "will": {
+            "got": 9,
+            "summary": 11,
+            "delta": -2
+          }
+        },
+        "dagValid": false,
+        "dagFailures": [
+          "feat:raging_vitality: Missing active class feature rage"
+        ],
+        "missingFeats": [],
+        "missingItems": [
+          "Lesser Metamagic Rod of Extend"
+        ]
+      },
+      {
+        "buildId": "std_19_wizard_conjurer_controller",
+        "name": "Conjurer Battlefield Controller (Wizard 12)",
+        "classLevels": {
+          "class:wizard": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {},
+        "dagValid": false,
+        "dagFailures": [
+          "feat:augment_summoning: Missing prerequisite feat feat:spell_focus_conjuration"
+        ],
+        "missingFeats": [],
+        "missingItems": [
+          "Metamagic Rod, Quicken, Lesser",
+          "Metamagic Rod, Extend, Lesser",
+          "Pearl of Power (1st)",
+          "Cracked Dusty Rose Prism Ioun Stone"
+        ]
+      },
+      {
+        "buildId": "std_20_sorcerer_draconic_blaster",
+        "name": "Draconic Spontaneous Blaster (Sorcerer 12)",
+        "classLevels": {
+          "class:sorcerer": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {},
+        "dagValid": true,
+        "dagFailures": [],
+        "missingFeats": [],
+        "missingItems": [
+          "Robe of Arcane Heritage",
+          "Metamagic Rod, Empower, Lesser",
+          "Runestone of Power (2nd)",
+          "Page of Spell Knowledge (1st)"
+        ]
+      },
+      {
+        "buildId": "std_21_witch_slumber_hexer",
+        "name": "Slumber & Evil Eye Hexer (Witch 12)",
+        "classLevels": {
+          "class:witch": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {
+          "fort": {
+            "got": 10,
+            "summary": 11,
+            "delta": -1
+          },
+          "ref": {
+            "got": 11,
+            "summary": 10,
+            "delta": 1
+          }
+        },
+        "dagValid": false,
+        "dagFailures": [
+          "feat:accursed_hex: Missing active class feature hex"
+        ],
+        "missingFeats": [],
+        "missingItems": [
+          "Pearl of Power (2nd)",
+          "Metamagic Rod, Extend, Lesser",
+          "Pearl of Power (1st)"
+        ]
+      },
+      {
+        "buildId": "std_22_arcanist_quick_study",
+        "name": "Quick Study Exploiter (Arcanist 12)",
+        "classLevels": {
+          "class:arcanist": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {},
+        "dagValid": false,
+        "dagFailures": [
+          "feat:extra_arcanist_exploit: Missing active class feature arcanist_exploit"
+        ],
+        "missingFeats": [],
+        "missingItems": [
+          "Metamagic Rod, Persistent, Lesser",
+          "Metamagic Rod, Extend, Lesser",
+          "Metamagic Rod, Reach, Lesser",
+          "Cracked Dusty Rose Prism Ioun Stone"
+        ]
+      },
+      {
+        "buildId": "std_23_usummoner_biped_eidolon",
+        "name": "Biped Eidolon & Support Caster (Unchained Summoner 12)",
+        "classLevels": {
+          "class:unchained_summoner": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {},
+        "dagValid": false,
+        "dagFailures": [
+          "feat:augment_summoning: Missing prerequisite feat feat:spell_focus_conjuration"
+        ],
+        "missingFeats": [],
+        "missingItems": [
+          "Runestone of Power (3rd)",
+          "Metamagic Rod, Extend, Lesser",
+          "Wand of Cure Light Wounds (50 charges)",
+          "Cracked Dusty Rose Prism Ioun Stone"
+        ]
+      },
+      {
+        "buildId": "std_24_kineticist_earth_blaster",
+        "name": "Earth/Air Gather-Power Blaster (Kineticist 12)",
+        "classLevels": {
+          "class:kineticist": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {
+          "fort": {
+            "got": 19,
+            "summary": 18,
+            "delta": 1
+          },
+          "will": {
+            "got": 11,
+            "summary": 12,
+            "delta": -1
+          }
+        },
+        "dagValid": true,
+        "dagFailures": [],
+        "missingFeats": [
+          "Weapon Focus (Kinetic Blast)"
+        ],
+        "missingItems": [
+          "Cracked Dusty Rose Prism Ioun Stone"
+        ]
+      },
+      {
+        "buildId": "std_25_cleric_reach_buffer",
+        "name": "Reach Battle-Buffer (Cleric 12)",
+        "classLevels": {
+          "class:cleric": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {},
+        "dagValid": false,
+        "dagFailures": [
+          "feat:selective_channeling: Missing active class feature channel_energy"
+        ],
+        "missingFeats": [],
+        "missingItems": [
+          "Lesser Metamagic Rod of Extend",
+          "Wand of Cure Light Wounds (50 charges)"
+        ]
+      },
+      {
+        "buildId": "std_26_cleric_caster_channeler",
+        "name": "Bastion Caster & Channeler (Dwarf Cleric 12)",
+        "classLevels": {
+          "class:cleric": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {
+          "fort": {
+            "got": 15,
+            "summary": 14,
+            "delta": 1
+          },
+          "will": {
+            "got": 21,
+            "summary": 20,
+            "delta": 1
+          }
+        },
+        "dagValid": false,
+        "dagFailures": [
+          "feat:selective_channeling: Requires CHA 13 (has 11); Missing active class feature channel_energy",
+          "feat:quick_channel: Missing active class feature channel_energy"
+        ],
+        "missingFeats": [],
+        "missingItems": [
+          "+3 Heavy Darkwood Shield",
+          "Pearl of Power (3rd level)",
+          "Lesser Metamagic Rod of Extend"
+        ]
+      },
+      {
+        "buildId": "std_27_druid_wildshape_companion",
+        "name": "Apex Wild-Shaper & Pack Companion (Druid 12)",
+        "classLevels": {
+          "class:druid": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {
+          "ref": {
+            "got": 9,
+            "summary": 10,
+            "delta": -1
+          }
+        },
+        "dagValid": false,
+        "dagFailures": [
+          "feat:natural_spell: Missing active class feature wild_shape"
+        ],
+        "missingFeats": [],
+        "missingItems": [
+          "+1 Wild Dragonhide Breastplate",
+          "Pearl of Power (2nd level)",
+          "Druid's Vestment",
+          "Lesser Metamagic Rod of Extend"
+        ]
+      },
+      {
+        "buildId": "std_28_oracle_life_healer",
+        "name": "Life-Link Triage Oracle (Aasimar Oracle 12)",
+        "classLevels": {
+          "class:oracle": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {
+          "will": {
+            "got": 15,
+            "summary": 14,
+            "delta": 1
+          }
+        },
+        "dagValid": false,
+        "dagFailures": [
+          "feat:selective_channeling: Missing active class feature channel_energy",
+          "feat:quick_channel: Missing active class feature channel_energy"
+        ],
+        "missingFeats": [],
+        "missingItems": [
+          "+2 Heavy Darkwood Shield",
+          "Lesser Metamagic Rod of Extend"
+        ]
+      },
+      {
+        "buildId": "std_29_shaman_spirit_support",
+        "name": "Heavens-Touched Spirit Hexer (Half-Elf Shaman 12)",
+        "classLevels": {
+          "class:shaman": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {
+          "will": {
+            "got": 22,
+            "summary": 21,
+            "delta": 1
+          }
+        },
+        "dagValid": false,
+        "dagFailures": [
+          "feat:extra_hex: Missing active class feature hex",
+          "feat:accursed_hex: Missing active class feature hex"
+        ],
+        "missingFeats": [],
+        "missingItems": [
+          "Lesser Metamagic Rod of Extend"
+        ]
+      },
+      {
+        "buildId": "std_30_hunter_pack_flanker",
+        "name": "Outflank Pack Striker (Human Hunter 12)",
+        "classLevels": {
+          "class:hunter": 12
+        },
+        "coreOk": true,
+        "mismatches": [],
+        "missingClasses": [],
+        "totalSaveDeltasVsSummary": {},
+        "dagValid": true,
+        "dagFailures": [],
+        "missingFeats": [],
+        "missingItems": [
+          "+2 Keen Adamantine Falchion"
+        ]
+      }
+    ]
+  },
+  "corpus3aBasicMonsters": {
+    "total": 15,
+    "hydratedCleanly": 15,
+    "crashed": 0,
+    "withMismatches": 0,
+    "withWarnings": 15,
+    "monsters": [
+      {
+        "file": "acolyte.z9jpxa14KvsDkQrx.yaml",
+        "name": "Acolyte",
+        "ok": true,
+        "cr": 0.5,
+        "size": "med",
+        "ac": {
+          "normal": 17,
+          "touch": 10,
+          "flatFooted": 17
+        },
+        "hpMax": 5,
+        "saves": {
+          "fort": 3,
+          "ref": 0,
+          "will": 4
+        },
+        "bab": 0,
+        "cmb": 1,
+        "cmd": 11,
+        "speeds": {
+          "land": 20
+        },
+        "senses": {
+          "dv": 0,
+          "ll": false
+        },
+        "defenses": {
+          "drCount": 0,
+          "erCount": 0,
+          "diCount": 0,
+          "ciCount": 0,
+          "incorporeal": false,
+          "swarmSize": null
+        },
+        "attackItems": 2,
+        "totalWarnings": 532,
+        "warnings": [
+          {
+            "message": "WARN: use .fullIdentifier instead of .tag",
+            "count": 532
+          }
+        ],
+        "mismatches": []
+      },
+      {
+        "file": "battle-mage.oD0nCSr4SCXk09r1.yaml",
+        "name": "Battle Mage",
+        "ok": true,
+        "cr": 2,
+        "size": "med",
+        "ac": {
+          "normal": 12,
+          "touch": 12,
+          "flatFooted": 10
+        },
+        "hpMax": 13,
+        "saves": {
+          "fort": 2,
+          "ref": 3,
+          "will": 3
+        },
+        "bab": 1,
+        "cmb": 2,
+        "cmd": 14,
+        "speeds": {
+          "land": 30
+        },
+        "senses": {
+          "dv": 0,
+          "ll": true
+        },
+        "defenses": {
+          "drCount": 0,
+          "erCount": 0,
+          "diCount": 0,
+          "ciCount": 1,
+          "incorporeal": false,
+          "swarmSize": null
+        },
+        "attackItems": 4,
+        "totalWarnings": 456,
+        "warnings": [
+          {
+            "message": "WARN: use .fullIdentifier instead of .tag",
+            "count": 456
+          }
+        ],
+        "mismatches": []
+      },
+      {
+        "file": "fire-beetle.ULCbksaP9uXP7e5M.yaml",
+        "name": "Fire Beetle",
+        "ok": true,
+        "cr": 0.3375,
+        "size": "sm",
+        "ac": {
+          "normal": 12,
+          "touch": 11,
+          "flatFooted": 12
+        },
+        "hpMax": 4,
+        "saves": {
+          "fort": 2,
+          "ref": 0,
+          "will": 0
+        },
+        "bab": 0,
+        "cmb": -1,
+        "cmd": 9,
+        "speeds": {
+          "land": 30,
+          "fly": 30
+        },
+        "senses": {
+          "dv": 0,
+          "ll": true
+        },
+        "defenses": {
+          "drCount": 0,
+          "erCount": 0,
+          "diCount": 0,
+          "ciCount": 1,
+          "incorporeal": false,
+          "swarmSize": null
+        },
+        "attackItems": 1,
+        "totalWarnings": 396,
+        "warnings": [
+          {
+            "message": "WARN: use .fullIdentifier instead of .tag",
+            "count": 396
+          }
+        ],
+        "mismatches": []
+      },
+      {
+        "file": "goblin-alchemist.VTkTFJcOG7KjXxIH.yaml",
+        "name": "Goblin Alchemist",
+        "ok": true,
+        "cr": 0.5,
+        "size": "sm",
+        "ac": {
+          "normal": 17,
+          "touch": 15,
+          "flatFooted": 13
+        },
+        "hpMax": 4,
+        "saves": {
+          "fort": 3,
+          "ref": 6,
+          "will": 0
+        },
+        "bab": 0,
+        "cmb": -1,
+        "cmd": 13,
+        "speeds": {
+          "land": 30
+        },
+        "senses": {
+          "dv": 60,
+          "ll": false
+        },
+        "defenses": {
+          "drCount": 0,
+          "erCount": 0,
+          "diCount": 0,
+          "ciCount": 0,
+          "incorporeal": false,
+          "swarmSize": null
+        },
+        "attackItems": 6,
+        "totalWarnings": 546,
+        "warnings": [
+          {
+            "message": "WARN: use .fullIdentifier instead of .tag",
+            "count": 546
+          }
+        ],
+        "mismatches": []
+      },
+      {
+        "file": "goblin.sozB4GqGGPvdJ0PY.yaml",
+        "name": "Goblin",
+        "ok": true,
+        "cr": 0.3375,
+        "size": "sm",
+        "ac": {
+          "normal": 16,
+          "touch": 13,
+          "flatFooted": 14
+        },
+        "hpMax": 6,
+        "saves": {
+          "fort": 3,
+          "ref": 2,
+          "will": -1
+        },
+        "bab": 1,
+        "cmb": 0,
+        "cmd": 12,
+        "speeds": {
+          "land": 30
+        },
+        "senses": {
+          "dv": 60,
+          "ll": false
+        },
+        "defenses": {
+          "drCount": 0,
+          "erCount": 0,
+          "diCount": 0,
+          "ciCount": 0,
+          "incorporeal": false,
+          "swarmSize": null
+        },
+        "attackItems": 4,
+        "totalWarnings": 532,
+        "warnings": [
+          {
+            "message": "WARN: use .fullIdentifier instead of .tag",
+            "count": 532
+          }
+        ],
+        "mismatches": []
+      },
+      {
+        "file": "homunculus.Pqgajk9PT0l5C2iE.yaml",
+        "name": "Homunculus",
+        "ok": true,
+        "cr": 1,
+        "size": "tiny",
+        "ac": {
+          "normal": 14,
+          "touch": 14,
+          "flatFooted": 12
+        },
+        "hpMax": 11,
+        "saves": {
+          "fort": 0,
+          "ref": 4,
+          "will": 1
+        },
+        "bab": 2,
+        "cmb": 2,
+        "cmd": 11,
+        "speeds": {
+          "land": 20,
+          "fly": 50
+        },
+        "senses": {
+          "dv": 60,
+          "ll": true
+        },
+        "defenses": {
+          "drCount": 0,
+          "erCount": 0,
+          "diCount": 1,
+          "ciCount": 13,
+          "incorporeal": false,
+          "swarmSize": null
+        },
+        "attackItems": 1,
+        "totalWarnings": 456,
+        "warnings": [
+          {
+            "message": "WARN: use .fullIdentifier instead of .tag",
+            "count": 456
+          }
+        ],
+        "mismatches": []
+      },
+      {
+        "file": "human-bandit.1bVX2NlPu6sxQxpg.yaml",
+        "name": "Human Bandit",
+        "ok": true,
+        "cr": 0.5,
+        "size": "med",
+        "ac": {
+          "normal": 17,
+          "touch": 13,
+          "flatFooted": 14
+        },
+        "hpMax": 11,
+        "saves": {
+          "fort": 3,
+          "ref": 2,
+          "will": -1
+        },
+        "bab": 2,
+        "cmb": 3,
+        "cmd": 16,
+        "speeds": {
+          "land": 30
+        },
+        "senses": {
+          "dv": 0,
+          "ll": false
+        },
+        "defenses": {
+          "drCount": 0,
+          "erCount": 0,
+          "diCount": 0,
+          "ciCount": 0,
+          "incorporeal": false,
+          "swarmSize": null
+        },
+        "attackItems": 6,
+        "totalWarnings": 532,
+        "warnings": [
+          {
+            "message": "WARN: use .fullIdentifier instead of .tag",
+            "count": 532
+          }
+        ],
+        "mismatches": []
+      },
+      {
+        "file": "human-skeleton.qFh0gRGK3cjczkiR.yaml",
+        "name": "Human Skeleton",
+        "ok": true,
+        "cr": 0.3375,
+        "size": "med",
+        "ac": {
+          "normal": 16,
+          "touch": 12,
+          "flatFooted": 14
+        },
+        "hpMax": 4,
+        "saves": {
+          "fort": 0,
+          "ref": 2,
+          "will": 2
+        },
+        "bab": 0,
+        "cmb": 2,
+        "cmd": 14,
+        "speeds": {
+          "land": 30
+        },
+        "senses": {
+          "dv": 60,
+          "ll": false
+        },
+        "defenses": {
+          "drCount": 1,
+          "erCount": 0,
+          "diCount": 2,
+          "ciCount": 11,
+          "incorporeal": false,
+          "swarmSize": null
+        },
+        "attackItems": 3,
+        "totalWarnings": 468,
+        "warnings": [
+          {
+            "message": "WARN: use .fullIdentifier instead of .tag",
+            "count": 468
+          }
+        ],
+        "mismatches": []
+      },
+      {
+        "file": "human-zombie.7X9KWumsW8j6mN9s.yaml",
+        "name": "Human Zombie",
+        "ok": true,
+        "cr": 0.5,
+        "size": "med",
+        "ac": {
+          "normal": 12,
+          "touch": 10,
+          "flatFooted": 12
+        },
+        "hpMax": 12,
+        "saves": {
+          "fort": 0,
+          "ref": 0,
+          "will": 3
+        },
+        "bab": 1,
+        "cmb": 4,
+        "cmd": 14,
+        "speeds": {
+          "land": 30
+        },
+        "senses": {
+          "dv": 60,
+          "ll": false
+        },
+        "defenses": {
+          "drCount": 1,
+          "erCount": 0,
+          "diCount": 1,
+          "ciCount": 11,
+          "incorporeal": false,
+          "swarmSize": null
+        },
+        "attackItems": 1,
+        "totalWarnings": 396,
+        "warnings": [
+          {
+            "message": "WARN: use .fullIdentifier instead of .tag",
+            "count": 396
+          }
+        ],
+        "mismatches": []
+      },
+      {
+        "file": "orc.XSpfiO6QYgIg0QFc.yaml",
+        "name": "Orc",
+        "ok": true,
+        "cr": 0.3375,
+        "size": "med",
+        "ac": {
+          "normal": 13,
+          "touch": 10,
+          "flatFooted": 13
+        },
+        "hpMax": 6,
+        "saves": {
+          "fort": 3,
+          "ref": 0,
+          "will": -1
+        },
+        "bab": 1,
+        "cmb": 4,
+        "cmd": 14,
+        "speeds": {
+          "land": 30
+        },
+        "senses": {
+          "dv": 60,
+          "ll": false
+        },
+        "defenses": {
+          "drCount": 0,
+          "erCount": 0,
+          "diCount": 0,
+          "ciCount": 0,
+          "incorporeal": false,
+          "swarmSize": null
+        },
+        "attackItems": 4,
+        "totalWarnings": 532,
+        "warnings": [
+          {
+            "message": "WARN: use .fullIdentifier instead of .tag",
+            "count": 532
+          }
+        ],
+        "mismatches": []
+      },
+      {
+        "file": "poacher.c70OjHyAAlq4eUGI.yaml",
+        "name": "Poacher",
+        "ok": true,
+        "cr": 2,
+        "size": "med",
+        "ac": {
+          "normal": 15,
+          "touch": 11,
+          "flatFooted": 14
+        },
+        "hpMax": 30,
+        "saves": {
+          "fort": 5,
+          "ref": 4,
+          "will": 2
+        },
+        "bab": 3,
+        "cmb": 6,
+        "cmd": 17,
+        "speeds": {
+          "land": 30
+        },
+        "senses": {
+          "dv": 0,
+          "ll": false
+        },
+        "defenses": {
+          "drCount": 0,
+          "erCount": 0,
+          "diCount": 0,
+          "ciCount": 0,
+          "incorporeal": false,
+          "swarmSize": null
+        },
+        "attackItems": 5,
+        "totalWarnings": 532,
+        "warnings": [
+          {
+            "message": "WARN: use .fullIdentifier instead of .tag",
+            "count": 532
+          }
+        ],
+        "mismatches": []
+      },
+      {
+        "file": "stirge.Mqwr6WSbeY662Qvb.yaml",
+        "name": "Stirge",
+        "ok": true,
+        "cr": 0.5,
+        "size": "tiny",
+        "ac": {
+          "normal": 16,
+          "touch": 16,
+          "flatFooted": 12
+        },
+        "hpMax": 5,
+        "saves": {
+          "fort": 2,
+          "ref": 6,
+          "will": 1
+        },
+        "bab": 1,
+        "cmb": -5,
+        "cmd": 9,
+        "speeds": {
+          "land": 10,
+          "fly": 40
+        },
+        "senses": {
+          "dv": 60,
+          "ll": true
+        },
+        "defenses": {
+          "drCount": 0,
+          "erCount": 0,
+          "diCount": 0,
+          "ciCount": 0,
+          "incorporeal": false,
+          "swarmSize": null
+        },
+        "attackItems": 1,
+        "totalWarnings": 456,
+        "warnings": [
+          {
+            "message": "WARN: use .fullIdentifier instead of .tag",
+            "count": 456
+          }
+        ],
+        "mismatches": []
+      },
+      {
+        "file": "street-magician.AQQnEgudQaoQsLF6.yaml",
+        "name": "Street Magician",
+        "ok": true,
+        "cr": 1,
+        "size": "sm",
+        "ac": {
+          "normal": 13,
+          "touch": 13,
+          "flatFooted": 11
+        },
+        "hpMax": 14,
+        "saves": {
+          "fort": 2,
+          "ref": 1,
+          "will": 2
+        },
+        "bab": 1,
+        "cmb": 1,
+        "cmd": 13,
+        "speeds": {
+          "land": 20
+        },
+        "senses": {
+          "dv": 0,
+          "ll": true
+        },
+        "defenses": {
+          "drCount": 0,
+          "erCount": 0,
+          "diCount": 0,
+          "ciCount": 0,
+          "incorporeal": false,
+          "swarmSize": null
+        },
+        "attackItems": 6,
+        "totalWarnings": 456,
+        "warnings": [
+          {
+            "message": "WARN: use .fullIdentifier instead of .tag",
+            "count": 456
+          }
+        ],
+        "mismatches": []
+      },
+      {
+        "file": "wasp-swarm.kbRxOWri3GzpgSx5.yaml",
+        "name": "Wasp Swarm",
+        "ok": true,
+        "cr": 3,
+        "size": "dim",
+        "ac": {
+          "normal": 15,
+          "touch": 15,
+          "flatFooted": 14
+        },
+        "hpMax": 31,
+        "saves": {
+          "fort": 5,
+          "ref": 3,
+          "will": 3
+        },
+        "bab": 5,
+        "cmb": -4,
+        "cmd": 7,
+        "speeds": {
+          "land": 5,
+          "fly": 40
+        },
+        "senses": {
+          "dv": 60,
+          "ll": false
+        },
+        "defenses": {
+          "drCount": 0,
+          "erCount": 0,
+          "diCount": 2,
+          "ciCount": 2,
+          "incorporeal": false,
+          "swarmSize": "diminutive"
+        },
+        "attackItems": 1,
+        "totalWarnings": 396,
+        "warnings": [
+          {
+            "message": "WARN: use .fullIdentifier instead of .tag",
+            "count": 396
+          }
+        ],
+        "mismatches": []
+      },
+      {
+        "file": "wolf.FcnBThxlSwMpdl4H.yaml",
+        "name": "Wolf",
+        "ok": true,
+        "cr": 1,
+        "size": "med",
+        "ac": {
+          "normal": 14,
+          "touch": 12,
+          "flatFooted": 12
+        },
+        "hpMax": 13,
+        "saves": {
+          "fort": 5,
+          "ref": 5,
+          "will": 1
+        },
+        "bab": 1,
+        "cmb": 2,
+        "cmd": 14,
+        "speeds": {
+          "land": 50
+        },
+        "senses": {
+          "dv": 0,
+          "ll": true
+        },
+        "defenses": {
+          "drCount": 0,
+          "erCount": 0,
+          "diCount": 0,
+          "ciCount": 0,
+          "incorporeal": false,
+          "swarmSize": null
+        },
+        "attackItems": 1,
+        "totalWarnings": 456,
+        "warnings": [
+          {
+            "message": "WARN: use .fullIdentifier instead of .tag",
+            "count": 456
+          }
+        ],
+        "mismatches": []
+      }
+    ]
+  },
+  "corpus3bBestiary60": {
+    "irStats": {
+      "totalIrRows": 3658,
+      "totalSwarmsInIr": 77,
+      "totalIncorporealInIr": 81,
+      "totalRegenerationInIr": 0,
+      "sampleSize": 60,
+      "archetypeCounts": {
+        "swarm": 16,
+        "incorporeal": 18,
+        "dragon_outsider": 7,
+        "spellcaster": 7,
+        "dr_martial": 6,
+        "martial_brute": 6
+      }
+    },
+    "total": 60,
+    "cleanPassCount": 55,
+    "drMismatches": 0,
+    "erMismatches": 0,
+    "unparsedDrCount": 0,
+    "unparsedErCount": 1,
+    "drAndLogicCount": 5,
+    "swarm": {
+      "total": 16,
+      "passed": 16
+    },
+    "incorporeal": {
+      "total": 19,
+      "passed": 19
+    },
+    "regenerationNote": "artemis_bestiary_structured.jsonl contains 0 regeneration fields; regeneration ticks are covered in UMR unit tests.",
+    "monsters": [
+      {
+        "id": "creature:artemis:amoeba_swarm",
+        "name": "Amoeba Swarm",
+        "cr": 1,
+        "type": "ooze",
+        "subtypes": [
+          "swarm"
+        ],
+        "size": "Fine",
+        "archetype": "swarm",
+        "ac": 13,
+        "acTouchGap": 0,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": true,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:etiainen",
+        "name": "Etiainen",
+        "cr": 1,
+        "type": "outsider",
+        "subtypes": [
+          "incorporeal",
+          "native"
+        ],
+        "size": "Medium",
+        "archetype": "incorporeal",
+        "ac": 14,
+        "acTouchGap": 0,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": true,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:larva",
+        "name": "Larva",
+        "cr": 1,
+        "type": "outsider",
+        "subtypes": [
+          "extraplanar"
+        ],
+        "size": "Medium",
+        "archetype": "dragon_outsider",
+        "ac": 10,
+        "acTouchGap": 0,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [
+          "cold 10",
+          "electricity 10",
+          "fire 10"
+        ],
+        "extractedErCount": 3,
+        "swarmOk": null,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:bat_swarm",
+        "name": "Bat Swarm",
+        "cr": 2,
+        "type": "animal",
+        "subtypes": [
+          "swarm"
+        ],
+        "size": "Diminutive",
+        "archetype": "swarm",
+        "ac": 16,
+        "acTouchGap": 0,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": true,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:poltergeist",
+        "name": "Poltergeist",
+        "cr": 2,
+        "type": "undead",
+        "subtypes": [
+          "incorporeal"
+        ],
+        "size": "Medium",
+        "archetype": "incorporeal",
+        "ac": 12,
+        "acTouchGap": 0,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": true,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:apallie",
+        "name": "Apallie",
+        "cr": 2,
+        "type": "ooze",
+        "subtypes": [],
+        "size": "Small",
+        "archetype": "spellcaster",
+        "ac": 15,
+        "acTouchGap": 2,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:chon_chon_swarm",
+        "name": "Chon Chon Swarm",
+        "cr": 3,
+        "type": "aberration",
+        "subtypes": [
+          "swarm"
+        ],
+        "size": "Tiny",
+        "archetype": "swarm",
+        "ac": 16,
+        "acTouchGap": 0,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": true,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:allip",
+        "name": "Allip",
+        "cr": 3,
+        "type": "undead",
+        "subtypes": [
+          "incorporeal"
+        ],
+        "size": "Medium",
+        "archetype": "incorporeal",
+        "ac": 14,
+        "acTouchGap": 0,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": true,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:adherer",
+        "name": "Adherer",
+        "cr": 3,
+        "type": "monstrous humanoid",
+        "subtypes": [],
+        "size": "Medium",
+        "archetype": "dr_martial",
+        "ac": 17,
+        "acTouchGap": 4,
+        "expectedDr": [
+          "5/-"
+        ],
+        "extractedDrCount": 1,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:botfly_swarm",
+        "name": "Botfly Swarm",
+        "cr": 4,
+        "type": "vermin",
+        "subtypes": [
+          "swarm"
+        ],
+        "size": "Fine",
+        "archetype": "swarm",
+        "ac": 18,
+        "acTouchGap": 0,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": true,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:comozant_wyrd",
+        "name": "Comozant Wyrd",
+        "cr": 4,
+        "type": "outsider",
+        "subtypes": [
+          "air",
+          "elemental",
+          "extraplanar",
+          "incorporeal"
+        ],
+        "size": "Small",
+        "archetype": "incorporeal",
+        "ac": 18,
+        "acTouchGap": 0,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": true,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:albino_cave_solifugid",
+        "name": "Albino Cave Solifugid",
+        "cr": 4,
+        "type": "vermin",
+        "subtypes": [],
+        "size": "Medium",
+        "archetype": "martial_brute",
+        "ac": 17,
+        "acTouchGap": 6,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:army_ant_swarm",
+        "name": "Army Ant Swarm",
+        "cr": 5,
+        "type": "vermin",
+        "subtypes": [
+          "swarm"
+        ],
+        "size": "Fine",
+        "archetype": "swarm",
+        "ac": 20,
+        "acTouchGap": 0,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": true,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:choking_shade",
+        "name": "Choking Shade",
+        "cr": 5,
+        "type": "undead",
+        "subtypes": [
+          "incorporeal"
+        ],
+        "size": "Medium",
+        "archetype": "incorporeal",
+        "ac": 18,
+        "acTouchGap": 0,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": true,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:achaierai",
+        "name": "Achaierai",
+        "cr": 5,
+        "type": "outsider",
+        "subtypes": [
+          "evil",
+          "extraplanar",
+          "lawful"
+        ],
+        "size": "Large",
+        "archetype": "dragon_outsider",
+        "ac": 20,
+        "acTouchGap": 9,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:bloodhaze_mosquito_swarm",
+        "name": "Bloodhaze Mosquito Swarm",
+        "cr": 6,
+        "type": "vermin",
+        "subtypes": [
+          "swarm"
+        ],
+        "size": "Fine",
+        "archetype": "swarm",
+        "ac": 20,
+        "acTouchGap": 0,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": true,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:apostasy_wraith",
+        "name": "Apostasy Wraith",
+        "cr": 6,
+        "type": "undead",
+        "subtypes": [
+          "incorporeal"
+        ],
+        "size": "Medium",
+        "archetype": "incorporeal",
+        "ac": 16,
+        "acTouchGap": 0,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": true,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:amalya",
+        "name": "Amalya",
+        "cr": 6,
+        "type": "fey",
+        "subtypes": [],
+        "size": "Medium",
+        "archetype": "spellcaster",
+        "ac": 19,
+        "acTouchGap": 3,
+        "expectedDr": [
+          "5/cold iron"
+        ],
+        "extractedDrCount": 1,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:drocha_swarm",
+        "name": "Drocha Swarm",
+        "cr": 7,
+        "type": "undead",
+        "subtypes": [
+          "incorporeal",
+          "swarm"
+        ],
+        "size": "Tiny",
+        "archetype": "swarm",
+        "ac": 20,
+        "acTouchGap": 0,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": true,
+        "incorpOk": true,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:cinderghost",
+        "name": "Cinderghost",
+        "cr": 7,
+        "type": "undead",
+        "subtypes": [
+          "extraplanar",
+          "fire",
+          "incorporeal"
+        ],
+        "size": "Medium",
+        "archetype": "incorporeal",
+        "ac": 20,
+        "acTouchGap": 0,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": true,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:aballonian",
+        "name": "Aballonian",
+        "cr": 7,
+        "type": "construct",
+        "subtypes": [],
+        "size": "Medium",
+        "archetype": "dr_martial",
+        "ac": 20,
+        "acTouchGap": 8,
+        "expectedDr": [
+          "5/adamantine"
+        ],
+        "extractedDrCount": 1,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:blood_algae_swarm",
+        "name": "Blood Algae Swarm",
+        "cr": 8,
+        "type": "plant",
+        "subtypes": [
+          "swarm"
+        ],
+        "size": "Diminutive",
+        "archetype": "swarm",
+        "ac": 21,
+        "acTouchGap": 4,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": true,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:animate_dream",
+        "name": "Animate Dream",
+        "cr": 8,
+        "type": "outsider",
+        "subtypes": [
+          "extraplanar",
+          "incorporeal"
+        ],
+        "size": "Medium",
+        "archetype": "incorporeal",
+        "ac": 20,
+        "acTouchGap": 0,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": true,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:azgenzak",
+        "name": "Azgenzak",
+        "cr": 8,
+        "type": "aberration",
+        "subtypes": [
+          "aquatic"
+        ],
+        "size": "Large",
+        "archetype": "martial_brute",
+        "ac": 22,
+        "acTouchGap": 10,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:pest_drake_swarm",
+        "name": "Pest Drake Swarm",
+        "cr": 9,
+        "type": "dragon",
+        "subtypes": [
+          "swarm"
+        ],
+        "size": "Diminutive",
+        "archetype": "swarm",
+        "ac": 23,
+        "acTouchGap": 2,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": true,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:caller_in_darkness",
+        "name": "Caller in Darkness",
+        "cr": 9,
+        "type": "undead",
+        "subtypes": [
+          "incorporeal"
+        ],
+        "size": "Large",
+        "archetype": "incorporeal",
+        "ac": 20,
+        "acTouchGap": 0,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": true,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:arcanaton",
+        "name": "Arcanaton",
+        "cr": 9,
+        "type": "outsider",
+        "subtypes": [],
+        "size": "Medium",
+        "archetype": "dragon_outsider",
+        "ac": 22,
+        "acTouchGap": 2,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:crackling_skull_swarm",
+        "name": "Crackling Skull Swarm",
+        "cr": 10,
+        "type": "undead",
+        "subtypes": [
+          "swarm"
+        ],
+        "size": "Tiny",
+        "archetype": "swarm",
+        "ac": 22,
+        "acTouchGap": 7,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": true,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:birelu",
+        "name": "Birelu",
+        "cr": 10,
+        "type": "outsider",
+        "subtypes": [
+          "extraplanar",
+          "incorporeal"
+        ],
+        "size": "Medium",
+        "archetype": "incorporeal",
+        "ac": 21,
+        "acTouchGap": 0,
+        "expectedDr": [
+          "10/cold iron"
+        ],
+        "extractedDrCount": 1,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": true,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:abaia",
+        "name": "Abaia",
+        "cr": 10,
+        "type": "magical beast",
+        "subtypes": [
+          "aquatic"
+        ],
+        "size": "Huge",
+        "archetype": "spellcaster",
+        "ac": 25,
+        "acTouchGap": 14,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:algea",
+        "name": "Algea",
+        "cr": 11,
+        "type": "outsider",
+        "subtypes": [
+          "extraplanar",
+          "psychopomp",
+          "swarm"
+        ],
+        "size": "Diminutive",
+        "archetype": "swarm",
+        "ac": 24,
+        "acTouchGap": 0,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [
+          "acid 10",
+          "cold 10",
+          "electricity 10",
+          "fire 10",
+          "sonic 10"
+        ],
+        "extractedErCount": 5,
+        "swarmOk": true,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:bhuta",
+        "name": "Bhuta",
+        "cr": 11,
+        "type": "undead",
+        "subtypes": [
+          "incorporeal"
+        ],
+        "size": "Medium",
+        "archetype": "incorporeal",
+        "ac": 24,
+        "acTouchGap": 0,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": true,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:argorth",
+        "name": "Argorth",
+        "cr": 11,
+        "type": "aberration",
+        "subtypes": [],
+        "size": "Huge",
+        "archetype": "dr_martial",
+        "ac": 26,
+        "acTouchGap": 15,
+        "expectedDr": [
+          "10/cold iron"
+        ],
+        "extractedDrCount": 1,
+        "expectedEr": [
+          "acid 10",
+          "cold 20"
+        ],
+        "extractedErCount": 2,
+        "swarmOk": null,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:aoandon",
+        "name": "Aoandon",
+        "cr": 12,
+        "type": "outsider",
+        "subtypes": [
+          "incorporeal",
+          "native"
+        ],
+        "size": "Medium",
+        "archetype": "incorporeal",
+        "ac": 24,
+        "acTouchGap": 0,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": true,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:athach",
+        "name": "Athach",
+        "cr": 12,
+        "type": "humanoid",
+        "subtypes": [
+          "giant"
+        ],
+        "size": "Huge",
+        "archetype": "martial_brute",
+        "ac": 26,
+        "acTouchGap": 17,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [
+          "cold 10"
+        ],
+        "extractedErCount": 1,
+        "swarmOk": null,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:adult_copper_dragon",
+        "name": "Adult Copper Dragon",
+        "cr": 12,
+        "type": "dragon",
+        "subtypes": [
+          "earth"
+        ],
+        "size": "Large",
+        "archetype": "dragon_outsider",
+        "ac": 29,
+        "acTouchGap": 19,
+        "expectedDr": [
+          "5/magic"
+        ],
+        "extractedDrCount": 1,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:hive_mind_beetle_swarm",
+        "name": "Hive Mind Beetle Swarm",
+        "cr": 13,
+        "type": "magical beast",
+        "subtypes": [
+          "swarm"
+        ],
+        "size": "Diminutive",
+        "archetype": "swarm",
+        "ac": 25,
+        "acTouchGap": 0,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": true,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:banshee",
+        "name": "Banshee",
+        "cr": 13,
+        "type": "undead",
+        "subtypes": [
+          "incorporeal"
+        ],
+        "size": "Medium",
+        "archetype": "incorporeal",
+        "ac": 26,
+        "acTouchGap": 0,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": true,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:akhlut",
+        "name": "Akhlut",
+        "cr": 13,
+        "type": "magical beast",
+        "subtypes": [
+          "cold",
+          "shapechanger"
+        ],
+        "size": "Huge",
+        "archetype": "spellcaster",
+        "ac": 30,
+        "acTouchGap": 19,
+        "expectedDr": [
+          "15/magic"
+        ],
+        "extractedDrCount": 1,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:gray_goo",
+        "name": "Gray Goo",
+        "cr": 14,
+        "type": "construct",
+        "subtypes": [
+          "swarm"
+        ],
+        "size": "Fine",
+        "archetype": "swarm",
+        "ac": 29,
+        "acTouchGap": 0,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": true,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:chained_spirit",
+        "name": "Chained Spirit",
+        "cr": 14,
+        "type": "undead",
+        "subtypes": [
+          "incorporeal"
+        ],
+        "size": "Medium",
+        "archetype": "incorporeal",
+        "ac": 30,
+        "acTouchGap": 0,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": true,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:clockwork_nautiloid",
+        "name": "Clockwork Nautiloid",
+        "cr": 14,
+        "type": "construct",
+        "subtypes": [
+          "clockwork"
+        ],
+        "size": "Huge",
+        "archetype": "dr_martial",
+        "ac": 31,
+        "acTouchGap": 18,
+        "expectedDr": [
+          "10/adamantine and blugeoning"
+        ],
+        "extractedDrCount": 1,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": null,
+        "mismatches": [
+          "dr_and_degraded_to_or:10/adamantine and blugeoning"
+        ]
+      },
+      {
+        "id": "creature:artemis:mote_archon_swarm",
+        "name": "Mote Archon Swarm",
+        "cr": 15,
+        "type": "outsider",
+        "subtypes": [
+          "archon",
+          "extraplanar",
+          "good",
+          "lawful",
+          "swarm"
+        ],
+        "size": "Fine",
+        "archetype": "swarm",
+        "ac": 28,
+        "acTouchGap": 0,
+        "expectedDr": [
+          "10/evil"
+        ],
+        "extractedDrCount": 1,
+        "expectedEr": [
+          "fire 20"
+        ],
+        "extractedErCount": 1,
+        "swarmOk": true,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:arcanotheign",
+        "name": "Arcanotheign",
+        "cr": 15,
+        "type": "outsider",
+        "subtypes": [
+          "herald",
+          "incorporeal"
+        ],
+        "size": "Medium",
+        "archetype": "incorporeal",
+        "ac": 27,
+        "acTouchGap": 0,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [
+          "acid 30",
+          "cold 30",
+          "divine power 30 (such as from flame strike)",
+          "electricity 30",
+          "fire 30",
+          "sonic 30"
+        ],
+        "extractedErCount": 5,
+        "swarmOk": null,
+        "incorpOk": true,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:abysogh",
+        "name": "Abysogh",
+        "cr": 15,
+        "type": "humanoid",
+        "subtypes": [
+          "giant"
+        ],
+        "size": "Gargantuan",
+        "archetype": "martial_brute",
+        "ac": 29,
+        "acTouchGap": 19,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [
+          "cold 10",
+          "electricity 10"
+        ],
+        "extractedErCount": 2,
+        "swarmOk": null,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:adult_apocalypse_dragon",
+        "name": "Adult Apocalypse Dragon",
+        "cr": 16,
+        "type": "dragon",
+        "subtypes": [
+          "evil",
+          "extraplanar"
+        ],
+        "size": "Huge",
+        "archetype": "dragon_outsider",
+        "ac": 31,
+        "acTouchGap": 23,
+        "expectedDr": [
+          "5/good"
+        ],
+        "extractedDrCount": 1,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:abyss_gigas",
+        "name": "Abyss Gigas",
+        "cr": 16,
+        "type": "humanoid",
+        "subtypes": [
+          "chaotic",
+          "evil",
+          "extraplanar",
+          "giant"
+        ],
+        "size": "Gargantuan",
+        "archetype": "spellcaster",
+        "ac": 31,
+        "acTouchGap": 24,
+        "expectedDr": [
+          "3/-",
+          "10/lawful"
+        ],
+        "extractedDrCount": 2,
+        "expectedEr": [
+          "acid 10",
+          "cold 10",
+          "fire 10",
+          "sonic 10"
+        ],
+        "extractedErCount": 4,
+        "swarmOk": null,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:clockwork_dragon",
+        "name": "Clockwork Dragon",
+        "cr": 16,
+        "type": "construct",
+        "subtypes": [
+          "clockwork"
+        ],
+        "size": "Huge",
+        "archetype": "dr_martial",
+        "ac": 34,
+        "acTouchGap": 20,
+        "expectedDr": [
+          "15/adamantine"
+        ],
+        "extractedDrCount": 1,
+        "expectedEr": [
+          "fire 20"
+        ],
+        "extractedErCount": 1,
+        "swarmOk": null,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:mythic_bat_plague_swarm",
+        "name": "Mythic Bat Plague Swarm",
+        "cr": 17,
+        "type": "magical beast",
+        "subtypes": [
+          "mythic",
+          "swarm"
+        ],
+        "size": "Diminutive",
+        "archetype": "swarm",
+        "ac": 32,
+        "acTouchGap": 8,
+        "expectedDr": [
+          "10/epic"
+        ],
+        "extractedDrCount": 1,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": true,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:fluxwraith",
+        "name": "Fluxwraith",
+        "cr": 17,
+        "type": "undead",
+        "subtypes": [
+          "incorporeal"
+        ],
+        "size": "Medium",
+        "archetype": "incorporeal",
+        "ac": 26,
+        "acTouchGap": 0,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": true,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:aspidochelone",
+        "name": "Aspidochelone",
+        "cr": 17,
+        "type": "magical beast",
+        "subtypes": [
+          "aquatic"
+        ],
+        "size": "Colossal",
+        "archetype": "martial_brute",
+        "ac": 27,
+        "acTouchGap": 28,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:advodaza",
+        "name": "Advodaza",
+        "cr": 18,
+        "type": "outsider",
+        "subtypes": [
+          "devil",
+          "evil",
+          "extraplanar",
+          "lawful"
+        ],
+        "size": "Huge",
+        "archetype": "dragon_outsider",
+        "ac": 35,
+        "acTouchGap": 20,
+        "expectedDr": [
+          "10/good and silver"
+        ],
+        "extractedDrCount": 1,
+        "expectedEr": [
+          "acid 10"
+        ],
+        "extractedErCount": 1,
+        "swarmOk": null,
+        "incorpOk": null,
+        "mismatches": [
+          "dr_and_degraded_to_or:10/good and silver"
+        ]
+      },
+      {
+        "id": "creature:artemis:crime_lord",
+        "name": "Crime Lord",
+        "cr": 18,
+        "type": "humanoid",
+        "subtypes": [
+          "gnome"
+        ],
+        "size": "Small",
+        "archetype": "spellcaster",
+        "ac": 34,
+        "acTouchGap": 16,
+        "expectedDr": [
+          "5/-"
+        ],
+        "extractedDrCount": 1,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:death_dealer",
+        "name": "Death Dealer",
+        "cr": 18,
+        "type": "humanoid",
+        "subtypes": [
+          "human",
+          "orc"
+        ],
+        "size": "Medium",
+        "archetype": "dr_martial",
+        "ac": 13,
+        "acTouchGap": 3,
+        "expectedDr": [
+          "5/-"
+        ],
+        "extractedDrCount": 1,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:sturzstromer",
+        "name": "Sturzstromer",
+        "cr": 19,
+        "type": "outsider",
+        "subtypes": [
+          "earth",
+          "elemental",
+          "extraplanar",
+          "swarm"
+        ],
+        "size": "Tiny",
+        "archetype": "swarm",
+        "ac": 34,
+        "acTouchGap": 20,
+        "expectedDr": [
+          "10/-"
+        ],
+        "extractedDrCount": 1,
+        "expectedEr": [
+          "cold 30",
+          "fire 30"
+        ],
+        "extractedErCount": 2,
+        "swarmOk": true,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:ilzunae_the_gloom_widow",
+        "name": "Ilzunae, the Gloom Widow",
+        "cr": 19,
+        "type": "outsider",
+        "subtypes": [
+          "chaotic",
+          "demon",
+          "evil",
+          "extraplanar",
+          "incorporeal"
+        ],
+        "size": "Medium",
+        "archetype": "incorporeal",
+        "ac": 33,
+        "acTouchGap": 8,
+        "expectedDr": [
+          "10/cold iron or good"
+        ],
+        "extractedDrCount": 1,
+        "expectedEr": [
+          "acid 10",
+          "fire 10"
+        ],
+        "extractedErCount": 2,
+        "swarmOk": null,
+        "incorpOk": true,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:blade_lord",
+        "name": "Blade Lord",
+        "cr": 19,
+        "type": "humanoid",
+        "subtypes": [
+          "elf"
+        ],
+        "size": "Medium",
+        "archetype": "martial_brute",
+        "ac": 30,
+        "acTouchGap": 10,
+        "expectedDr": [],
+        "extractedDrCount": 0,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": null,
+        "mismatches": []
+      },
+      {
+        "id": "creature:artemis:grim_reaper",
+        "name": "Grim Reaper",
+        "cr": 20,
+        "type": "undead",
+        "subtypes": [
+          "evil",
+          "extraplanar",
+          "incorporeal"
+        ],
+        "size": "Large",
+        "archetype": "incorporeal",
+        "ac": 32,
+        "acTouchGap": 12,
+        "expectedDr": [
+          "15/cold iron and good"
+        ],
+        "extractedDrCount": 1,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": true,
+        "mismatches": [
+          "dr_and_degraded_to_or:15/cold iron and good"
+        ]
+      },
+      {
+        "id": "creature:artemis:akvan",
+        "name": "Akvan",
+        "cr": 20,
+        "type": "outsider",
+        "subtypes": [
+          "div",
+          "evil",
+          "extraplanar"
+        ],
+        "size": "Gargantuan",
+        "archetype": "dragon_outsider",
+        "ac": 38,
+        "acTouchGap": 28,
+        "expectedDr": [
+          "15/cold iron and good"
+        ],
+        "extractedDrCount": 1,
+        "expectedEr": [
+          "acid 10",
+          "electricity 10"
+        ],
+        "extractedErCount": 2,
+        "swarmOk": null,
+        "incorpOk": null,
+        "mismatches": [
+          "dr_and_degraded_to_or:15/cold iron and good"
+        ]
+      },
+      {
+        "id": "creature:artemis:euryale",
+        "name": "Euryale",
+        "cr": 20,
+        "type": "monstrous humanoid",
+        "subtypes": [],
+        "size": "Medium",
+        "archetype": "spellcaster",
+        "ac": 37,
+        "acTouchGap": 5,
+        "expectedDr": [
+          "15/good and slashing"
+        ],
+        "extractedDrCount": 1,
+        "expectedEr": [],
+        "extractedErCount": 0,
+        "swarmOk": null,
+        "incorpOk": null,
+        "mismatches": [
+          "dr_and_degraded_to_or:15/good and slashing",
+          "dr_did_not_mitigate:topDr=15,dmg30->30"
+        ]
+      }
+    ]
+  },
+  "heatmap": {
+    "topGaps": [
+      {
+        "kind": "BASIC_MONSTER_VALIDATION_WARNING",
+        "key": "WARN: use .fullIdentifier instead of .tag",
+        "label": "Runtime warning on basic monsters: WARN: use .fullIdentifier instead of .tag",
+        "severity": 2,
+        "hitCount": 15,
+        "weightedScore": 30,
+        "corpora": [
+          "corpus3a_basic_monsters"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus3a_basic_monsters",
+            "entityId": "Acolyte",
+            "detail": "count=532"
+          },
+          {
+            "corpus": "corpus3a_basic_monsters",
+            "entityId": "Battle Mage",
+            "detail": "count=456"
+          },
+          {
+            "corpus": "corpus3a_basic_monsters",
+            "entityId": "Fire Beetle",
+            "detail": "count=396"
+          },
+          {
+            "corpus": "corpus3a_basic_monsters",
+            "entityId": "Goblin Alchemist",
+            "detail": "count=546"
+          },
+          {
+            "corpus": "corpus3a_basic_monsters",
+            "entityId": "Goblin",
+            "detail": "count=532"
+          },
+          {
+            "corpus": "corpus3a_basic_monsters",
+            "entityId": "Homunculus",
+            "detail": "count=456"
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_ITEM",
+        "key": "lesser metamagic rod of extend",
+        "label": "Missing item: Lesser Metamagic Rod of Extend",
+        "severity": 2.5,
+        "hitCount": 9,
+        "weightedScore": 22.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_13_magus_shocking_scimitar",
+            "detail": "slot=slotless"
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_16_bard_support_archer",
+            "detail": "slot=slotless"
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_17_warpriest_fervor_2h",
+            "detail": "slot=slotless"
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_18_bloodrager_arcane_reach",
+            "detail": "slot=slotless"
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_25_cleric_reach_buffer",
+            "detail": "slot=slotless"
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_26_cleric_caster_channeler",
+            "detail": "slot=slotless"
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_ITEM",
+        "key": "pearl of power",
+        "label": "Missing item: Pearl of Power (1st)",
+        "severity": 2.5,
+        "hitCount": 5,
+        "weightedScore": 12.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_19_wizard_conjurer_controller",
+            "detail": "slot=slotless"
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_21_witch_slumber_hexer",
+            "detail": "slot=slotless"
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_21_witch_slumber_hexer",
+            "detail": "slot=slotless"
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_26_cleric_caster_channeler",
+            "detail": "slot=slotless"
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_27_druid_wildshape_companion",
+            "detail": "slot=slotless"
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_ITEM",
+        "key": "cracked dusty rose prism ioun stone",
+        "label": "Missing item: Cracked Dusty Rose Prism Ioun Stone",
+        "severity": 2.5,
+        "hitCount": 4,
+        "weightedScore": 10,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_19_wizard_conjurer_controller",
+            "detail": "slot=slotless"
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_22_arcanist_quick_study",
+            "detail": "slot=slotless"
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_23_usummoner_biped_eidolon",
+            "detail": "slot=slotless"
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_24_kineticist_earth_blaster",
+            "detail": "slot=slotless"
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_ITEM",
+        "key": "metamagic rod extend lesser",
+        "label": "Missing item: Metamagic Rod, Extend, Lesser",
+        "severity": 2.5,
+        "hitCount": 4,
+        "weightedScore": 10,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_19_wizard_conjurer_controller",
+            "detail": "slot=slotless"
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_21_witch_slumber_hexer",
+            "detail": "slot=slotless"
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_22_arcanist_quick_study",
+            "detail": "slot=slotless"
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_23_usummoner_biped_eidolon",
+            "detail": "slot=slotless"
+          }
+        ]
+      },
+      {
+        "kind": "BESTIARY_DR_AND_LOGIC_DROPPED",
+        "key": "15/cold iron and good",
+        "label": "Foundry v14 resistance-fields.mjs drops DR AND operator: 15/cold iron and good",
+        "severity": 5,
+        "hitCount": 2,
+        "weightedScore": 10,
+        "corpora": [
+          "corpus3b_bestiary60"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus3b_bestiary60",
+            "entityId": "Grim Reaper",
+            "detail": "extracted=15/or"
+          },
+          {
+            "corpus": "corpus3b_bestiary60",
+            "entityId": "Akvan",
+            "detail": "extracted=15/or"
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_ITEM",
+        "key": "adaptive longbow",
+        "label": "Missing item: +3 Adaptive Composite Longbow",
+        "severity": 2.5,
+        "hitCount": 3,
+        "weightedScore": 7.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_07_ranger_switch_hitter",
+            "detail": "slot=weapon"
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_08_ranger_pure_archer",
+            "detail": "slot=weapon"
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_14_inquisitor_archer_bane",
+            "detail": "slot=weapon"
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_TRAIT",
+        "key": "Fate's Favored",
+        "label": "Missing trait: Fate's Favored",
+        "severity": 2,
+        "hitCount": 3,
+        "weightedScore": 6,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_04_barbarian_invulnerable_rager",
+            "detail": ""
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_14_inquisitor_archer_bane",
+            "detail": ""
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_17_warpriest_fervor_2h",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_ITEM",
+        "key": "heavy shield",
+        "label": "Missing item: +3 Heavy Darkwood Shield",
+        "severity": 2.5,
+        "hitCount": 2,
+        "weightedScore": 5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_26_cleric_caster_channeler",
+            "detail": "slot=shield"
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_28_oracle_life_healer",
+            "detail": "slot=shield"
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_ITEM",
+        "key": "runestone of power",
+        "label": "Missing item: Runestone of Power (2nd)",
+        "severity": 2.5,
+        "hitCount": 2,
+        "weightedScore": 5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_20_sorcerer_draconic_blaster",
+            "detail": "slot=slotless"
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_23_usummoner_biped_eidolon",
+            "detail": "slot=slotless"
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_ITEM",
+        "key": "short sword",
+        "label": "Missing item: +3 Short Sword",
+        "severity": 2.5,
+        "hitCount": 2,
+        "weightedScore": 5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_10_urogue_twf_finesse",
+            "detail": "slot=weapon"
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_10_urogue_twf_finesse",
+            "detail": "slot=weapon"
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_ITEM",
+        "key": "wand of cure light wounds",
+        "label": "Missing item: Wand of Cure Light Wounds (50 charges)",
+        "severity": 2.5,
+        "hitCount": 2,
+        "weightedScore": 5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_23_usummoner_biped_eidolon",
+            "detail": "slot=slotless"
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_25_cleric_reach_buffer",
+            "detail": "slot=slotless"
+          }
+        ]
+      },
+      {
+        "kind": "BESTIARY_DR_AND_LOGIC_DROPPED",
+        "key": "10/adamantine and blugeoning",
+        "label": "Foundry v14 resistance-fields.mjs drops DR AND operator: 10/adamantine and blugeoning",
+        "severity": 5,
+        "hitCount": 1,
+        "weightedScore": 5,
+        "corpora": [
+          "corpus3b_bestiary60"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus3b_bestiary60",
+            "entityId": "Clockwork Nautiloid",
+            "detail": "extracted=10/or"
+          }
+        ]
+      },
+      {
+        "kind": "BESTIARY_DR_AND_LOGIC_DROPPED",
+        "key": "10/good and silver",
+        "label": "Foundry v14 resistance-fields.mjs drops DR AND operator: 10/good and silver",
+        "severity": 5,
+        "hitCount": 1,
+        "weightedScore": 5,
+        "corpora": [
+          "corpus3b_bestiary60"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus3b_bestiary60",
+            "entityId": "Advodaza",
+            "detail": "extracted=10/or"
+          }
+        ]
+      },
+      {
+        "kind": "BESTIARY_DR_AND_LOGIC_DROPPED",
+        "key": "15/good and slashing",
+        "label": "Foundry v14 resistance-fields.mjs drops DR AND operator: 15/good and slashing",
+        "severity": 5,
+        "hitCount": 1,
+        "weightedScore": 5,
+        "corpora": [
+          "corpus3b_bestiary60"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus3b_bestiary60",
+            "entityId": "Euryale",
+            "detail": "extracted=15/or"
+          }
+        ]
+      },
+      {
+        "kind": "BESTIARY_DR_MITIGATION_FAILED",
+        "key": "dr_15/good and slashing",
+        "label": "DR did not mitigate nonmagical slashing: 15/good and slashing",
+        "severity": 4.5,
+        "hitCount": 1,
+        "weightedScore": 4.5,
+        "corpora": [
+          "corpus3b_bestiary60"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus3b_bestiary60",
+            "entityId": "Euryale",
+            "detail": "topDr=15"
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_FEAT_PACK_DOC",
+        "key": "Accursed Hex",
+        "label": "Feat missing from pf1-next.feats pack: Accursed Hex",
+        "severity": 1.5,
+        "hitCount": 2,
+        "weightedScore": 3,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_21_witch_slumber_hexer",
+            "detail": ""
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_29_shaman_spirit_support",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_FEAT_PACK_DOC",
+        "key": "Fey Foundling",
+        "label": "Feat missing from pf1-next.feats pack: Fey Foundling",
+        "severity": 1.5,
+        "hitCount": 2,
+        "weightedScore": 3,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_05_paladin_2h_smiter",
+            "detail": ""
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_28_oracle_life_healer",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_FEAT_PACK_DOC",
+        "key": "Persistent Spell",
+        "label": "Feat missing from pf1-next.feats pack: Persistent Spell",
+        "severity": 1.5,
+        "hitCount": 2,
+        "weightedScore": 3,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_19_wizard_conjurer_controller",
+            "detail": ""
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_22_arcanist_quick_study",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_FEAT_PACK_DOC",
+        "key": "Quick Channel",
+        "label": "Feat missing from pf1-next.feats pack: Quick Channel",
+        "severity": 1.5,
+        "hitCount": 2,
+        "weightedScore": 3,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_26_cleric_caster_channeler",
+            "detail": ""
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_28_oracle_life_healer",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_FEAT_PACK_DOC",
+        "key": "Raging Vitality",
+        "label": "Feat missing from pf1-next.feats pack: Raging Vitality",
+        "severity": 1.5,
+        "hitCount": 2,
+        "weightedScore": 3,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_04_barbarian_invulnerable_rager",
+            "detail": ""
+          },
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_18_bloodrager_arcane_reach",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_FEAT_PREREQ_NODE",
+        "key": "Weapon Focus (Kinetic Blast)",
+        "label": "Feat missing from compiled_feats_prereqs: Weapon Focus (Kinetic Blast)",
+        "severity": 3,
+        "hitCount": 1,
+        "weightedScore": 3,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_24_kineticist_earth_blaster",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_ITEM",
+        "key": "bane baldric",
+        "label": "Missing item: Bane Baldric",
+        "severity": 2.5,
+        "hitCount": 1,
+        "weightedScore": 2.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_14_inquisitor_archer_bane",
+            "detail": "slot=chest"
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_ITEM",
+        "key": "boro bead x2",
+        "label": "Missing item: Boro Bead (1st-level) x2",
+        "severity": 2.5,
+        "hitCount": 1,
+        "weightedScore": 2.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_15_alchemist_standard_bomber",
+            "detail": "slot=slotless"
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_ITEM",
+        "key": "celestial armor",
+        "label": "Missing item: Celestial Armor",
+        "severity": 2.5,
+        "hitCount": 1,
+        "weightedScore": 2.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_08_ranger_pure_archer",
+            "detail": "slot=armor"
+          }
+        ]
+      },
+      {
+        "kind": "BESTIARY_ER_UNPARSED",
+        "key": "divine power 30 (such as from flame strike)",
+        "label": "Unparsed Bestiary resistance: divine power 30 (such as from flame strike)",
+        "severity": 2.5,
+        "hitCount": 1,
+        "weightedScore": 2.5,
+        "corpora": [
+          "corpus3b_bestiary60"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus3b_bestiary60",
+            "entityId": "Arcanotheign",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_ITEM",
+        "key": "druids vestment",
+        "label": "Missing item: Druid's Vestment",
+        "severity": 2.5,
+        "hitCount": 1,
+        "weightedScore": 2.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_27_druid_wildshape_companion",
+            "detail": "slot=body"
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_ITEM",
+        "key": "furious falchion",
+        "label": "Missing item: +2 Furious Falchion",
+        "severity": 2.5,
+        "hitCount": 1,
+        "weightedScore": 2.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_04_barbarian_invulnerable_rager",
+            "detail": "slot=weapon"
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_ITEM",
+        "key": "keen falchion",
+        "label": "Missing item: +2 Keen Adamantine Falchion",
+        "severity": 2.5,
+        "hitCount": 1,
+        "weightedScore": 2.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_30_hunter_pack_flanker",
+            "detail": "slot=weapon"
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_ITEM",
+        "key": "metamagic rod empower lesser",
+        "label": "Missing item: Metamagic Rod, Empower, Lesser",
+        "severity": 2.5,
+        "hitCount": 1,
+        "weightedScore": 2.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_20_sorcerer_draconic_blaster",
+            "detail": "slot=slotless"
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_ITEM",
+        "key": "metamagic rod persistent lesser",
+        "label": "Missing item: Metamagic Rod, Persistent, Lesser",
+        "severity": 2.5,
+        "hitCount": 1,
+        "weightedScore": 2.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_22_arcanist_quick_study",
+            "detail": "slot=slotless"
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_ITEM",
+        "key": "metamagic rod quicken lesser",
+        "label": "Missing item: Metamagic Rod, Quicken, Lesser",
+        "severity": 2.5,
+        "hitCount": 1,
+        "weightedScore": 2.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_19_wizard_conjurer_controller",
+            "detail": "slot=slotless"
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_ITEM",
+        "key": "metamagic rod reach lesser",
+        "label": "Missing item: Metamagic Rod, Reach, Lesser",
+        "severity": 2.5,
+        "hitCount": 1,
+        "weightedScore": 2.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_22_arcanist_quick_study",
+            "detail": "slot=slotless"
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_ITEM",
+        "key": "page of spell knowledge",
+        "label": "Missing item: Page of Spell Knowledge (1st)",
+        "severity": 2.5,
+        "hitCount": 1,
+        "weightedScore": 2.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_20_sorcerer_draconic_blaster",
+            "detail": "slot=slotless"
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_ITEM",
+        "key": "pearl of power x2",
+        "label": "Missing item: Pearl of Power (1st-level) x2",
+        "severity": 2.5,
+        "hitCount": 1,
+        "weightedScore": 2.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_17_warpriest_fervor_2h",
+            "detail": "slot=slotless"
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_ITEM",
+        "key": "pearl of power x4",
+        "label": "Missing item: Pearl of Power (1st-level) x4",
+        "severity": 2.5,
+        "hitCount": 1,
+        "weightedScore": 2.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_13_magus_shocking_scimitar",
+            "detail": "slot=slotless"
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_ITEM",
+        "key": "robe of arcane heritage",
+        "label": "Missing item: Robe of Arcane Heritage",
+        "severity": 2.5,
+        "hitCount": 1,
+        "weightedScore": 2.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_20_sorcerer_draconic_blaster",
+            "detail": "slot=body"
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_ITEM",
+        "key": "sash of the war champion",
+        "label": "Missing item: Sash of the War Champion",
+        "severity": 2.5,
+        "hitCount": 1,
+        "weightedScore": 2.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_03_fighter_sword_and_board",
+            "detail": "slot=chest"
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_ITEM",
+        "key": "wild dragonhide breastplate",
+        "label": "Missing item: +1 Wild Dragonhide Breastplate",
+        "severity": 2.5,
+        "hitCount": 1,
+        "weightedScore": 2.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_27_druid_wildshape_companion",
+            "detail": "slot=armor"
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_TRAIT",
+        "key": "Blessed Touch",
+        "label": "Missing trait: Blessed Touch",
+        "severity": 2,
+        "hitCount": 1,
+        "weightedScore": 2,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_28_oracle_life_healer",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_FEAT_PACK_DOC",
+        "key": "Accomplished Sneak Attacker",
+        "label": "Feat missing from pf1-next.feats pack: Accomplished Sneak Attacker",
+        "severity": 1.5,
+        "hitCount": 1,
+        "weightedScore": 1.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_09_slayer_twf_kukri",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_FEAT_PACK_DOC",
+        "key": "Boon Companion",
+        "label": "Feat missing from pf1-next.feats pack: Boon Companion",
+        "severity": 1.5,
+        "hitCount": 1,
+        "weightedScore": 1.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_07_ranger_switch_hitter",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_FEAT_PACK_DOC",
+        "key": "Dervish Dance",
+        "label": "Feat missing from pf1-next.feats pack: Dervish Dance",
+        "severity": 1.5,
+        "hitCount": 1,
+        "weightedScore": 1.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_13_magus_shocking_scimitar",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_FEAT_PACK_DOC",
+        "key": "Discordant Voice",
+        "label": "Feat missing from pf1-next.feats pack: Discordant Voice",
+        "severity": 1.5,
+        "hitCount": 1,
+        "weightedScore": 1.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_16_bard_support_archer",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_FEAT_PACK_DOC",
+        "key": "Divine Interference",
+        "label": "Feat missing from pf1-next.feats pack: Divine Interference",
+        "severity": 1.5,
+        "hitCount": 1,
+        "weightedScore": 1.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_25_cleric_reach_buffer",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_FEAT_PACK_DOC",
+        "key": "Dragon Style",
+        "label": "Feat missing from pf1-next.feats pack: Dragon Style",
+        "severity": 1.5,
+        "hitCount": 1,
+        "weightedScore": 1.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_11_umonk_flying_kick_striker",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_FEAT_PACK_DOC",
+        "key": "Fencing Grace",
+        "label": "Feat missing from pf1-next.feats pack: Fencing Grace",
+        "severity": 1.5,
+        "hitCount": 1,
+        "weightedScore": 1.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_12_swashbuckler_rapier",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_FEAT_PACK_DOC",
+        "key": "Greater Mercy",
+        "label": "Feat missing from pf1-next.feats pack: Greater Mercy",
+        "severity": 1.5,
+        "hitCount": 1,
+        "weightedScore": 1.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_05_paladin_2h_smiter",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_FEAT_PACK_DOC",
+        "key": "Intensified Spell",
+        "label": "Feat missing from pf1-next.feats pack: Intensified Spell",
+        "severity": 1.5,
+        "hitCount": 1,
+        "weightedScore": 1.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_13_magus_shocking_scimitar",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_FEAT_PACK_DOC",
+        "key": "Pack Flanking",
+        "label": "Feat missing from pf1-next.feats pack: Pack Flanking",
+        "severity": 1.5,
+        "hitCount": 1,
+        "weightedScore": 1.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_30_hunter_pack_flanker",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_FEAT_PACK_DOC",
+        "key": "Split Hex",
+        "label": "Feat missing from pf1-next.feats pack: Split Hex",
+        "severity": 1.5,
+        "hitCount": 1,
+        "weightedScore": 1.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_21_witch_slumber_hexer",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_FEAT_PACK_DOC",
+        "key": "Steel Soul",
+        "label": "Feat missing from pf1-next.feats pack: Steel Soul",
+        "severity": 1.5,
+        "hitCount": 1,
+        "weightedScore": 1.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_03_fighter_sword_and_board",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_FEAT_PACK_DOC",
+        "key": "Superior Summoning",
+        "label": "Feat missing from pf1-next.feats pack: Superior Summoning",
+        "severity": 1.5,
+        "hitCount": 1,
+        "weightedScore": 1.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_23_usummoner_biped_eidolon",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_FEAT_PACK_DOC",
+        "key": "Twist Away",
+        "label": "Feat missing from pf1-next.feats pack: Twist Away",
+        "severity": 1.5,
+        "hitCount": 1,
+        "weightedScore": 1.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_10_urogue_twf_finesse",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "kind": "MISSING_FEAT_PACK_DOC",
+        "key": "Weapon Focus (Kinetic Blast)",
+        "label": "Feat missing from pf1-next.feats pack: Weapon Focus (Kinetic Blast)",
+        "severity": 1.5,
+        "hitCount": 1,
+        "weightedScore": 1.5,
+        "corpora": [
+          "corpus2_standard30"
+        ],
+        "examples": [
+          {
+            "corpus": "corpus2_standard30",
+            "entityId": "std_24_kineticist_earth_blaster",
+            "detail": ""
+          }
+        ]
+      }
+    ],
+    "allGapCount": 55,
+    "byKind": {
+      "BASIC_MONSTER_VALIDATION_WARNING": 15,
+      "MISSING_ITEM": 49,
+      "BESTIARY_DR_AND_LOGIC_DROPPED": 5,
+      "MISSING_TRAIT": 4,
+      "BESTIARY_DR_MITIGATION_FAILED": 1,
+      "MISSING_FEAT_PACK_DOC": 25,
+      "MISSING_FEAT_PREREQ_NODE": 1,
+      "BESTIARY_ER_UNPARSED": 1
+    }
+  },
+  "corpusFrequency": {
+    "aasimar": 1,
+    "accelerated drinker": 3,
+    "accomplished sneak attacker": 1,
+    "accursed hex": 2,
+    "acid": 1,
+    "acrobatics": 11,
+    "adaptive longbow": 3,
+    "alchemist": 8,
+    "alchemists fire": 2,
+    "alchemy": 2,
+    "amulet of mighty fists": 3,
+    "amulet of natural armor": 32,
+    "animal": 1,
+    "appraise": 11,
+    "arcana": 11,
+    "arcane bond amulet": 1,
+    "arcane bond rapier": 1,
+    "arcane school": 2,
+    "arcanist": 1,
+    "arrow": 3,
+    "artistry": 11,
+    "attach": 1,
+    "augment summoning": 2,
+    "aura": 1,
+    "bane baldric": 1,
+    "barbarian": 1,
+    "bard": 1,
+    "bardiche": 3,
+    "belt of giant strength": 7,
+    "belt of incredible dexterity": 7,
+    "belt of mighty constitution": 7,
+    "belt of physical might": 13,
+    "bite": 3,
+    "bless": 1,
+    "blessed touch": 1,
+    "blood drain": 1,
+    "bloodrager": 1,
+    "bluff": 11,
+    "bomb": 1,
+    "bonus feat": 1,
+    "bonus languages cle": 1,
+    "boon": 2,
+    "boon companion": 2,
+    "boots of speed": 11,
+    "boots of striding and springing": 3,
+    "boro bead": 1,
+    "boro bead 1": 3,
+    "boro bead 2": 3,
+    "boro bead x2": 1,
+    "bracers of archery lesser": 1,
+    "bracers of armor": 2,
+    "brawler": 1,
+    "breastplate": 10,
+    "bred for war": 1,
+    "brew potion": 2,
+    "brooch of shielding": 1,
+    "buckler": 3,
+    "cackling hags blouse": 1,
+    "cantrips": 2,
+    "cavalier": 1,
+    "cave druid": 1,
+    "celestial armor": 1,
+    "chain shirt": 15,
+    "channel energy": 1,
+    "chaotic evil good and lawful spells": 1,
+    "charm person": 1,
+    "circling mongoose": 2,
+    "claw": 1,
+    "cleric": 5,
+    "climb": 11,
+    "cloak of resistance": 40,
+    "clustered shots": 3,
+    "color spray": 1,
+    "combat casting": 2,
+    "combat expertise": 2,
+    "combat reflexes": 7,
+    "combat style feat": 1,
+    "command": 1,
+    "composite longbow": 1,
+    "composite longbow 1 str": 1,
+    "construct": 1,
+    "construct traits": 1,
+    "corset of dire witchcraft": 1,
+    "cracked dusty rose prism ioun stone": 4,
+    "craft": 11,
+    "craft wondrous item": 2,
+    "critical focus": 2,
+    "crossbow bolt": 2,
+    "cure light wounds": 2,
+    "dagger": 4,
+    "dancing lights": 2,
+    "darkvision": 6,
+    "daze": 1,
+    "dazing touch wiz": 1,
+    "deadly aim": 5,
+    "defender of the society": 1,
+    "defenses": 3,
+    "defenses bonus feats": 1,
+    "defenses extra feats": 1,
+    "deflect arrows": 1,
+    "deft maneuvers": 1,
+    "dervish dance": 1,
+    "dervish sikke": 1,
+    "detect magic": 1,
+    "diplomacy": 11,
+    "disable device": 11,
+    "discordant voice": 1,
+    "diseased": 1,
+    "disguise": 11,
+    "distraction": 1,
+    "divine interference": 1,
+    "dodge": 7,
+    "domains": 1,
+    "double slice": 1,
+    "dragon style": 1,
+    "druid": 2,
+    "druids vestment": 1,
+    "dungeoneering": 11,
+    "dusty rose prism ioun stone": 5,
+    "dwarf": 3,
+    "efficient quiver": 2,
+    "elf": 4,
+    "elixir of shadewalking": 3,
+    "elixir of spirit sight": 3,
+    "elixir of vision": 3,
+    "empower spell": 2,
+    "enchanting smile": 1,
+    "enchantment school": 1,
+    "endurance": 2,
+    "engineering": 11,
+    "enlarge person": 1,
+    "escape artist": 11,
+    "extend spell": 2,
+    "extra arcanist exploit": 1,
+    "extra bombs": 3,
+    "extra channel": 1,
+    "extra discovery": 3,
+    "extra hex": 1,
+    "extra panache": 1,
+    "eyes of the eagle": 5,
+    "falchion": 3,
+    "fates favored": 4,
+    "favored enemy animals 2": 1,
+    "favored terrain forest": 1,
+    "fencing grace": 1,
+    "ferocity": 1,
+    "fey foundling": 2,
+    "fighter": 5,
+    "firebelly": 1,
+    "fly": 11,
+    "focused mind": 3,
+    "formula alembic": 3,
+    "formula book": 1,
+    "full plate": 6,
+    "furious falchion": 1,
+    "furious focus": 8,
+    "gauntlets of the skilled maneuver": 1,
+    "geography": 11,
+    "ghost sound": 2,
+    "gloves of dueling": 3,
+    "gloves of reconnaissance": 1,
+    "gnome": 1,
+    "goblin": 2,
+    "grease": 1,
+    "greater mercy": 1,
+    "greater shield focus": 1,
+    "greater spell focus": 5,
+    "greater spell penetration": 2,
+    "greater trip": 1,
+    "greater two weapon fighting": 2,
+    "greater weapon focus": 5,
+    "greater weapon specialization": 3,
+    "greatsword": 4,
+    "guidance": 1,
+    "guisarme": 1,
+    "gunslinger": 1,
+    "half elf": 1,
+    "half orc": 2,
+    "halfling": 1,
+    "hand of the apprentice": 1,
+    "handaxe": 1,
+    "handle animal": 11,
+    "handy haversack": 30,
+    "headband of alluring charisma": 8,
+    "headband of inspired wisdom": 11,
+    "headband of vast intelligence": 11,
+    "heal": 11,
+    "healers kit": 1,
+    "healing domain": 1,
+    "heavy crossbow": 1,
+    "heavy shield": 2,
+    "heavy steel shield": 1,
+    "heavy wooden shield": 1,
+    "hedge magician": 3,
+    "history": 11,
+    "holy symbol silver": 1,
+    "horse light combat trained": 1,
+    "human": 32,
+    "hunter": 1,
+    "improved critical": 12,
+    "improved critical polearms": 1,
+    "improved initiative": 32,
+    "improved iron will": 1,
+    "improved precise shot": 1,
+    "improved shield bash": 1,
+    "improved trip": 1,
+    "improved two weapon fighting": 3,
+    "improved vital strike": 1,
+    "indomitable faith": 24,
+    "inquisitor": 2,
+    "intensified spell": 1,
+    "intimidate": 11,
+    "invulnerable rager": 1,
+    "iron will": 17,
+    "javelin": 2,
+    "jingasa of the fortunate soldier": 1,
+    "keen falchion": 1,
+    "kineticist": 1,
+    "kineticists diadem lesser": 1,
+    "knowledge": 11,
+    "kukri": 2,
+    "lance": 1,
+    "law domain": 1,
+    "leather armor": 2,
+    "lesser metamagic rod of extend": 10,
+    "light": 1,
+    "light crossbow": 4,
+    "light sensitivity": 1,
+    "light wooden shield": 1,
+    "lightning reflexes": 3,
+    "lingering performance": 1,
+    "linguistics": 11,
+    "local": 11,
+    "longbow": 2,
+    "longspear": 1,
+    "longsword": 1,
+    "lore": 11,
+    "low light vision": 3,
+    "luminescence": 1,
+    "lunge": 6,
+    "mage armor": 1,
+    "mage hand": 1,
+    "magic missile": 1,
+    "magical beast": 1,
+    "magical lineage": 2,
+    "magus": 2,
+    "manyshot": 3,
+    "master craftsman": 2,
+    "masterwork crossbow bolt": 1,
+    "masterwork handaxe": 1,
+    "masterwork heavy crossbow": 1,
+    "masterwork light wooden shield": 1,
+    "masterwork longbow": 1,
+    "masterwork rapier": 1,
+    "masterwork studded leather armor": 1,
+    "maximize spell": 1,
+    "metamagic rod empower lesser": 1,
+    "metamagic rod extend lesser": 4,
+    "metamagic rod persistent lesser": 1,
+    "metamagic rod quicken lesser": 2,
+    "metamagic rod reach lesser": 1,
+    "mirror image": 1,
+    "mobility": 2,
+    "monk": 1,
+    "monk unchained": 2,
+    "monks robe": 2,
+    "morningstar": 2,
+    "mounted combat": 1,
+    "movement": 7,
+    "mutagen": 1,
+    "natural spell": 2,
+    "nature": 11,
+    "nobility": 11,
+    "oracle": 1,
+    "orc": 1,
+    "orisons": 1,
+    "outflank": 1,
+    "pack flanking": 1,
+    "page of spell knowledge": 1,
+    "paired opportunists": 1,
+    "paladin": 2,
+    "pearl of power": 5,
+    "pearl of power x2": 1,
+    "pearl of power x4": 1,
+    "perception": 11,
+    "perform": 11,
+    "persistent spell": 3,
+    "piranha strike": 1,
+    "planes": 11,
+    "point blank shot": 10,
+    "poison": 2,
+    "poisoners gloves": 3,
+    "potion of barkskin": 3,
+    "potion of blur": 3,
+    "potion of bulls strength": 1,
+    "potion of cure light wounds": 3,
+    "potion of cure moderate wounds": 1,
+    "potion of cure serious wounds": 3,
+    "potion of displacement": 3,
+    "potion of enlarge person": 3,
+    "potion of fly": 6,
+    "potion of good hope": 3,
+    "potion of greater magic fang": 3,
+    "potion of haste": 6,
+    "potion of heroism": 3,
+    "potion of hide from animals": 1,
+    "potion of invisibility": 3,
+    "potion of lesser restoration": 3,
+    "potion of magic vestment": 3,
+    "potion of neutralize poison remove curse": 3,
+    "potion of protection from energy": 3,
+    "potion of protection from evil": 3,
+    "potion of resist energy": 3,
+    "potion of shield of faith": 3,
+    "power attack": 18,
+    "precise shot": 8,
+    "precise strike": 1,
+    "prestidigitation": 1,
+    "profession": 11,
+    "quick channel": 2,
+    "quick draw": 2,
+    "quicken spell": 2,
+    "raging vitality": 2,
+    "ranger": 5,
+    "rapid shot": 6,
+    "rapier": 4,
+    "reactionary": 31,
+    "rebuke death": 1,
+    "religion": 11,
+    "resilient": 2,
+    "resistance": 2,
+    "ride": 11,
+    "ride by attack": 1,
+    "ring of feather falling": 1,
+    "ring of protection": 37,
+    "robe of arcane heritage": 1,
+    "rogue unchained": 1,
+    "runestone of power": 2,
+    "sacred conduit": 1,
+    "sap": 2,
+    "sash of the war champion": 1,
+    "savage charge": 1,
+    "scale mail": 1,
+    "scent": 2,
+    "scimitar": 3,
+    "scorching ray": 1,
+    "scribe scroll": 4,
+    "scroll of disguise self": 1,
+    "scroll of expeditious retreat": 1,
+    "scroll of glitterdust": 1,
+    "scroll of invisibility": 2,
+    "scroll of magic weapon": 1,
+    "scroll of mirror image": 1,
+    "scroll of obscuring mist": 2,
+    "scroll of protection from chaos": 1,
+    "scroll of protection from evil": 1,
+    "scroll of sanctuary": 1,
+    "scroll of scorching ray": 1,
+    "seeker": 1,
+    "selective channeling": 4,
+    "sense motive": 11,
+    "shaman": 1,
+    "shield": 1,
+    "shield bash": 1,
+    "shield focus": 1,
+    "shield proficiency": 1,
+    "shocking grasp": 1,
+    "short sword": 2,
+    "shortbow": 3,
+    "shortspear": 2,
+    "shortsword": 2,
+    "sipping jacket": 3,
+    "skill focus perception": 1,
+    "skilled": 1,
+    "slam": 1,
+    "slayer": 2,
+    "sleep": 1,
+    "sleight of hand": 11,
+    "smokestick": 2,
+    "sorcerer": 1,
+    "speak with animals": 1,
+    "spell focus": 9,
+    "spell like": 1,
+    "spell penetration": 11,
+    "spellbook": 2,
+    "spellbooks wiz": 2,
+    "spellcraft": 11,
+    "spirited charge": 1,
+    "split hex": 1,
+    "spontaneous casting cle": 1,
+    "spring attack": 2,
+    "spring heeled reaping": 2,
+    "spring heeled sprint": 2,
+    "spring heeled style": 2,
+    "spring loaded wrist sheaths": 3,
+    "staggered": 1,
+    "stealth": 11,
+    "steel soul": 1,
+    "step up": 1,
+    "studded leather armor": 2,
+    "summoner unchained": 1,
+    "superior summoning": 1,
+    "survival": 11,
+    "swarm attack": 1,
+    "swarm traits": 1,
+    "swashbuckler": 1,
+    "swim": 11,
+    "telepathic link": 1,
+    "throw anything": 2,
+    "thunderstone": 1,
+    "touch": 1,
+    "touch of law": 1,
+    "toughness": 24,
+    "track": 1,
+    "trip": 1,
+    "true strike": 1,
+    "twist away": 1,
+    "two weapon combat": 1,
+    "two weapon fighting": 5,
+    "undead": 2,
+    "undead traits": 2,
+    "universalist school": 1,
+    "use magic device": 11,
+    "vermin": 2,
+    "vigilante": 1,
+    "virtue": 1,
+    "vital strike": 2,
+    "vivisectionist": 3,
+    "wand of cure light wounds": 2,
+    "wand of mage armor": 1,
+    "warhammer": 2,
+    "warpriest": 2,
+    "warrior": 3,
+    "wayang spellhunter": 1,
+    "weapon familiarity": 1,
+    "weapon finesse": 2,
+    "weapon focus": 13,
+    "weapon focus falchion": 1,
+    "weapon focus handaxe": 1,
+    "weapon focus kinetic blast": 1,
+    "weapon focus polearms": 1,
+    "weapon specialization": 6,
+    "wild dragonhide breastplate": 1,
+    "wild empathy": 1,
+    "winged boots": 3,
+    "witch": 1,
+    "wizard": 6
+  }
+}
