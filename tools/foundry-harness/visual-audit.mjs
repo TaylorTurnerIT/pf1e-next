@@ -31,6 +31,7 @@ const DEFAULT_PORT = 30125;
  *   threshold: number,
  *   maxDiffPct: number,
  *   port: number,
+ *   minContrastMode: "aaa" | "aa",
  * }}
  */
 function parseArgs(argv) {
@@ -41,6 +42,7 @@ function parseArgs(argv) {
   let threshold = 0.1;
   let maxDiffPct = 0;
   let port = DEFAULT_PORT;
+  let minContrastMode = "aaa";
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -71,10 +73,17 @@ function parseArgs(argv) {
       port = Number(argv[i + 1]);
       i += 1;
     }
+    else if (arg === "--min-contrast-mode" && argv[i + 1]) {
+      minContrastMode = argv[i + 1] === "aa" ? "aa" : "aaa";
+      i += 1;
+    }
+    else if (arg.startsWith("--min-contrast-mode=")) {
+      minContrastMode = arg.slice("--min-contrast-mode=".length) === "aa" ? "aa" : "aaa";
+    }
   }
 
   if (!diffDir) diffDir = path.join(outDir, "diffs");
-  return { outDir, baselinesDir, diffDir, updateBaselines, threshold, maxDiffPct, port };
+  return { outDir, baselinesDir, diffDir, updateBaselines, threshold, maxDiffPct, port, minContrastMode };
 }
 
 /**
@@ -372,9 +381,10 @@ async function auditSurface(page, selector, surfaceName, {
   theme = "light",
   requiredSelectors = [],
   checkWindowBackdrop = true,
+  minContrastMode = "aaa",
 } = {}) {
   return page.evaluate(
-    ({ selector, surfaceName, theme, requiredSelectors, checkWindowBackdrop }) => {
+    ({ selector, surfaceName, theme, requiredSelectors, checkWindowBackdrop, minContrastMode }) => {
       const root = document.querySelector(selector);
       if (!root) {
         return {
@@ -608,6 +618,9 @@ async function auditSurface(page, selector, surfaceName, {
         }
       };
 
+      const normalContrastMin = minContrastMode === "aa" ? 4.5 : 7;
+      const largeContrastMin = minContrastMode === "aa" ? 3 : 4.5;
+
       const checkContrast = (el, textSample, fgCss, kind) => {
         const st = globalThis.getComputedStyle(el);
         const fgRaw = normalizeColor(fgCss);
@@ -617,7 +630,7 @@ async function auditSurface(page, selector, surfaceName, {
         const fg = effectiveAlpha < 0.996 ? blendOver([fgRaw[0], fgRaw[1], fgRaw[2], effectiveAlpha], bg) : fgRaw;
         const ratio = Number(contrastRatio(fg, bg).toFixed(2));
         const large = isLargeText(st);
-        const required = large ? 3 : 4.5;
+        const required = large ? largeContrastMin : normalContrastMin;
         if (ratio < required) {
           aaFailureCount += 1;
           const sel = describeEl(el);
@@ -938,7 +951,7 @@ async function auditSurface(page, selector, surfaceName, {
         const bg = getEffectiveBg(target);
         const fg = fgRaw[3] < 0.996 ? blendOver(fgRaw, bg) : fgRaw;
         const ratio = Number(contrastRatio(fg, bg).toFixed(2));
-        const required = isLargeText(st) ? 3 : 4.5;
+        const required = isLargeText(st) ? largeContrastMin : normalContrastMin;
         if (ratio < required) {
           monogramContrastFailures.push({
             selector: describeEl(frame),
@@ -1055,7 +1068,7 @@ async function auditSurface(page, selector, surfaceName, {
         failed,
       };
     },
-    { selector, surfaceName, theme, requiredSelectors, checkWindowBackdrop },
+    { selector, surfaceName, theme, requiredSelectors, checkWindowBackdrop, minContrastMode },
   );
 }
 
@@ -1191,6 +1204,7 @@ async function main() {
     outputDir: opts.outDir,
     baselinesDir: opts.baselinesDir,
     baselineMode: opts.updateBaselines ? "update" : "compare",
+    minContrastMode: opts.minContrastMode,
     threshold: opts.threshold,
     maxDiffPct: opts.maxDiffPct,
     themeChanges: [],
@@ -1628,6 +1642,7 @@ async function main() {
         theme,
         requiredSelectors,
         checkWindowBackdrop,
+        minContrastMode: opts.minContrastMode,
       });
       const diff = handleBaseline(filename, shot.outPath, opts);
       report.captures.push({ label, theme, ...shot });
@@ -2110,16 +2125,19 @@ async function main() {
       theme: "dark",
       requiredSelectors: req20,
       checkWindowBackdrop: false,
+      minContrastMode: opts.minContrastMode,
     });
     const audit20Combat = await auditSurface(page, "#combat-popout", "20-combat-hud-chat-dark(combat-popout)", {
       theme: "dark",
       requiredSelectors: ["#combat-popout .pf1-next-tracker-pill"],
       checkWindowBackdrop: true,
+      minContrastMode: opts.minContrastMode,
     });
     const audit20Strip = await auditSurface(page, ".pf1-next-turn-strip", "20-combat-hud-chat-dark(turn-start-strip)", {
       theme: "dark",
       requiredSelectors: [".pf1-next-turn-strip"],
       checkWindowBackdrop: false,
+      minContrastMode: opts.minContrastMode,
     });
     const diff20 = handleBaseline("20-combat-hud-chat-dark.png", shot20.outPath, opts);
     report.captures.push({ label: "20-combat-hud-chat-dark", theme: "dark", ...shot20 });

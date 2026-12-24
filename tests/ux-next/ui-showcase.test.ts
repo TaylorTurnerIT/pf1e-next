@@ -30,8 +30,8 @@ describe("PF1e-Next UI Design System & Visual Showcase Integrity", () => {
     }
 
     const tokensCss = fs.readFileSync(path.join(ROOT, "css/next/tokens.css"), "utf8");
-    expect(tokensCss).toContain("--pf1n-rollable: #6eb8cc");
-    expect(tokensCss).toContain("--pf1n-charname: #193f48");
+    expect(tokensCss).toContain("--pf1n-rollable: #51c9e8");
+    expect(tokensCss).toContain("--pf1n-charname: #100475");
     expect(tokensCss).not.toContain("#efe9dc");
     expect(tokensCss).not.toContain("#dca650");
   });

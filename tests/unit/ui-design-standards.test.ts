@@ -125,15 +125,23 @@ function resolveTokenColor(
   }
 
   const colorMixMatch = trimmed.match(
-    /^color-mix\(\s*in\s+srgb\s*,\s*([^,]+?)\s+([\d.]+)%\s*,\s*transparent\s*\)$/i,
+    /^color-mix\(\s*in\s+srgb\s*,\s*([^,]+?)\s+([\d.]+)%\s*,\s*(.+)\s*\)$/i,
   );
   if (colorMixMatch) {
-    if (!baseBg) {
-      throw new Error(`Cannot resolve translucent color-mix(${trimmed}) without baseBg`);
-    }
-    const fg = resolveTokenColor(tokens, colorMixMatch[1]!.trim(), baseBg, depth + 1);
+    const fgExpr = colorMixMatch[1]!.trim();
     const alpha = Number.parseFloat(colorMixMatch[2]!) / 100;
-    return compositeOver({ r: fg.r, g: fg.g, b: fg.b, a: fg.a * alpha }, baseBg);
+    const bgExpr = colorMixMatch[3]!.trim();
+    if (bgExpr.toLowerCase() === "transparent") {
+      if (!baseBg) {
+        throw new Error(`Cannot resolve translucent color-mix(${trimmed}) without baseBg`);
+      }
+      const fg = resolveTokenColor(tokens, fgExpr, baseBg, depth + 1);
+      return compositeOver({ r: fg.r, g: fg.g, b: fg.b, a: fg.a * alpha }, baseBg);
+    }
+    const bgVarMatch = bgExpr.match(/^var\(\s*(--pf1n-[a-z0-9-]+)\s*\)$/);
+    const resolvedBg = resolveTokenColor(tokens, bgVarMatch ? bgVarMatch[1]! : bgExpr, baseBg, depth + 1);
+    const fg = resolveTokenColor(tokens, fgExpr, resolvedBg, depth + 1);
+    return compositeOver({ r: fg.r, g: fg.g, b: fg.b, a: fg.a * alpha }, resolvedBg);
   }
 
   throw new Error(`Unsupported color expression for ${tokenOrValue}: ${trimmed}`);
@@ -319,8 +327,11 @@ describe("UI Design Standards: Layers, Alpha-Composited WCAG AA Tokens & Unslop 
     }
   });
 
-  it("enforces WCAG AA contrast across ALL opaque & alpha-composited tokens in light and dark themes", () => {
+  it("enforces WCAG AAA contrast, hairline bounds, zero pure black/white, and CVD separation across light and dark tokens", () => {
     const tokensCss = fs.readFileSync(TOKENS_PATH, "utf8");
+    expect(tokensCss, "tokens.css must not contain pure #000000 or #ffffff").not.toMatch(/#(?:000000|ffffff)\b/i);
+    expect(tokensCss, "tokens.css must not contain shorthand pure #000 or #fff").not.toMatch(/#(?:000|fff)\b/i);
+
     const lightTokens = parseTokenBlock(tokensCss, ":root,\n.theme-light");
     const darkTokens = parseTokenBlock(tokensCss, ".theme-dark");
 
@@ -367,13 +378,55 @@ describe("UI Design Standards: Layers, Alpha-Composited WCAG AA Tokens & Unslop 
       "--pf1n-violet",
     ] as const;
 
+    const unlinearize = (x: number): number => {
+      const clamped = Math.max(0, Math.min(1, x));
+      return (clamped <= 0.0031308 ? clamped * 12.92 : 1.055 * clamped ** (1 / 2.4) - 0.055) * 255;
+    };
+
+    const rgbToOklab = (c: RGBA): readonly [number, number, number] => {
+      const r = linearizeChannel(c.r);
+      const g = linearizeChannel(c.g);
+      const b = linearizeChannel(c.b);
+      const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+      const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+      const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+      return [
+        0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+        1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+        0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
+      ];
+    };
+
+    const oklabDistance = (c1: RGBA, c2: RGBA): number => {
+      const a = rgbToOklab(c1);
+      const b = rgbToOklab(c2);
+      return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+    };
+
+    const simCvd = (c: RGBA, kind: "deutan" | "protan" | "tritan"): RGBA => {
+      const r = linearizeChannel(c.r);
+      const g = linearizeChannel(c.g);
+      const b = linearizeChannel(c.b);
+      const m = kind === "deutan"
+        ? [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.01182, 0.04294, 0.968881]]
+        : kind === "protan"
+          ? [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]]
+          : [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.3039]];
+      return {
+        r: unlinearize(m[0]![0]! * r + m[0]![1]! * g + m[0]![2]! * b),
+        g: unlinearize(m[1]![0]! * r + m[1]![1]! * g + m[1]![2]! * b),
+        b: unlinearize(m[2]![0]! * r + m[2]![1]! * g + m[2]![2]! * b),
+        a: 1,
+      };
+    };
+
     const themes: ReadonlyArray<readonly [string, Map<string, string>]> = [
       ["light", lightTokens],
       ["dark", darkTokens],
     ];
 
     for (const [themeName, tokens] of themes) {
-      // 1. Every text/status token against every opaque surface (including whisper/blind) >= 4.5:1
+      // 1. Every text/status token against every opaque surface (including whisper/blind) >= 7.0:1 AAA
       for (const fgToken of textTokens) {
         const fg = resolveTokenColor(tokens, fgToken);
         for (const bgToken of opaqueSurfaces) {
@@ -381,12 +434,12 @@ describe("UI Design Standards: Layers, Alpha-Composited WCAG AA Tokens & Unslop 
           const ratio = wcagContrastRatio(fg, bg);
           expect(
             ratio,
-            `${themeName} ${fgToken} (${formatHex(fg)}) on ${bgToken} (${formatHex(bg)}) = ${ratio.toFixed(2)}:1 < 4.5:1`,
-          ).toBeGreaterThanOrEqual(4.5);
+            `${themeName} ${fgToken} (${formatHex(fg)}) on ${bgToken} (${formatHex(bg)}) = ${ratio.toFixed(2)}:1 < 7.0:1`,
+          ).toBeGreaterThanOrEqual(7.0);
         }
       }
 
-      // 2. ALL text/faint/status tokens against ALL translucent overlays on ALL opaque surfaces >= 4.5:1
+      // 2. ALL text/faint/status tokens against ALL translucent overlays on ALL opaque surfaces >= 7.0:1 AAA
       for (const fgToken of textTokens) {
         const fg = resolveTokenColor(tokens, fgToken);
         for (const baseBgToken of baseOverlaySurfaces) {
@@ -396,13 +449,13 @@ describe("UI Design Standards: Layers, Alpha-Composited WCAG AA Tokens & Unslop 
             const ratio = wcagContrastRatio(fg, compBg);
             expect(
               ratio,
-              `${themeName} ${fgToken} on ${overlayToken}/${baseBgToken} (${formatHex(compBg)}) = ${ratio.toFixed(2)}:1 < 4.5:1`,
-            ).toBeGreaterThanOrEqual(4.5);
+              `${themeName} ${fgToken} on ${overlayToken}/${baseBgToken} (${formatHex(compBg)}) = ${ratio.toFixed(2)}:1 < 7.0:1`,
+            ).toBeGreaterThanOrEqual(7.0);
           }
         }
       }
 
-      // 3. Semantic status text on its own alpha-composited color-mix() tinted surface >= 4.5:1
+      // 3. Semantic status text on its own alpha-composited 12% tinted surface >= 7.0:1 AAA
       const statusTintPairs: ReadonlyArray<readonly [string, string]> = [
         ["--pf1n-accent", "--pf1n-accent-surface"],
         ["--pf1n-status-ok", "--pf1n-status-ok-surface"],
@@ -411,6 +464,7 @@ describe("UI Design Standards: Layers, Alpha-Composited WCAG AA Tokens & Unslop 
         ["--pf1n-green", "--pf1n-green-surface"],
         ["--pf1n-amber", "--pf1n-amber-surface"],
         ["--pf1n-red", "--pf1n-red-surface"],
+        ["--pf1n-blue", "--pf1n-blue-surface"],
         ["--pf1n-violet", "--pf1n-violet-surface"],
       ];
       for (const [fgToken, tintToken] of statusTintPairs) {
@@ -421,24 +475,24 @@ describe("UI Design Standards: Layers, Alpha-Composited WCAG AA Tokens & Unslop 
           const ratio = wcagContrastRatio(fg, compBg);
           expect(
             ratio,
-            `${themeName} ${fgToken} on ${tintToken}/${baseBgToken} (${formatHex(compBg)}) = ${ratio.toFixed(2)}:1 < 4.5:1`,
-          ).toBeGreaterThanOrEqual(4.5);
+            `${themeName} ${fgToken} on ${tintToken}/${baseBgToken} (${formatHex(compBg)}) = ${ratio.toFixed(2)}:1 < 7.0:1`,
+          ).toBeGreaterThanOrEqual(7.0);
         }
       }
 
-      // 4. Button / header / hover / disabled contrast checks
+      // 4. Button / header / hover / disabled contrast checks >= 7.0:1 AAA
       const explicitPairs: ReadonlyArray<readonly [string, string, number]> = [
-        ["--pf1n-box-header-ink", "--pf1n-box-header-bg", 4.5],
-        ["--pf1n-charname", "--pf1n-box-header-bg", 4.5],
-        ["--pf1n-primary-ink", "--pf1n-primary", 4.5],
-        ["--pf1n-primary-ink", "--pf1n-primary-hover", 4.5],
-        ["--pf1n-accent-ink", "--pf1n-accent", 4.5],
-        ["--pf1n-accent-ink", "--pf1n-accent-hover", 4.5],
-        ["--pf1n-crimson-ink", "--pf1n-crimson", 5.5],
-        ["--pf1n-crimson-ink", "--pf1n-crimson-hover", 5.5],
-        ["--pf1n-danger-fill-ink", "--pf1n-danger-fill", 5.5],
-        ["--pf1n-danger-fill-ink", "--pf1n-danger-fill-hover", 5.5],
-        ["--pf1n-disabled-ink", "--pf1n-disabled-bg", 4.5],
+        ["--pf1n-box-header-ink", "--pf1n-box-header-bg", 7.0],
+        ["--pf1n-charname", "--pf1n-box-header-bg", 7.0],
+        ["--pf1n-primary-ink", "--pf1n-primary", 7.0],
+        ["--pf1n-primary-ink", "--pf1n-primary-hover", 7.0],
+        ["--pf1n-accent-ink", "--pf1n-accent", 7.0],
+        ["--pf1n-accent-ink", "--pf1n-accent-hover", 7.0],
+        ["--pf1n-crimson-ink", "--pf1n-crimson", 7.0],
+        ["--pf1n-crimson-ink", "--pf1n-crimson-hover", 7.0],
+        ["--pf1n-danger-fill-ink", "--pf1n-danger-fill", 7.0],
+        ["--pf1n-danger-fill-ink", "--pf1n-danger-fill-hover", 7.0],
+        ["--pf1n-disabled-ink", "--pf1n-disabled-bg", 7.0],
       ];
       for (const [fgToken, bgToken, minRatio] of explicitPairs) {
         const fg = resolveTokenColor(tokens, fgToken);
@@ -450,7 +504,7 @@ describe("UI Design Standards: Layers, Alpha-Composited WCAG AA Tokens & Unslop 
         ).toBeGreaterThanOrEqual(minRatio);
       }
 
-      // 5. Non-text control/disabled/chat boundary borders >= 3.0:1 across all opaque surfaces
+      // 5. Non-text control/disabled/chat boundary borders >= 4.5:1 across all opaque surfaces
       for (const borderToken of ["--pf1n-border-control", "--pf1n-border-strong", "--pf1n-disabled-border"] as const) {
         const fg = resolveTokenColor(tokens, borderToken);
         for (const bgToken of [...opaqueSurfaces, "--pf1n-disabled-bg"] as const) {
@@ -458,8 +512,8 @@ describe("UI Design Standards: Layers, Alpha-Composited WCAG AA Tokens & Unslop 
           const ratio = wcagContrastRatio(fg, bg);
           expect(
             ratio,
-            `${themeName} ${borderToken} (${formatHex(fg)}) on ${bgToken} (${formatHex(bg)}) = ${ratio.toFixed(2)}:1 < 3.0:1`,
-          ).toBeGreaterThanOrEqual(3.0);
+            `${themeName} ${borderToken} (${formatHex(fg)}) on ${bgToken} (${formatHex(bg)}) = ${ratio.toFixed(2)}:1 < 4.5:1`,
+          ).toBeGreaterThanOrEqual(4.5);
         }
       }
       for (const [borderToken, bgToken] of [
@@ -473,8 +527,52 @@ describe("UI Design Standards: Layers, Alpha-Composited WCAG AA Tokens & Unslop 
         const ratio = wcagContrastRatio(fg, bg);
         expect(
           ratio,
-          `${themeName} ${borderToken} (${formatHex(fg)}) on ${bgToken} (${formatHex(bg)}) = ${ratio.toFixed(2)}:1 < 3.0:1`,
-        ).toBeGreaterThanOrEqual(3.0);
+          `${themeName} ${borderToken} (${formatHex(fg)}) on ${bgToken} (${formatHex(bg)}) = ${ratio.toFixed(2)}:1 < 4.5:1`,
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+
+      // 6. Structural hairline --pf1n-border-subtle stays subtle (1.8:1–2.6:1 on canvas/surface)
+      const subtle = resolveTokenColor(tokens, "--pf1n-border-subtle");
+      for (const bgToken of ["--pf1n-bg-canvas", "--pf1n-bg-surface"] as const) {
+        const ratio = wcagContrastRatio(subtle, resolveTokenColor(tokens, bgToken));
+        expect(
+          ratio,
+          `${themeName} --pf1n-border-subtle on ${bgToken} = ${ratio.toFixed(2)}:1 outside [1.8, 2.6]`,
+        ).toBeGreaterThanOrEqual(1.8);
+        expect(
+          ratio,
+          `${themeName} --pf1n-border-subtle on ${bgToken} = ${ratio.toFixed(2)}:1 outside [1.8, 2.6]`,
+        ).toBeLessThanOrEqual(2.6);
+      }
+
+      // 7. Pairwise perceptual & simulated CVD separation across distinct category accents
+      const categoryTokens = [
+        "--pf1n-accent",
+        "--pf1n-rollable",
+        "--pf1n-status-ok",
+        "--pf1n-status-warn",
+        "--pf1n-status-danger",
+        "--pf1n-violet",
+      ] as const;
+      for (let i = 0; i < categoryTokens.length; i += 1) {
+        for (let j = i + 1; j < categoryTokens.length; j += 1) {
+          const aTok = categoryTokens[i]!;
+          const bTok = categoryTokens[j]!;
+          const a = resolveTokenColor(tokens, aTok);
+          const b = resolveTokenColor(tokens, bTok);
+          const normDist = oklabDistance(a, b);
+          expect(
+            normDist,
+            `${themeName} ${aTok} vs ${bTok} OKLab distance ${normDist.toFixed(3)} < 0.08`,
+          ).toBeGreaterThanOrEqual(0.08);
+          for (const cvd of ["deutan", "protan", "tritan"] as const) {
+            const cvdDist = oklabDistance(simCvd(a, cvd), simCvd(b, cvd));
+            expect(
+              cvdDist,
+              `${themeName} ${aTok} vs ${bTok} ${cvd} OKLab distance ${cvdDist.toFixed(3)} < 0.02`,
+            ).toBeGreaterThanOrEqual(0.02);
+          }
+        }
       }
     }
   });

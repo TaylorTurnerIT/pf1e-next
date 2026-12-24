@@ -60,17 +60,16 @@
 
 /* === css/next/tokens.css === */
 /**
- * PF1e-Next Unified Design Token System — Slate-Grey & Steel-Blue Theme
+ * PF1e-Next Unified Design Token System — WCAG AAA High-Contrast Theme
  *
- * Single calibrated WCAG AA (>= 4.5:1 text, >= 3.0:1 control boundaries) registry
- * with a strict 4-hue semantic budget on neutral slate:
- *   1. Steel-blue accent / primary (interactive)
- *   2. Green ok / healthy
- *   3. Amber warning / caution
- *   4. Crimson danger / damage / error
- * Zero yellow, orange, gold, or parchment tones. Zero duplicate light block.
- * All theme-varying aliases are explicitly re-declared inside `.theme-dark` so
- * descendant dark windows never inherit resolved light-mode computed values.
+ * Calibrated WCAG AAA (>= 7.0:1 text, >= 4.5:1 interactive control boundaries)
+ * registry with zero pure black or pure white anywhere in the file:
+ *   - Light ("Crisp Warm Paper & Deep Ink"): warm stone H=85deg
+ *   - Dark ("Deep Ink-Slate & Luminous Accents"): cool ink-slate H=245deg
+ *
+ * Dark solid fills pair luminous accents with dark canvas ink (`--pf1n-bg-canvas`),
+ * never light ink. All theme-varying aliases are explicitly re-declared inside
+ * `.theme-dark` so descendant dark windows never inherit resolved light values.
  */
 
 :root,
@@ -107,87 +106,87 @@
   --pf1n-transition-fast: 120ms cubic-bezier(0.2, 0, 0, 1);
   --pf1n-transition-med: 180ms cubic-bezier(0.2, 0, 0, 1);
 
-  /* Neutral Slate Light Surfaces */
-  --pf1n-bg-canvas: #e5e9ef;
-  --pf1n-bg-surface: #f2f5f8;
-  --pf1n-bg-elevated: #ffffff;
-  --pf1n-bg-subtle: rgba(30, 48, 66, 0.048);
-  --pf1n-bg-hover: color-mix(in srgb, var(--pf1n-accent) 9%, transparent);
-  --pf1n-bg-active: color-mix(in srgb, var(--pf1n-accent) 13%, transparent);
+  /* High-Contrast Light Surfaces ("Crisp Warm Paper & Deep Ink", H=85deg) */
+  --pf1n-bg-canvas: #ece9e4;
+  --pf1n-bg-surface: #f6f3ed;
+  --pf1n-bg-elevated: #faf7f2;
+  --pf1n-bg-subtle: rgba(22, 21, 18, 0.03);
+  --pf1n-bg-hover: color-mix(in srgb, var(--pf1n-accent) 6%, transparent);
+  --pf1n-bg-active: color-mix(in srgb, var(--pf1n-accent) 9%, transparent);
 
-  /* Chat Whisper / Blind Surfaces (neutral slate within 4-hue budget) */
-  --pf1n-whisper-bg: #e4eaf1;
-  --pf1n-whisper-border: #5f7285;
-  --pf1n-blind-bg: #e9e6ef;
-  --pf1n-blind-border: #665f7a;
+  /* Chat Whisper / Blind Surfaces */
+  --pf1n-whisper-bg: #eae6e0;
+  --pf1n-whisper-border: #625f5a;
+  --pf1n-blind-bg: #ece5ea;
+  --pf1n-blind-border: #625f5a;
 
-  /* Structural Grey/Blue Surfaces */
-  --pf1n-box-header-bg: #d7dfe8;
-  --pf1n-box-header-ink: #162430;
-  --pf1n-box-content-bg: #eaf0f5;
-  --pf1n-zebra-odd: rgba(212, 220, 230, 0.34);
-  --pf1n-zebra-even: rgba(168, 182, 198, 0.22);
-  --pf1n-charname: #193f48;
-  --pf1n-rollable: #1c4652;
-  --pf1n-rollable-hover: #14333c;
-  --pf1n-xp-bar: #5eb8d8;
-  --pf1n-encumbrance-bar: #6c8aa5;
+  /* Structural Warm Stone Surfaces */
+  --pf1n-box-header-bg: #e5e1db;
+  --pf1n-box-header-ink: #161512;
+  --pf1n-box-content-bg: #f1eee8;
+  --pf1n-zebra-odd: rgba(22, 21, 18, 0.022);
+  --pf1n-zebra-even: rgba(22, 21, 18, 0.042);
+  --pf1n-charname: #100475;
+  --pf1n-rollable: #053c59;
+  --pf1n-rollable-hover: #100475;
+  --pf1n-xp-bar: #053c59;
+  --pf1n-encumbrance-bar: #4c4a46;
 
-  /* Borders */
-  --pf1n-border-subtle: #cad3de;
-  --pf1n-border-strong: #64778a;
-  --pf1n-border-control: #64778a;
+  /* Borders (subtle hairline 1.93:1-2.11:1; control/strong >= 4.5:1) */
+  --pf1n-border-subtle: #ada9a3;
+  --pf1n-border-strong: #64615c;
+  --pf1n-border-control: #64615c;
 
-  /* Ink Hierarchy (all >= 4.5:1 across every opaque & translucent light surface) */
-  --pf1n-ink: #16202a;
-  --pf1n-ink-muted: #3a4a5a;
-  --pf1n-ink-faint: #415162;
+  /* Ink Hierarchy (all >= 7.0:1 AAA across every opaque & translucent light surface) */
+  --pf1n-ink: #161512;
+  --pf1n-ink-muted: #3d3b37;
+  --pf1n-ink-faint: #3d3b37;
 
-  /* Disabled State (contrast-safe, no opacity < 1 on text) */
-  --pf1n-disabled-bg: #dfe4ea;
-  --pf1n-disabled-ink: #465666;
-  --pf1n-disabled-border: #64778a;
+  /* Disabled State (contrast-safe >= 7.0:1 ink, >= 4.5:1 border, no opacity < 1) */
+  --pf1n-disabled-bg: #e5e1db;
+  --pf1n-disabled-ink: #42403c;
+  --pf1n-disabled-border: #615e59;
 
-  /* 1. Interactive Accent / Primary (Steel-Blue) */
-  --pf1n-primary: #2c606d;
-  --pf1n-primary-hover: #1f4954;
-  --pf1n-primary-ink: #ffffff;
-  --pf1n-primary-surface: color-mix(in srgb, var(--pf1n-primary) 12%, transparent);
+  /* 1. Interactive Accent / Primary (Deep Ultramarine) */
+  --pf1n-primary: #100475;
+  --pf1n-primary-hover: #0a0254;
+  --pf1n-primary-ink: #ece9e4;
+  --pf1n-primary-surface: color-mix(in srgb, var(--pf1n-primary) 10%, var(--pf1n-bg-elevated));
 
-  --pf1n-accent: #1d4955;
-  --pf1n-accent-hover: #153640;
-  --pf1n-accent-ink: #ffffff;
-  --pf1n-accent-surface: color-mix(in srgb, var(--pf1n-accent) 12%, transparent);
-  --pf1n-accent-border: color-mix(in srgb, var(--pf1n-accent) 48%, transparent);
+  --pf1n-accent: #100475;
+  --pf1n-accent-hover: #0a0254;
+  --pf1n-accent-ink: #ece9e4;
+  --pf1n-accent-surface: color-mix(in srgb, var(--pf1n-accent) 10%, var(--pf1n-bg-elevated));
+  --pf1n-accent-border: color-mix(in srgb, var(--pf1n-accent) 52%, transparent);
 
-  /* 2. OK / Healthy (Green) */
-  --pf1n-status-ok: #125632;
-  --pf1n-status-ok-surface: color-mix(in srgb, var(--pf1n-status-ok) 12%, transparent);
+  /* 2. OK / Healthy (Deep Forest Green) */
+  --pf1n-status-ok: #1a4216;
+  --pf1n-status-ok-surface: color-mix(in srgb, var(--pf1n-status-ok) 10%, var(--pf1n-bg-elevated));
 
-  /* 3. Warning / Caution (Amber) */
-  --pf1n-status-warn: #6d3f12;
-  --pf1n-status-warn-surface: color-mix(in srgb, var(--pf1n-status-warn) 12%, transparent);
+  /* 3. Warning / Caution (Deep Burnt Umber) */
+  --pf1n-status-warn: #5f2108;
+  --pf1n-status-warn-surface: color-mix(in srgb, var(--pf1n-status-warn) 10%, var(--pf1n-bg-elevated));
 
-  /* 4. Danger / Damage / Error (Crimson — text vs solid button fill separated) */
-  --pf1n-status-danger: #8e2020;
-  --pf1n-status-danger-surface: color-mix(in srgb, var(--pf1n-status-danger) 12%, transparent);
+  /* 4. Danger / Damage / Error (Deep Oxblood Alert) */
+  --pf1n-status-danger: #38010e;
+  --pf1n-status-danger-surface: color-mix(in srgb, var(--pf1n-status-danger) 10%, var(--pf1n-bg-elevated));
 
-  --pf1n-danger-fill: #9b2626;
-  --pf1n-danger-fill-hover: #7e1e1e;
-  --pf1n-danger-fill-ink: #ffffff;
+  --pf1n-danger-fill: #38010e;
+  --pf1n-danger-fill-hover: #240109;
+  --pf1n-danger-fill-ink: #ece9e4;
 
-  /* Neutral Metadata Alias (prevents violet overload) */
+  /* Neutral Metadata Alias */
   --pf1n-meta-ink: var(--pf1n-ink-muted);
   --pf1n-meta-surface: var(--pf1n-bg-subtle);
 
-  /* Legacy Aliases Mapped Strictly Onto 4-Hue / Neutral Budget */
+  /* Semantic & Legacy Aliases */
   --pf1n-gold: var(--pf1n-accent);
   --pf1n-gold-surface: var(--pf1n-accent-surface);
   --pf1n-gold-border: var(--pf1n-accent-border);
-  --pf1n-blue: var(--pf1n-accent);
-  --pf1n-blue-surface: var(--pf1n-accent-surface);
-  --pf1n-slate-info: var(--pf1n-accent);
-  --pf1n-slate-info-surface: var(--pf1n-accent-surface);
+  --pf1n-blue: #053c59;
+  --pf1n-blue-surface: color-mix(in srgb, var(--pf1n-blue) 10%, var(--pf1n-bg-elevated));
+  --pf1n-slate-info: #053c59;
+  --pf1n-slate-info-surface: color-mix(in srgb, var(--pf1n-slate-info) 10%, var(--pf1n-bg-elevated));
   --pf1n-green: var(--pf1n-status-ok);
   --pf1n-green-surface: var(--pf1n-status-ok-surface);
   --pf1n-amber: var(--pf1n-status-warn);
@@ -198,95 +197,95 @@
   --pf1n-crimson-hover: var(--pf1n-danger-fill-hover);
   --pf1n-crimson-ink: var(--pf1n-danger-fill-ink);
   --pf1n-crimson-surface: var(--pf1n-status-danger-surface);
-  --pf1n-violet: var(--pf1n-meta-ink);
-  --pf1n-violet-surface: var(--pf1n-meta-surface);
+  --pf1n-violet: #4f1d4a;
+  --pf1n-violet-surface: color-mix(in srgb, var(--pf1n-violet) 10%, var(--pf1n-bg-elevated));
 
-  --pf1n-shadow-sm: 0 2px 6px rgba(18, 30, 44, 0.08);
-  --pf1n-shadow-md: 0 10px 26px rgba(18, 30, 44, 0.14);
+  --pf1n-shadow-sm: 0 2px 6px rgba(22, 21, 18, 0.1);
+  --pf1n-shadow-md: 0 10px 26px rgba(22, 21, 18, 0.16);
 }
 
 .theme-dark {
-  /* Neutral Slate Dark Surfaces */
-  --pf1n-bg-canvas: #0f1318;
-  --pf1n-bg-surface: #161b22;
-  --pf1n-bg-elevated: #1d242e;
-  --pf1n-bg-subtle: rgba(148, 176, 206, 0.055);
-  --pf1n-bg-hover: color-mix(in srgb, var(--pf1n-accent) 11%, transparent);
-  --pf1n-bg-active: color-mix(in srgb, var(--pf1n-accent) 15%, transparent);
+  /* High-Contrast Dark Surfaces ("Deep Ink-Slate & Luminous Accents", H=245deg) */
+  --pf1n-bg-canvas: #060b10;
+  --pf1n-bg-surface: #0f151b;
+  --pf1n-bg-elevated: #141b23;
+  --pf1n-bg-subtle: rgba(227, 233, 238, 0.038);
+  --pf1n-bg-hover: color-mix(in srgb, var(--pf1n-accent) 6%, transparent);
+  --pf1n-bg-active: color-mix(in srgb, var(--pf1n-accent) 9%, transparent);
 
-  /* Chat Whisper / Blind Surfaces (neutral slate within 4-hue budget) */
-  --pf1n-whisper-bg: #1b222c;
-  --pf1n-whisper-border: #64788e;
-  --pf1n-blind-bg: #201f2a;
-  --pf1n-blind-border: #726a88;
+  /* Chat Whisper / Blind Surfaces */
+  --pf1n-whisper-bg: #0e161f;
+  --pf1n-whisper-border: #7c858e;
+  --pf1n-blind-bg: #13121e;
+  --pf1n-blind-border: #7c858e;
 
-  /* Structural Dark Slate-Grey / Steel-Blue Surfaces */
-  --pf1n-box-header-bg: #232c38;
-  --pf1n-box-header-ink: #dbe7f3;
-  --pf1n-box-content-bg: #1a212b;
-  --pf1n-zebra-odd: rgba(148, 176, 206, 0.04);
-  --pf1n-zebra-even: rgba(148, 176, 206, 0.095);
-  --pf1n-charname: #8fd3e6;
-  --pf1n-rollable: #6eb8cc;
-  --pf1n-rollable-hover: #a2e0f0;
-  --pf1n-xp-bar: #6eb8cc;
-  --pf1n-encumbrance-bar: #6c8aa5;
+  /* Structural Cool Ink-Slate Surfaces */
+  --pf1n-box-header-bg: #111820;
+  --pf1n-box-header-ink: #e3e9ee;
+  --pf1n-box-content-bg: #0b1117;
+  --pf1n-zebra-odd: rgba(227, 233, 238, 0.025);
+  --pf1n-zebra-even: rgba(227, 233, 238, 0.05);
+  --pf1n-charname: #f7d856;
+  --pf1n-rollable: #51c9e8;
+  --pf1n-rollable-hover: #f7d856;
+  --pf1n-xp-bar: #51c9e8;
+  --pf1n-encumbrance-bar: #767f88;
 
-  /* Borders */
-  --pf1n-border-subtle: #2a3442;
-  --pf1n-border-strong: #6c8299;
-  --pf1n-border-control: #6c8299;
+  /* Borders (subtle hairline 2.11:1-2.26:1; control/strong >= 4.5:1) */
+  --pf1n-border-subtle: #444c54;
+  --pf1n-border-strong: #7e8790;
+  --pf1n-border-control: #7e8790;
 
-  /* Ink Hierarchy (all >= 4.5:1 across every opaque & translucent dark surface) */
-  --pf1n-ink: #e6edf3;
-  --pf1n-ink-muted: #a9bdd1;
-  --pf1n-ink-faint: #9fb3c7;
+  /* Ink Hierarchy (all >= 7.0:1 AAA across every opaque & translucent dark surface) */
+  --pf1n-ink: #e3e9ee;
+  --pf1n-ink-muted: #b8c0c6;
+  --pf1n-ink-faint: #b2babf;
 
-  /* Disabled State (contrast-safe, no opacity < 1 on text) */
-  --pf1n-disabled-bg: #1a212a;
-  --pf1n-disabled-ink: #93a5b8;
-  --pf1n-disabled-border: #687d92;
+  /* Disabled State (contrast-safe >= 7.0:1 ink, >= 4.5:1 border, no opacity < 1) */
+  --pf1n-disabled-bg: #111820;
+  --pf1n-disabled-ink: #a4adb4;
+  --pf1n-disabled-border: #7c858e;
 
-  /* 1. Interactive Accent / Primary (Steel-Blue) */
-  --pf1n-primary: #235c6e;
-  --pf1n-primary-hover: #1b4b5a;
-  --pf1n-primary-ink: #f4f9fc;
-  --pf1n-primary-surface: color-mix(in srgb, var(--pf1n-accent) 15%, transparent);
+  /* 1. Interactive Accent / Primary (Luminous Gold + Dark Canvas Ink) */
+  --pf1n-primary: #f7d856;
+  --pf1n-primary-hover: #fae27a;
+  --pf1n-primary-ink: #060b10;
+  --pf1n-primary-surface: color-mix(in srgb, var(--pf1n-primary) 10%, var(--pf1n-bg-elevated));
 
-  --pf1n-accent: #7ec7db;
-  --pf1n-accent-hover: #a2e0f0;
-  --pf1n-accent-ink: #0f1318;
-  --pf1n-accent-surface: color-mix(in srgb, var(--pf1n-accent) 15%, transparent);
-  --pf1n-accent-border: color-mix(in srgb, var(--pf1n-accent) 54%, transparent);
+  --pf1n-accent: #f7d856;
+  --pf1n-accent-hover: #fae27a;
+  --pf1n-accent-ink: #060b10;
+  --pf1n-accent-surface: color-mix(in srgb, var(--pf1n-accent) 10%, var(--pf1n-bg-elevated));
+  --pf1n-accent-border: color-mix(in srgb, var(--pf1n-accent) 56%, transparent);
 
-  /* 2. OK / Healthy (Green) */
-  --pf1n-status-ok: #66db99;
-  --pf1n-status-ok-surface: color-mix(in srgb, var(--pf1n-status-ok) 15%, transparent);
+  /* 2. OK / Healthy (Luminous Mint) */
+  --pf1n-status-ok: #79cd96;
+  --pf1n-status-ok-surface: color-mix(in srgb, var(--pf1n-status-ok) 10%, var(--pf1n-bg-elevated));
 
-  /* 3. Warning / Caution (Amber) */
-  --pf1n-status-warn: #e3b874;
-  --pf1n-status-warn-surface: color-mix(in srgb, var(--pf1n-status-warn) 15%, transparent);
+  /* 3. Warning / Caution (Luminous Warm Coral) */
+  --pf1n-status-warn: #ffa87e;
+  --pf1n-status-warn-surface: color-mix(in srgb, var(--pf1n-status-warn) 10%, var(--pf1n-bg-elevated));
 
-  /* 4. Danger / Damage / Error (Crimson — text vs solid button fill separated) */
-  --pf1n-status-danger: #fa9e9e;
-  --pf1n-status-danger-surface: color-mix(in srgb, var(--pf1n-status-danger) 15%, transparent);
+  /* 4. Danger / Damage / Error (Luminous Rose Alert + Dark Canvas Ink) */
+  --pf1n-status-danger: #fcb2ca;
+  --pf1n-status-danger-surface: color-mix(in srgb, var(--pf1n-status-danger) 10%, var(--pf1n-bg-elevated));
 
-  --pf1n-danger-fill: #a83434;
-  --pf1n-danger-fill-hover: #8f2929;
-  --pf1n-danger-fill-ink: #ffffff;
+  --pf1n-danger-fill: #fcb2ca;
+  --pf1n-danger-fill-hover: #fdc7d9;
+  --pf1n-danger-fill-ink: #060b10;
 
-  /* Neutral Metadata Alias (prevents violet overload) */
+  /* Neutral Metadata Alias */
   --pf1n-meta-ink: var(--pf1n-ink-muted);
   --pf1n-meta-surface: var(--pf1n-bg-subtle);
 
-  /* Re-declare all legacy aliases in .theme-dark so computed values resolve dark */
+  /* Re-declare all semantic & legacy aliases in .theme-dark so computed values resolve dark */
   --pf1n-gold: var(--pf1n-accent);
   --pf1n-gold-surface: var(--pf1n-accent-surface);
   --pf1n-gold-border: var(--pf1n-accent-border);
-  --pf1n-blue: var(--pf1n-accent);
-  --pf1n-blue-surface: var(--pf1n-accent-surface);
-  --pf1n-slate-info: var(--pf1n-accent);
-  --pf1n-slate-info-surface: var(--pf1n-accent-surface);
+  --pf1n-blue: #51c9e8;
+  --pf1n-blue-surface: color-mix(in srgb, var(--pf1n-blue) 10%, var(--pf1n-bg-elevated));
+  --pf1n-slate-info: #51c9e8;
+  --pf1n-slate-info-surface: color-mix(in srgb, var(--pf1n-slate-info) 10%, var(--pf1n-bg-elevated));
   --pf1n-green: var(--pf1n-status-ok);
   --pf1n-green-surface: var(--pf1n-status-ok-surface);
   --pf1n-amber: var(--pf1n-status-warn);
@@ -297,11 +296,11 @@
   --pf1n-crimson-hover: var(--pf1n-danger-fill-hover);
   --pf1n-crimson-ink: var(--pf1n-danger-fill-ink);
   --pf1n-crimson-surface: var(--pf1n-status-danger-surface);
-  --pf1n-violet: var(--pf1n-meta-ink);
-  --pf1n-violet-surface: var(--pf1n-meta-surface);
+  --pf1n-violet: #bfb7fd;
+  --pf1n-violet-surface: color-mix(in srgb, var(--pf1n-violet) 10%, var(--pf1n-bg-elevated));
 
-  --pf1n-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.36);
-  --pf1n-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.52);
+  --pf1n-shadow-sm: 0 2px 10px rgba(6, 11, 16, 0.44);
+  --pf1n-shadow-md: 0 12px 32px rgba(6, 11, 16, 0.6);
 }
 
 
@@ -323,6 +322,7 @@
     --pf1-header-bg: var(--pf1n-box-header-bg);
     --pf1-header-underline: var(--pf1n-border-subtle);
     --checkbox-checked-color: var(--pf1n-primary);
+    --checkbox-checkmark-color: var(--pf1n-primary-ink);
     --input-placeholder-color: var(--pf1n-ink-muted);
     --color-border-highlight: var(--pf1n-accent);
     --color-border-highlight-alt: var(--pf1n-accent);
@@ -340,6 +340,7 @@
   input[type="checkbox"],
   input[type="radio"] {
     --checkbox-checked-color: var(--pf1n-primary);
+    --checkbox-checkmark-color: var(--pf1n-primary-ink);
   }
 
   input,
@@ -463,15 +464,43 @@
     --pf1n-chat-dark-primary: var(--pf1n-primary);
     --pf1n-chat-dark-primary-hover: var(--pf1n-primary-hover);
     --pf1n-chat-dark-primary-ink: var(--pf1n-primary-ink);
+    --pf1n-chat-dark-primary-surface: var(--pf1n-primary-surface);
     --pf1n-chat-dark-accent: var(--pf1n-accent);
+    --pf1n-chat-dark-accent-hover: var(--pf1n-accent-hover);
+    --pf1n-chat-dark-accent-ink: var(--pf1n-accent-ink);
     --pf1n-chat-dark-accent-surface: var(--pf1n-accent-surface);
     --pf1n-chat-dark-accent-border: var(--pf1n-accent-border);
+    --pf1n-chat-dark-charname: var(--pf1n-charname);
+    --pf1n-chat-dark-rollable: var(--pf1n-rollable);
+    --pf1n-chat-dark-rollable-hover: var(--pf1n-rollable-hover);
     --pf1n-chat-dark-status-ok: var(--pf1n-status-ok);
     --pf1n-chat-dark-status-ok-surface: var(--pf1n-status-ok-surface);
     --pf1n-chat-dark-status-warn: var(--pf1n-status-warn);
     --pf1n-chat-dark-status-warn-surface: var(--pf1n-status-warn-surface);
     --pf1n-chat-dark-status-danger: var(--pf1n-status-danger);
     --pf1n-chat-dark-status-danger-surface: var(--pf1n-status-danger-surface);
+    --pf1n-chat-dark-danger-fill: var(--pf1n-danger-fill);
+    --pf1n-chat-dark-danger-fill-hover: var(--pf1n-danger-fill-hover);
+    --pf1n-chat-dark-danger-fill-ink: var(--pf1n-danger-fill-ink);
+    --pf1n-chat-dark-gold: var(--pf1n-gold);
+    --pf1n-chat-dark-gold-surface: var(--pf1n-gold-surface);
+    --pf1n-chat-dark-gold-border: var(--pf1n-gold-border);
+    --pf1n-chat-dark-blue: var(--pf1n-blue);
+    --pf1n-chat-dark-blue-surface: var(--pf1n-blue-surface);
+    --pf1n-chat-dark-slate-info: var(--pf1n-slate-info);
+    --pf1n-chat-dark-slate-info-surface: var(--pf1n-slate-info-surface);
+    --pf1n-chat-dark-green: var(--pf1n-green);
+    --pf1n-chat-dark-green-surface: var(--pf1n-green-surface);
+    --pf1n-chat-dark-amber: var(--pf1n-amber);
+    --pf1n-chat-dark-amber-surface: var(--pf1n-amber-surface);
+    --pf1n-chat-dark-red: var(--pf1n-red);
+    --pf1n-chat-dark-red-surface: var(--pf1n-red-surface);
+    --pf1n-chat-dark-crimson: var(--pf1n-crimson);
+    --pf1n-chat-dark-crimson-hover: var(--pf1n-crimson-hover);
+    --pf1n-chat-dark-crimson-ink: var(--pf1n-crimson-ink);
+    --pf1n-chat-dark-crimson-surface: var(--pf1n-crimson-surface);
+    --pf1n-chat-dark-violet: var(--pf1n-violet);
+    --pf1n-chat-dark-violet-surface: var(--pf1n-violet-surface);
     --pf1n-chat-dark-meta-ink: var(--pf1n-meta-ink);
     --pf1n-chat-dark-meta-surface: var(--pf1n-meta-surface);
     --pf1n-chat-dark-whisper-bg: var(--pf1n-whisper-bg);
@@ -503,15 +532,43 @@
     --pf1n-primary: var(--pf1n-chat-dark-primary);
     --pf1n-primary-hover: var(--pf1n-chat-dark-primary-hover);
     --pf1n-primary-ink: var(--pf1n-chat-dark-primary-ink);
+    --pf1n-primary-surface: var(--pf1n-chat-dark-primary-surface);
     --pf1n-accent: var(--pf1n-chat-dark-accent);
+    --pf1n-accent-hover: var(--pf1n-chat-dark-accent-hover);
+    --pf1n-accent-ink: var(--pf1n-chat-dark-accent-ink);
     --pf1n-accent-surface: var(--pf1n-chat-dark-accent-surface);
     --pf1n-accent-border: var(--pf1n-chat-dark-accent-border);
+    --pf1n-charname: var(--pf1n-chat-dark-charname);
+    --pf1n-rollable: var(--pf1n-chat-dark-rollable);
+    --pf1n-rollable-hover: var(--pf1n-chat-dark-rollable-hover);
     --pf1n-status-ok: var(--pf1n-chat-dark-status-ok);
     --pf1n-status-ok-surface: var(--pf1n-chat-dark-status-ok-surface);
     --pf1n-status-warn: var(--pf1n-chat-dark-status-warn);
     --pf1n-status-warn-surface: var(--pf1n-chat-dark-status-warn-surface);
     --pf1n-status-danger: var(--pf1n-chat-dark-status-danger);
     --pf1n-status-danger-surface: var(--pf1n-chat-dark-status-danger-surface);
+    --pf1n-danger-fill: var(--pf1n-chat-dark-danger-fill);
+    --pf1n-danger-fill-hover: var(--pf1n-chat-dark-danger-fill-hover);
+    --pf1n-danger-fill-ink: var(--pf1n-chat-dark-danger-fill-ink);
+    --pf1n-gold: var(--pf1n-chat-dark-gold);
+    --pf1n-gold-surface: var(--pf1n-chat-dark-gold-surface);
+    --pf1n-gold-border: var(--pf1n-chat-dark-gold-border);
+    --pf1n-blue: var(--pf1n-chat-dark-blue);
+    --pf1n-blue-surface: var(--pf1n-chat-dark-blue-surface);
+    --pf1n-slate-info: var(--pf1n-chat-dark-slate-info);
+    --pf1n-slate-info-surface: var(--pf1n-chat-dark-slate-info-surface);
+    --pf1n-green: var(--pf1n-chat-dark-green);
+    --pf1n-green-surface: var(--pf1n-chat-dark-green-surface);
+    --pf1n-amber: var(--pf1n-chat-dark-amber);
+    --pf1n-amber-surface: var(--pf1n-chat-dark-amber-surface);
+    --pf1n-red: var(--pf1n-chat-dark-red);
+    --pf1n-red-surface: var(--pf1n-chat-dark-red-surface);
+    --pf1n-crimson: var(--pf1n-chat-dark-crimson);
+    --pf1n-crimson-hover: var(--pf1n-chat-dark-crimson-hover);
+    --pf1n-crimson-ink: var(--pf1n-chat-dark-crimson-ink);
+    --pf1n-crimson-surface: var(--pf1n-chat-dark-crimson-surface);
+    --pf1n-violet: var(--pf1n-chat-dark-violet);
+    --pf1n-violet-surface: var(--pf1n-chat-dark-violet-surface);
     --pf1n-meta-ink: var(--pf1n-chat-dark-meta-ink);
     --pf1n-meta-surface: var(--pf1n-chat-dark-meta-surface);
     --pf1n-whisper-bg: var(--pf1n-chat-dark-whisper-bg);
