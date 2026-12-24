@@ -11856,6 +11856,589 @@
           }
         }
       ]
+    },
+    {
+      "id": "trait:radiant_healer",
+      "name": "Radiant Healer",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "magic",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_radiant_healer",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:radiant_healer:active",
+          "label": "Radiant Healer (extend conjuration [healing] to full-round to imbue light)",
+          "sourceTag": "trait:radiant_healer",
+          "domain": "spell",
+          "option": "self:trait:radiant-healer",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Paizo PZO9479, p. 7",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:aeromantic_affinity",
+      "name": "Aeromantic Affinity",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "magic",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_aeromantic_affinity",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:aeromantic_affinity:active",
+          "label": "Aeromantic Affinity (+1 CL for air or electricity descriptor spells)",
+          "sourceTag": "trait:aeromantic_affinity",
+          "domain": "spell",
+          "option": "self:trait:aeromantic-affinity",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Paizo PZO9490, p. 29",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:red_mantis_bleeding",
+      "name": "Red Mantis Bleeding",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "combat",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_red_mantis_bleeding",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:red_mantis_bleeding:active",
+          "label": "Red Mantis Bleeding (1 bleed damage on confirmed slashing crit)",
+          "sourceTag": "trait:red_mantis_bleeding",
+          "domain": "combat",
+          "option": "self:trait:red-mantis-bleeding",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Paizo PZO9463, p. 5",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:dirty_fighter",
+      "name": "Dirty Fighter",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "combat",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_dirty_fighter",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:dirty_fighter:active",
+          "label": "Dirty Fighter (+1 trait damage when flanking, multiplied on crit)",
+          "sourceTag": "trait:dirty_fighter",
+          "domain": "combat",
+          "option": "self:trait:dirty-fighter",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Campaign, p. 52",
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "trait:dirty-fighter:damage",
+          "label": "Dirty Fighter (+1 trait damage when flanking)",
+          "sourceTag": "trait:dirty_fighter",
+          "selector": "damage",
+          "value": 1,
+          "bonusType": "trait",
+          "predicate": [
+            "self:trait:dirty-fighter"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Campaign, p. 52",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:enduring_mutagen",
+      "name": "Enduring Mutagen",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "magic",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_enduring_mutagen",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:enduring_mutagen:active",
+          "label": "Enduring Mutagen (+1 min/alchemist level mutagen duration)",
+          "sourceTag": "trait:enduring_mutagen",
+          "domain": "spell",
+          "option": "self:trait:enduring-mutagen",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Campaign, p. 57",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:kin_guardian",
+      "name": "Kin Guardian",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "combat",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_kin_guardian",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:kin_guardian:active",
+          "label": "Kin Guardian (+2 trait bonus on aid another AC for family member)",
+          "sourceTag": "trait:kin_guardian",
+          "domain": "combat",
+          "option": "self:trait:kin-guardian",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Campaign, p. 53",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:resilient_caster",
+      "name": "Resilient Caster",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "magic",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_resilient_caster",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:resilient_caster:active",
+          "label": "Resilient Caster (+1 effective CL against dispel checks)",
+          "sourceTag": "trait:resilient_caster",
+          "domain": "spell",
+          "option": "self:trait:resilient-caster",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Campaign, p. 58",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:blackjacket_weapon_flair",
+      "name": "Blackjacket Weapon Flair",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "combat",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_blackjacket_weapon_flair",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:blackjacket_weapon_flair:active",
+          "label": "Blackjacket Weapon Flair (+5 trait bonus on nat 20 maneuver with magic weapon)",
+          "sourceTag": "trait:blackjacket_weapon_flair",
+          "domain": "combat",
+          "option": "self:trait:blackjacket-weapon-flair",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Campaign",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:dormant_defense",
+      "name": "Dormant Defense",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "combat",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_dormant_defense",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:dormant_defense:active",
+          "label": "Dormant Defense (+7 sleeping Perception DC; 25% crit/sneak negation while helpless)",
+          "sourceTag": "trait:dormant_defense",
+          "domain": "combat",
+          "option": "self:trait:dormant-defense",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Paizo PZO9486, p. 4",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:hedge_magician",
+      "name": "Hedge Magician",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "magic",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_hedge_magician",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:hedge_magician:active",
+          "label": "Hedge Magician (-5% gp cost when crafting magic items)",
+          "sourceTag": "trait:hedge_magician",
+          "domain": "spell",
+          "option": "self:trait:hedge-magician",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Campaign, p. 57",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:low_blow",
+      "name": "Low Blow",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "magic",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_low_blow",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:low_blow:active",
+          "label": "Low Blow (+1 CL vs good with pain/morale-penalty spells; +1 DC if evil)",
+          "sourceTag": "trait:low_blow",
+          "domain": "spell",
+          "option": "self:trait:low-blow",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Paizo PZO9464, p. 11",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:martial_performer",
+      "name": "Martial Performer",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "combat",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_martial_performer",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:martial_performer:active",
+          "label": "Martial Performer (may take performance feats as monk bonus feats)",
+          "sourceTag": "trait:martial_performer",
+          "domain": "combat",
+          "option": "self:trait:martial-performer",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Campaign, p. 53",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:outer_dragon_blood",
+      "name": "Outer Dragon Blood",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "magic",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_outer_dragon_blood",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:outer_dragon_blood:active",
+          "label": "Outer Dragon Blood (Draconic language; outer dragon sorcerer bloodline)",
+          "sourceTag": "trait:outer_dragon_blood",
+          "domain": "spell",
+          "option": "self:trait:outer-dragon-blood",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Paizo PZO9449, p. 25",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:roving_range",
+      "name": "Roving Range",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "combat",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_roving_range",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:roving_range:active",
+          "label": "Roving Range (+5 ft range increment for non-thrown ranged weapons)",
+          "sourceTag": "trait:roving_range",
+          "domain": "combat",
+          "option": "self:trait:roving-range",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Paizo PZO9463, p. 5",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:scorned_by_magic",
+      "name": "Scorned by Magic",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "magic",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_scorned_by_magic",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:scorned_by_magic:active",
+          "label": "Scorned by Magic (-1 CL of spells/SLAs targeting you vs dispel and SR)",
+          "sourceTag": "trait:scorned_by_magic",
+          "domain": "spell",
+          "option": "self:trait:scorned-by-magic",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Paizo PZO9433, p. 20",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:shrouded_casting",
+      "name": "Shrouded Casting",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "magic",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_shrouded_casting",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:shrouded_casting:active",
+          "label": "Shrouded Casting (Eschew Materials for one chosen school of magic)",
+          "sourceTag": "trait:shrouded_casting",
+          "domain": "spell",
+          "option": "self:trait:shrouded-casting",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Pathfinder RPG Ultimate Campaign, p. 58",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:splash_attack",
+      "name": "Splash Attack",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "combat",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_splash_attack",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:splash_attack:active",
+          "label": "Splash Attack (dirty trick blind with liquid/water without provoking AoO)",
+          "sourceTag": "trait:splash_attack",
+          "domain": "combat",
+          "option": "self:trait:splash-attack",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Paizo PZO9448, p. 25",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:strong_arm_supple_wrist",
+      "name": "Strong Arm, Supple Wrist",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "combat",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_strong_arm_supple_wrist",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:strong_arm_supple_wrist:active",
+          "label": "Strong Arm, Supple Wrist (+10 ft thrown range increment after 10+ ft move, 1/rd)",
+          "sourceTag": "trait:strong_arm_supple_wrist",
+          "domain": "combat",
+          "option": "self:trait:strong-arm-supple-wrist",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Paizo PZO9299, p. 15",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:sun_blessed",
+      "name": "Sun-Blessed",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "magic",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_sun_blessed",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:sun_blessed:active",
+          "label": "Sun-Blessed (excess healing becomes temp HP up to daily cap)",
+          "sourceTag": "trait:sun_blessed",
+          "domain": "spell",
+          "option": "self:trait:sun-blessed",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Paizo PZO9449, p. 5",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:sworn_enemy",
+      "name": "Sworn Enemy",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "combat",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_sworn_enemy",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:sworn_enemy:active",
+          "label": "Sworn Enemy (+1 trait bonus on AoO vs chosen favored enemy)",
+          "sourceTag": "trait:sworn_enemy",
+          "domain": "combat",
+          "option": "self:trait:sworn-enemy",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Paizo PZO9433, p. 18",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:undergrowth_specialist",
+      "name": "Undergrowth Specialist",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "category": "combat",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_undergrowth_specialist",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:undergrowth_specialist:active",
+          "label": "Undergrowth Specialist (no Acrobatics DC increase in light undergrowth, +2 heavy)",
+          "sourceTag": "trait:undergrowth_specialist",
+          "domain": "combat",
+          "option": "self:trait:undergrowth-specialist",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Paizo PZO9486, p. 3",
+            "originalBookVerified": false
+          }
+        }
+      ]
     }
   ]
 }

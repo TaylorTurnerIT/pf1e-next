@@ -32,8 +32,8 @@ describe("Corpus-Wide Mount, No-Op, Reversibility & AMF Metamorphic Sweep", () =
     });
 
     expect(report.totalPacksLoaded).toBe(15);
-    expect(report.counts.mountedEntries).toBe(13098);
-    expect(report.counts.manifestTotalValidatedRuleElements).toBe(20057);
+    expect(report.counts.mountedEntries).toBe(13119);
+    expect(report.counts.manifestTotalValidatedRuleElements).toBe(20079);
     expect(report.counts.loadedRuleElements).toBe(report.counts.manifestTotalValidatedRuleElements);
     expect(report.counts.nestedRulesAudited).toBe(2750);
     expect(report.counts.totalPipelineRuns).toBeGreaterThan(80000);
@@ -68,14 +68,14 @@ describe("Corpus-Wide Mount, No-Op, Reversibility & AMF Metamorphic Sweep", () =
 
   it("Law 2: records exact dead-selector, silent-no-op, and contextual-gated classifications without hiding findings", () => {
     expect(report.law2SelectorsAndNoOps.uniqueFlatModifierSelectors).toBe(150);
-    expect(report.law2SelectorsAndNoOps.flatModifierSelectorInstances).toBe(9357);
+    expect(report.law2SelectorsAndNoOps.flatModifierSelectorInstances).toBe(9358);
     expect(report.law2SelectorsAndNoOps.allDeadSelectorBuckets.length).toBe(31);
     expect(report.law2SelectorsAndNoOps.selectorInstanceClassificationCounts.UNREGISTERED_OR_DEAD_SELECTOR).toBe(73);
     expect(report.law2SelectorsAndNoOps.otherRuleSelectorsChecked).toBe(223);
     expect(report.law2SelectorsAndNoOps.otherDeadSelectors).toBe(0);
     expect(report.law2SelectorsAndNoOps.deadSelectorsTop25.length).toBe(25);
     expect(report.law2SelectorsAndNoOps.silentNoOpsTop25.length).toBe(9);
-    expect(report.law2SelectorsAndNoOps.entryActivationCounts.PRODUCED_EFFECT).toBe(12082);
+    expect(report.law2SelectorsAndNoOps.entryActivationCounts.PRODUCED_EFFECT).toBe(12103);
     expect(report.law2SelectorsAndNoOps.entryActivationCounts.NON_PIPELINE_METADATA_RULE).toBe(556);
     expect(report.law2SelectorsAndNoOps.entryActivationCounts.SILENT_NOOP_WHEN_ACTIVE).toBe(9);
     const totalClassified =

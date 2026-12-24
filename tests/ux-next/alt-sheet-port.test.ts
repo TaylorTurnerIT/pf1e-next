@@ -223,8 +223,12 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
       path.join(ROOT, "module/applications/actor/alt-settings.mjs"),
       "utf8",
     );
+    const altCharSheetSrc = fs.readFileSync(
+      path.join(ROOT, "module/applications/actor/alt-character-sheet.mjs"),
+      "utf8",
+    );
 
-    const combinedHandlersSrc = `${mixinSrc}\n${baseCharSrc}\n${actorSheetSrc}\n${settingsSrc}`;
+    const combinedHandlersSrc = `${mixinSrc}\n${baseCharSrc}\n${actorSheetSrc}\n${settingsSrc}\n${altCharSheetSrc}`;
     const builtInActions = new Set(["tab"]);
     const missing: string[] = [];
 

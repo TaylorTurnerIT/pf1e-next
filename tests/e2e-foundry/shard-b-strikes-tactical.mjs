@@ -280,16 +280,23 @@ export async function runShardB(port = 30102) {
         await waitMs(80);
         const dlgElev = new pf1.applications.actor.AltAttackDialogPF({ actor: hero, strikeId: swordItem.id, mode: "single" });
         await dlgElev.render({ force: true });
-        for (let i = 0; i < 20 && !dlgElev.element; i += 1) {
-          await waitMs(40);
+        let ctxElev = null;
+        let overrideBtn = null;
+        let didRerenderElev = false;
+        for (let i = 0; i < 25; i += 1) {
+          ctxElev = await dlgElev._prepareContext();
+          overrideBtn = dlgElev.element?.querySelector('[data-action="toggleSituational"][data-field="manualRangeOverride"]') ?? null;
+          if (ctxElev.tactical?.noMeleeEnemyInReach === true && Boolean(overrideBtn)) break;
+          if (!didRerenderElev && ctxElev.tactical?.noMeleeEnemyInReach === true && !overrideBtn) {
+            await dlgElev.render({ force: true });
+            didRerenderElev = true;
+          }
+          await waitMs(50);
         }
-        await waitMs(80);
-        const ctxElev = await dlgElev._prepareContext();
         assertTrue(
           "spatial.elevation_25ft_blocks_melee",
-          ctxElev.tactical.noMeleeEnemyInReach === true && ctxElev.canRoll === false,
+          ctxElev?.tactical?.noMeleeEnemyInReach === true && ctxElev?.canRoll === false,
         );
-        const overrideBtn = dlgElev.element?.querySelector('[data-action="toggleSituational"][data-field="manualRangeOverride"]');
         assertTrue("spatial.manual_override_present", Boolean(overrideBtn));
         await dlgElev.close();
 

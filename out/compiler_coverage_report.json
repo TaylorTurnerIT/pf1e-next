@@ -5,7 +5,7 @@
   "irTotalRecords": 20484,
   "original_book_verified": false,
   "validationGate": {
-    "totalRuleElementsValidated": 20057,
+    "totalRuleElementsValidated": 20079,
     "invalidRuleElements": 0,
     "danglingLegacyPf1Uuids": 0,
     "ruleElementCountsByKey": {
@@ -15,12 +15,12 @@
       "ChoiceSet": 104,
       "CriticalSpec": 31,
       "DamageDice": 162,
-      "FlatModifier": 7623,
+      "FlatModifier": 7624,
       "GrantItem": 681,
       "MetamagicModifier": 109,
       "PolymorphForm": 124,
       "ResistanceDR": 861,
-      "RollOption": 7375,
+      "RollOption": 7396,
       "SpellEffectLink": 2600,
       "StatReplacement": 30
     }
@@ -174,7 +174,7 @@
     "traitsAndRacialTraits": {
       "totalIrTraits": 1986,
       "totalFoundryTraits": 1983,
-      "compiledTraits": 1563,
+      "compiledTraits": 1584,
       "traitsAutomationPct": 76.85,
       "totalIrRacialTraits": 1523,
       "totalFoundryRacialTraits": 1642,
@@ -347,12 +347,12 @@
     "compiled_companions_rhd_ue.json": 1524480,
     "compiled_equipment_catalog.json": 2093668,
     "compiled_feats_prereqs.json": 902305,
-    "compiled_item_rules.json": 2435593,
+    "compiled_item_rules.json": 2435865,
     "compiled_monster_catalog.json": 392483,
     "compiled_mythic_tech.json": 305252,
     "compiled_races_catalog.json": 94418,
     "compiled_spell_effect_links.json": 1767817,
-    "compiled_trait_rules.json": 1256828,
+    "compiled_trait_rules.json": 1268789,
     "curated_consumables.json": 77779,
     "curated_spell_buffs.json": 201682,
     "eitr_2021_overrides.json": 41182,

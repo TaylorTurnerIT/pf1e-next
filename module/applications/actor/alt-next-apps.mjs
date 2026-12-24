@@ -72,10 +72,18 @@ import {
   setAbilityScores,
   setBuilderStep,
   setCharacterIdentity,
+  setDrawbackCount,
+  setFavoredPrestigeClass,
   setFeatBrowserFilter,
+  setPrestigeCastingTarget,
+  setPrestigeClassLevel,
+  setPrestigiousSpellcasterCount,
   setRulesetVariant,
+  setUseFractionalBaseBonuses,
+  toggleAlternateRacialTrait,
   toggleArchetype,
   toggleBuilderSpell,
+  toggleCharacterTrait,
   unpickFeat,
 } from "../../ux-next/apps/character-builder.ts";
 import {
@@ -501,6 +509,25 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
         : {}),
       ...(savedPlan?.raceId ? { raceId: savedPlan.raceId } : {}),
       ...(savedPlan?.racialAbilityBonus ? { racialAbilityBonus: savedPlan.racialAbilityBonus } : {}),
+      ...(Array.isArray(savedPlan?.selectedAlternateRacialTraitIds)
+        ? { selectedAlternateRacialTraitIds: savedPlan.selectedAlternateRacialTraitIds }
+        : {}),
+      ...(Array.isArray(savedPlan?.selectedCharacterTraitIds)
+        ? { selectedCharacterTraitIds: savedPlan.selectedCharacterTraitIds }
+        : {}),
+      ...(typeof savedPlan?.drawbackCount === "number" ? { drawbackCount: savedPlan.drawbackCount } : {}),
+      ...(savedPlan?.prestigeClassLevels && typeof savedPlan.prestigeClassLevels === "object"
+        ? { prestigeClassLevels: savedPlan.prestigeClassLevels }
+        : {}),
+      ...(savedPlan?.prestigeCastingTargets && typeof savedPlan.prestigeCastingTargets === "object"
+        ? { prestigeCastingTargets: savedPlan.prestigeCastingTargets }
+        : {}),
+      ...(typeof savedPlan?.favoredPrestigeClassId === "string" || savedPlan?.favoredPrestigeClassId === null
+        ? { favoredPrestigeClassId: savedPlan.favoredPrestigeClassId }
+        : {}),
+      ...(typeof savedPlan?.prestigiousSpellcasterCount === "number"
+        ? { prestigiousSpellcasterCount: savedPlan.prestigiousSpellcasterCount }
+        : {}),
       ...(savedPlan?.roleOverride ? { roleOverride: savedPlan.roleOverride } : {}),
       primaryClassTag,
       ...(effectiveClassLevels ? { classLevels: effectiveClassLevels } : {}),
@@ -536,6 +563,14 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
       setRulesetVariant: AltBuilderAppPF.#onSetRulesetVariant,
       selectRace: AltBuilderAppPF.#onSelectRace,
       selectRacialAbility: AltBuilderAppPF.#onSelectRacialAbility,
+      toggleAlternateRacialTrait: AltBuilderAppPF.#onToggleAlternateRacialTrait,
+      toggleCharacterTrait: AltBuilderAppPF.#onToggleCharacterTrait,
+      setDrawbackCount: AltBuilderAppPF.#onSetDrawbackCount,
+      toggleFractionalBaseBonuses: AltBuilderAppPF.#onToggleFractionalBaseBonuses,
+      setPrestigeClassLevel: AltBuilderAppPF.#onSetPrestigeClassLevel,
+      setPrestigeCastingTarget: AltBuilderAppPF.#onSetPrestigeCastingTarget,
+      setFavoredPrestigeClass: AltBuilderAppPF.#onSetFavoredPrestigeClass,
+      setPrestigiousSpellcasterCount: AltBuilderAppPF.#onSetPrestigiousSpellcasterCount,
       selectAlignment: AltBuilderAppPF.#onSelectAlignment,
       selectRole: AltBuilderAppPF.#onSelectRole,
       selectClass: AltBuilderAppPF.#onSelectClass,
@@ -674,6 +709,55 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
         }
       }, { signal });
     }
+
+    for (const selectEl of root.querySelectorAll('select[data-action="setPrestigeCastingTarget"]')) {
+      selectEl.addEventListener("change", (ev) => {
+        const el = ev.currentTarget;
+        const prestigeId = el.dataset?.prestigeId;
+        if (!prestigeId) return;
+        const slot = el.dataset?.targetSlot;
+        if (slot === "arcane" || slot === "divine") {
+          const panel = el.closest?.("[data-prestige-id]") ?? root;
+          const arcVal = panel.querySelector?.(`select[data-prestige-id="${prestigeId}"][data-target-slot="arcane"]`)?.value ?? "";
+          const divVal = panel.querySelector?.(`select[data-prestige-id="${prestigeId}"][data-target-slot="divine"]`)?.value ?? "";
+          const combined = [arcVal, divVal].filter(Boolean).join(",");
+          this.#state = setPrestigeCastingTarget(this.#state, prestigeId, combined);
+        }
+        else {
+          this.#state = setPrestigeCastingTarget(this.#state, prestigeId, el.value ?? "");
+        }
+        this.render({ force: false });
+      }, { signal });
+    }
+
+    const drawbackInput = root.querySelector('input[name="drawbackCount"]');
+    if (drawbackInput) {
+      drawbackInput.addEventListener("change", (ev) => {
+        const val = Number(ev.currentTarget.value ?? 0);
+        this.#state = setDrawbackCount(this.#state, Number.isFinite(val) ? val : 0);
+        this.render({ force: false });
+      }, { signal });
+    }
+
+    const traitSearchInput = root.querySelector('input[name="traitSearch"]');
+    if (traitSearchInput) {
+      traitSearchInput.addEventListener("input", (ev) => {
+        const query = String(ev.currentTarget.value ?? "").trim().toLowerCase();
+        for (const groupEl of root.querySelectorAll('[data-section="character-traits"] .pf1b-trait-group')) {
+          let matchCount = 0;
+          for (const itemEl of groupEl.querySelectorAll(".pf1b-trait-item")) {
+            const label = String(itemEl.dataset?.traitName ?? itemEl.textContent ?? "").toLowerCase();
+            const matched = query.length === 0 || label.includes(query);
+            itemEl.hidden = !matched;
+            if (matched) matchCount += 1;
+          }
+          groupEl.hidden = query.length > 0 && matchCount === 0;
+          if (query.length > 0 && matchCount > 0 && "open" in groupEl) {
+            groupEl.open = true;
+          }
+        }
+      }, { signal });
+    }
   }
 
   _onClose(options) {
@@ -719,6 +803,121 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
     const ability = target.dataset?.ability;
     if (!ability) return;
     this.#state = selectRace(this.#state, this.#state.raceId, { flexibleAbility: ability });
+    this.render({ force: false });
+  }
+
+  static #onToggleAlternateRacialTrait(_event, target) {
+    const traitId = target.dataset?.traitId;
+    if (!traitId) return;
+    this.#state = toggleAlternateRacialTrait(this.#state, traitId);
+    this.render({ force: false });
+  }
+
+  static #onToggleCharacterTrait(_event, target) {
+    const traitId = target.dataset?.traitId;
+    if (!traitId) return;
+    this.#state = toggleCharacterTrait(this.#state, traitId);
+    this.render({ force: false });
+  }
+
+  static #onSetDrawbackCount(_event, target) {
+    const rawCount = target.dataset?.count;
+    const rawDelta = target.dataset?.delta;
+    if (rawCount === undefined) {
+      if (rawDelta === undefined) {
+        if (target.value === undefined) return;
+        const next = Number(target.value);
+        this.#state = setDrawbackCount(this.#state, Number.isFinite(next) ? next : 0);
+      }
+      else {
+        const delta = Number(rawDelta);
+        if (!Number.isFinite(delta) || delta === 0) return;
+        const current = Number(this.#state.drawbackCount ?? 0);
+        this.#state = setDrawbackCount(this.#state, Math.max(0, Math.min(2, current + Math.trunc(delta))));
+      }
+    }
+    else {
+      const next = Number(rawCount);
+      this.#state = setDrawbackCount(this.#state, Number.isFinite(next) ? next : 0);
+    }
+    this.render({ force: false });
+  }
+
+  static #onToggleFractionalBaseBonuses() {
+    this.#state = setUseFractionalBaseBonuses(this.#state, !this.#state.useFractionalBaseBonuses);
+    this.render({ force: false });
+  }
+
+  static #onSetPrestigeClassLevel(_event, target) {
+    const prestigeId = target.dataset?.prestigeId;
+    if (!prestigeId) return;
+    const current = Number(this.#state.prestigeClassLevels?.[prestigeId] ?? 0);
+    let nextLevel;
+    if (target.dataset?.level === undefined) {
+      if (target.dataset?.delta === undefined) {
+        return;
+      }
+      const delta = Number(target.dataset.delta);
+      if (!Number.isFinite(delta) || delta === 0) return;
+      nextLevel = current + Math.trunc(delta);
+    }
+    else {
+      nextLevel = Number(target.dataset.level);
+    }
+    this.#state = setPrestigeClassLevel(this.#state, prestigeId, Math.max(0, nextLevel));
+    this.render({ force: false });
+  }
+
+  static #onSetPrestigeCastingTarget(event, target) {
+    if (target?.tagName === "SELECT" && event?.type === "click") return;
+    const prestigeId = target.dataset?.prestigeId;
+    if (!prestigeId) return;
+    const slot = target.dataset?.targetSlot;
+    if (slot === "arcane" || slot === "divine") {
+      const root = this.element;
+      const panel = target.closest?.("[data-prestige-id]") ?? root;
+      const arcVal = slot === "arcane"
+        ? (target.value ?? target.dataset?.targetClass ?? "")
+        : (panel?.querySelector?.(`select[data-prestige-id="${prestigeId}"][data-target-slot="arcane"]`)?.value ?? "");
+      const divVal = slot === "divine"
+        ? (target.value ?? target.dataset?.targetClass ?? "")
+        : (panel?.querySelector?.(`select[data-prestige-id="${prestigeId}"][data-target-slot="divine"]`)?.value ?? "");
+      const combined = [arcVal, divVal].filter(Boolean).join(",");
+      this.#state = setPrestigeCastingTarget(this.#state, prestigeId, combined);
+    }
+    else {
+      const targetClass = target.dataset?.targetClass ?? target.value ?? "";
+      this.#state = setPrestigeCastingTarget(this.#state, prestigeId, String(targetClass));
+    }
+    this.render({ force: false });
+  }
+
+  static #onSetFavoredPrestigeClass(_event, target) {
+    const prestigeId = target.dataset?.prestigeId ?? "";
+    if (prestigeId) {
+      const next = this.#state.favoredPrestigeClassId === prestigeId ? null : prestigeId;
+      this.#state = setFavoredPrestigeClass(this.#state, next);
+    }
+    else {
+      this.#state = setFavoredPrestigeClass(this.#state, null);
+    }
+    this.render({ force: false });
+  }
+
+  static #onSetPrestigiousSpellcasterCount(_event, target) {
+    if (target.dataset?.count === undefined) {
+      if (target.dataset?.delta === undefined) {
+        return;
+      }
+      const delta = Number(target.dataset.delta);
+      if (!Number.isFinite(delta) || delta === 0) return;
+      const current = Number(this.#state.prestigiousSpellcasterCount ?? 0);
+      this.#state = setPrestigiousSpellcasterCount(this.#state, Math.max(0, current + Math.trunc(delta)));
+    }
+    else {
+      const next = Number(target.dataset.count);
+      this.#state = setPrestigiousSpellcasterCount(this.#state, Number.isFinite(next) ? next : 0);
+    }
     this.render({ force: false });
   }
 
@@ -869,6 +1068,13 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
           raceId: result.raceId,
           raceName: result.raceName,
           racialAbilityBonus: this.#state.racialAbilityBonus ?? null,
+          selectedAlternateRacialTraitIds: [...(this.#state.selectedAlternateRacialTraitIds ?? [])],
+          selectedCharacterTraitIds: [...(this.#state.selectedCharacterTraitIds ?? [])],
+          drawbackCount: this.#state.drawbackCount ?? 0,
+          prestigeClassLevels: { ...this.#state.prestigeClassLevels },
+          prestigeCastingTargets: { ...this.#state.prestigeCastingTargets },
+          favoredPrestigeClassId: this.#state.favoredPrestigeClassId ?? null,
+          prestigiousSpellcasterCount: this.#state.prestigiousSpellcasterCount ?? 0,
           roleOverride: this.#state.roleOverride ?? null,
           classLevels: { ...this.#state.classLevels },
           activeArchetypeIds: [...this.#state.activeArchetypeIds],
@@ -935,6 +1141,101 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
             `archetypes synced (${s.archetypesSuppressed} replaced, ${s.archetypesDelayed} delayed, ${s.archetypesCreated} granted)`,
           );
         }
+
+        // Materialize selected Alternate Racial Traits & Character Traits as real embedded items when missing.
+        const selectedArtIds = this.#state.selectedAlternateRacialTraitIds ?? [];
+        const selectedTraitIds = this.#state.selectedCharacterTraitIds ?? [];
+        if (
+          (selectedArtIds.length > 0 || selectedTraitIds.length > 0)
+          && typeof this.actor.createEmbeddedDocuments === "function"
+        ) {
+          const ruleIndex = getDefaultCompiledRuleIndex();
+          const existingItems = Array.from(this.actor.items ?? []);
+          const existingSourceIds = new Set(
+            existingItems
+              .map((i) => String(i?.getFlag?.("pf1-next", "sourceId") ?? i?.flags?.["pf1-next"]?.sourceId ?? "").toLowerCase())
+              .filter(Boolean),
+          );
+          const existingFeatNames = new Set(
+            existingItems
+              .filter((i) => i?.type === "feat")
+              .map((i) => String(i?.name ?? "").trim().toLowerCase())
+              .filter(Boolean),
+          );
+          const traitPayloads = [];
+
+          const allRacial = ruleIndex.getAllCompiledRacialTraits();
+          for (const rawId of selectedArtIds) {
+            const idLow = String(rawId).trim().toLowerCase();
+            if (!idLow || existingSourceIds.has(idLow)) continue;
+            const entry = allRacial.find((rt) => rt.traitId.toLowerCase() === idLow);
+            if (!entry || existingFeatNames.has(entry.name.trim().toLowerCase())) continue;
+            const payload = await resolveItemPayload({
+              kind: "feat",
+              id: entry.traitId,
+              tag: entry.traitId,
+              name: entry.name,
+              ...(entry.uuid ? { uuid: entry.uuid } : {}),
+              ...(Array.isArray(entry.rules) && entry.rules.length > 0 ? { rules: entry.rules } : {}),
+            });
+            if (payload) {
+              payload.flags = {
+                ...payload.flags,
+                "pf1-next": {
+                  ...payload.flags?.["pf1-next"],
+                  sourceId: entry.traitId,
+                  traitKind: "alternate_racial_trait",
+                },
+              };
+              traitPayloads.push(payload);
+              existingSourceIds.add(idLow);
+              existingFeatNames.add(entry.name.trim().toLowerCase());
+            }
+          }
+
+          const allTraits = ruleIndex.getAllCompiledTraits();
+          for (const rawId of selectedTraitIds) {
+            const idLow = String(rawId).trim().toLowerCase();
+            if (!idLow || existingSourceIds.has(idLow)) continue;
+            const entry = allTraits.find((tr) => tr.traitId.toLowerCase() === idLow);
+            if (!entry || existingFeatNames.has(entry.name.trim().toLowerCase())) continue;
+            const payload = await resolveItemPayload({
+              kind: "feat",
+              id: entry.traitId,
+              tag: entry.traitId,
+              name: entry.name,
+              ...(entry.uuid ? { uuid: entry.uuid } : {}),
+              ...(Array.isArray(entry.rules) && entry.rules.length > 0 ? { rules: entry.rules } : {}),
+            });
+            if (payload) {
+              payload.flags = {
+                ...payload.flags,
+                "pf1-next": {
+                  ...payload.flags?.["pf1-next"],
+                  sourceId: entry.traitId,
+                  traitKind: "character_trait",
+                  traitCategory: entry.category,
+                },
+              };
+              traitPayloads.push(payload);
+              existingSourceIds.add(idLow);
+              existingFeatNames.add(entry.name.trim().toLowerCase());
+            }
+          }
+
+          if (traitPayloads.length > 0) {
+            await this.actor.createEmbeddedDocuments("Item", traitPayloads);
+            details.push(`${traitPayloads.length} trait(s) added`);
+          }
+        }
+        if (this.#state.useFractionalBaseBonuses) {
+          details.push("fractional BAB/saves enabled (PU p. 96)");
+        }
+        const prestigeCount = Object.values(this.#state.prestigeClassLevels ?? {}).filter((v) => Number(v) > 0).length;
+        if (prestigeCount > 0) {
+          details.push(`${prestigeCount} prestige class(es) saved`);
+        }
+
         const summaryNote = details.length > 0 ? details.join(", ") : "base abilities & build plan synced";
         ui.notifications?.info?.(
           `Saved ${result.name}'s build plan (${result.alignment}; ${summaryNote}).`,

@@ -45,6 +45,7 @@ export * from "./apps/metamagic-drawer";
 export * from "./apps/build-inspector";
 export * from "./apps/party-monitor";
 export * from "./apps/character-builder";
+export * from "./apps/subsystems-hub";
 export * from "./apps/content-resolver";
 export * from "./apps/actor-builder-commit-service";
 export * from "./apps/feat-spotlight";

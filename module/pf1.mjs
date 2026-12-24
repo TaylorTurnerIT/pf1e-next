@@ -64,6 +64,7 @@ import { registerPartyMonitorUI } from "./applications/ux-next/alt-party-monitor
 import { registerMigrationWorkbenchUI } from "./applications/ux-next/alt-migration-workbench-app.mjs";
 import { registerResourceHistoryUI } from "./applications/ux-next/alt-resource-history-app.mjs";
 import { registerPolymorphUI } from "./applications/ux-next/alt-polymorph-app.mjs";
+import { registerSubsystemsHubUI } from "./applications/ux-next/alt-subsystems-hub-app.mjs";
 import { registerAutoApplyBridge } from "./ux-next/chat/foundry-auto-apply-bridge.mjs";
 
 const pf1eNext = Object.freeze({
@@ -319,6 +320,7 @@ Hooks.once("init", function pf1Init() {
   pf1.applications.resourceHistoryUI = registerResourceHistoryUI();
   pf1.applications.autoApplyBridge = registerAutoApplyBridge(globalThis);
   pf1.applications.polymorphUI = registerPolymorphUI();
+  pf1.applications.subsystemsHubUI = registerSubsystemsHubUI();
   pf1.applications.disbeliefTrackerLauncher = pf1eNextFigmentBridge.attachDisbeliefTrackerLauncher(
     () => (pf1.applications.disbeliefTrackerState ??= pf1eNextCombat.createFigmentManagerState()),
   );

@@ -605,7 +605,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
     );
     expect(manifest.counts.classAbilitiesCount).toBe(2478);
     expect(manifest.counts.classAbilitySubfolderCount).toBe(474);
-    expect(manifest.counts.curatedOverridesApplied).toBe(309);
+    expect(manifest.counts.curatedOverridesApplied).toBe(330);
     expect(manifest.counts.racesCatalogCount).toBe(80);
     expect(manifest.counts.coreRacesCount).toBe(7);
     expect(manifest.counts.otherRacesCount).toBe(73);
@@ -619,8 +619,8 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
     expect(manifest.counts.curatedMonsterTemplates).toBe(44);
     expect(manifest.counts.curatedMonsterAbilities).toBe(64);
     expect(manifest.counts.curatedMonsterOverlayRules).toBe(268);
-    expect(manifest.counts.totalValidatedRuleElements).toBe(20057);
-    expect(coverageReport.validationGate.totalRuleElementsValidated).toBe(20057);
+    expect(manifest.counts.totalValidatedRuleElements).toBe(20079);
+    expect(coverageReport.validationGate.totalRuleElementsValidated).toBe(20079);
     expect(manifest.files[COMPILED_PACK_FILENAMES.racesCatalog]?.bytes).toBeGreaterThan(0);
     expect(manifest.files[COMPILED_PACK_FILENAMES.racesCatalog]?.sha256).toMatch(/^[0-9a-f]{64}$/);
     expect(manifest.files[COMPILED_PACK_FILENAMES.mythicTech]?.bytes).toBeGreaterThan(0);

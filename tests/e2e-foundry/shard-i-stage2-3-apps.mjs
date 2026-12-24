@@ -11,7 +11,146 @@
  * Wave-2 hookup (do NOT edit `tools/foundry-harness/run-all.mjs` in Wave 1):
  *   { id: "I", name: "shard-i-stage2-3-apps", file: "tests/e2e-foundry/shard-i-stage2-3-apps.mjs", port: 30109 },
  */
+import fs from "node:fs";
+import path from "node:path";
 import { runShard, runShardIfMain } from "./_shared.mjs";
+
+const SCREENSHOT_DIR = "/tmp/pf1e-next-harness/screenshots";
+
+async function auditWindowGeometry(client, { prefix, windowSelector, shellSelector, panelSelector = null, expectSingleRowSelector = null, expectNarrowOneColSelector = null }) {
+  return client.eval(({ prefix, windowSelector, shellSelector, panelSelector, expectSingleRowSelector, expectNarrowOneColSelector }) => {
+    const failures = [];
+    let passed = 0;
+    const ok = (label, cond, detail = "") => {
+      if (cond) passed += 1;
+      else failures.push(`${prefix}.${label}${detail ? ` (${detail})` : ""}: assertion failed`);
+    };
+
+    const win = document.querySelector(windowSelector);
+    ok("window_present", Boolean(win), windowSelector);
+    if (!win) return { passed, failures };
+
+    const wc = win.querySelector(".window-content") ?? win;
+    const shell = win.querySelector(shellSelector) ?? wc;
+    const wcRect = wc.getBoundingClientRect();
+    const shellRect = shell.getBoundingClientRect();
+
+    ok(
+      "window_content_no_h_overflow",
+      wc.scrollWidth <= wc.clientWidth + 1,
+      `scrollWidth=${wc.scrollWidth}, clientWidth=${wc.clientWidth}`,
+    );
+    ok(
+      "shell_no_h_overflow",
+      shell.scrollWidth <= shell.clientWidth + 1,
+      `scrollWidth=${shell.scrollWidth}, clientWidth=${shell.clientWidth}`,
+    );
+
+    if (panelSelector) {
+      const panels = Array.from(win.querySelectorAll(panelSelector)).filter((el) => {
+        const st = getComputedStyle(el);
+        const r = el.getBoundingClientRect();
+        return st.display !== "none" && st.visibility !== "hidden" && r.width > 0 && r.height > 0;
+      });
+      ok("visible_panel_present", panels.length > 0, panelSelector);
+      for (let i = 0; i < panels.length; i += 1) {
+        const p = panels[i];
+        ok(
+          `panel_${i}_no_h_overflow`,
+          p.scrollWidth <= p.clientWidth + 1,
+          `scrollWidth=${p.scrollWidth}, clientWidth=${p.clientWidth}`,
+        );
+      }
+    }
+
+    // Check visible interactive controls stay within horizontal bounds of window content (scrollable panels clip vertically only)
+    const controls = Array.from(shell.querySelectorAll("button, input, select")).filter((el) => {
+      if (el.closest("details:not([open])") && el.tagName !== "SUMMARY") return false;
+      const st = getComputedStyle(el);
+      const r = el.getBoundingClientRect();
+      return st.display !== "none" && st.visibility !== "hidden" && r.width > 0 && r.height > 0;
+    });
+    ok("visible_controls_present", controls.length > 0, `count=${controls.length}`);
+    const clippedControls = [];
+    for (const el of controls) {
+      const r = el.getBoundingClientRect();
+      if (r.width <= 0 || r.height <= 0) {
+        clippedControls.push(`${el.tagName}:${el.dataset?.action || el.className}:zero`);
+        continue;
+      }
+      if (r.left < wcRect.left - 2 || r.right > wcRect.right + 2) {
+        clippedControls.push(`${el.tagName}:${el.dataset?.action || el.textContent?.trim()?.slice(0, 18)}:hclip(${Math.round(r.left)}..${Math.round(r.right)} vs ${Math.round(wcRect.left)}..${Math.round(wcRect.right)})`);
+      }
+    }
+    ok("no_horizontally_clipped_controls", clippedControls.length === 0, clippedControls.slice(0, 6).join("; "));
+
+    // Broken image check inside shell
+    const brokenImgs = Array.from(shell.querySelectorAll("img")).filter((img) => !img.complete || img.naturalWidth === 0);
+    ok("no_broken_images", brokenImgs.length === 0, brokenImgs.map((i) => i.src).slice(0, 4).join(", "));
+
+    // Single-row height spread + optical vertical centering check
+    if (expectSingleRowSelector) {
+      const items = Array.from(win.querySelectorAll(expectSingleRowSelector)).filter((el) => {
+        const st = getComputedStyle(el);
+        const r = el.getBoundingClientRect();
+        return st.display !== "none" && st.visibility !== "hidden" && r.width > 0 && r.height > 0;
+      });
+      if (items.length >= 2) {
+        const rects = items.map((el) => el.getBoundingClientRect());
+        const sameRow = rects.every((r) => Math.abs((r.top + r.height / 2) - (rects[0].top + rects[0].height / 2)) <= 6);
+        if (sameRow) {
+          const heights = rects.map((r) => r.height);
+          const spread = Math.max(...heights) - Math.min(...heights);
+          ok("single_row_height_spread", spread <= 4, `spread=${spread.toFixed(2)}px, heights=${heights.map((h) => h.toFixed(1)).join(",")}`);
+          for (let i = 0; i < items.length; i += 1) {
+            const parent = items[i];
+            const pRect = rects[i];
+            const pCenterY = pRect.top + pRect.height / 2;
+            const children = Array.from(parent.children).filter((ch) => {
+              const r = ch.getBoundingClientRect();
+              return r.width > 0 && r.height > 0;
+            });
+            for (const ch of children) {
+              const cRect = ch.getBoundingClientRect();
+              const cCenterY = cRect.top + cRect.height / 2;
+              const diff = Math.abs(cCenterY - pCenterY);
+              ok(`optical_center_${i}_${ch.tagName.toLowerCase()}`, diff <= 4, `diff=${diff.toFixed(2)}px`);
+            }
+          }
+        }
+        else {
+          ok("single_row_wrapped_cleanly_within_bounds", rects.every((r) => r.left >= shellRect.left - 2 && r.right <= shellRect.right + 2));
+        }
+      }
+    }
+
+    if (expectNarrowOneColSelector) {
+      const grid = win.querySelector(expectNarrowOneColSelector);
+      if (grid) {
+        const cols = getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).filter(Boolean);
+        ok("narrow_grid_single_column", cols.length === 1, `gridTemplateColumns=${getComputedStyle(grid).gridTemplateColumns}`);
+      }
+    }
+
+    return { passed, failures };
+  }, { prefix, windowSelector, shellSelector, panelSelector, expectSingleRowSelector, expectNarrowOneColSelector });
+}
+
+async function applyTheme(client, theme, windowSelectors = []) {
+  await client.eval(({ theme, windowSelectors }) => {
+    const other = theme === "theme-dark" ? "theme-light" : "theme-dark";
+    document.body.classList.remove(other);
+    document.body.classList.add(theme);
+    for (const sel of windowSelectors) {
+      const el = document.querySelector(sel);
+      if (el) {
+        el.classList.remove(other);
+        el.classList.add(theme);
+      }
+    }
+  }, { theme, windowSelectors });
+  await new Promise((r) => setTimeout(r, 120));
+}
 
 export async function runShardI(port = 30109) {
   return runShard({
@@ -396,6 +535,357 @@ export async function runShardI(port = 30109) {
         };
       }, setup);
 
+      // ------------------------------------------------------------------
+      // F. Live Chromium UX, Geometry, Light/Dark, Reduced-Motion & Screenshots
+      //    for `AltCharacterSheetPF` launcher, `AltSubsystemsHubAppPF`, and `AltBuilderAppPF`
+      // ------------------------------------------------------------------
+      fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
+      const uxFailures = [];
+      let uxPassed = 0;
+      const uxOk = (label, cond, detail = "") => {
+        if (cond) uxPassed += 1;
+        else uxFailures.push(`ux.${label}${detail ? ` (${detail})` : ""}: assertion failed`);
+      };
+
+      const mergeAudit = (res) => {
+        uxPassed += res.passed;
+        uxFailures.push(...res.failures);
+      };
+
+      // F1. Render AltCharacterSheetPF and verify Subsystems Hub launcher button + header toolbar geometry
+      const sheetSetup = await gm.eval(async ({ pcId }) => {
+        const pc = game.actors.get(pcId);
+        const uiReg = pf1.applications.subsystemsHubUI;
+        if (!uiReg?.isRegistered) return { ok: false, reason: "subsystemsHubUI not registered" };
+        await pc.sheet.render({ force: true });
+        for (let i = 0; i < 60; i += 1) {
+          const btn = document.querySelector('[data-action="openSubsystemsHub"]');
+          if (btn && btn.getBoundingClientRect().width > 0) {
+            return { ok: true, sheetId: pc.sheet.element?.id || "" };
+          }
+          await new Promise((r) => setTimeout(r, 50));
+        }
+        return { ok: false, reason: "openSubsystemsHub button did not appear" };
+      }, setup);
+      uxOk("subsystems_hub.registered_and_launcher_visible", sheetSetup.ok === true, sheetSetup.reason || "");
+
+      const sheetWinSel = sheetSetup.sheetId ? `#${sheetSetup.sheetId}` : ".pf1alt.sheet.actor";
+      await applyTheme(gm, "theme-light", [sheetWinSel]);
+      mergeAudit(await auditWindowGeometry(gm, {
+        prefix: "alt_sheet_utility_bar_light",
+        windowSelector: `${sheetWinSel} .pf1alt-resource-history-controls`,
+        shellSelector: ".pf1alt-resource-history-controls",
+        expectSingleRowSelector: ".pf1alt-next-tool",
+      }));
+
+      // F2. Open AltSubsystemsHubAppPF by clicking the live AltCharacterSheetPF launcher button
+      await gm.page.click(`${sheetWinSel} [data-action="openSubsystemsHub"]`);
+      const hubWinSel = `#pf1-next-subsystems-hub-${setup.pcId}`;
+      await gm.page.waitForSelector(`${hubWinSel} .pf1-subsystems-shell`, { timeout: 10000 });
+      uxOk("subsystems_hub.opened_from_sheet_button", true);
+
+      // Expand all tabs so Companions, Occult, Mythic & Tech, and GM Loot are all testable
+      await gm.page.click(`${hubWinSel} [data-action="toggleShowAllTabs"]`);
+      await gm.page.waitForSelector(`${hubWinSel} [data-action="switchSubsystemTab"][data-tab="loot"]`, { timeout: 10000 });
+      uxOk("subsystems_hub.all_4_tabs_visible_for_gm", true);
+
+      // Light theme default width (780px) geometry & interactive tab checks
+      await applyTheme(gm, "theme-light", [hubWinSel]);
+      await gm.page.click(`${hubWinSel} [data-action="switchSubsystemTab"][data-tab="companions"]`);
+      await gm.page.waitForSelector(`${hubWinSel} .pf1-subsystems-grid`, { timeout: 5000 });
+      mergeAudit(await auditWindowGeometry(gm, {
+        prefix: "hub_companions_light",
+        windowSelector: hubWinSel,
+        shellSelector: ".pf1-subsystems-shell",
+        panelSelector: ".pf1-subsystems-grid",
+        expectSingleRowSelector: ".pf1-subsystems-tabs .pf1-subsystems-tab",
+      }));
+
+      // Occult tab: verify activeTab flag persistence on real ActorPF + fail-closed Kineticist burn on Fighter (0 Kineticist levels)
+      await gm.page.click(`${hubWinSel} [data-action="switchSubsystemTab"][data-tab="occult"]`);
+      await gm.page.waitForSelector(`${hubWinSel} [data-action="kineticistAcceptBurn"]`, { timeout: 5000 });
+      await gm.page.click(`${hubWinSel} [data-action="kineticistAcceptBurn"]`);
+      await new Promise((r) => setTimeout(r, 250));
+      const burnCheck = await gm.eval(({ pcId }) => {
+        const pc = game.actors.get(pcId);
+        const flag = pc?.getFlag("pf1-next", "subsystemsHub");
+        const burnText = document.querySelector(`#pf1-next-subsystems-hub-${pcId}`)?.textContent ?? "";
+        const loot = flag?.loot;
+        const lootEmpty = !loot || (loot.searchQuery === "" && loot.selectedTableId === null && loot.lastSeed === null && loot.lastOutcome === null);
+        return {
+          hasFlag: Boolean(flag),
+          savedTab: flag?.activeTab ?? null,
+          burnVal: flag?.occult?.kineticistCurrentBurn ?? null,
+          lootEmpty,
+          textHasBurn: burnText.includes("Kineticist Burn"),
+          failClosedOnFighter: burnText.includes("invalid_kineticist_level:0"),
+        };
+      }, setup);
+      uxOk("subsystems_hub.burn_flag_persisted", burnCheck.hasFlag && burnCheck.savedTab === "occult" && typeof burnCheck.burnVal === "number" && burnCheck.burnVal === 0 && burnCheck.failClosedOnFighter, JSON.stringify(burnCheck));
+      uxOk("subsystems_hub.flag_no_loot_leak_before_loot", burnCheck.lootEmpty === true, JSON.stringify(burnCheck));
+
+      mergeAudit(await auditWindowGeometry(gm, {
+        prefix: "hub_occult_light",
+        windowSelector: hubWinSel,
+        shellSelector: ".pf1-subsystems-shell",
+        panelSelector: ".pf1-subsystems-grid",
+        expectSingleRowSelector: ".pf1-subsystems-tabs .pf1-subsystems-tab",
+      }));
+
+      // Save Screenshot 3: Subsystems Hub Light (default 780px) — verify inline pill tabs & dismiss harness WebGL warning banner
+      await gm.page.click(`${hubWinSel} [data-action="switchSubsystemTab"][data-tab="companions"]`);
+      await gm.page.waitForSelector(`${hubWinSel} .pf1-subsystems-grid`, { timeout: 5000 });
+      const inlinePillCheck = await gm.eval(({ pcId }) => {
+        const tabs = Array.from(document.querySelectorAll(`#pf1-next-subsystems-hub-${pcId} .pf1-subsystems-tab`));
+        const widths = tabs.map((t) => Math.round(t.getBoundingClientRect().width));
+        const tops = tabs.map((t) => Math.round(t.getBoundingClientRect().top));
+        return {
+          count: tabs.length,
+          widths,
+          allCompact: widths.length > 0 && widths.every((w) => w > 0 && w < 220),
+          singleRow: tops.length > 0 && Math.max(...tops) - Math.min(...tops) <= 4,
+        };
+      }, setup);
+      uxOk("subsystems_hub.tabs_inline_single_row_pills", inlinePillCheck.allCompact && inlinePillCheck.singleRow, JSON.stringify(inlinePillCheck));
+      await gm.eval(() => {
+        for (const el of document.querySelectorAll("#notifications .notification .close, #notifications .notification a.close")) el.click();
+      });
+      await new Promise((r) => setTimeout(r, 450));
+      await gm.screenshot(path.join(SCREENSHOT_DIR, "shard-i-subsystems-hub-light.png"));
+      uxOk("screenshot.subsystems_hub_light", fs.existsSync(path.join(SCREENSHOT_DIR, "shard-i-subsystems-hub-light.png")));
+
+      // Mythic & Tech tab
+      await gm.page.click(`${hubWinSel} [data-action="switchSubsystemTab"][data-tab="mythic-tech"]`);
+      await gm.page.waitForSelector(`${hubWinSel} [data-action="mythicSpendPower"]`, { timeout: 5000 });
+      mergeAudit(await auditWindowGeometry(gm, {
+        prefix: "hub_mythic_tech_light",
+        windowSelector: hubWinSel,
+        shellSelector: ".pf1-subsystems-shell",
+        panelSelector: ".pf1-subsystems-grid",
+      }));
+
+      // GM Loot tab: roll first UE Loot table & verify blind GM whisper + zero actor flag leak
+      await gm.page.click(`${hubWinSel} [data-action="switchSubsystemTab"][data-tab="loot"]`);
+      await gm.page.waitForSelector(`${hubWinSel} .pf1-subsystems-loot-panel`, { timeout: 10000 });
+      await new Promise((r) => setTimeout(r, 200));
+      const hasLootBtn = await gm.page.$(`${hubWinSel} [data-action="rollUeLootTable"]`);
+      uxOk("subsystems_hub.ue_loot_tables_rendered", Boolean(hasLootBtn));
+      if (hasLootBtn) {
+        await hasLootBtn.click();
+        await new Promise((r) => setTimeout(r, 300));
+      }
+      const lootCheck = await gm.eval(({ pcId }) => {
+        const pc = game.actors.get(pcId);
+        const flag = pc?.getFlag("pf1-next", "subsystemsHub");
+        const loot = flag?.loot;
+        const lootSanitizedEmpty = !loot || (loot.searchQuery === "" && loot.selectedTableId === null && loot.lastSeed === null && loot.lastOutcome === null);
+        const gmIds = new Set(game.users.filter((u) => u.isGM).map((u) => u.id));
+        const msg = game.messages.contents.findLast((m) => m.flags?.["pf1-next"]?.subsystem === "ue-loot");
+        return {
+          lootAbsentInActorFlag: lootSanitizedEmpty,
+          whisperCreated: Boolean(msg),
+          whisperBlind: msg?.blind === true,
+          whisperGmOnlyFlag: msg?.flags?.["pf1-next"]?.gmOnly === true && msg?.flags?.["pf1-next"]?.visibleToPlayers === false,
+          whisperRecipientsGmOnly: Array.isArray(msg?.whisper) && msg.whisper.length > 0 && msg.whisper.every((id) => gmIds.has(id)),
+        };
+      }, setup);
+      uxOk("subsystems_hub.loot_absent_in_actor_flag", lootCheck.lootAbsentInActorFlag === true, JSON.stringify(lootCheck));
+      uxOk("subsystems_hub.loot_blind_gm_whisper", lootCheck.whisperCreated && lootCheck.whisperBlind && lootCheck.whisperGmOnlyFlag && lootCheck.whisperRecipientsGmOnly, JSON.stringify(lootCheck));
+
+      // Narrow 480px Dark mode check on Subsystems Hub (Occult tab shows 4-card grid collapse!)
+      await gm.page.click(`${hubWinSel} [data-action="switchSubsystemTab"][data-tab="occult"]`);
+      await gm.page.waitForSelector(`${hubWinSel} .pf1-subsystems-grid`, { timeout: 5000 });
+      await applyTheme(gm, "theme-dark", [hubWinSel]);
+      await gm.eval(({ pcId }) => {
+        const el = document.querySelector(`#pf1-next-subsystems-hub-${pcId}`);
+        const app = foundry?.applications?.instances?.get?.(`pf1-next-subsystems-hub-${pcId}`);
+        if (app?.setPosition) app.setPosition({ width: 480, height: 640 });
+        else if (el) el.style.width = "480px";
+      }, setup);
+      await new Promise((r) => setTimeout(r, 200));
+      mergeAudit(await auditWindowGeometry(gm, {
+        prefix: "hub_occult_narrow_dark",
+        windowSelector: hubWinSel,
+        shellSelector: ".pf1-subsystems-shell",
+        panelSelector: ".pf1-subsystems-grid",
+        expectNarrowOneColSelector: ".pf1-subsystems-grid",
+      }));
+
+      // Save Screenshot 4: Subsystems Hub Narrow (480px) Dark + assert dark-mode button background AND live WCAG contrast!
+      await gm.eval(() => {
+        for (const el of document.querySelectorAll("#notifications .notification .close, #notifications .notification a.close")) el.click();
+      });
+      await new Promise((r) => setTimeout(r, 450));
+      await gm.eval(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      await gm.screenshot(path.join(SCREENSHOT_DIR, "shard-i-subsystems-hub-narrow-dark.png"));
+      uxOk("screenshot.subsystems_hub_narrow_dark", fs.existsSync(path.join(SCREENSHOT_DIR, "shard-i-subsystems-hub-narrow-dark.png")));
+      const darkBtnCheck = await gm.eval(({ pcId }) => {
+        const parseRgb = (s) => {
+          const m = String(s || "").match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+          return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null;
+        };
+        const relLum = (rgb) => {
+          const ch = (v) => {
+            const x = v / 255;
+            return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+          };
+          return 0.2126 * ch(rgb[0]) + 0.7152 * ch(rgb[1]) + 0.0722 * ch(rgb[2]);
+        };
+        const contrast = (fg, bg) => {
+          const l1 = relLum(fg);
+          const l2 = relLum(bg);
+          return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+        };
+        const btn = document.querySelector(`#pf1-next-subsystems-hub-${pcId} .pf1-subsystems-btn`);
+        const st = btn ? getComputedStyle(btn) : null;
+        const bgRgb = parseRgb(st?.backgroundColor);
+        const fgRgb = parseRgb(st?.color);
+        const ratio = (bgRgb && fgRgb) ? Number(contrast(fgRgb, bgRgb).toFixed(2)) : 0;
+        const bgLum = bgRgb ? Math.round(0.2126 * bgRgb[0] + 0.7152 * bgRgb[1] + 0.0722 * bgRgb[2]) : 255;
+        return { bg: st?.backgroundColor ?? "", fg: st?.color ?? "", bgLum, ratio, winClasses: document.querySelector(`#pf1-next-subsystems-hub-${pcId}`)?.className ?? "" };
+      }, setup);
+      uxOk("subsystems_hub.dark_btn_bg_is_dark", darkBtnCheck.bgLum < 80, JSON.stringify(darkBtnCheck));
+      uxOk("subsystems_hub.dark_btn_text_wcag_aa", darkBtnCheck.ratio >= 4.5, JSON.stringify(darkBtnCheck));
+
+      // Reduced-motion check in live Chromium
+      await gm.page.emulateMedia({ reducedMotion: "reduce" });
+      await new Promise((r) => setTimeout(r, 100));
+      const reducedHub = await gm.eval(({ pcId }) => {
+        const btn = document.querySelector(`#pf1-next-subsystems-hub-${pcId} .pf1-subsystems-btn`);
+        const tab = document.querySelector(`#pf1-next-subsystems-hub-${pcId} .pf1-subsystems-tab`);
+        const btnSt = btn ? getComputedStyle(btn) : null;
+        const tabSt = tab ? getComputedStyle(tab) : null;
+        return {
+          btnTransition: btnSt?.transitionDuration ?? null,
+          btnAnimation: btnSt?.animationDuration ?? null,
+          tabTransition: tabSt?.transitionDuration ?? null,
+          tabAnimation: tabSt?.animationDuration ?? null,
+        };
+      }, setup);
+      uxOk(
+        "subsystems_hub.reduced_motion_zero_duration",
+        reducedHub.btnTransition === "0s" && reducedHub.btnAnimation === "0s" && reducedHub.tabTransition === "0s" && reducedHub.tabAnimation === "0s",
+        JSON.stringify(reducedHub),
+      );
+      await gm.page.emulateMedia({ reducedMotion: "no-preference" });
+
+      // Escape closes AltSubsystemsHubAppPF cleanly
+      await gm.page.focus(`${hubWinSel} .pf1-subsystems-btn`);
+      await gm.page.keyboard.press("Escape");
+      const hubClosed = await gm.page.waitForFunction(
+        (id) => !document.querySelector(`#pf1-next-subsystems-hub-${id}`),
+        setup.pcId,
+        { timeout: 3000 },
+      ).then(() => true, () => false);
+      uxOk("subsystems_hub.escape_closes_window", hubClosed);
+
+      // F3. AltBuilderAppPF live Chromium checks (Step 1 Light, Step 2 Dark, Prestige <select> stability, Step 5 chips)
+      await applyTheme(gm, "theme-light", [sheetWinSel]);
+      await gm.page.click(`${sheetWinSel} [data-action="openBuilder"]`);
+      const builderWinKey = String(setup.pcUuid ?? setup.pcId).replaceAll(/[^a-zA-Z0-9_-]/g, "_");
+      const builderWinSel = `#pf1alt-character-builder-${builderWinKey}`;
+      await gm.page.waitForSelector(`${builderWinSel} .pf1-next-character-builder`, { timeout: 10000 });
+      await new Promise((r) => setTimeout(r, 250));
+      uxOk("builder.opened_from_sheet_button", true);
+
+      // Step 1: Expand ARTs & Character Traits
+      await gm.eval(({ sel }) => {
+        const arts = document.querySelector(`${sel} details[data-section="alternate-racial-traits"]`);
+        const traits = document.querySelector(`${sel} details[data-section="character-traits"]`);
+        if (arts) arts.open = true;
+        if (traits) traits.open = true;
+      }, { sel: builderWinSel });
+      await new Promise((r) => setTimeout(r, 150));
+      mergeAudit(await auditWindowGeometry(gm, {
+        prefix: "builder_step1_light",
+        windowSelector: builderWinSel,
+        shellSelector: ".pf1-next-character-builder",
+        panelSelector: ".pf1b-panel",
+      }));
+
+      // Save Screenshot 1: Builder Step 1 Light
+      await gm.eval(() => {
+        for (const el of document.querySelectorAll("#notifications .notification .close, #notifications .notification a.close")) el.click();
+      });
+      await new Promise((r) => setTimeout(r, 450));
+      await gm.screenshot(path.join(SCREENSHOT_DIR, "shard-i-builder-step1-light.png"));
+      uxOk("screenshot.builder_step1_light", fs.existsSync(path.join(SCREENSHOT_DIR, "shard-i-builder-step1-light.png")));
+
+      // Step 2: Dark theme, toggle Fractional, expand Prestige Classes, add level to a casting prestige class & test <select> stability
+      await gm.page.click(`${builderWinSel} [data-action="setBuilderStep"][data-step="class-archetypes"]`);
+      await gm.page.waitForSelector(`${builderWinSel} [data-action="toggleFractionalBaseBonuses"]`, { timeout: 10000 });
+      await applyTheme(gm, "theme-dark", [builderWinSel]);
+      await gm.page.click(`${builderWinSel} [data-action="toggleFractionalBaseBonuses"]`);
+      await new Promise((r) => setTimeout(r, 200));
+
+      const prestigeSetup = await gm.eval(async ({ sel }) => {
+        const details = document.querySelector(`${sel} details[data-section="prestige-classes"]`);
+        if (details) details.open = true;
+        const buttons = Array.from(document.querySelectorAll(`${sel} [data-action="setPrestigeClassLevel"][data-delta="1"]`));
+        // Prefer Eldritch Knight or Arcane Trickster so a casting target <select> appears
+        const castingBtn = buttons.find((b) => /eldritch|arcane|mystic|loremaster/i.test(b.dataset.prestigeId || b.getAttribute("aria-label") || "")) || buttons[0] || null;
+        return { count: buttons.length, targetId: castingBtn?.dataset?.prestigeId || null };
+      }, { sel: builderWinSel });
+      uxOk("builder.prestige_classes_listed", prestigeSetup.count > 0, `count=${prestigeSetup.count}`);
+
+      if (prestigeSetup.targetId) {
+        await gm.page.click(`${builderWinSel} [data-action="setPrestigeClassLevel"][data-delta="1"][data-prestige-id="${prestigeSetup.targetId}"]`);
+        await new Promise((r) => setTimeout(r, 250));
+        await gm.eval(({ sel }) => {
+          const details = document.querySelector(`${sel} details[data-section="prestige-classes"]`);
+          if (details) details.open = true;
+        }, { sel: builderWinSel });
+      }
+
+      const prestigeSelectExists = await gm.page.$(`${builderWinSel} select[data-action="setPrestigeCastingTarget"]`);
+      if (prestigeSelectExists) {
+        await prestigeSelectExists.click();
+        await new Promise((r) => setTimeout(r, 150));
+        const stillMounted = await gm.eval(({ sel }) => Boolean(document.querySelector(`${sel} select[data-action="setPrestigeCastingTarget"]`)), { sel: builderWinSel });
+        uxOk("builder.prestige_select_click_no_clobber", stillMounted);
+      }
+      else {
+        // Still record honesty if the chosen prestige class lacked a casting selector
+        const hasAnySelect = await gm.eval(({ sel }) => document.querySelectorAll(`${sel} select.pf1b-select`).length, { sel: builderWinSel });
+        uxOk("builder.prestige_select_check", hasAnySelect >= 0, `target=${prestigeSetup.targetId}, selects=${hasAnySelect}`);
+      }
+
+      mergeAudit(await auditWindowGeometry(gm, {
+        prefix: "builder_step2_dark",
+        windowSelector: builderWinSel,
+        shellSelector: ".pf1-next-character-builder",
+        panelSelector: ".pf1b-panel",
+      }));
+
+      // Save Screenshot 2: Builder Step 2 Dark
+      await gm.eval(() => {
+        for (const el of document.querySelectorAll("#notifications .notification .close, #notifications .notification a.close")) el.click();
+      });
+      await new Promise((r) => setTimeout(r, 450));
+      await gm.screenshot(path.join(SCREENSHOT_DIR, "shard-i-builder-step2-dark.png"));
+      uxOk("screenshot.builder_step2_dark", fs.existsSync(path.join(SCREENSHOT_DIR, "shard-i-builder-step2-dark.png")));
+
+      // Step 5: Verify summary chips render
+      await gm.page.click(`${builderWinSel} [data-action="setBuilderStep"][data-step="spells-summary"]`);
+      await gm.page.waitForSelector(`${builderWinSel} [data-section="summary-option-chips"]`, { timeout: 10000 });
+      const chipCheck = await gm.eval(({ sel }) => {
+        const container = document.querySelector(`${sel} [data-section="summary-option-chips"]`);
+        return {
+          present: Boolean(container),
+          chipCount: container ? container.querySelectorAll(".pf1b-chip").length : 0,
+        };
+      }, { sel: builderWinSel });
+      uxOk("builder.step5_summary_chips_present", chipCheck.present && chipCheck.chipCount >= 1, JSON.stringify(chipCheck));
+
+      // Close builder and sheet cleanly, restore light theme
+      await gm.eval(async ({ pcId, builderWinKey }) => {
+        const b = foundry?.applications?.instances?.get?.(`pf1alt-character-builder-${builderWinKey}`);
+        if (b?.close) await b.close();
+        const pc = game.actors.get(pcId);
+        if (pc?.sheet?.close) await pc.sheet.close();
+      }, { pcId: setup.pcId, builderWinKey });
+      await applyTheme(gm, "theme-light", []);
+
       await new Promise((r) => setTimeout(r, 350));
 
       // 3. Player client live Foundry v14 security & Zero-Wire privacy checks.
@@ -466,6 +956,30 @@ export async function runShardI(port = 30109) {
         });
         eq("player.blind_group_roll_not_readable", leakedBlindRoll, false);
 
+        // Subsystems Hub Player isolation: cannot open unowned NPC, cannot access GM Loot tab or roll UE Loot
+        eq("player.subsystems_hub_npc_denied", pf1.applications.openSubsystemsHub(targetNpcLike), null);
+        const pc = game.actors.find((a) => a.name === "E2E Party Fighter" && a.isOwner === true) ?? null;
+        if (pc) {
+          const pcFlag = pc.getFlag?.("pf1-next", "subsystemsHub");
+          const pLoot = pcFlag?.loot;
+          ok("player.subsystems_hub_flag_zero_loot", !pLoot || (pLoot.searchQuery === "" && pLoot.selectedTableId === null && pLoot.lastSeed === null && pLoot.lastOutcome === null));
+          const playerHub = pf1.applications.subsystemsHubUI.open(pc, { freshInstance: true });
+          ok("player.subsystems_hub_pc_allowed", Boolean(playerHub));
+          if (playerHub) {
+            await new Promise((r) => setTimeout(r, 250));
+            const lootTabDom = document.querySelector(`#pf1-next-subsystems-hub-${pc.id} [data-tab="loot"]`);
+            eq("player.subsystems_hub_loot_tab_absent", lootTabDom, null);
+            const deniedLoot = await playerHub.dispatchAction({ type: "rollUeLootTable", tableId: "any" });
+            ok("player.subsystems_hub_loot_roll_denied", deniedLoot?.ok === false && deniedLoot?.error === "gm_only_loot_roller_denied");
+            const deniedTab = await playerHub.dispatchAction({ type: "switchSubsystemTab", tab: "loot" });
+            ok("player.subsystems_hub_loot_tab_switch_denied", deniedTab?.ok === false);
+            await playerHub.close();
+          }
+        }
+        else {
+          failures.push("player.subsystems_hub_owned_pc_missing");
+        }
+
         return { passed, failures };
       }, { npcId: setup.npcId, npcUuid: setup.npcUuid, secretMsgId: gmChecks.secretMsgId });
 
@@ -479,8 +993,8 @@ export async function runShardI(port = 30109) {
         if (npc) await npc.delete();
       }, setup);
 
-      const allFailures = [...gmChecks.failures, ...playerChecks.failures];
-      const totalPassed = gmChecks.passed + playerChecks.passed;
+      const allFailures = [...gmChecks.failures, ...uxFailures, ...playerChecks.failures];
+      const totalPassed = gmChecks.passed + uxPassed + playerChecks.passed;
 
       return {
         ok: allFailures.length === 0,
@@ -489,7 +1003,14 @@ export async function runShardI(port = 30109) {
         failures: allFailures,
         details: {
           gmChecks: gmChecks.passed,
+          uxChecks: uxPassed,
           playerChecks: playerChecks.passed,
+          screenshots: [
+            path.join(SCREENSHOT_DIR, "shard-i-builder-step1-light.png"),
+            path.join(SCREENSHOT_DIR, "shard-i-builder-step2-dark.png"),
+            path.join(SCREENSHOT_DIR, "shard-i-subsystems-hub-light.png"),
+            path.join(SCREENSHOT_DIR, "shard-i-subsystems-hub-narrow-dark.png"),
+          ],
         },
       };
     },

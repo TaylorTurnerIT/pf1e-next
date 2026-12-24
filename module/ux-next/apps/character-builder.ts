@@ -73,8 +73,17 @@ import {
   type CompiledSpellEffectLinkEntry,
 } from "../../rules/compiled-index";
 import {
+  PRESTIGE_CLASS_CATALOG,
+  PRESTIGE_CLASS_IDS,
   computeFractionalBaseBonuses,
+  evaluatePrestigeClassProgression,
+  normalizePrestigeClassId,
+  type CastingClassDescriptor,
   type ClassProgressionEntry,
+  type FractionalBaseBonusesResult,
+  type PrestigeCastingMode,
+  type PrestigeClassSpec,
+  type PrestigeProgressionResult,
 } from "../../rules/prestige-and-fractional";
 import {
   EITR_EXCLUSIVE_FEAT_IDS,
@@ -94,8 +103,10 @@ import {
 import { evaluateChoiceSet, type EvaluatedChoiceSet } from "../../rules/elements/choice-set";
 import type { ActorItemInput, ActorPipelineInput } from "../../rules/pipeline";
 import {
+  CANONICAL_TRAIT_CATEGORIES,
   evaluateAlternateRacialTraits,
   evaluateCharacterTraits,
+  normalizeTraitCategory,
   type CharacterTraitRuleLike,
   type CompiledRaceEntry,
   type EvaluateAlternateRacialTraitsResult,
@@ -1793,6 +1804,10 @@ export interface CharacterBuilderState {
   readonly selectedAlternateRacialTraitIds?: readonly string[];
   readonly selectedCharacterTraitIds?: readonly string[];
   readonly drawbackCount?: number;
+  readonly prestigeClassLevels?: Readonly<Record<string, number>>;
+  readonly prestigeCastingTargets?: Readonly<Record<string, string>>;
+  readonly favoredPrestigeClassId?: string | null;
+  readonly prestigiousSpellcasterCount?: number;
   readonly classLevels: Readonly<Record<string, number>>;
   readonly primaryClassTag: string;
   readonly activeArchetypeIds: readonly string[];
@@ -1826,6 +1841,10 @@ export interface CreateCharacterBuilderStateInput {
   readonly selectedAlternateRacialTraitIds?: readonly string[];
   readonly selectedCharacterTraitIds?: readonly string[];
   readonly drawbackCount?: number;
+  readonly prestigeClassLevels?: Readonly<Record<string, number>>;
+  readonly prestigeCastingTargets?: Readonly<Record<string, string>>;
+  readonly favoredPrestigeClassId?: string | null;
+  readonly prestigiousSpellcasterCount?: number;
   readonly primaryClassTag?: string;
   readonly classLevels?: Readonly<Record<string, number>>;
   readonly level?: number;
@@ -2057,6 +2076,84 @@ export interface BuilderSpellOptionView {
   readonly linkKind: string;
 }
 
+export interface BuilderArtOptionView {
+  readonly traitId: string;
+  readonly name: string;
+  readonly raceSlug: string;
+  readonly replacesTraits: readonly string[];
+  readonly replacesSummary: string | null;
+  readonly selected: boolean;
+  readonly hasConflict: boolean;
+  readonly conflictReason: string | null;
+}
+
+export interface BuilderCharacterTraitOptionView {
+  readonly traitId: string;
+  readonly name: string;
+  readonly category: string;
+  readonly categoryLabel: string;
+  readonly selected: boolean;
+  readonly hasConflict: boolean;
+  readonly conflictReason: string | null;
+}
+
+export interface BuilderCharacterTraitGroupView {
+  readonly category: string;
+  readonly categoryLabel: string;
+  readonly selectedCount: number;
+  readonly hasConflict: boolean;
+  readonly traits: readonly BuilderCharacterTraitOptionView[];
+}
+
+export interface BuilderPrestigeTargetOptionView {
+  readonly value: string;
+  readonly label: string;
+  readonly tradition: "arcane" | "divine" | "psychic";
+  readonly selected: boolean;
+}
+
+export interface BuilderPrestigeClassView {
+  readonly id: string;
+  readonly name: string;
+  readonly hitDie: number;
+  readonly maxLevels: number;
+  readonly babRate: string;
+  readonly castingMode: PrestigeCastingMode;
+  readonly requiresCastingTarget: boolean;
+  readonly isDualCasting: boolean;
+  readonly currentLevel: number;
+  readonly selected: boolean;
+  readonly entryEligible: boolean;
+  readonly entryIssues: readonly string[];
+  readonly bindingIssues: readonly string[];
+  readonly legal: boolean;
+  readonly targetClassTag: string;
+  readonly targetArcaneTag: string;
+  readonly targetDivineTag: string;
+  readonly availableTargets: readonly BuilderPrestigeTargetOptionView[];
+  readonly availableArcaneTargets: readonly BuilderPrestigeTargetOptionView[];
+  readonly availableDivineTargets: readonly BuilderPrestigeTargetOptionView[];
+  readonly castingAdvancementSummary: string;
+  readonly baseAdvancementLevels: number;
+  readonly deadLevelsTaken: readonly number[];
+  readonly deadLevelsRecovered: number;
+  readonly totalAdvancementLevels: number;
+  readonly isFavored: boolean;
+  readonly prereqsSummary: string;
+}
+
+export interface BuilderPrestigeEvaluationSummary {
+  readonly totalPrestigeLevels: number;
+  readonly selectedCount: number;
+  readonly hasSelectedPrestigeClasses: boolean;
+  readonly legal: boolean;
+  readonly favoredPrestigeClassId: string | null;
+  readonly prestigiousSpellcasterCount: number;
+  readonly resultsById: Readonly<Record<string, PrestigeProgressionResult>>;
+  readonly blockingReasons: readonly string[];
+  readonly advancementChips: readonly string[];
+}
+
 export interface CharacterBuilderContext {
   readonly template: typeof CHARACTER_BUILDER_TEMPLATE;
   readonly appOptions: typeof CHARACTER_BUILDER_APP_OPTIONS;
@@ -2100,6 +2197,16 @@ export interface CharacterBuilderContext {
   readonly drawbackCount: number;
   readonly artValidation: EvaluateAlternateRacialTraitsResult;
   readonly characterTraitValidation: EvaluateCharacterTraitsResult;
+  readonly artOptions: readonly BuilderArtOptionView[];
+  readonly selectedArtOptions: readonly BuilderArtOptionView[];
+  readonly hasSelectedAlternateRacialTraits: boolean;
+  readonly hasArtConflict: boolean;
+  readonly characterTraitOptions: readonly BuilderCharacterTraitOptionView[];
+  readonly characterTraitGroups: readonly BuilderCharacterTraitGroupView[];
+  readonly selectedCharacterTraitOptions: readonly BuilderCharacterTraitOptionView[];
+  readonly hasSelectedCharacterTraits: boolean;
+  readonly hasCharacterTraitConflict: boolean;
+  readonly characterTraitBudgetLabel: string;
   readonly role: BenchpressingRole;
   readonly roleLabel: string;
   readonly roles: readonly { readonly id: BenchpressingRole; readonly label: string; readonly active: boolean }[];
@@ -2111,6 +2218,14 @@ export interface CharacterBuilderContext {
   readonly classes: readonly (BuilderClassDefinition & { readonly active: boolean; readonly currentLevel: number })[];
   readonly classLevels: Readonly<Record<string, number>>;
   readonly archetypeDiff: ArchetypeDiffMatrixView;
+  readonly fractionalBaseSummary: FractionalBaseBonusesResult;
+  readonly prestigeClassLevels: Readonly<Record<string, number>>;
+  readonly prestigeCastingTargets: Readonly<Record<string, string>>;
+  readonly favoredPrestigeClassId: string | null;
+  readonly prestigiousSpellcasterCount: number;
+  readonly prestigeCatalog: readonly BuilderPrestigeClassView[];
+  readonly selectedPrestigeClasses: readonly BuilderPrestigeClassView[];
+  readonly prestigeEvaluation: BuilderPrestigeEvaluationSummary;
 
   // Step 3: Abilities & Skills
   readonly abilityRows: readonly BuilderAbilityRowView[];
@@ -2229,6 +2344,14 @@ export interface FinalizedBuilderActorSpec {
   readonly actorId: string;
   readonly name: string;
   readonly rulesetVariant: RulesetVariant;
+  readonly useFractionalBaseBonuses: boolean;
+  readonly selectedAlternateRacialTraitIds: readonly string[];
+  readonly selectedCharacterTraitIds: readonly string[];
+  readonly drawbackCount: number;
+  readonly prestigeClassLevels: Readonly<Record<string, number>>;
+  readonly prestigeCastingTargets: Readonly<Record<string, string>>;
+  readonly favoredPrestigeClassId: string | null;
+  readonly prestigiousSpellcasterCount: number;
   readonly alignment: PF1Alignment;
   readonly raceId: string;
   readonly raceName: string;
@@ -3337,6 +3460,99 @@ interface BuilderDerivedMechanics {
   readonly activeFeatureTags: ReadonlySet<string>;
   readonly activeFeatureLabels: readonly string[];
   readonly eitrCapabilities: EitrActorCapabilities;
+  readonly baseBab: number;
+  readonly baseSneakAttackDice: number;
+  readonly baseCastingClasses: readonly CastingClassDescriptor[];
+  readonly fractionalBaseSummary: FractionalBaseBonusesResult;
+}
+
+function computeTotalPrestigeLevel(prestigeClassLevels: Readonly<Record<string, number>> | undefined): number {
+  if (!prestigeClassLevels) return 0;
+  let total = 0;
+  for (const [rawId, rawLvl] of Object.entries(prestigeClassLevels)) {
+    const id = normalizePrestigeClassId(rawId);
+    if (!id || !Number.isFinite(rawLvl) || rawLvl <= 0) continue;
+    const spec = PRESTIGE_CLASS_CATALOG[id]!;
+    total += Math.min(spec.maxLevels, Math.trunc(rawLvl));
+  }
+  return total;
+}
+
+function parsePrestigeTargets(raw: string | undefined): string[] {
+  if (!raw || typeof raw !== "string") return [];
+  const out: string[] = [];
+  for (const part of raw.split(",")) {
+    const norm = normalizeClassTag(part);
+    if (norm) out.push(norm);
+  }
+  return out;
+}
+
+function sanitizePrestigeClassLevels(
+  raw: Readonly<Record<string, number>> | undefined,
+): Record<string, number> {
+  const out: Record<string, number> = {};
+  if (!raw || typeof raw !== "object") return out;
+  for (const [rawId, rawLvl] of Object.entries(raw)) {
+    const id = normalizePrestigeClassId(rawId);
+    if (!id) continue;
+    const spec = PRESTIGE_CLASS_CATALOG[id]!;
+    if (!Number.isFinite(rawLvl) || rawLvl <= 0) continue;
+    out[id] = clampInt(rawLvl, 1, spec.maxLevels);
+  }
+  return out;
+}
+
+function sanitizePrestigeCastingTargets(
+  raw: Readonly<Record<string, string>> | undefined,
+): Record<string, string> {
+  const out: Record<string, string> = {};
+  if (!raw || typeof raw !== "object") return out;
+  for (const [rawId, rawTarget] of Object.entries(raw)) {
+    const id = normalizePrestigeClassId(rawId);
+    if (!id || typeof rawTarget !== "string") continue;
+    const parts = parsePrestigeTargets(rawTarget);
+    if (parts.length > 0) {
+      out[id] = parts.join(",");
+    }
+  }
+  return out;
+}
+
+function formatPrestigePrereqsSummary(spec: PrestigeClassSpec): string {
+  const parts: string[] = [];
+  const p = spec.prereqs;
+  if (p.minBab !== undefined) parts.push(`BAB +${p.minBab}`);
+  if (p.alignmentConstraint) parts.push(p.alignmentConstraint.replace(/_/g, " "));
+  if (p.minArcaneSpellLevel !== undefined) parts.push(`Arcane L${p.minArcaneSpellLevel}`);
+  if (p.minDivineSpellLevel !== undefined) parts.push(`Divine L${p.minDivineSpellLevel}`);
+  if (p.minAnySpellLevel !== undefined) parts.push(`Spell L${p.minAnySpellLevel}`);
+  if (p.requiresSpontaneousArcane) parts.push("Spontaneous arcane");
+  if (p.minSneakAttackDice !== undefined) parts.push(`Sneak Attack +${p.minSneakAttackDice}d6`);
+  if (p.requiredFeats && p.requiredFeats.length > 0) {
+    parts.push(`Feats: ${p.requiredFeats.map((f) => humanizeSlug(f)).join(", ")}`);
+  }
+  if (p.skillRanks) {
+    const skParts = Object.entries(p.skillRanks).map(([k, v]) => `${humanizeSlug(k)} ${v}`);
+    if (skParts.length > 0) parts.push(`Skills: ${skParts.join(", ")}`);
+  }
+  return parts.length > 0 ? parts.join(" · ") : "No entry prerequisites listed";
+}
+
+function buildPrestigeAdvancementSummary(spec: PrestigeClassSpec, totalAdv: number, takenLvl: number): string {
+  if (spec.castingMode === "none") return "No spellcasting advancement";
+  const modeLabel =
+    spec.castingMode === "dual_arcane_divine"
+      ? "Arcane + Divine"
+      : spec.castingMode === "any_single"
+        ? "Any 1 class"
+        : spec.castingMode === "arcane"
+          ? "Arcane"
+          : "Divine";
+  if (takenLvl <= 0) {
+    return `${modeLabel} (${spec.castingAdvancementLevels.length}/10 levels)`;
+  }
+  return `${modeLabel}: +${totalAdv} CL (${takenLvl} lvl)`;
 }
 
 function computeDerivedMechanics(
@@ -3345,13 +3561,19 @@ function computeDerivedMechanics(
 ): BuilderDerivedMechanics {
   const race = resolveRaceDef(state.raceId);
   const { totals: abilities, mods: abilityMods, racial: racialMods } = getEffectiveAbilities(state);
-  const level = computeTotalCharacterLevel(state.classLevels);
+  const baseLevel = computeTotalCharacterLevel(state.classLevels);
+  const prestigeLevelsMap = sanitizePrestigeClassLevels(state.prestigeClassLevels);
+  const prestigeLevelTotal = computeTotalPrestigeLevel(prestigeLevelsMap);
+  const level = baseLevel + prestigeLevelTotal;
   const primaryClass = resolveClassDef(state.primaryClassTag);
 
   let bab = 0;
   let baseFort = 0;
   let baseRef = 0;
   let baseWill = 0;
+  let baseBabOnly = 0;
+  let baseSneakAttackDice = 0;
+  const baseCastingClasses: CastingClassDescriptor[] = [];
   const fractionalEntries: ClassProgressionEntry[] = [];
   let hpMax = 0;
   let skillRanksTotal = 0;
@@ -3377,17 +3599,23 @@ function computeDerivedMechanics(
     const clsLevel = Math.max(1, Math.trunc(clsLevelRaw));
     const def = resolveClassDef(clsTag);
 
-    if (state.useFractionalBaseBonuses) {
-      fractionalEntries.push({
-        classSlug: def.tag,
-        level: clsLevel,
-        babRate: def.babRate,
-        fortRate: def.goodSaves.fort ? "good" : "poor",
-        refRate: def.goodSaves.ref ? "good" : "poor",
-        willRate: def.goodSaves.will ? "good" : "poor",
-      });
-    } else {
-      bab += computeClassBab(def.babRate, clsLevel);
+    fractionalEntries.push({
+      classSlug: def.tag,
+      level: clsLevel,
+      babRate: def.babRate,
+      fortRate: def.goodSaves.fort ? "good" : "poor",
+      refRate: def.goodSaves.ref ? "good" : "poor",
+      willRate: def.goodSaves.will ? "good" : "poor",
+    });
+    const clsStdBab = computeClassBab(def.babRate, clsLevel);
+    baseBabOnly += clsStdBab;
+    if (def.tag === "rogue" || def.tag === "unchained_rogue") {
+      baseSneakAttackDice += Math.ceil(clsLevel / 2);
+    } else if (def.tag === "slayer") {
+      baseSneakAttackDice += Math.floor(clsLevel / 3);
+    }
+    if (!state.useFractionalBaseBonuses) {
+      bab += clsStdBab;
       baseFort += computeClassSave(def.goodSaves.fort, clsLevel);
       baseRef += computeClassSave(def.goodSaves.ref, clsLevel);
       baseWill += computeClassSave(def.goodSaves.will, clsLevel);
@@ -3444,6 +3672,13 @@ function computeDerivedMechanics(
           primaryCastingAbility = castAb;
         }
       } else {
+        baseCastingClasses.push({
+          classSlug: def.tag,
+          tradition: def.spellcasting.tradition,
+          baseLevels: clsLevel,
+          maxSpellLevel: maxSl,
+          isSpontaneous: def.spellcasting.preparation === "spontaneous",
+        });
         if (def.spellcasting.tradition === "arcane") maxArcane = Math.max(maxArcane, maxSl);
         else if (def.spellcasting.tradition === "divine") maxDivine = Math.max(maxDivine, maxSl);
         else if (def.spellcasting.tradition === "psychic") maxPsychic = Math.max(maxPsychic, maxSl);
@@ -3461,13 +3696,39 @@ function computeDerivedMechanics(
     }
   }
 
+  // Include taken prestige classes in BAB, base saves, HP, and fractional progression entries.
+  const baseFracSummary = computeFractionalBaseBonuses(fractionalEntries);
+  const effectiveBaseBab = state.useFractionalBaseBonuses ? baseFracSummary.fractionalBab : baseBabOnly;
+
+  for (const [pId, pLvl] of Object.entries(prestigeLevelsMap)) {
+    const spec = PRESTIGE_CLASS_CATALOG[pId];
+    if (!spec || pLvl <= 0) continue;
+    fractionalEntries.push({
+      classSlug: spec.id,
+      level: pLvl,
+      babRate: spec.babRate,
+      fortRate: spec.fortRate,
+      refRate: spec.refRate,
+      willRate: spec.willRate,
+    });
+    if (!state.useFractionalBaseBonuses) {
+      bab += computeClassBab(spec.babRate, pLvl);
+      baseFort += computeClassSave(spec.fortRate === "good", pLvl);
+      baseRef += computeClassSave(spec.refRate === "good", pLvl);
+      baseWill += computeClassSave(spec.willRate === "good", pLvl);
+    }
+    const pAvgHp = Math.floor(spec.hitDie / 2) + 1;
+    hpMax += pLvl * (pAvgHp + abilityMods.con);
+    skillRanksTotal += Math.max(1, 2 + abilityMods.int) * pLvl;
+  }
+
+  // Always compute exact integer-rational PU p. 96 summary so the UI can show live toggle deltas.
+  const fractionalBaseSummary = computeFractionalBaseBonuses(fractionalEntries);
   if (state.useFractionalBaseBonuses) {
-    // Delegate to single-source-of-truth exact integer-rational PU p. 96 engine.
-    const frac = computeFractionalBaseBonuses(fractionalEntries);
-    bab = frac.fractionalBab;
-    baseFort = frac.fractionalSaves.fort;
-    baseRef = frac.fractionalSaves.ref;
-    baseWill = frac.fractionalSaves.will;
+    bab = fractionalBaseSummary.fractionalBab;
+    baseFort = fractionalBaseSummary.fractionalSaves.fort;
+    baseRef = fractionalBaseSummary.fractionalSaves.ref;
+    baseWill = fractionalBaseSummary.fractionalSaves.will;
   }
 
   if (race.bonusSkillRankPerLevel) {
@@ -3627,6 +3888,10 @@ function computeDerivedMechanics(
     activeFeatureTags: resolvedFeatures.activeFeatures,
     activeFeatureLabels,
     eitrCapabilities,
+    baseBab: effectiveBaseBab,
+    baseSneakAttackDice,
+    baseCastingClasses,
+    fractionalBaseSummary,
   };
 }
 
@@ -4077,12 +4342,22 @@ function buildBenchpressingPanel(
   };
 }
 
-function buildClassSummary(classLevels: Readonly<Record<string, number>>): string {
+function buildClassSummary(
+  classLevels: Readonly<Record<string, number>>,
+  prestigeClassLevels?: Readonly<Record<string, number>>,
+): string {
   const parts: string[] = [];
   for (const [clsTag, lv] of Object.entries(classLevels)) {
     if (lv <= 0) continue;
     const def = resolveClassDef(clsTag);
     parts.push(`${def.name} ${lv}`);
+  }
+  if (prestigeClassLevels) {
+    for (const [rawId, lv] of Object.entries(prestigeClassLevels)) {
+      const id = normalizePrestigeClassId(rawId);
+      if (!id || lv <= 0) continue;
+      parts.push(`${PRESTIGE_CLASS_CATALOG[id]!.name} ${lv}`);
+    }
   }
   return parts.length > 0 ? parts.join(" / ") : "Fighter 1";
 }
@@ -4308,6 +4583,17 @@ export function createCharacterBuilderState(
       typeof input.drawbackCount === "number" && Number.isFinite(input.drawbackCount)
         ? Math.max(0, Math.floor(input.drawbackCount))
         : 0,
+    prestigeClassLevels: sanitizePrestigeClassLevels(input.prestigeClassLevels),
+    prestigeCastingTargets: sanitizePrestigeCastingTargets(input.prestigeCastingTargets),
+    favoredPrestigeClassId:
+      typeof input.favoredPrestigeClassId === "string"
+        ? normalizePrestigeClassId(input.favoredPrestigeClassId)
+        : null,
+    prestigiousSpellcasterCount:
+      typeof input.prestigiousSpellcasterCount === "number" &&
+      Number.isFinite(input.prestigiousSpellcasterCount)
+        ? Math.max(0, Math.floor(input.prestigiousSpellcasterCount))
+        : 0,
     classLevels: initialClassLevels,
     primaryClassTag,
     activeArchetypeIds: [...(input.activeArchetypeIds ?? [])],
@@ -4469,6 +4755,91 @@ export function setDrawbackCount(
   return {
     ...state,
     drawbackCount: safeCount,
+  };
+}
+
+export function setUseFractionalBaseBonuses(
+  state: CharacterBuilderState,
+  enabled: boolean,
+): CharacterBuilderState {
+  return {
+    ...state,
+    useFractionalBaseBonuses: Boolean(enabled),
+  };
+}
+
+export function setPrestigeClassLevel(
+  state: CharacterBuilderState,
+  prestigeId: string,
+  level: number,
+): CharacterBuilderState {
+  const normId = normalizePrestigeClassId(prestigeId);
+  if (!normId) return state;
+  const spec = PRESTIGE_CLASS_CATALOG[normId]!;
+  const safeLvl = Number.isFinite(level) ? Math.trunc(level) : 0;
+  const nextLevels: Record<string, number> = { ...sanitizePrestigeClassLevels(state.prestigeClassLevels) };
+  const nextTargets: Record<string, string> = { ...sanitizePrestigeCastingTargets(state.prestigeCastingTargets) };
+
+  if (safeLvl <= 0) {
+    delete nextLevels[normId];
+    delete nextTargets[normId];
+  } else {
+    nextLevels[normId] = clampInt(safeLvl, 1, spec.maxLevels);
+  }
+
+  return {
+    ...state,
+    prestigeClassLevels: nextLevels,
+    prestigeCastingTargets: nextTargets,
+  };
+}
+
+export function setPrestigeCastingTarget(
+  state: CharacterBuilderState,
+  prestigeId: string,
+  targetClassTag: string,
+): CharacterBuilderState {
+  const normId = normalizePrestigeClassId(prestigeId);
+  if (!normId) return state;
+  const nextTargets: Record<string, string> = { ...sanitizePrestigeCastingTargets(state.prestigeCastingTargets) };
+  const cleaned = parsePrestigeTargets(targetClassTag);
+  if (cleaned.length === 0) {
+    delete nextTargets[normId];
+  } else {
+    nextTargets[normId] = cleaned.join(",");
+  }
+  return {
+    ...state,
+    prestigeCastingTargets: nextTargets,
+  };
+}
+
+export function setFavoredPrestigeClass(
+  state: CharacterBuilderState,
+  prestigeId: string | null,
+): CharacterBuilderState {
+  if (prestigeId === null || prestigeId.trim().length === 0) {
+    return {
+      ...state,
+      favoredPrestigeClassId: null,
+    };
+  }
+  const normId = normalizePrestigeClassId(prestigeId);
+  if (!normId) return state;
+  return {
+    ...state,
+    favoredPrestigeClassId: normId,
+  };
+}
+
+export function setPrestigiousSpellcasterCount(
+  state: CharacterBuilderState,
+  count: number,
+): CharacterBuilderState {
+  const safeCount = Number.isFinite(count) ? Math.max(0, Math.floor(count)) : 0;
+  return {
+    ...state,
+    prestigiousSpellcasterCount: safeCount,
   };
 }
 
@@ -5720,6 +6091,246 @@ export function prepareCharacterBuilderContext(
     }
   }
 
+  // Build ART option view-model with conflict badges
+  const artConflictMap = new Map<string, string[]>();
+  for (const conflict of artValidation.conflicts) {
+    const msg = `Conflicts on ${humanizeSlug(conflict.baseTrait)}`;
+    for (const artId of conflict.artIds) {
+      const k = artId.toLowerCase();
+      const list = artConflictMap.get(k) ?? [];
+      list.push(msg);
+      artConflictMap.set(k, list);
+    }
+  }
+  for (const inv of artValidation.invalidArts) {
+    const k = inv.traitId.toLowerCase();
+    const list = artConflictMap.get(k) ?? [];
+    list.push(inv.reason);
+    artConflictMap.set(k, list);
+  }
+  const selectedArtSet = new Set(selectedAlternateRacialTraitIds.map((id) => id.trim().toLowerCase()));
+  const artOptions: BuilderArtOptionView[] = alternateRacialTraits.map((rt) => {
+    const k = rt.traitId.toLowerCase();
+    const conflictList = artConflictMap.get(k) ?? [];
+    return {
+      traitId: rt.traitId,
+      name: rt.name,
+      raceSlug: rt.raceSlug,
+      replacesTraits: rt.replacesTraits,
+      replacesSummary: rt.replacesTraits.length > 0 ? rt.replacesTraits.join(", ") : null,
+      selected: selectedArtSet.has(k),
+      hasConflict: conflictList.length > 0,
+      conflictReason: conflictList.length > 0 ? conflictList.join("; ") : null,
+    };
+  });
+  const selectedArtOptions = artOptions.filter((opt) => opt.selected);
+
+  // Build Character Trait option & APG category group view-models
+  const traitConflictMap = new Map<string, string[]>();
+  for (const conflict of characterTraitValidation.categoryConflicts) {
+    const msg = `Duplicate ${conflict.category} category`;
+    for (const tId of conflict.traitIds) {
+      const k = tId.toLowerCase();
+      const list = traitConflictMap.get(k) ?? [];
+      list.push(msg);
+      traitConflictMap.set(k, list);
+    }
+  }
+  for (const dupId of characterTraitValidation.duplicateTraitIds) {
+    const k = dupId.toLowerCase();
+    const list = traitConflictMap.get(k) ?? [];
+    list.push("Duplicate trait selection");
+    traitConflictMap.set(k, list);
+  }
+  const selectedCharTraitSet = new Set(selectedCharacterTraitIds.map((id) => id.trim().toLowerCase()));
+  const traitGroupMap = new Map<string, BuilderCharacterTraitOptionView[]>();
+  const characterTraitOptions: BuilderCharacterTraitOptionView[] = [];
+  for (const tr of allCharacterTraits) {
+    const normCat = normalizeTraitCategory(tr.category);
+    if (normCat === null) continue;
+    const k = tr.traitId.toLowerCase();
+    const conflictList = traitConflictMap.get(k) ?? [];
+    const opt: BuilderCharacterTraitOptionView = {
+      traitId: tr.traitId,
+      name: tr.name,
+      category: normCat,
+      categoryLabel: humanizeSlug(normCat),
+      selected: selectedCharTraitSet.has(k),
+      hasConflict: conflictList.length > 0,
+      conflictReason: conflictList.length > 0 ? conflictList.join("; ") : null,
+    };
+    characterTraitOptions.push(opt);
+    const list = traitGroupMap.get(normCat) ?? [];
+    list.push(opt);
+    traitGroupMap.set(normCat, list);
+  }
+  const characterTraitGroups: BuilderCharacterTraitGroupView[] = CANONICAL_TRAIT_CATEGORIES
+    .map((cat) => {
+      const traits = (traitGroupMap.get(cat) ?? []).slice().sort((a, b) => a.name.localeCompare(b.name));
+      return {
+        category: cat,
+        categoryLabel: humanizeSlug(cat),
+        selectedCount: traits.filter((t) => t.selected).length,
+        hasConflict: traits.some((t) => t.hasConflict),
+        traits,
+      };
+    })
+    .filter((g) => g.traits.length > 0);
+  const selectedCharacterTraitOptions = characterTraitOptions.filter((opt) => opt.selected);
+
+  // Wave UI-1A: Evaluate Prestige Classes (14 core/iconic classes) against base-class entry snapshot
+  const prestigeClassLevels = sanitizePrestigeClassLevels(state.prestigeClassLevels);
+  const prestigeCastingTargets = sanitizePrestigeCastingTargets(state.prestigeCastingTargets);
+  const favoredPrestigeClassId = state.favoredPrestigeClassId
+    ? normalizePrestigeClassId(state.favoredPrestigeClassId)
+    : null;
+  const prestigiousSpellcasterCount =
+    typeof state.prestigiousSpellcasterCount === "number" &&
+    Number.isFinite(state.prestigiousSpellcasterCount)
+      ? Math.max(0, Math.floor(state.prestigiousSpellcasterCount))
+      : 0;
+
+  const { autoFeats } = computeAutoGrantedProficienciesAndFeats(
+    state.classLevels,
+    archInfo.allActiveArchetypes.map((a) => a.archetypeId),
+  );
+  const candidateFeatTokens = new Set<string>();
+  for (const af of autoFeats) {
+    candidateFeatTokens.add(af.replace(/^feat:/, ""));
+  }
+  for (const sf of state.selectedFeats) {
+    const normId = normalizeFeatId(sf.featId).replace(/^feat:/, "");
+    candidateFeatTokens.add(normId);
+    const ch = getStoredChoiceForPick(sf, state.choiceSelections, state.rulesetVariant, index);
+    if (normId === "weapon_focus" && ch && ch.toLowerCase().includes("bow")) {
+      candidateFeatTokens.add("weapon_focus_bow");
+    }
+  }
+  const candidateSnapshot = {
+    bab: derived.baseBab,
+    alignment: state.alignment,
+    skillRanks: state.skillRanks,
+    feats: [...candidateFeatTokens],
+    sneakAttackDice: derived.baseSneakAttackDice,
+    castingClasses: derived.baseCastingClasses,
+  };
+
+  const prestigeResultsById: Record<string, PrestigeProgressionResult> = {};
+  const prestigeBlockingReasons: string[] = [];
+  const prestigeAdvancementChips: string[] = [];
+  const prestigeCatalog: BuilderPrestigeClassView[] = PRESTIGE_CLASS_IDS.map((pId) => {
+    const spec = PRESTIGE_CLASS_CATALOG[pId]!;
+    const currentLevel = prestigeClassLevels[pId] ?? 0;
+    const rawTarget = prestigeCastingTargets[pId] ?? "";
+    const boundTargets = parsePrestigeTargets(rawTarget);
+    const evalLevel = currentLevel > 0 ? currentLevel : 1;
+    const evalResult = evaluatePrestigeClassProgression({
+      candidate: candidateSnapshot,
+      advancement: {
+        prestigeClassId: pId,
+        prestigeLevels: evalLevel,
+        boundTargetClasses: boundTargets,
+      },
+      ...(favoredPrestigeClassId ? { favoredPrestigeClass: favoredPrestigeClassId } : {}),
+      ...(favoredPrestigeClassId === pId && prestigiousSpellcasterCount > 0
+        ? { prestigiousSpellcasterCount }
+        : {}),
+    });
+
+    if (currentLevel > 0) {
+      prestigeResultsById[pId] = evalResult;
+      if (!evalResult.legal) {
+        for (const issue of evalResult.entryIssues) {
+          prestigeBlockingReasons.push(`${spec.name} prerequisite not met: ${issue}`);
+        }
+        for (const issue of evalResult.bindingIssues) {
+          prestigeBlockingReasons.push(`${spec.name} casting target issue: ${issue}`);
+        }
+      }
+      if (spec.castingMode !== "none") {
+        const targetLabel =
+          boundTargets.length > 0
+            ? boundTargets.map((t) => resolveClassDef(t).name).join(" + ")
+            : "Unbound";
+        prestigeAdvancementChips.push(
+          `${spec.name} ${currentLevel} → +${evalResult.totalAdvancementLevels} ${targetLabel}`,
+        );
+      } else {
+        prestigeAdvancementChips.push(`${spec.name} ${currentLevel}`);
+      }
+    }
+
+    const availableTargets: BuilderPrestigeTargetOptionView[] = derived.baseCastingClasses
+      .filter((cc) => {
+        if (spec.castingMode === "arcane") return cc.tradition === "arcane";
+        if (spec.castingMode === "divine") return cc.tradition === "divine";
+        return spec.castingMode === "any_single" || spec.castingMode === "dual_arcane_divine";
+      })
+      .map((cc) => ({
+        value: cc.classSlug,
+        label: `${resolveClassDef(cc.classSlug).name} (${cc.tradition})`,
+        tradition: cc.tradition,
+        selected: boundTargets.includes(cc.classSlug),
+      }));
+    const targetArcaneTag =
+      boundTargets.find((t) =>
+        derived.baseCastingClasses.some((cc) => cc.classSlug === t && cc.tradition === "arcane"),
+      ) ?? "";
+    const targetDivineTag =
+      boundTargets.find((t) =>
+        derived.baseCastingClasses.some((cc) => cc.classSlug === t && cc.tradition === "divine"),
+      ) ?? "";
+
+    return {
+      id: spec.id,
+      name: spec.name,
+      hitDie: spec.hitDie,
+      maxLevels: spec.maxLevels,
+      babRate: spec.babRate,
+      castingMode: spec.castingMode,
+      requiresCastingTarget: spec.castingMode !== "none",
+      isDualCasting: spec.castingMode === "dual_arcane_divine",
+      currentLevel,
+      selected: currentLevel > 0,
+      entryEligible: evalResult.entryEligible,
+      entryIssues: evalResult.entryIssues,
+      bindingIssues: evalResult.bindingIssues,
+      legal: currentLevel > 0 ? evalResult.legal : evalResult.entryEligible,
+      targetClassTag: rawTarget,
+      targetArcaneTag,
+      targetDivineTag,
+      availableTargets,
+      availableArcaneTargets: availableTargets.filter((t) => t.tradition === "arcane"),
+      availableDivineTargets: availableTargets.filter((t) => t.tradition === "divine"),
+      castingAdvancementSummary: buildPrestigeAdvancementSummary(
+        spec,
+        currentLevel > 0 ? evalResult.totalAdvancementLevels : 0,
+        currentLevel,
+      ),
+      baseAdvancementLevels: currentLevel > 0 ? evalResult.baseAdvancementLevels : 0,
+      deadLevelsTaken: currentLevel > 0 ? evalResult.deadLevelsTaken : [],
+      deadLevelsRecovered: currentLevel > 0 ? evalResult.deadLevelsRecovered : 0,
+      totalAdvancementLevels: currentLevel > 0 ? evalResult.totalAdvancementLevels : 0,
+      isFavored: favoredPrestigeClassId === spec.id,
+      prereqsSummary: formatPrestigePrereqsSummary(spec),
+    };
+  });
+  const selectedPrestigeClasses = prestigeCatalog.filter((pc) => pc.selected);
+  for (const reason of prestigeBlockingReasons) {
+    blockingReasons.push(reason);
+  }
+  const prestigeEvaluation: BuilderPrestigeEvaluationSummary = {
+    totalPrestigeLevels: computeTotalPrestigeLevel(prestigeClassLevels),
+    selectedCount: selectedPrestigeClasses.length,
+    hasSelectedPrestigeClasses: selectedPrestigeClasses.length > 0,
+    legal: prestigeBlockingReasons.length === 0,
+    favoredPrestigeClassId,
+    prestigiousSpellcasterCount,
+    resultsById: prestigeResultsById,
+    blockingReasons: prestigeBlockingReasons,
+    advancementChips: prestigeAdvancementChips,
+  };
+
   const dedupedBlockingReasons = [...new Set(blockingReasons)];
   const dedupedWarnings = [...new Set(warnings)];
 
@@ -5734,7 +6345,7 @@ export function prepareCharacterBuilderContext(
     completed: idx < activeStepIdx,
     hasWarning:
       (step.id === "identity-race" && (!artValidation.legal || !characterTraitValidation.legal)) ||
-      (step.id === "class-archetypes" && archInfo.allConflicts.length > 0) ||
+      (step.id === "class-archetypes" && (archInfo.allConflicts.length > 0 || !prestigeEvaluation.legal)) ||
       (step.id === "feats-choices" && (unresolvedChoiceSetCount > 0 || benchPanel.hasDefenseImbalance)),
   }));
 
@@ -5791,6 +6402,16 @@ export function prepareCharacterBuilderContext(
     drawbackCount,
     artValidation,
     characterTraitValidation,
+    artOptions,
+    selectedArtOptions,
+    hasSelectedAlternateRacialTraits: selectedArtOptions.length > 0,
+    hasArtConflict: !artValidation.legal,
+    characterTraitOptions,
+    characterTraitGroups,
+    selectedCharacterTraitOptions,
+    hasSelectedCharacterTraits: selectedCharacterTraitOptions.length > 0,
+    hasCharacterTraitConflict: !characterTraitValidation.legal,
+    characterTraitBudgetLabel: `${characterTraitValidation.used} / ${characterTraitValidation.budget}`,
     role: derived.role,
     roleLabel: ROLE_LABELS[derived.role],
     roles: BENCHPRESSING_ROLES.map((r) => ({
@@ -5800,7 +6421,7 @@ export function prepareCharacterBuilderContext(
     })),
 
     level: derived.level,
-    classSummary: buildClassSummary(state.classLevels),
+    classSummary: buildClassSummary(state.classLevels, prestigeClassLevels),
     primaryClass,
     classes: BUILDER_CLASSES.map((c) => ({
       ...c,
@@ -5809,6 +6430,14 @@ export function prepareCharacterBuilderContext(
     })),
     classLevels: state.classLevels,
     archetypeDiff: archInfo.primaryDiff,
+    fractionalBaseSummary: derived.fractionalBaseSummary,
+    prestigeClassLevels,
+    prestigeCastingTargets,
+    favoredPrestigeClassId,
+    prestigiousSpellcasterCount,
+    prestigeCatalog,
+    selectedPrestigeClasses,
+    prestigeEvaluation,
 
     abilityRows,
     pointBuy: {
@@ -6100,6 +6729,20 @@ export function finalizeBuilderToActorSpec(
     actorId: state.id,
     name: state.name,
     rulesetVariant: state.rulesetVariant,
+    useFractionalBaseBonuses: state.useFractionalBaseBonuses,
+    selectedAlternateRacialTraitIds: [...(state.selectedAlternateRacialTraitIds ?? [])],
+    selectedCharacterTraitIds: [...(state.selectedCharacterTraitIds ?? [])],
+    drawbackCount: state.drawbackCount ?? 0,
+    prestigeClassLevels: sanitizePrestigeClassLevels(state.prestigeClassLevels),
+    prestigeCastingTargets: sanitizePrestigeCastingTargets(state.prestigeCastingTargets),
+    favoredPrestigeClassId: state.favoredPrestigeClassId
+      ? normalizePrestigeClassId(state.favoredPrestigeClassId)
+      : null,
+    prestigiousSpellcasterCount:
+      typeof state.prestigiousSpellcasterCount === "number" &&
+      Number.isFinite(state.prestigiousSpellcasterCount)
+        ? Math.max(0, Math.floor(state.prestigiousSpellcasterCount))
+        : 0,
     alignment: state.alignment,
     raceId: race.id,
     raceName: race.name,

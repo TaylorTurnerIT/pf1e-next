@@ -4576,7 +4576,13 @@ def compile_item_feat_buff_pack(
             # 3. Structured IR record enrichment
             if domain_kind == "item" and nn in ir_items_by_norm:
                 ir_it = ir_items_by_norm[nn]
-                dep_preds = [f"self:feature:{d.split(':')[-1]}" for d in (ir_it.get("depends_on") or []) if d]
+                dep_preds: List[Any] = [
+                    {"or": ["self:class:alchemist", "self:class:investigator"]}
+                    if d.split(":")[-1] == "extracts"
+                    else f"self:feature:{d.split(':')[-1]}"
+                    for d in (ir_it.get("depends_on") or [])
+                    if d
+                ]
                 push_rules(compile_ir_bonuses(ir_it.get("bonuses") or [], nm, source_tag, extra_preds=dep_preds or None))
                 # If item has granted_actions in IR, emit clean activated RollOption
                 if ir_it.get("granted_actions") and not any(r["key"] == "RollOption" for r in rules):

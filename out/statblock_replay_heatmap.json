@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAtUtc": "2026-12-24T19:40:33.705Z",
+  "generatedAtUtc": "2026-12-24T20:09:45.326Z",
   "original_book_verified": false,
   "headlessRuntime": {
     "booted": true,
@@ -8,12 +8,12 @@
     "foundryAppDir": "/Applications/Foundry Virtual Tabletop.app/Contents/Resources/app",
     "systemId": "pf1-next",
     "systemVersion": "0.1.0-alpha.1",
-    "bootMs": 1331.94,
+    "bootMs": 1698.71,
     "ruleIndex": {
       "featPrereqCount": 2938,
       "spellEffectLinkCount": 2600,
       "itemRuleEntryCount": 4747,
-      "traitEntryCount": 1563,
+      "traitEntryCount": 1584,
       "racialTraitEntryCount": 1112,
       "archetypeCount": 183,
       "classAbilityCount": 2478,
@@ -69,11 +69,11 @@
     "feats": 2938,
     "archetypes": 183,
     "races": 80,
-    "traits": 1563,
+    "traits": 1584,
     "itemPackEntries": 1927,
     "compiledEquipEntries": 3511
   },
-  "elapsedMs": 8635,
+  "elapsedMs": 9295,
   "summary": {
     "corpus1Inventory10": "10/10",
     "corpus2Standard30Core": "30/30",

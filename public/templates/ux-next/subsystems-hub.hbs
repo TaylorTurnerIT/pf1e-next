@@ -1,0 +1,381 @@
+{{! PF1e-Next Subsystems Hub (Companions, Occult, Mythic/Tech, GM UE Loot) }}
+{{#if authorized}}
+<section class="pf1-subsystems-shell" data-actor-id="{{actorId}}" aria-label="Subsystems Hub">
+  <header class="pf1-subsystems-header">
+    <div class="pf1-subsystems-title-group">
+      <h2 class="pf1-subsystems-title">{{actorName}}</h2>
+      <span class="pf1-subsystems-subtitle"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Subsystems Hub</span>
+    </div>
+    <button
+      type="button"
+      class="pf1-subsystems-btn"
+      data-action="toggleShowAllTabs"
+      data-show-all-tabs="{{#if showAllTabs}}false{{else}}true{{/if}}"
+      aria-pressed="{{#if showAllTabs}}true{{else}}false{{/if}}"
+    >
+      {{#if showAllTabs}}Recommended Only{{else}}Show All Tabs{{/if}}
+    </button>
+  </header>
+
+  {{#if hasError}}
+    <div class="pf1-subsystems-notice is-error" role="alert">{{lastError}}</div>
+  {{/if}}
+  {{#if hasNotice}}
+    <div class="pf1-subsystems-notice is-info" role="status">{{lastNotice}}</div>
+  {{/if}}
+
+  {{#if hasVisibleTabs}}
+    <nav class="pf1-subsystems-tabs" role="tablist" aria-label="Subsystem Categories">
+      {{#each visibleTabs}}
+        <button
+          type="button"
+          role="tab"
+          class="pf1-subsystems-tab{{#if isActive}} is-active{{/if}}"
+          data-action="switchSubsystemTab"
+          data-tab="{{id}}"
+          aria-selected="{{#if isActive}}true{{else}}false{{/if}}"
+        >
+          {{label}}
+        </button>
+      {{/each}}
+    </nav>
+  {{/if}}
+
+  {{#if showEmptyHint}}
+    <div class="pf1-subsystems-empty" role="status">
+      <p>No specialized subsystems detected on this character sheet.</p>
+      <p>Use <strong>Show All Tabs</strong> above to inspect Companions, Occult, or Mythic &amp; Tech tools.</p>
+    </div>
+  {{/if}}
+
+  {{#if isTabCompanions}}
+    {{#with companions}}
+      <div class="pf1-subsystems-grid" role="tabpanel" aria-label="Multi-Body Companions">
+        <article class="pf1-subsystems-card">
+          <h3><i class="fa-solid fa-paw" aria-hidden="true"></i> Animal Companion (CRB Table 3-8)</h3>
+          <dl class="pf1-subsystems-kv">
+            <div><dt>Effective Druid Level</dt><dd>{{animalCompanion.effectiveDruidLevel}}</dd></div>
+            <div><dt>Boon Companion Bonus</dt><dd>+{{animalCompanion.boonCompanionBonus}}</dd></div>
+            <div><dt>Companion Int</dt><dd>{{companionInt}}</dd></div>
+            <div><dt>Animal Feats Only</dt><dd>{{#if animalCompanion.animalFeatsOnly}}Yes (Int &lt; 3){{else}}No{{/if}}</dd></div>
+          </dl>
+          {{#with animalCompanion.table}}
+            <dl class="pf1-subsystems-kv">
+              <div><dt>HD / BAB</dt><dd>{{hitDice}} HD / +{{baseAttackBonus}}</dd></div>
+              <div><dt>Saves (F/R/W)</dt><dd>+{{fortSave}} / +{{refSave}} / +{{willSave}}</dd></div>
+              <div><dt>Natural Armor</dt><dd>+{{naturalArmorBonus}}</dd></div>
+              <div><dt>STR/DEX Bonus</dt><dd>+{{strDexBonus}}</dd></div>
+              <div><dt>Tricks / Feats</dt><dd>{{bonusTricks}} / {{feats}}</dd></div>
+            </dl>
+          {{/with}}
+          <div class="pf1-subsystems-actions">
+            <button
+              type="button"
+              class="pf1-subsystems-btn"
+              data-action="updateCompanionConfig"
+              data-boon-companion="{{#if hasBoonCompanion}}false{{else}}true{{/if}}"
+            >
+              {{#if hasBoonCompanion}}Disable Boon Companion{{else}}Enable Boon Companion{{/if}}
+            </button>
+          </div>
+          {{#if hasLinkedActors}}
+            <label class="pf1-subsystems-field">
+              <span>Linked Companion Actor</span>
+              <select data-role="linked-companion-select" aria-label="Linked Companion Actor">
+                <option value="">None</option>
+                {{#each linkedActors}}
+                  <option value="{{uuid}}" {{#if isSelected}}selected{{/if}}>{{name}}</option>
+                {{/each}}
+              </select>
+            </label>
+          {{/if}}
+        </article>
+
+        <article class="pf1-subsystems-card">
+          <h3><i class="fa-solid fa-crow" aria-hidden="true"></i> Familiar Bond (CRB p. 82)</h3>
+          <dl class="pf1-subsystems-kv">
+            <div><dt>Master Level</dt><dd>{{familiar.effectiveMasterLevel}}</dd></div>
+            <div><dt>HP / Int / NA</dt><dd>{{familiar.maxHp}} / {{familiar.intelligence}} / +{{familiar.naturalArmorBonus}}</dd></div>
+            <div><dt>Share Spells</dt><dd>{{#if familiar.shareSpells}}Yes{{else}}No{{/if}}</dd></div>
+            <div><dt>Alertness</dt><dd>{{#if familiar.alertnessActive}}Active{{else}}Out of reach{{/if}}</dd></div>
+            <div><dt>Spell Resistance</dt><dd>{{familiar.spellResistance}}</dd></div>
+          </dl>
+          <div class="pf1-subsystems-actions">
+            <button
+              type="button"
+              class="pf1-subsystems-btn"
+              data-action="updateCompanionConfig"
+              data-within-arms-reach="{{#if familiarWithinArmsReach}}false{{else}}true{{/if}}"
+            >
+              {{#if familiarWithinArmsReach}}Move Out of Reach{{else}}Return to Arm's Reach{{/if}}
+            </button>
+          </div>
+        </article>
+
+        <article class="pf1-subsystems-card">
+          <h3><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Synthesist Fused State (UM p. 80)</h3>
+          <p class="pf1-subsystems-muted">
+            Status: <strong>{{#if synthesistFused}}Fused{{else}}Unfused{{/if}}</strong>
+          </p>
+          {{#with synthesistState}}
+            <dl class="pf1-subsystems-kv">
+              <div><dt>Fused STR/DEX/CON</dt><dd>{{fusedAbilities.str}} / {{fusedAbilities.dex}} / {{fusedAbilities.con}}</dd></div>
+              <div><dt>Fused INT/WIS/CHA</dt><dd>{{fusedAbilities.int}} / {{fusedAbilities.wis}} / {{fusedAbilities.cha}}</dd></div>
+              <div><dt>Permanent / Temp HP</dt><dd>{{permanentHpPool}} / {{tempHpPool}}</dd></div>
+              <div><dt>Effective Armor AC</dt><dd>+{{effectiveArmorAcBonus}}</dd></div>
+              <div><dt>Shared Action Pool</dt><dd>{{sharedActionPool.standard}} Std / {{sharedActionPool.move}} Move / {{sharedActionPool.swift}} Swift</dd></div>
+            </dl>
+          {{/with}}
+          {{#if hasSynthesistViolations}}
+            <ul class="pf1-subsystems-warnings" role="alert">
+              {{#each synthesistState.violations}}
+                <li>{{this}}</li>
+              {{/each}}
+            </ul>
+          {{/if}}
+          <div class="pf1-subsystems-actions">
+            <button
+              type="button"
+              class="pf1-subsystems-btn"
+              data-action="toggleSynthesistFused"
+              data-fused="{{#if synthesistFused}}false{{else}}true{{/if}}"
+            >
+              {{#if synthesistFused}}Unfuse Eidolon{{else}}Fuse Eidolon{{/if}}
+            </button>
+          </div>
+        </article>
+
+        <article class="pf1-subsystems-card">
+          <h3><i class="fa-solid fa-users" aria-hidden="true"></i> Leadership (CRB p. 129)</h3>
+          <dl class="pf1-subsystems-kv">
+            <div><dt>Eligible</dt><dd>{{#if leadership.eligible}}Yes{{else}}No (L7+ &amp; Feat){{/if}}</dd></div>
+            <div><dt>Derived Score</dt><dd>{{leadership.derivedScore}}</dd></div>
+            <div><dt>Max Cohort Level</dt><dd>{{leadership.maxCohortLevel}}</dd></div>
+          </dl>
+          <ul class="pf1-subsystems-chip-list">
+            {{#each followerSummary}}
+              <li class="pf1-subsystems-chip">L{{tier}}: {{count}}</li>
+            {{/each}}
+          </ul>
+        </article>
+      </div>
+    {{/with}}
+  {{/if}}
+
+  {{#if isTabOccult}}
+    {{#with occult}}
+      <div class="pf1-subsystems-grid" role="tabpanel" aria-label="Occult Subsystems">
+        <article class="pf1-subsystems-card">
+          <h3><i class="fa-solid fa-fire-flame-curved" aria-hidden="true"></i> Kineticist Burn &amp; Gather Power</h3>
+          <dl class="pf1-subsystems-kv">
+            <div><dt>Current Burn</dt><dd>{{kineticistCurrentBurn}} / {{kineticistBlast.dailyBurnCap}}</dd></div>
+            <div><dt>Max Burn / Round</dt><dd>{{kineticistBlast.maxBurnPerRound}}</dd></div>
+            <div><dt>Supercharge (L11+)</dt><dd>{{#if kineticistBlast.superchargeActive}}Active{{else}}Inactive{{/if}}</dd></div>
+            <div><dt>Nonlethal Damage</dt><dd>{{kineticistBlast.nonlethalDamage}}</dd></div>
+            <div><dt>Status</dt><dd>{{#if kineticistBlast.isUnconscious}}KO Blocked{{else}}{{#if kineticistBlast.isStaggered}}Staggered{{else}}Ready{{/if}}{{/if}}</dd></div>
+          </dl>
+          <div class="pf1-subsystems-actions">
+            <button type="button" class="pf1-subsystems-btn" data-action="kineticistAcceptBurn" data-gather-mode="move">
+              Accept Burn (Move Gather)
+            </button>
+            <button type="button" class="pf1-subsystems-btn" data-action="kineticistResetBurn">
+              Reset Burn
+            </button>
+          </div>
+        </article>
+
+        <article class="pf1-subsystems-card">
+          <h3><i class="fa-solid fa-brain" aria-hidden="true"></i> Psychic Cast &amp; Phrenic Pool</h3>
+          <dl class="pf1-subsystems-kv">
+            <div><dt>Thought DC Penalty</dt><dd>+{{psychicCast.thoughtDcPenalty}}</dd></div>
+            <div><dt>Concentration DC</dt><dd>{{psychicCast.concentrationDc}}</dd></div>
+            <div><dt>Phrenic Remaining</dt><dd>{{psychicCast.phrenicRemainingAfter}} / {{psychicCast.maxPhrenicPool}}</dd></div>
+            <div><dt>Status</dt><dd>{{#if psychicCast.canCast}}Can Cast{{else}}Blocked{{/if}}</dd></div>
+          </dl>
+          <div class="pf1-subsystems-actions">
+            <button type="button" class="pf1-subsystems-btn" data-action="psychicSpendPhrenic" data-points="1">
+              Spend 1 Phrenic
+            </button>
+          </div>
+        </article>
+
+        <article class="pf1-subsystems-card">
+          <h3><i class="fa-solid fa-gem" aria-hidden="true"></i> Occultist Mental Focus</h3>
+          <p class="pf1-subsystems-muted">
+            Pool: {{occultistFocus.allocatedTotal}} / {{occultistFocus.totalFocusPool}}
+            (Generic: {{occultistFocus.remainingGenericFocus}})
+          </p>
+          <ul class="pf1-subsystems-focus-list">
+            {{#each occultistSchools}}
+              <li class="pf1-subsystems-focus-row">
+                <span class="pf1-subsystems-focus-name">{{label}} ({{resonantPowerName}}: +{{resonantBonus}})</span>
+                <span class="pf1-subsystems-focus-controls">
+                  <button
+                    type="button"
+                    class="pf1-subsystems-btn is-mini"
+                    data-action="occultistAdjustFocus"
+                    data-school="{{school}}"
+                    data-delta="-1"
+                    aria-label="Decrease {{label}} focus"
+                  >
+                    -
+                  </button>
+                  <span class="pf1-subsystems-focus-pts">{{allocatedPoints}}</span>
+                  <button
+                    type="button"
+                    class="pf1-subsystems-btn is-mini"
+                    data-action="occultistAdjustFocus"
+                    data-school="{{school}}"
+                    data-delta="1"
+                    aria-label="Increase {{label}} focus"
+                  >
+                    +
+                  </button>
+                </span>
+              </li>
+            {{/each}}
+          </ul>
+        </article>
+
+        <article class="pf1-subsystems-card">
+          <h3><i class="fa-solid fa-eye" aria-hidden="true"></i> Mesmerist Stare &amp; Medium Spirit</h3>
+          <dl class="pf1-subsystems-kv">
+            <div><dt>Hypnotic Will Penalty</dt><dd>{{mesmeristStare.willSavePenalty}}</dd></div>
+            <div><dt>Painful Stare</dt><dd>{{#if mesmeristAlreadyTriggeredThisRound}}Used This Round{{else}}Ready (+{{mesmeristStare.flatBonusDamage}}){{/if}}</dd></div>
+            <div><dt>Medium Spirit</dt><dd>{{mediumSpiritLabel}} ({{mediumResult.influenceAfter}}/6)</dd></div>
+            <div><dt>Spirit Penalty / Lock</dt><dd>{{mediumResult.spiritPenalty}}{{#if mediumResult.npcTakeoverLocked}} (NPC Takeover){{/if}}</dd></div>
+          </dl>
+          <div class="pf1-subsystems-actions">
+            <button type="button" class="pf1-subsystems-btn" data-action="mesmeristTriggerStare" data-trigger-source="mesmerist">
+              Trigger Painful Stare
+            </button>
+            <button type="button" class="pf1-subsystems-btn" data-action="mediumAdjustInfluence" data-delta="1">
+              +1 Influence
+            </button>
+            <button type="button" class="pf1-subsystems-btn" data-action="mediumAdjustInfluence" data-delta="-1">
+              -1 Influence
+            </button>
+          </div>
+        </article>
+      </div>
+    {{/with}}
+  {{/if}}
+
+  {{#if isTabMythicTech}}
+    {{#with mythicTech}}
+      <div class="pf1-subsystems-grid" role="tabpanel" aria-label="Mythic and Technology">
+        <article class="pf1-subsystems-card">
+          <h3><i class="fa-solid fa-star" aria-hidden="true"></i> Mythic Path &amp; Power</h3>
+          {{#with mythicProfile}}
+            <dl class="pf1-subsystems-kv">
+              <div><dt>Path / Tier</dt><dd>{{pathName}} {{tier}}</dd></div>
+              <div><dt>Bonus HP</dt><dd>+{{bonusHp}}</dd></div>
+              <div><dt>Surge Die</dt><dd>{{surgeDie}}</dd></div>
+              <div><dt>Max Power</dt><dd>{{mythicPowerMax}}</dd></div>
+            </dl>
+          {{/with}}
+          <p class="pf1-subsystems-muted">Remaining Mythic Power: <strong>{{mythicPowerRemaining}}</strong></p>
+          {{#if hasLastSurgeRoll}}
+            <p class="pf1-subsystems-muted">Last Surge ({{lastSurgeRoll.surgeDie}}): +{{lastSurgeRoll.bonus}}</p>
+          {{/if}}
+          <div class="pf1-subsystems-actions">
+            <button type="button" class="pf1-subsystems-btn" data-action="mythicSpendPower" data-cost="1">
+              Spend 1 Power
+            </button>
+            <button type="button" class="pf1-subsystems-btn" data-action="mythicRestPool">
+              Rest Pool
+            </button>
+          </div>
+        </article>
+
+        <article class="pf1-subsystems-card">
+          <h3><i class="fa-solid fa-bolt" aria-hidden="true"></i> Technology Charges &amp; Timeworn</h3>
+          <dl class="pf1-subsystems-kv">
+            <div><dt>Device</dt><dd>{{techItemName}}</dd></div>
+            <div><dt>Charges</dt><dd>{{techChargesRemaining}} / {{techCapacity}}</dd></div>
+            <div><dt>Timeworn</dt><dd>{{#if techIsTimeworn}}Yes (No Recharge){{else}}No{{/if}}</dd></div>
+          </dl>
+          {{#if hasLastTechUsage}}
+            <p class="pf1-subsystems-muted">
+              Last Use: {{lastTechUsage.totalChargesSpent}} spent{{#if lastTechUsage.glitchTriggered}} &mdash; Glitch: {{lastTechUsage.glitchOutcome}}{{/if}}
+            </p>
+          {{/if}}
+          <div class="pf1-subsystems-actions">
+            <button type="button" class="pf1-subsystems-btn" data-action="techUseCharge" data-cost="1">
+              Use 1 Charge
+            </button>
+          </div>
+        </article>
+
+        <article class="pf1-subsystems-card">
+          <h3><i class="fa-solid fa-microchip" aria-hidden="true"></i> Cybertech Implantation Load</h3>
+          <dl class="pf1-subsystems-kv">
+            <div><dt>Used / Int Cap</dt><dd>{{cybertechLoad.usedImplantationPoints}} / {{cybertechLoad.maxImplantationPoints}}</dd></div>
+            <div><dt>Remaining</dt><dd>{{cybertechLoad.remainingImplantationPoints}}</dd></div>
+            <div><dt>Over Capacity</dt><dd>{{#if cybertechLoad.overCapacity}}Yes{{else}}No{{/if}}</dd></div>
+          </dl>
+          {{#if cybertechLoad.overCapacity}}
+            <p class="pf1-subsystems-notice is-error" role="alert">{{cybertechLoad.reason}}</p>
+          {{/if}}
+        </article>
+      </div>
+    {{/with}}
+  {{/if}}
+
+  {{#if viewerIsGm}}
+    {{#if isTabLoot}}
+      {{#with loot}}
+        <section class="pf1-subsystems-card pf1-subsystems-loot-panel" role="tabpanel" aria-label="GM Ultimate Equipment Loot Roller">
+          <header class="pf1-subsystems-loot-head">
+            <h3><i class="fa-solid fa-dice-d20" aria-hidden="true"></i> Ultimate Equipment Loot Roller <span class="pf1-subsystems-gm-badge">GM Only</span></h3>
+            <span class="pf1-subsystems-muted">{{filteredTableCount}} / {{totalTableCount}} tables</span>
+          </header>
+          <input
+            type="search"
+            class="pf1-subsystems-search"
+            data-role="ue-loot-search"
+            value="{{searchQuery}}"
+            placeholder="Filter compiled UE tables..."
+            aria-label="Filter Ultimate Equipment tables"
+          />
+          {{#if hasLastOutcome}}
+            <div class="pf1-subsystems-notice is-info" role="status">
+              <strong>Last Roll:</strong> {{lastOutcomeLabel}} ({{lastOutcomeChain}})
+            </div>
+          {{/if}}
+          {{#if hasTables}}
+            <ul class="pf1-subsystems-loot-list">
+              {{#each tables}}
+                <li class="pf1-subsystems-loot-row{{#if isSelected}} is-selected{{/if}}">
+                  <span class="pf1-subsystems-loot-meta">
+                    <strong>{{name}}</strong>
+                    <span class="pf1-subsystems-muted">{{formula}} &middot; {{resultCount}} entries</span>
+                  </span>
+                  <button
+                    type="button"
+                    class="pf1-subsystems-btn is-mini"
+                    data-action="rollUeLootTable"
+                    data-table-id="{{id}}"
+                  >
+                    Roll
+                  </button>
+                </li>
+              {{/each}}
+            </ul>
+          {{else}}
+            <p class="pf1-subsystems-muted">No Ultimate Equipment tables match this filter.</p>
+          {{/if}}
+        </section>
+      {{/with}}
+    {{/if}}
+  {{/if}}
+
+  <footer class="pf1-subsystems-footer">
+    <span class="pf1-subsystems-provenance">original_book_verified: false</span>
+  </footer>
+</section>
+{{else}}
+<section class="pf1-subsystems-unauthorized" role="alert">
+  <p>Only the actor owner or GM can view or modify subsystem state.</p>
+</section>
+{{/if}}

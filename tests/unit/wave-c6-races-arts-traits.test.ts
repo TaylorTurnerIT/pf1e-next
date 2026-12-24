@@ -166,8 +166,8 @@ describe("Wave C6 Part 3 — Compiled Races Catalog", () => {
     expect(android.senses.lowLightVision).toBe(true);
   });
 
-  it("links compiled race slugs cleanly against real compiled_trait_rules.json (516 ARTs, 1563 traits)", () => {
-    expect(traitRules.traits.length).toBe(1563);
+  it("links compiled race slugs cleanly against real compiled_trait_rules.json (516 ARTs, 1584 traits)", () => {
+    expect(traitRules.traits.length).toBe(1584);
     const altCount = traitRules.racialTraits.filter((rt) => rt.isAlternate).length;
     expect(altCount).toBe(516);
 

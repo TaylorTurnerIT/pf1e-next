@@ -8,6 +8,7 @@
 
 import { CharacterSheetPF } from "./character-sheet.mjs";
 import { AltSheetMixin } from "./alt-sheet-mixin.mjs";
+import { openSubsystemsHub } from "../ux-next/alt-subsystems-hub-app.mjs";
 
 export class AltCharacterSheetPF extends AltSheetMixin(CharacterSheetPF) {
   static SHEET_CONFIG = {
@@ -15,4 +16,15 @@ export class AltCharacterSheetPF extends AltSheetMixin(CharacterSheetPF) {
     types: ["character"],
     makeDefault: true,
   };
+
+  static DEFAULT_OPTIONS = {
+    actions: {
+      openSubsystemsHub: AltCharacterSheetPF.#onOpenSubsystemsHub,
+    },
+  };
+
+  static async #onOpenSubsystemsHub() {
+    globalThis.Hooks?.callAll?.("pf1NextOpenSubsystemsHub", this.actor);
+    return openSubsystemsHub(this.actor);
+  }
 }
