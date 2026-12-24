@@ -21,12 +21,40 @@
 }
 
 .pf1-next-card__header,
-.pf1-next-spell-card .card-header {
+.pf1-next-spell-card .card-header,
+.pf1-next-turn-tick .card-header {
   display: flex;
   align-items: center;
   gap: var(--pf1n-space-2);
   padding-bottom: var(--pf1n-space-2);
   border-bottom: 1px solid var(--pf1n-border-subtle);
+  background: transparent;
+  color: var(--pf1n-ink);
+}
+
+.pf1-next-turn-tick .spell-name {
+  margin: 0;
+  border: 0;
+  color: var(--pf1n-ink);
+  font-size: var(--pf1n-fs-md);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.pf1-next-turn-tick .detail-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  margin: 0;
+  padding-left: var(--pf1n-space-4);
+  color: var(--pf1n-ink);
+  font-size: var(--pf1n-fs-xs);
+}
+
+.pf1-next-turn-tick .card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pf1n-space-1);
 }
 
 .pf1-next-card__avatar,

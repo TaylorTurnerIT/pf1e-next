@@ -8,11 +8,15 @@
  */
 
 :where(.pf1n-app:not(.pf1alt)) :where(button) {
-  width: auto;
-  height: auto;
   margin: 0;
   box-shadow: none;
   line-height: 1.3;
+}
+
+:where(.pf1n-app:not(.pf1alt))
+  :where(button:not(.icon, .fa-solid, .fa-regular, .fa-brands, .fas, .far, .fab, [class*="fa-"])) {
+  width: auto;
+  height: auto;
   font-family: inherit;
 }
 

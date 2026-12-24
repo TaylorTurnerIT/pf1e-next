@@ -69,21 +69,22 @@
 
 .pf1-poly-filters {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: stretch;
-  justify-content: space-between;
-  gap: var(--pf1n-space-2);
-  padding-right: var(--pf1n-space-3);
+  gap: 0;
   background: var(--pf1n-bg-elevated);
   border-bottom: 1px solid var(--pf1n-border-subtle);
   min-width: 0;
 }
 
 .pf1-poly-family-tabs {
-  flex: 1 1 auto;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
   min-width: 0;
+  max-width: 100%;
+  overflow-x: visible;
   padding: 0 var(--pf1n-space-2);
-  border-bottom: 0;
+  border-bottom: 1px solid var(--pf1n-border-subtle);
   background: transparent;
 }
 
@@ -94,22 +95,24 @@
 
 .pf1-poly-search-wrap {
   position: relative;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  flex: 0 0 auto;
-  padding: var(--pf1n-space-1) 0;
+  flex: 1 1 100%;
+  min-width: 0;
+  padding: var(--pf1n-space-1) var(--pf1n-space-3);
 }
 
 .pf1-poly-search {
-  width: 11rem;
+  width: 100%;
+  max-width: 16rem;
   min-height: 1.8rem;
   padding: var(--pf1n-space-1) var(--pf1n-space-5) var(--pf1n-space-1) var(--pf1n-space-2);
   font-size: var(--pf1n-fs-xs);
 }
 
 .pf1-poly-clear-btn {
-  position: absolute;
-  right: 0.2rem;
+  position: relative;
+  margin-left: -1.6rem;
   min-width: 1.3rem;
   min-height: 1.3rem;
   padding: 0;

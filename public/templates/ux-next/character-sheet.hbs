@@ -25,7 +25,7 @@
           </div>
           {{#if hasXp}}
             <div class="pf1ns-xp-track" role="progressbar" aria-valuenow="{{xpCurrent}}" aria-valuemin="0" aria-valuemax="{{xpMax}}">
-              <span class="pf1ns-xp-fill" style="width: {{xpPct}}%;"></span>
+              <span class="pf1ns-xp-fill" data-bar-pct="{{xpPct}}"></span>
             </div>
           {{/if}}
         </div>
@@ -110,7 +110,7 @@
               </div>
               <div class="pf1ns-health-content">
                 <div class="pf1ns-hp-track" role="progressbar" aria-valuenow="{{hp.current}}" aria-valuemin="0" aria-valuemax="{{hp.max}}">
-                  <span class="pf1ns-hp-fill" style="width: {{hp.pct}}%;"></span>
+                  <span class="pf1ns-hp-fill" data-bar-pct="{{hp.pct}}"></span>
                 </div>
                 <div class="pf1ns-hp-sub">
                   <span>Temp {{#if hp.temp}}+{{hp.temp}}{{else}}0{{/if}}</span>

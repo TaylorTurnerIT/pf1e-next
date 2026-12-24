@@ -513,15 +513,18 @@
       font-size: var(--font-size-12);
       margin: 0 6px;
       border-bottom: 3px solid var(--pf1alt-filter-border-color);
+      color: var(--pf1n-ink-muted);
       white-space: nowrap;
 
       &:hover {
         text-shadow: 0 0 4px var(--pf1alt-hover-shadow);
         border-bottom: 3px solid var(--pf1alt-font-color-muted);
+        color: var(--pf1n-ink);
       }
 
       &.active {
         border-bottom: 3px solid var(--pf1alt-nav-border-active-color);
+        color: var(--pf1n-ink);
       }
     }
   }
@@ -4634,17 +4637,27 @@
   gap: var(--pf1n-space-1);
 }
 
+.pf1alt.sheet.actor .tab.spellbook .inventory-filters.spellbook-configuration {
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: var(--pf1n-space-1) var(--pf1n-space-3);
+}
+
 .pf1alt.sheet.actor .tab.spellbook .spell-range {
   display: flex;
-  flex-wrap: nowrap;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   gap: var(--pf1n-space-4);
   margin: 0 0 var(--pf1n-space-2);
   padding: var(--pf1n-space-1) var(--pf1n-space-2);
   border-top: 1px solid var(--pf1n-border-subtle);
   border-bottom: 1px solid var(--pf1n-border-subtle);
-  overflow-x: auto;
+  overflow-x: visible;
 }
 
 .pf1alt.sheet.actor .tab.spellbook .pf1alt-spell-range-item {
@@ -4670,7 +4683,7 @@
 }
 
 .pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list {
-  --pf1n-cols: minmax(140px, 1fr) 6rem 6.75rem 4.75rem 4.25rem 5.5rem;
+  --pf1n-cols: minmax(140px, 1fr) 8.5rem 6.75rem 4.75rem 4.25rem 5.5rem;
   display: flex;
   flex-direction: column;
   overflow-x: auto;
@@ -4680,7 +4693,7 @@
 }
 
 .pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list.has-controls {
-  --pf1n-cols: minmax(140px, 1fr) 6rem 6.75rem 4.75rem 4.25rem 5.5rem 4.5rem;
+  --pf1n-cols: minmax(140px, 1fr) 8.5rem 6.75rem 4.75rem 4.25rem 5.5rem 4.5rem;
 }
 
 .pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list > .pf1n-data-list-head,
@@ -4715,6 +4728,7 @@
 
 .pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list .item-detail.spell-uses {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
   gap: 2px;

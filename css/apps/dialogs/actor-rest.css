@@ -105,3 +105,8 @@
 .pf1.application.actor-rest .pf1n-rest-submit {
   min-width: 6.5rem;
 }
+
+.pf1.application.actor-rest input::placeholder {
+  color: var(--pf1n-ink-muted);
+  opacity: 1;
+}

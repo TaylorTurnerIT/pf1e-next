@@ -32,6 +32,12 @@ jobs:
       - name: Type-check PF1e-Next TypeScript
         run: npm run typecheck:next
 
+      - name: Check UI design idioms
+        run: npm run lint:design
+
+      - name: Run ESLint
+        run: npm run lint
+
       - name: Run unit tests
         run: npm run test:unit
 

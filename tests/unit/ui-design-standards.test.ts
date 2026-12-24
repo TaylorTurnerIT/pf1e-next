@@ -1,6 +1,30 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+// @ts-expect-error -- tools/check-design-idioms.mjs is an untyped Node ESM guard script.
+import { runDesignIdiomChecks as runDesignIdiomChecksRaw } from "../../tools/check-design-idioms.mjs";
+
+interface DesignIdiomViolation {
+  readonly rule: string;
+  readonly file: string;
+  readonly line: number;
+  readonly message: string;
+}
+
+interface DesignIdiomReport {
+  readonly violations: readonly DesignIdiomViolation[];
+  readonly counts: {
+    readonly cssFiles: number;
+    readonly hbsFiles: number;
+    readonly mjsFiles: number;
+    readonly toolWindowFiles: number;
+    readonly staticActions: number;
+    readonly totalFiles: number;
+  };
+}
+
+const runDesignIdiomChecks = runDesignIdiomChecksRaw as (rootDir?: string) => DesignIdiomReport;
 
 const ROOT = process.cwd();
 
@@ -649,5 +673,65 @@ describe("UI Design Standards: Layers, Alpha-Composited WCAG AA Tokens & Unslop 
     const altSheetHbs = fs.readFileSync(ACTOR_HEADER_HBS_PATH, "utf8");
     expect(altSheetHbs).toContain('data-action="openSubsystemsHub"');
     expect(altSheetHbs).toContain("pf1alt-next-tool");
+  });
+
+  it("passes the full-corpus static design idiom guard with 0 violations and catches injected violations", () => {
+    const report = runDesignIdiomChecks(ROOT);
+    expect(report.counts.cssFiles).toBeGreaterThanOrEqual(24);
+    expect(report.counts.hbsFiles).toBeGreaterThanOrEqual(32);
+    expect(report.counts.mjsFiles).toBeGreaterThanOrEqual(15);
+    expect(report.counts.toolWindowFiles).toBeGreaterThanOrEqual(9);
+    expect(report.counts.staticActions).toBeGreaterThanOrEqual(167);
+    expect(
+      report.violations,
+      report.violations.map((v) => `[${v.rule}] ${v.file}:${v.line} — ${v.message}`).join("\n"),
+    ).toEqual([]);
+
+    // Negative boundary test: verify the guard fails closed on injected antipatterns.
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "pf1n-idiom-guard-"));
+    try {
+      fs.mkdirSync(path.join(tmpRoot, "css/next"), { recursive: true });
+      fs.mkdirSync(path.join(tmpRoot, "public/templates/ux-next"), { recursive: true });
+      fs.mkdirSync(path.join(tmpRoot, "module/applications/ux-next"), { recursive: true });
+      fs.writeFileSync(
+        path.join(tmpRoot, "css/pf1.css"),
+        "@layer pf1n.reset;\n",
+      );
+      fs.writeFileSync(
+        path.join(tmpRoot, "css/next/_index.css"),
+        '@import "bad.css" layer(pf1n.surfaces);\n',
+      );
+      fs.writeFileSync(
+        path.join(tmpRoot, "css/next/bad.css"),
+        [
+          "@layer pf1n.surfaces {",
+          "  .x { --pf1b-bg: #ff00aa; color: oklch(0.6 0.2 250); font-size: 10px; border-radius: 999px; opacity: 0.5; transition: all 1s; }",
+          "}",
+          "td { display: flex; }",
+        ].join("\n"),
+      );
+      fs.writeFileSync(
+        path.join(tmpRoot, "public/templates/ux-next/bad.hbs"),
+        "<button style=\"color: red\" title=\"raw\" data-action='ghostAction'>{{{unsafeHtml}}} legacyBackup</button>",
+      );
+      fs.writeFileSync(
+        path.join(tmpRoot, "module/applications/ux-next/bad-app.mjs"),
+        'export const X = { classes: ["app", "pf1alt"] };',
+      );
+
+      const neg = runDesignIdiomChecks(tmpRoot);
+      const rules = new Set(neg.violations.map((v) => v.rule));
+      expect(rules).toContain("cascade-layers");
+      expect(rules).toContain("app-local-tokens");
+      expect(rules).toContain("literal-color");
+      expect(rules).toContain("typography-floor");
+      expect(rules).toContain("banned-idiom");
+      expect(rules).toContain("tool-window-classes");
+      expect(rules).toContain("template-hygiene");
+      expect(rules).toContain("dead-data-action");
+    }
+    finally {
+      fs.rmSync(tmpRoot, { recursive: true, force: true });
+    }
   });
 });

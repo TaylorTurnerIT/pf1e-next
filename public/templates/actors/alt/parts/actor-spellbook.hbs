@@ -64,7 +64,7 @@
             <div class="item-detail spell-uses is-num">
               {{#unless ../spellPoints.enabled}}
                 {{#if section.usesSlots}}
-                  <span>{{section.uses}} / {{numberFormatAlt section.slots.total}}</span>
+                  <span>{{section.uses}} / {{#if (and (ne section.slots.total null) (gte section.slots.total 0))}}{{numberFormatAlt section.slots.total}}{{else}}0{{/if}}</span>
                 {{else}}
                   <span>{{section.uses}} / {{section.slots}}</span>
                 {{/if}}

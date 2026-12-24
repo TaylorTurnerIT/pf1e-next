@@ -16,11 +16,15 @@
  */
 
 :where(.pf1n-app:not(.pf1alt)) :where(button) {
-  width: auto;
-  height: auto;
   margin: 0;
   box-shadow: none;
   line-height: 1.3;
+}
+
+:where(.pf1n-app:not(.pf1alt))
+  :where(button:not(.icon, .fa-solid, .fa-regular, .fa-brands, .fas, .far, .fab, [class*="fa-"])) {
+  width: auto;
+  height: auto;
   font-family: inherit;
 }
 
@@ -418,8 +422,15 @@
     outline-offset: 1px;
   }
 
+  :is(.application.pf1n-app, .pf1.application, .pf1alt, .pf1-alt, #combat, #combat-popout)
+    .window-header
+    .header-control:is(.icon, .fa-solid, .fa-regular, .fa-brands, .fas, .far, .fab, [class*="fa-"]) {
+    font-family: var(--_fa-family, var(--font-awesome));
+    font-weight: var(--fa-style, 900);
+  }
+
   /* Opaque window content eliminates GAME PAUSED / canvas bleed through dialogs */
-  :is(.application.pf1n-app, .pf1.application, .pf1alt, .pf1-alt) .window-content {
+  :is(.application.pf1n-app, .pf1.application, .pf1alt, .pf1-alt, #combat, #combat-popout) .window-content {
     background: var(--pf1n-bg-surface);
     color: var(--pf1n-ink);
   }
@@ -428,14 +439,123 @@
     border-bottom: none;
   }
 
+  /* Capture resolved dark tokens on body.theme-dark so Foundry v14's hardcoded
+     <ol class="chat-log plain themed theme-light"> cannot flip dark chat cards light */
+  body.theme-dark {
+    --pf1n-chat-dark-canvas: var(--pf1n-bg-canvas);
+    --pf1n-chat-dark-surface: var(--pf1n-bg-surface);
+    --pf1n-chat-dark-elevated: var(--pf1n-bg-elevated);
+    --pf1n-chat-dark-subtle: var(--pf1n-bg-subtle);
+    --pf1n-chat-dark-hover: var(--pf1n-bg-hover);
+    --pf1n-chat-dark-active: var(--pf1n-bg-active);
+    --pf1n-chat-dark-box-header-bg: var(--pf1n-box-header-bg);
+    --pf1n-chat-dark-box-header-ink: var(--pf1n-box-header-ink);
+    --pf1n-chat-dark-box-content-bg: var(--pf1n-box-content-bg);
+    --pf1n-chat-dark-border-subtle: var(--pf1n-border-subtle);
+    --pf1n-chat-dark-border-strong: var(--pf1n-border-strong);
+    --pf1n-chat-dark-border-control: var(--pf1n-border-control);
+    --pf1n-chat-dark-ink: var(--pf1n-ink);
+    --pf1n-chat-dark-ink-muted: var(--pf1n-ink-muted);
+    --pf1n-chat-dark-ink-faint: var(--pf1n-ink-faint);
+    --pf1n-chat-dark-disabled-bg: var(--pf1n-disabled-bg);
+    --pf1n-chat-dark-disabled-ink: var(--pf1n-disabled-ink);
+    --pf1n-chat-dark-disabled-border: var(--pf1n-disabled-border);
+    --pf1n-chat-dark-primary: var(--pf1n-primary);
+    --pf1n-chat-dark-primary-hover: var(--pf1n-primary-hover);
+    --pf1n-chat-dark-primary-ink: var(--pf1n-primary-ink);
+    --pf1n-chat-dark-accent: var(--pf1n-accent);
+    --pf1n-chat-dark-accent-surface: var(--pf1n-accent-surface);
+    --pf1n-chat-dark-accent-border: var(--pf1n-accent-border);
+    --pf1n-chat-dark-status-ok: var(--pf1n-status-ok);
+    --pf1n-chat-dark-status-ok-surface: var(--pf1n-status-ok-surface);
+    --pf1n-chat-dark-status-warn: var(--pf1n-status-warn);
+    --pf1n-chat-dark-status-warn-surface: var(--pf1n-status-warn-surface);
+    --pf1n-chat-dark-status-danger: var(--pf1n-status-danger);
+    --pf1n-chat-dark-status-danger-surface: var(--pf1n-status-danger-surface);
+    --pf1n-chat-dark-meta-ink: var(--pf1n-meta-ink);
+    --pf1n-chat-dark-meta-surface: var(--pf1n-meta-surface);
+    --pf1n-chat-dark-whisper-bg: var(--pf1n-whisper-bg);
+    --pf1n-chat-dark-whisper-border: var(--pf1n-whisper-border);
+    --pf1n-chat-dark-blind-bg: var(--pf1n-blind-bg);
+    --pf1n-chat-dark-blind-border: var(--pf1n-blind-border);
+  }
+
+  body.theme-dark #chat .chat-log,
+  body.theme-dark .chat-message {
+    --pf1n-bg-canvas: var(--pf1n-chat-dark-canvas);
+    --pf1n-bg-surface: var(--pf1n-chat-dark-surface);
+    --pf1n-bg-elevated: var(--pf1n-chat-dark-elevated);
+    --pf1n-bg-subtle: var(--pf1n-chat-dark-subtle);
+    --pf1n-bg-hover: var(--pf1n-chat-dark-hover);
+    --pf1n-bg-active: var(--pf1n-chat-dark-active);
+    --pf1n-box-header-bg: var(--pf1n-chat-dark-box-header-bg);
+    --pf1n-box-header-ink: var(--pf1n-chat-dark-box-header-ink);
+    --pf1n-box-content-bg: var(--pf1n-chat-dark-box-content-bg);
+    --pf1n-border-subtle: var(--pf1n-chat-dark-border-subtle);
+    --pf1n-border-strong: var(--pf1n-chat-dark-border-strong);
+    --pf1n-border-control: var(--pf1n-chat-dark-border-control);
+    --pf1n-ink: var(--pf1n-chat-dark-ink);
+    --pf1n-ink-muted: var(--pf1n-chat-dark-ink-muted);
+    --pf1n-ink-faint: var(--pf1n-chat-dark-ink-faint);
+    --pf1n-disabled-bg: var(--pf1n-chat-dark-disabled-bg);
+    --pf1n-disabled-ink: var(--pf1n-chat-dark-disabled-ink);
+    --pf1n-disabled-border: var(--pf1n-chat-dark-disabled-border);
+    --pf1n-primary: var(--pf1n-chat-dark-primary);
+    --pf1n-primary-hover: var(--pf1n-chat-dark-primary-hover);
+    --pf1n-primary-ink: var(--pf1n-chat-dark-primary-ink);
+    --pf1n-accent: var(--pf1n-chat-dark-accent);
+    --pf1n-accent-surface: var(--pf1n-chat-dark-accent-surface);
+    --pf1n-accent-border: var(--pf1n-chat-dark-accent-border);
+    --pf1n-status-ok: var(--pf1n-chat-dark-status-ok);
+    --pf1n-status-ok-surface: var(--pf1n-chat-dark-status-ok-surface);
+    --pf1n-status-warn: var(--pf1n-chat-dark-status-warn);
+    --pf1n-status-warn-surface: var(--pf1n-chat-dark-status-warn-surface);
+    --pf1n-status-danger: var(--pf1n-chat-dark-status-danger);
+    --pf1n-status-danger-surface: var(--pf1n-chat-dark-status-danger-surface);
+    --pf1n-meta-ink: var(--pf1n-chat-dark-meta-ink);
+    --pf1n-meta-surface: var(--pf1n-chat-dark-meta-surface);
+    --pf1n-whisper-bg: var(--pf1n-chat-dark-whisper-bg);
+    --pf1n-whisper-border: var(--pf1n-chat-dark-whisper-border);
+    --pf1n-blind-bg: var(--pf1n-chat-dark-blind-bg);
+    --pf1n-blind-border: var(--pf1n-chat-dark-blind-border);
+  }
+
+  body.theme-dark #chat .chat-message,
+  body.theme-dark .chat-message {
+    --chat-message-background: var(--pf1n-bg-elevated);
+    --chat-message-border-color: var(--pf1n-border-strong);
+    background: var(--pf1n-bg-elevated);
+    border-color: var(--pf1n-border-strong);
+    color: var(--pf1n-ink);
+  }
+
+  body.theme-dark #chat .chat-message .message-header,
+  body.theme-dark .chat-message .message-header {
+    color: var(--pf1n-ink-muted);
+  }
+
+  body.theme-dark #chat .chat-message .message-header .message-sender,
+  body.theme-dark .chat-message .message-header .message-sender {
+    color: var(--pf1n-ink);
+  }
+
+  body.theme-dark #chat .chat-message .message-header .message-timestamp,
+  body.theme-dark .chat-message .message-header .message-timestamp {
+    color: var(--pf1n-ink-muted);
+  }
+
   /* Theme-Aware Blind & Whisper Chat Cards */
-  .chat-message.whisper {
+  .chat-message.whisper,
+  body.theme-dark #chat .chat-message.whisper,
+  body.theme-dark .chat-message.whisper {
     background: var(--pf1n-whisper-bg);
     border-color: var(--pf1n-whisper-border);
     color: var(--pf1n-ink);
   }
 
-  .chat-message.blind {
+  .chat-message.blind,
+  body.theme-dark #chat .chat-message.blind,
+  body.theme-dark .chat-message.blind {
     background: var(--pf1n-blind-bg);
     border-color: var(--pf1n-blind-border);
     color: var(--pf1n-ink);
@@ -452,6 +572,55 @@
   .pf1n-app.pf1-next-drawer-window .pf1-next-drawer-close,
   .pf1n-app.pf1-next-builder-window .pf1b-close-btn {
     display: none;
+  }
+
+  /* Beat legacy system.legacy placeholder.css & inputs.css (--color-text-subtle = #7a7971) */
+  :is(.application.pf1n-app, .pf1.application, .pf1alt, .pf1-alt, #chat) :is(input, textarea)::placeholder {
+    color: var(--pf1n-ink-muted);
+    opacity: 1;
+  }
+
+  /* Beat legacy item-filters.css (--color-text-subtle = #7a7971) on Alt-Sheet filter pills */
+  .pf1alt.sheet .inventory-filters .filter-list .filter-rule {
+    color: var(--pf1n-ink-muted);
+  }
+
+  .pf1alt.sheet .inventory-filters .filter-list .filter-rule:hover,
+  .pf1alt.sheet .inventory-filters .filter-list .filter-rule.active {
+    color: var(--pf1n-ink);
+  }
+
+  /* Beat @layer pf1n.layout .pf1n-data-list default --pf1n-cols on Alt-Sheet spellbook rows */
+  .pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list {
+    --pf1n-cols: minmax(140px, 1fr) 8.5rem 6.75rem 4.75rem 4.25rem 5.5rem;
+  }
+
+  .pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list.has-controls {
+    --pf1n-cols: minmax(140px, 1fr) 8.5rem 6.75rem 4.75rem 4.25rem 5.5rem 4.5rem;
+  }
+
+  .pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list > :is(.pf1n-data-list-head, .pf1n-data-list-row) {
+    grid-template-columns: var(--pf1n-cols);
+  }
+
+  .pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list .item-detail.spell-uses {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    justify-self: stretch;
+    gap: 2px;
+  }
+
+  .pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list .item-detail.spell-uses > :is(a, .sep) {
+    flex: 0 0 auto;
+    padding: 0 1px;
+  }
+
+  .pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list .item-detail.spell-uses .text-box {
+    flex: 0 0 1.5rem;
+    width: 1.5rem;
+    min-width: 1.5rem;
+    padding: 0 2px;
   }
 }
 
@@ -972,15 +1141,18 @@
       font-size: var(--font-size-12);
       margin: 0 6px;
       border-bottom: 3px solid var(--pf1alt-filter-border-color);
+      color: var(--pf1n-ink-muted);
       white-space: nowrap;
 
       &:hover {
         text-shadow: 0 0 4px var(--pf1alt-hover-shadow);
         border-bottom: 3px solid var(--pf1alt-font-color-muted);
+        color: var(--pf1n-ink);
       }
 
       &.active {
         border-bottom: 3px solid var(--pf1alt-nav-border-active-color);
+        color: var(--pf1n-ink);
       }
     }
   }
@@ -5093,17 +5265,27 @@
   gap: var(--pf1n-space-1);
 }
 
+.pf1alt.sheet.actor .tab.spellbook .inventory-filters.spellbook-configuration {
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: var(--pf1n-space-1) var(--pf1n-space-3);
+}
+
 .pf1alt.sheet.actor .tab.spellbook .spell-range {
   display: flex;
-  flex-wrap: nowrap;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   gap: var(--pf1n-space-4);
   margin: 0 0 var(--pf1n-space-2);
   padding: var(--pf1n-space-1) var(--pf1n-space-2);
   border-top: 1px solid var(--pf1n-border-subtle);
   border-bottom: 1px solid var(--pf1n-border-subtle);
-  overflow-x: auto;
+  overflow-x: visible;
 }
 
 .pf1alt.sheet.actor .tab.spellbook .pf1alt-spell-range-item {
@@ -5129,7 +5311,7 @@
 }
 
 .pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list {
-  --pf1n-cols: minmax(140px, 1fr) 6rem 6.75rem 4.75rem 4.25rem 5.5rem;
+  --pf1n-cols: minmax(140px, 1fr) 8.5rem 6.75rem 4.75rem 4.25rem 5.5rem;
   display: flex;
   flex-direction: column;
   overflow-x: auto;
@@ -5139,7 +5321,7 @@
 }
 
 .pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list.has-controls {
-  --pf1n-cols: minmax(140px, 1fr) 6rem 6.75rem 4.75rem 4.25rem 5.5rem 4.5rem;
+  --pf1n-cols: minmax(140px, 1fr) 8.5rem 6.75rem 4.75rem 4.25rem 5.5rem 4.5rem;
 }
 
 .pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list > .pf1n-data-list-head,
@@ -5174,6 +5356,7 @@
 
 .pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list .item-detail.spell-uses {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
   gap: 2px;
@@ -7309,12 +7492,40 @@
 }
 
 .pf1-next-card__header,
-.pf1-next-spell-card .card-header {
+.pf1-next-spell-card .card-header,
+.pf1-next-turn-tick .card-header {
   display: flex;
   align-items: center;
   gap: var(--pf1n-space-2);
   padding-bottom: var(--pf1n-space-2);
   border-bottom: 1px solid var(--pf1n-border-subtle);
+  background: transparent;
+  color: var(--pf1n-ink);
+}
+
+.pf1-next-turn-tick .spell-name {
+  margin: 0;
+  border: 0;
+  color: var(--pf1n-ink);
+  font-size: var(--pf1n-fs-md);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.pf1-next-turn-tick .detail-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  margin: 0;
+  padding-left: var(--pf1n-space-4);
+  color: var(--pf1n-ink);
+  font-size: var(--pf1n-fs-xs);
+}
+
+.pf1-next-turn-tick .card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pf1n-space-1);
 }
 
 .pf1-next-card__avatar,
