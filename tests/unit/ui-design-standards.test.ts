@@ -9,6 +9,7 @@ const PF1_SYSTEM_CSS_PATH = path.join(ROOT, "css/pf1.system.css");
 const TOKENS_PATH = path.join(ROOT, "css/next/tokens.css");
 const RESET_CSS_PATH = path.join(ROOT, "css/next/reset.css");
 const FOUNDRY_THEME_CSS_PATH = path.join(ROOT, "css/next/foundry-theme.css");
+const PRIMITIVES_CSS_PATH = path.join(ROOT, "css/next/primitives.css");
 const SUBSYSTEMS_CSS_PATH = path.join(ROOT, "css/next/subsystems-hub.css");
 const BUILDER_CSS_PATH = path.join(ROOT, "css/next/builder.css");
 const SUBSYSTEMS_HBS_PATH = path.join(ROOT, "public/templates/ux-next/subsystems-hub.hbs");
@@ -452,6 +453,118 @@ describe("UI Design Standards: Layers, Alpha-Composited WCAG AA Tokens & Unslop 
         ).toBeGreaterThanOrEqual(3.0);
       }
     }
+  });
+
+  it("enforces strict token purity, layer order, and canonical primitive rules on css/next/primitives.css", () => {
+    const cssIndex = fs.readFileSync(CSS_INDEX_PATH, "utf8");
+    const themeImportIdx = cssIndex.indexOf('@import "foundry-theme.css";');
+    const primitivesImportIdx = cssIndex.indexOf('@import "primitives.css";');
+    expect(themeImportIdx, "missing foundry-theme.css import in _index.css").toBeGreaterThan(-1);
+    expect(primitivesImportIdx, "primitives.css must be imported without layer(...) right after foundry-theme.css")
+      .toBeGreaterThan(themeImportIdx);
+    expect(cssIndex).not.toMatch(/@import\s+"primitives\.css"\s+layer\(/);
+
+    const raw = fs.readFileSync(PRIMITIVES_CSS_PATH, "utf8");
+    const css = stripCssComments(raw);
+
+    // Zero raw color literals, zero 999px pills, zero transition: all, zero opacity < 1
+    expect(css.match(/#[0-9a-fA-F]{3,8}\b/g) ?? [], "primitives.css contains raw hex color").toEqual([]);
+    expect(css.match(/\brgba?\s*\(/gi) ?? [], "primitives.css contains raw rgb()/rgba()").toEqual([]);
+    expect(css.match(/\bhsla?\s*\(/gi) ?? [], "primitives.css contains raw hsl()/hsla()").toEqual([]);
+    expect(css.match(/999px/gi) ?? [], "primitives.css contains forbidden 999px pill radius").toEqual([]);
+    expect(css.match(/transition\s*:\s*all\b/gi) ?? [], "primitives.css contains forbidden transition: all").toEqual([]);
+    expect(css.match(/\bopacity\s*:\s*0?\.\d+/gi) ?? [], "primitives.css contains opacity < 1").toEqual([]);
+
+    // Every font-size declaration must use the closed 6-step >= 12px token scale
+    const fontSizes = [...css.matchAll(/font-size\s*:\s*([^;]+);/gi)].map((m) => m[1]!.trim());
+    expect(fontSizes.length).toBeGreaterThan(0);
+    for (const fsVal of fontSizes) {
+      expect(fsVal, `primitives.css invalid font-size: ${fsVal}`).toMatch(
+        /^var\(--pf1n-fs-(?:xs|sm|base|md|lg|xl)\)$/,
+      );
+    }
+
+    // Proper cascade layers
+    expect(css).toContain("@layer pf1n.layout");
+    expect(css).toContain("@layer pf1n.components");
+
+    // Required canonical primitives
+    const requiredClasses = [
+      ".pf1n-app-shell",
+      ".pf1n-app-header",
+      ".pf1n-app-body",
+      ".pf1n-app-footer",
+      ".pf1n-grid-2",
+      ".pf1n-grid-2--fill-odd",
+      ".pf1n-data-list",
+      ".pf1n-data-list-head",
+      ".pf1n-data-list-row",
+      ".pf1n-btn",
+      ".pf1n-btn--primary",
+      ".pf1n-btn--ghost",
+      ".pf1n-btn--danger",
+      ".pf1n-btn--sm",
+      ".pf1n-tag",
+      ".pf1n-tag--ok",
+      ".pf1n-tag--warn",
+      ".pf1n-tag--danger",
+      ".pf1n-tag--accent",
+      ".pf1n-tag--neutral",
+      ".pf1n-toggle",
+      ".pf1n-segmented",
+      ".pf1n-segmented-btn",
+      ".pf1n-tabs",
+      ".pf1n-tab",
+      ".pf1n-action-row",
+      ".pf1n-card",
+      ".pf1n-card-title",
+      ".pf1n-kv",
+      ".pf1n-table",
+      ".pf1n-select-wrap",
+      ".pf1n-disclosure",
+      ".pf1n-banner",
+      ".pf1n-empty-state",
+      ".pf1n-list-truncation",
+      ".pf1n-labeled-value",
+      ".pf1n-media-frame",
+      ".pf1n-media-monogram",
+      ".pf1n-stepper-rail",
+      ".pf1n-stepper-item",
+      ".pf1n-catalog-picker",
+      ".pf1n-input--num-sm",
+      ".pf1n-next-card",
+      ".pf1n-bench-matrix",
+      ".pf1n-bench-exempt",
+      ".pf1n-bench-stat-name",
+      ".pf1n-bench-stat-rel",
+      ".pf1n-bench-value",
+      ".pf1n-bench-band",
+      ".pf1n-bench-targets",
+      ".pf1n-bench-context",
+      ".pf1n-bench-note",
+    ];
+    for (const cls of requiredClasses) {
+      expect(css, `primitives.css missing required primitive ${cls}`).toContain(cls);
+    }
+
+    // Never turn table cells into flex items
+    for (const block of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      const selector = block[1]!.trim();
+      const body = block[2]!;
+      if (/\b(?:th|td)\b/.test(selector)) {
+        expect(body, `primitives.css must not set display: flex on table cell selector: ${selector}`)
+          .not.toMatch(/\bdisplay\s*:\s*(?:inline-)?flex\b/i);
+      }
+    }
+
+    // Accessibility and motion rules
+    expect(css).toContain(":focus-visible");
+    expect(css).toMatch(/@media\s*\(\s*hover\s*:\s*hover\s*\)\s*and\s*\(\s*pointer\s*:\s*fine\s*\)/);
+    expect(css).toMatch(/@container\s*\(/);
+    const reducedMotion = extractReducedMotionBlock(css);
+    expect(reducedMotion, "missing @media (prefers-reduced-motion: reduce) in primitives.css").not.toBe("");
+    expect(reducedMotion).toMatch(/\banimation\s*:\s*none\b/);
+    expect(reducedMotion).toMatch(/\btransition\s*:\s*none\b/);
   });
 
   it("enforces strict token purity and accessibility rules on css/next/subsystems-hub.css", () => {

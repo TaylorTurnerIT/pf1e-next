@@ -1,0 +1,44 @@
+{{! Shared Role-Aware Bench-Pressing Matrix Partial (Builder & Build Inspector) }}
+<table class="pf1n-table pf1n-bench-matrix"{{#if ariaLabel}} aria-label="{{ariaLabel}}"{{/if}}>
+  {{#if hasExemptMetrics}}
+  <caption class="pf1n-bench-exempt">
+    Exempt for {{#if roleLabel}}{{roleLabel}}{{else}}{{inspectorRoleLabel}}{{/if}}:
+    {{#each exemptMetricLabels}}{{#unless @first}}, {{/unless}}{{this}}{{/each}}.
+  </caption>
+  {{/if}}
+  <thead>
+    <tr>
+      <th scope="col">{{#if metricColumnLabel}}{{metricColumnLabel}}{{else}}Stat{{/if}}</th>
+      <th scope="col" class="is-num">Value</th>
+      <th scope="col">Band</th>
+      <th scope="col" class="is-num">O / G / B</th>
+      {{#if showContext}}
+      <th scope="col">Context</th>
+      {{/if}}
+    </tr>
+  </thead>
+  <tbody>
+    {{#each metricRows}}
+    <tr class="pf1n-bench-row {{gradeClass}}" data-metric="{{metric}}" data-grade="{{grade}}">
+      <th scope="row" class="pf1n-bench-stat">
+        <span class="pf1n-bench-stat-name">{{label}}</span>
+        {{#if relevanceLabel}}<span class="pf1n-bench-stat-rel">{{relevanceLabel}}</span>{{/if}}
+      </th>
+      <td class="is-num pf1n-bench-value"{{#if bestiaryMedianTooltip}} data-tooltip="{{bestiaryMedianTooltip}}"{{else}}{{#if bestiaryMedianLabel}} data-tooltip="Bestiary median: {{bestiaryMedianLabel}}"{{/if}}{{/if}}>{{formattedValue}}</td>
+      <td class="pf1n-bench-band">
+        <span class="pf1n-bench-dot {{gradeClass}}" aria-hidden="true"></span>
+        <span class="pf1n-bench-grade">{{gradeLabel}}</span>
+      </td>
+      <td class="is-num pf1n-bench-targets">
+        {{#if targetSummary}}{{targetSummary}}{{else}}{{targetOrangeLabel}} / {{targetGreenLabel}} / {{targetBlueLabel}}{{/if}}
+      </td>
+      {{#if ../showContext}}
+      <td class="pf1n-bench-context">
+        {{#if probabilitySummary}}<span>{{probabilitySummary}}</span>{{/if}}
+        {{#if note}}<span class="pf1n-bench-note">{{note}}</span>{{/if}}
+      </td>
+      {{/if}}
+    </tr>
+    {{/each}}
+  </tbody>
+</table>

@@ -1,6 +1,7 @@
 @import "reset.css" layer(pf1n.reset);
 @import "tokens.css" layer(pf1n.tokens);
 @import "foundry-theme.css";
+@import "primitives.css";
 @import "ux-core.css" layer(pf1n.components);
 @import "strikes.css" layer(pf1n.components);
 @import "chat-cards.css" layer(pf1n.components);

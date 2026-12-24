@@ -373,8 +373,7 @@
     --color-scrollbar-track: transparent;
   }
 
-  :is(.application.pf1n-app, .pf1.application, .pf1alt, .pf1-alt, #combat, #combat-popout)
-    .window-header {
+  :is(.application.pf1n-app, .pf1.application, .pf1alt, .pf1-alt, #combat, #combat-popout) .window-header {
     background: var(--pf1n-box-header-bg);
     color: var(--pf1n-box-header-ink);
     border-bottom: 1px solid var(--pf1n-border-strong);
@@ -425,9 +424,7 @@
     color: var(--pf1n-ink);
   }
 
-  :where(.application.pf1n-app, .pf1.application, .pf1alt, .pf1-alt)
-    :where(.window-content)
-    :where(h1, h2, h3, h4) {
+  :where(.application.pf1n-app, .pf1.application, .pf1alt, .pf1-alt) :where(.window-content) :where(h1, h2, h3, h4) {
     border-bottom: none;
   }
 
@@ -447,8 +444,7 @@
 
 /* Tool-window chrome overrides (must sit above @layer pf1n.surfaces) */
 @layer pf1n.overrides {
-  .pf1n-app:is(.pf1alt-attack-dialog-window, .pf1-next-drawer-window, .pf1-next-builder-window)
-    .window-content {
+  .pf1n-app:is(.pf1alt-attack-dialog-window, .pf1-next-drawer-window, .pf1-next-builder-window) .window-content {
     padding: 0;
     overflow: auto;
   }
