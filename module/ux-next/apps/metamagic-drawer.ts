@@ -39,6 +39,7 @@ import {
   type OwnedMetamagicRod,
   type SpellPerfectionConfig,
 } from "../../engine/metamagic-resolver";
+import { formatSchoolName } from "../formatters";
 
 export const METAMAGIC_DRAWER_TEMPLATE =
   "systems/pf1-next/templates/ux-next/metamagic-drawer.hbs" as const;
@@ -1731,7 +1732,7 @@ export function prepareMetamagicDrawerContext(
       name: spell.name,
       baseLevel: spell.baseLevel,
       baseLevelLabel: formatOrdinalLevel(spell.baseLevel),
-      school: spell.school ?? null,
+      school: spell.school ? formatSchoolName(spell.school) : null,
       expendedCount,
       preparedRemaining: spell.preparedRemaining ?? null,
       preparedMax: spell.preparedMax ?? null,

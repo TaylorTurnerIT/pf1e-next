@@ -617,6 +617,7 @@ export class AltPartyMonitorAppPF extends BaseApplication {
     id: PARTY_MONITOR_APP_CONFIG.id,
     classes: [
       "pf1n-app",
+      "is-shell-managed",
       "pf1-next-party-monitor-window",
       ALT_SHEET_DEFAULT_THEME,
     ],
@@ -626,7 +627,7 @@ export class AltPartyMonitorAppPF extends BaseApplication {
     },
     position: {
       width: 680,
-      height: 520,
+      height: "auto",
     },
     actions: {
       "switch-party-tab": AltPartyMonitorAppPF.#onAction,
@@ -879,13 +880,36 @@ export function attachPartyMonitorSceneControl(buttons, options = {}) {
   return false;
 }
 
+function syncEdgeTabSidebarOffset(edgeTab, runtime) {
+  if (!edgeTab) return;
+  const doc = runtime?.document;
+  const sidebar = typeof doc?.getElementById === "function" ? doc.getElementById("sidebar") : null;
+  let offsetPx = 0;
+
+  if (sidebar && typeof sidebar.getBoundingClientRect === "function") {
+    const rect = sidebar.getBoundingClientRect();
+    const viewportWidth = Number(runtime?.innerWidth ?? doc?.documentElement?.clientWidth ?? 0);
+    if (rect.width > 0 && viewportWidth > 0 && rect.left < viewportWidth) {
+      offsetPx = Math.max(0, Math.round(viewportWidth - rect.left));
+    }
+  }
+
+  if (typeof edgeTab.style?.setProperty === "function") {
+    edgeTab.style.setProperty("--pf1-pm-sidebar-offset", `${offsetPx}px`);
+  }
+  edgeTab.setAttribute?.("data-sidebar-offset", String(offsetPx));
+}
+
 function mountGmEdgeTab(runtime, { onToggle }) {
   if (!isCurrentUserGm(runtime)) return null;
   const doc = runtime?.document;
   if (!doc?.createElement || !doc?.body?.append) return null;
 
   const existing = typeof doc.getElementById === "function" ? doc.getElementById(EDGE_TAB_ID) : null;
-  if (existing) return existing;
+  if (existing) {
+    syncEdgeTabSidebarOffset(existing, runtime);
+    return existing;
+  }
 
   const btn = doc.createElement("button");
   btn.id = EDGE_TAB_ID;
@@ -898,6 +922,7 @@ function mountGmEdgeTab(runtime, { onToggle }) {
   btn.textContent = "Party";
   btn.addEventListener?.("click", () => onToggle());
   doc.body.append(btn);
+  syncEdgeTabSidebarOffset(btn, runtime);
   return btn;
 }
 
@@ -935,11 +960,18 @@ export function registerPartyMonitorUI(runtime = globalThis) {
   let tornDown = false;
   let gmActivated = false;
   let keydownAttached = false;
+  let resizeAttached = false;
+  let sidebarObserver = null;
   const registeredHooks = [];
+
+  const syncSidebarOffset = () => {
+    syncEdgeTabSidebarOffset(edgeTab, runtime);
+  };
 
   const syncExpandedState = (isOpen) => {
     expanded = Boolean(isOpen);
     setEdgeTabExpanded(edgeTab, expanded);
+    syncSidebarOffset();
   };
 
   const getActiveApp = () => getSingletonApp(runtime);
@@ -1023,6 +1055,30 @@ export function registerPartyMonitorUI(runtime = globalThis) {
     keydownAttached = false;
   };
 
+  const detachSidebarTracking = () => {
+    if (resizeAttached && typeof runtime?.removeEventListener === "function") {
+      runtime.removeEventListener("resize", syncSidebarOffset);
+    }
+    resizeAttached = false;
+    if (sidebarObserver) {
+      sidebarObserver.disconnect?.();
+      sidebarObserver = null;
+    }
+  };
+
+  const attachSidebarTracking = () => {
+    if (!resizeAttached && typeof runtime?.addEventListener === "function") {
+      runtime.addEventListener("resize", syncSidebarOffset);
+      resizeAttached = true;
+    }
+    const ResizeObserverCtor = runtime?.ResizeObserver;
+    const sidebar = typeof doc?.getElementById === "function" ? doc.getElementById("sidebar") : null;
+    if (!sidebarObserver && typeof ResizeObserverCtor === "function" && sidebar) {
+      sidebarObserver = new ResizeObserverCtor(() => syncSidebarOffset());
+      sidebarObserver.observe?.(sidebar);
+    }
+  };
+
   const activateForGm = () => {
     if (tornDown || gmActivated || !isCurrentUserGm(runtime)) return;
     gmActivated = true;
@@ -1033,9 +1089,12 @@ export function registerPartyMonitorUI(runtime = globalThis) {
     for (const hookName of REFRESH_HOOKS) {
       registerHook(hookName, refresh);
     }
+    registerHook("collapseSidebar", syncSidebarOffset);
     if (!edgeTab) {
       edgeTab = mountGmEdgeTab(runtime, { onToggle: toggle });
     }
+    attachSidebarTracking();
+    syncSidebarOffset();
   };
 
   const teardown = () => {
@@ -1043,6 +1102,7 @@ export function registerPartyMonitorUI(runtime = globalThis) {
     tornDown = true;
 
     detachKeydown();
+    detachSidebarTracking();
     detachAllHooks();
 
     if (edgeTab) {

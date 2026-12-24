@@ -1,16 +1,18 @@
 {{! PF1e-Next Guided Character Builder & Archetype Diff Swapper (Progressive Disclosure, Zero Clutter) }}
 <section
-  class="pf1-next-character-builder"
+  class="pf1-next-character-builder pf1n-app-shell"
   role="dialog"
   aria-label="Character Builder — {{characterName}}"
   data-app="character-builder"
   data-step="{{activeStep}}"
   data-ruleset="{{rulesetVariant}}"
+  data-original-book-verified="false"
 >
-  <header class="pf1b-header">
+  <header class="pf1n-app-header pf1b-header">
     <div class="pf1b-heading">
-      <h2 class="pf1b-title">{{characterName}}</h2>
       <p class="pf1b-subtitle">
+        <span class="pf1b-subtitle-name">{{characterName}}</span>
+        <span class="pf1b-sep" aria-hidden="true">·</span>
         <span>{{raceName}}</span>
         <span class="pf1b-sep" aria-hidden="true">·</span>
         <span>{{classSummary}}</span>
@@ -22,10 +24,10 @@
     </div>
 
     <div class="pf1b-header-controls">
-      <div class="pf1b-segmented" role="group" aria-label="Ruleset Variant">
+      <div class="pf1n-segmented" role="group" aria-label="Ruleset Variant">
         <button
           type="button"
-          class="pf1b-seg-btn{{#if isPaizo1pp}} is-active{{/if}}"
+          class="pf1n-segmented-btn{{#if isPaizo1pp}} is-active{{/if}}"
           data-action="setRulesetVariant"
           data-ruleset="paizo_1pp"
           aria-pressed="{{#if isPaizo1pp}}true{{else}}false{{/if}}"
@@ -34,7 +36,7 @@
         </button>
         <button
           type="button"
-          class="pf1b-seg-btn{{#if isEitr2021}} is-active{{/if}}"
+          class="pf1n-segmented-btn{{#if isEitr2021}} is-active{{/if}}"
           data-action="setRulesetVariant"
           data-ruleset="eitr_2021"
           aria-pressed="{{#if isEitr2021}}true{{else}}false{{/if}}"
@@ -45,7 +47,7 @@
 
       <button
         type="button"
-        class="pf1b-close-btn"
+        class="pf1n-btn pf1n-btn--ghost pf1n-btn--sm pf1b-close-btn"
         data-action="closeCharacterBuilder"
         aria-label="Close"
       >
@@ -54,13 +56,13 @@
     </div>
   </header>
 
-  <nav class="pf1b-step-rail" aria-label="Character Creation Steps">
-    <ol class="pf1b-step-list">
+  <nav class="pf1n-app-header pf1b-step-nav" aria-label="Character Creation Steps">
+    <ol class="pf1n-stepper-rail pf1b-step-list">
       {{#each steps}}
-      <li class="pf1b-step-item">
+      <li class="pf1n-stepper-item {{stateClass}}">
         <button
           type="button"
-          class="pf1b-step-btn{{#if active}} is-active{{/if}}{{#if completed}} is-completed{{/if}}{{#if hasWarning}} has-warning{{/if}}"
+          class="pf1b-step-btn"
           data-action="setBuilderStep"
           data-step="{{id}}"
           {{#if active}}aria-current="step"{{/if}}
@@ -73,7 +75,7 @@
     </ol>
   </nav>
 
-  <main class="pf1b-stage">
+  <main class="pf1n-app-body pf1b-stage">
     {{! STEP 1: Identity & Race }}
     {{#if isStepIdentityRace}}
     <section class="pf1b-panel" data-section="identity-race">
@@ -94,11 +96,11 @@
 
           <div class="pf1b-field">
             <span class="pf1b-label">Alignment</span>
-            <div class="pf1b-pill-grid pf1b-alignment-grid" role="group" aria-label="Alignment">
+            <div class="pf1b-alignment-grid" role="group" aria-label="Alignment">
               {{#each alignments}}
               <button
                 type="button"
-                class="pf1b-pill{{#if active}} is-active{{/if}}"
+                class="pf1n-toggle pf1b-pill{{#if active}} is-active{{/if}}"
                 data-action="selectAlignment"
                 data-alignment="{{code}}"
                 aria-pressed="{{#if active}}true{{else}}false{{/if}}"
@@ -115,7 +117,7 @@
               {{#each roles}}
               <button
                 type="button"
-                class="pf1b-pill{{#if active}} is-active{{/if}}"
+                class="pf1n-toggle pf1b-pill{{#if active}} is-active{{/if}}"
                 data-action="selectRole"
                 data-role="{{id}}"
                 aria-pressed="{{#if active}}true{{else}}false{{/if}}"
@@ -153,7 +155,7 @@
               {{#each racialAbilityChoices}}
               <button
                 type="button"
-                class="pf1b-pill{{#if active}} is-active{{/if}}"
+                class="pf1n-toggle pf1b-pill{{#if active}} is-active{{/if}}"
                 data-action="selectRacialAbility"
                 data-ability="{{key}}"
                 aria-pressed="{{#if active}}true{{else}}false{{/if}}"
@@ -166,131 +168,137 @@
           {{/if}}
 
           {{#if hasAlternateRacialTraits}}
-          <details class="pf1b-disclosure" data-section="alternate-racial-traits"{{#if hasArtConflict}} open{{/if}}>
+          <details class="pf1n-disclosure pf1b-disclosure" data-section="alternate-racial-traits"{{#if hasArtConflict}} open{{/if}}>
             <summary class="pf1b-disclosure-summary">
-              <span>Alternate Racial Traits ({{raceName}} — {{selectedArtOptions.length}} selected)</span>
-              {{#if hasArtConflict}}<span class="pf1b-badge is-conflict">Conflict</span>{{/if}}
+              <span class="pf1b-disclosure-title">Alternate Racial Traits ({{raceName}} — {{selectedArtOptions.length}} selected)</span>
+              {{#if hasArtConflict}}<span class="pf1n-tag pf1n-tag--danger">Conflict</span>{{/if}}
             </summary>
-            {{#if hasArtConflict}}
-            <div class="pf1b-conflict-blocker" role="alert" data-section="art-conflict-alert">
-              <ul class="pf1b-conflict-list" role="list">
-                {{#each artValidation.reasons}}
-                <li class="pf1b-conflict-item">{{this}}</li>
+            <div class="pf1n-disclosure-body">
+              {{#if hasArtConflict}}
+              <div class="pf1n-banner pf1n-banner--danger pf1b-banner-gap" role="alert" data-section="art-conflict-alert">
+                <ul class="pf1b-conflict-list" role="list">
+                  {{#each artValidation.reasons}}
+                  <li class="pf1b-conflict-item">{{this}}</li>
+                  {{/each}}
+                </ul>
+              </div>
+              {{/if}}
+              <ul class="pf1b-compact-list" role="list">
+                {{#each artOptions}}
+                <li class="pf1b-compact-item{{#if selected}} is-active{{/if}}{{#if hasConflict}} is-conflict{{/if}}" data-trait-id="{{traitId}}">
+                  <div class="pf1b-item-row">
+                    <div class="pf1b-item-info">
+                      <span class="pf1b-item-name">{{name}}</span>
+                      {{#if replacesSummary}}
+                      <span class="pf1b-item-meta">Replaces: {{replacesSummary}}</span>
+                      {{/if}}
+                      {{#if hasConflict}}
+                      <span class="pf1n-tag pf1n-tag--danger">{{conflictReason}}</span>
+                      {{/if}}
+                    </div>
+                    <button
+                      type="button"
+                      class="pf1n-btn pf1n-btn--sm pf1b-btn{{#if selected}} pf1b-btn--active{{/if}}"
+                      data-action="toggleAlternateRacialTrait"
+                      data-trait-id="{{traitId}}"
+                      aria-pressed="{{#if selected}}true{{else}}false{{/if}}"
+                    >
+                      {{#if selected}}Remove{{else}}Select{{/if}}
+                    </button>
+                  </div>
+                </li>
                 {{/each}}
               </ul>
             </div>
-            {{/if}}
-            <ul class="pf1b-compact-list" role="list">
-              {{#each artOptions}}
-              <li class="pf1b-compact-item{{#if selected}} is-active{{/if}}{{#if hasConflict}} is-conflict{{/if}}" data-trait-id="{{traitId}}">
-                <div class="pf1b-item-row">
-                  <div class="pf1b-item-info">
-                    <span class="pf1b-item-name">{{name}}</span>
-                    {{#if replacesSummary}}
-                    <span class="pf1b-item-meta">Replaces: {{replacesSummary}}</span>
-                    {{/if}}
-                    {{#if hasConflict}}
-                    <span class="pf1b-badge is-conflict">{{conflictReason}}</span>
-                    {{/if}}
-                  </div>
-                  <button
-                    type="button"
-                    class="pf1b-btn{{#if selected}} pf1b-btn--active{{/if}}"
-                    data-action="toggleAlternateRacialTrait"
-                    data-trait-id="{{traitId}}"
-                    aria-pressed="{{#if selected}}true{{else}}false{{/if}}"
-                  >
-                    {{#if selected}}Remove{{else}}Select{{/if}}
-                  </button>
-                </div>
-              </li>
-              {{/each}}
-            </ul>
           </details>
           {{/if}}
 
-          <details class="pf1b-disclosure" data-section="character-traits"{{#if hasCharacterTraitConflict}} open{{/if}}>
+          <details class="pf1n-disclosure pf1b-disclosure" data-section="character-traits"{{#if hasCharacterTraitConflict}} open{{/if}}>
             <summary class="pf1b-disclosure-summary">
-              <span>Character Traits (APG — {{characterTraitBudgetLabel}})</span>
-              {{#if hasCharacterTraitConflict}}<span class="pf1b-badge is-conflict">Conflict</span>{{/if}}
+              <span class="pf1b-disclosure-title">Character Traits (APG — {{characterTraitBudgetLabel}})</span>
+              {{#if hasCharacterTraitConflict}}<span class="pf1n-tag pf1n-tag--danger">Conflict</span>{{/if}}
             </summary>
-            <div class="pf1b-trait-controls">
-              <span class="pf1b-budget-pill{{#if hasCharacterTraitConflict}} is-over{{/if}}">
-                Traits: {{characterTraitBudgetLabel}}
-              </span>
-              <div class="pf1b-inline-stepper" role="group" aria-label="Drawback Count">
-                <span class="pf1b-muted">Drawbacks</span>
-                <button
-                  type="button"
-                  class="pf1b-step-adj"
-                  data-action="setDrawbackCount"
-                  data-delta="-1"
-                  aria-label="Decrease drawbacks"
-                >
-                  −
-                </button>
-                <span class="pf1b-num-val">{{drawbackCount}}</span>
-                <button
-                  type="button"
-                  class="pf1b-step-adj"
-                  data-action="setDrawbackCount"
-                  data-delta="1"
-                  aria-label="Increase drawbacks"
-                >
-                  +
-                </button>
+            <div class="pf1n-disclosure-body">
+              <div class="pf1b-trait-controls">
+                <span class="pf1n-tag{{#if hasCharacterTraitConflict}} pf1n-tag--danger{{else}} pf1n-tag--neutral{{/if}}">
+                  Traits: {{characterTraitBudgetLabel}}
+                </span>
+                <div class="pf1b-inline-stepper" role="group" aria-label="Drawback Count">
+                  <span class="pf1b-muted">Drawbacks</span>
+                  <button
+                    type="button"
+                    class="pf1b-step-adj"
+                    data-action="setDrawbackCount"
+                    data-delta="-1"
+                    aria-label="Decrease drawbacks"
+                  >
+                    −
+                  </button>
+                  <span class="pf1b-num-val">{{drawbackCount}}</span>
+                  <button
+                    type="button"
+                    class="pf1b-step-adj"
+                    data-action="setDrawbackCount"
+                    data-delta="1"
+                    aria-label="Increase drawbacks"
+                  >
+                    +
+                  </button>
+                </div>
               </div>
-            </div>
-            {{#if hasCharacterTraitConflict}}
-            <div class="pf1b-conflict-blocker" role="alert" data-section="character-trait-conflict-alert">
-              <ul class="pf1b-conflict-list" role="list">
-                {{#each characterTraitValidation.reasons}}
-                <li class="pf1b-conflict-item">{{this}}</li>
-                {{/each}}
-              </ul>
-            </div>
-            {{/if}}
-            <input
-              type="search"
-              class="pf1b-input pf1b-search"
-              name="traitSearch"
-              placeholder="Search character traits…"
-              aria-label="Search character traits"
-            />
-            <div class="pf1b-trait-groups">
-              {{#each characterTraitGroups}}
-              <details class="pf1b-trait-group" data-category="{{category}}"{{#if selectedCount}} open{{else if hasConflict}} open{{/if}}>
-                <summary class="pf1b-trait-group-summary">
-                  <span class="pf1b-cat-badge">{{categoryLabel}}</span>
-                  <span class="pf1b-muted">{{traits.length}}{{#if selectedCount}} · {{selectedCount}} selected{{/if}}</span>
-                  {{#if hasConflict}}<span class="pf1b-badge is-conflict">Conflict</span>{{/if}}
-                </summary>
-                <ul class="pf1b-compact-list" role="list">
-                  {{#each traits}}
-                  <li class="pf1b-compact-item pf1b-trait-item{{#if selected}} is-active{{/if}}{{#if hasConflict}} is-conflict{{/if}}" data-trait-id="{{traitId}}" data-trait-name="{{name}}">
-                    <div class="pf1b-item-row">
-                      <div class="pf1b-item-info">
-                        <span class="pf1b-item-name">{{name}}</span>
-                        <span class="pf1b-cat-badge">{{categoryLabel}}</span>
-                        {{#if hasConflict}}
-                        <span class="pf1b-badge is-conflict">{{conflictReason}}</span>
-                        {{/if}}
-                      </div>
-                      <button
-                        type="button"
-                        class="pf1b-btn{{#if selected}} pf1b-btn--active{{/if}}"
-                        data-action="toggleCharacterTrait"
-                        data-trait-id="{{traitId}}"
-                        aria-pressed="{{#if selected}}true{{else}}false{{/if}}"
-                      >
-                        {{#if selected}}Remove{{else}}Pick{{/if}}
-                      </button>
-                    </div>
-                  </li>
+              {{#if hasCharacterTraitConflict}}
+              <div class="pf1n-banner pf1n-banner--danger pf1b-banner-gap" role="alert" data-section="character-trait-conflict-alert">
+                <ul class="pf1b-conflict-list" role="list">
+                  {{#each characterTraitValidation.reasons}}
+                  <li class="pf1b-conflict-item">{{this}}</li>
                   {{/each}}
                 </ul>
-              </details>
-              {{/each}}
+              </div>
+              {{/if}}
+              <input
+                type="search"
+                class="pf1n-catalog-picker-search"
+                name="traitSearch"
+                placeholder="Search character traits…"
+                aria-label="Search character traits"
+              />
+              <div class="pf1b-trait-groups">
+                {{#each characterTraitGroups}}
+                <details class="pf1n-disclosure pf1b-trait-group" data-category="{{category}}"{{#if selectedCount}} open{{else if hasConflict}} open{{/if}}>
+                  <summary class="pf1b-trait-group-summary">
+                    <span class="pf1n-tag pf1n-tag--neutral">{{categoryLabel}}</span>
+                    <span class="pf1b-muted">{{traits.length}}{{#if selectedCount}} · {{selectedCount}} selected{{/if}}</span>
+                    {{#if hasConflict}}<span class="pf1n-tag pf1n-tag--danger">Conflict</span>{{/if}}
+                  </summary>
+                  <div class="pf1n-disclosure-body">
+                    <ul class="pf1b-compact-list" role="list">
+                      {{#each traits}}
+                      <li class="pf1b-compact-item pf1b-trait-item{{#if selected}} is-active{{/if}}{{#if hasConflict}} is-conflict{{/if}}" data-trait-id="{{traitId}}" data-trait-name="{{name}}">
+                        <div class="pf1b-item-row">
+                          <div class="pf1b-item-info">
+                            <span class="pf1b-item-name">{{name}}</span>
+                            <span class="pf1n-tag pf1n-tag--neutral">{{categoryLabel}}</span>
+                            {{#if hasConflict}}
+                            <span class="pf1n-tag pf1n-tag--danger">{{conflictReason}}</span>
+                            {{/if}}
+                          </div>
+                          <button
+                            type="button"
+                            class="pf1n-btn pf1n-btn--sm pf1b-btn{{#if selected}} pf1b-btn--active{{/if}}"
+                            data-action="toggleCharacterTrait"
+                            data-trait-id="{{traitId}}"
+                            aria-pressed="{{#if selected}}true{{else}}false{{/if}}"
+                          >
+                            {{#if selected}}Remove{{else}}Pick{{/if}}
+                          </button>
+                        </div>
+                      </li>
+                      {{/each}}
+                    </ul>
+                  </div>
+                </details>
+                {{/each}}
+              </div>
             </div>
           </details>
         </div>
@@ -328,17 +336,36 @@
             </div>
           </div>
 
+          <div class="pf1b-active-classes" data-section="active-classes" aria-label="Active Classes">
+            <span class="pf1b-active-classes-label">Active:</span>
+            {{#each activeClasses}}
+            <button
+              type="button"
+              class="pf1n-tag{{#if isPrimary}} pf1n-tag--accent{{else}} pf1n-tag--neutral{{/if}} pf1b-active-class-btn"
+              data-action="selectClass"
+              data-class-tag="{{tag}}"
+              aria-pressed="{{#if isPrimary}}true{{else}}false{{/if}}"
+            >
+              {{name}} Lv {{currentLevel}}
+            </button>
+            {{/each}}
+          </div>
+
           <div class="pf1b-class-grid" role="group" aria-label="Class Selection">
             {{#each classes}}
             <button
               type="button"
-              class="pf1b-class-chip{{#if active}} is-active{{/if}}"
+              class="pf1b-class-chip{{#if active}} is-active{{/if}}{{#if hasLevels}} has-levels{{/if}}"
               data-action="selectClass"
               data-class-tag="{{tag}}"
               aria-pressed="{{#if active}}true{{else}}false{{/if}}"
             >
               <span class="pf1b-class-chip-name">{{name}}</span>
+              {{#if hasLevels}}
+              <span class="pf1n-tag pf1n-tag--accent">Lv {{currentLevel}}</span>
+              {{else}}
               <span class="pf1b-class-chip-hd">d{{hd}}</span>
+              {{/if}}
             </button>
             {{/each}}
           </div>
@@ -346,7 +373,7 @@
           <div class="pf1b-fractional-bar" data-section="fractional-multiclass">
             <button
               type="button"
-              class="pf1b-btn{{#if useFractionalBaseBonuses}} pf1b-btn--active{{/if}}"
+              class="pf1n-toggle pf1b-btn{{#if useFractionalBaseBonuses}} is-active pf1b-btn--active{{/if}}"
               data-action="toggleFractionalBaseBonuses"
               aria-pressed="{{#if useFractionalBaseBonuses}}true{{else}}false{{/if}}"
             >
@@ -363,7 +390,7 @@
             {{#if archetypeDiff.hasAvailableArchetypes}}
             <ul class="pf1b-arch-list" role="list">
               {{#each archetypeDiff.availableArchetypes}}
-              <li class="pf1b-arch-item{{#if active}} is-active{{/if}}{{#if conflictsWithActive}} is-conflict{{/if}}" data-archetype-id="{{archetypeId}}">
+              <li class="pf1n-card pf1b-arch-item{{#if active}} pf1n-card--accent is-active{{/if}}{{#if conflictsWithActive}} pf1n-card--danger is-conflict{{/if}}" data-archetype-id="{{archetypeId}}">
                 <div class="pf1b-arch-row">
                   <div class="pf1b-arch-main">
                     <span class="pf1b-arch-name">{{name}}</span>
@@ -371,7 +398,7 @@
                   </div>
                   <button
                     type="button"
-                    class="pf1b-btn{{#if active}} pf1b-btn--active{{/if}}"
+                    class="pf1n-btn pf1n-btn--sm pf1b-btn{{#if active}} pf1b-btn--active{{/if}}"
                     data-action="toggleArchetype"
                     data-archetype-id="{{archetypeId}}"
                     aria-pressed="{{#if active}}true{{else}}false{{/if}}"
@@ -384,9 +411,9 @@
                   Conflicts with {{#each conflictingWithNames}}{{#unless @first}}, {{/unless}}{{this}}{{/each}}
                 </p>
                 {{/if}}
-                <details class="pf1b-arch-details">
-                  <summary class="pf1b-arch-details-summary">Feature changes</summary>
-                  <div class="pf1b-arch-diff-meta">
+                <details class="pf1n-disclosure pf1b-arch-details">
+                  <summary class="pf1b-disclosure-summary">Feature changes</summary>
+                  <div class="pf1n-disclosure-body pf1b-arch-diff-meta">
                     {{#if replacesSummary}}<p><strong>Replaces:</strong> {{replacesSummary}}</p>{{/if}}
                     {{#if altersSummary}}<p><strong>Alters:</strong> {{altersSummary}}</p>{{/if}}
                     {{#if addsSummary}}<p><strong>Adds:</strong> {{addsSummary}}</p>{{/if}}
@@ -401,130 +428,138 @@
             {{/if}}
           </div>
 
-          <details class="pf1b-disclosure pf1b-prestige-section" data-section="prestige-classes"{{#if prestigeEvaluation.hasSelectedPrestigeClasses}} open{{/if}}>
+          <details class="pf1n-disclosure pf1b-disclosure pf1b-prestige-section" data-section="prestige-classes"{{#if prestigeEvaluation.hasSelectedPrestigeClasses}} open{{/if}}>
             <summary class="pf1b-disclosure-summary">
-              <span>Prestige Classes ({{prestigeCatalog.length}}{{#if prestigeEvaluation.totalPrestigeLevels}} · Lv {{prestigeEvaluation.totalPrestigeLevels}}{{/if}})</span>
-              {{#unless prestigeEvaluation.legal}}<span class="pf1b-badge is-conflict">Action Needed</span>{{/unless}}
+              <span class="pf1b-disclosure-title">Prestige Classes ({{prestigeCatalog.length}}{{#if prestigeEvaluation.totalPrestigeLevels}} · Lv {{prestigeEvaluation.totalPrestigeLevels}}{{/if}})</span>
+              {{#unless prestigeEvaluation.legal}}<span class="pf1n-tag pf1n-tag--danger">Action Needed</span>{{/unless}}
             </summary>
-            <ul class="pf1b-compact-list pf1b-prestige-list" role="list">
-              {{#each prestigeCatalog}}
-              <li class="pf1b-prestige-item{{#if selected}} is-active{{#unless legal}} is-conflict{{/unless}}{{/if}}" data-prestige-id="{{id}}">
-                <div class="pf1b-item-row">
-                  <div class="pf1b-item-info">
-                    <span class="pf1b-item-name">{{name}}</span>
-                    <span class="pf1b-item-meta">d{{hitDie}} · {{babRate}} BAB · {{castingAdvancementSummary}}</span>
-                    <span class="pf1b-item-meta">{{prereqsSummary}}</span>
-                    <span class="pf1b-badge{{#if entryEligible}} is-eligible{{else}} is-conflict{{/if}}">
-                      {{#if entryEligible}}Eligible{{else}}Prereqs Unmet{{/if}}
+            <div class="pf1n-disclosure-body">
+              <ul class="pf1b-compact-list pf1b-prestige-list" role="list">
+                {{#each prestigeCatalog}}
+                <li class="pf1b-prestige-item{{#if selected}} is-active{{#unless legal}} is-conflict{{/unless}}{{/if}}" data-prestige-id="{{id}}">
+                  <div class="pf1b-item-row">
+                    <div class="pf1b-item-info">
+                      <span class="pf1b-item-name">{{name}}</span>
+                      <span class="pf1b-item-meta">d{{hitDie}} · {{babRate}} BAB · {{castingAdvancementSummary}}</span>
+                      <span class="pf1b-item-meta">{{prereqsSummary}}</span>
+                      <span class="pf1n-tag{{#if entryEligible}} pf1n-tag--ok{{else}} pf1n-tag--danger{{/if}}">
+                        {{#if entryEligible}}Eligible{{else}}Prereqs Unmet{{/if}}
+                      </span>
+                    </div>
+                    <div class="pf1b-inline-stepper" role="group" aria-label="{{name}} Level">
+                      <button
+                        type="button"
+                        class="pf1b-step-adj"
+                        data-action="setPrestigeClassLevel"
+                        data-prestige-id="{{id}}"
+                        data-delta="-1"
+                        aria-label="Decrease {{name}} level"
+                      >
+                        −
+                      </button>
+                      <span class="pf1b-num-val">{{currentLevel}}</span>
+                      <button
+                        type="button"
+                        class="pf1b-step-adj"
+                        data-action="setPrestigeClassLevel"
+                        data-prestige-id="{{id}}"
+                        data-delta="1"
+                        aria-label="Increase {{name}} level"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+                  {{#if selected}}
+                  {{#if requiresCastingTarget}}
+                  <div class="pf1b-prestige-binding">
+                    {{#if isDualCasting}}
+                    <label class="pf1b-label" for="pf1b-prestige-arc-{{id}}">Arcane Target</label>
+                    <span class="pf1n-select-wrap">
+                      <select
+                        id="pf1b-prestige-arc-{{id}}"
+                        class="pf1b-select"
+                        data-action="setPrestigeCastingTarget"
+                        data-prestige-id="{{id}}"
+                        data-target-slot="arcane"
+                      >
+                        <option value="">Select arcane…</option>
+                        {{#each availableArcaneTargets}}
+                        <option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>
+                        {{/each}}
+                      </select>
                     </span>
-                  </div>
-                  <div class="pf1b-inline-stepper" role="group" aria-label="{{name}} Level">
+                    <label class="pf1b-label" for="pf1b-prestige-div-{{id}}">Divine Target</label>
+                    <span class="pf1n-select-wrap">
+                      <select
+                        id="pf1b-prestige-div-{{id}}"
+                        class="pf1b-select"
+                        data-action="setPrestigeCastingTarget"
+                        data-prestige-id="{{id}}"
+                        data-target-slot="divine"
+                      >
+                        <option value="">Select divine…</option>
+                        {{#each availableDivineTargets}}
+                        <option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>
+                        {{/each}}
+                      </select>
+                    </span>
+                    {{else}}
+                    <label class="pf1b-label" for="pf1b-prestige-target-{{id}}">Casting Target</label>
+                    <span class="pf1n-select-wrap">
+                      <select
+                        id="pf1b-prestige-target-{{id}}"
+                        class="pf1b-select"
+                        data-action="setPrestigeCastingTarget"
+                        data-prestige-id="{{id}}"
+                      >
+                        <option value="">Select casting class…</option>
+                        {{#each availableTargets}}
+                        <option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>
+                        {{/each}}
+                      </select>
+                    </span>
+                    {{/if}}
                     <button
                       type="button"
-                      class="pf1b-step-adj"
-                      data-action="setPrestigeClassLevel"
+                      class="pf1n-btn pf1n-btn--sm pf1b-btn{{#if isFavored}} pf1b-btn--active{{/if}}"
+                      data-action="setFavoredPrestigeClass"
                       data-prestige-id="{{id}}"
-                      data-delta="-1"
-                      aria-label="Decrease {{name}} level"
+                      aria-pressed="{{#if isFavored}}true{{else}}false{{/if}}"
                     >
-                      −
+                      Favored Prestige Class
                     </button>
-                    <span class="pf1b-num-val">{{currentLevel}}</span>
-                    <button
-                      type="button"
-                      class="pf1b-step-adj"
-                      data-action="setPrestigeClassLevel"
-                      data-prestige-id="{{id}}"
-                      data-delta="1"
-                      aria-label="Increase {{name}} level"
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-                {{#if selected}}
-                {{#if requiresCastingTarget}}
-                <div class="pf1b-prestige-binding">
-                  {{#if isDualCasting}}
-                  <label class="pf1b-label" for="pf1b-prestige-arc-{{id}}">Arcane Target</label>
-                  <select
-                    id="pf1b-prestige-arc-{{id}}"
-                    class="pf1b-select"
-                    data-action="setPrestigeCastingTarget"
-                    data-prestige-id="{{id}}"
-                    data-target-slot="arcane"
-                  >
-                    <option value="">Select arcane…</option>
-                    {{#each availableArcaneTargets}}
-                    <option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>
-                    {{/each}}
-                  </select>
-                  <label class="pf1b-label" for="pf1b-prestige-div-{{id}}">Divine Target</label>
-                  <select
-                    id="pf1b-prestige-div-{{id}}"
-                    class="pf1b-select"
-                    data-action="setPrestigeCastingTarget"
-                    data-prestige-id="{{id}}"
-                    data-target-slot="divine"
-                  >
-                    <option value="">Select divine…</option>
-                    {{#each availableDivineTargets}}
-                    <option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>
-                    {{/each}}
-                  </select>
-                  {{else}}
-                  <label class="pf1b-label" for="pf1b-prestige-target-{{id}}">Casting Target</label>
-                  <select
-                    id="pf1b-prestige-target-{{id}}"
-                    class="pf1b-select"
-                    data-action="setPrestigeCastingTarget"
-                    data-prestige-id="{{id}}"
-                  >
-                    <option value="">Select casting class…</option>
-                    {{#each availableTargets}}
-                    <option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>
-                    {{/each}}
-                  </select>
-                  {{/if}}
-                  <button
-                    type="button"
-                    class="pf1b-btn{{#if isFavored}} pf1b-btn--active{{/if}}"
-                    data-action="setFavoredPrestigeClass"
-                    data-prestige-id="{{id}}"
-                    aria-pressed="{{#if isFavored}}true{{else}}false{{/if}}"
-                  >
-                    Favored Prestige Class
-                  </button>
-                  {{#if isFavored}}
-                  <div class="pf1b-inline-stepper" role="group" aria-label="Prestigious Spellcaster">
-                    <span class="pf1b-muted">Prestigious Spellcaster</span>
-                    <button
-                      type="button"
-                      class="pf1b-step-adj"
-                      data-action="setPrestigiousSpellcasterCount"
-                      data-delta="-1"
-                      aria-label="Decrease Prestigious Spellcaster count"
-                    >
-                      −
-                    </button>
-                    <span class="pf1b-num-val">{{../prestigiousSpellcasterCount}}</span>
-                    <button
-                      type="button"
-                      class="pf1b-step-adj"
-                      data-action="setPrestigiousSpellcasterCount"
-                      data-delta="1"
-                      aria-label="Increase Prestigious Spellcaster count"
-                    >
-                      +
-                    </button>
+                    {{#if isFavored}}
+                    <div class="pf1b-inline-stepper" role="group" aria-label="Prestigious Spellcaster">
+                      <span class="pf1b-muted">Prestigious Spellcaster</span>
+                      <button
+                        type="button"
+                        class="pf1b-step-adj"
+                        data-action="setPrestigiousSpellcasterCount"
+                        data-delta="-1"
+                        aria-label="Decrease Prestigious Spellcaster count"
+                      >
+                        −
+                      </button>
+                      <span class="pf1b-num-val">{{../prestigiousSpellcasterCount}}</span>
+                      <button
+                        type="button"
+                        class="pf1b-step-adj"
+                        data-action="setPrestigiousSpellcasterCount"
+                        data-delta="1"
+                        aria-label="Increase Prestigious Spellcaster count"
+                      >
+                        +
+                      </button>
+                    </div>
+                    {{/if}}
                   </div>
                   {{/if}}
-                </div>
-                {{/if}}
-                {{/if}}
-              </li>
-              {{/each}}
-            </ul>
+                  {{/if}}
+                </li>
+                {{/each}}
+              </ul>
+            </div>
           </details>
         </div>
 
@@ -540,13 +575,15 @@
           </div>
 
           {{#if archetypeDiff.hasConflicts}}
-          <section class="pf1b-conflict-blocker" role="alert" data-section="archetype-conflict-blocker">
-            <h4 class="pf1b-conflict-heading">Archetype Conflict Blocked (A_ARCH_01–A_ARCH_03)</h4>
-            <ul class="pf1b-conflict-list" role="list">
-              {{#each archetypeDiff.conflicts}}
-              <li class="pf1b-conflict-item" data-feature="{{featureTag}}">{{message}}</li>
-              {{/each}}
-            </ul>
+          <section class="pf1n-banner pf1n-banner--danger pf1b-conflict-blocker" role="alert" data-section="archetype-conflict-blocker">
+            <div class="pf1b-banner-body">
+              <h4 class="pf1b-conflict-heading">Archetype Conflict Blocked (A_ARCH_01–A_ARCH_03)</h4>
+              <ul class="pf1b-conflict-list" role="list">
+                {{#each archetypeDiff.conflicts}}
+                <li class="pf1b-conflict-item" data-feature="{{featureTag}}">{{message}}</li>
+                {{/each}}
+              </ul>
+            </div>
           </section>
           {{/if}}
 
@@ -589,7 +626,7 @@
         <div class="pf1b-col" data-section="abilities">
           <div class="pf1b-class-header">
             <h3 class="pf1b-section-heading">Ability Scores</h3>
-            <span class="pf1b-budget-pill{{#if pointBuy.overBudget}} is-over{{/if}}">
+            <span class="pf1n-tag{{#if pointBuy.overBudget}} pf1n-tag--danger{{else}} pf1n-tag--neutral{{/if}}">
               {{#if pointBuy.customRange}}
               Custom Array
               {{else}}
@@ -598,7 +635,7 @@
             </span>
           </div>
 
-          <table class="pf1b-table pf1b-ability-table">
+          <table class="pf1n-table pf1b-ability-table">
             <thead>
               <tr>
                 <th scope="col">Ability</th>
@@ -652,13 +689,13 @@
         <div class="pf1b-col" data-section="skills">
           <div class="pf1b-class-header">
             <h3 class="pf1b-section-heading">Skill Ranks</h3>
-            <span class="pf1b-budget-pill{{#if skillsBudget.overBudget}} is-over{{/if}}">
+            <span class="pf1n-tag{{#if skillsBudget.overBudget}} pf1n-tag--danger{{else}} pf1n-tag--neutral{{/if}}">
               {{skillsBudget.spent}} / {{skillsBudget.total}} ranks (max {{skillsBudget.maxRankPerSkill}})
             </span>
           </div>
 
           <div class="pf1b-scroll-panel">
-            <table class="pf1b-table pf1b-skill-table">
+            <table class="pf1n-table pf1b-skill-table">
               <thead>
                 <tr>
                   <th scope="col">Skill</th>
@@ -718,7 +755,7 @@
         <div class="pf1b-col pf1b-feat-browser" data-section="feat-browser">
           <div class="pf1b-class-header">
             <h3 class="pf1b-section-heading">Feats &amp; Choices</h3>
-            <span class="pf1b-budget-pill">
+            <span class="pf1n-tag pf1n-tag--neutral">
               {{featBudget.usedSlots}} / {{featBudget.totalSlots}} slots
             </span>
           </div>
@@ -727,7 +764,7 @@
           <div class="pf1b-selected-tray" data-section="selected-feats">
             <ul class="pf1b-selected-list" role="list">
               {{#each selectedFeats}}
-              <li class="pf1b-selected-chip" data-feat-id="{{featId}}" data-pick-id="{{pickId}}">
+              <li class="pf1n-tag pf1n-tag--accent pf1b-selected-chip" data-feat-id="{{featId}}" data-pick-id="{{pickId}}">
                 <span>{{name}}</span>
                 <button
                   type="button"
@@ -746,7 +783,7 @@
           {{/if}}
 
           {{#if hasActiveChoiceSets}}
-          <section class="pf1b-choiceset-panel" data-section="choice-sets">
+          <section class="pf1n-card pf1n-card--accent pf1b-choiceset-panel" data-section="choice-sets">
             <h4 class="pf1b-sub-heading">Required Feat Choices</h4>
             <ul class="pf1b-choiceset-list" role="list">
               {{#each activeChoiceSets}}
@@ -754,22 +791,24 @@
                 <div class="pf1b-choiceset-info">
                   <label class="pf1b-choiceset-label" for="pf1b-choice-{{#if pickId}}{{pickId}}{{else}}{{featId}}{{/if}}">{{prompt}}</label>
                   {{#if upgradedToWeaponGroup}}
-                  <span class="pf1b-eitr-tag">EitR Fighter Weapon Group</span>
+                  <span class="pf1n-tag pf1n-tag--neutral">EitR Fighter Weapon Group</span>
                   {{/if}}
                 </div>
-                <select
-                  id="pf1b-choice-{{#if pickId}}{{pickId}}{{else}}{{featId}}{{/if}}"
-                  class="pf1b-select"
-                  data-action="resolveChoiceSet"
-                  data-feat-id="{{featId}}"
-                  data-pick-id="{{pickId}}"
-                  data-flag="{{flag}}"
-                >
-                  <option value="">Select…</option>
-                  {{#each options}}
-                  <option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>
-                  {{/each}}
-                </select>
+                <span class="pf1n-select-wrap">
+                  <select
+                    id="pf1b-choice-{{#if pickId}}{{pickId}}{{else}}{{featId}}{{/if}}"
+                    class="pf1b-select"
+                    data-action="resolveChoiceSet"
+                    data-feat-id="{{featId}}"
+                    data-pick-id="{{pickId}}"
+                    data-flag="{{flag}}"
+                  >
+                    <option value="">Select…</option>
+                    {{#each options}}
+                    <option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                </span>
               </li>
               {{/each}}
             </ul>
@@ -777,38 +816,40 @@
           {{/if}}
 
           {{#if featSpotlight.visible}}
-          <details class="pf1b-disclosure pf1b-feat-spotlight" data-section="feat-spotlight">
+          <details class="pf1n-disclosure pf1b-feat-spotlight" data-section="feat-spotlight">
             <summary class="pf1b-disclosure-summary">
-              <span>Newly Unlocked Feats ({{featSpotlight.totalUnlockedCount}})</span>
+              <span class="pf1b-disclosure-title">Newly Unlocked Feats ({{featSpotlight.totalUnlockedCount}})</span>
             </summary>
-            <ul class="pf1b-selected-list" role="list">
-              {{#each featSpotlight.feats}}
-              <li class="pf1b-selected-chip pf1b-spotlight-chip" data-feat-id="{{featId}}">
-                <button
-                  type="button"
-                  class="pf1b-btn pf1b-btn--subtle pf1b-spotlight-pick"
-                  data-action="pickFeat"
-                  data-feat-id="{{featId}}"
-                  aria-label="Pick newly unlocked feat {{name}}"
-                >
-                  <span class="pf1b-feat-name">{{name}}</span>
-                  {{#each unlockReasons}}
-                  <span class="pf1b-feat-status is-recommended">{{this}}</span>
-                  {{/each}}
-                </button>
-              </li>
-              {{/each}}
-            </ul>
-            {{#if featSpotlight.hasMore}}
-            <p class="pf1b-muted">+{{featSpotlight.remainingCount}} more unlocked (use search below).</p>
-            {{/if}}
+            <div class="pf1n-disclosure-body">
+              <ul class="pf1b-selected-list" role="list">
+                {{#each featSpotlight.feats}}
+                <li class="pf1b-spotlight-chip" data-feat-id="{{featId}}">
+                  <button
+                    type="button"
+                    class="pf1n-btn pf1n-btn--sm pf1b-spotlight-pick"
+                    data-action="pickFeat"
+                    data-feat-id="{{featId}}"
+                    aria-label="Pick newly unlocked feat {{name}}"
+                  >
+                    <span class="pf1b-feat-name">{{name}}</span>
+                    {{#each unlockReasons}}
+                    <span class="pf1n-tag pf1n-tag--ok">{{this}}</span>
+                    {{/each}}
+                  </button>
+                </li>
+                {{/each}}
+              </ul>
+              {{#if featSpotlight.hasMore}}
+              <p class="pf1b-muted">+{{featSpotlight.remainingCount}} more unlocked (use search below).</p>
+              {{/if}}
+            </div>
           </details>
           {{/if}}
 
           <div class="pf1b-browser-controls">
             <input
               type="search"
-              class="pf1b-input pf1b-search"
+              class="pf1n-catalog-picker-search"
               name="featSearch"
               value="{{featFilter.search}}"
               placeholder="Search feats…"
@@ -818,7 +859,7 @@
               {{#each featStatusFilterOptions}}
               <button
                 type="button"
-                class="pf1b-pill{{#if active}} is-active{{/if}}"
+                class="pf1n-toggle pf1b-pill{{#if active}} is-active{{/if}}"
                 data-action="filterFeatStatus"
                 data-status="{{id}}"
                 aria-pressed="{{#if active}}true{{else}}false{{/if}}"
@@ -833,26 +874,25 @@
           <ul class="pf1b-feat-list" role="list">
             {{#each visibleFeats}}
             <li
-              class="pf1b-feat-row {{statusClass}}{{#if isDowngradedForImbalance}} is-downgraded{{/if}}{{#if isPromotedForDefenseHole}} is-promoted{{/if}}"
+              class="pf1n-card pf1b-feat-row {{statusClass}}{{#if isDowngradedForImbalance}} pf1n-card--danger is-downgraded{{else if isPromotedForDefenseHole}} pf1n-card--ok is-promoted{{else if selected}} pf1n-card--accent{{/if}}"
               data-feat-id="{{featId}}"
               data-status="{{status}}"
+              data-badge="{{recommendationBadge}}"
             >
               <div class="pf1b-feat-main">
                 <div class="pf1b-feat-title-row">
                   <span class="pf1b-feat-name">{{name}}</span>
-                  <span class="pf1b-feat-status {{statusClass}}">{{statusLabel}}</span>
+                  {{#if isPromotedForDefenseHole}}
+                  <span class="pf1n-tag pf1n-tag--ok">{{shortBadgeLabel}}</span>
+                  {{else if isDowngradedForImbalance}}
+                  <span class="pf1n-tag pf1n-tag--danger">{{shortBadgeLabel}}</span>
+                  {{else}}
+                  <span class="pf1n-tag{{#if legal}} pf1n-tag--neutral{{else}} pf1n-tag--warn{{/if}}">{{statusLabel}}</span>
+                  {{/if}}
                 </div>
 
-                {{#if isDowngradedForImbalance}}
-                <p class="pf1b-feat-advisory is-imbalance" role="alert">
-                  <strong>{{recommendationBadge}}</strong> — {{recommendationReason}}
-                </p>
-                {{/if}}
-
-                {{#if isPromotedForDefenseHole}}
-                <p class="pf1b-feat-advisory is-fix">
-                  <strong>{{recommendationBadge}}</strong> — {{recommendationReason}}
-                </p>
+                {{#if summary}}
+                <p class="pf1b-feat-summary">{{summary}}</p>
                 {{/if}}
 
                 {{#if eitrNote}}
@@ -872,7 +912,7 @@
                 {{#if repeatable}}
                 <button
                   type="button"
-                  class="pf1b-btn{{#if selected}} pf1b-btn--active{{/if}}"
+                  class="pf1n-btn pf1n-btn--sm pf1b-btn{{#if selected}} pf1b-btn--active{{/if}}"
                   data-action="pickFeat"
                   data-feat-id="{{featId}}"
                   {{#unless selectable}}disabled{{/unless}}
@@ -882,7 +922,7 @@
                 {{else if selected}}
                 <button
                   type="button"
-                  class="pf1b-btn pf1b-btn--active"
+                  class="pf1n-btn pf1n-btn--sm pf1b-btn pf1b-btn--active"
                   data-action="unpickFeat"
                   data-feat-id="{{featId}}"
                 >
@@ -891,7 +931,7 @@
                 {{else}}
                 <button
                   type="button"
-                  class="pf1b-btn"
+                  class="pf1n-btn pf1n-btn--sm pf1b-btn"
                   data-action="pickFeat"
                   data-feat-id="{{featId}}"
                   {{#unless selectable}}disabled{{/unless}}
@@ -904,54 +944,41 @@
             {{/each}}
           </ul>
           {{else}}
-          <p class="pf1b-empty">No feats match the current filter.</p>
+          <p class="pf1n-empty-state">No feats match the current filter.</p>
           {{/if}}
         </div>
 
         {{! Progressive Disclosure: Bench-Pressing & Defense-Imbalance Rail ONLY inside Builder Steps 4–5 }}
         {{#if showBenchpressingAdvisor}}
-        <aside class="pf1b-advisor-rail" data-section="benchpressing-advisor" aria-label="Role-Aware Bench-Pressing Advisor">
+        <aside class="pf1n-card pf1b-advisor-rail" data-section="benchpressing-advisor" aria-label="Role-Aware Bench-Pressing Advisor">
           <div class="pf1b-advisor-header">
             <h3 class="pf1b-section-heading">Build Balance ({{benchpressing.roleLabel}})</h3>
-            <span class="pf1b-balance-score">{{benchpressing.defenseBalanceScore}}/100</span>
+            <span class="pf1n-tag pf1n-tag--accent">{{benchpressing.defenseBalanceScore}}/100</span>
           </div>
 
           {{#if benchpressing.hasDefenseImbalance}}
-          <section class="pf1b-imbalance-card" role="alert" data-section="defense-imbalance">
-            <h4 class="pf1b-imbalance-title">{{benchpressing.imbalanceHeadline}}</h4>
-            {{#each benchpressing.imbalanceReasons}}
-            <p class="pf1b-imbalance-reason">{{this}}</p>
-            {{/each}}
-            {{#each benchpressing.imbalanceRecommendations}}
-            <p class="pf1b-imbalance-fix">{{this}}</p>
-            {{/each}}
+          <section class="pf1n-banner pf1n-banner--warn pf1b-imbalance-card" role="alert" data-section="defense-imbalance">
+            <div class="pf1b-banner-body">
+              <h4 class="pf1b-imbalance-title">{{benchpressing.imbalanceHeadline}}</h4>
+              {{#each benchpressing.imbalanceReasons}}
+              <p class="pf1b-imbalance-reason">{{this}}</p>
+              {{/each}}
+              {{#each benchpressing.imbalanceRecommendations}}
+              <p class="pf1b-imbalance-fix">{{this}}</p>
+              {{/each}}
+            </div>
           </section>
           {{/if}}
 
-          <ul class="pf1b-band-list" role="list">
-            {{#each benchpressing.metricRows}}
-            <li class="pf1b-band-row {{gradeClass}}" data-metric="{{metric}}" data-grade="{{grade}}">
-              <div class="pf1b-band-top">
-                <span class="pf1b-band-name">{{label}}</span>
-                <span class="pf1b-band-val">{{formattedValue}}</span>
-                <span class="pf1b-band-grade {{gradeClass}}">
-                  <span class="pf1b-grade-dot {{gradeClass}}" aria-hidden="true"></span>
-                  {{gradeLabel}}
-                </span>
-              </div>
-              {{#if probabilitySummary}}
-              <p class="pf1b-band-sub">{{probabilitySummary}}</p>
-              {{/if}}
-            </li>
-            {{/each}}
-          </ul>
-
-          {{#if benchpressing.hasExemptMetrics}}
-          <p class="pf1b-exempt-note">
-            Exempt for {{benchpressing.roleLabel}}:
-            {{#each benchpressing.exemptMetricLabels}}{{#unless @first}}, {{/unless}}{{this}}{{/each}}.
-          </p>
-          {{/if}}
+          {{> "systems/pf1-next/templates/ux-next/parts/benchpressing-matrix.hbs"
+            metricRows=benchpressing.metricRows
+            hasExemptMetrics=benchpressing.hasExemptMetrics
+            roleLabel=benchpressing.roleLabel
+            exemptMetricLabels=benchpressing.exemptMetricLabels
+            showContext=false
+            metricColumnLabel="Metric"
+            ariaLabel="Build Balance Benchmarks"
+          }}
         </aside>
         {{/if}}
       </div>
@@ -962,57 +989,73 @@
     {{#if isStepSpellsSummary}}
     <section class="pf1b-panel" data-section="spells-summary">
       <div class="pf1b-summary-strip" data-section="summary-stats">
-        <div class="pf1b-stat-box">
-          <span class="pf1b-stat-label">HP</span>
-          <span class="pf1b-stat-val">{{summary.hpMax}}</span>
+        <div class="pf1n-card pf1b-stat-box">
+          <span class="pf1n-labeled-value-label">HP</span>
+          <span class="pf1n-labeled-value-value">{{summary.hpMax}}</span>
         </div>
-        <div class="pf1b-stat-box">
-          <span class="pf1b-stat-label">AC / Touch / FF</span>
-          <span class="pf1b-stat-val">{{summary.acNormal}} / {{summary.acTouch}} / {{summary.acFlatFooted}}</span>
+        <div class="pf1n-card pf1b-stat-box">
+          <span class="pf1n-labeled-value-label">AC / Touch / FF</span>
+          <span class="pf1n-labeled-value-value">{{summary.acNormal}} / {{summary.acTouch}} / {{summary.acFlatFooted}}</span>
         </div>
-        <div class="pf1b-stat-box">
-          <span class="pf1b-stat-label">Fort / Ref / Will</span>
-          <span class="pf1b-stat-val">{{summary.formattedFort}} / {{summary.formattedRef}} / {{summary.formattedWill}}</span>
+        <div class="pf1n-card pf1b-stat-box">
+          <span class="pf1n-labeled-value-label">Fort / Ref / Will</span>
+          <span class="pf1n-labeled-value-value">{{summary.formattedFort}} / {{summary.formattedRef}} / {{summary.formattedWill}}</span>
         </div>
-        <div class="pf1b-stat-box">
-          <span class="pf1b-stat-label">BAB</span>
-          <span class="pf1b-stat-val">{{summary.formattedBab}}</span>
+        <div class="pf1n-card pf1b-stat-box">
+          <span class="pf1n-labeled-value-label">BAB</span>
+          <span class="pf1n-labeled-value-value">{{summary.formattedBab}}</span>
         </div>
-        <div class="pf1b-stat-box">
-          <span class="pf1b-stat-label">Init</span>
-          <span class="pf1b-stat-val">{{summary.formattedInitiative}}</span>
+        <div class="pf1n-card pf1b-stat-box">
+          <span class="pf1n-labeled-value-label">Init</span>
+          <span class="pf1n-labeled-value-value">{{summary.formattedInitiative}}</span>
         </div>
         {{#if summary.spellDc}}
-        <div class="pf1b-stat-box">
-          <span class="pf1b-stat-label">Peak Spell DC</span>
-          <span class="pf1b-stat-val">{{summary.spellDc}}</span>
+        <div class="pf1n-card pf1b-stat-box">
+          <span class="pf1n-labeled-value-label">Peak Spell DC</span>
+          <span class="pf1n-labeled-value-value">{{summary.spellDc}}</span>
         </div>
         {{/if}}
       </div>
 
       <div class="pf1b-summary-chips" data-section="summary-option-chips">
-        <span class="pf1b-chip">
+        <span class="pf1n-tag pf1n-tag--neutral pf1b-chip">
           {{#if useFractionalBaseBonuses}}Fractional BAB/Saves (PU p. 96){{else}}Standard Multiclass BAB/Saves{{/if}}
         </span>
         {{#each selectedArtOptions}}
-        <span class="pf1b-chip pf1b-chip--art" data-trait-id="{{traitId}}">ART: {{name}}</span>
+        <span class="pf1n-tag pf1n-tag--accent pf1b-chip" data-trait-id="{{traitId}}">ART: {{name}}</span>
         {{/each}}
         {{#each selectedCharacterTraitOptions}}
-        <span class="pf1b-chip pf1b-chip--trait" data-trait-id="{{traitId}}">{{categoryLabel}}: {{name}}</span>
+        <span class="pf1n-tag pf1n-tag--ok pf1b-chip" data-trait-id="{{traitId}}">{{categoryLabel}}: {{name}}</span>
         {{/each}}
         {{#each prestigeEvaluation.advancementChips}}
-        <span class="pf1b-chip pf1b-chip--prestige">{{this}}</span>
+        <span class="pf1n-tag pf1n-tag--neutral pf1b-chip">{{this}}</span>
         {{/each}}
       </div>
 
       {{#if hasBlockingReasons}}
-      <section class="pf1b-conflict-blocker" role="alert" data-section="finalization-blockers">
-        <h4 class="pf1b-conflict-heading">Action Required Before Creating Character</h4>
-        <ul class="pf1b-conflict-list" role="list">
-          {{#each blockingReasonsDisplay}}
-          <li class="pf1b-conflict-item">{{this}}</li>
-          {{/each}}
-        </ul>
+      <section class="pf1n-banner pf1n-banner--danger pf1b-blocker-banner" role="alert" data-section="finalization-blockers">
+        <div class="pf1b-banner-body">
+          <div class="pf1b-blocker-header">
+            <h4 class="pf1b-conflict-heading">Action Required Before Creating Character</h4>
+            {{#if hasStep2BlockerJump}}
+            <button
+              type="button"
+              class="pf1n-btn pf1n-btn--sm"
+              data-action="goToStep"
+              data-step="2"
+            >
+              Fix in Step 2
+            </button>
+            {{/if}}
+          </div>
+          <ul class="pf1b-conflict-list" role="list">
+            {{#each blockingReasonItems}}
+            <li class="pf1b-conflict-item">
+              <span>{{message}}</span>
+            </li>
+            {{/each}}
+          </ul>
+        </div>
       </section>
       {{/if}}
 
@@ -1025,49 +1068,102 @@
           <p class="pf1b-faq-note" data-section="alchemist-faq-note">{{spellcasting.extractFaqNote}}</p>
           {{/if}}
 
-          {{#if spellcasting.hasAvailableSpells}}
-          <div class="pf1b-spell-list">
-            {{#each spellcasting.availableSpells}}
-            <button
-              type="button"
-              class="pf1b-spell-pill{{#if selected}} is-active{{/if}}"
-              data-action="toggleSpell"
-              data-spell-id="{{spellId}}"
-              aria-pressed="{{#if selected}}true{{else}}false{{/if}}"
-            >
-              <span>{{name}}</span>
-              <span class="pf1b-spell-lvl">L{{level}}</span>
-            </button>
-            {{/each}}
+          {{#if spellcasting.isCaster}}
+          <div class="pf1n-catalog-picker pf1b-spell-picker" data-section="spell-picker">
+            <input
+              type="search"
+              class="pf1n-catalog-picker-search"
+              name="spellSearch"
+              value="{{spellcasting.spellSearch}}"
+              placeholder="Search class spells by name or school…"
+              aria-label="Search class spells"
+            />
+            {{#if spellcasting.hasAvailableSpells}}
+            <div class="pf1n-catalog-picker-list pf1b-spell-catalog-list">
+              {{#each spellcasting.availableSpells}}
+              <button
+                type="button"
+                class="pf1n-toggle pf1b-spell-row{{#if selected}} is-active{{/if}}"
+                data-action="toggleSpell"
+                data-spell-id="{{spellId}}"
+                aria-pressed="{{#if selected}}true{{else}}false{{/if}}"
+              >
+                <span class="pf1b-spell-name">{{name}}</span>
+                <span class="pf1b-spell-meta">{{school}} · L{{level}}</span>
+              </button>
+              {{/each}}
+            </div>
+            {{#if spellcasting.spellsTruncated}}
+            <div class="pf1n-list-truncation">{{spellcasting.spellTruncationLabel}}</div>
+            {{/if}}
+            {{else}}
+            <p class="pf1n-empty-state">No spells match your search for this class list.</p>
+            {{/if}}
+          </div>
+          {{else if spellcasting.isExtractUser}}
+          <div class="pf1n-catalog-picker pf1b-spell-picker" data-section="spell-picker">
+            <input
+              type="search"
+              class="pf1n-catalog-picker-search"
+              name="spellSearch"
+              value="{{spellcasting.spellSearch}}"
+              placeholder="Search alchemical formulae…"
+              aria-label="Search alchemical formulae"
+            />
+            {{#if spellcasting.hasAvailableSpells}}
+            <div class="pf1n-catalog-picker-list pf1b-spell-catalog-list">
+              {{#each spellcasting.availableSpells}}
+              <button
+                type="button"
+                class="pf1n-toggle pf1b-spell-row{{#if selected}} is-active{{/if}}"
+                data-action="toggleSpell"
+                data-spell-id="{{spellId}}"
+                aria-pressed="{{#if selected}}true{{else}}false{{/if}}"
+              >
+                <span class="pf1b-spell-name">{{name}}</span>
+                <span class="pf1b-spell-meta">{{school}} · L{{level}}</span>
+              </button>
+              {{/each}}
+            </div>
+            {{#if spellcasting.spellsTruncated}}
+            <div class="pf1n-list-truncation">{{spellcasting.spellTruncationLabel}}</div>
+            {{/if}}
+            {{else}}
+            <p class="pf1n-empty-state">No formulae match your search.</p>
+            {{/if}}
           </div>
           {{/if}}
 
-          <details class="pf1b-disclosure" data-section="active-features">
+          <details class="pf1n-disclosure pf1b-disclosure" data-section="active-features">
             <summary class="pf1b-disclosure-summary">
-              <span>Active Class Features</span>
+              <span class="pf1b-disclosure-title">Active Class Features</span>
             </summary>
-            <ul class="pf1b-compact-list" role="list">
-              {{#each summary.activeClassFeatures}}
-              <li class="pf1b-compact-item">{{this}}</li>
-              {{/each}}
-            </ul>
+            <div class="pf1n-disclosure-body">
+              <ul class="pf1b-compact-list" role="list">
+                {{#each summary.activeClassFeatures}}
+                <li class="pf1b-compact-item">{{this}}</li>
+                {{/each}}
+              </ul>
+            </div>
           </details>
 
           {{#if isEitr2021}}
-          <details class="pf1b-disclosure" data-section="eitr-universal-options">
+          <details class="pf1n-disclosure pf1b-disclosure" data-section="eitr-universal-options">
             <summary class="pf1b-disclosure-summary">
-              <span>EitR Universal Combat Options</span>
+              <span class="pf1b-disclosure-title">EitR Universal Combat Options</span>
             </summary>
-            <ul class="pf1b-compact-list" role="list">
-              {{#if eitrCapabilities.riskyStrikeUnlocked}}
-              <li class="pf1b-compact-item">Risky Strike (replaces Power Attack / Deadly Aim)</li>
-              {{/if}}
-              {{#if eitrCapabilities.defensiveStanceUnlocked}}
-              <li class="pf1b-compact-item">Defensive Stance (replaces Combat Expertise)</li>
-              {{/if}}
-              <li class="pf1b-compact-item">Finesse Melee Weapons (replaces Weapon Finesse)</li>
-              <li class="pf1b-compact-item">Hamstring Combat Maneuver</li>
-            </ul>
+            <div class="pf1n-disclosure-body">
+              <ul class="pf1b-compact-list" role="list">
+                {{#if eitrCapabilities.riskyStrikeUnlocked}}
+                <li class="pf1b-compact-item">Risky Strike (replaces Power Attack / Deadly Aim)</li>
+                {{/if}}
+                {{#if eitrCapabilities.defensiveStanceUnlocked}}
+                <li class="pf1b-compact-item">Defensive Stance (replaces Combat Expertise)</li>
+                {{/if}}
+                <li class="pf1b-compact-item">Finesse Melee Weapons (replaces Weapon Finesse)</li>
+                <li class="pf1b-compact-item">Hamstring Combat Maneuver</li>
+              </ul>
+            </div>
           </details>
           {{/if}}
         </div>
@@ -1076,54 +1172,32 @@
         <div class="pf1b-col" data-section="summary-benchpressing">
           <div class="pf1b-advisor-header">
             <h3 class="pf1b-section-heading">Role-Aware Guardrail Check (CR {{level}})</h3>
-            <span class="pf1b-balance-score">{{benchpressing.defenseBalanceScore}}/100</span>
+            <span class="pf1n-tag pf1n-tag--accent">{{benchpressing.defenseBalanceScore}}/100</span>
           </div>
 
           {{#if benchpressing.hasDefenseImbalance}}
-          <section class="pf1b-imbalance-card" role="alert" data-section="defense-imbalance">
-            <h4 class="pf1b-imbalance-title">{{benchpressing.imbalanceHeadline}}</h4>
-            {{#each benchpressing.imbalanceReasons}}
-            <p class="pf1b-imbalance-reason">{{this}}</p>
-            {{/each}}
-            {{#each benchpressing.imbalanceRecommendations}}
-            <p class="pf1b-imbalance-fix">{{this}}</p>
-            {{/each}}
+          <section class="pf1n-banner pf1n-banner--warn pf1b-imbalance-card" role="alert" data-section="defense-imbalance">
+            <div class="pf1b-banner-body">
+              <h4 class="pf1b-imbalance-title">{{benchpressing.imbalanceHeadline}}</h4>
+              {{#each benchpressing.imbalanceReasons}}
+              <p class="pf1b-imbalance-reason">{{this}}</p>
+              {{/each}}
+              {{#each benchpressing.imbalanceRecommendations}}
+              <p class="pf1b-imbalance-fix">{{this}}</p>
+              {{/each}}
+            </div>
           </section>
           {{/if}}
 
-          <table class="pf1b-table pf1b-bench-table">
-            <thead>
-              <tr>
-                <th scope="col">Metric</th>
-                <th scope="col" class="is-num">Value</th>
-                <th scope="col">Band</th>
-                <th scope="col" class="is-num">O / G / B</th>
-              </tr>
-            </thead>
-            <tbody>
-              {{#each benchpressing.metricRows}}
-              <tr class="pf1b-bench-row {{gradeClass}}" data-metric="{{metric}}" data-grade="{{grade}}">
-                <th scope="row">
-                  <span>{{label}}</span>
-                  <span class="pf1b-rel-label">{{relevanceLabel}}</span>
-                </th>
-                <td class="is-num pf1b-strong">{{formattedValue}}</td>
-                <td>
-                  <span class="pf1b-grade-dot {{gradeClass}}" aria-hidden="true"></span>
-                  <span class="pf1b-grade-label">{{gradeLabel}}</span>
-                </td>
-                <td class="is-num pf1b-muted">{{targetSummary}}</td>
-              </tr>
-              {{/each}}
-            </tbody>
-          </table>
-
-          {{#if benchpressing.hasExemptMetrics}}
-          <p class="pf1b-exempt-note" data-section="exempt-metrics">
-            Exempt for {{benchpressing.roleLabel}}:
-            {{#each benchpressing.exemptMetricLabels}}{{#unless @first}}, {{/unless}}{{this}}{{/each}}.
-          </p>
-          {{/if}}
+          {{> "systems/pf1-next/templates/ux-next/parts/benchpressing-matrix.hbs"
+            metricRows=benchpressing.metricRows
+            hasExemptMetrics=benchpressing.hasExemptMetrics
+            roleLabel=benchpressing.roleLabel
+            exemptMetricLabels=benchpressing.exemptMetricLabels
+            showContext=true
+            metricColumnLabel="Metric"
+            ariaLabel="Role-Aware Guardrail Check"
+          }}
         </div>
         {{/if}}
       </div>
@@ -1131,13 +1205,13 @@
     {{/if}}
   </main>
 
-  <footer class="pf1b-footer">
-    <p class="pf1b-provenance">{{#if finalizeHint}}{{finalizeHint}}{{else}}{{provenance.summary}}{{/if}}</p>
+  <footer class="pf1n-app-footer pf1b-footer">
+    <p class="pf1b-provenance">{{#if finalizeHint}}{{finalizeHint}}{{else}}Calibrated against 3,658 Bestiary creatures.{{/if}}</p>
     <div class="pf1b-footer-actions">
       {{#if hasArchetypeUndo}}
       <button
         type="button"
-        class="pf1b-btn pf1b-btn--subtle"
+        class="pf1n-btn pf1n-btn--ghost pf1b-btn pf1b-btn--subtle"
         data-action="undoLastArchetype"
       >
         Undo Last Archetype
@@ -1146,7 +1220,7 @@
       {{#if hasBuilderCommitUndo}}
       <button
         type="button"
-        class="pf1b-btn pf1b-btn--subtle"
+        class="pf1n-btn pf1n-btn--ghost pf1b-btn pf1b-btn--subtle"
         data-action="undoLastBuilderCommit"
       >
         Undo Last Build Commit
@@ -1154,7 +1228,7 @@
       {{/if}}
       <button
         type="button"
-        class="pf1b-btn pf1b-btn--subtle"
+        class="pf1n-btn pf1n-btn--ghost pf1b-btn pf1b-btn--subtle"
         data-action="prevBuilderStep"
         {{#unless canGoBack}}disabled{{/unless}}
       >
@@ -1164,7 +1238,7 @@
       {{#if isStepSpellsSummary}}
       <button
         type="button"
-        class="pf1b-btn pf1b-btn--primary"
+        class="pf1n-btn pf1n-btn--primary pf1b-btn pf1b-btn--primary"
         data-action="finalizeBuilder"
         {{#unless canFinalize}}disabled{{/unless}}
       >
@@ -1173,7 +1247,7 @@
       {{else}}
       <button
         type="button"
-        class="pf1b-btn pf1b-btn--primary"
+        class="pf1n-btn pf1n-btn--primary pf1b-btn pf1b-btn--primary"
         data-action="nextBuilderStep"
         {{#unless canGoNext}}disabled{{/unless}}
       >

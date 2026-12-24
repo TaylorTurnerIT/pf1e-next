@@ -19,6 +19,10 @@
  */
 
 import {
+  formatTableChainNames,
+  stripFoundryDocIds,
+} from "../formatters";
+import {
   computeAnimalCompanionProfile,
   computeFamiliarProfile,
   evaluateLeadership,
@@ -84,7 +88,7 @@ export const SUBSYSTEMS_HUB_APP_CONFIG = Object.freeze({
   headerControlAction: "pf1-next-open-subsystems-hub",
   headerControlLabel: "Subsystems",
   headerControlIcon: "fa-solid fa-layer-group",
-  classes: Object.freeze(["pf1alt", "app", "pf1-next-subsystems-hub-window"]),
+  classes: Object.freeze(["pf1n-app", "is-shell-managed", "pf1-next-subsystems-hub-window"]),
 });
 
 export const SUBSYSTEM_TAB_IDS = [
@@ -711,10 +715,10 @@ export function createSubsystemsHubState(
         saved?.mythicTech?.techItemName
         ?? firstChargeItem?.name
         ?? techItems[0]?.name
-        ?? "Timeworn Battery",
+        ?? "",
       techCapacity: Math.max(
         0,
-        toFiniteInt(saved?.mythicTech?.techCapacity ?? firstChargeItem?.capacity ?? 10, 10),
+        toFiniteInt(saved?.mythicTech?.techCapacity ?? firstChargeItem?.capacity ?? 0, 0),
       ),
       techChargesRemaining: Math.max(
         0,
@@ -722,8 +726,8 @@ export function createSubsystemsHubState(
           saved?.mythicTech?.techChargesRemaining
           ?? firstChargeItem?.chargesRemaining
           ?? firstChargeItem?.capacity
-          ?? 10,
-          10,
+          ?? 0,
+          0,
         ),
       ),
       techChargeCost: Math.max(1, toFiniteInt(saved?.mythicTech?.techChargeCost ?? 1, 1)),
@@ -1504,6 +1508,31 @@ function getLeafLootOutcome(outcome: RolledLootOutcome): RolledLootOutcome {
   return cursor;
 }
 
+function formatLootOutcomeChain(
+  outcome: RolledLootOutcome | null,
+  allTables: readonly RollTableEntry[],
+  tableLookup?: (idOrUuid: string) => RollTableEntry | null | undefined,
+): string {
+  if (!outcome) return "";
+  const names: string[] = [];
+  let cursor: RolledLootOutcome | null = outcome;
+  while (cursor) {
+    if (cursor.tableName) {
+      names.push(cursor.tableName);
+    }
+    cursor = cursor.subTableOutcome ?? null;
+  }
+  if (Array.isArray(outcome.chain) && outcome.chain.length > names.length) {
+    for (const id of outcome.chain.slice(names.length)) {
+      const hit = tableLookup?.(id) ?? allTables.find((t) => t.id === id || t.uuid === id);
+      names.push(hit?.name ?? id);
+    }
+  }
+  return formatTableChainNames(names.join(" -> "));
+}
+
+const UE_TABLE_DISPLAY_LIMIT = 60;
+
 /* -------------------------------------------------------------------------- */
 /*  View-Model Builder (`prepareSubsystemsHubContext`)                        */
 /* -------------------------------------------------------------------------- */
@@ -1534,6 +1563,7 @@ export interface SubsystemsHubContext {
   readonly hasError: boolean;
   readonly lastError: string | null;
   readonly hasNotice: boolean;
+  readonly showTopNotice: boolean;
   readonly lastNotice: string | null;
   readonly companions: {
     readonly animalCompanion: AnimalCompanionProfile;
@@ -1566,9 +1596,15 @@ export interface SubsystemsHubContext {
       readonly isSelected: boolean;
     }[];
     readonly kineticistBlast: KineticistBlastResult;
+    readonly canAcceptBurn: boolean;
+    readonly acceptBurnDisabledReason: string;
+    readonly canResetBurn: boolean;
+    readonly resetBurnDisabledReason: string;
     readonly psychicLevel: number;
     readonly hasPsychic: boolean;
     readonly psychicCast: PsychicCastResult;
+    readonly canSpendPhrenic: boolean;
+    readonly spendPhrenicDisabledReason: string;
     readonly psychicPriorPhrenicSpent: number;
     readonly psychicSpellLevel: number;
     readonly psychicCentered: boolean;
@@ -1584,11 +1620,17 @@ export interface SubsystemsHubContext {
       readonly resonantPowerName: string;
       readonly resonantBonus: number;
       readonly nextThresholdPoints: number | null;
+      readonly canDecrease: boolean;
+      readonly decreaseDisabledReason: string;
+      readonly canIncrease: boolean;
+      readonly increaseDisabledReason: string;
     }[];
     readonly mesmeristLevel: number;
     readonly hasMesmerist: boolean;
     readonly mesmeristStare: MesmeristStareResult;
     readonly mesmeristAlreadyTriggeredThisRound: boolean;
+    readonly canTriggerStare: boolean;
+    readonly triggerStareDisabledReason: string;
     readonly mediumLevel: number;
     readonly hasMedium: boolean;
     readonly mediumSpirit: MediumSpiritLegend;
@@ -1599,6 +1641,10 @@ export interface SubsystemsHubContext {
       readonly isSelected: boolean;
     }[];
     readonly mediumResult: MediumSpiritResult;
+    readonly canIncreaseInfluence: boolean;
+    readonly increaseInfluenceDisabledReason: string;
+    readonly canDecreaseInfluence: boolean;
+    readonly decreaseInfluenceDisabledReason: string;
   } | null;
   readonly mythicTech: {
     readonly hasMythic: boolean;
@@ -1612,14 +1658,21 @@ export interface SubsystemsHubContext {
     readonly mythicProfile: MythicProfile | null;
     readonly mythicPowerSpent: number;
     readonly mythicPowerRemaining: number;
+    readonly canSpendMythicPower: boolean;
+    readonly spendMythicPowerDisabledReason: string;
+    readonly canRestMythicPool: boolean;
+    readonly restMythicPoolDisabledReason: string;
     readonly lastSurgeRoll: MythicSurgeEvaluation | null;
     readonly hasLastSurgeRoll: boolean;
+    readonly hasTechItem: boolean;
     readonly techItemName: string;
     readonly techCapacity: number;
     readonly techChargesRemaining: number;
     readonly techChargeCost: number;
     readonly techIsTimeworn: boolean;
     readonly techCanRecharge: boolean;
+    readonly canUseTechCharge: boolean;
+    readonly useTechChargeDisabledReason: string;
     readonly lastTechUsage: TechChargeUsageResult | null;
     readonly hasLastTechUsage: boolean;
     readonly cybertechLoad: CybertechImplantationResult;
@@ -1629,6 +1682,9 @@ export interface SubsystemsHubContext {
   readonly loot: {
     readonly totalTableCount: number;
     readonly filteredTableCount: number;
+    readonly displayedTableCount: number;
+    readonly isTruncated: boolean;
+    readonly truncationNotice: string;
     readonly searchQuery: string;
     readonly selectedTableId: string | null;
     readonly tables: readonly {
@@ -1667,6 +1723,7 @@ function buildUnauthorizedContext(): SubsystemsHubContext {
     hasError: false,
     lastError: null,
     hasNotice: false,
+    showTopNotice: false,
     lastNotice: null,
     companions: null,
     occult: null,
@@ -1823,14 +1880,31 @@ export function prepareSubsystemsHubContext(
     })),
   });
 
-  const occultistSchools = occultistFocus.resonantPowers.map((entry) => ({
-    school: entry.school,
-    label: SCHOOL_LABELS[entry.school],
-    allocatedPoints: entry.allocatedPoints,
-    resonantPowerName: entry.resonantPowerName,
-    resonantBonus: entry.resonantBonus,
-    nextThresholdPoints: entry.nextThresholdPoints,
-  }));
+  const hasOccultist = levels.occultistLevel > 0;
+  const occultistSchools = occultistFocus.resonantPowers.map((entry) => {
+    const canDecrease = hasOccultist && entry.allocatedPoints > 0;
+    const canIncrease = hasOccultist && occultistFocus.remainingGenericFocus > 0;
+    return {
+      school: entry.school,
+      label: SCHOOL_LABELS[entry.school],
+      allocatedPoints: entry.allocatedPoints,
+      resonantPowerName: entry.resonantPowerName,
+      resonantBonus: entry.resonantBonus,
+      nextThresholdPoints: entry.nextThresholdPoints,
+      canDecrease,
+      decreaseDisabledReason: !hasOccultist
+        ? "Requires Occultist levels."
+        : entry.allocatedPoints <= 0
+          ? "No focus allocated to this school."
+          : "",
+      canIncrease,
+      increaseDisabledReason: !hasOccultist
+        ? "Requires Occultist levels."
+        : occultistFocus.remainingGenericFocus <= 0
+          ? "No generic mental focus remaining."
+          : "",
+    };
+  });
 
   const mesmeristStare = evaluateMesmeristStare({
     mesmeristLevel: levels.mesmeristLevel,
@@ -1846,6 +1920,58 @@ export function prepareSubsystemsHubContext(
     influenceDelta: 0,
   });
 
+  const hasKineticist = levels.kineticistLevel > 0;
+  const canAcceptBurn = hasKineticist && !kineticistBlast.isUnconscious;
+  const acceptBurnDisabledReason = !hasKineticist
+    ? "Requires Kineticist levels."
+    : kineticistBlast.isUnconscious
+      ? "Blocked while unconscious from nonlethal burn damage."
+      : "";
+  const canResetBurn = hasKineticist && state.occult.kineticistCurrentBurn > 0;
+  const resetBurnDisabledReason = !hasKineticist
+    ? "Requires Kineticist levels."
+    : state.occult.kineticistCurrentBurn <= 0
+      ? "No burn to clear."
+      : "";
+
+  const hasPsychic = levels.psychicLevel > 0;
+  const phrenicRemaining = psychicCast.phrenicRemainingAfter ?? 0;
+  const canSpendPhrenic = hasPsychic && psychicCast.canCast && phrenicRemaining > 0;
+  const spendPhrenicDisabledReason = !hasPsychic
+    ? "Requires Psychic levels."
+    : !psychicCast.canCast
+      ? "Psychic spellcasting is currently blocked."
+      : phrenicRemaining <= 0
+        ? "No Phrenic Pool points remaining."
+        : "";
+
+  const hasMesmerist = levels.mesmeristLevel > 0;
+  const canTriggerStare =
+    hasMesmerist
+    && !state.occult.mesmeristAlreadyTriggeredThisRound
+    && mesmeristStare.painfulStareAllowed;
+  const triggerStareDisabledReason = !hasMesmerist
+    ? "Requires Mesmerist levels."
+    : state.occult.mesmeristAlreadyTriggeredThisRound
+      ? "Painful Stare was already used this round."
+      : !mesmeristStare.painfulStareAllowed
+        ? "Painful Stare is not currently available."
+        : "";
+
+  const hasMedium = levels.mediumLevel > 0;
+  const canIncreaseInfluence = hasMedium && mediumResult.influenceAfter < 6;
+  const increaseInfluenceDisabledReason = !hasMedium
+    ? "Requires Medium levels."
+    : mediumResult.influenceAfter >= 6
+      ? "Spirit influence is already at maximum (6/6)."
+      : "";
+  const canDecreaseInfluence = hasMedium && mediumResult.influenceAfter > 0;
+  const decreaseInfluenceDisabledReason = !hasMedium
+    ? "Requires Medium levels."
+    : mediumResult.influenceAfter <= 0
+      ? "Spirit influence is already at 0."
+      : "";
+
   // 3. Mythic & Tech view-model
   const mythicProfileRaw =
     state.mythicTech.mythicPath && state.mythicTech.mythicTier >= 1
@@ -1855,9 +1981,32 @@ export function prepareSubsystemsHubContext(
         })
       : null;
   const mythicProfile = mythicProfileRaw && mythicProfileRaw.ok ? mythicProfileRaw : null;
+  const hasMythic = mythicProfile !== null;
   const mythicPowerRemaining = mythicProfile
     ? Math.max(0, mythicProfile.mythicPowerMax - state.mythicTech.mythicPowerSpent)
     : 0;
+  const canSpendMythicPower = hasMythic && mythicPowerRemaining > 0;
+  const spendMythicPowerDisabledReason = !hasMythic
+    ? "No Mythic path configured."
+    : mythicPowerRemaining <= 0
+      ? "No Mythic Power remaining."
+      : "";
+  const canRestMythicPool = hasMythic && state.mythicTech.mythicPowerSpent > 0;
+  const restMythicPoolDisabledReason = !hasMythic
+    ? "No Mythic path configured."
+    : state.mythicTech.mythicPowerSpent <= 0
+      ? "Mythic Power is already full."
+      : "";
+
+  const actorTechItems = getActorTechItems(actor);
+  const hasTechItem = state.mythicTech.techItemName.trim().length > 0 || actorTechItems.length > 0;
+  const canUseTechCharge = hasTechItem && state.mythicTech.techChargesRemaining > 0;
+  const useTechChargeDisabledReason = !hasTechItem
+    ? "No technology device equipped on this character."
+    : state.mythicTech.techChargesRemaining <= 0
+      ? "No charges remaining."
+      : "";
+
   const lastSurgeEvalRaw = state.mythicTech.lastSurgeRoll
     ? evaluateMythicSurge(
         state.mythicTech.lastSurgeRoll.tier,
@@ -1886,16 +2035,26 @@ export function prepareSubsystemsHubContext(
       : allTables;
     const selectedId =
       state.loot.selectedTableId ?? filtered[0]?.id ?? allTables[0]?.id ?? null;
+    const displayedTables = filtered.slice(0, UE_TABLE_DISPLAY_LIMIT);
+    const isTruncated = filtered.length > UE_TABLE_DISPLAY_LIMIT;
     const lastOutcome = state.loot.lastOutcome;
     const leaf = lastOutcome ? getLeafLootOutcome(lastOutcome) : null;
+    const rawOutcomeLabel = leaf
+      ? leaf.result.name || leaf.result.text || `Roll ${leaf.rolledValue}`
+      : "";
     loot = {
       totalTableCount: allTables.length,
       filteredTableCount: filtered.length,
+      displayedTableCount: displayedTables.length,
+      isTruncated,
+      truncationNotice: isTruncated
+        ? `Showing ${displayedTables.length} of ${filtered.length} tables — filter above to narrow`
+        : "",
       searchQuery: state.loot.searchQuery,
       selectedTableId: selectedId,
-      tables: filtered.slice(0, 60).map((t) => ({
+      tables: displayedTables.map((t) => ({
         id: t.id,
-        name: t.name,
+        name: stripFoundryDocIds(t.name) || t.name,
         formula: t.formula,
         resultCount: t.results.length,
         isSelected: t.id === selectedId,
@@ -1903,12 +2062,14 @@ export function prepareSubsystemsHubContext(
       hasTables: filtered.length > 0,
       lastOutcome,
       hasLastOutcome: Boolean(lastOutcome),
-      lastOutcomeLabel: leaf
-        ? leaf.result.name || leaf.result.text || `Roll ${leaf.rolledValue}`
-        : "",
-      lastOutcomeChain: lastOutcome ? lastOutcome.chain.join(" -> ") : "",
+      lastOutcomeLabel: stripFoundryDocIds(rawOutcomeLabel) || rawOutcomeLabel,
+      lastOutcomeChain: formatLootOutcomeChain(lastOutcome, allTables, options.tableLookup),
     };
   }
+
+  const isTabLoot = viewerIsGm && activeTab === "loot";
+  const hasNotice = Boolean(state.lastNotice);
+  const showTopNotice = hasNotice && !(isTabLoot && Boolean(loot?.hasLastOutcome));
 
   return {
     authorized: true,
@@ -1919,7 +2080,7 @@ export function prepareSubsystemsHubContext(
     isTabCompanions: activeTab === "companions",
     isTabOccult: activeTab === "occult",
     isTabMythicTech: activeTab === "mythic-tech",
-    isTabLoot: viewerIsGm && activeTab === "loot",
+    isTabLoot,
     showAllTabs: state.showAllTabs,
     recommendedTabs,
     hasRecommendedTabs: recommendedTabs.length > 0,
@@ -1928,7 +2089,8 @@ export function prepareSubsystemsHubContext(
     showEmptyHint: visibleTabs.length === 0,
     hasError: Boolean(state.lastError),
     lastError: state.lastError,
-    hasNotice: Boolean(state.lastNotice),
+    hasNotice,
+    showTopNotice,
     lastNotice: state.lastNotice,
     companions: {
       animalCompanion,
@@ -1955,7 +2117,7 @@ export function prepareSubsystemsHubContext(
     },
     occult: {
       kineticistLevel: levels.kineticistLevel,
-      hasKineticist: levels.kineticistLevel > 0,
+      hasKineticist,
       kineticistCurrentBurn: state.occult.kineticistCurrentBurn,
       kineticistGatherMode: state.occult.kineticistGatherMode,
       gatherModeOptions: GATHER_MODE_OPTIONS.map((opt) => ({
@@ -1963,24 +2125,32 @@ export function prepareSubsystemsHubContext(
         isSelected: opt.value === state.occult.kineticistGatherMode,
       })),
       kineticistBlast,
+      canAcceptBurn,
+      acceptBurnDisabledReason,
+      canResetBurn,
+      resetBurnDisabledReason,
       psychicLevel: levels.psychicLevel,
-      hasPsychic: levels.psychicLevel > 0,
+      hasPsychic,
       psychicCast,
+      canSpendPhrenic,
+      spendPhrenicDisabledReason,
       psychicPriorPhrenicSpent: state.occult.psychicPriorPhrenicSpent,
       psychicSpellLevel: state.occult.psychicSpellLevel,
       psychicCentered: state.occult.psychicCentered,
       psychicCastDefensively: state.occult.psychicCastDefensively,
       psychicHasLogicalSpell: state.occult.psychicHasLogicalSpell,
       occultistLevel: levels.occultistLevel,
-      hasOccultist: levels.occultistLevel > 0,
+      hasOccultist,
       occultistFocus,
       occultistSchools,
       mesmeristLevel: levels.mesmeristLevel,
-      hasMesmerist: levels.mesmeristLevel > 0,
+      hasMesmerist,
       mesmeristStare,
       mesmeristAlreadyTriggeredThisRound: state.occult.mesmeristAlreadyTriggeredThisRound,
+      canTriggerStare,
+      triggerStareDisabledReason,
       mediumLevel: levels.mediumLevel,
-      hasMedium: levels.mediumLevel > 0,
+      hasMedium,
       mediumSpirit: state.occult.mediumSpirit,
       mediumSpiritLabel: SPIRIT_LABELS[state.occult.mediumSpirit],
       mediumSpirits: (Object.keys(SPIRIT_LABELS) as MediumSpiritLegend[]).map((slug) => ({
@@ -1989,9 +2159,13 @@ export function prepareSubsystemsHubContext(
         isSelected: slug === state.occult.mediumSpirit,
       })),
       mediumResult,
+      canIncreaseInfluence,
+      increaseInfluenceDisabledReason,
+      canDecreaseInfluence,
+      decreaseInfluenceDisabledReason,
     },
     mythicTech: {
-      hasMythic: mythicProfile !== null,
+      hasMythic,
       mythicPath: state.mythicTech.mythicPath,
       mythicTier: state.mythicTech.mythicTier,
       mythicPaths: MYTHIC_PATH_SLUGS.map((slug) => ({
@@ -2002,14 +2176,21 @@ export function prepareSubsystemsHubContext(
       mythicProfile,
       mythicPowerSpent: state.mythicTech.mythicPowerSpent,
       mythicPowerRemaining,
+      canSpendMythicPower,
+      spendMythicPowerDisabledReason,
+      canRestMythicPool,
+      restMythicPoolDisabledReason,
       lastSurgeRoll,
       hasLastSurgeRoll: Boolean(lastSurgeRoll),
+      hasTechItem,
       techItemName: state.mythicTech.techItemName,
       techCapacity: state.mythicTech.techCapacity,
       techChargesRemaining: state.mythicTech.techChargesRemaining,
       techChargeCost: state.mythicTech.techChargeCost,
       techIsTimeworn: state.mythicTech.techIsTimeworn,
       techCanRecharge: !state.mythicTech.techIsTimeworn,
+      canUseTechCharge,
+      useTechChargeDisabledReason,
       lastTechUsage: state.mythicTech.lastTechUsage,
       hasLastTechUsage: Boolean(state.mythicTech.lastTechUsage),
       cybertechLoad,

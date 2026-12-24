@@ -836,8 +836,7 @@ export class AltResourceHistoryAppPF extends BaseApplication {
   static DEFAULT_OPTIONS = {
     id: RESOURCE_HISTORY_APP_CONFIG.id,
     classes: [
-      "pf1n-app",
-      ...RESOURCE_HISTORY_APP_CONFIG.classes.filter((cls) => cls !== "pf1alt" && cls !== "pf1-alt" && cls !== "app"),
+      ...RESOURCE_HISTORY_APP_CONFIG.classes,
       ALT_SHEET_DEFAULT_THEME,
     ],
     window: {
@@ -846,7 +845,7 @@ export class AltResourceHistoryAppPF extends BaseApplication {
     },
     position: {
       width: 420,
-      height: 520,
+      height: "auto",
     },
     actions: {
       "history-undo": AltResourceHistoryAppPF.#onAction,
@@ -1022,17 +1021,17 @@ export function bindSheetResourceHistoryControls(container, actor, options = {})
     });
     if (undoBtn) {
       undoBtn.disabled = !vm.canUndo;
-      undoBtn.setAttribute?.("title", vm.nextUndoLabel);
+      undoBtn.setAttribute?.("data-tooltip", vm.nextUndoLabel);
       undoBtn.setAttribute?.("aria-label", vm.nextUndoLabel);
     }
     if (redoBtn) {
       redoBtn.disabled = !vm.canRedo;
-      redoBtn.setAttribute?.("title", vm.nextRedoLabel);
+      redoBtn.setAttribute?.("data-tooltip", vm.nextRedoLabel);
       redoBtn.setAttribute?.("aria-label", vm.nextRedoLabel);
     }
     if (historyBtn) {
       historyBtn.disabled = false;
-      historyBtn.setAttribute?.("title", `Resource History (${vm.undoCount}/${vm.maxEntries})`);
+      historyBtn.setAttribute?.("data-tooltip", `Resource History (${vm.undoCount}/${vm.maxEntries})`);
     }
   };
 

@@ -72,7 +72,7 @@ const WORLD_SWAP_CHECKLIST = Object.freeze([
   Object.freeze({
     step: 5,
     title: "Review modules and provenance",
-    detail: "Disable incompatible pf1-only modules (such as pf-content). Use JSON Drop-In Import for selective exports or Rollback to revert any imported snapshot. All migrated entries retain original_book_verified: false.",
+    detail: "Disable incompatible pf1-only modules (such as pf-content). Use JSON Drop-In Import for selective exports or Rollback to revert any imported snapshot. All migrated entries remain marked as unverified against physical sourcebooks.",
   }),
 ]);
 
@@ -196,7 +196,7 @@ async function requestRollbackConfirmation(runtime, docType, docName, confirmedF
   if (confirmedFlag === false) return false;
 
   const title = `Rollback ${docType}`;
-  const content = `Restore "${docName}" bit-for-bit from its legacyBackup snapshot? Current migrated fields will be replaced.`;
+  const content = `Restore "${docName}" bit-for-bit from its backup snapshot? Current migrated fields will be replaced.`;
 
   const dialogV2 = runtime?.foundry?.applications?.api?.DialogV2;
   if (typeof dialogV2?.confirm === "function") {
@@ -887,6 +887,7 @@ export class AltMigrationWorkbenchAppPF extends BaseApplication {
     id: MIGRATION_WORKBENCH_ID,
     classes: [
       "pf1n-app",
+      "is-shell-managed",
       "pf1-next-migration-workbench-window",
       ALT_SHEET_DEFAULT_THEME,
     ],
@@ -896,7 +897,7 @@ export class AltMigrationWorkbenchAppPF extends BaseApplication {
     },
     position: {
       width: 720,
-      height: 580,
+      height: "auto",
     },
     actions: {
       "switch-mw-tab": AltMigrationWorkbenchAppPF.#onAction,
@@ -1429,7 +1430,7 @@ export class AltMigrationWorkbenchAppPF extends BaseApplication {
           notifyUser(
             this.#runtime,
             "info",
-            `Imported ${createdActors.length} actor(s) and ${createdItems.length} item(s) with legacyBackup snapshots.`,
+            `Imported ${createdActors.length} actor(s) and ${createdItems.length} item(s) with verified rollback snapshots.`,
           );
         }
         else {
@@ -1567,7 +1568,7 @@ export class AltMigrationWorkbenchAppPF extends BaseApplication {
       };
       this.#lastRollbackResult = result;
       this.#lastError = null;
-      notifyUser(this.#runtime, "info", `Rolled back ${normalizedType} "${result.name}" from legacyBackup.`);
+      notifyUser(this.#runtime, "info", `Rolled back ${normalizedType} "${result.name}" from its backup snapshot.`);
       await this.render({ force: true });
       return result;
     });

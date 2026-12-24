@@ -585,7 +585,7 @@ export async function runShardI(port = 30109) {
       uxOk("subsystems_hub.opened_from_sheet_button", true);
 
       // Expand all tabs so Companions, Occult, Mythic & Tech, and GM Loot are all testable
-      await gm.page.click(`${hubWinSel} [data-action="toggleShowAllTabs"]`);
+      await gm.page.click(`${hubWinSel} [data-action="toggleShowAllTabs"][data-show-all-tabs="true"]`);
       await gm.page.waitForSelector(`${hubWinSel} [data-action="switchSubsystemTab"][data-tab="loot"]`, { timeout: 10000 });
       uxOk("subsystems_hub.all_4_tabs_visible_for_gm", true);
 
@@ -601,14 +601,16 @@ export async function runShardI(port = 30109) {
         expectSingleRowSelector: ".pf1-subsystems-tabs .pf1-subsystems-tab",
       }));
 
-      // Occult tab: verify activeTab flag persistence on real ActorPF + fail-closed Kineticist burn on Fighter (0 Kineticist levels)
+      // Occult tab: verify activeTab flag persistence on real ActorPF + disabled button + fail-closed Kineticist burn on Fighter (0 Kineticist levels)
       await gm.page.click(`${hubWinSel} [data-action="switchSubsystemTab"][data-tab="occult"]`);
       await gm.page.waitForSelector(`${hubWinSel} [data-action="kineticistAcceptBurn"]`, { timeout: 5000 });
-      await gm.page.click(`${hubWinSel} [data-action="kineticistAcceptBurn"]`);
       await new Promise((r) => setTimeout(r, 250));
-      const burnCheck = await gm.eval(({ pcId }) => {
+      const burnCheck = await gm.eval(async ({ pcId }) => {
         const pc = game.actors.get(pcId);
         const flag = pc?.getFlag("pf1-next", "subsystemsHub");
+        const btn = document.querySelector(`#pf1-next-subsystems-hub-${pcId} [data-action="kineticistAcceptBurn"]`);
+        const app = foundry?.applications?.instances?.get?.(`pf1-next-subsystems-hub-${pcId}`);
+        const dispatchRes = app ? await app.dispatchAction("kineticistAcceptBurn") : null;
         const burnText = document.querySelector(`#pf1-next-subsystems-hub-${pcId}`)?.textContent ?? "";
         const loot = flag?.loot;
         const lootEmpty = !loot || (loot.searchQuery === "" && loot.selectedTableId === null && loot.lastSeed === null && loot.lastOutcome === null);
@@ -618,10 +620,12 @@ export async function runShardI(port = 30109) {
           burnVal: flag?.occult?.kineticistCurrentBurn ?? null,
           lootEmpty,
           textHasBurn: burnText.includes("Kineticist Burn"),
-          failClosedOnFighter: burnText.includes("invalid_kineticist_level:0"),
+          btnDisabled: Boolean(btn?.disabled),
+          btnHasTooltip: Boolean(btn?.getAttribute?.("data-tooltip")),
+          failClosedOnFighter: dispatchRes?.ok === false && String(dispatchRes?.error ?? "").includes("invalid_kineticist_level:0"),
         };
       }, setup);
-      uxOk("subsystems_hub.burn_flag_persisted", burnCheck.hasFlag && burnCheck.savedTab === "occult" && typeof burnCheck.burnVal === "number" && burnCheck.burnVal === 0 && burnCheck.failClosedOnFighter, JSON.stringify(burnCheck));
+      uxOk("subsystems_hub.burn_flag_persisted", burnCheck.hasFlag && burnCheck.savedTab === "occult" && typeof burnCheck.burnVal === "number" && burnCheck.burnVal === 0 && burnCheck.btnDisabled && burnCheck.btnHasTooltip && burnCheck.failClosedOnFighter, JSON.stringify(burnCheck));
       uxOk("subsystems_hub.flag_no_loot_leak_before_loot", burnCheck.lootEmpty === true, JSON.stringify(burnCheck));
 
       mergeAudit(await auditWindowGeometry(gm, {
@@ -769,8 +773,8 @@ export async function runShardI(port = 30109) {
       );
       await gm.page.emulateMedia({ reducedMotion: "no-preference" });
 
-      // Escape closes AltSubsystemsHubAppPF cleanly
-      await gm.page.focus(`${hubWinSel} .pf1-subsystems-btn`);
+      // Escape closes AltSubsystemsHubAppPF cleanly without closing the underlying character sheet
+      await gm.page.focus(`${hubWinSel} .pf1-subsystems-tab`);
       await gm.page.keyboard.press("Escape");
       const hubClosed = await gm.page.waitForFunction(
         (id) => !document.querySelector(`#pf1-next-subsystems-hub-${id}`),
@@ -778,6 +782,8 @@ export async function runShardI(port = 30109) {
         { timeout: 3000 },
       ).then(() => true, () => false);
       uxOk("subsystems_hub.escape_closes_window", hubClosed);
+      const sheetStillOpen = await gm.eval((sel) => Boolean(document.querySelector(sel)), sheetWinSel);
+      uxOk("subsystems_hub.escape_keeps_sheet_open", sheetStillOpen, sheetWinSel);
 
       // F3. AltBuilderAppPF live Chromium checks (Step 1 Light, Step 2 Dark, Prestige <select> stability, Step 5 chips)
       await applyTheme(gm, "theme-light", [sheetWinSel]);

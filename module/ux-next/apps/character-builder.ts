@@ -113,6 +113,11 @@ import {
   type EvaluateCharacterTraitsResult,
   type RacialTraitRuleLike,
 } from "../../rules/racial-traits-engine";
+import {
+  formatSchoolName,
+  getRoleDisplayLabel,
+  humanizeSlug,
+} from "../formatters";
 
 /* -------------------------------------------------------------------------- */
 /*  ApplicationV2 Metadata & Guided 5-Step Rail                               */
@@ -1566,16 +1571,6 @@ const METRIC_LABELS: Readonly<Record<BenchpressingMetric, string>> = Object.free
   initiative: "Initiative",
 });
 
-const ROLE_LABELS: Readonly<Record<BenchpressingRole, string>> = Object.freeze({
-  frontliner: "Frontliner",
-  tank: "Tank",
-  ranged: "Ranged",
-  flanker: "Flanker",
-  gish: "Gish",
-  support: "Support",
-  controller: "Controller",
-});
-
 const GRADE_LABELS: Readonly<Record<BenchpressingColor, string>> = Object.freeze({
   RED: "Red",
   ORANGE: "Orange",
@@ -1873,6 +1868,7 @@ export interface BuilderStepRailItem {
   readonly active: boolean;
   readonly completed: boolean;
   readonly hasWarning: boolean;
+  readonly stateClass: "is-active" | "is-error" | "is-completed" | "is-upcoming";
 }
 
 export interface DelayedFeatureNotice {
@@ -1997,7 +1993,9 @@ export interface BuilderFeatRowView {
   readonly eitrWeaponGroupUpgrade: boolean;
   readonly improvesMetrics: readonly BenchpressingMetric[];
   readonly recommendationBadge: BuilderRecommendationBadge;
+  readonly shortBadgeLabel: string | null;
   readonly recommendationReason: string | null;
+  readonly summary: string | null;
   readonly isDowngradedForImbalance: boolean;
   readonly isPromotedForDefenseHole: boolean;
   readonly hasChoiceSet: boolean;
@@ -2017,6 +2015,7 @@ export interface BuilderBenchpressingRowView {
   readonly targetSummary: string;
   readonly probabilitySummary: string | null;
   readonly bestiaryMedianLabel: string | null;
+  readonly bestiaryMedianTooltip: string | null;
   readonly note: string | null;
 }
 
@@ -2154,6 +2153,27 @@ export interface BuilderPrestigeEvaluationSummary {
   readonly advancementChips: readonly string[];
 }
 
+export interface BuilderActiveClassView {
+  readonly tag: string;
+  readonly name: string;
+  readonly hd: number;
+  readonly currentLevel: number;
+  readonly isPrimary: boolean;
+}
+
+export interface BuilderBlockerItemView {
+  readonly message: string;
+  readonly stepTarget: BuilderStepId | null;
+  readonly stepNumber: number | null;
+  readonly stepLabel: string | null;
+}
+
+export interface PrepareCharacterBuilderContextOptions {
+  readonly spellClassMap?: Readonly<Record<string, Readonly<Record<string, number>>>>;
+  readonly spellSearch?: string;
+  readonly featSummaryMap?: Readonly<Record<string, string>>;
+}
+
 export interface CharacterBuilderContext {
   readonly template: typeof CHARACTER_BUILDER_TEMPLATE;
   readonly appOptions: typeof CHARACTER_BUILDER_APP_OPTIONS;
@@ -2178,6 +2198,8 @@ export interface CharacterBuilderContext {
   readonly canFinalize: boolean;
   readonly blockingReasons: readonly string[];
   readonly blockingReasonsDisplay: readonly string[];
+  readonly blockingReasonItems: readonly BuilderBlockerItemView[];
+  readonly hasStep2BlockerJump: boolean;
   readonly hasBlockingReasons: boolean;
   readonly lastFeedback: BuilderFeedbackMessage | null;
 
@@ -2216,7 +2238,9 @@ export interface CharacterBuilderContext {
   readonly level: number;
   readonly classSummary: string;
   readonly primaryClass: BuilderClassDefinition;
-  readonly classes: readonly (BuilderClassDefinition & { readonly active: boolean; readonly currentLevel: number })[];
+  readonly activeClasses: readonly BuilderActiveClassView[];
+  readonly hasMultipleActiveClasses: boolean;
+  readonly classes: readonly (BuilderClassDefinition & { readonly active: boolean; readonly currentLevel: number; readonly hasLevels: boolean })[];
   readonly classLevels: Readonly<Record<string, number>>;
   readonly archetypeDiff: ArchetypeDiffMatrixView;
   readonly fractionalBaseSummary: FractionalBaseBonusesResult;
@@ -2281,6 +2305,11 @@ export interface CharacterBuilderContext {
     }>;
     readonly maxExtractLevel: number;
     readonly extractFaqNote: string | null;
+    readonly spellSearch: string;
+    readonly spellListFilteredByClass: boolean;
+    readonly totalAvailableSpellCount: number;
+    readonly spellsTruncated: boolean;
+    readonly spellTruncationLabel: string | null;
     readonly availableSpells: readonly BuilderSpellOptionView[];
     readonly selectedSpells: readonly BuilderSpellOptionView[];
     readonly hasAvailableSpells: boolean;
@@ -2435,29 +2464,6 @@ function formatOrdinal(n: number): string {
   if (mod10 === 2) return `${abs}nd`;
   if (mod10 === 3) return `${abs}rd`;
   return `${abs}th`;
-}
-
-function humanizeSlug(raw: string): string {
-  const cleaned = raw.includes(":") ? raw.split(":").pop() ?? raw : raw;
-  const spaced = cleaned
-    .replace(/[_-]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-  if (!spaced) return raw;
-  return spaced
-    .split(" ")
-    .map((word) => {
-      const lower = word.toLowerCase();
-      if (lower === "of" || lower === "the" || lower === "and" || lower === "in" || lower === "to") {
-        return lower;
-      }
-      if (lower === "ac" || lower === "bab" || lower === "cmb" || lower === "cmd" || lower === "dr") {
-        return lower.toUpperCase();
-      }
-      return lower.charAt(0).toUpperCase() + lower.slice(1);
-    })
-    .join(" ")
-    .replace(/^[a-z]/, (ch) => ch.toUpperCase());
 }
 
 function resolveRaceDef(raceId: string): BuilderRaceDefinition {
@@ -4204,6 +4210,7 @@ function buildFeatRow(
   benchEval: CharacterBenchpressingEvaluation,
   selectedIds: ReadonlySet<string>,
   index: CompiledRuleIndex,
+  featSummaryMap?: Readonly<Record<string, string>>,
 ): BuilderFeatRowView {
   const normId = normalizeFeatId(node.featId);
   const selected = selectedIds.has(normId);
@@ -4249,7 +4256,9 @@ function buildFeatRow(
       eitrWeaponGroupUpgrade: false,
       improvesMetrics,
       recommendationBadge: "NEUTRAL",
+      shortBadgeLabel: null,
       recommendationReason: null,
+      summary: featSummaryMap?.[normId] ?? null,
       isDowngradedForImbalance: false,
       isPromotedForDefenseHole: false,
       hasChoiceSet: false,
@@ -4355,6 +4364,25 @@ function buildFeatRow(
 
   const recommendationReason =
     advice.badge !== "NEUTRAL" ? advice.reason : null;
+  const shortBadgeLabel = isPromotedForDefenseHole
+    ? "Recommended"
+    : isDowngradedForImbalance
+      ? "Not Recommended"
+      : isDiminishingReturns
+        ? "Diminishing"
+        : null;
+  const rawSummary = featSummaryMap?.[normId]?.trim() || null;
+  const metricSummary =
+    improvesMetrics.length > 0
+      ? `Improves ${improvesMetrics.map((m) => METRIC_LABELS[m]).join(", ")}`
+      : null;
+  const typeLabel =
+    node.types.length > 0 ? node.types.map((t) => humanizeSlug(t)).join(", ") : null;
+  const summary =
+    rawSummary ??
+    ([metricSummary, typeLabel, node.sourceBook ?? null]
+      .filter((part): part is string => Boolean(part && part.length > 0))
+      .join(" · ") || null);
 
   const isRepeatable = Boolean(node.repeatable);
   const requiresDistinctChoice = Boolean(node.requiresDistinctChoice);
@@ -4379,7 +4407,9 @@ function buildFeatRow(
     eitrWeaponGroupUpgrade,
     improvesMetrics,
     recommendationBadge: advice.badge,
+    shortBadgeLabel,
     recommendationReason,
+    summary,
     isDowngradedForImbalance,
     isPromotedForDefenseHole,
     hasChoiceSet: choiceSetPrompt !== null,
@@ -4429,6 +4459,10 @@ function buildBenchpressingPanel(
         graded.tooltip.bestiaryMedian !== null
           ? `Bestiary median ${graded.tooltip.bestiaryMedian} (n = ${crBench.sampleSize})`
           : null,
+      bestiaryMedianTooltip:
+        graded.tooltip.bestiaryMedian !== null
+          ? `Bestiary median ${graded.tooltip.bestiaryMedian} (n = ${crBench.sampleSize})`
+          : null,
       note: graded.note || graded.tooltip.diminishingReturnsAdvisory || null,
     });
   }
@@ -4438,7 +4472,7 @@ function buildBenchpressingPanel(
   return {
     visible,
     role: benchEval.role,
-    roleLabel: ROLE_LABELS[benchEval.role],
+    roleLabel: getRoleDisplayLabel(benchEval.role, "builder"),
     level: benchEval.level,
     defenseBalanceScore: benchEval.defenseBalanceScore,
     hasDefenseImbalance,
@@ -5677,6 +5711,7 @@ export function setBenchpressingStatOverrides(
 export function prepareCharacterBuilderContext(
   state: CharacterBuilderState,
   index: CompiledRuleIndex = getDefaultCompiledRuleIndex(),
+  options?: PrepareCharacterBuilderContextOptions,
 ): CharacterBuilderContext {
   const race = resolveRaceDef(state.raceId);
   const primaryClass = resolveClassDef(state.primaryClassTag);
@@ -5770,6 +5805,7 @@ export function prepareCharacterBuilderContext(
       benchEval,
       selectedIds,
       index,
+      options?.featSummaryMap,
     );
     allFeatRows[i] = row;
     featById.set(row.featId, row);
@@ -5824,7 +5860,9 @@ export function prepareCharacterBuilderContext(
       eitrWeaponGroupUpgrade: isWeaponGroupScopedUnderEitr(normId, "eitr_2021"),
       improvesMetrics: inferFeatMetricImpacts(normId, index),
       recommendationBadge: "NEUTRAL",
+      shortBadgeLabel: null,
       recommendationReason: null,
+      summary: options?.featSummaryMap?.[normId] ?? null,
       isDowngradedForImbalance: false,
       isPromotedForDefenseHole: false,
       hasChoiceSet: prompt !== null,
@@ -5875,7 +5913,7 @@ export function prepareCharacterBuilderContext(
 
   const visibleFeats = filteredFeats.slice(0, state.featFilter.maxVisible);
 
-  // Step 5: Spells & Extracts
+  // Step 5: Spells & Extracts (filtered strictly to active class spell lists when compendium map is available)
   const maxTrueSpellLevel = Math.max(
     derived.maxSpellLevelByTradition.arcane,
     derived.maxSpellLevelByTradition.divine,
@@ -5884,22 +5922,97 @@ export function prepareCharacterBuilderContext(
   const isCaster = maxTrueSpellLevel > 0;
   const maxSelectableSpellLevel = Math.max(maxTrueSpellLevel, derived.maxExtractLevel);
   const selectedSpellSet = new Set(state.selectedSpellIds);
+  const spellClassMap = options?.spellClassMap;
+  const spellListFilteredByClass = Boolean(spellClassMap && Object.keys(spellClassMap).length > 0);
+  const spellSearchRaw = options?.spellSearch ?? "";
+  const spellSearchLower = spellSearchRaw.trim().toLowerCase();
 
-  const spellPool: CompiledSpellEffectLinkEntry[] =
-    maxSelectableSpellLevel > 0
-      ? index
-          .getAllCompiledSpellEffectLinks()
-          .filter((sp) => sp.level >= 0 && sp.level <= maxSelectableSpellLevel)
-      : [];
+  // Compute max castable spell level per active casting class tag (including sorcerer/wizard equivalence aliases)
+  const classMaxSpellLevel = new Map<string, number>();
+  for (const [clsTag, clsLvl] of Object.entries(state.classLevels)) {
+    if (clsLvl <= 0) continue;
+    const def = resolveClassDef(clsTag);
+    if (!def.spellcasting) continue;
+    const abilityKey = archInfo.castingAbilityOverrides.get(def.tag) ?? def.spellcasting.ability;
+    const castScore = derived.abilities[abilityKey] ?? 10;
+    const cap = computeMaxSpellLevelForClass(def.spellcasting, clsLvl, castScore);
+    if (cap <= 0) continue;
+    const normTag = normalizeClassTag(def.tag);
+    classMaxSpellLevel.set(normTag, Math.max(classMaxSpellLevel.get(normTag) ?? 0, cap));
+    if (normTag.startsWith("unchained_")) {
+      const baseTag = normTag.slice("unchained_".length);
+      classMaxSpellLevel.set(baseTag, Math.max(classMaxSpellLevel.get(baseTag) ?? 0, cap));
+    }
+  }
 
-  const availableSpells: BuilderSpellOptionView[] = spellPool.slice(0, 40).map((sp) => ({
-    spellId: sp.spellId,
-    name: sp.name,
-    level: sp.level,
-    school: sp.school,
-    selected: selectedSpellSet.has(sp.spellId),
-    linkKind: sp.linkKind,
-  }));
+  const SPELL_LIST_ALIASES: Readonly<Record<string, readonly string[]>> = {
+    wizard: ["wizard", "sorcerer/wizard", "sorcerer"],
+    sorcerer: ["sorcerer", "sorcerer/wizard", "wizard"],
+    cleric: ["cleric", "cleric/oracle", "oracle"],
+    oracle: ["oracle", "cleric/oracle", "cleric"],
+    unchained_summoner: ["unchained summoner", "summoner"],
+  };
+
+  const resolveClassSpellLevel = (sp: CompiledSpellEffectLinkEntry): number | null => {
+    if (!spellListFilteredByClass || !spellClassMap) {
+      return sp.level >= 0 && sp.level <= maxSelectableSpellLevel ? sp.level : null;
+    }
+    const nameKey = sp.name.trim().toLowerCase();
+    const learned = spellClassMap[sp.spellId.toLowerCase()] ?? spellClassMap[nameKey];
+    if (!learned) return null;
+    let bestLevel: number | null = null;
+    for (const [clsTag, maxLvl] of classMaxSpellLevel.entries()) {
+      const aliases = SPELL_LIST_ALIASES[clsTag] ?? [clsTag, clsTag.replaceAll("_", " ")];
+      for (const alias of aliases) {
+        const spLvl = learned[alias];
+        if (typeof spLvl === "number" && spLvl >= 0 && spLvl <= maxLvl) {
+          bestLevel = bestLevel === null ? spLvl : Math.min(bestLevel, spLvl);
+        }
+      }
+    }
+    return bestLevel;
+  };
+
+  const matchedSpellEntries: Array<{ readonly sp: CompiledSpellEffectLinkEntry; readonly effectiveLevel: number; readonly schoolLabel: string }> = [];
+  if (maxSelectableSpellLevel > 0) {
+    for (const sp of index.getAllCompiledSpellEffectLinks()) {
+      const effectiveLevel = resolveClassSpellLevel(sp);
+      if (effectiveLevel === null) continue;
+      const schoolLabel = formatSchoolName(sp.school);
+      if (spellSearchLower) {
+        const hitName = sp.name.toLowerCase().includes(spellSearchLower);
+        const hitSchool = schoolLabel.toLowerCase().includes(spellSearchLower);
+        if (!hitName && !hitSchool) continue;
+      }
+      matchedSpellEntries.push({ sp, effectiveLevel, schoolLabel });
+    }
+  }
+
+  matchedSpellEntries.sort((a, b) => {
+    const aSel = selectedSpellSet.has(a.sp.spellId) ? 0 : 1;
+    const bSel = selectedSpellSet.has(b.sp.spellId) ? 0 : 1;
+    if (aSel !== bSel) return aSel - bSel;
+    if (a.effectiveLevel !== b.effectiveLevel) return a.effectiveLevel - b.effectiveLevel;
+    return a.sp.name.localeCompare(b.sp.name);
+  });
+
+  const MAX_VISIBLE_SPELLS = 40;
+  const totalAvailableSpellCount = matchedSpellEntries.length;
+  const spellsTruncated = totalAvailableSpellCount > MAX_VISIBLE_SPELLS;
+  const spellTruncationLabel = spellsTruncated
+    ? `Showing ${MAX_VISIBLE_SPELLS} of ${totalAvailableSpellCount} spells — search above to narrow.`
+    : null;
+
+  const availableSpells: BuilderSpellOptionView[] = matchedSpellEntries
+    .slice(0, MAX_VISIBLE_SPELLS)
+    .map(({ sp, effectiveLevel, schoolLabel }) => ({
+      spellId: sp.spellId,
+      name: sp.name,
+      level: effectiveLevel,
+      school: schoolLabel,
+      selected: selectedSpellSet.has(sp.spellId),
+      linkKind: sp.linkKind,
+    }));
 
   const selectedSpells: BuilderSpellOptionView[] = state.selectedSpellIds.map((id) => {
     const found = index.getCompiledSpellEffectLink(id);
@@ -5907,7 +6020,7 @@ export function prepareCharacterBuilderContext(
       spellId: found?.spellId ?? id,
       name: found?.name ?? humanizeSlug(id),
       level: found?.level ?? 1,
-      school: found?.school ?? "universal",
+      school: formatSchoolName(found?.school ?? "universal"),
       selected: true,
       linkKind: found?.linkKind ?? "manual",
     };
@@ -6229,7 +6342,10 @@ export function prepareCharacterBuilderContext(
       name: rt.name,
       raceSlug: rt.raceSlug,
       replacesTraits: rt.replacesTraits,
-      replacesSummary: rt.replacesTraits.length > 0 ? rt.replacesTraits.join(", ") : null,
+      replacesSummary:
+        rt.replacesTraits.length > 0
+          ? rt.replacesTraits.map((t) => humanizeSlug(t)).join(", ")
+          : null,
       selected: selectedArtSet.has(k),
       hasConflict: conflictList.length > 0,
       conflictReason: conflictList.length > 0 ? conflictList.join("; ") : null,
@@ -6447,22 +6563,99 @@ export function prepareCharacterBuilderContext(
   const blockingReasonsDisplay = dedupedBlockingReasons.map((reason) =>
     formatPrestigeReasonForDisplay(reason),
   );
+  const step1BlockerSet = new Set<string>([
+    ...(!artValidation.legal ? artValidation.reasons : []),
+    ...(!characterTraitValidation.legal ? characterTraitValidation.reasons : []),
+  ]);
+  const step2BlockerSet = new Set<string>([
+    ...archInfo.allConflicts.map((c) => c.message),
+    ...prestigeBlockingReasons,
+  ]);
+  const blockingReasonItems: BuilderBlockerItemView[] = dedupedBlockingReasons.map((rawReason, idx) => {
+    const message = blockingReasonsDisplay[idx] ?? rawReason;
+    const isStep2 =
+      step2BlockerSet.has(rawReason) ||
+      /prestige|archetype|mutually exclusive|alignment/i.test(rawReason);
+    if (isStep2) {
+      return {
+        message,
+        stepTarget: "class-archetypes",
+        stepNumber: 2,
+        stepLabel: "Fix in Step 2",
+      };
+    }
+    if (step1BlockerSet.has(rawReason)) {
+      return {
+        message,
+        stepTarget: "identity-race",
+        stepNumber: 1,
+        stepLabel: "Fix in Step 1",
+      };
+    }
+    if (/ChoiceSet|feat/i.test(rawReason)) {
+      return {
+        message,
+        stepTarget: "feats-choices",
+        stepNumber: 4,
+        stepLabel: "Fix in Step 4",
+      };
+    }
+    return {
+      message,
+      stepTarget: null,
+      stepNumber: null,
+      stepLabel: null,
+    };
+  });
+  const hasStep2BlockerJump = blockingReasonItems.some((item) => item.stepNumber === 2);
   const dedupedWarnings = [...new Set(warnings)];
 
-  // Step rail state
+  // Step rail state (mutually exclusive visual stateClass: is-active | is-error | is-completed | is-upcoming)
   const activeStepIdx = BUILDER_STEPS.findIndex((s) => s.id === state.activeStep);
-  const steps: BuilderStepRailItem[] = BUILDER_STEPS.map((step, idx) => ({
-    id: step.id,
-    number: step.number,
-    title: step.title,
-    shortLabel: step.shortLabel,
-    active: step.id === state.activeStep,
-    completed: idx < activeStepIdx,
-    hasWarning:
+  const steps: BuilderStepRailItem[] = BUILDER_STEPS.map((step, idx) => {
+    const active = step.id === state.activeStep;
+    const hasWarning =
       (step.id === "identity-race" && (!artValidation.legal || !characterTraitValidation.legal)) ||
       (step.id === "class-archetypes" && (archInfo.allConflicts.length > 0 || !prestigeEvaluation.legal)) ||
-      (step.id === "feats-choices" && (unresolvedChoiceSetCount > 0 || benchPanel.hasDefenseImbalance)),
-  }));
+      (step.id === "feats-choices" && (unresolvedChoiceSetCount > 0 || benchPanel.hasDefenseImbalance));
+    const completed = !active && !hasWarning && idx < activeStepIdx;
+    const stateClass = active
+      ? "is-active"
+      : hasWarning
+        ? "is-error"
+        : completed
+          ? "is-completed"
+          : "is-upcoming";
+    return {
+      id: step.id,
+      number: step.number,
+      title: step.title,
+      shortLabel: step.shortLabel,
+      active,
+      completed,
+      hasWarning,
+      stateClass,
+    };
+  });
+
+  // Active multiclass summary list (primary first, then descending level / alphabetical)
+  const activeClasses: BuilderActiveClassView[] = Object.entries(state.classLevels)
+    .filter(([, lv]) => lv > 0)
+    .map(([clsTag, lv]) => {
+      const def = resolveClassDef(clsTag);
+      return {
+        tag: def.tag,
+        name: def.name,
+        hd: def.hd,
+        currentLevel: lv,
+        isPrimary: def.tag === primaryClass.tag,
+      };
+    })
+    .sort((a, b) => {
+      if (a.isPrimary !== b.isPrimary) return a.isPrimary ? -1 : 1;
+      if (b.currentLevel !== a.currentLevel) return b.currentLevel - a.currentLevel;
+      return a.name.localeCompare(b.name);
+    });
 
   return {
     template: CHARACTER_BUILDER_TEMPLATE,
@@ -6491,6 +6684,8 @@ export function prepareCharacterBuilderContext(
     canFinalize: dedupedBlockingReasons.length === 0,
     blockingReasons: dedupedBlockingReasons,
     blockingReasonsDisplay,
+    blockingReasonItems,
+    hasStep2BlockerJump,
     hasBlockingReasons: dedupedBlockingReasons.length > 0,
     lastFeedback: state.lastFeedback,
 
@@ -6529,21 +6724,27 @@ export function prepareCharacterBuilderContext(
     hasCharacterTraitConflict: !characterTraitValidation.legal,
     characterTraitBudgetLabel: `${characterTraitValidation.used} / ${characterTraitValidation.budget}`,
     role: derived.role,
-    roleLabel: ROLE_LABELS[derived.role],
+    roleLabel: getRoleDisplayLabel(derived.role, "builder"),
     roles: BENCHPRESSING_ROLES.map((r) => ({
       id: r,
-      label: ROLE_LABELS[r],
+      label: getRoleDisplayLabel(r, "builder"),
       active: r === derived.role,
     })),
 
     level: derived.level,
     classSummary: buildClassSummary(state.classLevels, prestigeClassLevels),
     primaryClass,
-    classes: BUILDER_CLASSES.map((c) => ({
-      ...c,
-      active: c.tag === primaryClass.tag,
-      currentLevel: state.classLevels[c.tag] ?? 0,
-    })),
+    activeClasses,
+    hasMultipleActiveClasses: activeClasses.length > 1,
+    classes: BUILDER_CLASSES.map((c) => {
+      const currentLevel = state.classLevels[c.tag] ?? 0;
+      return {
+        ...c,
+        active: c.tag === primaryClass.tag,
+        currentLevel,
+        hasLevels: currentLevel > 0,
+      };
+    }),
     classLevels: state.classLevels,
     archetypeDiff: archInfo.primaryDiff,
     fractionalBaseSummary: derived.fractionalBaseSummary,
@@ -6628,6 +6829,11 @@ export function prepareCharacterBuilderContext(
       maxSpellLevelByTradition: derived.maxSpellLevelByTradition,
       maxExtractLevel: derived.maxExtractLevel,
       extractFaqNote,
+      spellSearch: spellSearchRaw,
+      spellListFilteredByClass,
+      totalAvailableSpellCount,
+      spellsTruncated,
+      spellTruncationLabel,
       availableSpells,
       selectedSpells,
       hasAvailableSpells: availableSpells.length > 0,

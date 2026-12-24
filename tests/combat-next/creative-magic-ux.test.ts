@@ -1035,20 +1035,33 @@ describe("P2-4: GM-Only Disbelief Tracker, Zero-Clutter Caster HUD, Template & C
     // Progressive Disclosure & Zero Clutter template assertions
     expect(hbs).toContain("{{#if visible}}");
     expect(hbs).toContain('role="dialog"');
+    expect(hbs).toContain("pf1n-app-shell");
+    expect(hbs).toContain("pf1n-segmented");
+    expect(hbs).toContain("pf1n-tag");
+    expect(hbs).toContain("pf1n-disclosure");
     expect(hbs).toContain('data-action="setBeliefState"');
     expect(hbs).toContain('data-action="rollObserverDisbelief"');
     expect(hbs).toContain('data-action="rollBatchDisbelief"');
     expect(hbs).toContain('data-action="closeDisbeliefTracker"');
     expect(hbs).not.toContain("data-tooltip");
+    expect(hbs).not.toMatch(/\btitle="/);
+    expect(hbs).not.toMatch(/\bstyle\s*=/i);
     expect(hbs).not.toMatch(/<details[^>]*\bopen\b/);
     expect(hbs).not.toContain("rules loaded");
     expect(hbs).not.toContain("bench-pressing");
 
-    // Dark & Light @scope CSS assertions + lightningcss zero-warning compilation
-    expect(css).toContain("@scope (.theme-dark) to (.themed)");
-    expect(css).toContain("@scope (.theme-light) to (.themed)");
+    // Token-pure @scope CSS assertions + lightningcss zero-warning compilation
+    const cssNoComments = css.replace(/\/\*[\s\S]*?\*\//g, "");
+    expect(cssNoComments.match(/#[0-9a-fA-F]{3,8}\b/g) ?? []).toEqual([]);
+    expect(cssNoComments.match(/\brgba?\s*\(/gi) ?? []).toEqual([]);
+    expect(cssNoComments.match(/\bhsla?\s*\(/gi) ?? []).toEqual([]);
+    expect(cssNoComments.match(/--pf1-cm-/g) ?? []).toEqual([]);
+    expect(cssNoComments.match(/999px/gi) ?? []).toEqual([]);
+    expect(cssNoComments.match(/\bopacity\s*:\s*0?\.\d+/gi) ?? []).toEqual([]);
     expect(css).toContain("@scope (.pf1-next-disbelief-tracker)");
     expect(css).toContain("@scope (.pf1-next-creative-hud)");
+    expect(css).toContain("font-family: var(--pf1n-font-display)");
+    expect(css).toContain(".pf1n-app .pf1-next-dt-close");
     expect(css).toContain("@media (prefers-reduced-motion: reduce)");
 
     const compiled = lightningTransform({

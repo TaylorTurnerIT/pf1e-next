@@ -44,6 +44,10 @@ import type {
   PipelineStage4State,
   PreparedActorState,
 } from "../../rules/pipeline";
+import {
+  getRoleDisplayLabel,
+  normalizeBenchmarkRole,
+} from "../formatters";
 
 export const BUILD_INSPECTOR_TEMPLATE =
   "systems/pf1-next/templates/ux-next/build-inspector.hbs" as const;
@@ -475,7 +479,8 @@ export function resolveInspectorRole(
     const id = role as InspectorRoleId;
     return { inspectorRole: id, engineRole: INSPECTOR_ROLE_META[id].engineRole };
   }
-  const engineRole = role as BenchpressingRole;
+  const normalized = normalizeBenchmarkRole(role);
+  const engineRole = normalized ?? (role as BenchpressingRole);
   return {
     inspectorRole: ENGINE_TO_INSPECTOR_ROLE[engineRole] ?? "melee-martial",
     engineRole,
@@ -992,7 +997,7 @@ export function prepareBuildInspectorContext(
     INSPECTOR_PRIMARY_ROLES.map((id) =>
       Object.freeze({
         id,
-        label: INSPECTOR_ROLE_META[id].label,
+        label: getRoleDisplayLabel(id, "inspector"),
         engineRole: INSPECTOR_ROLE_META[id].engineRole,
         active: id === inspectorRole,
       }),
@@ -1019,7 +1024,7 @@ export function prepareBuildInspectorContext(
     name: evaluation.name,
     level: evaluation.level,
     inspectorRole,
-    inspectorRoleLabel: INSPECTOR_ROLE_META[inspectorRole].label,
+    inspectorRoleLabel: getRoleDisplayLabel(inspectorRole, "inspector"),
     engineRole: evaluation.role,
     roleChoices,
     exemptMetrics: evaluation.exemptMetrics,

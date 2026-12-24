@@ -1106,16 +1106,26 @@ describe("Phase 3-3: Zero-Clutter Templates & Scoped Dark/Light CSS", () => {
     expect(npcHbs).toContain('<details class="pf1-npc-disclosure" data-section="tactics-stats">');
     expect(npcHbs).not.toMatch(/<details[^>]*\bopen\b/);
 
-    // Party Monitor HUD structural invariants: GM-only gate, secret group rolls, opt-in Encounter Balance tab
+    // Party Monitor HUD structural invariants: GM-only gate, app-shell, secret group rolls, opt-in Encounter Balance tab
     expect(pmHbs).toContain("{{#if authorized}}");
+    expect(pmHbs).toContain("pf1n-app-shell");
+    expect(pmHbs).toContain("pf1n-tabs");
+    expect(pmHbs).toContain("pf1n-action-row");
+    expect(pmHbs).toContain("pf1n-table");
+    expect(pmHbs).not.toMatch(/\bstyle\s*=/i);
     expect(pmHbs).toContain('data-action="secret-group-roll"');
     expect(pmHbs).toContain('data-action="switch-party-tab"');
     expect(pmHbs).toContain('data-action="apply-encounter-tweak"');
     expect(pmHbs).toContain("{{#if hasConditions}}");
 
-    // CSS @scope dark/light tokens, sticky defense bar, tabular numerals, zero lightningcss warnings
-    expect(cssText).toContain("@scope (.theme-dark) to (.themed)");
-    expect(cssText).toContain("@scope (.theme-light) to (.themed)");
+    // Token-pure @scope CSS, sticky defense bar, tabular numerals, zero lightningcss warnings
+    const cssNoComments = cssText.replace(/\/\*[\s\S]*?\*\//g, "");
+    expect(cssNoComments.match(/#[0-9a-fA-F]{3,8}\b/g) ?? []).toEqual([]);
+    expect(cssNoComments.match(/\brgba?\s*\(/gi) ?? []).toEqual([]);
+    expect(cssNoComments.match(/\bhsla?\s*\(/gi) ?? []).toEqual([]);
+    expect(cssNoComments.match(/--gm-/g) ?? []).toEqual([]);
+    expect(cssNoComments.match(/999px/gi) ?? []).toEqual([]);
+    expect(cssNoComments.match(/\bopacity\s*:\s*0?\.\d+/gi) ?? []).toEqual([]);
     expect(cssText).toContain("@scope (.pf1-next-npc-compact)");
     expect(cssText).toContain("@scope (.pf1-next-party-monitor)");
     expect(cssText).toContain("position: sticky");

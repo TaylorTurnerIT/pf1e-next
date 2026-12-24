@@ -1,20 +1,20 @@
 {{! PF1e-Next Live Polymorph & Wild Shape Manager }}
 {{#if authorized}}
-<section class="pf1-poly-shell" aria-label="Polymorph and Wild Shape Manager">
-  <header class="pf1-poly-header">
+<section class="pf1n-app-shell pf1-poly-shell" aria-label="Polymorph and Wild Shape Manager">
+  <header class="pf1n-app-header pf1-poly-header">
     <div class="pf1-poly-title-group">
       <h2 class="pf1-poly-title">{{actorName}}</h2>
       <div class="pf1-poly-status-line">
         {{#if isPolymorphed}}
-          <span class="pf1-poly-badge is-active" data-testid="polymorph-active-badge">
+          <span class="pf1n-tag pf1n-tag--accent" data-testid="polymorph-active-badge">
             Active: {{activeFormName}}
           </span>
-          <span class="pf1-poly-size-chip">
+          <span class="pf1n-tag pf1n-tag--neutral">
             {{originalSizeLabel}} &rarr; {{currentSizeLabel}}
           </span>
         {{else}}
-          <span class="pf1-poly-badge">Base Form</span>
-          <span class="pf1-poly-size-chip">{{currentSizeLabel}}</span>
+          <span class="pf1n-tag pf1n-tag--neutral">Base Form</span>
+          <span class="pf1n-tag pf1n-tag--neutral">{{currentSizeLabel}}</span>
         {{/if}}
       </div>
     </div>
@@ -23,7 +23,7 @@
       {{#if isPolymorphed}}
         <button
           type="button"
-          class="pf1-poly-btn is-revert"
+          class="pf1n-btn pf1n-btn--danger pf1-poly-btn"
           data-action="revert-form"
           aria-label="Revert to base form"
         >
@@ -34,12 +34,12 @@
   </header>
 
   <nav class="pf1-poly-filters" aria-label="Polymorph Spell Families">
-    <div class="pf1-poly-family-tabs" role="tablist">
+    <div class="pf1n-tabs pf1-poly-family-tabs" role="tablist">
       {{#each families}}
         <button
           type="button"
           role="tab"
-          class="pf1-poly-tab{{#if isActive}} is-active{{/if}}"
+          class="pf1n-tab pf1-poly-tab{{#if isActive}} is-active{{/if}}"
           data-action="filter-family"
           data-family="{{key}}"
           aria-selected="{{#if isActive}}true{{else}}false{{/if}}"
@@ -51,7 +51,7 @@
     <div class="pf1-poly-search-wrap">
       <input
         type="search"
-        class="pf1-poly-search"
+        class="pf1n-catalog-picker-search pf1-poly-search"
         data-role="polymorph-search"
         value="{{searchQuery}}"
         placeholder="Filter forms..."
@@ -60,7 +60,7 @@
       {{#if searchQuery}}
         <button
           type="button"
-          class="pf1-poly-clear-btn"
+          class="pf1n-btn pf1n-btn--sm pf1n-btn--ghost pf1-poly-clear-btn"
           data-action="clear-search"
           aria-label="Clear search filter"
         >
@@ -70,7 +70,7 @@
     </div>
   </nav>
 
-  <div class="pf1-poly-workspace">
+  <div class="pf1n-app-body pf1-poly-workspace">
     <aside class="pf1-poly-catalog" aria-label="Available Forms">
       {{#if hasForms}}
         <ul class="pf1-poly-form-list" role="listbox" aria-label="Polymorph Forms">
@@ -88,11 +88,11 @@
                   <span class="pf1-poly-form-size">{{targetSizeLabel}}</span>
                 </span>
                 {{#if isActive}}
-                  <span class="pf1-poly-mini-tag">Active</span>
+                  <span class="pf1n-tag pf1n-tag--ok pf1-poly-mini-tag">Active</span>
                 {{/if}}
                 {{#if isWildShapeForm}}
                   {{#if wildShapeEligible}}
-                    <span class="pf1-poly-mini-tag is-eligible">WS OK</span>
+                    <span class="pf1n-tag pf1n-tag--ok pf1-poly-mini-tag">WS OK</span>
                   {{/if}}
                 {{/if}}
               </button>
@@ -100,7 +100,7 @@
           {{/each}}
         </ul>
       {{else}}
-        <p class="pf1-poly-empty">No matching forms for this filter.</p>
+        <p class="pf1n-empty-state pf1-poly-empty">No matching forms for this filter.</p>
       {{/if}}
     </aside>
 
@@ -113,16 +113,17 @@
           </div>
           <button
             type="button"
-            class="pf1-poly-btn is-primary"
+            class="pf1n-btn pf1n-btn--primary pf1-poly-btn"
             data-action="apply-form"
             data-form-id="{{preview.formId}}"
+            {{#if isPreviewActiveForm}}disabled data-tooltip="{{applyButtonDisabledReason}}"{{/if}}
           >
             {{applyButtonLabel}}
           </button>
         </div>
 
         {{#if preview.replacesActiveForm}}
-          <div class="pf1-poly-notice is-info" role="status">
+          <div class="pf1n-banner pf1n-banner--info" role="status">
             Single-Polymorph Law (CRB p. 211): Applying replaces <strong>{{preview.activeFormName}}</strong> while preserving your original base form snapshot.
           </div>
         {{/if}}
@@ -130,17 +131,17 @@
         {{#if hasSuppressionWarnings}}
           <ul class="pf1-poly-warnings" role="alert" aria-label="RAW Size Stacking Warnings">
             {{#each preview.suppressionWarnings}}
-              <li class="pf1-poly-notice is-warning" data-warning-code="{{code}}">
-                <strong>Size-Stacking Suppressed ({{citation}}):</strong> {{message}}
+              <li class="pf1n-banner pf1n-banner--warn" data-warning-code="{{code}}">
+                <span><strong>Size-Stacking Suppressed ({{citation}}):</strong> {{message}}</span>
               </li>
             {{/each}}
           </ul>
         {{/if}}
 
-        <div class="pf1-poly-grid">
-          <div class="pf1-poly-card">
-            <h4 class="pf1-poly-card-title">Size &amp; Defense</h4>
-            <dl class="pf1-poly-kv">
+        <div class="pf1n-grid-2 pf1n-grid-2--fill-odd pf1-poly-grid">
+          <div class="pf1n-card pf1-poly-card">
+            <h4 class="pf1n-card-title">Size &amp; Defense</h4>
+            <dl class="pf1n-kv pf1-poly-kv">
               <div><dt>Size Change</dt><dd>{{preview.baseSizeLabel}} &rarr; {{preview.targetSizeLabel}} ({{preview.sizeStepFormatted}})</dd></div>
               <div><dt>AC / Attack</dt><dd>{{preview.sizeModifiers.acAndAttack}}</dd></div>
               <div><dt>CMB / CMD</dt><dd>{{preview.sizeModifiers.cmbAndCmd}}</dd></div>
@@ -150,8 +151,8 @@
             </dl>
           </div>
 
-          <div class="pf1-poly-card">
-            <h4 class="pf1-poly-card-title">Ability Modifiers</h4>
+          <div class="pf1n-card pf1-poly-card">
+            <h4 class="pf1n-card-title">Ability Modifiers</h4>
             {{#if hasAbilityChanges}}
               <ul class="pf1-poly-stat-list">
                 {{#each preview.abilityChanges}}
@@ -167,19 +168,19 @@
             {{/if}}
           </div>
 
-          <div class="pf1-poly-card">
-            <h4 class="pf1-poly-card-title">Movement &amp; Senses</h4>
+          <div class="pf1n-card pf1-poly-card">
+            <h4 class="pf1n-card-title">Movement &amp; Senses</h4>
             {{#if hasSpeeds}}
               <ul class="pf1-poly-chip-list">
                 {{#each preview.speeds}}
-                  <li class="pf1-poly-chip">{{label}} {{formatted}}</li>
+                  <li class="pf1n-tag pf1n-tag--neutral">{{label}} {{formatted}}</li>
                 {{/each}}
               </ul>
             {{/if}}
             {{#if hasSenses}}
               <ul class="pf1-poly-chip-list pf1-poly-sense-row">
                 {{#each preview.senses}}
-                  <li class="pf1-poly-chip is-sense">{{formatted}}</li>
+                  <li class="pf1n-tag pf1n-tag--accent">{{formatted}}</li>
                 {{/each}}
               </ul>
             {{else}}
@@ -187,8 +188,8 @@
             {{/if}}
           </div>
 
-          <div class="pf1-poly-card">
-            <h4 class="pf1-poly-card-title">Natural Attacks</h4>
+          <div class="pf1n-card pf1-poly-card">
+            <h4 class="pf1n-card-title">Natural Attacks</h4>
             {{#if hasNaturalAttacks}}
               <ul class="pf1-poly-attack-list">
                 {{#each preview.naturalAttacks}}
@@ -205,18 +206,18 @@
         </div>
 
         {{#if hasSpecialQualities}}
-          <div class="pf1-poly-card pf1-poly-card-wide">
-            <h4 class="pf1-poly-card-title">Special Qualities</h4>
+          <div class="pf1n-card pf1-poly-card pf1-poly-card-wide">
+            <h4 class="pf1n-card-title">Special Qualities</h4>
             <ul class="pf1-poly-chip-list">
               {{#each preview.specialQualities}}
-                <li class="pf1-poly-chip">{{this}}</li>
+                <li class="pf1n-tag pf1n-tag--neutral">{{this}}</li>
               {{/each}}
             </ul>
           </div>
         {{/if}}
 
-        <div class="pf1-poly-card pf1-poly-card-wide">
-          <h4 class="pf1-poly-card-title">Gear Melding (CRB p. 212)</h4>
+        <div class="pf1n-card pf1-poly-card pf1-poly-card-wide">
+          <h4 class="pf1n-card-title">Gear Melding (CRB p. 212)</h4>
           <p class="pf1-poly-muted">
             Policy: <strong>{{preview.gearSummary.meldPolicy}}</strong>
             &middot; Melded: {{preview.gearSummary.meldedCount}}
@@ -230,13 +231,15 @@
           {{/if}}
         </div>
       {{else}}
-        <p class="pf1-poly-empty">Select a form to preview stat deltas and natural attacks.</p>
+        <p class="pf1n-empty-state pf1-poly-empty">Select a form to preview stat deltas and natural attacks.</p>
       {{/if}}
     </main>
   </div>
 </section>
 {{else}}
-<section class="pf1-poly-unauthorized" role="alert">
-  <p>Only the actor owner or GM can view or modify polymorph forms.</p>
+<section class="pf1n-app-shell pf1-poly-shell" role="alert">
+  <div class="pf1n-app-body pf1-poly-preview">
+    <p class="pf1n-banner pf1n-banner--danger pf1-poly-unauthorized">Only the actor owner or GM can view or modify polymorph forms.</p>
+  </div>
 </section>
 {{/if}}

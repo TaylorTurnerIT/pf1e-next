@@ -285,7 +285,7 @@ export class AltInspectorAppPF extends HandlebarsApplicationMixin(ApplicationV2)
   }
 
   static DEFAULT_OPTIONS = {
-    classes: ["pf1n-app", "pf1-next-drawer-window", "pf1-next-build-inspector-window", ALT_SHEET_DEFAULT_THEME],
+    classes: ["pf1n-app", "is-shell-managed", "pf1-next-drawer-window", "pf1-next-build-inspector-window", ALT_SHEET_DEFAULT_THEME],
     window: {
       title: "Build Inspector",
       resizable: true,
@@ -383,6 +383,100 @@ export class AltInspectorAppPF extends HandlebarsApplicationMixin(ApplicationV2)
 /*  2. Guided Character Builder & Archetype Diff Swapper Window               */
 /* -------------------------------------------------------------------------- */
 
+const BUILDER_STEP_NUMBER_TO_ID = Object.freeze({
+  1: "identity-race",
+  2: "class-archetypes",
+  3: "abilities-skills",
+  4: "feats-choices",
+  5: "spells-summary",
+});
+
+let _cachedSpellClassMap = null;
+let _spellClassMapLoadPromise = null;
+let _cachedFeatSummaryMap = null;
+let _featSummaryMapLoadPromise = null;
+
+function normalizeLookupSlug(name) {
+  return String(name ?? "")
+    .trim()
+    .toLowerCase()
+    .replaceAll(/[^a-z0-9]+/g, "_")
+    .replaceAll(/^_+|_+$/g, "");
+}
+
+async function getLiveSpellClassMap() {
+  if (_cachedSpellClassMap) return _cachedSpellClassMap;
+  if (_spellClassMapLoadPromise) return _spellClassMapLoadPromise;
+  const sysId = globalThis.game?.system?.id;
+  const pack = sysId ? globalThis.game?.packs?.get?.(`${sysId}.spells`) : null;
+  if (!pack || typeof pack.getIndex !== "function") return null;
+
+  _spellClassMapLoadPromise = (async () => {
+    try {
+      const idx = await pack.getIndex({ fields: ["system.learnedAt.class"] });
+      const map = {};
+      for (const entry of idx ?? []) {
+        const learned = entry?.system?.learnedAt?.class;
+        if (!learned || typeof learned !== "object") continue;
+        const normalized = {};
+        for (const [clsKey, lvl] of Object.entries(learned)) {
+          if (typeof lvl === "number" && Number.isFinite(lvl)) {
+            normalized[String(clsKey).trim().toLowerCase()] = lvl;
+          }
+        }
+        if (Object.keys(normalized).length === 0) continue;
+        const rawName = String(entry?.name ?? "").trim().toLowerCase();
+        if (rawName) map[rawName] = normalized;
+        const slug = normalizeLookupSlug(rawName);
+        if (slug) map[`spell:${slug}`] = normalized;
+      }
+      _cachedSpellClassMap = map;
+      return map;
+    }
+    catch (err) {
+      console.warn("PF1 | Character Builder could not index spell class lists:", err);
+      return null;
+    }
+    finally {
+      _spellClassMapLoadPromise = null;
+    }
+  })();
+
+  return _spellClassMapLoadPromise;
+}
+
+async function getLiveFeatSummaryMap() {
+  if (_cachedFeatSummaryMap) return _cachedFeatSummaryMap;
+  if (_featSummaryMapLoadPromise) return _featSummaryMapLoadPromise;
+  const sysId = globalThis.game?.system?.id;
+  const pack = sysId ? globalThis.game?.packs?.get?.(`${sysId}.feats`) : null;
+  if (!pack || typeof pack.getIndex !== "function") return null;
+
+  _featSummaryMapLoadPromise = (async () => {
+    try {
+      const idx = await pack.getIndex({ fields: ["system.description.summary"] });
+      const map = {};
+      for (const entry of idx ?? []) {
+        const rawSummary = String(entry?.system?.description?.summary ?? "").replaceAll(/<[^>]+>/g, "").trim();
+        if (!rawSummary) continue;
+        const slug = normalizeLookupSlug(entry?.name);
+        if (slug) map[`feat:${slug}`] = rawSummary;
+      }
+      _cachedFeatSummaryMap = map;
+      return map;
+    }
+    catch (err) {
+      console.warn("PF1 | Character Builder could not index feat summaries:", err);
+      return null;
+    }
+    finally {
+      _featSummaryMapLoadPromise = null;
+    }
+  })();
+
+  return _featSummaryMapLoadPromise;
+}
+
 export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
   #state;
   #initialBuilderState;
@@ -390,6 +484,9 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
   #renderAbort = null;
   #searchTimer = null;
   #pendingSearchFocus = null;
+  #spellSearch = "";
+  #spellSearchTimer = null;
+  #pendingSpellSearchFocus = null;
   #finalizing = false;
 
   constructor(actor, options = {}) {
@@ -547,7 +644,7 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static DEFAULT_OPTIONS = {
-    classes: ["pf1n-app", "pf1-next-builder-window", ALT_SHEET_DEFAULT_THEME],
+    classes: ["pf1n-app", "is-shell-managed", "pf1-next-builder-window", ALT_SHEET_DEFAULT_THEME],
     window: {
       title: "Character Builder",
       resizable: true,
@@ -558,6 +655,7 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
     },
     actions: {
       setBuilderStep: AltBuilderAppPF.#onSetStep,
+      goToStep: AltBuilderAppPF.#onGoToStep,
       nextBuilderStep: AltBuilderAppPF.#onNextStep,
       prevBuilderStep: AltBuilderAppPF.#onPrevStep,
       setRulesetVariant: AltBuilderAppPF.#onSetRulesetVariant,
@@ -619,7 +717,15 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
         console.warn("PF1 | Character Builder could not load compiled rule overlays:", err);
       }
     }
-    const ctx = prepareCharacterBuilderContext(this.#state);
+    const [spellClassMap, featSummaryMap] = await Promise.all([
+      getLiveSpellClassMap(),
+      getLiveFeatSummaryMap(),
+    ]);
+    const ctx = prepareCharacterBuilderContext(this.#state, undefined, {
+      ...(spellClassMap ? { spellClassMap } : {}),
+      ...(featSummaryMap ? { featSummaryMap } : {}),
+      spellSearch: this.#spellSearch,
+    });
     const isOwner = this.actor?.isOwner !== false;
     const rawArchHistory = this.actor?.getFlag?.("pf1-next", "archetypeHistory")
       ?? this.actor?.flags?.["pf1-next"]?.archetypeHistory;
@@ -687,6 +793,30 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
           this.#searchTimer = null;
           this.#pendingSearchFocus = { pos };
           this.#state = setFeatBrowserFilter(this.#state, { search: val });
+          this.render({ force: false });
+        }, 120);
+      }, { signal });
+    }
+
+    const spellSearchInput = root.querySelector('input[name="spellSearch"]');
+    if (spellSearchInput) {
+      if (this.#pendingSpellSearchFocus) {
+        spellSearchInput.focus();
+        const pos = this.#pendingSpellSearchFocus.pos;
+        if (typeof spellSearchInput.setSelectionRange === "function") {
+          spellSearchInput.setSelectionRange(pos, pos);
+        }
+        this.#pendingSpellSearchFocus = null;
+      }
+      spellSearchInput.addEventListener("input", (ev) => {
+        const el = ev.currentTarget;
+        const val = el.value;
+        const pos = el.selectionStart ?? val.length;
+        if (this.#spellSearchTimer) clearTimeout(this.#spellSearchTimer);
+        this.#spellSearchTimer = setTimeout(() => {
+          this.#spellSearchTimer = null;
+          this.#pendingSpellSearchFocus = { pos };
+          this.#spellSearch = val;
           this.render({ force: false });
         }, 120);
       }, { signal });
@@ -763,6 +893,8 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
   _onClose(options) {
     if (this.#searchTimer) clearTimeout(this.#searchTimer);
     this.#searchTimer = null;
+    if (this.#spellSearchTimer) clearTimeout(this.#spellSearchTimer);
+    this.#spellSearchTimer = null;
     this.#renderAbort?.abort();
     this.#renderAbort = null;
     return super._onClose?.(options);
@@ -772,6 +904,14 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
     const step = target.dataset?.step;
     if (!step) return;
     this.#state = setBuilderStep(this.#state, step);
+    this.render({ force: false });
+  }
+
+  static #onGoToStep(_event, target) {
+    const raw = String(target.dataset?.step ?? "").trim();
+    if (!raw) return;
+    const stepId = BUILDER_STEP_NUMBER_TO_ID[Number(raw)] ?? raw;
+    this.#state = setBuilderStep(this.#state, stepId);
     this.render({ force: false });
   }
 
@@ -1510,7 +1650,7 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
   }
 
   static DEFAULT_OPTIONS = {
-    classes: ["pf1n-app", "pf1-next-drawer-window", "pf1-next-metamagic-window", ALT_SHEET_DEFAULT_THEME],
+    classes: ["pf1n-app", "is-shell-managed", "pf1-next-drawer-window", "pf1-next-metamagic-window", ALT_SHEET_DEFAULT_THEME],
     window: {
       title: "Metamagic",
       resizable: true,

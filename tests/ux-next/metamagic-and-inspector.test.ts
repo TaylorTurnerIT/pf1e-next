@@ -982,10 +982,23 @@ describe("Phase 3-2: Opt-In Role-Aware Build Inspector", () => {
       expect(hbs).not.toMatch(/modifiers?\s+(?:loaded|evaluated)/i);
     }
 
+    expect(metamagicHbs).toContain("pf1n-app-shell");
+    expect(metamagicHbs).toContain("pf1n-app-footer");
+    expect(metamagicHbs).toContain('pf1n-tag pf1n-tag--accent">Active<');
+    expect(metamagicHbs).not.toMatch(/\bstyle\s*=/i);
     expect(metamagicHbs).toContain('data-action="toggleMetamagic"');
     expect(metamagicHbs).toContain('data-action="applyMetamagicRod"');
     expect(metamagicHbs).toContain('data-action="recallSpell"');
     expect(metamagicHbs).toContain('data-action="closeMetamagicDrawer"');
+
+    const evoCtx = prepareMetamagicDrawerContext(
+      createMetamagicDrawerState({
+        actorId: "actor-school-fmt",
+        spells: [{ id: "sp-fb", name: "Fireball", baseLevel: 3, school: "evo" }],
+        selectedSpellId: "sp-fb",
+      }),
+    );
+    expect(evoCtx.spell?.school).toBe("Evocation");
 
     expect(inspectorHbs).toContain('data-action="selectInspectorRole"');
     expect(inspectorHbs).toContain('data-action="closeBuildInspector"');
@@ -993,13 +1006,19 @@ describe("Phase 3-2: Opt-In Role-Aware Build Inspector", () => {
     expect(inspectorHbs).toContain('data-section="stacking-audit"');
     expect(inspectorHbs).toContain('data-section="table-bands"');
 
-    // Scoped dark/light CSS compiles with ZERO lightningcss warnings for Foundry v14 targets
-    expect(inspectorCss).toContain("@scope (.theme-dark) to (.themed)");
-    expect(inspectorCss).toContain("@scope (.theme-light) to (.themed)");
-    expect(inspectorCss).toContain("@scope (.pf1-next-metamagic-drawer)");
-    expect(inspectorCss).toContain("@scope (.pf1-next-build-inspector)");
+    // Unified root-token CSS assigned to layer(pf1n.surfaces) via _index.css (no nested @layer)
+    const cssIndex = fs.readFileSync(path.join(root, "css/next/_index.css"), "utf8");
+    expect(cssIndex).toContain('@import "inspector.css" layer(pf1n.surfaces);');
+    expect(inspectorCss).not.toMatch(/@layer\s+pf1n\.surfaces\b/);
+    expect(inspectorCss).toContain(".pf1-next-metamagic-drawer");
+    expect(inspectorCss).toContain(".pf1-next-build-inspector");
+    expect(inspectorCss).not.toContain("--pf1-insp-");
+    expect(inspectorCss).toContain("var(--pf1n-");
     expect(inspectorCss).toContain("tabular-nums");
     expect(inspectorCss).toContain("prefers-reduced-motion");
+    expect(inspectorHbs).toContain("pf1n-app-shell");
+    expect(inspectorHbs).toContain("pf1n-segmented");
+    expect(inspectorHbs).toContain('{{> "systems/pf1-next/templates/ux-next/parts/benchpressing-matrix.hbs"');
 
     const compiled = lightningTransform({
       filename: "css/next/inspector.css",

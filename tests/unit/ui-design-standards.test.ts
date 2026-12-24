@@ -586,30 +586,46 @@ describe("UI Design Standards: Layers, Alpha-Composited WCAG AA Tokens & Unslop 
     expect(reducedMotion).toMatch(/\btransition\s*:\s*none\b/);
   });
 
-  it("enforces strict token purity and accessibility rules on Wave UI-1A C6/C7 sections of css/next/builder.css", () => {
-    const raw = fs.readFileSync(BUILDER_CSS_PATH, "utf8");
-    const css = stripCssComments(raw);
+  it("enforces strict token purity and accessibility rules across ALL of css/next/builder.css and css/next/inspector.css", () => {
+    const cssIndex = fs.readFileSync(CSS_INDEX_PATH, "utf8");
+    expect(cssIndex).toContain('@import "builder.css" layer(pf1n.surfaces);');
+    expect(cssIndex).toContain('@import "inspector.css" layer(pf1n.surfaces);');
 
-    const sectionStart = raw.indexOf("/* Wave UI-1A:");
-    expect(sectionStart, "missing Wave UI-1A C6/C7 section marker in builder.css").toBeGreaterThan(-1);
-    const sectionEnd = raw.indexOf(".pf1b-footer {", sectionStart);
-    expect(sectionEnd, "missing .pf1b-footer after Wave UI-1A section in builder.css").toBeGreaterThan(sectionStart);
-    const c6c7Section = stripCssComments(raw.slice(sectionStart, sectionEnd));
+    const inspectorCssPath = path.join(ROOT, "css/next/inspector.css");
+    for (const [cssPath, forbiddenDialect] of [
+      [BUILDER_CSS_PATH, "--pf1b-"],
+      [inspectorCssPath, "--pf1-insp-"],
+    ] as const) {
+      const raw = fs.readFileSync(cssPath, "utf8");
+      const css = stripCssComments(raw);
+      const rel = path.relative(ROOT, cssPath);
 
-    expect(c6c7Section.match(/#[0-9a-fA-F]{3,8}\b/g) ?? []).toEqual([]);
-    expect(c6c7Section.match(/\brgba?\s*\(/gi) ?? []).toEqual([]);
-    expect(c6c7Section.match(/\bhsla?\s*\(/gi) ?? []).toEqual([]);
-    expect(c6c7Section.match(/transition\s*:\s*all\b/gi) ?? []).toEqual([]);
+      expect(css, `${rel} must not declare nested @layer pf1n.surfaces`).not.toMatch(/@layer\s+pf1n\.surfaces\b/);
+      expect(css, `${rel} must not contain local token dialect ${forbiddenDialect}`).not.toContain(forbiddenDialect);
+      expect(css.match(/#[0-9a-fA-F]{3,8}\b/g) ?? [], `${rel} contains raw hex color`).toEqual([]);
+      expect(css.match(/\brgba?\s*\(/gi) ?? [], `${rel} contains raw rgb()/rgba()`).toEqual([]);
+      expect(css.match(/\bhsla?\s*\(/gi) ?? [], `${rel} contains raw hsl()/hsla()`).toEqual([]);
+      expect(css.match(/999px/gi) ?? [], `${rel} contains forbidden 999px pill radius`).toEqual([]);
+      expect(css.match(/transition\s*:\s*all\b/gi) ?? [], `${rel} contains forbidden transition: all`).toEqual([]);
+      expect(css.match(/\bopacity\s*:\s*0?\.\d+/gi) ?? [], `${rel} contains opacity < 1`).toEqual([]);
 
-    expect(c6c7Section).toMatch(/@media\s*\(\s*hover\s*:\s*hover\s*\)\s*and\s*\(\s*pointer\s*:\s*fine\s*\)/);
-    expect(c6c7Section).toContain(":focus-visible");
-    expect(c6c7Section).toMatch(/@container\s*\(/);
+      const fontSizes = [...css.matchAll(/font-size\s*:\s*([^;]+);/gi)].map((m) => m[1]!.trim());
+      for (const fsVal of fontSizes) {
+        expect(fsVal, `${rel} invalid font-size: ${fsVal}`).toMatch(
+          /^var\(--pf1n-fs-(?:xs|sm|base|md|lg|xl)\)$/,
+        );
+      }
 
-    expect(css.match(/transition\s*:\s*all\b/gi) ?? []).toEqual([]);
-    const reducedMotion = extractReducedMotionBlock(css);
-    expect(reducedMotion, "missing @media (prefers-reduced-motion: reduce) in builder.css").not.toBe("");
-    expect(reducedMotion).toMatch(/\banimation\s*:\s*none\b/);
-    expect(reducedMotion).toMatch(/\btransition\s*:\s*none\b/);
+      expect(css).toMatch(/@media\s*\(\s*hover\s*:\s*hover\s*\)\s*and\s*\(\s*pointer\s*:\s*fine\s*\)/);
+      expect(css).toContain(":focus-visible");
+      const reducedMotion = extractReducedMotionBlock(css);
+      expect(reducedMotion, `missing @media (prefers-reduced-motion: reduce) in ${rel}`).not.toBe("");
+      expect(reducedMotion).toMatch(/\banimation\s*:\s*none\b/);
+      expect(reducedMotion).toMatch(/\btransition\s*:\s*none\b/);
+    }
+
+    const builderCss = stripCssComments(fs.readFileSync(BUILDER_CSS_PATH, "utf8"));
+    expect(builderCss).toMatch(/@container\s*\(/);
   });
 
   it("forbids inline style=, hand-coded <svg>, and unsafe triple-stash {{{ in UX-Next templates", () => {

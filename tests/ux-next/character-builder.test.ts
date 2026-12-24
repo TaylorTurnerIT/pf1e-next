@@ -630,13 +630,19 @@ describe("Phase 3-1: Guided WotR-Style Character Builder & Archetype Diff Swappe
     expect(builderHbs).toContain('data-action="setRulesetVariant"');
     expect(builderHbs).toContain('data-action="finalizeBuilder"');
 
-    // Harmonized dark/light @scope CSS using tokens.css variables with zero lightningcss warnings
-    expect(builderCss).toContain("@scope (.theme-dark) to (.themed)");
-    expect(builderCss).toContain("@scope (.theme-light) to (.themed)");
-    expect(builderCss).toContain("@scope (.pf1-next-character-builder)");
+    // Unified root-token CSS assigned to layer(pf1n.surfaces) via _index.css (no nested @layer)
+    const cssIndex = fs.readFileSync(path.join(ROOT, "css/next/_index.css"), "utf8");
+    expect(cssIndex).toContain('@import "builder.css" layer(pf1n.surfaces);');
+    expect(builderCss).not.toMatch(/@layer\s+pf1n\.surfaces\b/);
+    expect(builderCss).toContain(".pf1-next-character-builder");
     expect(builderCss).toContain("var(--pf1n-");
+    expect(builderCss).not.toContain("--pf1b-");
     expect(builderCss).toContain("tabular-nums");
     expect(builderCss).toContain("prefers-reduced-motion");
+    expect(builderHbs).toContain("pf1n-app-shell");
+    expect(builderHbs).toContain("pf1n-stepper-rail");
+    expect(builderHbs).toContain("pf1n-segmented");
+    expect(builderHbs).toContain('{{> "systems/pf1-next/templates/ux-next/parts/benchpressing-matrix.hbs"');
 
     const compiled = lightningTransform({
       filename: "css/next/builder.css",
@@ -646,5 +652,76 @@ describe("Phase 3-1: Guided WotR-Style Character Builder & Archetype Diff Swappe
     });
     expect(compiled.warnings).toEqual([]);
     expect(compiled.code.byteLength).toBeGreaterThan(0);
+  });
+
+  it("enforces Phase 3A playability fixes: humanized ARTs, active multiclass badges, mutually exclusive step states, class-filtered searchable spells, and Step-2 blocker jumps", () => {
+    let state = createCharacterBuilderState({
+      name: "Multiclass Wizard",
+      raceId: "human",
+      baseAbilities: { str: 12, dex: 14, con: 12, int: 18, wis: 10, cha: 10 },
+      index: FULL_INDEX,
+    });
+    state = selectClass(state, "wizard", 4, { mode: "replace", index: FULL_INDEX });
+    state = selectClass(state, "fighter", 3, { mode: "set", index: FULL_INDEX });
+    state = setBuilderStep(state, "spells-summary");
+
+    // Build a spell class map covering Wizard vs Cleric spells plus >40 Wizard spells for truncation check
+    const allSpells = FULL_INDEX.getAllCompiledSpellEffectLinks();
+    const spellClassMap: Record<string, Record<string, number>> = {
+      "abadar's truthtelling": { cleric: 1, oracle: 1, paladin: 1, inquisitor: 1 },
+      "haste": { wizard: 3, sorcerer: 3, magus: 3 },
+    };
+    for (const sp of allSpells.slice(0, 60)) {
+      if (sp.name.toLowerCase() === "abadar's truthtelling") continue;
+      spellClassMap[sp.name.toLowerCase()] = { wizard: 1 };
+    }
+
+    const ctx = prepareCharacterBuilderContext(state, FULL_INDEX, {
+      spellClassMap,
+      spellSearch: "",
+    });
+
+    // Step 1 ARTs humanized (zero raw snake_case)
+    const artWithBonusFeat = ctx.artOptions.find((a) =>
+      a.replacesTraits.some((t) => t.toLowerCase().includes("bonus_feat")),
+    );
+    expect(artWithBonusFeat).toBeDefined();
+    expect(artWithBonusFeat!.replacesSummary).toContain("Bonus Feat");
+    expect(artWithBonusFeat!.replacesSummary).not.toContain("bonus_feat");
+
+    // Step 2 active multiclass badges
+    expect(ctx.hasMultipleActiveClasses).toBe(true);
+    expect(ctx.activeClasses.map((c) => `${c.name} ${c.currentLevel}`)).toEqual(
+      expect.arrayContaining(["Wizard 4", "Fighter 3"]),
+    );
+
+    // Mutually exclusive step rail stateClass (every step has exactly one state)
+    for (const step of ctx.steps) {
+      expect(["is-active", "is-error", "is-completed", "is-upcoming"]).toContain(step.stateClass);
+      if (step.stateClass === "is-error") {
+        expect(step.completed).toBe(false);
+      }
+    }
+
+    // Step 5 spells strictly filtered to Wizard list (no divine Abadar's Truthtelling!) + truncation banner
+    expect(ctx.spellcasting.spellListFilteredByClass).toBe(true);
+    expect(ctx.spellcasting.availableSpells.some((s) => s.name === "Abadar's Truthtelling")).toBe(false);
+    expect(ctx.spellcasting.spellsTruncated).toBe(true);
+    expect(ctx.spellcasting.spellTruncationLabel).toContain("Showing 40 of");
+
+    // Wizard 4 casts up to 2nd-level spells -> Haste (L3) excluded; Wizard 5 -> Haste (L3) found via search
+    const wiz4Search = prepareCharacterBuilderContext(state, FULL_INDEX, {
+      spellClassMap,
+      spellSearch: "haste",
+    });
+    expect(wiz4Search.spellcasting.availableSpells.some((s) => s.name.toLowerCase() === "haste")).toBe(false);
+
+    const wiz5State = selectClass(state, "wizard", 5, { mode: "set", index: FULL_INDEX });
+    const wiz5Search = prepareCharacterBuilderContext(wiz5State, FULL_INDEX, {
+      spellClassMap,
+      spellSearch: "haste",
+    });
+    expect(wiz5Search.spellcasting.availableSpells.some((s) => s.name.toLowerCase() === "haste")).toBe(true);
+    expect(wiz5Search.spellcasting.spellsTruncated).toBe(false);
   });
 });

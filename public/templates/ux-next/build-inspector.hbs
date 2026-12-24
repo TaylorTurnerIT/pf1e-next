@@ -1,15 +1,15 @@
 {{! Opt-In Role-Aware Build Inspector (Progressive Disclosure — Never Rendered on Combat Sheet) }}
 <section
-  class="pf1-next-build-inspector"
+  class="pf1-next-build-inspector pf1n-app-shell"
   role="dialog"
   aria-label="Build Inspector — {{name}}"
   data-app="build-inspector"
   data-role="{{inspectorRole}}"
   data-level="{{level}}"
+  data-original-book-verified="false"
 >
-  <header class="pf1-next-drawer-header">
+  <header class="pf1n-app-header pf1-next-drawer-header">
     <div class="pf1-next-drawer-heading-group">
-      <h3 class="pf1-next-drawer-title">{{name}}</h3>
       <p class="pf1-next-drawer-subtitle">
         <span>Level {{level}}</span>
         <span class="pf1-next-drawer-sep" aria-hidden="true">·</span>
@@ -20,7 +20,7 @@
     </div>
     <button
       type="button"
-      class="pf1-next-drawer-close"
+      class="pf1n-btn pf1n-btn--ghost pf1n-btn--sm pf1-next-drawer-close"
       data-action="closeBuildInspector"
       aria-label="Close"
     >
@@ -28,82 +28,55 @@
     </button>
   </header>
 
-  <nav class="pf1-next-inspector-roles" role="group" aria-label="Character Role">
-    {{#each roleChoices}}
-    <button
-      type="button"
-      class="pf1-next-role-pill{{#if active}} is-active{{/if}}"
-      data-action="selectInspectorRole"
-      data-role="{{id}}"
-      aria-pressed="{{#if active}}true{{else}}false{{/if}}"
-    >
-      {{label}}
-    </button>
-    {{/each}}
+  <nav class="pf1n-app-header pf1-next-inspector-roles" aria-label="Character Role">
+    <div class="pf1n-segmented pf1-next-role-segmented" role="group" aria-label="Character Role">
+      {{#each roleChoices}}
+      <button
+        type="button"
+        class="pf1n-segmented-btn{{#if active}} is-active{{/if}}"
+        data-action="selectInspectorRole"
+        data-role="{{id}}"
+        aria-pressed="{{#if active}}true{{else}}false{{/if}}"
+      >
+        {{label}}
+      </button>
+      {{/each}}
+    </div>
   </nav>
 
-  <div class="pf1-next-drawer-body">
+  <div class="pf1n-app-body pf1-next-drawer-body">
     {{#if hasDefenseImbalance}}
-    <section class="pf1-next-imbalance-panel" role="alert" data-section="defense-imbalance">
-      <h4 class="pf1-next-imbalance-heading">{{defenseImbalanceHeadline}}</h4>
-      <ul class="pf1-next-imbalance-list" role="list">
-        {{#each defenseImbalanceNotices}}
-        <li class="pf1-next-imbalance-item" data-defense="{{vulnerableDefense}}">
-          <p class="pf1-next-imbalance-summary">{{summary}}</p>
-          <p class="pf1-next-imbalance-fix">{{fixSummary}}</p>
-        </li>
-        {{/each}}
-      </ul>
+    <section class="pf1n-banner pf1n-banner--danger pf1-next-imbalance-panel" role="alert" data-section="defense-imbalance">
+      <div class="pf1-next-imbalance-body">
+        <h4 class="pf1-next-imbalance-heading">{{defenseImbalanceHeadline}}</h4>
+        <ul class="pf1-next-imbalance-list" role="list">
+          {{#each defenseImbalanceNotices}}
+          <li class="pf1-next-imbalance-item" data-defense="{{vulnerableDefense}}">
+            <p class="pf1-next-imbalance-summary">{{summary}}</p>
+            <p class="pf1-next-imbalance-fix">{{fixSummary}}</p>
+          </li>
+          {{/each}}
+        </ul>
+      </div>
     </section>
     {{/if}}
 
     {{#if attritionWarning}}
-    <p class="pf1-next-attrition-note" data-section="attrition">{{attritionWarning}}</p>
+    <p class="pf1n-banner pf1n-banner--warn pf1-next-attrition-note" data-section="attrition">{{attritionWarning}}</p>
     {{/if}}
 
     {{#if hasMetrics}}
     <section class="pf1-next-inspector-section" data-section="benchmarks">
       <h4 class="pf1-next-section-label">Role-Aware Benchmarks (CR {{level}})</h4>
-      <table class="pf1-next-bench-table">
-        <thead>
-          <tr>
-            <th scope="col">Stat</th>
-            <th scope="col" class="is-num">Value</th>
-            <th scope="col">Band</th>
-            <th scope="col" class="is-num">O / G / B</th>
-            <th scope="col">Context</th>
-          </tr>
-        </thead>
-        <tbody>
-          {{#each metricRows}}
-          <tr class="pf1-next-bench-row {{gradeClass}}" data-metric="{{metric}}" data-grade="{{grade}}">
-            <th scope="row" class="pf1-next-bench-stat">
-              <span class="pf1-next-bench-name">{{label}}</span>
-              <span class="pf1-next-bench-rel">{{relevanceLabel}}</span>
-            </th>
-            <td class="is-num pf1-next-bench-val">{{formattedValue}}</td>
-            <td>
-              <span class="pf1-next-grade-dot {{gradeClass}}" aria-hidden="true"></span>
-              <span class="pf1-next-grade-label">{{gradeLabel}}</span>
-            </td>
-            <td class="is-num pf1-next-bench-targets">
-              {{targetOrangeLabel}} / {{targetGreenLabel}} / {{targetBlueLabel}}
-            </td>
-            <td class="pf1-next-bench-context">
-              {{#if probabilitySummary}}<span>{{probabilitySummary}}</span>{{/if}}
-              {{#if note}}<span class="pf1-next-bench-note">{{note}}</span>{{/if}}
-            </td>
-          </tr>
-          {{/each}}
-        </tbody>
-      </table>
-
-      {{#if hasExemptMetrics}}
-      <p class="pf1-next-exempt-note">
-        Exempt for {{inspectorRoleLabel}}:
-        {{#each exemptMetricLabels}}{{#unless @first}}, {{/unless}}{{this}}{{/each}}.
-      </p>
-      {{/if}}
+      {{> "systems/pf1-next/templates/ux-next/parts/benchpressing-matrix.hbs"
+        metricRows=metricRows
+        hasExemptMetrics=hasExemptMetrics
+        inspectorRoleLabel=inspectorRoleLabel
+        exemptMetricLabels=exemptMetricLabels
+        showContext=true
+        metricColumnLabel="Stat"
+        ariaLabel="Role-Aware Benchmarks"
+      }}
     </section>
     {{/if}}
 
@@ -112,9 +85,11 @@
       <h4 class="pf1-next-section-label">Upgrade Check</h4>
       <ul class="pf1-next-upgrade-list" role="list">
         {{#each upgradeAdvice}}
-        <li class="pf1-next-upgrade-row" data-candidate-id="{{candidateId}}">
-          <span class="pf1-next-upgrade-name">{{candidateName}}</span>
-          <span class="pf1-next-upgrade-verdict">{{badge}}</span>
+        <li class="pf1n-card pf1-next-upgrade-row" data-candidate-id="{{candidateId}}">
+          <div class="pf1-next-upgrade-head">
+            <span class="pf1-next-upgrade-name">{{candidateName}}</span>
+            <span class="pf1n-tag pf1n-tag--accent">{{badge}}</span>
+          </div>
           <span class="pf1-next-upgrade-reason">{{reason}}</span>
         </li>
         {{/each}}
@@ -123,7 +98,7 @@
     {{/if}}
 
     <details
-      class="pf1-next-disclosure"
+      class="pf1n-disclosure"
       data-section="stacking-audit"
       {{#if stackingAuditExpanded}}open{{/if}}
     >
@@ -138,24 +113,28 @@
         {{/unless}}
       </summary>
 
-      {{#if hasStackingIssues}}
-      <ul class="pf1-next-audit-list" role="list">
-        {{#each stackingIssues}}
-        <li class="pf1-next-audit-row" data-category="{{category}}">
-          <div class="pf1-next-audit-header">
-            <span class="pf1-next-audit-target">{{targetLabel}}</span>
-            <span class="pf1-next-audit-tag">{{tag}}</span>
-          </div>
-          <p class="pf1-next-audit-summary">{{summary}}</p>
-        </li>
-        {{/each}}
-      </ul>
-      {{/if}}
+      <div class="pf1n-disclosure-body">
+        {{#if hasStackingIssues}}
+        <ul class="pf1-next-audit-list" role="list">
+          {{#each stackingIssues}}
+          <li class="pf1n-card pf1n-card--warn pf1-next-audit-row" data-category="{{category}}">
+            <div class="pf1-next-audit-header">
+              <span class="pf1-next-audit-target">{{targetLabel}}</span>
+              <span class="pf1n-tag pf1n-tag--neutral">{{tag}}</span>
+            </div>
+            <p class="pf1-next-audit-summary">{{summary}}</p>
+          </li>
+          {{/each}}
+        </ul>
+        {{else}}
+        <p class="pf1-next-drawer-empty">No shadowed bonuses or stacking conflicts detected.</p>
+        {{/if}}
+      </div>
     </details>
 
     {{#if hasTableBandRows}}
     <details
-      class="pf1-next-disclosure"
+      class="pf1n-disclosure"
       data-section="table-bands"
       {{#if tableBandsExpanded}}open{{/if}}
     >
@@ -168,35 +147,37 @@
         <span class="pf1-next-disclosure-quiet">{{tableBandSummary}}</span>
       </summary>
 
-      <table class="pf1-next-band-table">
-        <thead>
-          <tr>
-            <th scope="col">Stat</th>
-            <th scope="col" class="is-num">Current</th>
-            <th scope="col">Band</th>
-            <th scope="col" class="is-num">Low-Op</th>
-            <th scope="col" class="is-num">Standard</th>
-            <th scope="col" class="is-num">High-Op</th>
-          </tr>
-        </thead>
-        <tbody>
-          {{#each tableBandRows}}
-          <tr data-metric="{{metric}}" data-band="{{bandId}}">
-            <th scope="row">{{label}}</th>
-            <td class="is-num pf1-next-bench-val">{{formattedValue}}</td>
-            <td>{{bandLabel}}</td>
-            <td class="is-num">{{lowOpRange}}</td>
-            <td class="is-num">{{standardTableRange}}</td>
-            <td class="is-num">{{highOpRange}}</td>
-          </tr>
-          {{/each}}
-        </tbody>
-      </table>
+      <div class="pf1n-disclosure-body">
+        <table class="pf1n-table pf1-next-band-table">
+          <thead>
+            <tr>
+              <th scope="col">Stat</th>
+              <th scope="col" class="is-num">Current</th>
+              <th scope="col">Band</th>
+              <th scope="col" class="is-num">Low-Op</th>
+              <th scope="col" class="is-num">Standard</th>
+              <th scope="col" class="is-num">High-Op</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each tableBandRows}}
+            <tr data-metric="{{metric}}" data-band="{{bandId}}">
+              <th scope="row">{{label}}</th>
+              <td class="is-num pf1-next-bench-val">{{formattedValue}}</td>
+              <td>{{bandLabel}}</td>
+              <td class="is-num">{{lowOpRange}}</td>
+              <td class="is-num">{{standardTableRange}}</td>
+              <td class="is-num">{{highOpRange}}</td>
+            </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
     </details>
     {{/if}}
   </div>
 
-  <footer class="pf1-next-inspector-footer">
-    <p class="pf1-next-provenance">{{provenance.calibrationSummary}}</p>
+  <footer class="pf1n-app-footer pf1-next-inspector-footer">
+    <p class="pf1-next-provenance">Calibrated against 3,658 Bestiary creatures (CR {{level}}, n={{provenance.crSampleSize}}) and Standard-30 table bands.</p>
   </footer>
 </section>

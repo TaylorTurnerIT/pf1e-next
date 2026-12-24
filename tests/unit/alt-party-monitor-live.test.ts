@@ -518,17 +518,59 @@ describe("AltPartyMonitorAppPF — Live Foundry GM Party Monitor", () => {
     expect(hookOffs.length).toBeGreaterThanOrEqual(2);
   });
 
-  it("keeps party-monitor.css free of amber, yellow, gold, and parchment hex colors", () => {
+  it("keeps party-monitor.css free of raw color literals, local token dialects, and 999px pills", () => {
     const cssPath = resolve(process.cwd(), "css/next/party-monitor.css");
-    const css = readFileSync(cssPath, "utf8");
-    const hexes = css.match(/#[0-9a-fA-F]{3,8}\b/g) ?? [];
-    expect(hexes.length).toBeGreaterThan(0);
+    const css = readFileSync(cssPath, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    expect(css.match(/#[0-9a-fA-F]{3,8}\b/g) ?? []).toEqual([]);
+    expect(css.match(/\brgba?\s*\(/gi) ?? []).toEqual([]);
+    expect(css.match(/\bhsla?\s*\(/gi) ?? []).toEqual([]);
+    expect(css.match(/--pm-/g) ?? []).toEqual([]);
+    expect(css.match(/999px/gi) ?? []).toEqual([]);
+    expect(css).toContain("--pf1-pm-sidebar-offset");
+    expect(hexToHsl("#2c606d").h).toBeGreaterThan(68);
+  });
 
-    for (const hex of hexes) {
-      const { h, s } = hexToHsl(hex);
-      const isWarmYellowAmberGold = s >= 0.12 && h >= 24 && h <= 68;
-      expect(isWarmYellowAmberGold, `Forbidden warm/amber/gold/parchment hex ${hex} (h=${h.toFixed(1)}, s=${s.toFixed(2)})`).toBe(false);
-    }
+  it("offsets the GM edge tab cleanly outside Foundry #sidebar and re-syncs on collapseSidebar", () => {
+    const { runtime, dom } = createMockRuntime(true);
+    let sidebarRect = { left: 940, width: 340 };
+    const styleProps: Record<string, string> = {};
+    const collapseListeners: Array<() => void> = [];
+    const origGetById = dom.document.getElementById;
+    const origHooksOn = runtime.Hooks.on;
+    const origCreateElement = dom.document.createElement;
+
+    dom.document.createElement = (tag: string) => {
+      const el = origCreateElement(tag) as MockElement & { style?: { setProperty: (k: string, v: string) => void } };
+      el.style = {
+        setProperty(k: string, v: string) {
+          styleProps[k] = v;
+        },
+      };
+      return el;
+    };
+    dom.document.getElementById = (id: string) => {
+      if (id === "sidebar") {
+        return { getBoundingClientRect: () => sidebarRect } as unknown as MockElement;
+      }
+      return origGetById(id);
+    };
+    (runtime as Record<string, unknown>).innerWidth = 1280;
+    runtime.Hooks.on = (name: string, fn?: (...args: unknown[]) => void) => {
+      if (name === "collapseSidebar" && typeof fn === "function") collapseListeners.push(fn);
+      return origHooksOn(name);
+    };
+
+    const reg = registerPartyMonitorUI(runtime);
+    expect(styleProps["--pf1-pm-sidebar-offset"]).toBe("340px");
+
+    sidebarRect = { left: 1244, width: 36 };
+    for (const fn of collapseListeners) fn();
+    expect(styleProps["--pf1-pm-sidebar-offset"]).toBe("36px");
+
+    const outerClasses = AltPartyMonitorAppPF.DEFAULT_OPTIONS.classes;
+    expect(outerClasses).toContain("is-shell-managed");
+    expect((AltPartyMonitorAppPF.DEFAULT_OPTIONS as { position?: { height?: unknown } }).position?.height).toBe("auto");
+    reg.teardown();
   });
 
   it("ignores empty FormulaField action attackBonus strings instead of collapsing to 0", () => {

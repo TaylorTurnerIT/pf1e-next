@@ -753,8 +753,39 @@ describe("Wave UI-1B: Foundry ApplicationV2 Bridge, Privacy, Registration & Temp
     expect(validateHandlebarsSyntax(hbs)).toEqual([]);
     expect(hbs).toContain("{{#if authorized}}");
     expect(hbs).toContain("{{#if viewerIsGm}}");
-    expect(hbs).toContain("original_book_verified: false");
+    expect(hbs).toContain('data-original-book-verified="false"');
+    expect(hbs).not.toMatch(/>[^<]*original_book_verified[^<]*</);
     expect(hbs).not.toMatch(/\bstyle\s*=/i);
+    expect(hbs).not.toMatch(/\btitle\s*=/i);
+    expect(SUBSYSTEMS_HUB_APP_CONFIG.classes).toContain("pf1n-app");
+    expect(SUBSYSTEMS_HUB_APP_CONFIG.classes).toContain("is-shell-managed");
+    expect(SUBSYSTEMS_HUB_APP_CONFIG.classes).not.toContain("pf1alt");
+    expect(SUBSYSTEMS_HUB_APP_CONFIG.classes).not.toContain("app");
+
+    // Verify zero fabricated "Timeworn Battery" and clean disabled flags on Fighter
+    const fighterSnap = makeActorSnapshot();
+    const fighterSt = createSubsystemsHubState(fighterSnap, { viewerIsGm: true });
+    const fighterCtx = prepareSubsystemsHubContext(fighterSnap, fighterSt, {
+      authorized: true,
+      viewerIsGm: true,
+      ueTables: Array.from({ length: 65 }, (_, i) => ({
+        id: `tbl${String(i).padStart(13, "0")}`,
+        uuid: `Compendium.pf1-next.rolltables.RollTable.tbl${String(i).padStart(13, "0")}`,
+        name: `Table ${i + 1} (y7aKlmUJ8DQV1UaB)`,
+        formula: "1d100",
+        replacement: true,
+        results: [],
+      })),
+    });
+    expect(fighterCtx.mythicTech?.hasTechItem).toBe(false);
+    expect(fighterCtx.mythicTech?.techItemName).toBe("");
+    expect(fighterCtx.mythicTech?.canUseTechCharge).toBe(false);
+    expect(fighterCtx.mythicTech?.canSpendMythicPower).toBe(false);
+    expect(fighterCtx.occult?.canAcceptBurn).toBe(false);
+    expect(fighterCtx.occult?.canSpendPhrenic).toBe(false);
+    expect(fighterCtx.loot?.isTruncated).toBe(true);
+    expect(fighterCtx.loot?.truncationNotice).toBe("Showing 60 of 65 tables — filter above to narrow");
+    expect(fighterCtx.loot?.tables[0]?.name).toBe("Table 1");
 
     const templateActions = new Set(
       Array.from(hbs.matchAll(/data-action="([^"]+)"/g)).map((m) => m[1]!),
@@ -806,19 +837,25 @@ describe("Wave UI-1B: Foundry ApplicationV2 Bridge, Privacy, Registration & Temp
     // zero raw hex/rgb, zero transition:all, hover gated, reduced-motion honored, focus-visible present.
     expect(hbs).not.toMatch(/<svg\b/i);
     const css = fs.readFileSync(CSS_PATH, "utf8");
-    expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
-    expect(css).not.toMatch(/\brgba?\s*\(/i);
-    expect(css).not.toMatch(/transition\s*:\s*all\b/i);
-    expect(css).toContain("var(--pf1n-");
-    expect(css).toContain("font-variant-numeric: tabular-nums");
-    expect(css).toContain("min-width: 0");
-    expect(css).toContain("container-type: inline-size");
-    expect(css).toContain("@container (max-width: 680px)");
-    expect(css).toContain("@container (max-width: 520px)");
-    expect(css).toContain(":focus-visible");
-    expect(css).toContain(":active");
-    expect(css).toContain("@media (hover: hover) and (pointer: fine)");
-    expect(css).toContain("@media (prefers-reduced-motion: reduce)");
-    expect(css).toContain("@media (max-width: 520px)");
+    const strippedCss = css.replace(/\/\*[\s\S]*?\*\//g, "");
+    expect(strippedCss).not.toMatch(/--sub-/);
+    expect(strippedCss).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+    expect(strippedCss).not.toMatch(/\brgba?\s*\(/i);
+    expect(strippedCss).not.toMatch(/\bhsla?\s*\(/i);
+    expect(strippedCss).not.toMatch(/999px/i);
+    expect(strippedCss).not.toMatch(/\bopacity\s*:\s*0?\.\d+/i);
+    expect(strippedCss).not.toMatch(/transition\s*:\s*all\b/i);
+    expect(strippedCss).not.toMatch(/\.pf1-subsystems-focus-list\s*\{[^}]*(?:overflow-y\s*:\s*auto|max-height\s*:)/i);
+    expect(strippedCss).toContain("var(--pf1n-");
+    expect(strippedCss).toContain("font-variant-numeric: tabular-nums");
+    expect(strippedCss).toContain("min-width: 0");
+    expect(strippedCss).toContain("container-type: inline-size");
+    expect(strippedCss).toContain("@container (max-width: 680px)");
+    expect(strippedCss).toContain("@container (max-width: 520px)");
+    expect(strippedCss).toContain(":focus-visible");
+    expect(strippedCss).toContain(":active");
+    expect(strippedCss).toContain("@media (hover: hover) and (pointer: fine)");
+    expect(strippedCss).toContain("@media (prefers-reduced-motion: reduce)");
+    expect(strippedCss).toContain("@media (max-width: 520px)");
   });
 });

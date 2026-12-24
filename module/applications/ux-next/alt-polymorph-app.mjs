@@ -34,6 +34,7 @@ import {
   checkWildShapeEligibility,
   createPolymorphState,
 } from "../../combat-next/polymorph-manager.ts";
+import { humanizeSlug } from "../../ux-next/formatters.ts";
 import { ALT_SHEET_DEFAULT_THEME } from "../actor/alt-helpers.mjs";
 
 export const POLYMORPH_FLAG_SCOPE = "pf1-next";
@@ -793,8 +794,8 @@ function formatSpeedEntries(speeds, flyManeuverability) {
   const out = [];
   for (const [key, val] of Object.entries(speeds ?? {})) {
     if (!val || val <= 0) continue;
-    const baseLabel = SPEED_LABELS[key] ?? key;
-    const maneuver = key === "fly" && flyManeuverability ? ` (${flyManeuverability})` : "";
+    const baseLabel = SPEED_LABELS[key] ?? humanizeSlug(key);
+    const maneuver = key === "fly" && flyManeuverability ? ` (${humanizeSlug(flyManeuverability)})` : "";
     out.push({
       key,
       label: baseLabel,
@@ -809,13 +810,47 @@ function formatSenseEntries(senses) {
   const out = [];
   for (const [key, val] of Object.entries(senses ?? {})) {
     if (!val) continue;
-    const label = SENSE_LABELS[key] ?? key;
+    const label = SENSE_LABELS[key] ?? humanizeSlug(key);
     out.push({
       key,
       label,
       value: val,
       formatted: typeof val === "number" ? `${label} ${val} ft.` : label,
     });
+  }
+  return out;
+}
+
+function normalizeQualityBaseKey(raw) {
+  return humanizeSlug(String(raw ?? ""))
+    .toLowerCase()
+    .replaceAll(/\b\d+\s*(?:ft\.?|feet)?\b/g, "")
+    .replaceAll(/[^a-z0-9]+/g, "");
+}
+
+function formatSpecialQualities(rawQualities, senses, speeds) {
+  const seenKeys = new Set();
+  for (const s of senses ?? []) {
+    const k1 = normalizeQualityBaseKey(s?.key);
+    const k2 = normalizeQualityBaseKey(s?.label);
+    if (k1) seenKeys.add(k1);
+    if (k2) seenKeys.add(k2);
+  }
+  for (const sp of speeds ?? []) {
+    const k1 = normalizeQualityBaseKey(sp?.key);
+    const k2 = normalizeQualityBaseKey(sp?.label);
+    if (k1) seenKeys.add(k1);
+    if (k2) seenKeys.add(k2);
+  }
+
+  const out = [];
+  for (const entry of rawQualities ?? []) {
+    const formatted = humanizeSlug(String(entry ?? ""));
+    if (!formatted) continue;
+    const baseKey = normalizeQualityBaseKey(entry);
+    if (baseKey && seenKeys.has(baseKey)) continue;
+    if (baseKey) seenKeys.add(baseKey);
+    out.push(formatted);
   }
   return out;
 }
@@ -998,6 +1033,10 @@ export function previewPolymorphForm(actor, formIdOrRule) {
 
   const formId = catalogEntry?.id ?? formRule.id ?? formRule.formName;
 
+  const speeds = formatSpeedEntries(nextState.speeds, formRule.flyManeuverability);
+  const senses = formatSenseEntries(nextState.senses);
+  const specialQualities = formatSpecialQualities(formRule.specialQualities, senses, speeds);
+
   return {
     formId,
     kind: "polymorph",
@@ -1019,10 +1058,10 @@ export function previewPolymorphForm(actor, formIdOrRule) {
     },
     naturalArmorBonus: formRule.naturalArmorBonus ?? 0,
     abilityChanges: formatAbilityDeltas(formRule.abilityBonuses, baseline.abilities, nextState.abilities),
-    speeds: formatSpeedEntries(nextState.speeds, formRule.flyManeuverability),
-    senses: formatSenseEntries(nextState.senses),
+    speeds,
+    senses,
     naturalAttacks,
-    specialQualities: [...(formRule.specialQualities ?? [])],
+    specialQualities,
     gearSummary: {
       meldPolicy: formRule.meldGearPolicy,
       meldedCount: evalResult.meldedItemIds.size,
@@ -1611,6 +1650,7 @@ export class AltPolymorphAppPF extends BaseApplication {
     id: POLYMORPH_APP_CONFIG.id,
     classes: [
       "pf1n-app",
+      "is-shell-managed",
       "pf1-next-polymorph-window",
       ALT_SHEET_DEFAULT_THEME,
     ],
@@ -1832,6 +1872,17 @@ export class AltPolymorphAppPF extends BaseApplication {
     }));
 
     const preview = previewPolymorphForm(this.#actor, this.#selectedFormId);
+    const isPreviewActiveForm = Boolean(snapshot && preview && snapshot.activeFormId === preview.formId);
+    let applyButtonLabel = "Apply Form";
+    if (isPreviewActiveForm) {
+      applyButtonLabel = "Current Form";
+    }
+    else if (preview?.kind === "size-spell") {
+      applyButtonLabel = "Apply Size Spell";
+    }
+    else if (snapshot) {
+      applyButtonLabel = "Switch Form";
+    }
 
     return {
       authorized: true,
@@ -1854,6 +1905,7 @@ export class AltPolymorphAppPF extends BaseApplication {
       searchQuery: this.#searchQuery,
       preview,
       hasPreview: Boolean(preview),
+      isPreviewActiveForm,
       hasAbilityChanges: Boolean(preview?.abilityChanges?.length),
       hasSpeeds: Boolean(preview?.speeds?.length),
       hasSenses: Boolean(preview?.senses?.length),
@@ -1862,9 +1914,8 @@ export class AltPolymorphAppPF extends BaseApplication {
       hasSpecialQualities: Boolean(preview?.specialQualities?.length),
       hasGearSuppressed: Boolean(preview?.gearSummary?.suppressedNames?.length),
       hasWildArmorRetained: Boolean(preview?.gearSummary?.retainedWildArmor?.length),
-      applyButtonLabel: snapshot
-        ? (preview?.kind === "size-spell" ? "Apply Size Spell" : "Switch Form")
-        : (preview?.kind === "size-spell" ? "Apply Size Spell" : "Apply Form"),
+      applyButtonLabel,
+      applyButtonDisabledReason: isPreviewActiveForm ? "This form is currently active." : "",
       original_book_verified: false,
     };
   }

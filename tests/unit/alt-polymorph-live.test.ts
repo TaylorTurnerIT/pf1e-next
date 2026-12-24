@@ -361,8 +361,9 @@ function createMockRuntime(options: { isGM?: boolean; tokens?: MockTokenDoc[] } 
 }
 
 describe("Stage 3 #9 — Live Polymorph & Wild Shape Manager UI", () => {
-  it("omits 'themed' from AltPolymorphAppPF outer window classes", () => {
+  it("omits 'themed' from AltPolymorphAppPF outer window classes and includes is-shell-managed", () => {
     expect(AltPolymorphAppPF.DEFAULT_OPTIONS.classes).not.toContain("themed");
+    expect(AltPolymorphAppPF.DEFAULT_OPTIONS.classes).toContain("is-shell-managed");
     expect(AltPolymorphAppPF.DEFAULT_OPTIONS.classes).toContain("pf1-next-polymorph-window");
   });
 
@@ -447,6 +448,12 @@ describe("Stage 3 #9 — Live Polymorph & Wild Shape Manager UI", () => {
       expect(preview!.naturalAttacks[i]!.damageFormula).toBe(pureRes.state.naturalAttacks[i]!.damageFormula);
     }
     expect(preview!.original_book_verified).toBe(false);
+    // Special qualities deduplicated against Movement & Senses and formatted via humanizeSlug
+    const sq = (preview as unknown as { specialQualities: string[] }).specialQualities;
+    expect(sq).toEqual(["Pounce", "Grab", "Rake"]);
+    expect(sq).not.toContain("low-light-vision");
+    expect(sq).not.toContain("Low-Light Vision");
+    expect(sq).not.toContain("Scent");
 
     // Catalog includes Beast Shape, Elemental Body, Plant Shape, Dragon Form, Giant Form, Size Spells
     const all = listPolymorphCatalogEntries({ actor });
@@ -764,8 +771,15 @@ describe("Stage 3 #9 — Live Polymorph & Wild Shape Manager UI", () => {
   it("uses zero amber, yellow, gold, or parchment colors in polymorph-manager.css", () => {
     const cssPath = resolve(process.cwd(), "css/next/polymorph-manager.css");
     const css = readFileSync(cssPath, "utf8");
-    expect(css).not.toMatch(/\b(amber|yellow|gold|parchment|orange)\b/i);
-    expect(css).not.toMatch(/--pf1n-(amber|gold)/i);
+    const stripped = css.replace(/\/\*[\s\S]*?\*\//g, "");
+    expect(stripped).not.toMatch(/--poly-/);
+    expect(stripped).not.toMatch(/#[0-9a-f]{3,6}\b/i);
+    expect(stripped).not.toMatch(/\brgba?\s*\(/i);
+    expect(stripped).not.toMatch(/\bhsla?\s*\(/i);
+    expect(stripped).not.toMatch(/999px/i);
+    expect(stripped).not.toMatch(/\bopacity\s*:\s*0?\.\d+/i);
+    expect(stripped).not.toMatch(/\b(amber|yellow|gold|parchment|orange)\b/i);
+    expect(stripped).not.toMatch(/--pf1n-(amber|gold)/i);
     const hexMatches = css.match(/#[0-9a-f]{3,6}\b/gi) ?? [];
     for (const raw of hexMatches) {
       const hex = raw.length === 4

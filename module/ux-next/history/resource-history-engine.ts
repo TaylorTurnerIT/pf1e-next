@@ -27,6 +27,7 @@ import {
   checkUndoDrift,
   type ActorHealthSnapshot,
 } from "../chat/apply-history";
+import { formatLocalTime } from "../formatters";
 
 export const RESOURCE_HISTORY_LIMIT = 40;
 export const RESOURCE_HISTORY_VERSION = 1;
@@ -45,7 +46,7 @@ export const RESOURCE_HISTORY_TEMPLATE = "systems/pf1-next/templates/ux-next/res
 export const RESOURCE_HISTORY_APP_CONFIG = Object.freeze({
   id: RESOURCE_HISTORY_APP_ID,
   template: RESOURCE_HISTORY_TEMPLATE,
-  classes: Object.freeze(["pf1alt", "app", "pf1-next-resource-history-window"]),
+  classes: Object.freeze(["pf1n-app", "is-shell-managed", "pf1-next-resource-history-window"]),
 });
 
 export const MAX_ENTRY_LABEL_LENGTH = 96;
@@ -234,8 +235,12 @@ export interface ResourceHistoryRowView {
   readonly isUndo: boolean;
   readonly isRedo: boolean;
   readonly isTop: boolean;
+  readonly showJumpButton: boolean;
   readonly label: string;
   readonly deltaSummary: string;
+  readonly deltaTone: "danger" | "ok" | "neutral";
+  readonly isNegativeDelta: boolean;
+  readonly isPositiveDelta: boolean;
   readonly source: string;
   readonly userLabel: string;
   readonly timeLabel: string;
@@ -251,6 +256,7 @@ export interface ResourceHistoryViewModel {
   readonly actorName: string;
   readonly isNpc: boolean;
   readonly storageLabel: string;
+  readonly storageTooltip: string;
   readonly maxEntries: number;
   readonly undoCount: number;
   readonly redoCount: number;
@@ -1111,15 +1117,24 @@ export function isTrackedHpKey(key: string): boolean {
 
 function formatEntryTimestamp(timestamp: number): string {
   if (!Number.isFinite(timestamp) || timestamp <= 0) return "";
-  try {
-    const d = new Date(timestamp);
-    const hh = String(d.getUTCHours()).padStart(2, "0");
-    const mm = String(d.getUTCMinutes()).padStart(2, "0");
-    const ss = String(d.getUTCSeconds()).padStart(2, "0");
-    return `${hh}:${mm}:${ss}`;
-  } catch {
-    return "";
+  return formatLocalTime(timestamp);
+}
+
+function classifyEntryDeltaTone(entry: ResourceHistoryEntry): "danger" | "ok" | "neutral" {
+  let hasLoss = false;
+  let hasGain = false;
+  for (const ch of entry.changes) {
+    if (typeof ch.before === "number" && typeof ch.after === "number") {
+      const delta = ch.after - ch.before;
+      const isInverseHp = ch.category === "hp" && (ch.key === "hp.nonlethal" || ch.key === "wounds.value");
+      const effectiveDelta = isInverseHp ? -delta : delta;
+      if (effectiveDelta < 0) hasLoss = true;
+      else if (effectiveDelta > 0) hasGain = true;
+    }
   }
+  if (hasLoss && !hasGain) return "danger";
+  if (hasGain && !hasLoss) return "ok";
+  return "neutral";
 }
 
 function toRowView(
@@ -1131,14 +1146,19 @@ function toRowView(
   const combatLabel = hasCombat
     ? (entry.turn !== null ? `R${entry.round} · T${entry.turn}` : `R${entry.round}`)
     : "";
+  const deltaTone = classifyEntryDeltaTone(entry);
   return {
     id: entry.id,
     stack,
     isUndo: stack === "undo",
     isRedo: stack === "redo",
     isTop,
+    showJumpButton: !isTop,
     label: entry.label,
     deltaSummary: summarizeEntryDeltas(entry),
+    deltaTone,
+    isNegativeDelta: deltaTone === "danger",
+    isPositiveDelta: deltaTone === "ok",
     source: entry.source,
     userLabel: entry.userName ?? (entry.userId ? "User" : "System"),
     timeLabel: formatEntryTimestamp(entry.timestamp),
@@ -1173,6 +1193,7 @@ export function buildHistoryViewModel(
       actorName: "",
       isNpc: Boolean(options.isNpc),
       storageLabel: "",
+      storageTooltip: "",
       maxEntries,
       undoCount: 0,
       redoCount: 0,
@@ -1209,7 +1230,10 @@ export function buildHistoryViewModel(
     actorUuid: state.actorUuid,
     actorName: sanitizeHistoryText(options.actorName, 64) || "Actor",
     isNpc: Boolean(options.isNpc),
-    storageLabel: options.isNpc ? "GM-Only Store" : "Character Flag",
+    storageLabel: options.isNpc ? "GM-Only Store" : "Saved on character",
+    storageTooltip: options.isNpc
+      ? "Stored only in the GM's local browser (never replicated to players)."
+      : "Stored on this character sheet and synced for the owner and GM.",
     maxEntries,
     undoCount: undoEntries.length,
     redoCount: redoEntries.length,

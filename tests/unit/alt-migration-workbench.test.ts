@@ -648,7 +648,7 @@ describe("AltMigrationWorkbenchAppPF — GM-Only Legacy pf1 Migration Workbench"
     expect(gReg.getApp()).toBeNull();
   });
 
-  it("keeps migration-workbench.css free of amber/yellow/gold/parchment hex colors, @scope, and .themed", () => {
+  it("keeps migration-workbench.css pure on root --pf1n-* tokens and cleans visible developer badges in migration-workbench.hbs", () => {
     const cssPath = resolve(process.cwd(), "css/next/migration-workbench.css");
     const css = readFileSync(cssPath, "utf8");
     const cssNoComments = css.replace(/\/\*[\s\S]*?\*\//g, "");
@@ -656,21 +656,30 @@ describe("AltMigrationWorkbenchAppPF — GM-Only Legacy pf1 Migration Workbench"
     expect(cssNoComments).not.toMatch(/\.themed\b/);
     expect(cssNoComments).not.toMatch(/--pf1n-amber\b/);
     expect(cssNoComments).not.toMatch(/--pf1n-gold\b/);
+    expect(cssNoComments.match(/#[0-9a-fA-F]{3,8}\b/g) ?? []).toEqual([]);
+    expect(cssNoComments.match(/\brgba?\s*\(/gi) ?? []).toEqual([]);
+    expect(cssNoComments.match(/\bhsla?\s*\(/gi) ?? []).toEqual([]);
+    expect(cssNoComments.match(/--mw-/g) ?? []).toEqual([]);
+    expect(cssNoComments.match(/999px/gi) ?? []).toEqual([]);
+    expect(cssNoComments.match(/\bopacity\s*:\s*0?\.\d+|\bopacity\s*:\s*0\b/gi) ?? []).toEqual([]);
+    expect(hexToHsl("#2c606d").h).toBeGreaterThan(68);
 
-    const hexes = css.match(/#[0-9a-fA-F]{3,8}\b/g) ?? [];
-    expect(hexes.length).toBeGreaterThan(0);
-    for (const hex of hexes) {
-      const { h, s } = hexToHsl(hex);
-      const isWarmYellowAmberGold = s >= 0.12 && h >= 24 && h <= 68;
-      expect(
-        isWarmYellowAmberGold,
-        `Forbidden warm/amber/gold/parchment hex ${hex} (h=${h.toFixed(1)}, s=${s.toFixed(2)})`,
-      ).toBe(false);
-    }
+    const outerClasses = AltMigrationWorkbenchAppPF.DEFAULT_OPTIONS.classes;
+    expect(outerClasses).toContain("is-shell-managed");
+    expect((AltMigrationWorkbenchAppPF.DEFAULT_OPTIONS as { position?: { height?: unknown } }).position?.height).toBe("auto");
 
     const hbsPath = resolve(process.cwd(), "public/templates/ux-next/migration-workbench.hbs");
     const hbs = readFileSync(hbsPath, "utf8");
     expect(hbs).toContain("{{#if authorized}}");
+    expect(hbs).toContain("pf1n-app-shell");
+    expect(hbs).toContain("pf1n-app-footer");
+    expect(hbs).toContain("pf1n-tag pf1n-tag--neutral");
+    expect(hbs).toContain("Backup Verified");
+    expect(hbs).toContain('data-original-book-verified="false"');
+    expect(hbs).not.toContain("legacyBackup Verified");
+    expect(hbs).not.toContain("original_book_verified: false");
+    expect(hbs).not.toMatch(/\btitle="/);
+    expect(hbs).not.toMatch(/\bstyle\s*=/i);
     expect(hbs).not.toContain("{{{");
   });
 

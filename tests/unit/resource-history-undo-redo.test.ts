@@ -807,7 +807,12 @@ describe("Live Resource History App, Privacy Split & Concurrency", () => {
 
   it("registers and tears down cleanly without themed outer class", () => {
     expect(RESOURCE_HISTORY_APP_CONFIG.classes).not.toContain("themed");
+    expect(RESOURCE_HISTORY_APP_CONFIG.classes).not.toContain("pf1alt");
+    expect(RESOURCE_HISTORY_APP_CONFIG.classes).not.toContain("app");
+    expect(RESOURCE_HISTORY_APP_CONFIG.classes).toContain("pf1n-app");
+    expect(RESOURCE_HISTORY_APP_CONFIG.classes).toContain("is-shell-managed");
     expect(AltResourceHistoryAppPF.DEFAULT_OPTIONS.classes).not.toContain("themed");
+    expect(AltResourceHistoryAppPF.DEFAULT_OPTIONS.position).toEqual({ width: 420, height: "auto" });
 
     const runtime = createMockRuntime({ isGM: true });
     const controller = registerResourceHistoryUI(runtime);
@@ -833,6 +838,30 @@ describe("Live Resource History App, Privacy Split & Concurrency", () => {
     expect(vm.redoEntries).toEqual([]);
     expect(vm.canUndo).toBe(false);
     expect(vm.storageLabel).toBe("");
+
+    let pcState = recordResourceChange(createEmptyHistoryState("Actor.pc1"), {
+      id: "h1",
+      label: "First Hit",
+      actorUuid: "Actor.pc1",
+      timestamp: Date.UTC(2026, 5, 1, 21, 20, 22),
+      changes: [{ category: "hp", key: "hp.value", before: 50, after: 36 }],
+    });
+    pcState = recordResourceChange(pcState, {
+      id: "h2",
+      label: "Second Hit",
+      actorUuid: "Actor.pc1",
+      timestamp: Date.UTC(2026, 5, 1, 21, 21, 0),
+      changes: [{ category: "hp", key: "hp.value", before: 36, after: 28 }],
+    });
+    const pcVm = buildHistoryViewModel(pcState, { authorized: true, isNpc: false, actorName: "Valeros" });
+    expect(pcVm.storageLabel).toBe("Saved on character");
+    expect(pcVm.undoEntries[0]?.isTop).toBe(true);
+    expect(pcVm.undoEntries[0]?.showJumpButton).toBe(false);
+    expect(pcVm.undoEntries[1]?.showJumpButton).toBe(true);
+    expect(pcVm.undoEntries[1]?.deltaTone).toBe("danger");
+    expect(pcVm.undoEntries[1]?.isNegativeDelta).toBe(true);
+    expect(pcVm.undoEntries[1]?.timeLabel).not.toMatch(/^\d{2}:\d{2}:\d{2}$/);
+    expect(pcVm.undoEntries[1]?.timeLabel.length).toBeGreaterThan(0);
   });
 
   it("UR-01: refuses world/user scoped settings (Zero-Wire GM privacy) and namespaces keys by worldId", async () => {
@@ -1067,6 +1096,12 @@ describe("Live Resource History App, Privacy Split & Concurrency", () => {
 
     // Strip comments before checking color tokens/names
     const stripped = css.replace(/\/\*[\s\S]*?\*\//g, "");
+    expect(stripped).not.toMatch(/--rh-/);
+    expect(stripped).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+    expect(stripped).not.toMatch(/\brgba?\s*\(/i);
+    expect(stripped).not.toMatch(/\bhsla?\s*\(/i);
+    expect(stripped).not.toMatch(/999px/i);
+    expect(stripped).not.toMatch(/\bopacity\s*:\s*0?\.\d+/i);
     expect(stripped).not.toMatch(/\b(amber|yellow|gold|orange|parchment|sepia)\b/i);
 
     // Every hex color must NOT fall into warm yellow/amber/orange/gold hue band

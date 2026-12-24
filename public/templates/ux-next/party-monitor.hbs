@@ -1,12 +1,12 @@
 {{! PF1e-Next GM-Only Party Monitor HUD & On-Demand Encounter Balance Check }}
 {{#if authorized}}
-<section class="pf1-next-party-monitor" data-active-tab="{{activeTab}}" aria-label="GM Party Monitor">
-  <header class="pf1-pm-header">
-    <nav class="pf1-pm-tabs" role="tablist" aria-label="GM Cockpit Views">
+<section class="pf1n-app-shell pf1-next-party-monitor" data-active-tab="{{activeTab}}" aria-label="GM Party Monitor">
+  <header class="pf1n-app-header pf1-pm-header">
+    <nav class="pf1n-tabs pf1-pm-tabs" role="tablist" aria-label="GM Cockpit Views">
       <button
         type="button"
         role="tab"
-        class="pf1-pm-tab{{#if isPartyTab}} is-active{{/if}}"
+        class="pf1n-tab pf1-pm-tab{{#if isPartyTab}} is-active{{/if}}"
         data-action="switch-party-tab"
         data-tab="party"
         aria-selected="{{#if isPartyTab}}true{{else}}false{{/if}}"
@@ -16,7 +16,7 @@
       <button
         type="button"
         role="tab"
-        class="pf1-pm-tab{{#if isTunerTab}} is-active{{/if}}"
+        class="pf1n-tab pf1-pm-tab{{#if isTunerTab}} is-active{{/if}}"
         data-action="switch-party-tab"
         data-tab="tuner"
         aria-selected="{{#if isTunerTab}}true{{else}}false{{/if}}"
@@ -26,12 +26,12 @@
     </nav>
 
     {{#if isPartyTab}}
-      <div class="pf1-pm-roll-bar" role="group" aria-label="Secret Group Rolls">
-        <span class="pf1-pm-roll-caption">Secret Roll</span>
+      <div class="pf1n-action-row pf1-pm-roll-bar" role="group" aria-label="Secret Group Rolls">
+        <span class="pf1-pm-roll-caption">Secret Roll:</span>
         {{#each secretRollButtons}}
           <button
             type="button"
-            class="pf1-pm-roll-btn"
+            class="pf1n-btn pf1n-btn--sm pf1-pm-roll-btn"
             data-action="secret-group-roll"
             data-roll-key="{{key}}"
             aria-label="{{ariaLabel}}"
@@ -43,234 +43,244 @@
     {{/if}}
   </header>
 
-  {{#if isPartyTab}}
-    {{#if hasLastGroupRoll}}
-      <section class="pf1-pm-roll-tray" aria-label="Secret Group Roll Results" data-gm-only="true">
-        <div class="pf1-pm-roll-tray-head">
-          <span class="pf1-pm-roll-tray-title">
-            {{lastGroupRoll.label}}{{#if lastGroupRoll.hasDc}} · DC {{lastGroupRoll.dc}}{{/if}}
-          </span>
-          <span class="pf1-pm-gm-badge">GM Secret</span>
-          <button
-            type="button"
-            class="pf1-pm-dismiss-btn"
-            data-action="clear-group-roll"
-            aria-label="Clear secret roll results"
-          >
-            ×
-          </button>
-        </div>
-        <ul class="pf1-pm-roll-results" role="list">
-          {{#each lastGroupRoll.entries}}
-            <li class="pf1-pm-roll-entry{{#if outcomeLabel}} {{#if passed}}is-pass{{else}}is-fail{{/if}}{{/if}}">
-              <span class="pf1-pm-roll-pc">{{pcName}}</span>
-              <span class="pf1-pm-roll-total">{{total}}</span>
-              <span class="pf1-pm-roll-die">d20 {{natural}} {{modifierFormatted}}</span>
-              {{#if outcomeLabel}}
-                <span class="pf1-pm-roll-outcome">{{outcomeLabel}}</span>
-              {{/if}}
-            </li>
-          {{/each}}
-        </ul>
-      </section>
-    {{/if}}
-
-    {{#if hasRows}}
-      <div class="pf1-pm-table-wrap">
-        <table class="pf1-pm-table">
-          <thead>
-            <tr>
-              <th scope="col" class="pf1-pm-col-name">Character</th>
-              <th scope="col" class="pf1-pm-col-hp">HP</th>
-              <th scope="col" class="pf1-pm-col-ac">AC / T / FF</th>
-              <th scope="col" class="pf1-pm-col-saves">Fort / Ref / Will</th>
-              <th scope="col" class="pf1-pm-col-skills">Perc / SM</th>
-            </tr>
-          </thead>
-          <tbody>
-            {{#each rows}}
-              <tr class="pf1-pm-row is-{{hpStatus}}" data-actor-id="{{id}}">
-                <td class="pf1-pm-cell-name">
-                  <div class="pf1-pm-pc-main">
-                    <button
-                      type="button"
-                      class="pf1-pm-pc-name"
-                      data-action="open-party-actor"
-                      data-actor-id="{{id}}"
-                    >
-                      {{name}}
-                    </button>
-                    <span class="pf1-pm-pc-level">{{levelLabel}}</span>
-                  </div>
-                  {{#if hasConditions}}
-                    <div class="pf1-pm-conditions" role="list" aria-label="{{name}} active conditions">
-                      {{#each conditions}}
-                        <span class="pf1-pm-cond-chip" role="listitem" data-condition-id="{{id}}">{{label}}</span>
-                      {{/each}}
-                    </div>
-                  {{/if}}
-                </td>
-
-                <td class="pf1-pm-cell-hp">
-                  <div class="pf1-pm-hp-nums">
-                    <strong>{{hpCurrent}}</strong>/{{hpMax}}{{#if hasTempHp}} <span class="pf1-pm-hp-temp">+{{hpTemp}}</span>{{/if}}
-                  </div>
-                  <div class="pf1-pm-hp-track" role="progressbar" aria-valuenow="{{hpCurrent}}" aria-valuemin="0" aria-valuemax="{{hpMax}}">
-                    <span class="pf1-pm-hp-fill" style="width: {{hpPct}}%;"></span>
-                  </div>
-                </td>
-
-                <td class="pf1-pm-cell-num">
-                  <span class="pf1-pm-primary-num">{{ac}}</span>
-                  <span class="pf1-pm-sub-num">/ {{touchAc}} / {{flatFootedAc}}</span>
-                </td>
-
-                <td class="pf1-pm-cell-num">
-                  <span>{{fortFormatted}}</span>
-                  <span class="pf1-pm-sep">/</span>
-                  <span>{{refFormatted}}</span>
-                  <span class="pf1-pm-sep">/</span>
-                  <span>{{willFormatted}}</span>
-                </td>
-
-                <td class="pf1-pm-cell-num">
-                  <span>{{perceptionFormatted}}</span>
-                  <span class="pf1-pm-sep">/</span>
-                  <span>{{senseMotiveFormatted}}</span>
-                </td>
-              </tr>
+  <div class="pf1n-app-body pf1-pm-body">
+    {{#if isPartyTab}}
+      {{#if hasLastGroupRoll}}
+        <section class="pf1n-card pf1n-card--accent pf1-pm-roll-tray" aria-label="Secret Group Roll Results" data-gm-only="true">
+          <div class="pf1-pm-roll-tray-head">
+            <span class="pf1-pm-roll-tray-title">
+              {{lastGroupRoll.label}}{{#if lastGroupRoll.hasDc}} · DC {{lastGroupRoll.dc}}{{/if}}
+            </span>
+            <span class="pf1n-tag pf1n-tag--neutral pf1-pm-gm-badge">GM Secret</span>
+            <button
+              type="button"
+              class="pf1n-btn pf1n-btn--ghost pf1n-btn--sm pf1-pm-dismiss-btn"
+              data-action="clear-group-roll"
+              aria-label="Clear secret roll results"
+            >
+              ×
+            </button>
+          </div>
+          <ul class="pf1-pm-roll-results" role="list">
+            {{#each lastGroupRoll.entries}}
+              <li class="pf1-pm-roll-entry{{#if outcomeLabel}} {{#if passed}}is-pass{{else}}is-fail{{/if}}{{/if}}">
+                <span class="pf1-pm-roll-pc">{{pcName}}</span>
+                <span class="pf1-pm-roll-total">{{total}}</span>
+                <span class="pf1-pm-roll-die">d20 {{natural}} {{modifierFormatted}}</span>
+                {{#if outcomeLabel}}
+                  <span class="pf1-pm-roll-outcome">{{outcomeLabel}}</span>
+                {{/if}}
+              </li>
             {{/each}}
-          </tbody>
-        </table>
-      </div>
-    {{else}}
-      <p class="pf1-pm-empty">Assign player characters to display the Party Monitor.</p>
-    {{/if}}
-  {{/if}}
+          </ul>
+        </section>
+      {{/if}}
 
-  {{#if isTunerTab}}
-    <section class="pf1-pm-tuner" aria-label="Encounter Balance Check">
-      {{#if hasEncounterTuner}}
-        <header class="pf1-pm-tuner-head">
-          <div class="pf1-pm-tuner-title-group">
-            {{#if encounterTuner.encounterName}}
-              <h2 class="pf1-pm-tuner-title">{{encounterTuner.encounterName}}</h2>
-            {{/if}}
-            <p class="pf1-pm-tuner-subtitle">
-              CR {{encounterTuner.encounterCr}} vs APL {{encounterTuner.effectiveApl}} · {{encounterTuner.monsterSummary}}
-            </p>
-          </div>
-          <span class="pf1-pm-verdict pf1-pm-verdict--{{encounterTuner.verdictTone}}">
-            {{encounterTuner.verdictLabel}}
-          </span>
-        </header>
-
-        <div class="pf1-pm-kpi-grid" role="list" aria-label="Encounter Metrics">
-          <div class="pf1-pm-kpi" role="listitem">
-            <span class="pf1-pm-kpi-label">Win Prob</span>
-            <span class="pf1-pm-kpi-value">{{encounterTuner.winProbabilityPct}}%</span>
-          </div>
-          <div class="pf1-pm-kpi" role="listitem">
-            <span class="pf1-pm-kpi-label">TPK Risk</span>
-            <span class="pf1-pm-kpi-value">{{encounterTuner.tpkRiskPct}}%</span>
-          </div>
-          <div class="pf1-pm-kpi" role="listitem">
-            <span class="pf1-pm-kpi-label">PC Down</span>
-            <span class="pf1-pm-kpi-value">{{encounterTuner.pcDownRiskPct}}%</span>
-          </div>
-          <div class="pf1-pm-kpi" role="listitem">
-            <span class="pf1-pm-kpi-label">Est. Rounds</span>
-            <span class="pf1-pm-kpi-value">{{encounterTuner.expectedRounds}}</span>
-          </div>
-          <div class="pf1-pm-kpi{{#if encounterTuner.spotlightImbalanced}} is-flagged{{/if}}" role="listitem">
-            <span class="pf1-pm-kpi-label">Spotlight Gini</span>
-            <span class="pf1-pm-kpi-value">{{encounterTuner.spotlightGiniFormatted}}</span>
-          </div>
-        </div>
-
-        {{#if encounterTuner.hasWeakSaveVulnerabilities}}
-          <div class="pf1-pm-tuner-block">
-            <h3 class="pf1-pm-block-heading">Party Weak-Save Risks</h3>
-            <ul class="pf1-pm-risk-list" role="list">
-              {{#each encounterTuner.weakSaveVulnerabilities}}
-                <li class="pf1-pm-risk-item is-{{severity}}">
-                  <span class="pf1-pm-risk-msg">{{message}}</span>
-                </li>
-              {{/each}}
-            </ul>
-          </div>
-        {{/if}}
-
-        {{#if encounterTuner.hasThreatWarnings}}
-          <div class="pf1-pm-tuner-block">
-            <h3 class="pf1-pm-block-heading">Defense &amp; SR Risks</h3>
-            <ul class="pf1-pm-risk-list" role="list">
-              {{#each encounterTuner.threatWarnings}}
-                <li class="pf1-pm-risk-item is-{{severity}}">
-                  <span class="pf1-pm-risk-msg">{{message}}</span>
-                </li>
-              {{/each}}
-            </ul>
-          </div>
-        {{/if}}
-
-        {{#if encounterTuner.hasSpotlightTips}}
-          <div class="pf1-pm-tuner-block">
-            <h3 class="pf1-pm-block-heading">Spotlight Share</h3>
-            <ul class="pf1-pm-spotlight-list" role="list">
-              {{#each encounterTuner.memberSpotlight}}
-                <li class="pf1-pm-spotlight-row is-{{status}}">
-                  <span class="pf1-pm-spotlight-name">{{pcName}}</span>
-                  <div class="pf1-pm-spotlight-track">
-                    <span class="pf1-pm-spotlight-fill" style="width: {{outputSharePct}}%;"></span>
-                  </div>
-                  <span class="pf1-pm-spotlight-pct">{{outputSharePct}}%</span>
-                </li>
-              {{/each}}
-            </ul>
-            <ul class="pf1-pm-tips-list" role="list">
-              {{#each encounterTuner.spotlightTips}}
-                <li>{{this}}</li>
-              {{/each}}
-            </ul>
-          </div>
-        {{/if}}
-
-        {{#if encounterTuner.hasTweakSuggestions}}
-          <div class="pf1-pm-tuner-block">
-            <h3 class="pf1-pm-block-heading">Minimal Monster Tweaks</h3>
-            <ul class="pf1-pm-tweak-list" role="list">
-              {{#each encounterTuner.tweakSuggestions}}
-                <li class="pf1-pm-tweak-card{{#if inTargetBand}} is-target-hit{{/if}}">
-                  <div class="pf1-pm-tweak-info">
-                    <div class="pf1-pm-tweak-label">{{label}}</div>
-                    <p class="pf1-pm-tweak-desc">{{description}}</p>
-                    <div class="pf1-pm-tweak-proj">
-                      Win {{projectedWinProbabilityPct}}% · TPK {{projectedTpkRiskPct}}% · {{projectedExpectedRounds}} rd
+      {{#if hasRows}}
+        <div class="pf1-pm-table-wrap">
+          <table class="pf1n-table pf1-pm-table">
+            <thead>
+              <tr>
+                <th scope="col" class="pf1-pm-col-name">Character</th>
+                <th scope="col" class="pf1-pm-col-hp">HP</th>
+                <th scope="col" class="pf1-pm-col-ac is-num">AC / T / FF</th>
+                <th scope="col" class="pf1-pm-col-saves is-num">Fort / Ref / Will</th>
+                <th scope="col" class="pf1-pm-col-skills is-num">Perc / SM</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{#each rows}}
+                <tr class="pf1-pm-row is-{{hpStatus}}" data-actor-id="{{id}}">
+                  <td class="pf1-pm-cell-name">
+                    <div class="pf1-pm-pc-main">
+                      <button
+                        type="button"
+                        class="pf1-pm-pc-name"
+                        data-action="open-party-actor"
+                        data-actor-id="{{id}}"
+                      >
+                        {{name}}
+                      </button>
+                      <span class="pf1-pm-pc-level">{{levelLabel}}</span>
                     </div>
-                  </div>
-                  <button
-                    type="button"
-                    class="pf1-pm-tweak-btn"
-                    data-action="apply-encounter-tweak"
-                    data-tweak-id="{{id}}"
-                  >
-                    Apply
-                  </button>
-                </li>
+                    {{#if hasConditions}}
+                      <div class="pf1-pm-conditions" role="list" aria-label="{{name}} active conditions">
+                        {{#each conditions}}
+                          <span class="pf1n-tag pf1n-tag--warn pf1-pm-cond-chip" role="listitem" data-condition-id="{{id}}">{{label}}</span>
+                        {{/each}}
+                      </div>
+                    {{/if}}
+                  </td>
+
+                  <td class="pf1-pm-cell-hp">
+                    <div class="pf1-pm-hp-nums">
+                      <strong>{{hpCurrent}}</strong>/{{hpMax}}{{#if hasTempHp}} <span class="pf1-pm-hp-temp">+{{hpTemp}}</span>{{/if}}
+                    </div>
+                    <progress
+                      class="pf1-pm-hp-progress"
+                      value="{{hpPct}}"
+                      max="100"
+                      aria-label="{{name}} HP {{hpCurrent}} of {{hpMax}}"
+                    >{{hpPct}}%</progress>
+                  </td>
+
+                  <td class="pf1-pm-cell-num is-num">
+                    <span class="pf1-pm-primary-num">{{ac}}</span>
+                    <span class="pf1-pm-sub-num">/ {{touchAc}} / {{flatFootedAc}}</span>
+                  </td>
+
+                  <td class="pf1-pm-cell-num is-num">
+                    <span>{{fortFormatted}}</span>
+                    <span class="pf1-pm-sep">/</span>
+                    <span>{{refFormatted}}</span>
+                    <span class="pf1-pm-sep">/</span>
+                    <span>{{willFormatted}}</span>
+                  </td>
+
+                  <td class="pf1-pm-cell-num is-num">
+                    <span>{{perceptionFormatted}}</span>
+                    <span class="pf1-pm-sep">/</span>
+                    <span>{{senseMotiveFormatted}}</span>
+                  </td>
+                </tr>
               {{/each}}
-            </ul>
-          </div>
-        {{/if}}
+            </tbody>
+          </table>
+        </div>
       {{else}}
-        <div class="pf1-pm-tuner-empty">
-          <p class="pf1-pm-empty">Select encounter actors to evaluate party balance.</p>
-          <button type="button" class="pf1-pm-roll-btn" data-action="run-encounter-check">
-            Evaluate Active Combat
-          </button>
+        <div class="pf1n-empty-state">
+          <p class="pf1-pm-empty">Assign player characters to display the Party Monitor.</p>
         </div>
       {{/if}}
-    </section>
-  {{/if}}
+    {{/if}}
+
+    {{#if isTunerTab}}
+      <section class="pf1-pm-tuner" aria-label="Encounter Balance Check">
+        {{#if hasEncounterTuner}}
+          <header class="pf1-pm-tuner-head">
+            <div class="pf1-pm-tuner-title-group">
+              {{#if encounterTuner.encounterName}}
+                <h2 class="pf1-pm-tuner-title">{{encounterTuner.encounterName}}</h2>
+              {{/if}}
+              <p class="pf1-pm-tuner-subtitle">
+                CR {{encounterTuner.encounterCr}} vs APL {{encounterTuner.effectiveApl}} · {{encounterTuner.monsterSummary}}
+              </p>
+            </div>
+            <span class="pf1n-tag pf1-pm-verdict pf1-pm-verdict--{{encounterTuner.verdictTone}}">
+              {{encounterTuner.verdictLabel}}
+            </span>
+          </header>
+
+          <div class="pf1-pm-kpi-grid" role="list" aria-label="Encounter Metrics">
+            <div class="pf1n-card pf1-pm-kpi" role="listitem">
+              <span class="pf1-pm-kpi-label">Win Prob</span>
+              <span class="pf1-pm-kpi-value">{{encounterTuner.winProbabilityPct}}%</span>
+            </div>
+            <div class="pf1n-card pf1-pm-kpi" role="listitem">
+              <span class="pf1-pm-kpi-label">TPK Risk</span>
+              <span class="pf1-pm-kpi-value">{{encounterTuner.tpkRiskPct}}%</span>
+            </div>
+            <div class="pf1n-card pf1-pm-kpi" role="listitem">
+              <span class="pf1-pm-kpi-label">PC Down</span>
+              <span class="pf1-pm-kpi-value">{{encounterTuner.pcDownRiskPct}}%</span>
+            </div>
+            <div class="pf1n-card pf1-pm-kpi" role="listitem">
+              <span class="pf1-pm-kpi-label">Est. Rounds</span>
+              <span class="pf1-pm-kpi-value">{{encounterTuner.expectedRounds}}</span>
+            </div>
+            <div class="pf1n-card pf1-pm-kpi{{#if encounterTuner.spotlightImbalanced}} is-flagged{{/if}}" role="listitem">
+              <span class="pf1-pm-kpi-label">Spotlight Gini</span>
+              <span class="pf1-pm-kpi-value">{{encounterTuner.spotlightGiniFormatted}}</span>
+            </div>
+          </div>
+
+          {{#if encounterTuner.hasWeakSaveVulnerabilities}}
+            <div class="pf1n-card pf1-pm-tuner-block">
+              <h3 class="pf1n-card-title pf1-pm-block-heading">Party Weak-Save Risks</h3>
+              <ul class="pf1-pm-risk-list" role="list">
+                {{#each encounterTuner.weakSaveVulnerabilities}}
+                  <li class="pf1-pm-risk-item is-{{severity}}">
+                    <span class="pf1-pm-risk-msg">{{message}}</span>
+                  </li>
+                {{/each}}
+              </ul>
+            </div>
+          {{/if}}
+
+          {{#if encounterTuner.hasThreatWarnings}}
+            <div class="pf1n-card pf1-pm-tuner-block">
+              <h3 class="pf1n-card-title pf1-pm-block-heading">Defense &amp; SR Risks</h3>
+              <ul class="pf1-pm-risk-list" role="list">
+                {{#each encounterTuner.threatWarnings}}
+                  <li class="pf1-pm-risk-item is-{{severity}}">
+                    <span class="pf1-pm-risk-msg">{{message}}</span>
+                  </li>
+                {{/each}}
+              </ul>
+            </div>
+          {{/if}}
+
+          {{#if encounterTuner.hasSpotlightTips}}
+            <div class="pf1n-card pf1-pm-tuner-block">
+              <h3 class="pf1n-card-title pf1-pm-block-heading">Spotlight Share</h3>
+              <ul class="pf1-pm-spotlight-list" role="list">
+                {{#each encounterTuner.memberSpotlight}}
+                  <li class="pf1-pm-spotlight-row is-{{status}}">
+                    <span class="pf1-pm-spotlight-name">{{pcName}}</span>
+                    <progress
+                      class="pf1-pm-spotlight-progress"
+                      value="{{outputSharePct}}"
+                      max="100"
+                      aria-label="{{pcName}} spotlight share {{outputSharePct}}%"
+                    >{{outputSharePct}}%</progress>
+                    <span class="pf1-pm-spotlight-pct">{{outputSharePct}}%</span>
+                  </li>
+                {{/each}}
+              </ul>
+              <ul class="pf1-pm-tips-list" role="list">
+                {{#each encounterTuner.spotlightTips}}
+                  <li>{{this}}</li>
+                {{/each}}
+              </ul>
+            </div>
+          {{/if}}
+
+          {{#if encounterTuner.hasTweakSuggestions}}
+            <div class="pf1n-card pf1-pm-tuner-block">
+              <h3 class="pf1n-card-title pf1-pm-block-heading">Minimal Monster Tweaks</h3>
+              <ul class="pf1-pm-tweak-list" role="list">
+                {{#each encounterTuner.tweakSuggestions}}
+                  <li class="pf1-pm-tweak-card{{#if inTargetBand}} is-target-hit{{/if}}">
+                    <div class="pf1-pm-tweak-info">
+                      <div class="pf1-pm-tweak-label">{{label}}</div>
+                      <p class="pf1-pm-tweak-desc">{{description}}</p>
+                      <div class="pf1-pm-tweak-proj">
+                        Win {{projectedWinProbabilityPct}}% · TPK {{projectedTpkRiskPct}}% · {{projectedExpectedRounds}} rd
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      class="pf1n-btn pf1n-btn--sm pf1-pm-tweak-btn"
+                      data-action="apply-encounter-tweak"
+                      data-tweak-id="{{id}}"
+                    >
+                      Apply
+                    </button>
+                  </li>
+                {{/each}}
+              </ul>
+            </div>
+          {{/if}}
+        {{else}}
+          <div class="pf1n-empty-state pf1-pm-tuner-empty">
+            <p class="pf1-pm-empty">Select encounter actors to evaluate party balance.</p>
+            <button type="button" class="pf1n-btn pf1n-btn--primary pf1-pm-roll-btn" data-action="run-encounter-check">
+              Evaluate Active Combat
+            </button>
+          </div>
+        {{/if}}
+      </section>
+    {{/if}}
+  </div>
 </section>
 {{/if}}

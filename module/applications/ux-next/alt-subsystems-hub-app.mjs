@@ -35,6 +35,10 @@ import {
   prepareSubsystemsHubContext,
   sanitizeSubsystemsHubStateForFlag,
 } from "../../ux-next/apps/subsystems-hub.ts";
+import {
+  formatTableChainNames,
+  stripFoundryDocIds,
+} from "../../ux-next/formatters.ts";
 import { ALT_SHEET_DEFAULT_THEME } from "../actor/alt-helpers.mjs";
 
 export {
@@ -426,13 +430,28 @@ function getLeafLootOutcome(outcome) {
  */
 export function formatUeLootRollChatHtml(outcome) {
   const leaf = getLeafLootOutcome(outcome);
-  const label = leaf?.result?.name || leaf?.result?.text || `Roll ${leaf?.rolledValue ?? ""}`;
-  const chainText = Array.isArray(outcome?.chain) ? outcome.chain.join(" -> ") : "";
+  const rawLabel = leaf?.result?.name || leaf?.result?.text || `Roll ${leaf?.rolledValue ?? ""}`;
+  const label = stripFoundryDocIds(rawLabel) || rawLabel;
+  const tableName = stripFoundryDocIds(outcome?.tableName ?? "Ultimate Equipment") || "Ultimate Equipment";
+
+  const chainNames = [];
+  let cursor = outcome;
+  while (cursor) {
+    if (cursor.tableName) chainNames.push(cursor.tableName);
+    cursor = cursor.subTableOutcome ?? null;
+  }
+  const chainSource = chainNames.length > 0
+    ? chainNames.join(" -> ")
+    : (Array.isArray(outcome?.chain) ? outcome.chain.join(" -> ") : "");
+  const chainText = formatTableChainNames(chainSource);
+
   return [
-    `<section class="pf1-subsystems-chat-loot" data-gm-only="true" data-blind="true" data-subsystem="ue-loot">`,
-    `<header><strong>${escapeHtml(outcome?.tableName ?? "Ultimate Equipment")}</strong> <span class="pf1-subsystems-gm-badge">GM Blind</span></header>`,
+    `<section class="pf1n-next-card pf1-subsystems-chat-loot" data-gm-only="true" data-blind="true" data-subsystem="ue-loot">`,
+    `<header class="pf1n-next-card-header"><strong class="pf1n-next-card-title">${escapeHtml(tableName)}</strong> <span class="pf1n-tag pf1n-tag--neutral">GM Blind</span></header>`,
+    "<div class=\"pf1n-next-card-body\">",
     `<p>Result (roll ${escapeHtml(outcome?.rolledValue)}): <strong>${escapeHtml(label)}</strong></p>`,
-    chainText ? `<p class="pf1-subsystems-chain">Chain: ${escapeHtml(chainText)}</p>` : "",
+    chainText ? `<p class="pf1n-next-card-meta">Chain: ${escapeHtml(chainText)}</p>` : "",
+    "</div>",
     "</section>",
   ].join("");
 }
@@ -524,8 +543,7 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
   static DEFAULT_OPTIONS = {
     id: SUBSYSTEMS_HUB_APP_CONFIG.id,
     classes: [
-      "pf1n-app",
-      ...SUBSYSTEMS_HUB_APP_CONFIG.classes.filter((cls) => cls !== "pf1alt" && cls !== "pf1-alt" && cls !== "app"),
+      ...SUBSYSTEMS_HUB_APP_CONFIG.classes,
       ALT_SHEET_DEFAULT_THEME,
     ],
     window: {
@@ -957,6 +975,7 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
       authorized: true,
       viewerIsGm,
       ueTables: viewerIsGm ? this.#resolveUeTables() : [],
+      tableLookup: viewerIsGm ? this.#resolveTableLookup() : undefined,
     });
   }
 }

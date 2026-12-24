@@ -1,81 +1,85 @@
 {{! Opt-In Spellbook Metamagic Drawer (Progressive Disclosure — Never Rendered on Combat Sheet) }}
 <section
-  class="pf1-next-metamagic-drawer"
+  class="pf1n-app-shell pf1-next-metamagic-drawer"
   role="dialog"
   aria-label="Metamagic{{#if spell}} — {{spell.name}}{{/if}}"
   data-app="metamagic-drawer"
   {{#if spell}}data-spell-id="{{spell.id}}"{{/if}}
 >
-  <header class="pf1-next-drawer-header">
-    <div class="pf1-next-drawer-heading-group">
-      <h3 class="pf1-next-drawer-title">{{#if spell}}{{spell.name}}{{else}}Metamagic{{/if}}</h3>
-      {{#if spell}}
-      <p class="pf1-next-drawer-subtitle">
-        <span>Base {{spell.baseLevelLabel}}</span>
-        {{#if spell.school}}
-        <span class="pf1-next-drawer-sep" aria-hidden="true">·</span>
-        <span>{{spell.school}}</span>
+  <header class="pf1n-app-header pf1-next-drawer-header">
+    <div class="pf1-next-mm-header-top">
+      <div class="pf1-next-drawer-heading-group">
+        <h3 class="pf1-next-drawer-title">{{#if spell}}{{spell.name}}{{else}}Metamagic{{/if}}</h3>
+        {{#if spell}}
+        <p class="pf1-next-drawer-subtitle">
+          <span>Base {{spell.baseLevelLabel}}</span>
+          {{#if spell.school}}
+          <span class="pf1-next-drawer-sep" aria-hidden="true">·</span>
+          <span>{{spell.school}}</span>
+          {{/if}}
+        </p>
         {{/if}}
-      </p>
-      {{/if}}
+      </div>
+      <button
+        type="button"
+        class="pf1-next-drawer-close"
+        data-action="closeMetamagicDrawer"
+        aria-label="Close"
+      >
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
     </div>
-    <button
-      type="button"
-      class="pf1-next-drawer-close"
-      data-action="closeMetamagicDrawer"
-      aria-label="Close"
-    >
-      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-    </button>
+
+    {{#if hasSelectedSpell}}
+    <div class="pf1-next-mm-summary" aria-label="Effective Spell Slot Summary">
+      <div class="pf1-next-mm-stat">
+        <span class="pf1-next-mm-stat-label">Spell Slot</span>
+        <span class="pf1-next-mm-stat-value">
+          {{effectiveSlotLabel}}
+          {{#if netSlotAdjustment}}
+          <span class="pf1-next-mm-delta">({{netSlotAdjustmentLabel}})</span>
+          {{/if}}
+          {{#if reducerFloorHit}}
+          <span class="pf1n-tag pf1n-tag--accent pf1-next-mm-tag">Base Floor</span>
+          {{/if}}
+        </span>
+      </div>
+
+      <div class="pf1-next-mm-stat">
+        <span class="pf1-next-mm-stat-label">Save DC Level</span>
+        <span class="pf1-next-mm-stat-value">
+          {{effectiveDcSpellLevel}}
+          {{#if isHeightened}}
+          <span class="pf1n-tag pf1n-tag--accent pf1-next-mm-tag">Heightened</span>
+          {{/if}}
+        </span>
+      </div>
+
+      <div class="pf1-next-mm-stat">
+        <span class="pf1-next-mm-stat-label">Casting Time</span>
+        <span class="pf1-next-mm-stat-value">
+          {{castingTimeLabel}}
+        </span>
+        {{#if castingTimeNote}}
+        <span class="pf1-next-mm-stat-note">{{castingTimeNote}}</span>
+        {{/if}}
+      </div>
+    </div>
+
+    {{#if hasError}}
+    <div class="pf1n-banner pf1n-banner--danger pf1-next-mm-alert" role="alert" data-error-code="{{activeError.code}}">
+      <span class="pf1-next-mm-alert-message">{{activeError.message}}</span>
+    </div>
+    {{else if liveBlockNotice}}
+    <div class="pf1n-banner pf1n-banner--warn pf1-next-mm-alert" role="status" data-slot-blocked="true">
+      <span class="pf1-next-mm-alert-message">{{liveBlockNotice}}</span>
+    </div>
+    {{/if}}
+    {{/if}}
   </header>
 
   {{#if hasSelectedSpell}}
-  <div class="pf1-next-mm-summary" aria-label="Effective Spell Slot Summary">
-    <div class="pf1-next-mm-stat">
-      <span class="pf1-next-mm-stat-label">Spell Slot</span>
-      <span class="pf1-next-mm-stat-value">
-        {{effectiveSlotLabel}}
-        {{#if netSlotAdjustment}}
-        <span class="pf1-next-mm-delta">({{netSlotAdjustmentLabel}})</span>
-        {{/if}}
-        {{#if reducerFloorHit}}
-        <span class="pf1-next-mm-tag">Base Floor</span>
-        {{/if}}
-      </span>
-    </div>
-
-    <div class="pf1-next-mm-stat">
-      <span class="pf1-next-mm-stat-label">Save DC Level</span>
-      <span class="pf1-next-mm-stat-value">
-        {{effectiveDcSpellLevel}}
-        {{#if isHeightened}}
-        <span class="pf1-next-mm-tag">Heightened</span>
-        {{/if}}
-      </span>
-    </div>
-
-    <div class="pf1-next-mm-stat">
-      <span class="pf1-next-mm-stat-label">Casting Time</span>
-      <span class="pf1-next-mm-stat-value">
-        {{castingTimeLabel}}
-      </span>
-      {{#if castingTimeNote}}
-      <span class="pf1-next-mm-stat-note">{{castingTimeNote}}</span>
-      {{/if}}
-    </div>
-  </div>
-
-  {{#if hasError}}
-  <div class="pf1-next-mm-alert" role="alert" data-error-code="{{activeError.code}}">
-    <span class="pf1-next-mm-alert-message">{{activeError.message}}</span>
-  </div>
-  {{else if liveBlockNotice}}
-  <div class="pf1-next-mm-alert" role="status" data-slot-blocked="true">
-    <span class="pf1-next-mm-alert-message">{{liveBlockNotice}}</span>
-  </div>
-  {{/if}}
-
-  <div class="pf1-next-drawer-body">
+  <div class="pf1n-app-body pf1-next-drawer-body">
     {{#if hasOwnedFeats}}
     <section class="pf1-next-mm-section" data-section="feats">
       <h4 class="pf1-next-section-label">Metamagic Feats</h4>
@@ -94,9 +98,9 @@
           </span>
           <span class="pf1-next-mm-feat-cost">
             {{#if coveredByRod}}
-            <span class="pf1-next-mm-tag">Rod</span>
+            <span class="pf1n-tag pf1n-tag--accent pf1-next-mm-tag">Rod</span>
             {{else if coveredByPerfection}}
-            <span class="pf1-next-mm-tag">Free</span>
+            <span class="pf1n-tag pf1n-tag--ok pf1-next-mm-tag">Free</span>
             {{else}}
             <span class="pf1-next-mm-adjust">{{slotAdjustLabel}}</span>
             {{/if}}
@@ -108,15 +112,17 @@
       {{#if showHeightenSelector}}
       <div class="pf1-next-mm-heighten-bar">
         <label class="pf1-next-mm-heighten-label" for="pf1-next-heighten-level">Heighten To</label>
-        <select
-          id="pf1-next-heighten-level"
-          class="pf1-next-mm-select"
-          data-action="setHeightenLevel"
-        >
-          {{#each heightenOptions}}
-          <option value="{{level}}"{{#if selected}} selected{{/if}}>{{label}}</option>
-          {{/each}}
-        </select>
+        <div class="pf1n-select-wrap">
+          <select
+            id="pf1-next-heighten-level"
+            class="pf1-next-mm-select"
+            data-action="setHeightenLevel"
+          >
+            {{#each heightenOptions}}
+            <option value="{{level}}"{{#if selected}} selected{{/if}}>{{label}}</option>
+            {{/each}}
+          </select>
+        </div>
       </div>
       {{/if}}
     </section>
@@ -128,7 +134,12 @@
       <ul class="pf1-next-mm-reducer-list" role="list">
         {{#each reducers}}
         <li class="pf1-next-mm-reducer-row{{#if active}} is-active{{/if}}{{#unless eligible}} is-ineligible{{/unless}}">
-          <span class="pf1-next-mm-reducer-name">{{label}}</span>
+          <span class="pf1-next-mm-reducer-main">
+            <span class="pf1-next-mm-reducer-name">{{label}}</span>
+            {{#if active}}
+            <span class="pf1n-tag pf1n-tag--accent">Active</span>
+            {{/if}}
+          </span>
           <span class="pf1-next-mm-reducer-detail">{{detail}}</span>
         </li>
         {{/each}}
@@ -158,7 +169,7 @@
             {{#if active}}
             <button
               type="button"
-              class="pf1-next-btn pf1-next-btn--subtle"
+              class="pf1n-btn pf1n-btn--ghost pf1n-btn--sm pf1-next-btn pf1-next-btn--subtle"
               data-action="applyMetamagicRod"
               data-rod-id=""
               aria-label="Remove {{name}}"
@@ -168,7 +179,7 @@
             {{/if}}
             <button
               type="button"
-              class="pf1-next-btn{{#if active}} pf1-next-btn--active{{/if}}"
+              class="pf1n-btn pf1n-btn--sm pf1-next-btn{{#if active}} pf1-next-btn--active{{/if}}"
               data-action="applyMetamagicRod"
               data-rod-id="{{id}}"
               {{#if active}}disabled{{else}}{{#unless canApply}}disabled{{/unless}}{{/if}}
@@ -202,7 +213,7 @@
           </div>
           <button
             type="button"
-            class="pf1-next-btn"
+            class="pf1n-btn pf1n-btn--sm pf1-next-btn"
             data-action="recallSpell"
             data-item-id="{{id}}"
             {{#if ../spell}}data-spell-id="{{../spell.id}}"{{/if}}
@@ -225,11 +236,11 @@
     {{/unless}}
   </div>
 
-  <footer class="pf1-next-drawer-footer">
+  <footer class="pf1n-app-footer pf1-next-drawer-footer">
     {{#if hasActiveMetamagic}}
     <button
       type="button"
-      class="pf1-next-btn pf1-next-btn--subtle"
+      class="pf1n-btn pf1n-btn--ghost pf1-next-btn pf1-next-btn--subtle"
       data-action="clearMetamagic"
     >
       Clear
@@ -238,7 +249,7 @@
     {{#if showCastNowButton}}
     <button
       type="button"
-      class="pf1-next-btn"
+      class="pf1n-btn pf1-next-btn"
       data-action="castMetamagicNow"
       {{#unless canCastNow}}disabled{{/unless}}
     >
@@ -247,7 +258,7 @@
     {{/if}}
     <button
       type="button"
-      class="pf1-next-btn pf1-next-btn--primary"
+      class="pf1n-btn pf1n-btn--primary pf1-next-btn pf1-next-btn--primary"
       data-action="confirmMetamagic"
       {{#unless canConfirm}}disabled{{/unless}}
     >
@@ -255,7 +266,7 @@
     </button>
   </footer>
   {{else}}
-  <div class="pf1-next-drawer-body">
+  <div class="pf1n-app-body pf1-next-drawer-body">
     <p class="pf1-next-drawer-empty">Select a spell from the Spellbook to apply metamagic.</p>
   </div>
   {{/if}}

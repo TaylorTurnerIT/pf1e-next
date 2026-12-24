@@ -1,31 +1,31 @@
 {{! GM-Only On-Demand Illusion Disbelief Tracker (Progressive Disclosure & Zero Clutter) }}
 {{#if visible}}
 <section
-  class="pf1-next-disbelief-tracker"
+  class="pf1n-app-shell pf1-next-disbelief-tracker"
   role="dialog"
   aria-label="{{marker.spellName}} Disbelief Tracker"
   data-marker-id="{{marker.id}}"
 >
-  <header class="pf1-next-dt-header">
+  <header class="pf1n-app-header pf1-next-dt-header">
     <div class="pf1-next-dt-heading">
       <h4 class="pf1-next-dt-title">{{marker.spellName}}</h4>
       <div class="pf1-next-dt-meta">
-        <span class="pf1-next-dt-tag">{{marker.subschoolLabel}}</span>
+        <span class="pf1n-tag pf1n-tag--neutral pf1-next-dt-tag">{{marker.subschoolLabel}}</span>
         <span class="pf1-next-dt-dc">Will DC {{marker.dc}}</span>
         {{#if marker.isFleeting}}
-        <span class="pf1-next-dt-tag is-fleeting">Fleeting</span>
+        <span class="pf1n-tag pf1n-tag--danger pf1-next-dt-tag is-fleeting">Fleeting</span>
         {{/if}}
         {{#if marker.mindBlankProtected}}
-        <span class="pf1-next-dt-tag is-warded">Mind Blank</span>
+        <span class="pf1n-tag pf1n-tag--accent pf1-next-dt-tag is-warded">Mind Blank</span>
         {{/if}}
         {{#if marker.shadowRealityLabel}}
-        <span class="pf1-next-dt-tag is-shadow">{{marker.shadowRealityLabel}}</span>
+        <span class="pf1n-tag pf1n-tag--accent pf1-next-dt-tag is-shadow">{{marker.shadowRealityLabel}}</span>
         {{/if}}
       </div>
     </div>
     <button
       type="button"
-      class="pf1-next-dt-close"
+      class="pf1n-btn pf1n-btn--ghost pf1n-btn--sm pf1-next-dt-close"
       data-action="closeDisbeliefTracker"
       aria-label="Close"
     >
@@ -37,12 +37,12 @@
   <div class="pf1-next-dt-status">{{marker.statusLine}}</div>
   {{/if}}
 
-  <div class="pf1-next-dt-body">
+  <div class="pf1n-app-body pf1-next-dt-body">
     {{#if hasObservers}}
     <ul class="pf1-next-dt-list">
       {{#each observers}}
       <li
-        class="pf1-next-dt-row {{#if isGhosted}}is-ghosted{{/if}} {{#if isSelected}}is-selected{{/if}}"
+        class="pf1n-card pf1-next-dt-row {{#if isGhosted}}is-ghosted{{/if}} {{#if isSelected}}is-selected{{/if}}"
         data-observer-id="{{observerId}}"
         data-belief="{{beliefState}}"
       >
@@ -50,7 +50,7 @@
           <span class="pf1-next-dt-name">{{name}}</span>
           <button
             type="button"
-            class="pf1-next-dt-roll-btn"
+            class="pf1n-btn pf1n-btn--sm pf1-next-dt-roll-btn"
             data-action="rollObserverDisbelief"
             data-observer-id="{{observerId}}"
             aria-label="Roll Will disbelief for {{name}}"
@@ -59,11 +59,11 @@
           </button>
         </div>
 
-        <div class="pf1-next-dt-chips" role="group" aria-label="Belief state for {{name}}">
+        <div class="pf1n-segmented pf1-next-dt-chips" role="group" aria-label="Belief state for {{name}}">
           {{#each chips}}
           <button
             type="button"
-            class="pf1-next-dt-chip is-{{state}} {{#if active}}is-active{{/if}}"
+            class="pf1n-segmented-btn pf1-next-dt-chip is-{{state}} {{#if active}}is-active{{/if}}"
             data-action="setBeliefState"
             data-observer-id="{{../observerId}}"
             data-belief-state="{{state}}"
@@ -88,22 +88,24 @@
     {{/if}}
 
     {{#if hasMetaDetails}}
-    <details class="pf1-next-dt-details">
+    <details class="pf1n-disclosure pf1-next-dt-details">
       <summary class="pf1-next-dt-summary">Rules Notes</summary>
-      <ul class="pf1-next-dt-details-list">
-        {{#each metaDetails}}
-        <li>{{this}}</li>
-        {{/each}}
-      </ul>
+      <div class="pf1n-disclosure-body">
+        <ul class="pf1-next-dt-details-list">
+          {{#each metaDetails}}
+          <li>{{this}}</li>
+          {{/each}}
+        </ul>
+      </div>
     </details>
     {{/if}}
   </div>
 
   {{#if hasBatchAction}}
-  <footer class="pf1-next-dt-footer">
+  <footer class="pf1n-app-footer pf1-next-dt-footer">
     <button
       type="button"
-      class="pf1-next-dt-batch-btn"
+      class="pf1n-btn pf1n-btn--primary pf1-next-dt-batch-btn"
       data-action="rollBatchDisbelief"
       data-enricher="{{marker.checkEnricherCommand}}"
     >
