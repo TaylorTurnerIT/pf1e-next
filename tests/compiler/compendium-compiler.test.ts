@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -41,6 +42,7 @@ import {
   type CompiledItemRulesPack,
   type CompiledMonsterCatalogPack,
   type CompiledOverridesManifest,
+  type CompiledRacesCatalogPack,
   type CompiledRuleIndexBundle,
   type CompiledSpellEffectLinksPack,
   type CompiledTraitRulesPack,
@@ -110,6 +112,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
   let curatedConsumablesPack: CuratedConsumablesPack;
   let curatedSpellBuffsPack: CuratedSpellBuffsPack;
   let monsterCatalogPack: CompiledMonsterCatalogPack;
+  let racesCatalogPack: CompiledRacesCatalogPack;
   let eitrPack: CompiledEitrOverridesManifest;
   let manifest: CompiledOverridesManifest;
   let coverageReport: Record<string, any>;
@@ -147,6 +150,9 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
     monsterCatalogPack = readJson<CompiledMonsterCatalogPack>(
       path.join(OVERRIDES_DIR, COMPILED_PACK_FILENAMES.monsterCatalog),
     );
+    racesCatalogPack = readJson<CompiledRacesCatalogPack>(
+      path.join(OVERRIDES_DIR, COMPILED_PACK_FILENAMES.racesCatalog),
+    );
     eitrPack = readJson<CompiledEitrOverridesManifest>(
       path.join(OVERRIDES_DIR, COMPILED_PACK_FILENAMES.eitrOverrides),
     );
@@ -166,6 +172,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       curatedConsumables: curatedConsumablesPack,
       curatedSpellBuffs: curatedSpellBuffsPack,
       monsterCatalog: monsterCatalogPack,
+      racesCatalog: racesCatalogPack,
       eitrOverrides: eitrPack,
       manifest,
     };
@@ -185,6 +192,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       [COMPILED_PACK_FILENAMES.curatedConsumables, curatedConsumablesPack],
       [COMPILED_PACK_FILENAMES.curatedSpellBuffs, curatedSpellBuffsPack],
       [COMPILED_PACK_FILENAMES.monsterCatalog, monsterCatalogPack],
+      [COMPILED_PACK_FILENAMES.racesCatalog, racesCatalogPack],
       [COMPILED_PACK_FILENAMES.eitrOverrides, eitrPack],
     ];
 
@@ -228,6 +236,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       curatedConsumablesPack,
       curatedSpellBuffsPack,
       monsterCatalogPack,
+      racesCatalogPack,
       eitrPack,
       manifest,
     };
@@ -245,6 +254,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
     expect(curatedConsumablesPack.original_book_verified).toBe(false);
     expect(curatedSpellBuffsPack.original_book_verified).toBe(false);
     expect(monsterCatalogPack.original_book_verified).toBe(false);
+    expect(racesCatalogPack.original_book_verified).toBe(false);
     expect(eitrPack.original_book_verified).toBe(false);
     expect(manifest.original_book_verified).toBe(false);
     expect(coverageReport.original_book_verified).toBe(false);
@@ -454,7 +464,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
 
   it("compiles >= 40 IR archetypes including Cave Druid L6 wild shape delay and enforces Natural Spell gate", () => {
     expect(archetypesPack.totalCount).toBeGreaterThanOrEqual(40);
-    expect(archetypesPack.totalCount).toBe(67);
+    expect(archetypesPack.totalCount).toBe(125);
 
     const druidArchs = getCompiledArchetypesForClass("druid");
     const caveDruid = druidArchs.find((a) => a.archetypeId === "archetype:druid:cave-druid");
@@ -547,10 +557,11 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       "systems/pf1-next/packs/next-overrides",
       mockFetch,
     );
-    expect(fetchedUrls).toHaveLength(12);
+    expect(fetchedUrls).toHaveLength(13);
     expect(fetchedUrls[0]).toContain("systems/pf1-next/packs/next-overrides/");
-    expect(loadedFromUrl.getStats().archetypeCount).toBe(67);
-    expect(loadedFromUrl.getStats().classAbilityCount).toBe(classAbilitiesPack.compiledCount);
+    expect(loadedFromUrl.getStats().archetypeCount).toBe(125);
+    expect(loadedFromUrl.getStats().classAbilityCount).toBe(2440);
+    expect(loadedFromUrl.getStats().racesCatalogCount).toBe(80);
     expect(loadedFromUrl.getStats().equipmentCatalogCount).toBe(
       equipmentCatalogPack.weapons.length
         + equipmentCatalogPack.ammo.length
@@ -569,12 +580,38 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       Object.keys(monsterCatalogPack.curatedOverlays.templates).length
         + Object.keys(monsterCatalogPack.curatedOverlays.abilities).length,
     );
+    expect(manifest.counts.classAbilitiesCount).toBe(2440);
+    expect(manifest.counts.classAbilitySubfolderCount).toBe(469);
+    expect(manifest.counts.curatedOverridesApplied).toBe(169);
+    expect(manifest.counts.racesCatalogCount).toBe(80);
+    expect(manifest.counts.coreRacesCount).toBe(7);
+    expect(manifest.counts.otherRacesCount).toBe(73);
+    expect(manifest.counts.racesStructuredChanges).toBe(365);
     expect(manifest.counts.monsterCatalogEntries).toBe(430);
     expect(manifest.counts.curatedMonsterTemplates).toBe(22);
     expect(manifest.counts.curatedMonsterAbilities).toBe(40);
     expect(manifest.counts.curatedMonsterOverlayRules).toBe(162);
-    expect(manifest.counts.totalValidatedRuleElements).toBe(18620);
-    expect(coverageReport.validationGate.totalRuleElementsValidated).toBe(18620);
+    expect(manifest.counts.totalValidatedRuleElements).toBe(19542);
+    expect(coverageReport.validationGate.totalRuleElementsValidated).toBe(19542);
+    expect(manifest.files[COMPILED_PACK_FILENAMES.racesCatalog]?.bytes).toBeGreaterThan(0);
+    expect(manifest.files[COMPILED_PACK_FILENAMES.racesCatalog]?.sha256).toMatch(/^[0-9a-f]{64}$/);
+    const manifestEntries = Object.entries(manifest.files);
+    expect(manifestEntries).toHaveLength(12);
+    for (const [fname, meta] of manifestEntries) {
+      const filePath = path.join(OVERRIDES_DIR, fname);
+      const rawBytes = fs.readFileSync(filePath);
+      expect(rawBytes.byteLength, `manifest bytes mismatch for ${fname}`).toBe(meta.bytes);
+      expect(fs.statSync(filePath).size, `disk size mismatch for ${fname}`).toBe(meta.bytes);
+      expect(coverageReport.outputFileSizesBytes[fname], `report bytes mismatch for ${fname}`).toBe(meta.bytes);
+      const actualSha256 = crypto.createHash("sha256").update(rawBytes).digest("hex");
+      expect(actualSha256, `manifest sha256 mismatch for ${fname}`).toBe(meta.sha256);
+    }
+    expect(coverageReport.domains.archetypes.delayedFeaturesCompiled).toBe(5);
+    expect(coverageReport.domains.classAbilities.classAbilitySubfolderCount).toBe(469);
+    expect(coverageReport.domains.racesCatalog.racesCatalogCount).toBe(80);
+    expect(coverageReport.domains.racesCatalog.coreRacesCount).toBe(7);
+    expect(coverageReport.domains.racesCatalog.otherRacesCount).toBe(73);
+    expect(coverageReport.domains.racesCatalog.racesStructuredChanges).toBe(365);
     expect(coverageReport.domains.monsterCatalog.monsterCatalogEntries).toBe(430);
     expect(coverageReport.domains.monsterCatalog.curatedMonsterOverlayRules).toBe(162);
     expect(loadedFromUrl.getEitrOverrides()?.totalFeatsCovered).toBe(187);

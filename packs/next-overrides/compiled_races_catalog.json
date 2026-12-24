@@ -1,0 +1,4358 @@
+{
+  "counts": {
+    "coreRacesCount": 7,
+    "flexibleAbilityBonusCount": 4,
+    "folderDocsSkipped": 2,
+    "legacyUuidCount": 0,
+    "otherRacesCount": 73,
+    "racesCount": 80,
+    "totalStructuredChanges": 365
+  },
+  "description": "Deterministic structured PF1e-Next races catalog compiled from packs/races/**/*.yaml (zero speculative prose scraping).",
+  "original_book_verified": false,
+  "races": [
+    {
+      "abilityModifiers": {
+        "cha": 2,
+        "wis": 2
+      },
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "native"
+      ],
+      "creatureTypes": [
+        "outsider"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [
+        {
+          "amount": 5,
+          "types": [
+            "acid"
+          ]
+        },
+        {
+          "amount": 5,
+          "types": [
+            "cold"
+          ]
+        },
+        {
+          "amount": 5,
+          "types": [
+            "electric"
+          ]
+        }
+      ],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "FHY3oIk5zSOFncJH",
+      "languages": [
+        "celestial",
+        "common"
+      ],
+      "name": "Aasimar",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "aasimar",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "238"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 5,
+      "tags": [
+        "Eastern (Tian Xia)",
+        "Planetouched",
+        "Southern (Garund)",
+        "Uncommon"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.FHY3oIk5zSOFncJH",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "con": 2,
+        "dex": 2,
+        "int": -2,
+        "str": 2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [
+        "swim"
+      ],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "aquatic"
+      ],
+      "creatureTypes": [
+        "monstrousHumanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "LAtTC2NPuqjTLEkn",
+      "languages": [
+        "aquan",
+        "common"
+      ],
+      "name": "Adaro",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": 30,
+        "darkvision": 60,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "adaro",
+      "sources": [
+        {
+          "id": "PZO9482",
+          "pages": "16"
+        }
+      ],
+      "speeds": {
+        "land": 10,
+        "swim": 50
+      },
+      "structuredChangesCount": 7,
+      "tags": [
+        "Bestiary"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.LAtTC2NPuqjTLEkn",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": -2,
+        "dex": 2,
+        "int": 2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "android"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "9Fe6mDt0oP52m6Jl",
+      "languages": [
+        "common"
+      ],
+      "name": "Android",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "android",
+      "sources": [
+        {
+          "id": "PZO1133",
+          "pages": "19"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 6,
+      "tags": [
+        "Alien",
+        "Rare"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.9Fe6mDt0oP52m6Jl",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "dex": -2,
+        "int": 2,
+        "str": 2
+      },
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "native"
+      ],
+      "creatureTypes": [
+        "outsider"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [
+        {
+          "amount": 5,
+          "types": [
+            "electric"
+          ]
+        }
+      ],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "zlWiqUqxCajrZRe3",
+      "languages": [
+        "common"
+      ],
+      "name": "Aphorite",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "aphorite",
+      "sources": [
+        {
+          "id": "PZO1141",
+          "pages": "224"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 4,
+      "tags": [
+        "Planetouched"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.zlWiqUqxCajrZRe3",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "con": -2,
+        "dex": 2,
+        "int": 2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [
+        "swim"
+      ],
+      "conditionImmunities": [
+        "Magical Sleep"
+      ],
+      "creatureSubtypes": [
+        "aquatic",
+        "elf"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "E6bHjOMkRatMQwbR",
+      "languages": [
+        "common",
+        "elven"
+      ],
+      "name": "Aquatic Elf",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "aquatic_elf",
+      "sources": [
+        {
+          "id": "PZO9482",
+          "pages": "4"
+        }
+      ],
+      "speeds": {
+        "land": 30,
+        "swim": 30
+      },
+      "structuredChangesCount": 4,
+      "tags": [
+        "Azlant",
+        "Rare"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.E6bHjOMkRatMQwbR",
+      "weaponProficiencies": [
+        "Rapier",
+        "Shortsword",
+        "Trident"
+      ]
+    },
+    {
+      "abilityModifiers": {
+        "con": -2,
+        "int": 2,
+        "wis": 2
+      },
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "astomoi"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "JxLvkHxDYY98HcAH",
+      "languages": [
+        "common"
+      ],
+      "name": "Astomoi",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "astomoi",
+      "sources": [
+        {
+          "id": "PZO1133",
+          "pages": "37"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 4,
+      "tags": [
+        "Bestiary"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.JxLvkHxDYY98HcAH",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "con": -2,
+        "str": -4,
+        "wis": 4
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [
+        "swim"
+      ],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "aquatic"
+      ],
+      "creatureTypes": [
+        "aberration"
+      ],
+      "damageImmunities": [
+        "precision"
+      ],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "ZYWZL5BWLfZyMif9",
+      "languages": [
+        "ib"
+      ],
+      "name": "Being of Ib",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "being_of_ib",
+      "sources": [
+        {
+          "id": "PZO90111",
+          "pages": "87"
+        }
+      ],
+      "speeds": {
+        "land": 20,
+        "swim": 30
+      },
+      "structuredChangesCount": 4,
+      "tags": [],
+      "uuid": "Compendium.pf1-next.races.Item.ZYWZL5BWLfZyMif9",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "con": 2,
+        "dex": 2,
+        "int": -2
+      },
+      "changeFlags": [
+        "seeInDarkness"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "Dark folk"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "WzN6fEHiT8OTpwUR",
+      "languages": [
+        "common",
+        "dark"
+      ],
+      "name": "Caligni",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": false,
+        "seeInDarkness": true
+      },
+      "size": "med",
+      "slug": "caligni",
+      "sources": [
+        {
+          "id": "PZO1133",
+          "pages": "66"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 3,
+      "tags": [
+        "Bestiary"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.WzN6fEHiT8OTpwUR",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": 2,
+        "dex": 2,
+        "wis": -2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "catfolk"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "VE4d35yiptv2eyxm",
+      "languages": [
+        "Catfolk",
+        "common"
+      ],
+      "name": "Catfolk",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "catfolk",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "239"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 6,
+      "tags": [
+        "Rare",
+        "Southern (Garund)"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.VE4d35yiptv2eyxm",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "dex": 2,
+        "int": -2,
+        "wis": 2
+      },
+      "changeFlags": [],
+      "classSkills": [
+        "swim"
+      ],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "aquatic"
+      ],
+      "creatureTypes": [
+        "monstrousHumanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "NhEPoXIZWOOunSH7",
+      "languages": [
+        "aquan",
+        "common"
+      ],
+      "name": "Cecaelia",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "cecaelia",
+      "sources": [
+        {
+          "id": "PZO9482",
+          "pages": "6"
+        }
+      ],
+      "speeds": {
+        "land": 30,
+        "swim": 40
+      },
+      "structuredChangesCount": 5,
+      "tags": [
+        "Bestiary"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.NhEPoXIZWOOunSH7",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": 2,
+        "con": -2,
+        "wis": 2
+      },
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "changeling"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "9FBT6uqlRgaw9gug",
+      "languages": [
+        "common"
+      ],
+      "name": "Changeling",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "changeling",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "240"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 5,
+      "tags": [
+        "Rare"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.9FBT6uqlRgaw9gug",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "con": 2,
+        "dex": -2,
+        "wis": 2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "deepOne",
+        "human"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "Z76GkfAvnzba4XDd",
+      "languages": [
+        "aklo",
+        "common"
+      ],
+      "name": "Deep One Hybrid",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "deep_one_hybrid",
+      "sources": [
+        {
+          "id": "PZO1133",
+          "pages": "70"
+        }
+      ],
+      "speeds": {
+        "land": 20,
+        "swim": 30
+      },
+      "structuredChangesCount": 4,
+      "tags": [
+        "Bestiary"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.Z76GkfAvnzba4XDd",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": 2,
+        "con": -2,
+        "dex": 2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "Dhampir"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "puKk997wHX3kIRkR",
+      "languages": [
+        "common"
+      ],
+      "name": "Dhampir",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "dhampir",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "240"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 6,
+      "tags": [
+        "Rare"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.puKk997wHX3kIRkR",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": 2,
+        "con": -2,
+        "dex": 2
+      },
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "elf"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "yLaDS5HGbwtgpkbP",
+      "languages": [
+        "elven",
+        "undercommon"
+      ],
+      "name": "Drow",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 120,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "drow",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "241"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 5,
+      "tags": [
+        "Darklands",
+        "Uncommon"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.yLaDS5HGbwtgpkbP",
+      "weaponProficiencies": [
+        "Hand Crossbow",
+        "Rapier",
+        "Shortsword"
+      ]
+    },
+    {
+      "abilityModifiers": {
+        "cha": 2,
+        "con": -2,
+        "dex": 4,
+        "int": 2,
+        "wis": 2
+      },
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "elf"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "jLZAApW8ymudcJpw",
+      "languages": [
+        "elven",
+        "undercommon"
+      ],
+      "name": "Drow Noble",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 120,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "drow_noble",
+      "sources": [
+        {
+          "id": "PZO1112",
+          "pages": "115"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 8,
+      "tags": [
+        "Bestiary",
+        "Darklands"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.jLZAApW8ymudcJpw",
+      "weaponProficiencies": [
+        "Hand Crossbow",
+        "Rapier",
+        "Shortsword"
+      ]
+    },
+    {
+      "abilityModifiers": {
+        "cha": -4,
+        "con": 2,
+        "wis": 2
+      },
+      "changeFlags": [
+        "heavyArmorFullSpeed",
+        "mediumArmorFullSpeed",
+        "noHeavyEncumbrance",
+        "noMediumEncumbrance"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "dwarf"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "eV9USBGHA1rYd5P7",
+      "languages": [
+        "common",
+        "dwarven",
+        "undercommon"
+      ],
+      "name": "Duergar",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 120,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "duergar",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "241"
+        }
+      ],
+      "speeds": {
+        "land": 20
+      },
+      "structuredChangesCount": 4,
+      "tags": [
+        "Darklands"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.eV9USBGHA1rYd5P7",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "con": -2,
+        "dex": 2,
+        "wis": 2
+      },
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "native"
+      ],
+      "creatureTypes": [
+        "outsider"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "HKRRq2tdZVEGlmHG",
+      "languages": [
+        "common"
+      ],
+      "name": "Duskwalker",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "duskwalker",
+      "sources": [
+        {
+          "id": "PZO1141",
+          "pages": "230"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 6,
+      "tags": [
+        "Planetouched"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.HKRRq2tdZVEGlmHG",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": -2,
+        "con": 2,
+        "wis": 2
+      },
+      "changeFlags": [
+        "heavyArmorFullSpeed",
+        "mediumArmorFullSpeed",
+        "noHeavyEncumbrance",
+        "noMediumEncumbrance"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "dwarf"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "core",
+      "hasFlexibleAbilityBonus": false,
+      "id": "nEltI9y37rKJTeWo",
+      "languages": [
+        "common",
+        "dwarven"
+      ],
+      "name": "Dwarf",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "dwarf",
+      "sources": [
+        {
+          "id": "PZO1110",
+          "pages": "21"
+        }
+      ],
+      "speeds": {
+        "land": 20
+      },
+      "structuredChangesCount": 4,
+      "tags": [
+        "Core",
+        "Northern (Crown of the World)"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.nEltI9y37rKJTeWo",
+      "weaponProficiencies": [
+        "Battle Axe",
+        "Heavy Pick",
+        "Warhammer"
+      ]
+    },
+    {
+      "abilityModifiers": {
+        "con": -2,
+        "dex": 2,
+        "int": 2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [
+        "Magical Sleep"
+      ],
+      "creatureSubtypes": [
+        "elf"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "core",
+      "hasFlexibleAbilityBonus": false,
+      "id": "NgIhxRI0axrf3fcO",
+      "languages": [
+        "common",
+        "elven"
+      ],
+      "name": "Elf",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "elf",
+      "sources": [
+        {
+          "id": "PZO1110",
+          "pages": "22"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 4,
+      "tags": [
+        "Core",
+        "Northern (Crown of the World)",
+        "Southern (Garund)"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.NgIhxRI0axrf3fcO",
+      "weaponProficiencies": [
+        "Longbow",
+        "Longsword",
+        "Rapier",
+        "Shortbow"
+      ]
+    },
+    {
+      "abilityModifiers": {
+        "cha": 2,
+        "dex": 2,
+        "wis": -2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "native"
+      ],
+      "creatureTypes": [
+        "outsider"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [
+        {
+          "amount": 5,
+          "types": [
+            "cold"
+          ]
+        },
+        {
+          "amount": 5,
+          "types": [
+            "electric"
+          ]
+        }
+      ],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "6BKIB9hjKwSJorAZ",
+      "languages": [
+        "common"
+      ],
+      "name": "Fetchling",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "fetchling",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "242"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 6,
+      "tags": [
+        "Planetouched",
+        "Rare"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.6BKIB9hjKwSJorAZ",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": 2,
+        "con": 2,
+        "int": -2
+      },
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "native"
+      ],
+      "creatureTypes": [
+        "outsider"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [
+        {
+          "amount": 5,
+          "types": [
+            "acid"
+          ]
+        },
+        {
+          "amount": 5,
+          "types": [
+            "electric"
+          ]
+        },
+        {
+          "amount": 5,
+          "types": [
+            "sonic"
+          ]
+        }
+      ],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "QKrRHanuWwD4pu8Q",
+      "languages": [
+        "common"
+      ],
+      "name": "Ganzi",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "ganzi",
+      "sources": [
+        {
+          "id": "PZO1141",
+          "pages": "234"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 6,
+      "tags": [
+        "Planetouched"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.QKrRHanuWwD4pu8Q",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": 2,
+        "con": -2,
+        "dex": 2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [
+        "fly"
+      ],
+      "conditionImmunities": [],
+      "creatureSubtypes": [],
+      "creatureTypes": [
+        "fey"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "ubx4PIbRqmVT93Ds",
+      "languages": [
+        "common",
+        "sylvan"
+      ],
+      "name": "Gathlain",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "gathlain",
+      "sources": [
+        {
+          "id": "PZO1140",
+          "pages": "9"
+        }
+      ],
+      "speeds": {
+        "fly": 40,
+        "land": 30
+      },
+      "structuredChangesCount": 4,
+      "tags": [
+        "Rare"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.ubx4PIbRqmVT93Ds",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": 2,
+        "con": 2,
+        "int": -2
+      },
+      "changeFlags": [],
+      "classSkills": [
+        "knowledge.arcana",
+        "knowledge.dungeoneering",
+        "knowledge.engineering",
+        "knowledge.geography",
+        "knowledge.history",
+        "knowledge.local",
+        "knowledge.nature",
+        "knowledge.nobility",
+        "knowledge.planes",
+        "knowledge.religion"
+      ],
+      "conditionImmunities": [],
+      "creatureSubtypes": [],
+      "creatureTypes": [
+        "plant"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "2mWMyKiPWk6Y8cNx",
+      "languages": [
+        "common",
+        "sylvan"
+      ],
+      "name": "Ghoran",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "ghoran",
+      "sources": [
+        {
+          "id": "PZO1140",
+          "pages": "15"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 5,
+      "tags": [
+        "Rare"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.2mWMyKiPWk6Y8cNx",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": 2,
+        "con": 2,
+        "wis": -2
+      },
+      "changeFlags": [],
+      "classSkills": [
+        "swim"
+      ],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "aquatic"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "Gy4jOckBEwMjByga",
+      "languages": [
+        "aboleth",
+        "common"
+      ],
+      "name": "Gillman",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "gillman",
+      "sources": [
+        {
+          "id": "PZO9482",
+          "pages": "8"
+        }
+      ],
+      "speeds": {
+        "land": 30,
+        "swim": 30
+      },
+      "structuredChangesCount": 3,
+      "tags": [
+        "Azlant",
+        "Rare"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.Gy4jOckBEwMjByga",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "con": 2,
+        "str": 2
+      },
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "Gnoll"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "ITHs6VCRdSQUsoen",
+      "languages": [
+        "gnoll"
+      ],
+      "name": "Gnoll",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "gnoll",
+      "sources": [
+        {
+          "id": "PZO1121",
+          "pages": "225"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 4,
+      "tags": [
+        "Bestiary",
+        "Race Builder Example"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.ITHs6VCRdSQUsoen",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": 2,
+        "con": 2,
+        "str": -2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "gnome"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "core",
+      "hasFlexibleAbilityBonus": false,
+      "id": "efwHEwjvL9Z94MJI",
+      "languages": [
+        "common",
+        "gnome",
+        "sylvan"
+      ],
+      "name": "Gnome",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "sm",
+      "slug": "gnome",
+      "sources": [
+        {
+          "id": "PZO1110",
+          "pages": "23"
+        }
+      ],
+      "speeds": {
+        "land": 20
+      },
+      "structuredChangesCount": 4,
+      "tags": [
+        "Core"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.efwHEwjvL9Z94MJI",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": -2,
+        "dex": 4,
+        "str": -2
+      },
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "goblinoid"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "bOv30pyHB1gFbSTj",
+      "languages": [
+        "goblin"
+      ],
+      "name": "Goblin",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "sm",
+      "slug": "goblin",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "244"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 6,
+      "tags": [
+        "Uncommon"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.bOv30pyHB1gFbSTj",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": -2,
+        "str": 2,
+        "wis": 2
+      },
+      "changeFlags": [],
+      "classSkills": [
+        "survival"
+      ],
+      "conditionImmunities": [],
+      "creatureSubtypes": [],
+      "creatureTypes": [],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "YxeSVRbG7lfQybfr",
+      "languages": [
+        "common"
+      ],
+      "name": "Green Martian",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "green_martian",
+      "sources": [
+        {
+          "id": "DYN0032-E",
+          "pages": "24",
+          "title": "Pathfinder: Worldscape #2"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 3,
+      "tags": [
+        "Alien"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.YxeSVRbG7lfQybfr",
+      "weaponProficiencies": [
+        "Longsword",
+        "Spear"
+      ]
+    },
+    {
+      "abilityModifiers": {
+        "cha": -2,
+        "dex": 4,
+        "int": -2,
+        "wis": -2
+      },
+      "changeFlags": [],
+      "classSkills": [
+        "swim"
+      ],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "aquatic"
+      ],
+      "creatureTypes": [
+        "aberration"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "Lt4ZP5GCinGvTfnF",
+      "languages": [
+        "aquan"
+      ],
+      "name": "Grindylow",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "sm",
+      "slug": "grindylow",
+      "sources": [
+        {
+          "id": "PZO9482",
+          "pages": "17"
+        }
+      ],
+      "speeds": {
+        "land": 15,
+        "swim": 30
+      },
+      "structuredChangesCount": 7,
+      "tags": [
+        "Bestiary"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.Lt4ZP5GCinGvTfnF",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "dex": 2,
+        "str": -2,
+        "wis": 2
+      },
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "grippli"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "MSLlV9YnompTd6xp",
+      "languages": [
+        "common",
+        "grippli"
+      ],
+      "name": "Grippli",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "sm",
+      "slug": "grippli",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "244"
+        }
+      ],
+      "speeds": {
+        "climb": 20,
+        "land": 30
+      },
+      "structuredChangesCount": 4,
+      "tags": [
+        "Rare",
+        "Southern (Garund)"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.MSLlV9YnompTd6xp",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {},
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "elf",
+        "human"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "core",
+      "hasFlexibleAbilityBonus": true,
+      "id": "cCepRrfH5SalFfT4",
+      "languages": [
+        "common",
+        "elven"
+      ],
+      "name": "Half-Elf",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "half_elf",
+      "sources": [
+        {
+          "id": "PZO1110",
+          "pages": "24"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 2,
+      "tags": [
+        "Core"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.cCepRrfH5SalFfT4",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {},
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "human",
+        "orc"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "core",
+      "hasFlexibleAbilityBonus": true,
+      "id": "dCAXgdA6Db1Z3ccz",
+      "languages": [
+        "common",
+        "orc"
+      ],
+      "name": "Half-Orc",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "half_orc",
+      "sources": [
+        {
+          "id": "PZO1110",
+          "pages": "25"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 2,
+      "tags": [
+        "Core"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.dCAXgdA6Db1Z3ccz",
+      "weaponProficiencies": [
+        "Falchion",
+        "Greataxe"
+      ]
+    },
+    {
+      "abilityModifiers": {
+        "cha": 2,
+        "dex": 2,
+        "str": -2
+      },
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "halfling"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "core",
+      "hasFlexibleAbilityBonus": false,
+      "id": "Hf31mrYb3uucNyLO",
+      "languages": [
+        "common",
+        "halfling"
+      ],
+      "name": "Halfling",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "sm",
+      "slug": "halfling",
+      "sources": [
+        {
+          "id": "PZO1110",
+          "pages": "26"
+        }
+      ],
+      "speeds": {
+        "land": 20
+      },
+      "structuredChangesCount": 7,
+      "tags": [
+        "Core",
+        "Western (Arcadia)"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.Hf31mrYb3uucNyLO",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "con": 2,
+        "dex": 2
+      },
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "goblinoid"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "19JcztRuEWbrOqQW",
+      "languages": [
+        "common",
+        "goblin"
+      ],
+      "name": "Hobgoblin",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "hobgoblin",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "244"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 4,
+      "tags": [
+        "Eastern (Tian Xia)",
+        "Rare"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.19JcztRuEWbrOqQW",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {},
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "human"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "core",
+      "hasFlexibleAbilityBonus": true,
+      "id": "e6IaBxKgMxy1yKlr",
+      "languages": [
+        "common"
+      ],
+      "name": "Human",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "human",
+      "sources": [
+        {
+          "id": "PZO1110",
+          "pages": "27"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 2,
+      "tags": [
+        "Core",
+        "Eastern (Casmaron)",
+        "Northern (Crown of the World)",
+        "Southern (Garund)",
+        "Western (Arcadia)"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.e6IaBxKgMxy1yKlr",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": 2,
+        "dex": 2,
+        "wis": -2
+      },
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "native"
+      ],
+      "creatureTypes": [
+        "outsider"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [
+        {
+          "amount": 5,
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "TPHe88Yhy4SsDpKo",
+      "languages": [
+        "common",
+        "ignan"
+      ],
+      "name": "Ifrit",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "ifrit",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "245"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 4,
+      "tags": [
+        "Eastern (Casmaron)",
+        "Geniekin",
+        "Planetouched",
+        "Uncommon"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.TPHe88Yhy4SsDpKo",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "dex": 2,
+        "wis": 2
+      },
+      "changeFlags": [],
+      "classSkills": [
+        "perception",
+        "stealth"
+      ],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "kasatha"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "VYbsatEW3DFCLWtD",
+      "languages": [
+        "Kasatha",
+        "common"
+      ],
+      "name": "Kasatha",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "kasatha",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "245"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 3,
+      "tags": [
+        "Alien",
+        "Rare"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.VYbsatEW3DFCLWtD",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": 2,
+        "dex": 2,
+        "str": -2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "kitsune",
+        "shapechanger"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "GAoJIy6ycj3OovQT",
+      "languages": [
+        "common",
+        "sylvan"
+      ],
+      "name": "Kitsune",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "kitsune",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "245"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 4,
+      "tags": [
+        "Eastern (Tian Xia)",
+        "Rare"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.GAoJIy6ycj3OovQT",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "con": -2,
+        "dex": 2,
+        "str": -4
+      },
+      "changeFlags": [],
+      "classSkills": [
+        "stealth"
+      ],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "Reptillian"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "LMNzbqGSRAFQFE2Y",
+      "languages": [
+        "draconic"
+      ],
+      "name": "Kobold",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "sm",
+      "slug": "kobold",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "245"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 6,
+      "tags": [
+        "Uncommon"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.LMNzbqGSRAFQFE2Y",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "con": 2,
+        "dex": 2,
+        "int": -2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "kuru"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "Mb6NAx0BJsoKbvt6",
+      "languages": [
+        "Kuru"
+      ],
+      "name": "Kuru",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "kuru",
+      "sources": [
+        {
+          "id": "PZO9244",
+          "pages": "51"
+        }
+      ],
+      "speeds": {
+        "land": 40
+      },
+      "structuredChangesCount": 3,
+      "tags": [
+        "Bestiary"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.Mb6NAx0BJsoKbvt6",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": 2,
+        "con": -2,
+        "int": 2
+      },
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "Lashunta"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "7aDvyO68K8hm58Qm",
+      "languages": [
+        "elven",
+        "lashunta"
+      ],
+      "name": "Lashunta (Female)",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "lashunta_female",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "246"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 3,
+      "tags": [
+        "Alien",
+        "Rare"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.7aDvyO68K8hm58Qm",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "int": 2,
+        "str": 2,
+        "wis": -2
+      },
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "Lashunta"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "g9GYFtD8FOxtUGvJ",
+      "languages": [
+        "elven",
+        "lashunta"
+      ],
+      "name": "Lashunta (Male)",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "lashunta_male",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "246"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 3,
+      "tags": [
+        "Alien",
+        "Rare"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.g9GYFtD8FOxtUGvJ",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "con": 2,
+        "str": 2
+      },
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "Reptillian"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "LU6Rgor1wTS5cCRN",
+      "languages": [
+        "draconic"
+      ],
+      "name": "Lizardfolk",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "lizardfolk",
+      "sources": [
+        {
+          "id": "PZO1121",
+          "pages": "226"
+        }
+      ],
+      "speeds": {
+        "land": 30,
+        "swim": 30
+      },
+      "structuredChangesCount": 3,
+      "tags": [
+        "Bestiary",
+        "Race Builder Example"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.LU6Rgor1wTS5cCRN",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "dex": 2,
+        "int": -2,
+        "wis": 2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [
+        "swim"
+      ],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "aquatic"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "WxPc1Nw2V3ohdl2x",
+      "languages": [
+        "aquan",
+        "common"
+      ],
+      "name": "Locathah",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "locathah",
+      "sources": [
+        {
+          "id": "PZO9482",
+          "pages": "10"
+        }
+      ],
+      "speeds": {
+        "land": 10,
+        "swim": 60
+      },
+      "structuredChangesCount": 4,
+      "tags": [],
+      "uuid": "Compendium.pf1-next.races.Item.WxPc1Nw2V3ohdl2x",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": 2,
+        "con": 2,
+        "dex": 2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [
+        "swim"
+      ],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "aquatic"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "3lV30qfiQaWKB0sp",
+      "languages": [
+        "aquan",
+        "common"
+      ],
+      "name": "Merfolk",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "merfolk",
+      "sources": [
+        {
+          "id": "PZO9482",
+          "pages": "12"
+        }
+      ],
+      "speeds": {
+        "land": 5,
+        "swim": 50
+      },
+      "structuredChangesCount": 4,
+      "tags": [
+        "Azlant",
+        "Rare"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.3lV30qfiQaWKB0sp",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": -2,
+        "dex": 4,
+        "wis": -2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "goblinoid"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "aCyDEyMB5PKJAuTi",
+      "languages": [
+        "goblin"
+      ],
+      "name": "Monkey Goblin",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "sm",
+      "slug": "monkey_goblin",
+      "sources": [
+        {
+          "id": "PZO1137",
+          "pages": "138"
+        }
+      ],
+      "speeds": {
+        "climb": 30,
+        "land": 20
+      },
+      "structuredChangesCount": 5,
+      "tags": [
+        "Bestiary"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.aCyDEyMB5PKJAuTi",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": 2,
+        "con": 2,
+        "dex": 4,
+        "int": 2,
+        "str": -2,
+        "wis": 2
+      },
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "munavri"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "jhh6z3NZlImHjZ8H",
+      "languages": [
+        "munavri"
+      ],
+      "name": "Munavri",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 120,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "munavri",
+      "sources": [
+        {
+          "id": "PZO1137",
+          "pages": "197"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 7,
+      "tags": [
+        "Bestiary",
+        "Darklands"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.jhh6z3NZlImHjZ8H",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": 2,
+        "int": -2,
+        "str": 2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "Nagaji"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "ZVzH0qb1Tqety6fU",
+      "languages": [
+        "common",
+        "nagaji"
+      ],
+      "name": "Nagaji",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "nagaji",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "246"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 5,
+      "tags": [
+        "Eastern (Tian Xia)",
+        "Rare"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.ZVzH0qb1Tqety6fU",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": 2,
+        "dex": 2,
+        "str": -2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [
+        "swim"
+      ],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "water"
+      ],
+      "creatureTypes": [
+        "fey"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "TpfcHDjKatQL3XBl",
+      "languages": [
+        "common",
+        "sylvan"
+      ],
+      "name": "Naiad",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "naiad",
+      "sources": [
+        {
+          "id": "PZO1137",
+          "pages": "200"
+        }
+      ],
+      "speeds": {
+        "land": 30,
+        "swim": 30
+      },
+      "structuredChangesCount": 5,
+      "tags": [
+        "Bestiary"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.TpfcHDjKatQL3XBl",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": -2,
+        "con": 2,
+        "int": -2,
+        "str": 4
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "giant"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "gZxiUYLYsGqQYwGZ",
+      "languages": [
+        "giant"
+      ],
+      "name": "Ogre",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "lg",
+      "slug": "ogre",
+      "sources": [
+        {
+          "id": "PZO1121",
+          "pages": "229"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 6,
+      "tags": [
+        "Bestiary",
+        "Race Builder Example"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.gZxiUYLYsGqQYwGZ",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "int": -2,
+        "str": 2,
+        "wis": 2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "Orang-Pendak"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "m5cdZ1RG7c1mkhqF",
+      "languages": [
+        "sasquatch"
+      ],
+      "name": "Orang-Pendak",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "sm",
+      "slug": "orang_pendak",
+      "sources": [
+        {
+          "id": "PZO1133",
+          "pages": "186"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 3,
+      "tags": [
+        "Bestiary"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.m5cdZ1RG7c1mkhqF",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": -2,
+        "int": -2,
+        "str": 4,
+        "wis": -2
+      },
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "orc"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "JOuAdPAOTat7d5v6",
+      "languages": [
+        "common",
+        "orc"
+      ],
+      "name": "Orc",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "orc",
+      "sources": [
+        {
+          "id": "PZO1112",
+          "pages": "222"
+        },
+        {
+          "id": "PZO9280",
+          "pages": "246"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 5,
+      "tags": [
+        "Uncommon"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.JOuAdPAOTat7d5v6",
+      "weaponProficiencies": [
+        "Falchion",
+        "Greataxe"
+      ]
+    },
+    {
+      "abilityModifiers": {
+        "cha": -2,
+        "str": 2,
+        "wis": 2
+      },
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "native"
+      ],
+      "creatureTypes": [
+        "outsider"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [
+        {
+          "amount": 5,
+          "types": [
+            "acid"
+          ]
+        }
+      ],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "4qEXPDlfIj1cIvCe",
+      "languages": [
+        "common",
+        "terran"
+      ],
+      "name": "Oread",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "oread",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "247"
+        }
+      ],
+      "speeds": {
+        "land": 20
+      },
+      "structuredChangesCount": 4,
+      "tags": [
+        "Eastern (Casmaron)",
+        "Geniekin",
+        "Planetouched",
+        "Uncommon"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.4qEXPDlfIj1cIvCe",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {},
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "human"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": true,
+      "id": "m1Yvpz1t8S9x4PPr",
+      "languages": [
+        "common"
+      ],
+      "name": "Primitive Human",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "primitive_human",
+      "sources": [
+        {
+          "pages": "1",
+          "title": "Paizo Blog: The Gauntlet Will Be Ours!"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 4,
+      "tags": [],
+      "uuid": "Compendium.pf1-next.races.Item.m1Yvpz1t8S9x4PPr",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "dex": 2,
+        "int": 2,
+        "str": -2
+      },
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "ratfolk"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "rAKaCt6BW3rVv2kN",
+      "languages": [
+        "common"
+      ],
+      "name": "Ratfolk",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "sm",
+      "slug": "ratfolk",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "247"
+        }
+      ],
+      "speeds": {
+        "land": 20
+      },
+      "structuredChangesCount": 6,
+      "tags": [
+        "Rare"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.rAKaCt6BW3rVv2kN",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "con": -2,
+        "int": 2,
+        "wis": 2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "samsaran"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "LQ7U0315C6CusmsU",
+      "languages": [
+        "Samsaran",
+        "common"
+      ],
+      "name": "Reborn Samsaran",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "reborn_samsaran",
+      "sources": [
+        {
+          "id": "PZO9284",
+          "pages": "50"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 3,
+      "tags": [
+        "Bestiary"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.LQ7U0315C6CusmsU",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": 2,
+        "dex": -2,
+        "str": 2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "Reptoid",
+        "shapechanger"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "YCCdi4OEC4WuzelM",
+      "languages": [
+        "Reptoid",
+        "common"
+      ],
+      "name": "Reptoid",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "reptoid",
+      "sources": [
+        {
+          "id": "PZO1133",
+          "pages": "202"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 3,
+      "tags": [
+        "Alien",
+        "Bestiary"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.YCCdi4OEC4WuzelM",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "int": -2,
+        "str": 2,
+        "wis": 2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "shapechanger"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "ZnRc2qF1ZfpajxEe",
+      "languages": [
+        "Rougarou",
+        "common"
+      ],
+      "name": "Rougarou",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "rougarou",
+      "sources": [
+        {
+          "id": "PZO1137",
+          "pages": "242"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 3,
+      "tags": [
+        "Bestiary"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.ZnRc2qF1ZfpajxEe",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": -2,
+        "str": 2,
+        "wis": 2
+      },
+      "changeFlags": [],
+      "classSkills": [
+        "swim"
+      ],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "aquatic"
+      ],
+      "creatureTypes": [
+        "monstrousHumanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "TbZmYyDUxRn9baWy",
+      "languages": [
+        "aquan",
+        "common"
+      ],
+      "name": "Sahuagin",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "sahuagin",
+      "sources": [
+        {
+          "id": "PZO9482",
+          "pages": "17"
+        }
+      ],
+      "speeds": {
+        "land": 30,
+        "swim": 60
+      },
+      "structuredChangesCount": 5,
+      "tags": [
+        "Bestiary"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.TbZmYyDUxRn9baWy",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "con": -2,
+        "int": 2,
+        "wis": 2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "samsaran"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "aQ8RQYKVd2hqI4jh",
+      "languages": [
+        "Samsaran",
+        "common"
+      ],
+      "name": "Samsaran",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "samsaran",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "247"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 3,
+      "tags": [
+        "Eastern (Tian Xia)",
+        "Rare"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.aQ8RQYKVd2hqI4jh",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": 2,
+        "con": 2
+      },
+      "changeFlags": [],
+      "classSkills": [
+        "knowledge.arcana",
+        "knowledge.dungeoneering",
+        "knowledge.engineering",
+        "knowledge.geography",
+        "knowledge.history",
+        "knowledge.local",
+        "knowledge.nature",
+        "knowledge.nobility",
+        "knowledge.planes",
+        "knowledge.religion"
+      ],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "native"
+      ],
+      "creatureTypes": [
+        "outsider"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "H6tsZqHiaTOcFSOn",
+      "languages": [
+        "common"
+      ],
+      "name": "Shabti",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "shabti",
+      "sources": [
+        {
+          "id": "PZO1133",
+          "pages": "227"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 3,
+      "tags": [
+        "Planetouched"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.H6tsZqHiaTOcFSOn",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "int": -2,
+        "wis": 2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "shapechanger",
+        "skinwalker"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "apWl6JIJ8U8p0azq",
+      "languages": [
+        "common"
+      ],
+      "name": "Skinwalker",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "skinwalker",
+      "sources": [
+        {
+          "id": "PZO1133",
+          "pages": "233"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 3,
+      "tags": [
+        "Rare",
+        "Western (Arcadia)"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.apWl6JIJ8U8p0azq",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": -2,
+        "dex": 2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [
+        "fly"
+      ],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "Strix"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "MF8vCjLIGTmJl3Mo",
+      "languages": [
+        "strix"
+      ],
+      "name": "Strix",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "strix",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "249"
+        }
+      ],
+      "speeds": {
+        "fly": 60,
+        "land": 30
+      },
+      "structuredChangesCount": 3,
+      "tags": [
+        "Rare",
+        "Western (Arcadia)"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.MF8vCjLIGTmJl3Mo",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": 2,
+        "int": -2,
+        "str": 2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "native"
+      ],
+      "creatureTypes": [
+        "outsider"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [
+        {
+          "amount": 5,
+          "types": [
+            "acid"
+          ]
+        },
+        {
+          "amount": 5,
+          "types": [
+            "cold"
+          ]
+        },
+        {
+          "amount": 5,
+          "types": [
+            "electric"
+          ]
+        },
+        {
+          "amount": 5,
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "Gtz5E4r6tg6spifD",
+      "languages": [
+        "common"
+      ],
+      "name": "Suli",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "suli",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "250"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 5,
+      "tags": [
+        "Eastern (Casmaron)",
+        "Geniekin",
+        "Planetouched"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.Gtz5E4r6tg6spifD",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": -4,
+        "dex": 2,
+        "str": -2,
+        "wis": 2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "gnome"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "fX9F2amW2BcYoHwb",
+      "languages": [
+        "gnome",
+        "undercommon"
+      ],
+      "name": "Svirfneblin",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "sm",
+      "slug": "svirfneblin",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "250"
+        }
+      ],
+      "speeds": {
+        "land": 20
+      },
+      "structuredChangesCount": 10,
+      "tags": [
+        "Darklands"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.fX9F2amW2BcYoHwb",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "con": -2,
+        "dex": 2,
+        "int": 2
+      },
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "native"
+      ],
+      "creatureTypes": [
+        "outsider"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [
+        {
+          "amount": 5,
+          "types": [
+            "electric"
+          ]
+        }
+      ],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "pbX1xj9Z0ZhUfKvZ",
+      "languages": [
+        "auran",
+        "common"
+      ],
+      "name": "Sylph",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "sylph",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "250"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 4,
+      "tags": [
+        "Eastern (Casmaron)",
+        "Geniekin",
+        "Planetouched",
+        "Uncommon"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.pbX1xj9Z0ZhUfKvZ",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "dex": -2,
+        "wis": 2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [
+        "fly"
+      ],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "Syrinx"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "ryBQiQNP6ZrkwZCy",
+      "languages": [
+        "syrinx"
+      ],
+      "name": "Syrinx",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "syrinx",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "251"
+        }
+      ],
+      "speeds": {
+        "fly": 60,
+        "land": 30
+      },
+      "structuredChangesCount": 3,
+      "tags": [
+        "Bestiary",
+        "Western (Arcadia)"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.ryBQiQNP6ZrkwZCy",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "con": -2,
+        "dex": 2,
+        "wis": 2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "Tengu"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "yAS41rHv0WzDmuRm",
+      "languages": [
+        "common",
+        "tengu"
+      ],
+      "name": "Tengu",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "tengu",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "251"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 6,
+      "tags": [
+        "Eastern (Tian Xia)",
+        "Rare"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.yAS41rHv0WzDmuRm",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": -2,
+        "dex": 2,
+        "int": 2
+      },
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "native"
+      ],
+      "creatureTypes": [
+        "outsider"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [
+        {
+          "amount": 5,
+          "types": [
+            "cold"
+          ]
+        },
+        {
+          "amount": 5,
+          "types": [
+            "electric"
+          ]
+        },
+        {
+          "amount": 5,
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "nVjKDLZSRONzYm8f",
+      "languages": [
+        "common"
+      ],
+      "name": "Tiefling",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "tiefling",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "251"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 6,
+      "tags": [
+        "Planetouched",
+        "Uncommon"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.nVjKDLZSRONzYm8f",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "con": 2,
+        "str": -2,
+        "wis": 2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "Triaxian"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "sMHXS804w3UdTVKH",
+      "languages": [
+        "triaxian"
+      ],
+      "name": "Triaxian",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "triaxian",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "252"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 4,
+      "tags": [
+        "Alien",
+        "Rare"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.sMHXS804w3UdTVKH",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": 2,
+        "dex": -2,
+        "str": 2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [
+        "swim"
+      ],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "water"
+      ],
+      "creatureTypes": [
+        "outsider"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "DQGhOq3M3uxTFKYO",
+      "languages": [
+        "aquan",
+        "common"
+      ],
+      "name": "Triton",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "triton",
+      "sources": [
+        {
+          "id": "PZO9482",
+          "pages": "14"
+        }
+      ],
+      "speeds": {
+        "land": 5,
+        "swim": 40
+      },
+      "structuredChangesCount": 5,
+      "tags": [
+        "Planetouched"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.DQGhOq3M3uxTFKYO",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": -2,
+        "int": -2,
+        "str": 6,
+        "wis": -2
+      },
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [],
+      "creatureTypes": [
+        "monstrousHumanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "qdFPM6gztJxvdiRf",
+      "languages": [
+        "terran"
+      ],
+      "name": "Trox",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "lg",
+      "slug": "trox",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "253"
+        }
+      ],
+      "speeds": {
+        "burrow": 20,
+        "land": 30
+      },
+      "structuredChangesCount": 5,
+      "tags": [
+        "Alien",
+        "Rare"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.qdFPM6gztJxvdiRf",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "dex": 2,
+        "str": -2,
+        "wis": 2
+      },
+      "changeFlags": [],
+      "classSkills": [
+        "swim"
+      ],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "native"
+      ],
+      "creatureTypes": [
+        "outsider"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [
+        {
+          "amount": 5,
+          "types": [
+            "cold"
+          ]
+        }
+      ],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "iqJvhd7NbmybUl0y",
+      "languages": [
+        "aquan",
+        "common"
+      ],
+      "name": "Undine",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "undine",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "253"
+        }
+      ],
+      "speeds": {
+        "land": 30,
+        "swim": 30
+      },
+      "structuredChangesCount": 4,
+      "tags": [
+        "Eastern (Casmaron)",
+        "Geniekin",
+        "Planetouched",
+        "Uncommon"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.iqJvhd7NbmybUl0y",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": -2,
+        "dex": 2,
+        "wis": 2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "vanara"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "VkQBqlEG8GPmNnzI",
+      "languages": [
+        "Vanaran",
+        "common"
+      ],
+      "name": "Vanara",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "vanara",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "253"
+        }
+      ],
+      "speeds": {
+        "climb": 20,
+        "land": 30
+      },
+      "structuredChangesCount": 5,
+      "tags": [
+        "Eastern (Casmaron)",
+        "Rare"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.VkQBqlEG8GPmNnzI",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "con": 2,
+        "int": -2,
+        "wis": 2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "leshy"
+      ],
+      "creatureTypes": [
+        "plant"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "KMpuFun7YDFyuO8z",
+      "languages": [
+        "common",
+        "sylvan"
+      ],
+      "name": "Vine Leshy",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "sm",
+      "slug": "vine_leshy",
+      "sources": [
+        {
+          "id": "PZO1140",
+          "pages": "20"
+        }
+      ],
+      "speeds": {
+        "land": 20
+      },
+      "structuredChangesCount": 5,
+      "tags": [],
+      "uuid": "Compendium.pf1-next.races.Item.KMpuFun7YDFyuO8z",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": 2,
+        "dex": 2,
+        "wis": -2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "vishkanya"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "Yder5QR51sDl5X0n",
+      "languages": [
+        "Vishkanya",
+        "common"
+      ],
+      "name": "Vishkanya",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": null,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "vishkanya",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "253"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 6,
+      "tags": [
+        "Eastern (Casmaron)",
+        "Rare"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.Yder5QR51sDl5X0n",
+      "weaponProficiencies": [
+        "Blowgun",
+        "Kukri",
+        "Shuriken"
+      ]
+    },
+    {
+      "abilityModifiers": {
+        "dex": 2,
+        "int": 2,
+        "wis": -2
+      },
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [
+        "wayang"
+      ],
+      "creatureTypes": [
+        "humanoid"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "Vaf5bV3wpk24pVt2",
+      "languages": [
+        "common",
+        "wayang"
+      ],
+      "name": "Wayang",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "sm",
+      "slug": "wayang",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "253"
+        }
+      ],
+      "speeds": {
+        "land": 20
+      },
+      "structuredChangesCount": 6,
+      "tags": [
+        "Eastern (Tian Xia)",
+        "Rare"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.Vaf5bV3wpk24pVt2",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "cha": -2,
+        "dex": 2,
+        "int": 2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [],
+      "creatureTypes": [
+        "construct"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "PsRZOF49ZKtorZbs",
+      "languages": [
+        "common"
+      ],
+      "name": "Wyrwood",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "sm",
+      "slug": "wyrwood",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "253"
+        }
+      ],
+      "speeds": {
+        "land": 30
+      },
+      "structuredChangesCount": 4,
+      "tags": [
+        "Rare",
+        "Western (Arcadia)"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.PsRZOF49ZKtorZbs",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "dex": 2,
+        "int": -2,
+        "wis": 2
+      },
+      "changeFlags": [
+        "lowLightVision"
+      ],
+      "classSkills": [
+        "fly"
+      ],
+      "conditionImmunities": [],
+      "creatureSubtypes": [],
+      "creatureTypes": [
+        "dragon"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "4i8qiF2QnGnPOyKC",
+      "languages": [
+        "common",
+        "draconic"
+      ],
+      "name": "Wyvaran",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": true,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "wyvaran",
+      "sources": [
+        {
+          "id": "PZO9280",
+          "pages": "253"
+        }
+      ],
+      "speeds": {
+        "fly": 30,
+        "land": 30
+      },
+      "structuredChangesCount": 4,
+      "tags": [
+        "Rare"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.4i8qiF2QnGnPOyKC",
+      "weaponProficiencies": []
+    },
+    {
+      "abilityModifiers": {
+        "con": 2,
+        "int": 2,
+        "wis": -2
+      },
+      "changeFlags": [],
+      "classSkills": [],
+      "conditionImmunities": [],
+      "creatureSubtypes": [],
+      "creatureTypes": [
+        "aberration"
+      ],
+      "damageImmunities": [],
+      "energyResistances": [],
+      "folder": "other",
+      "hasFlexibleAbilityBonus": false,
+      "id": "sXIQ3MFLInN9SF7m",
+      "languages": [
+        "yaddithian"
+      ],
+      "name": "Yaddithian",
+      "original_book_verified": false,
+      "senses": {
+        "blindsense": null,
+        "darkvision": 60,
+        "lowLightVision": false,
+        "seeInDarkness": false
+      },
+      "size": "med",
+      "slug": "yaddithian",
+      "sources": [
+        {
+          "id": "PZO1137",
+          "pages": "285"
+        }
+      ],
+      "speeds": {
+        "land": 20
+      },
+      "structuredChangesCount": 7,
+      "tags": [
+        "Alien",
+        "Bestiary"
+      ],
+      "uuid": "Compendium.pf1-next.races.Item.sXIQ3MFLInN9SF7m",
+      "weaponProficiencies": []
+    }
+  ],
+  "schemaVersion": "1.0.0"
+}

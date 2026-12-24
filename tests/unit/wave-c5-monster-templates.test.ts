@@ -772,7 +772,7 @@ describe("Wave C5 live ActorPreparationPipeline execution of curated overlays", 
 });
 
 describe("Wave C5 Stage-2 CompiledRuleIndex & barrel integration", () => {
-  it("loads all 12 compiled packs via loadCompiledRuleIndex() and indexes monster entries & overlays in O(1)", async () => {
+  it("loads all 13 compiled packs via loadCompiledRuleIndex() and indexes monster entries & overlays in O(1)", async () => {
     const overridesDir = path.resolve(process.cwd(), "packs/next-overrides");
     const requested: string[] = [];
     const loadedIndex = await loadCompiledRuleIndex((filename) => {
@@ -780,7 +780,7 @@ describe("Wave C5 Stage-2 CompiledRuleIndex & barrel integration", () => {
       return JSON.parse(fs.readFileSync(path.join(overridesDir, filename), "utf8"));
     });
 
-    expect(requested).toHaveLength(12);
+    expect(requested).toHaveLength(Object.keys(COMPILED_PACK_FILENAMES).length);
     expect(requested).toContain(COMPILED_PACK_FILENAMES.monsterCatalog);
 
     const stats = loadedIndex.getStats();

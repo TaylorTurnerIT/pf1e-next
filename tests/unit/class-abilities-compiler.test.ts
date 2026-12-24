@@ -42,6 +42,10 @@ interface CompiledClassAbilitiesPack {
   readonly totalYamlFiles: number;
   readonly folderDocsSkipped: number;
   readonly totalScanned: number;
+  readonly subfolderYamlFiles?: number;
+  readonly subfolderFolderDocsSkipped?: number;
+  readonly subfolderScanned?: number;
+  readonly subfolderCount?: number;
   readonly compiledCount: number;
   readonly curatedApplied: number;
   readonly wasProseOnlyCount: number;
@@ -141,15 +145,29 @@ describe("Class Abilities Compiler (Wave C1)", () => {
     collectDanglingPf1Refs(pack, "compiled_class_abilities", dangling);
     expect(dangling).toEqual([]);
 
-    // Ensure sorted deterministically by unique id and every curated entry tags abilityType
+    // Ensure sorted deterministically by unique id and every curated entry has valid abilityType (null allowed on structural containers only)
     const curatedDoc = JSON.parse(fs.readFileSync(CURATED_PATH, "utf8")) as {
       readonly original_book_verified: false;
-      readonly classAbilities: readonly { readonly id: string; readonly abilityType: string }[];
+      readonly classAbilities: readonly { readonly id: string; readonly abilityType: string | null }[];
     };
+    const structuralContainerIds = new Set([
+      "3j7RxplJSeXVt0X1", "1Mut8aiSxsfRO8Xd", "ctFPHquS2GydVoZV", "Sy1M5VOCitnDDNKw",
+      "vDbEHvI9kgPiz4Za", "nsWeJ5PtP8GgRaw2", "EclIoodZh17RhZul", "029BrJWpmO7rMlPC",
+      "YibSkrURB0yHprQK", "Y926YHNobEojovx4", "HW0ddoaMHSRjyewo", "VZ2jTGlF8JwmvJfz",
+      "yHDVCenLfvduBVM7",
+      "RL0hOHIz4MnsVgv9", "NjMyfBFJ42xbUpwC", "qQMqUdWYnnwvCym7", "7a930CN37xb968mP",
+      "T1zx6IZMFgUOTKuC", "j4VAabAOxzPbyUUY",
+      "8ByMgl2JF8eypYgc", "0hZcMVeCISThwZPp", "r3WmhyQ79ll1a7G4", "tr6KU8PdeppXLy9F",
+      "h1n0Na5xSayi4x0M",
+    ]);
     expect(curatedDoc.original_book_verified).toBe(false);
     expect(curatedDoc.classAbilities.length).toBeGreaterThanOrEqual(40);
     for (const c of curatedDoc.classAbilities) {
-      expect(["ex", "su", "sp"]).toContain(c.abilityType);
+      if (structuralContainerIds.has(c.id)) {
+        expect(c.abilityType).toBeNull();
+      } else {
+        expect(["ex", "su", "sp"]).toContain(c.abilityType);
+      }
       const compiled = byId.get(c.id);
       expect(compiled?.source).toBe("curated");
       expect(compiled?.abilityType).toBe(c.abilityType);
@@ -764,5 +782,446 @@ describe("Class Abilities Compiler (Wave C1)", () => {
     });
     expect(monkShifter.stage4.derived.ac.normal).toBe(17); // 10 + 2(Dex) + 4(Wis once) + 1(Shifter/4)
     expect(monkShifter.stage4.derived.cmd.total).toBe(23); // 10 + 4 + 2 + 2 + 4(Wis once) + 1(Shifter/4)
+  });
+
+  it("meets Wave C6 recursive subfolder coverage, zero prose bloat, and curated expansion thresholds", () => {
+    expect(pack.totalYamlFiles).toBeGreaterThanOrEqual(4714);
+    expect(pack.totalScanned).toBeGreaterThanOrEqual(4600);
+    expect(pack.subfolderYamlFiles ?? 0).toBeGreaterThanOrEqual(715);
+    expect(pack.subfolderCount ?? 0).toBeGreaterThanOrEqual(400);
+    expect(pack.compiledCount).toBeGreaterThanOrEqual(2200);
+    expect(pack.curatedApplied).toBeGreaterThanOrEqual(110);
+    expect(pack.wasProseOnlyCount).toBe(356);
+    expect(pack.invalidRuleElements).toBe(0);
+    expect(pack.danglingLegacyPf1Uuids).toBe(0);
+  });
+
+  it("executes curated Inquisitor Judgments (Destruction, Justice, Protection, Purity, Resiliency, Resistance)", () => {
+    const destruction = mustEntryById("LaSR2WkVuqgG1C6L");
+    const justice = mustEntryById("j6ZSm23YrshsdfBt");
+    const protection = mustEntryById("APjE7Cvu9fQFYKca");
+    const purity = mustEntryById("asMZBthOLKiIF4bM");
+    const resiliency = mustEntryById("yta6JuJRGAR0UEE7");
+    const resistance = mustEntryById("zkcLVRBuqCmo7EKx");
+
+    const allRules = [
+      ...destruction.rules,
+      ...justice.rules,
+      ...protection.rules,
+      ...purity.rules,
+      ...resiliency.rules,
+      ...resistance.rules,
+    ];
+
+    // All toggled OFF -> zero bonuses
+    const off = pipeline.prepare({
+      actorId: "inq-off",
+      rulesetVariant: "paizo_1pp",
+      rules: allRules,
+      baseRollContext: emptyRollContext(),
+      classes: { inquisitor: 6 },
+      level: 6,
+      bab: 4,
+    });
+    expect(off.stage3.totals.get("damage") ?? 0).toBe(0);
+    expect(off.stage3.totals.get("attack") ?? 0).toBe(0);
+    expect(off.stage3.totals.get("ac-normal") ?? 0).toBe(0);
+    expect(off.stage3.totals.get("all-saves") ?? 0).toBe(0);
+
+    // L6 ON: Destruction +3 dmg, Justice +2 atk, Protection +2 AC, Purity +2 saves, Resiliency DR 2/magic, Resistance Fire 6
+    const inq6 = pipeline.prepare({
+      actorId: "inq-6",
+      rulesetVariant: "paizo_1pp",
+      rules: [
+        ...allRules,
+        {
+          key: "FlatModifier",
+          id: "other-sacred-atk",
+          label: "Competing Sacred Attack",
+          sourceTag: "spell:competing-sacred",
+          selector: "attack",
+          value: 2,
+          bonusType: "sacred",
+        },
+      ],
+      baseRollContext: emptyRollContext(),
+      baseSaves: { fort: 5, ref: 2, will: 5 },
+      classes: { inquisitor: 6 },
+      level: 6,
+      bab: 4,
+      storedChoices: { judgmentResistanceElement: "fire" },
+      rollOptionToggles: {
+        "self:judgment:destruction": true,
+        "self:judgment:justice": true,
+        "self:judgment:protection": true,
+        "self:judgment:purity": true,
+        "self:judgment:resiliency": "magic",
+        "self:judgment:resistance": true,
+      },
+    });
+    // Sacred +2 does NOT stack with competing sacred +2
+    expect(inq6.stage3.totals.get("melee-attack")).toBe(2);
+    expect(inq6.stage3.totals.get("melee-damage")).toBe(3);
+    expect(inq6.stage4.derived.ac.normal).toBe(12);
+    expect(inq6.stage4.derived.saves.fort).toBe(7);
+    expect(inq6.stage3.defenses.energyResistance.get("fire")).toBe(6);
+    expect(inq6.stage3.defenses.energyResistance.get("cold") ?? 0).toBe(0);
+    expect(inq6.stage3.defenses.dr.length).toBe(1);
+    expect(inq6.stage3.defenses.dr[0]?.value).toBe(2);
+    expect(inq6.stage3.defenses.dr[0]?.bypassTraits).toEqual(["magic"]);
+
+    // L6 cannot pick opposite-alignment DR (requires L10+)
+    const inq6BadAlign = pipeline.prepare({
+      actorId: "inq-6-bad-align",
+      rulesetVariant: "paizo_1pp",
+      rules: resiliency.rules,
+      baseRollContext: emptyRollContext(),
+      classes: { inquisitor: 6 },
+      level: 6,
+      bab: 4,
+      rollOptionToggles: { "self:judgment:resiliency": "chaotic" },
+    });
+    expect(inq6BadAlign.stage3.defenses.dr).toEqual([]);
+
+    // Smiting L5 vs L6 vs L10 boundaries (L1 magic, L6 alignment, L10 adamantine)
+    const smiting = mustEntryById("BNP9ZzsT0hEy2V31");
+    const smite5 = pipeline.prepare({
+      actorId: "inq-smite-5",
+      rulesetVariant: "paizo_1pp",
+      rules: smiting.rules,
+      baseRollContext: emptyRollContext(),
+      classes: { inquisitor: 5 },
+      level: 5,
+      bab: 3,
+      rollOptionToggles: { "self:judgment:smiting": true },
+    });
+    expect(smite5.stage3.totals.get("attack-bypass-dr-magic")).toBe(1);
+    expect(smite5.stage3.totals.get("attack-bypass-dr-aligned") ?? 0).toBe(0);
+    expect(smite5.stage3.totals.get("attack-bypass-dr-adamantine") ?? 0).toBe(0);
+
+    const smite6 = pipeline.prepare({
+      actorId: "inq-smite-6",
+      rulesetVariant: "paizo_1pp",
+      rules: smiting.rules,
+      baseRollContext: emptyRollContext(),
+      classes: { inquisitor: 6 },
+      level: 6,
+      bab: 4,
+      rollOptionToggles: { "self:judgment:smiting": true },
+    });
+    expect(smite6.stage3.totals.get("attack-bypass-dr-magic")).toBe(1);
+    expect(smite6.stage3.totals.get("attack-bypass-dr-aligned")).toBe(1);
+    expect(smite6.stage3.totals.get("attack-bypass-dr-adamantine") ?? 0).toBe(0);
+
+    // L10 boundary: doubled crit-confirm (+6), ac-crit-confirm (+6), saves vs poison (+6), DR switches to chosen alignment, Smiting gains adamantine
+    const inq10 = pipeline.prepare({
+      actorId: "inq-10",
+      rulesetVariant: "paizo_1pp",
+      rules: [...allRules, ...smiting.rules],
+      baseRollContext: emptyRollContext(),
+      baseSaves: { fort: 7, ref: 3, will: 7 },
+      classes: { inquisitor: 10 },
+      level: 10,
+      bab: 7,
+      rollOptionToggles: {
+        "self:judgment:justice": true,
+        "self:judgment:protection": true,
+        "self:judgment:purity": true,
+        "self:judgment:resiliency": "chaotic",
+        "self:judgment:smiting": true,
+      },
+    });
+    expect(inq10.stage3.totals.get("crit-confirm")).toBe(6);
+    expect(inq10.stage3.totals.get("ac-crit-confirm")).toBe(6);
+    expect(inq10.stage3.defenses.dr.length).toBe(1);
+    expect(inq10.stage3.defenses.dr[0]?.value).toBe(3);
+    expect(inq10.stage3.defenses.dr[0]?.bypassTraits).toEqual(["chaotic"]);
+    expect(inq10.stage3.totals.get("attack-bypass-dr-magic")).toBe(1);
+    expect(inq10.stage3.totals.get("attack-bypass-dr-aligned")).toBe(1);
+    expect(inq10.stage3.totals.get("attack-bypass-dr-adamantine")).toBe(1);
+    const vsPoison = evaluateRollContext(inq10, "save", ["source:poison"]);
+    expect(vsPoison.modifiers.get("fort")).toBe(6);
+    expect(vsPoison.modifiers.get("ref")).toBe(6);
+    expect(vsPoison.modifiers.get("will")).toBe(6);
+  });
+
+  it("executes curated Swashbuckler subfolder Deeds (Initiative, Dodging Panache, Menacing Swordplay, Evasive)", () => {
+    const swaInit = mustEntryById("3ckhIMVoW97itujC");
+    const dodging = mustEntryById("itRpFgpHNpJnjz0p");
+    const menacing = mustEntryById("GpKn2Soo0Etttd3R");
+    const evasive = mustEntryById("4GS5Ub6AilRW3pU9");
+
+    // Panache = 0 -> Initiative +0, Dodging Panache AC +0 & reaction blocked, Evasive skipped, Menacing blocked
+    const noPanache = pipeline.prepare({
+      actorId: "swa-no-panache",
+      rulesetVariant: "paizo_1pp",
+      rules: [...swaInit.rules, ...dodging.rules, ...menacing.rules, ...evasive.rules],
+      baseRollContext: emptyRollContext([], { "self:panache": 0 }),
+      baseAbilities: { str: 10, dex: 16, con: 12, int: 10, wis: 10, cha: 16 },
+      classes: { swashbuckler: 11 },
+      level: 11,
+      bab: 11,
+      rollOptionToggles: { "self:deed:dodging-panache": true },
+    });
+    expect(noPanache.stage3.totals.get("init") ?? 0).toBe(0);
+    expect(noPanache.stage4.derived.ac.normal).toBe(13); // 10 + 3(Dex) only; 0 panache blocks Dodging Panache
+    expect(
+      evaluateRollContext(noPanache, "defense", { event: "on-attack-roll" }).actionTriggers,
+    ).toEqual([]);
+    expect(noPanache.stage1.grantedItems.filter((g) => g.skippedReason === null)).toEqual([]);
+    expect(
+      evaluateRollContext(noPanache, "attack", {
+        event: "on-hit",
+        weapon: { isMelee: true, handedness: "1h", damageTypes: ["piercing"] },
+      }).actionTriggers,
+    ).toEqual([]);
+
+    // Panache = 2, light armor -> Init +2, Dodging Panache +3 dodge AC, Evasive grants 3 features, Rapier triggers Menacing
+    const active = pipeline.prepare({
+      actorId: "swa-active",
+      rulesetVariant: "paizo_1pp",
+      rules: [...swaInit.rules, ...dodging.rules, ...menacing.rules, ...evasive.rules],
+      baseRollContext: emptyRollContext([], { "self:panache": 2 }),
+      baseAbilities: { str: 10, dex: 16, con: 12, int: 10, wis: 10, cha: 16 },
+      classes: { swashbuckler: 11 },
+      level: 11,
+      bab: 11,
+      rollOptionToggles: { "self:deed:dodging-panache": true },
+    });
+    expect(active.stage3.totals.get("init")).toBe(2);
+    expect(active.stage4.derived.ac.normal).toBe(16); // 10 + 3(Dex) + 3(Cha dodge)
+    expect(active.stage1.grantedItems.filter((g) => g.skippedReason === null).length).toBe(3);
+
+    const rapierHit = evaluateRollContext(active, "attack", {
+      event: "on-hit",
+      weapon: { isMelee: true, handedness: "1h", damageTypes: ["piercing"] },
+    });
+    expect(rapierHit.actionTriggers.map((t) => t.label)).toEqual([
+      "Menacing Swordplay (Swift Demoralize)",
+    ]);
+
+    const bowHit = evaluateRollContext(active, "attack", {
+      event: "on-hit",
+      weapon: { isMelee: false, handedness: "2h", damageTypes: ["piercing"] },
+    });
+    expect(bowHit.actionTriggers).toEqual([]);
+
+    // Heavy armor blocks Dodging Panache AC bonus
+    const heavy = pipeline.prepare({
+      actorId: "swa-heavy",
+      rulesetVariant: "paizo_1pp",
+      rules: dodging.rules,
+      baseRollContext: emptyRollContext(["self:armor:heavy"], { "self:panache": 2 }),
+      baseAbilities: { str: 10, dex: 16, con: 12, int: 10, wis: 10, cha: 16 },
+      classes: { swashbuckler: 5 },
+      level: 5,
+      bab: 5,
+      rollOptionToggles: { "self:deed:dodging-panache": true },
+    });
+    expect(heavy.stage4.derived.ac.normal).toBe(13); // 10 + 3(Dex) only
+    expect(
+      evaluateRollContext(active, "defense", { event: "on-attack-roll" }).actionTriggers.map(
+        (t) => t.actionCost,
+      ),
+    ).toEqual(["immediate"]);
+  });
+
+  it("executes curated Unchained Monk Style Strikes (Flying Kick, Defensive Spin, Leg Sweep, Shattering Punch)", () => {
+    const flyingKick = mustEntryById("pPXZX0giw2dZHQRr");
+    const defensiveSpin = mustEntryById("BjYCnQAOGPsT7Y4P");
+    const legSweep = mustEntryById("lH7wU4npB9phIUyD");
+    const shattering = mustEntryById("7hBNgSsYXUjx0G1C");
+
+    const rules = [
+      ...flyingKick.rules,
+      ...defensiveSpin.rules,
+      ...legSweep.rules,
+      ...shattering.rules,
+    ];
+
+    const noFlurry = pipeline.prepare({
+      actorId: "ucmonk-no-flurry",
+      rulesetVariant: "paizo_1pp",
+      rules,
+      baseRollContext: emptyRollContext(),
+      classes: { unchained_monk: 9 },
+      level: 9,
+      bab: 9,
+      rollOptionToggles: { "self:style-strike:flying-kick": true },
+    });
+    expect(noFlurry.stage3.totals.get("speed:flying-kick") ?? 0).toBe(0);
+
+    const active = pipeline.prepare({
+      actorId: "ucmonk-style",
+      rulesetVariant: "paizo_1pp",
+      rules,
+      baseRollContext: emptyRollContext(["self:mode:flurry"]),
+      classes: { unchained_monk: 9 },
+      level: 9,
+      bab: 9,
+      rollOptionToggles: {
+        "self:style-strike:flying-kick": true,
+        "self:style-strike:defensive-spin": true,
+        "self:style-strike:leg-sweep": true,
+        "self:style-strike:shattering-punch": true,
+      },
+    });
+    expect(active.stage3.totals.get("speed:flying-kick")).toBe(30);
+    // Situational attack:style-strike-hit bonus stays deferred out of base AC and applies at roll time
+    const noHitSpin = evaluateRollContext(active, "defense", []);
+    expect(noHitSpin.modifiers.get("ac-normal") ?? 0).toBe(0);
+    const hitSpin = evaluateRollContext(active, "defense", ["attack:style-strike-hit"]);
+    expect(hitSpin.modifiers.get("ac-normal")).toBe(4);
+    expect(active.stage3.totals.get("attack-bypass-dr-all")).toBe(1);
+    const sweepHit = evaluateRollContext(active, "attack", { event: "on-hit" });
+    expect(sweepHit.actionTriggers.some((t) => t.outcome.kind === "free-maneuver")).toBe(true);
+  });
+
+  it("executes curated Wizard School, Sorcerer Bloodlines, Travel Domain, and compiled Protection Domain grants/bonuses", () => {
+    const divination = mustEntryById("ctFPHquS2GydVoZV");
+    const draconic = mustEntryById("HW0ddoaMHSRjyewo");
+    const arcane = mustEntryById("Y926YHNobEojovx4");
+    const travel = mustEntryById("7a930CN37xb968mP");
+    const protectionDom = mustEntryById("nO0zMK4hEqV4QHwz");
+
+    // Divination School at L5 grants L1 powers only (skips L8 Scrying Adept)
+    const wiz5 = pipeline.prepare({
+      actorId: "wiz-div-5",
+      rulesetVariant: "paizo_1pp",
+      rules: divination.rules,
+      baseRollContext: emptyRollContext(),
+      classes: { wizard: 5 },
+      level: 5,
+      bab: 2,
+    });
+    const wizGranted = wiz5.stage1.grantedItems
+      .filter((g) => g.skippedReason === null)
+      .map((g) => g.uuid);
+    expect(wizGranted).toContain("Compendium.pf1-next.class-abilities.S0CoHzJwn5NlgQU9"); // Forewarned
+    expect(wizGranted).not.toContain("Compendium.pf1-next.class-abilities.ID7tKA56K3gOoWBM"); // Scrying Adept (L8)
+
+    // Draconic Bloodline at L5 grants Claws + Dragon Resistances (skips L9 Breath Weapon)
+    const sor5 = pipeline.prepare({
+      actorId: "sor-dra-5",
+      rulesetVariant: "paizo_1pp",
+      rules: draconic.rules,
+      baseRollContext: emptyRollContext(),
+      classes: { sorcerer: 5 },
+      level: 5,
+      bab: 2,
+    });
+    const sorGranted = sor5.stage1.grantedItems
+      .filter((g) => g.skippedReason === null)
+      .map((g) => g.uuid);
+    expect(sorGranted).toContain("Compendium.pf1-next.class-abilities.CEjHiIRIDWGrJjMX");
+    expect(sorGranted).toContain("Compendium.pf1-next.class-abilities.zRjCUXkADqaG0hXj");
+    expect(sorGranted).not.toContain("Compendium.pf1-next.class-abilities.VH05vtasBdGaUaju");
+
+    // Arcane Bloodline at L3 grants Arcane Bond + Metamagic Adept
+    const arc3 = pipeline.prepare({
+      actorId: "sor-arc-3",
+      rulesetVariant: "paizo_1pp",
+      rules: arcane.rules,
+      baseRollContext: emptyRollContext(),
+      classes: { sorcerer: 3 },
+      level: 3,
+      bab: 1,
+    });
+    expect(arc3.stage1.grantedItems.filter((g) => g.skippedReason === null).length).toBe(2);
+
+    // Travel Domain gives +10 land speed + Agile Feet (skips L8 Dimensional Hop at L5)
+    const clerTravel = pipeline.prepare({
+      actorId: "cleric-travel-5",
+      rulesetVariant: "paizo_1pp",
+      rules: travel.rules,
+      baseRollContext: emptyRollContext(),
+      classes: { cleric: 5 },
+      level: 5,
+      bab: 3,
+    });
+    expect(clerTravel.stage3.totals.get("speed:land")).toBe(10);
+    const travelGranted = clerTravel.stage1.grantedItems
+      .filter((g) => g.skippedReason === null)
+      .map((g) => g.uuid);
+    expect(travelGranted).toContain("Compendium.pf1-next.class-abilities.Rjh7zvCZr2BEgioo");
+    expect(travelGranted).not.toContain("Compendium.pf1-next.class-abilities.fkjS3pJidUdLWsFF");
+
+    // Compiled Protection Domain (structured YAML change + supplement links) gives +2 resistance to all saves at L5 and does NOT stack with Cloak of Resistance +2
+    expect(protectionDom.source).toBe("compiled");
+    const clerProt = pipeline.prepare({
+      actorId: "cleric-prot-5",
+      rulesetVariant: "paizo_1pp",
+      rules: [
+        ...protectionDom.rules,
+        {
+          key: "FlatModifier",
+          id: "cloak-of-res-2",
+          label: "Cloak of Resistance +2",
+          sourceTag: "item:cloak-of-resistance",
+          selector: "all-saves",
+          value: 2,
+          bonusType: "resistance",
+        },
+      ],
+      baseRollContext: emptyRollContext(),
+      baseSaves: { fort: 4, ref: 1, will: 4 },
+      classes: { cleric: 5 },
+      level: 5,
+      bab: 3,
+    });
+    expect(clerProt.stage4.derived.saves.fort).toBe(6); // 4 + max(2, 2) = 6, NOT 8
+    expect(clerProt.stage4.derived.saves.will).toBe(6);
+
+    // CA-C6-02: Fey Bloodline grants Laughing Touch at L1 and Woodland Stride at L3 (CRB p. 76)
+    const fey = mustEntryById("VZ2jTGlF8JwmvJfz");
+    const fey1 = pipeline.prepare({
+      actorId: "sor-fey-1",
+      rulesetVariant: "paizo_1pp",
+      rules: fey.rules,
+      baseRollContext: emptyRollContext(),
+      classes: { sorcerer: 1 },
+      level: 1,
+      bab: 0,
+    }).stage1.grantedItems.filter((g) => g.skippedReason === null).map((g) => g.uuid);
+    expect(fey1).toContain("Compendium.pf1-next.class-abilities.rmvMcgMGQT2fzoQf");
+    expect(fey1).not.toContain("Compendium.pf1-next.class-abilities.5iXq1igb1Cq0qobT");
+
+    const fey3 = pipeline.prepare({
+      actorId: "sor-fey-3",
+      rulesetVariant: "paizo_1pp",
+      rules: fey.rules,
+      baseRollContext: emptyRollContext(),
+      classes: { sorcerer: 3 },
+      level: 3,
+      bab: 1,
+    }).stage1.grantedItems.filter((g) => g.skippedReason === null).map((g) => g.uuid);
+    expect(fey3).toContain("Compendium.pf1-next.class-abilities.rmvMcgMGQT2fzoQf");
+    expect(fey3).toContain("Compendium.pf1-next.class-abilities.5iXq1igb1Cq0qobT");
+
+    // CA-C6-01: Structural containers (abilityType: null) survive AMF while (Su) abilities like Judgment: Destruction are suppressed
+    const destruction = mustEntryById("LaSR2WkVuqgG1C6L");
+    const inAmf = pipeline.prepare({
+      actorId: "amf-check",
+      rulesetVariant: "paizo_1pp",
+      items: [
+        { id: travel.id, name: travel.name, abilityType: travel.abilityType ?? undefined, rules: travel.rules },
+        { id: draconic.id, name: draconic.name, abilityType: draconic.abilityType ?? undefined, rules: draconic.rules },
+        { id: destruction.id, name: destruction.name, abilityType: destruction.abilityType ?? undefined, rules: destruction.rules },
+      ],
+      rules: [],
+      baseRollContext: emptyRollContext(),
+      classes: { cleric: 5, sorcerer: 5, inquisitor: 6 },
+      level: 16,
+      bab: 10,
+      inAntimagicField: true,
+      rollOptionToggles: { "self:judgment:destruction": true },
+    });
+    expect(inAmf.stage3.totals.get("speed:land")).toBe(10);
+    const amfGranted = inAmf.stage1.grantedItems
+      .filter((g) => g.skippedReason === null)
+      .map((g) => g.uuid);
+    expect(amfGranted).toContain("Compendium.pf1-next.class-abilities.zRjCUXkADqaG0hXj"); // Dragon Resistances (Ex)
+    expect(amfGranted).toContain("Compendium.pf1-next.class-abilities.Rjh7zvCZr2BEgioo"); // Travel Agile Feet
+    expect(inAmf.stage3.totals.get("melee-damage") ?? 0).toBe(0); // Judgment: Destruction (Su) suppressed in AMF
   });
 });

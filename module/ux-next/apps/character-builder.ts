@@ -88,6 +88,15 @@ import {
 } from "../../rules/elements/archetype-replace";
 import { evaluateChoiceSet, type EvaluatedChoiceSet } from "../../rules/elements/choice-set";
 import type { ActorItemInput, ActorPipelineInput } from "../../rules/pipeline";
+import {
+  evaluateAlternateRacialTraits,
+  evaluateCharacterTraits,
+  type CharacterTraitRuleLike,
+  type CompiledRaceEntry,
+  type EvaluateAlternateRacialTraitsResult,
+  type EvaluateCharacterTraitsResult,
+  type RacialTraitRuleLike,
+} from "../../rules/racial-traits-engine";
 
 /* -------------------------------------------------------------------------- */
 /*  ApplicationV2 Metadata & Guided 5-Step Rail                               */
@@ -1776,6 +1785,9 @@ export interface CharacterBuilderState {
   readonly alignment: PF1Alignment;
   readonly raceId: string;
   readonly racialAbilityBonus: AbilityKey | null;
+  readonly selectedAlternateRacialTraitIds?: readonly string[];
+  readonly selectedCharacterTraitIds?: readonly string[];
+  readonly drawbackCount?: number;
   readonly classLevels: Readonly<Record<string, number>>;
   readonly primaryClassTag: string;
   readonly activeArchetypeIds: readonly string[];
@@ -1806,6 +1818,9 @@ export interface CreateCharacterBuilderStateInput {
   readonly alignment?: PF1Alignment;
   readonly raceId?: string;
   readonly racialAbilityBonus?: AbilityKey | null;
+  readonly selectedAlternateRacialTraitIds?: readonly string[];
+  readonly selectedCharacterTraitIds?: readonly string[];
+  readonly drawbackCount?: number;
   readonly primaryClassTag?: string;
   readonly classLevels?: Readonly<Record<string, number>>;
   readonly level?: number;
@@ -2074,6 +2089,12 @@ export interface CharacterBuilderContext {
   readonly racialAbilityChoices: readonly { readonly key: AbilityKey; readonly label: string; readonly active: boolean }[];
   readonly alternateRacialTraits: readonly CompiledRacialTraitRuleEntry[];
   readonly hasAlternateRacialTraits: boolean;
+  readonly compiledRace: CompiledRaceEntry | null;
+  readonly selectedAlternateRacialTraitIds: readonly string[];
+  readonly selectedCharacterTraitIds: readonly string[];
+  readonly drawbackCount: number;
+  readonly artValidation: EvaluateAlternateRacialTraitsResult;
+  readonly characterTraitValidation: EvaluateCharacterTraitsResult;
   readonly role: BenchpressingRole;
   readonly roleLabel: string;
   readonly roles: readonly { readonly id: BenchpressingRole; readonly label: string; readonly active: boolean }[];
@@ -4245,6 +4266,12 @@ export function createCharacterBuilderState(
     raceId: race.id,
     racialAbilityBonus:
       race.flexibleBonusCount > 0 ? (input.racialAbilityBonus ?? "str") : null,
+    selectedAlternateRacialTraitIds: [...(input.selectedAlternateRacialTraitIds ?? [])],
+    selectedCharacterTraitIds: [...(input.selectedCharacterTraitIds ?? [])],
+    drawbackCount:
+      typeof input.drawbackCount === "number" && Number.isFinite(input.drawbackCount)
+        ? Math.max(0, Math.floor(input.drawbackCount))
+        : 0,
     classLevels: initialClassLevels,
     primaryClassTag,
     activeArchetypeIds: [...(input.activeArchetypeIds ?? [])],
@@ -4314,6 +4341,7 @@ export function selectRace(
   options?: { readonly flexibleAbility?: AbilityKey | null },
 ): CharacterBuilderState {
   const race = resolveRaceDef(raceId);
+  const raceChanged = race.id !== state.raceId;
   const nextFlexible =
     race.flexibleBonusCount > 0
       ? (options?.flexibleAbility ?? state.racialAbilityBonus ?? "str")
@@ -4323,12 +4351,88 @@ export function selectRace(
     ...state,
     raceId: race.id,
     racialAbilityBonus: nextFlexible,
+    selectedAlternateRacialTraitIds: raceChanged
+      ? []
+      : [...(state.selectedAlternateRacialTraitIds ?? [])],
     lastFeedback: {
       kind: "accepted",
       code: "race-selected",
       message: `Selected race ${race.name}.`,
       reasons: [],
     },
+  };
+}
+
+export function toggleAlternateRacialTrait(
+  state: CharacterBuilderState,
+  traitId: string,
+): CharacterBuilderState {
+  const trimmed = traitId.trim();
+  if (!trimmed) return state;
+  const current = state.selectedAlternateRacialTraitIds ?? [];
+  const exists = current.includes(trimmed);
+  return {
+    ...state,
+    selectedAlternateRacialTraitIds: exists
+      ? current.filter((id) => id !== trimmed)
+      : [...current, trimmed],
+  };
+}
+
+export function setSelectedAlternateRacialTraits(
+  state: CharacterBuilderState,
+  traitIds: readonly string[],
+): CharacterBuilderState {
+  const cleaned: string[] = [];
+  for (const id of traitIds) {
+    const trimmed = id.trim();
+    if (trimmed) cleaned.push(trimmed);
+  }
+  return {
+    ...state,
+    selectedAlternateRacialTraitIds: cleaned,
+  };
+}
+
+export function toggleCharacterTrait(
+  state: CharacterBuilderState,
+  traitId: string,
+): CharacterBuilderState {
+  const trimmed = traitId.trim();
+  if (!trimmed) return state;
+  const current = state.selectedCharacterTraitIds ?? [];
+  const exists = current.includes(trimmed);
+  return {
+    ...state,
+    selectedCharacterTraitIds: exists
+      ? current.filter((id) => id !== trimmed)
+      : [...current, trimmed],
+  };
+}
+
+export function setSelectedCharacterTraits(
+  state: CharacterBuilderState,
+  traitIds: readonly string[],
+): CharacterBuilderState {
+  const cleaned: string[] = [];
+  for (const id of traitIds) {
+    const trimmed = id.trim();
+    if (trimmed) cleaned.push(trimmed);
+  }
+  return {
+    ...state,
+    selectedCharacterTraitIds: cleaned,
+  };
+}
+
+export function setDrawbackCount(
+  state: CharacterBuilderState,
+  count: number,
+): CharacterBuilderState {
+  const safeCount = Number.isFinite(count) ? Math.max(0, Math.floor(count)) : 0;
+  return {
+    ...state,
+    drawbackCount: safeCount,
   };
 }
 
@@ -5447,6 +5551,101 @@ export function prepareCharacterBuilderContext(
     }
   }
 
+  const alternateRacialTraits = index.getCompiledRacialTraitsForRace(race.slug);
+  const compiledRace = index.getCompiledRace(race.slug) ?? null;
+  const selectedAlternateRacialTraitIds = state.selectedAlternateRacialTraitIds ?? [];
+  const selectedCharacterTraitIds = state.selectedCharacterTraitIds ?? [];
+  const drawbackCount = state.drawbackCount ?? 0;
+
+  // Wave C6: Evaluate Alternate Racial Traits (fail closed on unknown/wrong-race/conflicting ARTs)
+  const raceArtById = new Map<string, CompiledRacialTraitRuleEntry>();
+  for (const rt of alternateRacialTraits) {
+    raceArtById.set(rt.traitId.toLowerCase(), rt);
+  }
+  const resolvedSelectedArts: RacialTraitRuleLike[] = [];
+  const unknownArtInvalidEntries: { readonly traitId: string; readonly reason: string }[] = [];
+  const unknownArtReasons: string[] = [];
+  for (const rawId of selectedAlternateRacialTraitIds) {
+    const id = rawId.trim();
+    if (!id) continue;
+    const fromRace = raceArtById.get(id.toLowerCase());
+    if (fromRace) {
+      resolvedSelectedArts.push(fromRace);
+      continue;
+    }
+    const fallback = index.getCompiledTraitEntry(id);
+    if (fallback && "raceSlug" in fallback) {
+      resolvedSelectedArts.push(fallback);
+      continue;
+    }
+    const msg = `Unknown alternate racial trait selection: ${id}.`;
+    unknownArtInvalidEntries.push({ traitId: id, reason: msg });
+    unknownArtReasons.push(msg);
+  }
+  const baseArtEval = evaluateAlternateRacialTraits({
+    raceSlug: race.slug,
+    baseRacialTraits: race.baseTraits,
+    selectedArts: resolvedSelectedArts,
+  });
+  const artValidation: EvaluateAlternateRacialTraitsResult = unknownArtReasons.length > 0
+    ? {
+        ...baseArtEval,
+        legal: false,
+        invalidArts: [...baseArtEval.invalidArts, ...unknownArtInvalidEntries],
+        reasons: [...baseArtEval.reasons, ...unknownArtReasons],
+      }
+    : baseArtEval;
+  if (selectedAlternateRacialTraitIds.length > 0 && !artValidation.legal) {
+    for (const reason of artValidation.reasons) {
+      blockingReasons.push(reason);
+    }
+  }
+
+  // Wave C6: Evaluate Character Traits budget & APG p. 326 category stacking (fail closed on unknown IDs)
+  const hasAdditionalTraitsFeat = state.selectedFeats.some((sf) => {
+    const normId = normalizeFeatId(sf.featId);
+    return normId === "feat:additional_traits" || normId === "additional_traits" || normId === "additional-traits";
+  });
+  const resolvedSelectedTraits: CharacterTraitRuleLike[] = [];
+  const unknownCharTraitIds: string[] = [];
+  const unknownCharTraitReasons: string[] = [];
+  for (const rawId of selectedCharacterTraitIds) {
+    const id = rawId.trim();
+    if (!id) continue;
+    const found = index.getCompiledTraitEntry(id);
+    if (found && "category" in found) {
+      resolvedSelectedTraits.push(found);
+      continue;
+    }
+    unknownCharTraitIds.push(id);
+    unknownCharTraitReasons.push(`Unknown character trait selection: ${id}.`);
+  }
+  const baseTraitEval = evaluateCharacterTraits({
+    selectedTraits: resolvedSelectedTraits,
+    hasAdditionalTraitsFeat,
+    drawbackCount,
+  });
+  const effectiveTraitUsed = selectedCharacterTraitIds.filter((id) => id.trim().length > 0).length;
+  const traitBudgetReasons =
+    unknownCharTraitReasons.length > 0 && effectiveTraitUsed > baseTraitEval.budget && baseTraitEval.used <= baseTraitEval.budget
+      ? [`Trait budget exceeded: selected ${effectiveTraitUsed} trait(s), budget is ${baseTraitEval.budget}.`]
+      : [];
+  const characterTraitValidation: EvaluateCharacterTraitsResult = unknownCharTraitReasons.length > 0
+    ? {
+        ...baseTraitEval,
+        legal: false,
+        used: effectiveTraitUsed,
+        remaining: baseTraitEval.budget - effectiveTraitUsed,
+        unknownCategoryTraitIds: [...baseTraitEval.unknownCategoryTraitIds, ...unknownCharTraitIds],
+        reasons: [...baseTraitEval.reasons, ...unknownCharTraitReasons, ...traitBudgetReasons],
+      }
+    : baseTraitEval;
+  if (!characterTraitValidation.legal) {
+    for (const reason of characterTraitValidation.reasons) {
+      blockingReasons.push(reason);
+    }
+  }
+
   const dedupedBlockingReasons = [...new Set(blockingReasons)];
   const dedupedWarnings = [...new Set(warnings)];
 
@@ -5460,11 +5659,10 @@ export function prepareCharacterBuilderContext(
     active: step.id === state.activeStep,
     completed: idx < activeStepIdx,
     hasWarning:
+      (step.id === "identity-race" && (!artValidation.legal || !characterTraitValidation.legal)) ||
       (step.id === "class-archetypes" && archInfo.allConflicts.length > 0) ||
       (step.id === "feats-choices" && (unresolvedChoiceSetCount > 0 || benchPanel.hasDefenseImbalance)),
   }));
-
-  const alternateRacialTraits = index.getCompiledRacialTraitsForRace(race.slug);
 
   return {
     template: CHARACTER_BUILDER_TEMPLATE,
@@ -5513,6 +5711,12 @@ export function prepareCharacterBuilderContext(
     })),
     alternateRacialTraits,
     hasAlternateRacialTraits: alternateRacialTraits.length > 0,
+    compiledRace,
+    selectedAlternateRacialTraitIds,
+    selectedCharacterTraitIds,
+    drawbackCount,
+    artValidation,
+    characterTraitValidation,
     role: derived.role,
     roleLabel: ROLE_LABELS[derived.role],
     roles: BENCHPRESSING_ROLES.map((r) => ({

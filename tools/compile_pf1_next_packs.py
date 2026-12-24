@@ -27,6 +27,7 @@ Provenance: `original_book_verified: false` on all generated records.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import math
@@ -5696,15 +5697,17 @@ def apply_curated_overrides(
 def write_compact_json(path: Path, data: Any) -> int:
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-    path.write_text(text + "\n", encoding="utf-8")
-    return len(text) + 1
+    raw = (text + "\n").encode("utf-8")
+    path.write_bytes(raw)
+    return len(raw)
 
 
 def write_pretty_json(path: Path, data: Any) -> int:
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(data, ensure_ascii=False, indent=2)
-    path.write_text(text + "\n", encoding="utf-8")
-    return len(text) + 1
+    raw = (text + "\n").encode("utf-8")
+    path.write_bytes(raw)
+    return len(raw)
 
 
 def compile_all(
@@ -5831,7 +5834,13 @@ def compile_all(
         "totalYamlFiles": class_abilities_pack["totalYamlFiles"],
         "folderDocsSkipped": class_abilities_pack["folderDocsSkipped"],
         "totalScanned": class_abilities_pack["totalScanned"],
+        "subfolderYamlFiles": class_abilities_pack["subfolderYamlFiles"],
+        "subfolderFolderDocsSkipped": class_abilities_pack["subfolderFolderDocsSkipped"],
+        "subfolderScanned": class_abilities_pack["subfolderScanned"],
+        "subfolderCount": class_abilities_pack["subfolderCount"],
         "compiledCount": class_abilities_pack["compiledCount"],
+        "classAbilitiesCount": class_abilities_pack["compiledCount"],
+        "classAbilitySubfolderCount": class_abilities_pack["subfolderCount"],
         "curatedApplied": class_abilities_pack["curatedApplied"],
         "wasProseOnlyCount": class_abilities_pack["wasProseOnlyCount"],
         "totalRuleElements": class_abilities_pack["totalRuleElements"],
@@ -5934,6 +5943,26 @@ def compile_all(
         + int(monster_counts["monsterAbilities"])
     )
 
+    # Stage 2J: Compile Structured Races Catalog (`compiled_races_catalog.json`)
+    from compile_races_catalog import (
+        DEFAULT_RACES_DIR,
+        compile_catalog as compile_races_catalog,
+    )
+
+    races_fname = "compiled_races_catalog.json"
+    races_out = out_dir / races_fname
+    races_catalog_pack = compile_races_catalog(races_dir=DEFAULT_RACES_DIR)
+    if races_catalog_pack.get("original_book_verified") is not False:
+        raise ValueError("Races catalog root must set original_book_verified: false")
+    races_counts = races_catalog_pack["counts"]
+    if int(races_counts["legacyUuidCount"]) != 0:
+        raise ValueError(
+            f"Races catalog contains {races_counts['legacyUuidCount']} legacy Compendium.pf1. UUID(s)"
+        )
+    races_out.parent.mkdir(parents=True, exist_ok=True)
+    races_rendered = json.dumps(races_catalog_pack, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+    races_out.write_text(races_rendered, encoding="utf-8")
+
     # ------------------------------------------------------------------
     # Stage 5 (pre-gate merge if curated overrides exist)
     # ------------------------------------------------------------------
@@ -5945,6 +5974,12 @@ def compile_all(
     curated_applied += file_applied
     archetypes_cov["totalArchetypes"] = archetypes_pack["totalCount"]
     archetypes_cov["curatedArchetypesApplied"] = curated_arch_count
+    archetypes_cov["delayedFeaturesCompiled"] = sum(
+        1
+        for arch in archetypes_pack["archetypes"]
+        for alt in ((arch.get("rule") or {}).get("alters") or [])
+        if alt.get("delayToLevel") is not None
+    )
 
     # ------------------------------------------------------------------
     # Stage 3: Strict Schema, Formula & UUID Validation Gate
@@ -6025,6 +6060,15 @@ def compile_all(
         if errs:
             invalid_rules.append(f"{monster_fname}:{r.get('sourceTag', r.get('label', '?'))}: {errs}")
 
+    # Validate Stage 2J races catalog through the same Stage 3 gate (0 prose scraping, 0 rules, 0 legacy UUIDs)
+    dangling_pf1_refs.extend(check_dangling_pf1_uuids(races_catalog_pack, races_fname))
+    for r in collect_all_rules_recursive(races_catalog_pack):
+        total_rules_validated += 1
+        global_rule_key_counts[r["key"]] += 1
+        errs = validate_rule_element_py(r)
+        if errs:
+            invalid_rules.append(f"{races_fname}:{r.get('sourceTag', r.get('label', '?'))}: {errs}")
+
     if invalid_rules:
         raise RuntimeError(f"Stage 3 schema gate failed with {len(invalid_rules)} invalid rules: {invalid_rules[:5]}")
     if dangling_pf1_refs:
@@ -6048,6 +6092,7 @@ def compile_all(
     file_sizes[cons_fname] = cons_out.stat().st_size
     file_sizes[csb_fname] = csb_out.stat().st_size
     file_sizes[monster_fname] = monster_out.stat().st_size
+    file_sizes[races_fname] = races_out.stat().st_size
 
     manifest_obj = {
         "schemaVersion": SCHEMA_VERSION,
@@ -6065,6 +6110,8 @@ def compile_all(
             "racialTraitEntries": traits_pack["compiledRacialTraitsCount"],
             "archetypes": archetypes_pack["totalCount"],
             "classAbilities": class_abilities_pack["compiledCount"],
+            "classAbilitiesCount": class_abilities_pack["compiledCount"],
+            "classAbilitySubfolderCount": class_abilities_pack["subfolderCount"],
             "classAbilityCuratedApplied": class_abilities_pack["curatedApplied"],
             "equipmentCatalogEntries": eq_entries_total,
             "curatedEquipmentOverlayRules": eq_overlay_rules_validated,
@@ -6076,6 +6123,10 @@ def compile_all(
             "curatedMonsterTemplates": int(monster_counts["curatedTemplates"]),
             "curatedMonsterAbilities": int(monster_counts["curatedAbilities"]),
             "curatedMonsterOverlayRules": monster_overlay_rules_validated,
+            "racesCatalogCount": int(races_counts["racesCount"]),
+            "coreRacesCount": int(races_counts["coreRacesCount"]),
+            "otherRacesCount": int(races_counts["otherRacesCount"]),
+            "racesStructuredChanges": int(races_counts["totalStructuredChanges"]),
             "eitrFeatsCovered": eitr_pack["totalFeatsCovered"],
             "totalValidatedRuleElements": total_rules_validated,
             "invalidRuleElements": 0,
@@ -6083,7 +6134,10 @@ def compile_all(
             "curatedOverridesApplied": curated_applied,
         },
         "files": {
-            fname: {"bytes": sz}
+            fname: {
+                "bytes": sz,
+                "sha256": hashlib.sha256((out_dir / fname).read_bytes()).hexdigest(),
+            }
             for fname, sz in sorted(file_sizes.items())
         },
     }
@@ -6138,6 +6192,12 @@ def compile_all(
                 "curatedMonsterOverlayRules": monster_overlay_rules_validated,
                 "validationErrors": 0,
             },
+            "racesCatalog": {
+                **races_counts,
+                "racesCatalogCount": int(races_counts["racesCount"]),
+                "racesStructuredChanges": int(races_counts["totalStructuredChanges"]),
+                "validationErrors": 0,
+            },
             "eitr2021": eitr_cov,
         },
         "outputFileSizesBytes": dict(sorted(file_sizes.items())),
@@ -6176,8 +6236,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     print(f"  Primary Backlog (I/F/B) : {dom['itemsFeatsBuffs']['primaryProseOnlyAutomated']}/{dom['itemsFeatsBuffs']['primaryProseOnlyBacklog']} prose-only ({dom['itemsFeatsBuffs']['primaryProseOnlyAutomationPct']}%) | {dom['itemsFeatsBuffs']['overallAutomatedDocs']}/{dom['itemsFeatsBuffs']['totalDocs']} overall ({dom['itemsFeatsBuffs']['overallAutomationPct']}%)")
     print(f"  Traits / Racial Traits  : {dom['traitsAndRacialTraits']['compiledTraits']} traits ({dom['traitsAndRacialTraits']['traitsAutomationPct']}%) | {dom['traitsAndRacialTraits']['compiledRacialTraits']} racial traits ({dom['traitsAndRacialTraits']['racialTraitsAutomationPct']}%)")
     print(f"  Archetypes              : {dom['archetypes']['totalArchetypes']} compiled ({dom['archetypes']['delayedFeaturesCompiled']} delayed features)")
-    print(f"  Class Abilities         : {dom['classAbilities']['compiledCount']} compiled ({dom['classAbilities']['curatedApplied']} curated, {dom['classAbilities']['totalRuleElements']} rules)")
+    print(f"  Class Abilities         : {dom['classAbilities']['compiledCount']} compiled ({dom['classAbilities']['subfolderCount']} subfolder, {dom['classAbilities']['curatedApplied']} curated, {dom['classAbilities']['totalRuleElements']} rules)")
     print(f"  Monster Catalog         : {dom['monsterCatalog']['monsterCatalogEntries']} compiled ({dom['monsterCatalog']['curatedMonsterTemplates']} curated templates, {dom['monsterCatalog']['curatedMonsterAbilities']} curated abilities, {dom['monsterCatalog']['curatedMonsterOverlayRules']} rules)")
+    print(f"  Races Catalog           : {dom['racesCatalog']['racesCatalogCount']} compiled ({dom['racesCatalog']['coreRacesCount']} core, {dom['racesCatalog']['otherRacesCount']} other, {dom['racesCatalog']['racesStructuredChanges']} structured changes)")
     print(f"  EitR 2021 Overrides     : {dom['eitr2021']['totalFeatsCovered']} feats ({dom['eitr2021']['weaponGroupUpgradesCount']} weapon-group upgrades, {dom['eitr2021']['removedFeatsCount']} removed)")
     print(f"  Validated Rule Elements : {report['validationGate']['totalRuleElementsValidated']} (0 invalid, 0 dangling pf1 UUIDs)")
     print(f"  Semantic Parity Checks  : {report['semanticParityGate']['passed']}/{report['semanticParityGate']['total']} passed")

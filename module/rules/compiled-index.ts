@@ -31,6 +31,24 @@ import {
   type FeatDefinition,
   type PrerequisiteClause,
 } from "../engine/prerequisite-dag";
+import {
+  normalizeRaceSlug,
+  type CompiledRaceEnergyResistance,
+  type CompiledRaceEntry,
+  type CompiledRaceSenses,
+  type CompiledRaceSource,
+  type CompiledRacesCatalogCounts,
+  type CompiledRacesCatalogPack,
+} from "./racial-traits-engine";
+
+export type {
+  CompiledRaceEnergyResistance,
+  CompiledRaceEntry,
+  CompiledRaceSenses,
+  CompiledRaceSource,
+  CompiledRacesCatalogCounts,
+  CompiledRacesCatalogPack,
+};
 
 /* -------------------------------------------------------------------------- */
 /*  Compiled Pack Filenames & JSON Contracts                                  */
@@ -47,6 +65,7 @@ export const COMPILED_PACK_FILENAMES = Object.freeze({
   curatedConsumables: "curated_consumables.json",
   curatedSpellBuffs: "curated_spell_buffs.json",
   monsterCatalog: "compiled_monster_catalog.json",
+  racesCatalog: "compiled_races_catalog.json",
   eitrOverrides: "eitr_2021_overrides.json",
   manifest: "manifest.json",
 } as const);
@@ -288,7 +307,7 @@ export interface CompiledOverridesManifest {
   readonly irTotalRecords: number;
   readonly original_book_verified: false;
   readonly counts: Readonly<Record<string, number>>;
-  readonly files: Readonly<Record<string, { readonly bytes: number }>>;
+  readonly files: Readonly<Record<string, { readonly bytes: number; readonly sha256?: string }>>;
 }
 
 export interface CompiledEquipmentMaterialRef {
@@ -455,6 +474,7 @@ export interface CompiledRuleIndexBundle {
   readonly curatedConsumables?: CuratedConsumablesPack;
   readonly curatedSpellBuffs?: CuratedSpellBuffsPack;
   readonly monsterCatalog?: CompiledMonsterCatalogPack;
+  readonly racesCatalog?: CompiledRacesCatalogPack;
   readonly eitrOverrides?: CompiledEitrOverridesManifest;
   readonly manifest?: CompiledOverridesManifest;
 }
@@ -478,6 +498,7 @@ export interface CompiledRuleIndexStats {
   readonly curatedSpellBuffCount: number;
   readonly monsterCatalogCount: number;
   readonly curatedMonsterOverlayCount: number;
+  readonly racesCatalogCount: number;
   readonly eitrFeatsCovered: number;
   readonly original_book_verified: false;
 }
@@ -633,6 +654,12 @@ export class CompiledRuleIndex {
   private readonly curatedMonsterOverlayByTag = new Map<string, CuratedMonsterOverlayEntry>();
   private readonly curatedMonsterOverlayByNormName = new Map<string, CuratedMonsterOverlayEntry>();
   private readonly curatedMonsterOverlayByUuid = new Map<string, CuratedMonsterOverlayEntry>();
+
+  private readonly allRaces: readonly CompiledRaceEntry[];
+  private readonly raceById = new Map<string, CompiledRaceEntry>();
+  private readonly raceBySlug = new Map<string, CompiledRaceEntry>();
+  private readonly raceByNormName = new Map<string, CompiledRaceEntry>();
+  private readonly raceByUuid = new Map<string, CompiledRaceEntry>();
 
   private readonly eitrRemovedSet = new Set<string>();
   private readonly eitrWeaponGroupByFeatId = new Map<string, CompiledEitrWeaponGroupUpgrade>();
@@ -946,6 +973,32 @@ export class CompiledRuleIndex {
     }
     this.allCuratedMonsterOverlays = monsterOverlayList;
 
+    // 5G. Index Races Catalog (80 races, zero prose scraping)
+    this.allRaces = bundle.racesCatalog?.races ?? [];
+    for (let i = 0; i < this.allRaces.length; i += 1) {
+      const race = this.allRaces[i]!;
+      this.raceById.set(normalizeEntityId(race.id), race);
+      const slugKey = normalizeRaceSlug(race.slug);
+      if (slugKey && !this.raceBySlug.has(slugKey)) {
+        this.raceBySlug.set(slugKey, race);
+      }
+      const nameSlugKey = normalizeRaceSlug(race.name);
+      if (nameSlugKey && !this.raceBySlug.has(nameSlugKey)) {
+        this.raceBySlug.set(nameSlugKey, race);
+      }
+      const nn = normalizeLookupName(race.name);
+      if (nn && !this.raceByNormName.has(nn)) {
+        this.raceByNormName.set(nn, race);
+      }
+      if (race.uuid) {
+        for (const alias of expandCompendiumUuidAliases(race.uuid)) {
+          if (!this.raceByUuid.has(alias)) {
+            this.raceByUuid.set(alias, race);
+          }
+        }
+      }
+    }
+
     // 6. Index EitR 2021 Overrides
     if (this.eitrOverrides) {
       for (const rem of this.eitrOverrides.removedFeats) {
@@ -975,6 +1028,7 @@ export class CompiledRuleIndex {
       curatedSpellBuffCount: this.allCuratedSpellBuffs.length,
       monsterCatalogCount: this.allMonsterEntries.length,
       curatedMonsterOverlayCount: this.allCuratedMonsterOverlays.length,
+      racesCatalogCount: this.allRaces.length,
       eitrFeatsCovered: this.eitrOverrides?.totalFeatsCovered ?? 0,
       original_book_verified: false,
     };
@@ -1167,6 +1221,26 @@ export class CompiledRuleIndex {
     return this.allCuratedMonsterOverlays;
   }
 
+  getCompiledRace(idOrSlugOrNameOrUuid: string): CompiledRaceEntry | undefined {
+    if (!idOrSlugOrNameOrUuid || !idOrSlugOrNameOrUuid.trim()) return undefined;
+    const raw = idOrSlugOrNameOrUuid.trim();
+    if (raw.startsWith("Compendium.")) {
+      return this.raceByUuid.get(normalizeUuidKey(raw));
+    }
+    const byId = this.raceById.get(normalizeEntityId(raw));
+    if (byId) return byId;
+    const slugKey = normalizeRaceSlug(raw);
+    if (slugKey) {
+      const bySlug = this.raceBySlug.get(slugKey);
+      if (bySlug) return bySlug;
+    }
+    return this.raceByNormName.get(normalizeLookupName(raw));
+  }
+
+  getAllCompiledRaces(): readonly CompiledRaceEntry[] {
+    return this.allRaces;
+  }
+
   getCompiledItemEntry(idOrNameOrUuid: string): CompiledItemRuleEntry | undefined {
     if (!idOrNameOrUuid || !idOrNameOrUuid.trim()) return undefined;
     const raw = idOrNameOrUuid.trim();
@@ -1255,6 +1329,7 @@ export async function loadCompiledRuleIndex(
     curatedConsumables,
     curatedSpellBuffs,
     monsterCatalog,
+    racesCatalog,
     eitrOverrides,
     manifest,
   ] = await Promise.all([
@@ -1278,6 +1353,9 @@ export async function loadCompiledRuleIndex(
     Promise.resolve()
       .then(() => loader(COMPILED_PACK_FILENAMES.monsterCatalog))
       .catch(() => undefined),
+    Promise.resolve()
+      .then(() => loader(COMPILED_PACK_FILENAMES.racesCatalog))
+      .catch(() => undefined),
     loader(COMPILED_PACK_FILENAMES.eitrOverrides),
     loader(COMPILED_PACK_FILENAMES.manifest),
   ]);
@@ -1293,6 +1371,7 @@ export async function loadCompiledRuleIndex(
     ...(curatedConsumables !== undefined ? { curatedConsumables: curatedConsumables as CuratedConsumablesPack } : {}),
     ...(curatedSpellBuffs !== undefined ? { curatedSpellBuffs: curatedSpellBuffs as CuratedSpellBuffsPack } : {}),
     ...(monsterCatalog !== undefined ? { monsterCatalog: monsterCatalog as CompiledMonsterCatalogPack } : {}),
+    ...(racesCatalog !== undefined ? { racesCatalog: racesCatalog as CompiledRacesCatalogPack } : {}),
     eitrOverrides: eitrOverrides as CompiledEitrOverridesManifest,
     manifest: manifest as CompiledOverridesManifest,
   });
@@ -1493,6 +1572,19 @@ export function getAllCuratedMonsterOverlays(
   index: CompiledRuleIndex = defaultCompiledRuleIndex,
 ): readonly CuratedMonsterOverlayEntry[] {
   return index.getAllCuratedMonsterOverlays();
+}
+
+export function getCompiledRace(
+  idOrSlugOrNameOrUuid: string,
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): CompiledRaceEntry | undefined {
+  return index.getCompiledRace(idOrSlugOrNameOrUuid);
+}
+
+export function getAllCompiledRaces(
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): readonly CompiledRaceEntry[] {
+  return index.getAllCompiledRaces();
 }
 
 export function getCompiledItemRules(

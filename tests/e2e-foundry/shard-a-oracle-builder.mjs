@@ -60,7 +60,7 @@ export async function runShardA(port = 30101) {
           }
         }
 
-        // Verify Step 2 shows real compiled archetypes (67 loaded from next-overrides)
+        // Verify Step 2 shows real compiled archetypes (125 loaded from next-overrides)
         const step2Btn = builder.element.querySelector('[data-action="setBuilderStep"][data-step="class-archetypes"]');
         if (step2Btn) {
           step2Btn.click();

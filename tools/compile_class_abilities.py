@@ -1,14 +1,23 @@
 #!/usr/bin/env python3
 """
-PF1e-Next Class Abilities Deterministic Compiler (Content Wave C1).
+PF1e-Next Class Abilities Deterministic Compiler (Content Wave C1 + Wave C6).
 
-Parses ALL YAML documents in `packs/class-abilities/*.yaml` (3,999 files:
-3,988 item documents + 11 folder documents) using pure Python 3 stdlib,
-lifts structured `system.changes`, `system.uses`, and `system.actions` plus
-conservative, high-precision prose rules, merges `curated_class_abilities.json`
-on top, validates every emitted Rule Element against the canonical 14-element
-PF1e-Next schema, rewrites any legacy `Compendium.pf1.` references, and writes
-byte-deterministic `packs/next-overrides/compiled_class_abilities.json`.
+Recursively parses ALL YAML documents in `packs/class-abilities/**/*.yaml`
+(4,714 files: 4,673 item documents + 41 folder documents, including all 715
+subfolder YAML files) using pure Python 3 stdlib.
+
+- Top-level docs: lifts structured `system.changes`, `system.uses`, and
+  `system.actions` plus conservative, high-precision prose rules.
+- Subfolder docs (`path.parent != packs_dir`): strictly lifts structured YAML
+  fields (`system.changes`, `system.links.supplements` -> `GrantItem` for
+  verified `class-abilities`/`feats` targets only, `system.uses` /
+  `system.actions` -> toggleable `RollOption`) + curated overlays ONLY. Zero
+  speculative prose scraping is performed on subfolder docs.
+
+Merges `curated_class_abilities.json` on top, validates every emitted Rule
+Element against the canonical 14-element PF1e-Next schema, rewrites any legacy
+`Compendium.pf1.` references, and writes byte-deterministic
+`packs/next-overrides/compiled_class_abilities.json`.
 
 Provenance: `original_book_verified: false` on all emitted records.
 """
@@ -602,6 +611,46 @@ def extract_uses_meta(txt: str) -> Dict[str, str]:
         mf = mf_m.group(1).strip().strip("'\"")
         if mf and mf not in ("null", "~"):
             out["maxFormula"] = mf
+    return out
+
+
+def extract_supplement_links(txt: str) -> List[Dict[str, Any]]:
+    """Extract structured `system.links.supplements` references (class-abilities/feats only)."""
+    m = re.search(r"(?m)^  links:\n", txt)
+    if not m:
+        return []
+    rest = txt[m.end() :]
+    m_end = re.search(r"(?m)^  [a-zA-Z_]|^[a-zA-Z_]", rest)
+    links_block = rest[: m_end.start()] if m_end else rest
+    m_sup = re.search(r"(?m)^    supplements:\n((?:      .*\n?)+)", links_block)
+    if not m_sup:
+        return []
+    sup_block = m_sup.group(1)
+    out: List[Dict[str, Any]] = []
+    seen: Set[str] = set()
+    for chunk in re.split(r"(?m)^      - ", sup_block):
+        if not chunk.strip():
+            continue
+        uuid_m = re.search(r"uuid:\s*([^\n]+)", chunk)
+        if not uuid_m:
+            continue
+        raw_uuid = uuid_m.group(1).strip().strip("'\"")
+        pm = re.match(r"^Compendium\.pf1\.(class-abilities|feats)\.Item\.([A-Za-z0-9]+)$", raw_uuid)
+        if not pm:
+            # Skip buffs and any non-class-ability/non-feat link targets
+            continue
+        pack_name, target_id = pm.group(1), pm.group(2)
+        if raw_uuid in seen:
+            continue
+        seen.add(raw_uuid)
+        lvl_m = re.search(r"level:\s*(\d+)", chunk)
+        min_level = int(lvl_m.group(1)) if lvl_m and int(lvl_m.group(1)) >= 1 else 1
+        out.append({
+            "pack": pack_name,
+            "targetId": target_id,
+            "uuid": rewrite_legacy_uuid(raw_uuid),
+            "minLevel": min_level,
+        })
     return out
 
 
@@ -1627,6 +1676,7 @@ def compile_class_abilities(
     out_path: Path = DEFAULT_OUT_PATH,
 ) -> Dict[str, Any]:
     feats_by_name = index_core_feats(feats_dir)
+    valid_feat_ids: Set[str] = {fid for fid, _ in feats_by_name.values()}
 
     curated_map: Dict[str, Dict[str, Any]] = {}
     if curated_path.exists():
@@ -1635,28 +1685,48 @@ def compile_class_abilities(
             cid = entry["id"]
             curated_map[cid] = entry
 
-    yaml_files = sorted(packs_dir.glob("*.yaml"))
+    yaml_files = sorted(packs_dir.rglob("*.yaml"))
     folder_docs_skipped = 0
     total_scanned = 0
     curated_applied = 0
     was_prose_only_count = 0
+    subfolder_yaml_files = 0
+    subfolder_folder_docs_skipped = 0
+    subfolder_scanned = 0
+    subfolder_compiled_count = 0
 
-    entries: List[Dict[str, Any]] = []
+    # Pre-read non-folder docs once so structured GrantItem links can be verified
+    # against the full recursive catalog without a second filesystem pass.
+    parsed_docs: List[Tuple[Path, bool, str, str, str]] = []
     seen_ids: Set[str] = set()
+    id_to_name: Dict[str, str] = {}
 
     for yf in yaml_files:
+        is_subfolder = yf.parent != packs_dir
+        if is_subfolder:
+            subfolder_yaml_files += 1
         txt = yf.read_text(encoding="utf-8")
         key = extract_top_scalar(txt, "_key")
         if key.startswith("!folders!"):
             folder_docs_skipped += 1
+            if is_subfolder:
+                subfolder_folder_docs_skipped += 1
             continue
 
         item_id = extract_top_scalar(txt, "_id")
         name = extract_top_scalar(txt, "name")
         if not item_id or not name:
             continue
-        total_scanned += 1
         seen_ids.add(item_id)
+        id_to_name[item_id] = name
+        parsed_docs.append((yf, is_subfolder, txt, item_id, name))
+
+    entries: List[Dict[str, Any]] = []
+
+    for yf, is_subfolder, txt, item_id, name in parsed_docs:
+        total_scanned += 1
+        if is_subfolder:
+            subfolder_scanned += 1
 
         raw_ab_type = extract_sys_scalar(txt, "abilityType").lower().strip()
         ab_type: Optional[str] = raw_ab_type if raw_ab_type in ("ex", "su", "sp") else None
@@ -1689,14 +1759,17 @@ def compile_class_abilities(
                 "rules": cur_rules,
             })
             curated_applied += 1
+            if is_subfolder:
+                subfolder_compiled_count += 1
             continue
 
-        # Automated lowering: structured changes + prose extractors + activation RollOption
+        # Automated lowering:
+        # - Top-level docs: structured changes + conservative prose extractors + activation RollOption
+        # - Subfolder docs: STRICT structured YAML lifting ONLY (changes + verified supplement GrantItems + activation RollOption)
         primary_class_slug = normalize_class_slug(classes[0]) if classes else ""
         changes = extract_changes(txt)
         actions = extract_actions_meta(txt)
         uses = extract_uses_meta(txt)
-        desc = extract_description_plain(txt)
 
         rules: List[Dict[str, Any]] = []
         covered_targets: Set[str] = set()
@@ -1760,19 +1833,45 @@ def compile_class_abilities(
         toggle_option = toggle_rule["option"] if toggle_rule is not None else None
         has_instant_action = any(a.get("duration") == "inst" for a in actions)
 
-        # Layer B: high-precision prose extraction (gated by toggle_option if activatable)
-        prose_rules = extract_prose_rules(
-            ability_id=item_id,
-            name=name,
-            slug=slug,
-            desc=desc,
-            citation=citation,
-            feats_by_name=feats_by_name,
-            existing_keys_and_targets=covered_targets,
-            toggle_option=toggle_option,
-            has_instant_action=has_instant_action,
-        )
-        rules.extend(prose_rules)
+        prose_rules: List[Dict[str, Any]] = []
+        if is_subfolder:
+            # Layer L (subfolders only): strictly lift verified structured `links.supplements` GrantItems
+            for lnk in extract_supplement_links(txt):
+                tid = lnk["targetId"]
+                pk = lnk["pack"]
+                if pk == "class-abilities" and tid not in seen_ids:
+                    continue
+                if pk == "feats" and tid not in valid_feat_ids:
+                    continue
+                target_label = id_to_name.get(tid, tid) if pk == "class-abilities" else tid
+                g_rule: Dict[str, Any] = {
+                    "key": "GrantItem",
+                    "id": f"{item_id}-lnk-{len(rules)}",
+                    "label": f"{name} ({target_label})",
+                    "sourceTag": f"class-feature:{slug}:grant:{tid}",
+                    "uuid": lnk["uuid"],
+                    "minLevel": lnk["minLevel"],
+                    "onDeleteActions": {"grantee": "detach", "granter": "cascade"},
+                    "citation": citation,
+                }
+                if pk == "feats":
+                    g_rule["trackAsBonusFeat"] = True
+                rules.append(g_rule)
+        else:
+            # Layer B (top-level only): high-precision prose extraction (gated by toggle_option if activatable)
+            desc = extract_description_plain(txt)
+            prose_rules = extract_prose_rules(
+                ability_id=item_id,
+                name=name,
+                slug=slug,
+                desc=desc,
+                citation=citation,
+                feats_by_name=feats_by_name,
+                existing_keys_and_targets=covered_targets,
+                toggle_option=toggle_option,
+                has_instant_action=has_instant_action,
+            )
+            rules.extend(prose_rules)
 
         # Layer C: insert activation / daily-uses RollOption at front
         has_toggle = any(r.get("key") == "RollOption" and r.get("toggleable") for r in rules)
@@ -1790,6 +1889,8 @@ def compile_class_abilities(
 
         if not had_structured_changes and prose_rules:
             was_prose_only_count += 1
+        if is_subfolder:
+            subfolder_compiled_count += 1
 
         entries.append({
             "id": item_id,
@@ -1831,6 +1932,10 @@ def compile_class_abilities(
         "totalYamlFiles": len(yaml_files),
         "folderDocsSkipped": folder_docs_skipped,
         "totalScanned": total_scanned,
+        "subfolderYamlFiles": subfolder_yaml_files,
+        "subfolderFolderDocsSkipped": subfolder_folder_docs_skipped,
+        "subfolderScanned": subfolder_scanned,
+        "subfolderCount": subfolder_compiled_count,
         "compiledCount": len(entries),
         "curatedApplied": curated_applied,
         "wasProseOnlyCount": was_prose_only_count,
@@ -1872,6 +1977,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 "totalYamlFiles": result["totalYamlFiles"],
                 "folderDocsSkipped": result["folderDocsSkipped"],
                 "totalScanned": result["totalScanned"],
+                "subfolderYamlFiles": result["subfolderYamlFiles"],
+                "subfolderFolderDocsSkipped": result["subfolderFolderDocsSkipped"],
+                "subfolderScanned": result["subfolderScanned"],
+                "subfolderCount": result["subfolderCount"],
                 "compiledCount": result["compiledCount"],
                 "curatedApplied": result["curatedApplied"],
                 "wasProseOnlyCount": result["wasProseOnlyCount"],

@@ -5,22 +5,22 @@
   "irTotalRecords": 20484,
   "original_book_verified": false,
   "validationGate": {
-    "totalRuleElementsValidated": 18620,
+    "totalRuleElementsValidated": 19542,
     "invalidRuleElements": 0,
     "danglingLegacyPf1Uuids": 0,
     "ruleElementCountsByKey": {
-      "ActionTrigger": 41,
-      "ArchetypeReplace": 67,
+      "ActionTrigger": 47,
+      "ArchetypeReplace": 125,
       "Aura": 127,
-      "ChoiceSet": 101,
+      "ChoiceSet": 102,
       "CriticalSpec": 31,
       "DamageDice": 161,
-      "FlatModifier": 7412,
-      "GrantItem": 88,
+      "FlatModifier": 7446,
+      "GrantItem": 681,
       "MetamagicModifier": 93,
       "PolymorphForm": 111,
-      "ResistanceDR": 819,
-      "RollOption": 6947,
+      "ResistanceDR": 829,
+      "RollOption": 7167,
       "SpellEffectLink": 2594,
       "StatReplacement": 28
     }
@@ -193,35 +193,41 @@
       "validationErrors": 0
     },
     "archetypes": {
-      "totalArchetypes": 67,
-      "delayedFeaturesCompiled": 1,
+      "totalArchetypes": 125,
+      "delayedFeaturesCompiled": 5,
       "validationErrors": 0,
-      "curatedArchetypesApplied": 26
+      "curatedArchetypesApplied": 84
     },
     "classAbilities": {
-      "totalYamlFiles": 3999,
-      "folderDocsSkipped": 11,
-      "totalScanned": 3988,
-      "compiledCount": 1971,
-      "curatedApplied": 72,
+      "totalYamlFiles": 4714,
+      "folderDocsSkipped": 41,
+      "totalScanned": 4673,
+      "subfolderYamlFiles": 715,
+      "subfolderFolderDocsSkipped": 30,
+      "subfolderScanned": 685,
+      "subfolderCount": 469,
+      "compiledCount": 2440,
+      "classAbilitiesCount": 2440,
+      "classAbilitySubfolderCount": 469,
+      "curatedApplied": 129,
       "wasProseOnlyCount": 356,
-      "totalRuleElements": 2293,
+      "totalRuleElements": 3151,
       "ruleTypeCounts": {
-        "ActionTrigger": 9,
+        "ActionTrigger": 15,
         "Aura": 36,
-        "ChoiceSet": 7,
+        "ChoiceSet": 8,
         "DamageDice": 26,
-        "FlatModifier": 390,
-        "GrantItem": 88,
-        "ResistanceDR": 147,
-        "RollOption": 1582,
+        "FlatModifier": 421,
+        "GrantItem": 681,
+        "ResistanceDR": 157,
+        "RollOption": 1799,
         "StatReplacement": 8
       },
       "byAbilityType": {
-        "ex": 425,
-        "null": 159,
-        "sp": 276,
-        "su": 1111
+        "ex": 460,
+        "null": 370,
+        "sp": 393,
+        "su": 1217
       },
       "validationErrors": 0
     },
@@ -265,6 +271,18 @@
       "curatedMonsterOverlayRules": 162,
       "validationErrors": 0
     },
+    "racesCatalog": {
+      "coreRacesCount": 7,
+      "flexibleAbilityBonusCount": 4,
+      "folderDocsSkipped": 2,
+      "legacyUuidCount": 0,
+      "otherRacesCount": 73,
+      "racesCount": 80,
+      "totalStructuredChanges": 365,
+      "racesCatalogCount": 80,
+      "racesStructuredChanges": 365,
+      "validationErrors": 0
+    },
     "eitr2021": {
       "totalFeatsCovered": 187,
       "universalCombatOptionsCount": 3,
@@ -278,17 +296,18 @@
     }
   },
   "outputFileSizesBytes": {
-    "compiled_archetype_rules.json": 64525,
-    "compiled_class_abilities.json": 2098599,
+    "compiled_archetype_rules.json": 133931,
+    "compiled_class_abilities.json": 2775524,
     "compiled_equipment_catalog.json": 2084531,
     "compiled_feats_prereqs.json": 902305,
-    "compiled_item_rules.json": 2404063,
+    "compiled_item_rules.json": 2404074,
     "compiled_monster_catalog.json": 341856,
-    "compiled_spell_effect_links.json": 1763651,
-    "compiled_trait_rules.json": 1233513,
+    "compiled_races_catalog.json": 94418,
+    "compiled_spell_effect_links.json": 1763659,
+    "compiled_trait_rules.json": 1233543,
     "curated_consumables.json": 77779,
     "curated_spell_buffs.json": 124764,
     "eitr_2021_overrides.json": 41182,
-    "manifest.json": 1755
+    "manifest.json": 3019
   }
 }

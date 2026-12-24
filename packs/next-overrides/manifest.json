@@ -12,9 +12,11 @@
     "itemFeatBuffEntries": 4722,
     "traitEntries": 1524,
     "racialTraitEntries": 1112,
-    "archetypes": 67,
-    "classAbilities": 1971,
-    "classAbilityCuratedApplied": 72,
+    "archetypes": 125,
+    "classAbilities": 2440,
+    "classAbilitiesCount": 2440,
+    "classAbilitySubfolderCount": 469,
+    "classAbilityCuratedApplied": 129,
     "equipmentCatalogEntries": 2260,
     "curatedEquipmentOverlayRules": 65,
     "curatedConsumables": 59,
@@ -25,45 +27,64 @@
     "curatedMonsterTemplates": 22,
     "curatedMonsterAbilities": 40,
     "curatedMonsterOverlayRules": 162,
+    "racesCatalogCount": 80,
+    "coreRacesCount": 7,
+    "otherRacesCount": 73,
+    "racesStructuredChanges": 365,
     "eitrFeatsCovered": 187,
-    "totalValidatedRuleElements": 18620,
+    "totalValidatedRuleElements": 19542,
     "invalidRuleElements": 0,
     "danglingLegacyPf1Uuids": 0,
-    "curatedOverridesApplied": 111
+    "curatedOverridesApplied": 169
   },
   "files": {
     "compiled_archetype_rules.json": {
-      "bytes": 64525
+      "bytes": 133931,
+      "sha256": "7652df21e6d3f99a71353b6739feb59dc371fe3a96a8f8b37ef76accaca3efe7"
     },
     "compiled_class_abilities.json": {
-      "bytes": 2098599
+      "bytes": 2775524,
+      "sha256": "9bc634a876e6cff9234c9f915f68a478d6e921488607db455074d45dfb309ada"
     },
     "compiled_equipment_catalog.json": {
-      "bytes": 2084531
+      "bytes": 2084531,
+      "sha256": "38e37462297859127b6e1dce04e87c199836e08c4e4772404476edb4fdd99120"
     },
     "compiled_feats_prereqs.json": {
-      "bytes": 902305
+      "bytes": 902305,
+      "sha256": "2440c35c9555eb5aea61d52b3a8d4fa383517f017cab1aa619f962bc38fa84e2"
     },
     "compiled_item_rules.json": {
-      "bytes": 2404063
+      "bytes": 2404074,
+      "sha256": "db65c88bc32fd9798d52971fa6f0a8153b6d96831794787d4aa842914a90f9cd"
     },
     "compiled_monster_catalog.json": {
-      "bytes": 341856
+      "bytes": 341856,
+      "sha256": "77cfa5ca6c32631fc08ae9f08832509411ff07544c0aaf7fdf7610b6014c9fdc"
+    },
+    "compiled_races_catalog.json": {
+      "bytes": 94418,
+      "sha256": "8bfa17cdb3fc2fa36cf0a39a7433075abc38bfa0c5c8b3188d135048d0bf14a8"
     },
     "compiled_spell_effect_links.json": {
-      "bytes": 1763651
+      "bytes": 1763659,
+      "sha256": "ddd1163fb7482e36e8d489538bb085da4c68ab1e4ef0fca04d36194256af1928"
     },
     "compiled_trait_rules.json": {
-      "bytes": 1233513
+      "bytes": 1233543,
+      "sha256": "3ab1355a1667c89ccfe0440c0026bb320f40f4c04b16a178f94c12235c303466"
     },
     "curated_consumables.json": {
-      "bytes": 77779
+      "bytes": 77779,
+      "sha256": "5dd9314780ce6a9fc0dd7313de6fe28309c3cd72e8da649dbb2de9300a44dd45"
     },
     "curated_spell_buffs.json": {
-      "bytes": 124764
+      "bytes": 124764,
+      "sha256": "c44b623ba36d771d39227bf0336a0cfe4623d437382f47dc15b0e8649cb13e1b"
     },
     "eitr_2021_overrides.json": {
-      "bytes": 41182
+      "bytes": 41182,
+      "sha256": "52d97894bc5ae68e5ad7b0fdc8f10f047bcf82d55fbe7b67f57218a165f03e96"
     }
   }
 }

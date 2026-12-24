@@ -271,15 +271,25 @@ export async function runShardB(port = 30102) {
 
         // 3D elevation check: elevate Goblin to 25 ft -> 5-ft Longsword is blocked!
         await nearTok.update({ elevation: 25 }, { animate: false });
-        for (let i = 0; i < 20 && Number(nearTok.object?.document?.elevation ?? nearTok.elevation) !== 25; i += 1) {
+        for (let i = 0; i < 30; i += 1) {
+          const placeable = canvas.tokens?.placeables?.find((t) => t.id === nearTok.id);
+          const docElev = Number(placeable?.document?.elevation ?? nearTok.object?.document?.elevation ?? nearTok.elevation);
+          if (placeable && docElev === 25) break;
           await waitMs(40);
         }
+        await waitMs(80);
         const dlgElev = new pf1.applications.actor.AltAttackDialogPF({ actor: hero, strikeId: swordItem.id, mode: "single" });
         await dlgElev.render({ force: true });
+        for (let i = 0; i < 20 && !dlgElev.element; i += 1) {
+          await waitMs(40);
+        }
         await waitMs(80);
         const ctxElev = await dlgElev._prepareContext();
-        assertTrue("spatial.elevation_25ft_blocks_melee", ctxElev.tactical.noMeleeEnemyInReach === true && ctxElev.canRoll === false);
-        const overrideBtn = dlgElev.element.querySelector('[data-action="toggleSituational"][data-field="manualRangeOverride"]');
+        assertTrue(
+          "spatial.elevation_25ft_blocks_melee",
+          ctxElev.tactical.noMeleeEnemyInReach === true && ctxElev.canRoll === false,
+        );
+        const overrideBtn = dlgElev.element?.querySelector('[data-action="toggleSituational"][data-field="manualRangeOverride"]');
         assertTrue("spatial.manual_override_present", Boolean(overrideBtn));
         await dlgElev.close();
 
