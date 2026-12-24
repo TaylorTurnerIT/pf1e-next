@@ -4882,9 +4882,19 @@ export function pickFeat(
   }
 
   if (!options?.force && compiled) {
-    const check = checkEitrFeatLegality(toFeatDefinition(compiled), derived.actorPrereqState);
+    const choiceWeapon = options?.choiceValue?.trim();
+    const prereqState: ActorPrerequisiteState = choiceWeapon
+      ? { ...derived.actorPrereqState, selectedWeapon: choiceWeapon }
+      : derived.actorPrereqState;
+    const check = checkEitrFeatLegality(toFeatDefinition(compiled), prereqState);
     const missing = check.missingPrerequisites.length > 0
-      ? collectPlainEnglishMissingPrereqs(compiled, derived, archInfo, state.rulesetVariant, index)
+      ? collectPlainEnglishMissingPrereqs(
+          compiled,
+          choiceWeapon ? { ...derived, actorPrereqState: prereqState } : derived,
+          archInfo,
+          state.rulesetVariant,
+          index,
+        )
       : [];
 
     if (

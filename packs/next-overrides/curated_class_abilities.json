@@ -995,6 +995,14 @@
           "bonusType": "untyped",
           "abilitySource": "cha",
           "abilityDerivation": "untypedAbilityMod",
+          "predicate": [
+            {
+              "gte": [
+                "class:paladin:level",
+                2
+              ]
+            }
+          ],
           "citation": {
             "book": "Pathfinder RPG Core Rulebook",
             "page": 61,
@@ -1238,6 +1246,14 @@
               "evil"
             ]
           },
+          "predicate": [
+            {
+              "gte": [
+                "class:paladin:level",
+                17
+              ]
+            }
+          ],
           "citation": {
             "book": "Pathfinder RPG Core Rulebook",
             "page": 63,
@@ -1252,6 +1268,14 @@
           "kind": "immunity",
           "conditionOrTraitImmunities": [
             "compulsion"
+          ],
+          "predicate": [
+            {
+              "gte": [
+                "class:paladin:level",
+                17
+              ]
+            }
           ],
           "citation": {
             "book": "Pathfinder RPG Core Rulebook",
@@ -1269,6 +1293,14 @@
           "shape": "emanation",
           "affects": "allies",
           "requiresLineOfEffect": true,
+          "predicate": [
+            {
+              "gte": [
+                "class:paladin:level",
+                17
+              ]
+            }
+          ],
           "effects": [
             {
               "inlineRules": [
@@ -3709,6 +3741,23 @@
           "predicate": [
             "self:mode:mutagen",
             "item:natural:bite"
+          ],
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "page": 30,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "feral-mutagen-intimidate",
+          "label": "Feral Mutagen (+2 Competence on Intimidate)",
+          "sourceTag": "class-feature:feral-mutagen:intimidate",
+          "selector": "skill:intimidate",
+          "value": 2,
+          "bonusType": "competence",
+          "predicate": [
+            "self:mode:mutagen"
           ],
           "citation": {
             "book": "Advanced Player's Guide",

@@ -27,8 +27,14 @@ function resistance(dr = true) {
   const typeArrayOptions = {};
   if (!dr) typeArrayOptions.max = 1;
 
-  return new fields.SchemaField({
+  const schema = {
     types: new fields.SetField(new fields.StringField({ blank: false, required: true }), typeArrayOptions),
     formula: new pf1.models.fields.FormulaField(),
-  });
+  };
+
+  if (dr) {
+    schema.operator = new fields.StringField({ choices: ["or", "and"], initial: "or", required: false });
+  }
+
+  return new fields.SchemaField(schema);
 }

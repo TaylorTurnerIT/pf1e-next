@@ -38,6 +38,7 @@ import {
   type CuratedSpellBuffEntry,
 } from "../../module/rules/compiled-index";
 import {
+  canonicalizePipelineSelector,
   createActorPreparationPipeline,
   type ActorItemInput,
   type ActorPipelineInput,
@@ -260,6 +261,31 @@ const PIPELINE_STAGE4_SELECTORS = new Set<string>([
   "melee-damage",
   "ranged-damage",
   "all-skills",
+  "cl",
+  "concentration",
+  "spell-dc",
+  "sr",
+  "hp-max",
+  "fast-healing",
+  "bonus-feats",
+  "bonus-skill-ranks",
+  "speed:land",
+  "speed:fly",
+  "speed:swim",
+  "speed:climb",
+  "speed:burrow",
+  "sense:darkvision",
+  "sense:blindsense",
+  "sense:blindsight",
+  "sense:tremorsense",
+  "sense:scent",
+  "ability-check:all",
+  "ability-check:str",
+  "ability-check:dex",
+  "ability-check:con",
+  "ability-check:int",
+  "ability-check:wis",
+  "ability-check:cha",
 ]);
 
 /** Selectors consumed by downstream pure-TS combat/strike/spell modules (outside Stage 4 derived totals). */
@@ -376,41 +402,49 @@ function classifyFlatModifierSelector(selector: string): {
   classification: SelectorAuditBucket["classification"];
   note: string;
 } {
-  if (PIPELINE_STAGE4_SELECTORS.has(selector)) {
+  const canonical = canonicalizePipelineSelector(selector);
+  const aliasNote = canonical !== selector ? ` (normalized by pipeline.ts to "${canonical}")` : "";
+  if (PIPELINE_STAGE4_SELECTORS.has(canonical)) {
     return {
       classification: "PIPELINE_STAGE4_CONSUMED",
-      note: "Consumed directly by pipeline.ts Stage 2/3/4 or stacking.ts projection.",
+      note: `Consumed directly by pipeline.ts Stage 2/3/4 or stacking.ts projection${aliasNote}.`,
     };
   }
-  if (CANONICAL_SKILL_SELECTOR_SET.has(selector)) {
+  if (canonical.startsWith("dc:school:") || canonical.startsWith("cl:school:")) {
     return {
       classification: "PIPELINE_STAGE4_CONSUMED",
-      note: "Canonical skill selector matched by stacking.ts knownSkills projection and Stage 3 totals.",
+      note: `Consumed directly by pipeline.ts Stage 4 derived.spellcasting${aliasNote}.`,
     };
   }
-  if (DOWNSTREAM_RESOLVER_SELECTORS.has(selector)) {
+  if (CANONICAL_SKILL_SELECTOR_SET.has(canonical)) {
+    return {
+      classification: "PIPELINE_STAGE4_CONSUMED",
+      note: `Canonical skill selector matched by stacking.ts knownSkills projection and Stage 3 totals${aliasNote}.`,
+    };
+  }
+  if (DOWNSTREAM_RESOLVER_SELECTORS.has(canonical)) {
     return {
       classification: "DOWNSTREAM_RESOLVER_CONSUMED",
-      note: KNOWN_ALIAS_HINTS[selector] ?? "Consumed by downstream combat-next / strike-factory / core-mechanics module.",
+      note: (KNOWN_ALIAS_HINTS[canonical] ?? "Consumed by downstream combat-next / strike-factory / core-mechanics module.") + aliasNote,
     };
   }
   const hint = KNOWN_ALIAS_HINTS[selector];
   if (hint) {
     return { classification: "UNREGISTERED_OR_DEAD_SELECTOR", note: hint };
   }
-  if (selector.startsWith("skill:")) {
+  if (canonical.startsWith("skill:")) {
     return {
       classification: "UNREGISTERED_OR_DEAD_SELECTOR",
       note: "Non-canonical skill selector (not in CANONICAL_SKILLS; never projected by all-skills).",
     };
   }
-  if (selector.startsWith("speed:") || selector.startsWith("sense:")) {
+  if (canonical.startsWith("speed:") || canonical.startsWith("sense:")) {
     return {
       classification: "UNREGISTERED_OR_DEAD_SELECTOR",
       note: "Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers.",
     };
   }
-  if (selector.startsWith("dc:") || selector.startsWith("cl:") || selector === "spell-dc" || selector === "spell-penetration" || selector === "concentration") {
+  if (canonical.startsWith("dc:") || canonical.startsWith("cl:") || canonical === "spell-penetration") {
     return {
       classification: "UNREGISTERED_OR_DEAD_SELECTOR",
       note: "Spellcasting selector stored in stage3.totals only; not wired into pipeline.ts Stage 4 derived totals.",
@@ -423,10 +457,15 @@ function classifyFlatModifierSelector(selector: string): {
 }
 
 function isNumericRollDataPath(atPath: string): "ok" | "non-numeric" | "unresolved" {
-  if (atPath === "level" || atPath === "bab") return "ok";
+  if (atPath === "level" || atPath === "bab" || atPath === "size" || atPath === "cl" || atPath === "cha" || atPath === "tier") {
+    return "ok";
+  }
   if (atPath === "details.level.value") return "ok";
-  if (atPath === "attributes.bab.total") return "ok";
-  if (atPath === "size") return "non-numeric";
+  if (atPath === "attributes.bab.total" || atPath === "attributes.hd.total" || atPath === "attributes.hp.value") {
+    return "ok";
+  }
+  if (atPath === "item.level" || atPath === "item.unlevel" || atPath === "item.uses.value") return "ok";
+  if (/^(attributes\.speed|movement)\.(land|fly|swim|climb|burrow)\.(base|total)$/.test(atPath)) return "ok";
   if (/^abilities\.(str|dex|con|int|wis|cha)\.(mod|total)$/.test(atPath)) return "ok";
   if (/^classes\.[a-zA-Z0-9_-]+\.level$/.test(atPath)) return "ok";
   return "unresolved";
@@ -857,6 +896,14 @@ function buildCanonicalSnapshot(state: PreparedActorState): string {
     reach: d.reach,
     attack: d.attack,
     damage: d.damage,
+    hp: d.hp,
+    sr: d.sr,
+    bonusFeats: d.bonusFeats,
+    bonusSkillRanks: d.bonusSkillRanks,
+    spellcasting: d.spellcasting,
+    speed: d.speed,
+    senses: d.senses,
+    abilityChecks: d.abilityChecks,
     totals: sortedTotals,
     ledgerEntries,
     statReplacements: sortedReps,

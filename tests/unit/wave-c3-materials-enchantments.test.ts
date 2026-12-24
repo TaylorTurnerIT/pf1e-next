@@ -734,7 +734,7 @@ describe("Wave C3 — Live ActorPreparationPipeline Execution of Curated Overlay
       ],
     });
     expect(prepared.stage3.totals.get("skill:ste")).toBe(15);
-    expect(prepared.stage3.shadowed.some((s) => s.target === "skill:ste" && s.bonusType === "competence")).toBe(true);
+    expect(prepared.stage3.shadowed.some((s) => s.target === "skill:stealth" && s.bonusType === "competence")).toBe(true);
   });
 
   it("applies Brawling strictly to unarmed strikes and grapple CMB/CMD", () => {

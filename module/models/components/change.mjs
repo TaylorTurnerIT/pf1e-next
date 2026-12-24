@@ -18,6 +18,37 @@ import { IDField } from "@datafields/id-field.mjs";
 import { FormulaField } from "@datafields/formula-field.mjs";
 
 /**
+ * Infer the single ability source key for direct ability-modifier formulas
+ * (e.g. `@abilities.cha.mod`, `max(0, @abilities.cha.mod)`, `min(..., @abilities.cha.mod)`)
+ * so legacy untyped Changes obey Paizo FAQ 2015 (no double-stacking same ability mod).
+ *
+ * Returns `null` for multi-ability or scaled formulas (e.g. `floor(@abilities.cha.mod / 2)`).
+ *
+ * @param {string | null | undefined} formula
+ * @returns {"str" | "dex" | "con" | "int" | "wis" | "cha" | null}
+ */
+function inferDirectAbilitySource(formula) {
+  if (typeof formula !== "string") return null;
+  const trimmed = formula.trim();
+  if (!trimmed) return null;
+  const direct = /^(?:\(\s*)?\+?\s*@abilities\.(str|dex|con|int|wis|cha)\.mod(?:\s*\))?$/i.exec(trimmed);
+  if (direct) return direct[1].toLowerCase();
+  const maxBound = /^max\(\s*(?:@abilities\.(str|dex|con|int|wis|cha)\.mod\s*,\s*([^,()]+)|([^,()]+)\s*,\s*@abilities\.(str|dex|con|int|wis|cha)\.mod)\s*\)$/i.exec(trimmed);
+  if (maxBound) {
+    const ab = (maxBound[1] ?? maxBound[4]).toLowerCase();
+    const other = (maxBound[2] ?? maxBound[3]).trim();
+    return /@abilities\./i.test(other) ? null : ab;
+  }
+  const minBound = /^min\(\s*(?:@abilities\.(str|dex|con|int|wis|cha)\.mod\s*,\s*([^,()]+)|([^,()]+)\s*,\s*@abilities\.(str|dex|con|int|wis|cha)\.mod)\s*\)$/i.exec(trimmed);
+  if (minBound) {
+    const ab = (minBound[1] ?? minBound[4]).toLowerCase();
+    const other = (minBound[2] ?? minBound[3]).trim();
+    return /@abilities\./i.test(other) ? null : ab;
+  }
+  return null;
+}
+
+/**
  * Change datamodel
  *
  * @hideconstructor
@@ -416,11 +447,12 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     }
     // Normal
     else {
+      const ownerDoc = this.document ?? this.parent;
       this.value = RollPF.safeRollSync(
         this.formula,
         rollData,
         { formula: this.formula, change: this, rollData },
-        { suppressError: parent && !parent.isOwner },
+        { suppressError: Boolean(ownerDoc && !ownerDoc.isOwner) },
         { maximize: true },
       ).total;
     }
@@ -537,12 +569,23 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           if (dexDenied && value > 0 && this.type === "dodge" && this.isAC) continue;
 
           // Canonical Lean BonusAlgebra incremental reduction (Master Spec v2.5 L1.3 & L1.4)
+          // Enforce Paizo FAQ 2015: untyped bonuses derived from the same ability modifier do not stack.
           overrideTarget._appliedOps ??= [];
+          const normalizedBucket = normalizeLegacyBucketKey(this.type);
+          const inferredAbilitySource = this.abilitySource ?? (
+            normalizedBucket === "untyped" ? inferDirectAbilitySource(this.formula) : null
+          );
           const op = {
             value,
             sourceKey: getCanonicalChangeSourceKey(this, overrideTarget._appliedOps.length),
-            bonusType: normalizeLegacyBucketKey(this.type),
+            bonusType: normalizedBucket,
             constraints: this.constraints ?? null,
+            ...(inferredAbilitySource
+              ? {
+                  abilitySource: inferredAbilitySource,
+                  abilityDerivation: this.abilityDerivation ?? "untypedAbilityMod",
+                }
+              : {}),
           };
 
           if (isSaveTotalPath) {

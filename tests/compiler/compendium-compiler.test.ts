@@ -591,8 +591,8 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
     expect(manifest.counts.curatedMonsterTemplates).toBe(22);
     expect(manifest.counts.curatedMonsterAbilities).toBe(40);
     expect(manifest.counts.curatedMonsterOverlayRules).toBe(162);
-    expect(manifest.counts.totalValidatedRuleElements).toBe(19542);
-    expect(coverageReport.validationGate.totalRuleElementsValidated).toBe(19542);
+    expect(manifest.counts.totalValidatedRuleElements).toBe(19541);
+    expect(coverageReport.validationGate.totalRuleElementsValidated).toBe(19541);
     expect(manifest.files[COMPILED_PACK_FILENAMES.racesCatalog]?.bytes).toBeGreaterThan(0);
     expect(manifest.files[COMPILED_PACK_FILENAMES.racesCatalog]?.sha256).toMatch(/^[0-9a-f]{64}$/);
     const manifestEntries = Object.entries(manifest.files);

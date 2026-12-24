@@ -444,6 +444,7 @@ export function resolveDamage(
 ): DamageResolutionResult {
   const effectiveTraits = computeEffectiveBypassTraits(attack);
   const hasGhostTouch = effectiveTraits.has("ghostTouch");
+  const attackHasForceTrait = (attack.traits ?? []).some((t) => normalizeDamageTrait(t) === "force");
   const isMagicalAttack =
     effectiveTraits.has("magic") ||
     Boolean(attack.isMagical) ||
@@ -638,8 +639,17 @@ export function resolveDamage(
     // 8. Incorporeal halving / non-magical immunity (Bestiary UMR p. 301)
     let afterIncorporeal = current;
     if (defense.incorporeal && current > 0) {
+      const partHasForceTrait =
+        part.partTraits !== undefined
+          ? part.partTraits.some((t) => normalizeDamageTrait(t) === "force")
+          : attackHasForceTrait;
+      const partSecondaryHasForce = (part.secondaryDamageTypes ?? []).some(
+        (s) => normalizeDamageTrait(s) === "force",
+      );
       const ignoresIncorporeal =
         normType === "force" ||
+        partHasForceTrait ||
+        partSecondaryHasForce ||
         partHasGhostTouch ||
         normType === "positive" ||
         normType === "negative";
@@ -717,7 +727,9 @@ export function resolveDamage(
   let drSourceLabel: string | null = null;
   let drBypassed = false;
 
-  if (totalPhysicalDamage > 0 && !attack.ignoresDR && (defense.dr?.length ?? 0) > 0) {
+  // Per PF1e CRB p. 562, spells, spell-like abilities, and supernatural energy attacks ignore DR unless explicitly opted in (`ignoresDR: false`).
+  const spellIgnoresDr = Boolean(attack.isSpellOrSupernatural) && attack.ignoresDR !== false;
+  if (totalPhysicalDamage > 0 && !attack.ignoresDR && !spellIgnoresDr && (defense.dr?.length ?? 0) > 0) {
     const allDr = defense.dr ?? [];
     const activeNonBypassed: Array<{
       readonly spec: DamageReductionSpec;

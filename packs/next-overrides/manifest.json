@@ -32,7 +32,7 @@
     "otherRacesCount": 73,
     "racesStructuredChanges": 365,
     "eitrFeatsCovered": 187,
-    "totalValidatedRuleElements": 19542,
+    "totalValidatedRuleElements": 19541,
     "invalidRuleElements": 0,
     "danglingLegacyPf1Uuids": 0,
     "curatedOverridesApplied": 169
@@ -43,8 +43,8 @@
       "sha256": "7652df21e6d3f99a71353b6739feb59dc371fe3a96a8f8b37ef76accaca3efe7"
     },
     "compiled_class_abilities.json": {
-      "bytes": 2775524,
-      "sha256": "9bc634a876e6cff9234c9f915f68a478d6e921488607db455074d45dfb309ada"
+      "bytes": 2776724,
+      "sha256": "df210ef7e0054205568a5cc43c11b2cccadba8524800348d75304b1d695ffc1a"
     },
     "compiled_equipment_catalog.json": {
       "bytes": 2084531,
@@ -55,8 +55,8 @@
       "sha256": "2440c35c9555eb5aea61d52b3a8d4fa383517f017cab1aa619f962bc38fa84e2"
     },
     "compiled_item_rules.json": {
-      "bytes": 2404074,
-      "sha256": "db65c88bc32fd9798d52971fa6f0a8153b6d96831794787d4aa842914a90f9cd"
+      "bytes": 2405758,
+      "sha256": "f6bc3d5f7f6213a03c11eac65192ea82d15885a5d1e60e4f5d0df9d855b439ef"
     },
     "compiled_monster_catalog.json": {
       "bytes": 341856,
@@ -67,12 +67,12 @@
       "sha256": "8bfa17cdb3fc2fa36cf0a39a7433075abc38bfa0c5c8b3188d135048d0bf14a8"
     },
     "compiled_spell_effect_links.json": {
-      "bytes": 1763659,
-      "sha256": "ddd1163fb7482e36e8d489538bb085da4c68ab1e4ef0fca04d36194256af1928"
+      "bytes": 1763655,
+      "sha256": "5288ca67a61394882d0c6eb404875848d9124b3822708ad3ddca0c80c955283c"
     },
     "compiled_trait_rules.json": {
-      "bytes": 1233543,
-      "sha256": "3ab1355a1667c89ccfe0440c0026bb320f40f4c04b16a178f94c12235c303466"
+      "bytes": 1235091,
+      "sha256": "eee16842a514710db7f1d881a05ab6c7d5b3bf9626057eec54272e823708b8bc"
     },
     "curated_consumables.json": {
       "bytes": 77779,

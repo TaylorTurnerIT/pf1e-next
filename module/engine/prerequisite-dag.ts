@@ -315,6 +315,85 @@ function normalizeShieldSelection(raw: string): ProficiencyRequirementCode {
   return (s.startsWith("shield:") ? s : `shield:${s}`) as ProficiencyRequirementCode;
 }
 
+/** Core PF1e Fighter Weapon Training group members for EitR 2021 group proficiency checks (CRB p. 56). */
+const FIGHTER_WEAPON_GROUP_MEMBERS: Readonly<Record<string, readonly string[]>> = Object.freeze({
+  axes: ["battleaxe", "greataxe", "handaxe", "heavy_pick", "light_pick", "throwing_axe"],
+  blades_heavy: ["bastard_sword", "elven_curve_blade", "falchion", "greatsword", "longsword", "nodachi", "scimitar", "scythe"],
+  blades_light: ["dagger", "kukri", "rapier", "short_sword", "shortsword", "sickle", "starknife"],
+  bows: ["composite_longbow", "composite_shortbow", "longbow", "shortbow"],
+  close: ["gauntlet", "heavy_shield", "light_shield", "punching_dagger", "sap", "spiked_armor", "armor_spikes", "spiked_gauntlet", "light_spiked_shield", "heavy_spiked_shield", "unarmed_strike"],
+  crossbows: ["hand_crossbow", "heavy_crossbow", "light_crossbow"],
+  double: ["quarterstaff"],
+  firearms: ["firearm", "firearms", "musket", "pistol", "blunderbuss", "double_barreled_musket", "double_barreled_pistol", "pepperbox", "rifle", "shotgun", "coat_pistol", "dragoon_musket", "dragoon_pistol", "culverin"],
+  flails: ["flail", "heavy_flail", "morningstar", "nunchaku", "whip"],
+  hammers: ["club", "earth_breaker", "greatclub", "hammer", "heavy_mace", "light_hammer", "light_mace", "warhammer"],
+  monk: ["kama", "nunchaku", "quarterstaff", "sai", "shuriken", "siangham", "temple_sword", "unarmed_strike"],
+  natural: ["unarmed_strike"],
+  polearms: ["glaive", "guisarme", "halberd", "ranseur"],
+  spears: ["javelin", "lance", "longspear", "shortspear", "spear", "trident"],
+  thrown: ["blowgun", "club", "dagger", "dart", "javelin", "light_hammer", "shortspear", "shuriken", "sling", "spear", "starknife", "throwing_axe", "trident"],
+});
+
+function normalizeWeaponGroupSlug(raw: string): string {
+  const slug = normalizeWeaponSlug(raw);
+  if (slug === "heavy_blades") return "blades_heavy";
+  if (slug === "light_blades") return "blades_light";
+  return slug;
+}
+
+function hasAnyWeaponProficiency(
+  state: ActorPrerequisiteState,
+  profs: ReadonlySet<ProficiencyRequirementCode>,
+  ownedFeats: ReadonlySet<string>,
+): boolean {
+  if (profs.has("simple_weapons") || profs.has("martial_weapons")) {
+    return true;
+  }
+  for (const p of profs) {
+    if (
+      p.startsWith("weapon:") &&
+      p !== "weapon:selected" &&
+      p !== "weapon:weapon_from_selected_weapon_group"
+    ) {
+      return true;
+    }
+  }
+  for (const [rawCls, lvl] of Object.entries(state.classLevels)) {
+    if (lvl > 0 && CLASS_SPECIFIC_WEAPON_PROFS[normalizeClassTag(rawCls)]?.length) {
+      return true;
+    }
+  }
+  for (const fid of ownedFeats) {
+    if (
+      fid.startsWith("feat:simple_weapon_proficiency") ||
+      fid.startsWith("feat:martial_weapon_proficiency") ||
+      fid.startsWith("feat:exotic_weapon_proficiency") ||
+      fid.startsWith("feat:weapon_proficiency")
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function hasWeaponGroupProficiency(
+  rawGroupSlug: string,
+  state: ActorPrerequisiteState,
+  profs: ReadonlySet<ProficiencyRequirementCode>,
+  ownedFeats: ReadonlySet<string>,
+): boolean {
+  const groupSlug = normalizeWeaponGroupSlug(rawGroupSlug);
+  const members = FIGHTER_WEAPON_GROUP_MEMBERS[groupSlug];
+  if (!members) return false;
+  if (profs.has(`weapon:${groupSlug}` as ProficiencyRequirementCode)) {
+    return true;
+  }
+  const { selectedWeapon: _omit, ...restState } = state;
+  return members.some((weaponSlug) =>
+    hasSpecificWeaponProficiency(weaponSlug, restState, profs, ownedFeats),
+  );
+}
+
 function hasSpecificWeaponProficiency(
   rawSlug: string,
   state: ActorPrerequisiteState,
@@ -447,36 +526,35 @@ export function hasCanonicalProficiency(
       if (state.selectedWeapon) {
         const slug = normalizeWeaponSlug(state.selectedWeapon);
         if (!slug || slug === "selected") return false;
+        const groupSlug = normalizeWeaponGroupSlug(slug);
+        if (state.rulesetVariant === "eitr_2021" && FIGHTER_WEAPON_GROUP_MEMBERS[groupSlug]) {
+          return hasWeaponGroupProficiency(groupSlug, state, profs, ownedFeats);
+        }
         const { selectedWeapon: _omit, ...restState } = state;
         return hasSpecificWeaponProficiency(state.selectedWeapon, restState, profs, ownedFeats);
       }
-      if (profs.has("simple_weapons") || profs.has("martial_weapons")) {
-        return true;
-      }
-      for (const p of profs) {
-        if (p.startsWith("weapon:") && p !== "weapon:selected") {
-          return true;
+      return hasAnyWeaponProficiency(state, profs, ownedFeats);
+    }
+    case "weapon:weapon_from_selected_weapon_group": {
+      if (state.selectedWeapon) {
+        const slug = normalizeWeaponSlug(state.selectedWeapon);
+        if (!slug || slug === "selected") return false;
+        const groupSlug = normalizeWeaponGroupSlug(slug);
+        if (FIGHTER_WEAPON_GROUP_MEMBERS[groupSlug]) {
+          return hasWeaponGroupProficiency(groupSlug, state, profs, ownedFeats);
         }
+        const { selectedWeapon: _omit, ...restState } = state;
+        return hasSpecificWeaponProficiency(state.selectedWeapon, restState, profs, ownedFeats);
       }
-      for (const [rawCls, lvl] of Object.entries(state.classLevels)) {
-        if (lvl > 0 && CLASS_SPECIFIC_WEAPON_PROFS[normalizeClassTag(rawCls)]?.length) {
-          return true;
-        }
-      }
-      for (const fid of ownedFeats) {
-        if (
-          fid.startsWith("feat:simple_weapon_proficiency") ||
-          fid.startsWith("feat:martial_weapon_proficiency") ||
-          fid.startsWith("feat:exotic_weapon_proficiency") ||
-          fid.startsWith("feat:weapon_proficiency")
-        ) {
-          return true;
-        }
-      }
-      return false;
+      return hasAnyWeaponProficiency(state, profs, ownedFeats);
     }
     default:
       break;
+  }
+
+  if (requested.startsWith("weapon:weapon_from_selected_group_")) {
+    const groupSlug = requested.slice("weapon:weapon_from_selected_group_".length);
+    return hasWeaponGroupProficiency(groupSlug, state, profs, ownedFeats);
   }
 
   if (requested.startsWith("weapon:")) {

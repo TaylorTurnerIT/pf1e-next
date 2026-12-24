@@ -324,6 +324,26 @@ export function hasWeaponProperty(props: unknown, ...keys: readonly string[]): b
 }
 
 /**
+ * Checks whether an actor item is broken without triggering the deprecated
+ * Foundry `ItemPhysicalPF#isBroken` getter when `system.broken`, `system.isBroken`,
+ * or `item.broken` are present.
+ */
+function isBrokenActorItem(item: Record<string, unknown>): boolean {
+  const itemSys = item.system as { broken?: boolean; isBroken?: boolean } | undefined;
+  if (itemSys?.broken === true || itemSys?.isBroken === true || item.broken === true) {
+    return true;
+  }
+  if (
+    typeof itemSys?.broken === "boolean" ||
+    typeof itemSys?.isBroken === "boolean" ||
+    typeof item.broken === "boolean"
+  ) {
+    return false;
+  }
+  return item.isBroken === true;
+}
+
+/**
  * Extract normalized `DR`, `ER`, `DI`, `DV`, `CI`, `Hardness`, `Incorporeal`, and creature-type
  * immunities from a live Foundry PF1 actor, merging BOTH PF1e-Next `stage4.derived.defenses`
  * Rule Elements AND live Foundry v12/v14 `actor.system.traits` (single source of truth shared
@@ -453,7 +473,7 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
     const bypassTraits = unwrapEntryTypes(entry?.types);
     const bypassLogic: "none" | "or" | "and" = bypassTraits.length === 0
       ? "none"
-      : (entry?.operator === false || entry?.logic === "and" ? "and" : "or");
+      : (entry?.operator === false || entry?.operator === "and" || entry?.logic === "and" ? "and" : "or");
     dr.push({
       value,
       bypassLogic,
@@ -594,10 +614,7 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
   };
 
   const actorItems = Array.from((actor as { items?: Iterable<Record<string, unknown>> } | null)?.items ?? []);
-  const isBrokenItem = (item: Record<string, unknown>): boolean => {
-    const itemSys = item.system as { broken?: boolean; isBroken?: boolean } | undefined;
-    return item.broken === true || item.isBroken === true || itemSys?.broken === true || itemSys?.isBroken === true;
-  };
+  const isBrokenItem = isBrokenActorItem;
   const isActiveActorItem = (item: Record<string, unknown>): boolean => {
     const itemSys = item.system as {
       disabled?: boolean;
@@ -1399,10 +1416,7 @@ export function buildTargetCombatProfileFromToken(
 
   const extracted = extractActorDefenses(actor);
   const items = Array.from(actor?.items ?? []);
-  const isBrokenItem = (item: Record<string, unknown>): boolean => {
-    const itemSys = item.system as { broken?: boolean; isBroken?: boolean } | undefined;
-    return item.broken === true || item.isBroken === true || itemSys?.broken === true || itemSys?.isBroken === true;
-  };
+  const isBrokenItem = isBrokenActorItem;
   const isItemActive = (item: Record<string, unknown>): boolean => {
     const itemSys = item.system as { disabled?: boolean; active?: boolean; equipped?: boolean } | undefined;
     if (item.isActive === false || itemSys?.disabled) return false;

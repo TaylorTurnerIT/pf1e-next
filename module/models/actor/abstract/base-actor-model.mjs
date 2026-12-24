@@ -234,7 +234,7 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
     options.cache ??= true;
     options.refresh ??= false;
 
-    const cache = this.parent._rollData?.deref();
+    const cache = this.parent._rollData;
 
     // Return cached data, if applicable
     const skipRefresh = options.refresh === false && cache && options.cache;

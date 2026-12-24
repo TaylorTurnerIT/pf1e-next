@@ -567,8 +567,10 @@ export interface TargetSpellOutcome {
 export interface SkippedSpellTarget {
   readonly targetId: string;
   readonly targetName: string;
+  readonly publicName?: string;
   readonly disposition: TargetDisposition;
   readonly hidden?: boolean;
+  readonly isNpc?: boolean;
   readonly reason: "disposition-filtered" | "selective-excluded";
 }
 
@@ -632,12 +634,16 @@ export function filterTargetsByDisposition(
 
   for (const target of targets) {
     const disposition = normalizeDisposition(target.disposition);
+    const isNpc = target.isNpc ?? disposition !== "friendly";
+    const publicName = target.publicName !== undefined ? target.publicName : undefined;
     if (excluded.has(target.id)) {
       skipped.push({
         targetId: target.id,
         targetName: target.name,
+        ...(publicName !== undefined ? { publicName } : {}),
         disposition,
         ...(target.hidden ? { hidden: true } : {}),
+        isNpc,
         reason: "selective-excluded",
       });
       continue;
@@ -646,8 +652,10 @@ export function filterTargetsByDisposition(
       skipped.push({
         targetId: target.id,
         targetName: target.name,
+        ...(publicName !== undefined ? { publicName } : {}),
         disposition,
         ...(target.hidden ? { hidden: true } : {}),
+        isNpc,
         reason: "disposition-filtered",
       });
       continue;
@@ -705,6 +713,7 @@ function evaluateTargetDamageAndConditions(
     readonly minHpFloor?: number;
     readonly targetInfo?: EnergyPolarityTargetInfo;
   },
+  srApplies = true,
 ): {
   readonly damage: DamageResolutionResult | null;
   readonly finalHpDamage: number;
@@ -778,6 +787,7 @@ function evaluateTargetDamageAndConditions(
             parts: scaledParts,
             isSpellOrSupernatural: true,
             isMagical: true,
+            ...(!srApplies ? { ignoresDR: false } : {}),
             ...(saveContextForDamage ? { save: saveContextForDamage } : {}),
           },
           defenses ?? {},
@@ -799,6 +809,9 @@ function evaluateTargetDamageAndConditions(
           parts: scaledParts,
           isSpellOrSupernatural: true,
           isMagical: true,
+          // SR: No physical spells (e.g. Conjuration (creation) Stone Call) deal physical damage subject to DR;
+          // SR: Yes spells and all energy/force damage ignore DR per CRB p. 562.
+          ...(!srApplies ? { ignoresDR: false } : {}),
           ...(saveContextForDamage ? { save: saveContextForDamage } : {}),
         },
         defenses ?? {},
@@ -1260,6 +1273,7 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
           },
         }
         : undefined,
+      Boolean(input.sr),
     );
 
     outcomes.push({
@@ -1456,6 +1470,7 @@ export function applyTargetSrRoll(
           },
         }
         : undefined,
+      resolution.srApplies,
     );
 
     return {
@@ -1573,6 +1588,7 @@ export function applyTargetSaveRoll(
           },
         }
         : undefined,
+      resolution.srApplies,
     );
 
     return {
@@ -2115,13 +2131,44 @@ function buildTargetDetailLines(
 /**
  * Produce a strictly player-safe public `SpellCastResolution` copy that unconditionally
  * strips hidden and `SECRET` disposition targets from both `outcomes` and `skippedTargets`,
- * independent of `showNpcDcAndAc` / `gmPrivacyMode` (Master Spec v2.5 L7.1).
+ * redacts NPC caster identity when `caster.isNpc === true`, and masks visible NPC target
+ * true names with `publicName` when present and different — independent of `showNpcDcAndAc`
+ * / `gmPrivacyMode` (Master Spec v2.5 L7.1).
  */
 export function sanitizePublicSpellResolution(resolution: SpellCastResolution): SpellCastResolution {
-  const visibleOutcomes = resolution.outcomes.filter((o) => !o.hidden && o.disposition !== "secret");
-  const visibleSkipped = resolution.skippedTargets.filter((s) => !s.hidden && s.disposition !== "secret");
+  const caster = resolution.caster.isNpc
+    ? (() => {
+        const publicCasterName = resolution.caster.publicName?.trim() || "Caster";
+        return {
+          ...resolution.caster,
+          id: "npc-caster",
+          name: publicCasterName,
+          publicName: publicCasterName,
+        };
+      })()
+    : resolution.caster;
+  const visibleOutcomes = resolution.outcomes
+    .filter((o) => !o.hidden && o.disposition !== "secret")
+    .map((o) => {
+      const publicName = o.publicName?.trim();
+      if (o.isNpc && publicName && publicName !== o.targetName) {
+        return { ...o, targetName: publicName };
+      }
+      return o;
+    });
+  const visibleSkipped = resolution.skippedTargets
+    .filter((s) => !s.hidden && s.disposition !== "secret")
+    .map((s) => {
+      const isNpcTarget = s.isNpc ?? s.disposition !== "friendly";
+      const publicName = s.publicName?.trim();
+      if (isNpcTarget && publicName && publicName !== s.targetName) {
+        return { ...s, targetName: publicName };
+      }
+      return s;
+    });
   return {
     ...resolution,
+    caster,
     outcomes: visibleOutcomes,
     skippedTargets: visibleSkipped,
   };

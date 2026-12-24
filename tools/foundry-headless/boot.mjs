@@ -19,6 +19,38 @@ let _bootState = null;
 let _bootPromise = null;
 
 /**
+ * Read Foundry VTT version and release metadata dynamically from `FOUNDRY_APP_DIR/package.json`.
+ *
+ * @param {string} [foundryAppDir] - Path to Foundry `Resources/app`.
+ * @returns {{ version: string, coreVersion: string, release: object }} Parsed Foundry metadata.
+ */
+export function readFoundryPackageMeta(foundryAppDir = FOUNDRY_APP_DIR) {
+  const pkgPath = path.join(foundryAppDir, "package.json");
+  const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
+  const version = String(pkg.version ?? "");
+  const [majorStr, minorStr] = version.split(".");
+  const parsedMajor = Number.parseInt(majorStr ?? "", 10);
+  const parsedMinor = Number.parseInt(minorStr ?? "", 10);
+  const pkgRelease = pkg.release && typeof pkg.release === "object" ? pkg.release : {};
+  const generation = Number.isInteger(pkgRelease.generation) ? pkgRelease.generation : parsedMajor;
+  const build = Number.isInteger(pkgRelease.build) ? pkgRelease.build : parsedMinor;
+  const coreVersion = Number.isInteger(generation) && Number.isInteger(build)
+    ? `${generation}.${build}`
+    : version;
+  return {
+    version,
+    coreVersion,
+    release: {
+      generation,
+      build,
+      channel: pkgRelease.channel ?? "stable",
+      version: coreVersion,
+      node_version: pkgRelease.node_version ?? Number.parseInt(process.versions.node.split(".", 1)[0], 10),
+    },
+  };
+}
+
+/**
  * Create an in-memory Web Storage implementation (`localStorage` / `sessionStorage`).
  *
  * @returns {Storage} In-memory storage instance.
@@ -716,6 +748,7 @@ export async function bootHeadlessFoundry(options = {}) {
   _bootPromise = (async () => {
     const bootStart = performance.now();
     const foundryAppDir = options.foundryAppDir ?? FOUNDRY_APP_DIR;
+    const foundryMeta = readFoundryPackageMeta(foundryAppDir);
 
     registerFoundryHooks({ foundryAppDir });
     installMinimalHeadlessGlobals();
@@ -919,7 +952,7 @@ export async function bootHeadlessFoundry(options = {}) {
       permissions: {},
       hotbar: {},
       _stats: {
-        coreVersion: "14.371",
+        coreVersion: foundryMeta.coreVersion,
         systemId,
         systemVersion: systemJson.version,
         createdTime: Date.now(),
@@ -958,14 +991,8 @@ export async function bootHeadlessFoundry(options = {}) {
       active: true,
       paused: false,
       socket,
-      version: "14.371",
-      release: {
-        generation: 14,
-        build: 371,
-        channel: "stable",
-        version: "14.371",
-        node_version: 24,
-      },
+      version: foundryMeta.coreVersion,
+      release: { ...foundryMeta.release },
       world: {
         id: "headless-world",
         title: "PF1e-Next Headless Runtime",
@@ -981,7 +1008,7 @@ export async function bootHeadlessFoundry(options = {}) {
       collections: new utils.Collection(),
       documentTypes: allDocumentTypes,
       data: {
-        release: { generation: 14, build: 371 },
+        release: { generation: foundryMeta.release.generation, build: foundryMeta.release.build },
         world: { id: "headless-world", title: "PF1e-Next Headless Runtime", system: systemId },
         system: systemJson,
         modules: [],
@@ -1236,7 +1263,7 @@ export async function bootHeadlessFoundry(options = {}) {
 
     _bootState = {
       foundryAppDir,
-      foundryVersion: "14.371.0",
+      foundryVersion: foundryMeta.version,
       systemId,
       systemVersion: systemJson.version,
       bootMs,

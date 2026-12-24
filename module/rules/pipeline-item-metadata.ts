@@ -952,7 +952,14 @@ export function extractPipelineItemMetadata(
       baseAC: Number(sys.armor?.value ?? 0) || 0,
       enhAC: Number(sys.armor?.enh ?? 0) || 0,
       maxDex: computeEffectiveArmorMaxDex(item, kind, actor),
-      isBroken: Boolean(item.isBroken ?? item.broken ?? sys.isBroken ?? sys.broken),
+      isBroken:
+        sys.broken === true || sys.isBroken === true || item.broken === true
+          ? true
+          : typeof sys.broken === "boolean" ||
+              typeof sys.isBroken === "boolean" ||
+              typeof item.broken === "boolean"
+            ? false
+            : Boolean(item.isBroken),
       hasWildEnchant,
       equipped: true,
     };

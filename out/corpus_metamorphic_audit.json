@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "original_book_verified": false,
-  "durationMs": 2316,
+  "durationMs": 3426,
   "packsDir": "/Users/taylor/Projects/pf1e-next/packs/next-overrides",
   "totalPacksLoaded": 13,
   "packsLoaded": [
@@ -35,7 +35,7 @@
     {
       "filename": "compiled_item_rules.json",
       "mountedEntries": 4722,
-      "totalRules": 6960,
+      "totalRules": 6958,
       "metadataRecords": 0
     },
     {
@@ -53,7 +53,7 @@
     {
       "filename": "compiled_class_abilities.json",
       "mountedEntries": 2440,
-      "totalRules": 3151,
+      "totalRules": 3152,
       "metadataRecords": 0
     },
     {
@@ -100,10 +100,10 @@
     }
   ],
   "counts": {
-    "manifestTotalValidatedRuleElements": 19542,
+    "manifestTotalValidatedRuleElements": 19541,
     "manifestInvalidRuleElements": 0,
     "manifestDanglingLegacyPf1Uuids": 0,
-    "loadedRuleElements": 19542,
+    "loadedRuleElements": 19541,
     "nestedRulesAudited": 2744,
     "mountedEntries": 12782,
     "metadataOnlyRecords": 5709,
@@ -114,7 +114,7 @@
       "ChoiceSet": 102,
       "CriticalSpec": 31,
       "DamageDice": 161,
-      "FlatModifier": 7446,
+      "FlatModifier": 7445,
       "GrantItem": 681,
       "MetamagicModifier": 93,
       "PolymorphForm": 111,
@@ -123,11 +123,11 @@
       "SpellEffectLink": 2594,
       "StatReplacement": 28
     },
-    "totalPipelineRuns": 80670
+    "totalPipelineRuns": 80592
   },
   "law1FormulaAndRuntime": {
     "entriesChecked": 12782,
-    "formulaStringsChecked": 438,
+    "formulaStringsChecked": 436,
     "abilityScoresTested": [
       8,
       10,
@@ -149,368 +149,160 @@
     ],
     "runtimeErrors": 0,
     "nonFiniteValues": 0,
-    "formulaSyntaxErrors": 2,
+    "formulaSyntaxErrors": 0,
     "unsupportedFunctionErrors": 0,
-    "unresolvedAtRefCount": 190,
+    "unresolvedAtRefCount": 4,
     "unresolvedAtRefUnique": [
-      "attributes.hd.total",
-      "attributes.hp.value",
-      "attributes.speed.burrow.base",
-      "attributes.speed.burrow.total",
-      "attributes.speed.climb.base",
-      "attributes.speed.climb.total",
-      "attributes.speed.fly.base",
-      "attributes.speed.fly.total",
-      "attributes.speed.land.base",
-      "attributes.speed.land.total",
-      "attributes.speed.swim.base",
-      "attributes.speed.swim.total",
       "bow_enhancement",
-      "cha",
-      "cl",
-      "item.level",
-      "item.unlevel",
-      "item.uses.value",
-      "movement.burrow.base",
-      "movement.burrow.total",
-      "movement.climb.base",
-      "movement.climb.total",
-      "movement.fly.base",
-      "movement.fly.total",
-      "movement.land.base",
-      "movement.land.total",
-      "movement.swim.base",
-      "movement.swim.total",
       "protection_judgment_ac_bonus",
       "rounds_stationary",
-      "skill.intimidate.rank",
-      "tier"
+      "skill.intimidate.rank"
     ],
-    "nonNumericAtRefCount": 1,
+    "nonNumericAtRefCount": 0,
     "findings": [
       {
         "law": 1,
-        "category": "FORMULA_SYNTAX_ERROR",
+        "category": "UNRESOLVED_AT_REF",
         "pack": "compiled_item_rules.json",
-        "entryId": "item:perilous_gloves",
-        "name": "Perilous Gloves",
+        "entryId": "item:earth_root_boots",
+        "name": "Earth Root Boots",
         "ruleKey": "FlatModifier",
-        "selector": "damage",
-        "detail": "value: Unexpected trailing token in \"1d8\""
-      },
-      {
-        "law": 1,
-        "category": "FORMULA_SYNTAX_ERROR",
-        "pack": "compiled_item_rules.json",
-        "entryId": "item:torc_of_enmity",
-        "name": "Torc of Enmity",
-        "ruleKey": "FlatModifier",
-        "selector": "hp-max",
-        "detail": "value: Missing closing \")\" for \"min(\" in \"min(20, 1d8)\""
-      },
-      {
-        "law": 1,
-        "category": "NON_NUMERIC_AT_REF",
-        "pack": "compiled_trait_rules.json",
-        "entryId": "racial_trait:wyrwood:construct:hlqzhv",
-        "name": "Construct",
-        "ruleKey": "FlatModifier",
-        "selector": "hp-max",
-        "detail": "value \"min(3, @size - 2) * 10\" references non-numeric rollData path(s): size"
+        "selector": "cmd",
+        "detail": "value \"min(10, @rounds_stationary)\" references path(s) absent from pipeline rollData: rounds_stationary"
       },
       {
         "law": 1,
         "category": "UNRESOLVED_AT_REF",
         "pack": "compiled_item_rules.json",
-        "entryId": "buff:acute_senses",
-        "name": "Acute Senses",
+        "entryId": "item:inquisitor_s_bastion_vambraces",
+        "name": "Inquisitor's Bastion Vambraces",
         "ruleKey": "FlatModifier",
-        "selector": "skill:perception",
-        "detail": "value \"(min(30,(10 + (floor(@item.level / 8) * 10))))\" references path(s) absent from pipeline rollData: item.level"
+        "selector": "cmd",
+        "detail": "value \"@protection_judgment_ac_bonus\" references path(s) absent from pipeline rollData: protection_judgment_ac_bonus"
       },
       {
         "law": 1,
         "category": "UNRESOLVED_AT_REF",
         "pack": "compiled_item_rules.json",
-        "entryId": "buff:animal_focus_bear",
-        "name": "Animal Focus (Bear)",
+        "entryId": "item:tuned_bowstring",
+        "name": "Tuned Bowstring",
         "ruleKey": "FlatModifier",
-        "selector": "con",
-        "detail": "value \"floor(((@item.level)-1)/7)*2+2\" references path(s) absent from pipeline rollData: item.level"
+        "selector": "all-skills",
+        "detail": "value \"@bow_enhancement\" references path(s) absent from pipeline rollData: bow_enhancement"
       },
       {
         "law": 1,
         "category": "UNRESOLVED_AT_REF",
         "pack": "compiled_item_rules.json",
-        "entryId": "buff:animal_focus_bear",
-        "name": "Animal Focus (Bear)",
+        "entryId": "feat:martial_dominance",
+        "name": "Martial Dominance",
         "ruleKey": "FlatModifier",
-        "selector": "con",
-        "detail": "value \"2 + floor((@item.level - 1) / 7) * 2\" references path(s) absent from pipeline rollData: item.level"
-      },
-      {
-        "law": 1,
-        "category": "UNRESOLVED_AT_REF",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:animal_focus_bull",
-        "name": "Animal Focus (Bull)",
-        "ruleKey": "FlatModifier",
-        "selector": "str",
-        "detail": "value \"floor(((@item.level)-1)/7)*2+2\" references path(s) absent from pipeline rollData: item.level"
-      },
-      {
-        "law": 1,
-        "category": "UNRESOLVED_AT_REF",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:animal_focus_bull",
-        "name": "Animal Focus (Bull)",
-        "ruleKey": "FlatModifier",
-        "selector": "str",
-        "detail": "value \"2 + floor((@item.level - 1) / 7) * 2\" references path(s) absent from pipeline rollData: item.level"
-      },
-      {
-        "law": 1,
-        "category": "UNRESOLVED_AT_REF",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:animal_focus_falcon",
-        "name": "Animal Focus (Falcon)",
-        "ruleKey": "FlatModifier",
-        "selector": "skill:perception",
-        "detail": "value \"floor(((@item.level)-1)/7)*2+4\" references path(s) absent from pipeline rollData: item.level"
-      },
-      {
-        "law": 1,
-        "category": "UNRESOLVED_AT_REF",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:animal_focus_frog",
-        "name": "Animal Focus (Frog)",
-        "ruleKey": "FlatModifier",
-        "selector": "skill:swim",
-        "detail": "value \"floor(((@item.level)-1)/7)*2+4\" references path(s) absent from pipeline rollData: item.level"
-      },
-      {
-        "law": 1,
-        "category": "UNRESOLVED_AT_REF",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:animal_focus_monkey",
-        "name": "Animal Focus (Monkey)",
-        "ruleKey": "FlatModifier",
-        "selector": "skill:climb",
-        "detail": "value \"floor(((@item.level)-1)/7)*2+4\" references path(s) absent from pipeline rollData: item.level"
-      },
-      {
-        "law": 1,
-        "category": "UNRESOLVED_AT_REF",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:animal_focus_owl",
-        "name": "Animal Focus (Owl)",
-        "ruleKey": "FlatModifier",
-        "selector": "skill:stealth",
-        "detail": "value \"floor(((@item.level)-1)/7)*2+4\" references path(s) absent from pipeline rollData: item.level"
-      },
-      {
-        "law": 1,
-        "category": "UNRESOLVED_AT_REF",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:animal_focus_snake",
-        "name": "Animal Focus (Snake)",
-        "ruleKey": "FlatModifier",
-        "selector": "str",
-        "detail": "value \"floor(((@item.level)-1)/7)*2+2\" references path(s) absent from pipeline rollData: item.level"
-      },
-      {
-        "law": 1,
-        "category": "UNRESOLVED_AT_REF",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:animal_focus_stag",
-        "name": "Animal Focus (Stag)",
-        "ruleKey": "FlatModifier",
-        "selector": "speed:land",
-        "detail": "value \"floor(((@item.level)-1)/7)*5+5\" references path(s) absent from pipeline rollData: item.level"
-      },
-      {
-        "law": 1,
-        "category": "UNRESOLVED_AT_REF",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:animal_focus_tiger",
-        "name": "Animal Focus (Tiger)",
-        "ruleKey": "FlatModifier",
-        "selector": "dex",
-        "detail": "value \"floor(((@item.level)-1)/7)*2+2\" references path(s) absent from pipeline rollData: item.level"
-      },
-      {
-        "law": 1,
-        "category": "UNRESOLVED_AT_REF",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:animal_focus_tiger",
-        "name": "Animal Focus (Tiger)",
-        "ruleKey": "FlatModifier",
-        "selector": "dex",
-        "detail": "value \"2 + floor((@item.level - 1) / 7) * 2\" references path(s) absent from pipeline rollData: item.level"
-      },
-      {
-        "law": 1,
-        "category": "UNRESOLVED_AT_REF",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:anticipate_peril",
-        "name": "Anticipate Peril",
-        "ruleKey": "FlatModifier",
-        "selector": "init",
-        "detail": "value \"min(5,(@item.level))\" references path(s) absent from pipeline rollData: item.level"
-      },
-      {
-        "law": 1,
-        "category": "UNRESOLVED_AT_REF",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:bestow_insight",
-        "name": "Bestow Insight",
-        "ruleKey": "FlatModifier",
-        "selector": "skill:acrobatics",
-        "detail": "value \"min(6, 2 + floor(@item.level / 4))\" references path(s) absent from pipeline rollData: item.level"
-      },
-      {
-        "law": 1,
-        "category": "UNRESOLVED_AT_REF",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:blessing_of_fervor_speed",
-        "name": "Blessing of Fervor (Speed)",
-        "ruleKey": "FlatModifier",
-        "selector": "speed:land",
-        "detail": "value \"min(@attributes.speed.land.base, 30)\" references path(s) absent from pipeline rollData: attributes.speed.land.base"
-      },
-      {
-        "law": 1,
-        "category": "UNRESOLVED_AT_REF",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:blessing_of_fervor_speed",
-        "name": "Blessing of Fervor (Speed)",
-        "ruleKey": "FlatModifier",
-        "selector": "speed:climb",
-        "detail": "value \"min(@attributes.speed.climb.base, 30)\" references path(s) absent from pipeline rollData: attributes.speed.climb.base"
-      },
-      {
-        "law": 1,
-        "category": "UNRESOLVED_AT_REF",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:blessing_of_fervor_speed",
-        "name": "Blessing of Fervor (Speed)",
-        "ruleKey": "FlatModifier",
-        "selector": "speed:swim",
-        "detail": "value \"min(@attributes.speed.swim.base, 30)\" references path(s) absent from pipeline rollData: attributes.speed.swim.base"
-      },
-      {
-        "law": 1,
-        "category": "UNRESOLVED_AT_REF",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:blessing_of_fervor_speed",
-        "name": "Blessing of Fervor (Speed)",
-        "ruleKey": "FlatModifier",
-        "selector": "speed:burrow",
-        "detail": "value \"min(@attributes.speed.burrow.base, 30)\" references path(s) absent from pipeline rollData: attributes.speed.burrow.base"
-      },
-      {
-        "law": 1,
-        "category": "UNRESOLVED_AT_REF",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:blessing_of_fervor_speed",
-        "name": "Blessing of Fervor (Speed)",
-        "ruleKey": "FlatModifier",
-        "selector": "speed:all",
-        "detail": "value \"min(@attributes.speed.fly.base, 30)\" references path(s) absent from pipeline rollData: attributes.speed.fly.base"
-      },
-      {
-        "law": 1,
-        "category": "UNRESOLVED_AT_REF",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:blessing_of_fervor_speed",
-        "name": "Blessing of Fervor (Speed)",
-        "ruleKey": "FlatModifier",
-        "selector": "speed:land",
-        "detail": "value \"min(@attributes.speed.land.base, 30)\" references path(s) absent from pipeline rollData: attributes.speed.land.base"
-      },
-      {
-        "law": 1,
-        "category": "UNRESOLVED_AT_REF",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:blessing_of_fervor_speed",
-        "name": "Blessing of Fervor (Speed)",
-        "ruleKey": "FlatModifier",
-        "selector": "speed:land",
-        "detail": "value \"min(@attributes.speed.fly.base, 30)\" references path(s) absent from pipeline rollData: attributes.speed.fly.base"
+        "selector": "skill:intimidate",
+        "detail": "value \"max(@attributes.bab.total - @skill.intimidate.rank, 0)\" references path(s) absent from pipeline rollData: skill.intimidate.rank"
       }
     ]
   },
   "law2SelectorsAndNoOps": {
-    "flatModifierSelectorInstances": 9164,
+    "flatModifierSelectorInstances": 9163,
     "uniqueFlatModifierSelectors": 149,
     "selectorClassificationCounts": {
-      "PIPELINE_STAGE4_CONSUMED": 60,
-      "DOWNSTREAM_RESOLVER_CONSUMED": 9,
-      "UNREGISTERED_OR_DEAD_SELECTOR": 80
+      "PIPELINE_STAGE4_CONSUMED": 109,
+      "DOWNSTREAM_RESOLVER_CONSUMED": 10,
+      "UNREGISTERED_OR_DEAD_SELECTOR": 30
     },
     "selectorInstanceClassificationCounts": {
-      "PIPELINE_STAGE4_CONSUMED": 7927,
-      "DOWNSTREAM_RESOLVER_CONSUMED": 76,
-      "UNREGISTERED_OR_DEAD_SELECTOR": 1161
+      "PIPELINE_STAGE4_CONSUMED": 9003,
+      "DOWNSTREAM_RESOLVER_CONSUMED": 90,
+      "UNREGISTERED_OR_DEAD_SELECTOR": 70
     },
     "otherRuleSelectorsChecked": 220,
     "otherDeadSelectors": 0,
     "entryActivationCounts": {
-      "PRODUCED_EFFECT": 11741,
-      "SILENT_NOOP_WHEN_ACTIVE": 46,
-      "EXPECTED_CONTEXTUAL_GATED": 439,
+      "PRODUCED_EFFECT": 11777,
+      "SILENT_NOOP_WHEN_ACTIVE": 9,
+      "EXPECTED_CONTEXTUAL_GATED": 440,
       "NON_PIPELINE_METADATA_RULE": 556
     },
     "deadSelectorsTop25": [
       {
         "law": 2,
         "category": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "pack": "compiled_class_abilities.json",
-        "entryId": "CMg3XT5BWssK6tcp",
-        "name": "Third Eye",
+        "pack": "compiled_item_rules.json",
+        "entryId": "feat:yai_mimic_spell",
+        "name": "Yai-Mimic Spell",
         "ruleKey": "FlatModifier",
-        "selector": "sense:darkvision",
-        "detail": "140 instance(s). Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
+        "selector": "regeneration",
+        "detail": "6 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
       },
       {
         "law": 2,
         "category": "UNREGISTERED_OR_DEAD_SELECTOR",
         "pack": "compiled_item_rules.json",
-        "entryId": "feat:allied_spellcaster",
-        "name": "Allied Spellcaster",
+        "entryId": "buff:ant_haul__cgyclqlzad1hctjv",
+        "name": "Ant Haul",
         "ruleKey": "FlatModifier",
-        "selector": "cl",
-        "detail": "120 instance(s). 100 uses in packs, but pipeline.ts Stage 4 does not compute caster level totals."
+        "selector": "carry-mult",
+        "detail": "5 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
+      },
+      {
+        "law": 2,
+        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
+        "pack": "compiled_item_rules.json",
+        "entryId": "item:amulet_of_mighty_fists_1",
+        "name": "Amulet of Mighty Fists +1",
+        "ruleKey": "FlatModifier",
+        "selector": "natural-attack",
+        "detail": "5 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
+      },
+      {
+        "law": 2,
+        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
+        "pack": "compiled_item_rules.json",
+        "entryId": "item:amulet_of_mighty_fists_1",
+        "name": "Amulet of Mighty Fists +1",
+        "ruleKey": "FlatModifier",
+        "selector": "natural-damage",
+        "detail": "5 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
+      },
+      {
+        "law": 2,
+        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
+        "pack": "compiled_item_rules.json",
+        "entryId": "buff:enlarge_person",
+        "name": "Enlarge Person",
+        "ruleKey": "FlatModifier",
+        "selector": "carry-str",
+        "detail": "4 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
       },
       {
         "law": 2,
         "category": "UNREGISTERED_OR_DEAD_SELECTOR",
         "pack": "compiled_class_abilities.json",
-        "entryId": "3MKN05JEqEYrNx7Q",
-        "name": "Dance of the Blades",
+        "entryId": "DT09HcrTJjBwRTM6",
+        "name": "Wasting Curse",
         "ruleKey": "FlatModifier",
-        "selector": "speed:land",
-        "detail": "100 instance(s). Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
+        "selector": "skill:ability:cha",
+        "detail": "4 instance(s). Non-canonical skill selector (not in CANONICAL_SKILLS; never projected by all-skills)."
+      },
+      {
+        "law": 2,
+        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
+        "pack": "compiled_item_rules.json",
+        "entryId": "buff:jitterbugs",
+        "name": "Jitterbugs",
+        "ruleKey": "FlatModifier",
+        "selector": "skill:ability:dex",
+        "detail": "4 instance(s). Non-canonical skill selector (not in CANONICAL_SKILLS; never projected by all-skills)."
       },
       {
         "law": 2,
         "category": "UNREGISTERED_OR_DEAD_SELECTOR",
         "pack": "compiled_class_abilities.json",
-        "entryId": "8q8RNXP17DVDS6Y1",
-        "name": "Spell Resistance",
+        "entryId": "20BVDykhKwxC2eca",
+        "name": "Benefit of Wisdom",
         "ruleKey": "FlatModifier",
-        "selector": "sr",
-        "detail": "99 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
-        "law": 2,
-        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "pack": "compiled_class_abilities.json",
-        "entryId": "7zISE7ODvC5Myv1p",
-        "name": "Elemental Movement (Air)",
-        "ruleKey": "FlatModifier",
-        "selector": "speed:fly",
-        "detail": "79 instance(s). Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
+        "selector": "skill:ability:int",
+        "detail": "4 instance(s). Non-canonical skill selector (not in CANONICAL_SKILLS; never projected by all-skills)."
       },
       {
         "law": 2,
@@ -519,198 +311,168 @@
         "entryId": "Po86Ft2nHRNpNogi",
         "name": "Piercing",
         "ruleKey": "FlatModifier",
-        "selector": "concentration",
-        "detail": "74 instance(s). Spellcasting selector stored in stage3.totals only; not wired into pipeline.ts Stage 4 derived totals."
+        "selector": "spell-penetration",
+        "detail": "4 instance(s). Spellcasting selector stored in stage3.totals only; not wired into pipeline.ts Stage 4 derived totals."
       },
       {
         "law": 2,
         "category": "UNREGISTERED_OR_DEAD_SELECTOR",
         "pack": "compiled_class_abilities.json",
-        "entryId": "8AJT0T9xGWRxxj5i",
-        "name": "Aquatic Adaptation",
+        "entryId": "2Az38ZPYwjYBKZd2",
+        "name": "Rage (UC)",
         "ruleKey": "FlatModifier",
-        "selector": "speed:swim",
-        "detail": "57 instance(s). Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
+        "selector": "thrown-damage",
+        "detail": "4 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
       },
       {
         "law": 2,
         "category": "UNREGISTERED_OR_DEAD_SELECTOR",
         "pack": "compiled_class_abilities.json",
-        "entryId": "b7fTc7fndOIx7jbI",
-        "name": "Healing (Judgment)",
+        "entryId": "5JFfSqLMCpbRmERa",
+        "name": "Armor Training",
         "ruleKey": "FlatModifier",
-        "selector": "fast-healing",
-        "detail": "43 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
-        "law": 2,
-        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:paragon_surge",
-        "name": "Paragon Surge",
-        "ruleKey": "FlatModifier",
-        "selector": "bonus-feats",
-        "detail": "40 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
-        "law": 2,
-        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:tap_inner_beauty",
-        "name": "Tap Inner Beauty",
-        "ruleKey": "FlatModifier",
-        "selector": "ability-check:cha",
-        "detail": "34 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
+        "selector": "armor-check-penalty:armor",
+        "detail": "3 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
       },
       {
         "law": 2,
         "category": "UNREGISTERED_OR_DEAD_SELECTOR",
         "pack": "compiled_class_abilities.json",
-        "entryId": "4OmrOhnYAx5N5eEf",
-        "name": "Power of Wyrms",
+        "entryId": "cqNz3JulUhveVipu",
+        "name": "Lifesense (4 pts)",
         "ruleKey": "FlatModifier",
-        "selector": "sense:blindsense",
-        "detail": "31 instance(s). Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
-      },
-      {
-        "law": 2,
-        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "pack": "compiled_class_abilities.json",
-        "entryId": "nCay5vdoWUADCeoJ",
-        "name": "Wall Climber",
-        "ruleKey": "FlatModifier",
-        "selector": "speed:climb",
-        "detail": "29 instance(s). Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
+        "selector": "sense:lifesense",
+        "detail": "2 instance(s). Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
       },
       {
         "law": 2,
         "category": "UNREGISTERED_OR_DEAD_SELECTOR",
         "pack": "compiled_item_rules.json",
-        "entryId": "feat:angelic_blood",
-        "name": "Angelic Blood",
-        "ruleKey": "FlatModifier",
-        "selector": "ability-check:con",
-        "detail": "28 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
-        "law": 2,
-        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:divine_power",
+        "entryId": "buff:divine_power__0hrycva2hdwunfh6",
         "name": "Divine Power",
         "ruleKey": "FlatModifier",
-        "selector": "ability-check:str",
-        "detail": "27 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
+        "selector": "skill:ability:str",
+        "detail": "2 instance(s). Non-canonical skill selector (not in CANONICAL_SKILLS; never projected by all-skills)."
+      },
+      {
+        "law": 2,
+        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
+        "pack": "compiled_item_rules.json",
+        "entryId": "buff:accurate_stance",
+        "name": "Accurate Stance",
+        "ruleKey": "FlatModifier",
+        "selector": "thrown-attack",
+        "detail": "2 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
       },
       {
         "law": 2,
         "category": "UNREGISTERED_OR_DEAD_SELECTOR",
         "pack": "compiled_class_abilities.json",
-        "entryId": "BMQdFCZvI6vexwpf",
-        "name": "Deep Fury",
+        "entryId": "APjE7Cvu9fQFYKca",
+        "name": "Protection",
         "ruleKey": "FlatModifier",
-        "selector": "sense:tremorsense",
-        "detail": "19 instance(s). Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
-      },
-      {
-        "law": 2,
-        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "pack": "compiled_item_rules.json",
-        "entryId": "feat:elemental_focus",
-        "name": "Elemental Focus",
-        "ruleKey": "FlatModifier",
-        "selector": "spell-dc",
-        "detail": "19 instance(s). Spellcasting selector stored in stage3.totals only; not wired into pipeline.ts Stage 4 derived totals."
+        "selector": "ac-crit-confirm",
+        "detail": "1 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
       },
       {
         "law": 2,
         "category": "UNREGISTERED_OR_DEAD_SELECTOR",
         "pack": "compiled_class_abilities.json",
-        "entryId": "AlrfaXXx2ywUvkqU",
-        "name": "Earth Crawler",
+        "entryId": "5JFfSqLMCpbRmERa",
+        "name": "Armor Training",
         "ruleKey": "FlatModifier",
-        "selector": "speed:burrow",
-        "detail": "18 instance(s). Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
-      },
-      {
-        "law": 2,
-        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "pack": "compiled_item_rules.json",
-        "entryId": "feat:blood_drinker",
-        "name": "Blood Drinker",
-        "ruleKey": "FlatModifier",
-        "selector": "hp-temp",
-        "detail": "14 instance(s). Duplicate of \"temp-hp\" (used by core-mechanics.ts / hp-adjustment.ts)."
-      },
-      {
-        "law": 2,
-        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:bestow_curse_atk_save_skill",
-        "name": "Bestow Curse (Atk, Save, Skill)",
-        "ruleKey": "FlatModifier",
-        "selector": "ability-check:all",
-        "detail": "13 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
-        "law": 2,
-        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:mind_fog",
-        "name": "Mind Fog",
-        "ruleKey": "FlatModifier",
-        "selector": "ability-check:wis",
-        "detail": "11 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
+        "selector": "armor-max-dex:armor",
+        "detail": "1 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
       },
       {
         "law": 2,
         "category": "UNREGISTERED_OR_DEAD_SELECTOR",
         "pack": "compiled_class_abilities.json",
-        "entryId": "CMg3XT5BWssK6tcp",
-        "name": "Third Eye",
+        "entryId": "BNP9ZzsT0hEy2V31",
+        "name": "Smiting",
         "ruleKey": "FlatModifier",
-        "selector": "sense:blindsight",
-        "detail": "11 instance(s). Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
+        "selector": "attack-bypass-dr-adamantine",
+        "detail": "1 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
+      },
+      {
+        "law": 2,
+        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
+        "pack": "compiled_class_abilities.json",
+        "entryId": "BNP9ZzsT0hEy2V31",
+        "name": "Smiting",
+        "ruleKey": "FlatModifier",
+        "selector": "attack-bypass-dr-aligned",
+        "detail": "1 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
+      },
+      {
+        "law": 2,
+        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
+        "pack": "compiled_class_abilities.json",
+        "entryId": "BNP9ZzsT0hEy2V31",
+        "name": "Smiting",
+        "ruleKey": "FlatModifier",
+        "selector": "attack-bypass-dr-magic",
+        "detail": "1 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
+      },
+      {
+        "law": 2,
+        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
+        "pack": "compiled_class_abilities.json",
+        "entryId": "HhyKCR44xtxPvTgl",
+        "name": "Hammerblow",
+        "ruleKey": "FlatModifier",
+        "selector": "attack-double-unarmed-dice",
+        "detail": "1 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
       },
       {
         "law": 2,
         "category": "UNREGISTERED_OR_DEAD_SELECTOR",
         "pack": "compiled_item_rules.json",
-        "entryId": "buff:change_shape_skinwalker_scent",
-        "name": "Change Shape (Skinwalker, Scent)",
+        "entryId": "feat:arcane_strike",
+        "name": "Arcane Strike",
         "ruleKey": "FlatModifier",
-        "selector": "sense:scent",
-        "detail": "9 instance(s). Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
+        "selector": "attack-trait-magic",
+        "detail": "1 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
+      },
+      {
+        "law": 2,
+        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
+        "pack": "compiled_class_abilities.json",
+        "entryId": "JKJoHy5NveXGaZqv",
+        "name": "Flurry of Blows",
+        "ruleKey": "FlatModifier",
+        "selector": "full-attack-extra-attacks",
+        "detail": "1 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
+      },
+      {
+        "law": 2,
+        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
+        "pack": "curated_consumables.json",
+        "entryId": "qdyvrjjqsrjhgway",
+        "name": "Barbarian Chew",
+        "ruleKey": "FlatModifier",
+        "selector": "rage-duration-rounds",
+        "detail": "1 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
       },
       {
         "law": 2,
         "category": "UNREGISTERED_OR_DEAD_SELECTOR",
         "pack": "compiled_item_rules.json",
-        "entryId": "item:emerald_ellipsoid_ioun_stone",
-        "name": "Emerald Ellipsoid Ioun Stone",
+        "entryId": "buff:true_seeing",
+        "name": "True Seeing",
         "ruleKey": "FlatModifier",
-        "selector": "hp-max",
-        "detail": "8 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
+        "selector": "sense:true-seeing",
+        "detail": "1 instance(s). Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
       },
       {
         "law": 2,
         "category": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "pack": "compiled_item_rules.json",
-        "entryId": "feat:cunning",
-        "name": "Cunning",
+        "pack": "compiled_class_abilities.json",
+        "entryId": "4O9Xj4DdzpPmwYB9",
+        "name": "Shattered Psyche Curse",
         "ruleKey": "FlatModifier",
-        "selector": "bonus-skill-ranks",
-        "detail": "7 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
-        "law": 2,
-        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "pack": "compiled_trait_rules.json",
-        "entryId": "racial_trait:changeling:hag_magic_aoe:nbbif9",
-        "name": "Hag Magic (AoE)",
-        "ruleKey": "FlatModifier",
-        "selector": "dc:school:enc",
-        "detail": "6 instance(s). Spellcasting selector stored in stage3.totals only; not wired into pipeline.ts Stage 4 derived totals."
+        "selector": "skill:ability:wis",
+        "detail": "1 instance(s). Non-canonical skill selector (not in CANONICAL_SKILLS; never projected by all-skills)."
       }
     ],
     "silentNoOpsTop25": [
@@ -778,176 +540,6 @@
         "law": 2,
         "category": "SILENT_NOOP_WHEN_ACTIVE",
         "pack": "compiled_item_rules.json",
-        "entryId": "buff:animal_focus_bear",
-        "name": "Animal Focus (Bear)",
-        "ruleKey": "FlatModifier,FlatModifier",
-        "selector": "con",
-        "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
-      },
-      {
-        "law": 2,
-        "category": "SILENT_NOOP_WHEN_ACTIVE",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:animal_focus_bull",
-        "name": "Animal Focus (Bull)",
-        "ruleKey": "FlatModifier,FlatModifier",
-        "selector": "str",
-        "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
-      },
-      {
-        "law": 2,
-        "category": "SILENT_NOOP_WHEN_ACTIVE",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:animal_focus_snake",
-        "name": "Animal Focus (Snake)",
-        "ruleKey": "FlatModifier",
-        "selector": "str",
-        "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
-      },
-      {
-        "law": 2,
-        "category": "SILENT_NOOP_WHEN_ACTIVE",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:animal_focus_tiger",
-        "name": "Animal Focus (Tiger)",
-        "ruleKey": "FlatModifier,FlatModifier",
-        "selector": "dex",
-        "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
-      },
-      {
-        "law": 2,
-        "category": "SILENT_NOOP_WHEN_ACTIVE",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:anticipate_peril",
-        "name": "Anticipate Peril",
-        "ruleKey": "FlatModifier",
-        "selector": "init",
-        "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
-      },
-      {
-        "law": 2,
-        "category": "SILENT_NOOP_WHEN_ACTIVE",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:blessing_of_fervor_speed",
-        "name": "Blessing of Fervor (Speed)",
-        "ruleKey": "FlatModifier,FlatModifier,FlatModifier,FlatModifier,FlatModifier,FlatModifier,FlatModifier",
-        "selector": "speed:land",
-        "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
-      },
-      {
-        "law": 2,
-        "category": "SILENT_NOOP_WHEN_ACTIVE",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:divine_power",
-        "name": "Divine Power",
-        "ruleKey": "FlatModifier,FlatModifier,FlatModifier,FlatModifier",
-        "selector": "attack",
-        "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
-      },
-      {
-        "law": 2,
-        "category": "SILENT_NOOP_WHEN_ACTIVE",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:hobble",
-        "name": "Hobble",
-        "ruleKey": "FlatModifier",
-        "selector": "speed:land",
-        "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
-      },
-      {
-        "law": 2,
-        "category": "SILENT_NOOP_WHEN_ACTIVE",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:lay_of_the_land",
-        "name": "Lay of the Land",
-        "ruleKey": "FlatModifier",
-        "selector": "skill:knowledge.geography",
-        "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
-      },
-      {
-        "law": 2,
-        "category": "SILENT_NOOP_WHEN_ACTIVE",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:magic_vestment",
-        "name": "Magic Vestment",
-        "ruleKey": "FlatModifier,FlatModifier",
-        "selector": "ac",
-        "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
-      },
-      {
-        "law": 2,
-        "category": "SILENT_NOOP_WHEN_ACTIVE",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:wrathful_mantle",
-        "name": "Wrathful Mantle",
-        "ruleKey": "FlatModifier,FlatModifier",
-        "selector": "all-saves",
-        "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
-      },
-      {
-        "law": 2,
-        "category": "SILENT_NOOP_WHEN_ACTIVE",
-        "pack": "compiled_item_rules.json",
-        "entryId": "feat:cunning",
-        "name": "Cunning",
-        "ruleKey": "FlatModifier",
-        "selector": "bonus-skill-ranks",
-        "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
-      },
-      {
-        "law": 2,
-        "category": "SILENT_NOOP_WHEN_ACTIVE",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:animal_focus_bear",
-        "name": "Animal Focus (Bear)",
-        "ruleKey": "FlatModifier",
-        "selector": "con",
-        "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
-      },
-      {
-        "law": 2,
-        "category": "SILENT_NOOP_WHEN_ACTIVE",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:animal_focus_bull",
-        "name": "Animal Focus (Bull)",
-        "ruleKey": "FlatModifier",
-        "selector": "str",
-        "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
-      },
-      {
-        "law": 2,
-        "category": "SILENT_NOOP_WHEN_ACTIVE",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:animal_focus_snake",
-        "name": "Animal Focus (Snake)",
-        "ruleKey": "FlatModifier",
-        "selector": "str",
-        "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
-      },
-      {
-        "law": 2,
-        "category": "SILENT_NOOP_WHEN_ACTIVE",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:animal_focus_tiger",
-        "name": "Animal Focus (Tiger)",
-        "ruleKey": "FlatModifier",
-        "selector": "dex",
-        "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
-      },
-      {
-        "law": 2,
-        "category": "SILENT_NOOP_WHEN_ACTIVE",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:animal_focus_wolf",
-        "name": "Animal Focus (Wolf)",
-        "ruleKey": "FlatModifier",
-        "selector": "sense:scent",
-        "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
-      },
-      {
-        "law": 2,
-        "category": "SILENT_NOOP_WHEN_ACTIVE",
-        "pack": "compiled_item_rules.json",
         "entryId": "buff:blood_rage_spell",
         "name": "Blood Rage (Spell)",
         "ruleKey": "FlatModifier",
@@ -957,249 +549,25 @@
       {
         "law": 2,
         "category": "SILENT_NOOP_WHEN_ACTIVE",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:chaos_totem_greater",
-        "name": "Chaos Totem, Greater",
-        "ruleKey": "ResistanceDR",
-        "selector": null,
+        "pack": "compiled_trait_rules.json",
+        "entryId": "trait:defender_of_the_society_fighter_pathfinder_society",
+        "name": "Defender of the Society (Fighter, Pathfinder Society)",
+        "ruleKey": "FlatModifier",
+        "selector": "ac",
+        "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
+      },
+      {
+        "law": 2,
+        "category": "SILENT_NOOP_WHEN_ACTIVE",
+        "pack": "compiled_trait_rules.json",
+        "entryId": "trait:pragmatic_activator",
+        "name": "Pragmatic Activator",
+        "ruleKey": "FlatModifier",
+        "selector": "skill:useMagicDevice",
         "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
       }
     ],
     "allDeadSelectorBuckets": [
-      {
-        "selector": "sense:darkvision",
-        "count": 140,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_class_abilities.json",
-        "sampleEntryId": "CMg3XT5BWssK6tcp",
-        "sampleName": "Third Eye",
-        "note": "Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
-      },
-      {
-        "selector": "cl",
-        "count": 120,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_item_rules.json",
-        "sampleEntryId": "feat:allied_spellcaster",
-        "sampleName": "Allied Spellcaster",
-        "note": "100 uses in packs, but pipeline.ts Stage 4 does not compute caster level totals."
-      },
-      {
-        "selector": "speed:land",
-        "count": 100,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_class_abilities.json",
-        "sampleEntryId": "3MKN05JEqEYrNx7Q",
-        "sampleName": "Dance of the Blades",
-        "note": "Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
-      },
-      {
-        "selector": "sr",
-        "count": 99,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_class_abilities.json",
-        "sampleEntryId": "8q8RNXP17DVDS6Y1",
-        "sampleName": "Spell Resistance",
-        "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
-        "selector": "speed:fly",
-        "count": 79,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_class_abilities.json",
-        "sampleEntryId": "7zISE7ODvC5Myv1p",
-        "sampleName": "Elemental Movement (Air)",
-        "note": "Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
-      },
-      {
-        "selector": "concentration",
-        "count": 74,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_class_abilities.json",
-        "sampleEntryId": "Po86Ft2nHRNpNogi",
-        "sampleName": "Piercing",
-        "note": "Spellcasting selector stored in stage3.totals only; not wired into pipeline.ts Stage 4 derived totals."
-      },
-      {
-        "selector": "speed:swim",
-        "count": 57,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_class_abilities.json",
-        "sampleEntryId": "8AJT0T9xGWRxxj5i",
-        "sampleName": "Aquatic Adaptation",
-        "note": "Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
-      },
-      {
-        "selector": "fast-healing",
-        "count": 43,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_class_abilities.json",
-        "sampleEntryId": "b7fTc7fndOIx7jbI",
-        "sampleName": "Healing (Judgment)",
-        "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
-        "selector": "bonus-feats",
-        "count": 40,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_item_rules.json",
-        "sampleEntryId": "buff:paragon_surge",
-        "sampleName": "Paragon Surge",
-        "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
-        "selector": "ability-check:cha",
-        "count": 34,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_item_rules.json",
-        "sampleEntryId": "buff:tap_inner_beauty",
-        "sampleName": "Tap Inner Beauty",
-        "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
-        "selector": "sense:blindsense",
-        "count": 31,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_class_abilities.json",
-        "sampleEntryId": "4OmrOhnYAx5N5eEf",
-        "sampleName": "Power of Wyrms",
-        "note": "Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
-      },
-      {
-        "selector": "speed:climb",
-        "count": 29,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_class_abilities.json",
-        "sampleEntryId": "nCay5vdoWUADCeoJ",
-        "sampleName": "Wall Climber",
-        "note": "Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
-      },
-      {
-        "selector": "ability-check:con",
-        "count": 28,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_item_rules.json",
-        "sampleEntryId": "feat:angelic_blood",
-        "sampleName": "Angelic Blood",
-        "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
-        "selector": "ability-check:str",
-        "count": 27,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_item_rules.json",
-        "sampleEntryId": "buff:divine_power",
-        "sampleName": "Divine Power",
-        "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
-        "selector": "sense:tremorsense",
-        "count": 19,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_class_abilities.json",
-        "sampleEntryId": "BMQdFCZvI6vexwpf",
-        "sampleName": "Deep Fury",
-        "note": "Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
-      },
-      {
-        "selector": "spell-dc",
-        "count": 19,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_item_rules.json",
-        "sampleEntryId": "feat:elemental_focus",
-        "sampleName": "Elemental Focus",
-        "note": "Spellcasting selector stored in stage3.totals only; not wired into pipeline.ts Stage 4 derived totals."
-      },
-      {
-        "selector": "speed:burrow",
-        "count": 18,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_class_abilities.json",
-        "sampleEntryId": "AlrfaXXx2ywUvkqU",
-        "sampleName": "Earth Crawler",
-        "note": "Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
-      },
-      {
-        "selector": "hp-temp",
-        "count": 14,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_item_rules.json",
-        "sampleEntryId": "feat:blood_drinker",
-        "sampleName": "Blood Drinker",
-        "note": "Duplicate of \"temp-hp\" (used by core-mechanics.ts / hp-adjustment.ts)."
-      },
-      {
-        "selector": "ability-check:all",
-        "count": 13,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_item_rules.json",
-        "sampleEntryId": "buff:bestow_curse_atk_save_skill",
-        "sampleName": "Bestow Curse (Atk, Save, Skill)",
-        "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
-        "selector": "ability-check:wis",
-        "count": 11,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_item_rules.json",
-        "sampleEntryId": "buff:mind_fog",
-        "sampleName": "Mind Fog",
-        "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
-        "selector": "sense:blindsight",
-        "count": 11,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_class_abilities.json",
-        "sampleEntryId": "CMg3XT5BWssK6tcp",
-        "sampleName": "Third Eye",
-        "note": "Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
-      },
-      {
-        "selector": "sense:scent",
-        "count": 9,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_item_rules.json",
-        "sampleEntryId": "buff:change_shape_skinwalker_scent",
-        "sampleName": "Change Shape (Skinwalker, Scent)",
-        "note": "Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
-      },
-      {
-        "selector": "hp-max",
-        "count": 8,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_item_rules.json",
-        "sampleEntryId": "item:emerald_ellipsoid_ioun_stone",
-        "sampleName": "Emerald Ellipsoid Ioun Stone",
-        "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
-        "selector": "bonus-skill-ranks",
-        "count": 7,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_item_rules.json",
-        "sampleEntryId": "feat:cunning",
-        "sampleName": "Cunning",
-        "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
-        "selector": "dc:school:enc",
-        "count": 6,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_trait_rules.json",
-        "sampleEntryId": "racial_trait:changeling:hag_magic_aoe:nbbif9",
-        "sampleName": "Hag Magic (AoE)",
-        "note": "Spellcasting selector stored in stage3.totals only; not wired into pipeline.ts Stage 4 derived totals."
-      },
-      {
-        "selector": "dc:school:ill",
-        "count": 6,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_trait_rules.json",
-        "sampleEntryId": "racial_trait:gnome:bleachling:ojx2bx",
-        "sampleName": "Bleachling",
-        "note": "Spellcasting selector stored in stage3.totals only; not wired into pipeline.ts Stage 4 derived totals."
-      },
       {
         "selector": "regeneration",
         "count": 6,
@@ -1210,20 +578,11 @@
         "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
       },
       {
-        "selector": "skill:ste",
-        "count": 6,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_class_abilities.json",
-        "sampleEntryId": "U2YBSx1s8cT8iDq1",
-        "sampleName": "Favored Terrain",
-        "note": "Legacy 3-letter abbreviation; canonical key is \"skill:stealth\"."
-      },
-      {
         "selector": "carry-mult",
         "count": 5,
         "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
         "samplePack": "compiled_item_rules.json",
-        "sampleEntryId": "buff:ant_haul",
+        "sampleEntryId": "buff:ant_haul__cgyclqlzad1hctjv",
         "sampleName": "Ant Haul",
         "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
       },
@@ -1243,15 +602,6 @@
         "samplePack": "compiled_item_rules.json",
         "sampleEntryId": "item:amulet_of_mighty_fists_1",
         "sampleName": "Amulet of Mighty Fists +1",
-        "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
-        "selector": "ability-check:int",
-        "count": 4,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_item_rules.json",
-        "sampleEntryId": "feat:elongated_cranium",
-        "sampleName": "Elongated Cranium",
         "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
       },
       {
@@ -1291,24 +641,6 @@
         "note": "Non-canonical skill selector (not in CANONICAL_SKILLS; never projected by all-skills)."
       },
       {
-        "selector": "skill:knw",
-        "count": 4,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_class_abilities.json",
-        "sampleEntryId": "JnXrphJlr1ULx1MK",
-        "sampleName": "Studied Target",
-        "note": "Legacy 3-letter abbreviation; canonical key is \"skill:knowledge\"."
-      },
-      {
-        "selector": "skill:per",
-        "count": 4,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_class_abilities.json",
-        "sampleEntryId": "JnXrphJlr1ULx1MK",
-        "sampleName": "Studied Target",
-        "note": "Legacy 3-letter abbreviation; canonical key is \"skill:perception\"."
-      },
-      {
         "selector": "spell-penetration",
         "count": 4,
         "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
@@ -1327,15 +659,6 @@
         "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
       },
       {
-        "selector": "ability-check:dex",
-        "count": 3,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_item_rules.json",
-        "sampleEntryId": "buff:jitterbugs",
-        "sampleName": "Jitterbugs",
-        "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
         "selector": "armor-check-penalty:armor",
         "count": 3,
         "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
@@ -1343,42 +666,6 @@
         "sampleEntryId": "5JFfSqLMCpbRmERa",
         "sampleName": "Armor Training",
         "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
-        "selector": "skill:blf",
-        "count": 3,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_class_abilities.json",
-        "sampleEntryId": "JnXrphJlr1ULx1MK",
-        "sampleName": "Studied Target",
-        "note": "Legacy 3-letter abbreviation; canonical key is \"skill:bluff\"."
-      },
-      {
-        "selector": "skill:esc",
-        "count": 3,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_equipment_catalog.json",
-        "sampleEntryId": "slick",
-        "sampleName": "Slick",
-        "note": "Legacy 3-letter abbreviation; canonical key is \"skill:escapeArtist\"."
-      },
-      {
-        "selector": "skill:sur",
-        "count": 3,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_class_abilities.json",
-        "sampleEntryId": "JnXrphJlr1ULx1MK",
-        "sampleName": "Studied Target",
-        "note": "Legacy 3-letter abbreviation; canonical key is \"skill:survival\"."
-      },
-      {
-        "selector": "dc:school:div",
-        "count": 2,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_trait_rules.json",
-        "sampleEntryId": "racial_trait:magical:dreamspeaker:4fwbwy",
-        "sampleName": "Dreamspeaker",
-        "note": "Spellcasting selector stored in stage3.totals only; not wired into pipeline.ts Stage 4 derived totals."
       },
       {
         "selector": "sense:lifesense",
@@ -1394,27 +681,9 @@
         "count": 2,
         "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
         "samplePack": "compiled_item_rules.json",
-        "sampleEntryId": "buff:divine_power",
+        "sampleEntryId": "buff:divine_power__0hrycva2hdwunfh6",
         "sampleName": "Divine Power",
         "note": "Non-canonical skill selector (not in CANONICAL_SKILLS; never projected by all-skills)."
-      },
-      {
-        "selector": "skill:hea",
-        "count": 2,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "curated_consumables.json",
-        "sampleEntryId": "gyvnzdhtrtxxzvpg",
-        "sampleName": "Bloodblock",
-        "note": "Legacy 3-letter abbreviation; canonical key is \"skill:heal\"."
-      },
-      {
-        "selector": "skill:sen",
-        "count": 2,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_class_abilities.json",
-        "sampleEntryId": "JnXrphJlr1ULx1MK",
-        "sampleName": "Studied Target",
-        "note": "Legacy 3-letter abbreviation; canonical key is \"skill:senseMotive\"."
       },
       {
         "selector": "thrown-attack",
@@ -1489,69 +758,6 @@
         "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
       },
       {
-        "selector": "caster-level",
-        "count": 1,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_item_rules.json",
-        "sampleEntryId": "feat:varisian_tattoo",
-        "sampleName": "Varisian Tattoo",
-        "note": "Not normalized by stacking.ts; distinct from \"cl\" (100 uses). Neither is read in Stage 4 derived totals."
-      },
-      {
-        "selector": "cl:school:div",
-        "count": 1,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_trait_rules.json",
-        "sampleEntryId": "racial_trait:gnome:bleachling_magic:somwse",
-        "sampleName": "Bleachling Magic",
-        "note": "Spellcasting selector stored in stage3.totals only; not wired into pipeline.ts Stage 4 derived totals."
-      },
-      {
-        "selector": "cl:school:ill",
-        "count": 1,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_trait_rules.json",
-        "sampleEntryId": "racial_trait:half_elf:disregarded:ua3zew",
-        "sampleName": "Disregarded",
-        "note": "Spellcasting selector stored in stage3.totals only; not wired into pipeline.ts Stage 4 derived totals."
-      },
-      {
-        "selector": "cl:school:trs",
-        "count": 1,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_trait_rules.json",
-        "sampleEntryId": "racial_trait:half_elf_spireborn_only:mordant_envoy:thceev",
-        "sampleName": "Mordant Envoy",
-        "note": "Spellcasting selector stored in stage3.totals only; not wired into pipeline.ts Stage 4 derived totals."
-      },
-      {
-        "selector": "dc:school:abj",
-        "count": 1,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_trait_rules.json",
-        "sampleEntryId": "racial_trait:magical:enclave_protector:inprx7",
-        "sampleName": "Enclave Protector",
-        "note": "Spellcasting selector stored in stage3.totals only; not wired into pipeline.ts Stage 4 derived totals."
-      },
-      {
-        "selector": "dc:school:nec",
-        "count": 1,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_trait_rules.json",
-        "sampleEntryId": "racial_trait:gnome:fell_magic_gnome:lulo5q",
-        "sampleName": "Fell Magic (Gnome)",
-        "note": "Spellcasting selector stored in stage3.totals only; not wired into pipeline.ts Stage 4 derived totals."
-      },
-      {
-        "selector": "dc:school:trs",
-        "count": 1,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_trait_rules.json",
-        "sampleEntryId": "racial_trait:gnome:utilitarian_magic:2jjkiy",
-        "sampleName": "Utilitarian Magic",
-        "note": "Spellcasting selector stored in stage3.totals only; not wired into pipeline.ts Stage 4 derived totals."
-      },
-      {
         "selector": "full-attack-extra-attacks",
         "count": 1,
         "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
@@ -1606,42 +812,6 @@
         "note": "Non-canonical skill selector (not in CANONICAL_SKILLS; never projected by all-skills)."
       },
       {
-        "selector": "skill:dip",
-        "count": 1,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "curated_consumables.json",
-        "sampleEntryId": "pxnqjyslycsvekaz",
-        "sampleName": "Clear Ear",
-        "note": "Legacy 3-letter abbreviation; canonical key is \"skill:diplomacy\"."
-      },
-      {
-        "selector": "skill:dis",
-        "count": 1,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "curated_consumables.json",
-        "sampleEntryId": "pxnqjyslycsvekaz",
-        "sampleName": "Clear Ear",
-        "note": "Legacy 3-letter abbreviation; canonical key is \"skill:disguise\"."
-      },
-      {
-        "selector": "skill:han",
-        "count": 1,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "curated_consumables.json",
-        "sampleEntryId": "pxnqjyslycsvekaz",
-        "sampleName": "Clear Ear",
-        "note": "Legacy 3-letter abbreviation; canonical key is \"skill:handleAnimal\"."
-      },
-      {
-        "selector": "skill:int",
-        "count": 1,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "curated_consumables.json",
-        "sampleEntryId": "pxnqjyslycsvekaz",
-        "sampleName": "Clear Ear",
-        "note": "Legacy 3-letter abbreviation; canonical key is \"skill:intimidate\"."
-      },
-      {
         "selector": "skill:lore",
         "count": 1,
         "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
@@ -1649,24 +819,6 @@
         "sampleEntryId": "feat:skill_focus_lore",
         "sampleName": "Skill Focus (Lore)",
         "note": "Non-canonical skill selector (not in CANONICAL_SKILLS; never projected by all-skills)."
-      },
-      {
-        "selector": "skill:prf",
-        "count": 1,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "curated_consumables.json",
-        "sampleEntryId": "pxnqjyslycsvekaz",
-        "sampleName": "Clear Ear",
-        "note": "Legacy 3-letter abbreviation; canonical key is \"skill:perform\"."
-      },
-      {
-        "selector": "skill:umd",
-        "count": 1,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "curated_consumables.json",
-        "sampleEntryId": "pxnqjyslycsvekaz",
-        "sampleName": "Clear Ear",
-        "note": "Legacy 3-letter abbreviation; canonical key is \"skill:useMagicDevice\"."
       },
       {
         "selector": "speed:all",
@@ -1715,7 +867,7 @@
       "su": 1225
     },
     "suSpSpellEntriesChecked": 3734,
-    "suSpSpellRulesSuppressed": 6809,
+    "suSpSpellRulesSuppressed": 6810,
     "suSpSpellLeaks": 0,
     "exEntriesChecked": 487,
     "exRulesOverSuppressed": 0,

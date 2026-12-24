@@ -1903,9 +1903,9 @@ export class ActorPF extends foundry.documents.Actor {
 
     let result;
     if (options.refresh === false) {
-      result = this._rollData?.deref();
+      result = this._rollData;
       if (result) options.cache = false; // Do not re-cache
-      else options.refresh = true; // Mush refresh
+      else options.refresh = true; // Must refresh
     }
 
     result ??= this.system.getRollData?.(options) ?? this.system;
@@ -1916,7 +1916,11 @@ export class ActorPF extends foundry.documents.Actor {
     pf1.utils.internal.callHook(hookId, this, result);
 
     if (options.cache) {
-      this._rollData = new WeakRef(result);
+      // Plain strong reference instead of WeakRef: V8 keeps WeakRef targets strongly alive
+      // in weak_refs_keep_during_job until the end of the microtask/job (~10 MB/actor across
+      // applyChanges refreshes). The cache is explicitly cleared on prepareData/prepareBaseData/
+      // prepareDerivedData so overwriting it frees the previous rollData immediately.
+      this._rollData = result;
     }
 
     return result;

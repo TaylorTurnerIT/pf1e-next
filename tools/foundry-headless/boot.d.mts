@@ -51,6 +51,19 @@ export interface BootHeadlessOptions {
   force?: boolean;
 }
 
+export interface FoundryPackageMeta {
+  version: string;
+  coreVersion: string;
+  release: {
+    generation: number;
+    build: number;
+    channel: string;
+    version: string;
+    node_version: number;
+  };
+}
+
+export declare function readFoundryPackageMeta(foundryAppDir?: string): FoundryPackageMeta;
 export declare function bootHeadlessFoundry(options?: BootHeadlessOptions): Promise<HeadlessRuntimeHandle>;
 export declare function createHeadlessActor(data: Record<string, unknown>, options?: Record<string, unknown>): Promise<any>;
 export declare function resetHeadlessWorld(): Promise<void>;

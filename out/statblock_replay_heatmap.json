@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAtUtc": "2026-12-24T03:14:29.962Z",
+  "generatedAtUtc": "2026-12-24T03:48:19.179Z",
   "original_book_verified": false,
   "headlessRuntime": {
     "booted": true,
@@ -8,7 +8,7 @@
     "foundryAppDir": "/Applications/Foundry Virtual Tabletop.app/Contents/Resources/app",
     "systemId": "pf1-next",
     "systemVersion": "0.1.0-alpha.1",
-    "bootMs": 921.76,
+    "bootMs": 921.7,
     "ruleIndex": {
       "featPrereqCount": 2938,
       "spellEffectLinkCount": 2594,
@@ -68,20 +68,18 @@
     "itemPackEntries": 1927,
     "compiledEquipEntries": 3486
   },
-  "elapsedMs": 9575,
+  "elapsedMs": 11369,
   "summary": {
     "corpus1Inventory10": "10/10",
     "corpus2Standard30Core": "30/30",
     "corpus2Standard30DagLegal": "11/30",
     "corpus3aBasicMonsters": "15/15",
-    "corpus3bBestiary60": "55/60",
-    "totalUniqueGaps": 55,
+    "corpus3bBestiary60": "60/60",
+    "totalUniqueGaps": 50,
     "gapCountsByKind": {
       "BASIC_MONSTER_VALIDATION_WARNING": 15,
       "MISSING_ITEM": 49,
-      "BESTIARY_DR_AND_LOGIC_DROPPED": 5,
       "MISSING_TRAIT": 4,
-      "BESTIARY_DR_MITIGATION_FAILED": 1,
       "MISSING_FEAT_PACK_DOC": 25,
       "MISSING_FEAT_PREREQ_NODE": 1,
       "BESTIARY_ER_UNPARSED": 1
@@ -1675,7 +1673,7 @@
       }
     },
     "total": 60,
-    "cleanPassCount": 55,
+    "cleanPassCount": 60,
     "drMismatches": 0,
     "erMismatches": 0,
     "unparsedDrCount": 0,
@@ -2561,9 +2559,7 @@
         "extractedErCount": 0,
         "swarmOk": null,
         "incorpOk": null,
-        "mismatches": [
-          "dr_and_degraded_to_or:10/adamantine and blugeoning"
-        ]
+        "mismatches": []
       },
       {
         "id": "creature:artemis:mote_archon_swarm",
@@ -2810,9 +2806,7 @@
         "extractedErCount": 1,
         "swarmOk": null,
         "incorpOk": null,
-        "mismatches": [
-          "dr_and_degraded_to_or:10/good and silver"
-        ]
+        "mismatches": []
       },
       {
         "id": "creature:artemis:crime_lord",
@@ -2958,9 +2952,7 @@
         "extractedErCount": 0,
         "swarmOk": null,
         "incorpOk": true,
-        "mismatches": [
-          "dr_and_degraded_to_or:15/cold iron and good"
-        ]
+        "mismatches": []
       },
       {
         "id": "creature:artemis:akvan",
@@ -2987,9 +2979,7 @@
         "extractedErCount": 2,
         "swarmOk": null,
         "incorpOk": null,
-        "mismatches": [
-          "dr_and_degraded_to_or:15/cold iron and good"
-        ]
+        "mismatches": []
       },
       {
         "id": "creature:artemis:euryale",
@@ -3009,10 +2999,7 @@
         "extractedErCount": 0,
         "swarmOk": null,
         "incorpOk": null,
-        "mismatches": [
-          "dr_and_degraded_to_or:15/good and slashing",
-          "dr_did_not_mitigate:topDr=15,dmg30->30"
-        ]
+        "mismatches": []
       }
     ]
   },
@@ -3209,29 +3196,6 @@
         ]
       },
       {
-        "kind": "BESTIARY_DR_AND_LOGIC_DROPPED",
-        "key": "15/cold iron and good",
-        "label": "Foundry v14 resistance-fields.mjs drops DR AND operator: 15/cold iron and good",
-        "severity": 5,
-        "hitCount": 2,
-        "weightedScore": 10,
-        "corpora": [
-          "corpus3b_bestiary60"
-        ],
-        "examples": [
-          {
-            "corpus": "corpus3b_bestiary60",
-            "entityId": "Grim Reaper",
-            "detail": "extracted=15/or"
-          },
-          {
-            "corpus": "corpus3b_bestiary60",
-            "entityId": "Akvan",
-            "detail": "extracted=15/or"
-          }
-        ]
-      },
-      {
         "kind": "MISSING_ITEM",
         "key": "adaptive longbow",
         "label": "Missing item: +3 Adaptive Composite Longbow",
@@ -3376,78 +3340,6 @@
             "corpus": "corpus2_standard30",
             "entityId": "std_25_cleric_reach_buffer",
             "detail": "slot=slotless"
-          }
-        ]
-      },
-      {
-        "kind": "BESTIARY_DR_AND_LOGIC_DROPPED",
-        "key": "10/adamantine and blugeoning",
-        "label": "Foundry v14 resistance-fields.mjs drops DR AND operator: 10/adamantine and blugeoning",
-        "severity": 5,
-        "hitCount": 1,
-        "weightedScore": 5,
-        "corpora": [
-          "corpus3b_bestiary60"
-        ],
-        "examples": [
-          {
-            "corpus": "corpus3b_bestiary60",
-            "entityId": "Clockwork Nautiloid",
-            "detail": "extracted=10/or"
-          }
-        ]
-      },
-      {
-        "kind": "BESTIARY_DR_AND_LOGIC_DROPPED",
-        "key": "10/good and silver",
-        "label": "Foundry v14 resistance-fields.mjs drops DR AND operator: 10/good and silver",
-        "severity": 5,
-        "hitCount": 1,
-        "weightedScore": 5,
-        "corpora": [
-          "corpus3b_bestiary60"
-        ],
-        "examples": [
-          {
-            "corpus": "corpus3b_bestiary60",
-            "entityId": "Advodaza",
-            "detail": "extracted=10/or"
-          }
-        ]
-      },
-      {
-        "kind": "BESTIARY_DR_AND_LOGIC_DROPPED",
-        "key": "15/good and slashing",
-        "label": "Foundry v14 resistance-fields.mjs drops DR AND operator: 15/good and slashing",
-        "severity": 5,
-        "hitCount": 1,
-        "weightedScore": 5,
-        "corpora": [
-          "corpus3b_bestiary60"
-        ],
-        "examples": [
-          {
-            "corpus": "corpus3b_bestiary60",
-            "entityId": "Euryale",
-            "detail": "extracted=15/or"
-          }
-        ]
-      },
-      {
-        "kind": "BESTIARY_DR_MITIGATION_FAILED",
-        "key": "dr_15/good and slashing",
-        "label": "DR did not mitigate nonmagical slashing: 15/good and slashing",
-        "severity": 4.5,
-        "hitCount": 1,
-        "weightedScore": 4.5,
-        "corpora": [
-          "corpus3b_bestiary60"
-        ],
-        "examples": [
-          {
-            "corpus": "corpus3b_bestiary60",
-            "entityId": "Euryale",
-            "detail": "topDr=15"
           }
         ]
       },
@@ -4179,13 +4071,11 @@
         ]
       }
     ],
-    "allGapCount": 55,
+    "allGapCount": 50,
     "byKind": {
       "BASIC_MONSTER_VALIDATION_WARNING": 15,
       "MISSING_ITEM": 49,
-      "BESTIARY_DR_AND_LOGIC_DROPPED": 5,
       "MISSING_TRAIT": 4,
-      "BESTIARY_DR_MITIGATION_FAILED": 1,
       "MISSING_FEAT_PACK_DOC": 25,
       "MISSING_FEAT_PREREQ_NODE": 1,
       "BESTIARY_ER_UNPARSED": 1

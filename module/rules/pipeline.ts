@@ -156,6 +156,11 @@ export interface ActorItemInput {
   readonly powerType?: AuraPowerType;
   /** Optional PF1e special ability type (`"ex"`, `"su"`, `"sp"`, `"spell"`, `"natural"`, `"none"`). */
   readonly abilityType?: string;
+  /** Optional item level / caster level override for `@item.level` / `@item.unlevel` formulas. */
+  readonly level?: number;
+  readonly casterLevel?: number;
+  /** Optional item remaining uses override for `@item.uses.value` formulas. */
+  readonly uses?: { readonly value?: number; readonly max?: number };
   /** Optional Foundry-shaped item system data carrying `abilityType` and common structural flags. */
   readonly system?: {
     readonly abilityType?: string;
@@ -166,6 +171,9 @@ export interface ActorItemInput {
     readonly equipped?: boolean;
     readonly active?: boolean;
     readonly disabled?: boolean;
+    readonly level?: number;
+    readonly cl?: number;
+    readonly uses?: { readonly value?: number; readonly max?: number };
     readonly rules?: readonly PF1RuleElementSource[];
   };
   /** True when an effect is exempt from Antimagic Field (artifact, deity, instantaneous conjuration, etc.). */
@@ -204,6 +212,14 @@ export interface ActorPipelineInput {
   readonly rollOptionToggles?: Readonly<Record<string, boolean | string>>;
   readonly storedChoices?: Readonly<Record<string, string>>;
   readonly knownSkills?: readonly string[];
+  /** Optional current HP for `@attributes.hp.value` formulas (default: 0). */
+  readonly hp?: number;
+  /** Optional base caster level for `@cl` formulas & Stage 4 `spellcasting.casterLevel` (default: actor level). */
+  readonly casterLevel?: number;
+  /** Optional mythic tier for `@tier` formulas (default: 0). */
+  readonly mythicTier?: number;
+  /** Optional base movement speeds in feet (default: land 30 for Med+/20 for Small-, others 0). */
+  readonly speeds?: Partial<Record<"land" | "fly" | "swim" | "climb" | "burrow", number>>;
 }
 
 export interface SuppressedAntimagicDiagnostic {
@@ -221,6 +237,8 @@ interface RuleEnvelope {
   readonly itemTag: string | null;
   readonly itemName: string | null;
   readonly itemCreatedTime?: number | null;
+  readonly itemLevel?: number;
+  readonly itemUsesValue?: number;
   readonly isSizeSpell: boolean;
   readonly powerType: AuraPowerType;
   readonly abilityType: PF1AbilityType;
@@ -396,6 +414,10 @@ interface NormalizedActorBaseline {
   readonly gearItems: readonly PolymorphGearDescriptor[];
   readonly baseValues: ReadonlyMap<string, number | string>;
   readonly knownSkills: readonly string[];
+  readonly hpValue: number;
+  readonly casterLevel: number;
+  readonly mythicTier: number;
+  readonly baseSpeeds: Readonly<Record<"land" | "fly" | "swim" | "climb" | "burrow", number>>;
 }
 
 export interface PipelineStage2State {
@@ -432,10 +454,13 @@ export interface PipelineStage3State {
   /** Internal snapshots enabling non-mutating O(1)-clone Stage 5 evaluation. */
   readonly _unconditionalLedger: StackingLedgerLike;
   readonly _stage3Ledger: StackingLedgerLike;
+  readonly _unconditionalAliases: ReadonlySet<string>;
   readonly _predicatedOrDeferredFlatRules: readonly {
     rule: FlatModifierRule;
     sourceTag: string;
     sourceLabel: string;
+    itemLevel?: number;
+    itemUsesValue?: number;
   }[];
   readonly _rollData: FormulaRollData;
   readonly _stage3Context: RollContext;
@@ -478,6 +503,44 @@ export interface DerivedActorTotals extends Record<string, unknown> {
   readonly damage: {
     readonly melee: number;
     readonly ranged: number;
+  };
+  readonly hp: {
+    readonly maxBonus: number;
+    readonly fastHealing: number;
+  };
+  readonly sr: number;
+  readonly bonusFeats: number;
+  readonly bonusSkillRanks: number;
+  readonly spellcasting: {
+    readonly casterLevel: number;
+    readonly casterLevelBonus: number;
+    readonly concentrationBonus: number;
+    readonly spellDcBonus: number;
+    readonly dcBySchool: Readonly<Record<string, number>>;
+    readonly clBySchool: Readonly<Record<string, number>>;
+  };
+  readonly speed: {
+    readonly land: number;
+    readonly fly: number;
+    readonly swim: number;
+    readonly climb: number;
+    readonly burrow: number;
+  };
+  readonly senses: {
+    readonly darkvision: number;
+    readonly blindsense: number;
+    readonly blindsight: number;
+    readonly tremorsense: number;
+    readonly scent: number;
+  };
+  readonly abilityChecks: {
+    readonly all: number;
+    readonly str: number;
+    readonly dex: number;
+    readonly con: number;
+    readonly int: number;
+    readonly wis: number;
+    readonly cha: number;
   };
   readonly defenses: EvaluatedDefenses;
   readonly auras: readonly EvaluatedAura[];
@@ -619,6 +682,91 @@ const NATURAL_REACH_LONG: Readonly<Record<SizeKey, { melee: number; reach: numbe
 });
 
 const ABILITY_TARGET_SET = new Set<string>(ABILITY_KEYS);
+
+const SPEED_MODES = ["land", "fly", "swim", "climb", "burrow"] as const;
+
+/**
+ * Canonicalize legacy 3-letter PF1e skill selector abbreviations and known
+ * duplicate selector aliases into their single canonical pipeline key.
+ */
+const PIPELINE_SELECTOR_ALIASES: Readonly<Record<string, string>> = Object.freeze({
+  "caster-level": "cl",
+  "hp-temp": "temp-hp",
+  "skill:per": "skill:perception",
+  "skill:ste": "skill:stealth",
+  "skill:knw": "skill:knowledge",
+  "skill:blf": "skill:bluff",
+  "skill:sur": "skill:survival",
+  "skill:esc": "skill:escapeArtist",
+  "skill:sen": "skill:senseMotive",
+  "skill:hea": "skill:heal",
+  "skill:dip": "skill:diplomacy",
+  "skill:dis": "skill:disguise",
+  "skill:han": "skill:handleAnimal",
+  "skill:int": "skill:intimidate",
+  "skill:prf": "skill:perform",
+  "skill:umd": "skill:useMagicDevice",
+});
+
+export function canonicalizePipelineSelector(selector: string): string {
+  return PIPELINE_SELECTOR_ALIASES[selector] ?? selector;
+}
+
+/**
+ * Mirror resolved canonical totals back onto any legacy alias keys that were
+ * actually referenced by active rules (or queried as Stage 5 domain) so
+ * existing callers reading legacy keys still observe the single deduplicated
+ * ledger total without creating duplicate BonusLedger entries.
+ */
+function mirrorUsedAliasesInTotals(
+  totals: ReadonlyMap<string, number>,
+  usedAliases: ReadonlySet<string>,
+): ReadonlyMap<string, number> {
+  if (usedAliases.size === 0) return totals;
+  const mirrored = new Map<string, number>(totals);
+  for (const alias of usedAliases) {
+    const canonical = PIPELINE_SELECTOR_ALIASES[alias];
+    if (!canonical) continue;
+    const val = totals.get(canonical);
+    if (val !== undefined) {
+      mirrored.set(alias, val);
+    }
+  }
+  return mirrored;
+}
+
+function buildSpeedRollDataNodes(
+  speeds: Readonly<Record<(typeof SPEED_MODES)[number], number>>,
+): Readonly<Record<(typeof SPEED_MODES)[number], Readonly<{ base: number; total: number }>>> {
+  return Object.freeze({
+    land: Object.freeze({ base: speeds.land, total: speeds.land }),
+    fly: Object.freeze({ base: speeds.fly, total: speeds.fly }),
+    swim: Object.freeze({ base: speeds.swim, total: speeds.swim }),
+    climb: Object.freeze({ base: speeds.climb, total: speeds.climb }),
+    burrow: Object.freeze({ base: speeds.burrow, total: speeds.burrow }),
+  });
+}
+
+function resolveItemRollData(
+  baseRollData: FormulaRollData,
+  fallbackLevel: number,
+  itemLevel?: number,
+  itemUsesValue?: number,
+): FormulaRollData {
+  if (itemLevel === undefined && itemUsesValue === undefined) {
+    return baseRollData;
+  }
+  const resolvedLevel = itemLevel !== undefined && Number.isFinite(itemLevel) ? itemLevel : fallbackLevel;
+  const resolvedUses = itemUsesValue !== undefined && Number.isFinite(itemUsesValue) ? itemUsesValue : 0;
+  return {
+    ...baseRollData,
+    item: {
+      level: resolvedLevel,
+      unlevel: resolvedLevel,
+      uses: { value: resolvedUses },
+    },
+  };
+}
 
 function computeAbilityMod(score: number, damage: number, penalty: number): number {
   const baseMod = Math.floor((score - 10) / 2);
@@ -840,6 +988,10 @@ export function createActorPreparationPipeline(
 
           if (item.rules && item.rules.length > 0) {
             const itemTag = item.tag ?? item.id;
+            const rawItemLevel = item.level ?? item.casterLevel ?? item.system?.level ?? item.system?.cl;
+            const itemLevel = typeof rawItemLevel === "number" && Number.isFinite(rawItemLevel) ? rawItemLevel : undefined;
+            const rawUsesVal = item.uses?.value ?? item.system?.uses?.value;
+            const itemUsesValue = typeof rawUsesVal === "number" && Number.isFinite(rawUsesVal) ? rawUsesVal : undefined;
             for (let r = 0; r < item.rules.length; r += 1) {
               const rule = item.rules[r]!;
               if (rule.ignored) continue;
@@ -851,6 +1003,8 @@ export function createActorPreparationPipeline(
                 itemTag: rule.sourceTag ?? itemTag,
                 itemName: rule.label ?? item.name,
                 ...(item.createdTime != null ? { itemCreatedTime: item.createdTime } : {}),
+                ...(itemLevel !== undefined ? { itemLevel } : {}),
+                ...(itemUsesValue !== undefined ? { itemUsesValue } : {}),
                 isSizeSpell: item.isSizeSpell === true,
                 powerType: inferEnvelopePowerType(rule, item, abilityType),
                 abilityType,
@@ -1081,6 +1235,38 @@ export function createActorPreparationPipeline(
         ? (input.equippedArmors ?? []).map((a) => ({ ...a, enhAC: 0 }))
         : [...(input.equippedArmors ?? [])];
 
+      const defaultLandSpeed =
+        normalizedBaseSize === "sm"
+        || normalizedBaseSize === "tiny"
+        || normalizedBaseSize === "dim"
+        || normalizedBaseSize === "fine"
+          ? 20
+          : 30;
+      const baseSpeeds = Object.freeze({
+        land: typeof input.speeds?.land === "number" && Number.isFinite(input.speeds.land)
+          ? Math.max(0, input.speeds.land)
+          : defaultLandSpeed,
+        fly: typeof input.speeds?.fly === "number" && Number.isFinite(input.speeds.fly)
+          ? Math.max(0, input.speeds.fly)
+          : 0,
+        swim: typeof input.speeds?.swim === "number" && Number.isFinite(input.speeds.swim)
+          ? Math.max(0, input.speeds.swim)
+          : 0,
+        climb: typeof input.speeds?.climb === "number" && Number.isFinite(input.speeds.climb)
+          ? Math.max(0, input.speeds.climb)
+          : 0,
+        burrow: typeof input.speeds?.burrow === "number" && Number.isFinite(input.speeds.burrow)
+          ? Math.max(0, input.speeds.burrow)
+          : 0,
+      });
+      const hpValue = typeof input.hp === "number" && Number.isFinite(input.hp) ? input.hp : 0;
+      const casterLevel = typeof input.casterLevel === "number" && Number.isFinite(input.casterLevel)
+        ? Math.max(0, input.casterLevel)
+        : level;
+      const mythicTier = typeof input.mythicTier === "number" && Number.isFinite(input.mythicTier)
+        ? Math.max(0, input.mythicTier)
+        : 0;
+
       const baseline: NormalizedActorBaseline = Object.freeze({
         baseAbilities: Object.freeze(baseAbilities),
         abilityDamage: Object.freeze(abilityDamage),
@@ -1101,6 +1287,10 @@ export function createActorPreparationPipeline(
         gearItems: Object.freeze(gearItems),
         baseValues: stage1Values,
         knownSkills: Object.freeze([...(input.knownSkills ?? [])]),
+        hpValue,
+        casterLevel,
+        mythicTier,
+        baseSpeeds,
       });
 
       const activeRules = envelopes.map((e) => e.rule);
@@ -1161,15 +1351,31 @@ export function createActorPreparationPipeline(
         survivingEnvelopes.push(env);
       }
 
-      // Stage 2 rollData contains ONLY Stage 1 structural values (cannot read AC/saves/skills)
+      // Stage 2 rollData contains ONLY Stage 1 structural values (cannot read AC/saves/skills/ability mods)
+      const stage2SpeedNodes = buildSpeedRollDataNodes(baseline.baseSpeeds);
       const stage2RollData: FormulaRollData = {
         details: { level: { value: baseline.level } },
-        attributes: { bab: { total: baseline.bab } },
+        attributes: {
+          bab: { total: baseline.bab },
+          hd: { total: baseline.level },
+          hp: { value: baseline.hpValue },
+          speed: stage2SpeedNodes,
+        },
+        movement: stage2SpeedNodes,
         classes: Object.fromEntries(
           Object.entries(baseline.classes).map(([k, lvl]) => [k, { level: lvl }]),
         ),
+        item: {
+          level: baseline.level,
+          unlevel: baseline.level,
+          uses: { value: 0 },
+        },
         level: baseline.level,
         bab: baseline.bab,
+        cl: baseline.casterLevel,
+        tier: baseline.mythicTier,
+        size: SIZE_KEYS.indexOf(baseline.baseSize),
+        sizeKey: baseline.baseSize,
       };
 
       // 2C. Resolve final size & base natural reach
@@ -1323,11 +1529,16 @@ export function createActorPreparationPipeline(
         };
       }
 
+      const stage3SpeedNodes = buildSpeedRollDataNodes(baseline.baseSpeeds);
       const rollData: FormulaRollData = Object.freeze({
         abilities: Object.freeze(abilitiesRollData),
         attributes: Object.freeze({
           bab: Object.freeze({ total: baseline.bab }),
+          hd: Object.freeze({ total: baseline.level }),
+          hp: Object.freeze({ value: baseline.hpValue }),
+          speed: stage3SpeedNodes,
         }),
+        movement: stage3SpeedNodes,
         details: Object.freeze({
           level: Object.freeze({ value: baseline.level }),
         }),
@@ -1336,9 +1547,18 @@ export function createActorPreparationPipeline(
             Object.entries(baseline.classes).map(([k, lvl]) => [k, Object.freeze({ level: lvl })]),
           ),
         ),
+        item: Object.freeze({
+          level: baseline.level,
+          unlevel: baseline.level,
+          uses: Object.freeze({ value: 0 }),
+        }),
         level: baseline.level,
         bab: baseline.bab,
-        size: stage2.size,
+        cl: baseline.casterLevel,
+        cha: stage2.abilityMods.cha,
+        tier: baseline.mythicTier,
+        size: SIZE_KEYS.indexOf(stage2.size),
+        sizeKey: stage2.size,
       });
 
       const ledgerOpts: StackingLedgerOptions = {
@@ -1425,10 +1645,13 @@ export function createActorPreparationPipeline(
         rule: FlatModifierRule;
         sourceTag: string;
         sourceLabel: string;
+        itemLevel?: number;
+        itemUsesValue?: number;
       }[] = [];
       const statRepRules: StatReplacementRule[] = [];
       const resDRRules: ResistanceDRRule[] = [];
       const critSpecRules: CriticalSpecRule[] = [];
+      const unconditionalAliases = new Set<string>();
       let blockedAbilityCycleCount = 0;
 
       for (let i = 0; i < stage2._survivingEnvelopes.length; i += 1) {
@@ -1452,20 +1675,29 @@ export function createActorPreparationPipeline(
             const deferred = isDeferredFlatModifier(fm);
 
             if (deferred || hasPredicates) {
-              predicatedOrDeferredFlatRules.push({ rule: fm, sourceTag, sourceLabel });
+              predicatedOrDeferredFlatRules.push({
+                rule: fm,
+                sourceTag,
+                sourceLabel,
+                ...(env.itemLevel !== undefined ? { itemLevel: env.itemLevel } : {}),
+                ...(env.itemUsesValue !== undefined ? { itemUsesValue: env.itemUsesValue } : {}),
+              });
             } else {
-              const entries = evaluateFlatModifier(fm, stage3Context, rollData, {
+              const itemRollData = resolveItemRollData(rollData, baseline.level, env.itemLevel, env.itemUsesValue);
+              const entries = evaluateFlatModifier(fm, stage3Context, itemRollData, {
                 rulesetVariant: stage1.rulesetVariant,
                 defaultSourceTag: sourceTag,
                 defaultSourceLabel: sourceLabel,
               });
               for (let m = 0; m < entries.length; m += 1) {
                 const entry = entries[m]!;
-                if (ABILITY_TARGET_SET.has(entry.target)) {
+                const target = canonicalizePipelineSelector(entry.target);
+                if (ABILITY_TARGET_SET.has(target)) {
                   blockedAbilityCycleCount += 1;
                   continue;
                 }
-                unconditionalLedger.add(entry);
+                if (target !== entry.target) unconditionalAliases.add(entry.target);
+                unconditionalLedger.add(target === entry.target ? entry : { ...entry, target });
               }
             }
             break;
@@ -1508,25 +1740,30 @@ export function createActorPreparationPipeline(
 
       // Clone unconditional ledger and add Stage-3-active predicated (non-deferred) rules
       const stage3Ledger = unconditionalLedger.clone();
+      const stage3Aliases = new Set<string>(unconditionalAliases);
       for (let i = 0; i < predicatedOrDeferredFlatRules.length; i += 1) {
         const item = predicatedOrDeferredFlatRules[i]!;
         if (isDeferredFlatModifier(item.rule)) continue;
-        const entries = evaluateFlatModifier(item.rule, stage3Context, rollData, {
+        const itemRollData = resolveItemRollData(rollData, baseline.level, item.itemLevel, item.itemUsesValue);
+        const entries = evaluateFlatModifier(item.rule, stage3Context, itemRollData, {
           rulesetVariant: stage1.rulesetVariant,
           defaultSourceTag: item.sourceTag,
           defaultSourceLabel: item.sourceLabel,
         });
         for (let m = 0; m < entries.length; m += 1) {
           const entry = entries[m]!;
-          if (ABILITY_TARGET_SET.has(entry.target)) {
+          const target = canonicalizePipelineSelector(entry.target);
+          if (ABILITY_TARGET_SET.has(target)) {
             blockedAbilityCycleCount += 1;
             continue;
           }
-          stage3Ledger.add(entry);
+          if (target !== entry.target) stage3Aliases.add(entry.target);
+          stage3Ledger.add(target === entry.target ? entry : { ...entry, target });
         }
       }
 
       const ledgerRes = stage3Ledger.resolve();
+      const stage3Totals = mirrorUsedAliasesInTotals(ledgerRes.totals, stage3Aliases);
       const allShadowed: ShadowedModifierDiagnostic[] = [
         ...stage2.abilityShadowed,
         ...ledgerRes.shadowed,
@@ -1565,7 +1802,7 @@ export function createActorPreparationPipeline(
 
       return Object.freeze({
         stage: 3 as const,
-        totals: ledgerRes.totals,
+        totals: stage3Totals,
         shadowed: Object.freeze(allShadowed),
         statReplacements: statRepRes.byTarget,
         statReplacementAmbiguities: Object.freeze(statRepRes.ambiguities),
@@ -1576,6 +1813,7 @@ export function createActorPreparationPipeline(
         ledger: new BonusLedger(publicLedgerEntries),
         _unconditionalLedger: unconditionalLedger,
         _stage3Ledger: stage3Ledger,
+        _unconditionalAliases: unconditionalAliases,
         _predicatedOrDeferredFlatRules: Object.freeze(predicatedOrDeferredFlatRules),
         _rollData: rollData,
         _stage3Context: stage3Context,
@@ -1715,6 +1953,56 @@ export function createActorPreparationPipeline(
       const meleeDamage = meleeDmgAbl + (totals.get("melee-damage") ?? 0);
       const rangedDamage = rangedDmgAbl + (totals.get("ranged-damage") ?? 0);
 
+      // 4G2. HP, SR, Bonus Feats/Ranks, Spellcasting, Speeds, Senses & Ability Checks
+      const hpMaxBonus = totals.get("hp-max") ?? 0;
+      const fastHealing = Math.max(0, totals.get("fast-healing") ?? 0);
+      const sr = Math.max(0, totals.get("sr") ?? 0);
+      const bonusFeats = totals.get("bonus-feats") ?? 0;
+      const bonusSkillRanks = totals.get("bonus-skill-ranks") ?? 0;
+
+      const casterLevelBonus = totals.get("cl") ?? 0;
+      const casterLevel = Math.max(0, baseline.casterLevel + casterLevelBonus);
+      const concentrationBonus = totals.get("concentration") ?? 0;
+      const spellDcBonus = totals.get("spell-dc") ?? 0;
+      const dcBySchoolMutable: Record<string, number> = {};
+      const clBySchoolMutable: Record<string, number> = {};
+      const sortedTotalKeys = [...totals.keys()].sort();
+      for (let i = 0; i < sortedTotalKeys.length; i += 1) {
+        const k = sortedTotalKeys[i]!;
+        if (k.startsWith("dc:school:")) {
+          dcBySchoolMutable[k.slice("dc:school:".length)] = totals.get(k)!;
+        } else if (k.startsWith("cl:school:")) {
+          clBySchoolMutable[k.slice("cl:school:".length)] = totals.get(k)!;
+        }
+      }
+
+      const speed = Object.freeze({
+        land: Math.max(0, baseline.baseSpeeds.land + (totals.get("speed:land") ?? 0)),
+        fly: Math.max(0, baseline.baseSpeeds.fly + (totals.get("speed:fly") ?? 0)),
+        swim: Math.max(0, baseline.baseSpeeds.swim + (totals.get("speed:swim") ?? 0)),
+        climb: Math.max(0, baseline.baseSpeeds.climb + (totals.get("speed:climb") ?? 0)),
+        burrow: Math.max(0, baseline.baseSpeeds.burrow + (totals.get("speed:burrow") ?? 0)),
+      });
+
+      const senses = Object.freeze({
+        darkvision: Math.max(0, totals.get("sense:darkvision") ?? 0),
+        blindsense: Math.max(0, totals.get("sense:blindsense") ?? 0),
+        blindsight: Math.max(0, totals.get("sense:blindsight") ?? 0),
+        tremorsense: Math.max(0, totals.get("sense:tremorsense") ?? 0),
+        scent: Math.max(0, totals.get("sense:scent") ?? 0),
+      });
+
+      const abilityCheckAll = totals.get("ability-check:all") ?? 0;
+      const abilityChecks = Object.freeze({
+        all: abilityCheckAll,
+        str: mods.str + abilityCheckAll + (totals.get("ability-check:str") ?? 0),
+        dex: mods.dex + abilityCheckAll + (totals.get("ability-check:dex") ?? 0),
+        con: mods.con + abilityCheckAll + (totals.get("ability-check:con") ?? 0),
+        int: mods.int + abilityCheckAll + (totals.get("ability-check:int") ?? 0),
+        wis: mods.wis + abilityCheckAll + (totals.get("ability-check:wis") ?? 0),
+        cha: mods.cha + abilityCheckAll + (totals.get("ability-check:cha") ?? 0),
+      });
+
       // 4H. Auras, DamageDice, Metamagic
       const auraRules: AuraRule[] = [];
       const damageDiceRules: DamageDiceRule[] = [];
@@ -1761,6 +2049,21 @@ export function createActorPreparationPipeline(
         }),
         attack: Object.freeze({ melee: meleeAttack, ranged: rangedAttack }),
         damage: Object.freeze({ melee: meleeDamage, ranged: rangedDamage }),
+        hp: Object.freeze({ maxBonus: hpMaxBonus, fastHealing }),
+        sr,
+        bonusFeats,
+        bonusSkillRanks,
+        spellcasting: Object.freeze({
+          casterLevel,
+          casterLevelBonus,
+          concentrationBonus,
+          spellDcBonus,
+          dcBySchool: Object.freeze(dcBySchoolMutable),
+          clBySchool: Object.freeze(clBySchoolMutable),
+        }),
+        speed,
+        senses,
+        abilityChecks,
         defenses: stage3.defenses,
         auras: Object.freeze(auras),
         damageDice,
@@ -1843,25 +2146,37 @@ export function createActorPreparationPipeline(
 
       // Clone Stage 3 unconditional ledger without ever mutating stage3
       const clonedLedger = stage3._unconditionalLedger.clone();
+      const stage5Aliases = new Set<string>(stage3._unconditionalAliases);
 
       // Re-evaluate all predicated and deferred FlatModifier rules against cloned Stage 5 context
       for (let i = 0; i < stage3._predicatedOrDeferredFlatRules.length; i += 1) {
         const item = stage3._predicatedOrDeferredFlatRules[i]!;
-        const entries = evaluateFlatModifier(item.rule, clonedContext, stage3._rollData, {
+        const itemRollData = resolveItemRollData(
+          stage3._rollData,
+          stage1._inputSnapshot.level,
+          item.itemLevel,
+          item.itemUsesValue,
+        );
+        const entries = evaluateFlatModifier(item.rule, clonedContext, itemRollData, {
           rulesetVariant: stage1.rulesetVariant,
           defaultSourceTag: item.sourceTag,
           defaultSourceLabel: item.sourceLabel,
         });
         for (let m = 0; m < entries.length; m += 1) {
           const entry = entries[m]!;
-          if (ABILITY_TARGET_SET.has(entry.target)) continue;
-          clonedLedger.add(entry);
+          const target = canonicalizePipelineSelector(entry.target);
+          if (ABILITY_TARGET_SET.has(target)) continue;
+          if (target !== entry.target) stage5Aliases.add(entry.target);
+          clonedLedger.add(target === entry.target ? entry : { ...entry, target });
         }
       }
 
       const resolved = clonedLedger.resolve();
-      const stage4Total = stage3.totals.get(domain) ?? 0;
-      const stage5Total = resolved.totals.get(domain) ?? 0;
+      const canonicalDomain = canonicalizePipelineSelector(domain);
+      if (canonicalDomain !== domain) stage5Aliases.add(domain);
+      const stage5Modifiers = mirrorUsedAliasesInTotals(resolved.totals, stage5Aliases);
+      const stage4Total = stage3.totals.get(canonicalDomain) ?? 0;
+      const stage5Total = resolved.totals.get(canonicalDomain) ?? 0;
 
       // Evaluate DamageDice, CriticalSpec, ActionTrigger, SpellEffectLink under cloned context
       const damageDiceRules: DamageDiceRule[] = [];
@@ -1919,7 +2234,7 @@ export function createActorPreparationPipeline(
         stage: 5 as const,
         domain,
         rollContext: clonedContext,
-        modifiers: resolved.totals,
+        modifiers: stage5Modifiers,
         domainTotal: stage5Total,
         domainDelta: stage5Total - stage4Total,
         shadowed: Object.freeze([...stage2.abilityShadowed, ...resolved.shadowed]),

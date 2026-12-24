@@ -1024,6 +1024,9 @@ def sanitize_formula(raw: str) -> Optional[Any]:
         return bv
     s = s.replace("Math.floor", "floor").replace("Math.ceil", "ceil").replace("Math.min", "min").replace("Math.max", "max")
     s = re.sub(r"\s+", " ", s).strip()
+    # Disallow dice expressions (e.g. "1d8", "min(20, 1d8)") in numeric FlatModifier formulas
+    if re.search(r"\b\d+d\d+\b", s, re.IGNORECASE):
+        return None
     if is_valid_formula_string(s):
         return s
     m_lead = re.match(r"^(-?\d+)\b", s)
@@ -1042,6 +1045,9 @@ def is_valid_formula_string(formula: str) -> bool:
         return False
     # Disallow characters outside tokenizer alphabet
     if re.search(r"[^0-9a-zA-Z_@.:+\-*/%(),\s]", s):
+        return False
+    # Disallow dice expressions (not supported by deterministic formula evaluator)
+    if re.search(r"\b\d+d\d+\b", s, re.IGNORECASE):
         return False
     # Balanced parens
     depth = 0
@@ -5657,6 +5663,117 @@ def apply_curated_overrides_file(
     return applied, applied_archetypes
 
 
+def _uuid_tail_slug(uuid: str) -> str:
+    tail = str(uuid or "").rsplit(".", 1)[-1].strip().lower()
+    return re.sub(r"[^a-z0-9]+", "_", tail).strip("_") or "dup"
+
+
+def disambiguate_compiled_ids(
+    items_pack: Dict[str, Any],
+    traits_pack: Dict[str, Any],
+) -> Dict[str, int]:
+    """
+    Deterministically disambiguate colliding entry IDs while preserving the
+    canonical primary entry ID (preferring `pf1-core/*` for items and matching
+    IR hash suffix for racial traits).
+    """
+    items_renamed = 0
+    traits_renamed = 0
+    racial_renamed = 0
+
+    # 1. Items / Feats / Buffs (`items_pack["items"]`, key = "id")
+    items_list: List[Dict[str, Any]] = items_pack["items"]
+    used_item_ids: Set[str] = {str(x["id"]) for x in items_list}
+    by_item_id: Dict[str, List[Dict[str, Any]]] = {}
+    for entry in items_list:
+        by_item_id.setdefault(str(entry["id"]), []).append(entry)
+    for eid in sorted(by_item_id.keys()):
+        group = by_item_id[eid]
+        if len(group) <= 1:
+            continue
+        group.sort(
+            key=lambda x: (
+                0 if str(x.get("pack", "")).startswith("pf1-core/") else 1,
+                str(x.get("pack", "")),
+                str(x.get("uuid", "")),
+                str(x.get("name", "")),
+            )
+        )
+        for sec in group[1:]:
+            base = f"{eid}__{_uuid_tail_slug(str(sec.get('uuid', '')))}"
+            cand = base
+            n = 2
+            while cand in used_item_ids:
+                cand = f"{base}_{n}"
+                n += 1
+            sec["id"] = cand
+            used_item_ids.add(cand)
+            items_renamed += 1
+    if items_renamed:
+        items_list.sort(key=lambda x: (x["pack"], x["id"], x.get("uuid", "")))
+
+    # 2. Traits (`traits_pack["traits"]`, key = "traitId")
+    traits_list: List[Dict[str, Any]] = traits_pack["traits"]
+    used_trait_ids: Set[str] = {str(x["traitId"]) for x in traits_list}
+    by_trait_id: Dict[str, List[Dict[str, Any]]] = {}
+    for entry in traits_list:
+        by_trait_id.setdefault(str(entry["traitId"]), []).append(entry)
+    for tid in sorted(by_trait_id.keys()):
+        group = by_trait_id[tid]
+        if len(group) <= 1:
+            continue
+        group.sort(key=lambda x: (str(x.get("uuid", "")), str(x.get("name", ""))))
+        for sec in group[1:]:
+            base = f"{tid}__{_uuid_tail_slug(str(sec.get('uuid', '')))}"
+            cand = base
+            n = 2
+            while cand in used_trait_ids:
+                cand = f"{base}_{n}"
+                n += 1
+            sec["traitId"] = cand
+            used_trait_ids.add(cand)
+            traits_renamed += 1
+    if traits_renamed:
+        traits_list.sort(key=lambda x: (x["traitId"], x.get("uuid", "")))
+
+    # 3. Racial Traits (`traits_pack["racialTraits"]`, key = "traitId")
+    racial_list: List[Dict[str, Any]] = traits_pack["racialTraits"]
+    used_racial_ids: Set[str] = {str(x["traitId"]) for x in racial_list}
+    by_racial_id: Dict[str, List[Dict[str, Any]]] = {}
+    for entry in racial_list:
+        by_racial_id.setdefault(str(entry["traitId"]), []).append(entry)
+    for rtid in sorted(by_racial_id.keys()):
+        group = by_racial_id[rtid]
+        if len(group) <= 1:
+            continue
+        hash_suffix = rtid.rsplit(":", 1)[-1].lower()
+        group.sort(
+            key=lambda x: (
+                0 if _uuid_tail_slug(str(x.get("uuid", ""))).startswith(hash_suffix) else 1,
+                str(x.get("uuid", "")),
+                str(x.get("name", "")),
+            )
+        )
+        for sec in group[1:]:
+            base = f"{rtid}__{_uuid_tail_slug(str(sec.get('uuid', '')))}"
+            cand = base
+            n = 2
+            while cand in used_racial_ids:
+                cand = f"{base}_{n}"
+                n += 1
+            sec["traitId"] = cand
+            used_racial_ids.add(cand)
+            racial_renamed += 1
+    if racial_renamed:
+        racial_list.sort(key=lambda x: (x["traitId"], x.get("uuid", "")))
+
+    return {
+        "itemsRenamed": items_renamed,
+        "traitsRenamed": traits_renamed,
+        "racialTraitsRenamed": racial_renamed,
+    }
+
+
 def apply_curated_overrides(
     curated_dir: Path,
     items_pack: Dict[str, Any],
@@ -5972,6 +6089,7 @@ def compile_all(
         curated_json_path, archetypes_pack, items_pack
     )
     curated_applied += file_applied
+    disambiguate_compiled_ids(items_pack, traits_pack)
     archetypes_cov["totalArchetypes"] = archetypes_pack["totalCount"]
     archetypes_cov["curatedArchetypesApplied"] = curated_arch_count
     archetypes_cov["delayedFeaturesCompiled"] = sum(

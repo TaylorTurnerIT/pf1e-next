@@ -51,11 +51,14 @@ const WIRE_SIZE_TO_FOUNDRY = Object.freeze({
 
 const WIRE_BONUS_TO_PF1_CHANGE = Object.freeze({
   enhancement: "enh",
+  naturalarmorenhancement: "enh",
   resistance: "resist",
   deflection: "deflection",
   natural: "untyped",
   dodge: "dodge",
-  armor: "untyped",
+  // Real Foundry ActorPF uses `{ target: "aac", type: "base" }` for physical armor and Mage Armor
+  // (`packs/buffs/spells/mage-armor.IlO0CNpAIKZtNYu8.yaml:14-15`), which is non-stacking in `config.mjs`.
+  armor: "base",
   shield: "untyped",
   morale: "morale",
   luck: "luck",
@@ -79,6 +82,7 @@ function resolvePf1ChangeTargetAndType(wireTarget, wireBonusType) {
   if (wireTarget === "ac") {
     switch (bTypeLow) {
       case "natural":
+      case "naturalarmorenhancement":
         target = "nac";
         break;
       case "armor":
@@ -413,13 +417,29 @@ export async function createFoundryEvaluator(options = {}) {
       if (isSup) continue;
       const resolved = resolvePf1ChangeTargetAndType(b.target, b.bonusType);
       if (!resolved) continue;
+      const abSrc = typeof b.abilitySource === "string" ? b.abilitySource.trim().toLowerCase() : "";
+      let formula = String(b.value);
+      if (["str", "dex", "con", "int", "wis", "cha"].includes(abSrc)) {
+        const abScore = Number(exp.finalAbilities?.[abSrc]);
+        const rawMod = Number.isFinite(abScore) ? Math.floor((abScore - 10) / 2) : null;
+        const valNum = Number(b.value);
+        if (rawMod !== null && valNum === Math.max(1, rawMod)) {
+          formula = `max(1, @abilities.${abSrc}.mod)`;
+        }
+        else if (rawMod !== null && valNum === rawMod) {
+          formula = `@abilities.${abSrc}.mod`;
+        }
+        else if (rawMod !== null && valNum === Math.max(0, rawMod)) {
+          formula = `max(0, @abilities.${abSrc}.mod)`;
+        }
+      }
       const cid = nextCid();
       embeddedItems.push({
         name: b.source,
         type: "feat",
         system: {
           subType: "misc",
-          changes: { [cid]: { _id: cid, formula: String(b.value), target: resolved.target, type: resolved.type } },
+          changes: { [cid]: { _id: cid, formula, target: resolved.target, type: resolved.type } },
         },
       });
     }

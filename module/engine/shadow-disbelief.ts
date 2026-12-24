@@ -129,8 +129,18 @@ export function effectiveRealityFraction(
   return Math.min(1.0, spec.baseReality + bonus);
 }
 
+export type ShadowMetamagicRodTier = "lesser" | "normal" | "greater";
+
+const SHADOW_ROD_MAX_SPELL_LEVEL: Readonly<Record<ShadowMetamagicRodTier, number>> = Object.freeze({
+  lesser: 3,
+  normal: 6,
+  greater: 9,
+});
+
 /**
  * Returns effective spell slot level (+1 for Solid Shadows + any extra stacked metamagic unless rod/reducer).
+ * Enforces PF1e metamagic rod tier maximum spell levels (`lesser <= 3`, `normal <= 6`, `greater <= 9`)
+ * and remaining charge checks (`metamagicRodCharges` / `chargesRemaining > 0`).
  */
 export function effectiveShadowSlotLevel(input: {
   readonly spellKey: ShadowSpellKey;
@@ -138,9 +148,19 @@ export function effectiveShadowSlotLevel(input: {
   readonly extraMetamagicAdjustment?: number;
   readonly metamagicReducer?: number;
   readonly metamagicRod?: boolean;
+  readonly metamagicRodTier?: ShadowMetamagicRodTier | null;
+  readonly metamagicRodCharges?: number;
+  readonly chargesRemaining?: number;
 }): number {
   const spec = getShadowSpell(input.spellKey);
-  const solidAdj = input.solidShadows && !input.metamagicRod ? 1 : 0;
+  const rawCharges = input.metamagicRodCharges ?? input.chargesRemaining;
+  const hasCharges = rawCharges === undefined ? true : Math.trunc(rawCharges) > 0;
+  const tierMaxLevel =
+    input.metamagicRodTier !== undefined && input.metamagicRodTier !== null
+      ? (SHADOW_ROD_MAX_SPELL_LEVEL[input.metamagicRodTier] ?? 0)
+      : 9;
+  const rodApplies = Boolean(input.metamagicRod) && hasCharges && spec.spellLevel <= tierMaxLevel;
+  const solidAdj = input.solidShadows && !rodApplies ? 1 : 0;
   const extraAdj = Math.max(0, Math.trunc(input.extraMetamagicAdjustment ?? 0));
   const totalRaw = solidAdj + extraAdj;
   if (totalRaw <= 0) {
@@ -192,6 +212,9 @@ export interface ShadowCastInput {
   readonly extraMetamagicAdjustment?: number;
   readonly metamagicReducer?: number;
   readonly metamagicRod?: boolean;
+  readonly metamagicRodTier?: ShadowMetamagicRodTier | null;
+  readonly metamagicRodCharges?: number;
+  readonly chargesRemaining?: number;
 }
 
 export interface ShadowCastResult {
@@ -247,19 +270,28 @@ export function evaluateShadowCast(input: ShadowCastInput): ShadowCastResult {
   });
   const pDisbelieve = disbeliefProbability(dc, input.targetWillMod);
   const r = effectiveRealityFraction(input.spellKey, solidShadows);
+  const reducer = Math.max(0, Math.trunc(input.metamagicReducer ?? 0));
   const slotLvl = effectiveShadowSlotLevel({
     spellKey: input.spellKey,
     solidShadows,
     extraMetamagicAdjustment: input.extraMetamagicAdjustment ?? 0,
-    metamagicReducer: input.metamagicReducer ?? 0,
+    metamagicReducer: reducer,
     metamagicRod: input.metamagicRod ?? false,
+    ...(input.metamagicRodTier !== undefined ? { metamagicRodTier: input.metamagicRodTier } : {}),
+    ...(input.metamagicRodCharges !== undefined ? { metamagicRodCharges: input.metamagicRodCharges } : {}),
+    ...(input.chargesRemaining !== undefined ? { chargesRemaining: input.chargesRemaining } : {}),
   });
 
+  const reducerExceeded = reducer > 1;
   let legal = true;
   let blockedReason: string | null = null;
   if (slotLvl > 9) {
     legal = false;
     blockedReason = `effective_slot_level_${slotLvl}_exceeds_9_requires_reducer_or_rod`;
+  }
+  if (reducerExceeded) {
+    legal = false;
+    blockedReason = `metamagic_reducer_${reducer}_exceeds_max_trait_cap_1`;
   }
   if (
     input.mimickedSpellLevel !== undefined &&
@@ -278,7 +310,7 @@ export function evaluateShadowCast(input: ShadowCastInput): ShadowCastResult {
   let cvarTail10Pct: number;
   let outcomes: Array<readonly [number, number]>;
 
-  if (input.mimickedSpellLevel !== undefined && !legal) {
+  if (reducerExceeded || (input.mimickedSpellLevel !== undefined && !legal)) {
     expectedMult = 0.0;
     expectedValue = 0.0;
     variance = 0.0;

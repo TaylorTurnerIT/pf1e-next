@@ -459,10 +459,10 @@ export class BaseCharacterModel extends BaseActorModel {
           let { amount, formula, types } = e;
           formula ||= String(amount);
 
-          const isAND = e.operator === false;
+          const isAND = e.operator === false || e.operator === "and" || e.logic === "and";
 
           if (isAND && e.types?.length > 1) {
-            newRes.push({ formula, types: [types[0]] }, { formula: String(e.amount), types: [types[1]] });
+            newRes.push({ formula, types, operator: "and" });
           }
           else {
             newRes.push({ formula, types });
@@ -502,6 +502,13 @@ export class BaseCharacterModel extends BaseActorModel {
           source.traits.dr = cleanTypes(newDR)
             // Scrap DR with zero amount
             .filter((e) => e.formula);
+        }
+      }
+      else if (Array.isArray(oldDR)) {
+        for (const e of oldDR) {
+          if (!e || typeof e !== "object") continue;
+          if (e.operator === false || e.logic === "and") e.operator = "and";
+          else if (e.operator === true || e.logic === "or") e.operator = "or";
         }
       }
 
@@ -1250,9 +1257,16 @@ export class BaseCharacterModel extends BaseActorModel {
     this.traits.undead = creatureTypes.has("undead");
     this.traits.construct = creatureTypes.has("construct");
     this.traits.living = !this.traits.undead && !this.traits.construct;
-    // Add something from this.traits.creatureSubtypes ?
-    // Add incorporeal status if they have incorporeal creature type
-    if (creatureTypes.has("incorporeal")) {
+    // Add incorporeal status if they have incorporeal creature type or subtype
+    const creatureSubtypes = this.traits.creatureSubtypes?.standard;
+    const customSubtypes = this.traits.creatureSubtypes?.custom;
+    const hasIncorporealCustomSubtype = customSubtypes instanceof Set
+      && [...customSubtypes].some((s) => String(s).trim().toLowerCase() === "incorporeal");
+    if (
+      creatureTypes.has("incorporeal")
+      || creatureSubtypes?.has("incorporeal")
+      || hasIncorporealCustomSubtype
+    ) {
       this.parent.statuses.add("incorporeal");
     }
   }
@@ -2692,6 +2706,7 @@ export class BaseCharacterModel extends BaseActorModel {
      */
     const processEntry = (entry, entries) => {
       const oldEntry = entries.find((e) => {
+        if ((e.operator ?? "or") !== (entry.operator ?? "or")) return false;
         if (e.types.size !== entry.types.size) return false;
         for (const v of e.types) {
           if (!entry.types.has(v)) return false;
