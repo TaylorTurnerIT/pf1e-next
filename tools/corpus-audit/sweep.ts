@@ -23,14 +23,18 @@ import {
   loadCompiledRuleIndex,
   type CompiledArchetypeEntry,
   type CompiledClassAbilityEntry,
+  type CompiledCompanionFeatureEntry,
   type CompiledEquipmentCatalogPack,
   type CompiledItemRuleEntry,
   type CompiledMonsterCatalogPack,
   type CompiledMonsterEntry,
+  type CompiledMythicPathEntry,
   type CompiledOverridesManifest,
   type CompiledPackFilename,
+  type CompiledRacialHdEntry,
   type CompiledRacialTraitRuleEntry,
   type CompiledSpellEffectLinkEntry,
+  type CompiledTechItemEntry,
   type CompiledTraitRuleEntry,
   type CuratedConsumableEntry,
   type CuratedEquipmentOverlayEntry,
@@ -1155,13 +1159,13 @@ export async function runCorpusMetamorphicSweep(
     rawPacks.set(filename, JSON.parse(fs.readFileSync(filePath, "utf8")));
   }
 
-  // Law 5: Walk all 13 raw JSON packs for provenance & legacy UUIDs
+  // Law 5: Walk all 15 raw JSON packs for provenance & legacy UUIDs
   const law5Stats = { provViolations: 0, uuidViolations: 0, findings: [] as AuditFinding[] };
   for (const filename of packFilenames) {
     checkProvenanceAndLegacyUuids(rawPacks.get(filename), filename, "$", law5Stats);
   }
 
-  // Load ALL 13 compiled packs through `loadCompiledRuleIndex()`
+  // Load ALL 15 compiled packs through `loadCompiledRuleIndex()`
   const index = await loadCompiledRuleIndex((filename) => rawPacks.get(filename));
   const manifest = index.getManifest() as CompiledOverridesManifest;
 
@@ -1382,7 +1386,82 @@ export async function runCorpusMetamorphicSweep(
     }
   }
 
-  // 11-12. Metadata-only packs
+  // 11. compiled_mythic_tech.json (6 Mythic Paths + 274 Technology items)
+  let mythicTechMeta = 0;
+  for (const mp of index.getAllCompiledMythicPaths() as readonly CompiledMythicPathEntry[]) {
+    if (mp.rules && mp.rules.length > 0) {
+      registerEntry({
+        pack: COMPILED_PACK_FILENAMES.mythicTech,
+        entryId: mp.id,
+        name: mp.name,
+        uuid: mp.uuid,
+        itemType: "class",
+        declaredAbilityType: undefined,
+        rules: mp.rules,
+        classes: mp.tag ? [mp.tag] : [],
+      });
+    } else {
+      mythicTechMeta += 1;
+    }
+  }
+  for (const ti of index.getAllCompiledTechItems() as readonly CompiledTechItemEntry[]) {
+    if (ti.rules && ti.rules.length > 0) {
+      registerEntry({
+        pack: COMPILED_PACK_FILENAMES.mythicTech,
+        entryId: ti.id,
+        name: ti.name,
+        uuid: ti.uuid,
+        itemType: ti.type,
+        declaredAbilityType: undefined,
+        rules: ti.rules,
+        classes: [],
+      });
+    } else {
+      mythicTechMeta += 1;
+    }
+  }
+  packSummaryMap.get(COMPILED_PACK_FILENAMES.mythicTech)!.meta = mythicTechMeta;
+
+  // 12. compiled_companions_rhd_ue.json (10 Companion Features + 13 Racial HD + 269 UE RollTables)
+  let compRhdUeMeta = index.getAllCompiledUltimateEquipmentTables().length;
+  for (const cf of index.getAllCompiledCompanionFeatures() as readonly CompiledCompanionFeatureEntry[]) {
+    if (cf.rules && cf.rules.length > 0) {
+      const norm = cf.abilityType ? normalizeAbilityType(cf.abilityType) : "none";
+      const declared: AuditMountEntry["declaredAbilityType"] =
+        norm === "ex" || norm === "su" || norm === "sp" || norm === "spell" ? norm : cf.abilityType === null ? null : undefined;
+      registerEntry({
+        pack: COMPILED_PACK_FILENAMES.companionsRhdUe,
+        entryId: cf.id,
+        name: cf.name,
+        uuid: cf.uuid,
+        itemType: cf.type,
+        declaredAbilityType: declared,
+        rules: cf.rules,
+        classes: [],
+      });
+    } else {
+      compRhdUeMeta += 1;
+    }
+  }
+  for (const rhd of index.getAllCompiledRacialHd() as readonly CompiledRacialHdEntry[]) {
+    if (rhd.rules && rhd.rules.length > 0) {
+      registerEntry({
+        pack: COMPILED_PACK_FILENAMES.companionsRhdUe,
+        entryId: rhd.id,
+        name: rhd.name,
+        uuid: rhd.uuid,
+        itemType: "class",
+        declaredAbilityType: undefined,
+        rules: rhd.rules,
+        classes: rhd.tag ? [rhd.tag] : [],
+      });
+    } else {
+      compRhdUeMeta += 1;
+    }
+  }
+  packSummaryMap.get(COMPILED_PACK_FILENAMES.companionsRhdUe)!.meta = compRhdUeMeta;
+
+  // 13-15. Metadata-only packs
   packSummaryMap.get(COMPILED_PACK_FILENAMES.featsPrereqs)!.meta = index.getAllCompiledFeatPrereqs().length;
   packSummaryMap.get(COMPILED_PACK_FILENAMES.racesCatalog)!.meta = index.getAllCompiledRaces().length;
   packSummaryMap.get(COMPILED_PACK_FILENAMES.manifest)!.meta = 1;

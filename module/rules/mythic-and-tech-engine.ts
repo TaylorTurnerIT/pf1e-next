@@ -1,0 +1,950 @@
+/**
+ * Pure-TypeScript Mythic Tiers, Technology Guide, Racial HD Progression,
+ * and Deterministic Ultimate Equipment Loot Table Engine.
+ *
+ * ZERO Foundry VTT globals, ZERO DOM dependencies, ZERO Node.js imports.
+ * Provenance: `original_book_verified: false` on all generated profiles/metadata.
+ */
+
+import type { SizeKey } from "../engine/types";
+
+export const ORIGINAL_BOOK_VERIFIED = false as const;
+
+// ---------------------------------------------------------------------------
+// 1. Mythic Tier Engine (Mythic Adventures, PZO1126)
+// ---------------------------------------------------------------------------
+
+export const MYTHIC_PATH_SLUGS = [
+  "archmage",
+  "champion",
+  "guardian",
+  "hierophant",
+  "marshal",
+  "trickster",
+] as const;
+
+export type MythicPathSlug = (typeof MYTHIC_PATH_SLUGS)[number];
+
+export interface MythicPathMetadata {
+  readonly slug: MythicPathSlug;
+  readonly name: string;
+  readonly hpPerTier: number;
+  readonly pages: string;
+}
+
+export const MYTHIC_PATH_METADATA: Readonly<Record<MythicPathSlug, MythicPathMetadata>> = {
+  archmage: { slug: "archmage", name: "Archmage", hpPerTier: 3, pages: "14" },
+  champion: { slug: "champion", name: "Champion", hpPerTier: 5, pages: "20" },
+  guardian: { slug: "guardian", name: "Guardian", hpPerTier: 5, pages: "26" },
+  hierophant: { slug: "hierophant", name: "Hierophant", hpPerTier: 4, pages: "32" },
+  marshal: { slug: "marshal", name: "Marshal", hpPerTier: 4, pages: "38" },
+  trickster: { slug: "trickster", name: "Trickster", hpPerTier: 4, pages: "44" },
+};
+
+export interface MythicUniversalUnlock {
+  readonly tier: number;
+  readonly ability: string;
+}
+
+export const MYTHIC_UNIVERSAL_UNLOCKS: readonly MythicUniversalUnlock[] = [
+  { tier: 1, ability: "Hard to Kill" },
+  { tier: 1, ability: "Surge" },
+  { tier: 2, ability: "Amazing Initiative" },
+  { tier: 3, ability: "Recuperation" },
+  { tier: 5, ability: "Mythic Saves" },
+  { tier: 7, ability: "Force of Will" },
+  { tier: 8, ability: "Unstoppable" },
+  { tier: 9, ability: "Immortal" },
+  { tier: 10, ability: "Legendary Hero" },
+];
+
+export type MythicSurgeDie = "1d6" | "1d8" | "1d10" | "1d12";
+
+export interface MythicProfileInput {
+  readonly path: string;
+  readonly tier: number;
+}
+
+export interface MythicProfile {
+  readonly ok: true;
+  readonly path: MythicPathSlug;
+  readonly pathName: string;
+  readonly tier: number;
+  readonly hpPerTier: number;
+  readonly bonusHp: number;
+  readonly mythicPowerMax: number;
+  readonly surgeDie: MythicSurgeDie;
+  readonly surgeDieSides: number;
+  readonly universalUnlocks: readonly string[];
+  readonly original_book_verified: false;
+}
+
+export interface EngineError {
+  readonly ok: false;
+  readonly reason: string;
+}
+
+/**
+ * Normalize a mythic path name, slug, or YAML tag (`mythicArchmage`, `Archmage`, etc.).
+ * Fails closed by returning `null` on unknown inputs.
+ */
+export function normalizeMythicPath(raw: unknown): MythicPathSlug | null {
+  if (typeof raw !== "string") return null;
+  const cleaned = raw
+    .trim()
+    .toLowerCase()
+    .replace(/^mythic[\s_-]*/, "")
+    .replace(/[^a-z0-9]+/g, "");
+  switch (cleaned) {
+    case "archmage":
+      return "archmage";
+    case "champion":
+      return "champion";
+    case "guardian":
+      return "guardian";
+    case "hierophant":
+      return "hierophant";
+    case "marshal":
+      return "marshal";
+    case "trickster":
+      return "trickster";
+    default:
+      return null;
+  }
+}
+
+export function getMythicSurgeDie(tier: number): { die: MythicSurgeDie; sides: number } | null {
+  if (!Number.isInteger(tier) || tier < 1 || tier > 10) return null;
+  if (tier <= 3) return { die: "1d6", sides: 6 };
+  if (tier <= 6) return { die: "1d8", sides: 8 };
+  if (tier <= 9) return { die: "1d10", sides: 10 };
+  return { die: "1d12", sides: 12 };
+}
+
+/**
+ * Compute full Mythic Tier profile for a path and tier (1..10).
+ * Fails closed on unknown path or out-of-range / non-integer tier.
+ */
+export function computeMythicProfile(input: MythicProfileInput): MythicProfile | EngineError {
+  const path = normalizeMythicPath(input.path);
+  if (!path) {
+    return { ok: false, reason: `Unknown mythic path: ${String(input.path)}` };
+  }
+  if (!Number.isInteger(input.tier) || input.tier < 1 || input.tier > 10) {
+    return { ok: false, reason: `Mythic tier must be an integer between 1 and 10, got ${String(input.tier)}` };
+  }
+  const meta = MYTHIC_PATH_METADATA[path];
+  const surge = getMythicSurgeDie(input.tier);
+  if (!surge) {
+    return { ok: false, reason: `Invalid mythic tier for surge die: ${String(input.tier)}` };
+  }
+  const universalUnlocks = MYTHIC_UNIVERSAL_UNLOCKS.filter((u) => u.tier <= input.tier).map(
+    (u) => u.ability,
+  );
+  return {
+    ok: true,
+    path,
+    pathName: meta.name,
+    tier: input.tier,
+    hpPerTier: meta.hpPerTier,
+    bonusHp: meta.hpPerTier * input.tier,
+    mythicPowerMax: 3 + 2 * input.tier,
+    surgeDie: surge.die,
+    surgeDieSides: surge.sides,
+    universalUnlocks,
+    original_book_verified: ORIGINAL_BOOK_VERIFIED,
+  };
+}
+
+export interface SpendMythicPowerResult {
+  readonly ok: true;
+  readonly previousPool: number;
+  readonly spent: number;
+  readonly remaining: number;
+}
+
+/**
+ * Spend Mythic Power with strict conservation (never goes negative).
+ * Fails closed on invalid pool, invalid cost, or insufficient remaining power.
+ */
+export function spendMythicPower(pool: number, cost: number): SpendMythicPowerResult | EngineError {
+  if (!Number.isInteger(pool) || pool < 0) {
+    return { ok: false, reason: `Mythic power pool must be a non-negative integer, got ${String(pool)}` };
+  }
+  if (!Number.isInteger(cost) || cost <= 0) {
+    return { ok: false, reason: `Mythic power cost must be a positive integer, got ${String(cost)}` };
+  }
+  if (cost > pool) {
+    return {
+      ok: false,
+      reason: `Insufficient mythic power: need ${cost}, have ${pool}`,
+    };
+  }
+  return {
+    ok: true,
+    previousPool: pool,
+    spent: cost,
+    remaining: pool - cost,
+  };
+}
+
+export interface MythicSurgeEvaluation {
+  readonly ok: true;
+  readonly tier: number;
+  readonly surgeDie: MythicSurgeDie;
+  readonly surgeDieSides: number;
+  readonly rolledValue: number;
+  readonly bonus: number;
+}
+
+/**
+ * Evaluate a Mythic Surge roll for a given tier (1..10) and die result.
+ * Fails closed if tier is outside 1..10 or rolledValue is outside 1..dieSides.
+ */
+export function evaluateMythicSurge(
+  tier: number,
+  rolledValue: number,
+): MythicSurgeEvaluation | EngineError {
+  const surge = getMythicSurgeDie(tier);
+  if (!surge) {
+    return { ok: false, reason: `Mythic tier must be an integer between 1 and 10, got ${String(tier)}` };
+  }
+  if (!Number.isInteger(rolledValue) || rolledValue < 1 || rolledValue > surge.sides) {
+    return {
+      ok: false,
+      reason: `Surge roll for ${surge.die} must be an integer between 1 and ${surge.sides}, got ${String(rolledValue)}`,
+    };
+  }
+  return {
+    ok: true,
+    tier,
+    surgeDie: surge.die,
+    surgeDieSides: surge.sides,
+    rolledValue,
+    bonus: rolledValue,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 2. Technology Guide Engine (PZO9272)
+// ---------------------------------------------------------------------------
+
+export type TimewornGlitchOutcome =
+  | "no-effect"
+  | "drain-extra-charge"
+  | "jam"
+  | "shock"
+  | "explode";
+
+export interface TimewornGlitchResult {
+  readonly roll: number;
+  readonly outcome: TimewornGlitchOutcome;
+  readonly extraChargesDrained: number;
+  readonly jammed: boolean;
+  readonly shockDamageFormula: string | null;
+  readonly destroyed: boolean;
+  readonly activatesItem: boolean;
+}
+
+/**
+ * Deterministic timeworn glitch outcome lookup for a 1..100 roll.
+ */
+export function resolveTimewornGlitch(roll: number): TimewornGlitchResult | EngineError {
+  if (!Number.isInteger(roll) || roll < 1 || roll > 100) {
+    return { ok: false, reason: `Glitch table roll must be an integer between 1 and 100, got ${String(roll)}` };
+  }
+  if (roll <= 20) {
+    return {
+      roll,
+      outcome: "no-effect",
+      extraChargesDrained: 0,
+      jammed: false,
+      shockDamageFormula: null,
+      destroyed: false,
+      activatesItem: false,
+    };
+  }
+  if (roll <= 40) {
+    return {
+      roll,
+      outcome: "drain-extra-charge",
+      extraChargesDrained: 1,
+      jammed: false,
+      shockDamageFormula: null,
+      destroyed: false,
+      activatesItem: true,
+    };
+  }
+  if (roll <= 60) {
+    return {
+      roll,
+      outcome: "jam",
+      extraChargesDrained: 0,
+      jammed: true,
+      shockDamageFormula: null,
+      destroyed: false,
+      activatesItem: false,
+    };
+  }
+  if (roll <= 85) {
+    return {
+      roll,
+      outcome: "shock",
+      extraChargesDrained: 0,
+      jammed: false,
+      shockDamageFormula: "1d6",
+      destroyed: false,
+      activatesItem: false,
+    };
+  }
+  return {
+    roll,
+    outcome: "explode",
+    extraChargesDrained: 0,
+    jammed: true,
+    shockDamageFormula: "2d6",
+    destroyed: true,
+    activatesItem: false,
+  };
+}
+
+export interface TechChargeUsageInput {
+  readonly capacity: number;
+  readonly chargesRemaining: number;
+  readonly cost: number;
+  readonly isTimeworn: boolean;
+  /** Optional d20 check roll (natural 1 triggers the 5% timeworn glitch). */
+  readonly glitchRoll?: number;
+  /** Optional d100 outcome roll (1..100) when a timeworn glitch triggers. */
+  readonly glitchOutcomeRoll?: number;
+}
+
+export interface TechChargeUsageResult {
+  readonly ok: true;
+  readonly capacity: number;
+  readonly previousCharges: number;
+  readonly baseCost: number;
+  readonly extraChargesDrained: number;
+  readonly totalChargesSpent: number;
+  readonly chargesRemaining: number;
+  readonly isTimeworn: boolean;
+  readonly canRecharge: boolean;
+  readonly glitchTriggered: boolean;
+  readonly glitchOutcome: TimewornGlitchOutcome | null;
+  readonly glitchDetails: TimewornGlitchResult | null;
+  readonly activatesItem: boolean;
+  readonly original_book_verified: false;
+}
+
+/**
+ * Evaluate technological charge expenditure with strict conservation and
+ * timeworn glitch handling. Fails closed on invalid inputs or insufficient charges.
+ */
+export function evaluateTechChargeUsage(
+  input: TechChargeUsageInput,
+): TechChargeUsageResult | EngineError {
+  if (!Number.isInteger(input.capacity) || input.capacity < 0) {
+    return { ok: false, reason: `Capacity must be a non-negative integer, got ${String(input.capacity)}` };
+  }
+  if (!Number.isInteger(input.chargesRemaining) || input.chargesRemaining < 0) {
+    return {
+      ok: false,
+      reason: `chargesRemaining must be a non-negative integer, got ${String(input.chargesRemaining)}`,
+    };
+  }
+  if (input.chargesRemaining > input.capacity) {
+    return {
+      ok: false,
+      reason: `chargesRemaining (${input.chargesRemaining}) cannot exceed capacity (${input.capacity})`,
+    };
+  }
+  if (!Number.isInteger(input.cost) || input.cost <= 0) {
+    return { ok: false, reason: `Charge cost must be a positive integer, got ${String(input.cost)}` };
+  }
+  if (input.cost > input.chargesRemaining) {
+    return {
+      ok: false,
+      reason: `Insufficient charges: need ${input.cost}, have ${input.chargesRemaining}`,
+    };
+  }
+  if (input.glitchRoll !== undefined) {
+    if (!Number.isInteger(input.glitchRoll) || input.glitchRoll < 1 || input.glitchRoll > 20) {
+      return {
+        ok: false,
+        reason: `glitchRoll must be a d20 integer between 1 and 20, got ${String(input.glitchRoll)}`,
+      };
+    }
+  }
+
+  let glitchTriggered = false;
+  let glitchDetails: TimewornGlitchResult | null = null;
+  if (input.isTimeworn && input.glitchRoll === 1) {
+    glitchTriggered = true;
+    const outcomeRoll = input.glitchOutcomeRoll ?? 1;
+    const resolved = resolveTimewornGlitch(outcomeRoll);
+    if ("ok" in resolved) {
+      return resolved;
+    }
+    glitchDetails = resolved;
+  }
+
+  const afterBase = input.chargesRemaining - input.cost;
+  const requestedExtra = glitchDetails?.extraChargesDrained ?? 0;
+  const actualExtra = Math.min(afterBase, requestedExtra);
+  const remaining = glitchDetails?.outcome === "explode" ? 0 : afterBase - actualExtra;
+  const totalSpent = input.chargesRemaining - remaining;
+
+  return {
+    ok: true,
+    capacity: input.capacity,
+    previousCharges: input.chargesRemaining,
+    baseCost: input.cost,
+    extraChargesDrained: actualExtra,
+    totalChargesSpent: totalSpent,
+    chargesRemaining: remaining,
+    isTimeworn: input.isTimeworn,
+    canRecharge: !input.isTimeworn,
+    glitchTriggered,
+    glitchOutcome: glitchDetails?.outcome ?? null,
+    glitchDetails,
+    activatesItem: glitchDetails ? glitchDetails.activatesItem : true,
+    original_book_verified: ORIGINAL_BOOK_VERIFIED,
+  };
+}
+
+export interface CybertechImplantInput {
+  readonly id?: string;
+  readonly name: string;
+  readonly implantPoints: number;
+  readonly slot?: string | null;
+}
+
+export interface CybertechImplantationResult {
+  readonly ok: boolean;
+  readonly intScore: number;
+  readonly maxImplantationPoints: number;
+  readonly usedImplantationPoints: number;
+  readonly remainingImplantationPoints: number;
+  readonly overCapacity: boolean;
+  readonly implantCount: number;
+  readonly reason: string | null;
+  readonly original_book_verified: false;
+}
+
+/**
+ * Enforce Technology Guide p. 36 cybertech implantation limit:
+ * total implantation points MUST be `<= Int score` (fail-closed over-capacity).
+ */
+export function computeCybertechImplantationLoad(
+  intScore: number,
+  implants: readonly CybertechImplantInput[],
+): CybertechImplantationResult {
+  if (!Number.isInteger(intScore) || intScore < 0) {
+    return {
+      ok: false,
+      intScore,
+      maxImplantationPoints: 0,
+      usedImplantationPoints: 0,
+      remainingImplantationPoints: 0,
+      overCapacity: true,
+      implantCount: implants.length,
+      reason: `Intelligence score must be a non-negative integer, got ${String(intScore)}`,
+      original_book_verified: ORIGINAL_BOOK_VERIFIED,
+    };
+  }
+
+  let used = 0;
+  for (const imp of implants) {
+    if (!Number.isInteger(imp.implantPoints) || imp.implantPoints < 0) {
+      return {
+        ok: false,
+        intScore,
+        maxImplantationPoints: intScore,
+        usedImplantationPoints: used,
+        remainingImplantationPoints: intScore - used,
+        overCapacity: true,
+        implantCount: implants.length,
+        reason: `Implant "${imp.name}" has invalid implantPoints: ${String(imp.implantPoints)}`,
+        original_book_verified: ORIGINAL_BOOK_VERIFIED,
+      };
+    }
+    used += imp.implantPoints;
+  }
+
+  const remaining = intScore - used;
+  const overCapacity = used > intScore;
+  return {
+    ok: !overCapacity,
+    intScore,
+    maxImplantationPoints: intScore,
+    usedImplantationPoints: used,
+    remainingImplantationPoints: remaining,
+    overCapacity,
+    implantCount: implants.length,
+    reason: overCapacity
+      ? `Cybertech implantation load (${used}) exceeds Intelligence capacity (${intScore})`
+      : null,
+    original_book_verified: ORIGINAL_BOOK_VERIFIED,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 3. Racial HD Progression Helper (Bestiary, PZO1112)
+// ---------------------------------------------------------------------------
+
+export const RACIAL_HD_CREATURE_TYPES = [
+  "aberration",
+  "animal",
+  "construct",
+  "dragon",
+  "fey",
+  "humanoid",
+  "magical_beast",
+  "monstrous_humanoid",
+  "ooze",
+  "outsider",
+  "plant",
+  "undead",
+  "vermin",
+] as const;
+
+export type RacialHdCreatureType = (typeof RACIAL_HD_CREATURE_TYPES)[number];
+export type BabProgression = "high" | "med" | "low";
+export type SaveProgression = "high" | "low";
+
+export interface RacialHdDefinition {
+  readonly creatureType: RacialHdCreatureType;
+  readonly name: string;
+  readonly hd: 6 | 8 | 10 | 12;
+  readonly bab: BabProgression;
+  readonly saves: {
+    readonly fort: SaveProgression;
+    readonly ref: SaveProgression;
+    readonly will: SaveProgression;
+  };
+  readonly skillRanksPerHd: number;
+}
+
+export const RACIAL_HD_TABLE: Readonly<Record<RacialHdCreatureType, RacialHdDefinition>> = {
+  aberration: {
+    creatureType: "aberration",
+    name: "Aberration",
+    hd: 8,
+    bab: "med",
+    saves: { fort: "low", ref: "low", will: "high" },
+    skillRanksPerHd: 4,
+  },
+  animal: {
+    creatureType: "animal",
+    name: "Animal",
+    hd: 8,
+    bab: "med",
+    saves: { fort: "high", ref: "high", will: "low" },
+    skillRanksPerHd: 2,
+  },
+  construct: {
+    creatureType: "construct",
+    name: "Construct",
+    hd: 10,
+    bab: "high",
+    saves: { fort: "low", ref: "low", will: "low" },
+    skillRanksPerHd: 2,
+  },
+  dragon: {
+    creatureType: "dragon",
+    name: "Dragon",
+    hd: 12,
+    bab: "high",
+    saves: { fort: "high", ref: "high", will: "high" },
+    skillRanksPerHd: 6,
+  },
+  fey: {
+    creatureType: "fey",
+    name: "Fey",
+    hd: 6,
+    bab: "low",
+    saves: { fort: "low", ref: "high", will: "high" },
+    skillRanksPerHd: 6,
+  },
+  humanoid: {
+    creatureType: "humanoid",
+    name: "Humanoid",
+    hd: 8,
+    bab: "med",
+    saves: { fort: "low", ref: "high", will: "low" },
+    skillRanksPerHd: 2,
+  },
+  magical_beast: {
+    creatureType: "magical_beast",
+    name: "Magical Beast",
+    hd: 10,
+    bab: "high",
+    saves: { fort: "high", ref: "high", will: "low" },
+    skillRanksPerHd: 2,
+  },
+  monstrous_humanoid: {
+    creatureType: "monstrous_humanoid",
+    name: "Monstrous Humanoid",
+    hd: 10,
+    bab: "high",
+    saves: { fort: "low", ref: "high", will: "high" },
+    skillRanksPerHd: 4,
+  },
+  ooze: {
+    creatureType: "ooze",
+    name: "Ooze",
+    hd: 8,
+    bab: "med",
+    saves: { fort: "low", ref: "low", will: "low" },
+    skillRanksPerHd: 2,
+  },
+  outsider: {
+    creatureType: "outsider",
+    name: "Outsider",
+    hd: 10,
+    bab: "high",
+    saves: { fort: "low", ref: "high", will: "high" },
+    skillRanksPerHd: 6,
+  },
+  plant: {
+    creatureType: "plant",
+    name: "Plant",
+    hd: 8,
+    bab: "med",
+    saves: { fort: "high", ref: "low", will: "low" },
+    skillRanksPerHd: 2,
+  },
+  undead: {
+    creatureType: "undead",
+    name: "Undead",
+    hd: 8,
+    bab: "med",
+    saves: { fort: "low", ref: "low", will: "high" },
+    skillRanksPerHd: 4,
+  },
+  vermin: {
+    creatureType: "vermin",
+    name: "Vermin",
+    hd: 8,
+    bab: "med",
+    saves: { fort: "high", ref: "low", will: "low" },
+    skillRanksPerHd: 2,
+  },
+};
+
+export const CONSTRUCT_BONUS_HP_BY_SIZE: Readonly<Record<SizeKey, number>> = {
+  fine: 0,
+  dim: 0,
+  tiny: 0,
+  sm: 10,
+  med: 20,
+  lg: 30,
+  huge: 40,
+  grg: 60,
+  col: 80,
+};
+
+/**
+ * Normalize a creature type string across spaces, hyphens, underscores, and camelCase.
+ * Returns `null` on unknown strings.
+ */
+export function normalizeCreatureType(raw: unknown): RacialHdCreatureType | null {
+  if (typeof raw !== "string") return null;
+  const cleaned = raw
+    .trim()
+    .replace(/([a-z])([A-Z])/g, "$1_$2")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "");
+  if (cleaned in RACIAL_HD_TABLE) {
+    return cleaned as RacialHdCreatureType;
+  }
+  return null;
+}
+
+export interface RacialHdTotals {
+  readonly ok: true;
+  readonly creatureType: RacialHdCreatureType;
+  readonly name: string;
+  readonly hdCount: number;
+  readonly hd: 6 | 8 | 10 | 12;
+  readonly hdDie: "d6" | "d8" | "d10" | "d12";
+  readonly sizeKey: SizeKey;
+  readonly bab: number;
+  readonly saves: {
+    readonly fort: number;
+    readonly ref: number;
+    readonly will: number;
+  };
+  readonly skillRanksPerHd: number;
+  readonly baseSkillRanksTotal: number;
+  readonly constructBonusHp: number;
+  readonly original_book_verified: false;
+}
+
+function computeBab(progression: BabProgression, hd: number): number {
+  if (hd === 0) return 0;
+  if (progression === "high") return hd;
+  if (progression === "med") return Math.floor((hd * 3) / 4);
+  return Math.floor(hd / 2);
+}
+
+function computeSave(progression: SaveProgression, hd: number): number {
+  if (hd === 0) return 0;
+  if (progression === "high") return 2 + Math.floor(hd / 2);
+  return Math.floor(hd / 3);
+}
+
+/**
+ * Compute exact PF1e Racial HD totals (BAB, Fort/Ref/Will, skill ranks, Construct bonus HP).
+ * Fails closed on unknown creature type, invalid `hdCount`, or unknown `sizeKey`.
+ */
+export function computeRacialHdTotals(
+  creatureType: string,
+  hdCount: number,
+  sizeKey: SizeKey = "med",
+): RacialHdTotals | EngineError {
+  const normalized = normalizeCreatureType(creatureType);
+  if (!normalized) {
+    return { ok: false, reason: `Unknown creature type: ${String(creatureType)}` };
+  }
+  if (!Number.isInteger(hdCount) || hdCount < 0) {
+    return { ok: false, reason: `hdCount must be a non-negative integer, got ${String(hdCount)}` };
+  }
+  if (!(sizeKey in CONSTRUCT_BONUS_HP_BY_SIZE)) {
+    return { ok: false, reason: `Unknown sizeKey: ${String(sizeKey)}` };
+  }
+  const def = RACIAL_HD_TABLE[normalized];
+  const constructBonusHp = normalized === "construct" ? CONSTRUCT_BONUS_HP_BY_SIZE[sizeKey] : 0;
+  return {
+    ok: true,
+    creatureType: normalized,
+    name: def.name,
+    hdCount,
+    hd: def.hd,
+    hdDie: `d${def.hd}`,
+    sizeKey,
+    bab: computeBab(def.bab, hdCount),
+    saves: {
+      fort: computeSave(def.saves.fort, hdCount),
+      ref: computeSave(def.saves.ref, hdCount),
+      will: computeSave(def.saves.will, hdCount),
+    },
+    skillRanksPerHd: def.skillRanksPerHd,
+    baseSkillRanksTotal: def.skillRanksPerHd * hdCount,
+    constructBonusHp,
+    original_book_verified: ORIGINAL_BOOK_VERIFIED,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 4. Deterministic Ultimate Equipment Loot Table Roller
+// ---------------------------------------------------------------------------
+
+export interface RollTableResultEntry {
+  readonly id: string;
+  readonly range: readonly [number, number];
+  readonly weight: number;
+  readonly type: string;
+  readonly name: string | null;
+  readonly text: string | null;
+  readonly documentCollection: string | null;
+  readonly documentId: string | null;
+  readonly documentUuid: string | null;
+}
+
+export interface RollTableEntry {
+  readonly id: string;
+  readonly uuid?: string;
+  readonly name: string;
+  readonly formula: string;
+  readonly replacement: boolean;
+  readonly results: readonly RollTableResultEntry[];
+}
+
+export interface ParsedDiceFormula {
+  readonly count: number;
+  readonly sides: number;
+  readonly modifier: number;
+}
+
+/**
+ * Parse simple `NdM`, `NdM+K`, or `NdM-K` table formulas.
+ * Returns `null` on unsupported expressions.
+ */
+export function parseRollFormula(formula: string): ParsedDiceFormula | null {
+  const match = /^\s*(\d+)[dD](\d+)(?:\s*([+-])\s*(\d+))?\s*$/.exec(formula);
+  if (!match) return null;
+  const count = Number(match[1]);
+  const sides = Number(match[2]);
+  const sign = match[3] === "-" ? -1 : 1;
+  const modifier = match[4] ? sign * Number(match[4]) : 0;
+  if (!Number.isInteger(count) || count < 1 || !Number.isInteger(sides) || sides < 1) {
+    return null;
+  }
+  return { count, sides, modifier };
+}
+
+/**
+ * Pure deterministic Mulberry32 PRNG returning values in `[0, 1)`.
+ */
+export function createSeededRng(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export function rollFormulaDeterministic(formula: string, rng: () => number): number | null {
+  const parsed = parseRollFormula(formula);
+  if (!parsed) return null;
+  let total = parsed.modifier;
+  for (let i = 0; i < parsed.count; i += 1) {
+    total += 1 + Math.floor(rng() * parsed.sides);
+  }
+  return total;
+}
+
+export interface RollTableOptions {
+  /** Lookup callback for nested sub-table resolution by table id or UUID. */
+  readonly tableLookup?: (idOrUuid: string) => RollTableEntry | null | undefined;
+  /** Optional deterministic RNG used for nested sub-table rolls. */
+  readonly rng?: () => number;
+  /** Optional explicit sequence of roll values for nested sub-tables. */
+  readonly subTableRolls?: readonly number[];
+  /** Internal recursion guard — maximum nesting depth. */
+  readonly maxDepth?: number;
+}
+
+export interface RolledLootOutcome {
+  readonly ok: true;
+  readonly tableId: string;
+  readonly tableName: string;
+  readonly rolledValue: number;
+  readonly result: RollTableResultEntry;
+  readonly subTableOutcome: RolledLootOutcome | null;
+  readonly chain: readonly string[];
+  readonly original_book_verified: false;
+}
+
+const DEFAULT_MAX_TABLE_DEPTH = 16;
+
+function rollTableInternal(
+  table: RollTableEntry,
+  rolledValue: number,
+  options: RollTableOptions,
+  visited: Set<string>,
+  subRollCursor: { index: number },
+  depth: number,
+): RolledLootOutcome | EngineError {
+  if (!Number.isInteger(rolledValue)) {
+    return {
+      ok: false,
+      reason: `Roll value must be an integer for table "${table.name}", got ${String(rolledValue)}`,
+    };
+  }
+  if (depth > (options.maxDepth ?? DEFAULT_MAX_TABLE_DEPTH)) {
+    return {
+      ok: false,
+      reason: `RollTable nesting exceeded maxDepth (${options.maxDepth ?? DEFAULT_MAX_TABLE_DEPTH}) at "${table.name}"`,
+    };
+  }
+  if (visited.has(table.id)) {
+    return {
+      ok: false,
+      reason: `RollTable cycle detected at table "${table.name}" (${table.id})`,
+    };
+  }
+
+  const matched = table.results.find(
+    (entry) => rolledValue >= entry.range[0] && rolledValue <= entry.range[1],
+  );
+  if (!matched) {
+    return {
+      ok: false,
+      reason: `No matching result for roll ${rolledValue} in table "${table.name}" (${table.id})`,
+    };
+  }
+
+  let subTableOutcome: RolledLootOutcome | null = null;
+  const nextVisited = new Set(visited);
+  nextVisited.add(table.id);
+
+  if (options.tableLookup && matched.documentUuid && matched.documentUuid.includes(".RollTable.")) {
+    const subTable =
+      options.tableLookup(matched.documentUuid) ??
+      (matched.documentId ? options.tableLookup(matched.documentId) : undefined);
+    if (subTable) {
+      if (nextVisited.has(subTable.id)) {
+        return {
+          ok: false,
+          reason: `RollTable cycle detected resolving sub-table "${subTable.name}" (${subTable.id})`,
+        };
+      }
+      let nextRoll: number | null = null;
+      if (options.subTableRolls && subRollCursor.index < options.subTableRolls.length) {
+        nextRoll = options.subTableRolls[subRollCursor.index] ?? null;
+        subRollCursor.index += 1;
+      } else if (options.rng) {
+        nextRoll = rollFormulaDeterministic(subTable.formula, options.rng);
+      }
+      if (nextRoll !== null) {
+        const subResult = rollTableInternal(
+          subTable,
+          nextRoll,
+          options,
+          nextVisited,
+          subRollCursor,
+          depth + 1,
+        );
+        if (!subResult.ok) {
+          return subResult;
+        }
+        subTableOutcome = subResult;
+      }
+    }
+  }
+
+  const chain = subTableOutcome ? [table.id, ...subTableOutcome.chain] : [table.id];
+  return {
+    ok: true,
+    tableId: table.id,
+    tableName: table.name,
+    rolledValue,
+    result: matched,
+    subTableOutcome,
+    chain,
+    original_book_verified: ORIGINAL_BOOK_VERIFIED,
+  };
+}
+
+/**
+ * Resolve an Ultimate Equipment RollTable deterministically for an exact `rolledValue`.
+ * Supports nested sub-table resolution with strict cycle protection.
+ */
+export function rollUltimateEquipmentTable(
+  table: RollTableEntry,
+  rolledValue: number,
+  options: RollTableOptions = {},
+): RolledLootOutcome | EngineError {
+  return rollTableInternal(table, rolledValue, options, new Set<string>(), { index: 0 }, 0);
+}
+
+/**
+ * Roll an Ultimate Equipment RollTable using a deterministic numeric seed.
+ */
+export function rollUltimateEquipmentTableSeeded(
+  table: RollTableEntry,
+  seed: number,
+  options: Omit<RollTableOptions, "rng"> = {},
+): RolledLootOutcome | EngineError {
+  const rng = createSeededRng(seed);
+  const rolledValue = rollFormulaDeterministic(table.formula, rng);
+  if (rolledValue === null) {
+    return { ok: false, reason: `Unsupported table roll formula: ${table.formula}` };
+  }
+  return rollUltimateEquipmentTable(table, rolledValue, { ...options, rng });
+}

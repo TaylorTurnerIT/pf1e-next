@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAtUtc": "2026-12-24T03:48:19.179Z",
+  "generatedAtUtc": "2026-12-24T16:26:39.273Z",
   "original_book_verified": false,
   "headlessRuntime": {
     "booted": true,
@@ -8,21 +8,26 @@
     "foundryAppDir": "/Applications/Foundry Virtual Tabletop.app/Contents/Resources/app",
     "systemId": "pf1-next",
     "systemVersion": "0.1.0-alpha.1",
-    "bootMs": 921.7,
+    "bootMs": 1812.85,
     "ruleIndex": {
       "featPrereqCount": 2938,
-      "spellEffectLinkCount": 2594,
-      "itemRuleEntryCount": 4722,
-      "traitEntryCount": 1524,
+      "spellEffectLinkCount": 2600,
+      "itemRuleEntryCount": 4742,
+      "traitEntryCount": 1538,
       "racialTraitEntryCount": 1112,
-      "archetypeCount": 125,
-      "classAbilityCount": 2440,
+      "archetypeCount": 183,
+      "classAbilityCount": 2478,
       "equipmentCatalogCount": 2260,
       "curatedConsumableCount": 59,
-      "curatedSpellBuffCount": 78,
+      "curatedSpellBuffCount": 126,
       "monsterCatalogCount": 430,
-      "curatedMonsterOverlayCount": 62,
+      "curatedMonsterOverlayCount": 108,
       "racesCatalogCount": 80,
+      "mythicPathsCount": 6,
+      "technologyItemsCount": 274,
+      "companionFeaturesCount": 10,
+      "racialHdCount": 13,
+      "ultimateEquipmentTablesCount": 269,
       "eitrFeatsCovered": 187,
       "original_book_verified": false
     },
@@ -62,24 +67,23 @@
   },
   "packIndexCounts": {
     "feats": 2938,
-    "archetypes": 125,
+    "archetypes": 183,
     "races": 80,
-    "traits": 1524,
+    "traits": 1538,
     "itemPackEntries": 1927,
-    "compiledEquipEntries": 3486
+    "compiledEquipEntries": 3506
   },
-  "elapsedMs": 11369,
+  "elapsedMs": 9363,
   "summary": {
     "corpus1Inventory10": "10/10",
     "corpus2Standard30Core": "30/30",
     "corpus2Standard30DagLegal": "11/30",
     "corpus3aBasicMonsters": "15/15",
     "corpus3bBestiary60": "60/60",
-    "totalUniqueGaps": 50,
+    "totalUniqueGaps": 39,
     "gapCountsByKind": {
       "BASIC_MONSTER_VALIDATION_WARNING": 15,
-      "MISSING_ITEM": 49,
-      "MISSING_TRAIT": 4,
+      "MISSING_ITEM": 37,
       "MISSING_FEAT_PACK_DOC": 25,
       "MISSING_FEAT_PREREQ_NODE": 1,
       "BESTIARY_ER_UNPARSED": 1
@@ -165,7 +169,7 @@
     },
     "traits": {
       "total": 60,
-      "resolved": 56
+      "resolved": 60
     },
     "feats": {
       "total": 242,
@@ -176,7 +180,7 @@
       "total": 299,
       "exactInPack": 179,
       "baseOrExactInPack": 227,
-      "inCompiledEquip": 247
+      "inCompiledEquip": 259
     },
     "builds": [
       {
@@ -245,9 +249,7 @@
         "dagValid": true,
         "dagFailures": [],
         "missingFeats": [],
-        "missingItems": [
-          "Sash of the War Champion"
-        ]
+        "missingItems": []
       },
       {
         "buildId": "std_04_barbarian_invulnerable_rager",
@@ -393,8 +395,7 @@
         "dagFailures": [],
         "missingFeats": [],
         "missingItems": [
-          "+3 Adaptive Composite Longbow",
-          "Celestial Armor"
+          "+3 Adaptive Composite Longbow"
         ]
       },
       {
@@ -555,8 +556,7 @@
         "dagFailures": [],
         "missingFeats": [],
         "missingItems": [
-          "+3 Adaptive Composite Longbow",
-          "Bane Baldric"
+          "+3 Adaptive Composite Longbow"
         ]
       },
       {
@@ -683,8 +683,6 @@
         ],
         "missingFeats": [],
         "missingItems": [
-          "Metamagic Rod, Quicken, Lesser",
-          "Metamagic Rod, Extend, Lesser",
           "Pearl of Power (1st)",
           "Cracked Dusty Rose Prism Ioun Stone"
         ]
@@ -703,8 +701,6 @@
         "dagFailures": [],
         "missingFeats": [],
         "missingItems": [
-          "Robe of Arcane Heritage",
-          "Metamagic Rod, Empower, Lesser",
           "Runestone of Power (2nd)",
           "Page of Spell Knowledge (1st)"
         ]
@@ -737,7 +733,6 @@
         "missingFeats": [],
         "missingItems": [
           "Pearl of Power (2nd)",
-          "Metamagic Rod, Extend, Lesser",
           "Pearl of Power (1st)"
         ]
       },
@@ -757,8 +752,6 @@
         ],
         "missingFeats": [],
         "missingItems": [
-          "Metamagic Rod, Persistent, Lesser",
-          "Metamagic Rod, Extend, Lesser",
           "Metamagic Rod, Reach, Lesser",
           "Cracked Dusty Rose Prism Ioun Stone"
         ]
@@ -780,7 +773,6 @@
         "missingFeats": [],
         "missingItems": [
           "Runestone of Power (3rd)",
-          "Metamagic Rod, Extend, Lesser",
           "Wand of Cure Light Wounds (50 charges)",
           "Cracked Dusty Rose Prism Ioun Stone"
         ]
@@ -892,7 +884,6 @@
         "missingItems": [
           "+1 Wild Dragonhide Breastplate",
           "Pearl of Power (2nd level)",
-          "Druid's Vestment",
           "Lesser Metamagic Rod of Extend"
         ]
       },
@@ -3164,39 +3155,6 @@
       },
       {
         "kind": "MISSING_ITEM",
-        "key": "metamagic rod extend lesser",
-        "label": "Missing item: Metamagic Rod, Extend, Lesser",
-        "severity": 2.5,
-        "hitCount": 4,
-        "weightedScore": 10,
-        "corpora": [
-          "corpus2_standard30"
-        ],
-        "examples": [
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_19_wizard_conjurer_controller",
-            "detail": "slot=slotless"
-          },
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_21_witch_slumber_hexer",
-            "detail": "slot=slotless"
-          },
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_22_arcanist_quick_study",
-            "detail": "slot=slotless"
-          },
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_23_usummoner_biped_eidolon",
-            "detail": "slot=slotless"
-          }
-        ]
-      },
-      {
-        "kind": "MISSING_ITEM",
         "key": "adaptive longbow",
         "label": "Missing item: +3 Adaptive Composite Longbow",
         "severity": 2.5,
@@ -3220,34 +3178,6 @@
             "corpus": "corpus2_standard30",
             "entityId": "std_14_inquisitor_archer_bane",
             "detail": "slot=weapon"
-          }
-        ]
-      },
-      {
-        "kind": "MISSING_TRAIT",
-        "key": "Fate's Favored",
-        "label": "Missing trait: Fate's Favored",
-        "severity": 2,
-        "hitCount": 3,
-        "weightedScore": 6,
-        "corpora": [
-          "corpus2_standard30"
-        ],
-        "examples": [
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_04_barbarian_invulnerable_rager",
-            "detail": ""
-          },
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_14_inquisitor_archer_bane",
-            "detail": ""
-          },
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_17_warpriest_fervor_2h",
-            "detail": ""
           }
         ]
       },
@@ -3478,24 +3408,6 @@
       },
       {
         "kind": "MISSING_ITEM",
-        "key": "bane baldric",
-        "label": "Missing item: Bane Baldric",
-        "severity": 2.5,
-        "hitCount": 1,
-        "weightedScore": 2.5,
-        "corpora": [
-          "corpus2_standard30"
-        ],
-        "examples": [
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_14_inquisitor_archer_bane",
-            "detail": "slot=chest"
-          }
-        ]
-      },
-      {
-        "kind": "MISSING_ITEM",
         "key": "boro bead x2",
         "label": "Missing item: Boro Bead (1st-level) x2",
         "severity": 2.5,
@@ -3509,24 +3421,6 @@
             "corpus": "corpus2_standard30",
             "entityId": "std_15_alchemist_standard_bomber",
             "detail": "slot=slotless"
-          }
-        ]
-      },
-      {
-        "kind": "MISSING_ITEM",
-        "key": "celestial armor",
-        "label": "Missing item: Celestial Armor",
-        "severity": 2.5,
-        "hitCount": 1,
-        "weightedScore": 2.5,
-        "corpora": [
-          "corpus2_standard30"
-        ],
-        "examples": [
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_08_ranger_pure_archer",
-            "detail": "slot=armor"
           }
         ]
       },
@@ -3545,24 +3439,6 @@
             "corpus": "corpus3b_bestiary60",
             "entityId": "Arcanotheign",
             "detail": ""
-          }
-        ]
-      },
-      {
-        "kind": "MISSING_ITEM",
-        "key": "druids vestment",
-        "label": "Missing item: Druid's Vestment",
-        "severity": 2.5,
-        "hitCount": 1,
-        "weightedScore": 2.5,
-        "corpora": [
-          "corpus2_standard30"
-        ],
-        "examples": [
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_27_druid_wildshape_companion",
-            "detail": "slot=body"
           }
         ]
       },
@@ -3599,60 +3475,6 @@
             "corpus": "corpus2_standard30",
             "entityId": "std_30_hunter_pack_flanker",
             "detail": "slot=weapon"
-          }
-        ]
-      },
-      {
-        "kind": "MISSING_ITEM",
-        "key": "metamagic rod empower lesser",
-        "label": "Missing item: Metamagic Rod, Empower, Lesser",
-        "severity": 2.5,
-        "hitCount": 1,
-        "weightedScore": 2.5,
-        "corpora": [
-          "corpus2_standard30"
-        ],
-        "examples": [
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_20_sorcerer_draconic_blaster",
-            "detail": "slot=slotless"
-          }
-        ]
-      },
-      {
-        "kind": "MISSING_ITEM",
-        "key": "metamagic rod persistent lesser",
-        "label": "Missing item: Metamagic Rod, Persistent, Lesser",
-        "severity": 2.5,
-        "hitCount": 1,
-        "weightedScore": 2.5,
-        "corpora": [
-          "corpus2_standard30"
-        ],
-        "examples": [
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_22_arcanist_quick_study",
-            "detail": "slot=slotless"
-          }
-        ]
-      },
-      {
-        "kind": "MISSING_ITEM",
-        "key": "metamagic rod quicken lesser",
-        "label": "Missing item: Metamagic Rod, Quicken, Lesser",
-        "severity": 2.5,
-        "hitCount": 1,
-        "weightedScore": 2.5,
-        "corpora": [
-          "corpus2_standard30"
-        ],
-        "examples": [
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_19_wizard_conjurer_controller",
-            "detail": "slot=slotless"
           }
         ]
       },
@@ -3730,42 +3552,6 @@
       },
       {
         "kind": "MISSING_ITEM",
-        "key": "robe of arcane heritage",
-        "label": "Missing item: Robe of Arcane Heritage",
-        "severity": 2.5,
-        "hitCount": 1,
-        "weightedScore": 2.5,
-        "corpora": [
-          "corpus2_standard30"
-        ],
-        "examples": [
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_20_sorcerer_draconic_blaster",
-            "detail": "slot=body"
-          }
-        ]
-      },
-      {
-        "kind": "MISSING_ITEM",
-        "key": "sash of the war champion",
-        "label": "Missing item: Sash of the War Champion",
-        "severity": 2.5,
-        "hitCount": 1,
-        "weightedScore": 2.5,
-        "corpora": [
-          "corpus2_standard30"
-        ],
-        "examples": [
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_03_fighter_sword_and_board",
-            "detail": "slot=chest"
-          }
-        ]
-      },
-      {
-        "kind": "MISSING_ITEM",
         "key": "wild dragonhide breastplate",
         "label": "Missing item: +1 Wild Dragonhide Breastplate",
         "severity": 2.5,
@@ -3779,24 +3565,6 @@
             "corpus": "corpus2_standard30",
             "entityId": "std_27_druid_wildshape_companion",
             "detail": "slot=armor"
-          }
-        ]
-      },
-      {
-        "kind": "MISSING_TRAIT",
-        "key": "Blessed Touch",
-        "label": "Missing trait: Blessed Touch",
-        "severity": 2,
-        "hitCount": 1,
-        "weightedScore": 2,
-        "corpora": [
-          "corpus2_standard30"
-        ],
-        "examples": [
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_28_oracle_life_healer",
-            "detail": ""
           }
         ]
       },
@@ -4071,11 +3839,10 @@
         ]
       }
     ],
-    "allGapCount": 50,
+    "allGapCount": 39,
     "byKind": {
       "BASIC_MONSTER_VALIDATION_WARNING": 15,
-      "MISSING_ITEM": 49,
-      "MISSING_TRAIT": 4,
+      "MISSING_ITEM": 37,
       "MISSING_FEAT_PACK_DOC": 25,
       "MISSING_FEAT_PREREQ_NODE": 1,
       "BESTIARY_ER_UNPARSED": 1

@@ -49,8 +49,13 @@
           "sourceTag": "material:adamantine:light",
           "kind": "dr",
           "value": 1,
-          "bypass": { "logic": "none", "traits": [] },
-          "predicate": ["self:armor:light"]
+          "bypass": {
+            "logic": "none",
+            "traits": []
+          },
+          "predicate": [
+            "self:armor:light"
+          ]
         },
         {
           "key": "ResistanceDR",
@@ -59,8 +64,13 @@
           "sourceTag": "material:adamantine:medium",
           "kind": "dr",
           "value": 2,
-          "bypass": { "logic": "none", "traits": [] },
-          "predicate": ["self:armor:medium"]
+          "bypass": {
+            "logic": "none",
+            "traits": []
+          },
+          "predicate": [
+            "self:armor:medium"
+          ]
         },
         {
           "key": "ResistanceDR",
@@ -69,8 +79,13 @@
           "sourceTag": "material:adamantine:heavy",
           "kind": "dr",
           "value": 3,
-          "bypass": { "logic": "none", "traits": [] },
-          "predicate": ["self:armor:heavy"]
+          "bypass": {
+            "logic": "none",
+            "traits": []
+          },
+          "predicate": [
+            "self:armor:heavy"
+          ]
         }
       ]
     },
@@ -110,10 +125,20 @@
           "id": "mat:alchemical-silver:sp-penalty",
           "label": "Alchemical Silver (-1 Slashing/Piercing)",
           "sourceTag": "material:alchemicalSilver",
-          "selector": ["melee-damage", "ranged-damage"],
+          "selector": [
+            "melee-damage",
+            "ranged-damage"
+          ],
           "value": -1,
           "bonusType": "penalty",
-          "predicate": [{ "or": ["weapon:damage:slashing", "weapon:damage:piercing"] }]
+          "predicate": [
+            {
+              "or": [
+                "weapon:damage:slashing",
+                "weapon:damage:piercing"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -237,10 +262,15 @@
           "id": "mat:horacalcum:weapon-attack",
           "label": "Horacalcum Weapon (+1 attack, does not stack with masterwork)",
           "sourceTag": "material:horacalcum:attack",
-          "selector": ["melee-attack", "ranged-attack"],
+          "selector": [
+            "melee-attack",
+            "ranged-attack"
+          ],
           "value": 1,
           "bonusType": "enhancement",
-          "predicate": ["weapon:material:horacalcum"]
+          "predicate": [
+            "weapon:material:horacalcum"
+          ]
         },
         {
           "key": "FlatModifier",
@@ -250,7 +280,15 @@
           "selector": "init",
           "value": 1,
           "bonusType": "circumstance",
-          "predicate": [{ "or": ["self:armor:light", "self:armor:medium", "self:armor:heavy"] }]
+          "predicate": [
+            {
+              "or": [
+                "self:armor:light",
+                "self:armor:medium",
+                "self:armor:heavy"
+              ]
+            }
+          ]
         }
       ]
     }
@@ -457,7 +495,9 @@
           "damageType": "good",
           "category": "energy",
           "multiplyOnCrit": false,
-          "predicate": ["target:alignment:evil"]
+          "predicate": [
+            "target:alignment:evil"
+          ]
         }
       ]
     },
@@ -490,7 +530,9 @@
           "damageType": "evil",
           "category": "energy",
           "multiplyOnCrit": false,
-          "predicate": ["target:alignment:good"]
+          "predicate": [
+            "target:alignment:good"
+          ]
         }
       ]
     },
@@ -523,7 +565,9 @@
           "damageType": "lawful",
           "category": "energy",
           "multiplyOnCrit": false,
-          "predicate": ["target:alignment:chaotic"]
+          "predicate": [
+            "target:alignment:chaotic"
+          ]
         }
       ]
     },
@@ -556,7 +600,9 @@
           "damageType": "chaotic",
           "category": "energy",
           "multiplyOnCrit": false,
-          "predicate": ["target:alignment:lawful"]
+          "predicate": [
+            "target:alignment:lawful"
+          ]
         }
       ]
     },
@@ -584,10 +630,17 @@
           "id": "ench:weapon:bane:enh",
           "label": "Bane (+2 effective enhancement vs target)",
           "sourceTag": "enchant:weapon:bane:enh",
-          "selector": ["melee-attack", "ranged-attack", "melee-damage", "ranged-damage"],
+          "selector": [
+            "melee-attack",
+            "ranged-attack",
+            "melee-damage",
+            "ranged-damage"
+          ],
           "value": 2,
           "bonusType": "untyped",
-          "predicate": ["target:bane-matched"]
+          "predicate": [
+            "target:bane-matched"
+          ]
         },
         {
           "key": "DamageDice",
@@ -600,7 +653,9 @@
           "damageType": "untyped",
           "category": "elemental",
           "multiplyOnCrit": false,
-          "predicate": ["target:bane-matched"]
+          "predicate": [
+            "target:bane-matched"
+          ]
         }
       ]
     },
@@ -658,7 +713,9 @@
           "replacesAbility": "str",
           "withAbility": "dex",
           "mode": "replace-if-higher",
-          "predicate": ["weapon:trait:finesseable"]
+          "predicate": [
+            "weapon:trait:finesseable"
+          ]
         }
       ]
     },
@@ -686,10 +743,15 @@
           "id": "ench:weapon:furious:enh",
           "label": "Furious (+2 effective enhancement while raging)",
           "sourceTag": "enchant:weapon:furious:enh",
-          "selector": ["melee-attack", "melee-damage"],
+          "selector": [
+            "melee-attack",
+            "melee-damage"
+          ],
           "value": 2,
           "bonusType": "untyped",
-          "predicate": ["self:mode:rage"]
+          "predicate": [
+            "self:mode:rage"
+          ]
         }
       ]
     },
@@ -719,7 +781,9 @@
           "sourceTag": "enchant:weapon:vicious:backlash",
           "event": "on-hit",
           "actionCost": "none",
-          "weaponPreconditions": { "meleeOnly": true },
+          "weaponPreconditions": {
+            "meleeOnly": true
+          },
           "outcome": {
             "kind": "apply-damage",
             "formula": "1d6",
@@ -757,7 +821,9 @@
           "damageType": "nonlethal",
           "category": "elemental",
           "multiplyOnCrit": false,
-          "predicate": ["weapon:enchant:merciful:active"]
+          "predicate": [
+            "weapon:enchant:merciful:active"
+          ]
         }
       ]
     },
@@ -787,7 +853,9 @@
           "selector": "melee-attack",
           "value": 2,
           "bonusType": "untyped",
-          "predicate": ["attack:flanking"]
+          "predicate": [
+            "attack:flanking"
+          ]
         }
       ]
     },
@@ -818,7 +886,9 @@
           "selector": "all-saves",
           "value": 1,
           "bonusType": "morale",
-          "predicate": ["source:fear"]
+          "predicate": [
+            "source:fear"
+          ]
         }
       ]
     },
@@ -841,6 +911,207 @@
             "steps": 1,
             "kind": "effective"
           }
+        }
+      ]
+    },
+    "adaptive": {
+      "id": "adaptive",
+      "name": "Adaptive",
+      "equivalentBonus": 0,
+      "flatPriceGp": 1000,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ench:weapon:adaptive:flag",
+          "label": "Adaptive (matches wielder's Str modifier on composite bows)",
+          "sourceTag": "enchant:weapon:adaptive",
+          "domain": "weapon",
+          "option": "weapon:property:adaptive",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "training": {
+      "id": "training",
+      "name": "Training",
+      "equivalentBonus": 1,
+      "flatPriceGp": 0,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ChoiceSet",
+          "id": "ench:weapon:training:feat",
+          "label": "Training (Granted Combat Feat)",
+          "sourceTag": "enchant:weapon:training",
+          "flag": "trainingCombatFeat",
+          "prompt": "Select one combat feat whose prerequisites you meet:",
+          "choices": [
+            {
+              "value": "selected_combat_feat",
+              "label": "Chosen Combat Feat"
+            }
+          ]
+        }
+      ]
+    },
+    "dueling": {
+      "id": "dueling",
+      "name": "Dueling (PSFG)",
+      "equivalentBonus": 0,
+      "flatPriceGp": 14000,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "ench:weapon:dueling:init",
+          "label": "Dueling (+4 enhancement initiative when drawn)",
+          "sourceTag": "enchant:weapon:dueling",
+          "selector": "init",
+          "value": 4,
+          "bonusType": "enhancement"
+        },
+        {
+          "key": "RollOption",
+          "id": "ench:weapon:dueling:flag",
+          "label": "Dueling (double enhancement bonus on disarm/feint/reposition)",
+          "sourceTag": "enchant:weapon:dueling",
+          "domain": "weapon",
+          "option": "weapon:property:dueling",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "spellStoring": {
+      "id": "spellStoring",
+      "name": "Spell Storing",
+      "equivalentBonus": 1,
+      "flatPriceGp": 0,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ench:weapon:spell-storing:toggle",
+          "label": "Discharge Stored Spell (up to 3rd level, free action on hit)",
+          "sourceTag": "enchant:weapon:spellStoring",
+          "domain": "weapon",
+          "option": "weapon:property:spell-storing-loaded",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock"
+        }
+      ]
+    },
+    "guided": {
+      "id": "guided",
+      "name": "Guided",
+      "equivalentBonus": 1,
+      "flatPriceGp": 0,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "StatReplacement",
+          "id": "ench:weapon:guided:attack",
+          "label": "Guided (Wis replaces Str on melee attack)",
+          "sourceTag": "enchant:weapon:guided",
+          "target": "attack:melee",
+          "replacesAbility": "str",
+          "withAbility": "wis",
+          "mode": "replace-if-higher"
+        },
+        {
+          "key": "StatReplacement",
+          "id": "ench:weapon:guided:damage",
+          "label": "Guided (Wis replaces Str on melee damage)",
+          "sourceTag": "enchant:weapon:guided",
+          "target": "damage:melee",
+          "replacesAbility": "str",
+          "withAbility": "wis",
+          "mode": "replace-if-higher"
+        }
+      ]
+    },
+    "seeking": {
+      "id": "seeking",
+      "name": "Seeking",
+      "equivalentBonus": 1,
+      "flatPriceGp": 0,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ench:weapon:seeking:flag",
+          "label": "Seeking (ignores miss chance from concealment)",
+          "sourceTag": "enchant:weapon:seeking",
+          "domain": "weapon",
+          "option": "weapon:property:seeking",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "defending": {
+      "id": "defending",
+      "name": "Defending",
+      "equivalentBonus": 1,
+      "flatPriceGp": 0,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ench:weapon:defending:toggle",
+          "label": "Defending (transfer weapon enhancement to AC)",
+          "sourceTag": "enchant:weapon:defending",
+          "domain": "weapon",
+          "option": "weapon:property:defending-active",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock"
+        }
+      ]
+    },
+    "impervious": {
+      "id": "impervious",
+      "name": "Impervious",
+      "equivalentBonus": 0,
+      "flatPriceGp": 3000,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ench:weapon:impervious:flag",
+          "label": "Impervious (doubles hardness bonus from enhancement & resists rust/sunder)",
+          "sourceTag": "enchant:weapon:impervious",
+          "domain": "weapon",
+          "option": "weapon:property:impervious",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "distance": {
+      "id": "distance",
+      "name": "Distance",
+      "equivalentBonus": 1,
+      "flatPriceGp": 0,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ench:weapon:distance:flag",
+          "label": "Distance (doubles weapon range increment)",
+          "sourceTag": "enchant:weapon:distance",
+          "domain": "weapon",
+          "option": "weapon:property:distance",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
         }
       ]
     }
@@ -923,7 +1194,12 @@
           "sourceTag": "enchant:armor:invulnerability",
           "kind": "dr",
           "value": 5,
-          "bypass": { "logic": "or", "traits": ["magic"] }
+          "bypass": {
+            "logic": "or",
+            "traits": [
+              "magic"
+            ]
+          }
         }
       ]
     },
@@ -1112,7 +1388,9 @@
           "sourceTag": "enchant:armor:energyResistanceMinor",
           "kind": "energy-resistance",
           "value": 10,
-          "energyTypes": ["fire"]
+          "energyTypes": [
+            "fire"
+          ]
         }
       ]
     },
@@ -1131,7 +1409,9 @@
           "sourceTag": "enchant:armor:energyResistanceImproved",
           "kind": "energy-resistance",
           "value": 20,
-          "energyTypes": ["fire"]
+          "energyTypes": [
+            "fire"
+          ]
         }
       ]
     },
@@ -1150,7 +1430,9 @@
           "sourceTag": "enchant:armor:energyResistanceGreater",
           "kind": "energy-resistance",
           "value": 30,
-          "energyTypes": ["fire"]
+          "energyTypes": [
+            "fire"
+          ]
         }
       ]
     },
@@ -1166,20 +1448,30 @@
           "id": "ench:armor:brawling:unarmed-atk-dmg",
           "label": "Brawling (+2 untyped unarmed attack & damage)",
           "sourceTag": "enchant:armor:brawling:unarmed",
-          "selector": ["melee-attack", "melee-damage"],
+          "selector": [
+            "melee-attack",
+            "melee-damage"
+          ],
           "value": 2,
           "bonusType": "untyped",
-          "predicate": ["weapon:category:unarmed"]
+          "predicate": [
+            "weapon:category:unarmed"
+          ]
         },
         {
           "key": "FlatModifier",
           "id": "ench:armor:brawling:grapple",
           "label": "Brawling (+2 untyped grapple CMB & CMD)",
           "sourceTag": "enchant:armor:brawling:grapple",
-          "selector": ["cmb", "cmd"],
+          "selector": [
+            "cmb",
+            "cmd"
+          ],
           "value": 2,
           "bonusType": "untyped",
-          "predicate": ["maneuver:grapple"]
+          "predicate": [
+            "maneuver:grapple"
+          ]
         }
       ]
     },
@@ -1202,7 +1494,93 @@
             "steps": 2,
             "kind": "effective"
           },
-          "predicate": ["weapon:category:shield-bash"]
+          "predicate": [
+            "weapon:category:shield-bash"
+          ]
+        }
+      ]
+    },
+    "spellResistance13": {
+      "id": "spellResistance13",
+      "name": "Spell Resistance (13)",
+      "equivalentBonus": 2,
+      "flatPriceGp": 0,
+      "spellResistanceValue": 13,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ench:armor:sr-13:flag",
+          "label": "Spell Resistance 13",
+          "sourceTag": "enchant:armor:spellResistance13",
+          "domain": "defense",
+          "option": "self:armor:spell-resistance:13",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "spellResistance15": {
+      "id": "spellResistance15",
+      "name": "Spell Resistance (15)",
+      "equivalentBonus": 3,
+      "flatPriceGp": 0,
+      "spellResistanceValue": 15,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ench:armor:sr-15:flag",
+          "label": "Spell Resistance 15",
+          "sourceTag": "enchant:armor:spellResistance15",
+          "domain": "defense",
+          "option": "self:armor:spell-resistance:15",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "spellResistance17": {
+      "id": "spellResistance17",
+      "name": "Spell Resistance (17)",
+      "equivalentBonus": 4,
+      "flatPriceGp": 0,
+      "spellResistanceValue": 17,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ench:armor:sr-17:flag",
+          "label": "Spell Resistance 17",
+          "sourceTag": "enchant:armor:spellResistance17",
+          "domain": "defense",
+          "option": "self:armor:spell-resistance:17",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "spellResistance19": {
+      "id": "spellResistance19",
+      "name": "Spell Resistance (19)",
+      "equivalentBonus": 5,
+      "flatPriceGp": 0,
+      "spellResistanceValue": 19,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ench:armor:sr-19:flag",
+          "label": "Spell Resistance 19",
+          "sourceTag": "enchant:armor:spellResistance19",
+          "domain": "defense",
+          "option": "self:armor:spell-resistance:19",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
         }
       ]
     }

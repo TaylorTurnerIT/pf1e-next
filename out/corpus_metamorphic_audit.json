@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
   "original_book_verified": false,
-  "durationMs": 3426,
+  "durationMs": 4477,
   "packsDir": "/Users/taylor/Projects/pf1e-next/packs/next-overrides",
-  "totalPacksLoaded": 13,
+  "totalPacksLoaded": 15,
   "packsLoaded": [
     "compiled_feats_prereqs.json",
     "compiled_spell_effect_links.json",
@@ -16,6 +16,8 @@
     "curated_spell_buffs.json",
     "compiled_monster_catalog.json",
     "compiled_races_catalog.json",
+    "compiled_mythic_tech.json",
+    "compiled_companions_rhd_ue.json",
     "eitr_2021_overrides.json",
     "manifest.json"
   ],
@@ -28,38 +30,38 @@
     },
     {
       "filename": "compiled_spell_effect_links.json",
-      "mountedEntries": 2594,
-      "totalRules": 5324,
+      "mountedEntries": 2600,
+      "totalRules": 5336,
       "metadataRecords": 0
     },
     {
       "filename": "compiled_item_rules.json",
-      "mountedEntries": 4722,
-      "totalRules": 6958,
+      "mountedEntries": 4742,
+      "totalRules": 6996,
       "metadataRecords": 0
     },
     {
       "filename": "compiled_trait_rules.json",
-      "mountedEntries": 2636,
-      "totalRules": 3441,
+      "mountedEntries": 2650,
+      "totalRules": 3456,
       "metadataRecords": 0
     },
     {
       "filename": "compiled_archetype_rules.json",
-      "mountedEntries": 125,
-      "totalRules": 131,
+      "mountedEntries": 183,
+      "totalRules": 189,
       "metadataRecords": 0
     },
     {
       "filename": "compiled_class_abilities.json",
-      "mountedEntries": 2440,
-      "totalRules": 3152,
+      "mountedEntries": 2478,
+      "totalRules": 3203,
       "metadataRecords": 0
     },
     {
       "filename": "compiled_equipment_catalog.json",
-      "mountedEntries": 50,
-      "totalRules": 65,
+      "mountedEntries": 63,
+      "totalRules": 80,
       "metadataRecords": 2260
     },
     {
@@ -70,14 +72,14 @@
     },
     {
       "filename": "curated_spell_buffs.json",
-      "mountedEntries": 78,
-      "totalRules": 180,
+      "mountedEntries": 126,
+      "totalRules": 284,
       "metadataRecords": 0
     },
     {
       "filename": "compiled_monster_catalog.json",
-      "mountedEntries": 62,
-      "totalRules": 162,
+      "mountedEntries": 108,
+      "totalRules": 268,
       "metadataRecords": 430
     },
     {
@@ -85,6 +87,18 @@
       "mountedEntries": 0,
       "totalRules": 0,
       "metadataRecords": 80
+    },
+    {
+      "filename": "compiled_mythic_tech.json",
+      "mountedEntries": 41,
+      "totalRules": 62,
+      "metadataRecords": 239
+    },
+    {
+      "filename": "compiled_companions_rhd_ue.json",
+      "mountedEntries": 2,
+      "totalRules": 2,
+      "metadataRecords": 290
     },
     {
       "filename": "eitr_2021_overrides.json",
@@ -100,34 +114,34 @@
     }
   ],
   "counts": {
-    "manifestTotalValidatedRuleElements": 19541,
+    "manifestTotalValidatedRuleElements": 20004,
     "manifestInvalidRuleElements": 0,
     "manifestDanglingLegacyPf1Uuids": 0,
-    "loadedRuleElements": 19541,
-    "nestedRulesAudited": 2744,
-    "mountedEntries": 12782,
-    "metadataOnlyRecords": 5709,
+    "loadedRuleElements": 20004,
+    "nestedRulesAudited": 2750,
+    "mountedEntries": 13068,
+    "metadataOnlyRecords": 6238,
     "ruleKeyCounts": {
       "ActionTrigger": 47,
-      "ArchetypeReplace": 125,
+      "ArchetypeReplace": 183,
       "Aura": 127,
-      "ChoiceSet": 102,
+      "ChoiceSet": 104,
       "CriticalSpec": 31,
-      "DamageDice": 161,
-      "FlatModifier": 7445,
+      "DamageDice": 162,
+      "FlatModifier": 7605,
       "GrantItem": 681,
-      "MetamagicModifier": 93,
-      "PolymorphForm": 111,
-      "ResistanceDR": 829,
-      "RollOption": 7167,
-      "SpellEffectLink": 2594,
-      "StatReplacement": 28
+      "MetamagicModifier": 108,
+      "PolymorphForm": 124,
+      "ResistanceDR": 861,
+      "RollOption": 7341,
+      "SpellEffectLink": 2600,
+      "StatReplacement": 30
     },
-    "totalPipelineRuns": 80592
+    "totalPipelineRuns": 82469
   },
   "law1FormulaAndRuntime": {
-    "entriesChecked": 12782,
-    "formulaStringsChecked": 436,
+    "entriesChecked": 13068,
+    "formulaStringsChecked": 453,
     "abilityScoresTested": [
       8,
       10,
@@ -203,27 +217,37 @@
     ]
   },
   "law2SelectorsAndNoOps": {
-    "flatModifierSelectorInstances": 9163,
-    "uniqueFlatModifierSelectors": 149,
+    "flatModifierSelectorInstances": 9333,
+    "uniqueFlatModifierSelectors": 150,
     "selectorClassificationCounts": {
       "PIPELINE_STAGE4_CONSUMED": 109,
       "DOWNSTREAM_RESOLVER_CONSUMED": 10,
-      "UNREGISTERED_OR_DEAD_SELECTOR": 30
+      "UNREGISTERED_OR_DEAD_SELECTOR": 31
     },
     "selectorInstanceClassificationCounts": {
-      "PIPELINE_STAGE4_CONSUMED": 9003,
-      "DOWNSTREAM_RESOLVER_CONSUMED": 90,
-      "UNREGISTERED_OR_DEAD_SELECTOR": 70
+      "PIPELINE_STAGE4_CONSUMED": 9169,
+      "DOWNSTREAM_RESOLVER_CONSUMED": 91,
+      "UNREGISTERED_OR_DEAD_SELECTOR": 73
     },
-    "otherRuleSelectorsChecked": 220,
+    "otherRuleSelectorsChecked": 223,
     "otherDeadSelectors": 0,
     "entryActivationCounts": {
-      "PRODUCED_EFFECT": 11777,
+      "PRODUCED_EFFECT": 12052,
       "SILENT_NOOP_WHEN_ACTIVE": 9,
-      "EXPECTED_CONTEXTUAL_GATED": 440,
+      "EXPECTED_CONTEXTUAL_GATED": 451,
       "NON_PIPELINE_METADATA_RULE": 556
     },
     "deadSelectorsTop25": [
+      {
+        "law": 2,
+        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
+        "pack": "compiled_item_rules.json",
+        "entryId": "buff:ant_haul__cgyclqlzad1hctjv",
+        "name": "Ant Haul",
+        "ruleKey": "FlatModifier",
+        "selector": "carry-mult",
+        "detail": "7 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
+      },
       {
         "law": 2,
         "category": "UNREGISTERED_OR_DEAD_SELECTOR",
@@ -233,16 +257,6 @@
         "ruleKey": "FlatModifier",
         "selector": "regeneration",
         "detail": "6 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
-        "law": 2,
-        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:ant_haul__cgyclqlzad1hctjv",
-        "name": "Ant Haul",
-        "ruleKey": "FlatModifier",
-        "selector": "carry-mult",
-        "detail": "5 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
       },
       {
         "law": 2,
@@ -447,6 +461,16 @@
       {
         "law": 2,
         "category": "UNREGISTERED_OR_DEAD_SELECTOR",
+        "pack": "compiled_trait_rules.json",
+        "entryId": "trait:blessed_touch",
+        "name": "Blessed Touch",
+        "ruleKey": "FlatModifier",
+        "selector": "healing",
+        "detail": "1 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
+      },
+      {
+        "law": 2,
+        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
         "pack": "curated_consumables.json",
         "entryId": "qdyvrjjqsrjhgway",
         "name": "Barbarian Chew",
@@ -463,16 +487,6 @@
         "ruleKey": "FlatModifier",
         "selector": "sense:true-seeing",
         "detail": "1 instance(s). Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
-      },
-      {
-        "law": 2,
-        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "pack": "compiled_class_abilities.json",
-        "entryId": "4O9Xj4DdzpPmwYB9",
-        "name": "Shattered Psyche Curse",
-        "ruleKey": "FlatModifier",
-        "selector": "skill:ability:wis",
-        "detail": "1 instance(s). Non-canonical skill selector (not in CANONICAL_SKILLS; never projected by all-skills)."
       }
     ],
     "silentNoOpsTop25": [
@@ -569,21 +583,21 @@
     ],
     "allDeadSelectorBuckets": [
       {
+        "selector": "carry-mult",
+        "count": 7,
+        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
+        "samplePack": "compiled_item_rules.json",
+        "sampleEntryId": "buff:ant_haul__cgyclqlzad1hctjv",
+        "sampleName": "Ant Haul",
+        "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
+      },
+      {
         "selector": "regeneration",
         "count": 6,
         "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
         "samplePack": "compiled_item_rules.json",
         "sampleEntryId": "feat:yai_mimic_spell",
         "sampleName": "Yai-Mimic Spell",
-        "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
-        "selector": "carry-mult",
-        "count": 5,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_item_rules.json",
-        "sampleEntryId": "buff:ant_haul__cgyclqlzad1hctjv",
-        "sampleName": "Ant Haul",
         "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
       },
       {
@@ -767,6 +781,15 @@
         "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
       },
       {
+        "selector": "healing",
+        "count": 1,
+        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
+        "samplePack": "compiled_trait_rules.json",
+        "sampleEntryId": "trait:blessed_touch",
+        "sampleName": "Blessed Touch",
+        "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
+      },
+      {
         "selector": "rage-duration-rounds",
         "count": 1,
         "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
@@ -841,17 +864,17 @@
     ]
   },
   "law3Reversibility": {
-    "entriesChecked": 12782,
-    "entriesPassed": 12782,
+    "entriesChecked": 13068,
+    "entriesPassed": 13068,
     "entriesFailed": 0,
-    "stage5NonMutationChecked": 12782,
-    "stage5NonMutationPassed": 12782,
+    "stage5NonMutationChecked": 13068,
+    "stage5NonMutationPassed": 13068,
     "stage5NonMutationFailed": 0,
     "baseContextUnmutated": true,
     "findings": []
   },
   "law4AmfAndAbilityType": {
-    "entriesWithDeclaredAbilityType": 4618,
+    "entriesWithDeclaredAbilityType": 4757,
     "monsterCatalogMetadataCount": 430,
     "monsterCatalogAbilityTypes": {
       "ex": 103,
@@ -860,24 +883,24 @@
       "su": 95
     },
     "mountedAbilityTypeCounts": {
-      "ex": 487,
-      "null": 397,
+      "ex": 512,
+      "null": 426,
       "sp": 393,
-      "spell": 2116,
-      "su": 1225
+      "spell": 2170,
+      "su": 1256
     },
-    "suSpSpellEntriesChecked": 3734,
-    "suSpSpellRulesSuppressed": 6810,
+    "suSpSpellEntriesChecked": 3819,
+    "suSpSpellRulesSuppressed": 6967,
     "suSpSpellLeaks": 0,
-    "exEntriesChecked": 487,
+    "exEntriesChecked": 512,
     "exRulesOverSuppressed": 0,
-    "nullEntriesChecked": 397,
+    "nullEntriesChecked": 426,
     "nullEntriesWithRulesSuppressed": 0,
     "exemptOrStructuralPreserved": 2,
     "findings": []
   },
   "law5ProvenanceAndUuids": {
-    "packsChecked": 13,
+    "packsChecked": 15,
     "provenanceViolations": 0,
     "legacyPf1UuidViolations": 0,
     "findings": []

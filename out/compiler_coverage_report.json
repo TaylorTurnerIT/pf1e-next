@@ -5,24 +5,24 @@
   "irTotalRecords": 20484,
   "original_book_verified": false,
   "validationGate": {
-    "totalRuleElementsValidated": 19541,
+    "totalRuleElementsValidated": 20004,
     "invalidRuleElements": 0,
     "danglingLegacyPf1Uuids": 0,
     "ruleElementCountsByKey": {
       "ActionTrigger": 47,
-      "ArchetypeReplace": 125,
+      "ArchetypeReplace": 183,
       "Aura": 127,
-      "ChoiceSet": 102,
+      "ChoiceSet": 104,
       "CriticalSpec": 31,
-      "DamageDice": 161,
-      "FlatModifier": 7445,
+      "DamageDice": 162,
+      "FlatModifier": 7605,
       "GrantItem": 681,
-      "MetamagicModifier": 93,
-      "PolymorphForm": 111,
-      "ResistanceDR": 829,
-      "RollOption": 7167,
-      "SpellEffectLink": 2594,
-      "StatReplacement": 28
+      "MetamagicModifier": 108,
+      "PolymorphForm": 124,
+      "ResistanceDR": 861,
+      "RollOption": 7341,
+      "SpellEffectLink": 2600,
+      "StatReplacement": 30
     }
   },
   "semanticParityGate": {
@@ -74,22 +74,22 @@
       "baselineCoreBuffs": 185,
       "baselineCoveragePct": 6.11,
       "applicableSpells": 2780,
-      "compiledSpellLinks": 2594,
-      "applicableCoveragePct": 93.31,
-      "allCoreSpellsCoveragePct": 85.67,
+      "compiledSpellLinks": 2600,
+      "applicableCoveragePct": 93.53,
+      "allCoreSpellsCoveragePct": 85.87,
       "skippedInstantaneousNonEffect": 248,
       "byLinkKind": {
         "buff-defense": 428,
         "content-buff-inline": 114,
         "core-buff-uuid": 70,
-        "curated-spell-overlay": 2,
+        "curated-spell-overlay": 13,
         "debuff-condition": 1352,
         "figment-illusion": 206,
         "polymorph": 104,
         "shadow-magic": 5,
-        "structured-area-save": 45,
-        "structured-descriptor": 111,
-        "structured-subschool": 157
+        "structured-area-save": 42,
+        "structured-descriptor": 110,
+        "structured-subschool": 156
       },
       "validationErrors": 0
     },
@@ -174,7 +174,7 @@
     "traitsAndRacialTraits": {
       "totalIrTraits": 1986,
       "totalFoundryTraits": 1983,
-      "compiledTraits": 1524,
+      "compiledTraits": 1538,
       "traitsAutomationPct": 76.85,
       "totalIrRacialTraits": 1523,
       "totalFoundryRacialTraits": 1642,
@@ -193,10 +193,10 @@
       "validationErrors": 0
     },
     "archetypes": {
-      "totalArchetypes": 125,
-      "delayedFeaturesCompiled": 5,
+      "totalArchetypes": 183,
+      "delayedFeaturesCompiled": 6,
       "validationErrors": 0,
-      "curatedArchetypesApplied": 84
+      "curatedArchetypesApplied": 142
     },
     "classAbilities": {
       "totalYamlFiles": 4714,
@@ -205,29 +205,29 @@
       "subfolderYamlFiles": 715,
       "subfolderFolderDocsSkipped": 30,
       "subfolderScanned": 685,
-      "subfolderCount": 469,
-      "compiledCount": 2440,
-      "classAbilitiesCount": 2440,
-      "classAbilitySubfolderCount": 469,
-      "curatedApplied": 129,
-      "wasProseOnlyCount": 356,
-      "totalRuleElements": 3152,
+      "subfolderCount": 474,
+      "compiledCount": 2478,
+      "classAbilitiesCount": 2478,
+      "classAbilitySubfolderCount": 474,
+      "curatedApplied": 190,
+      "wasProseOnlyCount": 354,
+      "totalRuleElements": 3203,
       "ruleTypeCounts": {
         "ActionTrigger": 15,
         "Aura": 36,
         "ChoiceSet": 8,
-        "DamageDice": 26,
-        "FlatModifier": 422,
+        "DamageDice": 27,
+        "FlatModifier": 435,
         "GrantItem": 681,
         "ResistanceDR": 157,
-        "RollOption": 1799,
+        "RollOption": 1836,
         "StatReplacement": 8
       },
       "byAbilityType": {
-        "ex": 460,
-        "null": 370,
+        "ex": 482,
+        "null": 371,
         "sp": 393,
-        "su": 1217
+        "su": 1232
       },
       "validationErrors": 0
     },
@@ -238,9 +238,9 @@
       "shields": 15,
       "items": 1691,
       "curatedSpecialMaterials": 10,
-      "curatedWeaponEnchantments": 22,
-      "curatedArmorShieldEnchantments": 18,
-      "curatedOverlayRules": 65,
+      "curatedWeaponEnchantments": 31,
+      "curatedArmorShieldEnchantments": 22,
+      "curatedOverlayRules": 80,
       "legacyUuidCount": 0,
       "unbalancedFormulas": 0,
       "totalEntries": 2260,
@@ -252,23 +252,23 @@
       "validationErrors": 0
     },
     "curatedSpellBuffs": {
-      "curatedSpellBuffs": 78,
-      "curatedSpellBuffRules": 180,
+      "curatedSpellBuffs": 126,
+      "curatedSpellBuffRules": 284,
       "validationErrors": 0
     },
     "monsterCatalog": {
       "monsterTemplates": 198,
       "templateAbilities": 188,
       "monsterAbilities": 44,
-      "curatedTemplates": 22,
-      "curatedAbilities": 40,
-      "curatedOverlayRules": 162,
+      "curatedTemplates": 44,
+      "curatedAbilities": 64,
+      "curatedOverlayRules": 268,
       "invalidCuratedIds": 0,
       "legacyUuidCount": 0,
       "monsterCatalogEntries": 430,
-      "curatedMonsterTemplates": 22,
-      "curatedMonsterAbilities": 40,
-      "curatedMonsterOverlayRules": 162,
+      "curatedMonsterTemplates": 44,
+      "curatedMonsterAbilities": 64,
+      "curatedMonsterOverlayRules": 268,
       "validationErrors": 0
     },
     "racesCatalog": {
@@ -281,6 +281,52 @@
       "totalStructuredChanges": 365,
       "racesCatalogCount": 80,
       "racesStructuredChanges": 365,
+      "validationErrors": 0
+    },
+    "mythicTechCatalog": {
+      "invalidRulesCount": 0,
+      "legacyUuidCount": 0,
+      "mythicFoldersSkipped": 0,
+      "mythicPathsCount": 6,
+      "techArtifactsCount": 24,
+      "techByCategory": {
+        "armor": 22,
+        "artifacts": 24,
+        "cybertech": 26,
+        "miscellaneous": 142,
+        "pharmaceuticals": 17,
+        "weapons": 43
+      },
+      "techByType": {
+        "consumable": 40,
+        "equipment": 69,
+        "implant": 27,
+        "loot": 95,
+        "weapon": 43
+      },
+      "techCybertechWithImplantCount": 26,
+      "techFoldersSkipped": 15,
+      "techItemsCount": 274,
+      "techItemsWithCapacityCount": 158,
+      "techItemsWithChangesCount": 35,
+      "totalRulesCount": 62,
+      "technologyItemsCount": 274,
+      "mythicTechRules": 62,
+      "validationErrors": 0
+    },
+    "companionsRhdUeCatalog": {
+      "companionFeaturesCount": 10,
+      "companionFoldersSkipped": 1,
+      "invalidRulesCount": 0,
+      "legacyUuidCount": 0,
+      "racialHdCount": 13,
+      "racialHdFoldersSkipped": 0,
+      "totalRulesCount": 2,
+      "ultimateEquipmentDocumentResultsCount": 398,
+      "ultimateEquipmentFoldersSkipped": 0,
+      "ultimateEquipmentResultsCount": 3851,
+      "ultimateEquipmentTablesCount": 269,
+      "companionsRhdUeRules": 2,
       "validationErrors": 0
     },
     "eitr2021": {
@@ -296,18 +342,20 @@
     }
   },
   "outputFileSizesBytes": {
-    "compiled_archetype_rules.json": 133931,
-    "compiled_class_abilities.json": 2776724,
-    "compiled_equipment_catalog.json": 2084531,
+    "compiled_archetype_rules.json": 197526,
+    "compiled_class_abilities.json": 2813873,
+    "compiled_companions_rhd_ue.json": 1524480,
+    "compiled_equipment_catalog.json": 2093668,
     "compiled_feats_prereqs.json": 902305,
-    "compiled_item_rules.json": 2405758,
-    "compiled_monster_catalog.json": 341856,
+    "compiled_item_rules.json": 2429885,
+    "compiled_monster_catalog.json": 392483,
+    "compiled_mythic_tech.json": 305252,
     "compiled_races_catalog.json": 94418,
-    "compiled_spell_effect_links.json": 1763655,
-    "compiled_trait_rules.json": 1235091,
+    "compiled_spell_effect_links.json": 1767817,
+    "compiled_trait_rules.json": 1242713,
     "curated_consumables.json": 77779,
-    "curated_spell_buffs.json": 124764,
+    "curated_spell_buffs.json": 201682,
     "eitr_2021_overrides.json": 41182,
-    "manifest.json": 3019
+    "manifest.json": 3584
   }
 }

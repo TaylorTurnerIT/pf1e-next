@@ -772,7 +772,7 @@ describe("Wave C5 live ActorPreparationPipeline execution of curated overlays", 
 });
 
 describe("Wave C5 Stage-2 CompiledRuleIndex & barrel integration", () => {
-  it("loads all 13 compiled packs via loadCompiledRuleIndex() and indexes monster entries & overlays in O(1)", async () => {
+  it("loads all 15 compiled packs via loadCompiledRuleIndex() and indexes monster entries & overlays in O(1)", async () => {
     const overridesDir = path.resolve(process.cwd(), "packs/next-overrides");
     const requested: string[] = [];
     const loadedIndex = await loadCompiledRuleIndex((filename) => {
@@ -785,8 +785,8 @@ describe("Wave C5 Stage-2 CompiledRuleIndex & barrel integration", () => {
 
     const stats = loadedIndex.getStats();
     expect(stats.monsterCatalogCount).toBe(430);
-    expect(stats.curatedMonsterOverlayCount).toBe(62);
-    expect(loadedIndex.getAllCuratedMonsterOverlays()).toHaveLength(62);
+    expect(stats.curatedMonsterOverlayCount).toBe(108);
+    expect(loadedIndex.getAllCuratedMonsterOverlays()).toHaveLength(108);
 
     // O(1) lookup by ID, tag, name, 4-seg UUID, 3-seg UUID, and legacy Compendium.pf1.* UUID
     const celEntry = loadedIndex.getCompiledMonsterEntry("8kHcvgFNoGObDhQ8");

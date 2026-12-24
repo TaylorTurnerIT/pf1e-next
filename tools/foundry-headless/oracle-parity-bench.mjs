@@ -276,12 +276,12 @@ export async function runHeadlessOracleParity(options = {}) {
 
   const parityStart = performance.now();
 
-  // Verify compiled rule index (2,938 feats, 125 archetypes, 80 races)
+  // Verify compiled rule index (2,938 feats, 183 archetypes, 80 races)
   const ruleIndex = await pf1eNext.rules.ensureDefaultCompiledRuleIndex();
   const indexStats = ruleIndex.getStats();
   assertTrue("live_compiled_index.loaded", pf1eNext.rules.hasDefaultCompiledRuleIndex() === true, failures);
   assertEq("live_compiled_index.featPrereqCount", indexStats.featPrereqCount, 2938, failures);
-  assertEq("live_compiled_index.archetypeCount", indexStats.archetypeCount, 125, failures);
+  assertEq("live_compiled_index.archetypeCount", indexStats.archetypeCount, 183, failures);
   assertEq("live_compiled_index.racesCatalogCount", indexStats.racesCatalogCount, 80, failures);
 
   const loadClassObject = await createClassLoader();

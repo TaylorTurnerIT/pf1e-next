@@ -66,6 +66,8 @@ export const COMPILED_PACK_FILENAMES = Object.freeze({
   curatedSpellBuffs: "curated_spell_buffs.json",
   monsterCatalog: "compiled_monster_catalog.json",
   racesCatalog: "compiled_races_catalog.json",
+  mythicTech: "compiled_mythic_tech.json",
+  companionsRhdUe: "compiled_companions_rhd_ue.json",
   eitrOverrides: "eitr_2021_overrides.json",
   manifest: "manifest.json",
 } as const);
@@ -463,6 +465,164 @@ export interface CompiledMonsterCatalogPack {
   readonly curatedOverlays: CompiledMonsterCatalogOverlays;
 }
 
+export interface CompiledSourceRef {
+  readonly id: string;
+  readonly pages?: string;
+}
+
+export interface CompiledRawChange {
+  readonly formula?: string;
+  readonly id?: string;
+  readonly operator?: string;
+  readonly target?: string;
+  readonly type?: string;
+}
+
+export interface CompiledMythicSurgeTier {
+  readonly die: string;
+  readonly minTier: number;
+  readonly maxTier: number;
+}
+
+export interface CompiledMythicUniversalUnlock {
+  readonly ability: string;
+  readonly tier: number;
+}
+
+export interface CompiledMythicProgression {
+  readonly mythicPowerFormula: string;
+  readonly original_book_verified: false;
+  readonly surgeDieByTier: readonly CompiledMythicSurgeTier[];
+  readonly universalUnlocksByTier: readonly CompiledMythicUniversalUnlock[];
+}
+
+export interface CompiledMythicPathEntry {
+  readonly id: string;
+  readonly name: string;
+  readonly slug: string;
+  readonly tag: string | null;
+  readonly subType: string | null;
+  readonly hd: number | null;
+  readonly bonusHpPerTier: number | null;
+  readonly bab: string | null;
+  readonly savingThrows: Readonly<{ fort: string | null; ref: string | null; will: string | null }>;
+  readonly skillsPerLevel: number | null;
+  readonly tags: readonly string[];
+  readonly sources: readonly CompiledSourceRef[];
+  readonly rawChanges: readonly CompiledRawChange[];
+  readonly rules: readonly PF1RuleElementSource[];
+  readonly uuid: string;
+  readonly original_book_verified: false;
+}
+
+export interface CompiledTechItemEntry {
+  readonly id: string;
+  readonly name: string;
+  readonly type: string;
+  readonly subType: string | null;
+  readonly equipmentSubtype: string | null;
+  readonly weaponSubtype: string | null;
+  readonly category: string;
+  readonly folder: string;
+  readonly slot: string | null;
+  readonly artifact: boolean;
+  readonly technology: boolean;
+  readonly timeworn: boolean;
+  readonly capacity: number | null;
+  readonly implant: number | null;
+  readonly install: number | null;
+  readonly weight: number | null;
+  readonly price: Readonly<{ base: number | null; unit: string | null }> | null;
+  readonly uses: Readonly<{ maxFormula: string | null; per: string | null; value: number | null }> | null;
+  readonly flags: readonly string[];
+  readonly properties: readonly string[];
+  readonly tags: readonly string[];
+  readonly links: Readonly<Record<string, unknown>>;
+  readonly sources: readonly CompiledSourceRef[];
+  readonly rawChanges: readonly CompiledRawChange[];
+  readonly rules: readonly PF1RuleElementSource[];
+  readonly uuid: string;
+  readonly original_book_verified: false;
+}
+
+export interface CompiledMythicTechPack {
+  readonly schemaVersion: string;
+  readonly description?: string;
+  readonly original_book_verified: false;
+  readonly counts: Readonly<Record<string, unknown>>;
+  readonly mythicProgression: CompiledMythicProgression;
+  readonly mythicPaths: readonly CompiledMythicPathEntry[];
+  readonly technologyItems: readonly CompiledTechItemEntry[];
+}
+
+export interface CompiledCompanionFeatureEntry {
+  readonly id: string;
+  readonly name: string;
+  readonly type: string;
+  readonly subType: string | null;
+  readonly abilityType: string | null;
+  readonly folder: string;
+  readonly tag: string | null;
+  readonly uses: Readonly<{ maxFormula: string | null; per: string | null; value: number | null }> | null;
+  readonly sources: readonly CompiledSourceRef[];
+  readonly rawChanges: readonly CompiledRawChange[];
+  readonly rules: readonly PF1RuleElementSource[];
+  readonly uuid: string;
+  readonly original_book_verified: false;
+}
+
+export interface CompiledRacialHdEntry {
+  readonly id: string;
+  readonly name: string;
+  readonly slug: string;
+  readonly tag: string | null;
+  readonly subType: string | null;
+  readonly hd: number | null;
+  readonly hdDie: string | null;
+  readonly bab: string | null;
+  readonly savingThrows: Readonly<{ fort: string | null; ref: string | null; will: string | null }>;
+  readonly skillsPerLevel: number | null;
+  readonly classSkills: readonly string[];
+  readonly weaponProficiencies: readonly string[];
+  readonly sources: readonly CompiledSourceRef[];
+  readonly rawChanges: readonly CompiledRawChange[];
+  readonly rules: readonly PF1RuleElementSource[];
+  readonly uuid: string;
+  readonly original_book_verified: false;
+}
+
+export interface CompiledUltimateEquipmentResultEntry {
+  readonly id: string;
+  readonly name: string | null;
+  readonly type: string;
+  readonly range: readonly [number, number];
+  readonly weight: number;
+  readonly text: string | null;
+  readonly documentCollection: string | null;
+  readonly documentId: string | null;
+  readonly documentUuid: string | null;
+}
+
+export interface CompiledUltimateEquipmentTableEntry {
+  readonly id: string;
+  readonly name: string;
+  readonly formula: string;
+  readonly replacement: boolean;
+  readonly results: readonly CompiledUltimateEquipmentResultEntry[];
+  readonly uuid: string;
+  readonly original_book_verified: false;
+}
+
+export interface CompiledCompanionsRhdUePack {
+  readonly schemaVersion: string;
+  readonly description?: string;
+  readonly original_book_verified: false;
+  readonly counts: Readonly<Record<string, number>>;
+  readonly companionFeatures: readonly CompiledCompanionFeatureEntry[];
+  readonly racialHd: readonly CompiledRacialHdEntry[];
+  readonly ultimateEquipmentTables: readonly CompiledUltimateEquipmentTableEntry[];
+}
+
 export interface CompiledRuleIndexBundle {
   readonly featsPrereqs?: CompiledFeatsPrereqsPack;
   readonly spellEffectLinks?: CompiledSpellEffectLinksPack;
@@ -475,6 +635,8 @@ export interface CompiledRuleIndexBundle {
   readonly curatedSpellBuffs?: CuratedSpellBuffsPack;
   readonly monsterCatalog?: CompiledMonsterCatalogPack;
   readonly racesCatalog?: CompiledRacesCatalogPack;
+  readonly mythicTech?: CompiledMythicTechPack;
+  readonly companionsRhdUe?: CompiledCompanionsRhdUePack;
   readonly eitrOverrides?: CompiledEitrOverridesManifest;
   readonly manifest?: CompiledOverridesManifest;
 }
@@ -499,6 +661,11 @@ export interface CompiledRuleIndexStats {
   readonly monsterCatalogCount: number;
   readonly curatedMonsterOverlayCount: number;
   readonly racesCatalogCount: number;
+  readonly mythicPathsCount: number;
+  readonly technologyItemsCount: number;
+  readonly companionFeaturesCount: number;
+  readonly racialHdCount: number;
+  readonly ultimateEquipmentTablesCount: number;
   readonly eitrFeatsCovered: number;
   readonly original_book_verified: false;
 }
@@ -545,7 +712,7 @@ function normalizeUuidKey(raw: string): string {
 function expandCompendiumUuidAliases(raw: string): readonly string[] {
   const norm = normalizeUuidKey(raw);
   const aliases = [norm];
-  const fourSeg = /^(Compendium\.pf1-next\.[^.]+)\.Item\.([^.]+)$/.exec(norm);
+  const fourSeg = /^(Compendium\.pf1-next\.[^.]+)\.(?:Item|RollTable)\.([^.]+)$/.exec(norm);
   if (fourSeg) {
     aliases.push(`${fourSeg[1]}.${fourSeg[2]}`);
     return aliases;
@@ -553,6 +720,7 @@ function expandCompendiumUuidAliases(raw: string): readonly string[] {
   const threeSeg = /^(Compendium\.pf1-next\.[^.]+)\.([^.]+)$/.exec(norm);
   if (threeSeg) {
     aliases.push(`${threeSeg[1]}.Item.${threeSeg[2]}`);
+    aliases.push(`${threeSeg[1]}.RollTable.${threeSeg[2]}`);
   }
   return aliases;
 }
@@ -660,6 +828,36 @@ export class CompiledRuleIndex {
   private readonly raceBySlug = new Map<string, CompiledRaceEntry>();
   private readonly raceByNormName = new Map<string, CompiledRaceEntry>();
   private readonly raceByUuid = new Map<string, CompiledRaceEntry>();
+
+  private readonly allMythicPaths: readonly CompiledMythicPathEntry[];
+  private readonly mythicPathById = new Map<string, CompiledMythicPathEntry>();
+  private readonly mythicPathBySlug = new Map<string, CompiledMythicPathEntry>();
+  private readonly mythicPathByNormName = new Map<string, CompiledMythicPathEntry>();
+  private readonly mythicPathByUuid = new Map<string, CompiledMythicPathEntry>();
+
+  private readonly allTechItems: readonly CompiledTechItemEntry[];
+  private readonly techItemById = new Map<string, CompiledTechItemEntry>();
+  private readonly techItemBySlug = new Map<string, CompiledTechItemEntry>();
+  private readonly techItemByNormName = new Map<string, CompiledTechItemEntry>();
+  private readonly techItemByUuid = new Map<string, CompiledTechItemEntry>();
+
+  private readonly allCompanionFeatures: readonly CompiledCompanionFeatureEntry[];
+  private readonly companionFeatureById = new Map<string, CompiledCompanionFeatureEntry>();
+  private readonly companionFeatureBySlug = new Map<string, CompiledCompanionFeatureEntry>();
+  private readonly companionFeatureByNormName = new Map<string, CompiledCompanionFeatureEntry>();
+  private readonly companionFeatureByUuid = new Map<string, CompiledCompanionFeatureEntry>();
+
+  private readonly allRacialHd: readonly CompiledRacialHdEntry[];
+  private readonly racialHdById = new Map<string, CompiledRacialHdEntry>();
+  private readonly racialHdBySlug = new Map<string, CompiledRacialHdEntry>();
+  private readonly racialHdByNormName = new Map<string, CompiledRacialHdEntry>();
+  private readonly racialHdByUuid = new Map<string, CompiledRacialHdEntry>();
+
+  private readonly allUeTables: readonly CompiledUltimateEquipmentTableEntry[];
+  private readonly ueTableById = new Map<string, CompiledUltimateEquipmentTableEntry>();
+  private readonly ueTableBySlug = new Map<string, CompiledUltimateEquipmentTableEntry>();
+  private readonly ueTableByNormName = new Map<string, CompiledUltimateEquipmentTableEntry>();
+  private readonly ueTableByUuid = new Map<string, CompiledUltimateEquipmentTableEntry>();
 
   private readonly eitrRemovedSet = new Set<string>();
   private readonly eitrWeaponGroupByFeatId = new Map<string, CompiledEitrWeaponGroupUpgrade>();
@@ -999,6 +1197,103 @@ export class CompiledRuleIndex {
       }
     }
 
+    // 5H. Index Mythic Paths & Technology Catalog
+    this.allMythicPaths = bundle.mythicTech?.mythicPaths ?? [];
+    for (let i = 0; i < this.allMythicPaths.length; i += 1) {
+      const mp = this.allMythicPaths[i]!;
+      this.mythicPathById.set(normalizeEntityId(mp.id), mp);
+      if (mp.slug) {
+        const sk = normalizeClassTag(mp.slug);
+        if (sk && !this.mythicPathBySlug.has(sk)) this.mythicPathBySlug.set(sk, mp);
+      }
+      if (mp.tag) {
+        const tk = normalizeEntityId(mp.tag);
+        if (tk && !this.mythicPathBySlug.has(tk)) this.mythicPathBySlug.set(tk, mp);
+      }
+      const nn = normalizeLookupName(mp.name);
+      if (nn && !this.mythicPathByNormName.has(nn)) this.mythicPathByNormName.set(nn, mp);
+      const nameSlug = normalizeClassTag(mp.name);
+      if (nameSlug && !this.mythicPathBySlug.has(nameSlug)) this.mythicPathBySlug.set(nameSlug, mp);
+      if (mp.uuid) {
+        for (const alias of expandCompendiumUuidAliases(mp.uuid)) {
+          if (!this.mythicPathByUuid.has(alias)) this.mythicPathByUuid.set(alias, mp);
+        }
+      }
+    }
+
+    this.allTechItems = bundle.mythicTech?.technologyItems ?? [];
+    for (let i = 0; i < this.allTechItems.length; i += 1) {
+      const ti = this.allTechItems[i]!;
+      this.techItemById.set(normalizeEntityId(ti.id), ti);
+      const slugKey = normalizeClassTag(ti.name);
+      if (slugKey && !this.techItemBySlug.has(slugKey)) this.techItemBySlug.set(slugKey, ti);
+      const nn = normalizeLookupName(ti.name);
+      if (nn && !this.techItemByNormName.has(nn)) this.techItemByNormName.set(nn, ti);
+      if (ti.uuid) {
+        for (const alias of expandCompendiumUuidAliases(ti.uuid)) {
+          if (!this.techItemByUuid.has(alias)) this.techItemByUuid.set(alias, ti);
+        }
+      }
+    }
+
+    // 5I. Index Companion Features, Racial HD & Ultimate Equipment RollTables
+    this.allCompanionFeatures = bundle.companionsRhdUe?.companionFeatures ?? [];
+    for (let i = 0; i < this.allCompanionFeatures.length; i += 1) {
+      const cf = this.allCompanionFeatures[i]!;
+      this.companionFeatureById.set(normalizeEntityId(cf.id), cf);
+      if (cf.tag) {
+        const tk = normalizeClassTag(cf.tag);
+        if (tk && !this.companionFeatureBySlug.has(tk)) this.companionFeatureBySlug.set(tk, cf);
+      }
+      const slugKey = normalizeClassTag(cf.name);
+      if (slugKey && !this.companionFeatureBySlug.has(slugKey)) this.companionFeatureBySlug.set(slugKey, cf);
+      const nn = normalizeLookupName(cf.name);
+      if (nn && !this.companionFeatureByNormName.has(nn)) this.companionFeatureByNormName.set(nn, cf);
+      if (cf.uuid) {
+        for (const alias of expandCompendiumUuidAliases(cf.uuid)) {
+          if (!this.companionFeatureByUuid.has(alias)) this.companionFeatureByUuid.set(alias, cf);
+        }
+      }
+    }
+
+    this.allRacialHd = bundle.companionsRhdUe?.racialHd ?? [];
+    for (let i = 0; i < this.allRacialHd.length; i += 1) {
+      const rhd = this.allRacialHd[i]!;
+      this.racialHdById.set(normalizeEntityId(rhd.id), rhd);
+      if (rhd.slug) {
+        const sk = normalizeClassTag(rhd.slug);
+        if (sk && !this.racialHdBySlug.has(sk)) this.racialHdBySlug.set(sk, rhd);
+      }
+      if (rhd.tag) {
+        const tk = normalizeClassTag(rhd.tag);
+        if (tk && !this.racialHdBySlug.has(tk)) this.racialHdBySlug.set(tk, rhd);
+      }
+      const nameSlug = normalizeClassTag(rhd.name);
+      if (nameSlug && !this.racialHdBySlug.has(nameSlug)) this.racialHdBySlug.set(nameSlug, rhd);
+      const nn = normalizeLookupName(rhd.name);
+      if (nn && !this.racialHdByNormName.has(nn)) this.racialHdByNormName.set(nn, rhd);
+      if (rhd.uuid) {
+        for (const alias of expandCompendiumUuidAliases(rhd.uuid)) {
+          if (!this.racialHdByUuid.has(alias)) this.racialHdByUuid.set(alias, rhd);
+        }
+      }
+    }
+
+    this.allUeTables = bundle.companionsRhdUe?.ultimateEquipmentTables ?? [];
+    for (let i = 0; i < this.allUeTables.length; i += 1) {
+      const tbl = this.allUeTables[i]!;
+      this.ueTableById.set(normalizeEntityId(tbl.id), tbl);
+      const slugKey = normalizeClassTag(tbl.name);
+      if (slugKey && !this.ueTableBySlug.has(slugKey)) this.ueTableBySlug.set(slugKey, tbl);
+      const nn = normalizeLookupName(tbl.name);
+      if (nn && !this.ueTableByNormName.has(nn)) this.ueTableByNormName.set(nn, tbl);
+      if (tbl.uuid) {
+        for (const alias of expandCompendiumUuidAliases(tbl.uuid)) {
+          if (!this.ueTableByUuid.has(alias)) this.ueTableByUuid.set(alias, tbl);
+        }
+      }
+    }
+
     // 6. Index EitR 2021 Overrides
     if (this.eitrOverrides) {
       for (const rem of this.eitrOverrides.removedFeats) {
@@ -1029,6 +1324,11 @@ export class CompiledRuleIndex {
       monsterCatalogCount: this.allMonsterEntries.length,
       curatedMonsterOverlayCount: this.allCuratedMonsterOverlays.length,
       racesCatalogCount: this.allRaces.length,
+      mythicPathsCount: this.allMythicPaths.length,
+      technologyItemsCount: this.allTechItems.length,
+      companionFeaturesCount: this.allCompanionFeatures.length,
+      racialHdCount: this.allRacialHd.length,
+      ultimateEquipmentTablesCount: this.allUeTables.length,
       eitrFeatsCovered: this.eitrOverrides?.totalFeatsCovered ?? 0,
       original_book_verified: false,
     };
@@ -1241,6 +1541,98 @@ export class CompiledRuleIndex {
     return this.allRaces;
   }
 
+  getCompiledMythicPath(idOrSlugOrNameOrUuid: string): CompiledMythicPathEntry | undefined {
+    if (!idOrSlugOrNameOrUuid || !idOrSlugOrNameOrUuid.trim()) return undefined;
+    const raw = idOrSlugOrNameOrUuid.trim();
+    if (raw.startsWith("Compendium.")) {
+      return this.mythicPathByUuid.get(normalizeUuidKey(raw));
+    }
+    const idKey = normalizeEntityId(raw);
+    const slugKey = normalizeClassTag(raw);
+    return (
+      this.mythicPathById.get(idKey)
+      ?? this.mythicPathBySlug.get(idKey)
+      ?? (slugKey ? this.mythicPathBySlug.get(slugKey) : undefined)
+      ?? this.mythicPathByNormName.get(normalizeLookupName(raw))
+    );
+  }
+
+  getAllCompiledMythicPaths(): readonly CompiledMythicPathEntry[] {
+    return this.allMythicPaths;
+  }
+
+  getCompiledTechItem(idOrSlugOrNameOrUuid: string): CompiledTechItemEntry | undefined {
+    if (!idOrSlugOrNameOrUuid || !idOrSlugOrNameOrUuid.trim()) return undefined;
+    const raw = idOrSlugOrNameOrUuid.trim();
+    if (raw.startsWith("Compendium.")) {
+      return this.techItemByUuid.get(normalizeUuidKey(raw));
+    }
+    const slugKey = normalizeClassTag(raw);
+    return (
+      this.techItemById.get(normalizeEntityId(raw))
+      ?? (slugKey ? this.techItemBySlug.get(slugKey) : undefined)
+      ?? this.techItemByNormName.get(normalizeLookupName(raw))
+    );
+  }
+
+  getAllCompiledTechItems(): readonly CompiledTechItemEntry[] {
+    return this.allTechItems;
+  }
+
+  getCompiledCompanionFeature(idOrSlugOrNameOrUuid: string): CompiledCompanionFeatureEntry | undefined {
+    if (!idOrSlugOrNameOrUuid || !idOrSlugOrNameOrUuid.trim()) return undefined;
+    const raw = idOrSlugOrNameOrUuid.trim();
+    if (raw.startsWith("Compendium.")) {
+      return this.companionFeatureByUuid.get(normalizeUuidKey(raw));
+    }
+    const slugKey = normalizeClassTag(raw);
+    return (
+      this.companionFeatureById.get(normalizeEntityId(raw))
+      ?? (slugKey ? this.companionFeatureBySlug.get(slugKey) : undefined)
+      ?? this.companionFeatureByNormName.get(normalizeLookupName(raw))
+    );
+  }
+
+  getAllCompiledCompanionFeatures(): readonly CompiledCompanionFeatureEntry[] {
+    return this.allCompanionFeatures;
+  }
+
+  getCompiledRacialHd(idOrSlugOrNameOrUuid: string): CompiledRacialHdEntry | undefined {
+    if (!idOrSlugOrNameOrUuid || !idOrSlugOrNameOrUuid.trim()) return undefined;
+    const raw = idOrSlugOrNameOrUuid.trim();
+    if (raw.startsWith("Compendium.")) {
+      return this.racialHdByUuid.get(normalizeUuidKey(raw));
+    }
+    const slugKey = normalizeClassTag(raw);
+    return (
+      this.racialHdById.get(normalizeEntityId(raw))
+      ?? (slugKey ? this.racialHdBySlug.get(slugKey) : undefined)
+      ?? this.racialHdByNormName.get(normalizeLookupName(raw))
+    );
+  }
+
+  getAllCompiledRacialHd(): readonly CompiledRacialHdEntry[] {
+    return this.allRacialHd;
+  }
+
+  getCompiledUltimateEquipmentTable(idOrSlugOrNameOrUuid: string): CompiledUltimateEquipmentTableEntry | undefined {
+    if (!idOrSlugOrNameOrUuid || !idOrSlugOrNameOrUuid.trim()) return undefined;
+    const raw = idOrSlugOrNameOrUuid.trim();
+    if (raw.startsWith("Compendium.")) {
+      return this.ueTableByUuid.get(normalizeUuidKey(raw));
+    }
+    const slugKey = normalizeClassTag(raw);
+    return (
+      this.ueTableById.get(normalizeEntityId(raw))
+      ?? (slugKey ? this.ueTableBySlug.get(slugKey) : undefined)
+      ?? this.ueTableByNormName.get(normalizeLookupName(raw))
+    );
+  }
+
+  getAllCompiledUltimateEquipmentTables(): readonly CompiledUltimateEquipmentTableEntry[] {
+    return this.allUeTables;
+  }
+
   getCompiledItemEntry(idOrNameOrUuid: string): CompiledItemRuleEntry | undefined {
     if (!idOrNameOrUuid || !idOrNameOrUuid.trim()) return undefined;
     const raw = idOrNameOrUuid.trim();
@@ -1330,6 +1722,8 @@ export async function loadCompiledRuleIndex(
     curatedSpellBuffs,
     monsterCatalog,
     racesCatalog,
+    mythicTech,
+    companionsRhdUe,
     eitrOverrides,
     manifest,
   ] = await Promise.all([
@@ -1356,6 +1750,12 @@ export async function loadCompiledRuleIndex(
     Promise.resolve()
       .then(() => loader(COMPILED_PACK_FILENAMES.racesCatalog))
       .catch(() => undefined),
+    Promise.resolve()
+      .then(() => loader(COMPILED_PACK_FILENAMES.mythicTech))
+      .catch(() => undefined),
+    Promise.resolve()
+      .then(() => loader(COMPILED_PACK_FILENAMES.companionsRhdUe))
+      .catch(() => undefined),
     loader(COMPILED_PACK_FILENAMES.eitrOverrides),
     loader(COMPILED_PACK_FILENAMES.manifest),
   ]);
@@ -1372,6 +1772,8 @@ export async function loadCompiledRuleIndex(
     ...(curatedSpellBuffs !== undefined ? { curatedSpellBuffs: curatedSpellBuffs as CuratedSpellBuffsPack } : {}),
     ...(monsterCatalog !== undefined ? { monsterCatalog: monsterCatalog as CompiledMonsterCatalogPack } : {}),
     ...(racesCatalog !== undefined ? { racesCatalog: racesCatalog as CompiledRacesCatalogPack } : {}),
+    ...(mythicTech !== undefined ? { mythicTech: mythicTech as CompiledMythicTechPack } : {}),
+    ...(companionsRhdUe !== undefined ? { companionsRhdUe: companionsRhdUe as CompiledCompanionsRhdUePack } : {}),
     eitrOverrides: eitrOverrides as CompiledEitrOverridesManifest,
     manifest: manifest as CompiledOverridesManifest,
   });
@@ -1585,6 +1987,71 @@ export function getAllCompiledRaces(
   index: CompiledRuleIndex = defaultCompiledRuleIndex,
 ): readonly CompiledRaceEntry[] {
   return index.getAllCompiledRaces();
+}
+
+export function getCompiledMythicPath(
+  idOrSlugOrNameOrUuid: string,
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): CompiledMythicPathEntry | undefined {
+  return index.getCompiledMythicPath(idOrSlugOrNameOrUuid);
+}
+
+export function getAllCompiledMythicPaths(
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): readonly CompiledMythicPathEntry[] {
+  return index.getAllCompiledMythicPaths();
+}
+
+export function getCompiledTechItem(
+  idOrSlugOrNameOrUuid: string,
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): CompiledTechItemEntry | undefined {
+  return index.getCompiledTechItem(idOrSlugOrNameOrUuid);
+}
+
+export function getAllCompiledTechItems(
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): readonly CompiledTechItemEntry[] {
+  return index.getAllCompiledTechItems();
+}
+
+export function getCompiledCompanionFeature(
+  idOrSlugOrNameOrUuid: string,
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): CompiledCompanionFeatureEntry | undefined {
+  return index.getCompiledCompanionFeature(idOrSlugOrNameOrUuid);
+}
+
+export function getAllCompiledCompanionFeatures(
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): readonly CompiledCompanionFeatureEntry[] {
+  return index.getAllCompiledCompanionFeatures();
+}
+
+export function getCompiledRacialHd(
+  idOrSlugOrNameOrUuid: string,
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): CompiledRacialHdEntry | undefined {
+  return index.getCompiledRacialHd(idOrSlugOrNameOrUuid);
+}
+
+export function getAllCompiledRacialHd(
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): readonly CompiledRacialHdEntry[] {
+  return index.getAllCompiledRacialHd();
+}
+
+export function getCompiledUltimateEquipmentTable(
+  idOrSlugOrNameOrUuid: string,
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): CompiledUltimateEquipmentTableEntry | undefined {
+  return index.getCompiledUltimateEquipmentTable(idOrSlugOrNameOrUuid);
+}
+
+export function getAllCompiledUltimateEquipmentTables(
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): readonly CompiledUltimateEquipmentTableEntry[] {
+  return index.getAllCompiledUltimateEquipmentTables();
 }
 
 export function getCompiledItemRules(

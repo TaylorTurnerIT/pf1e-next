@@ -573,6 +573,10 @@ export * from "./materials-and-enchantments";
 export * from "./consumables-engine";
 export * from "./monster-templates-engine";
 export * from "./racial-traits-engine";
+export * from "./mythic-and-tech-engine";
+export * from "./multibody-companion-engine";
+export * from "./occult-subsystems-engine";
+export * from "./prestige-and-fractional";
 export {
   type PF1AbilityType,
   type AntimagicSuppressionOptions,

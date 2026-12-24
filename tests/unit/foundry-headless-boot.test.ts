@@ -163,7 +163,7 @@ describe.skipIf(!HAS_LOCAL_FOUNDRY)("Real headless-Node Foundry VTT v14 runtime"
     expect(result.stats.foundryVersion).toBe("14.371.0");
     expect(result.stats.systemId).toBe("pf1-next");
     expect(result.stats.ruleIndex.featPrereqCount).toBe(2938);
-    expect(result.stats.ruleIndex.archetypeCount).toBe(125);
+    expect(result.stats.ruleIndex.archetypeCount).toBe(183);
     expect(result.stats.ruleIndex.racesCatalogCount).toBe(80);
     expect(result.stats.compendiums.registeredPacks).toBeGreaterThanOrEqual(20);
 

@@ -8,29 +8,29 @@
   "subfolderYamlFiles": 715,
   "subfolderFolderDocsSkipped": 30,
   "subfolderScanned": 685,
-  "subfolderCount": 469,
-  "compiledCount": 2440,
-  "curatedApplied": 129,
-  "wasProseOnlyCount": 356,
-  "totalRuleElements": 3152,
+  "subfolderCount": 474,
+  "compiledCount": 2478,
+  "curatedApplied": 190,
+  "wasProseOnlyCount": 354,
+  "totalRuleElements": 3203,
   "invalidRuleElements": 0,
   "danglingLegacyPf1Uuids": 0,
   "ruleTypeCounts": {
     "ActionTrigger": 15,
     "Aura": 36,
     "ChoiceSet": 8,
-    "DamageDice": 26,
-    "FlatModifier": 422,
+    "DamageDice": 27,
+    "FlatModifier": 435,
     "GrantItem": 681,
     "ResistanceDR": 157,
-    "RollOption": 1799,
+    "RollOption": 1836,
     "StatReplacement": 8
   },
   "byAbilityType": {
-    "ex": 460,
-    "null": 370,
+    "ex": 482,
+    "null": 371,
     "sp": 393,
-    "su": 1217
+    "su": 1232
   },
   "classAbilities": [
     {
@@ -1003,6 +1003,40 @@
             "originalBookVerified": false,
             "page": 15
           }
+        }
+      ]
+    },
+    {
+      "id": "0Yv9Zji04sz7eICi",
+      "name": "Quick Study (INV)",
+      "tag": "quick_study_inv",
+      "abilityType": "ex",
+      "classes": [
+        "Investigator"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.0Yv9Zji04sz7eICi",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "it-quick-study",
+          "label": "Quick Study (studied combat as swift action)",
+          "sourceTag": "class-feature:investigator-talent:quick-study",
+          "domain": "class-feature",
+          "option": "self:investigator-talent:quick-study",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "predicate": [
+            {
+              "gte": [
+                "class:investigator:level",
+                4
+              ]
+            }
+          ]
         }
       ]
     },
@@ -6459,6 +6493,40 @@
       ]
     },
     {
+      "id": "3ggXCz7WmYP55vu5",
+      "name": "Amazing Inspiration",
+      "tag": "amazing_inspiration",
+      "abilityType": "ex",
+      "classes": [
+        "Investigator"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.3ggXCz7WmYP55vu5",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "it-amazing-insp",
+          "label": "Amazing Inspiration (d8 inspiration die)",
+          "sourceTag": "class-feature:investigator-talent:amazing-inspiration",
+          "domain": "class-feature",
+          "option": "self:investigator-talent:amazing-inspiration",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "predicate": [
+            {
+              "gte": [
+                "class:investigator:level",
+                7
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "3gvCSxQa145gO58b",
       "name": "Gentle Rest (Blessing)",
       "tag": "gentle_rest_blessing",
@@ -10852,29 +10920,36 @@
       "tag": "sudden_speed",
       "abilityType": "sp",
       "classes": [
-        "Occultist"
+        "Monk"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.65w1ijGWUm58I9HY",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "65w1ijGWUm58I9HY-toggle",
-          "label": "Sudden Speed",
-          "sourceTag": "class-feature:sudden_speed",
-          "domain": "all",
-          "option": "self:ability:sudden-speed",
+          "id": "mk-sudden-speed",
+          "label": "Sudden Speed (+30 ft enhancement land speed for 1 min, 1 ki)",
+          "sourceTag": "class-feature:ki-power:sudden-speed",
+          "domain": "combat",
+          "option": "self:ki-power:sudden-speed",
           "toggleable": true,
           "defaultValue": false,
           "placement": "combat-dock",
-          "actionCost": "swift",
-          "citation": {
-            "book": "Paizo PZO1132",
-            "originalBookVerified": false,
-            "page": 58
-          }
+          "actionCost": "swift"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "mk-sudden-speed-val",
+          "label": "Sudden Speed (+30 ft enhancement)",
+          "sourceTag": "class-feature:ki-power:sudden-speed",
+          "selector": "speed:land",
+          "value": 30,
+          "bonusType": "enhancement",
+          "predicate": [
+            "self:ki-power:sudden-speed"
+          ]
         }
       ]
     },
@@ -13874,6 +13949,32 @@
       ]
     },
     {
+      "id": "7tadZPKMpYKoaohw",
+      "name": "Tumor Familiar",
+      "tag": "tumor_familiar",
+      "abilityType": "ex",
+      "classes": [
+        "Alchemist"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.7tadZPKMpYKoaohw",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "disc-tumor-familiar",
+          "label": "Tumor Familiar",
+          "sourceTag": "class-feature:discovery:tumor-familiar",
+          "domain": "class-feature",
+          "option": "self:discovery:tumor-familiar",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    {
       "id": "7td8qAPvj9YEasha",
       "name": "Touch of Good",
       "tag": "touchOfGood",
@@ -16167,6 +16268,40 @@
       ]
     },
     {
+      "id": "9NkkVf2qsIHgmiVE",
+      "name": "Spell Sunder",
+      "tag": "spell_sunder",
+      "abilityType": "su",
+      "classes": [
+        "Barbarian"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.9NkkVf2qsIHgmiVE",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "rp-spell-sunder",
+          "label": "Spell Sunder (sunder ongoing spell effects)",
+          "sourceTag": "class-feature:rage-power:spell-sunder",
+          "domain": "class-feature",
+          "option": "self:rage-power:spell-sunder",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "predicate": [
+            {
+              "gte": [
+                "class:barbarian:level",
+                6
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "9PPcIle33hRL5rEx",
       "name": "Aura of Bedlam",
       "tag": "auraOfBedlam",
@@ -17113,6 +17248,32 @@
           "predicate": [
             "self:ability:hateful-aura"
           ]
+        }
+      ]
+    },
+    {
+      "id": "9xyzev79oryBTbbu",
+      "name": "Combat Trick",
+      "tag": "combat_trick",
+      "abilityType": "ex",
+      "classes": [
+        "Rogue"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.9xyzev79oryBTbbu",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "rt-combat-trick",
+          "label": "Combat Trick (bonus combat feat)",
+          "sourceTag": "class-feature:rogue-talent:combat-trick",
+          "domain": "class-feature",
+          "option": "self:rogue-talent:combat-trick",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
         }
       ]
     },
@@ -19885,6 +20046,45 @@
       ]
     },
     {
+      "id": "ByZBsqXi9uhbPSJn",
+      "name": "Potent Magic",
+      "tag": "potent_magic",
+      "abilityType": "su",
+      "classes": [
+        "Arcanist"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.ByZBsqXi9uhbPSJn",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ae-potent-magic",
+          "label": "Potent Magic (+2 CL or DC)",
+          "sourceTag": "class-feature:exploit:potent-magic",
+          "domain": "combat",
+          "option": "self:exploit:potent-magic",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "ae-potent-magic-cl",
+          "label": "Potent Magic (+2 CL)",
+          "sourceTag": "class-feature:exploit:potent-magic",
+          "selector": "caster-level",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "self:exploit:potent-magic"
+          ]
+        }
+      ]
+    },
+    {
       "id": "BzU2MdQnhmr1B3dp",
       "name": "Chains of Justice",
       "tag": "chainsOfJustice",
@@ -22202,30 +22402,24 @@
       "tag": "protective_luck",
       "abilityType": "su",
       "classes": [
-        "Witch",
-        "Shaman"
+        "Witch"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.DPOULgvRiIdcPFMt",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "DPOULgvRiIdcPFMt-toggle",
-          "label": "Protective Luck",
-          "sourceTag": "class-feature:protective_luck",
-          "domain": "all",
-          "option": "self:ability:protective-luck",
+          "id": "hex-protective-luck",
+          "label": "Protective Luck (attackers roll twice, take lower)",
+          "sourceTag": "class-feature:hex:protective-luck",
+          "domain": "combat",
+          "option": "self:hex:protective-luck",
           "toggleable": true,
           "defaultValue": false,
-          "placement": "sheet-actions",
-          "actionCost": "standard",
-          "citation": {
-            "book": "Paizo PZO1129",
-            "originalBookVerified": false,
-            "page": 37
-          }
+          "placement": "combat-dock",
+          "actionCost": "standard"
         }
       ]
     },
@@ -23272,6 +23466,32 @@
       ]
     },
     {
+      "id": "DwEK2dM8PONQRIHm",
+      "name": "Expanded Inspiration",
+      "tag": "expanded_inspiration",
+      "abilityType": "ex",
+      "classes": [
+        "Investigator"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.DwEK2dM8PONQRIHm",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "it-expanded-insp",
+          "label": "Expanded Inspiration (free inspiration on social skills)",
+          "sourceTag": "class-feature:investigator-talent:expanded-inspiration",
+          "domain": "class-feature",
+          "option": "self:investigator-talent:expanded-inspiration",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    {
       "id": "DxpiD3wcLuVAwnSa",
       "name": "Witch's Bounty",
       "tag": "witch_s_bounty",
@@ -23852,6 +24072,32 @@
             "originalBookVerified": false,
             "page": 14
           }
+        }
+      ]
+    },
+    {
+      "id": "EYz9v4WNfho5FrbO",
+      "name": "Soothsayer",
+      "tag": "soothsayer",
+      "abilityType": "su",
+      "classes": [
+        "Witch"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.EYz9v4WNfho5FrbO",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "hex-soothsayer",
+          "label": "Soothsayer (delay Fortune/Misfortune trigger)",
+          "sourceTag": "class-feature:hex:soothsayer",
+          "domain": "class-feature",
+          "option": "self:hex:soothsayer",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
         }
       ]
     },
@@ -24461,6 +24707,40 @@
             "amount": 1,
             "per": "use"
           }
+        }
+      ]
+    },
+    {
+      "id": "Er8h3fZ2edJEviTv",
+      "name": "Mercy",
+      "tag": "mercy",
+      "abilityType": "su",
+      "classes": [
+        "Paladin"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.Er8h3fZ2edJEviTv",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "pal-mercy",
+          "label": "Mercy (remove selected condition with lay on hands)",
+          "sourceTag": "class-feature:mercy",
+          "domain": "class-feature",
+          "option": "self:mercy",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "predicate": [
+            {
+              "gte": [
+                "class:paladin:level",
+                3
+              ]
+            }
+          ]
         }
       ]
     },
@@ -27400,6 +27680,32 @@
       ]
     },
     {
+      "id": "H2oEecDWtt3EOBF9",
+      "name": "Close Range",
+      "tag": "close_range",
+      "abilityType": "ex",
+      "classes": [
+        "Magus"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.H2oEecDWtt3EOBF9",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ma-close-range",
+          "label": "Close Range (deliver ray spells via spellstrike)",
+          "sourceTag": "class-feature:magus-arcana:close-range",
+          "domain": "class-feature",
+          "option": "self:magus-arcana:close-range",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    {
       "id": "H2tbxnDHYC5fxg26",
       "name": "Psychic Curse",
       "tag": "psychic_curse",
@@ -27878,6 +28184,40 @@
             "originalBookVerified": false,
             "page": 16
           }
+        }
+      ]
+    },
+    {
+      "id": "HL5hKsGtgPVuU9UL",
+      "name": "Enveloping Winds",
+      "tag": "enveloping_winds",
+      "abilityType": "su",
+      "classes": [
+        "Kineticist"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.HL5hKsGtgPVuU9UL",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "kin-env-winds",
+          "label": "Enveloping Winds (deflect ranged attacks 20% + 5%/4 lvls)",
+          "sourceTag": "class-feature:kineticist:enveloping-winds",
+          "domain": "class-feature",
+          "option": "self:kineticist:enveloping-winds",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "predicate": [
+            {
+              "gte": [
+                "class:kineticist:level",
+                2
+              ]
+            }
+          ]
         }
       ]
     },
@@ -29244,26 +29584,21 @@
         "Arcanist"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.IPJqsPrrMnudA70e",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "IPJqsPrrMnudA70e-toggle",
-          "label": "Counterspell",
-          "sourceTag": "class-feature:counterspell",
-          "domain": "all",
-          "option": "self:ability:counterspell",
+          "id": "ae-counterspell",
+          "label": "Counterspell (immediate action)",
+          "sourceTag": "class-feature:exploit:counterspell",
+          "domain": "combat",
+          "option": "self:exploit:counterspell",
           "toggleable": true,
           "defaultValue": false,
-          "placement": "combat-dock",
-          "actionCost": "free",
-          "citation": {
-            "book": "Paizo PZO1129",
-            "originalBookVerified": false,
-            "page": 11
-          }
+          "placement": "sheet-actions",
+          "actionCost": "free"
         }
       ]
     },
@@ -31144,30 +31479,24 @@
       "tag": "fortune",
       "abilityType": "su",
       "classes": [
-        "Witch",
-        "Shaman"
+        "Witch"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.JezJZPcdQklcd6IS",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "JezJZPcdQklcd6IS-toggle",
-          "label": "Fortune",
-          "sourceTag": "class-feature:fortune",
-          "domain": "all",
-          "option": "self:ability:fortune",
+          "id": "hex-fortune-toggle",
+          "label": "Fortune (Reroll 1/round)",
+          "sourceTag": "class-feature:hex:fortune",
+          "domain": "combat",
+          "option": "self:hex:fortune",
           "toggleable": true,
           "defaultValue": false,
-          "placement": "sheet-actions",
-          "actionCost": "standard",
-          "citation": {
-            "book": "Paizo PZO1115",
-            "originalBookVerified": false,
-            "page": 66
-          }
+          "placement": "combat-dock",
+          "actionCost": "standard"
         }
       ]
     },
@@ -33591,6 +33920,38 @@
       ]
     },
     {
+      "id": "L8QClna6UjXK82DS",
+      "name": "Flesh of Wood",
+      "tag": "flesh_of_wood",
+      "abilityType": "su",
+      "classes": [
+        "Kineticist"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.L8QClna6UjXK82DS",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "kin-flesh-wood-nac",
+          "label": "Flesh of Wood (+1 natural armor enhancement at 0 burn)",
+          "sourceTag": "class-feature:kineticist:flesh-of-wood",
+          "selector": "ac",
+          "value": 1,
+          "bonusType": "naturalArmorEnhancement",
+          "predicate": [
+            {
+              "gte": [
+                "class:kineticist:level",
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "LBlv1S3iE6Xw1RhI",
       "name": "Breath Weapon (4 pts)",
       "tag": "breathWeapon",
@@ -33734,26 +34095,21 @@
         "Witch"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.LKmhG8ZsEICwXtCy",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "LKmhG8ZsEICwXtCy-toggle",
-          "label": "Misfortune",
-          "sourceTag": "class-feature:misfortune",
-          "domain": "all",
-          "option": "self:ability:misfortune",
+          "id": "hex-misfortune-toggle",
+          "label": "Misfortune (Force Reroll)",
+          "sourceTag": "class-feature:hex:misfortune",
+          "domain": "combat",
+          "option": "target:hex:misfortune",
           "toggleable": true,
           "defaultValue": false,
-          "placement": "sheet-actions",
-          "actionCost": "standard",
-          "citation": {
-            "book": "Paizo PZO1115",
-            "originalBookVerified": false,
-            "page": 66
-          }
+          "placement": "combat-dock",
+          "actionCost": "standard"
         }
       ]
     },
@@ -35752,6 +36108,32 @@
       ]
     },
     {
+      "id": "McXAM1BoPHZLO1n4",
+      "name": "Weapon Mastery",
+      "tag": "weapon_mastery",
+      "abilityType": "ex",
+      "classes": [
+        "Oracle"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.McXAM1BoPHZLO1n4",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "or-weapon-mastery",
+          "label": "Weapon Mastery (Weapon Focus, IC at 8th, GWF at 12th)",
+          "sourceTag": "class-feature:revelation:weapon-mastery",
+          "domain": "class-feature",
+          "option": "self:revelation:weapon-mastery",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    {
       "id": "MdApSQ6WTlfavex0",
       "name": "Dragonfly Aspect",
       "tag": "dragonfly_aspect",
@@ -36198,6 +36580,41 @@
             "amount": 1,
             "per": "use"
           }
+        }
+      ]
+    },
+    {
+      "id": "Mu6vbs3CMn9W5dii",
+      "name": "Bane Blade",
+      "tag": "bane_blade",
+      "abilityType": "su",
+      "classes": [
+        "Magus"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.Mu6vbs3CMn9W5dii",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ma-bane-blade",
+          "label": "Bane Blade (spend 1 pool for Bane)",
+          "sourceTag": "class-feature:magus-arcana:bane-blade",
+          "domain": "combat",
+          "option": "self:magus-arcana:bane-blade",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "predicate": [
+            {
+              "gte": [
+                "class:magus:level",
+                15
+              ]
+            }
+          ]
         }
       ]
     },
@@ -37030,6 +37447,59 @@
             "originalBookVerified": false,
             "page": 60
           }
+        }
+      ]
+    },
+    {
+      "id": "NOhmhKgboJ9qdGvg",
+      "name": "Elemental Overflow",
+      "tag": "elemental_overflow",
+      "abilityType": "ex",
+      "classes": [
+        "Kineticist"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.NOhmhKgboJ9qdGvg",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "kin-overflow-toggle",
+          "label": "Elemental Overflow Active (at least 1 burn accepted)",
+          "sourceTag": "class-feature:kineticist:elemental-overflow",
+          "domain": "combat",
+          "option": "self:kineticist:elemental-overflow-active",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "passive",
+          "predicate": [
+            {
+              "gte": [
+                "class:kineticist:level",
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "key": "FlatModifier",
+          "id": "kin-overflow-atk",
+          "label": "Elemental Overflow (+burn attack, capped by lvl/3)",
+          "sourceTag": "class-feature:kineticist:elemental-overflow",
+          "selector": "attack",
+          "value": "min(floor(@classes.kineticist.level / 3), 1)",
+          "bonusType": "untyped",
+          "predicate": [
+            "self:kineticist:elemental-overflow-active",
+            {
+              "gte": [
+                "class:kineticist:level",
+                3
+              ]
+            }
+          ]
         }
       ]
     },
@@ -39283,26 +39753,21 @@
         "Arcanist"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.P17L09Wh6jFpIPWh",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "P17L09Wh6jFpIPWh-toggle",
-          "label": "Dimensional Slide",
-          "sourceTag": "class-feature:dimensional_slide",
-          "domain": "all",
-          "option": "self:ability:dimensional-slide",
+          "id": "ae-dim-slide",
+          "label": "Dimensional Slide (move-action teleport)",
+          "sourceTag": "class-feature:exploit:dimensional-slide",
+          "domain": "combat",
+          "option": "self:exploit:dimensional-slide",
           "toggleable": true,
           "defaultValue": false,
-          "placement": "combat-dock",
-          "actionCost": "free",
-          "citation": {
-            "book": "Paizo PZO1129",
-            "originalBookVerified": false,
-            "page": 11
-          }
+          "placement": "sheet-actions",
+          "actionCost": "move"
         }
       ]
     },
@@ -40630,6 +41095,40 @@
       ]
     },
     {
+      "id": "Q20Fw7BBHmTWmfXg",
+      "name": "Fast Bombs",
+      "tag": "fast_bombs",
+      "abilityType": "ex",
+      "classes": [
+        "Alchemist"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.Q20Fw7BBHmTWmfXg",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "disc-fast-bombs",
+          "label": "Fast Bombs (full-attack bombs)",
+          "sourceTag": "class-feature:discovery:fast-bombs",
+          "domain": "class-feature",
+          "option": "self:discovery:fast-bombs",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "predicate": [
+            {
+              "gte": [
+                "class:alchemist:level",
+                8
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "Q4Z9iU23UvkEqfp5",
       "name": "Spellbreaker (BAR)",
       "tag": "spellbreaker_bar",
@@ -41215,30 +41714,24 @@
       "tag": "cackle",
       "abilityType": "su",
       "classes": [
-        "Witch",
-        "Shaman"
+        "Witch"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.QURDK6WPFcRblSNI",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "QURDK6WPFcRblSNI-toggle",
-          "label": "Cackle",
-          "sourceTag": "class-feature:cackle",
-          "domain": "all",
-          "option": "self:ability:cackle",
+          "id": "hex-cackle-toggle",
+          "label": "Cackle (Move Action)",
+          "sourceTag": "class-feature:hex:cackle",
+          "domain": "combat",
+          "option": "self:hex:cackle",
           "toggleable": true,
           "defaultValue": false,
-          "placement": "sheet-actions",
-          "actionCost": "move",
-          "citation": {
-            "book": "Paizo PZO1115",
-            "originalBookVerified": false,
-            "page": 66
-          }
+          "placement": "combat-dock",
+          "actionCost": "move"
         }
       ]
     },
@@ -42230,29 +42723,24 @@
       "tag": "witch_hunter",
       "abilityType": "ex",
       "classes": [
-        "Barbarian",
-        "Skald"
+        "Barbarian"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.R8QOgH3ElVUIFBgN",
-      "source": "compiled",
-      "wasProseOnly": true,
+      "source": "curated",
+      "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "FlatModifier",
-          "id": "R8QOgH3ElVUIFBgN-fm-0",
-          "label": "Witch Hunter (+1)",
-          "sourceTag": "class-feature:witch_hunter:damage",
+          "id": "rp-witch-hunter-dmg",
+          "label": "Witch Hunter (damage vs spellcasters)",
+          "sourceTag": "class-feature:rage-power:witch-hunter",
           "selector": "damage",
-          "value": 1,
+          "value": "1 + floor(@classes.barbarian.level / 4)",
           "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO1115",
-            "originalBookVerified": false,
-            "page": 77
-          },
           "predicate": [
-            "self:mode:rage"
+            "self:mode:rage",
+            "target:spellcaster"
           ]
         }
       ]
@@ -44750,6 +45238,49 @@
       ]
     },
     {
+      "id": "Sfrm32PYzdF9dHp2",
+      "name": "Surprise Accuracy",
+      "tag": "surprise_accuracy",
+      "abilityType": "ex",
+      "classes": [
+        "Barbarian"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.Sfrm32PYzdF9dHp2",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "rp-surprise-acc-toggle",
+          "label": "Surprise Accuracy (1/rage attack bonus)",
+          "sourceTag": "class-feature:rage-power:surprise-accuracy",
+          "domain": "combat",
+          "option": "self:rage-power:surprise-accuracy",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "predicate": [
+            "self:mode:rage"
+          ]
+        },
+        {
+          "key": "FlatModifier",
+          "id": "rp-surprise-acc-morale",
+          "label": "Surprise Accuracy (morale attack)",
+          "sourceTag": "class-feature:rage-power:surprise-accuracy",
+          "selector": "attack",
+          "value": "1 + floor(@classes.barbarian.level / 4)",
+          "bonusType": "morale",
+          "predicate": [
+            "self:mode:rage",
+            "self:rage-power:surprise-accuracy"
+          ]
+        }
+      ]
+    },
+    {
       "id": "ShFP4BlsywuPjfzR",
       "name": "Tanglevine",
       "tag": "tanglevine",
@@ -45432,26 +45963,33 @@
         "Magus"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.T75Oh2F5KNhMkKw9",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "T75Oh2F5KNhMkKw9-toggle",
-          "label": "Arcane Accuracy",
-          "sourceTag": "class-feature:arcane_accuracy",
-          "domain": "all",
-          "option": "self:ability:arcane-accuracy",
+          "id": "ma-arcane-acc",
+          "label": "Arcane Accuracy (+Int insight to attacks 1 round)",
+          "sourceTag": "class-feature:magus-arcana:arcane-accuracy",
+          "domain": "combat",
+          "option": "self:magus-arcana:arcane-accuracy",
           "toggleable": true,
           "defaultValue": false,
           "placement": "combat-dock",
-          "actionCost": "swift",
-          "citation": {
-            "book": "Paizo PZO1117",
-            "originalBookVerified": false,
-            "page": 11
-          }
+          "actionCost": "swift"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "ma-arcane-acc-bonus",
+          "label": "Arcane Accuracy (+Int insight)",
+          "sourceTag": "class-feature:magus-arcana:arcane-accuracy",
+          "selector": "attack",
+          "value": "max(0, @abilities.int.mod)",
+          "bonusType": "insight",
+          "predicate": [
+            "self:magus-arcana:arcane-accuracy"
+          ]
         }
       ]
     },
@@ -46915,26 +47453,65 @@
         "Witch"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.U4o5YunSfhiWoZi8",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "U4o5YunSfhiWoZi8-toggle",
-          "label": "Evil Eye",
-          "sourceTag": "class-feature:evil_eye",
-          "domain": "all",
-          "option": "self:ability:evil-eye",
+          "id": "hex-evil-eye-toggle",
+          "label": "Evil Eye (Target -2/-4)",
+          "sourceTag": "class-feature:hex:evil-eye",
+          "domain": "combat",
+          "option": "target:hex:evil-eye",
           "toggleable": true,
           "defaultValue": false,
-          "placement": "sheet-actions",
-          "actionCost": "standard",
-          "citation": {
-            "book": "Paizo PZO1115",
-            "originalBookVerified": false,
-            "page": 66
-          }
+          "placement": "combat-dock",
+          "actionCost": "standard"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "hex-evil-eye-penalty-low",
+          "label": "Evil Eye (-2 penalty, lvl 1-7)",
+          "sourceTag": "class-feature:hex:evil-eye",
+          "selector": [
+            "ac",
+            "attack",
+            "all-saves"
+          ],
+          "value": -2,
+          "bonusType": "penalty",
+          "predicate": [
+            "target:hex:evil-eye",
+            {
+              "lt": [
+                "class:witch:level",
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "key": "FlatModifier",
+          "id": "hex-evil-eye-penalty-high",
+          "label": "Evil Eye (-4 penalty, lvl 8+)",
+          "sourceTag": "class-feature:hex:evil-eye",
+          "selector": [
+            "ac",
+            "attack",
+            "all-saves"
+          ],
+          "value": -4,
+          "bonusType": "penalty",
+          "predicate": [
+            "target:hex:evil-eye",
+            {
+              "gte": [
+                "class:witch:level",
+                8
+              ]
+            }
+          ]
         }
       ]
     },
@@ -46989,6 +47566,59 @@
           },
           "predicate": [
             "self:ability:inspiring-flex"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U89JqoNUbCHGuAk3",
+      "name": "Greater Mutagen",
+      "tag": "greater_mutagen",
+      "abilityType": "su",
+      "classes": [
+        "Alchemist"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.U89JqoNUbCHGuAk3",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "disc-greater-mutagen-toggle",
+          "label": "Greater Mutagen Active",
+          "sourceTag": "class-feature:discovery:greater-mutagen",
+          "domain": "combat",
+          "option": "self:mode:greater-mutagen",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "predicate": [
+            {
+              "gte": [
+                "class:alchemist:level",
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "key": "FlatModifier",
+          "id": "disc-greater-mutagen-nac",
+          "label": "Greater Mutagen (+4 natural armor)",
+          "sourceTag": "class-feature:discovery:greater-mutagen",
+          "selector": "ac",
+          "value": 4,
+          "bonusType": "naturalArmor",
+          "predicate": [
+            "self:mode:greater-mutagen",
+            {
+              "gte": [
+                "class:alchemist:level",
+                12
+              ]
+            }
           ]
         }
       ]
@@ -47306,6 +47936,32 @@
             "originalBookVerified": false,
             "page": 16
           }
+        }
+      ]
+    },
+    {
+      "id": "UGsZPQqUYwvkKeBq",
+      "name": "Precise Bombs",
+      "tag": "precise_bombs",
+      "abilityType": null,
+      "classes": [
+        "Alchemist"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.UGsZPQqUYwvkKeBq",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "disc-precise-bombs",
+          "label": "Precise Bombs (exclude Int mod squares)",
+          "sourceTag": "class-feature:discovery:precise-bombs",
+          "domain": "class-feature",
+          "option": "self:discovery:precise-bombs",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
         }
       ]
     },
@@ -50921,26 +51577,29 @@
         "Magus"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.WfJdBgyEaKKisulS",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "WfJdBgyEaKKisulS-toggle",
-          "label": "Hasted Assault",
-          "sourceTag": "class-feature:hasted_assault",
-          "domain": "all",
-          "option": "self:ability:hasted-assault",
+          "id": "ma-hasted-assault",
+          "label": "Hasted Assault (self Haste)",
+          "sourceTag": "class-feature:magus-arcana:hasted-assault",
+          "domain": "combat",
+          "option": "self:magus-arcana:hasted-assault",
           "toggleable": true,
           "defaultValue": false,
           "placement": "combat-dock",
           "actionCost": "swift",
-          "citation": {
-            "book": "Paizo PZO1117",
-            "originalBookVerified": false,
-            "page": 12
-          }
+          "predicate": [
+            {
+              "gte": [
+                "class:magus:level",
+                9
+              ]
+            }
+          ]
         }
       ]
     },
@@ -52054,26 +52713,29 @@
         "Monk"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.XJtvco1XWggmr5LU",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "XJtvco1XWggmr5LU-toggle",
-          "label": "Abundant Step",
-          "sourceTag": "class-feature:abundant_step",
-          "domain": "all",
-          "option": "self:ability:abundant-step",
+          "id": "mk-abundant-step",
+          "label": "Abundant Step (dimension door for 2 ki)",
+          "sourceTag": "class-feature:ki-power:abundant-step",
+          "domain": "combat",
+          "option": "self:ki-power:abundant-step",
           "toggleable": true,
           "defaultValue": false,
           "placement": "sheet-actions",
           "actionCost": "move",
-          "citation": {
-            "book": "Paizo PZO1110",
-            "originalBookVerified": false,
-            "page": 59
-          }
+          "predicate": [
+            {
+              "gte": [
+                "class:monk:level",
+                12
+              ]
+            }
+          ]
         }
       ]
     },
@@ -54771,6 +55433,33 @@
       ]
     },
     {
+      "id": "YxeFa8IJe8oi0rUl",
+      "name": "Studied Defense",
+      "tag": "studied_defense",
+      "abilityType": "ex",
+      "classes": [
+        "Investigator"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.YxeFa8IJe8oi0rUl",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "it-studied-def",
+          "label": "Studied Defense (swap studied combat to dodge AC)",
+          "sourceTag": "class-feature:investigator-talent:studied-defense",
+          "domain": "combat",
+          "option": "self:investigator-talent:studied-defense",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free"
+        }
+      ]
+    },
+    {
       "id": "YzrlG02loZdwCJwV",
       "name": "Share Essence",
       "tag": "shareEssence",
@@ -55439,26 +56128,29 @@
         "Monk"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.ZPrMO00Iz2SfrNMq",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "ZPrMO00Iz2SfrNMq-toggle",
-          "label": "Wholeness of Body",
-          "sourceTag": "class-feature:wholeness_of_body",
-          "domain": "all",
-          "option": "self:ability:wholeness-of-body",
+          "id": "mk-wholeness-body",
+          "label": "Wholeness of Body (heal monk level HP for 2 ki)",
+          "sourceTag": "class-feature:ki-power:wholeness-of-body",
+          "domain": "combat",
+          "option": "self:ki-power:wholeness-of-body",
           "toggleable": true,
           "defaultValue": false,
           "placement": "sheet-actions",
           "actionCost": "standard",
-          "citation": {
-            "book": "Paizo PZO1110",
-            "originalBookVerified": false,
-            "page": 59
-          }
+          "predicate": [
+            {
+              "gte": [
+                "class:monk:level",
+                7
+              ]
+            }
+          ]
         }
       ]
     },
@@ -57060,6 +57752,40 @@
       ]
     },
     {
+      "id": "ajbY8L23aokzbhlR",
+      "name": "Opportunist",
+      "tag": "opportunist",
+      "abilityType": "ex",
+      "classes": [
+        "Rogue"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.ajbY8L23aokzbhlR",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "rt-opportunist",
+          "label": "Opportunist (AoO when ally hits adjacent foe)",
+          "sourceTag": "class-feature:rogue-talent:opportunist",
+          "domain": "class-feature",
+          "option": "self:rogue-talent:opportunist",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "predicate": [
+            {
+              "gte": [
+                "class:rogue:level",
+                10
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "ajuhqc4J3BaFoAlS",
       "name": "Dominance Aura",
       "tag": "dominance_aura",
@@ -57743,6 +58469,32 @@
       ]
     },
     {
+      "id": "b9BvXgbKJ5LMcL2K",
+      "name": "Spontaneous Healing",
+      "tag": "spontaneous_healing",
+      "abilityType": "ex",
+      "classes": [
+        "Alchemist"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.b9BvXgbKJ5LMcL2K",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "disc-spontaneous-healing",
+          "label": "Spontaneous Healing (fast healing 5)",
+          "sourceTag": "class-feature:discovery:spontaneous-healing",
+          "domain": "class-feature",
+          "option": "self:discovery:spontaneous-healing",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    {
       "id": "bAXzyKpibGERVEvY",
       "name": "Spider Aspect",
       "tag": "spider_aspect",
@@ -57921,23 +58673,28 @@
         "Monk"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.bCdFkzKiVg52ufhu",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
-          "key": "FlatModifier",
-          "id": "bCdFkzKiVg52ufhu-ch-0",
-          "label": "Diamond Soul (sr)",
-          "sourceTag": "class-feature:diamond_soul:sr",
-          "selector": "sr",
-          "value": "10 + @classes.monk.level",
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO1110",
-            "originalBookVerified": false,
-            "page": 59
-          }
+          "key": "RollOption",
+          "id": "mk-diamond-soul",
+          "label": "Diamond Soul (SR = 10 + monk level)",
+          "sourceTag": "class-feature:ki-power:diamond-soul",
+          "domain": "class-feature",
+          "option": "self:ki-power:diamond-soul",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "predicate": [
+            {
+              "gte": [
+                "class:monk:level",
+                13
+              ]
+            }
+          ]
         }
       ]
     },
@@ -58178,26 +58935,20 @@
         "Arcanist"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.bQIHXFmVTfQv6rD3",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "bQIHXFmVTfQv6rD3-toggle",
-          "label": "Quick Study (ARC)",
-          "sourceTag": "class-feature:quick_study_arc",
-          "domain": "all",
-          "option": "self:ability:quick-study-arc",
-          "toggleable": true,
-          "defaultValue": false,
-          "placement": "sheet-actions",
-          "actionCost": "standard",
-          "citation": {
-            "book": "Paizo PZO1129",
-            "originalBookVerified": false,
-            "page": 11
-          }
+          "id": "ae-quick-study",
+          "label": "Quick Study (swap prepared spell as full-round action)",
+          "sourceTag": "class-feature:exploit:quick-study",
+          "domain": "class-feature",
+          "option": "self:exploit:quick-study",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
         }
       ]
     },
@@ -58405,31 +59156,31 @@
       "tag": "internal_fortitude",
       "abilityType": "ex",
       "classes": [
-        "Barbarian",
-        "Skald"
+        "Barbarian"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.bdDlq1GYuJYrTWIx",
-      "source": "compiled",
-      "wasProseOnly": true,
+      "source": "curated",
+      "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "ResistanceDR",
-          "id": "bdDlq1GYuJYrTWIx-imm-0",
-          "label": "Internal Fortitude (Immunity)",
-          "sourceTag": "class-feature:internal_fortitude:immunity",
+          "id": "rp-internal-fort-imm",
+          "label": "Internal Fortitude (immune sickened/nauseated in rage)",
+          "sourceTag": "class-feature:rage-power:internal-fortitude",
           "kind": "immunity",
-          "citation": {
-            "book": "Paizo PZO1110",
-            "originalBookVerified": false,
-            "page": 33
-          },
           "conditionOrTraitImmunities": [
             "sickened",
             "nauseated"
           ],
           "predicate": [
-            "self:mode:rage"
+            "self:mode:rage",
+            {
+              "gte": [
+                "class:barbarian:level",
+                8
+              ]
+            }
           ]
         }
       ]
@@ -59978,6 +60729,32 @@
       ]
     },
     {
+      "id": "csVfUL8RL2LUi7qF",
+      "name": "Force Ward",
+      "tag": "force_ward",
+      "abilityType": "su",
+      "classes": [
+        "Kineticist"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.csVfUL8RL2LUi7qF",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "kin-force-ward",
+          "label": "Force Ward (regenerating temporary HP barrier)",
+          "sourceTag": "class-feature:kineticist:force-ward",
+          "domain": "class-feature",
+          "option": "self:kineticist:force-ward",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    {
       "id": "ctFPHquS2GydVoZV",
       "name": "Divination School",
       "tag": "divinationSchool",
@@ -61214,6 +61991,40 @@
       ]
     },
     {
+      "id": "dmX9hKuQiwiyNmkl",
+      "name": "Crippling Strike",
+      "tag": "crippling_strike",
+      "abilityType": "ex",
+      "classes": [
+        "Rogue"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.dmX9hKuQiwiyNmkl",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "rt-crippling-strike",
+          "label": "Crippling Strike (2 Str damage on sneak attack)",
+          "sourceTag": "class-feature:rogue-talent:crippling-strike",
+          "domain": "class-feature",
+          "option": "self:rogue-talent:crippling-strike",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "predicate": [
+            {
+              "gte": [
+                "class:rogue:level",
+                10
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "doP0jWVIU6XRSV0f",
       "name": "Deafening Strike",
       "tag": "deafening_strike",
@@ -61387,26 +62198,29 @@
         "Monk"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.dtnkUkinLVIl1b2T",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "dtnkUkinLVIl1b2T-toggle",
-          "label": "Empty Body",
-          "sourceTag": "class-feature:empty_body",
-          "domain": "all",
-          "option": "self:ability:empty-body",
+          "id": "mk-empty-body",
+          "label": "Empty Body (ethereal for 3 ki)",
+          "sourceTag": "class-feature:ki-power:empty-body",
+          "domain": "combat",
+          "option": "self:ki-power:empty-body",
           "toggleable": true,
           "defaultValue": false,
           "placement": "sheet-actions",
           "actionCost": "move",
-          "citation": {
-            "book": "Paizo PZO1110",
-            "originalBookVerified": false,
-            "page": 60
-          }
+          "predicate": [
+            {
+              "gte": [
+                "class:monk:level",
+                19
+              ]
+            }
+          ]
         }
       ]
     },
@@ -62845,30 +63659,24 @@
       "tag": "slumber",
       "abilityType": "su",
       "classes": [
-        "Witch",
-        "Shaman"
+        "Witch"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.ehQflQB4BXvEdHYh",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "ehQflQB4BXvEdHYh-toggle",
-          "label": "Slumber",
-          "sourceTag": "class-feature:slumber",
-          "domain": "all",
-          "option": "self:ability:slumber",
+          "id": "hex-slumber-toggle",
+          "label": "Slumber Hex (Will negates)",
+          "sourceTag": "class-feature:hex:slumber",
+          "domain": "combat",
+          "option": "target:hex:slumber",
           "toggleable": true,
           "defaultValue": false,
-          "placement": "sheet-actions",
-          "actionCost": "standard",
-          "citation": {
-            "book": "Paizo PZO1115",
-            "originalBookVerified": false,
-            "page": 66
-          }
+          "placement": "combat-dock",
+          "actionCost": "standard"
         }
       ]
     },
@@ -63118,6 +63926,32 @@
       ]
     },
     {
+      "id": "epl6TEuObjeRekp4",
+      "name": "War Sight",
+      "tag": "war_sight",
+      "abilityType": "su",
+      "classes": [
+        "Oracle"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.epl6TEuObjeRekp4",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "or-war-sight",
+          "label": "War Sight (roll initiative twice, take better)",
+          "sourceTag": "class-feature:revelation:war-sight",
+          "domain": "class-feature",
+          "option": "self:revelation:war-sight",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    {
       "id": "er6bP6ckBKwYS0lH",
       "name": "Major Healing",
       "tag": "major_healing",
@@ -63193,30 +64027,48 @@
       "tag": "ward",
       "abilityType": "su",
       "classes": [
-        "Witch",
-        "Shaman"
+        "Witch"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.etzfM5q6bFFSnRjU",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "etzfM5q6bFFSnRjU-toggle",
-          "label": "Ward",
-          "sourceTag": "class-feature:ward",
-          "domain": "all",
-          "option": "self:ability:ward",
+          "id": "hex-ward-toggle",
+          "label": "Ward (+2/+3/+4 deflection AC & resistance saves)",
+          "sourceTag": "class-feature:hex:ward",
+          "domain": "combat",
+          "option": "self:hex:ward",
           "toggleable": true,
           "defaultValue": false,
-          "placement": "sheet-actions",
-          "actionCost": "standard",
-          "citation": {
-            "book": "Paizo PZO1115",
-            "originalBookVerified": false,
-            "page": 67
-          }
+          "placement": "combat-dock",
+          "actionCost": "standard"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "hex-ward-ac",
+          "label": "Ward (Deflection AC)",
+          "sourceTag": "class-feature:hex:ward",
+          "selector": "ac",
+          "value": "2 + floor(@classes.witch.level / 8)",
+          "bonusType": "deflection",
+          "predicate": [
+            "self:hex:ward"
+          ]
+        },
+        {
+          "key": "FlatModifier",
+          "id": "hex-ward-saves",
+          "label": "Ward (Resistance Saves)",
+          "sourceTag": "class-feature:hex:ward",
+          "selector": "all-saves",
+          "value": "2 + floor(@classes.witch.level / 8)",
+          "bonusType": "resistance",
+          "predicate": [
+            "self:hex:ward"
+          ]
         }
       ]
     },
@@ -63555,6 +64407,59 @@
       ]
     },
     {
+      "id": "fByatsQGf4x1E8Yk",
+      "name": "Shroud of Water",
+      "tag": "shroud_of_water",
+      "abilityType": "su",
+      "classes": [
+        "Kineticist"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.fByatsQGf4x1E8Yk",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "kin-shroud-water",
+          "label": "Shroud of Water (armor or shield bonus)",
+          "sourceTag": "class-feature:kineticist:shroud-of-water",
+          "domain": "combat",
+          "option": "self:kineticist:shroud-of-water",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "predicate": [
+            {
+              "gte": [
+                "class:kineticist:level",
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "key": "FlatModifier",
+          "id": "kin-shroud-water-ac",
+          "label": "Shroud of Water (armor bonus)",
+          "sourceTag": "class-feature:kineticist:shroud-of-water",
+          "selector": "ac",
+          "value": "4 + max(0, floor((@classes.kineticist.level - 2) / 4))",
+          "bonusType": "armor",
+          "predicate": [
+            "self:kineticist:shroud-of-water",
+            {
+              "gte": [
+                "class:kineticist:level",
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "fDyiwiGdMIpCGGG9",
       "name": "Share Knowledge",
       "tag": "share_knowledge",
@@ -63583,6 +64488,32 @@
             "originalBookVerified": false,
             "page": 43
           }
+        }
+      ]
+    },
+    {
+      "id": "fEVzHRaCODAUYrii",
+      "name": "Searing Flesh",
+      "tag": "searing_flesh",
+      "abilityType": "su",
+      "classes": [
+        "Kineticist"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.fEVzHRaCODAUYrii",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "kin-searing-flesh",
+          "label": "Searing Flesh (retaliatory fire damage)",
+          "sourceTag": "class-feature:kineticist:searing-flesh",
+          "domain": "class-feature",
+          "option": "self:kineticist:searing-flesh",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
         }
       ]
     },
@@ -67353,6 +68284,32 @@
       ]
     },
     {
+      "id": "iBM8TqG9BDpCjAj7",
+      "name": "Spirit Boost",
+      "tag": "spirit_boost",
+      "abilityType": "su",
+      "classes": [
+        "Oracle"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.iBM8TqG9BDpCjAj7",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "or-spirit-boost",
+          "label": "Spirit Boost (overhealing becomes temp HP)",
+          "sourceTag": "class-feature:revelation:spirit-boost",
+          "domain": "class-feature",
+          "option": "self:revelation:spirit-boost",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    {
       "id": "iBeDQtCPXycfpiqV",
       "name": "Foil Scrutiny",
       "tag": "foil_scrutiny",
@@ -67535,6 +68492,36 @@
             "page": 63,
             "originalBookVerified": false
           }
+        }
+      ]
+    },
+    {
+      "id": "iGo5EQHzwfFmyJ0w",
+      "name": "Bleeding Attack",
+      "tag": "bleeding_attack",
+      "abilityType": "ex",
+      "classes": [
+        "Rogue"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.iGo5EQHzwfFmyJ0w",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "DamageDice",
+          "id": "rt-bleeding-attack-bleed",
+          "label": "Bleeding Attack (bleed = sneak attack dice)",
+          "sourceTag": "class-feature:rogue-talent:bleeding-attack",
+          "selector": "weapon-damage",
+          "diceNumber": 1,
+          "dieSize": "d4",
+          "damageType": "bleed",
+          "category": "bleed",
+          "multiplyOnCrit": false,
+          "predicate": [
+            "attack:sneak-attack"
+          ]
         }
       ]
     },
@@ -69811,6 +70798,40 @@
             "amount": 1,
             "per": "use"
           }
+        }
+      ]
+    },
+    {
+      "id": "jknDwqjwCusrIi4d",
+      "name": "Sickening Offensive",
+      "tag": "sickening_offensive",
+      "abilityType": "ex",
+      "classes": [
+        "Investigator"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.jknDwqjwCusrIi4d",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "it-sickening-off",
+          "label": "Sickening Offensive (sicken target on studied strike)",
+          "sourceTag": "class-feature:investigator-talent:sickening-offensive",
+          "domain": "class-feature",
+          "option": "self:investigator-talent:sickening-offensive",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "predicate": [
+            {
+              "gte": [
+                "class:investigator:level",
+                7
+              ]
+            }
+          ]
         }
       ]
     },
@@ -73145,6 +74166,32 @@
       ]
     },
     {
+      "id": "m4FcSx9a9WY7myn2",
+      "name": "Fast Stealth",
+      "tag": "fast_stealth",
+      "abilityType": "ex",
+      "classes": [
+        "Rogue"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.m4FcSx9a9WY7myn2",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "rt-fast-stealth",
+          "label": "Fast Stealth (full speed while stealthing)",
+          "sourceTag": "class-feature:rogue-talent:fast-stealth",
+          "domain": "class-feature",
+          "option": "self:rogue-talent:fast-stealth",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    {
       "id": "m6QwZptZdVMTXUVH",
       "name": "Precise Strike",
       "tag": "precise_strike",
@@ -74149,6 +75196,32 @@
       ]
     },
     {
+      "id": "n0ddFS8ATboAlPcQ",
+      "name": "Skill at Arms",
+      "tag": "skill_at_arms",
+      "abilityType": "ex",
+      "classes": [
+        "Oracle"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.n0ddFS8ATboAlPcQ",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "or-skill-at-arms",
+          "label": "Skill at Arms (martial weapons & heavy armor)",
+          "sourceTag": "class-feature:revelation:skill-at-arms",
+          "domain": "class-feature",
+          "option": "self:revelation:skill-at-arms",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    {
       "id": "n100jPNSGj4LIhDz",
       "name": "Evil Eye (SHA)",
       "tag": "evil_eye_sha",
@@ -74226,31 +75299,29 @@
         "Monk"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.n4SWyKVcdmZK4t7d",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "n4SWyKVcdmZK4t7d-toggle",
-          "label": "Quivering Palm",
-          "sourceTag": "class-feature:quiveringPalm",
-          "domain": "all",
-          "option": "self:ability:quivering-palm",
+          "id": "mk-quivering-palm",
+          "label": "Quivering Palm (Fort save or die, 1/day)",
+          "sourceTag": "class-feature:ki-power:quivering-palm",
+          "domain": "combat",
+          "option": "self:ki-power:quivering-palm",
           "toggleable": true,
           "defaultValue": false,
           "placement": "combat-dock",
           "actionCost": "free",
-          "citation": {
-            "book": "Paizo PZO1110",
-            "originalBookVerified": false,
-            "page": 60
-          },
-          "resourceCost": {
-            "poolTag": "quivering-palm",
-            "amount": 1,
-            "per": "use"
-          }
+          "predicate": [
+            {
+              "gte": [
+                "class:monk:level",
+                15
+              ]
+            }
+          ]
         }
       ]
     },
@@ -76724,6 +77795,40 @@
       ]
     },
     {
+      "id": "oTI8ZxitbbayhztA",
+      "name": "Clear Mind",
+      "tag": "clear_mind",
+      "abilityType": "ex",
+      "classes": [
+        "Barbarian"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.oTI8ZxitbbayhztA",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "rp-clear-mind",
+          "label": "Clear Mind (reroll Will vs enchantment 1/rage)",
+          "sourceTag": "class-feature:rage-power:clear-mind",
+          "domain": "class-feature",
+          "option": "self:rage-power:clear-mind",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "predicate": [
+            {
+              "gte": [
+                "class:barbarian:level",
+                8
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "oUfXiYRD49xjMyS4",
       "name": "Blizzard Blast",
       "tag": "blizzard_blast",
@@ -79124,26 +80229,21 @@
         "Arcanist"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.q7y6hIc0NEwjGTKG",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "q7y6hIc0NEwjGTKG-toggle",
-          "label": "Arcane Barrier",
-          "sourceTag": "class-feature:arcane_barrier",
-          "domain": "all",
-          "option": "self:ability:arcane-barrier",
+          "id": "ae-arcane-barrier",
+          "label": "Arcane Barrier (temp HP = CL + Cha)",
+          "sourceTag": "class-feature:exploit:arcane-barrier",
+          "domain": "combat",
+          "option": "self:exploit:arcane-barrier",
           "toggleable": true,
           "defaultValue": false,
           "placement": "combat-dock",
-          "actionCost": "swift",
-          "citation": {
-            "book": "Paizo PZO1129",
-            "originalBookVerified": false,
-            "page": 9
-          }
+          "actionCost": "swift"
         }
       ]
     },
@@ -81133,6 +82233,59 @@
       ]
     },
     {
+      "id": "rM4AIwfdhC3zlnpA",
+      "name": "Grand Mutagen",
+      "tag": "grand_mutagen",
+      "abilityType": "su",
+      "classes": [
+        "Alchemist"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.rM4AIwfdhC3zlnpA",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "disc-grand-mutagen-toggle",
+          "label": "Grand Mutagen Active",
+          "sourceTag": "class-feature:discovery:grand-mutagen",
+          "domain": "combat",
+          "option": "self:mode:grand-mutagen",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "predicate": [
+            {
+              "gte": [
+                "class:alchemist:level",
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "key": "FlatModifier",
+          "id": "disc-grand-mutagen-nac",
+          "label": "Grand Mutagen (+6 natural armor)",
+          "sourceTag": "class-feature:discovery:grand-mutagen",
+          "selector": "ac",
+          "value": 6,
+          "bonusType": "naturalArmor",
+          "predicate": [
+            "self:mode:grand-mutagen",
+            {
+              "gte": [
+                "class:alchemist:level",
+                16
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "rO2rMMlGeDdyIxJv",
       "name": "Dazing Touch (WIZ)",
       "tag": "dazing_touch_wiz",
@@ -82505,26 +83658,20 @@
         "Kineticist"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.s7v75V3nJwuaU8Y9",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "s7v75V3nJwuaU8Y9-toggle",
-          "label": "Bowling Infusion",
-          "sourceTag": "class-feature:bowling_infusion",
-          "domain": "all",
-          "option": "self:ability:bowling-infusion",
-          "toggleable": true,
-          "defaultValue": false,
-          "placement": "sheet-actions",
-          "actionCost": "passive",
-          "citation": {
-            "book": "Paizo PZO1132",
-            "originalBookVerified": false,
-            "page": 17
-          }
+          "id": "kin-bowling-infusion",
+          "label": "Bowling Infusion (free trip on blast)",
+          "sourceTag": "class-feature:kineticist:bowling-infusion",
+          "domain": "class-feature",
+          "option": "self:kineticist:bowling-infusion",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
         }
       ]
     },
@@ -83507,6 +84654,49 @@
           ],
           "predicate": [
             "self:mode:rage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sgJWqcLTtEdLhuKW",
+      "name": "Guarded Stance",
+      "tag": "guarded_stance",
+      "abilityType": "ex",
+      "classes": [
+        "Barbarian"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.sgJWqcLTtEdLhuKW",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "rp-guarded-stance-toggle",
+          "label": "Guarded Stance (dodge AC vs melee)",
+          "sourceTag": "class-feature:rage-power:guarded-stance",
+          "domain": "combat",
+          "option": "self:rage-power:guarded-stance",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "move",
+          "predicate": [
+            "self:mode:rage"
+          ]
+        },
+        {
+          "key": "FlatModifier",
+          "id": "rp-guarded-stance-ac",
+          "label": "Guarded Stance (dodge AC)",
+          "sourceTag": "class-feature:rage-power:guarded-stance",
+          "selector": "ac",
+          "value": "1 + floor(@classes.barbarian.level / 6)",
+          "bonusType": "dodge",
+          "predicate": [
+            "self:mode:rage",
+            "self:rage-power:guarded-stance"
           ]
         }
       ]
@@ -84746,31 +85936,21 @@
         "Oracle"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.tU2oGF0EOkgJl5fj",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "tU2oGF0EOkgJl5fj-toggle",
-          "label": "Brain Drain",
-          "sourceTag": "class-feature:brainDrain",
-          "domain": "all",
-          "option": "self:ability:brain-drain",
+          "id": "or-brain-drain",
+          "label": "Brain Drain (1d4/2 lvl mind-affecting)",
+          "sourceTag": "class-feature:revelation:brain-drain",
+          "domain": "combat",
+          "option": "target:revelation:brain-drain",
           "toggleable": true,
           "defaultValue": false,
-          "placement": "sheet-actions",
-          "actionCost": "standard",
-          "citation": {
-            "book": "Paizo PZO1117",
-            "originalBookVerified": false,
-            "page": 54
-          },
-          "resourceCost": {
-            "poolTag": "brain-drain",
-            "amount": 1,
-            "per": "use"
-          }
+          "placement": "combat-dock",
+          "actionCost": "standard"
         }
       ]
     },
@@ -86303,6 +87483,32 @@
             "originalBookVerified": false,
             "page": 22
           }
+        }
+      ]
+    },
+    {
+      "id": "uOB9roWJxd58DQhm",
+      "name": "Wand Wielder",
+      "tag": "wand_wielder",
+      "abilityType": "su",
+      "classes": [
+        "Magus"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.uOB9roWJxd58DQhm",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ma-wand-wielder",
+          "label": "Wand Wielder (use wands/staves with spell combat)",
+          "sourceTag": "class-feature:magus-arcana:wand-wielder",
+          "domain": "class-feature",
+          "option": "self:magus-arcana:wand-wielder",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
         }
       ]
     },
@@ -91125,6 +92331,40 @@
       ]
     },
     {
+      "id": "xeAprNUChtUkangZ",
+      "name": "Combat Inspiration",
+      "tag": "combat_inspiration",
+      "abilityType": "ex",
+      "classes": [
+        "Investigator"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.xeAprNUChtUkangZ",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "it-combat-insp",
+          "label": "Combat Inspiration (1 point for attack/save)",
+          "sourceTag": "class-feature:investigator-talent:combat-inspiration",
+          "domain": "class-feature",
+          "option": "self:investigator-talent:combat-inspiration",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "predicate": [
+            {
+              "gte": [
+                "class:investigator:level",
+                9
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "xgGmqNCUSt41dcpA",
       "name": "Trigger Primal Magic Event",
       "tag": "triggerPrimalMagicEvent",
@@ -92441,6 +93681,40 @@
             "originalBookVerified": false,
             "page": 29
           }
+        }
+      ]
+    },
+    {
+      "id": "yPccV66H2s3uM0wA",
+      "name": "Slippery Mind",
+      "tag": "slippery_mind",
+      "abilityType": "ex",
+      "classes": [
+        "Rogue"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.yPccV66H2s3uM0wA",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "rt-slippery-mind",
+          "label": "Slippery Mind (reroll enchantment save next round)",
+          "sourceTag": "class-feature:rogue-talent:slippery-mind",
+          "domain": "class-feature",
+          "option": "self:rogue-talent:slippery-mind",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "predicate": [
+            {
+              "gte": [
+                "class:rogue:level",
+                10
+              ]
+            }
+          ]
         }
       ]
     },

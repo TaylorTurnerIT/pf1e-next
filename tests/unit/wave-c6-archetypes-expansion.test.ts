@@ -139,9 +139,9 @@ describe("Wave C6 — Curated PF1e Archetype Expansion", () => {
     return found;
   };
 
-  it("expands curated archetypes to >= 76 while leaving ruleOverrides untouched at 85", () => {
+  it("expands curated archetypes to >= 76 and curated ruleOverrides to 129", () => {
     expect(curated.archetypes.length).toBeGreaterThanOrEqual(76);
-    expect(curated.ruleOverrides.length).toBe(85);
+    expect(curated.ruleOverrides.length).toBe(129);
     expect(curated.original_book_verified).toBe(false);
   });
 
@@ -177,8 +177,8 @@ describe("Wave C6 — Curated PF1e Archetype Expansion", () => {
     expect(missingCurated).toEqual([]);
 
     expect(mergedById.size).toBe(curatedIds.size + baseIrIds.size);
-    expect(mergedById.size).toBe(125);
-    expect(compiledBaseline.totalCount).toBe(125);
+    expect(mergedById.size).toBe(183);
+    expect(compiledBaseline.totalCount).toBe(183);
   });
 
   it("covers all 26 core, base, hybrid, and unchained PF1e classes", () => {
@@ -506,21 +506,21 @@ describe("Wave C6 — Curated PF1e Archetype Expansion", () => {
     expect(evaluateRollContext(palNegChaPrep, "ac-normal", ["self:mode:confident-defense"]).domainTotal).toBe(0);
   });
 
-  it("exposes all 125 compiled archetypes (84 curated + 41 base IR) and 169 curated overrides via loadCompiledRuleIndex()", async () => {
+  it("exposes all 183 compiled archetypes (142 curated + 41 base IR) and 271 curated overrides via loadCompiledRuleIndex()", async () => {
     const manifest = readJson<CompiledOverridesManifest>(path.join(OVERRIDES_DIR, "manifest.json"));
     const index = await loadCompiledRuleIndex((filename) =>
       readJson(path.join(OVERRIDES_DIR, filename)),
     );
 
-    expect(curated.archetypes).toHaveLength(84);
-    expect(curated.ruleOverrides).toHaveLength(85);
-    expect(manifest.counts.archetypes).toBe(125);
-    expect(manifest.counts.curatedOverridesApplied).toBe(169);
+    expect(curated.archetypes).toHaveLength(142);
+    expect(curated.ruleOverrides).toHaveLength(129);
+    expect(manifest.counts.archetypes).toBe(183);
+    expect(manifest.counts.curatedOverridesApplied).toBe(271);
     expect(manifest.counts.invalidRuleElements).toBe(0);
     expect(manifest.counts.danglingLegacyPf1Uuids).toBe(0);
 
-    expect(index.getStats().archetypeCount).toBe(125);
-    expect(index.getAllCompiledArchetypes()).toHaveLength(125);
+    expect(index.getStats().archetypeCount).toBe(183);
+    expect(index.getAllCompiledArchetypes()).toHaveLength(183);
     for (const arch of curated.archetypes) {
       const resolved = index.getCompiledArchetype(arch.archetypeId);
       expect(resolved?.archetypeId).toBe(arch.archetypeId);

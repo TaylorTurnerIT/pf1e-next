@@ -36,11 +36,13 @@ import {
   toFeatDefinition,
   type CompiledArchetypeRulesPack,
   type CompiledClassAbilitiesPack,
+  type CompiledCompanionsRhdUePack,
   type CompiledEitrOverridesManifest,
   type CompiledEquipmentCatalogPack,
   type CompiledFeatsPrereqsPack,
   type CompiledItemRulesPack,
   type CompiledMonsterCatalogPack,
+  type CompiledMythicTechPack,
   type CompiledOverridesManifest,
   type CompiledRacesCatalogPack,
   type CompiledRuleIndexBundle,
@@ -113,6 +115,8 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
   let curatedSpellBuffsPack: CuratedSpellBuffsPack;
   let monsterCatalogPack: CompiledMonsterCatalogPack;
   let racesCatalogPack: CompiledRacesCatalogPack;
+  let mythicTechPack: CompiledMythicTechPack;
+  let companionsRhdUePack: CompiledCompanionsRhdUePack;
   let eitrPack: CompiledEitrOverridesManifest;
   let manifest: CompiledOverridesManifest;
   let coverageReport: Record<string, any>;
@@ -153,6 +157,12 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
     racesCatalogPack = readJson<CompiledRacesCatalogPack>(
       path.join(OVERRIDES_DIR, COMPILED_PACK_FILENAMES.racesCatalog),
     );
+    mythicTechPack = readJson<CompiledMythicTechPack>(
+      path.join(OVERRIDES_DIR, COMPILED_PACK_FILENAMES.mythicTech),
+    );
+    companionsRhdUePack = readJson<CompiledCompanionsRhdUePack>(
+      path.join(OVERRIDES_DIR, COMPILED_PACK_FILENAMES.companionsRhdUe),
+    );
     eitrPack = readJson<CompiledEitrOverridesManifest>(
       path.join(OVERRIDES_DIR, COMPILED_PACK_FILENAMES.eitrOverrides),
     );
@@ -173,6 +183,8 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       curatedSpellBuffs: curatedSpellBuffsPack,
       monsterCatalog: monsterCatalogPack,
       racesCatalog: racesCatalogPack,
+      mythicTech: mythicTechPack,
+      companionsRhdUe: companionsRhdUePack,
       eitrOverrides: eitrPack,
       manifest,
     };
@@ -193,6 +205,8 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       [COMPILED_PACK_FILENAMES.curatedSpellBuffs, curatedSpellBuffsPack],
       [COMPILED_PACK_FILENAMES.monsterCatalog, monsterCatalogPack],
       [COMPILED_PACK_FILENAMES.racesCatalog, racesCatalogPack],
+      [COMPILED_PACK_FILENAMES.mythicTech, mythicTechPack],
+      [COMPILED_PACK_FILENAMES.companionsRhdUe, companionsRhdUePack],
       [COMPILED_PACK_FILENAMES.eitrOverrides, eitrPack],
     ];
 
@@ -237,6 +251,8 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       curatedSpellBuffsPack,
       monsterCatalogPack,
       racesCatalogPack,
+      mythicTechPack,
+      companionsRhdUePack,
       eitrPack,
       manifest,
     };
@@ -255,6 +271,8 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
     expect(curatedSpellBuffsPack.original_book_verified).toBe(false);
     expect(monsterCatalogPack.original_book_verified).toBe(false);
     expect(racesCatalogPack.original_book_verified).toBe(false);
+    expect(mythicTechPack.original_book_verified).toBe(false);
+    expect(companionsRhdUePack.original_book_verified).toBe(false);
     expect(eitrPack.original_book_verified).toBe(false);
     expect(manifest.original_book_verified).toBe(false);
     expect(coverageReport.original_book_verified).toBe(false);
@@ -464,7 +482,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
 
   it("compiles >= 40 IR archetypes including Cave Druid L6 wild shape delay and enforces Natural Spell gate", () => {
     expect(archetypesPack.totalCount).toBeGreaterThanOrEqual(40);
-    expect(archetypesPack.totalCount).toBe(125);
+    expect(archetypesPack.totalCount).toBe(183);
 
     const druidArchs = getCompiledArchetypesForClass("druid");
     const caveDruid = druidArchs.find((a) => a.archetypeId === "archetype:druid:cave-druid");
@@ -557,11 +575,16 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       "systems/pf1-next/packs/next-overrides",
       mockFetch,
     );
-    expect(fetchedUrls).toHaveLength(13);
+    expect(fetchedUrls).toHaveLength(15);
     expect(fetchedUrls[0]).toContain("systems/pf1-next/packs/next-overrides/");
-    expect(loadedFromUrl.getStats().archetypeCount).toBe(125);
-    expect(loadedFromUrl.getStats().classAbilityCount).toBe(2440);
+    expect(loadedFromUrl.getStats().archetypeCount).toBe(183);
+    expect(loadedFromUrl.getStats().classAbilityCount).toBe(2478);
     expect(loadedFromUrl.getStats().racesCatalogCount).toBe(80);
+    expect(loadedFromUrl.getStats().mythicPathsCount).toBe(6);
+    expect(loadedFromUrl.getStats().technologyItemsCount).toBe(274);
+    expect(loadedFromUrl.getStats().companionFeaturesCount).toBe(10);
+    expect(loadedFromUrl.getStats().racialHdCount).toBe(13);
+    expect(loadedFromUrl.getStats().ultimateEquipmentTablesCount).toBe(269);
     expect(loadedFromUrl.getStats().equipmentCatalogCount).toBe(
       equipmentCatalogPack.weapons.length
         + equipmentCatalogPack.ammo.length
@@ -580,23 +603,32 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       Object.keys(monsterCatalogPack.curatedOverlays.templates).length
         + Object.keys(monsterCatalogPack.curatedOverlays.abilities).length,
     );
-    expect(manifest.counts.classAbilitiesCount).toBe(2440);
-    expect(manifest.counts.classAbilitySubfolderCount).toBe(469);
-    expect(manifest.counts.curatedOverridesApplied).toBe(169);
+    expect(manifest.counts.classAbilitiesCount).toBe(2478);
+    expect(manifest.counts.classAbilitySubfolderCount).toBe(474);
+    expect(manifest.counts.curatedOverridesApplied).toBe(271);
     expect(manifest.counts.racesCatalogCount).toBe(80);
     expect(manifest.counts.coreRacesCount).toBe(7);
     expect(manifest.counts.otherRacesCount).toBe(73);
     expect(manifest.counts.racesStructuredChanges).toBe(365);
+    expect(manifest.counts.mythicPathsCount).toBe(6);
+    expect(manifest.counts.technologyItemsCount).toBe(274);
+    expect(manifest.counts.companionFeaturesCount).toBe(10);
+    expect(manifest.counts.racialHdCount).toBe(13);
+    expect(manifest.counts.ultimateEquipmentTablesCount).toBe(269);
     expect(manifest.counts.monsterCatalogEntries).toBe(430);
-    expect(manifest.counts.curatedMonsterTemplates).toBe(22);
-    expect(manifest.counts.curatedMonsterAbilities).toBe(40);
-    expect(manifest.counts.curatedMonsterOverlayRules).toBe(162);
-    expect(manifest.counts.totalValidatedRuleElements).toBe(19541);
-    expect(coverageReport.validationGate.totalRuleElementsValidated).toBe(19541);
+    expect(manifest.counts.curatedMonsterTemplates).toBe(44);
+    expect(manifest.counts.curatedMonsterAbilities).toBe(64);
+    expect(manifest.counts.curatedMonsterOverlayRules).toBe(268);
+    expect(manifest.counts.totalValidatedRuleElements).toBe(20004);
+    expect(coverageReport.validationGate.totalRuleElementsValidated).toBe(20004);
     expect(manifest.files[COMPILED_PACK_FILENAMES.racesCatalog]?.bytes).toBeGreaterThan(0);
     expect(manifest.files[COMPILED_PACK_FILENAMES.racesCatalog]?.sha256).toMatch(/^[0-9a-f]{64}$/);
+    expect(manifest.files[COMPILED_PACK_FILENAMES.mythicTech]?.bytes).toBeGreaterThan(0);
+    expect(manifest.files[COMPILED_PACK_FILENAMES.mythicTech]?.sha256).toMatch(/^[0-9a-f]{64}$/);
+    expect(manifest.files[COMPILED_PACK_FILENAMES.companionsRhdUe]?.bytes).toBeGreaterThan(0);
+    expect(manifest.files[COMPILED_PACK_FILENAMES.companionsRhdUe]?.sha256).toMatch(/^[0-9a-f]{64}$/);
     const manifestEntries = Object.entries(manifest.files);
-    expect(manifestEntries).toHaveLength(12);
+    expect(manifestEntries).toHaveLength(14);
     for (const [fname, meta] of manifestEntries) {
       const filePath = path.join(OVERRIDES_DIR, fname);
       const rawBytes = fs.readFileSync(filePath);
@@ -606,14 +638,19 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       const actualSha256 = crypto.createHash("sha256").update(rawBytes).digest("hex");
       expect(actualSha256, `manifest sha256 mismatch for ${fname}`).toBe(meta.sha256);
     }
-    expect(coverageReport.domains.archetypes.delayedFeaturesCompiled).toBe(5);
-    expect(coverageReport.domains.classAbilities.classAbilitySubfolderCount).toBe(469);
+    expect(coverageReport.domains.archetypes.delayedFeaturesCompiled).toBe(6);
+    expect(coverageReport.domains.classAbilities.classAbilitySubfolderCount).toBe(474);
     expect(coverageReport.domains.racesCatalog.racesCatalogCount).toBe(80);
     expect(coverageReport.domains.racesCatalog.coreRacesCount).toBe(7);
     expect(coverageReport.domains.racesCatalog.otherRacesCount).toBe(73);
     expect(coverageReport.domains.racesCatalog.racesStructuredChanges).toBe(365);
+    expect(coverageReport.domains.mythicTechCatalog.mythicPathsCount).toBe(6);
+    expect(coverageReport.domains.mythicTechCatalog.technologyItemsCount).toBe(274);
+    expect(coverageReport.domains.companionsRhdUeCatalog.companionFeaturesCount).toBe(10);
+    expect(coverageReport.domains.companionsRhdUeCatalog.racialHdCount).toBe(13);
+    expect(coverageReport.domains.companionsRhdUeCatalog.ultimateEquipmentTablesCount).toBe(269);
     expect(coverageReport.domains.monsterCatalog.monsterCatalogEntries).toBe(430);
-    expect(coverageReport.domains.monsterCatalog.curatedMonsterOverlayRules).toBe(162);
+    expect(coverageReport.domains.monsterCatalog.curatedMonsterOverlayRules).toBe(268);
     expect(loadedFromUrl.getEitrOverrides()?.totalFeatsCovered).toBe(187);
 
     // Cleanly restores default singleton state

@@ -5330,10 +5330,10 @@
   "counts": {
     "ammo": 97,
     "armors": 55,
-    "curatedArmorShieldEnchantments": 18,
-    "curatedOverlayRules": 65,
+    "curatedArmorShieldEnchantments": 22,
+    "curatedOverlayRules": 80,
     "curatedSpecialMaterials": 10,
-    "curatedWeaponEnchantments": 22,
+    "curatedWeaponEnchantments": 31,
     "items": 1691,
     "legacyUuidCount": 0,
     "shields": 15,
@@ -5704,6 +5704,90 @@
           }
         ]
       },
+      "spellResistance13": {
+        "equivalentBonus": 2,
+        "flatPriceGp": 0,
+        "id": "spellResistance13",
+        "name": "Spell Resistance (13)",
+        "original_book_verified": false,
+        "rules": [
+          {
+            "defaultValue": true,
+            "domain": "defense",
+            "id": "ench:armor:sr-13:flag",
+            "key": "RollOption",
+            "label": "Spell Resistance 13",
+            "option": "self:armor:spell-resistance:13",
+            "placement": "hidden",
+            "sourceTag": "enchant:armor:spellResistance13",
+            "toggleable": false
+          }
+        ],
+        "spellResistanceValue": 13
+      },
+      "spellResistance15": {
+        "equivalentBonus": 3,
+        "flatPriceGp": 0,
+        "id": "spellResistance15",
+        "name": "Spell Resistance (15)",
+        "original_book_verified": false,
+        "rules": [
+          {
+            "defaultValue": true,
+            "domain": "defense",
+            "id": "ench:armor:sr-15:flag",
+            "key": "RollOption",
+            "label": "Spell Resistance 15",
+            "option": "self:armor:spell-resistance:15",
+            "placement": "hidden",
+            "sourceTag": "enchant:armor:spellResistance15",
+            "toggleable": false
+          }
+        ],
+        "spellResistanceValue": 15
+      },
+      "spellResistance17": {
+        "equivalentBonus": 4,
+        "flatPriceGp": 0,
+        "id": "spellResistance17",
+        "name": "Spell Resistance (17)",
+        "original_book_verified": false,
+        "rules": [
+          {
+            "defaultValue": true,
+            "domain": "defense",
+            "id": "ench:armor:sr-17:flag",
+            "key": "RollOption",
+            "label": "Spell Resistance 17",
+            "option": "self:armor:spell-resistance:17",
+            "placement": "hidden",
+            "sourceTag": "enchant:armor:spellResistance17",
+            "toggleable": false
+          }
+        ],
+        "spellResistanceValue": 17
+      },
+      "spellResistance19": {
+        "equivalentBonus": 5,
+        "flatPriceGp": 0,
+        "id": "spellResistance19",
+        "name": "Spell Resistance (19)",
+        "original_book_verified": false,
+        "rules": [
+          {
+            "defaultValue": true,
+            "domain": "defense",
+            "id": "ench:armor:sr-19:flag",
+            "key": "RollOption",
+            "label": "Spell Resistance 19",
+            "option": "self:armor:spell-resistance:19",
+            "placement": "hidden",
+            "sourceTag": "enchant:armor:spellResistance19",
+            "toggleable": false
+          }
+        ],
+        "spellResistanceValue": 19
+      },
       "wild": {
         "equivalentBonus": 3,
         "faqNote": "Paizo Wild Armor FAQ (FeatSchedule.lean:246): preserves ACP, ASF, and speed reduction during Wild Shape.",
@@ -6020,6 +6104,26 @@
       }
     },
     "weaponEnchantments": {
+      "adaptive": {
+        "equivalentBonus": 0,
+        "flatPriceGp": 1000,
+        "id": "adaptive",
+        "name": "Adaptive",
+        "original_book_verified": false,
+        "rules": [
+          {
+            "defaultValue": true,
+            "domain": "weapon",
+            "id": "ench:weapon:adaptive:flag",
+            "key": "RollOption",
+            "label": "Adaptive (matches wielder's Str modifier on composite bows)",
+            "option": "weapon:property:adaptive",
+            "placement": "hidden",
+            "sourceTag": "enchant:weapon:adaptive",
+            "toggleable": false
+          }
+        ]
+      },
       "agile": {
         "equivalentBonus": 1,
         "flatPriceGp": 0,
@@ -6241,6 +6345,75 @@
           }
         ]
       },
+      "defending": {
+        "equivalentBonus": 1,
+        "flatPriceGp": 0,
+        "id": "defending",
+        "name": "Defending",
+        "original_book_verified": false,
+        "rules": [
+          {
+            "defaultValue": false,
+            "domain": "weapon",
+            "id": "ench:weapon:defending:toggle",
+            "key": "RollOption",
+            "label": "Defending (transfer weapon enhancement to AC)",
+            "option": "weapon:property:defending-active",
+            "placement": "combat-dock",
+            "sourceTag": "enchant:weapon:defending",
+            "toggleable": true
+          }
+        ]
+      },
+      "distance": {
+        "equivalentBonus": 1,
+        "flatPriceGp": 0,
+        "id": "distance",
+        "name": "Distance",
+        "original_book_verified": false,
+        "rules": [
+          {
+            "defaultValue": true,
+            "domain": "weapon",
+            "id": "ench:weapon:distance:flag",
+            "key": "RollOption",
+            "label": "Distance (doubles weapon range increment)",
+            "option": "weapon:property:distance",
+            "placement": "hidden",
+            "sourceTag": "enchant:weapon:distance",
+            "toggleable": false
+          }
+        ]
+      },
+      "dueling": {
+        "equivalentBonus": 0,
+        "flatPriceGp": 14000,
+        "id": "dueling",
+        "name": "Dueling (PSFG)",
+        "original_book_verified": false,
+        "rules": [
+          {
+            "bonusType": "enhancement",
+            "id": "ench:weapon:dueling:init",
+            "key": "FlatModifier",
+            "label": "Dueling (+4 enhancement initiative when drawn)",
+            "selector": "init",
+            "sourceTag": "enchant:weapon:dueling",
+            "value": 4
+          },
+          {
+            "defaultValue": true,
+            "domain": "weapon",
+            "id": "ench:weapon:dueling:flag",
+            "key": "RollOption",
+            "label": "Dueling (double enhancement bonus on disarm/feint/reposition)",
+            "option": "weapon:property:dueling",
+            "placement": "hidden",
+            "sourceTag": "enchant:weapon:dueling",
+            "toggleable": false
+          }
+        ]
+      },
       "flaming": {
         "equivalentBonus": 1,
         "flatPriceGp": 0,
@@ -6361,6 +6534,35 @@
           }
         ]
       },
+      "guided": {
+        "equivalentBonus": 1,
+        "flatPriceGp": 0,
+        "id": "guided",
+        "name": "Guided",
+        "original_book_verified": false,
+        "rules": [
+          {
+            "id": "ench:weapon:guided:attack",
+            "key": "StatReplacement",
+            "label": "Guided (Wis replaces Str on melee attack)",
+            "mode": "replace-if-higher",
+            "replacesAbility": "str",
+            "sourceTag": "enchant:weapon:guided",
+            "target": "attack:melee",
+            "withAbility": "wis"
+          },
+          {
+            "id": "ench:weapon:guided:damage",
+            "key": "StatReplacement",
+            "label": "Guided (Wis replaces Str on melee damage)",
+            "mode": "replace-if-higher",
+            "replacesAbility": "str",
+            "sourceTag": "enchant:weapon:guided",
+            "target": "damage:melee",
+            "withAbility": "wis"
+          }
+        ]
+      },
       "holy": {
         "equivalentBonus": 2,
         "flatPriceGp": 0,
@@ -6437,6 +6639,26 @@
               "steps": 1
             },
             "sourceTag": "enchant:weapon:impact"
+          }
+        ]
+      },
+      "impervious": {
+        "equivalentBonus": 0,
+        "flatPriceGp": 3000,
+        "id": "impervious",
+        "name": "Impervious",
+        "original_book_verified": false,
+        "rules": [
+          {
+            "defaultValue": true,
+            "domain": "weapon",
+            "id": "ench:weapon:impervious:flag",
+            "key": "RollOption",
+            "label": "Impervious (doubles hardness bonus from enhancement & resists rust/sunder)",
+            "option": "weapon:property:impervious",
+            "placement": "hidden",
+            "sourceTag": "enchant:weapon:impervious",
+            "toggleable": false
           }
         ]
       },
@@ -6525,6 +6747,26 @@
           }
         ]
       },
+      "seeking": {
+        "equivalentBonus": 1,
+        "flatPriceGp": 0,
+        "id": "seeking",
+        "name": "Seeking",
+        "original_book_verified": false,
+        "rules": [
+          {
+            "defaultValue": true,
+            "domain": "weapon",
+            "id": "ench:weapon:seeking:flag",
+            "key": "RollOption",
+            "label": "Seeking (ignores miss chance from concealment)",
+            "option": "weapon:property:seeking",
+            "placement": "hidden",
+            "sourceTag": "enchant:weapon:seeking",
+            "toggleable": false
+          }
+        ]
+      },
       "shock": {
         "equivalentBonus": 1,
         "flatPriceGp": 0,
@@ -6565,6 +6807,49 @@
             "multiplyOnCrit": false,
             "selector": "weapon-damage",
             "sourceTag": "enchant:weapon:shockingBurst"
+          }
+        ]
+      },
+      "spellStoring": {
+        "equivalentBonus": 1,
+        "flatPriceGp": 0,
+        "id": "spellStoring",
+        "name": "Spell Storing",
+        "original_book_verified": false,
+        "rules": [
+          {
+            "defaultValue": false,
+            "domain": "weapon",
+            "id": "ench:weapon:spell-storing:toggle",
+            "key": "RollOption",
+            "label": "Discharge Stored Spell (up to 3rd level, free action on hit)",
+            "option": "weapon:property:spell-storing-loaded",
+            "placement": "combat-dock",
+            "sourceTag": "enchant:weapon:spellStoring",
+            "toggleable": true
+          }
+        ]
+      },
+      "training": {
+        "equivalentBonus": 1,
+        "flatPriceGp": 0,
+        "id": "training",
+        "name": "Training",
+        "original_book_verified": false,
+        "rules": [
+          {
+            "choices": [
+              {
+                "label": "Chosen Combat Feat",
+                "value": "selected_combat_feat"
+              }
+            ],
+            "flag": "trainingCombatFeat",
+            "id": "ench:weapon:training:feat",
+            "key": "ChoiceSet",
+            "label": "Training (Granted Combat Feat)",
+            "prompt": "Select one combat feat whose prerequisites you meet:",
+            "sourceTag": "enchant:weapon:training"
           }
         ]
       },

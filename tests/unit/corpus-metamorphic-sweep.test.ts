@@ -25,17 +25,17 @@ const OUTPUT_REPORT_PATH = path.resolve(
 describe("Corpus-Wide Mount, No-Op, Reversibility & AMF Metamorphic Sweep", () => {
   let report: CorpusMetamorphicAuditReport;
 
-  it("sweeps all 13 compiled packs through ActorPreparationPipeline and writes out/corpus_metamorphic_audit.json", async () => {
+  it("sweeps all 15 compiled packs through ActorPreparationPipeline and writes out/corpus_metamorphic_audit.json", async () => {
     report = await runCorpusMetamorphicSweep({
       outputPath: OUTPUT_REPORT_PATH,
       writeReport: true,
     });
 
-    expect(report.totalPacksLoaded).toBe(13);
-    expect(report.counts.mountedEntries).toBe(12782);
-    expect(report.counts.manifestTotalValidatedRuleElements).toBe(19541);
+    expect(report.totalPacksLoaded).toBe(15);
+    expect(report.counts.mountedEntries).toBe(13068);
+    expect(report.counts.manifestTotalValidatedRuleElements).toBe(20004);
     expect(report.counts.loadedRuleElements).toBe(report.counts.manifestTotalValidatedRuleElements);
-    expect(report.counts.nestedRulesAudited).toBe(2744);
+    expect(report.counts.nestedRulesAudited).toBe(2750);
     expect(report.counts.totalPipelineRuns).toBeGreaterThan(80000);
     expect(report.durationMs).toBeLessThan(30000);
     expect(fs.existsSync(OUTPUT_REPORT_PATH)).toBe(true);
@@ -44,12 +44,12 @@ describe("Corpus-Wide Mount, No-Op, Reversibility & AMF Metamorphic Sweep", () =
       fs.readFileSync(OUTPUT_REPORT_PATH, "utf8"),
     ) as CorpusMetamorphicAuditReport;
     expect(parsedOnDisk.original_book_verified).toBe(false);
-    expect(parsedOnDisk.totalPacksLoaded).toBe(13);
+    expect(parsedOnDisk.totalPacksLoaded).toBe(15);
     expect(parsedOnDisk.counts.loadedRuleElements).toBe(report.counts.loadedRuleElements);
   }, 60000);
 
   it("Law 1: enforces zero runtime crashes, zero NaN/Infinity values, zero unsupported functions, and tracks real formula defects", () => {
-    expect(report.law1FormulaAndRuntime.formulaStringsChecked).toBe(436);
+    expect(report.law1FormulaAndRuntime.formulaStringsChecked).toBe(453);
     expect(report.law1FormulaAndRuntime.runtimeErrors).toBe(0);
     expect(report.law1FormulaAndRuntime.nonFiniteValues).toBe(0);
     expect(report.law1FormulaAndRuntime.unsupportedFunctionErrors).toBe(0);
@@ -67,15 +67,15 @@ describe("Corpus-Wide Mount, No-Op, Reversibility & AMF Metamorphic Sweep", () =
   });
 
   it("Law 2: records exact dead-selector, silent-no-op, and contextual-gated classifications without hiding findings", () => {
-    expect(report.law2SelectorsAndNoOps.uniqueFlatModifierSelectors).toBe(149);
-    expect(report.law2SelectorsAndNoOps.flatModifierSelectorInstances).toBe(9163);
-    expect(report.law2SelectorsAndNoOps.allDeadSelectorBuckets.length).toBe(30);
-    expect(report.law2SelectorsAndNoOps.selectorInstanceClassificationCounts.UNREGISTERED_OR_DEAD_SELECTOR).toBe(70);
-    expect(report.law2SelectorsAndNoOps.otherRuleSelectorsChecked).toBe(220);
+    expect(report.law2SelectorsAndNoOps.uniqueFlatModifierSelectors).toBe(150);
+    expect(report.law2SelectorsAndNoOps.flatModifierSelectorInstances).toBe(9333);
+    expect(report.law2SelectorsAndNoOps.allDeadSelectorBuckets.length).toBe(31);
+    expect(report.law2SelectorsAndNoOps.selectorInstanceClassificationCounts.UNREGISTERED_OR_DEAD_SELECTOR).toBe(73);
+    expect(report.law2SelectorsAndNoOps.otherRuleSelectorsChecked).toBe(223);
     expect(report.law2SelectorsAndNoOps.otherDeadSelectors).toBe(0);
     expect(report.law2SelectorsAndNoOps.deadSelectorsTop25.length).toBe(25);
     expect(report.law2SelectorsAndNoOps.silentNoOpsTop25.length).toBe(9);
-    expect(report.law2SelectorsAndNoOps.entryActivationCounts.PRODUCED_EFFECT).toBe(11777);
+    expect(report.law2SelectorsAndNoOps.entryActivationCounts.PRODUCED_EFFECT).toBe(12052);
     expect(report.law2SelectorsAndNoOps.entryActivationCounts.NON_PIPELINE_METADATA_RULE).toBe(556);
     expect(report.law2SelectorsAndNoOps.entryActivationCounts.SILENT_NOOP_WHEN_ACTIVE).toBe(9);
     const totalClassified =
@@ -97,19 +97,19 @@ describe("Corpus-Wide Mount, No-Op, Reversibility & AMF Metamorphic Sweep", () =
 
   it("Law 4: checks AMF suppression across all abilityType-declared entries (Su/Sp/spell vs Ex vs null)", () => {
     expect(report.law4AmfAndAbilityType.monsterCatalogMetadataCount).toBe(430);
-    expect(report.law4AmfAndAbilityType.entriesWithDeclaredAbilityType).toBe(4618);
-    expect(report.law4AmfAndAbilityType.suSpSpellEntriesChecked).toBe(3734);
-    expect(report.law4AmfAndAbilityType.suSpSpellRulesSuppressed).toBe(6810);
+    expect(report.law4AmfAndAbilityType.entriesWithDeclaredAbilityType).toBe(4757);
+    expect(report.law4AmfAndAbilityType.suSpSpellEntriesChecked).toBe(3819);
+    expect(report.law4AmfAndAbilityType.suSpSpellRulesSuppressed).toBe(6967);
     expect(report.law4AmfAndAbilityType.exemptOrStructuralPreserved).toBe(2);
-    expect(report.law4AmfAndAbilityType.exEntriesChecked).toBe(487);
-    expect(report.law4AmfAndAbilityType.nullEntriesChecked).toBe(397);
+    expect(report.law4AmfAndAbilityType.exEntriesChecked).toBe(512);
+    expect(report.law4AmfAndAbilityType.nullEntriesChecked).toBe(426);
     expect(report.law4AmfAndAbilityType.suSpSpellLeaks).toBe(0);
     expect(report.law4AmfAndAbilityType.exRulesOverSuppressed).toBe(0);
     expect(report.law4AmfAndAbilityType.nullEntriesWithRulesSuppressed).toBe(0);
   });
 
-  it("Law 5: enforces original_book_verified === false and zero legacy Compendium.pf1. UUIDs across all 13 packs", () => {
-    expect(report.law5ProvenanceAndUuids.packsChecked).toBe(13);
+  it("Law 5: enforces original_book_verified === false and zero legacy Compendium.pf1. UUIDs across all 15 packs", () => {
+    expect(report.law5ProvenanceAndUuids.packsChecked).toBe(15);
     expect(report.law5ProvenanceAndUuids.provenanceViolations).toBe(0);
     expect(report.law5ProvenanceAndUuids.legacyPf1UuidViolations).toBe(0);
   });

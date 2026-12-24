@@ -98,7 +98,13 @@
           "id": "tpl:advanced-rebuild:abilities",
           "label": "Advanced (Rebuild) Physical/Mental Boost",
           "sourceTag": "template:advanced-rebuild:abilities",
-          "selector": ["str", "dex", "con", "wis", "cha"],
+          "selector": [
+            "str",
+            "dex",
+            "con",
+            "wis",
+            "cha"
+          ],
           "value": 4,
           "bonusType": "untyped"
         },
@@ -121,7 +127,9 @@
           "selector": "int",
           "value": 4,
           "bonusType": "untyped",
-          "predicate": ["template:advanced-rebuild:int-above-2"]
+          "predicate": [
+            "template:advanced-rebuild:int-above-2"
+          ]
         },
         {
           "key": "FlatModifier",
@@ -259,7 +267,10 @@
           "selector": "weapon-damage",
           "damageType": "physical",
           "category": "weapon-base",
-          "sizeStepDelta": { "steps": -1, "kind": "actual" }
+          "sizeStepDelta": {
+            "steps": -1,
+            "kind": "actual"
+          }
         }
       ]
     },
@@ -379,7 +390,10 @@
           "selector": "weapon-damage",
           "damageType": "physical",
           "category": "weapon-base",
-          "sizeStepDelta": { "steps": 1, "kind": "actual" }
+          "sizeStepDelta": {
+            "steps": 1,
+            "kind": "actual"
+          }
         }
       ]
     },
@@ -414,7 +428,9 @@
           "abilitySource": "cha",
           "abilityDerivation": "untypedAbilityMod",
           "deferred": true,
-          "predicate": ["template:celestial:smite-evil"]
+          "predicate": [
+            "template:celestial:smite-evil"
+          ]
         },
         {
           "key": "FlatModifier",
@@ -425,7 +441,9 @@
           "value": "max(1, @details.level.value)",
           "bonusType": "untyped",
           "deferred": true,
-          "predicate": ["template:celestial:smite-evil"]
+          "predicate": [
+            "template:celestial:smite-evil"
+          ]
         },
         {
           "key": "ResistanceDR",
@@ -434,7 +452,12 @@
           "sourceTag": "template:celestial:dr",
           "kind": "dr",
           "value": "min(2, floor((@details.level.value + 1) / 6)) * 5",
-          "bypass": { "logic": "or", "traits": ["evil"] }
+          "bypass": {
+            "logic": "or",
+            "traits": [
+              "evil"
+            ]
+          }
         },
         {
           "key": "ResistanceDR",
@@ -443,7 +466,11 @@
           "sourceTag": "template:celestial:er",
           "kind": "energy-resistance",
           "value": "min(3, floor((@details.level.value + 7) / 6)) * 5",
-          "energyTypes": ["acid", "cold", "electricity"]
+          "energyTypes": [
+            "acid",
+            "cold",
+            "electricity"
+          ]
         }
       ]
     },
@@ -478,7 +505,9 @@
           "abilitySource": "cha",
           "abilityDerivation": "untypedAbilityMod",
           "deferred": true,
-          "predicate": ["template:fiendish:smite-good"]
+          "predicate": [
+            "template:fiendish:smite-good"
+          ]
         },
         {
           "key": "FlatModifier",
@@ -489,7 +518,9 @@
           "value": "max(1, @details.level.value)",
           "bonusType": "untyped",
           "deferred": true,
-          "predicate": ["template:fiendish:smite-good"]
+          "predicate": [
+            "template:fiendish:smite-good"
+          ]
         },
         {
           "key": "ResistanceDR",
@@ -498,7 +529,12 @@
           "sourceTag": "template:fiendish:dr",
           "kind": "dr",
           "value": "min(2, floor((@details.level.value + 1) / 6)) * 5",
-          "bypass": { "logic": "or", "traits": ["good"] }
+          "bypass": {
+            "logic": "or",
+            "traits": [
+              "good"
+            ]
+          }
         },
         {
           "key": "ResistanceDR",
@@ -507,7 +543,10 @@
           "sourceTag": "template:fiendish:er",
           "kind": "energy-resistance",
           "value": "min(3, floor((@details.level.value + 7) / 6)) * 5",
-          "energyTypes": ["cold", "fire"]
+          "energyTypes": [
+            "cold",
+            "fire"
+          ]
         }
       ]
     },
@@ -542,7 +581,9 @@
           "abilitySource": "cha",
           "abilityDerivation": "untypedAbilityMod",
           "deferred": true,
-          "predicate": ["template:entropic:smite-law"]
+          "predicate": [
+            "template:entropic:smite-law"
+          ]
         },
         {
           "key": "FlatModifier",
@@ -553,7 +594,9 @@
           "value": "max(1, @details.level.value)",
           "bonusType": "untyped",
           "deferred": true,
-          "predicate": ["template:entropic:smite-law"]
+          "predicate": [
+            "template:entropic:smite-law"
+          ]
         },
         {
           "key": "ResistanceDR",
@@ -562,7 +605,12 @@
           "sourceTag": "template:entropic:dr",
           "kind": "dr",
           "value": "min(2, floor((@details.level.value + 1) / 6)) * 5",
-          "bypass": { "logic": "or", "traits": ["lawful"] }
+          "bypass": {
+            "logic": "or",
+            "traits": [
+              "lawful"
+            ]
+          }
         },
         {
           "key": "ResistanceDR",
@@ -571,7 +619,10 @@
           "sourceTag": "template:entropic:er",
           "kind": "energy-resistance",
           "value": "min(3, floor((@details.level.value + 7) / 6)) * 5",
-          "energyTypes": ["acid", "fire"]
+          "energyTypes": [
+            "acid",
+            "fire"
+          ]
         }
       ]
     },
@@ -606,7 +657,9 @@
           "abilitySource": "cha",
           "abilityDerivation": "untypedAbilityMod",
           "deferred": true,
-          "predicate": ["template:resolute:smite-chaos"]
+          "predicate": [
+            "template:resolute:smite-chaos"
+          ]
         },
         {
           "key": "FlatModifier",
@@ -617,7 +670,9 @@
           "value": "max(1, @details.level.value)",
           "bonusType": "untyped",
           "deferred": true,
-          "predicate": ["template:resolute:smite-chaos"]
+          "predicate": [
+            "template:resolute:smite-chaos"
+          ]
         },
         {
           "key": "ResistanceDR",
@@ -626,7 +681,12 @@
           "sourceTag": "template:resolute:dr",
           "kind": "dr",
           "value": "min(2, floor((@details.level.value + 1) / 6)) * 5",
-          "bypass": { "logic": "or", "traits": ["chaotic"] }
+          "bypass": {
+            "logic": "or",
+            "traits": [
+              "chaotic"
+            ]
+          }
         },
         {
           "key": "ResistanceDR",
@@ -635,7 +695,11 @@
           "sourceTag": "template:resolute:er",
           "kind": "energy-resistance",
           "value": "min(3, floor((@details.level.value + 7) / 6)) * 5",
-          "energyTypes": ["acid", "cold", "fire"]
+          "energyTypes": [
+            "acid",
+            "cold",
+            "fire"
+          ]
         }
       ]
     },
@@ -670,7 +734,9 @@
           "abilitySource": "cha",
           "abilityDerivation": "untypedAbilityMod",
           "deferred": true,
-          "predicate": ["template:counterpoised:smite-bias"]
+          "predicate": [
+            "template:counterpoised:smite-bias"
+          ]
         },
         {
           "key": "FlatModifier",
@@ -681,7 +747,9 @@
           "value": "max(1, @details.level.value)",
           "bonusType": "untyped",
           "deferred": true,
-          "predicate": ["template:counterpoised:smite-bias"]
+          "predicate": [
+            "template:counterpoised:smite-bias"
+          ]
         },
         {
           "key": "ResistanceDR",
@@ -690,7 +758,12 @@
           "sourceTag": "template:counterpoised:dr",
           "kind": "dr",
           "value": "min(2, floor((@details.level.value + 1) / 6)) * 5",
-          "bypass": { "logic": "or", "traits": ["adamantine"] }
+          "bypass": {
+            "logic": "or",
+            "traits": [
+              "adamantine"
+            ]
+          }
         },
         {
           "key": "ResistanceDR",
@@ -699,7 +772,11 @@
           "sourceTag": "template:counterpoised:er",
           "kind": "energy-resistance",
           "value": "min(3, floor((@details.level.value + 7) / 6)) * 5",
-          "energyTypes": ["cold", "electricity", "fire"]
+          "energyTypes": [
+            "cold",
+            "electricity",
+            "fire"
+          ]
         }
       ]
     },
@@ -727,7 +804,12 @@
           "sourceTag": "template:skeleton:dr",
           "kind": "dr",
           "value": 5,
-          "bypass": { "logic": "or", "traits": ["bludgeoning"] }
+          "bypass": {
+            "logic": "or",
+            "traits": [
+              "bludgeoning"
+            ]
+          }
         },
         {
           "key": "ResistanceDR",
@@ -735,8 +817,17 @@
           "label": "Skeleton Cold Immunity",
           "sourceTag": "template:skeleton:immunity:cold",
           "kind": "immunity",
-          "energyTypes": ["cold"],
-          "conditionOrTraitImmunities": ["mind-affecting", "bleed", "paralysis", "poison", "sleep", "stun"]
+          "energyTypes": [
+            "cold"
+          ],
+          "conditionOrTraitImmunities": [
+            "mind-affecting",
+            "bleed",
+            "paralysis",
+            "poison",
+            "sleep",
+            "stun"
+          ]
         }
       ]
     },
@@ -773,7 +864,12 @@
           "sourceTag": "template:zombie:dr",
           "kind": "dr",
           "value": 5,
-          "bypass": { "logic": "or", "traits": ["slashing"] }
+          "bypass": {
+            "logic": "or",
+            "traits": [
+              "slashing"
+            ]
+          }
         },
         {
           "key": "ResistanceDR",
@@ -781,7 +877,14 @@
           "label": "Zombie Undead Immunities",
           "sourceTag": "template:zombie:immunities",
           "kind": "immunity",
-          "conditionOrTraitImmunities": ["mind-affecting", "bleed", "paralysis", "poison", "sleep", "stun"]
+          "conditionOrTraitImmunities": [
+            "mind-affecting",
+            "bleed",
+            "paralysis",
+            "poison",
+            "sleep",
+            "stun"
+          ]
         }
       ]
     },
@@ -816,7 +919,10 @@
           "id": "tpl:vampire:mental",
           "label": "Vampire Int/Wis",
           "sourceTag": "template:vampire:mental",
-          "selector": ["int", "wis"],
+          "selector": [
+            "int",
+            "wis"
+          ],
           "value": 2,
           "bonusType": "untyped"
         },
@@ -845,7 +951,13 @@
           "sourceTag": "template:vampire:dr",
           "kind": "dr",
           "value": 10,
-          "bypass": { "logic": "and", "traits": ["magic", "alchemicalSilver"] }
+          "bypass": {
+            "logic": "and",
+            "traits": [
+              "magic",
+              "alchemicalSilver"
+            ]
+          }
         },
         {
           "key": "ResistanceDR",
@@ -854,7 +966,10 @@
           "sourceTag": "template:vampire:er",
           "kind": "energy-resistance",
           "value": 10,
-          "energyTypes": ["cold", "electricity"]
+          "energyTypes": [
+            "cold",
+            "electricity"
+          ]
         }
       ]
     },
@@ -871,7 +986,11 @@
           "id": "tpl:lich:mental",
           "label": "Lich Int/Wis/Cha",
           "sourceTag": "template:lich:mental",
-          "selector": ["int", "wis", "cha"],
+          "selector": [
+            "int",
+            "wis",
+            "cha"
+          ],
           "value": 2,
           "bonusType": "untyped"
         },
@@ -891,7 +1010,13 @@
           "sourceTag": "template:lich:dr",
           "kind": "dr",
           "value": 15,
-          "bypass": { "logic": "and", "traits": ["bludgeoning", "magic"] }
+          "bypass": {
+            "logic": "and",
+            "traits": [
+              "bludgeoning",
+              "magic"
+            ]
+          }
         },
         {
           "key": "ResistanceDR",
@@ -899,8 +1024,18 @@
           "label": "Lich Cold/Electricity & Undead Immunities",
           "sourceTag": "template:lich:immunities",
           "kind": "immunity",
-          "energyTypes": ["cold", "electricity"],
-          "conditionOrTraitImmunities": ["mind-affecting", "bleed", "paralysis", "poison", "sleep", "stun"]
+          "energyTypes": [
+            "cold",
+            "electricity"
+          ],
+          "conditionOrTraitImmunities": [
+            "mind-affecting",
+            "bleed",
+            "paralysis",
+            "poison",
+            "sleep",
+            "stun"
+          ]
         }
       ]
     },
@@ -976,7 +1111,10 @@
           "id": "tpl:half-dragon:mental",
           "label": "Half-Dragon Int/Cha",
           "sourceTag": "template:half-dragon:mental",
-          "selector": ["int", "cha"],
+          "selector": [
+            "int",
+            "cha"
+          ],
           "value": 2,
           "bonusType": "untyped"
         },
@@ -1004,7 +1142,11 @@
           "id": "tpl:half-fiend:physical",
           "label": "Half-Fiend Physical Boost",
           "sourceTag": "template:half-fiend:physical",
-          "selector": ["str", "dex", "con"],
+          "selector": [
+            "str",
+            "dex",
+            "con"
+          ],
           "value": 4,
           "bonusType": "untyped"
         },
@@ -1013,7 +1155,11 @@
           "id": "tpl:half-fiend:mental",
           "label": "Half-Fiend Mental Boost",
           "sourceTag": "template:half-fiend:mental",
-          "selector": ["int", "wis", "cha"],
+          "selector": [
+            "int",
+            "wis",
+            "cha"
+          ],
           "value": 2,
           "bonusType": "untyped"
         },
@@ -1033,7 +1179,12 @@
           "sourceTag": "template:half-fiend:dr",
           "kind": "dr",
           "value": "min(2, 1 + floor(@details.level.value / 12)) * 5",
-          "bypass": { "logic": "or", "traits": ["magic"] }
+          "bypass": {
+            "logic": "or",
+            "traits": [
+              "magic"
+            ]
+          }
         },
         {
           "key": "ResistanceDR",
@@ -1042,7 +1193,12 @@
           "sourceTag": "template:half-fiend:er",
           "kind": "energy-resistance",
           "value": 10,
-          "energyTypes": ["acid", "cold", "electricity", "fire"]
+          "energyTypes": [
+            "acid",
+            "cold",
+            "electricity",
+            "fire"
+          ]
         },
         {
           "key": "ResistanceDR",
@@ -1050,7 +1206,9 @@
           "label": "Half-Fiend Poison Immunity",
           "sourceTag": "template:half-fiend:immunity:poison",
           "kind": "immunity",
-          "conditionOrTraitImmunities": ["poison"]
+          "conditionOrTraitImmunities": [
+            "poison"
+          ]
         }
       ]
     },
@@ -1067,7 +1225,11 @@
           "id": "tpl:half-celestial:physical",
           "label": "Half-Celestial Physical Boost",
           "sourceTag": "template:half-celestial:physical",
-          "selector": ["str", "dex", "con"],
+          "selector": [
+            "str",
+            "dex",
+            "con"
+          ],
           "value": 4,
           "bonusType": "untyped"
         },
@@ -1076,7 +1238,11 @@
           "id": "tpl:half-celestial:mental",
           "label": "Half-Celestial Mental Boost",
           "sourceTag": "template:half-celestial:mental",
-          "selector": ["int", "wis", "cha"],
+          "selector": [
+            "int",
+            "wis",
+            "cha"
+          ],
           "value": 2,
           "bonusType": "untyped"
         },
@@ -1096,7 +1262,12 @@
           "sourceTag": "template:half-celestial:dr",
           "kind": "dr",
           "value": "min(2, 1 + floor(@details.level.value / 12)) * 5",
-          "bypass": { "logic": "or", "traits": ["magic"] }
+          "bypass": {
+            "logic": "or",
+            "traits": [
+              "magic"
+            ]
+          }
         },
         {
           "key": "ResistanceDR",
@@ -1105,7 +1276,11 @@
           "sourceTag": "template:half-celestial:er",
           "kind": "energy-resistance",
           "value": 10,
-          "energyTypes": ["acid", "cold", "electricity"]
+          "energyTypes": [
+            "acid",
+            "cold",
+            "electricity"
+          ]
         }
       ]
     },
@@ -1140,7 +1315,10 @@
           "id": "tpl:fey-creature:mental",
           "label": "Fey Creature Int/Cha",
           "sourceTag": "template:fey-creature:mental",
-          "selector": ["int", "cha"],
+          "selector": [
+            "int",
+            "cha"
+          ],
           "value": 2,
           "bonusType": "untyped"
         },
@@ -1151,7 +1329,12 @@
           "sourceTag": "template:fey-creature:dr",
           "kind": "dr",
           "value": "min(2, 1 + floor(@details.level.value / 12)) * 5",
-          "bypass": { "logic": "or", "traits": ["coldIron"] }
+          "bypass": {
+            "logic": "or",
+            "traits": [
+              "coldIron"
+            ]
+          }
         },
         {
           "key": "ResistanceDR",
@@ -1160,7 +1343,10 @@
           "sourceTag": "template:fey-creature:er",
           "kind": "energy-resistance",
           "value": 10,
-          "energyTypes": ["cold", "electricity"]
+          "energyTypes": [
+            "cold",
+            "electricity"
+          ]
         }
       ]
     },
@@ -1179,7 +1365,12 @@
           "sourceTag": "template:shadow-creature:dr",
           "kind": "dr",
           "value": "min(2, floor((@details.level.value + 1) / 6)) * 5",
-          "bypass": { "logic": "or", "traits": ["magic"] }
+          "bypass": {
+            "logic": "or",
+            "traits": [
+              "magic"
+            ]
+          }
         },
         {
           "key": "ResistanceDR",
@@ -1188,7 +1379,10 @@
           "sourceTag": "template:shadow-creature:er",
           "kind": "energy-resistance",
           "value": "min(3, floor((@details.level.value + 7) / 6)) * 5",
-          "energyTypes": ["cold", "electricity"]
+          "energyTypes": [
+            "cold",
+            "electricity"
+          ]
         },
         {
           "key": "RollOption",
@@ -1234,7 +1428,10 @@
           "id": "tpl:graveknight:wis-cha",
           "label": "Graveknight Wis/Cha",
           "sourceTag": "template:graveknight:wis-cha",
-          "selector": ["wis", "cha"],
+          "selector": [
+            "wis",
+            "cha"
+          ],
           "value": 4,
           "bonusType": "untyped"
         },
@@ -1254,7 +1451,1097 @@
           "sourceTag": "template:graveknight:dr",
           "kind": "dr",
           "value": 10,
-          "bypass": { "logic": "or", "traits": ["magic"] }
+          "bypass": {
+            "logic": "or",
+            "traits": [
+              "magic"
+            ]
+          }
+        }
+      ]
+    },
+    "4BOuZZKzHQ8FdVEG": {
+      "id": "4BOuZZKzHQ8FdVEG",
+      "name": "Skeletal Champion",
+      "templateSlug": "skeletal-champion",
+      "pack": "monster-templates",
+      "uuid": "Compendium.pf1-next.monster-templates.Item.4BOuZZKzHQ8FdVEG",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "tpl:skel-champ:flag",
+          "label": "Skeletal Champion",
+          "sourceTag": "template:skeletal-champion",
+          "domain": "traits",
+          "option": "self:template:skeletal-champion",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:skel-champ:str",
+          "label": "Skeletal Champion (+2 Str)",
+          "sourceTag": "template:skeletal-champion",
+          "selector": "str",
+          "value": 2,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:skel-champ:dex",
+          "label": "Skeletal Champion (+2 Dex)",
+          "sourceTag": "template:skeletal-champion",
+          "selector": "dex",
+          "value": 2,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "tpl:skel-champ:dr",
+          "label": "Skeletal Champion (DR 5/bludgeoning)",
+          "sourceTag": "template:skeletal-champion",
+          "kind": "dr",
+          "value": 5,
+          "bypass": {
+            "logic": "or",
+            "traits": [
+              "bludgeoning"
+            ]
+          }
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "tpl:skel-champ:cold",
+          "label": "Skeletal Champion (Cold Immunity)",
+          "sourceTag": "template:skeletal-champion",
+          "kind": "immunity",
+          "conditionOrTraitImmunities": [
+            "cold"
+          ]
+        }
+      ]
+    },
+    "m1YCxlSsoQZM75C6": {
+      "id": "m1YCxlSsoQZM75C6",
+      "name": "Zombie Lord",
+      "templateSlug": "zombie-lord",
+      "pack": "monster-templates",
+      "uuid": "Compendium.pf1-next.monster-templates.Item.m1YCxlSsoQZM75C6",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "tpl:zombie-lord:flag",
+          "label": "Zombie Lord",
+          "sourceTag": "template:zombie-lord",
+          "domain": "traits",
+          "option": "self:template:zombie-lord",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:zombie-lord:str",
+          "label": "Zombie Lord (+2 Str)",
+          "sourceTag": "template:zombie-lord",
+          "selector": "str",
+          "value": 2,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:zombie-lord:dex",
+          "label": "Zombie Lord (+2 Dex)",
+          "sourceTag": "template:zombie-lord",
+          "selector": "dex",
+          "value": 2,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "tpl:zombie-lord:dr",
+          "label": "Zombie Lord (DR 5/slashing)",
+          "sourceTag": "template:zombie-lord",
+          "kind": "dr",
+          "value": 5,
+          "bypass": {
+            "logic": "or",
+            "traits": [
+              "slashing"
+            ]
+          }
+        }
+      ]
+    },
+    "AqTrfwmoBJUsVnNq": {
+      "id": "AqTrfwmoBJUsVnNq",
+      "name": "Juju Zombie",
+      "templateSlug": "juju-zombie",
+      "pack": "monster-templates",
+      "uuid": "Compendium.pf1-next.monster-templates.Item.AqTrfwmoBJUsVnNq",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "tpl:juju-zombie:flag",
+          "label": "Juju Zombie",
+          "sourceTag": "template:juju-zombie",
+          "domain": "traits",
+          "option": "self:template:juju-zombie",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:juju-zombie:str",
+          "label": "Juju Zombie (+4 Str)",
+          "sourceTag": "template:juju-zombie",
+          "selector": "str",
+          "value": 4,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:juju-zombie:dex",
+          "label": "Juju Zombie (+2 Dex)",
+          "sourceTag": "template:juju-zombie",
+          "selector": "dex",
+          "value": 2,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "tpl:juju-zombie:dr",
+          "label": "Juju Zombie (DR 5/magic and slashing)",
+          "sourceTag": "template:juju-zombie",
+          "kind": "dr",
+          "value": 5,
+          "bypass": {
+            "logic": "and",
+            "traits": [
+              "magic",
+              "slashing"
+            ]
+          }
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "tpl:juju-zombie:imm",
+          "label": "Juju Zombie (Cold/Electricity/Magic Missile Immunity)",
+          "sourceTag": "template:juju-zombie",
+          "kind": "immunity",
+          "conditionOrTraitImmunities": [
+            "cold",
+            "electricity"
+          ]
+        }
+      ]
+    },
+    "GSHBFW0jtaRf5Kjv": {
+      "id": "GSHBFW0jtaRf5Kjv",
+      "name": "Mummy Lord",
+      "templateSlug": "mummy-lord",
+      "pack": "monster-templates",
+      "uuid": "Compendium.pf1-next.monster-templates.Item.GSHBFW0jtaRf5Kjv",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "tpl:mummy-lord:flag",
+          "label": "Mummy Lord",
+          "sourceTag": "template:mummy-lord",
+          "domain": "traits",
+          "option": "self:template:mummy-lord",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:mummy-lord:str",
+          "label": "Mummy Lord (+8 Str)",
+          "sourceTag": "template:mummy-lord",
+          "selector": "str",
+          "value": 8,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:mummy-lord:cha",
+          "label": "Mummy Lord (+6 Cha)",
+          "sourceTag": "template:mummy-lord",
+          "selector": "cha",
+          "value": 6,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "tpl:mummy-lord:dr",
+          "label": "Mummy Lord (DR 10/-)",
+          "sourceTag": "template:mummy-lord",
+          "kind": "dr",
+          "value": 10,
+          "bypass": {
+            "logic": "none",
+            "traits": []
+          }
+        }
+      ]
+    },
+    "JBPqanXaxNsVfPJ4": {
+      "id": "JBPqanXaxNsVfPJ4",
+      "name": "Worm that Walks",
+      "templateSlug": "worm-that-walks",
+      "pack": "monster-templates",
+      "uuid": "Compendium.pf1-next.monster-templates.Item.JBPqanXaxNsVfPJ4",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "tpl:wtw:flag",
+          "label": "Worm That Walks",
+          "sourceTag": "template:worm-that-walks",
+          "domain": "traits",
+          "option": "self:template:worm-that-walks",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:wtw:ac",
+          "label": "Worm That Walks (+2 insight AC)",
+          "sourceTag": "template:worm-that-walks",
+          "selector": "ac",
+          "value": 2,
+          "bonusType": "insight"
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "tpl:wtw:dr",
+          "label": "Worm That Walks (DR 15/-)",
+          "sourceTag": "template:worm-that-walks",
+          "kind": "dr",
+          "value": 15,
+          "bypass": {
+            "logic": "none",
+            "traits": []
+          }
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "tpl:wtw:imm",
+          "label": "Worm That Walks (Critical/Disease/Paralysis/Poison/Sleep Immunity)",
+          "sourceTag": "template:worm-that-walks",
+          "kind": "immunity",
+          "conditionOrTraitImmunities": [
+            "critical-hits",
+            "disease",
+            "paralysis",
+            "poison",
+            "sleep"
+          ]
+        }
+      ]
+    },
+    "31gYYBIdKKvV51Vr": {
+      "id": "31gYYBIdKKvV51Vr",
+      "name": "Nightmare Creature",
+      "templateSlug": "nightmare-creature",
+      "pack": "monster-templates",
+      "uuid": "Compendium.pf1-next.monster-templates.Item.31gYYBIdKKvV51Vr",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "tpl:nightmare:flag",
+          "label": "Nightmare Creature",
+          "sourceTag": "template:nightmare-creature",
+          "domain": "traits",
+          "option": "self:template:nightmare-creature",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:nightmare:cha",
+          "label": "Nightmare Creature (+4 Cha)",
+          "sourceTag": "template:nightmare-creature",
+          "selector": "cha",
+          "value": 4,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:nightmare:dex",
+          "label": "Nightmare Creature (+2 Dex)",
+          "sourceTag": "template:nightmare-creature",
+          "selector": "dex",
+          "value": 2,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "tpl:nightmare:dr",
+          "label": "Nightmare Creature (DR 5/good or silver)",
+          "sourceTag": "template:nightmare-creature",
+          "kind": "dr",
+          "value": 5,
+          "bypass": {
+            "logic": "or",
+            "traits": [
+              "good",
+              "silver"
+            ]
+          }
+        }
+      ]
+    },
+    "4pbHKe1aYEcjBEs4": {
+      "id": "4pbHKe1aYEcjBEs4",
+      "name": "Mutant",
+      "templateSlug": "mutant",
+      "pack": "monster-templates",
+      "uuid": "Compendium.pf1-next.monster-templates.Item.4pbHKe1aYEcjBEs4",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "tpl:mutant:flag",
+          "label": "Mutant",
+          "sourceTag": "template:mutant",
+          "domain": "traits",
+          "option": "self:template:mutant",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:mutant:nac",
+          "label": "Mutant (+2 natural armor)",
+          "sourceTag": "template:mutant",
+          "selector": "ac",
+          "value": 2,
+          "bonusType": "naturalArmor"
+        }
+      ]
+    },
+    "JwUAifKIprk1G8mO": {
+      "id": "JwUAifKIprk1G8mO",
+      "name": "Fungal Creature",
+      "templateSlug": "fungal-creature",
+      "pack": "monster-templates",
+      "uuid": "Compendium.pf1-next.monster-templates.Item.JwUAifKIprk1G8mO",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "tpl:fungal:flag",
+          "label": "Fungal Creature",
+          "sourceTag": "template:fungal-creature",
+          "domain": "traits",
+          "option": "self:template:fungal-creature",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:fungal:str-con",
+          "label": "Fungal Creature (+4 Str/Con)",
+          "sourceTag": "template:fungal-creature",
+          "selector": [
+            "str",
+            "con"
+          ],
+          "value": 4,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:fungal:dex",
+          "label": "Fungal Creature (-2 Dex)",
+          "sourceTag": "template:fungal-creature",
+          "selector": "dex",
+          "value": -2,
+          "bonusType": "penalty"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:fungal:nac",
+          "label": "Fungal Creature (+2 natural armor)",
+          "sourceTag": "template:fungal-creature",
+          "selector": "ac",
+          "value": 2,
+          "bonusType": "naturalArmor"
+        }
+      ]
+    },
+    "8skkLkLDQaVELQQK": {
+      "id": "8skkLkLDQaVELQQK",
+      "name": "Shadow Lord",
+      "templateSlug": "shadow-lord",
+      "pack": "monster-templates",
+      "uuid": "Compendium.pf1-next.monster-templates.Item.8skkLkLDQaVELQQK",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "tpl:shadow-lord:flag",
+          "label": "Shadow Lord",
+          "sourceTag": "template:shadow-lord",
+          "domain": "traits",
+          "option": "self:template:shadow-lord",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:shadow-lord:dex",
+          "label": "Shadow Lord (+4 Dex)",
+          "sourceTag": "template:shadow-lord",
+          "selector": "dex",
+          "value": 4,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:shadow-lord:cha",
+          "label": "Shadow Lord (+4 Cha)",
+          "sourceTag": "template:shadow-lord",
+          "selector": "cha",
+          "value": 4,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "tpl:shadow-lord:er",
+          "label": "Shadow Lord (Cold/Electricity 10)",
+          "sourceTag": "template:shadow-lord",
+          "kind": "energy-resistance",
+          "value": 10,
+          "energyTypes": [
+            "cold",
+            "electricity"
+          ]
+        }
+      ]
+    },
+    "BitIbt8z4RR1wqzM": {
+      "id": "BitIbt8z4RR1wqzM",
+      "name": "Ectoplasmic",
+      "templateSlug": "ectoplasmic",
+      "pack": "monster-templates",
+      "uuid": "Compendium.pf1-next.monster-templates.Item.BitIbt8z4RR1wqzM",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "tpl:ectoplasmic:flag",
+          "label": "Ectoplasmic",
+          "sourceTag": "template:ectoplasmic",
+          "domain": "traits",
+          "option": "self:template:ectoplasmic",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:ectoplasmic:str-cha",
+          "label": "Ectoplasmic (+4 Str/Cha)",
+          "sourceTag": "template:ectoplasmic",
+          "selector": [
+            "str",
+            "cha"
+          ],
+          "value": 4,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:ectoplasmic:nac",
+          "label": "Ectoplasmic (+4 natural armor)",
+          "sourceTag": "template:ectoplasmic",
+          "selector": "ac",
+          "value": 4,
+          "bonusType": "naturalArmor"
+        }
+      ]
+    },
+    "lLsRXE3PooNQvEBX": {
+      "id": "lLsRXE3PooNQvEBX",
+      "name": "Mummified Creature",
+      "templateSlug": "mummified-creature",
+      "pack": "monster-templates",
+      "uuid": "Compendium.pf1-next.monster-templates.Item.lLsRXE3PooNQvEBX",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "tpl:mummified:flag",
+          "label": "Mummified Creature",
+          "sourceTag": "template:mummified-creature",
+          "domain": "traits",
+          "option": "self:template:mummified-creature",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:mummified:str",
+          "label": "Mummified Creature (+4 Str)",
+          "sourceTag": "template:mummified-creature",
+          "selector": "str",
+          "value": 4,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:mummified:nac",
+          "label": "Mummified Creature (+4 natural armor)",
+          "sourceTag": "template:mummified-creature",
+          "selector": "ac",
+          "value": 4,
+          "bonusType": "naturalArmor"
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "tpl:mummified:dr",
+          "label": "Mummified Creature (DR 5/-)",
+          "sourceTag": "template:mummified-creature",
+          "kind": "dr",
+          "value": 5,
+          "bypass": {
+            "logic": "none",
+            "traits": []
+          }
+        }
+      ]
+    },
+    "2aWJH1E2ubfojBmx": {
+      "id": "2aWJH1E2ubfojBmx",
+      "name": "Foo Creature",
+      "templateSlug": "foo-creature",
+      "pack": "monster-templates",
+      "uuid": "Compendium.pf1-next.monster-templates.Item.2aWJH1E2ubfojBmx",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "tpl:foo:flag",
+          "label": "Foo Creature",
+          "sourceTag": "template:foo-creature",
+          "domain": "traits",
+          "option": "self:template:foo-creature",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:foo:str-con",
+          "label": "Foo Creature (+2 Str/Con)",
+          "sourceTag": "template:foo-creature",
+          "selector": [
+            "str",
+            "con"
+          ],
+          "value": 2,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:foo:nac",
+          "label": "Foo Creature (+2 natural armor)",
+          "sourceTag": "template:foo-creature",
+          "selector": "ac",
+          "value": 2,
+          "bonusType": "naturalArmor"
+        }
+      ]
+    },
+    "IGBwcBQf8DBC7CtG": {
+      "id": "IGBwcBQf8DBC7CtG",
+      "name": "Divine Guardian",
+      "templateSlug": "divine-guardian",
+      "pack": "monster-templates",
+      "uuid": "Compendium.pf1-next.monster-templates.Item.IGBwcBQf8DBC7CtG",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "tpl:div-guard:flag",
+          "label": "Divine Guardian",
+          "sourceTag": "template:divine-guardian",
+          "domain": "traits",
+          "option": "self:template:divine-guardian",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:div-guard:wis-cha",
+          "label": "Divine Guardian (+4 Wis/Cha)",
+          "sourceTag": "template:divine-guardian",
+          "selector": [
+            "wis",
+            "cha"
+          ],
+          "value": 4,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:div-guard:init",
+          "label": "Divine Guardian (+4 Initiative)",
+          "sourceTag": "template:divine-guardian",
+          "selector": "init",
+          "value": 4,
+          "bonusType": "untyped"
+        }
+      ]
+    },
+    "8I0XKl38jZIaokAf": {
+      "id": "8I0XKl38jZIaokAf",
+      "name": "Broken Soul",
+      "templateSlug": "broken-soul",
+      "pack": "monster-templates",
+      "uuid": "Compendium.pf1-next.monster-templates.Item.8I0XKl38jZIaokAf",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "tpl:broken-soul:flag",
+          "label": "Broken Soul",
+          "sourceTag": "template:broken-soul",
+          "domain": "traits",
+          "option": "self:template:broken-soul",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:broken-soul:con",
+          "label": "Broken Soul (+6 Con)",
+          "sourceTag": "template:broken-soul",
+          "selector": "con",
+          "value": 6,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:broken-soul:nac",
+          "label": "Broken Soul (+4 natural armor)",
+          "sourceTag": "template:broken-soul",
+          "selector": "ac",
+          "value": 4,
+          "bonusType": "naturalArmor"
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "tpl:broken-soul:dr",
+          "label": "Broken Soul (DR 5/-)",
+          "sourceTag": "template:broken-soul",
+          "kind": "dr",
+          "value": 5,
+          "bypass": {
+            "logic": "none",
+            "traits": []
+          }
+        }
+      ]
+    },
+    "8wcgAdUOucEtYJcD": {
+      "id": "8wcgAdUOucEtYJcD",
+      "name": "Dark",
+      "templateSlug": "dark",
+      "pack": "monster-templates",
+      "uuid": "Compendium.pf1-next.monster-templates.Item.8wcgAdUOucEtYJcD",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "tpl:dark:flag",
+          "label": "Dark Creature",
+          "sourceTag": "template:dark",
+          "domain": "traits",
+          "option": "self:template:dark",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:dark:speed",
+          "label": "Dark Creature (+10 ft land speed)",
+          "sourceTag": "template:dark",
+          "selector": "speed:land",
+          "value": 10,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:dark:stealth",
+          "label": "Dark Creature (+8 racial Stealth)",
+          "sourceTag": "template:dark",
+          "selector": "skill:ste",
+          "value": 8,
+          "bonusType": "racial"
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "tpl:dark:cold",
+          "label": "Dark Creature (Cold Resistance 10)",
+          "sourceTag": "template:dark",
+          "kind": "energy-resistance",
+          "value": 10,
+          "energyTypes": [
+            "cold"
+          ]
+        }
+      ]
+    },
+    "r4JTr4PeaaMmNOoM": {
+      "id": "r4JTr4PeaaMmNOoM",
+      "name": "Fleshwarped Creature (Quick)",
+      "templateSlug": "fleshwarped-quick",
+      "pack": "monster-templates",
+      "uuid": "Compendium.pf1-next.monster-templates.Item.r4JTr4PeaaMmNOoM",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "tpl:fleshwarped-q:flag",
+          "label": "Fleshwarped Creature (Quick)",
+          "sourceTag": "template:fleshwarped-quick",
+          "domain": "traits",
+          "option": "self:template:fleshwarped-quick",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:fleshwarped-q:str",
+          "label": "Fleshwarped (+2 Str)",
+          "sourceTag": "template:fleshwarped-quick",
+          "selector": "str",
+          "value": 2,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:fleshwarped-q:con",
+          "label": "Fleshwarped (+2 Con)",
+          "sourceTag": "template:fleshwarped-quick",
+          "selector": "con",
+          "value": 2,
+          "bonusType": "untyped"
+        }
+      ]
+    },
+    "u9sTYTt9G8qyWbAg": {
+      "id": "u9sTYTt9G8qyWbAg",
+      "name": "Ravener",
+      "templateSlug": "ravener",
+      "pack": "monster-templates",
+      "uuid": "Compendium.pf1-next.monster-templates.Item.u9sTYTt9G8qyWbAg",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "tpl:ravener:flag",
+          "label": "Ravener",
+          "sourceTag": "template:ravener",
+          "domain": "traits",
+          "option": "self:template:ravener",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:ravener:str",
+          "label": "Ravener (+4 Str)",
+          "sourceTag": "template:ravener",
+          "selector": "str",
+          "value": 4,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:ravener:cha",
+          "label": "Ravener (+4 Cha)",
+          "sourceTag": "template:ravener",
+          "selector": "cha",
+          "value": 4,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "tpl:ravener:dr",
+          "label": "Ravener (DR 10/good)",
+          "sourceTag": "template:ravener",
+          "kind": "dr",
+          "value": 10,
+          "bypass": {
+            "logic": "or",
+            "traits": [
+              "good"
+            ]
+          }
+        }
+      ]
+    },
+    "APWjD9OEpFnukZm1": {
+      "id": "APWjD9OEpFnukZm1",
+      "name": "Nosferatu",
+      "templateSlug": "nosferatu",
+      "pack": "monster-templates",
+      "uuid": "Compendium.pf1-next.monster-templates.Item.APWjD9OEpFnukZm1",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "tpl:nosferatu:flag",
+          "label": "Nosferatu",
+          "sourceTag": "template:nosferatu",
+          "domain": "traits",
+          "option": "self:template:nosferatu",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:nosferatu:str-dex",
+          "label": "Nosferatu (+4 Str/Dex)",
+          "sourceTag": "template:nosferatu",
+          "selector": [
+            "str",
+            "dex"
+          ],
+          "value": 4,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:nosferatu:nac",
+          "label": "Nosferatu (+6 natural armor)",
+          "sourceTag": "template:nosferatu",
+          "selector": "ac",
+          "value": 6,
+          "bonusType": "naturalArmor"
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "tpl:nosferatu:dr",
+          "label": "Nosferatu (DR 5/wood and piercing)",
+          "sourceTag": "template:nosferatu",
+          "kind": "dr",
+          "value": 5,
+          "bypass": {
+            "logic": "and",
+            "traits": [
+              "wood",
+              "piercing"
+            ]
+          }
+        }
+      ]
+    },
+    "O6PQCcUIQLwgEKiH": {
+      "id": "O6PQCcUIQLwgEKiH",
+      "name": "Vampire Spawn",
+      "templateSlug": "vampire-spawn",
+      "pack": "monster-templates",
+      "uuid": "Compendium.pf1-next.monster-templates.Item.O6PQCcUIQLwgEKiH",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "tpl:vamp-spawn:flag",
+          "label": "Vampire Spawn",
+          "sourceTag": "template:vampire-spawn",
+          "domain": "traits",
+          "option": "self:template:vampire-spawn",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:vamp-spawn:str-dex",
+          "label": "Vampire Spawn (+2 Str/Dex)",
+          "sourceTag": "template:vamp-spawn",
+          "selector": [
+            "str",
+            "dex"
+          ],
+          "value": 2,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "tpl:vamp-spawn:dr",
+          "label": "Vampire Spawn (DR 5/silver)",
+          "sourceTag": "template:vamp-spawn",
+          "kind": "dr",
+          "value": 5,
+          "bypass": {
+            "logic": "or",
+            "traits": [
+              "silver"
+            ]
+          }
+        }
+      ]
+    },
+    "IpQhYuRgQJDACRr9": {
+      "id": "IpQhYuRgQJDACRr9",
+      "name": "Lycanthrope",
+      "templateSlug": "lycanthrope",
+      "pack": "monster-templates",
+      "uuid": "Compendium.pf1-next.monster-templates.Item.IpQhYuRgQJDACRr9",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "tpl:lycan:flag",
+          "label": "Lycanthrope",
+          "sourceTag": "template:lycanthrope",
+          "domain": "traits",
+          "option": "self:template:lycanthrope",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:lycan:wis",
+          "label": "Lycanthrope (+2 Wis)",
+          "sourceTag": "template:lycanthrope",
+          "selector": "wis",
+          "value": 2,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "tpl:lycan:dr",
+          "label": "Lycanthrope (DR 5/silver, natural)",
+          "sourceTag": "template:lycanthrope",
+          "kind": "dr",
+          "value": 5,
+          "bypass": {
+            "logic": "or",
+            "traits": [
+              "silver"
+            ]
+          }
+        }
+      ]
+    },
+    "VGwEIJd4FAQVr6DR": {
+      "id": "VGwEIJd4FAQVr6DR",
+      "name": "Jiang-Shi",
+      "templateSlug": "jiang-shi",
+      "pack": "monster-templates",
+      "uuid": "Compendium.pf1-next.monster-templates.Item.VGwEIJd4FAQVr6DR",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "tpl:jiang-shi:flag",
+          "label": "Jiang-Shi",
+          "sourceTag": "template:jiang-shi",
+          "domain": "traits",
+          "option": "self:template:jiang-shi",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:jiang-shi:str",
+          "label": "Jiang-Shi (+4 Str)",
+          "sourceTag": "template:jiang-shi",
+          "selector": "str",
+          "value": 4,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:jiang-shi:cha",
+          "label": "Jiang-Shi (+4 Cha)",
+          "sourceTag": "template:jiang-shi",
+          "selector": "cha",
+          "value": 4,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "tpl:jiang-shi:dr",
+          "label": "Jiang-Shi (DR 10/magic and slashing)",
+          "sourceTag": "template:jiang-shi",
+          "kind": "dr",
+          "value": 10,
+          "bypass": {
+            "logic": "and",
+            "traits": [
+              "magic",
+              "slashing"
+            ]
+          }
+        }
+      ]
+    },
+    "055IbpMbY3yfbwPb": {
+      "id": "055IbpMbY3yfbwPb",
+      "name": "Exoskeleton",
+      "templateSlug": "exoskeleton",
+      "pack": "monster-templates",
+      "uuid": "Compendium.pf1-next.monster-templates.Item.055IbpMbY3yfbwPb",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "tpl:exoskeleton:flag",
+          "label": "Exoskeleton",
+          "sourceTag": "template:exoskeleton",
+          "domain": "traits",
+          "option": "self:template:exoskeleton",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:exoskeleton:str",
+          "label": "Exoskeleton (+2 Str)",
+          "sourceTag": "template:exoskeleton",
+          "selector": "str",
+          "value": 2,
+          "bonusType": "untyped"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "tpl:exoskeleton:nac",
+          "label": "Exoskeleton (+2 natural armor)",
+          "sourceTag": "template:exoskeleton",
+          "selector": "ac",
+          "value": 2,
+          "bonusType": "naturalArmor"
         }
       ]
     }
@@ -1284,7 +2571,14 @@
           "label": "Swarm Immunities",
           "sourceTag": "umr:swarm-traits:immunities",
           "kind": "immunity",
-          "conditionOrTraitImmunities": ["critical-hits", "flanking", "grapple", "trip", "bull-rush", "precision"]
+          "conditionOrTraitImmunities": [
+            "critical-hits",
+            "flanking",
+            "grapple",
+            "trip",
+            "bull-rush",
+            "precision"
+          ]
         }
       ]
     },
@@ -1312,7 +2606,21 @@
           "label": "Undead Immunities",
           "sourceTag": "umr:undead-traits:immunities",
           "kind": "immunity",
-          "conditionOrTraitImmunities": ["mind-affecting", "bleed", "death-effects", "disease", "paralysis", "poison", "sleep", "stun", "nonlethal", "fatigue", "exhaustion", "ability-drain", "energy-drain"]
+          "conditionOrTraitImmunities": [
+            "mind-affecting",
+            "bleed",
+            "death-effects",
+            "disease",
+            "paralysis",
+            "poison",
+            "sleep",
+            "stun",
+            "nonlethal",
+            "fatigue",
+            "exhaustion",
+            "ability-drain",
+            "energy-drain"
+          ]
         }
       ]
     },
@@ -1340,7 +2648,22 @@
           "label": "Construct Immunities",
           "sourceTag": "umr:construct-traits:immunities",
           "kind": "immunity",
-          "conditionOrTraitImmunities": ["mind-affecting", "bleed", "disease", "death-effects", "necromancy", "paralysis", "poison", "sleep", "stun", "nonlethal", "fatigue", "exhaustion", "ability-drain", "energy-drain"]
+          "conditionOrTraitImmunities": [
+            "mind-affecting",
+            "bleed",
+            "disease",
+            "death-effects",
+            "necromancy",
+            "paralysis",
+            "poison",
+            "sleep",
+            "stun",
+            "nonlethal",
+            "fatigue",
+            "exhaustion",
+            "ability-drain",
+            "energy-drain"
+          ]
         }
       ]
     },
@@ -1368,7 +2691,18 @@
           "label": "Ooze Immunities",
           "sourceTag": "umr:ooze-traits:immunities",
           "kind": "immunity",
-          "conditionOrTraitImmunities": ["mind-affecting", "poison", "sleep", "paralysis", "polymorph", "stunning", "critical-hits", "flanking", "precision", "visual-effects"]
+          "conditionOrTraitImmunities": [
+            "mind-affecting",
+            "poison",
+            "sleep",
+            "paralysis",
+            "polymorph",
+            "stunning",
+            "critical-hits",
+            "flanking",
+            "precision",
+            "visual-effects"
+          ]
         }
       ]
     },
@@ -1396,7 +2730,14 @@
           "label": "Plant Immunities",
           "sourceTag": "umr:plant-traits:immunities",
           "kind": "immunity",
-          "conditionOrTraitImmunities": ["mind-affecting", "poison", "sleep", "paralysis", "polymorph", "stunning"]
+          "conditionOrTraitImmunities": [
+            "mind-affecting",
+            "poison",
+            "sleep",
+            "paralysis",
+            "polymorph",
+            "stunning"
+          ]
         }
       ]
     },
@@ -1427,7 +2768,9 @@
           "value": 4,
           "bonusType": "untyped",
           "deferred": true,
-          "predicate": ["save:vs:channel-energy"]
+          "predicate": [
+            "save:vs:channel-energy"
+          ]
         }
       ]
     },
@@ -1445,8 +2788,17 @@
           "sourceTag": "umr:grab",
           "event": "on-hit",
           "actionCost": "free",
-          "weaponPreconditions": { "meleeOnly": true, "handedness": ["natural"] },
-          "outcome": { "kind": "free-maneuver", "maneuver": "grab", "bonus": "4" }
+          "weaponPreconditions": {
+            "meleeOnly": true,
+            "handedness": [
+              "natural"
+            ]
+          },
+          "outcome": {
+            "kind": "free-maneuver",
+            "maneuver": "grab",
+            "bonus": "4"
+          }
         }
       ]
     },
@@ -1844,7 +3196,9 @@
           "value": -1,
           "bonusType": "penalty",
           "deferred": true,
-          "predicate": ["umr:light-sensitivity:bright-light"]
+          "predicate": [
+            "umr:light-sensitivity:bright-light"
+          ]
         }
       ]
     },
@@ -1912,8 +3266,16 @@
           "sourceTag": "umr:trip",
           "event": "on-hit",
           "actionCost": "free",
-          "weaponPreconditions": { "meleeOnly": true, "handedness": ["natural"] },
-          "outcome": { "kind": "free-maneuver", "maneuver": "trip" }
+          "weaponPreconditions": {
+            "meleeOnly": true,
+            "handedness": [
+              "natural"
+            ]
+          },
+          "outcome": {
+            "kind": "free-maneuver",
+            "maneuver": "trip"
+          }
         }
       ]
     },
@@ -1952,7 +3314,9 @@
           "label": "Poison Immunity (Ex)",
           "sourceTag": "template-ability:poison-immunity",
           "kind": "immunity",
-          "conditionOrTraitImmunities": ["poison"]
+          "conditionOrTraitImmunities": [
+            "poison"
+          ]
         }
       ]
     },
@@ -2026,7 +3390,9 @@
           "abilitySource": "cha",
           "abilityDerivation": "untypedAbilityMod",
           "deferred": true,
-          "predicate": ["template-ability:smite-evil"]
+          "predicate": [
+            "template-ability:smite-evil"
+          ]
         },
         {
           "key": "FlatModifier",
@@ -2037,7 +3403,9 @@
           "value": "max(1, @details.level.value)",
           "bonusType": "untyped",
           "deferred": true,
-          "predicate": ["template-ability:smite-evil"]
+          "predicate": [
+            "template-ability:smite-evil"
+          ]
         }
       ]
     },
@@ -2071,7 +3439,9 @@
           "abilitySource": "cha",
           "abilityDerivation": "untypedAbilityMod",
           "deferred": true,
-          "predicate": ["template-ability:smite-good"]
+          "predicate": [
+            "template-ability:smite-good"
+          ]
         },
         {
           "key": "FlatModifier",
@@ -2082,7 +3452,9 @@
           "value": "max(1, @details.level.value)",
           "bonusType": "untyped",
           "deferred": true,
-          "predicate": ["template-ability:smite-good"]
+          "predicate": [
+            "template-ability:smite-good"
+          ]
         }
       ]
     },
@@ -2173,7 +3545,9 @@
           "value": -1,
           "bonusType": "penalty",
           "deferred": true,
-          "predicate": ["umr:light-blindness:bright-light"]
+          "predicate": [
+            "umr:light-blindness:bright-light"
+          ]
         }
       ]
     },
@@ -2221,7 +3595,12 @@
           "sourceTag": "template-ability:paralyzing-touch",
           "event": "on-hit",
           "actionCost": "none",
-          "weaponPreconditions": { "meleeOnly": true, "handedness": ["natural"] },
+          "weaponPreconditions": {
+            "meleeOnly": true,
+            "handedness": [
+              "natural"
+            ]
+          },
           "outcome": {
             "kind": "apply-condition",
             "conditionId": "paralyzed",
@@ -2231,6 +3610,500 @@
               "dc": "10 + floor(@details.level.value / 2) + @abilities.cha.mod"
             }
           }
+        }
+      ]
+    },
+    "qP52Vv8OelEql6Oq": {
+      "id": "qP52Vv8OelEql6Oq",
+      "name": "Swarm Attack",
+      "pack": "monster-abilities",
+      "uuid": "Compendium.pf1-next.monster-abilities.Item.qP52Vv8OelEql6Oq",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "umr:swarm-attack",
+          "label": "Swarm Attack",
+          "sourceTag": "umr:swarm-attack",
+          "domain": "traits",
+          "option": "self:umr:swarm-attack",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "pOEFIy4STD3Rcokx": {
+      "id": "pOEFIy4STD3Rcokx",
+      "name": "Corrupting Gaze",
+      "pack": "template-abilities",
+      "uuid": "Compendium.pf1-next.template-abilities.Item.pOEFIy4STD3Rcokx",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ta:corrupting-gaze",
+          "label": "Corrupting Gaze",
+          "sourceTag": "ta:corrupting-gaze",
+          "domain": "traits",
+          "option": "self:ta:corrupting-gaze",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "FsbKN8sAOmcUvF1f": {
+      "id": "FsbKN8sAOmcUvF1f",
+      "name": "Corrupting Touch",
+      "pack": "template-abilities",
+      "uuid": "Compendium.pf1-next.template-abilities.Item.FsbKN8sAOmcUvF1f",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ta:corrupting-touch",
+          "label": "Corrupting Touch",
+          "sourceTag": "ta:corrupting-touch",
+          "domain": "traits",
+          "option": "self:ta:corrupting-touch",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "6Ixo1uICjdRLDFaY": {
+      "id": "6Ixo1uICjdRLDFaY",
+      "name": "Draining Touch",
+      "pack": "template-abilities",
+      "uuid": "Compendium.pf1-next.template-abilities.Item.6Ixo1uICjdRLDFaY",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ta:draining-touch",
+          "label": "Draining Touch",
+          "sourceTag": "ta:draining-touch",
+          "domain": "traits",
+          "option": "self:ta:draining-touch",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "qL3lKcBF2jJjcf55": {
+      "id": "qL3lKcBF2jJjcf55",
+      "name": "Frightful Moan",
+      "pack": "template-abilities",
+      "uuid": "Compendium.pf1-next.template-abilities.Item.qL3lKcBF2jJjcf55",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ta:frightful-moan",
+          "label": "Frightful Moan",
+          "sourceTag": "ta:frightful-moan",
+          "domain": "traits",
+          "option": "self:ta:frightful-moan",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "ra4nVjZDEAZgu5JW": {
+      "id": "ra4nVjZDEAZgu5JW",
+      "name": "Malevolence",
+      "pack": "template-abilities",
+      "uuid": "Compendium.pf1-next.template-abilities.Item.ra4nVjZDEAZgu5JW",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ta:malevolence",
+          "label": "Malevolence",
+          "sourceTag": "ta:malevolence",
+          "domain": "traits",
+          "option": "self:ta:malevolence",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "07oHIjzqmAhroY6y": {
+      "id": "07oHIjzqmAhroY6y",
+      "name": "Rejuvenation",
+      "pack": "template-abilities",
+      "uuid": "Compendium.pf1-next.template-abilities.Item.07oHIjzqmAhroY6y",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ta:ghost-rejuvenation",
+          "label": "Rejuvenation (Ghost)",
+          "sourceTag": "ta:ghost-rejuvenation",
+          "domain": "traits",
+          "option": "self:ta:ghost-rejuvenation",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "G4kaLOlyrNrKK0AS": {
+      "id": "G4kaLOlyrNrKK0AS",
+      "name": "Rejuvenation",
+      "pack": "template-abilities",
+      "uuid": "Compendium.pf1-next.template-abilities.Item.G4kaLOlyrNrKK0AS",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ta:lich-rejuvenation",
+          "label": "Rejuvenation (Lich)",
+          "sourceTag": "ta:lich-rejuvenation",
+          "domain": "traits",
+          "option": "self:ta:lich-rejuvenation",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "slXiyBQVdqaQPajr": {
+      "id": "slXiyBQVdqaQPajr",
+      "name": "Touch Attack (Lich)",
+      "pack": "template-abilities",
+      "uuid": "Compendium.pf1-next.template-abilities.Item.slXiyBQVdqaQPajr",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ta:lich-touch",
+          "label": "Touch Attack (Lich)",
+          "sourceTag": "ta:lich-touch",
+          "domain": "traits",
+          "option": "self:ta:lich-touch",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "FJLHvyEm3jwRsk1s": {
+      "id": "FJLHvyEm3jwRsk1s",
+      "name": "Channel Destruction",
+      "pack": "template-abilities",
+      "uuid": "Compendium.pf1-next.template-abilities.Item.FJLHvyEm3jwRsk1s",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ta:channel-destruction",
+          "label": "Channel Destruction",
+          "sourceTag": "ta:channel-destruction",
+          "domain": "traits",
+          "option": "self:ta:channel-destruction",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "1wwC4ILbhAfTmGgR": {
+      "id": "1wwC4ILbhAfTmGgR",
+      "name": "Sacrilegious Aura",
+      "pack": "template-abilities",
+      "uuid": "Compendium.pf1-next.template-abilities.Item.1wwC4ILbhAfTmGgR",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ta:sacrilegious-aura",
+          "label": "Sacrilegious Aura",
+          "sourceTag": "ta:sacrilegious-aura",
+          "domain": "traits",
+          "option": "self:ta:sacrilegious-aura",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "ZE82qt7AVCZP8dbr": {
+      "id": "ZE82qt7AVCZP8dbr",
+      "name": "Channel Rot",
+      "pack": "template-abilities",
+      "uuid": "Compendium.pf1-next.template-abilities.Item.ZE82qt7AVCZP8dbr",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ta:channel-rot",
+          "label": "Channel Rot",
+          "sourceTag": "ta:channel-rot",
+          "domain": "traits",
+          "option": "self:ta:channel-rot",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "HVHlePfAvQH8v3LH": {
+      "id": "HVHlePfAvQH8v3LH",
+      "name": "Great Despair Aura",
+      "pack": "template-abilities",
+      "uuid": "Compendium.pf1-next.template-abilities.Item.HVHlePfAvQH8v3LH",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ta:great-despair-aura",
+          "label": "Great Despair Aura",
+          "sourceTag": "ta:great-despair-aura",
+          "domain": "traits",
+          "option": "self:ta:great-despair-aura",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "dsz4asyww19G7bAA": {
+      "id": "dsz4asyww19G7bAA",
+      "name": "Insidious Mummy Rot",
+      "pack": "template-abilities",
+      "uuid": "Compendium.pf1-next.template-abilities.Item.dsz4asyww19G7bAA",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ta:insidious-mummy-rot",
+          "label": "Insidious Mummy Rot",
+          "sourceTag": "ta:insidious-mummy-rot",
+          "domain": "traits",
+          "option": "self:ta:insidious-mummy-rot",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "2mN1Ufe2zie7P1iM": {
+      "id": "2mN1Ufe2zie7P1iM",
+      "name": "Smite Law",
+      "pack": "template-abilities",
+      "uuid": "Compendium.pf1-next.template-abilities.Item.2mN1Ufe2zie7P1iM",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ta:smite-law",
+          "label": "Smite Law",
+          "sourceTag": "ta:smite-law",
+          "domain": "traits",
+          "option": "self:ta:smite-law",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "7F8NhzCPExC1bQUF": {
+      "id": "7F8NhzCPExC1bQUF",
+      "name": "Smite Chaos",
+      "pack": "template-abilities",
+      "uuid": "Compendium.pf1-next.template-abilities.Item.7F8NhzCPExC1bQUF",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ta:smite-chaos",
+          "label": "Smite Chaos",
+          "sourceTag": "ta:smite-chaos",
+          "domain": "traits",
+          "option": "self:ta:smite-chaos",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "n9WbBGBZn808WtfE": {
+      "id": "n9WbBGBZn808WtfE",
+      "name": "Shadow Blend",
+      "pack": "template-abilities",
+      "uuid": "Compendium.pf1-next.template-abilities.Item.n9WbBGBZn808WtfE",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ta:shadow-blend",
+          "label": "Shadow Blend",
+          "sourceTag": "ta:shadow-blend",
+          "domain": "traits",
+          "option": "self:ta:shadow-blend",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "cM2KKcMpvyJxK49U": {
+      "id": "cM2KKcMpvyJxK49U",
+      "name": "Illusion Resistance",
+      "pack": "template-abilities",
+      "uuid": "Compendium.pf1-next.template-abilities.Item.cM2KKcMpvyJxK49U",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ta:illusion-resistance:toggle",
+          "label": "Saving Against Illusion",
+          "sourceTag": "ta:illusion-resistance",
+          "domain": "saves",
+          "option": "save:illusion",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "roll-dialog"
+        },
+        {
+          "key": "FlatModifier",
+          "id": "ta:illusion-resistance",
+          "label": "Illusion Resistance (+4 vs illusions)",
+          "sourceTag": "ta:illusion-resistance",
+          "selector": "all-saves",
+          "value": 4,
+          "bonusType": "racial",
+          "predicate": [
+            "save:illusion"
+          ],
+          "deferred": true
+        }
+      ]
+    },
+    "JRzJ1KADTQyp5Pwt": {
+      "id": "JRzJ1KADTQyp5Pwt",
+      "name": "Blood Drain",
+      "pack": "template-abilities",
+      "uuid": "Compendium.pf1-next.template-abilities.Item.JRzJ1KADTQyp5Pwt",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ta:vampire-blood-drain",
+          "label": "Blood Drain (Vampire)",
+          "sourceTag": "ta:vampire-blood-drain",
+          "domain": "traits",
+          "option": "self:ta:vampire-blood-drain",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "hhVHkuMmR9qs2sHe": {
+      "id": "hhVHkuMmR9qs2sHe",
+      "name": "Dominate",
+      "pack": "template-abilities",
+      "uuid": "Compendium.pf1-next.template-abilities.Item.hhVHkuMmR9qs2sHe",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ta:vampire-dominate",
+          "label": "Dominate (Vampire)",
+          "sourceTag": "ta:vampire-dominate",
+          "domain": "traits",
+          "option": "self:ta:vampire-dominate",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "8ORQD37xwCGLwxe0": {
+      "id": "8ORQD37xwCGLwxe0",
+      "name": "Gaseous Form",
+      "pack": "template-abilities",
+      "uuid": "Compendium.pf1-next.template-abilities.Item.8ORQD37xwCGLwxe0",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ta:vampire-gaseous-form",
+          "label": "Gaseous Form (Vampire)",
+          "sourceTag": "ta:vampire-gaseous-form",
+          "domain": "traits",
+          "option": "self:ta:vampire-gaseous-form",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "7OTFbD9OXXSdFd3Y": {
+      "id": "7OTFbD9OXXSdFd3Y",
+      "name": "Damage Reduction",
+      "pack": "template-abilities",
+      "uuid": "Compendium.pf1-next.template-abilities.Item.7OTFbD9OXXSdFd3Y",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ResistanceDR",
+          "id": "ta:wtw-dr",
+          "label": "Damage Reduction (Worm that Walks)",
+          "sourceTag": "ta:wtw-dr",
+          "kind": "dr",
+          "value": 15,
+          "bypass": {
+            "logic": "none",
+            "traits": []
+          }
+        }
+      ]
+    },
+    "psj2v8c5MXmTNNEj": {
+      "id": "psj2v8c5MXmTNNEj",
+      "name": "Tenacious",
+      "pack": "template-abilities",
+      "uuid": "Compendium.pf1-next.template-abilities.Item.psj2v8c5MXmTNNEj",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ta:wtw-tenacious",
+          "label": "Tenacious (Worm that Walks)",
+          "sourceTag": "ta:wtw-tenacious",
+          "domain": "traits",
+          "option": "self:ta:wtw-tenacious",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "RJiH37Y3Ckb2O9yx": {
+      "id": "RJiH37Y3Ckb2O9yx",
+      "name": "Spell Resistance (Shadow)",
+      "pack": "template-abilities",
+      "uuid": "Compendium.pf1-next.template-abilities.Item.RJiH37Y3Ckb2O9yx",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ta:shadow-sr",
+          "label": "Spell Resistance (Shadow)",
+          "sourceTag": "ta:shadow-sr",
+          "domain": "traits",
+          "option": "self:ta:shadow-sr",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
         }
       ]
     }

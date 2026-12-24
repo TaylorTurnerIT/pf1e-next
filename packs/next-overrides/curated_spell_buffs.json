@@ -4039,6 +4039,2499 @@
           }
         }
       ]
+    },
+    {
+      "id": "8jrtvmhydudy7fks",
+      "name": "Angelic Aspect",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.8jrtvmhydudy7fks",
+      "spellId": "spell:angelic-aspect",
+      "spellDocId": "8jrtvmhydudy7fks",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-angelic-aspect-toggle",
+          "label": "Angelic Aspect (Active)",
+          "sourceTag": "spell:angelic-aspect",
+          "domain": "combat",
+          "option": "self:spell-active:angelic-aspect",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Champions of Purity",
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "angelic-aspect-dr",
+          "label": "Angelic Aspect (DR 5/evil)",
+          "sourceTag": "spell:angelic-aspect",
+          "kind": "dr",
+          "predicate": [
+            "self:spell-active:angelic-aspect"
+          ],
+          "citation": {
+            "book": "Champions of Purity",
+            "originalBookVerified": false
+          },
+          "value": 5,
+          "bypass": {
+            "logic": "or",
+            "traits": [
+              "evil"
+            ]
+          }
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "angelic-aspect-er-acid-cold",
+          "label": "Angelic Aspect (Acid/Cold 10)",
+          "sourceTag": "spell:angelic-aspect",
+          "kind": "energy-resistance",
+          "predicate": [
+            "self:spell-active:angelic-aspect"
+          ],
+          "citation": {
+            "book": "Champions of Purity",
+            "originalBookVerified": false
+          },
+          "value": 10,
+          "energyTypes": [
+            "acid",
+            "cold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ujykn701inq3hm2n",
+      "name": "Angelic Aspect, Greater",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.ujykn701inq3hm2n",
+      "spellId": "spell:angelic-aspect-greater",
+      "spellDocId": "ujykn701inq3hm2n",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-angelic-aspect-greater-toggle",
+          "label": "Angelic Aspect, Greater (Active)",
+          "sourceTag": "spell:angelic-aspect-greater",
+          "domain": "combat",
+          "option": "self:spell-active:angelic-aspect-greater",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Champions of Purity",
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "angelic-aspect-gr-dr",
+          "label": "Greater Angelic Aspect (DR 10/evil)",
+          "sourceTag": "spell:angelic-aspect-greater",
+          "kind": "dr",
+          "predicate": [
+            "self:spell-active:angelic-aspect-greater"
+          ],
+          "citation": {
+            "book": "Champions of Purity",
+            "originalBookVerified": false
+          },
+          "value": 10,
+          "bypass": {
+            "logic": "or",
+            "traits": [
+              "evil"
+            ]
+          }
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "angelic-aspect-gr-er",
+          "label": "Greater Angelic Aspect (Acid/Cold 10)",
+          "sourceTag": "spell:angelic-aspect-greater",
+          "kind": "energy-resistance",
+          "predicate": [
+            "self:spell-active:angelic-aspect-greater"
+          ],
+          "citation": {
+            "book": "Champions of Purity",
+            "originalBookVerified": false
+          },
+          "value": 10,
+          "energyTypes": [
+            "acid",
+            "cold"
+          ]
+        },
+        {
+          "key": "FlatModifier",
+          "id": "angelic-aspect-gr-ac",
+          "label": "Greater Angelic Aspect (Deflection +4 vs evil)",
+          "sourceTag": "spell:angelic-aspect-greater",
+          "selector": "ac",
+          "value": 4,
+          "bonusType": "deflection",
+          "predicate": [
+            "self:spell-active:angelic-aspect-greater",
+            "target:alignment:evil"
+          ],
+          "citation": {
+            "book": "Champions of Purity",
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "angelic-aspect-gr-saves",
+          "label": "Greater Angelic Aspect (Resistance +4 vs evil)",
+          "sourceTag": "spell:angelic-aspect-greater",
+          "selector": "all-saves",
+          "value": 4,
+          "bonusType": "resistance",
+          "predicate": [
+            "self:spell-active:angelic-aspect-greater",
+            "target:alignment:evil"
+          ],
+          "citation": {
+            "book": "Champions of Purity",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "2dc7e9wby8qpi6m0",
+      "name": "Arcane Sight",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.2dc7e9wby8qpi6m0",
+      "spellId": "spell:arcane-sight",
+      "spellDocId": "2dc7e9wby8qpi6m0",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-arcane-sight-toggle",
+          "label": "Arcane Sight (Active)",
+          "sourceTag": "spell:arcane-sight",
+          "domain": "combat",
+          "option": "self:spell-active:arcane-sight",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 244
+          }
+        }
+      ]
+    },
+    {
+      "id": "ln4jpuurxbrfxw5j",
+      "name": "Arcane Sight, Greater",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.ln4jpuurxbrfxw5j",
+      "spellId": "spell:arcane-sight-greater",
+      "spellDocId": "ln4jpuurxbrfxw5j",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-arcane-sight-greater-toggle",
+          "label": "Arcane Sight, Greater (Active)",
+          "sourceTag": "spell:arcane-sight-greater",
+          "domain": "combat",
+          "option": "self:spell-active:arcane-sight-greater",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 244
+          }
+        }
+      ]
+    },
+    {
+      "id": "ufo5z8s3u6ff45t0",
+      "name": "Aspect of the Bear",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.ufo5z8s3u6ff45t0",
+      "spellId": "spell:aspect-of-the-bear",
+      "spellDocId": "ufo5z8s3u6ff45t0",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-aspect-of-the-bear-toggle",
+          "label": "Aspect of the Bear (Active)",
+          "sourceTag": "spell:aspect-of-the-bear",
+          "domain": "combat",
+          "option": "self:spell-active:aspect-of-the-bear",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "originalBookVerified": false,
+            "page": 203
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "aspect-bear-nac",
+          "label": "Aspect of the Bear (+2 natural armor)",
+          "sourceTag": "spell:aspect-of-the-bear",
+          "selector": "ac",
+          "value": 2,
+          "bonusType": "naturalArmor",
+          "predicate": [
+            "self:spell-active:aspect-of-the-bear"
+          ],
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "originalBookVerified": false,
+            "page": 203
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "aspect-bear-cmb",
+          "label": "Aspect of the Bear (+2 CMB bull rush/grapple/overrun)",
+          "sourceTag": "spell:aspect-of-the-bear",
+          "selector": "cmb",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "self:spell-active:aspect-of-the-bear"
+          ],
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "originalBookVerified": false,
+            "page": 203
+          }
+        }
+      ]
+    },
+    {
+      "id": "ypi1hhleb25gbw4l",
+      "name": "Aspect of the Falcon",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.ypi1hhleb25gbw4l",
+      "spellId": "spell:aspect-of-the-falcon",
+      "spellDocId": "ypi1hhleb25gbw4l",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-aspect-of-the-falcon-toggle",
+          "label": "Aspect of the Falcon (Active)",
+          "sourceTag": "spell:aspect-of-the-falcon",
+          "domain": "combat",
+          "option": "self:spell-active:aspect-of-the-falcon",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "originalBookVerified": false,
+            "page": 203
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "aspect-falcon-per",
+          "label": "Aspect of the Falcon (+3 competence Perception)",
+          "sourceTag": "spell:aspect-of-the-falcon",
+          "selector": "skill:per",
+          "value": 3,
+          "bonusType": "competence",
+          "predicate": [
+            "self:spell-active:aspect-of-the-falcon"
+          ],
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "originalBookVerified": false,
+            "page": 203
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "aspect-falcon-ranged",
+          "label": "Aspect of the Falcon (+1 competence ranged attack)",
+          "sourceTag": "spell:aspect-of-the-falcon",
+          "selector": "ranged-attack",
+          "value": 1,
+          "bonusType": "competence",
+          "predicate": [
+            "self:spell-active:aspect-of-the-falcon"
+          ],
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "originalBookVerified": false,
+            "page": 203
+          }
+        }
+      ]
+    },
+    {
+      "id": "tjdfluulncmqacc3",
+      "name": "Beast Shape I",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.tjdfluulncmqacc3",
+      "spellId": "spell:beast-shape-i",
+      "spellDocId": "tjdfluulncmqacc3",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-beast-shape-i-toggle",
+          "label": "Beast Shape I (Active)",
+          "sourceTag": "spell:beast-shape-i",
+          "domain": "combat",
+          "option": "self:spell-active:beast-shape-i",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 247
+          }
+        },
+        {
+          "key": "PolymorphForm",
+          "id": "beast-shape-i-form",
+          "label": "Beast Shape I (Medium Animal)",
+          "sourceTag": "spell:beast-shape-i",
+          "subschoolTag": "beast-shape",
+          "formName": "Animal (Medium)",
+          "targetSize": "med",
+          "abilityBonuses": {
+            "str": {
+              "value": 2,
+              "bonusType": "size"
+            }
+          },
+          "meldGearPolicy": "meld-all-non-constant",
+          "predicate": [
+            "self:spell-active:beast-shape-i"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 247
+          },
+          "naturalArmorBonus": 2
+        }
+      ]
+    },
+    {
+      "id": "774kmgcb7ygviht0",
+      "name": "Beast Shape II",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.774kmgcb7ygviht0",
+      "spellId": "spell:beast-shape-ii",
+      "spellDocId": "774kmgcb7ygviht0",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-beast-shape-ii-toggle",
+          "label": "Beast Shape II (Active)",
+          "sourceTag": "spell:beast-shape-ii",
+          "domain": "combat",
+          "option": "self:spell-active:beast-shape-ii",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 247
+          }
+        },
+        {
+          "key": "PolymorphForm",
+          "id": "beast-shape-ii-form",
+          "label": "Beast Shape II (Large Animal)",
+          "sourceTag": "spell:beast-shape-ii",
+          "subschoolTag": "beast-shape",
+          "formName": "Animal (Large)",
+          "targetSize": "lg",
+          "abilityBonuses": {
+            "str": {
+              "value": 4,
+              "bonusType": "size"
+            },
+            "dex": {
+              "value": -2,
+              "bonusType": "size"
+            }
+          },
+          "meldGearPolicy": "meld-all-non-constant",
+          "predicate": [
+            "self:spell-active:beast-shape-ii"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 247
+          },
+          "naturalArmorBonus": 4
+        }
+      ]
+    },
+    {
+      "id": "w88ddxpu89qcr5c0",
+      "name": "Beast Shape III",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.w88ddxpu89qcr5c0",
+      "spellId": "spell:beast-shape-iii",
+      "spellDocId": "w88ddxpu89qcr5c0",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-beast-shape-iii-toggle",
+          "label": "Beast Shape III (Active)",
+          "sourceTag": "spell:beast-shape-iii",
+          "domain": "combat",
+          "option": "self:spell-active:beast-shape-iii",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 248
+          }
+        },
+        {
+          "key": "PolymorphForm",
+          "id": "beast-shape-iii-form",
+          "label": "Beast Shape III (Huge Animal)",
+          "sourceTag": "spell:beast-shape-iii",
+          "subschoolTag": "beast-shape",
+          "formName": "Animal (Huge)",
+          "targetSize": "huge",
+          "abilityBonuses": {
+            "str": {
+              "value": 6,
+              "bonusType": "size"
+            },
+            "dex": {
+              "value": -4,
+              "bonusType": "size"
+            }
+          },
+          "meldGearPolicy": "meld-all-non-constant",
+          "predicate": [
+            "self:spell-active:beast-shape-iii"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 248
+          },
+          "naturalArmorBonus": 6
+        }
+      ]
+    },
+    {
+      "id": "br37848gchetel0q",
+      "name": "Beast Shape IV",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.br37848gchetel0q",
+      "spellId": "spell:beast-shape-iv",
+      "spellDocId": "br37848gchetel0q",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-beast-shape-iv-toggle",
+          "label": "Beast Shape IV (Active)",
+          "sourceTag": "spell:beast-shape-iv",
+          "domain": "combat",
+          "option": "self:spell-active:beast-shape-iv",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 248
+          }
+        },
+        {
+          "key": "PolymorphForm",
+          "id": "beast-shape-iv-form",
+          "label": "Beast Shape IV (Large Magical Beast)",
+          "sourceTag": "spell:beast-shape-iv",
+          "subschoolTag": "beast-shape",
+          "formName": "Magical Beast (Large)",
+          "targetSize": "lg",
+          "abilityBonuses": {
+            "str": {
+              "value": 6,
+              "bonusType": "size"
+            },
+            "con": {
+              "value": 6,
+              "bonusType": "size"
+            },
+            "dex": {
+              "value": -2,
+              "bonusType": "size"
+            }
+          },
+          "meldGearPolicy": "meld-all-non-constant",
+          "predicate": [
+            "self:spell-active:beast-shape-iv"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 248
+          },
+          "naturalArmorBonus": 6
+        }
+      ]
+    },
+    {
+      "id": "ts50ndgdc9ssw3ui",
+      "name": "Bestow Grace",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.ts50ndgdc9ssw3ui",
+      "spellId": "spell:bestow-grace",
+      "spellDocId": "ts50ndgdc9ssw3ui",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-bestow-grace-toggle",
+          "label": "Bestow Grace (Active)",
+          "sourceTag": "spell:bestow-grace",
+          "domain": "combat",
+          "option": "self:spell-active:bestow-grace",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "originalBookVerified": false,
+            "page": 205
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "bestow-grace-saves",
+          "label": "Bestow Grace (+Cha mod sacred to saves)",
+          "sourceTag": "spell:bestow-grace",
+          "selector": "all-saves",
+          "value": "max(0, @abilities.cha.mod)",
+          "bonusType": "sacred",
+          "predicate": [
+            "self:spell-active:bestow-grace"
+          ],
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "originalBookVerified": false,
+            "page": 205
+          }
+        }
+      ]
+    },
+    {
+      "id": "hl9l92qfalq6c55z",
+      "name": "Bless Weapon",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.hl9l92qfalq6c55z",
+      "spellId": "spell:bless-weapon",
+      "spellDocId": "hl9l92qfalq6c55z",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-bless-weapon-toggle",
+          "label": "Bless Weapon (Active)",
+          "sourceTag": "spell:bless-weapon",
+          "domain": "combat",
+          "option": "self:spell-active:bless-weapon",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 250
+          }
+        }
+      ]
+    },
+    {
+      "id": "g09p4w3w8enp5tki",
+      "name": "Blood Rage",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.g09p4w3w8enp5tki",
+      "spellId": "spell:blood-rage",
+      "spellDocId": "g09p4w3w8enp5tki",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-blood-rage-toggle",
+          "label": "Blood Rage (Active)",
+          "sourceTag": "spell:blood-rage",
+          "domain": "combat",
+          "option": "self:spell-active:blood-rage",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Orcs of Golarion",
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "blood-rage-str",
+          "label": "Blood Rage (+2 morale Str, cumulative up to +10)",
+          "sourceTag": "spell:blood-rage",
+          "selector": "str",
+          "value": 2,
+          "bonusType": "morale",
+          "predicate": [
+            "self:spell-active:blood-rage"
+          ],
+          "citation": {
+            "book": "Orcs of Golarion",
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "blood-rage-ac",
+          "label": "Blood Rage (-1 AC penalty)",
+          "sourceTag": "spell:blood-rage",
+          "selector": "ac",
+          "value": -1,
+          "bonusType": "penalty",
+          "predicate": [
+            "self:spell-active:blood-rage"
+          ],
+          "citation": {
+            "book": "Orcs of Golarion",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "vycoymg42schzzxq",
+      "name": "Burst of Speed",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.vycoymg42schzzxq",
+      "spellId": "spell:burst-of-speed",
+      "spellDocId": "vycoymg42schzzxq",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-burst-of-speed-toggle",
+          "label": "Burst of Speed (Active)",
+          "sourceTag": "spell:burst-of-speed",
+          "domain": "combat",
+          "option": "self:spell-active:burst-of-speed",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Ultimate Combat",
+            "originalBookVerified": false,
+            "page": 224
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "burst-speed-land",
+          "label": "Burst of Speed (+20 ft untyped speed)",
+          "sourceTag": "spell:burst-of-speed",
+          "selector": "speed:land",
+          "value": 20,
+          "bonusType": "untyped",
+          "predicate": [
+            "self:spell-active:burst-of-speed"
+          ],
+          "citation": {
+            "book": "Ultimate Combat",
+            "originalBookVerified": false,
+            "page": 224
+          }
+        }
+      ]
+    },
+    {
+      "id": "tj3xdnlwtgk5ecln",
+      "name": "Channel Vigor",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.tj3xdnlwtgk5ecln",
+      "spellId": "spell:channel-vigor",
+      "spellDocId": "tj3xdnlwtgk5ecln",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-channel-vigor-toggle",
+          "label": "Channel Vigor (Active)",
+          "sourceTag": "spell:channel-vigor",
+          "domain": "combat",
+          "option": "self:spell-active:channel-vigor",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Faiths of Purity",
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "channel-vigor-will",
+          "label": "Channel Vigor (+4 competence chosen aspect)",
+          "sourceTag": "spell:channel-vigor",
+          "selector": "will",
+          "value": 4,
+          "bonusType": "competence",
+          "predicate": [
+            "self:spell-active:channel-vigor"
+          ],
+          "citation": {
+            "book": "Faiths of Purity",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "o0s3eo85npgigh3w",
+      "name": "Cloak of Chaos",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.o0s3eo85npgigh3w",
+      "spellId": "spell:cloak-of-chaos",
+      "spellDocId": "o0s3eo85npgigh3w",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-cloak-of-chaos-toggle",
+          "label": "Cloak of Chaos (Active)",
+          "sourceTag": "spell:cloak-of-chaos",
+          "domain": "combat",
+          "option": "self:spell-active:cloak-of-chaos",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 256
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "cloak-chaos-ac",
+          "label": "Cloak of Chaos (+4 deflection AC)",
+          "sourceTag": "spell:cloak-of-chaos",
+          "selector": "ac",
+          "value": 4,
+          "bonusType": "deflection",
+          "predicate": [
+            "self:spell-active:cloak-of-chaos"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 256
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "cloak-chaos-saves",
+          "label": "Cloak of Chaos (+4 resistance saves)",
+          "sourceTag": "spell:cloak-of-chaos",
+          "selector": "all-saves",
+          "value": 4,
+          "bonusType": "resistance",
+          "predicate": [
+            "self:spell-active:cloak-of-chaos"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 256
+          }
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "cloak-chaos-imm",
+          "label": "Cloak of Chaos (immunity to mind-affecting)",
+          "sourceTag": "spell:cloak-of-chaos",
+          "kind": "immunity",
+          "predicate": [
+            "self:spell-active:cloak-of-chaos"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 256
+          },
+          "conditionOrTraitImmunities": [
+            "mind-affecting"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jcs7ba5depdyitey",
+      "name": "Comprehend Languages",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.jcs7ba5depdyitey",
+      "spellId": "spell:comprehend-languages",
+      "spellDocId": "jcs7ba5depdyitey",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-comprehend-languages-toggle",
+          "label": "Comprehend Languages (Active)",
+          "sourceTag": "spell:comprehend-languages",
+          "domain": "combat",
+          "option": "self:spell-active:comprehend-languages",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 258
+          }
+        }
+      ]
+    },
+    {
+      "id": "mz9yr5yhr0f3oqtp",
+      "name": "Darkvision",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.mz9yr5yhr0f3oqtp",
+      "spellId": "spell:darkvision",
+      "spellDocId": "mz9yr5yhr0f3oqtp",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-darkvision-toggle",
+          "label": "Darkvision (Active)",
+          "sourceTag": "spell:darkvision",
+          "domain": "combat",
+          "option": "self:spell-active:darkvision",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 263
+          }
+        }
+      ]
+    },
+    {
+      "id": "tu4khwqbkcnel7zq",
+      "name": "Deadly Juggernaut",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.tu4khwqbkcnel7zq",
+      "spellId": "spell:deadly-juggernaut",
+      "spellDocId": "tu4khwqbkcnel7zq",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-deadly-juggernaut-toggle",
+          "label": "Deadly Juggernaut (Active)",
+          "sourceTag": "spell:deadly-juggernaut",
+          "domain": "combat",
+          "option": "self:spell-active:deadly-juggernaut",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Ultimate Combat",
+            "originalBookVerified": false,
+            "page": 227
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "deadly-jugg-atk",
+          "label": "Deadly Juggernaut (+1 luck attack/damage, stacks per kill)",
+          "sourceTag": "spell:deadly-juggernaut",
+          "selector": "melee-attack",
+          "value": 1,
+          "bonusType": "luck",
+          "predicate": [
+            "self:spell-active:deadly-juggernaut"
+          ],
+          "citation": {
+            "book": "Ultimate Combat",
+            "originalBookVerified": false,
+            "page": 227
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "deadly-jugg-dmg",
+          "label": "Deadly Juggernaut (+1 luck damage)",
+          "sourceTag": "spell:deadly-juggernaut",
+          "selector": "melee-damage",
+          "value": 1,
+          "bonusType": "luck",
+          "predicate": [
+            "self:spell-active:deadly-juggernaut"
+          ],
+          "citation": {
+            "book": "Ultimate Combat",
+            "originalBookVerified": false,
+            "page": 227
+          }
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "deadly-jugg-dr",
+          "label": "Deadly Juggernaut (DR 2/- base)",
+          "sourceTag": "spell:deadly-juggernaut",
+          "kind": "dr",
+          "predicate": [
+            "self:spell-active:deadly-juggernaut"
+          ],
+          "citation": {
+            "book": "Ultimate Combat",
+            "originalBookVerified": false,
+            "page": 227
+          },
+          "value": 2,
+          "bypass": {
+            "logic": "none",
+            "traits": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "l7e01shgg8c44zfg",
+      "name": "Delay Poison",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.l7e01shgg8c44zfg",
+      "spellId": "spell:delay-poison",
+      "spellDocId": "l7e01shgg8c44zfg",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-delay-poison-toggle",
+          "label": "Delay Poison (Active)",
+          "sourceTag": "spell:delay-poison",
+          "domain": "combat",
+          "option": "self:spell-active:delay-poison",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 265
+          }
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "delay-poison-imm",
+          "label": "Delay Poison (temporary immunity to poison effects)",
+          "sourceTag": "spell:delay-poison",
+          "kind": "immunity",
+          "predicate": [
+            "self:spell-active:delay-poison"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 265
+          },
+          "conditionOrTraitImmunities": [
+            "poison"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c8jk0q8v39uvzsxx",
+      "name": "Delay Poison, Communal",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.c8jk0q8v39uvzsxx",
+      "spellId": "spell:delay-poison-communal",
+      "spellDocId": "c8jk0q8v39uvzsxx",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-delay-poison-communal-toggle",
+          "label": "Delay Poison, Communal (Active)",
+          "sourceTag": "spell:delay-poison-communal",
+          "domain": "combat",
+          "option": "self:spell-active:delay-poison-communal",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Ultimate Combat",
+            "originalBookVerified": false,
+            "page": 227
+          }
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "delay-poison-comm-imm",
+          "label": "Communal Delay Poison (temporary poison immunity)",
+          "sourceTag": "spell:delay-poison-communal",
+          "kind": "immunity",
+          "predicate": [
+            "self:spell-active:delay-poison-communal"
+          ],
+          "citation": {
+            "book": "Ultimate Combat",
+            "originalBookVerified": false,
+            "page": 227
+          },
+          "conditionOrTraitImmunities": [
+            "poison"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wuispaydz8jvw3io",
+      "name": "Echolocation",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.wuispaydz8jvw3io",
+      "spellId": "spell:echolocation",
+      "spellDocId": "wuispaydz8jvw3io",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-echolocation-toggle",
+          "label": "Echolocation (Active)",
+          "sourceTag": "spell:echolocation",
+          "domain": "combat",
+          "option": "self:spell-active:echolocation",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Ultimate Magic",
+            "originalBookVerified": false,
+            "page": 217
+          }
+        }
+      ]
+    },
+    {
+      "id": "5kaozniy9sjydygq",
+      "name": "Effortless Armor",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.5kaozniy9sjydygq",
+      "spellId": "spell:effortless-armor",
+      "spellDocId": "5kaozniy9sjydygq",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-effortless-armor-toggle",
+          "label": "Effortless Armor (Active)",
+          "sourceTag": "spell:effortless-armor",
+          "domain": "combat",
+          "option": "self:spell-active:effortless-armor",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Ultimate Combat",
+            "originalBookVerified": false,
+            "page": 228
+          }
+        }
+      ]
+    },
+    {
+      "id": "pawbnw1nm4f0b98e",
+      "name": "Elemental Body I",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.pawbnw1nm4f0b98e",
+      "spellId": "spell:elemental-body-i",
+      "spellDocId": "pawbnw1nm4f0b98e",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-elemental-body-i-toggle",
+          "label": "Elemental Body I (Active)",
+          "sourceTag": "spell:elemental-body-i",
+          "domain": "combat",
+          "option": "self:spell-active:elemental-body-i",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 276
+          }
+        },
+        {
+          "key": "PolymorphForm",
+          "id": "elemental-body-i-form",
+          "label": "Elemental Body I (Small Elemental)",
+          "sourceTag": "spell:elemental-body-i",
+          "subschoolTag": "elemental-body",
+          "formName": "Air Elemental (Small)",
+          "targetSize": "sm",
+          "abilityBonuses": {
+            "dex": {
+              "value": 2,
+              "bonusType": "size"
+            }
+          },
+          "meldGearPolicy": "meld-all-non-constant",
+          "predicate": [
+            "self:spell-active:elemental-body-i"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 276
+          },
+          "naturalArmorBonus": 2
+        }
+      ]
+    },
+    {
+      "id": "yldjnorgbx4jsldz",
+      "name": "Elemental Body II",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.yldjnorgbx4jsldz",
+      "spellId": "spell:elemental-body-ii",
+      "spellDocId": "yldjnorgbx4jsldz",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-elemental-body-ii-toggle",
+          "label": "Elemental Body II (Active)",
+          "sourceTag": "spell:elemental-body-ii",
+          "domain": "combat",
+          "option": "self:spell-active:elemental-body-ii",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 276
+          }
+        },
+        {
+          "key": "PolymorphForm",
+          "id": "elemental-body-ii-form",
+          "label": "Elemental Body II (Medium Elemental)",
+          "sourceTag": "spell:elemental-body-ii",
+          "subschoolTag": "elemental-body",
+          "formName": "Air Elemental (Medium)",
+          "targetSize": "med",
+          "abilityBonuses": {
+            "dex": {
+              "value": 4,
+              "bonusType": "size"
+            }
+          },
+          "meldGearPolicy": "meld-all-non-constant",
+          "predicate": [
+            "self:spell-active:elemental-body-ii"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 276
+          },
+          "naturalArmorBonus": 3
+        }
+      ]
+    },
+    {
+      "id": "hd32fuc6e7j4isbn",
+      "name": "Elemental Body III",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.hd32fuc6e7j4isbn",
+      "spellId": "spell:elemental-body-iii",
+      "spellDocId": "hd32fuc6e7j4isbn",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-elemental-body-iii-toggle",
+          "label": "Elemental Body III (Active)",
+          "sourceTag": "spell:elemental-body-iii",
+          "domain": "combat",
+          "option": "self:spell-active:elemental-body-iii",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 276
+          }
+        },
+        {
+          "key": "PolymorphForm",
+          "id": "elemental-body-iii-form",
+          "label": "Elemental Body III (Large Elemental)",
+          "sourceTag": "spell:elemental-body-iii",
+          "subschoolTag": "elemental-body",
+          "formName": "Earth Elemental (Large)",
+          "targetSize": "lg",
+          "abilityBonuses": {
+            "str": {
+              "value": 6,
+              "bonusType": "size"
+            },
+            "dex": {
+              "value": -2,
+              "bonusType": "size"
+            },
+            "con": {
+              "value": 4,
+              "bonusType": "size"
+            }
+          },
+          "meldGearPolicy": "meld-all-non-constant",
+          "predicate": [
+            "self:spell-active:elemental-body-iii"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 276
+          },
+          "naturalArmorBonus": 6
+        }
+      ]
+    },
+    {
+      "id": "v42t5kpxc8mvd615",
+      "name": "Elemental Body IV",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.v42t5kpxc8mvd615",
+      "spellId": "spell:elemental-body-iv",
+      "spellDocId": "v42t5kpxc8mvd615",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-elemental-body-iv-toggle",
+          "label": "Elemental Body IV (Active)",
+          "sourceTag": "spell:elemental-body-iv",
+          "domain": "combat",
+          "option": "self:spell-active:elemental-body-iv",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 277
+          }
+        },
+        {
+          "key": "PolymorphForm",
+          "id": "elemental-body-iv-form",
+          "label": "Elemental Body IV (Huge Elemental)",
+          "sourceTag": "spell:elemental-body-iv",
+          "subschoolTag": "elemental-body",
+          "formName": "Earth Elemental (Huge)",
+          "targetSize": "huge",
+          "abilityBonuses": {
+            "str": {
+              "value": 8,
+              "bonusType": "size"
+            },
+            "dex": {
+              "value": -2,
+              "bonusType": "size"
+            },
+            "con": {
+              "value": 6,
+              "bonusType": "size"
+            }
+          },
+          "meldGearPolicy": "meld-all-non-constant",
+          "predicate": [
+            "self:spell-active:elemental-body-iv"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 277
+          },
+          "naturalArmorBonus": 8
+        }
+      ]
+    },
+    {
+      "id": "pau0ejk30fs1eebl",
+      "name": "Endure Elements",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.pau0ejk30fs1eebl",
+      "spellId": "spell:endure-elements",
+      "spellDocId": "pau0ejk30fs1eebl",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-endure-elements-toggle",
+          "label": "Endure Elements (Active)",
+          "sourceTag": "spell:endure-elements",
+          "domain": "combat",
+          "option": "self:spell-active:endure-elements",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 277
+          }
+        }
+      ]
+    },
+    {
+      "id": "3ze0kso9hxff5u2f",
+      "name": "False Life",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.3ze0kso9hxff5u2f",
+      "spellId": "spell:false-life",
+      "spellDocId": "3ze0kso9hxff5u2f",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-false-life-toggle",
+          "label": "False Life (Active)",
+          "sourceTag": "spell:false-life",
+          "domain": "combat",
+          "option": "self:spell-active:false-life",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 280
+          }
+        }
+      ]
+    },
+    {
+      "id": "ytyr7ttgr5xyk92t",
+      "name": "False Life, Greater",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.ytyr7ttgr5xyk92t",
+      "spellId": "spell:false-life-greater",
+      "spellDocId": "ytyr7ttgr5xyk92t",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-false-life-greater-toggle",
+          "label": "False Life, Greater (Active)",
+          "sourceTag": "spell:false-life-greater",
+          "domain": "combat",
+          "option": "self:spell-active:false-life-greater",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Ultimate Magic",
+            "originalBookVerified": false,
+            "page": 220
+          }
+        }
+      ]
+    },
+    {
+      "id": "9s5oseou738k2qif",
+      "name": "Fickle Winds",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.9s5oseou738k2qif",
+      "spellId": "spell:fickle-winds",
+      "spellDocId": "9s5oseou738k2qif",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-fickle-winds-toggle",
+          "label": "Fickle Winds (Active)",
+          "sourceTag": "spell:fickle-winds",
+          "domain": "combat",
+          "option": "self:spell-active:fickle-winds",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Ultimate Magic",
+            "originalBookVerified": false,
+            "page": 220
+          }
+        }
+      ]
+    },
+    {
+      "id": "nfm6i9z9r3n2fku7",
+      "name": "Fire Shield",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.nfm6i9z9r3n2fku7",
+      "spellId": "spell:fire-shield",
+      "spellDocId": "nfm6i9z9r3n2fku7",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-fire-shield-toggle",
+          "label": "Fire Shield (Active)",
+          "sourceTag": "spell:fire-shield",
+          "domain": "combat",
+          "option": "self:spell-active:fire-shield",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 283
+          }
+        }
+      ]
+    },
+    {
+      "id": "vl7yer8k1leyuxld",
+      "name": "Foresight",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.vl7yer8k1leyuxld",
+      "spellId": "spell:foresight",
+      "spellDocId": "vl7yer8k1leyuxld",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-foresight-toggle",
+          "label": "Foresight (Active)",
+          "sourceTag": "spell:foresight",
+          "domain": "combat",
+          "option": "self:spell-active:foresight",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 286
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "foresight-ac",
+          "label": "Foresight (+2 insight AC)",
+          "sourceTag": "spell:foresight",
+          "selector": "ac",
+          "value": 2,
+          "bonusType": "insight",
+          "predicate": [
+            "self:spell-active:foresight"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 286
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "foresight-ref",
+          "label": "Foresight (+2 insight Reflex)",
+          "sourceTag": "spell:foresight",
+          "selector": "ref",
+          "value": 2,
+          "bonusType": "insight",
+          "predicate": [
+            "self:spell-active:foresight"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 286
+          }
+        }
+      ]
+    },
+    {
+      "id": "iqcjiyi9leldfzxt",
+      "name": "Form of the Dragon I",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.iqcjiyi9leldfzxt",
+      "spellId": "spell:form-of-the-dragon-i",
+      "spellDocId": "iqcjiyi9leldfzxt",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-form-of-the-dragon-i-toggle",
+          "label": "Form of the Dragon I (Active)",
+          "sourceTag": "spell:form-of-the-dragon-i",
+          "domain": "combat",
+          "option": "self:spell-active:form-of-the-dragon-i",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 286
+          }
+        },
+        {
+          "key": "PolymorphForm",
+          "id": "fotd-i-form",
+          "label": "Form of the Dragon I (Medium Dragon)",
+          "sourceTag": "spell:form-of-the-dragon-i",
+          "subschoolTag": "form-of-the-dragon",
+          "formName": "Dragon (Medium)",
+          "targetSize": "med",
+          "abilityBonuses": {
+            "str": {
+              "value": 4,
+              "bonusType": "size"
+            },
+            "con": {
+              "value": 2,
+              "bonusType": "size"
+            }
+          },
+          "meldGearPolicy": "meld-all-non-constant",
+          "predicate": [
+            "self:spell-active:form-of-the-dragon-i"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 286
+          },
+          "naturalArmorBonus": 4,
+          "speeds": {
+            "fly": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "5icj4nasrlgqojqm",
+      "name": "Form of the Dragon II",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.5icj4nasrlgqojqm",
+      "spellId": "spell:form-of-the-dragon-ii",
+      "spellDocId": "5icj4nasrlgqojqm",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-form-of-the-dragon-ii-toggle",
+          "label": "Form of the Dragon II (Active)",
+          "sourceTag": "spell:form-of-the-dragon-ii",
+          "domain": "combat",
+          "option": "self:spell-active:form-of-the-dragon-ii",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 286
+          }
+        },
+        {
+          "key": "PolymorphForm",
+          "id": "fotd-ii-form",
+          "label": "Form of the Dragon II (Large Dragon)",
+          "sourceTag": "spell:form-of-the-dragon-ii",
+          "subschoolTag": "form-of-the-dragon",
+          "formName": "Dragon (Large)",
+          "targetSize": "lg",
+          "abilityBonuses": {
+            "str": {
+              "value": 6,
+              "bonusType": "size"
+            },
+            "con": {
+              "value": 4,
+              "bonusType": "size"
+            }
+          },
+          "meldGearPolicy": "meld-all-non-constant",
+          "predicate": [
+            "self:spell-active:form-of-the-dragon-ii"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 286
+          },
+          "naturalArmorBonus": 6,
+          "speeds": {
+            "fly": 90
+          }
+        }
+      ]
+    },
+    {
+      "id": "6qpg42rj70oi4css",
+      "name": "Form of the Dragon III",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.6qpg42rj70oi4css",
+      "spellId": "spell:form-of-the-dragon-iii",
+      "spellDocId": "6qpg42rj70oi4css",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-form-of-the-dragon-iii-toggle",
+          "label": "Form of the Dragon III (Active)",
+          "sourceTag": "spell:form-of-the-dragon-iii",
+          "domain": "combat",
+          "option": "self:spell-active:form-of-the-dragon-iii",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 287
+          }
+        },
+        {
+          "key": "PolymorphForm",
+          "id": "fotd-iii-form",
+          "label": "Form of the Dragon III (Huge Dragon)",
+          "sourceTag": "spell:form-of-the-dragon-iii",
+          "subschoolTag": "form-of-the-dragon",
+          "formName": "Dragon (Huge)",
+          "targetSize": "huge",
+          "abilityBonuses": {
+            "str": {
+              "value": 10,
+              "bonusType": "size"
+            },
+            "con": {
+              "value": 8,
+              "bonusType": "size"
+            }
+          },
+          "meldGearPolicy": "meld-all-non-constant",
+          "predicate": [
+            "self:spell-active:form-of-the-dragon-iii"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 287
+          },
+          "naturalArmorBonus": 8,
+          "speeds": {
+            "fly": 120
+          }
+        }
+      ]
+    },
+    {
+      "id": "ukacuu0cvdjkqxwu",
+      "name": "Frightful Aspect",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.ukacuu0cvdjkqxwu",
+      "spellId": "spell:frightful-aspect",
+      "spellDocId": "ukacuu0cvdjkqxwu",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-frightful-aspect-toggle",
+          "label": "Frightful Aspect (Active)",
+          "sourceTag": "spell:frightful-aspect",
+          "domain": "combat",
+          "option": "self:spell-active:frightful-aspect",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Ultimate Combat",
+            "originalBookVerified": false,
+            "page": 231
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "frightful-aspect-str",
+          "label": "Frightful Aspect (+6 size Str)",
+          "sourceTag": "spell:frightful-aspect",
+          "selector": "str",
+          "value": 6,
+          "bonusType": "size",
+          "predicate": [
+            "self:spell-active:frightful-aspect"
+          ],
+          "citation": {
+            "book": "Ultimate Combat",
+            "originalBookVerified": false,
+            "page": 231
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "frightful-aspect-con",
+          "label": "Frightful Aspect (+4 size Con)",
+          "sourceTag": "spell:frightful-aspect",
+          "selector": "con",
+          "value": 4,
+          "bonusType": "size",
+          "predicate": [
+            "self:spell-active:frightful-aspect"
+          ],
+          "citation": {
+            "book": "Ultimate Combat",
+            "originalBookVerified": false,
+            "page": 231
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "frightful-aspect-nac",
+          "label": "Frightful Aspect (+6 natural armor)",
+          "sourceTag": "spell:frightful-aspect",
+          "selector": "ac",
+          "value": 6,
+          "bonusType": "naturalArmor",
+          "predicate": [
+            "self:spell-active:frightful-aspect"
+          ],
+          "citation": {
+            "book": "Ultimate Combat",
+            "originalBookVerified": false,
+            "page": 231
+          }
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "frightful-aspect-dr",
+          "label": "Frightful Aspect (DR 10/magic)",
+          "sourceTag": "spell:frightful-aspect",
+          "kind": "dr",
+          "predicate": [
+            "self:spell-active:frightful-aspect"
+          ],
+          "citation": {
+            "book": "Ultimate Combat",
+            "originalBookVerified": false,
+            "page": 231
+          },
+          "value": 10,
+          "bypass": {
+            "logic": "or",
+            "traits": [
+              "magic"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "61uvtd18e9s6zku3",
+      "name": "Giant Form I",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.61uvtd18e9s6zku3",
+      "spellId": "spell:giant-form-i",
+      "spellDocId": "61uvtd18e9s6zku3",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-giant-form-i-toggle",
+          "label": "Giant Form I (Active)",
+          "sourceTag": "spell:giant-form-i",
+          "domain": "combat",
+          "option": "self:spell-active:giant-form-i",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 290
+          }
+        },
+        {
+          "key": "PolymorphForm",
+          "id": "giant-form-i-form",
+          "label": "Giant Form I (Large Giant)",
+          "sourceTag": "spell:giant-form-i",
+          "subschoolTag": "giant-form",
+          "formName": "Giant (Large)",
+          "targetSize": "lg",
+          "abilityBonuses": {
+            "str": {
+              "value": 6,
+              "bonusType": "size"
+            },
+            "dex": {
+              "value": -2,
+              "bonusType": "size"
+            },
+            "con": {
+              "value": 4,
+              "bonusType": "size"
+            }
+          },
+          "meldGearPolicy": "meld-all-non-constant",
+          "predicate": [
+            "self:spell-active:giant-form-i"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 290
+          },
+          "naturalArmorBonus": 4
+        }
+      ]
+    },
+    {
+      "id": "y4oyspjsp6cc7btp",
+      "name": "Giant Form II",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.y4oyspjsp6cc7btp",
+      "spellId": "spell:giant-form-ii",
+      "spellDocId": "y4oyspjsp6cc7btp",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-giant-form-ii-toggle",
+          "label": "Giant Form II (Active)",
+          "sourceTag": "spell:giant-form-ii",
+          "domain": "combat",
+          "option": "self:spell-active:giant-form-ii",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 290
+          }
+        },
+        {
+          "key": "PolymorphForm",
+          "id": "giant-form-ii-form",
+          "label": "Giant Form II (Huge Giant)",
+          "sourceTag": "spell:giant-form-ii",
+          "subschoolTag": "giant-form",
+          "formName": "Giant (Huge)",
+          "targetSize": "huge",
+          "abilityBonuses": {
+            "str": {
+              "value": 8,
+              "bonusType": "size"
+            },
+            "dex": {
+              "value": -2,
+              "bonusType": "size"
+            },
+            "con": {
+              "value": 6,
+              "bonusType": "size"
+            }
+          },
+          "meldGearPolicy": "meld-all-non-constant",
+          "predicate": [
+            "self:spell-active:giant-form-ii"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 290
+          },
+          "naturalArmorBonus": 6
+        }
+      ]
+    },
+    {
+      "id": "r8bhei88g6h26fp0",
+      "name": "Heightened Awareness",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.r8bhei88g6h26fp0",
+      "spellId": "spell:heightened-awareness",
+      "spellDocId": "r8bhei88g6h26fp0",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-heightened-awareness-toggle",
+          "label": "Heightened Awareness (Active)",
+          "sourceTag": "spell:heightened-awareness",
+          "domain": "combat",
+          "option": "self:spell-active:heightened-awareness",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Advanced Class Guide",
+            "originalBookVerified": false,
+            "page": 183
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "heightened-awareness-per",
+          "label": "Heightened Awareness (+2 competence Perception)",
+          "sourceTag": "spell:heightened-awareness",
+          "selector": "skill:per",
+          "value": 2,
+          "bonusType": "competence",
+          "predicate": [
+            "self:spell-active:heightened-awareness"
+          ],
+          "citation": {
+            "book": "Advanced Class Guide",
+            "originalBookVerified": false,
+            "page": 183
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "heightened-awareness-kn",
+          "label": "Heightened Awareness (+2 competence Knowledge skills)",
+          "sourceTag": "spell:heightened-awareness",
+          "selector": "skill:knowledge",
+          "value": 2,
+          "bonusType": "competence",
+          "predicate": [
+            "self:spell-active:heightened-awareness"
+          ],
+          "citation": {
+            "book": "Advanced Class Guide",
+            "originalBookVerified": false,
+            "page": 183
+          }
+        }
+      ]
+    },
+    {
+      "id": "n0vm6or4nwaylpfa",
+      "name": "Holy Aura",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.n0vm6or4nwaylpfa",
+      "spellId": "spell:holy-aura",
+      "spellDocId": "n0vm6or4nwaylpfa",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-holy-aura-toggle",
+          "label": "Holy Aura (Active)",
+          "sourceTag": "spell:holy-aura",
+          "domain": "combat",
+          "option": "self:spell-active:holy-aura",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 296
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "holy-aura-ac",
+          "label": "Holy Aura (+4 deflection AC)",
+          "sourceTag": "spell:holy-aura",
+          "selector": "ac",
+          "value": 4,
+          "bonusType": "deflection",
+          "predicate": [
+            "self:spell-active:holy-aura"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 296
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "holy-aura-saves",
+          "label": "Holy Aura (+4 resistance saves)",
+          "sourceTag": "spell:holy-aura",
+          "selector": "all-saves",
+          "value": 4,
+          "bonusType": "resistance",
+          "predicate": [
+            "self:spell-active:holy-aura"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 296
+          }
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "holy-aura-imm",
+          "label": "Holy Aura (immunity to mind-affecting)",
+          "sourceTag": "spell:holy-aura",
+          "kind": "immunity",
+          "predicate": [
+            "self:spell-active:holy-aura"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 296
+          },
+          "conditionOrTraitImmunities": [
+            "mind-affecting"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pcvsgalyw4r29n5b",
+      "name": "Ironskin",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.pcvsgalyw4r29n5b",
+      "spellId": "spell:ironskin",
+      "spellDocId": "pcvsgalyw4r29n5b",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-ironskin-toggle",
+          "label": "Ironskin (Active)",
+          "sourceTag": "spell:ironskin",
+          "domain": "combat",
+          "option": "self:spell-active:ironskin",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Inner Sea Gods",
+            "originalBookVerified": false,
+            "page": 236
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "ironskin-nac",
+          "label": "Ironskin (+4 natural armor enhancement, +1/4 CL above 4th max +7)",
+          "sourceTag": "spell:ironskin",
+          "selector": "ac",
+          "value": "min(7, 4 + max(0, floor((@details.level.value - 4) / 4)))",
+          "bonusType": "naturalArmorEnhancement",
+          "predicate": [
+            "self:spell-active:ironskin"
+          ],
+          "citation": {
+            "book": "Inner Sea Gods",
+            "originalBookVerified": false,
+            "page": 236
+          }
+        }
+      ]
+    },
+    {
+      "id": "6ux76jy9wbi88br0",
+      "name": "Moment of Greatness",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.6ux76jy9wbi88br0",
+      "spellId": "spell:moment-of-greatness",
+      "spellDocId": "6ux76jy9wbi88br0",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-moment-of-greatness-toggle",
+          "label": "Moment of Greatness (Active)",
+          "sourceTag": "spell:moment-of-greatness",
+          "domain": "combat",
+          "option": "self:spell-active:moment-of-greatness",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Ultimate Combat",
+            "originalBookVerified": false,
+            "page": 236
+          }
+        }
+      ]
+    },
+    {
+      "id": "2vb5orfcy57lrfmc",
+      "name": "Moment of Prescience",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.2vb5orfcy57lrfmc",
+      "spellId": "spell:moment-of-prescience",
+      "spellDocId": "2vb5orfcy57lrfmc",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-moment-of-prescience-toggle",
+          "label": "Moment of Prescience (Active)",
+          "sourceTag": "spell:moment-of-prescience",
+          "domain": "combat",
+          "option": "self:spell-active:moment-of-prescience",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 314
+          }
+        }
+      ]
+    },
+    {
+      "id": "o4rwtizvdj7216qd",
+      "name": "Seamantle",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.o4rwtizvdj7216qd",
+      "spellId": "spell:seamantle",
+      "spellDocId": "o4rwtizvdj7216qd",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-seamantle-toggle",
+          "label": "Seamantle (Active)",
+          "sourceTag": "spell:seamantle",
+          "domain": "combat",
+          "option": "self:spell-active:seamantle",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "originalBookVerified": false,
+            "page": 241
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "seamantle-ac",
+          "label": "Seamantle (+8 cover AC)",
+          "sourceTag": "spell:seamantle",
+          "selector": "ac",
+          "value": 8,
+          "bonusType": "circumstance",
+          "predicate": [
+            "self:spell-active:seamantle"
+          ],
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "originalBookVerified": false,
+            "page": 241
+          }
+        }
+      ]
+    },
+    {
+      "id": "lzj5umxjvogvpg6b",
+      "name": "Shield of Law",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.lzj5umxjvogvpg6b",
+      "spellId": "spell:shield-of-law",
+      "spellDocId": "lzj5umxjvogvpg6b",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-shield-of-law-toggle",
+          "label": "Shield of Law (Active)",
+          "sourceTag": "spell:shield-of-law",
+          "domain": "combat",
+          "option": "self:spell-active:shield-of-law",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 342
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "shield-law-ac",
+          "label": "Shield of Law (+4 deflection AC)",
+          "sourceTag": "spell:shield-of-law",
+          "selector": "ac",
+          "value": 4,
+          "bonusType": "deflection",
+          "predicate": [
+            "self:spell-active:shield-of-law"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 342
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "shield-law-saves",
+          "label": "Shield of Law (+4 resistance saves)",
+          "sourceTag": "spell:shield-of-law",
+          "selector": "all-saves",
+          "value": 4,
+          "bonusType": "resistance",
+          "predicate": [
+            "self:spell-active:shield-of-law"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 342
+          }
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "shield-law-imm",
+          "label": "Shield of Law (immunity to mind-affecting)",
+          "sourceTag": "spell:shield-of-law",
+          "kind": "immunity",
+          "predicate": [
+            "self:spell-active:shield-of-law"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 342
+          },
+          "conditionOrTraitImmunities": [
+            "mind-affecting"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rkkrwzflg6t9mx2v",
+      "name": "Stoneskin, Communal",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.rkkrwzflg6t9mx2v",
+      "spellId": "spell:stoneskin-communal",
+      "spellDocId": "rkkrwzflg6t9mx2v",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-stoneskin-communal-toggle",
+          "label": "Stoneskin, Communal (Active)",
+          "sourceTag": "spell:stoneskin-communal",
+          "domain": "combat",
+          "option": "self:spell-active:stoneskin-communal",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Ultimate Combat",
+            "originalBookVerified": false,
+            "page": 242
+          }
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "stoneskin-comm-dr",
+          "label": "Communal Stoneskin (DR 10/adamantine)",
+          "sourceTag": "spell:stoneskin-communal",
+          "kind": "dr",
+          "predicate": [
+            "self:spell-active:stoneskin-communal"
+          ],
+          "citation": {
+            "book": "Ultimate Combat",
+            "originalBookVerified": false,
+            "page": 242
+          },
+          "value": 10,
+          "bypass": {
+            "logic": "or",
+            "traits": [
+              "adamantine"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "flrn1xmm2wfrxbkf",
+      "name": "Unholy Aura",
+      "sourcePack": "spells",
+      "uuid": "Compendium.pf1-next.spells.flrn1xmm2wfrxbkf",
+      "spellId": "spell:unholy-aura",
+      "spellDocId": "flrn1xmm2wfrxbkf",
+      "category": "buff",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "spell-buff-unholy-aura-toggle",
+          "label": "Unholy Aura (Active)",
+          "sourceTag": "spell:unholy-aura",
+          "domain": "combat",
+          "option": "self:spell-active:unholy-aura",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 362
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "unholy-aura-ac",
+          "label": "Unholy Aura (+4 deflection AC)",
+          "sourceTag": "spell:unholy-aura",
+          "selector": "ac",
+          "value": 4,
+          "bonusType": "deflection",
+          "predicate": [
+            "self:spell-active:unholy-aura"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 362
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "unholy-aura-saves",
+          "label": "Unholy Aura (+4 resistance saves)",
+          "sourceTag": "spell:unholy-aura",
+          "selector": "all-saves",
+          "value": 4,
+          "bonusType": "resistance",
+          "predicate": [
+            "self:spell-active:unholy-aura"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 362
+          }
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "unholy-aura-imm",
+          "label": "Unholy Aura (immunity to mind-affecting)",
+          "sourceTag": "spell:unholy-aura",
+          "kind": "immunity",
+          "predicate": [
+            "self:spell-active:unholy-aura"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 362
+          },
+          "conditionOrTraitImmunities": [
+            "mind-affecting"
+          ]
+        }
+      ]
     }
   ]
 }

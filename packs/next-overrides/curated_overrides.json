@@ -3637,6 +3637,2447 @@
           }
         ]
       }
+    },
+    {
+      "archetypeId": "archetype:alchemist:crypt-breaker",
+      "name": "Crypt Breaker",
+      "baseClass": "Alchemist",
+      "baseClassTag": "alchemist",
+      "sourceBook": "Inner Sea Magic",
+      "stackingNotes": "Replaces mutagen, poison use, poison resistance, swift poisoning, and poison immunity; alters bombs.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:alchemist:crypt-breaker",
+        "label": "Crypt Breaker",
+        "sourceTag": "archetype:alchemist:crypt-breaker",
+        "baseClassTag": "alchemist",
+        "replaces": [
+          {
+            "featureTag": "class_feature:alchemist:mutagen"
+          },
+          {
+            "featureTag": "class_feature:alchemist:poison_use"
+          },
+          {
+            "featureTag": "class_feature:alchemist:poison_resistance"
+          },
+          {
+            "featureTag": "class_feature:alchemist:swift_poisoning"
+          },
+          {
+            "featureTag": "class_feature:alchemist:poison_immunity"
+          }
+        ],
+        "alters": [
+          {
+            "featureTag": "class_feature:alchemist:bombs"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_alchemist_crypt_breaker_alchemical_sapper",
+            "featureTag": "archetype_feature:alchemist:crypt-breaker:alchemical_sapper",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_alchemist_crypt_breaker_trapfinding",
+            "featureTag": "archetype_feature:alchemist:crypt-breaker:trapfinding",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_alchemist_crypt_breaker_draught",
+            "featureTag": "archetype_feature:alchemist:crypt-breaker:draught",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_alchemist_crypt_breaker_construct_breaker",
+            "featureTag": "archetype_feature:alchemist:crypt-breaker:construct_breaker",
+            "level": 10
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:alchemist:internal-alchemist",
+      "name": "Internal Alchemist",
+      "baseClass": "Alchemist",
+      "baseClassTag": "alchemist",
+      "sourceBook": "Ultimate Magic",
+      "stackingNotes": "Replaces swift alchemy and swift poisoning; alters poison resistance.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:alchemist:internal-alchemist",
+        "label": "Internal Alchemist",
+        "sourceTag": "archetype:alchemist:internal-alchemist",
+        "baseClassTag": "alchemist",
+        "replaces": [
+          {
+            "featureTag": "class_feature:alchemist:swift_alchemy"
+          },
+          {
+            "featureTag": "class_feature:alchemist:swift_poisoning"
+          }
+        ],
+        "alters": [
+          {
+            "featureTag": "class_feature:alchemist:poison_resistance"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_alchemist_internal_alchemist_breath_mastery",
+            "featureTag": "archetype_feature:alchemist:internal-alchemist:breath_mastery",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_alchemist_internal_alchemist_disease_resistance",
+            "featureTag": "archetype_feature:alchemist:internal-alchemist:disease_resistance",
+            "level": 2
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_alchemist_internal_alchemist_uncanny_dodge",
+            "featureTag": "archetype_feature:alchemist:internal-alchemist:uncanny_dodge",
+            "level": 6
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:alchemist:winged-marauder",
+      "name": "Winged Marauder",
+      "baseClass": "Alchemist",
+      "baseClassTag": "alchemist",
+      "sourceBook": "Monster Codex",
+      "stackingNotes": "Replaces brew potion, poison use, poison resistance, swift poisoning, and poison immunity.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:alchemist:winged-marauder",
+        "label": "Winged Marauder",
+        "sourceTag": "archetype:alchemist:winged-marauder",
+        "baseClassTag": "alchemist",
+        "replaces": [
+          {
+            "featureTag": "class_feature:alchemist:brew_potion"
+          },
+          {
+            "featureTag": "class_feature:alchemist:poison_use"
+          },
+          {
+            "featureTag": "class_feature:alchemist:poison_resistance"
+          },
+          {
+            "featureTag": "class_feature:alchemist:swift_poisoning"
+          },
+          {
+            "featureTag": "class_feature:alchemist:poison_immunity"
+          }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_alchemist_winged_marauder_flying_beast_companion",
+            "featureTag": "archetype_feature:alchemist:winged-marauder:flying_beast_companion",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_alchemist_winged_marauder_aerial_bombardment",
+            "featureTag": "archetype_feature:alchemist:winged-marauder:aerial_bombardment",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_alchemist_winged_marauder_wing_buffet",
+            "featureTag": "archetype_feature:alchemist:winged-marauder:wing_buffet",
+            "level": 6
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:arcanist:aeromancer",
+      "name": "Aeromancer",
+      "baseClass": "Arcanist",
+      "baseClassTag": "arcanist",
+      "sourceBook": "Advanced Class Guide",
+      "stackingNotes": "Replaces arcanist exploits gained at 3rd, 9th, and 15th levels.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:arcanist:aeromancer",
+        "label": "Aeromancer",
+        "sourceTag": "archetype:arcanist:aeromancer",
+        "baseClassTag": "arcanist",
+        "replaces": [],
+        "alters": [
+          {
+            "featureTag": "class_feature:arcanist:arcanist_exploits"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_arcanist_aeromancer_air_mastery",
+            "featureTag": "archetype_feature:arcanist:aeromancer:air_mastery",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_arcanist_aeromancer_wind_wall_mastery",
+            "featureTag": "archetype_feature:arcanist:aeromancer:wind_wall_mastery",
+            "level": 9
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_arcanist_aeromancer_storm_lord",
+            "featureTag": "archetype_feature:arcanist:aeromancer:storm_lord",
+            "level": 15
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:arcanist:blood-arcanist",
+      "name": "Blood Arcanist",
+      "baseClass": "Arcanist",
+      "baseClassTag": "arcanist",
+      "sourceBook": "Advanced Class Guide",
+      "stackingNotes": "Replaces arcanist exploits gained at 1st, 3rd, 9th, 15th, and 20th levels.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:arcanist:blood-arcanist",
+        "label": "Blood Arcanist",
+        "sourceTag": "archetype:arcanist:blood-arcanist",
+        "baseClassTag": "arcanist",
+        "replaces": [],
+        "alters": [
+          {
+            "featureTag": "class_feature:arcanist:arcanist_exploits"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_arcanist_blood_arcanist_bloodline",
+            "featureTag": "archetype_feature:arcanist:blood-arcanist:bloodline",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_arcanist_blood_arcanist_bloodline_power",
+            "featureTag": "archetype_feature:arcanist:blood-arcanist:bloodline_power",
+            "level": 3
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_arcanist_blood_arcanist_bloodline_capstone",
+            "featureTag": "archetype_feature:arcanist:blood-arcanist:bloodline_capstone",
+            "level": 20
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:arcanist:school-savant",
+      "name": "School Savant",
+      "baseClass": "Arcanist",
+      "baseClassTag": "arcanist",
+      "sourceBook": "Advanced Class Guide",
+      "stackingNotes": "Replaces arcanist exploits gained at 1st, 3rd, and 7th levels.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:arcanist:school-savant",
+        "label": "School Savant",
+        "sourceTag": "archetype:arcanist:school-savant",
+        "baseClassTag": "arcanist",
+        "replaces": [],
+        "alters": [
+          {
+            "featureTag": "class_feature:arcanist:arcanist_exploits"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_arcanist_school_savant_school_focus",
+            "featureTag": "archetype_feature:arcanist:school-savant:school_focus",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_arcanist_school_savant_opposition_schools",
+            "featureTag": "archetype_feature:arcanist:school-savant:opposition_schools",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_arcanist_school_savant_greater_school_power",
+            "featureTag": "archetype_feature:arcanist:school-savant:greater_school_power",
+            "level": 7
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:barbarian:superstitious",
+      "name": "Superstitious",
+      "baseClass": "Barbarian",
+      "baseClassTag": "barbarian",
+      "sourceBook": "Advanced Player's Guide",
+      "stackingNotes": "Replaces trap sense, damage reduction, and indomitable will; alters rage powers.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:barbarian:superstitious",
+        "label": "Superstitious",
+        "sourceTag": "archetype:barbarian:superstitious",
+        "baseClassTag": "barbarian",
+        "replaces": [
+          {
+            "featureTag": "class_feature:barbarian:trap_sense"
+          },
+          {
+            "featureTag": "class_feature:barbarian:damage_reduction"
+          },
+          {
+            "featureTag": "class_feature:barbarian:indomitable_will"
+          }
+        ],
+        "alters": [
+          {
+            "featureTag": "class_feature:barbarian:rage_powers"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_barbarian_superstitious_keen_senses",
+            "featureTag": "archetype_feature:barbarian:superstitious:keen_senses",
+            "level": 2
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_barbarian_superstitious_sixth_sense",
+            "featureTag": "archetype_feature:barbarian:superstitious:sixth_sense",
+            "level": 3
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_barbarian_superstitious_defy_magic",
+            "featureTag": "archetype_feature:barbarian:superstitious:defy_magic",
+            "level": 7
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:barbarian:savage-technologist",
+      "name": "Savage Technologist",
+      "baseClass": "Barbarian",
+      "baseClassTag": "barbarian",
+      "sourceBook": "Technology Guide",
+      "stackingNotes": "Replaces fast movement, trap sense, and damage reduction.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:barbarian:savage-technologist",
+        "label": "Savage Technologist",
+        "sourceTag": "archetype:barbarian:savage-technologist",
+        "baseClassTag": "barbarian",
+        "replaces": [
+          {
+            "featureTag": "class_feature:barbarian:fast_movement"
+          },
+          {
+            "featureTag": "class_feature:barbarian:trap_sense"
+          },
+          {
+            "featureTag": "class_feature:barbarian:damage_reduction"
+          }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_barbarian_savage_technologist_sword_and_gun",
+            "featureTag": "archetype_feature:barbarian:savage-technologist:sword_and_gun",
+            "level": 2
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_barbarian_savage_technologist_crack_shot",
+            "featureTag": "archetype_feature:barbarian:savage-technologist:crack_shot",
+            "level": 5
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_barbarian_savage_technologist_primal_magnetism",
+            "featureTag": "archetype_feature:barbarian:savage-technologist:primal_magnetism",
+            "level": 7
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:barbarian:breaker",
+      "name": "Breaker",
+      "baseClass": "Barbarian",
+      "baseClassTag": "barbarian",
+      "sourceBook": "Advanced Player's Guide",
+      "stackingNotes": "Replaces fast movement and trap sense.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:barbarian:breaker",
+        "label": "Breaker",
+        "sourceTag": "archetype:barbarian:breaker",
+        "baseClassTag": "barbarian",
+        "replaces": [
+          {
+            "featureTag": "class_feature:barbarian:fast_movement"
+          },
+          {
+            "featureTag": "class_feature:barbarian:trap_sense"
+          }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_barbarian_breaker_destructive",
+            "featureTag": "archetype_feature:barbarian:breaker:destructive",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_barbarian_breaker_battle_scavenger",
+            "featureTag": "archetype_feature:barbarian:breaker:battle_scavenger",
+            "level": 3
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:bard:sandman",
+      "name": "Sandman",
+      "baseClass": "Bard",
+      "baseClassTag": "bard",
+      "sourceBook": "Advanced Player's Guide",
+      "stackingNotes": "Replaces bardic knowledge, lore master, and well-versed; alters bardic performance.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:bard:sandman",
+        "label": "Sandman",
+        "sourceTag": "archetype:bard:sandman",
+        "baseClassTag": "bard",
+        "replaces": [
+          {
+            "featureTag": "class_feature:bard:bardic_knowledge"
+          },
+          {
+            "featureTag": "class_feature:bard:lore_master"
+          },
+          {
+            "featureTag": "class_feature:bard:well_versed"
+          }
+        ],
+        "alters": [
+          {
+            "featureTag": "class_feature:bard:bardic_performance"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_bard_sandman_master_of_deception",
+            "featureTag": "archetype_feature:bard:sandman:master_of_deception",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_bard_sandman_stealspell",
+            "featureTag": "archetype_feature:bard:sandman:stealspell",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_bard_sandman_sneakspell",
+            "featureTag": "archetype_feature:bard:sandman:sneakspell",
+            "level": 5
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_bard_sandman_dramatic_subterfuge",
+            "featureTag": "archetype_feature:bard:sandman:dramatic_subterfuge",
+            "level": 2
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:bard:dawnflower-dervish",
+      "name": "Dawnflower Dervish",
+      "baseClass": "Bard",
+      "baseClassTag": "bard",
+      "sourceBook": "Inner Sea World Guide",
+      "stackingNotes": "Replaces bardic knowledge and lore master; alters bardic performance to affect self only at double bonus.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:bard:dawnflower-dervish",
+        "label": "Dawnflower Dervish",
+        "sourceTag": "archetype:bard:dawnflower-dervish",
+        "baseClassTag": "bard",
+        "replaces": [
+          {
+            "featureTag": "class_feature:bard:bardic_knowledge"
+          },
+          {
+            "featureTag": "class_feature:bard:lore_master"
+          }
+        ],
+        "alters": [
+          {
+            "featureTag": "class_feature:bard:bardic_performance"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_bard_dawnflower_dervish_battle_dance",
+            "featureTag": "archetype_feature:bard:dawnflower-dervish:battle_dance",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_bard_dawnflower_dervish_dervish_dance_bonus",
+            "featureTag": "archetype_feature:bard:dawnflower-dervish:dervish_dance_bonus",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_bard_dawnflower_dervish_spinning_spellcaster",
+            "featureTag": "archetype_feature:bard:dawnflower-dervish:spinning_spellcaster",
+            "level": 5
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:bard:savage-skald",
+      "name": "Savage Skald",
+      "baseClass": "Bard",
+      "baseClassTag": "bard",
+      "sourceBook": "Advanced Player's Guide",
+      "stackingNotes": "Replaces bardic knowledge, lore master, and well-versed; alters bardic performance.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:bard:savage-skald",
+        "label": "Savage Skald",
+        "sourceTag": "archetype:bard:savage-skald",
+        "baseClassTag": "bard",
+        "replaces": [
+          {
+            "featureTag": "class_feature:bard:bardic_knowledge"
+          },
+          {
+            "featureTag": "class_feature:bard:lore_master"
+          },
+          {
+            "featureTag": "class_feature:bard:well_versed"
+          }
+        ],
+        "alters": [
+          {
+            "featureTag": "class_feature:bard:bardic_performance"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_bard_savage_skald_inspiring_blow",
+            "featureTag": "archetype_feature:bard:savage-skald:inspiring_blow",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_bard_savage_skald_incite_frenzy",
+            "featureTag": "archetype_feature:bard:savage-skald:incite_frenzy",
+            "level": 6
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_bard_savage_skald_song_of_the_fallen",
+            "featureTag": "archetype_feature:bard:savage-skald:song_of_the_fallen",
+            "level": 10
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:bloodrager:untouchable-rager",
+      "name": "Untouchable Rager",
+      "baseClass": "Bloodrager",
+      "baseClassTag": "bloodrager",
+      "sourceBook": "Advanced Class Guide",
+      "stackingNotes": "Replaces spellcasting with spell resistance during bloodrage.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:bloodrager:untouchable-rager",
+        "label": "Untouchable Rager",
+        "sourceTag": "archetype:bloodrager:untouchable-rager",
+        "baseClassTag": "bloodrager",
+        "replaces": [
+          {
+            "featureTag": "class_feature:bloodrager:spells"
+          }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_bloodrager_untouchable_rager_raging_resistance",
+            "featureTag": "archetype_feature:bloodrager:untouchable-rager:raging_resistance",
+            "level": 4
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:bloodrager:spelleater",
+      "name": "Spelleater",
+      "baseClass": "Bloodrager",
+      "baseClassTag": "bloodrager",
+      "sourceBook": "Advanced Class Guide",
+      "stackingNotes": "Replaces uncanny dodge, improved uncanny dodge, and damage reduction.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:bloodrager:spelleater",
+        "label": "Spelleater",
+        "sourceTag": "archetype:bloodrager:spelleater",
+        "baseClassTag": "bloodrager",
+        "replaces": [
+          {
+            "featureTag": "class_feature:bloodrager:uncanny_dodge"
+          },
+          {
+            "featureTag": "class_feature:bloodrager:improved_uncanny_dodge"
+          },
+          {
+            "featureTag": "class_feature:bloodrager:damage_reduction"
+          }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_bloodrager_spelleater_blood_of_life",
+            "featureTag": "archetype_feature:bloodrager:spelleater:blood_of_life",
+            "level": 2
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_bloodrager_spelleater_spell_eating",
+            "featureTag": "archetype_feature:bloodrager:spelleater:spell_eating",
+            "level": 5
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:cavalier:luring-cavalier",
+      "name": "Luring Cavalier",
+      "baseClass": "Cavalier",
+      "baseClassTag": "cavalier",
+      "sourceBook": "Ultimate Combat",
+      "stackingNotes": "Replaces cavalier's charge, mighty charge, and supreme charge.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:cavalier:luring-cavalier",
+        "label": "Luring Cavalier",
+        "sourceTag": "archetype:cavalier:luring-cavalier",
+        "baseClassTag": "cavalier",
+        "replaces": [
+          {
+            "featureTag": "class_feature:cavalier:cavaliers_charge"
+          },
+          {
+            "featureTag": "class_feature:cavalier:mighty_charge"
+          },
+          {
+            "featureTag": "class_feature:cavalier:supreme_charge"
+          }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_cavalier_luring_cavalier_far_challenge",
+            "featureTag": "archetype_feature:cavalier:luring-cavalier:far_challenge",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_cavalier_luring_cavalier_careful_aim",
+            "featureTag": "archetype_feature:cavalier:luring-cavalier:careful_aim",
+            "level": 3
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_cavalier_luring_cavalier_infuriating_aim",
+            "featureTag": "archetype_feature:cavalier:luring-cavalier:infuriating_aim",
+            "level": 11
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:cavalier:emissary",
+      "name": "Emissary",
+      "baseClass": "Cavalier",
+      "baseClassTag": "cavalier",
+      "sourceBook": "Ultimate Combat",
+      "stackingNotes": "Replaces tactician, cavalier's charge, greater tactician, and master tactician.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:cavalier:emissary",
+        "label": "Emissary",
+        "sourceTag": "archetype:cavalier:emissary",
+        "baseClassTag": "cavalier",
+        "replaces": [
+          {
+            "featureTag": "class_feature:cavalier:tactician"
+          },
+          {
+            "featureTag": "class_feature:cavalier:cavaliers_charge"
+          },
+          {
+            "featureTag": "class_feature:cavalier:greater_tactician"
+          },
+          {
+            "featureTag": "class_feature:cavalier:master_tactician"
+          }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_cavalier_emissary_in_the_saddle",
+            "featureTag": "archetype_feature:cavalier:emissary:in_the_saddle",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_cavalier_emissary_battlefield_agility",
+            "featureTag": "archetype_feature:cavalier:emissary:battlefield_agility",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_cavalier_emissary_erratic_charge",
+            "featureTag": "archetype_feature:cavalier:emissary:erratic_charge",
+            "level": 3
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:cavalier:standard-bearer",
+      "name": "Standard Bearer",
+      "baseClass": "Cavalier",
+      "baseClassTag": "cavalier",
+      "sourceBook": "Ultimate Combat",
+      "stackingNotes": "Replaces mount and cavalier's charge; gains banner at 1st level.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:cavalier:standard-bearer",
+        "label": "Standard Bearer",
+        "sourceTag": "archetype:cavalier:standard-bearer",
+        "baseClassTag": "cavalier",
+        "replaces": [
+          {
+            "featureTag": "class_feature:cavalier:mount"
+          },
+          {
+            "featureTag": "class_feature:cavalier:cavaliers_charge"
+          }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_cavalier_standard_bearer_early_banner",
+            "featureTag": "archetype_feature:cavalier:standard-bearer:early_banner",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_cavalier_standard_bearer_rallying_challenge",
+            "featureTag": "archetype_feature:cavalier:standard-bearer:rallying_challenge",
+            "level": 4
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:cleric:cloistered-cleric",
+      "name": "Cloistered Cleric",
+      "baseClass": "Cleric",
+      "baseClassTag": "cleric",
+      "sourceBook": "Ultimate Magic",
+      "stackingNotes": "Replaces weapon and armor proficiency and one domain; alters spells.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:cleric:cloistered-cleric",
+        "label": "Cloistered Cleric",
+        "sourceTag": "archetype:cleric:cloistered-cleric",
+        "baseClassTag": "cleric",
+        "replaces": [
+          {
+            "featureTag": "class_feature:cleric:weapon_armor_proficiency"
+          }
+        ],
+        "alters": [
+          {
+            "featureTag": "class_feature:cleric:domains"
+          },
+          {
+            "featureTag": "class_feature:cleric:spells"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_cleric_cloistered_cleric_breadths_of_knowledge",
+            "featureTag": "archetype_feature:cleric:cloistered-cleric:breadths_of_knowledge",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_cleric_cloistered_cleric_verbal_instruction",
+            "featureTag": "archetype_feature:cleric:cloistered-cleric:verbal_instruction",
+            "level": 3
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_cleric_cloistered_cleric_well_read",
+            "featureTag": "archetype_feature:cleric:cloistered-cleric:well_read",
+            "level": 4
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:cleric:merciful-healer",
+      "name": "Merciful Healer",
+      "baseClass": "Cleric",
+      "baseClassTag": "cleric",
+      "sourceBook": "Ultimate Magic",
+      "stackingNotes": "Restricts domains to Healing only; alters channel energy.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:cleric:merciful-healer",
+        "label": "Merciful Healer",
+        "sourceTag": "archetype:cleric:merciful-healer",
+        "baseClassTag": "cleric",
+        "replaces": [],
+        "alters": [
+          {
+            "featureTag": "class_feature:cleric:domains"
+          },
+          {
+            "featureTag": "class_feature:cleric:channel_energy"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_cleric_merciful_healer_combat_medic",
+            "featureTag": "archetype_feature:cleric:merciful-healer:combat_medic",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_cleric_merciful_healer_merciful_healing",
+            "featureTag": "archetype_feature:cleric:merciful-healer:merciful_healing",
+            "level": 3
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_cleric_merciful_healer_true_healer",
+            "featureTag": "archetype_feature:cleric:merciful-healer:true_healer",
+            "level": 8
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:cleric:undead-lord",
+      "name": "Undead Lord",
+      "baseClass": "Cleric",
+      "baseClassTag": "cleric",
+      "sourceBook": "Ultimate Magic",
+      "stackingNotes": "Restricts domains to Death only; alters channel energy.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:cleric:undead-lord",
+        "label": "Undead Lord",
+        "sourceTag": "archetype:cleric:undead-lord",
+        "baseClassTag": "cleric",
+        "replaces": [],
+        "alters": [
+          {
+            "featureTag": "class_feature:cleric:domains"
+          },
+          {
+            "featureTag": "class_feature:cleric:channel_energy"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_cleric_undead_lord_corpse_companion",
+            "featureTag": "archetype_feature:cleric:undead-lord:corpse_companion",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_cleric_undead_lord_unlife_healer",
+            "featureTag": "archetype_feature:cleric:undead-lord:unlife_healer",
+            "level": 8
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:druid:saurian-shaman",
+      "name": "Saurian Shaman",
+      "baseClass": "Druid",
+      "baseClassTag": "druid",
+      "sourceBook": "Advanced Player's Guide",
+      "stackingNotes": "Replaces wild empathy, woodland stride, trackless step, resist nature's lure, and venom immunity; alters nature bond and wild shape.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:druid:saurian-shaman",
+        "label": "Saurian Shaman",
+        "sourceTag": "archetype:druid:saurian-shaman",
+        "baseClassTag": "druid",
+        "replaces": [
+          {
+            "featureTag": "class_feature:druid:wild_empathy"
+          },
+          {
+            "featureTag": "class_feature:druid:woodland_stride"
+          },
+          {
+            "featureTag": "class_feature:druid:trackless_step"
+          },
+          {
+            "featureTag": "class_feature:druid:resist_natures_lure"
+          },
+          {
+            "featureTag": "class_feature:druid:venom_immunity"
+          }
+        ],
+        "alters": [
+          {
+            "featureTag": "class_feature:druid:nature_bond"
+          },
+          {
+            "featureTag": "class_feature:druid:wild_shape",
+            "delayToLevel": 6
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_druid_saurian_shaman_totem_transformation",
+            "featureTag": "archetype_feature:druid:saurian-shaman:totem_transformation",
+            "level": 2
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_druid_saurian_shaman_reptilian_totem_wild_shape",
+            "featureTag": "archetype_feature:druid:saurian-shaman:reptilian_totem_wild_shape",
+            "level": 6
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:druid:world-walker",
+      "name": "World Walker",
+      "baseClass": "Druid",
+      "baseClassTag": "druid",
+      "sourceBook": "Ultimate Combat",
+      "stackingNotes": "Replaces woodland stride, trackless step, resist nature's lure, and a thousand faces; alters wild shape.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:druid:world-walker",
+        "label": "World Walker",
+        "sourceTag": "archetype:druid:world-walker",
+        "baseClassTag": "druid",
+        "replaces": [
+          {
+            "featureTag": "class_feature:druid:woodland_stride"
+          },
+          {
+            "featureTag": "class_feature:druid:trackless_step"
+          },
+          {
+            "featureTag": "class_feature:druid:resist_natures_lure"
+          },
+          {
+            "featureTag": "class_feature:druid:a_thousand_faces"
+          }
+        ],
+        "alters": [
+          {
+            "featureTag": "class_feature:druid:wild_shape"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_druid_world_walker_favored_terrain",
+            "featureTag": "archetype_feature:druid:world-walker:favored_terrain",
+            "level": 3
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_druid_world_walker_path_of_the_heavens",
+            "featureTag": "archetype_feature:druid:world-walker:path_of_the_heavens",
+            "level": 9
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:fighter:free-hand-fighter",
+      "name": "Free Hand Fighter",
+      "baseClass": "Fighter",
+      "baseClassTag": "fighter",
+      "sourceBook": "Advanced Player's Guide",
+      "stackingNotes": "Replaces bravery, armor training, armor mastery, and weapon training.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:fighter:free-hand-fighter",
+        "label": "Free Hand Fighter",
+        "sourceTag": "archetype:fighter:free-hand-fighter",
+        "baseClassTag": "fighter",
+        "replaces": [
+          {
+            "featureTag": "class_feature:fighter:bravery"
+          },
+          {
+            "featureTag": "class_feature:fighter:armor_training"
+          },
+          {
+            "featureTag": "class_feature:fighter:armor_mastery"
+          },
+          {
+            "featureTag": "class_feature:fighter:weapon_training"
+          }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_fighter_free_hand_fighter_deceptive_strike",
+            "featureTag": "archetype_feature:fighter:free-hand-fighter:deceptive_strike",
+            "level": 2
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_fighter_free_hand_fighter_elusive",
+            "featureTag": "archetype_feature:fighter:free-hand-fighter:elusive",
+            "level": 3
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_fighter_free_hand_fighter_singleton",
+            "featureTag": "archetype_feature:fighter:free-hand-fighter:singleton",
+            "level": 5
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_fighter_free_hand_fighter_interference",
+            "featureTag": "archetype_feature:fighter:free-hand-fighter:interference",
+            "level": 7
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:fighter:high-guardian",
+      "name": "High Guardian",
+      "baseClass": "Fighter",
+      "baseClassTag": "fighter",
+      "sourceBook": "Martial Arts Handbook",
+      "stackingNotes": "Replaces bravery, weapon training, and weapon mastery.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:fighter:high-guardian",
+        "label": "High Guardian",
+        "sourceTag": "archetype:fighter:high-guardian",
+        "baseClassTag": "fighter",
+        "replaces": [
+          {
+            "featureTag": "class_feature:fighter:bravery"
+          },
+          {
+            "featureTag": "class_feature:fighter:weapon_training"
+          },
+          {
+            "featureTag": "class_feature:fighter:weapon_mastery"
+          }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_fighter_high_guardian_defenders_reflexes",
+            "featureTag": "archetype_feature:fighter:high-guardian:defenders_reflexes",
+            "level": 2
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_fighter_high_guardian_right_hand",
+            "featureTag": "archetype_feature:fighter:high-guardian:right_hand",
+            "level": 5
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_fighter_high_guardian_unyielding",
+            "featureTag": "archetype_feature:fighter:high-guardian:unyielding",
+            "level": 17
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:fighter:mobile-fighter",
+      "name": "Mobile Fighter",
+      "baseClass": "Fighter",
+      "baseClassTag": "fighter",
+      "sourceBook": "Advanced Player's Guide",
+      "stackingNotes": "Replaces armor training, armor mastery, and weapon mastery.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:fighter:mobile-fighter",
+        "label": "Mobile Fighter",
+        "sourceTag": "archetype:fighter:mobile-fighter",
+        "baseClassTag": "fighter",
+        "replaces": [
+          {
+            "featureTag": "class_feature:fighter:armor_training"
+          },
+          {
+            "featureTag": "class_feature:fighter:armor_mastery"
+          },
+          {
+            "featureTag": "class_feature:fighter:weapon_mastery"
+          }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_fighter_mobile_fighter_agility",
+            "featureTag": "archetype_feature:fighter:mobile-fighter:agility",
+            "level": 3
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_fighter_mobile_fighter_leaping_attack",
+            "featureTag": "archetype_feature:fighter:mobile-fighter:leaping_attack",
+            "level": 5
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_fighter_mobile_fighter_rapid_attack",
+            "featureTag": "archetype_feature:fighter:mobile-fighter:rapid_attack",
+            "level": 11
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:gunslinger:musket-master",
+      "name": "Musket Master",
+      "baseClass": "Gunslinger",
+      "baseClassTag": "gunslinger",
+      "sourceBook": "Ultimate Combat",
+      "stackingNotes": "Alters deeds and gun training to specialize in two-handed firearms.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:gunslinger:musket-master",
+        "label": "Musket Master",
+        "sourceTag": "archetype:gunslinger:musket-master",
+        "baseClassTag": "gunslinger",
+        "replaces": [],
+        "alters": [
+          {
+            "featureTag": "class_feature:gunslinger:deeds"
+          },
+          {
+            "featureTag": "class_feature:gunslinger:gun_training"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_gunslinger_musket_master_rapid_reloader",
+            "featureTag": "archetype_feature:gunslinger:musket-master:rapid_reloader",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_gunslinger_musket_master_fast_musket",
+            "featureTag": "archetype_feature:gunslinger:musket-master:fast_musket",
+            "level": 3
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:gunslinger:siege-gunner",
+      "name": "Siege Gunner",
+      "baseClass": "Gunslinger",
+      "baseClassTag": "gunslinger",
+      "sourceBook": "Ultimate Combat",
+      "stackingNotes": "Alters deeds and grit to use Intelligence.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:gunslinger:siege-gunner",
+        "label": "Siege Gunner",
+        "sourceTag": "archetype:gunslinger:siege-gunner",
+        "baseClassTag": "gunslinger",
+        "replaces": [],
+        "alters": [
+          {
+            "featureTag": "class_feature:gunslinger:deeds"
+          },
+          {
+            "featureTag": "class_feature:gunslinger:grit_panache"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_gunslinger_siege_gunner_intelligence_grit",
+            "featureTag": "archetype_feature:gunslinger:siege-gunner:intelligence_grit",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_gunslinger_siege_gunner_star_shot",
+            "featureTag": "archetype_feature:gunslinger:siege-gunner:star_shot",
+            "level": 7
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:hunter:packmaster",
+      "name": "Packmaster",
+      "baseClass": "Hunter",
+      "baseClassTag": "hunter",
+      "sourceBook": "Advanced Class Guide",
+      "stackingNotes": "Alters animal companion and animal focus to split HD across multiple companions.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:hunter:packmaster",
+        "label": "Packmaster",
+        "sourceTag": "archetype:hunter:packmaster",
+        "baseClassTag": "hunter",
+        "replaces": [],
+        "alters": [
+          {
+            "featureTag": "class_feature:hunter:animal_companion"
+          },
+          {
+            "featureTag": "class_feature:hunter:animal_focus"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_hunter_packmaster_pack_bond",
+            "featureTag": "archetype_feature:hunter:packmaster:pack_bond",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_hunter_packmaster_pack_focus",
+            "featureTag": "archetype_feature:hunter:packmaster:pack_focus",
+            "level": 1
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:hunter:forester",
+      "name": "Forester",
+      "baseClass": "Hunter",
+      "baseClassTag": "hunter",
+      "sourceBook": "Ultimate Wilderness",
+      "stackingNotes": "Replaces animal companion and hunter tactics.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:hunter:forester",
+        "label": "Forester",
+        "sourceTag": "archetype:hunter:forester",
+        "baseClassTag": "hunter",
+        "replaces": [
+          {
+            "featureTag": "class_feature:hunter:animal_companion"
+          },
+          {
+            "featureTag": "class_feature:hunter:hunter_tactics"
+          }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_hunter_forester_terrain_strider",
+            "featureTag": "archetype_feature:hunter:forester:terrain_strider",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_hunter_forester_tactician",
+            "featureTag": "archetype_feature:hunter:forester:tactician",
+            "level": 3
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_hunter_forester_camouflage",
+            "featureTag": "archetype_feature:hunter:forester:camouflage",
+            "level": 7
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:inquisitor:infiltrator",
+      "name": "Infiltrator",
+      "baseClass": "Inquisitor",
+      "baseClassTag": "inquisitor",
+      "sourceBook": "Ultimate Magic",
+      "stackingNotes": "Replaces monster lore, stern gaze, and detect alignment (inquisitor alters social toolkit).",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:inquisitor:infiltrator",
+        "label": "Infiltrator",
+        "sourceTag": "archetype:inquisitor:infiltrator",
+        "baseClassTag": "inquisitor",
+        "replaces": [],
+        "alters": [
+          {
+            "featureTag": "class_feature:inquisitor:judgment"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_inquisitor_infiltrator_guileful_lore",
+            "featureTag": "archetype_feature:inquisitor:infiltrator:guileful_lore",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_inquisitor_infiltrator_misdirection",
+            "featureTag": "archetype_feature:inquisitor:infiltrator:misdirection",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_inquisitor_infiltrator_necessary_lies",
+            "featureTag": "archetype_feature:inquisitor:infiltrator:necessary_lies",
+            "level": 3
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:inquisitor:ravener-hunter",
+      "name": "Ravener Hunter",
+      "baseClass": "Inquisitor",
+      "baseClassTag": "inquisitor",
+      "sourceBook": "Monster Hunter's Handbook",
+      "stackingNotes": "Replaces solo tactics and teamwork feats (and restricts domain to Oracle mystery).",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:inquisitor:ravener-hunter",
+        "label": "Ravener Hunter",
+        "sourceTag": "archetype:inquisitor:ravener-hunter",
+        "baseClassTag": "inquisitor",
+        "replaces": [
+          {
+            "featureTag": "class_feature:inquisitor:solo_tactics"
+          },
+          {
+            "featureTag": "class_feature:inquisitor:teamwork_feat"
+          }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_inquisitor_ravener_hunter_holy_magic",
+            "featureTag": "archetype_feature:inquisitor:ravener-hunter:holy_magic",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_inquisitor_ravener_hunter_demon_hunter",
+            "featureTag": "archetype_feature:inquisitor:ravener-hunter:demon_hunter",
+            "level": 3
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:inquisitor:tactical-leader",
+      "name": "Tactical Leader",
+      "baseClass": "Inquisitor",
+      "baseClassTag": "inquisitor",
+      "sourceBook": "Magic Tactics Toolbox",
+      "stackingNotes": "Replaces solo tactics; alters teamwork feats.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:inquisitor:tactical-leader",
+        "label": "Tactical Leader",
+        "sourceTag": "archetype:inquisitor:tactical-leader",
+        "baseClassTag": "inquisitor",
+        "replaces": [
+          {
+            "featureTag": "class_feature:inquisitor:solo_tactics"
+          }
+        ],
+        "alters": [
+          {
+            "featureTag": "class_feature:inquisitor:teamwork_feat"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_inquisitor_tactical_leader_battle_leader",
+            "featureTag": "archetype_feature:inquisitor:tactical-leader:battle_leader",
+            "level": 3
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_inquisitor_tactical_leader_swift_tactician",
+            "featureTag": "archetype_feature:inquisitor:tactical-leader:swift_tactician",
+            "level": 9
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:investigator:sleuth",
+      "name": "Sleuth",
+      "baseClass": "Investigator",
+      "baseClassTag": "investigator",
+      "sourceBook": "Advanced Class Guide",
+      "stackingNotes": "Replaces alchemy with sleuth's luck pool and deeds.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:investigator:sleuth",
+        "label": "Sleuth",
+        "sourceTag": "archetype:investigator:sleuth",
+        "baseClassTag": "investigator",
+        "replaces": [
+          {
+            "featureTag": "class_feature:investigator:alchemy"
+          }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_investigator_sleuth_sleuths_luck",
+            "featureTag": "archetype_feature:investigator:sleuth:sleuths_luck",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_investigator_sleuth_sleuth_deeds",
+            "featureTag": "archetype_feature:investigator:sleuth:sleuth_deeds",
+            "level": 1
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:investigator:questioner",
+      "name": "Questioner",
+      "baseClass": "Investigator",
+      "baseClassTag": "investigator",
+      "sourceBook": "Ultimate Intrigue",
+      "stackingNotes": "Replaces alchemy, poison lore, poison resistance, and poison immunity with bardic spellcasting.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:investigator:questioner",
+        "label": "Questioner",
+        "sourceTag": "archetype:investigator:questioner",
+        "baseClassTag": "investigator",
+        "replaces": [
+          {
+            "featureTag": "class_feature:investigator:alchemy"
+          },
+          {
+            "featureTag": "class_feature:investigator:poison_lore"
+          },
+          {
+            "featureTag": "class_feature:investigator:poison_resistance"
+          },
+          {
+            "featureTag": "class_feature:investigator:poison_immunity"
+          }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_investigator_questioner_bard_spells",
+            "featureTag": "archetype_feature:investigator:questioner:bard_spells",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_investigator_questioner_know_it_all",
+            "featureTag": "archetype_feature:investigator:questioner:know_it_all",
+            "level": 2
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:magus:myrmidarch",
+      "name": "Myrmidarch",
+      "baseClass": "Magus",
+      "baseClassTag": "magus",
+      "sourceBook": "Ultimate Combat",
+      "stackingNotes": "Replaces spell recall, improved spell recall, knowledge pool, and greater spell access.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:magus:myrmidarch",
+        "label": "Myrmidarch",
+        "sourceTag": "archetype:magus:myrmidarch",
+        "baseClassTag": "magus",
+        "replaces": [
+          {
+            "featureTag": "class_feature:magus:spell_recall"
+          },
+          {
+            "featureTag": "class_feature:magus:improved_spell_recall"
+          },
+          {
+            "featureTag": "class_feature:magus:knowledge_pool"
+          },
+          {
+            "featureTag": "class_feature:magus:greater_spell_access"
+          }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_magus_myrmidarch_ranged_spellstrike",
+            "featureTag": "archetype_feature:magus:myrmidarch:ranged_spellstrike",
+            "level": 4
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_magus_myrmidarch_weapon_training",
+            "featureTag": "archetype_feature:magus:myrmidarch:weapon_training",
+            "level": 6
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_magus_myrmidarch_armor_training",
+            "featureTag": "archetype_feature:magus:myrmidarch:armor_training",
+            "level": 8
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:magus:staff-magus",
+      "name": "Staff Magus",
+      "baseClass": "Magus",
+      "baseClassTag": "magus",
+      "sourceBook": "Ultimate Magic",
+      "stackingNotes": "Replaces medium armor, heavy armor, and alters weapon/armor proficiency.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:magus:staff-magus",
+        "label": "Staff Magus",
+        "sourceTag": "archetype:magus:staff-magus",
+        "baseClassTag": "magus",
+        "replaces": [
+          {
+            "featureTag": "class_feature:magus:medium_armor"
+          },
+          {
+            "featureTag": "class_feature:magus:heavy_armor"
+          }
+        ],
+        "alters": [
+          {
+            "featureTag": "class_feature:magus:weapon_armor_proficiency"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_magus_staff_magus_quarterstaff_defense",
+            "featureTag": "archetype_feature:magus:staff-magus:quarterstaff_defense",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_magus_staff_magus_quarterstaff_master",
+            "featureTag": "archetype_feature:magus:staff-magus:quarterstaff_master",
+            "level": 7
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_magus_staff_magus_staff_weapon",
+            "featureTag": "archetype_feature:magus:staff-magus:staff_weapon",
+            "level": 10
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:monk:hungry-ghost-monk",
+      "name": "Hungry Ghost Monk",
+      "baseClass": "Monk",
+      "baseClassTag": "monk",
+      "sourceBook": "Advanced Player's Guide",
+      "stackingNotes": "Replaces stunning fist, purity of body, diamond body, and diamond soul.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:monk:hungry-ghost-monk",
+        "label": "Hungry Ghost Monk",
+        "sourceTag": "archetype:monk:hungry-ghost-monk",
+        "baseClassTag": "monk",
+        "replaces": [
+          {
+            "featureTag": "class_feature:monk:stunning_fist"
+          },
+          {
+            "featureTag": "class_feature:monk:purity_of_body"
+          },
+          {
+            "featureTag": "class_feature:monk:diamond_body"
+          },
+          {
+            "featureTag": "class_feature:monk:diamond_soul"
+          }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_monk_hungry_ghost_monk_punishing_kick",
+            "featureTag": "archetype_feature:monk:hungry-ghost-monk:punishing_kick",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_monk_hungry_ghost_monk_steal_ki",
+            "featureTag": "archetype_feature:monk:hungry-ghost-monk:steal_ki",
+            "level": 5
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_monk_hungry_ghost_monk_life_funnel",
+            "featureTag": "archetype_feature:monk:hungry-ghost-monk:life_funnel",
+            "level": 7
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_monk_hungry_ghost_monk_life_from_a_stone",
+            "featureTag": "archetype_feature:monk:hungry-ghost-monk:life_from_a_stone",
+            "level": 11
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:monk:martial-artist",
+      "name": "Martial Artist",
+      "baseClass": "Monk",
+      "baseClassTag": "monk",
+      "sourceBook": "Ultimate Combat",
+      "stackingNotes": "Replaces still mind, purity of body, ki pool, abundant step, diamond body, empty body, and perfect self.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:monk:martial-artist",
+        "label": "Martial Artist",
+        "sourceTag": "archetype:monk:martial-artist",
+        "baseClassTag": "monk",
+        "replaces": [
+          {
+            "featureTag": "class_feature:monk:still_mind"
+          },
+          {
+            "featureTag": "class_feature:monk:purity_of_body"
+          },
+          {
+            "featureTag": "class_feature:monk:ki_pool"
+          },
+          {
+            "featureTag": "class_feature:monk:abundant_step"
+          },
+          {
+            "featureTag": "class_feature:monk:diamond_body"
+          },
+          {
+            "featureTag": "class_feature:monk:empty_body"
+          },
+          {
+            "featureTag": "class_feature:monk:perfect_self"
+          }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_monk_martial_artist_pain_points",
+            "featureTag": "archetype_feature:monk:martial-artist:pain_points",
+            "level": 3
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_monk_martial_artist_exploit_weakness",
+            "featureTag": "archetype_feature:monk:martial-artist:exploit_weakness",
+            "level": 4
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_monk_martial_artist_extreme_endurance",
+            "featureTag": "archetype_feature:monk:martial-artist:extreme_endurance",
+            "level": 5
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_monk_martial_artist_physical_resistance",
+            "featureTag": "archetype_feature:monk:martial-artist:physical_resistance",
+            "level": 7
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:monk:sacred-mountain",
+      "name": "Sacred Mountain",
+      "baseClass": "Monk",
+      "baseClassTag": "monk",
+      "sourceBook": "Advanced Player's Guide",
+      "stackingNotes": "Replaces evasion, improved evasion, slow fall, and high jump.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:monk:sacred-mountain",
+        "label": "Sacred Mountain",
+        "sourceTag": "archetype:monk:sacred-mountain",
+        "baseClassTag": "monk",
+        "replaces": [
+          {
+            "featureTag": "class_feature:monk:evasion"
+          },
+          {
+            "featureTag": "class_feature:monk:improved_evasion"
+          },
+          {
+            "featureTag": "class_feature:monk:slow_fall"
+          }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_monk_sacred_mountain_toughness_bonus",
+            "featureTag": "archetype_feature:monk:sacred-mountain:toughness_bonus",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_monk_sacred_mountain_bastion_stance",
+            "featureTag": "archetype_feature:monk:sacred-mountain:bastion_stance",
+            "level": 4
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_monk_sacred_mountain_immovable_stance",
+            "featureTag": "archetype_feature:monk:sacred-mountain:immovable_stance",
+            "level": 6
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:oracle:ancient-lorekeeper",
+      "name": "Ancient Lorekeeper",
+      "baseClass": "Oracle",
+      "baseClassTag": "oracle",
+      "sourceBook": "Advanced Race Guide",
+      "stackingNotes": "Alters mystery spells to allow wizard enchantment/divination/transmutation spells.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:oracle:ancient-lorekeeper",
+        "label": "Ancient Lorekeeper",
+        "sourceTag": "archetype:oracle:ancient-lorekeeper",
+        "baseClassTag": "oracle",
+        "replaces": [],
+        "alters": [
+          {
+            "featureTag": "class_feature:oracle:mystery"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_oracle_ancient_lorekeeper_elven_arcana",
+            "featureTag": "archetype_feature:oracle:ancient-lorekeeper:elven_arcana",
+            "level": 2
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:oracle:seeker",
+      "name": "Seeker",
+      "baseClass": "Oracle",
+      "baseClassTag": "oracle",
+      "sourceBook": "Pathfinder Society Field Guide",
+      "stackingNotes": "Replaces revelations gained at 3rd and 15th levels.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:oracle:seeker",
+        "label": "Seeker",
+        "sourceTag": "archetype:oracle:seeker",
+        "baseClassTag": "oracle",
+        "replaces": [],
+        "alters": [
+          {
+            "featureTag": "class_feature:oracle:revelations"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_oracle_seeker_tinkering",
+            "featureTag": "archetype_feature:oracle:seeker:tinkering",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_oracle_seeker_seeker_lore",
+            "featureTag": "archetype_feature:oracle:seeker:seeker_lore",
+            "level": 3
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_oracle_seeker_seeker_magic",
+            "featureTag": "archetype_feature:oracle:seeker:seeker_magic",
+            "level": 15
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:oracle:warsighted",
+      "name": "Warsighted",
+      "baseClass": "Oracle",
+      "baseClassTag": "oracle",
+      "sourceBook": "Advanced Class Guide",
+      "stackingNotes": "Replaces revelations gained at 1st, 7th, 11th, and 15th levels with martial flexibility.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:oracle:warsighted",
+        "label": "Warsighted",
+        "sourceTag": "archetype:oracle:warsighted",
+        "baseClassTag": "oracle",
+        "replaces": [],
+        "alters": [
+          {
+            "featureTag": "class_feature:oracle:revelations"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_oracle_warsighted_martial_flexibility",
+            "featureTag": "archetype_feature:oracle:warsighted:martial_flexibility",
+            "level": 1
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:paladin:sacred-shield",
+      "name": "Sacred Shield",
+      "baseClass": "Paladin",
+      "baseClassTag": "paladin",
+      "sourceBook": "Ultimate Combat",
+      "stackingNotes": "Replaces smite evil and aura of justice; alters aura of faith.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:paladin:sacred-shield",
+        "label": "Sacred Shield",
+        "sourceTag": "archetype:paladin:sacred-shield",
+        "baseClassTag": "paladin",
+        "replaces": [
+          {
+            "featureTag": "class_feature:paladin:smite_evil"
+          }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_paladin_sacred_shield_bastion_of_good",
+            "featureTag": "archetype_feature:paladin:sacred-shield:bastion_of_good",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_paladin_sacred_shield_holy_shield",
+            "featureTag": "archetype_feature:paladin:sacred-shield:holy_shield",
+            "level": 4
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_paladin_sacred_shield_protective_aura",
+            "featureTag": "archetype_feature:paladin:sacred-shield:protective_aura",
+            "level": 11
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:paladin:tortured-crusader",
+      "name": "Tortured Crusader",
+      "baseClass": "Paladin",
+      "baseClassTag": "paladin",
+      "sourceBook": "Horror Adventures",
+      "stackingNotes": "Replaces divine grace, aura of courage, and aura of resolve; shifts casting/smite to Wisdom.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:paladin:tortured-crusader",
+        "label": "Tortured Crusader",
+        "sourceTag": "archetype:paladin:tortured-crusader",
+        "baseClassTag": "paladin",
+        "replaces": [
+          {
+            "featureTag": "class_feature:paladin:divine_grace"
+          },
+          {
+            "featureTag": "class_feature:paladin:aura_of_courage"
+          },
+          {
+            "featureTag": "class_feature:paladin:aura_of_resolve"
+          }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_paladin_tortured_crusader_alone_in_the_dark",
+            "featureTag": "archetype_feature:paladin:tortured-crusader:alone_in_the_dark",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_paladin_tortured_crusader_self_sufficient",
+            "featureTag": "archetype_feature:paladin:tortured-crusader:self_sufficient",
+            "level": 2
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_paladin_tortured_crusader_second_chance",
+            "featureTag": "archetype_feature:paladin:tortured-crusader:second_chance",
+            "level": 4
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:ranger:urban-ranger",
+      "name": "Urban Ranger",
+      "baseClass": "Ranger",
+      "baseClassTag": "ranger",
+      "sourceBook": "Advanced Player's Guide",
+      "stackingNotes": "Replaces woodland stride, trackless step, and wild empathy.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:ranger:urban-ranger",
+        "label": "Urban Ranger",
+        "sourceTag": "archetype:ranger:urban-ranger",
+        "baseClassTag": "ranger",
+        "replaces": [
+          {
+            "featureTag": "class_feature:ranger:woodland_stride"
+          },
+          {
+            "featureTag": "class_feature:ranger:trackless_step"
+          },
+          {
+            "featureTag": "class_feature:ranger:wild_empathy"
+          }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_ranger_urban_ranger_trapfinding",
+            "featureTag": "archetype_feature:ranger:urban-ranger:trapfinding",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_ranger_urban_ranger_push_through",
+            "featureTag": "archetype_feature:ranger:urban-ranger:push_through",
+            "level": 7
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_ranger_urban_ranger_blend_in",
+            "featureTag": "archetype_feature:ranger:urban-ranger:blend_in",
+            "level": 8
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:ranger:wild-stalker",
+      "name": "Wild Stalker",
+      "baseClass": "Ranger",
+      "baseClassTag": "ranger",
+      "sourceBook": "Ultimate Combat",
+      "stackingNotes": "Replaces favored enemy, favored terrain, and hunter's bond.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:ranger:wild-stalker",
+        "label": "Wild Stalker",
+        "sourceTag": "archetype:ranger:wild-stalker",
+        "baseClassTag": "ranger",
+        "replaces": [
+          {
+            "featureTag": "class_feature:ranger:favored_enemy"
+          },
+          {
+            "featureTag": "class_feature:ranger:favored_terrain"
+          },
+          {
+            "featureTag": "class_feature:ranger:hunters_bond"
+          }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_ranger_wild_stalker_strong_senses",
+            "featureTag": "archetype_feature:ranger:wild-stalker:strong_senses",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_ranger_wild_stalker_rage",
+            "featureTag": "archetype_feature:ranger:wild-stalker:rage",
+            "level": 4
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_ranger_wild_stalker_rage_powers",
+            "featureTag": "archetype_feature:ranger:wild-stalker:rage_powers",
+            "level": 6
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:rogue:swashbuckler",
+      "name": "Swashbuckler",
+      "baseClass": "Rogue",
+      "baseClassTag": "rogue",
+      "sourceBook": "Advanced Player's Guide",
+      "stackingNotes": "Replaces trapfinding and trap sense.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:rogue:swashbuckler",
+        "label": "Swashbuckler",
+        "sourceTag": "archetype:rogue:swashbuckler",
+        "baseClassTag": "rogue",
+        "replaces": [
+          {
+            "featureTag": "class_feature:rogue:trapfinding"
+          },
+          {
+            "featureTag": "class_feature:rogue:trap_sense"
+          }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_rogue_swashbuckler_martial_training",
+            "featureTag": "archetype_feature:rogue:swashbuckler:martial_training",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_rogue_swashbuckler_daring",
+            "featureTag": "archetype_feature:rogue:swashbuckler:daring",
+            "level": 3
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:rogue:thug",
+      "name": "Thug",
+      "baseClass": "Rogue",
+      "baseClassTag": "rogue",
+      "sourceBook": "Advanced Player's Guide",
+      "stackingNotes": "Replaces trapfinding and trap sense.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:rogue:thug",
+        "label": "Thug",
+        "sourceTag": "archetype:rogue:thug",
+        "baseClassTag": "rogue",
+        "replaces": [
+          {
+            "featureTag": "class_feature:rogue:trapfinding"
+          },
+          {
+            "featureTag": "class_feature:rogue:trap_sense"
+          }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_rogue_thug_frightening",
+            "featureTag": "archetype_feature:rogue:thug:frightening",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_rogue_thug_brutal_beating",
+            "featureTag": "archetype_feature:rogue:thug:brutal_beating",
+            "level": 3
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:slayer:stygian-slayer",
+      "name": "Stygian Slayer",
+      "baseClass": "Slayer",
+      "baseClassTag": "slayer",
+      "sourceBook": "Advanced Class Guide",
+      "stackingNotes": "Replaces track, slayer talents at 4th and 10th, and alters weapon/armor proficiency.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:slayer:stygian-slayer",
+        "label": "Stygian Slayer",
+        "sourceTag": "archetype:slayer:stygian-slayer",
+        "baseClassTag": "slayer",
+        "replaces": [
+          {
+            "featureTag": "class_feature:slayer:track"
+          }
+        ],
+        "alters": [
+          {
+            "featureTag": "class_feature:slayer:slayer_talents"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_slayer_stygian_slayer_invisibility",
+            "featureTag": "archetype_feature:slayer:stygian-slayer:invisibility",
+            "level": 4
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_slayer_stygian_slayer_shadowy_mist_form",
+            "featureTag": "archetype_feature:slayer:stygian-slayer:shadowy_mist_form",
+            "level": 10
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:slayer:vanguard",
+      "name": "Vanguard",
+      "baseClass": "Slayer",
+      "baseClassTag": "slayer",
+      "sourceBook": "Advanced Class Guide",
+      "stackingNotes": "Replaces track and alters studied target.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:slayer:vanguard",
+        "label": "Vanguard",
+        "sourceTag": "archetype:slayer:vanguard",
+        "baseClassTag": "slayer",
+        "replaces": [
+          {
+            "featureTag": "class_feature:slayer:track"
+          }
+        ],
+        "alters": [
+          {
+            "featureTag": "class_feature:slayer:studied_target"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_slayer_vanguard_lookout",
+            "featureTag": "archetype_feature:slayer:vanguard:lookout",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_slayer_vanguard_tactician",
+            "featureTag": "archetype_feature:slayer:vanguard:tactician",
+            "level": 4
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_slayer_vanguard_ever_ready",
+            "featureTag": "archetype_feature:slayer:vanguard:ever_ready",
+            "level": 7
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:sorcerer:eldritch-scrapper",
+      "name": "Eldritch Scrapper",
+      "baseClass": "Sorcerer",
+      "baseClassTag": "sorcerer",
+      "sourceBook": "Advanced Class Guide",
+      "stackingNotes": "Replaces bloodline powers at 1st, 9th, and 15th levels with martial flexibility.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:sorcerer:eldritch-scrapper",
+        "label": "Eldritch Scrapper",
+        "sourceTag": "archetype:sorcerer:eldritch-scrapper",
+        "baseClassTag": "sorcerer",
+        "replaces": [],
+        "alters": [
+          {
+            "featureTag": "class_feature:sorcerer:bloodline"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_sorcerer_eldritch_scrapper_martial_flexibility",
+            "featureTag": "archetype_feature:sorcerer:eldritch-scrapper:martial_flexibility",
+            "level": 1
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:summoner:shadow-caller",
+      "name": "Shadow Caller",
+      "baseClass": "Summoner",
+      "baseClassTag": "summoner",
+      "sourceBook": "Advanced Race Guide",
+      "stackingNotes": "Alters summon monster and eidolon to draw from the Plane of Shadow.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:summoner:shadow-caller",
+        "label": "Shadow Caller",
+        "sourceTag": "archetype:summoner:shadow-caller",
+        "baseClassTag": "summoner",
+        "replaces": [],
+        "alters": [
+          {
+            "featureTag": "class_feature:summoner:summon_monster"
+          },
+          {
+            "featureTag": "class_feature:summoner:eidolon"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_summoner_shadow_caller_shadow_eidolon",
+            "featureTag": "archetype_feature:summoner:shadow-caller:shadow_eidolon",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_summoner_shadow_caller_shadow_summoning",
+            "featureTag": "archetype_feature:summoner:shadow-caller:shadow_summoning",
+            "level": 1
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:swashbuckler:picaroon",
+      "name": "Picaroon",
+      "baseClass": "Swashbuckler",
+      "baseClassTag": "swashbuckler",
+      "sourceBook": "Advanced Class Guide",
+      "stackingNotes": "Replaces swashbuckler finesse and alters deeds for melee + firearm dual wielding.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:swashbuckler:picaroon",
+        "label": "Picaroon",
+        "sourceTag": "archetype:swashbuckler:picaroon",
+        "baseClassTag": "swashbuckler",
+        "replaces": [
+          {
+            "featureTag": "class_feature:swashbuckler:swashbuckler_finesse"
+          }
+        ],
+        "alters": [
+          {
+            "featureTag": "class_feature:swashbuckler:deeds"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_swashbuckler_picaroon_melee_shooter",
+            "featureTag": "archetype_feature:swashbuckler:picaroon:melee_shooter",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_swashbuckler_picaroon_two_weapon_finesse",
+            "featureTag": "archetype_feature:swashbuckler:picaroon:two_weapon_finesse",
+            "level": 1
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:warpriest:cult-leader",
+      "name": "Cult Leader",
+      "baseClass": "Warpriest",
+      "baseClassTag": "warpriest",
+      "sourceBook": "Advanced Class Guide",
+      "stackingNotes": "Replaces bonus feats at 3rd, 9th, and 15th levels and alters weapon proficiency.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:warpriest:cult-leader",
+        "label": "Cult Leader",
+        "sourceTag": "archetype:warpriest:cult-leader",
+        "baseClassTag": "warpriest",
+        "replaces": [],
+        "alters": [
+          {
+            "featureTag": "class_feature:warpriest:bonus_feats"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_warpriest_cult_leader_sneak_attack",
+            "featureTag": "archetype_feature:warpriest:cult-leader:sneak_attack",
+            "level": 3
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_warpriest_cult_leader_hide_in_plain_sight",
+            "featureTag": "archetype_feature:warpriest:cult-leader:hide_in_plain_sight",
+            "level": 12
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:witch:beast-bonded",
+      "name": "Beast-Bonded",
+      "baseClass": "Witch",
+      "baseClassTag": "witch",
+      "sourceBook": "Ultimate Magic",
+      "stackingNotes": "Replaces hexes at 4th and 8th levels to deepen familiar bond.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:witch:beast-bonded",
+        "label": "Beast-Bonded",
+        "sourceTag": "archetype:witch:beast-bonded",
+        "baseClassTag": "witch",
+        "replaces": [],
+        "alters": [
+          {
+            "featureTag": "class_feature:witch:hexes"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_witch_beast_bonded_enhanced_familiar",
+            "featureTag": "archetype_feature:witch:beast-bonded:enhanced_familiar",
+            "level": 4
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_witch_beast_bonded_transfer_feast",
+            "featureTag": "archetype_feature:witch:beast-bonded:transfer_feast",
+            "level": 8
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_witch_beast_bonded_twin_soul",
+            "featureTag": "archetype_feature:witch:beast-bonded:twin_soul",
+            "level": 10
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:witch:white-haired-witch",
+      "name": "White-Haired Witch",
+      "baseClass": "Witch",
+      "baseClassTag": "witch",
+      "sourceBook": "Ultimate Combat",
+      "stackingNotes": "Replaces hexes with supernatural prehensile hair attacks.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:witch:white-haired-witch",
+        "label": "White-Haired Witch",
+        "sourceTag": "archetype:witch:white-haired-witch",
+        "baseClassTag": "witch",
+        "replaces": [],
+        "alters": [
+          {
+            "featureTag": "class_feature:witch:hexes"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_witch_white_haired_witch_white_hair",
+            "featureTag": "archetype_feature:witch:white-haired-witch:white_hair",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_witch_white_haired_witch_constrict",
+            "featureTag": "archetype_feature:witch:white-haired-witch:constrict",
+            "level": 2
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_witch_white_haired_witch_pull",
+            "featureTag": "archetype_feature:witch:white-haired-witch:pull",
+            "level": 4
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:wizard:arcanamirium-crafter",
+      "name": "Arcanamirium Crafter",
+      "baseClass": "Wizard",
+      "baseClassTag": "wizard",
+      "sourceBook": "Inner Sea Magic",
+      "stackingNotes": "Replaces arcane bond (partially) and bonus feats for crafting focus.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:wizard:arcanamirium-crafter",
+        "label": "Arcanamirium Crafter",
+        "sourceTag": "archetype:wizard:arcanamirium-crafter",
+        "baseClassTag": "wizard",
+        "replaces": [],
+        "alters": [
+          {
+            "featureTag": "class_feature:wizard:bonus_feats"
+          }
+        ],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_wizard_arcanamirium_crafter_metacharge",
+            "featureTag": "archetype_feature:wizard:arcanamirium-crafter:metacharge",
+            "level": 3
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_wizard_arcanamirium_crafter_life_spark",
+            "featureTag": "archetype_feature:wizard:arcanamirium-crafter:life_spark",
+            "level": 7
+          }
+        ]
+      }
+    },
+    {
+      "archetypeId": "archetype:wizard:siege-mage",
+      "name": "Siege Mage",
+      "baseClass": "Wizard",
+      "baseClassTag": "wizard",
+      "sourceBook": "Ultimate Combat",
+      "stackingNotes": "Replaces arcane bond, scribe scroll, and arcane school.",
+      "original_book_verified": false,
+      "rule": {
+        "key": "ArchetypeReplace",
+        "id": "archetype:wizard:siege-mage",
+        "label": "Siege Mage",
+        "sourceTag": "archetype:wizard:siege-mage",
+        "baseClassTag": "wizard",
+        "replaces": [
+          {
+            "featureTag": "class_feature:wizard:arcane_bond"
+          },
+          {
+            "featureTag": "class_feature:wizard:scribe_scroll"
+          },
+          {
+            "featureTag": "class_feature:wizard:arcane_school"
+          }
+        ],
+        "alters": [],
+        "adds": [
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_wizard_siege_mage_siege_engineer",
+            "featureTag": "archetype_feature:wizard:siege-mage:siege_engineer",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_wizard_siege_mage_empower_siege_engine",
+            "featureTag": "archetype_feature:wizard:siege-mage:empower_siege_engine",
+            "level": 1
+          },
+          {
+            "uuid": "Compendium.pf1-next.class-abilities.Item.archetype_feature_wizard_siege_mage_siege_school",
+            "featureTag": "archetype_feature:wizard:siege-mage:siege_school",
+            "level": 1
+          }
+        ]
+      }
     }
   ],
   "ruleOverrides": [
@@ -6573,6 +9014,1696 @@
           "rulesetScope": "paizo_1pp",
           "label": "Combat Expertise (dodge AC)",
           "sourceTag": "feat:combat_expertise"
+        }
+      ]
+    },
+    {
+      "id": "item:metamagic_rod_extend_lesser",
+      "name": "Metamagic Rod, Extend, Lesser",
+      "kind": "item",
+      "pack": "pf1-core/magic-items",
+      "uuid": "Compendium.pf1-next.items.Item.metamagic_rod_extend_lesser",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "rod:metamagic-rod-extend-lesser:toggle",
+          "label": "Metamagic Rod, Extend, Lesser (3/day, up to 3th-level spell)",
+          "sourceTag": "item:metamagic_rod_extend_lesser",
+          "domain": "spell",
+          "option": "self:item-active:metamagic-rod-extend-lesser",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "free",
+          "resourceCost": {
+            "poolTag": "uses:metamagic-rod-extend-lesser",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 537
+          }
+        },
+        {
+          "key": "MetamagicModifier",
+          "id": "rod:metamagic-rod-extend-lesser:metamagic",
+          "label": "Metamagic Rod, Extend, Lesser (max spell lvl 3, 3/day)",
+          "sourceTag": "item:metamagic_rod_extend_lesser",
+          "metamagicId": "extend",
+          "slotLevelAdjust": 0,
+          "spontaneousCastingTime": "unchanged",
+          "effects": {
+            "durationMultiplier": 2
+          },
+          "predicate": [
+            "self:item-active:metamagic-rod-extend-lesser"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 537
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:metamagic_rod_extend",
+      "name": "Metamagic Rod, Extend",
+      "kind": "item",
+      "pack": "pf1-core/magic-items",
+      "uuid": "Compendium.pf1-next.items.Item.metamagic_rod_extend",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "rod:metamagic-rod-extend:toggle",
+          "label": "Metamagic Rod, Extend (3/day, up to 6th-level spell)",
+          "sourceTag": "item:metamagic_rod_extend",
+          "domain": "spell",
+          "option": "self:item-active:metamagic-rod-extend",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "free",
+          "resourceCost": {
+            "poolTag": "uses:metamagic-rod-extend",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 537
+          }
+        },
+        {
+          "key": "MetamagicModifier",
+          "id": "rod:metamagic-rod-extend:metamagic",
+          "label": "Metamagic Rod, Extend (max spell lvl 6, 3/day)",
+          "sourceTag": "item:metamagic_rod_extend",
+          "metamagicId": "extend",
+          "slotLevelAdjust": 0,
+          "spontaneousCastingTime": "unchanged",
+          "effects": {
+            "durationMultiplier": 2
+          },
+          "predicate": [
+            "self:item-active:metamagic-rod-extend"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 537
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:metamagic_rod_extend_greater",
+      "name": "Metamagic Rod, Extend, Greater",
+      "kind": "item",
+      "pack": "pf1-core/magic-items",
+      "uuid": "Compendium.pf1-next.items.Item.metamagic_rod_extend_greater",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "rod:metamagic-rod-extend-greater:toggle",
+          "label": "Metamagic Rod, Extend, Greater (3/day, up to 9th-level spell)",
+          "sourceTag": "item:metamagic_rod_extend_greater",
+          "domain": "spell",
+          "option": "self:item-active:metamagic-rod-extend-greater",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "free",
+          "resourceCost": {
+            "poolTag": "uses:metamagic-rod-extend-greater",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 537
+          }
+        },
+        {
+          "key": "MetamagicModifier",
+          "id": "rod:metamagic-rod-extend-greater:metamagic",
+          "label": "Metamagic Rod, Extend, Greater (max spell lvl 9, 3/day)",
+          "sourceTag": "item:metamagic_rod_extend_greater",
+          "metamagicId": "extend",
+          "slotLevelAdjust": 0,
+          "spontaneousCastingTime": "unchanged",
+          "effects": {
+            "durationMultiplier": 2
+          },
+          "predicate": [
+            "self:item-active:metamagic-rod-extend-greater"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 537
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:metamagic_rod_empower_lesser",
+      "name": "Metamagic Rod, Empower, Lesser",
+      "kind": "item",
+      "pack": "pf1-core/magic-items",
+      "uuid": "Compendium.pf1-next.items.Item.metamagic_rod_empower_lesser",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "rod:metamagic-rod-empower-lesser:toggle",
+          "label": "Metamagic Rod, Empower, Lesser (3/day, up to 3th-level spell)",
+          "sourceTag": "item:metamagic_rod_empower_lesser",
+          "domain": "spell",
+          "option": "self:item-active:metamagic-rod-empower-lesser",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "free",
+          "resourceCost": {
+            "poolTag": "uses:metamagic-rod-empower-lesser",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 537
+          }
+        },
+        {
+          "key": "MetamagicModifier",
+          "id": "rod:metamagic-rod-empower-lesser:metamagic",
+          "label": "Metamagic Rod, Empower, Lesser (max spell lvl 3, 3/day)",
+          "sourceTag": "item:metamagic_rod_empower_lesser",
+          "metamagicId": "empower",
+          "slotLevelAdjust": 0,
+          "spontaneousCastingTime": "unchanged",
+          "effects": {
+            "damageDiceMultiplier": 1.5
+          },
+          "predicate": [
+            "self:item-active:metamagic-rod-empower-lesser"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 537
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:metamagic_rod_empower",
+      "name": "Metamagic Rod, Empower",
+      "kind": "item",
+      "pack": "pf1-core/magic-items",
+      "uuid": "Compendium.pf1-next.items.Item.metamagic_rod_empower",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "rod:metamagic-rod-empower:toggle",
+          "label": "Metamagic Rod, Empower (3/day, up to 6th-level spell)",
+          "sourceTag": "item:metamagic_rod_empower",
+          "domain": "spell",
+          "option": "self:item-active:metamagic-rod-empower",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "free",
+          "resourceCost": {
+            "poolTag": "uses:metamagic-rod-empower",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 537
+          }
+        },
+        {
+          "key": "MetamagicModifier",
+          "id": "rod:metamagic-rod-empower:metamagic",
+          "label": "Metamagic Rod, Empower (max spell lvl 6, 3/day)",
+          "sourceTag": "item:metamagic_rod_empower",
+          "metamagicId": "empower",
+          "slotLevelAdjust": 0,
+          "spontaneousCastingTime": "unchanged",
+          "effects": {
+            "damageDiceMultiplier": 1.5
+          },
+          "predicate": [
+            "self:item-active:metamagic-rod-empower"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 537
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:metamagic_rod_empower_greater",
+      "name": "Metamagic Rod, Empower, Greater",
+      "kind": "item",
+      "pack": "pf1-core/magic-items",
+      "uuid": "Compendium.pf1-next.items.Item.metamagic_rod_empower_greater",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "rod:metamagic-rod-empower-greater:toggle",
+          "label": "Metamagic Rod, Empower, Greater (3/day, up to 9th-level spell)",
+          "sourceTag": "item:metamagic_rod_empower_greater",
+          "domain": "spell",
+          "option": "self:item-active:metamagic-rod-empower-greater",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "free",
+          "resourceCost": {
+            "poolTag": "uses:metamagic-rod-empower-greater",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 537
+          }
+        },
+        {
+          "key": "MetamagicModifier",
+          "id": "rod:metamagic-rod-empower-greater:metamagic",
+          "label": "Metamagic Rod, Empower, Greater (max spell lvl 9, 3/day)",
+          "sourceTag": "item:metamagic_rod_empower_greater",
+          "metamagicId": "empower",
+          "slotLevelAdjust": 0,
+          "spontaneousCastingTime": "unchanged",
+          "effects": {
+            "damageDiceMultiplier": 1.5
+          },
+          "predicate": [
+            "self:item-active:metamagic-rod-empower-greater"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 537
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:metamagic_rod_quicken_lesser",
+      "name": "Metamagic Rod, Quicken, Lesser",
+      "kind": "item",
+      "pack": "pf1-core/magic-items",
+      "uuid": "Compendium.pf1-next.items.Item.metamagic_rod_quicken_lesser",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "rod:metamagic-rod-quicken-lesser:toggle",
+          "label": "Metamagic Rod, Quicken, Lesser (3/day, up to 3th-level spell)",
+          "sourceTag": "item:metamagic_rod_quicken_lesser",
+          "domain": "spell",
+          "option": "self:item-active:metamagic-rod-quicken-lesser",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "free",
+          "resourceCost": {
+            "poolTag": "uses:metamagic-rod-quicken-lesser",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 537
+          }
+        },
+        {
+          "key": "MetamagicModifier",
+          "id": "rod:metamagic-rod-quicken-lesser:metamagic",
+          "label": "Metamagic Rod, Quicken, Lesser (max spell lvl 3, 3/day)",
+          "sourceTag": "item:metamagic_rod_quicken_lesser",
+          "metamagicId": "quicken",
+          "slotLevelAdjust": 0,
+          "spontaneousCastingTime": "swift",
+          "effects": {},
+          "predicate": [
+            "self:item-active:metamagic-rod-quicken-lesser"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 537
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:metamagic_rod_quicken",
+      "name": "Metamagic Rod, Quicken",
+      "kind": "item",
+      "pack": "pf1-core/magic-items",
+      "uuid": "Compendium.pf1-next.items.Item.metamagic_rod_quicken",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "rod:metamagic-rod-quicken:toggle",
+          "label": "Metamagic Rod, Quicken (3/day, up to 6th-level spell)",
+          "sourceTag": "item:metamagic_rod_quicken",
+          "domain": "spell",
+          "option": "self:item-active:metamagic-rod-quicken",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "free",
+          "resourceCost": {
+            "poolTag": "uses:metamagic-rod-quicken",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 537
+          }
+        },
+        {
+          "key": "MetamagicModifier",
+          "id": "rod:metamagic-rod-quicken:metamagic",
+          "label": "Metamagic Rod, Quicken (max spell lvl 6, 3/day)",
+          "sourceTag": "item:metamagic_rod_quicken",
+          "metamagicId": "quicken",
+          "slotLevelAdjust": 0,
+          "spontaneousCastingTime": "swift",
+          "effects": {},
+          "predicate": [
+            "self:item-active:metamagic-rod-quicken"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 537
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:metamagic_rod_quicken_greater",
+      "name": "Metamagic Rod, Quicken, Greater",
+      "kind": "item",
+      "pack": "pf1-core/magic-items",
+      "uuid": "Compendium.pf1-next.items.Item.metamagic_rod_quicken_greater",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "rod:metamagic-rod-quicken-greater:toggle",
+          "label": "Metamagic Rod, Quicken, Greater (3/day, up to 9th-level spell)",
+          "sourceTag": "item:metamagic_rod_quicken_greater",
+          "domain": "spell",
+          "option": "self:item-active:metamagic-rod-quicken-greater",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "free",
+          "resourceCost": {
+            "poolTag": "uses:metamagic-rod-quicken-greater",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 537
+          }
+        },
+        {
+          "key": "MetamagicModifier",
+          "id": "rod:metamagic-rod-quicken-greater:metamagic",
+          "label": "Metamagic Rod, Quicken, Greater (max spell lvl 9, 3/day)",
+          "sourceTag": "item:metamagic_rod_quicken_greater",
+          "metamagicId": "quicken",
+          "slotLevelAdjust": 0,
+          "spontaneousCastingTime": "swift",
+          "effects": {},
+          "predicate": [
+            "self:item-active:metamagic-rod-quicken-greater"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 537
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:metamagic_rod_maximize_lesser",
+      "name": "Metamagic Rod, Maximize, Lesser",
+      "kind": "item",
+      "pack": "pf1-core/magic-items",
+      "uuid": "Compendium.pf1-next.items.Item.metamagic_rod_maximize_lesser",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "rod:metamagic-rod-maximize-lesser:toggle",
+          "label": "Metamagic Rod, Maximize, Lesser (3/day, up to 3th-level spell)",
+          "sourceTag": "item:metamagic_rod_maximize_lesser",
+          "domain": "spell",
+          "option": "self:item-active:metamagic-rod-maximize-lesser",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "free",
+          "resourceCost": {
+            "poolTag": "uses:metamagic-rod-maximize-lesser",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 537
+          }
+        },
+        {
+          "key": "MetamagicModifier",
+          "id": "rod:metamagic-rod-maximize-lesser:metamagic",
+          "label": "Metamagic Rod, Maximize, Lesser (max spell lvl 3, 3/day)",
+          "sourceTag": "item:metamagic_rod_maximize_lesser",
+          "metamagicId": "maximize",
+          "slotLevelAdjust": 0,
+          "spontaneousCastingTime": "unchanged",
+          "effects": {
+            "maximizeVariableDice": true
+          },
+          "predicate": [
+            "self:item-active:metamagic-rod-maximize-lesser"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 537
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:metamagic_rod_maximize",
+      "name": "Metamagic Rod, Maximize",
+      "kind": "item",
+      "pack": "pf1-core/magic-items",
+      "uuid": "Compendium.pf1-next.items.Item.metamagic_rod_maximize",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "rod:metamagic-rod-maximize:toggle",
+          "label": "Metamagic Rod, Maximize (3/day, up to 6th-level spell)",
+          "sourceTag": "item:metamagic_rod_maximize",
+          "domain": "spell",
+          "option": "self:item-active:metamagic-rod-maximize",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "free",
+          "resourceCost": {
+            "poolTag": "uses:metamagic-rod-maximize",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 537
+          }
+        },
+        {
+          "key": "MetamagicModifier",
+          "id": "rod:metamagic-rod-maximize:metamagic",
+          "label": "Metamagic Rod, Maximize (max spell lvl 6, 3/day)",
+          "sourceTag": "item:metamagic_rod_maximize",
+          "metamagicId": "maximize",
+          "slotLevelAdjust": 0,
+          "spontaneousCastingTime": "unchanged",
+          "effects": {
+            "maximizeVariableDice": true
+          },
+          "predicate": [
+            "self:item-active:metamagic-rod-maximize"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 537
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:metamagic_rod_maximize_greater",
+      "name": "Metamagic Rod, Maximize, Greater",
+      "kind": "item",
+      "pack": "pf1-core/magic-items",
+      "uuid": "Compendium.pf1-next.items.Item.metamagic_rod_maximize_greater",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "rod:metamagic-rod-maximize-greater:toggle",
+          "label": "Metamagic Rod, Maximize, Greater (3/day, up to 9th-level spell)",
+          "sourceTag": "item:metamagic_rod_maximize_greater",
+          "domain": "spell",
+          "option": "self:item-active:metamagic-rod-maximize-greater",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "free",
+          "resourceCost": {
+            "poolTag": "uses:metamagic-rod-maximize-greater",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 537
+          }
+        },
+        {
+          "key": "MetamagicModifier",
+          "id": "rod:metamagic-rod-maximize-greater:metamagic",
+          "label": "Metamagic Rod, Maximize, Greater (max spell lvl 9, 3/day)",
+          "sourceTag": "item:metamagic_rod_maximize_greater",
+          "metamagicId": "maximize",
+          "slotLevelAdjust": 0,
+          "spontaneousCastingTime": "unchanged",
+          "effects": {
+            "maximizeVariableDice": true
+          },
+          "predicate": [
+            "self:item-active:metamagic-rod-maximize-greater"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 537
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:metamagic_rod_persistent_lesser",
+      "name": "Metamagic Rod, Persistent, Lesser",
+      "kind": "item",
+      "pack": "pf1-core/magic-items",
+      "uuid": "Compendium.pf1-next.items.Item.metamagic_rod_persistent_lesser",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "rod:metamagic-rod-persistent-lesser:toggle",
+          "label": "Metamagic Rod, Persistent, Lesser (3/day, up to 3th-level spell)",
+          "sourceTag": "item:metamagic_rod_persistent_lesser",
+          "domain": "spell",
+          "option": "self:item-active:metamagic-rod-persistent-lesser",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "free",
+          "resourceCost": {
+            "poolTag": "uses:metamagic-rod-persistent-lesser",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Ultimate Equipment",
+            "originalBookVerified": false,
+            "page": 191
+          }
+        },
+        {
+          "key": "MetamagicModifier",
+          "id": "rod:metamagic-rod-persistent-lesser:metamagic",
+          "label": "Metamagic Rod, Persistent, Lesser (max spell lvl 3, 3/day)",
+          "sourceTag": "item:metamagic_rod_persistent_lesser",
+          "metamagicId": "persistent",
+          "slotLevelAdjust": 0,
+          "spontaneousCastingTime": "unchanged",
+          "effects": {
+            "saveRerollOnPass": true
+          },
+          "predicate": [
+            "self:item-active:metamagic-rod-persistent-lesser"
+          ],
+          "citation": {
+            "book": "Ultimate Equipment",
+            "originalBookVerified": false,
+            "page": 191
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:metamagic_rod_persistent",
+      "name": "Metamagic Rod, Persistent",
+      "kind": "item",
+      "pack": "pf1-core/magic-items",
+      "uuid": "Compendium.pf1-next.items.Item.metamagic_rod_persistent",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "rod:metamagic-rod-persistent:toggle",
+          "label": "Metamagic Rod, Persistent (3/day, up to 6th-level spell)",
+          "sourceTag": "item:metamagic_rod_persistent",
+          "domain": "spell",
+          "option": "self:item-active:metamagic-rod-persistent",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "free",
+          "resourceCost": {
+            "poolTag": "uses:metamagic-rod-persistent",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Ultimate Equipment",
+            "originalBookVerified": false,
+            "page": 191
+          }
+        },
+        {
+          "key": "MetamagicModifier",
+          "id": "rod:metamagic-rod-persistent:metamagic",
+          "label": "Metamagic Rod, Persistent (max spell lvl 6, 3/day)",
+          "sourceTag": "item:metamagic_rod_persistent",
+          "metamagicId": "persistent",
+          "slotLevelAdjust": 0,
+          "spontaneousCastingTime": "unchanged",
+          "effects": {
+            "saveRerollOnPass": true
+          },
+          "predicate": [
+            "self:item-active:metamagic-rod-persistent"
+          ],
+          "citation": {
+            "book": "Ultimate Equipment",
+            "originalBookVerified": false,
+            "page": 191
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:metamagic_rod_persistent_greater",
+      "name": "Metamagic Rod, Persistent, Greater",
+      "kind": "item",
+      "pack": "pf1-core/magic-items",
+      "uuid": "Compendium.pf1-next.items.Item.metamagic_rod_persistent_greater",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "rod:metamagic-rod-persistent-greater:toggle",
+          "label": "Metamagic Rod, Persistent, Greater (3/day, up to 9th-level spell)",
+          "sourceTag": "item:metamagic_rod_persistent_greater",
+          "domain": "spell",
+          "option": "self:item-active:metamagic-rod-persistent-greater",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "free",
+          "resourceCost": {
+            "poolTag": "uses:metamagic-rod-persistent-greater",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Ultimate Equipment",
+            "originalBookVerified": false,
+            "page": 191
+          }
+        },
+        {
+          "key": "MetamagicModifier",
+          "id": "rod:metamagic-rod-persistent-greater:metamagic",
+          "label": "Metamagic Rod, Persistent, Greater (max spell lvl 9, 3/day)",
+          "sourceTag": "item:metamagic_rod_persistent_greater",
+          "metamagicId": "persistent",
+          "slotLevelAdjust": 0,
+          "spontaneousCastingTime": "unchanged",
+          "effects": {
+            "saveRerollOnPass": true
+          },
+          "predicate": [
+            "self:item-active:metamagic-rod-persistent-greater"
+          ],
+          "citation": {
+            "book": "Ultimate Equipment",
+            "originalBookVerified": false,
+            "page": 191
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:pearl_of_power_1st_level_spell",
+      "name": "Pearl of Power, 1st Level Spell",
+      "kind": "item",
+      "pack": "pf1-content/pf-wondrous",
+      "uuid": "Compendium.pf1-next.items.Item.pearl-of-power-1st-level-spell",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "pearl-of-power-1st-level-spell:recall",
+          "label": "Recall 1st-level prepared spell (1/day)",
+          "sourceTag": "item:pearl_of_power_1st_level_spell",
+          "domain": "spell",
+          "option": "self:item-active:pearl-of-power-1st-level-spell",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": {
+            "poolTag": "uses:pearl-of-power-1st-level-spell",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 523
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:pearl_of_power_2nd_level_spell",
+      "name": "Pearl of Power, 2nd Level Spell",
+      "kind": "item",
+      "pack": "pf1-content/pf-wondrous",
+      "uuid": "Compendium.pf1-next.items.Item.pearl-of-power-2nd-level-spell",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "pearl-of-power-2nd-level-spell:recall",
+          "label": "Recall 2nd-level prepared spell (1/day)",
+          "sourceTag": "item:pearl_of_power_2nd_level_spell",
+          "domain": "spell",
+          "option": "self:item-active:pearl-of-power-2nd-level-spell",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": {
+            "poolTag": "uses:pearl-of-power-2nd-level-spell",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 523
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:pearl_of_power_3rd_level_spell",
+      "name": "Pearl of Power, 3rd Level Spell",
+      "kind": "item",
+      "pack": "pf1-content/pf-wondrous",
+      "uuid": "Compendium.pf1-next.items.Item.pearl-of-power-3rd-level-spell",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "pearl-of-power-3rd-level-spell:recall",
+          "label": "Recall 3rd-level prepared spell (1/day)",
+          "sourceTag": "item:pearl_of_power_3rd_level_spell",
+          "domain": "spell",
+          "option": "self:item-active:pearl-of-power-3rd-level-spell",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": {
+            "poolTag": "uses:pearl-of-power-3rd-level-spell",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 523
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:pearl_of_power_4th_level_spell",
+      "name": "Pearl of Power, 4th Level Spell",
+      "kind": "item",
+      "pack": "pf1-content/pf-wondrous",
+      "uuid": "Compendium.pf1-next.items.Item.pearl-of-power-4th-level-spell",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "pearl-of-power-4th-level-spell:recall",
+          "label": "Recall 4th-level prepared spell (1/day)",
+          "sourceTag": "item:pearl_of_power_4th_level_spell",
+          "domain": "spell",
+          "option": "self:item-active:pearl-of-power-4th-level-spell",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": {
+            "poolTag": "uses:pearl-of-power-4th-level-spell",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 523
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:pearl_of_power_5th_level_spell",
+      "name": "Pearl of Power, 5th Level Spell",
+      "kind": "item",
+      "pack": "pf1-content/pf-wondrous",
+      "uuid": "Compendium.pf1-next.items.Item.pearl-of-power-5th-level-spell",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "pearl-of-power-5th-level-spell:recall",
+          "label": "Recall 5th-level prepared spell (1/day)",
+          "sourceTag": "item:pearl_of_power_5th_level_spell",
+          "domain": "spell",
+          "option": "self:item-active:pearl-of-power-5th-level-spell",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": {
+            "poolTag": "uses:pearl-of-power-5th-level-spell",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 523
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:pearl_of_power_6th_level_spell",
+      "name": "Pearl of Power, 6th Level Spell",
+      "kind": "item",
+      "pack": "pf1-content/pf-wondrous",
+      "uuid": "Compendium.pf1-next.items.Item.pearl-of-power-6th-level-spell",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "pearl-of-power-6th-level-spell:recall",
+          "label": "Recall 6th-level prepared spell (1/day)",
+          "sourceTag": "item:pearl_of_power_6th_level_spell",
+          "domain": "spell",
+          "option": "self:item-active:pearl-of-power-6th-level-spell",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": {
+            "poolTag": "uses:pearl-of-power-6th-level-spell",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 523
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:pearl_of_power_7th_level_spell",
+      "name": "Pearl of Power, 7th Level Spell",
+      "kind": "item",
+      "pack": "pf1-content/pf-wondrous",
+      "uuid": "Compendium.pf1-next.items.Item.pearl-of-power-7th-level-spell",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "pearl-of-power-7th-level-spell:recall",
+          "label": "Recall 7th-level prepared spell (1/day)",
+          "sourceTag": "item:pearl_of_power_7th_level_spell",
+          "domain": "spell",
+          "option": "self:item-active:pearl-of-power-7th-level-spell",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": {
+            "poolTag": "uses:pearl-of-power-7th-level-spell",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 523
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:pearl_of_power_8th_level_spell",
+      "name": "Pearl of Power, 8th Level Spell",
+      "kind": "item",
+      "pack": "pf1-content/pf-wondrous",
+      "uuid": "Compendium.pf1-next.items.Item.pearl-of-power-8th-level-spell",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "pearl-of-power-8th-level-spell:recall",
+          "label": "Recall 8th-level prepared spell (1/day)",
+          "sourceTag": "item:pearl_of_power_8th_level_spell",
+          "domain": "spell",
+          "option": "self:item-active:pearl-of-power-8th-level-spell",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": {
+            "poolTag": "uses:pearl-of-power-8th-level-spell",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 523
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:pearl_of_power_9th_level_spell",
+      "name": "Pearl of Power, 9th Level Spell",
+      "kind": "item",
+      "pack": "pf1-content/pf-wondrous",
+      "uuid": "Compendium.pf1-next.items.Item.pearl-of-power-9th-level-spell",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "pearl-of-power-9th-level-spell:recall",
+          "label": "Recall 9th-level prepared spell (1/day)",
+          "sourceTag": "item:pearl_of_power_9th_level_spell",
+          "domain": "spell",
+          "option": "self:item-active:pearl-of-power-9th-level-spell",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": {
+            "poolTag": "uses:pearl-of-power-9th-level-spell",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 523
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:dusty_rose_prism_ioun_stone_cracked",
+      "name": "Dusty Rose Prism Ioun Stone, cracked",
+      "kind": "item",
+      "pack": "pf1-core/magic-items",
+      "uuid": "Compendium.pf1-next.items.Item.X3XW4U4eO5UbfzNc",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "item:cracked-dusty-rose:init",
+          "label": "Cracked Dusty Rose Prism (+1 competence initiative)",
+          "sourceTag": "item:dusty_rose_prism_ioun_stone_cracked",
+          "selector": "init",
+          "value": 1,
+          "bonusType": "competence",
+          "citation": {
+            "book": "Seekers of Secrets",
+            "originalBookVerified": false,
+            "page": 51
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:sash_of_the_war_champion",
+      "name": "Sash of the War Champion",
+      "kind": "item",
+      "pack": "pf1-core/magic-items",
+      "uuid": "Compendium.pf1-next.items.Item.sash_of_the_war_champion",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "item:sash-war-champ:active",
+          "label": "Sash of the War Champion (+4 effective fighter level for Armor Training & Bravery)",
+          "sourceTag": "item:sash_of_the_war_champion",
+          "domain": "class-feature",
+          "option": "self:item:sash-of-the-war-champion",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "originalBookVerified": false,
+            "page": 309
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "item:sash-war-champ:bravery-will",
+          "label": "Sash of the War Champion (+1 effective Bravery vs fear)",
+          "sourceTag": "item:sash_of_the_war_champion",
+          "selector": "will",
+          "value": 1,
+          "bonusType": "untyped",
+          "predicate": [
+            "save:fear",
+            {
+              "gte": [
+                "class:fighter:level",
+                2
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "originalBookVerified": false,
+            "page": 309
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:bane_baldric",
+      "name": "Bane Baldric",
+      "kind": "item",
+      "pack": "pf1-core/magic-items",
+      "uuid": "Compendium.pf1-next.items.Item.bane_baldric",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "item:bane-baldric:active",
+          "label": "Bane Baldric (+5 effective inquisitor level for Bane)",
+          "sourceTag": "item:bane_baldric",
+          "domain": "class-feature",
+          "option": "self:item:bane-baldric",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Ultimate Equipment",
+            "originalBookVerified": false,
+            "page": 200
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:celestial_armor",
+      "name": "Celestial Armor",
+      "kind": "item",
+      "pack": "pf1-core/magic-items",
+      "uuid": "Compendium.pf1-next.items.Item.celestial_armor",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "item:celestial-armor:ac-base",
+          "label": "Celestial Armor (+6 chainmail armor bonus)",
+          "sourceTag": "item:celestial_armor",
+          "selector": "ac",
+          "value": 6,
+          "bonusType": "armor",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 462,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "item:celestial-armor:ac-enh",
+          "label": "Celestial Armor (+3 armor enhancement bonus)",
+          "sourceTag": "item:celestial_armor",
+          "selector": "ac",
+          "value": 3,
+          "bonusType": "armorEnhancement",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 462,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "RollOption",
+          "id": "item:celestial-armor:fly",
+          "label": "Celestial Armor (Fly 1/day, CL 5)",
+          "sourceTag": "item:celestial_armor",
+          "domain": "spell",
+          "option": "self:item-active:celestial-armor-fly",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "resourceCost": {
+            "poolTag": "uses:celestial-armor-fly",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 464
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:robe_of_arcane_heritage",
+      "name": "Robe of Arcane Heritage",
+      "kind": "item",
+      "pack": "pf1-core/magic-items",
+      "uuid": "Compendium.pf1-next.items.Item.robe_of_arcane_heritage",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "item:robe-arcane-heritage:active",
+          "label": "Robe of Arcane Heritage (+4 effective sorcerer level for bloodline powers)",
+          "sourceTag": "item:robe_of_arcane_heritage",
+          "domain": "class-feature",
+          "option": "self:item:robe-of-arcane-heritage",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "originalBookVerified": false,
+            "page": 308
+          }
+        }
+      ]
+    },
+    {
+      "id": "item:druids_vestment",
+      "name": "Druid's Vestment",
+      "kind": "item",
+      "pack": "pf1-core/magic-items",
+      "uuid": "Compendium.pf1-next.items.Item.druids_vestment",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "item:druids-vestment:active",
+          "label": "Druid's Vestment (+1 Wild Shape/day)",
+          "sourceTag": "item:druids_vestment",
+          "domain": "class-feature",
+          "option": "self:item:druids-vestment",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "originalBookVerified": false,
+            "page": 509
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:fate_s_favored",
+      "name": "Fate's Favored",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_fate_s_favored",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:fates-favored:active",
+          "label": "Fate's Favored (+1 to all luck bonuses)",
+          "sourceTag": "trait:fate_s_favored",
+          "domain": "all",
+          "option": "self:trait:fates-favored",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Ultimate Campaign",
+            "originalBookVerified": false,
+            "page": 55
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:blessed_touch",
+      "name": "Blessed Touch",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_blessed_touch",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "trait:blessed-touch:healing",
+          "label": "Blessed Touch (+1 HP healed with lay on hands/channel/cure spells)",
+          "sourceTag": "trait:blessed_touch",
+          "selector": "healing",
+          "value": 1,
+          "bonusType": "trait",
+          "citation": {
+            "book": "Ultimate Campaign",
+            "originalBookVerified": false,
+            "page": 55
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:focused_burn",
+      "name": "Focused Burn",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_focused_burn",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:focused-burn:active",
+          "label": "Focused Burn (+1 damage/attack with kinetic blast while accepting burn)",
+          "sourceTag": "trait:focused_burn",
+          "domain": "combat",
+          "option": "self:trait:focused-burn",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Occult Adventures",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:gifted_adept",
+      "name": "Gifted Adept",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_gifted_adept",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ChoiceSet",
+          "id": "trait:gifted-adept:choice",
+          "label": "Gifted Adept (Chosen Spell)",
+          "sourceTag": "trait:gifted_adept",
+          "flag": "giftedAdeptSpell",
+          "prompt": "Choose one spell (+1 caster level):",
+          "choices": [
+            {
+              "value": "selected_spell",
+              "label": "Chosen Spell"
+            }
+          ],
+          "citation": {
+            "book": "Ultimate Campaign",
+            "originalBookVerified": false,
+            "page": 57
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "trait:gifted-adept:cl",
+          "label": "Gifted Adept (+1 CL for chosen spell)",
+          "sourceTag": "trait:gifted_adept",
+          "selector": "caster-level",
+          "value": 1,
+          "bonusType": "trait",
+          "predicate": [
+            "spell:gifted-adept-chosen"
+          ],
+          "citation": {
+            "book": "Ultimate Campaign",
+            "originalBookVerified": false,
+            "page": 57
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:magical_knack",
+      "name": "Magical Knack",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_magical_knack",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:magical-knack:active",
+          "label": "Magical Knack (+2 CL for one class, capped at total HD)",
+          "sourceTag": "trait:magical_knack",
+          "domain": "spell",
+          "option": "self:trait:magical-knack",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Ultimate Campaign",
+            "originalBookVerified": false,
+            "page": 57
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:two_world_magic",
+      "name": "Two-World Magic",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_two_world_magic",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:two-world-magic:active",
+          "label": "Two-World Magic (Add one 0-level spell from another list)",
+          "sourceTag": "trait:two_world_magic",
+          "domain": "spell",
+          "option": "self:trait:two-world-magic",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Sargava, the Lost Colony",
+            "originalBookVerified": false,
+            "page": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:blade_of_the_society",
+      "name": "Blade of the Society",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_blade_of_the_society",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "trait:blade-of-the-society:sneak-dmg",
+          "label": "Blade of the Society (+1 trait bonus to sneak attack damage)",
+          "sourceTag": "trait:blade_of_the_society",
+          "selector": "damage",
+          "value": 1,
+          "bonusType": "trait",
+          "predicate": [
+            "attack:sneak-attack"
+          ],
+          "citation": {
+            "book": "Pathfinder Society Field Guide",
+            "originalBookVerified": false,
+            "page": 42
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:arodenite_sword_training",
+      "name": "Arodenite Sword Training",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_arodenite_sword_training",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:arodenite-sword-training:prof",
+          "label": "Arodenite Sword Training (Proficient with longswords and greatswords)",
+          "sourceTag": "trait:arodenite_sword_training",
+          "domain": "proficiency",
+          "option": "self:proficiency:longsword-greatsword",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Inner Sea Combat",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:careful_combatant",
+      "name": "Careful Combatant",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_careful_combatant",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:careful-combatant:active",
+          "label": "Careful Combatant (First square of withdraw does not provoke)",
+          "sourceTag": "trait:careful_combatant",
+          "domain": "combat",
+          "option": "self:trait:careful-combatant",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Champions of Purity",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:distance_aptitude",
+      "name": "Distance Aptitude",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_distance_aptitude",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "trait:distance-aptitude:active",
+          "label": "Distance Aptitude (+10 ft range increment with chosen ranged weapon)",
+          "sourceTag": "trait:distance_aptitude",
+          "domain": "combat",
+          "option": "self:trait:distance-aptitude",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Inner Sea Primer",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:domineering",
+      "name": "Domineering",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_domineering",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "trait:domineering:dc",
+          "label": "Domineering (+1 trait DC on chosen enchantment spell)",
+          "sourceTag": "trait:domineering",
+          "selector": "spell-dc",
+          "value": 1,
+          "bonusType": "trait",
+          "predicate": [
+            "spell:domineering-chosen"
+          ],
+          "citation": {
+            "book": "Cheliax, Empire of Devils",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:monster_challenger",
+      "name": "Monster Challenger",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_monster_challenger",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "trait:monster-challenger:intimidate",
+          "label": "Monster Challenger (+2 trait Intimidate vs non-humanoids)",
+          "sourceTag": "trait:monster_challenger",
+          "selector": "skill:int",
+          "value": 2,
+          "bonusType": "trait",
+          "predicate": [
+            "target:non-humanoid"
+          ],
+          "citation": {
+            "book": "Pathfinder Society Primer",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:outsider_ties",
+      "name": "Outsider Ties",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_outsider_ties",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "trait:outsider-ties:kn-planes",
+          "label": "Outsider Ties (+1 trait Knowledge (planes))",
+          "sourceTag": "trait:outsider_ties",
+          "selector": "skill:knowledge.planes",
+          "value": 1,
+          "bonusType": "trait",
+          "citation": {
+            "book": "Qadira, Gateway to the East",
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "trait:overwhelming_beauty",
+      "name": "Overwhelming Beauty",
+      "kind": "feat",
+      "pack": "pf1-content/pf-traits",
+      "uuid": "Compendium.pf1-next.feats.Item.trait_overwhelming_beauty",
+      "wasProseOnly": true,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "trait:overwhelming-beauty:diplomacy",
+          "label": "Overwhelming Beauty (+1 trait Diplomacy)",
+          "sourceTag": "trait:overwhelming_beauty",
+          "selector": "skill:dip",
+          "value": 1,
+          "bonusType": "trait",
+          "citation": {
+            "book": "Blood of the Night",
+            "originalBookVerified": false
+          }
         }
       ]
     }

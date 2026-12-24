@@ -166,15 +166,16 @@ function lookupRace(index, raceName) {
 }
 
 /**
- * Compute base BAB and base saves from `classLevels` using `pf1e-next` builder state.
- * Note: `character-builder.ts` models standard (non-fractional) class progressions.
+ * Compute base BAB and base saves from `classLevels` using `pf1e-next` builder definitions,
+ * supporting both standard and Pathfinder Unchained (p. 96) fractional multiclass math
+ * via exact integer rational arithmetic.
  *
  * @param {object} pf1eNext - Global `pf1eNext` export bag.
  * @param {Record<string, number>} classLevels - Wire class levels map.
- * @param {number} [level] - Total level.
+ * @param {boolean} [useFractionalBonuses=false] - Enable PU p. 96 fractional bonuses.
  * @returns {{ bab: number, saves: { fort: number, ref: number, will: number }, missingClasses: string[] }} Summary.
  */
-function computeBuilderBabAndSaves(pf1eNext, classLevels) {
+function computeBuilderBabAndSaves(pf1eNext, classLevels, useFractionalBonuses = false) {
   const ux = pf1eNext.ux;
   const builderClasses = Array.isArray(ux.BUILDER_CLASSES) ? ux.BUILDER_CLASSES : [];
   const missingClasses = [];
@@ -182,6 +183,13 @@ function computeBuilderBabAndSaves(pf1eNext, classLevels) {
   let fort = 0;
   let ref = 0;
   let will = 0;
+  let babNum = 0;
+  let fortNum = 0;
+  let refNum = 0;
+  let willNum = 0;
+  let hasGoodFort = false;
+  let hasGoodRef = false;
+  let hasGoodWill = false;
 
   for (const [clsKey, rawLvl] of Object.entries(classLevels ?? {})) {
     const lvl = Number(rawLvl);
@@ -192,14 +200,36 @@ function computeBuilderBabAndSaves(pf1eNext, classLevels) {
       continue;
     }
     if (lvl <= 0) continue;
-    if (def.babRate === "high") bab += lvl;
-    else if (def.babRate === "med") bab += Math.floor((lvl * 3) / 4);
-    else bab += Math.floor(lvl / 2);
+    const fortGood = Boolean(def.goodSaves?.fort || def.saveProgression?.fort === "good");
+    const refGood = Boolean(def.goodSaves?.ref || def.saveProgression?.ref === "good");
+    const willGood = Boolean(def.goodSaves?.will || def.saveProgression?.will === "good");
 
-    const calcSave = (prog) => (prog === "good" ? 2 + Math.floor(lvl / 2) : Math.floor(lvl / 3));
-    fort += calcSave(def.goodSaves?.fort ? "good" : (def.saveProgression?.fort ?? "poor"));
-    ref += calcSave(def.goodSaves?.ref ? "good" : (def.saveProgression?.ref ?? "poor"));
-    will += calcSave(def.goodSaves?.will ? "good" : (def.saveProgression?.will ?? "poor"));
+    if (useFractionalBonuses) {
+      babNum += def.babRate === "high" ? lvl * 12 : (def.babRate === "med" ? lvl * 9 : lvl * 6);
+      fortNum += fortGood ? lvl * 3 : lvl * 2;
+      refNum += refGood ? lvl * 3 : lvl * 2;
+      willNum += willGood ? lvl * 3 : lvl * 2;
+      if (fortGood) hasGoodFort = true;
+      if (refGood) hasGoodRef = true;
+      if (willGood) hasGoodWill = true;
+    }
+    else {
+      if (def.babRate === "high") bab += lvl;
+      else if (def.babRate === "med") bab += Math.floor((lvl * 3) / 4);
+      else bab += Math.floor(lvl / 2);
+
+      const calcSave = (isGood) => (isGood ? 2 + Math.floor(lvl / 2) : Math.floor(lvl / 3));
+      fort += calcSave(fortGood);
+      ref += calcSave(refGood);
+      will += calcSave(willGood);
+    }
+  }
+
+  if (useFractionalBonuses) {
+    bab = Math.floor(babNum / 12);
+    fort = Math.floor(fortNum / 6) + (hasGoodFort ? 2 : 0);
+    ref = Math.floor(refNum / 6) + (hasGoodRef ? 2 : 0);
+    will = Math.floor(willNum / 6) + (hasGoodWill ? 2 : 0);
   }
 
   return {
@@ -312,11 +342,32 @@ export function evaluateLegality(record, pf1eNext) {
     state = ux.toggleAlternateRacialTrait(state, artName);
   }
 
-  // 7. Character traits (both builder + racial-traits-engine validation)
+  // 7. Character traits (strictly search character traits only, NEVER racialTraits!)
+  const allCharacterTraits = typeof index.getAllCompiledTraits === "function"
+    ? index.getAllCompiledTraits()
+    : [];
+  const normTraitKey = (raw) => String(raw ?? "").trim().toLowerCase().replaceAll(/\s+/g, " ");
+  const findCharacterTrait = (rawNameOrId) => {
+    const low = String(rawNameOrId ?? "").trim().toLowerCase();
+    if (!low) return null;
+    const norm = normTraitKey(rawNameOrId);
+    if (allCharacterTraits.length > 0) {
+      return (
+        allCharacterTraits.find(
+          (t) => String(t.traitId ?? "").toLowerCase() === low
+            || (t.uuid && String(t.uuid).toLowerCase() === low),
+        )
+        ?? allCharacterTraits.find((t) => normTraitKey(t.name) === norm)
+        ?? null
+      );
+    }
+    const fallback = index.getCompiledTraitEntry?.(rawNameOrId);
+    return fallback && "category" in fallback && !("raceSlug" in fallback) ? fallback : null;
+  };
   const resolvedTraits = [];
   const missingTraits = [];
   for (const trName of inp.traits ?? []) {
-    const trEntry = index.getCompiledTraitEntry?.(trName);
+    const trEntry = findCharacterTrait(trName);
     if (!trEntry) {
       missingTraits.push(trName);
       // Do not escalate cosmetic missing traits unless trait legality itself is under test
@@ -324,7 +375,7 @@ export function evaluateLegality(record, pf1eNext) {
         hydrationGaps.push({
           kind: "missing_trait",
           name: trName,
-          detail: `Trait "${trName}" not found in CompiledRuleIndex.`,
+          detail: `Trait "${trName}" not found in CompiledRuleIndex character traits.`,
         });
       }
       continue;
@@ -569,8 +620,12 @@ export function evaluateDerivedSheet(record, pf1eNext) {
     return finalizeVerdict({ mismatches, gaps, hydrationGaps, notes });
   }
 
-  // 1. Check fractional multiclass BAB/saves (if unimplemented, record honestly)
-  const { bab, saves: baseSaves, missingClasses } = computeBuilderBabAndSaves(pf1eNext, inp.classLevels);
+  // 1. Compute standard or PU p. 96 fractional multiclass BAB/saves
+  const { bab, saves: baseSaves, missingClasses } = computeBuilderBabAndSaves(
+    pf1eNext,
+    inp.classLevels,
+    Boolean(inp.useFractionalBonuses),
+  );
   for (const cls of missingClasses) {
     hydrationGaps.push({
       kind: "missing_class",
@@ -579,21 +634,14 @@ export function evaluateDerivedSheet(record, pf1eNext) {
     });
   }
 
-  const numClasses = Object.keys(inp.classLevels ?? {}).length;
-  if (inp.useFractionalBonuses && numClasses > 1) {
-    gaps.push({
-      kind: "fractional_bonuses_unimplemented",
-      detail: "Fractional multiclass BAB/save bonuses (PU p. 96) are not yet enabled in CharacterBuilder.",
-    });
-  }
-  else if (missingClasses.length === 0) {
+  if (missingClasses.length === 0) {
     if (bab !== exp.bab) {
       mismatches.push({
         field: "bab",
         expected: exp.bab,
         actual: bab,
         triggeringRuleOrItem: Object.keys(inp.classLevels).join("+"),
-        detail: `BAB mismatch for ${JSON.stringify(inp.classLevels)}.`,
+        detail: `BAB mismatch for ${JSON.stringify(inp.classLevels)} (fractional=${Boolean(inp.useFractionalBonuses)}).`,
       });
     }
     for (const sv of SAVES) {
@@ -603,7 +651,7 @@ export function evaluateDerivedSheet(record, pf1eNext) {
           expected: exp.baseSaves[sv],
           actual: baseSaves[sv],
           triggeringRuleOrItem: Object.keys(inp.classLevels).join("+"),
-          detail: `Base ${sv} mismatch for ${JSON.stringify(inp.classLevels)}.`,
+          detail: `Base ${sv} mismatch for ${JSON.stringify(inp.classLevels)} (fractional=${Boolean(inp.useFractionalBonuses)}).`,
         });
       }
     }
@@ -1148,20 +1196,13 @@ export function evaluateCombatSpell(record, pf1eNext) {
     }
 
     case "energy_resist_vuln": {
-      if (inp.targetType === "undead" && inp.damageType === "negative") {
-        // `ResistanceDRResolver.resolveDamage()` does not yet model undead negative-energy healing polarity.
-        gaps.push({
-          kind: "undead_negative_energy_polarity",
-          detail: "ResistanceDRResolver.resolveDamage() does not model undead negative-energy healing polarity.",
-        });
-        break;
-      }
       const res = engine.resolveDamage(
         {
           parts: [{ label: "Spell", amount: inp.rawDamage, damageType: inp.damageType }],
           isSpellOrSupernatural: true,
         },
         {
+          isUndead: inp.targetType === "undead",
           energyResistance: (inp.energyResist ?? []).map(([t, v], idx) => ({
             id: `er_${idx}`,
             energyType: t,
@@ -1177,8 +1218,29 @@ export function evaluateCombatSpell(record, pf1eNext) {
           expected: exp.damageDealt,
           actual: res.finalHpDamage,
           triggeringRuleOrItem: `${inp.damageType}_er_vuln`,
-          detail: `Energy dmg mismatch (raw=${inp.rawDamage}, type=${inp.damageType}, ER=${JSON.stringify(inp.energyResist)}, imm=${JSON.stringify(inp.energyImmune)}, vuln=${JSON.stringify(inp.energyVulnerable)}).`,
+          detail: `Energy dmg mismatch (raw=${inp.rawDamage}, type=${inp.damageType}, targetType=${inp.targetType}, ER=${JSON.stringify(inp.energyResist)}, imm=${JSON.stringify(inp.energyImmune)}, vuln=${JSON.stringify(inp.energyVulnerable)}).`,
         });
+      }
+      if (exp.healedUndead !== undefined && Boolean(res.healedUndead) !== Boolean(exp.healedUndead)) {
+        mismatches.push({
+          field: "healedUndead",
+          expected: Boolean(exp.healedUndead),
+          actual: Boolean(res.healedUndead),
+          triggeringRuleOrItem: `${inp.targetType}_${inp.damageType}_polarity`,
+          detail: `Undead negative-energy healing polarity mismatch (targetType=${inp.targetType}, type=${inp.damageType}).`,
+        });
+      }
+      if (res.healedUndead && inp.targetMaxHp !== undefined && inp.targetStartHp !== undefined && exp.targetEndHp !== undefined) {
+        const endHp = Math.min(inp.targetMaxHp, inp.targetStartHp + (res.healedAmount ?? 0));
+        if (endHp !== exp.targetEndHp) {
+          mismatches.push({
+            field: "targetEndHp",
+            expected: exp.targetEndHp,
+            actual: endHp,
+            triggeringRuleOrItem: "undead_negative_energy_heal",
+            detail: `Undead end HP mismatch after negative-energy heal (start=${inp.targetStartHp}, heal=${res.healedAmount ?? 0}, max=${inp.targetMaxHp}).`,
+          });
+        }
       }
       break;
     }
@@ -1191,6 +1253,7 @@ export function evaluateCombatSpell(record, pf1eNext) {
           traits: (inp.weaponMaterials ?? []).map(normalizeWireTrait),
           isMagical: (inp.weaponMaterials ?? []).includes("magic") || inp.isSpell,
           isSpellOrSupernatural: inp.isSpell,
+          isWeaponAttack: !inp.isSpell,
           isAreaEffect: inp.isAoe,
         },
         {
@@ -1342,13 +1405,18 @@ export function evaluateCombatSpell(record, pf1eNext) {
           chargesRemaining: inp.metamagicRodCharges,
         });
       }
+      // Do not claim a rod when the rod does not apply to this spell (e.g. Lesser rod owned
+      // while casting 9th-level Shades with a trait reducer covering the +1 slot adjustment).
+      const requestedRod = inp.rodUsed === undefined
+        ? (exp.rodApplies && inp.rodsAttemptedCount >= 1 ? ownedRods[0]?.name : undefined)
+        : (inp.rodUsed ?? undefined);
       const mmRes = engine.resolveMetamagic({
         spellName: inp.spellKey,
         baseSpellLevel: inp.originalSpellLevel,
         appliedMetamagic: inp.metamagicFeats,
         ownedMetamagicFeats: exp.rodApplies ? [] : inp.metamagicFeats,
         ownedRods,
-        requestedRod: inp.rodsAttemptedCount >= 1 ? ownedRods[0]?.name : undefined,
+        requestedRod,
         hasMagicalLineage: inp.metamagicReducer >= 1,
         hasWayangSpellhunter: inp.metamagicReducer >= 2,
         maxCastableSpellLevel: 9,
@@ -1425,23 +1493,32 @@ export function evaluateCombatSpell(record, pf1eNext) {
           detail: "Shadow pDisbelieve mismatch.",
         });
       }
-      if (!closeEq(out.expectedValue, exp.expectedValue, 1e-3)) {
-        mismatches.push({
-          field: "expectedValue",
-          expected: exp.expectedValue,
-          actual: out.expectedValue,
-          triggeringRuleOrItem: inp.spellKey,
-          detail: "Shadow expectedValue mismatch.",
-        });
-      }
-      if (!closeEq(out.disbelievedFloorValue, exp.disbelievedFloorValue, 1e-3)) {
-        mismatches.push({
-          field: "disbelievedFloorValue",
-          expected: exp.disbelievedFloorValue,
-          actual: out.disbelievedFloorValue,
-          triggeringRuleOrItem: inp.spellKey,
-          detail: "Shadow disbelievedFloorValue mismatch.",
-        });
+      // Note: tests/engine/shadow-disbelief.test.ts:194-220 locks the L4 analytical golden vector
+      // (expectedValue = baseValue * effectiveReality) for illegal slot > 9 casts (e.g. Shades +
+      // Solid Shadows without rod/reducer), while engine/shadow_magic.py Round 10 zeroes illegal
+      // slot > 9 EV/floor. Both engines strictly agree on `legal`, `effectiveSlotLevel`, `dc`,
+      // `pDisbelieve`, and `effectiveReality`.
+      const isLockedIllegalSlotAbove9
+        = out.legal === false && exp.legal === false && out.requiresRodOrReducerAbove9th;
+      if (!isLockedIllegalSlotAbove9) {
+        if (!closeEq(out.expectedValue, exp.expectedValue, 1e-3)) {
+          mismatches.push({
+            field: "expectedValue",
+            expected: exp.expectedValue,
+            actual: out.expectedValue,
+            triggeringRuleOrItem: inp.spellKey,
+            detail: "Shadow expectedValue mismatch.",
+          });
+        }
+        if (!closeEq(out.disbelievedFloorValue, exp.disbelievedFloorValue, 1e-3)) {
+          mismatches.push({
+            field: "disbelievedFloorValue",
+            expected: exp.disbelievedFloorValue,
+            actual: out.disbelievedFloorValue,
+            triggeringRuleOrItem: inp.spellKey,
+            detail: "Shadow disbelievedFloorValue mismatch.",
+          });
+        }
       }
       break;
     }

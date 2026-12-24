@@ -135,6 +135,10 @@ export interface TargetDefenseProfile {
   readonly immunePrecision?: boolean;
   readonly immuneCritical?: boolean;
   readonly saveFeatures?: SaveDefenseFeatures;
+  /** True when target is an undead creature (negative energy heals instead of damaging; Bestiary p. 316). */
+  readonly isUndead?: boolean;
+  /** Optional creature type list (e.g., ["undead"]); triggers undead polarity when it includes "undead". */
+  readonly creatureTypes?: readonly string[];
   /** PF1e Swarm subtype size (Bestiary p. 315): Fine/Diminutive immune to weapon damage, Tiny halves, all +50% AoE and immune to crit/precision. */
   readonly swarmSize?: "fine" | "diminutive" | "tiny" | null;
   /** PF1e Regeneration (Bestiary p. 303): suppressed when taking > 0 post-mitigation damage matching `suppressedBy`. */
@@ -243,6 +247,8 @@ export interface DamageResolutionResult {
   readonly incorporealReducedTotal: number;
   readonly precisionStripped: number;
   readonly criticalStripped: number;
+  readonly healedAmount?: number;
+  readonly healedUndead?: boolean;
   readonly swarmAdjustedTotal?: number;
   readonly regenerationSuppressed?: boolean;
   readonly regenerationSuppressedBy?: readonly string[];
@@ -476,8 +482,13 @@ export function resolveDamage(
   let incorporealReducedTotal = 0;
   let precisionStripped = 0;
   let criticalStripped = 0;
+  let healedAmount = 0;
+  let healedUndead = false;
   let swarmAdjustedTotal = 0;
   const swarmSize = defense.swarmSize ?? null;
+  const isUndead =
+    Boolean(defense.isUndead) ||
+    (defense.creatureTypes ?? []).some((t) => t.trim().toLowerCase() === "undead");
 
   interface WorkingPart {
     readonly part: DamagePart;
@@ -529,6 +540,30 @@ export function resolveDamage(
       notes.push(
         `save multiplier x${saveOutcome.multiplier}${saveOutcome.triggered !== "none" ? ` (${saveOutcome.triggered})` : ""}`,
       );
+    }
+
+    // 1b. Undead negative-energy healing polarity (Bestiary p. 316)
+    if (isUndead && normType === "negative" && current > 0) {
+      healedAmount += current;
+      healedUndead = true;
+      notes.push(`negative energy heals undead (${current})`);
+      working.push({
+        part,
+        normType,
+        label,
+        isPhysicalBucket: false,
+        rawAmount,
+        afterSave,
+        afterImmunity: 0,
+        afterObjectHalving: 0,
+        afterResistance: 0,
+        afterVulnerability: 0,
+        afterIncorporeal: 0,
+        afterDR: 0,
+        afterHardness: 0,
+        notes,
+      });
+      continue;
     }
 
     // 2. Precision / Critical hit immunity (strips ONLY matching parts; RE-010 fix)
@@ -674,8 +709,14 @@ export function resolveDamage(
       afterIncorporeal = current;
     }
 
-    // 8b. Swarm weapon immunity / halving (Bestiary p. 315; non-AoE weapon or physical parts)
-    if (swarmSize && !attack.isAreaEffect && attack.isWeaponAttack !== false && current > 0) {
+    // 8b. Swarm weapon immunity / halving (Bestiary p. 315; non-AoE weapon or physical parts, never spells)
+    if (
+      swarmSize &&
+      !attack.isAreaEffect &&
+      attack.isWeaponAttack !== false &&
+      !(attack.isWeaponAttack === undefined && attack.isSpellOrSupernatural) &&
+      current > 0
+    ) {
       const isSwarmWeaponPart = attack.isWeaponAttack === true
         ? !isEnergyPart(part) && normType !== "force" && normType !== "positive" && normType !== "negative"
         : isPhysicalBucket;
@@ -931,6 +972,8 @@ export function resolveDamage(
     incorporealReducedTotal,
     precisionStripped,
     criticalStripped,
+    healedAmount,
+    healedUndead,
     swarmAdjustedTotal,
     regenerationSuppressed,
     regenerationSuppressedBy: [...suppressedBySet].sort(),

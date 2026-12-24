@@ -159,6 +159,7 @@ describe("Class Abilities Compiler (Wave C1)", () => {
       "T1zx6IZMFgUOTKuC", "j4VAabAOxzPbyUUY",
       "8ByMgl2JF8eypYgc", "0hZcMVeCISThwZPp", "r3WmhyQ79ll1a7G4", "tr6KU8PdeppXLy9F",
       "h1n0Na5xSayi4x0M",
+      "UGsZPQqUYwvkKeBq", // Precise Bombs (APG p. 31): untyped discovery (no abilityType in core YAML)
     ]);
     expect(curatedDoc.original_book_verified).toBe(false);
     expect(curatedDoc.classAbilities.length).toBeGreaterThanOrEqual(40);
@@ -791,7 +792,7 @@ describe("Class Abilities Compiler (Wave C1)", () => {
     expect(pack.subfolderCount ?? 0).toBeGreaterThanOrEqual(400);
     expect(pack.compiledCount).toBeGreaterThanOrEqual(2200);
     expect(pack.curatedApplied).toBeGreaterThanOrEqual(110);
-    expect(pack.wasProseOnlyCount).toBe(356);
+    expect(pack.wasProseOnlyCount).toBe(354);
     expect(pack.invalidRuleElements).toBe(0);
     expect(pack.danglingLegacyPf1Uuids).toBe(0);
   });

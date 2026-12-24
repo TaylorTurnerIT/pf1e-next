@@ -166,6 +166,7 @@ export async function createFoundryEvaluator(options = {}) {
       csCls.prototype._onRender = async () => {};
       csCls.prototype._attachFrameListeners = () => {};
       csCls.prototype._insertElement = () => {};
+      csCls.prototype._updateFrame = () => {};
       csCls.prototype.bringToFront = () => {};
     }
   }
@@ -475,7 +476,13 @@ export async function createFoundryEvaluator(options = {}) {
     }
 
     let actor = null;
+    const prevFractionalSetting = Boolean(game.settings.get("pf1-next", "useFractionalBaseBonuses"));
+    const wantFractional = Boolean(inp.useFractionalBonuses);
+    const changedFractional = wantFractional !== prevFractionalSetting;
     try {
+      if (changedFractional) {
+        await game.settings.set("pf1-next", "useFractionalBaseBonuses", wantFractional);
+      }
       // Single Actor.create() call with all embedded items for peak throughput!
       actor = await Actor.create({
         name: inp.name,
@@ -490,7 +497,6 @@ export async function createFoundryEvaluator(options = {}) {
 
       const mismatches = [];
       const gaps = [];
-      const numClasses = Object.keys(inp.classLevels ?? {}).length;
 
       for (const ab of ["str", "dex", "con", "int", "wis", "cha"]) {
         const actual = Number(actor.system.abilities?.[ab]?.total ?? 0);
@@ -505,47 +511,39 @@ export async function createFoundryEvaluator(options = {}) {
         }
       }
 
-      if (inp.useFractionalBonuses && numClasses > 1) {
-        gaps.push({
-          kind: "fractional_bonuses_unimplemented",
-          detail: "Foundry ActorPF uses standard multiclass BAB/saves unless fractional setting is enabled.",
+      const actualBab = Number(actor.system.attributes?.bab?.total ?? 0);
+      if (actualBab !== exp.bab) {
+        mismatches.push({
+          field: "bab",
+          expected: exp.bab,
+          actual: actualBab,
+          triggeringRuleOrItem: Object.keys(inp.classLevels).join("+"),
+          detail: `ActorPF BAB mismatch (expected ${exp.bab}, got ${actualBab}, fractional=${wantFractional}).`,
         });
       }
-      else {
-        const actualBab = Number(actor.system.attributes?.bab?.total ?? 0);
-        if (actualBab !== exp.bab) {
+      const snapshotBaseSaves = actor.pf1eNext?.stage1?._inputSnapshot?.baseSaves ?? {};
+      for (const sv of ["fort", "ref", "will"]) {
+        const actualBase = snapshotBaseSaves[sv] === undefined
+          ? Number(actor.system.attributes?.savingThrows?.[sv]?.base ?? 0)
+          : Number(snapshotBaseSaves[sv]);
+        if (actualBase !== exp.baseSaves[sv]) {
           mismatches.push({
-            field: "bab",
-            expected: exp.bab,
-            actual: actualBab,
+            field: `baseSaves.${sv}`,
+            expected: exp.baseSaves[sv],
+            actual: actualBase,
             triggeringRuleOrItem: Object.keys(inp.classLevels).join("+"),
-            detail: `ActorPF BAB mismatch (expected ${exp.bab}, got ${actualBab}).`,
+            detail: `ActorPF base ${sv} mismatch (expected ${exp.baseSaves[sv]}, got ${actualBase}, fractional=${wantFractional}).`,
           });
         }
-        const snapshotBaseSaves = actor.pf1eNext?.stage1?._inputSnapshot?.baseSaves ?? {};
-        for (const sv of ["fort", "ref", "will"]) {
-          const actualBase = snapshotBaseSaves[sv] === undefined
-            ? Number(actor.system.attributes?.savingThrows?.[sv]?.base ?? 0)
-            : Number(snapshotBaseSaves[sv]);
-          if (actualBase !== exp.baseSaves[sv]) {
-            mismatches.push({
-              field: `baseSaves.${sv}`,
-              expected: exp.baseSaves[sv],
-              actual: actualBase,
-              triggeringRuleOrItem: Object.keys(inp.classLevels).join("+"),
-              detail: `ActorPF base ${sv} mismatch (expected ${exp.baseSaves[sv]}, got ${actualBase}).`,
-            });
-          }
-          const actualTotal = Number(actor.system.attributes?.savingThrows?.[sv]?.total ?? 0);
-          if (actualTotal !== exp.totalSaves[sv]) {
-            mismatches.push({
-              field: `totalSaves.${sv}`,
-              expected: exp.totalSaves[sv],
-              actual: actualTotal,
-              triggeringRuleOrItem: `foundry_save_${sv}`,
-              detail: `ActorPF total ${sv} mismatch (expected ${exp.totalSaves[sv]}, got ${actualTotal}).`,
-            });
-          }
+        const actualTotal = Number(actor.system.attributes?.savingThrows?.[sv]?.total ?? 0);
+        if (actualTotal !== exp.totalSaves[sv]) {
+          mismatches.push({
+            field: `totalSaves.${sv}`,
+            expected: exp.totalSaves[sv],
+            actual: actualTotal,
+            triggeringRuleOrItem: `foundry_save_${sv}`,
+            detail: `ActorPF total ${sv} mismatch (expected ${exp.totalSaves[sv]}, got ${actualTotal}, fractional=${wantFractional}).`,
+          });
         }
       }
 
@@ -590,6 +588,9 @@ export async function createFoundryEvaluator(options = {}) {
     }
     finally {
       if (actor) await actor.delete();
+      if (changedFractional) {
+        await game.settings.set("pf1-next", "useFractionalBaseBonuses", prevFractionalSetting);
+      }
       totalEvalMs += performance.now() - t0;
     }
   };

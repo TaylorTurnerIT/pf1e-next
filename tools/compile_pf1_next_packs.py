@@ -5521,10 +5521,17 @@ def run_semantic_parity_gate(
 # ---------------------------------------------------------------------------
 
 
+CURATED_TRAIT_CATEGORY_FALLBACK: Dict[str, str] = {
+    "blade of the society": "combat",
+}
+
+
 def apply_curated_overrides_file(
     curated_file: Path,
     archetypes_pack: Dict[str, Any],
     items_pack: Dict[str, Any],
+    traits_pack: Optional[Dict[str, Any]] = None,
+    trait_category_by_norm: Optional[Dict[str, str]] = None,
 ) -> Tuple[int, int]:
     """Deterministically merge `packs/next-overrides/curated_overrides.json`."""
     if not curated_file.exists():
@@ -5601,6 +5608,13 @@ def apply_curated_overrides_file(
         if it["id"] not in first_any_idx:
             first_any_idx[it["id"]] = i
 
+    existing_trait_ids: Set[str] = set()
+    existing_trait_norms: Set[str] = set()
+    if traits_pack is not None:
+        for tr in traits_pack.get("traits", []):
+            existing_trait_ids.add(str(tr.get("traitId") or "").strip().lower())
+            existing_trait_norms.add(norm_name(str(tr.get("name") or "")))
+
     for ov in payload.get("ruleOverrides", []):
         if ov.get("original_book_verified") is not False:
             raise ValueError(f"Curated ruleOverride {ov.get('id')} must set original_book_verified: false")
@@ -5624,6 +5638,33 @@ def apply_curated_overrides_file(
         dangling = check_dangling_pf1_uuids(ov, oid)
         if dangling:
             raise ValueError(f"Curated ruleOverride {oid} contains dangling Compendium.pf1. refs: {dangling}")
+
+        # Route trait overrides directly into traits_pack["traits"] (zero double-counting
+        # against items_pack["items"] in totalValidatedRuleElements and sweep.ts).
+        is_trait_override = opack == "pf1-content/pf-traits" or oid.startswith("trait:")
+        if is_trait_override and traits_pack is not None:
+            ov_name = str(ov.get("name") or "").strip()
+            ov_norm = norm_name(ov_name)
+            if oid.lower() not in existing_trait_ids and ov_norm not in existing_trait_norms:
+                raw_cat = str(ov.get("category") or "").strip().lower()
+                category = (
+                    raw_cat
+                    or (trait_category_by_norm or {}).get(ov_norm, "")
+                    or CURATED_TRAIT_CATEGORY_FALLBACK.get(ov_norm, "")
+                    or "general"
+                )
+                traits_pack["traits"].append({
+                    "traitId": oid,
+                    "name": ov_name,
+                    "uuid": str(ov["uuid"]).strip(),
+                    "category": category,
+                    "original_book_verified": False,
+                    "rules": rules,
+                })
+                existing_trait_ids.add(oid.lower())
+                existing_trait_norms.add(ov_norm)
+            applied += 1
+            continue
 
         target_i = exact_idx.get((oid, opack))
         if target_i is None:
@@ -5660,6 +5701,9 @@ def apply_curated_overrides_file(
         applied += 1
 
     items_pack["compiledCount"] = len(items_list)
+    if traits_pack is not None:
+        traits_pack["traits"].sort(key=lambda x: (str(x["traitId"]), str(x.get("uuid", ""))))
+        traits_pack["compiledTraitsCount"] = len(traits_pack["traits"])
     return applied, applied_archetypes
 
 
@@ -6080,16 +6124,74 @@ def compile_all(
     races_rendered = json.dumps(races_catalog_pack, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
     races_out.write_text(races_rendered, encoding="utf-8")
 
+    # Stage 2K: Compile Structured Mythic Paths & Technology Catalog (`compiled_mythic_tech.json`)
+    from compile_mythic_tech_catalog import compile_catalog as compile_mythic_tech_catalog
+
+    mythic_tech_fname = "compiled_mythic_tech.json"
+    mythic_tech_out = out_dir / mythic_tech_fname
+    mythic_tech_pack = compile_mythic_tech_catalog(packs_dir=core_packs_dir)
+    if mythic_tech_pack.get("original_book_verified") is not False:
+        raise ValueError("Mythic/Tech catalog root must set original_book_verified: false")
+    mythic_tech_counts = mythic_tech_pack["counts"]
+    if int(mythic_tech_counts["legacyUuidCount"]) != 0:
+        raise ValueError(
+            f"Mythic/Tech catalog contains {mythic_tech_counts['legacyUuidCount']} legacy Compendium.pf1. UUID(s)"
+        )
+    if int(mythic_tech_counts["invalidRulesCount"]) != 0:
+        raise ValueError(
+            f"Mythic/Tech catalog contains {mythic_tech_counts['invalidRulesCount']} invalid rule(s)"
+        )
+    mythic_tech_out.parent.mkdir(parents=True, exist_ok=True)
+    mythic_tech_rendered = json.dumps(mythic_tech_pack, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+    mythic_tech_out.write_text(mythic_tech_rendered, encoding="utf-8")
+
+    # Stage 2L: Compile Companion Features, Racial HD & UE RollTables (`compiled_companions_rhd_ue.json`)
+    from compile_companions_rhd_ue import compile_catalog as compile_companions_rhd_ue_catalog
+
+    comp_rhd_ue_fname = "compiled_companions_rhd_ue.json"
+    comp_rhd_ue_out = out_dir / comp_rhd_ue_fname
+    comp_rhd_ue_pack = compile_companions_rhd_ue_catalog(packs_dir=core_packs_dir)
+    if comp_rhd_ue_pack.get("original_book_verified") is not False:
+        raise ValueError("Companions/RHD/UE catalog root must set original_book_verified: false")
+    comp_rhd_ue_counts = comp_rhd_ue_pack["counts"]
+    if int(comp_rhd_ue_counts["legacyUuidCount"]) != 0:
+        raise ValueError(
+            f"Companions/RHD/UE catalog contains {comp_rhd_ue_counts['legacyUuidCount']} legacy Compendium.pf1. UUID(s)"
+        )
+    if int(comp_rhd_ue_counts["invalidRulesCount"]) != 0:
+        raise ValueError(
+            f"Companions/RHD/UE catalog contains {comp_rhd_ue_counts['invalidRulesCount']} invalid rule(s)"
+        )
+    comp_rhd_ue_out.parent.mkdir(parents=True, exist_ok=True)
+    comp_rhd_ue_rendered = json.dumps(comp_rhd_ue_pack, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+    comp_rhd_ue_out.write_text(comp_rhd_ue_rendered, encoding="utf-8")
+
+    # Build canonical IR trait category map for data-driven curated trait projection
+    trait_category_by_norm: Dict[str, str] = {}
+    ir_traits_path = ir_dir / "traits.jsonl"
+    if ir_traits_path.exists():
+        for line in ir_traits_path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                rec = json.loads(line)
+                cat = str(rec.get("trait_category") or "").strip().lower()
+                if cat:
+                    trait_category_by_norm.setdefault(norm_name(str(rec.get("name") or "")), cat)
+
     # ------------------------------------------------------------------
     # Stage 5 (pre-gate merge if curated overrides exist)
     # ------------------------------------------------------------------
     curated_json_path = curated_file if curated_file is not None else DEFAULT_CURATED_FILE
     curated_applied = apply_curated_overrides(curated_dir, items_pack, spells_pack, traits_pack)
     file_applied, curated_arch_count = apply_curated_overrides_file(
-        curated_json_path, archetypes_pack, items_pack
+        curated_json_path,
+        archetypes_pack,
+        items_pack,
+        traits_pack=traits_pack,
+        trait_category_by_norm=trait_category_by_norm,
     )
     curated_applied += file_applied
     disambiguate_compiled_ids(items_pack, traits_pack)
+    traits_cov["compiledTraits"] = traits_pack["compiledTraitsCount"]
     archetypes_cov["totalArchetypes"] = archetypes_pack["totalCount"]
     archetypes_cov["curatedArchetypesApplied"] = curated_arch_count
     archetypes_cov["delayedFeaturesCompiled"] = sum(
@@ -6187,6 +6289,28 @@ def compile_all(
         if errs:
             invalid_rules.append(f"{races_fname}:{r.get('sourceTag', r.get('label', '?'))}: {errs}")
 
+    # Validate Stage 2K Mythic Paths & Technology catalog through the same Stage 3 gate
+    dangling_pf1_refs.extend(check_dangling_pf1_uuids(mythic_tech_pack, mythic_tech_fname))
+    mythic_tech_rules_validated = 0
+    for r in collect_all_rules_recursive(mythic_tech_pack):
+        total_rules_validated += 1
+        mythic_tech_rules_validated += 1
+        global_rule_key_counts[r["key"]] += 1
+        errs = validate_rule_element_py(r)
+        if errs:
+            invalid_rules.append(f"{mythic_tech_fname}:{r.get('sourceTag', r.get('label', '?'))}: {errs}")
+
+    # Validate Stage 2L Companion Features, Racial HD & UE RollTables through the same Stage 3 gate
+    dangling_pf1_refs.extend(check_dangling_pf1_uuids(comp_rhd_ue_pack, comp_rhd_ue_fname))
+    comp_rhd_ue_rules_validated = 0
+    for r in collect_all_rules_recursive(comp_rhd_ue_pack):
+        total_rules_validated += 1
+        comp_rhd_ue_rules_validated += 1
+        global_rule_key_counts[r["key"]] += 1
+        errs = validate_rule_element_py(r)
+        if errs:
+            invalid_rules.append(f"{comp_rhd_ue_fname}:{r.get('sourceTag', r.get('label', '?'))}: {errs}")
+
     if invalid_rules:
         raise RuntimeError(f"Stage 3 schema gate failed with {len(invalid_rules)} invalid rules: {invalid_rules[:5]}")
     if dangling_pf1_refs:
@@ -6211,6 +6335,8 @@ def compile_all(
     file_sizes[csb_fname] = csb_out.stat().st_size
     file_sizes[monster_fname] = monster_out.stat().st_size
     file_sizes[races_fname] = races_out.stat().st_size
+    file_sizes[mythic_tech_fname] = mythic_tech_out.stat().st_size
+    file_sizes[comp_rhd_ue_fname] = comp_rhd_ue_out.stat().st_size
 
     manifest_obj = {
         "schemaVersion": SCHEMA_VERSION,
@@ -6245,6 +6371,14 @@ def compile_all(
             "coreRacesCount": int(races_counts["coreRacesCount"]),
             "otherRacesCount": int(races_counts["otherRacesCount"]),
             "racesStructuredChanges": int(races_counts["totalStructuredChanges"]),
+            "mythicPathsCount": int(mythic_tech_counts["mythicPathsCount"]),
+            "technologyItemsCount": int(mythic_tech_counts["techItemsCount"]),
+            "mythicTechRules": mythic_tech_rules_validated,
+            "companionFeaturesCount": int(comp_rhd_ue_counts["companionFeaturesCount"]),
+            "racialHdCount": int(comp_rhd_ue_counts["racialHdCount"]),
+            "ultimateEquipmentTablesCount": int(comp_rhd_ue_counts["ultimateEquipmentTablesCount"]),
+            "ultimateEquipmentResultsCount": int(comp_rhd_ue_counts["ultimateEquipmentResultsCount"]),
+            "companionsRhdUeRules": comp_rhd_ue_rules_validated,
             "eitrFeatsCovered": eitr_pack["totalFeatsCovered"],
             "totalValidatedRuleElements": total_rules_validated,
             "invalidRuleElements": 0,
@@ -6316,6 +6450,21 @@ def compile_all(
                 "racesStructuredChanges": int(races_counts["totalStructuredChanges"]),
                 "validationErrors": 0,
             },
+            "mythicTechCatalog": {
+                **mythic_tech_counts,
+                "mythicPathsCount": int(mythic_tech_counts["mythicPathsCount"]),
+                "technologyItemsCount": int(mythic_tech_counts["techItemsCount"]),
+                "mythicTechRules": mythic_tech_rules_validated,
+                "validationErrors": 0,
+            },
+            "companionsRhdUeCatalog": {
+                **comp_rhd_ue_counts,
+                "companionFeaturesCount": int(comp_rhd_ue_counts["companionFeaturesCount"]),
+                "racialHdCount": int(comp_rhd_ue_counts["racialHdCount"]),
+                "ultimateEquipmentTablesCount": int(comp_rhd_ue_counts["ultimateEquipmentTablesCount"]),
+                "companionsRhdUeRules": comp_rhd_ue_rules_validated,
+                "validationErrors": 0,
+            },
             "eitr2021": eitr_cov,
         },
         "outputFileSizesBytes": dict(sorted(file_sizes.items())),
@@ -6357,6 +6506,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     print(f"  Class Abilities         : {dom['classAbilities']['compiledCount']} compiled ({dom['classAbilities']['subfolderCount']} subfolder, {dom['classAbilities']['curatedApplied']} curated, {dom['classAbilities']['totalRuleElements']} rules)")
     print(f"  Monster Catalog         : {dom['monsterCatalog']['monsterCatalogEntries']} compiled ({dom['monsterCatalog']['curatedMonsterTemplates']} curated templates, {dom['monsterCatalog']['curatedMonsterAbilities']} curated abilities, {dom['monsterCatalog']['curatedMonsterOverlayRules']} rules)")
     print(f"  Races Catalog           : {dom['racesCatalog']['racesCatalogCount']} compiled ({dom['racesCatalog']['coreRacesCount']} core, {dom['racesCatalog']['otherRacesCount']} other, {dom['racesCatalog']['racesStructuredChanges']} structured changes)")
+    print(f"  Mythic & Technology     : {dom['mythicTechCatalog']['mythicPathsCount']} mythic paths, {dom['mythicTechCatalog']['technologyItemsCount']} tech items ({dom['mythicTechCatalog']['mythicTechRules']} rules)")
+    print(f"  Companions / RHD / UE   : {dom['companionsRhdUeCatalog']['companionFeaturesCount']} companions, {dom['companionsRhdUeCatalog']['racialHdCount']} racial HD, {dom['companionsRhdUeCatalog']['ultimateEquipmentTablesCount']} UE tables ({dom['companionsRhdUeCatalog']['companionsRhdUeRules']} rules)")
     print(f"  EitR 2021 Overrides     : {dom['eitr2021']['totalFeatsCovered']} feats ({dom['eitr2021']['weaponGroupUpgradesCount']} weapon-group upgrades, {dom['eitr2021']['removedFeatsCount']} removed)")
     print(f"  Validated Rule Elements : {report['validationGate']['totalRuleElementsValidated']} (0 invalid, 0 dangling pf1 UUIDs)")
     print(f"  Semantic Parity Checks  : {report['semanticParityGate']['passed']}/{report['semanticParityGate']['total']} passed")

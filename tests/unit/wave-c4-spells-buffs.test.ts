@@ -203,9 +203,11 @@ describe("Wave C4 (Part 2) — Curated Spells & Buffs Overlay + Structured Spell
     expect(report.semanticParityGate.total).toBe(11);
 
     // Every curated spell's spellId is now covered by compiled_spell_effect_links.json
-    const compiledSpellIds = new Set(spellsPack.spells.map((s) => s.spellId));
+    // (normalizing hyphenated slugs like spell:angelic-aspect to canonical spell:angelic_aspect).
+    const normSpellId = (s: string) => s.replace(/-/g, "_");
+    const compiledSpellIds = new Set(spellsPack.spells.map((s) => normSpellId(s.spellId)));
     const missingCurated = curated.spellBuffs
-      .filter((e) => !compiledSpellIds.has(e.spellId))
+      .filter((e) => !compiledSpellIds.has(normSpellId(e.spellId)))
       .map((e) => e.name);
     expect(missingCurated).toEqual([]);
   });
@@ -552,7 +554,7 @@ describe("Wave C4 (Part 2) — Curated Spells & Buffs Overlay + Structured Spell
     expect(erPools[0]?.poolMax).toBe(120);
   });
 
-  it("loads all 78 curated spell/buffs via loadCompiledRuleIndex() with O(1) lookup and barrel exports spell-defense-mechanics", async () => {
+  it("loads all 126 curated spell/buffs via loadCompiledRuleIndex() with O(1) lookup and barrel exports spell-defense-mechanics", async () => {
     const manifest = readJson<CompiledOverridesManifest>(
       path.join(OVERRIDES_DIR, COMPILED_PACK_FILENAMES.manifest),
     );
@@ -561,16 +563,16 @@ describe("Wave C4 (Part 2) — Curated Spells & Buffs Overlay + Structured Spell
     );
 
     expect(manifest.files[COMPILED_PACK_FILENAMES.curatedSpellBuffs]?.bytes).toBeGreaterThan(0);
-    expect(manifest.counts.curatedSpellBuffs).toBe(78);
-    expect(manifest.counts.curatedSpellBuffRules).toBe(180);
+    expect(manifest.counts.curatedSpellBuffs).toBe(126);
+    expect(manifest.counts.curatedSpellBuffRules).toBe(284);
     expect(manifest.counts.totalValidatedRuleElements).toBe(
       report.validationGate.totalRuleElementsValidated,
     );
-    expect(report.domains.curatedSpellBuffs.curatedSpellBuffs).toBe(78);
-    expect(report.domains.curatedSpellBuffs.curatedSpellBuffRules).toBe(180);
+    expect(report.domains.curatedSpellBuffs.curatedSpellBuffs).toBe(126);
+    expect(report.domains.curatedSpellBuffs.curatedSpellBuffRules).toBe(284);
 
-    expect(index.getStats().curatedSpellBuffCount).toBe(78);
-    expect(index.getAllCuratedSpellBuffs()).toHaveLength(78);
+    expect(index.getStats().curatedSpellBuffCount).toBe(126);
+    expect(index.getAllCuratedSpellBuffs()).toHaveLength(126);
 
     const haste = byName.get("Haste")!;
     const threeSegUuid = haste.uuid;
@@ -615,7 +617,7 @@ describe("Wave C4 (Part 2) — Curated Spells & Buffs Overlay + Structured Spell
     expect(index.getCuratedSpellBuff("Compendium.pf1-next.spells.Item.DOESNOTEXIST")).toBeUndefined();
 
     setDefaultCompiledRuleIndex(index);
-    expect(getAllCuratedSpellBuffs()).toHaveLength(78);
+    expect(getAllCuratedSpellBuffs()).toHaveLength(126);
     expect(getCuratedSpellBuff("Haste")?.id).toBe(haste.id);
     resetDefaultCompiledRuleIndex();
     expect(getCuratedSpellBuff("Haste")).toBeUndefined();

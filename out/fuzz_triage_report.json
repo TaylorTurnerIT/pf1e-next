@@ -1,12 +1,12 @@
 {
   "schemaVersion": "1.0.0",
   "original_book_verified": false,
-  "generatedAt": "2026-12-24T03:48:50.146Z",
+  "generatedAt": "2026-12-24T19:00:48.512Z",
   "config": {
-    "seed": 20261224,
-    "requestedCount": 2000,
+    "seed": 20261226,
+    "requestedCount": 10000,
     "minutes": null,
-    "workers": 4,
+    "workers": 6,
     "families": [
       "legality",
       "derived_sheet",
@@ -14,1279 +14,616 @@
       "stateful_mutation"
     ],
     "profiles": [],
-    "foundrySampleRate": 0.15,
+    "foundrySampleRate": 0.04,
     "maxShrink": 40
   },
   "throughput": {
-    "wallMs": 32220.38,
-    "casesPerSec": 62.07,
-    "foundryBootMs": 952.3,
+    "wallMs": 34901.73,
+    "casesPerSec": 286.52,
+    "foundryBootMs": 2084.71,
     "foundryVersion": "14.371.0",
-    "foundryActorsCreated": 228,
-    "foundryEvalMs": 25412.76,
-    "foundryActorsPerSec": 8.97
+    "foundryActorsCreated": 287,
+    "foundryEvalMs": 22024.24,
+    "foundryActorsPerSec": 13.03
   },
   "summary": {
-    "totalCases": 2000,
-    "tier1Matches": 1874,
-    "tier1RealDivergences": 18,
-    "tier1UnimplementedGaps": 95,
-    "tier1HydrationGaps": 13,
-    "foundrySampled": 228,
-    "foundryMatches": 208,
+    "totalCases": 10000,
+    "tier1Matches": 9969,
+    "tier1RealDivergences": 0,
+    "tier1UnimplementedGaps": 0,
+    "tier1HydrationGaps": 31,
+    "foundrySampled": 287,
+    "foundryMatches": 287,
     "foundryRealDivergences": 0,
-    "foundryUnimplementedGaps": 20,
+    "foundryUnimplementedGaps": 0,
     "foundryHydrationGaps": 0,
-    "uniqueRealDivergenceCount": 15,
-    "uniqueUnimplementedGapCount": 2,
-    "uniqueHydrationGapCount": 12,
+    "uniqueRealDivergenceCount": 0,
+    "uniqueUnimplementedGapCount": 0,
+    "uniqueHydrationGapCount": 25,
     "workerErrorCount": 0
   },
   "byFamily": {
     "derived_sheet": {
-      "total": 500,
-      "match": 406,
+      "total": 2500,
+      "match": 2500,
       "realDivergence": 0,
-      "unimplementedGap": 94,
+      "unimplementedGap": 0,
       "hydrationGap": 0
     },
     "stateful_mutation": {
-      "total": 500,
-      "match": 500,
+      "total": 2500,
+      "match": 2500,
       "realDivergence": 0,
       "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "combat_spell": {
-      "total": 500,
-      "match": 481,
-      "realDivergence": 18,
-      "unimplementedGap": 1,
       "hydrationGap": 0
     },
     "legality": {
-      "total": 500,
-      "match": 487,
+      "total": 2500,
+      "match": 2469,
       "realDivergence": 0,
       "unimplementedGap": 0,
-      "hydrationGap": 13
+      "hydrationGap": 31
+    },
+    "combat_spell": {
+      "total": 2500,
+      "match": 2500,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
     }
   },
   "bySubfamily": {
-    "derived_sheet/amf_active": {
-      "total": 191,
-      "match": 149,
+    "derived_sheet/standard_sheet": {
+      "total": 1208,
+      "match": 1208,
       "realDivergence": 0,
-      "unimplementedGap": 42,
+      "unimplementedGap": 0,
       "hydrationGap": 0
     },
-    "derived_sheet/standard_sheet": {
+    "stateful_mutation/nonlethal_amf_undo_sequence": {
+      "total": 2500,
+      "match": 2500,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "derived_sheet/amf_active": {
+      "total": 999,
+      "match": 999,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "derived_sheet/fractional_multiclass": {
+      "total": 293,
+      "match": 293,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "legality/double_same_category_trait": {
+      "total": 90,
+      "match": 59,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 31
+    },
+    "combat_spell/miss_chance_mirror_image": {
+      "total": 273,
+      "match": 273,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "legality/legal_archetype_cave_druid": {
+      "total": 225,
+      "match": 225,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "combat_spell/energy_resist_vuln": {
+      "total": 268,
+      "match": 268,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "legality/missing_stat_prereq": {
+      "total": 110,
+      "match": 110,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "legality/legal_single_class": {
+      "total": 212,
+      "match": 212,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "combat_spell/swarm_incorporeal": {
+      "total": 310,
+      "match": 310,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "legality/missing_bab_power_attack": {
+      "total": 118,
+      "match": 118,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "combat_spell/illusion_senses_belief": {
+      "total": 283,
+      "match": 283,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "legality/missing_class_level_gwf": {
+      "total": 103,
+      "match": 103,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "combat_spell/dr_hardness_material": {
       "total": 257,
       "match": 257,
       "realDivergence": 0,
       "unimplementedGap": 0,
       "hydrationGap": 0
     },
-    "derived_sheet/fractional_multiclass": {
-      "total": 52,
-      "match": 0,
-      "realDivergence": 0,
-      "unimplementedGap": 52,
-      "hydrationGap": 0
-    },
-    "stateful_mutation/nonlethal_amf_undo_sequence": {
-      "total": 500,
-      "match": 500,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "combat_spell/combat_maneuver": {
-      "total": 56,
-      "match": 56,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "combat_spell/miss_chance_mirror_image": {
-      "total": 45,
-      "match": 45,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "combat_spell/energy_resist_vuln": {
-      "total": 55,
-      "match": 54,
-      "realDivergence": 0,
-      "unimplementedGap": 1,
-      "hydrationGap": 0
-    },
-    "combat_spell/metamagic_slot_rod": {
-      "total": 55,
-      "match": 50,
-      "realDivergence": 5,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
     "combat_spell/shadow_magic_reality": {
-      "total": 72,
-      "match": 71,
-      "realDivergence": 1,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "combat_spell/regeneration_suppression": {
-      "total": 43,
-      "match": 43,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "combat_spell/dr_hardness_material": {
-      "total": 53,
-      "match": 50,
-      "realDivergence": 3,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "combat_spell/swarm_incorporeal": {
-      "total": 65,
-      "match": 56,
-      "realDivergence": 9,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "combat_spell/illusion_senses_belief": {
-      "total": 56,
-      "match": 56,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "legality/missing_feat_prereq_1pp_eitr_delta": {
-      "total": 16,
-      "match": 16,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "legality/legal_fighter_gwf": {
-      "total": 41,
-      "match": 41,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "legality/legal_archetype_cave_druid": {
-      "total": 55,
-      "match": 55,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "legality/legal_multiclass": {
-      "total": 36,
-      "match": 36,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "legality/metamagic_below_original": {
-      "total": 26,
-      "match": 26,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "legality/legal_single_class": {
-      "total": 45,
-      "match": 45,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "legality/legal_archetype": {
-      "total": 40,
-      "match": 40,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "legality/legal_eitr_precise_shot": {
-      "total": 40,
-      "match": 40,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "legality/missing_stat_prereq": {
-      "total": 20,
-      "match": 20,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "legality/metamagic_over_9th": {
-      "total": 20,
-      "match": 20,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "legality/missing_bab_power_attack": {
-      "total": 18,
-      "match": 18,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 0
-    },
-    "legality/double_same_category_trait": {
-      "total": 27,
-      "match": 14,
-      "realDivergence": 0,
-      "unimplementedGap": 0,
-      "hydrationGap": 13
-    },
-    "legality/alignment_restriction": {
-      "total": 21,
-      "match": 21,
+      "total": 261,
+      "match": 261,
       "realDivergence": 0,
       "unimplementedGap": 0,
       "hydrationGap": 0
     },
     "legality/alchemist_extract_spell_prereq": {
-      "total": 21,
-      "match": 21,
+      "total": 99,
+      "match": 99,
       "realDivergence": 0,
       "unimplementedGap": 0,
       "hydrationGap": 0
     },
-    "legality/missing_class_level_gwf": {
-      "total": 15,
-      "match": 15,
+    "combat_spell/combat_maneuver": {
+      "total": 276,
+      "match": 276,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "legality/metamagic_over_9th": {
+      "total": 119,
+      "match": 119,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "combat_spell/regeneration_suppression": {
+      "total": 285,
+      "match": 285,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "legality/legal_multiclass": {
+      "total": 244,
+      "match": 244,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "legality/legal_fighter_gwf": {
+      "total": 184,
+      "match": 184,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "combat_spell/metamagic_slot_rod": {
+      "total": 287,
+      "match": 287,
       "realDivergence": 0,
       "unimplementedGap": 0,
       "hydrationGap": 0
     },
     "legality/conflicting_archetypes": {
-      "total": 17,
-      "match": 17,
+      "total": 96,
+      "match": 96,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "legality/metamagic_below_original": {
+      "total": 102,
+      "match": 102,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "legality/legal_eitr_precise_shot": {
+      "total": 197,
+      "match": 197,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "legality/legal_archetype": {
+      "total": 202,
+      "match": 202,
       "realDivergence": 0,
       "unimplementedGap": 0,
       "hydrationGap": 0
     },
     "legality/missing_feat_prereq_rapid_shot": {
-      "total": 23,
-      "match": 23,
+      "total": 89,
+      "match": 89,
       "realDivergence": 0,
       "unimplementedGap": 0,
       "hydrationGap": 0
     },
     "legality/cave_druid_l5_wild_shape": {
-      "total": 19,
-      "match": 19,
+      "total": 114,
+      "match": 114,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "legality/alignment_restriction": {
+      "total": 89,
+      "match": 89,
+      "realDivergence": 0,
+      "unimplementedGap": 0,
+      "hydrationGap": 0
+    },
+    "legality/missing_feat_prereq_1pp_eitr_delta": {
+      "total": 107,
+      "match": 107,
       "realDivergence": 0,
       "unimplementedGap": 0,
       "hydrationGap": 0
     }
   },
   "workerErrors": [],
-  "uniqueRealDivergences": [
-    {
-      "fingerprint": "combat_spell::metamagic_slot_rod::pure_ts::z3Status::rod_level_cap_exceeded",
-      "tier": "pure_ts",
-      "family": "combat_spell",
-      "subfamily": "metamagic_slot_rod",
-      "field": "z3Status",
-      "triggeringRuleOrItem": "ROD_LEVEL_CAP_EXCEEDED",
-      "count": 3,
-      "sampleCaseIds": [
-        "combat_spell_20261224_0001010",
-        "combat_spell_20261224_0001214",
-        "combat_spell_20261224_0001862"
-      ],
-      "expected": "PROVEN_LEGAL",
-      "actual": "PROVEN_ILLEGAL_UNSAT",
-      "detail": "Metamagic legality mismatch (violations=[\"ROD_LEVEL_CAP_EXCEEDED\"], oracleUnsat=[]).",
-      "reproducesInFoundry": "not_applicable",
-      "foundryDetail": null,
-      "shrink": {
-        "originalComplexity": 1,
-        "minimalComplexity": 1,
-        "shrinkIterations": 0,
-        "reduced": false
-      },
-      "minimalInput": {
-        "kind": "metamagic_slot_rod",
-        "spellKey": "shades",
-        "originalSpellLevel": 9,
-        "solidShadows": true,
-        "metamagicReducer": 1,
-        "metamagicRod": true,
-        "metamagicRodTier": "normal",
-        "metamagicRodCharges": 3,
-        "rodsAttemptedCount": 1,
-        "claimedEffectiveSlot": 9,
-        "metamagicFeats": [
-          "Solid Shadows"
-        ],
-        "metamagicAdjustments": [
-          1
-        ]
-      },
-      "minimalExpected": {
-        "kind": "metamagic_slot_rod",
-        "effectiveSlotLevel": 9,
-        "rodApplies": false,
-        "multipleRodsBlocked": false,
-        "z3Status": "PROVEN_LEGAL",
-        "unsatAxiomIds": [],
-        "original_book_verified": false
-      },
-      "vitestSnippet": "it(\"regression: combat_spell::metamagic_slot_rod::pure_ts::z3Status::rod_level_cap_exceeded\", async () => {\n  // original_book_verified: false\n  const record =\n    {\n      \"schemaVersion\": \"1.0.0\",\n      \"seed\": 20261224,\n      \"caseId\": \"combat_spell_20261224_0001010\",\n      \"family\": \"combat_spell\",\n      \"subfamily\": \"metamagic_slot_rod\",\n      \"profiles\": [\n        \"spells_metamagic\"\n      ],\n      \"original_book_verified\": false,\n      \"input\": {\n        \"kind\": \"metamagic_slot_rod\",\n        \"spellKey\": \"shades\",\n        \"originalSpellLevel\": 9,\n        \"solidShadows\": true,\n        \"metamagicReducer\": 1,\n        \"metamagicRod\": true,\n        \"metamagicRodTier\": \"normal\",\n        \"metamagicRodCharges\": 3,\n        \"rodsAttemptedCount\": 1,\n        \"claimedEffectiveSlot\": 9,\n        \"metamagicFeats\": [\n          \"Solid Shadows\"\n        ],\n        \"metamagicAdjustments\": [\n          1\n        ]\n      },\n      \"expected\": {\n        \"kind\": \"metamagic_slot_rod\",\n        \"effectiveSlotLevel\": 9,\n        \"rodApplies\": false,\n        \"multipleRodsBlocked\": false,\n        \"z3Status\": \"PROVEN_LEGAL\",\n        \"unsatAxiomIds\": [],\n        \"original_book_verified\": false\n      }\n    };\n  const result = evaluateCasePureTs(record, globalThis.pf1eNext);\n  expect(result.status).toBe(\"MATCH\");\n  // Previous failure on z3Status: expected \"PROVEN_LEGAL\", actual \"PROVEN_ILLEGAL_UNSAT\"\n});",
-      "original_book_verified": false
-    },
-    {
-      "fingerprint": "combat_spell::swarm_incorporeal::pure_ts::damageDealt::swarm__slashing",
-      "tier": "pure_ts",
-      "family": "combat_spell",
-      "subfamily": "swarm_incorporeal",
-      "field": "damageDealt",
-      "triggeringRuleOrItem": "swarm__slashing",
-      "count": 3,
-      "sampleCaseIds": [
-        "combat_spell_20261224_0000802",
-        "combat_spell_20261224_0000990",
-        "combat_spell_20261224_0001146"
-      ],
-      "expected": 35,
-      "actual": 0,
-      "detail": "Swarm/Incorp damage mismatch (raw=35, type=slashing, isSpell=false, isAoe=false, mats=[\"force\"], swarm=Diminutive, incorp=false).",
-      "reproducesInFoundry": "not_applicable",
-      "foundryDetail": null,
-      "shrink": {
-        "originalComplexity": 1,
-        "minimalComplexity": 1,
-        "shrinkIterations": 0,
-        "reduced": false
-      },
-      "minimalInput": {
-        "kind": "swarm_incorporeal",
-        "rawDamage": 35,
-        "damageType": "slashing",
-        "weaponMaterials": [
-          "force"
-        ],
-        "isSpell": false,
-        "isAoe": false,
-        "targetIsSwarm": true,
-        "swarmSize": "Diminutive",
-        "targetIsIncorporeal": false
-      },
-      "minimalExpected": {
-        "kind": "swarm_incorporeal",
-        "damageDealt": 35,
-        "targetEndHp": 65,
-        "swarmWeaponImmune": false,
-        "incorporealMultiplier": 1,
-        "original_book_verified": false
-      },
-      "vitestSnippet": "it(\"regression: combat_spell::swarm_incorporeal::pure_ts::damageDealt::swarm__slashing\", async () => {\n  // original_book_verified: false\n  const record =\n    {\n      \"schemaVersion\": \"1.0.0\",\n      \"seed\": 20261224,\n      \"caseId\": \"combat_spell_20261224_0000802\",\n      \"family\": \"combat_spell\",\n      \"subfamily\": \"swarm_incorporeal\",\n      \"profiles\": [\n        \"swarms_regen\",\n        \"combat_dr_er\"\n      ],\n      \"original_book_verified\": false,\n      \"input\": {\n        \"kind\": \"swarm_incorporeal\",\n        \"rawDamage\": 35,\n        \"damageType\": \"slashing\",\n        \"weaponMaterials\": [\n          \"force\"\n        ],\n        \"isSpell\": false,\n        \"isAoe\": false,\n        \"targetIsSwarm\": true,\n        \"swarmSize\": \"Diminutive\",\n        \"targetIsIncorporeal\": false\n      },\n      \"expected\": {\n        \"kind\": \"swarm_incorporeal\",\n        \"damageDealt\": 35,\n        \"targetEndHp\": 65,\n        \"swarmWeaponImmune\": false,\n        \"incorporealMultiplier\": 1,\n        \"original_book_verified\": false\n      }\n    };\n  const result = evaluateCasePureTs(record, globalThis.pf1eNext);\n  expect(result.status).toBe(\"MATCH\");\n  // Previous failure on damageDealt: expected 35, actual 0\n});",
-      "original_book_verified": false
-    },
-    {
-      "fingerprint": "combat_spell::swarm_incorporeal::pure_ts::damageDealt::_incorp_bludgeoning",
-      "tier": "pure_ts",
-      "family": "combat_spell",
-      "subfamily": "swarm_incorporeal",
-      "field": "damageDealt",
-      "triggeringRuleOrItem": "_incorp_bludgeoning",
-      "count": 2,
-      "sampleCaseIds": [
-        "combat_spell_20261224_0000858",
-        "combat_spell_20261224_0001114"
-      ],
-      "expected": 0,
-      "actual": 7,
-      "detail": "Swarm/Incorp damage mismatch (raw=15, type=bludgeoning, isSpell=true, isAoe=true, mats=[], swarm=null, incorp=true).",
-      "reproducesInFoundry": "not_applicable",
-      "foundryDetail": null,
-      "shrink": {
-        "originalComplexity": 0,
-        "minimalComplexity": 0,
-        "shrinkIterations": 0,
-        "reduced": false
-      },
-      "minimalInput": {
-        "kind": "swarm_incorporeal",
-        "rawDamage": 15,
-        "damageType": "bludgeoning",
-        "weaponMaterials": [],
-        "isSpell": true,
-        "isAoe": true,
-        "targetIsSwarm": false,
-        "swarmSize": null,
-        "targetIsIncorporeal": true
-      },
-      "minimalExpected": {
-        "kind": "swarm_incorporeal",
-        "damageDealt": 0,
-        "targetEndHp": 100,
-        "swarmWeaponImmune": false,
-        "incorporealMultiplier": 0,
-        "original_book_verified": false
-      },
-      "vitestSnippet": "it(\"regression: combat_spell::swarm_incorporeal::pure_ts::damageDealt::_incorp_bludgeoning\", async () => {\n  // original_book_verified: false\n  const record =\n    {\n      \"schemaVersion\": \"1.0.0\",\n      \"seed\": 20261224,\n      \"caseId\": \"combat_spell_20261224_0000858\",\n      \"family\": \"combat_spell\",\n      \"subfamily\": \"swarm_incorporeal\",\n      \"profiles\": [\n        \"swarms_regen\",\n        \"combat_dr_er\"\n      ],\n      \"original_book_verified\": false,\n      \"input\": {\n        \"kind\": \"swarm_incorporeal\",\n        \"rawDamage\": 15,\n        \"damageType\": \"bludgeoning\",\n        \"weaponMaterials\": [],\n        \"isSpell\": true,\n        \"isAoe\": true,\n        \"targetIsSwarm\": false,\n        \"swarmSize\": null,\n        \"targetIsIncorporeal\": true\n      },\n      \"expected\": {\n        \"kind\": \"swarm_incorporeal\",\n        \"damageDealt\": 0,\n        \"targetEndHp\": 100,\n        \"swarmWeaponImmune\": false,\n        \"incorporealMultiplier\": 0,\n        \"original_book_verified\": false\n      }\n    };\n  const result = evaluateCasePureTs(record, globalThis.pf1eNext);\n  expect(result.status).toBe(\"MATCH\");\n  // Previous failure on damageDealt: expected 0, actual 7\n});",
-      "original_book_verified": false
-    },
-    {
-      "fingerprint": "combat_spell::swarm_incorporeal::pure_ts::swarmWeaponImmune::swarm_diminutive",
-      "tier": "pure_ts",
-      "family": "combat_spell",
-      "subfamily": "swarm_incorporeal",
-      "field": "swarmWeaponImmune",
-      "triggeringRuleOrItem": "swarm_diminutive",
-      "count": 2,
-      "sampleCaseIds": [
-        "combat_spell_20261224_0000802",
-        "combat_spell_20261224_0000990"
-      ],
-      "expected": false,
-      "actual": true,
-      "detail": "Swarm weapon immunity mismatch.",
-      "reproducesInFoundry": "not_applicable",
-      "foundryDetail": null,
-      "shrink": {
-        "originalComplexity": 1,
-        "minimalComplexity": 1,
-        "shrinkIterations": 0,
-        "reduced": false
-      },
-      "minimalInput": {
-        "kind": "swarm_incorporeal",
-        "rawDamage": 35,
-        "damageType": "slashing",
-        "weaponMaterials": [
-          "force"
-        ],
-        "isSpell": false,
-        "isAoe": false,
-        "targetIsSwarm": true,
-        "swarmSize": "Diminutive",
-        "targetIsIncorporeal": false
-      },
-      "minimalExpected": {
-        "kind": "swarm_incorporeal",
-        "damageDealt": 35,
-        "targetEndHp": 65,
-        "swarmWeaponImmune": false,
-        "incorporealMultiplier": 1,
-        "original_book_verified": false
-      },
-      "vitestSnippet": "it(\"regression: combat_spell::swarm_incorporeal::pure_ts::swarmWeaponImmune::swarm_diminutive\", async () => {\n  // original_book_verified: false\n  const record =\n    {\n      \"schemaVersion\": \"1.0.0\",\n      \"seed\": 20261224,\n      \"caseId\": \"combat_spell_20261224_0000802\",\n      \"family\": \"combat_spell\",\n      \"subfamily\": \"swarm_incorporeal\",\n      \"profiles\": [\n        \"swarms_regen\",\n        \"combat_dr_er\"\n      ],\n      \"original_book_verified\": false,\n      \"input\": {\n        \"kind\": \"swarm_incorporeal\",\n        \"rawDamage\": 35,\n        \"damageType\": \"slashing\",\n        \"weaponMaterials\": [\n          \"force\"\n        ],\n        \"isSpell\": false,\n        \"isAoe\": false,\n        \"targetIsSwarm\": true,\n        \"swarmSize\": \"Diminutive\",\n        \"targetIsIncorporeal\": false\n      },\n      \"expected\": {\n        \"kind\": \"swarm_incorporeal\",\n        \"damageDealt\": 35,\n        \"targetEndHp\": 65,\n        \"swarmWeaponImmune\": false,\n        \"incorporealMultiplier\": 1,\n        \"original_book_verified\": false\n      }\n    };\n  const result = evaluateCasePureTs(record, globalThis.pf1eNext);\n  expect(result.status).toBe(\"MATCH\");\n  // Previous failure on swarmWeaponImmune: expected false, actual true\n});",
-      "original_book_verified": false
-    },
-    {
-      "fingerprint": "combat_spell::dr_hardness_material::pure_ts::damageDealt::dr10/coldiron+dr5/adamantine|evil",
-      "tier": "pure_ts",
-      "family": "combat_spell",
-      "subfamily": "dr_hardness_material",
-      "field": "damageDealt",
-      "triggeringRuleOrItem": "DR10/coldIron+DR5/adamantine|evil",
-      "count": 1,
-      "sampleCaseIds": [
-        "combat_spell_20261224_0001618"
-      ],
-      "expected": 44,
-      "actual": 34,
-      "detail": "DR damage mismatch (raw=30, prec=14, imm=false, enh=2, mats=[\"lawful\",\"chaotic\",\"magic\"], blocked=10).",
-      "reproducesInFoundry": "not_applicable",
-      "foundryDetail": null,
-      "shrink": {
-        "originalComplexity": 4,
-        "minimalComplexity": 3,
-        "shrinkIterations": 3,
-        "reduced": true
-      },
-      "minimalInput": {
-        "kind": "dr_hardness_material",
-        "rawDamage": 30,
-        "damageType": "bludgeoning",
-        "weaponEnhancement": 2,
-        "weaponMaterials": [
-          "lawful"
-        ],
-        "weaponEnchantments": [],
-        "isSpell": false,
-        "isAoe": true,
-        "precisionExtra": 14,
-        "targetPrecisionImmune": false,
-        "drEntries": [
-          {
-            "amount": 10,
-            "bypass": [
-              "cold_iron"
-            ],
-            "bypassAll": false
-          },
-          {
-            "amount": 5,
-            "bypass": [
-              "adamantine",
-              "evil"
-            ],
-            "bypassAll": false
-          }
-        ],
-        "objectHardness": 5
-      },
-      "minimalExpected": {
-        "kind": "dr_hardness_material",
-        "effectiveMaterials": [
-          "chaotic",
-          "lawful",
-          "magic"
-        ],
-        "damageDealt": 44,
-        "damageBlocked": 0,
-        "drBypassedCount": 0,
-        "hardnessApplied": 5,
-        "hardnessDamageDealt": 25,
-        "adamantineBypassedHardness": false,
-        "original_book_verified": false
-      },
-      "vitestSnippet": "it(\"regression: combat_spell::dr_hardness_material::pure_ts::damageDealt::dr10/coldiron+dr5/adamantine|evil\", async () => {\n  // original_book_verified: false\n  const record =\n    {\n      \"schemaVersion\": \"1.0.0\",\n      \"seed\": 20261224,\n      \"caseId\": \"combat_spell_20261224_0001618\",\n      \"family\": \"combat_spell\",\n      \"subfamily\": \"dr_hardness_material\",\n      \"profiles\": [\n        \"combat_dr_er\"\n      ],\n      \"original_book_verified\": false,\n      \"input\": {\n        \"kind\": \"dr_hardness_material\",\n        \"rawDamage\": 30,\n        \"damageType\": \"bludgeoning\",\n        \"weaponEnhancement\": 2,\n        \"weaponMaterials\": [\n          \"lawful\"\n        ],\n        \"weaponEnchantments\": [],\n        \"isSpell\": false,\n        \"isAoe\": true,\n        \"precisionExtra\": 14,\n        \"targetPrecisionImmune\": false,\n        \"drEntries\": [\n          {\n            \"amount\": 10,\n            \"bypass\": [\n              \"cold_iron\"\n            ],\n            \"bypassAll\": false\n          },\n          {\n            \"amount\": 5,\n            \"bypass\": [\n              \"adamantine\",\n              \"evil\"\n            ],\n            \"bypassAll\": false\n          }\n        ],\n        \"objectHardness\": 5\n      },\n      \"expected\": {\n        \"kind\": \"dr_hardness_material\",\n        \"effectiveMaterials\": [\n          \"chaotic\",\n          \"lawful\",\n          \"magic\"\n        ],\n        \"damageDealt\": 44,\n        \"damageBlocked\": 0,\n        \"drBypassedCount\": 0,\n        \"hardnessApplied\": 5,\n        \"hardnessDamageDealt\": 25,\n        \"adamantineBypassedHardness\": false,\n        \"original_book_verified\": false\n      }\n    };\n  const result = evaluateCasePureTs(record, globalThis.pf1eNext);\n  expect(result.status).toBe(\"MATCH\");\n  // Previous failure on damageDealt: expected 44, actual 34\n});",
-      "original_book_verified": false
-    },
-    {
-      "fingerprint": "combat_spell::dr_hardness_material::pure_ts::damageDealt::dr10/evil|good+dr15/good",
-      "tier": "pure_ts",
-      "family": "combat_spell",
-      "subfamily": "dr_hardness_material",
-      "field": "damageDealt",
-      "triggeringRuleOrItem": "DR10/evil|good+DR15/good",
-      "count": 1,
-      "sampleCaseIds": [
-        "combat_spell_20261224_0001930"
-      ],
-      "expected": 28,
-      "actual": 13,
-      "detail": "DR damage mismatch (raw=28, prec=0, imm=true, enh=2, mats=[\"coldIron\"], blocked=15).",
-      "reproducesInFoundry": "not_applicable",
-      "foundryDetail": null,
-      "shrink": {
-        "originalComplexity": 3,
-        "minimalComplexity": 3,
-        "shrinkIterations": 2,
-        "reduced": false
-      },
-      "minimalInput": {
-        "kind": "dr_hardness_material",
-        "rawDamage": 28,
-        "damageType": "slashing",
-        "weaponEnhancement": 2,
-        "weaponMaterials": [
-          "cold_iron"
-        ],
-        "weaponEnchantments": [],
-        "isSpell": false,
-        "isAoe": true,
-        "precisionExtra": 0,
-        "targetPrecisionImmune": true,
-        "drEntries": [
-          {
-            "amount": 10,
-            "bypass": [
-              "evil",
-              "good"
-            ],
-            "bypassAll": false
-          },
-          {
-            "amount": 15,
-            "bypass": [
-              "good"
-            ],
-            "bypassAll": false
-          }
-        ],
-        "objectHardness": 15
-      },
-      "minimalExpected": {
-        "kind": "dr_hardness_material",
-        "effectiveMaterials": [
-          "cold_iron",
-          "magic"
-        ],
-        "damageDealt": 28,
-        "damageBlocked": 0,
-        "drBypassedCount": 0,
-        "hardnessApplied": 15,
-        "hardnessDamageDealt": 13,
-        "adamantineBypassedHardness": false,
-        "original_book_verified": false
-      },
-      "vitestSnippet": "it(\"regression: combat_spell::dr_hardness_material::pure_ts::damageDealt::dr10/evil|good+dr15/good\", async () => {\n  // original_book_verified: false\n  const record =\n    {\n      \"schemaVersion\": \"1.0.0\",\n      \"seed\": 20261224,\n      \"caseId\": \"combat_spell_20261224_0001930\",\n      \"family\": \"combat_spell\",\n      \"subfamily\": \"dr_hardness_material\",\n      \"profiles\": [\n        \"combat_dr_er\"\n      ],\n      \"original_book_verified\": false,\n      \"input\": {\n        \"kind\": \"dr_hardness_material\",\n        \"rawDamage\": 28,\n        \"damageType\": \"slashing\",\n        \"weaponEnhancement\": 2,\n        \"weaponMaterials\": [\n          \"cold_iron\"\n        ],\n        \"weaponEnchantments\": [],\n        \"isSpell\": false,\n        \"isAoe\": true,\n        \"precisionExtra\": 0,\n        \"targetPrecisionImmune\": true,\n        \"drEntries\": [\n          {\n            \"amount\": 10,\n            \"bypass\": [\n              \"evil\",\n              \"good\"\n            ],\n            \"bypassAll\": false\n          },\n          {\n            \"amount\": 15,\n            \"bypass\": [\n              \"good\"\n            ],\n            \"bypassAll\": false\n          }\n        ],\n        \"objectHardness\": 15\n      },\n      \"expected\": {\n        \"kind\": \"dr_hardness_material\",\n        \"effectiveMaterials\": [\n          \"cold_iron\",\n          \"magic\"\n        ],\n        \"damageDealt\": 28,\n        \"damageBlocked\": 0,\n        \"drBypassedCount\": 0,\n        \"hardnessApplied\": 15,\n        \"hardnessDamageDealt\": 13,\n        \"adamantineBypassedHardness\": false,\n        \"original_book_verified\": false\n      }\n    };\n  const result = evaluateCasePureTs(record, globalThis.pf1eNext);\n  expect(result.status).toBe(\"MATCH\");\n  // Previous failure on damageDealt: expected 28, actual 13\n});",
-      "original_book_verified": false
-    },
-    {
-      "fingerprint": "combat_spell::dr_hardness_material::pure_ts::damageDealt::dr10/good+dr15/evil",
-      "tier": "pure_ts",
-      "family": "combat_spell",
-      "subfamily": "dr_hardness_material",
-      "field": "damageDealt",
-      "triggeringRuleOrItem": "DR10/good+DR15/evil",
-      "count": 1,
-      "sampleCaseIds": [
-        "combat_spell_20261224_0000750"
-      ],
-      "expected": 35,
-      "actual": 25,
-      "detail": "DR damage mismatch (raw=21, prec=14, imm=false, enh=4, mats=[\"evil\",\"chaotic\",\"magic\",\"ghostTouch\",\"magic\"], blocked=10).",
-      "reproducesInFoundry": "not_applicable",
-      "foundryDetail": null,
-      "shrink": {
-        "originalComplexity": 5,
-        "minimalComplexity": 3,
-        "shrinkIterations": 4,
-        "reduced": true
-      },
-      "minimalInput": {
-        "kind": "dr_hardness_material",
-        "rawDamage": 21,
-        "damageType": "piercing",
-        "weaponEnhancement": 4,
-        "weaponMaterials": [
-          "evil"
-        ],
-        "weaponEnchantments": [],
-        "isSpell": false,
-        "isAoe": true,
-        "precisionExtra": 14,
-        "targetPrecisionImmune": false,
-        "drEntries": [
-          {
-            "amount": 10,
-            "bypass": [
-              "good"
-            ],
-            "bypassAll": false
-          },
-          {
-            "amount": 15,
-            "bypass": [
-              "evil"
-            ],
-            "bypassAll": false
-          }
-        ],
-        "objectHardness": 25
-      },
-      "minimalExpected": {
-        "kind": "dr_hardness_material",
-        "effectiveMaterials": [
-          "adamantine",
-          "chaotic",
-          "cold_iron",
-          "evil",
-          "ghost_touch",
-          "magic",
-          "silver"
-        ],
-        "damageDealt": 35,
-        "damageBlocked": 0,
-        "drBypassedCount": 0,
-        "hardnessApplied": 25,
-        "hardnessDamageDealt": 0,
-        "adamantineBypassedHardness": false,
-        "original_book_verified": false
-      },
-      "vitestSnippet": "it(\"regression: combat_spell::dr_hardness_material::pure_ts::damageDealt::dr10/good+dr15/evil\", async () => {\n  // original_book_verified: false\n  const record =\n    {\n      \"schemaVersion\": \"1.0.0\",\n      \"seed\": 20261224,\n      \"caseId\": \"combat_spell_20261224_0000750\",\n      \"family\": \"combat_spell\",\n      \"subfamily\": \"dr_hardness_material\",\n      \"profiles\": [\n        \"combat_dr_er\"\n      ],\n      \"original_book_verified\": false,\n      \"input\": {\n        \"kind\": \"dr_hardness_material\",\n        \"rawDamage\": 21,\n        \"damageType\": \"piercing\",\n        \"weaponEnhancement\": 4,\n        \"weaponMaterials\": [\n          \"evil\"\n        ],\n        \"weaponEnchantments\": [],\n        \"isSpell\": false,\n        \"isAoe\": true,\n        \"precisionExtra\": 14,\n        \"targetPrecisionImmune\": false,\n        \"drEntries\": [\n          {\n            \"amount\": 10,\n            \"bypass\": [\n              \"good\"\n            ],\n            \"bypassAll\": false\n          },\n          {\n            \"amount\": 15,\n            \"bypass\": [\n              \"evil\"\n            ],\n            \"bypassAll\": false\n          }\n        ],\n        \"objectHardness\": 25\n      },\n      \"expected\": {\n        \"kind\": \"dr_hardness_material\",\n        \"effectiveMaterials\": [\n          \"adamantine\",\n          \"chaotic\",\n          \"cold_iron\",\n          \"evil\",\n          \"ghost_touch\",\n          \"magic\",\n          \"silver\"\n        ],\n        \"damageDealt\": 35,\n        \"damageBlocked\": 0,\n        \"drBypassedCount\": 0,\n        \"hardnessApplied\": 25,\n        \"hardnessDamageDealt\": 0,\n        \"adamantineBypassedHardness\": false,\n        \"original_book_verified\": false\n      }\n    };\n  const result = evaluateCasePureTs(record, globalThis.pf1eNext);\n  expect(result.status).toBe(\"MATCH\");\n  // Previous failure on damageDealt: expected 35, actual 25\n});",
-      "original_book_verified": false
-    },
-    {
-      "fingerprint": "combat_spell::metamagic_slot_rod::pure_ts::z3Status::greater_shadow_conjuration",
-      "tier": "pure_ts",
-      "family": "combat_spell",
-      "subfamily": "metamagic_slot_rod",
-      "field": "z3Status",
-      "triggeringRuleOrItem": "greater_shadow_conjuration",
-      "count": 1,
-      "sampleCaseIds": [
-        "combat_spell_20261224_0001574"
-      ],
-      "expected": "PROVEN_ILLEGAL_UNSAT",
-      "actual": "PROVEN_LEGAL",
-      "detail": "Metamagic legality mismatch (violations=[], oracleUnsat=[\"A_METAMAGIC_04\",\"A_METAMAGIC_02\"]).",
-      "reproducesInFoundry": "not_applicable",
-      "foundryDetail": null,
-      "shrink": {
-        "originalComplexity": 1,
-        "minimalComplexity": 1,
-        "shrinkIterations": 0,
-        "reduced": false
-      },
-      "minimalInput": {
-        "kind": "metamagic_slot_rod",
-        "spellKey": "greater_shadow_conjuration",
-        "originalSpellLevel": 7,
-        "solidShadows": true,
-        "metamagicReducer": 1,
-        "metamagicRod": true,
-        "metamagicRodTier": "greater",
-        "metamagicRodCharges": 2,
-        "rodsAttemptedCount": 1,
-        "claimedEffectiveSlot": 7,
-        "metamagicFeats": [
-          "Solid Shadows"
-        ],
-        "metamagicAdjustments": [
-          1
-        ]
-      },
-      "minimalExpected": {
-        "kind": "metamagic_slot_rod",
-        "effectiveSlotLevel": 7,
-        "rodApplies": true,
-        "multipleRodsBlocked": false,
-        "z3Status": "PROVEN_ILLEGAL_UNSAT",
-        "unsatAxiomIds": [
-          "A_METAMAGIC_04",
-          "A_METAMAGIC_02"
-        ],
-        "original_book_verified": false
-      },
-      "vitestSnippet": "it(\"regression: combat_spell::metamagic_slot_rod::pure_ts::z3Status::greater_shadow_conjuration\", async () => {\n  // original_book_verified: false\n  const record =\n    {\n      \"schemaVersion\": \"1.0.0\",\n      \"seed\": 20261224,\n      \"caseId\": \"combat_spell_20261224_0001574\",\n      \"family\": \"combat_spell\",\n      \"subfamily\": \"metamagic_slot_rod\",\n      \"profiles\": [\n        \"spells_metamagic\"\n      ],\n      \"original_book_verified\": false,\n      \"input\": {\n        \"kind\": \"metamagic_slot_rod\",\n        \"spellKey\": \"greater_shadow_conjuration\",\n        \"originalSpellLevel\": 7,\n        \"solidShadows\": true,\n        \"metamagicReducer\": 1,\n        \"metamagicRod\": true,\n        \"metamagicRodTier\": \"greater\",\n        \"metamagicRodCharges\": 2,\n        \"rodsAttemptedCount\": 1,\n        \"claimedEffectiveSlot\": 7,\n        \"metamagicFeats\": [\n          \"Solid Shadows\"\n        ],\n        \"metamagicAdjustments\": [\n          1\n        ]\n      },\n      \"expected\": {\n        \"kind\": \"metamagic_slot_rod\",\n        \"effectiveSlotLevel\": 7,\n        \"rodApplies\": true,\n        \"multipleRodsBlocked\": false,\n        \"z3Status\": \"PROVEN_ILLEGAL_UNSAT\",\n        \"unsatAxiomIds\": [\n          \"A_METAMAGIC_04\",\n          \"A_METAMAGIC_02\"\n        ],\n        \"original_book_verified\": false\n      }\n    };\n  const result = evaluateCasePureTs(record, globalThis.pf1eNext);\n  expect(result.status).toBe(\"MATCH\");\n  // Previous failure on z3Status: expected \"PROVEN_ILLEGAL_UNSAT\", actual \"PROVEN_LEGAL\"\n});",
-      "original_book_verified": false
-    },
-    {
-      "fingerprint": "combat_spell::metamagic_slot_rod::pure_ts::z3Status::shadow_conjuration",
-      "tier": "pure_ts",
-      "family": "combat_spell",
-      "subfamily": "metamagic_slot_rod",
-      "field": "z3Status",
-      "triggeringRuleOrItem": "shadow_conjuration",
-      "count": 1,
-      "sampleCaseIds": [
-        "combat_spell_20261224_0000186"
-      ],
-      "expected": "PROVEN_ILLEGAL_UNSAT",
-      "actual": "PROVEN_LEGAL",
-      "detail": "Metamagic legality mismatch (violations=[], oracleUnsat=[\"A_METAMAGIC_04\",\"A_METAMAGIC_02\"]).",
-      "reproducesInFoundry": "not_applicable",
-      "foundryDetail": null,
-      "shrink": {
-        "originalComplexity": 1,
-        "minimalComplexity": 1,
-        "shrinkIterations": 0,
-        "reduced": false
-      },
-      "minimalInput": {
-        "kind": "metamagic_slot_rod",
-        "spellKey": "shadow_conjuration",
-        "originalSpellLevel": 4,
-        "solidShadows": true,
-        "metamagicReducer": 0,
-        "metamagicRod": true,
-        "metamagicRodTier": "greater",
-        "metamagicRodCharges": 1,
-        "rodsAttemptedCount": 1,
-        "claimedEffectiveSlot": 4,
-        "metamagicFeats": [
-          "Solid Shadows"
-        ],
-        "metamagicAdjustments": [
-          1
-        ]
-      },
-      "minimalExpected": {
-        "kind": "metamagic_slot_rod",
-        "effectiveSlotLevel": 4,
-        "rodApplies": true,
-        "multipleRodsBlocked": false,
-        "z3Status": "PROVEN_ILLEGAL_UNSAT",
-        "unsatAxiomIds": [
-          "A_METAMAGIC_04",
-          "A_METAMAGIC_02"
-        ],
-        "original_book_verified": false
-      },
-      "vitestSnippet": "it(\"regression: combat_spell::metamagic_slot_rod::pure_ts::z3Status::shadow_conjuration\", async () => {\n  // original_book_verified: false\n  const record =\n    {\n      \"schemaVersion\": \"1.0.0\",\n      \"seed\": 20261224,\n      \"caseId\": \"combat_spell_20261224_0000186\",\n      \"family\": \"combat_spell\",\n      \"subfamily\": \"metamagic_slot_rod\",\n      \"profiles\": [\n        \"spells_metamagic\"\n      ],\n      \"original_book_verified\": false,\n      \"input\": {\n        \"kind\": \"metamagic_slot_rod\",\n        \"spellKey\": \"shadow_conjuration\",\n        \"originalSpellLevel\": 4,\n        \"solidShadows\": true,\n        \"metamagicReducer\": 0,\n        \"metamagicRod\": true,\n        \"metamagicRodTier\": \"greater\",\n        \"metamagicRodCharges\": 1,\n        \"rodsAttemptedCount\": 1,\n        \"claimedEffectiveSlot\": 4,\n        \"metamagicFeats\": [\n          \"Solid Shadows\"\n        ],\n        \"metamagicAdjustments\": [\n          1\n        ]\n      },\n      \"expected\": {\n        \"kind\": \"metamagic_slot_rod\",\n        \"effectiveSlotLevel\": 4,\n        \"rodApplies\": true,\n        \"multipleRodsBlocked\": false,\n        \"z3Status\": \"PROVEN_ILLEGAL_UNSAT\",\n        \"unsatAxiomIds\": [\n          \"A_METAMAGIC_04\",\n          \"A_METAMAGIC_02\"\n        ],\n        \"original_book_verified\": false\n      }\n    };\n  const result = evaluateCasePureTs(record, globalThis.pf1eNext);\n  expect(result.status).toBe(\"MATCH\");\n  // Previous failure on z3Status: expected \"PROVEN_ILLEGAL_UNSAT\", actual \"PROVEN_LEGAL\"\n});",
-      "original_book_verified": false
-    },
-    {
-      "fingerprint": "combat_spell::shadow_magic_reality::pure_ts::disbelievedFloorValue::shades",
-      "tier": "pure_ts",
-      "family": "combat_spell",
-      "subfamily": "shadow_magic_reality",
-      "field": "disbelievedFloorValue",
-      "triggeringRuleOrItem": "shades",
-      "count": 1,
-      "sampleCaseIds": [
-        "combat_spell_20261224_0001038"
-      ],
-      "expected": 0,
-      "actual": 35,
-      "detail": "Shadow disbelievedFloorValue mismatch.",
-      "reproducesInFoundry": "not_applicable",
-      "foundryDetail": null,
-      "shrink": {
-        "originalComplexity": 0,
-        "minimalComplexity": 0,
-        "shrinkIterations": 0,
-        "reduced": false
-      },
-      "minimalInput": {
-        "kind": "shadow_magic_reality",
-        "spellKey": "shades",
-        "targetWillMod": 4,
-        "baseValue": 35,
-        "casterStatMod": 5,
-        "spellFocusBonus": 2,
-        "solidShadows": true,
-        "mimickedSpellLevel": null,
-        "metamagicReducer": 0,
-        "metamagicRod": true,
-        "metamagicRodTier": "lesser",
-        "metamagicRodCharges": 3
-      },
-      "minimalExpected": {
-        "kind": "shadow_magic_reality",
-        "legal": false,
-        "blockedReason": "effective_slot_level_10_exceeds_9_requires_reducer_or_rod",
-        "baseReality": 0.8,
-        "effectiveReality": 1,
-        "effectiveSlotLevel": 10,
-        "dc": 26,
-        "pDisbelieve": 0.05,
-        "expectedValue": 0,
-        "disbelievedFloorValue": 0,
-        "original_book_verified": false
-      },
-      "vitestSnippet": "it(\"regression: combat_spell::shadow_magic_reality::pure_ts::disbelievedFloorValue::shades\", async () => {\n  // original_book_verified: false\n  const record =\n    {\n      \"schemaVersion\": \"1.0.0\",\n      \"seed\": 20261224,\n      \"caseId\": \"combat_spell_20261224_0001038\",\n      \"family\": \"combat_spell\",\n      \"subfamily\": \"shadow_magic_reality\",\n      \"profiles\": [\n        \"spells_metamagic\",\n        \"illusions_senses\"\n      ],\n      \"original_book_verified\": false,\n      \"input\": {\n        \"kind\": \"shadow_magic_reality\",\n        \"spellKey\": \"shades\",\n        \"targetWillMod\": 4,\n        \"baseValue\": 35,\n        \"casterStatMod\": 5,\n        \"spellFocusBonus\": 2,\n        \"solidShadows\": true,\n        \"mimickedSpellLevel\": null,\n        \"metamagicReducer\": 0,\n        \"metamagicRod\": true,\n        \"metamagicRodTier\": \"lesser\",\n        \"metamagicRodCharges\": 3\n      },\n      \"expected\": {\n        \"kind\": \"shadow_magic_reality\",\n        \"legal\": false,\n        \"blockedReason\": \"effective_slot_level_10_exceeds_9_requires_reducer_or_rod\",\n        \"baseReality\": 0.8,\n        \"effectiveReality\": 1,\n        \"effectiveSlotLevel\": 10,\n        \"dc\": 26,\n        \"pDisbelieve\": 0.05,\n        \"expectedValue\": 0,\n        \"disbelievedFloorValue\": 0,\n        \"original_book_verified\": false\n      }\n    };\n  const result = evaluateCasePureTs(record, globalThis.pf1eNext);\n  expect(result.status).toBe(\"MATCH\");\n  // Previous failure on disbelievedFloorValue: expected 0, actual 35\n});",
-      "original_book_verified": false
-    },
-    {
-      "fingerprint": "combat_spell::shadow_magic_reality::pure_ts::expectedValue::shades",
-      "tier": "pure_ts",
-      "family": "combat_spell",
-      "subfamily": "shadow_magic_reality",
-      "field": "expectedValue",
-      "triggeringRuleOrItem": "shades",
-      "count": 1,
-      "sampleCaseIds": [
-        "combat_spell_20261224_0001038"
-      ],
-      "expected": 0,
-      "actual": 35,
-      "detail": "Shadow expectedValue mismatch.",
-      "reproducesInFoundry": "not_applicable",
-      "foundryDetail": null,
-      "shrink": {
-        "originalComplexity": 0,
-        "minimalComplexity": 0,
-        "shrinkIterations": 0,
-        "reduced": false
-      },
-      "minimalInput": {
-        "kind": "shadow_magic_reality",
-        "spellKey": "shades",
-        "targetWillMod": 4,
-        "baseValue": 35,
-        "casterStatMod": 5,
-        "spellFocusBonus": 2,
-        "solidShadows": true,
-        "mimickedSpellLevel": null,
-        "metamagicReducer": 0,
-        "metamagicRod": true,
-        "metamagicRodTier": "lesser",
-        "metamagicRodCharges": 3
-      },
-      "minimalExpected": {
-        "kind": "shadow_magic_reality",
-        "legal": false,
-        "blockedReason": "effective_slot_level_10_exceeds_9_requires_reducer_or_rod",
-        "baseReality": 0.8,
-        "effectiveReality": 1,
-        "effectiveSlotLevel": 10,
-        "dc": 26,
-        "pDisbelieve": 0.05,
-        "expectedValue": 0,
-        "disbelievedFloorValue": 0,
-        "original_book_verified": false
-      },
-      "vitestSnippet": "it(\"regression: combat_spell::shadow_magic_reality::pure_ts::expectedValue::shades\", async () => {\n  // original_book_verified: false\n  const record =\n    {\n      \"schemaVersion\": \"1.0.0\",\n      \"seed\": 20261224,\n      \"caseId\": \"combat_spell_20261224_0001038\",\n      \"family\": \"combat_spell\",\n      \"subfamily\": \"shadow_magic_reality\",\n      \"profiles\": [\n        \"spells_metamagic\",\n        \"illusions_senses\"\n      ],\n      \"original_book_verified\": false,\n      \"input\": {\n        \"kind\": \"shadow_magic_reality\",\n        \"spellKey\": \"shades\",\n        \"targetWillMod\": 4,\n        \"baseValue\": 35,\n        \"casterStatMod\": 5,\n        \"spellFocusBonus\": 2,\n        \"solidShadows\": true,\n        \"mimickedSpellLevel\": null,\n        \"metamagicReducer\": 0,\n        \"metamagicRod\": true,\n        \"metamagicRodTier\": \"lesser\",\n        \"metamagicRodCharges\": 3\n      },\n      \"expected\": {\n        \"kind\": \"shadow_magic_reality\",\n        \"legal\": false,\n        \"blockedReason\": \"effective_slot_level_10_exceeds_9_requires_reducer_or_rod\",\n        \"baseReality\": 0.8,\n        \"effectiveReality\": 1,\n        \"effectiveSlotLevel\": 10,\n        \"dc\": 26,\n        \"pDisbelieve\": 0.05,\n        \"expectedValue\": 0,\n        \"disbelievedFloorValue\": 0,\n        \"original_book_verified\": false\n      }\n    };\n  const result = evaluateCasePureTs(record, globalThis.pf1eNext);\n  expect(result.status).toBe(\"MATCH\");\n  // Previous failure on expectedValue: expected 0, actual 35\n});",
-      "original_book_verified": false
-    },
-    {
-      "fingerprint": "combat_spell::swarm_incorporeal::pure_ts::damageDealt::_incorp_fire",
-      "tier": "pure_ts",
-      "family": "combat_spell",
-      "subfamily": "swarm_incorporeal",
-      "field": "damageDealt",
-      "triggeringRuleOrItem": "_incorp_fire",
-      "count": 1,
-      "sampleCaseIds": [
-        "combat_spell_20261224_0000322"
-      ],
-      "expected": 17,
-      "actual": 34,
-      "detail": "Swarm/Incorp damage mismatch (raw=34, type=fire, isSpell=true, isAoe=false, mats=[\"force\"], swarm=null, incorp=true).",
-      "reproducesInFoundry": "not_applicable",
-      "foundryDetail": null,
-      "shrink": {
-        "originalComplexity": 1,
-        "minimalComplexity": 1,
-        "shrinkIterations": 0,
-        "reduced": false
-      },
-      "minimalInput": {
-        "kind": "swarm_incorporeal",
-        "rawDamage": 34,
-        "damageType": "fire",
-        "weaponMaterials": [
-          "force"
-        ],
-        "isSpell": true,
-        "isAoe": false,
-        "targetIsSwarm": false,
-        "swarmSize": null,
-        "targetIsIncorporeal": true
-      },
-      "minimalExpected": {
-        "kind": "swarm_incorporeal",
-        "damageDealt": 17,
-        "targetEndHp": 83,
-        "swarmWeaponImmune": false,
-        "incorporealMultiplier": 1,
-        "original_book_verified": false
-      },
-      "vitestSnippet": "it(\"regression: combat_spell::swarm_incorporeal::pure_ts::damageDealt::_incorp_fire\", async () => {\n  // original_book_verified: false\n  const record =\n    {\n      \"schemaVersion\": \"1.0.0\",\n      \"seed\": 20261224,\n      \"caseId\": \"combat_spell_20261224_0000322\",\n      \"family\": \"combat_spell\",\n      \"subfamily\": \"swarm_incorporeal\",\n      \"profiles\": [\n        \"swarms_regen\",\n        \"combat_dr_er\"\n      ],\n      \"original_book_verified\": false,\n      \"input\": {\n        \"kind\": \"swarm_incorporeal\",\n        \"rawDamage\": 34,\n        \"damageType\": \"fire\",\n        \"weaponMaterials\": [\n          \"force\"\n        ],\n        \"isSpell\": true,\n        \"isAoe\": false,\n        \"targetIsSwarm\": false,\n        \"swarmSize\": null,\n        \"targetIsIncorporeal\": true\n      },\n      \"expected\": {\n        \"kind\": \"swarm_incorporeal\",\n        \"damageDealt\": 17,\n        \"targetEndHp\": 83,\n        \"swarmWeaponImmune\": false,\n        \"incorporealMultiplier\": 1,\n        \"original_book_verified\": false\n      }\n    };\n  const result = evaluateCasePureTs(record, globalThis.pf1eNext);\n  expect(result.status).toBe(\"MATCH\");\n  // Previous failure on damageDealt: expected 17, actual 34\n});",
-      "original_book_verified": false
-    },
-    {
-      "fingerprint": "combat_spell::swarm_incorporeal::pure_ts::damageDealt::_incorp_slashing",
-      "tier": "pure_ts",
-      "family": "combat_spell",
-      "subfamily": "swarm_incorporeal",
-      "field": "damageDealt",
-      "triggeringRuleOrItem": "_incorp_slashing",
-      "count": 1,
-      "sampleCaseIds": [
-        "combat_spell_20261224_0000570"
-      ],
-      "expected": 0,
-      "actual": 19,
-      "detail": "Swarm/Incorp damage mismatch (raw=39, type=slashing, isSpell=true, isAoe=false, mats=[], swarm=null, incorp=true).",
-      "reproducesInFoundry": "not_applicable",
-      "foundryDetail": null,
-      "shrink": {
-        "originalComplexity": 0,
-        "minimalComplexity": 0,
-        "shrinkIterations": 0,
-        "reduced": false
-      },
-      "minimalInput": {
-        "kind": "swarm_incorporeal",
-        "rawDamage": 39,
-        "damageType": "slashing",
-        "weaponMaterials": [],
-        "isSpell": true,
-        "isAoe": false,
-        "targetIsSwarm": false,
-        "swarmSize": null,
-        "targetIsIncorporeal": true
-      },
-      "minimalExpected": {
-        "kind": "swarm_incorporeal",
-        "damageDealt": 0,
-        "targetEndHp": 100,
-        "swarmWeaponImmune": false,
-        "incorporealMultiplier": 0,
-        "original_book_verified": false
-      },
-      "vitestSnippet": "it(\"regression: combat_spell::swarm_incorporeal::pure_ts::damageDealt::_incorp_slashing\", async () => {\n  // original_book_verified: false\n  const record =\n    {\n      \"schemaVersion\": \"1.0.0\",\n      \"seed\": 20261224,\n      \"caseId\": \"combat_spell_20261224_0000570\",\n      \"family\": \"combat_spell\",\n      \"subfamily\": \"swarm_incorporeal\",\n      \"profiles\": [\n        \"swarms_regen\",\n        \"combat_dr_er\"\n      ],\n      \"original_book_verified\": false,\n      \"input\": {\n        \"kind\": \"swarm_incorporeal\",\n        \"rawDamage\": 39,\n        \"damageType\": \"slashing\",\n        \"weaponMaterials\": [],\n        \"isSpell\": true,\n        \"isAoe\": false,\n        \"targetIsSwarm\": false,\n        \"swarmSize\": null,\n        \"targetIsIncorporeal\": true\n      },\n      \"expected\": {\n        \"kind\": \"swarm_incorporeal\",\n        \"damageDealt\": 0,\n        \"targetEndHp\": 100,\n        \"swarmWeaponImmune\": false,\n        \"incorporealMultiplier\": 0,\n        \"original_book_verified\": false\n      }\n    };\n  const result = evaluateCasePureTs(record, globalThis.pf1eNext);\n  expect(result.status).toBe(\"MATCH\");\n  // Previous failure on damageDealt: expected 0, actual 19\n});",
-      "original_book_verified": false
-    },
-    {
-      "fingerprint": "combat_spell::swarm_incorporeal::pure_ts::damageDealt::swarm__bludgeoning",
-      "tier": "pure_ts",
-      "family": "combat_spell",
-      "subfamily": "swarm_incorporeal",
-      "field": "damageDealt",
-      "triggeringRuleOrItem": "swarm__bludgeoning",
-      "count": 1,
-      "sampleCaseIds": [
-        "combat_spell_20261224_0001054"
-      ],
-      "expected": 22,
-      "actual": 0,
-      "detail": "Swarm/Incorp damage mismatch (raw=22, type=bludgeoning, isSpell=true, isAoe=false, mats=[\"magic\"], swarm=Diminutive, incorp=false).",
-      "reproducesInFoundry": "not_applicable",
-      "foundryDetail": null,
-      "shrink": {
-        "originalComplexity": 1,
-        "minimalComplexity": 1,
-        "shrinkIterations": 0,
-        "reduced": false
-      },
-      "minimalInput": {
-        "kind": "swarm_incorporeal",
-        "rawDamage": 22,
-        "damageType": "bludgeoning",
-        "weaponMaterials": [
-          "magic"
-        ],
-        "isSpell": true,
-        "isAoe": false,
-        "targetIsSwarm": true,
-        "swarmSize": "Diminutive",
-        "targetIsIncorporeal": false
-      },
-      "minimalExpected": {
-        "kind": "swarm_incorporeal",
-        "damageDealt": 22,
-        "targetEndHp": 78,
-        "swarmWeaponImmune": false,
-        "incorporealMultiplier": 1,
-        "original_book_verified": false
-      },
-      "vitestSnippet": "it(\"regression: combat_spell::swarm_incorporeal::pure_ts::damageDealt::swarm__bludgeoning\", async () => {\n  // original_book_verified: false\n  const record =\n    {\n      \"schemaVersion\": \"1.0.0\",\n      \"seed\": 20261224,\n      \"caseId\": \"combat_spell_20261224_0001054\",\n      \"family\": \"combat_spell\",\n      \"subfamily\": \"swarm_incorporeal\",\n      \"profiles\": [\n        \"swarms_regen\",\n        \"combat_dr_er\"\n      ],\n      \"original_book_verified\": false,\n      \"input\": {\n        \"kind\": \"swarm_incorporeal\",\n        \"rawDamage\": 22,\n        \"damageType\": \"bludgeoning\",\n        \"weaponMaterials\": [\n          \"magic\"\n        ],\n        \"isSpell\": true,\n        \"isAoe\": false,\n        \"targetIsSwarm\": true,\n        \"swarmSize\": \"Diminutive\",\n        \"targetIsIncorporeal\": false\n      },\n      \"expected\": {\n        \"kind\": \"swarm_incorporeal\",\n        \"damageDealt\": 22,\n        \"targetEndHp\": 78,\n        \"swarmWeaponImmune\": false,\n        \"incorporealMultiplier\": 1,\n        \"original_book_verified\": false\n      }\n    };\n  const result = evaluateCasePureTs(record, globalThis.pf1eNext);\n  expect(result.status).toBe(\"MATCH\");\n  // Previous failure on damageDealt: expected 22, actual 0\n});",
-      "original_book_verified": false
-    },
-    {
-      "fingerprint": "combat_spell::swarm_incorporeal::pure_ts::damageDealt::swarm__piercing",
-      "tier": "pure_ts",
-      "family": "combat_spell",
-      "subfamily": "swarm_incorporeal",
-      "field": "damageDealt",
-      "triggeringRuleOrItem": "swarm__piercing",
-      "count": 1,
-      "sampleCaseIds": [
-        "combat_spell_20261224_0001962"
-      ],
-      "expected": 9,
-      "actual": 0,
-      "detail": "Swarm/Incorp damage mismatch (raw=9, type=piercing, isSpell=true, isAoe=false, mats=[], swarm=Fine, incorp=false).",
-      "reproducesInFoundry": "not_applicable",
-      "foundryDetail": null,
-      "shrink": {
-        "originalComplexity": 0,
-        "minimalComplexity": 0,
-        "shrinkIterations": 0,
-        "reduced": false
-      },
-      "minimalInput": {
-        "kind": "swarm_incorporeal",
-        "rawDamage": 9,
-        "damageType": "piercing",
-        "weaponMaterials": [],
-        "isSpell": true,
-        "isAoe": false,
-        "targetIsSwarm": true,
-        "swarmSize": "Fine",
-        "targetIsIncorporeal": false
-      },
-      "minimalExpected": {
-        "kind": "swarm_incorporeal",
-        "damageDealt": 9,
-        "targetEndHp": 91,
-        "swarmWeaponImmune": false,
-        "incorporealMultiplier": 1,
-        "original_book_verified": false
-      },
-      "vitestSnippet": "it(\"regression: combat_spell::swarm_incorporeal::pure_ts::damageDealt::swarm__piercing\", async () => {\n  // original_book_verified: false\n  const record =\n    {\n      \"schemaVersion\": \"1.0.0\",\n      \"seed\": 20261224,\n      \"caseId\": \"combat_spell_20261224_0001962\",\n      \"family\": \"combat_spell\",\n      \"subfamily\": \"swarm_incorporeal\",\n      \"profiles\": [\n        \"swarms_regen\",\n        \"combat_dr_er\"\n      ],\n      \"original_book_verified\": false,\n      \"input\": {\n        \"kind\": \"swarm_incorporeal\",\n        \"rawDamage\": 9,\n        \"damageType\": \"piercing\",\n        \"weaponMaterials\": [],\n        \"isSpell\": true,\n        \"isAoe\": false,\n        \"targetIsSwarm\": true,\n        \"swarmSize\": \"Fine\",\n        \"targetIsIncorporeal\": false\n      },\n      \"expected\": {\n        \"kind\": \"swarm_incorporeal\",\n        \"damageDealt\": 9,\n        \"targetEndHp\": 91,\n        \"swarmWeaponImmune\": false,\n        \"incorporealMultiplier\": 1,\n        \"original_book_verified\": false\n      }\n    };\n  const result = evaluateCasePureTs(record, globalThis.pf1eNext);\n  expect(result.status).toBe(\"MATCH\");\n  // Previous failure on damageDealt: expected 9, actual 0\n});",
-      "original_book_verified": false
-    }
-  ],
-  "unimplementedGaps": [
-    {
-      "key": "derived_sheet::fractional_bonuses_unimplemented",
-      "family": "derived_sheet",
-      "subfamily": "amf_active",
-      "kind": "fractional_bonuses_unimplemented",
-      "detail": "Fractional multiclass BAB/save bonuses (PU p. 96) are not yet enabled in CharacterBuilder.",
-      "count": 114,
-      "sampleCaseIds": [
-        "derived_sheet_20261224_0000097",
-        "derived_sheet_20261224_0000129",
-        "derived_sheet_20261224_0000149",
-        "derived_sheet_20261224_0000181",
-        "derived_sheet_20261224_0000189"
-      ],
-      "original_book_verified": false
-    },
-    {
-      "key": "combat_spell::undead_negative_energy_polarity",
-      "family": "combat_spell",
-      "subfamily": "energy_resist_vuln",
-      "kind": "undead_negative_energy_polarity",
-      "detail": "ResistanceDRResolver.resolveDamage() does not model undead negative-energy healing polarity.",
-      "count": 1,
-      "sampleCaseIds": [
-        "combat_spell_20261224_0000034"
-      ],
-      "original_book_verified": false
-    }
-  ],
+  "uniqueRealDivergences": [],
+  "unimplementedGaps": [],
   "hydrationGaps": [
     {
-      "key": "missing_trait::Focused Burn",
+      "key": "missing_trait::Unscathed",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Focused Burn",
-      "detail": "Trait \"Focused Burn\" not found in CompiledRuleIndex.",
+      "name": "Unscathed",
+      "detail": "Trait \"Unscathed\" not found in CompiledRuleIndex character traits.",
       "count": 3,
       "sampleCaseIds": [
-        "legality_20261224_0000524",
-        "legality_20261224_0001324",
-        "legality_20261224_0001384"
+        "legality_20261226_0000280",
+        "legality_20261226_0003980",
+        "legality_20261226_0008604"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Gifted Adept",
+      "key": "missing_trait::Weapon of Peace",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Gifted Adept",
-      "detail": "Trait \"Gifted Adept\" not found in CompiledRuleIndex.",
+      "name": "Weapon of Peace",
+      "detail": "Trait \"Weapon of Peace\" not found in CompiledRuleIndex character traits.",
+      "count": 3,
+      "sampleCaseIds": [
+        "legality_20261226_0000084",
+        "legality_20261226_0000292",
+        "legality_20261226_0004932"
+      ],
+      "original_book_verified": false
+    },
+    {
+      "key": "missing_trait::Bloodthirsty",
+      "family": "legality",
+      "subfamily": "double_same_category_trait",
+      "kind": "missing_trait",
+      "name": "Bloodthirsty",
+      "detail": "Trait \"Bloodthirsty\" not found in CompiledRuleIndex character traits.",
       "count": 2,
       "sampleCaseIds": [
-        "legality_20261224_0001492",
-        "legality_20261224_0001696"
+        "legality_20261226_0005504",
+        "legality_20261226_0009608"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Arodenite Sword Training",
+      "key": "missing_trait::Merciful Scimitar",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Arodenite Sword Training",
-      "detail": "Trait \"Arodenite Sword Training\" not found in CompiledRuleIndex.",
-      "count": 1,
+      "name": "Merciful Scimitar",
+      "detail": "Trait \"Merciful Scimitar\" not found in CompiledRuleIndex character traits.",
+      "count": 2,
       "sampleCaseIds": [
-        "legality_20261224_0000180"
+        "legality_20261226_0006968",
+        "legality_20261226_0007084"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Blade of the Society",
+      "key": "missing_trait::Shadow Trained",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Blade of the Society",
-      "detail": "Trait \"Blade of the Society\" not found in CompiledRuleIndex.",
-      "count": 1,
+      "name": "Shadow Trained",
+      "detail": "Trait \"Shadow Trained\" not found in CompiledRuleIndex character traits.",
+      "count": 2,
       "sampleCaseIds": [
-        "legality_20261224_0000180"
+        "legality_20261226_0002188",
+        "legality_20261226_0009844"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Careful Combatant",
+      "key": "missing_trait::Acadamae Neophyte",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Careful Combatant",
-      "detail": "Trait \"Careful Combatant\" not found in CompiledRuleIndex.",
+      "name": "Acadamae Neophyte",
+      "detail": "Trait \"Acadamae Neophyte\" not found in CompiledRuleIndex character traits.",
       "count": 1,
       "sampleCaseIds": [
-        "legality_20261224_0001836"
+        "legality_20261226_0006776"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Distance Aptitude",
+      "key": "missing_trait::Ascendant Recollection",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Distance Aptitude",
-      "detail": "Trait \"Distance Aptitude\" not found in CompiledRuleIndex.",
+      "name": "Ascendant Recollection",
+      "detail": "Trait \"Ascendant Recollection\" not found in CompiledRuleIndex character traits.",
       "count": 1,
       "sampleCaseIds": [
-        "legality_20261224_0000188"
+        "legality_20261226_0008004"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Domineering",
+      "key": "missing_trait::Axe to Grind",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Domineering",
-      "detail": "Trait \"Domineering\" not found in CompiledRuleIndex.",
+      "name": "Axe to Grind",
+      "detail": "Trait \"Axe to Grind\" not found in CompiledRuleIndex character traits.",
       "count": 1,
       "sampleCaseIds": [
-        "legality_20261224_0001676"
+        "legality_20261226_0007024"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Magical Knack",
+      "key": "missing_trait::Balancer's Banishing",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Magical Knack",
-      "detail": "Trait \"Magical Knack\" not found in CompiledRuleIndex.",
+      "name": "Balancer's Banishing",
+      "detail": "Trait \"Balancer's Banishing\" not found in CompiledRuleIndex character traits.",
       "count": 1,
       "sampleCaseIds": [
-        "legality_20261224_0000800"
+        "legality_20261226_0009276"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Monster Challenger",
+      "key": "missing_trait::Born under the Stranger",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Monster Challenger",
-      "detail": "Trait \"Monster Challenger\" not found in CompiledRuleIndex.",
+      "name": "Born under the Stranger",
+      "detail": "Trait \"Born under the Stranger\" not found in CompiledRuleIndex character traits.",
       "count": 1,
       "sampleCaseIds": [
-        "legality_20261224_0000988"
+        "legality_20261226_0003620"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Outsider Ties",
+      "key": "missing_trait::Desperate Speed",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Outsider Ties",
-      "detail": "Trait \"Outsider Ties\" not found in CompiledRuleIndex.",
+      "name": "Desperate Speed",
+      "detail": "Trait \"Desperate Speed\" not found in CompiledRuleIndex character traits.",
       "count": 1,
       "sampleCaseIds": [
-        "legality_20261224_0000968"
+        "legality_20261226_0004320"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Overwhelming Beauty",
+      "key": "missing_trait::Diabolical Dabbler",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Overwhelming Beauty",
-      "detail": "Trait \"Overwhelming Beauty\" not found in CompiledRuleIndex.",
+      "name": "Diabolical Dabbler",
+      "detail": "Trait \"Diabolical Dabbler\" not found in CompiledRuleIndex character traits.",
       "count": 1,
       "sampleCaseIds": [
-        "legality_20261224_0001896"
+        "legality_20261226_0003980"
       ],
       "original_book_verified": false
     },
     {
-      "key": "missing_trait::Two-World Magic",
+      "key": "missing_trait::Faith's Hunter",
       "family": "legality",
       "subfamily": "double_same_category_trait",
       "kind": "missing_trait",
-      "name": "Two-World Magic",
-      "detail": "Trait \"Two-World Magic\" not found in CompiledRuleIndex.",
+      "name": "Faith's Hunter",
+      "detail": "Trait \"Faith's Hunter\" not found in CompiledRuleIndex character traits.",
       "count": 1,
       "sampleCaseIds": [
-        "legality_20261224_0000524"
+        "legality_20261226_0006008"
+      ],
+      "original_book_verified": false
+    },
+    {
+      "key": "missing_trait::Greater Link",
+      "family": "legality",
+      "subfamily": "double_same_category_trait",
+      "kind": "missing_trait",
+      "name": "Greater Link",
+      "detail": "Trait \"Greater Link\" not found in CompiledRuleIndex character traits.",
+      "count": 1,
+      "sampleCaseIds": [
+        "legality_20261226_0001728"
+      ],
+      "original_book_verified": false
+    },
+    {
+      "key": "missing_trait::Horrifying Mind",
+      "family": "legality",
+      "subfamily": "double_same_category_trait",
+      "kind": "missing_trait",
+      "name": "Horrifying Mind",
+      "detail": "Trait \"Horrifying Mind\" not found in CompiledRuleIndex character traits.",
+      "count": 1,
+      "sampleCaseIds": [
+        "legality_20261226_0000180"
+      ],
+      "original_book_verified": false
+    },
+    {
+      "key": "missing_trait::Jacket Training",
+      "family": "legality",
+      "subfamily": "double_same_category_trait",
+      "kind": "missing_trait",
+      "name": "Jacket Training",
+      "detail": "Trait \"Jacket Training\" not found in CompiledRuleIndex character traits.",
+      "count": 1,
+      "sampleCaseIds": [
+        "legality_20261226_0004200"
+      ],
+      "original_book_verified": false
+    },
+    {
+      "key": "missing_trait::Larger Than Life",
+      "family": "legality",
+      "subfamily": "double_same_category_trait",
+      "kind": "missing_trait",
+      "name": "Larger Than Life",
+      "detail": "Trait \"Larger Than Life\" not found in CompiledRuleIndex character traits.",
+      "count": 1,
+      "sampleCaseIds": [
+        "legality_20261226_0003696"
+      ],
+      "original_book_verified": false
+    },
+    {
+      "key": "missing_trait::Less Effort",
+      "family": "legality",
+      "subfamily": "double_same_category_trait",
+      "kind": "missing_trait",
+      "name": "Less Effort",
+      "detail": "Trait \"Less Effort\" not found in CompiledRuleIndex character traits.",
+      "count": 1,
+      "sampleCaseIds": [
+        "legality_20261226_0007388"
+      ],
+      "original_book_verified": false
+    },
+    {
+      "key": "missing_trait::Never Stop Shooting",
+      "family": "legality",
+      "subfamily": "double_same_category_trait",
+      "kind": "missing_trait",
+      "name": "Never Stop Shooting",
+      "detail": "Trait \"Never Stop Shooting\" not found in CompiledRuleIndex character traits.",
+      "count": 1,
+      "sampleCaseIds": [
+        "legality_20261226_0002000"
+      ],
+      "original_book_verified": false
+    },
+    {
+      "key": "missing_trait::Pathfinder's Focus",
+      "family": "legality",
+      "subfamily": "double_same_category_trait",
+      "kind": "missing_trait",
+      "name": "Pathfinder's Focus",
+      "detail": "Trait \"Pathfinder's Focus\" not found in CompiledRuleIndex character traits.",
+      "count": 1,
+      "sampleCaseIds": [
+        "legality_20261226_0009404"
+      ],
+      "original_book_verified": false
+    },
+    {
+      "key": "missing_trait::Scholar of the Analects",
+      "family": "legality",
+      "subfamily": "double_same_category_trait",
+      "kind": "missing_trait",
+      "name": "Scholar of the Analects",
+      "detail": "Trait \"Scholar of the Analects\" not found in CompiledRuleIndex character traits.",
+      "count": 1,
+      "sampleCaseIds": [
+        "legality_20261226_0007952"
+      ],
+      "original_book_verified": false
+    },
+    {
+      "key": "missing_trait::Tenacious Shifting",
+      "family": "legality",
+      "subfamily": "double_same_category_trait",
+      "kind": "missing_trait",
+      "name": "Tenacious Shifting",
+      "detail": "Trait \"Tenacious Shifting\" not found in CompiledRuleIndex character traits.",
+      "count": 1,
+      "sampleCaseIds": [
+        "legality_20261226_0003140"
+      ],
+      "original_book_verified": false
+    },
+    {
+      "key": "missing_trait::Threatening Defender",
+      "family": "legality",
+      "subfamily": "double_same_category_trait",
+      "kind": "missing_trait",
+      "name": "Threatening Defender",
+      "detail": "Trait \"Threatening Defender\" not found in CompiledRuleIndex character traits.",
+      "count": 1,
+      "sampleCaseIds": [
+        "legality_20261226_0007872"
+      ],
+      "original_book_verified": false
+    },
+    {
+      "key": "missing_trait::Volatile Fuse",
+      "family": "legality",
+      "subfamily": "double_same_category_trait",
+      "kind": "missing_trait",
+      "name": "Volatile Fuse",
+      "detail": "Trait \"Volatile Fuse\" not found in CompiledRuleIndex character traits.",
+      "count": 1,
+      "sampleCaseIds": [
+        "legality_20261226_0009932"
+      ],
+      "original_book_verified": false
+    },
+    {
+      "key": "missing_trait::Wary Eye",
+      "family": "legality",
+      "subfamily": "double_same_category_trait",
+      "kind": "missing_trait",
+      "name": "Wary Eye",
+      "detail": "Trait \"Wary Eye\" not found in CompiledRuleIndex character traits.",
+      "count": 1,
+      "sampleCaseIds": [
+        "legality_20261226_0009716"
       ],
       "original_book_verified": false
     }

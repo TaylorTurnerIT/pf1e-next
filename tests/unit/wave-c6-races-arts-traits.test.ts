@@ -166,8 +166,8 @@ describe("Wave C6 Part 3 — Compiled Races Catalog", () => {
     expect(android.senses.lowLightVision).toBe(true);
   });
 
-  it("links compiled race slugs cleanly against real compiled_trait_rules.json (516 ARTs, 1524 traits)", () => {
-    expect(traitRules.traits.length).toBe(1524);
+  it("links compiled race slugs cleanly against real compiled_trait_rules.json (516 ARTs, 1538 traits)", () => {
+    expect(traitRules.traits.length).toBe(1538);
     const altCount = traitRules.racialTraits.filter((rt) => rt.isAlternate).length;
     expect(altCount).toBe(516);
 
@@ -493,9 +493,9 @@ describe("Wave C6 Part 3 — Character Trait Budget & Category Stacking (APG p. 
   });
 });
 
-describe("Wave C6 Stage 2 — 13-Pack CompiledRuleIndex & Live Character Builder Integration", () => {
-  it("loads compiled_races_catalog.json across all 13 packs with O(1) alias lookups and barrel exports", async () => {
-    expect(Object.keys(COMPILED_PACK_FILENAMES)).toHaveLength(13);
+describe("Wave C6 Stage 2 — 15-Pack CompiledRuleIndex & Live Character Builder Integration", () => {
+  it("loads compiled_races_catalog.json across all 15 packs with O(1) alias lookups and barrel exports", async () => {
+    expect(Object.keys(COMPILED_PACK_FILENAMES)).toHaveLength(15);
     expect(COMPILED_PACK_FILENAMES.racesCatalog).toBe("compiled_races_catalog.json");
 
     const index = await loadCompiledRuleIndex((filename) =>

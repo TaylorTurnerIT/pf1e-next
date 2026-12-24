@@ -166,7 +166,7 @@ describe("Wave C3 Stage-2 Integration", () => {
       }
 
       // Cross-check manifest counts match Stage 2G totals
-      expect(manifest.counts.curatedEquipmentOverlayRules).toBe(65);
+      expect(manifest.counts.curatedEquipmentOverlayRules).toBe(80);
       expect(manifest.counts.curatedConsumableRules).toBe(106);
       expect(manifest.counts.invalidRuleElements).toBe(0);
       expect(manifest.counts.danglingLegacyPf1Uuids).toBe(0);

@@ -1,0 +1,870 @@
+/**
+ * PF1e-Next Pure-TypeScript Prestige Classes & Fractional Multiclass (`PU p. 96`)
+ * Engine (`module/rules/prestige-and-fractional.ts`).
+ *
+ * Covers:
+ * 1. Exact integer-rational Fractional Multiclass BAB & Base Saves (*Pathfinder Unchained* p. 96):
+ *    - BAB denominator 4 (`high=4/4`, `med=3/4`, `low=2/4`).
+ *    - Saves denominator 6 (`good=3/6`, `poor=2/6`, `+2` (`+12/6`) added ONCE per save if ANY class is good).
+ *    - ZERO floating-point drift (e.g., `3 * 1/3 = 1` exact, never `0.9999999999 -> 0`).
+ * 2. Structured catalog of 14 core/iconic PF1e prestige classes with HD, BAB rate, good saves,
+ *    entry prerequisites, and exact level-by-level spellcasting advancement schedules.
+ * 3. Strict single-target class binding (one prestige class cannot advance two arcane classes
+ *    simultaneously; `mystic_theurge` binds strictly 1 arcane + 1 divine class).
+ * 4. *Prestigious Spellcaster* feat recovery strictly bound to the chosen favored prestige class's
+ *    actually taken dead levels.
+ *
+ * Track B parity references: `formal/PF1e/Tier3Systems.lean` (`babQuarterRate`,
+ * `fractionalGoodSaveDipBonus`), `pf1_sys/feats_prestige.py`.
+ *
+ * Pure TypeScript only — zero Foundry VTT globals, zero DOM dependencies,
+ * zero Node-only imports.
+ *
+ * Provenance: `original_book_verified: false`.
+ */
+
+/* -------------------------------------------------------------------------- */
+/*  Shared Helpers & Canonical Normalizers                                    */
+/* -------------------------------------------------------------------------- */
+
+function toSnakeToken(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  const trimmed = raw.trim();
+  if (trimmed.length === 0) return null;
+  const snake = trimmed
+    .replace(/([a-z0-9])([A-Z])/g, "$1_$2")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "");
+  return snake.length > 0 ? snake : null;
+}
+
+function toFiniteInt(value: number, fallback = 0): number {
+  if (!Number.isFinite(value)) return fallback;
+  return Math.trunc(value);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  1. Fractional Multiclass BAB & Base Saves (PU p. 96)                      */
+/* -------------------------------------------------------------------------- */
+
+export type BabProgressionRate = "high" | "med" | "low";
+export type SaveProgressionRate = "good" | "poor";
+
+export interface ClassProgressionEntry {
+  readonly classSlug: string;
+  readonly level: number;
+  readonly babRate: BabProgressionRate;
+  readonly fortRate: SaveProgressionRate;
+  readonly refRate: SaveProgressionRate;
+  readonly willRate: SaveProgressionRate;
+}
+
+export interface RationalValue {
+  readonly numerator: number;
+  readonly denominator: number;
+}
+
+export interface FractionalBaseBonusesResult {
+  readonly totalLevel: number;
+  readonly fractionalBab: number;
+  readonly fractionalBabRational: RationalValue;
+  readonly standardBab: number;
+  readonly babDelta: number;
+  readonly fractionalSaves: {
+    readonly fort: number;
+    readonly ref: number;
+    readonly will: number;
+  };
+  readonly fractionalSaveRationals: {
+    readonly fort: RationalValue;
+    readonly ref: RationalValue;
+    readonly will: RationalValue;
+  };
+  readonly standardSaves: {
+    readonly fort: number;
+    readonly ref: number;
+    readonly will: number;
+  };
+  readonly saveGoodClassCounts: {
+    readonly fort: number;
+    readonly ref: number;
+    readonly will: number;
+  };
+  readonly goodSaveOneTimeBonusApplied: {
+    readonly fort: boolean;
+    readonly ref: boolean;
+    readonly will: boolean;
+  };
+  readonly original_book_verified: false;
+}
+
+function babQuarterNumerator(rate: BabProgressionRate): number {
+  switch (rate) {
+    case "high":
+      return 4;
+    case "med":
+      return 3;
+    case "low":
+      return 2;
+  }
+}
+
+function saveSixthNumerator(rate: SaveProgressionRate): number {
+  return rate === "good" ? 3 : 2;
+}
+
+function standardBabForClass(rate: BabProgressionRate, level: number): number {
+  return Math.floor((babQuarterNumerator(rate) * level) / 4);
+}
+
+function standardSaveForClass(rate: SaveProgressionRate, level: number): number {
+  if (level <= 0) return 0;
+  return rate === "good" ? 2 + Math.floor(level / 2) : Math.floor(level / 3);
+}
+
+/**
+ * Compute exact Fractional Base Bonuses (*Pathfinder Unchained* p. 96) using pure
+ * integer-rational arithmetic (denominator `4` for BAB, denominator `6` for saves).
+ *
+ * Eliminates all IEEE 754 floating-point drift (e.g. `3 * 1/3` = `6/6` = `1` exact).
+ * Adds the `+2` (`+12/6`) good-save bonus **ONCE** per save if any class with `level >= 1`
+ * has that save as `"good"`.
+ */
+export function computeFractionalBaseBonuses(
+  entries: readonly ClassProgressionEntry[],
+): FractionalBaseBonusesResult {
+  let totalLevel = 0;
+  let babNum4 = 0;
+  let stdBab = 0;
+
+  let fortNum6 = 0;
+  let refNum6 = 0;
+  let willNum6 = 0;
+
+  let stdFort = 0;
+  let stdRef = 0;
+  let stdWill = 0;
+
+  let fortGoodClasses = 0;
+  let refGoodClasses = 0;
+  let willGoodClasses = 0;
+
+  for (const entry of entries) {
+    const lvl = Math.max(0, toFiniteInt(entry.level, 0));
+    if (lvl === 0) continue;
+
+    totalLevel += lvl;
+    babNum4 += babQuarterNumerator(entry.babRate) * lvl;
+    stdBab += standardBabForClass(entry.babRate, lvl);
+
+    fortNum6 += saveSixthNumerator(entry.fortRate) * lvl;
+    refNum6 += saveSixthNumerator(entry.refRate) * lvl;
+    willNum6 += saveSixthNumerator(entry.willRate) * lvl;
+
+    stdFort += standardSaveForClass(entry.fortRate, lvl);
+    stdRef += standardSaveForClass(entry.refRate, lvl);
+    stdWill += standardSaveForClass(entry.willRate, lvl);
+
+    if (entry.fortRate === "good") fortGoodClasses += 1;
+    if (entry.refRate === "good") refGoodClasses += 1;
+    if (entry.willRate === "good") willGoodClasses += 1;
+  }
+
+  const fortBonusApplied = fortGoodClasses > 0;
+  const refBonusApplied = refGoodClasses > 0;
+  const willBonusApplied = willGoodClasses > 0;
+
+  const totalFortNum6 = fortNum6 + (fortBonusApplied ? 12 : 0);
+  const totalRefNum6 = refNum6 + (refBonusApplied ? 12 : 0);
+  const totalWillNum6 = willNum6 + (willBonusApplied ? 12 : 0);
+
+  const fractionalBab = Math.floor(babNum4 / 4);
+
+  return {
+    totalLevel,
+    fractionalBab,
+    fractionalBabRational: { numerator: babNum4, denominator: 4 },
+    standardBab: stdBab,
+    babDelta: fractionalBab - stdBab,
+    fractionalSaves: {
+      fort: Math.floor(totalFortNum6 / 6),
+      ref: Math.floor(totalRefNum6 / 6),
+      will: Math.floor(totalWillNum6 / 6),
+    },
+    fractionalSaveRationals: {
+      fort: { numerator: totalFortNum6, denominator: 6 },
+      ref: { numerator: totalRefNum6, denominator: 6 },
+      will: { numerator: totalWillNum6, denominator: 6 },
+    },
+    standardSaves: {
+      fort: stdFort,
+      ref: stdRef,
+      will: stdWill,
+    },
+    saveGoodClassCounts: {
+      fort: fortGoodClasses,
+      ref: refGoodClasses,
+      will: willGoodClasses,
+    },
+    goodSaveOneTimeBonusApplied: {
+      fort: fortBonusApplied,
+      ref: refBonusApplied,
+      will: willBonusApplied,
+    },
+    original_book_verified: false,
+  };
+}
+
+/* -------------------------------------------------------------------------- */
+/*  2. Prestige Class Catalog (14 Core / Iconic PF1e Prestige Classes)        */
+/* -------------------------------------------------------------------------- */
+
+export type PrestigeCastingMode = "none" | "arcane" | "divine" | "any_single" | "dual_arcane_divine";
+
+export interface PrestigeEntryPrereqs {
+  readonly minBab?: number;
+  readonly skillRanks?: Readonly<Record<string, number>>;
+  readonly requiredFeats?: readonly string[];
+  readonly alignmentConstraint?: "lawful" | "evil" | "non_lawful";
+  readonly minArcaneSpellLevel?: number;
+  readonly minDivineSpellLevel?: number;
+  readonly minAnySpellLevel?: number;
+  readonly requiresSpontaneousArcane?: boolean;
+  readonly minSneakAttackDice?: number;
+}
+
+export interface PrestigeClassSpec {
+  readonly id: string;
+  readonly name: string;
+  readonly hitDie: 6 | 8 | 10 | 12;
+  readonly maxLevels: 10;
+  readonly babRate: BabProgressionRate;
+  readonly fortRate: SaveProgressionRate;
+  readonly refRate: SaveProgressionRate;
+  readonly willRate: SaveProgressionRate;
+  readonly castingMode: PrestigeCastingMode;
+  /** Prestige class levels (1..10) that grant `+1 level of existing spellcasting class`. */
+  readonly castingAdvancementLevels: readonly number[];
+  /** Prestige class levels (1..10) that do NOT advance spellcasting (used by Prestigious Spellcaster). */
+  readonly deadLevels: readonly number[];
+  readonly prereqs: PrestigeEntryPrereqs;
+  readonly original_book_verified: false;
+}
+
+function makePrestige(
+  id: string,
+  name: string,
+  hitDie: 6 | 8 | 10 | 12,
+  babRate: BabProgressionRate,
+  fortRate: SaveProgressionRate,
+  refRate: SaveProgressionRate,
+  willRate: SaveProgressionRate,
+  castingMode: PrestigeCastingMode,
+  castingAdvancementLevels: readonly number[],
+  prereqs: PrestigeEntryPrereqs,
+): PrestigeClassSpec {
+  const advSet = new Set(castingAdvancementLevels);
+  const deadLevels: number[] = [];
+  if (castingMode !== "none") {
+    for (let lvl = 1; lvl <= 10; lvl++) {
+      if (!advSet.has(lvl)) deadLevels.push(lvl);
+    }
+  }
+  return {
+    id,
+    name,
+    hitDie,
+    maxLevels: 10,
+    babRate,
+    fortRate,
+    refRate,
+    willRate,
+    castingMode,
+    castingAdvancementLevels: Object.freeze([...castingAdvancementLevels]),
+    deadLevels: Object.freeze(deadLevels),
+    prereqs,
+    original_book_verified: false,
+  };
+}
+
+const ALL_10: readonly number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const SKIP_1: readonly number[] = [2, 3, 4, 5, 6, 7, 8, 9, 10];
+const SKIP_1_5_9: readonly number[] = [2, 3, 4, 6, 7, 8, 10];
+
+export const PRESTIGE_CLASS_CATALOG: Readonly<Record<string, PrestigeClassSpec>> = Object.freeze({
+  eldritch_knight: makePrestige(
+    "eldritch_knight",
+    "Eldritch Knight",
+    10,
+    "high",
+    "good",
+    "poor",
+    "poor",
+    "arcane",
+    SKIP_1,
+    {
+      requiredFeats: ["martial_weapon_proficiency"],
+      minArcaneSpellLevel: 3,
+    },
+  ),
+  arcane_trickster: makePrestige(
+    "arcane_trickster",
+    "Arcane Trickster",
+    6,
+    "low",
+    "poor",
+    "good",
+    "good",
+    "arcane",
+    ALL_10,
+    {
+      alignmentConstraint: "non_lawful",
+      skillRanks: { disable_device: 4, escape_artist: 4, knowledge_arcana: 4 },
+      minArcaneSpellLevel: 2,
+      minSneakAttackDice: 2,
+    },
+  ),
+  mystic_theurge: makePrestige(
+    "mystic_theurge",
+    "Mystic Theurge",
+    6,
+    "low",
+    "poor",
+    "poor",
+    "good",
+    "dual_arcane_divine",
+    ALL_10,
+    {
+      skillRanks: { knowledge_arcana: 3, knowledge_religion: 3 },
+      minArcaneSpellLevel: 2,
+      minDivineSpellLevel: 2,
+    },
+  ),
+  dragon_disciple: makePrestige(
+    "dragon_disciple",
+    "Dragon Disciple",
+    12,
+    "med",
+    "good",
+    "poor",
+    "good",
+    "arcane",
+    SKIP_1_5_9,
+    {
+      skillRanks: { knowledge_arcana: 5 },
+      minArcaneSpellLevel: 1,
+      requiresSpontaneousArcane: true,
+    },
+  ),
+  shadowdancer: makePrestige(
+    "shadowdancer",
+    "Shadowdancer",
+    8,
+    "med",
+    "poor",
+    "good",
+    "poor",
+    "none",
+    [],
+    {
+      skillRanks: { acrobatics: 5, perform_dance: 2, stealth: 5 },
+      requiredFeats: ["combat_reflexes", "dodge", "mobility"],
+    },
+  ),
+  assassin: makePrestige(
+    "assassin",
+    "Assassin",
+    8,
+    "med",
+    "poor",
+    "good",
+    "poor",
+    "none",
+    [],
+    {
+      alignmentConstraint: "evil",
+      skillRanks: { disguise: 2, stealth: 5 },
+    },
+  ),
+  duelist: makePrestige(
+    "duelist",
+    "Duelist",
+    10,
+    "high",
+    "poor",
+    "good",
+    "poor",
+    "none",
+    [],
+    {
+      minBab: 6,
+      skillRanks: { acrobatics: 2, perform: 2 },
+      requiredFeats: ["dodge", "mobility", "weapon_finesse"],
+    },
+  ),
+  loremaster: makePrestige(
+    "loremaster",
+    "Loremaster",
+    6,
+    "low",
+    "poor",
+    "poor",
+    "good",
+    "any_single",
+    ALL_10,
+    {
+      skillRanks: { knowledge_any_1: 7, knowledge_any_2: 7 },
+      minAnySpellLevel: 3,
+    },
+  ),
+  arcane_archer: makePrestige(
+    "arcane_archer",
+    "Arcane Archer",
+    10,
+    "high",
+    "good",
+    "good",
+    "poor",
+    "arcane",
+    SKIP_1_5_9,
+    {
+      minBab: 6,
+      requiredFeats: ["point_blank_shot", "precise_shot", "weapon_focus_bow"],
+      minArcaneSpellLevel: 1,
+    },
+  ),
+  stalwart_defender: makePrestige(
+    "stalwart_defender",
+    "Stalwart Defender",
+    12,
+    "high",
+    "good",
+    "poor",
+    "good",
+    "none",
+    [],
+    {
+      minBab: 7,
+      requiredFeats: ["dodge", "endurance", "toughness"],
+    },
+  ),
+  hellknight: makePrestige(
+    "hellknight",
+    "Hellknight",
+    10,
+    "high",
+    "good",
+    "poor",
+    "poor",
+    "none",
+    [],
+    {
+      alignmentConstraint: "lawful",
+      minBab: 5,
+      skillRanks: { intimidate: 5, knowledge_planes: 2 },
+      requiredFeats: ["heavy_armor_proficiency"],
+    },
+  ),
+  pathfinder_chronicler: makePrestige(
+    "pathfinder_chronicler",
+    "Pathfinder Chronicler",
+    8,
+    "med",
+    "poor",
+    "good",
+    "good",
+    "none",
+    [],
+    {
+      skillRanks: { linguistics: 5, perform_oratory: 5, profession_scribe: 5 },
+    },
+  ),
+  evangelist: makePrestige(
+    "evangelist",
+    "Evangelist",
+    8,
+    "med",
+    "poor",
+    "good",
+    "poor",
+    "any_single",
+    SKIP_1,
+    {
+      requiredFeats: ["deific_obedience"],
+    },
+  ),
+  horizon_walker: makePrestige(
+    "horizon_walker",
+    "Horizon Walker",
+    10,
+    "high",
+    "good",
+    "poor",
+    "poor",
+    "none",
+    [],
+    {
+      skillRanks: { knowledge_geography: 6 },
+      requiredFeats: ["endurance"],
+    },
+  ),
+});
+
+export const PRESTIGE_CLASS_IDS: readonly string[] = Object.freeze(
+  Object.keys(PRESTIGE_CLASS_CATALOG),
+);
+
+/** Fail-closed normalizer for Prestige Class IDs. Returns `null` on unknown strings. */
+export function normalizePrestigeClassId(raw: unknown): string | null {
+  const token = toSnakeToken(raw);
+  if (!token) return null;
+  return Object.prototype.hasOwnProperty.call(PRESTIGE_CLASS_CATALOG, token) ? token : null;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  3. Selective Casting Advancement & Prestigious Spellcaster                */
+/* -------------------------------------------------------------------------- */
+
+export interface CastingClassDescriptor {
+  readonly classSlug: string;
+  readonly tradition: "arcane" | "divine" | "psychic";
+  readonly baseLevels: number;
+  readonly maxSpellLevel: number;
+  readonly isSpontaneous?: boolean;
+}
+
+export interface PrestigeCandidateSnapshot {
+  readonly bab: number;
+  readonly alignment: string;
+  readonly skillRanks: Readonly<Record<string, number>>;
+  readonly feats: readonly string[];
+  readonly sneakAttackDice?: number;
+  readonly castingClasses: readonly CastingClassDescriptor[];
+}
+
+export interface PrestigeAdvancementBinding {
+  readonly prestigeClassId: string;
+  readonly prestigeLevels: number;
+  /** Target casting class slug(s). Non-dual classes allow at most 1; `mystic_theurge` requires 1 arcane + 1 divine. */
+  readonly boundTargetClasses: readonly string[];
+}
+
+export interface PrestigeProgressionInput {
+  readonly candidate: PrestigeCandidateSnapshot;
+  readonly advancement: PrestigeAdvancementBinding;
+  /** Optional Favored Prestige Class feat target (required for Prestigious Spellcaster). */
+  readonly favoredPrestigeClass?: string;
+  /** Number of times Prestigious Spellcaster feat was taken (recovers dead levels of favored prestige class ONLY). */
+  readonly prestigiousSpellcasterCount?: number;
+}
+
+export interface PrestigeProgressionResult {
+  readonly legal: boolean;
+  readonly prestigeClass: PrestigeClassSpec | null;
+  readonly entryEligible: boolean;
+  readonly entryIssues: readonly string[];
+  readonly bindingIssues: readonly string[];
+  readonly baseAdvancementLevels: number;
+  readonly deadLevelsTaken: readonly number[];
+  readonly deadLevelsRecovered: number;
+  readonly totalAdvancementLevels: number;
+  readonly advancementsByTargetClass: Readonly<Record<string, number>>;
+  readonly original_book_verified: false;
+}
+
+function normalizeSkillMap(raw: Readonly<Record<string, number>>): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const [k, v] of Object.entries(raw)) {
+    const token = toSnakeToken(k);
+    if (!token) continue;
+    const prev = out.get(token) ?? 0;
+    out.set(token, Math.max(prev, toFiniteInt(v, 0)));
+  }
+  return out;
+}
+
+const CANONICAL_ALIGNMENTS: Readonly<Record<string, "lg" | "ng" | "cg" | "ln" | "n" | "cn" | "le" | "ne" | "ce">> =
+  Object.freeze({
+    lg: "lg",
+    lawful_good: "lg",
+    ng: "ng",
+    neutral_good: "ng",
+    cg: "cg",
+    chaotic_good: "cg",
+    ln: "ln",
+    lawful_neutral: "ln",
+    n: "n",
+    tn: "n",
+    neutral: "n",
+    true_neutral: "n",
+    cn: "cn",
+    chaotic_neutral: "cn",
+    le: "le",
+    lawful_evil: "le",
+    ne: "ne",
+    neutral_evil: "ne",
+    ce: "ce",
+    chaotic_evil: "ce",
+  });
+
+function checkAlignmentConstraint(
+  rawAlignment: string,
+  constraint: PrestigeEntryPrereqs["alignmentConstraint"],
+): boolean {
+  if (!constraint) return true;
+  const tok = toSnakeToken(rawAlignment);
+  if (!tok) return false;
+  const canonical = Object.prototype.hasOwnProperty.call(CANONICAL_ALIGNMENTS, tok)
+    ? CANONICAL_ALIGNMENTS[tok]
+    : undefined;
+  if (!canonical) return false;
+  const isLawful = canonical === "lg" || canonical === "ln" || canonical === "le";
+  const isEvil = canonical === "le" || canonical === "ne" || canonical === "ce";
+  switch (constraint) {
+    case "lawful":
+      return isLawful;
+    case "evil":
+      return isEvil;
+    case "non_lawful":
+      return !isLawful;
+  }
+}
+
+/**
+ * Evaluate Prestige Class entry eligibility, exact dead-level casting advancement,
+ * strict single-target class binding, and *Prestigious Spellcaster* recovery.
+ */
+export function evaluatePrestigeClassProgression(
+  input: PrestigeProgressionInput,
+): PrestigeProgressionResult {
+  const entryIssues: string[] = [];
+  const bindingIssues: string[] = [];
+
+  const prestigeId = normalizePrestigeClassId(input.advancement.prestigeClassId);
+  if (!prestigeId) {
+    return {
+      legal: false,
+      prestigeClass: null,
+      entryEligible: false,
+      entryIssues: [`unknown_prestige_class:${input.advancement.prestigeClassId}`],
+      bindingIssues: [],
+      baseAdvancementLevels: 0,
+      deadLevelsTaken: [],
+      deadLevelsRecovered: 0,
+      totalAdvancementLevels: 0,
+      advancementsByTargetClass: {},
+      original_book_verified: false,
+    };
+  }
+
+  const spec = PRESTIGE_CLASS_CATALOG[prestigeId]!;
+  const pLvl = toFiniteInt(input.advancement.prestigeLevels, 0);
+  if (pLvl < 1 || pLvl > spec.maxLevels) {
+    entryIssues.push(`invalid_prestige_level:${pLvl}`);
+  }
+
+  // --- 1. Entry Prerequisite Checks ---
+  const cand = input.candidate;
+  const prereqs = spec.prereqs;
+  if (prereqs.minBab !== undefined && toFiniteInt(cand.bab, 0) < prereqs.minBab) {
+    entryIssues.push(`bab_below_min:${toFiniteInt(cand.bab, 0)}<${prereqs.minBab}`);
+  }
+  if (!checkAlignmentConstraint(cand.alignment, prereqs.alignmentConstraint)) {
+    entryIssues.push(`alignment_fails:${cand.alignment}:${prereqs.alignmentConstraint}`);
+  }
+
+  const featSet = new Set<string>();
+  for (const f of cand.feats) {
+    const t = toSnakeToken(f);
+    if (t) featSet.add(t);
+  }
+  for (const reqFeat of prereqs.requiredFeats ?? []) {
+    if (!featSet.has(reqFeat)) {
+      entryIssues.push(`missing_feat:${reqFeat}`);
+    }
+  }
+
+  const skills = normalizeSkillMap(cand.skillRanks);
+  for (const [reqSkill, minRanks] of Object.entries(prereqs.skillRanks ?? {})) {
+    if (reqSkill.startsWith("knowledge_any_")) {
+      const idx = reqSkill === "knowledge_any_1" ? 0 : 1;
+      const qualCount = [...skills.entries()].filter(
+        ([k, v]) => k.startsWith("knowledge") && v >= minRanks,
+      ).length;
+      if (qualCount <= idx) {
+        entryIssues.push(`missing_knowledge_skill_ranks:${reqSkill}:${minRanks}`);
+      }
+      continue;
+    }
+    const actual = skills.get(reqSkill) ?? 0;
+    if (actual < minRanks) {
+      entryIssues.push(`skill_below_min:${reqSkill}:${actual}<${minRanks}`);
+    }
+  }
+
+  const maxArcane = cand.castingClasses
+    .filter((c) => c.tradition === "arcane")
+    .reduce((m, c) => Math.max(m, toFiniteInt(c.maxSpellLevel, 0)), 0);
+  const maxDivine = cand.castingClasses
+    .filter((c) => c.tradition === "divine")
+    .reduce((m, c) => Math.max(m, toFiniteInt(c.maxSpellLevel, 0)), 0);
+  const maxAny = cand.castingClasses.reduce(
+    (m, c) => Math.max(m, toFiniteInt(c.maxSpellLevel, 0)),
+    0,
+  );
+  const hasSpontArcane = cand.castingClasses.some(
+    (c) => c.tradition === "arcane" && Boolean(c.isSpontaneous) && toFiniteInt(c.maxSpellLevel, 0) >= 1,
+  );
+
+  if (prereqs.minArcaneSpellLevel !== undefined && maxArcane < prereqs.minArcaneSpellLevel) {
+    entryIssues.push(`arcane_spell_level_below_min:${maxArcane}<${prereqs.minArcaneSpellLevel}`);
+  }
+  if (prereqs.minDivineSpellLevel !== undefined && maxDivine < prereqs.minDivineSpellLevel) {
+    entryIssues.push(`divine_spell_level_below_min:${maxDivine}<${prereqs.minDivineSpellLevel}`);
+  }
+  if (prereqs.minAnySpellLevel !== undefined && maxAny < prereqs.minAnySpellLevel) {
+    entryIssues.push(`spell_level_below_min:${maxAny}<${prereqs.minAnySpellLevel}`);
+  }
+  if (prereqs.requiresSpontaneousArcane && !hasSpontArcane) {
+    entryIssues.push("requires_spontaneous_arcane_casting");
+  }
+  if (
+    prereqs.minSneakAttackDice !== undefined &&
+    toFiniteInt(cand.sneakAttackDice ?? 0, 0) < prereqs.minSneakAttackDice
+  ) {
+    entryIssues.push(
+      `sneak_attack_below_min:${toFiniteInt(cand.sneakAttackDice ?? 0, 0)}<${prereqs.minSneakAttackDice}`,
+    );
+  }
+
+  // --- 2. Strict Single-Target (or Dual Arcane+Divine) Class Binding ---
+  const castingBySlug = new Map<string, CastingClassDescriptor>();
+  for (const c of cand.castingClasses) {
+    const slug = toSnakeToken(c.classSlug);
+    if (slug) castingBySlug.set(slug, c);
+  }
+
+  const normalizedTargets: string[] = [];
+  for (const rawTarget of input.advancement.boundTargetClasses) {
+    const slug = toSnakeToken(rawTarget);
+    if (!slug) {
+      bindingIssues.push(`invalid_target_class:${rawTarget}`);
+      continue;
+    }
+    normalizedTargets.push(slug);
+  }
+
+  const uniqueTargets = new Set(normalizedTargets);
+  if (uniqueTargets.size !== normalizedTargets.length) {
+    bindingIssues.push("duplicate_bound_target_class");
+  }
+
+  if (spec.castingMode === "none") {
+    if (normalizedTargets.length > 0) {
+      bindingIssues.push(`non_casting_prestige_cannot_advance:${prestigeId}`);
+    }
+  } else if (spec.castingMode === "dual_arcane_divine") {
+    if (normalizedTargets.length !== 2) {
+      bindingIssues.push(
+        `dual_prestige_requires_1_arcane_and_1_divine:got_${normalizedTargets.length}`,
+      );
+    } else {
+      let arcCount = 0;
+      let divCount = 0;
+      for (const slug of normalizedTargets) {
+        const desc = castingBySlug.get(slug);
+        if (!desc) {
+          bindingIssues.push(`bound_target_not_owned_casting_class:${slug}`);
+          continue;
+        }
+        if (desc.tradition === "arcane") arcCount += 1;
+        else if (desc.tradition === "divine") divCount += 1;
+        else bindingIssues.push(`dual_prestige_rejects_tradition:${slug}:${desc.tradition}`);
+      }
+      if (arcCount !== 1 || divCount !== 1) {
+        bindingIssues.push(`dual_prestige_requires_1_arcane_and_1_divine:got_${arcCount}a_${divCount}d`);
+      }
+    }
+  } else {
+    if (normalizedTargets.length !== 1) {
+      bindingIssues.push(
+        `single_target_prestige_requires_exactly_1_class:got_${normalizedTargets.length}`,
+      );
+    } else {
+      const target = normalizedTargets[0]!;
+      const desc = castingBySlug.get(target);
+      if (!desc) {
+        bindingIssues.push(`bound_target_not_owned_casting_class:${target}`);
+      } else if (spec.castingMode === "arcane" && desc.tradition !== "arcane") {
+        bindingIssues.push(`prestige_requires_arcane_target:${target}:${desc.tradition}`);
+      } else if (spec.castingMode === "divine" && desc.tradition !== "divine") {
+        bindingIssues.push(`prestige_requires_divine_target:${target}:${desc.tradition}`);
+      }
+    }
+  }
+
+  // --- 3. Dead Levels & Prestigious Spellcaster Recovery ---
+  const clampedLvl = Math.max(0, Math.min(spec.maxLevels, pLvl));
+  const advLevelsSet = new Set(spec.castingAdvancementLevels);
+  let baseAdvancementLevels = 0;
+  const deadLevelsTaken: number[] = [];
+
+  if (spec.castingMode !== "none") {
+    for (let lvl = 1; lvl <= clampedLvl; lvl++) {
+      if (advLevelsSet.has(lvl)) {
+        baseAdvancementLevels += 1;
+      } else {
+        deadLevelsTaken.push(lvl);
+      }
+    }
+  }
+
+  const psCount = toFiniteInt(input.prestigiousSpellcasterCount ?? 0, 0);
+  const favoredId =
+    input.favoredPrestigeClass !== undefined
+      ? normalizePrestigeClassId(input.favoredPrestigeClass)
+      : null;
+
+  let deadLevelsRecovered = 0;
+  if (psCount < 0) {
+    bindingIssues.push(`negative_prestigious_spellcaster_count:${psCount}`);
+  } else if (psCount > 0) {
+    if (spec.castingMode === "none") {
+      bindingIssues.push(`prestigious_spellcaster_invalid_for_non_caster:${prestigeId}`);
+    } else if (!favoredId || favoredId !== prestigeId) {
+      bindingIssues.push(
+        `prestigious_spellcaster_requires_matching_favored_prestige_class:${input.favoredPrestigeClass ?? "none"}!=${prestigeId}`,
+      );
+    } else if (psCount > deadLevelsTaken.length) {
+      bindingIssues.push(
+        `prestigious_spellcaster_exceeds_dead_levels:${psCount}>${deadLevelsTaken.length}`,
+      );
+    } else {
+      deadLevelsRecovered = psCount;
+    }
+  }
+
+  const totalAdvancementLevels = baseAdvancementLevels + deadLevelsRecovered;
+  const advancementsByTargetClass: Record<string, number> = {};
+  if (spec.castingMode !== "none" && bindingIssues.length === 0) {
+    for (const slug of normalizedTargets) {
+      advancementsByTargetClass[slug] = totalAdvancementLevels;
+    }
+  }
+
+  const entryEligible = entryIssues.length === 0;
+  return {
+    legal: entryEligible && bindingIssues.length === 0,
+    prestigeClass: spec,
+    entryEligible,
+    entryIssues,
+    bindingIssues,
+    baseAdvancementLevels,
+    deadLevelsTaken,
+    deadLevelsRecovered,
+    totalAdvancementLevels,
+    advancementsByTargetClass,
+    original_book_verified: false,
+  };
+}

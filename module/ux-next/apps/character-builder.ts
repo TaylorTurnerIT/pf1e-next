@@ -72,6 +72,10 @@ import {
   type CompiledSpellEffectLinkEntry,
 } from "../../rules/compiled-index";
 import {
+  computeFractionalBaseBonuses,
+  type ClassProgressionEntry,
+} from "../../rules/prestige-and-fractional";
+import {
   EITR_EXCLUSIVE_FEAT_IDS,
   EITR_EXTENDED_FEAT_ALIASES,
   adaptRulesForRulesetVariant,
@@ -3319,16 +3323,10 @@ function computeDerivedMechanics(
   const primaryClass = resolveClassDef(state.primaryClassTag);
 
   let bab = 0;
-  let fractionalBabSum = 0;
   let baseFort = 0;
   let baseRef = 0;
   let baseWill = 0;
-  let fracFortSum = 0;
-  let fracRefSum = 0;
-  let fracWillSum = 0;
-  let hasGoodFort = false;
-  let hasGoodRef = false;
-  let hasGoodWill = false;
+  const fractionalEntries: ClassProgressionEntry[] = [];
   let hpMax = 0;
   let skillRanksTotal = 0;
   let bonusFeatCount = race.bonusFeatAtLevel1 ? 1 : 0;
@@ -3354,14 +3352,14 @@ function computeDerivedMechanics(
     const def = resolveClassDef(clsTag);
 
     if (state.useFractionalBaseBonuses) {
-      fractionalBabSum +=
-        def.babRate === "high" ? clsLevel : def.babRate === "med" ? clsLevel * 0.75 : clsLevel * 0.5;
-      fracFortSum += def.goodSaves.fort ? clsLevel * 0.5 : clsLevel / 3;
-      fracRefSum += def.goodSaves.ref ? clsLevel * 0.5 : clsLevel / 3;
-      fracWillSum += def.goodSaves.will ? clsLevel * 0.5 : clsLevel / 3;
-      if (def.goodSaves.fort) hasGoodFort = true;
-      if (def.goodSaves.ref) hasGoodRef = true;
-      if (def.goodSaves.will) hasGoodWill = true;
+      fractionalEntries.push({
+        classSlug: def.tag,
+        level: clsLevel,
+        babRate: def.babRate,
+        fortRate: def.goodSaves.fort ? "good" : "poor",
+        refRate: def.goodSaves.ref ? "good" : "poor",
+        willRate: def.goodSaves.will ? "good" : "poor",
+      });
     } else {
       bab += computeClassBab(def.babRate, clsLevel);
       baseFort += computeClassSave(def.goodSaves.fort, clsLevel);
@@ -3438,11 +3436,12 @@ function computeDerivedMechanics(
   }
 
   if (state.useFractionalBaseBonuses) {
-    // Matches actor.mjs:1503-1524 & PF1e Unchained Fractional Base Bonuses (single +2 initial good-save bonus).
-    bab = Math.floor(fractionalBabSum + 1e-9);
-    baseFort = Math.floor(fracFortSum + 1e-9) + (hasGoodFort ? 2 : 0);
-    baseRef = Math.floor(fracRefSum + 1e-9) + (hasGoodRef ? 2 : 0);
-    baseWill = Math.floor(fracWillSum + 1e-9) + (hasGoodWill ? 2 : 0);
+    // Delegate to single-source-of-truth exact integer-rational PU p. 96 engine.
+    const frac = computeFractionalBaseBonuses(fractionalEntries);
+    bab = frac.fractionalBab;
+    baseFort = frac.fractionalSaves.fort;
+    baseRef = frac.fractionalSaves.ref;
+    baseWill = frac.fractionalSaves.will;
   }
 
   if (race.bonusSkillRankPerLevel) {
@@ -5575,6 +5574,20 @@ export function prepareCharacterBuilderContext(
   const resolvedSelectedArts: RacialTraitRuleLike[] = [];
   const unknownArtInvalidEntries: { readonly traitId: string; readonly reason: string }[] = [];
   const unknownArtReasons: string[] = [];
+  const allRacialTraits = index.getAllCompiledRacialTraits();
+  const normalizeTraitLookup = (raw: string): string =>
+    raw.trim().toLowerCase().replace(/\s+/g, " ");
+  const findCompiledRacialTrait = (rawId: string): CompiledRacialTraitRuleEntry | undefined => {
+    const trimmed = rawId.trim();
+    if (!trimmed) return undefined;
+    const low = trimmed.toLowerCase();
+    const norm = normalizeTraitLookup(trimmed);
+    return (
+      allRacialTraits.find(
+        (rt) => rt.traitId.toLowerCase() === low || (rt.uuid !== undefined && rt.uuid.toLowerCase() === low),
+      ) ?? allRacialTraits.find((rt) => normalizeTraitLookup(rt.name) === norm)
+    );
+  };
   for (const rawId of selectedAlternateRacialTraitIds) {
     const id = rawId.trim();
     if (!id) continue;
@@ -5583,8 +5596,9 @@ export function prepareCharacterBuilderContext(
       resolvedSelectedArts.push(fromRace);
       continue;
     }
-    const fallback = index.getCompiledTraitEntry(id);
-    if (fallback && "raceSlug" in fallback) {
+    // Search ONLY racial traits — never resolve character traits as alternate racial traits.
+    const fallback = findCompiledRacialTrait(id);
+    if (fallback) {
       resolvedSelectedArts.push(fallback);
       continue;
     }
@@ -5619,11 +5633,24 @@ export function prepareCharacterBuilderContext(
   const resolvedSelectedTraits: CharacterTraitRuleLike[] = [];
   const unknownCharTraitIds: string[] = [];
   const unknownCharTraitReasons: string[] = [];
+  const allCharacterTraits = index.getAllCompiledTraits();
+  const findCompiledCharacterTrait = (rawId: string): CharacterTraitRuleLike | undefined => {
+    const trimmed = rawId.trim();
+    if (!trimmed) return undefined;
+    const low = trimmed.toLowerCase();
+    const norm = normalizeTraitLookup(trimmed);
+    return (
+      allCharacterTraits.find(
+        (tr) => tr.traitId.toLowerCase() === low || (tr.uuid !== undefined && tr.uuid.toLowerCase() === low),
+      ) ?? allCharacterTraits.find((tr) => normalizeTraitLookup(tr.name) === norm)
+    );
+  };
   for (const rawId of selectedCharacterTraitIds) {
     const id = rawId.trim();
     if (!id) continue;
-    const found = index.getCompiledTraitEntry(id);
-    if (found && "category" in found) {
+    // Search ONLY character traits (`index.getAllCompiledTraits()`), never `racialTraits`.
+    const found = findCompiledCharacterTrait(id);
+    if (found) {
       resolvedSelectedTraits.push(found);
       continue;
     }
