@@ -5,20 +5,20 @@
 --}}
 <section class="tab buffs flexcol {{@root.tabs.primary.buffs.cssClass}}" data-group="primary" data-tab="buffs">
   {{#if pf1Next.stackingWhisper.hasNewCollisions}}
-    <div class="pf1alt-next-stacking-whisper flexrow" role="status" aria-live="polite" style="align-items: center; justify-content: space-between; gap: 8px; padding: 4px 10px;">
+    <div class="pf1alt-next-stacking-whisper flexrow" role="status" aria-live="polite">
       <span class="pf1alt-next-stacking-whisper-text">{{pf1Next.stackingWhisper.headline}}</span>
       <button type="button" class="pf1alt-next-stacking-whisper-dismiss" data-action="dismissStackingWhisper" aria-label="Dismiss stacking notice">×</button>
     </div>
   {{/if}}
-  <div class="flexrow" style="flex-grow: 0;">
-    <h2 class="block-header" style="flex: 1; cursor: pointer;" data-action="toggleConditions" role="button" tabindex="0" aria-expanded="{{#if altConditionsExposed}}true{{else}}false{{/if}}">
+  <div class="flexrow pf1alt-conditions-row">
+    <h2 class="block-header pf1alt-conditions-toggle" data-action="toggleConditions" role="button" tabindex="0" aria-expanded="{{#if altConditionsExposed}}true{{else}}false{{/if}}">
       {{localize "PF1.ConditionPlural"}}
       <i class="conditions-down fa-solid fa-angles-down {{#if altConditionsExposed}}hidden{{/if}}"></i>
       <i class="conditions-up fa-solid fa-angles-up {{#unless altConditionsExposed}}hidden{{/unless}}"></i>
     </h2>
   </div>
 
-  <div style="flex: 0;">
+  <div class="pf1alt-conditions-panel">
     <ol class="flexrow conditions {{#unless altConditionsExposed}}hidden{{/unless}}" data-group="buffs" data-tab="conditions">
       {{#each conditions}}
         <li class="condition">
@@ -79,7 +79,7 @@
             {{#each section.items as |item|}}
               <li class="item flexrow draggable" data-item-id="{{item.id}}">
                 <div class="item-name flexrow rollable" data-action="toggleItemSummary">
-                  <div class="item-image" data-action="displayItemCard" style="background-image: url({{item.img}})" data-tooltip="PF1.DisplayInChat"></div>
+                  <div class="item-image" data-action="displayItemCard" data-tooltip="PF1.DisplayInChat"><img src="{{item.img}}" alt="" class="item-image-img" loading="lazy" /></div>
                   <h4 class="item-name-text">{{item.name}}</h4>
                 </div>
                 <div class="item-detail item-duration">
@@ -110,13 +110,13 @@
                 <div class="item-detail item-active">
                   <input type="checkbox" {{checked item.isActive}} data-for="item.{{item.id}}.active" {{disabled @root.locked}} />
                 </div>
-                <div class="item-controls">
-                  {{#if @root.edit}}
+                {{#if @root.edit}}
+                  <div class="item-controls">
                     <a class="item-control item-edit" data-action="editItem" data-tooltip="PF1.Edit.Item"><i class="fa-solid fa-edit"></i></a>
                     <a class="item-control item-duplicate" data-action="dupeItem" data-tooltip="PF1.Duplicate.Item"><i class="fa-solid fa-copy"></i></a>
                     <a class="item-control item-delete" data-action="deleteItem" data-tooltip="PF1.Delete.Item.Verb"><i class="fa-solid fa-trash"></i></a>
-                  {{/if}}
-                </div>
+                  </div>
+                {{/if}}
               </li>
             {{/each}}
           </ol>

@@ -1,85 +1,42 @@
 /* ----------------------------------------- */
 /*  PF1e-Next Target-Aware Chat Cards        */
 /*  Attack Cards + AoE Spell Cards           */
-/*  Progressive Disclosure & Zero Clutter    */
+/*  Pure root `--pf1n-*` token consumer      */
 /* ----------------------------------------- */
 
 .pf1-next-card {
-  --pf1n-card-surface: var(--pf1n-bg-surface, #f2f5f8);
-  --pf1n-card-subtle: var(--pf1n-bg-subtle, rgba(30, 48, 66, 0.048));
-  --pf1n-card-border: var(--pf1n-border-subtle, #cad3de);
-  --pf1n-card-border-strong: var(--pf1n-border-strong, #9fb0c2);
-  --pf1n-card-text: var(--pf1n-ink, #16202a);
-  --pf1n-card-muted: var(--pf1n-ink-muted, #4c5d6e);
-  --pf1n-card-accent: var(--pf1n-primary, #2c606d);
-  --pf1n-card-accent-hover: var(--pf1n-primary-hover, #214c57);
-  --pf1n-card-accent-text: var(--pf1n-primary-ink, #ffffff);
-  --pf1n-hit-bg: var(--pf1n-green-surface, rgba(30, 115, 72, 0.11));
-  --pf1n-hit-fg: var(--pf1n-green, #1e7348);
-  --pf1n-crit-bg: var(--pf1n-accent-surface, rgba(48, 107, 121, 0.14));
-  --pf1n-crit-fg: var(--pf1n-rollable, #2c606d);
-  --pf1n-miss-bg: var(--pf1n-bg-hover, rgba(44, 96, 109, 0.095));
-  --pf1n-miss-fg: var(--pf1n-ink-muted, #4c5d6e);
-  --pf1n-fail-bg: var(--pf1n-red-surface, rgba(166, 42, 42, 0.11));
-  --pf1n-fail-fg: var(--pf1n-red, #a62a2a);
-  --pf1n-illusion-bg: var(--pf1n-violet-surface, rgba(76, 82, 168, 0.11));
-  --pf1n-illusion-fg: var(--pf1n-violet, #4c52a8);
-  --pf1n-radius: var(--pf1n-radius-md, 6px);
-
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding: 0.65rem 0.72rem;
-  border: 1px solid var(--pf1n-card-border);
-  border-radius: var(--pf1n-radius);
-  background: var(--pf1n-card-surface);
-  box-shadow: var(--pf1n-shadow-sm, 0 2px 8px rgba(18, 30, 44, 0.12));
-  color: var(--pf1n-card-text);
-  font-family: var(--pf1n-font-sans, inherit);
-  font-size: 0.8125rem;
+  gap: var(--pf1n-space-2);
+  padding: var(--pf1n-space-2) var(--pf1n-space-3);
+  border: 1px solid var(--pf1n-border-subtle);
+  border-radius: var(--pf1n-radius-md);
+  background: var(--pf1n-bg-surface);
+  box-shadow: none;
+  color: var(--pf1n-ink);
+  font-family: var(--pf1n-font-sans);
+  font-size: var(--pf1n-fs-sm);
   font-variant-numeric: tabular-nums;
   line-height: 1.38;
-}
-
-@scope (.theme-dark) to (.themed) {
-  .pf1-next-card {
-    --pf1n-card-surface: var(--pf1n-bg-surface, #161b22);
-    --pf1n-card-subtle: var(--pf1n-bg-subtle, rgba(148, 176, 206, 0.055));
-    --pf1n-card-border: var(--pf1n-border-subtle, #2a3442);
-    --pf1n-card-border-strong: var(--pf1n-border-strong, #3c4b5e);
-    --pf1n-card-text: var(--pf1n-ink, #e6edf3);
-    --pf1n-card-muted: var(--pf1n-ink-muted, #93a5b8);
-    --pf1n-card-accent: var(--pf1n-primary, #2e6e82);
-    --pf1n-card-accent-hover: var(--pf1n-primary-hover, #33788e);
-    --pf1n-hit-bg: var(--pf1n-green-surface, rgba(83, 201, 135, 0.15));
-    --pf1n-hit-fg: var(--pf1n-green, #53c987);
-    --pf1n-crit-bg: var(--pf1n-accent-surface, rgba(92, 155, 171, 0.2));
-    --pf1n-crit-fg: var(--pf1n-accent, #6eb8cc);
-    --pf1n-miss-bg: rgba(148, 176, 206, 0.09);
-    --pf1n-miss-fg: #a4b5c7;
-    --pf1n-fail-bg: var(--pf1n-red-surface, rgba(236, 112, 112, 0.16));
-    --pf1n-fail-fg: var(--pf1n-red, #ec7070);
-    --pf1n-illusion-bg: var(--pf1n-violet-surface, rgba(156, 164, 248, 0.18));
-    --pf1n-illusion-fg: var(--pf1n-violet, #9ca4f8);
-  }
 }
 
 .pf1-next-card__header,
 .pf1-next-spell-card .card-header {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
-  padding-bottom: 0.45rem;
-  border-bottom: 1px solid var(--pf1n-card-border);
+  gap: var(--pf1n-space-2);
+  padding-bottom: var(--pf1n-space-2);
+  border-bottom: 1px solid var(--pf1n-border-subtle);
 }
 
 .pf1-next-card__avatar,
 .pf1-next-spell-card .spell-icon {
-  flex: 0 0 32px;
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--pf1n-card-border-strong);
-  border-radius: 5px;
+  flex: 0 0 2rem;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--pf1n-border-strong);
+  border-radius: var(--pf1n-radius-sm);
+  background: var(--pf1n-box-content-bg);
   object-fit: cover;
 }
 
@@ -93,7 +50,8 @@
 .pf1-next-spell-card .spell-name {
   margin: 0;
   border: 0;
-  font-size: 0.9375rem;
+  color: var(--pf1n-ink);
+  font-size: var(--pf1n-fs-md);
   font-weight: 700;
   line-height: 1.2;
 }
@@ -101,89 +59,96 @@
 .pf1-next-card__subtitle,
 .pf1-next-spell-card .spell-meta {
   display: block;
-  margin: 0.12rem 0 0;
-  color: var(--pf1n-card-muted);
-  font-size: 0.75rem;
+  margin: 0.125rem 0 0;
+  color: var(--pf1n-ink-muted);
+  font-size: var(--pf1n-fs-xs);
 }
 
 .pf1-next-card__sep {
-  margin: 0 0.25rem;
+  margin: 0 var(--pf1n-space-1);
 }
 
 .pf1-next-card__target {
   font-weight: 600;
-  color: var(--pf1n-card-text);
+  color: var(--pf1n-ink);
 }
 
 .pf1-next-card__outcomes {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: var(--pf1n-space-1);
 }
 
 .pf1-next-card__row {
   display: flex;
   flex-direction: column;
-  gap: 0.28rem;
-  padding: 0.38rem 0.5rem;
-  border-radius: 5px;
-  background: var(--pf1n-card-subtle);
+  gap: var(--pf1n-space-1);
+  padding: var(--pf1n-space-1) var(--pf1n-space-2);
+  border-radius: var(--pf1n-radius-sm);
+  background: var(--pf1n-bg-subtle);
 }
 
 .pf1-next-card__row-main {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: var(--pf1n-space-2);
 }
 
 .pf1-next-card__attack-label {
   font-weight: 600;
-  color: var(--pf1n-card-text);
+  color: var(--pf1n-ink);
 }
 
 .pf1-next-card__badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.12rem 0.5rem;
-  border-radius: 999px;
-  font-size: 0.7rem;
+  padding: 0.125rem var(--pf1n-space-2);
+  border: 1px solid var(--pf1n-border-subtle);
+  border-radius: var(--pf1n-radius-xs);
+  font-size: var(--pf1n-fs-xs);
   font-weight: 700;
   letter-spacing: 0.02em;
+  line-height: 1.2;
   white-space: nowrap;
 }
 
 .pf1-next-card__badge--hit {
-  background: var(--pf1n-hit-bg);
-  color: var(--pf1n-hit-fg);
+  border-color: color-mix(in srgb, var(--pf1n-status-ok) 40%, transparent);
+  background: var(--pf1n-status-ok-surface);
+  color: var(--pf1n-status-ok);
 }
 
 .pf1-next-card__badge--critical-hit {
-  background: var(--pf1n-crit-bg);
-  color: var(--pf1n-crit-fg);
+  border-color: var(--pf1n-accent-border);
+  background: var(--pf1n-accent-surface);
+  color: var(--pf1n-accent);
 }
 
 .pf1-next-card__badge--miss,
 .pf1-next-card__badge--concealment-miss {
-  background: var(--pf1n-miss-bg);
-  color: var(--pf1n-miss-fg);
+  border-color: var(--pf1n-border-subtle);
+  background: var(--pf1n-bg-subtle);
+  color: var(--pf1n-ink-muted);
 }
 
 .pf1-next-card__badge--mirror-image-popped {
-  background: var(--pf1n-illusion-bg);
-  color: var(--pf1n-illusion-fg);
+  border-color: var(--pf1n-border-subtle);
+  background: var(--pf1n-meta-surface);
+  color: var(--pf1n-meta-ink);
 }
 
 .pf1-next-card__badge--untargeted {
-  background: var(--pf1n-miss-bg);
-  color: var(--pf1n-card-text);
+  border-color: var(--pf1n-border-subtle);
+  background: var(--pf1n-bg-subtle);
+  color: var(--pf1n-ink);
 }
 
 .pf1-next-card__damage-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: var(--pf1n-space-2);
 }
 
 .pf1-next-card__damage-headline {
@@ -192,32 +157,32 @@
 
 .pf1-next-card__crit-preview {
   margin: 0;
-  color: var(--pf1n-card-muted);
-  font-size: 0.7rem;
+  color: var(--pf1n-ink-muted);
+  font-size: var(--pf1n-fs-xs);
 }
 
 .pf1-next-card__clustered {
-  padding: 0.42rem 0.52rem;
-  border: 1px solid var(--pf1n-card-border-strong);
-  border-radius: 5px;
-  background: var(--pf1n-card-subtle);
+  padding: var(--pf1n-space-2);
+  border: 1px solid var(--pf1n-border-strong);
+  border-radius: var(--pf1n-radius-sm);
+  background: var(--pf1n-bg-subtle);
 }
 
 .pf1-next-card__clustered-copy {
   display: flex;
   flex-direction: column;
-  gap: 0.05rem;
+  gap: 0.125rem;
 }
 
 .pf1-next-card__clustered-meta {
-  color: var(--pf1n-card-muted);
-  font-size: 0.7rem;
+  color: var(--pf1n-ink-muted);
+  font-size: var(--pf1n-fs-xs);
 }
 
 .pf1-next-card__actions {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: var(--pf1n-space-1);
   flex: 0 0 auto;
 }
 
@@ -227,60 +192,54 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 26px;
-  padding: 0.2rem 0.58rem;
-  border: 1px solid var(--pf1n-card-border-strong);
-  border-radius: 5px;
-  background: transparent;
-  color: var(--pf1n-card-text);
-  font: inherit;
-  font-size: 0.73rem;
+  min-height: 1.625rem;
+  padding: 0.2rem var(--pf1n-space-2);
+  border: 1px solid var(--pf1n-border-control);
+  border-radius: var(--pf1n-radius-sm);
+  background: var(--pf1n-bg-elevated);
+  color: var(--pf1n-ink);
+  font-family: var(--pf1n-font-sans);
+  font-size: var(--pf1n-fs-xs);
   font-weight: 600;
   line-height: 1.2;
   cursor: pointer;
-  transition: background-color 120ms ease, border-color 120ms ease;
+  box-shadow: none;
+  transition:
+    background-color var(--pf1n-transition-fast),
+    border-color var(--pf1n-transition-fast),
+    color var(--pf1n-transition-fast);
 }
 
 .pf1-next-card__btn--apply,
 .pf1-next-spell-card .target-apply-btn {
-  border-color: var(--pf1n-card-accent);
-  background: var(--pf1n-card-accent);
-  color: var(--pf1n-card-accent-text);
-}
-
-.pf1-next-card__btn--apply:not(:disabled):hover,
-.pf1-next-spell-card .target-apply-btn:not(:disabled):hover {
-  border-color: var(--pf1n-card-accent-hover);
-  background: var(--pf1n-card-accent-hover);
-}
-
-.pf1-next-card__btn--subtle:not(:disabled):hover,
-.pf1-next-card__btn--condition:not(:disabled):hover,
-.pf1-next-action-btn:not(:disabled):hover {
-  background: var(--pf1n-card-subtle);
+  border-color: var(--pf1n-primary);
+  background: var(--pf1n-primary);
+  color: var(--pf1n-primary-ink);
 }
 
 .pf1-next-card__btn.is-applied,
 .pf1-next-action-btn.is-applied,
 .pf1-next-spell-card .target-apply-btn.is-applied {
-  border-color: var(--pf1n-card-accent);
-  background: var(--pf1n-card-subtle);
-  color: var(--pf1n-card-text);
-  opacity: 0.88;
+  border-color: var(--pf1n-accent-border);
+  background: var(--pf1n-accent-surface);
+  color: var(--pf1n-ink);
 }
 
 .pf1-next-card__btn:disabled,
 .pf1-next-action-btn:disabled,
 .pf1-next-spell-card .target-apply-btn:disabled {
-  opacity: 0.55;
-  cursor: progress;
+  border-color: var(--pf1n-disabled-border);
+  border-style: dashed;
+  background: var(--pf1n-disabled-bg);
+  color: var(--pf1n-disabled-ink);
+  cursor: not-allowed;
 }
 
 .pf1-next-card__btn:focus-visible,
 .pf1-next-action-btn:focus-visible,
 .pf1-next-spell-card .target-apply-btn:focus-visible {
-  outline: 2px solid var(--pf1n-card-accent, #5b89b8);
-  outline-offset: 1px;
+  outline: 2px solid var(--pf1n-accent);
+  outline-offset: 2px;
 }
 
 .pf1-next-card__more-menu {
@@ -290,7 +249,7 @@
 
 .pf1-next-card__more-trigger {
   list-style: none;
-  padding: 0.2rem 0.36rem;
+  padding: 0.2rem var(--pf1n-space-1);
 }
 
 .pf1-next-card__more-trigger::-webkit-details-marker {
@@ -300,26 +259,26 @@
 .pf1-next-card__more-popover {
   position: absolute;
   right: 0;
-  top: calc(100% + 4px);
+  top: calc(100% + var(--pf1n-space-1));
   z-index: 20;
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
-  min-width: 96px;
-  padding: 0.3rem;
-  border: 1px solid var(--pf1n-card-border-strong);
-  border-radius: 6px;
-  background: var(--pf1n-card-surface);
-  box-shadow: 0 6px 16px rgba(10, 14, 22, 0.32);
+  gap: var(--pf1n-space-1);
+  min-width: 6rem;
+  padding: var(--pf1n-space-1);
+  border: 1px solid var(--pf1n-border-strong);
+  border-radius: var(--pf1n-radius-md);
+  background: var(--pf1n-bg-elevated);
+  box-shadow: var(--pf1n-shadow-md);
 }
 
 .pf1-next-card__apply-all {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.35rem;
-  padding-top: 0.2rem;
-  border-top: 1px solid var(--pf1n-card-border);
+  gap: var(--pf1n-space-1);
+  padding-top: var(--pf1n-space-1);
+  border-top: 1px solid var(--pf1n-border-subtle);
 }
 
 .pf1-next-card__btn--apply-all {
@@ -331,28 +290,23 @@
 }
 
 .pf1-next-card__undo-btn {
-  padding: 0.16rem 0.42rem;
-  font-size: 0.68rem;
-  border-color: var(--pf1n-card-border-strong);
-  color: var(--pf1n-card-muted);
-}
-
-.pf1-next-card__undo-btn:hover {
-  color: var(--pf1n-card-text);
-  background: var(--pf1n-card-subtle);
+  padding: 0.125rem var(--pf1n-space-2);
+  font-size: var(--pf1n-fs-xs);
+  border-color: var(--pf1n-border-control);
+  color: var(--pf1n-ink-muted);
 }
 
 .pf1-next-card__conditions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem;
+  gap: var(--pf1n-space-1);
 }
 
 /* AoE Spell Card Action Bar & Per-Target Results */
 .pf1-next-spell-card .card-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem;
+  gap: var(--pf1n-space-1);
 }
 
 .pf1-next-spell-card .target-results {
@@ -361,24 +315,24 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: var(--pf1n-space-1);
 }
 
 .pf1-next-spell-card .target-row {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  padding: 0.35rem 0.5rem;
-  border-radius: 5px;
-  background: var(--pf1n-card-subtle);
-  border-left: 3px solid var(--pf1n-card-border-strong);
+  gap: var(--pf1n-space-1);
+  padding: var(--pf1n-space-1) var(--pf1n-space-2);
+  border-radius: var(--pf1n-radius-sm);
+  background: var(--pf1n-bg-subtle);
+  border-left: 3px solid var(--pf1n-border-strong);
 }
 
 .pf1-next-spell-card .target-row-main {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
-  gap: 0.45rem;
+  gap: var(--pf1n-space-2);
 }
 
 .pf1-next-spell-card .target-actions {
@@ -386,44 +340,33 @@
   flex-wrap: wrap;
   align-items: center;
   min-width: 0;
-  gap: 0.22rem;
+  gap: var(--pf1n-space-1);
 }
 
 .pf1-next-spell-card .target-conditions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem;
+  gap: var(--pf1n-space-1);
 }
 
 .pf1-next-spell-card .spell-metamagic-tag {
-  color: var(--pf1n-card-accent);
+  color: var(--pf1n-accent);
   font-weight: 600;
 }
 
-@scope (.theme-dark) to (.themed) {
-  .pf1-next-spell-card .spell-metamagic-tag {
-    color: var(--pf1n-accent, #6eb8cc);
-  }
-}
-
 .pf1-next-action-btn--primary {
-  border-color: var(--pf1n-card-accent);
-  background: var(--pf1n-card-accent);
-  color: var(--pf1n-card-accent-text);
-}
-
-.pf1-next-action-btn--primary:not(:disabled):hover {
-  border-color: var(--pf1n-card-accent-hover);
-  background: var(--pf1n-card-accent-hover);
+  border-color: var(--pf1n-primary);
+  background: var(--pf1n-primary);
+  color: var(--pf1n-primary-ink);
 }
 
 .pf1-next-spell-card .target-row.status-pending {
-  border-left-color: var(--pf1n-card-accent);
+  border-left-color: var(--pf1n-accent);
 }
 
 .pf1-next-spell-card .target-row.status-failed,
 .pf1-next-spell-card .target-row.status-damaged {
-  border-left-color: var(--pf1n-fail-fg);
+  border-left-color: var(--pf1n-status-danger);
 }
 
 .pf1-next-spell-card .target-row.status-passed,
@@ -431,11 +374,11 @@
 .pf1-next-spell-card .target-row.status-evaded,
 .pf1-next-spell-card .target-row.status-resisted,
 .pf1-next-spell-card .target-row.status-immune {
-  border-left-color: var(--pf1n-hit-fg);
+  border-left-color: var(--pf1n-status-ok);
 }
 
 .pf1-next-spell-card .target-row.status-disbelieved {
-  border-left-color: var(--pf1n-illusion-fg);
+  border-left-color: var(--pf1n-meta-ink);
 }
 
 .pf1-next-spell-card .target-name {
@@ -446,8 +389,8 @@
 }
 
 .pf1-next-spell-card .target-outcome {
-  color: var(--pf1n-card-muted);
-  font-size: 0.76rem;
+  color: var(--pf1n-ink-muted);
+  font-size: var(--pf1n-fs-xs);
   text-align: right;
   white-space: nowrap;
 }
@@ -455,17 +398,17 @@
 /* Single quiet progressive-disclosure drawer (collapsed by default) */
 .pf1-next-card__details,
 .pf1-next-spell-card .pf1-next-disclosure {
-  border-top: 1px solid var(--pf1n-card-border);
-  padding-top: 0.35rem;
+  border-top: 1px solid var(--pf1n-border-subtle);
+  padding-top: var(--pf1n-space-1);
 }
 
 .pf1-next-card__summary,
 .pf1-next-spell-card .pf1-next-disclosure > summary {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  color: var(--pf1n-card-muted);
-  font-size: 0.75rem;
+  gap: var(--pf1n-space-1);
+  color: var(--pf1n-ink-muted);
+  font-size: var(--pf1n-fs-xs);
   font-weight: 600;
   list-style: none;
   cursor: pointer;
@@ -485,7 +428,7 @@
   border-right: 1.5px solid currentColor;
   border-bottom: 1.5px solid currentColor;
   transform: rotate(-45deg);
-  transition: transform 140ms ease;
+  transition: transform var(--pf1n-transition-fast);
 }
 
 .pf1-next-spell-card .pf1-next-disclosure[open] > summary::before {
@@ -499,7 +442,7 @@
   border-right: 1.5px solid currentColor;
   border-bottom: 1.5px solid currentColor;
   transform: rotate(-45deg);
-  transition: transform 140ms ease;
+  transition: transform var(--pf1n-transition-fast);
 }
 
 .pf1-next-card__details[open] .pf1-next-card__chevron {
@@ -510,24 +453,24 @@
 .pf1-next-spell-card .disclosure-body {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
-  margin-top: 0.4rem;
-  padding-left: 0.25rem;
+  gap: var(--pf1n-space-2);
+  margin-top: var(--pf1n-space-2);
+  padding-left: var(--pf1n-space-1);
 }
 
 .pf1-next-card__audit-group,
 .pf1-next-spell-card .detail-group {
   display: flex;
   flex-direction: column;
-  gap: 0.16rem;
+  gap: 0.125rem;
 }
 
 .pf1-next-card__audit-heading,
 .pf1-next-spell-card .detail-target {
   margin: 0;
   border: 0;
-  color: var(--pf1n-card-muted);
-  font-size: 0.6875rem;
+  color: var(--pf1n-ink-muted);
+  font-size: var(--pf1n-fs-xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -537,27 +480,27 @@
 .pf1-next-spell-card .detail-lines {
   display: flex;
   flex-direction: column;
-  gap: 0.14rem;
+  gap: 0.125rem;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 0.75rem;
+  font-size: var(--pf1n-fs-xs);
 }
 
 .pf1-next-card__audit-item--muted {
-  color: var(--pf1n-card-muted);
+  color: var(--pf1n-ink-muted);
 }
 
 .pf1-next-card__audit-part {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: var(--pf1n-space-2);
 }
 
 .pf1-next-card__part-meta {
-  color: var(--pf1n-card-muted);
-  font-size: 0.7rem;
+  color: var(--pf1n-ink-muted);
+  font-size: var(--pf1n-fs-xs);
 }
 
 .pf1-next-card__part-value {
@@ -565,42 +508,64 @@
   white-space: nowrap;
 }
 
-/* GM-only stranded hidden-target pending receipt reconciliation strip (zero idle clutter when absent) */
+/* GM-only stranded hidden-target pending receipt reconciliation strip */
 .pf1-next-pending-reconcile {
   display: flex;
   flex-direction: column;
-  gap: 0.28rem;
-  margin-top: 0.4rem;
-  padding: 0.42rem 0.5rem;
-  border: 1px solid var(--pf1n-card-border);
-  border-left: 3px solid var(--pf1n-fail-fg);
-  border-radius: 5px;
-  background: var(--pf1n-bg-elevated, var(--pf1n-card-surface));
-  font-size: 0.74rem;
+  gap: var(--pf1n-space-1);
+  margin-top: var(--pf1n-space-2);
+  padding: var(--pf1n-space-2);
+  border: 1px solid var(--pf1n-border-subtle);
+  border-left: 3px solid var(--pf1n-status-danger);
+  border-radius: var(--pf1n-radius-sm);
+  background: var(--pf1n-bg-elevated);
+  font-size: var(--pf1n-fs-xs);
 }
 
 .pf1-next-pending-reconcile__row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.45rem;
+  gap: var(--pf1n-space-2);
   flex-wrap: wrap;
 }
 
 .pf1-next-pending-reconcile__label {
-  color: var(--pf1n-card-text);
+  color: var(--pf1n-ink);
   font-weight: 600;
 }
 
 .pf1-next-pending-reconcile__actions {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: var(--pf1n-space-1);
 }
 
 .pf1-next-pending-reconcile__btn {
-  padding: 0.16rem 0.45rem;
-  font-size: 0.7rem;
+  padding: 0.125rem var(--pf1n-space-2);
+  font-size: var(--pf1n-fs-xs);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pf1-next-card__btn--apply:not(:disabled):hover,
+  .pf1-next-action-btn--primary:not(:disabled):hover,
+  .pf1-next-spell-card .target-apply-btn:not(:disabled):hover {
+    border-color: var(--pf1n-primary-hover);
+    background: var(--pf1n-primary-hover);
+    color: var(--pf1n-primary-ink);
+  }
+
+  .pf1-next-card__btn--subtle:not(:disabled):hover,
+  .pf1-next-card__btn--condition:not(:disabled):hover,
+  .pf1-next-action-btn:not(:disabled):hover {
+    background: var(--pf1n-bg-hover);
+    border-color: var(--pf1n-accent-border);
+  }
+
+  .pf1-next-card__undo-btn:hover {
+    color: var(--pf1n-ink);
+    background: var(--pf1n-bg-hover);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -609,6 +574,7 @@
   .pf1-next-card__btn,
   .pf1-next-action-btn,
   .pf1-next-spell-card .target-apply-btn {
+    animation: none;
     transition: none;
   }
 }

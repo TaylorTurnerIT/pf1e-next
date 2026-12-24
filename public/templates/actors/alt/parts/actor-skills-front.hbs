@@ -3,14 +3,14 @@
   Original work: foundryvtt-pf1-alt-sheet (GPL-3.0). Modified 2026-12-07.
 --}}
 <section class="tab skills flexcol {{@root.tabs.primary.skills.cssClass}}" data-group="primary" data-tab="skills">
-  <div class="flexcol skill-rank" style="padding: 4px 6px;">
+  <div class="flexcol skill-rank pf1alt-skill-rank">
     <ol class="form-group">
-      <li class="flexrow skill-rank-formula" style="align-items: center;">
+      <li class="flexrow skill-rank-formula pf1alt-skill-rank-row">
         <label>{{localize "PF1.Skill.Rank.BonusFormula"}}</label>
-        <input type="text" name="system.details.bonusSkillRankFormula" value="{{system.details.bonusSkillRankFormula}}" placeholder="{{localize "PF1.Formula"}}" style="width: 180px; margin: 0 16px 0 8px;" {{disabled (not @root.edit)}} />
+        <input type="text" class="pf1alt-skill-rank-input" name="system.details.bonusSkillRankFormula" value="{{system.details.bonusSkillRankFormula}}" placeholder="{{localize "PF1.Formula"}}" {{disabled (not @root.edit)}} />
         <div>
           <label>{{localize "PF1.Skill.Rank.many"}}</label>
-          <span style="margin: 0 10px; font-weight: 700;" data-tooltip-extended="skills.adventure">
+          <span class="pf1alt-skill-rank-summary" data-tooltip-extended="skills.adventure">
             {{skills.ranks.used}} / {{skills.ranks.allowed}}
             {{#if skills.background}}
               <span data-tooltip-extended="skills.background">&nbsp;— {{skills.ranks.bg.used}} / {{skills.ranks.bg.allowed}}</span>
@@ -23,7 +23,7 @@
         </div>
       </li>
       {{#if (eq altSheet.links.mode "familiar")}}
-        <li class="flexrow pf1alt-familiar-master-row" style="align-items: center; gap: 6px; margin-top: 4px;">
+        <li class="flexrow pf1alt-familiar-master-row">
           <label for="pf1alt-familiar-master-{{@root.document.id}}">Familiar Master</label>
           <select id="pf1alt-familiar-master-{{@root.document.id}}" data-familiar-master="true" {{disabled (not @root.editable)}}>
             <option value="">— None —</option>

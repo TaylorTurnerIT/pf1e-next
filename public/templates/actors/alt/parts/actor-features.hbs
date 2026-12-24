@@ -5,16 +5,16 @@
   Original work: foundryvtt-pf1-alt-sheet (GPL-3.0). Modified 2026-12-07.
 --}}
 <section class="tab feats features flexcol {{@root.tabs.primary.feats.cssClass}}" data-group="primary" data-tab="feats">
-  <div class="tab-footer flexcol" style="padding: 4px 6px;">
-    <div class="flexrow form-group" style="align-items: center; gap: 8px;">
+  <div class="tab-footer flexcol pf1alt-tab-footer">
+    <div class="flexrow form-group pf1alt-features-footer-row">
       <div class="features-formula">
         <label>{{localize "PF1.BonusFeatFormula"}}</label>
-        <input type="text" name="system.details.bonusFeatFormula" value="{{system.details.bonusFeatFormula}}" placeholder="{{localize "PF1.Formula"}}" style="width: 180px; margin-left: 8px" {{disabled (not @root.edit)}} />
+        <input type="text" class="pf1alt-bonus-formula-input" name="system.details.bonusFeatFormula" value="{{system.details.bonusFeatFormula}}" placeholder="{{localize "PF1.Formula"}}" {{disabled (not @root.edit)}} />
       </div>
-      <div class="flexrow" style="align-items: center; justify-content: flex-end; gap: 10px;">
+      <div class="flexrow pf1alt-features-footer-right">
         <div data-tooltip-extended="feats">
           <label>{{localize "PF1.CompendiumBrowser.Category.feats"}}</label>
-          <span style="margin-left: 6px; font-weight: 700;">{{featCount.active}} / {{featCount.max}}</span>
+          <span class="pf1alt-feat-count-val">{{featCount.active}} / {{featCount.max}}</span>
         </div>
         {{#if isCharacter}}
           <button type="button" class="pf1alt-next-tool" data-action="openBuilder">
@@ -70,7 +70,7 @@
                 {{#if @root.altSheet.features.minimizeClasses}}
                   <li class="item flexrow draggable" data-item-id="{{item.id}}">
                     <div class="item-name flexrow rollable" data-action="toggleItemSummary">
-                      <div class="item-image" data-action="displayItemCard" style="background-image: url({{item.img}})"></div>
+                      <div class="item-image" data-action="displayItemCard"><img src="{{item.img}}" alt="" class="item-image-img" loading="lazy" /></div>
                       <h4 class="item-name-text">{{item.name}}</h4>
                     </div>
                     <div class="item-detail item-feat-level" data-tooltip-extended="item.{{item.id}}.level">
@@ -87,26 +87,26 @@
                     {{/if}}
                   </li>
                 {{else}}
-                  <li class="item flexrow {{#if (isMythicPath item)}}mythic-path{{/if}} draggable" data-item-id="{{item.id}}" style="flex-wrap: wrap;">
-                    <div class="item-name flexrow" style="flex: 1;">
-                      <div class="item-image class-icon rollable" data-action="displayItemCard" style="background-image: url('{{item.img}}')"></div>
+                  <li class="item flexrow pf1alt-class-card {{#if (isMythicPath item)}}mythic-path{{/if}} draggable" data-item-id="{{item.id}}">
+                    <div class="item-name flexrow pf1alt-class-main">
+                      <div class="item-image class-icon rollable" data-action="displayItemCard"><img src="{{item.img}}" alt="" class="item-image-img" loading="lazy" /></div>
                       <div class="flexcol">
-                        <h2 class="block-header item-name-text" style="margin: 0; font-size: 1.65rem;">{{item.name}}</h2>
+                        <h2 class="block-header item-name-text pf1alt-class-title">{{item.name}}</h2>
                         <div class="flexrow class-view">
                           <span class="class-view-info"><strong>{{localize "PF1.HitDie.Abbr.one"}}:</strong> {{localize "PF1AS.DieLetter"}}{{item.system.hd}}</span>
                           <span class="class-view-info"><strong>{{localize "PF1.Health.HitPoints.Abbr"}}:</strong> {{item.system.hp}} / {{item.hpMax}}</span>
                           <span class="class-view-info"><strong>{{localize "PF1.ItemConfig.Class.SkillsPerLevel"}}:</strong> {{item.system.skillsPerLevel}}</span>
                           <span class="class-view-info"><strong>{{localize "PF1.BAB.Abbr"}}:</strong> {{lookup @root.config.classBAB item.system.bab}}</span>
                         </div>
-                        <h3 class="block-header class-features-toggle" data-action="toggleClassFeatures" data-item-id="{{item.id}}" role="button" tabindex="0" aria-expanded="{{#if item.altFeaturesExpanded}}true{{else}}false{{/if}}" style="cursor: pointer;">
+                        <h3 class="block-header class-features-toggle pf1alt-class-features-toggle" data-action="toggleClassFeatures" data-item-id="{{item.id}}" role="button" tabindex="0" aria-expanded="{{#if item.altFeaturesExpanded}}true{{else}}false{{/if}}">
                           {{localize "PF1AS.Features.ClassFeaturesPlural"}}
-                          <i class="fa-solid {{#if item.altFeaturesExpanded}}fa-angles-up{{else}}fa-angles-down{{/if}}" style="margin-left: 4px; opacity: 0.7"></i>
+                          <i class="fa-solid {{#if item.altFeaturesExpanded}}fa-angles-up{{else}}fa-angles-down{{/if}} pf1alt-class-features-chevron"></i>
                         </h3>
                       </div>
                     </div>
-                    <div class="flexcol item-feat-level class-level-box" style="text-align: center" data-tooltip-extended="item.{{item.id}}.level">
-                      <p style="font-size: 1rem; flex: 0; margin: 0">{{#if (isMythicPath item)}}{{localize "PF1.Tier"}}{{else}}{{localize "PF1.Level"}}{{/if}}</p>
-                      <p style="font-size: 1.7rem; margin: 0">{{item.system.level}}</p>
+                    <div class="flexcol item-feat-level class-level-box pf1alt-class-level-box" data-tooltip-extended="item.{{item.id}}.level">
+                      <p class="pf1alt-class-level-label">{{#if (isMythicPath item)}}{{localize "PF1.Tier"}}{{else}}{{localize "PF1.Level"}}{{/if}}</p>
+                      <p class="pf1alt-class-level-num">{{item.system.level}}</p>
                     </div>
                     {{#if @root.edit}}
                       <div class="item-controls">
@@ -122,10 +122,10 @@
                         {{#each item.altAssociations as |assoc|}}
                           <li class="fake-item flexrow">
                             <div class="item-name flexrow">
-                              {{#if assoc.img}}<div class="item-image" style="background-image: url('{{assoc.img}}')"></div>{{/if}}
+                              {{#if assoc.img}}<div class="item-image"><img src="{{assoc.img}}" alt="" class="item-image-img" loading="lazy" /></div>{{/if}}
                               <a class="compendium-entry" data-action="journal" data-uuid="{{assoc.uuid}}">
                                 <i class="fa-solid fa-book compendium-icon"></i>
-                                <span style="margin-left: 3px;">{{assoc.name}}</span>
+                                <span class="pf1alt-assoc-name">{{assoc.name}}</span>
                               </a>
                             </div>
                             <div class="item-feat-level"><span>{{assoc.level}}</span></div>
@@ -140,7 +140,7 @@
               {{else}}
                 <li class="item flexrow {{#if item.disabled}}disabled{{/if}} draggable" data-item-id="{{item.id}}">
                   <div class="item-name flexrow rollable" data-action="toggleItemSummary">
-                    <div class="item-image" data-action="displayItemCard" style="background-image: url({{item.img}})"></div>
+                    <div class="item-image" data-action="displayItemCard"><img src="{{item.img}}" alt="" class="item-image-img" loading="lazy" /></div>
                     <h4 class="item-name-text">{{item.name}}</h4>
                   </div>
                   {{#if section.interface.types}}

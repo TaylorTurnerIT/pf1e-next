@@ -1,6 +1,6 @@
 /**
- * Ephemeral Turn-Start Action Strip & Combat Tracker Tactical Pills (Phase A3 + B3)
- * Strictly cool slate-grey, steel-blue, cool green, and semantic muted crimson (`theme-default`).
+ * Ephemeral Turn-Start Action Strip & Combat Tracker Tactical Controls
+ * Pure root `--pf1n-*` token consumer (imported inside `layer(pf1n.components)`).
  */
 
 .pf1-next-turn-strip {
@@ -11,26 +11,27 @@
   z-index: 65;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.65rem;
-  border-radius: var(--pf1n-radius-pill, 999px);
-  background: var(--pf1n-bg-elevated, #1d2935);
-  border: 1px solid var(--pf1n-border-strong, #4f6478);
-  color: var(--pf1n-ink, #eaf2f7);
-  box-shadow: 0 6px 18px rgba(10, 18, 26, 0.36);
-  font-size: 0.78rem;
+  gap: var(--pf1n-space-2);
+  padding: var(--pf1n-space-1) var(--pf1n-space-3);
+  border-radius: var(--pf1n-radius-sm);
+  background: var(--pf1n-bg-elevated);
+  border: 1px solid var(--pf1n-border-strong);
+  color: var(--pf1n-ink);
+  box-shadow: var(--pf1n-shadow-md);
+  font-family: var(--pf1n-font-sans);
+  font-size: var(--pf1n-fs-xs);
 }
 
 .pf1-next-turn-strip__actor {
   font-weight: 700;
-  color: var(--pf1n-accent, #6eb8cc);
+  color: var(--pf1n-accent);
   white-space: nowrap;
 }
 
 .pf1-next-turn-strip__actions {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: var(--pf1n-space-1);
   flex-wrap: wrap;
 }
 
@@ -38,52 +39,70 @@
 .pf1-next-turn-strip__note {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.22rem 0.55rem;
-  border-radius: var(--pf1n-radius-pill, 999px);
-  border: 1px solid var(--pf1n-border-subtle, #4b5d6e);
-  background: var(--pf1n-bg-subtle, rgba(110, 184, 204, 0.12));
-  color: inherit;
-  font-size: 0.74rem;
+  gap: var(--pf1n-space-1);
+  min-height: 1.5rem;
+  padding: var(--pf1n-space-1) var(--pf1n-space-2);
+  border-radius: var(--pf1n-radius-sm);
+  border: 1px solid var(--pf1n-border-control);
+  background: var(--pf1n-bg-subtle);
+  color: var(--pf1n-ink);
+  font-family: var(--pf1n-font-sans);
+  font-size: var(--pf1n-fs-xs);
   font-weight: 600;
   line-height: 1.2;
+  transition:
+    background-color var(--pf1n-transition-fast),
+    border-color var(--pf1n-transition-fast),
+    color var(--pf1n-transition-fast);
 }
 
 .pf1-next-turn-strip__btn {
   cursor: pointer;
 }
 
+.pf1-next-turn-strip__btn:focus-visible,
+.pf1-next-turn-strip__dismiss:focus-visible,
+.pf1-next-tracker-pill:focus-visible {
+  outline: 2px solid var(--pf1n-accent);
+  outline-offset: 2px;
+}
+
 .pf1-next-turn-strip__btn.is-crimson {
-  border-color: var(--pf1n-crimson, #b54343);
-  background: var(--pf1n-crimson-surface, rgba(181, 67, 67, 0.18));
+  border-color: var(--pf1n-status-danger);
+  background: var(--pf1n-status-danger-surface);
+  color: var(--pf1n-status-danger);
 }
 
 .pf1-next-turn-strip__btn.is-green {
-  border-color: var(--pf1n-green, #53c987);
-  background: var(--pf1n-green-surface, rgba(83, 201, 135, 0.16));
+  border-color: var(--pf1n-status-ok);
+  background: var(--pf1n-status-ok-surface);
+  color: var(--pf1n-status-ok);
 }
 
 .pf1-next-turn-strip__btn.is-steel {
-  border-color: var(--pf1n-accent-border, rgba(110, 184, 204, 0.5));
-  background: var(--pf1n-accent-surface, rgba(44, 96, 109, 0.2));
+  border-color: var(--pf1n-accent-border);
+  background: var(--pf1n-accent-surface);
+  color: var(--pf1n-accent);
 }
 
 .pf1-next-turn-strip__detail {
-  opacity: 0.78;
+  color: var(--pf1n-ink-muted);
+  font-size: var(--pf1n-fs-xs);
   font-weight: 400;
 }
 
 .pf1-next-turn-strip__dismiss {
   background: transparent;
   border: 0;
-  color: var(--pf1n-ink-muted, #8fa3b5);
+  border-radius: var(--pf1n-radius-xs);
+  color: var(--pf1n-ink-muted);
   cursor: pointer;
-  font-size: 1rem;
+  font-size: var(--pf1n-fs-md);
   line-height: 1;
-  padding: 0 0.2rem;
+  padding: 0 var(--pf1n-space-1);
 }
 
-/* Combat Tracker Tactical Badges (FF, Delay, Hold, AoO Pips, NPC Spotlight) */
+/* Combat Tracker Tactical Badges (FF, Delay, Ready, Hold, AoO Pips, NPC Spotlight) */
 :is(#combat, #combat-popout) .combat-tracker li.combatant {
   min-width: 0;
 }
@@ -95,12 +114,12 @@
 :is(#combat, #combat-popout) .combat-tracker li.combatant .combatant-controls {
   min-width: 0;
   flex-wrap: wrap;
-  gap: 0.15rem;
+  gap: var(--pf1n-space-1);
 }
 
 :is(#combat, #combat-popout) .combat-tracker li.combatant .token-initiative {
   flex: 0 0 auto;
-  min-width: 0;
+  min-width: 2.75rem;
 }
 
 :is(#combat, #combat-popout) .combat-tracker li.combatant .token-initiative input.initiative-input {
@@ -112,8 +131,8 @@
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.15rem;
-  margin-left: 0.2rem;
+  gap: var(--pf1n-space-1);
+  margin-left: var(--pf1n-space-1);
   min-width: 0;
   max-width: 100%;
 }
@@ -121,54 +140,88 @@
 .pf1-next-tracker-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.15rem;
+  justify-content: center;
+  gap: var(--pf1n-space-1);
   flex: 0 1 auto;
   width: auto;
   min-width: 0;
-  min-height: 0;
+  min-height: 1.5rem;
   height: auto;
   margin: 0;
-  padding: 0.06rem 0.24rem;
-  border-radius: var(--pf1n-radius-xs, 3px);
-  border: 1px solid var(--pf1n-border-strong, #53687c);
-  background: var(--pf1n-accent-surface, rgba(44, 96, 109, 0.18));
-  color: var(--pf1n-ink, #eaf2f7);
-  font-size: 0.625rem;
+  padding: 0.125rem var(--pf1n-space-2);
+  border-radius: var(--pf1n-radius-xs);
+  border: 1px solid var(--pf1n-border-control);
+  background: var(--pf1n-box-content-bg);
+  color: var(--pf1n-ink);
+  font-family: var(--pf1n-font-sans);
+  font-size: var(--pf1n-fs-xs);
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1.2;
   white-space: nowrap;
   box-shadow: none;
   cursor: pointer;
+  transition:
+    background-color var(--pf1n-transition-fast),
+    border-color var(--pf1n-transition-fast),
+    color var(--pf1n-transition-fast);
 }
 
 .pf1-next-tracker-pill--ff {
-  border-color: var(--pf1n-slate-info, #6c8aa5);
-  background: var(--pf1n-slate-info-surface, rgba(108, 138, 165, 0.22));
+  border-color: var(--pf1n-accent-border);
+  background: var(--pf1n-bg-elevated);
+  color: var(--pf1n-ink);
 }
 
 .pf1-next-tracker-pill--hold {
-  border-color: var(--pf1n-accent, #6eb8cc);
+  border-color: var(--pf1n-accent);
+  background: var(--pf1n-bg-elevated);
+  color: var(--pf1n-accent);
 }
 
 .pf1-next-tracker-pill--delay {
-  border-color: var(--pf1n-border-strong, #6c8aa5);
+  border-color: var(--pf1n-border-control);
+  background: var(--pf1n-box-content-bg);
+  color: var(--pf1n-ink);
 }
 
 .pf1-next-aoo-pips {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: 0.125rem;
 }
 
 .pf1-next-aoo-pip {
-  width: 6px;
-  height: 6px;
+  width: 0.375rem;
+  height: 0.375rem;
   border-radius: 50%;
-  border: 1px solid var(--pf1n-accent, #6eb8cc);
-  background: var(--pf1n-accent, #6eb8cc);
+  border: 1px solid var(--pf1n-accent);
+  background: var(--pf1n-accent);
 }
 
 .pf1-next-aoo-pip.is-spent {
   background: transparent;
-  border-color: var(--pf1n-crimson, #b54343);
+  border-color: var(--pf1n-status-danger);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pf1-next-turn-strip__btn:hover,
+  .pf1-next-tracker-pill:hover {
+    background: var(--pf1n-bg-hover);
+    border-color: var(--pf1n-accent-border);
+    color: var(--pf1n-accent);
+  }
+
+  .pf1-next-turn-strip__dismiss:hover {
+    color: var(--pf1n-ink);
+    background: var(--pf1n-bg-hover);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf1-next-turn-strip__btn,
+  .pf1-next-turn-strip__note,
+  .pf1-next-tracker-pill {
+    animation: none;
+    transition: none;
+  }
 }

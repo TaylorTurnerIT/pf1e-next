@@ -581,46 +581,44 @@ describe("Stage 3 #10 & #12 — Smart Rest, AoE Aiming & GM Illusion Launcher", 
       );
     });
 
-    it("RAI-3: preserves Keep Yesterday's Preparations checkbox state when hours input re-renders panel", async () => {
-      const origDoc = (globalThis as any).document;
-      const rootEl = makeFakeElement("form");
-      const bodyEl = makeFakeElement("div");
-      bodyEl.className = "form-body";
-      const healthEl = makeFakeElement("input");
-      healthEl.name = "restoreHealth";
-      const dailyEl = makeFakeElement("input");
-      dailyEl.name = "restoreDailyUses";
-      const hoursEl = makeFakeElement("input");
-      hoursEl.name = "hours";
+    it("RAI-3: declaratively syncs Smart Rest DOM on hours change without document.createElement and preserves Keep checked state", async () => {
+      const makeSyncEl = (tag: string, hidden = false) => {
+        const el = makeFakeElement(tag);
+        el.hidden = hidden;
+        const classes = new Set<string>();
+        el.classList = {
+          toggle(cls: string, force?: boolean) {
+            if (force === undefined) {
+              if (classes.has(cls)) classes.delete(cls);
+              else classes.add(cls);
+            }
+            else if (force) classes.add(cls);
+            else classes.delete(cls);
+          },
+          contains(cls: string) {
+            return classes.has(cls);
+          },
+        };
+        const removed: string[] = [];
+        el.removeAttribute = (k: string) => {
+          removed.push(k);
+          if (k === "data-tooltip") el.setAttribute(k, "");
+        };
+        return el;
+      };
+
+      const healthEl = makeSyncEl("input");
+      const dailyEl = makeSyncEl("input");
+      const careEl = makeSyncEl("input");
+      const hoursEl = makeSyncEl("input");
       hoursEl.value = "8";
-      const findInTree = (node: any, pred: (n: any) => boolean): any => {
-        for (const ch of node.children ?? []) {
-          if (pred(ch)) return ch;
-          const found = findInTree(ch, pred);
-          if (found) return found;
-        }
-        return null;
-      };
-      rootEl.querySelector = (sel: string) => {
-        if (sel === ".form-body") return bodyEl;
-        if (sel === 'input[name="restoreHealth"]') return healthEl;
-        if (sel === 'input[name="restoreDailyUses"]') return dailyEl;
-        if (sel === 'input[name="hours"]') return hoursEl;
-        return findInTree(rootEl, (n) => n.name === sel);
-      };
-      bodyEl.querySelector = (sel: string) => {
-        if (sel === "[data-pf1-next-smart-rest]") {
-          return bodyEl.children.find((c: any) => c.dataset?.pf1NextSmartRest === "true") ?? null;
-        }
-        if (sel === 'input[name="keepYesterdaysPreparations"]') {
-          return findInTree(bodyEl, (n) => n.name === "keepYesterdaysPreparations");
-        }
-        return null;
-      };
-      bodyEl.removeChild = (node: any) => {
-        const idx = bodyEl.children.indexOf(node);
-        if (idx >= 0) bodyEl.children.splice(idx, 1);
-      };
+      const keepEl = makeSyncEl("input");
+      const keepRowEl = makeSyncEl("label");
+      const keepLabelEl = makeSyncEl("span");
+      const keepHintEl = makeSyncEl("p", true);
+      const expiringEl = makeSyncEl("p", true);
+      const nonRecoverableEl = makeSyncEl("p", true);
+
       const listenersMap = new Map<string, Array<() => void>>();
       const origAdd = hoursEl.addEventListener;
       hoursEl.addEventListener = (type: string, fn: any, opts: any) => {
@@ -629,42 +627,68 @@ describe("Stage 3 #10 & #12 — Smart Rest, AoE Aiming & GM Illusion Launcher", 
         listenersMap.set(type, list);
         origAdd.call(hoursEl, type, fn, opts);
       };
-      (globalThis as any).document = {
-        createElement: (tag: string) => {
-          const el = makeFakeElement(tag);
-          el.remove = () => bodyEl.removeChild(el);
-          return el;
-        },
-        createTextNode: (text: string) => ({ textContent: text }),
+
+      const selectorMap: Record<string, any> = {
+        'input[name="restoreHealth"]': healthEl,
+        'input[name="restoreDailyUses"]': dailyEl,
+        'input[name="longTermCare"]': careEl,
+        'input[name="hours"]': hoursEl,
+        'input[name="keepYesterdaysPreparations"]': keepEl,
+        "[data-smart-rest-keep-row]": keepRowEl,
+        "[data-smart-rest-keep-label]": keepLabelEl,
+        "[data-smart-rest-keep-hint]": keepHintEl,
+        "[data-smart-rest-expiring]": expiringEl,
+        "[data-smart-rest-non-recoverable]": nonRecoverableEl,
+      };
+      const rootEl = {
+        querySelector: (sel: string) => selectorMap[sel] ?? null,
       };
 
-      try {
-        const actor = {
-          id: "pc-dom",
-          items: [
-            { id: "sp-1", name: "Shield", type: "spell", system: { profile: "primary", level: 1, preparation: { value: 0, max: 1 } } },
-          ],
-        };
-        const dlg = new ActorRestDialogMod.ActorRestDialog({ document: actor, element: rootEl });
-        const ctx = await dlg._prepareContext({});
-        await dlg._onRender(ctx, {});
+      const actor = {
+        id: "pc-dom",
+        items: [
+          { id: "sp-1", name: "Shield", type: "spell", system: { profile: "primary", level: 1, preparation: { value: 0, max: 1 } } },
+          { id: "b-long", name: "Mage Armor", type: "buff", system: { active: true, duration: { value: 10, units: "hour" } } },
+        ],
+      };
 
-        const cb1 = findInTree(bodyEl, (n) => n.name === "keepYesterdaysPreparations");
-        expect(cb1).toBeTruthy();
-        cb1.checked = true;
+      const dlg = new ActorRestDialogMod.ActorRestDialog({ document: actor, element: rootEl });
+      expect(ActorRestDialogMod.ActorRestDialog.DEFAULT_OPTIONS.classes).toContain("pf1n-app");
+      expect(ActorRestDialogMod.ActorRestDialog.DEFAULT_OPTIONS.classes).toContain("is-shell-managed");
+      expect(ActorRestDialogMod.ActorRestDialog.PARTS.footer).toBeUndefined();
 
-        // Fire input event on hours input -> panel re-renders -> checked state MUST persist
-        hoursEl.value = "12";
-        for (const fn of listenersMap.get("input") ?? []) fn();
+      const ctx = await dlg._prepareContext({});
+      expect(ctx.keepDisabled).toBe(false);
+      expect(ctx.keepDisabledReason).toBe("");
+      expect(ctx.hasExpiringBuffs).toBe(false);
+      expect(ctx.durationInputId).toBe("pf1n-rest-hours-pc-dom");
 
-        const cb2 = findInTree(bodyEl, (n) => n.name === "keepYesterdaysPreparations");
-        expect(cb2).toBeTruthy();
-        expect(cb2.checked).toBe(true);
-        await dlg._onClose({});
-      }
-      finally {
-        (globalThis as any).document = origDoc;
-      }
+      await dlg._onRender(ctx, {});
+      expect(keepEl.disabled).toBe(false);
+      expect(expiringEl.hidden).toBe(true);
+      keepEl.checked = true;
+
+      // Fire input event on hours input -> declarative nodes update in place -> checked state persists
+      hoursEl.value = "12";
+      for (const fn of listenersMap.get("input") ?? []) fn();
+
+      expect(keepEl.checked).toBe(true);
+      expect(expiringEl.hidden).toBe(false);
+      expect(expiringEl.textContent).toContain("Expiring during 12h rest: Mage Armor");
+
+      // Cancel action calls close()
+      const closeSpy = vi.fn(async () => dlg);
+      dlg.close = closeSpy;
+      await ActorRestDialogMod.ActorRestDialog._onCancel.call(dlg);
+      expect(closeSpy).toHaveBeenCalledTimes(1);
+
+      await dlg._onClose({});
+
+      // Non-prepared caster receives disabled toggle + clear tooltip/hint reason
+      const martialDlg = new ActorRestDialogMod.ActorRestDialog({ document: { id: "pc-fgt", items: [] } });
+      const martialCtx = await martialDlg._prepareContext({});
+      expect(martialCtx.keepDisabled).toBe(true);
+      expect(martialCtx.keepDisabledReason.length).toBeGreaterThan(0);
     });
   });
 

@@ -17,6 +17,23 @@ import { runShard, runShardIfMain } from "./_shared.mjs";
 
 const SCREENSHOT_DIR = "/tmp/pf1e-next-harness/screenshots";
 
+async function clearNotifications(client) {
+  await client.eval(() => {
+    try {
+      globalThis.ui?.notifications?.clear?.();
+    }
+    catch {
+      // Ignore clear errors in headless environments
+    }
+    for (const el of document.querySelectorAll("#notifications .notification :is(button.close, .close, a.close)")) {
+      el.click();
+    }
+    for (const el of document.querySelectorAll("#notifications .notification")) {
+      el.remove();
+    }
+  });
+}
+
 async function auditWindowGeometry(client, { prefix, windowSelector, shellSelector, panelSelector = null, expectSingleRowSelector = null, expectNarrowOneColSelector = null }) {
   return client.eval(({ prefix, windowSelector, shellSelector, panelSelector, expectSingleRowSelector, expectNarrowOneColSelector }) => {
     const failures = [];
@@ -651,9 +668,7 @@ export async function runShardI(port = 30109) {
         };
       }, setup);
       uxOk("subsystems_hub.tabs_inline_single_row_pills", inlinePillCheck.allCompact && inlinePillCheck.singleRow, JSON.stringify(inlinePillCheck));
-      await gm.eval(() => {
-        for (const el of document.querySelectorAll("#notifications .notification .close, #notifications .notification a.close")) el.click();
-      });
+      await clearNotifications(gm);
       await new Promise((r) => setTimeout(r, 450));
       await gm.screenshot(path.join(SCREENSHOT_DIR, "shard-i-subsystems-hub-light.png"));
       uxOk("screenshot.subsystems_hub_light", fs.existsSync(path.join(SCREENSHOT_DIR, "shard-i-subsystems-hub-light.png")));
@@ -716,9 +731,7 @@ export async function runShardI(port = 30109) {
       }));
 
       // Save Screenshot 4: Subsystems Hub Narrow (480px) Dark + assert dark-mode button background AND live WCAG contrast!
-      await gm.eval(() => {
-        for (const el of document.querySelectorAll("#notifications .notification .close, #notifications .notification a.close")) el.click();
-      });
+      await clearNotifications(gm);
       await new Promise((r) => setTimeout(r, 450));
       await gm.eval(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       await gm.screenshot(path.join(SCREENSHOT_DIR, "shard-i-subsystems-hub-narrow-dark.png"));
@@ -787,7 +800,8 @@ export async function runShardI(port = 30109) {
 
       // F3. AltBuilderAppPF live Chromium checks (Step 1 Light, Step 2 Dark, Prestige <select> stability, Step 5 chips)
       await applyTheme(gm, "theme-light", [sheetWinSel]);
-      await gm.page.click(`${sheetWinSel} [data-action="openBuilder"]`);
+      await clearNotifications(gm);
+      await gm.page.click(`${sheetWinSel} .sheet-header [data-action="openBuilder"]`);
       const builderWinKey = String(setup.pcUuid ?? setup.pcId).replaceAll(/[^a-zA-Z0-9_-]/g, "_");
       const builderWinSel = `#pf1alt-character-builder-${builderWinKey}`;
       await gm.page.waitForSelector(`${builderWinSel} .pf1-next-character-builder`, { timeout: 10000 });
@@ -810,9 +824,7 @@ export async function runShardI(port = 30109) {
       }));
 
       // Save Screenshot 1: Builder Step 1 Light
-      await gm.eval(() => {
-        for (const el of document.querySelectorAll("#notifications .notification .close, #notifications .notification a.close")) el.click();
-      });
+      await clearNotifications(gm);
       await new Promise((r) => setTimeout(r, 450));
       await gm.screenshot(path.join(SCREENSHOT_DIR, "shard-i-builder-step1-light.png"));
       uxOk("screenshot.builder_step1_light", fs.existsSync(path.join(SCREENSHOT_DIR, "shard-i-builder-step1-light.png")));
@@ -864,9 +876,7 @@ export async function runShardI(port = 30109) {
       }));
 
       // Save Screenshot 2: Builder Step 2 Dark
-      await gm.eval(() => {
-        for (const el of document.querySelectorAll("#notifications .notification .close, #notifications .notification a.close")) el.click();
-      });
+      await clearNotifications(gm);
       await new Promise((r) => setTimeout(r, 450));
       await gm.screenshot(path.join(SCREENSHOT_DIR, "shard-i-builder-step2-dark.png"));
       uxOk("screenshot.builder_step2_dark", fs.existsSync(path.join(SCREENSHOT_DIR, "shard-i-builder-step2-dark.png")));

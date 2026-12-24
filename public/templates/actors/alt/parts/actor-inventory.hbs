@@ -5,7 +5,7 @@
 --}}
 <section class="tab inventory flexcol {{@root.tabs.primary.inventory.cssClass}}" data-group="primary" data-tab="inventory">
   {{#if pf1Next.stackingWhisper.hasNewCollisions}}
-    <div class="pf1alt-next-stacking-whisper flexrow" role="status" aria-live="polite" style="align-items: center; justify-content: space-between; gap: 8px; padding: 4px 10px;">
+    <div class="pf1alt-next-stacking-whisper flexrow" role="status" aria-live="polite">
       <span class="pf1alt-next-stacking-whisper-text">{{pf1Next.stackingWhisper.headline}}</span>
       <button type="button" class="pf1alt-next-stacking-whisper-dismiss" data-action="dismissStackingWhisper" aria-label="Dismiss stacking notice">×</button>
     </div>
@@ -65,7 +65,7 @@
           {{#each section.items as |item|}}
             <li class="item flexrow{{#if item.disabled}} disabled{{/if}}{{#if item.isBroken}} broken{{/if}} draggable" data-item-id="{{item.id}}">
               <div class="item-name flexrow rollable" data-action="toggleItemSummary">
-                <div class="item-image" data-action="displayItemCard" style="background-image: url({{item.img}})"></div>
+                <div class="item-image" data-action="displayItemCard"><img src="{{item.img}}" alt="" class="item-image-img" loading="lazy" /></div>
                 <h4 class="item-name-text">{{#if item.isStack}}({{item.system.quantity}}) {{/if}}{{item.name}}</h4>
               </div>
               {{#if section.interface.slots}}<div class="item-detail item-slot"><span>{{item.labels.slot}}</span></div>{{/if}}
@@ -108,20 +108,20 @@
   </section>
 
   {{#with encumbrance}}
-    <div class="flexcol tab-footer" data-tooltip-extended="carryCapacity" data-tooltip-direction="UP" style="padding: 4px 6px;">
+    <div class="flexcol tab-footer pf1alt-tab-footer" data-tooltip-extended="carryCapacity" data-tooltip-direction="UP">
       <div class="flexrow">
         <div class="encumbrance {{#if encumbered.light}}encumbered{{/if}}">
-          <span class="encumbrance-bar {{#if encumbered.light}}encumbered{{/if}}" style="width: {{pct.light}}%; background: {{colors.light}}"></span>
+          <span class="encumbrance-bar {{#if encumbered.light}}encumbered{{/if}}" data-bar-pct="{{pct.light}}"></span>
           <span class="encumbrance-label">{{localize "PF1.Carry.Load.light"}}</span>
           <span class="encumbrance-value">{{carryLabel}}</span>
         </div>
         <div class="encumbrance {{#if encumbered.medium}}encumbered{{/if}}">
-          <span class="encumbrance-bar {{#if encumbered.medium}}encumbered{{/if}}" style="width: {{pct.medium}}%; background: {{colors.medium}}"></span>
+          <span class="encumbrance-bar {{#if encumbered.medium}}encumbered{{/if}}" data-bar-pct="{{pct.medium}}"></span>
           <span class="encumbrance-label">{{localize "PF1.Carry.Load.medium"}}</span>
           <span class="encumbrance-value">{{medium}} {{@root.units.weight}}</span>
         </div>
         <div class="encumbrance {{#if encumbered.heavy}}encumbered{{/if}}">
-          <span class="encumbrance-bar {{#if encumbered.heavy}}encumbered{{/if}}" style="width: {{pct.heavy}}%; background: {{colors.heavy}}"></span>
+          <span class="encumbrance-bar {{#if encumbered.heavy}}encumbered{{/if}}" data-bar-pct="{{pct.heavy}}"></span>
           <span class="encumbrance-label">{{localize "PF1.Carry.Load.heavy"}}</span>
           <span class="encumbrance-value">{{heavy}} {{@root.units.weight}}</span>
         </div>

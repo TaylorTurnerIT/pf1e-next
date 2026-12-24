@@ -31,7 +31,7 @@ export class AltNoteEditorPF extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static DEFAULT_OPTIONS = {
-    classes: ["pf1alt", "app", "note-editor", ALT_SHEET_DEFAULT_THEME],
+    classes: ["pf1n-app", "note-editor", ALT_SHEET_DEFAULT_THEME],
     tag: "form",
     window: {
       title: "PF1.Notes",

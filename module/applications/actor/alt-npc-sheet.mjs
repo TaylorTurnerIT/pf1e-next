@@ -8,6 +8,7 @@
 
 import { NPCSheetPF } from "./npc-sheet.mjs";
 import { AltSheetMixin } from "./alt-sheet-mixin.mjs";
+import { openSubsystemsHub } from "../ux-next/alt-subsystems-hub-app.mjs";
 
 export class AltNPCSheetPF extends AltSheetMixin(NPCSheetPF) {
   static SHEET_CONFIG = {
@@ -18,5 +19,17 @@ export class AltNPCSheetPF extends AltSheetMixin(NPCSheetPF) {
 
   static DEFAULT_OPTIONS = {
     classes: ["pf1n-app"],
+    actions: {
+      openSubsystemsHub: AltNPCSheetPF.#onOpenSubsystemsHub,
+    },
   };
+
+  static async #onOpenSubsystemsHub() {
+    if (!this.actor?.isOwner && !globalThis.game?.user?.isGM) {
+      ui.notifications?.warn?.("Only the GM or owner can open the Subsystems Hub.");
+      return;
+    }
+    globalThis.Hooks?.callAll?.("pf1NextOpenSubsystemsHub", this.actor);
+    return openSubsystemsHub(this.actor);
+  }
 }

@@ -1061,11 +1061,11 @@ describe("P1-1 Unified Strikes Factory & Sheet Part", () => {
     handlers["inspect-strike"]!({}, { dataset: { strikeId: "strike:wep-ls" } });
     expect(onInspectStrike).toHaveBeenCalledWith({ strikeId: "strike:wep-ls" });
 
-    // 4. CSS stylesheet supports dark/light themes, container queries, and reduced motion
+    // 4. CSS stylesheet uses root `--pf1n-*` tokens, container queries, and reduced motion
     const cssSrc = fs.readFileSync(path.join(REPO_ROOT, "css/next/strikes.css"), "utf8");
     expect(cssSrc).toContain(".pf1-next-strikes");
-    expect(cssSrc).toContain("@scope (.theme-dark)");
-    expect(cssSrc).toContain("@scope (.theme-light)");
+    expect(cssSrc).toContain("var(--pf1n-");
+    expect(cssSrc).not.toContain("--strike-");
     expect(cssSrc).toContain("@container");
     expect(cssSrc).toContain("prefers-reduced-motion");
   });

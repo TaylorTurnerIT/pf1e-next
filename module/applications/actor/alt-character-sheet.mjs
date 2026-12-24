@@ -25,6 +25,10 @@ export class AltCharacterSheetPF extends AltSheetMixin(CharacterSheetPF) {
   };
 
   static async #onOpenSubsystemsHub() {
+    if (!this.actor?.isOwner && !globalThis.game?.user?.isGM) {
+      ui.notifications?.warn?.("Only the GM or owner can open the Subsystems Hub.");
+      return;
+    }
     globalThis.Hooks?.callAll?.("pf1NextOpenSubsystemsHub", this.actor);
     return openSubsystemsHub(this.actor);
   }

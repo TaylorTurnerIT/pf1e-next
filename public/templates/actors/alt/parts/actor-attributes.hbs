@@ -3,9 +3,9 @@
   Original work: foundryvtt-pf1-alt-sheet (GPL-3.0). Modified 2026-12-07.
 --}}
 <section class="tab attributes flexcol {{@root.tabs.primary.attributes.cssClass}}" data-group="primary" data-tab="attributes">
-  <div class="attributes-body" style="overflow-y: auto;">
+  <div class="attributes-body pf1alt-attributes-body">
     <div class="flexrow">
-      <h2 class="block-header" style="flex: 1">{{localize "PF1AS.AbilityScores"}}</h2>
+      <h2 class="block-header pf1alt-section-heading-grow">{{localize "PF1AS.AbilityScores"}}</h2>
       {{#if @root.inCharacterGeneration}}
         <button type="button" class="btn point-buy point-buy-button pointbuy-calculator" data-action="pointBuy">{{localize "PF1AS.PointBuy"}}</button>
       {{/if}}
@@ -38,7 +38,7 @@
     </ul>
 
     {{#if pf1Next.modifierPopover}}
-      <div class="pf1alt-next-summary-popover"{{#if pf1Next.modifierPopoverPosition}} data-anchored="true" style="position: fixed; left: {{pf1Next.modifierPopoverPosition.left}}px; top: {{pf1Next.modifierPopoverPosition.top}}px; max-width: {{pf1Next.modifierPopoverPosition.maxWidth}}px; z-index: 60;"{{/if}}>
+      <div class="pf1alt-next-summary-popover"{{#if pf1Next.modifierPopoverPosition}} data-anchored="true" data-popover-left="{{pf1Next.modifierPopoverPosition.left}}" data-popover-top="{{pf1Next.modifierPopoverPosition.top}}" data-popover-max-width="{{pf1Next.modifierPopoverPosition.maxWidth}}"{{/if}}>
         {{> "systems/pf1-next/templates/ux-next/modifier-popover.hbs" pf1Next.modifierPopover}}
       </div>
     {{/if}}
@@ -55,7 +55,7 @@
               </div>
             </div>
             <footer class="attribute-footer">
-              <input class="select-on-click" style="width: 75%;" name="system.movement.{{m.key}}.base" type="text" value="{{m.base}}" data-dtype="Number" placeholder="{{localize "PF1.Base"}}" {{disabled (not @root.edit)}} />
+              <input class="select-on-click pf1alt-speed-input" name="system.movement.{{m.key}}.base" type="text" value="{{m.base}}" data-dtype="Number" placeholder="{{localize "PF1.Base"}}" {{disabled (not @root.edit)}} />
               <span>{{@root.units.distance.tactical}}</span>
             </footer>
           </div>
@@ -79,7 +79,7 @@
       <li class="attribute size high" data-attribute="size" data-tooltip-extended="size">
         <h4 class="attribute-name box-title">{{localize "PF1.Size"}}</h4>
         <div class="attribute-value">
-          <select class="actor-size" name="system.traits.size.base" style="width: 90%" {{disabled (not @root.edit)}}>
+          <select class="actor-size pf1alt-size-select" name="system.traits.size.base" {{disabled (not @root.edit)}}>
             {{selectOptions config.actorSizes selected=system.traits.size.base}}
           </select>
         </div>
@@ -173,11 +173,11 @@
         </div>
         <div class="attribute-footer flexrow">
           <div data-tooltip-extended="damageImmunity">
-            <label style="margin-right: 5px">{{localize "PF1.DamImm"}}</label>
+            <label class="pf1alt-trait-label">{{localize "PF1.DamImm"}}</label>
             {{#if @root.edit}}<a class="trait-selector" data-action="editTraits" data-for="system.traits.di" data-options="damageTypes" role="button" tabindex="0" aria-label="Edit Damage Immunity"><i class="fa-solid fa-edit"></i></a>{{/if}}
           </div>
           <div data-tooltip-extended="damageVulnerability">
-            <label style="margin-right: 5px">{{localize "PF1.DamVuln"}}</label>
+            <label class="pf1alt-trait-label">{{localize "PF1.DamVuln"}}</label>
             {{#if @root.edit}}<a class="trait-selector" data-action="editTraits" data-for="system.traits.dv" data-options="damageTypes" role="button" tabindex="0" aria-label="Edit Damage Vulnerability"><i class="fa-solid fa-edit"></i></a>{{/if}}
           </div>
         </div>
@@ -208,7 +208,7 @@
         </div>
         <div class="attribute-footer flexrow">
           <div data-tooltip-extended="conditionImmunity">
-            <label style="margin-right: 5px">{{localize "PF1.ConImm"}}</label>
+            <label class="pf1alt-trait-label">{{localize "PF1.ConImm"}}</label>
             {{#if @root.edit}}<a class="trait-selector" data-action="editTraits" data-for="system.traits.ci" data-options="conditionTypes" role="button" tabindex="0" aria-label="Edit Condition Immunity"><i class="fa-solid fa-edit"></i></a>{{/if}}
           </div>
         </div>

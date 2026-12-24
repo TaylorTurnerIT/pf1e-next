@@ -1,61 +1,62 @@
 /**
  * Pathfinder 1e Alt Sheet Chat Styles — Ported to PF1e-Next (GPL-3.0)
- * Original Copyright (C) 2021 Nico Weichbrodt, Tryss Farron, and Zenvy. Modified 2026-12-07.
+ * Original Copyright (C) 2021 Nico Weichbrodt, Tryss Farron, and Zenvy.
+ * Phase 4A: Pure PF1e-Next token consumer (Option A typography, 4-hue semantic budget).
  */
 
 .pf1alt {
   .type-color {
-    --primary: #fff;
-    --secondary: #c1c1c1;
-    --foreground: black;
+    --primary: var(--pf1n-bg-elevated);
+    --secondary: var(--pf1n-box-header-bg);
+    --foreground: var(--pf1n-ink);
 
     &.type-buff {
-      --primary: #5c9bab;
-      --secondary: #306b79;
-      --foreground: black;
+      --primary: var(--pf1n-accent-surface);
+      --secondary: var(--pf1n-box-header-bg);
+      --foreground: var(--pf1n-ink);
     }
 
     &.type-feat {
-      --primary: #8900ea;
-      --secondary: #5f00a3;
-      --foreground: white;
+      --primary: var(--pf1n-box-content-bg);
+      --secondary: var(--pf1n-box-header-bg);
+      --foreground: var(--pf1n-box-header-ink);
     }
 
     &.type-spell {
-      --primary: #5c37ff;
-      --secondary: #4026b2;
-      --foreground: white;
+      --primary: var(--pf1n-primary);
+      --secondary: var(--pf1n-primary-hover);
+      --foreground: var(--pf1n-primary-ink);
     }
 
     &.type-class {
-      --primary: #85b1d2;
-      --secondary: #6a8da8;
-      --foreground: black;
+      --primary: var(--pf1n-box-header-bg);
+      --secondary: var(--pf1n-box-content-bg);
+      --foreground: var(--pf1n-box-header-ink);
     }
 
     &.type-race {
-      --primary: #00bd29;
-      --secondary: #00841c;
-      --foreground: black;
+      --primary: var(--pf1n-status-ok-surface);
+      --secondary: var(--pf1n-box-header-bg);
+      --foreground: var(--pf1n-status-ok);
     }
 
     &.type-attack {
-      --primary: #f21b1b;
-      --secondary: #a91212;
-      --foreground: white;
+      --primary: var(--pf1n-status-danger-surface);
+      --secondary: var(--pf1n-box-header-bg);
+      --foreground: var(--pf1n-status-danger);
     }
 
     &.type-weapon,
     &.type-equipment,
     &.type-consumable,
     &.type-loot {
-      --primary: #e5e5e5;
-      --secondary: #b7b7b7;
-      --foreground: black;
+      --primary: var(--pf1n-bg-surface);
+      --secondary: var(--pf1n-box-header-bg);
+      --foreground: var(--pf1n-ink);
     }
 
     &.defenses {
-      --foreground: black;
+      --foreground: var(--pf1n-ink);
     }
 
     &.card-header {
@@ -69,48 +70,55 @@
   }
 
   .fake-inline-roll {
-    background: #ddd;
+    background: var(--pf1n-box-content-bg);
     padding: 1px 4px;
-    border: 1px solid #4b4a44;
-    border-radius: 2px;
+    border: 1px solid var(--pf1n-border-control);
+    border-radius: var(--pf1n-radius-xs);
+    color: var(--pf1n-ink);
+    font-family: var(--pf1n-font-sans);
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
     word-break: break-all;
   }
 }
 
 .pf1alt.chat-card {
+  font-family: var(--pf1n-font-sans);
   font-style: normal;
-  font-size: 12px;
+  font-size: var(--pf1n-fs-xs);
+  font-variant-numeric: tabular-nums;
 
   .card-header {
-    padding: 3px 0;
-    border-top: 2px groove #fff;
-    border-bottom: 2px groove #fff;
+    padding: var(--pf1n-space-1) var(--pf1n-space-2);
+    border-top: 1px solid var(--pf1n-border-subtle);
+    border-bottom: 1px solid var(--pf1n-border-strong);
     background: linear-gradient(to right, var(--primary), var(--secondary));
 
     img {
       flex: 0 0 36px;
-      margin-right: 5px;
+      margin-right: var(--pf1n-space-1);
+      border-radius: var(--pf1n-radius-xs);
     }
 
     h3 {
       flex: 1;
       margin: 0;
-      line-height: 28px;
-      font-family: "Nodesto", "Signika", "Palatino Linotype", serif;
-      font-size: 22px;
-      font-variant: small-caps;
-      color: #4b4a44;
+      line-height: 1.3;
+      font-family: var(--pf1n-font-display);
+      font-size: var(--pf1n-fs-lg);
+      font-variant: normal;
+      letter-spacing: 0.02em;
+      color: var(--foreground, var(--pf1n-box-header-ink));
     }
   }
 
   .card-content {
-    margin: 5px 0;
+    margin: var(--pf1n-space-1) 0;
 
     h3 {
-      font-size: 12px;
+      font-size: var(--pf1n-fs-xs);
       margin: 0;
-      font-weight: bold;
+      font-weight: 700;
     }
 
     > * {
@@ -124,28 +132,29 @@
   .card-range {
     display: block;
     margin: 0 2px 1px 0;
-    padding: 1px 3px;
-    font-size: 14px;
-    line-height: 20px;
-    border: 1px solid #999;
-    border-radius: 3px;
-    background: rgba(0, 0, 0, 0.05);
+    padding: 1px 4px;
+    font-size: var(--pf1n-fs-base);
+    line-height: 1.4;
+    border: 1px solid var(--pf1n-border-control);
+    border-radius: var(--pf1n-radius-xs);
+    background: var(--pf1n-bg-subtle);
+    color: var(--pf1n-ink);
     flex: 0 1 auto;
     text-align: center;
 
     &:hover {
-      border-color: blue;
+      border-color: var(--pf1n-accent);
     }
   }
 
   .nat20-text {
     flex: 0 0 auto;
-    margin-right: 5px;
+    margin-right: var(--pf1n-space-1);
     border-bottom: unset;
-    box-shadow: inset 0px -2px 0px 0px #2c606d;
-    font-size: 1.5em;
-    color: #4c964c;
-    font-weight: bold;
+    box-shadow: inset 0 -2px 0 0 var(--pf1n-status-ok);
+    font-size: var(--pf1n-fs-lg);
+    color: var(--pf1n-status-ok);
+    font-weight: 700;
   }
 
   .card-buttons {
@@ -157,45 +166,45 @@
     }
 
     button {
-      font-size: 12px;
-      height: 20px;
-      line-height: 16px;
+      font-family: var(--pf1n-font-sans);
+      font-size: var(--pf1n-fs-xs);
+      min-height: 1.5rem;
+      line-height: 1.2;
       margin: 2px 0;
       min-width: 35px;
-      padding-left: 2px;
-      padding-right: 2px;
+      padding: 2px 4px;
     }
 
     button[data-action="save"] {
-      height: 34px;
-      font-size: 14px;
+      min-height: 2.125rem;
+      font-size: var(--pf1n-fs-base);
     }
 
     &.save {
-      height: 35px;
+      min-height: 2.2rem;
     }
 
     span {
       display: block;
-      line-height: 20px;
+      line-height: 1.5;
       text-align: center;
-      border: 1px solid #ccc;
+      border: 1px solid var(--pf1n-border-subtle);
     }
   }
 
   .card-footer {
-    padding: 3px 0 0;
-    border-top: 2px groove #fff;
+    padding: var(--pf1n-space-1) 0 0;
+    border-top: 1px solid var(--pf1n-border-subtle);
 
     .spell-failure {
-      padding: 4px;
-      margin-bottom: 4px;
-      border: 1px solid #999;
-      border-radius: 3px;
+      padding: var(--pf1n-space-1);
+      margin-bottom: var(--pf1n-space-1);
+      border: 1px solid var(--pf1n-border-control);
+      border-radius: var(--pf1n-radius-xs);
 
       h3 {
-        color: #4c6d9f;
-        font-size: 16px;
+        color: var(--pf1n-accent);
+        font-size: var(--pf1n-fs-md);
         text-align: center;
       }
 
@@ -211,41 +220,41 @@
     align-items: baseline;
 
     h1 {
-      margin-bottom: 4px;
-      font-size: 1.5em;
-      font-weight: bold;
+      margin-bottom: var(--pf1n-space-1);
+      font-size: var(--pf1n-fs-lg);
+      font-weight: 700;
       border-bottom: unset;
-      box-shadow: inset 0px -2px 0px 0px #2c606d;
+      box-shadow: inset 0 -2px 0 0 var(--pf1n-primary);
     }
 
     h2 {
-      font-size: 1.3em;
-      margin-bottom: 4px;
-      margin-top: 4px;
+      font-size: var(--pf1n-fs-md);
+      margin: var(--pf1n-space-1) 0;
     }
   }
 
   .attack-row a.inline-result,
   .crit-confirm a.inline-result,
   .damage-row a.inline-result {
-    border-radius: 2px;
-    font-size: 1.3em;
+    border-radius: var(--pf1n-radius-xs);
+    font-size: var(--pf1n-fs-md);
+    font-variant-numeric: tabular-nums;
   }
 
   .fake-inline-roll {
     padding: 1px 4px 0 4px;
-    color: black;
+    color: var(--pf1n-ink);
     text-shadow: none;
-    font-weight: normal;
+    font-weight: 400;
 
     i {
-      color: #7a7971;
+      color: var(--pf1n-ink-muted);
     }
   }
 
   .damage-row .fake-inline-roll {
-    font-size: 1.3em;
-    margin-left: 5px;
+    font-size: var(--pf1n-fs-md);
+    margin-left: var(--pf1n-space-1);
   }
 
   .inline-roll,
@@ -262,22 +271,25 @@
     }
 
     &.success {
-      background-color: #7897c0;
+      background-color: var(--pf1n-accent-surface);
+      color: var(--pf1n-accent);
     }
 
     &.nat20 {
-      background-color: #60c060;
+      background-color: var(--pf1n-status-ok-surface);
+      color: var(--pf1n-status-ok);
     }
 
     &.failure {
-      background-color: #c06060;
+      background-color: var(--pf1n-status-danger-surface);
+      color: var(--pf1n-status-danger);
     }
   }
 }
 
 .pf1alt.chat-card .alt-damage-type-visual {
   display: flex;
-  height: 25px;
+  min-height: 1.5625rem;
   border: none;
   background: initial;
 
@@ -286,21 +298,21 @@
     align-items: center;
 
     .icon {
-      padding-right: 5px;
+      padding-right: var(--pf1n-space-1);
       background-color: initial;
-      font-size: 1.7rem;
+      font-size: var(--pf1n-fs-xl);
     }
 
     .name {
-      font-size: 1.2em;
+      font-size: var(--pf1n-fs-md);
     }
   }
 
   .ammo.group-container {
     position: relative;
-    border: 1px solid var(--color-border-dark-2);
-    border-radius: 4px;
-    padding: 4px;
+    border: 1px solid var(--pf1n-border-control);
+    border-radius: var(--pf1n-radius-sm);
+    padding: var(--pf1n-space-1);
     margin: 2px;
   }
 
@@ -316,6 +328,6 @@
 
   .ammo a {
     opacity: 1;
-    margin: 0px 5px;
+    margin: 0 var(--pf1n-space-1);
   }
 }

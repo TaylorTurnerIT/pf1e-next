@@ -3,16 +3,16 @@
   Keeps grey/steel-blue theme-default only (no yellow/orange themes).
   Original work: foundryvtt-pf1-alt-sheet (GPL-3.0). Modified 2026-12-07.
 --}}
-<div class="pf1alt app settings-editor {{altSheet.theme}}" style="padding: 10px;">
+<div class="pf1n-app-shell pf1alt-settings-editor-shell settings-editor {{altSheet.theme}}">
   <div class="form-group stacked">
     <div class="flexrow"><h2>{{localize "PF1AS.Config.SheetSettings"}}</h2></div>
-    <div class="flexrow" style="margin: 6px 0;">
+    <div class="flexrow pf1alt-settings-row">
       <label class="cell left-label half">{{localize "PF1AS.Config.Sidebar"}}</label>
       <select class="cell midsize half" name="altSheet.headerSidebar">
         {{selectOptions altSheet.sidebarOptions selected=altSheet.headerSidebar}}
       </select>
     </div>
-    <div class="flexrow" style="margin: 6px 0;">
+    <div class="flexrow pf1alt-settings-row">
       <label class="cell left-label half">{{localize "PF1AS.Links.Mode"}}</label>
       <select class="cell midsize half" name="altSheet.links.mode">
         {{selectOptions altSheet.links.options selected=altSheet.links.mode}}
@@ -28,8 +28,8 @@
     </label>
   </div>
 
-  <div class="flexrow" style="gap: 8px; margin-top: 12px;">
-    <button type="submit" name="submit" value="1"{{#unless isOwner}} disabled{{/unless}}><i class="fa-regular fa-floppy-disk"></i> {{localize "PF1.Save"}}</button>
-    <button type="button" data-action="resetAltConfig"{{#unless isOwner}} disabled{{/unless}}><i class="fa-solid fa-rotate-left"></i> {{localize "PF1AS.Config.Reset"}}</button>
+  <div class="flexrow pf1alt-settings-actions">
+    <button type="submit" name="submit" value="1" class="pf1n-btn pf1n-btn--primary"{{#unless isOwner}} disabled{{/unless}}><i class="fa-regular fa-floppy-disk"></i> {{localize "PF1.Save"}}</button>
+    <button type="button" class="pf1n-btn" data-action="resetAltConfig"{{#unless isOwner}} disabled{{/unless}}><i class="fa-solid fa-rotate-left"></i> {{localize "PF1AS.Config.Reset"}}</button>
   </div>
 </div>

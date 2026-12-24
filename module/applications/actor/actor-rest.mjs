@@ -17,6 +17,11 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
 export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2) {
   #restController = null;
   #initializedDefaults = false;
+  #hours = 8;
+  #restoreHealth = null;
+  #restoreDailyUses = null;
+  #longTermCare = false;
+  #keepYesterdaysPreparations = false;
 
   /** @hidden */
   static DEFAULT_OPTIONS = {
@@ -26,7 +31,10 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
       submitOnChange: false,
       closeOnSubmit: true,
     },
-    classes: ["pf1", "pf1n-app", "actor-rest", "standard-form"],
+    actions: {
+      cancel: ActorRestDialog._onCancel,
+    },
+    classes: ["pf1", "pf1n-app", "is-shell-managed", "actor-rest", "standard-form"],
     window: {
       icon: "fa-solid fa-bed",
       minimizable: false,
@@ -44,9 +52,6 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
     form: {
       template: "systems/pf1-next/templates/apps/actor-rest.hbs",
     },
-    footer: {
-      template: "templates/generic/form-footer.hbs",
-    },
   };
 
   /**
@@ -61,21 +66,91 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
   }
 
   /**
-   * @override
-   * @hidden
+   * Build the declarative Smart Rest view model consumed by `actor-rest.hbs`.
+   *
+   * @param {number} [hours=8]
+   * @param {boolean} [keepChecked=false]
+   * @returns {{
+   *   smartRest: import("../../ux-next/apps/smart-rest-helpers.ts").SmartRestSummary,
+   *   keepYesterdaysPreparations: boolean,
+   *   canKeepPreparations: boolean,
+   *   keepDisabled: boolean,
+   *   keepLabel: string,
+   *   keepDisabledReason: string,
+   *   hasExpiringBuffs: boolean,
+   *   expiringBuffsText: string,
+   *   hasNonRecoverableNotes: boolean,
+   *   nonRecoverableText: string,
+   * }}
    */
-  async _prepareContext(_options) {
-    const smartRest = this._getSmartRestSummary(8);
+  _buildSmartRestView(hours = 8, keepChecked = false) {
+    const safeHours = Number.isFinite(hours) && hours >= 0 ? Math.floor(hours) : 8;
+    const smartRest = this._getSmartRestSummary(safeHours);
+    const canKeepPreparations = Boolean(smartRest.hasSavedPreparations || smartRest.hasCurrentPreparations);
+    const keepLabel = smartRest.hasSavedPreparations
+      ? `Keep Yesterday's Preparations (${smartRest.savedPreparationsCount})`
+      : "Keep Yesterday's Preparations";
+    const keepDisabledReason = canKeepPreparations
+      ? ""
+      : "No prepared spells or saved preparation snapshot available for this actor.";
+    const expiringBuffsText = smartRest.expiringBuffs.length > 0
+      ? `Expiring during ${smartRest.hours}h rest: ${smartRest.expiringBuffs.map((b) => `${b.name} (${b.shortLabel})`).join(", ")}`
+      : "";
+    const nonRecoverableText = smartRest.nonRecoverableNotes.length > 0
+      ? smartRest.nonRecoverableNotes.join(" ")
+      : "";
+
     return {
-      buttons: [{ type: "submit", label: "PF1.Rest.Verb", icon: "fa-solid fa-bed" }],
       smartRest,
-      keepYesterdaysPreparations: false,
+      keepYesterdaysPreparations: canKeepPreparations && keepChecked,
+      canKeepPreparations,
+      keepDisabled: !canKeepPreparations,
+      keepLabel,
+      keepDisabledReason,
+      hasExpiringBuffs: smartRest.expiringBuffs.length > 0,
+      expiringBuffsText,
+      hasNonRecoverableNotes: smartRest.nonRecoverableNotes.length > 0,
+      nonRecoverableText,
     };
   }
 
   /**
-   * Enhance the rendered form with Smart Rest defaults, expiring-buff preview,
-   * and the optional Keep Yesterday's Preparations toggle.
+   * @override
+   * @hidden
+   */
+  async _prepareContext(_options) {
+    const smartRestView = this._buildSmartRestView(this.#hours, this.#keepYesterdaysPreparations);
+    const restoreHealth = this.#restoreHealth ?? Boolean(smartRestView.smartRest.recommendedOptions.restoreHealth);
+    const restoreDailyUses = this.#restoreDailyUses
+      ?? Boolean(smartRestView.smartRest.recommendedOptions.restoreDailyUses);
+    const actorKey = String(this.actor?.id ?? this.actor?.uuid ?? "actor").replaceAll(/[^a-zA-Z0-9_-]/g, "");
+
+    return {
+      buttons: [
+        {
+          type: "submit",
+          label: "PF1.Rest.Verb",
+          icon: "fa-solid fa-bed",
+          cssClass: "pf1n-btn pf1n-btn--primary",
+        },
+        {
+          type: "button",
+          action: "cancel",
+          label: "PF1.Cancel",
+          cssClass: "pf1n-btn pf1n-btn--ghost",
+        },
+      ],
+      durationInputId: `pf1n-rest-hours-${actorKey || "actor"}`,
+      restoreHealth,
+      restoreDailyUses,
+      longTermCare: this.#longTermCare,
+      ...smartRestView,
+    };
+  }
+
+  /**
+   * Keep the declaratively rendered Smart Rest preview in sync when the user edits
+   * the rest duration without replacing DOM nodes or losing focus.
    *
    * @override
    * @hidden
@@ -83,83 +158,118 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
   async _onRender(context, options) {
     await super._onRender?.(context, options);
     const root = this.element;
-    if (!root || typeof root.querySelector !== "function" || typeof document === "undefined") return;
+    if (!root || typeof root.querySelector !== "function") return;
 
     this.#restController?.abort();
     this.#restController = new AbortController();
+    const { signal } = this.#restController;
 
-    const smartRest = context?.smartRest ?? this._getSmartRestSummary(8);
+    const smartRestView = context?.smartRest
+      ? {
+          smartRest: context.smartRest,
+          keepYesterdaysPreparations: Boolean(context.keepYesterdaysPreparations),
+          canKeepPreparations: Boolean(
+            context.canKeepPreparations
+            ?? (context.smartRest.hasSavedPreparations || context.smartRest.hasCurrentPreparations),
+          ),
+          keepDisabled: Boolean(
+            context.keepDisabled
+            ?? !(context.smartRest.hasSavedPreparations || context.smartRest.hasCurrentPreparations),
+          ),
+          keepLabel: context.keepLabel
+            ?? (context.smartRest.hasSavedPreparations
+              ? `Keep Yesterday's Preparations (${context.smartRest.savedPreparationsCount})`
+              : "Keep Yesterday's Preparations"),
+          keepDisabledReason: context.keepDisabledReason ?? "",
+          hasExpiringBuffs: Boolean(context.hasExpiringBuffs ?? context.smartRest.expiringBuffs.length > 0),
+          expiringBuffsText: context.expiringBuffsText ?? "",
+          hasNonRecoverableNotes: Boolean(
+            context.hasNonRecoverableNotes ?? context.smartRest.nonRecoverableNotes.length > 0,
+          ),
+          nonRecoverableText: context.nonRecoverableText ?? "",
+        }
+      : this._buildSmartRestView(this.#hours, this.#keepYesterdaysPreparations);
+
     const healthInput = root.querySelector('input[name="restoreHealth"]');
     const dailyInput = root.querySelector('input[name="restoreDailyUses"]');
+    const careInput = root.querySelector('input[name="longTermCare"]');
     const hoursInput = root.querySelector('input[name="hours"]');
+    const keepInput = root.querySelector('input[name="keepYesterdaysPreparations"]');
+    const keepRow = root.querySelector("[data-smart-rest-keep-row]");
+    const keepLabelEl = root.querySelector("[data-smart-rest-keep-label]");
+    const keepHintEl = root.querySelector("[data-smart-rest-keep-hint]");
+    const expiringEl = root.querySelector("[data-smart-rest-expiring]");
+    const nonRecoverableEl = root.querySelector("[data-smart-rest-non-recoverable]");
 
     if (!this.#initializedDefaults) {
       this.#initializedDefaults = true;
-      if (healthInput) healthInput.checked = Boolean(smartRest.recommendedOptions.restoreHealth);
-      if (dailyInput) dailyInput.checked = Boolean(smartRest.recommendedOptions.restoreDailyUses);
+      this.#hours = smartRestView.smartRest.hours;
+      this.#restoreHealth = Boolean(smartRestView.smartRest.recommendedOptions.restoreHealth);
+      this.#restoreDailyUses = Boolean(smartRestView.smartRest.recommendedOptions.restoreDailyUses);
+      this.#longTermCare = Boolean(careInput?.checked);
+      this.#keepYesterdaysPreparations = Boolean(smartRestView.keepYesterdaysPreparations);
+      if (healthInput) healthInput.checked = this.#restoreHealth;
+      if (dailyInput) dailyInput.checked = this.#restoreDailyUses;
+      if (keepInput) keepInput.checked = this.#keepYesterdaysPreparations;
     }
 
-    const body = root.querySelector(".form-body");
-    if (!body) return;
-
-    let keepChecked = Boolean(context?.keepYesterdaysPreparations);
-
-    const renderPanel = (summary) => {
-      const existing = body.querySelector("[data-pf1-next-smart-rest]");
-      const existingToggle = existing?.querySelector?.('input[name="keepYesterdaysPreparations"]');
-      if (existingToggle) keepChecked = Boolean(existingToggle.checked);
-      existing?.remove();
-
-      const panel = document.createElement("div");
-      panel.dataset.pf1NextSmartRest = "true";
-      panel.className = "pf1-next-smart-rest";
-
-      const optionsWrap = document.createElement("div");
-      optionsWrap.className = "options";
-      const keepLabel = document.createElement("label");
-      keepLabel.className = "checkbox";
-      const keepCheckbox = document.createElement("input");
-      keepCheckbox.type = "checkbox";
-      keepCheckbox.name = "keepYesterdaysPreparations";
-      keepCheckbox.checked = keepChecked;
-      keepCheckbox.disabled = !summary.hasSavedPreparations && !summary.hasCurrentPreparations;
-      keepCheckbox.addEventListener?.("change", () => {
-        keepChecked = Boolean(keepCheckbox.checked);
-      }, { signal: this.#restController.signal });
-      keepLabel.append(keepCheckbox);
-      const keepText = summary.hasSavedPreparations
-        ? ` Keep Yesterday's Preparations (${summary.savedPreparationsCount})`
-        : " Keep Yesterday's Preparations";
-      keepLabel.append(document.createTextNode(keepText));
-      optionsWrap.append(keepLabel);
-      panel.append(optionsWrap);
-
-      if (summary.expiringBuffs.length > 0) {
-        const buffNote = document.createElement("p");
-        buffNote.className = "hint";
-        const names = summary.expiringBuffs.map((b) => `${b.name} (${b.shortLabel})`).join(", ");
-        buffNote.textContent = `Expiring during ${summary.hours}h rest: ${names}`;
-        panel.append(buffNote);
+    const syncSmartRestDom = (view, preserveKeepChecked) => {
+      if (keepInput) {
+        const nextChecked = preserveKeepChecked
+          ? Boolean(keepInput.checked)
+          : Boolean(view.keepYesterdaysPreparations);
+        keepInput.disabled = view.keepDisabled;
+        keepInput.checked = view.keepDisabled ? false : nextChecked;
+        this.#keepYesterdaysPreparations = Boolean(keepInput.checked);
       }
-
-      if (summary.nonRecoverableNotes.length > 0) {
-        const warnNote = document.createElement("p");
-        warnNote.className = "hint";
-        warnNote.textContent = summary.nonRecoverableNotes.join(" ");
-        panel.append(warnNote);
+      if (keepLabelEl) keepLabelEl.textContent = view.keepLabel;
+      if (keepRow) {
+        keepRow.classList?.toggle?.("is-disabled", view.keepDisabled);
+        if (view.keepDisabledReason) {
+          keepRow.setAttribute?.("data-tooltip", view.keepDisabledReason);
+        }
+        else {
+          keepRow.removeAttribute?.("data-tooltip");
+        }
       }
-
-      body.append(panel);
+      if (keepHintEl) {
+        keepHintEl.hidden = !view.keepDisabledReason;
+        keepHintEl.textContent = view.keepDisabledReason;
+      }
+      if (expiringEl) {
+        expiringEl.hidden = !view.hasExpiringBuffs;
+        expiringEl.textContent = view.expiringBuffsText;
+      }
+      if (nonRecoverableEl) {
+        nonRecoverableEl.hidden = !view.hasNonRecoverableNotes;
+        nonRecoverableEl.textContent = view.nonRecoverableText;
+      }
     };
 
-    renderPanel(smartRest);
+    syncSmartRestDom(smartRestView, Boolean(keepInput?.checked));
 
-    if (hoursInput && typeof hoursInput.addEventListener === "function") {
-      hoursInput.addEventListener("input", () => {
-        const nextHours = Number(hoursInput.value);
-        renderPanel(this._getSmartRestSummary(Number.isFinite(nextHours) ? nextHours : 8));
-      }, { signal: this.#restController.signal });
-    }
+    healthInput?.addEventListener?.("change", () => {
+      this.#restoreHealth = Boolean(healthInput.checked);
+    }, { signal });
+
+    dailyInput?.addEventListener?.("change", () => {
+      this.#restoreDailyUses = Boolean(dailyInput.checked);
+    }, { signal });
+
+    careInput?.addEventListener?.("change", () => {
+      this.#longTermCare = Boolean(careInput.checked);
+    }, { signal });
+
+    keepInput?.addEventListener?.("change", () => {
+      this.#keepYesterdaysPreparations = Boolean(keepInput.checked);
+    }, { signal });
+
+    hoursInput?.addEventListener?.("input", () => {
+      const nextHours = Number(hoursInput.value);
+      this.#hours = Number.isFinite(nextHours) && nextHours >= 0 ? Math.floor(nextHours) : 8;
+      const keepChecked = Boolean(keepInput?.checked ?? this.#keepYesterdaysPreparations);
+      syncSmartRestDom(this._buildSmartRestView(this.#hours, keepChecked), true);
+    }, { signal });
   }
 
   /**
@@ -170,7 +280,23 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
     this.#restController?.abort();
     this.#restController = null;
     this.#initializedDefaults = false;
+    this.#hours = 8;
+    this.#restoreHealth = null;
+    this.#restoreDailyUses = null;
+    this.#longTermCare = false;
+    this.#keepYesterdaysPreparations = false;
     return super._onClose?.(options);
+  }
+
+  /**
+   * Close the rest dialog without applying rest changes.
+   *
+   * @hidden
+   * @this {ActorRestDialog}
+   * @returns {Promise<ActorRestDialog>}
+   */
+  static _onCancel() {
+    return this.close?.();
   }
 
   /**

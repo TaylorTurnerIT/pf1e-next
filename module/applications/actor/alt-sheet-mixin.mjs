@@ -25,6 +25,7 @@ import {
   defaultAltSheetConfig,
   normalizeAltSheetConfig,
 } from "./alt-helpers.mjs";
+import { formatActorMonogram } from "../../ux-next/formatters.ts";
 import { AltAttackDialogPF } from "./alt-attack-dialog.mjs";
 import { AltBuilderAppPF, AltHpAdjustPopoverPF, AltInspectorAppPF, AltMetamagicAppPF } from "./alt-next-apps.mjs";
 import { AltNoteEditorPF } from "./alt-note-editor.mjs";
@@ -616,7 +617,28 @@ export const AltSheetMixin = (BaseClass) =>
         };
       }
 
+      const altPortrait = formatActorMonogram(this.actor?.name, this.actor?.img);
+      const alignmentsMap = context.config?.alignments ?? globalThis.pf1?.config?.alignments ?? {};
+      const rawAlignment = String(sys.details?.alignment ?? "").trim();
+      const rawAlignmentLabel = rawAlignment && Object.prototype.hasOwnProperty.call(alignmentsMap, rawAlignment)
+        ? alignmentsMap[rawAlignment]
+        : "";
+      const alignmentLabel = typeof rawAlignmentLabel === "string" && rawAlignmentLabel
+        ? (game?.i18n?.localize?.(rawAlignmentLabel) ?? rawAlignmentLabel)
+        : "";
+      const altHeaderMetaItems = [
+        alignmentLabel,
+        String(sys.details?.deity ?? "").trim(),
+        String(sys.details?.gender ?? "").trim(),
+        String(sys.details?.age ?? "").trim(),
+        String(sys.details?.height ?? "").trim(),
+        String(sys.details?.weight ?? "").trim(),
+      ].filter((part) => part.length > 0);
+
       context.altSheet = altSheet;
+      context.altPortrait = altPortrait;
+      context.altHeaderMetaItems = altHeaderMetaItems;
+      context.altHeaderMetaText = altHeaderMetaItems.join(" · ");
       context.altAbilities = altAbilities;
       context.altAc = altAc;
       context.altMovementModes = altMovementModes;
@@ -736,6 +758,37 @@ export const AltSheetMixin = (BaseClass) =>
 
       const root = this.element;
       if (!root) return;
+
+      // Sync dynamic progress-bar percentages and anchored popover coordinates via CSS custom properties
+      // so templates stay 100% free of inline style= attributes.
+      if (typeof root.querySelectorAll === "function") {
+        for (const barEl of root.querySelectorAll("[data-bar-pct]")) {
+          const rawPct = Number(barEl.dataset?.barPct);
+          if (Number.isFinite(rawPct)) {
+            const clamped = Math.max(0, Math.min(100, rawPct));
+            barEl.style?.setProperty?.("--pf1n-bar-pct", `${clamped}%`);
+          }
+        }
+        for (const popEl of root.querySelectorAll('.pf1alt-next-summary-popover[data-anchored="true"]')) {
+          const left = Number(popEl.dataset?.popoverLeft);
+          const top = Number(popEl.dataset?.popoverTop);
+          const maxWidth = Number(popEl.dataset?.popoverMaxWidth);
+          if (Number.isFinite(left)) popEl.style?.setProperty?.("--pf1alt-popover-left", `${left}px`);
+          if (Number.isFinite(top)) popEl.style?.setProperty?.("--pf1alt-popover-top", `${top}px`);
+          if (Number.isFinite(maxWidth)) popEl.style?.setProperty?.("--pf1alt-popover-max-width", `${maxWidth}px`);
+        }
+        // Apply --pf1n-cols directly on .pf1alt-spell-list so it wins over @layer pf1n.layout defaults
+        // while keeping .pf1n-data-list header & rows locked to the exact same CSS Grid tracks (0px drift).
+        for (const spellListEl of root.querySelectorAll(".pf1alt-spell-list.pf1n-data-list")) {
+          const hasControls = Boolean(spellListEl.classList?.contains?.("has-controls"));
+          spellListEl.style?.setProperty?.(
+            "--pf1n-cols",
+            hasControls
+              ? "minmax(140px, 1fr) 6rem 6.75rem 4.75rem 4.25rem 5.5rem 4.5rem"
+              : "minmax(140px, 1fr) 6rem 6.75rem 4.75rem 4.25rem 5.5rem",
+          );
+        }
+      }
 
       const historyControlsEl = typeof root.querySelector === "function"
         ? root.querySelector(".pf1alt-resource-history-controls")

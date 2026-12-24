@@ -1,259 +1,290 @@
 {{!--
   PF1e-Next Alt Sheet Attack Dialog (Foundry VTT v14 AppV2)
+  - Uses canonical `.pf1n-app-shell` (header + scrollable body + pinned footer)
   - Live target reach/range status banner (never silent)
+  - Coherent `Weapon Unavailable` state when no usable weapon/action exists
   - Auto-detected canvas Flanking + tri-state Manual Override + Reset to Auto
-  - Quick situational controls (Higher Ground, Charge, Prone, PBS, Cover, Concealment, Stances, Misc)
+  - Quick situational controls using `.pf1n-toggle` (4px radius, zero 999px pills)
   - Live preview updated in place without swallowing Roll clicks
 --}}
-<div class="pf1alt-attack-dialog" data-mode="{{mode}}" data-strike-id="{{strike.id}}">
+<div class="pf1n-app-shell pf1alt-attack-dialog" data-mode="{{mode}}" data-strike-id="{{strike.id}}">
   {{!-- Weapon / Strike Summary --}}
-  <header class="pf1alt-atk-header">
-    {{#if strike.img}}
-      <img class="pf1alt-atk-icon" src="{{strike.img}}" alt="{{strike.label}}" width="34" height="34" />
-    {{/if}}
+  <header class="pf1n-app-header pf1alt-atk-header">
+    <span class="pf1n-media-frame pf1n-media-frame--sm">
+      {{#if strike.img}}
+        <img class="pf1alt-atk-icon" src="{{strike.img}}" alt="{{strike.label}}" />
+      {{else}}
+        <span class="pf1n-media-monogram" aria-hidden="true">{{strikeMonogram}}</span>
+      {{/if}}
+    </span>
     <div class="pf1alt-atk-heading">
-      <h3 class="pf1alt-atk-title">{{strike.label}}</h3>
+      <h3 class="pf1alt-atk-title">{{#if strikeAvailable}}{{strike.label}}{{else}}Weapon Unavailable{{/if}}</h3>
       <p class="pf1alt-atk-subtitle">
         <span>{{modeLabel}}</span>
-        {{#if strike.critSummary}}
-          <span class="pf1alt-atk-sep" aria-hidden="true">·</span>
-          <span>Crit {{strike.critSummary}}</span>
-        {{/if}}
-        {{#if reachOrRangeLabel}}
-          <span class="pf1alt-atk-sep" aria-hidden="true">·</span>
-          <span>{{reachOrRangeLabel}}</span>
+        {{#if strikeAvailable}}
+          {{#if strike.critSummary}}
+            <span class="pf1alt-atk-sep" aria-hidden="true">·</span>
+            <span>Crit {{strike.critSummary}}</span>
+          {{/if}}
+          {{#if reachOrRangeLabel}}
+            <span class="pf1alt-atk-sep" aria-hidden="true">·</span>
+            <span>{{reachOrRangeLabel}}</span>
+          {{/if}}
         {{/if}}
       </p>
     </div>
   </header>
 
-  {{!-- Target & Reach/Range Feedback Banner --}}
-  <section class="pf1alt-atk-banner is-{{tactical.rangeSeverity}}" role="status" data-section="target-range">
-    <i class="fa-solid {{#if (eq tactical.rangeSeverity "warning")}}fa-triangle-exclamation{{else if (eq tactical.rangeSeverity "ok")}}fa-bullseye{{else}}fa-circle-info{{/if}}" aria-hidden="true"></i>
-    <div class="pf1alt-atk-banner-text">
-      <strong>{{tactical.rangeMessage}}</strong>
-    </div>
-  </section>
-
-  {{#if reachPivotChip}}
-    <div class="pf1alt-atk-override-row" data-section="reach-pivot">
-      {{#if (eq reachPivotChip.kind "switch-backup")}}
-        <button
-          type="button"
-          class="pf1alt-atk-toggle-pill is-active"
-          data-action="pivotReachStrike"
-          data-backup-id="{{reachPivotChip.backupItemId}}"
-        >{{reachPivotChip.label}}</button>
-      {{else}}
-        <button
-          type="button"
-          class="pf1alt-atk-toggle-pill is-active"
-          data-action="enableLungePivot"
-        >{{reachPivotChip.label}}</button>
-      {{/if}}
-    </div>
-  {{/if}}
-
-  {{#if showManualRangeOverride}}
-    <div class="pf1alt-atk-override-row" data-section="range-override">
-      <button
-        type="button"
-        class="pf1alt-atk-toggle-pill{{#if formState.manualRangeOverride}} is-active{{/if}}"
-        data-action="toggleSituational"
-        data-field="manualRangeOverride"
-        aria-pressed="{{#if formState.manualRangeOverride}}true{{else}}false{{/if}}"
-      >
-        {{#if tactical.noMeleeEnemyInReach}}
-          {{#if formState.manualRangeOverride}}Manual Range Override ON (roll untargeted anyway){{else}}Override Reach Block (roll untargeted anyway){{/if}}
-        {{else}}
-          {{#if formState.manualRangeOverride}}Manual Range Override ON (resolve vs target){{else}}Override Range Check (resolve vs target anyway){{/if}}
-        {{/if}}
-      </button>
-    </div>
-  {{/if}}
-
-  {{!-- Contextual Advisories (Charge + Full Attack, Smite vs Non-Evil, Multi-Target) --}}
-  {{#if preview.advisoryWarnings.length}}
-    <section class="pf1alt-atk-advisories" role="note" data-section="advisories">
-      {{#each preview.advisoryWarnings}}
-        <p class="pf1alt-atk-advisory-row">
-          <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
-          <span>{{this}}</span>
-        </p>
-      {{/each}}
-    </section>
-  {{/if}}
-
-  {{!-- Flanking: Auto-Detected from Canvas + Explicit Tri-State Manual Override --}}
-  {{#if preview.isMelee}}
-    <section class="pf1alt-atk-section pf1alt-atk-flanking" data-section="flanking">
-      <div class="pf1alt-atk-flank-row">
-        <div class="pf1alt-atk-flank-info">
-          <div class="pf1alt-atk-flank-title-line">
-            <span class="pf1alt-atk-section-label">Flanking (+{{preview.flankingBonus}})</span>
-            {{#if preview.flankingIsOverride}}
-              <span class="pf1alt-atk-badge is-override">Manual Override</span>
-              <button type="button" class="pf1alt-atk-link-btn" data-action="resetFlankingAuto">Reset to Auto</button>
-            {{else if tactical.autoFlanking}}
-              <span class="pf1alt-atk-badge is-auto-on">Auto-Detected</span>
-            {{else}}
-              <span class="pf1alt-atk-badge is-auto-off">Auto: Off</span>
-            {{/if}}
-          </div>
-          <p class="pf1alt-atk-flank-reason">{{tactical.autoFlankingReason}}</p>
+  <div class="pf1n-app-body pf1alt-atk-body">
+    {{#if strikeAvailable}}
+      {{!-- Target & Reach/Range Feedback Banner --}}
+      <section class="pf1alt-atk-banner is-{{tactical.rangeSeverity}}" role="status" data-section="target-range">
+        <i class="fa-solid {{#if (eq tactical.rangeSeverity "warning")}}fa-triangle-exclamation{{else if (eq tactical.rangeSeverity "ok")}}fa-bullseye{{else}}fa-circle-info{{/if}}" aria-hidden="true"></i>
+        <div class="pf1alt-atk-banner-text">
+          <strong>{{tactical.rangeMessage}}</strong>
         </div>
+      </section>
 
-        <button
-          type="button"
-          class="pf1alt-atk-toggle-pill{{#if preview.flankingActive}} is-active{{/if}}"
-          data-action="toggleFlankingOverride"
-          aria-pressed="{{#if preview.flankingActive}}true{{else}}false{{/if}}"
-        >
-          {{#if preview.flankingActive}}Flanking ON (+{{preview.flankingBonus}}){{else}}Flanking OFF{{/if}}
-        </button>
+      {{#if reachPivotChip}}
+        <div class="pf1alt-atk-override-row" data-section="reach-pivot">
+          {{#if (eq reachPivotChip.kind "switch-backup")}}
+            <button
+              type="button"
+              class="pf1n-toggle pf1alt-atk-toggle-pill is-active"
+              data-action="pivotReachStrike"
+              data-backup-id="{{reachPivotChip.backupItemId}}"
+            >{{reachPivotChip.label}}</button>
+          {{else}}
+            <button
+              type="button"
+              class="pf1n-toggle pf1alt-atk-toggle-pill is-active"
+              data-action="enableLungePivot"
+            >{{reachPivotChip.label}}</button>
+          {{/if}}
+        </div>
+      {{/if}}
+
+      {{#if showManualRangeOverride}}
+        <div class="pf1alt-atk-override-row" data-section="range-override">
+          <button
+            type="button"
+            class="pf1n-toggle pf1alt-atk-toggle-pill{{#if formState.manualRangeOverride}} is-active{{/if}}"
+            data-action="toggleSituational"
+            data-field="manualRangeOverride"
+            aria-pressed="{{#if formState.manualRangeOverride}}true{{else}}false{{/if}}"
+          >
+            {{#if tactical.noMeleeEnemyInReach}}
+              {{#if formState.manualRangeOverride}}Manual Range Override ON (roll untargeted anyway){{else}}Override Reach Block (roll untargeted anyway){{/if}}
+            {{else}}
+              {{#if formState.manualRangeOverride}}Manual Range Override ON (resolve vs target){{else}}Override Range Check (resolve vs target anyway){{/if}}
+            {{/if}}
+          </button>
+        </div>
+      {{/if}}
+
+      {{!-- Contextual Advisories (Charge + Full Attack, Smite vs Non-Evil, Multi-Target) --}}
+      {{#if preview.advisoryWarnings.length}}
+        <section class="pf1alt-atk-advisories" role="note" data-section="advisories">
+          {{#each preview.advisoryWarnings}}
+            <p class="pf1alt-atk-advisory-row">
+              <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+              <span>{{this}}</span>
+            </p>
+          {{/each}}
+        </section>
+      {{/if}}
+    {{else}}
+      <section class="pf1n-banner pf1n-banner--warn" role="status" data-section="unavailable">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <span>No usable weapon or action is currently available for this attack. Equip a valid weapon or close this dialog.</span>
+      </section>
+    {{/if}}
+
+    {{!-- Flanking: Auto-Detected from Canvas + Explicit Tri-State Manual Override --}}
+    {{#if preview.isMelee}}
+      <section class="pf1alt-atk-section pf1alt-atk-flanking" data-section="flanking">
+        <div class="pf1alt-atk-flank-row">
+          <div class="pf1alt-atk-flank-info">
+            <div class="pf1alt-atk-flank-title-line">
+              <span class="pf1alt-atk-section-label">Flanking (+{{preview.flankingBonus}})</span>
+              {{#if preview.flankingIsOverride}}
+                <span class="pf1alt-atk-badge is-override">Manual Override</span>
+                <button type="button" class="pf1alt-atk-link-btn" data-action="resetFlankingAuto"{{#unless strikeAvailable}} disabled{{/unless}}>Reset to Auto</button>
+              {{else if tactical.autoFlanking}}
+                <span class="pf1alt-atk-badge is-auto-on">Auto-Detected</span>
+              {{else}}
+                <span class="pf1alt-atk-badge is-auto-off">Auto: Off</span>
+              {{/if}}
+            </div>
+            <p class="pf1alt-atk-flank-reason">{{tactical.autoFlankingReason}}</p>
+          </div>
+
+          <button
+            type="button"
+            class="pf1n-toggle pf1alt-atk-toggle-pill{{#if preview.flankingActive}} is-active{{/if}}"
+            data-action="toggleFlankingOverride"
+            aria-pressed="{{#if preview.flankingActive}}true{{else}}false{{/if}}"
+            {{#unless strikeAvailable}}disabled{{/unless}}
+          >
+            {{#if preview.flankingActive}}Flanking ON (+{{preview.flankingBonus}}){{else}}Flanking OFF{{/if}}
+          </button>
+        </div>
+      </section>
+    {{/if}}
+
+    {{!-- Active Character Stances (Drafted until Confirm) --}}
+    {{#if hasOwnedStances}}
+      <section class="pf1alt-atk-section" data-section="stances">
+        <h4 class="pf1alt-atk-section-label">Active Stances</h4>
+        <div class="pf1alt-atk-pill-row" role="group" aria-label="Active Stances">
+          {{#each ownedStances}}
+            <button
+              type="button"
+              class="pf1n-toggle pf1alt-atk-toggle-pill{{#if active}} is-active{{/if}}"
+              data-action="toggleDialogStance"
+              data-option="{{option}}"
+              aria-pressed="{{#if active}}true{{else}}false{{/if}}"
+              {{#unless ../strikeAvailable}}disabled{{/unless}}
+            >
+              {{label}}
+            </button>
+          {{/each}}
+        </div>
+      </section>
+    {{/if}}
+
+    {{!-- Quick Situational Modifiers --}}
+    <section class="pf1alt-atk-section" data-section="situational">
+      <h4 class="pf1alt-atk-section-label">Situational Modifiers</h4>
+      <div class="pf1alt-atk-pill-row" role="group" aria-label="Situational Modifiers">
+        {{#if preview.isMelee}}
+          <button
+            type="button"
+            class="pf1n-toggle pf1alt-atk-toggle-pill{{#if formState.higherGround}} is-active{{/if}}"
+            data-action="toggleSituational"
+            data-field="higherGround"
+            aria-pressed="{{#if formState.higherGround}}true{{else}}false{{/if}}"
+            {{#unless strikeAvailable}}disabled{{/unless}}
+          >
+            Higher Ground (+1)
+          </button>
+          <button
+            type="button"
+            class="pf1n-toggle pf1alt-atk-toggle-pill{{#if formState.charge}} is-active{{/if}}"
+            data-action="toggleSituational"
+            data-field="charge"
+            aria-pressed="{{#if formState.charge}}true{{else}}false{{/if}}"
+            {{#unless strikeAvailable}}disabled{{/unless}}
+          >
+            Charge (+2, −2 AC)
+          </button>
+          <button
+            type="button"
+            class="pf1n-toggle pf1alt-atk-toggle-pill{{#if formState.targetProne}} is-active{{/if}}"
+            data-action="toggleSituational"
+            data-field="targetProne"
+            aria-pressed="{{#if formState.targetProne}}true{{else}}false{{/if}}"
+            {{#unless strikeAvailable}}disabled{{/unless}}
+          >
+            Target Prone (+4)
+          </button>
+        {{else}}
+          {{#if showPointBlankShot}}
+            <button
+              type="button"
+              class="pf1n-toggle pf1alt-atk-toggle-pill{{#if formState.pointBlankShot}} is-active{{/if}}"
+              data-action="toggleSituational"
+              data-field="pointBlankShot"
+              aria-pressed="{{#if formState.pointBlankShot}}true{{else}}false{{/if}}"
+              {{#unless strikeAvailable}}disabled{{/unless}}
+            >
+              Point-Blank Shot (+1/+1)
+            </button>
+          {{/if}}
+          <button
+            type="button"
+            class="pf1n-toggle pf1alt-atk-toggle-pill{{#if formState.targetProne}} is-active{{/if}}"
+            data-action="toggleSituational"
+            data-field="targetProne"
+            aria-pressed="{{#if formState.targetProne}}true{{else}}false{{/if}}"
+            {{#unless strikeAvailable}}disabled{{/unless}}
+          >
+            Target Prone (−4)
+          </button>
+          {{#if tactical.rangePenalty}}
+            <button
+              type="button"
+              class="pf1n-toggle pf1alt-atk-toggle-pill{{#if formState.applyRangePenalty}} is-active{{/if}}"
+              data-action="toggleSituational"
+              data-field="applyRangePenalty"
+              aria-pressed="{{#if formState.applyRangePenalty}}true{{else}}false{{/if}}"
+              {{#unless strikeAvailable}}disabled{{/unless}}
+            >
+              Range Penalty ({{tactical.rangePenalty}})
+            </button>
+          {{/if}}
+        {{/if}}
+      </div>
+
+      <div class="pf1alt-atk-grid-controls">
+        <label class="pf1alt-atk-field">
+          <span>Target Cover</span>
+          <span class="pf1n-select-wrap">
+            <select name="cover"{{#unless strikeAvailable}} disabled{{/unless}}>
+              {{#each preview.coverOptions}}
+                <option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>
+              {{/each}}
+            </select>
+          </span>
+        </label>
+
+        <label class="pf1alt-atk-field">
+          <span>Concealment</span>
+          <span class="pf1n-select-wrap">
+            <select name="concealmentPercent"{{#unless strikeAvailable}} disabled{{/unless}}>
+              {{#each preview.concealmentOptions}}
+                <option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>
+              {{/each}}
+            </select>
+          </span>
+        </label>
+
+        <label class="pf1alt-atk-field">
+          <span>Misc Attack</span>
+          <input type="number" name="miscAttack" value="{{formState.miscAttack}}" step="1"{{#unless strikeAvailable}} disabled{{/unless}} />
+        </label>
+
+        <label class="pf1alt-atk-field">
+          <span>Misc Damage</span>
+          <input type="number" name="miscDamage" value="{{formState.miscDamage}}" step="1"{{#unless strikeAvailable}} disabled{{/unless}} />
+        </label>
       </div>
     </section>
-  {{/if}}
 
-  {{!-- Active Character Stances (Drafted until Confirm) --}}
-  {{#if hasOwnedStances}}
-    <section class="pf1alt-atk-section" data-section="stances">
-      <h4 class="pf1alt-atk-section-label">Active Stances</h4>
-      <div class="pf1alt-atk-pill-row" role="group" aria-label="Active Stances">
-        {{#each ownedStances}}
-          <button
-            type="button"
-            class="pf1alt-atk-toggle-pill{{#if active}} is-active{{/if}}"
-            data-action="toggleDialogStance"
-            data-option="{{option}}"
-            aria-pressed="{{#if active}}true{{else}}false{{/if}}"
-          >
-            {{label}}
-          </button>
-        {{/each}}
-      </div>
-    </section>
-  {{/if}}
-
-  {{!-- Quick Situational Modifiers --}}
-  <section class="pf1alt-atk-section" data-section="situational">
-    <h4 class="pf1alt-atk-section-label">Situational Modifiers</h4>
-    <div class="pf1alt-atk-pill-row" role="group" aria-label="Situational Modifiers">
-      {{#if preview.isMelee}}
-        <button
-          type="button"
-          class="pf1alt-atk-toggle-pill{{#if formState.higherGround}} is-active{{/if}}"
-          data-action="toggleSituational"
-          data-field="higherGround"
-          aria-pressed="{{#if formState.higherGround}}true{{else}}false{{/if}}"
-        >
-          Higher Ground (+1)
-        </button>
-        <button
-          type="button"
-          class="pf1alt-atk-toggle-pill{{#if formState.charge}} is-active{{/if}}"
-          data-action="toggleSituational"
-          data-field="charge"
-          aria-pressed="{{#if formState.charge}}true{{else}}false{{/if}}"
-        >
-          Charge (+2, −2 AC)
-        </button>
-        <button
-          type="button"
-          class="pf1alt-atk-toggle-pill{{#if formState.targetProne}} is-active{{/if}}"
-          data-action="toggleSituational"
-          data-field="targetProne"
-          aria-pressed="{{#if formState.targetProne}}true{{else}}false{{/if}}"
-        >
-          Target Prone (+4)
-        </button>
-      {{else}}
-        {{#if showPointBlankShot}}
-          <button
-            type="button"
-            class="pf1alt-atk-toggle-pill{{#if formState.pointBlankShot}} is-active{{/if}}"
-            data-action="toggleSituational"
-            data-field="pointBlankShot"
-            aria-pressed="{{#if formState.pointBlankShot}}true{{else}}false{{/if}}"
-          >
-            Point-Blank Shot (+1/+1)
-          </button>
-        {{/if}}
-        <button
-          type="button"
-          class="pf1alt-atk-toggle-pill{{#if formState.targetProne}} is-active{{/if}}"
-          data-action="toggleSituational"
-          data-field="targetProne"
-          aria-pressed="{{#if formState.targetProne}}true{{else}}false{{/if}}"
-        >
-          Target Prone (−4)
-        </button>
-        {{#if tactical.rangePenalty}}
-          <button
-            type="button"
-            class="pf1alt-atk-toggle-pill{{#if formState.applyRangePenalty}} is-active{{/if}}"
-            data-action="toggleSituational"
-            data-field="applyRangePenalty"
-            aria-pressed="{{#if formState.applyRangePenalty}}true{{else}}false{{/if}}"
-          >
-            Range Penalty ({{tactical.rangePenalty}})
-          </button>
-        {{/if}}
-      {{/if}}
-    </div>
-
-    <div class="pf1alt-atk-grid-controls">
-      <label class="pf1alt-atk-field">
-        <span>Target Cover</span>
-        <select name="cover">
-          {{#each preview.coverOptions}}
-            <option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>
+    {{!-- Live Roll Preview (only when a usable strike exists) --}}
+    {{#if strikeAvailable}}
+      <section class="pf1alt-atk-preview" data-section="preview">
+        <div class="pf1alt-atk-preview-line">
+          <span class="pf1alt-atk-preview-label">{{modeLabel}}</span>
+          <span class="pf1alt-atk-preview-val">{{preview.attackPreviewSummary}}</span>
+          {{#if preview.damagePreviewSummary}}
+            <span class="pf1alt-atk-sep" aria-hidden="true">·</span>
+            <span class="pf1alt-atk-preview-dmg">{{preview.damagePreviewSummary}}</span>
+          {{/if}}
+        </div>
+        <div class="pf1alt-atk-tags"{{#unless preview.modifierTags.length}} hidden{{/unless}}>
+          {{#each preview.modifierTags}}
+            <span class="pf1alt-atk-tag">{{this}}</span>
           {{/each}}
-        </select>
-      </label>
-
-      <label class="pf1alt-atk-field">
-        <span>Concealment</span>
-        <select name="concealmentPercent">
-          {{#each preview.concealmentOptions}}
-            <option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>
-          {{/each}}
-        </select>
-      </label>
-
-      <label class="pf1alt-atk-field">
-        <span>Misc Attack</span>
-        <input type="number" name="miscAttack" value="{{formState.miscAttack}}" step="1" />
-      </label>
-
-      <label class="pf1alt-atk-field">
-        <span>Misc Damage</span>
-        <input type="number" name="miscDamage" value="{{formState.miscDamage}}" step="1" />
-      </label>
-    </div>
-  </section>
-
-  {{!-- Live Roll Preview --}}
-  <section class="pf1alt-atk-preview" data-section="preview">
-    <div class="pf1alt-atk-preview-line">
-      <span class="pf1alt-atk-preview-label">{{modeLabel}}</span>
-      <span class="pf1alt-atk-preview-val">{{preview.attackPreviewSummary}}</span>
-      {{#if preview.damagePreviewSummary}}
-        <span class="pf1alt-atk-sep" aria-hidden="true">·</span>
-        <span class="pf1alt-atk-preview-dmg">{{preview.damagePreviewSummary}}</span>
-      {{/if}}
-    </div>
-    <div class="pf1alt-atk-tags"{{#unless preview.modifierTags.length}} hidden{{/unless}}>
-      {{#each preview.modifierTags}}
-        <span class="pf1alt-atk-tag">{{this}}</span>
-      {{/each}}
-    </div>
-  </section>
+        </div>
+      </section>
+    {{/if}}
+  </div>
 
   {{!-- Footer Buttons --}}
-  <footer class="pf1alt-atk-footer">
-    <button type="button" class="pf1alt-atk-btn is-subtle" data-action="cancelAttack">Cancel</button>
-    <button type="button" class="pf1alt-atk-btn is-primary" data-action="confirmAttack" {{#unless canRoll}}disabled{{/unless}}>
+  <footer class="pf1n-app-footer pf1alt-atk-footer">
+    <button type="button" class="pf1n-btn pf1n-btn--ghost pf1alt-atk-btn is-subtle" data-action="cancelAttack">Cancel</button>
+    <button type="button" class="pf1n-btn pf1n-btn--primary pf1alt-atk-btn is-primary" data-action="confirmAttack" {{#unless canRoll}}disabled{{/unless}}>
       <i class="fa-solid fa-dice-d20" aria-hidden="true"></i>
       <span>{{confirmButtonLabel}}</span>
     </button>

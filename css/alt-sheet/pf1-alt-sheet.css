@@ -1,128 +1,77 @@
-/**
- * Pathfinder 1e Alt Sheet — Ported to PF1e-Next (Foundry VTT v14 AppV2)
- *
- * Original work: foundryvtt-pf1-alt-sheet (GPL-3.0)
- * Copyright (C) 2021 Nico Weichbrodt, Tryss Farron (Fair Strides), and Zenvy
- * Modified for PF1e-Next on 2026-12-07:
- *  - Retained grey/steel-blue theme-default aesthetic and removed yellow/orange/parchment themes
- *  - Added Foundry v14 dark-theme (.theme-dark) grey/steel-blue parity
- *  - Added native integration hooks for PF1e-Next Stance Dock, Unified Strikes, Modifier Popover,
- *    Buff Clock, Metamagic Drawer, Guided Builder, and Build Inspector
- */
-
-@font-face {
-  font-family: "NewRocker";
-  src: url("./fonts/alt-sheet/Newrocker-Gy5a.ttf") format("truetype");
-  font-display: swap;
-}
-@font-face {
-  font-family: "ModernAntiqua";
-  src: url("./fonts/alt-sheet/ModernAntiqua-Regular.ttf") format("truetype");
-  font-display: swap;
-}
-@font-face {
-  font-family: "EagleLake";
-  src: url("./fonts/alt-sheet/EagleLake-Regular.ttf") format("truetype");
-  font-display: swap;
-}
-
-/* ----------------------------------------- */
-/*  Basic Structure                          */
-/* ----------------------------------------- */
-/*
-@font-face {
-  font-family: "Modesto Condensed Bold";
-  src: url("../../fonts/signika/signika-bold.woff2") format("woff2");
-  unicode-range: U+00DF;
-}
-*/
-
-@font-face {
-  font-family: "ModernAntiquaNumbers";
-  src: url("./fonts/alt-sheet/MedievalSharp-Regular.ttf") format("truetype");
-  unicode-range: U+0030-0039;
-}
-
-/*@font-face {
-  font-family: "ModernAntiquaNumbers";
-  src: url("../fonts/Newrocker-gy5a.ttf") format("truetype");
-  unicode-range: U+0030-0039;
-}*/
-
 .pf1alt.note-editor button {
   height: 32px;
 }
 
 .pf1alt.sheet,
 .pf1alt.app {
-  --pf1alt-simple-text-font: "Signika", sans-serif;
-  --pf1alt-sheet-nav-font: "Modesto Condensed Bold", "Signika", serif;
-  --pf1alt-charname-font: "NewRocker", "Signika", serif;
-  --pf1alt-sheet-header-font: "ModernAntiquaNumbers", "ModernAntiqua", "Signika", serif;
-  --pf1alt-sheet-header-simple-font: "ModernAntiquaNumbers", "ModernAntiqua", "Nodesto", "Signika", serif;
-  --pf1alt-sheet-section-font: "ModernAntiquaNumbers", "EagleLake", "Signika", serif;
-  --pf1alt-ability-header-font: "ModernAntiquaNumbers", "ModernAntiqua", "Nodesto", "Signika", serif;
-  --pf1alt-block-header-font: "ModernAntiquaNumbers", "EagleLake", "Signika", serif;
-  --pf1alt-ability-score-font: "ModernAntiquaNumbers", "Nodesto", "Signika", serif;
-  --pf1alt-attribute-font: "ModernAntiquaNumbers", "EagleLake", "Signika", serif;
+  --pf1alt-simple-text-font: var(--pf1n-font-sans);
+  --pf1alt-sheet-nav-font: var(--pf1n-font-display);
+  --pf1alt-charname-font: var(--pf1n-font-display);
+  --pf1alt-sheet-header-font: var(--pf1n-font-sans);
+  --pf1alt-sheet-header-simple-font: var(--pf1n-font-sans);
+  --pf1alt-sheet-section-font: var(--pf1n-font-display);
+  --pf1alt-ability-header-font: var(--pf1n-font-display);
+  --pf1alt-block-header-font: var(--pf1n-font-display);
+  --pf1alt-ability-score-font: var(--pf1n-font-sans);
+  --pf1alt-attribute-font: var(--pf1n-font-sans);
   /* Grey & Steel-Blue Theme (theme-default — Light Mode) */
   &,
   &.theme-default,
   .theme-default {
-    --pf1alt-window-bg: #e9eef3;
-    --pf1alt-surface-bg: #f4f7fa;
-    --pf1alt-attribute-header-bg: rgb(189 199 210 / 48%);
-    --pf1alt-attribute-header-color: #162530;
-    --pf1alt-attribute-content-bg: rgb(225 232 239 / 55%);
-    --pf1alt-rollable-color: #306b79;
-    --pf1alt-rollable-control-color: #306b79cc;
-    --pf1alt-rollable-control-color-disabled: #2c606d38;
-    --pf1alt-rollable-color-disabled: #2c606d38;
-    --pf1alt-rollable-hover-color: #1f4c58;
-    --pf1alt-input-color: #2c606d;
-    --pf1alt-hover-shadow: rgb(92 155 171 / 55%);
-    --pf1alt-border-color: #c2ccd6;
-    --pf1alt-divider-color: #c8d2dc;
-    --pf1alt-select-option-color: #dfe6ed;
-    --pf1alt-img-border-color-inverted: #3d6d8c;
-    --pf1alt-line-shading-odd: rgb(222 229 236 / 52%);
-    --pf1alt-line-shading-even: rgb(196 207 218 / 40%);
-    --pf1alt-gradient-shade1: rgb(233 238 243 / 88%);
-    --pf1alt-gradient-shade2: rgb(243 246 250 / 96%);
-    --pf1alt-filter-border-color: #8899aa;
-    --pf1alt-item-header-bg: rgb(189 199 210 / 48%);
-    --pf1alt-nav-border-color: #8ea3b5;
-    --pf1alt-nav-border-active-color: #2c606d;
-    --pf1alt-nav-hover-shade: rgb(92 155 171 / 28%);
-    --pf1alt-nav-active-shade: rgb(44 96 109 / 16%);
-    --pf1alt-encumbered-bg: #7a262c;
-    --pf1alt-encumbered-border-color: #be4a4c;
-    --pf1alt-encumbrance-bar-bg: #5c84a3;
-    --pf1alt-encumbrance-bar-border-color: #cde4ff;
-    --pf1alt-negative-skill-mod: #9e2a30;
-    --pf1alt-buttonbg: rgb(44 96 109 / 14%);
-    --pf1alt-buttoncolor: #172733;
-    --pf1alt-panel-bg: rgb(214 223 232 / 46%);
-    --pf1alt-header-bg: #264857;
-    --pf1alt-item-name-hover-color: #2c606d;
-    --pf1alt-font-color: #16212b;
-    --pf1alt-font-color-muted: rgb(22 33 43 / 70%);
-    --pf1alt-xpbar-color: #6bc4e4;
-    --pf1alt-header-border-color: #8ea3b5;
-    --pf1alt-default-font-color: #16212b;
-    --pf1alt-default-border-color: #b7c4d0;
-    --pf1alt-buttonbg-active: rgb(44 96 109 / 32%);
-    --pf1alt-tag-color: rgb(191 205 218 / 78%);
-    --pf1alt-condition-active: rgb(92 155 171 / 34%);
-    --pf1alt-checkbox-color: #306b79;
-    --pf1alt-disabled-input-color: #5b6977;
-    --pf1alt-label-list-color: #3d4f5f;
-    --pf1alt-rollable-header-hover-color: #5c9bab;
-    --pf1alt-summary-bg: rgb(255 255 255 / 45%);
-    --pf1alt-charname-color: #193f48;
-    --pf1alt-card-shadow: 0 1px 3px rgb(15 28 40 / 18%);
-    --pf1alt-rule-line: rgb(44 96 109 / 35%);
-    --pf1alt-warning-color: #a62c3f;
+    --pf1alt-window-bg: var(--pf1n-bg-canvas);
+    --pf1alt-surface-bg: var(--pf1n-bg-surface);
+    --pf1alt-attribute-header-bg: var(--pf1n-box-header-bg);
+    --pf1alt-attribute-header-color: var(--pf1n-box-header-ink);
+    --pf1alt-attribute-content-bg: var(--pf1n-box-content-bg);
+    --pf1alt-rollable-color: var(--pf1n-rollable);
+    --pf1alt-rollable-control-color: var(--pf1n-rollable);
+    --pf1alt-rollable-control-color-disabled: var(--pf1n-disabled-ink);
+    --pf1alt-rollable-color-disabled: var(--pf1n-disabled-ink);
+    --pf1alt-rollable-hover-color: var(--pf1n-rollable-hover);
+    --pf1alt-input-color: var(--pf1n-accent);
+    --pf1alt-hover-shadow: color-mix(in srgb, var(--pf1n-accent) 28%, transparent);
+    --pf1alt-border-color: var(--pf1n-border-subtle);
+    --pf1alt-divider-color: var(--pf1n-border-subtle);
+    --pf1alt-select-option-color: var(--pf1n-bg-elevated);
+    --pf1alt-img-border-color-inverted: var(--pf1n-border-strong);
+    --pf1alt-line-shading-odd: var(--pf1n-zebra-odd);
+    --pf1alt-line-shading-even: var(--pf1n-zebra-even);
+    --pf1alt-gradient-shade1: var(--pf1n-bg-surface);
+    --pf1alt-gradient-shade2: var(--pf1n-bg-elevated);
+    --pf1alt-filter-border-color: var(--pf1n-border-control);
+    --pf1alt-item-header-bg: var(--pf1n-box-header-bg);
+    --pf1alt-nav-border-color: var(--pf1n-border-subtle);
+    --pf1alt-nav-border-active-color: var(--pf1n-accent);
+    --pf1alt-nav-hover-shade: var(--pf1n-bg-hover);
+    --pf1alt-nav-active-shade: var(--pf1n-bg-active);
+    --pf1alt-encumbered-bg: var(--pf1n-danger-fill);
+    --pf1alt-encumbered-border-color: var(--pf1n-status-danger);
+    --pf1alt-encumbrance-bar-bg: var(--pf1n-encumbrance-bar);
+    --pf1alt-encumbrance-bar-border-color: var(--pf1n-border-strong);
+    --pf1alt-negative-skill-mod: var(--pf1n-status-danger);
+    --pf1alt-buttonbg: var(--pf1n-box-content-bg);
+    --pf1alt-buttoncolor: var(--pf1n-ink);
+    --pf1alt-panel-bg: var(--pf1n-bg-elevated);
+    --pf1alt-header-bg: var(--pf1n-box-header-ink);
+    --pf1alt-item-name-hover-color: var(--pf1n-accent);
+    --pf1alt-font-color: var(--pf1n-ink);
+    --pf1alt-font-color-muted: var(--pf1n-ink-muted);
+    --pf1alt-xpbar-color: var(--pf1n-xp-bar);
+    --pf1alt-header-border-color: var(--pf1n-border-strong);
+    --pf1alt-default-font-color: var(--pf1n-ink);
+    --pf1alt-default-border-color: var(--pf1n-border-subtle);
+    --pf1alt-buttonbg-active: var(--pf1n-accent-surface);
+    --pf1alt-tag-color: var(--pf1n-meta-surface);
+    --pf1alt-condition-active: var(--pf1n-accent-surface);
+    --pf1alt-checkbox-color: var(--pf1n-primary);
+    --pf1alt-disabled-input-color: var(--pf1n-disabled-ink);
+    --pf1alt-label-list-color: var(--pf1n-ink-muted);
+    --pf1alt-rollable-header-hover-color: var(--pf1n-rollable-hover);
+    --pf1alt-summary-bg: var(--pf1n-bg-subtle);
+    --pf1alt-charname-color: var(--pf1n-charname);
+    --pf1alt-card-shadow: none;
+    --pf1alt-rule-line: var(--pf1n-border-subtle);
+    --pf1alt-warning-color: var(--pf1n-status-danger);
   }
   * {
     scrollbar-color: var(--pf1alt-header-bg) var(--color-scrollbar-track);
@@ -189,7 +138,7 @@
   input[type="text"]:hover,
   input[type="text"]:focus {
     border: 1px solid var(--pf1alt-input-color);
-    box-shadow: 0 0 8px var(--pf1alt-hover-shadow);
+    box-shadow: none;
   }
 
   input:disabled,
@@ -217,7 +166,7 @@
   select:not(:disabled):active,
   select:not(:disabled):focus {
     border: 1px solid var(--pf1alt-input-color);
-    box-shadow: 0 0 8px var(--pf1alt-hover-shadow);
+    box-shadow: none;
   }
 
   /* Keyboard focus-visible indicator across interactive sheet controls */
@@ -228,7 +177,7 @@
 
   a.disabled,
   button:disabled {
-    opacity: 0.5;
+    color: var(--pf1n-disabled-ink);
     cursor: not-allowed;
   }
 
@@ -308,57 +257,57 @@
   }
 
   .type-color {
-    --primary: #fff;
-    --secondary: #c1c1c1;
-    --foreground: black;
+    --primary: var(--pf1n-bg-elevated);
+    --secondary: var(--pf1n-box-header-bg);
+    --foreground: var(--pf1n-ink);
 
     &.type-buff {
-      --primary: #5c9bab;
-      --secondary: #306b79;
-      --foreground: black;
+      --primary: var(--pf1n-accent-surface);
+      --secondary: var(--pf1n-box-header-bg);
+      --foreground: var(--pf1n-ink);
     }
 
     &.type-feat {
-      --primary: #8900ea;
-      --secondary: #5f00a3;
-      --foreground: white;
+      --primary: var(--pf1n-box-content-bg);
+      --secondary: var(--pf1n-box-header-bg);
+      --foreground: var(--pf1n-box-header-ink);
     }
 
     &.type-spell {
-      --primary: #5c37ff;
-      --secondary: #4026b2;
-      --foreground: white;
+      --primary: var(--pf1n-primary);
+      --secondary: var(--pf1n-primary-hover);
+      --foreground: var(--pf1n-primary-ink);
     }
 
     &.type-class {
-      --primary: #85b1d2;
-      --secondary: #6a8da8;
-      --foreground: black;
+      --primary: var(--pf1n-box-header-bg);
+      --secondary: var(--pf1n-box-content-bg);
+      --foreground: var(--pf1n-box-header-ink);
     }
 
     &.type-race {
-      --primary: #00bd29;
-      --secondary: #00841c;
-      --foreground: black;
+      --primary: var(--pf1n-status-ok-surface);
+      --secondary: var(--pf1n-box-header-bg);
+      --foreground: var(--pf1n-status-ok);
     }
 
     &.type-attack {
-      --primary: #f21b1b;
-      --secondary: #a91212;
-      --foreground: white;
+      --primary: var(--pf1n-status-danger-surface);
+      --secondary: var(--pf1n-box-header-bg);
+      --foreground: var(--pf1n-status-danger);
     }
 
     &.type-weapon,
     &.type-equipment,
     &.type-consumable,
     &.type-loot {
-      --primary: #e5e5e5;
-      --secondary: #b7b7b7;
-      --foreground: black;
+      --primary: var(--pf1n-bg-surface);
+      --secondary: var(--pf1n-box-header-bg);
+      --foreground: var(--pf1n-ink);
     }
 
     &.defenses {
-      --foreground: black;
+      --foreground: var(--pf1n-ink);
     }
 
     &.card-header {
@@ -392,7 +341,7 @@
   }
 
   .race-info.type3 {
-    background: rgba(0, 0, 255, 0.1);
+    background: var(--pf1n-accent-surface);
   }
 
   .race-info.tag {
@@ -435,7 +384,7 @@
   span.text-box {
     display: inline-block;
     text-align: center;
-    border: 1px solid rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--pf1n-border-subtle);
     border-radius: 3px;
     color: var(--pf1alt-font-color);
     min-width: 20px;
@@ -502,7 +451,7 @@
 
   .editable .rollable:hover {
     color: var(--pf1alt-rollable-hover-color);
-    text-shadow: 0 0 10px var(--pf1alt-hover-shadow);
+    text-shadow: none;
     cursor: pointer;
   }
 
@@ -540,7 +489,7 @@
         background: linear-gradient(var(--pf1alt-gradient-shade2), var(--pf1alt-nav-hover-shade));
         border-top-right-radius: 15px;
         border-top-left-radius: 15px;
-        text-shadow: 0 0 4px var(--pf1alt-attribute-header-color);
+        text-shadow: none;
       }
     }
 
@@ -585,7 +534,7 @@
       border-top-right-radius: 15px;
       background: linear-gradient(var(--pf1alt-gradient-shade1) -50%, var(--pf1alt-gradient-shade2) 75%);
       color: var(--pf1alt-font-color);
-      border-bottom: rgba(0, 0, 0, 0.2);
+      border-bottom: var(--pf1n-border-subtle);
 
       .item {
         &.active {
@@ -599,7 +548,7 @@
       }
 
       &.subtabs {
-        border: 1px solid rgba(0, 0, 0, 0.2);
+        border: 1px solid var(--pf1n-border-subtle);
         border-radius: 2px;
         margin: 5px 0px 1px;
       }
@@ -739,7 +688,7 @@
       .fake-item h3.sublist-empty {
         text-align: center;
         padding: 0.5rem;
-        opacity: 0.6;
+        opacity: 1;
       }
 
       .item {
@@ -777,7 +726,7 @@
 
             &:hover {
               color: var(--pf1alt-rollable-hover-color);
-              text-shadow: 0 0 4px var(--pf1alt-rollable-color);
+              text-shadow: none;
             }
           }
         }
@@ -791,7 +740,7 @@
         }
 
         .class-level-box {
-          /* opacity: 0.7; */
+          /* opacity: 1; */
           color: var(--pf1alt-font-color-muted);
           font-family: var(--pf1alt-ability-score-font);
           font-variant: small-caps;
@@ -809,7 +758,7 @@
         .item-recharge {
           flex: 0 0 80px;
           text-align: right;
-          font-size: var(--font-size-11);
+          font-size: var(--pf1n-fs-xs);
           color: var(--pf1alt-font-color-muted);
         }
 
@@ -957,7 +906,7 @@
         height: 100%;
 
         &:hover {
-          text-shadow: 0 0 4px var(--pf1alt-rollable-color);
+          text-shadow: none;
           color: var(--pf1alt-rollable-hover-color);
           background: radial-gradient(var(--pf1alt-rollable-color), transparent);
         }
@@ -1011,26 +960,26 @@
 
       &.borderless {
         border: none;
-        border-top: 1px solid rgba(0, 0, 0, 0.3);
+        border-top: 1px solid var(--pf1n-border-strong);
         border-radius: 0;
       }
 
       .item-list-header {
         border: none;
-        border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+        border-bottom: 1px solid var(--pf1n-border-strong);
         gap: 0 0.5px;
       }
 
       .item:nth-child(2n+1):not(.mythic-path),
       .fake-item:nth-child(2n+1):not(.mythic-path) {
         background-color: var(--pf1alt-line-shading-odd);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        border-bottom: 1px solid var(--pf1n-zebra-odd);
       }
 
       .item:nth-child(2n):not(.mythic-path),
       .fake-item:nth-child(2n):not(.mythic-path) {
         background-color: var(--pf1alt-line-shading-even);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        border-bottom: 1px solid var(--pf1n-zebra-odd);
       }
     }
 
@@ -1077,9 +1026,9 @@
   }
 
   a > i:hover {
-    /* opacity: 0.5; */
+    /* opacity: 1; */
     color: var(--pf1alt-rollable-hover-color);
-    text-shadow: 0 0 4px var(--pf1alt-rollable-hover-color);
+    text-shadow: none;
   }
 
   a > .icon {
@@ -1088,7 +1037,7 @@
     height: 16px;
 
     &:hover {
-      opacity: 0.5;
+      opacity: 1;
     }
   }
 
@@ -1111,9 +1060,7 @@
   ul.attributes li.attribute {
     border: none !important;
     background: var(--pf1alt-attribute-content-bg);
-    -webkit-box-shadow: var(--pf1alt-card-shadow);
-    -moz-box-shadow: var(--pf1alt-card-shadow);
-    box-shadow: var(--pf1alt-card-shadow);
+    box-shadow: none;
   }
 
   h4.box-title.high {
@@ -1126,7 +1073,7 @@
 
     &:focus {
       border: 1px solid var(--pf1alt-input-color);
-      box-shadow: 0 0 8px var(--pf1alt-input-color);
+      box-shadow: none;
     }
   }
 
@@ -1134,7 +1081,7 @@
     color: var(--pf1alt-rollable-color);
 
     &:hover {
-      text-shadow: 0 0 10px var(--pf1alt-rollable-color);
+      text-shadow: none;
       color: var(--pf1alt-rollable-color);
     }
   }
@@ -1160,7 +1107,7 @@
   .item-list-header .item-detail .icon-pf,
   .item-list .item-detail .icon-pf {
     background-color: var(--pf1alt-header-bg);
-    opacity: 0.7;
+    opacity: 1;
   }
 
   .notification-box {
@@ -1175,7 +1122,7 @@
     padding-right: 2px;
 
     label {
-      font-size: var(--font-size-10);
+      font-size: var(--pf1n-fs-xs);
       font-weight: bold;
     }
 
@@ -1277,7 +1224,7 @@
 
         input {
           vertical-align: top;
-          border: 1px solid rgba(0, 0, 0, 0.2);
+          border: 1px solid var(--pf1n-border-subtle);
         }
       }
     }
@@ -1291,7 +1238,7 @@
     }
 
     .attributes input {
-      border: 1px solid rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--pf1n-border-subtle);
     }
   }
 }
@@ -1399,8 +1346,8 @@
         .xpbar {
           width: calc(100% - 100px);
           flex: 0 0 8px;
-          background: #666;
-          border: 1px solid #000;
+          background: var(--pf1n-border-strong);
+          border: 1px solid var(--pf1n-ink);
           border-radius: 3px;
 
           .bar {
@@ -1408,7 +1355,7 @@
             margin: 1px;
             display: block;
             background: var(--pf1alt-xpbar-color);
-            border: 1px solid #000;
+            border: 1px solid var(--pf1n-ink);
             border-radius: 2px;
           }
         }
@@ -1436,7 +1383,7 @@
 
           a {
             flex: 0 0 16px;
-            font-size: var(--font-size-10);
+            font-size: var(--pf1n-fs-xs);
             text-align: center;
             color: var(--pf1alt-rollable-control-color);
           }
@@ -1495,7 +1442,7 @@
     font-size: var(--font-size-16);
     height: 24px;
     vertical-align: top;
-    border-color: rgba(0, 0, 0, 0.2);
+    border-color: var(--pf1n-border-subtle);
     width: calc(100% - 2px);
   }
 }
@@ -1530,15 +1477,15 @@
       color: var(--pf1alt-rollable-color);
 
       &:hover {
-        text-shadow: 0 0 10px var(--pf1alt-rollable-header-hover-color);
+        text-shadow: none;
         color: var(--pf1alt-rollable-color);
       }
     }
 
     a > i:hover {
-      /* opacity: 0.5; */
+      /* opacity: 1; */
       color: var(--pf1alt-rollable-color);
-      text-shadow: 0 0 4px var(--pf1alt-rollable-hover-color);
+      text-shadow: none;
     }
   }
 
@@ -1719,9 +1666,7 @@
     .details-skills-list,
     .ability-scores .ability {
       border: none !important;
-      -webkit-box-shadow: var(--pf1alt-card-shadow);
-      -moz-box-shadow: var(--pf1alt-card-shadow);
-      box-shadow: var(--pf1alt-card-shadow);
+      box-shadow: none;
       background: var(--pf1alt-panel-bg);
     }
   }
@@ -1743,8 +1688,8 @@
         margin-top: 10px;
         padding: 0;
         overflow-y: auto;
-        /* background: rgba(255, 255, 255, 0.2); */
-        border: 1px solid rgba(0, 0, 0, 0.3);
+        /* background unified via --pf1alt-panel-bg */
+        border: 1px solid var(--pf1n-border-strong);
         border-radius: 4px;
 
         .skills-list {
@@ -1802,13 +1747,13 @@
         }
 
         .skill:nth-child(2n+1) {
-          background-color: rgba(255, 255, 255, 0.1);
-          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+          background-color: var(--pf1n-zebra-odd);
+          border-bottom: 1px solid var(--pf1n-zebra-odd);
         }
 
         .skill:nth-child(2n) {
           background-color: var(--pf1alt-line-shading-even);
-          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+          border-bottom: 1px solid var(--pf1n-zebra-odd);
         }
       }
 
@@ -2143,11 +2088,11 @@
         border: 1px solid var(--pf1alt-encumbered-border-color);
 
         .arrow-up {
-          border-bottom: 4px solid #000;
+          border-bottom: 4px solid var(--pf1n-ink);
         }
 
         .arrow-down {
-          border-top: 4px solid #000;
+          border-top: 4px solid var(--pf1n-ink);
         }
       }
     }
@@ -2161,8 +2106,8 @@
       font-size: var(--font-size-13);
       line-height: 12px;
       text-align: left;
-      color: #eee;
-      text-shadow: 0 0 5px #000;
+      color: var(--pf1n-primary-ink);
+      text-shadow: none;
     }
 
     .encumbrance-value {
@@ -2174,8 +2119,8 @@
       font-size: var(--font-size-13);
       line-height: 12px;
       text-align: right;
-      color: #eee;
-      text-shadow: 0 0 5px #000;
+      color: var(--pf1n-primary-ink);
+      text-shadow: none;
     }
 
     .encumbrance-breakpoint {
@@ -2189,7 +2134,7 @@
       height: 0;
       border-left: 4px solid transparent;
       border-right: 4px solid transparent;
-      border-bottom: 4px solid #666;
+      border-bottom: 4px solid var(--pf1n-border-strong);
     }
 
     .arrow-down {
@@ -2198,7 +2143,7 @@
       height: 0;
       border-left: 4px solid transparent;
       border-right: 4px solid transparent;
-      border-top: 4px solid #666;
+      border-top: 4px solid var(--pf1n-border-strong);
     }
   }
 
@@ -2289,7 +2234,7 @@
   }
 
   .item-list .item-list .item.mythic-path {
-    background-color: rgb(92 155 171 / 22%);
+    background-color: var(--pf1n-accent-surface);
   }
 
   .feats-class[data-type="class"] {
@@ -2555,7 +2500,7 @@
       margin-top: 5px;
       flex: 0;
       font-size: var(--font-size-14);
-      color: rgba(0, 0, 0, 0);
+      color: transparent;
     }
   }
 }
@@ -2605,7 +2550,7 @@
       border: 1px transparent;
       border-top-right-radius: 10px;
       border-bottom-right-radius: 10px;
-      text-shadow: 0 0 8px var(--pf1alt-hover-shadow);
+      text-shadow: none;
       flex: 1;
 
       > img {
@@ -2614,7 +2559,7 @@
     }
 
     &:not(.active) > img {
-      opacity: 0.72;
+      opacity: 1;
       border-color: var(--pf1alt-img-border-color-inverted);
     }
   }
@@ -2756,7 +2701,7 @@
     height: 16px;
     flex: 0 0 16px;
     padding: 0;
-    opacity: 0.3;
+    opacity: 1;
     width: 16px;
   }
 }
@@ -2946,7 +2891,7 @@
 
 :where(.pf1alt.sheet, .pf1alt.app) :where(input[type="number"]):is(:hover, :focus) {
   border: 1px solid var(--pf1alt-input-color);
-  box-shadow: 0 0 8px var(--pf1alt-hover-shadow);
+  box-shadow: none;
 }
 
 /* ----------------------------------------- */
@@ -2962,60 +2907,60 @@
 .pf1alt.sheet.theme-dark .theme-default,
 .pf1alt.app.theme-dark,
 .pf1alt.app.theme-dark .theme-default {
-  --pf1alt-window-bg: #141920;
-  --pf1alt-surface-bg: #1b222c;
-  --pf1alt-attribute-header-bg: #242e3b;
-  --pf1alt-attribute-header-color: #dce6f0;
-  --pf1alt-attribute-content-bg: #1b222c;
-  --pf1alt-rollable-color: #6eb8cc;
-  --pf1alt-rollable-control-color: #6eb8cccc;
-  --pf1alt-rollable-control-color-disabled: #6eb8cc38;
-  --pf1alt-rollable-color-disabled: #6eb8cc38;
-  --pf1alt-rollable-hover-color: #93d4e6;
-  --pf1alt-input-color: #6eb8cc;
-  --pf1alt-hover-shadow: rgb(110 184 204 / 45%);
-  --pf1alt-border-color: #2f3c4c;
-  --pf1alt-divider-color: #293544;
-  --pf1alt-select-option-color: #1f2733;
-  --pf1alt-img-border-color-inverted: #6eb8cc;
-  --pf1alt-line-shading-odd: rgb(255 255 255 / 3%);
-  --pf1alt-line-shading-even: rgb(255 255 255 / 7%);
-  --pf1alt-gradient-shade1: #141920;
-  --pf1alt-gradient-shade2: #192029;
-  --pf1alt-filter-border-color: #46586e;
-  --pf1alt-item-header-bg: #232d3a;
-  --pf1alt-nav-border-color: #364759;
-  --pf1alt-nav-border-active-color: #6eb8cc;
-  --pf1alt-nav-hover-shade: rgb(110 184 204 / 20%);
-  --pf1alt-nav-active-shade: rgb(110 184 204 / 16%);
-  --pf1alt-encumbered-bg: #6b2228;
-  --pf1alt-encumbered-border-color: #d96b6b;
-  --pf1alt-encumbrance-bar-bg: #4c7ea0;
-  --pf1alt-encumbrance-bar-border-color: #8fd3e6;
-  --pf1alt-negative-skill-mod: #f08080;
-  --pf1alt-buttonbg: #253342;
-  --pf1alt-buttoncolor: #e4edf5;
-  --pf1alt-panel-bg: #1b222c;
-  --pf1alt-header-bg: #8fc7d9;
-  --pf1alt-item-name-hover-color: #93d4e6;
-  --pf1alt-font-color: #e4ebf2;
-  --pf1alt-font-color-muted: #98a9bb;
-  --pf1alt-xpbar-color: #6bc4e4;
-  --pf1alt-header-border-color: #3a4c60;
-  --pf1alt-default-font-color: #e4ebf2;
-  --pf1alt-default-border-color: #2f3c4c;
-  --pf1alt-buttonbg-active: #2f4b5e;
-  --pf1alt-tag-color: #263342;
-  --pf1alt-condition-active: rgb(110 184 204 / 26%);
-  --pf1alt-checkbox-color: #6eb8cc;
-  --pf1alt-disabled-input-color: #7c8d9f;
-  --pf1alt-label-list-color: #9fb2c5;
-  --pf1alt-rollable-header-hover-color: #9ce0f2;
-  --pf1alt-summary-bg: rgb(0 0 0 / 22%);
-  --pf1alt-charname-color: #8fd3e6;
-  --pf1alt-card-shadow: 0 1px 4px rgb(0 0 0 / 48%);
-  --pf1alt-rule-line: rgb(110 184 204 / 32%);
-  --pf1alt-warning-color: #f295a2;
+  --pf1alt-window-bg: var(--pf1n-bg-canvas);
+  --pf1alt-surface-bg: var(--pf1n-bg-surface);
+  --pf1alt-attribute-header-bg: var(--pf1n-box-header-bg);
+  --pf1alt-attribute-header-color: var(--pf1n-box-header-ink);
+  --pf1alt-attribute-content-bg: var(--pf1n-box-content-bg);
+  --pf1alt-rollable-color: var(--pf1n-rollable);
+  --pf1alt-rollable-control-color: var(--pf1n-rollable);
+  --pf1alt-rollable-control-color-disabled: var(--pf1n-disabled-ink);
+  --pf1alt-rollable-color-disabled: var(--pf1n-disabled-ink);
+  --pf1alt-rollable-hover-color: var(--pf1n-rollable-hover);
+  --pf1alt-input-color: var(--pf1n-accent);
+  --pf1alt-hover-shadow: color-mix(in srgb, var(--pf1n-accent) 28%, transparent);
+  --pf1alt-border-color: var(--pf1n-border-subtle);
+  --pf1alt-divider-color: var(--pf1n-border-subtle);
+  --pf1alt-select-option-color: var(--pf1n-bg-elevated);
+  --pf1alt-img-border-color-inverted: var(--pf1n-border-strong);
+  --pf1alt-line-shading-odd: var(--pf1n-zebra-odd);
+  --pf1alt-line-shading-even: var(--pf1n-zebra-even);
+  --pf1alt-gradient-shade1: var(--pf1n-bg-surface);
+  --pf1alt-gradient-shade2: var(--pf1n-bg-elevated);
+  --pf1alt-filter-border-color: var(--pf1n-border-control);
+  --pf1alt-item-header-bg: var(--pf1n-box-header-bg);
+  --pf1alt-nav-border-color: var(--pf1n-border-subtle);
+  --pf1alt-nav-border-active-color: var(--pf1n-accent);
+  --pf1alt-nav-hover-shade: var(--pf1n-bg-hover);
+  --pf1alt-nav-active-shade: var(--pf1n-bg-active);
+  --pf1alt-encumbered-bg: var(--pf1n-danger-fill);
+  --pf1alt-encumbered-border-color: var(--pf1n-status-danger);
+  --pf1alt-encumbrance-bar-bg: var(--pf1n-encumbrance-bar);
+  --pf1alt-encumbrance-bar-border-color: var(--pf1n-border-strong);
+  --pf1alt-negative-skill-mod: var(--pf1n-status-danger);
+  --pf1alt-buttonbg: var(--pf1n-box-content-bg);
+  --pf1alt-buttoncolor: var(--pf1n-ink);
+  --pf1alt-panel-bg: var(--pf1n-bg-elevated);
+  --pf1alt-header-bg: var(--pf1n-box-header-ink);
+  --pf1alt-item-name-hover-color: var(--pf1n-accent);
+  --pf1alt-font-color: var(--pf1n-ink);
+  --pf1alt-font-color-muted: var(--pf1n-ink-muted);
+  --pf1alt-xpbar-color: var(--pf1n-xp-bar);
+  --pf1alt-header-border-color: var(--pf1n-border-strong);
+  --pf1alt-default-font-color: var(--pf1n-ink);
+  --pf1alt-default-border-color: var(--pf1n-border-subtle);
+  --pf1alt-buttonbg-active: var(--pf1n-accent-surface);
+  --pf1alt-tag-color: var(--pf1n-meta-surface);
+  --pf1alt-condition-active: var(--pf1n-accent-surface);
+  --pf1alt-checkbox-color: var(--pf1n-primary);
+  --pf1alt-disabled-input-color: var(--pf1n-disabled-ink);
+  --pf1alt-label-list-color: var(--pf1n-ink-muted);
+  --pf1alt-rollable-header-hover-color: var(--pf1n-rollable-hover);
+  --pf1alt-summary-bg: var(--pf1n-bg-subtle);
+  --pf1alt-charname-color: var(--pf1n-charname);
+  --pf1alt-card-shadow: none;
+  --pf1alt-rule-line: var(--pf1n-border-subtle);
+  --pf1alt-warning-color: var(--pf1n-status-danger);
 }
 
 .theme-dark .pf1alt.sheet:not(.theme-light) input[type="text"],
@@ -3056,76 +3001,76 @@
 .pf1alt.sheet.theme-light .theme-default,
 .pf1alt.app.theme-light,
 .pf1alt.app.theme-light .theme-default {
-  --pf1alt-window-bg: #e9eef3;
-  --pf1alt-surface-bg: #f4f7fa;
-  --pf1alt-attribute-header-bg: rgb(189 199 210 / 48%);
-  --pf1alt-attribute-header-color: #162530;
-  --pf1alt-attribute-content-bg: rgb(225 232 239 / 55%);
-  --pf1alt-rollable-color: #306b79;
-  --pf1alt-rollable-control-color: #306b79cc;
-  --pf1alt-rollable-control-color-disabled: #2c606d38;
-  --pf1alt-rollable-color-disabled: #2c606d38;
-  --pf1alt-rollable-hover-color: #1f4c58;
-  --pf1alt-input-color: #2c606d;
-  --pf1alt-hover-shadow: rgb(92 155 171 / 55%);
-  --pf1alt-border-color: #c2ccd6;
-  --pf1alt-divider-color: #c8d2dc;
-  --pf1alt-select-option-color: #dfe6ed;
-  --pf1alt-img-border-color-inverted: #3d6d8c;
-  --pf1alt-line-shading-odd: rgb(222 229 236 / 52%);
-  --pf1alt-line-shading-even: rgb(196 207 218 / 40%);
-  --pf1alt-gradient-shade1: rgb(233 238 243 / 88%);
-  --pf1alt-gradient-shade2: rgb(243 246 250 / 96%);
-  --pf1alt-filter-border-color: #8899aa;
-  --pf1alt-item-header-bg: rgb(189 199 210 / 48%);
-  --pf1alt-nav-border-color: #8ea3b5;
-  --pf1alt-nav-border-active-color: #2c606d;
-  --pf1alt-nav-hover-shade: rgb(92 155 171 / 28%);
-  --pf1alt-nav-active-shade: rgb(44 96 109 / 16%);
-  --pf1alt-encumbered-bg: #7a262c;
-  --pf1alt-encumbered-border-color: #be4a4c;
-  --pf1alt-encumbrance-bar-bg: #5c84a3;
-  --pf1alt-encumbrance-bar-border-color: #cde4ff;
-  --pf1alt-negative-skill-mod: #9e2a30;
-  --pf1alt-buttonbg: rgb(44 96 109 / 14%);
-  --pf1alt-buttoncolor: #172733;
-  --pf1alt-panel-bg: rgb(214 223 232 / 46%);
-  --pf1alt-header-bg: #264857;
-  --pf1alt-item-name-hover-color: #2c606d;
-  --pf1alt-font-color: #16212b;
-  --pf1alt-font-color-muted: rgb(22 33 43 / 70%);
-  --pf1alt-xpbar-color: #6bc4e4;
-  --pf1alt-header-border-color: #8ea3b5;
-  --pf1alt-default-font-color: #16212b;
-  --pf1alt-default-border-color: #b7c4d0;
-  --pf1alt-buttonbg-active: rgb(44 96 109 / 32%);
-  --pf1alt-tag-color: rgb(191 205 218 / 78%);
-  --pf1alt-condition-active: rgb(92 155 171 / 34%);
-  --pf1alt-checkbox-color: #306b79;
-  --pf1alt-disabled-input-color: #5b6977;
-  --pf1alt-label-list-color: #3d4f5f;
-  --pf1alt-rollable-header-hover-color: #5c9bab;
-  --pf1alt-summary-bg: rgb(255 255 255 / 45%);
-  --pf1alt-charname-color: #193f48;
-  --pf1alt-card-shadow: 0 1px 3px rgb(15 28 40 / 18%);
-  --pf1alt-rule-line: rgb(44 96 109 / 35%);
-  --pf1alt-warning-color: #a62c3f;
+  --pf1alt-window-bg: var(--pf1n-bg-canvas);
+  --pf1alt-surface-bg: var(--pf1n-bg-surface);
+  --pf1alt-attribute-header-bg: var(--pf1n-box-header-bg);
+  --pf1alt-attribute-header-color: var(--pf1n-box-header-ink);
+  --pf1alt-attribute-content-bg: var(--pf1n-box-content-bg);
+  --pf1alt-rollable-color: var(--pf1n-rollable);
+  --pf1alt-rollable-control-color: var(--pf1n-rollable);
+  --pf1alt-rollable-control-color-disabled: var(--pf1n-disabled-ink);
+  --pf1alt-rollable-color-disabled: var(--pf1n-disabled-ink);
+  --pf1alt-rollable-hover-color: var(--pf1n-rollable-hover);
+  --pf1alt-input-color: var(--pf1n-accent);
+  --pf1alt-hover-shadow: color-mix(in srgb, var(--pf1n-accent) 28%, transparent);
+  --pf1alt-border-color: var(--pf1n-border-subtle);
+  --pf1alt-divider-color: var(--pf1n-border-subtle);
+  --pf1alt-select-option-color: var(--pf1n-bg-elevated);
+  --pf1alt-img-border-color-inverted: var(--pf1n-border-strong);
+  --pf1alt-line-shading-odd: var(--pf1n-zebra-odd);
+  --pf1alt-line-shading-even: var(--pf1n-zebra-even);
+  --pf1alt-gradient-shade1: var(--pf1n-bg-surface);
+  --pf1alt-gradient-shade2: var(--pf1n-bg-elevated);
+  --pf1alt-filter-border-color: var(--pf1n-border-control);
+  --pf1alt-item-header-bg: var(--pf1n-box-header-bg);
+  --pf1alt-nav-border-color: var(--pf1n-border-subtle);
+  --pf1alt-nav-border-active-color: var(--pf1n-accent);
+  --pf1alt-nav-hover-shade: var(--pf1n-bg-hover);
+  --pf1alt-nav-active-shade: var(--pf1n-bg-active);
+  --pf1alt-encumbered-bg: var(--pf1n-danger-fill);
+  --pf1alt-encumbered-border-color: var(--pf1n-status-danger);
+  --pf1alt-encumbrance-bar-bg: var(--pf1n-encumbrance-bar);
+  --pf1alt-encumbrance-bar-border-color: var(--pf1n-border-strong);
+  --pf1alt-negative-skill-mod: var(--pf1n-status-danger);
+  --pf1alt-buttonbg: var(--pf1n-box-content-bg);
+  --pf1alt-buttoncolor: var(--pf1n-ink);
+  --pf1alt-panel-bg: var(--pf1n-bg-elevated);
+  --pf1alt-header-bg: var(--pf1n-box-header-ink);
+  --pf1alt-item-name-hover-color: var(--pf1n-accent);
+  --pf1alt-font-color: var(--pf1n-ink);
+  --pf1alt-font-color-muted: var(--pf1n-ink-muted);
+  --pf1alt-xpbar-color: var(--pf1n-xp-bar);
+  --pf1alt-header-border-color: var(--pf1n-border-strong);
+  --pf1alt-default-font-color: var(--pf1n-ink);
+  --pf1alt-default-border-color: var(--pf1n-border-subtle);
+  --pf1alt-buttonbg-active: var(--pf1n-accent-surface);
+  --pf1alt-tag-color: var(--pf1n-meta-surface);
+  --pf1alt-condition-active: var(--pf1n-accent-surface);
+  --pf1alt-checkbox-color: var(--pf1n-primary);
+  --pf1alt-disabled-input-color: var(--pf1n-disabled-ink);
+  --pf1alt-label-list-color: var(--pf1n-ink-muted);
+  --pf1alt-rollable-header-hover-color: var(--pf1n-rollable-hover);
+  --pf1alt-summary-bg: var(--pf1n-bg-subtle);
+  --pf1alt-charname-color: var(--pf1n-charname);
+  --pf1alt-card-shadow: none;
+  --pf1alt-rule-line: var(--pf1n-border-subtle);
+  --pf1alt-warning-color: var(--pf1n-status-danger);
 }
 
 /* ----------------------------------------- */
 /*  PF1e-Next Embedded Feature Integration   */
 /* ----------------------------------------- */
 .pf1alt.sheet {
-  --color-header-background: var(--pf1alt-header-bg);
+  --color-header-background: var(--pf1n-box-header-bg);
   --color-border-highlight: var(--pf1alt-rollable-color);
   --color-shadow-primary: var(--pf1alt-rollable-color);
   --color-underline-header: transparent;
-  --pf1-header-bg: var(--pf1alt-header-bg);
+  --pf1-header-bg: var(--pf1n-box-header-bg);
   --pf1-header-underline: var(--pf1alt-divider-color);
-  --pf1alt-win-header-ink: var(--pf1n-primary-ink);
+  --pf1alt-win-header-ink: var(--pf1n-box-header-ink);
   --pf1alt-win-header-border: var(--pf1n-border-strong);
-  --pf1alt-win-header-hover-bg: var(--pf1n-primary);
-  --pf1alt-win-header-focus: var(--pf1n-xp-bar);
+  --pf1alt-win-header-hover-bg: var(--pf1n-bg-hover);
+  --pf1alt-win-header-focus: var(--pf1n-accent);
 }
 
 .theme-dark .pf1alt.sheet:not(.theme-light),
@@ -3260,7 +3205,7 @@
     background: var(--pf1alt-buttonbg);
     color: var(--pf1alt-buttoncolor);
     font-family: var(--pf1alt-simple-text-font);
-    font-size: 10.5px;
+    font-size: var(--pf1n-fs-xs);
     font-weight: 600;
     font-variant: normal;
     line-height: 1;
@@ -3282,14 +3227,14 @@
 
   .pf1alt-next-tool:disabled,
   .pf1alt-next-meta-btn:disabled {
-    opacity: 0.48;
+    color: var(--pf1n-disabled-ink);
     cursor: not-allowed;
   }
 
   button.is-busy,
   button.is-busy:disabled,
   .is-busy {
-    opacity: 0.65;
+    opacity: 1;
     cursor: progress;
   }
 
@@ -3313,7 +3258,7 @@
     border-radius: 4px;
     border: 1px solid var(--pf1alt-border-color);
     background: var(--pf1alt-panel-bg);
-    box-shadow: var(--pf1alt-card-shadow);
+    box-shadow: none;
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -3332,32 +3277,11 @@
     gap: 5px;
   }
 
-  /* Compact two-tier Strike card inside narrow Quick Actions column so full weapon names never truncate */
-  .details-attack-simple .pf1-next-strike-main {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 5px;
-  }
-
-  .details-attack-simple .pf1-next-strike-identity {
-    width: 100%;
-    min-width: 0;
-  }
-
+  /* Allow long weapon names inside narrow Quick Actions column to wrap cleanly */
   .details-attack-simple .pf1-next-strike-name {
     max-width: none;
     white-space: normal;
     text-align: left;
-  }
-
-  .details-attack-simple .pf1-next-strike-actions {
-    width: 100%;
-    justify-content: flex-start;
-  }
-
-  .details-attack-simple .pf1-next-strike-controls {
-    margin-left: auto;
   }
 
   /* Buff Clock compact strip inside Alt-Sheet Buffs tab */
@@ -3392,7 +3316,7 @@
     background: var(--pf1alt-attribute-content-bg);
     color: var(--pf1alt-font-color-muted);
     font-family: var(--pf1alt-simple-text-font);
-    font-size: 10px;
+    font-size: var(--pf1n-fs-xs);
     font-weight: 700;
     line-height: 1;
     white-space: nowrap;
@@ -3412,7 +3336,7 @@
     background: var(--pf1alt-buttonbg);
     color: var(--pf1alt-rollable-color);
     font-family: var(--pf1alt-simple-text-font);
-    font-size: 11px;
+    font-size: var(--pf1n-fs-xs);
     font-weight: 600;
     padding: 1px 6px;
     height: 20px;
@@ -3749,7 +3673,7 @@
   }
 
   .skills-list .skill .skill-mod-value.negative {
-    color: var(--pf1alt-warning-color, #c0485a);
+    color: var(--pf1alt-warning-color);
   }
 
   .pf1alt-next-summary-popover {
@@ -3837,7 +3761,7 @@
 }
 
 .pf1alt-atk-sep {
-  opacity: 0.55;
+  opacity: 1;
 }
 
 .pf1alt-atk-banner {
@@ -3858,17 +3782,17 @@
 }
 
 .pf1alt-atk-banner.is-ok {
-  border-color: rgba(65, 148, 179, 0.55);
-  background: rgba(65, 148, 179, 0.14);
+  border-color: var(--pf1n-accent-border);
+  background: var(--pf1n-accent-surface);
 }
 
 .pf1alt-atk-banner.is-ok i {
-  color: #1f6480;
+  color: var(--pf1n-accent);
 }
 
 .pf1alt-atk-banner.is-warning {
-  border-color: rgba(166, 44, 63, 0.55);
-  background: rgba(166, 44, 63, 0.12);
+  border-color: var(--pf1n-status-danger);
+  background: var(--pf1n-status-danger-surface);
 }
 
 .pf1alt-atk-banner.is-warning i {
@@ -3895,8 +3819,8 @@
   gap: 4px;
   padding: 6px 10px;
   border-radius: 5px;
-  border: 1px solid rgba(166, 44, 63, 0.45);
-  background: rgba(166, 44, 63, 0.08);
+  border: 1px solid var(--pf1n-status-danger);
+  background: var(--pf1n-status-danger-surface);
   font-size: 12px;
   line-height: 1.35;
 }
@@ -3935,7 +3859,7 @@
 
 .pf1alt-atk-section-label {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--pf1n-fs-xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -3972,15 +3896,15 @@
   display: inline-flex;
   align-items: center;
   padding: 1px 6px;
-  border-radius: 999px;
-  font-size: 10.5px;
+  border-radius: var(--pf1n-radius-sm);
+  font-size: var(--pf1n-fs-xs);
   font-weight: 700;
 }
 
 .pf1alt-atk-badge.is-auto-on {
-  background: rgba(65, 148, 179, 0.2);
-  color: #1c5b75;
-  border: 1px solid rgba(65, 148, 179, 0.52);
+  background: var(--pf1n-accent-surface);
+  color: var(--pf1n-accent);
+  border: 1px solid var(--pf1n-accent-border);
 }
 
 .pf1alt-atk-badge.is-auto-off {
@@ -3990,9 +3914,9 @@
 }
 
 .pf1alt-atk-badge.is-override {
-  background: rgba(98, 118, 176, 0.2);
-  color: #30498d;
-  border: 1px solid rgba(98, 118, 176, 0.55);
+  background: var(--pf1n-accent-surface);
+  color: var(--pf1n-accent);
+  border: 1px solid var(--pf1n-accent-border);
 }
 
 .pf1alt-atk-link-btn {
@@ -4000,7 +3924,7 @@
   border: none;
   background: transparent;
   padding: 0 2px;
-  font-size: 11px;
+  font-size: var(--pf1n-fs-xs);
   font-weight: 600;
   color: var(--pf1alt-rollable-color);
   text-decoration: underline;
@@ -4019,7 +3943,7 @@
   align-items: center;
   gap: 5px;
   padding: 5px 10px;
-  border-radius: 999px;
+  border-radius: var(--pf1n-radius-sm);
   border: 1px solid var(--pf1alt-border-color);
   background: var(--pf1alt-buttonbg);
   color: var(--pf1alt-font-color);
@@ -4036,10 +3960,10 @@
 }
 
 .pf1alt-atk-toggle-pill.is-active {
-  background: rgba(65, 148, 179, 0.24);
-  border-color: #4194b3;
+  background: var(--pf1n-accent-surface);
+  border-color: var(--pf1n-accent);
   color: var(--pf1alt-font-color);
-  box-shadow: inset 0 0 0 1px rgba(110, 184, 204, 0.35);
+  box-shadow: inset 0 0 0 1px var(--pf1n-accent-border);
 }
 
 .pf1alt-atk-grid-controls {
@@ -4053,7 +3977,7 @@
   display: flex;
   flex-direction: column;
   gap: 3px;
-  font-size: 11.5px;
+  font-size: var(--pf1n-fs-xs);
   font-weight: 600;
   color: var(--pf1alt-font-color-muted);
 }
@@ -4072,8 +3996,8 @@
 .pf1alt-atk-preview {
   padding: 8px 10px;
   border-radius: 5px;
-  border: 1px solid rgba(65, 148, 179, 0.45);
-  background: rgba(65, 148, 179, 0.1);
+  border: 1px solid var(--pf1n-accent-border);
+  background: var(--pf1n-accent-surface);
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -4113,7 +4037,7 @@
 .pf1alt-atk-tag {
   padding: 1px 6px;
   border-radius: 3px;
-  font-size: 11px;
+  font-size: var(--pf1n-fs-xs);
   font-weight: 600;
   background: var(--pf1alt-panel-bg);
   border: 1px solid var(--pf1alt-border-color);
@@ -4144,23 +4068,23 @@
 }
 
 .pf1alt-atk-btn.is-primary {
-  background: #2f7d9c;
-  border-color: #25647e;
-  color: #f4f8fa;
+  background: var(--pf1n-primary);
+  border-color: var(--pf1n-primary-hover);
+  color: var(--pf1n-primary-ink);
 }
 
 .pf1alt-atk-btn.is-primary span,
 .pf1alt-atk-btn.is-primary i {
-  color: #f4f8fa;
+  color: var(--pf1n-primary-ink);
 }
 
 .pf1alt-atk-btn:disabled {
-  opacity: 0.55;
+  color: var(--pf1n-disabled-ink);
   cursor: not-allowed;
 }
 
 .pf1alt-atk-btn.is-primary:hover:not(:disabled) {
-  background: #388fb1;
+  background: var(--pf1n-primary-hover);
 }
 
 .pf1alt-atk-btn.is-subtle:hover:not(:disabled) {
@@ -4170,22 +4094,22 @@
 /* Dark theme adjustments for Attack Dialog badges & buttons */
 .theme-dark .pf1alt.app:not(.theme-light) .pf1alt-atk-badge.is-auto-on,
 .pf1alt.app.theme-dark .pf1alt-atk-badge.is-auto-on {
-  color: #96daf0;
+  color: var(--pf1n-accent);
 }
 
 .theme-dark .pf1alt.app:not(.theme-light) .pf1alt-atk-badge.is-override,
 .pf1alt.app.theme-dark .pf1alt-atk-badge.is-override {
-  color: #b4c6fa;
+  color: var(--pf1n-accent);
 }
 
 .theme-dark .pf1alt.app:not(.theme-light) .pf1alt-atk-banner.is-ok i,
 .pf1alt.app.theme-dark .pf1alt-atk-banner.is-ok i {
-  color: #8fd4ea;
+  color: var(--pf1n-accent);
 }
 
 .theme-dark .pf1alt.app:not(.theme-light) .pf1alt-atk-banner.is-warning i,
 .pf1alt.app.theme-dark .pf1alt-atk-banner.is-warning i {
-  color: #f295a2;
+  color: var(--pf1n-status-danger);
 }
 
 /* --------------------------------------------------- */
@@ -4210,26 +4134,26 @@
   padding: 5px 8px;
   margin-bottom: 6px;
   border-radius: 4px;
-  border: 1px solid rgba(110, 184, 204, 0.32);
-  background: rgba(110, 184, 204, 0.08);
+  border: 1px solid var(--pf1n-accent-border);
+  background: var(--pf1n-accent-surface);
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
 .pf1-next-card__tactical.is-warning {
-  border-color: rgba(166, 44, 63, 0.5);
-  background: rgba(166, 44, 63, 0.12);
+  border-color: var(--pf1n-status-danger);
+  background: var(--pf1n-status-danger-surface);
 }
 
 .pf1-next-card__tactical-warn {
-  font-size: 11.5px;
+  font-size: var(--pf1n-fs-xs);
   font-weight: 700;
-  color: #a62c3f;
+  color: var(--pf1n-status-danger);
 }
 
 .theme-dark .pf1-next-card__tactical-warn {
-  color: #f295a2;
+  color: var(--pf1n-status-danger);
 }
 
 .pf1-next-card__tactical-tags {
@@ -4239,9 +4163,826 @@
 }
 
 .pf1-next-card__tag {
-  font-size: 10.5px;
+  font-size: var(--pf1n-fs-xs);
   font-weight: 600;
   padding: 1px 5px;
-  border-radius: 3px;
-  background: rgba(128, 128, 128, 0.14);
+  border-radius: var(--pf1n-radius-xs);
+  background: var(--pf1n-meta-surface);
+  color: var(--pf1n-meta-ink);
+}
+
+/* --------------------------------------------------- */
+/*  Phase 4A: Unified Shell, Option A & Play Fixes     */
+/* --------------------------------------------------- */
+
+/* Explicit Flex-Column Shell — defeats upstream actor-sheet.css 3-row CSS Grid */
+.pf1alt.sheet > .window-content,
+.pf1alt.sheet.actor > .window-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--pf1n-bg-canvas);
+  color: var(--pf1n-ink);
+  font-family: var(--pf1n-font-sans);
+  font-size: var(--pf1n-fs-sm);
+}
+
+.pf1alt.sheet > .window-content > .pf1alt-root,
+.pf1alt.sheet.actor > .window-content > .pf1alt-root {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.pf1alt.sheet.actor > .window-content > .pf1alt-root.sidebar {
+  flex-direction: row;
+}
+
+.pf1alt.sheet.actor .sidebar > .sidebar-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Full-width resource history toolbar sitting cleanly between header and primary nav */
+.pf1alt.sheet.actor .pf1alt-resource-history-controls {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pf1n-space-1);
+  width: 100%;
+  padding: var(--pf1n-space-1) var(--pf1n-space-3);
+  border-bottom: 1px solid var(--pf1n-border-subtle);
+  background: var(--pf1n-bg-elevated);
+}
+
+/* Option A Typography + Tabular Numerals */
+.pf1alt.sheet,
+.pf1alt.app {
+  font-family: var(--pf1n-font-sans);
+}
+
+.pf1alt.sheet
+  :is(
+    .ability-score,
+    .ability-value-text,
+    .ability-mod-text,
+    .ability-mod,
+    .attribute-value,
+    .hp-current-input,
+    .hp-temp-input,
+    .hp-nonlethal-input,
+    .skill-mod-value,
+    .skill-rank,
+    .spell-uses,
+    .pf1alt-feat-count-val,
+    .pf1alt-class-level-num,
+    .experience,
+    input,
+    select,
+    button,
+    .text-box
+  ) {
+  font-family: var(--pf1n-font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.pf1alt.sheet.actor .sheet-header {
+  flex: 0 0 auto;
+  min-height: 0;
+  padding: var(--pf1n-space-2) var(--pf1n-space-3);
+  gap: var(--pf1n-space-3);
+  border-bottom: 1px solid var(--pf1n-border-subtle);
+  background: var(--pf1n-bg-surface);
+  font-family: var(--pf1n-font-sans);
+  font-variant: normal;
+  font-weight: 500;
+}
+
+.pf1alt.sheet.actor .sheet-header h1 {
+  height: auto;
+  max-height: none;
+}
+
+.pf1alt.sheet.actor .sheet-header h1 input {
+  height: auto;
+  margin: 0;
+  padding: var(--pf1n-space-1) var(--pf1n-space-2);
+  font-family: var(--pf1n-font-display);
+  font-size: var(--pf1n-fs-xl);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--pf1n-charname);
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.pf1alt.sheet.actor .sheet-header h1 input:not(:disabled):hover,
+.pf1alt.sheet.actor .sheet-header h1 input:not(:disabled):focus {
+  background: var(--pf1n-bg-elevated);
+  border-color: var(--pf1n-accent);
+}
+
+.pf1alt.sheet.actor .sheet-header div.profile {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--pf1n-space-1);
+  max-width: none;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+}
+
+.pf1alt.sheet.actor .sheet-header .pf1alt-portrait-frame {
+  border-color: var(--pf1n-border-strong);
+  border-radius: var(--pf1n-radius-sm);
+  background: var(--pf1n-box-content-bg);
+}
+
+.pf1alt.sheet.actor .sheet-header .pf1alt-portrait-frame.is-editable {
+  cursor: pointer;
+}
+
+.pf1alt.sheet.actor .sheet-header .pf1alt-portrait-frame > img.profile {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  border: 0;
+}
+
+.pf1alt.sheet.actor .sheet-header .pf1alt-portrait-frame > .pf1n-media-monogram {
+  font-family: var(--pf1n-font-display);
+  background: var(--pf1n-box-header-bg);
+  color: var(--pf1n-box-header-ink);
+}
+
+.pf1alt.sheet.actor .sheet-header .header-details {
+  height: auto;
+  min-width: 0;
+  gap: var(--pf1n-space-1);
+  border-left: 0;
+}
+
+.pf1alt.sheet.actor .sheet-header .summary {
+  height: auto;
+}
+
+.pf1alt.sheet.actor .sheet-header .charlevel .level {
+  font-family: var(--pf1n-font-display);
+  font-size: var(--pf1n-fs-lg);
+  font-weight: 700;
+  color: var(--pf1n-ink);
+}
+
+.pf1alt.sheet.actor .sheet-header .charlevel .experience {
+  font-size: var(--pf1n-fs-xs);
+  color: var(--pf1n-ink-muted);
+}
+
+.pf1alt.sheet.actor .sheet-header .pf1alt-charlevel-top {
+  align-items: center;
+  gap: var(--pf1n-space-1);
+}
+
+.pf1alt.sheet.actor .sheet-header .pf1alt-npc-cr-row {
+  align-items: center;
+  gap: var(--pf1n-space-1);
+  font-size: var(--pf1n-fs-xs);
+  color: var(--pf1n-ink-muted);
+}
+
+.pf1alt.sheet.actor .sheet-header .pf1alt-cr-label {
+  flex: 0 0 auto;
+  font-weight: 700;
+}
+
+/* Compact Play-Mode Metadata Subtitle */
+.pf1alt.sheet.actor .sheet-header .pf1alt-header-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pf1n-space-1);
+  padding: 0 var(--pf1n-space-2);
+  color: var(--pf1n-ink-muted);
+  font-family: var(--pf1n-font-sans);
+  font-size: var(--pf1n-fs-sm);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.pf1alt.sheet.actor .sheet-header .pf1alt-header-meta-sep {
+  color: var(--pf1n-ink-faint);
+}
+
+.pf1alt.sheet.actor .sheet-header .pf1alt-header-race-link {
+  color: var(--pf1n-rollable);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Equal .race-container sizing & alignment on BOTH .character and .npc */
+.pf1alt.sheet.actor .sheet-header .race-container {
+  flex: 1 1 66.6%;
+  display: flex;
+  align-items: center;
+  gap: var(--pf1n-space-2);
+  width: 66.6%;
+  min-width: 0;
+  height: auto;
+  padding: 0 var(--pf1n-space-1);
+}
+
+.pf1alt.sheet.actor .sheet-header .race-container.norace {
+  padding: 0 var(--pf1n-space-1);
+}
+
+.pf1alt.sheet.actor .sheet-header .race-container .race.item-image {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  margin-right: 0;
+}
+
+.pf1alt.sheet.actor .sheet-header .race-container .race.item-image.norace {
+  width: 0;
+  height: 0;
+}
+
+.pf1alt.sheet.actor .sheet-header .pf1alt-race-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.pf1alt.sheet.actor .sheet-header .pf1alt-race-name {
+  margin-right: var(--pf1n-space-2);
+  font-size: var(--pf1n-fs-base);
+  font-weight: 600;
+  color: var(--pf1n-ink);
+}
+
+.pf1alt.sheet.actor .sheet-header .pf1alt-race-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.pf1alt.sheet.actor .sheet-header .pf1alt-race-controls {
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.pf1alt.sheet.actor .sheet-header .pf1alt-race-controls a {
+  font-size: var(--pf1n-fs-xs);
+  color: var(--pf1n-rollable);
+}
+
+.pf1alt.sheet.actor .sheet-header .pf1alt-land-speed {
+  margin-left: 0;
+  font-size: var(--pf1n-fs-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Primary Navigation Tabs — crisp Option A underline style */
+.pf1alt.sheet.actor .sheet-navigation {
+  flex: 0 0 auto;
+  padding: 0 var(--pf1n-space-3);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  border-bottom: 1px solid var(--pf1n-border-subtle);
+  background: var(--pf1n-bg-elevated);
+  font-family: var(--pf1n-font-display);
+  font-size: var(--pf1n-fs-md);
+  font-variant: normal;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.pf1alt.sheet.actor .sheet-navigation .item {
+  height: auto;
+  min-height: 2rem;
+  line-height: 1.3;
+  margin: 0;
+  padding: var(--pf1n-space-1) var(--pf1n-space-3);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--pf1n-ink-muted);
+}
+
+.pf1alt.sheet.actor .sheet-navigation .item.active {
+  border: 0;
+  border-bottom: 2px solid var(--pf1n-accent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--pf1n-accent);
+  font-weight: 700;
+}
+
+.pf1alt.sheet.actor .sheet-navigation .item:hover {
+  border-radius: 0;
+  background: var(--pf1n-bg-hover);
+  color: var(--pf1n-ink);
+  text-shadow: none;
+}
+
+/* Persistent Labeled HP Sub-Stats (Temp & Nonlethal always labeled!) */
+.pf1alt.sheet.actor .tri-column > ul.attributes.hp-and-stats .pf1alt-hp-substats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pf1n-space-1);
+  flex: 0 0 auto;
+  width: 100%;
+  height: auto;
+  margin-top: var(--pf1n-space-1);
+  padding: var(--pf1n-space-1) var(--pf1n-space-1) 0;
+  border-top: 1px solid var(--pf1n-border-subtle);
+  line-height: 1.2;
+}
+
+.pf1alt.sheet.actor .tri-column > ul.attributes.hp-and-stats .pf1alt-hp-substat {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  min-width: 0;
+  text-align: center;
+}
+
+.pf1alt.sheet.actor .tri-column > ul.attributes.hp-and-stats .pf1alt-hp-substat .pf1n-labeled-value-label {
+  font-size: var(--pf1n-fs-xs);
+  font-weight: 700;
+  color: var(--pf1n-ink-muted);
+  text-align: center;
+  line-height: 1.1;
+}
+
+.pf1alt.sheet.actor .tri-column > ul.attributes.hp-and-stats .pf1alt-hp-substat span.hp-temp-input,
+.pf1alt.sheet.actor .tri-column > ul.attributes.hp-and-stats .pf1alt-hp-substat span.hp-nonlethal-input {
+  width: 100% !important;
+  min-width: 0;
+  min-height: 1.5rem;
+  font-size: var(--pf1n-fs-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Item Image <img> support (zero inline style="background-image: ...") */
+.pf1alt.sheet.actor .item-list .item .item-image {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  margin-right: var(--pf1n-space-1);
+  border-radius: var(--pf1n-radius-xs);
+  overflow: hidden;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.pf1alt.sheet.actor .item-list .item .item-image.class-icon {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+}
+
+.pf1alt.sheet.actor .item-image > .item-image-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pf1alt.sheet.actor .item-list .item :is(.item-name:hover, .item-name-ne:hover) .item-image > .item-image-img,
+.pf1alt.sheet.actor .sheet-header .race-container .race.rollable:hover > .item-image-img {
+  visibility: hidden;
+}
+
+/* Dynamic Progress Bars via CSS Custom Property (--pf1n-bar-pct) */
+.pf1alt.sheet.actor .sheet-header .xpbar {
+  width: 100%;
+  background: var(--pf1n-bg-subtle);
+  border: 1px solid var(--pf1n-border-control);
+  border-radius: var(--pf1n-radius-xs);
+}
+
+.pf1alt.sheet.actor .sheet-header .xpbar .bar[data-bar-pct] {
+  width: var(--pf1n-bar-pct, 0%);
+  background: var(--pf1n-xp-bar);
+  border: 0;
+  border-radius: var(--pf1n-radius-xs);
+}
+
+.pf1alt.sheet.actor .tab.inventory .encumbrance .encumbrance-bar[data-bar-pct] {
+  width: var(--pf1n-bar-pct, 0%);
+}
+
+/* Anchored Modifier Popover via CSS Custom Properties */
+.pf1alt.sheet.actor .pf1alt-next-summary-popover[data-anchored="true"] {
+  --pf1alt-popover-left: 16px;
+  --pf1alt-popover-top: 16px;
+  --pf1alt-popover-max-width: 320px;
+  position: fixed;
+  left: var(--pf1alt-popover-left);
+  top: var(--pf1alt-popover-top);
+  max-width: var(--pf1alt-popover-max-width);
+  z-index: 60;
+}
+
+/* Spells Tab — Horizontal Range Row & Shared-Grid .pf1n-data-list (0px column drift) */
+.pf1alt.sheet.actor .tab.spellbook .spellcasting-misc {
+  align-items: center;
+  gap: var(--pf1n-space-3);
+  padding: var(--pf1n-space-1) 0;
+}
+
+.pf1alt.sheet.actor .tab.spellbook .pf1alt-spellbook-config-link {
+  flex: 0 0 22px;
+}
+
+.pf1alt.sheet.actor .tab.spellbook .spellcasting-concentration,
+.pf1alt.sheet.actor .tab.spellbook .spellcasting-cl {
+  align-items: center;
+  gap: var(--pf1n-space-2);
+}
+
+.pf1alt.sheet.actor .tab.spellbook .pf1alt-spellcasting-asf {
+  flex: 0 0 auto;
+  gap: var(--pf1n-space-1);
+}
+
+.pf1alt.sheet.actor .tab.spellbook .spell-range {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--pf1n-space-4);
+  margin: 0 0 var(--pf1n-space-2);
+  padding: var(--pf1n-space-1) var(--pf1n-space-2);
+  border-top: 1px solid var(--pf1n-border-subtle);
+  border-bottom: 1px solid var(--pf1n-border-subtle);
+  overflow-x: auto;
+}
+
+.pf1alt.sheet.actor .tab.spellbook .pf1alt-spell-range-item {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: baseline;
+  gap: var(--pf1n-space-1);
+  white-space: nowrap;
+  font-size: var(--pf1n-fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.pf1alt.sheet.actor .tab.spellbook .pf1alt-spell-range-item label {
+  flex: 0 0 auto;
+  margin-right: 0;
+  color: var(--pf1n-ink-muted);
+  font-weight: 600;
+}
+
+.pf1alt.sheet.actor .tab.spellbook .pf1alt-conc-dc-help {
+  flex: 0 0 24px;
+  cursor: help;
+}
+
+.pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list {
+  --pf1n-cols: minmax(140px, 1fr) 6rem 6.75rem 4.75rem 4.25rem 5.5rem;
+  display: flex;
+  flex-direction: column;
+  overflow-x: auto;
+  overflow-y: visible;
+  border: 1px solid var(--pf1n-border-subtle);
+  border-radius: var(--pf1n-radius-sm);
+}
+
+.pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list.has-controls {
+  --pf1n-cols: minmax(140px, 1fr) 6rem 6.75rem 4.75rem 4.25rem 5.5rem 4.5rem;
+}
+
+.pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list > .pf1n-data-list-head,
+.pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list > .pf1n-data-list-row {
+  display: grid;
+  grid-template-columns: var(--pf1n-cols);
+  align-items: center;
+  gap: var(--pf1n-space-2);
+  min-width: 0;
+  margin: 0;
+  padding: var(--pf1n-space-1) var(--pf1n-space-2);
+}
+
+.pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list .item-name {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--pf1n-space-1);
+}
+
+.pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list .item-detail,
+.pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list .item-controls {
+  flex: none;
+  width: auto;
+  height: auto;
+  min-height: 24px;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+.pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list .item-detail.spell-uses {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list .item-detail.spell-uses .text-box {
+  flex: 0 0 1.75rem;
+  min-width: 1.75rem;
+}
+
+.pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list .item-detail.item-actions,
+.pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list .item-detail.pf1alt-spell-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pf1n-space-1);
+  overflow: visible;
+}
+
+.pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list .item-detail.spell-activation,
+.pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list .item-detail.spell-components,
+.pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list .item-detail.spell-school {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list .item-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--pf1n-space-1);
+}
+
+.pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list .pf1alt-next-meta-btn {
+  flex: 0 0 auto;
+  height: auto;
+  min-height: 1.4rem;
+  padding: 2px 6px;
+  font-size: var(--pf1n-fs-xs);
+  line-height: 1.2;
+}
+
+.pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list .item-action.roll {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Shared Utility Classes Replacing Inline style= Attributes */
+.pf1alt.sheet.actor .pf1alt-next-stacking-whisper {
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pf1n-space-2);
+  padding: var(--pf1n-space-1) var(--pf1n-space-3);
+}
+
+.pf1alt.sheet.actor .pf1alt-stat-row-short {
+  min-height: 50px;
+}
+
+.pf1alt.sheet.actor .pf1alt-attributes-body,
+.pf1alt.sheet.actor .pf1alt-combat-attacks {
+  overflow-y: auto;
+}
+
+.pf1alt.sheet.actor .pf1alt-section-heading-grow {
+  flex: 1 1 auto;
+}
+
+.pf1alt.sheet.actor .pf1alt-speed-input {
+  width: 75%;
+}
+
+.pf1alt.sheet.actor .pf1alt-size-select {
+  width: 90%;
+}
+
+.pf1alt.sheet.actor .pf1alt-trait-label {
+  margin-right: var(--pf1n-space-1);
+}
+
+.pf1alt.sheet.actor .pf1alt-combat-header-row {
+  flex: 0 0 auto;
+}
+
+.pf1alt.sheet.actor .pf1alt-next-legacy-toggle {
+  justify-content: flex-end;
+  padding: 2px var(--pf1n-space-1);
+}
+
+.pf1alt.sheet.actor .pf1alt-conditions-row {
+  flex: 0 0 auto;
+}
+
+.pf1alt.sheet.actor .pf1alt-conditions-toggle {
+  flex: 1 1 auto;
+  cursor: pointer;
+}
+
+.pf1alt.sheet.actor .pf1alt-conditions-panel {
+  flex: 0 0 auto;
+}
+
+.pf1alt.sheet.actor .pf1alt-tab-footer,
+.pf1alt.sheet.actor .pf1alt-skill-rank {
+  padding: var(--pf1n-space-1) var(--pf1n-space-2);
+}
+
+.pf1alt.sheet.actor .pf1alt-features-footer-row {
+  align-items: center;
+  gap: var(--pf1n-space-2);
+}
+
+.pf1alt.sheet.actor .pf1alt-bonus-formula-input {
+  width: 180px;
+  margin-left: var(--pf1n-space-2);
+}
+
+.pf1alt.sheet.actor .pf1alt-features-footer-right {
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--pf1n-space-2);
+}
+
+.pf1alt.sheet.actor .pf1alt-feat-count-val {
+  margin-left: var(--pf1n-space-1);
+  font-weight: 700;
+}
+
+.pf1alt.sheet.actor .pf1alt-class-card {
+  flex-wrap: wrap;
+}
+
+.pf1alt.sheet.actor .pf1alt-class-main {
+  flex: 1 1 auto;
+}
+
+.pf1alt.sheet.actor .pf1alt-class-title {
+  margin: 0;
+  font-family: var(--pf1n-font-display);
+  font-size: var(--pf1n-fs-xl);
+}
+
+.pf1alt.sheet.actor .pf1alt-class-features-toggle {
+  cursor: pointer;
+}
+
+.pf1alt.sheet.actor .pf1alt-class-features-chevron {
+  margin-left: var(--pf1n-space-1);
+  color: var(--pf1n-ink-muted);
+}
+
+.pf1alt.sheet.actor .pf1alt-class-level-box {
+  text-align: center;
+}
+
+.pf1alt.sheet.actor .pf1alt-class-level-label {
+  margin: 0;
+  flex: 0 0 auto;
+  font-size: var(--pf1n-fs-sm);
+}
+
+.pf1alt.sheet.actor .pf1alt-class-level-num {
+  margin: 0;
+  font-size: var(--pf1n-fs-xl);
+  font-weight: 700;
+}
+
+.pf1alt.sheet.actor .pf1alt-assoc-name {
+  margin-left: var(--pf1n-space-1);
+}
+
+.pf1alt.sheet.actor .pf1alt-skill-rank-row {
+  align-items: center;
+}
+
+.pf1alt.sheet.actor .pf1alt-skill-rank-input {
+  width: 180px;
+  margin: 0 var(--pf1n-space-4) 0 var(--pf1n-space-2);
+}
+
+.pf1alt.sheet.actor .pf1alt-skill-rank-summary {
+  margin: 0 var(--pf1n-space-2);
+  font-weight: 700;
+}
+
+.pf1alt.sheet.actor .pf1alt-familiar-master-row {
+  align-items: center;
+  gap: var(--pf1n-space-2);
+  margin-top: var(--pf1n-space-1);
+}
+
+.pf1alt.sheet.actor .pf1alt-skill-name-inner {
+  display: flex;
+  justify-content: space-between;
+  flex: 1 1 auto;
+}
+
+.pf1alt.sheet.actor .pf1alt-skills-footer {
+  padding: var(--pf1n-space-1) 0;
+}
+
+/* Note Editor & Settings Editor PF1e-Next Shells */
+.pf1alt-note-editor-shell {
+  padding: var(--pf1n-space-2);
+  gap: var(--pf1n-space-2);
+}
+
+.pf1alt-note-textarea {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 120px;
+  font-family: var(--pf1n-font-sans);
+  font-size: var(--pf1n-fs-sm);
+  color: var(--pf1n-ink);
+  background: var(--pf1n-bg-elevated);
+  border: 1px solid var(--pf1n-border-control);
+  border-radius: var(--pf1n-radius-sm);
+}
+
+.pf1alt-settings-editor-shell {
+  padding: var(--pf1n-space-3);
+  gap: var(--pf1n-space-2);
+}
+
+.pf1alt-settings-row {
+  margin: var(--pf1n-space-1) 0;
+  align-items: center;
+}
+
+.pf1alt-settings-actions {
+  gap: var(--pf1n-space-2);
+  margin-top: var(--pf1n-space-3);
+}
+
+.pf1alt.sheet.actor .pf1alt-next-tool {
+  min-height: 1.5rem;
+  height: auto;
+  padding: 2px var(--pf1n-space-2);
+  font-size: var(--pf1n-fs-xs);
+  line-height: 1.2;
+}
+
+/* Contrast-safe disabled states (no opacity < 1) */
+.pf1alt.sheet a.disabled,
+.pf1alt.sheet button:disabled,
+.pf1alt.sheet [aria-disabled="true"],
+.pf1alt.sheet.actor .pf1alt-next-tool:disabled,
+.pf1alt.sheet.actor .pf1alt-next-meta-btn:disabled {
+  color: var(--pf1n-disabled-ink);
+  border-color: var(--pf1n-disabled-border);
+  background: var(--pf1n-disabled-bg);
+  opacity: 1;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .pf1alt.sheet *,
+  .pf1alt.app * {
+    animation: none;
+    transition: none;
+  }
 }

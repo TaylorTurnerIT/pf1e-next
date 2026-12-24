@@ -6,7 +6,7 @@
 --}}
 <section class="tab details summary {{@root.tabs.primary.summary.cssClass}}" data-group="primary" data-tab="summary">
   {{#if pf1Next.stackingWhisper.hasNewCollisions}}
-    <div class="pf1alt-next-stacking-whisper flexrow" role="status" aria-live="polite" style="align-items: center; justify-content: space-between; gap: 8px; padding: 4px 10px;">
+    <div class="pf1alt-next-stacking-whisper flexrow" role="status" aria-live="polite">
       <span class="pf1alt-next-stacking-whisper-text">{{pf1Next.stackingWhisper.headline}}</span>
       <button type="button" class="pf1alt-next-stacking-whisper-dismiss" data-action="dismissStackingWhisper" aria-label="Dismiss stacking notice">×</button>
     </div>
@@ -62,7 +62,7 @@
             <h4 class="attribute-name box-title high">
               <span>{{localize "PF1.Health.HitPoints.Label"}}</span>
               {{#if @root.editable}}
-                <button type="button" class="pf1-next-hp-adjust-trigger" data-action="openHpAdjust" title="Tracked Damage &amp; Healing (± HP)" aria-label="Tracked Damage and Healing">± HP</button>
+                <button type="button" class="pf1-next-hp-adjust-trigger" data-action="openHpAdjust" data-tooltip="Tracked Damage &amp; Healing (± HP)" aria-label="Tracked Damage and Healing">± HP</button>
               {{/if}}
             </h4>
             <div class="attribute-value multiple">
@@ -70,9 +70,15 @@
               <span class="sep"> / </span>
               <div class="attribute">{{system.attributes.hp.max}}</div>
             </div>
-            <footer class="attribute-footer multiple">
-              <span class="text-box direct allow-relative hp-temp-input" name="system.attributes.hp.temp" data-dtype="Number">{{#if system.attributes.hp.temp}}{{system.attributes.hp.temp}}{{else}}{{localize "PF1.Health.Temp.Short"}}{{/if}}</span>
-              <span class="text-box direct allow-relative hp-nonlethal-input" name="system.attributes.hp.nonlethal" data-dtype="Number">{{#if system.attributes.hp.nonlethal}}{{system.attributes.hp.nonlethal}}{{else}}{{localize "PF1.Nonlethal"}}{{/if}}</span>
+            <footer class="attribute-footer multiple pf1alt-hp-substats">
+              <label class="pf1n-labeled-value pf1alt-hp-substat">
+                <span class="pf1n-labeled-value-label">{{localize "PF1.Health.Temp.Short"}}</span>
+                <span class="text-box direct allow-relative hp-temp-input" name="system.attributes.hp.temp" data-dtype="Number">{{#if system.attributes.hp.temp}}{{system.attributes.hp.temp}}{{else}}0{{/if}}</span>
+              </label>
+              <label class="pf1n-labeled-value pf1alt-hp-substat">
+                <span class="pf1n-labeled-value-label">{{localize "PF1.Nonlethal"}}</span>
+                <span class="text-box direct allow-relative hp-nonlethal-input" name="system.attributes.hp.nonlethal" data-dtype="Number">{{#if system.attributes.hp.nonlethal}}{{system.attributes.hp.nonlethal}}{{else}}0{{/if}}</span>
+              </label>
             </footer>
           </div>
         {{/if}}
@@ -80,13 +86,13 @@
 
       <li>
         <ul class="attributes armor-class flexrow">
-          <li class="attribute initiative {{#if (eq @root.pf1Next.inspectedStatKey "init")}}is-inspected{{/if}}" style="height: 50px" data-attribute="init" data-tooltip-extended="init">
+          <li class="attribute initiative pf1alt-stat-row-short {{#if (eq @root.pf1Next.inspectedStatKey "init")}}is-inspected{{/if}}" data-attribute="init" data-tooltip-extended="init">
             <h4 class="attribute-name box-title {{#if @root.play}}rollable{{/if}}" {{#if @root.play}}data-action="rollInit" role="button" tabindex="0"{{/if}}>{{localize "PF1.Initiative.Label"}}</h4>
             <div class="attribute-value" data-action="inspectStat" data-stat-key="init" role="button" tabindex="0">
               <span>{{numberFormat system.attributes.init.total decimals=0 sign=true}}</span>
             </div>
           </li>
-          <li class="attribute bab {{#if (eq @root.pf1Next.inspectedStatKey "bab")}}is-inspected{{/if}}" style="height: 50px" data-attribute="bab" data-tooltip-extended="bab">
+          <li class="attribute bab pf1alt-stat-row-short {{#if (eq @root.pf1Next.inspectedStatKey "bab")}}is-inspected{{/if}}" data-attribute="bab" data-tooltip-extended="bab">
             <h4 class="attribute-name box-title {{#if @root.play}}rollable{{/if}}" {{#if @root.play}}data-action="rollBAB" role="button" tabindex="0"{{/if}}>{{localize "PF1.BAB.Abbr"}}</h4>
             <div class="attribute-value" data-action="inspectStat" data-stat-key="bab" role="button" tabindex="0">
               <span>{{numberFormat system.attributes.bab.total decimals=0 sign=true}}</span>
@@ -148,7 +154,7 @@
           {{#each quickActions as |i|}}
             <li class="item flexrow" data-item-id="{{i.id}}">
               <div class="item-name flexrow {{#if @root.play}}rollable{{/if}}" {{#if @root.play}}data-action="useQuickItem" role="button" tabindex="0"{{/if}}>
-                <div class="item-image" style="background-image: url('{{i.img}}')"></div>
+                <div class="item-image"><img src="{{i.img}}" alt="" class="item-image-img" loading="lazy" /></div>
                 <h4>{{i.name}}</h4>
               </div>
               <div class="item-detail item-actions">
@@ -172,7 +178,7 @@
 
   {{!-- Click-to-Inspect PF1e-Next Modifier Popover (shown on demand when user clicks a stat) --}}
   {{#if pf1Next.modifierPopover}}
-    <div class="pf1alt-next-summary-popover"{{#if pf1Next.modifierPopoverPosition}} data-anchored="true" style="position: fixed; left: {{pf1Next.modifierPopoverPosition.left}}px; top: {{pf1Next.modifierPopoverPosition.top}}px; max-width: {{pf1Next.modifierPopoverPosition.maxWidth}}px; z-index: 60;"{{/if}}>
+    <div class="pf1alt-next-summary-popover"{{#if pf1Next.modifierPopoverPosition}} data-anchored="true" data-popover-left="{{pf1Next.modifierPopoverPosition.left}}" data-popover-top="{{pf1Next.modifierPopoverPosition.top}}" data-popover-max-width="{{pf1Next.modifierPopoverPosition.maxWidth}}"{{/if}}>
       {{> "systems/pf1-next/templates/ux-next/modifier-popover.hbs" pf1Next.modifierPopover}}
     </div>
   {{/if}}

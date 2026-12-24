@@ -4,7 +4,13 @@
 --}}
 <header class="sheet-header flexrow">
   <div class="profile">
-    <img src="{{actor.img}}" class="profile" {{#if @root.edit}}data-edit="img" data-action="editImage" role="button" tabindex="0" aria-label="Change portrait"{{/if}}>
+    <div class="pf1n-media-frame pf1n-media-frame--lg pf1alt-portrait-frame{{#if @root.edit}} is-editable{{/if}}" {{#if @root.edit}}data-edit="img" data-action="editImage" role="button" tabindex="0" aria-label="Change portrait"{{/if}}>
+      {{#if altPortrait.isPlaceholderImg}}
+        <span class="pf1n-media-monogram" aria-hidden="true">{{altPortrait.monogram}}</span>
+      {{else}}
+        <img src="{{actor.img}}" alt="{{actor.name}}" class="profile" />
+      {{/if}}
+    </div>
     {{#if (eq altSheet.headerSidebar "true")}}
       {{#if @root.editable}}
         <div class="settings">
@@ -21,7 +27,7 @@
       </h1>
 
       <div class="charlevel">
-        <div class="flexrow" style="align-items: center; gap: 4px;">
+        <div class="flexrow pf1alt-charlevel-top">
           <div class="level {{#if disableExperience}}noxp{{/if}}" data-tooltip-extended="level">
             <span>
               {{localize "PF1.Level"}} {{system.details.level.value}}
@@ -61,13 +67,13 @@
               <span class="text-box direct allow-relative no-value-cap" name="system.details.xp.value" data-dtype="Number">{{system.details.xp.value}}</span>
               <span class="max"> / {{system.details.xp.max}}</span>
             </div>
-            <div class="xpbar">
-              <span class="bar" style="width: {{system.details.xp.pct}}%"></span>
+            <div class="xpbar" role="progressbar" aria-valuenow="{{system.details.xp.pct}}" aria-valuemin="0" aria-valuemax="100">
+              <span class="bar" data-bar-pct="{{system.details.xp.pct}}"></span>
             </div>
           {{/unless}}
         {{else}}
-          <div class="flexrow">
-            <span style="flex: 0;">{{localize "PF1.CR.Abbr"}}</span>
+          <div class="flexrow pf1alt-npc-cr-row">
+            <span class="pf1alt-cr-label">{{localize "PF1.CR.Abbr"}}</span>
             <span class="text-box cr-input" name="system.details.cr.offset">{{labels.cr}}</span>
             <span>{{localize "PF1AS.ExperienceShort"}} {{system.details.xp.value}}</span>
           </div>
@@ -75,51 +81,53 @@
       </div>
     </div>
 
-    {{!-- Character Summary Fields --}}
-    <div class="flexcol">
-      <ul class="summary">
-        <li>
-          <input type="text" name="system.details.gender" value="{{system.details.gender}}" placeholder="{{localize "PF1.Gender"}}" {{disabled (not @root.edit)}} />
-        </li>
-        <li>
-          <select name="system.details.alignment" data-dtype="String" {{disabled (not @root.edit)}}>
-            {{selectOptions @root.config.alignments selected=system.details.alignment}}
-          </select>
-        </li>
-        <li>
-          <input type="text" name="system.details.deity" value="{{system.details.deity}}" placeholder="{{localize "PF1.Deity"}}" {{disabled (not @root.edit)}} />
-        </li>
-        <li>
-          <input type="text" name="system.details.age" value="{{system.details.age}}" placeholder="{{localize "PF1.Age"}}" {{disabled (not @root.edit)}} />
-        </li>
-        <li>
-          <input type="text" name="system.details.height" value="{{system.details.height}}" placeholder="{{localize "PF1.Height"}}" {{disabled (not @root.edit)}} />
-        </li>
-        <li>
-          <input type="text" name="system.details.weight" value="{{system.details.weight}}" placeholder="{{localize "PF1.Weight.Label"}}" {{disabled (not @root.edit)}} />
-        </li>
+    {{!-- Character Summary Fields: compact subtitle in Play mode, editable inputs in Edit mode --}}
+    {{#if @root.edit}}
+      <div class="flexcol">
+        <ul class="summary">
+          <li>
+            <input type="text" name="system.details.gender" value="{{system.details.gender}}" placeholder="{{localize "PF1.Gender"}}" />
+          </li>
+          <li>
+            <select name="system.details.alignment" data-dtype="String">
+              {{selectOptions @root.config.alignments selected=system.details.alignment}}
+            </select>
+          </li>
+          <li>
+            <input type="text" name="system.details.deity" value="{{system.details.deity}}" placeholder="{{localize "PF1.Deity"}}" />
+          </li>
+          <li>
+            <input type="text" name="system.details.age" value="{{system.details.age}}" placeholder="{{localize "PF1.Age"}}" />
+          </li>
+          <li>
+            <input type="text" name="system.details.height" value="{{system.details.height}}" placeholder="{{localize "PF1.Height"}}" />
+          </li>
+          <li>
+            <input type="text" name="system.details.weight" value="{{system.details.weight}}" placeholder="{{localize "PF1.Weight.Label"}}" />
+          </li>
 
-        <li class="flexrow race-container item {{#unless race}}norace{{/unless}}" {{#if race}}data-item-id="{{race._id}}"{{/if}}>
-          <div class="race item-image {{#if race}}rollable{{else}}norace{{/if}}" {{#if race}}data-action="displayItemCard" style="background-image: url({{race.img}});"{{/if}}></div>
-
-          {{#if race}}
-            <div>
-              <span style="margin-right: 10px;">{{race.name}}</span>
-              <div>
-                {{#each traits.creatureTypes.selected}}
-                  <span class="race-info tag {{cssId}}">{{label}}</span>
-                {{/each}}
-                {{#each traits.creatureSubtypes.selected}}
-                  <span class="race-info tag {{cssId}}">{{label}}</span>
-                {{/each}}
-              </div>
+          <li class="flexrow race-container item {{#unless race}}norace{{/unless}}" {{#if race}}data-item-id="{{race._id}}"{{/if}}>
+            <div class="race item-image {{#if race}}rollable{{else}}norace{{/if}}" {{#if race}}data-action="displayItemCard"{{/if}}>
+              {{#if race.img}}<img src="{{race.img}}" alt="" class="item-image-img" loading="lazy" />{{/if}}
             </div>
-          {{else}}
-            <div>{{localize "PF1.Race"}}</div>
-          {{/if}}
 
-          <div class="item-controls flexrow" style="flex: 0 40px;">
-            {{#if @root.edit}}
+            {{#if race}}
+              <div class="pf1alt-race-info">
+                <span class="pf1alt-race-name">{{race.name}}</span>
+                <div class="pf1alt-race-tags">
+                  {{#each traits.creatureTypes.selected}}
+                    <span class="race-info tag {{cssId}}">{{label}}</span>
+                  {{/each}}
+                  {{#each traits.creatureSubtypes.selected}}
+                    <span class="race-info tag {{cssId}}">{{label}}</span>
+                  {{/each}}
+                </div>
+              </div>
+            {{else}}
+              <div>{{localize "PF1.Race"}}</div>
+            {{/if}}
+
+            <div class="item-controls flexrow pf1alt-race-controls">
               {{#unless race}}
                 <a class="item-control item-create" data-action="createItem" data-create="misc.race" data-tooltip="{{localize "PF1.Create.Item.Verb"}}">
                   <i class="fa-solid fa-plus"></i>
@@ -136,15 +144,37 @@
                   <i class="fa-solid fa-trash"></i>
                 </a>
               {{/if}}
-            {{/if}}
-          </div>
-        </li>
+            </div>
+          </li>
 
-        <li data-tooltip-extended="speed.land">
-          <span style="margin-left: 4px">{{convertDistance system.movement.land.total}}{{units.distance.tactical}} {{localize "PF1.Movement.Mode.land"}}</span>
-        </li>
-      </ul>
-    </div>
+          <li data-tooltip-extended="speed.land">
+            <span class="pf1alt-land-speed">{{convertDistance system.movement.land.total}}{{units.distance.tactical}} {{localize "PF1.Movement.Mode.land"}}</span>
+          </li>
+        </ul>
+      </div>
+    {{else}}
+      <div class="pf1alt-header-meta-line">
+        {{#if altHeaderMetaText}}
+          <span class="pf1alt-header-meta-text">{{altHeaderMetaText}}</span>
+        {{/if}}
+        {{#if race}}
+          {{#if altHeaderMetaText}}<span class="pf1alt-header-meta-sep" aria-hidden="true">·</span>{{/if}}
+          <span class="pf1alt-header-race-link rollable item" data-item-id="{{race._id}}" data-action="displayItemCard" role="button" tabindex="0">{{race.name}}</span>
+          {{#each traits.creatureTypes.selected}}
+            <span class="race-info tag {{cssId}}">{{label}}</span>
+          {{/each}}
+          {{#each traits.creatureSubtypes.selected}}
+            <span class="race-info tag {{cssId}}">{{label}}</span>
+          {{/each}}
+        {{/if}}
+        {{#if altHeaderMetaText}}
+          <span class="pf1alt-header-meta-sep" aria-hidden="true">·</span>
+        {{else if race}}
+          <span class="pf1alt-header-meta-sep" aria-hidden="true">·</span>
+        {{/if}}
+        <span class="pf1alt-land-speed" data-tooltip-extended="speed.land">{{convertDistance system.movement.land.total}}{{units.distance.tactical}} {{localize "PF1.Movement.Mode.land"}}</span>
+      </div>
+    {{/if}}
   </div>
 
   <div class="summary-classes">

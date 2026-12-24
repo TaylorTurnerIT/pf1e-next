@@ -7,7 +7,7 @@
   {{#each skillset as |skill|}}
     <li class="skill flexrow{{#if skill.subskills}} arbitrary{{/if}}{{#if skill.isSubskill}} sub-skill{{/if}}{{#if skill.untrained}} untrained{{/if}} draggable" data-skill="{{skill.fullIdentifier}}" data-item-id="{{skill.itemId}}">
       <div class="skill-name" data-tooltip-extended="skill.{{skill.fullIdentifier}}">
-        <div style="display: flex; justify-content: space-between; flex: 1;">
+        <div class="pf1alt-skill-name-inner">
           {{#if skill.reference}}
             <a class="compendium-entry" data-action="journal" data-uuid="{{skill.reference}}">
               <i class="fa-solid fa-book compendium-icon"></i>
@@ -76,7 +76,7 @@
     </li>
   {{/each}}
 
-  <div class="controls skills" style="padding: 4px 0;">
+  <div class="controls skills pf1alt-skills-footer">
     {{#if @root.edit}}
       <a class="control skill-create" data-action="createSkill" data-set="{{skillGroup}}" data-tooltip="PF1.Skill.Add">
         <i class="fa-solid fa-plus"></i> {{localize "PF1AS.Skill.AddSkill"}}

@@ -61,6 +61,7 @@ function isRelevantTokenUpdate(changes) {
 export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2) {
   #strikeId;
   #strikeLabel;
+  #strikeAvailable = true;
   #mode;
   #attackIndex;
   #activeStances;
@@ -91,7 +92,8 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
 
     const bundle = buildPipelineBundleFromActor(this.actor, this.#activeStances, this.#gripOverrides, this.#stanceSuboptions);
     const strike = this.#findStrike(bundle.unifiedStrikes);
-    this.#strikeLabel = strike?.label ?? "Strike";
+    this.#strikeAvailable = Boolean(strike);
+    this.#strikeLabel = strike?.label ?? "Weapon Unavailable";
     this.#tactical = evaluateLiveTacticalSituation({
       actor: this.actor,
       strike,
@@ -101,7 +103,7 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
   }
 
   static DEFAULT_OPTIONS = {
-    classes: ["pf1n-app", "pf1alt-attack-dialog-window", ALT_SHEET_DEFAULT_THEME],
+    classes: ["pf1n-app", "is-shell-managed", "pf1alt-attack-dialog-window", ALT_SHEET_DEFAULT_THEME],
     window: {
       title: "Attack Options",
       resizable: true,
@@ -129,6 +131,7 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
   };
 
   get title() {
+    if (!this.#strikeAvailable) return "Attack — Weapon Unavailable";
     let modeSuffix = "Attack";
     if (this.#mode === "full") modeSuffix = "Full Attack";
     else if (this.#mode === "maneuver") modeSuffix = "Combat Maneuver";
@@ -330,7 +333,8 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
   async _prepareContext() {
     const bundle = buildPipelineBundleFromActor(this.actor, this.#activeStances, this.#gripOverrides, this.#stanceSuboptions);
     const strike = this.#findStrike(bundle.unifiedStrikes);
-    if (strike) this.#strikeLabel = strike.label;
+    this.#strikeAvailable = Boolean(strike);
+    this.#strikeLabel = strike ? strike.label : "Weapon Unavailable";
 
     const dockVm = buildRollOptionsDockViewModel(bundle.preparedActor, bundle.ownedStanceItems, bundle.rulesetVariant, {
       activeToggles: Object.fromEntries(
@@ -436,9 +440,22 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       : (preview.fittedAttackCount ?? preview.previewChips.length);
     const isFull = this.#mode === "full" && effectiveAttackCount > 1;
     let modeLabel = "Single Attack";
-    if (this.#mode === "maneuver") modeLabel = "Combat Maneuver";
+    if (!strike) modeLabel = "Weapon Unavailable";
+    else if (this.#mode === "maneuver") modeLabel = "Combat Maneuver";
     else if (isFull) modeLabel = "Full Attack";
     else if (this.#attackIndex > 0) modeLabel = `Iterative Attack #${this.#attackIndex + 1}`;
+
+    const strikeWords = String(strike?.label ?? "")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+    let strikeMonogram = "NA";
+    if (strikeWords.length >= 2) {
+      strikeMonogram = `${strikeWords[0].charAt(0)}${strikeWords[1].charAt(0)}`.toUpperCase();
+    }
+    else if (strikeWords.length === 1) {
+      strikeMonogram = strikeWords[0].slice(0, 2).toUpperCase();
+    }
 
     const blockedByMeleeReach = Boolean(this.#tactical.noMeleeEnemyInReach && !this.#formState.manualRangeOverride);
     const blockedByAmmo = Boolean(preview.ammoBlocked);
@@ -485,6 +502,7 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       confirmButtonLabel,
       reachOrRangeLabel,
       strike,
+      strikeMonogram,
       strikeAvailable: Boolean(strike),
       canRoll: Boolean(strike) && isOwner && !this.#rolling && !blockedByMeleeReach && !blockedByAmmo,
       isOwner,

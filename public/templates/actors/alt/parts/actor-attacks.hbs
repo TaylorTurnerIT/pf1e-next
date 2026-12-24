@@ -6,13 +6,13 @@
 --}}
 <section class="tab attacks combat flexcol {{@root.tabs.primary.combat.cssClass}}" data-group="primary" data-tab="combat">
   {{#if pf1Next.stackingWhisper.hasNewCollisions}}
-    <div class="pf1alt-next-stacking-whisper flexrow" role="status" aria-live="polite" style="align-items: center; justify-content: space-between; gap: 8px; padding: 4px 10px;">
+    <div class="pf1alt-next-stacking-whisper flexrow" role="status" aria-live="polite">
       <span class="pf1alt-next-stacking-whisper-text">{{pf1Next.stackingWhisper.headline}}</span>
       <button type="button" class="pf1alt-next-stacking-whisper-dismiss" data-action="dismissStackingWhisper" aria-label="Dismiss stacking notice">×</button>
     </div>
   {{/if}}
   {{!-- Row 1: Armor Class | Saving Throws --}}
-  <ul class="attributes armor-class flexrow" style="flex: none">
+  <ul class="attributes armor-class flexrow pf1alt-combat-header-row">
     <li>
       <h3 class="block-header">{{localize "PF1.AC.Label"}}
         <a class="note-editor small" data-action="openAltNoteEditor" data-for="system.attributes.acNotes" data-title="{{localize "PF1.ACNotes"}}" role="button" tabindex="0" aria-label="{{localize "PF1.ACNotes"}}"><i class="fa-solid fa-edit"></i></a>
@@ -24,7 +24,7 @@
       </h3>
     </li>
   </ul>
-  <ul class="attributes armor-class flexrow" style="flex: none">
+  <ul class="attributes armor-class flexrow pf1alt-combat-header-row">
     {{#each altAc as |entry id|}}
       <li class="attribute armor-class {{#if (eq @root.pf1Next.inspectedStatKey (concat "ac." id))}}is-inspected{{/if}}" data-armorclass="{{id}}" data-action="inspectStat" data-stat-key="ac.{{id}}" role="button" tabindex="0" data-tooltip-extended="ac.{{id}}">
         <h4 class="attribute-name box-title">{{entry.labelShort}}</h4>
@@ -107,7 +107,7 @@
 
   {{!-- Click-to-Inspect PF1e-Next Modifier Popover on Combat Tab --}}
   {{#if pf1Next.modifierPopover}}
-    <div class="pf1alt-next-summary-popover"{{#if pf1Next.modifierPopoverPosition}} data-anchored="true" style="position: fixed; left: {{pf1Next.modifierPopoverPosition.left}}px; top: {{pf1Next.modifierPopoverPosition.top}}px; max-width: {{pf1Next.modifierPopoverPosition.maxWidth}}px; z-index: 60;"{{/if}}>
+    <div class="pf1alt-next-summary-popover"{{#if pf1Next.modifierPopoverPosition}} data-anchored="true" data-popover-left="{{pf1Next.modifierPopoverPosition.left}}" data-popover-top="{{pf1Next.modifierPopoverPosition.top}}" data-popover-max-width="{{pf1Next.modifierPopoverPosition.maxWidth}}"{{/if}}>
       {{> "systems/pf1-next/templates/ux-next/modifier-popover.hbs" pf1Next.modifierPopover}}
     </div>
   {{/if}}
@@ -125,7 +125,7 @@
   {{/if}}
 
   {{#if (or pf1Next.legacyWeaponsHiddenCount pf1Next.showLegacyWeapons)}}
-    <div class="pf1alt-next-legacy-toggle flexrow" style="justify-content: flex-end; padding: 2px 4px;">
+    <div class="pf1alt-next-legacy-toggle flexrow">
       <button type="button" class="pf1alt-next-tool" data-action="toggleShowLegacyWeapons" aria-pressed="{{#if pf1Next.showLegacyWeapons}}true{{else}}false{{/if}}">
         {{#if pf1Next.showLegacyWeapons}}Hide redundant legacy weapons{{else}}Show hidden legacy weapons ({{pf1Next.legacyWeaponsHiddenCount}}){{/if}}
       </button>
@@ -135,7 +135,7 @@
   {{!-- Alt-Sheet Attack Filters & Full Attack Groups --}}
   {{> "systems/pf1-next/templates/actors/parts/actor-item-nav-filters.hbs" category="attacks" sections=attacks noEmpty=attacks.noEmpty}}
 
-  <div class="combat-attacks" style="overflow-y: auto;">
+  <div class="combat-attacks pf1alt-combat-attacks">
     <section class="attacks-body item-groups-list">
       {{#each attacks as |section sid|}}
         {{#unless section._hidden}}
@@ -162,7 +162,7 @@
               {{#each section.items as |item|}}
                 <li class="item flexrow draggable" data-item-id="{{item.id}}">
                   <div class="item-name flexrow rollable" data-action="toggleItemSummary">
-                    <div class="item-image" data-action="displayItemCard" style="background-image: url('{{item.img}}')" data-tooltip="PF1.DisplayInChat"></div>
+                    <div class="item-image" data-action="displayItemCard" data-tooltip="PF1.DisplayInChat"><img src="{{item.img}}" alt="" class="item-image-img" loading="lazy" /></div>
                     <h4 class="item-name-text">
                       {{item.name}}
                       {{#if item.isBroken}}<i class="fa-solid fa-heart-crack"></i>{{/if}}

@@ -1,22 +1,68 @@
-<section class="form-body flexcol" data-tooltip-class="pf1">
-  <div class="options">
-    <label class="checkbox">
-      <input type="checkbox" name="restoreHealth" checked> {{localize "PF1.Rest.Options.RestoreHealth"}}
-    </label>
+<div class="pf1n-app-shell">
+  <section class="form-body pf1n-app-body" data-tooltip-class="pf1">
+    <div class="options">
+      <label class="checkbox">
+        <input type="checkbox" name="restoreHealth"{{#if restoreHealth}} checked{{/if}}>
+        <span>{{localize "PF1.Rest.Options.RestoreHealth"}}</span>
+      </label>
 
-    <label class="checkbox">
-      <input type="checkbox" name="restoreDailyUses" checked> {{localize "PF1.Rest.Options.DailyUses"}}
-    </label>
+      <label class="checkbox">
+        <input type="checkbox" name="restoreDailyUses"{{#if restoreDailyUses}} checked{{/if}}>
+        <span>{{localize "PF1.Rest.Options.DailyUses"}}</span>
+      </label>
 
-    <label class="checkbox">
-      <input type="checkbox" name="longTermCare"> {{localize "PF1.Rest.Options.LongTermCare"}}
-    </label>
-  </div>
-
-  <div class="form-group">
-    <label>{{localize "PF1.Duration"}}</label>
-    <div class="form-fields">
-      <input type="number" name="hours" value="8" min="0" step="1" placeholder="0"> {{localize "PF1.Time.Period.hour.Label"}}
+      <label class="checkbox">
+        <input type="checkbox" name="longTermCare"{{#if longTermCare}} checked{{/if}}>
+        <span>{{localize "PF1.Rest.Options.LongTermCare"}}</span>
+      </label>
     </div>
-  </div>
-</section>
+
+    <div class="form-group pf1n-rest-duration">
+      <label for="{{durationInputId}}">{{localize "PF1.Duration"}}</label>
+      <div class="form-fields">
+        <input
+          id="{{durationInputId}}"
+          type="number"
+          name="hours"
+          class="pf1n-input--num-sm"
+          value="{{smartRest.hours}}"
+          min="0"
+          step="1"
+          placeholder="0"
+        >
+        <span class="pf1n-rest-duration-unit">{{localize "PF1.Time.Period.hour.Label"}}</span>
+      </div>
+    </div>
+
+    <div class="pf1-next-smart-rest" data-pf1-next-smart-rest="true">
+      <div class="options">
+        <label
+          class="checkbox{{#if keepDisabled}} is-disabled{{/if}}"
+          data-smart-rest-keep-row="true"{{#if keepDisabledReason}} data-tooltip="{{keepDisabledReason}}"{{/if}}
+        >
+          <input
+            type="checkbox"
+            name="keepYesterdaysPreparations"{{#if keepYesterdaysPreparations}} checked{{/if}}{{#if keepDisabled}} disabled{{/if}}
+          >
+          <span data-smart-rest-keep-label="true">{{keepLabel}}</span>
+        </label>
+      </div>
+
+      <p class="hint" data-smart-rest-keep-hint="true"{{#unless keepDisabledReason}} hidden{{/unless}}>{{keepDisabledReason}}</p>
+
+      <p class="hint" data-smart-rest-expiring="true"{{#unless hasExpiringBuffs}} hidden{{/unless}}>{{expiringBuffsText}}</p>
+
+      <p class="hint" data-smart-rest-non-recoverable="true"{{#unless hasNonRecoverableNotes}} hidden{{/unless}}>{{nonRecoverableText}}</p>
+    </div>
+  </section>
+
+  <footer class="form-footer pf1n-app-footer">
+    <button type="button" class="pf1n-btn pf1n-btn--ghost" data-action="cancel">
+      {{localize "PF1.Cancel"}}
+    </button>
+    <button type="submit" class="pf1n-btn pf1n-btn--primary pf1n-rest-submit">
+      <i class="fa-solid fa-bed" inert></i>
+      <span>{{localize "PF1.Rest.Verb"}}</span>
+    </button>
+  </footer>
+</div>

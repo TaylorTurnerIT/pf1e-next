@@ -23,7 +23,7 @@ export class AltSettingsEditorPF extends HandlebarsApplicationMixin(ApplicationV
   }
 
   static DEFAULT_OPTIONS = {
-    classes: ["pf1alt", "app", "settings-editor", ALT_SHEET_DEFAULT_THEME],
+    classes: ["pf1n-app", "settings-editor", ALT_SHEET_DEFAULT_THEME],
     tag: "form",
     window: {
       title: "PF1AS.Config.SheetSettings",
