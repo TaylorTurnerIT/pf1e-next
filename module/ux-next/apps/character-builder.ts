@@ -2177,6 +2177,7 @@ export interface CharacterBuilderContext {
   readonly canGoNext: boolean;
   readonly canFinalize: boolean;
   readonly blockingReasons: readonly string[];
+  readonly blockingReasonsDisplay: readonly string[];
   readonly hasBlockingReasons: boolean;
   readonly lastFeedback: BuilderFeedbackMessage | null;
 
@@ -3537,6 +3538,117 @@ function formatPrestigePrereqsSummary(spec: PrestigeClassSpec): string {
     if (skParts.length > 0) parts.push(`Skills: ${skParts.join(", ")}`);
   }
   return parts.length > 0 ? parts.join(" · ") : "No entry prerequisites listed";
+}
+
+function formatSpellLevelLabel(level: number): string {
+  return level <= 0 ? "none" : `${formatOrdinal(level)}-level`;
+}
+
+function formatPrestigeIssueCode(code: string): string {
+  const trimmed = code.trim();
+  let match: RegExpMatchArray | null;
+
+  if ((match = trimmed.match(/^(arcane|divine)_spell_level_below_min:(-?\d+)<(-?\d+)$/))) {
+    const [, tradition, actualRaw, minRaw] = match;
+    return `Requires ${formatOrdinal(Number(minRaw))}-level ${tradition} spells (current: ${formatSpellLevelLabel(Number(actualRaw))})`;
+  }
+  if ((match = trimmed.match(/^spell_level_below_min:(-?\d+)<(-?\d+)$/))) {
+    const [, actualRaw, minRaw] = match;
+    return `Requires ${formatOrdinal(Number(minRaw))}-level spells (current: ${formatSpellLevelLabel(Number(actualRaw))})`;
+  }
+  if ((match = trimmed.match(/^bab_below_min:(-?\d+)<(-?\d+)$/))) {
+    const [, actualRaw, minRaw] = match;
+    return `Requires BAB +${minRaw} (current: +${actualRaw})`;
+  }
+  if ((match = trimmed.match(/^alignment_fails:([^:]+):(.+)$/))) {
+    const [, currentAlign, constraint] = match;
+    return `Requires ${constraint!.replace(/_/g, " ")} alignment (current: ${currentAlign!.toUpperCase()})`;
+  }
+  if ((match = trimmed.match(/^missing_feat:(.+)$/))) {
+    return `Requires feat: ${humanizeSlug(match[1]!)}`;
+  }
+  if ((match = trimmed.match(/^missing_knowledge_skill_ranks:([^:]+):(\d+)$/))) {
+    const [, slot, minRanks] = match;
+    const label = slot === "knowledge_any_2" ? "a second Knowledge skill" : "a Knowledge skill";
+    return `Requires ${minRanks} ranks in ${label}`;
+  }
+  if ((match = trimmed.match(/^skill_below_min:([^:]+):(-?\d+)<(-?\d+)$/))) {
+    const [, skill, actualRaw, minRaw] = match;
+    return `Requires ${minRaw} ranks in ${humanizeSlug(skill!)} (current: ${actualRaw})`;
+  }
+  if (trimmed === "requires_spontaneous_arcane_casting") {
+    return "Requires spontaneous arcane spellcasting";
+  }
+  if ((match = trimmed.match(/^sneak_attack_below_min:(-?\d+)<(-?\d+)$/))) {
+    const [, actualRaw, minRaw] = match;
+    const actual = Number(actualRaw);
+    const currentLabel = actual <= 0 ? "none" : `+${actual}d6`;
+    return `Requires Sneak Attack +${minRaw}d6 (current: ${currentLabel})`;
+  }
+  if ((match = trimmed.match(/^invalid_prestige_level:(-?\d+)$/))) {
+    return `Prestige class level must be between 1 and 10 (current: ${match[1]})`;
+  }
+  if ((match = trimmed.match(/^unknown_prestige_class:(.+)$/))) {
+    return `Unknown prestige class: ${humanizeSlug(match[1]!)}`;
+  }
+  if ((match = trimmed.match(/^single_target_prestige_requires_exactly_1_class:got_(\d+)$/))) {
+    const count = Number(match[1]);
+    return count === 0
+      ? "Select 1 base spellcasting class to advance"
+      : `Select exactly 1 base spellcasting class to advance (selected: ${count})`;
+  }
+  if ((match = trimmed.match(/^dual_prestige_requires_1_arcane_and_1_divine:got_(\d+)a_(\d+)d$/))) {
+    return `Select 1 arcane and 1 divine spellcasting class (selected: ${match[1]} arcane, ${match[2]} divine)`;
+  }
+  if ((match = trimmed.match(/^dual_prestige_requires_1_arcane_and_1_divine:got_(\d+)$/))) {
+    const count = Number(match[1]);
+    return count === 0
+      ? "Select 2 distinct spellcasting classes (1 arcane and 1 divine)"
+      : `Select 2 distinct spellcasting classes: 1 arcane and 1 divine (selected: ${count})`;
+  }
+  if (trimmed === "duplicate_bound_target_class") {
+    return "Select distinct spellcasting classes";
+  }
+  if ((match = trimmed.match(/^invalid_target_class:(.+)$/))) {
+    return `Invalid casting target class: ${match[1]}`;
+  }
+  if ((match = trimmed.match(/^non_casting_prestige_cannot_advance:(.+)$/))) {
+    return "This prestige class does not advance spellcasting";
+  }
+  if ((match = trimmed.match(/^bound_target_not_owned_casting_class:(.+)$/))) {
+    return `Selected casting target is not an active spellcasting class: ${humanizeSlug(match[1]!)}`;
+  }
+  if ((match = trimmed.match(/^dual_prestige_rejects_tradition:([^:]+):(.+)$/))) {
+    return `${humanizeSlug(match[1]!)} (${match[2]}) cannot be advanced by this prestige class`;
+  }
+  if ((match = trimmed.match(/^prestige_requires_(arcane|divine)_target:([^:]+):(.+)$/))) {
+    const [, required, slug, actualTradition] = match;
+    return `Select ${required === "arcane" ? "an arcane" : "a divine"} spellcasting class (${humanizeSlug(slug!)} is ${actualTradition})`;
+  }
+  if ((match = trimmed.match(/^negative_prestigious_spellcaster_count:(-?\d+)$/))) {
+    return "Prestigious Spellcaster count cannot be negative";
+  }
+  if ((match = trimmed.match(/^prestigious_spellcaster_invalid_for_non_caster:(.+)$/))) {
+    return "Prestigious Spellcaster requires a spellcasting prestige class";
+  }
+  if ((match = trimmed.match(/^prestigious_spellcaster_requires_matching_favored_prestige_class:.+$/))) {
+    return "Prestigious Spellcaster requires Favored Prestige Class to match this class";
+  }
+  if ((match = trimmed.match(/^prestigious_spellcaster_exceeds_dead_levels:(-?\d+)>(-?\d+)$/))) {
+    return `Prestigious Spellcaster count (${match[1]}) exceeds dead spellcasting levels taken (${match[2]})`;
+  }
+  return trimmed;
+}
+
+export function formatPrestigeReasonForDisplay(reason: string): string {
+  const trimmed = reason.trim();
+  const wrapped = trimmed.match(/^(.+?) (?:prerequisite not met|casting target issue): (.+)$/);
+  if (wrapped) {
+    const className = wrapped[1]!;
+    const rawCode = wrapped[2]!;
+    return `${className} — ${formatPrestigeIssueCode(rawCode)}`;
+  }
+  return formatPrestigeIssueCode(trimmed);
 }
 
 function buildPrestigeAdvancementSummary(spec: PrestigeClassSpec, totalAdv: number, takenLvl: number): string {
@@ -6332,6 +6444,9 @@ export function prepareCharacterBuilderContext(
   };
 
   const dedupedBlockingReasons = [...new Set(blockingReasons)];
+  const blockingReasonsDisplay = dedupedBlockingReasons.map((reason) =>
+    formatPrestigeReasonForDisplay(reason),
+  );
   const dedupedWarnings = [...new Set(warnings)];
 
   // Step rail state
@@ -6375,6 +6490,7 @@ export function prepareCharacterBuilderContext(
       !(state.activeStep === "class-archetypes" && archInfo.allConflicts.length > 0),
     canFinalize: dedupedBlockingReasons.length === 0,
     blockingReasons: dedupedBlockingReasons,
+    blockingReasonsDisplay,
     hasBlockingReasons: dedupedBlockingReasons.length > 0,
     lastFeedback: state.lastFeedback,
 

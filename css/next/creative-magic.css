@@ -407,3 +407,55 @@
     transition: none;
   }
 }
+
+/* ApplicationV2 Disbelief Tracker shell: clean slate background, no duplicate inner close button */
+.pf1alt-disbelief-window .window-content,
+.pf1-next-disbelief-tracker-app .window-content {
+  padding: 0;
+  background: var(--pf1n-bg-surface);
+  border: 0;
+}
+
+.pf1alt-disbelief-window .pf1-next-disbelief-tracker,
+.pf1-next-disbelief-tracker-app .pf1-next-disbelief-tracker {
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--pf1n-bg-surface);
+}
+
+.pf1alt-disbelief-window .pf1-next-dt-close,
+.pf1-next-disbelief-tracker-app .pf1-next-dt-close {
+  display: none;
+}
+
+.pf1alt-disbelief-window .pf1-next-dt-roll-btn,
+.pf1alt-disbelief-window .pf1-next-dt-chip,
+.pf1alt-disbelief-window .pf1-next-dt-batch-btn,
+.pf1-next-disbelief-tracker-app .pf1-next-dt-roll-btn,
+.pf1-next-disbelief-tracker-app .pf1-next-dt-chip,
+.pf1-next-disbelief-tracker-app .pf1-next-dt-batch-btn {
+  width: auto;
+  height: auto;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* Metamagic Drawer: prevent Foundry v14 full-width button cascade on Recall / Apply Rod / Footer */
+.pf1-next-metamagic-drawer .pf1-next-mm-item-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pf1-next-metamagic-drawer .pf1-next-mm-item-row > button,
+.pf1-next-metamagic-drawer .pf1-next-mm-item-actions .pf1-next-btn,
+.pf1-next-metamagic-drawer .pf1-next-drawer-footer .pf1-next-btn,
+.pf1-next-metamagic-drawer [data-action="recallSpell"],
+.pf1-next-metamagic-drawer [data-action="applyMetamagicRod"] {
+  width: auto;
+  height: auto;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}

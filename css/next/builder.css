@@ -33,8 +33,8 @@
 
     --pf1b-green: var(--pf1n-green, #53c987);
     --pf1b-green-surface: var(--pf1n-green-surface, rgba(83, 201, 135, 0.15));
-    --pf1b-amber: var(--pf1n-slate-info, #7ab8d9);
-    --pf1b-amber-surface: var(--pf1n-slate-info-surface, rgba(122, 184, 217, 0.16));
+    --pf1b-amber: var(--pf1n-amber);
+    --pf1b-amber-surface: var(--pf1n-amber-surface);
     --pf1b-red: var(--pf1n-red, #ec7070);
     --pf1b-red-surface: var(--pf1n-red-surface, rgba(236, 112, 112, 0.16));
     --pf1b-blue: var(--pf1n-blue, #6cb8f8);
@@ -72,8 +72,8 @@
 
     --pf1b-green: var(--pf1n-green, #1e7348);
     --pf1b-green-surface: var(--pf1n-green-surface, rgba(30, 115, 72, 0.11));
-    --pf1b-amber: var(--pf1n-slate-info, #3a6b8c);
-    --pf1b-amber-surface: var(--pf1n-slate-info-surface, rgba(58, 107, 140, 0.13));
+    --pf1b-amber: var(--pf1n-amber);
+    --pf1b-amber-surface: var(--pf1n-amber-surface);
     --pf1b-red: var(--pf1n-red, #a62a2a);
     --pf1b-red-surface: var(--pf1n-red-surface, rgba(166, 42, 42, 0.11));
     --pf1b-blue: var(--pf1n-blue, #23629e);
@@ -101,6 +101,15 @@
     font-variant-numeric: tabular-nums;
     line-height: 1.45;
     overflow: hidden;
+    /* Neutralize Foundry v14 global button red shadow/focus tokens inside Builder */
+    --color-shadow-primary: var(--pf1b-accent, var(--pf1n-accent));
+    --button-background-color: var(--pf1b-bg-subtle, var(--pf1n-bg-subtle));
+    --button-text-color: var(--pf1b-ink, var(--pf1n-ink));
+    --button-border-color: var(--pf1b-border-strong, var(--pf1n-border-strong));
+    --button-hover-background-color: var(--pf1b-bg-hover, var(--pf1n-bg-hover));
+    --button-hover-text-color: var(--pf1b-ink, var(--pf1n-ink));
+    --button-hover-border-color: var(--pf1b-accent-border, var(--pf1n-accent-border));
+    --button-focus-outline-color: var(--pf1b-accent, var(--pf1n-accent));
   }
 
   /* Header */
@@ -149,19 +158,31 @@
 
   .pf1b-segmented {
     display: inline-flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
     padding: 2px;
     border: 1px solid var(--pf1b-border-strong, var(--pf1n-border-strong));
     border-radius: var(--pf1n-radius-md, 7px);
     background: var(--pf1b-bg-subtle, var(--pf1n-bg-subtle));
   }
 
-  .pf1b-seg-btn {
+  :scope button.pf1b-seg-btn,
+  :scope button.pf1b-ruleset-btn {
+    width: auto;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    margin: 0;
+    box-shadow: none;
     min-height: 1.65rem;
     padding: 0.15rem 0.65rem;
     border: 0;
     border-radius: var(--pf1n-radius-sm, 4px);
     background: transparent;
     color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    --button-background-color: transparent;
+    --button-text-color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    --button-border-color: transparent;
+    --button-focus-outline-color: var(--pf1b-accent, var(--pf1n-accent));
     font: inherit;
     font-size: 0.75rem;
     font-weight: 600;
@@ -169,26 +190,34 @@
     transition: background-color var(--pf1n-transition-fast, 120ms ease), color var(--pf1n-transition-fast, 120ms ease);
   }
 
-  .pf1b-seg-btn.is-active {
-    background: var(--pf1b-accent-surface, var(--pf1n-gold-surface));
+  :scope button.pf1b-seg-btn.is-active,
+  :scope button.pf1b-ruleset-btn.is-active {
+    background: var(--pf1b-accent-surface, var(--pf1n-accent-surface));
     color: var(--pf1b-ink, var(--pf1n-ink));
+    --button-background-color: var(--pf1b-accent-surface, var(--pf1n-accent-surface));
+    --button-text-color: var(--pf1b-ink, var(--pf1n-ink));
+    box-shadow: none;
   }
 
-  .pf1b-close-btn {
+  :scope button.pf1b-close-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex: 0 0 auto;
     width: 1.85rem;
     height: 1.85rem;
+    margin: 0;
+    padding: 0;
     border: 0;
     border-radius: var(--pf1n-radius-sm, 4px);
     background: transparent;
     color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    box-shadow: none;
     cursor: pointer;
     transition: background-color var(--pf1n-transition-fast, 120ms ease), color var(--pf1n-transition-fast, 120ms ease);
   }
 
-  .pf1b-close-btn:hover {
+  :scope button.pf1b-close-btn:hover {
     background: var(--pf1b-bg-hover, var(--pf1n-bg-hover));
     color: var(--pf1b-ink, var(--pf1n-ink));
   }
@@ -209,16 +238,22 @@
     list-style: none;
   }
 
-  .pf1b-step-btn {
+  :scope button.pf1b-step-btn {
     display: flex;
     align-items: center;
     gap: 0.45rem;
     width: 100%;
+    margin: 0;
     padding: 0.45rem 0.6rem;
     border: 1px solid var(--pf1b-border, var(--pf1n-border-subtle));
     border-radius: var(--pf1n-radius-md, 7px);
     background: var(--pf1b-bg-surface, var(--pf1n-bg-surface));
     color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    box-shadow: none;
+    --button-border-color: var(--pf1b-border, var(--pf1n-border-subtle));
+    --button-background-color: var(--pf1b-bg-surface, var(--pf1n-bg-surface));
+    --button-text-color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    --button-focus-outline-color: var(--pf1b-accent, var(--pf1n-accent));
     font: inherit;
     font-size: 0.75rem;
     font-weight: 500;
@@ -230,20 +265,26 @@
       color var(--pf1n-transition-fast, 120ms ease);
   }
 
-  .pf1b-step-btn:hover {
+  :scope button.pf1b-step-btn:hover {
     background: var(--pf1b-bg-hover, var(--pf1n-bg-hover));
     color: var(--pf1b-ink, var(--pf1n-ink));
+    box-shadow: none;
   }
 
-  .pf1b-step-btn.is-active {
-    border-color: var(--pf1b-accent-border, var(--pf1n-gold-border));
-    background: var(--pf1b-accent-surface, var(--pf1n-gold-surface));
+  :scope button.pf1b-step-btn.is-active {
+    border-color: var(--pf1b-accent-border, var(--pf1n-accent-border));
+    background: var(--pf1b-accent-surface, var(--pf1n-accent-surface));
     color: var(--pf1b-ink, var(--pf1n-ink));
     font-weight: 600;
+    box-shadow: 0 0 0 1px var(--pf1b-accent-border, var(--pf1n-accent-border));
+    --button-border-color: var(--pf1b-accent-border, var(--pf1n-accent-border));
+    --button-background-color: var(--pf1b-accent-surface, var(--pf1n-accent-surface));
+    --button-text-color: var(--pf1b-ink, var(--pf1n-ink));
   }
 
-  .pf1b-step-btn.has-warning {
+  :scope button.pf1b-step-btn.has-warning:not(.is-active) {
     border-color: var(--pf1b-red, var(--pf1n-red));
+    --button-border-color: var(--pf1b-red, var(--pf1n-red));
   }
 
   .pf1b-step-num {
@@ -375,18 +416,27 @@
     gap: 0.35rem;
   }
 
-  .pf1b-pill,
-  .pf1b-spell-pill {
+  :scope button.pf1b-pill,
+  :scope button.pf1b-spell-pill {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.35rem;
+    width: auto;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    margin: 0;
     min-height: 1.75rem;
     padding: 0.15rem 0.65rem;
     border: 1px solid var(--pf1b-border, var(--pf1n-border-subtle));
     border-radius: var(--pf1n-radius-pill, 999px);
     background: var(--pf1b-bg-subtle, var(--pf1n-bg-subtle));
     color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    box-shadow: none;
+    --button-border-color: var(--pf1b-border, var(--pf1n-border-subtle));
+    --button-background-color: var(--pf1b-bg-subtle, var(--pf1n-bg-subtle));
+    --button-text-color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    --button-focus-outline-color: var(--pf1b-accent, var(--pf1n-accent));
     font: inherit;
     font-size: 0.75rem;
     font-weight: 500;
@@ -397,18 +447,27 @@
       color var(--pf1n-transition-fast, 120ms ease);
   }
 
-  .pf1b-pill:hover,
-  .pf1b-spell-pill:hover {
-    background: var(--pf1b-bg-hover, var(--pf1n-bg-hover));
-    color: var(--pf1b-ink, var(--pf1n-ink));
+  :scope .pf1b-alignment-grid button.pf1b-pill {
+    width: 100%;
   }
 
-  .pf1b-pill.is-active,
-  .pf1b-spell-pill.is-active {
-    border-color: var(--pf1b-accent-border, var(--pf1n-gold-border));
-    background: var(--pf1b-accent-surface, var(--pf1n-gold-surface));
+  :scope button.pf1b-pill:hover,
+  :scope button.pf1b-spell-pill:hover {
+    background: var(--pf1b-bg-hover, var(--pf1n-bg-hover));
+    color: var(--pf1b-ink, var(--pf1n-ink));
+    box-shadow: none;
+  }
+
+  :scope button.pf1b-pill.is-active,
+  :scope button.pf1b-spell-pill.is-active {
+    border-color: var(--pf1b-accent-border, var(--pf1n-accent-border));
+    background: var(--pf1b-accent-surface, var(--pf1n-accent-surface));
     color: var(--pf1b-ink, var(--pf1n-ink));
     font-weight: 600;
+    box-shadow: none;
+    --button-border-color: var(--pf1b-accent-border, var(--pf1n-accent-border));
+    --button-background-color: var(--pf1b-accent-surface, var(--pf1n-accent-surface));
+    --button-text-color: var(--pf1b-ink, var(--pf1n-ink));
   }
 
   /* Race & Class Cards */
@@ -418,15 +477,18 @@
     gap: var(--pf1n-space-2, 0.5rem);
   }
 
-  .pf1b-choice-card {
+  :scope button.pf1b-choice-card {
     display: flex;
     flex-direction: column;
     gap: 0.15rem;
+    width: 100%;
+    margin: 0;
     padding: 0.55rem 0.65rem;
     border: 1px solid var(--pf1b-border, var(--pf1n-border-subtle));
     border-radius: var(--pf1n-radius-md, 7px);
     background: var(--pf1b-bg-elevated, var(--pf1n-bg-elevated));
     color: var(--pf1b-ink, var(--pf1n-ink));
+    box-shadow: none;
     font: inherit;
     text-align: left;
     cursor: pointer;
@@ -435,13 +497,15 @@
       background-color var(--pf1n-transition-fast, 120ms ease);
   }
 
-  .pf1b-choice-card:hover {
+  :scope button.pf1b-choice-card:hover {
     background: var(--pf1b-bg-hover, var(--pf1n-bg-hover));
+    box-shadow: none;
   }
 
-  .pf1b-choice-card.is-active {
-    border-color: var(--pf1b-accent-border, var(--pf1n-gold-border));
-    background: var(--pf1b-accent-surface, var(--pf1n-gold-surface));
+  :scope button.pf1b-choice-card.is-active {
+    border-color: var(--pf1b-accent-border, var(--pf1n-accent-border));
+    background: var(--pf1b-accent-surface, var(--pf1n-accent-surface));
+    box-shadow: none;
   }
 
   .pf1b-choice-card-title {
@@ -460,25 +524,29 @@
     gap: 0.35rem;
   }
 
-  .pf1b-class-chip {
+  :scope button.pf1b-class-chip {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.35rem;
+    width: 100%;
+    margin: 0;
     padding: 0.4rem 0.55rem;
     border: 1px solid var(--pf1b-border, var(--pf1n-border-subtle));
     border-radius: var(--pf1n-radius-sm, 4px);
     background: var(--pf1b-bg-elevated, var(--pf1n-bg-elevated));
     color: var(--pf1b-ink, var(--pf1n-ink));
+    box-shadow: none;
     font: inherit;
     font-size: 0.75rem;
     cursor: pointer;
   }
 
-  .pf1b-class-chip.is-active {
-    border-color: var(--pf1b-accent-border, var(--pf1n-gold-border));
-    background: var(--pf1b-accent-surface, var(--pf1n-gold-surface));
+  :scope button.pf1b-class-chip.is-active {
+    border-color: var(--pf1b-accent-border, var(--pf1n-accent-border));
+    background: var(--pf1b-accent-surface, var(--pf1n-accent-surface));
     font-weight: 600;
+    box-shadow: none;
   }
 
   .pf1b-class-chip-hd {
@@ -534,6 +602,7 @@
   .pf1b-arch-main {
     display: flex;
     flex-direction: column;
+    flex: 1 1 auto;
     min-width: 0;
   }
 
@@ -787,24 +856,28 @@
     gap: 0.35rem;
   }
 
-  .pf1b-step-adj {
+  :scope button.pf1b-step-adj {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex: 0 0 auto;
     width: 1.45rem;
     height: 1.45rem;
+    margin: 0;
     padding: 0;
     border: 1px solid var(--pf1b-border-strong, var(--pf1n-border-strong));
     border-radius: var(--pf1n-radius-xs, 3px);
     background: var(--pf1b-bg-subtle, var(--pf1n-bg-subtle));
     color: var(--pf1b-ink, var(--pf1n-ink));
+    box-shadow: none;
     font: inherit;
     font-weight: 700;
     cursor: pointer;
   }
 
-  .pf1b-step-adj:hover {
+  :scope button.pf1b-step-adj:hover {
     background: var(--pf1b-bg-hover, var(--pf1n-bg-hover));
+    box-shadow: none;
   }
 
   .pf1b-num-val,
@@ -887,10 +960,16 @@
     font-weight: 600;
   }
 
-  .pf1b-chip-remove {
+  :scope button.pf1b-chip-remove {
+    width: auto;
+    flex: 0 0 auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0 0.15rem;
     border: 0;
     background: transparent;
     color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    box-shadow: none;
     font: inherit;
     font-weight: 700;
     cursor: pointer;
@@ -1231,16 +1310,26 @@
   }
 
   /* Buttons & Footer */
-  .pf1b-btn {
+  :scope button.pf1b-btn,
+  :scope button.pf1b-arch-btn,
+  :scope button[data-action="toggleArchetype"] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    width: auto;
+    flex: 0 0 auto;
+    margin: 0;
     min-height: 1.85rem;
     padding: 0.25rem 0.75rem;
     border: 1px solid var(--pf1b-border-strong, var(--pf1n-border-strong));
     border-radius: var(--pf1n-radius-sm, 4px);
     background: var(--pf1b-bg-subtle, var(--pf1n-bg-subtle));
     color: var(--pf1b-ink, var(--pf1n-ink));
+    box-shadow: none;
+    --button-border-color: var(--pf1b-border-strong, var(--pf1n-border-strong));
+    --button-background-color: var(--pf1b-bg-subtle, var(--pf1n-bg-subtle));
+    --button-text-color: var(--pf1b-ink, var(--pf1n-ink));
+    --button-focus-outline-color: var(--pf1b-accent, var(--pf1n-accent));
     font: inherit;
     font-size: 0.75rem;
     font-weight: 600;
@@ -1251,47 +1340,63 @@
       border-color var(--pf1n-transition-fast, 120ms ease);
   }
 
-  .pf1b-btn:hover:not(:disabled) {
+  :scope button.pf1b-btn:hover:not(:disabled),
+  :scope button.pf1b-arch-btn:hover:not(:disabled),
+  :scope button[data-action="toggleArchetype"]:hover:not(:disabled) {
     background: var(--pf1b-bg-hover, var(--pf1n-bg-hover));
+    box-shadow: none;
   }
 
-  .pf1b-btn:disabled {
+  :scope button.pf1b-btn:disabled {
     opacity: 0.42;
     cursor: not-allowed;
   }
 
-  .pf1b-btn--primary {
-    border-color: var(--pf1b-primary, var(--pf1n-crimson));
-    background: var(--pf1b-primary, var(--pf1n-crimson));
-    color: var(--pf1b-primary-ink, var(--pf1n-crimson-ink));
+  :scope button.pf1b-btn--primary {
+    border-color: var(--pf1b-primary, var(--pf1n-primary));
+    background: var(--pf1b-primary, var(--pf1n-primary));
+    color: var(--pf1b-primary-ink, var(--pf1n-primary-ink));
+    --button-border-color: var(--pf1b-primary, var(--pf1n-primary));
+    --button-background-color: var(--pf1b-primary, var(--pf1n-primary));
+    --button-text-color: var(--pf1b-primary-ink, var(--pf1n-primary-ink));
   }
 
-  .pf1b-btn--primary:hover:not(:disabled) {
-    border-color: var(--pf1b-primary-hover, var(--pf1n-crimson-hover));
-    background: var(--pf1b-primary-hover, var(--pf1n-crimson-hover));
+  :scope button.pf1b-btn--primary:hover:not(:disabled) {
+    border-color: var(--pf1b-primary-hover, var(--pf1n-primary-hover));
+    background: var(--pf1b-primary-hover, var(--pf1n-primary-hover));
   }
 
-  .pf1b-btn--active {
-    border-color: var(--pf1b-accent-border, var(--pf1n-gold-border));
-    background: var(--pf1b-accent-surface, var(--pf1n-gold-surface));
+  :scope button.pf1b-btn--active,
+  :scope button[data-action="toggleArchetype"].pf1b-btn--active {
+    border-color: var(--pf1b-accent-border, var(--pf1n-accent-border));
+    background: var(--pf1b-accent-surface, var(--pf1n-accent-surface));
+    color: var(--pf1b-ink, var(--pf1n-ink));
+    box-shadow: 0 0 0 1px var(--pf1b-accent-border, var(--pf1n-accent-border));
+    --button-border-color: var(--pf1b-accent-border, var(--pf1n-accent-border));
+    --button-background-color: var(--pf1b-accent-surface, var(--pf1n-accent-surface));
+    --button-text-color: var(--pf1b-ink, var(--pf1n-ink));
   }
 
-  .pf1b-btn--subtle {
+  :scope button.pf1b-btn--subtle {
     background: transparent;
     color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    --button-background-color: transparent;
+    --button-text-color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
   }
 
-  .pf1b-btn:focus-visible,
-  .pf1b-step-btn:focus-visible,
-  .pf1b-pill:focus-visible,
-  .pf1b-choice-card:focus-visible,
-  .pf1b-class-chip:focus-visible,
-  .pf1b-seg-btn:focus-visible,
-  .pf1b-close-btn:focus-visible,
+  :scope button.pf1b-btn:focus-visible,
+  :scope button.pf1b-step-btn:focus-visible,
+  :scope button.pf1b-pill:focus-visible,
+  :scope button.pf1b-spell-pill:focus-visible,
+  :scope button.pf1b-choice-card:focus-visible,
+  :scope button.pf1b-class-chip:focus-visible,
+  :scope button.pf1b-seg-btn:focus-visible,
+  :scope button.pf1b-close-btn:focus-visible,
   .pf1b-input:focus-visible,
   .pf1b-select:focus-visible {
-    outline: 2px solid var(--pf1b-accent, var(--pf1n-gold));
+    outline: 2px solid var(--pf1b-accent, var(--pf1n-accent));
     outline-offset: 2px;
+    box-shadow: none;
   }
 
   .pf1b-empty {
@@ -1338,6 +1443,8 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--pf1n-space-2, 0.5rem);
+    width: 100%;
+    flex: 1 1 auto;
     min-width: 0;
   }
 
@@ -1563,10 +1670,15 @@
     transition: color var(--pf1n-transition-fast, 120ms ease);
   }
 
+  .pf1b-feat-action {
+    flex: 0 0 auto;
+  }
+
   .pf1b-btn:active:not(:disabled),
   .pf1b-step-adj:active:not(:disabled) {
     background: var(--pf1b-bg-active, var(--pf1n-bg-active));
     border-color: var(--pf1b-accent-border, var(--pf1n-accent-border));
+    box-shadow: none;
   }
 
   .pf1b-disclosure-summary:active,
@@ -1641,8 +1753,8 @@
 @media (prefers-reduced-motion: reduce) {
   .pf1-next-character-builder,
   .pf1-next-character-builder * {
-    transition: none;
-    animation: none;
+    transition: none !important;
+    animation: none !important;
     scroll-behavior: auto;
   }
 }

@@ -677,6 +677,11 @@ function formatFamilyLabel(spellFamily) {
   return map[spellFamily] ?? spellFamily;
 }
 
+function formatCitationLabel(citation, fallback = "Core Rulebook") {
+  const book = citation?.book ?? citation?.source ?? fallback;
+  return citation?.page ? `${book} p. ${citation.page}` : book;
+}
+
 /**
  * Lists all browseable polymorph forms and non-polymorph size spells with optional
  * Wild Shape eligibility annotation for Druid / Cave Druid actors.
@@ -719,7 +724,7 @@ export function listPolymorphCatalogEntries(options = {}) {
       wildShapeReason: wildShapeEligibility ? wildShapeEligibility.reason : null,
       naturalArmorBonus: entry.rule.naturalArmorBonus ?? 0,
       isActive: entry.id === activeFormId,
-      citationLabel: entry.citation.page ? `${entry.citation.source} p. ${entry.citation.page}` : entry.citation.source,
+      citationLabel: formatCitationLabel(entry.citation),
     });
   }
 
@@ -743,7 +748,7 @@ export function listPolymorphCatalogEntries(options = {}) {
       wildShapeReason: null,
       naturalArmorBonus: 0,
       isActive: spell.id === activeFormId,
-      citationLabel: spell.citation.page ? `${spell.citation.source} p. ${spell.citation.page}` : spell.citation.source,
+      citationLabel: formatCitationLabel(spell.citation),
     });
   }
 
@@ -897,7 +902,7 @@ export function previewPolymorphForm(actor, formIdOrRule) {
       kind: "size-spell",
       name: spell.name,
       familyLabel: spell.sizeEffect.kind === "effective" ? "Effective Size Spell" : "Actual Size Spell",
-      citationLabel: spell.citation.page ? `${spell.citation.source} p. ${spell.citation.page}` : spell.citation.source,
+      citationLabel: formatCitationLabel(spell.citation),
       baseSize: baseline.baseSize,
       baseSizeLabel: SIZE_LABELS[baseline.baseSize] ?? baseline.baseSize,
       targetSize,
@@ -998,9 +1003,7 @@ export function previewPolymorphForm(actor, formIdOrRule) {
     kind: "polymorph",
     name: catalogEntry?.name ?? formRule.formName,
     familyLabel: catalogEntry ? formatFamilyLabel(catalogEntry.spellFamily) : formRule.subschoolTag,
-    citationLabel: formRule.citation
-      ? (formRule.citation.page ? `${formRule.citation.source} p. ${formRule.citation.page}` : formRule.citation.source)
-      : "Core Rulebook",
+    citationLabel: formatCitationLabel(formRule.citation),
     baseSize: baseline.baseSize,
     baseSizeLabel: SIZE_LABELS[baseline.baseSize] ?? baseline.baseSize,
     targetSize: nextState.effectiveSize,
@@ -1432,6 +1435,7 @@ export async function applyLivePolymorphForm(actor, formIdOrRule, options = {}) 
         activeFormType: preview.kind,
         appliedAt: Date.now(),
         originalSize,
+        targetSize,
         originalPrototypeToken,
         originalTokens,
         createdItemIds,
@@ -1810,7 +1814,15 @@ export class AltPolymorphAppPF extends BaseApplication {
     const originalSize = snapshot?.originalSize
       ? normalizeSizeKey(snapshot.originalSize)
       : normalizeSizeKey(this.#actor?.system?.traits?.size);
-    const currentSize = normalizeSizeKey(this.#actor?.system?.traits?.size, { preferLive: true });
+    const liveSize = normalizeSizeKey(this.#actor?.system?.traits?.size, { preferLive: true });
+    const snapshotTargetSize = snapshot?.targetSize
+      ? normalizeSizeKey(snapshot.targetSize)
+      : (snapshot?.activeFormType === "polymorph" && snapshot?.activeFormId
+          ? (POLYMORPH_FORM_CATALOG[snapshot.activeFormId]?.rule?.targetSize ?? null)
+          : null);
+    const currentSize = snapshot && liveSize === originalSize && snapshotTargetSize && snapshotTargetSize !== originalSize
+      ? snapshotTargetSize
+      : liveSize;
     const forms = listPolymorphCatalogEntries({
       actor: this.#actor,
       family: this.#familyFilter,

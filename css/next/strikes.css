@@ -456,3 +456,71 @@
     transition: none;
   }
 }
+
+/* Alt Attack Dialog: override Foundry v14 full-width button cascade & disabled contrast */
+.pf1alt-attack-dialog-window .pf1alt-atk-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pf1n-space-2);
+}
+
+.pf1alt-attack-dialog-window .pf1alt-atk-flank-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pf1n-space-2);
+}
+
+.pf1alt-attack-dialog-window .pf1alt-atk-flank-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pf1alt-attack-dialog-window .pf1alt-atk-toggle-pill {
+  width: auto;
+  height: auto;
+  min-height: 1.75rem;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: var(--pf1n-space-1) var(--pf1n-space-3);
+  line-height: 1.25;
+}
+
+.pf1alt-attack-dialog-window .pf1alt-atk-link-btn {
+  width: auto;
+  height: auto;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.pf1alt-attack-dialog-window .pf1alt-atk-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--pf1n-space-2);
+}
+
+.pf1alt-attack-dialog-window .pf1alt-atk-btn {
+  width: auto;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.pf1alt-attack-dialog-window .pf1alt-atk-btn:disabled,
+.pf1alt-attack-dialog-window .pf1alt-atk-btn.is-primary:disabled {
+  opacity: 1;
+  background: var(--pf1n-box-header-bg);
+  border-color: var(--pf1n-border-strong);
+  color: var(--pf1n-ink-muted);
+  cursor: not-allowed;
+}
+
+.pf1alt-attack-dialog-window .pf1alt-atk-btn:disabled span,
+.pf1alt-attack-dialog-window .pf1alt-atk-btn:disabled i,
+.pf1alt-attack-dialog-window .pf1alt-atk-btn.is-primary:disabled span,
+.pf1alt-attack-dialog-window .pf1alt-atk-btn.is-primary:disabled i {
+  color: var(--pf1n-ink-muted);
+}

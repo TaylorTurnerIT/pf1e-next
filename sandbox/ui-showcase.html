@@ -3370,54 +3370,163 @@
 /* ----------------------------------------- */
 /*  PF1e-Next Embedded Feature Integration   */
 /* ----------------------------------------- */
+.pf1alt.sheet {
+  --color-header-background: var(--pf1alt-header-bg);
+  --color-border-highlight: var(--pf1alt-rollable-color);
+  --color-shadow-primary: var(--pf1alt-rollable-color);
+  --color-underline-header: transparent;
+  --pf1-header-bg: var(--pf1alt-header-bg);
+  --pf1-header-underline: var(--pf1alt-divider-color);
+  --pf1alt-win-header-ink: var(--pf1n-primary-ink);
+  --pf1alt-win-header-border: var(--pf1n-border-strong);
+  --pf1alt-win-header-hover-bg: var(--pf1n-primary);
+  --pf1alt-win-header-focus: var(--pf1n-xp-bar);
+}
+
+.theme-dark .pf1alt.sheet:not(.theme-light),
+.pf1alt.sheet.theme-dark {
+  --color-header-background: var(--pf1n-box-header-bg);
+  --pf1-header-bg: var(--pf1n-box-header-bg);
+  --pf1alt-win-header-ink: var(--pf1n-box-header-ink);
+  --pf1alt-win-header-hover-bg: var(--pf1n-bg-hover);
+  --pf1alt-win-header-focus: var(--pf1n-accent);
+}
+
+.pf1alt.sheet .window-header {
+  background: var(--color-header-background);
+  color: var(--pf1alt-win-header-ink);
+  border-bottom: 1px solid var(--pf1alt-win-header-border);
+}
+
+.pf1alt.sheet .window-header .window-title {
+  color: var(--pf1alt-win-header-ink);
+  border-bottom: none;
+}
+
+.pf1alt.sheet .window-header :is(.header-control, a, button),
+.pf1alt.sheet .window-header :is(.header-control, a, button, .toggle-mode) span {
+  color: var(--pf1alt-win-header-ink);
+}
+
+.pf1alt.sheet .window-header :is(.header-control, a, button) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  --button-background-color: transparent;
+  --button-text-color: var(--pf1alt-win-header-ink);
+  --button-border-color: transparent;
+  --button-hover-background-color: var(--pf1alt-win-header-hover-bg);
+  --button-hover-text-color: var(--pf1alt-win-header-ink);
+  --button-hover-border-color: var(--pf1alt-win-header-focus);
+}
+
+.pf1alt.sheet .window-header :is(.header-control, a, button):hover {
+  background: var(--pf1alt-win-header-hover-bg);
+  color: var(--pf1alt-win-header-ink);
+  box-shadow: none;
+}
+
+.pf1alt.sheet .window-header :is(.header-control, a, button):focus-visible {
+  outline: 2px solid var(--pf1alt-win-header-focus);
+  outline-offset: 1px;
+}
+
 .pf1alt.sheet.actor {
-  .sheet-header .charlevel {
-    flex: 0 1 auto;
-    min-width: 240px;
+  .sheet-header {
+    min-width: 0;
+  }
+
+  .sheet-header .header-details {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .sheet-header .header-details > .flexrow {
+    min-width: 0;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sheet-header h1 {
+    min-width: 0;
+  }
+
+  .sheet-header .charlevel,
+  &.character .sheet-header .charlevel {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
     height: auto;
+    padding: 0 4px 2px;
     display: flex;
     flex-direction: column;
     gap: 3px;
+    box-sizing: border-box;
+  }
+
+  .sheet-header .charlevel > .flexrow {
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  &.character .sheet-header .charlevel .xpbar {
+    width: 100%;
   }
 
   .sheet-header .charlevel .level {
     height: auto;
     line-height: 1.15;
     white-space: nowrap;
+    flex: 0 0 auto;
   }
 
   .sheet-header .charlevel .experience {
     height: auto;
     line-height: 1.2;
     font-size: 12px;
+    white-space: nowrap;
   }
 
   /* Quiet PF1e-Next tool links in Alt-Sheet header (Builder / Inspector / Sidebar) */
   .pf1alt-next-header-tools {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    margin-left: auto;
+    flex-wrap: nowrap;
+    flex: 0 0 auto;
+    gap: 3px;
+    margin-left: 0;
+    min-width: 0;
   }
 
   .pf1alt-next-tool {
     appearance: none;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    height: 22px;
-    padding: 0 7px;
+    flex: 0 0 auto;
+    gap: 3px;
+    height: 21px;
+    padding: 0 6px;
     border-radius: 3px;
     border: 1px solid var(--pf1alt-border-color);
     background: var(--pf1alt-buttonbg);
     color: var(--pf1alt-buttoncolor);
     font-family: var(--pf1alt-simple-text-font);
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 600;
     font-variant: normal;
     line-height: 1;
     cursor: pointer;
     white-space: nowrap;
+  }
+
+  .sidebar .sheet-header .charlevel > .flexrow,
+  .sidebar .sheet-header .pf1alt-next-header-tools {
+    flex-wrap: wrap;
+    justify-content: flex-start;
   }
 
   .pf1alt-next-tool:not(:disabled):hover {
@@ -3622,6 +3731,10 @@
     align-items: stretch;
   }
 
+  .tri-column > * {
+    min-width: 0;
+  }
+
   .tri-column > ul.attributes.hp-and-stats {
     display: flex;
     flex-direction: column;
@@ -3629,12 +3742,38 @@
     align-items: stretch;
     margin: 0;
     padding: 0;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
     list-style: none;
   }
 
   .tri-column > ul.attributes.hp-and-stats > li {
     flex: 0 0 auto;
     width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    box-sizing: border-box;
+  }
+
+  .tri-column > ul.attributes.hp-and-stats button.rest {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    box-sizing: border-box;
+  }
+
+  .tri-column > ul.attributes.hp-and-stats .attribute-footer {
+    gap: 4px;
+    padding: 0 3px;
+    flex-wrap: nowrap;
+  }
+
+  .tri-column > ul.attributes.hp-and-stats span.hp-temp-input,
+  .tri-column > ul.attributes.hp-and-stats span.hp-nonlethal-input {
+    flex: 1 1 0;
+    width: auto !important;
+    min-width: 0;
   }
 
   .tri-column > ul.attributes.hp-and-stats ul.attributes {
@@ -3649,6 +3788,9 @@
   .tri-column > ul.attributes.hp-and-stats ul.attributes > li.attribute {
     flex: 1 1 0;
     min-width: 0;
+    margin-left: 0;
+    margin-right: 0;
+    box-sizing: border-box;
   }
 
   .ability-scores-simple .ability-simple {
@@ -6066,6 +6208,183 @@
   }
 }
 
+/* -------------------------------------------------------------------------- */
+/*  Unified PF1e-Next ApplicationV2 Window Chrome (Slate-Grey / Steel-Blue)   */
+/*  Eliminates Foundry v14 maroon headers, cream control boxes, and red rules */
+/* -------------------------------------------------------------------------- */
+
+:is(.application, .pf1alt, .pf1-alt):is(
+  .pf1-next-drawer-window,
+  .pf1-next-build-inspector-window,
+  .pf1-next-builder-window,
+  .pf1-next-metamagic-window,
+  .pf1-next-subsystems-hub-window,
+  .pf1-next-resource-history-window,
+  .pf1-next-polymorph-window,
+  .pf1-next-party-monitor-window,
+  .pf1-next-migration-workbench-window,
+  .pf1-next-hp-adjust-app,
+  .pf1-next-app,
+  .pf1alt-next-window,
+  .pf1alt-disbelief-window,
+  .pf1alt-attack-dialog-window,
+  .pf1alt.app.note-editor,
+  .pf1alt.app.settings-editor
+) {
+  --color-header-background: var(--pf1n-box-header-bg);
+  --color-border-highlight: var(--pf1n-accent);
+  --color-border-highlight-alt: var(--pf1n-accent);
+  --color-shadow-primary: var(--pf1n-accent);
+  --color-underline-header: transparent;
+  --pf1-header-bg: var(--pf1n-box-header-bg);
+  --pf1-header-underline: var(--pf1n-border-subtle);
+  --color-scrollbar: var(--pf1n-border-strong);
+  --color-scrollbar-track: transparent;
+}
+
+:is(.application, .pf1alt, .pf1-alt):is(
+  .pf1-next-drawer-window,
+  .pf1-next-build-inspector-window,
+  .pf1-next-builder-window,
+  .pf1-next-metamagic-window,
+  .pf1-next-subsystems-hub-window,
+  .pf1-next-resource-history-window,
+  .pf1-next-polymorph-window,
+  .pf1-next-party-monitor-window,
+  .pf1-next-migration-workbench-window,
+  .pf1-next-hp-adjust-app,
+  .pf1-next-app,
+  .pf1alt-next-window,
+  .pf1alt-disbelief-window,
+  .pf1alt-attack-dialog-window,
+  .pf1alt.app.note-editor,
+  .pf1alt.app.settings-editor
+) .window-header {
+  background: var(--pf1n-box-header-bg);
+  color: var(--pf1n-box-header-ink);
+  border-bottom: 1px solid var(--pf1n-border-strong);
+}
+
+:is(.application, .pf1alt, .pf1-alt):is(
+  .pf1-next-drawer-window,
+  .pf1-next-build-inspector-window,
+  .pf1-next-builder-window,
+  .pf1-next-metamagic-window,
+  .pf1-next-subsystems-hub-window,
+  .pf1-next-resource-history-window,
+  .pf1-next-polymorph-window,
+  .pf1-next-party-monitor-window,
+  .pf1-next-migration-workbench-window,
+  .pf1-next-hp-adjust-app,
+  .pf1-next-app,
+  .pf1alt-next-window,
+  .pf1alt-disbelief-window,
+  .pf1alt-attack-dialog-window,
+  .pf1alt.app.note-editor,
+  .pf1alt.app.settings-editor
+) .window-header .window-title {
+  color: var(--pf1n-box-header-ink);
+  border-bottom: none;
+}
+
+:is(.application, .pf1alt, .pf1-alt):is(
+  .pf1-next-drawer-window,
+  .pf1-next-build-inspector-window,
+  .pf1-next-builder-window,
+  .pf1-next-metamagic-window,
+  .pf1-next-subsystems-hub-window,
+  .pf1-next-resource-history-window,
+  .pf1-next-polymorph-window,
+  .pf1-next-party-monitor-window,
+  .pf1-next-migration-workbench-window,
+  .pf1-next-hp-adjust-app,
+  .pf1-next-app,
+  .pf1alt-next-window,
+  .pf1alt-disbelief-window,
+  .pf1alt-attack-dialog-window,
+  .pf1alt.app.note-editor,
+  .pf1alt.app.settings-editor
+) .window-header .header-control {
+  background: transparent;
+  border-color: transparent;
+  color: var(--pf1n-box-header-ink);
+  box-shadow: none;
+  --button-background-color: transparent;
+  --button-text-color: var(--pf1n-box-header-ink);
+  --button-border-color: transparent;
+  --button-hover-background-color: var(--pf1n-bg-hover);
+  --button-hover-text-color: var(--pf1n-box-header-ink);
+  --button-hover-border-color: var(--pf1n-accent-border);
+  --button-focus-outline-color: var(--pf1n-accent);
+}
+
+:is(.application, .pf1alt, .pf1-alt):is(
+  .pf1-next-drawer-window,
+  .pf1-next-build-inspector-window,
+  .pf1-next-builder-window,
+  .pf1-next-metamagic-window,
+  .pf1-next-subsystems-hub-window,
+  .pf1-next-resource-history-window,
+  .pf1-next-polymorph-window,
+  .pf1-next-party-monitor-window,
+  .pf1-next-migration-workbench-window,
+  .pf1-next-hp-adjust-app,
+  .pf1-next-app,
+  .pf1alt-next-window,
+  .pf1alt-disbelief-window,
+  .pf1alt-attack-dialog-window,
+  .pf1alt.app.note-editor,
+  .pf1alt.app.settings-editor
+) .window-header .header-control:hover {
+  background: var(--pf1n-bg-hover);
+  border-color: var(--pf1n-accent-border);
+  color: var(--pf1n-box-header-ink);
+  box-shadow: none;
+}
+
+:is(.application, .pf1alt, .pf1-alt):is(
+  .pf1-next-drawer-window,
+  .pf1-next-build-inspector-window,
+  .pf1-next-builder-window,
+  .pf1-next-metamagic-window,
+  .pf1-next-subsystems-hub-window,
+  .pf1-next-resource-history-window,
+  .pf1-next-polymorph-window,
+  .pf1-next-party-monitor-window,
+  .pf1-next-migration-workbench-window,
+  .pf1-next-hp-adjust-app,
+  .pf1-next-app,
+  .pf1alt-next-window,
+  .pf1alt-disbelief-window,
+  .pf1alt-attack-dialog-window,
+  .pf1alt.app.note-editor,
+  .pf1alt.app.settings-editor
+) .window-header .header-control:focus-visible {
+  outline: 2px solid var(--pf1n-accent);
+  outline-offset: 1px;
+}
+
+:where(.application, .pf1alt, .pf1-alt):where(
+  .pf1-next-drawer-window,
+  .pf1-next-build-inspector-window,
+  .pf1-next-builder-window,
+  .pf1-next-metamagic-window,
+  .pf1-next-subsystems-hub-window,
+  .pf1-next-resource-history-window,
+  .pf1-next-polymorph-window,
+  .pf1-next-party-monitor-window,
+  .pf1-next-migration-workbench-window,
+  .pf1-next-hp-adjust-app,
+  .pf1-next-app,
+  .pf1alt-next-window,
+  .pf1alt-disbelief-window,
+  .pf1alt-attack-dialog-window,
+  .pf1alt.app.note-editor,
+  .pf1alt.app.settings-editor
+) :where(.window-content) :where(h1, h2, h3, h4) {
+  border-bottom: none;
+}
+
 
 /* === css/next/strikes.css === */
 /* PF1e-Next Unified Strikes & Actions Tab
@@ -6525,6 +6844,74 @@
   .pf1-next-strike-row {
     transition: none;
   }
+}
+
+/* Alt Attack Dialog: override Foundry v14 full-width button cascade & disabled contrast */
+.pf1alt-attack-dialog-window .pf1alt-atk-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pf1n-space-2);
+}
+
+.pf1alt-attack-dialog-window .pf1alt-atk-flank-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pf1n-space-2);
+}
+
+.pf1alt-attack-dialog-window .pf1alt-atk-flank-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pf1alt-attack-dialog-window .pf1alt-atk-toggle-pill {
+  width: auto;
+  height: auto;
+  min-height: 1.75rem;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: var(--pf1n-space-1) var(--pf1n-space-3);
+  line-height: 1.25;
+}
+
+.pf1alt-attack-dialog-window .pf1alt-atk-link-btn {
+  width: auto;
+  height: auto;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.pf1alt-attack-dialog-window .pf1alt-atk-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--pf1n-space-2);
+}
+
+.pf1alt-attack-dialog-window .pf1alt-atk-btn {
+  width: auto;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.pf1alt-attack-dialog-window .pf1alt-atk-btn:disabled,
+.pf1alt-attack-dialog-window .pf1alt-atk-btn.is-primary:disabled {
+  opacity: 1;
+  background: var(--pf1n-box-header-bg);
+  border-color: var(--pf1n-border-strong);
+  color: var(--pf1n-ink-muted);
+  cursor: not-allowed;
+}
+
+.pf1alt-attack-dialog-window .pf1alt-atk-btn:disabled span,
+.pf1alt-attack-dialog-window .pf1alt-atk-btn:disabled i,
+.pf1alt-attack-dialog-window .pf1alt-atk-btn.is-primary:disabled span,
+.pf1alt-attack-dialog-window .pf1alt-atk-btn.is-primary:disabled i {
+  color: var(--pf1n-ink-muted);
 }
 
 
@@ -7556,6 +7943,58 @@
   }
 }
 
+/* ApplicationV2 Disbelief Tracker shell: clean slate background, no duplicate inner close button */
+.pf1alt-disbelief-window .window-content,
+.pf1-next-disbelief-tracker-app .window-content {
+  padding: 0;
+  background: var(--pf1n-bg-surface);
+  border: 0;
+}
+
+.pf1alt-disbelief-window .pf1-next-disbelief-tracker,
+.pf1-next-disbelief-tracker-app .pf1-next-disbelief-tracker {
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--pf1n-bg-surface);
+}
+
+.pf1alt-disbelief-window .pf1-next-dt-close,
+.pf1-next-disbelief-tracker-app .pf1-next-dt-close {
+  display: none;
+}
+
+.pf1alt-disbelief-window .pf1-next-dt-roll-btn,
+.pf1alt-disbelief-window .pf1-next-dt-chip,
+.pf1alt-disbelief-window .pf1-next-dt-batch-btn,
+.pf1-next-disbelief-tracker-app .pf1-next-dt-roll-btn,
+.pf1-next-disbelief-tracker-app .pf1-next-dt-chip,
+.pf1-next-disbelief-tracker-app .pf1-next-dt-batch-btn {
+  width: auto;
+  height: auto;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* Metamagic Drawer: prevent Foundry v14 full-width button cascade on Recall / Apply Rod / Footer */
+.pf1-next-metamagic-drawer .pf1-next-mm-item-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pf1-next-metamagic-drawer .pf1-next-mm-item-row > button,
+.pf1-next-metamagic-drawer .pf1-next-mm-item-actions .pf1-next-btn,
+.pf1-next-metamagic-drawer .pf1-next-drawer-footer .pf1-next-btn,
+.pf1-next-metamagic-drawer [data-action="recallSpell"],
+.pf1-next-metamagic-drawer [data-action="applyMetamagicRod"] {
+  width: auto;
+  height: auto;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
 
 /* === css/next/inspector.css === */
 /**
@@ -7628,6 +8067,9 @@
     font-variant-numeric: tabular-nums;
     line-height: 1.4;
     overflow: hidden;
+    /* Neutralize Foundry v14 global button red shadow/focus tokens inside Inspector/Drawer */
+    --color-shadow-primary: var(--pf1-insp-accent, var(--pf1n-accent));
+    --button-focus-outline-color: var(--pf1-insp-accent, var(--pf1n-accent));
   }
 
   .pf1-next-drawer-header {
@@ -7665,30 +8107,34 @@
     opacity: 0.7;
   }
 
-  .pf1-next-drawer-close {
+  :scope button.pf1-next-drawer-close {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex: 0 0 auto;
     width: 1.75rem;
     height: 1.75rem;
+    margin: 0;
     padding: 0;
     border: none;
     border-radius: 5px;
     background: transparent;
     color: var(--pf1-insp-text-muted, inherit);
+    box-shadow: none;
     cursor: pointer;
     transition: background-color 120ms ease, color 120ms ease;
   }
 
-  .pf1-next-drawer-close:hover {
-    background: var(--pf1-insp-surface-hover, rgba(128, 128, 128, 0.14));
-    color: var(--pf1-insp-text, inherit);
+  :scope button.pf1-next-drawer-close:hover {
+    background: var(--pf1-insp-surface-hover, var(--pf1n-bg-hover));
+    color: var(--pf1-insp-text, var(--pf1n-ink));
+    box-shadow: none;
   }
 
-  .pf1-next-drawer-close:focus-visible {
-    outline: 2px solid var(--pf1-insp-accent, #d48c3e);
+  :scope button.pf1-next-drawer-close:focus-visible {
+    outline: 2px solid var(--pf1-insp-accent, var(--pf1n-accent));
     outline-offset: 1px;
+    box-shadow: none;
   }
 
   .pf1-next-drawer-body {
@@ -7714,16 +8160,24 @@
     font-size: var(--font-size-12, 0.75rem);
   }
 
-  .pf1-next-btn {
+  :scope button.pf1-next-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    width: auto;
+    flex: 0 0 auto;
+    margin: 0;
     min-height: 1.85rem;
     padding: 0.25rem 0.7rem;
-    border: 1px solid var(--pf1-insp-border, rgba(128, 128, 128, 0.28));
+    border: 1px solid var(--pf1-insp-border, var(--pf1n-border-subtle));
     border-radius: 5px;
-    background: var(--pf1-insp-surface-subtle, rgba(128, 128, 128, 0.08));
-    color: var(--pf1-insp-text, inherit);
+    background: var(--pf1-insp-surface-subtle, var(--pf1n-bg-subtle));
+    color: var(--pf1-insp-text, var(--pf1n-ink));
+    box-shadow: none;
+    --button-border-color: var(--pf1-insp-border, var(--pf1n-border-subtle));
+    --button-background-color: var(--pf1-insp-surface-subtle, var(--pf1n-bg-subtle));
+    --button-text-color: var(--pf1-insp-text, var(--pf1n-ink));
+    --button-focus-outline-color: var(--pf1-insp-accent, var(--pf1n-accent));
     font: inherit;
     font-size: var(--font-size-12, 0.75rem);
     font-weight: 600;
@@ -7733,39 +8187,49 @@
     transition: background-color 120ms ease, border-color 120ms ease;
   }
 
-  .pf1-next-btn:hover:not(:disabled) {
-    background: var(--pf1-insp-surface-hover, rgba(128, 128, 128, 0.16));
+  :scope button.pf1-next-btn:hover:not(:disabled) {
+    background: var(--pf1-insp-surface-hover, var(--pf1n-bg-hover));
+    box-shadow: none;
   }
 
-  .pf1-next-btn:focus-visible {
-    outline: 2px solid var(--pf1-insp-accent, #d48c3e);
+  :scope button.pf1-next-btn:focus-visible {
+    outline: 2px solid var(--pf1-insp-accent, var(--pf1n-accent));
     outline-offset: 1px;
+    box-shadow: none;
   }
 
-  .pf1-next-btn:disabled {
+  :scope button.pf1-next-btn:disabled {
     opacity: 0.45;
     cursor: not-allowed;
   }
 
-  .pf1-next-btn--primary {
-    border-color: var(--pf1-insp-primary-bg, #b85c28);
-    background: var(--pf1-insp-primary-bg, #b85c28);
-    color: var(--pf1-insp-primary-text, #ffffff);
+  :scope button.pf1-next-btn--primary {
+    border-color: var(--pf1-insp-primary-bg, var(--pf1n-primary));
+    background: var(--pf1-insp-primary-bg, var(--pf1n-primary));
+    color: var(--pf1-insp-primary-text, var(--pf1n-primary-ink));
+    --button-border-color: var(--pf1-insp-primary-bg, var(--pf1n-primary));
+    --button-background-color: var(--pf1-insp-primary-bg, var(--pf1n-primary));
+    --button-text-color: var(--pf1-insp-primary-text, var(--pf1n-primary-ink));
   }
 
-  .pf1-next-btn--primary:hover:not(:disabled) {
-    border-color: var(--pf1-insp-primary-hover, #cf6b32);
-    background: var(--pf1-insp-primary-hover, #cf6b32);
+  :scope button.pf1-next-btn--primary:hover:not(:disabled) {
+    border-color: var(--pf1-insp-primary-hover, var(--pf1n-primary-hover));
+    background: var(--pf1-insp-primary-hover, var(--pf1n-primary-hover));
+    box-shadow: none;
   }
 
-  .pf1-next-btn--subtle {
+  :scope button.pf1-next-btn--subtle {
     background: transparent;
-    color: var(--pf1-insp-text-muted, inherit);
+    color: var(--pf1-insp-text-muted, var(--pf1n-ink-muted));
+    --button-background-color: transparent;
+    --button-text-color: var(--pf1-insp-text-muted, var(--pf1n-ink-muted));
   }
 
-  .pf1-next-btn--active {
-    border-color: var(--pf1-insp-accent-border, rgba(212, 140, 62, 0.6));
-    background: var(--pf1-insp-accent-bg, rgba(212, 140, 62, 0.18));
+  :scope button.pf1-next-btn--active {
+    border-color: var(--pf1-insp-accent-border, var(--pf1n-accent-border));
+    background: var(--pf1-insp-accent-bg, var(--pf1n-accent-surface));
+    --button-border-color: var(--pf1-insp-accent-border, var(--pf1n-accent-border));
+    --button-background-color: var(--pf1-insp-accent-bg, var(--pf1n-accent-surface));
   }
 }
 
@@ -8010,13 +8474,25 @@
     border-bottom: 1px solid var(--pf1-insp-border, rgba(128, 128, 128, 0.2));
   }
 
-  .pf1-next-role-pill {
+  :scope button.pf1-next-role-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    margin: 0;
     min-height: 1.7rem;
     padding: 0.15rem 0.65rem;
-    border: 1px solid var(--pf1-insp-border, rgba(128, 128, 128, 0.25));
+    border: 1px solid var(--pf1-insp-border, var(--pf1n-border-subtle));
     border-radius: 999px;
     background: transparent;
-    color: var(--pf1-insp-text-muted, inherit);
+    color: var(--pf1-insp-text-muted, var(--pf1n-ink-muted));
+    box-shadow: none;
+    --button-border-color: var(--pf1-insp-border, var(--pf1n-border-subtle));
+    --button-background-color: transparent;
+    --button-text-color: var(--pf1-insp-text-muted, var(--pf1n-ink-muted));
+    --button-focus-outline-color: var(--pf1-insp-accent, var(--pf1n-accent));
     font: inherit;
     font-size: var(--font-size-12, 0.75rem);
     font-weight: 500;
@@ -8024,21 +8500,27 @@
     transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
   }
 
-  .pf1-next-role-pill:hover {
-    background: var(--pf1-insp-surface-hover, rgba(128, 128, 128, 0.12));
-    color: var(--pf1-insp-text, inherit);
+  :scope button.pf1-next-role-pill:hover {
+    background: var(--pf1-insp-surface-hover, var(--pf1n-bg-hover));
+    color: var(--pf1-insp-text, var(--pf1n-ink));
+    box-shadow: none;
   }
 
-  .pf1-next-role-pill:focus-visible {
-    outline: 2px solid var(--pf1-insp-accent, #d48c3e);
+  :scope button.pf1-next-role-pill:focus-visible {
+    outline: 2px solid var(--pf1-insp-accent, var(--pf1n-accent));
     outline-offset: 1px;
+    box-shadow: none;
   }
 
-  .pf1-next-role-pill.is-active {
-    border-color: var(--pf1-insp-accent-border, rgba(212, 140, 62, 0.62));
-    background: var(--pf1-insp-accent-bg, rgba(212, 140, 62, 0.18));
-    color: var(--pf1-insp-text, inherit);
+  :scope button.pf1-next-role-pill.is-active {
+    border-color: var(--pf1-insp-accent-border, var(--pf1n-accent-border));
+    background: var(--pf1-insp-accent-bg, var(--pf1n-accent-surface));
+    color: var(--pf1-insp-text, var(--pf1n-ink));
     font-weight: 600;
+    box-shadow: none;
+    --button-border-color: var(--pf1-insp-accent-border, var(--pf1n-accent-border));
+    --button-background-color: var(--pf1-insp-accent-bg, var(--pf1n-accent-surface));
+    --button-text-color: var(--pf1-insp-text, var(--pf1n-ink));
   }
 
   .pf1-next-imbalance-panel {
@@ -8306,7 +8788,7 @@
 @media (prefers-reduced-motion: reduce) {
   .pf1-next-metamagic-drawer *,
   .pf1-next-build-inspector * {
-    transition: none;
+    transition: none !important;
   }
 }
 
@@ -9542,8 +10024,8 @@
 
     --pf1b-green: var(--pf1n-green, #53c987);
     --pf1b-green-surface: var(--pf1n-green-surface, rgba(83, 201, 135, 0.15));
-    --pf1b-amber: var(--pf1n-slate-info, #7ab8d9);
-    --pf1b-amber-surface: var(--pf1n-slate-info-surface, rgba(122, 184, 217, 0.16));
+    --pf1b-amber: var(--pf1n-amber);
+    --pf1b-amber-surface: var(--pf1n-amber-surface);
     --pf1b-red: var(--pf1n-red, #ec7070);
     --pf1b-red-surface: var(--pf1n-red-surface, rgba(236, 112, 112, 0.16));
     --pf1b-blue: var(--pf1n-blue, #6cb8f8);
@@ -9581,8 +10063,8 @@
 
     --pf1b-green: var(--pf1n-green, #1e7348);
     --pf1b-green-surface: var(--pf1n-green-surface, rgba(30, 115, 72, 0.11));
-    --pf1b-amber: var(--pf1n-slate-info, #3a6b8c);
-    --pf1b-amber-surface: var(--pf1n-slate-info-surface, rgba(58, 107, 140, 0.13));
+    --pf1b-amber: var(--pf1n-amber);
+    --pf1b-amber-surface: var(--pf1n-amber-surface);
     --pf1b-red: var(--pf1n-red, #a62a2a);
     --pf1b-red-surface: var(--pf1n-red-surface, rgba(166, 42, 42, 0.11));
     --pf1b-blue: var(--pf1n-blue, #23629e);
@@ -9610,6 +10092,15 @@
     font-variant-numeric: tabular-nums;
     line-height: 1.45;
     overflow: hidden;
+    /* Neutralize Foundry v14 global button red shadow/focus tokens inside Builder */
+    --color-shadow-primary: var(--pf1b-accent, var(--pf1n-accent));
+    --button-background-color: var(--pf1b-bg-subtle, var(--pf1n-bg-subtle));
+    --button-text-color: var(--pf1b-ink, var(--pf1n-ink));
+    --button-border-color: var(--pf1b-border-strong, var(--pf1n-border-strong));
+    --button-hover-background-color: var(--pf1b-bg-hover, var(--pf1n-bg-hover));
+    --button-hover-text-color: var(--pf1b-ink, var(--pf1n-ink));
+    --button-hover-border-color: var(--pf1b-accent-border, var(--pf1n-accent-border));
+    --button-focus-outline-color: var(--pf1b-accent, var(--pf1n-accent));
   }
 
   /* Header */
@@ -9658,19 +10149,31 @@
 
   .pf1b-segmented {
     display: inline-flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
     padding: 2px;
     border: 1px solid var(--pf1b-border-strong, var(--pf1n-border-strong));
     border-radius: var(--pf1n-radius-md, 7px);
     background: var(--pf1b-bg-subtle, var(--pf1n-bg-subtle));
   }
 
-  .pf1b-seg-btn {
+  :scope button.pf1b-seg-btn,
+  :scope button.pf1b-ruleset-btn {
+    width: auto;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    margin: 0;
+    box-shadow: none;
     min-height: 1.65rem;
     padding: 0.15rem 0.65rem;
     border: 0;
     border-radius: var(--pf1n-radius-sm, 4px);
     background: transparent;
     color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    --button-background-color: transparent;
+    --button-text-color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    --button-border-color: transparent;
+    --button-focus-outline-color: var(--pf1b-accent, var(--pf1n-accent));
     font: inherit;
     font-size: 0.75rem;
     font-weight: 600;
@@ -9678,26 +10181,34 @@
     transition: background-color var(--pf1n-transition-fast, 120ms ease), color var(--pf1n-transition-fast, 120ms ease);
   }
 
-  .pf1b-seg-btn.is-active {
-    background: var(--pf1b-accent-surface, var(--pf1n-gold-surface));
+  :scope button.pf1b-seg-btn.is-active,
+  :scope button.pf1b-ruleset-btn.is-active {
+    background: var(--pf1b-accent-surface, var(--pf1n-accent-surface));
     color: var(--pf1b-ink, var(--pf1n-ink));
+    --button-background-color: var(--pf1b-accent-surface, var(--pf1n-accent-surface));
+    --button-text-color: var(--pf1b-ink, var(--pf1n-ink));
+    box-shadow: none;
   }
 
-  .pf1b-close-btn {
+  :scope button.pf1b-close-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex: 0 0 auto;
     width: 1.85rem;
     height: 1.85rem;
+    margin: 0;
+    padding: 0;
     border: 0;
     border-radius: var(--pf1n-radius-sm, 4px);
     background: transparent;
     color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    box-shadow: none;
     cursor: pointer;
     transition: background-color var(--pf1n-transition-fast, 120ms ease), color var(--pf1n-transition-fast, 120ms ease);
   }
 
-  .pf1b-close-btn:hover {
+  :scope button.pf1b-close-btn:hover {
     background: var(--pf1b-bg-hover, var(--pf1n-bg-hover));
     color: var(--pf1b-ink, var(--pf1n-ink));
   }
@@ -9718,16 +10229,22 @@
     list-style: none;
   }
 
-  .pf1b-step-btn {
+  :scope button.pf1b-step-btn {
     display: flex;
     align-items: center;
     gap: 0.45rem;
     width: 100%;
+    margin: 0;
     padding: 0.45rem 0.6rem;
     border: 1px solid var(--pf1b-border, var(--pf1n-border-subtle));
     border-radius: var(--pf1n-radius-md, 7px);
     background: var(--pf1b-bg-surface, var(--pf1n-bg-surface));
     color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    box-shadow: none;
+    --button-border-color: var(--pf1b-border, var(--pf1n-border-subtle));
+    --button-background-color: var(--pf1b-bg-surface, var(--pf1n-bg-surface));
+    --button-text-color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    --button-focus-outline-color: var(--pf1b-accent, var(--pf1n-accent));
     font: inherit;
     font-size: 0.75rem;
     font-weight: 500;
@@ -9739,20 +10256,26 @@
       color var(--pf1n-transition-fast, 120ms ease);
   }
 
-  .pf1b-step-btn:hover {
+  :scope button.pf1b-step-btn:hover {
     background: var(--pf1b-bg-hover, var(--pf1n-bg-hover));
     color: var(--pf1b-ink, var(--pf1n-ink));
+    box-shadow: none;
   }
 
-  .pf1b-step-btn.is-active {
-    border-color: var(--pf1b-accent-border, var(--pf1n-gold-border));
-    background: var(--pf1b-accent-surface, var(--pf1n-gold-surface));
+  :scope button.pf1b-step-btn.is-active {
+    border-color: var(--pf1b-accent-border, var(--pf1n-accent-border));
+    background: var(--pf1b-accent-surface, var(--pf1n-accent-surface));
     color: var(--pf1b-ink, var(--pf1n-ink));
     font-weight: 600;
+    box-shadow: 0 0 0 1px var(--pf1b-accent-border, var(--pf1n-accent-border));
+    --button-border-color: var(--pf1b-accent-border, var(--pf1n-accent-border));
+    --button-background-color: var(--pf1b-accent-surface, var(--pf1n-accent-surface));
+    --button-text-color: var(--pf1b-ink, var(--pf1n-ink));
   }
 
-  .pf1b-step-btn.has-warning {
+  :scope button.pf1b-step-btn.has-warning:not(.is-active) {
     border-color: var(--pf1b-red, var(--pf1n-red));
+    --button-border-color: var(--pf1b-red, var(--pf1n-red));
   }
 
   .pf1b-step-num {
@@ -9884,18 +10407,27 @@
     gap: 0.35rem;
   }
 
-  .pf1b-pill,
-  .pf1b-spell-pill {
+  :scope button.pf1b-pill,
+  :scope button.pf1b-spell-pill {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.35rem;
+    width: auto;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    margin: 0;
     min-height: 1.75rem;
     padding: 0.15rem 0.65rem;
     border: 1px solid var(--pf1b-border, var(--pf1n-border-subtle));
     border-radius: var(--pf1n-radius-pill, 999px);
     background: var(--pf1b-bg-subtle, var(--pf1n-bg-subtle));
     color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    box-shadow: none;
+    --button-border-color: var(--pf1b-border, var(--pf1n-border-subtle));
+    --button-background-color: var(--pf1b-bg-subtle, var(--pf1n-bg-subtle));
+    --button-text-color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    --button-focus-outline-color: var(--pf1b-accent, var(--pf1n-accent));
     font: inherit;
     font-size: 0.75rem;
     font-weight: 500;
@@ -9906,18 +10438,27 @@
       color var(--pf1n-transition-fast, 120ms ease);
   }
 
-  .pf1b-pill:hover,
-  .pf1b-spell-pill:hover {
-    background: var(--pf1b-bg-hover, var(--pf1n-bg-hover));
-    color: var(--pf1b-ink, var(--pf1n-ink));
+  :scope .pf1b-alignment-grid button.pf1b-pill {
+    width: 100%;
   }
 
-  .pf1b-pill.is-active,
-  .pf1b-spell-pill.is-active {
-    border-color: var(--pf1b-accent-border, var(--pf1n-gold-border));
-    background: var(--pf1b-accent-surface, var(--pf1n-gold-surface));
+  :scope button.pf1b-pill:hover,
+  :scope button.pf1b-spell-pill:hover {
+    background: var(--pf1b-bg-hover, var(--pf1n-bg-hover));
+    color: var(--pf1b-ink, var(--pf1n-ink));
+    box-shadow: none;
+  }
+
+  :scope button.pf1b-pill.is-active,
+  :scope button.pf1b-spell-pill.is-active {
+    border-color: var(--pf1b-accent-border, var(--pf1n-accent-border));
+    background: var(--pf1b-accent-surface, var(--pf1n-accent-surface));
     color: var(--pf1b-ink, var(--pf1n-ink));
     font-weight: 600;
+    box-shadow: none;
+    --button-border-color: var(--pf1b-accent-border, var(--pf1n-accent-border));
+    --button-background-color: var(--pf1b-accent-surface, var(--pf1n-accent-surface));
+    --button-text-color: var(--pf1b-ink, var(--pf1n-ink));
   }
 
   /* Race & Class Cards */
@@ -9927,15 +10468,18 @@
     gap: var(--pf1n-space-2, 0.5rem);
   }
 
-  .pf1b-choice-card {
+  :scope button.pf1b-choice-card {
     display: flex;
     flex-direction: column;
     gap: 0.15rem;
+    width: 100%;
+    margin: 0;
     padding: 0.55rem 0.65rem;
     border: 1px solid var(--pf1b-border, var(--pf1n-border-subtle));
     border-radius: var(--pf1n-radius-md, 7px);
     background: var(--pf1b-bg-elevated, var(--pf1n-bg-elevated));
     color: var(--pf1b-ink, var(--pf1n-ink));
+    box-shadow: none;
     font: inherit;
     text-align: left;
     cursor: pointer;
@@ -9944,13 +10488,15 @@
       background-color var(--pf1n-transition-fast, 120ms ease);
   }
 
-  .pf1b-choice-card:hover {
+  :scope button.pf1b-choice-card:hover {
     background: var(--pf1b-bg-hover, var(--pf1n-bg-hover));
+    box-shadow: none;
   }
 
-  .pf1b-choice-card.is-active {
-    border-color: var(--pf1b-accent-border, var(--pf1n-gold-border));
-    background: var(--pf1b-accent-surface, var(--pf1n-gold-surface));
+  :scope button.pf1b-choice-card.is-active {
+    border-color: var(--pf1b-accent-border, var(--pf1n-accent-border));
+    background: var(--pf1b-accent-surface, var(--pf1n-accent-surface));
+    box-shadow: none;
   }
 
   .pf1b-choice-card-title {
@@ -9969,25 +10515,29 @@
     gap: 0.35rem;
   }
 
-  .pf1b-class-chip {
+  :scope button.pf1b-class-chip {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.35rem;
+    width: 100%;
+    margin: 0;
     padding: 0.4rem 0.55rem;
     border: 1px solid var(--pf1b-border, var(--pf1n-border-subtle));
     border-radius: var(--pf1n-radius-sm, 4px);
     background: var(--pf1b-bg-elevated, var(--pf1n-bg-elevated));
     color: var(--pf1b-ink, var(--pf1n-ink));
+    box-shadow: none;
     font: inherit;
     font-size: 0.75rem;
     cursor: pointer;
   }
 
-  .pf1b-class-chip.is-active {
-    border-color: var(--pf1b-accent-border, var(--pf1n-gold-border));
-    background: var(--pf1b-accent-surface, var(--pf1n-gold-surface));
+  :scope button.pf1b-class-chip.is-active {
+    border-color: var(--pf1b-accent-border, var(--pf1n-accent-border));
+    background: var(--pf1b-accent-surface, var(--pf1n-accent-surface));
     font-weight: 600;
+    box-shadow: none;
   }
 
   .pf1b-class-chip-hd {
@@ -10043,6 +10593,7 @@
   .pf1b-arch-main {
     display: flex;
     flex-direction: column;
+    flex: 1 1 auto;
     min-width: 0;
   }
 
@@ -10296,24 +10847,28 @@
     gap: 0.35rem;
   }
 
-  .pf1b-step-adj {
+  :scope button.pf1b-step-adj {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex: 0 0 auto;
     width: 1.45rem;
     height: 1.45rem;
+    margin: 0;
     padding: 0;
     border: 1px solid var(--pf1b-border-strong, var(--pf1n-border-strong));
     border-radius: var(--pf1n-radius-xs, 3px);
     background: var(--pf1b-bg-subtle, var(--pf1n-bg-subtle));
     color: var(--pf1b-ink, var(--pf1n-ink));
+    box-shadow: none;
     font: inherit;
     font-weight: 700;
     cursor: pointer;
   }
 
-  .pf1b-step-adj:hover {
+  :scope button.pf1b-step-adj:hover {
     background: var(--pf1b-bg-hover, var(--pf1n-bg-hover));
+    box-shadow: none;
   }
 
   .pf1b-num-val,
@@ -10396,10 +10951,16 @@
     font-weight: 600;
   }
 
-  .pf1b-chip-remove {
+  :scope button.pf1b-chip-remove {
+    width: auto;
+    flex: 0 0 auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0 0.15rem;
     border: 0;
     background: transparent;
     color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    box-shadow: none;
     font: inherit;
     font-weight: 700;
     cursor: pointer;
@@ -10740,16 +11301,26 @@
   }
 
   /* Buttons & Footer */
-  .pf1b-btn {
+  :scope button.pf1b-btn,
+  :scope button.pf1b-arch-btn,
+  :scope button[data-action="toggleArchetype"] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    width: auto;
+    flex: 0 0 auto;
+    margin: 0;
     min-height: 1.85rem;
     padding: 0.25rem 0.75rem;
     border: 1px solid var(--pf1b-border-strong, var(--pf1n-border-strong));
     border-radius: var(--pf1n-radius-sm, 4px);
     background: var(--pf1b-bg-subtle, var(--pf1n-bg-subtle));
     color: var(--pf1b-ink, var(--pf1n-ink));
+    box-shadow: none;
+    --button-border-color: var(--pf1b-border-strong, var(--pf1n-border-strong));
+    --button-background-color: var(--pf1b-bg-subtle, var(--pf1n-bg-subtle));
+    --button-text-color: var(--pf1b-ink, var(--pf1n-ink));
+    --button-focus-outline-color: var(--pf1b-accent, var(--pf1n-accent));
     font: inherit;
     font-size: 0.75rem;
     font-weight: 600;
@@ -10760,47 +11331,63 @@
       border-color var(--pf1n-transition-fast, 120ms ease);
   }
 
-  .pf1b-btn:hover:not(:disabled) {
+  :scope button.pf1b-btn:hover:not(:disabled),
+  :scope button.pf1b-arch-btn:hover:not(:disabled),
+  :scope button[data-action="toggleArchetype"]:hover:not(:disabled) {
     background: var(--pf1b-bg-hover, var(--pf1n-bg-hover));
+    box-shadow: none;
   }
 
-  .pf1b-btn:disabled {
+  :scope button.pf1b-btn:disabled {
     opacity: 0.42;
     cursor: not-allowed;
   }
 
-  .pf1b-btn--primary {
-    border-color: var(--pf1b-primary, var(--pf1n-crimson));
-    background: var(--pf1b-primary, var(--pf1n-crimson));
-    color: var(--pf1b-primary-ink, var(--pf1n-crimson-ink));
+  :scope button.pf1b-btn--primary {
+    border-color: var(--pf1b-primary, var(--pf1n-primary));
+    background: var(--pf1b-primary, var(--pf1n-primary));
+    color: var(--pf1b-primary-ink, var(--pf1n-primary-ink));
+    --button-border-color: var(--pf1b-primary, var(--pf1n-primary));
+    --button-background-color: var(--pf1b-primary, var(--pf1n-primary));
+    --button-text-color: var(--pf1b-primary-ink, var(--pf1n-primary-ink));
   }
 
-  .pf1b-btn--primary:hover:not(:disabled) {
-    border-color: var(--pf1b-primary-hover, var(--pf1n-crimson-hover));
-    background: var(--pf1b-primary-hover, var(--pf1n-crimson-hover));
+  :scope button.pf1b-btn--primary:hover:not(:disabled) {
+    border-color: var(--pf1b-primary-hover, var(--pf1n-primary-hover));
+    background: var(--pf1b-primary-hover, var(--pf1n-primary-hover));
   }
 
-  .pf1b-btn--active {
-    border-color: var(--pf1b-accent-border, var(--pf1n-gold-border));
-    background: var(--pf1b-accent-surface, var(--pf1n-gold-surface));
+  :scope button.pf1b-btn--active,
+  :scope button[data-action="toggleArchetype"].pf1b-btn--active {
+    border-color: var(--pf1b-accent-border, var(--pf1n-accent-border));
+    background: var(--pf1b-accent-surface, var(--pf1n-accent-surface));
+    color: var(--pf1b-ink, var(--pf1n-ink));
+    box-shadow: 0 0 0 1px var(--pf1b-accent-border, var(--pf1n-accent-border));
+    --button-border-color: var(--pf1b-accent-border, var(--pf1n-accent-border));
+    --button-background-color: var(--pf1b-accent-surface, var(--pf1n-accent-surface));
+    --button-text-color: var(--pf1b-ink, var(--pf1n-ink));
   }
 
-  .pf1b-btn--subtle {
+  :scope button.pf1b-btn--subtle {
     background: transparent;
     color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    --button-background-color: transparent;
+    --button-text-color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
   }
 
-  .pf1b-btn:focus-visible,
-  .pf1b-step-btn:focus-visible,
-  .pf1b-pill:focus-visible,
-  .pf1b-choice-card:focus-visible,
-  .pf1b-class-chip:focus-visible,
-  .pf1b-seg-btn:focus-visible,
-  .pf1b-close-btn:focus-visible,
+  :scope button.pf1b-btn:focus-visible,
+  :scope button.pf1b-step-btn:focus-visible,
+  :scope button.pf1b-pill:focus-visible,
+  :scope button.pf1b-spell-pill:focus-visible,
+  :scope button.pf1b-choice-card:focus-visible,
+  :scope button.pf1b-class-chip:focus-visible,
+  :scope button.pf1b-seg-btn:focus-visible,
+  :scope button.pf1b-close-btn:focus-visible,
   .pf1b-input:focus-visible,
   .pf1b-select:focus-visible {
-    outline: 2px solid var(--pf1b-accent, var(--pf1n-gold));
+    outline: 2px solid var(--pf1b-accent, var(--pf1n-accent));
     outline-offset: 2px;
+    box-shadow: none;
   }
 
   .pf1b-empty {
@@ -11072,10 +11659,15 @@
     transition: color var(--pf1n-transition-fast, 120ms ease);
   }
 
+  .pf1b-feat-action {
+    flex: 0 0 auto;
+  }
+
   .pf1b-btn:active:not(:disabled),
   .pf1b-step-adj:active:not(:disabled) {
     background: var(--pf1b-bg-active, var(--pf1n-bg-active));
     border-color: var(--pf1b-accent-border, var(--pf1n-accent-border));
+    box-shadow: none;
   }
 
   .pf1b-disclosure-summary:active,
@@ -11150,8 +11742,8 @@
 @media (prefers-reduced-motion: reduce) {
   .pf1-next-character-builder,
   .pf1-next-character-builder * {
-    transition: none;
-    animation: none;
+    transition: none !important;
+    animation: none !important;
     scroll-behavior: auto;
   }
 }

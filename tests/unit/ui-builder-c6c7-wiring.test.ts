@@ -12,6 +12,7 @@ import {
   allocateSkillRanks,
   createCharacterBuilderState,
   finalizeBuilderToActorSpec,
+  formatPrestigeReasonForDisplay,
   pickFeat,
   prepareCharacterBuilderContext,
   selectClass,
@@ -126,6 +127,12 @@ describe("Wave UI-1A — Live Character Builder UI Wiring (ARTs, Traits, Fractio
     expect(earlyCtx.prestigeEvaluation.legal).toBe(false);
     expect(earlyCtx.canFinalize).toBe(false);
     expect(earlyCtx.blockingReasons.some((r) => r.includes("arcane_spell_level_below_min"))).toBe(true);
+    expect(
+      earlyCtx.blockingReasonsDisplay.some(
+        (r) => r === "Eldritch Knight — Requires 3rd-level arcane spells (current: 2nd-level)",
+      ),
+    ).toBe(true);
+    expect(earlyCtx.blockingReasonsDisplay.every((r) => !r.includes("arcane_spell_level_below_min"))).toBe(true);
     const earlyEk = earlyCtx.prestigeCatalog.find((p) => p.id === "eldritch_knight")!;
     expect(earlyEk.entryEligible).toBe(false);
 
@@ -154,6 +161,29 @@ describe("Wave UI-1A — Live Character Builder UI Wiring (ARTs, Traits, Fractio
     const unboundCtx = prepareCharacterBuilderContext(unboundEk, index);
     expect(unboundCtx.prestigeEvaluation.legal).toBe(false);
     expect(unboundCtx.blockingReasons.some((r) => r.includes("single_target_prestige_requires_exactly_1_class"))).toBe(true);
+    expect(
+      unboundCtx.blockingReasonsDisplay.some(
+        (r) => r === "Eldritch Knight — Select 1 base spellcasting class to advance",
+      ),
+    ).toBe(true);
+    expect(
+      unboundCtx.blockingReasonsDisplay.every((r) => !r.includes("single_target_prestige_requires_exactly_1_class")),
+    ).toBe(true);
+
+    // Direct human-readable formatter checks for additional prestige codes
+    expect(formatPrestigeReasonForDisplay("bab_below_min:4<6")).toBe("Requires BAB +6 (current: +4)");
+    expect(formatPrestigeReasonForDisplay("missing_feat:martial_weapon_proficiency")).toBe(
+      "Requires feat: Martial Weapon Proficiency",
+    );
+    expect(formatPrestigeReasonForDisplay("skill_below_min:knowledge_arcana:2<5")).toBe(
+      "Requires 5 ranks in Knowledge Arcana (current: 2)",
+    );
+    expect(formatPrestigeReasonForDisplay("dual_prestige_requires_1_arcane_and_1_divine:got_0")).toBe(
+      "Select 2 distinct spellcasting classes (1 arcane and 1 divine)",
+    );
+    expect(formatPrestigeReasonForDisplay("arcane_spell_level_below_min:0<2")).toBe(
+      "Requires 2nd-level arcane spells (current: none)",
+    );
 
     // Dual-target check: Mystic Theurge accepts 1 arcane + 1 divine, rejects single target
     let mt = createCharacterBuilderState({

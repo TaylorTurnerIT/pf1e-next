@@ -68,6 +68,9 @@
     font-variant-numeric: tabular-nums;
     line-height: 1.4;
     overflow: hidden;
+    /* Neutralize Foundry v14 global button red shadow/focus tokens inside Inspector/Drawer */
+    --color-shadow-primary: var(--pf1-insp-accent, var(--pf1n-accent));
+    --button-focus-outline-color: var(--pf1-insp-accent, var(--pf1n-accent));
   }
 
   .pf1-next-drawer-header {
@@ -105,30 +108,34 @@
     opacity: 0.7;
   }
 
-  .pf1-next-drawer-close {
+  :scope button.pf1-next-drawer-close {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex: 0 0 auto;
     width: 1.75rem;
     height: 1.75rem;
+    margin: 0;
     padding: 0;
     border: none;
     border-radius: 5px;
     background: transparent;
     color: var(--pf1-insp-text-muted, inherit);
+    box-shadow: none;
     cursor: pointer;
     transition: background-color 120ms ease, color 120ms ease;
   }
 
-  .pf1-next-drawer-close:hover {
-    background: var(--pf1-insp-surface-hover, rgba(128, 128, 128, 0.14));
-    color: var(--pf1-insp-text, inherit);
+  :scope button.pf1-next-drawer-close:hover {
+    background: var(--pf1-insp-surface-hover, var(--pf1n-bg-hover));
+    color: var(--pf1-insp-text, var(--pf1n-ink));
+    box-shadow: none;
   }
 
-  .pf1-next-drawer-close:focus-visible {
-    outline: 2px solid var(--pf1-insp-accent, #d48c3e);
+  :scope button.pf1-next-drawer-close:focus-visible {
+    outline: 2px solid var(--pf1-insp-accent, var(--pf1n-accent));
     outline-offset: 1px;
+    box-shadow: none;
   }
 
   .pf1-next-drawer-body {
@@ -154,16 +161,24 @@
     font-size: var(--font-size-12, 0.75rem);
   }
 
-  .pf1-next-btn {
+  :scope button.pf1-next-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    width: auto;
+    flex: 0 0 auto;
+    margin: 0;
     min-height: 1.85rem;
     padding: 0.25rem 0.7rem;
-    border: 1px solid var(--pf1-insp-border, rgba(128, 128, 128, 0.28));
+    border: 1px solid var(--pf1-insp-border, var(--pf1n-border-subtle));
     border-radius: 5px;
-    background: var(--pf1-insp-surface-subtle, rgba(128, 128, 128, 0.08));
-    color: var(--pf1-insp-text, inherit);
+    background: var(--pf1-insp-surface-subtle, var(--pf1n-bg-subtle));
+    color: var(--pf1-insp-text, var(--pf1n-ink));
+    box-shadow: none;
+    --button-border-color: var(--pf1-insp-border, var(--pf1n-border-subtle));
+    --button-background-color: var(--pf1-insp-surface-subtle, var(--pf1n-bg-subtle));
+    --button-text-color: var(--pf1-insp-text, var(--pf1n-ink));
+    --button-focus-outline-color: var(--pf1-insp-accent, var(--pf1n-accent));
     font: inherit;
     font-size: var(--font-size-12, 0.75rem);
     font-weight: 600;
@@ -173,39 +188,49 @@
     transition: background-color 120ms ease, border-color 120ms ease;
   }
 
-  .pf1-next-btn:hover:not(:disabled) {
-    background: var(--pf1-insp-surface-hover, rgba(128, 128, 128, 0.16));
+  :scope button.pf1-next-btn:hover:not(:disabled) {
+    background: var(--pf1-insp-surface-hover, var(--pf1n-bg-hover));
+    box-shadow: none;
   }
 
-  .pf1-next-btn:focus-visible {
-    outline: 2px solid var(--pf1-insp-accent, #d48c3e);
+  :scope button.pf1-next-btn:focus-visible {
+    outline: 2px solid var(--pf1-insp-accent, var(--pf1n-accent));
     outline-offset: 1px;
+    box-shadow: none;
   }
 
-  .pf1-next-btn:disabled {
+  :scope button.pf1-next-btn:disabled {
     opacity: 0.45;
     cursor: not-allowed;
   }
 
-  .pf1-next-btn--primary {
-    border-color: var(--pf1-insp-primary-bg, #b85c28);
-    background: var(--pf1-insp-primary-bg, #b85c28);
-    color: var(--pf1-insp-primary-text, #ffffff);
+  :scope button.pf1-next-btn--primary {
+    border-color: var(--pf1-insp-primary-bg, var(--pf1n-primary));
+    background: var(--pf1-insp-primary-bg, var(--pf1n-primary));
+    color: var(--pf1-insp-primary-text, var(--pf1n-primary-ink));
+    --button-border-color: var(--pf1-insp-primary-bg, var(--pf1n-primary));
+    --button-background-color: var(--pf1-insp-primary-bg, var(--pf1n-primary));
+    --button-text-color: var(--pf1-insp-primary-text, var(--pf1n-primary-ink));
   }
 
-  .pf1-next-btn--primary:hover:not(:disabled) {
-    border-color: var(--pf1-insp-primary-hover, #cf6b32);
-    background: var(--pf1-insp-primary-hover, #cf6b32);
+  :scope button.pf1-next-btn--primary:hover:not(:disabled) {
+    border-color: var(--pf1-insp-primary-hover, var(--pf1n-primary-hover));
+    background: var(--pf1-insp-primary-hover, var(--pf1n-primary-hover));
+    box-shadow: none;
   }
 
-  .pf1-next-btn--subtle {
+  :scope button.pf1-next-btn--subtle {
     background: transparent;
-    color: var(--pf1-insp-text-muted, inherit);
+    color: var(--pf1-insp-text-muted, var(--pf1n-ink-muted));
+    --button-background-color: transparent;
+    --button-text-color: var(--pf1-insp-text-muted, var(--pf1n-ink-muted));
   }
 
-  .pf1-next-btn--active {
-    border-color: var(--pf1-insp-accent-border, rgba(212, 140, 62, 0.6));
-    background: var(--pf1-insp-accent-bg, rgba(212, 140, 62, 0.18));
+  :scope button.pf1-next-btn--active {
+    border-color: var(--pf1-insp-accent-border, var(--pf1n-accent-border));
+    background: var(--pf1-insp-accent-bg, var(--pf1n-accent-surface));
+    --button-border-color: var(--pf1-insp-accent-border, var(--pf1n-accent-border));
+    --button-background-color: var(--pf1-insp-accent-bg, var(--pf1n-accent-surface));
   }
 }
 
@@ -450,13 +475,25 @@
     border-bottom: 1px solid var(--pf1-insp-border, rgba(128, 128, 128, 0.2));
   }
 
-  .pf1-next-role-pill {
+  :scope button.pf1-next-role-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    margin: 0;
     min-height: 1.7rem;
     padding: 0.15rem 0.65rem;
-    border: 1px solid var(--pf1-insp-border, rgba(128, 128, 128, 0.25));
+    border: 1px solid var(--pf1-insp-border, var(--pf1n-border-subtle));
     border-radius: 999px;
     background: transparent;
-    color: var(--pf1-insp-text-muted, inherit);
+    color: var(--pf1-insp-text-muted, var(--pf1n-ink-muted));
+    box-shadow: none;
+    --button-border-color: var(--pf1-insp-border, var(--pf1n-border-subtle));
+    --button-background-color: transparent;
+    --button-text-color: var(--pf1-insp-text-muted, var(--pf1n-ink-muted));
+    --button-focus-outline-color: var(--pf1-insp-accent, var(--pf1n-accent));
     font: inherit;
     font-size: var(--font-size-12, 0.75rem);
     font-weight: 500;
@@ -464,21 +501,27 @@
     transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
   }
 
-  .pf1-next-role-pill:hover {
-    background: var(--pf1-insp-surface-hover, rgba(128, 128, 128, 0.12));
-    color: var(--pf1-insp-text, inherit);
+  :scope button.pf1-next-role-pill:hover {
+    background: var(--pf1-insp-surface-hover, var(--pf1n-bg-hover));
+    color: var(--pf1-insp-text, var(--pf1n-ink));
+    box-shadow: none;
   }
 
-  .pf1-next-role-pill:focus-visible {
-    outline: 2px solid var(--pf1-insp-accent, #d48c3e);
+  :scope button.pf1-next-role-pill:focus-visible {
+    outline: 2px solid var(--pf1-insp-accent, var(--pf1n-accent));
     outline-offset: 1px;
+    box-shadow: none;
   }
 
-  .pf1-next-role-pill.is-active {
-    border-color: var(--pf1-insp-accent-border, rgba(212, 140, 62, 0.62));
-    background: var(--pf1-insp-accent-bg, rgba(212, 140, 62, 0.18));
-    color: var(--pf1-insp-text, inherit);
+  :scope button.pf1-next-role-pill.is-active {
+    border-color: var(--pf1-insp-accent-border, var(--pf1n-accent-border));
+    background: var(--pf1-insp-accent-bg, var(--pf1n-accent-surface));
+    color: var(--pf1-insp-text, var(--pf1n-ink));
     font-weight: 600;
+    box-shadow: none;
+    --button-border-color: var(--pf1-insp-accent-border, var(--pf1n-accent-border));
+    --button-background-color: var(--pf1-insp-accent-bg, var(--pf1n-accent-surface));
+    --button-text-color: var(--pf1-insp-text, var(--pf1n-ink));
   }
 
   .pf1-next-imbalance-panel {
@@ -746,6 +789,6 @@
 @media (prefers-reduced-motion: reduce) {
   .pf1-next-metamagic-drawer *,
   .pf1-next-build-inspector * {
-    transition: none;
+    transition: none !important;
   }
 }

@@ -126,6 +126,12 @@
   color: var(--poly-accent);
 }
 
+.pf1-poly-mini-tag {
+  justify-self: start;
+  width: auto;
+}
+
+.pf1-poly-form-item.is-current .pf1-poly-mini-tag,
 .pf1-poly-mini-tag.is-eligible {
   background: var(--poly-green-bg);
   border-color: var(--poly-green);
@@ -143,29 +149,44 @@
   border-bottom: 1px solid var(--poly-border);
 }
 
+.pf1-poly-header-actions {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: var(--pf1n-space-2);
+}
+
 .pf1-poly-family-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: var(--pf1n-space-1);
 }
 
-.pf1-poly-tab {
-  padding: 0.24rem 0.55rem;
-  border-radius: var(--pf1n-radius-sm, 4px);
+.pf1-next-polymorph-window .pf1-poly-tab {
+  width: auto;
+  height: auto;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: var(--pf1n-space-1) var(--pf1n-space-2);
+  border-radius: var(--pf1n-radius-sm);
   border: 1px solid var(--poly-border);
   background: var(--poly-bg);
   color: var(--poly-muted);
   font-size: 0.74rem;
   font-weight: 600;
+  line-height: 1.25;
   cursor: pointer;
 }
 
-.pf1-poly-tab:hover {
+.pf1-next-polymorph-window .pf1-poly-tab:hover {
   border-color: var(--poly-accent-border);
   color: var(--poly-accent);
 }
 
-.pf1-poly-tab.is-active {
+.pf1-next-polymorph-window .pf1-poly-tab.is-active {
   background: var(--poly-primary);
   border-color: var(--poly-primary);
   color: var(--poly-primary-ink);
@@ -175,6 +196,7 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  flex: 0 0 auto;
 }
 
 .pf1-poly-search {
@@ -187,9 +209,14 @@
   font-size: 0.76rem;
 }
 
-.pf1-poly-clear-btn {
+.pf1-next-polymorph-window .pf1-poly-clear-btn {
   position: absolute;
   right: 0.2rem;
+  width: auto;
+  height: auto;
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 0 var(--pf1n-space-1);
   border: 0;
   background: transparent;
   color: var(--poly-muted);
@@ -221,6 +248,7 @@
 
 .pf1-poly-form-item {
   width: 100%;
+  height: auto;
   text-align: left;
   padding: 0.45rem 0.55rem;
   border-radius: var(--pf1n-radius-sm, 4px);
@@ -229,6 +257,8 @@
   color: var(--poly-ink);
   cursor: pointer;
   display: grid;
+  justify-items: stretch;
+  align-content: start;
   gap: 0.16rem;
 }
 
@@ -272,7 +302,12 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: var(--pf1n-space-3);
+}
+
+.pf1-poly-preview-head > div {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .pf1-poly-preview-title {
@@ -287,31 +322,41 @@
   color: var(--poly-muted);
 }
 
-.pf1-poly-btn {
+.pf1-next-polymorph-window .pf1-poly-btn {
+  width: auto;
+  height: auto;
+  flex: 0 0 auto;
+  white-space: nowrap;
   padding: 0.36rem 0.78rem;
-  border-radius: var(--pf1n-radius-sm, 4px);
+  border-radius: var(--pf1n-radius-sm);
   border: 1px solid var(--poly-border-strong);
   background: var(--poly-elevated);
   color: var(--poly-ink);
   font-size: 0.78rem;
   font-weight: 600;
+  line-height: 1.25;
   cursor: pointer;
 }
 
-.pf1-poly-btn.is-primary {
+.pf1-next-polymorph-window .pf1-poly-btn.is-primary {
   background: var(--poly-primary);
   border-color: var(--poly-primary);
   color: var(--poly-primary-ink);
 }
 
-.pf1-poly-btn.is-primary:hover {
+.pf1-next-polymorph-window .pf1-poly-btn.is-primary:hover {
   background: var(--poly-primary-hover);
 }
 
-.pf1-poly-btn.is-revert {
-  background: var(--poly-crimson-bg);
-  border-color: var(--poly-crimson);
-  color: var(--poly-crimson);
+.pf1-next-polymorph-window .pf1-poly-btn.is-revert {
+  background: var(--pf1n-crimson);
+  border-color: var(--pf1n-crimson);
+  color: var(--pf1n-crimson-ink);
+}
+
+.pf1-next-polymorph-window .pf1-poly-btn.is-revert:hover {
+  background: var(--pf1n-crimson-hover);
+  border-color: var(--pf1n-crimson-hover);
 }
 
 .pf1-poly-warnings {
@@ -389,6 +434,7 @@
 .pf1-poly-kv dd {
   margin: 0;
   font-weight: 600;
+  color: var(--poly-ink);
 }
 
 .pf1-poly-stat-list,

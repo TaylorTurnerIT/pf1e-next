@@ -3115,54 +3115,163 @@
 /* ----------------------------------------- */
 /*  PF1e-Next Embedded Feature Integration   */
 /* ----------------------------------------- */
+.pf1alt.sheet {
+  --color-header-background: var(--pf1alt-header-bg);
+  --color-border-highlight: var(--pf1alt-rollable-color);
+  --color-shadow-primary: var(--pf1alt-rollable-color);
+  --color-underline-header: transparent;
+  --pf1-header-bg: var(--pf1alt-header-bg);
+  --pf1-header-underline: var(--pf1alt-divider-color);
+  --pf1alt-win-header-ink: var(--pf1n-primary-ink);
+  --pf1alt-win-header-border: var(--pf1n-border-strong);
+  --pf1alt-win-header-hover-bg: var(--pf1n-primary);
+  --pf1alt-win-header-focus: var(--pf1n-xp-bar);
+}
+
+.theme-dark .pf1alt.sheet:not(.theme-light),
+.pf1alt.sheet.theme-dark {
+  --color-header-background: var(--pf1n-box-header-bg);
+  --pf1-header-bg: var(--pf1n-box-header-bg);
+  --pf1alt-win-header-ink: var(--pf1n-box-header-ink);
+  --pf1alt-win-header-hover-bg: var(--pf1n-bg-hover);
+  --pf1alt-win-header-focus: var(--pf1n-accent);
+}
+
+.pf1alt.sheet .window-header {
+  background: var(--color-header-background);
+  color: var(--pf1alt-win-header-ink);
+  border-bottom: 1px solid var(--pf1alt-win-header-border);
+}
+
+.pf1alt.sheet .window-header .window-title {
+  color: var(--pf1alt-win-header-ink);
+  border-bottom: none;
+}
+
+.pf1alt.sheet .window-header :is(.header-control, a, button),
+.pf1alt.sheet .window-header :is(.header-control, a, button, .toggle-mode) span {
+  color: var(--pf1alt-win-header-ink);
+}
+
+.pf1alt.sheet .window-header :is(.header-control, a, button) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  --button-background-color: transparent;
+  --button-text-color: var(--pf1alt-win-header-ink);
+  --button-border-color: transparent;
+  --button-hover-background-color: var(--pf1alt-win-header-hover-bg);
+  --button-hover-text-color: var(--pf1alt-win-header-ink);
+  --button-hover-border-color: var(--pf1alt-win-header-focus);
+}
+
+.pf1alt.sheet .window-header :is(.header-control, a, button):hover {
+  background: var(--pf1alt-win-header-hover-bg);
+  color: var(--pf1alt-win-header-ink);
+  box-shadow: none;
+}
+
+.pf1alt.sheet .window-header :is(.header-control, a, button):focus-visible {
+  outline: 2px solid var(--pf1alt-win-header-focus);
+  outline-offset: 1px;
+}
+
 .pf1alt.sheet.actor {
-  .sheet-header .charlevel {
-    flex: 0 1 auto;
-    min-width: 240px;
+  .sheet-header {
+    min-width: 0;
+  }
+
+  .sheet-header .header-details {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .sheet-header .header-details > .flexrow {
+    min-width: 0;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sheet-header h1 {
+    min-width: 0;
+  }
+
+  .sheet-header .charlevel,
+  &.character .sheet-header .charlevel {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
     height: auto;
+    padding: 0 4px 2px;
     display: flex;
     flex-direction: column;
     gap: 3px;
+    box-sizing: border-box;
+  }
+
+  .sheet-header .charlevel > .flexrow {
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  &.character .sheet-header .charlevel .xpbar {
+    width: 100%;
   }
 
   .sheet-header .charlevel .level {
     height: auto;
     line-height: 1.15;
     white-space: nowrap;
+    flex: 0 0 auto;
   }
 
   .sheet-header .charlevel .experience {
     height: auto;
     line-height: 1.2;
     font-size: 12px;
+    white-space: nowrap;
   }
 
   /* Quiet PF1e-Next tool links in Alt-Sheet header (Builder / Inspector / Sidebar) */
   .pf1alt-next-header-tools {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    margin-left: auto;
+    flex-wrap: nowrap;
+    flex: 0 0 auto;
+    gap: 3px;
+    margin-left: 0;
+    min-width: 0;
   }
 
   .pf1alt-next-tool {
     appearance: none;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    height: 22px;
-    padding: 0 7px;
+    flex: 0 0 auto;
+    gap: 3px;
+    height: 21px;
+    padding: 0 6px;
     border-radius: 3px;
     border: 1px solid var(--pf1alt-border-color);
     background: var(--pf1alt-buttonbg);
     color: var(--pf1alt-buttoncolor);
     font-family: var(--pf1alt-simple-text-font);
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 600;
     font-variant: normal;
     line-height: 1;
     cursor: pointer;
     white-space: nowrap;
+  }
+
+  .sidebar .sheet-header .charlevel > .flexrow,
+  .sidebar .sheet-header .pf1alt-next-header-tools {
+    flex-wrap: wrap;
+    justify-content: flex-start;
   }
 
   .pf1alt-next-tool:not(:disabled):hover {
@@ -3367,6 +3476,10 @@
     align-items: stretch;
   }
 
+  .tri-column > * {
+    min-width: 0;
+  }
+
   .tri-column > ul.attributes.hp-and-stats {
     display: flex;
     flex-direction: column;
@@ -3374,12 +3487,38 @@
     align-items: stretch;
     margin: 0;
     padding: 0;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
     list-style: none;
   }
 
   .tri-column > ul.attributes.hp-and-stats > li {
     flex: 0 0 auto;
     width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    box-sizing: border-box;
+  }
+
+  .tri-column > ul.attributes.hp-and-stats button.rest {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    box-sizing: border-box;
+  }
+
+  .tri-column > ul.attributes.hp-and-stats .attribute-footer {
+    gap: 4px;
+    padding: 0 3px;
+    flex-wrap: nowrap;
+  }
+
+  .tri-column > ul.attributes.hp-and-stats span.hp-temp-input,
+  .tri-column > ul.attributes.hp-and-stats span.hp-nonlethal-input {
+    flex: 1 1 0;
+    width: auto !important;
+    min-width: 0;
   }
 
   .tri-column > ul.attributes.hp-and-stats ul.attributes {
@@ -3394,6 +3533,9 @@
   .tri-column > ul.attributes.hp-and-stats ul.attributes > li.attribute {
     flex: 1 1 0;
     min-width: 0;
+    margin-left: 0;
+    margin-right: 0;
+    box-sizing: border-box;
   }
 
   .ability-scores-simple .ability-simple {

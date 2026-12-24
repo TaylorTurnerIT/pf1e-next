@@ -45,6 +45,61 @@
   box-sizing: border-box;
 }
 
+/* Override Foundry v14 full-width button cascade & keep tabs/secret rolls single-line */
+.pf1-next-party-monitor-window .pf1-next-party-monitor .pf1-pm-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pf1n-space-2);
+}
+
+.pf1-next-party-monitor-window .pf1-next-party-monitor .pf1-pm-tabs {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  flex: 0 0 auto;
+  gap: var(--pf1n-space-1);
+}
+
+.pf1-next-party-monitor-window .pf1-next-party-monitor .pf1-pm-roll-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  flex: 0 1 auto;
+  gap: var(--pf1n-space-1);
+}
+
+.pf1-next-party-monitor-window .pf1-next-party-monitor .pf1-pm-tab,
+.pf1-next-party-monitor-window .pf1-next-party-monitor .pf1-pm-roll-btn,
+.pf1-next-party-monitor-window .pf1-next-party-monitor .pf1-pm-tweak-btn,
+.pf1-next-party-monitor-window .pf1-next-party-monitor .pf1-pm-dismiss-btn,
+.pf1-next-party-monitor-window .pf1-next-party-monitor .pf1-pm-pc-name {
+  width: auto;
+  height: auto;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  line-height: 1.25;
+}
+
+.pf1-next-party-monitor-window .pf1-next-party-monitor .pf1-pm-tab {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--pf1n-space-1) var(--pf1n-space-3);
+}
+
+.pf1-next-party-monitor-window .pf1-next-party-monitor .pf1-pm-roll-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--pf1n-space-1) var(--pf1n-space-2);
+}
+
+.pf1-next-party-monitor-window .pf1-next-party-monitor .pf1-pm-tab.is-active {
+  background: var(--pf1n-primary);
+  border-color: var(--pf1n-primary);
+  color: var(--pf1n-primary-ink);
+}
+
 /* Collapsed GM-Only Viewport Edge Tab (Anti-Clutter Contract) */
 .pf1-pm-edge-tab {
   position: fixed;

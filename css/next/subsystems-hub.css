@@ -45,6 +45,9 @@
   --button-focus-outline-color: var(--sub-accent);
   --color-header-background: var(--sub-header-bg);
   --color-border-highlight: var(--sub-accent);
+  --color-shadow-primary: var(--sub-accent);
+  --color-underline-header: transparent;
+  --pf1-header-underline: var(--sub-border);
 
   background: var(--sub-bg);
   border: 1px solid var(--sub-border-strong);
@@ -63,9 +66,14 @@
   color: var(--sub-header-ink);
 }
 
+.pf1-next-subsystems-hub-window .window-header .window-title {
+  border-bottom: none;
+}
+
 .pf1-next-subsystems-hub-window .window-header .header-control {
   background: transparent;
   border-color: transparent;
+  box-shadow: none;
 }
 
 .pf1-next-subsystems-hub-window .window-content {
@@ -591,7 +599,7 @@
   border-top: 1px solid var(--sub-border);
   font-size: 0.68rem;
   font-family: var(--pf1n-font-mono);
-  color: var(--sub-faint);
+  color: var(--sub-muted);
 }
 
 .pf1-next-subsystems-hub-window .pf1-subsystems-btn:focus-visible,
