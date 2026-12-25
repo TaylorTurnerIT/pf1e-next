@@ -39,6 +39,16 @@
             {{label}}
           </button>
         {{/each}}
+        {{#if showKnowledgeButton}}
+          <button
+            type="button"
+            class="pf1n-btn pf1n-btn--sm pf1-pm-roll-btn"
+            data-action="open-knowledge-check"
+            aria-label="Open Knowledge Check and Creature Identification"
+          >
+            Knowledge
+          </button>
+        {{/if}}
       </div>
     {{/if}}
   </header>

@@ -32,6 +32,7 @@ import {
   toEncounterPartyProfiles,
 } from "../../ux-next/apps/party-monitor.ts";
 import { ALT_SHEET_DEFAULT_THEME } from "../actor/alt-helpers.mjs";
+import { openKnowledgeCheck } from "./alt-knowledge-check-app.mjs";
 
 const EDGE_TAB_ID = "pf1-pm-edge-tab";
 const SCENE_TOOL_NAME = "partyMonitor";
@@ -898,6 +899,7 @@ export class AltPartyMonitorAppPF extends BaseApplication {
       onSwitchTab: ({ tab }) => this.switchTab(tab),
       onSecretGroupRoll: ({ rollKey }) => this.triggerSecretGroupRoll(rollKey),
       onClearGroupRoll: () => this.clearGroupRoll(),
+      onOpenKnowledgeCheck: () => this.openKnowledgeCheckDialog(),
       onRunEncounterCheck: () => this.refreshEncounterCheck(),
       onApplyEncounterTweak: ({ tweakId }) => this.applyTweakById(tweakId),
       onOpenActor: ({ actorId }) => this.openActorSheet(actorId),
@@ -925,6 +927,7 @@ export class AltPartyMonitorAppPF extends BaseApplication {
       "switch-tuner-subtab": AltPartyMonitorAppPF.#onAction,
       "secret-group-roll": AltPartyMonitorAppPF.#onAction,
       "clear-group-roll": AltPartyMonitorAppPF.#onAction,
+      "open-knowledge-check": AltPartyMonitorAppPF.#onAction,
       "run-encounter-check": AltPartyMonitorAppPF.#onAction,
       "apply-encounter-tweak": AltPartyMonitorAppPF.#onAction,
       "open-party-actor": AltPartyMonitorAppPF.#onAction,
@@ -1079,6 +1082,17 @@ export class AltPartyMonitorAppPF extends BaseApplication {
     if (!isCurrentUserGm(this.#runtime)) return;
     this.#lastGroupRoll = null;
     await this.render({ force: true });
+  }
+
+  async openKnowledgeCheckDialog() {
+    if (!isCurrentUserGm(this.#runtime)) return null;
+    const targets = Array.from(this.#runtime?.game?.user?.targets ?? []);
+    const target = targets[0] ?? null;
+    return openKnowledgeCheck({
+      runtime: this.#runtime,
+      target,
+      rollAllParty: true,
+    });
   }
 
   async refreshEncounterCheck() {

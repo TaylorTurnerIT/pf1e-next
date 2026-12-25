@@ -40,6 +40,7 @@ export type HudQuickChipAction =
   | "hudQuickStrike"
   | "hudTarget"
   | "hudHeal"
+  | "hudIdentify"
   | "hudOverflow";
 
 export interface HudQuickChip {
@@ -70,6 +71,7 @@ export interface BuildTokenHudQuickStripInput {
   readonly controlledStrikes?: readonly HudStrikeSummary[];
   readonly currentTargetDistanceFt?: number | null;
   readonly isAlreadyTargeted?: boolean;
+  readonly canIdentify?: boolean;
   readonly maxVisible?: number;
 }
 
@@ -158,6 +160,17 @@ export function buildTokenHudQuickStrip(input: BuildTokenHudQuickStripInput): To
           usesLabel: formatUsesLabel(st),
         });
       }
+    }
+    if (input.canIdentify === true) {
+      chips.push({
+        id: "hostile-identify",
+        action: "hudIdentify",
+        label: "Identify",
+        sourceActorId: input.controlledActorId ?? undefined,
+        targetTokenId: hudToken.id,
+        inReach: true,
+        priority: 40,
+      });
     }
   } else if (hudToken.isFriendly) {
     context = "ally";

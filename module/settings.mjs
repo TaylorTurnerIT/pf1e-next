@@ -959,6 +959,37 @@ export function registerSystemSettings() {
   });
 
   /**
+   * Knowledge check rules mode (strict Paizo 1PP RAW default vs optional PF2e-style progressive recall)
+   */
+  game.settings.register(PF1CONST.SYSTEM_ID, "knowledgeRulesMode", {
+    name: "Knowledge Check Rules Mode",
+    hint: "Paizo 1PP RAW allows one attempt per creature with no retries. PF2e-Style Progressive Recall (Homebrew) allows continuing to try with escalating DCs (+2/+5/+10) until you fail.",
+    scope: "world",
+    type: new fields.StringField({
+      initial: "paizo_1pp",
+      required: true,
+      blank: false,
+      choices: {
+        paizo_1pp: "Paizo 1PP RAW (No Retries)",
+        pf2e_progressive: "PF2e-Style Progressive Recall (Homebrew: Retry Until Fail)",
+      },
+    }),
+    default: "paizo_1pp",
+    config: true,
+  });
+
+  /**
+   * Sanitized per-species GM-approved Known Lore facts (GM-write, world-read)
+   */
+  game.settings.register(PF1CONST.SYSTEM_ID, "knownLore", {
+    name: "Known Lore",
+    scope: "world",
+    type: Object,
+    default: { version: 1, entries: {} },
+    config: false,
+  });
+
+  /**
    * Opt-in canvas tactical overlays (AoO, flanking, cover, reach)
    */
   game.settings.register(PF1CONST.SYSTEM_ID, "tacticalOverlaysEnabled", {

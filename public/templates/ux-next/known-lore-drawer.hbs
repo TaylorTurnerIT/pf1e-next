@@ -1,0 +1,68 @@
+{{! PF1e-Next Shared Known Lore Drawer (Sanitized GM-Approved Facts Only) }}
+<section class="pf1n-app-shell pf1-next-known-lore" aria-label="Known Lore">
+  <header class="pf1n-app-header pf1-kl-header">
+    <div class="pf1-kl-search-row">
+      <input
+        type="search"
+        name="loreSearch"
+        class="pf1n-input"
+        value="{{searchQuery}}"
+        placeholder="Filter creatures or revealed facts..."
+      />
+      <button
+        type="button"
+        class="pf1n-btn pf1n-btn--sm"
+        data-action="filter-known-lore"
+      >
+        Filter
+      </button>
+    </div>
+  </header>
+
+  <div class="pf1n-app-body pf1-kl-body">
+    {{#if hasEntries}}
+      <div class="pf1-kl-list">
+        {{#each entries}}
+          <article class="pf1n-card pf1-kl-entry" data-species-key="{{speciesKey}}">
+            <header class="pf1-kl-entry-head">
+              <strong>{{displayName}}</strong>
+              {{#if ../viewerIsGm}}
+                <button
+                  type="button"
+                  class="pf1n-btn pf1n-btn--ghost pf1n-btn--sm"
+                  data-action="clear-lore-species"
+                  data-species-key="{{speciesKey}}"
+                >
+                  Clear
+                </button>
+              {{/if}}
+            </header>
+            <ul class="pf1-kl-fact-list" role="list">
+              {{#each facts}}
+                <li class="pf1-kl-fact-item">
+                  <span><strong>{{label}}:</strong> {{text}}</span>
+                  {{#if ../../viewerIsGm}}
+                    <button
+                      type="button"
+                      class="pf1n-btn pf1n-btn--ghost pf1n-btn--sm"
+                      data-action="remove-lore-fact"
+                      data-species-key="{{../speciesKey}}"
+                      data-fact-id="{{id}}"
+                      aria-label="Remove revealed fact"
+                    >
+                      ×
+                    </button>
+                  {{/if}}
+                </li>
+              {{/each}}
+            </ul>
+          </article>
+        {{/each}}
+      </div>
+    {{else}}
+      <div class="pf1n-empty-state">
+        <p class="pf1-kc-subtext">No revealed creature lore yet.</p>
+      </div>
+    {{/if}}
+  </div>
+</section>

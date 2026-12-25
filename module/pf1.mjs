@@ -61,6 +61,7 @@ import * as pf1eNextFigmentBridge from "./ux-next/canvas/foundry-figment-bridge.
 import * as pf1eNextClockBridge from "./combat-next/foundry-clock-bridge.mjs";
 import * as pf1eNextSpellBridge from "./applications/actor/alt-spell-bridge.mjs";
 import { registerPartyMonitorUI } from "./applications/ux-next/alt-party-monitor-app.mjs";
+import { registerKnowledgeCheckUI } from "./applications/ux-next/alt-knowledge-check-app.mjs";
 import { registerMigrationWorkbenchUI } from "./applications/ux-next/alt-migration-workbench-app.mjs";
 import { registerResourceHistoryUI } from "./applications/ux-next/alt-resource-history-app.mjs";
 import { registerPolymorphUI } from "./applications/ux-next/alt-polymorph-app.mjs";
@@ -315,6 +316,7 @@ Hooks.once("init", function pf1Init() {
   pf1eNextAuraBridge.registerCanvasAuraBridge();
   pf1eNextFigmentBridge.registerCanvasFigmentBridge();
   pf1.applications.partyMonitorUI = registerPartyMonitorUI();
+  pf1.applications.knowledgeCheckUI = registerKnowledgeCheckUI();
   pf1.applications.migrationWorkbenchUI = registerMigrationWorkbenchUI();
   pf1.applications.resourceHistoryUI = registerResourceHistoryUI();
   pf1.applications.autoApplyBridge = registerAutoApplyBridge(globalThis);

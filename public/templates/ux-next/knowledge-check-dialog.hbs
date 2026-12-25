@@ -1,0 +1,402 @@
+{{! PF1e-Next Knowledge Check & Creature Identification Dialog }}
+<section class="pf1n-app-shell pf1-next-knowledge-check" data-mode="{{mode}}" aria-label="Knowledge Check">
+  <header class="pf1n-app-header pf1-kc-header">
+    <nav class="pf1n-tabs" role="tablist" aria-label="Knowledge Check Mode">
+      <button
+        type="button"
+        role="tab"
+        class="pf1n-tab{{#if isIdentifyMode}} is-active{{/if}}"
+        data-action="switch-knowledge-mode"
+        data-mode="identify-creature"
+        aria-selected="{{#if isIdentifyMode}}true{{else}}false{{/if}}"
+      >
+        Identify Creature
+      </button>
+      <button
+        type="button"
+        role="tab"
+        class="pf1n-tab{{#if isGeneralMode}} is-active{{/if}}"
+        data-action="switch-knowledge-mode"
+        data-mode="general-question"
+        aria-selected="{{#if isGeneralMode}}true{{else}}false{{/if}}"
+      >
+        General Question
+      </button>
+    </nav>
+
+    <div class="pf1n-action-row">
+      <button
+        type="button"
+        class="pf1n-btn pf1n-btn--ghost pf1n-btn--sm"
+        data-action="open-known-lore"
+      >
+        Known Lore{{#if hasKnownLore}} ({{knownLoreCount}}){{/if}}
+      </button>
+    </div>
+  </header>
+
+  <div class="pf1n-app-body pf1-kc-body">
+    {{#if isIdentifyMode}}
+      <section class="pf1n-card pf1-kc-target-card">
+        {{#if hasTarget}}
+          <div class="pf1-kc-target-head">
+            <strong>{{targetDisplayName}}</strong>
+            {{#if gmTargetMeta}}
+              <span class="pf1n-tag pf1n-tag--neutral">CR {{gmTargetMeta.cr}}</span>
+              <span class="pf1n-tag pf1n-tag--accent">{{gmTargetMeta.canonicalSkillLabel}}</span>
+            {{else}}
+              <span class="pf1n-tag pf1n-tag--neutral">Blind to GM</span>
+            {{/if}}
+            {{#if isProgressiveMode}}
+              <span class="pf1n-tag pf1n-tag--warn">2e Progressive</span>
+            {{/if}}
+          </div>
+          {{#if gmTargetMeta}}
+            <p class="pf1-kc-subtext">
+              Type: {{gmTargetMeta.creatureTypesLabel}} &middot; {{gmTargetMeta.dcFormulaLabel}}
+            </p>
+            {{#if gmTargetMeta.secondarySkills.length}}
+              <div class="pf1n-action-row pf1-kc-secondary-skills">
+                <span class="pf1-kc-label-inline">Secondary type:</span>
+                {{#each gmTargetMeta.secondarySkills}}
+                  <button
+                    type="button"
+                    class="pf1n-btn pf1n-btn--ghost pf1n-btn--sm"
+                    data-action="select-quick-skill"
+                    data-skill-id="{{skillId}}"
+                  >
+                    {{label}}
+                  </button>
+                {{/each}}
+              </div>
+            {{/if}}
+          {{else}}
+            <p class="pf1-kc-subtext">{{rulesModeLabel}}</p>
+          {{/if}}
+        {{else}}
+          <p class="pf1-kc-subtext">Target a creature token to identify it, or switch to General Question.</p>
+        {{/if}}
+      </section>
+    {{/if}}
+
+    <div class="pf1-kc-form-grid">
+      <label class="pf1-kc-field">
+        <span class="pf1-kc-label">Character</span>
+        <select name="actorId" class="pf1n-input">
+          {{#if canRollPartyGroup}}
+            <option value="__all_party__" {{#if rollAllParty}}selected{{/if}}>All Party PCs (Group Blind Roll)</option>
+          {{/if}}
+          {{#each actors}}
+            <option value="{{id}}" {{#if selected}}{{#unless ../rollAllParty}}selected{{/unless}}{{/if}}>{{name}}</option>
+          {{/each}}
+        </select>
+      </label>
+
+      <label class="pf1-kc-field">
+        <span class="pf1-kc-label">Skill (RAW Auto or Any Skill)</span>
+        <select name="selectedSkillId" class="pf1n-input">
+          {{#if isIdentifyMode}}
+            <option value="__raw_auto__" {{#if isRawAutoSelected}}selected{{/if}}>
+              Auto (RAW Creature-Type Knowledge)
+            </option>
+          {{/if}}
+          {{#each skillGroups}}
+            <optgroup label="{{groupLabel}}">
+              {{#each options}}
+                <option value="{{id}}" {{#if selected}}selected{{/if}}>
+                  {{label}} ({{modFormatted}} · {{rankLabel}}){{#if isRawRecommended}} [RAW]{{/if}}
+                </option>
+              {{/each}}
+            </optgroup>
+          {{/each}}
+        </select>
+      </label>
+    </div>
+
+    {{#if isIdentifyMode}}
+      <section class="pf1n-card pf1-kc-topics-card">
+        <div class="pf1-kc-topics-head">
+          <span class="pf1-kc-label">What do you want to learn? (Choose any)</span>
+        </div>
+        <div class="pf1-kc-topic-grid">
+          {{#each topicChoices}}
+            <label class="pf1-kc-topic-chip">
+              <input
+                type="checkbox"
+                name="requestedTopicId"
+                value="{{id}}"
+                {{#if selected}}checked{{/if}}
+              />
+              <span>{{shortLabel}}</span>
+            </label>
+          {{/each}}
+        </div>
+        <label class="pf1-kc-field">
+          <span class="pf1-kc-label">Specific Question (Optional)</span>
+          <input
+            type="text"
+            name="customQuestion"
+            class="pf1n-input"
+            value="{{customQuestion}}"
+            placeholder="e.g., Does it have a breath weapon or how do we stop its regeneration?"
+          />
+        </label>
+      </section>
+    {{/if}}
+
+    {{#if isGeneralMode}}
+      <div class="pf1-kc-presets">
+        <span class="pf1-kc-label">RAW Question DC:</span>
+        <div class="pf1n-action-row">
+          {{#each dcPresets}}
+            <button
+              type="button"
+              class="pf1n-btn pf1n-btn--ghost pf1n-btn--sm"
+              data-action="apply-dc-preset"
+              data-dc="{{dc}}"
+            >
+              {{label}} ({{dc}})
+            </button>
+          {{/each}}
+        </div>
+      </div>
+    {{/if}}
+
+    <details class="pf1n-card pf1-kc-options-drawer">
+      <summary class="pf1-kc-options-summary">Rules, Modifiers &amp; Overrides</summary>
+
+      <div class="pf1-kc-options-body">
+        {{#if viewerIsGm}}
+          <div class="pf1-kc-form-grid">
+            {{#if isIdentifyMode}}
+              <label class="pf1-kc-field">
+                <span class="pf1-kc-label">Creature Rarity</span>
+                <select name="rarity" class="pf1n-input">
+                  {{#each rarityOptions}}
+                    <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                  {{/each}}
+                </select>
+              </label>
+            {{/if}}
+
+            <label class="pf1-kc-field">
+              <span class="pf1-kc-label">Manual DC Override</span>
+              <input type="number" name="manualDc" class="pf1n-input" value="{{manualDc}}" placeholder="Auto" />
+            </label>
+
+            {{#if isIdentifyMode}}
+              <label class="pf1-kc-field">
+                <span class="pf1-kc-label">GM DC Modifier</span>
+                <input type="number" name="gmDcModifier" class="pf1n-input" value="{{gmDcModifier}}" />
+              </label>
+            {{/if}}
+
+            <label class="pf1-kc-field">
+              <span class="pf1-kc-label">Situational Check Modifier</span>
+              <input type="number" name="situationalModifier" class="pf1n-input" value="{{situationalModifier}}" />
+            </label>
+          </div>
+        {{/if}}
+
+        <fieldset class="pf1-kc-take-row">
+          <legend class="pf1-kc-label">Roll Mode</legend>
+          <label class="pf1-kc-check">
+            <input type="radio" name="takeMode" value="roll" {{#if isTakeRoll}}checked{{/if}} />
+            <span>Roll d20</span>
+          </label>
+          <label class="pf1-kc-check">
+            <input type="radio" name="takeMode" value="take10" {{#if isTake10}}checked{{/if}} />
+            <span>Take 10</span>
+          </label>
+          <label class="pf1-kc-check">
+            <input type="radio" name="takeMode" value="take20" {{#if isTake20}}checked{{/if}} />
+            <span>Take 20 (Lore Master / Eidetic)</span>
+          </label>
+        </fieldset>
+
+        <div class="pf1-kc-checks-grid">
+          <label class="pf1-kc-check">
+            <input type="checkbox" name="useLibrary" {{#if useLibrary}}checked{{/if}} />
+            <span>Library Research (1d4 hr, lifts untrained cap)</span>
+          </label>
+
+          <label class="pf1-kc-check">
+            <input type="checkbox" name="applyPartialRelatednessPenalty" {{#if applyPartialRelatednessPenalty}}checked{{/if}} />
+            <span>Partially Related Skill (-5)</span>
+          </label>
+
+          {{#if showInspirationToggle}}
+            <label class="pf1-kc-check">
+              <input type="checkbox" name="useInspiration" {{#if useInspiration}}checked{{/if}} />
+              <span>Add Inspiration Die</span>
+            </label>
+          {{/if}}
+
+          {{#if showKirinStyleToggle}}
+            <label class="pf1-kc-check">
+              <input type="checkbox" name="useKirinStyle" {{#if useKirinStyle}}checked{{/if}} />
+              <span>Kirin Style (Swift, DC 15 + CR)</span>
+            </label>
+          {{/if}}
+        </div>
+
+        {{#if viewerIsGm}}
+          <div class="pf1-kc-gm-overrides">
+            <label class="pf1-kc-field">
+              <span class="pf1-kc-label">Library Bonus</span>
+              <input type="number" name="libraryBonus" class="pf1n-input" value="{{libraryBonus}}" min="0" max="10" />
+            </label>
+            <label class="pf1-kc-check">
+              <input type="checkbox" name="gmAllowUntrained" {{#if gmAllowUntrained}}checked{{/if}} />
+              <span>GM: Allow Untrained</span>
+            </label>
+            <label class="pf1-kc-check">
+              <input type="checkbox" name="gmAllowRetry" {{#if gmAllowRetry}}checked{{/if}} />
+              <span>GM: Allow Retry</span>
+            </label>
+            <label class="pf1-kc-check">
+              <input type="checkbox" name="gmAllowTake10" {{#if gmAllowTake10}}checked{{/if}} />
+              <span>GM: Allow Take 10</span>
+            </label>
+            <label class="pf1-kc-check">
+              <input type="checkbox" name="gmAllowTake20" {{#if gmAllowTake20}}checked{{/if}} />
+              <span>GM: Allow Take 20</span>
+            </label>
+          </div>
+        {{/if}}
+      </div>
+    </details>
+
+    {{#if hasLastResult}}
+      <section class="pf1n-card pf1n-card--accent pf1-kc-result-card" data-gm-only="true">
+        <header class="pf1-kc-result-head">
+          <div>
+            <strong>GM Blind Result</strong>
+            <span class="pf1-kc-subtext">{{lastResultView.dcFormulaLabel}}</span>
+          </div>
+          <button
+            type="button"
+            class="pf1n-btn pf1n-btn--ghost pf1n-btn--sm"
+            data-action="clear-knowledge-result"
+            aria-label="Clear result"
+          >
+            ×
+          </button>
+        </header>
+
+        <ul class="pf1-kc-roller-list" role="list">
+          {{#each lastResultView.rollers}}
+            <li class="pf1-kc-roller-row{{#if passed}} is-pass{{else}} is-fail{{/if}}">
+              <div class="pf1-kc-roller-main">
+                <strong>{{actorName}}</strong>
+                <span class="pf1n-tag pf1n-tag--neutral">{{selectedSkillLabel}}</span>
+                {{#if isAlternateSkill}}
+                  <span class="pf1n-tag pf1n-tag--warn">Alternate</span>
+                {{/if}}
+                <span class="pf1-kc-roller-outcome">{{outcomeLabel}}</span>
+              </div>
+              {{#if eligible}}
+                <div class="pf1-kc-subtext">
+                  Total {{total}} (d20 {{d20}} {{modifierFormatted}}{{#if inspirationText}} {{inspirationText}}{{/if}})
+                </div>
+              {{else}}
+                <div class="pf1-kc-blocked">{{blockSummary}}</div>
+              {{/if}}
+            </li>
+          {{/each}}
+        </ul>
+
+        {{#if lastResultView.hasRequestedTopics}}
+          <div class="pf1-kc-requested-banner">
+            <span class="pf1-kc-label">Player Requested:</span>
+            <div class="pf1-kc-requested-tags">
+              {{#each lastResultView.requestedTopicLabels}}
+                <span class="pf1n-tag pf1n-tag--accent">{{this}}</span>
+              {{/each}}
+            </div>
+            {{#if lastResultView.hasCustomQuestion}}
+              <p class="pf1-kc-subtext">&ldquo;{{lastResultView.customQuestion}}&rdquo;</p>
+            {{/if}}
+          </div>
+        {{else if lastResultView.hasCustomQuestion}}
+          <div class="pf1-kc-requested-banner">
+            <span class="pf1-kc-label">Player Question:</span>
+            <p class="pf1-kc-subtext">&ldquo;{{lastResultView.customQuestion}}&rdquo;</p>
+          </div>
+        {{/if}}
+
+        {{#if lastResultView.hasFactCatalog}}
+          <div class="pf1-kc-facts-section">
+            <div class="pf1-kc-facts-head">
+              <strong>Select Facts to Reveal</strong>
+              <span class="pf1-kc-subtext">Earned budget: {{lastResultView.maxFactsUnlocked}}</span>
+            </div>
+
+            <div class="pf1-kc-facts-list">
+              {{#each lastResultView.facts}}
+                <label class="pf1-kc-fact-row{{#if alreadyRevealed}} is-revealed{{/if}}">
+                  <input
+                    type="checkbox"
+                    name="revealFactId"
+                    value="{{id}}"
+                    {{#if preselected}}checked{{/if}}
+                  />
+                  <div class="pf1-kc-fact-copy">
+                    <span class="pf1-kc-fact-title">
+                      {{label}}
+                      <span class="pf1n-tag pf1n-tag--neutral">{{tierLabel}}</span>
+                      {{#if requestedByPlayer}}
+                        <span class="pf1n-tag pf1n-tag--warn">Requested</span>
+                      {{/if}}
+                      {{#if alreadyRevealed}}
+                        <span class="pf1n-tag pf1n-tag--accent">Revealed</span>
+                      {{/if}}
+                    </span>
+                    <span class="pf1-kc-subtext">{{detail}}</span>
+                  </div>
+                </label>
+              {{/each}}
+            </div>
+
+            <label class="pf1-kc-field">
+              <span class="pf1-kc-label">Custom Fact Note (Optional)</span>
+              <input
+                type="text"
+                name="customRevealNote"
+                class="pf1n-input"
+                placeholder="Add a custom lore detail to include..."
+              />
+            </label>
+
+            <div class="pf1n-action-row pf1-kc-reveal-actions">
+              <button
+                type="button"
+                class="pf1n-btn pf1n-btn--primary pf1n-btn--sm"
+                data-action="reveal-to-party"
+              >
+                Reveal Selected to Party &amp; Save Lore
+              </button>
+              <button
+                type="button"
+                class="pf1n-btn pf1n-btn--ghost pf1n-btn--sm"
+                data-action="whisper-to-roller"
+              >
+                Whisper to Roller Only
+              </button>
+            </div>
+          </div>
+        {{/if}}
+      </section>
+    {{/if}}
+  </div>
+
+  <footer class="pf1n-app-footer pf1-kc-footer">
+    <button
+      type="button"
+      class="pf1n-btn pf1n-btn--primary"
+      data-action="run-knowledge-check"
+    >
+      {{submitLabel}}
+    </button>
+  </footer>
+</section>

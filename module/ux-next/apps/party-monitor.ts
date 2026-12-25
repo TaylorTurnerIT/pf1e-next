@@ -332,6 +332,7 @@ export interface PartyMonitorContext {
   readonly rows: readonly PartyMonitorPcRow[];
   readonly hasRows: boolean;
   readonly secretRollButtons: readonly SecretGroupRollButtonView[];
+  readonly showKnowledgeButton: boolean;
   readonly lastGroupRoll: SecretGroupRollResult | null;
   readonly hasLastGroupRoll: boolean;
   readonly hasEncounterConfigured: boolean;
@@ -587,6 +588,7 @@ export function preparePartyMonitorContext(
       rows: [],
       hasRows: false,
       secretRollButtons: [],
+      showKnowledgeButton: false,
       lastGroupRoll: null,
       hasLastGroupRoll: false,
       hasEncounterConfigured: false,
@@ -669,6 +671,7 @@ export function preparePartyMonitorContext(
     rows,
     hasRows: rows.length > 0,
     secretRollButtons,
+    showKnowledgeButton: true,
     lastGroupRoll: input.lastGroupRoll ?? null,
     hasLastGroupRoll: Boolean(input.lastGroupRoll && input.lastGroupRoll.entries.length > 0),
     hasEncounterConfigured,
@@ -697,6 +700,7 @@ export interface PartyMonitorActionCallbacks {
     readonly promptDc: boolean;
   }) => void | Promise<void>;
   readonly onClearGroupRoll?: () => void | Promise<void>;
+  readonly onOpenKnowledgeCheck?: () => void | Promise<void>;
   readonly onRunEncounterCheck?: () => void | Promise<void>;
   readonly onApplyEncounterTweak?: (params: { readonly tweakId: string }) => void | Promise<void>;
   readonly onOpenActor?: (params: { readonly actorId: string }) => void | Promise<void>;
@@ -727,6 +731,10 @@ export function createPartyMonitorActionHandlers(
     "clear-group-roll": () => {
       if (!callbacks.onClearGroupRoll) return;
       return callbacks.onClearGroupRoll();
+    },
+    "open-knowledge-check": () => {
+      if (!callbacks.onOpenKnowledgeCheck) return;
+      return callbacks.onOpenKnowledgeCheck();
     },
     "run-encounter-check": () => {
       if (!callbacks.onRunEncounterCheck) return;
