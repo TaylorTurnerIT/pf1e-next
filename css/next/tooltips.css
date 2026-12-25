@@ -1,0 +1,541 @@
+/**
+ * PF1e-Next Shared Tooltip System (Top-Layer Portal + Inline CSS Info Tooltip)
+ *
+ * Pure `--pf1n-*` token consumer (imported inside `layer(pf1n.components)`).
+ * Both modes share identical surface tokens, explicit typography reset (>= 12px),
+ * 10px border radius, polarity-aware floating shadow, spring motion anchored at
+ * the caret tip, and crisp 7px/6px double-triangle outlined carets.
+ */
+
+/* ============================================================================
+   1. Shared Tooltip Visual Surface (Portal)
+   ============================================================================ */
+
+.pf1n-tooltip,
+#pf1n-global-tooltip.ui-tooltip,
+#global-tooltip.ui-tooltip {
+  width: max-content;
+  max-width: min(300px, calc(100vw - 24px));
+  background: var(--pf1n-tooltip-bg);
+  border: 1px solid var(--pf1n-tooltip-border);
+  border-radius: var(--pf1n-radius-tooltip);
+  box-shadow: var(--pf1n-shadow-floating);
+  padding: 8px 12px;
+  color: var(--pf1n-ink);
+  font-family: var(--pf1n-font-sans);
+  font-size: var(--pf1n-fs-xs);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: left;
+  white-space: normal;
+  flex-direction: column;
+  gap: 4px;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+/* Top-layer portal positioning + closed state */
+#pf1n-global-tooltip,
+#global-tooltip {
+  position: fixed;
+  inset: auto; /* override UA popover inset: 0 */
+  margin: 0; /* override UA popover margin: auto */
+  overflow: visible; /* keep caret unclipped outside box */
+  display: none;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px) scale(0.95);
+  transform-origin: var(--tt-arrow-x, 50%) 100%;
+  transition:
+    opacity 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: var(--pf1n-z-tooltip);
+}
+
+#pf1n-global-tooltip[data-placement="bottom"],
+#global-tooltip[data-placement="bottom"] {
+  transform: translateY(-4px) scale(0.95);
+  transform-origin: var(--tt-arrow-x, 50%) 0%;
+}
+
+/* Open state — keep :popover-open and .is-visible in separate rules
+   so browsers without Popover API do not drop the whole selector list */
+#pf1n-global-tooltip:popover-open,
+#global-tooltip:popover-open {
+  display: flex;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+#pf1n-global-tooltip.is-visible,
+#global-tooltip.is-visible {
+  display: flex;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+/* Entry animation from display: none -> flex
+   Keep :popover-open and .is-visible in separate rules for Popover API fallback safety */
+@starting-style {
+  #pf1n-global-tooltip:popover-open,
+  #global-tooltip:popover-open {
+    opacity: 0;
+    transform: translateY(4px) scale(0.95);
+  }
+
+  #pf1n-global-tooltip[data-placement="bottom"]:popover-open,
+  #global-tooltip[data-placement="bottom"]:popover-open {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.95);
+  }
+
+  #pf1n-global-tooltip.is-visible,
+  #global-tooltip.is-visible {
+    opacity: 0;
+    transform: translateY(4px) scale(0.95);
+  }
+
+  #pf1n-global-tooltip[data-placement="bottom"].is-visible,
+  #global-tooltip[data-placement="bottom"].is-visible {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.95);
+  }
+}
+
+/* Crisp 7px border + 6px fill double-triangle caret */
+#pf1n-global-tooltip::before,
+#pf1n-global-tooltip::after,
+#global-tooltip::before,
+#global-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: var(--tt-arrow-x, 50%);
+  transform: translateX(-50%);
+  border-style: solid;
+  pointer-events: none;
+}
+
+#pf1n-global-tooltip::before,
+#global-tooltip::before {
+  border-width: 7px;
+  border-color: var(--pf1n-tooltip-border) transparent transparent transparent;
+  z-index: 1;
+}
+
+#pf1n-global-tooltip::after,
+#global-tooltip::after {
+  border-width: 6px;
+  border-color: var(--pf1n-tooltip-bg) transparent transparent transparent;
+  z-index: 2;
+}
+
+/* Flipped caret when placed below trigger */
+#pf1n-global-tooltip[data-placement="bottom"]::before,
+#pf1n-global-tooltip[data-placement="bottom"]::after,
+#global-tooltip[data-placement="bottom"]::before,
+#global-tooltip[data-placement="bottom"]::after {
+  top: auto;
+  bottom: 100%;
+}
+
+#pf1n-global-tooltip[data-placement="bottom"]::before,
+#global-tooltip[data-placement="bottom"]::before {
+  border-color: transparent transparent var(--pf1n-tooltip-border) transparent;
+}
+
+#pf1n-global-tooltip[data-placement="bottom"]::after,
+#global-tooltip[data-placement="bottom"]::after {
+  border-color: transparent transparent var(--pf1n-tooltip-bg) transparent;
+}
+
+/* Internal typography slots */
+.pf1n-tooltip-title,
+#pf1n-global-tooltip .ui-tooltip-title,
+#global-tooltip .ui-tooltip-title {
+  font-size: var(--pf1n-fs-xs);
+  font-weight: 600;
+  color: var(--pf1n-ink);
+  margin: 0;
+}
+
+.pf1n-tooltip-desc,
+#pf1n-global-tooltip .ui-tooltip-desc,
+#global-tooltip .ui-tooltip-desc {
+  font-size: var(--pf1n-fs-xs);
+  color: var(--pf1n-ink);
+  line-height: 1.4;
+  white-space: pre-line;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+
+.pf1n-tooltip-desc a,
+#pf1n-global-tooltip .ui-tooltip-desc a,
+#global-tooltip .ui-tooltip-desc a {
+  color: var(--pf1n-rollable);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pf1n-tooltip-desc a:focus-visible,
+#pf1n-global-tooltip .ui-tooltip-desc a:focus-visible,
+#global-tooltip .ui-tooltip-desc a:focus-visible {
+  outline: 2px solid var(--pf1n-accent);
+  outline-offset: 2px;
+  border-radius: var(--pf1n-radius-xs);
+}
+
+.pf1n-tooltip-meta,
+#pf1n-global-tooltip .ui-tooltip-meta,
+#global-tooltip .ui-tooltip-meta {
+  font-size: var(--pf1n-fs-xs);
+  color: var(--pf1n-ink-muted);
+  font-style: italic;
+  margin: 0;
+}
+
+/* ============================================================================
+   2. Portal (i) Detail Trigger Button & Focusable Tag Affordances
+   ============================================================================ */
+
+.pf1n-detail-tip {
+  appearance: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--pf1n-border-control);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--pf1n-ink-muted);
+  box-shadow: none;
+  font-family: var(--pf1n-font-sans);
+  font-size: var(--pf1n-fs-xs);
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  vertical-align: middle;
+  cursor: help;
+  flex-shrink: 0;
+  --button-background-color: transparent;
+  --button-border-color: var(--pf1n-border-control);
+  --button-text-color: var(--pf1n-ink-muted);
+  --button-hover-background-color: var(--pf1n-bg-hover);
+  --button-hover-border-color: var(--pf1n-accent);
+  --button-hover-text-color: var(--pf1n-accent);
+  --button-focus-outline-color: var(--pf1n-accent);
+  transition:
+    color var(--pf1n-transition-fast),
+    border-color var(--pf1n-transition-fast),
+    background-color var(--pf1n-transition-fast);
+}
+
+.pf1n-detail-tip:focus-visible {
+  color: var(--pf1n-accent);
+  border-color: var(--pf1n-accent);
+  outline: 2px solid var(--pf1n-accent);
+  outline-offset: 2px;
+}
+
+.pf1n-tag[tabindex="0"],
+.pf1-next-trait-tag[tabindex="0"],
+[data-tt-ref][tabindex="0"],
+[data-pf1n-tooltip][tabindex="0"] {
+  cursor: help;
+}
+
+.pf1n-tag[tabindex="0"]:focus-visible,
+.pf1-next-trait-tag[tabindex="0"]:focus-visible,
+.pf1-next-stance-item[tabindex="0"]:focus-visible,
+.pf1n-tip-wrap:focus-visible,
+[data-tt-ref][tabindex="0"]:focus-visible,
+[data-pf1n-tooltip][tabindex="0"]:focus-visible {
+  outline: 2px solid var(--pf1n-accent);
+  outline-offset: 2px;
+  border-radius: var(--pf1n-radius-xs);
+}
+
+.pf1n-tip-wrap {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.pf1n-tip-wrap > :disabled {
+  pointer-events: none;
+}
+
+/* ============================================================================
+   3. Inline CSS-Only (i) Tooltip Pattern (With WCAG 1.4.13 Hover Bridge)
+   ============================================================================ */
+
+.pf1n-info-tooltip,
+.info-tooltip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.pf1n-info-tooltip--focusable,
+.info-tooltip--focusable {
+  cursor: help;
+  border-radius: 50%;
+}
+
+.pf1n-info-tooltip:focus-visible,
+.info-tooltip:focus-visible {
+  outline: 2px solid var(--pf1n-accent);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+/* Invisible hover bridge keeps :hover alive across the 8px gap */
+.pf1n-info-tooltip::after,
+.info-tooltip::after {
+  content: "";
+  position: absolute;
+  left: -24px;
+  right: -24px;
+  bottom: 100%;
+  height: 12px;
+  z-index: var(--pf1n-z-tooltip-bridge);
+  pointer-events: none;
+}
+
+.pf1n-info-tooltip--start::after,
+.info-tooltip--start::after {
+  left: -8px;
+  right: auto;
+  width: 64px;
+}
+
+.pf1n-info-tooltip--end::after,
+.info-tooltip--end::after {
+  right: -8px;
+  left: auto;
+  width: 64px;
+}
+
+.pf1n-info-tooltip:hover::after,
+.pf1n-info-tooltip:focus-within::after,
+.info-tooltip:hover::after,
+.info-tooltip:focus-within::after {
+  pointer-events: auto;
+}
+
+.pf1n-info-icon,
+.info-icon {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--pf1n-border-control);
+  border-radius: 50%;
+  color: var(--pf1n-ink-muted);
+  font-family: var(--pf1n-font-sans);
+  font-size: var(--pf1n-fs-xs);
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  transition: color var(--pf1n-transition-fast), border-color var(--pf1n-transition-fast);
+}
+
+.pf1n-info-tooltip:hover .pf1n-info-icon,
+.pf1n-info-tooltip:focus-within .pf1n-info-icon,
+.info-tooltip:hover .info-icon,
+.info-tooltip:focus-within .info-icon {
+  color: var(--pf1n-accent);
+  border-color: var(--pf1n-accent);
+}
+
+.pf1n-info-tooltip-content,
+.info-tooltip-content {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px) scale(0.95);
+  transform-origin: 50% 100%;
+  width: max-content;
+  max-width: 240px;
+  background: var(--pf1n-tooltip-bg);
+  border: 1px solid var(--pf1n-tooltip-border);
+  border-radius: var(--pf1n-radius-tooltip);
+  box-shadow: var(--pf1n-shadow-floating);
+  padding: 8px 12px;
+  color: var(--pf1n-ink);
+  font-family: var(--pf1n-font-sans);
+  font-size: var(--pf1n-fs-xs);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: left;
+  white-space: normal;
+  z-index: var(--pf1n-z-tooltip);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    visibility 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.pf1n-info-tooltip:hover .pf1n-info-tooltip-content,
+.pf1n-info-tooltip:focus-within .pf1n-info-tooltip-content,
+.info-tooltip:hover .info-tooltip-content,
+.info-tooltip:focus-within .info-tooltip-content {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(-8px) scale(1);
+}
+
+/* Unified Escape / pointerdown dismissal state for inline tooltips */
+.pf1n-info-tooltip[data-tooltip-dismissed="true"] .pf1n-info-tooltip-content,
+.pf1n-info-tooltip[data-tooltip-dismissed="true"]:hover .pf1n-info-tooltip-content,
+.pf1n-info-tooltip[data-tooltip-dismissed="true"]:focus-within .pf1n-info-tooltip-content,
+.info-tooltip[data-tooltip-dismissed="true"] .info-tooltip-content,
+.info-tooltip[data-tooltip-dismissed="true"]:hover .info-tooltip-content,
+.info-tooltip[data-tooltip-dismissed="true"]:focus-within .info-tooltip-content {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.pf1n-info-tooltip[data-tooltip-dismissed="true"]::after,
+.pf1n-info-tooltip[data-tooltip-dismissed="true"]:hover::after,
+.pf1n-info-tooltip[data-tooltip-dismissed="true"]:focus-within::after,
+.info-tooltip[data-tooltip-dismissed="true"]::after,
+.info-tooltip[data-tooltip-dismissed="true"]:hover::after,
+.info-tooltip[data-tooltip-dismissed="true"]:focus-within::after {
+  pointer-events: none;
+}
+
+/* Same 7px/6px double-triangle caret */
+.pf1n-info-tooltip-content::before,
+.pf1n-info-tooltip-content::after,
+.info-tooltip-content::before,
+.info-tooltip-content::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.pf1n-info-tooltip-content::before,
+.info-tooltip-content::before {
+  border-width: 7px;
+  border-color: var(--pf1n-tooltip-border) transparent transparent transparent;
+  z-index: 1;
+}
+
+.pf1n-info-tooltip-content::after,
+.info-tooltip-content::after {
+  border-width: 6px;
+  border-color: var(--pf1n-tooltip-bg) transparent transparent transparent;
+  z-index: 2;
+}
+
+.pf1n-info-tooltip--start .pf1n-info-tooltip-content,
+.info-tooltip--start .info-tooltip-content {
+  left: -8px;
+  right: auto;
+  transform: translateY(-4px) scale(0.95);
+  transform-origin: 16px 100%;
+}
+
+.pf1n-info-tooltip--end .pf1n-info-tooltip-content,
+.info-tooltip--end .info-tooltip-content {
+  left: auto;
+  right: -8px;
+  transform: translateY(-4px) scale(0.95);
+  transform-origin: calc(100% - 16px) 100%;
+}
+
+.pf1n-info-tooltip--start:hover .pf1n-info-tooltip-content,
+.pf1n-info-tooltip--start:focus-within .pf1n-info-tooltip-content,
+.pf1n-info-tooltip--end:hover .pf1n-info-tooltip-content,
+.pf1n-info-tooltip--end:focus-within .pf1n-info-tooltip-content,
+.info-tooltip--start:hover .info-tooltip-content,
+.info-tooltip--start:focus-within .info-tooltip-content,
+.info-tooltip--end:hover .info-tooltip-content,
+.info-tooltip--end:focus-within .info-tooltip-content {
+  transform: translateY(-8px) scale(1);
+}
+
+/* 16px padding-box inset (= 17px border-box) clears the 10px radius with 7px half-caret */
+.pf1n-info-tooltip--start .pf1n-info-tooltip-content::before,
+.pf1n-info-tooltip--start .pf1n-info-tooltip-content::after,
+.info-tooltip--start .info-tooltip-content::before,
+.info-tooltip--start .info-tooltip-content::after {
+  left: 16px;
+  right: auto;
+  transform: translateX(-50%);
+}
+
+.pf1n-info-tooltip--end .pf1n-info-tooltip-content::before,
+.pf1n-info-tooltip--end .pf1n-info-tooltip-content::after,
+.info-tooltip--end .info-tooltip-content::before,
+.info-tooltip--end .info-tooltip-content::after {
+  right: 16px;
+  left: auto;
+  transform: translateX(50%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pf1n-detail-tip:hover {
+    color: var(--pf1n-accent);
+    border-color: var(--pf1n-accent);
+    background: var(--pf1n-bg-hover);
+  }
+
+  .pf1n-tooltip-desc a:hover,
+  #pf1n-global-tooltip .ui-tooltip-desc a:hover,
+  #global-tooltip .ui-tooltip-desc a:hover {
+    color: var(--pf1n-rollable-hover);
+  }
+}
+
+@media (max-width: 480px) {
+  .pf1n-info-tooltip-content,
+  .info-tooltip-content {
+    max-width: min(196px, calc(100vw - 32px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #pf1n-global-tooltip,
+  #global-tooltip,
+  .pf1n-detail-tip,
+  .pf1n-info-icon,
+  .info-icon,
+  .pf1n-info-tooltip-content,
+  .info-tooltip-content {
+    animation: none;
+    transition: none;
+  }
+}

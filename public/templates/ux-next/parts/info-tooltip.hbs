@@ -1,0 +1,15 @@
+{{! Inline CSS-only (i) tooltip safe for labels and phrasing text.
+    Params:
+      text       (string, required)  Tooltip body copy
+      id         (string, optional)  Element ID for aria-describedby wiring
+      align      ("start"|"center"|"end", optional) Bubble alignment relative to icon
+      focusable  (boolean, optional) Makes the icon keyboard-focusable standalone
+      ariaLabel  (string, optional)  Accessible label when focusable is true
+      class      (string, optional)  Additional CSS classes }}
+<span
+  class="pf1n-info-tooltip info-tooltip{{#if (eq align "start")}} pf1n-info-tooltip--start info-tooltip--start{{/if}}{{#if (eq align "end")}} pf1n-info-tooltip--end info-tooltip--end{{/if}}{{#if focusable}} pf1n-info-tooltip--focusable info-tooltip--focusable{{/if}}{{#if class}} {{class}}{{/if}}"
+  {{#if focusable}}role="note" tabindex="0"{{#if id}} aria-label="{{#if ariaLabel}}{{ariaLabel}}{{else}}More information{{/if}}" aria-describedby="{{id}}"{{/if}}{{/if}}
+>
+  <span class="pf1n-info-icon info-icon" aria-hidden="true">i</span>
+  <span class="pf1n-info-tooltip-content info-tooltip-content"{{#if id}} id="{{id}}"{{/if}} role="tooltip">{{text}}</span>
+</span>

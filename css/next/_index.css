@@ -3,6 +3,7 @@
 @import "foundry-theme.css";
 @import "primitives.css";
 @import "ux-core.css" layer(pf1n.components);
+@import "tooltips.css" layer(pf1n.components);
 @import "strikes.css" layer(pf1n.components);
 @import "chat-cards.css" layer(pf1n.components);
 @import "turn-strip.css" layer(pf1n.components);
