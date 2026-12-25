@@ -77,7 +77,10 @@ import {
   evaluateFlatModifier,
   isDeferredFlatModifier,
 } from "./elements/flat-modifier";
-import { evaluateGrantItem, type EvaluatedGrantedItem } from "./elements/grant-item";
+import { evaluateGrantItem, normalizeGrantUuid, type EvaluatedGrantedItem } from "./elements/grant-item";
+import { buildEitrSyntheticRules } from "./eitr-ruleset";
+import { computeMythicPipelineModifiers, type MythicPathSlug } from "./mythic-and-tech-engine";
+import { normalizeClassTag } from "../engine/prerequisite-dag";
 import {
   evaluateMetamagicModifiers,
   type EvaluatedMetamagicProfile,
@@ -146,6 +149,9 @@ export interface ActorItemInput {
   readonly tag?: string;
   readonly type?: string;
   readonly uuid?: string;
+  readonly sourceUuid?: string;
+  readonly classTag?: string;
+  readonly associations?: { readonly classes?: readonly string[] };
   readonly enabled?: boolean;
   readonly rules?: readonly PF1RuleElementSource[];
   readonly choices?: Readonly<Record<string, string>>;
@@ -177,6 +183,7 @@ export interface ActorItemInput {
     readonly level?: number;
     readonly cl?: number;
     readonly uses?: { readonly value?: number; readonly max?: number };
+    readonly associations?: { readonly classes?: readonly string[] };
     readonly rules?: readonly PF1RuleElementSource[];
   };
   /** True when an effect is exempt from Antimagic Field (artifact, deity, instantaneous conjuration, etc.). */
@@ -223,6 +230,10 @@ export interface ActorPipelineInput {
   readonly casterLevel?: number;
   /** Optional mythic tier for `@tier` formulas (default: 0). */
   readonly mythicTier?: number;
+  /** Optional mythic path (enables Mythic bonus HP, Amazing Initiative, and tier ability bonuses via `computeMythicPipelineModifiers`). */
+  readonly mythicPath?: MythicPathSlug;
+  /** Optional Tier 2/4/6/8/10 mythic `+2` ability increase picks (requires `mythicPath` + `mythicTier >= 2`). */
+  readonly mythicAbilityPicks?: readonly AbilityKey[];
   /** Optional base movement speeds in feet (default: land 30 for Med+/20 for Small-, others 0). */
   readonly speeds?: Partial<Record<"land" | "fly" | "swim" | "climb" | "burrow", number>>;
 }
@@ -241,6 +252,8 @@ interface RuleEnvelope {
   readonly itemId: string | null;
   readonly itemTag: string | null;
   readonly itemName: string | null;
+  readonly itemSourceUuid?: string | null;
+  readonly owningClassTag?: string | null;
   readonly itemCreatedTime?: number | null;
   readonly itemLevel?: number;
   readonly itemUsesValue?: number;
@@ -1259,8 +1272,71 @@ export function createActorPreparationPipeline(
       const rawEnvelopes: RuleEnvelope[] = [];
       const seenRuleIds = new Set<string>();
       const existingUuids = new Set<string>();
+      const normalizedExistingUuids = new Set<string>();
       const gearItems: PolymorphGearDescriptor[] = [];
-      const mergedChoices: Record<string, string> = { ...(input.storedChoices ?? {}) };
+      const baseStoredChoices: Record<string, string> = { ...(input.storedChoices ?? {}) };
+      const mergedChoices: Record<string, string> = { ...baseStoredChoices };
+      const itemChoicesByItemId = new Map<string, Record<string, string>>();
+
+      const inferOwningClassTag = (
+        rule: PF1RuleElementSource,
+        item?: ActorItemInput | null,
+      ): string | null => {
+        if (item?.classTag && item.classTag.trim()) return normalizeClassTag(item.classTag);
+        const assoc = item?.associations?.classes ?? item?.system?.associations?.classes;
+        if (Array.isArray(assoc) && assoc.length > 0 && typeof assoc[0] === "string" && assoc[0].trim()) {
+          return normalizeClassTag(assoc[0]);
+        }
+        if (item?.type === "class" && item.tag && item.tag.trim()) {
+          return normalizeClassTag(item.tag);
+        }
+        const tagCandidates = [rule.sourceTag, item?.tag];
+        for (const candidate of tagCandidates) {
+          if (typeof candidate !== "string") continue;
+          const m = candidate.match(/^(?:class|class_feature|archetype):([a-z0-9_-]+)(?::|$)/i);
+          if (m?.[1]) return normalizeClassTag(m[1]);
+        }
+        if (Array.isArray(rule.predicate)) {
+          for (const pred of rule.predicate) {
+            if (typeof pred === "string") {
+              const sm = pred.match(/^self:class:([a-z0-9_-]+)$/i);
+              if (sm?.[1]) return normalizeClassTag(sm[1]);
+            } else if (pred && typeof pred === "object") {
+              for (const val of Object.values(pred)) {
+                if (Array.isArray(val) && typeof val[0] === "string") {
+                  const cm = val[0].match(/^class:([a-z0-9_-]+):level$/i);
+                  if (cm?.[1]) return normalizeClassTag(cm[1]);
+                }
+              }
+            }
+          }
+        }
+        return null;
+      };
+
+      const resolveClassLevelForTag = (clsTag: string): number => {
+        const norm = normalizeClassTag(clsTag);
+        if (!norm) return level;
+        const classEntries = Object.entries(classes);
+        // If the caller omitted `classes` entirely (synthetic rule-only preparation), fall back to `level`.
+        if (classEntries.length === 0) return level;
+        let best = 0;
+        let foundAny = false;
+        for (const [k, v] of classEntries) {
+          const nk = normalizeClassTag(k);
+          if (
+            nk === norm
+            || (norm === "monk" && nk === "unchained_monk")
+            || (norm === "rogue" && nk === "unchained_rogue")
+            || (norm === "barbarian" && nk === "unchained_barbarian")
+            || (norm === "summoner" && nk === "unchained_summoner")
+          ) {
+            foundAny = true;
+            best = Math.max(best, v);
+          }
+        }
+        return foundAny ? best : 0;
+      };
 
       for (let i = 0; i < input.rules.length; i += 1) {
         const rule = input.rules[i]!;
@@ -1268,11 +1344,14 @@ export function createActorPreparationPipeline(
         if (!matchesRulesetScope(rule.rulesetScope, input.rulesetVariant)) continue;
         if (rule.id) seenRuleIds.add(rule.id);
         const abilityType = inferEnvelopeAbilityType(rule, null);
+        const owningClassTag = inferOwningClassTag(rule, null);
         rawEnvelopes.push({
           rule,
           itemId: null,
           itemTag: rule.sourceTag ?? null,
           itemName: rule.label ?? null,
+          itemSourceUuid: null,
+          owningClassTag,
           isSizeSpell: false,
           powerType: inferEnvelopePowerType(rule, null, abilityType),
           abilityType,
@@ -1290,6 +1369,8 @@ export function createActorPreparationPipeline(
             itemId: null,
             itemTag: condRule.sourceTag ?? null,
             itemName: condRule.label ?? null,
+            itemSourceUuid: null,
+            owningClassTag: null,
             isSizeSpell: false,
             powerType: "mundane",
             abilityType: "none",
@@ -1298,12 +1379,28 @@ export function createActorPreparationPipeline(
         }
       }
 
+      const ownedFeatIdsForEitr: string[] = [];
       if (input.items) {
         for (let i = 0; i < input.items.length; i += 1) {
           const item = input.items[i]!;
           if (item.enabled === false) continue;
 
-          if (item.uuid) existingUuids.add(item.uuid);
+          if (item.type === "feat") {
+            const featToken = item.tag || item.name;
+            if (featToken) ownedFeatIdsForEitr.push(featToken);
+          }
+
+          const itemSourceUuid = item.sourceUuid ?? item.uuid ?? null;
+          if (item.uuid) {
+            existingUuids.add(item.uuid);
+            const norm = normalizeGrantUuid(item.uuid);
+            if (norm) normalizedExistingUuids.add(norm);
+          }
+          if (item.sourceUuid) {
+            existingUuids.add(item.sourceUuid);
+            const norm = normalizeGrantUuid(item.sourceUuid);
+            if (norm) normalizedExistingUuids.add(norm);
+          }
           if (item.isPhysicalGear) {
             gearItems.push({
               id: item.id,
@@ -1314,6 +1411,7 @@ export function createActorPreparationPipeline(
             });
           }
           if (item.choices) {
+            itemChoicesByItemId.set(item.id, { ...item.choices });
             for (const [k, v] of Object.entries(item.choices)) {
               mergedChoices[k] = v;
             }
@@ -1329,12 +1427,16 @@ export function createActorPreparationPipeline(
               const rule = item.rules[r]!;
               if (rule.ignored) continue;
               if (!matchesRulesetScope(rule.rulesetScope, input.rulesetVariant)) continue;
+              if (rule.id) seenRuleIds.add(rule.id);
               const abilityType = inferEnvelopeAbilityType(rule, item);
+              const owningClassTag = inferOwningClassTag(rule, item);
               rawEnvelopes.push({
                 rule,
                 itemId: item.id,
                 itemTag: rule.sourceTag ?? itemTag,
                 itemName: rule.label ?? item.name,
+                itemSourceUuid,
+                owningClassTag,
                 ...(item.createdTime != null ? { itemCreatedTime: item.createdTime } : {}),
                 ...(itemLevel !== undefined ? { itemLevel } : {}),
                 ...(itemUsesValue !== undefined ? { itemUsesValue } : {}),
@@ -1344,6 +1446,132 @@ export function createActorPreparationPipeline(
                 amfExempt: inferEnvelopeAmfExempt(rule, item),
               });
             }
+          }
+        }
+      }
+
+      // Wire EitR 2021 universal synthetic rules into live pipeline preparation (strictly [] under paizo_1pp!)
+      if (input.rulesetVariant === "eitr_2021") {
+        const eitrAbilities: Record<AbilityKey, number> = {
+          str: input.baseAbilities?.str ?? 10,
+          dex: input.baseAbilities?.dex ?? 10,
+          con: input.baseAbilities?.con ?? 10,
+          int: input.baseAbilities?.int ?? 10,
+          wis: input.baseAbilities?.wis ?? 10,
+          cha: input.baseAbilities?.cha ?? 10,
+        };
+        const eitrSynthetic = buildEitrSyntheticRules(
+          {
+            bab: input.bab ?? 0,
+            level,
+            abilities: eitrAbilities,
+            ownedFeats: ownedFeatIdsForEitr,
+            classLevels: classes,
+          },
+          "eitr_2021",
+        );
+        const EITR_MARTIAL_CLASSES = new Set<string>([
+          "antipaladin", "barbarian", "bloodrager", "brawler", "cavalier", "fighter",
+          "gunslinger", "hunter", "inquisitor", "magus", "monk", "ninja", "paladin",
+          "ranger", "rogue", "samurai", "shifter", "skald", "slayer", "swashbuckler",
+          "unchained_barbarian", "unchained_monk", "unchained_rogue", "vigilante", "warpriest",
+        ]);
+        const hasMartialChassisOrWeapon =
+          Object.keys(classes).some((c) => EITR_MARTIAL_CLASSES.has(normalizeClassTag(c)))
+          || (input.items ?? []).some((it) => it.enabled !== false && it.type === "weapon");
+        for (const synthRule of eitrSynthetic) {
+          if (synthRule.id && seenRuleIds.has(synthRule.id)) continue;
+          // Progressive disclosure (AGENTS.md §2): never surface melee stance toggle RollOptions on a pure
+          // caster with zero weapons/martial levels unless explicitly toggled on (keep the FlatModifiers ready!).
+          if (
+            synthRule.key === "RollOption"
+            && (synthRule.option === "self:mode:risky-strike" || synthRule.option === "self:mode:defensive-stance")
+            && !hasMartialChassisOrWeapon
+            && !input.rollOptionToggles?.[synthRule.option]
+          ) {
+            continue;
+          }
+          if (synthRule.id) seenRuleIds.add(synthRule.id);
+          rawEnvelopes.push({
+            rule: synthRule,
+            itemId: null,
+            itemTag: synthRule.sourceTag ?? "eitr-synthetic",
+            itemName: synthRule.label ?? "EitR 2021 Rule",
+            itemSourceUuid: null,
+            owningClassTag: null,
+            isSizeSpell: false,
+            powerType: "mundane",
+            abilityType: "none",
+            amfExempt: true,
+          });
+        }
+      }
+
+      // Wire Mythic Adventure modifiers (bonus HP, Amazing Initiative, Tier 2/4/6/8/10 +2 abilities)
+      const stage1MythicTier = typeof input.mythicTier === "number" && Number.isFinite(input.mythicTier)
+        ? Math.max(0, Math.trunc(input.mythicTier))
+        : 0;
+      if (stage1MythicTier > 0 && input.mythicPath) {
+        const mythicMods = computeMythicPipelineModifiers({
+          path: input.mythicPath,
+          tier: stage1MythicTier,
+          ...(input.mythicAbilityPicks ? { abilityPicks: input.mythicAbilityPicks } : {}),
+        });
+        if (mythicMods.ok) {
+          activeOptions.add("self:mythic");
+          activeOptions.add(`self:mythic:path:${mythicMods.path}`);
+          const mythicRules: PF1RuleElementSource[] = [];
+          if (mythicMods.bonusHp > 0) {
+            mythicRules.push({
+              key: "FlatModifier",
+              id: "mythic-bonus-hp",
+              selector: "hp-max",
+              value: mythicMods.bonusHp,
+              bonusType: "untyped",
+              sourceTag: "mythic:bonus-hp",
+              label: `Mythic Bonus HP (${mythicMods.path} Tier ${mythicMods.tier})`,
+            });
+          }
+          if (mythicMods.initiativeBonus > 0) {
+            mythicRules.push({
+              key: "FlatModifier",
+              id: "mythic-amazing-initiative",
+              selector: "init",
+              value: mythicMods.initiativeBonus,
+              bonusType: "untyped",
+              sourceTag: "mythic:amazing-initiative",
+              label: `Amazing Initiative (Tier ${mythicMods.tier})`,
+            });
+          }
+          for (const ab of ABILITY_KEYS) {
+            const abBonus = mythicMods.abilityBonuses[ab];
+            if (abBonus > 0) {
+              mythicRules.push({
+                key: "FlatModifier",
+                id: `mythic-ability-increase-${ab}`,
+                selector: ab,
+                value: abBonus,
+                bonusType: "untyped",
+                sourceTag: `mythic:ability-increase:${ab}`,
+                label: `Mythic Ability Increase (${ab.toUpperCase()})`,
+              });
+            }
+          }
+          for (const mRule of mythicRules) {
+            if (mRule.id && seenRuleIds.has(mRule.id)) continue;
+            if (mRule.id) seenRuleIds.add(mRule.id);
+            rawEnvelopes.push({
+              rule: mRule,
+              itemId: null,
+              itemTag: mRule.sourceTag ?? "mythic",
+              itemName: mRule.label ?? "Mythic Tier",
+              itemSourceUuid: null,
+              owningClassTag: null,
+              isSizeSpell: false,
+              powerType: "mundane",
+              abilityType: "ex",
+              amfExempt: true,
+            });
           }
         }
       }
@@ -1433,27 +1661,8 @@ export function createActorPreparationPipeline(
 
       const stage1Ctx: RollContext = { options: activeOptions, values: stage1Values };
 
-      // 1A. Resolve ChoiceSet rules
-      const resolvedChoices: EvaluatedChoiceSet[] = [];
-      for (let i = 0; i < envelopes.length; i += 1) {
-        const env = envelopes[i]!;
-        if (env.rule.key !== "ChoiceSet") continue;
-        const result = evaluateChoiceSet(
-          env.rule as ChoiceSetRule,
-          mergedChoices,
-          input.rulesetVariant,
-          stage1Ctx,
-          env.itemName ?? undefined,
-        );
-        if (result) {
-          resolvedChoices.push(result);
-          if (result.emittedRollOption) {
-            activeOptions.add(result.emittedRollOption);
-          }
-        }
-      }
-
-      // 1B. Resolve ArchetypeReplace rules & conflict detection
+      // 1A. Resolve ArchetypeReplace rules & conflict detection FIRST so `self:feature:*` options
+      // and archetype patchRules are live before ChoiceSet / GrantItem / RollOption predicates run.
       const archetypeRules: ArchetypeReplaceRule[] = [];
       for (let i = 0; i < envelopes.length; i += 1) {
         if (envelopes[i]!.rule.key === "ArchetypeReplace") {
@@ -1482,6 +1691,8 @@ export function createActorPreparationPipeline(
             itemId: null,
             itemTag: pr.sourceTag ?? "archetype-patch",
             itemName: pr.label ?? "Archetype Patch",
+            itemSourceUuid: null,
+            owningClassTag: inferOwningClassTag(pr, null),
             isSizeSpell: false,
             powerType: inferEnvelopePowerType(pr, null, prAbilityType),
             abilityType: prAbilityType,
@@ -1491,35 +1702,14 @@ export function createActorPreparationPipeline(
       }
       const suppressedAntimagicCount = suppressedAntimagicDiagnostics.length;
 
-      // 1C. Resolve GrantItem rules
-      const grantedItems: EvaluatedGrantedItem[] = [];
-      for (let i = 0; i < envelopes.length; i += 1) {
-        const env = envelopes[i]!;
-        if (env.rule.key !== "GrantItem") continue;
-        const granted = evaluateGrantItem(
-          env.rule as GrantItemRule,
-          level,
-          mergedChoices,
-          existingUuids,
-          stage1Ctx,
-          input.rulesetVariant,
-        );
-        if (granted) {
-          grantedItems.push(granted);
-          if (granted.skippedReason === null) {
-            existingUuids.add(granted.uuid);
-          }
-        }
-      }
-
-      // 1D. Resolve RollOption toggles & mutual-exclusivity
+      // 1B. Resolve RollOption toggles (Pass 1) so `self:mode:*` options are available to ChoiceSet & GrantItem
       const rollOptionRules: RollOptionRule[] = [];
       for (let i = 0; i < envelopes.length; i += 1) {
         if (envelopes[i]!.rule.key === "RollOption") {
           rollOptionRules.push(envelopes[i]!.rule as RollOptionRule);
         }
       }
-      const rollOptionRes = evaluateRollOptions(
+      let rollOptionRes = evaluateRollOptions(
         rollOptionRules,
         input.rollOptionToggles ?? {},
         stage1Ctx,
@@ -1527,6 +1717,79 @@ export function createActorPreparationPipeline(
       );
       for (const opt of rollOptionRes.activeOptions) {
         activeOptions.add(opt);
+      }
+
+      // 1C. Resolve ChoiceSet rules with STRICT per-item choice scoping (no cross-feat `weapon`/`skill` collisions!)
+      const resolvedChoices: EvaluatedChoiceSet[] = [];
+      let emittedChoiceOption = false;
+      for (let i = 0; i < envelopes.length; i += 1) {
+        const env = envelopes[i]!;
+        if (env.rule.key !== "ChoiceSet") continue;
+        const scopedChoices = env.itemId
+          ? { ...baseStoredChoices, ...(itemChoicesByItemId.get(env.itemId) ?? {}) }
+          : mergedChoices;
+        const result = evaluateChoiceSet(
+          env.rule as ChoiceSetRule,
+          scopedChoices,
+          input.rulesetVariant,
+          stage1Ctx,
+          env.itemName ?? undefined,
+        );
+        if (result) {
+          resolvedChoices.push(result);
+          if (result.emittedRollOption) {
+            activeOptions.add(result.emittedRollOption);
+            emittedChoiceOption = true;
+          }
+        }
+      }
+
+      // 1D. Re-evaluate RollOptions (Pass 2) if ChoiceSet emitted new options that downstream RollOptions depend on
+      if (emittedChoiceOption && rollOptionRules.length > 0) {
+        rollOptionRes = evaluateRollOptions(
+          rollOptionRules,
+          input.rollOptionToggles ?? {},
+          stage1Ctx,
+          input.rulesetVariant,
+        );
+        for (const opt of rollOptionRes.activeOptions) {
+          activeOptions.add(opt);
+        }
+      }
+
+      // 1E. Resolve GrantItem rules using owning class level (NOT total character level!) & canonical UUID dedup
+      const grantedItems: EvaluatedGrantedItem[] = [];
+      for (let i = 0; i < envelopes.length; i += 1) {
+        const env = envelopes[i]!;
+        if (env.rule.key !== "GrantItem") continue;
+        const grantLevel = env.owningClassTag
+          ? resolveClassLevelForTag(env.owningClassTag)
+          : level;
+        const scopedChoices = env.itemId
+          ? { ...baseStoredChoices, ...(itemChoicesByItemId.get(env.itemId) ?? {}) }
+          : mergedChoices;
+        const granted = evaluateGrantItem(
+          env.rule as GrantItemRule,
+          grantLevel,
+          scopedChoices,
+          existingUuids,
+          stage1Ctx,
+          input.rulesetVariant,
+          {
+            granterItemId: env.itemId,
+            granterSourceUuid: env.itemSourceUuid ?? null,
+            normalizedExistingUuids,
+          },
+        );
+        if (granted) {
+          grantedItems.push(granted);
+          if (granted.skippedReason === null) {
+            existingUuids.add(granted.uuid);
+            if (granted.canonicalUuid) {
+              normalizedExistingUuids.add(granted.canonicalUuid);
+            }
+          }
+        }
       }
 
       // Compute Uncanny Dodge and Deny-Dex AFTER Steps 1A-1D so ChoiceSet, ArchetypeReplace

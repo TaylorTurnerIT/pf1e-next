@@ -337,7 +337,12 @@ describe("actor-builder-commit-service", () => {
     expect(wfItem!.flags["pf1-next"]?.choiceValue).toBe("longsword");
 
     const raceItem = itemsList.find((i) => i.type === "race");
-    expect(raceItem?.system.changes).toBeUndefined();
+    expect(Array.isArray(raceItem?.system.changes)).toBe(false);
+    expect((raceItem?.system.changes as Record<string, { target: string; type: string; value: number }>)?.raceflex).toMatchObject({
+      target: "str",
+      type: "racial",
+      value: 2,
+    });
     expect(raceItem?.system.subType).toBeUndefined();
 
     const spellItem = itemsList.find((i) => i.type === "spell");

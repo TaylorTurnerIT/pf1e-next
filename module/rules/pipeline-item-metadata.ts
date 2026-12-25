@@ -622,12 +622,16 @@ export interface FoundryLikeItem {
   readonly isPhysical?: boolean;
   readonly broken?: boolean;
   readonly isBroken?: boolean;
-  readonly _stats?: { readonly createdTime?: number | null };
+  readonly _stats?: { readonly createdTime?: number | null; readonly compendiumSource?: string | null };
   readonly flags?: {
+    readonly core?: { readonly sourceId?: string | null };
     readonly pf1?: { readonly choices?: Record<string, string> };
     readonly "pf1-next"?: {
       readonly choices?: Record<string, string>;
       readonly rules?: readonly PF1RuleElementSource[];
+      readonly sourceUuid?: string | null;
+      readonly grantSourceUuid?: string | null;
+      readonly classTag?: string | null;
       readonly isSizeSpell?: boolean;
       readonly hasWildEnchant?: boolean;
       readonly hasGhostTouch?: boolean;
@@ -642,6 +646,7 @@ export interface FoundryLikeItem {
     readonly tag?: string;
     readonly abilityType?: string;
     readonly subType?: string;
+    readonly associations?: { readonly classes?: readonly string[] };
     readonly equipmentSubtype?: string;
     readonly slot?: string;
     readonly enh?: number | null;
@@ -995,12 +1000,27 @@ export function extractPipelineItemMetadata(
           ? Boolean(sys.equipped ?? true)
           : !sys.disabled;
 
+  const compendiumSource =
+    (typeof item._stats?.compendiumSource === "string" && item._stats.compendiumSource.trim())
+    || (typeof item.flags?.["pf1-next"]?.grantSourceUuid === "string" && item.flags["pf1-next"].grantSourceUuid.trim())
+    || (typeof item.flags?.["pf1-next"]?.sourceUuid === "string" && item.flags["pf1-next"].sourceUuid.trim())
+    || (typeof item.flags?.core?.sourceId === "string" && item.flags.core.sourceId.trim())
+    || "";
+
+  const owningClassTag =
+    (typeof item.flags?.["pf1-next"]?.classTag === "string" && item.flags["pf1-next"].classTag.trim())
+    || (type === "class" ? tag : "")
+    || (Array.isArray(sys.associations?.classes) && sys.associations!.classes.length > 0
+      ? String(sys.associations!.classes[0] ?? "").trim()
+      : "");
+
   const pipelineItem: ActorItemInput = {
     id,
     name,
     tag,
     type,
-    ...(item.uuid ? { uuid: item.uuid } : {}),
+    ...(compendiumSource ? { uuid: compendiumSource, sourceUuid: compendiumSource } : item.uuid ? { uuid: item.uuid } : {}),
+    ...(owningClassTag ? { classTag: owningClassTag } : {}),
     enabled,
     rules,
     choices: item.flags?.["pf1-next"]?.choices ?? item.flags?.pf1?.choices ?? {},

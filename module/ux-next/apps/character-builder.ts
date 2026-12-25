@@ -94,13 +94,19 @@ import {
   evaluateEitrActorCapabilities,
   isWeaponGroupScopedUnderEitr,
   upgradeChoiceSetForRuleset,
+  validateEitrFeatSchedule,
   type EitrActorCapabilities,
 } from "../../rules/eitr-ruleset";
 import {
   evaluateArchetypeReplacements,
   type ClassFeatureDescriptor,
 } from "../../rules/elements/archetype-replace";
-import { evaluateChoiceSet, type EvaluatedChoiceSet } from "../../rules/elements/choice-set";
+import {
+  CANONICAL_CREATURE_TYPE_OPTIONS,
+  evaluateChoiceSet,
+  type EvaluatedChoiceSet,
+} from "../../rules/elements/choice-set";
+import { evaluatePredicates } from "../../rules/formula";
 import type { ActorItemInput, ActorPipelineInput } from "../../rules/pipeline";
 import {
   CANONICAL_TRAIT_CATEGORIES,
@@ -1493,7 +1499,10 @@ export const BUILDER_SKILLS: readonly BuilderSkillDefinition[] = Object.freeze([
   Object.freeze({ key: "linguistics", name: "Linguistics", ability: "int", trainedOnly: true }),
   Object.freeze({ key: "perception", name: "Perception", ability: "wis", trainedOnly: false }),
   Object.freeze({ key: "perform", name: "Perform", ability: "cha", trainedOnly: false }),
+  Object.freeze({ key: "perform_dance", name: "Perform (dance)", ability: "cha", trainedOnly: false }),
+  Object.freeze({ key: "perform_oratory", name: "Perform (oratory)", ability: "cha", trainedOnly: false }),
   Object.freeze({ key: "profession", name: "Profession", ability: "wis", trainedOnly: true }),
+  Object.freeze({ key: "profession_scribe", name: "Profession (scribe)", ability: "wis", trainedOnly: true }),
   Object.freeze({ key: "ride", name: "Ride", ability: "dex", trainedOnly: false }),
   Object.freeze({ key: "sense_motive", name: "Sense Motive", ability: "wis", trainedOnly: false }),
   Object.freeze({ key: "sleight_of_hand", name: "Sleight of Hand", ability: "dex", trainedOnly: true }),
@@ -1850,11 +1859,16 @@ export interface CharacterBuilderState {
   readonly prestigiousSpellcasterCount?: number;
   readonly classLevels: Readonly<Record<string, number>>;
   readonly primaryClassTag: string;
+  readonly startingClassTag?: string;
+  readonly favoredClassTag?: string | null;
+  readonly favoredClassBonus?: "hp" | "skill" | "none";
+  readonly useBackgroundSkills?: boolean;
   readonly activeArchetypeIds: readonly string[];
   readonly baseAbilities: Readonly<Record<AbilityKey, number>>;
   readonly levelAbilityIncreases: Readonly<Record<AbilityKey, number>>;
   readonly pointBuyBudget: number;
   readonly skillRanks: Readonly<Record<string, number>>;
+  readonly clearedSkillKeys?: readonly string[];
   readonly selectedFeats: readonly SelectedBuilderFeat[];
   readonly choiceSelections: Readonly<Record<string, string>>;
   readonly selectedSpellIds: readonly string[];
@@ -1886,6 +1900,10 @@ export interface CreateCharacterBuilderStateInput {
   readonly favoredPrestigeClassId?: string | null;
   readonly prestigiousSpellcasterCount?: number;
   readonly primaryClassTag?: string;
+  readonly startingClassTag?: string;
+  readonly favoredClassTag?: string | null;
+  readonly favoredClassBonus?: "hp" | "skill" | "none";
+  readonly useBackgroundSkills?: boolean;
   readonly classLevels?: Readonly<Record<string, number>>;
   readonly level?: number;
   readonly activeArchetypeIds?: readonly string[];
@@ -1932,6 +1950,7 @@ export interface ReplacedFeatureNotice {
   readonly featureLabel: string;
   readonly archetypeId: string;
   readonly archetypeName: string;
+  readonly atLevels?: readonly number[];
 }
 
 export interface ArchetypeDiffConflictView {
@@ -2362,6 +2381,16 @@ export interface CharacterBuilderContext {
 
   // Step 3: Abilities & Skills
   readonly abilityRows: readonly BuilderAbilityRowView[];
+  readonly abilityGenModes?: readonly { readonly id: AbilityGenMode; readonly label: string; readonly active: boolean }[];
+  readonly pointBuyBudgetOptions?: readonly { readonly value: number; readonly label: string; readonly active: boolean }[];
+  readonly isPointBuyMode?: boolean;
+  readonly levelAbilityBudget?: {
+    readonly spent: number;
+    readonly max: number;
+    readonly remaining: number;
+    readonly hasAny: boolean;
+    readonly overBudget: boolean;
+  };
   readonly pointBuy: {
     readonly budget: number;
     readonly spent: number;
@@ -2667,7 +2696,11 @@ function getChoiceStorageKey(subjectId: string, flag: string): string {
   return `${normSubject}::${flag.trim()}`;
 }
 
-function resolveChoiceOptionsForQuery(query: string): readonly BuilderChoiceOption[] {
+function resolveChoiceOptionsForQuery(
+  query: string,
+  choicesSpec?: { readonly pack?: string; readonly filter?: Readonly<Record<string, unknown>> },
+  index: CompiledRuleIndex = getDefaultCompiledRuleIndex(),
+): readonly BuilderChoiceOption[] {
   switch (query) {
     case "weapon-groups":
       return FIGHTER_WEAPON_GROUPS;
@@ -2679,8 +2712,38 @@ function resolveChoiceOptionsForQuery(query: string): readonly BuilderChoiceOpti
       return PF1_ENERGY_TYPES;
     case "skills":
       return BUILDER_SKILLS.map((s) => ({ value: s.key, label: s.name }));
+    case "creature-types":
+      return CANONICAL_CREATURE_TYPE_OPTIONS;
+    case "compendium": {
+      const pack = String(choicesSpec?.pack ?? "").trim().toLowerCase();
+      if (pack.includes("spell")) {
+        return index
+          .getAllCompiledSpellEffectLinks()
+          .slice(0, 200)
+          .map((sp) => ({ value: sp.spellId, label: sp.name }));
+      }
+      if (pack.includes("feat")) {
+        return index
+          .getAllCompiledFeatPrereqs()
+          .slice(0, 200)
+          .map((f) => ({ value: f.featId, label: f.name }));
+      }
+      if (pack.includes("trait")) {
+        return index
+          .getAllCompiledTraits()
+          .slice(0, 200)
+          .map((t) => ({ value: t.traitId, label: t.name }));
+      }
+      if (pack.includes("class-abilit") || pack.includes("ability")) {
+        return index
+          .getAllCompiledClassAbilities()
+          .slice(0, 200)
+          .map((a) => ({ value: a.id, label: a.name }));
+      }
+      return [];
+    }
     default:
-      return COMMON_PF1_WEAPONS;
+      return [];
   }
 }
 
@@ -2806,7 +2869,12 @@ function buildChoiceSetPromptView(
   rulesetVariant: RulesetVariant,
   choiceSelections: Readonly<Record<string, string>>,
   index: CompiledRuleIndex,
-  options?: { readonly pickId?: string; readonly pickChoiceValue?: string | null; readonly allowLegacyFeatKey?: boolean },
+  options?: {
+    readonly pickId?: string;
+    readonly pickChoiceValue?: string | null;
+    readonly allowLegacyFeatKey?: boolean;
+    readonly rollContext?: RollContext;
+  },
 ): BuilderChoiceSetPromptView | null {
   const rule = getChoiceSetRuleForFeat(featId, featName, rulesetVariant, index);
   if (!rule) return null;
@@ -2814,6 +2882,7 @@ function buildChoiceSetPromptView(
   const normId = normalizeFeatId(featId);
   const pickId = options?.pickId;
   const allowLegacy = options?.allowLegacyFeatKey ?? true;
+  const rollCtx = options?.rollContext ?? emptyRollContext();
   const upgradedToWeaponGroup =
     rulesetVariant === "eitr_2021" &&
     !Array.isArray(rule.choices) &&
@@ -2821,8 +2890,10 @@ function buildChoiceSetPromptView(
 
   const effectiveQuery = Array.isArray(rule.choices) ? "static" : rule.choices.query;
   const choiceOptions: readonly BuilderChoiceOption[] = Array.isArray(rule.choices)
-    ? rule.choices.map((c) => ({ value: c.value, label: c.label }))
-    : resolveChoiceOptionsForQuery(rule.choices.query);
+    ? rule.choices
+        .filter((c) => evaluatePredicates(c.predicate, rollCtx))
+        .map((c) => ({ value: c.value, label: c.label }))
+    : resolveChoiceOptionsForQuery(rule.choices.query, rule.choices, index);
 
   // Per-pick key `${pickId}::${flag}` takes priority over legacy `${featId}::${flag}` aliases
   const storageSubject = pickId ?? normId;
@@ -2992,6 +3063,12 @@ function computeArchetypeDiffMatrix(
   readonly baseFeatureUnlocks: readonly BaseClassFeatureUnlock[];
   readonly baseFeatureDescriptors: readonly ClassFeatureDescriptor[];
   readonly castingAbilityOverrides: ReadonlyMap<string, AbilityKey>;
+  readonly babRateOverrides: ReadonlyMap<string, "high" | "med" | "low">;
+  readonly hdOverrides: ReadonlyMap<string, number>;
+  readonly skillsPerLevelDeltaOverrides: ReadonlyMap<string, number>;
+  readonly classSkillsAddOverrides: ReadonlyMap<string, readonly string[]>;
+  readonly classSkillsRemoveOverrides: ReadonlyMap<string, readonly string[]>;
+  readonly alignmentAllowedOverrides: ReadonlyMap<string, readonly string[]>;
 } {
   const primaryClass = resolveClassDef(state.primaryClassTag);
   const activeIdSet = new Set(state.activeArchetypeIds.map((id) => id.trim().toLowerCase()));
@@ -3167,11 +3244,38 @@ function computeArchetypeDiffMatrix(
   const allDelayed: DelayedFeatureNotice[] = [];
   const allReplaced: ReplacedFeatureNotice[] = [];
   const castingAbilityOverrides = new Map<string, AbilityKey>();
+  const babRateOverrides = new Map<string, "high" | "med" | "low">();
+  const hdOverrides = new Map<string, number>();
+  const skillsPerLevelDeltaOverrides = new Map<string, number>();
+  const classSkillsAddOverrides = new Map<string, string[]>();
+  const classSkillsRemoveOverrides = new Map<string, string[]>();
+  const alignmentAllowedOverrides = new Map<string, readonly string[]>();
 
   for (const arch of allActiveArchetypes) {
     const cls = normalizeClassTag(arch.baseClassTag);
-    if (arch.rule.overrides?.castingAbility) {
-      castingAbilityOverrides.set(cls, arch.rule.overrides.castingAbility);
+    const ov = arch.rule.overrides;
+    if (ov?.castingAbility) {
+      castingAbilityOverrides.set(cls, ov.castingAbility);
+    }
+    if (ov?.babRate) {
+      babRateOverrides.set(cls, ov.babRate);
+    }
+    if (typeof ov?.hd === "number" && Number.isFinite(ov.hd) && ov.hd > 0) {
+      hdOverrides.set(cls, ov.hd);
+    }
+    if (typeof ov?.skillsPerLevelDelta === "number" && Number.isFinite(ov.skillsPerLevelDelta)) {
+      skillsPerLevelDeltaOverrides.set(cls, (skillsPerLevelDeltaOverrides.get(cls) ?? 0) + ov.skillsPerLevelDelta);
+    }
+    if (Array.isArray(ov?.classSkillsAdd) && ov.classSkillsAdd.length > 0) {
+      const existing = classSkillsAddOverrides.get(cls) ?? [];
+      classSkillsAddOverrides.set(cls, [...existing, ...ov.classSkillsAdd]);
+    }
+    if (Array.isArray(ov?.classSkillsRemove) && ov.classSkillsRemove.length > 0) {
+      const existing = classSkillsRemoveOverrides.get(cls) ?? [];
+      classSkillsRemoveOverrides.set(cls, [...existing, ...ov.classSkillsRemove]);
+    }
+    if (Array.isArray(ov?.alignmentAllowed) && ov.alignmentAllowed.length > 0) {
+      alignmentAllowedOverrides.set(cls, ov.alignmentAllowed);
     }
     for (const rep of arch.rule.replaces) {
       const fNorm = normalizeFeatureTag(rep.featureTag);
@@ -3182,6 +3286,7 @@ function computeArchetypeDiffMatrix(
         featureLabel: label,
         archetypeId: arch.archetypeId,
         archetypeName: arch.name,
+        ...(Array.isArray(rep.atLevels) && rep.atLevels.length > 0 ? { atLevels: rep.atLevels } : {}),
       });
     }
     for (const alt of arch.rule.alters) {
@@ -3546,6 +3651,12 @@ function computeArchetypeDiffMatrix(
     baseFeatureUnlocks,
     baseFeatureDescriptors,
     castingAbilityOverrides,
+    babRateOverrides,
+    hdOverrides,
+    skillsPerLevelDeltaOverrides,
+    classSkillsAddOverrides,
+    classSkillsRemoveOverrides,
+    alignmentAllowedOverrides,
   };
 }
 
@@ -3573,6 +3684,7 @@ interface BuilderDerivedMechanics {
   readonly hasAlchemistExtracts: boolean;
   readonly primaryCastingAbility: AbilityKey | null;
   readonly primaryCastingTradition: "arcane" | "divine" | "psychic" | "extracts" | null;
+  readonly prestigeCastingAdvancementByClass: ReadonlyMap<string, number>;
   readonly role: BenchpressingRole;
   readonly isTouchAttacker: boolean;
   readonly featSlotsTotal: number;
@@ -3585,6 +3697,114 @@ interface BuilderDerivedMechanics {
   readonly baseSneakAttackDice: number;
   readonly baseCastingClasses: readonly CastingClassDescriptor[];
   readonly fractionalBaseSummary: FractionalBaseBonusesResult;
+}
+
+const RANGED_WEAPON_GROUPS = new Set<string>(["bows", "crossbows", "thrown"]);
+const RANGED_WEAPON_SLUGS = new Set<string>([
+  "longbow",
+  "composite_longbow",
+  "shortbow",
+  "composite_shortbow",
+  "light_crossbow",
+  "heavy_crossbow",
+  "hand_crossbow",
+  "repeating_light_crossbow",
+  "repeating_heavy_crossbow",
+  "sling",
+  "dart",
+  "javelin",
+  "shuriken",
+  "chakram",
+  "starknife",
+  "throwing_axe",
+  "dagger",
+]);
+
+/**
+ * Ruleset-aware auto-granted proficiencies & feats helper shared by Builder & Spotlight.
+ * Under `eitr_2021`, replaces removed 1PP auto-grants (`improved_unarmed_strike`, `weapon_finesse`)
+ * with EitR replacements (`unarmed_combatant`, `deft_maneuvers`).
+ */
+export function computeRulesetAutoGrantedProficienciesAndFeats(
+  classLevels: Readonly<Record<string, number>>,
+  archetypeIds: readonly string[],
+  rulesetVariant: RulesetVariant = "paizo_1pp",
+): ReturnType<typeof computeAutoGrantedProficienciesAndFeats> {
+  const base = computeAutoGrantedProficienciesAndFeats(classLevels, archetypeIds);
+  if (rulesetVariant !== "eitr_2021") {
+    return base;
+  }
+  const adapted = new Set<string>();
+  for (const af of base.autoFeats) {
+    const norm = normalizeFeatId(af);
+    if (norm === "feat:improved_unarmed_strike") {
+      adapted.add("feat:unarmed_combatant");
+    } else if (norm === "feat:weapon_finesse") {
+      adapted.add("feat:deft_maneuvers");
+    } else if (!isEitrRemovedFeat(norm)) {
+      adapted.add(norm);
+    }
+  }
+  return {
+    proficiencies: base.proficiencies,
+    autoFeats: adapted,
+  };
+}
+
+function getReplacedBaseRacialTraits(
+  state: CharacterBuilderState,
+  race: BuilderRaceDefinition,
+  index: CompiledRuleIndex,
+): ReadonlySet<string> {
+  const selectedIds = state.selectedAlternateRacialTraitIds ?? [];
+  if (selectedIds.length === 0) return new Set<string>();
+  const allRaceArts = index.getCompiledRacialTraitsForRace(race.slug);
+  const byId = new Map(allRaceArts.map((rt) => [rt.traitId.toLowerCase(), rt]));
+  const allRacial = index.getAllCompiledRacialTraits();
+  const resolved: RacialTraitRuleLike[] = [];
+  for (const rawId of selectedIds) {
+    const low = rawId.trim().toLowerCase();
+    if (!low) continue;
+    const hit = byId.get(low) ?? allRacial.find((rt) => rt.traitId.toLowerCase() === low);
+    if (hit) resolved.push(hit);
+  }
+  if (resolved.length === 0) return new Set<string>();
+  const res = evaluateAlternateRacialTraits({
+    raceSlug: race.slug,
+    baseRacialTraits: race.baseTraits,
+    selectedArts: resolved,
+  });
+  const replaced = new Set<string>();
+  for (const t of res.replacedBaseTraits) {
+    replaced.add(t.trim().toLowerCase().replaceAll(/[\s_-]+/g, " "));
+  }
+  return replaced;
+}
+
+function computePrestigeAdvancementMap(
+  prestigeLevelsMap: Readonly<Record<string, number>>,
+  prestigeTargets: Readonly<Record<string, string>>,
+  favoredPrestigeId: string | null,
+  prestigiousSpellcasterCount: number,
+): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const [pId, pLvl] of Object.entries(prestigeLevelsMap)) {
+    const spec = PRESTIGE_CLASS_CATALOG[pId];
+    if (!spec || pLvl <= 0 || spec.castingMode === "none") continue;
+    const baseAdv = spec.castingAdvancementLevels.filter((lv) => lv <= pLvl).length;
+    const deadTaken = spec.deadLevels.filter((lv) => lv <= pLvl).length;
+    const recovered = favoredPrestigeId === pId ? Math.min(deadTaken, prestigiousSpellcasterCount) : 0;
+    const totalAdv = baseAdv + recovered;
+    if (totalAdv <= 0) continue;
+    const targets = parsePrestigeTargets(prestigeTargets[pId] ?? "");
+    for (const t of targets) {
+      const normT = normalizeClassTag(t);
+      if (normT) {
+        out.set(normT, (out.get(normT) ?? 0) + totalAdv);
+      }
+    }
+  }
+  return out;
 }
 
 function computeTotalPrestigeLevel(prestigeClassLevels: Readonly<Record<string, number>> | undefined): number {
@@ -3790,11 +4010,27 @@ function buildPrestigeAdvancementSummary(spec: PrestigeClassSpec, totalAdv: numb
 function computeDerivedMechanics(
   state: CharacterBuilderState,
   archInfo: ReturnType<typeof computeArchetypeDiffMatrix>,
+  index: CompiledRuleIndex = getDefaultCompiledRuleIndex(),
 ): BuilderDerivedMechanics {
   const race = resolveRaceDef(state.raceId);
+  const replacedBaseRacialTraits = getReplacedBaseRacialTraits(state, race, index);
   const { totals: abilities, mods: abilityMods, racial: racialMods } = getEffectiveAbilities(state);
   const baseLevel = computeTotalCharacterLevel(state.classLevels);
   const prestigeLevelsMap = sanitizePrestigeClassLevels(state.prestigeClassLevels);
+  const prestigeTargetsMap = sanitizePrestigeCastingTargets(state.prestigeCastingTargets);
+  const favoredPrestigeId = state.favoredPrestigeClassId
+    ? normalizePrestigeClassId(state.favoredPrestigeClassId)
+    : null;
+  const prestigiousSpellcasterCount =
+    typeof state.prestigiousSpellcasterCount === "number" && Number.isFinite(state.prestigiousSpellcasterCount)
+      ? Math.max(0, Math.floor(state.prestigiousSpellcasterCount))
+      : 0;
+  const prestigeCastingAdvancementByClass = computePrestigeAdvancementMap(
+    prestigeLevelsMap,
+    prestigeTargetsMap,
+    favoredPrestigeId,
+    prestigiousSpellcasterCount,
+  );
   const prestigeLevelTotal = computeTotalPrestigeLevel(prestigeLevelsMap);
   const level = baseLevel + prestigeLevelTotal;
   const primaryClass = resolveClassDef(state.primaryClassTag);
@@ -3809,8 +4045,9 @@ function computeDerivedMechanics(
   const fractionalEntries: ClassProgressionEntry[] = [];
   let hpMax = 0;
   let skillRanksTotal = 0;
-  let bonusFeatCount = race.bonusFeatAtLevel1 ? 1 : 0;
-  let isFirstClass = true;
+  const hasRaceBonusFeat = race.bonusFeatAtLevel1 && !replacedBaseRacialTraits.has("bonus feat");
+  const hasRaceSkilled = race.bonusSkillRankPerLevel && !replacedBaseRacialTraits.has("skilled");
+  let bonusFeatCount = hasRaceBonusFeat ? 1 : 0;
 
   let maxArcane = 0;
   let maxDivine = 0;
@@ -3826,20 +4063,29 @@ function computeDerivedMechanics(
   if (classEntries.length === 0) {
     classEntries.push([primaryClass.tag, 1]);
   }
+  const startingClassNorm = normalizeClassTag(state.startingClassTag ?? classEntries[0]![0]);
+  let appliedFirstLevelMaxHd = false;
 
   for (const [clsTag, clsLevelRaw] of classEntries) {
     const clsLevel = Math.max(1, Math.trunc(clsLevelRaw));
     const def = resolveClassDef(clsTag);
+    const normCls = normalizeClassTag(def.tag);
+    const effectiveBabRate = archInfo.babRateOverrides.get(normCls) ?? def.babRate;
+    const effectiveHd = archInfo.hdOverrides.get(normCls) ?? def.hd;
+    const effectiveSkillsPerLevel = Math.max(
+      1,
+      def.skillsPerLevel + (archInfo.skillsPerLevelDeltaOverrides.get(normCls) ?? 0),
+    );
 
     fractionalEntries.push({
       classSlug: def.tag,
       level: clsLevel,
-      babRate: def.babRate,
+      babRate: effectiveBabRate,
       fortRate: def.goodSaves.fort ? "good" : "poor",
       refRate: def.goodSaves.ref ? "good" : "poor",
       willRate: def.goodSaves.will ? "good" : "poor",
     });
-    const clsStdBab = computeClassBab(def.babRate, clsLevel);
+    const clsStdBab = computeClassBab(effectiveBabRate, clsLevel);
     baseBabOnly += clsStdBab;
     if (def.tag === "rogue" || def.tag === "unchained_rogue") {
       baseSneakAttackDice += Math.ceil(clsLevel / 2);
@@ -3853,39 +4099,48 @@ function computeDerivedMechanics(
       baseWill += computeClassSave(def.goodSaves.will, clsLevel);
     }
 
-    const avgPerLevel = Math.floor(def.hd / 2) + 1;
-    if (isFirstClass) {
-      hpMax += def.hd + abilityMods.con + Math.max(0, clsLevel - 1) * (avgPerLevel + abilityMods.con);
-      isFirstClass = false;
+    const avgPerLevel = Math.floor(effectiveHd / 2) + 1;
+    const isStartingClass = !appliedFirstLevelMaxHd && normCls === startingClassNorm;
+    if (isStartingClass) {
+      // CRB pp. 17, 30: Level 1 maximizes HD; EVERY level grants at least 1 HP regardless of negative CON mod.
+      hpMax +=
+        Math.max(1, effectiveHd + abilityMods.con) +
+        Math.max(0, clsLevel - 1) * Math.max(1, avgPerLevel + abilityMods.con);
+      appliedFirstLevelMaxHd = true;
     } else {
-      hpMax += clsLevel * (avgPerLevel + abilityMods.con);
+      hpMax += clsLevel * Math.max(1, avgPerLevel + abilityMods.con);
     }
 
-    const perLevelSkills = Math.max(1, def.skillsPerLevel + abilityMods.int);
+    const perLevelSkills = Math.max(1, effectiveSkillsPerLevel + abilityMods.int);
     skillRanksTotal += perLevelSkills * clsLevel;
 
     if (def.bonusFeatLevels) {
-      const clsReplaced = archInfo.allReplaced.filter(
-        (r) => normalizeClassTag(r.baseClassTag) === normalizeClassTag(def.tag),
-      );
-      const replacesBonusFeats = clsReplaced.some((r) => {
+      const clsBonusFeatReplacements = archInfo.allReplaced.filter((r) => {
+        if (normalizeClassTag(r.baseClassTag) !== normCls) return false;
         const normFeatTag = normalizeFeatureTag(r.featureTag);
         return normFeatTag.includes("bonus_feat") || normFeatTag.includes("bonus_feats");
       });
-      const isPactWizardBonusReplace =
-        replacesBonusFeats &&
-        clsReplaced.every(
-          (r) =>
-            !normalizeFeatureTag(r.featureTag).includes("bonus_feat") ||
-            r.archetypeId.includes("pact_wizard"),
-        );
+
+      const replacedFullBonusFeats = clsBonusFeatReplacements.some((r) => {
+        const normArchId = r.archetypeId.toLowerCase().replaceAll("-", "_");
+        if (normArchId.includes("pact_wizard")) return false;
+        return !Array.isArray(r.atLevels) || r.atLevels.length === 0;
+      });
+      const replacedSpecificLevels = new Set<number>();
+      for (const r of clsBonusFeatReplacements) {
+        const normArchId = r.archetypeId.toLowerCase().replaceAll("-", "_");
+        if (normArchId.includes("pact_wizard")) {
+          // Pact Wizard replaces ONLY the 5th-level Wizard bonus feat (HHH p. 11).
+          replacedSpecificLevels.add(5);
+        } else if (Array.isArray(r.atLevels) && r.atLevels.length > 0) {
+          for (const atLv of r.atLevels) replacedSpecificLevels.add(atLv);
+        }
+      }
 
       for (const lv of def.bonusFeatLevels) {
         if (lv > clsLevel) continue;
-        // Pact Wizard replaces ONLY the 5th-level bonus feat (`pact_wizard_loses_l5_bonus_feat`);
-        // other archetypes replacing `bonus_feats` deduct the replaced bonus feat slots.
-        if (isPactWizardBonusReplace && lv === 5) continue;
-        if (replacesBonusFeats && !isPactWizardBonusReplace) continue;
+        if (replacedFullBonusFeats) continue;
+        if (replacedSpecificLevels.has(lv)) continue;
         bonusFeatCount += 1;
       }
     }
@@ -3894,11 +4149,14 @@ function computeDerivedMechanics(
       const castAb =
         archInfo.castingAbilityOverrides.get(def.tag) ?? def.spellcasting.ability;
       const castScore = abilities[castAb];
-      const maxSl = computeMaxSpellLevelForClass(def.spellcasting, clsLevel, castScore);
+      const baseMaxSl = computeMaxSpellLevelForClass(def.spellcasting, clsLevel, castScore);
+      const prestigeAdv = prestigeCastingAdvancementByClass.get(normCls) ?? 0;
+      const effectiveCastLevel = clsLevel + prestigeAdv;
+      const advancedMaxSl = computeMaxSpellLevelForClass(def.spellcasting, effectiveCastLevel, castScore);
       if (def.spellcasting.tradition === "extracts") {
         // Paizo FAQ 2013: Alchemist/Investigator extracts NEVER count as arcane/divine/psychic spells!
         hasAlchemistExtracts = true;
-        maxExtractLevel = Math.max(maxExtractLevel, maxSl);
+        maxExtractLevel = Math.max(maxExtractLevel, baseMaxSl);
         if (!primaryCastingTradition) {
           primaryCastingTradition = "extracts";
           primaryCastingAbility = castAb;
@@ -3908,16 +4166,16 @@ function computeDerivedMechanics(
           classSlug: def.tag,
           tradition: def.spellcasting.tradition,
           baseLevels: clsLevel,
-          maxSpellLevel: maxSl,
+          maxSpellLevel: baseMaxSl,
           isSpontaneous: def.spellcasting.preparation === "spontaneous",
         });
-        if (def.spellcasting.tradition === "arcane") maxArcane = Math.max(maxArcane, maxSl);
-        else if (def.spellcasting.tradition === "divine") maxDivine = Math.max(maxDivine, maxSl);
-        else if (def.spellcasting.tradition === "psychic") maxPsychic = Math.max(maxPsychic, maxSl);
+        if (def.spellcasting.tradition === "arcane") maxArcane = Math.max(maxArcane, advancedMaxSl);
+        else if (def.spellcasting.tradition === "divine") maxDivine = Math.max(maxDivine, advancedMaxSl);
+        else if (def.spellcasting.tradition === "psychic") maxPsychic = Math.max(maxPsychic, advancedMaxSl);
 
-        if (maxSl > 0) {
-          maxTrueCasterLevel = Math.max(maxTrueCasterLevel, clsLevel);
-          const dc = 10 + maxSl + abilityMods[castAb];
+        if (advancedMaxSl > 0) {
+          maxTrueCasterLevel = Math.max(maxTrueCasterLevel, effectiveCastLevel);
+          const dc = 10 + advancedMaxSl + abilityMods[castAb];
           if (bestSpellDc === null || dc > bestSpellDc) {
             bestSpellDc = dc;
           }
@@ -3928,7 +4186,15 @@ function computeDerivedMechanics(
     }
   }
 
-  // Include taken prestige classes in BAB, base saves, HP, and fractional progression entries.
+  // Fallback if startingClassTag wasn't found in classEntries (grant L1 max HD delta on first entry)
+  if (!appliedFirstLevelMaxHd && classEntries.length > 0) {
+    const firstDef = resolveClassDef(classEntries[0]![0]);
+    const firstHd = archInfo.hdOverrides.get(normalizeClassTag(firstDef.tag)) ?? firstDef.hd;
+    const firstAvg = Math.floor(firstHd / 2) + 1;
+    hpMax += Math.max(1, firstHd + abilityMods.con) - Math.max(1, firstAvg + abilityMods.con);
+  }
+
+  // Include taken prestige classes in BAB, base saves, HP, skills, bonus feats, and fractional progression entries.
   const baseFracSummary = computeFractionalBaseBonuses(fractionalEntries);
   const effectiveBaseBab = state.useFractionalBaseBonuses ? baseFracSummary.fractionalBab : baseBabOnly;
 
@@ -3942,16 +4208,20 @@ function computeDerivedMechanics(
       fortRate: spec.fortRate,
       refRate: spec.refRate,
       willRate: spec.willRate,
+      isPrestige: true,
     });
     if (!state.useFractionalBaseBonuses) {
       bab += computeClassBab(spec.babRate, pLvl);
-      baseFort += computeClassSave(spec.fortRate === "good", pLvl);
-      baseRef += computeClassSave(spec.refRate === "good", pLvl);
-      baseWill += computeClassSave(spec.willRate === "good", pLvl);
+      baseFort += spec.fortRate === "good" ? Math.floor((pLvl + 1) / 2) : Math.floor((pLvl + 1) / 3);
+      baseRef += spec.refRate === "good" ? Math.floor((pLvl + 1) / 2) : Math.floor((pLvl + 1) / 3);
+      baseWill += spec.willRate === "good" ? Math.floor((pLvl + 1) / 2) : Math.floor((pLvl + 1) / 3);
     }
     const pAvgHp = Math.floor(spec.hitDie / 2) + 1;
-    hpMax += pLvl * (pAvgHp + abilityMods.con);
-    skillRanksTotal += Math.max(1, 2 + abilityMods.int) * pLvl;
+    hpMax += pLvl * Math.max(1, pAvgHp + abilityMods.con);
+    skillRanksTotal += Math.max(1, spec.skillsPerLevel + abilityMods.int) * pLvl;
+    for (const bfLv of spec.bonusFeatLevels) {
+      if (bfLv <= pLvl) bonusFeatCount += 1;
+    }
   }
 
   // Always compute exact integer-rational PU p. 96 summary so the UI can show live toggle deltas.
@@ -3963,8 +4233,25 @@ function computeDerivedMechanics(
     baseWill = fractionalBaseSummary.fractionalSaves.will;
   }
 
-  if (race.bonusSkillRankPerLevel) {
+  if (hasRaceSkilled) {
     skillRanksTotal += level;
+  }
+
+  // Favored Class Bonus (CRB p. 31: +1 HP or +1 skill rank per level in favored base class)
+  const fcbMode = state.favoredClassBonus ?? "none";
+  if (fcbMode === "hp" || fcbMode === "skill") {
+    const fcbTag = normalizeClassTag(state.favoredClassTag ?? state.primaryClassTag);
+    const fcbLevels = Math.max(0, Math.trunc(Number(state.classLevels[fcbTag] ?? 0)));
+    if (fcbMode === "hp") {
+      hpMax += fcbLevels;
+    } else {
+      skillRanksTotal += fcbLevels;
+    }
+  }
+
+  // Optional Background Skills variant (Pathfinder Unchained p. 182: +2 ranks per level)
+  if (state.useBackgroundSkills === true) {
+    skillRanksTotal += level * 2;
   }
 
   const ownedFeatIds = state.selectedFeats.map((f) => normalizeFeatId(f.featId));
@@ -3983,6 +4270,12 @@ function computeDerivedMechanics(
     }
     if (ownedFeatSet.has("feat:weapon_specialization")) {
       prereqOwnedFeats.push("feat:weapon_specialization_selected_weapon_group");
+    }
+    if (ownedFeatSet.has("feat:greater_weapon_specialization")) {
+      prereqOwnedFeats.push("feat:greater_weapon_specialization_selected_weapon_group");
+    }
+    if (ownedFeatSet.has("feat:improved_critical")) {
+      prereqOwnedFeats.push("feat:improved_critical_selected_weapon_group");
     }
   }
 
@@ -4034,6 +4327,16 @@ function computeDerivedMechanics(
   for (const [k, v] of classEntries) {
     expandedClassLevels[normalizeClassTag(k)] = v;
   }
+  for (const [pId, pLvl] of Object.entries(prestigeLevelsMap)) {
+    if (pLvl > 0) {
+      expandedClassLevels[pId] = pLvl;
+    }
+  }
+  const ekLevels = prestigeLevelsMap.eldritch_knight ?? 0;
+  const effectiveClassLevels: Record<string, number> = {};
+  if (ekLevels > 0) {
+    effectiveClassLevels.fighter = (expandedClassLevels.fighter ?? 0) + ekLevels;
+  }
 
   const maxSpellLevelByTradition = Object.freeze({
     arcane: maxArcane,
@@ -4058,6 +4361,7 @@ function computeDerivedMechanics(
     alignment: state.alignment,
     abilities,
     classLevels: expandedClassLevels,
+    ...(Object.keys(effectiveClassLevels).length > 0 ? { effectiveClassLevels } : {}),
     skillRanks: state.skillRanks,
     ownedFeats: prereqOwnedFeats,
     ownedFeatChoices,
@@ -4113,6 +4417,7 @@ function computeDerivedMechanics(
     hasAlchemistExtracts,
     primaryCastingAbility,
     primaryCastingTradition,
+    prestigeCastingAdvancementByClass,
     role: state.roleOverride ?? primaryClass.defaultRole,
     isTouchAttacker: Boolean(primaryClass.isTouchAttacker),
     featSlotsTotal,
@@ -4357,7 +4662,8 @@ function buildFeatRow(
     index,
   );
   const eitrWeaponGroupUpgrade =
-    Boolean(node.eitrWeaponGroupUpgrade) || isWeaponGroupScopedUnderEitr(normId, "eitr_2021");
+    state.rulesetVariant === "eitr_2021" &&
+    (Boolean(node.eitrWeaponGroupUpgrade) || isWeaponGroupScopedUnderEitr(normId, state.rulesetVariant));
 
   // 1. EitR 2021 Removed Feats (19 Appendix I removed feat taxes)
   if (
@@ -4878,6 +5184,15 @@ export function createCharacterBuilderState(
         : 0,
     classLevels: initialClassLevels,
     primaryClassTag,
+    startingClassTag:
+      normalizeClassTag(input.startingClassTag ?? Object.keys(initialClassLevels)[0] ?? primaryClassTag) ||
+      primaryClassTag,
+    favoredClassTag:
+      input.favoredClassTag !== undefined
+        ? (input.favoredClassTag ? normalizeClassTag(input.favoredClassTag) : null)
+        : primaryClassTag,
+    favoredClassBonus: input.favoredClassBonus ?? "none",
+    useBackgroundSkills: Boolean(input.useBackgroundSkills),
     activeArchetypeIds: [...(input.activeArchetypeIds ?? [])],
     baseAbilities,
     levelAbilityIncreases,
@@ -4946,9 +5261,10 @@ export function selectRace(
 ): CharacterBuilderState {
   const race = resolveRaceDef(raceId);
   const raceChanged = race.id !== state.raceId;
+  const hasExplicitFlex = Boolean(options && Object.prototype.hasOwnProperty.call(options, "flexibleAbility"));
   const nextFlexible =
     race.flexibleBonusCount > 0
-      ? (options?.flexibleAbility ?? state.racialAbilityBonus ?? "str")
+      ? (hasExplicitFlex ? (options!.flexibleAbility ?? null) : (state.racialAbilityBonus ?? "str"))
       : null;
 
   return {
@@ -5047,6 +5363,30 @@ export function setUseFractionalBaseBonuses(
   return {
     ...state,
     useFractionalBaseBonuses: Boolean(enabled),
+  };
+}
+
+export function setFavoredClassBonus(
+  state: CharacterBuilderState,
+  bonus: "hp" | "skill" | "none",
+  favoredClassTag?: string | null,
+): CharacterBuilderState {
+  return {
+    ...state,
+    favoredClassBonus: bonus,
+    ...(favoredClassTag !== undefined
+      ? { favoredClassTag: favoredClassTag ? normalizeClassTag(favoredClassTag) : null }
+      : {}),
+  };
+}
+
+export function setUseBackgroundSkills(
+  state: CharacterBuilderState,
+  enabled: boolean,
+): CharacterBuilderState {
+  return {
+    ...state,
+    useBackgroundSkills: Boolean(enabled),
   };
 }
 
@@ -5159,9 +5499,14 @@ export function selectClass(
   });
 
   const def = resolveClassDef(normTag);
+  const nextStartingClassTag =
+    mode === "set" && state.startingClassTag && nextClassLevels[state.startingClassTag]
+      ? state.startingClassTag
+      : normTag;
   return {
     ...state,
     primaryClassTag: normTag,
+    startingClassTag: nextStartingClassTag,
     classLevels: nextClassLevels,
     activeArchetypeIds: nextArchetypes,
     lastFeedback: {
@@ -5273,20 +5618,24 @@ export function allocateSkillRanks(
   ranks: Readonly<Record<string, number>>,
 ): CharacterBuilderState {
   const nextRanks: Record<string, number> = { ...state.skillRanks };
+  const clearedSet = new Set<string>(state.clearedSkillKeys ?? []);
   for (const [skillKey, rawVal] of Object.entries(ranks)) {
     const trimmed = skillKey.trim();
     if (!trimmed) continue;
     const val = clampInt(rawVal, 0, 20);
     if (val <= 0) {
       delete nextRanks[trimmed];
+      clearedSet.add(trimmed);
     } else {
       nextRanks[trimmed] = val;
+      clearedSet.delete(trimmed);
     }
   }
 
   return {
     ...state,
     skillRanks: nextRanks,
+    ...(clearedSet.size > 0 ? { clearedSkillKeys: Array.from(clearedSet) } : { clearedSkillKeys: [] }),
   };
 }
 
@@ -5730,7 +6079,7 @@ export function resolveChoiceSet(
   if (rule) {
     const choiceOptions = Array.isArray(rule.choices)
       ? rule.choices.map((c) => ({ value: c.value, label: c.label }))
-      : resolveChoiceOptionsForQuery(rule.choices.query);
+      : resolveChoiceOptionsForQuery(rule.choices.query, rule.choices, index);
     normalizedValue = normalizeChoiceValue(normalizedValue, choiceOptions);
     const matched = choiceOptions.find((o) => o.value === normalizedValue);
     if (matched) {
@@ -5795,7 +6144,9 @@ export function resolveChoiceSet(
     lastFeedback: {
       kind: "accepted",
       code: "choice-resolved",
-      message: `Selected ${displayLabel} for ${featName}.`,
+      message: normalizedValue.length > 0
+        ? `Selected ${displayLabel} for ${featName}.`
+        : `Cleared selection for ${featName}.`,
       reasons: [],
     },
   };
@@ -5852,7 +6203,7 @@ export function prepareCharacterBuilderContext(
   const race = resolveRaceDef(state.raceId);
   const primaryClass = resolveClassDef(state.primaryClassTag);
   const archInfo = computeArchetypeDiffMatrix(state, index);
-  const derived = computeDerivedMechanics(state, archInfo);
+  const derived = computeDerivedMechanics(state, archInfo, index);
   const benchEval = evaluateBenchpressingForBuilder(state, derived);
   const benchPanel = buildBenchpressingPanel(state, derived, benchEval);
 
@@ -5886,22 +6237,48 @@ export function prepareCharacterBuilderContext(
     };
   });
 
-  // Class skills union across all active classes
+  // Class skills union across all active base classes, prestige classes, and archetype overrides
   const classSkillSet = new Set<string>();
   for (const [clsTag, lv] of Object.entries(state.classLevels)) {
     if (lv <= 0) continue;
     const def = resolveClassDef(clsTag);
+    const normCls = normalizeClassTag(def.tag);
+    const removedSet = new Set(
+      (archInfo.classSkillsRemoveOverrides.get(normCls) ?? []).map((s) => s.trim().toLowerCase()),
+    );
     for (const sk of def.classSkills) {
+      const skLow = sk.toLowerCase();
+      if (!removedSet.has(skLow)) {
+        classSkillSet.add(skLow);
+      }
+    }
+    for (const added of archInfo.classSkillsAddOverrides.get(normCls) ?? []) {
+      const aLow = added.trim().toLowerCase();
+      if (aLow) classSkillSet.add(aLow);
+    }
+  }
+  for (const [pId, pLvl] of Object.entries(sanitizePrestigeClassLevels(state.prestigeClassLevels))) {
+    if (pLvl <= 0) continue;
+    const spec = PRESTIGE_CLASS_CATALOG[pId];
+    if (!spec) continue;
+    for (const sk of spec.classSkills) {
       classSkillSet.add(sk.toLowerCase());
     }
   }
 
-  // Skill rows
+  // Skill rows + track mapped keys so unmapped/custom skillRanks keys also count toward budget & rank cap
   let skillsSpent = 0;
+  const mappedSkillRankKeys = new Set<string>();
   const skillRows: BuilderSkillRowView[] = BUILDER_SKILLS.map((sk) => {
     const ranks = state.skillRanks[sk.key] ?? state.skillRanks[sk.name] ?? 0;
+    mappedSkillRankKeys.add(sk.key);
+    mappedSkillRankKeys.add(sk.name);
     skillsSpent += ranks;
-    const isClassSkill = classSkillSet.has(sk.name.toLowerCase());
+    const skNameLower = sk.name.toLowerCase();
+    const isClassSkill =
+      classSkillSet.has(skNameLower)
+      || (sk.key.startsWith("perform_") && classSkillSet.has("perform"))
+      || (sk.key.startsWith("profession_") && classSkillSet.has("profession"));
     const classBonus = isClassSkill && ranks > 0 ? 3 : 0;
     const abMod = derived.abilityMods[sk.ability];
     const total = ranks + abMod + classBonus;
@@ -5920,6 +6297,16 @@ export function prepareCharacterBuilderContext(
       exceedsMaxRank: ranks > derived.level,
     };
   });
+  const unmappedOverCapSkills: Array<{ readonly key: string; readonly ranks: number }> = [];
+  for (const [rawKey, rawVal] of Object.entries(state.skillRanks)) {
+    if (mappedSkillRankKeys.has(rawKey)) continue;
+    const ranks = Math.max(0, Math.trunc(Number(rawVal) || 0));
+    if (ranks <= 0) continue;
+    skillsSpent += ranks;
+    if (ranks > derived.level) {
+      unmappedOverCapSkills.push({ key: rawKey, ranks });
+    }
+  }
 
   // Evaluate the live 2,938-feat DAG catalog
   const selectedIds = new Set(state.selectedFeats.map((f) => normalizeFeatId(f.featId)));
@@ -5993,7 +6380,9 @@ export function prepareCharacterBuilderContext(
       hasMissingPrerequisites: false,
       eitrStatus: "retained",
       eitrNote: null,
-      eitrWeaponGroupUpgrade: isWeaponGroupScopedUnderEitr(normId, "eitr_2021"),
+      eitrWeaponGroupUpgrade:
+        state.rulesetVariant === "eitr_2021" &&
+        isWeaponGroupScopedUnderEitr(normId, state.rulesetVariant),
       improvesMetrics: inferFeatMetricImpacts(normId, index),
       recommendationBadge: "NEUTRAL",
       shortBadgeLabel: null,
@@ -6063,17 +6452,19 @@ export function prepareCharacterBuilderContext(
   const spellSearchRaw = options?.spellSearch ?? "";
   const spellSearchLower = spellSearchRaw.trim().toLowerCase();
 
-  // Compute max castable spell level per active casting class tag (including sorcerer/wizard equivalence aliases)
+  // Compute max castable spell level per active casting class tag (including prestige casting advancement!)
   const classMaxSpellLevel = new Map<string, number>();
   for (const [clsTag, clsLvl] of Object.entries(state.classLevels)) {
     if (clsLvl <= 0) continue;
     const def = resolveClassDef(clsTag);
     if (!def.spellcasting) continue;
+    const normTag = normalizeClassTag(def.tag);
     const abilityKey = archInfo.castingAbilityOverrides.get(def.tag) ?? def.spellcasting.ability;
     const castScore = derived.abilities[abilityKey] ?? 10;
-    const cap = computeMaxSpellLevelForClass(def.spellcasting, clsLvl, castScore);
+    const effectiveCastLvl =
+      clsLvl + (def.spellcasting.tradition === "extracts" ? 0 : (derived.prestigeCastingAdvancementByClass.get(normTag) ?? 0));
+    const cap = computeMaxSpellLevelForClass(def.spellcasting, effectiveCastLvl, castScore);
     if (cap <= 0) continue;
-    const normTag = normalizeClassTag(def.tag);
     classMaxSpellLevel.set(normTag, Math.max(classMaxSpellLevel.get(normTag) ?? 0, cap));
     if (normTag.startsWith("unchained_")) {
       const baseTag = normTag.slice("unchained_".length);
@@ -6231,12 +6622,33 @@ export function prepareCharacterBuilderContext(
     const normCls = normalizeClassTag(clsTag);
     activeClassTags.add(normCls);
     const clsDef = resolveClassDef(normCls);
-    const archAlignOverride = archInfo.allActiveArchetypes.find((a) => {
+    const overrideAllowedList = archInfo.alignmentAllowedOverrides.get(normCls);
+    const archAlignLegacy = archInfo.allActiveArchetypes.find((a) => {
       const ruleObj = a.rule as unknown as { readonly alignmentAllowed?: string };
       return normalizeClassTag(a.baseClassTag) === normCls && typeof ruleObj.alignmentAllowed === "string";
     });
+    if (overrideAllowedList && overrideAllowedList.length > 0) {
+      const allowedSet = new Set<PF1Alignment>();
+      for (const token of overrideAllowedList) {
+        const t = token.trim().toUpperCase();
+        if ((PF1_ALIGNMENTS as readonly string[]).includes(t)) {
+          allowedSet.add(t as PF1Alignment);
+        } else {
+          for (const a of parseAlignmentRequirement(token)) allowedSet.add(a);
+        }
+      }
+      if (allowedSet.size > 0 && !allowedSet.has(state.alignment)) {
+        const msg = `${clsDef.name} (archetype override) requires ${overrideAllowedList.join("/")} alignment (currently ${state.alignment}).`;
+        if (state.exClassPolicy === "allow-existing") {
+          warnings.push(`Ex-class alignment notice: ${msg}`);
+        } else {
+          blockingReasons.push(msg);
+        }
+      }
+      continue;
+    }
     const effectiveAlignReq =
-      (archAlignOverride?.rule as unknown as { readonly alignmentAllowed?: string } | undefined)
+      (archAlignLegacy?.rule as unknown as { readonly alignmentAllowed?: string } | undefined)
         ?.alignmentAllowed ?? clsDef.alignmentRequirement;
     if (effectiveAlignReq) {
       const allowed = parseAlignmentRequirement(effectiveAlignReq);
@@ -6282,6 +6694,11 @@ export function prepareCharacterBuilderContext(
         `Skill "${sk.name}" has ${sk.ranks} ranks, exceeding character level (${derived.level}).`,
       );
     }
+  }
+  for (const unmapped of unmappedOverCapSkills) {
+    blockingReasons.push(
+      `Skill "${unmapped.key}" has ${unmapped.ranks} ranks, exceeding character level (${derived.level}).`,
+    );
   }
 
   // L5.2: Mode-gated point-buy [7, 18] + budget blockers
@@ -6586,9 +7003,10 @@ export function prepareCharacterBuilderContext(
       ? Math.max(0, Math.floor(state.prestigiousSpellcasterCount))
       : 0;
 
-  const { autoFeats } = computeAutoGrantedProficienciesAndFeats(
+  const { autoFeats } = computeRulesetAutoGrantedProficienciesAndFeats(
     state.classLevels,
     archInfo.allActiveArchetypes.map((a) => a.archetypeId),
+    state.rulesetVariant,
   );
   const candidateFeatTokens = new Set<string>();
   for (const af of autoFeats) {
@@ -7003,6 +7421,24 @@ export function prepareCharacterBuilderContext(
     prestigeEvaluation,
 
     abilityRows,
+    abilityGenModes: [
+      { id: "point-buy", label: "Point Buy", active: state.abilityGenMode === "point-buy" },
+      { id: "rolled", label: "Rolled", active: state.abilityGenMode === "rolled" },
+      { id: "imported", label: "Imported", active: state.abilityGenMode === "imported" },
+    ],
+    pointBuyBudgetOptions: [10, 15, 20, 25].map((val) => ({
+      value: val,
+      label: `${val} pts`,
+      active: state.pointBuyBudget === val,
+    })),
+    isPointBuyMode: state.abilityGenMode === "point-buy",
+    levelAbilityBudget: {
+      spent: totalLevelInc,
+      max: maxLevelInc,
+      remaining: Math.max(0, maxLevelInc - totalLevelInc),
+      hasAny: maxLevelInc > 0,
+      overBudget: totalLevelInc > maxLevelInc,
+    },
     pointBuy: {
       budget: state.pointBuyBudget,
       spent: pointBuySpent,
@@ -7134,7 +7570,7 @@ export function finalizeBuilderToActorSpec(
 ): FinalizedBuilderActorSpec {
   const ctx = prepareCharacterBuilderContext(state, index);
   const archInfo = computeArchetypeDiffMatrix(state, index);
-  const derived = computeDerivedMechanics(state, archInfo);
+  const derived = computeDerivedMechanics(state, archInfo, index);
   const race = resolveRaceDef(state.raceId);
 
   const blockingReasons = [...ctx.blockingReasons];
@@ -7142,7 +7578,150 @@ export function finalizeBuilderToActorSpec(
   const items: ActorItemInput[] = [];
   const storedChoices: Record<string, string> = {};
 
-  // L5.3: Validate full feat schedule chronologically (firstLevelOnly, acyclicity, prerequisite ordering)
+  // Build chronological per-level ActorPrerequisiteState slice `1..L` (CRB p. 112)
+  const buildActorPrereqStateAtLevel = (
+    targetLevel: number,
+    priorFeats: readonly string[],
+  ): ActorPrerequisiteState => {
+    const clampedLvl = Math.max(1, Math.min(derived.level, Math.trunc(targetLevel)));
+    // Allocate class levels chronologically: starting base class first, remaining base classes, then prestige classes
+    const orderedBase = Object.entries(state.classLevels).filter(([, lv]) => lv > 0);
+    const startNorm = normalizeClassTag(state.startingClassTag ?? orderedBase[0]?.[0] ?? state.primaryClassTag);
+    orderedBase.sort(([a], [b]) => {
+      const na = normalizeClassTag(a);
+      const nb = normalizeClassTag(b);
+      if (na === startNorm && nb !== startNorm) return -1;
+      if (nb === startNorm && na !== startNorm) return 1;
+      return 0;
+    });
+    const orderedPrestige = Object.entries(sanitizePrestigeClassLevels(state.prestigeClassLevels)).filter(
+      ([, lv]) => lv > 0,
+    );
+
+    const sliceClassLevels: Record<string, number> = {};
+    const slicePrestigeLevels: Record<string, number> = {};
+    const sliceFracEntries: ClassProgressionEntry[] = [];
+    let remaining = clampedLvl;
+    let sliceBab = 0;
+
+    for (const [clsTag, fullLv] of orderedBase) {
+      if (remaining <= 0) break;
+      const take = Math.min(fullLv, remaining);
+      remaining -= take;
+      const normCls = normalizeClassTag(clsTag);
+      sliceClassLevels[normCls] = (sliceClassLevels[normCls] ?? 0) + take;
+      const def = resolveClassDef(normCls);
+      const effBabRate = archInfo.babRateOverrides.get(normCls) ?? def.babRate;
+      sliceFracEntries.push({
+        classSlug: def.tag,
+        level: take,
+        babRate: effBabRate,
+        fortRate: def.goodSaves.fort ? "good" : "poor",
+        refRate: def.goodSaves.ref ? "good" : "poor",
+        willRate: def.goodSaves.will ? "good" : "poor",
+      });
+      if (!state.useFractionalBaseBonuses) {
+        sliceBab += computeClassBab(effBabRate, take);
+      }
+    }
+    for (const [pId, fullPLv] of orderedPrestige) {
+      if (remaining <= 0) break;
+      const take = Math.min(fullPLv, remaining);
+      remaining -= take;
+      const spec = PRESTIGE_CLASS_CATALOG[pId];
+      if (!spec) continue;
+      sliceClassLevels[pId] = (sliceClassLevels[pId] ?? 0) + take;
+      slicePrestigeLevels[pId] = take;
+      sliceFracEntries.push({
+        classSlug: spec.id,
+        level: take,
+        babRate: spec.babRate,
+        fortRate: spec.fortRate,
+        refRate: spec.refRate,
+        willRate: spec.willRate,
+        isPrestige: true,
+      });
+      if (!state.useFractionalBaseBonuses) {
+        sliceBab += computeClassBab(spec.babRate, take);
+      }
+    }
+    if (state.useFractionalBaseBonuses) {
+      sliceBab = computeFractionalBaseBonuses(sliceFracEntries).fractionalBab;
+    }
+
+    // Cap level-up ability increases to those actually earned by `clampedLvl` (floor(clampedLvl / 4))
+    let allowedLevelInc = Math.floor(clampedLvl / 4);
+    const sliceAbilities: Record<AbilityKey, number> = { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 };
+    for (const ab of ABILITY_KEYS) {
+      const requested = Math.max(0, state.levelAbilityIncreases[ab] ?? 0);
+      const applied = Math.min(requested, allowedLevelInc);
+      allowedLevelInc -= applied;
+      sliceAbilities[ab] = (state.baseAbilities[ab] ?? 10) + (derived.racialMods[ab] ?? 0) + applied;
+    }
+
+    // Compute max spell levels at `clampedLvl` (including prestige casting advancement unlocked by `clampedLvl`)
+    const slicePrestigeAdv = computePrestigeAdvancementMap(
+      slicePrestigeLevels,
+      sanitizePrestigeCastingTargets(state.prestigeCastingTargets),
+      state.favoredPrestigeClassId ? normalizePrestigeClassId(state.favoredPrestigeClassId) : null,
+      typeof state.prestigiousSpellcasterCount === "number" ? Math.max(0, Math.floor(state.prestigiousSpellcasterCount)) : 0,
+    );
+    let sliceMaxArcane = 0;
+    let sliceMaxDivine = 0;
+    let sliceMaxPsychic = 0;
+    for (const [clsTag, clsLv] of Object.entries(sliceClassLevels)) {
+      if (PRESTIGE_CLASS_CATALOG[clsTag]) continue;
+      const def = resolveClassDef(clsTag);
+      if (!def.spellcasting || def.spellcasting.tradition === "extracts") continue;
+      const castAb = archInfo.castingAbilityOverrides.get(def.tag) ?? def.spellcasting.ability;
+      const effLv = clsLv + (slicePrestigeAdv.get(normalizeClassTag(clsTag)) ?? 0);
+      const maxSl = computeMaxSpellLevelForClass(def.spellcasting, effLv, sliceAbilities[castAb]);
+      if (def.spellcasting.tradition === "arcane") sliceMaxArcane = Math.max(sliceMaxArcane, maxSl);
+      else if (def.spellcasting.tradition === "divine") sliceMaxDivine = Math.max(sliceMaxDivine, maxSl);
+      else if (def.spellcasting.tradition === "psychic") sliceMaxPsychic = Math.max(sliceMaxPsychic, maxSl);
+    }
+
+    // Cap skill ranks at `clampedLvl`
+    const sliceSkillRanks: Record<string, number> = {};
+    for (const [sk, rk] of Object.entries(state.skillRanks)) {
+      sliceSkillRanks[sk] = Math.min(clampedLvl, Math.max(0, Math.trunc(Number(rk) || 0)));
+    }
+
+    const expandedPrior = [...priorFeats];
+    if (state.rulesetVariant === "eitr_2021") {
+      const priorSet = new Set(priorFeats);
+      if (priorSet.has("feat:weapon_focus")) expandedPrior.push("feat:weapon_focus_selected_weapon_group");
+      if (priorSet.has("feat:greater_weapon_focus")) expandedPrior.push("feat:greater_weapon_focus_selected_weapon_group");
+      if (priorSet.has("feat:weapon_specialization")) expandedPrior.push("feat:weapon_specialization_selected_weapon_group");
+      if (priorSet.has("feat:greater_weapon_specialization")) expandedPrior.push("feat:greater_weapon_specialization_selected_weapon_group");
+      if (priorSet.has("feat:improved_critical")) expandedPrior.push("feat:improved_critical_selected_weapon_group");
+    }
+
+    const ekSliceLv = slicePrestigeLevels.eldritch_knight ?? 0;
+    const sliceEffectiveClassLevels: Record<string, number> = {};
+    if (ekSliceLv > 0) {
+      sliceEffectiveClassLevels.fighter = (sliceClassLevels.fighter ?? 0) + ekSliceLv;
+    }
+
+    return {
+      ...derived.actorPrereqState,
+      rulesetVariant: state.rulesetVariant,
+      characterLevel: clampedLvl,
+      bab: sliceBab,
+      abilities: sliceAbilities,
+      classLevels: sliceClassLevels,
+      ...(Object.keys(sliceEffectiveClassLevels).length > 0 ? { effectiveClassLevels: sliceEffectiveClassLevels } : {}),
+      skillRanks: sliceSkillRanks,
+      ownedFeats: expandedPrior,
+      maxSpellLevelByTradition: {
+        arcane: sliceMaxArcane,
+        divine: sliceMaxDivine,
+        psychic: sliceMaxPsychic,
+      },
+    };
+  };
+
+  // L5.3: Validate full feat schedule chronologically via `validateEitrFeatSchedule`
   if (state.selectedFeats.length > 0) {
     const scheduledPicks: ScheduledFeatPick[] = state.selectedFeats.map((sf) => {
       const normId = normalizeFeatId(sf.featId);
@@ -7152,19 +7731,7 @@ export function finalizeBuilderToActorSpec(
         : { id: normId, name: sf.name, prerequisites: [] };
       return { feat: featDef, takenLevel: sf.takenLevel };
     });
-    const sched = validateFeatSchedule(scheduledPicks, (_lvl, priorFeats) => {
-      const expandedPrior = [...priorFeats];
-      if (state.rulesetVariant === "eitr_2021") {
-        const priorSet = new Set(priorFeats);
-        if (priorSet.has("feat:weapon_focus")) expandedPrior.push("feat:weapon_focus_selected_weapon_group");
-        if (priorSet.has("feat:greater_weapon_focus")) expandedPrior.push("feat:greater_weapon_focus_selected_weapon_group");
-        if (priorSet.has("feat:weapon_specialization")) expandedPrior.push("feat:weapon_specialization_selected_weapon_group");
-      }
-      return {
-        ...derived.actorPrereqState,
-        ownedFeats: expandedPrior,
-      };
-    });
+    const sched = validateEitrFeatSchedule(scheduledPicks, buildActorPrereqStateAtLevel);
     if (sched.hasCycle) {
       blockingReasons.push(`Feat prerequisite cycle detected: ${sched.cycleNodes.join(" -> ")}.`);
     }
@@ -7175,10 +7742,29 @@ export function finalizeBuilderToActorSpec(
     }
   }
 
+  // Collect resolved Weapon Focus choices for same-weapon / same-weapon-group validation
+  const weaponFocusChoices = new Set<string>();
+  for (const sf of state.selectedFeats) {
+    if (normalizeFeatId(sf.featId) === "feat:weapon_focus") {
+      const ch = getStoredChoiceForPick(sf, state.choiceSelections, state.rulesetVariant, index);
+      if (ch) weaponFocusChoices.add(ch);
+    }
+  }
+
   for (const sf of state.selectedFeats) {
     const normId = normalizeFeatId(sf.featId);
     const featRow = ctx.featById.get(normId);
     const compiledNode = index.getCompiledFeatPrereq(normId);
+
+    // Strictly block EitR-exclusive feats under `paizo_1pp` (even when filtered from `ctx.featById`)
+    if (
+      state.rulesetVariant === "paizo_1pp" &&
+      (EITR_EXCLUSIVE_FEAT_IDS.includes(normId) || compiledNode?.rulesetScope === "eitr_2021")
+    ) {
+      blockingReasons.push(
+        `Feat "${sf.name}" is exclusive to Elephant in the Room (2021) and cannot be selected under Paizo 1PP RAW.`,
+      );
+    }
 
     if (featRow && !featRow.legal) {
       blockingReasons.push(
@@ -7198,6 +7784,33 @@ export function finalizeBuilderToActorSpec(
         allowLegacyFeatKey: false,
       },
     );
+
+    // Validate same-group / ranged-group compatibility for Weapon Focus dependent feats
+    const resolvedChoice = (prompt?.selectedValue ?? sf.choiceValue ?? "").trim().toLowerCase();
+    if (
+      (normId === "feat:weapon_specialization" ||
+        normId === "feat:greater_weapon_focus" ||
+        normId === "feat:greater_weapon_specialization") &&
+      resolvedChoice &&
+      weaponFocusChoices.size > 0 &&
+      !weaponFocusChoices.has(resolvedChoice)
+    ) {
+      blockingReasons.push(
+        `Feat "${sf.name}" (${resolvedChoice}) requires Weapon Focus in the matching ${state.rulesetVariant === "eitr_2021" ? "weapon group" : "weapon"}.`,
+      );
+    }
+    if (normId === "feat:point_blank_master" && weaponFocusChoices.size > 0) {
+      const validRanged = [...weaponFocusChoices].some((ch) =>
+        state.rulesetVariant === "eitr_2021"
+          ? RANGED_WEAPON_GROUPS.has(ch)
+          : RANGED_WEAPON_SLUGS.has(ch) || ch.includes("bow") || ch.includes("sling") || ch.includes("gun") || ch.includes("pistol") || ch.includes("musket"),
+      );
+      if (!validRanged) {
+        blockingReasons.push(
+          `Feat "${sf.name}" requires Weapon Focus with a ranged weapon${state.rulesetVariant === "eitr_2021" ? " group (Bows, Crossbows, or Thrown)" : ""}.`,
+        );
+      }
+    }
 
     const featChoices: Record<string, string> = {};
     if (prompt && prompt.selectedValue) {
@@ -7286,7 +7899,7 @@ export function finalizeBuilderToActorSpec(
     level: derived.level,
     bab: derived.bab,
     baseSaves: { ...derived.baseSaves },
-    classes: { ...state.classLevels },
+    classes: { ...state.classLevels, ...sanitizePrestigeClassLevels(state.prestigeClassLevels) },
     baseClassFeatures: archInfo.baseFeatureDescriptors,
     storedChoices,
     knownSkills: Object.keys(state.skillRanks),
@@ -7324,7 +7937,7 @@ export function finalizeBuilderToActorSpec(
     speedFt: race.speedFt,
     level: derived.level,
     role: derived.role,
-    classes: { ...state.classLevels },
+    classes: { ...state.classLevels, ...sanitizePrestigeClassLevels(state.prestigeClassLevels) },
     archetypes: archInfo.allActiveArchetypes.map((a) => a.archetypeId),
     archetypeConflicts: archInfo.allConflicts,
     baseAbilities: { ...state.baseAbilities },

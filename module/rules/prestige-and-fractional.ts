@@ -271,6 +271,9 @@ export interface PrestigeClassSpec {
   readonly fortRate: SaveProgressionRate;
   readonly refRate: SaveProgressionRate;
   readonly willRate: SaveProgressionRate;
+  readonly skillsPerLevel: number;
+  readonly classSkills: readonly string[];
+  readonly bonusFeatLevels: readonly number[];
   readonly castingMode: PrestigeCastingMode;
   /** ISG p. 198 Evangelist: Aligned Class may be a non-casting martial class. */
   readonly allowNonCastingAlignedClass?: boolean;
@@ -293,7 +296,12 @@ function makePrestige(
   castingMode: PrestigeCastingMode,
   castingAdvancementLevels: readonly number[],
   prereqs: PrestigeEntryPrereqs,
-  extras: { readonly allowNonCastingAlignedClass?: boolean } = {},
+  extras: {
+    readonly allowNonCastingAlignedClass?: boolean;
+    readonly skillsPerLevel: number;
+    readonly classSkills: readonly string[];
+    readonly bonusFeatLevels?: readonly number[];
+  },
 ): PrestigeClassSpec {
   const advSet = new Set(castingAdvancementLevels);
   const deadLevels: number[] = [];
@@ -311,6 +319,9 @@ function makePrestige(
     fortRate,
     refRate,
     willRate,
+    skillsPerLevel: extras.skillsPerLevel,
+    classSkills: Object.freeze([...extras.classSkills]),
+    bonusFeatLevels: Object.freeze([...(extras.bonusFeatLevels ?? [])]),
     castingMode,
     ...(extras.allowNonCastingAlignedClass ? { allowNonCastingAlignedClass: true } : {}),
     castingAdvancementLevels: Object.freeze([...castingAdvancementLevels]),
@@ -319,6 +330,19 @@ function makePrestige(
     original_book_verified: false,
   };
 }
+
+const ALL_KNOWLEDGE_SKILLS: readonly string[] = Object.freeze([
+  "Knowledge (arcana)",
+  "Knowledge (dungeoneering)",
+  "Knowledge (engineering)",
+  "Knowledge (geography)",
+  "Knowledge (history)",
+  "Knowledge (local)",
+  "Knowledge (nature)",
+  "Knowledge (nobility)",
+  "Knowledge (planes)",
+  "Knowledge (religion)",
+]);
 
 const ALL_10: readonly number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const SKIP_1: readonly number[] = [2, 3, 4, 5, 6, 7, 8, 9, 10];
@@ -339,6 +363,20 @@ export const PRESTIGE_CLASS_CATALOG: Readonly<Record<string, PrestigeClassSpec>>
       requiresAllMartialWeapons: true,
       minArcaneSpellLevel: 3,
     },
+    {
+      skillsPerLevel: 2,
+      classSkills: [
+        "Climb",
+        "Knowledge (arcana)",
+        "Knowledge (nobility)",
+        "Linguistics",
+        "Ride",
+        "Sense Motive",
+        "Spellcraft",
+        "Swim",
+      ],
+      bonusFeatLevels: [1, 5, 9],
+    },
   ),
   arcane_trickster: makePrestige(
     "arcane_trickster",
@@ -357,6 +395,26 @@ export const PRESTIGE_CLASS_CATALOG: Readonly<Record<string, PrestigeClassSpec>>
       minSneakAttackDice: 2,
       requiredSpells: ["mage_hand"],
     },
+    {
+      skillsPerLevel: 4,
+      classSkills: [
+        "Acrobatics",
+        "Appraise",
+        "Bluff",
+        "Climb",
+        "Diplomacy",
+        "Disable Device",
+        "Disguise",
+        "Escape Artist",
+        ...ALL_KNOWLEDGE_SKILLS,
+        "Perception",
+        "Sense Motive",
+        "Sleight of Hand",
+        "Spellcraft",
+        "Stealth",
+        "Swim",
+      ],
+    },
   ),
   mystic_theurge: makePrestige(
     "mystic_theurge",
@@ -372,6 +430,15 @@ export const PRESTIGE_CLASS_CATALOG: Readonly<Record<string, PrestigeClassSpec>>
       skillRanks: { knowledge_arcana: 3, knowledge_religion: 3 },
       minArcaneSpellLevel: 2,
       minDivineSpellLevel: 2,
+    },
+    {
+      skillsPerLevel: 2,
+      classSkills: [
+        "Knowledge (arcana)",
+        "Knowledge (religion)",
+        "Sense Motive",
+        "Spellcraft",
+      ],
     },
   ),
   dragon_disciple: makePrestige(
@@ -389,6 +456,18 @@ export const PRESTIGE_CLASS_CATALOG: Readonly<Record<string, PrestigeClassSpec>>
       minArcaneSpellLevel: 1,
       requiresSpontaneousArcane: true,
     },
+    {
+      skillsPerLevel: 2,
+      classSkills: [
+        "Diplomacy",
+        "Escape Artist",
+        "Fly",
+        ...ALL_KNOWLEDGE_SKILLS,
+        "Perception",
+        "Spellcraft",
+      ],
+      bonusFeatLevels: [2, 5, 8],
+    },
   ),
   shadowdancer: makePrestige(
     "shadowdancer",
@@ -403,6 +482,21 @@ export const PRESTIGE_CLASS_CATALOG: Readonly<Record<string, PrestigeClassSpec>>
     {
       skillRanks: { perform_dance: 2, stealth: 5 },
       requiredFeats: ["combat_reflexes", "dodge", "mobility"],
+    },
+    {
+      skillsPerLevel: 6,
+      classSkills: [
+        "Acrobatics",
+        "Bluff",
+        "Diplomacy",
+        "Disguise",
+        "Escape Artist",
+        "Perception",
+        "Perform",
+        "Perform (dance)",
+        "Sleight of Hand",
+        "Stealth",
+      ],
     },
   ),
   assassin: makePrestige(
@@ -419,6 +513,26 @@ export const PRESTIGE_CLASS_CATALOG: Readonly<Record<string, PrestigeClassSpec>>
       alignmentConstraint: "evil",
       skillRanks: { disguise: 2, stealth: 5 },
     },
+    {
+      skillsPerLevel: 4,
+      classSkills: [
+        "Acrobatics",
+        "Bluff",
+        "Climb",
+        "Diplomacy",
+        "Disable Device",
+        "Disguise",
+        "Escape Artist",
+        "Intimidate",
+        "Linguistics",
+        "Perception",
+        "Sense Motive",
+        "Sleight of Hand",
+        "Stealth",
+        "Swim",
+        "Use Magic Device",
+      ],
+    },
   ),
   duelist: makePrestige(
     "duelist",
@@ -434,6 +548,17 @@ export const PRESTIGE_CLASS_CATALOG: Readonly<Record<string, PrestigeClassSpec>>
       minBab: 6,
       skillRanks: { acrobatics: 2, perform: 2 },
       requiredFeats: ["dodge", "mobility", "weapon_finesse"],
+    },
+    {
+      skillsPerLevel: 4,
+      classSkills: [
+        "Acrobatics",
+        "Bluff",
+        "Escape Artist",
+        "Perception",
+        "Perform",
+        "Sense Motive",
+      ],
     },
   ),
   loremaster: makePrestige(
@@ -453,6 +578,20 @@ export const PRESTIGE_CLASS_CATALOG: Readonly<Record<string, PrestigeClassSpec>>
       requiresSkillFocusKnowledge: true,
       minDivinationSpells: 7,
     },
+    {
+      skillsPerLevel: 4,
+      classSkills: [
+        "Appraise",
+        "Diplomacy",
+        "Handle Animal",
+        "Heal",
+        ...ALL_KNOWLEDGE_SKILLS,
+        "Linguistics",
+        "Perform",
+        "Spellcraft",
+        "Use Magic Device",
+      ],
+    },
   ),
   arcane_archer: makePrestige(
     "arcane_archer",
@@ -471,6 +610,15 @@ export const PRESTIGE_CLASS_CATALOG: Readonly<Record<string, PrestigeClassSpec>>
       requiresWeaponFocusBow: true,
       minArcaneSpellLevel: 1,
     },
+    {
+      skillsPerLevel: 4,
+      classSkills: [
+        "Perception",
+        "Ride",
+        "Stealth",
+        "Survival",
+      ],
+    },
   ),
   stalwart_defender: makePrestige(
     "stalwart_defender",
@@ -486,6 +634,16 @@ export const PRESTIGE_CLASS_CATALOG: Readonly<Record<string, PrestigeClassSpec>>
       alignmentConstraint: "lawful",
       minBab: 7,
       requiredFeats: ["dodge", "endurance", "toughness"],
+    },
+    {
+      skillsPerLevel: 2,
+      classSkills: [
+        "Acrobatics",
+        "Climb",
+        "Intimidate",
+        "Perception",
+        "Sense Motive",
+      ],
     },
   ),
   hellknight: makePrestige(
@@ -504,6 +662,16 @@ export const PRESTIGE_CLASS_CATALOG: Readonly<Record<string, PrestigeClassSpec>>
       skillRanks: { intimidate: 5, knowledge_planes: 2 },
       requiredFeats: ["heavy_armor_proficiency"],
     },
+    {
+      skillsPerLevel: 2,
+      classSkills: [
+        "Intimidate",
+        "Knowledge (planes)",
+        "Perception",
+        "Ride",
+        "Sense Motive",
+      ],
+    },
   ),
   pathfinder_chronicler: makePrestige(
     "pathfinder_chronicler",
@@ -517,6 +685,29 @@ export const PRESTIGE_CLASS_CATALOG: Readonly<Record<string, PrestigeClassSpec>>
     [],
     {
       skillRanks: { linguistics: 3, perform_oratory: 5, profession_scribe: 5 },
+    },
+    {
+      skillsPerLevel: 8,
+      classSkills: [
+        "Appraise",
+        "Bluff",
+        "Diplomacy",
+        "Disguise",
+        "Escape Artist",
+        "Intimidate",
+        ...ALL_KNOWLEDGE_SKILLS,
+        "Linguistics",
+        "Perception",
+        "Perform",
+        "Perform (oratory)",
+        "Profession",
+        "Profession (scribe)",
+        "Ride",
+        "Sense Motive",
+        "Sleight of Hand",
+        "Survival",
+        "Use Magic Device",
+      ],
     },
   ),
   evangelist: makePrestige(
@@ -532,7 +723,28 @@ export const PRESTIGE_CLASS_CATALOG: Readonly<Record<string, PrestigeClassSpec>>
     {
       requiredFeats: ["deific_obedience"],
     },
-    { allowNonCastingAlignedClass: true },
+    {
+      allowNonCastingAlignedClass: true,
+      skillsPerLevel: 6,
+      classSkills: [
+        "Acrobatics",
+        "Climb",
+        "Diplomacy",
+        "Escape Artist",
+        "Fly",
+        "Heal",
+        "Intimidate",
+        ...ALL_KNOWLEDGE_SKILLS,
+        "Linguistics",
+        "Perception",
+        "Perform",
+        "Profession",
+        "Sense Motive",
+        "Stealth",
+        "Survival",
+        "Swim",
+      ],
+    },
   ),
   horizon_walker: makePrestige(
     "horizon_walker",
@@ -547,6 +759,22 @@ export const PRESTIGE_CLASS_CATALOG: Readonly<Record<string, PrestigeClassSpec>>
     {
       skillRanks: { knowledge_geography: 6 },
       requiredFeats: ["endurance"],
+    },
+    {
+      skillsPerLevel: 6,
+      classSkills: [
+        "Climb",
+        "Diplomacy",
+        "Handle Animal",
+        "Knowledge (geography)",
+        "Knowledge (nature)",
+        "Knowledge (planes)",
+        "Linguistics",
+        "Perception",
+        "Stealth",
+        "Survival",
+        "Swim",
+      ],
     },
   ),
 });

@@ -890,12 +890,44 @@
             </span>
           </div>
 
+          <div class="pf1b-toolbar-row" role="group" aria-label="Ability Generation Mode and Budget">
+            <div class="pf1n-seg" role="group" aria-label="Generation Mode">
+              {{#each abilityGenModes}}
+              <button
+                type="button"
+                class="pf1n-seg-btn{{#if active}} is-active{{/if}}"
+                data-action="setAbilityGenMode"
+                data-mode="{{id}}"
+                aria-pressed="{{#if active}}true{{else}}false{{/if}}"
+              >
+                {{label}}
+              </button>
+              {{/each}}
+            </div>
+            {{#if isPointBuyMode}}
+            <div class="pf1n-seg" role="group" aria-label="Point Buy Budget">
+              {{#each pointBuyBudgetOptions}}
+              <button
+                type="button"
+                class="pf1n-seg-btn{{#if active}} is-active{{/if}}"
+                data-action="setPointBuyBudget"
+                data-budget="{{value}}"
+                aria-pressed="{{#if active}}true{{else}}false{{/if}}"
+              >
+                {{label}}
+              </button>
+              {{/each}}
+            </div>
+            {{/if}}
+          </div>
+
           <table class="pf1n-table pf1b-ability-table">
             <thead>
               <tr>
                 <th scope="col">Ability</th>
                 <th scope="col" class="is-num">Base</th>
                 <th scope="col" class="is-num">Racial</th>
+                <th scope="col" class="is-num">Lvl +</th>
                 <th scope="col" class="is-num">Total</th>
                 <th scope="col" class="is-num">Mod</th>
               </tr>
@@ -933,6 +965,35 @@
                   </div>
                 </td>
                 <td class="is-num">{{#if racial}}{{racial}}{{else}}—{{/if}}</td>
+                <td class="is-num">
+                  {{#if ../levelAbilityBudget.hasAny}}
+                  <div class="pf1b-inline-stepper">
+                    <button
+                      type="button"
+                      class="pf1b-step-adj"
+                      data-action="adjustLevelAbilityIncrease"
+                      data-ability="{{key}}"
+                      data-delta="-1"
+                      aria-label="Decrease {{label}} level increase"
+                    >
+                      −
+                    </button>
+                    <span class="pf1b-num-val">{{levelBonus}}</span>
+                    <button
+                      type="button"
+                      class="pf1b-step-adj"
+                      data-action="adjustLevelAbilityIncrease"
+                      data-ability="{{key}}"
+                      data-delta="1"
+                      aria-label="Increase {{label}} level increase"
+                    >
+                      +
+                    </button>
+                  </div>
+                  {{else}}
+                  {{#if levelBonus}}+{{levelBonus}}{{else}}—{{/if}}
+                  {{/if}}
+                </td>
                 <td class="is-num pf1b-strong">{{total}}</td>
                 <td class="is-num pf1b-accent-num">{{formattedModifier}}</td>
               </tr>
@@ -950,6 +1011,9 @@
             <div><dt>Base Attack Bonus</dt><dd>{{summary.formattedBab}}</dd></div>
             <div><dt>Initiative</dt><dd>{{summary.formattedInitiative}}</dd></div>
             <div><dt>Skill Rank Budget</dt><dd>{{skillsBudget.spent}} / {{skillsBudget.total}} (max {{skillsBudget.maxRankPerSkill}})</dd></div>
+            {{#if levelAbilityBudget.hasAny}}
+            <div><dt>Level Increases (L4/8/12/16/20)</dt><dd>{{levelAbilityBudget.spent}} / {{levelAbilityBudget.max}}</dd></div>
+            {{/if}}
           </dl>
         </aside>
       </div>

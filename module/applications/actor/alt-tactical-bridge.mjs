@@ -1281,32 +1281,17 @@ export function buildReconciledActorBonusLedger(actor, preparedActor, spatialOpt
     entries.push(entry);
   };
 
-  // 2. Ability scores (str..cha) — in PF1, only `drain` reduces `ability.total`; null abilities (e.g. Undead Con —) are skipped.
-  for (const ab of ["str", "dex", "con", "int", "wis", "cha"]) {
-    const data = sys.abilities?.[ab];
-    if (!data || data.total === null || data.value === null) continue;
-    const baseVal = Number(data.value ?? 10);
-    const totalVal = Number(data.total ?? baseVal);
-    if (!Number.isFinite(baseVal) || !Number.isFinite(totalVal)) continue;
-    pushIfMissing({ target: ab, value: baseVal, bonusType: "untyped", sourceTag: `ability:${ab}:base`, sourceLabel: "Base Score" });
-    const bonusDelta = totalVal - baseVal + Number(data.drain ?? 0);
-    if (bonusDelta !== 0) {
-      pushIfMissing({ target: ab, value: bonusDelta, bonusType: "enhancement", sourceTag: `ability:${ab}:mod`, sourceLabel: "Items / Racial / Buffs" });
-    }
-    if (Number(data.drain ?? 0) > 0) {
-      pushIfMissing({ target: ab, value: -Number(data.drain), bonusType: "penalty", sourceTag: `ability:${ab}:drain`, sourceLabel: "Ability Drain" });
-    }
-  }
-
-  // 2b. Inspect active native Foundry `item.system.changes` so equipped wondrous items, class features
-  // (e.g. Divine Grace, Cloak of Resistance, Ring of Protection, Amulet of Natural Armor) and active
-  // buffs (e.g. Mage Armor, Barkskin) surface with accurate labels & bonus types in the Modifier Popover.
+  // 2. Inspect active native Foundry `item.system.changes` so equipped wondrous items, class features
+  // (e.g. Divine Grace, Cloak of Resistance, Ring of Protection, Amulet of Natural Armor, Belt of Giant Strength)
+  // and active buffs (e.g. Mage Armor, Barkskin, Bless, Heroism) surface with accurate labels & bonus types
+  // in both the Modifier Popover and Build Inspector Stacking Audit.
   const CHANGE_TYPE_TO_LEDGER = {
     untyped: "untyped",
     untypedPerm: "untyped",
     base: "untyped",
     enh: "enhancement",
     enhancement: "enhancement",
+    inherent: "inherent",
     resist: "resistance",
     resistance: "resistance",
     deflection: "deflection",
@@ -1329,9 +1314,11 @@ export function buildReconciledActorBonusLedger(actor, preparedActor, spatialOpt
     penalty: "penalty",
   };
   const rollDataForChanges = typeof actor?.getRollData === "function" ? actor.getRollData() : null;
+  const nativeAbilityEntries = { str: [], dex: [], con: [], int: [], wis: [], cha: [] };
   const nativeAcEntries = [];
   const nativeSaveEntries = { fort: [], ref: [], will: [] };
   const nativeInitEntries = [];
+  const nativeCombatEntries = [];
   for (const item of Array.from(actor?.items ?? [])) {
     const itype = String(item?.type ?? "").toLowerCase();
     const isys = item?.system ?? {};
@@ -1360,6 +1347,14 @@ export function buildReconciledActorBonusLedger(actor, preparedActor, spatialOpt
       const srcTag = `item-change:${item.id ?? item.name}:${chTarget}:${cIdx}`;
       const srcLabel = String(item.name ?? "Item");
       switch (chTarget) {
+        case "str":
+        case "dex":
+        case "con":
+        case "int":
+        case "wis":
+        case "cha":
+          nativeAbilityEntries[chTarget].push({ target: chTarget, value: val, bonusType, sourceTag: srcTag, sourceLabel: srcLabel });
+          break;
         case "ac":
         case "aac":
         case "sac":
@@ -1387,8 +1382,74 @@ export function buildReconciledActorBonusLedger(actor, preparedActor, spatialOpt
           nativeInitEntries.push({ target: "init", value: val, bonusType, sourceTag: srcTag, sourceLabel: srcLabel });
 
           break;
+        case "attack":
+          nativeCombatEntries.push({ target: "attack", value: val, bonusType, sourceTag: srcTag, sourceLabel: srcLabel });
+          break;
+        case "mattack":
+        case "melee-attack":
+          nativeCombatEntries.push({ target: "melee-attack", value: val, bonusType, sourceTag: srcTag, sourceLabel: srcLabel });
+          break;
+        case "rattack":
+        case "ranged-attack":
+          nativeCombatEntries.push({ target: "ranged-attack", value: val, bonusType, sourceTag: srcTag, sourceLabel: srcLabel });
+          break;
+        case "damage":
+        case "wdamage":
+          nativeCombatEntries.push({ target: "damage", value: val, bonusType, sourceTag: srcTag, sourceLabel: srcLabel });
+          break;
+        case "mdamage":
+        case "melee-damage":
+          nativeCombatEntries.push({ target: "melee-damage", value: val, bonusType, sourceTag: srcTag, sourceLabel: srcLabel });
+          break;
+        case "rdamage":
+        case "ranged-damage":
+          nativeCombatEntries.push({ target: "ranged-damage", value: val, bonusType, sourceTag: srcTag, sourceLabel: srcLabel });
+          break;
+        case "cmb":
+          nativeCombatEntries.push({ target: "cmb", value: val, bonusType, sourceTag: srcTag, sourceLabel: srcLabel });
+          break;
+        case "cmd":
+          nativeCombatEntries.push({ target: "cmd", value: val, bonusType, sourceTag: srcTag, sourceLabel: srcLabel });
+          break;
+        case "cl":
+        case "caster-level":
+          nativeCombatEntries.push({ target: "cl", value: val, bonusType, sourceTag: srcTag, sourceLabel: srcLabel });
+          break;
       // No default
       }
+    }
+  }
+
+  for (const combatEntry of nativeCombatEntries) {
+    pushIfMissing(combatEntry);
+  }
+
+  // 2b. Ability scores (str..cha) — in PF1, only `drain` reduces `ability.total`; null abilities (e.g. Undead Con —) are skipped.
+  // Residual deltas are reconciled as non-shadowing `untyped` (never typed `enhancement`) so legal Belt/Headband items
+  // never trigger false-positive Shadowed Bonus alerts!
+  for (const ab of ["str", "dex", "con", "int", "wis", "cha"]) {
+    const data = sys.abilities?.[ab];
+    if (!data || data.total === null || data.value === null) continue;
+    const baseVal = Number(data.value ?? 10);
+    const totalVal = Number(data.total ?? baseVal);
+    if (!Number.isFinite(baseVal) || !Number.isFinite(totalVal)) continue;
+    pushIfMissing({ target: ab, value: baseVal, bonusType: "untyped", sourceTag: `ability:${ab}:base`, sourceLabel: "Base Score" });
+    for (const abEntry of nativeAbilityEntries[ab]) {
+      pushIfMissing(abEntry);
+    }
+    if (Number(data.drain ?? 0) > 0) {
+      pushIfMissing({ target: ab, value: -Number(data.drain), bonusType: "penalty", sourceTag: `ability:${ab}:drain`, sourceLabel: "Ability Drain" });
+    }
+    const accountedAb = new BonusLedger(entries.filter((e) => e.target === ab)).resolve(ab).total;
+    const bonusDelta = totalVal - accountedAb;
+    if (bonusDelta !== 0) {
+      pushIfMissing({
+        target: ab,
+        value: bonusDelta,
+        bonusType: bonusDelta > 0 ? "untyped" : "penalty",
+        sourceTag: `ability:${ab}:mod`,
+        sourceLabel: "Items / Racial / Buffs",
+      });
     }
   }
 
@@ -1477,9 +1538,9 @@ export function buildReconciledActorBonusLedger(actor, preparedActor, spatialOpt
       pushIfMissing({
         target: saveKey,
         value: diff,
-        bonusType: diff > 0 ? "resistance" : "penalty",
+        bonusType: diff > 0 ? "untyped" : "penalty",
         sourceTag: `save:${saveKey}:other`,
-        sourceLabel: diff > 0 ? "Resistance / Class / Buffs" : "Save Penalties",
+        sourceLabel: diff > 0 ? "Class / Misc / Buffs" : "Save Penalties",
       });
     }
   }

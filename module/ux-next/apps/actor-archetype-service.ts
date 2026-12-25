@@ -99,6 +99,7 @@ export interface ArchetypeRollbackSnapshot {
     readonly disabled: boolean;
     readonly preArchetypeDisabled?: boolean | null;
     readonly replacedByArchetype: string | null;
+    readonly replacedAtLevels?: readonly number[] | null;
     readonly alteredByArchetype: string | null;
     readonly delayedUntilLevel: number | null;
     readonly activeArchetypes?: readonly string[] | null;
@@ -199,21 +200,48 @@ function getFeatureLookupKeys(rawTag: string, classTag?: string): string[] {
   return Array.from(keys);
 }
 
-function itemBelongsToBaseClass(item: LiveActorItemLike, baseClassTag: string): boolean {
+function itemBelongsToBaseClass(
+  item: LiveActorItemLike,
+  baseClassTag: string,
+  actorClassCount = 1,
+): boolean {
   const normBase = canonicalClassTag(baseClassTag);
   const assoc = item.system?.associations?.classes;
   // Require class-feature provenance: ordinary feats (`subType === "feat"`) without class association
   // must NEVER be suppressed by archetype feature replacements!
   const subType = item.system?.subType;
-  const hasFeatureFlag = typeof item.flags?.["pf1-next"]?.featureTag === "string" && item.flags["pf1-next"].featureTag.length > 0;
+  const rawFeatureFlag = typeof item.flags?.["pf1-next"]?.featureTag === "string"
+    ? item.flags["pf1-next"].featureTag.trim()
+    : "";
+  const rawClassFlag = typeof item.flags?.["pf1-next"]?.classTag === "string"
+    ? item.flags["pf1-next"].classTag.trim()
+    : "";
+  const hasFeatureFlag = rawFeatureFlag.length > 0;
   if (subType && subType !== "classFeat") return false;
-  if (!Array.isArray(assoc) || assoc.length === 0) {
-    return subType === "classFeat" || hasFeatureFlag;
-  }
-  return assoc.some((c) => {
-    const nc = canonicalClassTag(String(c));
+
+  const matchesClass = (candidate: string): boolean => {
+    const nc = canonicalClassTag(candidate);
+    if (!nc) return false;
     return nc === normBase || (normBase === "monk" && nc.includes("monk"));
-  });
+  };
+
+  if (Array.isArray(assoc) && assoc.length > 0) {
+    return assoc.some((c) => matchesClass(String(c)));
+  }
+
+  if (rawClassFlag) {
+    return matchesClass(rawClassFlag);
+  }
+  const featurePrefixMatch = rawFeatureFlag.match(/^class_feature:([^:]+):/i);
+  if (featurePrefixMatch?.[1]) {
+    return matchesClass(featurePrefixMatch[1]);
+  }
+  // On multiclass actors, unassociated classFeat items lacking any class provenance must NOT
+  // be suppressed by another class's archetype (prevents Rogue archetype suppressing Barbarian Trap Sense).
+  if (actorClassCount > 1) {
+    return false;
+  }
+  return subType === "classFeat" || hasFeatureFlag;
 }
 
 function getArchetypeMatchesForClass(
@@ -267,9 +295,9 @@ export function validateActorArchetypeSelection(
       errors.push(`Archetype '${entry.name}' requires base class '${entry.baseClass}' on actor.`);
       continue;
     }
-    // Check Unchained Monk incompatibility (e.g. Zen Archer blocked on Unchained Monk; Scaled Fist allowed)
+    // Check Unchained Monk compatibility (PU p. 14 fail-closed: requires explicit `unchainedMonkCompatible === true`)
     const isUnchainedMonk = match.matchedClassTag.includes("unchained") && match.matchedClassTag.includes("monk");
-    if (isUnchainedMonk && entry.unchainedMonkCompatible === false) {
+    if (isUnchainedMonk && entry.unchainedMonkCompatible !== true) {
       errors.push(`Archetype '${entry.name}' is not compatible with Unchained Monk.`);
       continue;
     }
@@ -349,36 +377,81 @@ export function computeActorArchetypePlan(
     };
   }
 
-  // Map replaced and altered feature tags across all validated archetypes (scoped by baseClassTag!)
-  const replacedByTag = new Map<string, { archetypeId: string; baseClassTag: string }>();
-  const alteredByTag = new Map<string, { archetypeId: string; baseClassTag: string; delayToLevel?: number; classLevel: number }>();
+  // Map replaced and altered feature tags across all validated archetypes (STRICTLY keyed by `baseClassTag::featureKey`!)
+  interface ScopedReplacementInfo {
+    readonly archetypeId: string;
+    readonly baseClassTag: string;
+    readonly atLevels?: readonly number[];
+  }
+  interface ScopedAlterationInfo {
+    readonly archetypeId: string;
+    readonly baseClassTag: string;
+    readonly delayToLevel?: number;
+    readonly classLevel: number;
+    readonly replacedAtLevels?: readonly number[];
+  }
+  const replacedByScopedKey = new Map<string, ScopedReplacementInfo>();
+  const alteredByScopedKey = new Map<string, ScopedAlterationInfo>();
   const desiredAddedFeatures = new Map<
     string,
     { archetype: CompiledArchetypeEntry; featureTag: string; unlockLevel: number; uuid: string; className: string }
   >();
   const archetypesByClassItemId = new Map<string, string[]>();
+  const actorClassCount = classMap.size;
+
+  const getScopedClassBuckets = (baseClassTag: string, matchedClassTag: string): string[] => {
+    const buckets = new Set<string>([canonicalClassTag(baseClassTag), canonicalClassTag(matchedClassTag)]);
+    if (buckets.has("unchained-monk")) buckets.add("monk");
+    return Array.from(buckets).filter(Boolean);
+  };
 
   for (const arch of validation.resolvedArchetypes) {
     const match = getArchetypeMatchesForClass(arch, classMap);
     if (!match) continue;
     const baseClassTag = normalizeClassTag(arch.baseClassTag || arch.baseClass);
+    const scopedBuckets = getScopedClassBuckets(baseClassTag, match.matchedClassTag);
     const list = archetypesByClassItemId.get(match.classItem.id) ?? [];
     list.push(arch.archetypeId);
     archetypesByClassItemId.set(match.classItem.id, list);
 
     for (const rep of arch.rule.replaces) {
+      const hasPartialLevels = Array.isArray(rep.atLevels) && rep.atLevels.length > 0;
       for (const k of getFeatureLookupKeys(rep.featureTag, baseClassTag)) {
-        replacedByTag.set(k, { archetypeId: arch.archetypeId, baseClassTag });
+        for (const clsBucket of scopedBuckets) {
+          const scopedKey = `${clsBucket}::${k}`;
+          if (hasPartialLevels) {
+            // Partial replacement (e.g. Eldritch Guardian `bonus_feats` atLevels: [1, 2])
+            // MUST NOT wipe the entire base feature item; record partial replaced levels!
+            const existing = alteredByScopedKey.get(scopedKey);
+            const mergedLevels = Array.from(
+              new Set([...(existing?.replacedAtLevels ?? []), ...rep.atLevels!]),
+            ).sort((a, b) => a - b);
+            alteredByScopedKey.set(scopedKey, {
+              archetypeId: arch.archetypeId,
+              baseClassTag,
+              classLevel: match.level,
+              ...(existing?.delayToLevel !== undefined ? { delayToLevel: existing.delayToLevel } : {}),
+              replacedAtLevels: mergedLevels,
+            });
+          } else {
+            replacedByScopedKey.set(scopedKey, { archetypeId: arch.archetypeId, baseClassTag });
+          }
+        }
       }
     }
     for (const alt of arch.rule.alters) {
       for (const k of getFeatureLookupKeys(alt.featureTag, baseClassTag)) {
-        alteredByTag.set(k, {
-          archetypeId: arch.archetypeId,
-          baseClassTag,
-          delayToLevel: alt.delayToLevel,
-          classLevel: match.level,
-        });
+        for (const clsBucket of scopedBuckets) {
+          const scopedKey = `${clsBucket}::${k}`;
+          const existing = alteredByScopedKey.get(scopedKey);
+          alteredByScopedKey.set(scopedKey, {
+            archetypeId: arch.archetypeId,
+            baseClassTag,
+            ...(alt.delayToLevel !== undefined ? { delayToLevel: alt.delayToLevel } : {}),
+            classLevel: match.level,
+            ...(existing?.replacedAtLevels ? { replacedAtLevels: existing.replacedAtLevels } : {}),
+          });
+        }
       }
     }
     for (const add of arch.rule.adds) {
@@ -435,8 +508,23 @@ export function computeActorArchetypePlan(
       continue;
     }
 
-    // 2b. Base class feature: apply replacement suppression, level delay, or restoration (class-scoped!)
-    const assocClass = item.system?.associations?.classes?.[0];
+    // 2b. Base class feature: apply replacement suppression, partial atLevels alteration, level delay, or restoration (class-scoped!)
+    const assocClasses = Array.isArray(item.system?.associations?.classes)
+      ? item.system!.associations!.classes.map((c) => canonicalClassTag(String(c))).filter(Boolean)
+      : [];
+    const rawFlagClass = typeof pf1Flags.classTag === "string" ? canonicalClassTag(pf1Flags.classTag) : "";
+    const rawFeatureFlag = typeof pf1Flags.featureTag === "string" ? pf1Flags.featureTag : "";
+    const featureClassMatch = rawFeatureFlag.match(/^class_feature:([^:]+):/i);
+    const inferredFeatureClass = featureClassMatch?.[1] ? canonicalClassTag(featureClassMatch[1]) : "";
+    const candidateClasses = new Set<string>(assocClasses);
+    if (rawFlagClass) candidateClasses.add(rawFlagClass);
+    if (inferredFeatureClass) candidateClasses.add(inferredFeatureClass);
+    if (candidateClasses.size === 0 && actorClassCount === 1) {
+      for (const clsTag of classMap.keys()) candidateClasses.add(clsTag);
+    }
+    if (candidateClasses.has("unchained-monk")) candidateClasses.add("monk");
+
+    const assocClass = assocClasses[0] ?? (inferredFeatureClass || rawFlagClass || undefined);
     const candidateKeys = new Set<string>();
     for (const rawCandidate of [item.flags?.["pf1-next"]?.featureTag, item.system?.tag, item.name]) {
       if (typeof rawCandidate === "string" && rawCandidate.trim().length > 0) {
@@ -444,24 +532,43 @@ export function computeActorArchetypePlan(
       }
     }
     let replacer: string | null = null;
-    for (const k of candidateKeys) {
-      const hit = replacedByTag.get(k);
-      if (hit && itemBelongsToBaseClass(item, hit.baseClassTag)) {
-        replacer = hit.archetypeId;
-        break;
+    for (const clsBucket of candidateClasses) {
+      for (const k of candidateKeys) {
+        const hit = replacedByScopedKey.get(`${clsBucket}::${k}`);
+        if (hit && itemBelongsToBaseClass(item, hit.baseClassTag, actorClassCount)) {
+          replacer = hit.archetypeId;
+          break;
+        }
       }
+      if (replacer) break;
     }
-    let alterInfo: { archetypeId: string; baseClassTag: string; delayToLevel?: number; classLevel: number } | null = null;
-    for (const k of candidateKeys) {
-      const hit = alteredByTag.get(k);
-      if (hit && itemBelongsToBaseClass(item, hit.baseClassTag)) {
-        alterInfo = hit;
-        break;
+    let alterInfo: ScopedAlterationInfo | null = null;
+    for (const clsBucket of candidateClasses) {
+      for (const k of candidateKeys) {
+        const hit = alteredByScopedKey.get(`${clsBucket}::${k}`);
+        if (hit && itemBelongsToBaseClass(item, hit.baseClassTag, actorClassCount)) {
+          alterInfo = hit;
+          break;
+        }
+      }
+      if (alterInfo) break;
+    }
+    // If a partial atLevels replacement targets a single level-specific item whose own unlockLevel/system.level
+    // is explicitly in `replacedAtLevels`, suppress ONLY that level-specific item; never disable a multi-level
+    // aggregate feature item (e.g. Fighter's single "Bonus Feats" item)!
+    if (!replacer && alterInfo?.replacedAtLevels && alterInfo.replacedAtLevels.length > 0) {
+      const itemSpecificLevel =
+        typeof pf1Flags.unlockLevel === "number"
+          ? pf1Flags.unlockLevel
+          : (typeof item.system?.level === "number" && item.system.level > 0 ? item.system.level : null);
+      if (itemSpecificLevel !== null && alterInfo.replacedAtLevels.includes(itemSpecificLevel)) {
+        replacer = alterInfo.archetypeId;
       }
     }
     const wasReplaced = typeof pf1Flags.replacedByArchetype === "string" && pf1Flags.replacedByArchetype.length > 0;
     const wasDelayed = typeof pf1Flags.delayedUntilLevel === "number";
     const wasAltered = typeof pf1Flags.alteredByArchetype === "string" && pf1Flags.alteredByArchetype.length > 0;
+    const hadReplacedAtLevels = Array.isArray(pf1Flags.replacedAtLevels) && pf1Flags.replacedAtLevels.length > 0;
 
     if (replacer) {
       if (!item.system?.disabled || pf1Flags.replacedByArchetype !== replacer) {
@@ -471,6 +578,7 @@ export function computeActorArchetypePlan(
           "flags.pf1-next.replacedByArchetype": replacer,
           "flags.pf1-next.-=delayedUntilLevel": null,
           "flags.pf1-next.-=alteredByArchetype": null,
+          "flags.pf1-next.-=replacedAtLevels": null,
         };
         if (!wasReplaced && !wasDelayed && pf1Flags.preArchetypeDisabled === undefined) {
           patch["flags.pf1-next.preArchetypeDisabled"] = Boolean(item.system?.disabled);
@@ -486,10 +594,14 @@ export function computeActorArchetypePlan(
         : Boolean(item.system?.disabled);
       const desiredDisabled = stillDelayed ? true : priorDisabled;
       const needsPreDisabledRecord = pf1Flags.preArchetypeDisabled === undefined;
+      const nextPartialLevels = alterInfo.replacedAtLevels ? [...alterInfo.replacedAtLevels] : null;
+      const prevPartialLevels = Array.isArray(pf1Flags.replacedAtLevels) ? pf1Flags.replacedAtLevels : null;
+      const partialChanged = JSON.stringify(prevPartialLevels) !== JSON.stringify(nextPartialLevels);
       if (
         Boolean(item.system?.disabled) !== desiredDisabled
         || pf1Flags.alteredByArchetype !== alterInfo.archetypeId
         || needsPreDisabledRecord
+        || partialChanged
         || (stillDelayed ? pf1Flags.delayedUntilLevel !== alterInfo.delayToLevel : wasDelayed)
       ) {
         const patch: Record<string, unknown> = {
@@ -501,6 +613,11 @@ export function computeActorArchetypePlan(
         if (needsPreDisabledRecord) {
           patch["flags.pf1-next.preArchetypeDisabled"] = Boolean(item.system?.disabled);
         }
+        if (nextPartialLevels) {
+          patch["flags.pf1-next.replacedAtLevels"] = nextPartialLevels;
+        } else {
+          patch["flags.pf1-next.-=replacedAtLevels"] = null;
+        }
         if (stillDelayed) {
           patch["flags.pf1-next.delayedUntilLevel"] = alterInfo.delayToLevel;
           delayedCount += 1;
@@ -510,7 +627,7 @@ export function computeActorArchetypePlan(
         }
         itemUpdates.push(patch);
       }
-    } else if (wasReplaced || wasDelayed || wasAltered) {
+    } else if (wasReplaced || wasDelayed || wasAltered || hadReplacedAtLevels) {
       // Archetype removed -> restore original base class feature AND its prior disabled state cleanly!
       const restoredDisabled = typeof pf1Flags.preArchetypeDisabled === "boolean"
         ? pf1Flags.preArchetypeDisabled
@@ -519,6 +636,7 @@ export function computeActorArchetypePlan(
         _id: item.id,
         "system.disabled": restoredDisabled,
         "flags.pf1-next.-=replacedByArchetype": null,
+        "flags.pf1-next.-=replacedAtLevels": null,
         "flags.pf1-next.-=alteredByArchetype": null,
         "flags.pf1-next.-=delayedUntilLevel": null,
         "flags.pf1-next.-=preArchetypeDisabled": null,
@@ -574,6 +692,49 @@ export function computeActorArchetypePlan(
 /* -------------------------------------------------------------------------- */
 /*  Transactional Application, Level-Up Sync & Atomic Rollback                */
 /* -------------------------------------------------------------------------- */
+
+async function hydrateArchetypeItemsFromUuid(
+  drafts: readonly Record<string, unknown>[],
+  cloneRecord: (obj: unknown) => Record<string, unknown>,
+): Promise<Record<string, unknown>[]> {
+  const fromUuidFn = (globalThis as {
+    fromUuid?: (uuid: string) => Promise<{ toObject?: () => Record<string, unknown> } | null>;
+  }).fromUuid;
+  const resolvedItemsToCreate: Record<string, unknown>[] = [];
+  for (const draft of drafts) {
+    const pf1DraftFlags = ((draft.flags as Record<string, Record<string, unknown>> | undefined)?.["pf1-next"] ?? {});
+    const sourceUuid = typeof pf1DraftFlags.sourceUuid === "string" && pf1DraftFlags.sourceUuid.length > 0
+      ? pf1DraftFlags.sourceUuid
+      : null;
+    let merged = draft;
+    if (sourceUuid && typeof fromUuidFn === "function") {
+      try {
+        const srcDoc = await fromUuidFn(sourceUuid);
+        if (srcDoc && typeof srcDoc.toObject === "function") {
+          const srcObj = cloneRecord(srcDoc.toObject());
+          delete srcObj._id;
+          const srcFlags = (srcObj.flags && typeof srcObj.flags === "object" ? srcObj.flags : {}) as Record<string, unknown>;
+          merged = {
+            ...srcObj,
+            flags: {
+              ...srcFlags,
+              "pf1-next": {
+                ...(typeof srcFlags["pf1-next"] === "object" && srcFlags["pf1-next"] !== null
+                  ? (srcFlags["pf1-next"] as Record<string, unknown>)
+                  : {}),
+                ...pf1DraftFlags,
+              },
+            },
+          };
+        }
+      } catch {
+        // Fall back cleanly to structured compiled-index feature record
+      }
+    }
+    resolvedItemsToCreate.push(merged);
+  }
+  return resolvedItemsToCreate;
+}
 
 export async function applyArchetypesToLiveActor(
   actor: LiveActorLike,
@@ -642,6 +803,7 @@ export async function applyArchetypesToLiveActor(
           disabled: Boolean(orig.system?.disabled),
           preArchetypeDisabled: typeof pf1Flags.preArchetypeDisabled === "boolean" ? pf1Flags.preArchetypeDisabled : null,
           replacedByArchetype: typeof pf1Flags.replacedByArchetype === "string" ? pf1Flags.replacedByArchetype : null,
+          replacedAtLevels: Array.isArray(pf1Flags.replacedAtLevels) ? [...(pf1Flags.replacedAtLevels as number[])] : null,
           alteredByArchetype: typeof pf1Flags.alteredByArchetype === "string" ? pf1Flags.alteredByArchetype : null,
           delayedUntilLevel: typeof pf1Flags.delayedUntilLevel === "number" ? pf1Flags.delayedUntilLevel : null,
           activeArchetypes: Array.isArray(pf1Flags.activeArchetypes)
@@ -678,40 +840,7 @@ export async function applyArchetypesToLiveActor(
       });
 
     // Hydrate newly created archetype features from actual compendium document source when UUID resolves via Foundry `fromUuid`
-    const fromUuidFn = (globalThis as { fromUuid?: (uuid: string) => Promise<{ toObject?: () => Record<string, unknown> } | null> }).fromUuid;
-    const resolvedItemsToCreate: Record<string, unknown>[] = [];
-    for (const draft of plan.itemsToCreate) {
-      const pf1DraftFlags = ((draft.flags as Record<string, Record<string, unknown>> | undefined)?.["pf1-next"] ?? {});
-      const sourceUuid = typeof pf1DraftFlags.sourceUuid === "string" && pf1DraftFlags.sourceUuid.length > 0
-        ? pf1DraftFlags.sourceUuid
-        : null;
-      let merged = draft;
-      if (sourceUuid && typeof fromUuidFn === "function") {
-        try {
-          const srcDoc = await fromUuidFn(sourceUuid);
-          if (srcDoc && typeof srcDoc.toObject === "function") {
-            const srcObj = cloneRecord(srcDoc.toObject());
-            delete srcObj._id;
-            const srcFlags = (srcObj.flags && typeof srcObj.flags === "object" ? srcObj.flags : {}) as Record<string, unknown>;
-            merged = {
-              ...srcObj,
-              flags: {
-                ...srcFlags,
-                "pf1-next": {
-                  ...(typeof srcFlags["pf1-next"] === "object" && srcFlags["pf1-next"] !== null
-                    ? (srcFlags["pf1-next"] as Record<string, unknown>)
-                    : {}),
-                  ...pf1DraftFlags,
-                },
-              },
-            };
-          }
-        } catch {
-          // Fall back cleanly to structured compiled-index feature record
-        }
-      }
-      resolvedItemsToCreate.push(merged);
-    }
+    const resolvedItemsToCreate = await hydrateArchetypeItemsFromUuid(plan.itemsToCreate, cloneRecord);
 
     const buildRevertPatch = (st: ArchetypeRollbackSnapshot["priorItemStates"][number]): Record<string, unknown> => {
       if (st.itemType === "class") {
@@ -725,6 +854,8 @@ export async function applyArchetypesToLiveActor(
       };
       if (st.replacedByArchetype === null) patch["flags.pf1-next.-=replacedByArchetype"] = null;
       else patch["flags.pf1-next.replacedByArchetype"] = st.replacedByArchetype;
+      if (!st.replacedAtLevels) patch["flags.pf1-next.-=replacedAtLevels"] = null;
+      else patch["flags.pf1-next.replacedAtLevels"] = [...st.replacedAtLevels];
       if (st.alteredByArchetype === null) patch["flags.pf1-next.-=alteredByArchetype"] = null;
       else patch["flags.pf1-next.alteredByArchetype"] = st.alteredByArchetype;
       if (st.delayedUntilLevel === null) patch["flags.pf1-next.-=delayedUntilLevel"] = null;
@@ -982,6 +1113,8 @@ export async function rollbackLastArchetypeApplication(
           };
           if (st.replacedByArchetype === null) patch["flags.pf1-next.-=replacedByArchetype"] = null;
           else patch["flags.pf1-next.replacedByArchetype"] = st.replacedByArchetype;
+          if (!st.replacedAtLevels) patch["flags.pf1-next.-=replacedAtLevels"] = null;
+          else patch["flags.pf1-next.replacedAtLevels"] = [...st.replacedAtLevels];
           if (st.alteredByArchetype === null) patch["flags.pf1-next.-=alteredByArchetype"] = null;
           else patch["flags.pf1-next.alteredByArchetype"] = st.alteredByArchetype;
           if (st.delayedUntilLevel === null) patch["flags.pf1-next.-=delayedUntilLevel"] = null;
@@ -1016,7 +1149,15 @@ export async function rollbackLastArchetypeApplication(
             await actor.updateEmbeddedDocuments("Item", [...reconcilePlan.itemUpdates]);
           }
           if (reconcilePlan.itemsToCreate.length > 0 && typeof actor.createEmbeddedDocuments === "function") {
-            await actor.createEmbeddedDocuments("Item", [...reconcilePlan.itemsToCreate]);
+            const cloneRec = (obj: unknown): Record<string, unknown> => {
+              try {
+                return structuredClone(obj) as Record<string, unknown>;
+              } catch {
+                return JSON.parse(JSON.stringify(obj ?? {})) as Record<string, unknown>;
+              }
+            };
+            const hydratedReconcile = await hydrateArchetypeItemsFromUuid(reconcilePlan.itemsToCreate, cloneRec);
+            await actor.createEmbeddedDocuments("Item", hydratedReconcile);
           }
           if (reconcilePlan.itemIdsToDelete.length > 0 && typeof actor.deleteEmbeddedDocuments === "function") {
             await actor.deleteEmbeddedDocuments("Item", [...reconcilePlan.itemIdsToDelete]);

@@ -38,6 +38,9 @@ import {
   hasDefaultCompiledRuleIndex,
 } from "../../rules/compiled-index.ts";
 import {
+  normalizePrestigeClassId,
+} from "../../rules/prestige-and-fractional.ts";
+import {
   computeBuilderFeatSpotlight,
 } from "../../ux-next/apps/feat-spotlight.ts";
 import {
@@ -241,29 +244,97 @@ function getProfileMaxSlotLevel(spellsTable) {
   return maxLvl;
 }
 
+function normalizeSpellSchoolToken(raw) {
+  const s = String(raw ?? "").trim().toLowerCase();
+  if (!s) return "";
+  const map = {
+    abj: "abj", abjuration: "abj",
+    con: "con", conjuration: "con",
+    div: "div", divination: "div",
+    enc: "enc", enchantment: "enc",
+    evo: "evo", evocation: "evo",
+    ill: "ill", illusion: "ill",
+    nec: "nec", necromancy: "nec",
+    trs: "trs", transmutation: "trs",
+    uni: "uni", universal: "uni",
+  };
+  return map[s] ?? s.slice(0, 3);
+}
+
+function isExtractSpellbookProfile(profile, actor) {
+  const sys = profile?.doc?.system ?? {};
+  const mode = String(sys.spellPreparationMode ?? sys.type ?? "").trim().toLowerCase();
+  if (mode === "formulae" || mode === "extracts" || sys.isAlchemical === true) return true;
+  const cls = String(sys.class ?? profile?.identifier ?? profile?.id ?? "").trim().toLowerCase();
+  const name = String(profile?.doc?.name ?? "").trim().toLowerCase();
+  if (/\b(?:alchemist|investigator|extract|formula)\b/.test(cls) || /\b(?:alchemist|investigator|extract|formula)\b/.test(name)) {
+    return true;
+  }
+  // If the actor's ONLY casting class is Alchemist/Investigator and the profile is unnamed "primary", exclude extracts (Paizo FAQ 2013)
+  if (!cls || cls === "primary") {
+    const classItems = Array.from(actor?.items ?? []).filter((i) => i?.type === "class");
+    if (
+      classItems.length > 0
+      && classItems.every((c) => {
+        const t = String(c.system?.tag ?? c.name ?? "").trim().toLowerCase();
+        return t === "alchemist" || t === "investigator";
+      })
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function extractSpellFocusSchoolBonusMap(actorFeats) {
+  const bonusBySchool = new Map();
+  for (const feat of actorFeats) {
+    const name = String(feat.name ?? "");
+    const isGreater = /\bgreater\s+spell\s+focus\b/i.test(name);
+    const isBase = !isGreater && /\bspell\s+focus\b/i.test(name);
+    if (!isBase && !isGreater) continue;
+    const pf1Flags = feat.flags?.["pf1-next"] ?? {};
+    const rawSchool
+      = pf1Flags.choices?.spellSchool
+        ?? pf1Flags.choiceValue
+        ?? name.match(/\(([^)]+)\)/)?.[1]
+        ?? "";
+    const schoolCode = normalizeSpellSchoolToken(rawSchool);
+    if (!schoolCode) continue;
+    bonusBySchool.set(schoolCode, (bonusBySchool.get(schoolCode) ?? 0) + 1);
+  }
+  return bonusBySchool;
+}
+
 function computeBestPeakSpellDc(actor) {
   const sys = actor?.system ?? {};
-  const castingProfiles = collectSpellbookProfiles(actor);
+  const castingProfiles = collectSpellbookProfiles(actor).filter((p) => !isExtractSpellbookProfile(p, actor));
   if (castingProfiles.length === 0) return null;
   const allSpells = Array.from(actor?.itemTypes?.spell ?? []);
   const actorFeats = Array.from(actor?.items ?? []).filter((i) => i?.type === "feat" && !i.system?.disabled);
-  const hasSpellFocus = actorFeats.some((f) => /\bspell\s+focus\b/i.test(String(f.name ?? "")) && !/\bgreater\s+spell\s+focus\b/i.test(String(f.name ?? "")));
-  const hasGreaterSpellFocus = actorFeats.some((f) => /\bgreater\s+spell\s+focus\b/i.test(String(f.name ?? "")));
-  const focusBonus = (hasSpellFocus ? 1 : 0) + (hasGreaterSpellFocus ? 1 : 0);
+  const focusBonusBySchool = extractSpellFocusSchoolBonusMap(actorFeats);
 
   let peakDc = null;
   for (const profile of castingProfiles) {
     const ablMod = Number(sys.abilities?.[profile.ability]?.mod ?? 0);
+    if (!Number.isFinite(ablMod)) continue;
     const matchingSpells = allSpells.filter((sp) => {
       const sb = String(sp.system?.profile ?? sp.system?.spellbook ?? "");
       return !sb || sb === profile.identifier || sb === profile.id;
     });
-    const highestKnown = matchingSpells.reduce((max, sp) => Math.max(max, Number(sp.system?.level ?? 0)), 0);
-    const highestSlot = getProfileMaxSlotLevel(profile.spells);
-    const highestLvl = Math.max(highestKnown, highestSlot);
-    if (highestLvl > 0) {
-      const dc = 10 + highestLvl + ablMod + focusBonus;
+    for (const sp of matchingSpells) {
+      const spLvl = Number(sp.system?.level ?? 0);
+      if (!Number.isFinite(spLvl) || spLvl <= 0) continue;
+      const schoolCode = normalizeSpellSchoolToken(sp.system?.school);
+      const schoolFocus = schoolCode ? (focusBonusBySchool.get(schoolCode) ?? 0) : 0;
+      const dc = 10 + spLvl + ablMod + schoolFocus;
       peakDc = peakDc === null ? dc : Math.max(peakDc, dc);
+    }
+    const highestSlot = getProfileMaxSlotLevel(profile.spells);
+    if (highestSlot > 0) {
+      // Unassigned spell slots have no school, so only base DC applies unless a matching-school spell was found above
+      const baseSlotDc = 10 + highestSlot + ablMod;
+      peakDc = peakDc === null ? baseSlotDc : Math.max(peakDc, baseSlotDc);
     }
   }
   return peakDc;
@@ -342,11 +413,26 @@ export class AltInspectorAppPF extends HandlebarsApplicationMixin(ApplicationV2)
         bestStrike = strike;
       }
     }
+    const finiteStat = (raw) => {
+      if (raw === null || raw === undefined || raw === "") return;
+      const n = Number(raw);
+      return Number.isFinite(n) ? n : undefined;
+    };
+    const babNum = finiteStat(sys.attributes?.bab?.total);
+    const strModNum = finiteStat(sys.abilities?.str?.mod);
+    const dexModNum = finiteStat(sys.abilities?.dex?.mod);
     const fallbackAttack
-      = Number(sys.attributes?.bab?.total ?? 0)
-        + Math.max(Number(sys.abilities?.str?.mod ?? 0), Number(sys.abilities?.dex?.mod ?? 0));
+      = babNum === undefined
+        ? undefined
+        : babNum + Math.max(strModNum ?? 0, dexModNum ?? 0);
     const attackBonus = Number.isFinite(bestAttackBonus) ? bestAttackBonus : fallbackAttack;
-    const actorLevel = Math.max(1, Math.min(20, Math.round(Number(sys.details?.level?.value ?? 1) || 1)));
+    const isNpcActor = String(actor?.type ?? "").toLowerCase() === "npc";
+    const rawDetailLevel = finiteStat(sys.details?.level?.value);
+    const rawCrTotal = finiteStat(sys.details?.cr?.total ?? sys.details?.cr?.base);
+    const rawLevelSource = isNpcActor && rawCrTotal !== undefined && rawCrTotal >= 1
+      ? rawCrTotal
+      : (rawDetailLevel ?? rawCrTotal ?? 1);
+    const actorLevel = Math.max(1, Math.min(20, Math.round(rawLevelSource)));
     const actorItems = Array.from(actor?.items ?? []);
     const activeItems = actorItems.filter((i) => i && i.system?.disabled !== true);
     const actorClasses = actorItems
@@ -472,6 +558,25 @@ export class AltInspectorAppPF extends HandlebarsApplicationMixin(ApplicationV2)
 
     const peakSpellDc = computeBestPeakSpellDc(actor);
 
+    const inspectorStats = {};
+    const acVal = finiteStat(sys.attributes?.ac?.normal?.total);
+    const touchAcVal = finiteStat(sys.attributes?.ac?.touch?.total);
+    const fortVal = finiteStat(sys.attributes?.savingThrows?.fort?.total);
+    const refVal = finiteStat(sys.attributes?.savingThrows?.ref?.total);
+    const willVal = finiteStat(sys.attributes?.savingThrows?.will?.total);
+    const initVal = finiteStat(sys.attributes?.init?.total);
+    const hpVal = finiteStat(sys.attributes?.hp?.max);
+    if (acVal !== undefined) inspectorStats.ac = acVal;
+    if (touchAcVal !== undefined) inspectorStats.touch_ac = touchAcVal;
+    if (fortVal !== undefined) inspectorStats.fort = fortVal;
+    if (refVal !== undefined) inspectorStats.ref = refVal;
+    if (willVal !== undefined) inspectorStats.will = willVal;
+    if (attackBonus !== undefined) inspectorStats.attack_bonus = attackBonus;
+    if (computedEdv !== null && Number.isFinite(computedEdv)) inspectorStats.edv = computedEdv;
+    if (initVal !== undefined) inspectorStats.initiative = initVal;
+    if (hpVal !== undefined) inspectorStats.hp = hpVal;
+    if (peakSpellDc !== null && Number.isFinite(peakSpellDc)) inspectorStats.spell_dc = peakSpellDc;
+
     // Exact snake_case `BenchpressingMetric` keys required by `benchpressing-advisor.ts`.
     // Spread into a mutable plain object because Foundry v14 `HandlebarsApplicationMixin` assigns `context.partId`.
     return {
@@ -483,18 +588,7 @@ export class AltInspectorAppPF extends HandlebarsApplicationMixin(ApplicationV2)
         ...(isTouchAttacker ? { isTouchAttacker: true } : {}),
         ...(missChancePct > 0 ? { missChancePct } : {}),
         ...(sustainablePeakRoundsPerDay === undefined ? {} : { sustainablePeakRoundsPerDay }),
-        stats: {
-          ac: Number(sys.attributes?.ac?.normal?.total ?? 10),
-          touch_ac: Number(sys.attributes?.ac?.touch?.total ?? 10),
-          fort: Number(sys.attributes?.savingThrows?.fort?.total ?? 0),
-          ref: Number(sys.attributes?.savingThrows?.ref?.total ?? 0),
-          will: Number(sys.attributes?.savingThrows?.will?.total ?? 0),
-          attack_bonus: attackBonus,
-          ...(computedEdv === null ? {} : { edv: computedEdv }),
-          initiative: Number(sys.attributes?.init?.total ?? 0),
-          hp: Number(sys.attributes?.hp?.max ?? 10),
-          ...(peakSpellDc === null ? {} : { spell_dc: peakSpellDc }),
-        },
+        stats: inspectorStats,
         uiState: this.#uiState,
       }),
     };
@@ -527,6 +621,12 @@ export class AltInspectorAppPF extends HandlebarsApplicationMixin(ApplicationV2)
     if (section !== "stackingAudit" && section !== "tableBands") return;
     event.preventDefault();
     this.#uiState = toggleBuildInspectorSection(this.#uiState, section);
+    // Keep tabbed `build-inspector.hbs` synchronized when toggling a section directly
+    const targetTab = section === "stackingAudit" ? "stacking" : "bands";
+    const isNowExpanded = section === "stackingAudit"
+      ? Boolean(this.#uiState.stackingAuditExpanded)
+      : Boolean(this.#uiState.tableBandsExpanded);
+    this.#uiState = setBuildInspectorTab(this.#uiState, isNowExpanded ? targetTab : "benchmarks");
     this.render({ force: false });
   }
 
@@ -679,11 +779,18 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
     let primaryClassTag = "fighter";
     let primaryLevel = Math.max(1, Math.min(20, Number(sys.details?.level?.value ?? 1)));
 
+    const prestigeLevelsFromActor = {};
     for (const cls of classItems) {
       const tag = normalizeBuilderClassTag(cls?.system?.tag || cls?.name || "");
       if (!tag) continue;
       const lvl = Math.max(1, Math.min(20, Number(cls?.system?.level ?? 1)));
-      classLevels[tag] = (classLevels[tag] ?? 0) + lvl;
+      const pId = normalizePrestigeClassId(tag);
+      if (pId && (cls?.system?.subType === "prestige" || cls?.flags?.["pf1-next"]?.isPrestige === true || !classLevels[tag])) {
+        prestigeLevelsFromActor[pId] = Math.min(10, (prestigeLevelsFromActor[pId] ?? 0) + lvl);
+      }
+      else {
+        classLevels[tag] = (classLevels[tag] ?? 0) + lvl;
+      }
     }
     const classEntries = Object.entries(classLevels);
     if (classEntries.length > 0) {
@@ -748,9 +855,16 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
     const effectiveExClassPolicy = savedPlan?.exClassPolicy ?? (actor ? "allow-existing" : "strict");
 
     if (savedBase) {
-      const diverged = ["str", "dex", "con", "int", "wis", "cha"].some(
-        (ab) => savedBase[ab] !== undefined && Number(savedBase[ab]) !== Number(initialAbilities[ab]),
-      );
+      const savedLvlInc = savedPlan?.levelAbilityIncreases && typeof savedPlan.levelAbilityIncreases === "object"
+        ? savedPlan.levelAbilityIncreases
+        : {};
+      const diverged = ["str", "dex", "con", "int", "wis", "cha"].some((ab) => {
+        if (savedBase[ab] === undefined) return false;
+        const expectedWithLevelInc = Number(savedBase[ab]) + Math.max(0, Math.floor(Number(savedLvlInc[ab] ?? 0) || 0));
+        const expectedBaseOnly = Number(savedBase[ab]);
+        const liveVal = Number(initialAbilities[ab]);
+        return liveVal !== expectedWithLevelInc && liveVal !== expectedBaseOnly;
+      });
       if (diverged) {
         effectiveBaseAbilities = initialAbilities;
         effectiveAbilityGenMode = "imported";
@@ -767,6 +881,97 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
           wis: Number(savedBase.wis ?? initialAbilities.wis),
           cha: Number(savedBase.cha ?? initialAbilities.cha),
         };
+      }
+    }
+
+    // Hydrate live actor items when `savedPlan` is absent so opening Builder on an existing PC never drops items!
+    const allLiveItems = Array.from(actor?.items ?? []);
+    const hydratedFeats = [];
+    const hydratedArtIds = [];
+    const hydratedTraitIds = [];
+    const hydratedSkillRanks = {};
+    const hydratedSpellIds = [];
+    const hydratedChoices = {};
+    let hydratedArchetypeIds = [];
+    if (!savedPlan && actor) {
+      const rawActorChoices = actor.getFlag?.("pf1-next", "choices") ?? actor.flags?.["pf1-next"]?.choices;
+      if (rawActorChoices && typeof rawActorChoices === "object") {
+        for (const [k, v] of Object.entries(rawActorChoices)) {
+          if (typeof v === "string" && v.trim()) hydratedChoices[k] = v.trim();
+        }
+      }
+      const rawActorArchs = actor.getFlag?.("pf1-next", "activeArchetypeIds") ?? actor.flags?.["pf1-next"]?.activeArchetypeIds;
+      if (Array.isArray(rawActorArchs)) {
+        hydratedArchetypeIds = rawActorArchs.map(String).filter(Boolean);
+      }
+      for (const item of allLiveItems) {
+        if (!item) continue;
+        const fl = item.flags?.["pf1-next"] ?? {};
+        switch (item.type) {
+          case "feat": {
+            if (fl.archetypeManaged === true) break;
+            const sub = String(item.system?.subType ?? "feat").toLowerCase();
+            if (fl.traitKind === "alternate_racial_trait" || sub === "racial") {
+              const artId = String(fl.sourceId ?? fl.compiledId ?? item.system?.tag ?? "").trim();
+              if (artId) hydratedArtIds.push(artId);
+              break;
+            }
+            if (fl.traitKind === "character_trait" || sub === "trait") {
+              const trId = String(fl.sourceId ?? fl.compiledId ?? item.system?.tag ?? "").trim();
+              if (trId) hydratedTraitIds.push(trId);
+              break;
+            }
+            if (sub && sub !== "feat") break;
+            const rawFid = String(fl.compiledId ?? item.system?.tag ?? item.name ?? "").trim();
+            if (!rawFid) break;
+            const pickId = typeof fl.pickId === "string" && fl.pickId.trim() ? fl.pickId.trim() : undefined;
+            const choiceVal = typeof fl.choiceValue === "string" && fl.choiceValue.trim() ? fl.choiceValue.trim() : undefined;
+            hydratedFeats.push({
+              ...(pickId ? { pickId } : {}),
+              featId: rawFid,
+              name: String(item.name ?? rawFid),
+              takenLevel: 1,
+              ...(choiceVal ? { choiceValue: choiceVal } : {}),
+            });
+            break;
+          }
+          case "skill": {
+            const rk = Math.floor(Number(item.system?.rank ?? 0));
+            if (rk > 0) {
+              const ident = String(item.system?.identifier ?? item.system?.tag ?? item.name ?? "")
+                .trim()
+                .toLowerCase()
+                .replaceAll(/([a-z0-9])([A-Z])/g, "$1_$2")
+                .replaceAll(/[^a-z0-9]+/g, "_")
+                .replaceAll(/^_+|_+$/g, "");
+              if (ident) hydratedSkillRanks[ident] = rk;
+            }
+            break;
+          }
+          case "spell": {
+            const spId = String(fl.spellId ?? fl.compiledId ?? item.system?.tag ?? item.name ?? "").trim();
+            if (spId) hydratedSpellIds.push(spId);
+            break;
+          }
+          default:
+            break;
+        }
+      }
+      if (Object.keys(hydratedSkillRanks).length === 0 && sys.skills && typeof sys.skills === "object") {
+        for (const [skKey, skObj] of Object.entries(sys.skills)) {
+          if (!skObj || typeof skObj !== "object") continue;
+          const normSk = skKey.replaceAll(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase();
+          const rk = Math.floor(Number(skObj.rank ?? 0));
+          if (rk > 0) hydratedSkillRanks[normSk] = rk;
+          if (skObj.subSkills && typeof skObj.subSkills === "object") {
+            for (const [subKey, subObj] of Object.entries(skObj.subSkills)) {
+              const subRk = Math.floor(Number(subObj?.rank ?? 0));
+              if (subRk > 0) {
+                hydratedSkillRanks[`${normSk}_${subKey.toLowerCase()}`] = subRk;
+              }
+            }
+          }
+        }
       }
     }
 
@@ -799,14 +1004,14 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
       ...(effectiveRacialAbilityBonus === undefined ? {} : { racialAbilityBonus: effectiveRacialAbilityBonus }),
       ...(Array.isArray(savedPlan?.selectedAlternateRacialTraitIds)
         ? { selectedAlternateRacialTraitIds: savedPlan.selectedAlternateRacialTraitIds }
-        : {}),
+        : (hydratedArtIds.length > 0 ? { selectedAlternateRacialTraitIds: hydratedArtIds } : {})),
       ...(Array.isArray(savedPlan?.selectedCharacterTraitIds)
         ? { selectedCharacterTraitIds: savedPlan.selectedCharacterTraitIds }
-        : {}),
+        : (hydratedTraitIds.length > 0 ? { selectedCharacterTraitIds: hydratedTraitIds } : {})),
       ...(typeof savedPlan?.drawbackCount === "number" ? { drawbackCount: savedPlan.drawbackCount } : {}),
       ...(savedPlan?.prestigeClassLevels && typeof savedPlan.prestigeClassLevels === "object"
         ? { prestigeClassLevels: savedPlan.prestigeClassLevels }
-        : {}),
+        : (Object.keys(prestigeLevelsFromActor).length > 0 ? { prestigeClassLevels: prestigeLevelsFromActor } : {})),
       ...(savedPlan?.prestigeCastingTargets && typeof savedPlan.prestigeCastingTargets === "object"
         ? { prestigeCastingTargets: savedPlan.prestigeCastingTargets }
         : {}),
@@ -816,19 +1021,35 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
       ...(typeof savedPlan?.prestigiousSpellcasterCount === "number"
         ? { prestigiousSpellcasterCount: savedPlan.prestigiousSpellcasterCount }
         : {}),
+      ...(typeof savedPlan?.startingClassTag === "string" ? { startingClassTag: savedPlan.startingClassTag } : {}),
+      ...(typeof savedPlan?.favoredClassTag === "string" || savedPlan?.favoredClassTag === null
+        ? { favoredClassTag: savedPlan.favoredClassTag }
+        : {}),
+      ...(savedPlan?.favoredClassBonus ? { favoredClassBonus: savedPlan.favoredClassBonus } : {}),
+      ...(typeof savedPlan?.useBackgroundSkills === "boolean"
+        ? { useBackgroundSkills: savedPlan.useBackgroundSkills }
+        : {}),
       ...(savedPlan?.roleOverride ? { roleOverride: savedPlan.roleOverride } : {}),
       primaryClassTag,
       ...(effectiveClassLevels ? { classLevels: effectiveClassLevels } : {}),
       level: primaryLevel,
       alignment,
       baseAbilities: effectiveBaseAbilities,
-      ...(Array.isArray(savedPlan?.activeArchetypeIds) ? { activeArchetypeIds: savedPlan.activeArchetypeIds } : {}),
-      ...(Array.isArray(savedPlan?.selectedFeats) ? { selectedFeats: savedPlan.selectedFeats } : {}),
+      ...(Array.isArray(savedPlan?.activeArchetypeIds)
+        ? { activeArchetypeIds: savedPlan.activeArchetypeIds }
+        : (hydratedArchetypeIds.length > 0 ? { activeArchetypeIds: hydratedArchetypeIds } : {})),
+      ...(Array.isArray(savedPlan?.selectedFeats)
+        ? { selectedFeats: savedPlan.selectedFeats }
+        : (hydratedFeats.length > 0 ? { selectedFeats: hydratedFeats } : {})),
       ...(savedPlan?.choiceSelections && typeof savedPlan.choiceSelections === "object"
         ? { choiceSelections: savedPlan.choiceSelections }
-        : {}),
-      ...(savedPlan?.skillRanks && typeof savedPlan.skillRanks === "object" ? { skillRanks: savedPlan.skillRanks } : {}),
-      ...(Array.isArray(savedPlan?.selectedSpellIds) ? { selectedSpellIds: savedPlan.selectedSpellIds } : {}),
+        : (Object.keys(hydratedChoices).length > 0 ? { choiceSelections: hydratedChoices } : {})),
+      ...(savedPlan?.skillRanks && typeof savedPlan.skillRanks === "object"
+        ? { skillRanks: savedPlan.skillRanks }
+        : (Object.keys(hydratedSkillRanks).length > 0 ? { skillRanks: hydratedSkillRanks } : {})),
+      ...(Array.isArray(savedPlan?.selectedSpellIds)
+        ? { selectedSpellIds: savedPlan.selectedSpellIds }
+        : (hydratedSpellIds.length > 0 ? { selectedSpellIds: hydratedSpellIds } : {})),
       ...(builderWarnings.length > 0 ? { warnings: builderWarnings } : {}),
     });
     this.#initialBuilderState = this.#state;
@@ -871,7 +1092,10 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
       toggleArchetype: AltBuilderAppPF.#onToggleArchetype,
       undoLastArchetype: AltBuilderAppPF.#onUndoLastArchetype,
       undoLastBuilderCommit: AltBuilderAppPF.#onUndoLastBuilderCommit,
+      setAbilityGenMode: AltBuilderAppPF.#onSetAbilityGenMode,
+      setPointBuyBudget: AltBuilderAppPF.#onSetPointBuyBudget,
       adjustAbility: AltBuilderAppPF.#onAdjustAbility,
+      adjustLevelAbilityIncrease: AltBuilderAppPF.#onAdjustLevelAbilityIncrease,
       adjustSkillRank: AltBuilderAppPF.#onAdjustSkillRank,
       filterFeatStatus: AltBuilderAppPF.#onFilterFeatStatus,
       pickFeat: AltBuilderAppPF.#onPickFeat,
@@ -898,9 +1122,11 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   #getTotalCharacterLevel() {
-    const levels = Object.values(this.#state.classLevels ?? {});
-    const sum = levels.reduce((acc, v) => acc + Math.max(0, Number(v) || 0), 0);
-    return Math.max(1, sum);
+    const baseLevels = Object.values(this.#state.classLevels ?? {});
+    const prestigeLevels = Object.values(this.#state.prestigeClassLevels ?? {});
+    const baseSum = baseLevels.reduce((acc, v) => acc + Math.max(0, Number(v) || 0), 0);
+    const prestigeSum = prestigeLevels.reduce((acc, v) => acc + Math.max(0, Number(v) || 0), 0);
+    return Math.max(1, baseSum + prestigeSum);
   }
 
   async _prepareContext() {
@@ -1030,11 +1256,11 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
         const pickId = el.dataset?.pickId;
         const key = pickId || el.dataset?.featId;
         const flag = el.dataset?.flag;
-        if (key && el.value) {
+        if (key) {
           this.#state = resolveChoiceSet(
             this.#state,
             key,
-            el.value,
+            el.value ?? "",
             { ...(pickId ? { pickId } : {}), ...(flag ? { flag } : {}) },
           );
           this.render({ force: false });
@@ -1359,15 +1585,50 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
     this.render({ force: false });
   }
 
+  static #onSetAbilityGenMode(_event, target) {
+    const mode = target.dataset?.mode;
+    if (mode !== "point-buy" && mode !== "rolled" && mode !== "imported") return;
+    this.#state = setAbilityScores(this.#state, {}, { abilityGenMode: mode });
+    this.render({ force: false });
+  }
+
+  static #onSetPointBuyBudget(_event, target) {
+    const budget = Number(target.dataset?.budget ?? 0);
+    if (!Number.isFinite(budget) || budget < 10 || budget > 40) return;
+    this.#state = setAbilityScores(this.#state, {}, { pointBuyBudget: Math.trunc(budget) });
+    this.render({ force: false });
+  }
+
   static #onAdjustAbility(_event, target) {
     const ability = target.dataset?.ability;
     const delta = Number(target.dataset?.delta ?? 0);
     if (!ability || !Number.isFinite(delta) || delta === 0) return;
     const current = Number(this.#state.baseAbilities?.[ability] ?? 10);
-    // Use starting ability cap so stepping down from 20 -> 19 can always return back to 20
-    const maxCap = Math.max(18, Number(this.#initialAbilityCaps?.[ability] ?? 18));
-    const nextVal = Math.max(7, Math.min(maxCap, current + delta));
+    const isPointBuy = this.#state.abilityGenMode === "point-buy";
+    const minCap = isPointBuy ? 7 : 3;
+    const maxCap = isPointBuy
+      ? Math.max(18, Number(this.#initialAbilityCaps?.[ability] ?? 18))
+      : 25;
+    const nextVal = Math.max(minCap, Math.min(maxCap, current + delta));
     this.#state = setAbilityScores(this.#state, { [ability]: nextVal });
+    this.render({ force: false });
+  }
+
+  static #onAdjustLevelAbilityIncrease(_event, target) {
+    const ability = target.dataset?.ability;
+    const delta = Number(target.dataset?.delta ?? 0);
+    if (!ability || !Number.isFinite(delta) || delta === 0) return;
+    const maxTotalInc = Math.floor(this.#getTotalCharacterLevel() / 4);
+    const currentMap = this.#state.levelAbilityIncreases ?? {};
+    const currentVal = Math.max(0, Math.floor(Number(currentMap[ability] ?? 0)));
+    const currentSpent = ["str", "dex", "con", "int", "wis", "cha"].reduce(
+      (sum, ab) => sum + Math.max(0, Math.floor(Number(currentMap[ab] ?? 0))),
+      0,
+    );
+    const nextVal = delta > 0
+      ? (currentSpent < maxTotalInc ? currentVal + 1 : currentVal)
+      : Math.max(0, currentVal + Math.trunc(delta));
+    this.#state = setAbilityScores(this.#state, {}, { levelAbilityIncreases: { [ability]: nextVal } });
     this.render({ force: false });
   }
 
@@ -1535,6 +1796,7 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
           details.push(`classes +${s.classesCreated}/${s.classesUpdated} updated`);
         }
         if (s.featsCreated > 0) details.push(`${s.featsCreated} feat(s) added`);
+        if (s.traitsCreated > 0) details.push(`${s.traitsCreated} trait(s) added`);
         if (s.choicesPersisted > 0) details.push(`${s.choicesPersisted} choice(s) saved`);
         if (s.skillsUpdated > 0) details.push(`${s.skillsUpdated} skill(s) updated`);
         if (s.spellsCreated > 0) details.push(`${s.spellsCreated} spell(s) added`);
@@ -1542,93 +1804,6 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
           details.push(
             `archetypes synced (${s.archetypesSuppressed} replaced, ${s.archetypesDelayed} delayed, ${s.archetypesCreated} granted)`,
           );
-        }
-
-        // Materialize selected Alternate Racial Traits & Character Traits as real embedded items when missing.
-        const selectedArtIds = this.#state.selectedAlternateRacialTraitIds ?? [];
-        const selectedTraitIds = this.#state.selectedCharacterTraitIds ?? [];
-        if (
-          (selectedArtIds.length > 0 || selectedTraitIds.length > 0)
-          && typeof this.actor.createEmbeddedDocuments === "function"
-        ) {
-          const ruleIndex = getDefaultCompiledRuleIndex();
-          const existingItems = Array.from(this.actor.items ?? []);
-          const existingSourceIds = new Set(
-            existingItems
-              .map((i) => String(i?.getFlag?.("pf1-next", "sourceId") ?? i?.flags?.["pf1-next"]?.sourceId ?? "").toLowerCase())
-              .filter(Boolean),
-          );
-          const existingFeatNames = new Set(
-            existingItems
-              .filter((i) => i?.type === "feat")
-              .map((i) => String(i?.name ?? "").trim().toLowerCase())
-              .filter(Boolean),
-          );
-          const traitPayloads = [];
-
-          const allRacial = ruleIndex.getAllCompiledRacialTraits();
-          for (const rawId of selectedArtIds) {
-            const idLow = String(rawId).trim().toLowerCase();
-            if (!idLow || existingSourceIds.has(idLow)) continue;
-            const entry = allRacial.find((rt) => rt.traitId.toLowerCase() === idLow);
-            if (!entry || existingFeatNames.has(entry.name.trim().toLowerCase())) continue;
-            const payload = await resolveItemPayload({
-              kind: "feat",
-              id: entry.traitId,
-              tag: entry.traitId,
-              name: entry.name,
-              ...(entry.uuid ? { uuid: entry.uuid } : {}),
-              ...(Array.isArray(entry.rules) && entry.rules.length > 0 ? { rules: entry.rules } : {}),
-            });
-            if (payload) {
-              payload.flags = {
-                ...payload.flags,
-                "pf1-next": {
-                  ...payload.flags?.["pf1-next"],
-                  sourceId: entry.traitId,
-                  traitKind: "alternate_racial_trait",
-                },
-              };
-              traitPayloads.push(payload);
-              existingSourceIds.add(idLow);
-              existingFeatNames.add(entry.name.trim().toLowerCase());
-            }
-          }
-
-          const allTraits = ruleIndex.getAllCompiledTraits();
-          for (const rawId of selectedTraitIds) {
-            const idLow = String(rawId).trim().toLowerCase();
-            if (!idLow || existingSourceIds.has(idLow)) continue;
-            const entry = allTraits.find((tr) => tr.traitId.toLowerCase() === idLow);
-            if (!entry || existingFeatNames.has(entry.name.trim().toLowerCase())) continue;
-            const payload = await resolveItemPayload({
-              kind: "feat",
-              id: entry.traitId,
-              tag: entry.traitId,
-              name: entry.name,
-              ...(entry.uuid ? { uuid: entry.uuid } : {}),
-              ...(Array.isArray(entry.rules) && entry.rules.length > 0 ? { rules: entry.rules } : {}),
-            });
-            if (payload) {
-              payload.flags = {
-                ...payload.flags,
-                "pf1-next": {
-                  ...payload.flags?.["pf1-next"],
-                  sourceId: entry.traitId,
-                  traitKind: "character_trait",
-                  traitCategory: entry.category,
-                },
-              };
-              traitPayloads.push(payload);
-              existingSourceIds.add(idLow);
-              existingFeatNames.add(entry.name.trim().toLowerCase());
-            }
-          }
-
-          if (traitPayloads.length > 0) {
-            await this.actor.createEmbeddedDocuments("Item", traitPayloads);
-            details.push(`${traitPayloads.length} trait(s) added`);
-          }
         }
         if (this.#state.useFractionalBaseBonuses) {
           details.push("fractional BAB/saves enabled (PU p. 96)");
@@ -2856,10 +3031,24 @@ export class AltHpAdjustPopoverPF extends HandlebarsApplicationMixin(Application
     },
   };
 
+  #isPrivateAuditTarget() {
+    const actor = this.#actor;
+    if (!actor) return true;
+    const isNpcType = String(actor.type ?? "").toLowerCase() === "npc";
+    const hasPlayerOwner = actor.hasPlayerOwner === true;
+    const isHidden = Boolean(
+      actor.token?.hidden
+      || actor.token?.document?.hidden
+      || (typeof actor.getActiveTokens === "function"
+        && actor.getActiveTokens().some((t) => Boolean(t?.document?.hidden ?? t?.hidden))),
+    );
+    return isNpcType || !hasPlayerOwner || isHidden;
+  }
+
   #buildActorSnapshot() {
     const actor = this.#actor;
     const hp = actor?.system?.attributes?.hp ?? {};
-    const isNpc = String(actor?.type ?? "").toLowerCase() === "npc";
+    const isNpc = this.#isPrivateAuditTarget();
     const extracted = actor ? extractActorDefenses(actor) : null;
     const defenses = extracted
       ? {
@@ -3176,11 +3365,26 @@ export class AltHpAdjustPopoverPF extends HandlebarsApplicationMixin(Application
       };
 
       const gmPrivacyMode = globalThis.game?.settings?.get?.(PF1CONST.SYSTEM_ID, "showNpcDcAndAc") !== "always";
+      const isPrivateTarget = this.#isPrivateAuditTarget();
       const audit = formatTrackedHpAuditCard(snapshot, actualAuditPreview, { gmPrivacyMode, viewer: "gm" });
       if (typeof ChatMessage !== "undefined" && typeof ChatMessage.create === "function") {
-        const whisper = audit.whisperToGmOnly && typeof ChatMessage.getWhisperRecipients === "function"
-          ? ChatMessage.getWhisperRecipients("GM").map((u) => (typeof u === "string" ? u : u?.id)).filter(Boolean)
-          : [];
+        const mustWhisperGmOnly = Boolean(audit.whisperToGmOnly || (gmPrivacyMode && isPrivateTarget));
+        let whisper = [];
+        if (mustWhisperGmOnly) {
+          if (typeof ChatMessage.getWhisperRecipients === "function") {
+            whisper = ChatMessage.getWhisperRecipients("GM").map((u) => (typeof u === "string" ? u : u?.id)).filter(Boolean);
+          }
+          if (whisper.length === 0) {
+            whisper = Array.from(globalThis.game?.users ?? [])
+              .filter((u) => Boolean(u?.isGM) && Boolean(u?.id))
+              .map((u) => u.id);
+          }
+          // Fail closed: never leak private NPC / GM-villain / hidden-token HP audit cards into public chat!
+          if (whisper.length === 0) {
+            await this.close();
+            return;
+          }
+        }
         await ChatMessage.create({
           content: audit.html,
           ...(whisper.length > 0 ? { whisper } : {}),

@@ -51,6 +51,10 @@ import {
   EITR_EXTENDED_FEAT_ALIASES,
 } from "../../rules/eitr-ruleset";
 import {
+  PRESTIGE_CLASS_CATALOG,
+  normalizePrestigeClassId,
+} from "../../rules/prestige-and-fractional";
+import {
   BUILDER_CLASSES,
   BUILDER_RACES,
   type BuilderClassDefinition,
@@ -426,21 +430,49 @@ function preparePrereqContext(
 
   const rawOwnedFeats = new Set<string>();
   const ownedFeats = new Set<string>();
+  const expandEitrAliasesForFeat = (norm: string): void => {
+    const aliases = EITR_EXTENDED_FEAT_ALIASES[norm];
+    if (aliases) {
+      for (let i = 0; i < aliases.length; i += 1) {
+        ownedFeats.add(aliases[i]!);
+      }
+    }
+    if (norm === "feat:weapon_focus") {
+      ownedFeats.add("feat:weapon_focus_selected_weapon_group");
+    } else if (norm === "feat:greater_weapon_focus") {
+      ownedFeats.add("feat:greater_weapon_focus_selected_weapon_group");
+    } else if (norm === "feat:weapon_specialization") {
+      ownedFeats.add("feat:weapon_specialization_selected_weapon_group");
+    } else if (norm === "feat:greater_weapon_specialization") {
+      ownedFeats.add("feat:greater_weapon_specialization_selected_weapon_group");
+    } else if (norm === "feat:improved_critical") {
+      ownedFeats.add("feat:improved_critical_selected_weapon_group");
+    }
+  };
+
   for (const raw of snapshot.ownedFeats) {
     const norm = fastNormalizeFeatId(raw);
     rawOwnedFeats.add(norm);
     ownedFeats.add(norm);
     if (rulesetVariant === "eitr_2021") {
-      const aliases = EITR_EXTENDED_FEAT_ALIASES[norm];
-      if (aliases) {
-        for (let i = 0; i < aliases.length; i += 1) {
-          ownedFeats.add(aliases[i]!);
-        }
-      }
+      expandEitrAliasesForFeat(norm);
     }
   }
   for (const af of autoGrant.autoFeats) {
-    ownedFeats.add(af);
+    if (rulesetVariant === "eitr_2021") {
+      if (af === "feat:improved_unarmed_strike") {
+        ownedFeats.add("feat:unarmed_combatant");
+        ownedFeats.add("feat:improved_unarmed_strike");
+      } else if (af === "feat:weapon_finesse") {
+        ownedFeats.add("feat:deft_maneuvers");
+        ownedFeats.add("feat:weapon_finesse");
+      } else {
+        ownedFeats.add(af);
+      }
+      expandEitrAliasesForFeat(af);
+    } else {
+      ownedFeats.add(af);
+    }
   }
 
   // Lift explicit proficiency feats into proficiency set (exact parity with prerequisite-dag.ts)
@@ -1090,37 +1122,93 @@ export function buildBuilderSpotlightSnapshot(
 
   let totalLevel = 0;
   let bab = 0;
-  let fracBab = 0;
+  let fracBabNum4 = 0;
   let maxArcane = 0;
   let maxDivine = 0;
   let maxPsychic = 0;
   let maxCasterLevel = 0;
 
+  const combinedClassLevels: Record<string, number> = {};
+  const castingAdvancementByClass = new Map<string, number>();
+
+  // Include taken prestige classes in total level, BAB, class levels, and casting advancement
+  const prestigeLevels = state.prestigeClassLevels ?? {};
+  const prestigeTargets = state.prestigeCastingTargets ?? {};
+  const favoredPrestigeId = state.favoredPrestigeClassId
+    ? normalizePrestigeClassId(state.favoredPrestigeClassId)
+    : null;
+  const prestigiousSpellcasterCount = Math.max(0, Math.trunc(Number(state.prestigiousSpellcasterCount ?? 0) || 0));
+
+  for (const [rawPrestigeId, rawPLv] of Object.entries(prestigeLevels)) {
+    const pId = normalizePrestigeClassId(rawPrestigeId);
+    const pLv = Math.max(0, Math.trunc(Number(rawPLv) || 0));
+    if (!pId || pLv <= 0) continue;
+    const spec = PRESTIGE_CLASS_CATALOG[pId];
+    if (!spec) continue;
+    const clampedPLv = Math.min(spec.maxLevels, pLv);
+    totalLevel += clampedPLv;
+    combinedClassLevels[pId] = (combinedClassLevels[pId] ?? 0) + clampedPLv;
+    if (state.useFractionalBaseBonuses) {
+      fracBabNum4 += (spec.babRate === "high" ? 4 : spec.babRate === "med" ? 3 : 2) * clampedPLv;
+    } else {
+      bab += computeClassBab(spec.babRate, clampedPLv);
+    }
+
+    if (spec.castingMode !== "none") {
+      const baseAdv = spec.castingAdvancementLevels.filter((lv) => lv <= clampedPLv).length;
+      const deadTaken = spec.deadLevels.filter((lv) => lv <= clampedPLv).length;
+      const recovered = favoredPrestigeId === pId ? Math.min(deadTaken, prestigiousSpellcasterCount) : 0;
+      const totalAdv = baseAdv + recovered;
+      if (totalAdv > 0) {
+        const rawTargetStr = prestigeTargets[pId] ?? "";
+        const targets = rawTargetStr
+          .split(",")
+          .map((t) => normalizeClassTag(t))
+          .filter(Boolean);
+        for (const t of targets) {
+          castingAdvancementByClass.set(t, (castingAdvancementByClass.get(t) ?? 0) + totalAdv);
+        }
+      }
+    }
+  }
+
   for (const [rawCls, rawLv] of Object.entries(state.classLevels)) {
     const lv = Math.max(0, Math.trunc(Number(rawLv) || 0));
     if (lv <= 0) continue;
+    const normCls = normalizeClassTag(rawCls);
     totalLevel += lv;
-    const def = CLASS_BY_TAG.get(normalizeClassTag(rawCls));
+    combinedClassLevels[normCls] = (combinedClassLevels[normCls] ?? 0) + lv;
+    const def = CLASS_BY_TAG.get(normCls);
     if (!def) continue;
     if (state.useFractionalBaseBonuses) {
-      fracBab += def.babRate === "high" ? lv : def.babRate === "med" ? lv * 0.75 : lv * 0.5;
+      fracBabNum4 += (def.babRate === "high" ? 4 : def.babRate === "med" ? 3 : 2) * lv;
     } else {
       bab += computeClassBab(def.babRate, lv);
     }
     if (def.spellcasting && def.spellcasting.tradition !== "extracts") {
-      const cap = computeMaxSpellLevelForClass(def.spellcasting, lv, abilities[def.spellcasting.ability]);
+      const effectiveCastLvl = lv + (castingAdvancementByClass.get(normCls) ?? 0);
+      const cap = computeMaxSpellLevelForClass(
+        def.spellcasting,
+        effectiveCastLvl,
+        abilities[def.spellcasting.ability],
+      );
       if (def.spellcasting.tradition === "arcane") maxArcane = Math.max(maxArcane, cap);
       else if (def.spellcasting.tradition === "divine") maxDivine = Math.max(maxDivine, cap);
       else if (def.spellcasting.tradition === "psychic") maxPsychic = Math.max(maxPsychic, cap);
-      const cl = def.spellcasting.progression === "low4" ? Math.max(0, lv - 3) : lv;
+      const cl = def.spellcasting.progression === "low4" ? Math.max(0, effectiveCastLvl - 3) : effectiveCastLvl;
       maxCasterLevel = Math.max(maxCasterLevel, cl);
     }
   }
   if (state.useFractionalBaseBonuses) {
-    bab = Math.floor(fracBab);
+    bab = Math.floor(fracBabNum4 / 4);
   }
 
   const primaryClassDef = CLASS_BY_TAG.get(normalizeClassTag(state.primaryClassTag));
+  const ekLevels = combinedClassLevels.eldritch_knight ?? 0;
+  const effectiveClassLevelsOverride: Record<string, number> = {};
+  if (ekLevels > 0) {
+    effectiveClassLevelsOverride.fighter = (combinedClassLevels.fighter ?? 0) + ekLevels;
+  }
 
   return {
     rulesetVariant: state.rulesetVariant,
@@ -1128,7 +1216,10 @@ export function buildBuilderSpotlightSnapshot(
     bab,
     alignment: state.alignment,
     abilities,
-    classLevels: { ...state.classLevels },
+    classLevels: combinedClassLevels,
+    ...(Object.keys(effectiveClassLevelsOverride).length > 0
+      ? { effectiveClassLevels: effectiveClassLevelsOverride }
+      : {}),
     skillRanks: { ...state.skillRanks },
     ownedFeats: state.selectedFeats.map((f) => normalizeFeatId(f.featId)),
     baseClassFeatures: collectBaseFeaturesForClassLevels(state.classLevels),

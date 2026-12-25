@@ -219,6 +219,13 @@ export interface Standard30BandRowView {
   readonly bestiaryMedianLabel: string | null;
 }
 
+export interface PipelineLegalityDiagnosticView {
+  readonly id: string;
+  readonly kind: "archetype-conflict" | "stat-replacement-ambiguity" | "ability-cycle";
+  readonly tag: string;
+  readonly summary: string;
+}
+
 export interface BuildInspectorContext {
   readonly open: boolean;
   readonly optInOnly: true;
@@ -246,6 +253,8 @@ export interface BuildInspectorContext {
   readonly stackingIssueCount: number;
   readonly hasStackingIssues: boolean;
   readonly stackingAuditExpanded: boolean;
+  readonly pipelineLegalityDiagnostics: readonly PipelineLegalityDiagnosticView[];
+  readonly hasPipelineLegalityDiagnostics: boolean;
   readonly activeTab: BuildInspectorTabId;
   readonly isTabBenchmarks: boolean;
   readonly isTabStacking: boolean;
@@ -450,8 +459,8 @@ const CLASS_ROLE_HINTS: Readonly<Record<string, InspectorRoleId>> = Object.freez
   shaman: "skill-support",
   summoner: "skill-support",
   unchained_summoner: "skill-support",
-  rogue: "skill-support",
-  unchained_rogue: "skill-support",
+  rogue: "melee-martial",
+  unchained_rogue: "melee-martial",
   investigator: "skill-support",
   mesmerist: "skill-support",
   skald: "skill-support",
@@ -499,6 +508,20 @@ export function resolveInspectorRole(
   };
 }
 
+function canonicalInspectorClassTag(raw: string): string {
+  const norm = raw
+    .replace(/^class:/i, "")
+    .replaceAll(/([a-z0-9])([A-Z])/g, "$1_$2")
+    .trim()
+    .toLowerCase()
+    .replaceAll(/[\s-]+/g, "_");
+  if (norm === "monk_unchained") return "unchained_monk";
+  if (norm === "rogue_unchained") return "unchained_rogue";
+  if (norm === "barbarian_unchained") return "unchained_barbarian";
+  if (norm === "summoner_unchained") return "unchained_summoner";
+  return norm;
+}
+
 /**
  * Infers the most likely Inspector role from prepared actor class levels.
  */
@@ -514,7 +537,7 @@ export function inferBuildInspectorRole(
   for (const [cls, lvl] of Object.entries(classes)) {
     if (lvl > bestLevel) {
       bestLevel = lvl;
-      bestClass = cls.trim().toLowerCase().replace(/[\s-]+/g, "_");
+      bestClass = canonicalInspectorClassTag(cls);
     }
   }
   if (bestClass && bestClass in CLASS_ROLE_HINTS) {
@@ -958,10 +981,19 @@ export function prepareBuildInspectorContext(
   }
 
   if (input.stats) {
-    mergedStats = { ...mergedStats, ...input.stats };
+    for (const [metricKey, rawVal] of Object.entries(input.stats)) {
+      const mKey = metricKey as BenchpressingMetric;
+      if (rawVal === null || rawVal === undefined) {
+        delete mergedStats[mKey];
+      } else if (typeof rawVal === "number" && Number.isFinite(rawVal)) {
+        mergedStats[mKey] = rawVal;
+      }
+    }
   }
 
-  const level = Math.max(1, Math.min(20, Math.trunc(derivedLevel ?? 1)));
+  const numericLevel = Number(derivedLevel);
+  const safeLevel = Number.isFinite(numericLevel) ? numericLevel : 1;
+  const level = Math.max(1, Math.min(20, Math.trunc(safeLevel)));
   const crBench = EMPIRICAL_BENCHPRESSING_BY_CR[level]!;
 
   const evaluation = evaluateCharacterBenchpressing({
@@ -1037,6 +1069,44 @@ export function prepareBuildInspectorContext(
     ? (uiState.stackingAuditExpanded ?? true)
     : false;
 
+  const pipelineLegalityDiagnostics: PipelineLegalityDiagnosticView[] = [];
+  if (input.preparedActor) {
+    const stage4 = "stage4" in input.preparedActor ? input.preparedActor.stage4 : input.preparedActor;
+    const diag = stage4.derived.diagnostics;
+    for (let i = 0; i < (diag.archetypeConflicts?.length ?? 0); i += 1) {
+      const c = diag.archetypeConflicts[i]!;
+      pipelineLegalityDiagnostics.push(
+        Object.freeze({
+          id: `pipe-arch-${i}`,
+          kind: "archetype-conflict" as const,
+          tag: "Archetype Conflict",
+          summary: `${c.archetypeA} and ${c.archetypeB} conflict on '${c.featureTag}' (${c.reason}).`,
+        }),
+      );
+    }
+    for (let i = 0; i < (diag.statReplacementAmbiguities?.length ?? 0); i += 1) {
+      const amb = diag.statReplacementAmbiguities[i]!;
+      pipelineLegalityDiagnostics.push(
+        Object.freeze({
+          id: `pipe-stat-${i}`,
+          kind: "stat-replacement-ambiguity" as const,
+          tag: "Stat Replacement Ambiguity",
+          summary: `Multiple stat replacements tie on '${amb.target}' at tier ${amb.tier}: ${amb.tiedSources.join(", ")}.`,
+        }),
+      );
+    }
+    if ((diag.blockedAbilityCycleCount ?? 0) > 0) {
+      pipelineLegalityDiagnostics.push(
+        Object.freeze({
+          id: "pipe-cycle-0",
+          kind: "ability-cycle" as const,
+          tag: "Blocked Ability Cycle",
+          summary: `Blocked ${diag.blockedAbilityCycleCount} circular ability-dependency rule(s) during Stage 2 preparation.`,
+        }),
+      );
+    }
+  }
+
   const roleChoices: readonly InspectorRoleChoiceView[] = Object.freeze(
     INSPECTOR_PRIMARY_ROLES.map((id) =>
       Object.freeze({
@@ -1090,6 +1160,8 @@ export function prepareBuildInspectorContext(
     stackingIssueCount: stackingIssues.length,
     hasStackingIssues,
     stackingAuditExpanded,
+    pipelineLegalityDiagnostics: Object.freeze(pipelineLegalityDiagnostics),
+    hasPipelineLegalityDiagnostics: pipelineLegalityDiagnostics.length > 0,
     activeTab,
     isTabBenchmarks: activeTab === "benchmarks",
     isTabStacking: activeTab === "stacking",

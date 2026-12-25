@@ -40,6 +40,11 @@ import {
   getDefaultCompiledRuleIndex,
   type CompiledRuleIndex,
 } from "../../rules/compiled-index";
+import {
+  PRESTIGE_CLASS_CATALOG,
+  normalizePrestigeClassId,
+  type PrestigeClassSpec,
+} from "../../rules/prestige-and-fractional";
 import { getActorLockKey, withActorLock } from "../actor-lock";
 import {
   applyArchetypesToLiveActor,
@@ -65,7 +70,7 @@ import { resolveBuilderContentItem } from "./content-resolver";
 /*  Public Types & Pluggable Content Resolver Contract                        */
 /* -------------------------------------------------------------------------- */
 
-export type BuilderContentItemKind = "race" | "class" | "feat" | "spell";
+export type BuilderContentItemKind = "race" | "class" | "feat" | "spell" | "racial-trait" | "trait";
 
 export interface BuilderItemResolutionRequest {
   readonly kind: BuilderContentItemKind;
@@ -80,9 +85,14 @@ export interface BuilderItemResolutionRequest {
   readonly spellbook?: string;
   readonly rules?: readonly PF1RuleElementSource[];
   readonly raceDef?: BuilderRaceDefinition;
+  readonly racialAbilityBonus?: AbilityKey | null;
   readonly classDef?: BuilderClassDefinition;
+  readonly prestigeDef?: PrestigeClassSpec;
+  readonly isPrestige?: boolean;
   readonly featSpec?: FinalizedFeatSpec;
   readonly spellSpec?: FinalizedSpellSpec;
+  readonly traitKind?: "alternate_racial_trait" | "character_trait";
+  readonly traitCategory?: string;
 }
 
 export type ResolveBuilderItemPayload = (
@@ -129,6 +139,7 @@ export interface BuilderCommitPlanSummary {
   readonly classesUpdated: number;
   readonly featsCreated: number;
   readonly featsSkipped: number;
+  readonly traitsCreated?: number;
   readonly spellsCreated: number;
   readonly spellsSkipped: number;
   readonly skillsUpdated: number;
@@ -259,7 +270,10 @@ const BUILDER_TO_PF1_SKILL_PATH: Readonly<Record<string, string>> = Object.freez
   linguistics: "linguistics",
   perception: "perception",
   perform: "perform",
+  perform_dance: "perform.subSkills.dance",
+  perform_oratory: "perform.subSkills.oratory",
   profession: "profession",
+  profession_scribe: "profession.subSkills.scribe",
   ride: "ride",
   sense_motive: "senseMotive",
   sleight_of_hand: "sleightOfHand",
@@ -515,6 +529,17 @@ function buildDefaultBuildPlan(state: CharacterBuilderState, finalized: Finalize
     raceId: finalized.raceId,
     raceName: finalized.raceName,
     racialAbilityBonus: state.racialAbilityBonus ?? null,
+    selectedAlternateRacialTraitIds: [...(state.selectedAlternateRacialTraitIds ?? [])],
+    selectedCharacterTraitIds: [...(state.selectedCharacterTraitIds ?? [])],
+    drawbackCount: state.drawbackCount ?? 0,
+    prestigeClassLevels: sanitizeValue(state.prestigeClassLevels ?? {}) as Record<string, number>,
+    prestigeCastingTargets: sanitizeValue(state.prestigeCastingTargets ?? {}) as Record<string, string>,
+    favoredPrestigeClassId: state.favoredPrestigeClassId ?? null,
+    prestigiousSpellcasterCount: state.prestigiousSpellcasterCount ?? 0,
+    startingClassTag: state.startingClassTag ?? state.primaryClassTag,
+    favoredClassTag: state.favoredClassTag ?? null,
+    favoredClassBonus: state.favoredClassBonus ?? "none",
+    useBackgroundSkills: Boolean(state.useBackgroundSkills),
     roleOverride: state.roleOverride ?? null,
     classLevels: { ...state.classLevels },
     activeArchetypeIds: [...state.activeArchetypeIds],
@@ -539,6 +564,7 @@ function emptySummary(): BuilderCommitOutcome["summary"] {
     classesUpdated: 0,
     featsCreated: 0,
     featsSkipped: 0,
+    traitsCreated: 0,
     spellsCreated: 0,
     spellsSkipped: 0,
     skillsUpdated: 0,
@@ -625,6 +651,97 @@ function matchesExistingSpell(existing: LiveActorItemLike, spell: FinalizedSpell
 /*  Default Structured Item Payload Builder (With Optional `fromUuid`)        */
 /* -------------------------------------------------------------------------- */
 
+function toValidChangeKey(rawId: string, fallbackIdx: number): string {
+  const clean = rawId.replaceAll(/[^a-zA-Z0-9]/g, "");
+  if (clean.length >= 8) return clean.slice(0, 16);
+  return `rc${String(fallbackIdx).padStart(2, "0")}${clean}`.padEnd(8, "x").slice(0, 16);
+}
+
+function normalizeChangesToRecord(raw: unknown): Record<string, Record<string, unknown>> {
+  const out: Record<string, Record<string, unknown>> = {};
+  if (Array.isArray(raw)) {
+    for (let i = 0; i < raw.length; i += 1) {
+      const entry = raw[i];
+      if (!isPlainObject(entry)) continue;
+      const key = toValidChangeKey(String(entry._id ?? `chg${i}`), i);
+      out[key] = { ...entry, _id: key };
+    }
+  } else if (isPlainObject(raw)) {
+    let idx = 0;
+    for (const [k, entry] of Object.entries(raw)) {
+      if (!isSafeKey(k) || !isPlainObject(entry)) continue;
+      const key = toValidChangeKey(String(entry._id ?? k), idx);
+      out[key] = { ...entry, _id: key };
+      idx += 1;
+    }
+  }
+  return out;
+}
+
+function buildRacialAbilityChangesAndRules(
+  raceDef: BuilderRaceDefinition | undefined,
+  racialAbilityBonus: AbilityKey | null | undefined,
+  includeFixedMods: boolean,
+): {
+  readonly changes: Record<string, Record<string, unknown>>;
+  readonly rules: PF1RuleElementSource[];
+} {
+  const changes: Record<string, Record<string, unknown>> = {};
+  const rules: PF1RuleElementSource[] = [];
+  const raceSlug = raceDef?.slug ?? raceDef?.id ?? "race";
+  const raceName = raceDef?.name ?? "Race";
+
+  if (includeFixedMods && raceDef?.abilityMods) {
+    let idx = 0;
+    for (const [abKey, rawMod] of Object.entries(raceDef.abilityMods)) {
+      const mod = Math.trunc(Number(rawMod) || 0);
+      if (!mod) continue;
+      const key = toValidChangeKey(`race${abKey}mod`, idx);
+      changes[key] = {
+        _id: key,
+        formula: String(mod),
+        value: mod,
+        target: abKey,
+        type: "racial",
+        operator: "add",
+      };
+      rules.push({
+        key: "FlatModifier",
+        id: `race-${raceSlug}-ability-${abKey}`,
+        selector: abKey,
+        value: mod,
+        bonusType: "racial",
+        sourceTag: `race:${raceSlug}:${abKey}`,
+        label: `${raceName} (${abKey.toUpperCase()})`,
+      });
+      idx += 1;
+    }
+  }
+
+  if (raceDef && raceDef.flexibleBonusCount > 0 && racialAbilityBonus && ABILITY_KEYS.includes(racialAbilityBonus)) {
+    const key = "raceflex";
+    changes[key] = {
+      _id: key,
+      formula: "2",
+      value: 2,
+      target: racialAbilityBonus,
+      type: "racial",
+      operator: "add",
+    };
+    rules.push({
+      key: "FlatModifier",
+      id: `race-${raceSlug}-flex-ability`,
+      selector: racialAbilityBonus,
+      value: 2,
+      bonusType: "racial",
+      sourceTag: `race:${raceSlug}:flexible-${racialAbilityBonus}`,
+      label: `${raceName} Flexible +2 (${racialAbilityBonus.toUpperCase()})`,
+    });
+  }
+
+  return { changes, rules };
+}
+
 function buildBasePf1NextFlags(req: BuilderItemResolutionRequest): Record<string, unknown> {
   const base: Record<string, unknown> = {
     builderManaged: true,
@@ -634,6 +751,7 @@ function buildBasePf1NextFlags(req: BuilderItemResolutionRequest): Record<string
   };
   if (req.kind === "class" && req.tag) {
     base.classTag = req.tag;
+    if (req.isPrestige) base.isPrestige = true;
   } else if (req.kind === "feat" && req.featSpec) {
     base.pickId = req.featSpec.pickId;
     if (req.choiceValue) base.choiceValue = req.choiceValue;
@@ -643,10 +761,18 @@ function buildBasePf1NextFlags(req: BuilderItemResolutionRequest): Record<string
     if (req.rules && req.rules.length > 0) {
       base.rules = sanitizeValue(req.rules);
     }
+  } else if (req.kind === "racial-trait" || req.kind === "trait") {
+    base.sourceId = req.id;
+    base.traitKind = req.traitKind ?? (req.kind === "racial-trait" ? "alternate_racial_trait" : "character_trait");
+    if (req.traitCategory) base.traitCategory = req.traitCategory;
+    if (req.rules && req.rules.length > 0) {
+      base.rules = sanitizeValue(req.rules);
+    }
   } else if (req.kind === "spell") {
     base.spellId = req.id;
   } else if (req.kind === "race" && req.raceDef) {
     base.raceId = req.raceDef.id;
+    base.racialAbilityBonus = req.racialAbilityBonus ?? null;
   }
   return base;
 }
@@ -656,12 +782,17 @@ function buildDefaultItemPayload(req: BuilderItemResolutionRequest): Record<stri
 
   if (req.kind === "race") {
     const race = req.raceDef;
+    const { changes, rules } = buildRacialAbilityChangesAndRules(race, req.racialAbilityBonus, true);
+    if (rules.length > 0) {
+      pf1NextFlags.rules = sanitizeValue(rules);
+    }
     return {
       name: req.name,
       type: "race",
       system: {
         tag: req.tag ?? req.id,
         size: race?.size ?? "med",
+        ...(Object.keys(changes).length > 0 ? { changes } : {}),
         description: {
           value: race ? `<p>${race.name} (${race.speedFt} ft.)</p>` : "",
         },
@@ -671,6 +802,27 @@ function buildDefaultItemPayload(req: BuilderItemResolutionRequest): Record<stri
   }
 
   if (req.kind === "class") {
+    if (req.prestigeDef) {
+      const p = req.prestigeDef;
+      return {
+        name: req.name,
+        type: "class",
+        system: {
+          tag: req.tag ?? p.id,
+          subType: "prestige",
+          level: Math.max(1, Math.min(p.maxLevels, Math.floor(Number(req.level ?? 1)))),
+          hd: p.hitDie,
+          bab: p.babRate,
+          savingThrows: {
+            fort: { value: p.fortRate === "good" ? "high" : "low" },
+            ref: { value: p.refRate === "good" ? "high" : "low" },
+            will: { value: p.willRate === "good" ? "high" : "low" },
+          },
+          skillsPerLevel: p.skillsPerLevel,
+        },
+        flags: { "pf1-next": pf1NextFlags },
+      };
+    }
     const cls = req.classDef;
     const bab = cls?.babRate ?? "med";
     const fort = cls?.goodSaves.fort ? "high" : "low";
@@ -702,6 +854,18 @@ function buildDefaultItemPayload(req: BuilderItemResolutionRequest): Record<stri
       type: "feat",
       system: {
         subType: "feat",
+        tag: req.tag ?? req.id,
+      },
+      flags: { "pf1-next": pf1NextFlags },
+    };
+  }
+
+  if (req.kind === "racial-trait" || req.kind === "trait") {
+    return {
+      name: req.name,
+      type: "feat",
+      system: {
+        subType: req.kind === "racial-trait" ? "racial" : "trait",
         tag: req.tag ?? req.id,
       },
       flags: { "pf1-next": pf1NextFlags },
@@ -750,13 +914,19 @@ function finalizeItemPayload(
   };
   sanitized.flags = nextFlags;
 
-  // Preserve essential live values (level on class, profile/school/prep on spell, adjusted name on feat)
-  if (!sanitized.type) sanitized.type = req.kind;
+  // Preserve essential live values (level on class, profile/school/prep on spell, adjusted name on feat, racial mods on race)
+  if (!sanitized.type) {
+    sanitized.type = req.kind === "racial-trait" || req.kind === "trait" ? "feat" : req.kind;
+  }
   if (!sanitized.name) sanitized.name = req.featSpec?.adjustedName ?? req.name;
   const sys = isPlainObject(sanitized.system) ? { ...sanitized.system } : {};
   if (req.kind === "class") {
+    const maxClassLvl = req.prestigeDef ? req.prestigeDef.maxLevels : 20;
     const rawLvl = Number(req.level ?? sys.level ?? 1);
-    sys.level = Number.isFinite(rawLvl) ? Math.max(1, Math.min(20, Math.floor(rawLvl))) : 1;
+    sys.level = Number.isFinite(rawLvl) ? Math.max(1, Math.min(maxClassLvl, Math.floor(rawLvl))) : 1;
+    if (req.isPrestige || req.prestigeDef) {
+      sys.subType = "prestige";
+    }
     if (!sys.tag && req.tag) sys.tag = req.tag;
   } else if (req.kind === "spell") {
     const sb = req.spellbook ?? "primary";
@@ -778,10 +948,49 @@ function finalizeItemPayload(
     sanitized.name = req.featSpec.adjustedName;
     if (!sys.subType) sys.subType = "feat";
     if (!sys.tag && req.tag) sys.tag = req.tag;
+  } else if (req.kind === "racial-trait" || req.kind === "trait") {
+    sanitized.type = "feat";
+    sys.subType = req.kind === "racial-trait" ? "racial" : "trait";
+    if (!sys.tag && req.tag) sys.tag = req.tag;
   } else if (req.kind === "race") {
     delete sys.subType;
-    if (Array.isArray(sys.changes)) delete sys.changes;
     if (!sys.tag && req.tag) sys.tag = req.tag;
+    // NEVER strip existing pack `sys.changes` (convert legacy array into v14 TypedObjectField map instead of deleting!)
+    const existingChanges = normalizeChangesToRecord(sys.changes);
+    const existingTargets = new Set(
+      Object.values(existingChanges)
+        .filter((c) => typeof c.target === "string")
+        .map((c) => String(c.target).toLowerCase()),
+    );
+    const includeFixed = existingTargets.size === 0;
+    const { changes: extraChanges, rules: extraRules } = buildRacialAbilityChangesAndRules(
+      req.raceDef,
+      req.racialAbilityBonus,
+      includeFixed,
+    );
+    for (const [ck, ch] of Object.entries(extraChanges)) {
+      const target = String(ch.target ?? "").toLowerCase();
+      if (!existingTargets.has(target)) {
+        existingChanges[ck] = ch;
+        existingTargets.add(target);
+      }
+    }
+    if (Object.keys(existingChanges).length > 0) {
+      sys.changes = existingChanges;
+    } else {
+      delete sys.changes;
+    }
+    if (extraRules.length > 0) {
+      const pf1NextObj = nextFlags["pf1-next"] as Record<string, unknown>;
+      const existingRules = Array.isArray(pf1NextObj.rules) ? [...(pf1NextObj.rules as PF1RuleElementSource[])] : [];
+      const seenRuleIds = new Set(existingRules.map((r) => r?.id).filter(Boolean));
+      for (const r of extraRules) {
+        if (!r.id || !seenRuleIds.has(r.id)) {
+          existingRules.push(r);
+        }
+      }
+      pf1NextObj.rules = sanitizeValue(existingRules);
+    }
   }
   sanitized.system = sys;
   return sanitized;
@@ -865,7 +1074,7 @@ export function planBuilderActorCommit(
     }
   }
 
-  // 1. Base abilities (RAW base scores ONLY — never derived totals!)
+  // 1. Base abilities + permanent L4/8/12/16/20 ability increases (never derived racial/gear/buff totals!)
   const baseAbilities: Record<AbilityKey, number> = {
     str: 10,
     dex: 10,
@@ -876,11 +1085,13 @@ export function planBuilderActorCommit(
   };
   for (const ab of ABILITY_KEYS) {
     const raw = Number(builderState.baseAbilities?.[ab] ?? 10);
+    const rawLevelInc = Number(builderState.levelAbilityIncreases?.[ab] ?? 0);
+    const levelInc = Number.isFinite(rawLevelInc) && rawLevelInc > 0 ? Math.floor(rawLevelInc) : 0;
     if (!Number.isFinite(raw) || raw < 1 || raw > 50) {
       errors.push(`Invalid base ability score for ${ab.toUpperCase()}: ${String(builderState.baseAbilities?.[ab])}.`);
       baseAbilities[ab] = 10;
     } else {
-      baseAbilities[ab] = Math.floor(raw);
+      baseAbilities[ab] = Math.floor(raw) + levelInc;
     }
   }
 
@@ -898,10 +1109,11 @@ export function planBuilderActorCommit(
   let classesUpdated = 0;
   let featsCreated = 0;
   let featsSkipped = 0;
+  let traitsCreated = 0;
   let spellsCreated = 0;
   let spellsSkipped = 0;
 
-  // 2. Race item (idempotent; replace old builder-managed race only when changed)
+  // 2. Race item (idempotent; replace old builder-managed race when changed; sync flexible racial +2 bonus!)
   const raceDef = RACE_BY_ID.get(finalized.raceId.toLowerCase());
   const existingRaces = existingItems.filter((i) => i.type === "race");
   const matchedRace = existingRaces.find((r) => matchesExistingRace(r, finalized.raceId, finalized.raceName));
@@ -924,13 +1136,55 @@ export function planBuilderActorCommit(
         tag: finalized.raceId,
         rulesetVariant,
         ...(raceDef ? { raceDef } : {}),
+        racialAbilityBonus: builderState.racialAbilityBonus ?? null,
       });
       raceCreated += 1;
     }
+  } else if (
+    extractItemPf1NextFlags(matchedRace).builderManaged === true
+    && raceDef
+    && raceDef.flexibleBonusCount > 0
+  ) {
+    const raceFlags = extractItemPf1NextFlags(matchedRace);
+    const prevFlex = typeof raceFlags.racialAbilityBonus === "string" ? raceFlags.racialAbilityBonus : null;
+    const nextFlex = builderState.racialAbilityBonus ?? null;
+    if (prevFlex !== nextFlex) {
+      const { changes, rules } = buildRacialAbilityChangesAndRules(raceDef, nextFlex, false);
+      const raceSys = (matchedRace.system ?? {}) as Record<string, unknown>;
+      const prevChanges = raceSys.changes !== undefined ? cloneRecord({ v: raceSys.changes }).v : null;
+      const prevRules = Array.isArray(raceFlags.rules) ? cloneRecord({ v: raceFlags.rules }).v : null;
+      const nextChanges = normalizeChangesToRecord(raceSys.changes);
+      delete nextChanges.raceflex;
+      Object.assign(nextChanges, changes);
+      const nextRules = [
+        ...(Array.isArray(raceFlags.rules)
+          ? (raceFlags.rules as PF1RuleElementSource[]).filter(
+              (r) => !String(r?.id ?? "").endsWith("-flex-ability"),
+            )
+          : []),
+        ...rules,
+      ];
+      itemUpdates.push({
+        _id: matchedRace.id,
+        "system.changes": nextChanges,
+        "flags.pf1-next.racialAbilityBonus": nextFlex,
+        "flags.pf1-next.rules": nextRules,
+      });
+      updatedItemPriorStates.push({
+        id: matchedRace.id,
+        itemType: "race",
+        patch: {
+          ...(prevChanges !== null ? { "system.changes": prevChanges } : { "system.-=changes": null }),
+          "flags.pf1-next.racialAbilityBonus": prevFlex,
+          ...(prevRules !== null ? { "flags.pf1-next.rules": prevRules } : { "flags.pf1-next.-=rules": null }),
+        },
+      });
+    }
   }
 
-  // 3. Classes & multiclass levels (never delete unrelated custom class items)
+  // 3. Base Classes AND Prestige Classes (never delete unrelated custom class items; reconcile removed builder-managed ones)
   const projectedItems: LiveActorItemLike[] = [...existingItems.filter((i) => !itemIdsToDelete.includes(i.id))];
+  const matchedClassItemIds = new Set<string>();
   const rawClassEntries = Object.entries(builderState.classLevels ?? {});
   for (const [rawTag, rawLvl] of rawClassEntries) {
     if (!isSafeKey(rawTag)) continue;
@@ -943,6 +1197,7 @@ export function planBuilderActorCommit(
 
     const existingClass = existingItems.find((i) => matchesExistingClass(i, normTag, className));
     if (existingClass) {
+      matchedClassItemIds.add(existingClass.id);
       const currentLevel = Math.floor(Number(existingClass.system?.level ?? 0));
       if (currentLevel !== targetLevel) {
         itemUpdates.push({
@@ -983,20 +1238,100 @@ export function planBuilderActorCommit(
     }
   }
 
-  // 4. Feats (deduplicated) & ChoiceSets (strictly under flags["pf1-next"].choices)
+  // 3b. Prestige Classes (`subType: "prestige"`)
+  const rawPrestigeEntries = Object.entries(builderState.prestigeClassLevels ?? {});
+  for (const [rawPrestigeId, rawLvl] of rawPrestigeEntries) {
+    if (!isSafeKey(rawPrestigeId)) continue;
+    const pId = normalizePrestigeClassId(rawPrestigeId);
+    const lvlNum = Number(rawLvl);
+    if (!pId || !Number.isFinite(lvlNum) || lvlNum <= 0) continue;
+    const prestigeDef = PRESTIGE_CLASS_CATALOG[pId];
+    if (!prestigeDef) continue;
+    const targetLevel = Math.max(1, Math.min(prestigeDef.maxLevels, Math.floor(lvlNum)));
+
+    const existingPrestige = existingItems.find((i) => matchesExistingClass(i, pId, prestigeDef.name));
+    if (existingPrestige) {
+      matchedClassItemIds.add(existingPrestige.id);
+      const currentLevel = Math.floor(Number(existingPrestige.system?.level ?? 0));
+      const currentSubType = existingPrestige.system?.subType;
+      if (currentLevel !== targetLevel || currentSubType !== "prestige") {
+        itemUpdates.push({
+          _id: existingPrestige.id,
+          "system.level": targetLevel,
+          "system.subType": "prestige",
+        });
+        updatedItemPriorStates.push({
+          id: existingPrestige.id,
+          itemType: existingPrestige.type,
+          patch: {
+            "system.level": currentLevel,
+            ...(currentSubType !== undefined ? { "system.subType": currentSubType } : { "system.-=subType": null }),
+          },
+        });
+        classesUpdated += 1;
+        const projIdx = projectedItems.findIndex((p) => p.id === existingPrestige.id);
+        if (projIdx >= 0) {
+          projectedItems[projIdx] = {
+            ...existingPrestige,
+            system: { ...existingPrestige.system, level: targetLevel, subType: "prestige" },
+          };
+        }
+      }
+    } else {
+      itemsToCreateRequests.push({
+        kind: "class",
+        id: pId,
+        name: prestigeDef.name,
+        tag: pId,
+        level: targetLevel,
+        rulesetVariant,
+        prestigeDef,
+        isPrestige: true,
+      });
+      classesCreated += 1;
+      projectedItems.push({
+        id: `__projected_prestige_${pId}`,
+        name: prestigeDef.name,
+        type: "class",
+        system: { tag: pId, subType: "prestige", level: targetLevel },
+      });
+    }
+  }
+
+  // Delete builder-managed class/prestige items that were removed on re-commit
+  for (const item of existingItems) {
+    if (item.type !== "class") continue;
+    if (matchedClassItemIds.has(item.id)) continue;
+    if (extractItemPf1NextFlags(item).builderManaged === true) {
+      itemIdsToDelete.push(item.id);
+    }
+  }
+
+  // 4. Feats (deduplicated + re-commit ChoiceSet/name updates!) & ChoiceSets (strictly under flags["pf1-next"].choices)
   const featCounts = new Map<string, number>();
   for (const f of finalized.feats) {
     const nf = normalizeFeatId(f.featId);
     featCounts.set(nf, (featCounts.get(nf) ?? 0) + 1);
   }
   const seenInPlan = new Set<string>();
+  const matchedFeatItemIds = new Set<string>();
   const existingChoicesInfo = extractExistingChoices(actor);
-  const mergedChoices: Record<string, string> = { ...existingChoicesInfo.choices };
+  const mergedChoices: Record<string, string> = {};
+  const activePickIds = new Set(finalized.feats.map((f) => f.pickId));
+  // Preserve unrelated non-builder choice keys; prune stale keys for active or removed builder picks
+  for (const [k, v] of Object.entries(existingChoicesInfo.choices)) {
+    if (!isSafeKey(k) || typeof v !== "string") continue;
+    if (k.startsWith("pick:")) {
+      const subject = k.includes("::") ? k.split("::")[0]! : k;
+      if (!activePickIds.has(subject)) continue;
+    }
+    mergedChoices[k] = v;
+  }
   let choicesPersisted = 0;
 
   for (const [k, v] of Object.entries(builderState.choiceSelections ?? {})) {
     if (!isSafeKey(k) || typeof v !== "string" || v.length === 0) continue;
-    if (mergedChoices[k] !== v) choicesPersisted += 1;
+    if (existingChoicesInfo.choices[k] !== v) choicesPersisted += 1;
     mergedChoices[k] = v;
   }
 
@@ -1004,8 +1339,44 @@ export function planBuilderActorCommit(
     const normFeatId = normalizeFeatId(feat.featId);
     const hasMultiple = (featCounts.get(normFeatId) ?? 0) > 1;
     const planDedupKey = `${normFeatId}::${normalizeNameKey(feat.choiceValue ?? "")}::${feat.pickId}`;
-    const alreadyOwned = existingItems.some((item) => matchesExistingFeat(item, feat, normFeatId, hasMultiple));
-    if (alreadyOwned || seenInPlan.has(planDedupKey)) {
+    const existingFeat = existingItems.find(
+      (item) => !matchedFeatItemIds.has(item.id) && matchesExistingFeat(item, feat, normFeatId, hasMultiple),
+    );
+    if (existingFeat) {
+      matchedFeatItemIds.add(existingFeat.id);
+      featsSkipped += 1;
+      // Re-commit sync: update existing feat's adjusted name and `flags["pf1-next"].choices` when choice changed!
+      const prevFlags = extractItemPf1NextFlags(existingFeat);
+      const prevChoiceVal = typeof prevFlags.choiceValue === "string" ? prevFlags.choiceValue : "";
+      const prevChoicesObj = isPlainObject(prevFlags.choices) ? (prevFlags.choices as Record<string, unknown>) : {};
+      const nextChoiceVal = feat.choiceValue ?? "";
+      const nextChoicesObj = sanitizeValue(feat.choiceSelections ?? {}) as Record<string, string>;
+      const nameChanged = existingFeat.name !== feat.adjustedName;
+      const choiceValChanged = prevChoiceVal !== nextChoiceVal;
+      const choicesObjChanged = JSON.stringify(prevChoicesObj) !== JSON.stringify(nextChoicesObj);
+      if (nameChanged || choiceValChanged || choicesObjChanged) {
+        const patch: Record<string, unknown> = {
+          _id: existingFeat.id,
+          name: feat.adjustedName,
+          "flags.pf1-next.choices": nextChoicesObj,
+        };
+        if (nextChoiceVal) {
+          patch["flags.pf1-next.choiceValue"] = nextChoiceVal;
+        } else {
+          patch["flags.pf1-next.-=choiceValue"] = null;
+        }
+        itemUpdates.push(patch);
+        updatedItemPriorStates.push({
+          id: existingFeat.id,
+          itemType: "feat",
+          patch: {
+            name: existingFeat.name,
+            "flags.pf1-next.choices": cloneRecord(prevChoicesObj),
+            ...(prevChoiceVal ? { "flags.pf1-next.choiceValue": prevChoiceVal } : { "flags.pf1-next.-=choiceValue": null }),
+          },
+        });
+      }
+    } else if (seenInPlan.has(planDedupKey)) {
       featsSkipped += 1;
     } else {
       seenInPlan.add(planDedupKey);
@@ -1026,14 +1397,107 @@ export function planBuilderActorCommit(
 
     for (const [ck, cv] of Object.entries(feat.choiceSelections ?? {})) {
       if (!isSafeKey(ck) || typeof cv !== "string" || cv.length === 0) continue;
-      if (mergedChoices[ck] !== cv) choicesPersisted += 1;
+      if (existingChoicesInfo.choices[ck] !== cv) choicesPersisted += 1;
       mergedChoices[ck] = cv;
     }
   }
 
-  const hasChoiceUpdates = choicesPersisted > 0 || existingChoicesInfo.hadPrevious;
+  // 4b. Atomic Alternate Racial Traits (`kind: "racial-trait"`) & Character Traits (`kind: "trait"`)
+  const matchedTraitItemIds = new Set<string>();
+  const existingTraitSourceMap = new Map<string, LiveActorItemLike>();
+  for (const item of existingItems) {
+    if (item.type !== "feat") continue;
+    const fl = extractItemPf1NextFlags(item);
+    const srcId = typeof fl.sourceId === "string" ? fl.sourceId.trim().toLowerCase() : "";
+    if (srcId) existingTraitSourceMap.set(srcId, item);
+  }
 
-  // 5. Skill ranks
+  const allCompiledRacialTraits = index.getAllCompiledRacialTraits();
+  const seenTraitIdsInPlan = new Set<string>();
+  for (const rawArtId of builderState.selectedAlternateRacialTraitIds ?? []) {
+    const idLow = String(rawArtId).trim().toLowerCase();
+    if (!idLow || seenTraitIdsInPlan.has(idLow)) continue;
+    seenTraitIdsInPlan.add(idLow);
+    const existingArt = existingTraitSourceMap.get(idLow);
+    if (existingArt) {
+      matchedTraitItemIds.add(existingArt.id);
+      continue;
+    }
+    const entry = allCompiledRacialTraits.find((rt) => rt.traitId.toLowerCase() === idLow);
+    if (!entry) continue;
+    const existingByName = existingItems.find(
+      (i) => i.type === "feat" && normalizeNameKey(i.name) === normalizeNameKey(entry.name),
+    );
+    if (existingByName) {
+      matchedTraitItemIds.add(existingByName.id);
+      continue;
+    }
+    itemsToCreateRequests.push({
+      kind: "racial-trait",
+      id: entry.traitId,
+      tag: entry.traitId,
+      name: entry.name,
+      ...(entry.uuid ? { uuid: entry.uuid } : {}),
+      rulesetVariant,
+      ...(Array.isArray(entry.rules) && entry.rules.length > 0 ? { rules: entry.rules } : {}),
+      traitKind: "alternate_racial_trait",
+    });
+    traitsCreated += 1;
+  }
+
+  const allCompiledCharTraits = index.getAllCompiledTraits();
+  for (const rawTraitId of builderState.selectedCharacterTraitIds ?? []) {
+    const idLow = String(rawTraitId).trim().toLowerCase();
+    if (!idLow || seenTraitIdsInPlan.has(idLow)) continue;
+    seenTraitIdsInPlan.add(idLow);
+    const existingTrait = existingTraitSourceMap.get(idLow);
+    if (existingTrait) {
+      matchedTraitItemIds.add(existingTrait.id);
+      continue;
+    }
+    const entry = allCompiledCharTraits.find((tr) => tr.traitId.toLowerCase() === idLow);
+    if (!entry) continue;
+    const existingByName = existingItems.find(
+      (i) => i.type === "feat" && normalizeNameKey(i.name) === normalizeNameKey(entry.name),
+    );
+    if (existingByName) {
+      matchedTraitItemIds.add(existingByName.id);
+      continue;
+    }
+    itemsToCreateRequests.push({
+      kind: "trait",
+      id: entry.traitId,
+      tag: entry.traitId,
+      name: entry.name,
+      ...(entry.uuid ? { uuid: entry.uuid } : {}),
+      rulesetVariant,
+      ...(Array.isArray(entry.rules) && entry.rules.length > 0 ? { rules: entry.rules } : {}),
+      traitKind: "character_trait",
+      traitCategory: entry.category,
+    });
+    traitsCreated += 1;
+  }
+
+  // Delete builder-managed feats/ARTs/traits that were removed on re-commit (never touch manual/archetype items!)
+  for (const item of existingItems) {
+    if (item.type !== "feat") continue;
+    const fl = extractItemPf1NextFlags(item);
+    if (fl.builderManaged !== true) continue;
+    if (fl.archetypeManaged === true) continue;
+    const isTraitItem = fl.traitKind === "alternate_racial_trait" || fl.traitKind === "character_trait";
+    if (isTraitItem) {
+      if (!matchedTraitItemIds.has(item.id)) itemIdsToDelete.push(item.id);
+    } else if (!matchedFeatItemIds.has(item.id)) {
+      itemIdsToDelete.push(item.id);
+    }
+  }
+
+  const hasChoiceUpdates =
+    choicesPersisted > 0
+    || existingChoicesInfo.hadPrevious
+    || JSON.stringify(existingChoicesInfo.choices) !== JSON.stringify(mergedChoices);
+
+  // 5. Skill ranks (including zeroing cleared skills from `clearedSkillKeys` or previous `buildPlan.skillRanks`!)
   // PF1e v14 stores skills as embedded `type: "skill"` items (BaseCharacterModel._preUpdate deletes `system.skills`!).
   // Use embedded skill item updates whenever the actor owns any `type: "skill"` items; keep `system.skills.<path>.rank`
   // strictly as fallback for legacy/minimal mock actors without embedded skill items.
@@ -1043,28 +1507,49 @@ export function planBuilderActorCommit(
   const useEmbeddedSkills = embeddedSkillItems.length > 0;
   let embeddedSkillsUpdatedCount = 0;
   const existingSkills = actor.system?.skills ?? {};
+
+  const effectiveSkillEntries = new Map<string, number>();
   for (const [rawKey, rawRank] of Object.entries(builderState.skillRanks ?? {})) {
+    effectiveSkillEntries.set(rawKey, Number(rawRank));
+  }
+  for (const clearedKey of builderState.clearedSkillKeys ?? []) {
+    if (!effectiveSkillEntries.has(clearedKey)) {
+      effectiveSkillEntries.set(clearedKey, 0);
+    }
+  }
+  const prevSavedPlan = getActorFlag(actor, "pf1-next", "buildPlan");
+  if (isPlainObject(prevSavedPlan) && isPlainObject(prevSavedPlan.skillRanks)) {
+    for (const prevSk of Object.keys(prevSavedPlan.skillRanks)) {
+      if (!effectiveSkillEntries.has(prevSk)) {
+        effectiveSkillEntries.set(prevSk, 0);
+      }
+    }
+  }
+
+  for (const [rawKey, numRank] of effectiveSkillEntries.entries()) {
     const pf1Path = getPf1SkillPath(rawKey);
     if (!pf1Path) {
       warnings.push(`Skipped invalid skill key '${rawKey}'.`);
       continue;
     }
-    const numRank = Number(rawRank);
     if (!Number.isFinite(numRank) || !Number.isInteger(numRank) || numRank < 0) {
-      warnings.push(`Skipped invalid rank '${String(rawRank)}' for skill '${rawKey}' (must be a non-negative integer).`);
+      warnings.push(`Skipped invalid rank '${String(numRank)}' for skill '${rawKey}' (must be a non-negative integer).`);
       continue;
     }
 
     if (useEmbeddedSkills) {
       const skillItem = findMatchingEmbeddedSkillItem(embeddedSkillItems, rawKey, pf1Path);
       if (!skillItem) {
-        warnings.push(`Skill '${rawKey}' not found among actor's embedded skill items; skipped.`);
+        if (numRank > 0) {
+          warnings.push(`Skill '${rawKey}' not found among actor's embedded skill items; skipped.`);
+        }
         continue;
       }
       const sysRec = (skillItem.system ?? {}) as Record<string, unknown>;
       const rawCur = sysRec.rank;
       const curNum = rawCur !== undefined && Number.isFinite(Number(rawCur)) ? Math.floor(Number(rawCur)) : 0;
       if (rawCur !== undefined && curNum === numRank) continue;
+      if (rawCur === undefined && numRank === 0) continue;
       itemUpdates.push({
         _id: skillItem.id,
         "system.rank": numRank,
@@ -1085,6 +1570,9 @@ export function planBuilderActorCommit(
     if (hadPrevious && Number.isFinite(curNum) && curNum === numRank) {
       continue;
     }
+    if (!hadPrevious && numRank === 0) {
+      continue;
+    }
     skillUpdates[`system.skills.${rankPath}`] = numRank;
     skillPriorStates.push({
       path: `system.skills.${rankPath}`,
@@ -1093,11 +1581,18 @@ export function planBuilderActorCommit(
     });
   }
 
-  // 6. Selected spells (into primary spellbook, deduplicated)
+  // 6. Selected spells (into primary spellbook, deduplicated; delete removed builder-managed spells on re-commit)
   const seenSpellsInPlan = new Set<string>();
+  const matchedSpellItemIds = new Set<string>();
   for (const spell of finalized.spells) {
     const normSpellId = spell.spellId.trim().toLowerCase();
-    if (seenSpellsInPlan.has(normSpellId) || existingItems.some((i) => matchesExistingSpell(i, spell))) {
+    const existingSpell = existingItems.find((i) => matchesExistingSpell(i, spell));
+    if (existingSpell) {
+      matchedSpellItemIds.add(existingSpell.id);
+      spellsSkipped += 1;
+      continue;
+    }
+    if (seenSpellsInPlan.has(normSpellId)) {
       spellsSkipped += 1;
       continue;
     }
@@ -1115,6 +1610,13 @@ export function planBuilderActorCommit(
       spellSpec: spell,
     });
     spellsCreated += 1;
+  }
+  for (const item of existingItems) {
+    if (item.type !== "spell") continue;
+    if (matchedSpellItemIds.has(item.id)) continue;
+    if (extractItemPf1NextFlags(item).builderManaged === true) {
+      itemIdsToDelete.push(item.id);
+    }
   }
 
   // 7. Archetype pre-flight validation against projected class items
@@ -1166,6 +1668,7 @@ export function planBuilderActorCommit(
       classesUpdated,
       featsCreated,
       featsSkipped,
+      traitsCreated,
       spellsCreated,
       spellsSkipped,
       skillsUpdated: useEmbeddedSkills ? embeddedSkillsUpdatedCount : Object.keys(skillUpdates).length,
