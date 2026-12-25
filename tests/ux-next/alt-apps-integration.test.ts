@@ -2779,6 +2779,7 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
 
     const attackDialogCtx = await (new AltAttackDialogPF({ actor, strikeId: "unarmed-strike", mode: "single" }) as any)._prepareContext();
     expect(Object.isExtensible(attackDialogCtx)).toBe(true);
+    expect(attackDialogCtx.strike?.img).toBe("systems/pf1-next/icons/items/weapons/unarmed.PNG");
     attackDialogCtx.partId = "body";
   });
 

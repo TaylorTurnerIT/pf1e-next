@@ -14,6 +14,7 @@ import type { PF1BonusType, ShadowedModifierDiagnostic } from "../../engine/type
 import type { PipelineStage4State, PreparedActorState } from "../../rules/index";
 import type { WeaponGrip } from "../../combat-next/index";
 import {
+  DEFAULT_UNARMED_STRIKE_IMG,
   buildCombinedFullAttackRoutine,
   buildUnifiedStrikes,
   formatSignedBonus,
@@ -369,7 +370,7 @@ function toStrikeRowView(
     id: strike.id,
     sourceItemId: strike.sourceItemId,
     label: strike.label,
-    img: strike.img ?? null,
+    img: strike.img?.trim() || (strike.category === "unarmed" ? DEFAULT_UNARMED_STRIKE_IMG : null),
     category: strike.category,
     grip: strike.grip,
     chips,
