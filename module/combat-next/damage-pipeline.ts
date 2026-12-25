@@ -275,8 +275,11 @@ export interface DamagePipelineInput {
   readonly isActualAdamantine?: boolean;
   readonly isNaturalAttack?: boolean;
   readonly attackerDrTraits?: readonly string[];
+  readonly attackerAlignmentSubtypes?: readonly string[];
   readonly isMagical?: boolean;
+  readonly isSpell?: boolean;
   readonly isSpellOrSupernatural?: boolean;
+  readonly isChannelEnergy?: boolean;
   readonly isRanged?: boolean;
   readonly ignoresDR?: boolean;
   readonly ignoresHardness?: boolean;
@@ -437,8 +440,11 @@ export interface ClusteredDamagePipelineInput {
   readonly isActualAdamantine?: boolean;
   readonly isNaturalAttack?: boolean;
   readonly attackerDrTraits?: readonly string[];
+  readonly attackerAlignmentSubtypes?: readonly string[];
   readonly isMagical?: boolean;
+  readonly isSpell?: boolean;
   readonly isSpellOrSupernatural?: boolean;
+  readonly isChannelEnergy?: boolean;
   readonly isRanged?: boolean;
   readonly ignoresDR?: boolean;
   readonly ignoresHardness?: boolean;
@@ -459,15 +465,16 @@ export interface ClusteredDamagePipelineInput {
 const NON_MULTIPLIED_CATEGORIES = new Set<DamageInstanceCategory>([
   "precision",
   "elemental",
-  "energy",
   "crit-burst",
   "bleed",
   "vital-strike",
 ]);
 
 function shouldMultiplyOnCrit(spec: DamageInstanceSpec): boolean {
-  // PF1e RAW (CRB p. 184): precision (Sneak Attack), elemental weapon dice (Flaming),
-  // Vital Strike, bleed, and crit-burst dice are NEVER multiplied by weapon crit multiplier.
+  // PF1e RAW (CRB pp. 184, 214): precision (Sneak Attack), elemental weapon dice (Flaming),
+  // Vital Strike, bleed, and crit-burst dice are NEVER multiplied by crit multiplier.
+  // Weaponlike energy spells (Scorching Ray, Shocking Grasp) and Bomb base 1d6+Int honor
+  // explicit `spec.multiplyOnCrit === true`, while omitted `"energy"` still defaults to `false`.
   if (NON_MULTIPLIED_CATEGORIES.has(spec.category)) {
     return false;
   }
@@ -655,7 +662,11 @@ function buildRolledPartsForHit(
   const prefixLabel = (base: string): string => (options.hitPrefix ? `${options.hitPrefix}: ${base}` : base);
 
   let inferredPrimaryType = options.primaryDamageType;
+  let inferredSecondaryTypes: readonly string[] | undefined;
   let weaponBaseNonlethal = false;
+  let weaponBaseUnclamped: number | null = null;
+  let weaponBaseRolledDice = false;
+  let weaponBaseCritUnclamped: number[] | null = null;
 
   for (let instIdx = 0; instIdx < instances.length; instIdx += 1) {
     const spec = instances[instIdx]!;
@@ -669,6 +680,9 @@ function buildRolledPartsForHit(
     if (spec.category === "weapon-base") {
       if (!inferredPrimaryType) {
         inferredPrimaryType = normType;
+      }
+      if (!inferredSecondaryTypes && spec.secondaryDamageTypes && spec.secondaryDamageTypes.length > 0) {
+        inferredSecondaryTypes = [...spec.secondaryDamageTypes];
       }
       if (Boolean(spec.nonlethal) || normType === "nonlethal") {
         weaponBaseNonlethal = true;
@@ -688,7 +702,7 @@ function buildRolledPartsForHit(
       // CRB p. 469: burst bonus dice scale as ×2 -> 1d10, ×3 -> 2d10, ×4+ -> 3d10 max.
       const repeatCount = spec.scaleWithCritMultiplier === false
         ? 1
-        : Math.min(3, Math.max(1, critMultiplier - 1));
+        : Math.min(3, Math.max(1, extraCritTimes));
       const rolls: number[] = [];
       let total = 0;
       let flatTotal = 0;
@@ -755,16 +769,19 @@ function buildRolledPartsForHit(
       continue;
     }
 
-    // Roll base instance once.
+    // Roll base instance once (deferring CRB p. 179 min-1 nonlethal clamping for weapon-base
+    // until after flat `damageModifiers` are combined!).
     const rollSingle = (rollLabel: string, instRng: CombatRng): {
       readonly amount: number;
+      readonly unclampedTotal: number;
+      readonly rolledDice: boolean;
       readonly rolls: readonly number[];
       readonly flat: number;
       readonly formula: string | null;
     } => {
       if (spec.fixedAmount !== undefined) {
         const amt = Math.max(0, Math.floor(spec.fixedAmount));
-        return { amount: amt, rolls: [], flat: amt, formula: null };
+        return { amount: amt, unclampedTotal: amt, rolledDice: false, rolls: [], flat: amt, formula: null };
       }
 
       const formulaStr = spec.formula?.trim() ?? null;
@@ -782,12 +799,13 @@ function buildRolledPartsForHit(
         rolledDice = evalRoll.hasDice;
       }
 
-      // CRB p. 179: minimum 1 point of damage when weapon damage dice roll + penalties <= 0.
-      const clamped =
-        spec.category === "weapon-base" && rolledDice ? Math.max(1, Math.floor(total)) : Math.max(0, Math.floor(total));
+      const unclampedTotal = Math.floor(total);
+      const amount = Math.max(0, unclampedTotal);
 
       return {
-        amount: clamped,
+        amount,
+        unclampedTotal,
+        rolledDice,
         rolls,
         flat: flatTotal,
         formula: formulaStr,
@@ -795,6 +813,10 @@ function buildRolledPartsForHit(
     };
 
     const baseRoll = rollSingle(baseLabel, makeKeyedRng(`${instIdx}:base`));
+    if (spec.category === "weapon-base" && weaponBaseUnclamped === null) {
+      weaponBaseUnclamped = baseRoll.unclampedTotal;
+      weaponBaseRolledDice = baseRoll.rolledDice;
+    }
     rolledEntries.push({
       part: {
         amount: baseRoll.amount,
@@ -817,15 +839,20 @@ function buildRolledPartsForHit(
     if (isCritical && extraCritTimes > 0 && shouldMultiplyOnCrit(spec)) {
       const critRng = makeKeyedRng(`${instIdx}:crit`);
       const critRolls: number[] = [];
+      const perCritTotals: number[] = [];
       let critTotal = 0;
       let critFlat = 0;
       for (let i = 0; i < extraCritTimes; i += 1) {
         const extra = rollSingle(`${baseLabel} (crit ${i + 1})`, critRng);
+        perCritTotals.push(extra.unclampedTotal);
         critTotal += extra.amount;
         critRolls.push(...extra.rolls);
         critFlat += extra.flat;
       }
-      if (critTotal > 0) {
+      if (spec.category === "weapon-base" && weaponBaseCritUnclamped === null) {
+        weaponBaseCritUnclamped = perCritTotals;
+      }
+      if (critTotal > 0 || (spec.category === "weapon-base" && perCritTotals.length > 0)) {
         rolledEntries.push({
           part: {
             amount: critTotal,
@@ -852,6 +879,8 @@ function buildRolledPartsForHit(
   }
 
   // Optional Stage-5 BonusLedger flat damage modifiers (e.g., Power Attack, Weapon Spec, Inspire Courage).
+  let multipliedModTotal = 0;
+  let multipliedModNotes: string[] = [];
   if (options.damageModifiers && options.damageModifiers.length > 0) {
     const multipliedEntries: BonusLedgerEntry[] = [];
     const nonMultipliedEntries: BonusLedgerEntry[] = [];
@@ -873,80 +902,71 @@ function buildRolledPartsForHit(
     }
 
     const damageType = normalizeDamageTrait(inferredPrimaryType ?? "untyped");
+    const secondaryOpt = inferredSecondaryTypes && inferredSecondaryTypes.length > 0
+      ? { secondaryDamageTypes: [...inferredSecondaryTypes] }
+      : {};
 
     if (multipliedEntries.length > 0) {
       const resolved = resolveBonusLedger(options.damageLedgerTarget, multipliedEntries);
       shadowedModifiers.push(...resolved.shadowedModifiers);
+      multipliedModNotes = resolved.winningModifiers.map(
+        (m) => `${m.sourceLabel} ${m.effectiveValue >= 0 ? "+" : ""}${m.effectiveValue}`,
+      );
       if (resolved.total > 0) {
-        const baseAmt = Math.floor(resolved.total);
-        rolledEntries.push({
-          part: {
-            amount: baseAmt,
-            damageType,
-            isPrecision: false,
-            isCritBonus: false,
-            label: prefixLabel("Damage Modifiers"),
-          },
-          category: "bonus-flat",
-          formula: null,
-          rolls: [],
-          flatBonus: baseAmt,
-          ...(weaponBaseNonlethal ? { nonlethal: true } : {}),
-          preDefenseNotes: resolved.winningModifiers.map(
-            (m) => `${m.sourceLabel} ${m.effectiveValue >= 0 ? "+" : ""}${m.effectiveValue}`,
-          ),
-        });
-        if (isCritical && extraCritTimes > 0) {
-          const critBonusAmt = baseAmt * extraCritTimes;
+        multipliedModTotal = Math.floor(resolved.total);
+      } else if (resolved.total < 0) {
+        multipliedModTotal = Math.ceil(resolved.total);
+      }
+
+      if (multipliedModTotal > 0) {
+        // Offset any negative weapon-base roll deficit before emitting positive modifier damage!
+        const baseDeficit = weaponBaseUnclamped !== null && weaponBaseUnclamped < 0 ? -weaponBaseUnclamped : 0;
+        const effectiveModBase = Math.max(0, multipliedModTotal - baseDeficit);
+        if (effectiveModBase > 0) {
           rolledEntries.push({
             part: {
-              amount: critBonusAmt,
+              amount: effectiveModBase,
               damageType,
+              ...secondaryOpt,
               isPrecision: false,
-              isCritBonus: true,
-              label: prefixLabel(`Damage Modifiers (crit ×${effectiveMultiplier})`),
+              isCritBonus: false,
+              label: prefixLabel("Damage Modifiers"),
             },
             category: "bonus-flat",
             formula: null,
             rolls: [],
-            flatBonus: critBonusAmt,
+            flatBonus: effectiveModBase,
             ...(weaponBaseNonlethal ? { nonlethal: true } : {}),
-            preDefenseNotes: [],
+            preDefenseNotes: multipliedModNotes,
           });
         }
-      } else if (resolved.total < 0) {
-        const penalty = Math.ceil(resolved.total); // negative integer
-        const penaltyNotes = resolved.winningModifiers.map(
-          (m) => `${m.sourceLabel} ${m.effectiveValue >= 0 ? "+" : ""}${m.effectiveValue}`,
-        );
-        const baseIdx = rolledEntries.findIndex(
-          (e) => e.category === "weapon-base" && !e.part.isCritBonus,
-        );
-        if (baseIdx !== -1) {
-          const baseEntry = rolledEntries[baseIdx]!;
-          const adjusted = baseEntry.part.amount > 0 ? Math.max(1, baseEntry.part.amount + penalty) : 0;
-          rolledEntries[baseIdx] = {
-            ...baseEntry,
-            part: { ...baseEntry.part, amount: adjusted },
-            flatBonus: baseEntry.flatBonus + penalty,
-            preDefenseNotes: [...baseEntry.preDefenseNotes, ...penaltyNotes],
-          };
-        }
         if (isCritical && extraCritTimes > 0) {
-          const critIdx = rolledEntries.findIndex(
-            (e) => e.category === "weapon-base" && Boolean(e.part.isCritBonus),
-          );
-          if (critIdx !== -1) {
-            const critEntry = rolledEntries[critIdx]!;
-            const adjustedCrit = Math.max(
-              extraCritTimes,
-              critEntry.part.amount + penalty * extraCritTimes,
-            );
-            rolledEntries[critIdx] = {
-              ...critEntry,
-              part: { ...critEntry.part, amount: adjustedCrit },
-              flatBonus: critEntry.flatBonus + penalty * extraCritTimes,
-            };
+          let effectiveModCrit = 0;
+          if (weaponBaseCritUnclamped && weaponBaseCritUnclamped.length > 0) {
+            for (const cTotal of weaponBaseCritUnclamped) {
+              const cDeficit = cTotal < 0 ? -cTotal : 0;
+              effectiveModCrit += Math.max(0, multipliedModTotal - cDeficit);
+            }
+          } else {
+            effectiveModCrit = multipliedModTotal * extraCritTimes;
+          }
+          if (effectiveModCrit > 0) {
+            rolledEntries.push({
+              part: {
+                amount: effectiveModCrit,
+                damageType,
+                ...secondaryOpt,
+                isPrecision: false,
+                isCritBonus: true,
+                label: prefixLabel(`Damage Modifiers (crit ×${effectiveMultiplier})`),
+              },
+              category: "bonus-flat",
+              formula: null,
+              rolls: [],
+              flatBonus: effectiveModCrit,
+              ...(weaponBaseNonlethal ? { nonlethal: true } : {}),
+              preDefenseNotes: [],
+            });
           }
         }
       }
@@ -961,6 +981,7 @@ function buildRolledPartsForHit(
           part: {
             amount: amt,
             damageType,
+            ...secondaryOpt,
             isPrecision: false,
             isCritBonus: false,
             label: prefixLabel("Bonus Damage (Non-Multiplied)"),
@@ -977,15 +998,15 @@ function buildRolledPartsForHit(
       }
     }
 
-    if (precisionEntries.length > 0 && !suppressPrecision) {
+    if (precisionEntries.length > 0) {
       const resolved = resolveBonusLedger(options.damageLedgerTarget, precisionEntries);
       shadowedModifiers.push(...resolved.shadowedModifiers);
-      const amt = Math.max(0, Math.floor(resolved.total));
-      if (amt > 0) {
+      if (suppressPrecision) {
         rolledEntries.push({
           part: {
-            amount: amt,
+            amount: 0,
             damageType,
+            ...secondaryOpt,
             isPrecision: true,
             isCritBonus: false,
             label: prefixLabel("Precision Modifiers"),
@@ -993,12 +1014,93 @@ function buildRolledPartsForHit(
           category: "precision",
           formula: null,
           rolls: [],
-          flatBonus: amt,
+          flatBonus: 0,
           ...(weaponBaseNonlethal ? { nonlethal: true } : {}),
-          preDefenseNotes: resolved.winningModifiers.map(
-            (m) => `${m.sourceLabel} ${m.effectiveValue >= 0 ? "+" : ""}${m.effectiveValue}`,
-          ),
+          preDefenseNotes: [options.precisionSuppressionReason ?? "precision suppressed"],
         });
+      } else {
+        const amt = Math.max(0, Math.floor(resolved.total));
+        if (amt > 0) {
+          rolledEntries.push({
+            part: {
+              amount: amt,
+              damageType,
+              ...secondaryOpt,
+              isPrecision: true,
+              isCritBonus: false,
+              label: prefixLabel("Precision Modifiers"),
+            },
+            category: "precision",
+            formula: null,
+            rolls: [],
+            flatBonus: amt,
+            ...(weaponBaseNonlethal ? { nonlethal: true } : {}),
+            preDefenseNotes: resolved.winningModifiers.map(
+              (m) => `${m.sourceLabel} ${m.effectiveValue >= 0 ? "+" : ""}${m.effectiveValue}`,
+            ),
+          });
+        }
+      }
+    }
+  }
+
+  // CRB p. 179: Apply minimum-1 nonlethal clamping AFTER combining weapon-base + flat damageModifiers.
+  if (weaponBaseUnclamped !== null) {
+    const baseIdx = rolledEntries.findIndex((e) => e.category === "weapon-base" && !e.part.isCritBonus);
+    if (baseIdx !== -1) {
+      const baseEntry = rolledEntries[baseIdx]!;
+      const combinedBase = weaponBaseUnclamped + multipliedModTotal;
+      if (multipliedModTotal < 0) {
+        if (weaponBaseRolledDice && combinedBase < 1) {
+          rolledEntries[baseIdx] = {
+            ...baseEntry,
+            part: { ...baseEntry.part, amount: 1 },
+            flatBonus: baseEntry.flatBonus + multipliedModTotal,
+            nonlethal: true,
+            preDefenseNotes: [...baseEntry.preDefenseNotes, ...multipliedModNotes, "minimum 1 nonlethal damage (CRB p. 179)"],
+          };
+        } else {
+          rolledEntries[baseIdx] = {
+            ...baseEntry,
+            part: { ...baseEntry.part, amount: Math.max(0, combinedBase) },
+            flatBonus: baseEntry.flatBonus + multipliedModTotal,
+            preDefenseNotes: [...baseEntry.preDefenseNotes, ...multipliedModNotes],
+          };
+        }
+      } else if (weaponBaseRolledDice && combinedBase < 1) {
+        rolledEntries[baseIdx] = {
+          ...baseEntry,
+          part: { ...baseEntry.part, amount: 1 },
+          nonlethal: true,
+          preDefenseNotes: [
+            ...baseEntry.preDefenseNotes,
+            ...(multipliedModTotal > 0 ? multipliedModNotes : []),
+            "minimum 1 nonlethal damage (CRB p. 179)",
+          ],
+        };
+      }
+    }
+
+    if (isCritical && extraCritTimes > 0 && weaponBaseCritUnclamped !== null) {
+      const critIdx = rolledEntries.findIndex((e) => e.category === "weapon-base" && Boolean(e.part.isCritBonus));
+      if (critIdx !== -1) {
+        const critEntry = rolledEntries[critIdx]!;
+        let adjustedCrit = 0;
+        if (multipliedModTotal < 0) {
+          for (const cVal of weaponBaseCritUnclamped) {
+            adjustedCrit += Math.max(0, cVal + multipliedModTotal);
+          }
+          rolledEntries[critIdx] = {
+            ...critEntry,
+            part: { ...critEntry.part, amount: adjustedCrit },
+            flatBonus: critEntry.flatBonus + multipliedModTotal * extraCritTimes,
+          };
+        } else {
+          adjustedCrit = critEntry.part.amount;
+        }
+        if (adjustedCrit <= 0) {
+          rolledEntries.splice(critIdx, 1);
+        }
       }
     }
   }
@@ -1162,8 +1264,11 @@ export function resolveDamagePipeline(input: DamagePipelineInput): DamageApplica
     isActualAdamantine: input.isActualAdamantine,
     isNaturalAttack: input.isNaturalAttack,
     attackerDrTraits: input.attackerDrTraits,
+    attackerAlignmentSubtypes: input.attackerAlignmentSubtypes,
     isMagical: input.isMagical,
+    isSpell: input.isSpell,
     isSpellOrSupernatural: input.isSpellOrSupernatural,
+    isChannelEnergy: input.isChannelEnergy,
     isRanged: input.isRanged,
     ignoresDR: input.ignoresDR,
     ignoresHardness: input.ignoresHardness,
@@ -1290,8 +1395,16 @@ export function resolveClusteredDamagePipeline(
   const gmPrivacyMode = Boolean(input.gmPrivacyMode);
   let currentDefense: TargetDefenseProfile = input.targetDefense ?? {};
 
-  const physicalEntries: RolledPartEntry[] = [];
+  const physicalEntries: Array<{
+    readonly entry: RolledPartEntry;
+    readonly hitIndex: number;
+    readonly hitIsActualAdamantine: boolean;
+    readonly hitTraits?: readonly string[];
+    readonly hitEnhancementBonus?: number;
+    readonly hitIsMagical?: boolean;
+  }> = [];
   const energyHits: Array<{
+    readonly hitIndex: number;
     readonly entries: RolledPartEntry[];
     readonly traits?: readonly string[];
     readonly enhancementBonus?: number;
@@ -1342,7 +1455,9 @@ export function resolveClusteredDamagePipeline(
         isActualAdamantine: hit.isActualAdamantine ?? input.isActualAdamantine,
         isNaturalAttack: input.isNaturalAttack,
         attackerDrTraits: input.attackerDrTraits,
+        attackerAlignmentSubtypes: input.attackerAlignmentSubtypes,
         isMagical: hit.isMagical ?? input.isMagical,
+        isSpell: input.isSpell,
         isSpellOrSupernatural: input.isSpellOrSupernatural,
       });
       hitGhostTouch = hitTraits.has("ghostTouch");
@@ -1350,8 +1465,17 @@ export function resolveClusteredDamagePipeline(
         hit.isMagical === true
         || hitTraits.has("magic")
         || (typeof hitEnh === "number" && hitEnh >= 1)
+        || Boolean(input.isSpell)
         || Boolean(input.isSpellOrSupernatural);
     }
+
+    const hitActualAdamantine = Boolean(
+      hit.isActualAdamantine === true
+      || (hit.isActualAdamantine !== false && (
+        input.isActualAdamantine === true
+        || (hit.traits ?? input.traits ?? []).some((t) => normalizeDamageTrait(t) === "adamantine")
+      )),
+    );
 
     const hitEnergy: RolledPartEntry[] = [];
     for (const entry of rolledEntries) {
@@ -1367,13 +1491,21 @@ export function resolveClusteredDamagePipeline(
         }
         : entry;
       if (isPhysicalDrBucketPart(annotatedEntry.part)) {
-        physicalEntries.push(annotatedEntry);
+        physicalEntries.push({
+          entry: annotatedEntry,
+          hitIndex: i,
+          hitIsActualAdamantine: hitActualAdamantine,
+          ...(hit.traits !== undefined ? { hitTraits: [...hit.traits] } : {}),
+          ...(typeof hit.enhancementBonus === "number" ? { hitEnhancementBonus: hit.enhancementBonus } : {}),
+          ...(typeof hit.isMagical === "boolean" ? { hitIsMagical: hit.isMagical } : {}),
+        });
       } else {
         hitEnergy.push(annotatedEntry);
       }
     }
     if (hitEnergy.length > 0) {
       energyHits.push({
+        hitIndex: i,
         entries: hitEnergy,
         ...(hit.traits !== undefined ? { traits: hit.traits } : {}),
         ...(typeof hit.enhancementBonus === "number" ? { enhancementBonus: hit.enhancementBonus } : {}),
@@ -1383,8 +1515,19 @@ export function resolveClusteredDamagePipeline(
     }
   }
 
+  // UC p. 91: Clustered Shots pools DR across hits, NEVER Hardness!
+  // When target has Hardness > 0 (and not ignored), defer Hardness to a clean per-hit pass
+  // combining each hit's post-DR physical parts and post-ER/Vuln/Incorporeal energy parts.
+  const rawHardnessValue = typeof currentDefense.hardness === "number" && Number.isFinite(currentDefense.hardness)
+    ? Math.max(0, Math.floor(currentDefense.hardness))
+    : 0;
+  const deferHardnessPerHit = rawHardnessValue > 0 && !input.ignoresHardness;
+
   // 1. Resolve all pooled physical (+ precision) parts ONCE against DR!
-  const filteredPhysicalEntries = applyNonlethalImmunity(physicalEntries, currentDefense);
+  const filteredPhysicalEntries = applyNonlethalImmunity(
+    physicalEntries.map((p) => p.entry),
+    currentDefense,
+  );
   const physicalRawDelta = filteredPhysicalEntries.reduce(
     (sum, entry) => sum + ((entry.originalRawAmount ?? entry.part.amount) - entry.part.amount),
     0,
@@ -1396,11 +1539,14 @@ export function resolveClusteredDamagePipeline(
     isActualAdamantine: input.isActualAdamantine,
     isNaturalAttack: input.isNaturalAttack,
     attackerDrTraits: input.attackerDrTraits,
+    attackerAlignmentSubtypes: input.attackerAlignmentSubtypes,
     isMagical: input.isMagical,
+    isSpell: input.isSpell,
     isSpellOrSupernatural: input.isSpellOrSupernatural,
+    isChannelEnergy: input.isChannelEnergy,
     isRanged: input.isRanged ?? true,
     ignoresDR: input.ignoresDR,
-    ignoresHardness: input.ignoresHardness,
+    ignoresHardness: deferHardnessPerHit ? true : input.ignoresHardness,
     isAreaEffect: input.isAreaEffect,
     isWeaponAttack: input.isWeaponAttack,
     save: input.save,
@@ -1408,13 +1554,26 @@ export function resolveClusteredDamagePipeline(
   const physicalResolution = DEFAULT_RESOLVER.resolve(physicalAttack, currentDefense);
   currentDefense = applyPoolUpdatesToDefense(currentDefense, physicalResolution.poolUpdates);
 
+  interface ClusteredLineMeta {
+    readonly hitIndex: number;
+    readonly isPhysicalBucket: boolean;
+    readonly hitIsActualAdamantine: boolean;
+    readonly part: DamagePart;
+    readonly traitsForRegen: readonly string[];
+    readonly breakdownIdx: number;
+    readonly auditIdx: number;
+  }
+
   const allAuditLines: RolledDamageAuditLine[] = [];
   const allPartBreakdowns = [...physicalResolution.partBreakdowns];
   const allPoolUpdates: PoolUpdate[] = [...physicalResolution.poolUpdates];
+  const lineMetas: ClusteredLineMeta[] = [];
 
   for (let i = 0; i < filteredPhysicalEntries.length; i += 1) {
     const entry = filteredPhysicalEntries[i]!;
+    const physMeta = physicalEntries[i]!;
     const resolvedPart = physicalResolution.partBreakdowns[i];
+    const auditIdx = allAuditLines.length;
     allAuditLines.push({
       label: entry.part.label ?? entry.part.damageType,
       damageType: resolvedPart?.damageType ?? normalizeDamageTrait(entry.part.damageType),
@@ -1430,7 +1589,23 @@ export function resolveClusteredDamagePipeline(
       ...(entry.nonlethal ? { nonlethal: true } : {}),
       ...(typeof entry.part.partGhostTouch === "boolean" ? { partGhostTouch: entry.part.partGhostTouch } : {}),
       ...(typeof entry.part.partMagical === "boolean" ? { partMagical: entry.part.partMagical } : {}),
+      ...(physMeta.hitTraits !== undefined ? { hitTraits: [...physMeta.hitTraits] } : {}),
+      ...(typeof physMeta.hitEnhancementBonus === "number" ? { hitEnhancementBonus: physMeta.hitEnhancementBonus } : {}),
+      ...(typeof physMeta.hitIsMagical === "boolean" ? { hitIsMagical: physMeta.hitIsMagical } : {}),
       adjustments: [...entry.preDefenseNotes, ...(resolvedPart?.notes ?? [])],
+    });
+    lineMetas.push({
+      hitIndex: physMeta.hitIndex,
+      isPhysicalBucket: true,
+      hitIsActualAdamantine: physMeta.hitIsActualAdamantine,
+      part: entry.part,
+      traitsForRegen: [
+        ...(entry.part.partTraits ?? input.traits ?? []),
+        ...(entry.part.traits ?? []),
+        ...(physMeta.hitIsActualAdamantine ? ["adamantine"] : []),
+      ],
+      breakdownIdx: i,
+      auditIdx,
     });
   }
 
@@ -1441,8 +1616,11 @@ export function resolveClusteredDamagePipeline(
   let vulnerabilityBonusTotal = physicalResolution.vulnerabilityBonusTotal;
   let incorporealReducedTotal = physicalResolution.incorporealReducedTotal;
   let hardnessApplied = physicalResolution.hardnessApplied;
+  let hardnessBypassedByAdamantine = physicalResolution.hardnessBypassedByAdamantine;
   let precisionStripped = physicalResolution.precisionStripped;
   let criticalStripped = physicalResolution.criticalStripped;
+  let healedAmount = physicalResolution.healedAmount ?? 0;
+  let healedUndead = Boolean(physicalResolution.healedUndead);
   let swarmAdjustedTotal = physicalResolution.swarmAdjustedTotal ?? 0;
   let regenerationSuppressed = Boolean(physicalResolution.regenerationSuppressed);
   const regenSuppressedBySet = new Set<string>(physicalResolution.regenerationSuppressedBy ?? []);
@@ -1458,17 +1636,22 @@ export function resolveClusteredDamagePipeline(
     const energyAttack: IncomingDamageAttack = {
       parts: filteredEnergyEntries.map((e) => e.part),
       enhancementBonus: energyHit.enhancementBonus ?? input.enhancementBonus,
-      traits: energyHit.traits ?? (input.isSpellOrSupernatural ? input.traits : undefined),
+      // Always forward `input.traits` (e.g., Ghost Touch / magic on bow); resistance-dr.ts
+      // already isolates weapon energy riders from material/alignment regeneration leaks.
+      traits: energyHit.traits ?? input.traits,
       isActualAdamantine: energyHit.isActualAdamantine ?? input.isActualAdamantine,
       isNaturalAttack: input.isNaturalAttack,
       attackerDrTraits: input.attackerDrTraits,
+      attackerAlignmentSubtypes: input.attackerAlignmentSubtypes,
       isMagical: energyHit.isMagical ?? input.isMagical,
+      isSpell: input.isSpell,
       isSpellOrSupernatural: input.isSpellOrSupernatural,
+      isChannelEnergy: input.isChannelEnergy,
       isRanged: input.isRanged ?? true,
       ignoresDR: true,
-      ignoresHardness: input.ignoresHardness,
+      ignoresHardness: deferHardnessPerHit ? true : input.ignoresHardness,
       isAreaEffect: input.isAreaEffect,
-      isWeaponAttack: input.isWeaponAttack ?? !input.isSpellOrSupernatural,
+      isWeaponAttack: input.isWeaponAttack ?? (!input.isSpell && !input.isSpellOrSupernatural),
       save: input.save,
     };
     const energyRes = DEFAULT_RESOLVER.resolve(energyAttack, currentDefense);
@@ -1482,6 +1665,8 @@ export function resolveClusteredDamagePipeline(
     hardnessApplied += energyRes.hardnessApplied;
     precisionStripped += energyRes.precisionStripped;
     criticalStripped += energyRes.criticalStripped;
+    healedAmount += energyRes.healedAmount ?? 0;
+    if (energyRes.healedUndead) healedUndead = true;
     swarmAdjustedTotal += energyRes.swarmAdjustedTotal ?? 0;
     if (energyRes.regenerationSuppressed) {
       regenerationSuppressed = true;
@@ -1490,12 +1675,14 @@ export function resolveClusteredDamagePipeline(
       }
     }
 
+    const breakdownOffset = allPartBreakdowns.length;
     allPartBreakdowns.push(...energyRes.partBreakdowns);
     allPoolUpdates.push(...energyRes.poolUpdates);
 
     for (let i = 0; i < filteredEnergyEntries.length; i += 1) {
       const entry = filteredEnergyEntries[i]!;
       const resolvedPart = energyRes.partBreakdowns[i];
+      const auditIdx = allAuditLines.length;
       allAuditLines.push({
         label: entry.part.label ?? entry.part.damageType,
         damageType: resolvedPart?.damageType ?? normalizeDamageTrait(entry.part.damageType),
@@ -1518,6 +1705,112 @@ export function resolveClusteredDamagePipeline(
         hitGroup: energyHitGroup,
         adjustments: [...entry.preDefenseNotes, ...(resolvedPart?.notes ?? [])],
       });
+      lineMetas.push({
+        hitIndex: energyHit.hitIndex,
+        isPhysicalBucket: false,
+        hitIsActualAdamantine: false,
+        part: entry.part,
+        traitsForRegen: [...(entry.part.traits ?? [])],
+        breakdownIdx: breakdownOffset + i,
+        auditIdx,
+      });
+    }
+  }
+
+  // 3. Per-hit Hardness pass (UC p. 91: Hardness is NEVER pooled across Clustered Shots hits,
+  // and applies once per hit across that hit's physical + energy parts without double-deduction).
+  if (deferHardnessPerHit) {
+    hardnessApplied = 0;
+    hardnessBypassedByAdamantine = false;
+    const hitIndices = new Set<number>(lineMetas.map((m) => m.hitIndex));
+    for (const hIdx of [...hitIndices].sort((a, b) => a - b)) {
+      let remainingHardness = rawHardnessValue;
+      const hitLines = lineMetas.filter((m) => m.hitIndex === hIdx);
+      for (const meta of hitLines) {
+        const bd = allPartBreakdowns[meta.breakdownIdx];
+        const al = allAuditLines[meta.auditIdx];
+        if (!bd || !al || bd.finalDamage <= 0) continue;
+
+        if (meta.isPhysicalBucket && meta.hitIsActualAdamantine && rawHardnessValue < 20) {
+          hardnessBypassedByAdamantine = true;
+          const note = `adamantine bypasses Hardness ${rawHardnessValue} (< 20)`;
+          allPartBreakdowns[meta.breakdownIdx] = {
+            ...bd,
+            notes: [...bd.notes, note],
+          };
+          allAuditLines[meta.auditIdx] = {
+            ...al,
+            adjustments: [...al.adjustments, note],
+          };
+          continue;
+        }
+        if (remainingHardness <= 0) continue;
+        const deduct = Math.min(bd.finalDamage, remainingHardness);
+        remainingHardness -= deduct;
+        hardnessApplied += deduct;
+        const nextFinal = bd.finalDamage - deduct;
+        const note = `reduced ${deduct} by Hardness ${rawHardnessValue}`;
+        allPartBreakdowns[meta.breakdownIdx] = {
+          ...bd,
+          afterHardness: nextFinal,
+          finalDamage: nextFinal,
+          notes: deduct > 0 ? [...bd.notes, note] : bd.notes,
+        };
+        allAuditLines[meta.auditIdx] = {
+          ...al,
+          finalAmount: nextFinal,
+          adjustments: deduct > 0 ? [...al.adjustments, note] : al.adjustments,
+        };
+      }
+    }
+    finalHpDamage = allPartBreakdowns.reduce((sum, p) => sum + p.finalDamage, 0);
+
+    // Re-evaluate regeneration suppression after per-hit Hardness so parts blocked to 0 cannot suppress regen!
+    const regen = currentDefense.regeneration;
+    regenerationSuppressed = false;
+    regenSuppressedBySet.clear();
+    if (regen && regen.amount > 0) {
+      const regenTriggers = new Set(regen.suppressedBy.map(normalizeDamageTrait).filter(Boolean));
+      const regenGroups =
+        regen.suppressedByGroups && regen.suppressedByGroups.length > 0
+          ? regen.suppressedByGroups.map((g) => g.map(normalizeDamageTrait).filter(Boolean)).filter((g) => g.length > 0)
+          : null;
+      const materialTraits = new Set(["alchemicalSilver", "coldIron", "adamantine"]);
+      const alignmentTraits = new Set(["good", "evil", "lawful", "chaotic"]);
+      for (const meta of lineMetas) {
+        const bd = allPartBreakdowns[meta.breakdownIdx];
+        if (!bd || bd.finalDamage <= 0) continue;
+        const normType = normalizeDamageTrait(bd.damageType);
+        const partTraits = new Set<string>([normType]);
+        for (const sec of meta.part.secondaryDamageTypes ?? []) {
+          const ns = normalizeDamageTrait(sec);
+          if (ns) partTraits.add(ns);
+        }
+        const isEnergy = ENERGY_DAMAGE_TYPES.has(normType);
+        for (const rawT of meta.traitsForRegen) {
+          const t = normalizeDamageTrait(rawT);
+          if (!t) continue;
+          if (isEnergy && (materialTraits.has(t) || (!input.isSpell && !input.isSpellOrSupernatural && alignmentTraits.has(t)))) {
+            continue;
+          }
+          partTraits.add(t);
+        }
+        if (regenGroups && regenGroups.length > 0) {
+          for (const grp of regenGroups) {
+            if (grp.every((req) => partTraits.has(req))) {
+              regenerationSuppressed = true;
+              for (const req of grp) regenSuppressedBySet.add(req);
+            }
+          }
+        } else {
+          for (const t of partTraits) {
+            if (regenTriggers.has(t)) {
+              regenerationSuppressed = true;
+              regenSuppressedBySet.add(t);
+            }
+          }
+        }
+      }
     }
   }
 
@@ -1532,12 +1825,14 @@ export function resolveClusteredDamagePipeline(
     drSourceLabel: physicalResolution.drSourceLabel,
     drBypassed: physicalResolution.drBypassed,
     hardnessApplied,
-    hardnessBypassedByAdamantine: physicalResolution.hardnessBypassedByAdamantine,
+    hardnessBypassedByAdamantine,
     energyResistedTotal,
     vulnerabilityBonusTotal,
     incorporealReducedTotal,
     precisionStripped,
     criticalStripped,
+    healedAmount,
+    healedUndead,
     swarmAdjustedTotal,
     regenerationSuppressed,
     regenerationSuppressedBy,

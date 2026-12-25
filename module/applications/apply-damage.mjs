@@ -1,5 +1,8 @@
 import * as PF1CONST from "../const.mjs";
 import { NoAutocomplete } from "./mixins/no-autocomplete.mjs";
+import { extractActorDefenses, unwrapTraitList } from "@root/combat-next/target-defense-adapter.ts";
+import { normalizeDamageTrait } from "@root/engine/resistance-dr.ts";
+import { resolveIncomingDamage } from "@root/rules/elements/resistance-dr.ts";
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /** @import { ApplyDamageTarget, DamageInstance, DamageTypeChoice } from "./apply-damage"; */
@@ -178,6 +181,11 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       asWounds: options.asWounds ?? false,
       critMult: options.critMult ?? 0,
       dualHeal: options.dualHeal ?? game.settings.get(PF1CONST.SYSTEM_ID, "dualHeal"),
+      ...(options.save ? { save: options.save } : {}),
+      ...(typeof options.isWeaponAttack === "boolean" ? { isWeaponAttack: options.isWeaponAttack } : {}),
+      ...(typeof options.isAreaEffect === "boolean" ? { isAreaEffect: options.isAreaEffect } : {}),
+      ...(typeof options.isSpellOrSupernatural === "boolean" ? { isSpellOrSupernatural: options.isSpellOrSupernatural } : {}),
+      ...(typeof options.isChannelEnergy === "boolean" ? { isChannelEnergy: options.isChannelEnergy } : {}),
     };
 
     // TODO: Preserve arbitrary options
@@ -502,17 +510,48 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     const enhancement = action.enhancementBonus || 0;
     const hasEnhancement = enhancement > 0;
     const isNatural = action.item?.subType === "natural";
-
-    // Attacker having DR/magic with naturals penetrates the same
-    let hasDRMagic = false;
-    if (actor && isNatural && !hasEnhancement) {
-      const defs = actor.getDefenses();
-      const resistances = defs?.dr ?? [];
-      hasDRMagic = resistances.some((r) => r.types.some((t) => t.id === "magic"));
+    const itemType = String(item?.type ?? "").toLowerCase();
+    const isSpellAction = itemType === "spell" || action.actionType === "save";
+    const isWeaponAction = itemType === "weapon" || itemType === "attack" || isNatural;
+    if (this.damageOptions.isWeaponAttack === undefined && isWeaponAction) {
+      this.damageOptions.isWeaponAttack = true;
+    }
+    if (this.damageOptions.isSpellOrSupernatural === undefined && isSpellAction) {
+      this.damageOptions.isSpellOrSupernatural = true;
+    }
+    if (this.damageOptions.isAreaEffect === undefined && Boolean(action.measureTemplate?.type || action.area)) {
+      this.damageOptions.isAreaEffect = true;
     }
 
     // Handle materials
     const materials = this.materials;
+
+    // Bestiary p. 299: Attacker with DR/magic or DR/epic grants magic/epic bypass to natural attacks ONLY.
+    let hasDRMagic = false;
+    if (actor && isNatural) {
+      const defs = typeof actor.getDefenses === "function" ? actor.getDefenses() : null;
+      const resistances = defs?.dr ?? [];
+      for (const r of resistances) {
+        const typeEntries = Array.isArray(r?.types) ? r.types : [...(r?.types ?? [])];
+        for (const t of typeEntries) {
+          const id = normalizeDamageTrait(typeof t === "string" ? t : String(t?.id ?? ""));
+          if (id === "magic") hasDRMagic = true;
+          else if (id === "epic") materials.add("epic");
+        }
+      }
+    }
+
+    // Bestiary pp. 307-309: Alignment subtypes apply to BOTH natural attacks AND wielded weapons.
+    if (actor && (isNatural || isWeaponAction)) {
+      const subtypeList = unwrapTraitList(actor.system?.traits?.creatureSubtypes);
+      for (const sub of subtypeList) {
+        const norm = normalizeDamageTrait(sub);
+        if (norm === "good" || norm === "evil" || norm === "lawful" || norm === "chaotic") {
+          materials.add(norm);
+        }
+      }
+    }
+
     // Explicit materials given
     if (this.options.material) {
       for (const matId of this.options.material) materials.add(matId);
@@ -522,9 +561,9 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       const material = pf1.registry.materials.get(action?.normalMaterial);
       if (material) materials.add(material.id);
 
-      for (const addonId of action.addonMaterial) {
-        const am = pf1.registry.materials.get(action?.normalMaterial);
-        if (am) materials.add(addonId);
+      for (const addonId of action.addonMaterial ?? []) {
+        const am = pf1.registry.materials.get(addonId);
+        if (am) materials.add(am.id ?? addonId);
       }
     }
 
@@ -784,19 +823,23 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     else if (res.custom) {
       // NOP, don't disable but don't activate either
     }
-    // DR is exclusive
-    // TODO: Make this mess cleaner and more clear in what it does
+    // DR is exclusive (honors PF1e AND conjunction vs OR disjunction — fixes RE-008)
     else if (res.isDR) {
-      // if any of the resistance types are in the damage types, the resistance is overcome
-      res.active = res.typeIds.every((t) => !this.#ALL_DAMAGE_TYPES.has(t));
-      res.active ||= this.instances.every((i) => !res.typeIds.intersects(i.typeIds.union(this.#COMMON_TYPES)));
+      const isAnd = res.operator === false || res.operator === "and";
+      const isBypassedBySet = (traitSet) => {
+        const ids = [...res.typeIds];
+        if (ids.length === 0) return false;
+        return isAnd ? ids.every((t) => traitSet.has(t)) : ids.some((t) => traitSet.has(t));
+      };
+      // Active if at least one instance fails to bypass this DR
+      res.active = this.instances.length === 0
+        ? !isBypassedBySet(this.#COMMON_TYPES)
+        : this.instances.some((i) => !isBypassedBySet(i.typeIds.union(this.#COMMON_TYPES)));
 
       // Consider resistances that weren't activated for disabling entirely
       if (!res.active) {
-        // If all types are listed in general types, disable choice
-        res.disabled = res.typeIds.every((t) => this.#COMMON_TYPES.has(t));
-        // Also if the types are present in every instance
-        res.disabled ||= this.instances.every((i) => res.typeIds.intersects(i.typeIds));
+        res.disabled = isBypassedBySet(this.#COMMON_TYPES)
+          || this.instances.every((i) => isBypassedBySet(i.typeIds));
       }
     }
     // ER is inclusive
@@ -833,12 +876,16 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       for (const materialId of this.materials) types.add(materialId);
     }
 
-    // Check actual types
-    const match = reduction.typeIds.some((t) => types.has(t));
+    // Check actual types (RE-008: honor DR AND conjunction vs OR disjunction)
+    if (dr) {
+      const isAnd = reduction.operator === false || reduction.operator === "and";
+      const ids = [...reduction.typeIds];
+      const bypassed = ids.length > 0 && (isAnd ? ids.every((t) => types.has(t)) : ids.some((t) => types.has(t)));
+      return !bypassed;
+    }
 
-    // DR if not matching reduces (declares penetration)
     // ER if matching reduces (declares negation)
-    return dr ? !match : match;
+    return [...reduction.typeIds].some((t) => types.has(t));
   }
 
   /**
@@ -888,7 +935,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
     let amplified = 0;
     for (const instance of target.instances) {
-      if (!instance.typeIds.intersects(targetVulns)) continue;
+      if (![...instance.typeIds].some((t) => targetVulns.has(t))) continue;
 
       const amp = Math.floor(instance.total * 0.5); // +50%
       instance.total += amp;
@@ -912,9 +959,10 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     let immunized = 0;
 
     for (const instance of target.instances) {
+      const typeList = [...instance.typeIds];
       instance.immune
-        = instance.typeIds.some((t) => fullTargetImmunities.has(t))
-          || instance.typeIds.every((t) => conditionalTargetImmunities.has(t));
+        = typeList.some((t) => fullTargetImmunities.has(t))
+          || (typeList.length > 0 && typeList.every((t) => conditionalTargetImmunities.has(t)));
 
       if (instance.immune) {
         immunized += instance.total;
@@ -1017,6 +1065,10 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     const { dr, er, ratio, di, dv, reduction, hardness } = data;
 
     foundry.utils.mergeObject(target, { ratio, reduction: { manual: reduction }, hardness: { active: hardness } });
+
+    if (dr || er || di || dv || hardness !== undefined) {
+      target._hasManualDefenseOverrides = true;
+    }
 
     if (dr) this._mergeTargetData(target.dr, dr);
     if (er) this._mergeTargetData(target.er, er);
@@ -1129,10 +1181,106 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         amount: Math.floor(Number(inst.amount ?? inst.value ?? 0) * previewRatio),
       }));
       const scaledInputTotal = scaledPreview.reduce((acc, inst) => acc + Math.max(0, inst.amount), 0);
-      const canonicalPreview = target.actor.resolveDamageDefenses(scaledPreview, {
+      const resolveOpts = {
         ...(this.damageOptions?.save ? { save: this.damageOptions.save } : {}),
         ...(this.damageOptions?.isSpellOrSupernatural ? { isSpellOrSupernatural: true } : {}),
-      });
+        ...(typeof this.damageOptions?.isWeaponAttack === "boolean" ? { isWeaponAttack: this.damageOptions.isWeaponAttack } : {}),
+        ...(typeof this.damageOptions?.isAreaEffect === "boolean" ? { isAreaEffect: this.damageOptions.isAreaEffect } : {}),
+        ...(typeof this.damageOptions?.isChannelEnergy === "boolean" ? { isChannelEnergy: this.damageOptions.isChannelEnergy } : {}),
+      };
+      let canonicalPreview;
+      if (target._hasManualDefenseOverrides) {
+        const extracted = extractActorDefenses(target.actor);
+        const dr = Array.isArray(target.dr)
+          ? target.dr
+              .filter((r) => r.active && Number(r.value ?? r.amount ?? 0) > 0)
+              .map((r, idx) => {
+                const bypassTraits = [...(r.typeIds ?? [])].map(normalizeDamageTrait).filter(Boolean);
+                const isAnd = r.operator === false || r.operator === "and";
+                return {
+                  id: `dialog-dr-${idx}`,
+                  value: Number(r.value ?? r.amount ?? 0),
+                  bypassLogic: bypassTraits.length === 0 ? "none" : (isAnd ? "and" : "or"),
+                  bypassTraits,
+                  poolMax: null,
+                  sourceLabel: r.label ?? "DR",
+                };
+              })
+          : extracted.dr.map((entry) => ({
+              ...(entry.id ? { id: entry.id } : {}),
+              value: entry.value,
+              bypassLogic: entry.bypassLogic,
+              bypassTraits: [...entry.bypassTraits],
+              poolMax: entry.poolMax ?? null,
+              ...(entry.poolRemaining === undefined ? {} : { poolRemaining: entry.poolRemaining }),
+              ...(entry.stackExplicit ? { stackExplicit: true } : {}),
+              sourceLabel: entry.sourceLabel ?? "Actor DR",
+            }));
+        const energyResistance = new Map();
+        if (Array.isArray(target.er)) {
+          for (const r of target.er) {
+            if (!r.active) continue;
+            const val = Number(r.value ?? r.amount ?? 0);
+            if (!(val > 0)) continue;
+            for (const t of r.typeIds ?? []) {
+              const norm = normalizeDamageTrait(String(t));
+              if (norm) energyResistance.set(norm, Math.max(energyResistance.get(norm) ?? 0, val));
+            }
+          }
+        }
+        else {
+          for (const er of extracted.energyResistance) {
+            energyResistance.set(er.energyType, Math.max(energyResistance.get(er.energyType) ?? 0, er.value));
+          }
+        }
+        const damageImmunities = Array.isArray(target.di)
+          ? new Set(target.di.filter((i) => i.active && i.id).map((i) => normalizeDamageTrait(String(i.id))))
+          : new Set(extracted.energyImmunity);
+        const vulnerabilities = Array.isArray(target.dv)
+          ? new Set(target.dv.filter((i) => i.active && i.id).map((i) => normalizeDamageTrait(String(i.id))))
+          : new Set(extracted.energyVulnerability);
+        const hardness = target.hardness?.available
+          ? (target.hardness.active ? Number(target.hardness.value ?? extracted.hardness ?? 0) : 0)
+          : extracted.hardness;
+        const normalizedPreview = scaledPreview.map((inst) => {
+          const allTypes = inst?.types ? [...inst.types] : [];
+          return {
+            amount: Number(inst?.amount ?? inst?.value ?? 0),
+            damageType: String(inst?.damageType ?? allTypes[0] ?? "untyped"),
+            ...(allTypes.length > 1 ? { secondaryDamageTypes: allTypes.slice(1).map(String) } : {}),
+            ...(Array.isArray(inst?.traits) ? { traits: inst.traits } : {}),
+            ...(typeof inst?.enhancementBonus === "number" ? { enhancementBonus: inst.enhancementBonus } : {}),
+            ...(typeof inst?.isActualAdamantine === "boolean" ? { isActualAdamantine: inst.isActualAdamantine } : {}),
+            ...(typeof inst?.isMagical === "boolean" ? { isMagical: inst.isMagical } : {}),
+          };
+        });
+        canonicalPreview = resolveIncomingDamage(
+          {
+            dr,
+            energyResistance,
+            hardness,
+            damageImmunities,
+            conditionImmunities: new Set(extracted.conditionImmunity),
+            vulnerabilities,
+            ...(extracted.immunePrecision ? { immunePrecision: true } : {}),
+            ...(extracted.immuneCritical ? { immuneCritical: true } : {}),
+            ...(extracted.incorporeal ? { incorporeal: true } : {}),
+            ...(extracted.isObject ? { isObject: true } : {}),
+            ...(extracted.creatureTypes?.includes("undead") ? { isUndead: true } : {}),
+            ...(extracted.negativeEnergyAffinity ? { negativeEnergyAffinity: true } : {}),
+            ...(extracted.creatureTypes?.includes("construct") ? { isConstruct: true } : {}),
+            ...(extracted.creatureTypes?.length > 0 ? { creatureTypes: extracted.creatureTypes } : {}),
+            ...(extracted.swarmSize ? { swarmSize: extracted.swarmSize } : {}),
+            ...(extracted.regeneration ? { regeneration: extracted.regeneration } : {}),
+            ...(extracted.saveFeatures ? { saveFeatures: extracted.saveFeatures } : {}),
+          },
+          normalizedPreview,
+          resolveOpts,
+        );
+      }
+      else {
+        canonicalPreview = target.actor.resolveDamageDefenses(scaledPreview, resolveOpts);
+      }
       const targetReduction = target.reduction.manual || 0;
       const generalReduction = this.reduction || 0;
       const manualDelta = targetReduction + generalReduction;
@@ -1140,6 +1288,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       target.reduction.individual = targetReduction;
       target.reduction.manualDelta = manualDelta;
       target.reduction.canonicalPreview = canonicalPreview;
+      target.amplification.total = Math.max(0, canonicalPreview.totalDamage - scaledInputTotal);
       target.value = Math.max(0, canonicalPreview.totalDamage - manualDelta);
       target.total = target.value;
       target.reduction.total = Math.max(0, scaledInputTotal - target.value);
@@ -1169,14 +1318,13 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     target.reduction.energy = energyReduction;
     target.reduction.total += energyReduction;
 
-    // Hardness
+    // Hardness (CRB p. 173 / RE-019: applies to ALL damage types including untyped!)
     if (target.hardness.active) {
       const hardness = target.hardness;
       hardness.available = hardness.total = hardness.effective || 0;
       hardness.reduced = 0;
 
       for (const instance of target.instances) {
-        if (instance.isUntyped) continue;
         const reduction = this._applyReduction(target, instance, hardness);
         hardness.reduced += reduction;
         if (hardness.available <= 0) break;
@@ -1194,7 +1342,6 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       const gr = { available: generalReduction, total: generalReduction, reduced: 0 };
 
       for (const instance of target.instances) {
-        if (instance.isUntyped) continue;
         tr.reduced += this._applyReduction(target, instance, tr);
         gr.reduced += this._applyReduction(target, instance, gr);
       }
@@ -1294,6 +1441,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   _getTargetDamageOptions(target) {
     const useCanonicalSinglePass = typeof target.actor?.resolveDamageDefenses === "function";
     const manualReductionDelta = (target.reduction.manual || 0) + (this.reduction || 0);
+    const hasManualOverrides = Boolean(useCanonicalSinglePass && !this.isHealing && target._hasManualDefenseOverrides);
+    const rawTotal = Math.max(0, Math.max(0, this.value) + (this.bonus || 0));
     const sourceInstances = (useCanonicalSinglePass && Array.isArray(target._rawPreDefenseInstances))
       ? target._rawPreDefenseInstances
       : target.instances;
@@ -1301,10 +1450,15 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     const options = {
       ...this.damageOptions, // Spread damage options in, allowing modules to extend the options and slip in extra data
       ...this.extraOptions, // Additional options that might otherwise be lost
-      reduction: useCanonicalSinglePass ? manualReductionDelta : (target.reduction.total || 0),
+      reduction: hasManualOverrides
+        ? Math.max(0, rawTotal - (target.value ?? 0))
+        : (useCanonicalSinglePass ? manualReductionDelta : (target.reduction.total || 0)),
       manualReductionDelta,
-      ratio: target.ratio ?? 1,
-      ...(this.isHealing ? { resolveDefenses: false } : {}),
+      ratio: hasManualOverrides ? 1 : (target.ratio ?? 1),
+      ...(hasManualOverrides && (target.value ?? 0) > rawTotal ? { amplification: (target.value ?? 0) - rawTotal } : {}),
+      ...(hasManualOverrides
+        ? { resolveDefenses: false, _defensesResolved: true, defenseBreakdown: target.reduction.canonicalPreview }
+        : (this.isHealing ? { resolveDefenses: false } : {})),
       instances: sourceInstances.map((i) => {
         const cloned = pf1.utils.deepClone(i);
         const DamagePartModel = pf1?.models?.action?.DamagePartModel;

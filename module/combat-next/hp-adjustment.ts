@@ -51,10 +51,13 @@ export interface HpAdjustmentActorSnapshot {
   readonly hpCurrent: number;
   readonly hpMax: number;
   readonly hpTemp: number;
+  /** Optional active Temp HP breakdown by source tag (CRB pp. 190, 208: same source replaces with max; distinct sources stack). */
+  readonly tempHpSources?: Readonly<Record<string, number>>;
   readonly hpNonlethal: number;
   readonly isBleeding?: boolean;
   readonly bleedAmount?: number;
   readonly dualHeal?: boolean;
+  /** Full PF1e target defenses (`dr`, `energyResistance`, `incorporeal`, `swarmSize`, `regeneration`, `isUndead`, `creatureTypes`, etc.). */
   readonly defenses?: TargetDefenseProfile;
 }
 
@@ -64,12 +67,22 @@ export interface HpAdjustmentInput {
   readonly damageType?: string;
   readonly traits?: readonly string[];
   readonly isActualAdamantine?: boolean;
+  readonly isMagical?: boolean;
+  readonly isSpell?: boolean;
+  readonly isSpellOrSupernatural?: boolean;
+  readonly isWeaponAttack?: boolean;
+  readonly isAreaEffect?: boolean;
+  readonly isChannelEnergy?: boolean;
   /** Default `true` for `"damage"` and `false` for `"nonlethal"`. */
   readonly resolveDefenses?: boolean;
   /** Default `true` for `"heal"` (CRB p. 566: magical healing stops HP bleed). */
   readonly isMagicalHealing?: boolean;
   /** Defaults to `snapshot.dualHeal ?? true`. */
   readonly dualHeal?: boolean;
+  /** Optional source tag for Temp HP stacking (same source takes max; distinct source stacks). */
+  readonly sourceTag?: string;
+  /** Explicit Temp HP stacking mode when `tempHpSources` is not tracked. */
+  readonly tempHpStacking?: "same-source-replace" | "different-source-stack";
   readonly reason?: string;
 }
 
@@ -95,6 +108,8 @@ export interface HpAdjustmentPreview {
   readonly nonlethalTransition: NonlethalThresholdEvaluation;
   readonly bleedCleared: boolean;
   readonly tempHpReplaced: boolean;
+  readonly healedAmount?: number;
+  readonly healedUndead?: boolean;
   readonly damageType: string;
   readonly reason: string;
 }
@@ -147,7 +162,7 @@ export function previewTrackedHpAdjustment(
       after: before,
       tempConsumed: 0,
       nonlethalOverflowLethal: 0,
-      nonlethalTransition: evaluateNonlethalThresholds(curHp, curNonlethal),
+      nonlethalTransition: evaluateNonlethalThresholds(curHp + curTemp, curNonlethal),
       bleedCleared: false,
       tempHpReplaced: false,
       damageType,
@@ -157,33 +172,47 @@ export function previewTrackedHpAdjustment(
 
   const rawAmount = Math.floor(input.amount);
   const hasBleed = Boolean(snapshot.isBleeding || (snapshot.bleedAmount ?? 0) > 0);
+  const buildDefenseAttack = () => ({
+    parts: [{ amount: rawAmount, damageType }],
+    ...(input.traits && input.traits.length > 0 ? { traits: input.traits } : {}),
+    ...(input.isActualAdamantine ? { isActualAdamantine: true } : {}),
+    ...(typeof input.isMagical === "boolean" ? { isMagical: input.isMagical } : {}),
+    ...(typeof input.isSpell === "boolean" ? { isSpell: input.isSpell } : {}),
+    ...(typeof input.isSpellOrSupernatural === "boolean" ? { isSpellOrSupernatural: input.isSpellOrSupernatural } : {}),
+    ...(typeof input.isWeaponAttack === "boolean" ? { isWeaponAttack: input.isWeaponAttack } : {}),
+    ...(typeof input.isAreaEffect === "boolean" ? { isAreaEffect: input.isAreaEffect } : {}),
+    ...(typeof input.isChannelEnergy === "boolean" ? { isChannelEnergy: input.isChannelEnergy } : {}),
+  });
 
   if (mode === "damage") {
     let effectiveAmount = rawAmount;
     let defenseReduction = 0;
     let defenseSummary: string | null = null;
+    let healedAmount = 0;
+    let healedUndead = false;
 
     if (input.resolveDefenses !== false && snapshot.defenses) {
-      const resolved = resolveDamage(
-        {
-          parts: [{ amount: rawAmount, damageType }],
-          ...(input.traits && input.traits.length > 0 ? { traits: input.traits } : {}),
-          ...(input.isActualAdamantine ? { isActualAdamantine: true } : {}),
-        },
-        snapshot.defenses,
-      );
+      const resolved = resolveDamage(buildDefenseAttack(), snapshot.defenses);
       effectiveAmount = Math.max(0, Math.floor(resolved.finalHpDamage));
+      healedAmount = Math.max(0, Math.floor(resolved.healedAmount ?? 0));
+      healedUndead = Boolean(resolved.healedUndead);
       defenseReduction = rawAmount - effectiveAmount;
-      if (defenseReduction > 0) {
+      if (healedAmount > 0) {
+        defenseSummary = healedUndead
+          ? `Negative energy healed undead (+${healedAmount} HP)`
+          : `Negative energy healed target (+${healedAmount} HP)`;
+      } else if (defenseReduction > 0) {
         defenseSummary = `Defenses absorbed ${defenseReduction} (${rawAmount} -> ${effectiveAmount})`;
       } else if (defenseReduction < 0) {
         defenseSummary = `Vulnerability amplified by +${Math.abs(defenseReduction)} (${rawAmount} -> ${effectiveAmount})`;
       }
     }
 
-    const tempConsumed = Math.min(curTemp, effectiveAmount);
+    const tempConsumed = healedAmount > 0 ? 0 : Math.min(curTemp, effectiveAmount);
     const afterTemp = curTemp - tempConsumed;
-    const afterHp = curHp - (effectiveAmount - tempConsumed);
+    const afterHp = healedAmount > 0
+      ? Math.min(maxHp, curHp + healedAmount)
+      : curHp - (effectiveAmount - tempConsumed);
     const after: HpStateValues = Object.freeze({
       hp: afterHp,
       max: maxHp,
@@ -203,9 +232,10 @@ export function previewTrackedHpAdjustment(
       after,
       tempConsumed,
       nonlethalOverflowLethal: 0,
-      nonlethalTransition: evaluateNonlethalThresholds(afterHp, curNonlethal),
+      nonlethalTransition: evaluateNonlethalThresholds(afterHp + afterTemp, curNonlethal),
       bleedCleared: false,
       tempHpReplaced: false,
+      ...(healedAmount > 0 ? { healedAmount, healedUndead } : {}),
       damageType,
       reason,
     });
@@ -238,7 +268,7 @@ export function previewTrackedHpAdjustment(
       after,
       tempConsumed: 0,
       nonlethalOverflowLethal: 0,
-      nonlethalTransition: evaluateNonlethalThresholds(afterHp, afterNonlethal),
+      nonlethalTransition: evaluateNonlethalThresholds(afterHp + curTemp, afterNonlethal),
       bleedCleared,
       tempHpReplaced: false,
       damageType: "healing",
@@ -250,28 +280,34 @@ export function previewTrackedHpAdjustment(
     let effectiveAmount = rawAmount;
     let defenseReduction = 0;
     let defenseSummary: string | null = null;
+    let healedAmount = 0;
+    let healedUndead = false;
 
     if (input.resolveDefenses === true && snapshot.defenses) {
-      const resolved = resolveDamage(
-        {
-          parts: [{ amount: rawAmount, damageType }],
-          ...(input.traits && input.traits.length > 0 ? { traits: input.traits } : {}),
-        },
-        snapshot.defenses,
-      );
+      const resolved = resolveDamage(buildDefenseAttack(), snapshot.defenses);
       effectiveAmount = Math.max(0, Math.floor(resolved.finalHpDamage));
+      healedAmount = Math.max(0, Math.floor(resolved.healedAmount ?? 0));
+      healedUndead = Boolean(resolved.healedUndead);
       defenseReduction = rawAmount - effectiveAmount;
-      if (defenseReduction > 0) {
+      if (healedAmount > 0) {
+        defenseSummary = healedUndead
+          ? `Negative energy healed undead (+${healedAmount} HP)`
+          : `Negative energy healed target (+${healedAmount} HP)`;
+      } else if (defenseReduction > 0) {
         defenseSummary = `Defenses absorbed ${defenseReduction} (${rawAmount} -> ${effectiveAmount})`;
+      } else if (defenseReduction < 0) {
+        defenseSummary = `Vulnerability amplified by +${Math.abs(defenseReduction)} (${rawAmount} -> ${effectiveAmount})`;
       }
     }
 
     const nonlethalRoom = Math.max(0, maxHp - curNonlethal);
-    const appliedNonlethal = Math.min(nonlethalRoom, effectiveAmount);
-    const overflowLethal = Math.max(0, effectiveAmount - appliedNonlethal);
+    const appliedNonlethal = healedAmount > 0 ? 0 : Math.min(nonlethalRoom, effectiveAmount);
+    const overflowLethal = healedAmount > 0 ? 0 : Math.max(0, effectiveAmount - appliedNonlethal);
     const tempConsumed = Math.min(curTemp, overflowLethal);
     const afterTemp = curTemp - tempConsumed;
-    const afterHp = curHp - (overflowLethal - tempConsumed);
+    const afterHp = healedAmount > 0
+      ? Math.min(maxHp, curHp + healedAmount)
+      : curHp - (overflowLethal - tempConsumed);
     const afterNonlethal = curNonlethal + appliedNonlethal;
 
     const after: HpStateValues = Object.freeze({
@@ -293,17 +329,44 @@ export function previewTrackedHpAdjustment(
       after,
       tempConsumed,
       nonlethalOverflowLethal: overflowLethal,
-      nonlethalTransition: evaluateNonlethalThresholds(afterHp, afterNonlethal),
+      nonlethalTransition: evaluateNonlethalThresholds(afterHp + afterTemp, afterNonlethal),
       bleedCleared: false,
       tempHpReplaced: false,
+      ...(healedAmount > 0 ? { healedAmount, healedUndead } : {}),
       damageType: "nonlethal",
       reason,
     });
   }
 
-  // mode === "temp-hp" (CRB p. 190: temporary HP from overlapping sources does NOT stack — keep higher)
-  const afterTemp = Math.max(curTemp, rawAmount);
-  const tempHpReplaced = rawAmount > curTemp;
+  // mode === "temp-hp" (CRB pp. 190, 208: same source takes max; distinct sources stack)
+  let afterTemp: number;
+  let tempHpReplaced: boolean;
+  const normalizedTag = typeof input.sourceTag === "string" ? input.sourceTag.trim().toLowerCase() : "";
+  if (input.tempHpStacking === "different-source-stack") {
+    afterTemp = curTemp + rawAmount;
+    tempHpReplaced = rawAmount > 0;
+  } else if (normalizedTag && snapshot.tempHpSources) {
+    let existingForTag: number | undefined;
+    for (const [k, v] of Object.entries(snapshot.tempHpSources)) {
+      if (k.trim().toLowerCase() === normalizedTag) {
+        existingForTag = Math.max(0, toSafeInt(v, 0));
+        break;
+      }
+    }
+    if (existingForTag !== undefined) {
+      // Same source: keep higher value (CRB p. 208, e.g., False Life + False Life)
+      const delta = Math.max(0, rawAmount - existingForTag);
+      afterTemp = curTemp + delta;
+      tempHpReplaced = delta > 0;
+    } else {
+      // Distinct source: stacks cleanly (e.g., Aid + False Life)
+      afterTemp = curTemp + rawAmount;
+      tempHpReplaced = rawAmount > 0;
+    }
+  } else {
+    afterTemp = Math.max(curTemp, rawAmount);
+    tempHpReplaced = rawAmount > curTemp;
+  }
   const after: HpStateValues = Object.freeze({
     hp: curHp,
     max: maxHp,
@@ -323,7 +386,7 @@ export function previewTrackedHpAdjustment(
     after,
     tempConsumed: 0,
     nonlethalOverflowLethal: 0,
-    nonlethalTransition: evaluateNonlethalThresholds(curHp, curNonlethal),
+    nonlethalTransition: evaluateNonlethalThresholds(curHp + afterTemp, curNonlethal),
     bleedCleared: false,
     tempHpReplaced,
     damageType: "temp-hp",
@@ -356,14 +419,21 @@ export function formatTrackedHpAuditCard(
     ? (snapshot.publicName ?? "Target")
     : snapshot.name;
 
+  const nonlethalHealed = Math.max(0, preview.before.nonlethal - preview.after.nonlethal);
   const modeVerb = preview.mode === "damage"
-    ? `Took ${preview.effectiveAmount} ${preview.damageType !== "untyped" ? `${preview.damageType} ` : ""}damage`
+    ? ((preview.healedAmount ?? 0) > 0
+      ? `Healed +${preview.healedAmount} HP (negative energy)`
+      : `Took ${preview.effectiveAmount} ${preview.damageType !== "untyped" ? `${preview.damageType} ` : ""}damage`)
     : preview.mode === "heal"
-      ? `Healed +${preview.effectiveAmount} HP`
+      ? (preview.effectiveAmount === 0 && nonlethalHealed > 0
+        ? `Healed ${nonlethalHealed} nonlethal damage`
+        : `Healed +${preview.effectiveAmount} HP`)
       : preview.mode === "nonlethal"
         ? `Took ${preview.effectiveAmount} nonlethal damage`
         : preview.tempHpReplaced
-          ? `Gained ${preview.after.temp} Temp HP`
+          ? (preview.before.temp > 0 && preview.after.temp === preview.before.temp + preview.rawAmount
+            ? `Gained +${preview.rawAmount} Temp HP (total ${preview.after.temp})`
+            : `Gained ${preview.after.temp} Temp HP`)
           : `Kept existing ${preview.after.temp} Temp HP (higher than ${preview.rawAmount})`;
 
   const lines: string[] = [];

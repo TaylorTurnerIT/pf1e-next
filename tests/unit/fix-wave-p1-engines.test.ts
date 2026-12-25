@@ -455,12 +455,13 @@ describe("Fix Wave: P0 Privacy, P1 Shadow/Incorporeal/EitR, P2 isBroken Deprecat
       expect(buildTargetCombatProfileFromToken({ id: "t1", name: "Knight", actor: actorIntact })?.armorAcBonus).toBe(7);
 
       // Damaged below half HP: system.broken === false, system.isBroken === true
+      // CRB p. 566: broken armor halves AC (floor(7 / 2) = 3), including Ghost Touch AC!
       const damaged = makeArmorItem(false, true);
       const actorDamaged = { ...actorIntact, items: [damaged] };
       const metaDamaged = extractPipelineItemMetadata(damaged, actorDamaged as unknown as FoundryLikeActorContext);
       expect(metaDamaged.equippedArmor?.isBroken).toBe(true);
-      expect(extractActorDefenses(actorDamaged).ghostTouchArmorBonus).toBe(0);
-      expect(buildTargetCombatProfileFromToken({ id: "t2", name: "Knight", actor: actorDamaged })?.armorAcBonus).toBe(0);
+      expect(extractActorDefenses(actorDamaged).ghostTouchArmorBonus).toBe(3);
+      expect(buildTargetCombatProfileFromToken({ id: "t2", name: "Knight", actor: actorDamaged })?.armorAcBonus).toBe(3);
 
       // Legacy mock without system.broken/system.isBroken/item.broken still falls back to item.isBroken
       const legacyBroken = {

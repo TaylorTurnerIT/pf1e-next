@@ -451,7 +451,7 @@ describe("Content Wave C3 (Part 4) — Live Armor & Shield Defenses and Equipmen
   });
 
   describe("Unequipped, broken, and disabled armor safety + zero prose scraping", () => {
-    it("grants 0 DR, 0% Fortification, 0 ER, 0 SR, and 0 Ghost Touch AC for unequipped/broken/disabled gear", () => {
+    it("grants 0 for unequipped/disabled gear while broken equipped armor halves Ghost Touch AC and retains DR/Fort/ER/SR (CRB p. 566)", () => {
       const actor = {
         id: "a-unsafe",
         name: "Pack Mule",
@@ -464,18 +464,6 @@ describe("Content Wave C3 (Part 4) — Live Armor & Shield Defenses and Equipmen
               subType: "armor",
               equipmentSubtype: "heavyArmor",
               equipped: false,
-              armor: { value: 9, enh: 1, material: { normal: { value: "adamantine" } } },
-            },
-          },
-          {
-            id: "arm-broken",
-            name: "+1 Adamantine Heavy Fortification Ghost Touch Full Plate of Invulnerability, Greater Cold Resistance, Spell Resistance 17",
-            type: "equipment",
-            system: {
-              subType: "armor",
-              equipmentSubtype: "heavyArmor",
-              equipped: true,
-              broken: true,
               armor: { value: 9, enh: 1, material: { normal: { value: "adamantine" } } },
             },
           },
@@ -511,6 +499,33 @@ describe("Content Wave C3 (Part 4) — Live Armor & Shield Defenses and Equipmen
       expect(profile.fortificationPercent).toBeUndefined();
       expect(profile.ghostTouchArmorBonus).toBe(0);
       expect(profile.sr).toBe(0);
+
+      // CRB p. 566: Broken equipped armor halves AC (including Ghost Touch AC: floor(10/2)=5)
+      // while retaining Adamantine DR, Fortification, ER, and SR!
+      const brokenActor = {
+        id: "a-broken-raw",
+        name: "Battered Knight",
+        items: [
+          {
+            id: "arm-broken",
+            name: "+1 Adamantine Heavy Fortification Ghost Touch Full Plate of Invulnerability, Greater Cold Resistance, Spell Resistance 17",
+            type: "equipment",
+            system: {
+              subType: "armor",
+              equipmentSubtype: "heavyArmor",
+              equipped: true,
+              broken: true,
+              armor: { value: 9, enh: 1, material: { normal: { value: "adamantine" } } },
+            },
+          },
+        ],
+      };
+      const brokenDefs = extractActorDefenses(brokenActor);
+      expect(brokenDefs.dr.some((d) => d.value === 3 && d.bypassLogic === "none")).toBe(true);
+      expect(brokenDefs.fortificationPercent).toBe(75);
+      expect(brokenDefs.energyResistance).toContainEqual(expect.objectContaining({ energyType: "cold", value: 30 }));
+      expect(brokenDefs.sr).toBe(17);
+      expect(brokenDefs.ghostTouchArmorBonus).toBe(5);
     });
 
     it("ignores free-form prose in description and respects explicit flag/material overrides", () => {
@@ -863,13 +878,15 @@ describe("Content Wave C3 (Part 4) — Live Armor & Shield Defenses and Equipmen
           },
         ],
       });
-      // Still heavy armor for Evasion/Stalwart, but grants 0 defensive enchantments/DR!
+      // CRB p. 566: Broken equipped heavy armor restricts Evasion/Stalwart, halves Ghost Touch AC (10 -> 5),
+      // and retains Adamantine DR 3/—, Heavy Fortification 75%, Improved Fire ER 20, and SR 17!
       expect(defs.saveFeatures.armorCategory).toBe("heavy");
-      expect(defs.dr).toHaveLength(0);
-      expect(defs.fortificationPercent).toBe(0);
-      expect(defs.energyResistance).toHaveLength(0);
-      expect(defs.sr).toBe(0);
-      expect(defs.ghostTouchArmorBonus).toBe(0);
+      expect(defs.dr).toHaveLength(1);
+      expect(defs.dr[0]?.value).toBe(3);
+      expect(defs.fortificationPercent).toBe(75);
+      expect(defs.energyResistance).toContainEqual(expect.objectContaining({ energyType: "fire", value: 20 }));
+      expect(defs.sr).toBe(17);
+      expect(defs.ghostTouchArmorBonus).toBe(5);
 
       // Bare SR in parenthesized and comma-delimited forms + max across multiple SR tokens.
       const srParen = extractArmorEnchantmentsAndMaterial({

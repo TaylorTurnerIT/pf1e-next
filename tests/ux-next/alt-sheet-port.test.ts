@@ -3080,12 +3080,14 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
     (globalThis as Record<string, unknown>).foundry = { applications: { handlebars: { renderTemplate: vi.fn(async () => "<article/>") } } };
     (globalThis as Record<string, unknown>).Roll = class { total = 10; async evaluate() { return this; } };
     try {
-      // 1 Cold Iron + 1 Steel arrow in Clustered Shots must NOT bypass DR 10/coldIron on Engine or Apply!
+      // 1 Cold Iron (8 dmg) + 1 Steel (8 dmg) arrow in Clustered Shots vs DR 10/coldIron:
+      // Cold Iron arrow bypasses DR (8 dmg); Steel arrow is blocked by DR 10 (0 dmg) -> 8 on BOTH Engine and Apply!
       const bowMix = buildPipelineBundleFromActor(ranger, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-bow")!;
       const sitMix = evaluateLiveTacticalSituation({ actor: ranger, strike: bowMix, canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokRng], placeables: [tokRng, tokFey] } }, userObj: { targets: new Set([tokFey]), isGM: true } });
       const mixRes = await executeStrikeAttackRoll({ actor: ranger, strike: bowMix, mode: "full", tactical: sitMix, formState: buildDefaultAttackFormState(sitMix, bowMix, ranger, new Set()), isGM: true, gmPrivacyMode: false });
       const mixRaw = mixRes.resolution!.clusteredDamage!.totalRawDamage;
-      expect(mixRes.resolution!.clusteredDamage!.finalHpDamage).toBe(Math.max(0, mixRaw - 10));
+      expect(mixRaw).toBe(16);
+      expect(mixRes.resolution!.clusteredDamage!.finalHpDamage).toBe(8);
       const mixInsts = storedMsgs.at(-1)!.flags["pf1-next"].rawDamageInstancesByAttack.clustered;
       expect(resolveIncomingDamage({ dr: [{ value: 10, bypassLogic: "or", bypassTraits: ["coldIron"], poolMax: null, sourceLabel: "DR" }], energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 0 }, mixInsts).totalDamage).toBe(mixRes.resolution!.clusteredDamage!.finalHpDamage);
 
@@ -3366,12 +3368,12 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
     try {
       const sit = evaluateLiveTacticalSituation({ actor: archer, strike: bowStrike, canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokArch], placeables: [tokArch, tokFoe] } }, userObj: { targets: new Set([tokFoe]), isGM: true } });
       const res = await executeStrikeAttackRoll({ actor: archer, strike: bowStrike, mode: "full", tactical: sit, formState: buildDefaultAttackFormState(sit, bowStrike, archer, new Set()), isGM: true, gmPrivacyMode: false });
-      // Raw 9 + 8 = 17, minus DR 10/magic = 7 on BOTH Engine and Apply!
+      // Raw 9 (+1 magic arrow bypasses DR 10/magic) + 8 (mundane arrow blocked to 0) = 9 on BOTH Engine and Apply!
       expect(res.resolution!.clusteredDamage!.totalRawDamage).toBe(17);
-      expect(res.resolution!.clusteredDamage!.finalHpDamage).toBe(7);
+      expect(res.resolution!.clusteredDamage!.finalHpDamage).toBe(9);
       const insts = storedMsgs[0]!.flags["pf1-next"].rawDamageInstancesByAttack.clustered;
       const drMagic = { dr: [{ value: 10, bypassLogic: "or" as const, bypassTraits: ["magic"], poolMax: null, sourceLabel: "DR" }], energyResistance: new Map<string, number>(), damageImmunities: new Set<string>(), conditionImmunities: new Set<string>(), vulnerabilities: new Set<string>(), hardness: 0 };
-      expect(resolveIncomingDamage(drMagic, insts).totalDamage).toBe(7);
+      expect(resolveIncomingDamage(drMagic, insts).totalDamage).toBe(9);
     } finally {
       (globalThis as Record<string, unknown>).ui = origUi;
       (globalThis as Record<string, unknown>).ChatMessage = origChat;

@@ -351,8 +351,9 @@ describe("Wave C4 — Live Tactical Bridge Wiring", () => {
           system: { attributes: { ac: { normal: { total: 12, armorBonus: 9, shieldBonus: 2 }, touch: { total: 12 }, flatFooted: { total: 12 } } } },
         }),
       )!;
-      // Broken equipped armor blocks ac.normal.armorBonus fallback; unequipped shield falls back only when no shield equipped
-      expect(ignoredProf.armorAcBonus).toBe(0);
+      // CRB p. 566: Broken equipped armor halves AC (floor((9+2)/2) = 5) and blocks ac.normal fallback;
+      // unequipped shield falls back only when no shield equipped.
+      expect(ignoredProf.armorAcBonus).toBe(5);
       expect(ignoredProf.shieldAcBonus).toBe(2);
 
       // P3-03: Disabled or isActive:false equipped armor/shield MUST also block ac.normal fallback

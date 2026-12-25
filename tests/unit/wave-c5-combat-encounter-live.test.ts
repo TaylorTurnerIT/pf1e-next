@@ -791,7 +791,11 @@ describe("Wave C5 Stage-2 — Live target-defense-adapter Swarm & Regeneration e
     ).toEqual({ amount: 10, suppressedBy: ["epic"] });
     expect(
       extractActorDefenses({ system: { traits: { regen: "5 (bludgeoning and good)" } } }).regeneration,
-    ).toEqual({ amount: 5, suppressedBy: ["bludgeoning", "good"] });
+    ).toEqual({
+      amount: 5,
+      suppressedBy: ["bludgeoning", "good"],
+      suppressedByGroups: [["bludgeoning", "good"]],
+    });
     expect(
       extractActorDefenses({ system: { traits: { regen: "5" } } }).regeneration,
     ).toEqual({ amount: 5, suppressedBy: [] });

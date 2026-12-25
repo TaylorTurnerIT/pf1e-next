@@ -137,12 +137,22 @@ export interface TargetDefenseProfile {
   readonly saveFeatures?: SaveDefenseFeatures;
   /** True when target is an undead creature (negative energy heals instead of damaging; Bestiary p. 316). */
   readonly isUndead?: boolean;
-  /** Optional creature type list (e.g., ["undead"]); triggers undead polarity when it includes "undead". */
+  /** True when a living target has Negative Energy Affinity (e.g., Dhampir; healed by negative energy, harmed by positive). */
+  readonly negativeEnergyAffinity?: boolean;
+  /** True when target is a construct immune to positive/negative energy polarity effects (CegarHardening.lean:626). */
+  readonly isConstruct?: boolean;
+  /** Explicit construct energy immunity flag (CegarHardening.lean:626). */
+  readonly constructImmune?: boolean;
+  /** Optional creature type list (e.g., ["undead"]); triggers undead/construct polarity when it includes "undead"/"construct". */
   readonly creatureTypes?: readonly string[];
   /** PF1e Swarm subtype size (Bestiary p. 315): Fine/Diminutive immune to weapon damage, Tiny halves, all +50% AoE and immune to crit/precision. */
   readonly swarmSize?: "fine" | "diminutive" | "tiny" | null;
-  /** PF1e Regeneration (Bestiary p. 303): suppressed when taking > 0 post-mitigation damage matching `suppressedBy`. */
-  readonly regeneration?: { readonly amount: number; readonly suppressedBy: readonly string[] } | null;
+  /** PF1e Regeneration (Bestiary p. 303): suppressed when taking > 0 post-mitigation damage matching `suppressedBy` (or any conjunction in `suppressedByGroups`). */
+  readonly regeneration?: {
+    readonly amount: number;
+    readonly suppressedBy: readonly string[];
+    readonly suppressedByGroups?: readonly (readonly string[])[];
+  } | null;
 }
 
 export interface DamagePart {
@@ -186,12 +196,22 @@ export interface IncomingDamageAttack {
   readonly isActualAdamantine?: boolean;
   readonly isNaturalAttack?: boolean;
   /**
-   * Attacker's own DR bypass traits (Bestiary UMR: creature with DR/magic makes natural attacks
-   * that count as magic; similarly for alignment/epic DR). Fixes RE-008 line 510 string bug.
+   * Attacker's own DR bypass traits (Bestiary UMR p. 299: creature with DR/magic or DR/epic
+   * makes natural attacks that count as magic or epic ONLY; alignment bypass comes strictly
+   * from `attackerAlignmentSubtypes`).
    */
   readonly attackerDrTraits?: readonly string[];
+  /**
+   * Attacker's creature alignment subtypes (Bestiary pp. 307-309: chaotic, evil, good, lawful).
+   * Applies to BOTH natural attacks AND wielded weapons for overcoming DR.
+   */
+  readonly attackerAlignmentSubtypes?: readonly string[];
   readonly isMagical?: boolean;
+  /** True when attack is a spell or spell-like ability (exempt from DR unless `ignoresDR: false`). */
+  readonly isSpell?: boolean;
   readonly isSpellOrSupernatural?: boolean;
+  /** True when positive/negative energy originates from Channel Energy (100% vs incorporeal; Bestiary p. 301). */
+  readonly isChannelEnergy?: boolean;
   readonly isRanged?: boolean;
   readonly ignoresDR?: boolean;
   readonly ignoresHardness?: boolean;
@@ -212,6 +232,7 @@ export interface DamagePartResolution {
   readonly afterResistance: number;
   readonly afterVulnerability: number;
   readonly afterIncorporeal: number;
+  readonly afterSwarmWeapon?: number;
   readonly afterDR: number;
   readonly afterHardness: number;
   readonly finalDamage: number;
@@ -258,31 +279,44 @@ export interface DamageResolutionResult {
   readonly poolUpdates: readonly PoolUpdate[];
 }
 
-/**
- * Computes effective DR bypass traits from explicit traits, weapon enhancement bonus,
- * and natural-attack DR inheritance (CRB p. 562; Bestiary UMR; RE-008 fix).
- */
-export function computeEffectiveBypassTraits(attack: IncomingDamageAttack): Set<string> {
-  const traits = new Set<string>();
+const ALIGNMENT_SUBTYPE_TRAITS = new Set<string>(["good", "evil", "lawful", "chaotic"]);
+const NATURAL_DR_INHERITABLE_TRAITS = new Set<string>(["magic", "epic"]);
 
-  for (const raw of attack.traits ?? []) {
-    traits.add(normalizeDamageTrait(raw));
+function safeFiniteNonNegInt(raw: number | undefined | null): number {
+  return typeof raw === "number" && Number.isFinite(raw) ? Math.max(0, Math.floor(raw)) : 0;
+}
+
+function getPartExplicitTraits(part: DamagePart, attack: IncomingDamageAttack): string[] {
+  const base = part.partTraits !== undefined ? part.partTraits : (attack.traits ?? []);
+  const extra = part.traits ?? [];
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const raw of [...base, ...extra]) {
+    const norm = normalizeDamageTrait(raw);
+    if (norm && !seen.has(norm)) {
+      seen.add(norm);
+      out.push(norm);
+    }
+  }
+  return out;
+}
+
+function addSharedAttackBypassTraits(
+  traits: Set<string>,
+  attack: IncomingDamageAttack,
+  part?: DamagePart,
+): void {
+  const explicitTraits = part ? getPartExplicitTraits(part, attack) : (attack.traits ?? []).map(normalizeDamageTrait);
+  for (const norm of explicitTraits) {
+    if (norm) traits.add(norm);
   }
   if (attack.isActualAdamantine) {
     traits.add("adamantine");
   }
 
-  for (const part of attack.parts) {
-    const dt = normalizeDamageTrait(part.damageType);
-    if (PHYSICAL_DAMAGE_TYPES.has(dt) || dt === "force") {
-      traits.add(dt);
-    }
-    for (const sec of part.secondaryDamageTypes ?? []) {
-      traits.add(normalizeDamageTrait(sec));
-    }
-  }
-
-  const enh = Math.floor(attack.enhancementBonus ?? 0);
+  const enh = typeof attack.enhancementBonus === "number" && Number.isFinite(attack.enhancementBonus)
+    ? Math.floor(attack.enhancementBonus)
+    : 0;
   if (enh >= 1) {
     traits.add("magic");
   }
@@ -303,18 +337,112 @@ export function computeEffectiveBypassTraits(attack: IncomingDamageAttack): Set<
     traits.add("epic");
   }
 
-  if (attack.isMagical || attack.isSpellOrSupernatural) {
+  const partMagicalFlag = part?.partMagical;
+  const countsAsMagic =
+    partMagicalFlag === true ||
+    (partMagicalFlag !== false && (Boolean(attack.isMagical) || Boolean(attack.isSpell) || Boolean(attack.isSpellOrSupernatural)));
+  if (countsAsMagic) {
     traits.add("magic");
   }
 
-  // RE-008 fix: Bestiary UMR natural-attack DR bypass inheritance using plain string traits.
+  // Bestiary p. 299: DR/magic and DR/epic grant natural-attack bypass ONLY (never alignment!).
   if (attack.isNaturalAttack && attack.attackerDrTraits) {
-    const inheritable = new Set<string>(["magic", "good", "evil", "lawful", "chaotic", "epic"]);
     for (const raw of attack.attackerDrTraits) {
       const norm = normalizeDamageTrait(raw);
-      if (inheritable.has(norm)) {
+      if (NATURAL_DR_INHERITABLE_TRAITS.has(norm)) {
         traits.add(norm);
       }
+    }
+  }
+
+  // Bestiary pp. 307-309: Alignment subtypes apply to BOTH natural attacks AND wielded weapons.
+  const isPureNonWeaponSpell =
+    attack.isSpell === true && attack.isWeaponAttack !== true && attack.isNaturalAttack !== true;
+  if (!isPureNonWeaponSpell && attack.attackerAlignmentSubtypes) {
+    for (const raw of attack.attackerAlignmentSubtypes) {
+      const norm = normalizeDamageTrait(raw);
+      if (ALIGNMENT_SUBTYPE_TRAITS.has(norm)) {
+        traits.add(norm);
+      }
+    }
+  }
+}
+
+function computePartBypassTraits(
+  part: DamagePart,
+  attack: IncomingDamageAttack,
+  inheritedPhysicalTypes: readonly string[] = [],
+): Set<string> {
+  const traits = new Set<string>();
+  addSharedAttackBypassTraits(traits, attack, part);
+
+  const dt = normalizeDamageTrait(part.damageType);
+  let hasOwnPhysical = false;
+  if (PHYSICAL_DAMAGE_TYPES.has(dt) || dt === "force") {
+    traits.add(dt);
+    if (PHYSICAL_DAMAGE_TYPES.has(dt)) hasOwnPhysical = true;
+  }
+  for (const sec of part.secondaryDamageTypes ?? []) {
+    const normSec = normalizeDamageTrait(sec);
+    if (normSec) {
+      traits.add(normSec);
+      if (PHYSICAL_DAMAGE_TYPES.has(normSec)) hasOwnPhysical = true;
+    }
+  }
+  if (part.isPrecision && !hasOwnPhysical) {
+    for (const phys of inheritedPhysicalTypes) {
+      traits.add(phys);
+    }
+  }
+  return traits;
+}
+
+/**
+ * Computes effective DR bypass traits from explicit traits, weapon enhancement bonus,
+ * natural-attack DR/magic & DR/epic inheritance, and alignment-subtype bypass
+ * (CRB p. 562; Bestiary UMR pp. 299, 307-309; RE-008 fix).
+ *
+ * When multiple physical parts carry distinct damage types or per-part traits (e.g., Clustered Shots
+ * mixing bludgeoning and slashing arrows), only traits common to every physical part are reported
+ * at attack level; `resolveDamage` evaluates DR against each physical part's exact trait group.
+ */
+export function computeEffectiveBypassTraits(attack: IncomingDamageAttack): Set<string> {
+  const traits = new Set<string>();
+  addSharedAttackBypassTraits(traits, attack);
+
+  const nonPrecisionPhysical = attack.parts.filter((p) => isPhysicalPart(p) && !p.isPrecision);
+  const physicalCandidates = nonPrecisionPhysical.length > 0
+    ? nonPrecisionPhysical
+    : attack.parts.filter((p) => isPhysicalPart(p));
+
+  if (physicalCandidates.length === 1) {
+    const only = physicalCandidates[0]!;
+    for (const t of computePartBypassTraits(only, attack)) {
+      traits.add(t);
+    }
+  } else if (physicalCandidates.length > 1) {
+    const perPartSets = physicalCandidates.map((p) => computePartBypassTraits(p, attack));
+    const common = new Set<string>(perPartSets[0]!);
+    for (let i = 1; i < perPartSets.length; i += 1) {
+      for (const t of common) {
+        if (!perPartSets[i]!.has(t)) {
+          common.delete(t);
+        }
+      }
+    }
+    for (const t of common) {
+      traits.add(t);
+    }
+  } else if (attack.parts.length === 1) {
+    const only = attack.parts[0]!;
+    for (const t of getPartExplicitTraits(only, attack)) {
+      traits.add(t);
+    }
+    const dt = normalizeDamageTrait(only.damageType);
+    if (dt === "force") traits.add("force");
+    for (const sec of only.secondaryDamageTypes ?? []) {
+      const normSec = normalizeDamageTrait(sec);
+      if (normSec) traits.add(normSec);
     }
   }
 
@@ -406,7 +534,11 @@ export function resolveSaveDamageMultiplier(
     return { multiplier: 0, triggered: "none" };
   }
   if (save.saveEffect === "partial") {
-    return { multiplier: save.partialMultiplier ?? 0.5, triggered: "none" };
+    const partialMult =
+      typeof save.partialMultiplier === "number" && Number.isFinite(save.partialMultiplier)
+        ? Math.max(0, save.partialMultiplier)
+        : 0.5;
+    return { multiplier: partialMult, triggered: "none" };
   }
   return { multiplier: 0.5, triggered: "none" };
 }
@@ -452,12 +584,15 @@ export function resolveDamage(
 ): DamageResolutionResult {
   const effectiveTraits = computeEffectiveBypassTraits(attack);
   const hasGhostTouch = effectiveTraits.has("ghostTouch");
-  const attackHasForceTrait = (attack.traits ?? []).some((t) => normalizeDamageTrait(t) === "force");
+  const enhBonus = typeof attack.enhancementBonus === "number" && Number.isFinite(attack.enhancementBonus)
+    ? Math.floor(attack.enhancementBonus)
+    : 0;
   const isMagicalAttack =
     effectiveTraits.has("magic") ||
     Boolean(attack.isMagical) ||
+    Boolean(attack.isSpell) ||
     Boolean(attack.isSpellOrSupernatural) ||
-    (attack.enhancementBonus ?? 0) >= 1;
+    enhBonus >= 1;
   const actualAdamantine = partHasActualAdamantine(attack);
 
   const immuneEnergy = new Set<string>((defense.energyImmunity ?? []).map(normalizeDamageTrait));
@@ -472,7 +607,11 @@ export function resolveDamage(
     spec: er,
     id: er.id ?? `er-${idx}-${normalizeDamageTrait(er.energyType)}`,
     energyType: normalizeDamageTrait(er.energyType),
-    remaining: er.poolRemaining ?? null,
+    value: safeFiniteNonNegInt(er.value),
+    remaining:
+      er.poolRemaining !== undefined && er.poolRemaining !== null && Number.isFinite(er.poolRemaining)
+        ? Math.max(0, Math.floor(er.poolRemaining))
+        : null,
     absorbed: 0,
   }));
   const erConstantUsedByType = new Map<string, number>();
@@ -491,6 +630,11 @@ export function resolveDamage(
   const isUndead =
     Boolean(defense.isUndead) ||
     (defense.creatureTypes ?? []).some((t) => t.trim().toLowerCase() === "undead");
+  const hasNegativeEnergyAffinity = Boolean(defense.negativeEnergyAffinity);
+  const isConstructImmune =
+    Boolean(defense.constructImmune) ||
+    Boolean(defense.isConstruct) ||
+    (defense.creatureTypes ?? []).some((t) => t.trim().toLowerCase() === "construct");
 
   interface WorkingPart {
     readonly part: DamagePart;
@@ -498,12 +642,14 @@ export function resolveDamage(
     readonly label: string;
     readonly isPhysicalBucket: boolean;
     readonly rawAmount: number;
+    readonly bypassTraits: Set<string>;
     afterSave: number;
     afterImmunity: number;
     afterObjectHalving: number;
     afterResistance: number;
     afterVulnerability: number;
     afterIncorporeal: number;
+    afterSwarmWeapon: number;
     afterDR: number;
     afterHardness: number;
     notes: string[];
@@ -513,19 +659,53 @@ export function resolveDamage(
 
   const attackHasPhysicalPart = attack.parts.some((p) => isPhysicalPart(p));
   const attackHasEnergyPart = attack.parts.some((p) => isEnergyPart(p));
+  let lastPhysicalTypes: string[] = [];
+  for (const p of attack.parts) {
+    if (isPhysicalPart(p) && !p.isPrecision) {
+      const dt = normalizeDamageTrait(p.damageType);
+      const pts: string[] = [];
+      if (PHYSICAL_DAMAGE_TYPES.has(dt)) pts.push(dt);
+      for (const s of p.secondaryDamageTypes ?? []) {
+        const ns = normalizeDamageTrait(s);
+        if (PHYSICAL_DAMAGE_TYPES.has(ns) && !pts.includes(ns)) pts.push(ns);
+      }
+      if (pts.length > 0) {
+        lastPhysicalTypes = pts;
+        break;
+      }
+    }
+  }
 
   for (let i = 0; i < attack.parts.length; i += 1) {
     const part = attack.parts[i];
     if (!part) continue;
-    const rawAmount = Math.max(0, Math.floor(part.amount));
+    const rawAmount = safeFiniteNonNegInt(part.amount);
     totalRawDamage += rawAmount;
 
     const normType = normalizeDamageTrait(part.damageType);
     const label = part.label ?? `${normType}${part.isPrecision ? " (precision)" : ""}`;
     const notes: string[] = [];
 
-    const partHasGhostTouch = typeof part.partGhostTouch === "boolean" ? part.partGhostTouch : hasGhostTouch;
-    const partIsMagical = typeof part.partMagical === "boolean" ? part.partMagical : isMagicalAttack;
+    if (isPhysicalPart(part) && !part.isPrecision) {
+      const ownPhys: string[] = [];
+      if (PHYSICAL_DAMAGE_TYPES.has(normType)) ownPhys.push(normType);
+      for (const s of part.secondaryDamageTypes ?? []) {
+        const ns = normalizeDamageTrait(s);
+        if (PHYSICAL_DAMAGE_TYPES.has(ns) && !ownPhys.includes(ns)) ownPhys.push(ns);
+      }
+      if (ownPhys.length > 0) lastPhysicalTypes = ownPhys;
+    }
+
+    const partExplicitTraits = getPartExplicitTraits(part, attack);
+    const partBypassTraits = computePartBypassTraits(part, attack, lastPhysicalTypes);
+    const partHasGhostTouch =
+      typeof part.partGhostTouch === "boolean"
+        ? part.partGhostTouch
+        : (partExplicitTraits.includes("ghostTouch") || hasGhostTouch);
+    const partIsMagical =
+      typeof part.partMagical === "boolean"
+        ? part.partMagical
+        : (partExplicitTraits.includes("magic") || isMagicalAttack);
     const targetPrecisionImmune =
       Boolean(defense.immunePrecision)
       || Boolean(swarmSize)
@@ -544,23 +724,51 @@ export function resolveDamage(
       );
     }
 
-    // 1b. Undead negative-energy healing polarity (Bestiary p. 316)
-    if (isUndead && normType === "negative" && current > 0) {
-      healedAmount += current;
-      healedUndead = true;
-      notes.push(`negative energy heals undead (${current})`);
+    // 1b. Construct / Undead / Negative Energy Affinity polarity (Bestiary p. 316; CegarHardening.lean:591-624)
+    if (isConstructImmune && (normType === "positive" || normType === "negative") && current > 0) {
+      notes.push(`construct immune to ${normType} energy`);
       working.push({
         part,
         normType,
         label,
         isPhysicalBucket: false,
         rawAmount,
+        bypassTraits: partBypassTraits,
         afterSave,
         afterImmunity: 0,
         afterObjectHalving: 0,
         afterResistance: 0,
         afterVulnerability: 0,
         afterIncorporeal: 0,
+        afterSwarmWeapon: 0,
+        afterDR: 0,
+        afterHardness: 0,
+        notes,
+      });
+      continue;
+    }
+    if ((isUndead || hasNegativeEnergyAffinity) && normType === "negative" && current > 0) {
+      healedAmount += current;
+      if (isUndead) healedUndead = true;
+      notes.push(
+        isUndead
+          ? `negative energy heals undead (${current})`
+          : `negative energy heals negative-energy-affinity target (${current})`,
+      );
+      working.push({
+        part,
+        normType,
+        label,
+        isPhysicalBucket: false,
+        rawAmount,
+        bypassTraits: partBypassTraits,
+        afterSave,
+        afterImmunity: 0,
+        afterObjectHalving: 0,
+        afterResistance: 0,
+        afterVulnerability: 0,
+        afterIncorporeal: 0,
+        afterSwarmWeapon: 0,
         afterDR: 0,
         afterHardness: 0,
         notes,
@@ -599,12 +807,13 @@ export function resolveDamage(
     }
     const afterImmunity = current;
 
-    // 4. Object halving before Hardness for energy or ranged damage (CRB p. 173)
+    // 4. Object halving before Hardness for energy or ranged weapon damage (CRB p. 173: ranged spells are NOT halved as ranged weapons)
+    const isSpellLike = Boolean(attack.isSpell) || Boolean(attack.isSpellOrSupernatural);
     if (
       defense.isObject &&
       current > 0 &&
       !part.fullDamageToObjects &&
-      (isEnergyPart(part) || Boolean(attack.isRanged))
+      (isEnergyPart(part) || (Boolean(attack.isRanged) && !isSpellLike))
     ) {
       current = Math.floor(current * 0.5);
       notes.push("object halves energy/ranged damage");
@@ -618,7 +827,7 @@ export function resolveDamage(
       // Finite pools like Protection from Energy absorb before constant Energy Resistance (CRB p. 326).
       for (const pool of matchingPools) {
         if (pool.remaining !== null && pool.remaining > 0 && current > 0) {
-          const cap = Math.min(pool.spec.value, pool.remaining);
+          const cap = Math.min(pool.value, pool.remaining);
           const absorb = Math.min(current, cap);
           if (absorb > 0) {
             current -= absorb;
@@ -633,9 +842,9 @@ export function resolveDamage(
       let maxConstResist = 0;
       let constLabel = "";
       for (const pool of matchingPools) {
-        if (pool.remaining === null && pool.spec.value > maxConstResist) {
-          maxConstResist = pool.spec.value;
-          constLabel = pool.spec.sourceLabel ?? `Resist ${normType} ${pool.spec.value}`;
+        if (pool.remaining === null && pool.value > maxConstResist) {
+          maxConstResist = pool.value;
+          constLabel = pool.spec.sourceLabel ?? `Resist ${normType} ${pool.value}`;
         }
       }
       const prevConstUsed = erConstantUsedByType.get(normType) ?? 0;
@@ -676,25 +885,21 @@ export function resolveDamage(
     // 8. Incorporeal halving / non-magical immunity (Bestiary UMR p. 301)
     let afterIncorporeal = current;
     if (defense.incorporeal && current > 0) {
-      const partHasForceTrait =
-        part.partTraits !== undefined
-          ? part.partTraits.some((t) => normalizeDamageTrait(t) === "force")
-          : attackHasForceTrait;
+      const partHasForceTrait = partExplicitTraits.includes("force");
       const partSecondaryHasForce = (part.secondaryDamageTypes ?? []).some(
         (s) => normalizeDamageTrait(s) === "force",
       );
+      // Bestiary p. 301: Force, Ghost Touch, and Channel Energy positive/negative deal 100%;
+      // Cure/Inflict spells without `isChannelEnergy` still halve to 50%!
       const ignoresIncorporeal =
         normType === "force" ||
         partHasForceTrait ||
         partSecondaryHasForce ||
         partHasGhostTouch ||
-        normType === "positive" ||
-        normType === "negative";
+        (Boolean(attack.isChannelEnergy) && (normType === "positive" || normType === "negative"));
       if (!ignoresIncorporeal) {
-        const nonMagicalForPart =
-          (isPhysicalBucket && !partIsMagical) ||
-          part.partMagical === false ||
-          (part.partMagical === undefined && attack.isMagical === false && !partIsMagical);
+        // Non-magical attacks (including omitted `isMagical` on non-spell energy like Alchemist's Fire) deal 0!
+        const nonMagicalForPart = !partIsMagical;
         if (nonMagicalForPart) {
           incorporealReducedTotal += current;
           current = 0;
@@ -711,12 +916,13 @@ export function resolveDamage(
       afterIncorporeal = current;
     }
 
-    // 8b. Swarm weapon immunity / halving (Bestiary p. 315; non-AoE weapon or physical parts, never spells)
+    // 8b. Swarm weapon immunity / halving (Bestiary p. 315; preserves `afterIncorporeal` separately!)
+    let afterSwarmWeapon = current;
     if (
       swarmSize &&
       !attack.isAreaEffect &&
       attack.isWeaponAttack !== false &&
-      !(attack.isWeaponAttack === undefined && attack.isSpellOrSupernatural) &&
+      !(attack.isWeaponAttack === undefined && (attack.isSpell || attack.isSpellOrSupernatural)) &&
       current > 0
     ) {
       const isSwarmWeaponPart = attack.isWeaponAttack === true
@@ -726,7 +932,7 @@ export function resolveDamage(
         if (swarmSize === "fine" || swarmSize === "diminutive") {
           swarmAdjustedTotal -= current;
           current = 0;
-          afterIncorporeal = 0;
+          afterSwarmWeapon = 0;
           notes.push("swarm immune to weapon damage");
         } else {
           // PF1e Bestiary p. 315: Tiny swarms halve slashing/piercing weapons; bludgeoning deals full damage.
@@ -737,7 +943,7 @@ export function resolveDamage(
             const halved = Math.floor(current * 0.5);
             swarmAdjustedTotal += halved - current;
             current = halved;
-            afterIncorporeal = halved;
+            afterSwarmWeapon = halved;
             notes.push("tiny swarm halves weapon damage");
           }
         }
@@ -750,100 +956,223 @@ export function resolveDamage(
       label,
       isPhysicalBucket,
       rawAmount,
+      bypassTraits: partBypassTraits,
       afterSave,
       afterImmunity,
       afterObjectHalving,
       afterResistance,
       afterVulnerability,
       afterIncorporeal,
-      afterDR: afterIncorporeal,
-      afterHardness: afterIncorporeal,
+      afterSwarmWeapon,
+      afterDR: afterSwarmWeapon,
+      afterHardness: afterSwarmWeapon,
       notes,
     });
   }
 
-  // 9. Damage Reduction across the combined physical (+ attached precision) damage pool
-  const physicalParts = working.filter((w) => w.isPhysicalBucket && w.afterIncorporeal > 0);
-  const totalPhysicalDamage = physicalParts.reduce((acc, w) => acc + w.afterIncorporeal, 0);
+  // 9. Damage Reduction evaluated per distinct physical trait group (CRB p. 562; UC p. 91)
+  const physicalParts = working.filter((w) => w.isPhysicalBucket && w.afterSwarmWeapon > 0);
+  const totalPhysicalDamage = physicalParts.reduce((acc, w) => acc + w.afterSwarmWeapon, 0);
 
   let drApplied = 0;
   let drSourceLabel: string | null = null;
   let drBypassed = false;
 
-  // Per PF1e CRB p. 562, spells, spell-like abilities, and supernatural energy attacks ignore DR unless explicitly opted in (`ignoresDR: false`).
-  const spellIgnoresDr = Boolean(attack.isSpellOrSupernatural) && attack.ignoresDR !== false;
+  // CRB p. 562: Spells and spell-like abilities ignore DR unless `ignoresDR: false`;
+  // Supernatural physical strikes (`isSpell === false` or weapon/natural strikes) are STILL subject to DR!
+  const isSupernaturalPhysicalStrike =
+    attack.isSpell === false || Boolean(attack.isWeaponAttack) || Boolean(attack.isNaturalAttack);
+  const spellIgnoresDr =
+    (attack.isSpell === true || (Boolean(attack.isSpellOrSupernatural) && !isSupernaturalPhysicalStrike))
+    && attack.ignoresDR !== false;
+
   if (totalPhysicalDamage > 0 && !attack.ignoresDR && !spellIgnoresDr && (defense.dr?.length ?? 0) > 0) {
     const allDr = defense.dr ?? [];
-    const activeNonBypassed: Array<{
+    const drSignature = (spec: DamageReductionSpec): string =>
+      `${spec.bypassLogic}:${spec.bypassTraits.map(normalizeDamageTrait).filter(Boolean).sort().join(",")}`;
+
+    interface ParsedDrEntry {
       readonly spec: DamageReductionSpec;
       readonly id: string;
+      readonly sig: string;
       readonly effectiveCap: number;
-    }> = [];
-
-    let anyBypassed = false;
-    for (let i = 0; i < allDr.length; i += 1) {
-      const spec = allDr[i];
-      if (!spec || spec.value <= 0) continue;
-      if (isDRBypassed(spec, effectiveTraits)) {
-        anyBypassed = true;
-        continue;
-      }
-      const poolRem = spec.poolRemaining ?? null;
-      const effectiveCap = poolRem !== null ? Math.min(spec.value, Math.max(0, poolRem)) : spec.value;
-      if (effectiveCap > 0) {
-        activeNonBypassed.push({
-          spec,
-          id: spec.id ?? `dr-${i}`,
-          effectiveCap,
-        });
-      }
+      readonly poolRemaining: number | null;
+      readonly hasFinitePool: boolean;
     }
 
-    if (activeNonBypassed.length === 0) {
+    const parsedStandard: ParsedDrEntry[] = [];
+    const parsedAdditive: ParsedDrEntry[] = [];
+
+    for (let i = 0; i < allDr.length; i += 1) {
+      const spec = allDr[i];
+      if (!spec) continue;
+      const val = safeFiniteNonNegInt(spec.value);
+      if (val <= 0) continue;
+      const rawPool = spec.poolRemaining;
+      const poolRem =
+        rawPool !== undefined && rawPool !== null && Number.isFinite(rawPool)
+          ? Math.max(0, Math.floor(rawPool))
+          : null;
+      const effectiveCap = poolRem !== null ? Math.min(val, poolRem) : val;
+      if (effectiveCap <= 0) continue;
+
+      const parsed: ParsedDrEntry = {
+        spec,
+        id: spec.id ?? `dr-${i}`,
+        sig: drSignature(spec),
+        effectiveCap,
+        poolRemaining: poolRem,
+        hasFinitePool: poolRem !== null,
+      };
+      if (spec.stackExplicit) parsedAdditive.push(parsed);
+      else parsedStandard.push(parsed);
+    }
+
+    interface DrCandidate {
+      readonly primarySpec: DamageReductionSpec;
+      readonly effectiveCap: number;
+      readonly hasFinitePool: boolean;
+      readonly label: string;
+      readonly poolContributors: readonly ParsedDrEntry[];
+      readonly applicableParts: readonly WorkingPart[];
+      readonly potentialAbsorb: number;
+    }
+
+    const candidates: DrCandidate[] = [];
+    let anyBypassed = false;
+
+    const getApplicableParts = (spec: DamageReductionSpec): WorkingPart[] => {
+      const applicable: WorkingPart[] = [];
+      for (const wp of physicalParts) {
+        if (isDRBypassed(spec, wp.bypassTraits)) {
+          anyBypassed = true;
+        } else {
+          applicable.push(wp);
+        }
+      }
+      return applicable;
+    };
+
+    // Group non-pool additive DRs by bypass signature so `stackExplicit` adds ONLY onto
+    // matching non-pool DR (never onto finite-pool Stoneskin!).
+    const unlimitedAdditiveBySig = new Map<string, ParsedDrEntry[]>();
+    const finiteAdditiveBySig = new Map<string, ParsedDrEntry[]>();
+    for (const ex of parsedAdditive) {
+      const targetMap = ex.hasFinitePool ? finiteAdditiveBySig : unlimitedAdditiveBySig;
+      const list = targetMap.get(ex.sig) ?? [];
+      list.push(ex);
+      targetMap.set(ex.sig, list);
+    }
+    const consumedAdditiveSigs = new Set<string>();
+
+    for (const base of parsedStandard) {
+      const applicableParts = getApplicableParts(base.spec);
+      if (applicableParts.length === 0) continue;
+
+      const matchingAdditives = !base.hasFinitePool ? (unlimitedAdditiveBySig.get(base.sig) ?? []) : [];
+      if (matchingAdditives.length > 0) consumedAdditiveSigs.add(base.sig);
+      const additiveCap = matchingAdditives.reduce((s, e) => s + e.effectiveCap, 0);
+      const effectiveCap = base.effectiveCap + additiveCap;
+      const applicableDamage = applicableParts.reduce((s, wp) => s + wp.afterSwarmWeapon, 0);
+      const labelParts = [
+        base.spec.sourceLabel ?? `DR ${safeFiniteNonNegInt(base.spec.value)}`,
+        ...matchingAdditives.map((e) => e.spec.sourceLabel ?? `+DR ${safeFiniteNonNegInt(e.spec.value)}`),
+      ];
+      candidates.push({
+        primarySpec: base.spec,
+        effectiveCap,
+        hasFinitePool: base.hasFinitePool,
+        label: labelParts.join(" + "),
+        poolContributors: base.hasFinitePool ? [base] : [],
+        applicableParts,
+        potentialAbsorb: Math.min(applicableDamage, effectiveCap),
+      });
+    }
+
+    // Standalone additive DRs whose bypass signature had no unlimited base DR
+    for (const [sig, list] of unlimitedAdditiveBySig.entries()) {
+      if (consumedAdditiveSigs.has(sig) || list.length === 0) continue;
+      const rep = list[0]!;
+      const applicableParts = getApplicableParts(rep.spec);
+      if (applicableParts.length === 0) continue;
+      const effectiveCap = list.reduce((s, e) => s + e.effectiveCap, 0);
+      const applicableDamage = applicableParts.reduce((s, wp) => s + wp.afterSwarmWeapon, 0);
+      candidates.push({
+        primarySpec: rep.spec,
+        effectiveCap,
+        hasFinitePool: false,
+        label: list.map((e) => e.spec.sourceLabel ?? `+DR ${safeFiniteNonNegInt(e.spec.value)}`).join(" + "),
+        poolContributors: [],
+        applicableParts,
+        potentialAbsorb: Math.min(applicableDamage, effectiveCap),
+      });
+    }
+    for (const [, list] of finiteAdditiveBySig.entries()) {
+      if (list.length === 0) continue;
+      const rep = list[0]!;
+      const applicableParts = getApplicableParts(rep.spec);
+      if (applicableParts.length === 0) continue;
+      const effectiveCap = list.reduce((s, e) => s + e.effectiveCap, 0);
+      const applicableDamage = applicableParts.reduce((s, wp) => s + wp.afterSwarmWeapon, 0);
+      candidates.push({
+        primarySpec: rep.spec,
+        effectiveCap,
+        hasFinitePool: true,
+        label: list.map((e) => e.spec.sourceLabel ?? `+DR ${safeFiniteNonNegInt(e.spec.value)}`).join(" + "),
+        poolContributors: list,
+        applicableParts,
+        potentialAbsorb: Math.min(applicableDamage, effectiveCap),
+      });
+    }
+
+    if (candidates.length === 0) {
       drBypassed = anyBypassed;
     } else {
-      // CRB p. 562 / Trap_120: Non-stacking DR takes max, plus any explicitly stacking DR (e.g. Increased DR).
-      const explicitAdditive = activeNonBypassed.filter((d) => d.spec.stackExplicit);
-      const standardDrs = activeNonBypassed.filter((d) => !d.spec.stackExplicit);
-
-      let chosenBase: (typeof activeNonBypassed)[number] | undefined;
-      for (const cand of standardDrs) {
-        if (!chosenBase || cand.effectiveCap > chosenBase.effectiveCap) {
-          chosenBase = cand;
+      // Deterministic selection: highest potential absorption wins; on equal absorption,
+      // prefer unlimited DR over finite-pool DR (never waste Stoneskin on a tie!).
+      let chosen = candidates[0]!;
+      for (let i = 1; i < candidates.length; i += 1) {
+        const cand = candidates[i]!;
+        const betterAbsorb = cand.potentialAbsorb > chosen.potentialAbsorb;
+        const tiedAbsorbPreferUnlimited =
+          cand.potentialAbsorb === chosen.potentialAbsorb &&
+          !cand.hasFinitePool &&
+          chosen.hasFinitePool;
+        const tiedSamePoolHigherCap =
+          cand.potentialAbsorb === chosen.potentialAbsorb &&
+          cand.hasFinitePool === chosen.hasFinitePool &&
+          cand.effectiveCap > chosen.effectiveCap;
+        if (betterAbsorb || tiedAbsorbPreferUnlimited || tiedSamePoolHigherCap) {
+          chosen = cand;
         }
       }
 
-      const explicitSum = explicitAdditive.reduce((s, d) => s + d.effectiveCap, 0);
-      const totalDrCap = (chosenBase?.effectiveCap ?? 0) + explicitSum;
-      drApplied = Math.min(totalPhysicalDamage, totalDrCap);
+      drApplied = chosen.potentialAbsorb;
+      drSourceLabel = chosen.label || null;
 
-      const labelParts: string[] = [];
-      if (chosenBase) {
-        labelParts.push(chosenBase.spec.sourceLabel ?? `DR ${chosenBase.spec.value}`);
-      }
-      for (const ex of explicitAdditive) {
-        labelParts.push(ex.spec.sourceLabel ?? `+DR ${ex.spec.value}`);
-      }
-      drSourceLabel = labelParts.join(" + ") || null;
-
-      // Deplete Stoneskin / finite DR pool if the chosen base DR has a finite pool.
-      if (chosenBase && chosenBase.spec.poolRemaining !== undefined && chosenBase.spec.poolRemaining !== null) {
-        const absorbedByChosen = Math.min(drApplied, chosenBase.effectiveCap);
-        poolUpdates.push({
-          id: chosenBase.id,
-          sourceLabel: chosenBase.spec.sourceLabel ?? `DR ${chosenBase.spec.value}`,
-          kind: "dr",
-          absorbed: absorbedByChosen,
-          remainingBefore: chosenBase.spec.poolRemaining,
-          remainingAfter: Math.max(0, chosenBase.spec.poolRemaining - absorbedByChosen),
-        });
+      // Deplete finite DR pool(s) cleanly when chosen candidate uses a finite pool.
+      let remainingPoolToCharge = drApplied;
+      for (const contrib of chosen.poolContributors) {
+        if (remainingPoolToCharge <= 0 || contrib.poolRemaining === null) break;
+        const absorbed = Math.min(remainingPoolToCharge, contrib.effectiveCap);
+        if (absorbed > 0) {
+          poolUpdates.push({
+            id: contrib.id,
+            sourceLabel: contrib.spec.sourceLabel ?? `DR ${safeFiniteNonNegInt(contrib.spec.value)}`,
+            kind: "dr",
+            absorbed,
+            remainingBefore: contrib.poolRemaining,
+            remainingAfter: Math.max(0, contrib.poolRemaining - absorbed),
+          });
+          remainingPoolToCharge -= absorbed;
+        }
       }
 
-      // Deduct DR across physical parts sequentially (weapon base before precision, sum matches totalPhysicalDamage - drApplied).
+      // Deduct DR strictly across the physical parts that did NOT bypass `chosen`.
       let remainingDrToDeduct = drApplied;
-      for (const wp of physicalParts) {
-        const deduct = Math.min(wp.afterIncorporeal, remainingDrToDeduct);
-        wp.afterDR = wp.afterIncorporeal - deduct;
+      for (const wp of chosen.applicableParts) {
+        const deduct = Math.min(wp.afterSwarmWeapon, remainingDrToDeduct);
+        wp.afterDR = wp.afterSwarmWeapon - deduct;
         wp.afterHardness = wp.afterDR;
         remainingDrToDeduct -= deduct;
         if (deduct > 0) {
@@ -853,28 +1182,30 @@ export function resolveDamage(
     }
   }
 
-  // 10. Hardness (CRB p. 173; RE-019 fix: applies to ALL damage types including untyped!)
-  const hardnessValue = Math.max(0, Math.floor(defense.hardness ?? 0));
-  const hardnessBypassedByAdamantine =
+  // 10. Hardness (CRB p. 173; RE-019 fix: applies to ALL damage types including untyped!
+  // Adamantine < 20 bypasses Hardness strictly on physical parts — never weapon energy riders!)
+  const hardnessValue = safeFiniteNonNegInt(defense.hardness);
+  const adamantineCanBypassHardness =
     hardnessValue > 0 && actualAdamantine && hardnessValue < 20;
+  const hardnessBypassedByAdamantine =
+    adamantineCanBypassHardness && working.some((w) => w.isPhysicalBucket);
   let hardnessApplied = 0;
 
-  if (hardnessValue > 0 && !attack.ignoresHardness && !hardnessBypassedByAdamantine) {
+  if (hardnessValue > 0 && !attack.ignoresHardness) {
     let remainingHardness = hardnessValue;
     for (const wp of working) {
-      if (wp.afterDR <= 0 || remainingHardness <= 0) continue;
+      if (wp.afterDR <= 0) continue;
+      if (adamantineCanBypassHardness && wp.isPhysicalBucket) {
+        wp.notes.push(`adamantine bypasses Hardness ${hardnessValue} (< 20)`);
+        continue;
+      }
+      if (remainingHardness <= 0) continue;
       const deduct = Math.min(wp.afterDR, remainingHardness);
       wp.afterHardness = wp.afterDR - deduct;
       remainingHardness -= deduct;
       hardnessApplied += deduct;
       if (deduct > 0) {
         wp.notes.push(`reduced ${deduct} by Hardness ${hardnessValue}`);
-      }
-    }
-  } else if (hardnessBypassedByAdamantine) {
-    for (const wp of working) {
-      if (wp.afterDR > 0) {
-        wp.notes.push(`adamantine bypasses Hardness ${hardnessValue} (< 20)`);
       }
     }
   }
@@ -894,35 +1225,55 @@ export function resolveDamage(
   let regenerationSuppressed = false;
   const suppressedBySet = new Set<string>();
   const regen = defense.regeneration;
-  if (regen && regen.amount > 0 && regen.suppressedBy.length > 0) {
+  const regenAmount = regen ? safeFiniteNonNegInt(regen.amount) : 0;
+  const regenGroups: readonly (readonly string[])[] | null =
+    regen?.suppressedByGroups && regen.suppressedByGroups.length > 0
+      ? regen.suppressedByGroups
+          .map((g) => g.map(normalizeDamageTrait).filter(Boolean))
+          .filter((g) => g.length > 0)
+      : null;
+  if (regen && regenAmount > 0 && (regen.suppressedBy.length > 0 || (regenGroups && regenGroups.length > 0))) {
     const regenTriggers = new Set(regen.suppressedBy.map(normalizeDamageTrait).filter(Boolean));
     const materialTraits = new Set(["alchemicalSilver", "coldIron", "adamantine"]);
     const alignmentTraits = new Set(["good", "evil", "lawful", "chaotic"]);
     for (const wp of working) {
       if (wp.afterHardness <= 0) continue;
-      if (regenTriggers.has(wp.normType)) {
-        regenerationSuppressed = true;
-        suppressedBySet.add(wp.normType);
-      }
+      const partTraitsForRegen = new Set<string>();
+      if (wp.normType) partTraitsForRegen.add(wp.normType);
       for (const sec of wp.part.secondaryDamageTypes ?? []) {
         const normSec = normalizeDamageTrait(sec);
-        if (regenTriggers.has(normSec)) {
-          regenerationSuppressed = true;
-          suppressedBySet.add(normSec);
-        }
+        if (normSec) partTraitsForRegen.add(normSec);
       }
       const partIsEnergy = isEnergyPart(wp.part);
-      const rawPartTraits = wp.part.partTraits !== undefined ? wp.part.partTraits : (attack.traits ?? []);
+      const rawPartTraits = getPartExplicitTraits(wp.part, attack);
       const skipAlignmentOnWeaponEnergyRider =
-        partIsEnergy && !attack.isSpellOrSupernatural && (attackHasPhysicalPart || attack.isWeaponAttack === true);
-      for (const rawTrait of rawPartTraits) {
-        const trait = normalizeDamageTrait(rawTrait);
-        if (!trait || !regenTriggers.has(trait)) continue;
+        partIsEnergy && !attack.isSpell && !attack.isSpellOrSupernatural && (attackHasPhysicalPart || attack.isWeaponAttack === true);
+      for (const trait of rawPartTraits) {
+        if (!trait) continue;
         // Material traits never carry onto energy parts; alignment traits do not carry onto weapon energy riders.
         if (partIsEnergy && materialTraits.has(trait)) continue;
         if (skipAlignmentOnWeaponEnergyRider && alignmentTraits.has(trait)) continue;
-        regenerationSuppressed = true;
-        suppressedBySet.add(trait);
+        partTraitsForRegen.add(trait);
+      }
+      // Actual Adamantine physical attacks suppress `Regeneration (adamantine)` even when omitted from `attack.traits`.
+      if (actualAdamantine && !partIsEnergy) {
+        partTraitsForRegen.add("adamantine");
+      }
+
+      if (regenGroups && regenGroups.length > 0) {
+        for (const group of regenGroups) {
+          if (group.every((req) => partTraitsForRegen.has(req))) {
+            regenerationSuppressed = true;
+            for (const req of group) suppressedBySet.add(req);
+          }
+        }
+      } else {
+        for (const trait of partTraitsForRegen) {
+          if (regenTriggers.has(trait)) {
+            regenerationSuppressed = true;
+            suppressedBySet.add(trait);
+          }
+        }
       }
     }
   }
@@ -950,6 +1301,7 @@ export function resolveDamage(
     afterResistance: wp.afterResistance,
     afterVulnerability: wp.afterVulnerability,
     afterIncorporeal: wp.afterIncorporeal,
+    ...(wp.afterSwarmWeapon !== wp.afterIncorporeal ? { afterSwarmWeapon: wp.afterSwarmWeapon } : {}),
     afterDR: wp.afterDR,
     afterHardness: wp.afterHardness,
     finalDamage: wp.afterHardness,

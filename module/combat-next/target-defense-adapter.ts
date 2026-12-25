@@ -82,7 +82,12 @@ export interface ExtractedActorDefenses {
   readonly immuneCritical: boolean;
   readonly immunePrecision: boolean;
   readonly swarmSize?: "fine" | "diminutive" | "tiny";
-  readonly regeneration?: { readonly amount: number; readonly suppressedBy: readonly string[] };
+  readonly regeneration?: {
+    readonly amount: number;
+    readonly suppressedBy: readonly string[];
+    readonly suppressedByGroups?: readonly (readonly string[])[];
+  };
+  readonly negativeEnergyAffinity?: boolean;
   readonly creatureTypes: readonly string[];
   readonly creatureSubtypes: readonly string[];
   readonly sr: number;
@@ -360,6 +365,7 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
               bypassLogic?: "none" | "or" | "and";
               bypassTraits?: readonly string[];
               poolMax?: number | null;
+              stackExplicit?: boolean;
               sourceLabel?: string;
             }[];
             energyResistance?:
@@ -390,6 +396,13 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
             isObject?: boolean;
             immunePrecision?: boolean;
             immuneCritical?: boolean;
+            negativeEnergyAffinity?: boolean;
+            swarmSize?: "fine" | "diminutive" | "tiny" | null;
+            regeneration?: {
+              amount?: unknown;
+              suppressedBy?: readonly string[];
+              suppressedByGroups?: readonly (readonly string[])[];
+            } | null;
           };
         };
       };
@@ -397,6 +410,7 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
     system?: {
       traits?: Record<string, unknown>;
       attributes?: { conditions?: Record<string, unknown> };
+      details?: { race?: unknown };
     };
   };
   const nextDefenses = rec.pf1eNext?.stage4?.derived?.defenses;
@@ -457,6 +471,7 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
         bypassTraits,
         ...(poolMax !== null ? { poolMax } : {}),
         ...(poolRemaining !== null ? { poolRemaining } : {}),
+        ...(reEntry?.stackExplicit ? { stackExplicit: true } : {}),
         sourceLabel: reEntry?.sourceLabel ?? (
           bypassTraits.length > 0
             ? `DR ${value}/${bypassTraits.join(bypassLogic === "and" ? " and " : " or ")}`
@@ -579,11 +594,12 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
     ? Array.from(nextDefenses.conditionImmunities, (s) => String(s).trim().toLowerCase()).filter(Boolean)
     : [];
 
-  const energyImmunity = [...new Set([...nextDamageImmunities, ...unwrapTraitList(traits.di).map(normalizeDamageTrait)])];
+  const energyImmunitySet = new Set<string>([
+    ...nextDamageImmunities,
+    ...unwrapTraitList(traits.di).map(normalizeDamageTrait),
+  ]);
   const energyVulnerability = [...new Set([...nextVulnerabilities, ...unwrapTraitList(traits.dv).map(normalizeDamageTrait)])];
   const conditionImmunity = [...new Set([...nextConditionImmunities, ...unwrapTraitList(traits.ci)])];
-  const creatureTypes = unwrapTraitList(traits.creatureTypes);
-  const creatureSubtypes = unwrapTraitList(traits.creatureSubtypes);
 
   const actorItems = Array.from((actor as { items?: Iterable<Record<string, unknown>> } | null)?.items ?? []);
   const isBrokenItem = isBrokenActorItem;
@@ -593,11 +609,64 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
       active?: boolean;
       equipped?: boolean;
     } | undefined;
-    if (itemSys?.disabled) return false;
+    if (item.isActive === false || itemSys?.disabled) return false;
     if (item.type === "buff" && itemSys?.active === false) return false;
     if (item.type === "equipment" && itemSys?.equipped !== true) return false;
     return true;
   };
+
+  // Extract creature types/subtypes from system.traits, embedded race items, AND system.details.race
+  // BEFORE computing crit/precision/incorporeal/swarm/undead/construct immunities!
+  const creatureTypeSet = new Set<string>(unwrapTraitList(traits.creatureTypes));
+  const creatureSubtypeSet = new Set<string>(unwrapTraitList(traits.creatureSubtypes));
+  let negativeEnergyAffinity = Boolean(nextDefenses?.negativeEnergyAffinity) || Boolean(traits.negativeEnergyAffinity);
+
+  for (const item of actorItems) {
+    const itemType = String(item.type ?? "").toLowerCase();
+    const itemName = String(item.name ?? "");
+    if (itemType === "race") {
+      const raceSys = item.system as { creatureTypes?: unknown; creatureSubtypes?: unknown } | undefined;
+      for (const ct of unwrapTraitOrStringList(raceSys?.creatureTypes)) creatureTypeSet.add(ct);
+      for (const cst of unwrapTraitOrStringList(raceSys?.creatureSubtypes)) creatureSubtypeSet.add(cst);
+      if (/\bdhampir\b/i.test(itemName)) negativeEnergyAffinity = true;
+    } else if (isActiveActorItem(item) && (itemType === "feat" || itemType === "buff")) {
+      const itemTag = String((item.system as { tag?: unknown } | undefined)?.tag ?? "").trim().toLowerCase();
+      if (
+        /\bnegative\s+energy\s+affinity\b/i.test(itemName)
+        || itemTag === "negativeenergyaffinity"
+        || itemTag === "negative-energy-affinity"
+      ) {
+        negativeEnergyAffinity = true;
+      }
+    }
+  }
+
+  const detailsRace = rec.system?.details?.race;
+  if (typeof detailsRace === "string") {
+    const raceLower = detailsRace.trim().toLowerCase();
+    if (CANONICAL_PF1_CREATURE_TYPES.has(raceLower)) {
+      creatureTypeSet.add(raceLower);
+    }
+    if (/\bdhampir\b/i.test(raceLower)) negativeEnergyAffinity = true;
+  } else if (detailsRace && typeof detailsRace === "object") {
+    const raceRec = detailsRace as { name?: unknown; creatureTypes?: unknown; creatureSubtypes?: unknown };
+    for (const ct of unwrapTraitOrStringList(raceRec.creatureTypes)) creatureTypeSet.add(ct);
+    for (const cst of unwrapTraitOrStringList(raceRec.creatureSubtypes)) creatureSubtypeSet.add(cst);
+    if (typeof raceRec.name === "string" && /\bdhampir\b/i.test(raceRec.name)) {
+      negativeEnergyAffinity = true;
+    }
+  }
+
+  const creatureTypes = Array.from(creatureTypeSet);
+  const creatureSubtypes = Array.from(creatureSubtypeSet);
+
+  // Bestiary 1 pp. 307, 316: Undead and Constructs are immune to nonlethal and bleed damage.
+  if (creatureTypes.includes("undead") || creatureTypes.includes("construct")) {
+    energyImmunitySet.add("nonlethal");
+    energyImmunitySet.add("bleed");
+  }
+  const energyImmunity = Array.from(energyImmunitySet);
+
   const hasSwarmTraitItem = actorItems.some(
     (item) => isActiveActorItem(item) && /\bswarm\s+traits\b/i.test(String(item.name ?? "")),
   );
@@ -605,11 +674,16 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
   const incorporeal = Boolean(nextDefenses?.incorporeal) || creatureSubtypes.includes("incorporeal") || Boolean(conds.incorporeal);
   const actorType = String((actor as { type?: unknown })?.type ?? "").toLowerCase();
   const isObject = Boolean(nextDefenses?.isObject) || actorType === "object" || creatureTypes.includes("object") || Boolean(traits.isObject);
+  // Bestiary 1 pp. 308, 313, 315; Bestiary 2 p. 9: Oozes, Swarms, Elementals (subtype!) immune to crit & precision; Aeons immune to crit.
   const immuneCritAndPrecision =
     creatureTypes.some((t) => t === "ooze" || t === "elemental" || t === "swarm")
+    || creatureSubtypes.includes("elemental")
     || creatureSubtypes.includes("swarm")
     || hasSwarmTraitItem;
-  const immuneCritical = Boolean(nextDefenses?.immuneCritical) || immuneCritAndPrecision;
+  const immuneCritical =
+    Boolean(nextDefenses?.immuneCritical)
+    || immuneCritAndPrecision
+    || creatureSubtypes.includes("aeon");
   const immunePrecision = Boolean(nextDefenses?.immunePrecision) || immuneCritAndPrecision;
   const nextHardness = Math.max(0, Number(nextDefenses?.hardness ?? 0) || 0);
   const traitHardness = Math.max(0, Number(traits.hardness ?? 0) || 0);
@@ -676,16 +750,20 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
           const rank = ARMOR_RANK[armorMeta.effectiveArmorCategory] ?? 0;
           if (rank > maxArmorRank) maxArmorRank = rank;
         }
-        // Broken armor/shields grant 0 DR, 0% Fortification, 0 ER, 0 SR, and 0 Ghost Touch AC.
-        if (isBrokenItem(item)) continue;
+        // CRB p. 566: Broken armor/shields halve AC (including Ghost Touch AC), but retain
+        // Adamantine DR, Fortification, Energy Resistance, and Spell Resistance.
+        const broken = isBrokenItem(item);
+        const effectiveGhostTouchAc = broken
+          ? Math.floor(armorMeta.ghostTouchAcBonus / 2)
+          : armorMeta.ghostTouchAcBonus;
 
         if (armorMeta.kind === "armor") {
-          if (armorMeta.ghostTouchAcBonus > ghostTouchArmorSlotBonus) {
-            ghostTouchArmorSlotBonus = armorMeta.ghostTouchAcBonus;
+          if (effectiveGhostTouchAc > ghostTouchArmorSlotBonus) {
+            ghostTouchArmorSlotBonus = effectiveGhostTouchAc;
           }
         } else if (armorMeta.kind === "shield") {
-          if (armorMeta.ghostTouchAcBonus > ghostTouchShieldSlotBonus) {
-            ghostTouchShieldSlotBonus = armorMeta.ghostTouchAcBonus;
+          if (effectiveGhostTouchAc > ghostTouchShieldSlotBonus) {
+            ghostTouchShieldSlotBonus = effectiveGhostTouchAc;
           }
         }
 
@@ -751,22 +829,33 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
             if (forceArmor <= 0) forceArmor = 4;
             if (forceArmor > ghostTouchArmorSlotBonus) ghostTouchArmorSlotBonus = forceArmor;
           }
-          if (/^shield\b|\bforce\s+shield\b/i.test(lowerName)) {
+          // Exact Force shield buffs only ("Shield" / "Force Shield") targeting `sac` — NEVER Shield of Faith/Other/Law!
+          const trimmedLower = lowerName.trim();
+          if (/^(?:shield(?:\s*\([^)]*\)|\s+spell)?|force\s+shield(?:\s*\([^)]*\))?)$/i.test(trimmedLower)) {
             let forceShield = 0;
+            let sawChanges = false;
             for (const ch of changesList) {
-              const chRec = ch as { target?: unknown; formula?: unknown; value?: unknown } | null;
-              const tgt = String(chRec?.target ?? "").toLowerCase();
-              if (tgt === "sac" || tgt === "ac") {
-                const val = Math.floor(Number(chRec?.value ?? chRec?.formula ?? 0));
+              if (!ch || typeof ch !== "object") continue;
+              sawChanges = true;
+              const chRec = ch as { target?: unknown; formula?: unknown; value?: unknown };
+              const tgt = String(chRec.target ?? "").toLowerCase();
+              if (tgt === "sac") {
+                const val = Math.floor(Number(chRec.value ?? chRec.formula ?? 0));
                 if (Number.isFinite(val) && val > forceShield) forceShield = val;
               }
             }
-            if (forceShield <= 0) forceShield = 4;
+            if (!sawChanges) forceShield = 4;
             if (forceShield > ghostTouchShieldSlotBonus) ghostTouchShieldSlotBonus = forceShield;
           }
         }
       }
     }
+
+    // Restrict Evasion / Stalwart / Mettle detection strictly to active class features, feats, buffs,
+    // or equipped items (never spells, loot, consumables, or classes like "Stalwart Defender").
+    const canGrantSaveFeature =
+      itemType === "feat" || itemType === "buff" || itemType === "equipment";
+    if (!canGrantSaveFeature) continue;
 
     if (/\bimproved\s+evasion\b/i.test(itemName) || tag === "improvedevasion" || tag === "improved-evasion") {
       improvedEvasion = true;
@@ -780,10 +869,11 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
     } else if (/\bmettle\b/i.test(itemName) || tag === "mettle") {
       mettle = true;
     }
-    if (
-      (/\bstalwart\b/i.test(itemName) || tag === "stalwart")
-      && !(itemType === "feat" && subType === "feat" && !/inquisitor|save/i.test(itemName))
-    ) {
+    const isStalwartDefenderOrDrFeat =
+      /\bstalwart\s+defender\b/i.test(itemName)
+      || /\bimproved\s+stalwart\b/i.test(itemName)
+      || (itemType === "feat" && subType !== "classfeat" && subType !== "classfeature" && !/inquisitor|save/i.test(itemName));
+    if ((/\bstalwart\b/i.test(itemName) || tag === "stalwart") && !isStalwartDefenderOrDrFeat) {
       stalwart = true;
     }
   }
@@ -829,6 +919,9 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
     (s) => String(s ?? "").trim().toLowerCase(),
   );
   const helpless = Boolean((nextDefenses as { saveFeatures?: SaveDefenseFeatures } | undefined)?.saveFeatures?.helpless)
+    || Boolean(
+      conds.helpless || conds.paralyzed || conds.unconscious || conds.sleep || conds.petrified || conds.dying,
+    )
     || actorStatuses.some((s) =>
       s === "helpless" || s === "paralyzed" || s === "unconscious" || s === "sleep" || s === "petrified" || s === "dying",
     );
@@ -843,13 +936,17 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
     armorCategory: RANK_TO_ARMOR[maxArmorRank] ?? "none",
   };
 
-  // Extract Swarm constituent size ONLY for genuine swarms (creatureSubtypes/Types includes "swarm" or active "Swarm traits" item).
-  let swarmSize: "fine" | "diminutive" | "tiny" | undefined;
+  // Extract Swarm constituent size ONLY for genuine swarms (creatureSubtypes/Types includes "swarm",
+  // active "Swarm traits" item, or PF1e-Next `stage4.derived.defenses.swarmSize`).
+  let swarmSize: "fine" | "diminutive" | "tiny" | undefined =
+    nextDefenses?.swarmSize === "fine" || nextDefenses?.swarmSize === "diminutive" || nextDefenses?.swarmSize === "tiny"
+      ? nextDefenses.swarmSize
+      : undefined;
   const isSwarm =
     creatureTypes.includes("swarm")
     || creatureSubtypes.includes("swarm")
     || hasSwarmTraitItem;
-  if (isSwarm) {
+  if (!swarmSize && isSwarm) {
     const parseSwarmSizeValue = (val: unknown): "fine" | "diminutive" | "tiny" | undefined => {
       if (typeof val === "number" && Number.isFinite(val)) {
         const idx = Math.trunc(val);
@@ -881,16 +978,46 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
     }
   }
 
-  // Extract Regeneration from PF1e `system.traits.regen` (e.g. "5 (acid or fire)", "5/acid or fire",
-  // "10 (good weapons, good spells)") and/or structured `flags["pf1-next"].regeneration`.
+  // Extract Regeneration from PF1e `system.traits.regen`, `nextDefenses.regeneration`, and/or
+  // structured `flags["pf1-next"].regeneration`.
   // Single-pass longest-first regex prevents "cold iron" from also matching "cold".
   const REGEN_TOKEN_RE = /\b(alchemical\s+silver|cold[\s_-]+iron|ghost[\s_-]+touch|adamantine|bludgeoning|piercing|slashing|silver(?:ed)?|electric(?:ity)?|epic|acid|fire|cold|sonic|force|positive|negative|good|evil|lawful|chaotic)\b/gi;
   let regenAmount = 0;
   const regenSuppressedSet = new Set<string>();
-  const addRegenToken = (raw: string): void => {
+  const regenGroups: string[][] = [];
+  let hasConjunctionGroup = false;
+  const addRegenToken = (raw: string): string | null => {
     const norm = normalizeDamageTrait(raw);
-    if (norm && norm !== "none") regenSuppressedSet.add(norm);
+    if (norm && norm !== "none") {
+      regenSuppressedSet.add(norm);
+      return norm;
+    }
+    return null;
   };
+  if (nextDefenses?.regeneration && typeof nextDefenses.regeneration === "object") {
+    const nextAmt = Math.floor(Number(nextDefenses.regeneration.amount ?? 0));
+    if (Number.isFinite(nextAmt) && nextAmt > 0) {
+      regenAmount = Math.max(regenAmount, nextAmt);
+      for (const entry of nextDefenses.regeneration.suppressedBy ?? []) {
+        if (typeof entry === "string") addRegenToken(entry);
+      }
+      if (Array.isArray(nextDefenses.regeneration.suppressedByGroups)) {
+        for (const group of nextDefenses.regeneration.suppressedByGroups) {
+          const normGroup: string[] = [];
+          for (const entry of group) {
+            if (typeof entry === "string") {
+              const tok = addRegenToken(entry);
+              if (tok && !normGroup.includes(tok)) normGroup.push(tok);
+            }
+          }
+          if (normGroup.length > 0) {
+            regenGroups.push(normGroup.sort());
+            if (normGroup.length > 1) hasConjunctionGroup = true;
+          }
+        }
+      }
+    }
+  }
   const flagRegen = (
     actorRec?.flags?.["pf1-next"]?.regeneration
     ?? actorRec?.getFlag?.("pf1-next", "regeneration")
@@ -918,19 +1045,41 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
       regenAmount = Math.max(regenAmount, parsedAmt);
       const clause = (/\(([^)]+)\)/.exec(rawRegenStr)?.[1] ?? rawRegenStr.replace(/^\d+\s*\/?\s*/, "")).trim();
       if (clause && !/^\s*none\s*$/i.test(clause)) {
-        for (const segment of clause.split(/\bor\b|\band\b|[,;/]+/i)) {
-          REGEN_TOKEN_RE.lastIndex = 0;
-          for (let match = REGEN_TOKEN_RE.exec(segment); match !== null; match = REGEN_TOKEN_RE.exec(segment)) {
-            const rawTok = match[1]!.toLowerCase();
-            if (rawTok === "silvered") addRegenToken("silver");
-            else addRegenToken(rawTok);
+        // Split disjunctive clauses on `or`, `,`, `;`, `/` — preserve `\band\b` as conjunction!
+        for (const segment of clause.split(/\bor\b|[,;/]+/i)) {
+          const conjParts = segment.split(/\band\b/i);
+          const groupTokens: string[] = [];
+          let nonEmptyConjParts = 0;
+          for (const conjPart of conjParts) {
+            let foundInPart = false;
+            REGEN_TOKEN_RE.lastIndex = 0;
+            for (let match = REGEN_TOKEN_RE.exec(conjPart); match !== null; match = REGEN_TOKEN_RE.exec(conjPart)) {
+              const rawTok = match[1]!.toLowerCase();
+              const norm = addRegenToken(rawTok === "silvered" ? "silver" : rawTok);
+              if (norm) {
+                foundInPart = true;
+                if (!groupTokens.includes(norm)) groupTokens.push(norm);
+              }
+            }
+            if (foundInPart) nonEmptyConjParts += 1;
+          }
+          if (groupTokens.length > 0) {
+            const sortedGroup = [...groupTokens].sort();
+            regenGroups.push(sortedGroup);
+            if (nonEmptyConjParts >= 2 && sortedGroup.length >= 2) {
+              hasConjunctionGroup = true;
+            }
           }
         }
       }
     }
   }
   const regeneration = regenAmount > 0
-    ? { amount: regenAmount, suppressedBy: Array.from(regenSuppressedSet).sort() }
+    ? {
+        amount: regenAmount,
+        suppressedBy: Array.from(regenSuppressedSet).sort(),
+        ...(hasConjunctionGroup ? { suppressedByGroups: regenGroups } : {}),
+      }
     : undefined;
 
   return {
@@ -946,6 +1095,7 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
     immunePrecision,
     ...(swarmSize ? { swarmSize } : {}),
     ...(regeneration ? { regeneration } : {}),
+    ...(negativeEnergyAffinity ? { negativeEnergyAffinity: true } : {}),
     creatureTypes,
     creatureSubtypes,
     sr,
@@ -1390,6 +1540,8 @@ export function buildSpellTargetInputFromToken(
     ...(extracted.immuneCritical ? { immuneCritical: true } : {}),
     ...(extracted.immunePrecision ? { immunePrecision: true } : {}),
     ...(isUndead ? { isUndead: true } : {}),
+    ...(extracted.negativeEnergyAffinity ? { negativeEnergyAffinity: true } : {}),
+    ...(isConstruct ? { isConstruct: true } : {}),
     ...(extracted.creatureTypes.length > 0 ? { creatureTypes: extracted.creatureTypes } : {}),
     ...(extracted.swarmSize ? { swarmSize: extracted.swarmSize } : {}),
     ...(extracted.regeneration ? { regeneration: extracted.regeneration } : {}),
@@ -1424,6 +1576,7 @@ export function buildSpellTargetInputFromToken(
     saves,
     defenses: defense,
     ...(isUndead ? { isUndead: true } : {}),
+    ...(extracted.negativeEnergyAffinity ? { negativeEnergyAffinity: true } : {}),
     ...(isConstruct ? { isConstruct: true } : {}),
     ...(mindless ? { mindless: true } : {}),
     ...(extracted.conditionImmunity.length > 0 ? { conditionImmunity: extracted.conditionImmunity } : {}),
@@ -1598,13 +1751,15 @@ export function buildTargetCombatProfileFromToken(
       if (itemSys?.equipped !== true) continue;
       const armorMeta = extractArmorEnchantmentsAndMaterial(item as unknown as FoundryLikeItem);
       if (armorMeta.isArmorOrShield) {
-        // Track equipped armor/shield BEFORE active/broken skips so disabled/broken gear blocks ac.normal fallback.
+        // Track equipped armor/shield BEFORE active checks so disabled gear blocks ac.normal fallback.
+        // CRB p. 566: Broken equipped armor/shields halve AC (rounded down), NOT zeroed!
         if (armorMeta.kind === "armor") sawEquippedArmorItem = true;
         else if (armorMeta.kind === "shield") sawEquippedShieldItem = true;
-        if (!isItemActive(item) || isBrokenItem(item)) continue;
+        if (!isItemActive(item)) continue;
         const baseAc = Math.max(0, Math.floor(Number(itemSys.armor?.value ?? 0) || 0));
         const enhAc = Math.max(0, Math.floor(Number(itemSys.armor?.enh ?? 0) || 0));
-        const totalAc = baseAc + enhAc;
+        const rawTotalAc = baseAc + enhAc;
+        const totalAc = isBrokenItem(item) ? Math.floor(rawTotalAc / 2) : rawTotalAc;
         if (armorMeta.kind === "armor") {
           armorAcBonus = Math.max(armorAcBonus, totalAc);
         } else if (armorMeta.kind === "shield") {
@@ -1699,6 +1854,8 @@ export function buildTargetCombatProfileFromToken(
     ...(extracted.immuneCritical ? { immuneCritical: true } : {}),
     ...(extracted.immunePrecision ? { immunePrecision: true } : {}),
     ...(isUndead ? { isUndead: true } : {}),
+    ...(extracted.negativeEnergyAffinity ? { negativeEnergyAffinity: true } : {}),
+    ...(isConstruct ? { isConstruct: true } : {}),
     ...(creatureTypes.length > 0 ? { creatureTypes } : {}),
     ...(extracted.swarmSize ? { swarmSize: extracted.swarmSize } : {}),
     ...(extracted.regeneration ? { regeneration: extracted.regeneration } : {}),

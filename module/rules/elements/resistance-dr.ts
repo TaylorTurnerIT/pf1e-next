@@ -7,6 +7,7 @@
  */
 
 import {
+  computeEffectiveBypassTraits,
   normalizeDamageTrait,
   resolveDamage,
   type DamagePart,
@@ -146,6 +147,7 @@ export interface ResolvedDREntry {
   readonly bypassTraits: readonly string[];
   readonly poolMax: number | null;
   readonly poolRemaining?: number | null;
+  readonly stackExplicit?: boolean;
   readonly sourceLabel: string;
 }
 
@@ -155,6 +157,7 @@ export interface ResolvedEnergyResistanceEntry {
   readonly value: number;
   readonly poolMax: number | null;
   readonly poolRemaining?: number | null;
+  readonly stackExplicit?: boolean;
   readonly sourceLabel: string;
 }
 
@@ -171,9 +174,16 @@ export interface EvaluatedDefenses {
   readonly incorporeal?: boolean;
   readonly isObject?: boolean;
   readonly isUndead?: boolean;
+  readonly negativeEnergyAffinity?: boolean;
+  readonly isConstruct?: boolean;
+  readonly constructImmune?: boolean;
   readonly creatureTypes?: readonly string[];
   readonly swarmSize?: "fine" | "diminutive" | "tiny" | null;
-  readonly regeneration?: { readonly amount: number; readonly suppressedBy: readonly string[] } | null;
+  readonly regeneration?: {
+    readonly amount: number;
+    readonly suppressedBy: readonly string[];
+    readonly suppressedByGroups?: readonly (readonly string[])[];
+  } | null;
   readonly saveFeatures?: SaveDefenseFeatures;
 }
 
@@ -183,10 +193,30 @@ export function evaluateResistanceDR(
   rollData: FormulaRollData,
   rulesetVariant: RulesetVariant = "paizo_1pp",
 ): EvaluatedDefenses {
-  const drBySignature = new Map<string, ResolvedDREntry>();
-  const energyResistance = new Map<string, number>();
-  const energyResistancePoolsBySig = new Map<string, ResolvedEnergyResistanceEntry>();
-  let hardness = 0;
+  // Track highest-only max and explicit additive sums independently per signature
+  // so rule ordering never changes resolved DR, ER, ER pool, or Hardness values.
+  interface DrAccumulator {
+    maxHighestOnly: number;
+    highestEntry: ResolvedDREntry | null;
+    explicitAdditiveSum: number;
+    firstExplicitEntry: ResolvedDREntry | null;
+    explicitLabels: string[];
+  }
+  interface ErPoolAccumulator {
+    maxHighestOnly: number;
+    highestEntry: ResolvedEnergyResistanceEntry | null;
+    explicitAdditiveSum: number;
+    explicitPoolMaxSum: number;
+    firstExplicitEntry: ResolvedEnergyResistanceEntry | null;
+    explicitLabels: string[];
+  }
+
+  const drAccBySig = new Map<string, DrAccumulator>();
+  const erMaxByType = new Map<string, number>();
+  const erAdditiveByType = new Map<string, number>();
+  const erPoolAccBySig = new Map<string, ErPoolAccumulator>();
+  let maxHardness = 0;
+  let additiveHardness = 0;
   const damageImmunities = new Set<string>();
   const conditionImmunities = new Set<string>();
   const vulnerabilities = new Set<string>();
@@ -197,11 +227,15 @@ export function evaluateResistanceDR(
     if (!matchesRulesetScope(rule.rulesetScope, rulesetVariant)) continue;
     if (!evaluatePredicates(rule.predicate, context)) continue;
 
-    const val = rule.value !== undefined
-      ? Math.max(0, Math.floor(evaluateNumericValue(rule.value, rollData, context.values)))
+    const rawVal = rule.value !== undefined
+      ? evaluateNumericValue(rule.value, rollData, context.values)
       : 0;
-    const poolMax = rule.poolMax !== undefined && rule.poolMax !== null
-      ? Math.max(0, Math.floor(evaluateNumericValue(rule.poolMax, rollData, context.values)))
+    const val = Number.isFinite(rawVal) ? Math.max(0, Math.floor(rawVal)) : 0;
+    const rawPoolMax = rule.poolMax !== undefined && rule.poolMax !== null
+      ? evaluateNumericValue(rule.poolMax, rollData, context.values)
+      : null;
+    const poolMax = rawPoolMax !== null && Number.isFinite(rawPoolMax)
+      ? Math.max(0, Math.floor(rawPoolMax))
       : null;
     const stackingMode = rule.stackingMode ?? "highest-only";
 
@@ -216,30 +250,42 @@ export function evaluateResistanceDR(
         const sig = poolMax !== null
           ? `${logic}:${traits.join(",")}:pool:${entryId}`
           : `${logic}:${traits.join(",")}`;
-        const existing = drBySignature.get(sig);
-        if (!existing) {
-          drBySignature.set(sig, {
+        let acc = drAccBySig.get(sig);
+        if (!acc) {
+          acc = {
+            maxHighestOnly: 0,
+            highestEntry: null,
+            explicitAdditiveSum: 0,
+            firstExplicitEntry: null,
+            explicitLabels: [],
+          };
+          drAccBySig.set(sig, acc);
+        }
+        const label = rule.label ?? rule.sourceTag ?? "DR";
+        if (stackingMode === "add-explicit") {
+          acc.explicitAdditiveSum += val;
+          acc.explicitLabels.push(label);
+          if (!acc.firstExplicitEntry) {
+            acc.firstExplicitEntry = {
+              id: entryId,
+              value: val,
+              bypassLogic: logic,
+              bypassTraits: traits,
+              poolMax,
+              stackExplicit: true,
+              sourceLabel: label,
+            };
+          }
+        } else if (val > acc.maxHighestOnly) {
+          acc.maxHighestOnly = val;
+          acc.highestEntry = {
             id: entryId,
             value: val,
             bypassLogic: logic,
             bypassTraits: traits,
             poolMax,
-            sourceLabel: rule.label ?? rule.sourceTag ?? "DR",
-          });
-        } else if (stackingMode === "add-explicit") {
-          drBySignature.set(sig, {
-            ...existing,
-            value: existing.value + val,
-          });
-        } else if (val > existing.value) {
-          drBySignature.set(sig, {
-            id: entryId,
-            value: val,
-            bypassLogic: logic,
-            bypassTraits: traits,
-            poolMax,
-            sourceLabel: rule.label ?? rule.sourceTag ?? "DR",
-          });
+            sourceLabel: label,
+          };
         }
         break;
       }
@@ -252,25 +298,57 @@ export function evaluateResistanceDR(
               ? (rule.energyTypes.length > 1 ? `${rule.id}:${key}` : rule.id)
               : `re-er:${i}:${key}:${val}`;
             const sig = `${key}:pool:${entryId}`;
-            const existing = energyResistancePoolsBySig.get(sig);
-            if (!existing || val > existing.value) {
-              energyResistancePoolsBySig.set(sig, {
+            let acc = erPoolAccBySig.get(sig);
+            if (!acc) {
+              acc = {
+                maxHighestOnly: 0,
+                highestEntry: null,
+                explicitAdditiveSum: 0,
+                explicitPoolMaxSum: 0,
+                firstExplicitEntry: null,
+                explicitLabels: [],
+              };
+              erPoolAccBySig.set(sig, acc);
+            }
+            const label = rule.label ?? rule.sourceTag ?? `ER ${val} (${key})`;
+            if (stackingMode === "add-explicit") {
+              acc.explicitAdditiveSum += val;
+              acc.explicitPoolMaxSum += poolMax;
+              acc.explicitLabels.push(label);
+              if (!acc.firstExplicitEntry) {
+                acc.firstExplicitEntry = {
+                  id: entryId,
+                  energyType: key,
+                  value: val,
+                  poolMax,
+                  stackExplicit: true,
+                  sourceLabel: label,
+                };
+              }
+            } else if (val > acc.maxHighestOnly) {
+              acc.maxHighestOnly = val;
+              acc.highestEntry = {
                 id: entryId,
                 energyType: key,
                 value: val,
                 poolMax,
-                sourceLabel: rule.label ?? rule.sourceTag ?? `ER ${val} (${key})`,
-              });
+                sourceLabel: label,
+              };
             }
+          } else if (stackingMode === "add-explicit") {
+            erAdditiveByType.set(key, (erAdditiveByType.get(key) ?? 0) + val);
           } else {
-            const current = energyResistance.get(key) ?? 0;
-            energyResistance.set(key, stackingMode === "add-explicit" ? current + val : Math.max(current, val));
+            erMaxByType.set(key, Math.max(erMaxByType.get(key) ?? 0, val));
           }
         }
         break;
       }
       case "hardness": {
-        hardness = stackingMode === "add-explicit" ? hardness + val : Math.max(hardness, val);
+        if (stackingMode === "add-explicit") {
+          additiveHardness += val;
+        } else {
+          maxHardness = Math.max(maxHardness, val);
+        }
         break;
       }
       case "immunity": {
@@ -291,9 +369,54 @@ export function evaluateResistanceDR(
     }
   }
 
-  const energyResistancePools = [...energyResistancePoolsBySig.values()];
+  const resolvedDr: ResolvedDREntry[] = [];
+  for (const acc of drAccBySig.values()) {
+    if (acc.highestEntry) {
+      resolvedDr.push({
+        ...acc.highestEntry,
+        value: acc.maxHighestOnly + acc.explicitAdditiveSum,
+      });
+    } else if (acc.firstExplicitEntry && acc.explicitAdditiveSum > 0) {
+      resolvedDr.push({
+        ...acc.firstExplicitEntry,
+        value: acc.explicitAdditiveSum,
+        stackExplicit: true,
+        sourceLabel: acc.explicitLabels.join(" + ") || acc.firstExplicitEntry.sourceLabel,
+      });
+    }
+  }
+
+  const energyResistance = new Map<string, number>();
+  const allErTypes = new Set<string>([...erMaxByType.keys(), ...erAdditiveByType.keys()]);
+  for (const key of allErTypes) {
+    const total = (erMaxByType.get(key) ?? 0) + (erAdditiveByType.get(key) ?? 0);
+    if (total > 0) energyResistance.set(key, total);
+  }
+
+  const energyResistancePools: ResolvedEnergyResistanceEntry[] = [];
+  for (const acc of erPoolAccBySig.values()) {
+    if (acc.highestEntry) {
+      energyResistancePools.push({
+        ...acc.highestEntry,
+        value: acc.maxHighestOnly + acc.explicitAdditiveSum,
+        poolMax: (acc.highestEntry.poolMax ?? 0) + acc.explicitPoolMaxSum,
+        ...(acc.explicitAdditiveSum > 0 ? { stackExplicit: true } : {}),
+      });
+    } else if (acc.firstExplicitEntry && acc.explicitAdditiveSum > 0) {
+      energyResistancePools.push({
+        ...acc.firstExplicitEntry,
+        value: acc.explicitAdditiveSum,
+        poolMax: acc.explicitPoolMaxSum,
+        stackExplicit: true,
+        sourceLabel: acc.explicitLabels.join(" + ") || acc.firstExplicitEntry.sourceLabel,
+      });
+    }
+  }
+
+  const hardness = maxHardness + additiveHardness;
+
   return {
-    dr: [...drBySignature.values()],
+    dr: resolvedDr,
     energyResistance,
     ...(energyResistancePools.length > 0 ? { energyResistancePools } : {}),
     hardness,
@@ -308,10 +431,19 @@ export interface IncomingDamageInstance {
   readonly damageType: string;
   readonly secondaryDamageTypes?: readonly string[];
   readonly traits?: readonly string[];
+  readonly partTraits?: readonly string[];
   readonly enhancementBonus?: number;
   readonly isActualAdamantine?: boolean;
+  readonly isNaturalAttack?: boolean;
+  readonly attackerDrTraits?: readonly string[];
+  readonly attackerAlignmentSubtypes?: readonly string[];
   readonly isMagical?: boolean;
+  readonly isSpell?: boolean;
+  readonly isChannelEnergy?: boolean;
   readonly isRanged?: boolean;
+  readonly ignoresDR?: boolean;
+  readonly ignoresHardness?: boolean;
+  readonly fullDamageToObjects?: boolean;
   readonly isCritBonus?: boolean;
   readonly isPhysical?: boolean;
   readonly isPrecision?: boolean;
@@ -340,52 +472,61 @@ export interface ResolvedIncomingDamage {
   readonly drPoolUpdates?: readonly PoolUpdate[];
   readonly saveFeatureTriggered?: DamageResolutionResult["saveFeatureTriggered"];
   readonly saveMultiplier?: number;
+  readonly regenerationSuppressed?: boolean;
+  readonly regenerationSuppressedBy?: readonly string[];
+  readonly healedAmount?: number;
+  readonly healedUndead?: boolean;
 }
 
 export interface ResolveIncomingDamageOptions {
   readonly save?: SaveResolutionContext;
+  readonly isSpell?: boolean;
   readonly isSpellOrSupernatural?: boolean;
   readonly isWeaponAttack?: boolean;
   readonly isAreaEffect?: boolean;
+  readonly ignoresDR?: boolean;
+  readonly ignoresHardness?: boolean;
+  readonly isNaturalAttack?: boolean;
+  readonly attackerDrTraits?: readonly string[];
+  readonly attackerAlignmentSubtypes?: readonly string[];
+  readonly partTraits?: readonly string[];
+  readonly fullDamageToObjects?: boolean;
+  readonly isChannelEnergy?: boolean;
 }
 
 /**
- * Expand PF1e enhancement bonus DR penetration (CRB p. 562) using canonical `normalizeDamageTrait`:
- * +1: magic; +3: coldIron, alchemicalSilver; +4: adamantine; +5: good, evil, lawful, chaotic; +6: epic.
+ * Expand PF1e enhancement bonus DR penetration (CRB p. 562) by delegating directly
+ * to canonical `computeEffectiveBypassTraits`.
  */
 export function expandEffectiveAttackTraits(
   baseTraits: readonly string[] = [],
   damageType = "",
   enhancementBonus = 0,
+  options: {
+    readonly isActualAdamantine?: boolean;
+    readonly isMagical?: boolean;
+    readonly isSpell?: boolean;
+    readonly isSpellOrSupernatural?: boolean;
+    readonly isNaturalAttack?: boolean;
+    readonly attackerDrTraits?: readonly string[];
+    readonly attackerAlignmentSubtypes?: readonly string[];
+  } = {},
 ): Set<string> {
-  const traits = new Set<string>();
-  for (const t of baseTraits) {
-    const norm = normalizeDamageTrait(t);
-    if (norm) traits.add(norm);
-  }
+  const traits = computeEffectiveBypassTraits({
+    parts: damageType ? [{ amount: 0, damageType }] : [],
+    traits: baseTraits,
+    enhancementBonus,
+    ...(options.isActualAdamantine !== undefined ? { isActualAdamantine: options.isActualAdamantine } : {}),
+    ...(options.isMagical !== undefined ? { isMagical: options.isMagical } : {}),
+    ...(options.isSpell !== undefined ? { isSpell: options.isSpell } : {}),
+    ...(options.isSpellOrSupernatural !== undefined ? { isSpellOrSupernatural: options.isSpellOrSupernatural } : {}),
+    ...(options.isNaturalAttack !== undefined ? { isNaturalAttack: options.isNaturalAttack } : {}),
+    ...(options.attackerDrTraits ? { attackerDrTraits: options.attackerDrTraits } : {}),
+    ...(options.attackerAlignmentSubtypes ? { attackerAlignmentSubtypes: options.attackerAlignmentSubtypes } : {}),
+  });
   if (damageType) {
     const norm = normalizeDamageTrait(damageType);
     if (norm) traits.add(norm);
-  }
-
-  if (enhancementBonus >= 1) {
-    traits.add("magic");
-  }
-  if (enhancementBonus >= 3) {
-    traits.add("coldIron");
-    traits.add("alchemicalSilver");
-  }
-  if (enhancementBonus >= 4) {
-    traits.add("adamantine");
-  }
-  if (enhancementBonus >= 5) {
-    traits.add("good");
-    traits.add("evil");
-    traits.add("lawful");
-    traits.add("chaotic");
-  }
-  if (enhancementBonus >= 6) {
-    traits.add("epic");
   }
   return traits;
 }
@@ -402,7 +543,14 @@ export function resolveIncomingDamage(
   options: ResolveIncomingDamageOptions = {},
 ): ResolvedIncomingDamage {
   if (incoming.length === 0) {
-    return { totalDamage: 0, instances: [] };
+    return {
+      totalDamage: 0,
+      instances: [],
+      regenerationSuppressed: false,
+      regenerationSuppressedBy: [],
+      healedAmount: 0,
+      healedUndead: false,
+    };
   }
 
   let activeDrSpecs = defenses.dr.map((entry, idx) => {
@@ -415,6 +563,7 @@ export function resolveIncomingDamage(
       bypassLogic: entry.bypassLogic,
       bypassTraits: [...entry.bypassTraits],
       ...(resolvedPoolRem !== null ? { poolRemaining: resolvedPoolRem } : {}),
+      ...(entry.stackExplicit ? { stackExplicit: true } : {}),
       sourceLabel: entry.sourceLabel,
     };
   });
@@ -447,6 +596,9 @@ export function resolveIncomingDamage(
     immunePrecision: Boolean(defenses.immunePrecision),
     immuneCritical: Boolean(defenses.immuneCritical),
     ...(defenses.isUndead ? { isUndead: true } : {}),
+    ...(defenses.negativeEnergyAffinity ? { negativeEnergyAffinity: true } : {}),
+    ...(defenses.isConstruct ? { isConstruct: true } : {}),
+    ...(defenses.constructImmune ? { constructImmune: true } : {}),
     ...(defenses.creatureTypes && defenses.creatureTypes.length > 0 ? { creatureTypes: defenses.creatureTypes } : {}),
     ...(defenses.swarmSize ? { swarmSize: defenses.swarmSize } : {}),
     ...(defenses.regeneration ? { regeneration: defenses.regeneration } : {}),
@@ -473,17 +625,66 @@ export function resolveIncomingDamage(
   let totalDamage = 0;
   let lastSaveFeature: DamageResolutionResult["saveFeatureTriggered"] = "none";
   let lastSaveMultiplier = 1;
+  let regenerationSuppressed = false;
+  const regenSuppressedBySet = new Set<string>();
+  let healedAmount = 0;
+  let healedUndead = false;
 
   for (const groupId of groupOrder) {
     const entries = groups.get(groupId)!;
     const parts: DamagePart[] = [];
     const traitSet = new Set<string>();
+    const attackerDrTraitSet = new Set<string>(options.attackerDrTraits ?? []);
+    const attackerAlignSet = new Set<string>(options.attackerAlignmentSubtypes ?? []);
     let maxEnh = 0;
     let anyActualAdamantineTrue = false;
     let anyActualAdamantineFalse = false;
     let anyMagicalTrue = false;
     let anyMagicalFalse = false;
     let anyRanged = false;
+    let anyNaturalAttack = Boolean(options.isNaturalAttack);
+    let anyIgnoresDR: boolean | undefined = options.ignoresDR;
+    let anyIgnoresHardness = Boolean(options.ignoresHardness);
+    let anyChannelEnergy = Boolean(options.isChannelEnergy);
+    let resolvedIsSpell: boolean | undefined = options.isSpell;
+
+    // Detect heterogeneous physical instances in the same hitGroup (e.g. Clustered Shots mixed ammo)
+    // so per-arrow traits/enhancement bonuses stay isolated on `partTraits` instead of bleeding globally!
+    const nonPrecisionPhysicalEntries = entries.filter(({ inst }) => {
+      const nt = normalizeDamageTrait(inst.damageType);
+      const isPrec = Boolean(inst.isPrecision || nt === "precision");
+      const isPhys = inst.isPhysical === true || (inst.isPhysical !== false && PHYSICAL_DAMAGE_TYPES.has(nt));
+      return isPhys && !isPrec;
+    });
+    const hasHeterogeneousPhysicalTraits =
+      nonPrecisionPhysicalEntries.length > 1
+      && nonPrecisionPhysicalEntries.some(({ inst }, idx, arr) => {
+        if (idx === 0) return false;
+        const prev = arr[0]!.inst;
+        const curTraits = [...new Set((inst.traits ?? []).map(normalizeDamageTrait).filter(Boolean))].sort().join(",");
+        const prevTraits = [...new Set((prev.traits ?? []).map(normalizeDamageTrait).filter(Boolean))].sort().join(",");
+        const curEnh = typeof inst.enhancementBonus === "number" && Number.isFinite(inst.enhancementBonus) ? Math.floor(inst.enhancementBonus) : 0;
+        const prevEnh = typeof prev.enhancementBonus === "number" && Number.isFinite(prev.enhancementBonus) ? Math.floor(prev.enhancementBonus) : 0;
+        return curTraits !== prevTraits || curEnh !== prevEnh;
+      });
+    const minHeteroEnh = hasHeterogeneousPhysicalTraits
+      ? Math.min(
+          ...nonPrecisionPhysicalEntries.map(({ inst }) =>
+            typeof inst.enhancementBonus === "number" && Number.isFinite(inst.enhancementBonus)
+              ? Math.floor(inst.enhancementBonus)
+              : 0,
+          ),
+        )
+      : 0;
+    const expandEnhToTraits = (enh: number): string[] => {
+      const out: string[] = [];
+      if (enh >= 1) out.push("magic");
+      if (enh >= 3) out.push("coldIron", "alchemicalSilver");
+      if (enh >= 4) out.push("adamantine");
+      if (enh >= 5) out.push("good", "evil", "lawful", "chaotic");
+      if (enh >= 6) out.push("epic");
+      return out;
+    };
 
     for (let k = 0; k < entries.length; k += 1) {
       const { inst } = entries[k]!;
@@ -492,27 +693,51 @@ export function resolveIncomingDamage(
         ? inst.secondaryDamageTypes.map(normalizeDamageTrait).filter(Boolean)
         : [];
       const isPrecision = Boolean(inst.isPrecision || normType === "precision");
+      const instTraits = Array.isArray(inst.traits)
+        ? inst.traits.map(normalizeDamageTrait).filter(Boolean)
+        : [];
+      const instEnh = typeof inst.enhancementBonus === "number" && Number.isFinite(inst.enhancementBonus)
+        ? Math.floor(inst.enhancementBonus)
+        : 0;
+      const isHeteroPhysPart =
+        hasHeterogeneousPhysicalTraits
+        && !isPrecision
+        && (inst.isPhysical === true || (inst.isPhysical !== false && PHYSICAL_DAMAGE_TYPES.has(normType)));
+      const instPartTraits = inst.partTraits !== undefined
+        ? inst.partTraits.map(normalizeDamageTrait).filter(Boolean)
+        : (options.partTraits !== undefined
+            ? options.partTraits.map(normalizeDamageTrait).filter(Boolean)
+            : (isHeteroPhysPart
+                ? [...new Set([...instTraits, ...expandEnhToTraits(instEnh)])]
+                : undefined));
+      const fullToObjects = inst.fullDamageToObjects ?? options.fullDamageToObjects;
       parts.push({
         label: normType,
-        amount: Math.max(0, Math.floor(inst.amount)),
+        amount: Number.isFinite(inst.amount) ? Math.max(0, Math.floor(inst.amount)) : 0,
         damageType: normType,
         ...(secTypes.length > 0 ? { secondaryDamageTypes: secTypes } : {}),
+        ...(instTraits.length > 0 && !isHeteroPhysPart ? { traits: instTraits } : {}),
+        ...(instPartTraits !== undefined ? { partTraits: instPartTraits } : {}),
         ...(isPrecision ? { isPrecision: true } : {}),
         ...(inst.isCritBonus ? { isCritBonus: true } : {}),
         ...(typeof inst.isPhysical === "boolean" ? { isPhysical: inst.isPhysical } : {}),
         ...(typeof inst.partGhostTouch === "boolean" ? { partGhostTouch: inst.partGhostTouch } : {}),
-        ...(typeof inst.partMagical === "boolean" ? { partMagical: inst.partMagical } : {}),
+        ...(typeof inst.partMagical === "boolean"
+          ? { partMagical: inst.partMagical }
+          : (isHeteroPhysPart && typeof inst.isMagical === "boolean" ? { partMagical: inst.isMagical } : {})),
+        ...(typeof fullToObjects === "boolean" ? { fullDamageToObjects: fullToObjects } : {}),
       });
-      for (const t of inst.traits ?? []) {
-        const norm = normalizeDamageTrait(t);
-        if (norm) traitSet.add(norm);
-      }
-      if (PHYSICAL_DAMAGE_TYPES.has(normType)) traitSet.add(normType);
-      for (const s of secTypes) {
-        if (PHYSICAL_DAMAGE_TYPES.has(s)) traitSet.add(s);
-      }
-      if (typeof inst.enhancementBonus === "number" && inst.enhancementBonus > maxEnh) {
-        maxEnh = inst.enhancementBonus;
+      if (!isHeteroPhysPart) {
+        for (const t of instTraits) {
+          if (t) traitSet.add(t);
+        }
+        if (PHYSICAL_DAMAGE_TYPES.has(normType)) traitSet.add(normType);
+        for (const s of secTypes) {
+          if (PHYSICAL_DAMAGE_TYPES.has(s)) traitSet.add(s);
+        }
+        if (instEnh > maxEnh) {
+          maxEnh = instEnh;
+        }
       }
       if (inst.isActualAdamantine === true) {
         anyActualAdamantineTrue = true;
@@ -523,23 +748,42 @@ export function resolveIncomingDamage(
       if (inst.isMagical === true) anyMagicalTrue = true;
       if (inst.isMagical === false) anyMagicalFalse = true;
       if (inst.isRanged) anyRanged = true;
+      if (inst.isNaturalAttack) anyNaturalAttack = true;
+      if (inst.isChannelEnergy) anyChannelEnergy = true;
+      if (typeof inst.isSpell === "boolean" && resolvedIsSpell === undefined) {
+        resolvedIsSpell = inst.isSpell;
+      }
+      if (typeof inst.ignoresDR === "boolean" && anyIgnoresDR === undefined) {
+        anyIgnoresDR = inst.ignoresDR;
+      }
+      if (inst.ignoresHardness) anyIgnoresHardness = true;
+      for (const t of inst.attackerDrTraits ?? []) attackerDrTraitSet.add(t);
+      for (const t of inst.attackerAlignmentSubtypes ?? []) attackerAlignSet.add(t);
     }
 
+    const effectiveGroupEnh = hasHeterogeneousPhysicalTraits ? minHeteroEnh : maxEnh;
     const isActualAdamantine = anyActualAdamantineTrue
       ? true
       : (anyActualAdamantineFalse ? false : undefined);
-    const isMagical = anyMagicalTrue
-      ? true
-      : (anyMagicalFalse ? false : undefined);
+    const isMagical = hasHeterogeneousPhysicalTraits
+      ? (anyMagicalFalse ? false : (anyMagicalTrue ? true : undefined))
+      : (anyMagicalTrue ? true : (anyMagicalFalse ? false : undefined));
 
     const resolved = resolveDamage(
       {
         parts,
         traits: [...traitSet],
-        enhancementBonus: maxEnh,
+        enhancementBonus: effectiveGroupEnh,
         ...(isActualAdamantine !== undefined ? { isActualAdamantine } : {}),
+        ...(anyNaturalAttack ? { isNaturalAttack: true } : {}),
+        ...(attackerDrTraitSet.size > 0 ? { attackerDrTraits: [...attackerDrTraitSet] } : {}),
+        ...(attackerAlignSet.size > 0 ? { attackerAlignmentSubtypes: [...attackerAlignSet] } : {}),
         ...(isMagical !== undefined ? { isMagical } : {}),
+        ...(resolvedIsSpell !== undefined ? { isSpell: resolvedIsSpell } : {}),
+        ...(anyChannelEnergy ? { isChannelEnergy: true } : {}),
         ...(anyRanged ? { isRanged: true } : {}),
+        ...(anyIgnoresDR !== undefined ? { ignoresDR: anyIgnoresDR } : {}),
+        ...(anyIgnoresHardness ? { ignoresHardness: true } : {}),
         ...(options.isSpellOrSupernatural ? { isSpellOrSupernatural: true } : {}),
         ...(typeof options.isWeaponAttack === "boolean" ? { isWeaponAttack: options.isWeaponAttack } : {}),
         ...(typeof options.isAreaEffect === "boolean" ? { isAreaEffect: options.isAreaEffect } : {}),
@@ -552,6 +796,18 @@ export function resolveIncomingDamage(
       lastSaveFeature = resolved.saveFeatureTriggered;
     }
     lastSaveMultiplier = resolved.saveMultiplier;
+    if (resolved.regenerationSuppressed) {
+      regenerationSuppressed = true;
+      for (const t of resolved.regenerationSuppressedBy ?? []) {
+        regenSuppressedBySet.add(t);
+      }
+    }
+    if (typeof resolved.healedAmount === "number" && resolved.healedAmount > 0) {
+      healedAmount += resolved.healedAmount;
+    }
+    if (resolved.healedUndead) {
+      healedUndead = true;
+    }
 
     if (resolved.poolUpdates.length > 0) {
       const drRemById = new Map<string, number>();
@@ -589,7 +845,7 @@ export function resolveIncomingDamage(
         objectHalved: Math.max(0, p.afterImmunity - p.afterObjectHalving),
         vulnerabilityBonus: Math.max(0, p.afterVulnerability - p.afterResistance),
         incorporealReduced: Math.max(0, p.afterVulnerability - p.afterIncorporeal),
-        drAbsorbed: Math.max(0, p.afterIncorporeal - p.afterDR),
+        drAbsorbed: Math.max(0, (p.afterSwarmWeapon ?? p.afterIncorporeal) - p.afterDR),
         energyResistAbsorbed: Math.max(0, p.afterObjectHalving - p.afterResistance),
         hardnessAbsorbed: Math.max(0, p.afterDR - p.afterHardness),
       };
@@ -601,6 +857,10 @@ export function resolveIncomingDamage(
     instances: breakdowns,
     ...(allDrPoolUpdates.length > 0 ? { drPoolUpdates: allDrPoolUpdates } : {}),
     ...(options.save ? { saveFeatureTriggered: lastSaveFeature, saveMultiplier: lastSaveMultiplier } : {}),
+    regenerationSuppressed,
+    regenerationSuppressedBy: [...regenSuppressedBySet].sort(),
+    healedAmount,
+    healedUndead,
   };
 }
 
