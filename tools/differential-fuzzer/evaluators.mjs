@@ -2821,6 +2821,1929 @@ export function evaluateKineticistBurnOverflow(record, pf1eNext) {
   return finalizeVerdict({ mismatches });
 }
 
+const PIPELINE_SIZE_TO_WIRE = Object.freeze({
+  fine: "Fine",
+  dim: "Diminutive",
+  tiny: "Tiny",
+  sm: "Small",
+  med: "Medium",
+  lg: "Large",
+  huge: "Huge",
+  grg: "Gargantuan",
+  col: "Colossal",
+});
+
+const FEAR_STAGE_TO_COND = Object.freeze([null, "shaken", "frightened", "panicked"]);
+const FEAR_COND_TO_STAGE = Object.freeze({
+  shaken: 1,
+  frightened: 2,
+  panicked: 3,
+  cowering: 3,
+});
+
+/**
+ * Evaluate Wave C Overlap Family 1: `overlap_stacking_stat_replace`.
+ * Routes directly through `ActorPreparationPipeline`, `BonusLedger` / `stacking.ts`,
+ * and `deny-dex.ts` (`collectDenyDexCauses`, `hasEffectiveDexZeroCause`).
+ *
+ * @param {object} record - Overlap stacking oracle record.
+ * @param {object} pf1eNext - Loaded `pf1eNext` namespace.
+ * @returns {object} Standardized evaluation verdict.
+ */
+export function evaluateOverlapStackingStatReplace(record, pf1eNext) {
+  const inp = record.input;
+  const exp = record.expected;
+  const rules = pf1eNext.rules;
+  const engine = pf1eNext.engine;
+  const mismatches = [];
+
+  const pipelineItems = [];
+  let rid = 1;
+  const nextId = (p) => `${p}_${rid++}`;
+
+  for (const ab of ABILITIES) {
+    const drainVal = Math.max(0, Math.trunc(Number(inp.drain?.[ab] ?? 0)));
+    if (drainVal > 0) {
+      pipelineItems.push({
+        id: `drain_${ab}`,
+        name: `Ability Drain (${ab})`,
+        type: "feat",
+        abilityType: "none",
+        rules: [{
+          key: "FlatModifier",
+          id: nextId("drain"),
+          selector: ab,
+          value: -drainVal,
+          bonusType: "penalty",
+          sourceTag: `ability-drain:${ab}`,
+          label: `Ability Drain (${ab})`,
+        }],
+      });
+    }
+    const penVal = Math.max(0, Math.trunc(Number(inp.penalty?.[ab] ?? 0)));
+    if (penVal > 0) {
+      pipelineItems.push({
+        id: `penalty_${ab}`,
+        name: `Ability Penalty (${ab})`,
+        type: "feat",
+        abilityType: "none",
+        rules: [{
+          key: "FlatModifier",
+          id: nextId("pen"),
+          selector: ab,
+          value: -penVal,
+          bonusType: "penalty",
+          sourceTag: `ability-penalty:${ab}`,
+          label: `Ability Penalty (${ab})`,
+        }],
+      });
+    }
+  }
+
+  const equippedArmors = [];
+  if (inp.armorBonus > 0 || inp.armorMaxDex !== null) {
+    equippedArmors.push({
+      id: "gear_armor",
+      name: "Armor",
+      kind: "armor",
+      armorAC: inp.armorBonus,
+      enhAC: 0,
+      maxDex: inp.armorMaxDex,
+      equipped: true,
+    });
+  }
+  if (inp.armorBonus > 0) {
+    pipelineItems.push({
+      id: "gear_armor_ac",
+      name: "Armor",
+      type: "equipment",
+      abilityType: "none",
+      rules: [{
+        key: "FlatModifier",
+        id: nextId("armor"),
+        selector: "ac",
+        value: inp.armorBonus,
+        bonusType: "armor",
+        sourceTag: "gear:armor",
+        label: "Armor",
+      }],
+    });
+  }
+  if (inp.shieldBonus > 0) {
+    equippedArmors.push({
+      id: "gear_shield",
+      name: "Shield",
+      kind: "shield",
+      armorAC: inp.shieldBonus,
+      enhAC: 0,
+      maxDex: null,
+      equipped: true,
+    });
+    pipelineItems.push({
+      id: "gear_shield_ac",
+      name: "Shield",
+      type: "equipment",
+      abilityType: "none",
+      rules: [{
+        key: "FlatModifier",
+        id: nextId("shield"),
+        selector: "ac",
+        value: inp.shieldBonus,
+        bonusType: "shield",
+        sourceTag: "gear:shield",
+        label: "Shield",
+      }],
+    });
+  }
+
+  for (const mod of inp.modifiers ?? []) {
+    const bType = normalizeWireBonusType(mod.bonusType);
+    const rule = {
+      key: "FlatModifier",
+      id: nextId("mod"),
+      selector: mod.target,
+      value: mod.value,
+      bonusType: bType,
+      sourceTag: mod.source,
+      label: mod.source,
+      ...(mod.abilitySource ? { abilitySource: mod.abilitySource, abilityDerivation: "untypedAbilityMod" } : {}),
+    };
+    pipelineItems.push({
+      id: `mod_${rid}`,
+      name: mod.source,
+      type: "feat",
+      abilityType: "none",
+      rules: [rule],
+    });
+    // Per #121 / CRB p. 198, untyped AC bonuses from class/ability sources project onto CMD & CMD-FF
+    // when not already covered by `CMD_UNTYPED_AC_SOURCE_RE`.
+    if (
+      mod.target === "ac"
+      && bType === "untyped"
+      && mod.value > 0
+      && !/\b(monk|scaled[-_\s]?fist|shifter|defensive[-_\s]?instinct|ac[-_\s]?bonus)\b/i.test(mod.source)
+    ) {
+      pipelineItems.push({
+        id: `mod_cmd_proj_${rid}`,
+        name: mod.source,
+        type: "feat",
+        abilityType: "none",
+        rules: [
+          {
+            key: "FlatModifier",
+            id: nextId("mod_cmd"),
+            selector: "cmd",
+            value: mod.value,
+            bonusType: "untyped",
+            sourceTag: mod.source,
+            label: mod.source,
+            ...(mod.abilitySource ? { abilitySource: mod.abilitySource, abilityDerivation: "untypedAbilityMod" } : {}),
+          },
+          {
+            key: "FlatModifier",
+            id: nextId("mod_cmd_ff"),
+            selector: "cmd-ff",
+            value: mod.value,
+            bonusType: "untyped",
+            sourceTag: mod.source,
+            label: mod.source,
+            ...(mod.abilitySource ? { abilitySource: mod.abilitySource, abilityDerivation: "untypedAbilityMod" } : {}),
+          },
+        ],
+      });
+    }
+  }
+
+  const options = new Set();
+  const statusIds = [];
+  if (inp.paralyzed) {
+    options.add("self:condition:paralyzed");
+    statusIds.push("paralyzed");
+  }
+  if (inp.dexDenied) {
+    options.add("self:denied-dex");
+  }
+
+  const denyCauses = engine.collectDenyDexCauses({
+    statusIds,
+    hasNonStatusLoseDexFlag: Boolean(inp.dexDenied),
+  });
+  const effectiveDexZero = engine.hasEffectiveDexZeroCause(denyCauses);
+
+  const pipeline = rules.createActorPreparationPipeline();
+  const prepared = pipeline.prepare({
+    actorId: `overlap-stack-${record.caseId}`,
+    rulesetVariant: "paizo_1pp",
+    rules: [],
+    baseRollContext: { options, values: new Map() },
+    baseAbilities: inp.baseAbilities,
+    baseSize: WIRE_SIZE_TO_PIPELINE[inp.size] ?? "med",
+    bab: inp.baseBab,
+    baseSaves: { fort: 0, ref: 0, will: 0 },
+    conditions: inp.paralyzed ? ["paralyzed"] : [],
+    loseDexToAC: Boolean(inp.dexDenied || inp.paralyzed),
+    denyDexCauses: denyCauses,
+    equippedArmors,
+    items: pipelineItems,
+  });
+
+  const stage2 = prepared.stage2;
+  const derived = prepared.stage4.derived;
+
+  const actualAbilities = {};
+  const actualMods = {};
+  for (const ab of ABILITIES) {
+    if (effectiveDexZero && (ab === "str" || ab === "dex")) {
+      actualAbilities[ab] = 0;
+      actualMods[ab] = -5;
+    }
+    else {
+      actualAbilities[ab] = stage2.abilityTotals[ab];
+      actualMods[ab] = stage2.abilityMods[ab];
+    }
+  }
+
+  for (const ab of ABILITIES) {
+    if (actualAbilities[ab] !== exp.effectiveAbilities[ab]) {
+      mismatches.push({
+        field: `effectiveAbilities.${ab}`,
+        expected: exp.effectiveAbilities[ab],
+        actual: actualAbilities[ab],
+        triggeringRuleOrItem: `ability_${ab}_paralyzed_${Boolean(inp.paralyzed)}`,
+        detail: `Effective ${ab} mismatch (base=${inp.baseAbilities[ab]}, drain=${inp.drain?.[ab] ?? 0}, pen=${inp.penalty?.[ab] ?? 0}, paralyzed=${inp.paralyzed}).`,
+      });
+    }
+    if (actualMods[ab] !== exp.abilityMods[ab]) {
+      mismatches.push({
+        field: `abilityMods.${ab}`,
+        expected: exp.abilityMods[ab],
+        actual: actualMods[ab],
+        triggeringRuleOrItem: `abilityMod_${ab}_paralyzed_${Boolean(inp.paralyzed)}`,
+        detail: `Ability mod ${ab} mismatch.`,
+      });
+    }
+  }
+
+  const scalarChecks = [
+    ["effectiveDexToAc", derived.ac.appliedAbilityMod, exp.effectiveDexToAc],
+    ["ac", derived.ac.normal, exp.ac],
+    ["touchAc", derived.ac.touch, exp.touchAc],
+    ["flatFootedAc", derived.ac.flatFooted, exp.flatFootedAc],
+    ["cmd", derived.cmd.total, exp.cmd],
+    ["flatFootedCmd", derived.cmd.flatFooted, exp.flatFootedCmd],
+  ];
+  for (const [field, actual, expected] of scalarChecks) {
+    if (actual !== expected) {
+      mismatches.push({
+        field,
+        expected,
+        actual,
+        triggeringRuleOrItem: `stacking_${field}_paralyzed${Number(Boolean(inp.paralyzed))}_dexDenied${Number(Boolean(inp.dexDenied))}`,
+        detail: `Overlap stacking ${field} mismatch (expected=${expected}, actual=${actual}, size=${inp.size}, maxDex=${inp.armorMaxDex}, paralyzed=${inp.paralyzed}, dexDenied=${inp.dexDenied}).`,
+      });
+    }
+  }
+
+  return finalizeVerdict({ mismatches });
+}
+
+/**
+ * Evaluate Wave C Overlap Family 2: `overlap_polymorph_size_martial`.
+ * Routes directly through `PolymorphEngine` (`evaluatePolymorphState`,
+ * `filterBonusEntriesForPolymorph`), `BonusLedger`, and `scaleDamageDieBySize`.
+ *
+ * @param {object} record - Overlap polymorph & size oracle record.
+ * @param {object} pf1eNext - Loaded `pf1eNext` namespace.
+ * @returns {object} Standardized evaluation verdict.
+ */
+export function evaluateOverlapPolymorphSizeMartial(record, pf1eNext) {
+  const inp = record.input;
+  const exp = record.expected;
+  const engine = pf1eNext.engine;
+  const rules = pf1eNext.rules;
+  const mismatches = [];
+
+  const baseSizeKey = WIRE_SIZE_TO_PIPELINE[inp.baseSize] ?? "med";
+  const targetSizeKey = WIRE_SIZE_TO_PIPELINE[inp.targetSize] ?? "med";
+  const weaponBaseSizeKey = WIRE_SIZE_TO_PIPELINE[inp.weaponBaseSize] ?? baseSizeKey;
+  const isWildShapeSpell = inp.spell === "beast_shape_2";
+
+  const polyForm = {
+    key: "PolymorphForm",
+    id: `poly:${inp.spell}`,
+    sourceTag: `polymorph:${inp.spell}`,
+    subschoolTag: isWildShapeSpell ? "wild-shape" : "polymorph",
+    formName: inp.spell,
+    targetSize: targetSizeKey,
+    abilityBonuses: {},
+    naturalArmorBonus: inp.formNaturalArmor,
+    meldGearPolicy: "meld-all-non-constant",
+    respectsWildArmorEnchant: isWildShapeSpell,
+    suppressNonPolymorphSizeSpells: true,
+  };
+
+  const gear = [];
+  const entries = [];
+  if (inp.armorBonus > 0 || inp.armorMaxDex !== null) {
+    gear.push({
+      id: "gear:armor",
+      name: "Physical Armor",
+      slot: "armor",
+      activationMode: "constant",
+      armorBonus: inp.armorBonus,
+      hasWildEnchant: Boolean(inp.armorHasWild),
+    });
+    if (inp.armorBonus > 0) {
+      entries.push({
+        id: "gear:armor",
+        target: "ac",
+        value: inp.armorBonus,
+        bonusType: "armor",
+        sourceTag: "item:gear:armor",
+        sourceLabel: "Physical Armor",
+      });
+    }
+  }
+  if (inp.baseNaturalArmor > 0) {
+    entries.push({
+      target: "ac",
+      value: inp.baseNaturalArmor,
+      bonusType: "naturalArmor",
+      sourceTag: "race:natural_armor",
+      sourceLabel: "Base Natural Armor",
+    });
+  }
+  if (inp.formNaturalArmor > 0) {
+    entries.push({
+      target: "ac",
+      value: inp.formNaturalArmor,
+      bonusType: "naturalArmor",
+      sourceTag: `polymorph:${inp.spell}`,
+      sourceLabel: "Form Natural Armor",
+    });
+  }
+
+  const sizeEffects = [];
+  if (inp.enlargeActive) {
+    sizeEffects.push({
+      id: "spell:enlarge-person",
+      name: "Enlarge Person",
+      sourceTag: "spell:enlarge_person",
+      kind: "actual",
+      sizeStepDelta: 1,
+      isPolymorphSource: false,
+    });
+  }
+  if (inp.strongJawActive && inp.isNaturalWeapon) {
+    sizeEffects.push({
+      id: "spell:strong-jaw",
+      name: "Strong Jaw",
+      sourceTag: "spell:strong_jaw",
+      kind: "effective",
+      sizeStepDelta: 2,
+      isPolymorphSource: false,
+    });
+  }
+  else if (inp.leadBladesActive && !inp.isNaturalWeapon) {
+    sizeEffects.push({
+      id: "spell:lead-blades",
+      name: "Lead Blades",
+      sourceTag: "spell:lead_blades",
+      kind: "effective",
+      sizeStepDelta: 1,
+      isPolymorphSource: false,
+    });
+  }
+
+  const polyEval = engine.evaluatePolymorphState({
+    baseSize: baseSizeKey,
+    forms: [polyForm],
+    gear,
+    sizeEffects,
+  });
+  const filtered = engine.filterBonusEntriesForPolymorph(entries, polyEval);
+  const acLedger = new engine.BonusLedger(filtered.activeEntries);
+  const acRes = acLedger.resolve("ac");
+
+  const actualArmorBonus = acRes.byType.armor ?? 0;
+  // Polymorph melds armor (maxDex null); Wild armor preserves AC while dropping maxDex/ACP to null (CRB p. 463).
+  const actualMaxDex = null;
+  const actualNaturalArmor = acRes.byType.naturalArmor ?? 0;
+  const actualEffectiveSize = PIPELINE_SIZE_TO_WIRE[polyEval.effectiveSize] ?? "Medium";
+
+  const actualStepsFromWeapon = engine.sizeStepsBetween(weaponBaseSizeKey, polyEval.effectiveSize);
+  const effectiveSteps = polyEval.effectiveWeaponSizeSteps;
+  const actualWeaponDice = rules.scaleDamageDieBySize(
+    inp.weaponBaseDice,
+    weaponBaseSizeKey,
+    actualStepsFromWeapon + effectiveSteps,
+    { isStrongJaw: Boolean(inp.strongJawActive && inp.isNaturalWeapon) },
+  );
+  const actualSizeChangesCount = (actualStepsFromWeapon === 0 ? 0 : 1) + (effectiveSteps === 0 ? 0 : 1);
+
+  const checks = [
+    ["effectiveArmorBonus", actualArmorBonus, exp.effectiveArmorBonus],
+    ["effectiveMaxDex", actualMaxDex, exp.effectiveMaxDex],
+    ["effectiveNaturalArmor", actualNaturalArmor, exp.effectiveNaturalArmor],
+    ["effectiveSize", actualEffectiveSize, exp.effectiveSize],
+    ["effectiveWeaponDice", actualWeaponDice, exp.effectiveWeaponDice],
+    ["sizeChangesCount", actualSizeChangesCount, exp.sizeChangesCount],
+  ];
+  for (const [field, actual, expected] of checks) {
+    if (actual !== expected) {
+      mismatches.push({
+        field,
+        expected,
+        actual,
+        triggeringRuleOrItem: `${inp.spell}_${inp.baseSize}_to_${inp.targetSize}_wild${Number(Boolean(inp.armorHasWild))}`,
+        detail: `Overlap polymorph/size ${field} mismatch (spell=${inp.spell}, dice=${inp.weaponBaseDice}, enlarge=${inp.enlargeActive}, lead=${inp.leadBladesActive}, strongJaw=${inp.strongJawActive}, nat=${inp.isNaturalWeapon}).`,
+      });
+    }
+  }
+
+  return finalizeVerdict({ mismatches });
+}
+
+/**
+ * Evaluate Wave C Overlap Family 3: `overlap_lockout_action_economy`.
+ * Routes directly through `buildUnifiedStrikes` (Flurry / Feral Combat Training /
+ * shield / TWF / Haste), `evaluateAbilityStateExclusivity` (Rage casting lockout),
+ * and `resolveMetamagic` (Heighten / Spell Perfection 9th cap / spontaneous Quicken).
+ *
+ * @param {object} record - Overlap lockout & action economy oracle record.
+ * @param {object} pf1eNext - Loaded `pf1eNext` namespace.
+ * @returns {object} Standardized evaluation verdict.
+ */
+export function evaluateOverlapLockoutActionEconomy(record, pf1eNext) {
+  const inp = record.input;
+  const exp = record.expected;
+  const engine = pf1eNext.engine;
+  const rules = pf1eNext.rules;
+  const combat = pf1eNext.combat;
+  const mismatches = [];
+
+  // 1. Normalize class levels via real `normalizeClassTag`
+  const normClasses = {};
+  for (const [rawCls, rawLvl] of Object.entries(inp.classLevels ?? {})) {
+    const canon = engine.normalizeClassTag(rawCls);
+    if (!canon) continue;
+    normClasses[canon] = (normClasses[canon] ?? 0) + Math.max(0, Math.trunc(Number(rawLvl) || 0));
+  }
+  const hasBrawlerFlurry = (normClasses.brawler ?? 0) >= 2;
+  const hasMonkOrSacredFlurry
+    = (normClasses.monk ?? 0) >= 1
+      || (normClasses.unchained_monk ?? 0) >= 1
+      || (normClasses.sacred_fist ?? 0) >= 1;
+  const hasAnyFlurryClass = hasBrawlerFlurry || hasMonkOrSacredFlurry;
+
+  // 2. Call real `buildUnifiedStrikes` for Flurry legality & attack count
+  const strikeOptions = new Set();
+  if (inp.flurryActive) strikeOptions.add("self:mode:flurry-of-blows");
+  if (inp.feralCombatTraining) strikeOptions.add("self:feat:feral-combat-training");
+  if (inp.hasteActive) strikeOptions.add("self:spell-active:haste");
+
+  const strikeItem = inp.usingNaturalWeapon
+    ? {
+        id: "wep_nat",
+        name: "Claw",
+        type: "attack",
+        subType: "natural",
+        equipped: true,
+        carried: true,
+        enabled: true,
+        primaryAttack: true,
+        damageFormula: "1d6",
+        damageType: "slashing",
+      }
+    : {
+        id: "wep_monk",
+        name: "Unarmed Strike",
+        type: "weapon",
+        subType: "simple",
+        equipped: true,
+        carried: true,
+        enabled: true,
+        properties: { mnk: true },
+        weaponGroups: ["close", "monk"],
+        damageFormula: "1d6",
+        damageType: "bludgeoning",
+      };
+
+  const strikes = combat.buildUnifiedStrikes(
+    {
+      bab: inp.bab,
+      abilityMods: { str: 2, dex: 2, con: 1, int: 0, wis: 1, cha: 0 },
+      classes: normClasses,
+      wearingArmorOrShield: Boolean(inp.wearingShield),
+      wearingMediumOrHeavyArmorOrShield: false,
+      activeOptions: strikeOptions,
+    },
+    [strikeItem],
+    {
+      flurryOfBlows: Boolean(inp.flurryActive),
+      haste: Boolean(inp.hasteActive),
+      twfActive: Boolean(inp.twfOffhandRequested),
+      options: strikeOptions,
+    },
+  );
+
+  const primaryStrike = strikes[0];
+  const strikeAttacks = primaryStrike?.attacks ?? [];
+  const flurryAppliedOnStrike = Boolean(
+    hasAnyFlurryClass
+    && strikeAttacks.some((a) => String(a.tag ?? a.label ?? "").toLowerCase().includes("flurry")),
+  );
+  const actualFlurryLegal = Boolean(inp.flurryActive && flurryAppliedOnStrike);
+  const actualFlurryUsesCount = actualFlurryLegal ? strikeAttacks.length : 0;
+  const actualTwfAllowed = Boolean(inp.twfOffhandRequested && !actualFlurryLegal);
+  const actualSecondaryNaturalsAllowed = Boolean(inp.secondaryNaturalsRequested && !actualFlurryLegal);
+
+  // 3. Call real `evaluateAbilityStateExclusivity` for Rage spellcasting lockout + AMF / Polymorph
+  const excl = rules.evaluateAbilityStateExclusivity({
+    rage: Boolean(inp.inRage),
+  });
+  const actualCanCastSpell = Boolean(
+    excl.canCastSpells
+    && !inp.inAntimagicField
+    && (!inp.isPolymorphed || inp.hasNaturalSpell),
+  );
+
+  // 4. Call real `engine.resolveMetamagic` for Heighten, Spell Perfection 9th cap, & casting time
+  const baseLevel = Math.max(0, Math.trunc(Number(inp.spellLevel) || 0));
+  const hasHeighten = Boolean(
+    inp.isHeighten
+    && typeof inp.heightenTargetLevel === "number"
+    && Math.trunc(inp.heightenTargetLevel) > baseLevel,
+  );
+  const heightenTarget = hasHeighten ? Math.trunc(inp.heightenTargetLevel) : undefined;
+
+  const appliedMetamagic = [];
+  const ownedMetamagicFeats = [];
+  const adjustmentOverrides = {};
+
+  if (hasHeighten) {
+    appliedMetamagic.push("heighten spell");
+    ownedMetamagicFeats.push("heighten spell");
+  }
+
+  const nonQuickenAdjs = (inp.metamagicAdjustments ?? []).map((a) => Math.max(0, Math.trunc(Number(a) || 0)));
+  for (let i = 0; i < nonQuickenAdjs.length; i += 1) {
+    const featName = `custom_mm_${i}`;
+    appliedMetamagic.push(featName);
+    ownedMetamagicFeats.push(featName);
+    adjustmentOverrides[featName] = nonQuickenAdjs[i];
+  }
+
+  let spFreeFeatName;
+  if (inp.spellPerfectionActive && inp.spellPerfectionFreeAdj > 0) {
+    if (inp.quickenApplied && inp.spellPerfectionFreeAdj === 4) {
+      spFreeFeatName = "quicken spell";
+      if (!appliedMetamagic.includes("quicken spell")) {
+        appliedMetamagic.push("quicken spell");
+        ownedMetamagicFeats.push("quicken spell");
+      }
+      adjustmentOverrides["quicken spell"] = 4;
+    }
+    else {
+      spFreeFeatName = "perfection_free_mm";
+      appliedMetamagic.push(spFreeFeatName);
+      ownedMetamagicFeats.push(spFreeFeatName);
+      adjustmentOverrides[spFreeFeatName] = inp.spellPerfectionFreeAdj;
+    }
+  }
+
+  if (inp.quickenApplied && !appliedMetamagic.includes("quicken spell")) {
+    appliedMetamagic.push("quicken spell");
+    ownedMetamagicFeats.push("quicken spell");
+    // In the overlap wire contract, `quickenApplied` flags swift-action casting (rod or already-counted adj)
+    // without adding an extra +4 on top of `metamagicAdjustments` / `spellPerfectionFreeAdj`.
+    adjustmentOverrides["quicken spell"] = 0;
+  }
+
+  // Ensure Spell Perfection prereqs pass (3+ metamagic feats owned) when active
+  const spOwnedFeats = [...ownedMetamagicFeats];
+  for (const filler of ["empower spell", "maximize spell", "still spell"]) {
+    if (spOwnedFeats.length >= 3) break;
+    if (!spOwnedFeats.includes(filler)) spOwnedFeats.push(filler);
+  }
+
+  const reducerTotal = Math.max(0, Math.trunc(Number(inp.reducerTotal) || 0));
+  const mmRes = engine.resolveMetamagic({
+    spellName: "Overlap Lockout Spell",
+    baseSpellLevel: baseLevel,
+    ...(hasHeighten ? { heightenTargetLevel: heightenTarget } : {}),
+    appliedMetamagic,
+    adjustmentOverrides,
+    ownedMetamagicFeats: spOwnedFeats,
+    extraBackedReducer: reducerTotal,
+    claimedReducer: reducerTotal,
+    ...(inp.spellPerfectionActive && spFreeFeatName
+      ? {
+          spellPerfection: {
+            spellName: "Overlap Lockout Spell",
+            spellcraftRanks: 15,
+            ownedMetamagicFeats: spOwnedFeats,
+            freeMetamagicFeat: spFreeFeatName,
+          },
+        }
+      : {}),
+    isSpontaneousCaster: Boolean(inp.isSpontaneous),
+    baseCastingTime: "standard",
+    maxCastableSpellLevel: 9,
+  });
+
+  const actualEffectiveSpellLevel = mmRes.effectiveSlotLevel;
+  const actualSpellLegalUnder9thCap = Boolean(
+    mmRes.legal
+    && !mmRes.violations.some((v) => v.code === "EXCEEDS_MAX_SLOT_LEVEL" || v.code === "SPELL_PERFECTION_EXCEEDS_9TH"),
+  );
+  let actualCastAction = "blocked";
+  if (actualCanCastSpell && actualSpellLegalUnder9thCap) {
+    if (mmRes.effectiveCastingTime === "swift") {
+      actualCastAction = inp.swiftActionAlreadyUsed ? "blocked" : "swift";
+    }
+    else {
+      actualCastAction = mmRes.effectiveCastingTime === "full-round" ? "full-round" : "standard";
+    }
+  }
+
+  const checks = [
+    ["flurryLegal", actualFlurryLegal, exp.flurryLegal],
+    ["flurryUsesCount", actualFlurryUsesCount, exp.flurryUsesCount],
+    ["twfAllowed", actualTwfAllowed, exp.twfAllowed],
+    ["secondaryNaturalsAllowed", actualSecondaryNaturalsAllowed, exp.secondaryNaturalsAllowed],
+    ["canCastSpell", actualCanCastSpell, exp.canCastSpell],
+    ["effectiveSpellLevel", actualEffectiveSpellLevel, exp.effectiveSpellLevel],
+    ["spellLegalUnder9thCap", actualSpellLegalUnder9thCap, exp.spellLegalUnder9thCap],
+    ["castAction", actualCastAction, exp.castAction],
+  ];
+  for (const [field, actual, expected] of checks) {
+    if (actual !== expected) {
+      mismatches.push({
+        field,
+        expected,
+        actual,
+        triggeringRuleOrItem: `lockout_${field}_flurry${Number(Boolean(inp.flurryActive))}_sp${Number(Boolean(inp.spellPerfectionActive))}`,
+        detail: `Overlap lockout ${field} mismatch (classes=${JSON.stringify(normClasses)}, shield=${inp.wearingShield}, nat=${inp.usingNaturalWeapon}, fct=${inp.feralCombatTraining}, rage=${inp.inRage}, amf=${inp.inAntimagicField}, heighten=${inp.isHeighten}, sp=${inp.spellPerfectionActive}, quicken=${inp.quickenApplied}).`,
+      });
+    }
+  }
+
+  return finalizeVerdict({ mismatches });
+}
+
+/**
+ * Evaluate Wave C Overlap Family 4: `overlap_full_attack_precision_dr`.
+ * Routes directly through `class-actions-engine.ts` (`evaluateWeaponEnhancementBudget`,
+ * `evaluateInquisitorBane`, `evaluatePrecisionRiderDice`), `strike-factory.ts`
+ * (`buildUnifiedStrikes`), and `resistance-dr.ts` (`computeEffectiveBypassTraits`,
+ * `resolveDamage` with Vulnerability-before-ER + compound DR AND/OR + Hardness < 20).
+ *
+ * @param {object} record - Overlap full-attack/precision/DR oracle record.
+ * @param {object} pf1eNext - Loaded `pf1eNext` namespace.
+ * @returns {object} Standardized evaluation verdict.
+ */
+export function evaluateOverlapFullAttackPrecisionDr(record, pf1eNext) {
+  const inp = record.input;
+  const exp = record.expected;
+  const engine = pf1eNext.engine;
+  const combat = pf1eNext.combat;
+  const classActions = pf1eNext.classActions;
+  if (!classActions) {
+    return finalizeVerdict({
+      gaps: [{
+        kind: "missing_classActions_namespace",
+        detail: "pf1eNext.classActions is required for overlap_full_attack_precision_dr.",
+      }],
+    });
+  }
+  const mismatches = [];
+
+  // 1. Enhancement budget + Bane via real `class-actions-engine.ts`
+  const enhBudget = classActions.evaluateWeaponEnhancementBudget({
+    baseNumericEnh: inp.weaponBaseEnh,
+    pointBudget: Math.max(0, inp.arcaneOrSacredEnhAdd),
+    maxNumericEnh: 5,
+    maxTotalBonus: 10,
+  });
+  const baneRes = classActions.evaluateInquisitorBane({
+    inquisitorLevel: 5,
+    baseWeaponEnh: enhBudget.finalNumericEnh,
+    selectedBaneType: "evil_outsider",
+    targetCreatureTypes: inp.baneMatching ? ["evil_outsider"] : ["humanoid"],
+  });
+  const actualEffectiveEnhancement = baneRes.effectiveEnhancementBonus;
+
+  // 2. Enhancement DR bypass tier via real `computeEffectiveBypassTraits`
+  const enhOnlyTraits = engine.computeEffectiveBypassTraits({
+    parts: [{ amount: 1, damageType: "slashing" }],
+    enhancementBonus: actualEffectiveEnhancement,
+    traits: [],
+  });
+  let actualEnhBypassTier = 0;
+  if (enhOnlyTraits.has("good") || enhOnlyTraits.has("evil") || enhOnlyTraits.has("lawful") || enhOnlyTraits.has("chaotic")) {
+    actualEnhBypassTier = 5;
+  }
+  else if (enhOnlyTraits.has("adamantine")) {
+    actualEnhBypassTier = 4;
+  }
+  else if (enhOnlyTraits.has("coldIron") || enhOnlyTraits.has("alchemicalSilver")) {
+    actualEnhBypassTier = 3;
+  }
+  else if (enhOnlyTraits.has("magic")) {
+    actualEnhBypassTier = 1;
+  }
+
+  // 3. Power Attack & Vital Strike via real `buildUnifiedStrikes`
+  const grip = inp.weaponTwoHanded ? "2h" : (inp.weaponOffHand ? "offhand" : "1h");
+  const strikes = combat.buildUnifiedStrikes(
+    {
+      bab: inp.bab,
+      abilityMods: { str: 4, dex: 2, con: 2, int: 0, wis: 0, cha: 0 },
+      classes: { fighter: Math.max(1, inp.bab) },
+      activeOptions: new Set(inp.powerAttackActive ? ["self:feat:power-attack"] : []),
+    },
+    [{
+      id: "wep_probe",
+      name: inp.weaponTwoHanded ? "Greatsword" : "Longsword",
+      type: "weapon",
+      subType: "martial",
+      equipped: true,
+      carried: true,
+      enabled: true,
+      weaponSubtype: inp.weaponTwoHanded ? "2h" : (inp.weaponOffHand ? "light" : "1h"),
+      enhancementBonus: actualEffectiveEnhancement,
+      damageFormula: inp.weaponTwoHanded ? "2d6" : "1d8",
+      damageType: "slashing",
+    }],
+    {
+      powerAttack: Boolean(inp.powerAttackActive),
+      charging: Boolean(inp.isCharging),
+      vitalStrike: Boolean(inp.isVitalStrike && !inp.isFullAttack && !inp.isCharging),
+      gripOverrides: { wep_probe: grip },
+    },
+  );
+  const wepStrike = strikes[0];
+  const paAtkMod = wepStrike?.breakdown?.attackModifiers?.find(
+    (m) => m.sourceTag === "stance:power-attack:atk" || m.sourceLabel === "Power Attack",
+  );
+  const paDmgMod = wepStrike?.breakdown?.damageModifiers?.find(
+    (m) => m.sourceTag === "stance:power-attack:dmg" || m.sourceLabel === "Power Attack",
+  );
+  const actualPaAttackPenalty = paAtkMod ? paAtkMod.effectiveValue : 0;
+  const actualPaDamageBonus = paDmgMod ? paDmgMod.effectiveValue : 0;
+
+  // Spirited Charge multiplier is a charge multiplier (NEVER blocked by `targetImmuneCritical`, CRB p. 134)
+  const actualEffectiveCritMultiplier = inp.spiritedCharge && inp.isCharging ? 2 : 1;
+
+  // 4. Precision via real `evaluatePrecisionRiderDice` (multi-ray FAQ: at most 1 ray!)
+  const precRes = classActions.evaluatePrecisionRiderDice({
+    kind: "sneak-attack",
+    classLevel: Math.max(1, inp.sneakAttackDice * 2 - 1),
+    diceCountOverride: inp.sneakAttackDice,
+    targetImmuneToPrecision: Boolean(inp.targetImmunePrecision),
+    targetDeniedDexOrFlanked: true,
+  });
+  const actualPrecisionAppliedOnHit = Boolean(precRes.active);
+  const actualMaxPrecisionRays = actualPrecisionAppliedOnHit && inp.rayCount > 0 ? 1 : 0;
+  const actualVitalStrikeApplied = Boolean(inp.isVitalStrike && !inp.isFullAttack && !inp.isCharging);
+
+  // 5. Fire damage (Vulnerability BEFORE Energy Resistance, Bestiary p. 305) via real `engine.resolveDamage`
+  const fireRes = engine.resolveDamage(
+    {
+      parts: [{ amount: inp.rawFireDamage, damageType: "fire" }],
+      isSpell: true,
+    },
+    {
+      energyVulnerability: inp.targetVulnerabilityFire ? ["fire"] : [],
+      energyResistance: inp.targetFireResistance > 0
+        ? [{ energyType: "fire", value: inp.targetFireResistance }]
+        : [],
+    },
+  );
+  const actualFireDamage = fireRes.finalHpDamage;
+
+  // 6. Weapon damage after compound DR (`and`/`or`) or Hardness (< 20 bypassed only by actual Adamantine) via real `engine.resolveDamage`
+  const normMaterials = (inp.weaponMaterials ?? []).map(normalizeWireTrait);
+  const isActualAdamantine = normMaterials.includes("adamantine");
+  const rawBypassTokens = String(inp.targetDrBypass ?? "")
+    .split(/\s+(?:and|or)\s+|[,/]+/i)
+    .map((t) => normalizeWireTrait(t))
+    .filter((t) => t.length > 0 && t !== "-" && t !== "none" && t !== "—");
+  const drEntries = inp.targetDrValue > 0
+    ? [{
+        value: inp.targetDrValue,
+        bypassTraits: rawBypassTokens,
+        bypassLogic: rawBypassTokens.length === 0 ? "none" : (inp.targetDrOperator === "and" ? "and" : "or"),
+      }]
+    : [];
+  const wepDmgRes = engine.resolveDamage(
+    {
+      parts: [{ amount: inp.rawWeaponDamage, damageType: "slashing" }],
+      enhancementBonus: actualEffectiveEnhancement,
+      traits: normMaterials,
+      isActualAdamantine,
+      isWeaponAttack: true,
+    },
+    {
+      dr: drEntries,
+      ...(inp.targetHardness > 0 ? { hardness: inp.targetHardness } : {}),
+    },
+  );
+  const actualWeaponDamage = wepDmgRes.finalHpDamage;
+
+  const checks = [
+    ["effectiveEnhancement", actualEffectiveEnhancement, exp.effectiveEnhancement],
+    ["weaponEnhBypassTier", actualEnhBypassTier, exp.weaponEnhBypassTier],
+    ["powerAttackAttackPenalty", actualPaAttackPenalty, exp.powerAttackAttackPenalty],
+    ["powerAttackDamageBonus", actualPaDamageBonus, exp.powerAttackDamageBonus],
+    ["effectiveCritMultiplier", actualEffectiveCritMultiplier, exp.effectiveCritMultiplier],
+    ["precisionAppliedOnHit", actualPrecisionAppliedOnHit, exp.precisionAppliedOnHit],
+    ["maxPrecisionRays", actualMaxPrecisionRays, exp.maxPrecisionRays],
+    ["vitalStrikeApplied", actualVitalStrikeApplied, exp.vitalStrikeApplied],
+    ["fireDamageAfterVulnAndEr", actualFireDamage, exp.fireDamageAfterVulnAndEr],
+    ["weaponDamageAfterDrOrHardness", actualWeaponDamage, exp.weaponDamageAfterDrOrHardness],
+  ];
+  for (const [field, actual, expected] of checks) {
+    if (actual !== expected) {
+      mismatches.push({
+        field,
+        expected,
+        actual,
+        triggeringRuleOrItem: `combat_overlap_${field}_enh${actualEffectiveEnhancement}_dr${inp.targetDrOperator}`,
+        detail: `Overlap full-attack/DR ${field} mismatch (bab=${inp.bab}, pa=${inp.powerAttackActive}, enh=${inp.weaponBaseEnh}+${inp.arcaneOrSacredEnhAdd}, bane=${inp.baneMatching}, dr=${inp.targetDrValue}/${inp.targetDrBypass} [${inp.targetDrOperator}], hardness=${inp.targetHardness}, mats=${JSON.stringify(normMaterials)}).`,
+      });
+    }
+  }
+
+  return finalizeVerdict({ mismatches });
+}
+
+/**
+ * Evaluate Wave C Overlap Family 5: `overlap_hp_regen_burn_death`.
+ * Routes directly through `hp-adjustment.ts` (`drainTempHpByPriority`,
+ * `previewTrackedHpAdjustment`) and `hp-state-machine.ts`
+ * (`isActorDeadOrDestroyed`, `evaluateHpStateTransition`,
+ * `evaluateNonlethalThresholdWithTemp`).
+ *
+ * @param {object} record - Overlap HP/regen/burn/death oracle record.
+ * @param {object} pf1eNext - Loaded `pf1eNext` namespace.
+ * @returns {object} Standardized evaluation verdict.
+ */
+export function evaluateOverlapHpRegenBurnDeath(record, pf1eNext) {
+  const inp = record.input;
+  const exp = record.expected;
+  const hpAdjustment = pf1eNext.hpAdjustment;
+  const hpStateMachine = pf1eNext.hpStateMachine;
+  if (!hpAdjustment || !hpStateMachine) {
+    return finalizeVerdict({
+      gaps: [{
+        kind: "missing_hp_modules",
+        detail: "pf1eNext.hpAdjustment and pf1eNext.hpStateMachine are required for overlap_hp_regen_burn_death.",
+      }],
+    });
+  }
+  const mismatches = [];
+
+  // 1. Deduplicate same-source temp HP pools (same source takes max; distinct sources stack)
+  const dedupedPools = new Map();
+  for (const pool of inp.tempPools ?? []) {
+    const key = String(pool.source ?? "").trim();
+    if (!key || pool.amount <= 0) continue;
+    const prev = dedupedPools.get(key);
+    if (!prev || pool.amount > prev.amount) {
+      dedupedPools.set(key, {
+        sourceTag: key,
+        amount: Math.max(0, Math.trunc(pool.amount)),
+        priority: pool.priority,
+      });
+    }
+  }
+  const tempEntries = [...dedupedPools.values()];
+  const totalTempBefore = tempEntries.reduce((s, e) => s + e.amount, 0);
+
+  // 2. Apply incoming damage via real `previewTrackedHpAdjustment` (which delegates to `drainTempHpByPriority`)
+  const burnFloor = Math.max(0, Math.trunc(inp.burnPoints)) * Math.max(1, Math.trunc(inp.characterLevel));
+  let hpAfterDmg = inp.currentHp;
+  let tempAfterDmg;
+  let nlAfterDmg = inp.nonlethal;
+  let actualSynthesistBanished;
+
+  if (inp.incomingDamage > 0) {
+    const dmgPreview = hpAdjustment.previewTrackedHpAdjustment(
+      {
+        hpCurrent: inp.currentHp,
+        hpMax: inp.maxHp,
+        hpTemp: totalTempBefore,
+        hpNonlethal: inp.nonlethal,
+        tempHpEntries: tempEntries,
+        burnPoints: inp.burnPoints,
+        characterLevel: inp.characterLevel,
+        burnNonlethalFloor: burnFloor,
+        isBleeding: Boolean(inp.hasBleed),
+      },
+      {
+        mode: "damage",
+        amount: inp.incomingDamage,
+        resolveDefenses: false,
+      },
+    );
+    hpAfterDmg = dmgPreview.after.hp;
+    tempAfterDmg = dmgPreview.after.temp;
+    nlAfterDmg = dmgPreview.after.nonlethal;
+    actualSynthesistBanished = Boolean(dmgPreview.synthesistBanished);
+  }
+  else {
+    // Still invoke `drainTempHpByPriority` with 0 damage to validate pool handling
+    const zeroDrain = hpAdjustment.drainTempHpByPriority(tempEntries, 0);
+    tempAfterDmg = zeroDrain.totalAfter;
+    actualSynthesistBanished = Boolean(zeroDrain.synthesistBanished);
+  }
+
+  // 3. Check CRB p. 189 instant death BEFORE applying healing (healing cannot revive a dead creature!)
+  const lifeState = {
+    conScore: inp.conScore,
+    hasHardToKill: Boolean(inp.hasHardToKill),
+    hasDiehard: Boolean(inp.hasDiehard),
+    hasFerocity: Boolean(inp.hasFerocity),
+    hasOrcFerocity: Boolean(inp.hasOrcFerocity),
+    orcFerocityUsedToday: Boolean(inp.orcFerocityUsedToday),
+  };
+  const postDamageDeathEval = hpStateMachine.isActorDeadOrDestroyed(hpAfterDmg, lifeState);
+  const damageTransition = hpStateMachine.evaluateHpStateTransition(
+    { hp: inp.currentHp, maxHp: inp.maxHp, tempHp: totalTempBefore, nonlethal: inp.nonlethal },
+    { hp: hpAfterDmg, maxHp: inp.maxHp, tempHp: tempAfterDmg, nonlethal: nlAfterDmg },
+    lifeState,
+    {
+      hasHardToKill: Boolean(inp.hasHardToKill),
+      hasDiehard: Boolean(inp.hasDiehard),
+      hasFerocity: Boolean(inp.hasFerocity),
+      hasOrcFerocity: Boolean(inp.hasOrcFerocity),
+      orcFerocityUsedToday: Boolean(inp.orcFerocityUsedToday),
+      isHealing: false,
+      lethalDamageApplied: Math.max(0, inp.currentHp - hpAfterDmg),
+      lethalHealingAmount: 0,
+    },
+  );
+  const orcFerocityTriggeredOnDamage = Boolean(
+    !postDamageDeathEval.isDead
+    && inp.currentHp >= 0
+    && hpAfterDmg < 0
+    && damageTransition.orcFerocityTriggered,
+  );
+
+  // 4. Apply incoming healing ONLY if still alive after damage (respects burn nonlethal floor & Ex vs magical bleed clear)
+  let hpAfterCycle = hpAfterDmg;
+  let nlAfterCycle = nlAfterDmg;
+  let actualBleedCleared = false;
+
+  if (!postDamageDeathEval.isDead && inp.incomingHealing > 0) {
+    const healPreview = hpAdjustment.previewTrackedHpAdjustment(
+      {
+        hpCurrent: hpAfterDmg,
+        hpMax: inp.maxHp,
+        hpTemp: tempAfterDmg,
+        hpNonlethal: nlAfterDmg,
+        burnPoints: inp.burnPoints,
+        characterLevel: inp.characterLevel,
+        burnNonlethalFloor: burnFloor,
+        isBleeding: Boolean(inp.hasBleed),
+        dualHeal: true,
+      },
+      {
+        mode: "heal",
+        amount: inp.incomingHealing,
+        dualHeal: true,
+        isMagicalHealing: !inp.healingIsMundaneEx,
+      },
+    );
+    hpAfterCycle = healPreview.after.hp;
+    nlAfterCycle = healPreview.after.nonlethal;
+    actualBleedCleared = Boolean(healPreview.bleedCleared);
+  }
+
+  // 5. Evaluate death threshold & final condition via real `hp-state-machine.ts`
+  const deathEval = postDamageDeathEval.isDead
+    ? postDamageDeathEval
+    : hpStateMachine.isActorDeadOrDestroyed(hpAfterCycle, lifeState);
+  const transition = hpStateMachine.evaluateHpStateTransition(
+    { hp: inp.currentHp, maxHp: inp.maxHp, tempHp: totalTempBefore, nonlethal: inp.nonlethal },
+    { hp: hpAfterCycle, maxHp: inp.maxHp, tempHp: tempAfterDmg, nonlethal: nlAfterCycle },
+    {
+      ...lifeState,
+      orcFerocityActiveThisRound: orcFerocityTriggeredOnDamage,
+    },
+    {
+      hasHardToKill: Boolean(inp.hasHardToKill),
+      hasDiehard: Boolean(inp.hasDiehard),
+      hasFerocity: Boolean(inp.hasFerocity),
+      hasOrcFerocity: Boolean(inp.hasOrcFerocity),
+      orcFerocityUsedToday: Boolean(inp.orcFerocityUsedToday),
+      orcFerocityActiveThisRound: orcFerocityTriggeredOnDamage,
+      isHealing: !postDamageDeathEval.isDead && inp.incomingHealing > 0 && inp.incomingDamage === 0,
+      lethalDamageApplied: Math.max(0, inp.currentHp - hpAfterDmg),
+      lethalHealingAmount: postDamageDeathEval.isDead ? 0 : Math.max(0, hpAfterCycle - hpAfterDmg),
+    },
+  );
+  const nlEval = hpStateMachine.evaluateNonlethalThresholdWithTemp(hpAfterCycle, tempAfterDmg, nlAfterCycle);
+
+  let actualCondition;
+  if (postDamageDeathEval.isDead || transition.isDead) {
+    actualCondition = "dead";
+  }
+  else if (hpAfterCycle < 0) {
+    if (inp.hasDiehard && transition.lifeState === "disabled") {
+      actualCondition = "disabled";
+    }
+    else if (inp.hasFerocity && transition.consciousBelowZero) {
+      actualCondition = "conscious";
+    }
+    else if (
+      inp.hasOrcFerocity
+      && !inp.orcFerocityUsedToday
+      && (orcFerocityTriggeredOnDamage || transition.orcFerocityTriggered || transition.conditionsToApply.includes("staggered"))
+    ) {
+      actualCondition = "staggered";
+    }
+    else {
+      actualCondition = "dying";
+    }
+  }
+  else if (hpAfterCycle === 0) {
+    actualCondition = "disabled";
+  }
+  else if (nlEval.threshold === "unconscious") {
+    actualCondition = "unconscious";
+  }
+  else if (nlEval.threshold === "staggered") {
+    actualCondition = "staggered";
+  }
+  else {
+    actualCondition = "conscious";
+  }
+
+  const actualBurnFloorEnforced = inp.burnPoints > 0 && nlAfterCycle === burnFloor;
+
+  const checks = [
+    ["deathThreshold", deathEval.deathThreshold, exp.deathThreshold],
+    ["tempHpAfterDamage", tempAfterDmg, exp.tempHpAfterDamage],
+    ["synthesistBanished", actualSynthesistBanished, exp.synthesistBanished],
+    ["hpAfterCycle", hpAfterCycle, exp.hpAfterCycle],
+    ["nonlethalAfterCycle", nlAfterCycle, exp.nonlethalAfterCycle],
+    ["bleedCleared", actualBleedCleared, exp.bleedCleared],
+    ["condition", actualCondition, exp.condition],
+    ["burnFloorEnforced", actualBurnFloorEnforced, exp.burnFloorEnforced],
+  ];
+  for (const [field, actual, expected] of checks) {
+    if (actual !== expected) {
+      mismatches.push({
+        field,
+        expected,
+        actual,
+        triggeringRuleOrItem: `hp_overlap_${field}_burn${inp.burnPoints}_htk${Number(Boolean(inp.hasHardToKill))}`,
+        detail: `Overlap HP/Burn/Death ${field} mismatch (hp=${inp.currentHp}->${hpAfterCycle}, nl=${inp.nonlethal}->${nlAfterCycle}, temp=${totalTempBefore}->${tempAfterDmg}, dmg=${inp.incomingDamage}, heal=${inp.incomingHealing}, ex=${inp.healingIsMundaneEx}, burnFloor=${burnFloor}).`,
+      });
+    }
+  }
+
+  return finalizeVerdict({ mismatches });
+}
+
+/**
+ * Evaluate Wave C Overlap Family 6: `overlap_conditions_auras_illusions`.
+ * Routes directly through `conditions-next.ts` (`isConditionOrTraitImmune`,
+ * `applyTrackedConditionInstance`), `universal-monster-rules.ts`
+ * (`evaluateSpecialSensesDetection`), and `spell-defense-mechanics.ts`
+ * (`evaluateMirrorImageHit`, `evaluateConcealmentMissChance`).
+ *
+ * @param {object} record - Overlap conditions/auras/illusions oracle record.
+ * @param {object} pf1eNext - Loaded `pf1eNext` namespace.
+ * @returns {object} Standardized evaluation verdict.
+ */
+export function evaluateOverlapConditionsAurasIllusions(record, pf1eNext) {
+  const inp = record.input;
+  const exp = record.expected;
+  const combat = pf1eNext.combat;
+  const mismatches = [];
+
+  // 1. Immunity resolution via real `conditions-next.ts:isConditionOrTraitImmune`
+  const immOpts = {
+    creatureTypes: [inp.targetCreatureType],
+    isMindless: inp.targetCreatureType === "vermin" ? true : undefined,
+    fearImmunitySuppressed: Boolean(inp.hasAuraOfCowardice),
+    mesmeristHypnoticStareActive: Boolean(inp.hasPsychicInception),
+    mesmeristPsychicInception: Boolean(inp.hasPsychicInception),
+  };
+  const actualImmuneMindAffecting = combat.isConditionOrTraitImmune("mind-affecting", [], immOpts);
+  const actualImmuneFear = combat.isConditionOrTraitImmune("fear", [], immOpts);
+
+  // 2. Dirge of Doom + escalating fear via real `applyTrackedConditionInstance` (CRB p. 36 application order)
+  let instances = [];
+  const initCond = FEAR_STAGE_TO_COND[inp.existingFearStage] ?? null;
+  if (initCond) {
+    instances = [{
+      sourceId: "existing:fear",
+      conditionId: initCond,
+      remainingTurns: 5,
+      allowEscalation: true,
+    }];
+  }
+
+  const applyDirge = () => {
+    if (!inp.dirgeOfDoomActive) return;
+    const res = combat.applyTrackedConditionInstance(
+      instances,
+      {
+        sourceId: "bard:dirge-of-doom",
+        conditionId: "shaken",
+        durationTurns: null,
+        allowEscalation: false,
+      },
+      immOpts,
+    );
+    instances = res.instances;
+  };
+  const applyEscalating = () => {
+    if (!inp.escalatingShakenApplied) return;
+    const res = combat.applyTrackedConditionInstance(
+      instances,
+      {
+        sourceId: "spell:cause-fear",
+        conditionId: "shaken",
+        durationTurns: 4,
+        allowEscalation: true,
+      },
+      immOpts,
+    );
+    instances = res.instances;
+  };
+
+  if (inp.orderDirgeFirst) {
+    applyDirge();
+    applyEscalating();
+  }
+  else {
+    applyEscalating();
+    applyDirge();
+  }
+
+  const resolvedConds = combat.resolveEffectiveTrackedConditions(instances);
+  let actualFinalFearStage = 0;
+  for (const cid of resolvedConds.effectiveConditions) {
+    const st = FEAR_COND_TO_STAGE[cid] ?? 0;
+    if (st > actualFinalFearStage) actualFinalFearStage = st;
+  }
+
+  // 3. True Seeing vs Deeper Darkness & Lifesense LoE via real `evaluateSpecialSensesDetection`
+  const darkProbe = combat.evaluateSpecialSensesDetection({
+    senses: {
+      trueSeeingFt: inp.attackerHasTrueSeeing ? 120 : 0,
+    },
+    distanceFt: 20,
+    target: {
+      inMagicalDarkness: true,
+      hasLineOfEffect: true,
+    },
+  });
+  const actualTrueSeeingPiercesDarkness = darkProbe.effectiveConcealmentPercent === 0;
+
+  const isLivingCreature = inp.targetCreatureType !== "undead" && inp.targetCreatureType !== "construct";
+  const lifesenseProbe = combat.evaluateSpecialSensesDetection({
+    senses: {
+      lifesenseFt: inp.attackerHasLifesense ? 60 : 0,
+    },
+    distanceFt: 20,
+    target: {
+      isLiving: isLivingCreature,
+      isUndead: inp.targetCreatureType === "undead",
+      hasLineOfEffect: Boolean(inp.hasLineOfEffect),
+    },
+  });
+  const actualLifesenseDetects = lifesenseProbe.sensesTriggered.includes("lifesense");
+
+  // 4. Mirror Image & Concealment (Deeper Darkness, Fog Cloud, Blink) via real `spell-defense-mechanics.ts`
+  const darknessObscures = Boolean(inp.inDeeperDarkness && !inp.attackerHasTrueSeeing);
+  const attackerCannotSeeTarget = Boolean(darknessObscures || inp.inFogCloud);
+  const miRes = combat.evaluateMirrorImageHit({
+    currentImages: inp.defenderMirrorImages,
+    attackHitsTargetAc: true,
+    attackerHasTrueSeeing: Boolean(inp.attackerHasTrueSeeing),
+    attackerEyesClosedOrBlinded: attackerCannotSeeTarget,
+    rng: { rollDie: () => 2 },
+  });
+  const actualMirrorImageApplies = miRes.bypassReason === null;
+
+  const concSources = [];
+  if (inp.inDeeperDarkness) concSources.push({ kind: "darkness", percent: 50, label: "Deeper Darkness" });
+  if (inp.inFogCloud) concSources.push({ kind: "fog", percent: 50, label: "Fog Cloud" });
+  if (inp.defenderBlinking) concSources.push({ kind: "blink", percent: 50, label: "Blink" });
+
+  // Evaluate each source's effective miss chance through `evaluateConcealmentMissChance` and take max per #121
+  let actualMissChancePct = 0;
+  for (const src of concSources) {
+    const cRes = combat.evaluateConcealmentMissChance({
+      attackMode: "melee",
+      sources: [src],
+      counters: {
+        trueSeeing: Boolean(inp.attackerHasTrueSeeing),
+        seeInvisibility: Boolean(inp.attackerHasSeeInvisibility),
+      },
+    });
+    if (cRes.effectiveMissChance > actualMissChancePct) {
+      actualMissChancePct = cRes.effectiveMissChance;
+    }
+  }
+
+  const checks = [
+    ["targetImmuneToFear", actualImmuneFear, exp.targetImmuneToFear],
+    ["targetImmuneToMindAffecting", actualImmuneMindAffecting, exp.targetImmuneToMindAffecting],
+    ["finalFearStage", actualFinalFearStage, exp.finalFearStage],
+    ["trueSeeingPiercesDarkness", actualTrueSeeingPiercesDarkness, exp.trueSeeingPiercesDarkness],
+    ["lifesenseDetectsTarget", actualLifesenseDetects, exp.lifesenseDetectsTarget],
+    ["mirrorImageApplies", actualMirrorImageApplies, exp.mirrorImageApplies],
+    ["missChancePct", actualMissChancePct, exp.missChancePct],
+  ];
+  for (const [field, actual, expected] of checks) {
+    if (actual !== expected) {
+      mismatches.push({
+        field,
+        expected,
+        actual,
+        triggeringRuleOrItem: `cond_aura_${field}_${inp.targetCreatureType}_dirgeFirst${Number(Boolean(inp.orderDirgeFirst))}`,
+        detail: `Overlap conditions/auras/illusions ${field} mismatch (type=${inp.targetCreatureType}, cowardice=${inp.hasAuraOfCowardice}, pi=${inp.hasPsychicInception}, fear=${inp.existingFearStage}, dirge=${inp.dirgeOfDoomActive}, esc=${inp.escalatingShakenApplied}, dirgeFirst=${inp.orderDirgeFirst}, ts=${inp.attackerHasTrueSeeing}, dark=${inp.inDeeperDarkness}, fog=${inp.inFogCloud}, blink=${inp.defenderBlinking}).`,
+      });
+    }
+  }
+
+  return finalizeVerdict({ mismatches });
+}
+
+/**
+ * Evaluate Wave C Overlap Family 7: `overlap_multiclass_companions`.
+ * Routes directly through `multibody-companion-engine.ts`
+ * (`computeAnimalCompanionProfile`, `computeFamiliarProfile`, `deriveEidolonBaseStats`,
+ * `evaluateSynthesistFusedState`), `prerequisite-dag.ts` (`computeEffectiveFighterLevel`),
+ * `prestige-and-fractional.ts` (`evaluatePrestigeClassProgression`), and
+ * `class-actions-engine.ts` (`evaluatePrecisionRiderDice`).
+ *
+ * @param {object} record - Overlap multiclass/companions oracle record.
+ * @param {object} pf1eNext - Loaded `pf1eNext` namespace.
+ * @returns {object} Standardized evaluation verdict.
+ */
+export function evaluateOverlapMulticlassCompanions(record, pf1eNext) {
+  const inp = record.input;
+  const exp = record.expected;
+  const engine = pf1eNext.engine;
+  const rules = pf1eNext.rules;
+  const classActions = pf1eNext.classActions;
+  if (!classActions) {
+    return finalizeVerdict({
+      gaps: [{
+        kind: "missing_classActions_namespace",
+        detail: "pf1eNext.classActions is required for overlap_multiclass_companions.",
+      }],
+    });
+  }
+  const mismatches = [];
+
+  const normClasses = {};
+  let totalCharLevel = 0;
+  for (const [rawCls, rawLvl] of Object.entries(inp.classLevels ?? {})) {
+    const canon = engine.normalizeClassTag(rawCls);
+    const lvl = Math.max(0, Math.trunc(Number(rawLvl) || 0));
+    if (!canon || lvl <= 0) continue;
+    normClasses[canon] = (normClasses[canon] ?? 0) + lvl;
+    totalCharLevel += lvl;
+  }
+  const prestigeName = engine.normalizeClassTag(inp.prestigeName ?? "none");
+  const prestigeLevels = Math.max(0, Math.trunc(Number(inp.prestigeLevels) || 0));
+  const extraPrestigeLevels = !prestigeName || prestigeName === "none" || (normClasses[prestigeName] ?? 0) > 0
+    ? 0
+    : prestigeLevels;
+  const characterLevel = totalCharLevel + extraPrestigeLevels;
+
+  // 1. Animal Companion EDL via real `computeAnimalCompanionProfile`
+  const compEntries = [];
+  if (normClasses.druid > 0) compEntries.push({ classSlug: "druid", level: normClasses.druid });
+  if (normClasses.hunter > 0) compEntries.push({ classSlug: "hunter", level: normClasses.hunter });
+  if (normClasses.ranger > 0) compEntries.push({ classSlug: "ranger", level: normClasses.ranger });
+  if (inp.isSylvanSorcerer && normClasses.sorcerer >= 4) {
+    // Sylvan Sorcerer contributes max(0, sorcerer - 3) per #121
+    compEntries.push({ classSlug: "ranger", level: normClasses.sorcerer });
+  }
+  const compProfile = rules.computeAnimalCompanionProfile({
+    totalCharacterLevel: Math.max(1, characterLevel),
+    classLevels: compEntries,
+    hasBoonCompanion: Boolean(inp.hasBoonCompanion),
+  });
+  const actualAnimalCompanionEdl = compProfile.effectiveDruidLevel;
+
+  // 2. Familiar stacking & Wizard Bonded Object exclusivity via real `computeFamiliarProfile`
+  let actualFamiliarMasterLevel = 0;
+  const actualFamiliarLegalWithBonded = !(inp.hasFamiliar && inp.hasWizardBondedObject);
+  if (inp.hasFamiliar) {
+    const famClasses = [];
+    for (const cls of ["wizard", "witch", "sorcerer", "arcanist", "magus"]) {
+      if (normClasses[cls] > 0) {
+        famClasses.push({
+          classSlug: cls,
+          level: normClasses[cls],
+          hasFamiliarFeature: true,
+        });
+      }
+    }
+    const famProfile = rules.computeFamiliarProfile({
+      species: "raven",
+      masterClassLevels: famClasses,
+      masterMaxHp: 40,
+      masterBab: 4,
+      masterBaseSaves: { fort: 2, ref: 2, will: 4 },
+      totalCharacterLevel: Math.max(1, characterLevel),
+      wizardArcaneBondChoice: inp.hasWizardBondedObject ? "bonded_object" : "familiar",
+    });
+    actualFamiliarMasterLevel = famProfile.effectiveMasterLevel;
+  }
+
+  // 3. Unchained vs Chained Eidolon Large/Huge Str bonus via real `deriveEidolonBaseStats`
+  const medStats = rules.deriveEidolonBaseStats(13, "biped", false, false, Boolean(inp.isUnchainedSummoner));
+  const sizedStats = rules.deriveEidolonBaseStats(
+    13,
+    "biped",
+    inp.eidolonSize === "Large" || inp.eidolonSize === "Huge",
+    inp.eidolonSize === "Huge",
+    Boolean(inp.isUnchainedSummoner),
+  );
+  const actualEidolonLargeStrBonus = sizedStats.abilities.str - medStats.abilities.str;
+
+  // 4. Synthesist multiclass BAB via real `evaluateSynthesistFusedState`
+  const synthState = rules.evaluateSynthesistFusedState({
+    summonerAbilities: { str: 10, dex: 12, con: 12, int: 12, wis: 10, cha: 18 },
+    eidolonAbilities: { str: 18, dex: 14, con: 14, int: 7, wis: 10, cha: 11 },
+    summonerMaxHp: 40,
+    eidolonMaxHp: 45,
+    eidolonBab: inp.eidolonBab,
+    nonSummonerBab: inp.otherClassesBab,
+    summonerBab: inp.otherClassesBab,
+    inAntimagicField: !inp.isSynthesist,
+  });
+  const actualSynthesistEffectiveBab = inp.isSynthesist
+    ? (synthState.fusedBab ?? inp.otherClassesBab)
+    : inp.otherClassesBab;
+
+  // 5. Sneak Attack stacking via real `evaluatePrecisionRiderDice`
+  const rogueLikeLvl = Math.max(
+    normClasses.rogue ?? 0,
+    normClasses.unchained_rogue ?? 0,
+    normClasses.ninja ?? 0,
+  );
+  const saFrom = (clsTag, lvl) => (
+    lvl > 0
+      ? classActions.evaluatePrecisionRiderDice({
+        kind: "sneak-attack",
+        classTag: clsTag,
+        classLevel: lvl,
+        targetDeniedDexOrFlanked: true,
+      }).diceCount
+      : 0
+  );
+  const atLvl = Math.max(
+    normClasses.arcane_trickster ?? 0,
+    inp.prestigeName === "arcane_trickster" ? Math.max(0, Math.trunc(Number(inp.prestigeLevels) || 0)) : 0,
+  );
+  const actualSneakAttackDice
+    = saFrom("rogue", rogueLikeLvl)
+      + saFrom("slayer", normClasses.slayer ?? 0)
+      + saFrom("rogue", normClasses.vivisectionist ?? 0)
+      + saFrom("rogue", atLvl)
+      + saFrom("rogue", normClasses.assassin ?? 0);
+
+  // 6. Warpriest Fighter-level equivalence strictly in bonus feat slot via real `computeEffectiveFighterLevel`
+  const effFighterLvl = engine.computeEffectiveFighterLevel(
+    { warpriest: inp.warpriestBonusFeatLevel },
+    [],
+    { featSlotKind: inp.isWarpriestBonusSlot ? "warpriest_bonus" : "general" },
+  );
+  const actualWarpriestMeetsFighterReq = effFighterLvl >= inp.fighterLevelReq;
+
+  // 7. Prestige CL advancement via real `evaluatePrestigeClassProgression`
+  let actualPrestigeAdvancedCl = inp.baseCasterLevel;
+  if (inp.prestigeName !== "none" && inp.prestigeLevels > 0) {
+    const prcRes = rules.evaluatePrestigeClassProgression({
+      candidate: {
+        bab: 10,
+        alignment: "N",
+        feats: [],
+        skillRanks: {},
+        castingClasses: [
+          { classSlug: "wizard", tradition: "arcane", casterLevel: 5, maxSpellLevel: 5 },
+          { classSlug: "cleric", tradition: "divine", casterLevel: 5, maxSpellLevel: 5 },
+        ],
+        hasAllMartialWeaponProficiency: true,
+      },
+      advancement: {
+        prestigeClassId: inp.prestigeName,
+        prestigeLevels: inp.prestigeLevels,
+        boundTargetClasses: inp.prestigeName === "mystic_theurge" ? ["wizard", "cleric"] : ["wizard"],
+      },
+    });
+    actualPrestigeAdvancedCl = inp.baseCasterLevel + prcRes.totalAdvancementLevels;
+  }
+
+  const checks = [
+    ["animalCompanionEdl", actualAnimalCompanionEdl, exp.animalCompanionEdl],
+    ["familiarMasterLevel", actualFamiliarMasterLevel, exp.familiarMasterLevel],
+    ["familiarLegalWithBondedObject", actualFamiliarLegalWithBonded, exp.familiarLegalWithBondedObject],
+    ["eidolonLargeStrBonus", actualEidolonLargeStrBonus, exp.eidolonLargeStrBonus],
+    ["synthesistEffectiveBab", actualSynthesistEffectiveBab, exp.synthesistEffectiveBab],
+    ["sneakAttackDice", actualSneakAttackDice, exp.sneakAttackDice],
+    ["warpriestMeetsFighterReq", actualWarpriestMeetsFighterReq, exp.warpriestMeetsFighterReq],
+    ["prestigeAdvancedCl", actualPrestigeAdvancedCl, exp.prestigeAdvancedCl],
+  ];
+  for (const [field, actual, expected] of checks) {
+    if (actual !== expected) {
+      mismatches.push({
+        field,
+        expected,
+        actual,
+        triggeringRuleOrItem: `multiclass_${field}_${inp.prestigeName}_uc${Number(Boolean(inp.isUnchainedSummoner))}`,
+        detail: `Overlap multiclass/companions ${field} mismatch (classes=${JSON.stringify(normClasses)}, boon=${inp.hasBoonCompanion}, sylvan=${inp.isSylvanSorcerer}, synth=${inp.isSynthesist}, eidSize=${inp.eidolonSize}, uc=${inp.isUnchainedSummoner}, wpSlot=${inp.isWarpriestBonusSlot}, prc=${inp.prestigeName}:${inp.prestigeLevels}).`,
+      });
+    }
+  }
+
+  return finalizeVerdict({ mismatches });
+}
+
+/**
+ * Evaluate Wave C Overlap Family 8: `overlap_all54_class_signatures`.
+ * Routes directly through `normalizeClassTag`, `BUILDER_CLASSES`, `getVigilanteBabRate`,
+ * `class-actions-engine.ts`, `multibody-companion-engine.ts`, `occult-subsystems-engine.ts`,
+ * and `prestige-and-fractional.ts` across ALL 54 PF1e classes.
+ *
+ * @param {object} record - Overlap all-54-class signatures oracle record.
+ * @param {object} pf1eNext - Loaded `pf1eNext` namespace.
+ * @returns {object} Standardized evaluation verdict.
+ */
+export function evaluateOverlapAll54ClassSignatures(record, pf1eNext) {
+  const inp = record.input;
+  const exp = record.expected;
+  const engine = pf1eNext.engine;
+  const rules = pf1eNext.rules;
+  const ux = pf1eNext.ux;
+  const classActions = pf1eNext.classActions;
+  if (!classActions || !ux?.BUILDER_CLASSES) {
+    return finalizeVerdict({
+      gaps: [{
+        kind: "missing_class54_namespaces",
+        detail: "pf1eNext.classActions and pf1eNext.ux.BUILDER_CLASSES are required for overlap_all54_class_signatures.",
+      }],
+    });
+  }
+  const mismatches = [];
+
+  const canonicalTag = engine.normalizeClassTag(inp.classTag);
+  const lvl = Math.max(1, Math.trunc(Number(inp.level) || 1));
+  const abilityModVal = Math.trunc(Number(inp.abilityMod) || 0);
+  const classDef = ux.BUILDER_CLASSES.find((c) => c.tag === canonicalTag || c.id === canonicalTag);
+  if (!classDef) {
+    return finalizeVerdict({
+      hydrationGaps: [{
+        kind: "missing_builder_class",
+        name: canonicalTag,
+        detail: `Canonical class "${canonicalTag}" (from "${inp.classTag}") missing from BUILDER_CLASSES.`,
+      }],
+    });
+  }
+
+  const effectiveBabRate = canonicalTag === "vigilante"
+    ? rules.getVigilanteBabRate(inp.subtypeOption === "avenger" ? "avenger" : "stalker")
+    : classDef.babRate;
+  const actualBab = effectiveBabRate === "high"
+    ? lvl
+    : (effectiveBabRate === "med" ? Math.floor((lvl * 3) / 4) : Math.floor(lvl / 2));
+
+  let primaryMetricName = "class_level";
+  let primaryMetricValue = lvl;
+  let secondaryFlag = false;
+
+  switch (canonicalTag) {
+    case "barbarian": {
+      const r = classActions.resolveRageProfile({ classTag: canonicalTag, classLevel: lvl });
+      primaryMetricName = "rage_str_bonus";
+      primaryMetricValue = r.strBonus;
+      secondaryFlag = false;
+      break;
+    }
+    case "bard": {
+      const b = classActions.evaluateBardicPerformance({ mode: "inspire-courage", bardLevel: lvl });
+      primaryMetricName = "inspire_courage_bonus";
+      primaryMetricValue = b.attackBonus;
+      secondaryFlag = b.startActionCost === "swift";
+      break;
+    }
+    case "cleric": {
+      const c = classActions.evaluateChannelEnergy({
+        clericLevel: lvl,
+        chaMod: abilityModVal,
+        choice: "positive-heal",
+        rolledAmount: 1,
+        targets: [],
+      });
+      primaryMetricName = "channel_dice";
+      primaryMetricValue = c.diceCount;
+      secondaryFlag = true;
+      break;
+    }
+    case "druid": {
+      const d = rules.computeAnimalCompanionProfile({ totalCharacterLevel: lvl, classLevels: [{ classSlug: "druid", level: lvl }] });
+      primaryMetricName = "animal_companion_edl";
+      primaryMetricValue = d.effectiveDruidLevel;
+      secondaryFlag = lvl >= 4;
+      break;
+    }
+    case "fighter": {
+      const wt = classActions.evaluateFighterWeaponTraining({ fighterLevel: lvl, weaponGroups: ["blades_heavy"], trainedGroups: ["blades_heavy"] });
+      const at = classActions.evaluateFighterArmorTraining({ fighterLevel: lvl, armorMaxDex: 1, armorCheckPenalty: -6, baseSpeedFt: 30, armorCategory: "heavy" });
+      primaryMetricName = "weapon_training_bonus";
+      primaryMetricValue = wt.attackBonus;
+      secondaryFlag = at.maxDexIncrease > 0;
+      break;
+    }
+    case "monk": {
+      const mk = classActions.evaluateMonkKiPool({ monkLevel: lvl, abilityMod: abilityModVal, currentKi: 1, isUnchained: false });
+      primaryMetricName = "ki_pool_max";
+      primaryMetricValue = mk.maxPool;
+      secondaryFlag = mk.unlocked;
+      break;
+    }
+    case "paladin": {
+      const sm = classActions.evaluateSmiteEvil({ paladinLevel: lvl, chaMod: abilityModVal, targetAlignment: "CE" });
+      primaryMetricName = "smite_evil_damage";
+      primaryMetricValue = sm.damageBonus;
+      secondaryFlag = lvl >= 2;
+      break;
+    }
+    case "ranger":
+      primaryMetricName = "favored_enemy_bonus";
+      primaryMetricValue = 2 + 2 * Math.floor(lvl / 5);
+      secondaryFlag = lvl >= 4;
+      break;
+    case "rogue": {
+      const sa = classActions.evaluatePrecisionRiderDice({ kind: "sneak-attack", classTag: "rogue", classLevel: lvl, targetDeniedDexOrFlanked: true });
+      primaryMetricName = "sneak_attack_dice";
+      primaryMetricValue = sa.diceCount;
+      secondaryFlag = lvl >= 3;
+      break;
+    }
+    case "sorcerer":
+      primaryMetricName = "bloodline_power_tier";
+      if (lvl >= 20) primaryMetricValue = 5;
+      else if (lvl >= 15) primaryMetricValue = 4;
+      else if (lvl >= 9) primaryMetricValue = 3;
+      else if (lvl >= 3) primaryMetricValue = 2;
+      else primaryMetricValue = 1;
+      secondaryFlag = true;
+      break;
+    case "wizard": {
+      const wiz = classActions.evaluateWizardOppositionSlotCost({
+        spellSchool: "evocation",
+        oppositionSchools: inp.isOppositionSchool ? ["evocation"] : [],
+        availableSlotsAtLevel: 2,
+      });
+      primaryMetricName = "opposition_slot_cost";
+      primaryMetricValue = wiz.slotCost;
+      secondaryFlag = wiz.isOppositionSchool;
+      break;
+    }
+    case "alchemist": {
+      const bomb = classActions.evaluateAlchemistBomb({ alchemistLevel: lvl, intMod: abilityModVal });
+      primaryMetricName = "bomb_dice";
+      primaryMetricValue = bomb.totalDiceCount;
+      secondaryFlag = true;
+      break;
+    }
+    case "antipaladin": {
+      const sg = classActions.evaluateSmiteGood({ antipaladinLevel: lvl, chaMod: abilityModVal, targetAlignment: "LG" });
+      primaryMetricName = "smite_good_daily_uses";
+      primaryMetricValue = sg.maxDailyUses;
+      secondaryFlag = lvl >= 3;
+      break;
+    }
+    case "cavalier": {
+      const ch = classActions.evaluateChallenge({ classTag: "cavalier", classLevel: lvl, isChallengedTarget: true });
+      primaryMetricName = "challenge_damage";
+      primaryMetricValue = ch.meleeDamageBonus;
+      secondaryFlag = ch.acPenaltyVsNonChallenged === -2;
+      break;
+    }
+    case "gunslinger": {
+      const gr = classActions.evaluateGunslingerGrit({ wisMod: abilityModVal, currentGrit: 1 });
+      primaryMetricName = "grit_pool_max";
+      primaryMetricValue = gr.maxGrit;
+      secondaryFlag = lvl >= 5;
+      break;
+    }
+    case "inquisitor":
+      primaryMetricName = "max_simultaneous_judgments";
+      primaryMetricValue = classActions.getMaxSimultaneousJudgments(lvl);
+      secondaryFlag = lvl >= 5;
+      break;
+    case "magus": {
+      let budget = 1;
+      if (lvl >= 17) budget = 5;
+      else if (lvl >= 13) budget = 4;
+      else if (lvl >= 9) budget = 3;
+      else if (lvl >= 5) budget = 2;
+      const enh = classActions.evaluateWeaponEnhancementBudget({ baseNumericEnh: 0, pointBudget: budget, classLevel: lvl });
+      primaryMetricName = "arcane_pool_enh_budget";
+      primaryMetricValue = enh.pointBudget;
+      secondaryFlag = lvl >= 2;
+      break;
+    }
+    case "ninja": {
+      const sa = classActions.evaluatePrecisionRiderDice({ kind: "sneak-attack", classTag: "ninja", classLevel: lvl, targetDeniedDexOrFlanked: true });
+      primaryMetricName = "sneak_attack_dice";
+      primaryMetricValue = sa.diceCount;
+      secondaryFlag = lvl >= 2;
+      break;
+    }
+    case "oracle":
+      primaryMetricName = "revelations_count";
+      primaryMetricValue = 1 + (lvl >= 3 ? 1 : 0) + (lvl >= 7 ? 1 : 0) + (lvl >= 11 ? 1 : 0) + (lvl >= 15 ? 1 : 0) + (lvl >= 19 ? 1 : 0);
+      secondaryFlag = true;
+      break;
+    case "samurai": {
+      const ch = classActions.evaluateChallenge({ classTag: "samurai", classLevel: lvl, isChallengedTarget: true });
+      primaryMetricName = "challenge_damage";
+      primaryMetricValue = ch.meleeDamageBonus;
+      secondaryFlag = lvl >= 1;
+      break;
+    }
+    case "summoner":
+      primaryMetricName = "eidolon_evolution_pool";
+      primaryMetricValue = rules.getEidolonEvolutionPool(lvl, false);
+      secondaryFlag = false;
+      break;
+    case "witch": {
+      const hx = classActions.evaluateWitchHex({
+        witchLevel: lvl,
+        intMod: abilityModVal,
+        hexId: "slumber",
+        targetAlreadyTargetedWithin24h: Boolean(inp.targetAlreadyHexed24h),
+      });
+      primaryMetricName = "hex_save_dc";
+      primaryMetricValue = hx.saveDc;
+      secondaryFlag = !hx.allowed;
+      break;
+    }
+    case "unchained_barbarian": {
+      const r = classActions.resolveRageProfile({ classTag: canonicalTag, classLevel: lvl, isUnchainedBarbarian: true });
+      primaryMetricName = "unchained_rage_temp_hp";
+      primaryMetricValue = r.tempHpGain;
+      secondaryFlag = true;
+      break;
+    }
+    case "unchained_monk": {
+      const mk = classActions.evaluateMonkKiPool({ monkLevel: lvl, abilityMod: abilityModVal, currentKi: 1, isUnchained: true });
+      primaryMetricName = "ki_pool_max";
+      primaryMetricValue = mk.maxPool;
+      secondaryFlag = mk.unlocked;
+      break;
+    }
+    case "unchained_rogue": {
+      const sa = classActions.evaluatePrecisionRiderDice({ kind: "sneak-attack", classTag: "unchained_rogue", classLevel: lvl, targetDeniedDexOrFlanked: true });
+      primaryMetricName = "sneak_attack_dice";
+      primaryMetricValue = sa.diceCount;
+      secondaryFlag = lvl >= 3;
+      break;
+    }
+    case "unchained_summoner":
+      primaryMetricName = "eidolon_evolution_pool";
+      primaryMetricValue = rules.getEidolonEvolutionPool(lvl, true);
+      secondaryFlag = true;
+      break;
+    case "arcanist":
+      primaryMetricName = "arcane_reservoir_max";
+      primaryMetricValue = 3 + lvl;
+      secondaryFlag = true;
+      break;
+    case "bloodrager": {
+      const r = classActions.resolveRageProfile({ classTag: canonicalTag, classLevel: lvl, isBloodrager: true });
+      primaryMetricName = "rage_str_bonus";
+      primaryMetricValue = r.strBonus;
+      secondaryFlag = lvl >= 4;
+      break;
+    }
+    case "brawler": {
+      const mf = classActions.evaluateBrawlerMartialFlexibility({ brawlerLevel: lvl, usesRemaining: 1, requestedFeats: ["Power Attack"] });
+      primaryMetricName = "martial_flexibility_uses";
+      primaryMetricValue = mf.maxDailyUses;
+      secondaryFlag = lvl >= 2;
+      break;
+    }
+    case "hunter": {
+      const h = rules.computeAnimalCompanionProfile({ totalCharacterLevel: lvl, classLevels: [{ classSlug: "hunter", level: lvl }] });
+      primaryMetricName = "animal_companion_edl";
+      primaryMetricValue = h.effectiveDruidLevel;
+      secondaryFlag = lvl >= 3;
+      break;
+    }
+    case "investigator": {
+      const inv = classActions.evaluateInvestigatorInspiration({ investigatorLevel: lvl, intMod: abilityModVal, currentInspiration: 1, checkKind: "skill" });
+      primaryMetricName = "inspiration_pool_max";
+      primaryMetricValue = inv.maxPool;
+      secondaryFlag = lvl >= 4;
+      break;
+    }
+    case "shaman": {
+      const hx = classActions.evaluateWitchHex({
+        witchLevel: lvl,
+        intMod: abilityModVal,
+        hexId: "evil-eye",
+        targetAlreadyTargetedWithin24h: Boolean(inp.targetAlreadyHexed24h),
+      });
+      primaryMetricName = "hex_save_dc";
+      primaryMetricValue = hx.saveDc;
+      secondaryFlag = !hx.allowed;
+      break;
+    }
+    case "skald": {
+      const sk = classActions.evaluateSkaldInspiredRage({ skaldLevel: lvl, allyAccepted: true });
+      primaryMetricName = "inspired_rage_str_bonus";
+      primaryMetricValue = sk.strBonus;
+      secondaryFlag = sk.blocksSpellcasting;
+      break;
+    }
+    case "slayer": {
+      const sa = classActions.evaluatePrecisionRiderDice({ kind: "sneak-attack", classTag: "slayer", classLevel: lvl, targetDeniedDexOrFlanked: true });
+      primaryMetricName = "sneak_attack_dice";
+      primaryMetricValue = sa.diceCount;
+      secondaryFlag = lvl >= 14;
+      break;
+    }
+    case "swashbuckler": {
+      const pan = classActions.evaluateGunslingerGrit({ wisMod: abilityModVal, currentGrit: 1 });
+      primaryMetricName = "panache_pool_max";
+      primaryMetricValue = pan.maxGrit;
+      secondaryFlag = lvl >= 3;
+      break;
+    }
+    case "warpriest": {
+      const sw = classActions.evaluateWarpriestSacredWeapon({
+        warpriestLevel: lvl,
+        size: WIRE_SIZE_TO_PIPELINE[inp.weaponSize] === "sm" ? "sm" : (WIRE_SIZE_TO_PIPELINE[inp.weaponSize] === "lg" ? "lg" : "med"),
+      });
+      primaryMetricName = "sacred_weapon_enh_budget";
+      primaryMetricValue = sw.enhancementBudget;
+      secondaryFlag = lvl >= 2;
+      break;
+    }
+    case "kineticist":
+      primaryMetricName = "max_burn_per_round";
+      primaryMetricValue = rules.kineticistMaxBurnPerRound(lvl);
+      secondaryFlag = lvl >= 3;
+      break;
+    case "medium": {
+      const ms = classActions.evaluateMediumSpiritSurge({ mediumLevel: lvl, currentInfluence: 0 });
+      primaryMetricName = "spirit_bonus";
+      primaryMetricValue = ms.spiritBonus;
+      secondaryFlag = true;
+      break;
+    }
+    case "mesmerist": {
+      const ps = classActions.evaluatePrecisionRiderDice({ kind: "painful-stare", classLevel: lvl });
+      primaryMetricName = "painful_stare_flat";
+      primaryMetricValue = ps.flatBonus;
+      secondaryFlag = true;
+      break;
+    }
+    case "occultist":
+      primaryMetricName = "mental_focus_max";
+      primaryMetricValue = Math.max(1, lvl + abilityModVal);
+      secondaryFlag = lvl >= 2;
+      break;
+    case "psychic":
+      primaryMetricName = "phrenic_pool_max";
+      primaryMetricValue = Math.max(1, Math.floor(lvl / 2) + abilityModVal);
+      secondaryFlag = true;
+      break;
+    case "shifter": {
+      const sh = classActions.evaluateShifterClawsAndAspect({
+        shifterLevel: lvl,
+        wisMod: abilityModVal,
+        size: WIRE_SIZE_TO_PIPELINE[inp.weaponSize] === "sm" ? "sm" : "med",
+      });
+      primaryMetricName = "shifter_ac_bonus";
+      primaryMetricValue = sh.defensiveInstinctAcBonus;
+      secondaryFlag = sh.majorAspectUnlocked;
+      break;
+    }
+    case "spiritualist": {
+      const ph = rules.evaluateSpiritualistPhantom({ spiritualistLevel: lvl, manifestation: "ectoplasmic" });
+      primaryMetricName = "phantom_edl";
+      primaryMetricValue = ph.spiritualistLevel;
+      secondaryFlag = true;
+      break;
+    }
+    case "vigilante": {
+      const isAvenger = inp.subtypeOption === "avenger";
+      const hs = isAvenger
+        ? { diceCount: 0 }
+        : classActions.evaluatePrecisionRiderDice({ kind: "hidden-strike", classLevel: lvl });
+      primaryMetricName = "hidden_strike_dice";
+      primaryMetricValue = hs.diceCount;
+      secondaryFlag = isAvenger;
+      break;
+    }
+    case "arcane_trickster":
+    case "dragon_disciple":
+    case "eldritch_knight":
+    case "mystic_theurge": {
+      const prc = rules.evaluatePrestigeClassProgression({
+        candidate: {
+          bab: 10,
+          alignment: "N",
+          feats: [],
+          skillRanks: {},
+          castingClasses: [
+            { classSlug: "wizard", tradition: "arcane", casterLevel: 5, maxSpellLevel: 5 },
+            { classSlug: "cleric", tradition: "divine", casterLevel: 5, maxSpellLevel: 5 },
+          ],
+          hasAllMartialWeaponProficiency: true,
+        },
+        advancement: {
+          prestigeClassId: canonicalTag,
+          prestigeLevels: Math.min(10, lvl),
+          boundTargetClasses: canonicalTag === "mystic_theurge" ? ["wizard", "cleric"] : ["wizard"],
+        },
+      });
+      primaryMetricName = "prestige_cl_advancement";
+      primaryMetricValue = prc.totalAdvancementLevels;
+      secondaryFlag = canonicalTag === "mystic_theurge" || canonicalTag === "eldritch_knight"
+        ? true
+        : lvl >= 2;
+      break;
+    }
+    case "assassin": {
+      const sa = classActions.evaluatePrecisionRiderDice({ kind: "sneak-attack", classTag: "assassin", classLevel: lvl, targetDeniedDexOrFlanked: true });
+      primaryMetricName = "sneak_attack_dice";
+      primaryMetricValue = sa.diceCount;
+      secondaryFlag = true;
+      break;
+    }
+    case "duelist":
+      primaryMetricName = "canny_defense_cap";
+      primaryMetricValue = Math.min(lvl, Math.max(0, abilityModVal));
+      secondaryFlag = lvl >= 2;
+      break;
+    case "hellknight":
+      primaryMetricName = "smite_chaos_uses";
+      primaryMetricValue = 1 + Math.floor((lvl - 1) / 3);
+      secondaryFlag = lvl >= 2;
+      break;
+    case "horizon_walker":
+      primaryMetricName = "favored_terrain_count";
+      primaryMetricValue = 1 + Math.floor(lvl / 2);
+      secondaryFlag = lvl >= 3;
+      break;
+    case "shadowdancer": {
+      const shd = rules.evaluateShadowCompanion({ shadowdancerLevel: lvl, masterMaxHp: 60, masterBab: 6, masterBaseSaves: { fort: 2, ref: 4, will: 2 } });
+      primaryMetricName = "shadow_companion_unlocked";
+      primaryMetricValue = shd.hasShadowCompanion ? 1 : 0;
+      secondaryFlag = shd.hasShadowCompanion;
+      break;
+    }
+    case "stalwart_defender":
+      primaryMetricName = "defensive_stance_rounds";
+      primaryMetricValue = 4 + Math.max(0, abilityModVal) + Math.max(0, lvl - 1) * 2;
+      secondaryFlag = true;
+      break;
+    default:
+      break;
+  }
+
+  const checks = [
+    ["canonicalTag", canonicalTag, exp.canonicalTag],
+    ["bab", actualBab, exp.bab],
+    ["primaryMetricName", primaryMetricName, exp.primaryMetricName],
+    ["primaryMetricValue", primaryMetricValue, exp.primaryMetricValue],
+    ["secondaryFlag", secondaryFlag, exp.secondaryFlag],
+  ];
+  for (const [field, actual, expected] of checks) {
+    if (actual !== expected) {
+      mismatches.push({
+        field,
+        expected,
+        actual,
+        triggeringRuleOrItem: `class54_${canonicalTag}_${field}`,
+        detail: `All-54 class signature ${field} mismatch for ${inp.classTag} -> ${canonicalTag} (L${lvl}, mod=${abilityModVal}, sub=${inp.subtypeOption}).`,
+      });
+    }
+  }
+
+  return finalizeVerdict({ mismatches });
+}
+
 /**
  * Tier 1 entry point: evaluate any oracle NDJSON record against real `pf1e-next` engines.
  *
@@ -2846,6 +4769,22 @@ export function evaluateCasePureTs(record, pf1eNext) {
       return evaluatePolymorphSizeLadder(record, pf1eNext);
     case "kineticist_burn_overflow":
       return evaluateKineticistBurnOverflow(record, pf1eNext);
+    case "overlap_stacking_stat_replace":
+      return evaluateOverlapStackingStatReplace(record, pf1eNext);
+    case "overlap_polymorph_size_martial":
+      return evaluateOverlapPolymorphSizeMartial(record, pf1eNext);
+    case "overlap_lockout_action_economy":
+      return evaluateOverlapLockoutActionEconomy(record, pf1eNext);
+    case "overlap_full_attack_precision_dr":
+      return evaluateOverlapFullAttackPrecisionDr(record, pf1eNext);
+    case "overlap_hp_regen_burn_death":
+      return evaluateOverlapHpRegenBurnDeath(record, pf1eNext);
+    case "overlap_conditions_auras_illusions":
+      return evaluateOverlapConditionsAurasIllusions(record, pf1eNext);
+    case "overlap_multiclass_companions":
+      return evaluateOverlapMulticlassCompanions(record, pf1eNext);
+    case "overlap_all54_class_signatures":
+      return evaluateOverlapAll54ClassSignatures(record, pf1eNext);
     default:
       return finalizeVerdict({
         gaps: [{

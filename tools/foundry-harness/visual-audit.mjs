@@ -1607,7 +1607,7 @@ async function main() {
       });
       await ally.update({ "system.attributes.hp.offset": -13 });
 
-      const [pcTok, allyTok, npcTok] = await canvas.scene.createEmbeddedDocuments("Token", [
+      const createdTokens = await canvas.scene.createEmbeddedDocuments("Token", [
         {
           name: "Valerius Voss",
           actorId: pc.id,
@@ -1633,6 +1633,9 @@ async function main() {
           displayName: CONST.TOKEN_DISPLAY_MODES.OWNER,
         },
       ]);
+      const pcTok = createdTokens.find((t) => t.actorId === pc.id) ?? createdTokens[0];
+      const allyTok = createdTokens.find((t) => t.actorId === ally.id) ?? createdTokens[1];
+      const npcTok = createdTokens.find((t) => t.actorId === npc.id) ?? createdTokens[2];
 
       const rhUi = pf1.applications.resourceHistoryUI;
       if (rhUi?.isRegistered) {

@@ -354,6 +354,25 @@ export function buildMovementResolutionPayloads(input: {
 }
 
 /**
+ * Deep-clones a `MovementAooCardState` into a plain mutable object/array tree safe for
+ * Foundry v14 `ChatMessage.create`, `message.update`, and `message.setFlag`
+ * (`DocumentFlagsField._cleanType -> #reconstructOperators` mutates array indices in place
+ * and throws `TypeError: Cannot assign to read only property '0'` on frozen arrays).
+ */
+export function cloneMutableMovementAooFlagPayload(
+  state: MovementAooCardState,
+): MovementAooCardState {
+  try {
+    if (typeof structuredClone === "function") {
+      return structuredClone(state);
+    }
+  } catch {
+    // Fall through to JSON clone
+  }
+  return JSON.parse(JSON.stringify(state)) as MovementAooCardState;
+}
+
+/**
  * Strip exact NPC CMD / Acrobatics DCs from public ChatMessage flags under GM Privacy Mode
  * so player clients NEVER receive enemy CMD numbers over the wire!
  */

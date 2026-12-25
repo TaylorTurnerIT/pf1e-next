@@ -48,6 +48,7 @@ import {
   MovementAooDeduper,
   buildMovementAooCardViewModel,
   buildMovementResolutionPayloads,
+  cloneMutableMovementAooFlagPayload,
   isEnemyHiddenOrAmbush,
   renderMovementAooCardFallbackHtml,
   sanitizeMovementCardStateForPublic,
@@ -1524,7 +1525,9 @@ export class TacticalOverlayController {
     if (publicCard) {
       // Public chat message HTML is ALWAYS player-safe (GM clients hydrate exact DCs dynamically without leaking CMD!)
       const publicContent = await renderCardHtml(publicCard, "player");
-      const publicFlagState = sanitizeMovementCardStateForPublic(publicCard, gmPrivacyMode);
+      const publicFlagState = cloneMutableMovementAooFlagPayload(
+        sanitizeMovementCardStateForPublic(publicCard, gmPrivacyMode),
+      );
       await ChatMsg.create({
         content: publicContent,
         flags: {
@@ -1540,6 +1543,7 @@ export class TacticalOverlayController {
     if (gmAmbushCard) {
       const gmWhisperIds = this.#resolveGmWhisperRecipients();
       const ambushContent = await renderCardHtml(gmAmbushCard, "gm");
+      const ambushFlagState = cloneMutableMovementAooFlagPayload(gmAmbushCard);
       await ChatMsg.create({
         content: ambushContent,
         whisper: gmWhisperIds,
@@ -1547,7 +1551,7 @@ export class TacticalOverlayController {
           "pf1-next": {
             type: "movement-aoo-ambush",
             gmPrivacyMode: true,
-            movementAoo: gmAmbushCard,
+            movementAoo: ambushFlagState,
           },
         },
       });

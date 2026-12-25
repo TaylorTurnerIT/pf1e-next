@@ -73,7 +73,7 @@ describe("Wave 19A: Golden Proof Oracle Sync & Secret Keeper Trait Split", () =>
     expect(oracle.formal_prover_self_test.eitr_2021_checks.passed).toBe(14);
 
     expect(oracle.lean_theorem_witnesses.original_book_verified).toBe(false);
-    expect(oracle.lean_theorem_witnesses.theorem_count).toBe(283);
+    expect(oracle.lean_theorem_witnesses.theorem_count).toBe(305);
     expect(oracle.lean_theorem_witnesses.sorry_count).toBe(0);
 
     // Confirm all 3 fixed Iron Will Alchemists include +2 Will (9 total instead of 7)
@@ -129,7 +129,7 @@ describe("Wave 19A: Extended Differential Fuzzer Protocol & Pure-TS Evaluators",
       "polymorph_size_ladder",
       "kineticist_burn_overflow",
     ]);
-    expect(SUPPORTED_ORACLE_FAMILIES).toHaveLength(8);
+    expect(SUPPORTED_ORACLE_FAMILIES).toHaveLength(16);
   });
 
   it("distinguishes targetInvisible from targetHidden under See Invisibility in miss_chance_mirror_image", () => {
@@ -457,7 +457,7 @@ describe.skipIf(!HAS_LOCAL_FOUNDRY || !HAS_TRACK_B)("Wave 19A: Live --include-ex
       expect(report.summary.uniqueHydrationGapCount).toBe(0);
       expect(report.summary.workerErrorCount).toBe(0);
       expect(Object.keys(report.byFamily)).toHaveLength(8);
-      for (const fam of SUPPORTED_ORACLE_FAMILIES) {
+      for (const fam of [...ORACLE_FAMILIES, ...EXTENDED_ORACLE_FAMILIES]) {
         expect(report.byFamily[fam]?.total).toBeGreaterThanOrEqual(4);
         expect(report.byFamily[fam]?.match).toBe(report.byFamily[fam]?.total);
       }

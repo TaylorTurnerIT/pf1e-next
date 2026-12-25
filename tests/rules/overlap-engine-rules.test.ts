@@ -415,7 +415,7 @@ describe("Wave A — Pure-TS Engine & Rules Multi-Ability Overlaps", () => {
     expect(spOver.legal).toBe(false);
     expect(spOver.violations.some((v) => v.code === "SPELL_PERFECTION_EXCEEDS_9TH")).toBe(true);
 
-    // L3 Fireball + Heighten (to 5th) + Magical Lineage (-1) => slot 4, DC 4 (never DC 5 in slot 4!)
+    // L3 Fireball + Heighten (to 5th) + Magical Lineage (-1) => Heighten is irreducible (slot 5, DC 5; never DC 5 in slot 4!)
     const heightenReduced = resolveMetamagic({
       spellName: "Fireball",
       baseSpellLevel: 3,
@@ -425,8 +425,8 @@ describe("Wave A — Pure-TS Engine & Rules Multi-Ability Overlaps", () => {
       hasMagicalLineage: true,
     });
     expect(heightenReduced.legal).toBe(true);
-    expect(heightenReduced.effectiveSlotLevel).toBe(4);
-    expect(heightenReduced.effectiveDcSpellLevel).toBe(4);
+    expect(heightenReduced.effectiveSlotLevel).toBe(5);
+    expect(heightenReduced.effectiveDcSpellLevel).toBe(5);
 
     // Spontaneous full-round + non-Quicken + Rod of Quicken => ILLEGAL (casting time > 1 full round)
     const rodFullRound = resolveMetamagic({

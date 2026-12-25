@@ -42,6 +42,8 @@ const CANONICAL_CLASS_TAG_ALIASES: Readonly<Record<string, string>> = Object.fre
   stalwartdefender: "stalwart_defender",
   shadow_dancer: "shadowdancer",
   hell_knight: "hellknight",
+  iron_knight: "hellknight",
+  ironknight: "hellknight",
 });
 
 /**

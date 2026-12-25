@@ -1,10 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-25T07:49:32Z",
-  "prover_commit": "66cfe67",
+  "generated_at_utc": "2026-12-25T19:35:53Z",
+  "prover_commit": "e136d0b",
   "original_book_verified": false,
   "build_count": 10,
   "negative_trap_count": 15,
+  "overlap_golden_vector_count": 18,
   "builds": [
     {
       "build_id": "alchemist12_fast_bombs_eitr",
@@ -3497,7 +3498,7 @@
         "original_book_verified": false
       },
       {
-        "name": "Trap_91_INHERIT01_NonMonk_Unarmed_MagicFang",
+        "name": "Trap_91_INHERIT01_NonMonk_Unarmed_MagicWeapon",
         "expected_axiom": "A_INHERIT_01",
         "caught": true,
         "status": "PROVEN_ILLEGAL_UNSAT",
@@ -3815,7 +3816,7 @@
     "original_book_verified": false
   },
   "lean_theorem_witnesses": {
-    "theorem_count": 283,
+    "theorem_count": 305,
     "sorry_count": 0,
     "sorry_locations": [],
     "theorems": [
@@ -4375,6 +4376,11 @@
         "full_name": "PF1e.CharacterLegality.wave4a_cave_druid_wild_shape_delayed_to_6"
       },
       {
+        "module": "PF1e.CharacterLegality",
+        "theorem": "vigilante_avenger_full_bab_vs_stalker_med_bab",
+        "full_name": "PF1e.CharacterLegality.vigilante_avenger_full_bab_vs_stalker_med_bab"
+      },
+      {
         "module": "PF1e.CombatRules",
         "theorem": "actual_size_spells_never_stack",
         "full_name": "PF1e.CombatRules.actual_size_spells_never_stack"
@@ -4803,6 +4809,111 @@
         "module": "PF1e.MultiBody",
         "theorem": "familiar_hp_half_master_and_skill_sharing_verified",
         "full_name": "PF1e.MultiBody.familiar_hp_half_master_and_skill_sharing_verified"
+      },
+      {
+        "module": "PF1e.OverlapLaws",
+        "theorem": "law_a_vuln_before_er_dominates_er_first",
+        "full_name": "PF1e.OverlapLaws.law_a_vuln_before_er_dominates_er_first"
+      },
+      {
+        "module": "PF1e.OverlapLaws",
+        "theorem": "law_a_vuln_before_er_counterexamples",
+        "full_name": "PF1e.OverlapLaws.law_a_vuln_before_er_counterexamples"
+      },
+      {
+        "module": "PF1e.OverlapLaws",
+        "theorem": "law_b_cha_faq_deflection_stacks_untyped_collapses",
+        "full_name": "PF1e.OverlapLaws.law_b_cha_faq_deflection_stacks_untyped_collapses"
+      },
+      {
+        "module": "PF1e.OverlapLaws",
+        "theorem": "law_b_same_source_dodge_and_untyped_collapses_in_ledger",
+        "full_name": "PF1e.OverlapLaws.law_b_same_source_dodge_and_untyped_collapses_in_ledger"
+      },
+      {
+        "module": "PF1e.OverlapLaws",
+        "theorem": "law_b_same_source_collapse_all_bonus_types",
+        "full_name": "PF1e.OverlapLaws.law_b_same_source_collapse_all_bonus_types"
+      },
+      {
+        "module": "PF1e.OverlapLaws",
+        "theorem": "law_c_kineticist_unhealable_burn_floor",
+        "full_name": "PF1e.OverlapLaws.law_c_kineticist_unhealable_burn_floor"
+      },
+      {
+        "module": "PF1e.OverlapLaws",
+        "theorem": "law_c_temp_hp_nonlethal_ko_iff",
+        "full_name": "PF1e.OverlapLaws.law_c_temp_hp_nonlethal_ko_iff"
+      },
+      {
+        "module": "PF1e.OverlapLaws",
+        "theorem": "law_d_unsuppressed_regeneration_overrides_death",
+        "full_name": "PF1e.OverlapLaws.law_d_unsuppressed_regeneration_overrides_death"
+      },
+      {
+        "module": "PF1e.OverlapLaws",
+        "theorem": "law_d_hard_to_kill_diehard_and_suppressed_regen",
+        "full_name": "PF1e.OverlapLaws.law_d_hard_to_kill_diehard_and_suppressed_regen"
+      },
+      {
+        "module": "PF1e.OverlapLaws",
+        "theorem": "law_d_hard_to_kill_auto_stabilizes",
+        "full_name": "PF1e.OverlapLaws.law_d_hard_to_kill_auto_stabilizes"
+      },
+      {
+        "module": "PF1e.OverlapLaws",
+        "theorem": "law_e_ex_healing_preserves_bleed_magic_and_dc15_stop",
+        "full_name": "PF1e.OverlapLaws.law_e_ex_healing_preserves_bleed_magic_and_dc15_stop"
+      },
+      {
+        "module": "PF1e.OverlapLaws",
+        "theorem": "law_f_aura_of_cowardice_strips_fear_preserves_mind_affecting",
+        "full_name": "PF1e.OverlapLaws.law_f_aura_of_cowardice_strips_fear_preserves_mind_affecting"
+      },
+      {
+        "module": "PF1e.OverlapLaws",
+        "theorem": "law_g_dirge_of_doom_asymmetric_fear_escalation",
+        "full_name": "PF1e.OverlapLaws.law_g_dirge_of_doom_asymmetric_fear_escalation"
+      },
+      {
+        "module": "PF1e.OverlapLaws",
+        "theorem": "law_g_escalating_fear_commutes_and_dirge_never_escalates",
+        "full_name": "PF1e.OverlapLaws.law_g_escalating_fear_commutes_and_dirge_never_escalates"
+      },
+      {
+        "module": "PF1e.OverlapLaws",
+        "theorem": "law_h_unchained_eidolon_half_size_stat_scaling",
+        "full_name": "PF1e.OverlapLaws.law_h_unchained_eidolon_half_size_stat_scaling"
+      },
+      {
+        "module": "PF1e.OverlapLaws",
+        "theorem": "law_h_synthesist_multiclass_bab_preserves_other_classes",
+        "full_name": "PF1e.OverlapLaws.law_h_synthesist_multiclass_bab_preserves_other_classes"
+      },
+      {
+        "module": "PF1e.OverlapLaws",
+        "theorem": "law_i_kineticist_supercharge_l11_full_plus_move_eq_five",
+        "full_name": "PF1e.OverlapLaws.law_i_kineticist_supercharge_l11_full_plus_move_eq_five"
+      },
+      {
+        "module": "PF1e.OverlapLaws",
+        "theorem": "law_i_kineticist_internal_buffer_at_most_one_per_talent",
+        "full_name": "PF1e.OverlapLaws.law_i_kineticist_internal_buffer_at_most_one_per_talent"
+      },
+      {
+        "module": "PF1e.OverlapLaws",
+        "theorem": "law_j_spontaneous_quicken_plus_non_quicken_is_swift",
+        "full_name": "PF1e.OverlapLaws.law_j_spontaneous_quicken_plus_non_quicken_is_swift"
+      },
+      {
+        "module": "PF1e.OverlapLaws",
+        "theorem": "law_j_spontaneous_non_quicken_without_quicken_rejected",
+        "full_name": "PF1e.OverlapLaws.law_j_spontaneous_non_quicken_without_quicken_rejected"
+      },
+      {
+        "module": "PF1e.OverlapLaws",
+        "theorem": "law_j_sorcerer_quickened_empowered_swift_certificate_witness",
+        "full_name": "PF1e.OverlapLaws.law_j_sorcerer_quickened_empowered_swift_certificate_witness"
       },
       {
         "module": "PF1e.PowerAlgebra",
@@ -5236,5 +5347,890 @@
       }
     ],
     "original_book_verified": false
-  }
+  },
+  "overlap_golden_vectors": [
+    {
+      "schemaVersion": "1.0.0",
+      "seed": 20261225,
+      "caseId": "golden_overlap_stacking_paralyzed_faq2013",
+      "family": "overlap_stacking_stat_replace",
+      "subfamily": "paralyzed_and_same_ability_untyped",
+      "profiles": [
+        "core_stats",
+        "amf_stacking"
+      ],
+      "original_book_verified": false,
+      "input": {
+        "baseAbilities": {
+          "str": 16,
+          "dex": 18,
+          "con": 14,
+          "int": 10,
+          "wis": 12,
+          "cha": 16
+        },
+        "drain": {
+          "con": 2
+        },
+        "penalty": {
+          "con": 2
+        },
+        "paralyzed": true,
+        "baseBab": 8,
+        "size": "Medium",
+        "armorBonus": 6,
+        "armorMaxDex": 3,
+        "shieldBonus": 2,
+        "dexDenied": true,
+        "modifiers": [
+          {
+            "target": "ac",
+            "value": 2,
+            "bonusType": "deflection",
+            "source": "item:ring",
+            "abilitySource": null
+          },
+          {
+            "target": "ac",
+            "value": 3,
+            "bonusType": "deflection",
+            "source": "spell:sof",
+            "abilitySource": null
+          },
+          {
+            "target": "ac",
+            "value": 2,
+            "bonusType": "dodge",
+            "source": "feat:dodge",
+            "abilitySource": null
+          },
+          {
+            "target": "ac",
+            "value": 3,
+            "bonusType": "untyped",
+            "source": "class:a",
+            "abilitySource": "cha"
+          },
+          {
+            "target": "ac",
+            "value": 4,
+            "bonusType": "untyped",
+            "source": "class:b",
+            "abilitySource": "cha"
+          }
+        ]
+      },
+      "expected": {
+        "effectiveAbilities": {
+          "str": 0,
+          "dex": 0,
+          "con": 10,
+          "int": 10,
+          "wis": 12,
+          "cha": 16
+        },
+        "abilityMods": {
+          "str": -5,
+          "dex": -5,
+          "con": 0,
+          "int": 0,
+          "wis": 1,
+          "cha": 3
+        },
+        "effectiveDexToAc": -5,
+        "ac": 20,
+        "touchAc": 12,
+        "flatFootedAc": 20,
+        "cmd": 15,
+        "flatFootedCmd": 15,
+        "original_book_verified": false
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "seed": 20261225,
+      "caseId": "golden_overlap_stacking_drain_penalty_cmd",
+      "family": "overlap_stacking_stat_replace",
+      "subfamily": "drain_penalty_floor_and_cmd",
+      "profiles": [
+        "core_stats",
+        "amf_stacking"
+      ],
+      "original_book_verified": false,
+      "input": {
+        "baseAbilities": {
+          "str": 14,
+          "dex": 20,
+          "con": 14,
+          "int": 10,
+          "wis": 12,
+          "cha": 10
+        },
+        "drain": {
+          "str": 10
+        },
+        "penalty": {
+          "str": 8
+        },
+        "paralyzed": false,
+        "baseBab": 10,
+        "size": "Large",
+        "armorBonus": 9,
+        "armorMaxDex": 1,
+        "shieldBonus": 0,
+        "dexDenied": false,
+        "modifiers": [
+          {
+            "target": "ac",
+            "value": 2,
+            "bonusType": "deflection",
+            "source": "item:ring",
+            "abilitySource": null
+          },
+          {
+            "target": "ac",
+            "value": 1,
+            "bonusType": "dodge",
+            "source": "feat:dodge",
+            "abilitySource": null
+          },
+          {
+            "target": "ac",
+            "value": 2,
+            "bonusType": "dodge",
+            "source": "feat:dodge",
+            "abilitySource": null
+          },
+          {
+            "target": "ac",
+            "value": -2,
+            "bonusType": "penalty",
+            "source": "cond:charge",
+            "abilitySource": null
+          },
+          {
+            "target": "cmd",
+            "value": 2,
+            "bonusType": "insight",
+            "source": "item:ioun",
+            "abilitySource": null
+          }
+        ]
+      },
+      "expected": {
+        "effectiveAbilities": {
+          "str": 1,
+          "dex": 20,
+          "con": 14,
+          "int": 10,
+          "wis": 12,
+          "cha": 10
+        },
+        "abilityMods": {
+          "str": -5,
+          "dex": 5,
+          "con": 2,
+          "int": 0,
+          "wis": 1,
+          "cha": 0
+        },
+        "effectiveDexToAc": 1,
+        "ac": 21,
+        "touchAc": 12,
+        "flatFootedAc": 18,
+        "cmd": 25,
+        "flatFootedCmd": 18,
+        "original_book_verified": false
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "seed": 20261225,
+      "caseId": "golden_overlap_poly_beast_shape_wild_strong_jaw",
+      "family": "overlap_polymorph_size_martial",
+      "subfamily": "beast_shape_2_wild_zero_na",
+      "profiles": [
+        "core_stats",
+        "combat_dr_er",
+        "amf_stacking"
+      ],
+      "original_book_verified": false,
+      "input": {
+        "baseSize": "Medium",
+        "targetSize": "Large",
+        "spell": "beast_shape_2",
+        "baseNaturalArmor": 4,
+        "formNaturalArmor": 0,
+        "armorBonus": 7,
+        "armorHasWild": true,
+        "armorMaxDex": 3,
+        "weaponBaseDice": "1d8",
+        "weaponBaseSize": "Medium",
+        "enlargeActive": true,
+        "leadBladesActive": true,
+        "strongJawActive": true,
+        "isNaturalWeapon": true
+      },
+      "expected": {
+        "effectiveArmorBonus": 7,
+        "effectiveMaxDex": null,
+        "effectiveNaturalArmor": 0,
+        "effectiveSize": "Large",
+        "effectiveWeaponDice": "4d6",
+        "sizeChangesCount": 2,
+        "original_book_verified": false
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "seed": 20261225,
+      "caseId": "golden_overlap_poly_dragon_melded_lead_blades",
+      "family": "overlap_polymorph_size_martial",
+      "subfamily": "dragon_form_1_melded_manufactured",
+      "profiles": [
+        "core_stats",
+        "combat_dr_er",
+        "amf_stacking"
+      ],
+      "original_book_verified": false,
+      "input": {
+        "baseSize": "Medium",
+        "targetSize": "Large",
+        "spell": "dragon_form_1",
+        "baseNaturalArmor": 2,
+        "formNaturalArmor": 4,
+        "armorBonus": 9,
+        "armorHasWild": true,
+        "armorMaxDex": 1,
+        "weaponBaseDice": "1d8",
+        "weaponBaseSize": "Medium",
+        "enlargeActive": true,
+        "leadBladesActive": true,
+        "strongJawActive": true,
+        "isNaturalWeapon": false
+      },
+      "expected": {
+        "effectiveArmorBonus": 0,
+        "effectiveMaxDex": null,
+        "effectiveNaturalArmor": 4,
+        "effectiveSize": "Large",
+        "effectiveWeaponDice": "3d6",
+        "sizeChangesCount": 2,
+        "original_book_verified": false
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "seed": 20261225,
+      "caseId": "golden_overlap_lockout_brawler_shield_spell_perfection",
+      "family": "overlap_lockout_action_economy",
+      "subfamily": "brawler_flurry_and_spell_perfection_cap",
+      "profiles": [
+        "spells_metamagic",
+        "combat_dr_er",
+        "amf_stacking"
+      ],
+      "original_book_verified": false,
+      "input": {
+        "classLevels": {
+          "brawler": 8
+        },
+        "bab": 8,
+        "flurryActive": true,
+        "feralCombatTraining": false,
+        "usingNaturalWeapon": false,
+        "twfOffhandRequested": true,
+        "secondaryNaturalsRequested": true,
+        "wearingShield": true,
+        "hasteActive": true,
+        "inRage": false,
+        "inAntimagicField": false,
+        "isPolymorphed": false,
+        "hasNaturalSpell": false,
+        "spellLevel": 6,
+        "isSpontaneous": false,
+        "metamagicAdjustments": [
+          2
+        ],
+        "reducerTotal": 1,
+        "isHeighten": false,
+        "heightenTargetLevel": null,
+        "spellPerfectionActive": true,
+        "spellPerfectionFreeAdj": 4,
+        "quickenApplied": true,
+        "swiftActionAlreadyUsed": false
+      },
+      "expected": {
+        "flurryLegal": true,
+        "flurryUsesCount": 5,
+        "twfAllowed": false,
+        "secondaryNaturalsAllowed": false,
+        "canCastSpell": true,
+        "effectiveSpellLevel": 7,
+        "spellLegalUnder9thCap": false,
+        "castAction": "blocked",
+        "original_book_verified": false
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "seed": 20261225,
+      "caseId": "golden_overlap_lockout_monk_shield_heighten_spont",
+      "family": "overlap_lockout_action_economy",
+      "subfamily": "monk_shield_blocked_and_heighten_spontaneous",
+      "profiles": [
+        "spells_metamagic",
+        "combat_dr_er",
+        "amf_stacking"
+      ],
+      "original_book_verified": false,
+      "input": {
+        "classLevels": {
+          "monk": 6
+        },
+        "bab": 4,
+        "flurryActive": true,
+        "feralCombatTraining": false,
+        "usingNaturalWeapon": false,
+        "twfOffhandRequested": true,
+        "secondaryNaturalsRequested": false,
+        "wearingShield": true,
+        "hasteActive": false,
+        "inRage": false,
+        "inAntimagicField": false,
+        "isPolymorphed": true,
+        "hasNaturalSpell": true,
+        "spellLevel": 3,
+        "isSpontaneous": true,
+        "metamagicAdjustments": [],
+        "reducerTotal": 2,
+        "isHeighten": true,
+        "heightenTargetLevel": 5,
+        "spellPerfectionActive": false,
+        "spellPerfectionFreeAdj": 0,
+        "quickenApplied": false,
+        "swiftActionAlreadyUsed": false
+      },
+      "expected": {
+        "flurryLegal": false,
+        "flurryUsesCount": 0,
+        "twfAllowed": true,
+        "secondaryNaturalsAllowed": false,
+        "canCastSpell": true,
+        "effectiveSpellLevel": 5,
+        "spellLegalUnder9thCap": true,
+        "castAction": "full-round",
+        "original_book_verified": false
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "seed": 20261225,
+      "caseId": "golden_overlap_combat_bane_vuln_dr_and",
+      "family": "overlap_full_attack_precision_dr",
+      "subfamily": "bane_tier5_spirited_vuln_before_er",
+      "profiles": [
+        "combat_dr_er",
+        "swarms_regen"
+      ],
+      "original_book_verified": false,
+      "input": {
+        "attackBonus": 18,
+        "bab": 12,
+        "powerAttackActive": true,
+        "weaponTwoHanded": true,
+        "weaponOffHand": false,
+        "weaponBaseEnh": 3,
+        "baneMatching": true,
+        "arcaneOrSacredEnhAdd": 2,
+        "formulaIncludesEnh": true,
+        "isCharging": true,
+        "spiritedCharge": true,
+        "isVitalStrike": true,
+        "isFullAttack": false,
+        "rayCount": 3,
+        "sneakAttackDice": 4,
+        "targetImmuneCritical": true,
+        "targetImmunePrecision": false,
+        "targetVulnerabilityFire": true,
+        "targetFireResistance": 10,
+        "rawFireDamage": 20,
+        "rawWeaponDamage": 30,
+        "weaponMaterials": [],
+        "targetDrValue": 10,
+        "targetDrBypass": "cold_iron,good",
+        "targetDrOperator": "and",
+        "targetHardness": 0
+      },
+      "expected": {
+        "effectiveEnhancement": 7,
+        "weaponEnhBypassTier": 5,
+        "powerAttackAttackPenalty": -4,
+        "powerAttackDamageBonus": 12,
+        "effectiveCritMultiplier": 2,
+        "precisionAppliedOnHit": true,
+        "maxPrecisionRays": 1,
+        "vitalStrikeApplied": false,
+        "fireDamageAfterVulnAndEr": 20,
+        "weaponDamageAfterDrOrHardness": 30,
+        "original_book_verified": false
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "seed": 20261225,
+      "caseId": "golden_overlap_combat_hardness_non_adamantine",
+      "family": "overlap_full_attack_precision_dr",
+      "subfamily": "plus4_does_not_bypass_hardness",
+      "profiles": [
+        "combat_dr_er",
+        "swarms_regen"
+      ],
+      "original_book_verified": false,
+      "input": {
+        "attackBonus": 14,
+        "bab": 8,
+        "powerAttackActive": true,
+        "weaponTwoHanded": false,
+        "weaponOffHand": true,
+        "weaponBaseEnh": 4,
+        "baneMatching": false,
+        "arcaneOrSacredEnhAdd": 0,
+        "formulaIncludesEnh": false,
+        "isCharging": false,
+        "spiritedCharge": false,
+        "isVitalStrike": true,
+        "isFullAttack": true,
+        "rayCount": 2,
+        "sneakAttackDice": 4,
+        "targetImmuneCritical": false,
+        "targetImmunePrecision": true,
+        "targetVulnerabilityFire": false,
+        "targetFireResistance": 10,
+        "rawFireDamage": 15,
+        "rawWeaponDamage": 25,
+        "weaponMaterials": [
+          "silver"
+        ],
+        "targetDrValue": 0,
+        "targetDrBypass": "-",
+        "targetDrOperator": "or",
+        "targetHardness": 10
+      },
+      "expected": {
+        "effectiveEnhancement": 4,
+        "weaponEnhBypassTier": 4,
+        "powerAttackAttackPenalty": -3,
+        "powerAttackDamageBonus": 3,
+        "effectiveCritMultiplier": 1,
+        "precisionAppliedOnHit": false,
+        "maxPrecisionRays": 0,
+        "vitalStrikeApplied": false,
+        "fireDamageAfterVulnAndEr": 5,
+        "weaponDamageAfterDrOrHardness": 15,
+        "original_book_verified": false
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "seed": 20261225,
+      "caseId": "golden_overlap_hp_temp_priority_burn_floor",
+      "family": "overlap_hp_regen_burn_death",
+      "subfamily": "synthesist_banish_and_burn_floor",
+      "profiles": [
+        "stateful_mutations",
+        "swarms_regen",
+        "spells_metamagic"
+      ],
+      "original_book_verified": false,
+      "input": {
+        "maxHp": 80,
+        "currentHp": 60,
+        "conScore": 14,
+        "nonlethal": 30,
+        "characterLevel": 10,
+        "burnPoints": 2,
+        "tempPools": [
+          {
+            "source": "unchained_rage",
+            "amount": 10,
+            "priority": "rage_first"
+          },
+          {
+            "source": "synthesist_eidolon",
+            "amount": 15,
+            "priority": "eidolon"
+          },
+          {
+            "source": "false_life",
+            "amount": 12,
+            "priority": "standard"
+          },
+          {
+            "source": "false_life",
+            "amount": 8,
+            "priority": "standard"
+          }
+        ],
+        "incomingDamage": 30,
+        "incomingHealing": 20,
+        "healingIsMundaneEx": false,
+        "hasBleed": true,
+        "hasHardToKill": true,
+        "hasDiehard": false,
+        "hasFerocity": false,
+        "hasOrcFerocity": false,
+        "orcFerocityUsedToday": false
+      },
+      "expected": {
+        "deathThreshold": -28,
+        "tempHpAfterDamage": 7,
+        "synthesistBanished": true,
+        "hpAfterCycle": 80,
+        "nonlethalAfterCycle": 20,
+        "bleedCleared": true,
+        "condition": "conscious",
+        "burnFloorEnforced": true,
+        "original_book_verified": false
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "seed": 20261225,
+      "caseId": "golden_overlap_hp_orc_ferocity_mundane_bleed",
+      "family": "overlap_hp_regen_burn_death",
+      "subfamily": "orc_ferocity_and_ex_heal_no_bleed_clear",
+      "profiles": [
+        "stateful_mutations",
+        "swarms_regen",
+        "spells_metamagic"
+      ],
+      "original_book_verified": false,
+      "input": {
+        "maxHp": 40,
+        "currentHp": 10,
+        "conScore": 14,
+        "nonlethal": 0,
+        "characterLevel": 5,
+        "burnPoints": 0,
+        "tempPools": [],
+        "incomingDamage": 20,
+        "incomingHealing": 5,
+        "healingIsMundaneEx": true,
+        "hasBleed": true,
+        "hasHardToKill": false,
+        "hasDiehard": false,
+        "hasFerocity": false,
+        "hasOrcFerocity": true,
+        "orcFerocityUsedToday": false
+      },
+      "expected": {
+        "deathThreshold": -14,
+        "tempHpAfterDamage": 0,
+        "synthesistBanished": false,
+        "hpAfterCycle": -5,
+        "nonlethalAfterCycle": 0,
+        "bleedCleared": false,
+        "condition": "staggered",
+        "burnFloorEnforced": false,
+        "original_book_verified": false
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "seed": 20261225,
+      "caseId": "golden_overlap_cond_cowardice_undead_darkness",
+      "family": "overlap_conditions_auras_illusions",
+      "subfamily": "cowardice_mind_affecting_and_true_seeing",
+      "profiles": [
+        "illusions_senses",
+        "stateful_mutations"
+      ],
+      "original_book_verified": false,
+      "input": {
+        "targetCreatureType": "undead",
+        "hasAuraOfCowardice": true,
+        "hasPsychicInception": false,
+        "existingFearStage": 0,
+        "dirgeOfDoomActive": true,
+        "escalatingShakenApplied": true,
+        "orderDirgeFirst": true,
+        "attackerHasTrueSeeing": true,
+        "attackerHasSeeInvisibility": false,
+        "attackerHasLifesense": true,
+        "hasLineOfEffect": true,
+        "inDeeperDarkness": true,
+        "inFogCloud": false,
+        "defenderMirrorImages": 4,
+        "defenderBlinking": true
+      },
+      "expected": {
+        "targetImmuneToFear": true,
+        "targetImmuneToMindAffecting": true,
+        "finalFearStage": 0,
+        "trueSeeingPiercesDarkness": true,
+        "lifesenseDetectsTarget": false,
+        "mirrorImageApplies": false,
+        "missChancePct": 20,
+        "original_book_verified": false
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "seed": 20261225,
+      "caseId": "golden_overlap_cond_dirge_order_fog_blink",
+      "family": "overlap_conditions_auras_illusions",
+      "subfamily": "dirge_crb_p36_order_and_fog_cloud",
+      "profiles": [
+        "illusions_senses",
+        "stateful_mutations"
+      ],
+      "original_book_verified": false,
+      "input": {
+        "targetCreatureType": "humanoid",
+        "hasAuraOfCowardice": false,
+        "hasPsychicInception": false,
+        "existingFearStage": 0,
+        "dirgeOfDoomActive": true,
+        "escalatingShakenApplied": true,
+        "orderDirgeFirst": false,
+        "attackerHasTrueSeeing": false,
+        "attackerHasSeeInvisibility": true,
+        "attackerHasLifesense": true,
+        "hasLineOfEffect": true,
+        "inDeeperDarkness": false,
+        "inFogCloud": true,
+        "defenderMirrorImages": 4,
+        "defenderBlinking": true
+      },
+      "expected": {
+        "targetImmuneToFear": false,
+        "targetImmuneToMindAffecting": false,
+        "finalFearStage": 1,
+        "trueSeeingPiercesDarkness": false,
+        "lifesenseDetectsTarget": true,
+        "mirrorImageApplies": false,
+        "missChancePct": 50,
+        "original_book_verified": false
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "seed": 20261225,
+      "caseId": "golden_overlap_multiclass_boon_unchained_eidolon",
+      "family": "overlap_multiclass_companions",
+      "subfamily": "boon_companion_and_unchained_large_str",
+      "profiles": [
+        "core_stats",
+        "feats_dag",
+        "archetypes",
+        "spells_metamagic"
+      ],
+      "original_book_verified": false,
+      "input": {
+        "classLevels": {
+          "druid": 4,
+          "ranger": 5,
+          "fighter": 3
+        },
+        "hasBoonCompanion": true,
+        "isSylvanSorcerer": false,
+        "isMasterSummoner": false,
+        "isSynthesist": true,
+        "eidolonSize": "Large",
+        "isUnchainedSummoner": true,
+        "eidolonBab": 6,
+        "otherClassesBab": 4,
+        "hasFamiliar": true,
+        "hasWizardBondedObject": false,
+        "warpriestBonusFeatLevel": 8,
+        "isWarpriestBonusSlot": true,
+        "fighterLevelReq": 8,
+        "prestigeName": "eldritch_knight",
+        "prestigeLevels": 4,
+        "baseCasterLevel": 5
+      },
+      "expected": {
+        "animalCompanionEdl": 10,
+        "familiarMasterLevel": 0,
+        "familiarLegalWithBondedObject": true,
+        "eidolonLargeStrBonus": 4,
+        "synthesistEffectiveBab": 10,
+        "sneakAttackDice": 0,
+        "warpriestMeetsFighterReq": true,
+        "prestigeAdvancedCl": 8,
+        "original_book_verified": false
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "seed": 20261225,
+      "caseId": "golden_overlap_multiclass_sneak_dd_bonded_conflict",
+      "family": "overlap_multiclass_companions",
+      "subfamily": "sneak_stack_dragon_disciple_and_bonded_conflict",
+      "profiles": [
+        "core_stats",
+        "feats_dag",
+        "archetypes",
+        "spells_metamagic"
+      ],
+      "original_book_verified": false,
+      "input": {
+        "classLevels": {
+          "unchained_rogue": 3,
+          "slayer": 6,
+          "vivisectionist": 3,
+          "wizard": 4,
+          "witch": 2
+        },
+        "hasBoonCompanion": false,
+        "isSylvanSorcerer": false,
+        "isMasterSummoner": false,
+        "isSynthesist": false,
+        "eidolonSize": "Huge",
+        "isUnchainedSummoner": false,
+        "eidolonBab": 8,
+        "otherClassesBab": 5,
+        "hasFamiliar": true,
+        "hasWizardBondedObject": true,
+        "warpriestBonusFeatLevel": 8,
+        "isWarpriestBonusSlot": false,
+        "fighterLevelReq": 8,
+        "prestigeName": "dragon_disciple",
+        "prestigeLevels": 5,
+        "baseCasterLevel": 5
+      },
+      "expected": {
+        "animalCompanionEdl": 0,
+        "familiarMasterLevel": 6,
+        "familiarLegalWithBondedObject": false,
+        "eidolonLargeStrBonus": 16,
+        "synthesistEffectiveBab": 5,
+        "sneakAttackDice": 6,
+        "warpriestMeetsFighterReq": false,
+        "prestigeAdvancedCl": 8,
+        "original_book_verified": false
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "seed": 20261225,
+      "caseId": "golden_overlap_all54_unchained_barbarian_camel",
+      "family": "overlap_all54_class_signatures",
+      "subfamily": "unchained_barbarian",
+      "profiles": [
+        "core_stats",
+        "spells_metamagic",
+        "combat_dr_er"
+      ],
+      "original_book_verified": false,
+      "input": {
+        "classTag": "barbarianUnchained",
+        "level": 12,
+        "abilityMod": 4,
+        "weaponSize": "Medium",
+        "subtypeOption": null,
+        "targetAlreadyHexed24h": false,
+        "isOppositionSchool": false
+      },
+      "expected": {
+        "canonicalTag": "unchained_barbarian",
+        "bab": 12,
+        "primaryMetricName": "unchained_rage_temp_hp",
+        "primaryMetricValue": 36,
+        "secondaryFlag": true,
+        "original_book_verified": false
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "seed": 20261225,
+      "caseId": "golden_overlap_all54_vigilante_avenger",
+      "family": "overlap_all54_class_signatures",
+      "subfamily": "vigilante",
+      "profiles": [
+        "core_stats",
+        "spells_metamagic",
+        "combat_dr_er"
+      ],
+      "original_book_verified": false,
+      "input": {
+        "classTag": "vigilante",
+        "level": 12,
+        "abilityMod": 4,
+        "weaponSize": "Medium",
+        "subtypeOption": "avenger",
+        "targetAlreadyHexed24h": false,
+        "isOppositionSchool": false
+      },
+      "expected": {
+        "canonicalTag": "vigilante",
+        "bab": 12,
+        "primaryMetricName": "hidden_strike_dice",
+        "primaryMetricValue": 0,
+        "secondaryFlag": true,
+        "original_book_verified": false
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "seed": 20261225,
+      "caseId": "golden_overlap_all54_vigilante_stalker",
+      "family": "overlap_all54_class_signatures",
+      "subfamily": "vigilante",
+      "profiles": [
+        "core_stats",
+        "spells_metamagic",
+        "combat_dr_er"
+      ],
+      "original_book_verified": false,
+      "input": {
+        "classTag": "vigilante",
+        "level": 12,
+        "abilityMod": 4,
+        "weaponSize": "Medium",
+        "subtypeOption": "stalker",
+        "targetAlreadyHexed24h": false,
+        "isOppositionSchool": false
+      },
+      "expected": {
+        "canonicalTag": "vigilante",
+        "bab": 9,
+        "primaryMetricName": "hidden_strike_dice",
+        "primaryMetricValue": 6,
+        "secondaryFlag": false,
+        "original_book_verified": false
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "seed": 20261225,
+      "caseId": "golden_overlap_all54_kineticist",
+      "family": "overlap_all54_class_signatures",
+      "subfamily": "kineticist",
+      "profiles": [
+        "core_stats",
+        "spells_metamagic",
+        "combat_dr_er"
+      ],
+      "original_book_verified": false,
+      "input": {
+        "classTag": "kineticist",
+        "level": 12,
+        "abilityMod": 5,
+        "weaponSize": "Medium",
+        "subtypeOption": null,
+        "targetAlreadyHexed24h": false,
+        "isOppositionSchool": false
+      },
+      "expected": {
+        "canonicalTag": "kineticist",
+        "bab": 9,
+        "primaryMetricName": "max_burn_per_round",
+        "primaryMetricValue": 4,
+        "secondaryFlag": true,
+        "original_book_verified": false
+      }
+    }
+  ]
 }

@@ -178,6 +178,7 @@ import {
 import {
   MOVEMENT_AOO_CARD_TEMPLATE,
   buildMovementAooCardViewModel,
+  cloneMutableMovementAooFlagPayload,
   computeMovementAcrobaticsDc,
   debitMovementAooReaction,
   dismissMovementAooCard,
@@ -1310,20 +1311,22 @@ export async function handleMovementAooCardAction(
   const gmPrivacyMode = pf1Flags?.gmPrivacyMode !== false;
 
   const persistCardUpdate = async (nextState: MovementAooCardState): Promise<void> => {
-    const flagState = sanitizeMovementCardStateForPublic(nextState, gmPrivacyMode);
+    const flagState = cloneMutableMovementAooFlagPayload(
+      sanitizeMovementCardStateForPublic(nextState, gmPrivacyMode),
+    );
     const viewer: "player" | "gm" = nextState.isAmbushWhisper ? "gm" : "player";
     const nextHtml = await renderMovementCardHtml(nextState, viewer, gmPrivacyMode, runtime);
     if (message) {
       if (message.flags?.["pf1-next"]) {
-        message.flags["pf1-next"].movementAoo = flagState;
+        message.flags["pf1-next"].movementAoo = cloneMutableMovementAooFlagPayload(flagState);
       }
       if (typeof message.update === "function") {
         await message.update({
           content: nextHtml,
-          "flags.pf1-next.movementAoo": flagState,
+          "flags.pf1-next.movementAoo": cloneMutableMovementAooFlagPayload(flagState),
         });
       } else if (typeof message.setFlag === "function") {
-        await message.setFlag("pf1-next", "movementAoo", flagState);
+        await message.setFlag("pf1-next", "movementAoo", cloneMutableMovementAooFlagPayload(flagState));
       }
     }
   };
@@ -3967,10 +3970,17 @@ export function registerPF1NextRuntime(
         regenerationSuppressedReason: supObj?.suppressedBy ? `Suppressed (${supObj.suppressedBy})` : null,
         concentrationEffects: concentrationList,
         resolvedKinds: initialResolvedForStrip,
+        flags: activeActor.flags,
+        _pf1NextLastTurnTickUndo: (activeActor as { _pf1NextLastTurnTickUndo?: TurnStartActorInput["_pf1NextLastTurnTickUndo"] })._pf1NextLastTurnTickUndo ?? null,
+        currentRound: roundForStrip,
+        currentTurn: Number(comb?.turn ?? 0),
       };
       const ctx = buildTurnStartStripContext(stripInput, { isGM });
       if (ctx.shouldDisplay && doc?.body?.insertAdjacentHTML) {
         const promptById = new Map(ctx.prompts.map((p) => [p.id, p]));
+        const undoTickHtml = ctx.hasTurnTickUndo && ctx.turnTickUndo
+          ? `<button type="button" class="pf1-next-turn-strip__btn pf1-next-card__undo-btn" data-action="undoTurnTick" data-actor-uuid="${escapeHtml(ctx.turnTickUndo.actorUuid)}" aria-label="Undo turn tick" data-tooltip="Undo last turn tick"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>`
+          : "";
         const btns = ctx.prompts
           .map((p) => {
             const resolvedKey = p.kind === "concentration" ? `concentration:${p.effectId ?? p.id}` : p.kind;
@@ -3981,7 +3991,7 @@ export function registerPF1NextRuntime(
               ? `<button type="button" class="pf1-next-turn-strip__btn is-${escapeHtml(p.tone)}" data-prompt-id="${escapeHtml(p.id)}" data-prompt-kind="${escapeHtml(p.kind)}" data-resolved-key="${escapeHtml(resolvedKey)}">${escapeHtml(p.label)}${detailHtml}</button>`
               : `<span class="pf1-next-turn-strip__note is-${escapeHtml(p.tone)}">${escapeHtml(p.label)}${detailHtml}</span>`;
           })
-          .join("");
+          .join("") + undoTickHtml;
         doc.body.insertAdjacentHTML(
           "beforeend",
           `<aside class="pf1-next-turn-strip" data-actor-id="${escapeHtml(ctx.actorId)}" data-combat-id="${escapeHtml(combatIdForStrip ?? "")}" data-round="${escapeHtml(String(roundForStrip))}" data-turn-token="${escapeHtml(turnTokenForStrip)}"><span class="pf1-next-turn-strip__actor">${escapeHtml(ctx.actorName)}</span><div class="pf1-next-turn-strip__actions">${btns}</div><button type="button" class="pf1-next-turn-strip__dismiss" aria-label="Dismiss">&times;</button></aside>`,

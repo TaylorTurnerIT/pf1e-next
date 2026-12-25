@@ -2886,7 +2886,7 @@ export function prepareSubsystemsHubContext(
     spiritualistUnconscious: actor.currentHp <= 0,
   });
   const hasSpiritualistPhantom = phantom.hasPhantom;
-  const showPhantomCard = hasSpiritualistPhantom || state.showAllTabs;
+  const showPhantomCard = hasSpiritualistPhantom;
   const phantomFocusKey = state.companions.phantomEmotionalFocus as keyof typeof PHANTOM_FOCUS_LABELS;
   const phantomEmotionalFocusLabel = PHANTOM_FOCUS_LABELS[phantomFocusKey] ?? String(state.companions.phantomEmotionalFocus);
 
@@ -2899,7 +2899,7 @@ export function prepareSubsystemsHubContext(
     ...(actor.skillRanksBySkill ? { masterSkillRanksBySkill: actor.skillRanksBySkill } : {}),
   });
   const hasShadowdancer = shadowdancerLevel > 0;
-  const showShadowCompanionCard = hasShadowdancer || state.showAllTabs;
+  const showShadowCompanionCard = hasShadowdancer;
 
   // 2. Occult view-model
   const levels = resolveEffectiveLevels(actor);

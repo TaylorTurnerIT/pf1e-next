@@ -610,23 +610,26 @@ export function resolveMetamagic(input: MetamagicResolutionInput): MetamagicReso
   }
 
   const rawMetamagicAdjustment = normalizedApplied.reduce((sum, k) => sum + adjFor(k), 0);
-  const netAdjustmentBeforeFloor =
-    rawMetamagicAdjustment -
-    rodAdjustmentSaved -
+  // Paizo RAW / FAQ: Heighten Spell raises the spell's actual level to `heightenFloor`, which
+  // reducers CANNOT lower; reducers apply strictly to non-Heighten metamagic adjustments.
+  const heightenFloor = baseLevel + heightenDelta;
+  const nonHeightenRaw = rawMetamagicAdjustment - heightenDelta;
+  const nonHeightenRodSaved = rodCoveredMetamagic === "heighten spell" ? 0 : rodAdjustmentSaved;
+  const netNonHeightenBeforeFloor =
+    nonHeightenRaw -
+    nonHeightenRodSaved -
     spellPerfectionAdjustmentSaved -
     effectiveReducerApplied;
 
-  // Paizo FAQ: Reducers can NEVER reduce effective slot level below original spell level!
+  // Paizo FAQ: Reducers can NEVER reduce effective slot level below original spell level (or Heighten floor)!
   const reducerFloorHit =
-    normalizedApplied.length > 0 && netAdjustmentBeforeFloor < 0;
-  const effectiveSlotLevel = Math.max(baseLevel, baseLevel + netAdjustmentBeforeFloor);
+    normalizedApplied.length > 0 && netNonHeightenBeforeFloor < 0;
+  const effectiveSlotLevel = Math.max(heightenFloor, heightenFloor + netNonHeightenBeforeFloor);
 
   // 6. Slot level cap (<= min(9, maxCastable)) & Spell Perfection 9th-level pre-reduction ceiling (APG p. 170)
   if (spellPerfectionActive && spellPerfectionAdjustmentSaved > 0) {
-    const prePerfectionLevel = Math.max(
-      baseLevel,
-      baseLevel + rawMetamagicAdjustment - rodAdjustmentSaved - effectiveReducerApplied,
-    );
+    const prePerfectionLevel =
+      heightenFloor + Math.max(0, nonHeightenRaw - nonHeightenRodSaved - effectiveReducerApplied);
     if (prePerfectionLevel > 9) {
       violations.push({
         code: "SPELL_PERFECTION_EXCEEDS_9TH",
