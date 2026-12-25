@@ -216,8 +216,15 @@ export function clearRevealedLoreSpecies(
 export interface KnowledgeActorPickerEntry {
   readonly id: string;
   readonly name: string;
+  readonly actorType?: "character" | "npc";
   readonly skills: readonly KnowledgeActorSkillOption[];
   readonly capabilities?: KnowledgeActorCapabilities;
+}
+
+export interface KnowledgeTargetPickerEntry {
+  readonly id: string;
+  readonly name: string;
+  readonly actorType: "character" | "npc";
 }
 
 export interface KnowledgeSkillGroupView {
@@ -242,6 +249,9 @@ export interface PrepareKnowledgeDialogInput {
   readonly actors: readonly KnowledgeActorPickerEntry[];
   readonly selectedActorIds: readonly string[];
   readonly rollAllParty?: boolean;
+  readonly rollAllNpcs?: boolean;
+  readonly availableTargets?: readonly KnowledgeTargetPickerEntry[];
+  readonly selectedTargetId?: string | null;
   readonly target?: KnowledgeTargetProfile | null;
   /** Safe display name visible to players (token name — never raw species stats). */
   readonly targetDisplayName?: string | null;
@@ -302,10 +312,36 @@ export interface KnowledgeDialogContext {
   readonly actors: ReadonlyArray<{
     readonly id: string;
     readonly name: string;
+    readonly actorType: "character" | "npc";
     readonly selected: boolean;
   }>;
+  readonly pcActors: ReadonlyArray<{
+    readonly id: string;
+    readonly name: string;
+    readonly selected: boolean;
+  }>;
+  readonly npcActors: ReadonlyArray<{
+    readonly id: string;
+    readonly name: string;
+    readonly selected: boolean;
+  }>;
+  readonly hasNpcActors: boolean;
+  readonly isNpcRoller: boolean;
   readonly canRollPartyGroup: boolean;
   readonly rollAllParty: boolean;
+  readonly canRollNpcGroup: boolean;
+  readonly rollAllNpcs: boolean;
+  readonly npcTargets: ReadonlyArray<{
+    readonly id: string;
+    readonly name: string;
+    readonly selected: boolean;
+  }>;
+  readonly pcTargets: ReadonlyArray<{
+    readonly id: string;
+    readonly name: string;
+    readonly selected: boolean;
+  }>;
+  readonly hasSelectableTargets: boolean;
   readonly selectedSkillId: string;
   readonly isRawAutoSelected: boolean;
   readonly skillGroups: readonly KnowledgeSkillGroupView[];
@@ -376,6 +412,7 @@ export interface GmKnowledgeResultView {
   readonly gmOnly: true;
   readonly blind: true;
   readonly visibleToPlayers: false;
+  readonly isNpcRoller: boolean;
   readonly mode: KnowledgeCheckMode;
   readonly rulesMode: KnowledgeRulesMode;
   readonly isProgressiveMode: boolean;
@@ -510,9 +547,17 @@ export function prepareKnowledgeCheckDialogContext(
   }));
 
   const selectedSet = new Set(input.selectedActorIds);
-  const activeActors = input.rollAllParty && viewerIsGm
-    ? input.actors
-    : input.actors.filter((a) => selectedSet.has(a.id));
+  const pcActorEntries = input.actors.filter((a) => (a.actorType ?? "character") === "character");
+  const npcActorEntries = input.actors.filter((a) => a.actorType === "npc");
+  const rollAllParty = Boolean(viewerIsGm && input.rollAllParty && pcActorEntries.length > 0);
+  const rollAllNpcs = Boolean(viewerIsGm && !rollAllParty && input.rollAllNpcs && npcActorEntries.length > 0);
+
+  const activeActors = rollAllParty
+    ? pcActorEntries
+    : rollAllNpcs
+      ? npcActorEntries
+      : input.actors.filter((a) => selectedSet.has(a.id));
+  const isNpcRoller = viewerIsGm && (rollAllNpcs || (activeActors.length > 0 && activeActors.every((a) => a.actorType === "npc")));
 
   const showInspirationToggle = activeActors.some((a) => Boolean(a.capabilities?.hasInspiration));
   const showKirinStyleToggle = mode === "identify-creature"
@@ -556,7 +601,7 @@ export function prepareKnowledgeCheckDialogContext(
 
   const skillGroups = buildGroupedSkillOptions(
     input.actors,
-    input.rollAllParty && viewerIsGm ? input.actors.map((a) => a.id) : input.selectedActorIds,
+    activeActors.map((a) => a.id),
     selectedSkillId,
     canonicalSkillIdForSort,
   );
@@ -576,9 +621,22 @@ export function prepareKnowledgeCheckDialogContext(
     { key: "rare", label: "Rare (15 + CR)", selected: rarity === "rare" },
   ];
 
-  const submitLabel = viewerIsGm
-    ? (input.rollAllParty ? "Roll Blind Party Check" : "Roll Blind Knowledge Check")
-    : "Roll Blind Check to GM";
+  let submitLabel = "Roll Blind Check to GM";
+  if (viewerIsGm) {
+    if (rollAllParty) submitLabel = "Roll Blind Party Check";
+    else if (rollAllNpcs) submitLabel = "Roll GM NPC Group Check";
+    else if (isNpcRoller) submitLabel = "Roll GM Monster Knowledge Check";
+    else submitLabel = "Roll Blind Knowledge Check";
+  }
+
+  const targetList = viewerIsGm ? (input.availableTargets ?? []) : [];
+  const selectedTargetId = input.selectedTargetId ?? input.target?.targetId ?? null;
+  const npcTargets = targetList
+    .filter((t) => t.actorType === "npc")
+    .map((t) => ({ id: t.id, name: t.name, selected: t.id === selectedTargetId }));
+  const pcTargets = targetList
+    .filter((t) => t.actorType === "character")
+    .map((t) => ({ id: t.id, name: t.name, selected: t.id === selectedTargetId }));
 
   return {
     viewerIsGm,
@@ -597,10 +655,28 @@ export function prepareKnowledgeCheckDialogContext(
     actors: input.actors.map((a) => ({
       id: a.id,
       name: a.name,
+      actorType: a.actorType ?? "character",
       selected: selectedSet.has(a.id),
     })),
-    canRollPartyGroup: viewerIsGm && input.actors.length > 1,
-    rollAllParty: Boolean(viewerIsGm && input.rollAllParty),
+    pcActors: pcActorEntries.map((a) => ({
+      id: a.id,
+      name: a.name,
+      selected: !rollAllParty && !rollAllNpcs && selectedSet.has(a.id),
+    })),
+    npcActors: npcActorEntries.map((a) => ({
+      id: a.id,
+      name: a.name,
+      selected: !rollAllParty && !rollAllNpcs && selectedSet.has(a.id),
+    })),
+    hasNpcActors: viewerIsGm && npcActorEntries.length > 0,
+    isNpcRoller,
+    canRollPartyGroup: viewerIsGm && pcActorEntries.length > 1,
+    rollAllParty,
+    canRollNpcGroup: viewerIsGm && npcActorEntries.length > 1,
+    rollAllNpcs,
+    npcTargets,
+    pcTargets,
+    hasSelectableTargets: viewerIsGm && targetList.length > 0,
     selectedSkillId,
     isRawAutoSelected: selectedSkillId === SKILL_SELECTION_RAW_AUTO,
     skillGroups,
@@ -653,6 +729,7 @@ export function prepareGmKnowledgeResultView(params: {
   readonly alreadyRevealedIds?: readonly string[];
   readonly requestedTopicIds?: readonly PlayerKnowledgeTopicId[];
   readonly customQuestion?: string | null;
+  readonly isNpcRoller?: boolean;
 }): GmKnowledgeResultView {
   const first = params.results[0];
   const revealedSet = new Set(params.alreadyRevealedIds ?? []);
@@ -760,6 +837,7 @@ export function prepareGmKnowledgeResultView(params: {
     gmOnly: true,
     blind: true,
     visibleToPlayers: false,
+    isNpcRoller: Boolean(params.isNpcRoller),
     mode: first?.mode ?? "identify-creature",
     rulesMode,
     isProgressiveMode: rulesMode === "pf2e_progressive",
@@ -870,6 +948,7 @@ export interface TurnStartKnowledgeCandidate {
 
 export interface TurnStartKnowledgePromptView {
   readonly shouldPost: boolean;
+  readonly gmOnlyPrompt: boolean;
   readonly rulesMode: KnowledgeRulesMode;
   readonly activeActorId: string;
   readonly activeActorName: string;
@@ -885,28 +964,32 @@ export interface TurnStartKnowledgePromptView {
 }
 
 /**
- * Evaluates whether a start-of-turn Knowledge chat prompt should be whispered to
- * the active PC's owner(s) and GM:
+ * Evaluates whether a start-of-turn Knowledge chat prompt should be whispered:
+ * - For PCs: whispered to the PC's owner(s) and GM for unattempted visible hostile creatures.
+ * - For intelligent NPCs (`isNpcRoller: true`): strictly GM-only whisper for unattempted
+ *   visible opposing PCs/allies (never visible to players).
  * - `paizo_1pp` (Default RAW): No action, 1 attempt per creature species (no retries).
  * - `pf2e_progressive` (Homebrew): Continue trying with escalating DC until failure.
- * - Zero-Wire privacy: hidden/secret tokens are excluded and zero CR/type/DC data is included.
  */
 export function buildTurnStartKnowledgePrompt(params: {
   readonly rulesMode?: KnowledgeRulesMode;
   readonly activeActorId: string;
   readonly activeActorName: string;
   readonly isPc: boolean;
+  readonly isNpcRoller?: boolean;
   readonly isConscious: boolean;
   readonly candidates: readonly TurnStartKnowledgeCandidate[];
   readonly hasKnownLore?: boolean;
 }): TurnStartKnowledgePromptView {
   const rulesMode: KnowledgeRulesMode = params.rulesMode ?? "paizo_1pp";
+  const gmOnlyPrompt = Boolean(!params.isPc && params.isNpcRoller);
   const rawRuleNote = rulesMode === "pf2e_progressive"
     ? "Progressive Recall (Homebrew) · Retry with escalating DC until you fail"
     : "No action · 1 attempt per creature (no retries)";
-  if (!params.isPc || !params.isConscious) {
+  if ((!params.isPc && !params.isNpcRoller) || !params.isConscious) {
     return {
       shouldPost: false,
+      gmOnlyPrompt,
       rulesMode,
       activeActorId: params.activeActorId,
       activeActorName: params.activeActorName,
@@ -946,6 +1029,7 @@ export function buildTurnStartKnowledgePrompt(params: {
 
   return {
     shouldPost: targets.length > 0,
+    gmOnlyPrompt,
     rulesMode,
     activeActorId: params.activeActorId,
     activeActorName: params.activeActorName,

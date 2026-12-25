@@ -72,6 +72,7 @@ export interface BuildTokenHudQuickStripInput {
   readonly currentTargetDistanceFt?: number | null;
   readonly isAlreadyTargeted?: boolean;
   readonly canIdentify?: boolean;
+  readonly canIdentifyFriendly?: boolean;
   readonly maxVisible?: number;
 }
 
@@ -194,6 +195,17 @@ export function buildTokenHudQuickStrip(input: BuildTokenHudQuickStripInput): To
           usesLabel: formatUsesLabel(st),
         });
       }
+    }
+    if (input.canIdentifyFriendly === true) {
+      chips.push({
+        id: "ally-identify",
+        action: "hudIdentify",
+        label: "Identify",
+        sourceActorId: input.controlledActorId ?? undefined,
+        targetTokenId: hudToken.id,
+        inReach: true,
+        priority: 40,
+      });
     }
   }
 

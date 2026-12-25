@@ -193,6 +193,7 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
             : null,
           isAlreadyTargeted: userTargets.some((t) => t.id === token.id),
           canIdentify: true,
+          canIdentifyFriendly: isGM,
           maxVisible: 5,
         })
       : null;

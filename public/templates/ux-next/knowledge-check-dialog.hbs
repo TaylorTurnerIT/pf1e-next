@@ -81,16 +81,60 @@
 
     <div class="pf1-kc-form-grid">
       <label class="pf1-kc-field">
-        <span class="pf1-kc-label">Character</span>
+        <span class="pf1-kc-label">Roller (Character or NPC)</span>
         <select name="actorId" class="pf1n-input">
-          {{#if canRollPartyGroup}}
-            <option value="__all_party__" {{#if rollAllParty}}selected{{/if}}>All Party PCs (Group Blind Roll)</option>
+          {{#if viewerIsGm}}
+            <optgroup label="Party PCs">
+              {{#if canRollPartyGroup}}
+                <option value="__all_party__" {{#if rollAllParty}}selected{{/if}}>All Party PCs (Group Blind Roll)</option>
+              {{/if}}
+              {{#each pcActors}}
+                <option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+              {{/each}}
+            </optgroup>
+            {{#if hasNpcActors}}
+              <optgroup label="NPCs &amp; Monsters">
+                {{#if canRollNpcGroup}}
+                  <option value="__all_npcs__" {{#if rollAllNpcs}}selected{{/if}}>All Active NPCs (GM Group Roll)</option>
+                {{/if}}
+                {{#each npcActors}}
+                  <option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+                {{/each}}
+              </optgroup>
+            {{/if}}
+          {{else}}
+            {{#each actors}}
+              <option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+            {{/each}}
           {{/if}}
-          {{#each actors}}
-            <option value="{{id}}" {{#if selected}}{{#unless ../rollAllParty}}selected{{/unless}}{{/if}}>{{name}}</option>
-          {{/each}}
         </select>
       </label>
+
+      {{#if viewerIsGm}}
+        {{#if isIdentifyMode}}
+          {{#if hasSelectableTargets}}
+            <label class="pf1-kc-field">
+              <span class="pf1-kc-label">Target to Identify</span>
+              <select name="targetActorId" class="pf1n-input">
+                {{#if npcTargets.length}}
+                  <optgroup label="NPCs &amp; Monsters">
+                    {{#each npcTargets}}
+                      <option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+                    {{/each}}
+                  </optgroup>
+                {{/if}}
+                {{#if pcTargets.length}}
+                  <optgroup label="Party PCs &amp; Allies">
+                    {{#each pcTargets}}
+                      <option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+                    {{/each}}
+                  </optgroup>
+                {{/if}}
+              </select>
+            </label>
+          {{/if}}
+        {{/if}}
+      {{/if}}
 
       <label class="pf1-kc-field">
         <span class="pf1-kc-label">Skill (RAW Auto or Any Skill)</span>
@@ -358,32 +402,36 @@
               {{/each}}
             </div>
 
-            <label class="pf1-kc-field">
-              <span class="pf1-kc-label">Custom Fact Note (Optional)</span>
-              <input
-                type="text"
-                name="customRevealNote"
-                class="pf1n-input"
-                placeholder="Add a custom lore detail to include..."
-              />
-            </label>
+            {{#if lastResultView.isNpcRoller}}
+              <p class="pf1-kc-subtext">GM-only monster knowledge result (kept private from players).</p>
+            {{else}}
+              <label class="pf1-kc-field">
+                <span class="pf1-kc-label">Custom Fact Note (Optional)</span>
+                <input
+                  type="text"
+                  name="customRevealNote"
+                  class="pf1n-input"
+                  placeholder="Add a custom lore detail to include..."
+                />
+              </label>
 
-            <div class="pf1n-action-row pf1-kc-reveal-actions">
-              <button
-                type="button"
-                class="pf1n-btn pf1n-btn--primary pf1n-btn--sm"
-                data-action="reveal-to-party"
-              >
-                Reveal Selected to Party &amp; Save Lore
-              </button>
-              <button
-                type="button"
-                class="pf1n-btn pf1n-btn--ghost pf1n-btn--sm"
-                data-action="whisper-to-roller"
-              >
-                Whisper to Roller Only
-              </button>
-            </div>
+              <div class="pf1n-action-row pf1-kc-reveal-actions">
+                <button
+                  type="button"
+                  class="pf1n-btn pf1n-btn--primary pf1n-btn--sm"
+                  data-action="reveal-to-party"
+                >
+                  Reveal Selected to Party &amp; Save Lore
+                </button>
+                <button
+                  type="button"
+                  class="pf1n-btn pf1n-btn--ghost pf1n-btn--sm"
+                  data-action="whisper-to-roller"
+                >
+                  Whisper to Roller Only
+                </button>
+              </div>
+            {{/if}}
           </div>
         {{/if}}
       </section>

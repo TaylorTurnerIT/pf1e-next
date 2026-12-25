@@ -407,4 +407,129 @@ describe("Knowledge Check UX, Zero-Wire Privacy & Live Foundry Bridge", () => {
     const p3 = await handleCombatTurnKnowledgePrompt({ ...combat, round: 3 }, { round: 3, turn: 0 }, runtime);
     expect(p3.shouldPost).toBe(false);
   });
+
+  it("lets the GM run NPC-to-PC Knowledge checks privately and whispers GM-only prompts on intelligent NPC turns", async () => {
+    const pc = makeFakePc("pc-quinn", "Capt. Quinn", [
+      { id: "profession.sailor", name: "Profession (sailor)", grouping: "profession", rank: 6, mod: 12 },
+    ]);
+    const dragonNpc = {
+      id: "npc-dragon",
+      uuid: "Actor.npc-dragon",
+      name: "Young Red Dragon",
+      type: "npc",
+      system: {
+        abilities: { int: { value: 12, mod: 1 }, wis: { value: 13, mod: 1 }, cha: { value: 12, mod: 1 } },
+        details: { cr: { total: 10 } },
+        attributes: { hp: { value: 115, max: 115 } },
+      },
+      itemTypes: {
+        class: [],
+        skill: [
+          {
+            id: "knowledge.local",
+            name: "Local",
+            system: { fullIdentifier: "knowledge.local", identifier: "local", grouping: "knowledge", fullName: "Knowledge (Local)", rank: 8, mod: 12, rt: true },
+          },
+        ],
+      },
+      items: [],
+    };
+    const mindlessOoze = {
+      id: "npc-ooze",
+      uuid: "Actor.npc-ooze",
+      name: "Gelatinous Cube",
+      type: "npc",
+      system: {
+        abilities: { int: { value: null, total: null, mod: 0 }, wis: { value: 1, mod: -5 }, cha: { value: 1, mod: -5 } },
+        details: { cr: { total: 3 } },
+        attributes: { hp: { value: 50, max: 50 } },
+      },
+      itemTypes: { class: [], skill: [] },
+      items: [],
+    };
+
+    const storage = createFakeStorage();
+    const posted: Array<{ whisper?: string[]; blind?: boolean; content?: string }> = [];
+    const runtime = {
+      CONST: {
+        DICE_ROLL_MODES: { BLIND: "blindroll" },
+        DOCUMENT_OWNERSHIP_LEVELS: { OWNER: 3 },
+        TOKEN_DISPOSITIONS: { FRIENDLY: 1, HOSTILE: -1, SECRET: -2 },
+      },
+      window: { localStorage: storage },
+      game: {
+        world: { id: "npc-id-world" },
+        user: { id: "gm-1", isGM: true },
+        users: [{ id: "gm-1", isGM: true }, { id: "player-1", isGM: false }],
+        settings: { get: () => ({ version: 1, entries: {} }) },
+        combat: { started: true },
+      },
+      ChatMessage: { create: async (p: { whisper?: string[]; blind?: boolean; content?: string }) => { posted.push(p); return p; } },
+    };
+
+    // 1. Intelligent NPC turn whispers strictly GM-only prompt targeting opposing PC
+    const dragonCombat = {
+      id: "cmb-npc",
+      started: true,
+      round: 1,
+      turn: 0,
+      combatant: { id: "c-dragon", actor: dragonNpc },
+      combatants: [
+        { id: "c-dragon", actor: dragonNpc, tokenId: "tok-d", token: { id: "tok-d", name: dragonNpc.name, disposition: -1, hidden: false } },
+        { id: "c-pc", actor: pc, tokenId: "tok-p", token: { id: "tok-p", name: pc.name, disposition: 1, hidden: false } },
+      ],
+    };
+    const npcPrompt = await handleCombatTurnKnowledgePrompt(dragonCombat, { turn: 0 }, runtime);
+    expect(npcPrompt?.shouldPost).toBe(true);
+    expect(npcPrompt?.gmOnlyPrompt).toBe(true);
+    expect(posted).toHaveLength(1);
+    expect(posted[0]!.whisper).toEqual(["gm-1"]); // Strictly GM-only!
+    expect(posted[0]!.blind).toBe(true);
+    expect(posted[0]!.content).toContain("Identify Capt. Quinn");
+
+    // 2. Mindless ooze does NOT spam GM with a turn prompt
+    const oozeCombat = { ...dragonCombat, turn: 1, combatant: { id: "c-ooze", actor: mindlessOoze } };
+    const oozePrompt = await handleCombatTurnKnowledgePrompt(oozeCombat, { turn: 1 }, runtime);
+    expect(oozePrompt).toBeNull();
+    expect(posted).toHaveLength(1);
+
+    // 3. GM executes Dragon -> Capt. Quinn Knowledge (local) check (PC level 6 -> DC 16)
+    const exec = await executeGmKnowledgeCheck(
+      {
+        actors: [dragonNpc],
+        target: pc,
+        takeMode: "take10",
+        inCombat: false,
+        postToChat: true,
+      },
+      runtime,
+    );
+    expect(exec?.results[0]?.canonicalSkillId).toBe("knowledge.local");
+    expect(exec?.results[0]?.dc).toBe(16); // 10 + PC level 6
+    expect(exec?.results[0]?.passed).toBe(true); // 10 + 12 = 22 >= 16
+    expect(exec?.results[0]?.factsUnlocked).toBe(2);
+    expect(exec?.resultView.isNpcRoller).toBe(true);
+    expect(posted[1]!.whisper).toEqual(["gm-1"]); // Blind GM-only!
+
+    // 4. Dialog context separates PC & NPC rollers/targets for GM only
+    const gmDialog = prepareKnowledgeCheckDialogContext({
+      viewerIsGm: true,
+      mode: "identify-creature",
+      actors: [
+        { id: pc.id, name: pc.name, actorType: "character", skills: extractActorSkillOptions(pc) },
+        { id: dragonNpc.id, name: dragonNpc.name, actorType: "npc", skills: extractActorSkillOptions(dragonNpc) },
+      ],
+      selectedActorIds: [dragonNpc.id],
+      availableTargets: [
+        { id: dragonNpc.id, name: dragonNpc.name, actorType: "npc" },
+        { id: pc.id, name: pc.name, actorType: "character" },
+      ],
+      selectedTargetId: pc.id,
+      target: { targetId: pc.id, speciesKey: "capt_quinn", name: pc.name, cr: 6, creatureTypes: ["humanoid"] },
+    });
+    expect(gmDialog.isNpcRoller).toBe(true);
+    expect(gmDialog.hasNpcActors).toBe(true);
+    expect(gmDialog.pcTargets).toHaveLength(1);
+    expect(gmDialog.submitLabel).toBe("Roll GM Monster Knowledge Check");
+  });
 });

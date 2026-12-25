@@ -471,5 +471,18 @@ describe("PF1e RAW Knowledge Check & Creature Identification Engine", () => {
     expect(matched.matchedFactIds.has("saves:profile")).toBe(true);
     expect(matched.matchedFactIds.has("absent:spell_resistance")).toBe(true);
     expect(matched.augmentedCatalog.some((f) => f.id === "absent:spell_resistance")).toBe(true);
+
+    // Mindless creatures (Int: —) cannot make Knowledge checks by PF1e RAW unless GM overrides
+    const mindlessBlocked = resolveKnowledgeCheck({
+      mode: "identify-creature",
+      actorId: "npc-ooze",
+      actorName: "Gelatinous Cube",
+      selectedSkill: makeSkill({ id: "knowledge.local", label: "Knowledge (local)", rank: 0, mod: 0 }),
+      capabilities: { isMindless: true },
+      target: { speciesKey: "human_pc", name: "Valeros", cr: 1, creatureTypes: ["humanoid"], rarity: "common" },
+      rng: createKnowledgeSequenceRng([20]),
+    });
+    expect(mindlessBlocked.eligibility.eligible).toBe(false);
+    expect(mindlessBlocked.eligibility.blockReasons).toContain("mindless-creature");
   });
 });

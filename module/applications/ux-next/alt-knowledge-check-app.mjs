@@ -429,10 +429,14 @@ export function extractActorKnowledgeCapabilities(actor) {
     ? Math.max(0, Math.trunc(toFiniteNumber(inspirationItem.system?.uses?.value, 1)))
     : (invLvl >= 1 ? Math.max(1, Math.floor(invLvl / 2) + Math.trunc(toFiniteNumber(sys.abilities?.int?.mod, 0))) : 0);
 
+  const intRaw = sys.abilities?.int?.total ?? sys.abilities?.int?.value;
+  const isMindless = intRaw === null || hasItem(/\bmindless\b/i);
+
   return {
     intMod: Math.trunc(toFiniteNumber(sys.abilities?.int?.mod, 0)),
     wisMod: Math.trunc(toFiniteNumber(sys.abilities?.wis?.mod, 0)),
     chaMod: Math.trunc(toFiniteNumber(sys.abilities?.cha?.mod, 0)),
+    isMindless,
     hasBardicKnowledge,
     bardicKnowledgeLevel: Math.max(1, bardLvl || Math.trunc(toFiniteNumber(sys.details?.level?.value, 1))),
     hasLoreMaster,
@@ -467,7 +471,21 @@ export function extractGmTargetSnapshot(actorOrToken, runtime = globalThis) {
 
   const sys = actor.system ?? {};
   const defenses = extractActorDefenses(actor);
-  const cr = toFiniteNumber(sys.details?.cr?.total ?? sys.details?.cr?.base, 1);
+  const isCharacter = actor.type === "character";
+  let cr;
+  if (isCharacter) {
+    let classLvlSum = 0;
+    for (const cls of iterateCollection(actor.itemTypes?.class)) {
+      classLvlSum += Math.max(0, Math.trunc(toFiniteNumber(cls?.system?.level, 0)));
+    }
+    cr = Math.max(1, classLvlSum || Math.trunc(toFiniteNumber(sys.details?.level?.value, 1)));
+  }
+  else {
+    cr = toFiniteNumber(sys.details?.cr?.total ?? sys.details?.cr?.base, 1);
+  }
+  const creatureTypes = defenses.creatureTypes.length > 0
+    ? defenses.creatureTypes
+    : (isCharacter ? ["humanoid"] : []);
   const speciesKey = resolveSpeciesKey(actor);
   const name = String(actorOrToken?.name ?? actor.name ?? "Unknown Creature");
 
@@ -499,7 +517,7 @@ export function extractGmTargetSnapshot(actorOrToken, runtime = globalThis) {
     speciesKey,
     name,
     cr,
-    creatureTypes: defenses.creatureTypes,
+    creatureTypes,
     creatureSubtypes: defenses.creatureSubtypes,
     rarity: "standard",
   };
@@ -507,7 +525,7 @@ export function extractGmTargetSnapshot(actorOrToken, runtime = globalThis) {
   const factSnapshot = {
     speciesKey,
     name,
-    creatureTypes: defenses.creatureTypes,
+    creatureTypes,
     creatureSubtypes: defenses.creatureSubtypes,
     ac: toFiniteNumber(sys.attributes?.ac?.normal?.total, null),
     touchAc: toFiniteNumber(sys.attributes?.ac?.touch?.total, null),
@@ -665,23 +683,29 @@ export function buildTurnStartKnowledgeChatPayload(promptView, recipientUserIds,
         `<button type="button" class="pf1-kc-chat-btn" data-pf1-kc-action="open-turn-identify" data-actor-id="${escapeHtml(promptView.activeActorId)}" data-token-id="${escapeHtml(t.tokenId)}">${escapeHtml(t.buttonLabel || `Identify ${t.displayName}`)}</button>`,
     )
     .join("");
-  const loreBtn = promptView.hasKnownLore
+  const loreBtn = !promptView.gmOnlyPrompt && promptView.hasKnownLore
     ? `<button type="button" class="pf1-kc-chat-btn pf1-kc-chat-btn--ghost" data-pf1-kc-action="open-known-lore">Known Lore</button>`
     : "";
+  const titleSuffix = promptView.gmOnlyPrompt
+    ? "Monster Recall Knowledge (GM Only)"
+    : "Recall Knowledge";
 
   const content = [
-    `<section class="pf1-kc-chat-turn-prompt" data-knowledge-turn-prompt="true" data-actor-id="${escapeHtml(promptView.activeActorId)}">`,
-    `<header class="pf1-kc-chat-turn-head"><strong>${escapeHtml(promptView.activeActorName)} &middot; Recall Knowledge</strong><span class="pf1-kc-chat-turn-rule">${escapeHtml(promptView.rawRuleNote)}</span></header>`,
+    `<section class="pf1-kc-chat-turn-prompt" data-knowledge-turn-prompt="true" data-actor-id="${escapeHtml(promptView.activeActorId)}"${promptView.gmOnlyPrompt ? ' data-gm-only="true"' : ""}>`,
+    `<header class="pf1-kc-chat-turn-head"><strong>${escapeHtml(promptView.activeActorName)} &middot; ${titleSuffix}</strong><span class="pf1-kc-chat-turn-rule">${escapeHtml(promptView.rawRuleNote)}</span></header>`,
     `<div class="pf1-kc-chat-turn-actions">${targetButtons}${loreBtn}</div>`,
     "</section>",
   ].join("");
 
+  const blindMode = runtime?.CONST?.DICE_ROLL_MODES?.BLIND ?? "blindroll";
   return {
     content,
     whisper: recipientUserIds,
+    ...(promptView.gmOnlyPrompt ? { blind: true, rollMode: blindMode } : {}),
     flags: {
       "pf1-next": {
         isKnowledgeTurnPrompt: true,
+        gmOnly: Boolean(promptView.gmOnlyPrompt),
         actorId: promptView.activeActorId,
         targetTokenIds: promptView.targets.map((t) => t.tokenId),
       },
@@ -721,7 +745,9 @@ export async function handleCombatTurnKnowledgePrompt(combat, changed = {}, runt
 
   const combatant = combat.combatant;
   const activeActor = combatant?.actor;
-  if (!activeActor || activeActor.type !== "character") return null;
+  if (!activeActor || (activeActor.type !== "character" && activeActor.type !== "npc")) return null;
+  const isPcTurn = activeActor.type === "character";
+  const isNpcTurn = activeActor.type === "npc";
 
   const turnKey = `${combat.id ?? "c"}:${combat.round ?? 0}:${combat.turn ?? 0}:${activeActor.id ?? ""}`;
   let prompted = promptedTurnsByRuntime.get(runtime);
@@ -737,12 +763,22 @@ export async function handleCombatTurnKnowledgePrompt(combat, changed = {}, runt
   const isConscious = hpVal >= 0 && !hasStatus("dead") && !hasStatus("unconscious") && !hasStatus("dying");
 
   const actorSkills = extractActorSkillOptions(activeActor);
+  const actorCaps = extractActorKnowledgeCapabilities(activeActor);
+  // Keep NPC turn prompts zero-spam: only prompt GM for intelligent NPCs with trained Knowledge/Lore skills
+  if (isNpcTurn) {
+    const hasTrainedKnowledge = actorSkills.some((s) => (s.isKnowledge || s.isLore) && s.rank >= 1);
+    if (actorCaps.isMindless || (!hasTrainedKnowledge && !actorCaps.hasBardicKnowledge)) {
+      return null;
+    }
+  }
+
   const actorMaxSkillMod = actorSkills.reduce((m, sk) => Math.max(m, sk.mod), -Infinity);
   const consolidated = Boolean(runtime?.game?.settings?.get?.(PF1CONST.SYSTEM_ID, "skills")?.consolidated);
   const rulesMode = getKnowledgeRulesMode(runtime);
 
   const secretDisposition = runtime?.CONST?.TOKEN_DISPOSITIONS?.SECRET ?? -2;
   const hostileDisposition = runtime?.CONST?.TOKEN_DISPOSITIONS?.HOSTILE ?? -1;
+  const friendlyDisposition = runtime?.CONST?.TOKEN_DISPOSITIONS?.FRIENDLY ?? 1;
 
   const candidates = [];
   for (const other of iterateCollection(combat.combatants)) {
@@ -752,7 +788,9 @@ export async function handleCombatTurnKnowledgePrompt(combat, changed = {}, runt
     const tokenDoc = other.token;
     const disp = toFiniteNumber(tokenDoc?.disposition, 0);
     const isSecret = disp === secretDisposition;
-    const isHostile = disp === hostileDisposition;
+    const isOpposing = isPcTurn
+      ? disp === hostileDisposition
+      : (disp === friendlyDisposition || otherActor.type === "character");
     const isHidden = Boolean(other.hidden || tokenDoc?.hidden);
     const isDefeated = Boolean(other.isDefeated || other.defeated);
     const speciesKey = resolveSpeciesKey(otherActor);
@@ -765,7 +803,10 @@ export async function handleCombatTurnKnowledgePrompt(combat, changed = {}, runt
     const prior = getGmPriorKnowledgeAttempt(String(activeActor.id), speciesKey, runtime);
     if (prior) {
       const targetDef = extractActorDefenses(otherActor);
-      const routing = resolveCanonicalCreatureKnowledgeSkill(targetDef.creatureTypes, { consolidated });
+      const targetTypes = targetDef.creatureTypes.length > 0
+        ? targetDef.creatureTypes
+        : (otherActor.type === "character" ? ["humanoid"] : []);
+      const routing = resolveCanonicalCreatureKnowledgeSkill(targetTypes, { consolidated });
       const matchingSkill = actorSkills.find(
         (s) => s.id === routing.effectiveSkillId || parseKnowledgeSubSkillKey(s.id) === routing.subSkillKey,
       );
@@ -783,7 +824,7 @@ export async function handleCombatTurnKnowledgePrompt(combat, changed = {}, runt
       tokenId: String(tokenDoc?.id ?? other.tokenId ?? ""),
       speciesKey,
       displayName: String(tokenDoc?.name ?? other.name ?? otherActor.name ?? "Unknown Creature"),
-      isHostile,
+      isHostile: isOpposing,
       isHidden,
       isSecret,
       isDefeated,
@@ -797,16 +838,19 @@ export async function handleCombatTurnKnowledgePrompt(combat, changed = {}, runt
     rulesMode,
     activeActorId: String(activeActor.id),
     activeActorName: String(activeActor.name ?? "Character"),
-    isPc: true,
+    isPc: isPcTurn,
+    isNpcRoller: isNpcTurn,
     isConscious,
     candidates,
-    hasKnownLore: Object.keys(loreStore.entries).length > 0,
+    hasKnownLore: isPcTurn && Object.keys(loreStore.entries).length > 0,
   });
 
   if (!promptView.shouldPost) return promptView;
   prompted.add(turnKey);
 
-  const recipients = getTurnPromptRecipients(activeActor, runtime);
+  const recipients = isNpcTurn
+    ? getGmWhisperRecipients(runtime)
+    : getTurnPromptRecipients(activeActor, runtime);
   const payload = buildTurnStartKnowledgeChatPayload(promptView, recipients, runtime);
   if (payload && typeof runtime?.ChatMessage?.create === "function") {
     await runtime.ChatMessage.create(payload);
@@ -973,12 +1017,14 @@ export async function executeGmKnowledgeCheck(params, runtime = globalThis) {
     requestedTopicIds,
   });
 
+  const isNpcRoller = actors.every((a) => a?.type === "npc");
   const resultView = prepareGmKnowledgeResultView({
     results,
     factCatalog: targetBundle?.factCatalog ?? [],
     alreadyRevealedIds,
     requestedTopicIds,
     customQuestion,
+    isNpcRoller,
   });
 
   if (params.postToChat !== false && typeof runtime?.ChatMessage?.create === "function") {
@@ -1063,6 +1109,7 @@ export class AltKnowledgeCheckAppPF extends BaseApplication {
   #target;
   #selectedActorIds;
   #rollAllParty;
+  #rollAllNpcs;
   #selectedSkillId;
   #requestedTopicIds;
   #customQuestion;
@@ -1093,6 +1140,7 @@ export class AltKnowledgeCheckAppPF extends BaseApplication {
     this.#mode = options.mode ?? (this.#target ? "identify-creature" : "general-question");
     this.#selectedActorIds = Array.isArray(options.selectedActorIds) ? [...options.selectedActorIds] : [];
     this.#rollAllParty = Boolean(options.rollAllParty);
+    this.#rollAllNpcs = Boolean(options.rollAllNpcs);
     this.#selectedSkillId = options.selectedSkillId ?? SKILL_SELECTION_RAW_AUTO;
     this.#requestedTopicIds = Array.isArray(options.requestedTopicIds) ? [...options.requestedTopicIds] : [];
     this.#customQuestion = String(options.customQuestion ?? "");
@@ -1178,6 +1226,22 @@ export class AltKnowledgeCheckAppPF extends BaseApplication {
         this.setPosition?.({ height: "auto" });
       });
     }
+    const actorSelect = this.element?.querySelector?.("select[name='actorId']");
+    if (actorSelect && !actorSelect.dataset.pf1KcChangeBound) {
+      actorSelect.dataset.pf1KcChangeBound = "true";
+      actorSelect.addEventListener("change", () => {
+        this.#syncFormStateFromDom();
+        void this.render({ force: true });
+      });
+    }
+    const targetSelect = this.element?.querySelector?.("select[name='targetActorId']");
+    if (targetSelect && !targetSelect.dataset.pf1KcChangeBound) {
+      targetSelect.dataset.pf1KcChangeBound = "true";
+      targetSelect.addEventListener("change", () => {
+        this.#syncFormStateFromDom();
+        void this.render({ force: true });
+      });
+    }
   }
 
   static async #onAction(event, target) {
@@ -1193,11 +1257,62 @@ export class AltKnowledgeCheckAppPF extends BaseApplication {
     const isGm = isCurrentUserGm(this.#runtime);
     const allActors = iterateCollection(this.#runtime?.game?.actors);
     if (isGm) {
-      return allActors.filter((a) => a?.type === "character");
+      const seen = new Set();
+      const out = [];
+      const pushActor = (a) => {
+        if (!a || (a.type !== "character" && a.type !== "npc")) return;
+        const id = String(a.id ?? "");
+        if (!id || seen.has(id)) return;
+        seen.add(id);
+        out.push(a);
+      };
+      for (const a of allActors) {
+        if (a?.type === "character") pushActor(a);
+      }
+      for (const c of iterateCollection(this.#runtime?.game?.combat?.combatants)) {
+        if (c?.actor?.type === "npc") pushActor(c.actor);
+      }
+      for (const tok of iterateCollection(this.#runtime?.canvas?.tokens?.placeables)) {
+        if (tok?.actor?.type === "npc") pushActor(tok.actor);
+      }
+      for (const a of allActors) {
+        if (a?.type === "npc") pushActor(a);
+      }
+      return out;
     }
     const user = this.#runtime?.game?.user;
     const owned = allActors.filter((a) => a?.type === "character" && (a.isOwner || a === user?.character));
     return owned.length > 0 ? owned : (user?.character ? [user.character] : []);
+  }
+
+  #getAvailableTargets() {
+    if (!isCurrentUserGm(this.#runtime)) return [];
+    const seen = new Set();
+    const out = [];
+    const pushTarget = (actorOrToken) => {
+      const actor = actorOrToken?.actor ?? actorOrToken;
+      if (!actor || (actor.type !== "character" && actor.type !== "npc")) return;
+      const id = String(actor.id ?? "");
+      if (!id || seen.has(id)) return;
+      seen.add(id);
+      out.push({
+        id,
+        name: String(actorOrToken?.name ?? actor.name ?? "Unknown"),
+        actorType: actor.type,
+        ref: actorOrToken,
+      });
+    };
+    if (this.#target) pushTarget(this.#target);
+    for (const c of iterateCollection(this.#runtime?.game?.combat?.combatants)) {
+      if (c?.actor) pushTarget(c.token ?? c.actor);
+    }
+    for (const tok of iterateCollection(this.#runtime?.canvas?.tokens?.placeables)) {
+      if (tok?.actor) pushTarget(tok);
+    }
+    for (const a of iterateCollection(this.#runtime?.game?.actors)) {
+      pushTarget(a);
+    }
+    return out;
   }
 
   #syncFormStateFromDom() {
@@ -1208,11 +1323,22 @@ export class AltKnowledgeCheckAppPF extends BaseApplication {
     if (actorSelect?.value) {
       if (actorSelect.value === "__all_party__") {
         this.#rollAllParty = true;
+        this.#rollAllNpcs = false;
+      }
+      else if (actorSelect.value === "__all_npcs__") {
+        this.#rollAllParty = false;
+        this.#rollAllNpcs = true;
       }
       else {
         this.#rollAllParty = false;
+        this.#rollAllNpcs = false;
         this.#selectedActorIds = [actorSelect.value];
       }
+    }
+    const targetSelect = root.querySelector("[name='targetActorId']");
+    if (targetSelect?.value && isCurrentUserGm(this.#runtime)) {
+      const match = this.#getAvailableTargets().find((t) => t.id === targetSelect.value);
+      if (match) this.#target = match.ref;
     }
     const skillSelect = root.querySelector("[name='selectedSkillId']");
     if (skillSelect?.value) this.#selectedSkillId = skillSelect.value;
@@ -1281,10 +1407,14 @@ export class AltKnowledgeCheckAppPF extends BaseApplication {
     const pickerEntries = actors.map((a) => ({
       id: String(a.id),
       name: String(a.name ?? "Unnamed"),
+      actorType: a.type === "npc" ? "npc" : "character",
       skills: extractActorSkillOptions(a),
       capabilities: extractActorKnowledgeCapabilities(a),
     }));
 
+    const availableTargets = isGm ? this.#getAvailableTargets() : [];
+    const targetActorRef = this.#target?.actor ?? this.#target;
+    const selectedTargetId = targetActorRef?.id ? String(targetActorRef.id) : null;
     const targetBundle = isGm && this.#target ? extractGmTargetSnapshot(this.#target, this.#runtime) : null;
     const safeDisplayName = this.#target
       ? String(this.#target?.name ?? this.#target?.actor?.name ?? "Unknown Creature")
@@ -1301,6 +1431,9 @@ export class AltKnowledgeCheckAppPF extends BaseApplication {
       actors: pickerEntries,
       selectedActorIds: this.#selectedActorIds,
       rollAllParty: this.#rollAllParty,
+      rollAllNpcs: this.#rollAllNpcs,
+      availableTargets: availableTargets.map((t) => ({ id: t.id, name: t.name, actorType: t.actorType })),
+      selectedTargetId,
       target: targetBundle?.profile ?? null,
       targetDisplayName: safeDisplayName,
       selectedSkillId: this.#selectedSkillId,
@@ -1331,9 +1464,16 @@ export class AltKnowledgeCheckAppPF extends BaseApplication {
     this.#syncFormStateFromDom();
     const isGm = isCurrentUserGm(this.#runtime);
     const available = this.#getAvailableActors();
-    const selectedActors = this.#rollAllParty && isGm
-      ? available
-      : available.filter((a) => this.#selectedActorIds.includes(String(a.id)));
+    let selectedActors;
+    if (this.#rollAllParty && isGm) {
+      selectedActors = available.filter((a) => a?.type === "character");
+    }
+    else if (this.#rollAllNpcs && isGm) {
+      selectedActors = available.filter((a) => a?.type === "npc");
+    }
+    else {
+      selectedActors = available.filter((a) => this.#selectedActorIds.includes(String(a.id)));
+    }
     if (selectedActors.length === 0) return null;
 
     if (!isGm) {

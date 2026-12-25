@@ -451,6 +451,8 @@ export interface KnowledgeActorCapabilities {
   readonly intMod?: number;
   readonly wisMod?: number;
   readonly chaMod?: number;
+  /** True for mindless creatures (Int: —), which cannot make Knowledge checks by PF1e RAW. */
+  readonly isMindless?: boolean;
   /** Bard / Skald Bardic Knowledge: +max(1, floor(lvl/2)) & untrained Knowledge allowed. */
   readonly hasBardicKnowledge?: boolean;
   readonly bardicKnowledgeLevel?: number;
@@ -567,6 +569,7 @@ export interface MonsterIdentificationDcResult {
 }
 
 export type KnowledgeEligibilityBlockReason =
+  | "mindless-creature"
   | "untrained-dc-exceeds-10"
   | "trained-only-skill"
   | "retry-blocked"
@@ -1168,6 +1171,12 @@ export function evaluateKnowledgeEligibility(params: {
 
   const blockReasons: KnowledgeEligibilityBlockReason[] = [];
   const blockMessages: string[] = [];
+
+  // 0. Mindless creature gate (Int: — cannot make Knowledge checks by PF1e RAW unless GM overrides)
+  if (caps.isMindless && !overrides.allowUntrained) {
+    blockReasons.push("mindless-creature");
+    blockMessages.push("Mindless creatures (Int: —) cannot make Knowledge checks by PF1e RAW.");
+  }
 
   // 1. Untrained / Trained-only check
   const untrainedGate = resolveUntrainedGate({
