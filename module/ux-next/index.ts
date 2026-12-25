@@ -44,6 +44,7 @@ export * from "./apps/disbelief-tracker";
 export * from "./apps/metamagic-drawer";
 export * from "./apps/build-inspector";
 export * from "./apps/party-monitor";
+export * from "./apps/gm-tactical-advisor";
 export * from "./apps/character-builder";
 export * from "./apps/subsystems-hub";
 export * from "./apps/content-resolver";
@@ -73,5 +74,6 @@ export {
   type KeepPreparationsPlan,
 } from "./apps/smart-rest-helpers";
 export * from "./canvas/tactical-overlays";
+export * from "./canvas/gm-tactical-preview-controller";
 export * from "./formatters";
 export * from "./foundry-bindings";
