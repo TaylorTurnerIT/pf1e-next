@@ -45,7 +45,7 @@ export const DEFAULT_MAX_IMPORT_DEPTH = 32;
 export const DEFAULT_MAX_IMPORT_ITEMS = 2_000;
 
 const VALID_TABS = new Set(["import", "preview", "rollback"]);
-const ACTOR_TYPES = new Set(["character", "npc", "vehicle", "haunt", "trap"]);
+const ACTOR_TYPES = new Set(["character", "npc", "vehicle", "haunt", "trap", "party"]);
 const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 const ALLOWED_SYSTEM_IDS = new Set(["pf1", "pf1-next"]);
 

@@ -1,5 +1,6 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
+import { assertFuzz } from "../fuzz/_fuzz-config";
 
 import {
   ABILITY_KEYS,
@@ -289,7 +290,7 @@ describe("BonusLedger — PF1e Join-Semilattice Stacking Algebra", () => {
 
     const queryTargetArb = fc.constantFrom("ac", "touch", "flatFooted", "fort", "str", "melee");
 
-    fc.assert(
+    assertFuzz(
       fc.property(
         fc.array(entryArb, { minLength: 1, maxLength: 14 }),
         queryTargetArb,
@@ -318,7 +319,7 @@ describe("BonusLedger — PF1e Join-Semilattice Stacking Algebra", () => {
           expect(resA.rejectedModifiers).toEqual(resB.rejectedModifiers);
         },
       ),
-      { numRuns: 10_000 },
+      { baseRuns: 10_000, fileHint: "tests/engine/bonus-ledger.test.ts" },
     );
   });
 });

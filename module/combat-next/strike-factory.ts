@@ -100,6 +100,8 @@ const UNARMED_BASE_DIE_BY_SIZE: Readonly<Record<SizeKey, string>> = Object.freez
   col: "2d6",
 });
 
+export const DEFAULT_UNARMED_STRIKE_IMG = "systems/pf1-next/icons/items/weapons/unarmed.PNG" as const;
+
 export const COMBAT_MANEUVER_IDS = [
   "trip",
   "disarm",
@@ -4708,13 +4710,15 @@ function synthesizeWeaponLikeStrike(params: {
     ? null
     : (item.isReachWeapon ? Math.min(actor.reachWeaponFt, actor.reachFt + 5) : 0);
 
+  const resolvedImg = item.img?.trim() || (isUnarmed ? DEFAULT_UNARMED_STRIKE_IMG : undefined);
+
   return {
     id: `strike:${item.id}`,
     label: item.name,
     sourceItemId: item.id,
     sourceType,
     category,
-    ...(item.img !== undefined ? { img: item.img } : {}),
+    ...(resolvedImg !== undefined ? { img: resolvedImg } : {}),
     grip,
     iterativeBonuses,
     attacks: chips,
@@ -5824,6 +5828,7 @@ export function buildUnifiedStrikes(
     const unarmedItem = normalizeStrikeItem({
       id: "unarmed-strike",
       name: "Unarmed Strike",
+      img: DEFAULT_UNARMED_STRIKE_IMG,
       type: "weapon",
       equipped: true,
       weaponSubtype: "light",

@@ -2236,7 +2236,21 @@ export class ActorPF extends foundry.documents.Actor {
       hasUncannyDodge: typeof this._hasUncannyDodge === "boolean" ? this._hasUncannyDodge : hasUncannyDodge(nonSkillView),
       conditions: pipelineConditions,
       inAntimagicField,
-      rollOptionToggles: this.flags?.["pf1-next"]?.rollOptions ?? this.flags?.pf1?.rollOptions ?? {},
+      rollOptionToggles: (() => {
+        const merged = {};
+        const activeStances = this.flags?.["pf1-next"]?.activeStances;
+        if (Array.isArray(activeStances)) {
+          for (const opt of activeStances) {
+            const key = String(opt ?? "").trim();
+            if (key) merged[key] = true;
+          }
+        }
+        const explicitRollOptions = this.flags?.["pf1-next"]?.rollOptions ?? this.flags?.pf1?.rollOptions;
+        if (explicitRollOptions && typeof explicitRollOptions === "object") {
+          Object.assign(merged, explicitRollOptions);
+        }
+        return merged;
+      })(),
       storedChoices: this.flags?.["pf1-next"]?.choices ?? this.flags?.pf1?.choices ?? {},
     });
 

@@ -645,7 +645,7 @@ export async function runShardI(port = 30109) {
           lootEmpty,
           textHasBurn: burnText.includes("Kineticist Burn"),
           btnDisabled: Boolean(btn?.disabled),
-          btnHasTooltip: Boolean(btn?.getAttribute?.("data-tooltip")),
+          btnHasTooltip: Boolean(btn?.closest?.(".pf1n-tip-wrap")?.getAttribute?.("data-pf1n-tooltip") || btn?.getAttribute?.("data-tooltip")),
           failClosedOnFighter: dispatchRes?.ok === false && String(dispatchRes?.error ?? "").includes("invalid_kineticist_level:0"),
         };
       }, setup);

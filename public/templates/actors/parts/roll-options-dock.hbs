@@ -3,13 +3,17 @@
   {{#if hasTopBarToggles}}
   <div class="pf1-next-stance-strip" role="group" aria-label="Active Stances">
     {{#each topBarToggles}}
-    <div class="pf1-next-stance-item{{#if active}} is-active{{/if}}{{#if suppressedBy}} is-suppressed{{/if}}">
+    <div
+      class="pf1-next-stance-item{{#if active}} is-active{{/if}}{{#if suppressedBy}} is-suppressed{{/if}}"
+      {{#if (or suppressedBy ../readOnly)}}tabindex="0"{{#if tooltipDesc}} data-pf1n-tooltip-title="{{tooltipTitle}}" data-pf1n-tooltip="{{tooltipDesc}}"{{#if tooltipMeta}} data-pf1n-tooltip-meta="{{tooltipMeta}}"{{/if}}{{/if}}{{/if}}
+    >
       <button
         type="button"
         class="pf1-next-stance-pill{{#if active}} is-active{{/if}}{{#if isUniversal}} is-situational{{/if}}"
         data-action="toggleRollOption"
         data-option="{{option}}"
         data-group="{{group}}"
+        {{#if tooltipDesc}}data-pf1n-tooltip-title="{{tooltipTitle}}" data-pf1n-tooltip="{{tooltipDesc}}"{{#if tooltipMeta}} data-pf1n-tooltip-meta="{{tooltipMeta}}"{{/if}}{{/if}}
         aria-pressed="{{#if active}}true{{else}}false{{/if}}"
         {{#if (or suppressedBy ../readOnly)}}disabled{{/if}}
       >
@@ -41,7 +45,10 @@
     <summary class="pf1-next-situational-trigger">Situational</summary>
     <div class="pf1-next-situational-panel" role="group" aria-label="Situational Combat States">
       {{#each situationalToggles}}
-      <label class="pf1-next-situational-row{{#if active}} is-active{{/if}}">
+      <label
+        class="pf1-next-situational-row{{#if active}} is-active{{/if}}"
+        {{#if tooltipDesc}}data-pf1n-tooltip-title="{{tooltipTitle}}" data-pf1n-tooltip="{{tooltipDesc}}"{{#if tooltipMeta}} data-pf1n-tooltip-meta="{{tooltipMeta}}"{{/if}}{{/if}}
+      >
         <input
           type="checkbox"
           data-action="toggleRollOption"

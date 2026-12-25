@@ -40,10 +40,15 @@ export * from "./sheets/strikes-part";
 export * from "./sheets/roll-options-dock";
 export * from "./sheets/npc-compact-sheet";
 export * from "./components/modifier-popover";
+export * from "./components/portal-tooltip";
+export * from "./components/tooltip-catalog";
 export * from "./apps/disbelief-tracker";
 export * from "./apps/metamagic-drawer";
 export * from "./apps/build-inspector";
 export * from "./apps/party-monitor";
+export * from "./apps/knowledge-check";
+export * from "./party/party-sheet-engine";
+export * from "./apps/gm-tactical-advisor";
 export * from "./apps/character-builder";
 export * from "./apps/subsystems-hub";
 export * from "./apps/content-resolver";
@@ -73,5 +78,6 @@ export {
   type KeepPreparationsPlan,
 } from "./apps/smart-rest-helpers";
 export * from "./canvas/tactical-overlays";
+export * from "./canvas/gm-tactical-preview-controller";
 export * from "./formatters";
 export * from "./foundry-bindings";
