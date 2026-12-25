@@ -1,5 +1,5 @@
 /**
- * PF1e-Next Live GM Party Monitor Window Shell & Collapsed Viewport Edge Tab.
+ * PF1e-Next Live GM Party Monitor Window Shell & Bottom-Left Launcher Button.
  *
  * Pure consumer of root `var(--pf1n-*)` tokens (0 local token dialects,
  * 0 raw color literals, 0 999px pills, 0 font-size < var(--pf1n-fs-xs),
@@ -44,35 +44,34 @@
   padding: var(--pf1n-space-3) var(--pf1n-space-4);
 }
 
-/* Collapsed GM-Only Viewport Edge Tab anchored outside Foundry #sidebar */
+/* Collapsed GM-Only Bottom-Left Launcher anchored next to Foundry #players / FPS counter */
 .pf1-pm-edge-tab {
   position: fixed;
-  top: 50%;
-  right: var(--pf1-pm-sidebar-offset, 0);
-  transform: translateY(-50%);
+  left: var(--pf1-pm-anchor-left, var(--pf1n-space-4));
+  bottom: var(--pf1-pm-anchor-bottom, var(--pf1n-space-4));
   z-index: 64;
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--pf1n-space-1);
-  min-height: 4.5rem;
-  padding: var(--pf1n-space-2) var(--pf1n-space-1);
+  min-height: 2rem;
+  padding: var(--pf1n-space-1) var(--pf1n-space-3);
   border: 1px solid var(--pf1n-border-strong);
-  border-right: 0;
-  border-radius: var(--pf1n-radius-md) 0 0 var(--pf1n-radius-md);
+  border-radius: var(--pf1n-radius-lg);
   background: var(--pf1n-bg-elevated);
   color: var(--pf1n-ink);
   font-family: var(--pf1n-font-sans);
   font-size: var(--pf1n-fs-xs);
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
   cursor: pointer;
   box-shadow: var(--pf1n-shadow-sm);
   transition:
-    right var(--pf1n-transition-fast),
+    left var(--pf1n-transition-fast),
+    bottom var(--pf1n-transition-fast),
     background-color var(--pf1n-transition-fast),
     border-color var(--pf1n-transition-fast),
     color var(--pf1n-transition-fast);
@@ -137,15 +136,18 @@
     background: var(--pf1n-accent-surface);
     color: var(--pf1n-accent);
   }
+
+  .pf1-pm-edge-tab.is-expanded:hover {
+    border-color: var(--pf1n-primary-hover);
+    background: var(--pf1n-primary-hover);
+    color: var(--pf1n-primary-ink);
+  }
 }
 
 @media (max-width: 720px) {
   .pf1-pm-edge-tab {
-    top: auto;
-    bottom: 5.5rem;
-    transform: none;
-    min-height: 3.5rem;
-    padding: var(--pf1n-space-2) var(--pf1n-space-1);
+    min-height: 1.875rem;
+    padding: var(--pf1n-space-1) var(--pf1n-space-2);
     font-size: var(--pf1n-fs-xs);
   }
 }
