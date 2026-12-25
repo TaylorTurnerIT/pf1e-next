@@ -363,7 +363,8 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
     refreshAutoAttackFormState(this.#formState, this.#tactical, strike, this.actor, this.#activeStances);
 
     // Shared single-source attack preparation (used identically by BOTH preview and submission!)
-    const sourceItem = strike?.itemId ? this.actor?.items?.get?.(strike.itemId) : null;
+    const strikeSourceId = strike?.sourceItemId ?? strike?.itemId ?? null;
+    const sourceItem = strikeSourceId ? this.actor?.items?.get?.(strikeSourceId) : null;
     const rawGroups = sourceItem?.system?.weaponGroups?.total ?? sourceItem?.system?.weaponGroups?.value ?? [];
     const weaponGroups = Array.isArray(rawGroups)
       ? rawGroups
@@ -461,7 +462,8 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
     const blockedByAmmo = Boolean(preview.ammoBlocked);
     let zeroAmmoAction = null;
     if (blockedByAmmo && sourceItem) {
-      const compatStacks = findActorCompatibleAmmo(this.actor, sourceItem).map((st) => ({
+      const foundAmmo = findActorCompatibleAmmo(this.actor, sourceItem);
+      const compatStacks = (foundAmmo?.stacks ?? []).map((st) => ({
         id: String(st.id ?? ""),
         name: String(st.name ?? "Ammo"),
         quantity: Number(st.system?.quantity ?? 0),

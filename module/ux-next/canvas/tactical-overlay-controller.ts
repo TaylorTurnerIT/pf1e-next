@@ -111,7 +111,10 @@ export interface CanvasTokenLike {
     readonly isOwner?: boolean;
     readonly statuses?: ReadonlySet<string>;
     readonly system?: {
-      readonly traits?: { readonly size?: string };
+      readonly traits?: {
+        readonly size?: string | number | { readonly base?: string; readonly value?: string | number };
+        readonly reach?: { readonly total?: { readonly melee?: number }; readonly melee?: number };
+      };
       readonly attributes?: {
         readonly speed?: { readonly land?: { readonly total?: number } };
         readonly cmd?: { readonly total?: number };
@@ -228,8 +231,18 @@ function createDefaultPixiFactory(): PixiFactoryLike | null {
   };
 }
 
+const SIZE_INDEX_MAP: readonly SizeKey[] = ["fine", "dim", "tiny", "sm", "med", "lg", "huge", "grg", "col"];
+
 function mapSizeKey(raw: unknown): SizeKey {
-  const s = String(raw ?? "med").toLowerCase();
+  if (raw && typeof raw === "object") {
+    const rec = raw as { base?: unknown; value?: unknown };
+    return mapSizeKey(rec.base ?? rec.value ?? "med");
+  }
+  if (typeof raw === "number" && Number.isInteger(raw) && raw >= 0 && raw < SIZE_INDEX_MAP.length) {
+    return SIZE_INDEX_MAP[raw]!;
+  }
+  const s = String(raw ?? "med").trim().toLowerCase();
+  if (/^[0-8]$/.test(s)) return SIZE_INDEX_MAP[Number(s)]!;
   if (s === "fine" || s === "dim" || s === "tiny" || s === "sm" || s === "med" || s === "lg" || s === "huge" || s === "grg" || s === "col") {
     return s;
   }
@@ -263,6 +276,11 @@ export function adaptCanvasTokenToTactical(
   const widthSquares = Math.max(1, Math.round(Number(doc?.width ?? 1)));
   const heightSquares = Math.max(1, Math.round(Number(doc?.height ?? 1)));
   const size = mapSizeKey(actor?.system?.traits?.size);
+  const rawReach = actor?.system?.traits?.reach?.total?.melee ?? actor?.system?.traits?.reach?.melee;
+  const parsedReach = Number(rawReach);
+  const reachFt = rawReach !== undefined && rawReach !== null && Number.isFinite(parsedReach) && parsedReach >= 0
+    ? parsedReach
+    : undefined;
   const rawDisp = typeof doc?.disposition === "number" ? doc.disposition : 0;
   const disposition = mapDisposition(rawDisp);
   const conditions = actor?.statuses ? Array.from(actor.statuses) : [];
@@ -287,6 +305,7 @@ export function adaptCanvasTokenToTactical(
     x: gx,
     y: gy,
     size,
+    ...(reachFt !== undefined ? { naturalReachFt: reachFt } : {}),
     widthSquares,
     heightSquares,
     disposition,

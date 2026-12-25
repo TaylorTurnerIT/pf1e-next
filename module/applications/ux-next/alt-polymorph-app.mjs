@@ -1126,11 +1126,28 @@ function buildPolymorphBuffItemData(preview) {
     ? (spellSpec?.sizeEffect.kind === "effective" ? "effective-size-spell" : "size-spell")
     : "buff";
 
+  const effectiveSizeRules = preview.formId === "strong-jaw"
+    ? [
+        {
+          key: "DamageDice",
+          id: "spell:strong-jaw:dice",
+          selector: ["melee-damage", "damage"],
+          damageType: "untyped",
+          category: "weapon-base",
+          sizeStepDelta: { steps: 4, kind: "effective" },
+          predicate: ["attack:natural"],
+          label: "Strong Jaw",
+          sourceTag: "spell:strong-jaw",
+        },
+      ]
+    : null;
+
   const nextFlags = {
     [POLYMORPH_MANAGED_FLAG]: true,
     polymorphFormId: preview.formId,
     polymorphItemRole: itemRole,
     ...(rawRule ? { rules: [deepCloneJson(rawRule)] } : {}),
+    ...(effectiveSizeRules ? { rules: effectiveSizeRules } : {}),
   };
 
   return {
@@ -1489,6 +1506,33 @@ export async function applyLivePolymorphForm(actor, formIdOrRule, options = {}) 
       };
 
       await writeFlag(actor, POLYMORPH_FLAG_SCOPE, POLYMORPH_FLAG_KEY, nextSnapshot);
+
+      // Debit 1 Wild Shape daily use when entering a Wild Shape-eligible form (non-blocking if casting via spell slot).
+      if (preview.kind === "polymorph" && options.spendWildShapeUse !== false) {
+        const wsItem = iterateCollection(actor?.items).find(
+          (i) => i?.type === "feat"
+            && !i.system?.disabled
+            && /\bwild\s+shape\b/i.test(String(i.name ?? ""))
+            && typeof i.system?.uses?.value === "number"
+            && i.system.uses.value > 0,
+        );
+        const catEntry = POLYMORPH_FORM_CATALOG[preview.formId];
+        const isWildShapeForm = Boolean(catEntry && (catEntry.wildShapeMinEffectiveLevel !== null || catEntry.caveDruidMinLevel !== null));
+        if (wsItem && isWildShapeForm) {
+          const nextUses = Math.max(0, Math.floor(wsItem.system.uses.value) - 1);
+          try {
+            if (typeof wsItem.update === "function") {
+              await wsItem.update({ "system.uses.value": nextUses });
+            }
+            else if (typeof actor?.updateEmbeddedDocuments === "function" && wsItem.id) {
+              await actor.updateEmbeddedDocuments("Item", [{ _id: wsItem.id, "system.uses.value": nextUses }]);
+            }
+          }
+          catch {
+            // Non-fatal in minimal mock actors
+          }
+        }
+      }
 
       return {
         applied: true,

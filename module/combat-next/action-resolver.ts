@@ -63,6 +63,7 @@ import {
 } from "./damage-pipeline";
 import type { StrikeDamagePart } from "./strike-factory";
 import { computeEffectiveTouchAc } from "./target-defense-adapter";
+import { SWARM_IMMUNE_COMBAT_MANEUVERS } from "./universal-monster-rules";
 import type { ActionResolutionOutcome, WeaponGrip } from "./index";
 
 export { createDefaultRng, createSeededRng, createSequenceRng, type CombatRng };
@@ -187,6 +188,8 @@ export interface ActionAttackInput {
   readonly attackerName?: string;
   readonly attackerImg?: string;
   readonly attackKind: AttackKind;
+  /** Optional normalized combat maneuver key (e.g. `"trip"`, `"bull-rush"`, `"grapple"`). */
+  readonly maneuverType?: string;
   readonly defenseKind?: TargetDefenseKind;
   readonly weaponGrip?: WeaponGrip;
   /** Attacker BAB (used for Power Attack/Deadly Aim scaling and iterative generation). */
@@ -1131,7 +1134,9 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
       }).has("ghostTouch")
       : hasGhostTouch;
     const slotTargetCritImmune = hasTarget
-      ? Boolean(currentDefense.immuneCritical) || (Boolean(currentDefense.incorporeal) && !slotHasGhostTouch)
+      ? Boolean(currentDefense.immuneCritical)
+        || Boolean(currentDefense.swarmSize)
+        || (Boolean(currentDefense.incorporeal) && !slotHasGhostTouch)
       : false;
     const slotSecEnh = slot.manyshotSecondaryEnhancementBonus ?? slotPrimaryEnh;
     const slotSecTraits = slot.manyshotSecondaryTraits ?? slotPrimaryTraits;
@@ -1354,6 +1359,48 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         triggeredConditions: [],
       });
       continue;
+    }
+
+    // 0b. Swarm Combat Maneuver Immunity (Bestiary p. 315): swarms cannot be tripped, grappled, bull rushed, etc.
+    if (input.attackKind === "maneuver" && currentDefense.swarmSize) {
+      const normalizedManeuver = String(input.maneuverType ?? input.actionName ?? "")
+        .trim()
+        .toLowerCase()
+        .replace(/[\s_]+/g, "-");
+      const swarmImmuneManeuver = SWARM_IMMUNE_COMBAT_MANEUVERS.some(
+        (m) => normalizedManeuver === m || normalizedManeuver.includes(m),
+      );
+      if (swarmImmuneManeuver) {
+        missCount += 1;
+        attacks.push({
+          index: i,
+          label,
+          isManyshot,
+          arrowCount: isManyshot ? 2 : 1,
+          naturalRoll,
+          isNaturalOne,
+          isNaturalTwenty,
+          attackBonus,
+          iterativePenalty,
+          totalAttack,
+          defenseKind: resolvedDef.effectiveKind,
+          targetDefenseValue,
+          margin,
+          hitStatus: "miss",
+          concealment: null,
+          mirrorImage: null,
+          critConfirm: null,
+          fortification: null,
+          damage: null,
+          manyshotSecondaryDamage: null,
+          finalHpDamage: 0,
+          rawRolledDamage: 0,
+          untargetedCritDamage: null,
+          ...rollBacklashIfActive(label, false, replayRec, recEntry),
+          triggeredConditions: [],
+        });
+        continue;
+      }
     }
 
     // 1. Natural 1 Auto-Miss

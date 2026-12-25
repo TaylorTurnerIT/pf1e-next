@@ -30,6 +30,7 @@ const MELEE_ONLY_STANCES = new Set([
   "self:mode:lunge",
   "self:mode:charge",
   "self:mode:flurry-of-blows",
+  "self:mode:spell-combat",
 ]);
 
 const RANGED_ONLY_STANCES = new Set([
@@ -45,6 +46,7 @@ const FULL_ATTACK_ONLY_STANCES = new Set([
   "self:mode:twf",
   "self:mode:two-weapon-fighting",
   "self:mode:flurry-of-blows",
+  "self:mode:spell-combat",
 ]);
 
 const TARGET_BOUND_STANCES = new Set([

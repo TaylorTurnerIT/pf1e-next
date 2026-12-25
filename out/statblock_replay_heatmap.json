@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAtUtc": "2026-12-24T20:09:45.326Z",
+  "generatedAtUtc": "2026-12-25T04:48:44.844Z",
   "original_book_verified": false,
   "headlessRuntime": {
     "booted": true,
@@ -8,7 +8,7 @@
     "foundryAppDir": "/Applications/Foundry Virtual Tabletop.app/Contents/Resources/app",
     "systemId": "pf1-next",
     "systemVersion": "0.1.0-alpha.1",
-    "bootMs": 1698.71,
+    "bootMs": 1300.84,
     "ruleIndex": {
       "featPrereqCount": 2938,
       "spellEffectLinkCount": 2600,
@@ -73,7 +73,7 @@
     "itemPackEntries": 1927,
     "compiledEquipEntries": 3511
   },
-  "elapsedMs": 9295,
+  "elapsedMs": 8338,
   "summary": {
     "corpus1Inventory10": "10/10",
     "corpus2Standard30Core": "30/30",
@@ -949,7 +949,7 @@
           "touch": 12,
           "flatFooted": 10
         },
-        "hpMax": 13,
+        "hpMax": 19,
         "saves": {
           "fort": 2,
           "ref": 3,
@@ -1030,7 +1030,7 @@
           "touch": 15,
           "flatFooted": 13
         },
-        "hpMax": 4,
+        "hpMax": 12,
         "saves": {
           "fort": 3,
           "ref": 6,
@@ -3669,6 +3669,7 @@
     "dervish dance": 1,
     "dervish sikke": 1,
     "detect magic": 1,
+    "dexterity mutagen": 1,
     "diplomacy": 11,
     "disable device": 11,
     "discordant voice": 1,

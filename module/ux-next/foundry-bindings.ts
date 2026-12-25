@@ -813,9 +813,122 @@ function createCompactNpcSheetClass(runtime: FoundryRuntimeAdapter): unknown | n
     };
 
     async _prepareContext(): Promise<Record<string, unknown>> {
-      const actor = this.document;
-      if (!actor) return {};
-      return prepareNpcCompactContext({ actor }) as unknown as Record<string, unknown>;
+      const rawActor = this.document as unknown as Record<string, unknown> | undefined;
+      if (!rawActor) return {};
+      // Already a normalized `NpcCompactActorInput` (e.g., pure-TS unit tests)? Pass straight through!
+      if (rawActor.hp && typeof rawActor.hp === "object" && "current" in rawActor.hp && typeof rawActor.cr === "number") {
+        return prepareNpcCompactContext({ actor: rawActor as unknown as PrepareNpcCompactContextInput["actor"] }) as unknown as Record<string, unknown>;
+      }
+
+      // Live Foundry `ActorPF` -> `NpcCompactActorInput` adapter
+      const sys = (rawActor.system ?? {}) as Record<string, unknown>;
+      const attrs = (sys.attributes ?? {}) as Record<string, Record<string, unknown> | undefined>;
+      const details = (sys.details ?? {}) as Record<string, unknown>;
+      const traits = (sys.traits ?? {}) as Record<string, unknown>;
+      const movement = (sys.movement ?? {}) as Record<string, { total?: unknown; maneuverability?: unknown } | undefined>;
+      const abilitiesRaw = (sys.abilities ?? {}) as Record<string, { total?: unknown; value?: unknown } | undefined>;
+      const hpRaw = (attrs.hp ?? {}) as { value?: unknown; max?: unknown; temp?: unknown };
+      const acRaw = (attrs.ac ?? {}) as {
+        normal?: { total?: unknown };
+        touch?: { total?: unknown };
+        flatFooted?: { total?: unknown };
+      };
+      const savesRaw = (attrs.savingThrows ?? {}) as {
+        fort?: { total?: unknown };
+        ref?: { total?: unknown };
+        will?: { total?: unknown };
+      };
+      const sizeRaw = traits.size;
+      const sizeKey = (
+        typeof sizeRaw === "object" && sizeRaw !== null
+          ? String((sizeRaw as { base?: unknown; value?: unknown }).base ?? (sizeRaw as { value?: unknown }).value ?? "med")
+          : String(sizeRaw ?? "med")
+      ).toLowerCase() as "fine" | "dim" | "tiny" | "sm" | "med" | "lg" | "huge" | "grg" | "col";
+      const crTotal = Number((details.cr as { total?: unknown; base?: unknown } | undefined)?.total
+        ?? (details.cr as { base?: unknown } | undefined)?.base
+        ?? 1);
+      const extractedDef = extractActorDefenses(rawActor);
+      const erObj: Record<string, number> = {};
+      for (const er of extractedDef.energyResistance) {
+        if (er.value > 0) erObj[er.energyType] = Math.max(erObj[er.energyType] ?? 0, er.value);
+      }
+      const abilities: Partial<Record<"str" | "dex" | "con" | "int" | "wis" | "cha", number>> = {};
+      for (const key of ["str", "dex", "con", "int", "wis", "cha"] as const) {
+        const score = Number(abilitiesRaw[key]?.total ?? abilitiesRaw[key]?.value);
+        if (Number.isFinite(score)) abilities[key] = score;
+      }
+      const actorItems = Array.from((rawActor.items as Iterable<Record<string, unknown>> | undefined) ?? []);
+      const skills: Array<{ name: string; bonus: number }> = [];
+      const feats: string[] = [];
+      const gear: string[] = [];
+      for (const it of actorItems) {
+        const itType = String(it?.type ?? "").toLowerCase();
+        const itSys = (it?.system ?? {}) as Record<string, unknown>;
+        if (itType === "skill") {
+          const mod = Number(itSys.mod);
+          const rank = Number(itSys.rank ?? 0);
+          if (Number.isFinite(mod) && (rank > 0 || mod >= 6)) {
+            skills.push({ name: String(it.name ?? "Skill"), bonus: Math.trunc(mod) });
+          }
+        } else if (itType === "feat" && itSys.subType === "feat") {
+          feats.push(String(it.name ?? "Feat"));
+        } else if (itType === "equipment" || itType === "weapon" || itType === "consumable") {
+          gear.push(String(it.name ?? "Item"));
+        }
+      }
+
+      const adapted: PrepareNpcCompactContextInput["actor"] = {
+        id: String(rawActor.id ?? "npc"),
+        name: String(rawActor.name ?? "NPC"),
+        img: typeof rawActor.img === "string" ? rawActor.img : null,
+        cr: Number.isFinite(crTotal) ? crTotal : 1,
+        alignment: typeof details.alignment === "string" ? details.alignment.toUpperCase() : undefined,
+        size: sizeKey,
+        creatureType: extractedDef.creatureTypes[0],
+        subtypes: extractedDef.creatureSubtypes,
+        hp: {
+          current: Number(hpRaw.value ?? 0) || 0,
+          max: Number(hpRaw.max ?? 1) || 1,
+          ...(Number(hpRaw.temp ?? 0) > 0 ? { temp: Number(hpRaw.temp) } : {}),
+        },
+        ac: {
+          normal: Number(acRaw.normal?.total ?? 10) || 10,
+          touch: Number(acRaw.touch?.total ?? 10) || 10,
+          flatFooted: Number(acRaw.flatFooted?.total ?? 10) || 10,
+        },
+        cmd: Number((attrs.cmd as { total?: unknown } | undefined)?.total ?? 10) || 10,
+        cmb: Number((attrs.cmb as { total?: unknown } | undefined)?.total ?? 0) || 0,
+        saves: {
+          fort: Number(savesRaw.fort?.total ?? 0) || 0,
+          ref: Number(savesRaw.ref?.total ?? 0) || 0,
+          will: Number(savesRaw.will?.total ?? 0) || 0,
+        },
+        init: Number((attrs.init as { total?: unknown } | undefined)?.total ?? 0) || 0,
+        bab: Number((attrs.bab as { total?: unknown } | undefined)?.total ?? 0) || 0,
+        abilities,
+        speeds: {
+          ...(Number(movement.land?.total ?? 0) > 0 ? { land: Number(movement.land?.total) } : {}),
+          ...(Number(movement.fly?.total ?? 0) > 0 ? { fly: Number(movement.fly?.total), flyManeuverability: String(movement.fly?.maneuverability ?? "average") } : {}),
+          ...(Number(movement.swim?.total ?? 0) > 0 ? { swim: Number(movement.swim?.total) } : {}),
+          ...(Number(movement.climb?.total ?? 0) > 0 ? { climb: Number(movement.climb?.total) } : {}),
+          ...(Number(movement.burrow?.total ?? 0) > 0 ? { burrow: Number(movement.burrow?.total) } : {}),
+        },
+        reachFt: Number((traits.reach as { total?: { melee?: unknown } } | undefined)?.total?.melee ?? 5),
+        sr: extractedDef.sr,
+        dr: extractedDef.dr.map((d) => ({
+          value: d.value,
+          bypassLogic: d.bypassLogic,
+          bypassTraits: d.bypassTraits,
+        })),
+        energyResistance: erObj,
+        immunities: [...extractedDef.energyImmunity, ...extractedDef.conditionImmunity],
+        vulnerabilities: extractedDef.energyVulnerability,
+        hardness: extractedDef.hardness,
+        skills,
+        feats,
+        gear,
+      };
+      return prepareNpcCompactContext({ actor: adapted }) as unknown as Record<string, unknown>;
     }
   };
 }

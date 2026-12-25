@@ -14,7 +14,7 @@ export class AltNPCSheetPF extends AltSheetMixin(NPCSheetPF) {
   static SHEET_CONFIG = {
     label: "PF1AS.NPCSheetLabel",
     types: ["npc"],
-    makeDefault: false,
+    makeDefault: true,
   };
 
   static DEFAULT_OPTIONS = {

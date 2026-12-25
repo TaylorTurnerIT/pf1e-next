@@ -1418,17 +1418,34 @@ export class ActorPF extends foundry.documents.Actor {
 
     // Map immunities to actual conditions
     // TODO: Unify the IDs where possible
+    const mindAffectingConditions = [
+      "confused",
+      "shaken",
+      "frightened",
+      "panicked",
+      "cowering",
+      "fascinated",
+      "dazed",
+      "sleep",
+    ];
     const condToImmMap = {
       confuse: ["confused"],
       daze: ["dazed"],
       dazzle: ["dazzled"],
       fatigue: ["fatigued"],
       fear: pf1.registry.conditions.conditionsInTrack("fear"),
+      mindAffecting: mindAffectingConditions,
+      mindaffecting: mindAffectingConditions,
+      "mind-affecting": mindAffectingConditions,
       sicken: ["sickened"],
       paralyze: ["paralyzed"],
       petrify: ["petrified"],
       stun: ["stunned"],
     };
+
+    if (this.system?.mindless) {
+      ci.add("mindAffecting");
+    }
 
     for (const [key, conditions] of Object.entries(condToImmMap)) {
       if (ci.has(key)) {
@@ -1866,12 +1883,18 @@ export class ActorPF extends foundry.documents.Actor {
         ...(extracted.immuneCritical ? { immuneCritical: true } : {}),
         ...(extracted.incorporeal ? { incorporeal: true } : {}),
         ...(extracted.isObject ? { isObject: true } : {}),
+        ...(extracted.creatureTypes?.includes("undead") ? { isUndead: true } : {}),
+        ...(extracted.creatureTypes?.length > 0 ? { creatureTypes: extracted.creatureTypes } : {}),
+        ...(extracted.swarmSize ? { swarmSize: extracted.swarmSize } : {}),
+        ...(extracted.regeneration ? { regeneration: extracted.regeneration } : {}),
         ...(extracted.saveFeatures ? { saveFeatures: extracted.saveFeatures } : {}),
       },
       normalized,
       {
         ...(options?.save ? { save: options.save } : {}),
         ...(options?.isSpellOrSupernatural ? { isSpellOrSupernatural: true } : {}),
+        ...(typeof options?.isWeaponAttack === "boolean" ? { isWeaponAttack: options.isWeaponAttack } : {}),
+        ...(typeof options?.isAreaEffect === "boolean" ? { isAreaEffect: options.isAreaEffect } : {}),
       },
     );
   }
@@ -2968,18 +2991,22 @@ export class ActorPF extends foundry.documents.Actor {
       const rawRegen = String(this.system?.traits?.regen ?? "").trim();
       const explicitRegen = this.flags?.["pf1-next"]?.regeneration;
       const suppressTypes = new Set();
-      if (Array.isArray(explicitRegen?.suppressedByDamageTypes)) {
-        for (const t of explicitRegen.suppressedByDamageTypes) {
-          const norm = normalizeBypassToken(t);
-          if (norm) suppressTypes.add(norm);
+      for (const list of [explicitRegen?.suppressedByDamageTypes, explicitRegen?.suppressedBy]) {
+        if (Array.isArray(list)) {
+          for (const t of list) {
+            const norm = normalizeBypassToken(t);
+            if (norm) suppressTypes.add(norm);
+          }
         }
       }
       if (rawRegen) {
-        const paren = /\(([^)]+)\)/.exec(rawRegen)?.[1] ?? rawRegen;
-        for (const token of paren.toLowerCase().split(/\bor\b|\band\b|[,;/]+/)) {
-          const clean = normalizeBypassToken(token.replaceAll(/[^a-zA-Z\s_-]/g, ""));
-          if (["fire", "acid", "cold", "electricity", "sonic", "good", "evil", "lawful", "chaotic", "silver", "cold-iron", "adamantine"].includes(clean)) {
-            suppressTypes.add(clean);
+        const regenTokenRe = /\b(alchemical\s+silver|cold[\s_-]+iron|ghost[\s_-]+touch|adamantine|bludgeoning|piercing|slashing|silver(?:ed)?|electric(?:ity)?|epic|acid|fire|cold|sonic|force|positive|negative|good|evil|lawful|chaotic)\b/gi;
+        const paren = /\(([^)]+)\)/.exec(rawRegen)?.[1] ?? rawRegen.replace(/^\d+\s*\/?\s*/, "");
+        for (const segment of paren.split(/\bor\b|\band\b|[,;/]+/i)) {
+          regenTokenRe.lastIndex = 0;
+          for (let m = regenTokenRe.exec(segment); m !== null; m = regenTokenRe.exec(segment)) {
+            const clean = normalizeBypassToken(m[1]);
+            if (clean) suppressTypes.add(clean);
           }
         }
       }
@@ -4497,7 +4524,9 @@ export class ActorPF extends foundry.documents.Actor {
       if (typeof token?.id !== "string" || token.id.length === 0) return false;
       if (token.parent && token.parent !== scene) return false;
       if (seenIds.has(token.id)) return false;
-      if (token.getFlag?.("pf1-next", "staticSize")) return false;
+      const activeStaticSize = token.getFlag?.("pf1-next", "staticSize") ?? token.flags?.["pf1-next"]?.staticSize;
+      const staticSize = activeStaticSize ?? token.flags?.pf1?.staticSize ?? false;
+      if (staticSize) return false;
       seenIds.add(token.id);
       return true;
     });

@@ -82,20 +82,21 @@ export function buildTurnStartStripContext(
     return { shouldDisplay: false, actorId: actor.id, actorName: actor.name, prompts: [] };
   }
 
+  const isResolved = (kind: string): boolean => hasStatus(actor.resolvedKinds, kind);
   const conScore = Number.isFinite(Number(actor.conScore)) && Number(actor.conScore) > 0
     ? Math.floor(Number(actor.conScore))
     : 10;
-  const isDead = hasStatus(actor.statuses, "dead") || actor.hp <= -conScore;
+  const hasActiveRegen = Math.floor(Number(actor.regeneration ?? 0)) > 0 && !actor.regenerationSuppressed;
+  const isDead = hasStatus(actor.statuses, "dead") || (!hasActiveRegen && actor.hp <= -conScore);
   if (isDead) {
     return { shouldDisplay: false, actorId: actor.id, actorName: actor.name, prompts: [] };
   }
 
   const prompts: TurnStartPrompt[] = [];
   const isStable = hasStatus(actor.statuses, "stable");
-  const isResolved = (kind: string): boolean => hasStatus(actor.resolvedKinds, kind);
 
-  // 1. Dying stabilization prompt (CRB p. 190)
-  if (actor.hp < 0 && !isStable && !isResolved("stabilize")) {
+  // 1. Dying stabilization prompt (CRB p. 190; skipped while pending active Regeneration heals & prevents dying)
+  if ((!hasActiveRegen || isResolved("regeneration")) && actor.hp < 0 && !isStable && !isResolved("stabilize")) {
     const penalty = Math.abs(Math.floor(actor.hp));
     prompts.push({
       id: "stabilize",

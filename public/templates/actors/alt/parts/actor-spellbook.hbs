@@ -12,10 +12,12 @@
       </a>
     {{/if}}
 
-    <div class="spellcasting-concentration flexrow" data-drag="concentration" data-tooltip-extended="spellcasting.{{identifier}}.concentration">
-      <a class="rollable image-d20" {{#if @root.play}}data-action="rollConcentration" role="button" tabindex="0" aria-label="{{localize "PF1.Concentration.Label"}}"{{/if}}></a>
-      <h3>{{localize "PF1.Concentration.Label"}}: <strong>{{numberFormat concentration.total sign=true decimals=0}}</strong></h3>
-    </div>
+    {{#unless (eq kind "alchemy")}}
+      <div class="spellcasting-concentration flexrow" data-drag="concentration" data-tooltip-extended="spellcasting.{{identifier}}.concentration">
+        <a class="rollable image-d20" {{#if @root.play}}data-action="rollConcentration" role="button" tabindex="0" aria-label="{{localize "PF1.Concentration.Label"}}"{{/if}}></a>
+        <h3>{{localize "PF1.Concentration.Label"}}: <strong>{{numberFormat concentration.total sign=true decimals=0}}</strong></h3>
+      </div>
+    {{/unless}}
 
     <div class="spellcasting-cl flexrow" data-drag="cl" data-tooltip-extended="spellcasting.{{identifier}}.level">
       <a class="rollable image-d20" {{#if @root.play}}data-action="rollCasterLevel" role="button" tabindex="0" aria-label="{{localize "PF1.CasterLevel.Label"}}"{{/if}}></a>
@@ -56,9 +58,11 @@
           <li class="pf1n-data-list-head item-list-header spellbook-header" data-level="{{section.level}}">
             <div class="item-name flexrow">
               <h3>{{section.label}}</h3>
-              <span class="pf1alt-conc-dc-help" data-tooltip-extended="spellcasting.{{../identifier}}.concentrationDCs.{{section.level}}">
-                <i class="fa-solid fa-wand-magic-sparkles"></i>
-              </span>
+              {{#unless (eq ../kind "alchemy")}}
+                <span class="pf1alt-conc-dc-help" data-tooltip-extended="spellcasting.{{../identifier}}.concentrationDCs.{{section.level}}">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </span>
+              {{/unless}}
             </div>
 
             <div class="item-detail spell-uses is-num">
@@ -115,9 +119,11 @@
               </div>
 
               <div class="item-detail item-actions is-actions pf1alt-spell-actions">
-                <button type="button" class="pf1alt-next-meta-btn" data-action="openMetamagic" data-item-id="{{item.id}}"{{#unless @root.play}} disabled{{/unless}}>
-                  {{localize "PF1AS.Next.Metamagic"}}
-                </button>
+                {{#unless (eq ../../kind "alchemy")}}
+                  <button type="button" class="pf1alt-next-meta-btn" data-action="openMetamagic" data-item-id="{{item.id}}"{{#unless @root.play}} disabled{{/unless}}>
+                    {{localize "PF1AS.Next.Metamagic"}}
+                  </button>
+                {{/unless}}
                 <a class="item-control item-action action roll{{#unless @root.play}} disabled{{/unless}}" {{#if @root.play}}data-action="useItem" role="button" tabindex="0" aria-label="Cast {{item.name}}"{{else}}aria-disabled="true"{{/if}} data-tooltip="PF1.Use.Item.spell">
                   <i class="fa-solid fa-dice-d20"></i>
                 </a>

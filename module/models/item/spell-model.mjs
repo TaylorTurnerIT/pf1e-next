@@ -646,11 +646,22 @@ export class SpellModel extends ActionItemModel {
     const kind = profile?.kind,
       // isArcane = kind === "arcane",
       // isPsychic = kind === "psychic",
-      // isAlchemical = kind === "alchemy",
+      isAlchemical = kind === "alchemy",
       isDivine = kind === "divine";
 
     const components = [];
     const labels = pf1.config.spellComponents;
+
+    // PF1e APG p. 31: Alchemist extracts do not have verbal, somatic, or focus components;
+    // only costly material components still apply when creating an extract.
+    if (isAlchemical) {
+      if (srcComponents.material && Number(srcMaterials.gpValue ?? 0) > 0) {
+        let material = labels.material;
+        if (srcMaterials.value && !compact) material = `${material} (${srcMaterials.value})`;
+        if (material) components.push(material);
+      }
+      return components;
+    }
 
     if (srcComponents.verbal) components.push(labels.verbal);
     if (srcComponents.somatic) components.push(labels.somatic);

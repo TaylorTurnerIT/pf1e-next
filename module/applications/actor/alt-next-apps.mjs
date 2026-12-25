@@ -243,6 +243,10 @@ function computeBestPeakSpellDc(actor) {
   const castingProfiles = collectSpellbookProfiles(actor);
   if (castingProfiles.length === 0) return null;
   const allSpells = Array.from(actor?.itemTypes?.spell ?? []);
+  const actorFeats = Array.from(actor?.items ?? []).filter((i) => i?.type === "feat" && !i.system?.disabled);
+  const hasSpellFocus = actorFeats.some((f) => /\bspell\s+focus\b/i.test(String(f.name ?? "")) && !/\bgreater\s+spell\s+focus\b/i.test(String(f.name ?? "")));
+  const hasGreaterSpellFocus = actorFeats.some((f) => /\bgreater\s+spell\s+focus\b/i.test(String(f.name ?? "")));
+  const focusBonus = (hasSpellFocus ? 1 : 0) + (hasGreaterSpellFocus ? 1 : 0);
 
   let peakDc = null;
   for (const profile of castingProfiles) {
@@ -255,7 +259,7 @@ function computeBestPeakSpellDc(actor) {
     const highestSlot = getProfileMaxSlotLevel(profile.spells);
     const highestLvl = Math.max(highestKnown, highestSlot);
     if (highestLvl > 0) {
-      const dc = 10 + highestLvl + ablMod;
+      const dc = 10 + highestLvl + ablMod + focusBonus;
       peakDc = peakDc === null ? dc : Math.max(peakDc, dc);
     }
   }
@@ -326,14 +330,26 @@ export class AltInspectorAppPF extends HandlebarsApplicationMixin(ApplicationV2)
 
     // Select highest-bonus non-maneuver strike for attack_bonus benchmark
     const combatStrikes = unifiedStrikes.filter((s) => s.category !== "maneuver");
-    const bestAttackBonus = combatStrikes.reduce(
-      (best, strike) => Math.max(best, Number(strike.attacks?.[0]?.bonus ?? -Infinity)),
-      -Infinity,
-    );
+    let bestStrike = null;
+    let bestAttackBonus = -Infinity;
+    for (const strike of combatStrikes) {
+      const atk = Number(strike.attacks?.[0]?.bonus ?? -Infinity);
+      if (atk > bestAttackBonus) {
+        bestAttackBonus = atk;
+        bestStrike = strike;
+      }
+    }
     const fallbackAttack
       = Number(sys.attributes?.bab?.total ?? 0)
         + Math.max(Number(sys.abilities?.str?.mod ?? 0), Number(sys.abilities?.dex?.mod ?? 0));
     const attackBonus = Number.isFinite(bestAttackBonus) ? bestAttackBonus : fallbackAttack;
+    const actorClasses = Array.from(actor?.items ?? [])
+      .filter((i) => i?.type === "class")
+      .map((c) => String(c.system?.tag ?? c.name ?? "").toLowerCase());
+    const isTouchAttacker = Boolean(
+      bestStrike?.isTouch
+      || actorClasses.some((c) => c === "gunslinger" || c === "alchemist" || c === "kineticist"),
+    );
 
     const peakSpellDc = computeBestPeakSpellDc(actor);
 
@@ -345,6 +361,7 @@ export class AltInspectorAppPF extends HandlebarsApplicationMixin(ApplicationV2)
         level: Math.max(1, Number(sys.details?.level?.value ?? 1)),
         preparedActor,
         bonusLedger,
+        ...(isTouchAttacker ? { isTouchAttacker: true } : {}),
         stats: {
           ac: Number(sys.attributes?.ac?.normal?.total ?? 10),
           touch_ac: Number(sys.attributes?.ac?.touch?.total ?? 10),
@@ -638,6 +655,17 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
       savedPlan?.useFractionalBaseBonuses ?? globalThis.pf1?.settings?.fractional ?? false,
     );
 
+    const actorRaceItem = Array.from(actor?.items ?? []).find((i) => i?.type === "race") ?? null;
+    const detectedRaceSlug = actorRaceItem
+      ? String(actorRaceItem.system?.tag || actorRaceItem.name || "").trim().toLowerCase().replaceAll(/[^a-z0-9]+/g, "_")
+      : null;
+    const effectiveRaceId = savedPlan?.raceId ?? (detectedRaceSlug || undefined);
+    // Existing imported actors without a saved Builder plan already include their racial ability bonus in live scores;
+    // pass `racialAbilityBonus: null` so Human +2 STR is never double-applied on Builder open!
+    const effectiveRacialAbilityBonus = savedPlan?.racialAbilityBonus === undefined
+      ? (actor && effectiveAbilityGenMode === "imported" ? null : undefined)
+      : savedPlan.racialAbilityBonus;
+
     this.#state = createCharacterBuilderState({
       name: String(actor?.name ?? savedPlan?.name ?? "Adventurer"),
       rulesetVariant,
@@ -648,8 +676,8 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
       ...(savedPlan?.levelAbilityIncreases && typeof savedPlan.levelAbilityIncreases === "object"
         ? { levelAbilityIncreases: savedPlan.levelAbilityIncreases }
         : {}),
-      ...(savedPlan?.raceId ? { raceId: savedPlan.raceId } : {}),
-      ...(savedPlan?.racialAbilityBonus ? { racialAbilityBonus: savedPlan.racialAbilityBonus } : {}),
+      ...(effectiveRaceId ? { raceId: effectiveRaceId } : {}),
+      ...(effectiveRacialAbilityBonus === undefined ? {} : { racialAbilityBonus: effectiveRacialAbilityBonus }),
       ...(Array.isArray(savedPlan?.selectedAlternateRacialTraitIds)
         ? { selectedAlternateRacialTraitIds: savedPlan.selectedAlternateRacialTraitIds }
         : {}),
@@ -1180,7 +1208,19 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
     const classTag = target.dataset?.classTag;
     if (!classTag) return;
     this.#pages = { ...this.#pages, arch: 1, diff: 1 };
-    this.#state = selectClass(this.#state, classTag, this.#getCurrentClassLevel());
+    const normTag = normalizeBuilderClassTag(classTag);
+    const existingClassLevels = this.#state.classLevels ?? {};
+    const existingKeys = Object.keys(existingClassLevels);
+    const isMulticlass = existingKeys.length > 1;
+    const alreadyOwnedLevel = existingClassLevels[normTag];
+    if (isMulticlass || alreadyOwnedLevel !== undefined) {
+      // Preserve existing multiclass dips (never silently wipe 10 other classes on click!)
+      const nextLvl = alreadyOwnedLevel === undefined ? 1 : alreadyOwnedLevel;
+      this.#state = selectClass(this.#state, classTag, nextLvl, { mode: "set" });
+    }
+    else {
+      this.#state = selectClass(this.#state, classTag, this.#getCurrentClassLevel());
+    }
     this.render({ force: false });
   }
 
@@ -1543,6 +1583,10 @@ const AUTO_APPLIED_METAMAGIC_KEYS = new Set([
   "maximize spell",
   "heighten spell",
   "quicken spell",
+  "persistent spell",
+  "selective spell",
+  "piercing spell",
+  "intensified spell",
 ]);
 
 function formatMetamagicShortName(key) {
@@ -1699,10 +1743,15 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
       const spName = String(sp.name ?? "Spell");
       const hasMagicalLineage = inv.magicalLineageItems.some((tr) => spellMatchesMetamagicTrait(tr, spName));
       const hasWayangSpellhunter = inv.wayangSpellhunterItems.some((tr) => spellMatchesMetamagicTrait(tr, spName));
+      const baseLevel = Number(sp.system?.level ?? 1);
+      const castMod = Math.floor((Number(inv.castingAbilityScore ?? 10) - 10) / 2);
+      const actionDc = typeof sp.defaultAction?.getDC === "function" ? Number(sp.defaultAction.getDC()) : NaN;
+      const baseDc = Number.isFinite(actionDc) && actionDc > 0 ? Math.trunc(actionDc) : 10 + baseLevel + castMod;
       return {
         id: String(sp.id),
         name: spName,
-        baseLevel: Number(sp.system?.level ?? 1),
+        baseLevel,
+        baseDc,
         school: String(sp.system?.school ?? "evocation"),
         baseCastingTime: "standard",
         ...(hasMagicalLineage ? { hasMagicalLineage: true } : {}),

@@ -151,11 +151,11 @@ export function buildAltSkillRows(skillEntries, altConfig, linkedSkills = null) 
 
 /**
  * Filter flattened Alt-Sheet skill rows down to the Summary tab's Known Skills list
- * (`rank > 0 || alwaysShown || hasMasterRank`), sorted alphabetically.
+ * (`rank > 0 || alwaysShown || hasMasterRank || high untrained racial/misc bonus`), sorted alphabetically.
  */
 export function buildAltKnownSkills(allRows) {
   return [...allRows]
-    .filter((row) => !row.subskills && (row.rank > 0 || row.alwaysShown || row.hasMasterRank))
+    .filter((row) => !row.subskills && (row.rank > 0 || row.alwaysShown || row.hasMasterRank || (!row.rt && Number(row.mod) >= 6)))
     .sort((a, b) => a.displayName.localeCompare(b.displayName));
 }
 

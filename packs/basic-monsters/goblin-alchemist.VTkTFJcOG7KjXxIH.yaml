@@ -137,8 +137,8 @@ items:
         GMNN1tvb:
           _id: GMNN1tvb
           formula: '@classes.alchemist.level'
-          target: skill.craft.crf1
-          type: untyped
+          target: skill.craft.alchemy
+          type: competence
       classSkills:
         - appraise
         - artistry
@@ -185,6 +185,7 @@ items:
         skill:
           value: 1
       hd: 8
+      hp: 8
       level: 1
       links:
         supplements:
@@ -378,6 +379,7 @@ items:
             effect:
               - '[[ceil(@class.unlevel / 2) + @abilities.int.mod]] Splash Damage'
           range:
+            maxIncrements: 5
             units: ft
             value: '20'
           save:
@@ -896,7 +898,7 @@ items:
           ability:
             attack: _default
             critMult: 2
-            critRange: 20
+            critRange: 19
             damage: str
           actionType: twak
           activation:
@@ -940,6 +942,7 @@ items:
         unit: gp
       properties:
         - fin
+        - thr
       quantity: 2
       size: sm
       sources:
@@ -1768,7 +1771,7 @@ items:
           ability:
             attack: dex
             critMult: 2
-            critRange: 20
+            critRange: 19
             damage: str
           actionType: twak
           activation:
@@ -2526,7 +2529,7 @@ items:
       asf:
         enabled: false
       cantrips:
-        enabled: true
+        enabled: false
       class: alchemist
       identifier: alchemist
       kind: alchemy
@@ -2542,6 +2545,40 @@ items:
         offset: 0
       type: prepared
     type: spellcasting
+  - _id: DexMutagenBuff01
+    _key: '!actors.items!VTkTFJcOG7KjXxIH.DexMutagenBuff01'
+    _stats:
+      coreVersion: '14.370'
+      createdTime: 1790093569035
+    img: systems/pf1/icons/items/potions/magic-green.jpg
+    name: Dexterity Mutagen
+    system:
+      active: false
+      changes:
+        DexMutCh1:
+          _id: DexMutCh1
+          formula: '4'
+          target: dex
+          type: alchemical
+        DexMutCh2:
+          _id: DexMutCh2
+          formula: '-2'
+          target: wis
+          type: penalty
+        DexMutCh3:
+          _id: DexMutCh3
+          formula: '2'
+          target: nac
+          type: base
+      description:
+        value: >-
+          <p>Alchemist Mutagen (10 min/level): +4 alchemical bonus to Dexterity,
+          +2 natural armor bonus to AC, and -2 penalty to Wisdom.</p>
+      duration:
+        units: tenmin
+        value: '1'
+      subType: temp
+    type: buff
 name: Goblin Alchemist
 prototypeToken:
   height: 1

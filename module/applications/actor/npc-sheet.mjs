@@ -14,7 +14,7 @@ export class NPCSheetPF extends BaseCharacterSheetPF {
   static SHEET_CONFIG = {
     label: "PF1.Sheet.NPC",
     types: ["npc"],
-    makeDefault: true,
+    makeDefault: false,
   };
 
   /**

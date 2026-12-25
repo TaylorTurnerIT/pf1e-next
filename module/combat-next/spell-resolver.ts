@@ -37,6 +37,8 @@ import {
   type ShadowSpellKey,
 } from "../engine/shadow-disbelief";
 import { createRuleCitation, type RuleCitation, type SaveKey } from "../engine/types";
+import { isConditionOrTraitImmune } from "./conditions-next";
+import { evaluateSwarmDefenses, isSwarmImmuneToSingleTargetSpell } from "./universal-monster-rules";
 
 // ============================================================================
 // Deterministic Injectable RNG
@@ -320,6 +322,10 @@ export interface SpellTargetInput {
   readonly lowersSr?: boolean;
   /** Target defensive profile wired into ResistanceDRResolver. */
   readonly defenses?: TargetDefenseProfile;
+  /** Target condition immunities (e.g., `["sleep", "mind-affecting", "poison"]`). */
+  readonly conditionImmunity?: readonly string[];
+  /** True when target is mindless (Int — or Mindless trait: immune to mind-affecting effects). */
+  readonly mindless?: boolean;
   /** Opt-in energy polarity creature metadata (Master Spec v2.5 L2.4). */
   readonly isUndead?: boolean;
   readonly negativeEnergyAffinity?: boolean;
@@ -463,6 +469,8 @@ export interface SpellCastInput {
   readonly energyPolarity?: EnergyPolarityMode;
   /** Optional minimum HP floor for damaging spells such as *Harm* (`minHpFloor: 1`). */
   readonly minHpFloor?: number;
+  /** Explicit area-of-effect flag (triggers Swarm +50% AoE vulnerability and bypasses single-target swarm immunity). */
+  readonly isAreaEffect?: boolean;
   readonly targets: readonly SpellTargetInput[];
   readonly rng?: SpellRngInput;
 }
@@ -534,6 +542,8 @@ export interface TargetSpellResolutionState {
   readonly willing?: boolean;
   readonly lowersSr?: boolean;
   readonly defenses?: TargetDefenseProfile;
+  readonly conditionImmunity?: readonly string[];
+  readonly mindless?: boolean;
   readonly isUndead?: boolean;
   readonly negativeEnergyAffinity?: boolean;
   readonly isConstruct?: boolean;
@@ -602,6 +612,7 @@ export interface SpellCastResolution {
   readonly damageFormulaLabel: string | null;
   readonly energyPolarity?: EnergyPolarityMode;
   readonly minHpFloor?: number;
+  readonly isAreaEffect?: boolean;
   readonly outcomes: readonly TargetSpellOutcome[];
   readonly skippedTargets: readonly SkippedSpellTarget[];
   readonly blocked?: boolean;
@@ -714,6 +725,9 @@ function evaluateTargetDamageAndConditions(
     readonly targetInfo?: EnergyPolarityTargetInfo;
   },
   srApplies = true,
+  isAreaEffect = false,
+  spellDescriptors: readonly string[] = [],
+  targetConditionImmunity: readonly string[] = [],
 ): {
   readonly damage: DamageResolutionResult | null;
   readonly finalHpDamage: number;
@@ -787,6 +801,8 @@ function evaluateTargetDamageAndConditions(
             parts: scaledParts,
             isSpellOrSupernatural: true,
             isMagical: true,
+            isAreaEffect,
+            ...(spellDescriptors.length > 0 ? { traits: spellDescriptors } : {}),
             ...(!srApplies ? { ignoresDR: false } : {}),
             ...(saveContextForDamage ? { save: saveContextForDamage } : {}),
           },
@@ -809,6 +825,8 @@ function evaluateTargetDamageAndConditions(
           parts: scaledParts,
           isSpellOrSupernatural: true,
           isMagical: true,
+          isAreaEffect,
+          ...(spellDescriptors.length > 0 ? { traits: spellDescriptors } : {}),
           // SR: No physical spells (e.g. Conjuration (creation) Stone Call) deal physical damage subject to DR;
           // SR: Yes spells and all energy/force damage ignore DR per CRB p. 562.
           ...(!srApplies ? { ignoresDR: false } : {}),
@@ -879,6 +897,10 @@ function evaluateTargetDamageAndConditions(
     }
 
     if (shouldApply) {
+      if (targetConditionImmunity.length > 0 && isConditionOrTraitImmune(cond.conditionId, targetConditionImmunity)) {
+        notes.push(`Target is immune to ${formatConditionLabel(cond)}`);
+        continue;
+      }
       appliedConditions.push({
         conditionId: cond.conditionId,
         label: formatConditionLabel(cond),
@@ -986,6 +1008,15 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
   }
 
   const outcomes: TargetSpellOutcome[] = [];
+  const isAreaEffect = Boolean(input.isAreaEffect || input.template);
+  const spellDescriptors = (input.spellContext?.descriptors ?? [])
+    .map((d) => String(d ?? "").trim().toLowerCase())
+    .filter(Boolean);
+  const isMindAffectingSpell =
+    spellDescriptors.includes("mind-affecting") || spellDescriptors.includes("mindaffecting");
+  const isDeathSpell = spellDescriptors.includes("death");
+  const isSleepSpell =
+    spellDescriptors.includes("sleep") || /^(sleep|deep slumber)$/i.test(input.spellName.trim());
 
   for (const target of included) {
     const disposition = normalizeDisposition(target.disposition);
@@ -995,18 +1026,81 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
     const targetUuid = target.targetUuid ?? null;
     const targetSr = Math.max(0, Math.trunc(target.sr ?? 0));
     const notes: string[] = [];
+    const targetCondImm = target.conditionImmunity ?? [];
+    const targetIsUndead = Boolean(
+      target.isUndead || target.defenses?.isUndead || target.defenses?.creatureTypes?.includes("undead"),
+    );
     const targetState: TargetSpellResolutionState = {
       saves: { ...target.saves },
       sr: targetSr,
       ...(target.willing !== undefined ? { willing: target.willing } : {}),
       ...(target.lowersSr !== undefined ? { lowersSr: target.lowersSr } : {}),
       ...(target.defenses ? { defenses: target.defenses } : {}),
+      ...(targetCondImm.length > 0 ? { conditionImmunity: targetCondImm } : {}),
+      ...(target.mindless ? { mindless: true } : {}),
       ...(target.isUndead !== undefined ? { isUndead: target.isUndead } : {}),
       ...(target.negativeEnergyAffinity !== undefined ? { negativeEnergyAffinity: target.negativeEnergyAffinity } : {}),
       ...(target.isConstruct !== undefined ? { isConstruct: target.isConstruct } : {}),
       ...(target.currentHp !== undefined ? { currentHp: target.currentHp } : {}),
       ...(target.maxHp !== undefined ? { maxHp: target.maxHp } : {}),
     };
+
+    // 0. Creature-type / Swarm / Condition Spell Immunities (Bestiary pp. 315-316, CRB p. 22)
+    let spellImmunityReason: string | null = null;
+    if (!isAreaEffect && target.defenses?.swarmSize) {
+      const swarmDef = evaluateSwarmDefenses({
+        constituentSize: target.defenses.swarmSize,
+        isHiveMindOrIntelligent: !target.mindless,
+      });
+      if (swarmDef && isSwarmImmuneToSingleTargetSpell(swarmDef, { isMindAffecting: isMindAffectingSpell })) {
+        spellImmunityReason = "Swarm is immune to single-target spells";
+      }
+    }
+    if (
+      !spellImmunityReason
+      && isMindAffectingSpell
+      && (target.mindless || targetIsUndead || isConditionOrTraitImmune("mind-affecting", targetCondImm))
+    ) {
+      spellImmunityReason = "Target is immune to mind-affecting effects";
+    }
+    if (!spellImmunityReason && isDeathSpell && (targetIsUndead || target.isConstruct)) {
+      spellImmunityReason = "Target is immune to death effects";
+    }
+    if (!spellImmunityReason && isSleepSpell && isConditionOrTraitImmune("sleep", targetCondImm)) {
+      spellImmunityReason = "Target is immune to sleep effects";
+    }
+    if (spellImmunityReason) {
+      notes.push(spellImmunityReason);
+      outcomes.push({
+        targetId: target.id,
+        targetUuid,
+        targetName: target.name,
+        publicName,
+        disposition,
+        hidden,
+        isNpc,
+        affected: false,
+        sr: {
+          checked: false,
+          status: input.sr ? (targetSr > 0 ? "no-sr" : "no-sr") : "not-applicable",
+          targetSr,
+          natural: null,
+          casterLevel,
+          spellPenetrationBonus: spBonus,
+          total: null,
+          overcome: false,
+        },
+        shadow: null,
+        save: null,
+        damage: null,
+        rawDamageParts: rawParts,
+        finalHpDamage: 0,
+        appliedConditions: [],
+        notes,
+        targetState,
+      });
+      continue;
+    }
 
     // 1. Spell Resistance Check (skipped cleanly when sr === false, target has no SR, or target lowers SR)
     let srOutcome: SpellResistanceOutcome;
@@ -1274,6 +1368,9 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
         }
         : undefined,
       Boolean(input.sr),
+      isAreaEffect,
+      spellDescriptors,
+      targetCondImm,
     );
 
     outcomes.push({
@@ -1330,6 +1427,7 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
     damageFormulaLabel: input.damageFormulaLabel ?? null,
     ...(input.energyPolarity && input.energyPolarity !== "none" ? { energyPolarity: input.energyPolarity } : {}),
     ...(input.minHpFloor !== undefined ? { minHpFloor: input.minHpFloor } : {}),
+    ...(isAreaEffect ? { isAreaEffect: true } : {}),
     outcomes,
     skippedTargets: skipped,
     effectUuid: input.effectUuid ?? null,
@@ -1471,6 +1569,9 @@ export function applyTargetSrRoll(
         }
         : undefined,
       resolution.srApplies,
+      Boolean(resolution.isAreaEffect || resolution.template),
+      resolution.spellContext?.descriptors ?? [],
+      outcome.targetState?.conditionImmunity ?? [],
     );
 
     return {
@@ -1589,6 +1690,9 @@ export function applyTargetSaveRoll(
         }
         : undefined,
       resolution.srApplies,
+      Boolean(resolution.isAreaEffect || resolution.template),
+      resolution.spellContext?.descriptors ?? [],
+      outcome.targetState?.conditionImmunity ?? [],
     );
 
     return {

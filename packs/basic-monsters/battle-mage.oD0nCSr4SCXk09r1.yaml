@@ -70,7 +70,7 @@ items:
         hp:
           value: 3
       hd: 6
-      hp: 7
+      hp: 13
       level: 3
       links:
         supplements:
@@ -180,6 +180,10 @@ items:
         - id: PZO1110
           pages: '78'
       subType: classFeat
+      uses:
+        maxFormula: '1'
+        per: day
+        value: 1
     type: feat
   - _id: ikfrGotWohQZPkXh
     _key: '!actors.items!oD0nCSr4SCXk09r1.ikfrGotWohQZPkXh'
@@ -603,7 +607,7 @@ items:
           ability:
             attack: int
             critMult: 2
-            critRange: 20
+            critRange: 18
             damage: str
             damageMult: 1
           actionType: twak
@@ -643,6 +647,7 @@ items:
           <em>Strength</em>). This ability cannot be used to perform a combat
           maneuver. You can use this ability a number of times per day equal to
           3 + your <em>Intelligence</em> modifier.</p>
+      showInCombat: true
       sources:
         - id: PZO1110
           pages: '82'
@@ -1284,6 +1289,9 @@ items:
             unchained:
               cost: 2
               type: action
+          areaTemplate:
+            size: '20'
+            type: circle
           duration:
             units: spec
             value: 1 min./level
@@ -1869,16 +1877,12 @@ items:
       actions:
         9x7u6zogp4pmao3y:
           _id: 9x7u6zogp4pmao3y
-          ability:
-            critMult: 2
-            critRange: 20
-          actionType: rsak
+          actionType: other
           activation:
             type: standard
             unchained:
               cost: 2
               type: action
-          attackBonus: '100'
           attackName: Missile
           damage:
             parts:

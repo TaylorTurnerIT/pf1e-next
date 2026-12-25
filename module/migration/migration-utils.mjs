@@ -132,8 +132,25 @@ export function registerRedirects() {
   }
 
   const prefix = `Compendium.${game.system.id}`;
+  const legacyPrefix = `Compendium.${LEGACY_SYSTEM_ID}`;
   for (const [oldName, newName] of Object.entries(compendiumRenames)) {
     CONFIG.compendium.uuidRedirects[`${prefix}.${oldName}`] = `${prefix}.${newName}`;
+    if (prefix !== legacyPrefix) {
+      CONFIG.compendium.uuidRedirects[`${legacyPrefix}.${oldName}`] = `${prefix}.${newName}`;
+    }
+  }
+
+  // Redirect upstream `Compendium.pf1.<pack>` UUIDs to active `Compendium.pf1-next.<pack>` compendiums.
+  if (prefix !== legacyPrefix && game?.packs) {
+    for (const pack of game.packs) {
+      if (pack?.metadata?.packageName === game.system.id && pack?.metadata?.name) {
+        const oldPackPrefix = `${legacyPrefix}.${pack.metadata.name}`;
+        const newPackPrefix = `${prefix}.${pack.metadata.name}`;
+        if (!CONFIG.compendium.uuidRedirects[oldPackPrefix]) {
+          CONFIG.compendium.uuidRedirects[oldPackPrefix] = newPackPrefix;
+        }
+      }
+    }
   }
 }
 

@@ -1562,15 +1562,20 @@ function normalizeConditionSet(activeConditions: Iterable<string>): PF1Condition
   return [...seen];
 }
 
-function hasImmunityToCondition(
+export function hasImmunityToCondition(
   target: PF1ConditionId,
   options: EscalateConditionOptions,
+  rawIncoming?: string,
 ): boolean {
   const immSet = new Set<string>();
   if (options.immunities) {
     for (const imm of options.immunities) {
       immSet.add(imm.trim().toLowerCase());
     }
+  }
+  const rawLower = typeof rawIncoming === "string" ? rawIncoming.trim().toLowerCase() : "";
+  if (rawLower && immSet.has(rawLower)) {
+    return true;
   }
 
   const def = PF1_NEXT_CONDITIONS[target];
@@ -1581,7 +1586,7 @@ function hasImmunityToCondition(
     if (options.hasPaladinAuraOfCourage) {
       return true;
     }
-    return immSet.has("fear") || immSet.has(target);
+    return immSet.has("fear") || immSet.has("mindaffecting") || immSet.has("mind-affecting") || immSet.has(target);
   }
 
   if (def.track === "fatigue") {
@@ -1589,6 +1594,31 @@ function hasImmunityToCondition(
   }
 
   return immSet.has(target);
+}
+
+/**
+ * Checks whether a target with `immunities` is immune to an arbitrary incoming condition or
+ * spell descriptor string (such as `"sleep"`, `"mind-affecting"`, `"poison"`, or `"shaken"`).
+ */
+export function isConditionOrTraitImmune(
+  incomingId: string,
+  immunities: readonly string[] | undefined,
+): boolean {
+  if (!immunities || immunities.length === 0) return false;
+  const rawLower = String(incomingId ?? "").trim().toLowerCase();
+  if (!rawLower) return false;
+  const immSet = new Set(immunities.map((s) => String(s ?? "").trim().toLowerCase()).filter(Boolean));
+  if (immSet.has(rawLower)) return true;
+  if (rawLower === "mind-affecting" || rawLower === "mindaffecting") {
+    if (immSet.has("mind-affecting") || immSet.has("mindaffecting") || immSet.has("mind affecting")) {
+      return true;
+    }
+  }
+  const resolved = resolveConditionId(rawLower);
+  if (resolved) {
+    return hasImmunityToCondition(resolved, { immunities }, rawLower);
+  }
+  return false;
 }
 
 /**
@@ -1618,7 +1648,7 @@ export function escalateCondition(
     };
   }
 
-  if (hasImmunityToCondition(incoming, options)) {
+  if (hasImmunityToCondition(incoming, options, incomingId)) {
     return {
       conditions: current,
       applied: null,

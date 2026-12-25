@@ -579,7 +579,7 @@ export const AltSheetMixin = (BaseClass) =>
           ...abl,
           label: game?.i18n?.localize?.(globalThis.pf1?.config?.abilities?.[k] ?? k.toUpperCase()) ?? k.toUpperCase(),
           labelShort: game?.i18n?.localize?.(shortAbilityKeys[k] ?? k.toUpperCase()) ?? k.toUpperCase(),
-          totalLabel: abl?.total ?? abl?.value ?? 10,
+          totalLabel: abl?.total === null || abl?.value === null ? "—" : (abl?.total ?? abl?.value ?? 10),
         };
       }
 
@@ -723,7 +723,7 @@ export const AltSheetMixin = (BaseClass) =>
           ...clazz,
           hpMax: Number(clazz.system?.hd ?? 0) * Number(clazz.system?.level ?? 0),
           altFeaturesExpanded: this.#expandedClassFeatures.has(clazz.id),
-          altAssociations: (clazz.system?.links?.classAssociations ?? []).map((assoc) => {
+          altAssociations: (clazz.system?.links?.supplements ?? clazz.system?.links?.classAssociations ?? []).map((assoc) => {
             const doc = typeof fromUuidSync === "function" ? fromUuidSync(assoc.uuid) : null;
             return {
               ...assoc,
@@ -1936,7 +1936,10 @@ export const AltSheetMixin = (BaseClass) =>
         this.#rolling = true;
         target?.classList?.toggle?.("is-busy", true);
         try {
-          await executeSpellCast({ actor: this.actor, spell: item });
+          const hasStoredOverlay = Boolean(
+            item.getFlag?.("pf1-next", "metamagicOverlay") ?? item.flags?.["pf1-next"]?.metamagicOverlay,
+          );
+          await executeSpellCast({ actor: this.actor, spell: item, useStoredOverlay: hasStoredOverlay });
         }
         catch (err) {
           console.error("pf1-next | Spell cast failed:", err);

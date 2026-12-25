@@ -255,6 +255,8 @@ function resolveSpellReplayFromMessage(
     ...(replay.spellContext ? { spellContext: replay.spellContext } : {}),
     sr: replay.sr !== false,
     ...(replay.save ? { save: replay.save } : {}),
+    ...(replay.energyPolarity && replay.energyPolarity !== "none" ? { energyPolarity: replay.energyPolarity } : {}),
+    ...(replay.isAreaEffect ? { isAreaEffect: true } : {}),
     ...(Array.isArray(replay.rawDamageParts) && replay.rawDamageParts.length > 0
       ? { damageParts: replay.rawDamageParts }
       : {}),
@@ -1480,7 +1482,8 @@ export async function handlePF1NextSpellOrEnricherAction(
           }
           const drPoolUpdates = (outcome.damage?.poolUpdates ?? [])
             .filter((u) => u.kind === "dr" && Number(u.absorbed ?? 0) > 0) as unknown as readonly Record<string, unknown>[];
-          if (outcome.finalHpDamage <= 0 && drPoolUpdates.length === 0) continue;
+          const healAmount = Math.max(0, Math.floor(Number(outcome.hpHealAmount ?? 0) || 0));
+          if (outcome.finalHpDamage <= 0 && healAmount <= 0 && drPoolUpdates.length === 0) continue;
 
           const isHiddenOrSecret = Boolean(outcome.hidden || outcome.disposition === "secret");
           if (isHiddenOrSecret && !allowAutoHidden) {
@@ -1496,9 +1499,19 @@ export async function handlePF1NextSpellOrEnricherAction(
           });
           if (publicAppliedMap[rowKey] || privateAppliedMap[rowKey]) continue;
 
+          const spellTraits = (resolution.spellContext?.descriptors ?? []).filter(Boolean);
           const preMitigatedParts = (outcome.damage?.partBreakdowns ?? [])
             .filter((p) => p.finalDamage > 0)
-            .map((p) => ({ damageType: p.damageType, finalAmount: p.finalDamage }));
+            .map((p) => ({
+              damageType: p.damageType,
+              finalAmount: p.finalDamage,
+              ...(spellTraits.length > 0 ? { traits: spellTraits } : {}),
+            }));
+          const taggedRawParts = outcome.rawDamageParts.map((p) => (
+            spellTraits.length > 0
+              ? { ...p, traits: [...new Set([...(p.traits ?? []), ...spellTraits])] }
+              : p
+          ));
           const foundTok = resolveTokenByRef(outcome.targetId, outcome.targetUuid, runtime);
           const actorRec = foundTok?.actor as { uuid?: string; id?: string } | undefined;
           const targetStorageKey = String(actorRec?.uuid ?? actorRec?.id ?? outcome.targetUuid ?? outcome.targetId);
@@ -1514,19 +1527,20 @@ export async function handlePF1NextSpellOrEnricherAction(
             ? { saveType: outcome.save.saveType, saveEffect: outcome.save.effect, result: outcome.save.status }
             : undefined;
 
+          const effectiveApplyValue = healAmount > 0 && outcome.finalHpDamage <= 0 ? -healAmount : outcome.finalHpDamage;
           const res = await handlePF1NextChatAction(
             {
               action: "pf1-next-apply-target-damage",
               targetId: outcome.targetId,
               targetUuid: outcome.targetUuid,
               attackIndex: null,
-              value: outcome.finalHpDamage,
+              value: effectiveApplyValue,
               ratio: 1,
               conditionId: null,
               duration: null,
               isSpellOrSupernatural: true,
               ...(saveContext ? { saveContext } : {}),
-              ...(outcome.rawDamageParts.length > 0 ? { rawHitParts: outcome.rawDamageParts } : {}),
+              ...(taggedRawParts.length > 0 ? { rawHitParts: taggedRawParts } : {}),
               ...(preMitigatedParts.length > 0 ? { preMitigatedParts } : {}),
               ...(drPoolUpdates.length > 0 ? { drPoolUpdates } : {}),
               ...(opId ? { opId, messageId: msgId, cardTimestamp, isHiddenOrSecret } : {}),
@@ -1787,19 +1801,23 @@ export async function handlePF1NextSpellOrEnricherAction(
     const dc = payload.dc ?? computeConcentrationDC({ situation, spellLevel }).dc;
     const nat = await rollD20Natural(runtime);
     const actorRec = actor as {
-      items?: Iterable<{ type?: string; system?: { concentration?: { total?: number }; cl?: { total?: number } } }>;
+      items?: Iterable<{ name?: string; type?: string; system?: { disabled?: boolean; concentration?: { total?: number }; cl?: { total?: number } } }>;
       system?: { attributes?: { spells?: { spellbooks?: Record<string, { concentration?: { total?: number } }> } } };
     };
-    const spellcastingItemConc = Array.from(actorRec.items ?? [])
+    const actorItems = Array.from(actorRec.items ?? []);
+    const spellcastingItemConc = actorItems
       .find((i) => i?.type === "spellcasting" && typeof i.system?.concentration?.total === "number")
       ?.system?.concentration?.total;
     const spellbooks = actorRec.system?.attributes?.spells?.spellbooks;
     const legacyConc = spellbooks?.primary?.concentration?.total
       ?? (spellbooks ? Object.values(spellbooks).find((b) => typeof b?.concentration?.total === "number")?.concentration?.total : undefined);
-    const concBonus = Math.trunc(Number(spellcastingItemConc ?? legacyConc ?? 0) || 0);
+    const hasCombatCasting = (situation === "defensive" || situation === "grappled")
+      && actorItems.some((i) => i?.system?.disabled !== true && /^combat\s+casting$/i.test(String(i?.name ?? "").trim()));
+    const concBonus = Math.trunc(Number(spellcastingItemConc ?? legacyConc ?? 0) || 0) + (hasCombatCasting ? 4 : 0);
     const total = nat + concBonus;
     const passed = total >= dc;
-    notify?.info?.(`Concentration (${situation}): ${total} (d20 ${nat} ${concBonus >= 0 ? "+" : ""}${concBonus}) vs DC ${dc} — ${passed ? "Success" : "Spell Lost"}.`);
+    const ccNote = hasCombatCasting ? " [Combat Casting +4]" : "";
+    notify?.info?.(`Concentration (${situation}): ${total} (d20 ${nat} ${concBonus >= 0 ? "+" : ""}${concBonus}${ccNote}) vs DC ${dc} — ${passed ? "Success" : "Spell Lost"}.`);
     return { applied: true, count: 1 };
   }
 

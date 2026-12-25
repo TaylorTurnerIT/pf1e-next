@@ -151,6 +151,8 @@ export interface DamagePart {
   readonly damageType: string;
   /** Additional physical types on the same roll (e.g., morningstar bludgeoning + piercing). */
   readonly secondaryDamageTypes?: readonly string[];
+  /** Optional descriptor/material traits attached to this part (e.g., `["good"]` for regeneration suppression). */
+  readonly traits?: readonly string[];
   readonly isPrecision?: boolean;
   readonly isCritBonus?: boolean;
   /** Optional explicit override for physical DR bucketing (e.g. untyped physical damage). */

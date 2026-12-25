@@ -36,7 +36,7 @@
             <li class="item-list-header flexrow">
               <h3 class="item-name flexrow">{{section.label}}</h3>
               {{#if section.isClass}}
-                <input type="checkbox" class="altsheet-minimize-classes-checkbox" data-action="toggleAltConfig" data-altsheet-config-path="features.minimizeClasses" data-tooltip="{{localize "PF1AS.Features.MinimizeClasses"}}" {{checked @root.altSheet.features.minimizeClasses}} {{disabled (not @root.edit)}} />
+                <input type="checkbox" class="altsheet-minimize-classes-checkbox" data-action="toggleAltConfig" data-altsheet-config-path="features.minimizeClasses" data-tooltip="{{localize "PF1AS.Features.MinimizeClasses"}}" {{checked @root.altSheet.features.minimizeClasses}} {{disabled (not @root.editable)}} />
                 <div class="item-detail item-feat-level"><i class="pf-icon pf-upgrade" data-tooltip="{{localize "PF1.Level"}}"></i></div>
                 {{#if @root.edit}}
                   <div class="item-controls">

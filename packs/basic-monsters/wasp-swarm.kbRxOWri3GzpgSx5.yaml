@@ -21,6 +21,10 @@ items:
           formula: '8'
           target: skill.perception
           type: racial
+      creatureSubtypes:
+        - swarm
+      creatureTypes:
+        - vermin
       description:
         value: >-
           <p>This type includes insects, arachnids, other arthropods, worms, and
@@ -99,7 +103,7 @@ items:
         WcWSghuIi6DyL7vN:
           target: ac
           text: |-
-            Immune to flaking.
+            Immune to flanking.
             Immune to critical hits.
         urm5PKYubPrLytcO:
           target: cmb
@@ -229,6 +233,7 @@ items:
           injury; save Fort DC 13; frequency 1/round for 4 rounds; effect 1
           Dexterity damage; cure 1 save. The save DC is
           Constitution-based.</p></section>
+      showInCombat: true
       showInQuickbar: true
       sources:
         - id: PZO1112
@@ -276,7 +281,7 @@ items:
           ability is nauseated for 1 round; a Fortitude save (DC = 10 + 1/2
           creature’s HD + creature’s Constitution modifier) negates the
           effect.</p><p><em>Format:</em> distraction (DC
-          14)</p><p><em>Location:</em> Special Attacks.</p>
+          13)</p><p><em>Location:</em> Special Attacks.</p>
       showInCombat: true
       showInQuickbar: true
       sources:
@@ -365,6 +370,8 @@ prototypeToken:
   flags:
     pf1:
       staticSize: true
+    pf1-next:
+      staticSize: true
   height: 2
   name: Wasp Swarm
   sight:
@@ -388,6 +395,8 @@ system:
       value: 1
     wis:
       value: 12
+  config:
+    noManeuvers: true
   details:
     alignment: tn
     cr:

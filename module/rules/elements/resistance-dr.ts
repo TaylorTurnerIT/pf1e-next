@@ -170,6 +170,10 @@ export interface EvaluatedDefenses {
   readonly immuneCritical?: boolean;
   readonly incorporeal?: boolean;
   readonly isObject?: boolean;
+  readonly isUndead?: boolean;
+  readonly creatureTypes?: readonly string[];
+  readonly swarmSize?: "fine" | "diminutive" | "tiny" | null;
+  readonly regeneration?: { readonly amount: number; readonly suppressedBy: readonly string[] } | null;
   readonly saveFeatures?: SaveDefenseFeatures;
 }
 
@@ -341,6 +345,8 @@ export interface ResolvedIncomingDamage {
 export interface ResolveIncomingDamageOptions {
   readonly save?: SaveResolutionContext;
   readonly isSpellOrSupernatural?: boolean;
+  readonly isWeaponAttack?: boolean;
+  readonly isAreaEffect?: boolean;
 }
 
 /**
@@ -440,6 +446,10 @@ export function resolveIncomingDamage(
     incorporeal: Boolean(defenses.incorporeal),
     immunePrecision: Boolean(defenses.immunePrecision),
     immuneCritical: Boolean(defenses.immuneCritical),
+    ...(defenses.isUndead ? { isUndead: true } : {}),
+    ...(defenses.creatureTypes && defenses.creatureTypes.length > 0 ? { creatureTypes: defenses.creatureTypes } : {}),
+    ...(defenses.swarmSize ? { swarmSize: defenses.swarmSize } : {}),
+    ...(defenses.regeneration ? { regeneration: defenses.regeneration } : {}),
     ...(defenses.saveFeatures ? { saveFeatures: defenses.saveFeatures } : {}),
   };
 
@@ -531,6 +541,8 @@ export function resolveIncomingDamage(
         ...(isMagical !== undefined ? { isMagical } : {}),
         ...(anyRanged ? { isRanged: true } : {}),
         ...(options.isSpellOrSupernatural ? { isSpellOrSupernatural: true } : {}),
+        ...(typeof options.isWeaponAttack === "boolean" ? { isWeaponAttack: options.isWeaponAttack } : {}),
+        ...(typeof options.isAreaEffect === "boolean" ? { isAreaEffect: options.isAreaEffect } : {}),
         ...(options.save ? { save: options.save } : {}),
       },
       { ...baseTargetDefense, dr: activeDrSpecs, energyResistance: activeErSpecs },

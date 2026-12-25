@@ -585,12 +585,30 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
   const creatureTypes = unwrapTraitList(traits.creatureTypes);
   const creatureSubtypes = unwrapTraitList(traits.creatureSubtypes);
 
+  const actorItems = Array.from((actor as { items?: Iterable<Record<string, unknown>> } | null)?.items ?? []);
+  const isBrokenItem = isBrokenActorItem;
+  const isActiveActorItem = (item: Record<string, unknown>): boolean => {
+    const itemSys = item.system as {
+      disabled?: boolean;
+      active?: boolean;
+      equipped?: boolean;
+    } | undefined;
+    if (itemSys?.disabled) return false;
+    if (item.type === "buff" && itemSys?.active === false) return false;
+    if (item.type === "equipment" && itemSys?.equipped !== true) return false;
+    return true;
+  };
+  const hasSwarmTraitItem = actorItems.some(
+    (item) => isActiveActorItem(item) && /\bswarm\s+traits\b/i.test(String(item.name ?? "")),
+  );
+
   const incorporeal = Boolean(nextDefenses?.incorporeal) || creatureSubtypes.includes("incorporeal") || Boolean(conds.incorporeal);
   const actorType = String((actor as { type?: unknown })?.type ?? "").toLowerCase();
   const isObject = Boolean(nextDefenses?.isObject) || actorType === "object" || creatureTypes.includes("object") || Boolean(traits.isObject);
   const immuneCritAndPrecision =
     creatureTypes.some((t) => t === "ooze" || t === "elemental" || t === "swarm")
-    || creatureSubtypes.includes("swarm");
+    || creatureSubtypes.includes("swarm")
+    || hasSwarmTraitItem;
   const immuneCritical = Boolean(nextDefenses?.immuneCritical) || immuneCritAndPrecision;
   const immunePrecision = Boolean(nextDefenses?.immunePrecision) || immuneCritAndPrecision;
   const nextHardness = Math.max(0, Number(nextDefenses?.hardness ?? 0) || 0);
@@ -611,20 +629,6 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
     fort: Math.trunc(Number(attrs.savingThrows?.fort?.total ?? 0) || 0),
     ref: Math.trunc(Number(attrs.savingThrows?.ref?.total ?? 0) || 0),
     will: Math.trunc(Number(attrs.savingThrows?.will?.total ?? 0) || 0),
-  };
-
-  const actorItems = Array.from((actor as { items?: Iterable<Record<string, unknown>> } | null)?.items ?? []);
-  const isBrokenItem = isBrokenActorItem;
-  const isActiveActorItem = (item: Record<string, unknown>): boolean => {
-    const itemSys = item.system as {
-      disabled?: boolean;
-      active?: boolean;
-      equipped?: boolean;
-    } | undefined;
-    if (itemSys?.disabled) return false;
-    if (item.type === "buff" && itemSys?.active === false) return false;
-    if (item.type === "equipment" && itemSys?.equipped !== true) return false;
-    return true;
   };
 
   let evasion = Boolean((nextDefenses as { saveFeatures?: SaveDefenseFeatures } | undefined)?.saveFeatures?.evasion);
@@ -696,6 +700,29 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
         }
         continue;
       }
+
+      // Bracers of Armor grant a force armor bonus that applies against incorporeal touch attacks (CRB p. 500).
+      if (!isBrokenItem(item) && /\bbracers\s+of\s+armor\b/i.test(itemName)) {
+        const rawChanges = (itemSys as { changes?: unknown }).changes;
+        const changesList = Array.isArray(rawChanges)
+          ? rawChanges
+          : (rawChanges && typeof rawChanges === "object" ? Object.values(rawChanges) : []);
+        let bracerAc = 0;
+        for (const ch of changesList) {
+          const chRec = ch as { target?: unknown; formula?: unknown; value?: unknown } | null;
+          if (String(chRec?.target ?? "").toLowerCase() === "aac") {
+            const val = Math.floor(Number(chRec?.value ?? chRec?.formula ?? 0));
+            if (Number.isFinite(val) && val > bracerAc) bracerAc = val;
+          }
+        }
+        if (bracerAc <= 0) {
+          const m = /\+(\d+)/.exec(itemName);
+          if (m) bracerAc = Math.max(0, Math.floor(Number(m[1])));
+        }
+        if (bracerAc > ghostTouchArmorSlotBonus) {
+          ghostTouchArmorSlotBonus = bracerAc;
+        }
+      }
     }
 
     if (itemType === "buff" || itemType === "feat") {
@@ -704,6 +731,40 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
         if (lowerName.includes("heavy fortification")) fortificationPercent = Math.max(fortificationPercent, 75);
         else if (lowerName.includes("moderate fortification")) fortificationPercent = Math.max(fortificationPercent, 50);
         else if (lowerName.includes("light fortification")) fortificationPercent = Math.max(fortificationPercent, 25);
+
+        // Force armor/shield buffs (Mage Armor, Shield, Force Armor/Shield) apply against incorporeal touch attacks (CRB p. 308, 342).
+        if (itemType === "buff" && itemSys.active === true) {
+          const rawChanges = (itemSys as { changes?: unknown }).changes;
+          const changesList = Array.isArray(rawChanges)
+            ? rawChanges
+            : (rawChanges && typeof rawChanges === "object" ? Object.values(rawChanges) : []);
+          if (/\bmage\s+armor\b|\bforce\s+armor\b/i.test(lowerName)) {
+            let forceArmor = 0;
+            for (const ch of changesList) {
+              const chRec = ch as { target?: unknown; formula?: unknown; value?: unknown } | null;
+              const tgt = String(chRec?.target ?? "").toLowerCase();
+              if (tgt === "aac" || tgt === "ac") {
+                const val = Math.floor(Number(chRec?.value ?? chRec?.formula ?? 0));
+                if (Number.isFinite(val) && val > forceArmor) forceArmor = val;
+              }
+            }
+            if (forceArmor <= 0) forceArmor = 4;
+            if (forceArmor > ghostTouchArmorSlotBonus) ghostTouchArmorSlotBonus = forceArmor;
+          }
+          if (/^shield\b|\bforce\s+shield\b/i.test(lowerName)) {
+            let forceShield = 0;
+            for (const ch of changesList) {
+              const chRec = ch as { target?: unknown; formula?: unknown; value?: unknown } | null;
+              const tgt = String(chRec?.target ?? "").toLowerCase();
+              if (tgt === "sac" || tgt === "ac") {
+                const val = Math.floor(Number(chRec?.value ?? chRec?.formula ?? 0));
+                if (Number.isFinite(val) && val > forceShield) forceShield = val;
+              }
+            }
+            if (forceShield <= 0) forceShield = 4;
+            if (forceShield > ghostTouchShieldSlotBonus) ghostTouchShieldSlotBonus = forceShield;
+          }
+        }
       }
     }
 
@@ -784,9 +845,6 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
 
   // Extract Swarm constituent size ONLY for genuine swarms (creatureSubtypes/Types includes "swarm" or active "Swarm traits" item).
   let swarmSize: "fine" | "diminutive" | "tiny" | undefined;
-  const hasSwarmTraitItem = actorItems.some(
-    (item) => isActiveActorItem(item) && /\bswarm\s+traits\b/i.test(String(item.name ?? "")),
-  );
   const isSwarm =
     creatureTypes.includes("swarm")
     || creatureSubtypes.includes("swarm")
@@ -1299,6 +1357,28 @@ export function buildSpellTargetInputFromToken(
     ? true
     : (actorType === "character" || actor.hasPlayerOwner === true ? false : disposition !== "friendly");
 
+  const actorSys = (actor as {
+    system?: {
+      attributes?: { hp?: { value?: unknown; max?: unknown } };
+      abilities?: { int?: { total?: unknown } };
+      traits?: { mindless?: unknown };
+    };
+  }).system ?? {};
+  const isUndead = extracted.creatureTypes.includes("undead");
+  const isConstruct = extracted.creatureTypes.includes("construct");
+  const mindless = Boolean(actorSys.traits?.mindless)
+    || actorSys.abilities?.int?.total === null
+    || extracted.conditionImmunity.some((c) => {
+      const n = c.trim().toLowerCase();
+      return n === "mindaffecting" || n === "mind-affecting" || n === "mind affecting";
+    });
+  const currentHp = typeof actorSys.attributes?.hp?.value === "number" && Number.isFinite(actorSys.attributes.hp.value)
+    ? Math.trunc(actorSys.attributes.hp.value)
+    : undefined;
+  const maxHp = typeof actorSys.attributes?.hp?.max === "number" && Number.isFinite(actorSys.attributes.hp.max)
+    ? Math.trunc(actorSys.attributes.hp.max)
+    : undefined;
+
   const defense: TargetDefenseProfile = {
     ...(extracted.dr.length > 0 ? { dr: extracted.dr } : {}),
     ...(extracted.energyResistance.length > 0 ? { energyResistance: extracted.energyResistance } : {}),
@@ -1309,6 +1389,10 @@ export function buildSpellTargetInputFromToken(
     ...(extracted.incorporeal ? { incorporeal: true } : {}),
     ...(extracted.immuneCritical ? { immuneCritical: true } : {}),
     ...(extracted.immunePrecision ? { immunePrecision: true } : {}),
+    ...(isUndead ? { isUndead: true } : {}),
+    ...(extracted.creatureTypes.length > 0 ? { creatureTypes: extracted.creatureTypes } : {}),
+    ...(extracted.swarmSize ? { swarmSize: extracted.swarmSize } : {}),
+    ...(extracted.regeneration ? { regeneration: extracted.regeneration } : {}),
     saveFeatures: extracted.saveFeatures,
   };
 
@@ -1339,6 +1423,12 @@ export function buildSpellTargetInputFromToken(
     sr: extracted.sr,
     saves,
     defenses: defense,
+    ...(isUndead ? { isUndead: true } : {}),
+    ...(isConstruct ? { isConstruct: true } : {}),
+    ...(mindless ? { mindless: true } : {}),
+    ...(extracted.conditionImmunity.length > 0 ? { conditionImmunity: extracted.conditionImmunity } : {}),
+    ...(currentHp !== undefined ? { currentHp } : {}),
+    ...(maxHp !== undefined ? { maxHp } : {}),
   };
 }
 
@@ -1608,6 +1698,8 @@ export function buildTargetCombatProfileFromToken(
     ...(extracted.incorporeal ? { incorporeal: true } : {}),
     ...(extracted.immuneCritical ? { immuneCritical: true } : {}),
     ...(extracted.immunePrecision ? { immunePrecision: true } : {}),
+    ...(isUndead ? { isUndead: true } : {}),
+    ...(creatureTypes.length > 0 ? { creatureTypes } : {}),
     ...(extracted.swarmSize ? { swarmSize: extracted.swarmSize } : {}),
     ...(extracted.regeneration ? { regeneration: extracted.regeneration } : {}),
   };

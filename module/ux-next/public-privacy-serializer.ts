@@ -21,6 +21,7 @@ import {
 } from "../combat-next/action-resolver";
 import type {
   ConcentrationSituation,
+  EnergyPolarityMode,
   ShadowMagicSpellConfig,
   SpellCastContextMetadata,
   SpellCastResolution,
@@ -1035,6 +1036,20 @@ export async function handlePF1NextChatAction(
               effectiveDelta = liveRes.finalHpDamage;
               effectiveDrPoolUpdates = liveRes.drPoolUpdates;
               effectivePreMitigatedParts = liveRes.preMitigatedParts;
+            } else if (
+              (!effectivePreMitigatedParts || effectivePreMitigatedParts.length === 0)
+              && effectiveDelta > 0
+            ) {
+              // Preserve typed damage parts & traits even without finite DR/ER pools so ActorPF#applyDamage
+              // can suppress Regeneration (e.g., Acid/Fire on Troll or Good weapons/spells on Pit Fiend).
+              const ratio = typeof payload.ratio === "number" && Number.isFinite(payload.ratio) && payload.ratio > 0 ? payload.ratio : 1;
+              effectivePreMitigatedParts = payload.rawHitParts
+                .filter((p) => Number(p?.amount ?? 0) > 0)
+                .map((p) => ({
+                  damageType: String(p.damageType ?? "untyped"),
+                  finalAmount: Math.max(1, Math.floor(Number(p.amount) * ratio)),
+                  ...(Array.isArray(p.partTraits) && p.partTraits.length > 0 ? { traits: [...p.partTraits] } : {}),
+                }));
             }
           }
 
@@ -1726,6 +1741,8 @@ export interface SpellReplayPayload {
   readonly saveResolutionMode?: SpellSaveResolutionMode;
   readonly metamagicSummary?: string | null;
   readonly damageFormulaLabel?: string | null;
+  readonly energyPolarity?: EnergyPolarityMode;
+  readonly isAreaEffect?: boolean;
   readonly visibleTargetRefs?: readonly { readonly id: string; readonly uuid: string | null }[];
   readonly regionGeometry?: ReplayRegionGeometry | null;
 }

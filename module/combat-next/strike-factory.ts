@@ -377,8 +377,16 @@ export interface UnifiedStrikeViewModel extends StrikeViewModel {
   readonly isNaturalPrimary?: boolean;
   readonly manyshotFirstStrike: boolean;
   readonly clusteredShots: boolean;
+  readonly isSplash?: boolean;
   readonly rangeIncrementFt: number | null;
   readonly reachFt: number | null;
+  readonly minReachFt?: number | null;
+  readonly onHitConditions?: readonly {
+    readonly conditionId: string;
+    readonly label?: string;
+    readonly duration?: string;
+    readonly save?: { readonly type: "fort" | "ref" | "will"; readonly dc: number };
+  }[];
   readonly maneuverId?: CombatManeuverId;
   readonly breakdown: StrikeModifierBreakdown;
 }
@@ -503,6 +511,19 @@ export interface StrikeItemInput {
   readonly firearmEra?: "early" | "advanced" | null;
   readonly isTouch?: boolean;
   readonly isRayOrSpellTouch?: boolean;
+  readonly isSplash?: boolean;
+  readonly isReachWeapon?: boolean;
+  readonly actionBonus?: number;
+  readonly attackAbilityOverride?: AbilityKey | null;
+  readonly damageAbilityOverride?: AbilityKey | null;
+  readonly damageAbilityMult?: number | null;
+  readonly formulaIncludesEnh?: boolean;
+  readonly onHitConditions?: readonly {
+    readonly conditionId: string;
+    readonly label?: string;
+    readonly duration?: string;
+    readonly save?: { readonly type: "fort" | "ref" | "will"; readonly dc: number };
+  }[];
   readonly isSpeedWeapon?: boolean;
   readonly baneMatched?: boolean;
   readonly baneType?: string;
@@ -575,6 +596,11 @@ export interface StrikeRollOptions {
   readonly weaponFinesse?: boolean;
   readonly fencingGrace?: boolean;
   readonly slashingGrace?: boolean;
+  readonly dervishDance?: boolean;
+  readonly furiousFocus?: boolean;
+  readonly vitalStrike?: boolean;
+  readonly improvedVitalStrike?: boolean;
+  readonly greaterVitalStrike?: boolean;
   readonly agileManeuvers?: boolean;
   readonly multiattack?: boolean;
   readonly mixedNaturalRoutine?: boolean;
@@ -676,6 +702,19 @@ interface NormalizedStrikeItem {
   readonly firearmEra: "early" | "advanced" | null;
   readonly isTouch: boolean;
   readonly isRayOrSpellTouch: boolean;
+  readonly isSplash: boolean;
+  readonly isReachWeapon: boolean;
+  readonly actionBonus: number;
+  readonly attackAbilityOverride?: AbilityKey | null;
+  readonly damageAbilityOverride?: AbilityKey | null;
+  readonly damageAbilityMult?: number | null;
+  readonly formulaIncludesEnh: boolean;
+  readonly onHitConditions: readonly {
+    readonly conditionId: string;
+    readonly label?: string;
+    readonly duration?: string;
+    readonly save?: { readonly type: "fort" | "ref" | "will"; readonly dc: number };
+  }[];
   readonly isSpeedWeapon: boolean;
   readonly hasBane: boolean;
   readonly baneMatched?: boolean;
@@ -726,6 +765,9 @@ interface ResolvedRollFlags {
   readonly weaponFinesse: boolean;
   readonly fencingGrace: boolean;
   readonly slashingGrace: boolean;
+  readonly dervishDance: boolean;
+  readonly furiousFocus: boolean;
+  readonly vitalStrikeTier: 0 | 1 | 2 | 3;
   readonly agileManeuvers: boolean;
   readonly multiattack: boolean;
   readonly mixedNaturalRoutine: boolean;
@@ -815,7 +857,7 @@ function normalizeWeaponSubtype(
   if (lower === "light") return "light";
   if (lower === "1h" || lower === "one-handed" || lower === "onehanded") return "1h";
   if (lower === "2h" || lower === "two-handed" || lower === "twohanded") return "2h";
-  if (lower === "ranged") return "ranged";
+  if (lower === "ranged" || lower === "splash") return "ranged";
   if (held === "2h") return "2h";
   if (held === "ranged") return "ranged";
   if (BOW_NAME_REGEX.test(name) || CROSSBOW_NAME_REGEX.test(name) || FIREARM_NAME_REGEX.test(name)) {
@@ -906,6 +948,8 @@ function normalizeStrikeItem(item: StrikeItemInput): NormalizedStrikeItem {
   ];
 
   const held = item.held ?? sys?.held ?? null;
+  const rawSubtypeLower = String(item.weaponSubtype ?? sys?.weaponSubtype ?? "").trim().toLowerCase();
+  const isSplash = Boolean(item.isSplash || rawSubtypeLower === "splash");
   const weaponSubtype = normalizeWeaponSubtype(item.weaponSubtype ?? sys?.weaponSubtype, held, item.name);
   const subType = (item.subType ?? sys?.subType ?? (item.type === "attack" ? "weapon" : "martial")).trim().toLowerCase();
 
@@ -956,11 +1000,17 @@ function normalizeStrikeItem(item: StrikeItemInput): NormalizedStrikeItem {
         || baseTypes.some((bt) => /\b(?:revolver|rifle|shotgun|advanced)\b/i.test(bt))
         ? "advanced"
         : "early"));
-  const isTouch = Boolean(item.isTouch || isFirearm || item.isRayOrSpellTouch);
+  const isTouch = Boolean(item.isTouch || isFirearm || isSplash || item.isRayOrSpellTouch);
   const isRayOrSpellTouch = Boolean(
     item.isRayOrSpellTouch
-    || (Boolean(item.isTouch) && !isFirearm && (weaponSubtype === "ranged" || /\b(?:ray|touch\s+spell)\b/i.test(item.name))),
+    || (Boolean(item.isTouch) && !isFirearm && !isSplash && (weaponSubtype === "ranged" || /\b(?:ray|touch\s+spell)\b/i.test(item.name))),
   );
+  const isReachWeapon = Boolean(
+    item.isReachWeapon || properties.has("rch") || properties.has("reach"),
+  );
+  const actionBonus = typeof item.actionBonus === "number" && Number.isFinite(item.actionBonus)
+    ? Math.trunc(item.actionBonus)
+    : 0;
   const isSpeedWeapon = Boolean(
     item.isSpeedWeapon
     || properties.has("speed")
@@ -1032,6 +1082,9 @@ function normalizeStrikeItem(item: StrikeItemInput): NormalizedStrikeItem {
       rangeIncrementFt = parsedRange;
     }
   }
+  if (rangeIncrementFt === null && isSplash) {
+    rangeIncrementFt = 10;
+  }
 
   return {
     id: item.id,
@@ -1069,6 +1122,14 @@ function normalizeStrikeItem(item: StrikeItemInput): NormalizedStrikeItem {
     firearmEra,
     isTouch,
     isRayOrSpellTouch,
+    isSplash,
+    isReachWeapon,
+    actionBonus,
+    ...(item.attackAbilityOverride !== undefined ? { attackAbilityOverride: item.attackAbilityOverride } : {}),
+    ...(item.damageAbilityOverride !== undefined ? { damageAbilityOverride: item.damageAbilityOverride } : {}),
+    ...(item.damageAbilityMult !== undefined ? { damageAbilityMult: item.damageAbilityMult } : {}),
+    formulaIncludesEnh: Boolean(item.formulaIncludesEnh),
+    onHitConditions: item.onHitConditions ?? [],
     isSpeedWeapon,
     hasBane,
     ...(baneMatched !== undefined ? { baneMatched } : {}),
@@ -1354,6 +1415,28 @@ function resolveRollFlags(
     ?? hasAnyOption(optionSet, ["self:feat:fencing-grace", "feat:fencing-grace", "fencing-grace", "fencingGrace"]);
   const slashingGrace = structured.slashingGrace
     ?? hasAnyOption(optionSet, ["self:feat:slashing-grace", "feat:slashing-grace", "slashing-grace", "slashingGrace"]);
+  const dervishDance = structured.dervishDance
+    ?? hasAnyOption(optionSet, ["self:feat:dervish-dance", "feat:dervish-dance", "dervish-dance", "dervishDance"]);
+  const furiousFocus = structured.furiousFocus
+    ?? hasAnyOption(optionSet, ["self:feat:furious-focus", "feat:furious-focus", "furious-focus", "furiousFocus"]);
+  const vitalStrikeActive = Boolean(
+    structured.vitalStrike
+    || structured.improvedVitalStrike
+    || structured.greaterVitalStrike
+    || hasAnyOption(optionSet, [
+      "self:mode:vital-strike",
+      "self:mode:improved-vital-strike",
+      "self:mode:greater-vital-strike",
+      "vital-strike",
+    ]),
+  );
+  const vitalStrikeTier: 0 | 1 | 2 | 3 = !vitalStrikeActive
+    ? 0
+    : (structured.greaterVitalStrike || hasAnyOption(optionSet, ["self:mode:greater-vital-strike", "self:feat:greater-vital-strike"])
+        ? 3
+        : (structured.improvedVitalStrike || hasAnyOption(optionSet, ["self:mode:improved-vital-strike", "self:feat:improved-vital-strike"])
+            ? 2
+            : 1));
   const agileManeuvers = structured.agileManeuvers
     ?? hasAnyOption(optionSet, ["self:feat:agile-maneuvers", "feat:agile-maneuvers", "agile-maneuvers", "agileManeuvers"]);
   const multiattack = structured.multiattack
@@ -1412,6 +1495,9 @@ function resolveRollFlags(
     weaponFinesse,
     fencingGrace,
     slashingGrace,
+    dervishDance,
+    furiousFocus,
+    vitalStrikeTier,
     agileManeuvers,
     multiattack,
     mixedNaturalRoutine,
@@ -1445,10 +1531,19 @@ function formatDamageTypeShort(damageTypes: readonly string[]): string {
 }
 
 function formatDamagePartFormula(dice: string, flat: number): string {
-  if (!dice && flat === 0) return "0";
-  if (!dice) return String(flat);
-  if (flat === 0) return dice;
-  return flat > 0 ? `${dice}+${flat}` : `${dice}${flat}`;
+  const cleanDice = dice.trim();
+  if (!cleanDice && flat === 0) return "0";
+  if (!cleanDice) return String(flat);
+  if (flat === 0) return cleanDice;
+  // Fold trailing signed integer constant in `dice` (e.g. `1d10+4` + `11` -> `1d10+15`)
+  const trailingConst = /^(.+?)([+-]\d+)$/.exec(cleanDice);
+  if (trailingConst && trailingConst[1] && trailingConst[2]) {
+    const baseExpr = trailingConst[1];
+    const combinedFlat = Number.parseInt(trailingConst[2], 10) + flat;
+    if (combinedFlat === 0) return baseExpr;
+    return combinedFlat > 0 ? `${baseExpr}+${combinedFlat}` : `${baseExpr}${combinedFlat}`;
+  }
+  return flat > 0 ? `${cleanDice}+${flat}` : `${cleanDice}${flat}`;
 }
 
 function formatCritRange(threatMin: number): string {
@@ -1486,6 +1581,9 @@ function deriveAvailableGrips(item: NormalizedStrikeItem): WeaponGrip[] {
   if (item.availableGrips && item.availableGrips.length > 0) {
     return [...item.availableGrips];
   }
+  if (item.isSplash) {
+    return ["thrown"];
+  }
   const hasThrown = item.properties.has("thr") || item.properties.has("thrown");
   if (item.weaponSubtype === "ranged") {
     if (hasThrown && !BOW_NAME_REGEX.test(item.name) && !item.isCrossbow && !item.isFirearm) {
@@ -1509,6 +1607,7 @@ function resolveEffectiveGrip(
 ): WeaponGrip {
   const override = gripOverrides[item.id];
   if (override) return override;
+  if (item.isSplash) return "thrown";
 
   const hasThrown = item.properties.has("thr") || item.properties.has("thrown");
   const isPureThrown = item.weaponSubtype === "ranged"
@@ -2084,20 +2183,32 @@ function synthesizeWeaponLikeStrike(params: {
   }
 
   // 3. Ability modifier for Attack
-  let attackAbility: AbilityKey = isRangedLike ? "dex" : "str";
+  const isScimitarWeapon = item.baseTypes.includes("scimitar") || /\bscimitar\b/i.test(item.name);
+  const dervishDanceEligible = flags.dervishDance
+    && !isRangedLike
+    && grip === "1h"
+    && !flags.twfActive
+    && !params.hasOffhandWeapon
+    && isScimitarWeapon;
+
+  let attackAbility: AbilityKey | null = isRangedLike ? "dex" : "str";
   const atkRepKey = isRangedLike ? "attack:ranged" : "attack:melee";
   const contextAtkRep = statRepRes.byTarget.get(atkRepKey);
-  if (contextAtkRep) {
+  if (item.attackAbilityOverride !== undefined) {
+    attackAbility = item.attackAbilityOverride;
+  } else if (contextAtkRep) {
     attackAbility = contextAtkRep.effectiveAbility;
   } else if (actor.statReplacements[atkRepKey]) {
     attackAbility = actor.statReplacements[atkRepKey]!;
+  } else if (dervishDanceEligible && actor.abilityMods.dex > actor.abilityMods.str) {
+    attackAbility = "dex";
   } else if (!isRangedLike && flags.weaponFinesse && (isWeaponFinessable(item) || isNatural || isUnarmed)) {
     if (actor.abilityMods.dex > actor.abilityMods.str) {
       attackAbility = "dex";
     }
   }
-  const atkAbilityMod = actor.abilityMods[attackAbility] ?? 0;
-  if (atkAbilityMod !== 0) {
+  const atkAbilityMod = attackAbility ? (actor.abilityMods[attackAbility] ?? 0) : 0;
+  if (attackAbility && atkAbilityMod !== 0) {
     attackEntries.push({
       target: atkLedgerTarget,
       value: atkAbilityMod,
@@ -2108,8 +2219,17 @@ function synthesizeWeaponLikeStrike(params: {
       abilityDerivation: "untypedAbilityMod",
     });
   }
+  if (item.actionBonus !== 0) {
+    attackEntries.push({
+      target: atkLedgerTarget,
+      value: item.actionBonus,
+      bonusType: "untyped",
+      sourceTag: `action:bonus:${item.id}`,
+      sourceLabel: "Action Bonus",
+    });
+  }
 
-  // 4. Ability modifier for Damage (with exact 1H/2H/Off-hand/Natural/Bow/Fencing Grace/Slashing Grace/Agile rules)
+  // 4. Ability modifier for Damage (with exact 1H/2H/Off-hand/Natural/Bow/Fencing Grace/Slashing Grace/Dervish Dance/Agile rules)
   const strMod = actor.abilityMods.str;
   const dexMod = actor.abilityMods.dex;
   let dmgAbility: AbilityKey | null = "str";
@@ -2119,7 +2239,23 @@ function synthesizeWeaponLikeStrike(params: {
   const dmgRepKey = isRangedLike ? "damage:ranged" : "damage:melee";
   const contextDmgRep = statRepRes.byTarget.get(dmgRepKey);
 
-  if (contextDmgRep) {
+  if (item.damageAbilityOverride !== undefined) {
+    dmgAbility = item.damageAbilityOverride;
+    if (dmgAbility) {
+      const rawMod = actor.abilityMods[dmgAbility] ?? 0;
+      const mult = typeof item.damageAbilityMult === "number" && Number.isFinite(item.damageAbilityMult)
+        ? item.damageAbilityMult
+        : 1;
+      dmgAbilityValue = rawMod > 0 ? Math.floor(rawMod * mult) : rawMod;
+      dmgAbilityLabel = mult === 1 ? dmgAbility.toUpperCase() : `${dmgAbility.toUpperCase()} (${mult}×)`;
+    } else {
+      dmgAbilityValue = 0;
+    }
+  } else if (item.isSplash) {
+    // PF1e CRB p. 158: Splash weapons (Acid, Alchemist's Fire) do not add STR to damage.
+    dmgAbility = null;
+    dmgAbilityValue = 0;
+  } else if (contextDmgRep) {
     dmgAbility = contextDmgRep.effectiveAbility;
     dmgAbilityValue = contextDmgRep.effectiveMod;
     dmgAbilityLabel = dmgAbility.toUpperCase();
@@ -2164,7 +2300,7 @@ function synthesizeWeaponLikeStrike(params: {
       dmgAbilityLabel = "STR";
     }
   } else {
-    // Melee / Unarmed: check Fencing Grace, Slashing Grace, and Agile weapon quality
+    // Melee / Unarmed: check Dervish Dance (ISWG p. 286 — legal with Spell Combat!), Fencing Grace, Slashing Grace, and Agile
     // Master Spec v2.5 L3.3: Fencing Grace & Slashing Grace are blocked under TWF OR Spell Combat
     const isPiercing = item.damageTypes.includes("piercing");
     const isSlashing = item.damageTypes.includes("slashing");
@@ -2184,10 +2320,12 @@ function synthesizeWeaponLikeStrike(params: {
       && (!actor.weaponChoices.slashingGrace || choiceMatchesWeapon(actor.weaponChoices.slashingGrace, item));
     const agileEligible = isWeaponAgile(item) && (isWeaponFinessable(item) || isUnarmed);
 
-    if (fencingGraceEligible || slashingGraceEligible) {
+    if (dervishDanceEligible || fencingGraceEligible || slashingGraceEligible) {
       dmgAbility = "dex";
       dmgAbilityValue = dexMod;
-      dmgAbilityLabel = fencingGraceEligible ? "DEX (Fencing Grace)" : "DEX (Slashing Grace)";
+      dmgAbilityLabel = dervishDanceEligible
+        ? "DEX (Dervish Dance)"
+        : (fencingGraceEligible ? "DEX (Fencing Grace)" : "DEX (Slashing Grace)");
     } else if (agileEligible && dexMod > strMod) {
       dmgAbility = "dex";
       if (grip === "offhand" && !flags.hasDoubleSlice) {
@@ -2254,13 +2392,15 @@ function synthesizeWeaponLikeStrike(params: {
       sourceTag: `weapon:enh:${item.id}`,
       sourceLabel: enhSourceLabel,
     });
-    damageEntries.push({
-      target: dmgLedgerTarget,
-      value: effectiveEnh,
-      bonusType: "enhancement",
-      sourceTag: `weapon:enh:${item.id}`,
-      sourceLabel: enhSourceLabel,
-    });
+    if (!item.formulaIncludesEnh) {
+      damageEntries.push({
+        target: dmgLedgerTarget,
+        value: effectiveEnh,
+        bonusType: "enhancement",
+        sourceTag: `weapon:enh:${item.id}`,
+        sourceLabel: enhSourceLabel,
+      });
+    }
   } else if ((item.masterwork || item.ammo?.masterwork) && !isNatural && !isUnarmed) {
     attackEntries.push({
       target: atkLedgerTarget,
@@ -2713,12 +2853,15 @@ function synthesizeWeaponLikeStrike(params: {
     });
   }
 
-  // Two-Weapon Fighting Penalties (CRB p. 202 Table 8-6; applies to 1H/offhand melee only, never 2H/ranged/natural)
-  const twfAppliesToThisStrike = flags.twfActive && !isRangedLike && !isNatural && grip !== "2h";
+  // Two-Weapon Fighting Penalties (CRB p. 202 Table 8-6; applies to 1H/offhand melee AND thrown weapons/bombs, never 2H/bows/natural)
+  const isThrownTwfEligible = grip === "thrown" && !isBow && !item.isCrossbow && !item.isFirearm;
+  const twfAppliesToThisStrike = flags.twfActive && ((!isRangedLike && !isNatural && grip !== "2h") || isThrownTwfEligible);
   if (twfAppliesToThisStrike) {
-    const offLight = grip === "offhand"
-      ? (flags.offhandLightOverride ?? isWeaponLightForOffhand(item))
-      : params.offhandIsLight;
+    const offLight = isThrownTwfEligible
+      ? true
+      : (grip === "offhand"
+          ? (flags.offhandLightOverride ?? isWeaponLightForOffhand(item))
+          : params.offhandIsLight);
 
     let twfPenalty: number;
     if (flags.hasTwfFeat) {
@@ -2839,10 +2982,21 @@ function synthesizeWeaponLikeStrike(params: {
   } else {
     // Standard manufactured / ranged / unarmed BAB iterative progression (+6/+11/+16)
     const babOffsets = computeBabIteratives(actor.bab);
+    // Furious Focus (APG p. 161): first 2H Power Attack / Risky Strike swing ignores the attack penalty!
+    const furiousFocusFirstSwingBonus =
+      !isRangedLike
+      && flags.furiousFocus
+      && (flags.powerAttack || flags.riskyStrike)
+      && grip === "2h"
+      && item.weaponSubtype !== "light"
+      && !isUnarmed
+        ? babStep
+        : 0;
+    const firstChipBonus = topAttackBonus + furiousFocusFirstSwingBonus;
     chips.push({
       index: 0,
-      bonus: topAttackBonus,
-      formattedBonus: formatSignedBonus(topAttackBonus),
+      bonus: firstChipBonus,
+      formattedBonus: formatSignedBonus(firstChipBonus),
       kind: manyshotActiveOnFirst ? "manyshot" : "primary",
       ...(manyshotActiveOnFirst ? { tag: "2×", manyshot: true } : {}),
       projectiles: manyshotActiveOnFirst ? 2 : 1,
@@ -2855,6 +3009,56 @@ function synthesizeWeaponLikeStrike(params: {
         formattedBonus: formatSignedBonus(topAttackBonus),
         kind: "rapid-shot",
         tag: "Rapid",
+        projectiles: 1,
+      });
+    }
+
+    // Thrown TWF / ITWF / GTWF off-hand throws (e.g. Fast Bombs / Thrown Daggers)
+    if (isThrownTwfEligible && flags.twfActive) {
+      chips.push({
+        index: chips.length,
+        bonus: topAttackBonus,
+        formattedBonus: formatSignedBonus(topAttackBonus),
+        kind: "offhand",
+        tag: "TWF",
+        projectiles: 1,
+      });
+      if (flags.hasItwfFeat) {
+        chips.push({
+          index: chips.length,
+          bonus: topAttackBonus - 5,
+          formattedBonus: formatSignedBonus(topAttackBonus - 5),
+          kind: "offhand",
+          tag: "ITWF",
+          projectiles: 1,
+        });
+      }
+      if (flags.hasGtwfFeat) {
+        chips.push({
+          index: chips.length,
+          bonus: topAttackBonus - 10,
+          formattedBonus: formatSignedBonus(topAttackBonus - 10),
+          kind: "offhand",
+          tag: "GTWF",
+          projectiles: 1,
+        });
+      }
+    }
+
+    // Flurry of Blows (Unchained Monk / Brawler): +1 extra attack at highest BAB on unarmed/monk weapons
+    const isFlurryEligible = flags.flurryOfBlows && (
+      isUnarmed
+      || item.properties.has("mnk")
+      || item.properties.has("monk")
+      || item.weaponGroups.some((g) => g.toLowerCase() === "monk")
+    );
+    if (isFlurryEligible) {
+      chips.push({
+        index: chips.length,
+        bonus: topAttackBonus,
+        formattedBonus: formatSignedBonus(topAttackBonus),
+        kind: "primary",
+        tag: "Flurry",
         projectiles: 1,
       });
     }
@@ -3051,6 +3255,28 @@ function synthesizeWeaponLikeStrike(params: {
     });
   }
 
+  // Synthesize Vital Strike / Improved Vital Strike / Greater Vital Strike extra weapon dice when active
+  // and not already provided by an explicit `DamageDice` Rule Element (CRB p. 136).
+  if (flags.vitalStrikeTier > 0 && !damageParts.some((p) => p.category === "vital-strike")) {
+    const baseDieMatch = /^(\d+)d(\d+)/i.exec(effectiveBaseDie.trim());
+    if (baseDieMatch) {
+      const vsCount = Number.parseInt(baseDieMatch[1]!, 10) * flags.vitalStrikeTier;
+      const vsFormula = `${vsCount}d${baseDieMatch[2]!}`;
+      const vsLabel = flags.vitalStrikeTier === 3
+        ? "Greater Vital Strike"
+        : (flags.vitalStrikeTier === 2 ? "Improved Vital Strike" : "Vital Strike");
+      damageParts.push({
+        formula: vsFormula,
+        dice: vsFormula,
+        flat: 0,
+        damageTypes: item.damageTypes,
+        category: "vital-strike",
+        multiplyOnCrit: false,
+        label: vsLabel,
+      });
+    }
+  }
+
   // 13. Critical Spec Evaluation (Keen + Improved Critical never double-stack; broken forces 20/x2)
   const localCritRules: CriticalSpecRule[] = [...critSpecRules];
   if (item.keen) {
@@ -3176,8 +3402,9 @@ function synthesizeWeaponLikeStrike(params: {
   };
 
   const traits = new Set<string>(drBypassTraits);
-  if (item.properties.has("rch") || item.properties.has("reach")) traits.add("reach");
-  if (isWeaponFinessable(item)) traits.add("finesse");
+  if (item.isReachWeapon) traits.add("reach");
+  if (item.isSplash) traits.add("splash");
+  if (isWeaponFinessable(item) || dervishDanceEligible) traits.add("finesse");
   if (isRangedLike && flags.clusteredShots) traits.add("clustered-shots");
   if (manyshotActiveOnFirst) traits.add("manyshot");
   if (mercifulActive) traits.add("nonlethal");
@@ -3213,7 +3440,10 @@ function synthesizeWeaponLikeStrike(params: {
 
   const reachFt = isRangedLike
     ? null
-    : ((item.properties.has("rch") || item.properties.has("reach")) ? actor.reachWeaponFt : actor.reachFt);
+    : (item.isReachWeapon ? actor.reachWeaponFt : actor.reachFt);
+  const minReachFt = isRangedLike
+    ? null
+    : (item.isReachWeapon ? Math.min(actor.reachWeaponFt, actor.reachFt + 5) : 0);
 
   return {
     id: `strike:${item.id}`,
@@ -3252,11 +3482,14 @@ function synthesizeWeaponLikeStrike(params: {
     isFirearm: item.isFirearm,
     firearmEra: item.firearmEra,
     isRayOrSpellTouch,
+    ...(item.isSplash ? { isSplash: true } : {}),
     ...(isNatural ? { isNaturalPrimary: !isEffectiveSecondaryNatural } : {}),
     manyshotFirstStrike: manyshotActiveOnFirst,
     clusteredShots: isRangedLike && flags.clusteredShots,
     rangeIncrementFt: isRangedLike ? item.rangeIncrementFt : null,
     reachFt,
+    minReachFt,
+    ...(item.onHitConditions.length > 0 ? { onHitConditions: item.onHitConditions } : {}),
     shadowed,
     breakdown: {
       attackTotal: topAttackBonus,
@@ -3601,11 +3834,16 @@ export function buildUnifiedStrikes(
     );
   }
 
-  // 3. Synthesize non-redundant active legacy weapon/misc attacks (e.g. standalone attacks with no equipped weapon)
+  // 3. Synthesize non-redundant active legacy weapon/misc attacks (including ranged `subType: "natural"` like Rock/Heated Rock)
+  const isRangedNaturalAttack = (item: NormalizedStrikeItem): boolean =>
+    item.type === "attack"
+    && item.subType === "natural"
+    && (item.weaponSubtype === "ranged" || (item.rangeIncrementFt !== null && item.rangeIncrementFt > 0));
+
   const standaloneLegacyAttacks = normalizedItems.filter(
     (item) =>
       item.type === "attack"
-      && item.subType !== "natural"
+      && (item.subType !== "natural" || isRangedNaturalAttack(item))
       && item.enabled
       && !redundantLegacyIds.has(item.id)
       && !isItemMelded(item),
@@ -3691,7 +3929,7 @@ export function buildUnifiedStrikes(
   // Innate natural attack items (suppressed while polymorphed if form replaces creature's body)
   if (!actor.activePolymorph) {
     const innateNaturals = normalizedItems.filter(
-      (item) => item.type === "attack" && item.subType === "natural" && item.enabled,
+      (item) => item.type === "attack" && item.subType === "natural" && !isRangedNaturalAttack(item) && item.enabled,
     );
     for (let i = 0; i < innateNaturals.length; i += 1) {
       pushIfLimbAvailable({ sourceType: "natural", item: innateNaturals[i]! });

@@ -1330,6 +1330,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
     for (const ch of changes) {
       if (ch.target !== "ac" || ch.operator !== "add") continue;
+      if (ch.type === "size") continue; // PF1e CRB p. 199: CMD uses its own Special Size Modifier, never AC size penalty
       if (typeof ch.value !== "number" || !Number.isFinite(ch.value) || !(ch.value < 0)) continue;
       if (preEvaluated?.has(ch.uniqueId)) continue;
       if (cmdAlwaysBoth.has(ch.type) || ch.type === undefined) continue;
@@ -3894,6 +3895,10 @@ export class BaseCharacterModel extends BaseActorModel {
               "system.attributes.cmd.total",
               "system.attributes.cmd.flatFootedTotal",
             );
+            break;
+          case "size":
+            // PF1e CRB p. 199: CMD applies its own Special Size Modifier (+1 Large, +2 Huge, etc.), not AC size penalty
+            result.push("system.attributes.ac.flatFooted.total");
             break;
           default:
             result.push("system.attributes.ac.flatFooted.total");

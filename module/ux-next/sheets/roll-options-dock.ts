@@ -286,7 +286,15 @@ const CANONICAL_OWNED_TOGGLES: readonly CanonicalToggleDescriptor[] = Object.fre
     domain: "attack",
     actionCost: "standard",
     rulesetScope: "always",
-    matchKeys: ["vital_strike", "feat:vital_strike", "self:mode:vital-strike"],
+    matchKeys: [
+      "vital_strike",
+      "improved_vital_strike",
+      "greater_vital_strike",
+      "feat:vital_strike",
+      "feat:improved_vital_strike",
+      "feat:greater_vital_strike",
+      "self:mode:vital-strike",
+    ],
   },
   {
     option: "self:mode:spell-combat",
@@ -485,7 +493,7 @@ const CANONICAL_OWNED_TOGGLES: readonly CanonicalToggleDescriptor[] = Object.fre
     domain: "all",
     actionCost: "passive",
     rulesetScope: "always",
-    matchKeys: ["buff_haste", "self:buff:haste"],
+    matchKeys: ["buff_haste", "boots_of_speed", "self:buff:haste"],
   },
 ]);
 
@@ -835,9 +843,15 @@ function resolveCanonicalDescriptorForItem(item: OwnedStanceItem): CanonicalTogg
     candidates.push(tag, normalizeLookupKey(tag));
   }
   if (item.name) {
-    const normName = normalizeLookupKey(item.name);
+    const rawName = String(item.name);
+    const normName = normalizeLookupKey(rawName);
     candidates.push(normName);
-    if (item.type === "buff" && normName === "haste") {
+    // Strip trailing parenthetical qualifiers such as "Arcane Pool (9/day)", "Mutagen (120 min)", "Smite Evil (4/day)"
+    const baseName = rawName.replace(/\s*\([^)]*\)\s*$/, "").trim();
+    if (baseName && baseName !== rawName) {
+      candidates.push(normalizeLookupKey(baseName));
+    }
+    if (item.type === "buff" && (normName === "haste" || normalizeLookupKey(baseName) === "haste")) {
       candidates.push("buff_haste");
     }
   }

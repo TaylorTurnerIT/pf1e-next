@@ -63,6 +63,7 @@ export const PF1_DAMAGE_DIE_LADDER: readonly string[] = Object.freeze([
   "12d6",
   "12d8",
   "16d6",
+  "16d8",
 ]);
 
 export const SCHEMA_METADATA: RuleElementSchemaMetadata<"DamageDice"> = Object.freeze({
@@ -172,8 +173,20 @@ export interface DamageDiceResolution {
 }
 
 export function stepDamageDie(baseDie: string, steps: number): string {
+  if (steps === 0) return baseDie;
   const idx = PF1_DAMAGE_DIE_LADDER.indexOf(baseDie);
-  if (idx === -1 || steps === 0) return baseDie;
+  if (idx === -1) {
+    // Paizo Size-Increase FAQ support for non-chart monster dice such as Carnivorous Crystal `7d8`:
+    // 7d8 -> +1 step (8d8) -> +2 steps / +1 size (12d8) -> +3/+4 steps / +2 sizes Strong Jaw (16d8).
+    if (baseDie === "7d8") {
+      if (steps <= -2) return "4d8";
+      if (steps === -1) return "6d8";
+      if (steps === 1) return "8d8";
+      if (steps === 2) return "12d8";
+      return "16d8";
+    }
+    return baseDie;
+  }
   const targetIdx = Math.min(PF1_DAMAGE_DIE_LADDER.length - 1, Math.max(0, idx + steps));
   return PF1_DAMAGE_DIE_LADDER[targetIdx]!;
 }

@@ -172,13 +172,27 @@
           </ul>
         </div>
         <div class="attribute-footer flexrow">
-          <div data-tooltip-extended="damageImmunity">
+          <div class="pf1alt-trait-group" data-tooltip-extended="damageImmunity">
             <label class="pf1alt-trait-label">{{localize "PF1.DamImm"}}</label>
             {{#if @root.edit}}<a class="trait-selector" data-action="editTraits" data-for="system.traits.di" data-options="damageTypes" role="button" tabindex="0" aria-label="Edit Damage Immunity"><i class="fa-solid fa-edit"></i></a>{{/if}}
+            {{#if traits.di.selected.length}}
+              <ul class="resistance-list pf1alt-trait-tags">
+                {{#each traits.di.selected}}
+                  <li class="tag tag-id-{{cssId}}">{{label}}</li>
+                {{/each}}
+              </ul>
+            {{/if}}
           </div>
-          <div data-tooltip-extended="damageVulnerability">
+          <div class="pf1alt-trait-group" data-tooltip-extended="damageVulnerability">
             <label class="pf1alt-trait-label">{{localize "PF1.DamVuln"}}</label>
             {{#if @root.edit}}<a class="trait-selector" data-action="editTraits" data-for="system.traits.dv" data-options="damageTypes" role="button" tabindex="0" aria-label="Edit Damage Vulnerability"><i class="fa-solid fa-edit"></i></a>{{/if}}
+            {{#if traits.dv.selected.length}}
+              <ul class="resistance-list pf1alt-trait-tags">
+                {{#each traits.dv.selected}}
+                  <li class="tag tag-id-{{cssId}}">{{label}}</li>
+                {{/each}}
+              </ul>
+            {{/if}}
           </div>
         </div>
       </li>
@@ -207,9 +221,16 @@
           <input type="text" name="system.traits.cres" value="{{system.traits.cres}}" placeholder="{{localize "PF1.None"}}" {{disabled (not @root.edit)}} />
         </div>
         <div class="attribute-footer flexrow">
-          <div data-tooltip-extended="conditionImmunity">
+          <div class="pf1alt-trait-group" data-tooltip-extended="conditionImmunity">
             <label class="pf1alt-trait-label">{{localize "PF1.ConImm"}}</label>
             {{#if @root.edit}}<a class="trait-selector" data-action="editTraits" data-for="system.traits.ci" data-options="conditionTypes" role="button" tabindex="0" aria-label="Edit Condition Immunity"><i class="fa-solid fa-edit"></i></a>{{/if}}
+            {{#if traits.ci.selected.length}}
+              <ul class="resistance-list pf1alt-trait-tags">
+                {{#each traits.ci.selected}}
+                  <li class="tag tag-id-{{cssId}}">{{label}}</li>
+                {{/each}}
+              </ul>
+            {{/if}}
           </div>
         </div>
       </li>

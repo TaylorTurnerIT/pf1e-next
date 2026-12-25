@@ -215,8 +215,8 @@ export function computeNeededConcentrationRolls(
   const specs: ReadonlyArray<{ readonly label: string; readonly dc: number }> = [
     { label: "Defensive Casting", dc: 15 + 2 * sl },
     { label: "Entangled", dc: 15 + sl },
-    { label: "Vigorous Motion", dc: 15 + sl },
-    { label: "Violent Motion", dc: 20 + sl },
+    { label: "Vigorous Motion", dc: 10 + sl },
+    { label: "Violent Motion", dc: 15 + sl },
     { label: "Weather (Blinding Rain / Sleet)", dc: 5 + sl },
     { label: "Wind-Driven Hail / Dust", dc: 10 + sl },
     { label: "Grappled / Pinned (vs CMD +10)", dc: 10 + sl },

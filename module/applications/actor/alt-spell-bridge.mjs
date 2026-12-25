@@ -162,6 +162,9 @@ function getPrimarySpellAction(spell, actionId = null) {
  *   3. Ambiguous unmarked `_hd`/`sl` guard beside a matching untagged casting class
  *   4. Unambiguous legacy SLA ID (`sl`/`spelllike`/`_hd`) fallback
  * - Keeps `isStatExempt` and `isAlchemyExtract` completely independent of `isSpellLike`.
+ *
+ * @param spell
+ * @param actor
  */
 export function classifySpellProfile(spell, actor) {
   const rawProfileId = typeof spell?.system?.profile === "string"
@@ -324,14 +327,16 @@ function resolveSpellbookInfo(actor, spell) {
     : 0;
   const asfTotal = Number.isFinite(rawAsfTotal) && rawAsfTotal > 0 ? Math.min(100, Math.trunc(rawAsfTotal)) : 0;
 
-  // Detect Spell Penetration / Greater Spell Penetration feat bonuses if not already folded in
+  // Detect Spell Penetration / Greater Spell Penetration / Elven Magic bonuses if not already folded in
   let spellPenetrationBonus = Math.trunc(Number(legacyBook?.cl?.spellPenetration ?? 0) || 0);
   if (spellPenetrationBonus === 0) {
     const items = Array.from(actor?.items ?? []);
     const hasSp = items.some((i) => i?.system?.disabled !== true && /^spell\s+penetration$/i.test(String(i?.name ?? "").trim()));
     const hasGsp = items.some((i) => i?.system?.disabled !== true && /^greater\s+spell\s+penetration$/i.test(String(i?.name ?? "").trim()));
+    const hasElvenMagic = items.some((i) => i?.system?.disabled !== true && /\belven\s+magic\b/i.test(String(i?.name ?? "").trim()));
     if (hasSp) spellPenetrationBonus += 2;
     if (hasGsp) spellPenetrationBonus += 2;
+    if (hasElvenMagic) spellPenetrationBonus += 2;
   }
 
   return {
@@ -485,16 +490,44 @@ function substituteFormulaVars(formula, casterLevel, spellLevel, castingStatMod)
   // so real compendium expressions like `(min(5, floor(@cl / 2)))d6` reduce cleanly to `5d6`!
   out = reduceNestedMathCalls(out);
   out = out.replaceAll(/\((\d+)\)(?=d\d+)/gi, "$1");
+  // Evaluate pure numeric expressions (e.g. Heal's `min(150, @cl * 10)` -> `120`) without dice terms.
+  if (!/d\d+/i.test(out) && /^[0-9+\-*/().\s]+$/.test(out)) {
+    try {
+      const val = new Function(`"use strict"; return (${out});`)();
+      if (typeof val === "number" && Number.isFinite(val)) {
+        out = String(Math.floor(val));
+      }
+    }
+    catch {
+      // Keep reduced formula as-is
+    }
+  }
   return out;
 }
 
-function parseDamagePartsFromAction(action, casterLevel, spellLevel, castingStatMod) {
+function applyIntensifiedCapIncrease(rawFormula) {
+  let out = String(rawFormula ?? "");
+  // PF1e APG p. 163: Intensified Spell increases the maximum number of damage dice by 5 levels.
+  // Handles `(min(5, @cl))d6`, `(min(@cl, 10))d6`, `min(15, @cl)d6`, etc.
+  out = out.replaceAll(/\bmin\s*\(\s*(\d+)\s*,\s*([^()]+)\s*\)/gi, (_m, capStr, rhs) => {
+    const cap = Number.parseInt(capStr, 10);
+    return Number.isFinite(cap) ? `min(${cap + 5}, ${rhs})` : _m;
+  });
+  out = out.replaceAll(/\bmin\s*\(\s*([^(),\d][^()]*)\s*,\s*(\d+)\s*\)/gi, (_m, lhs, capStr) => {
+    const cap = Number.parseInt(capStr, 10);
+    return Number.isFinite(cap) ? `min(${lhs}, ${cap + 5})` : _m;
+  });
+  return out;
+}
+
+function parseDamagePartsFromAction(action, casterLevel, spellLevel, castingStatMod, { isIntensified = false } = {}) {
   const rawParts = action?.damage?.parts;
   if (!Array.isArray(rawParts) || rawParts.length === 0) return [];
   const specs = [];
   for (const part of rawParts) {
     if (!part) continue;
-    const rawFormula = Array.isArray(part) ? part[0] : (part.formula ?? "");
+    const rawFormulaBase = Array.isArray(part) ? part[0] : (part.formula ?? "");
+    const rawFormula = isIntensified ? applyIntensifiedCapIncrease(rawFormulaBase) : rawFormulaBase;
     const formula = substituteFormulaVars(rawFormula, casterLevel, spellLevel, castingStatMod);
     if (!formula) continue;
     let damageType = "untyped";
@@ -526,6 +559,10 @@ function parseDamagePartsFromAction(action, casterLevel, spellLevel, castingStat
 /**
  * Pure deterministic extractor that builds a complete PF1e spell casting profile from a live
  * Foundry Spell item, Actor, and any active PF1e-Next metamagic overlay.
+ *
+ * @param spell
+ * @param actor
+ * @param options
  */
 export function extractSpellActionProfile(spell, actor, options = {}) {
   const spellbook = resolveSpellbookInfo(actor, spell);
@@ -580,6 +617,7 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
   const isQuickened = metamagicKeys.has("quicken");
   const isExtended = metamagicKeys.has("extend");
   const isPiercing = metamagicKeys.has("piercing");
+  const isIntensified = metamagicKeys.has("intensified");
 
   const activeMetaLabels = [
     ...(Array.isArray(overlay?.appliedMetamagic) ? overlay.appliedMetamagic : []),
@@ -592,6 +630,7 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
     spellbook.casterLevel,
     effectiveDcSpellLevel,
     spellbook.castingStatMod,
+    { isIntensified },
   );
 
   // Extract Save specification
@@ -730,14 +769,62 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
       if (clean) descriptorSet.add(clean);
     }
   }
-  if (CANONICAL_FEAR_SPELLS.has(canonicalKey)) descriptorSet.add("fear");
-  if (CANONICAL_CHARM_SPELLS.has(canonicalKey)) descriptorSet.add("charm");
+  if (CANONICAL_FEAR_SPELLS.has(canonicalKey)) {
+    descriptorSet.add("fear");
+    descriptorSet.add("mind-affecting");
+  }
+  if (CANONICAL_CHARM_SPELLS.has(canonicalKey)) {
+    descriptorSet.add("charm");
+    descriptorSet.add("mind-affecting");
+  }
+  if (canonicalKey === "sleep" || canonicalKey === "deep slumber") {
+    descriptorSet.add("sleep");
+    descriptorSet.add("mind-affecting");
+  }
+  if (canonicalKey === "daze" || canonicalKey === "daze monster" || canonicalKey === "confusion" || canonicalKey === "color spray") {
+    descriptorSet.add("mind-affecting");
+  }
   const casterAlignment = String(actor?.system?.details?.alignment ?? "").trim().toLowerCase();
   const casterIsEvil = /\bevil\b|^[lnc]e$/i.test(casterAlignment);
   const spellContext = {
     descriptors: Array.from(descriptorSet),
     casterIsEvil,
   };
+
+  // Detect positive/negative healing spells (`actionType === "heal"`) so Cure/Heal heal living targets and harm undead!
+  const actionType = String(action?.actionType ?? "").trim().toLowerCase();
+  let energyPolarity = "none";
+  if (actionType === "heal") {
+    energyPolarity = /\b(inflict|harm|negative)\b/i.test(canonicalKey)
+      ? "harm-living-heal-undead"
+      : "heal-living-harm-undead";
+  }
+
+  // Detect Area-of-Effect spells (for Swarm +50% AoE vulnerability & single-target immunity bypass)
+  const rawAreaText = String(action?.area ?? spell?.system?.area ?? "").trim();
+  const isAreaEffect = Boolean(templateSpec)
+    || /\b(burst|spread|cone|line|emanation|cube|cylinder|radius|area|sphere|cloud)\b/i.test(rawAreaText);
+
+  // Detect Spell Touch Attacks (`rsak` / `msak`, excluding auto-hit Magic Missile)
+  const requiresTouchAttack = (actionType === "rsak" || actionType === "msak")
+    && !/\bmagic\s+missile\b/i.test(canonicalKey);
+  const touchAttackKind = actionType === "msak" ? "melee-touch" : "ranged-touch";
+  let touchAttackBonus = 0;
+  if (requiresTouchAttack) {
+    const bab = Math.trunc(Number(actor?.system?.attributes?.bab?.total ?? 0) || 0);
+    const sizeMod = Math.trunc(Number(actor?.system?.attributes?.attack?.size ?? 0) || 0);
+    const strMod = Math.trunc(Number(actor?.system?.abilities?.str?.mod ?? 0) || 0);
+    const dexMod = Math.trunc(Number(actor?.system?.abilities?.dex?.mod ?? 0) || 0);
+    const hasFinesse = Array.from(actor?.items ?? []).some(
+      (i) => i?.system?.disabled !== true && /^weapon\s+finesse$/i.test(String(i?.name ?? "").trim()),
+    );
+    const ablMod = actionType === "msak" ? (hasFinesse ? Math.max(strMod, dexMod) : strMod) : dexMod;
+    const extraBonus = Math.trunc(resolveSimpleFormulaValue(action?.attackBonus ?? 0, {
+      cl: spellbook.casterLevel,
+      sl: effectiveDcSpellLevel,
+    }) || 0);
+    touchAttackBonus = bab + ablMod + sizeMod + extraBonus;
+  }
 
   let spellPointCost = 0;
   if (spellbook.usesSpellPoints && !isAtWill) {
@@ -822,7 +909,14 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
     isSelective,
     isQuickened,
     isExtended,
+    isIntensified,
     isStill: metamagicKeys.has("still"),
+    actionType,
+    energyPolarity,
+    isAreaEffect,
+    requiresTouchAttack,
+    touchAttackKind,
+    touchAttackBonus,
     selectiveMaxExclusions: isSelective && isInstantaneous && Boolean(templateSpec)
       ? Math.max(0, spellbook.castingStatMod)
       : 0,
@@ -851,6 +945,11 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
  * Evaluate a single dice expression (`10d6`, `5d4+5`, `3d8 + 10`) using either deterministic
  * injectable RNG or Foundry `Roll`, supporting PF1e RAW Empower, Maximize, and non-stacking
  * Empower + Maximize (CRB p. 131: `max + floor(0.5 * separateNormalRoll)`).
+ *
+ * @param formula
+ * @param root0
+ * @param root0.rng
+ * @param root0.maximize
  */
 export function rollDeterministicFormula(formula, { rng = null, maximize = false } = {}) {
   const clean = String(formula ?? "").replaceAll(/\s+/g, "");
@@ -897,6 +996,9 @@ export function rollDeterministicFormula(formula, { rng = null, maximize = false
 /**
  * Roll typed spell damage parts with exact PF1e Empower, Maximize, and Empower+Maximize math
  * (using live Foundry `Roll` when available and no deterministic RNG override is supplied).
+ *
+ * @param damageSpecs
+ * @param options
  */
 export async function rollSpellDamageParts(damageSpecs, options = {}) {
   const isEmpowered = Boolean(options.isEmpowered);
@@ -1021,6 +1123,12 @@ function isTokenHiddenOrSecretForPlayer(token) {
 /**
  * Determine Selective Spell excluded target IDs (up to casting stat modifier allies).
  * When `options.isGM === false`, strictly rejects hidden, invisible, unobserved, and SECRET tokens.
+ *
+ * @param targetInputs
+ * @param casterIsNpc
+ * @param maxExclusions
+ * @param explicitExcludedIds
+ * @param options
  */
 export function selectSelectiveExcludedIds(
   targetInputs,
@@ -1087,6 +1195,10 @@ export function selectSelectiveExcludedIds(
 /**
  * Check whether the actor has sufficient spell slots / preparations / spell points / rod charges BEFORE
  * launching template placement so users get immediate feedback.
+ *
+ * @param actor
+ * @param spell
+ * @param profile
  */
 export function validateSpellCastResources(actor, spell, profile) {
   // 0a. L4.1 Ambiguous unmarked `_hd`/`sl` profile guard (must classify explicitly)
@@ -1237,6 +1349,12 @@ export function validateSpellCastResources(actor, spell, profile) {
  * Commit spell slot/preparation and metamagic rod charge atomically, returning a one-shot
  * relative-delta `rollback()` callback (Master Spec v2.5 L8: re-acquires `withActorLock`,
  * re-reads live balance, and refunds exact `+delta` clamped to `max` — NEVER writes stale `prevVal`).
+ *
+ * @param actor
+ * @param spell
+ * @param profile
+ * @param root0
+ * @param root0.skipRodDebit
  */
 export async function commitSpellResources(actor, spell, profile, { skipRodDebit = false } = {}) {
   const undoOps = [];
@@ -1447,6 +1565,12 @@ export async function commitSpellResources(actor, spell, profile, { skipRodDebit
 /**
  * Build a Foundry v14 `RegionDocument` shape payload for any PF1e AoE template type.
  * PF1e lines are 1 grid square (5 ft) wide (`gridWidthPx = grid.distance * distancePixels`).
+ *
+ * @param templateType
+ * @param radiusPx
+ * @param originParam
+ * @param angleDeg
+ * @param gridWidthPx
  */
 export function buildRegionShapeForTemplate(
   templateType,
@@ -1735,6 +1859,10 @@ function buildRegionGeometryFromAbilityTemplate(doc, template, profile, {
  * Place a Foundry v14 AoE Region template (or use a provided region), capture tokens inside its
  * 3D elevation + Line-of-Effect volume, and defer instantaneous deletion / duration flag stamping
  * until post-commit confirmation so failed casts leave existing Regions untouched.
+ *
+ * @param actor
+ * @param profile
+ * @param options
  */
 export async function placeAndCaptureSpellTemplate(actor, profile, options = {}) {
   const canvasObj = options.canvas ?? globalThis.canvas;
@@ -2246,12 +2374,34 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
  * - Resolves Empower/Maximize/Heighten/Persistent/Selective, SR, Saves, Evasion/Mettle/ER.
  * - Posts a strictly player-safe redacted `spell-next-card.hbs` ChatMessage and freezes the
  *   authoritative GM snapshot in GM's private `scope: "user"` store (`pf1.gmAttackSnapshots`).
+ *
+ * @param root0
+ * @param root0.actor
+ * @param root0.spell
+ * @param root0.actionId
+ * @param root0.pf1NextMetamagic
+ * @param root0.useStoredOverlay
+ * @param root0.isGM
+ * @param root0.gmPrivacyMode
+ * @param root0.saveResolutionMode
+ * @param root0.targets
+ * @param root0.placedRegion
+ * @param root0.skipTemplate
+ * @param root0.skipRodDebit
+ * @param root0.useAbilityTemplate
+ * @param root0.abilityTemplateClass
+ * @param root0.action
+ * @param root0.event
+ * @param root0.excludedTargetIds
+ * @param root0.rng
+ * @param root0.runtime
  */
 export async function executeSpellCast({
   actor,
   spell,
   actionId = null,
   pf1NextMetamagic = null,
+  useStoredOverlay = false,
   isGM,
   gmPrivacyMode,
   saveResolutionMode = "auto-npc-prompt-pc",
@@ -2288,7 +2438,7 @@ export async function executeSpellCast({
     ? (gameObj?.settings?.get?.(PF1CONST.SYSTEM_ID, "showNpcDcAndAc") !== "always")
     : Boolean(gmPrivacyMode);
 
-  const profile = extractSpellActionProfile(spell, actor, { pf1NextMetamagic, actionId });
+  const profile = extractSpellActionProfile(spell, actor, { pf1NextMetamagic, actionId, useStoredOverlay });
 
   // 1. Validate resources upfront BEFORE opening template placement
   const validation = validateSpellCastResources(actor, spell, profile);
@@ -2368,6 +2518,32 @@ export async function executeSpellCast({
     rng,
   });
 
+  // 4b. For live touch-attack spells (`rsak` / `msak`, skipping Magic Missile), surface touch attack bonus / live roll
+  let touchAttackBanner = null;
+  if (profile.requiresTouchAttack) {
+    const touchLabel = profile.touchAttackKind === "melee-touch" ? "Melee Touch" : "Ranged Touch";
+    const signBonus = `${profile.touchAttackBonus >= 0 ? "+" : ""}${profile.touchAttackBonus}`;
+    const RollCtor = rng ? null : (runtime?.Roll ?? globalThis.Roll);
+    if (typeof RollCtor === "function") {
+      try {
+        const touchRoll = new RollCtor(`1d20 + ${profile.touchAttackBonus}`);
+        await touchRoll.evaluate();
+        const total = Math.trunc(Number(touchRoll.total) || 0);
+        const nat = Number(touchRoll.terms?.[0]?.results?.[0]?.result ?? null);
+        touchAttackBanner = Number.isFinite(nat)
+          ? `${touchLabel} ${total} (d20 ${nat} ${signBonus})`
+          : `${touchLabel} ${total} (${signBonus})`;
+      }
+      catch {
+        touchAttackBanner = `${touchLabel} ${signBonus}`;
+      }
+    }
+    else {
+      touchAttackBanner = `${touchLabel} ${signBonus}`;
+    }
+  }
+  const effectiveFormulaLabel = [touchAttackBanner, rolledDamage.formulaLabel].filter(Boolean).join(" · ") || null;
+
   const secretDisp = globalThis.CONST?.TOKEN_DISPOSITIONS?.SECRET ?? -2;
   const casterTokenHidden = Boolean(
     profile.casterIsNpc
@@ -2414,7 +2590,9 @@ export async function executeSpellCast({
     ...(selectiveExcluded.length > 0 ? { excludedTargetIds: selectiveExcluded } : {}),
     saveResolutionMode,
     metamagicSummary: profile.metamagicSummary,
-    damageFormulaLabel: rolledDamage.formulaLabel,
+    damageFormulaLabel: effectiveFormulaLabel,
+    ...(profile.energyPolarity && profile.energyPolarity !== "none" ? { energyPolarity: profile.energyPolarity } : {}),
+    ...(profile.isAreaEffect ? { isAreaEffect: true } : {}),
     targets: targetInputs,
     ...(rng ? { rng } : {}),
   });
@@ -2582,7 +2760,7 @@ export async function executeSpellCast({
     : rolledDamage.parts;
   const publicDamageFormulaLabel = omitNpcCasterStats && rolledDamage.parts.length > 0
     ? rolledDamage.parts.map((p) => `${Math.max(0, Math.floor(p.amount))} ${p.damageType}`).join(" + ")
-    : rolledDamage.formulaLabel;
+    : effectiveFormulaLabel;
 
   const publicFlags = {
     type: "spell-cast",
@@ -2630,6 +2808,8 @@ export async function executeSpellCast({
       saveResolutionMode,
       metamagicSummary: profile.metamagicSummary,
       damageFormulaLabel: publicDamageFormulaLabel,
+      ...(profile.energyPolarity && profile.energyPolarity !== "none" ? { energyPolarity: profile.energyPolarity } : {}),
+      ...(profile.isAreaEffect ? { isAreaEffect: true } : {}),
       visibleTargetRefs,
       regionGeometry: capture.regionGeometry,
     },

@@ -19,6 +19,15 @@ import {
 import { getVisibleHoverAurasForToken } from "./foundry-aura-bridge.mjs";
 
 const SIZE_CODE_BY_PF1_SIZE = {
+  0: "fine",
+  1: "dim",
+  2: "tiny",
+  3: "sm",
+  4: "med",
+  5: "lg",
+  6: "huge",
+  7: "grg",
+  8: "col",
   fine: "fine",
   dim: "dim",
   tiny: "tiny",
@@ -29,6 +38,14 @@ const SIZE_CODE_BY_PF1_SIZE = {
   grg: "grg",
   col: "col",
 };
+
+function decodeOverlaySize(rawSize) {
+  if (rawSize && typeof rawSize === "object") {
+    return decodeOverlaySize(rawSize.base ?? rawSize.value ?? "med");
+  }
+  const key = String(rawSize ?? "med").trim().toLowerCase();
+  return SIZE_CODE_BY_PF1_SIZE[key] ?? "med";
+}
 
 /**
  * Checks whether the user has explicitly enabled opt-in canvas tactical overlays.
@@ -54,15 +71,20 @@ function toTacticalToken(tokenLike, gridSizePx) {
   const doc = tokenLike?.document ?? tokenLike;
   const actor = tokenLike?.actor ?? doc?.actor ?? null;
   const px = Number.isFinite(gridSizePx) && gridSizePx > 0 ? gridSizePx : 100;
-  const rawSize = String(actor?.system?.traits?.size?.value ?? actor?.system?.traits?.size ?? "med").toLowerCase();
-  const size = SIZE_CODE_BY_PF1_SIZE[rawSize] ?? "med";
+  const size = decodeOverlaySize(actor?.system?.traits?.size);
   const dispNum = Number(doc?.disposition ?? 0);
   const disposition = dispNum === 1 ? "friendly" : (dispNum === -1 ? "hostile" : "neutral");
-  const reachFt = Number(
-    actor?.pf1eNext?.stage4?.derived?.reachFt
-    ?? actor?.system?.traits?.reach?.melee
-    ?? (Number(doc?.width ?? 1) >= 2 ? 10 : 5),
-  );
+  const rawReach = actor?.pf1eNext?.stage4?.derived?.reach?.melee
+    ?? actor?.pf1eNext?.stage4?.derived?.reachFt
+    ?? actor?.system?.traits?.reach?.total?.melee
+    ?? actor?.system?.traits?.reach?.melee;
+  const parsedReach = Number(rawReach);
+  const defaultReach = (size === "fine" || size === "dim" || size === "tiny")
+    ? 0
+    : (Number(doc?.width ?? 1) >= 2 ? 10 : 5);
+  const reachFt = rawReach !== undefined && rawReach !== null && Number.isFinite(parsedReach) && parsedReach >= 0
+    ? parsedReach
+    : defaultReach;
 
   return {
     id: String(doc?.id ?? tokenLike?.id ?? ""),
@@ -73,7 +95,7 @@ function toTacticalToken(tokenLike, gridSizePx) {
     widthSquares: Math.max(1, Math.round(Number(doc?.width ?? 1))),
     heightSquares: Math.max(1, Math.round(Number(doc?.height ?? doc?.width ?? 1))),
     disposition,
-    reachFt: Number.isFinite(reachFt) && reachFt > 0 ? reachFt : 5,
+    reachFt,
   };
 }
 

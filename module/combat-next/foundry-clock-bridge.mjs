@@ -879,10 +879,12 @@ export async function processActorCombatTurnStart(actor, {
     ? `data-target-uuid="${escapeTickHtml(actorToken.document.uuid)}"`
     : (actorToken?.id ? `data-target-id="${escapeTickHtml(actorToken.id)}"` : `data-target-uuid="${escapeTickHtml(actorUuid)}"`);
 
-  // 2. Regeneration (CRB p. 303: suppressed for 1 turn after taking fire/acid/etc. damage; never heals the dead)
+  // 2. Regeneration (CRB p. 303: suppressed for 1 turn after taking fire/acid/etc. damage; never heals the dead;
+  // prevents dying/death while active and heals both lethal and nonlethal damage per CRB p. 191)
   const regenAmount = parseLeadingPositiveInt(
     actor.flags?.["pf1-next"]?.regeneration?.amount ?? actor.system?.traits?.regen,
   );
+  let hasActiveRegen = false;
   if (regenAmount > 0 && !statuses.has("dead")) {
     const sup = actor.flags?.["pf1-next"]?.regenSuppressed;
     const supTurns = Number(sup?.turnsRemaining ?? 0);
@@ -899,14 +901,19 @@ export async function processActorCombatTurnStart(actor, {
       events.push({ kind: "regeneration-suppressed", actorId: actor.id, suppressedBy: supBy });
       lines.push(`Regeneration suppressed this turn (${escapeTickHtml(supBy)}).`);
     }
-    else if (currentHp < maxHp) {
-      const heal = Math.min(regenAmount, maxHp - currentHp);
-      if (heal > 0) {
-        const applied = await applyClaimedTurnStartHpDelta("regeneration", -heal);
-        if (applied) {
-          currentHp += heal;
-          events.push({ kind: "regeneration-tick", actorId: actor.id, amountHealed: heal });
-          lines.push(`Regeneration heals +${heal} HP.`);
+    else {
+      hasActiveRegen = true;
+      const currentNonlethal = Math.max(0, Number(actor.system?.attributes?.hp?.nonlethal ?? 0) || 0);
+      if (currentHp < maxHp || currentNonlethal > 0) {
+        const heal = currentHp < maxHp ? Math.min(regenAmount, maxHp - currentHp) : Math.min(regenAmount, currentNonlethal);
+        if (heal > 0) {
+          const healOpts = currentHp < maxHp ? { dualHeal: true } : { asNonlethal: true };
+          const applied = await applyClaimedTurnStartHpDelta("regeneration", -heal, healOpts);
+          if (applied) {
+            if (currentHp < maxHp) currentHp += heal;
+            events.push({ kind: "regeneration-tick", actorId: actor.id, amountHealed: heal });
+            lines.push(`Regeneration heals +${heal} HP.`);
+          }
         }
       }
     }
@@ -959,8 +966,8 @@ export async function processActorCombatTurnStart(actor, {
     events.push({ kind: "burning-tick", actorId: actor.id });
   }
 
-  // 6. Dying stabilization (CRB p. 566: DC 10 Con check with negative HP penalty)
-  if ((statuses.has("dying") || (currentHp < 0 && !statuses.has("stable") && !statuses.has("dead"))) && currentHp > -conScore) {
+  // 6. Dying stabilization (CRB p. 566: DC 10 Con check with negative HP penalty; skipped while Regeneration is active)
+  if (!hasActiveRegen && (statuses.has("dying") || (currentHp < 0 && !statuses.has("stable") && !statuses.has("dead"))) && currentHp > -conScore) {
     const dc = 10 + Math.abs(Math.min(0, currentHp));
     lines.push(`Dying: DC 10 Constitution check (penalty ${Math.min(0, currentHp)}, effective DC ${dc}) to stabilize.`);
     actionsHtml.push(

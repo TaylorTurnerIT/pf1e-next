@@ -334,6 +334,9 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
       this.scale = Object.keys(tables).at(-1);
     }
 
+    // PF1e APG p. 31: Alchemist extracts start at 1st level and never have 0th-level cantrips.
+    if (this.kind === "alchemy") this.cantrips.enabled = false;
+
     // TODO: Support limited cantrips with spontaneous
     if (this.isSpontaneous) this.cantrips.limited = false;
     this.cantrips.limited ??= false;

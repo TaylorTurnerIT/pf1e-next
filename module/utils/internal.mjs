@@ -362,6 +362,7 @@ export function parseAndFormatResistanceEntry(entry, resistanceType) {
       return typeInfo?.shortName || typeInfo?.name || typeInfo;
     }),
     resistanceType,
+    entry.operator,
   );
 }
 
@@ -372,14 +373,16 @@ export function parseAndFormatResistanceEntry(entry, resistanceType) {
  * @param {number} amount   - The amount of resistance or reduction.
  * @param {string[]} types  - The types of damage or energy resistance.
  * @param {string} resistanceType - The type of resistance (e.g., "dr" or "er").
+ * @param {"or" | "and"} [operator="or"] - Logical operator joining multiple DR bypass types.
  * @returns {string}              - Formatted resistance entry string.
  */
-export function formatResistanceEntry(amount, types, resistanceType = "dr") {
+export function formatResistanceEntry(amount, types, resistanceType = "dr", operator = "or") {
   const dash = "–"; // en dash
   let label = dash;
 
   if (types?.length) {
-    label = pf1.utils.i18n.join(types, "d", false);
+    const joinType = operator === "and" ? "c" : "d";
+    label = pf1.utils.i18n.join(types, joinType, false);
   }
 
   return resistanceType === "dr" ? `${amount}/${label}` : `${label} ${amount}`;

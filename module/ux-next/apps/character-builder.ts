@@ -1421,6 +1421,49 @@ export const BUILDER_CLASSES: readonly BuilderClassDefinition[] = Object.freeze(
       bf("slayer", "quarry", "Quarry", 11),
     ]),
   }),
+  Object.freeze({
+    tag: "vigilante",
+    name: "Vigilante",
+    hd: 8,
+    babRate: "med",
+    goodSaves: Object.freeze({ fort: false, ref: true, will: true }),
+    skillsPerLevel: 6,
+    classSkills: Object.freeze([
+      "Acrobatics",
+      "Appraise",
+      "Bluff",
+      "Climb",
+      "Craft",
+      "Diplomacy",
+      "Disable Device",
+      "Disguise",
+      "Escape Artist",
+      "Intimidate",
+      "Knowledge (dungeoneering)",
+      "Knowledge (engineering)",
+      "Knowledge (local)",
+      "Perception",
+      "Perform",
+      "Profession",
+      "Ride",
+      "Sense Motive",
+      "Sleight of Hand",
+      "Stealth",
+      "Survival",
+      "Swim",
+      "Use Magic Device",
+    ]),
+    defaultRole: "frontliner",
+    spellcasting: null,
+    baseFeatures: Object.freeze([
+      bf("vigilante", "dual_identity", "Dual Identity", 1),
+      bf("vigilante", "seamless_guise", "Seamless Guise", 1),
+      bf("vigilante", "social_talent", "Social Talent", 1),
+      bf("vigilante", "vigilante_specialization", "Vigilante Specialization", 1),
+      bf("vigilante", "vigilante_talent", "Vigilante Talent", 2),
+      bf("vigilante", "unshakable", "Unshakable", 3),
+    ]),
+  }),
 ]);
 
 export const BUILDER_SKILLS: readonly BuilderSkillDefinition[] = Object.freeze([
@@ -4793,7 +4836,9 @@ export function createCharacterBuilderState(
     alignment: input.alignment ?? "N",
     raceId: race.id,
     racialAbilityBonus:
-      race.flexibleBonusCount > 0 ? (input.racialAbilityBonus ?? "str") : null,
+      race.flexibleBonusCount > 0
+        ? (input.racialAbilityBonus === undefined ? "str" : input.racialAbilityBonus)
+        : null,
     selectedAlternateRacialTraitIds: [...(input.selectedAlternateRacialTraitIds ?? [])],
     selectedCharacterTraitIds: [...(input.selectedCharacterTraitIds ?? [])],
     drawbackCount:
