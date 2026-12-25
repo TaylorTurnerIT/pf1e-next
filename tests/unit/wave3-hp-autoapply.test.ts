@@ -1488,16 +1488,24 @@ describe("Wave 3B — HP/Death State Machine, Regeneration, Nonlethal, Stabilize
           listeners.get("damageType:change")?.({ target: { value: "fire" } });
 
           const updatedCtx = await popover._prepareContext();
-          // 20 fire vs Incorporeal Ghost halves to 10 (HP 45 -> 35, NOT unmitigated 45 -> 25!)
-          expect(updatedCtx.preview.after.hp).toBe(35);
-          expect(updatedCtx.preview.effectiveAmount).toBe(10);
+          // Bestiary p. 301 RAW (Wave 3A+3B): non-magical fire vs Incorporeal Ghost deals 0 (HP 45 -> 45, NOT unmitigated 25!)
+          expect(updatedCtx.preview.after.hp).toBe(45);
+          expect(updatedCtx.preview.effectiveAmount).toBe(0);
 
-          // Apply and verify audit card matches actual post-apply HP (45 -> 35, NOT stale 45 -> 25!)
+          // Apply and verify audit card matches actual post-apply HP (45 -> 45, NOT stale 45 -> 25!)
           await AltHpAdjustPopoverPF.DEFAULT_OPTIONS.actions.apply.call(popover);
-          expect(ghost.system.attributes.hp.value).toBe(35);
+          expect(ghost.system.attributes.hp.value).toBe(45);
           expect(createdCards).toHaveLength(1);
-          expect(createdCards[0]!.content).toContain("45/45 → 35/45");
+          expect(createdCards[0]!.content).toContain("45/45 → 45/45");
           expect(createdCards[0]!.content).not.toContain("25/45");
+
+          // Force damage vs Incorporeal Ghost deals full 100% (20 -> HP 45 -> 25) in both preview and apply
+          listeners.get("damageType:change")?.({ target: { value: "force" } });
+          const forceCtx = await popover._prepareContext();
+          expect(forceCtx.preview.after.hp).toBe(25);
+          expect(forceCtx.preview.effectiveAmount).toBe(20);
+          await AltHpAdjustPopoverPF.DEFAULT_OPTIONS.actions.apply.call(popover);
+          expect(ghost.system.attributes.hp.value).toBe(25);
         });
       } finally {
         (globalThis as Record<string, unknown>).ChatMessage = origChatMessage;

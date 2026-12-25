@@ -2302,7 +2302,22 @@ export class ActorPF extends foundry.documents.Actor {
         ...(extracted.creatureTypes?.includes("undead") ? { isUndead: true } : {}),
         ...(extracted.creatureTypes?.length > 0 ? { creatureTypes: extracted.creatureTypes } : {}),
         ...(extracted.swarmSize ? { swarmSize: extracted.swarmSize } : {}),
-        ...(extracted.regeneration ? { regeneration: extracted.regeneration } : {}),
+        ...(extracted.regeneration
+          ? { regeneration: extracted.regeneration }
+          : (() => {
+              const flagRegen = this.flags?.["pf1-next"]?.regeneration;
+              const flagList = [
+                ...(Array.isArray(flagRegen?.suppressedByDamageTypes) ? flagRegen.suppressedByDamageTypes : []),
+                ...(Array.isArray(flagRegen?.suppressedBy) ? flagRegen.suppressedBy : []),
+              ].map((t) => String(t ?? "").trim()).filter(Boolean);
+              if (flagList.length === 0) return {};
+              return {
+                regeneration: {
+                  amount: Math.max(1, Math.floor(Number(flagRegen?.amount ?? 1) || 1)),
+                  suppressedBy: flagList,
+                },
+              };
+            })()),
         ...(extracted.saveFeatures ? { saveFeatures: extracted.saveFeatures } : {}),
       },
       normalized,
@@ -3565,6 +3580,17 @@ export class ActorPF extends foundry.documents.Actor {
     // Checked against `postDefenseLethalDamage > 0` so Temp HP absorption / Wounds & Vigor do NOT mask valid suppression!
     let regenSuppressedThisHit = false;
     if (postDefenseLethalDamage > 0 && !effectiveAsNonlethal) {
+      const normalizeBypassToken = (raw) => {
+        const kebab = String(raw ?? "")
+          .trim()
+          .replaceAll(/([a-z])([A-Z])/g, "$1-$2")
+          .toLowerCase()
+          .replaceAll(/[\s_]+/g, "-");
+        if (kebab === "alchemical-silver" || kebab === "silvered") return "silver";
+        if (kebab === "electric") return "electricity";
+        if (kebab === "coldiron") return "cold-iron";
+        return kebab;
+      };
       const existingSupTurns = Math.max(
         0,
         Math.floor(Number(this.flags?.["pf1-next"]?.regenSuppressed?.turnsRemaining ?? 0) || 0),
@@ -3573,7 +3599,7 @@ export class ActorPF extends foundry.documents.Actor {
         const byList = Array.isArray(options.defenseBreakdown.regenerationSuppressedBy)
           ? options.defenseBreakdown.regenerationSuppressedBy.filter(Boolean)
           : [];
-        const matchedType = String(byList[0] ?? "damage");
+        const matchedType = normalizeBypassToken(byList[0] ?? "damage") || "damage";
         updateData["flags.pf1-next.regenSuppressed"] = {
           suppressedBy: matchedType,
           turnsRemaining: Math.max(existingSupTurns, 1),
@@ -3591,17 +3617,6 @@ export class ActorPF extends foundry.documents.Actor {
           "good", "evil", "lawful", "chaotic",
           "bludgeoning", "piercing", "slashing", "ghost-touch",
         ]);
-        const normalizeBypassToken = (raw) => {
-          const kebab = String(raw ?? "")
-            .trim()
-            .replaceAll(/([a-z])([A-Z])/g, "$1-$2")
-            .toLowerCase()
-            .replaceAll(/[\s_]+/g, "-");
-          if (kebab === "alchemical-silver" || kebab === "silvered") return "silver";
-          if (kebab === "electric") return "electricity";
-          if (kebab === "coldiron") return "cold-iron";
-          return kebab;
-        };
         const rawRegen = String(this.system?.traits?.regen ?? "").trim();
         const explicitRegen = this.flags?.["pf1-next"]?.regeneration;
         // Each alternative in `suppressClauses` is an array of required tokens (AND within clause, OR across clauses).
