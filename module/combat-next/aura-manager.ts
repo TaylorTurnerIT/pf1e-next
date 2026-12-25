@@ -100,11 +100,42 @@ export interface LineOfEffectBlocker {
   readonly maxElevationFt?: number;
 }
 
+export interface PlacedAuraOrigin {
+  /** Grid X coordinate (in squares) of the placed area effect origin. */
+  readonly x: number;
+  /** Grid Y coordinate (in squares) of the placed area effect origin. */
+  readonly y: number;
+  /** Vertical elevation in feet (defaults to `0`). */
+  readonly elevationFt?: number;
+  /** Foundry v14 scene level ID (placed zones on distinct levels never affect tokens on other levels). */
+  readonly levelId?: string | null;
+  /** Disposition of the placed zone's owner (`"friendly"`, `"hostile"`, `"neutral"`, `"secret"`). */
+  readonly disposition?: TokenDisposition;
+  /** Optional explicit faction/team identifier for ally/enemy filtering. */
+  readonly faction?: string;
+  /** Facing angle in degrees for placed directional cones (`0` = East/+X, `90` = South/+Y). */
+  readonly facingDeg?: number;
+  /** Optional footprint width in grid squares (defaults to `1`). */
+  readonly footprintSquares?: number;
+  /** Optional footprint height in grid squares (defaults to `footprintSquares ?? 1`). */
+  readonly footprintHeightSquares?: number;
+  /** True when the placed zone is hidden/secret to players. */
+  readonly hidden?: boolean;
+  /** When `disposition === "secret"`, whether this hidden zone is hostile to friendly PCs. */
+  readonly secretHostile?: boolean;
+  /** Optional human-readable label for the placed zone origin. */
+  readonly name?: string;
+  /** Optional exact canvas pixel origin for Foundry wall Line-of-Effect collision checks. */
+  readonly originPx?: { readonly x: number; readonly y: number };
+}
+
 export interface SpatialAuraSource {
   /** Unique instance ID for this active aura on the canvas. */
   readonly id: string;
-  /** Emitter token ID. */
+  /** Emitter token ID (or synthetic `region:<id>` ID for stationary placed canvas zones). */
   readonly emitterTokenId: string;
+  /** Optional stationary origin coordinates for a placed canvas zone/Region not attached to a token. */
+  readonly originOverride?: PlacedAuraOrigin;
   /** Declarative `Aura` Rule Element backing this spatial emanation. */
   readonly rule: AuraRule;
   /** Ability/effect category (`"Su"`, `"Sp"`, `"spell"`, `"Ex"`, `"magic-item"`, `"mundane"`). */
@@ -1185,6 +1216,1135 @@ export function createAntimagicField(
   };
 }
 
+/* -------------------------------------------------------------------------- */
+/*  Expanded Keyword-Audited Canonical Toggleable Auras & Placed Zones        */
+/* -------------------------------------------------------------------------- */
+
+const ACG = (page: number): RuleCitation => createRuleCitation("Advanced Class Guide", { page });
+const ISWG = (page: number): RuleCitation => createRuleCitation("Inner Sea World Guide", { page });
+
+export function createBardicInspireGreatness(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number } = {},
+): SpatialAuraSource {
+  const radiusFt = options.radiusFt ?? 30;
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:bard-inspire-greatness:${emitterTokenId}`,
+    label: "Bardic Performance: Inspire Greatness",
+    sourceTag: "class:bard:inspire-greatness",
+    specificityTier: SpecificityTier.CLASS_FEATURE,
+    slug: "bard-inspire-greatness",
+    radiusFt,
+    shape: "emanation",
+    affects: "self-and-allies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    powerType: "Su",
+    citation: CRB(38),
+    effects: [
+      {
+        inlineRules: [
+          {
+            key: "FlatModifier",
+            id: "aura:bard-inspire-greatness:atk",
+            label: "Inspire Greatness (+2 Competence Attack)",
+            sourceTag: "class:bard:inspire-greatness",
+            selector: "attack",
+            value: 2,
+            bonusType: "competence",
+            citation: CRB(38),
+          },
+          {
+            key: "FlatModifier",
+            id: "aura:bard-inspire-greatness:fort",
+            label: "Inspire Greatness (+1 Competence Fortitude)",
+            sourceTag: "class:bard:inspire-greatness",
+            selector: "fort",
+            value: 1,
+            bonusType: "competence",
+            citation: CRB(38),
+          },
+        ],
+      },
+    ],
+  };
+  return {
+    id: rule.id!,
+    emitterTokenId,
+    rule,
+    powerType: "Su",
+    mindAffecting: true,
+    requiresAudible: true,
+    requiresVisual: true,
+  };
+}
+
+export function createBardicInspireHeroics(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number } = {},
+): SpatialAuraSource {
+  const radiusFt = options.radiusFt ?? 30;
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:bard-inspire-heroics:${emitterTokenId}`,
+    label: "Bardic Performance: Inspire Heroics",
+    sourceTag: "class:bard:inspire-heroics",
+    specificityTier: SpecificityTier.CLASS_FEATURE,
+    slug: "bard-inspire-heroics",
+    radiusFt,
+    shape: "emanation",
+    affects: "self-and-allies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    powerType: "Su",
+    citation: CRB(38),
+    effects: [
+      {
+        inlineRules: [
+          {
+            key: "FlatModifier",
+            id: "aura:bard-inspire-heroics:saves",
+            label: "Inspire Heroics (+4 Morale Saves)",
+            sourceTag: "class:bard:inspire-heroics",
+            selector: "all-saves",
+            value: 4,
+            bonusType: "morale",
+            citation: CRB(38),
+          },
+          {
+            key: "FlatModifier",
+            id: "aura:bard-inspire-heroics:ac",
+            label: "Inspire Heroics (+4 Dodge AC)",
+            sourceTag: "class:bard:inspire-heroics",
+            selector: "ac",
+            value: 4,
+            bonusType: "dodge",
+            citation: CRB(38),
+          },
+        ],
+      },
+    ],
+  };
+  return {
+    id: rule.id!,
+    emitterTokenId,
+    rule,
+    powerType: "Su",
+    mindAffecting: true,
+    requiresAudible: true,
+    requiresVisual: true,
+  };
+}
+
+export function createSkaldInspiredRage(
+  emitterTokenId: string,
+  skaldLevel = 1,
+  options: { readonly id?: string; readonly radiusFt?: number } = {},
+): SpatialAuraSource {
+  const lvl = Math.max(1, Math.floor(Number.isFinite(skaldLevel) ? skaldLevel : 1));
+  const strConBonus = lvl >= 16 ? 6 : lvl >= 8 ? 4 : 2;
+  const willBonus = lvl >= 16 ? 3 : lvl >= 8 ? 2 : 1;
+  const radiusFt = options.radiusFt ?? 30;
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:skald-inspired-rage:${emitterTokenId}`,
+    label: `Inspired Rage (+${strConBonus} Str/Con, +${willBonus} Will, -1 AC)`,
+    sourceTag: "class:skald:inspired-rage",
+    specificityTier: SpecificityTier.CLASS_FEATURE,
+    slug: "skald-inspired-rage",
+    radiusFt,
+    shape: "emanation",
+    affects: "self-and-allies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    powerType: "Su",
+    citation: ACG(50),
+    effects: [
+      {
+        inlineRules: [
+          {
+            key: "FlatModifier",
+            id: "aura:skald-inspired-rage:str-con",
+            label: `Inspired Rage (+${strConBonus} Morale Str & Con)`,
+            sourceTag: "class:skald:inspired-rage",
+            selector: ["str", "con"],
+            value: strConBonus,
+            bonusType: "morale",
+            citation: ACG(50),
+          },
+          {
+            key: "FlatModifier",
+            id: "aura:skald-inspired-rage:will",
+            label: `Inspired Rage (+${willBonus} Morale Will)`,
+            sourceTag: "class:skald:inspired-rage",
+            selector: "will",
+            value: willBonus,
+            bonusType: "morale",
+            citation: ACG(50),
+          },
+          {
+            key: "FlatModifier",
+            id: "aura:skald-inspired-rage:ac",
+            label: "Inspired Rage (-1 AC)",
+            sourceTag: "class:skald:inspired-rage",
+            selector: "ac",
+            value: -1,
+            bonusType: "penalty",
+            citation: ACG(50),
+          },
+        ],
+      },
+    ],
+  };
+  return {
+    id: rule.id!,
+    emitterTokenId,
+    rule,
+    powerType: "Su",
+    mindAffecting: true,
+    requiresAudible: true,
+  };
+}
+
+export function createCavalierBanner(
+  emitterTokenId: string,
+  classLevel = 5,
+  options: { readonly id?: string; readonly radiusFt?: number; readonly greaterBanner?: boolean } = {},
+): SpatialAuraSource {
+  const lvl = Math.max(1, Math.floor(Number.isFinite(classLevel) ? classLevel : 5));
+  const step = Math.max(0, Math.floor((lvl - 5) / 5));
+  const fearBonus = 2 + step;
+  const chargeAtkBonus = 1 + step;
+  const radiusFt = options.radiusFt ?? 60;
+  const charmBonus = options.greaterBanner ? fearBonus : 0;
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:cavalier-banner:${emitterTokenId}`,
+    label: `Banner (+${fearBonus} vs Fear, +${chargeAtkBonus} Charge)`,
+    sourceTag: "class:cavalier:banner",
+    specificityTier: SpecificityTier.CLASS_FEATURE,
+    slug: "cavalier-banner",
+    radiusFt,
+    shape: "emanation",
+    affects: "self-and-allies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    powerType: "Ex",
+    citation: APG(33),
+    effects: [
+      {
+        inlineRules: [
+          {
+            key: "FlatModifier",
+            id: "aura:cavalier-banner:fear",
+            label: `Banner (+${fearBonus} Morale vs Fear${charmBonus > 0 ? "/Charm" : ""})`,
+            sourceTag: "class:cavalier:banner",
+            selector: "all-saves",
+            value: fearBonus,
+            bonusType: "morale",
+            predicate: charmBonus > 0
+              ? [{ or: ["save:against:fear", "save:against:charm", "save:against:compulsion"] }]
+              : ["save:against:fear"],
+            deferred: true,
+            citation: APG(33),
+          },
+          {
+            key: "FlatModifier",
+            id: "aura:cavalier-banner:charge-atk",
+            label: `Banner (+${chargeAtkBonus} Morale Charge Attack)`,
+            sourceTag: "class:cavalier:banner",
+            selector: "attack",
+            value: chargeAtkBonus,
+            bonusType: "morale",
+            predicate: ["action:charge"],
+            deferred: true,
+            citation: APG(33),
+          },
+        ],
+      },
+    ],
+  };
+  return {
+    id: rule.id!,
+    emitterTokenId,
+    rule,
+    powerType: "Ex",
+    requiresVisual: true,
+  };
+}
+
+export function createFlagbearerAura(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number; readonly bonus?: number } = {},
+): SpatialAuraSource {
+  // ISWG p. 285: +1 morale (+2 with Banner of the Ancient Kings) on attack, weapon damage, and saves vs fear/charm.
+  const bonus = Math.max(1, Math.floor(Number.isFinite(options.bonus) ? Number(options.bonus) : 1));
+  const radiusFt = options.radiusFt ?? 30;
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:feat-flagbearer:${emitterTokenId}`,
+    label: `Flagbearer (+${bonus} Morale)`,
+    sourceTag: "feat:flagbearer",
+    specificityTier: SpecificityTier.CLASS_FEATURE,
+    slug: "flagbearer",
+    radiusFt,
+    shape: "emanation",
+    affects: "self-and-allies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    powerType: "Ex",
+    citation: ISWG(285),
+    effects: [
+      {
+        inlineRules: [
+          {
+            key: "FlatModifier",
+            id: "aura:feat-flagbearer:atk-dmg",
+            label: `Flagbearer (+${bonus} Morale Attack & Weapon Damage)`,
+            sourceTag: "feat:flagbearer",
+            selector: ["attack", "weapon-damage"],
+            value: bonus,
+            bonusType: "morale",
+            citation: ISWG(285),
+          },
+          {
+            key: "FlatModifier",
+            id: "aura:feat-flagbearer:saves",
+            label: `Flagbearer (+${bonus} Morale vs Charm/Fear)`,
+            sourceTag: "feat:flagbearer",
+            selector: "all-saves",
+            value: bonus,
+            bonusType: "morale",
+            predicate: [{ or: ["save:against:charm", "save:against:fear"] }],
+            deferred: true,
+            citation: ISWG(285),
+          },
+        ],
+      },
+    ],
+  };
+  return {
+    id: rule.id!,
+    emitterTokenId,
+    rule,
+    powerType: "Ex",
+    requiresVisual: true,
+  };
+}
+
+export function createAntipaladinAuraOfDespair(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number } = {},
+): SpatialAuraSource {
+  const radiusFt = options.radiusFt ?? 10;
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:antipaladin-despair:${emitterTokenId}`,
+    label: "Aura of Despair (-2 Saves)",
+    sourceTag: "class:antipaladin:aura-of-despair",
+    specificityTier: SpecificityTier.CLASS_FEATURE,
+    slug: "antipaladin-aura-of-despair",
+    radiusFt,
+    shape: "emanation",
+    affects: "enemies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    powerType: "Su",
+    citation: APG(119),
+    effects: [
+      {
+        inlineRules: [
+          {
+            key: "FlatModifier",
+            id: "aura:antipaladin-despair:saves",
+            label: "Aura of Despair (-2 Saves)",
+            sourceTag: "class:antipaladin:aura-of-despair",
+            selector: "all-saves",
+            value: -2,
+            bonusType: "penalty",
+            citation: APG(119),
+          },
+        ],
+      },
+    ],
+  };
+  return {
+    id: rule.id!,
+    emitterTokenId,
+    rule,
+    powerType: "Su",
+  };
+}
+
+export function createDestructiveAura(
+  emitterTokenId: string,
+  classLevel = 8,
+  options: { readonly id?: string; readonly radiusFt?: number } = {},
+): SpatialAuraSource {
+  const dmgBonus = Math.max(1, Math.floor((Number.isFinite(classLevel) ? classLevel : 8) / 2));
+  const radiusFt = options.radiusFt ?? 30;
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:domain-destructive:${emitterTokenId}`,
+    label: `Destructive Aura (+${dmgBonus} Melee Damage)`,
+    sourceTag: "domain:destruction:destructive-aura",
+    specificityTier: SpecificityTier.CLASS_FEATURE,
+    slug: "destructive-aura",
+    radiusFt,
+    shape: "emanation",
+    affects: "self-and-allies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    powerType: "Su",
+    citation: CRB(43),
+    effects: [
+      {
+        inlineRules: [
+          {
+            key: "FlatModifier",
+            id: "aura:domain-destructive:melee-dmg",
+            label: `Destructive Aura (+${dmgBonus} Morale Melee Damage)`,
+            sourceTag: "domain:destruction:destructive-aura",
+            selector: "melee-damage",
+            value: dmgBonus,
+            bonusType: "morale",
+            citation: CRB(43),
+          },
+        ],
+      },
+    ],
+  };
+  return { id: rule.id!, emitterTokenId, rule, powerType: "Su" };
+}
+
+export function createDeflectionAura(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number } = {},
+): SpatialAuraSource {
+  const radiusFt = options.radiusFt ?? 20;
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:subdomain-deflection:${emitterTokenId}`,
+    label: "Deflection Aura (+2 Deflection AC/CMD)",
+    sourceTag: "subdomain:defense:deflection-aura",
+    specificityTier: SpecificityTier.CLASS_FEATURE,
+    slug: "deflection-aura",
+    radiusFt,
+    shape: "emanation",
+    affects: "self-and-allies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    powerType: "Su",
+    citation: APG(89),
+    effects: [
+      {
+        inlineRules: [
+          {
+            key: "FlatModifier",
+            id: "aura:subdomain-deflection:ac",
+            label: "Deflection Aura (+2 Deflection AC)",
+            sourceTag: "subdomain:defense:deflection-aura",
+            selector: "ac",
+            value: 2,
+            bonusType: "deflection",
+            citation: APG(89),
+          },
+        ],
+      },
+    ],
+  };
+  return { id: rule.id!, emitterTokenId, rule, powerType: "Su" };
+}
+
+export function createAuraOfProtection(
+  emitterTokenId: string,
+  classLevel = 8,
+  options: { readonly id?: string; readonly radiusFt?: number } = {},
+): SpatialAuraSource {
+  const lvl = Math.max(1, Math.floor(Number.isFinite(classLevel) ? classLevel : 8));
+  const deflection = 1 + Math.floor(Math.max(0, lvl - 8) / 4);
+  const radiusFt = options.radiusFt ?? 30;
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:domain-protection:${emitterTokenId}`,
+    label: `Aura of Protection (+${deflection} Deflection AC)`,
+    sourceTag: "domain:protection:aura-of-protection",
+    specificityTier: SpecificityTier.CLASS_FEATURE,
+    slug: "aura-of-protection",
+    radiusFt,
+    shape: "emanation",
+    affects: "self-and-allies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    powerType: "Su",
+    citation: CRB(46),
+    effects: [
+      {
+        inlineRules: [
+          {
+            key: "FlatModifier",
+            id: "aura:domain-protection:ac",
+            label: `Aura of Protection (+${deflection} Deflection AC)`,
+            sourceTag: "domain:protection:aura-of-protection",
+            selector: "ac",
+            value: deflection,
+            bonusType: "deflection",
+            citation: CRB(46),
+          },
+        ],
+      },
+    ],
+  };
+  return { id: rule.id!, emitterTokenId, rule, powerType: "Su" };
+}
+
+export function createAuraOfHeroism(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number } = {},
+): SpatialAuraSource {
+  const radiusFt = options.radiusFt ?? 30;
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:subdomain-heroism:${emitterTokenId}`,
+    label: "Aura of Heroism (+2 Morale Attack/Saves/Skills)",
+    sourceTag: "subdomain:heroism:aura-of-heroism",
+    specificityTier: SpecificityTier.CLASS_FEATURE,
+    slug: "aura-of-heroism",
+    radiusFt,
+    shape: "emanation",
+    affects: "self-and-allies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    powerType: "Su",
+    citation: APG(91),
+    effects: [
+      {
+        inlineRules: [
+          {
+            key: "FlatModifier",
+            id: "aura:subdomain-heroism:bonuses",
+            label: "Aura of Heroism (+2 Morale Attack/Saves/Skills)",
+            sourceTag: "subdomain:heroism:aura-of-heroism",
+            selector: ["attack", "all-saves", "all-skills"],
+            value: 2,
+            bonusType: "morale",
+            citation: APG(91),
+          },
+        ],
+      },
+    ],
+  };
+  return { id: rule.id!, emitterTokenId, rule, powerType: "Su" };
+}
+
+export function createAuraOfMenace(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number; readonly saveDc?: number } = {},
+): SpatialAuraSource {
+  const radiusFt = options.radiusFt ?? 20;
+  const dc = Math.max(10, Math.floor(Number.isFinite(options.saveDc) ? Number(options.saveDc) : 15));
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:menace:${emitterTokenId}`,
+    label: `Aura of Menace (Will DC ${dc})`,
+    sourceTag: "aura:menace",
+    specificityTier: SpecificityTier.CLASS_FEATURE,
+    slug: "aura-of-menace",
+    radiusFt,
+    shape: "emanation",
+    affects: "enemies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    powerType: "Su",
+    citation: APG(87),
+    effects: [
+      {
+        save: { type: "will", dc: String(dc), immuneOnSuccessHours: 24 },
+        inlineRules: [
+          {
+            key: "FlatModifier",
+            id: "aura:menace:penalty",
+            label: "Aura of Menace (-2 Attack/AC/Saves)",
+            sourceTag: "aura:menace",
+            selector: ["attack", "ac", "all-saves"],
+            value: -2,
+            bonusType: "penalty",
+            citation: APG(87),
+          },
+        ],
+      },
+    ],
+  };
+  return { id: rule.id!, emitterTokenId, rule, powerType: "Su" };
+}
+
+export function createProtectiveWardAura(
+  emitterTokenId: string,
+  wizardLevel = 1,
+  options: { readonly id?: string; readonly radiusFt?: number } = {},
+): SpatialAuraSource {
+  const lvl = Math.max(1, Math.floor(Number.isFinite(wizardLevel) ? wizardLevel : 1));
+  const deflection = 1 + Math.floor(lvl / 5);
+  const radiusFt = options.radiusFt ?? 10;
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:wizard-protective-ward:${emitterTokenId}`,
+    label: `Protective Ward (+${deflection} Deflection AC)`,
+    sourceTag: "class:wizard:protective-ward",
+    specificityTier: SpecificityTier.CLASS_FEATURE,
+    slug: "protective-ward",
+    radiusFt,
+    shape: "emanation",
+    affects: "self-and-allies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    powerType: "Su",
+    citation: CRB(80),
+    effects: [
+      {
+        inlineRules: [
+          {
+            key: "FlatModifier",
+            id: "aura:wizard-protective-ward:ac",
+            label: `Protective Ward (+${deflection} Deflection AC)`,
+            sourceTag: "class:wizard:protective-ward",
+            selector: "ac",
+            value: deflection,
+            bonusType: "deflection",
+            citation: CRB(80),
+          },
+        ],
+      },
+    ],
+  };
+  return { id: rule.id!, emitterTokenId, rule, powerType: "Su" };
+}
+
+export function createDraconicMaliceAura(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number } = {},
+): SpatialAuraSource {
+  const radiusFt = options.radiusFt ?? 10;
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:spell-draconic-malice:${emitterTokenId}`,
+    label: "Draconic Malice (Strips Fear Immunity)",
+    sourceTag: "spell:draconic-malice",
+    specificityTier: SpecificityTier.EXPLICIT_PROHIBITION_OR_ERRATA,
+    slug: "draconic-malice",
+    radiusFt,
+    shape: "emanation",
+    affects: "enemies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    powerType: "spell",
+    effects: [],
+  };
+  return {
+    id: rule.id!,
+    emitterTokenId,
+    rule,
+    powerType: "spell",
+    stripsImmunities: ["fear"],
+  };
+}
+
+export function createHolyOrUnholyAura(
+  emitterTokenId: string,
+  alignment: "holy" | "unholy",
+  options: { readonly id?: string; readonly radiusFt?: number } = {},
+): SpatialAuraSource {
+  const radiusFt = options.radiusFt ?? 20;
+  const label = alignment === "holy" ? "Holy Aura" : "Unholy Aura";
+  const slug = alignment === "holy" ? "holy-aura" : "unholy-aura";
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:spell-${slug}:${emitterTokenId}`,
+    label: `${label} (+4 Deflection AC, +4 Resistance Saves)`,
+    sourceTag: `spell:${slug}`,
+    specificityTier: SpecificityTier.FEAT_OR_SPELL_EXCEPTION,
+    slug,
+    radiusFt,
+    shape: "emanation",
+    affects: "self-and-allies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    powerType: "spell",
+    citation: CRB(296),
+    effects: [
+      {
+        inlineRules: [
+          {
+            key: "FlatModifier",
+            id: `aura:spell-${slug}:ac`,
+            label: `${label} (+4 Deflection AC)`,
+            sourceTag: `spell:${slug}`,
+            selector: "ac",
+            value: 4,
+            bonusType: "deflection",
+            citation: CRB(296),
+          },
+          {
+            key: "FlatModifier",
+            id: `aura:spell-${slug}:saves`,
+            label: `${label} (+4 Resistance Saves)`,
+            sourceTag: `spell:${slug}`,
+            selector: "all-saves",
+            value: 4,
+            bonusType: "resistance",
+            citation: CRB(296),
+          },
+        ],
+      },
+    ],
+  };
+  return { id: rule.id!, emitterTokenId, rule, powerType: "spell" };
+}
+
+export function createBlessAura(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number } = {},
+): SpatialAuraSource {
+  const radiusFt = options.radiusFt ?? 50;
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:spell-bless:${emitterTokenId}`,
+    label: "Bless (+1 Morale Attack & Saves vs Fear)",
+    sourceTag: "spell:bless",
+    specificityTier: SpecificityTier.FEAT_OR_SPELL_EXCEPTION,
+    slug: "bless",
+    radiusFt,
+    shape: "emanation",
+    affects: "self-and-allies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    powerType: "spell",
+    citation: CRB(249),
+    effects: [
+      {
+        inlineRules: [
+          {
+            key: "FlatModifier",
+            id: "aura:spell-bless:atk",
+            label: "Bless (+1 Morale Attack)",
+            sourceTag: "spell:bless",
+            selector: "attack",
+            value: 1,
+            bonusType: "morale",
+            citation: CRB(249),
+          },
+          {
+            key: "FlatModifier",
+            id: "aura:spell-bless:fear",
+            label: "Bless (+1 Morale Saves vs Fear)",
+            sourceTag: "spell:bless",
+            selector: "all-saves",
+            value: 1,
+            bonusType: "morale",
+            predicate: ["save:against:fear"],
+            deferred: true,
+            citation: CRB(249),
+          },
+        ],
+      },
+    ],
+  };
+  return { id: rule.id!, emitterTokenId, rule, powerType: "spell" };
+}
+
+export function createPrayerAura(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number } = {},
+): SpatialAuraSource {
+  const radiusFt = options.radiusFt ?? 40;
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:spell-prayer:${emitterTokenId}`,
+    label: "Prayer (+1 Luck Attack/Damage/Saves/Skills)",
+    sourceTag: "spell:prayer",
+    specificityTier: SpecificityTier.FEAT_OR_SPELL_EXCEPTION,
+    slug: "prayer",
+    radiusFt,
+    shape: "emanation",
+    affects: "self-and-allies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    powerType: "spell",
+    citation: CRB(325),
+    effects: [
+      {
+        inlineRules: [
+          {
+            key: "FlatModifier",
+            id: "aura:spell-prayer:allies",
+            label: "Prayer (+1 Luck)",
+            sourceTag: "spell:prayer",
+            selector: ["attack", "weapon-damage", "all-saves", "all-skills"],
+            value: 1,
+            bonusType: "luck",
+            citation: CRB(325),
+          },
+        ],
+      },
+    ],
+  };
+  return { id: rule.id!, emitterTokenId, rule, powerType: "spell" };
+}
+
+export function createAuraOfDoom(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number; readonly saveDc?: number } = {},
+): SpatialAuraSource {
+  const radiusFt = options.radiusFt ?? 20;
+  const dc = Math.max(10, Math.floor(Number.isFinite(options.saveDc) ? Number(options.saveDc) : 16));
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:spell-aura-of-doom:${emitterTokenId}`,
+    label: `Aura of Doom (Will DC ${dc})`,
+    sourceTag: "spell:aura-of-doom",
+    specificityTier: SpecificityTier.FEAT_OR_SPELL_EXCEPTION,
+    slug: "aura-of-doom",
+    radiusFt,
+    shape: "emanation",
+    affects: "enemies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    powerType: "spell",
+    effects: [
+      {
+        save: { type: "will", dc: String(dc), immuneOnSuccessHours: 0 },
+      },
+    ],
+  };
+  return {
+    id: rule.id!,
+    emitterTokenId,
+    rule,
+    powerType: "spell",
+    appliedConditions: ["shaken"],
+    allowFearEscalation: false,
+    mindAffecting: true,
+  };
+}
+
+export type PlacedZonePresetId =
+  | "guarded-hearth"
+  | "consecrate"
+  | "desecrate"
+  | "silence"
+  | "fog-cloud"
+  | "obscuring-mist"
+  | "stinking-cloud"
+  | "deeper-darkness"
+  | "demoralize-zone";
+
+export const PLACED_ZONE_PRESET_IDS: readonly PlacedZonePresetId[] = Object.freeze([
+  "guarded-hearth",
+  "consecrate",
+  "desecrate",
+  "silence",
+  "fog-cloud",
+  "obscuring-mist",
+  "stinking-cloud",
+  "deeper-darkness",
+  "demoralize-zone",
+]);
+
+/**
+ * Builds a canonical stationary placed canvas zone from a preset ID discovered by keyword audit
+ * (`guarded-hearth`, `consecrate`, `desecrate`, `silence`, `fog-cloud`, `obscuring-mist`,
+ * `stinking-cloud`, `deeper-darkness`, `demoralize-zone`).
+ */
+export function createPlacedZoneAuraFromPreset(
+  presetId: PlacedZonePresetId,
+  options: {
+    readonly regionId: string;
+    readonly origin: PlacedAuraOrigin;
+    readonly radiusFt?: number;
+    readonly wisMod?: number;
+    readonly saveDc?: number;
+    readonly active?: boolean;
+  },
+): SpatialAuraSource {
+  switch (presetId) {
+    case "guarded-hearth": {
+      const bonus = Math.max(1, Math.floor(Number.isFinite(options.wisMod) ? Number(options.wisMod) : 3));
+      return createPlacedCanvasAura({
+        regionId: options.regionId,
+        slug: "guarded-hearth",
+        label: `Guarded Hearth (+${bonus} Competence Attack/Saves)`,
+        origin: { disposition: "friendly", ...options.origin },
+        radiusFt: options.radiusFt ?? 20,
+        affects: "self-and-allies",
+        powerType: "Su",
+        active: options.active,
+        inlineRules: [
+          {
+            key: "FlatModifier",
+            id: `placed:guarded-hearth:${options.regionId}`,
+            label: `Guarded Hearth (+${bonus} Competence Attack & Saves)`,
+            sourceTag: "domain:community:guarded-hearth",
+            selector: ["attack", "all-saves"],
+            value: bonus,
+            bonusType: "competence",
+            citation: CRB(42),
+          },
+        ],
+      });
+    }
+    case "consecrate":
+      return createPlacedCanvasAura({
+        regionId: options.regionId,
+        slug: "consecrate",
+        label: "Consecrate (20-ft. Sacred Zone)",
+        origin: options.origin,
+        radiusFt: options.radiusFt ?? 20,
+        affects: "all",
+        powerType: "spell",
+        active: options.active,
+        inlineRules: [
+          {
+            key: "FlatModifier",
+            id: `placed:consecrate:undead:${options.regionId}`,
+            label: "Consecrate (-1 Undead Attack/Damage/Saves)",
+            sourceTag: "spell:consecrate",
+            selector: ["attack", "weapon-damage", "all-saves"],
+            value: -1,
+            bonusType: "penalty",
+            predicate: ["self:type:undead"],
+            citation: CRB(258),
+          },
+        ],
+      });
+    case "desecrate":
+      return createPlacedCanvasAura({
+        regionId: options.regionId,
+        slug: "desecrate",
+        label: "Desecrate (20-ft. Profane Zone)",
+        origin: options.origin,
+        radiusFt: options.radiusFt ?? 20,
+        affects: "all",
+        powerType: "spell",
+        active: options.active,
+        inlineRules: [
+          {
+            key: "FlatModifier",
+            id: `placed:desecrate:undead:${options.regionId}`,
+            label: "Desecrate (+1 Profane Undead Attack/Damage/Saves)",
+            sourceTag: "spell:desecrate",
+            selector: ["attack", "weapon-damage", "all-saves"],
+            value: 1,
+            bonusType: "profane",
+            predicate: ["self:type:undead"],
+            citation: CRB(266),
+          },
+        ],
+      });
+    case "silence":
+      return createPlacedCanvasAura({
+        regionId: options.regionId,
+        slug: "silence",
+        label: "Silence (20-ft. Sound-Suppressing Zone)",
+        origin: options.origin,
+        radiusFt: options.radiusFt ?? 20,
+        affects: "all",
+        powerType: "spell",
+        active: options.active,
+        appliedConditions: ["deafened"],
+        inlineRules: [
+          {
+            key: "RollOption",
+            id: `placed:silence:opt:${options.regionId}`,
+            label: "Inside Silence Zone",
+            sourceTag: "spell:silence",
+            domain: "aura",
+            option: "self:zone:silenced",
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+            citation: CRB(343),
+          },
+        ],
+      });
+    case "fog-cloud":
+    case "obscuring-mist":
+      return createPlacedCanvasAura({
+        regionId: options.regionId,
+        slug: presetId,
+        label: presetId === "fog-cloud" ? "Fog Cloud (20-ft. Concealment)" : "Obscuring Mist (20-ft. Concealment)",
+        origin: options.origin,
+        radiusFt: options.radiusFt ?? 20,
+        affects: "all",
+        powerType: "spell",
+        active: options.active,
+        inlineRules: [
+          {
+            key: "RollOption",
+            id: `placed:${presetId}:opt:${options.regionId}`,
+            label: "Inside Fog Concealment",
+            sourceTag: `spell:${presetId}`,
+            domain: "aura",
+            option: "self:zone:fog-concealment",
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+            citation: CRB(285),
+          },
+        ],
+      });
+    case "stinking-cloud":
+      return createPlacedCanvasAura({
+        regionId: options.regionId,
+        slug: "stinking-cloud",
+        label: "Stinking Cloud (20-ft. Nauseating Fog)",
+        origin: options.origin,
+        radiusFt: options.radiusFt ?? 20,
+        affects: "all",
+        powerType: "spell",
+        active: options.active,
+        appliedConditions: ["nauseated"],
+        inlineRules: [
+          {
+            key: "RollOption",
+            id: `placed:stinking-cloud:opt:${options.regionId}`,
+            label: "Inside Stinking Cloud",
+            sourceTag: "spell:stinking-cloud",
+            domain: "aura",
+            option: "self:zone:fog-concealment",
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+            citation: CRB(349),
+          },
+        ],
+      });
+    case "deeper-darkness":
+      return createPlacedCanvasAura({
+        regionId: options.regionId,
+        slug: "deeper-darkness",
+        label: "Deeper Darkness (60-ft. Supernatural Darkness)",
+        origin: options.origin,
+        radiusFt: options.radiusFt ?? 60,
+        affects: "all",
+        powerType: "spell",
+        active: options.active,
+        inlineRules: [
+          {
+            key: "RollOption",
+            id: `placed:deeper-darkness:opt:${options.regionId}`,
+            label: "Inside Deeper Darkness",
+            sourceTag: "spell:deeper-darkness",
+            domain: "aura",
+            option: "self:zone:deeper-darkness",
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+            citation: CRB(265),
+          },
+        ],
+      });
+    case "demoralize-zone":
+      return createPlacedCanvasAura({
+        regionId: options.regionId,
+        slug: "demoralize-zone",
+        label: "Demoralize Zone (Shaken, Non-Escalating)",
+        origin: { disposition: "friendly", ...options.origin },
+        radiusFt: options.radiusFt ?? 30,
+        affects: "enemies",
+        powerType: "Ex",
+        active: options.active,
+        appliedConditions: ["shaken"],
+        allowFearEscalation: false,
+        mindAffecting: true,
+        requiresAudible: true,
+        requiresVisual: true,
+      });
+  }
+}
+
+/**
+ * Creates a stationary placed canvas aura/effect zone (e.g., placed area demoralize/fear zone,
+ * consecrated ground, fog/debuff zone, or custom `AuraRule` placed at grid coordinates without
+ * requiring an emitter token).
+ */
+export function createPlacedCanvasAura(options: {
+  readonly id?: string;
+  readonly regionId: string;
+  readonly slug: string;
+  readonly label: string;
+  readonly origin: PlacedAuraOrigin;
+  readonly radiusFt: number;
+  readonly shape?: "emanation" | "cone";
+  readonly affects?: AuraRule["affects"];
+  readonly requiresLineOfEffect?: boolean;
+  readonly suppressesMagic?: boolean;
+  readonly powerType?: AuraPowerType;
+  readonly inlineRules?: readonly PF1RuleElementSource[];
+  readonly appliedConditions?: readonly PF1ConditionId[];
+  readonly stripsImmunities?: readonly string[];
+  readonly grantedImmunities?: readonly string[];
+  readonly allowFearEscalation?: boolean;
+  readonly mindAffecting?: boolean;
+  readonly requiresAudible?: boolean;
+  readonly requiresVisual?: boolean;
+  readonly maxTargetHdExclusive?: number;
+  readonly coneAngleDeg?: number;
+  readonly showToPlayers?: boolean;
+  readonly visual?: AuraRule["visual"];
+  readonly active?: boolean;
+  readonly sourceTag?: string;
+}): SpatialAuraSource {
+  const emitterTokenId = `region:${options.regionId}`;
+  const slug = options.slug.trim().toLowerCase();
+  const radiusFt = Math.max(5, Math.floor(Number.isFinite(options.radiusFt) ? options.radiusFt : 10));
+  const powerType: AuraPowerType = options.powerType ?? (options.suppressesMagic ? "spell" : "Su");
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:placed:${slug}:${options.regionId}`,
+    label: options.label,
+    sourceTag: options.sourceTag ?? `placed-aura:${slug}`,
+    specificityTier: options.suppressesMagic
+      ? SpecificityTier.EXPLICIT_PROHIBITION_OR_ERRATA
+      : SpecificityTier.CLASS_FEATURE,
+    slug,
+    radiusFt,
+    shape: options.shape ?? "emanation",
+    affects: options.affects ?? "all",
+    requiresLineOfEffect: options.requiresLineOfEffect ?? true,
+    suppressesMagic: options.suppressesMagic ?? false,
+    powerType,
+    ...(options.visual !== undefined ? { visual: options.visual } : {}),
+    effects: options.inlineRules && options.inlineRules.length > 0
+      ? [{ inlineRules: [...options.inlineRules] }]
+      : [],
+  };
+
+  return {
+    id: rule.id!,
+    emitterTokenId,
+    originOverride: {
+      ...options.origin,
+      disposition: options.origin.disposition ?? "neutral",
+      name: options.origin.name ?? options.label,
+    },
+    rule,
+    powerType,
+    resolvedRadiusFt: radiusFt,
+    ...(options.appliedConditions !== undefined ? { appliedConditions: options.appliedConditions } : {}),
+    ...(options.stripsImmunities !== undefined ? { stripsImmunities: options.stripsImmunities } : {}),
+    ...(options.grantedImmunities !== undefined ? { grantedImmunities: options.grantedImmunities } : {}),
+    ...(options.allowFearEscalation !== undefined ? { allowFearEscalation: options.allowFearEscalation } : {}),
+    ...(options.mindAffecting !== undefined ? { mindAffecting: options.mindAffecting } : {}),
+    ...(options.requiresAudible !== undefined ? { requiresAudible: options.requiresAudible } : {}),
+    ...(options.requiresVisual !== undefined ? { requiresVisual: options.requiresVisual } : {}),
+    ...(options.maxTargetHdExclusive !== undefined ? { maxTargetHdExclusive: options.maxTargetHdExclusive } : {}),
+    ...(options.coneAngleDeg !== undefined ? { coneAngleDeg: options.coneAngleDeg } : {}),
+    ...(options.showToPlayers !== undefined ? { showToPlayers: options.showToPlayers } : {}),
+    ...(options.active !== undefined ? { active: options.active } : {}),
+  };
+}
+
 /**
  * Reference templates of all 8 canonical PF1e spatial auras (useful for schema validation & UI catalogs).
  */
@@ -1367,6 +2527,28 @@ export function evaluateSpatialAuras(
   const blockers = options.blockers ?? [];
   const activeSources = auras.filter((a) => a.active !== false && !a.rule.ignored);
 
+  const resolveEmitterToken = (aura: SpatialAuraSource): SpatialToken | null => {
+    const direct = tokenById.get(aura.emitterTokenId);
+    if (direct) return direct;
+    const ov = aura.originOverride;
+    if (!ov) return null;
+    return {
+      id: aura.emitterTokenId,
+      name: ov.name ?? aura.rule.label ?? aura.rule.slug,
+      x: ov.x,
+      y: ov.y,
+      elevationFt: ov.elevationFt ?? 0,
+      levelId: ov.levelId ?? null,
+      footprintSquares: ov.footprintSquares ?? 1,
+      footprintHeightSquares: ov.footprintHeightSquares ?? ov.footprintSquares ?? 1,
+      disposition: ov.disposition ?? "neutral",
+      ...(ov.faction !== undefined ? { faction: ov.faction } : {}),
+      ...(ov.hidden !== undefined ? { hidden: ov.hidden } : {}),
+      ...(ov.secretHostile !== undefined ? { secretHostile: ov.secretHostile } : {}),
+      ...(ov.facingDeg !== undefined ? { facingDeg: ov.facingDeg } : {}),
+    };
+  };
+
   const hasClearLoE = (
     emitter: SpatialToken,
     target: SpatialToken,
@@ -1388,6 +2570,7 @@ export function evaluateSpatialAuras(
   // Pass 1: Identify all tokens covered by an active Antimagic Field (`suppressesMagic === true`)
   const antimagicTokenIds = new Set<string>();
   const partialAmfTokenIds = new Set<string>();
+  const activeAmfFields: Array<{ readonly emitter: SpatialToken; readonly radiusFt: number; readonly amf: SpatialAuraSource }> = [];
   const amfSources = activeSources.filter((a) => a.rule.suppressesMagic === true);
   const nonAmfSources = activeSources.filter((a) => a.rule.suppressesMagic !== true);
 
@@ -1406,10 +2589,11 @@ export function evaluateSpatialAuras(
   }
 
   for (const amf of amfSources) {
-    const emitter = tokenById.get(amf.emitterTokenId);
+    const emitter = resolveEmitterToken(amf);
     if (!emitter) continue;
     const radiusFt = resolveAuraRadiusFt(amf);
     if (radiusFt <= 0) continue;
+    activeAmfFields.push({ emitter, radiusFt, amf });
 
     for (const target of tokens) {
       if (!areTokensOnSameLevel(emitter, target)) continue;
@@ -1462,13 +2646,18 @@ export function evaluateSpatialAuras(
 
   // Pass 2: Evaluate all non-AMF auras (suppressing magical auras inside AMF while leaving Ex/mundane intact)
   for (const aura of nonAmfSources) {
-    const emitter = tokenById.get(aura.emitterTokenId);
+    const emitter = resolveEmitterToken(aura);
     if (!emitter) continue;
     const radiusFt = resolveAuraRadiusFt(aura);
     if (radiusFt <= 0) continue;
 
     const magical = isSuppressedByAntimagic(aura.powerType);
-    const emitterInAmf = antimagicTokenIds.has(emitter.id);
+    const emitterInAmf = antimagicTokenIds.has(emitter.id)
+      || (!tokenById.has(emitter.id) && activeAmfFields.some(({ emitter: amfEmitter, radiusFt: amfRadius, amf }) => (
+        areTokensOnSameLevel(amfEmitter, emitter)
+        && measurePF1eDistanceFt(amfEmitter, emitter, gridFeetPerSquare) <= amfRadius
+        && hasClearLoE(amfEmitter, emitter, amf).clear
+      )));
 
     for (const target of tokens) {
       if (!areTokensOnSameLevel(emitter, target)) continue;
