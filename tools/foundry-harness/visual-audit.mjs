@@ -2044,6 +2044,20 @@ async function main() {
       checkNoVerticalScroll: true,
       requiredSelectors: [polySel],
     });
+
+    // Scene 15b: AltCharacterSheetPF Summary (Dark) while polymorphed — audits Combined Full Natural Attack routine contrast & wrapping
+    const polySheetSel = await openPcSheet("summary", "dark");
+    await record("15b-alt-sheet-natural-routine-dark", polySheetSel, "15b-alt-sheet-natural-routine-dark.png", {
+      theme: "dark",
+      requiredSelectors: [
+        polySheetSel,
+        `${polySheetSel} .pf1-next-combined-routine-bar`,
+        `${polySheetSel} .pf1-next-combined-routine-btn`,
+        `${polySheetSel} .pf1-next-combined-routine-label`,
+        `${polySheetSel} .pf1-next-combined-routine-preview`,
+      ],
+    });
+
     await gm.eval(async ({ pcId }) => {
       const app = foundry?.applications?.instances?.get?.(`pf1-next-polymorph-manager-${pcId}`);
       if (app?.revertCurrentForm) await app.revertCurrentForm().catch(() => {});
@@ -2417,7 +2431,7 @@ async function main() {
     s.diffFailureTotal = report.diffs.filter((d) => !d.passed).length;
     s.runtimeErrorTotal = report.consoleErrors.length + report.pageErrors.length;
     s.passed = (
-      s.scenesCaptured >= 27
+      s.scenesCaptured >= 28
       && s.surfacesFailed === 0
       && s.aaFailureCount === 0
       && s.horizontalOverflowTotal === 0
