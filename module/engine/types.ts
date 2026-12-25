@@ -399,7 +399,7 @@ export interface DamageDiceRule extends PF1RuleElementBase {
   key: "DamageDice";
   selector: string | string[];
   diceNumber?: number | FormulaString | BracketedValue<number>;
-  dieSize?: "d3" | "d4" | "d6" | "d8" | "d10" | "d12" | null;
+  dieSize?: "d2" | "d3" | "d4" | "d6" | "d8" | "d10" | "d12" | null;
   damageType: string;
   category: "weapon-base" | "precision" | "elemental" | "energy" | "bleed" | "vital-strike";
   multiplyOnCrit?: boolean;
@@ -467,7 +467,7 @@ export interface PolymorphFormRule extends PF1RuleElementBase {
     | "wild-shape";
   formName: string;
   targetSize: SizeKey;
-  abilityBonuses: Partial<Record<AbilityKey, { value: number; bonusType: "size" | "polymorph" }>>;
+  abilityBonuses: Partial<Record<AbilityKey, { value: number; bonusType: "size" }>>;
   naturalArmorBonus?: number;
   speeds?: Partial<Record<"land" | "fly" | "swim" | "climb" | "burrow", number>>;
   flyManeuverability?: "clumsy" | "poor" | "average" | "good" | "perfect";

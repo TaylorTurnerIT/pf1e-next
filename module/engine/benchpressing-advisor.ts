@@ -410,10 +410,20 @@ function round3(val: number): number {
 }
 
 /**
+ * Clamps any numeric level/CR to the valid CR 1..20 table bounds, guarding NaN/Infinity.
+ */
+function clampBenchmarkLevel(levelOrCr: number): number {
+  if (typeof levelOrCr !== "number" || !Number.isFinite(levelOrCr)) {
+    return 1;
+  }
+  return Math.max(1, Math.min(20, Math.round(levelOrCr)));
+}
+
+/**
  * Retrieves the empirical CR benchmark clamped to CR 1..20.
  */
 export function getEmpiricalCRBenchmark(levelOrCr: number): EmpiricalCRBenchmark {
-  const cr = Math.max(1, Math.min(20, Math.round(levelOrCr)));
+  const cr = clampBenchmarkLevel(levelOrCr);
   return EMPIRICAL_BENCHPRESSING_BY_CR[cr]!;
 }
 
@@ -519,7 +529,7 @@ export interface CharacterBenchpressingEvaluation {
 export function evaluateCharacterBenchpressing(
   input: CharacterBenchpressingInput,
 ): CharacterBenchpressingEvaluation {
-  const clampedCr = Math.max(1, Math.min(20, Math.trunc(input.level)));
+  const clampedCr = clampBenchmarkLevel(input.level);
   const crBench = EMPIRICAL_BENCHPRESSING_BY_CR[clampedCr]!;
   const t11 = TABLE_1_1_BY_CR[clampedCr]!;
   const role: BenchpressingRole =
@@ -686,7 +696,7 @@ export function evaluateCharacterBenchpressing(
   const standaloneRedCoreDefenses = presentDefenses.filter(
     (k) =>
       grades[k]!.grade === "RED" &&
-      grades[k]!.relevance === "DEFENSE_CORE" &&
+      (grades[k]!.relevance === "DEFENSE_CORE" || grades[k]!.relevance === "PRIMARY") &&
       !warnedAbandoned.has(k),
   );
 
@@ -707,7 +717,10 @@ export function evaluateCharacterBenchpressing(
 
   // 3-Regime Attrition Overlay (Short 6 rd / Normal 16 rd / Grueling Crawl 32 rd).
   let attritionOverlay: AttritionOverlay | null = null;
-  if (input.sustainablePeakRoundsPerDay !== undefined) {
+  if (
+    typeof input.sustainablePeakRoundsPerDay === "number" &&
+    Number.isFinite(input.sustainablePeakRoundsPerDay)
+  ) {
     const rds = Math.max(0, input.sustainablePeakRoundsPerDay);
     const shortDayCovered = rds >= 6;
     const normalDayCovered = rds >= 16;

@@ -89,6 +89,13 @@ const STATUS_TO_DENY_DEX_CAUSE: Readonly<Record<string, DenyDexCause>> = Object.
   stun: "stunned",
   unconscious: "unconscious",
   feinted: "feinted",
+  climbing: "other",
+  running: "other",
+  immobilized: "other",
+  bound: "other",
+  "tied-up": "other",
+  tied_up: "other",
+  tiedup: "other",
   dead: "other",
   other: "other",
 });
@@ -138,8 +145,11 @@ export function collectDenyDexCauses(input: CollectDenyDexCausesInput): Readonly
 
   if (input.extraCauses) {
     for (const rawCause of input.extraCauses) {
-      const normalized = normalizeDenyDexStatusId(rawCause);
-      if (normalized) causes.add(normalized);
+      if (typeof rawCause !== "string") continue;
+      const trimmed = rawCause.trim();
+      if (!trimmed) continue;
+      const normalized = normalizeDenyDexStatusId(trimmed);
+      causes.add(normalized ?? "other");
     }
   }
 
@@ -155,8 +165,22 @@ interface UncannyDodgeItemLike {
     readonly tag?: string;
     readonly disabled?: boolean;
     readonly active?: boolean;
+    readonly equipped?: boolean;
   };
 }
+
+const UNCANNY_DODGE_EXCLUDED_ITEM_TYPES = new Set<string>([
+  "skill",
+  "spell",
+  "consumable",
+  "loot",
+  "container",
+]);
+
+const UNCANNY_DODGE_EQUIPPABLE_TYPES = new Set<string>(["equipment", "weapon"]);
+
+const NEGATED_UNCANNY_DODGE_RE =
+  /(?:\b(?:no|without|lose|loses|lost|negate|negates|negated|suppress|suppresses|suppressed|bypass|bypasses|ignore|ignores|denied|deny|anti[-\s]?)\s+(?:improved\s+)?uncanny\s+dodge\b|\buncanny\s+dodge\s+(?:negated|suppressed|lost|disabled|denied)\b)/i;
 
 export interface UncannyDodgeActorLike {
   readonly items?: Iterable<UncannyDodgeItemLike> | null;
@@ -209,11 +233,17 @@ export function hasUncannyDodge(
   if (actor.items) {
     for (const item of actor.items) {
       if (!item) continue;
-      if (item.type === "skill") continue;
+      const itemType = typeof item.type === "string" ? item.type.trim().toLowerCase() : "";
+      if (itemType && UNCANNY_DODGE_EXCLUDED_ITEM_TYPES.has(itemType)) continue;
       if (item.isActive === false || item.enabled === false) continue;
       if (item.system?.disabled === true) continue;
-      if (item.type === "buff" && item.system?.active === false) continue;
+      if (item.system?.equipped === false) continue;
+      if (itemType === "buff" && item.system?.active === false) continue;
+      if (itemType && UNCANNY_DODGE_EQUIPPABLE_TYPES.has(itemType) && item.system?.equipped !== true && item.isActive !== true) {
+        continue;
+      }
       const lowerName = String(item.name ?? "").trim().toLowerCase();
+      if (NEGATED_UNCANNY_DODGE_RE.test(lowerName)) continue;
       const lowerTag = String(item.system?.tag ?? "").trim().toLowerCase();
       if (
         lowerName.includes("uncanny dodge") ||

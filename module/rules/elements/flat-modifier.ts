@@ -7,7 +7,6 @@
 
 import { normalizeBonusType } from "../../engine/bonus-ledger";
 import {
-  PF1_STACKING_BONUS_TYPES,
   SpecificityTier,
   type AbilityDerivation,
   type FlatModifierRule,
@@ -114,12 +113,21 @@ export function validateRuleElement(source: unknown): RuleValidationResult<FlatM
   }
 
   const raw = source as unknown as FlatModifierRule;
+  const normBonusType = normalizeBonusType(raw.bonusType);
+  // Paizo June 2013 FAQ #v5748eaic9sgk: only untyped ability additions deduplicate in
+  // `untypedAbilityMod`; typed bonuses derived from an ability default to `typedFromAbility`.
   const normalized: FlatModifierRule = normalizeBaseFields(
     {
       ...raw,
       selector: Array.isArray(raw.selector) ? raw.selector.map((s) => s.trim()) : raw.selector.trim(),
       abilitySource: raw.abilitySource ?? null,
-      abilityDerivation: raw.abilityDerivation ?? (raw.abilitySource ? "untypedAbilityMod" : "none"),
+      abilityDerivation:
+        raw.abilityDerivation ??
+        (raw.abilitySource
+          ? normBonusType === "untyped"
+            ? "untypedAbilityMod"
+            : "typedFromAbility"
+          : "none"),
       critical: raw.critical ?? null,
       damageType: raw.damageType ?? null,
       maxCap: raw.maxCap ?? null,
@@ -171,14 +179,15 @@ export function evaluateFlatModifier(
 
   const bonusType = normalizeBonusType(rule.bonusType);
 
+  // Negate positive penalty values BEFORE applying minFloor/maxCap (matches bonus-ledger.ts).
+  if (bonusType === "penalty" && value > 0) {
+    value = -value;
+  }
   if (rule.minFloor !== undefined && rule.minFloor !== null && value < rule.minFloor) {
     value = rule.minFloor;
   }
   if (rule.maxCap !== undefined && rule.maxCap !== null && value > rule.maxCap) {
     value = rule.maxCap;
-  }
-  if (bonusType === "penalty" && value > 0) {
-    value = -value;
   }
   if (value === 0) return [];
 
@@ -186,9 +195,13 @@ export function evaluateFlatModifier(
   const sourceTag = rule.sourceTag ?? options.defaultSourceTag ?? rule.id ?? rule.label ?? "flat-modifier";
   const sourceLabel = rule.label ?? options.defaultSourceLabel ?? sourceTag;
   const abilitySource = rule.abilitySource ?? null;
-  const isStackingType = (PF1_STACKING_BONUS_TYPES as readonly string[]).includes(bonusType);
-  const abilityDerivation: AbilityDerivation = rule.abilityDerivation
-    ?? (abilitySource ? (isStackingType ? "untypedAbilityMod" : "typedFromAbility") : "none");
+  const abilityDerivation: AbilityDerivation =
+    rule.abilityDerivation ??
+    (abilitySource
+      ? bonusType === "untyped"
+        ? "untypedAbilityMod"
+        : "typedFromAbility"
+      : "none");
 
   const resolved: EvaluatedFlatModifier[] = [];
   for (let i = 0; i < selectors.length; i += 1) {

@@ -110,23 +110,40 @@ describe("L1 — Bonus Algebra, Stacking & Dex-Denial Invariants", () => {
   });
 
   describe("L1.2 — Same-Ability Guard, Core-Normalized DenyDexCauses & Uncanny Dodge", () => {
-    it("[L1.2-A] evaluateFlatModifier defaults stacking types with abilitySource to untypedAbilityMod", () => {
+    it("[L1.2-A] evaluateFlatModifier defaults untyped abilitySource to untypedAbilityMod and typed stacking types (dodge/circumstance/racial) to typedFromAbility (Paizo FAQ #v5748eaic9sgk; BonusAlgebra.lean:321)", () => {
       const ctx = createRollContext();
-      const evaluated = evaluateFlatModifier(
+      const untypedEval = evaluateFlatModifier(
+        {
+          key: "FlatModifier",
+          selector: "ac",
+          value: 4,
+          bonusType: "untyped",
+          abilitySource: "cha",
+          sourceTag: "class:scaled-fist",
+          label: "Scaled Fist Cha AC",
+        },
+        ctx,
+        {},
+      );
+      expect(untypedEval).toHaveLength(1);
+      expect(untypedEval[0]!.abilityDerivation).toBe("untypedAbilityMod");
+
+      // Osyluth Guile: typed dodge bonus equal to Cha stacks with untyped Cha-to-AC.
+      const dodgeEval = evaluateFlatModifier(
         {
           key: "FlatModifier",
           selector: "ac",
           value: 4,
           bonusType: "dodge",
           abilitySource: "cha",
-          sourceTag: "feat:cha-dodge",
-          label: "Cha Dodge",
+          sourceTag: "feat:osyluth-guile",
+          label: "Osyluth Guile",
         },
         ctx,
         {},
       );
-      expect(evaluated).toHaveLength(1);
-      expect(evaluated[0]!.abilityDerivation).toBe("untypedAbilityMod");
+      expect(dodgeEval).toHaveLength(1);
+      expect(dodgeEval[0]!.abilityDerivation).toBe("typedFromAbility");
     });
 
     it("[L1.2-HELPERS] pure deny-dex helpers normalize all 12 core loseDexToAC statuses, preserve independent non-status flags, and enforce Uncanny Dodge exemptions", () => {

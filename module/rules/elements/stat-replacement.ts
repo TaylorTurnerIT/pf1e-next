@@ -111,9 +111,17 @@ export interface ResolvedStatReplacement {
   readonly effectiveMod: number;
   readonly respectsArmorMaxDex: boolean;
   readonly denyWhenFlatFooted: boolean;
+  /** True when the replacement ability won; false when `"replace-if-higher"` fell back to `replacesAbility`. */
+  readonly usedReplacement?: boolean;
   readonly sourceTag: string;
   readonly sourceLabel: string;
   readonly specificityTier: SpecificityTier;
+}
+
+function compareCodeUnits(a: string, b: string): number {
+  if (a < b) return -1;
+  if (a > b) return 1;
+  return 0;
 }
 
 export interface StatReplacementResolution {
@@ -176,12 +184,14 @@ export function evaluateStatReplacements(
       });
     }
 
-    // Deterministic winner selection: highest resulting mod, then lexicographic sourceTag
+    // Deterministic winner selection: highest resulting mod, then code-unit sourceTag / id
     const winner = [...topPriority].sort((a, b) => {
       const modA = resolveEffectiveMod(a, abilityMods);
       const modB = resolveEffectiveMod(b, abilityMods);
       if (modB !== modA) return modB - modA;
-      return (a.sourceTag ?? a.label ?? "").localeCompare(b.sourceTag ?? b.label ?? "");
+      const tagDiff = compareCodeUnits(a.sourceTag ?? a.label ?? "", b.sourceTag ?? b.label ?? "");
+      if (tagDiff !== 0) return tagDiff;
+      return compareCodeUnits(a.id ?? "", b.id ?? "");
     })[0]!;
 
     const baseMod = abilityMods[winner.replacesAbility] ?? 0;
@@ -190,13 +200,23 @@ export function evaluateStatReplacements(
     const effectiveAbility = useReplacement ? winner.withAbility : winner.replacesAbility;
     const effectiveMod = useReplacement ? withMod : baseMod;
 
+    // When "replace-if-higher" falls back to the base ability (!useReplacement),
+    // revert respectsArmorMaxDex and denyWhenFlatFooted to standard base defaults (CRB pp. 151, 179).
+    const defaultRespectsMaxDex = winner.target === "ac:dex";
+    const defaultDenyWhenFF = winner.target === "ac:dex" || winner.target === "cmd:dex";
+
     byTarget.set(target, {
       target: winner.target,
       replacesAbility: winner.replacesAbility,
       effectiveAbility,
       effectiveMod,
-      respectsArmorMaxDex: winner.respectsArmorMaxDex ?? (winner.target === "ac:dex"),
-      denyWhenFlatFooted: winner.denyWhenFlatFooted ?? (winner.target === "ac:dex" || winner.target === "cmd:dex"),
+      respectsArmorMaxDex: useReplacement
+        ? (winner.respectsArmorMaxDex ?? defaultRespectsMaxDex)
+        : defaultRespectsMaxDex,
+      denyWhenFlatFooted: useReplacement
+        ? (winner.denyWhenFlatFooted ?? defaultDenyWhenFF)
+        : defaultDenyWhenFF,
+      usedReplacement: useReplacement,
       sourceTag: winner.sourceTag ?? winner.id ?? winner.label ?? "stat-replacement",
       sourceLabel: winner.label ?? winner.sourceTag ?? "StatReplacement",
       specificityTier: (winner.specificityTier ?? SCHEMA_METADATA.specificityTier) as SpecificityTier,

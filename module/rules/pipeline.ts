@@ -48,6 +48,7 @@ import {
 } from "../engine/types";
 import {
   cloneRollContext,
+  evaluateNumericValue,
   evaluatePredicates,
   matchesRulesetScope,
   type FormulaRollData,
@@ -151,6 +152,8 @@ export interface ActorItemInput {
   readonly isPhysicalGear?: boolean;
   readonly isArmorOrShield?: boolean;
   readonly isConstantMagicBonus?: boolean;
+  /** True when this item is a magic item suppressed inside Antimagic Field (separate from polymorph melding). */
+  readonly isMagicItem?: boolean;
   readonly hasWildEnchant?: boolean;
   readonly isSizeSpell?: boolean;
   readonly powerType?: AuraPowerType;
@@ -189,7 +192,7 @@ export interface ActorPipelineInput {
   readonly rules: readonly PF1RuleElementSource[];
   readonly baseRollContext: RollContext;
   readonly items?: readonly ActorItemInput[];
-  readonly baseAbilities?: Partial<Record<AbilityKey, number>>;
+  readonly baseAbilities?: Partial<Record<AbilityKey, number | null>>;
   readonly abilityDamage?: Partial<Record<AbilityKey, number>>;
   readonly abilityPenalty?: Partial<Record<AbilityKey, number>>;
   readonly baseSize?: SizeKey;
@@ -200,6 +203,8 @@ export interface ActorPipelineInput {
   readonly classes?: Readonly<Record<string, number>>;
   readonly baseClassFeatures?: readonly ClassFeatureDescriptor[];
   readonly armorMaxDex?: number | null;
+  /** Optional explicit encumbrance Max Dex cap (e.g. Medium = 3, Heavy = 1) preserved even when armor melds. */
+  readonly encumbranceMaxDex?: number | null;
   readonly equippedArmors?: readonly ActorEquipmentArmorInput[];
   readonly loseDexToAC?: boolean;
   /** Canonical actor-supplied Dex-denial causes (merged with compiled conditions in Stage 1). */
@@ -357,6 +362,12 @@ function inferEnvelopePowerType(
     return fromItemMarker;
   }
 
+  // CRB p. 241: PolymorphForm (Beast Shape, Wild Shape (Su), Alter Self, etc.) and SpellEffectLink
+  // default to magical ("spell") inside Antimagic Field unless explicitly marked (Ex)/amfExempt above.
+  if (rule.key === "PolymorphForm" || rule.key === "SpellEffectLink") {
+    return "spell";
+  }
+
   if (
     item?.type === "buff"
     || item?.type === "spell"
@@ -368,7 +379,12 @@ function inferEnvelopePowerType(
   ) {
     return "spell";
   }
-  if (item?.isConstantMagicBonus === true || lowerRuleTag.startsWith("magic:") || lowerItemTag.startsWith("magic:")) {
+  if (
+    item?.isMagicItem === true
+    || item?.isConstantMagicBonus === true
+    || lowerRuleTag.startsWith("magic:")
+    || lowerItemTag.startsWith("magic:")
+  ) {
     return "magic-item";
   }
   return "mundane";
@@ -396,6 +412,7 @@ export interface PipelineStage1State {
 
 interface NormalizedActorBaseline {
   readonly baseAbilities: Readonly<Record<AbilityKey, number>>;
+  readonly nonAbilities: Readonly<Record<AbilityKey, boolean>>;
   readonly abilityDamage: Readonly<Record<AbilityKey, number>>;
   readonly abilityPenalty: Readonly<Record<AbilityKey, number>>;
   readonly baseSize: SizeKey;
@@ -405,12 +422,17 @@ interface NormalizedActorBaseline {
   readonly baseSaves: Readonly<Record<SaveKey, number>>;
   readonly classes: Readonly<Record<string, number>>;
   readonly armorMaxDex: number | null;
+  readonly encumbranceMaxDex: number | null;
   readonly equippedArmors: readonly ActorEquipmentArmorInput[];
   readonly loseDexToAC: boolean;
   readonly denyDexCauses: ReadonlySet<DenyDexCause>;
   readonly hasUncannyDodge: boolean;
   readonly flatFootedDeniesDex: boolean;
   readonly effectiveDexZero: boolean;
+  readonly effectiveStrZero: boolean;
+  readonly hasNoStrScore: boolean;
+  readonly speedMultiplier: number;
+  readonly immobile: boolean;
   readonly gearItems: readonly PolymorphGearDescriptor[];
   readonly baseValues: ReadonlyMap<string, number | string>;
   readonly knownSkills: readonly string[];
@@ -507,7 +529,21 @@ export interface DerivedActorTotals extends Record<string, unknown> {
   readonly hp: {
     readonly maxBonus: number;
     readonly fastHealing: number;
+    readonly ability: AbilityKey;
+    readonly abilityMod: number;
+    readonly abilityTotalBonus: number;
   };
+  readonly skills: Readonly<
+    Record<
+      string,
+      {
+        readonly ability: AbilityKey;
+        readonly abilityMod: number;
+        readonly modifier: number;
+        readonly total: number;
+      }
+    >
+  >;
   readonly sr: number;
   readonly bonusFeats: number;
   readonly bonusSkillRanks: number;
@@ -581,6 +617,7 @@ export interface PipelineStage5Result {
   readonly criticalSpec: EvaluatedCriticalSpec;
   readonly actionTriggers: readonly EvaluatedActionTrigger[];
   readonly spellEffectLinks: readonly EvaluatedSpellEffectLink[];
+  readonly statReplacements?: ReadonlyMap<string, ResolvedStatReplacement>;
 }
 
 export interface PreparedActorState {
@@ -660,7 +697,7 @@ const SIZE_SPECIAL_MOD: Readonly<Record<SizeKey, number>> = Object.freeze({
 const NATURAL_REACH_TALL: Readonly<Record<SizeKey, { melee: number; reach: number }>> = Object.freeze({
   fine: { melee: 0, reach: 0 },
   dim: { melee: 0, reach: 0 },
-  tiny: { melee: 0, reach: 0 },
+  tiny: { melee: 0, reach: 5 },
   sm: { melee: 5, reach: 10 },
   med: { melee: 5, reach: 10 },
   lg: { melee: 10, reach: 20 },
@@ -672,7 +709,7 @@ const NATURAL_REACH_TALL: Readonly<Record<SizeKey, { melee: number; reach: numbe
 const NATURAL_REACH_LONG: Readonly<Record<SizeKey, { melee: number; reach: number }>> = Object.freeze({
   fine: { melee: 0, reach: 0 },
   dim: { melee: 0, reach: 0 },
-  tiny: { melee: 0, reach: 0 },
+  tiny: { melee: 0, reach: 5 },
   sm: { melee: 5, reach: 10 },
   med: { melee: 5, reach: 10 },
   lg: { melee: 5, reach: 10 },
@@ -692,6 +729,8 @@ const SPEED_MODES = ["land", "fly", "swim", "climb", "burrow"] as const;
 const PIPELINE_SELECTOR_ALIASES: Readonly<Record<string, string>> = Object.freeze({
   "caster-level": "cl",
   "hp-temp": "temp-hp",
+  "hp:max": "hp-max",
+  "all-checks": "ability-check:all",
   "skill:per": "skill:perception",
   "skill:ste": "skill:stealth",
   "skill:knw": "skill:knowledge",
@@ -707,6 +746,33 @@ const PIPELINE_SELECTOR_ALIASES: Readonly<Record<string, string>> = Object.freez
   "skill:prf": "skill:perform",
   "skill:umd": "skill:useMagicDevice",
 });
+
+const STAGE5_DOMAIN_ALIASES: Readonly<Record<string, string>> = Object.freeze({
+  ac: "ac-normal",
+  "ac:dex": "ac-normal",
+  touch: "ac-touch",
+  "ac:touch": "ac-touch",
+  "flat-footed": "ac-ff",
+  flatfooted: "ac-ff",
+  "ac:ff": "ac-ff",
+  "save:fort": "fort",
+  "save:ref": "ref",
+  "save:will": "will",
+  "attack:melee": "melee-attack",
+  "attack:ranged": "ranged-attack",
+  "damage:melee": "melee-damage",
+  "damage:ranged": "ranged-damage",
+  "cmd:dex": "cmd",
+});
+
+function canonicalizeStage5Domain(domain: string): string {
+  const trimmed = domain.trim();
+  const lower = trimmed.toLowerCase();
+  if (lower in STAGE5_DOMAIN_ALIASES) {
+    return STAGE5_DOMAIN_ALIASES[lower]!;
+  }
+  return canonicalizePipelineSelector(trimmed);
+}
 
 export function canonicalizePipelineSelector(selector: string): string {
   return PIPELINE_SELECTOR_ALIASES[selector] ?? selector;
@@ -770,10 +836,284 @@ function resolveItemRollData(
 
 function computeAbilityMod(score: number, damage: number, penalty: number): number {
   const baseMod = Math.floor((score - 10) / 2);
-  const dmgPen = Math.floor(Math.max(0, damage) / 2);
-  const ablPen = Math.floor(Math.max(0, penalty) / 2);
-  return baseMod - dmgPen - ablPen;
+  const dmgPen = Math.floor(Math.abs(damage) / 2);
+  const ablPen = Math.floor(Math.abs(penalty) / 2);
+  return Math.max(-5, baseMod - dmgPen - ablPen);
 }
+
+function bindItemRollDataToResistanceDR(
+  rule: ResistanceDRRule,
+  env: RuleEnvelope,
+  baseRollData: FormulaRollData,
+  context: RollContext,
+  fallbackLevel: number,
+): ResistanceDRRule {
+  if (env.itemLevel === undefined && env.itemUsesValue === undefined) return rule;
+  const itemRollData = resolveItemRollData(baseRollData, fallbackLevel, env.itemLevel, env.itemUsesValue);
+  const nextVal = rule.value !== undefined && typeof rule.value !== "number"
+    ? evaluateNumericValue(rule.value, itemRollData, context.values)
+    : rule.value;
+  const nextPool = rule.poolMax !== undefined && rule.poolMax !== null && typeof rule.poolMax !== "number"
+    ? evaluateNumericValue(rule.poolMax, itemRollData, context.values)
+    : rule.poolMax;
+  return {
+    ...rule,
+    ...(nextVal !== undefined && Number.isFinite(nextVal) ? { value: nextVal } : {}),
+    ...(nextPool !== undefined && (nextPool === null || Number.isFinite(nextPool)) ? { poolMax: nextPool } : {}),
+  };
+}
+
+function bindItemRollDataToCriticalSpec(
+  rule: CriticalSpecRule,
+  env: RuleEnvelope,
+  baseRollData: FormulaRollData,
+  context: RollContext,
+  fallbackLevel: number,
+): CriticalSpecRule {
+  if (env.itemLevel === undefined && env.itemUsesValue === undefined) return rule;
+  const itemRollData = resolveItemRollData(baseRollData, fallbackLevel, env.itemLevel, env.itemUsesValue);
+  const nextConfirm = rule.confirmBonus !== undefined && typeof rule.confirmBonus === "string"
+    ? evaluateNumericValue(rule.confirmBonus, itemRollData, context.values)
+    : rule.confirmBonus;
+  const nextOnCrit = rule.onCritApplyCondition?.save
+    ? {
+      ...rule.onCritApplyCondition,
+      save: {
+        ...rule.onCritApplyCondition.save,
+        dc: String(evaluateNumericValue(rule.onCritApplyCondition.save.dc, itemRollData, context.values)),
+      },
+    }
+    : rule.onCritApplyCondition;
+  return {
+    ...rule,
+    ...(nextConfirm !== undefined && Number.isFinite(nextConfirm) ? { confirmBonus: nextConfirm } : {}),
+    ...(nextOnCrit !== undefined ? { onCritApplyCondition: nextOnCrit } : {}),
+  };
+}
+
+function bindItemRollDataToAura(
+  rule: AuraRule,
+  env: RuleEnvelope,
+  baseRollData: FormulaRollData,
+  context: RollContext,
+  fallbackLevel: number,
+): AuraRule {
+  if (env.itemLevel === undefined && env.itemUsesValue === undefined) return rule;
+  const itemRollData = resolveItemRollData(baseRollData, fallbackLevel, env.itemLevel, env.itemUsesValue);
+  const nextRadius = typeof rule.radiusFt === "string"
+    ? evaluateNumericValue(rule.radiusFt, itemRollData, context.values)
+    : rule.radiusFt;
+  const nextEffects = rule.effects.map((eff) =>
+    eff.save
+      ? {
+        ...eff,
+        save: {
+          ...eff.save,
+          dc: String(evaluateNumericValue(eff.save.dc, itemRollData, context.values)),
+        },
+      }
+      : eff,
+  );
+  return {
+    ...rule,
+    ...(Number.isFinite(nextRadius) ? { radiusFt: nextRadius } : {}),
+    effects: nextEffects,
+  };
+}
+
+function bindItemRollDataToDamageDice(
+  rule: DamageDiceRule,
+  env: RuleEnvelope,
+  baseRollData: FormulaRollData,
+  context: RollContext,
+  fallbackLevel: number,
+): DamageDiceRule {
+  if (env.itemLevel === undefined && env.itemUsesValue === undefined) return rule;
+  const itemRollData = resolveItemRollData(baseRollData, fallbackLevel, env.itemLevel, env.itemUsesValue);
+  const nextCount = rule.diceNumber !== undefined && typeof rule.diceNumber !== "number"
+    ? evaluateNumericValue(rule.diceNumber, itemRollData, context.values)
+    : rule.diceNumber;
+  return {
+    ...rule,
+    ...(nextCount !== undefined && Number.isFinite(nextCount) ? { diceNumber: nextCount } : {}),
+  };
+}
+
+interface BaseAbilityContribution {
+  readonly ability: AbilityKey;
+  readonly mod: number;
+  readonly sourceTag: string;
+}
+
+interface DerivedBucketResolution {
+  readonly total: number;
+  readonly shadowed: readonly ShadowedModifierDiagnostic[];
+}
+
+function resolveDerivedBucketWithLedger(
+  ledger: StackingLedgerLike,
+  bucketTargets: readonly string[],
+  displayTarget: string,
+  baseAbilities: readonly BaseAbilityContribution[],
+  options: {
+    readonly denyDexCauses?: ReadonlySet<DenyDexCause>;
+    readonly hasUncannyDodge?: boolean;
+    readonly maxDexCap?: number | null;
+    readonly maxDexAbility?: AbilityKey | null;
+    readonly denyPositiveAbilities?: ReadonlySet<AbilityKey>;
+  } = {},
+): DerivedBucketResolution {
+  const canonicalTarget = `__derived__:${displayTarget}`;
+  const seenRefs = new Set<object>();
+  const bucketEntries: BonusLedgerEntry[] = [];
+
+  if (typeof ledger.getProjectedEntriesFor === "function") {
+    for (let t = 0; t < bucketTargets.length; t += 1) {
+      const projected = ledger.getProjectedEntriesFor(bucketTargets[t]!);
+      for (let i = 0; i < projected.length; i += 1) {
+        const e = projected[i]!;
+        if (seenRefs.has(e)) continue;
+        seenRefs.add(e);
+        if (
+          options.denyPositiveAbilities &&
+          e.value > 0 &&
+          e.abilitySource &&
+          options.denyPositiveAbilities.has(e.abilitySource) &&
+          (e.abilityDerivation === "untypedAbilityMod" || (e.abilityDerivation === undefined && e.bonusType === "untyped"))
+        ) {
+          continue;
+        }
+        bucketEntries.push({
+          target: canonicalTarget,
+          value: e.value,
+          bonusType: e.bonusType,
+          sourceTag: e.sourceTag,
+          sourceLabel: e.sourceLabel,
+          ...(e.abilitySource !== undefined ? { abilitySource: e.abilitySource } : {}),
+          ...(e.abilityDerivation !== undefined ? { abilityDerivation: e.abilityDerivation } : {}),
+        });
+      }
+    }
+  }
+
+  let negBase = 0;
+  for (let i = 0; i < baseAbilities.length; i += 1) {
+    const ba = baseAbilities[i]!;
+    if (ba.mod > 0) {
+      if (options.denyPositiveAbilities?.has(ba.ability)) {
+        continue;
+      }
+      bucketEntries.push({
+        target: canonicalTarget,
+        value: ba.mod,
+        bonusType: "untyped",
+        sourceTag: ba.sourceTag,
+        sourceLabel: `${ba.ability.toUpperCase()} Modifier`,
+        abilitySource: ba.ability,
+        abilityDerivation: "untypedAbilityMod",
+      });
+    } else if (ba.mod < 0) {
+      negBase += ba.mod;
+    }
+  }
+
+  const resolved = resolveBonusLedger(canonicalTarget, bucketEntries, {
+    ...(options.denyDexCauses !== undefined ? { denyDexCauses: options.denyDexCauses } : {}),
+    ...(options.hasUncannyDodge !== undefined ? { hasUncannyDodge: options.hasUncannyDodge } : {}),
+    rejectInherentOnNonAbility: true,
+  });
+
+  // Apply Armor Max Dex AFTER Paizo June 2013 FAQ double-ability-mod deduplication so an
+  // untyped Dex-to-AC FlatModifier cannot beat a pre-capped base Dex entry and bypass Max Dex.
+  let maxDexAdjustment = 0;
+  if (
+    options.maxDexCap !== undefined &&
+    options.maxDexCap !== null &&
+    options.maxDexAbility !== undefined &&
+    options.maxDexAbility !== null
+  ) {
+    for (let i = 0; i < resolved.winningModifiers.length; i += 1) {
+      const mod = resolved.winningModifiers[i]!;
+      if (
+        mod.effectiveValue > 0 &&
+        mod.abilitySource === options.maxDexAbility &&
+        mod.abilityDerivation === "untypedAbilityMod" &&
+        mod.effectiveValue > options.maxDexCap
+      ) {
+        maxDexAdjustment -= mod.effectiveValue - options.maxDexCap;
+      }
+    }
+  }
+
+  const shadowed: ShadowedModifierDiagnostic[] = resolved.shadowedModifiers.map((s) => ({
+    ...s,
+    target: displayTarget,
+  }));
+
+  return {
+    total: negBase + resolved.total + maxDexAdjustment,
+    shadowed,
+  };
+}
+
+function getEffectiveAbilityMod(
+  abl: AbilityKey,
+  mods: Readonly<Record<AbilityKey, number>>,
+  baseline: NormalizedActorBaseline,
+): number {
+  if (baseline.nonAbilities[abl]) return 0;
+  if (abl === "str" && baseline.hasNoStrScore) return 0;
+  if (abl === "str" && baseline.effectiveStrZero) return -5;
+  if (abl === "dex" && baseline.effectiveDexZero) return -5;
+  return mods[abl];
+}
+
+function getSkillReplacementKey(
+  skillId: string,
+  reps: ReadonlyMap<string, ResolvedStatReplacement>,
+): ResolvedStatReplacement | undefined {
+  const direct = reps.get(`skill:${skillId}`);
+  if (direct) return direct;
+  const canonical = canonicalizePipelineSelector(`skill:${skillId}`);
+  if (canonical !== `skill:${skillId}`) {
+    return reps.get(canonical);
+  }
+  for (const [alias, canon] of Object.entries(PIPELINE_SELECTOR_ALIASES)) {
+    if (canon === `skill:${skillId}` && reps.has(alias)) {
+      return reps.get(alias);
+    }
+  }
+  return undefined;
+}
+
+const DEFAULT_SKILL_ABILITY: Readonly<Record<string, AbilityKey>> = Object.freeze({
+  acrobatics: "dex",
+  appraise: "int",
+  bluff: "cha",
+  climb: "str",
+  craft: "int",
+  diplomacy: "cha",
+  disableDevice: "dex",
+  disguise: "cha",
+  escapeArtist: "dex",
+  fly: "dex",
+  handleAnimal: "cha",
+  heal: "wis",
+  intimidate: "cha",
+  knowledge: "int",
+  linguistics: "int",
+  perception: "wis",
+  perform: "cha",
+  profession: "wis",
+  ride: "dex",
+  senseMotive: "wis",
+  sleightOfHand: "dex",
+  spellcraft: "int",
+  stealth: "dex",
+  survival: "wis",
+  swim: "str",
+  useMagicDevice: "cha",
+});
 
 function stepSizeKey(base: SizeKey, steps: number): SizeKey {
   const idx = SIZE_KEYS.indexOf(base);
@@ -890,22 +1230,15 @@ export function createActorPreparationPipeline(
         hasNonStatusLoseDexFlag: hasStandaloneNonStatusLoseDex,
         extraCauses: input.denyDexCauses ?? null,
       });
-      const actorHasUncannyDodge = hasUncannyDodge({
-        items: input.items,
-        rollOptions: activeOptions,
-        ...(input.hasUncannyDodge === true ? { hasUncannyDodge: true } : {}),
-      });
-      const effectiveLoseDexToAC = effectiveDenyDex(denyDexCauses, actorHasUncannyDodge);
-      const ffDeniesDex = flatFootedDeniesDex(denyDexCauses, actorHasUncannyDodge);
       const effectiveDexZero =
         Boolean(compiledConditions?.effectiveDexZero) || hasEffectiveDexZeroCause(denyDexCauses);
-
-      if (effectiveLoseDexToAC) {
-        activeOptions.add("self:denied-dex");
-      } else {
-        activeOptions.delete("self:denied-dex");
-        activeOptions.delete("self:lose-dex-to-ac");
-      }
+      const effectiveStrZero = Boolean(compiledConditions?.effectiveStrZero);
+      const hasNoStrScore = Boolean(compiledConditions?.hasNoStrScore);
+      const speedMultiplier =
+        compiledConditions !== null && Number.isFinite(compiledConditions.speedMultiplier)
+          ? Math.max(0, compiledConditions.speedMultiplier)
+          : 1;
+      const immobile = Boolean(compiledConditions?.immobile);
 
       const classes = input.classes ? { ...input.classes } : {};
       let computedLevel = 0;
@@ -1134,6 +1467,9 @@ export function createActorPreparationPipeline(
         stage1Ctx,
         input.rulesetVariant,
       );
+      for (const removedTag of archetypeResolution.removedFeatureTags) {
+        activeOptions.delete(`self:feature:${removedTag}`);
+      }
       for (let i = 0; i < archetypeResolution.activeFeatures.length; i += 1) {
         activeOptions.add(`self:feature:${archetypeResolution.activeFeatures[i]!.featureTag}`);
       }
@@ -1193,13 +1529,56 @@ export function createActorPreparationPipeline(
         activeOptions.add(opt);
       }
 
+      // Compute Uncanny Dodge and Deny-Dex AFTER Steps 1A-1D so ChoiceSet, ArchetypeReplace
+      // (both granted baseClassFeatures and archetype-removed features), and RollOption toggles
+      // are all reflected accurately.
+      const activeFeatureTags = new Set(archetypeResolution.activeFeatures.map((f) => f.featureTag));
+      const revokedFeatureTags = new Set<string>();
+      for (const removedTag of archetypeResolution.removedFeatureTags) {
+        if (!activeFeatureTags.has(removedTag)) {
+          revokedFeatureTags.add(removedTag.toLowerCase());
+        }
+      }
+      const uncannyItems = input.items && revokedFeatureTags.size > 0
+        ? input.items.filter((item) => {
+          const tagNorm = String(item.tag ?? item.system?.tag ?? "").trim().toLowerCase();
+          const nameSlug = String(item.name ?? "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+          if (tagNorm && revokedFeatureTags.has(tagNorm)) return false;
+          if (nameSlug && revokedFeatureTags.has(nameSlug)) return false;
+          return true;
+        })
+        : input.items;
+
+      const actorHasUncannyDodge = hasUncannyDodge({
+        items: uncannyItems,
+        rollOptions: activeOptions,
+        ...(input.hasUncannyDodge === true ? { hasUncannyDodge: true } : {}),
+      });
+      const effectiveLoseDexToAC = effectiveDenyDex(denyDexCauses, actorHasUncannyDodge);
+      const ffDeniesDex = flatFootedDeniesDex(denyDexCauses, actorHasUncannyDodge);
+
+      if (effectiveLoseDexToAC) {
+        activeOptions.add("self:denied-dex");
+      } else {
+        activeOptions.delete("self:denied-dex");
+        activeOptions.delete("self:lose-dex-to-ac");
+      }
+
+      const nonAbilities: Record<AbilityKey, boolean> = {
+        str: input.baseAbilities?.str === null || hasNoStrScore,
+        dex: input.baseAbilities?.dex === null,
+        con: input.baseAbilities?.con === null,
+        int: input.baseAbilities?.int === null,
+        wis: input.baseAbilities?.wis === null,
+        cha: input.baseAbilities?.cha === null,
+      };
       const baseAbilities: Record<AbilityKey, number> = {
-        str: input.baseAbilities?.str ?? 10,
-        dex: input.baseAbilities?.dex ?? 10,
-        con: input.baseAbilities?.con ?? 10,
-        int: input.baseAbilities?.int ?? 10,
-        wis: input.baseAbilities?.wis ?? 10,
-        cha: input.baseAbilities?.cha ?? 10,
+        str: nonAbilities.str ? 0 : (input.baseAbilities?.str ?? 10),
+        dex: nonAbilities.dex ? 0 : (input.baseAbilities?.dex ?? 10),
+        con: nonAbilities.con ? 0 : (input.baseAbilities?.con ?? 10),
+        int: nonAbilities.int ? 0 : (input.baseAbilities?.int ?? 10),
+        wis: nonAbilities.wis ? 0 : (input.baseAbilities?.wis ?? 10),
+        cha: nonAbilities.cha ? 0 : (input.baseAbilities?.cha ?? 10),
       };
       const abilityDamage: Record<AbilityKey, number> = {
         str: input.abilityDamage?.str ?? 0,
@@ -1269,6 +1648,7 @@ export function createActorPreparationPipeline(
 
       const baseline: NormalizedActorBaseline = Object.freeze({
         baseAbilities: Object.freeze(baseAbilities),
+        nonAbilities: Object.freeze(nonAbilities),
         abilityDamage: Object.freeze(abilityDamage),
         abilityPenalty: Object.freeze(abilityPenalty),
         baseSize: normalizedBaseSize,
@@ -1278,12 +1658,17 @@ export function createActorPreparationPipeline(
         baseSaves: Object.freeze(baseSaves),
         classes: Object.freeze(classes),
         armorMaxDex: input.armorMaxDex ?? null,
+        encumbranceMaxDex: input.encumbranceMaxDex ?? null,
         equippedArmors: Object.freeze(effectiveEquippedArmors),
         loseDexToAC: effectiveLoseDexToAC,
         denyDexCauses,
         hasUncannyDodge: actorHasUncannyDodge,
         flatFootedDeniesDex: ffDeniesDex,
         effectiveDexZero,
+        effectiveStrZero,
+        hasNoStrScore,
+        speedMultiplier,
+        immobile,
         gearItems: Object.freeze(gearItems),
         baseValues: stage1Values,
         knownSkills: Object.freeze([...(input.knownSkills ?? [])]),
@@ -1392,7 +1777,13 @@ export function createActorPreparationPipeline(
           const selectors = Array.isArray(fm.selector) ? fm.selector : [fm.selector];
           if (!selectors.includes("size")) continue;
           if (isDeferredFlatModifier(fm)) continue;
-          const evaluated = evaluateFlatModifier(fm, stage2Context, stage2RollData, {
+          const itemStage2RollData = resolveItemRollData(
+            stage2RollData,
+            baseline.level,
+            env.itemLevel,
+            env.itemUsesValue,
+          );
+          const evaluated = evaluateFlatModifier(fm, stage2Context, itemStage2RollData, {
             rulesetVariant: stage1.rulesetVariant,
             defaultSourceTag: env.itemTag ?? undefined,
             defaultSourceLabel: env.itemName ?? undefined,
@@ -1412,6 +1803,14 @@ export function createActorPreparationPipeline(
       stage2Options.add(`self:size:${finalSize}`);
       const sizeAcMod = SIZE_AC_MOD[finalSize];
       const sizeSpecialMod = SIZE_SPECIAL_MOD[finalSize];
+
+      // Update Stage 2 rollData size/sizeKey AFTER Step 2C so Step 2D ability FlatModifiers
+      // observe the resolved post-polymorph / post-size-change size.
+      const stage2PostSizeRollData: FormulaRollData = {
+        ...stage2RollData,
+        size: SIZE_KEYS.indexOf(finalSize),
+        sizeKey: finalSize,
+      };
 
       const reachTable = baseline.stature === "long" ? NATURAL_REACH_LONG : NATURAL_REACH_TALL;
       const naturalReach = reachTable[finalSize];
@@ -1453,7 +1852,13 @@ export function createActorPreparationPipeline(
         }
         if (!targetsAnyAbility) continue;
 
-        const evaluated = evaluateFlatModifier(fm, stage2Context, stage2RollData, {
+        const itemStage2RollData = resolveItemRollData(
+          stage2PostSizeRollData,
+          baseline.level,
+          env.itemLevel,
+          env.itemUsesValue,
+        );
+        const evaluated = evaluateFlatModifier(fm, stage2Context, itemStage2RollData, {
           rulesetVariant: stage1.rulesetVariant,
           defaultSourceTag: env.itemTag ?? undefined,
           defaultSourceLabel: env.itemName ?? undefined,
@@ -1472,7 +1877,53 @@ export function createActorPreparationPipeline(
 
       for (let i = 0; i < ABILITY_KEYS.length; i += 1) {
         const abl = ABILITY_KEYS[i]!;
-        const total = Math.max(0, baseline.baseAbilities[abl] + (abilityRes.totals.get(abl) ?? 0));
+        // Bestiary p. 298: Non-abilities (e.g. Undead/Construct Con —, Incorporeal Str —)
+        // cannot be modified and always have modifier 0 (never -5).
+        if (baseline.nonAbilities[abl]) {
+          abilityTotals[abl] = 0;
+          abilityMods[abl] = 0;
+          continue;
+        }
+
+        // CRB p. 555: Ability penalties cannot reduce an ability score below 1,
+        // whereas ability drain floors at 0.
+        let total: number;
+        if (typeof abilityLedger.getProjectedEntriesFor === "function") {
+          const ablEntries = abilityLedger.getProjectedEntriesFor(abl).map((e) => ({
+            target: abl,
+            value: e.value,
+            bonusType: e.bonusType,
+            sourceTag: e.sourceTag,
+            sourceLabel: e.sourceLabel,
+            ...(e.abilitySource !== undefined ? { abilitySource: e.abilitySource } : {}),
+            ...(e.abilityDerivation !== undefined ? { abilityDerivation: e.abilityDerivation } : {}),
+          }));
+          const ablResolved = resolveBonusLedger(abl, ablEntries);
+          let posSum = 0;
+          let nonDrainPenSum = 0;
+          let drainPenSum = 0;
+          for (let w = 0; w < ablResolved.winningModifiers.length; w += 1) {
+            const mod = ablResolved.winningModifiers[w]!;
+            if (mod.effectiveValue > 0) {
+              posSum += mod.effectiveValue;
+            } else {
+              const lowerSrc = `${mod.sourceTag} ${mod.sourceLabel}`.toLowerCase();
+              if (lowerSrc.includes("drain")) {
+                drainPenSum += mod.effectiveValue;
+              } else {
+                nonDrainPenSum += mod.effectiveValue;
+              }
+            }
+          }
+          const basePlusPos = baseline.baseAbilities[abl] + posSum;
+          const afterPenalties = basePlusPos >= 1
+            ? Math.max(1, basePlusPos + nonDrainPenSum)
+            : Math.max(0, basePlusPos + nonDrainPenSum);
+          total = Math.max(0, afterPenalties + drainPenSum);
+        } else {
+          const rawTotal = baseline.baseAbilities[abl] + (abilityRes.totals.get(abl) ?? 0);
+          total = baseline.baseAbilities[abl] >= 1 ? Math.max(1, rawTotal) : Math.max(0, rawTotal);
+        }
         abilityTotals[abl] = total;
         abilityMods[abl] = computeAbilityMod(
           total,
@@ -1616,8 +2067,27 @@ export function createActorPreparationPipeline(
         }
       }
 
-      // Compute effective armor maxDex cap across non-melded equipped armors/shields and explicit override
-      let effectiveArmorMaxDex: number | null = baseline.armorMaxDex;
+      // Compute effective armor maxDex cap across non-melded equipped armors/shields and encumbrance.
+      // CRB p. 212: Melded non-Wild armor applies no Max Dex cap, so ignore pre-polymorph armorMaxDex
+      // when any equipped armor melded into the polymorph form.
+      const anyArmorMelded =
+        stage2.activePolymorph !== null &&
+        baseline.equippedArmors.some(
+          (item) =>
+            item.equipped !== false &&
+            stage2.meldedItemIds.has(item.id) &&
+            !(respectsWild && item.hasWildEnchant),
+        );
+      let effectiveArmorMaxDex: number | null = anyArmorMelded
+        ? baseline.encumbranceMaxDex
+        : baseline.armorMaxDex;
+      if (anyArmorMelded && effectiveArmorMaxDex === null) {
+        if (stage2.activeOptions.has("self:encumbrance:heavy")) {
+          effectiveArmorMaxDex = 1;
+        } else if (stage2.activeOptions.has("self:encumbrance:medium")) {
+          effectiveArmorMaxDex = 3;
+        }
+      }
       for (let i = 0; i < baseline.equippedArmors.length; i += 1) {
         const item = baseline.equippedArmors[i]!;
         if (item.equipped === false) continue;
@@ -1661,18 +2131,25 @@ export function createActorPreparationPipeline(
         switch (rule.key) {
           case "FlatModifier": {
             const fm = rule as FlatModifierRule;
-            // Ability targets were resolved & frozen in Stage 2; ignore ability-only rules in Stage 3
+            const deferred = isDeferredFlatModifier(fm);
+            // Ability targets were resolved & frozen in Stage 2; ignore ability-only rules in Stage 3.
             if (isFlatModifierTargetingAbilitiesOnly(fm)) {
-              // If a deferred or predicated rule attempted to target abilities after Stage 2, count it
-              if (isDeferredFlatModifier(fm)) {
+              // Count deferred rules attempting to mutate abilities after Stage 2.
+              if (deferred) {
                 blockedAbilityCycleCount += 1;
               }
               break;
             }
+            const rawSelectors = Array.isArray(fm.selector) ? fm.selector : [fm.selector];
+            if (
+              deferred &&
+              rawSelectors.some((s) => ABILITY_TARGET_SET.has(canonicalizePipelineSelector(s)))
+            ) {
+              blockedAbilityCycleCount += 1;
+            }
             const sourceTag = fm.sourceTag ?? env.itemTag ?? fm.id ?? fm.label ?? `flat-${i}`;
             const sourceLabel = fm.label ?? env.itemName ?? sourceTag;
             const hasPredicates = Boolean(fm.predicate && fm.predicate.length > 0);
-            const deferred = isDeferredFlatModifier(fm);
 
             if (deferred || hasPredicates) {
               predicatedOrDeferredFlatRules.push({
@@ -1692,8 +2169,9 @@ export function createActorPreparationPipeline(
               for (let m = 0; m < entries.length; m += 1) {
                 const entry = entries[m]!;
                 const target = canonicalizePipelineSelector(entry.target);
+                // Multi-selector rules (e.g. Rage ["str", "con", "will"]) already had their
+                // ability selectors resolved in Stage 2; skip silently without false cycle count.
                 if (ABILITY_TARGET_SET.has(target)) {
-                  blockedAbilityCycleCount += 1;
                   continue;
                 }
                 if (target !== entry.target) unconditionalAliases.add(entry.target);
@@ -1706,7 +2184,13 @@ export function createActorPreparationPipeline(
             statRepRules.push(rule as StatReplacementRule);
             break;
           case "ResistanceDR": {
-            const drRule = rule as ResistanceDRRule;
+            const drRule = bindItemRollDataToResistanceDR(
+              rule as ResistanceDRRule,
+              env,
+              rollData,
+              stage3Context,
+              baseline.level,
+            );
             const instanceParts: string[] = [];
             if (env.itemId) instanceParts.push(env.itemId);
             if (env.itemCreatedTime != null) instanceParts.push(String(env.itemCreatedTime));
@@ -1723,7 +2207,15 @@ export function createActorPreparationPipeline(
             break;
           }
           case "CriticalSpec":
-            critSpecRules.push(rule as CriticalSpecRule);
+            critSpecRules.push(
+              bindItemRollDataToCriticalSpec(
+                rule as CriticalSpecRule,
+                env,
+                rollData,
+                stage3Context,
+                baseline.level,
+              ),
+            );
             break;
           default:
             break;
@@ -1754,7 +2246,6 @@ export function createActorPreparationPipeline(
           const entry = entries[m]!;
           const target = canonicalizePipelineSelector(entry.target);
           if (ABILITY_TARGET_SET.has(target)) {
-            blockedAbilityCycleCount += 1;
             continue;
           }
           if (target !== entry.target) stage3Aliases.add(entry.target);
@@ -1810,7 +2301,11 @@ export function createActorPreparationPipeline(
         criticalSpec,
         effectiveArmorMaxDex,
         blockedAbilityCycleCount,
-        ledger: new BonusLedger(publicLedgerEntries),
+        ledger: new BonusLedger(publicLedgerEntries, {
+          denyDexCauses: baseline.denyDexCauses,
+          hasUncannyDodge: baseline.hasUncannyDodge,
+          rejectInherentOnNonAbility: true,
+        }),
         _unconditionalLedger: unconditionalLedger,
         _stage3Ledger: stage3Ledger,
         _unconditionalAliases: unconditionalAliases,
@@ -1834,78 +2329,104 @@ export function createActorPreparationPipeline(
       const mods = stage2.abilityMods;
       const reps = stage3.statReplacements;
 
-      // 4A. AC / Touch / Flat-Footed (with StatReplacement + armor Max Dex cap + effectiveDenyDex + Helpless Dex=0)
+      const stage4Shadowed: ShadowedModifierDiagnostic[] = [...stage3.shadowed];
+      const seenShadowKeys = new Set<string>(
+        stage4Shadowed.map(
+          (d) => `${d.target}|${d.bonusType}|${d.sourceTag}|${d.shadowedByTag}|${d.lostValue}|${d.reason}`,
+        ),
+      );
+      const recordShadowed = (diags: readonly ShadowedModifierDiagnostic[]): void => {
+        for (let i = 0; i < diags.length; i += 1) {
+          const d = diags[i]!;
+          const key = `${d.target}|${d.bonusType}|${d.sourceTag}|${d.shadowedByTag}|${d.lostValue}|${d.reason}`;
+          if (!seenShadowKeys.has(key)) {
+            seenShadowKeys.add(key);
+            stage4Shadowed.push(d);
+          }
+        }
+      };
+
+      const effMod = (abl: AbilityKey): number => getEffectiveAbilityMod(abl, mods, baseline);
+
+      const resolveDerivedBucket = (
+        bucketTargets: string | readonly string[],
+        displayTarget: string,
+        baseAbilities: readonly BaseAbilityContribution[],
+        bucketOpts: {
+          readonly maxDexCap?: number | null;
+          readonly maxDexAbility?: AbilityKey | null;
+          readonly denyPositiveAbilities?: ReadonlySet<AbilityKey>;
+        } = {},
+      ): number => {
+        const targetList = Array.isArray(bucketTargets) ? bucketTargets : [bucketTargets];
+        const res = resolveDerivedBucketWithLedger(
+          stage3._stage3Ledger,
+          targetList,
+          displayTarget,
+          baseAbilities,
+          {
+            denyDexCauses: baseline.denyDexCauses,
+            hasUncannyDodge: baseline.hasUncannyDodge,
+            ...bucketOpts,
+          },
+        );
+        recordShadowed(res.shadowed);
+        return res.total;
+      };
+
+      // 4A. AC / Touch / Flat-Footed (StatReplacement + post-dedup armor Max Dex + effectiveDenyDex + Helpless Dex=0)
       const acDexRep = reps.get("ac:dex");
       const acAbility: AbilityKey = acDexRep ? acDexRep.effectiveAbility : "dex";
-      const rawAcAblMod = baseline.effectiveDexZero && acAbility === "dex"
-        ? -5
-        : (acDexRep ? acDexRep.effectiveMod : mods.dex);
+      const rawAcAblMod = effMod(acAbility);
       const acRespectsMaxDex = acDexRep ? acDexRep.respectsArmorMaxDex : true;
       const acDenyFF = acDexRep ? acDexRep.denyWhenFlatFooted : true;
 
-      let appliedAcAblMod = rawAcAblMod;
-      if (baseline.loseDexToAC && acDenyFF) {
-        appliedAcAblMod = Math.min(0, appliedAcAblMod);
-      }
+      // Pass uncapped (but deny-Dex checked) base ability mod into resolveDerivedBucket so Paizo FAQ
+      // double-ability-mod dedup happens BEFORE Armor Max Dex capping.
+      const normalAcBaseForLedger = baseline.loseDexToAC && acDenyFF
+        ? Math.min(0, rawAcAblMod)
+        : rawAcAblMod;
+      const ffAcBaseForLedger = baseline.flatFootedDeniesDex && acDenyFF
+        ? Math.min(0, rawAcAblMod)
+        : rawAcAblMod;
+
+      let appliedAcAblMod = normalAcBaseForLedger;
       if (stage3.effectiveArmorMaxDex !== null && acRespectsMaxDex) {
         appliedAcAblMod = Math.min(stage3.effectiveArmorMaxDex, appliedAcAblMod);
       }
 
-      let ffAcAblMod = rawAcAblMod;
-      if (baseline.flatFootedDeniesDex && acDenyFF) {
-        ffAcAblMod = Math.min(0, ffAcAblMod);
-      } else if (stage3.effectiveArmorMaxDex !== null && acRespectsMaxDex) {
-        ffAcAblMod = Math.min(stage3.effectiveArmorMaxDex, ffAcAblMod);
-      }
+      const normalAcDenyAbilities = baseline.loseDexToAC && acDenyFF ? new Set<AbilityKey>([acAbility]) : undefined;
+      const ffAcDenyAbilities = baseline.flatFootedDeniesDex && acDenyFF ? new Set<AbilityKey>([acAbility]) : undefined;
+      const acMaxDexCap = acRespectsMaxDex ? stage3.effectiveArmorMaxDex : null;
 
-      // Resolve Stage-4 AC/CMD with positive base ability contributions registered in the
-      // `untypedAbilityMod` bucket (Master Spec v2.5 L1.2) without polluting Stage-3 modifier-only
-      // totals returned by `evaluateRollContext`.
-      const resolveDerivedBucket = (
-        bucketTarget: "ac-normal" | "ac-touch" | "ac-ff" | "cmd" | "cmd-ff",
-        baseAbility: AbilityKey,
-        baseMod: number,
-        baseSourceTag: string,
-      ): number => {
-        const canonicalTarget = `__derived__:${bucketTarget}`;
-        const projected = typeof stage3._stage3Ledger.getProjectedEntriesFor === "function"
-          ? stage3._stage3Ledger.getProjectedEntriesFor(bucketTarget)
-          : [];
-        const bucketEntries: BonusLedgerEntry[] = projected.map((e) => ({
-          target: canonicalTarget,
-          value: e.value,
-          bonusType: e.bonusType,
-          sourceTag: e.sourceTag,
-          sourceLabel: e.sourceLabel,
-          ...(e.abilitySource !== undefined ? { abilitySource: e.abilitySource } : {}),
-          ...(e.abilityDerivation !== undefined ? { abilityDerivation: e.abilityDerivation } : {}),
-        }));
-        if (baseMod > 0) {
-          bucketEntries.push({
-            target: canonicalTarget,
-            value: baseMod,
-            bonusType: "untyped",
-            sourceTag: baseSourceTag,
-            sourceLabel: `${baseAbility.toUpperCase()} Modifier`,
-            abilitySource: baseAbility,
-            abilityDerivation: "untypedAbilityMod",
-          });
-        }
-        const negBase = baseMod < 0 ? baseMod : 0;
-        const resolved = resolveBonusLedger(canonicalTarget, bucketEntries);
-        return negBase + resolved.total;
-      };
+      const acNormal = 10 + stage2.sizeAcMod + resolveDerivedBucket(
+        "ac-normal",
+        "ac-normal",
+        [{ ability: acAbility, mod: normalAcBaseForLedger, sourceTag: "base:ac-ability" }],
+        { maxDexCap: acMaxDexCap, maxDexAbility: acAbility, denyPositiveAbilities: normalAcDenyAbilities },
+      );
+      const acTouch = 10 + stage2.sizeAcMod + resolveDerivedBucket(
+        "ac-touch",
+        "ac-touch",
+        [{ ability: acAbility, mod: normalAcBaseForLedger, sourceTag: "base:ac-ability" }],
+        { maxDexCap: acMaxDexCap, maxDexAbility: acAbility, denyPositiveAbilities: normalAcDenyAbilities },
+      );
+      const acFlatFooted = 10 + stage2.sizeAcMod + resolveDerivedBucket(
+        "ac-ff",
+        "ac-ff",
+        [{ ability: acAbility, mod: ffAcBaseForLedger, sourceTag: "base:ac-ability" }],
+        {
+          maxDexCap: baseline.flatFootedDeniesDex && acDenyFF ? null : acMaxDexCap,
+          maxDexAbility: acAbility,
+          denyPositiveAbilities: ffAcDenyAbilities,
+        },
+      );
 
-      const acNormal = 10 + stage2.sizeAcMod + resolveDerivedBucket("ac-normal", acAbility, appliedAcAblMod, "base:ac-ability");
-      const acTouch = 10 + stage2.sizeAcMod + resolveDerivedBucket("ac-touch", acAbility, appliedAcAblMod, "base:ac-ability");
-      const acFlatFooted = 10 + stage2.sizeAcMod + resolveDerivedBucket("ac-ff", acAbility, ffAcAblMod, "base:ac-ability");
-
-      // 4B. CMD & FF-CMD (RE-006 negative AC penalties + RE-015 loseDexToAC clamp & dodge strip + Helpless Dex=0)
+      // 4B. CMD & FF-CMD (RE-006 negative AC penalties + RE-015 loseDexToAC + Paralyzed Str=0/Dex=0 + Incorporeal no-Str)
       const cmdDexRep = reps.get("cmd:dex");
       const cmdDexAbility: AbilityKey = cmdDexRep ? cmdDexRep.effectiveAbility : "dex";
-      const rawCmdDexMod = baseline.effectiveDexZero && cmdDexAbility === "dex"
-        ? -5
-        : (cmdDexRep ? cmdDexRep.effectiveMod : mods.dex);
+      const rawCmdDexMod = effMod(cmdDexAbility);
+      const cmdStrMod = effMod("str");
       const cmdDenyFF = cmdDexRep ? cmdDexRep.denyWhenFlatFooted : true;
 
       const appliedCmdDexMod = baseline.loseDexToAC && cmdDenyFF
@@ -1915,48 +2436,170 @@ export function createActorPreparationPipeline(
         ? Math.min(0, rawCmdDexMod)
         : rawCmdDexMod;
 
-      const cmdTotal = 10 + baseline.bab + mods.str + stage2.sizeSpecialMod
-        + resolveDerivedBucket("cmd", cmdDexAbility, appliedCmdDexMod, "base:cmd-dex-ability");
-      const cmdFlatFooted = 10 + baseline.bab + mods.str + stage2.sizeSpecialMod
-        + resolveDerivedBucket("cmd-ff", cmdDexAbility, ffCmdDexMod, "base:cmd-dex-ability");
+      const cmdBaseAbilities: BaseAbilityContribution[] = [];
+      if (!baseline.hasNoStrScore && !baseline.nonAbilities.str) {
+        cmdBaseAbilities.push({ ability: "str", mod: cmdStrMod, sourceTag: "base:cmd-str-ability" });
+      }
+      if (cmdDexAbility !== "str" || cmdBaseAbilities.length === 0) {
+        cmdBaseAbilities.push({ ability: cmdDexAbility, mod: appliedCmdDexMod, sourceTag: "base:cmd-dex-ability" });
+      }
+      const cmdFfBaseAbilities: BaseAbilityContribution[] = [];
+      if (!baseline.hasNoStrScore && !baseline.nonAbilities.str) {
+        cmdFfBaseAbilities.push({ ability: "str", mod: cmdStrMod, sourceTag: "base:cmd-str-ability" });
+      }
+      if (cmdDexAbility !== "str" || cmdFfBaseAbilities.length === 0) {
+        cmdFfBaseAbilities.push({ ability: cmdDexAbility, mod: ffCmdDexMod, sourceTag: "base:cmd-dex-ability" });
+      }
 
-      // 4C. CMB (CRB p. 198: Tiny, Diminutive, and Fine creatures use Dexterity instead of Strength)
+      const cmdDenyAbilities = baseline.loseDexToAC && cmdDenyFF ? new Set<AbilityKey>([cmdDexAbility]) : undefined;
+      const cmdFfDenyAbilities = baseline.flatFootedDeniesDex && cmdDenyFF ? new Set<AbilityKey>([cmdDexAbility]) : undefined;
+
+      const cmdTotal = 10 + baseline.bab + stage2.sizeSpecialMod + resolveDerivedBucket(
+        "cmd",
+        "cmd",
+        cmdBaseAbilities,
+        { denyPositiveAbilities: cmdDenyAbilities },
+      );
+      const cmdFlatFooted = 10 + baseline.bab + stage2.sizeSpecialMod + resolveDerivedBucket(
+        "cmd-ff",
+        "cmd-ff",
+        cmdFfBaseAbilities,
+        { denyPositiveAbilities: cmdFfDenyAbilities },
+      );
+
+      // 4C. CMB (CRB p. 198: Tiny/Dim/Fine use Dex; unified double-ability-mod dedup e.g. Agile Maneuvers + Fury's Fall)
       const cmbRep = reps.get("cmb");
       const usesTinyDexCmb = stage2.size === "fine" || stage2.size === "dim" || stage2.size === "tiny";
-      const cmbAblMod = cmbRep ? cmbRep.effectiveMod : (usesTinyDexCmb ? mods.dex : mods.str);
-      const cmb = baseline.bab + cmbAblMod + stage2.sizeSpecialMod + (totals.get("cmb") ?? 0);
+      const cmbAbility: AbilityKey = cmbRep
+        ? cmbRep.effectiveAbility
+        : (usesTinyDexCmb || baseline.hasNoStrScore ? "dex" : "str");
+      const cmbAblMod = effMod(cmbAbility);
+      const cmb = baseline.bab + stage2.sizeSpecialMod + resolveDerivedBucket(
+        "cmb",
+        "cmb",
+        [{ ability: cmbAbility, mod: cmbAblMod, sourceTag: "base:cmb-ability" }],
+      );
 
-      // 4D. Saving Throws (with StatReplacement e.g. Sidestep Secret Cha to Ref)
-      const fortAblMod = reps.get("save:fort")?.effectiveMod ?? mods.con;
-      const refAblMod = reps.get("save:ref")?.effectiveMod ?? mods.dex;
-      const willAblMod = reps.get("save:will")?.effectiveMod ?? mods.wis;
-      const fort = baseline.baseSaves.fort + fortAblMod + (totals.get("fort") ?? 0);
-      const ref = baseline.baseSaves.ref + refAblMod + (totals.get("ref") ?? 0);
-      const will = baseline.baseSaves.will + willAblMod + (totals.get("will") ?? 0);
+      // 4D. Saving Throws (StatReplacement + Paralyzed/Helpless Dex=0 + double-ability-mod dedup e.g. Divine Grace + Irrepressible)
+      const fortAbility: AbilityKey = reps.get("save:fort")?.effectiveAbility ?? "con";
+      const refAbility: AbilityKey = reps.get("save:ref")?.effectiveAbility ?? "dex";
+      const willAbility: AbilityKey = reps.get("save:will")?.effectiveAbility ?? "wis";
+      const fort = baseline.baseSaves.fort + resolveDerivedBucket(
+        "fort",
+        "fort",
+        [{ ability: fortAbility, mod: effMod(fortAbility), sourceTag: "base:fort-ability" }],
+      );
+      const ref = baseline.baseSaves.ref + resolveDerivedBucket(
+        "ref",
+        "ref",
+        [{ ability: refAbility, mod: effMod(refAbility), sourceTag: "base:ref-ability" }],
+      );
+      const will = baseline.baseSaves.will + resolveDerivedBucket(
+        "will",
+        "will",
+        [{ ability: willAbility, mod: effMod(willAbility), sourceTag: "base:will-ability" }],
+      );
 
-      // 4E. Initiative (with StatReplacement e.g. Noble Scion)
-      const initAblMod = reps.get("init")?.effectiveMod ?? mods.dex;
-      const init = initAblMod + (totals.get("init") ?? 0);
+      // 4E. Initiative (StatReplacement e.g. Noble Scion + Paralyzed/Helpless Dex=0 + double-ability-mod dedup)
+      const initAbility: AbilityKey = reps.get("init")?.effectiveAbility ?? "dex";
+      const init = resolveDerivedBucket(
+        "init",
+        "init",
+        [{ ability: initAbility, mod: effMod(initAbility), sourceTag: "base:init-ability" }],
+      );
 
       // 4F. Reach (RE-005: base + reachModifiers, NEVER clobbered!)
       const reachModifier = totals.get("reach") ?? 0;
       const reachMelee = Math.max(0, stage2.reachFt + reachModifier);
       const reachWeapon = Math.max(0, stage2.reachWeaponFt + reachModifier);
 
-      // 4G. Attack & Damage baseline totals
-      const meleeAtkAbl = reps.get("attack:melee")?.effectiveMod ?? mods.str;
-      const rangedAtkAbl = reps.get("attack:ranged")?.effectiveMod ?? mods.dex;
-      const meleeDmgAbl = reps.get("damage:melee")?.effectiveMod ?? mods.str;
-      const rangedDmgAbl = reps.get("damage:ranged")?.effectiveMod ?? 0;
+      // 4G. Attack & Damage baseline totals (with StatReplacement, Incorporeal no-Str, ranged replace-if-higher fallback, & double-ability-mod dedup)
+      const meleeAtkAbility: AbilityKey = reps.get("attack:melee")?.effectiveAbility
+        ?? (baseline.hasNoStrScore ? "dex" : "str");
+      const rangedAtkAbility: AbilityKey = reps.get("attack:ranged")?.effectiveAbility ?? "dex";
+      const meleeDmgRep = reps.get("damage:melee");
+      const meleeDmgBases: BaseAbilityContribution[] = meleeDmgRep
+        ? [{ ability: meleeDmgRep.effectiveAbility, mod: effMod(meleeDmgRep.effectiveAbility), sourceTag: "base:melee-damage-ability" }]
+        : (baseline.hasNoStrScore || baseline.nonAbilities.str
+          ? []
+          : [{ ability: "str", mod: effMod("str"), sourceTag: "base:melee-damage-ability" }]);
 
-      const meleeAttack = baseline.bab + meleeAtkAbl + stage2.sizeAcMod + (totals.get("melee-attack") ?? 0);
-      const rangedAttack = baseline.bab + rangedAtkAbl + stage2.sizeAcMod + (totals.get("ranged-attack") ?? 0);
-      const meleeDamage = meleeDmgAbl + (totals.get("melee-damage") ?? 0);
-      const rangedDamage = rangedDmgAbl + (totals.get("ranged-damage") ?? 0);
+      const rangedDmgRep = reps.get("damage:ranged");
+      const isCompositeRanged =
+        stage3._stage3Context.options.has("item:weapon:composite") ||
+        stage3._stage3Context.options.has("weapon:composite");
+      const rangedDmgFallbackToZero = Boolean(
+        rangedDmgRep &&
+        rangedDmgRep.usedReplacement === false &&
+        rangedDmgRep.replacesAbility === "str" &&
+        !isCompositeRanged,
+      );
+      const rangedDmgBases: BaseAbilityContribution[] =
+        rangedDmgRep && !rangedDmgFallbackToZero
+          ? [{ ability: rangedDmgRep.effectiveAbility, mod: effMod(rangedDmgRep.effectiveAbility), sourceTag: "base:ranged-damage-ability" }]
+          : [];
 
-      // 4G2. HP, SR, Bonus Feats/Ranks, Spellcasting, Speeds, Senses & Ability Checks
+      const meleeAttack = baseline.bab + stage2.sizeAcMod + resolveDerivedBucket(
+        "melee-attack",
+        "melee-attack",
+        [{ ability: meleeAtkAbility, mod: effMod(meleeAtkAbility), sourceTag: "base:melee-attack-ability" }],
+      );
+      const rangedAttack = baseline.bab + stage2.sizeAcMod + resolveDerivedBucket(
+        "ranged-attack",
+        "ranged-attack",
+        [{ ability: rangedAtkAbility, mod: effMod(rangedAtkAbility), sourceTag: "base:ranged-attack-ability" }],
+      );
+      const meleeDamage = resolveDerivedBucket("melee-damage", "melee-damage", meleeDmgBases);
+      const rangedDamage = resolveDerivedBucket("ranged-damage", "ranged-damage", rangedDmgBases);
+
+      // 4G2. HP (consuming hp:con StatReplacement), Skills (consuming skill:<id> StatReplacement),
+      // SR, Bonus Feats/Ranks, Spellcasting, Speeds (Polymorph + condition speedMultiplier/immobile), Senses & Ability Checks
       const hpMaxBonus = totals.get("hp-max") ?? 0;
       const fastHealing = Math.max(0, totals.get("fast-healing") ?? 0);
+      const hpConRep = reps.get("hp:con");
+      const hpAbility: AbilityKey = hpConRep ? hpConRep.effectiveAbility : "con";
+      const hpAbilityMod = effMod(hpAbility);
+      const hpAbilityTotalBonus = hpAbilityMod * baseline.level;
+
+      const skillKeys = new Set<string>(baseline.knownSkills);
+      for (const repKey of reps.keys()) {
+        if (repKey.startsWith("skill:")) {
+          const canon = canonicalizePipelineSelector(repKey);
+          skillKeys.add(canon.slice("skill:".length));
+        }
+      }
+      for (const totKey of totals.keys()) {
+        if (totKey.startsWith("skill:")) {
+          const canon = canonicalizePipelineSelector(totKey);
+          skillKeys.add(canon.slice("skill:".length));
+        }
+      }
+      const skillsMutable: Record<
+        string,
+        {
+          readonly ability: AbilityKey;
+          readonly abilityMod: number;
+          readonly modifier: number;
+          readonly total: number;
+        }
+      > = {};
+      for (const skillId of [...skillKeys].sort()) {
+        const skillRep = getSkillReplacementKey(skillId, reps);
+        const skillAbility: AbilityKey = skillRep?.effectiveAbility ?? DEFAULT_SKILL_ABILITY[skillId] ?? "int";
+        const skillAblMod = effMod(skillAbility);
+        const skillBucket = resolveDerivedBucket(
+          `skill:${skillId}`,
+          `skill:${skillId}`,
+          [{ ability: skillAbility, mod: skillAblMod, sourceTag: `base:skill:${skillId}-ability` }],
+        );
+        skillsMutable[skillId] = Object.freeze({
+          ability: skillAbility,
+          abilityMod: skillAblMod,
+          modifier: skillBucket - skillAblMod,
+          total: skillBucket,
+        });
+      }
+
       const sr = Math.max(0, totals.get("sr") ?? 0);
       const bonusFeats = totals.get("bonus-feats") ?? 0;
       const bonusSkillRanks = totals.get("bonus-skill-ranks") ?? 0;
@@ -1977,42 +2620,96 @@ export function createActorPreparationPipeline(
         }
       }
 
+      const polySpeeds = stage2.activePolymorph?.speeds;
+      const computeFinalSpeed = (mode: (typeof SPEED_MODES)[number]): number => {
+        if (baseline.immobile) return 0;
+        const baseSpd = polySpeeds && typeof polySpeeds[mode] === "number" && Number.isFinite(polySpeeds[mode])
+          ? Math.max(0, polySpeeds[mode]!)
+          : baseline.baseSpeeds[mode];
+        const rawSpd = Math.max(0, baseSpd + (totals.get(`speed:${mode}`) ?? 0));
+        if (baseline.speedMultiplier < 1) {
+          return Math.max(0, Math.floor(rawSpd * baseline.speedMultiplier));
+        }
+        return rawSpd;
+      };
+
       const speed = Object.freeze({
-        land: Math.max(0, baseline.baseSpeeds.land + (totals.get("speed:land") ?? 0)),
-        fly: Math.max(0, baseline.baseSpeeds.fly + (totals.get("speed:fly") ?? 0)),
-        swim: Math.max(0, baseline.baseSpeeds.swim + (totals.get("speed:swim") ?? 0)),
-        climb: Math.max(0, baseline.baseSpeeds.climb + (totals.get("speed:climb") ?? 0)),
-        burrow: Math.max(0, baseline.baseSpeeds.burrow + (totals.get("speed:burrow") ?? 0)),
+        land: computeFinalSpeed("land"),
+        fly: computeFinalSpeed("fly"),
+        swim: computeFinalSpeed("swim"),
+        climb: computeFinalSpeed("climb"),
+        burrow: computeFinalSpeed("burrow"),
       });
 
+      const polySenses = stage2.activePolymorph?.senses;
+      const readPolySense = (key: string, defaultBoolFt = 0): number => {
+        const v = polySenses?.[key];
+        if (typeof v === "number" && Number.isFinite(v)) return Math.max(0, v);
+        if (v === true) return defaultBoolFt;
+        return 0;
+      };
+
       const senses = Object.freeze({
-        darkvision: Math.max(0, totals.get("sense:darkvision") ?? 0),
-        blindsense: Math.max(0, totals.get("sense:blindsense") ?? 0),
-        blindsight: Math.max(0, totals.get("sense:blindsight") ?? 0),
-        tremorsense: Math.max(0, totals.get("sense:tremorsense") ?? 0),
-        scent: Math.max(0, totals.get("sense:scent") ?? 0),
+        darkvision: Math.max(0, totals.get("sense:darkvision") ?? 0, readPolySense("darkvision", 60)),
+        blindsense: Math.max(0, totals.get("sense:blindsense") ?? 0, readPolySense("blindsense", 30)),
+        blindsight: Math.max(0, totals.get("sense:blindsight") ?? 0, readPolySense("blindsight", 30)),
+        tremorsense: Math.max(0, totals.get("sense:tremorsense") ?? 0, readPolySense("tremorsense", 30)),
+        scent: Math.max(0, totals.get("sense:scent") ?? 0, readPolySense("scent", 30)),
       });
 
       const abilityCheckAll = totals.get("ability-check:all") ?? 0;
       const abilityChecks = Object.freeze({
         all: abilityCheckAll,
-        str: mods.str + abilityCheckAll + (totals.get("ability-check:str") ?? 0),
-        dex: mods.dex + abilityCheckAll + (totals.get("ability-check:dex") ?? 0),
-        con: mods.con + abilityCheckAll + (totals.get("ability-check:con") ?? 0),
-        int: mods.int + abilityCheckAll + (totals.get("ability-check:int") ?? 0),
-        wis: mods.wis + abilityCheckAll + (totals.get("ability-check:wis") ?? 0),
-        cha: mods.cha + abilityCheckAll + (totals.get("ability-check:cha") ?? 0),
+        str: resolveDerivedBucket(
+          ["ability-check:all", "ability-check:str"],
+          "ability-check:str",
+          [{ ability: "str", mod: effMod("str"), sourceTag: "base:ability-check:str" }],
+        ),
+        dex: resolveDerivedBucket(
+          ["ability-check:all", "ability-check:dex"],
+          "ability-check:dex",
+          [{ ability: "dex", mod: effMod("dex"), sourceTag: "base:ability-check:dex" }],
+        ),
+        con: resolveDerivedBucket(
+          ["ability-check:all", "ability-check:con"],
+          "ability-check:con",
+          [{ ability: "con", mod: effMod("con"), sourceTag: "base:ability-check:con" }],
+        ),
+        int: resolveDerivedBucket(
+          ["ability-check:all", "ability-check:int"],
+          "ability-check:int",
+          [{ ability: "int", mod: effMod("int"), sourceTag: "base:ability-check:int" }],
+        ),
+        wis: resolveDerivedBucket(
+          ["ability-check:all", "ability-check:wis"],
+          "ability-check:wis",
+          [{ ability: "wis", mod: effMod("wis"), sourceTag: "base:ability-check:wis" }],
+        ),
+        cha: resolveDerivedBucket(
+          ["ability-check:all", "ability-check:cha"],
+          "ability-check:cha",
+          [{ ability: "cha", mod: effMod("cha"), sourceTag: "base:ability-check:cha" }],
+        ),
       });
 
-      // 4H. Auras, DamageDice, Metamagic
+      // 4H. Auras, DamageDice, Metamagic (binding per-item @item.level / @item.uses.value)
       const auraRules: AuraRule[] = [];
       const damageDiceRules: DamageDiceRule[] = [];
       const metamagicRules: MetamagicModifierRule[] = [];
       for (let i = 0; i < stage3._survivingEnvelopes.length; i += 1) {
-        const rule = stage3._survivingEnvelopes[i]!.rule;
-        if (rule.key === "Aura") auraRules.push(rule as AuraRule);
-        else if (rule.key === "DamageDice") damageDiceRules.push(rule as DamageDiceRule);
-        else if (rule.key === "MetamagicModifier") metamagicRules.push(rule as MetamagicModifierRule);
+        const env = stage3._survivingEnvelopes[i]!;
+        const rule = env.rule;
+        if (rule.key === "Aura") {
+          auraRules.push(
+            bindItemRollDataToAura(rule as AuraRule, env, stage3._rollData, stage3._stage3Context, baseline.level),
+          );
+        } else if (rule.key === "DamageDice") {
+          damageDiceRules.push(
+            bindItemRollDataToDamageDice(rule as DamageDiceRule, env, stage3._rollData, stage3._stage3Context, baseline.level),
+          );
+        } else if (rule.key === "MetamagicModifier") {
+          metamagicRules.push(rule as MetamagicModifierRule);
+        }
       }
 
       const auras = evaluateAuras(auraRules, stage3._stage3Context, stage3._rollData, stage1.rulesetVariant);
@@ -2050,7 +2747,14 @@ export function createActorPreparationPipeline(
         }),
         attack: Object.freeze({ melee: meleeAttack, ranged: rangedAttack }),
         damage: Object.freeze({ melee: meleeDamage, ranged: rangedDamage }),
-        hp: Object.freeze({ maxBonus: hpMaxBonus, fastHealing }),
+        hp: Object.freeze({
+          maxBonus: hpMaxBonus,
+          fastHealing,
+          ability: hpAbility,
+          abilityMod: hpAbilityMod,
+          abilityTotalBonus: hpAbilityTotalBonus,
+        }),
+        skills: Object.freeze(skillsMutable),
         sr,
         bonusFeats,
         bonusSkillRanks,
@@ -2072,7 +2776,7 @@ export function createActorPreparationPipeline(
         metamagic,
         grantedItems: stage1.grantedItems,
         diagnostics: Object.freeze({
-          shadowed: stage3.shadowed,
+          shadowed: Object.freeze(stage4Shadowed),
           archetypeConflicts: stage1.archetypeConflicts,
           statReplacementAmbiguities: stage3.statReplacementAmbiguities,
           suppressedPolymorphs: stage2.suppressedPolymorphs,
@@ -2173,37 +2877,311 @@ export function createActorPreparationPipeline(
       }
 
       const resolved = clonedLedger.resolve();
-      const canonicalDomain = canonicalizePipelineSelector(domain);
+      const canonicalDomain = canonicalizeStage5Domain(domain);
       if (canonicalDomain !== domain) stage5Aliases.add(domain);
-      const stage5Modifiers = mirrorUsedAliasesInTotals(resolved.totals, stage5Aliases);
-      const stage4Total = stage3.totals.get(canonicalDomain) ?? 0;
-      const stage5Total = resolved.totals.get(canonicalDomain) ?? 0;
 
-      // Evaluate DamageDice, CriticalSpec, ActionTrigger, SpellEffectLink under cloned context
+      // Re-evaluate predicated StatReplacement rules against the cloned Stage 5 context.
+      const statRepRules: StatReplacementRule[] = [];
       const damageDiceRules: DamageDiceRule[] = [];
       const critSpecRules: CriticalSpecRule[] = [];
       const triggerRules: ActionTriggerRule[] = [];
-      const spellLinkRules: SpellEffectLinkRule[] = [];
+      const spellLinkEnvelopes: { rule: SpellEffectLinkRule; env: RuleEnvelope }[] = [];
 
+      const baseline = stage1._inputSnapshot;
       for (let i = 0; i < stage3._survivingEnvelopes.length; i += 1) {
-        const rule = stage3._survivingEnvelopes[i]!.rule;
+        const env = stage3._survivingEnvelopes[i]!;
+        const rule = env.rule;
         switch (rule.key) {
+          case "StatReplacement":
+            statRepRules.push(rule as StatReplacementRule);
+            break;
           case "DamageDice":
-            damageDiceRules.push(rule as DamageDiceRule);
+            damageDiceRules.push(
+              bindItemRollDataToDamageDice(rule as DamageDiceRule, env, stage3._rollData, clonedContext, baseline.level),
+            );
             break;
           case "CriticalSpec":
-            critSpecRules.push(rule as CriticalSpecRule);
+            critSpecRules.push(
+              bindItemRollDataToCriticalSpec(rule as CriticalSpecRule, env, stage3._rollData, clonedContext, baseline.level),
+            );
             break;
           case "ActionTrigger":
             triggerRules.push(rule as ActionTriggerRule);
             break;
           case "SpellEffectLink":
-            spellLinkRules.push(rule as SpellEffectLinkRule);
+            spellLinkEnvelopes.push({ rule: rule as SpellEffectLinkRule, env });
             break;
           default:
             break;
         }
       }
+
+      const stage5StatRepRes = evaluateStatReplacements(
+        statRepRules,
+        stage2.abilityMods,
+        clonedContext,
+        stage1.rulesetVariant,
+      );
+
+      // Helper to resolve an ability-backed Stage 5 domain through the unified double-ability-mod
+      // deduplication bucket (matching Stage 4) while keeping domainTotal modifier-only relative to
+      // the Stage 4 base ability contribution.
+      const effMod = (abl: AbilityKey): number => getEffectiveAbilityMod(abl, stage2.abilityMods, baseline);
+      const stage5ShadowedList: ShadowedModifierDiagnostic[] = [...stage2.abilityShadowed, ...resolved.shadowed];
+      const seenS5ShadowKeys = new Set<string>(
+        stage5ShadowedList.map(
+          (d) => `${d.target}|${d.bonusType}|${d.sourceTag}|${d.shadowedByTag}|${d.lostValue}|${d.reason}`,
+        ),
+      );
+      const recordS5Shadowed = (diags: readonly ShadowedModifierDiagnostic[]): void => {
+        for (let i = 0; i < diags.length; i += 1) {
+          const d = diags[i]!;
+          const key = `${d.target}|${d.bonusType}|${d.sourceTag}|${d.shadowedByTag}|${d.lostValue}|${d.reason}`;
+          if (!seenS5ShadowKeys.has(key)) {
+            seenS5ShadowKeys.add(key);
+            stage5ShadowedList.push(d);
+          }
+        }
+      };
+
+      const buildDomainBucketSpec = (
+        targetDomain: string,
+        repsMap: ReadonlyMap<string, ResolvedStatReplacement>,
+        ctx: RollContext,
+      ): {
+        readonly targets: readonly string[];
+        readonly bases: readonly BaseAbilityContribution[];
+        readonly appliedBaseSum: number;
+        readonly maxDexCap?: number | null;
+        readonly maxDexAbility?: AbilityKey | null;
+        readonly denyPositiveAbilities?: ReadonlySet<AbilityKey>;
+      } | null => {
+        const usesTinyDexCmb = stage2.size === "fine" || stage2.size === "dim" || stage2.size === "tiny";
+        switch (targetDomain) {
+          case "ac-normal":
+          case "ac-touch":
+          case "ac-ff": {
+            const acRep = repsMap.get("ac:dex");
+            const acAbl: AbilityKey = acRep ? acRep.effectiveAbility : "dex";
+            const rawMod = effMod(acAbl);
+            const respectsMaxDex = acRep ? acRep.respectsArmorMaxDex : true;
+            const denyFF = acRep ? acRep.denyWhenFlatFooted : true;
+            const isFF = targetDomain === "ac-ff";
+            const denied = (isFF ? baseline.flatFootedDeniesDex : baseline.loseDexToAC) && denyFF;
+            const baseForLedger = denied ? Math.min(0, rawMod) : rawMod;
+            const maxDexCap = (!denied && respectsMaxDex) ? stage3.effectiveArmorMaxDex : null;
+            const appliedBase = maxDexCap !== null ? Math.min(maxDexCap, baseForLedger) : baseForLedger;
+            return {
+              targets: [targetDomain],
+              bases: [{ ability: acAbl, mod: baseForLedger, sourceTag: "base:ac-ability" }],
+              appliedBaseSum: appliedBase,
+              maxDexCap,
+              maxDexAbility: acAbl,
+              ...(denied ? { denyPositiveAbilities: new Set<AbilityKey>([acAbl]) } : {}),
+            };
+          }
+          case "cmd":
+          case "cmd-ff": {
+            const cmdRep = repsMap.get("cmd:dex");
+            const dexAbl: AbilityKey = cmdRep ? cmdRep.effectiveAbility : "dex";
+            const rawDex = effMod(dexAbl);
+            const strMod = effMod("str");
+            const denyFF = cmdRep ? cmdRep.denyWhenFlatFooted : true;
+            const isFF = targetDomain === "cmd-ff";
+            const denied = (isFF ? baseline.flatFootedDeniesDex : baseline.loseDexToAC) && denyFF;
+            const dexForLedger = denied ? Math.min(0, rawDex) : rawDex;
+            const bases: BaseAbilityContribution[] = [];
+            let appliedSum = 0;
+            if (!baseline.hasNoStrScore && !baseline.nonAbilities.str) {
+              bases.push({ ability: "str", mod: strMod, sourceTag: "base:cmd-str-ability" });
+              appliedSum += strMod;
+            }
+            if (dexAbl !== "str" || bases.length === 0) {
+              bases.push({ ability: dexAbl, mod: dexForLedger, sourceTag: "base:cmd-dex-ability" });
+              appliedSum += dexForLedger;
+            }
+            return {
+              targets: [targetDomain],
+              bases,
+              appliedBaseSum: appliedSum,
+              ...(denied ? { denyPositiveAbilities: new Set<AbilityKey>([dexAbl]) } : {}),
+            };
+          }
+          case "cmb": {
+            const cmbRep = repsMap.get("cmb");
+            const abl: AbilityKey = cmbRep
+              ? cmbRep.effectiveAbility
+              : (usesTinyDexCmb || baseline.hasNoStrScore ? "dex" : "str");
+            const m = effMod(abl);
+            return {
+              targets: ["cmb"],
+              bases: [{ ability: abl, mod: m, sourceTag: "base:cmb-ability" }],
+              appliedBaseSum: m,
+            };
+          }
+          case "fort":
+          case "ref":
+          case "will": {
+            const defaultAbl: AbilityKey = targetDomain === "fort" ? "con" : targetDomain === "ref" ? "dex" : "wis";
+            const abl: AbilityKey = repsMap.get(`save:${targetDomain}`)?.effectiveAbility ?? defaultAbl;
+            const m = effMod(abl);
+            return {
+              targets: [targetDomain],
+              bases: [{ ability: abl, mod: m, sourceTag: `base:${targetDomain}-ability` }],
+              appliedBaseSum: m,
+            };
+          }
+          case "init": {
+            const abl: AbilityKey = repsMap.get("init")?.effectiveAbility ?? "dex";
+            const m = effMod(abl);
+            return {
+              targets: ["init"],
+              bases: [{ ability: abl, mod: m, sourceTag: "base:init-ability" }],
+              appliedBaseSum: m,
+            };
+          }
+          case "melee-attack": {
+            const abl: AbilityKey = repsMap.get("attack:melee")?.effectiveAbility
+              ?? (baseline.hasNoStrScore ? "dex" : "str");
+            const m = effMod(abl);
+            return {
+              targets: ["melee-attack"],
+              bases: [{ ability: abl, mod: m, sourceTag: "base:melee-attack-ability" }],
+              appliedBaseSum: m,
+            };
+          }
+          case "ranged-attack": {
+            const abl: AbilityKey = repsMap.get("attack:ranged")?.effectiveAbility ?? "dex";
+            const m = effMod(abl);
+            return {
+              targets: ["ranged-attack"],
+              bases: [{ ability: abl, mod: m, sourceTag: "base:ranged-attack-ability" }],
+              appliedBaseSum: m,
+            };
+          }
+          case "melee-damage": {
+            const rep = repsMap.get("damage:melee");
+            if (rep) {
+              const m = effMod(rep.effectiveAbility);
+              return {
+                targets: ["melee-damage"],
+                bases: [{ ability: rep.effectiveAbility, mod: m, sourceTag: "base:melee-damage-ability" }],
+                appliedBaseSum: m,
+              };
+            }
+            if (baseline.hasNoStrScore || baseline.nonAbilities.str) {
+              return { targets: ["melee-damage"], bases: [], appliedBaseSum: 0 };
+            }
+            const m = effMod("str");
+            return {
+              targets: ["melee-damage"],
+              bases: [{ ability: "str", mod: m, sourceTag: "base:melee-damage-ability" }],
+              appliedBaseSum: m,
+            };
+          }
+          case "ranged-damage": {
+            const rep = repsMap.get("damage:ranged");
+            const isComp = ctx.options.has("item:weapon:composite") || ctx.options.has("weapon:composite");
+            const fallbackZero = Boolean(rep && rep.usedReplacement === false && rep.replacesAbility === "str" && !isComp);
+            if (rep && !fallbackZero) {
+              const m = effMod(rep.effectiveAbility);
+              return {
+                targets: ["ranged-damage"],
+                bases: [{ ability: rep.effectiveAbility, mod: m, sourceTag: "base:ranged-damage-ability" }],
+                appliedBaseSum: m,
+              };
+            }
+            return { targets: ["ranged-damage"], bases: [], appliedBaseSum: 0 };
+          }
+          default: {
+            if (targetDomain.startsWith("skill:")) {
+              const skillId = targetDomain.slice("skill:".length);
+              const rep = getSkillReplacementKey(skillId, repsMap);
+              const abl: AbilityKey = rep?.effectiveAbility ?? DEFAULT_SKILL_ABILITY[skillId] ?? "int";
+              const m = effMod(abl);
+              return {
+                targets: [targetDomain],
+                bases: [{ ability: abl, mod: m, sourceTag: `base:${targetDomain}-ability` }],
+                appliedBaseSum: m,
+              };
+            }
+            return null;
+          }
+        }
+      };
+
+      const evaluateStage5BucketDomain = (
+        targetDomain: string,
+      ): { readonly stage4Total: number; readonly stage5Total: number } => {
+        const s4Spec = buildDomainBucketSpec(targetDomain, stage3.statReplacements, stage3._stage3Context);
+        const s5Spec = buildDomainBucketSpec(targetDomain, stage5StatRepRes.byTarget, clonedContext);
+        if (s4Spec && s5Spec) {
+          const s4Bucket = resolveDerivedBucketWithLedger(
+            stage3._stage3Ledger,
+            s4Spec.targets,
+            targetDomain,
+            s4Spec.bases,
+            {
+              denyDexCauses: baseline.denyDexCauses,
+              hasUncannyDodge: baseline.hasUncannyDodge,
+              maxDexCap: s4Spec.maxDexCap,
+              maxDexAbility: s4Spec.maxDexAbility,
+              denyPositiveAbilities: s4Spec.denyPositiveAbilities,
+            },
+          );
+          const s5Bucket = resolveDerivedBucketWithLedger(
+            clonedLedger,
+            s5Spec.targets,
+            targetDomain,
+            s5Spec.bases,
+            {
+              denyDexCauses: baseline.denyDexCauses,
+              hasUncannyDodge: baseline.hasUncannyDodge,
+              maxDexCap: s5Spec.maxDexCap,
+              maxDexAbility: s5Spec.maxDexAbility,
+              denyPositiveAbilities: s5Spec.denyPositiveAbilities,
+            },
+          );
+          recordS5Shadowed(s5Bucket.shadowed);
+          return {
+            stage4Total: s4Bucket.total - s4Spec.appliedBaseSum,
+            stage5Total: s5Bucket.total - s4Spec.appliedBaseSum,
+          };
+        }
+        return {
+          stage4Total: stage3.totals.get(targetDomain) ?? 0,
+          stage5Total: resolved.totals.get(targetDomain) ?? 0,
+        };
+      };
+
+      const stage5ModifiersMutable = new Map<string, number>(
+        mirrorUsedAliasesInTotals(resolved.totals, stage5Aliases),
+      );
+
+      let stage4Total: number;
+      let stage5Total: number;
+      if (canonicalDomain === "all-saves") {
+        const fRes = evaluateStage5BucketDomain("fort");
+        const rRes = evaluateStage5BucketDomain("ref");
+        const wRes = evaluateStage5BucketDomain("will");
+        stage5ModifiersMutable.set("fort", fRes.stage5Total);
+        stage5ModifiersMutable.set("ref", rRes.stage5Total);
+        stage5ModifiersMutable.set("will", wRes.stage5Total);
+        stage4Total = Math.min(fRes.stage4Total, rRes.stage4Total, wRes.stage4Total);
+        stage5Total = Math.min(fRes.stage5Total, rRes.stage5Total, wRes.stage5Total);
+        stage5ModifiersMutable.set("all-saves", stage5Total);
+      } else {
+        const resDomain = evaluateStage5BucketDomain(canonicalDomain);
+        stage4Total = resDomain.stage4Total;
+        stage5Total = resDomain.stage5Total;
+        if (stage5ModifiersMutable.has(canonicalDomain) || stage5Total !== 0) {
+          stage5ModifiersMutable.set(canonicalDomain, stage5Total);
+        }
+        if (canonicalDomain !== domain) {
+          stage5ModifiersMutable.set(domain, stage5Total);
+        }
+      }
+      const stage5Modifiers: ReadonlyMap<string, number> = stage5ModifiersMutable;
 
       const selectorFilter = domain !== "all" ? domain : undefined;
       const damageDice = evaluateDamageDice(damageDiceRules, clonedContext, stage3._rollData, {
@@ -2222,8 +3200,15 @@ export function createActorPreparationPipeline(
         })
         : [];
       const spellEffectLinks: EvaluatedSpellEffectLink[] = [];
-      for (let i = 0; i < spellLinkRules.length; i += 1) {
-        const evaluated = evaluateSpellEffectLink(spellLinkRules[i]!, clonedContext, stage3._rollData, {
+      for (let i = 0; i < spellLinkEnvelopes.length; i += 1) {
+        const { rule: linkRule, env } = spellLinkEnvelopes[i]!;
+        const linkRollData = resolveItemRollData(
+          stage3._rollData,
+          baseline.level,
+          env.itemLevel,
+          env.itemUsesValue,
+        );
+        const evaluated = evaluateSpellEffectLink(linkRule, clonedContext, linkRollData, {
           rulesetVariant: stage1.rulesetVariant,
           ...(targetIsSelf !== undefined ? { targetIsSelf } : {}),
           ...(solidShadowsActive !== undefined ? { solidShadowsActive } : {}),
@@ -2238,11 +3223,12 @@ export function createActorPreparationPipeline(
         modifiers: stage5Modifiers,
         domainTotal: stage5Total,
         domainDelta: stage5Total - stage4Total,
-        shadowed: Object.freeze([...stage2.abilityShadowed, ...resolved.shadowed]),
+        shadowed: Object.freeze(stage5ShadowedList),
         damageDice,
         criticalSpec,
         actionTriggers: Object.freeze(actionTriggers),
         spellEffectLinks: Object.freeze(spellEffectLinks),
+        statReplacements: stage5StatRepRes.byTarget,
       });
     },
 

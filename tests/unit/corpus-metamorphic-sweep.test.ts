@@ -75,7 +75,9 @@ describe("Corpus-Wide Mount, No-Op, Reversibility & AMF Metamorphic Sweep", () =
     expect(report.law2SelectorsAndNoOps.otherDeadSelectors).toBe(0);
     expect(report.law2SelectorsAndNoOps.deadSelectorsTop25.length).toBe(25);
     expect(report.law2SelectorsAndNoOps.silentNoOpsTop25.length).toBe(9);
-    expect(report.law2SelectorsAndNoOps.entryActivationCounts.PRODUCED_EFFECT).toBe(12103);
+    // Wave 2A: consuming skill:<id>/hp:con StatReplacements & all-checks/hp:max selectors
+    // elevated 2 previously contextual-gated entries into active Stage 4 effects (12103 -> 12105).
+    expect(report.law2SelectorsAndNoOps.entryActivationCounts.PRODUCED_EFFECT).toBe(12105);
     expect(report.law2SelectorsAndNoOps.entryActivationCounts.NON_PIPELINE_METADATA_RULE).toBe(556);
     expect(report.law2SelectorsAndNoOps.entryActivationCounts.SILENT_NOOP_WHEN_ACTIVE).toBe(9);
     const totalClassified =

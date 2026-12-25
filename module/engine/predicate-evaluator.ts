@@ -42,12 +42,18 @@ export function createRollContext(
   const valueMap = new Map<string, number | string>();
   if (values instanceof Map) {
     for (const [k, v] of values.entries()) {
-      valueMap.set(k, v);
+      const trimmedKey = k.trim();
+      if (trimmedKey.length > 0) {
+        valueMap.set(trimmedKey, v);
+      }
     }
   } else {
     for (const [k, v] of Object.entries(values)) {
       if (v !== undefined) {
-        valueMap.set(k, v);
+        const trimmedKey = k.trim();
+        if (trimmedKey.length > 0) {
+          valueMap.set(trimmedKey, v);
+        }
       }
     }
   }
@@ -68,44 +74,99 @@ export function mergeRollContexts(...contexts: readonly RollContext[]): RollCont
 
   for (const ctx of contexts) {
     for (const opt of ctx.options) {
-      options.add(opt);
+      const trimmedOpt = opt.trim();
+      if (trimmedOpt.length > 0) {
+        options.add(trimmedOpt);
+      }
     }
     for (const [k, v] of ctx.values.entries()) {
-      values.set(k, v);
+      const trimmedKey = k.trim();
+      if (trimmedKey.length > 0) {
+        values.set(trimmedKey, v);
+      }
     }
   }
 
   return { options, values };
 }
 
-function resolveNumericDomainValue(key: string, context: RollContext): number | undefined {
+function resolveNumericDomainValue(rawKey: string, context: RollContext): number | undefined {
+  const key = rawKey.trim();
   const direct = context.values.get(key);
-  if (typeof direct === "number") {
-    return Number.isFinite(direct) ? direct : undefined;
+  if (typeof direct === "number" && Number.isFinite(direct)) {
+    return direct;
   }
   if (typeof direct === "string" && NUMERIC_SUFFIX_RE.test(direct.trim())) {
     const parsed = Number(direct.trim());
-    return Number.isFinite(parsed) ? parsed : undefined;
+    if (Number.isFinite(parsed)) {
+      return parsed;
+    }
   }
 
   // Fallback: check colon-delimited option tags of form `${key}:${number}`.
+  // Resolve duplicate numeric tags deterministically (highest finite numeric value),
+  // independent of Set insertion order.
   const prefix = `${key}:`;
-  for (const opt of context.options) {
+  let bestOptionValue: number | undefined;
+  for (const rawOpt of context.options) {
+    const opt = rawOpt.trim();
     if (opt.startsWith(prefix)) {
-      const tail = opt.slice(prefix.length);
+      const tail = opt.slice(prefix.length).trim();
       if (NUMERIC_SUFFIX_RE.test(tail)) {
         const parsed = Number(tail);
-        if (Number.isFinite(parsed)) {
-          return parsed;
+        if (Number.isFinite(parsed) && (bestOptionValue === undefined || parsed > bestOptionValue)) {
+          bestOptionValue = parsed;
         }
       }
     }
   }
-  return undefined;
+  return bestOptionValue;
 }
 
-function resolveDomainValue(key: string, context: RollContext): number | string | undefined {
-  return context.values.get(key);
+function resolveDomainValue(rawKey: string, context: RollContext): number | string | undefined {
+  return context.values.get(rawKey.trim());
+}
+
+function evaluateEqStatement(
+  rawKey: string,
+  expected: number | string,
+  context: RollContext,
+): { readonly matched: boolean; readonly actualLabel: string } {
+  const key = rawKey.trim();
+  const direct = resolveDomainValue(key, context);
+
+  if (typeof expected === "number") {
+    if (typeof direct === "number" && Number.isFinite(direct)) {
+      return { matched: direct === expected, actualLabel: String(direct) };
+    }
+    if (typeof direct === "string" && NUMERIC_SUFFIX_RE.test(direct.trim())) {
+      const parsed = Number(direct.trim());
+      if (Number.isFinite(parsed)) {
+        return { matched: parsed === expected, actualLabel: String(parsed) };
+      }
+    }
+    const fromOption = resolveNumericDomainValue(key, context);
+    if (fromOption !== undefined) {
+      return { matched: fromOption === expected, actualLabel: String(fromOption) };
+    }
+    return {
+      matched: context.options.has(`${key}:${String(expected)}`),
+      actualLabel: direct !== undefined ? String(direct) : "unset",
+    };
+  }
+
+  const expectedStr = expected.trim();
+  if (typeof direct === "string") {
+    const trimmedDirect = direct.trim();
+    return { matched: trimmedDirect === expectedStr, actualLabel: trimmedDirect };
+  }
+  if (typeof direct === "number" && Number.isFinite(direct)) {
+    return { matched: String(direct) === expectedStr, actualLabel: String(direct) };
+  }
+  return {
+    matched: context.options.has(`${key}:${expectedStr}`),
+    actualLabel: direct !== undefined ? String(direct) : "unset",
+  };
 }
 
 /**
@@ -181,7 +242,7 @@ export function evaluatePredicateStatement(
   }
 
   if (typeof statement === "string") {
-    return context.options.has(statement);
+    return context.options.has(statement.trim());
   }
 
   if ("and" in statement) {
@@ -198,11 +259,7 @@ export function evaluatePredicateStatement(
   }
   if ("eq" in statement) {
     const [key, expected] = statement.eq;
-    const actual = resolveDomainValue(key, context);
-    if (actual !== undefined) {
-      return actual === expected;
-    }
-    return context.options.has(`${key}:${String(expected)}`);
+    return evaluateEqStatement(key, expected, context).matched;
   }
   if ("gt" in statement) {
     const [key, threshold] = statement.gt;
@@ -251,11 +308,12 @@ function explainStatement(
   }
 
   if (typeof statement === "string") {
-    const matched = context.options.has(statement);
+    const trimmed = statement.trim();
+    const matched = context.options.has(trimmed);
     return {
       statement,
       matched,
-      detail: matched ? `option "${statement}" present` : `option "${statement}" missing`,
+      detail: matched ? `option "${trimmed}" present` : `option "${trimmed}" missing`,
     };
   }
 
@@ -301,13 +359,11 @@ function explainStatement(
   }
   if ("eq" in statement) {
     const [key, expected] = statement.eq;
-    const actual = resolveDomainValue(key, context);
-    const matched =
-      actual !== undefined ? actual === expected : context.options.has(`${key}:${String(expected)}`);
+    const eqRes = evaluateEqStatement(key, expected, context);
     return {
       statement,
-      matched,
-      detail: `${key} (${actual ?? "unset"}) === ${String(expected)}`,
+      matched: eqRes.matched,
+      detail: `${key.trim()} (${eqRes.actualLabel}) === ${String(expected)}`,
     };
   }
   if ("gt" in statement) {

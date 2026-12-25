@@ -92,6 +92,93 @@ const CMD_FF_POSITIVE_AC_TYPES = new Set<PF1BonusType>([
   "sacred",
 ]);
 
+const STACKING_TARGET_ALIASES: Readonly<Record<string, string>> = Object.freeze({
+  allsaves: "all-saves",
+  "all-saves": "all-saves",
+  all_saves: "all-saves",
+  allsavingthrows: "all-saves",
+  saves: "all-saves",
+  fortitude: "fort",
+  fort: "fort",
+  "save:fort": "fort",
+  reflex: "ref",
+  ref: "ref",
+  "save:ref": "ref",
+  will: "will",
+  "save:will": "will",
+  allattacks: "attack",
+  "all-attacks": "attack",
+  all_attacks: "attack",
+  attack: "attack",
+  "melee-attack": "melee-attack",
+  melee_attack: "melee-attack",
+  "attack:melee": "melee-attack",
+  "ranged-attack": "ranged-attack",
+  ranged_attack: "ranged-attack",
+  "attack:ranged": "ranged-attack",
+  damage: "damage",
+  "damage:melee": "melee-damage",
+  "melee-damage": "melee-damage",
+  melee_damage: "melee-damage",
+  "damage:ranged": "ranged-damage",
+  "ranged-damage": "ranged-damage",
+  ranged_damage: "ranged-damage",
+  ac: "ac",
+  "ac:dex": "ac",
+  "ac-normal": "ac-normal",
+  ac_normal: "ac-normal",
+  touch: "ac-touch",
+  "ac-touch": "ac-touch",
+  ac_touch: "ac-touch",
+  touchac: "ac-touch",
+  touch_ac: "ac-touch",
+  "ac:touch": "ac-touch",
+  flatfooted: "ac-ff",
+  "flat-footed": "ac-ff",
+  flat_footed: "ac-ff",
+  flatfootedac: "ac-ff",
+  flat_footed_ac: "ac-ff",
+  "ac-flat-footed": "ac-ff",
+  "ac-ff": "ac-ff",
+  ac_ff: "ac-ff",
+  "ac:ff": "ac-ff",
+  "ac:flat-footed": "ac-ff",
+  cmd: "cmd",
+  "cmd:dex": "cmd",
+  "cmd-ff": "cmd-ff",
+  cmd_ff: "cmd-ff",
+  cmdff: "cmd-ff",
+  "cmd-flat-footed": "cmd-ff",
+  "cmd:ff": "cmd-ff",
+  "cmd:flat-footed": "cmd-ff",
+  flatfootedcmd: "cmd-ff",
+  flat_footed_cmd: "cmd-ff",
+  cmb: "cmb",
+  init: "init",
+  initiative: "init",
+  "all-checks": "all-checks",
+  all_checks: "all-checks",
+  allchecks: "all-checks",
+  "ability-check:all": "all-checks",
+  "all-skills": "all-skills",
+  all_skills: "all-skills",
+  allskills: "all-skills",
+  "hp:max": "hp-max",
+  "hp-max": "hp-max",
+  str: "str",
+  dex: "dex",
+  con: "con",
+  int: "int",
+  wis: "wis",
+  cha: "cha",
+});
+
+function normalizeStackingTarget(rawTarget: string): string {
+  const trimmed = rawTarget.trim();
+  const lower = trimmed.toLowerCase();
+  return STACKING_TARGET_ALIASES[lower] ?? trimmed;
+}
+
 /**
  * Project a broad PF1e selector into canonical leaf targets before canonical `resolveBonusLedger` reduction.
  */
@@ -99,11 +186,14 @@ export function projectTargetSelectors(
   entry: LedgerModifierEntry,
   options: StackingLedgerOptions = {},
 ): LedgerModifierEntry[] {
-  const { target, value } = entry;
-  // Normalize bonusType aliases (e.g. "naturalarmorenhancement", "natural_armor") BEFORE
-  // Touch AC exclusion and CMD AC projection checks (CRB pp. 179, 199).
+  // Normalize target and bonusType aliases FIRST before Touch AC, FF/Deny-Dex, and CMD guards (CRB pp. 179, 198, 199).
+  const target = normalizeStackingTarget(entry.target);
+  const { value } = entry;
   const bonusType = normalizeBonusType(entry.bonusType);
-  const normalizedEntry = bonusType === entry.bonusType ? entry : { ...entry, bonusType };
+  const normalizedEntry =
+    bonusType === entry.bonusType && target === entry.target
+      ? entry
+      : { ...entry, target, bonusType };
   const isPenalty = value < 0 || bonusType === "penalty";
   // PF1e CRB p. 199: CMD applies its own Special Size Modifier (opposite sign of AC size mod),
   // so negative `size` AC modifiers must never project into CMD or FF-CMD.
@@ -115,6 +205,8 @@ export function projectTargetSelectors(
   const ffDenyDex = options.denyDexCauses !== undefined
     ? flatFootedDeniesDex(options.denyDexCauses, hasUD)
     : !hasUD;
+  const isPositiveDodge = !isPenalty && bonusType === "dodge";
+  const isPositiveDexOrDodge = isPositiveDodge || (!isPenalty && normalizedEntry.abilitySource === "dex");
 
   if (target === "all-saves") {
     return [
@@ -126,8 +218,6 @@ export function projectTargetSelectors(
 
   if (target === "ac") {
     const projected: LedgerModifierEntry[] = [];
-    const isPositiveDodge = !isPenalty && bonusType === "dodge";
-    const isPositiveDexOrDodge = isPositiveDodge || (!isPenalty && normalizedEntry.abilitySource === "dex");
 
     // ac-normal (positive dodge & Dex stripped iff effectiveDenyDex)
     if (!(denyDex && isPositiveDexOrDodge)) {
@@ -157,8 +247,34 @@ export function projectTargetSelectors(
     return projected;
   }
 
+  // Direct leaf AC/CMD selectors enforce the same Touch/FF/Deny-Dex/CMD-penalty guards (CRB pp. 179, 199).
+  if (target === "ac-normal") {
+    const projected: LedgerModifierEntry[] = [];
+    if (!(denyDex && isPositiveDexOrDodge)) {
+      projected.push({ ...normalizedEntry, target: "ac-normal" });
+    }
+    if (isAcPenaltyForCmd) {
+      projected.push({ ...normalizedEntry, target: "cmd" });
+      projected.push({ ...normalizedEntry, target: "cmd-ff" });
+    }
+    return projected;
+  }
+
+  if (target === "ac-touch") {
+    if ((!isPenalty && TOUCH_EXCLUDED_AC_TYPES.has(bonusType)) || (denyDex && isPositiveDexOrDodge)) {
+      return [];
+    }
+    return [{ ...normalizedEntry, target: "ac-touch" }];
+  }
+
+  if (target === "ac-ff") {
+    if (ffDenyDex && isPositiveDexOrDodge) {
+      return [];
+    }
+    return [{ ...normalizedEntry, target: "ac-ff" }];
+  }
+
   if (target === "cmd") {
-    const isPositiveDexOrDodge = !isPenalty && (bonusType === "dodge" || normalizedEntry.abilitySource === "dex");
     const projected: LedgerModifierEntry[] = [];
     if (!(denyDex && isPositiveDexOrDodge)) {
       projected.push({ ...normalizedEntry, target: "cmd" });
@@ -169,11 +285,19 @@ export function projectTargetSelectors(
     return projected;
   }
 
+  if (target === "cmd-ff") {
+    if (ffDenyDex && isPositiveDexOrDodge) {
+      return [];
+    }
+    return [{ ...normalizedEntry, target: "cmd-ff" }];
+  }
+
   if (target === "attack") {
     return [
       { ...normalizedEntry, target: "attack" },
       { ...normalizedEntry, target: "melee-attack" },
       { ...normalizedEntry, target: "ranged-attack" },
+      { ...normalizedEntry, target: "cmb" },
     ];
   }
 
@@ -182,6 +306,13 @@ export function projectTargetSelectors(
       { ...normalizedEntry, target: "damage" },
       { ...normalizedEntry, target: "melee-damage" },
       { ...normalizedEntry, target: "ranged-damage" },
+    ];
+  }
+
+  if (target === "all-checks") {
+    return [
+      { ...normalizedEntry, target: "ability-check:all" },
+      { ...normalizedEntry, target: "init" },
     ];
   }
 
@@ -282,7 +413,11 @@ export class RulesBonusLedger implements StackingLedgerLike {
         ...(entry.abilityDerivation !== undefined ? { abilityDerivation: entry.abilityDerivation } : {}),
       }));
 
-      const res = resolveBonusLedger(canonicalTarget, ledgerEntries);
+      const res = resolveBonusLedger(canonicalTarget, ledgerEntries, {
+        ...(this.options.denyDexCauses !== undefined ? { denyDexCauses: this.options.denyDexCauses } : {}),
+        ...(this.options.hasUncannyDodge !== undefined ? { hasUncannyDodge: this.options.hasUncannyDodge } : {}),
+        rejectInherentOnNonAbility: true,
+      });
       totals.set(target, res.total);
       for (let s = 0; s < res.shadowedModifiers.length; s += 1) {
         const diag = res.shadowedModifiers[s]!;

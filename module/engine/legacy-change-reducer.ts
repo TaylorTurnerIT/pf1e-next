@@ -87,6 +87,10 @@ export function normalizeLegacyBucketKey(rawType: string | null | undefined): st
   if (lower in KNOWN_LEGACY_TYPE_MAP) {
     return KNOWN_LEGACY_TYPE_MAP[lower]!;
   }
+  const compact = lower.replace(/[\s_-]+/g, "");
+  if (compact in KNOWN_LEGACY_TYPE_MAP) {
+    return KNOWN_LEGACY_TYPE_MAP[compact]!;
+  }
   return lower;
 }
 
@@ -140,15 +144,25 @@ export function getCanonicalChangeSourceKey(change: LegacyChangeLike, index: num
   return `anon:${index}`;
 }
 
+const ABILITY_SCORE_PATH_RE = /^system\.abilities\.(?:str|dex|con|int|wis|cha)\.(?:total|base|value)$/i;
+
+function compareCodeUnits(a: string, b: string): number {
+  if (a < b) return -1;
+  if (a > b) return 1;
+  return 0;
+}
+
 /**
  * Returns true iff a PF1 target path or short key refers to one of the 6 ability scores
  * (str, dex, con, int, wis, cha) where CRB p. 15 / BonusAlgebra.lean applies the +5 inherent cap.
+ * Restricts `system.abilities.*` strictly to score paths (`total|base|value`), excluding
+ * derived subpaths such as `.checkMod`, `.damage`, or `.mod`.
  */
 export function isAbilityTargetPath(targetPath: string | null | undefined): boolean {
   if (!targetPath) return false;
   const trimmed = targetPath.trim();
   if (!trimmed) return false;
-  if (trimmed.startsWith("system.abilities.")) return true;
+  if (ABILITY_SCORE_PATH_RE.test(trimmed)) return true;
   const lower = trimmed.toLowerCase();
   if (lower.startsWith("ability:")) return isAbilityTarget(lower.slice("ability:".length));
   return isAbilityTarget(lower);
@@ -186,9 +200,7 @@ export function reduceLegacyChanges<T extends LegacyChangeLike>(
     return { selected: [], total: 0, effectiveValues: new Map(), byType: {} };
   }
 
-  const targetIsAbility =
-    isAbilityTargetPath(options.targetPath) ||
-    active.some((c) => isAbilityTargetPath(c.target));
+  const defaultTargetIsAbility = isAbilityTargetPath(options.targetPath);
 
   interface IndexedItem {
     readonly change: T;
@@ -197,6 +209,7 @@ export function reduceLegacyChanges<T extends LegacyChangeLike>(
     readonly bucketKey: string;
     readonly value: number;
     readonly abMod: AbilityKey | null;
+    readonly isAbilityTarget: boolean;
   }
 
   const nonNumeric = new Set<T>();
@@ -208,6 +221,30 @@ export function reduceLegacyChanges<T extends LegacyChangeLike>(
 
   const bucketRank = (key: string): number =>
     key in PF1_BONUS_TYPE_RANK ? PF1_BONUS_TYPE_RANK[key as PF1BonusType] : 999;
+
+  const isBetterPositive = (candidate: IndexedItem, prev: IndexedItem): boolean => {
+    if (candidate.value !== prev.value) return candidate.value > prev.value;
+    const rankDiff = bucketRank(candidate.bucketKey) - bucketRank(prev.bucketKey);
+    if (rankDiff !== 0) return rankDiff < 0;
+    const srcDiff = compareCodeUnits(candidate.sourceKey, prev.sourceKey);
+    if (srcDiff !== 0) return srcDiff < 0;
+    return compareCodeUnits(
+      String(candidate.change.uniqueId ?? candidate.change.id ?? candidate.change._id ?? ""),
+      String(prev.change.uniqueId ?? prev.change.id ?? prev.change._id ?? ""),
+    ) < 0;
+  };
+
+  const isWorsePenalty = (candidate: IndexedItem, prev: IndexedItem): boolean => {
+    if (candidate.value !== prev.value) return candidate.value < prev.value;
+    const rankDiff = bucketRank(candidate.bucketKey) - bucketRank(prev.bucketKey);
+    if (rankDiff !== 0) return rankDiff < 0;
+    const srcDiff = compareCodeUnits(candidate.sourceKey, prev.sourceKey);
+    if (srcDiff !== 0) return srcDiff < 0;
+    return compareCodeUnits(
+      String(candidate.change.uniqueId ?? candidate.change.id ?? candidate.change._id ?? ""),
+      String(prev.change.uniqueId ?? prev.change.id ?? prev.change._id ?? ""),
+    ) < 0;
+  };
 
   const mergeOptAbility = (a: AbilityKey | null, b: AbilityKey | null): AbilityKey | null => {
     if (a && b) return a <= b ? a : b;
@@ -233,9 +270,30 @@ export function reduceLegacyChanges<T extends LegacyChangeLike>(
     const bucketKey = normalizeLegacyBucketKey(ch.type);
     const sourceKey = getCanonicalChangeSourceKey(ch, i);
     const signedVal = bucketKey === "penalty" && ch.value > 0 ? -ch.value : ch.value;
+    const changeHasExplicitTarget = typeof ch.target === "string" && ch.target.trim().length > 0;
+    const changeIsAbility = changeHasExplicitTarget
+      ? isAbilityTargetPath(ch.target)
+      : defaultTargetIsAbility;
+
+    // CRB pp. 15, 537; BonusAlgebra.lean:105-113; Z3 A_ABILITY_CAP_01:
+    // Positive inherent bonuses on non-ability targets are rejected/zeroed per-change
+    // so mixed batches never contaminate non-ability targets.
+    if (bucketKey === "inherent" && signedVal > 0 && !changeIsAbility) {
+      continue;
+    }
+
     const isStack = bucketKey in PF1_BONUS_TYPE_RANK && isStackingBonusType(bucketKey as PF1BonusType);
+    // Paizo June 2013 FAQ #v5748eaic9sgk & BonusAlgebra.lean:321:
+    // Default omitted abilityDerivation to "untypedAbilityMod" ONLY when bucketKey === "untyped".
+    const resolvedAbilityDerivation: AbilityDerivation =
+      ch.abilityDerivation ??
+      (ch.abilitySource
+        ? bucketKey === "untyped"
+          ? "untypedAbilityMod"
+          : "typedFromAbility"
+        : "none");
     const abMod: AbilityKey | null =
-      isStack && ch.abilitySource && ch.abilityDerivation !== "typedFromAbility"
+      isStack && ch.abilitySource && resolvedAbilityDerivation === "untypedAbilityMod"
         ? ch.abilitySource
         : null;
 
@@ -246,15 +304,12 @@ export function reduceLegacyChanges<T extends LegacyChangeLike>(
       bucketKey,
       value: signedVal,
       abMod,
+      isAbilityTarget: changeIsAbility,
     };
 
     if (signedVal < 0) {
       const prev = penaltyBySource.get(sourceKey);
-      if (
-        !prev ||
-        signedVal < prev.value ||
-        (signedVal === prev.value && bucketRank(bucketKey) < bucketRank(prev.bucketKey))
-      ) {
+      if (!prev || isWorsePenalty(item, prev)) {
         penaltyBySource.set(sourceKey, item);
       }
     } else if (isStack) {
@@ -264,10 +319,7 @@ export function reduceLegacyChanges<T extends LegacyChangeLike>(
         stackPosBySource.set(sourceKey, item);
       } else {
         const mergedAb = mergeOptAbility(prev.abMod, abMod);
-        const takeNew =
-          signedVal > prev.value ||
-          (signedVal === prev.value && bucketRank(bucketKey) < bucketRank(prev.bucketKey));
-        const winner = takeNew ? item : prev;
+        const winner = isBetterPositive(item, prev) ? item : prev;
         stackPosBySource.set(sourceKey, {
           ...winner,
           abMod: mergedAb,
@@ -276,7 +328,7 @@ export function reduceLegacyChanges<T extends LegacyChangeLike>(
     } else {
       // Non-stacking positive typed bonus: max(+) per bucketKey (no cross-type same-source dedup)
       const prev = nonStackPosByType.get(bucketKey);
-      if (!prev || signedVal > prev.value) {
+      if (!prev || isBetterPositive(item, prev)) {
         nonStackPosByType.set(bucketKey, item);
       }
     }
@@ -288,7 +340,7 @@ export function reduceLegacyChanges<T extends LegacyChangeLike>(
   for (const item of stackPosBySource.values()) {
     if (item.abMod) {
       const prev = stackByAbility.get(item.abMod);
-      if (!prev || item.value > prev.value) {
+      if (!prev || isBetterPositive(item, prev)) {
         stackByAbility.set(item.abMod, item);
       }
     } else {
@@ -306,7 +358,7 @@ export function reduceLegacyChanges<T extends LegacyChangeLike>(
 
   const commitWinner = (item: IndexedItem): void => {
     let eff = item.value;
-    if (item.bucketKey === "inherent" && targetIsAbility && eff > 5) {
+    if (item.bucketKey === "inherent" && item.isAbilityTarget && eff > 5) {
       eff = 5;
     }
     winningSet.add(item.change);

@@ -635,6 +635,7 @@ export interface FoundryLikeItem {
       readonly material?: string;
       readonly enchantments?: readonly string[];
       readonly isConstantMagicBonus?: boolean;
+      readonly isMagicItem?: boolean;
     };
   };
   readonly system?: {
@@ -643,6 +644,7 @@ export interface FoundryLikeItem {
     readonly subType?: string;
     readonly equipmentSubtype?: string;
     readonly slot?: string;
+    readonly enh?: number | null;
     readonly equipped?: boolean;
     readonly carried?: boolean;
     readonly active?: boolean;
@@ -779,6 +781,73 @@ export function detectItemConstantMagicBonus(item: FoundryLikeItem, isArmorOrShi
   return CONSTANT_WORN_SLOTS.has(slot) || subType === "wondrous" || subType === "other";
 }
 
+const MAGIC_CONSUMABLE_SUBTYPES = new Set<string>(["wand", "staff", "rod", "scroll", "potion"]);
+
+/**
+ * Detects whether an item is a magic item suppressed inside an Antimagic Field (CRB p. 241),
+ * independent of whether it grants a constant worn bonus during polymorph melding
+ * (e.g. +2 Fire Resistance Full Plate, magic weapons, activated Boots of Speed, wands/scrolls).
+ */
+export function detectItemIsMagicItem(
+  item: FoundryLikeItem,
+  isArmorOrShield: boolean,
+  isConstantMagicBonus: boolean,
+  armorMeta?: ExtractedArmorDefenseMetadata | null,
+): boolean {
+  if (item.flags?.["pf1-next"]?.isMagicItem === true) return true;
+  if (item.flags?.["pf1-next"]?.isMagicItem === false) return false;
+
+  if (isConstantMagicBonus) return true;
+
+  const sys = item.system ?? {};
+  const type = String(item.type ?? "").trim().toLowerCase();
+  const subType = String(sys.subType ?? "").trim().toLowerCase();
+  const slot = String(sys.slot ?? "").trim().toLowerCase();
+
+  if (isArmorOrShield) {
+    const enhAc = Number(sys.armor?.enh ?? 0) || 0;
+    if (enhAc > 0) return true;
+    if (
+      armorMeta &&
+      (armorMeta.enchantments.length > 0 ||
+        armorMeta.energyResistance.length > 0 ||
+        armorMeta.sr > 0 ||
+        armorMeta.hasGhostTouch ||
+        armorMeta.hasWildEnchant ||
+        armorMeta.fortificationPercent > 0)
+    ) {
+      return true;
+    }
+    return false;
+  }
+
+  if (type === "weapon") {
+    const enh = Number(sys.enh ?? 0) || 0;
+    if (enh > 0) return true;
+    if (Array.isArray(item.flags?.["pf1-next"]?.enchantments) && item.flags["pf1-next"].enchantments.length > 0) {
+      return true;
+    }
+    if (Array.isArray(sys.specialAbilities) && sys.specialAbilities.length > 0) {
+      return true;
+    }
+    return false;
+  }
+
+  if (type === "equipment") {
+    if (CONSTANT_WORN_SLOTS.has(slot) || subType === "wondrous") return true;
+    if (Array.isArray(item.flags?.["pf1-next"]?.enchantments) && item.flags["pf1-next"].enchantments.length > 0) {
+      return true;
+    }
+    return false;
+  }
+
+  if (type === "consumable") {
+    return MAGIC_CONSUMABLE_SUBTYPES.has(subType);
+  }
+
+  return false;
+}
+
 /**
  * Estimates Fighter Armor Training Max Dex bonus from actor class features (`+1` per 4 levels, max `+4`,
  * or explicit Armor Training N feature name).
@@ -858,6 +927,7 @@ export interface ExtractedPipelineItemMetadata {
   readonly isPhysicalGear: boolean;
   readonly isArmorOrShield: boolean;
   readonly isConstantMagicBonus: boolean;
+  readonly isMagicItem: boolean;
   readonly hasWildEnchant: boolean;
   readonly hasGhostTouch: boolean;
   readonly fortificationPercent: FortificationPercent;
@@ -912,6 +982,7 @@ export function extractPipelineItemMetadata(
   const effectiveArmorCategory: ArmorCategory = armorMeta ? armorMeta.effectiveArmorCategory : "none";
   const enchantments = armorMeta ? armorMeta.enchantments : [];
   const isConstantMagicBonus = detectItemConstantMagicBonus(item, isArmorOrShield);
+  const isMagicItem = detectItemIsMagicItem(item, isArmorOrShield, isConstantMagicBonus, armorMeta);
   const isSizeSpell = detectItemIsSizeSpell(item);
   const rules = mergeDeduplicatedItemRules(item);
 
@@ -936,6 +1007,7 @@ export function extractPipelineItemMetadata(
     isPhysicalGear,
     isArmorOrShield,
     isConstantMagicBonus,
+    isMagicItem,
     hasWildEnchant,
     isSizeSpell,
     ...(typeof sys.abilityType === "string" && sys.abilityType.trim()
@@ -975,6 +1047,7 @@ export function extractPipelineItemMetadata(
     isPhysicalGear,
     isArmorOrShield,
     isConstantMagicBonus,
+    isMagicItem,
     hasWildEnchant,
     hasGhostTouch,
     fortificationPercent,

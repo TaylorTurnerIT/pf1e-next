@@ -124,9 +124,12 @@ const TARGET_ALIASES: Readonly<Record<string, string>> = Object.freeze({
   saves: "allsaves",
   fortitude: "fort",
   fort: "fort",
+  "save:fort": "fort",
   reflex: "ref",
   ref: "ref",
+  "save:ref": "ref",
   will: "will",
+  "save:will": "will",
   allattacks: "allattacks",
   "all-attacks": "allattacks",
   all_attacks: "allattacks",
@@ -139,7 +142,15 @@ const TARGET_ALIASES: Readonly<Record<string, string>> = Object.freeze({
   "ranged-attack": "ranged",
   ranged_attack: "ranged",
   "attack:ranged": "ranged",
+  damage: "damage",
+  "damage:melee": "melee-damage",
+  "melee-damage": "melee-damage",
+  melee_damage: "melee-damage",
+  "damage:ranged": "ranged-damage",
+  "ranged-damage": "ranged-damage",
+  ranged_damage: "ranged-damage",
   ac: "ac",
+  "ac:dex": "ac",
   "ac-normal": "ac",
   ac_normal: "ac",
   touch: "touch",
@@ -162,6 +173,7 @@ const TARGET_ALIASES: Readonly<Record<string, string>> = Object.freeze({
   initiative: "init",
   cmb: "cmb",
   cmd: "cmd",
+  "cmd:dex": "cmd",
   "cmd-ff": "cmd-ff",
   cmd_ff: "cmd-ff",
   cmdff: "cmd-ff",
@@ -170,6 +182,9 @@ const TARGET_ALIASES: Readonly<Record<string, string>> = Object.freeze({
   "cmd:flat-footed": "cmd-ff",
   flatfootedcmd: "cmd-ff",
   flat_footed_cmd: "cmd-ff",
+  hp: "hp",
+  "hp:con": "hp",
+  "hp:max": "hp-max",
   cl: "cl",
   "caster-level": "cl",
   caster_level: "cl",
@@ -187,6 +202,7 @@ const DEFAULT_REPLACED_ABILITY_BY_TARGET: Readonly<Record<string, AbilityKey>> =
   attack: "str",
   melee: "str",
   damage: "str",
+  "melee-damage": "str",
   cmb: "str",
   fort: "con",
   hp: "con",
@@ -214,6 +230,12 @@ export interface BonusLedgerEntry {
   readonly isStatReplacement?: boolean;
   readonly replacesAbility?: AbilityKey | null;
   readonly replacementMode?: "replace" | "replace-if-higher";
+  /**
+   * When true, positive bonuses from this entry are stripped when flat-footed / denied Dex.
+   * Defaults to `true` when `isStatReplacement` replaces `"dex"` (e.g., Sidestep Secret),
+   * unless explicitly set to `false` (e.g., Nature's Whispers).
+   */
+  readonly denyWhenFlatFooted?: boolean;
   readonly maxCap?: number | null;
   readonly minFloor?: number | null;
   readonly enabled?: boolean;
@@ -252,9 +274,9 @@ export interface BonusResolveOptions {
   /** True when the actor has Uncanny Dodge (retains Dex & Dodge bonuses while Flat-Footed / vs invisible attacker). */
   readonly hasUncannyDodge?: boolean;
   /**
-   * When true, positive inherent bonuses targeting non-ability statistics are rejected
-   * per CRB p. 15 / Z3 `A_ABILITY_CAP_01`. Default false preserves exact BonusAlgebra.lean
-   * clamp semantics for arbitrary synthetic entries.
+   * When true (the default, matching CRB pp. 15, 537, `BonusAlgebra.lean:105-113`
+   * `clampEntryValue`, and Z3 `A_ABILITY_CAP_01`), positive inherent bonuses targeting
+   * non-ability statistics are rejected. Pass `false` only to opt out explicitly.
    */
   readonly rejectInherentOnNonAbility?: boolean;
   /**
@@ -289,6 +311,7 @@ interface NormalizedEntry {
   readonly isStatReplacement: boolean;
   readonly replacesAbility: AbilityKey | null;
   readonly replacementMode: "replace" | "replace-if-higher";
+  readonly denyWhenFlatFooted: boolean;
   readonly maxCap: number | null;
   readonly minFloor: number | null;
   readonly enabled: boolean;
@@ -360,6 +383,8 @@ export function expandProjectedTargets(target: string): readonly string[] {
       return ["allattacks", "attack", "melee", "ranged"];
     case "attack":
       return ["attack", "melee", "ranged"];
+    case "damage":
+      return ["damage", "melee-damage", "ranged-damage"];
     case "ac":
       return ["ac", "touch", "flatFooted"];
     case "cmd":
@@ -581,10 +606,14 @@ function normalizeEntry(entry: BonusLedgerEntry): NormalizedEntry {
   const canonicalSourceTag = canonicalizeSourceTag(sourceTag);
   const sourceLabel = (entry.sourceLabel ?? entry.sourceTag).trim() || sourceTag;
   const abilitySource = entry.abilitySource ?? null;
+  // Paizo June 2013 FAQ #v5748eaic9sgk & BonusAlgebra.lean:321:
+  // Only untyped ability additions deduplicate in the `untypedAbilityMod` bucket;
+  // typed bonuses derived from an ability (including dodge, circumstance, racial, deflection,
+  // sacred, etc.) default to `"typedFromAbility"`.
   const abilityDerivation: AbilityDerivation =
     entry.abilityDerivation ??
     (abilitySource !== null
-      ? isStackingBonusType(bonusType)
+      ? bonusType === "untyped"
         ? "untypedAbilityMod"
         : "typedFromAbility"
       : "none");
@@ -602,6 +631,15 @@ function normalizeEntry(entry: BonusLedgerEntry): NormalizedEntry {
     }
   }
 
+  const isStatReplacement = Boolean(entry.isStatReplacement);
+  const replacesAbility =
+    entry.replacesAbility ??
+    (isStatReplacement ? DEFAULT_REPLACED_ABILITY_BY_TARGET[originalTarget] ?? null : null);
+  const denyWhenFlatFooted =
+    entry.denyWhenFlatFooted !== undefined
+      ? Boolean(entry.denyWhenFlatFooted)
+      : Boolean(isStatReplacement && replacesAbility === "dex");
+
   return {
     id: entry.id,
     originalTarget,
@@ -613,9 +651,10 @@ function normalizeEntry(entry: BonusLedgerEntry): NormalizedEntry {
     sourceLabel,
     abilitySource,
     abilityDerivation,
-    isStatReplacement: Boolean(entry.isStatReplacement),
-    replacesAbility: entry.replacesAbility ?? null,
+    isStatReplacement,
+    replacesAbility,
     replacementMode: entry.replacementMode ?? "replace",
+    denyWhenFlatFooted,
     maxCap: entry.maxCap ?? null,
     minFloor: entry.minFloor ?? null,
     enabled: entry.enabled !== false,
@@ -669,12 +708,15 @@ export function resolveBonusLedger(
   const denyOnFlatFootedAc = denyDexCauses !== undefined
     ? flatFootedDeniesDex(denyDexCauses, actorHasUncannyDodge)
     : !actorHasUncannyDodge;
-  const rejectInherentOnNonAbility = Boolean(options.rejectInherentOnNonAbility);
+  const rejectInherentOnNonAbility = options.rejectInherentOnNonAbility ?? true;
 
   const shadowedModifiers: ShadowedModifierDiagnostic[] = [];
   const rejectedModifiers: RejectedModifierDiagnostic[] = [];
-  const eligible: NormalizedEntry[] = [];
+  const preReplacement: NormalizedEntry[] = [];
 
+  // Pass 1: Target applicability + enabled/finite validation only.
+  // Keep zero-value and Dex/flat-footed entries intact so StatReplacement resolves
+  // against the true unstripped base modifier (CRB pp. 136, 179; APG p. 48; Trap_130).
   for (const raw of entries) {
     const entry = normalizeEntry(raw);
     if (!entryAppliesToTarget(entry, normTarget, options)) {
@@ -705,6 +747,84 @@ export function resolveBonusLedger(
       continue;
     }
 
+    preReplacement.push(entry);
+  }
+
+  // Pass 2: Stat Replacement resolution (Trap_130) BEFORE zero-value and flat-footed filtering.
+  const replacementEntries = preReplacement.filter((e) => e.isStatReplacement);
+  const suppressedByReplacement = new Map<NormalizedEntry, NormalizedEntry>();
+
+  if (replacementEntries.length > 0) {
+    const replacementsByAbility = new Map<AbilityKey, NormalizedEntry[]>();
+    for (const repl of replacementEntries) {
+      const replacedAb =
+        repl.replacesAbility ?? DEFAULT_REPLACED_ABILITY_BY_TARGET[normTarget] ?? null;
+      if (replacedAb === null) {
+        continue;
+      }
+      const bucket = replacementsByAbility.get(replacedAb);
+      if (bucket) {
+        bucket.push(repl);
+      } else {
+        replacementsByAbility.set(replacedAb, [repl]);
+      }
+    }
+
+    for (const [replacedAb, replGroup] of replacementsByAbility.entries()) {
+      replGroup.sort(comparePositiveWinners);
+      const bestRepl = replGroup[0];
+      if (!bestRepl) {
+        continue;
+      }
+      for (const losingRepl of replGroup.slice(1)) {
+        suppressedByReplacement.set(losingRepl, bestRepl);
+      }
+
+      // Base non-replacement entries for the replaced ability.
+      const baseEntries = preReplacement.filter(
+        (e) =>
+          !e.isStatReplacement &&
+          e.abilitySource === replacedAb &&
+          getUntypedAbilityMod(e) === replacedAb,
+      );
+
+      if (bestRepl.replacementMode === "replace-if-higher") {
+        const sortedBase = [...baseEntries].sort(comparePositiveWinners);
+        const bestBase = sortedBase[0];
+        if (bestBase && bestBase.effectiveValue >= bestRepl.effectiveValue) {
+          suppressedByReplacement.set(bestRepl, bestBase);
+          continue;
+        }
+      }
+
+      for (const baseEntry of baseEntries) {
+        suppressedByReplacement.set(baseEntry, bestRepl);
+      }
+    }
+  }
+
+  const postReplacement: NormalizedEntry[] = [];
+  for (const entry of preReplacement) {
+    const replacer = suppressedByReplacement.get(entry);
+    if (replacer) {
+      rejectedModifiers.push({
+        target: normTarget,
+        bonusType: entry.bonusType,
+        rawValue: entry.rawValue,
+        sourceLabel: entry.sourceLabel,
+        sourceTag: entry.sourceTag,
+        reason: "stat-replaced",
+        replacedByTag: replacer.sourceTag,
+        replacedByLabel: replacer.sourceLabel,
+      });
+    } else {
+      postReplacement.push(entry);
+    }
+  }
+
+  // Pass 3: Zero-value rejection, Touch AC, Deny-Dex / Flat-Footed, and Inherent cap/guard.
+  const activeEntries: NormalizedEntry[] = [];
+  for (const entry of postReplacement) {
     if (entry.effectiveValue === 0) {
       rejectedModifiers.push({
         target: normTarget,
@@ -730,12 +850,17 @@ export function resolveBonusLedger(
       continue;
     }
 
-    // AC / Touch / CMD exclude positive dodge & Dexterity bonuses when effectiveDenyDex is true (Master Spec v2.5 L1.2).
+    const isDexOrReplacedDexDenied = entry.isStatReplacement
+      ? entry.denyWhenFlatFooted || (entry.abilitySource === "dex" && entry.replacesAbility === null)
+      : entry.abilitySource === "dex";
+    const isFlatFootedExcluded = entry.bonusType === "dodge" || isDexOrReplacedDexDenied;
+
+    // AC / Touch / CMD exclude positive dodge & Dexterity (or Dex-replacing) bonuses when effectiveDenyDex is true (Master Spec v2.5 L1.2).
     if (
       (normTarget === "ac" || normTarget === "ac-normal" || normTarget === "touch" || normTarget === "ac-touch" || normTarget === "cmd") &&
       denyOnNormalAc &&
       entry.effectiveValue > 0 &&
-      (entry.bonusType === "dodge" || entry.abilitySource === "dex")
+      isFlatFootedExcluded
     ) {
       rejectedModifiers.push({
         target: normTarget,
@@ -748,12 +873,12 @@ export function resolveBonusLedger(
       continue;
     }
 
-    // Flat-Footed AC / FF CMD exclude positive dodge and Dexterity bonuses iff flatFootedDeniesDex (CRB p. 179; Master Spec v2.5 L1.2).
+    // Flat-Footed AC / FF CMD exclude positive dodge & Dexterity (or Dex-replacing) bonuses iff flatFootedDeniesDex (CRB p. 179; Master Spec v2.5 L1.2).
     if (
       (normTarget === "flatFooted" || normTarget === "ac-ff" || normTarget === "cmd-ff") &&
       denyOnFlatFootedAc &&
       entry.effectiveValue > 0 &&
-      (entry.bonusType === "dodge" || entry.abilitySource === "dex")
+      isFlatFootedExcluded
     ) {
       rejectedModifiers.push({
         target: normTarget,
@@ -766,7 +891,7 @@ export function resolveBonusLedger(
       continue;
     }
 
-    // Optional strict CRB p. 15 guard for non-ability inherent bonuses.
+    // Strict CRB pp. 15, 537 / BonusAlgebra.lean:105-113 / Z3 A_ABILITY_CAP_01 guard for non-ability inherent bonuses.
     if (
       rejectInherentOnNonAbility &&
       entry.bonusType === "inherent" &&
@@ -801,83 +926,11 @@ export function resolveBonusLedger(
         winningValue: 5,
         reason: "inherent-cap",
       });
-      eligible.push(clampedEntry);
+      activeEntries.push(clampedEntry);
       continue;
     }
 
-    eligible.push(entry);
-  }
-
-  // Stat Replacement resolution (Trap_130): strictly order-independent.
-  const replacementEntries = eligible.filter((e) => e.isStatReplacement);
-  const suppressedByReplacement = new Map<NormalizedEntry, NormalizedEntry>();
-
-  if (replacementEntries.length > 0) {
-    const replacementsByAbility = new Map<AbilityKey, NormalizedEntry[]>();
-    for (const repl of replacementEntries) {
-      const replacedAb =
-        repl.replacesAbility ?? DEFAULT_REPLACED_ABILITY_BY_TARGET[normTarget] ?? null;
-      if (replacedAb === null) {
-        continue;
-      }
-      const bucket = replacementsByAbility.get(replacedAb);
-      if (bucket) {
-        bucket.push(repl);
-      } else {
-        replacementsByAbility.set(replacedAb, [repl]);
-      }
-    }
-
-    for (const [replacedAb, replGroup] of replacementsByAbility.entries()) {
-      replGroup.sort(comparePositiveWinners);
-      const bestRepl = replGroup[0];
-      if (!bestRepl) {
-        continue;
-      }
-      for (const losingRepl of replGroup.slice(1)) {
-        suppressedByReplacement.set(losingRepl, bestRepl);
-      }
-
-      // Base non-replacement entries for the replaced ability.
-      const baseEntries = eligible.filter(
-        (e) =>
-          !e.isStatReplacement &&
-          e.abilitySource === replacedAb &&
-          getUntypedAbilityMod(e) === replacedAb,
-      );
-
-      if (bestRepl.replacementMode === "replace-if-higher") {
-        const sortedBase = [...baseEntries].sort(comparePositiveWinners);
-        const bestBase = sortedBase[0];
-        if (bestBase && bestBase.effectiveValue >= bestRepl.effectiveValue) {
-          suppressedByReplacement.set(bestRepl, bestBase);
-          continue;
-        }
-      }
-
-      for (const baseEntry of baseEntries) {
-        suppressedByReplacement.set(baseEntry, bestRepl);
-      }
-    }
-  }
-
-  const activeEntries: NormalizedEntry[] = [];
-  for (const entry of eligible) {
-    const replacer = suppressedByReplacement.get(entry);
-    if (replacer) {
-      rejectedModifiers.push({
-        target: normTarget,
-        bonusType: entry.bonusType,
-        rawValue: entry.rawValue,
-        sourceLabel: entry.sourceLabel,
-        sourceTag: entry.sourceTag,
-        reason: "stat-replaced",
-        replacedByTag: replacer.sourceTag,
-        replacedByLabel: replacer.sourceLabel,
-      });
-    } else {
-      activeEntries.push(entry);
-    }
+    activeEntries.push(entry);
   }
 
   const winningModifiers: ResolvedModifier[] = [];
@@ -1081,9 +1134,14 @@ export function resolveBonusLedger(
  */
 export class BonusLedger {
   private readonly _entries: BonusLedgerEntry[];
+  private readonly _defaultOptions: BonusResolveOptions;
 
-  constructor(initialEntries: readonly BonusLedgerEntry[] = []) {
+  constructor(
+    initialEntries: readonly BonusLedgerEntry[] = [],
+    defaultOptions: BonusResolveOptions = {},
+  ) {
     this._entries = [...initialEntries];
+    this._defaultOptions = { ...defaultOptions };
   }
 
   get entries(): readonly BonusLedgerEntry[] {
@@ -1103,11 +1161,14 @@ export class BonusLedger {
   }
 
   clone(): BonusLedger {
-    return new BonusLedger(this._entries);
+    return new BonusLedger(this._entries, this._defaultOptions);
   }
 
   resolve(target: string, options: BonusResolveOptions = {}): BonusResolution {
-    return resolveBonusLedger(target, this._entries, options);
+    return resolveBonusLedger(target, this._entries, {
+      ...this._defaultOptions,
+      ...options,
+    });
   }
 
   total(target: string, options: BonusResolveOptions = {}): number {

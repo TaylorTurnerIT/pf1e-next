@@ -104,9 +104,17 @@ describe("L1b — Legacy Core Reducer Numeric Parity Harness", () => {
     expect(abilityRes.effectiveValues.get(inhStr)).toBe(5);
     expect(abilityRes.total).toBe(5);
 
+    // CRB pp. 15, 537; BonusAlgebra.lean:105-113 (clampEntryValue); Z3 A_ABILITY_CAP_01:
+    // Positive inherent bonuses on non-ability targets (such as Will saves) are zeroed/rejected.
     const inhWill = { id: "inh2", isActive: true, operator: "add", type: "inherent", value: 7, target: "system.attributes.savingThrows.will.total", document: { uuid: "Spell.custom" } };
     const nonAbilityRes = getHighestChangesWithEffectiveTotals([inhWill], { targetPath: "system.attributes.savingThrows.will.total" });
-    expect(nonAbilityRes.total).toBe(7);
+    expect(nonAbilityRes.total).toBe(0);
+    expect(nonAbilityRes.selected).toHaveLength(0);
+    expect(
+      resolveBonusLedger("will", [
+        { target: "will", bonusType: "inherent", value: 7, sourceTag: "Spell.custom" },
+      ]).total,
+    ).toBe(0);
 
     // untypedPerm -> untyped same-source dedup
     const sharedDoc = { uuid: "Item.permBuff" };

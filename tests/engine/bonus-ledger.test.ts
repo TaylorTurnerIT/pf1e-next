@@ -32,13 +32,22 @@ describe("BonusLedger — PF1e Join-Semilattice Stacking Algebra", () => {
     }
 
     // 4 stacking types (dodge, untyped, circumstance, racial) sum 2+3=5 each (=20).
-    // 19 non-stacking types take max(2, 3)=3 each (=57).
+    // 18 non-stacking non-inherent types take max(2, 3)=3 each (=54).
+    // Positive inherent bonuses on non-ability targets ("ac") are rejected by default per
+    // CRB pp. 15, 537, BonusAlgebra.lean:105-113 (clampEntryValue), and Z3 A_ABILITY_CAP_01.
     const res = ledger.resolve("ac");
-    expect(res.total).toBe(20 + 57);
-    expect(res.positiveTotal).toBe(77);
+    expect(res.total).toBe(20 + 54);
+    expect(res.positiveTotal).toBe(74);
     expect(res.penaltyTotal).toBe(0);
-    expect(res.shadowedModifiers).toHaveLength(19);
+    expect(res.shadowedModifiers).toHaveLength(18);
     expect(res.shadowedModifiers.every((s) => s.reason === "non-stacking-type")).toBe(true);
+    expect(res.rejectedModifiers).toHaveLength(2);
+    expect(res.rejectedModifiers.every((r) => r.reason === "inherent-non-ability-target")).toBe(true);
+
+    // Explicit opt-out still allows synthetic non-ability inherent testing when requested.
+    const optOut = ledger.resolve("ac", { rejectInherentOnNonAbility: false });
+    expect(optOut.total).toBe(20 + 57);
+    expect(optOut.shadowedModifiers).toHaveLength(19);
   });
 
   it("separates naturalArmor and naturalArmorEnhancement (Barkskin stacks with natural armor, shadows Amulet)", () => {
