@@ -29,6 +29,7 @@ import {
   type PartyMemberProfile,
   type WeakSaveVulnerability,
 } from "../../combat-next/encounter-tuner";
+import type { EncounterStrategyBrief } from "../../combat-next/tactical-ai/index";
 
 export const PARTY_MONITOR_TEMPLATE =
   "systems/pf1-next/templates/ux-next/party-monitor.hbs" as const;
@@ -306,6 +307,8 @@ export interface EncounterTunerPanelView {
   readonly recommendedTweak: EncounterTweakSuggestion | null;
   readonly tweakSuggestions: readonly EncounterTweakSuggestion[];
   readonly hasTweakSuggestions: boolean;
+  readonly strategyBrief: EncounterStrategyBrief | null;
+  readonly hasStrategyBrief: boolean;
   readonly report: EncounterBalanceReport;
   readonly original_book_verified: false;
 }
@@ -320,6 +323,8 @@ export interface PreparePartyMonitorContextInput {
   readonly encounterOptions?: EvaluateEncounterOptions;
   /** Optional precomputed report to avoid re-running simulation during re-render. */
   readonly encounterReport?: EncounterBalanceReport | null;
+  /** Optional GM-only pre-encounter tactical strategy brief. */
+  readonly encounterStrategyBrief?: EncounterStrategyBrief | null;
 }
 
 export interface PartyMonitorContext {
@@ -513,6 +518,7 @@ function buildEncounterTunerPanelView(
   report: EncounterBalanceReport,
   encounterName: string | null,
   monsters: readonly EncounterMonsterProfile[],
+  strategyBrief: EncounterStrategyBrief | null = null,
 ): EncounterTunerPanelView {
   const verdictMeta = VERDICT_DISPLAY[report.verdict];
   const monsterParts = monsters.map((m) => {
@@ -551,6 +557,8 @@ function buildEncounterTunerPanelView(
     recommendedTweak: report.recommendedTweak,
     tweakSuggestions: report.tweakSuggestions,
     hasTweakSuggestions: report.tweakSuggestions.length > 0,
+    strategyBrief,
+    hasStrategyBrief: strategyBrief !== null,
     report,
     original_book_verified: DEFAULT_PROVENANCE.original_book_verified,
   };
@@ -658,6 +666,7 @@ export function preparePartyMonitorContext(
       report,
       input.encounterName ?? null,
       encounterMonsters,
+      input.encounterStrategyBrief ?? null,
     );
   }
 

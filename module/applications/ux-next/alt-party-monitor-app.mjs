@@ -31,6 +31,7 @@ import {
   runSecretGroupRoll,
   toEncounterPartyProfiles,
 } from "../../ux-next/apps/party-monitor.ts";
+import { adviseLiveEncounterStrategy } from "../../ux-next/apps/gm-tactical-advisor.ts";
 import { ALT_SHEET_DEFAULT_THEME } from "../actor/alt-helpers.mjs";
 import { openKnowledgeCheck } from "./alt-knowledge-check-app.mjs";
 
@@ -960,7 +961,7 @@ export class AltPartyMonitorAppPF extends BaseApplication {
     if (!actionName) return;
     if (actionName === "switch-tuner-subtab") {
       const subtab = target?.dataset?.subtab;
-      if (subtab === "overview" || subtab === "tweaks") {
+      if (subtab === "overview" || subtab === "tweaks" || subtab === "strategy") {
         this.#tunerSubTab = subtab;
         await this.render({ force: true });
       }
@@ -979,7 +980,7 @@ export class AltPartyMonitorAppPF extends BaseApplication {
     if (!isCurrentUserGm(this.#runtime)) return;
     if (actionName === "switch-tuner-subtab") {
       const subtab = target?.dataset?.subtab;
-      if (subtab === "overview" || subtab === "tweaks") {
+      if (subtab === "overview" || subtab === "tweaks" || subtab === "strategy") {
         this.#tunerSubTab = subtab;
         await this.render({ force: true });
       }
@@ -1052,6 +1053,10 @@ export class AltPartyMonitorAppPF extends BaseApplication {
       this.#encounterReport = report;
     }
 
+    const strategyBrief = this.#activeTab === "tuner" && monsters.length > 0
+      ? adviseLiveEncounterStrategy(this.#runtime, { beliefMode: "blind" })
+      : null;
+
     const ctx = preparePartyMonitorContext({
       members,
       viewerIsGm: true,
@@ -1060,14 +1065,24 @@ export class AltPartyMonitorAppPF extends BaseApplication {
       encounterName,
       encounterMonsters: monsters,
       encounterReport: report,
+      encounterStrategyBrief: strategyBrief,
     });
     const hasTweaks = Boolean(ctx.encounterTuner?.hasTweakSuggestions);
-    const activeTunerSubTab = this.#tunerSubTab === "tweaks" && hasTweaks ? "tweaks" : "overview";
+    const hasStrategy = Boolean(ctx.encounterTuner?.hasStrategyBrief);
+    let activeTunerSubTab = "overview";
+    if (this.#tunerSubTab === "tweaks" && hasTweaks) {
+      activeTunerSubTab = "tweaks";
+    }
+    else if (this.#tunerSubTab === "strategy" && hasStrategy) {
+      activeTunerSubTab = "strategy";
+    }
     return {
       ...ctx,
       tunerSubTab: activeTunerSubTab,
       isTunerOverviewSubTab: activeTunerSubTab === "overview",
       isTunerTweaksSubTab: activeTunerSubTab === "tweaks",
+      isTunerStrategySubTab: activeTunerSubTab === "strategy",
+      hasTunerSubTabs: hasTweaks || hasStrategy,
     };
   }
 

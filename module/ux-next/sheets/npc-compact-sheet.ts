@@ -25,6 +25,7 @@ import {
   type UnifiedStrikeViewModel,
 } from "../../combat-next/strike-factory";
 import { crToXp } from "../../combat-next/encounter-tuner";
+import type { GmTacticalAdviceView } from "../apps/gm-tactical-advisor";
 
 export const NPC_COMPACT_TEMPLATE =
   "systems/pf1-next/templates/actors/npc-compact-next.hbs" as const;
@@ -203,6 +204,8 @@ export interface NpcCompactActorInput {
 export interface PrepareNpcCompactContextInput {
   readonly actor: NpcCompactActorInput;
   readonly editable?: boolean;
+  /** Optional GM-only live tactical advice (omitted when null/not GM). */
+  readonly tacticalAdvice?: GmTacticalAdviceView | null;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -341,6 +344,8 @@ export interface NpcCompactContext {
   readonly languagesLine: string | null;
   readonly hasTacticsOrStats: boolean;
   readonly tacticsDefaultOpen: false;
+  readonly tacticalAdvice: GmTacticalAdviceView | null;
+  readonly hasTacticalAdvice: boolean;
   readonly bio: string | null;
   readonly hasBio: boolean;
   readonly bioDefaultOpen: false;
@@ -861,8 +866,12 @@ export function prepareNpcCompactContext(
     ? actor.languages.map((l) => l.trim()).filter(Boolean).join(", ") || null
     : null;
 
+  const tacticalAdvice = input.tacticalAdvice ?? null;
+  const hasTacticalAdvice = tacticalAdvice !== null;
+
   const hasTacticsOrStats = Boolean(
     hasTactics
+    || hasTacticalAdvice
     || abilityScores.length > 0
     || babVal !== null
     || cmbVal !== null
@@ -946,6 +955,8 @@ export function prepareNpcCompactContext(
     languagesLine,
     hasTacticsOrStats,
     tacticsDefaultOpen: false,
+    tacticalAdvice,
+    hasTacticalAdvice,
     bio,
     hasBio: bio !== null,
     bioDefaultOpen: false,
@@ -996,6 +1007,9 @@ export interface NpcCompactActionCallbacks {
   readonly onAdjustHp?: (params: { readonly delta: number }) => void | Promise<void>;
   readonly onOpenHpAdjust?: () => void | Promise<void>;
   readonly onInspectStat?: (params: { readonly target: string }) => void | Promise<void>;
+  readonly onSetTacticalOverride?: (params: { readonly mode: string }) => void | Promise<void>;
+  readonly onSetTacticalBeliefMode?: (params: { readonly mode: string }) => void | Promise<void>;
+  readonly onRefreshTacticalAdvice?: () => void | Promise<void>;
 }
 
 export type NpcCompactActionHandler = (
@@ -1064,6 +1078,20 @@ export function createNpcCompactActionHandlers(
       const statTarget = target.dataset?.target;
       if (!statTarget || !callbacks.onInspectStat) return;
       return callbacks.onInspectStat({ target: statTarget });
+    },
+    "set-npc-tactical-override": (_event, target) => {
+      const mode = target.dataset?.mode;
+      if (!mode || !callbacks.onSetTacticalOverride) return;
+      return callbacks.onSetTacticalOverride({ mode });
+    },
+    "set-npc-tactical-belief": (_event, target) => {
+      const mode = target.dataset?.mode;
+      if (!mode || !callbacks.onSetTacticalBeliefMode) return;
+      return callbacks.onSetTacticalBeliefMode({ mode });
+    },
+    "refresh-npc-tactical-advice": () => {
+      if (!callbacks.onRefreshTacticalAdvice) return;
+      return callbacks.onRefreshTacticalAdvice();
     },
   });
 }
