@@ -50,6 +50,17 @@
 
 {{> "systems/pf1-next/templates/actors/parts/actor-item-nav-filters.hbs" category=(concat "spellcasting-" profileId) sections=sections prepared=true}}
 
+{{#if spellPoints.enabled}}
+  <div class="spell-points-current" data-tooltip-extended="spellcasting.{{profileId}}.spellPoints">
+    <h3>{{localize "PF1.SpellPoints.Label"}}</h3>
+    <span class="value text-box allow-relative wheel-adjust" data-dtype="Number" data-for="item.{{itemId}}.sp">
+      {{spellPoints.value}}
+    </span>
+    <span class="sep"> / </span>
+    <span class="max">{{spellPoints.max}}</span>
+  </div>
+{{/if}}
+
 <section class="spells_{{profileId}}-body item-groups-list">
   {{#each sections as |section|}}
     {{#unless section._hidden}}
@@ -68,7 +79,15 @@
             <div class="item-detail spell-uses is-num">
               {{#unless ../spellPoints.enabled}}
                 {{#if section.usesSlots}}
-                  <span>{{section.uses}} / {{#if (and (ne section.slots.total null) (gte section.slots.total 0))}}{{numberFormatAlt section.slots.total}}{{else}}0{{/if}}</span>
+                  {{#unless section.unlimitedCasts}}
+                    <span class="{{#if ../spontaneous}}text-box{{else}}spell-input-readonly{{/if}}" data-dtype="Number"
+                      {{#if ../spontaneous}}data-for="item.{{../itemId}}" data-path="system.levels.{{section.level}}.value"{{/if}}>{{section.uses}}</span>
+                    <span class="sep"> / </span>
+                  {{/unless}}
+                  <span class="base-slots {{#if section.editSlots}}text-box{{else}}spell-input-readonly{{/if}}"
+                    data-dtype="Number" data-for="item.{{../itemId}}" data-path="system.levels.{{section.level}}.base">
+                    {{#if (and (ne section.slots.total null) (gte section.slots.total 0))}}{{numberFormatAlt section.slots.total}}{{else}}0{{/if}}
+                  </span>
                 {{else}}
                   <span>{{section.uses}} / {{section.slots}}</span>
                 {{/if}}
@@ -101,7 +120,7 @@
               <div class="item-detail spell-uses is-num">
                 {{#if item.atWill}}
                   {{localize "PF1.SpellPrepAtWill"}}
-                {{else if (or ../../spontaneous ../../unlimitedCasts)}}
+                {{else if (or ../../spontaneous ../unlimitedCasts)}}
                   <a class="item-control item-toggle-prepared {{#if item.system.preparation.max}}enabled{{/if}}{{#unless @root.edit}} disabled{{/unless}}" {{#if @root.edit}}data-action="togglePrepared" role="button" tabindex="0" aria-label="Toggle Prepared"{{else}}aria-disabled="true"{{/if}}>
                     <i class="fa-solid fa-circle-check"></i>
                   </a>

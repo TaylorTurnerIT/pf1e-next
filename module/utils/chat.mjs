@@ -77,8 +77,37 @@ function markFlaggedTargets(metadata, html) {
   }
 }
 
+/**
+ * Hydrate target AC / CMD cells client-side strictly for viewers who have permission to see them.
+ * Keeps non-owned NPC AC/CMD out of persisted public `ChatMessage.content`.
+ *
+ * @param {HTMLElement} targetEl - Target container element with `data-uuid`.
+ * @param {pf1.documents.ActorPF} actor - Permitted actor document.
+ */
+function hydrateTargetDefenseValues(targetEl, actor) {
+  const attrs = actor?.system?.attributes;
+  if (!attrs) return;
+  const setVal = (selector, val) => {
+    const el = targetEl.querySelector(selector);
+    if (el && val !== undefined && val !== null) el.textContent = String(val);
+  };
+  setVal(".cmd .normal .value", attrs.cmd?.total);
+  setVal(".cmd .flatFooted .value", attrs.cmd?.flatFootedTotal);
+  setVal(".ac .normal .value", attrs.ac?.normal?.total);
+  setVal(".ac .touch .value", attrs.ac?.touch?.total);
+  setVal(".ac .flatFooted .value", attrs.ac?.flatFooted?.total);
+}
+
 export async function addExtraGMInfo(cm, html) {
   if (!game.user.isGM) return;
+
+  for (const targetEl of html.querySelectorAll(".attack-targets .target[data-uuid]")) {
+    const uuid = targetEl.dataset.uuid;
+    if (!uuid) continue;
+    let actor = fromUuidSync(uuid);
+    if (actor instanceof foundry.documents.TokenDocument) actor = actor.actor;
+    if (actor) hydrateTargetDefenseValues(targetEl, actor);
+  }
 
   if (!["item", "action"].includes(cm.type)) return;
 
@@ -123,6 +152,8 @@ export function hideGMSensitiveInfo(cm, html) {
 
     //  Show element again, since we have permission
     if (actor?.testUserPermission?.(game.user, "OBSERVER")) {
+      const targetEl = elem.closest(".target[data-uuid]");
+      if (targetEl) hydrateTargetDefenseValues(targetEl, actor);
       elem.classList.remove("hidden");
     }
     // Remove element completely, since we don't have permission or target is missing and can't know
@@ -141,12 +172,17 @@ export function hideGMSensitiveInfo(cm, html) {
   // Exit if allowed to see, follow-up is for hiding info
   if (actor?.testUserPermission(game.user, CONST.DOCUMENT_OWNERSHIP_LEVELS.OBSERVER)) return;
 
-  // Hide text enricher DCs
+  // Hide text enricher DCs and strip hidden DC/formula/tooltip attributes
   for (const elem of html.querySelectorAll(".pf1-link[data-dc][data-sensitive-label]")) {
-    for (const node of elem.childNodes) if (node.nodeName === "#text") node.remove();
+    for (const node of Array.from(elem.childNodes)) if (node.nodeName === "#text") node.remove();
     if (elem.children.length > 0) elem.append(" ");
     elem.append(elem.dataset.sensitiveLabel);
     delete elem.dataset.sensitiveLabel;
+    delete elem.dataset.dc;
+    delete elem.dataset.formula;
+    delete elem.dataset.tooltip;
+    delete elem.dataset.tooltipText;
+    delete elem.dataset.tooltipHtml;
   }
 
   // Hide info
@@ -157,7 +193,8 @@ export function hideGMSensitiveInfo(cm, html) {
     if (showDCs && elem.dataset.action === "save") continue;
 
     elem.textContent = elem.dataset.gmSensitiveInner;
-    delete elem.dataset["gm-sensitive-inner"];
+    delete elem.dataset.gmSensitiveInner;
+    if (!showDCs) delete elem.dataset.dc;
   }
 
   if (game.settings.get(PF1CONST.SYSTEM_ID, "obscureInlineRolls")) {

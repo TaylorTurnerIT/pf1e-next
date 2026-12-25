@@ -318,12 +318,26 @@ function getSheetActor(target) {
  * @param {HTMLElement} target
  * @returns {foundry.applications.api.ApplicationV2 | Application}
  */
+function escapeTooltip(value) {
+  const str = String(value ?? "");
+  if (typeof foundry !== "undefined" && typeof foundry?.utils?.escapeHTML === "function") {
+    return foundry.utils.escapeHTML(str);
+  }
+  return str
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#x27;");
+}
+
 function getSheet(target) {
-  const el = target.closest(".app[data-appid],.application");
+  const el = target?.closest?.(".app[data-appid],.application");
+  if (!el) return;
   let app;
 
   if (el.id) app = foundry.applications.instances.get(el.id);
-  else if (el.dataset.appId) app = ui.windows[el.dataset.appId];
+  else if (el.dataset?.appid) app = ui.windows?.[el.dataset.appid];
   return app;
 }
 
@@ -386,27 +400,28 @@ export function getRelevantActors(button, required = true, { as } = {}) {
  * @param {object} options.prefix
  */
 export function generateTooltip(el, { prefix, ...allowed } = {}) {
-  const { roll, formula, bonus, speaker, name, level, as, card, dc } = el.dataset;
+  const { roll, formula, bonus, speaker, name, level, as, card } = el.dataset;
 
   const tooltip = [];
-  if (prefix) tooltip.push(prefix);
+  if (prefix) tooltip.push(escapeTooltip(prefix));
 
-  if (name) tooltip.push(name);
+  if (name) tooltip.push(escapeTooltip(name));
   if (roll) {
-    if (/d\d+/.test(roll)) tooltip.push(_loc("PF1.Roll.Label") + `: ${roll}`);
-    else tooltip.push(_loc("PF1.TakeX", { number: roll }));
+    const safeRoll = escapeTooltip(roll);
+    if (/d\d+/.test(roll)) tooltip.push(escapeTooltip(_loc("PF1.Roll.Label")) + `: ${safeRoll}`);
+    else tooltip.push(escapeTooltip(_loc("PF1.TakeX", { number: roll })));
   }
   else if (formula) {
     const fel = document.createElement("code");
     fel.textContent = formula;
     tooltip.push(fel.outerHTML);
   }
-  if (level) tooltip.push(_loc("PF1.Level") + `: ${level}`);
-  if (bonus) tooltip.push(_loc("PF1.Bonus") + `: ${bonus}`);
-  if (speaker || as === "speaker") tooltip.push(_loc("PF1.EnrichedText.AsSpeaker"));
+  if (level) tooltip.push(escapeTooltip(_loc("PF1.Level")) + `: ${escapeTooltip(level)}`);
+  if (bonus) tooltip.push(escapeTooltip(_loc("PF1.Bonus")) + `: ${escapeTooltip(bonus)}`);
+  if (speaker || as === "speaker") tooltip.push(escapeTooltip(_loc("PF1.EnrichedText.AsSpeaker")));
   if (allowed.card) {
-    if (card) tooltip.push(_loc("PF1.EnrichedText.AsCard"));
-    else tooltip.push(_loc("PF1.EnrichedText.Direct"));
+    if (card) tooltip.push(escapeTooltip(_loc("PF1.EnrichedText.AsCard")));
+    else tooltip.push(escapeTooltip(_loc("PF1.EnrichedText.Direct")));
   }
 
   if (tooltip.length) el.dataset.tooltip = tooltip.join("<br>");
@@ -506,9 +521,9 @@ export function onSkill(event, target) {
 
   if (info) {
     let uuid;
-    const skill = _getContextSkill(target, skill);
-    if (skill instanceof pf1.documents.ItemPF) uuid = skill.system.reference;
-    else uuid = skill?.reference;
+    const contextSkill = _getContextSkill(target, skill);
+    if (contextSkill instanceof pf1.documents.ItemPF) uuid = contextSkill.system.reference;
+    else uuid = contextSkill?.reference;
 
     if (!uuid) throw new Error(`Journal entry not found for skill "${skill}"`);
     return void pf1.utils.openJournal(uuid);
@@ -538,7 +553,7 @@ export function onSkillContextMenu(event, target) {
   const skill = _getContextSkill(target, skillId);
 
   let uuid;
-  if (skill instanceof pf1.documents.ItemPF) uuid = skillId.system.reference;
+  if (skill instanceof pf1.documents.ItemPF) uuid = skill.system.reference;
   else uuid = skill?.reference;
 
   if (!uuid) throw new Error(`Journal entry not found for skill "${skillId}"`);
@@ -707,7 +722,7 @@ export function onAction(event, target) {
 
   const msgId = target.closest(".chat-message[data-message-id]")?.dataset.messageId;
   const msg = game.messages.get(msgId);
-  const item = msg?.itemSource ?? getSheet(target).document;
+  const item = msg?.itemSource ?? getSheet(target)?.document;
 
   if (!(item instanceof Item)) {
     const warn = _loc("PF1.EnrichedText.Errors.NoItemInMessage");
@@ -784,6 +799,9 @@ export async function onHealth(event, target) {
   if (message) rollData = message.getRollData();
   else rollData = getSheet(target)?.document?.getRollData() ?? {};
 
+  const damageTypes = [...pf1.registry.damageTypes.keys()].filter((dt) => target.dataset[dt] === "true");
+  if (!damageTypes.length) damageTypes.push("untyped");
+
   // Generate card
   if (card) {
     const makeMessage = (roll) => {
@@ -800,10 +818,11 @@ export async function onHealth(event, target) {
     };
 
     const msgs = [];
+    const rollOpts = { damageType: damageTypes, healing: command === "heal" };
 
     // For speaker
     if (actors.size === 0) {
-      const roll = await new pf1.dice.DamageRoll(formula, rollData).evaluate();
+      const roll = await new pf1.dice.DamageRoll(formula, rollData, rollOpts).evaluate();
       const msg = makeMessage(roll);
       msgs.push(msg);
     }
@@ -811,7 +830,7 @@ export async function onHealth(event, target) {
     else {
       for (const actor of actors) {
         const _rollData = targetRollData ? actor.getRollData() : rollData;
-        const roll = await new pf1.dice.DamageRoll(formula, _rollData).evaluate();
+        const roll = await new pf1.dice.DamageRoll(formula, _rollData, rollOpts).evaluate();
 
         const msg = makeMessage(roll);
 
@@ -826,13 +845,35 @@ export async function onHealth(event, target) {
 
   const isHeal = command === "heal";
 
-  // Apply directly
+  // Apply directly (honoring `actors` from `as=speaker`/`as=sheet` and per-target `vars=target`)
+  if (targetRollData && actors.size > 0) {
+    const promises = [];
+    for (const actor of actors) {
+      const roll = await RollPF.safeRoll(formula, actor.getRollData());
+      let value = roll.total;
+      if (isHeal) value = -value;
+      const damagePart = new pf1.models.action.DamagePartModel({
+        formula,
+        types: damageTypes,
+      });
+      damagePart.value = Math.abs(value);
+      promises.push(
+        pf1.documents.ActorPF.applyDamage(value, {
+          ...options,
+          event,
+          element: target,
+          targets: [actor],
+          instances: [damagePart],
+        }),
+      );
+    }
+    await Promise.all(promises);
+    return;
+  }
+
   const roll = await RollPF.safeRoll(formula, rollData);
   let value = roll.total;
   if (isHeal) value = -value;
-
-  const damageTypes = [...pf1.registry.damageTypes.keys()].filter((dt) => target.dataset[dt] === "true");
-  if (!damageTypes.length) damageTypes.push("untyped");
 
   const damagePart = new pf1.models.action.DamagePartModel({
     formula,
@@ -844,6 +885,7 @@ export async function onHealth(event, target) {
     ...options,
     event,
     element: target,
+    ...(actors.size > 0 ? { targets: [...actors] } : {}),
     instances: [damagePart],
   });
 }
@@ -883,7 +925,7 @@ export async function onCondition(event, target) {
   const cond = pf1.registry.conditions.getAliased(condition);
   if (!cond) throw new Error(`Condition "${condition}" not found!`); // TODO: Error notification
 
-  let enableConfig = !remove;
+  const enableConfig = !remove;
 
   let seconds = duration;
   // Determine duration
@@ -919,28 +961,27 @@ export async function onCondition(event, target) {
   const actors = getRelevantActors(target);
 
   for (const actor of actors) {
+    let actorEnableConfig = enableConfig;
     if (!remove && seconds) {
       // Flat number
       if (Number.isFinite(seconds)) {
-        enableConfig = { duration: { seconds } };
+        actorEnableConfig = { duration: { seconds } };
       }
-      // Roll
+      // Formula duration roll (supports both `vars=target` and non-target rollData)
       else {
-        if (targetRollData) rollData = actor.getRollData();
-        else {
-          const roll = await RollPF.safeRoll(seconds, rollData);
-          rollData ??= enableConfig = {
-            duration: { seconds: roll.total * CONFIG.time.roundTime },
-          };
-        }
+        const actorRollData = targetRollData ? actor.getRollData() : rollData;
+        const roll = await RollPF.safeRoll(seconds, actorRollData);
+        actorEnableConfig = {
+          duration: { seconds: roll.total * CONFIG.time.roundTime },
+        };
       }
     }
 
     if (toggle) {
-      actor.toggleCondition(condition, enableConfig, { pf1: { interactive: true } });
+      actor.toggleCondition(condition, actorEnableConfig, { pf1: { interactive: true } });
     }
     else {
-      actor.setCondition(condition, enableConfig, { pf1: { interactive: true } });
+      actor.setCondition(condition, actorEnableConfig, { pf1: { interactive: true } });
     }
   }
 }
@@ -956,7 +997,7 @@ export async function onApply(event, target) {
   const { uuid, level, vars } = target.dataset;
 
   const actors = getRelevantActors(target);
-  if (actors.length === 0) return;
+  if (actors.size === 0) return;
 
   /** @type {pf1.documents.ItemPF} */
   const sourceItem = await fromUuid(uuid);
@@ -1032,8 +1073,8 @@ export async function onApply(event, target) {
     // Add new
     else {
       pf1.utils.internal.callOldHook("pf1ApplyEnricher", "pf1.enricher.apply", false, actorItemData, context);
-      const p = Item.implementation.create(actorItemData, { parent: actor });
       Hooks.callAll("pf1.enricher.apply", actorItemData, context);
+      const p = Item.implementation.create(actorItemData, { parent: actor });
       promises.push(p);
     }
   }
@@ -1052,7 +1093,7 @@ export async function onToggle(event, target) {
   const { name, level, enable, disable, vars, type } = target.dataset;
 
   const actors = getRelevantActors(target);
-  if (actors.length === 0) return;
+  if (actors.size === 0) return;
 
   let state;
   if (enable) state = true;
@@ -1390,7 +1431,7 @@ export const enrichers = [
         for (let type of a.dataset.types.split(",")) {
           type = type.trim().toLowerCase();
 
-          const [dt] = pf1.registry.damageTypes.entries().find(([key, dt]) => {
+          const matchEntry = [...pf1.registry.damageTypes.entries()].find(([key, dt]) => {
             if (key === type) return true; // Key match
 
             const name = dt.name.toLowerCase();
@@ -1398,6 +1439,7 @@ export const enrichers = [
             if (key.startsWith(type)) return true; // Partial key match
             if (name.startsWith(type)) return true; // Partial name match
           });
+          const dt = matchEntry?.[0];
 
           if (dt) a.dataset[dt] = "true";
         }
@@ -1592,9 +1634,7 @@ export const enrichers = [
 
     a.textContent
       = (isMetric ? metricLabel : imperialLabel) + (isDual ? ` (${isMetric ? imperialLabel : metricLabel})` : "");
-    a.dataset.tooltip = formula;
-
-    if (!hadUnit) a.dataset.tooltip += " " + unit;
+    a.dataset.tooltip = escapeTooltip(hadUnit ? formula : `${formula} ${unit}`);
     return a;
   }),
   // @Condition
@@ -1635,15 +1675,15 @@ export const enrichers = [
       }
       else if (a.dataset.remove) {
         setIcon(a, "fa-solid fa-minus");
-        a.dataset.tooltip = _loc("PF1.EnrichedText.Remove", { value: text });
+        a.dataset.tooltip = escapeTooltip(_loc("PF1.EnrichedText.Remove", { value: text }));
       }
       else if (a.dataset.toggle) {
         setIcon(a, "fa-solid fa-plus-minus");
-        a.dataset.tooltip = _loc("PF1.EnrichedText.Toggle", { value: text });
+        a.dataset.tooltip = escapeTooltip(_loc("PF1.EnrichedText.Toggle", { value: text }));
       }
       else {
         setIcon(a, "fa-solid fa-plus");
-        a.dataset.tooltip = _loc("PF1.EnrichedText.Add", { value: text });
+        a.dataset.tooltip = escapeTooltip(_loc("PF1.EnrichedText.Add", { value: text }));
       }
 
       if (a.dataset.duration) {
@@ -1653,7 +1693,7 @@ export const enrichers = [
           period = a.dataset.duration;
           unit = _loc("PF1.Time.Period.round.Label");
         }
-        a.dataset.tooltip += "<br>" + _loc("PF1.EnrichedText.Condition.Duration", { unit, period });
+        a.dataset.tooltip += "<br>" + escapeTooltip(_loc("PF1.EnrichedText.Condition.Duration", { unit, period }));
         text = _loc("PF1.ForDuration", {
           subject: text,
           duration: _loc("PF1.Time.Format", { value: period, unit }),
@@ -1728,9 +1768,9 @@ export const enrichers = [
       }
 
       // Tooltip
-      const tips = [_loc("PF1.ContentSource.Info.ID") + ": " + source.id];
-      if (source.date) tips.push(_loc("PF1.ContentSource.Info.Release") + ": " + source.date);
-      if (source.publisher) tips.push(_loc("PF1.ContentSource.Info.Publisher") + ": " + source.publisher);
+      const tips = [escapeTooltip(_loc("PF1.ContentSource.Info.ID") + ": " + source.id)];
+      if (source.date) tips.push(escapeTooltip(_loc("PF1.ContentSource.Info.Release") + ": " + source.date));
+      if (source.publisher) tips.push(escapeTooltip(_loc("PF1.ContentSource.Info.Publisher") + ": " + source.publisher));
       a.dataset.tooltip = tips.join("<br>");
     }
 

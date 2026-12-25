@@ -25,31 +25,31 @@
         <img class="target-image" data-action="focusToken" src="{{src}}">
       {{/if}}
 
-      {{!-- AC --}}
+      {{!-- AC / CMD hydrated client-side strictly for GM and OBSERVER+ viewers (never persisted into public chat HTML) --}}
       {{#if @root.action.isCombatManeuver}}
       <div class="cmd">
         <div class="normal" data-tooltip="PF1.CMD.Abbr">
           <i class="fa-solid fa-shield-alt" inert></i>
-          <span class="value">{{actor.system.attributes.cmd.total}}</span>
+          <span class="value"></span>
         </div>
         <div class="flatFooted" data-tooltip="PF1.CMD.FF.Label">
           <i class="fa-solid fa-shoe-prints" inert></i>
-          <span class="value">{{actor.system.attributes.cmd.flatFootedTotal}}</span>
+          <span class="value"></span>
         </div>
       </div>
       {{else}}
       <div class="ac" data-action="showDefenses">
         <div class="normal" data-tooltip="PF1.AC.Abbr">
           <i class="fa-solid fa-shield-alt" inert></i>
-          <span class="value">{{actor.system.attributes.ac.normal.total}}</span>
+          <span class="value"></span>
         </div>
         <div class="touch" data-tooltip="PF1.AC.Touch.Label">
           <i class="fa-solid fa-hand-point-up" inert></i>
-          <span class="value">{{actor.system.attributes.ac.touch.total}}</span>
+          <span class="value"></span>
         </div>
         <div class="flatFooted" data-tooltip="PF1.AC.FF.Label">
           <i class="fa-solid fa-shoe-prints" inert></i>
-          <span class="value">{{actor.system.attributes.ac.flatFooted.total}}</span>
+          <span class="value"></span>
         </div>
       </div>
       {{/if}}

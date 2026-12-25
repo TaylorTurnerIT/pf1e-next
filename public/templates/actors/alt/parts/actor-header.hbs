@@ -38,7 +38,7 @@
           </div>
 
           <div class="pf1alt-next-header-tools">
-            {{#if isCharacter}}
+            {{#if (and isCharacter @root.editable)}}
               <button type="button" class="pf1alt-next-tool" data-action="openBuilder">
                 <i class="fa-solid fa-hammer" aria-hidden="true"></i>
                 <span>{{localize "PF1AS.Next.Builder"}}</span>

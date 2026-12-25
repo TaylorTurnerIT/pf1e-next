@@ -2292,11 +2292,11 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     let expandedId = id;
     if (!expandedId) {
-      const partId = elem.closest("[data-application-part").dataset.applicationPart;
+      const partId = elem.closest("[data-application-part]")?.dataset.applicationPart ?? "";
       const listEl = elem.closest(".item-list[data-list]");
       const list = listEl?.dataset.list;
       const tabEl = listEl?.closest(".tab[data-tab]");
-      const { tab, group } = tabEl.dataset;
+      const { tab, group } = tabEl?.dataset ?? {};
       expandedId = `${partId}.${group}.${tab}.${list}.${itemId}`;
     }
 

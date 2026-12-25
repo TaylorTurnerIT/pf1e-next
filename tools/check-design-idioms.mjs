@@ -70,17 +70,6 @@ const ALLOWED_UNWIRED_ACTIONS_BY_FILE = Object.freeze({
     "turnStripPrompt",
     "dismissTurnStrip",
   ]),
-  "public/templates/ux-next/character-sheet.hbs": new Set([
-    // Pure view-model reference template (module/ux-next/sheets/character-sheet.ts) not yet mounted in Foundry.
-    "advanceBuffRound",
-    "castSpell",
-    "openBuildInspector",
-    "openCharacterBuilder",
-    "restActor",
-    "selectSheetTab",
-    "toggleBuff",
-    "toggleConcentrationPanel",
-  ]),
 });
 
 const TURN_STRIP_DELEGATION_SELECTORS = [
@@ -185,7 +174,31 @@ function collectConfigClassLists(rootDir, uxNextTsFiles) {
 }
 
 /**
- * Check whether an action identifier maps to a real handler in module sources.
+ * Extract the source slice for a named class declaration (used for per-surface
+ * `data-action` verification so uncalled helpers in other files cannot mask dead buttons).
+ *
+ * @param {string} source
+ * @param {string} className
+ * @returns {string}
+ */
+function extractClassBody(source, className) {
+  const re = new RegExp(`\\bclass\\s+${escapeRegExp(className)}\\b[^{]*\\{`);
+  const match = re.exec(source);
+  if (!match) return "";
+  let depth = 0;
+  for (let i = match.index + match[0].length - 1; i < source.length; i += 1) {
+    const ch = source[i];
+    if (ch === "{") depth += 1;
+    else if (ch === "}") {
+      depth -= 1;
+      if (depth === 0) return source.slice(match.index, i + 1);
+    }
+  }
+  return source.slice(match.index);
+}
+
+/**
+ * Check whether an action identifier maps to a real handler in surface-scoped module sources.
  *
  * @param {string} action
  * @param {string} handlerText
@@ -198,6 +211,7 @@ function hasActionHandler(action, handlerText) {
     new RegExp(`["']${esc}["']\\s*:\\s*(?:\\{|async\\s+|function\\b|\\(|[A-Za-z_$][\\w$]*\\b)`),
     new RegExp(`\\bcase\\s+["']${esc}["']\\s*:`),
     new RegExp(`===?\\s*["']${esc}["']|["']${esc}["']\\s*===?`),
+    new RegExp(`["']${esc}["']\\s*(?:,|\\])`),
     new RegExp(`data-action=["']${esc}["']`),
     new RegExp(`^\\s*(?:static\\s+|async\\s+|#)*${esc}\\s*\\(`, "m"),
   ];
@@ -231,10 +245,25 @@ export function runDesignIdiomChecks(rootDir = process.cwd()) {
 
   const hbsUxNextFiles = walkFiles(rootDir, "public/templates/ux-next", ".hbs");
   const hbsAltFiles = walkFiles(rootDir, "public/templates/actors/alt", ".hbs");
-  const hbsSingleFiles = ["public/templates/apps/actor-rest.hbs"].filter((rel) =>
-    fs.existsSync(path.join(rootDir, rel)),
+  const hbsActorNextParts = walkFiles(rootDir, "public/templates/actors/parts", ".hbs").filter((rel) =>
+    rel.endsWith("-next.hbs") || rel === "public/templates/actors/parts/roll-options-dock.hbs",
   );
-  const hbsFiles = [...new Set([...hbsUxNextFiles, ...hbsAltFiles, ...hbsSingleFiles])].sort((a, b) => a.localeCompare(b));
+  const hbsChatNextFiles = walkFiles(rootDir, "public/templates/chat", ".hbs").filter((rel) =>
+    /-next[^/]*\.hbs$/.test(rel),
+  );
+  const hbsSingleFiles = [
+    "public/templates/apps/actor-rest.hbs",
+    "public/templates/actors/npc-compact-next.hbs",
+  ].filter((rel) => fs.existsSync(path.join(rootDir, rel)));
+  const hbsFiles = [
+    ...new Set([
+      ...hbsUxNextFiles,
+      ...hbsAltFiles,
+      ...hbsActorNextParts,
+      ...hbsChatNextFiles,
+      ...hbsSingleFiles,
+    ]),
+  ].sort((a, b) => a.localeCompare(b));
 
   const mjsUxNextFiles = walkFiles(rootDir, "module/applications/ux-next", ".mjs");
   const actorDir = path.join(rootDir, "module/applications/actor");
@@ -610,19 +639,18 @@ export function runDesignIdiomChecks(rootDir = process.cwd()) {
   }
 
   // ---------------------------------------------------------------------------
-  // Rule 9: Dead data-action guard across ux-next and actors/alt templates
+  // Rule 9: Per-surface dead data-action guard across all PF1e-Next & Alt templates
   // ---------------------------------------------------------------------------
-  const handlerFiles = [
-    ...walkFiles(rootDir, "module/applications", ".mjs"),
-    ...walkFiles(rootDir, "module/ux-next", ".ts"),
-    ...walkFiles(rootDir, "module/ux-next", ".mjs"),
-  ];
-  const handlerText = handlerFiles.map((rel) => readFile(rel)).join("\n");
+  const appHandlerFiles = walkFiles(rootDir, "module/applications", ".mjs");
+  const actorAppHandlerFiles = walkFiles(rootDir, "module/applications/actor", ".mjs");
+  const uxNextAppHandlerFiles = walkFiles(rootDir, "module/applications/ux-next", ".mjs");
+  const readJoined = (files) => files.filter((rel) => fs.existsSync(path.join(rootDir, rel))).map((rel) => readFile(rel)).join("\n");
+
+  const bindingsPath = "module/ux-next/foundry-bindings.ts";
+  const bindingsText = fs.existsSync(path.join(rootDir, bindingsPath)) ? readFile(bindingsPath) : "";
 
   // Confirm turn-start-strip class delegation selectors remain present in foundry-bindings.ts.
-  const bindingsPath = "module/ux-next/foundry-bindings.ts";
-  if (fs.existsSync(path.join(rootDir, bindingsPath))) {
-    const bindingsText = readFile(bindingsPath);
+  if (bindingsText) {
     for (const selector of TURN_STRIP_DELEGATION_SELECTORS) {
       if (!bindingsText.includes(selector)) {
         addViolation(
@@ -635,22 +663,65 @@ export function runDesignIdiomChecks(rootDir = process.cwd()) {
     }
   }
 
-  const actionTemplates = [...new Set([...hbsUxNextFiles, ...hbsAltFiles])].sort((a, b) => a.localeCompare(b));
+  const npcCompactSurfaceText = extractClassBody(bindingsText, "NPCCompactSheetPF");
+  const nextCharSurfaceText = extractClassBody(bindingsText, "PF1NextCharacterSheet");
+  const chatNextSurfaceText = readJoined([
+    "module/ux-next/foundry-bindings.ts",
+    "module/ux-next/spell-card-controller.ts",
+    "module/ux-next/public-privacy-serializer.ts",
+  ]);
+  const altSheetSurfaceText = readJoined([...actorAppHandlerFiles, ...uxNextAppHandlerFiles]);
+  const uxNextToolSurfaceText = readJoined([
+    ...uxNextAppHandlerFiles,
+    ...appHandlerFiles,
+  ]);
+
+  const resolveSurfaceHandlerText = (rel) => {
+    if (rel === "public/templates/actors/npc-compact-next.hbs") {
+      return npcCompactSurfaceText;
+    }
+    if (rel === "public/templates/ux-next/character-sheet.hbs") {
+      return nextCharSurfaceText;
+    }
+    if (rel.startsWith("public/templates/chat/")) {
+      return chatNextSurfaceText;
+    }
+    if (
+      rel.startsWith("public/templates/actors/alt/")
+      || rel.startsWith("public/templates/actors/parts/")
+    ) {
+      return altSheetSurfaceText;
+    }
+    return uxNextToolSurfaceText;
+  };
+
+  const actionTemplates = [
+    ...new Set([
+      ...hbsUxNextFiles,
+      ...hbsAltFiles,
+      ...hbsActorNextParts,
+      ...hbsChatNextFiles,
+      ...(fs.existsSync(path.join(rootDir, "public/templates/actors/npc-compact-next.hbs"))
+        ? ["public/templates/actors/npc-compact-next.hbs"]
+        : []),
+    ]),
+  ].sort((a, b) => a.localeCompare(b));
   const staticActions = new Set();
   for (const rel of actionTemplates) {
     const hbs = stripHbsComments(readFile(rel));
     const allowedUnwired = ALLOWED_UNWIRED_ACTIONS_BY_FILE[rel] ?? new Set();
+    const surfaceHandlerText = resolveSurfaceHandlerText(rel);
     for (const match of hbs.matchAll(/\bdata-action\s*=\s*(["'])([^"']+)\1/g)) {
       const action = match[2].trim();
       if (!action || action.includes("{{")) continue;
       staticActions.add(action);
       if (allowedUnwired.has(action)) continue;
-      if (!hasActionHandler(action, handlerText)) {
+      if (!hasActionHandler(action, surfaceHandlerText)) {
         addViolation(
           "dead-data-action",
           rel,
           lineOf(hbs, match.index ?? 0),
-          `Unwired data-action="${action}" (no matching handler in module/applications/ or module/ux-next/)`,
+          `Unwired data-action="${action}" (no matching handler in surface owner for ${rel})`,
         );
       }
     }

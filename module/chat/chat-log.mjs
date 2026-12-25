@@ -44,12 +44,13 @@ export class ChatLogPF1 extends CONFIG.ui.chat {
         icon: '<i class="fa-solid fa-magnifying-glass context-icon pf1 focus-reference"></i>',
         visible: (html) => fromUuidSync(getMessage(html)?.system.reference) instanceof ChatMessage,
         onClick: (event, html) => {
-          /** @type {ChatMessage} */
-          const msg = fromUuidSync(getMessage(html).system.reference);
-          /** @type {HTMLElement} */
-          const log = html.closest(".chat-message[data-message-id]").parentElement;
-          // BUG: This fails if the message has not been rendered yet
-          log.querySelector(`.chat-message[data-message-id='${msg.id}']`).scrollIntoView({ block: "start" });
+          /** @type {ChatMessage | null} */
+          const msg = fromUuidSync(getMessage(html)?.system?.reference);
+          if (!msg?.id) return;
+          /** @type {HTMLElement | null} */
+          const log = html.closest(".chat-message[data-message-id]")?.parentElement;
+          const targetEl = log?.querySelector?.(`.chat-message[data-message-id='${CSS.escape(msg.id)}']`);
+          targetEl?.scrollIntoView?.({ block: "start" });
         },
       },
       {

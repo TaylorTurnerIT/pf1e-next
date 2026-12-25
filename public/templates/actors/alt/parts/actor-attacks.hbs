@@ -124,14 +124,6 @@
     </div>
   {{/if}}
 
-  {{#if (or pf1Next.legacyWeaponsHiddenCount pf1Next.showLegacyWeapons)}}
-    <div class="pf1alt-next-legacy-toggle flexrow">
-      <button type="button" class="pf1alt-next-tool" data-action="toggleShowLegacyWeapons" aria-pressed="{{#if pf1Next.showLegacyWeapons}}true{{else}}false{{/if}}">
-        {{#if pf1Next.showLegacyWeapons}}Hide redundant legacy weapons{{else}}Show hidden legacy weapons ({{pf1Next.legacyWeaponsHiddenCount}}){{/if}}
-      </button>
-    </div>
-  {{/if}}
-
   {{!-- Alt-Sheet Attack Filters & Full Attack Groups --}}
   {{> "systems/pf1-next/templates/actors/parts/actor-item-nav-filters.hbs" category="attacks" sections=attacks noEmpty=attacks.noEmpty}}
 

@@ -3,12 +3,6 @@
   Original work: foundryvtt-pf1-alt-sheet (GPL-3.0). Modified 2026-12-07.
 --}}
 <section class="pf1alt-root {{altSheet.theme}} {{#if (eq altSheet.headerSidebar "true")}}sidebar flexrow{{else}}flexcol{{/if}}" data-tooltip-class="pf1"{{#if actor.uuid}} data-actor-uuid="{{actor.uuid}}"{{/if}}>
-  {{#if isCharacter}}
-    {{#unless hasClasses}}
-      <span class="sheet-warning">{{localize "PF1AS.InfoMissingClass"}}</span>
-    {{/unless}}
-  {{/if}}
-
   {{!-- Persistent Alt-Sheet Header --}}
   {{> "systems/pf1-next/templates/actors/alt/parts/actor-header.hbs"}}
 

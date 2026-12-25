@@ -71,11 +71,13 @@
               {{#if section.interface.slots}}<div class="item-detail item-slot"><span>{{item.labels.slot}}</span></div>{{/if}}
               {{#if section.interface.actions}}
                 <div class="item-detail item-actions">
-                  {{#if item.hasAction}}<a class="item-control item-action action roll{{#unless @root.play}} disabled{{/unless}}" {{#if @root.play}}data-action="useItem"{{/if}}><i class="fa-solid fa-dice-d20"></i></a>{{/if}}
+                  {{#unless (or (not item.showIdentified) item.disabled)}}
+                    {{#if item.hasAction}}<a class="item-control item-action action roll{{#unless @root.play}} disabled{{/unless}}" {{#if @root.play}}data-action="useItem"{{/if}}><i class="fa-solid fa-dice-d20"></i></a>{{/if}}
+                  {{/unless}}
                 </div>
               {{/if}}
-              {{#if section.interface.value}}<div class="item-detail item-value"><span>{{item.price.value}}</span></div>{{/if}}
-              <div class="item-detail item-weight"><span>{{item.weight.converted.total}} {{@root.units.weight}}</span></div>
+              {{#if section.interface.value}}<div class="item-detail item-value"><span>{{item.price.label}}</span></div>{{/if}}
+              <div class="item-detail item-weight">{{#if item.isPhysical}}<span>{{numberFormatAlt item.system.weight.converted.total decimals=2}} {{@root.units.weight}}</span>{{/if}}</div>
               {{#if @root.isGM}}
                 <div class="item-detail item-identified"><a class="item-control item-identify" data-action="toggleIdentified">{{{item.labels.identified}}}</a></div>
               {{/if}}
@@ -84,7 +86,10 @@
                 <div class="item-detail item-equipped"><a class="item-control item-equip{{#unless @root.editable}} disabled{{/unless}}" {{#if @root.edit}}data-action="equipItem" role="button" tabindex="0"{{else if @root.editable}}data-action="playToggleEquip" data-item-id="{{item.id}}" role="button" tabindex="0"{{else}}aria-disabled="true"{{/if}}>{{{item.labels.equipped}}}</a></div>
               {{/if}}
               <div class="item-detail item-uses flexrow">
-                {{#if item.hasResource}}<span class="text-box value allow-relative wheel-adjust" data-wheel-step="1" data-for="item.{{item.id}}.uses" data-dtype="Number">{{item.uses.value}}</span><span class="sep"> / </span><span class="max">{{item.uses.max}}</span>{{/if}}
+                {{#if (and item.showIdentified item.uses.resource)}}
+                  <span class="text-box value allow-relative wheel-adjust" data-wheel-step="1" data-for="item.{{item.id}}.uses" data-dtype="Number">{{item.uses.value}}</span>
+                  {{#unless item.uses.unlimited}}<span class="sep"> / </span><span class="max">{{item.uses.max}}</span>{{/unless}}
+                {{/if}}
               </div>
               {{#if @root.edit}}
                 <div class="item-controls">

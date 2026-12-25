@@ -22,15 +22,31 @@ import type { SpellCastResolution } from "../combat-next/spell-resolver";
 import { extractActorDefenses } from "../combat-next/target-defense-adapter";
 import {
   NPC_COMPACT_TEMPLATE,
+  createNpcCompactActionHandlers,
   prepareNpcCompactContext,
+  type NpcCompactActionCallbacks,
+  type NpcSpecialAbilityInput,
+  type NpcSpellEntryInput,
   type PrepareNpcCompactContextInput,
 } from "./sheets/npc-compact-sheet";
+import type { StrikeItemInput } from "../combat-next/strike-factory";
 import {
   CHARACTER_SHEET_APP_CONFIG,
   CHARACTER_SHEET_TEMPLATE,
+  createCharacterSheetUiState,
   prepareCharacterSheetContext,
+  setCharacterSheetTab,
+  toggleConcentrationPanel,
+  toggleConditionsExpanded,
+  toggleHeaderSidebar,
+  toggleInspectedStat,
+  type CharacterSheetTabId,
+  type CharacterSheetUiState,
   type PrepareCharacterSheetInput,
   type SheetAbilityInput,
+  type SheetBuffInput,
+  type SheetConditionInput,
+  type SheetSkillInput,
 } from "./sheets/character-sheet";
 import { migrateLegacyAuraManagedEffects } from "./canvas/foundry-aura-bridge.mjs";
 import {
@@ -66,6 +82,7 @@ import {
   withActorLock,
   withCardLock,
   withOrderedLocks,
+  type LockContext,
 } from "./actor-lock";
 import {
   handleCombatTurnParkReplySocketMessage,
@@ -557,8 +574,8 @@ function mountInlineUndoButton(
         const targets = Array.from(actorsByUuid.values());
         const isActorHidden = (uuid: string): boolean =>
           options.hiddenActorUuids ? options.hiddenActorUuids.has(uuid) : Boolean(options.isHiddenTarget);
-        const executeUndo = async (): Promise<void> => {
-          await withOrderedLocks({ actorKeys: targets.map((a) => getActorLockKey(a)) }, async () => {
+        const executeUndo = async (cardLockCtx?: LockContext): Promise<void> => {
+          await withOrderedLocks({ actorKeys: targets.map((a) => getActorLockKey(a)), parent: cardLockCtx ?? null }, async () => {
             // Re-read live actor snapshots INSIDE the write locks so intervening HP changes are never clobbered!
             const liveByUuid = new Map<string, ActorHealthSnapshot>();
             for (const [uuid, actor] of actorsByUuid) {
@@ -674,6 +691,57 @@ function mountInlineUndoButton(
 
 const NEXT_ENRICHER_PATTERN = /@(Check|Damage|Effect|Template)\[((?:[^[\]]|\[[^[\]]*\])+)\](?:\{([^}]*)\})?/g;
 
+function createLiveGlobalRuntimeAdapter(systemId = "pf1-next"): FoundryRuntimeAdapter {
+  const g = globalThis as Record<string, unknown>;
+  return {
+    systemId,
+    get CONFIG() {
+      return g.CONFIG as FoundryRuntimeAdapter["CONFIG"];
+    },
+    get Hooks() {
+      return g.Hooks as FoundryRuntimeAdapter["Hooks"];
+    },
+    get foundry() {
+      return g.foundry as FoundryRuntimeAdapter["foundry"];
+    },
+    get Actor() {
+      return g.Actor;
+    },
+    get ChatMessage() {
+      return g.ChatMessage as FoundryRuntimeAdapter["ChatMessage"];
+    },
+    get Roll() {
+      return g.Roll as FoundryRuntimeAdapter["Roll"];
+    },
+    get fromUuid() {
+      return g.fromUuid as FoundryRuntimeAdapter["fromUuid"];
+    },
+    get fromUuidSync() {
+      return g.fromUuidSync as FoundryRuntimeAdapter["fromUuidSync"];
+    },
+    get game() {
+      return g.game as FoundryRuntimeAdapter["game"];
+    },
+    get ui() {
+      return g.ui as FoundryRuntimeAdapter["ui"];
+    },
+    get canvas() {
+      return g.canvas as FoundryRuntimeAdapter["canvas"];
+    },
+  };
+}
+
+function attachTemplateWidth<T extends ChatActionPayload>(
+  payload: T,
+  dataset: Record<string, string | undefined> | undefined,
+): T & { readonly width?: number | null } {
+  const rawW = dataset?.width;
+  if (rawW === undefined || rawW === "") return payload;
+  const parsedW = Number(rawW);
+  if (!Number.isFinite(parsedW) || parsedW <= 0) return payload;
+  return { ...payload, width: parsedW };
+}
+
 function createTextEnricherElement(html: string): unknown {
   const doc = (globalThis as {
     document?: { createElement?: (tag: string) => { innerHTML: string; firstElementChild?: unknown } };
@@ -689,10 +757,14 @@ function createTextEnricherElement(html: string): unknown {
 /**
  * Build the Foundry `CONFIG.TextEditor.enrichers` descriptor for `@Check`,
  * `@Damage`, `@Effect`, and `@Template` enrichers while respecting GM Privacy Mode.
+ * Includes `onRender` click delegation so enrichers work inside Journals, Actor/Item
+ * sheets, and Chat cards alike without double-firing.
  */
 export function createPF1NextTextEnricher(
   getGmPrivacyMode: () => boolean,
-): FoundryEnricherEntry {
+  runtime?: FoundryRuntimeAdapter,
+): FoundryEnricherEntry & { onRender: (element: unknown) => void } {
+  const activeRuntime = runtime ?? createLiveGlobalRuntimeAdapter();
   return {
     id: "pf1-next-inline-enrichers",
     pattern: NEXT_ENRICHER_PATTERN,
@@ -713,20 +785,86 @@ export function createPF1NextTextEnricher(
       });
       return createTextEnricherElement(html);
     },
+    onRender(element: unknown): void {
+      const container = element as {
+        addEventListener?: (ev: string, cb: (e: Event) => void) => void;
+        dataset?: Record<string, string | undefined>;
+        firstElementChild?: {
+          dataset?: Record<string, string | undefined>;
+          closest?: (sel: string) => { dataset?: Record<string, string | undefined> } | null;
+        } | null;
+        querySelector?: (sel: string) => {
+          dataset?: Record<string, string | undefined>;
+          closest?: (sel: string) => { dataset?: Record<string, string | undefined> } | null;
+        } | null;
+        closest?: (sel: string) => { dataset?: Record<string, string | undefined> } | null;
+      } | null;
+      if (!container || typeof container.addEventListener !== "function") return;
+      if (container.dataset?.pf1NextEnricherBound === "true") return;
+      if (container.dataset) container.dataset.pf1NextEnricherBound = "true";
+
+      container.addEventListener("click", (event: Event) => {
+        const eventTarget = event.target as {
+          closest?: (sel: string) => {
+            dataset?: Record<string, string | undefined>;
+            closest?: (sel: string) => { dataset?: Record<string, string | undefined> } | null;
+          } | null;
+        } | null;
+        const link = eventTarget?.closest?.("[data-action]")
+          ?? container.querySelector?.("[data-action]")
+          ?? (container.firstElementChild?.dataset?.action ? container.firstElementChild : null)
+          ?? (container.dataset?.action ? container : null);
+        if (!link?.dataset?.action) return;
+        const rawPayload = extractChatActionPayload(link.dataset);
+        if (!rawPayload) return;
+        const payload = attachTemplateWidth(rawPayload, link.dataset);
+        event.preventDefault?.();
+        event.stopPropagation?.();
+        const msgEl = link.closest?.(".chat-message[data-message-id]")
+          ?? container.closest?.(".chat-message[data-message-id]");
+        const msgId = msgEl?.dataset?.messageId;
+        const msgObj = msgId
+          ? ((activeRuntime.game?.messages?.get?.(msgId) ?? null) as MessageLikeRecord | null)
+          : null;
+        void handlePF1NextSpellOrEnricherAction(payload, msgObj, activeRuntime).catch((err) => {
+          const msg = err instanceof Error ? err.message : "unexpected error";
+          activeRuntime.ui?.notifications?.error?.(`Inline enricher action failed: ${msg}`);
+        });
+      });
+    },
   };
 }
 
+function hydrateDataBarPcts(element: unknown): void {
+  const root = element as {
+    querySelectorAll?: (sel: string) => Iterable<{
+      dataset?: Record<string, string | undefined>;
+      style?: { width?: string };
+    }>;
+  } | null;
+  if (!root || typeof root.querySelectorAll !== "function") return;
+  for (const el of root.querySelectorAll("[data-bar-pct]")) {
+    const pct = Number(el?.dataset?.barPct);
+    if (Number.isFinite(pct) && el.style) {
+      el.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+    }
+  }
+}
 
-function adaptFoundryActorToCharacterSheetInput(actor: Record<string, unknown>): PrepareCharacterSheetInput {
+function adaptFoundryActorToCharacterSheetInput(
+  actor: Record<string, unknown>,
+  uiState?: CharacterSheetUiState,
+): PrepareCharacterSheetInput {
   const sys = (actor.system ?? {}) as Record<string, unknown>;
   const attrs = (sys.attributes ?? {}) as Record<string, unknown>;
   const details = (sys.details ?? {}) as Record<string, unknown>;
+  const movement = (sys.movement ?? {}) as { land?: { total?: number } };
   const abilitiesRaw = (sys.abilities ?? {}) as Record<string, { total?: number; mod?: number; damage?: number }>;
   const ac = (attrs.ac ?? {}) as Record<string, { total?: number }>;
   const saves = (attrs.savingThrows ?? {}) as Record<string, { total?: number }>;
   const hp = (attrs.hp ?? {}) as { value?: number; max?: number; temp?: number; nonlethal?: number };
   const xp = (details.xp ?? {}) as { value?: number; max?: number };
-  const speed = (attrs.speed ?? {}) as { land?: { total?: number } };
+  const legacySpeed = (attrs.speed ?? {}) as { land?: { total?: number } };
   const abilityKeys = ["str", "dex", "con", "int", "wis", "cha"] as const;
 
   const abilities: SheetAbilityInput[] = abilityKeys.map((key) => {
@@ -740,10 +878,58 @@ function adaptFoundryActorToCharacterSheetInput(actor: Record<string, unknown>):
     };
   });
 
+  const actorItems = Array.from((actor.items as Iterable<Record<string, unknown>> | undefined) ?? []);
+  const pinnedRaw = (actor.flags as Record<string, Record<string, unknown> | undefined> | undefined)?.["pf1-next"]?.pinnedSkills;
+  const pinnedSet = new Set(Array.isArray(pinnedRaw) ? pinnedRaw.map(String) : []);
+  const skills: SheetSkillInput[] = [];
+  const buffs: SheetBuffInput[] = [];
+  for (const it of actorItems) {
+    const itType = String(it?.type ?? "").toLowerCase();
+    const itSys = (it?.system ?? {}) as Record<string, unknown>;
+    if (itType === "skill") {
+      const key = String(itSys.fullIdentifier ?? itSys.identifier ?? it.id ?? "");
+      if (!key) continue;
+      skills.push({
+        key,
+        name: String(it.name ?? key),
+        total: Number(itSys.mod ?? 0) || 0,
+        ranks: Number(itSys.rank ?? 0) || 0,
+        classSkill: Boolean(itSys.cs),
+        trainedOnly: Boolean(itSys.rt),
+        pinned: pinnedSet.has(key),
+      });
+    } else if (itType === "buff") {
+      const rawSub = String(itSys.subType ?? "temp").toLowerCase();
+      const category: SheetBuffInput["category"] =
+        rawSub === "spell" || rawSub === "item" || rawSub === "permanent" ? rawSub : "temporary";
+      const dur = (itSys.duration ?? {}) as { value?: unknown; units?: unknown };
+      const durationLabel = dur.value && dur.units ? `${String(dur.value)} ${String(dur.units)}` : "Permanent";
+      buffs.push({
+        id: String(it.id ?? it._id ?? ""),
+        name: String(it.name ?? "Buff"),
+        category,
+        durationLabel,
+        casterLevel: Number.isFinite(Number(itSys.level)) ? Number(itSys.level) : null,
+        active: Boolean(itSys.active),
+      });
+    }
+  }
+
+  const statusesRaw = actor.statuses;
+  const activeStatusSet = statusesRaw instanceof Set
+    ? new Set(Array.from(statusesRaw, String))
+    : new Set(Array.isArray(statusesRaw) ? statusesRaw.map(String) : []);
+  const conditions: SheetConditionInput[] = Array.from(activeStatusSet).map((id) => ({
+    id,
+    label: id.charAt(0).toUpperCase() + id.slice(1),
+    active: true,
+  }));
+
   const levelObj = (details.level ?? {}) as { value?: number };
   const bab = Number((attrs.bab as { total?: number } | undefined)?.total ?? 0);
   const strMod = abilities[0]?.mod ?? 0;
   const dexMod = abilities[1]?.mod ?? 0;
+  const landSpeed = Number(movement.land?.total ?? legacySpeed.land?.total ?? 30);
 
   return {
     name: String(actor.name ?? "Unnamed Character"),
@@ -753,7 +939,7 @@ function adaptFoundryActorToCharacterSheetInput(actor: Record<string, unknown>):
     level: Number(levelObj.value ?? 1),
     alignment: String(details.alignment ?? "Neutral"),
     deity: typeof details.deity === "string" ? details.deity : null,
-    speedLandFt: Number(speed.land?.total ?? 30),
+    speedLandFt: Number.isFinite(landSpeed) ? landSpeed : 30,
     xpCurrent: typeof xp.value === "number" ? xp.value : null,
     xpMax: typeof xp.max === "number" ? xp.max : null,
     hpCurrent: Number(hp.value ?? 0),
@@ -776,7 +962,10 @@ function adaptFoundryActorToCharacterSheetInput(actor: Record<string, unknown>):
     meleeAttackBonus: bab + strMod,
     rangedAttackBonus: bab + dexMod,
     abilities,
-    skills: [],
+    skills,
+    buffs,
+    conditions,
+    ...(uiState ? { uiState } : {}),
   };
 }
 
@@ -789,9 +978,28 @@ function createNextCharacterSheetClass(runtime: FoundryRuntimeAdapter): unknown 
 
   const MixedBase = mixin(baseSheet) as new (...args: unknown[]) => {
     document?: Record<string, unknown>;
+    element?: unknown;
+    render?: (opts?: Record<string, unknown>) => unknown;
+  };
+
+  type LiveSheetActor = Record<string, unknown> & {
+    items?: { get?: (id: string) => { use?: (opts?: Record<string, unknown>) => Promise<unknown>; setActive?: (active: boolean) => Promise<unknown>; system?: { active?: boolean }; update?: (data: Record<string, unknown>) => Promise<unknown> } | undefined };
+    rollAbilityTest?: (abl: string, opts?: Record<string, unknown>) => Promise<unknown>;
+    rollSavingThrow?: (save: string, opts?: Record<string, unknown>) => Promise<unknown>;
+    rollSkill?: (skill: string, opts?: Record<string, unknown>) => Promise<unknown>;
+    rollInitiative?: (opts?: Record<string, unknown>) => Promise<unknown>;
+    rest?: (opts?: Record<string, unknown>) => Promise<unknown>;
+    toggleCondition?: (id: string) => Promise<unknown>;
+    toggleStatusEffect?: (id: string) => Promise<unknown>;
+    system?: {
+      rollAbility?: (abl: string, opts?: Record<string, unknown>) => Promise<unknown>;
+      rollSave?: (save: string, opts?: Record<string, unknown>) => Promise<unknown>;
+    };
   };
 
   return class PF1NextCharacterSheet extends MixedBase {
+    #uiState: CharacterSheetUiState = createCharacterSheetUiState();
+
     static DEFAULT_OPTIONS = {
       id: `${CHARACTER_SHEET_APP_CONFIG.id}-{id}`,
       classes: ["pf1", "pf1-next", ...CHARACTER_SHEET_APP_CONFIG.classes, "sheet"],
@@ -800,6 +1008,110 @@ function createNextCharacterSheetClass(runtime: FoundryRuntimeAdapter): unknown 
         height: CHARACTER_SHEET_APP_CONFIG.defaultHeight,
       },
       window: { resizable: true },
+      actions: {
+        openCharacterBuilder: function (this: PF1NextCharacterSheet) {
+          const hooks = (globalThis as { Hooks?: { callAll?: (h: string, ...a: unknown[]) => void } }).Hooks;
+          hooks?.callAll?.("pf1NextOpenBuilder", this.document);
+        },
+        openBuildInspector: function (this: PF1NextCharacterSheet) {
+          const hooks = (globalThis as { Hooks?: { callAll?: (h: string, ...a: unknown[]) => void } }).Hooks;
+          hooks?.callAll?.("pf1NextOpenInspector", this.document);
+        },
+        toggleHeaderSidebar: function (this: PF1NextCharacterSheet) {
+          this.#uiState = toggleHeaderSidebar(this.#uiState);
+          this.render?.();
+        },
+        selectSheetTab: function (this: PF1NextCharacterSheet, _event: unknown, target: { dataset?: Record<string, string | undefined> }) {
+          const tab = target?.dataset?.tab as CharacterSheetTabId | undefined;
+          if (!tab) return;
+          this.#uiState = setCharacterSheetTab(this.#uiState, tab);
+          this.render?.();
+        },
+        rollAbility: async function (this: PF1NextCharacterSheet, event: { shiftKey?: boolean }, target: { dataset?: Record<string, string | undefined> }) {
+          const actor = this.document as LiveSheetActor | undefined;
+          const abl = target?.dataset?.ability;
+          if (!actor || !abl) return;
+          const opts = { skipDialog: !event?.shiftKey };
+          if (typeof actor.rollAbilityTest === "function") return actor.rollAbilityTest(abl, opts);
+          if (typeof actor.system?.rollAbility === "function") return actor.system.rollAbility(abl, opts);
+        },
+        inspectStat: function (this: PF1NextCharacterSheet, _event: unknown, target: { dataset?: Record<string, string | undefined> }) {
+          const stat = target?.dataset?.stat ?? null;
+          this.#uiState = toggleInspectedStat(this.#uiState, stat);
+          this.render?.();
+        },
+        restActor: async function (this: PF1NextCharacterSheet) {
+          const actor = this.document as LiveSheetActor | undefined;
+          if (typeof actor?.rest === "function") return actor.rest();
+        },
+        rollInitiative: async function (this: PF1NextCharacterSheet) {
+          const actor = this.document as LiveSheetActor | undefined;
+          if (typeof actor?.rollInitiative === "function") return actor.rollInitiative({ createCombatants: true });
+        },
+        rollSave: async function (this: PF1NextCharacterSheet, event: { shiftKey?: boolean }, target: { dataset?: Record<string, string | undefined> }) {
+          const actor = this.document as LiveSheetActor | undefined;
+          const save = target?.dataset?.save;
+          if (!actor || !save) return;
+          const opts = { skipDialog: !event?.shiftKey };
+          if (typeof actor.rollSavingThrow === "function") return actor.rollSavingThrow(save, opts);
+          if (typeof actor.system?.rollSave === "function") return actor.system.rollSave(save, opts);
+        },
+        rollSkill: async function (this: PF1NextCharacterSheet, event: { shiftKey?: boolean }, target: { dataset?: Record<string, string | undefined> }) {
+          const actor = this.document as LiveSheetActor | undefined;
+          const skill = target?.dataset?.skill;
+          if (!actor || !skill || typeof actor.rollSkill !== "function") return;
+          return actor.rollSkill(skill, { skipDialog: !event?.shiftKey });
+        },
+        toggleConditions: function (this: PF1NextCharacterSheet) {
+          this.#uiState = toggleConditionsExpanded(this.#uiState);
+          this.render?.();
+        },
+        toggleCondition: async function (this: PF1NextCharacterSheet, _event: unknown, target: { dataset?: Record<string, string | undefined> }) {
+          const actor = this.document as LiveSheetActor | undefined;
+          const conditionId = target?.dataset?.conditionId;
+          if (!actor || !conditionId) return;
+          if (typeof actor.toggleCondition === "function") return actor.toggleCondition(conditionId);
+          if (typeof actor.toggleStatusEffect === "function") return actor.toggleStatusEffect(conditionId);
+        },
+        advanceBuffRound: async function (this: PF1NextCharacterSheet) {
+          if (!runtime.game?.user?.isGM) {
+            runtime.ui?.notifications?.warn?.("Only the GM can advance round time.");
+            return;
+          }
+          const gameTime = (runtime.game as { time?: { advance?: (s: number) => Promise<unknown> } } | undefined)?.time;
+          if (typeof gameTime?.advance === "function") {
+            await gameTime.advance(6);
+          }
+        },
+        toggleBuff: async function (this: PF1NextCharacterSheet, _event: unknown, target: { dataset?: Record<string, string | undefined> }) {
+          const actor = this.document as LiveSheetActor | undefined;
+          const buffId = target?.dataset?.buffId;
+          const buff = buffId ? actor?.items?.get?.(buffId) : undefined;
+          if (!buff) return;
+          const nextActive = !Boolean(buff.system?.active);
+          if (typeof buff.setActive === "function") return buff.setActive(nextActive);
+          if (typeof buff.update === "function") return buff.update({ "system.active": nextActive });
+        },
+        toggleConcentrationPanel: function (this: PF1NextCharacterSheet) {
+          this.#uiState = toggleConcentrationPanel(this.#uiState);
+          this.render?.();
+        },
+        openMetamagic: function (this: PF1NextCharacterSheet, _event: unknown, target: { dataset?: Record<string, string | undefined> }) {
+          const actor = this.document as LiveSheetActor | undefined;
+          const spellId = target?.dataset?.spellId;
+          const spell = spellId ? actor?.items?.get?.(spellId) ?? null : null;
+          const hooks = (globalThis as { Hooks?: { callAll?: (h: string, ...a: unknown[]) => void } }).Hooks;
+          hooks?.callAll?.("pf1NextOpenMetamagic", actor, spell);
+        },
+        castSpell: async function (this: PF1NextCharacterSheet, event: { shiftKey?: boolean }, target: { dataset?: Record<string, string | undefined> }) {
+          const actor = this.document as LiveSheetActor | undefined;
+          const spellId = target?.dataset?.spellId;
+          const spell = spellId ? actor?.items?.get?.(spellId) : undefined;
+          if (typeof spell?.use === "function") {
+            return spell.use({ skipDialog: !event?.shiftKey });
+          }
+        },
+      },
     };
 
     static PARTS = {
@@ -812,10 +1124,73 @@ function createNextCharacterSheetClass(runtime: FoundryRuntimeAdapter): unknown 
       const actor = this.document;
       if (!actor) return {};
       return prepareCharacterSheetContext(
-        adaptFoundryActorToCharacterSheetInput(actor),
+        adaptFoundryActorToCharacterSheetInput(actor, this.#uiState),
       ) as unknown as Record<string, unknown>;
     }
+
+    _onRender(): void {
+      hydrateDataBarPcts(this.element);
+    }
   };
+}
+
+function stripSimpleHtml(raw: unknown): string {
+  if (typeof raw !== "string") return "";
+  return raw.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function extractNpcSensesList(traits: Record<string, unknown>): string[] {
+  const senses = traits.senses;
+  if (!senses || typeof senses !== "object") return [];
+  const rec = senses as Record<string, unknown>;
+  const out: string[] = [];
+  const distFields: Array<[string, string]> = [
+    ["dv", "darkvision"],
+    ["bs", "blindsense"],
+    ["bse", "blindsight"],
+    ["ts", "tremorsense"],
+    ["ls", "lifesense"],
+    ["si", "see invisibility"],
+    ["tr", "true seeing"],
+  ];
+  for (const [k, label] of distFields) {
+    const raw = rec[k];
+    const val = typeof raw === "object" && raw !== null ? Number((raw as { value?: unknown }).value) : Number(raw);
+    if (Number.isFinite(val) && val > 0) out.push(`${label} ${val} ft.`);
+  }
+  if (rec.ll === true || (typeof rec.ll === "object" && rec.ll !== null && (rec.ll as { enabled?: unknown }).enabled)) {
+    out.push("low-light vision");
+  }
+  if (rec.sc === true || (typeof rec.sc === "object" && rec.sc !== null && (rec.sc as { enabled?: unknown }).enabled)) {
+    out.push("scent");
+  }
+  if (typeof rec.custom === "string" && rec.custom.trim()) {
+    out.push(rec.custom.trim());
+  }
+  return out;
+}
+
+function extractNpcLanguagesList(traits: Record<string, unknown>): string[] {
+  const lang = traits.languages;
+  if (!lang || typeof lang !== "object") return [];
+  const rec = lang as { total?: unknown; value?: unknown; custom?: unknown };
+  const out = new Set<string>();
+  const addList = (src: unknown) => {
+    if (src instanceof Set) {
+      for (const v of src) if (typeof v === "string" && v.trim()) out.add(v.trim());
+    } else if (Array.isArray(src)) {
+      for (const v of src) if (typeof v === "string" && v.trim()) out.add(v.trim());
+    }
+  };
+  addList(rec.total);
+  if (out.size === 0) addList(rec.value);
+  if (typeof rec.custom === "string" && rec.custom.trim()) {
+    for (const part of rec.custom.split(/[;,]/)) {
+      const clean = part.trim();
+      if (clean) out.add(clean);
+    }
+  }
+  return [...out];
 }
 
 function createCompactNpcSheetClass(runtime: FoundryRuntimeAdapter): unknown | null {
@@ -827,6 +1202,133 @@ function createCompactNpcSheetClass(runtime: FoundryRuntimeAdapter): unknown | n
 
   const MixedBase = mixin(baseSheet) as new (...args: unknown[]) => {
     document?: PrepareNpcCompactContextInput["actor"];
+    element?: unknown;
+  };
+
+  type LiveNpcActor = Record<string, unknown> & {
+    id?: string;
+    name?: string;
+    items?: Iterable<Record<string, unknown>> & {
+      get?: (id: string) => (Record<string, unknown> & { use?: (opts?: Record<string, unknown>) => Promise<unknown> }) | undefined;
+    };
+    _getSkill?: (id: string) => { system?: { mod?: number }; mod?: number } | null | undefined;
+    skills?: { get?: (id: string) => { system?: { mod?: number }; mod?: number } | null | undefined };
+    rollInitiative?: (opts?: Record<string, unknown>) => Promise<unknown>;
+    rollSkill?: (id: string, opts?: Record<string, unknown>) => Promise<unknown>;
+    rollSavingThrow?: (save: string, opts?: Record<string, unknown>) => Promise<unknown>;
+    applyDamage?: (amount: number, opts?: Record<string, unknown>) => Promise<unknown>;
+    update?: (data: Record<string, unknown>) => Promise<unknown>;
+    system?: Record<string, unknown> & {
+      rollSave?: (save: string, opts?: Record<string, unknown>) => Promise<unknown>;
+    };
+  };
+
+  const buildNpcActionCallbacks = (sheet: { document?: unknown }): NpcCompactActionCallbacks => {
+    const getActor = (): LiveNpcActor | null => (sheet.document as LiveNpcActor | undefined) ?? null;
+    const findItem = (actor: LiveNpcActor, itemId: string) => {
+      const direct = actor.items?.get?.(itemId);
+      if (direct) return direct;
+      const stripped = itemId.replace(/^strike:/, "").split(":")[0] ?? itemId;
+      return actor.items?.get?.(stripped)
+        ?? Array.from((actor.items as Iterable<Record<string, unknown>> | undefined) ?? []).find(
+          (i) => String(i.id ?? i._id ?? "") === itemId || String(i.id ?? i._id ?? "") === stripped,
+        ) as (Record<string, unknown> & { use?: (opts?: Record<string, unknown>) => Promise<unknown> }) | undefined;
+    };
+    return {
+      onRollInit: async ({ skipDialog }) => {
+        const actor = getActor();
+        if (typeof actor?.rollInitiative === "function") {
+          await actor.rollInitiative({ createCombatants: true, skipDialog });
+        }
+      },
+      onRollPerception: async ({ skipDialog }) => {
+        const actor = getActor();
+        if (typeof actor?.rollSkill === "function") {
+          await actor.rollSkill("per", { skipDialog });
+        }
+      },
+      onRollSave: async ({ save, skipDialog }) => {
+        const actor = getActor();
+        if (!actor) return;
+        if (typeof actor.rollSavingThrow === "function") {
+          await actor.rollSavingThrow(save, { skipDialog });
+        } else if (typeof actor.system?.rollSave === "function") {
+          await actor.system.rollSave(save, { skipDialog });
+        }
+      },
+      onRollStrike: async ({ strikeId, attackIndex, skipDialog }) => {
+        const actor = getActor();
+        if (!actor) return;
+        const item = findItem(actor, strikeId);
+        if (typeof item?.use === "function") {
+          await item.use({ skipDialog, fullAttack: false, attackIndex });
+        }
+      },
+      onRollFullAttack: async ({ strikeId, skipDialog }) => {
+        const actor = getActor();
+        if (!actor) return;
+        const item = findItem(actor, strikeId);
+        if (typeof item?.use === "function") {
+          await item.use({ skipDialog, fullAttack: true });
+        }
+      },
+      onRollDamage: async ({ strikeId, skipDialog }) => {
+        const actor = getActor();
+        if (!actor) return;
+        const item = findItem(actor, strikeId);
+        if (typeof item?.use === "function") {
+          await item.use({ skipDialog, damageOnly: true });
+        }
+      },
+      onCastSpell: async ({ spellId, skipDialog }) => {
+        const actor = getActor();
+        if (!actor) return;
+        const spell = findItem(actor, spellId);
+        if (typeof spell?.use === "function") {
+          await spell.use({ skipDialog });
+        }
+      },
+      onUseSpecialAbility: async ({ abilityId, skipDialog }) => {
+        const actor = getActor();
+        if (!actor) return;
+        const ability = findItem(actor, abilityId);
+        if (typeof ability?.use === "function") {
+          await ability.use({ skipDialog });
+        }
+      },
+      onAdjustHp: async ({ delta }) => {
+        const actor = getActor();
+        if (!actor) return;
+        if (typeof actor.applyDamage === "function") {
+          await actor.applyDamage(-delta, { resolveDefenses: false });
+        } else if (typeof actor.update === "function") {
+          const hpVal = Number((actor.system?.attributes as { hp?: { value?: number } } | undefined)?.hp?.value ?? 0);
+          await actor.update({ "system.attributes.hp.value": hpVal + delta });
+        }
+      },
+      onOpenHpAdjust: async () => {
+        const actor = getActor();
+        if (!actor) return;
+        const hooks = (globalThis as { Hooks?: { callAll?: (h: string, ...a: unknown[]) => void } }).Hooks;
+        hooks?.callAll?.("pf1NextOpenHpAdjust", actor);
+      },
+      onInspectStat: async ({ target }) => {
+        const actor = getActor();
+        if (!actor) return;
+        const hooks = (globalThis as { Hooks?: { callAll?: (h: string, ...a: unknown[]) => void } }).Hooks;
+        hooks?.callAll?.("pf1NextInspectStat", actor, target);
+      },
+    };
+  };
+
+  const dispatchNpcAction = (
+    sheet: { document?: unknown },
+    actionName: string,
+    event: { shiftKey?: boolean },
+    target: { dataset?: Record<string, string | undefined> },
+  ) => {
+    const handlers = createNpcCompactActionHandlers(buildNpcActionCallbacks(sheet));
+    return handlers[actionName]?.(event ?? {}, target ?? {});
   };
 
   return class NPCCompactSheetPF extends MixedBase {
@@ -835,6 +1337,41 @@ function createCompactNpcSheetClass(runtime: FoundryRuntimeAdapter): unknown | n
       classes: ["pf1", "pf1-next", "npc-compact", "sheet"],
       position: { width: 620, height: 700 },
       window: { resizable: true },
+      actions: {
+        "roll-npc-init": function (this: NPCCompactSheetPF, event: { shiftKey?: boolean }, target: { dataset?: Record<string, string | undefined> }) {
+          return dispatchNpcAction(this, "roll-npc-init", event, target);
+        },
+        "roll-npc-perception": function (this: NPCCompactSheetPF, event: { shiftKey?: boolean }, target: { dataset?: Record<string, string | undefined> }) {
+          return dispatchNpcAction(this, "roll-npc-perception", event, target);
+        },
+        "open-npc-hp-adjust": function (this: NPCCompactSheetPF, event: { shiftKey?: boolean }, target: { dataset?: Record<string, string | undefined> }) {
+          return dispatchNpcAction(this, "open-npc-hp-adjust", event, target);
+        },
+        "adjust-npc-hp": function (this: NPCCompactSheetPF, event: { shiftKey?: boolean }, target: { dataset?: Record<string, string | undefined> }) {
+          return dispatchNpcAction(this, "adjust-npc-hp", event, target);
+        },
+        "inspect-npc-stat": function (this: NPCCompactSheetPF, event: { shiftKey?: boolean }, target: { dataset?: Record<string, string | undefined> }) {
+          return dispatchNpcAction(this, "inspect-npc-stat", event, target);
+        },
+        "roll-npc-save": function (this: NPCCompactSheetPF, event: { shiftKey?: boolean }, target: { dataset?: Record<string, string | undefined> }) {
+          return dispatchNpcAction(this, "roll-npc-save", event, target);
+        },
+        "roll-npc-strike": function (this: NPCCompactSheetPF, event: { shiftKey?: boolean }, target: { dataset?: Record<string, string | undefined> }) {
+          return dispatchNpcAction(this, "roll-npc-strike", event, target);
+        },
+        "roll-npc-full-attack": function (this: NPCCompactSheetPF, event: { shiftKey?: boolean }, target: { dataset?: Record<string, string | undefined> }) {
+          return dispatchNpcAction(this, "roll-npc-full-attack", event, target);
+        },
+        "roll-npc-damage": function (this: NPCCompactSheetPF, event: { shiftKey?: boolean }, target: { dataset?: Record<string, string | undefined> }) {
+          return dispatchNpcAction(this, "roll-npc-damage", event, target);
+        },
+        "cast-npc-spell": function (this: NPCCompactSheetPF, event: { shiftKey?: boolean }, target: { dataset?: Record<string, string | undefined> }) {
+          return dispatchNpcAction(this, "cast-npc-spell", event, target);
+        },
+        "use-special-ability": function (this: NPCCompactSheetPF, event: { shiftKey?: boolean }, target: { dataset?: Record<string, string | undefined> }) {
+          return dispatchNpcAction(this, "use-special-ability", event, target);
+        },
+      },
     };
 
     static PARTS = {
@@ -843,8 +1380,12 @@ function createCompactNpcSheetClass(runtime: FoundryRuntimeAdapter): unknown | n
       },
     };
 
+    _onRender(): void {
+      hydrateDataBarPcts(this.element);
+    }
+
     async _prepareContext(): Promise<Record<string, unknown>> {
-      const rawActor = this.document as unknown as Record<string, unknown> | undefined;
+      const rawActor = this.document as unknown as LiveNpcActor | undefined;
       if (!rawActor) return {};
       // Already a normalized `NpcCompactActorInput` (e.g., pure-TS unit tests)? Pass straight through!
       if (rawActor.hp && typeof rawActor.hp === "object" && "current" in rawActor.hp && typeof rawActor.cr === "number") {
@@ -892,21 +1433,150 @@ function createCompactNpcSheetClass(runtime: FoundryRuntimeAdapter): unknown | n
       const skills: Array<{ name: string; bonus: number }> = [];
       const feats: string[] = [];
       const gear: string[] = [];
+      const strikeItems: StrikeItemInput[] = [];
+      const spells: NpcSpellEntryInput[] = [];
+      const specialAbilities: NpcSpecialAbilityInput[] = [];
+      let perceptionVal: number | undefined;
+      let casterLevel: number | undefined;
+      let concentration: number | undefined;
+
+      // Resolve Perception via v14 `_getSkill("per")` / `skills.get("per")` first
+      const perObj = typeof rawActor._getSkill === "function"
+        ? rawActor._getSkill("per")
+        : rawActor.skills?.get?.("per");
+      const perObjMod = perObj?.system?.mod ?? perObj?.mod;
+      if (typeof perObjMod === "number" && Number.isFinite(perObjMod)) {
+        perceptionVal = Math.trunc(perObjMod);
+      }
+
       for (const it of actorItems) {
+        const itId = String(it?.id ?? it?._id ?? "");
         const itType = String(it?.type ?? "").toLowerCase();
         const itSys = (it?.system ?? {}) as Record<string, unknown>;
         if (itType === "skill") {
           const mod = Number(itSys.mod);
           const rank = Number(itSys.rank ?? 0);
+          const ident = String(itSys.fullIdentifier ?? itSys.identifier ?? "").toLowerCase();
+          if (ident === "per" && Number.isFinite(mod) && perceptionVal === undefined) {
+            perceptionVal = Math.trunc(mod);
+          }
           if (Number.isFinite(mod) && (rank > 0 || mod >= 6)) {
             skills.push({ name: String(it.name ?? "Skill"), bonus: Math.trunc(mod) });
           }
-        } else if (itType === "feat" && itSys.subType === "feat") {
-          feats.push(String(it.name ?? "Feat"));
-        } else if (itType === "equipment" || itType === "weapon" || itType === "consumable") {
+        } else if (itType === "spellcasting" || itType === "spellbook") {
+          const clNum = Number((itSys.cl as { total?: unknown } | undefined)?.total);
+          if (Number.isFinite(clNum) && clNum > 0 && casterLevel === undefined) casterLevel = Math.trunc(clNum);
+          const concNum = Number((itSys.concentration as { total?: unknown } | undefined)?.total);
+          if (Number.isFinite(concNum) && concentration === undefined) concentration = Math.trunc(concNum);
+        } else if (itType === "spell") {
+          const profileId = String(itSys.profile ?? itSys.spellbook ?? "").toLowerCase();
+          const isSla = profileId === "spelllike" || profileId === "sla" || Boolean(itSys.atWill);
+          const prep = (itSys.preparation ?? {}) as { value?: unknown; max?: unknown };
+          const uses = (itSys.uses ?? {}) as { value?: unknown; max?: unknown };
+          const remRaw = isSla ? uses.value : prep.value;
+          const maxRaw = isSla ? uses.max : prep.max;
+          const actionsArr = Array.isArray(itSys.actions) ? (itSys.actions as Array<Record<string, unknown>>) : [];
+          const firstAct = actionsArr[0];
+          const saveObj = (firstAct?.save ?? {}) as { type?: unknown; dc?: unknown };
+          const saveTypeRaw = String(saveObj.type ?? "").toLowerCase();
+          const saveType = saveTypeRaw === "fort" || saveTypeRaw === "ref" || saveTypeRaw === "will" ? saveTypeRaw : null;
+          const saveDc = Number(saveObj.dc);
+          spells.push({
+            id: itId || String(it.name ?? "spell"),
+            name: String(it.name ?? "Spell"),
+            kind: isSla ? "sla" : "spell",
+            level: Number.isFinite(Number(itSys.level)) ? Math.trunc(Number(itSys.level)) : 0,
+            ...(Number.isFinite(Number(remRaw)) ? { usesRemaining: Math.trunc(Number(remRaw)) } : {}),
+            ...(Number.isFinite(Number(maxRaw)) ? { usesMax: Math.trunc(Number(maxRaw)) } : {}),
+            ...(itSys.atWill ? { frequency: "At Will" } : {}),
+            ...(Number.isFinite(saveDc) && saveDc > 0 ? { saveDc: Math.trunc(saveDc) } : {}),
+            ...(saveType ? { saveType } : {}),
+            ...(typeof itSys.school === "string" ? { school: itSys.school } : {}),
+          });
+        } else if (itType === "weapon" || itType === "attack") {
+          const subType = String(itSys.subType ?? "").toLowerCase();
+          const isEquipped = itType === "attack" ? true : (itSys.equipped !== false);
+          if (itType === "weapon") gear.push(String(it.name ?? "Item"));
+          if (isEquipped) {
+            const actionsArr = Array.isArray(itSys.actions) ? (itSys.actions as Array<Record<string, unknown>>) : [];
+            const act = actionsArr[0];
+            const actionType = String(act?.actionType ?? "").toLowerCase();
+            const rangeVal = Number((act?.range as { value?: unknown } | undefined)?.value ?? 0);
+            const isRanged = subType === "ranged" || actionType === "rwak" || actionType === "rsak" || rangeVal > 15;
+            const dmgParts = ((act?.damage as { parts?: Array<{ formula?: string; types?: string[] }> } | undefined)?.parts ?? []);
+            const firstDmg = dmgParts[0];
+            const enh = Number(itSys.enh ?? (act?.enh as { value?: unknown } | undefined)?.value ?? 0) || 0;
+            const natPrimary = subType === "natural"
+              ? ((act?.naturalAttack as { primary?: unknown } | undefined)?.primary !== false)
+              : undefined;
+            strikeItems.push({
+              id: itId || String(it.name ?? "strike"),
+              name: String(it.name ?? "Attack"),
+              type: itType === "attack" ? "attack" : "weapon",
+              equipped: true,
+              ...(subType ? { subType } : {}),
+              weaponSubtype: isRanged ? "ranged" : String(itSys.weaponSubtype ?? "1h"),
+              ...(natPrimary !== undefined ? { naturalPrimary: natPrimary } : {}),
+              ...(enh !== 0 ? { enh } : {}),
+              ...(rangeVal > 15 ? { rangeIncrementFt: rangeVal } : {}),
+              damageDice: String(firstDmg?.formula ?? "1d6"),
+              damageTypes: Array.isArray(firstDmg?.types) && firstDmg.types.length > 0
+                ? firstDmg.types.map(String)
+                : ["untyped"],
+            });
+          }
+        } else if (itType === "feat") {
+          const subType = String(itSys.subType ?? "").toLowerCase();
+          if (subType === "feat") {
+            feats.push(String(it.name ?? "Feat"));
+          } else {
+            const rawCat = String(itSys.abilityType ?? "").toLowerCase();
+            const category: NpcSpecialAbilityInput["category"] =
+              rawCat === "ex" || rawCat === "su" || rawCat === "sp" ? rawCat : "umr";
+            const summary = stripSimpleHtml((itSys.description as { value?: unknown } | undefined)?.value) || String(it.name ?? "Ability");
+            const actionsArr = Array.isArray(itSys.actions) ? (itSys.actions as Array<Record<string, unknown>>) : [];
+            const act = actionsArr[0];
+            const saveObj = (act?.save ?? {}) as { type?: unknown; dc?: unknown };
+            const saveTypeRaw = String(saveObj.type ?? "").toLowerCase();
+            const saveType = saveTypeRaw === "fort" || saveTypeRaw === "ref" || saveTypeRaw === "will" ? saveTypeRaw : null;
+            const saveDc = Number(saveObj.dc);
+            const firstDmgFormula = ((act?.damage as { parts?: Array<{ formula?: string }> } | undefined)?.parts?.[0]?.formula) ?? null;
+            specialAbilities.push({
+              id: itId || String(it.name ?? "ability"),
+              name: String(it.name ?? "Ability"),
+              category,
+              summary,
+              ...(saveType ? { saveType } : {}),
+              ...(Number.isFinite(saveDc) && saveDc > 0 ? { saveDc: Math.trunc(saveDc) } : {}),
+              ...(firstDmgFormula ? { damageFormula: firstDmgFormula } : {}),
+              ...(actionsArr.length > 0 ? { actionable: true } : {}),
+            });
+          }
+        } else if (itType === "equipment" || itType === "consumable") {
           gear.push(String(it.name ?? "Item"));
         }
       }
+
+      // Fallback legacy spellbook CL / concentration if no spellcasting item provided them
+      const legacySpellbooks = (attrs.spells as { spellbooks?: Record<string, { cl?: { total?: unknown }; concentration?: { total?: unknown } }> } | undefined)?.spellbooks;
+      const primaryBook = legacySpellbooks?.primary ?? (legacySpellbooks ? Object.values(legacySpellbooks)[0] : undefined);
+      if (casterLevel === undefined && Number.isFinite(Number(primaryBook?.cl?.total))) {
+        casterLevel = Math.trunc(Number(primaryBook?.cl?.total));
+      }
+      if (concentration === undefined && Number.isFinite(Number(primaryBook?.concentration?.total))) {
+        concentration = Math.trunc(Number(primaryBook?.concentration?.total));
+      }
+
+      const tacticsRaw = (details.tactics ?? {}) as { beforeCombat?: unknown; duringCombat?: unknown; morale?: unknown };
+      const tactics = {
+        ...(typeof tacticsRaw.beforeCombat === "string" && tacticsRaw.beforeCombat.trim() ? { beforeCombat: tacticsRaw.beforeCombat.trim() } : {}),
+        ...(typeof tacticsRaw.duringCombat === "string" && tacticsRaw.duringCombat.trim() ? { duringCombat: tacticsRaw.duringCombat.trim() } : {}),
+        ...(typeof tacticsRaw.morale === "string" && tacticsRaw.morale.trim() ? { morale: tacticsRaw.morale.trim() } : {}),
+      };
+      const senses = extractNpcSensesList(traits);
+      const languages = extractNpcLanguagesList(traits);
+      const bio = stripSimpleHtml((details.biography as { value?: unknown } | undefined)?.value)
+        || stripSimpleHtml((details.notes as { value?: unknown } | undefined)?.value);
 
       const adapted: PrepareNpcCompactContextInput["actor"] = {
         id: String(rawActor.id ?? "npc"),
@@ -935,6 +1605,8 @@ function createCompactNpcSheetClass(runtime: FoundryRuntimeAdapter): unknown | n
           will: Number(savesRaw.will?.total ?? 0) || 0,
         },
         init: Number((attrs.init as { total?: unknown } | undefined)?.total ?? 0) || 0,
+        ...(perceptionVal !== undefined ? { perception: perceptionVal } : {}),
+        ...(senses.length > 0 ? { senses } : {}),
         bab: Number((attrs.bab as { total?: unknown } | undefined)?.total ?? 0) || 0,
         abilities,
         speeds: {
@@ -955,9 +1627,17 @@ function createCompactNpcSheetClass(runtime: FoundryRuntimeAdapter): unknown | n
         immunities: [...extractedDef.energyImmunity, ...extractedDef.conditionImmunity],
         vulnerabilities: extractedDef.energyVulnerability,
         hardness: extractedDef.hardness,
+        ...(strikeItems.length > 0 ? { items: strikeItems } : {}),
+        ...(casterLevel !== undefined ? { casterLevel } : {}),
+        ...(concentration !== undefined ? { concentration } : {}),
+        ...(spells.length > 0 ? { spells } : {}),
+        ...(specialAbilities.length > 0 ? { specialAbilities } : {}),
+        ...(Object.keys(tactics).length > 0 ? { tactics } : {}),
         skills,
         feats,
         gear,
+        ...(languages.length > 0 ? { languages } : {}),
+        ...(bio ? { bio } : {}),
       };
       return prepareNpcCompactContext({ actor: adapted }) as unknown as Record<string, unknown>;
     }
@@ -1022,7 +1702,7 @@ export function registerPF1NextRuntime(
   const enricherIds: string[] = [];
   if (Array.isArray(runtime.CONFIG?.TextEditor?.enrichers)) {
     const getGmPrivacyMode = (): boolean => isGmPrivacyEnforced(runtime);
-    const entry = createPF1NextTextEnricher(getGmPrivacyMode);
+    const entry = createPF1NextTextEnricher(getGmPrivacyMode, runtime);
     if (!runtime.CONFIG.TextEditor.enrichers.some((e) => e.id === entry.id)) {
       runtime.CONFIG.TextEditor.enrichers.unshift(entry);
     }
@@ -1220,9 +1900,10 @@ export function registerPF1NextRuntime(
             setFlag?: (scope: string, key: string, value: unknown) => Promise<unknown>;
           }) | null;
           const btnKey = buildChatButtonKey(btn.dataset);
+          const spellPayload = attachTemplateWidth(basePayload, btn.dataset);
           const runSpellAction = async (): Promise<void> => {
             try {
-              const res = await handlePF1NextSpellOrEnricherAction(basePayload, msgObj, runtime);
+              const res = await handlePF1NextSpellOrEnricherAction(spellPayload, msgObj, runtime);
               if (
                 basePayload.action === "pf1-next-apply-all-damage"
                 && res.applied
@@ -1370,7 +2051,9 @@ export function registerPF1NextRuntime(
             const touchedButtonKeys: string[] = [buildChatButtonKey(btn.dataset ?? {})];
             let anyApplied = false;
 
-            const executeAll = async (): Promise<void> => {
+            const publicBtnKeys: string[] = [];
+            const privateBtnKeys: string[] = [];
+            const executeAll = async (cardLockCtx?: LockContext): Promise<void> => {
               // Recheck live ammunition debit state INSIDE card lock before applying!
               const liveFlagsAll = msgObj?.flags?.["pf1-next"];
               if (liveFlagsAll?.ammoCommitFailed === true) {
@@ -1381,8 +2064,8 @@ export function registerPF1NextRuntime(
                 runtime.ui?.notifications?.warn?.("Ammunition debit is still pending for this attack card.");
                 return;
               }
-              // Acquire sorted actor locks INSIDE card lock so recipients, BEFORE+AFTER snapshots, and DR/ER pools are atomic!
-              await withOrderedLocks({ actorKeys: resolvedSnapshots.map((a) => getActorLockKey(a)) }, async () => {
+              // Acquire sorted actor locks INSIDE card lock (threading `parent: cardLockCtx` for browser lock safety!)
+              await withOrderedLocks({ actorKeys: resolvedSnapshots.map((a) => getActorLockKey(a)), parent: cardLockCtx ?? null }, async () => {
                 for (const a of resolvedSnapshots) {
                   const snap = readActorHealthSnapshot(a);
                   beforeByUuid.set(snap.actorUuid, snap);
@@ -1471,6 +2154,25 @@ export function registerPF1NextRuntime(
                   afterByUuid.set(uuid, readActorHealthSnapshot(a));
                 }
               });
+              // Persist appliedButtons INSIDE card lock (re-reading live flags to prevent lost-update races!)
+              if (anyApplied) {
+                if (hasAnyHiddenAll) {
+                  privateBtnKeys.push(...touchedButtonKeys);
+                  const privMap: Record<string, boolean> = {};
+                  for (const k of touchedButtonKeys) privMap[k] = true;
+                  await recordPrivateAppliedButtons(clickedMsgId, privMap, runtime);
+                } else if (msgObj && typeof msgObj.setFlag === "function") {
+                  publicBtnKeys.push(...touchedButtonKeys);
+                  try {
+                    const prevMap = (msgObj.flags?.["pf1-next"]?.appliedButtons ?? {}) as Record<string, boolean>;
+                    const nextMap: Record<string, boolean> = { ...prevMap };
+                    for (const k of touchedButtonKeys) nextMap[k] = true;
+                    await msgObj.setFlag("pf1-next", "appliedButtons", nextMap);
+                  } catch {
+                    // Non-author players still retain DOM applied markers
+                  }
+                }
+              }
             };
             const invokeAll = (): Promise<void> =>
               clickedMsgId ? withCardLock(clickedMsgId, executeAll) : executeAll();
@@ -1490,24 +2192,6 @@ export function registerPF1NextRuntime(
                 before: beforeByUuid.get(uuid)!,
                 after: afterByUuid.get(uuid) ?? readActorHealthSnapshot(a),
               }));
-              const publicBtnKeys: string[] = [];
-              const privateBtnKeys: string[] = [];
-              if (hasAnyHiddenAll) {
-                privateBtnKeys.push(...touchedButtonKeys);
-                const privMap: Record<string, boolean> = {};
-                for (const k of touchedButtonKeys) privMap[k] = true;
-                await recordPrivateAppliedButtons(clickedMsgId, privMap, runtime);
-              } else if (msgObj && typeof msgObj.setFlag === "function") {
-                publicBtnKeys.push(...touchedButtonKeys);
-                try {
-                  const prevMap = (msgObj.flags?.["pf1-next"]?.appliedButtons ?? {}) as Record<string, boolean>;
-                  const nextMap: Record<string, boolean> = { ...prevMap };
-                  for (const k of touchedButtonKeys) nextMap[k] = true;
-                  await msgObj.setFlag("pf1-next", "appliedButtons", nextMap);
-                } catch {
-                  // Non-author players still retain DOM applied markers
-                }
-              }
               mountInlineUndoButton(
                 root,
                 "all",
@@ -1864,7 +2548,7 @@ export function registerPF1NextRuntime(
               ? { ...payload, reapplyNonce }
               : payload;
 
-            const executeRowAction = async (): Promise<void> => {
+            const executeRowAction = async (cardLockCtx?: LockContext): Promise<void> => {
               // Recheck live ammunition debit state INSIDE card lock before applying!
               const liveFlagsRow = msgObj?.flags?.["pf1-next"];
               if (liveFlagsRow?.ammoCommitFailed === true) {
@@ -1959,9 +2643,9 @@ export function registerPF1NextRuntime(
               const actorsByUuid = new Map<string, SnapshotCapableActor>();
               let res: ChatActionOutcome;
               if (isDamageAction && preTargets.length > 0) {
-                // Capture BEFORE + execute write + capture AFTER strictly INSIDE the exact same actor locks!
+                // Capture BEFORE + execute write + capture AFTER strictly INSIDE the exact same actor locks (threading `parent: cardLockCtx`)!
                 res = await withOrderedLocks(
-                  { actorKeys: preTargets.map((a) => getActorLockKey(a)) },
+                  { actorKeys: preTargets.map((a) => getActorLockKey(a)), parent: cardLockCtx ?? null },
                   async () => {
                     for (const a of preTargets) {
                       const snap = readActorHealthSnapshot(a);
@@ -1983,13 +2667,14 @@ export function registerPF1NextRuntime(
               }
               if (res.applied || (res.mitigatedZeroCount ?? 0) > 0) {
                 markChatButtonApplied(btn);
-                // Persist applied state durably; keep ANY hidden/SECRET target button state strictly in GM private store!
+                // Persist applied state durably; re-read live `appliedButtons` INSIDE `withCardLock` to prevent lost-update races!
                 const storePrivately = hasAnyHiddenRow;
                 if (storePrivately) {
                   await recordPrivateAppliedButtons(clickedMsgId, { [btnKey]: true }, runtime);
                 } else if (msgObj && typeof msgObj.setFlag === "function") {
                   try {
-                    const nextMap = { ...existingPublicApplied, [btnKey]: true };
+                    const livePublicApplied = (msgObj.flags?.["pf1-next"]?.appliedButtons ?? {}) as Record<string, boolean>;
+                    const nextMap = { ...livePublicApplied, [btnKey]: true };
                     await msgObj.setFlag("pf1-next", "appliedButtons", nextMap);
                   } catch {
                     // Non-author players without message-update rights still retain DOM session protection

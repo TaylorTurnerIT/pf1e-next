@@ -1404,8 +1404,155 @@ export async function handleSpellSrSocketMessage(
  * `pf1-next-concentration`) and inline enricher actions (`pf1-next-check`, `pf1-next-damage`,
  * `pf1-next-effect`).
  */
+function parseEffectDurationSeconds(raw: string | null | undefined): number | undefined {
+  if (typeof raw !== "string") return undefined;
+  const trimmed = raw.trim().toLowerCase();
+  if (!trimmed) return undefined;
+  const m = /^(\d+(?:\.\d+)?)\s*(s|sec|secs|second|seconds|r|rd|rds|round|rounds|m|min|mins|minute|minutes|h|hr|hrs|hour|hours|d|day|days)?$/i.exec(trimmed);
+  if (!m) return undefined;
+  const qty = Number(m[1]);
+  if (!Number.isFinite(qty) || qty <= 0) return undefined;
+  const unit = (m[2] ?? "r").toLowerCase();
+  if (unit.startsWith("s")) return Math.round(qty);
+  if (unit.startsWith("m")) return Math.round(qty * 60);
+  if (unit.startsWith("h")) return Math.round(qty * 3600);
+  if (unit.startsWith("d")) return Math.round(qty * 86400);
+  return Math.round(qty * 6);
+}
+
+function escapeSimpleHtml(raw: string): string {
+  return raw
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#x27;");
+}
+
+function resolveActorCasterCheckBonus(
+  actor: unknown,
+  mode: "concentration" | "cl",
+): number {
+  const actorRec = actor as {
+    items?: Iterable<{
+      id?: string;
+      _id?: string;
+      type?: string;
+      system?: {
+        ability?: string;
+        concentration?: { total?: number };
+        cl?: { total?: number };
+      };
+    }>;
+    system?: {
+      abilities?: Record<string, { mod?: number }>;
+      attributes?: {
+        spells?: {
+          spellbooks?: Record<string, {
+            ability?: string;
+            cl?: { total?: number };
+            concentration?: { total?: number };
+          }>;
+        };
+      };
+      details?: { level?: { value?: number } };
+    };
+  };
+  const items = Array.from(actorRec.items ?? []);
+  const profileItem = items.find((i) => i?.type === "spellcasting" || i?.type === "spellbook");
+  const spellbooks = actorRec.system?.attributes?.spells?.spellbooks;
+  const legacyBook = spellbooks?.primary ?? (spellbooks ? Object.values(spellbooks)[0] : undefined);
+
+  if (mode === "cl") {
+    const clVal = profileItem?.system?.cl?.total
+      ?? legacyBook?.cl?.total
+      ?? actorRec.system?.details?.level?.value
+      ?? 1;
+    return Number.isFinite(Number(clVal)) ? Math.trunc(Number(clVal)) : 1;
+  }
+
+  const explicitConc = profileItem?.system?.concentration?.total ?? legacyBook?.concentration?.total;
+  if (typeof explicitConc === "number" && Number.isFinite(explicitConc)) {
+    return Math.trunc(explicitConc);
+  }
+  const cl = resolveActorCasterCheckBonus(actor, "cl");
+  const ablKey = String(profileItem?.system?.ability ?? legacyBook?.ability ?? "int").toLowerCase();
+  const ablMod = Math.trunc(Number(actorRec.system?.abilities?.[ablKey]?.mod ?? 0) || 0);
+  return cl + ablMod;
+}
+
+function resolveActorInlineCheckMod(
+  actor: unknown,
+  checkType: string,
+  energyDrainPenalty: number,
+): number {
+  const normalized = checkType.trim().toLowerCase();
+  if (normalized === "fort" || normalized === "ref" || normalized === "will") {
+    return getActorSaveBonus(actor, normalized);
+  }
+  if (normalized === "concentration" || normalized === "conc") {
+    return resolveActorCasterCheckBonus(actor, "concentration");
+  }
+  if (normalized === "cl" || normalized === "casterlevel" || normalized === "caster-level") {
+    return resolveActorCasterCheckBonus(actor, "cl");
+  }
+
+  const actorRec = actor as {
+    _getSkill?: (id: string) => { system?: { mod?: number }; mod?: number } | null | undefined;
+    skills?: { get?: (id: string) => { system?: { mod?: number }; mod?: number } | null | undefined };
+    items?: Iterable<{
+      type?: string;
+      name?: string;
+      system?: { identifier?: string; fullIdentifier?: string; mod?: number };
+    }>;
+    system?: {
+      skills?: Record<string, { mod?: number }>;
+      abilities?: Record<string, { mod?: number }>;
+    };
+  };
+
+  // Foundry v14 PF1e embedded skill resolution (`actor._getSkill()` -> `actor.skills.get()` -> embedded items)
+  if (typeof actorRec._getSkill === "function") {
+    const skillObj = actorRec._getSkill(normalized) ?? actorRec._getSkill(checkType);
+    const mod = skillObj?.system?.mod ?? skillObj?.mod;
+    if (typeof mod === "number" && Number.isFinite(mod)) {
+      return Math.trunc(mod);
+    }
+  }
+  if (typeof actorRec.skills?.get === "function") {
+    const skillObj = actorRec.skills.get(normalized) ?? actorRec.skills.get(checkType);
+    const mod = skillObj?.system?.mod ?? skillObj?.mod;
+    if (typeof mod === "number" && Number.isFinite(mod)) {
+      return Math.trunc(mod);
+    }
+  }
+  for (const item of Array.from(actorRec.items ?? [])) {
+    if (item?.type !== "skill") continue;
+    const fullId = String(item.system?.fullIdentifier ?? "").toLowerCase();
+    const shortId = String(item.system?.identifier ?? "").toLowerCase();
+    const name = String(item.name ?? "").toLowerCase();
+    if (fullId === normalized || shortId === normalized || name === normalized) {
+      const mod = item.system?.mod;
+      if (typeof mod === "number" && Number.isFinite(mod)) {
+        return Math.trunc(mod);
+      }
+    }
+  }
+
+  // Legacy/mock fallback
+  const legacySkillMod = actorRec.system?.skills?.[normalized]?.mod ?? actorRec.system?.skills?.[checkType]?.mod;
+  if (typeof legacySkillMod === "number" && Number.isFinite(legacySkillMod)) {
+    return Math.trunc(legacySkillMod) - energyDrainPenalty;
+  }
+  const ablMod = actorRec.system?.abilities?.[normalized]?.mod ?? actorRec.system?.abilities?.[checkType]?.mod;
+  if (typeof ablMod === "number" && Number.isFinite(ablMod)) {
+    return Math.trunc(ablMod) - energyDrainPenalty;
+  }
+  return -energyDrainPenalty;
+}
+
 export async function handlePF1NextSpellOrEnricherAction(
-  payload: ChatActionPayload,
+  payload: ChatActionPayload & { readonly width?: number | null },
   message: MessageLikeRecord | null,
   runtime: FoundryRuntimeAdapter,
 ): Promise<ChatActionOutcome> {
@@ -1953,25 +2100,31 @@ export async function handlePF1NextSpellOrEnricherAction(
         sourceDoc = null;
       }
     }
-    const slugName = uuid.split(".").pop() ?? "Effect";
+    if (!sourceDoc) {
+      notify?.warn?.(`Effect "${uuid}" could not be found.`);
+      return { applied: false, count: 0 };
+    }
+    const durationSeconds = parseEffectDurationSeconds(payload.duration);
+    const effectName = String(sourceDoc.name ?? uuid.split(".").pop() ?? "Effect");
     const res = await applyToAllTargets(owned, {
       uuid,
-      name: String(sourceDoc?.name ?? slugName.charAt(0).toUpperCase() + slugName.slice(1)),
-      type: String(sourceDoc?.type ?? "buff"),
+      name: effectName,
+      type: String(sourceDoc.type ?? "buff"),
       ...(payload.level !== null && payload.level !== undefined ? { level: payload.level } : {}),
-      ...(sourceDoc?.system && typeof sourceDoc.system === "object"
+      ...(durationSeconds !== undefined ? { durationSeconds } : {}),
+      ...(sourceDoc.system && typeof sourceDoc.system === "object"
         ? { system: sourceDoc.system as Record<string, unknown> }
         : {}),
     });
     if (res.appliedCount > 0) {
-      notify?.info?.(`Applied ${String(sourceDoc?.name ?? slugName)} to ${res.appliedCount} target(s).`);
+      notify?.info?.(`Applied ${effectName} to ${res.appliedCount} target(s).`);
     } else {
-      notify?.warn?.(`Could not apply ${String(sourceDoc?.name ?? slugName)} to any target.`);
+      notify?.warn?.(`Could not apply ${effectName} to any target.`);
     }
     return { applied: res.appliedCount > 0, count: res.appliedCount };
   }
 
-  // 6. Re-place AoE Template / Inline `@Template[type:burst|distance:20]`
+  // 6. Re-place AoE Template / Inline `@Template[type:burst|distance:20|width:10]`
   if (payload.action === "pf1-next-template") {
     const placeRegion = runtime.canvas?.regions?.placeRegion;
     if (!runtime.canvas?.scene || typeof placeRegion !== "function") {
@@ -1980,16 +2133,19 @@ export async function handlePF1NextSpellOrEnricherAction(
     }
     const tplType = payload.templateType ?? "burst";
     const distanceFt = Math.max(5, Number(payload.distance ?? 20) || 20);
+    const rawWidth = Number(payload.width);
+    const widthFt = Number.isFinite(rawWidth) && rawWidth > 0 ? rawWidth : null;
     const pxPerFt = Number(runtime.canvas.dimensions?.distancePixels ?? 20) || 20;
     const gridDistFt = Number(runtime.canvas.grid?.distance ?? runtime.canvas.dimensions?.distance ?? 5) || 5;
-    const lineWidthPx = Math.max(1, Math.round(gridDistFt * pxPerFt));
+    const lineWidthPx = Math.max(1, Math.round((widthFt ?? gridDistFt) * pxPerFt));
     const radiusPx = distanceFt * pxPerFt;
+    const rectHeightPx = widthFt !== null ? Math.max(1, Math.round(widthFt * pxPerFt)) : radiusPx;
     const shape: Record<string, unknown> = tplType === "cone"
       ? { type: "cone", x: 0, y: 0, radius: radiusPx, angle: runtime.canvas.grid?.isHexagonal ? 60 : 90, rotation: 0 }
       : (tplType === "line" || tplType === "ray"
           ? { type: "line", x: 0, y: 0, length: radiusPx, width: lineWidthPx, rotation: 0 }
           : (tplType === "rect" || tplType === "rectangle"
-              ? { type: "rectangle", x: 0, y: 0, width: radiusPx, height: radiusPx }
+              ? { type: "rectangle", x: 0, y: 0, width: radiusPx, height: rectHeightPx }
               : { type: "circle", x: 0, y: 0, radius: radiusPx }));
     try {
       await placeRegion(
@@ -2238,9 +2394,7 @@ export async function handlePF1NextSpellOrEnricherAction(
 
       const nat = await rollD20Natural(runtime);
       const energyDrainPenalty = Math.max(0, Math.trunc(Number(actorRec.system?.attributes?.energyDrain ?? 0) || 0));
-      const baseMod = isSave
-        ? getActorSaveBonus(actor, checkType)
-        : (Number(actorRec.system?.skills?.[checkType]?.mod ?? actorRec.system?.abilities?.[checkType]?.mod ?? 0) || 0) - energyDrainPenalty;
+      const baseMod = resolveActorInlineCheckMod(actor, checkType, energyDrainPenalty);
       const total = nat + baseMod;
       const passed = payload.dc !== null && payload.dc !== undefined
         ? (isSave ? (nat === 20 || (nat !== 1 && total >= payload.dc)) : total >= payload.dc)
@@ -2352,15 +2506,18 @@ export async function handlePF1NextSpellOrEnricherAction(
       ?? (globalThis as { renderTemplate?: (p: string, d: Record<string, unknown>) => Promise<string> }).renderTemplate;
     if (ChatMsg && typeof ChatMsg.create === "function") {
       const headline = rolledInstances.map((i) => `${i.amount} ${i.damageType}`).join(" + ");
+      const damageInstancesJson = JSON.stringify(rolledInstances);
+      const strikeLabel = parsed?.label ?? formula;
       const content = typeof renderTpl === "function"
         ? await renderTpl(DAMAGE_NEXT_CARD_TEMPLATE, {
-            title: parsed?.label ?? formula,
-            subtitle: "Inline Damage",
-            total,
-            headline,
-            instances: rolledInstances,
+            strikeLabel,
+            attackerName: "Inline Damage",
+            damageHeadline: headline,
+            grandTotal: total,
+            damageInstancesJson,
+            detailSummary: formula,
           })
-        : `<div class="pf1-next-card"><strong>${headline}</strong> <button type="button" data-action="applyDamageNext" data-value="${total}" data-ratio="1">Apply</button></div>`;
+        : `<div class="pf1-next-card"><strong>${escapeSimpleHtml(headline)}</strong> <button type="button" data-action="applyDamageNext" data-value="${total}" data-ratio="1" data-damage-instances="${escapeSimpleHtml(damageInstancesJson)}">Apply</button></div>`;
       await ChatMsg.create({
         content,
         flags: {

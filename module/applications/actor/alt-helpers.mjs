@@ -80,7 +80,16 @@ export function blendColors(color1, color2, percentage) {
  */
 export function skillAlwaysShown(altConfig, skillId) {
   if (!altConfig?.skills || !skillId) return false;
-  return Boolean(altConfig.skills[skillId]?.as);
+  if (altConfig.skills[skillId]?.as) return true;
+  if (skillId.includes(".")) {
+    let cursor = altConfig.skills;
+    for (const part of skillId.split(".")) {
+      if (!cursor || typeof cursor !== "object") return false;
+      cursor = cursor[part];
+    }
+    return Boolean(cursor?.as);
+  }
+  return false;
 }
 
 /**
@@ -108,7 +117,8 @@ export function buildAltSkillRows(skillEntries, altConfig, linkedSkills = null) 
     let masterMod = mod;
     if (isFamiliarMode && fullId && linkedSkills[fullId]) {
       const mRank = Number(linkedSkills[fullId]?.rank ?? 0);
-      if (mRank > 0) {
+      // CRB p. 82: Familiar uses either its own skill ranks or its master's skill ranks, whichever is better.
+      if (mRank > rank) {
         hasMasterRank = true;
         masterRank = mRank;
         const classBonusGain = rank === 0 && mRank > 0 && cs ? 3 : 0;

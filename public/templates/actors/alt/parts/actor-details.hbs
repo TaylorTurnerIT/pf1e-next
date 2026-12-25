@@ -198,14 +198,14 @@
       {{#each altKnownSkills as |skill|}}
         <div class="skill flexrow" data-skill="{{skill.fullIdentifier}}" data-tooltip-extended="skill.{{skill.fullIdentifier}}">
           <div class="skill-name" data-skill="{{skill.fullIdentifier}}">
-            <a class="rollable image-d20" {{#if @root.play}}data-action="rollSkill" data-skill="{{skill.fullIdentifier}}" role="button" tabindex="0" aria-label="Roll {{skill.displayName}}"{{/if}}></a>
-            <h4 {{#if @root.play}}data-action="rollSkill" data-skill="{{skill.fullIdentifier}}" role="button" tabindex="0"{{/if}} class="skill-label">
+            <a class="rollable image-d20" {{#if @root.play}}{{#if skill.hasMasterRank}}data-action="rollMasterSkill"{{else}}data-action="rollSkill"{{/if}} data-skill="{{skill.fullIdentifier}}" role="button" tabindex="0" aria-label="Roll {{skill.displayName}}"{{/if}}></a>
+            <h4 {{#if @root.play}}{{#if skill.hasMasterRank}}data-action="rollMasterSkill"{{else}}data-action="rollSkill"{{/if}} data-skill="{{skill.fullIdentifier}}" role="button" tabindex="0"{{/if}} class="skill-label">
               {{skill.displayName}}
               {{#if skill.rt}}<span>■</span>{{/if}}
               {{#if skill.cs}}<span>*</span>{{/if}}
             </h4>
           </div>
-          <h4>{{numberFormat skill.mod decimals=0 sign=true}}</h4>
+          <h4>{{#if skill.hasMasterRank}}{{numberFormat skill.masterMod decimals=0 sign=true}}{{else}}{{numberFormat skill.mod decimals=0 sign=true}}{{/if}}</h4>
         </div>
       {{/each}}
     </div>

@@ -38,18 +38,15 @@
     </ol>
   </div>
 
-  {{!-- PF1e-Next Buff Clock Strip --}}
-  <div class="pf1alt-next-buff-clock">
-    <span class="pf1alt-next-buff-clock-meta">
-      {{localize "PF1.Buffs"}} · {{pf1Next.activeBuffCount}} {{localize "PF1.Active"}}
-    </span>
-    <span class="pf1alt-disabled-wrap"{{#unless pf1Next.isGM}} data-tooltip="Only the GM can advance round time"{{/unless}}>
-      <button type="button" class="pf1alt-next-tool" data-action="advanceBuffClock"{{#unless pf1Next.isGM}} disabled{{/unless}}>
+  {{!-- GM-only Buff Clock control (hidden from players per Progressive Disclosure) --}}
+  {{#if pf1Next.isGM}}
+    <div class="pf1alt-next-buff-clock">
+      <button type="button" class="pf1alt-next-tool" data-action="advanceBuffClock">
         <i class="fa-regular fa-clock" aria-hidden="true"></i>
         <span>{{localize "PF1AS.Next.AdvanceRound"}}</span>
       </button>
-    </span>
-  </div>
+    </div>
+  {{/if}}
 
   {{> "systems/pf1-next/templates/actors/parts/actor-item-nav-filters.hbs" category="buffs" sections=buffs}}
 

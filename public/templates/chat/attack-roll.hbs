@@ -7,7 +7,7 @@
     <i class="absolute fa-solid fa-plus" inert></i>
   </a>
   {{!-- Apply half damage --}}
-  <a class="inline-action" data-action="applyDamage" data-type="{{type}}" data-value="{{#if isHealing}}-{{/if}}{{damage.half}}" data-ratio="0.5" data-tooltip="PF1.ApplyHealth.Half"
+  <a class="inline-action" data-action="applyDamage" data-type="{{type}}" data-value="{{#if isHealing}}-{{/if}}{{damage.total}}" data-ratio="0.5" data-tooltip="PF1.ApplyHealth.Half"
       data-tags="{{#if nonlethal}}nonlethal{{/if}}">
     <i class="fa-solid fa-hammer" inert></i>
     <i class="absolute" inert>½</i>
@@ -196,8 +196,7 @@
 
       {{~#if ../hasSave}}
       <button data-action="save" data-dc="{{../save.dc}}" data-save="{{../save.type}}"
-        {{#if ../save.gmSensitiveLabel}} data-gm-sensitive-inner="{{../save.gmSensitiveLabel}}"{{/if}}
-        data-tags="{{item.tags}}">{{../save.label}}</button>
+        {{#if ../save.gmSensitiveLabel}} data-gm-sensitive-inner="{{../save.gmSensitiveLabel}}"{{/if}}>{{../save.label}}</button>
       {{/if~}}
     </div>
     {{/if}}

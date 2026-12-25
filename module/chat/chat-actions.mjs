@@ -208,62 +208,80 @@ export class Actions {
    * @returns {Promise<void>}
    */
   static async onApplyDamage(event, target) {
-    const cm = Actions._getMessage(target);
+    if (target.disabled) return;
+    target.disabled = true;
+    try {
+      const cm = Actions._getMessage(target);
+      if (!cm) return;
 
-    let asNonlethal;
-    // Entire attack is nonlethal
-    if (cm.system.config?.nonlethal) asNonlethal = true;
+      let asNonlethal;
+      // Entire attack is nonlethal
+      if (cm.system?.config?.nonlethal) asNonlethal = true;
 
-    // Damage instance is nonlethal (e.g. minimum damage rule)
-    const tags = new Set(target.dataset.tags?.split(";"));
-    if (tags.has("nonlethal")) asNonlethal = true;
+      // Damage instance is nonlethal (e.g. minimum damage rule)
+      const tags = new Set(target.dataset.tags?.split(";"));
+      if (tags.has("nonlethal")) asNonlethal = true;
 
-    const value = parseInt(target.dataset.value);
-    if (Number.isNaN(value)) return void console.warn("Invalid damage value:", value, { button: target });
+      const value = parseInt(target.dataset.value);
+      if (Number.isNaN(value)) return void console.warn("Invalid damage value:", value, { button: target });
 
-    const attackIndex = parseInt(target.closest("[data-index]")?.dataset.index);
-    const attackType = target.dataset.type;
+      const rawRatio = Number(target.dataset.ratio);
+      const ratio = Number.isFinite(rawRatio) && rawRatio > 0 ? rawRatio : 1;
 
-    const attack = cm.systemRolls?.attacks?.[attackIndex];
-    const isCritical = attackType === "critical";
+      const attackIndex = parseInt(target.closest("[data-index]")?.dataset.index);
+      const attackType = target.dataset.type;
 
-    const instances = [];
-    const addInstances = (damageRolls) => {
-      if (!damageRolls) return;
-      for (const dmg of damageRolls) {
-        const d = new pf1.models.action.DamagePartModel(dmg.damageType.toObject());
-        d.value = dmg.total;
-        instances.push(d);
+      const attack = cm.systemRolls?.attacks?.[attackIndex];
+      const isCritical = attackType === "critical";
+
+      const instances = [];
+      const addInstances = (damageRolls) => {
+        if (!damageRolls) return;
+        for (const dmg of damageRolls) {
+          if (!dmg) continue;
+          const baseObj = typeof dmg.damageType?.toObject === "function"
+            ? dmg.damageType.toObject()
+            : (dmg.options?.damageType ? { types: dmg.options.damageType } : { types: ["untyped"] });
+          const d = new pf1.models.action.DamagePartModel(baseObj);
+          d.value = Number(dmg.total ?? dmg.value ?? 0);
+          instances.push(d);
+        }
+      };
+
+      if (attack) {
+        addInstances(attack.damage);
+        if (isCritical) addInstances(attack.critDamage);
       }
-    };
+      else if (cm.type === "damage" && Array.isArray(cm.rolls) && cm.rolls.length > 0) {
+        addInstances(cm.rolls);
+      }
 
-    if (attack) {
-      addInstances(attack.damage);
-      if (isCritical) addInstances(attack.critDamage);
+      const item = cm.itemSource;
+      const action = cm.actionSource;
+
+      /** @type {ApplyDamageOptions} */
+      const applyDamageOptions = {
+        asNonlethal,
+        event,
+        element: target,
+        message: cm,
+        item,
+        action,
+        attackIndex,
+        material: cm.system?.config?.material,
+        reference: cm.uuid,
+        isCritical,
+        critMult: isCritical ? (cm.system?.config?.critMult ?? 0) : 0,
+        instances,
+        ratio,
+        interactive: true,
+      };
+
+      await pf1.documents.ActorPF.applyDamage(value, applyDamageOptions);
     }
-
-    const item = cm.itemSource;
-    const action = cm.actionSource;
-
-    /** @type {ApplyDamageOptions} */
-    const applyDamageOptions = {
-      asNonlethal,
-      event,
-      element: target,
-      message: cm,
-      item,
-      action,
-      attackIndex,
-      material: cm.system.config.material,
-      reference: cm.uuid,
-      isCritical,
-      critMult: isCritical ? (cm.system.config.critMult ?? 0) : 0,
-      instances,
-      interactive: true,
-    };
-
-    await pf1.documents.ActorPF.applyDamage(value, applyDamageOptions);
-    target.disabled = false;
+    finally {
+      target.disabled = false;
+    }
   }
 
   /**
@@ -324,13 +342,15 @@ export class Actions {
    * @returns {Promise<void>}
    */
   static onRecoverAmmo(event, target) {
+    if (target.disabled || target.dataset.pf1RecoverBusy === "true") return;
+
     const cm = Actions._getMessage(target);
 
     const item = Actions._getLinkedItem(cm);
     if (!item?.isOwner) return;
 
     // Check for recovery state
-    const attackIndex = target.closest(".chat-attack").dataset.index;
+    const attackIndex = target.closest(".chat-attack")?.dataset.index;
     if (!attackIndex) throw new Error("Attack index not found");
 
     // Find ammo item
@@ -339,8 +359,9 @@ export class Actions {
     if (!ammoItem) return void ui.notifications.error("PF1.Error.ItemNotFound", { format: { id: ammoId } });
     if (ammoItem.system.abundant) return; // Abundant is unrecoverable
 
-    const ammoQuantity = target.dataset.ammoQuantity || target.closest(".ammo")?.dataset.ammoQuantity || 1;
-    if (ammoQuantity === 0) return; // Zero ammo used
+    const rawQty = target.dataset.ammoQuantity ?? target.closest(".ammo")?.dataset.ammoQuantity ?? 1;
+    const ammoQuantity = Number(rawQty);
+    if (!Number.isFinite(ammoQuantity) || ammoQuantity <= 0) return; // Zero ammo used
 
     const recoveryData = cm.getFlag("pf1-next", "ammoRecovery");
     const ammoRecovery = recoveryData?.[attackIndex]?.[ammoId];
@@ -348,6 +369,9 @@ export class Actions {
     if (ammoRecovery?.failed === true) return;
     // Recovered is the number recovered, the rest failed
     if (ammoRecovery?.recovered !== undefined) return;
+
+    target.disabled = true;
+    target.dataset.pf1RecoverBusy = "true";
 
     let chance = 100; // Force recover
     if (target.dataset.action === "recoverAmmo") {
@@ -373,8 +397,13 @@ export class Actions {
     // Update chat card
     promises.push(cm.setFlag("pf1-next", "ammoRecovery", { [attackIndex]: { [ammoId]: { recovered } } }));
 
-    return Promise.all(promises).then((_) => {
-      ui.notifications.info("PF1.AmmoUsage.Recover.Result", { format: { count: recovered } });
-    });
+    return Promise.all(promises)
+      .then((_) => {
+        ui.notifications.info("PF1.AmmoUsage.Recover.Result", { format: { count: recovered } });
+      })
+      .finally(() => {
+        delete target.dataset.pf1RecoverBusy;
+        target.disabled = false;
+      });
   }
 }

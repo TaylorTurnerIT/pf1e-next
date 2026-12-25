@@ -613,12 +613,35 @@ export const AltSheetMixin = (BaseClass) =>
       const maxDexRaw = sys.attributes?.maxDexBonus;
       const altMaxDexLabel = maxDexRaw !== null && maxDexRaw !== undefined ? String(maxDexRaw) : "∞";
 
-      if (context.encumbrance?.pct) {
-        context.encumbrance.colors = {
-          light: blendColors("#2281cb", "#c0365a", context.encumbrance.pct.light),
-          medium: blendColors("#2281cb", "#c0365a", context.encumbrance.pct.medium),
-          heavy: blendColors("#2281cb", "#c0365a", context.encumbrance.pct.heavy),
-        };
+      // Ensure shared `classes` and creature-type traits are populated at root `_prepareContext`
+      // so `main` (`actor-header.hbs`), `summary`, and `features` always render accurately on partial AppV2 updates.
+      if (!Array.isArray(context.classes)) {
+        const classSectionsCfg = globalThis.pf1?.config?.sheetSections?.classes;
+        if (classSectionsCfg && typeof classSectionsCfg === "object") {
+          context.classes = Object.values(classSectionsCfg)
+            .map((sec) => (typeof this._cloneSection === "function" ? this._cloneSection(sec) : { ...sec, items: [] }))
+            .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
+          const classPool = Array.isArray(context.items)
+            ? context.items.filter((i) => i?.type === "class")
+            : Array.from(this.actor?.itemTypes?.class ?? []);
+          for (const clsItem of classPool) {
+            const section = context.classes.find((sec) =>
+              typeof this._applySectionFilter === "function" ? this._applySectionFilter(clsItem, sec) : true,
+            );
+            if (section && Array.isArray(section.items)) section.items.push(clsItem);
+          }
+        }
+      }
+
+      context.traits ??= {};
+      for (const key of ["creatureTypes", "creatureSubtypes"]) {
+        if (context.traits[key]) continue;
+        const trait = sys.traits?.[key];
+        if (!trait || trait.empty) {
+          context.traits[key] = { cssClass: "inactive" };
+          continue;
+        }
+        context.traits[key] = typeof trait.clone === "function" ? trait.clone({ sheet: true }) : trait;
       }
 
       const altPortrait = formatActorMonogram(this.actor?.name, this.actor?.img);
@@ -650,7 +673,21 @@ export const AltSheetMixin = (BaseClass) =>
       context.altConditionsExposed = this.#conditionsExposed;
       context.pf1Next = this.#preparePF1NextContext(context);
 
-      if (Array.isArray(context.buffs)) {
+      return context;
+    }
+
+    async _preparePartContext(partId, context, options) {
+      context = await super._preparePartContext(partId, context, options);
+
+      if (partId === "inventory" && context.encumbrance?.pct) {
+        context.encumbrance.colors = {
+          light: blendColors("#2281cb", "#c0365a", context.encumbrance.pct.light),
+          medium: blendColors("#2281cb", "#c0365a", context.encumbrance.pct.medium),
+          heavy: blendColors("#2281cb", "#c0365a", context.encumbrance.pct.heavy),
+        };
+      }
+
+      if (partId === "buffs" && Array.isArray(context.buffs)) {
         const worldTimeSeconds = Number(typeof game === "undefined" ? 0 : game.time?.worldTime ?? 0);
         const currentRound = typeof game !== "undefined" && game.combat?.started ? game.combat.round : null;
         for (const section of context.buffs) {
@@ -662,11 +699,17 @@ export const AltSheetMixin = (BaseClass) =>
         }
       }
 
-      return context;
-    }
-
-    async _preparePartContext(partId, context, options) {
-      context = await super._preparePartContext(partId, context, options);
+      if (partId === "attributes") {
+        context.labels ??= {};
+        if (!context.labels.flyManeuverability) {
+          const flyConfig = globalThis.pf1?.config?.flyManeuverabilities ?? context.config?.flyManeuverabilities ?? {};
+          const flyRaw = context.system?.movement?.fly?.maneuverability ?? this.actor?.system?.movement?.fly?.maneuverability ?? 0;
+          const flyVals = Object.values(flyConfig);
+          context.labels.flyManeuverability = (typeof flyRaw === "number" ? flyVals[flyRaw + 2] : flyConfig[flyRaw])
+            ?? flyConfig.average
+            ?? "";
+        }
+      }
 
       if (partId === "summary" || partId === "skills") {
         const linkedSkills = this.#resolveLinkedMasterSkills(context);
@@ -997,6 +1040,13 @@ export const AltSheetMixin = (BaseClass) =>
       event?.stopPropagation?.();
       const configPath = target.dataset.altsheetConfigPath;
       if (!configPath) return;
+      // Unify Edit-mode and Play-mode skill pinning onto `flags["pf1-next"].pinnedSkills`
+      // (and preserve dotted sub-skill identifiers like `kno.arc` without nested object expansion).
+      const skillPinMatch = /^skills\.(.+)\.as$/.exec(configPath);
+      if (skillPinMatch?.[1]) {
+        const skillId = skillPinMatch[1];
+        return AltActorSheetBase.#onPlayToggleSkillPin.call(this, event, { dataset: { skill: skillId } });
+      }
       const current = this.getAltSheetConfig();
       const val = Boolean(foundry.utils.getProperty(current, configPath));
       const patch = {};
@@ -2119,7 +2169,10 @@ export const AltSheetMixin = (BaseClass) =>
         return;
       }
 
-      const baseHandler = BaseClass.DEFAULT_OPTIONS?.actions?.useItem ?? BaseClass.prototype?._onUseItem;
+      const baseHandler = BaseClass._onUseItem
+        ?? BaseClass.DEFAULT_OPTIONS?.actions?.useItem
+        ?? Object.getPrototypeOf(BaseClass)?.DEFAULT_OPTIONS?.actions?.useItem
+        ?? BaseClass.prototype?._onUseItem;
       if (typeof baseHandler === "function") {
         return baseHandler.call(this, event, target);
       }
@@ -2358,15 +2411,56 @@ export const AltSheetMixin = (BaseClass) =>
 
     static async #onPlayToggleSkillPin(_event, target) {
       const skillId = target?.dataset?.skill || target?.closest?.("[data-skill]")?.dataset?.skill;
-      const currentPinned = this.actor?.getFlag?.(ALT_SHEET_FLAG_SCOPE, PINNED_SKILLS_FLAG_KEY)
+      const rawPinned = this.actor?.getFlag?.(ALT_SHEET_FLAG_SCOPE, PINNED_SKILLS_FLAG_KEY)
         ?? this.actor?.flags?.[ALT_SHEET_FLAG_SCOPE]?.[PINNED_SKILLS_FLAG_KEY];
-      const plan = planPlayModeSkillPinToggle(this.#getPlayModePermission(), currentPinned, skillId);
+      const mergedPinned = new Set(Array.isArray(rawPinned) ? rawPinned : []);
+      // Merge any legacy `altSheetConfig.skills` pinned entries (both flat `"kno.arc"` and nested `{ kno: { arc: { as: true } } }`)
+      const altCfg = typeof this.getAltSheetConfig === "function" ? this.getAltSheetConfig() : null;
+      let hadLegacySkillPin = false;
+      const collectLegacyPins = (node, prefix = "") => {
+        if (!node || typeof node !== "object") return;
+        for (const [k, v] of Object.entries(node)) {
+          if (!v || typeof v !== "object") continue;
+          const fullKey = prefix ? `${prefix}.${k}` : k;
+          if ("as" in v) {
+            if (v.as) {
+              mergedPinned.add(fullKey);
+              if (fullKey === skillId) hadLegacySkillPin = true;
+            }
+          }
+          else {
+            collectLegacyPins(v, fullKey);
+          }
+        }
+      };
+      if (altCfg?.skills && typeof altCfg.skills === "object") {
+        collectLegacyPins(altCfg.skills);
+      }
+
+      const plan = planPlayModeSkillPinToggle(this.#getPlayModePermission(), [...mergedPinned], skillId);
       if (!plan.allowed) {
         ui.notifications?.warn?.(plan.message);
         return;
       }
       try {
         await this.actor.setFlag(ALT_SHEET_FLAG_SCOPE, PINNED_SKILLS_FLAG_KEY, [...plan.nextPinnedSkills]);
+        if (hadLegacySkillPin && altCfg && typeof this.setAltSheetConfig === "function") {
+          const nextSkills = { ...altCfg.skills };
+          delete nextSkills[skillId];
+          if (skillId.includes(".")) {
+            const [head, ...tail] = skillId.split(".");
+            if (nextSkills[head] && typeof nextSkills[head] === "object") {
+              const cloned = structuredClone(nextSkills[head]);
+              let cur = cloned;
+              for (let i = 0; i < tail.length - 1; i += 1) {
+                cur = cur?.[tail[i]];
+              }
+              if (cur && typeof cur === "object") delete cur[tail.at(-1)];
+              nextSkills[head] = cloned;
+            }
+          }
+          await this.setAltSheetConfig({ skills: nextSkills });
+        }
         this.render({ parts: ["summary", "skills"] });
       }
       catch (err) {

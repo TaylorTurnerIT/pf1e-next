@@ -50,10 +50,10 @@
           <span class="pf1-npc-hp-nums">
             <strong>{{hp.current}}</strong>/{{hp.max}}{{#if hp.hasTemp}} <span class="pf1-npc-hp-temp">+{{hp.temp}}</span>{{/if}}
           </span>
-          <button type="button" class="pf1-next-hp-adjust-trigger" data-action="open-npc-hp-adjust" title="Tracked Damage &amp; Healing (± HP)" aria-label="Tracked Damage and Healing">± HP</button>
+          <button type="button" class="pf1-next-hp-adjust-trigger" data-action="open-npc-hp-adjust" aria-label="Tracked Damage and Healing">± HP</button>
         </div>
         <div class="pf1-npc-hp-track" role="progressbar" aria-valuenow="{{hp.current}}" aria-valuemin="0" aria-valuemax="{{hp.max}}">
-          <span class="pf1-npc-hp-fill" style="width: {{hp.pct}}%;"></span>
+          <span class="pf1-npc-hp-fill" data-bar-pct="{{hp.pct}}"></span>
         </div>
       </div>
 

@@ -897,7 +897,8 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
     expect(invHbs).toContain("<ol class=\"item-list inventory-group flexcol\"");
 
     const buffsHbs = fs.readFileSync(path.join(ROOT, "public/templates/actors/alt/parts/actor-buffs.hbs"), "utf8");
-    expect(buffsHbs).toContain("{{#unless pf1Next.isGM}} disabled");
+    expect(buffsHbs).toContain("{{#if pf1Next.isGM}}");
+    expect(buffsHbs).not.toContain("pf1Next.activeBuffCount");
     expect(buffsHbs).not.toContain("@root.editable");
     expect(buffsHbs).toContain('role="button" tabindex="0"');
 
