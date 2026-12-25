@@ -54,6 +54,11 @@ import {
   type TargetDisposition,
   type TargetSaves,
 } from "./spell-resolver";
+import {
+  evaluateSpellDefenseProtections,
+  type ConcealmentSourceSpec,
+  type ProtectionAlignmentKey,
+} from "./spell-defense-mechanics";
 
 const COVER_AC_BONUSES: Readonly<Record<string, number>> = Object.freeze({
   none: 0,
@@ -1508,8 +1513,14 @@ export function buildSpellTargetInputFromToken(
     : (actorType === "character" || actor.hasPlayerOwner === true ? false : disposition !== "friendly");
 
   const actorSys = (actor as {
+    items?: Iterable<Record<string, unknown>>;
+    statuses?: Set<string>;
     system?: {
-      attributes?: { hp?: { value?: unknown; max?: unknown } };
+      attributes?: {
+        hp?: { value?: unknown; max?: unknown };
+        ac?: { touch?: { total?: unknown } };
+        conditions?: Record<string, unknown>;
+      };
       abilities?: { int?: { total?: unknown } };
       traits?: { mindless?: unknown };
     };
@@ -1527,6 +1538,78 @@ export function buildSpellTargetInputFromToken(
     : undefined;
   const maxHp = typeof actorSys.attributes?.hp?.max === "number" && Number.isFinite(actorSys.attributes.hp.max)
     ? Math.trunc(actorSys.attributes.hp.max)
+    : undefined;
+  const rawTouchAc = actorSys.attributes?.ac?.touch?.total;
+  const touchAc = typeof rawTouchAc === "number" && Number.isFinite(rawTouchAc)
+    ? Math.trunc(rawTouchAc)
+    : undefined;
+
+  // Wire active protective spell buffs (`Death Ward`, `Mind Blank`, `Freedom of Movement`,
+  // `True Seeing`, `Protection from Alignment`), `Shield`, `Mirror Image`, and concealment sources.
+  let hasFreedomOfMovement = false;
+  let hasDeathWard = false;
+  let hasMindBlank = false;
+  let hasTrueSeeing = false;
+  let hasShieldSpell = false;
+  let mirrorImages = 0;
+  let invisible = Boolean(
+    actorSys.attributes?.conditions?.invisible
+    || ((actor as { statuses?: Set<string> }).statuses instanceof Set && (actor as { statuses?: Set<string> }).statuses!.has("invisible")),
+  );
+  const protAlignments: ProtectionAlignmentKey[] = [];
+  const concealmentSources: ConcealmentSourceSpec[] = [];
+  const seenConcealKinds = new Set<string>();
+  const addConcealSource = (kind: ConcealmentSourceSpec["kind"], label?: string): void => {
+    if (seenConcealKinds.has(kind)) return;
+    seenConcealKinds.add(kind);
+    concealmentSources.push({ kind, ...(label ? { label } : {}) });
+  };
+  if (invisible) addConcealSource("invisibility", "Invisible");
+
+  const actorItems = Array.from((actor as { items?: Iterable<Record<string, unknown>> }).items ?? []);
+  for (const item of actorItems) {
+    if (!item || typeof item !== "object") continue;
+    const itemType = String(item.type ?? "").toLowerCase();
+    const itemSys = item.system as { active?: boolean; disabled?: boolean; level?: number } | undefined;
+    if (item.isActive === false || itemSys?.disabled === true) continue;
+    if (itemType !== "buff" || itemSys?.active !== true) continue;
+    const name = String(item.name ?? "").trim();
+    const lower = name.toLowerCase();
+    if (/\bfreedom\s+of\s+movement\b/i.test(lower)) hasFreedomOfMovement = true;
+    if (/\bdeath\s+ward\b/i.test(lower)) hasDeathWard = true;
+    if (/\bmind\s+blank\b/i.test(lower)) hasMindBlank = true;
+    if (/\btrue\s+seeing\b/i.test(lower)) hasTrueSeeing = true;
+    if (/^shield(?:\s+spell)?$/i.test(lower) || /\bspell:\s*shield\b/i.test(lower)) hasShieldSpell = true;
+    const protMatch = /\b(?:protection|magic\s+circle)\s+(?:from|against)\s+(evil|good|law|lawful|chaos|chaotic)\b/i.exec(lower);
+    if (protMatch) {
+      const rawAxis = protMatch[1]!.toLowerCase();
+      const axis: ProtectionAlignmentKey = rawAxis === "lawful" ? "law" : (rawAxis === "chaotic" ? "chaos" : (rawAxis as ProtectionAlignmentKey));
+      if (!protAlignments.includes(axis)) protAlignments.push(axis);
+    }
+    if (lower.includes("mirror image")) {
+      const cnt = Number(itemSys?.level ?? 4);
+      if (Number.isFinite(cnt) && cnt > 0) mirrorImages = Math.max(mirrorImages, Math.min(8, Math.floor(cnt)));
+    }
+    if (/\bdisplacement\b/i.test(lower)) addConcealSource("displacement", name);
+    else if (/\bblur\b/i.test(lower)) addConcealSource("blur", name);
+    else if (/\bblink\b/i.test(lower)) addConcealSource("blink", name);
+    else if (/\bentropic\s+shield\b/i.test(lower)) addConcealSource("entropicShield", name);
+    else if (/\binvisib/i.test(lower)) {
+      invisible = true;
+      addConcealSource("invisibility", name);
+    }
+  }
+
+  const hasAnyProtection = hasFreedomOfMovement || hasDeathWard || hasMindBlank || hasTrueSeeing || protAlignments.length > 0;
+  const spellProtections = hasAnyProtection
+    ? evaluateSpellDefenseProtections({
+        freedomOfMovement: hasFreedomOfMovement,
+        deathWard: hasDeathWard,
+        mindBlank: hasMindBlank,
+        trueSeeing: hasTrueSeeing,
+        ...(protAlignments.length > 0 ? { protectionFromAlignment: protAlignments } : {}),
+        ...(options.spellContext?.casterIsEvil ? { sourceAlignment: "evil" } : {}),
+      })
     : undefined;
 
   const defense: TargetDefenseProfile = {
@@ -1582,6 +1665,12 @@ export function buildSpellTargetInputFromToken(
     ...(extracted.conditionImmunity.length > 0 ? { conditionImmunity: extracted.conditionImmunity } : {}),
     ...(currentHp !== undefined ? { currentHp } : {}),
     ...(maxHp !== undefined ? { maxHp } : {}),
+    ...(touchAc !== undefined ? { touchAc } : {}),
+    ...(hasShieldSpell ? { hasShieldSpell: true } : {}),
+    ...(concealmentSources.length > 0 ? { concealmentSources } : {}),
+    ...(mirrorImages > 0 ? { mirrorImages } : {}),
+    ...(invisible ? { invisible: true } : {}),
+    ...(spellProtections ? { spellProtections } : {}),
   };
 }
 

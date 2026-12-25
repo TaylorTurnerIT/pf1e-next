@@ -1197,8 +1197,8 @@ describe("L6–L8 — Geometry, Zero-Wire Confidentiality & Concurrency Invarian
       expect(orcApply).toHaveBeenCalledTimes(1);
       expect(pcApply).not.toHaveBeenCalled();
 
-      // 3. Authenticated pf1NextSpellSrRoll socket enforces stored-target OWNER permission (NOT bare card authorship!),
-      //    rejects canonical sceneId:tokenId conflict, and sends reply strictly to [senderId]!
+      // 3. Authenticated pf1NextSpellSrRoll socket enforces CASTER OWNER permission (#56.W16.4 & CRB p. 214),
+      //    rejects non-owners of the caster, rejects canonical sceneId:tokenId conflicts, and sends reply to [senderId]!
       const srPendingRes = {
         ...mixedRes,
         srApplies: true,
@@ -1209,31 +1209,39 @@ describe("L6–L8 — Geometry, Zero-Wire Confidentiality & Concurrency Invarian
         })),
       };
       await cacheGmSpellSnapshot("msg-sr", srPendingRes, gmRuntime);
+      const casterActorForSr = {
+        id: "pc-1",
+        uuid: "Actor.pc-1",
+        name: "Ezren",
+        testUserPermission: (u: { id?: string; isGM?: boolean }) => Boolean(u?.isGM || u?.id === "u-p1"),
+      };
+      gmRuntime.game.actors = { get: (id: string) => (id === "pc-1" ? casterActorForSr : null) };
+      gmRuntime.game.users.get = (id: string) => ({ id, isGM: id === "u-gm" });
       const srCard = {
         id: "msg-sr",
         author: { id: "u-p1" },
-        flags: { "pf1-next": { type: "spell-cast", gmPrivacyMode: true, authoringGmSessionId: "gm-w4-sess" } },
+        flags: { "pf1-next": { type: "spell-cast", gmPrivacyMode: true, casterActorUuid: "Actor.pc-1", authoringGmSessionId: "gm-w4-sess" } },
         update: vi.fn(async () => ({})),
       };
       gmRuntime.game.messages.get = (id: string) => (id === "msg-sr" ? srCard : null);
       gmRuntime.foundry = { applications: { handlebars: { renderTemplate: async () => "<div class='pf1-next-card'>ok</div>" } } };
-      // Bare card author WITHOUT OWNER permission on stored target (tok-orc) MUST be rejected!
-      const unownedAuthorSr = await handleSpellSrSocketMessage(
+      // A non-owner (`u-p2`) of the caster MUST be rejected!
+      const unownedCasterSr = await handleSpellSrSocketMessage(
         { eventType: "pf1NextSpellSrRoll", requestId: "req-unowned", messageId: "msg-sr", targetId: "tok-orc", targetUuid: "Scene.s1.Token.tok-orc" },
-        "u-p1",
+        "u-p2",
         gmRuntime,
       );
-      expect(unownedAuthorSr).toBe(false);
+      expect(unownedCasterSr).toBe(false);
       // Conflicting targetUuid token ID must be rejected!
       const conflictSr = await handleSpellSrSocketMessage(
-        { eventType: "pf1NextSpellSrRoll", requestId: "req-1", messageId: "msg-sr", targetId: "tok-pc", targetUuid: "Scene.s1.Token.tok-DIFFERENT" },
+        { eventType: "pf1NextSpellSrRoll", requestId: "req-1", messageId: "msg-sr", targetId: "tok-orc", targetUuid: "Scene.s1.Token.tok-DIFFERENT" },
         "u-p1",
         gmRuntime,
       );
       expect(conflictSr).toBe(false);
-      // Stored-target owner (`u-p1` owns `tok-pc`) succeeds and emits reply to [senderId]!
+      // Caster owner (`u-p1` owns `pc-1`) rolling SR against unowned hostile `tok-orc` SUCCEEDS and emits reply to [senderId]!
       const validSr = await handleSpellSrSocketMessage(
-        { eventType: "pf1NextSpellSrRoll", requestId: "req-2", messageId: "msg-sr", targetId: "tok-pc", targetUuid: "Scene.s1.Token.tok-pc" },
+        { eventType: "pf1NextSpellSrRoll", requestId: "req-2", messageId: "msg-sr", targetId: "tok-orc", targetUuid: "Scene.s1.Token.tok-orc" },
         "u-p1",
         gmRuntime,
       );

@@ -597,7 +597,7 @@ describe("Wave 1 — Core Oracle Parity & Unmasked Differential Harness Fixes", 
           },
           expected: {
             kind: "miss_chance_mirror_image",
-            effectiveMissChancePct: 60,
+            effectiveMissChancePct: 50, // CRB p. 249: Blink visual concealment overlaps Blur (20%) via max-wins + independent 20% ethereal = 50%
             activeMirrorImages: 0,
             nearMissPopsImage: false,
           },

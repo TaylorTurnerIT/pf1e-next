@@ -126,6 +126,7 @@ export interface ConcealmentAttackerCounters {
   readonly lowLightVision?: boolean;
   readonly targetGlitterdustedOrFaerieFired?: boolean;
   readonly seekingWeapon?: boolean;
+  readonly ghostTouch?: boolean;
   readonly blindFight?: boolean;
   readonly attackerBlinded?: boolean;
 }
@@ -133,6 +134,8 @@ export interface ConcealmentAttackerCounters {
 export interface ConcealmentEvaluationInput {
   readonly sources: readonly ConcealmentSourceSpec[];
   readonly attackMode: ConcealmentAttackMode;
+  /** True when a force/ranged spell requires an attack roll (e.g. force ray vs Entropic Shield, CRB p. 278). */
+  readonly requiresAttackRoll?: boolean;
   readonly counters?: ConcealmentAttackerCounters;
   readonly rng?: CombatRng;
 }
@@ -195,9 +198,13 @@ export function evaluateConcealmentMissChance(
   const counters = input.counters ?? {};
   const attackMode = input.attackMode;
   const isArea = attackMode === "area";
-  const isRangedSeeking = Boolean(counters.seekingWeapon && attackMode === "ranged");
+  const isRangedSeeking = Boolean(
+    counters.seekingWeapon && (attackMode === "ranged" || (attackMode === "force" && input.requiresAttackRoll === true)),
+  );
 
   const evaluatedSources: EvaluatedConcealmentSource[] = [];
+  let maxBlinkVisualPercent = 0;
+  let maxBlinkEtherealPercent = 0;
 
   for (const src of input.sources) {
     const basePercent = clampPercent(src.percent ?? defaultConcealmentPercent(src.kind));
@@ -245,30 +252,54 @@ export function evaluateConcealmentMissChance(
         const canSeeEtherealOrInvis = Boolean(
           counters.trueSeeing || counters.seeInvisibility || counters.seeEthereal,
         );
-        if (canSeeEtherealOrInvis && attackMode === "force") {
+        const canStrikeEthereal = attackMode === "force" || Boolean(counters.ghostTouch);
+        let blinkVisual = 0;
+        let blinkEthereal = 0;
+
+        if (canSeeEtherealOrInvis && canStrikeEthereal) {
           effectivePercent = 0;
-          bypassedBy.push("force+seeInvisibleOrEthereal");
+          bypassedBy.push(
+            counters.ghostTouch
+              ? "ghostTouch+seeInvisibleOrEthereal"
+              : "force+seeInvisibleOrEthereal",
+          );
         } else if (canSeeEtherealOrInvis) {
           // Visual/invisibility component pierced; 20% ethereal Blink miss chance remains (CRB p. 249).
-          effectivePercent = Math.min(basePercent, 20);
+          blinkEthereal = Math.min(basePercent, 20);
+          effectivePercent = blinkEthereal;
           if (counters.trueSeeing) bypassedBy.push("trueSeeing(visual-only)");
           if (counters.seeInvisibility) bypassedBy.push("seeInvisibility(visual-only)");
           if (counters.seeEthereal) bypassedBy.push("seeEthereal(visual-only)");
-        } else if (attackMode === "force") {
-          // Force strikes ethereal creatures; 20% visual miss chance still remains without seeing invisible/ethereal (CRB p. 249).
-          effectivePercent = Math.min(basePercent, 20);
-          bypassedBy.push("force(ethereal-only)");
+        } else if (canStrikeEthereal) {
+          // Force / Ghost Touch strikes ethereal creatures; 20% visual miss chance still remains (CRB pp. 249, 469).
+          blinkVisual = Math.min(basePercent, 20);
+          effectivePercent = blinkVisual;
+          if (attackMode === "force") bypassedBy.push("force(ethereal-only)");
+          if (counters.ghostTouch) bypassedBy.push("ghostTouch(ethereal-only)");
         } else if (isRangedSeeking) {
-          // Seeking negates concealment component; ethereal 20% still remains unless Force + see invis/ethereal.
-          effectivePercent = Math.min(basePercent, 20);
+          // Seeking negates concealment component; ethereal 20% still remains unless Force/Ghost Touch + see invis/ethereal.
+          blinkEthereal = Math.min(basePercent, 20);
+          effectivePercent = blinkEthereal;
           bypassedBy.push("seekingWeapon(concealment-only)");
+        } else {
+          // CRB p. 249 & Bestiary 1 p. 298: Blindsight cannot perceive ethereal creatures and does NOT reduce Blink's 50% miss chance.
+          // Split Blink's visual concealment component from its independent 20% ethereal phase miss chance so
+          // Blink + Displacement (50% visual) yields 1 - (1 - 0.50) * (1 - 0.20) = 60% (NOT 75%!).
+          blinkEthereal = Math.min(basePercent, 20);
+          if (basePercent > blinkEthereal && blinkEthereal < 100) {
+            blinkVisual = ((basePercent / 100 - blinkEthereal / 100) / (1 - blinkEthereal / 100)) * 100;
+          }
+          effectivePercent = basePercent;
         }
-        // CRB p. 249 & Bestiary 1 p. 298: Blindsight cannot perceive ethereal creatures and does NOT reduce Blink's 50% miss chance.
+
+        if (blinkVisual > maxBlinkVisualPercent) maxBlinkVisualPercent = blinkVisual;
+        if (blinkEthereal > maxBlinkEtherealPercent) maxBlinkEtherealPercent = blinkEthereal;
         break;
       }
 
       case "entropicShield": {
-        if (attackMode !== "ranged") {
+        const appliesToAttack = attackMode === "ranged" || (attackMode === "force" && input.requiresAttackRoll === true);
+        if (!appliesToAttack) {
           applicable = false;
           effectivePercent = 0;
           bypassedBy.push(`not-ranged(${attackMode})`);
@@ -344,16 +375,17 @@ export function evaluateConcealmentMissChance(
     });
   }
 
-  // Strict max-wins non-stacking across concealment sources (CRB p. 197), while Blink's ethereal
-  // phase miss chance (CRB p. 249) combines independently with concealment: 1 - (1 - p_conc) * (1 - p_blink).
+  // Strict max-wins non-stacking across visual concealment sources (CRB p. 197), while Blink's
+  // ethereal phase miss chance (CRB p. 249) combines independently with visual concealment:
+  // 1 - (1 - max(visual_concealment, blink_visual)) * (1 - blink_ethereal).
   let maxConcealmentPercent = 0;
   let dominantConcealmentSource: ConcealmentSourceKind | "attackerBlinded" | null = null;
-  let maxBlinkPercent = 0;
+  let maxBlinkEffectivePercent = 0;
 
   for (const src of evaluatedSources) {
     if (src.kind === "blink") {
-      if (src.effectivePercent > maxBlinkPercent) {
-        maxBlinkPercent = src.effectivePercent;
+      if (src.effectivePercent > maxBlinkEffectivePercent) {
+        maxBlinkEffectivePercent = src.effectivePercent;
       }
     } else if (src.effectivePercent > maxConcealmentPercent) {
       maxConcealmentPercent = src.effectivePercent;
@@ -361,50 +393,80 @@ export function evaluateConcealmentMissChance(
     }
   }
 
+  const combinedVisualPercent = Math.max(maxConcealmentPercent, maxBlinkVisualPercent);
   let effectiveMissChance = 0;
   let dominantSource: ConcealmentSourceKind | "attackerBlinded" | null = null;
-  if (maxConcealmentPercent > 0 && maxBlinkPercent > 0) {
+  if (combinedVisualPercent > 0 || maxBlinkEtherealPercent > 0) {
     effectiveMissChance = Math.round(
-      (1 - (1 - maxConcealmentPercent / 100) * (1 - maxBlinkPercent / 100)) * 100,
+      (1 - (1 - combinedVisualPercent / 100) * (1 - maxBlinkEtherealPercent / 100)) * 100,
     );
-    dominantSource = maxBlinkPercent >= maxConcealmentPercent ? "blink" : dominantConcealmentSource;
-  } else if (maxBlinkPercent > 0) {
-    effectiveMissChance = maxBlinkPercent;
-    dominantSource = "blink";
-  } else if (maxConcealmentPercent > 0) {
-    effectiveMissChance = maxConcealmentPercent;
-    dominantSource = dominantConcealmentSource;
+    if (maxBlinkEffectivePercent > 0 && maxConcealmentPercent > 0) {
+      dominantSource = maxBlinkEffectivePercent >= maxConcealmentPercent ? "blink" : dominantConcealmentSource;
+    } else if (maxBlinkEffectivePercent > 0) {
+      dominantSource = "blink";
+    } else {
+      dominantSource = dominantConcealmentSource;
+    }
   }
 
-  // CRB p. 249: Blind-Fight does not help against Blink's ethereal miss chance.
-  const hasNonBlinkDominantSource =
-    maxConcealmentPercent > 0 && maxBlinkPercent === 0;
+  // CRB p. 249: Blind-Fight does NOT reroll Blink's ethereal miss chance, but STILL works in melee
+  // against non-Blink visual concealment even when Blink is simultaneously active!
   const blindFightEligible = Boolean(
     counters.blindFight &&
       attackMode === "melee" &&
-      effectiveMissChance > 0 &&
-      hasNonBlinkDominantSource,
+      maxConcealmentPercent > 0,
   );
   const rawProb = effectiveMissChance / 100;
-  const effectiveProbabilityAfterBlindFight = blindFightEligible
-    ? rawProb * rawProb
-    : rawProb;
+  let effectiveProbabilityAfterBlindFight = rawProb;
+  if (blindFightEligible) {
+    const pNonBlinkAfterBf = (maxConcealmentPercent / 100) * (maxConcealmentPercent / 100);
+    if (maxBlinkEtherealPercent > 0) {
+      // Visual concealment rerolled by Blind-Fight (if non-blink concealment dominates),
+      // combined independently with Blink's non-rerollable ethereal phase miss chance.
+      const pVisualAfterBf = maxConcealmentPercent >= maxBlinkVisualPercent
+        ? pNonBlinkAfterBf
+        : Math.max(pNonBlinkAfterBf, maxBlinkVisualPercent / 100);
+      effectiveProbabilityAfterBlindFight = 1 - (1 - pVisualAfterBf) * (1 - maxBlinkEtherealPercent / 100);
+    } else {
+      effectiveProbabilityAfterBlindFight = pNonBlinkAfterBf;
+    }
+  }
 
   let roll: number | null = null;
   let blindFightReroll: number | null = null;
   let missed: boolean | null = effectiveMissChance === 0 ? false : null;
 
   if (effectiveMissChance > 0 && input.rng) {
-    roll = Math.max(1, Math.min(100, Math.floor(input.rng.rollDie(100, "concealment"))));
-    let didMiss = roll <= effectiveMissChance;
-    if (didMiss && blindFightEligible) {
-      blindFightReroll = Math.max(
-        1,
-        Math.min(100, Math.floor(input.rng.rollDie(100, "concealment-blind-fight"))),
-      );
-      didMiss = blindFightReroll <= effectiveMissChance;
+    if (blindFightEligible && maxBlinkEtherealPercent > 0) {
+      // Roll visual concealment (with Blind-Fight reroll), then independent ethereal phase roll
+      const visualThreshold = Math.round(combinedVisualPercent);
+      roll = Math.max(1, Math.min(100, Math.floor(input.rng.rollDie(100, "concealment"))));
+      let visualMiss = roll <= visualThreshold;
+      if (visualMiss) {
+        blindFightReroll = Math.max(
+          1,
+          Math.min(100, Math.floor(input.rng.rollDie(100, "concealment-blind-fight"))),
+        );
+        visualMiss = blindFightReroll <= visualThreshold;
+      }
+      if (visualMiss) {
+        missed = true;
+      } else {
+        const etherealRoll = Math.max(1, Math.min(100, Math.floor(input.rng.rollDie(100, "blink-ethereal"))));
+        missed = etherealRoll <= maxBlinkEtherealPercent;
+      }
+    } else {
+      roll = Math.max(1, Math.min(100, Math.floor(input.rng.rollDie(100, "concealment"))));
+      let didMiss = roll <= effectiveMissChance;
+      if (didMiss && blindFightEligible) {
+        blindFightReroll = Math.max(
+          1,
+          Math.min(100, Math.floor(input.rng.rollDie(100, "concealment-blind-fight"))),
+        );
+        didMiss = blindFightReroll <= effectiveMissChance;
+      }
+      missed = didMiss;
     }
-    missed = didMiss;
   }
 
   return {
@@ -500,7 +562,10 @@ export function evaluateMirrorImageHit(
   input: MirrorImageHitInput,
 ): MirrorImageHitResult {
   const images = Math.min(8, finiteInt(input.currentImages, 0, 0));
-  const targetUnseen = Boolean((input.targetInvisible || input.targetHidden) && !input.attackerSeesInvisible);
+  // CRB p. 314: See Invisibility pierces invisibility ONLY — never mundane Stealth (`targetHidden`)!
+  const invisibleUnseen = Boolean(input.targetInvisible && !input.attackerSeesInvisible);
+  const hiddenUnseen = Boolean(input.targetHidden);
+  const targetUnseen = invisibleUnseen || hiddenUnseen;
   const requiresConcealmentHandoff = Boolean(
     (input.attackerEyesClosedOrBlinded || targetUnseen) &&
       !input.attackerHasTrueSeeing &&
@@ -711,13 +776,16 @@ export interface SpellDefenseProtectionsResult {
   };
   readonly deathWard: {
     readonly active: boolean;
+    /** PF1e CRB p. 264: Death Ward grants +4 morale on saves vs death effects (NOT immunity). */
     readonly blocksDeathEffects: boolean;
     readonly blocksEnergyDrain: boolean;
     readonly blocksNegativeEnergy: boolean;
+    readonly moraleBonusVsDeathEffects: number;
     readonly moraleBonusVsNegativeEnergy: number;
   };
   readonly mindBlank: {
     readonly active: boolean;
+    /** PF1e CRB p. 314: Mind Blank grants +8 resistance on saves vs mind-affecting (NOT immunity). */
     readonly blocksMindAffecting: boolean;
     readonly blocksInfoDivination: boolean;
     readonly resistanceBonusVsMindAffecting: number;
@@ -798,14 +866,17 @@ export function evaluateSpellDefenseProtections(
     },
     deathWard: {
       active: dw,
-      blocksDeathEffects: dw,
+      // PF1e CRB p. 264: +4 morale bonus on saves vs death effects (NOT immunity); immune to energy drain & negative energy.
+      blocksDeathEffects: false,
       blocksEnergyDrain: dw,
       blocksNegativeEnergy: dw,
-      moraleBonusVsNegativeEnergy: dw ? 4 : 0,
+      moraleBonusVsDeathEffects: dw ? 4 : 0,
+      moraleBonusVsNegativeEnergy: 0,
     },
     mindBlank: {
       active: mb,
-      blocksMindAffecting: mb,
+      // PF1e CRB p. 314: +8 resistance bonus on saves vs mind-affecting (NOT 3.5e immunity); blocks info divination.
+      blocksMindAffecting: false,
       blocksInfoDivination: mb,
       resistanceBonusVsMindAffecting: mbResistance,
       effectiveResistanceBonusVsMindAffecting: effectiveMbResistance,
@@ -857,8 +928,14 @@ export interface SpellTurningInput {
   readonly incomingSpellLevel: number;
   readonly isAreaSpell?: boolean;
   readonly isTouchSpell?: boolean;
+  /** True for Effect spells (such as rays / conjuration creations), which cannot be turned (CRB p. 346). */
+  readonly isEffectSpell?: boolean;
+  /** True for damaging spells so partial turning applies proportional damage split (CRB p. 346). */
+  readonly isDamagingSpell?: boolean;
+  /** Optional rolled spell damage to split proportionally on partial turn. */
+  readonly incomingDamage?: number;
   readonly casterAlsoHasSpellTurning?: boolean;
-  /** Optional `d100` roll (`1..100`) for resonance field table (and optional partial-turn roll). */
+  /** Optional `d100` roll (`1..100`) for resonance field table (and optional partial-turn roll for nondamaging spells). */
   readonly d100Roll?: number;
   /** Optional deterministic RNG used if `d100Roll` is omitted. */
   readonly rng?: CombatRng;
@@ -866,7 +943,7 @@ export interface SpellTurningInput {
 
 export interface SpellTurningResult {
   readonly outcome: SpellTurningOutcome;
-  readonly notTurnableReason: "area-spell" | "touch-spell" | null;
+  readonly notTurnableReason: "area-spell" | "touch-spell" | "effect-spell" | null;
   readonly remainingLevelsBefore: number;
   readonly levelsRemaining: number;
   readonly levelsConsumed: number;
@@ -877,6 +954,10 @@ export interface SpellTurningResult {
   readonly targetAffected: boolean | null;
   readonly casterAffected: boolean | null;
   readonly partialTurnRoll: number | null;
+  readonly casterDamageSharePercent?: number | null;
+  readonly targetDamageSharePercent?: number | null;
+  readonly casterDamageAmount?: number | null;
+  readonly targetDamageAmount?: number | null;
   readonly resonanceRoll: number | null;
   readonly resonanceEffect: SpellTurningResonanceEffect | null;
   readonly bothLoseTurning: boolean;
@@ -910,12 +991,16 @@ export function evaluateSpellTurning(input: SpellTurningInput): SpellTurningResu
   const base = {
     remainingLevelsBefore: remaining,
     incomingSpellLevel: spellLevel,
-    notTurnableReason: null as "area-spell" | "touch-spell" | null,
+    notTurnableReason: null as "area-spell" | "touch-spell" | "effect-spell" | null,
     partialTurnChancePercent: 0,
     turnedBackAtCaster: false,
     targetAffected: null as boolean | null,
     casterAffected: null as boolean | null,
     partialTurnRoll: null as number | null,
+    casterDamageSharePercent: null as number | null,
+    targetDamageSharePercent: null as number | null,
+    casterDamageAmount: null as number | null,
+    targetDamageAmount: null as number | null,
     resonanceRoll: null as number | null,
     resonanceEffect: null as SpellTurningResonanceEffect | null,
     bothLoseTurning: false,
@@ -951,6 +1036,18 @@ export function evaluateSpellTurning(input: SpellTurningInput): SpellTurningResu
       ...base,
       outcome: "not-turnable",
       notTurnableReason: "touch-spell",
+      levelsRemaining: remaining,
+      levelsConsumed: 0,
+      targetAffected: true,
+      casterAffected: false,
+    };
+  }
+
+  if (input.isEffectSpell) {
+    return {
+      ...base,
+      outcome: "not-turnable",
+      notTurnableReason: "effect-spell",
       levelsRemaining: remaining,
       levelsConsumed: 0,
       targetAffected: true,
@@ -1045,6 +1142,38 @@ export function evaluateSpellTurning(input: SpellTurningInput): SpellTurningResu
   const partialTurnChancePercent = spellLevel > 0
     ? Math.floor((remaining / spellLevel) * 100)
     : 0;
+
+  // CRB p. 346: For partially-turned damaging spells, both caster and target suffer proportional damage
+  // (caster takes remaining/spellLevel share, target takes (spellLevel - remaining)/spellLevel share).
+  const incomingDamage = finiteOptionalInt(input.incomingDamage);
+  if (input.isDamagingSpell === true || incomingDamage !== null) {
+    const casterSharePct = partialTurnChancePercent;
+    const targetSharePct = Math.max(0, 100 - casterSharePct);
+    const clampedDmg = incomingDamage !== null ? Math.max(0, incomingDamage) : null;
+    const casterDmg = clampedDmg !== null && spellLevel > 0
+      ? Math.floor((clampedDmg * remaining) / spellLevel)
+      : null;
+    const targetDmg = clampedDmg !== null && casterDmg !== null
+      ? clampedDmg - casterDmg
+      : null;
+    return {
+      ...base,
+      outcome: "partially-turned",
+      levelsRemaining: 0,
+      levelsConsumed: remaining,
+      partialTurnChancePercent,
+      turnedBackAtCaster: true,
+      targetAffected: true,
+      casterAffected: true,
+      partialTurnRoll: null,
+      casterDamageSharePercent: casterSharePct,
+      targetDamageSharePercent: targetSharePct,
+      casterDamageAmount: casterDmg,
+      targetDamageAmount: targetDmg,
+      resonanceRoll: null,
+    };
+  }
+
   const rawPartialRoll =
     validD100Roll !== null
       ? validD100Roll
@@ -1139,21 +1268,29 @@ export interface SpellHazardZoneInput {
   readonly targetCmd?: number;
   /** Optional `d20` roll for `Black Tentacles` grapple check. */
   readonly cmbD20Roll?: number;
+  /** True when the target is already grappled by `Black Tentacles` (+5 maintain grapple bonus, CRB p. 248). */
+  readonly alreadyGrappled?: boolean;
   readonly targetHd?: number;
   readonly targetAc?: number;
+  /** Positive Dexterity bonus included in `targetAc` (excluded by `Wall of Thorns`, CRB p. 368). */
+  readonly targetDexAcBonus?: number;
+  /** Positive dodge bonus included in `targetAc` (excluded by `Wall of Thorns`, CRB p. 368). */
+  readonly targetDodgeAcBonus?: number;
   readonly targetFreedomOfMovement?: boolean;
   readonly targetFlying?: boolean;
   readonly targetWoodlandStride?: boolean;
   readonly targetPoisonImmune?: boolean;
   readonly targetDeathWard?: boolean;
   readonly targetIsUndead?: boolean;
+  readonly targetIsConstruct?: boolean;
+  readonly targetIsNonLiving?: boolean;
   /** For `web`: whether open fire is applied to clear the 5-ft square. */
   readonly fireApplied?: boolean;
   /** For `wall-of-fire`: target proximity to the flaming wall. */
   readonly wallOfFirePosition?: WallOfFireZonePosition;
   /** For `wall-of-force`: attempted counter/spell/item destruction method. */
   readonly wallOfForceCounter?: string;
-  /** For `wall-of-force`: incoming physical/energy damage (always reduced to 0). */
+  /** For `wall-of-force`: incoming physical/energy damage (reduced by Hardness 30, CRB p. 367). */
   readonly incomingDamage?: number;
   readonly rng?: CombatRng;
 }
@@ -1162,6 +1299,7 @@ export interface SpellHazardZoneResult {
   readonly kind: SpellHazardZoneKind;
   readonly immune: boolean;
   readonly difficultTerrain: boolean;
+  readonly halfSpeedMovement?: boolean;
   readonly saveType: "fort" | "ref" | null;
   readonly saveDc: number | null;
   readonly requiresSave: boolean;
@@ -1169,6 +1307,8 @@ export interface SpellHazardZoneResult {
   readonly appliesConditions: readonly string[];
   readonly acrobaticsDc: number | null;
   readonly cmb: number | null;
+  readonly maintainCmb?: number | null;
+  readonly escapeCmd?: number | null;
   readonly damageFormula: string | null;
   readonly damageType: string | null;
   readonly damageTotal: number | null;
@@ -1178,6 +1318,7 @@ export interface SpellHazardZoneResult {
   readonly autoSlay: boolean;
   readonly slain: boolean | null;
   readonly deathEffectBlockedByDeathWard: boolean;
+  readonly hardness?: number | null;
   readonly wallHp: number | null;
   readonly wallHpRemaining: number | null;
   readonly wallDestroyed: boolean;
@@ -1238,13 +1379,18 @@ export function evaluateSpellHazardZone(
 
   switch (input.kind) {
     case "black-tentacles": {
-      const cmb = cl + 4 + 1; // casterLevel + Str (+4) + Large (+1)
+      const baseCmb = cl + 4 + 1; // casterLevel + Str (+4) + Large (+1)
+      const maintainCmb = baseCmb + 5; // CRB p. 248: +5 bonus on grapple checks against already-grappled targets
+      const escapeCmd = 10 + baseCmb; // CRB p. 248: CMD to escape = 10 + CMB
+      const activeCmb = input.alreadyGrappled ? maintainCmb : baseCmb;
       if (input.targetFreedomOfMovement) {
         return {
           ...emptyHazardResult(input.kind),
           immune: true,
           difficultTerrain: false,
-          cmb,
+          cmb: activeCmb,
+          maintainCmb,
+          escapeCmd,
           damageFormula: "1d6+4",
           damageType: "bludgeoning",
           damageTotal: 0,
@@ -1263,7 +1409,7 @@ export function evaluateSpellHazardZone(
               ? Math.max(1, Math.min(20, finiteInt(input.rng.rollDie(20, "black-tentacles-cmb"), 1, 1)))
               : null;
         if (d20 !== null) {
-          grappled = d20 === 1 ? false : d20 === 20 ? true : d20 + cmb >= targetCmd;
+          grappled = d20 === 1 ? false : d20 === 20 ? true : d20 + activeCmb >= targetCmd;
         }
       }
       const damageTotal =
@@ -1274,13 +1420,17 @@ export function evaluateSpellHazardZone(
       return {
         ...emptyHazardResult(input.kind),
         difficultTerrain: true,
-        cmb,
+        cmb: activeCmb,
+        maintainCmb,
+        escapeCmd,
         appliesConditions: grappled === true ? ["grappled"] : [],
         damageFormula: "1d6+4",
         damageType: "bludgeoning",
         damageTotal,
         notes: [
-          `Black Tentacles CMB ${cmb} (CL ${cl} + 4 Str + 1 Large).`,
+          input.alreadyGrappled
+            ? `Black Tentacles maintain CMB ${maintainCmb} (base ${baseCmb} + 5 maintain; escape CMD ${escapeCmd}).`
+            : `Black Tentacles CMB ${baseCmb} (CL ${cl} + 4 Str + 1 Large; maintain ${maintainCmb}; escape CMD ${escapeCmd}).`,
           ...(grappled === true ? ["Target is grappled and takes 1d6+4 bludgeoning damage."] : []),
         ],
       };
@@ -1293,6 +1443,7 @@ export function evaluateSpellHazardZone(
           ...emptyHazardResult(input.kind),
           immune: true,
           difficultTerrain: false,
+          halfSpeedMovement: false,
           saveType: "ref",
           saveDc,
           acrobaticsDc: 10,
@@ -1301,16 +1452,18 @@ export function evaluateSpellHazardZone(
       }
 
       const appliesProne = saved === false;
+      // CRB p. 291: Grease is NOT difficult terrain; moving through it requires DC 10 Acrobatics at half speed.
       return {
         ...emptyHazardResult(input.kind),
-        difficultTerrain: true,
+        difficultTerrain: false,
+        halfSpeedMovement: true,
         saveType: "ref",
         saveDc,
         requiresSave: true,
         saved,
         appliesConditions: appliesProne ? ["prone"] : [],
         acrobaticsDc: 10,
-        notes: ["Acrobatics DC 10 required to move through Grease at half speed."],
+        notes: ["Acrobatics DC 10 required to move through Grease at half speed (CRB p. 291)."],
       };
     }
 
@@ -1336,13 +1489,14 @@ export function evaluateSpellHazardZone(
           damageType: fireApplied ? "fire" : null,
           damageTotal: fireDamageTotal,
           notes: [
-            "Freedom of Movement ignores Web grapple, entangle, and difficult terrain.",
+            "Freedom of Movement ignores Web grapple and difficult terrain.",
             ...fireNotes,
           ],
         };
       }
 
       const trapped = saved === false;
+      // CRB p. 368: Failing the Reflex save causes the creature to become grappled by the webs.
       return {
         ...emptyHazardResult(input.kind),
         difficultTerrain: true,
@@ -1350,7 +1504,7 @@ export function evaluateSpellHazardZone(
         saveDc,
         requiresSave: true,
         saved,
-        appliesConditions: trapped ? ["entangled", "grappled"] : [],
+        appliesConditions: trapped ? ["grappled"] : [],
         fireClearsSquare: fireApplied,
         damageFormula: fireApplied ? "2d4" : null,
         damageType: fireApplied ? "fire" : null,
@@ -1384,7 +1538,11 @@ export function evaluateSpellHazardZone(
     }
 
     case "cloudkill": {
-      if (input.targetPoisonImmune) {
+      // CRB p. 256: Cloudkill is a [poison] effect targeting living creatures ONLY (NOT a [death] effect — Death Ward does NOT block it!).
+      if (input.targetPoisonImmune || input.targetIsUndead || input.targetIsConstruct || input.targetIsNonLiving) {
+        const reason = input.targetPoisonImmune
+          ? "Poison immunity blocks Cloudkill completely (CRB p. 256)."
+          : "Non-living creature is immune to Cloudkill (CRB p. 256: affects living creatures only).";
         return {
           ...emptyHazardResult(input.kind),
           immune: true,
@@ -1393,7 +1551,8 @@ export function evaluateSpellHazardZone(
           conDamageFormula: "1d4",
           conDamageTotal: 0,
           slain: false,
-          notes: ["Poison immunity blocks Cloudkill completely (CRB p. 256)."],
+          deathEffectBlockedByDeathWard: false,
+          notes: [reason],
         };
       }
 
@@ -1412,42 +1571,31 @@ export function evaluateSpellHazardZone(
         };
       }
       const hd = rawHd;
-      const dw = Boolean(input.targetDeathWard);
 
       if (hd <= 3) {
-        const deathBlocked = dw;
         return {
           ...emptyHazardResult(input.kind),
           saveType: "fort",
           saveDc,
           requiresSave: false,
-          autoSlay: !deathBlocked,
-          slain: !deathBlocked,
-          deathEffectBlockedByDeathWard: deathBlocked,
+          autoSlay: true,
+          slain: true,
+          deathEffectBlockedByDeathWard: false,
           conDamageFormula: null,
           conDamageTotal: 0,
-          notes: deathBlocked
-            ? ["<= 3 HD auto-slay blocked by Death Ward."]
-            : ["<= 3 HD creatures are automatically slain with no saving throw."],
+          notes: [
+            "<= 3 HD living creatures are automatically slain with no saving throw (poison effect, CRB p. 256).",
+          ],
         };
       }
 
       if (hd <= 6) {
         let slain: boolean | null = null;
-        let deathBlocked = false;
         let conDamageTotal: number | null = null;
 
         if (saved === false) {
-          if (dw) {
-            slain = false;
-            deathBlocked = true;
-            conDamageTotal = input.rng
-              ? rollDiceFormula("1d4", input.rng, "cloudkill-con").total
-              : null;
-          } else {
-            slain = true;
-            conDamageTotal = 0;
-          }
+          slain = true;
+          conDamageTotal = 0;
         } else if (saved === true) {
           slain = false;
           conDamageTotal = input.rng
@@ -1463,12 +1611,11 @@ export function evaluateSpellHazardZone(
           saved,
           autoSlay: false,
           slain,
-          deathEffectBlockedByDeathWard: deathBlocked,
+          deathEffectBlockedByDeathWard: false,
           conDamageFormula: "1d4",
           conDamageTotal,
           notes: [
-            "4-6 HD creatures must make a Fortitude save or be slain (1d4 Con on success).",
-            ...(deathBlocked ? ["Slay effect blocked by Death Ward; Con damage still noted unless poison-immune."] : []),
+            "4-6 HD living creatures must make a Fortitude save or be slain (1d4 Con on success; poison effect, CRB p. 256).",
           ],
         };
       }
@@ -1492,8 +1639,7 @@ export function evaluateSpellHazardZone(
         conDamageFormula: "1d4",
         conDamageTotal,
         notes: [
-          "> 6 HD creatures take 1d4 Con damage (half on successful Fortitude save).",
-          ...(dw ? ["Death Ward protects against death effects; Con damage still applies unless poison-immune."] : []),
+          "> 6 HD living creatures take 1d4 Con damage (half on successful Fortitude save).",
         ],
       };
     }
@@ -1532,30 +1678,41 @@ export function evaluateSpellHazardZone(
     }
 
     case "wall-of-force": {
+      // PF1e CRB p. 367: Wall of Force has Hardness 30 and 20 HP per caster level (damageable normally, unlike 3.5e!).
+      const hardness = 30;
       const wallHp = 20 * cl;
       const normalizedCounter = input.wallOfForceCounter
         ? normalizeWallOfForceCounter(input.wallOfForceCounter)
         : null;
-      const wallDestroyed = normalizedCounter !== null;
+      const destroyedByCounter = normalizedCounter !== null;
       const incomingDamage = finiteOptionalInt(input.incomingDamage);
       const damageApplied =
-        incomingDamage !== null && !wallDestroyed ? 0 : null;
+        incomingDamage !== null && !destroyedByCounter
+          ? Math.max(0, Math.max(0, incomingDamage) - hardness)
+          : null;
+      const wallHpRemaining = destroyedByCounter
+        ? 0
+        : (damageApplied !== null ? Math.max(0, wallHp - damageApplied) : wallHp);
+      const wallDestroyed = destroyedByCounter || wallHpRemaining <= 0;
 
       return {
         ...emptyHazardResult(input.kind),
+        hardness,
         wallHp,
-        wallHpRemaining: wallDestroyed ? 0 : wallHp,
+        wallHpRemaining,
         wallDestroyed,
         damageTotal: damageApplied,
         blocksLineOfEffect: !wallDestroyed,
         blocksSpells: !wallDestroyed,
-        immuneToPhysicalAndEnergy: true,
+        immuneToPhysicalAndEnergy: false,
         validCounters: WALL_OF_FORCE_COUNTERS,
-        notes: wallDestroyed
+        notes: destroyedByCounter
           ? [`Wall of Force destroyed by ${normalizedCounter}.`]
-          : input.wallOfForceCounter
-            ? [`"${input.wallOfForceCounter}" cannot destroy a Wall of Force (immune to physical/energy damage).`]
-            : ["Wall of Force is immune to physical and energy damage and blocks LoE/spells."],
+          : wallDestroyed
+            ? [`Wall of Force reduced to 0 HP after Hardness ${hardness} (${damageApplied} damage applied).`]
+            : damageApplied !== null
+              ? [`Wall of Force (Hardness ${hardness}) took ${damageApplied} damage (${wallHpRemaining}/${wallHp} HP remaining).`]
+              : [`Wall of Force has Hardness ${hardness}, ${wallHp} HP, and blocks LoE/spells (CRB p. 367).`],
       };
     }
 
@@ -1566,7 +1723,7 @@ export function evaluateSpellHazardZone(
           ...emptyHazardResult(input.kind),
           immune: true,
           difficultTerrain: false,
-          damageFormula: "max(0, 25 - targetAc)",
+          damageFormula: "max(0, 25 - targetAcWithoutDexOrDodge)",
           damageType: "piercing",
           damageTotal: 0,
           notes: [`${reason} passes through Wall of Thorns unharmed.`],
@@ -1574,16 +1731,20 @@ export function evaluateSpellHazardZone(
       }
 
       const targetAc = finiteOptionalInt(input.targetAc);
+      const dexAcBonus = Math.max(0, finiteInt(input.targetDexAcBonus, 0, 0));
+      const dodgeAcBonus = Math.max(0, finiteInt(input.targetDodgeAcBonus, 0, 0));
+      // CRB p. 368: subtract AC not counting Dexterity or dodge bonuses.
+      const effectiveAc = targetAc !== null ? targetAc - dexAcBonus - dodgeAcBonus : null;
       const damageTotal =
-        targetAc !== null ? Math.max(0, 25 - targetAc) : null;
+        effectiveAc !== null ? Math.max(0, 25 - effectiveAc) : null;
 
       return {
         ...emptyHazardResult(input.kind),
         difficultTerrain: true,
-        damageFormula: "max(0, 25 - targetAc)",
+        damageFormula: "max(0, 25 - targetAcWithoutDexOrDodge)",
         damageType: "piercing",
         damageTotal,
-        notes: ["Moving through Wall of Thorns deals max(0, 25 - target AC) damage."],
+        notes: ["Moving through Wall of Thorns deals max(0, 25 - AC excluding Dex and dodge bonuses) damage (CRB p. 368)."],
       };
     }
   }

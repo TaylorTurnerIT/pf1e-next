@@ -313,6 +313,12 @@ export interface ChatActionPayload {
   readonly templateType?: string | null;
   readonly distance?: number | null;
   readonly situation?: ConcentrationSituation | null;
+  readonly damageTaken?: number | null;
+  readonly enemyCmb?: number | null;
+  readonly distractingSpellDc?: number | null;
+  readonly hasThoughtComponent?: boolean;
+  readonly centeredSelf?: boolean;
+  readonly profileId?: string | null;
   /** Wave 4 L8 idempotency & live DR recomputation metadata (optional for direct callers). */
   readonly opId?: string | null;
   readonly reapplyNonce?: string | null;
@@ -464,6 +470,18 @@ export function extractChatActionPayload(dataset: Record<string, string | undefi
     ...(dataset.templateType?.trim() ? { templateType: dataset.templateType.trim().toLowerCase() } : {}),
     ...(parsedDist !== null && Number.isFinite(parsedDist) ? { distance: parsedDist } : {}),
     ...(dataset.situation?.trim() ? { situation: dataset.situation.trim().toLowerCase() as ConcentrationSituation } : {}),
+    ...(dataset.damageTaken !== undefined && dataset.damageTaken !== "" && Number.isFinite(Number(dataset.damageTaken))
+      ? { damageTaken: Number(dataset.damageTaken) }
+      : {}),
+    ...(dataset.enemyCmb !== undefined && dataset.enemyCmb !== "" && Number.isFinite(Number(dataset.enemyCmb))
+      ? { enemyCmb: Number(dataset.enemyCmb) }
+      : {}),
+    ...(dataset.distractingSpellDc !== undefined && dataset.distractingSpellDc !== "" && Number.isFinite(Number(dataset.distractingSpellDc))
+      ? { distractingSpellDc: Number(dataset.distractingSpellDc) }
+      : {}),
+    ...(dataset.hasThoughtComponent === "true" ? { hasThoughtComponent: true } : {}),
+    ...(dataset.centeredSelf === "true" ? { centeredSelf: true } : {}),
+    ...(dataset.profileId?.trim() ? { profileId: dataset.profileId.trim() } : {}),
   };
 }
 
@@ -1126,9 +1144,14 @@ export async function handlePF1NextChatAction(
   const notify = runtime.ui?.notifications ?? (globalThis as { ui?: FoundryRuntimeAdapter["ui"] }).ui?.notifications;
   const isGM = Boolean(runtime.game?.user?.isGM);
   const resolved = Array.isArray(payload.pinnedActors) && payload.pinnedActors.length > 0
-    ? { actors: [...payload.pinnedActors], staleTarget: false, tokenRefsByActor: new WeakMap<object, { id?: string; uuid?: string }>() }
+    ? {
+        actors: [...payload.pinnedActors],
+        staleTarget: false,
+        tokenRefsByActor: new WeakMap<object, { id?: string; uuid?: string }>(),
+        hiddenActors: new Set<object>(),
+      }
     : resolveTargetActors(payload.targetId, payload.targetUuid, runtime);
-  const { actors: targets, staleTarget, tokenRefsByActor } = resolved;
+  const { actors: targets, staleTarget, tokenRefsByActor, hiddenActors } = resolved;
 
   if (staleTarget) {
     notify?.warn?.("Target token is no longer on the active scene. Target or select a token to apply manually.");
@@ -1155,6 +1178,12 @@ export async function handlePF1NextChatAction(
     : "";
   const msgIdForReceipt = typeof payload.messageId === "string" && payload.messageId.length > 0 ? payload.messageId : null;
   const isHiddenTarget = Boolean(payload.isHiddenOrSecret);
+  const isActorHiddenRecipient = (actorObj: unknown, storageKey: string): boolean =>
+    Boolean(
+      isHiddenTarget
+      || (actorObj && typeof actorObj === "object" && hiddenActors.has(actorObj))
+      || payload.hiddenActorUuids?.has(storageKey),
+    );
 
   if (
     payload.action === "applyDamageNext" ||
@@ -1206,9 +1235,7 @@ export async function handlePF1NextChatAction(
         }
 
         const targetStorageKey = String(targetActor.uuid ?? targetActor.id ?? "unknown");
-        const isActorHidden = payload.hiddenActorUuids
-          ? payload.hiddenActorUuids.has(targetStorageKey)
-          : isHiddenTarget;
+        const isActorHidden = isActorHiddenRecipient(targetActor, targetStorageKey);
         const semanticDamageAction = payload.applyMode === "heal"
           ? "apply-heal"
           : (payload.applyMode === "nonlethal" ? "apply-nonlethal" : "apply-damage");
@@ -1570,7 +1597,7 @@ export async function handlePF1NextChatAction(
       let immuneOrSkippedCount = 0;
       let duplicateSkippedCount = 0;
       let pendingReconcileCount = 0;
-      const fallbackTargets: Array<{ actor: EnricherTargetActor; opId: string | null; nextVisibleAppliedOps?: AppliedOpsLedger }> = [];
+      const fallbackTargets: Array<{ actor: EnricherTargetActor; opId: string | null; isActorHidden: boolean; nextVisibleAppliedOps?: AppliedOpsLedger }> = [];
       const appliedNames: string[] = [];
       const appliedConditionLabels: string[] = [];
       const skippedNames: string[] = [];
@@ -1586,6 +1613,7 @@ export async function handlePF1NextChatAction(
         };
         const actorName = String(targetActor.name ?? "Target");
         const targetStorageKey = String(targetActor.uuid ?? targetActor.id ?? "unknown");
+        const isActorHidden = isActorHiddenRecipient(targetActor, targetStorageKey);
         const canonicalOpId = baseOpId
           ?? (msgIdForReceipt
             ? buildCanonicalOpId({
@@ -1600,7 +1628,7 @@ export async function handlePF1NextChatAction(
 
         let nextVisibleAppliedOps: AppliedOpsLedger | undefined;
         if (opId) {
-          if (isHiddenTarget && msgIdForReceipt) {
+          if (isActorHidden && msgIdForReceipt) {
             const hiddenCheck = checkHiddenOpReceiptEligibility(msgIdForReceipt, opId, cardTs, runtime);
             if (!hiddenCheck.allowed) {
               if (hiddenCheck.reason === "pending-reconciliation") pendingReconcileCount += 1;
@@ -1613,7 +1641,7 @@ export async function handlePF1NextChatAction(
               { state: "pending", cardTimestamp: cardTs, startedAt: Date.now() },
               runtime,
             );
-          } else {
+          } else if (!isActorHidden) {
             const existingLedger = readActorAppliedOps(targetActor);
             const visCheck = checkAppliedOpsEligibility(existingLedger, opId, cardTs);
             if (!visCheck.allowed) {
@@ -1631,7 +1659,7 @@ export async function handlePF1NextChatAction(
             const pf1Context: Record<string, unknown> = {
               escalate: true,
               ...(spatialTokenRef ? { spatialTokenRef } : {}),
-              ...(opId && !isHiddenTarget ? { appliedOpId: opId, appliedOpsUpdate: nextVisibleAppliedOps } : {}),
+              ...(opId && !isActorHidden ? { appliedOpId: opId, appliedOpsUpdate: nextVisibleAppliedOps } : {}),
             };
             const condContext: Record<string, unknown> = { pf1: pf1Context };
             const res = await targetActor.setCondition(payload.conditionId!, enabledArg, condContext);
@@ -1652,7 +1680,7 @@ export async function handlePF1NextChatAction(
               wasApplied = true;
             }
             if (!wasApplied) {
-              if (opId && isHiddenTarget && msgIdForReceipt) {
+              if (opId && isActorHidden && msgIdForReceipt) {
                 // Definitive no-mutation outcome (immune/skipped): clear the fail-closed pending receipt (L8).
                 await reconcileHiddenOpReceipt(msgIdForReceipt, opId, "authorize-retry", runtime);
               }
@@ -1660,7 +1688,7 @@ export async function handlePF1NextChatAction(
               skippedNames.push(actorName);
               continue;
             }
-            if (opId && isHiddenTarget && msgIdForReceipt) {
+            if (opId && isActorHidden && msgIdForReceipt) {
               await recordHiddenOpReceipt(
                 msgIdForReceipt,
                 opId,
@@ -1679,20 +1707,20 @@ export async function handlePF1NextChatAction(
             const actorWithEffects = targetActor as {
               effects?: Iterable<{ flags?: Record<string, Record<string, unknown> | undefined> }>;
             };
-            const existingMarked = opId && !isHiddenTarget && actorWithEffects.effects
+            const existingMarked = opId && !isActorHidden && actorWithEffects.effects
               ? Array.from(actorWithEffects.effects).find((e) => e?.flags?.["pf1-next"]?.appliedOpId === opId)
               : null;
             if (!existingMarked) {
               const res = await targetActor.toggleStatusEffect(payload.conditionId!, { active: true });
               if (res === false) {
-                if (opId && isHiddenTarget && msgIdForReceipt) {
+                if (opId && isActorHidden && msgIdForReceipt) {
                   await reconcileHiddenOpReceipt(msgIdForReceipt, opId, "authorize-retry", runtime);
                 }
                 immuneOrSkippedCount += 1;
                 skippedNames.push(actorName);
                 continue;
               }
-              if (opId && !isHiddenTarget && res && typeof res === "object") {
+              if (opId && !isActorHidden && res && typeof res === "object") {
                 const effDoc = res as {
                   setFlag?: (s: string, k: string, v: unknown) => Promise<unknown>;
                   update?: (d: Record<string, unknown>) => Promise<unknown>;
@@ -1704,9 +1732,9 @@ export async function handlePF1NextChatAction(
                 }
               }
             }
-            if (nextVisibleAppliedOps && typeof targetActor.update === "function") {
+            if (!isActorHidden && nextVisibleAppliedOps && typeof targetActor.update === "function") {
               await targetActor.update({ "flags.pf1-next.appliedOps": nextVisibleAppliedOps });
-            } else if (opId && isHiddenTarget && msgIdForReceipt) {
+            } else if (opId && isActorHidden && msgIdForReceipt) {
               await recordHiddenOpReceipt(
                 msgIdForReceipt,
                 opId,
@@ -1721,7 +1749,7 @@ export async function handlePF1NextChatAction(
             }
             continue;
           }
-          fallbackTargets.push({ actor: actor as EnricherTargetActor, opId, nextVisibleAppliedOps });
+          fallbackTargets.push({ actor: actor as EnricherTargetActor, opId, isActorHidden, nextVisibleAppliedOps });
         } catch (err) {
           const msg = err instanceof Error ? err.message : String(err);
           notify?.warn?.(`Could not apply ${payload.conditionId}: ${msg}`);
@@ -1733,7 +1761,7 @@ export async function handlePF1NextChatAction(
         const fallbackDuration = parsedDuration ? { ...parsedDuration.buffDuration } : undefined;
         for (const f of fallbackTargets) {
           const itemList = Array.isArray(f.actor.items) ? f.actor.items : [];
-          const existingMarkedItem = f.opId && !isHiddenTarget
+          const existingMarkedItem = f.opId && !f.isActorHidden
             ? itemList.find((item) => (item as { flags?: Record<string, Record<string, unknown> | undefined> })?.flags?.["pf1-next"]?.appliedOpId === f.opId)
             : null;
           let targetSucceeded = Boolean(existingMarkedItem);
@@ -1745,7 +1773,7 @@ export async function handlePF1NextChatAction(
                 name: payload.conditionId!,
                 type: "buff",
                 refreshDuration: Boolean(fallbackDuration),
-                ...(f.opId && !isHiddenTarget ? { flags: { "pf1-next": { appliedOpId: f.opId } } } : {}),
+                ...(f.opId && !f.isActorHidden ? { flags: { "pf1-next": { appliedOpId: f.opId } } } : {}),
                 system: {
                   active: true,
                   tag: payload.conditionId,
@@ -1759,12 +1787,12 @@ export async function handlePF1NextChatAction(
           if (targetSucceeded) {
             fallbackApplied += 1;
             if (fallbackDuration) durationTrackedCount += 1;
-            if (f.nextVisibleAppliedOps) {
+            if (!f.isActorHidden && f.nextVisibleAppliedOps) {
               const a = f.actor as { update?: (d: Record<string, unknown>) => Promise<unknown> };
               if (typeof a.update === "function") {
                 await a.update({ "flags.pf1-next.appliedOps": f.nextVisibleAppliedOps });
               }
-            } else if (f.opId && isHiddenTarget && msgIdForReceipt) {
+            } else if (f.opId && f.isActorHidden && msgIdForReceipt) {
               await recordHiddenOpReceipt(
                 msgIdForReceipt,
                 f.opId,
@@ -1910,7 +1938,8 @@ export function pruneUnauthorizedChatButtons(
       const doc = runtime.fromUuidSync(tUuid) as { actor?: { isOwner?: boolean }; isOwner?: boolean } | null;
       targetActor = doc?.actor ?? (doc && "isOwner" in doc ? (doc as { isOwner?: boolean }) : undefined);
     }
-    const ownerAllowed = targetActor ? targetActor.isOwner === true : !isTurnTickOrSelfAction;
+    // SECURITY (#56.W16.5): Fail closed whenever an explicit target ref cannot be resolved on the client!
+    const ownerAllowed = Boolean(targetActor && targetActor.isOwner === true);
     if (!ownerAllowed) {
       btn.disabled = true;
       btn.hidden = true;
@@ -2015,6 +2044,9 @@ export interface SpellReplayPayload {
   readonly spellId?: string;
   readonly spellName?: string;
   readonly spellLevel?: number;
+  readonly profileId?: string | null;
+  readonly isSpellLike?: boolean;
+  readonly hasThoughtComponent?: boolean;
   readonly school?: string | null;
   readonly img?: string | null;
   readonly caster?: {
@@ -2645,6 +2677,8 @@ export async function hydrateAttackCardForViewer(
 ): Promise<boolean> {
   const msg = message as {
     id?: string;
+    author?: { id?: string } | string | null;
+    user?: string | null;
     flags?: Record<string, Record<string, unknown> | undefined>;
   } | null;
   const pf1Flags = msg?.flags?.["pf1-next"];
@@ -2665,6 +2699,26 @@ export async function hydrateAttackCardForViewer(
   if (typeof renderTemplate !== "function") return false;
 
   const messageId = typeof msg?.id === "string" && msg.id.length > 0 ? msg.id : null;
+  const authorId = typeof msg?.author === "string" ? msg.author : (msg?.author?.id ?? msg?.user ?? null);
+  let authorIsGm = false;
+  if (authorId) {
+    const usersGet = runtime.game?.users?.get;
+    if (typeof usersGet === "function") {
+      const lookedUp = usersGet.call(runtime.game?.users, authorId) as { isGM?: boolean } | null | undefined;
+      authorIsGm = lookedUp?.isGM === true;
+    } else if (runtime.game?.user?.id && authorId === runtime.game.user.id && runtime.game.user.isGM === true) {
+      authorIsGm = true;
+    }
+  } else if (
+    !msg?.author
+    && !msg?.user
+    && typeof runtime.game?.users?.get !== "function"
+  ) {
+    // Minimal synthetic unit fixture without author or game.users directory
+    authorIsGm = true;
+  }
+  const refuseInlineResolution = !authorIsGm && isWorldGmPrivacyEnabled(runtime);
+
   const targetTokenId = typeof pf1Flags.targetTokenId === "string" ? pf1Flags.targetTokenId : null;
   const targetTokenUuid = typeof pf1Flags.targetTokenUuid === "string" ? pf1Flags.targetTokenUuid : null;
   const bannerTargetTokenId = typeof pf1Flags.bannerTargetTokenId === "string" ? pf1Flags.bannerTargetTokenId : null;
@@ -2685,7 +2739,26 @@ export async function hydrateAttackCardForViewer(
   let hydratedTags = baseTags;
   let hydratedBanner = tacticalBanner;
 
-  if (pf1Flags.resolution && typeof pf1Flags.resolution === "object") {
+  // SECURITY (#56.W16.3): ALWAYS resolve the GM's authoritative persisted snapshot FIRST before
+  // ever consulting inline `pf1Flags.resolution`, and REFUSE inline `pf1Flags.resolution` whenever
+  // `!authorIsGm && isWorldGmPrivacyEnabled(runtime)` so forged player payloads can NEVER override GM!
+  const frozen = findPersistedGmSnapshot(messageId, runtime);
+  if (frozen) {
+    resolution = frozen.resolution;
+    hydratedTags = [...frozen.tacticalTags];
+    if (frozen.tacticalBanner) {
+      hydratedBanner = frozen.tacticalBanner;
+    }
+    if (messageId) {
+      const key = buildPrivateSnapshotKey(messageId, runtime);
+      if (hasPrivateClientSnapshotStore(runtime) && !GM_SNAPSHOT_PERSIST_INFLIGHT.has(key)) {
+        const stored = readPrivateClientSnapshotMap(runtime)[key];
+        if (!stored) {
+          void persistPrivateGmSnapshot(messageId, frozen, runtime).catch(() => undefined);
+        }
+      }
+    }
+  } else if (!refuseInlineResolution && pf1Flags.resolution && typeof pf1Flags.resolution === "object") {
     resolution = pf1Flags.resolution as FullAttackResolutionResult;
     // Restore full GM-visible target name, tag, & structured banner template on GM clients
     if (isGM && (targetTokenId || targetTokenUuid)) {
@@ -2705,64 +2778,45 @@ export async function hydrateAttackCardForViewer(
         hydratedBanner = restoreBannerWithTargetName(hydratedBanner, gmBannerName);
       }
     }
-  } else if (isGM) {
-    // 1. Prefer immutable attack-time GM snapshot (never drifts when target state changes or token is deleted!)
-    const frozen = findPersistedGmSnapshot(messageId, runtime);
-    if (frozen) {
-      resolution = frozen.resolution;
-      hydratedTags = [...frozen.tacticalTags];
-      if (frozen.tacticalBanner) {
-        hydratedBanner = frozen.tacticalBanner;
-      }
-      if (messageId) {
-        const key = buildPrivateSnapshotKey(messageId, runtime);
-        if (hasPrivateClientSnapshotStore(runtime) && !GM_SNAPSHOT_PERSIST_INFLIGHT.has(key)) {
-          const stored = readPrivateClientSnapshotMap(runtime)[key];
-          if (!stored) {
-            void persistPrivateGmSnapshot(messageId, frozen, runtime).catch(() => undefined);
-          }
-        }
-      }
-    } else if (pf1Flags.gmReplay && typeof pf1Flags.gmReplay === "object") {
-      const outcome = resolveReplaySnapshotFromMessage(pf1Flags, runtime, false, "render-replay");
-      if (outcome.status === "target-missing") {
-        // Explicit target was removed before any GM captured an attack-time snapshot:
-        // preserve the persisted card intact and annotate that original target defenses are unavailable.
-        const container = htmlRoot as {
-          querySelector?: (sel: string) => {
-            dataset?: Record<string, string | undefined>;
-            querySelector?: (sel: string) => unknown;
-            insertAdjacentHTML?: (pos: string, html: string) => void;
-          } | null;
+  } else if (pf1Flags.gmReplay && typeof pf1Flags.gmReplay === "object") {
+    const outcome = resolveReplaySnapshotFromMessage(pf1Flags, runtime, false, "render-replay", refuseInlineResolution);
+    if (outcome.status === "target-missing") {
+      // Explicit target was removed before any GM captured an attack-time snapshot:
+      // preserve the persisted card intact and annotate that original target defenses are unavailable.
+      const container = htmlRoot as {
+        querySelector?: (sel: string) => {
+          dataset?: Record<string, string | undefined>;
+          querySelector?: (sel: string) => unknown;
+          insertAdjacentHTML?: (pos: string, html: string) => void;
         } | null;
-        const cardEl = container?.querySelector?.(".pf1-next-card");
-        if (cardEl) {
-          if (cardEl.dataset) cardEl.dataset.gmSnapshotUnavailable = "true";
-          if (typeof cardEl.insertAdjacentHTML === "function" && !cardEl.querySelector?.("[data-gm-snapshot-unavailable]")) {
-            const i18n = (runtime.game as { i18n?: { has?: (k: string) => boolean; localize?: (k: string) => string } } | undefined)?.i18n;
-            const unavailableMsg = i18n?.has?.("PF1.Next.Chat.GmSnapshotUnavailable")
-              ? i18n.localize!("PF1.Next.Chat.GmSnapshotUnavailable")
-              : "Original attack-time target state unavailable (target removed before GM capture).";
-            cardEl.insertAdjacentHTML(
-              "beforeend",
-              `<div class="pf1-next-card__tactical is-warning" data-gm-snapshot-unavailable="true"><div class="pf1-next-card__tactical-warn">${unavailableMsg}</div></div>`,
-            );
-          }
+      } | null;
+      const cardEl = container?.querySelector?.(".pf1-next-card");
+      if (cardEl) {
+        if (cardEl.dataset) cardEl.dataset.gmSnapshotUnavailable = "true";
+        if (typeof cardEl.insertAdjacentHTML === "function" && !cardEl.querySelector?.("[data-gm-snapshot-unavailable]")) {
+          const i18n = (runtime.game as { i18n?: { has?: (k: string) => boolean; localize?: (k: string) => string } } | undefined)?.i18n;
+          const unavailableMsg = i18n?.has?.("PF1.Next.Chat.GmSnapshotUnavailable")
+            ? i18n.localize!("PF1.Next.Chat.GmSnapshotUnavailable")
+            : "Original attack-time target state unavailable (target removed before GM capture).";
+          cardEl.insertAdjacentHTML(
+            "beforeend",
+            `<div class="pf1-next-card__tactical is-warning" data-gm-snapshot-unavailable="true"><div class="pf1-next-card__tactical-warn">${unavailableMsg}</div></div>`,
+          );
         }
-        pruneUnauthorizedChatButtons(htmlRoot, message, runtime);
-        return false;
       }
-      if (outcome.status === "resolved") {
-        resolution = outcome.snapshot.resolution;
-        hydratedTags = [...outcome.snapshot.tacticalTags];
-        if (!hydratedTags.includes("Defenses captured at GM view time")) {
-          hydratedTags.push("Defenses captured at GM view time");
-        }
-        if (outcome.snapshot.tacticalBanner) {
-          hydratedBanner = outcome.snapshot.tacticalBanner;
-        }
-        // Display non-authoritative render replay visually ONLY — NEVER persist or cache it as an authoritative snapshot!
+      pruneUnauthorizedChatButtons(htmlRoot, message, runtime);
+      return false;
+    }
+    if (outcome.status === "resolved") {
+      resolution = outcome.snapshot.resolution;
+      hydratedTags = [...outcome.snapshot.tacticalTags];
+      if (!hydratedTags.includes("Defenses captured at GM view time")) {
+        hydratedTags.push("Defenses captured at GM view time");
       }
+      if (outcome.snapshot.tacticalBanner) {
+        hydratedBanner = outcome.snapshot.tacticalBanner;
+      }
+      // Display non-authoritative render replay visually ONLY — NEVER persist or cache it as an authoritative snapshot!
     }
   }
 

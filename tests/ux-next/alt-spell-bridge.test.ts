@@ -86,6 +86,8 @@ function makeCasterActor(overrides: Record<string, any> = {}) {
               spells: {
                 spell3: { value: 3, max: 3 },
                 spell5: { value: 2, max: 2 },
+                spell6: { value: 1, max: 1 },
+                spell8: { value: 1, max: 1 },
               },
             },
           },
@@ -93,7 +95,12 @@ function makeCasterActor(overrides: Record<string, any> = {}) {
       },
       ...(overrides.system ?? {}),
     },
-    items: overrides.items ?? [],
+    items: overrides.items ?? [
+      { id: "f-heighten", name: "Heighten Spell", type: "feat", system: {} },
+      { id: "f-persist", name: "Persistent Spell", type: "feat", system: {} },
+      { id: "f-select", name: "Selective Spell", type: "feat", system: {} },
+      { id: "f-empower", name: "Empower Spell", type: "feat", system: {} },
+    ],
     update: vi.fn(async () => actor),
     ...overrides,
   };
@@ -207,7 +214,7 @@ describe("Alt Spell Bridge — Metamagic Math, Privacy Redaction, Templates & Ro
       pf1NextMetamagic: {
         appliedMetamagic: ["Heighten Spell", "Persistent Spell", "Selective Spell"],
         appliedMetamagicKeys: ["heighten spell", "persistent spell", "selective spell"],
-        effectiveSlotLevel: 6,
+        effectiveSlotLevel: 8, // Base 3 + Heighten(+2 -> L5) + Persistent(+2) + Selective(+1) = L8
         effectiveDcSpellLevel: 5,
       },
       targets: [allyPc, rogueNpc, elementalNpc, hiddenGoblin],
@@ -433,7 +440,10 @@ describe("Alt Spell Bridge — Metamagic Math, Privacy Redaction, Templates & Ro
       type: "npc",
       cl: 14,
       intMod: 6,
-      items: [{ id: "f-sp", name: "Spell Penetration", type: "feat", system: {} }],
+      items: [
+        { id: "f-sp", name: "Spell Penetration", type: "feat", system: {} },
+        { id: "f-sel", name: "Selective Spell", type: "feat", system: {} },
+      ],
     });
     const spell = makeSpellDoc();
 
@@ -612,6 +622,7 @@ describe("Alt Spell Bridge — Metamagic Math, Privacy Redaction, Templates & Ro
         },
       },
     });
+    const createRegionSpy = vi.fn(async () => [{ id: "reg-web-temp", delete: createdRegionDelete }]);
     const renderFailRes = await executeSpellCast({
       actor: caster,
       spell: webSpell,
@@ -628,7 +639,7 @@ describe("Alt Spell Bridge — Metamagic Math, Privacy Redaction, Templates & Ro
             })),
           },
           scene: {
-            createEmbeddedDocuments: vi.fn(async () => [{ id: "reg-web-temp", delete: createdRegionDelete }]),
+            createEmbeddedDocuments: createRegionSpy,
           },
         },
         foundry: {
@@ -647,7 +658,9 @@ describe("Alt Spell Bridge — Metamagic Math, Privacy Redaction, Templates & Ro
     expect(renderFailRes.blocked).toBe(true);
     expect(renderFailRes.reason).toBe("render-failed");
     expect(webSpell.system.preparation.value).toBe(2);
-    expect(createdRegionDelete).toHaveBeenCalledTimes(1);
+    // Duration region creation is deferred until after ASF & renderTemplate succeed (zero orphan canvas churn!)
+    expect(createRegionSpy).not.toHaveBeenCalled();
+    expect(createdRegionDelete).not.toHaveBeenCalled();
   });
 
   it("suppresses Evasion/Improved Evasion when helpless and steps down Mithral armor via v14 material.addon Set", () => {

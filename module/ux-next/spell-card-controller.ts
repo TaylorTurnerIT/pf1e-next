@@ -61,6 +61,7 @@ import {
   hydrateAttackCardForViewer,
   isAutoHiddenTargetMutationAllowed,
   isGmPrivacyEnforced,
+  isWorldGmPrivacyEnabled,
   isHydrationGenerationCurrent,
   isParentMessageDeleted,
   nextHydrationGeneration,
@@ -132,6 +133,197 @@ function getSceneTokenList(scene: ReplaySceneLike | undefined): unknown[] {
     return Array.from(colObj as Iterable<unknown>);
   }
   return [];
+}
+
+function isUserAuthoritativelyGm(
+  userId: string | null | undefined,
+  runtime: FoundryRuntimeAdapter,
+): boolean {
+  if (!userId) return false;
+  const usersGet = runtime.game?.users?.get;
+  if (typeof usersGet === "function") {
+    const lookedUp = usersGet.call(runtime.game?.users, userId) as { isGM?: boolean } | null | undefined;
+    return lookedUp?.isGM === true;
+  }
+  if (runtime.game?.user?.id && userId === runtime.game.user.id) {
+    return runtime.game.user.isGM === true;
+  }
+  return false;
+}
+
+function resolveAuthoritativeSpellPrivacyMode(
+  authorId: string | null | undefined,
+  flagGmPrivacyMode: unknown,
+  runtime: FoundryRuntimeAdapter,
+): boolean {
+  if (!isUserAuthoritativelyGm(authorId, runtime)) {
+    // SECURITY (#56.W16.1): NEVER trust client-supplied `gmPrivacyMode: false` from a non-GM!
+    return isWorldGmPrivacyEnabled(runtime);
+  }
+  return flagGmPrivacyMode !== false;
+}
+
+function validateAoECaptureReplayAgainstCaster(
+  casterToken: unknown,
+  casterActor: unknown,
+  spellReplay: SpellReplayPayload | undefined,
+  decodedGeometry: ReplayRegionGeometry,
+): { readonly ok: true } | { readonly ok: false; readonly reason: string } {
+  if (!spellReplay || typeof spellReplay !== "object" || !spellReplay.spellName) {
+    return { ok: false, reason: "invalid-spell-replay" };
+  }
+  const distFt = Number(decodedGeometry.distanceFt ?? 0);
+  if (!Number.isFinite(distFt) || distFt <= 0 || distFt > 1000) {
+    return { ok: false, reason: "aoe-radius-out-of-bounds" };
+  }
+  const pxPerFt = Number(decodedGeometry.pxPerFt ?? 20) || 20;
+  if (typeof decodedGeometry.radius === "number" && decodedGeometry.radius > 1000 * pxPerFt) {
+    return { ok: false, reason: "aoe-radius-out-of-bounds" };
+  }
+
+  const actorRec = casterActor as {
+    items?: Iterable<{
+      id?: string;
+      _id?: string;
+      type?: string;
+      name?: string;
+      casterLevel?: number;
+      system?: {
+        level?: number;
+        actions?: Record<string, unknown> | Array<Record<string, unknown>> | { values?: () => Iterable<Record<string, unknown>> };
+      };
+    }>;
+  } | null;
+
+  const actorItems = actorRec?.items ? Array.from(actorRec.items) : [];
+  const spellItems = actorItems.filter((i) => i?.type === "spell");
+  if (spellItems.length > 0) {
+    const matchedSpell = spellItems.find(
+      (s) =>
+        (spellReplay.spellId && (s.id === spellReplay.spellId || s._id === spellReplay.spellId))
+        || (s.name && s.name.trim().toLowerCase() === spellReplay.spellName!.trim().toLowerCase()),
+    );
+    if (!matchedSpell) {
+      return { ok: false, reason: "spell-not-owned-by-caster" };
+    }
+    const actionsRaw = matchedSpell.system?.actions;
+    const firstAction = (actionsRaw
+      ? (typeof (actionsRaw as { values?: () => Iterable<unknown> }).values === "function"
+          ? Array.from((actionsRaw as { values: () => Iterable<Record<string, unknown>> }).values())[0]
+          : (Array.isArray(actionsRaw) ? actionsRaw[0] : Object.values(actionsRaw)[0]))
+      : undefined) as {
+      range?: { units?: string; value?: string | number };
+      areaTemplate?: { size?: string | number };
+      measureTemplate?: { size?: string | number };
+    } | undefined;
+
+    // Validate template size against the spell's actual template size (allowing Widen Spell 2x)
+    const rawTplSize = Number(firstAction?.areaTemplate?.size ?? firstAction?.measureTemplate?.size);
+    if (Number.isFinite(rawTplSize) && rawTplSize > 0 && distFt > rawTplSize * 2) {
+      return { ok: false, reason: "aoe-size-exceeds-spell" };
+    }
+
+    // Validate template origin distance against spell range from caster token (allowing Enlarge Spell 2x)
+    const tokRec = casterToken as {
+      x?: number;
+      y?: number;
+      center?: { x?: number; y?: number };
+      document?: { x?: number; y?: number };
+    } | null;
+    const casterX = typeof tokRec?.center?.x === "number" ? tokRec.center.x : Number(tokRec?.x ?? tokRec?.document?.x);
+    const casterY = typeof tokRec?.center?.y === "number" ? tokRec.center.y : Number(tokRec?.y ?? tokRec?.document?.y);
+    const geomX = Number(decodedGeometry.x);
+    const geomY = Number(decodedGeometry.y);
+    if (Number.isFinite(casterX) && Number.isFinite(casterY) && Number.isFinite(geomX) && Number.isFinite(geomY)) {
+      const rangeUnits = String(firstAction?.range?.units ?? "").trim().toLowerCase();
+      const cl = Math.max(1, Math.floor(Number(matchedSpell.casterLevel ?? spellReplay.caster?.casterLevel ?? 1) || 1));
+      let maxRangeFt: number | null = null;
+      if (rangeUnits === "personal" || rangeUnits === "self" || rangeUnits === "touch") {
+        maxRangeFt = 15;
+      } else if (rangeUnits === "close") {
+        maxRangeFt = (25 + 5 * Math.floor(cl / 2)) * 2;
+      } else if (rangeUnits === "medium") {
+        maxRangeFt = (100 + 10 * cl) * 2;
+      } else if (rangeUnits === "long") {
+        maxRangeFt = (400 + 40 * cl) * 2;
+      } else if (rangeUnits === "ft") {
+        const explicitFt = Number(firstAction?.range?.value);
+        if (Number.isFinite(explicitFt) && explicitFt > 0) {
+          maxRangeFt = explicitFt * 2;
+        }
+      }
+      if (maxRangeFt !== null) {
+        const originDistFt = Math.hypot(geomX - casterX, geomY - casterY) / pxPerFt;
+        if (originDistFt > maxRangeFt + 10) {
+          return { ok: false, reason: "aoe-origin-out-of-range" };
+        }
+      }
+    }
+  }
+
+  return { ok: true };
+}
+
+function resolveCasterActorForSpellCard(
+  chatMsg: MessageLikeRecord & { speaker?: { actor?: string; token?: string; scene?: string } | null },
+  pf1Flags: Record<string, unknown>,
+  resolution: SpellCastResolution,
+  runtime: FoundryRuntimeAdapter,
+): { testUserPermission?: (user: unknown, level: number) => boolean; ownership?: Record<string, number> } | null {
+  type ActorLike = {
+    id?: string;
+    uuid?: string;
+    testUserPermission?: (user: unknown, level: number) => boolean;
+    ownership?: Record<string, number>;
+  };
+
+  // 1. Explicit casterActorUuid flag
+  const casterActorUuid = typeof pf1Flags.casterActorUuid === "string" && pf1Flags.casterActorUuid.trim()
+    ? pf1Flags.casterActorUuid.trim()
+    : null;
+  if (casterActorUuid) {
+    const fromRef = resolveTokenByRef(null, casterActorUuid, runtime)?.actor as ActorLike | undefined;
+    if (fromRef) return fromRef;
+    const lookupSync = runtime.fromUuidSync ?? (globalThis as { fromUuidSync?: (u: string) => unknown }).fromUuidSync;
+    if (typeof lookupSync === "function") {
+      const doc = lookupSync(casterActorUuid) as { actor?: ActorLike } & ActorLike | null;
+      const actor = doc?.actor ?? (doc && typeof doc === "object" ? doc : null);
+      if (actor) return actor;
+    }
+  }
+
+  // 2. resolution.caster.id (via game.actors or canvas/scene tokens)
+  const casterId = resolution.caster?.id && resolution.caster.id !== "npc-caster" && resolution.caster.id !== "caster"
+    ? resolution.caster.id
+    : null;
+  const gameActors = (runtime.game as { actors?: { get?: (id: string) => unknown } } | undefined)?.actors;
+  if (casterId) {
+    const byGameActor = gameActors?.get?.(casterId) as ActorLike | undefined;
+    if (byGameActor) return byGameActor;
+    const placeables = runtime.canvas?.tokens?.placeables ?? [];
+    for (const tok of placeables) {
+      const a = tok?.actor as ActorLike | undefined;
+      if (a && (a.id === casterId || tok.id === casterId)) return a;
+    }
+  }
+
+  // 3. chatMsg.speaker.actor / chatMsg.speaker.token
+  const speaker = chatMsg.speaker;
+  if (speaker?.actor) {
+    const bySpeakerActor = gameActors?.get?.(speaker.actor) as ActorLike | undefined;
+    if (bySpeakerActor) return bySpeakerActor;
+    const placeables = runtime.canvas?.tokens?.placeables ?? [];
+    for (const tok of placeables) {
+      const a = tok?.actor as ActorLike | undefined;
+      if (a && a.id === speaker.actor) return a;
+    }
+  }
+  if (speaker?.token) {
+    const bySpeakerTok = resolveTokenByRef(speaker.token, null, runtime)?.actor as ActorLike | undefined;
+    if (bySpeakerTok) return bySpeakerTok;
+  }
+
+  return null;
 }
 
 function findTokenOnScene(
@@ -488,9 +680,23 @@ export async function handleSpellAoECaptureSocketMessage(
       return false;
     }
 
+    // SECURITY (#56.W16.1): Validate AoE capture spellReplay & range against the caster actor on the GM,
+    // and derive gmPrivacyMode strictly from world settings whenever sender is not a GM!
+    const replayValidation = validateAoECaptureReplayAgainstCaster(
+      casterLookup.token,
+      casterLookup.actor,
+      msg.spellReplay,
+      decodedGeometry,
+    );
+    if (!replayValidation.ok) {
+      sendReply({ ok: false, reason: replayValidation.reason });
+      return false;
+    }
+
+    const authoritativePrivacy = resolveAuthoritativeSpellPrivacyMode(senderId, msg.gmPrivacyMode, runtime);
     const resolution = resolveSpellReplayFromMessage(
       {
-        gmPrivacyMode: msg.gmPrivacyMode !== false,
+        gmPrivacyMode: authoritativePrivacy,
         spellReplay: msg.spellReplay,
       },
       runtime,
@@ -575,13 +781,14 @@ export function clearPrePublicationCapturesForTests(): void {
 }
 
 async function persistUpdatedSpellCard(
-  message: MessageLikeRecord,
+  message: MessageLikeRecord & { author?: { id?: string } | string | null; user?: string | null },
   resolution: SpellCastResolution,
   runtime: FoundryRuntimeAdapter,
 ): Promise<boolean> {
   const msgId = typeof message.id === "string" && message.id.length > 0 ? message.id : null;
   const pf1Flags = message.flags?.["pf1-next"] ?? {};
-  const gmPrivacyMode = pf1Flags.gmPrivacyMode !== false;
+  const authorId = typeof message.author === "string" ? message.author : (message.author?.id ?? message.user ?? null);
+  const gmPrivacyMode = resolveAuthoritativeSpellPrivacyMode(authorId, pf1Flags.gmPrivacyMode, runtime);
 
   const renderTemplate =
     runtime.foundry?.applications?.handlebars?.renderTemplate
@@ -599,6 +806,10 @@ async function persistUpdatedSpellCard(
   const publicHtml = await renderTemplate(SPELL_NEXT_CARD_TEMPLATE, publicVm as unknown as Record<string, unknown>);
   const sessionId = runtime.game?.user?.isGM ? getLocalGmSessionId(runtime) : null;
   const updatePayload: Record<string, unknown> = { content: publicHtml };
+  if (gmPrivacyMode && pf1Flags.gmPrivacyMode === false) {
+    // Overwrite forged client `gmPrivacyMode: false` on public message flags!
+    updatePayload["flags.pf1-next.gmPrivacyMode"] = true;
+  }
   if (!gmPrivacyMode) {
     updatePayload["flags.pf1-next.resolution"] = sanitizePublicSpellResolution(resolution);
   }
@@ -609,6 +820,9 @@ async function persistUpdatedSpellCard(
     await message.update(updatePayload);
   } catch {
     return false;
+  }
+  if (gmPrivacyMode && message.flags?.["pf1-next"] && message.flags["pf1-next"].gmPrivacyMode === false) {
+    message.flags["pf1-next"].gmPrivacyMode = true;
   }
   if (sessionId && message.flags?.["pf1-next"] && !message.flags["pf1-next"].authoringGmSessionId) {
     message.flags["pf1-next"].authoringGmSessionId = sessionId;
@@ -686,7 +900,11 @@ export async function captureGmSpellSnapshotOnCreate(
         }
         resolution = bound.resolution;
       } else {
-        resolution = resolveSpellReplayFromMessage(pf1Flags, runtime);
+        const authoritativePrivacy = resolveAuthoritativeSpellPrivacyMode(authorId, pf1Flags.gmPrivacyMode, runtime);
+        resolution = resolveSpellReplayFromMessage(
+          { ...pf1Flags, gmPrivacyMode: authoritativePrivacy },
+          runtime,
+        );
       }
       if (!resolution || isParentMessageDeleted(messageId)) {
         return false;
@@ -1148,20 +1366,25 @@ export async function handleSpellSrSocketMessage(
         return false;
       }
 
-      // Resolve stored row's actor strictly by canonical reference and verify live OWNER permission (L7.1)
-      const target = resolveTokenByRef(pendingRow.targetId, pendingRow.targetUuid ?? null, runtime);
-      const resolvedTokId = (target?.token as { id?: string; document?: { id?: string } } | undefined)?.id
-        ?? (target?.token as { document?: { id?: string } } | undefined)?.document?.id
-        ?? null;
-      const actor = target?.actor as {
-        testUserPermission?: (user: unknown, level: number) => boolean;
-      } | undefined;
-      if (
-        !actor
-        || (resolvedTokId && resolvedTokId !== pendingRow.targetId)
-        || (!senderIsGm && actor.testUserPermission?.(sender, ownerLevel) !== true)
-      ) {
-        return false;
+      // SECURITY (#56.W16.4 & Wave 9 #4): Verify sender owns the CASTER actor (NOT the target actor!)
+      // CRB p. 214: the caster rolls `1d20 + CL + SP >= SR`; a PC Wizard must be allowed to roll SR
+      // against an unowned hostile Drow, and a PC target must NOT be allowed to trigger an NPC caster's SR!
+      if (!senderIsGm) {
+        const casterActor = resolveCasterActorForSpellCard(
+          chatMsg as MessageLikeRecord & { speaker?: { actor?: string; token?: string; scene?: string } | null },
+          pf1Flags,
+          resolution,
+          runtime,
+        );
+        const ownsCaster = Boolean(
+          casterActor
+          && (typeof casterActor.testUserPermission === "function"
+            ? casterActor.testUserPermission(sender, ownerLevel) === true
+            : Number(casterActor.ownership?.[senderId] ?? 0) >= ownerLevel),
+        );
+        if (!ownsCaster) {
+          return false;
+        }
       }
 
       const nat = await rollD20Natural(runtime);
@@ -1806,23 +2029,111 @@ export async function handlePF1NextSpellOrEnricherAction(
       notify?.warn?.("Select the caster's token before rolling Concentration.");
       return { applied: false, count: 0 };
     }
-    const spellLevel = Number((msgFlags?.spellReplay as SpellReplayPayload | undefined)?.spellLevel ?? 1);
-    const dc = payload.dc ?? computeConcentrationDC({ situation, spellLevel }).dc;
+    const spellReplay = msgFlags?.spellReplay as SpellReplayPayload | undefined;
+    const spellLevel = Number(spellReplay?.spellLevel ?? 1);
+    const isSpellLike = Boolean(spellReplay?.isSpellLike);
+    const hasThoughtComponent = !isSpellLike && Boolean(payload.hasThoughtComponent ?? spellReplay?.hasThoughtComponent);
+    const centeredSelf = Boolean(payload.centeredSelf);
+    const dcResult = computeConcentrationDC({
+      situation,
+      spellLevel,
+      ...(typeof payload.damageTaken === "number" && Number.isFinite(payload.damageTaken)
+        ? { damageTaken: payload.damageTaken }
+        : {}),
+      ...(typeof payload.enemyCmb === "number" && Number.isFinite(payload.enemyCmb)
+        ? { enemyCmb: payload.enemyCmb }
+        : {}),
+      ...(typeof payload.distractingSpellDc === "number" && Number.isFinite(payload.distractingSpellDc)
+        ? { distractingSpellDc: payload.distractingSpellDc }
+        : {}),
+      hasThoughtComponent,
+      centeredSelf,
+    });
+    const dc = typeof payload.dc === "number" && Number.isFinite(payload.dc) ? payload.dc : dcResult.dc;
     const nat = await rollD20Natural(runtime);
     const actorRec = actor as {
-      items?: Iterable<{ name?: string; type?: string; system?: { disabled?: boolean; concentration?: { total?: number }; cl?: { total?: number } } }>;
-      system?: { attributes?: { spells?: { spellbooks?: Record<string, { concentration?: { total?: number } }> } } };
+      items?: Iterable<{
+        id?: string;
+        _id?: string;
+        name?: string;
+        type?: string;
+        system?: {
+          identifier?: string;
+          tag?: string;
+          ability?: string;
+          disabled?: boolean;
+          concentration?: { total?: number };
+          cl?: { total?: number };
+        };
+      }>;
+      system?: {
+        abilities?: Record<string, { mod?: number }>;
+        attributes?: {
+          hd?: { total?: number };
+          spells?: {
+            spellbooks?: Record<string, {
+              ability?: string;
+              cl?: { total?: number };
+              concentration?: { total?: number };
+            }>;
+          };
+        };
+        details?: { level?: { value?: number }; hd?: { total?: number } };
+      };
     };
     const actorItems = Array.from(actorRec.items ?? []);
-    const spellcastingItemConc = actorItems
-      .find((i) => i?.type === "spellcasting" && typeof i.system?.concentration?.total === "number")
-      ?.system?.concentration?.total;
+    const targetProfileId = String(payload.profileId ?? spellReplay?.profileId ?? "").trim();
+    const spellcastingItems = actorItems.filter((i) => i?.type === "spellcasting");
+    const matchedProfileItem = targetProfileId
+      ? spellcastingItems.find(
+          (i) => i.id === targetProfileId || i._id === targetProfileId || i.system?.identifier === targetProfileId || i.system?.tag === targetProfileId,
+        )
+      : spellcastingItems[0];
     const spellbooks = actorRec.system?.attributes?.spells?.spellbooks;
-    const legacyConc = spellbooks?.primary?.concentration?.total
-      ?? (spellbooks ? Object.values(spellbooks).find((b) => typeof b?.concentration?.total === "number")?.concentration?.total : undefined);
+    const matchedLegacyBook = targetProfileId && spellbooks?.[targetProfileId]
+      ? spellbooks[targetProfileId]
+      : (spellbooks?.primary ?? (spellbooks ? Object.values(spellbooks)[0] : undefined));
+
+    // Look up exact profileId concentration.total first, falling back to CL + castingAbilityMod (CL + Cha for SLAs)
+    const explicitConc =
+      (typeof matchedProfileItem?.system?.concentration?.total === "number" && Number.isFinite(matchedProfileItem.system.concentration.total)
+        ? matchedProfileItem.system.concentration.total
+        : undefined)
+      ?? (typeof matchedLegacyBook?.concentration?.total === "number" && Number.isFinite(matchedLegacyBook.concentration.total)
+        ? matchedLegacyBook.concentration.total
+        : undefined);
+
+    let baseConcBonus: number;
+    if (explicitConc !== undefined) {
+      baseConcBonus = Math.trunc(explicitConc);
+    } else {
+      const ablKey = String(
+        matchedProfileItem?.system?.ability
+        ?? matchedLegacyBook?.ability
+        ?? (isSpellLike ? "cha" : "int"),
+      ).toLowerCase();
+      const ablMod = Math.trunc(Number(actorRec.system?.abilities?.[ablKey]?.mod ?? 0) || 0);
+      const fallbackCl = Number(
+        matchedProfileItem?.system?.cl?.total
+        ?? matchedLegacyBook?.cl?.total
+        ?? spellReplay?.caster?.casterLevel
+        ?? (isSpellLike
+          ? (actorRec.system?.attributes?.hd?.total ?? actorRec.system?.details?.hd?.total ?? actorRec.system?.details?.level?.value)
+          : actorRec.system?.details?.level?.value)
+        ?? 1,
+      );
+      baseConcBonus = (Number.isFinite(fallbackCl) ? Math.max(0, Math.trunc(fallbackCl)) : 1) + ablMod;
+    }
+
+    // Restrict Combat Casting lookup strictly to active feat/feature items!
     const hasCombatCasting = (situation === "defensive" || situation === "grappled")
-      && actorItems.some((i) => i?.system?.disabled !== true && /^combat\s+casting$/i.test(String(i?.name ?? "").trim()));
-    const concBonus = Math.trunc(Number(spellcastingItemConc ?? legacyConc ?? 0) || 0) + (hasCombatCasting ? 4 : 0);
+      && actorItems.some((i) => {
+        const t = String(i?.type ?? "").toLowerCase();
+        return (t === "feat" || t === "feature")
+          && i?.system?.disabled !== true
+          && /^combat\s+casting$/i.test(String(i?.name ?? "").trim());
+      });
+    const concBonus = baseConcBonus + (hasCombatCasting ? 4 : 0);
     const total = nat + concBonus;
     const passed = total >= dc;
     const ccNote = hasCombatCasting ? " [Combat Casting +4]" : "";

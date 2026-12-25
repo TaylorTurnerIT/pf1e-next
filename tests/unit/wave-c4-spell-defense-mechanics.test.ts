@@ -234,19 +234,20 @@ describe("Wave C4 Part 1: Concealment & Miss Chance (CRB p. 197)", () => {
       }).effectiveMissChance,
     ).toBe(50);
 
-    // Blink ethereal miss chance combines independently with concealment (Blur 20% + Blink 50% = 60%, Displacement 50% + Blink 50% = 75%).
+    // Blink visual concealment overlaps with Blur/Displacement via max-wins, while Blink's 20% ethereal
+    // phase miss chance combines independently (CRB p. 249): Blur 20% + Blink = 50%, Displacement 50% + Blink = 60%!
     expect(
       evaluateConcealmentMissChance({
         sources: [{ kind: "blur" }, { kind: "blink" }],
         attackMode: "melee",
       }).effectiveMissChance,
-    ).toBe(60);
+    ).toBe(50);
     expect(
       evaluateConcealmentMissChance({
         sources: [{ kind: "displacement" }, { kind: "blink" }],
         attackMode: "melee",
       }).effectiveMissChance,
-    ).toBe(75);
+    ).toBe(60);
 
     // Force + see invisible or ethereal drops Blink to 0%.
     expect(
@@ -511,14 +512,15 @@ describe("Wave C4 Part 1: Protective Buff Immunities & Non-Stacking", () => {
     });
     expect(res.deathWard).toEqual({
       active: true,
-      blocksDeathEffects: true,
+      blocksDeathEffects: false,
       blocksEnergyDrain: true,
       blocksNegativeEnergy: true,
-      moraleBonusVsNegativeEnergy: 4,
+      moraleBonusVsDeathEffects: 4,
+      moraleBonusVsNegativeEnergy: 0,
     });
     expect(res.mindBlank).toEqual({
       active: true,
-      blocksMindAffecting: true,
+      blocksMindAffecting: false,
       blocksInfoDivination: true,
       resistanceBonusVsMindAffecting: 8,
       effectiveResistanceBonusVsMindAffecting: 8,
@@ -750,7 +752,8 @@ describe("Wave C4 Part 1: Persistent Terrain & Hazard AoEs", () => {
       saveRollTotal: 14,
     });
     expect(slipped.acrobaticsDc).toBe(10);
-    expect(slipped.difficultTerrain).toBe(true);
+    expect(slipped.difficultTerrain).toBe(false);
+    expect(slipped.halfSpeedMovement).toBe(true);
     expect(slipped.saved).toBe(false);
     expect(slipped.appliesConditions).toEqual(["prone"]);
 
@@ -773,7 +776,7 @@ describe("Wave C4 Part 1: Persistent Terrain & Hazard AoEs", () => {
       fireApplied: true,
       rng: createSequenceRng([3, 4]),
     });
-    expect(trapped.appliesConditions).toEqual(["entangled", "grappled"]);
+    expect(trapped.appliesConditions).toEqual(["grappled"]);
     expect(trapped.fireClearsSquare).toBe(true);
     expect(trapped.damageFormula).toBe("2d4");
     expect(trapped.damageTotal).toBe(7);
@@ -830,16 +833,16 @@ describe("Wave C4 Part 1: Persistent Terrain & Hazard AoEs", () => {
     expect(lowHd.autoSlay).toBe(true);
     expect(lowHd.slain).toBe(true);
 
-    // Death Ward blocks <= 3 HD auto-slay.
+    // CRB p. 256: Cloudkill is [poison] (NOT [death]), so Death Ward does NOT block <= 3 HD auto-slay!
     const lowHdDw = evaluateSpellHazardZone({
       kind: "cloudkill",
       targetHd: 3,
       saveDc: 18,
       targetDeathWard: true,
     });
-    expect(lowHdDw.autoSlay).toBe(false);
-    expect(lowHdDw.slain).toBe(false);
-    expect(lowHdDw.deathEffectBlockedByDeathWard).toBe(true);
+    expect(lowHdDw.autoSlay).toBe(true);
+    expect(lowHdDw.slain).toBe(true);
+    expect(lowHdDw.deathEffectBlockedByDeathWard).toBe(false);
 
     // 4-6 HD: save or slay; 1d4 Con on success.
     const midHdFail = evaluateSpellHazardZone({
@@ -929,20 +932,21 @@ describe("Wave C4 Part 1: Persistent Terrain & Hazard AoEs", () => {
     expect(throughUndead.damageTotal).toBe(60); // (4 + 6 + 20) * 2
   });
 
-  it("evaluates wall-of-force HP, damage immunity, and exact counter list", () => {
+  it("evaluates wall-of-force HP, Hardness 30 damage subtraction, and exact counter list (CRB p. 367)", () => {
     const intact = evaluateSpellHazardZone({
       kind: "wall-of-force",
       casterLevel: 9,
-      incomingDamage: 999,
+      incomingDamage: 50,
       wallOfForceCounter: "meteor-swarm",
     });
+    expect(intact.hardness).toBe(30);
     expect(intact.wallHp).toBe(180);
-    expect(intact.wallHpRemaining).toBe(180);
+    expect(intact.damageTotal).toBe(20); // 50 - 30 Hardness
+    expect(intact.wallHpRemaining).toBe(160);
     expect(intact.wallDestroyed).toBe(false);
-    expect(intact.damageTotal).toBe(0);
     expect(intact.blocksLineOfEffect).toBe(true);
     expect(intact.blocksSpells).toBe(true);
-    expect(intact.immuneToPhysicalAndEnergy).toBe(true);
+    expect(intact.immuneToPhysicalAndEnergy).toBe(false);
     expect(intact.validCounters).toEqual(WALL_OF_FORCE_COUNTERS);
 
     for (const counter of WALL_OF_FORCE_COUNTERS) {

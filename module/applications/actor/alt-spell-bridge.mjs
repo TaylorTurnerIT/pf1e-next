@@ -36,9 +36,13 @@ import {
   getPublicTokenNameForPlayers,
 } from "../../combat-next/target-defense-adapter.ts";
 import {
+  METAMAGIC_ADJUSTMENTS,
   ROD_MAX_SPELL_LEVEL,
+  checkSpellPerfectionPrerequisites,
   classifyMetamagicRodItem,
   matchesMetamagicRodName,
+  normalizeMetamagicKey as canonicalMetamagicKey,
+  resolveMetamagic,
 } from "../../engine/metamagic-resolver.ts";
 import { getActorLockKey, withActorLock } from "../../ux-next/actor-lock.ts";
 import {
@@ -281,6 +285,210 @@ export function classifySpellProfile(spell, actor) {
   };
 }
 
+/**
+ * Canonical PF1e SLA frequency bucket classifier (CRB p. 221; `ability_types.py`).
+ * Distinguishes `constant`, `at-will`, `per-day`, `per-week`, `per-month`, and `per-year`
+ * SLAs so limited-use 0-level SLAs are NEVER treated as infinite At-Will and weekly/yearly
+ * SLAs are never recharged on daily rest.
+ *
+ * @param spell
+ * @param isSpellLike
+ */
+export function classifySlaFrequency(spell, isSpellLike = false) {
+  const rawFlag = String(spell?.flags?.["pf1-next"]?.slaFrequency ?? "").trim().toLowerCase();
+  const rawPer = String(spell?.system?.uses?.per ?? "").trim().toLowerCase();
+  const rawVal = spell?.system?.uses?.value;
+  const rawMax = spell?.system?.uses?.max;
+  const usesValue = typeof rawVal === "number" && Number.isFinite(rawVal) ? Math.max(0, Math.floor(rawVal)) : null;
+  const usesMax = typeof rawMax === "number" && Number.isFinite(rawMax) ? Math.max(0, Math.floor(rawMax)) : null;
+  const atWillFlag = spell?.system?.atWill;
+
+  const normalizeBucket = (token) => {
+    const clean = String(token ?? "").trim().toLowerCase().replaceAll(/[\s_]+/g, "-");
+    if (!clean) return null;
+    if (clean === "constant" || clean === "const") return "constant";
+    if (clean === "at-will" || clean === "atwill" || clean === "unlimited") return "at-will";
+    if (clean === "day" || clean === "daily" || clean === "per-day" || clean === "charges") return "per-day";
+    if (clean === "week" || clean === "weekly" || clean === "per-week") return "per-week";
+    if (clean === "month" || clean === "monthly" || clean === "per-month") return "per-month";
+    if (clean === "year" || clean === "yearly" || clean === "per-year") return "per-year";
+    return null;
+  };
+
+  let bucket = normalizeBucket(rawFlag) ?? normalizeBucket(rawPer);
+  if (!bucket && isSpellLike) {
+    if (atWillFlag === true && !(usesMax !== null && usesMax > 0)) {
+      bucket = "at-will";
+    }
+    else if (usesMax !== null && usesMax > 0) {
+      bucket = "per-day";
+    }
+  }
+
+  const unlimited = bucket === "constant" || bucket === "at-will";
+  const resetsOnDailyRest = bucket === "per-day";
+  return {
+    bucket,
+    unlimited,
+    usesValue,
+    usesMax,
+    resetsOnDailyRest,
+  };
+}
+
+function normalizeSpellNameExact(raw) {
+  return String(raw ?? "").trim().toLowerCase().replaceAll(/\s+/g, " ");
+}
+
+function extractActorOwnedMetamagicFeats(actor) {
+  const out = [];
+  const seen = new Set();
+  for (const item of Array.from(actor?.items ?? [])) {
+    if (!item || typeof item !== "object") continue;
+    if (String(item.type ?? "").toLowerCase() !== "feat") continue;
+    if (item.system?.disabled === true || item.isActive === false) continue;
+    const key = canonicalMetamagicKey(String(item.name ?? ""));
+    if (key && key in METAMAGIC_ADJUSTMENTS && !seen.has(key)) {
+      seen.add(key);
+      out.push(key);
+    }
+  }
+  return out;
+}
+
+function extractActorOwnedRods(actor) {
+  const out = [];
+  for (const item of Array.from(actor?.items ?? [])) {
+    if (!item || typeof item !== "object") continue;
+    const itemType = String(item.type ?? "").toLowerCase();
+    if (itemType && !["equipment", "loot", "consumable", "weapon"].includes(itemType)) continue;
+    if (item.system?.disabled === true || item.isActive === false) continue;
+    const classified = classifyMetamagicRodItem(String(item.name ?? ""));
+    if (!classified.isRod || !classified.metamagicKey) continue;
+    const rawUses = item.system?.uses?.value ?? item.system?.uses?.max;
+    const chargesRemaining = typeof rawUses === "number" && Number.isFinite(rawUses)
+      ? Math.max(0, Math.floor(rawUses))
+      : 3;
+    out.push({
+      id: String(item.id ?? item._id ?? ""),
+      name: String(item.name ?? ""),
+      metamagic: classified.metamagicKey,
+      tier: classified.tier,
+      chargesRemaining,
+    });
+  }
+  return out;
+}
+
+function actorHasExactSpellMetamagicTrait(actor, spellName, traitPattern) {
+  const targetSpell = normalizeSpellNameExact(spellName);
+  if (!targetSpell) return false;
+  for (const item of Array.from(actor?.items ?? [])) {
+    if (!item || typeof item !== "object") continue;
+    const itemType = String(item.type ?? "").toLowerCase();
+    if (itemType !== "feat" && itemType !== "trait") continue;
+    if (item.system?.disabled === true || item.isActive === false) continue;
+    const name = String(item.name ?? "").trim();
+    if (!traitPattern.test(name)) continue;
+    const flagSpell = item.flags?.["pf1-next"]?.choices?.spell ?? item.flags?.["pf1-next"]?.spellName;
+    if (typeof flagSpell === "string" && normalizeSpellNameExact(flagSpell) === targetSpell) {
+      return true;
+    }
+    const paren = /\(([^)]+)\)/.exec(name);
+    if (paren && normalizeSpellNameExact(paren[1]) === targetSpell) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function extractActorSpellPerfection(actor, spellName) {
+  const targetSpell = normalizeSpellNameExact(spellName);
+  if (!targetSpell) return null;
+  const ownedMetamagicFeats = extractActorOwnedMetamagicFeats(actor);
+  const rawSpellcraft = actor?.system?.skills?.spl?.rank
+    ?? actor?.system?.skills?.spellcraft?.rank
+    ?? 0;
+  const spellcraftRanks = Number.isFinite(Number(rawSpellcraft)) ? Math.max(0, Math.floor(Number(rawSpellcraft))) : 0;
+
+  for (const item of Array.from(actor?.items ?? [])) {
+    if (!item || typeof item !== "object") continue;
+    if (String(item.type ?? "").toLowerCase() !== "feat") continue;
+    if (item.system?.disabled === true || item.isActive === false) continue;
+    const name = String(item.name ?? "").trim();
+    if (!/^spell\s+perfection\b/i.test(name)) continue;
+    const flagSpell = item.flags?.["pf1-next"]?.spellPerfectionSpell
+      ?? item.flags?.["pf1-next"]?.choices?.spell;
+    const paren = /\(([^)]+)\)/.exec(name);
+    const boundSpell = String(flagSpell ?? paren?.[1] ?? "").trim();
+    if (!boundSpell) continue;
+    if (normalizeSpellNameExact(boundSpell) !== targetSpell) continue;
+    const prereq = checkSpellPerfectionPrerequisites({ spellcraftRanks, ownedMetamagicFeats });
+    return {
+      spellName: boundSpell,
+      spellcraftRanks,
+      ownedMetamagicFeats,
+      eligible: prereq.eligible,
+    };
+  }
+  return null;
+}
+
+function computeMaxCastableSpellLevel(spellbookInfo) {
+  let maxLvl = -1;
+  const profileLevels = spellbookInfo?.profileItem?.system?.levels;
+  if (profileLevels && typeof profileLevels === "object") {
+    for (const [k, v] of Object.entries(profileLevels)) {
+      const lvl = Number.parseInt(k, 10);
+      if (!Number.isInteger(lvl) || lvl < 0 || lvl > 9) continue;
+      const cap = Number(v?.max ?? v?.base ?? v?.value ?? 0);
+      if (Number.isFinite(cap) && cap > 0 && lvl > maxLvl) maxLvl = lvl;
+    }
+  }
+  const legacySpells = spellbookInfo?.legacyBook?.spells;
+  if (legacySpells && typeof legacySpells === "object") {
+    for (const [k, v] of Object.entries(legacySpells)) {
+      const m = /^(?:spell)?(\d)$/.exec(k);
+      if (!m) continue;
+      const lvl = Number.parseInt(m[1], 10);
+      const cap = Number(v?.max ?? v?.base ?? v?.value ?? 0);
+      if (Number.isFinite(cap) && cap > 0 && lvl > maxLvl) maxLvl = lvl;
+    }
+  }
+  return maxLvl >= 0 ? maxLvl : null;
+}
+
+function hasConfiguredSpellSlotLevels(spellbookInfo) {
+  const profileLevels = spellbookInfo?.profileItem?.system?.levels;
+  if (profileLevels && typeof profileLevels === "object" && Object.keys(profileLevels).length > 0) {
+    return true;
+  }
+  const legacySpells = spellbookInfo?.legacyBook?.spells;
+  if (legacySpells && typeof legacySpells === "object" && Object.keys(legacySpells).length > 0) {
+    return true;
+  }
+  return false;
+}
+
+function mapActionToBaseCastingTime(action, spell) {
+  const rawType = String(
+    action?.activation?.type
+    ?? spell?.system?.activation?.type
+    ?? "standard",
+  ).trim().toLowerCase();
+  if (rawType === "swift") return "swift";
+  if (rawType === "immediate") return "immediate";
+  if (rawType === "standard" || rawType === "") return "standard";
+  const cost = Number(action?.activation?.cost ?? spell?.system?.activation?.cost ?? 1);
+  if (rawType === "full" || rawType === "full-round" || rawType === "round") {
+    return Number.isFinite(cost) && cost > 1 ? "longer" : "full-round";
+  }
+  if (rawType === "minute" || rawType === "hour" || rawType === "day" || rawType === "special" || rawType === "longer") {
+    return "longer";
+  }
+  return "standard";
+}
+
 function resolveSpellbookInfo(actor, spell) {
   const classification = classifySpellProfile(spell, actor);
   const bookId = classification.profileId || String(spell?.system?.profile ?? "primary");
@@ -297,23 +505,28 @@ function resolveSpellbookInfo(actor, spell) {
     matchingProfileItem?.system?.spellPoints?.enabled
     ?? legacyBook?.spellPoints?.enabled,
   );
-  const abilityKey = String(
-    matchingProfileItem?.system?.ability
-    ?? legacyBook?.ability
-    ?? "int",
-  ).toLowerCase();
+  // CRB p. 221: Unspecified SLA save DC ability defaults to Charisma (`"cha"`), not Intelligence.
+  const defaultAbility = classification.isSpellLike ? "cha" : "int";
+  const rawProfileAbility = String(matchingProfileItem?.system?.ability ?? "").trim();
+  const rawLegacyAbility = String(legacyBook?.ability ?? "").trim();
+  const abilityKey = (rawProfileAbility || rawLegacyAbility || defaultAbility).toLowerCase();
   const castingStatMod = Math.trunc(Number(actor?.system?.abilities?.[abilityKey]?.mod ?? 0) || 0);
   const rawAbilityTotal = actor?.system?.abilities?.[abilityKey]?.total;
   const castingAbilityTotal = typeof rawAbilityTotal === "number" && Number.isFinite(rawAbilityTotal)
     ? rawAbilityTotal
     : null;
+  // CRB p. 221: Unspecified SLA caster level defaults to monster Hit Dice (`hd.total`), not `details.level.value`.
+  const slaHdFallback = actor?.system?.attributes?.hd?.total
+    ?? actor?.system?.details?.hd?.total
+    ?? actor?.system?.details?.level?.value
+    ?? 1;
   const casterLevel = Math.max(
     1,
     Math.floor(Number(
       spell?.casterLevel
       ?? matchingProfileItem?.system?.cl?.total
       ?? legacyBook?.cl?.total
-      ?? actor?.system?.details?.level?.value
+      ?? (classification.isSpellLike ? slaHdFallback : actor?.system?.details?.level?.value)
       ?? 1,
     ) || 1),
   );
@@ -321,23 +534,73 @@ function resolveSpellbookInfo(actor, spell) {
   const kind = classification.kind
     || String(legacyBook?.kind ?? legacyBook?.spellcastingType ?? "").trim().toLowerCase()
     || "arcane";
-  const asfEnabled = matchingProfileItem?.system?.asf?.enabled ?? legacyBook?.arcaneSpellFailure ?? (kind === "arcane");
+  const asfEnabled = !classification.isSpellLike
+    && (matchingProfileItem?.system?.asf?.enabled ?? legacyBook?.arcaneSpellFailure ?? (kind === "arcane"));
   const rawAsfTotal = asfEnabled
     ? Number(matchingProfileItem?.system?.asf?.total ?? actor?.system?.asf?.total ?? actor?.system?.asf?.base ?? 0)
     : 0;
   const asfTotal = Number.isFinite(rawAsfTotal) && rawAsfTotal > 0 ? Math.min(100, Math.trunc(rawAsfTotal)) : 0;
 
-  // Detect Spell Penetration / Greater Spell Penetration / Elven Magic bonuses if not already folded in
-  let spellPenetrationBonus = Math.trunc(Number(legacyBook?.cl?.spellPenetration ?? 0) || 0);
-  if (spellPenetrationBonus === 0) {
-    const items = Array.from(actor?.items ?? []);
-    const hasSp = items.some((i) => i?.system?.disabled !== true && /^spell\s+penetration$/i.test(String(i?.name ?? "").trim()));
-    const hasGsp = items.some((i) => i?.system?.disabled !== true && /^greater\s+spell\s+penetration$/i.test(String(i?.name ?? "").trim()));
-    const hasElvenMagic = items.some((i) => i?.system?.disabled !== true && /\belven\s+magic\b/i.test(String(i?.name ?? "").trim()));
-    if (hasSp) spellPenetrationBonus += 2;
-    if (hasGsp) spellPenetrationBonus += 2;
-    if (hasElvenMagic) spellPenetrationBonus += 2;
+  // Spell Penetration / Greater Spell Penetration / Elven Magic / Spell Perfection 2x (APG p. 170):
+  // Read v12 profileItem FIRST, filter items strictly by item.type, sum distinct sources cleanly,
+  // and double FEAT bonuses ONLY under Spell Perfection (NEVER racial Elven Magic!).
+  const profileSpRaw = matchingProfileItem?.system?.cl?.spellPenetration
+    ?? legacyBook?.cl?.spellPenetration
+    ?? 0;
+  const baseProfileSp = Math.trunc(Number(profileSpRaw) || 0);
+  const spAlreadyFolded = matchingProfileItem?.flags?.["pf1-next"]?.spIncludesFeats === true;
+  const spellPerfection = extractActorSpellPerfection(actor, spell?.name ?? "");
+  const spellPerfectionActive = Boolean(spellPerfection?.eligible);
+
+  let featSpBonus = 0;
+  let racialSpBonus = 0;
+  let itemSpBonus = 0;
+  const items = Array.from(actor?.items ?? []);
+  let hasSp = false;
+  let hasGsp = false;
+  let hasElvenMagic = false;
+  let hasArchmagiRobe = false;
+
+  for (const item of items) {
+    if (!item || typeof item !== "object") continue;
+    if (item.system?.disabled === true || item.isActive === false) continue;
+    const itemType = String(item.type ?? "").toLowerCase();
+    const subType = String(item.system?.subType ?? "").toLowerCase();
+    const itemName = String(item.name ?? "").trim();
+
+    if (itemType === "feat" && subType !== "racial" && subType !== "trait") {
+      if (!hasSp && /^spell\s+penetration$/i.test(itemName)) {
+        hasSp = true;
+        featSpBonus += 2;
+      }
+      else if (!hasGsp && /^greater\s+spell\s+penetration$/i.test(itemName)) {
+        hasGsp = true;
+        featSpBonus += 2;
+      }
+    }
+    if (
+      !hasElvenMagic
+      && (itemType === "race" || itemType === "trait" || (itemType === "feat" && (subType === "racial" || subType === "trait" || subType === "")))
+      && /\belven\s+magic\b/i.test(itemName)
+    ) {
+      hasElvenMagic = true;
+      racialSpBonus += 2;
+    }
+    if (
+      !hasArchmagiRobe
+      && itemType === "equipment"
+      && item.system?.equipped !== false
+      && /\brobe\s+of\s+the\s+archmagi\b/i.test(itemName)
+    ) {
+      hasArchmagiRobe = true;
+      itemSpBonus += 2;
+    }
   }
+
+  const effectiveFeatSp = spellPerfectionActive ? featSpBonus * 2 : featSpBonus;
+  const spellPenetrationBonus = spAlreadyFolded
+    ? baseProfileSp + (spellPerfectionActive ? featSpBonus : 0)
+    : baseProfileSp + effectiveFeatSp + racialSpBonus + itemSpBonus;
 
   return {
     bookId,
@@ -356,6 +619,8 @@ function resolveSpellbookInfo(actor, spell) {
     castingAbilityTotal,
     casterLevel,
     spellPenetrationBonus,
+    spellPerfection,
+    spellPerfectionActive,
   };
 }
 
@@ -420,8 +685,13 @@ function reduceNestedMathCalls(input) {
       return null;
     }
   };
-  for (let pass = 0; pass < 4; pass += 1) {
+  for (let pass = 0; pass < 6; pass += 1) {
     const before = out;
+    // Reduce inner plain arithmetic parenthesized groups like `(11 - 3)` -> `8` (skipping function calls)
+    out = out.replaceAll(/(?<![a-zA-Z0-9_])\(\s*([0-9+\-*/.\s]+)\s*\)/g, (m, inner) => {
+      const v = evalSimpleExpr(inner);
+      return v === null ? m : String(v);
+    });
     out = out.replaceAll(/\bfloor\s*\(\s*([^()]+)\s*\)/gi, (m, inner) => {
       const v = evalSimpleExpr(inner);
       return v === null ? m : String(Math.floor(v));
@@ -505,19 +775,95 @@ function substituteFormulaVars(formula, casterLevel, spellLevel, castingStatMod)
   return out;
 }
 
-function applyIntensifiedCapIncrease(rawFormula) {
-  let out = String(rawFormula ?? "");
-  // PF1e APG p. 163: Intensified Spell increases the maximum number of damage dice by 5 levels.
-  // Handles `(min(5, @cl))d6`, `(min(@cl, 10))d6`, `min(15, @cl)d6`, etc.
-  out = out.replaceAll(/\bmin\s*\(\s*(\d+)\s*,\s*([^()]+)\s*\)/gi, (_m, capStr, rhs) => {
-    const cap = Number.parseInt(capStr, 10);
-    return Number.isFinite(cap) ? `min(${cap + 5}, ${rhs})` : _m;
-  });
-  out = out.replaceAll(/\bmin\s*\(\s*([^(),\d][^()]*)\s*,\s*(\d+)\s*\)/gi, (_m, lhs, capStr) => {
-    const cap = Number.parseInt(capStr, 10);
-    return Number.isFinite(cap) ? `min(${lhs}, ${cap + 5})` : _m;
-  });
-  return out;
+/**
+ * Balanced-parenthesis Intensified Spell AST scaler (APG p. 163):
+ * Increases the maximum number of damage dice by +5 ONLY inside dice-count
+ * expressions directly preceding `d<sides>` (e.g. `(min(5, floor(@cl / 2)))d6`,
+ * `min(10, @cl)d6`), NEVER bumping flat non-dice bonus caps like
+ * *Cure Light Wounds* `1d8 + min(5, @cl)`.
+ *
+ * @param rawFormula
+ */
+export function applyIntensifiedCapIncrease(rawFormula) {
+  const src = String(rawFormula ?? "");
+  if (!src) return src;
+
+  const bumpMinCall = (expr) => {
+    // Parse top-level `min(argA, argB)` using balanced parentheses
+    const m = /^(\s*)min\s*\(([\s\S]*)\)(\s*)$/i.exec(expr);
+    if (!m) {
+      // Unwrap outer parentheses around `min(...)`
+      const inner = /^(\s*)\(([\s\S]*)\)(\s*)$/.exec(expr);
+      if (inner) {
+        return `${inner[1]}(${bumpMinCall(inner[2])})${inner[3]}`;
+      }
+      return expr;
+    }
+    const body = m[2];
+    let depth = 0;
+    let commaIdx = -1;
+    for (let i = 0; i < body.length; i += 1) {
+      const ch = body[i];
+      if (ch === "(") depth += 1;
+      else if (ch === ")") depth -= 1;
+      else if (ch === "," && depth === 0) {
+        commaIdx = i;
+        break;
+      }
+    }
+    if (commaIdx === -1) return expr;
+    const lhs = body.slice(0, commaIdx).trim();
+    const rhs = body.slice(commaIdx + 1).trim();
+    if (/^\d+$/.test(lhs)) {
+      const cap = Number.parseInt(lhs, 10);
+      return `${m[1]}min(${cap + 5}, ${rhs})${m[3]}`;
+    }
+    if (/^\d+$/.test(rhs)) {
+      const cap = Number.parseInt(rhs, 10);
+      return `${m[1]}min(${lhs}, ${cap + 5})${m[3]}`;
+    }
+    return expr;
+  };
+
+  // Scan every `d<sides>` token and locate its immediately preceding dice-count coefficient.
+  const diceRe = /d\d+/gi;
+  let result = "";
+  let cursor = 0;
+  let match;
+  while ((match = diceRe.exec(src)) !== null) {
+    const diceStart = match.index;
+    let coeffEnd = diceStart;
+    while (coeffEnd > cursor && /\s/.test(src[coeffEnd - 1])) coeffEnd -= 1;
+    if (coeffEnd <= cursor || src[coeffEnd - 1] !== ")") {
+      continue;
+    }
+    // Walk backward across balanced parentheses to find the start of the dice-count expression
+    let depth = 0;
+    let coeffStart = coeffEnd - 1;
+    while (coeffStart >= cursor) {
+      const ch = src[coeffStart];
+      if (ch === ")") depth += 1;
+      else if (ch === "(") {
+        depth -= 1;
+        if (depth === 0) break;
+      }
+      coeffStart -= 1;
+    }
+    if (depth !== 0) continue;
+    // Include leading `min` identifier if this was `min(...)d6` without outer parens
+    let identStart = coeffStart;
+    while (identStart > cursor && /[a-zA-Z_]/.test(src[identStart - 1])) {
+      identStart -= 1;
+    }
+    const prefixIdent = src.slice(identStart, coeffStart).toLowerCase();
+    const exprStart = prefixIdent === "min" ? identStart : coeffStart;
+    const coeffExpr = src.slice(exprStart, coeffEnd);
+    const bumped = bumpMinCall(coeffExpr);
+    result += src.slice(cursor, exprStart) + bumped;
+    cursor = coeffEnd;
+  }
+  result += src.slice(cursor);
+  return result;
 }
 
 function parseDamagePartsFromAction(action, casterLevel, spellLevel, castingStatMod, { isIntensified = false } = {}) {
@@ -572,11 +918,89 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
       ?? spell?.flags?.["pf1-next"]?.metamagicOverlay
       ?? null)
     : null;
-  const overlay = options.pf1NextMetamagic
-    ?? (storedOverlay ? { ...storedOverlay, activeRodId: null, activeRodName: null } : null);
+  let overlay = options.pf1NextMetamagic ?? null;
+  let strippedStoredRod = false;
+  if (!overlay && storedOverlay) {
+    strippedStoredRod = Boolean(storedOverlay.activeRodId || storedOverlay.activeRodName);
+    overlay = {
+      ...storedOverlay,
+      activeRodId: null,
+      activeRodName: null,
+      activeRodMetamagicKey: null,
+    };
+  }
 
   const baseSpellLevel = Math.max(0, Math.min(9, Math.floor(Number(spell?.system?.level ?? 0) || 0)));
-  const rawEffectiveSlot = overlay?.effectiveSlotLevel;
+  // Prefer `appliedMetamagicKeys` when present (otherwise `appliedMetamagic`) so paired
+  // `{ appliedMetamagic: ["Empower Spell"], appliedMetamagicKeys: ["empower spell"] }`
+  // are never concatenated into false duplicates while true duplicates inside one array ARE preserved!
+  const rawMetaKeys = Array.isArray(overlay?.appliedMetamagicKeys) && overlay.appliedMetamagicKeys.length > 0
+    ? [...overlay.appliedMetamagicKeys]
+    : (Array.isArray(overlay?.appliedMetamagic) ? [...overlay.appliedMetamagic] : []);
+  const metamagicKeys = new Set(rawMetaKeys.map(normalizeMetamagicKey).filter(Boolean));
+  const canonicalAppliedList = Array.from(
+    new Set(rawMetaKeys.map((k) => canonicalMetamagicKey(String(k ?? ""))).filter(Boolean)),
+  );
+  if (overlay?.activeRodMetamagicKey) {
+    const explicitKey = normalizeMetamagicKey(overlay.activeRodMetamagicKey);
+    if (explicitKey) metamagicKeys.add(explicitKey);
+    const canonRodKey = canonicalMetamagicKey(String(overlay.activeRodMetamagicKey));
+    if (canonRodKey && !canonicalAppliedList.includes(canonRodKey)) canonicalAppliedList.push(canonRodKey);
+  }
+  else if (overlay?.activeRodName) {
+    const classifiedRod = classifyMetamagicRodItem(String(overlay.activeRodName));
+    if (classifiedRod.isRod && classifiedRod.metamagicKey) {
+      metamagicKeys.add(normalizeMetamagicKey(classifiedRod.metamagicKey));
+      if (!canonicalAppliedList.includes(classifiedRod.metamagicKey)) {
+        canonicalAppliedList.push(classifiedRod.metamagicKey);
+      }
+    }
+    else {
+      for (const candidate of ["empower", "maximize", "persistent", "selective", "quicken", "extend", "reach", "piercing", "dazing", "rime", "intensified", "heighten", "still", "silent"]) {
+        if (matchesMetamagicRodName(String(overlay.activeRodName), candidate)) {
+          metamagicKeys.add(candidate);
+          const canon = canonicalMetamagicKey(candidate);
+          if (canon && !canonicalAppliedList.includes(canon)) canonicalAppliedList.push(canon);
+        }
+      }
+    }
+  }
+
+  // Recompute effectiveSlotLevel whenever a stored overlay stripped its Metamagic Rod
+  // so subsequent casts NEVER inherit infinite free rod slot reductions!
+  const baseCastingTime = mapActionToBaseCastingTime(action, spell);
+  let recomputedStoredSlot = null;
+  if (strippedStoredRod && canonicalAppliedList.length > 0) {
+    const ownedFeats = extractActorOwnedMetamagicFeats(actor);
+    const hasLineage = actorHasExactSpellMetamagicTrait(actor, spell?.name ?? "", /\bmagical\s+lineage\b/i);
+    const hasWayang = actorHasExactSpellMetamagicTrait(actor, spell?.name ?? "", /\bwayang\s+spellhunter\b/i);
+    const recomputed = resolveMetamagic({
+      spellName: String(spell?.name ?? "Spell"),
+      baseSpellLevel,
+      appliedMetamagic: canonicalAppliedList,
+      ...(Number.isInteger(overlay?.effectiveDcSpellLevel) && overlay.effectiveDcSpellLevel > baseSpellLevel
+        ? { heightenTargetLevel: overlay.effectiveDcSpellLevel }
+        : {}),
+      ownedMetamagicFeats: ownedFeats,
+      ownedRods: [],
+      hasMagicalLineage: hasLineage,
+      hasWayangSpellhunter: hasWayang,
+      ...(spellbook.spellPerfectionActive && spellbook.spellPerfection
+        ? { spellPerfection: spellbook.spellPerfection }
+        : {}),
+      maxCastableSpellLevel: computeMaxCastableSpellLevel(spellbook) ?? 9,
+      ...(spellbook.castingAbilityTotal !== null && !spellbook.isStatExempt
+        ? { castingAbilityScore: spellbook.castingAbilityTotal }
+        : {}),
+      isSpontaneousCaster: spellbook.isSpontaneous,
+      baseCastingTime,
+      isSpellLike: spellbook.isSpellLike,
+      isAlchemyExtract: spellbook.isAlchemyExtract,
+    });
+    recomputedStoredSlot = recomputed.effectiveSlotLevel;
+  }
+
+  const rawEffectiveSlot = recomputedStoredSlot ?? overlay?.effectiveSlotLevel;
   const rawEffectiveSlotInvalid = rawEffectiveSlot !== undefined
     && (!Number.isInteger(rawEffectiveSlot) || rawEffectiveSlot < baseSpellLevel || rawEffectiveSlot > 9);
   const effectiveSlotLevel = Number.isInteger(rawEffectiveSlot)
@@ -587,29 +1011,6 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
     : baseSpellLevel;
   const slOffset = effectiveDcSpellLevel - baseSpellLevel;
 
-  const rawMetaKeys = [
-    ...(Array.isArray(overlay?.appliedMetamagicKeys) ? overlay.appliedMetamagicKeys : []),
-    ...(Array.isArray(overlay?.appliedMetamagic) ? overlay.appliedMetamagic : []),
-  ];
-  const metamagicKeys = new Set(rawMetaKeys.map(normalizeMetamagicKey).filter(Boolean));
-  if (overlay?.activeRodMetamagicKey) {
-    const explicitKey = normalizeMetamagicKey(overlay.activeRodMetamagicKey);
-    if (explicitKey) metamagicKeys.add(explicitKey);
-  }
-  else if (overlay?.activeRodName) {
-    const classifiedRod = classifyMetamagicRodItem(String(overlay.activeRodName));
-    if (classifiedRod.isRod && classifiedRod.metamagicKey) {
-      metamagicKeys.add(normalizeMetamagicKey(classifiedRod.metamagicKey));
-    }
-    else {
-      for (const candidate of ["empower", "maximize", "persistent", "selective", "quicken", "extend", "reach", "piercing", "dazing", "rime", "intensified", "heighten", "still", "silent"]) {
-        if (matchesMetamagicRodName(String(overlay.activeRodName), candidate)) {
-          metamagicKeys.add(candidate);
-        }
-      }
-    }
-  }
-
   const isEmpowered = metamagicKeys.has("empower");
   const isMaximized = metamagicKeys.has("maximize");
   const isPersistent = metamagicKeys.has("persistent");
@@ -618,6 +1019,7 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
   const isExtended = metamagicKeys.has("extend");
   const isPiercing = metamagicKeys.has("piercing");
   const isIntensified = metamagicKeys.has("intensified");
+  const isSilent = metamagicKeys.has("silent");
 
   const activeMetaLabels = [
     ...(Array.isArray(overlay?.appliedMetamagic) ? overlay.appliedMetamagic : []),
@@ -671,6 +1073,34 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
       else if (explicitOffset >= 10) {
         dc = Math.trunc(explicitOffset) + slOffset;
       }
+    }
+    // Spell Perfection doubles Spell Focus / Greater Spell Focus DC bonuses for the perfected spell (APG p. 170)
+    if (spellbook.spellPerfectionActive && spell?.system?.school) {
+      const spellSchoolLower = String(spell.system.school).trim().toLowerCase();
+      const schoolNames = {
+        abj: "abjuration",
+        con: "conjuration",
+        div: "divination",
+        enc: "enchantment",
+        evo: "evocation",
+        ill: "illusion",
+        nec: "necromancy",
+        trs: "transmutation",
+      };
+      const fullSchool = schoolNames[spellSchoolLower] ?? spellSchoolLower;
+      let sfBonus = 0;
+      for (const item of Array.from(actor?.items ?? [])) {
+        if (!item || String(item.type ?? "").toLowerCase() !== "feat") continue;
+        if (item.system?.disabled === true || item.isActive === false) continue;
+        const n = String(item.name ?? "").trim().toLowerCase();
+        if (
+          (/^(?:greater\s+)?spell\s+focus\b/.test(n))
+          && (n.includes(fullSchool) || n.includes(spellSchoolLower))
+        ) {
+          sfBonus += 1;
+        }
+      }
+      if (sfBonus > 0) dc += sfBonus;
     }
     saveSpec = {
       type: rawSaveType,
@@ -754,7 +1184,10 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
     : null;
 
   const casterIsNpc = String(actor?.type ?? "").toLowerCase() === "npc";
-  const isAtWill = spell?.system?.atWill === true || (baseSpellLevel === 0 && spell?.system?.atWill !== false);
+  const slaFrequency = classifySlaFrequency(spell, spellbook.isSpellLike);
+  const isAtWill = spellbook.isSpellLike
+    ? (slaFrequency.bucket ? slaFrequency.unlimited : (spell?.system?.atWill === true || (baseSpellLevel === 0 && spell?.system?.atWill !== false && !(slaFrequency.usesMax > 0))))
+    : (spell?.system?.atWill === true || (baseSpellLevel === 0 && spell?.system?.atWill !== false));
 
   const descriptorSet = new Set();
   const rawDesc = spell?.system?.descriptors;
@@ -791,13 +1224,28 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
     casterIsEvil,
   };
 
-  // Detect positive/negative healing spells (`actionType === "heal"`) so Cure/Heal heal living targets and harm undead!
+  // Detect positive/negative energy polarity spells across ALL actionTypes (`heal`, `msak`, `rsak`, `spellsave`)
+  // so Cure, Heal, Inflict, Harm (minHpFloor: 1), and Disrupt Undead (damage-undead-only) resolve RAW!
   const actionType = String(action?.actionType ?? "").trim().toLowerCase();
   let energyPolarity = "none";
-  if (actionType === "heal") {
-    energyPolarity = /\b(inflict|harm|negative)\b/i.test(canonicalKey)
-      ? "harm-living-heal-undead"
-      : "heal-living-harm-undead";
+  let minHpFloor;
+  if (/\bdisrupt\s+undead\b/i.test(canonicalKey)) {
+    energyPolarity = "damage-undead-only";
+  }
+  else if (
+    /\b(?:inflict\s+(?:light|moderate|serious|critical)\s+wounds|mass\s+inflict|^harm$|^mass\s+harm$)\b/i.test(canonicalKey)
+    || (actionType === "heal" && /\b(inflict|harm|negative)\b/i.test(canonicalKey))
+  ) {
+    energyPolarity = "harm-living-heal-undead";
+    if (/^(?:mass\s+)?harm$/i.test(canonicalKey)) {
+      minHpFloor = 1;
+    }
+  }
+  else if (
+    actionType === "heal"
+    || /\b(?:cure\s+(?:light|moderate|serious|critical)\s+wounds|mass\s+cure|^heal$|^mass\s+heal$)\b/i.test(canonicalKey)
+  ) {
+    energyPolarity = "heal-living-harm-undead";
   }
 
   // Detect Area-of-Effect spells (for Swarm +50% AoE vulnerability & single-target immunity bypass)
@@ -805,9 +1253,35 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
   const isAreaEffect = Boolean(templateSpec)
     || /\b(burst|spread|cone|line|emanation|cube|cylinder|radius|area|sphere|cloud)\b/i.test(rawAreaText);
 
+  // Parse multi-ray / multi-missile `action.extraAttacks` (e.g. Scorching Ray, Magic Missile)
+  const isMagicMissile = /^magic\s+missile$/i.test(canonicalKey);
+  let extraProjectileCount = 0;
+  const extraAttacks = action?.extraAttacks;
+  if (extraAttacks && typeof extraAttacks === "object") {
+    const formulaCountRaw = extraAttacks.formula?.count;
+    if (formulaCountRaw !== undefined && formulaCountRaw !== null && String(formulaCountRaw).trim() !== "") {
+      const evaluatedCount = resolveSimpleFormulaValue(formulaCountRaw, {
+        cl: spellbook.casterLevel,
+        sl: effectiveDcSpellLevel,
+      });
+      if (Number.isFinite(evaluatedCount) && evaluatedCount > 0) {
+        extraProjectileCount += Math.floor(evaluatedCount);
+      }
+    }
+    if (Array.isArray(extraAttacks.manual)) {
+      extraProjectileCount += extraAttacks.manual.length;
+    }
+  }
+  else if (isMagicMissile) {
+    extraProjectileCount = Math.min(4, Math.max(0, Math.ceil(spellbook.casterLevel / 2) - 1));
+  }
+  const projectileCount = Math.max(1, 1 + extraProjectileCount);
+  const critThreatMin = Math.max(2, Math.min(20, Math.trunc(Number(action?.ability?.critRange ?? 20) || 20)));
+  const critMultiplier = Math.max(2, Math.trunc(Number(action?.ability?.critMult ?? 2) || 2));
+
   // Detect Spell Touch Attacks (`rsak` / `msak`, excluding auto-hit Magic Missile)
   const requiresTouchAttack = (actionType === "rsak" || actionType === "msak")
-    && !/\bmagic\s+missile\b/i.test(canonicalKey);
+    && !isMagicMissile;
   const touchAttackKind = actionType === "msak" ? "melee-touch" : "ranged-touch";
   let touchAttackBonus = 0;
   if (requiresTouchAttack) {
@@ -861,13 +1335,32 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
     spellPointCost = resolvedCost;
   }
 
-  const comp = spell?.system?.components ?? {};
+  // CRB p. 221: Spell-like abilities have ZERO verbal, somatic, material, emotion, or thought components!
+  const comp = spellbook.isSpellLike ? {} : (spell?.system?.components ?? {});
   const components = {
     verbal: Boolean(comp.verbal),
     somatic: Boolean(comp.somatic),
+    material: Boolean(comp.material),
     emotion: Boolean(comp.emotion),
     thought: Boolean(comp.thought),
   };
+
+  const rawActivationType = String(
+    action?.activation?.type ?? spell?.system?.activation?.type ?? "standard",
+  ).trim().toLowerCase();
+
+  // Compute extra metamagic adjustment (excluding Solid Shadows which evaluateShadowCast accounts for)
+  const extraMetamagicAdjustment = canonicalAppliedList
+    .filter((k) => k !== "solid shadows")
+    .reduce((sum, k) => sum + (METAMAGIC_ADJUSTMENTS[k] ?? 0), 0);
+  const rawOverlayShadowReducer = Number(overlay?.metamagicReducer ?? 0);
+  const shadowMetamagicReducer = Number.isFinite(rawOverlayShadowReducer) && rawOverlayShadowReducer > 0
+    ? Math.floor(rawOverlayShadowReducer)
+    : (
+        (actorHasExactSpellMetamagicTrait(actor, spell?.name ?? "", /\bmagical\s+lineage\b/i) ? 1 : 0)
+        + (baseSpellLevel <= 3 && actorHasExactSpellMetamagicTrait(actor, spell?.name ?? "", /\bwayang\s+spellhunter\b/i) ? 1 : 0)
+      );
+  const shadowMetamagicRod = Boolean(overlay?.activeRodId || overlay?.activeRodName || overlay?.metamagicRod);
 
   return {
     spellId: String(spell?.id ?? spell?.name ?? "spell"),
@@ -880,6 +1373,8 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
     rawEffectiveSlotInvalid,
     effectiveDcSpellLevel,
     slOffset,
+    activationType: rawActivationType,
+    baseCastingTime,
     casterLevel: spellbook.casterLevel,
     castingStatMod: spellbook.castingStatMod,
     castingAbilityTotal: spellbook.castingAbilityTotal,
@@ -888,6 +1383,7 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
     casterIsNpc,
     classification: spellbook.classification,
     isSpellLike: spellbook.isSpellLike,
+    slaFrequency,
     isAlchemyExtract: spellbook.isAlchemyExtract,
     isStatExempt: spellbook.isStatExempt,
     kind: spellbook.kind,
@@ -901,6 +1397,10 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
     activeRodId: overlay?.activeRodId ?? null,
     activeRodName: overlay?.activeRodName ?? null,
     activeRodMetamagicKey: overlay?.activeRodMetamagicKey ?? null,
+    appliedMetamagicCanonical: canonicalAppliedList,
+    rawAppliedMetamagic: rawMetaKeys,
+    hasMetamagicOverlay: Boolean(overlay),
+    claimedMetamagicReducer: overlay?.claimedReducer,
     metamagicKeys,
     metamagicSummary,
     isEmpowered,
@@ -911,9 +1411,15 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
     isExtended,
     isIntensified,
     isStill: metamagicKeys.has("still"),
+    isSilent,
     actionType,
     energyPolarity,
+    ...(minHpFloor === undefined ? {} : { minHpFloor }),
     isAreaEffect,
+    isMagicMissile,
+    projectileCount,
+    critThreatMin,
+    critMultiplier,
     requiresTouchAttack,
     touchAttackKind,
     touchAttackBonus,
@@ -933,9 +1439,12 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
     shadowMagic: spell?.flags?.["pf1-next"]?.shadowMagic && typeof spell.flags["pf1-next"].shadowMagic === "object"
       ? {
           ...spell.flags["pf1-next"].shadowMagic,
-          ...(metamagicKeys.has("solid shadows") || metamagicKeys.has("solid-shadows")
+          ...(metamagicKeys.has("solidshadows") || metamagicKeys.has("solid shadows") || metamagicKeys.has("solid-shadows")
             ? { solidShadows: true }
             : {}),
+          ...(extraMetamagicAdjustment > 0 ? { extraMetamagicAdjustment } : {}),
+          ...(shadowMetamagicReducer > 0 ? { metamagicReducer: shadowMetamagicReducer } : {}),
+          ...(shadowMetamagicRod ? { metamagicRod: true } : {}),
         }
       : null,
   };
@@ -994,8 +1503,46 @@ export function rollDeterministicFormula(formula, { rng = null, maximize = false
 }
 
 /**
+ * Split a simple dice-plus-constants formula (`1d8+5`, `4d6+2d4+8`, `120`) into
+ * its variable dice formula (`1d8`, `4d6+2d4`) and flat static constant (`5`, `8`, `120`)
+ * so Empower & Maximize affect variable dice ONLY (CRB pp. 122, 130: never multiply
+ * constant-only spells like Heal or Harm, never multiply static bonuses or Maximize bonus).
+ *
+ * @param formula
+ */
+function splitDiceAndStaticTerms(formula) {
+  const clean = String(formula ?? "").replaceAll(/\s+/g, "");
+  if (!clean) return { hasDice: false, diceFormula: "", staticTotal: 0, parseable: false };
+  if (!/^[+-]?(?:\d*d\d+|\d+)(?:[+-](?:\d*d\d+|\d+))*$/i.test(clean)) {
+    return { hasDice: /\d*d\d+/i.test(clean), diceFormula: clean, staticTotal: 0, parseable: false };
+  }
+  const termPattern = /([+-]?)(\d*d\d+|\d+)/gi;
+  const diceTokens = [];
+  let staticTotal = 0;
+  let match;
+  while ((match = termPattern.exec(clean)) !== null) {
+    const sign = match[1] === "-" ? "-" : "+";
+    const body = match[2];
+    if (/d/i.test(body)) {
+      diceTokens.push(diceTokens.length === 0 && sign === "+" ? body : `${sign}${body}`);
+    }
+    else {
+      staticTotal += (sign === "-" ? -1 : 1) * Number(body);
+    }
+  }
+  return {
+    hasDice: diceTokens.length > 0,
+    diceFormula: diceTokens.join(""),
+    staticTotal,
+    parseable: true,
+  };
+}
+
+/**
  * Roll typed spell damage parts with exact PF1e Empower, Maximize, and Empower+Maximize math
  * (using live Foundry `Roll` when available and no deterministic RNG override is supplied).
+ * Enforces CRB pp. 122, 130: Empower & Maximize affect variable dice ONLY — pure constant
+ * formulas (Heal or Harm `120`) and static flat bonuses are never multiplied!
  *
  * @param damageSpecs
  * @param options
@@ -1010,8 +1557,10 @@ export async function rollSpellDamageParts(damageSpecs, options = {}) {
   const parts = [];
   const rolls = [];
   const labelSegments = [];
+  let anyDiceAffected = false;
 
   const evalRoll = async (formula, { maximize = false } = {}) => {
+    if (!formula) return { total: 0, roll: null };
     if (rng || !RollClass) {
       return { total: rollDeterministicFormula(formula, { rng, maximize }), roll: null };
     }
@@ -1026,29 +1575,41 @@ export async function rollSpellDamageParts(damageSpecs, options = {}) {
   };
 
   for (const spec of damageSpecs ?? []) {
+    const split = splitDiceAndStaticTerms(spec.formula);
     let amount;
-    if (isMaximized && isEmpowered) {
-      // PF1e CRB p. 131: Maximized base + half of a SEPARATELY rolled normal dice total (never 1.5x max!)
-      const maxRes = await evalRoll(spec.formula, { maximize: true });
-      const extraRes = await evalRoll(spec.formula, { maximize: false });
-      amount = maxRes.total + Math.floor(extraRes.total * 0.5);
-      if (maxRes.roll) rolls.push(maxRes.roll);
-      if (extraRes.roll) rolls.push(extraRes.roll);
-    }
-    else if (isMaximized) {
-      const maxRes = await evalRoll(spec.formula, { maximize: true });
-      amount = maxRes.total;
-      if (maxRes.roll) rolls.push(maxRes.roll);
-    }
-    else if (isEmpowered) {
-      const normRes = await evalRoll(spec.formula, { maximize: false });
-      amount = Math.floor(normRes.total * 1.5);
-      if (normRes.roll) rolls.push(normRes.roll);
+    if (split.hasDice) {
+      anyDiceAffected = true;
+      const diceExpr = split.parseable ? split.diceFormula : spec.formula;
+      const staticBonus = split.parseable ? split.staticTotal : 0;
+      if (isMaximized && isEmpowered) {
+        // PF1e CRB p. 130-131: Maximized dice + static bonus + half of a SEPARATELY rolled normal dice total (never 1.5x max, never empower static!)
+        const maxRes = await evalRoll(diceExpr, { maximize: true });
+        const extraRes = await evalRoll(diceExpr, { maximize: false });
+        amount = Math.max(0, maxRes.total + staticBonus + Math.floor(extraRes.total * 0.5));
+        if (maxRes.roll) rolls.push(maxRes.roll);
+        if (extraRes.roll) rolls.push(extraRes.roll);
+      }
+      else if (isMaximized) {
+        const maxRes = await evalRoll(diceExpr, { maximize: true });
+        amount = Math.max(0, maxRes.total + staticBonus);
+        if (maxRes.roll) rolls.push(maxRes.roll);
+      }
+      else if (isEmpowered) {
+        const normRes = await evalRoll(diceExpr, { maximize: false });
+        amount = Math.max(0, normRes.total + Math.floor(normRes.total * 0.5) + staticBonus);
+        if (normRes.roll) rolls.push(normRes.roll);
+      }
+      else {
+        const normRes = await evalRoll(spec.formula, { maximize: false });
+        amount = normRes.total;
+        if (normRes.roll) rolls.push(normRes.roll);
+      }
     }
     else {
-      const normRes = await evalRoll(spec.formula, { maximize: false });
-      amount = normRes.total;
-      if (normRes.roll) rolls.push(normRes.roll);
+      // CRB pp. 122, 130: Spells without random variables (e.g. Heal/Harm `120`) are NOT affected by Empower/Maximize!
+      const constRes = await evalRoll(spec.formula, { maximize: false });
+      amount = constRes.total;
+      if (constRes.roll) rolls.push(constRes.roll);
     }
 
     parts.push({
@@ -1061,9 +1622,11 @@ export async function rollSpellDamageParts(damageSpecs, options = {}) {
 
   const totalRaw = parts.reduce((sum, p) => sum + Math.max(0, Math.floor(p.amount)), 0);
   let metaSuffix = "";
-  if (isMaximized && isEmpowered) metaSuffix = " (Max + Emp)";
-  else if (isMaximized) metaSuffix = " (Max)";
-  else if (isEmpowered) metaSuffix = " (Emp)";
+  if (anyDiceAffected) {
+    if (isMaximized && isEmpowered) metaSuffix = " (Max + Emp)";
+    else if (isMaximized) metaSuffix = " (Max)";
+    else if (isEmpowered) metaSuffix = " (Emp)";
+  }
   const formulaLabel = parts.length > 0
     ? `${labelSegments.join(" + ")} (${totalRaw})${metaSuffix}`
     : null;
@@ -1192,8 +1755,33 @@ export function selectSelectiveExcludedIds(
   return Array.from(excluded);
 }
 
+function actorHasStatusOrBuff(actor, statusNames, buffRe) {
+  const statuses = actor?.statuses;
+  if (statuses) {
+    for (const s of statusNames) {
+      if (typeof statuses.has === "function" && statuses.has(s)) return true;
+      if (Array.isArray(statuses) && statuses.includes(s)) return true;
+    }
+  }
+  const conds = actor?.system?.attributes?.conditions ?? actor?.system?.traits?.conditions;
+  if (conds && typeof conds === "object") {
+    for (const s of statusNames) {
+      if (conds[s] === true) return true;
+    }
+  }
+  if (buffRe) {
+    for (const item of Array.from(actor?.items ?? [])) {
+      if (!item || item.type !== "buff") continue;
+      const active = item.active === true || item.system?.active === true;
+      if (active && buffRe.test(String(item.name ?? ""))) return true;
+    }
+  }
+  return false;
+}
+
 /**
- * Check whether the actor has sufficient spell slots / preparations / spell points / rod charges BEFORE
+ * Check whether the actor has sufficient spell slots / preparations / spell points / rod charges
+ * and passes live `resolveMetamagic()`, Silence, Emotion, and Staggered/Nauseated checks BEFORE
  * launching template placement so users get immediate feedback.
  *
  * @param actor
@@ -1210,32 +1798,7 @@ export function validateSpellCastResources(actor, spell, profile) {
     };
   }
 
-  // 0b. Master Spec v2.5 L2.5 (CegarHardening.lean:388-419): Nauseated blocks ALL spells;
-  // Staggered blocks full-round casting-time spells (`round` / `full`) while permitting standard/swift.
-  const rawActivationType = String(
-    profile?.activationType
-    ?? spell?.system?.activation?.type
-    ?? Object.values(spell?.system?.actions ?? {})[0]?.activation?.type
-    ?? "standard",
-  ).trim().toLowerCase();
-  const spellActionCategory = (rawActivationType === "round" || rawActivationType === "full" || rawActivationType === "full-round")
-    ? "spell-full"
-    : (rawActivationType === "swift" || rawActivationType === "immediate" ? "spell-swift" : "spell-standard");
-  const condCheck = evaluateActionConditionRestrictions(actor?.statuses ?? [], spellActionCategory);
-  if (!condCheck.allowed) {
-    return { ok: false, reason: condCheck.message ?? "Action blocked by active condition." };
-  }
-
-  // 0c. L4.5 Psychic Emotion Component fear-block (OA p. 144; Tier4Systems.lean:33)
-  const emotionCheck = evaluatePsychicEmotionRestriction(
-    actor?.statuses ?? [],
-    Boolean(profile?.components?.emotion || spell?.system?.components?.emotion),
-  );
-  if (!emotionCheck.allowed) {
-    return { ok: false, reason: emotionCheck.reason ?? "Emotion component spell blocked by fear condition." };
-  }
-
-  // 0d. L4.2 SLAs and Alchemist Extracts are barred from standard metamagic feats and rods
+  // 0b. L4.2 SLAs and Alchemist Extracts are barred from standard metamagic feats and rods
   const hasAnyMetamagic = (profile?.metamagicKeys?.size ?? 0) > 0 || Boolean(profile?.activeRodId);
   if (hasAnyMetamagic && profile?.isSpellLike === true) {
     return {
@@ -1250,7 +1813,7 @@ export function validateSpellCastResources(actor, spell, profile) {
     };
   }
 
-  // 0e. L4.3 Validate baseSpellLevel <= effectiveSlotLevel <= 9 on live profile
+  // 0c. L4.3 Validate baseSpellLevel <= effectiveSlotLevel <= 9 on live profile
   if (profile?.rawEffectiveSlotInvalid) {
     return {
       ok: false,
@@ -1258,7 +1821,7 @@ export function validateSpellCastResources(actor, spell, profile) {
     };
   }
 
-  // 0f. L4.1 Live casting ability total >= 10 + base/effectiveLevel (re-validated at debit!)
+  // 0d. L4.1 Live casting ability total >= 10 + base/effectiveLevel (checked before metamagic details!)
   const liveClass = classifySpellProfile(spell, actor);
   if (!liveClass.isStatExempt && liveClass.abilityTotal !== null) {
     const reqLevel = hasAnyMetamagic ? profile.effectiveSlotLevel : profile.baseSpellLevel;
@@ -1271,35 +1834,151 @@ export function validateSpellCastResources(actor, spell, profile) {
     }
   }
 
-  if (profile.activeRodId) {
-    const rodDoc = actor?.items?.get?.(profile.activeRodId)
-      ?? Array.from(actor?.items ?? []).find((i) => String(i?.id) === String(profile.activeRodId));
-    if (!rodDoc) {
-      return { ok: false, reason: "Selected metamagic rod is no longer in inventory." };
+  // 0e. Route live metamagic validation through canonical `resolveMetamagic()` (CRB pp. 113, 128, 536; APG pp. 169-170)
+  const primaryAction = getPrimarySpellAction(spell);
+  const baseCastingTime = profile?.baseCastingTime ?? mapActionToBaseCastingTime(primaryAction, spell);
+  let effectiveCastingTime = baseCastingTime;
+  let effectiveSlotForCheck = profile.effectiveSlotLevel;
+
+  if (hasAnyMetamagic) {
+    const ownedFeats = extractActorOwnedMetamagicFeats(actor);
+    const ownedRods = extractActorOwnedRods(actor);
+    const hasLineage = actorHasExactSpellMetamagicTrait(actor, profile.spellName, /\bmagical\s+lineage\b/i);
+    const hasWayang = actorHasExactSpellMetamagicTrait(actor, profile.spellName, /\bwayang\s+spellhunter\b/i);
+    const maxCastable = computeMaxCastableSpellLevel(profile.spellbook) ?? 9;
+    const rawApplied = Array.isArray(profile.rawAppliedMetamagic) && profile.rawAppliedMetamagic.length > 0
+      ? profile.rawAppliedMetamagic
+      : (Array.isArray(profile.appliedMetamagicCanonical) ? profile.appliedMetamagicCanonical : Array.from(profile.metamagicKeys ?? []));
+    const appliedForResolver = [...rawApplied];
+    let requestedRodName;
+    if (profile.activeRodId) {
+      const rodDoc = actor?.items?.get?.(profile.activeRodId)
+        ?? Array.from(actor?.items ?? []).find((i) => String(i?.id) === String(profile.activeRodId));
+      if (!rodDoc) {
+        return { ok: false, reason: "Selected metamagic rod is no longer in inventory." };
+      }
+      const rodUses = Number(rodDoc.system?.uses?.value ?? rodDoc.system?.uses?.max ?? 0);
+      if (rodUses <= 0) {
+        return { ok: false, reason: `${rodDoc.name} has 0 charges remaining.` };
+      }
+      const classifiedRod = classifyMetamagicRodItem(String(rodDoc.name ?? ""));
+      if (classifiedRod.isRod) {
+        const maxLvl = ROD_MAX_SPELL_LEVEL[classifiedRod.tier] ?? 9;
+        if (profile.baseSpellLevel > maxLvl) {
+          return {
+            ok: false,
+            reason: `${rodDoc.name} (${classifiedRod.tier}, max level ${maxLvl}) cannot modify level-${profile.baseSpellLevel} ${profile.spellName}.`,
+          };
+        }
+        if (
+          profile.activeRodMetamagicKey
+          && !matchesMetamagicRodName(String(rodDoc.name ?? ""), String(profile.activeRodMetamagicKey))
+        ) {
+          return {
+            ok: false,
+            reason: `${rodDoc.name} does not match requested metamagic "${profile.activeRodMetamagicKey}".`,
+          };
+        }
+        if (classifiedRod.metamagicKey && !appliedForResolver.some((k) => canonicalMetamagicKey(String(k)) === classifiedRod.metamagicKey)) {
+          appliedForResolver.push(classifiedRod.metamagicKey);
+        }
+      }
+      requestedRodName = String(rodDoc.name ?? profile.activeRodName ?? "");
     }
-    const rodUses = Number(rodDoc.system?.uses?.value ?? rodDoc.system?.uses?.max ?? 0);
-    if (rodUses <= 0) {
-      return { ok: false, reason: `${rodDoc.name} has 0 charges remaining.` };
+
+    const mmRes = resolveMetamagic({
+      spellName: profile.spellName,
+      baseSpellLevel: profile.baseSpellLevel,
+      appliedMetamagic: appliedForResolver,
+      ...(profile.effectiveDcSpellLevel > profile.baseSpellLevel
+        ? { heightenTargetLevel: profile.effectiveDcSpellLevel }
+        : {}),
+      ownedMetamagicFeats: ownedFeats,
+      ownedRods,
+      ...(requestedRodName ? { requestedRod: requestedRodName } : {}),
+      hasMagicalLineage: hasLineage,
+      hasWayangSpellhunter: hasWayang,
+      ...(profile.claimedMetamagicReducer === undefined ? {} : { claimedReducer: profile.claimedMetamagicReducer }),
+      ...(profile.spellbook?.spellPerfectionActive && profile.spellbook.spellPerfection
+        ? { spellPerfection: profile.spellbook.spellPerfection }
+        : {}),
+      maxCastableSpellLevel: maxCastable,
+      ...(!liveClass.isStatExempt && liveClass.abilityTotal !== null
+        ? { castingAbilityScore: liveClass.abilityTotal }
+        : {}),
+      isSpontaneousCaster: Boolean(profile.isSpontaneous),
+      baseCastingTime,
+      isSpellLike: Boolean(profile.isSpellLike),
+      isAlchemyExtract: Boolean(profile.isAlchemyExtract),
+    });
+
+    if (!mmRes.legal) {
+      return {
+        ok: false,
+        reason: mmRes.violations[0]?.message ?? `Illegal metamagic combination on ${profile.spellName}.`,
+      };
     }
-    // L4.3 Validate live rod tier cap (`Lesser <= 3`, `Normal <= 6`, `Greater <= 9`) and metamagic match
-    const classifiedRod = classifyMetamagicRodItem(String(rodDoc.name ?? ""));
-    if (classifiedRod.isRod) {
-      const maxLvl = ROD_MAX_SPELL_LEVEL[classifiedRod.tier] ?? 9;
-      if (profile.baseSpellLevel > maxLvl) {
+
+    // Reject forged under-priced `effectiveSlotLevel` below resolved legal slot cost!
+    if (profile.effectiveSlotLevel < mmRes.effectiveSlotLevel) {
+      return {
+        ok: false,
+        reason: `Effective slot level (${profile.effectiveSlotLevel}) for ${profile.spellName} is below required metamagic slot level (${mmRes.effectiveSlotLevel}).`,
+      };
+    }
+
+    effectiveCastingTime = mmRes.effectiveCastingTime;
+    effectiveSlotForCheck = Math.max(profile.effectiveSlotLevel, mmRes.effectiveSlotLevel);
+  }
+
+  // 0f. Master Spec v2.5 L2.5: Nauseated blocks ALL spells; Staggered blocks full-round/longer casting times
+  //     (including spontaneous non-Quicken metamagic upgraded from standard -> full-round, CRB p. 113!),
+  //     while Quicken converts <= 1 full-round to swift (CRB p. 128) and is allowed while Staggered!
+  const spellActionCategory = (effectiveCastingTime === "full-round" || effectiveCastingTime === "longer")
+    ? "spell-full"
+    : (effectiveCastingTime === "swift" || effectiveCastingTime === "immediate" ? "spell-swift" : "spell-standard");
+  const condCheck = evaluateActionConditionRestrictions(actor?.statuses ?? [], spellActionCategory);
+  if (!condCheck.allowed) {
+    return { ok: false, reason: condCheck.message ?? "Action blocked by active condition." };
+  }
+
+  // 0g. L4.5 Psychic Emotion Component fear-block (OA p. 144; NEVER applies to SLAs, CRB p. 221!)
+  if (!profile?.isSpellLike) {
+    const emotionCheck = evaluatePsychicEmotionRestriction(
+      actor?.statuses ?? [],
+      Boolean(profile?.components?.emotion || spell?.system?.components?.emotion),
+    );
+    if (!emotionCheck.allowed) {
+      return { ok: false, reason: emotionCheck.reason ?? "Emotion component spell blocked by fear condition." };
+    }
+  }
+
+  // 0h. CRB p. 343 (`ability_types.py:123,145`): Silence blocks arcane/divine verbal spells
+  //     (waived by Silent Spell, Psychic casting, and SLAs!).
+  const requiresVerbal = !profile?.isSpellLike
+    && profile?.kind !== "psychic"
+    && Boolean(profile?.components?.verbal)
+    && !profile?.isSilent;
+  if (requiresVerbal && actorHasStatusOrBuff(actor, ["silenced", "silence"], /\bsilence\b/i)) {
+    return {
+      ok: false,
+      reason: `Cannot cast ${profile.spellName} (verbal component) while silenced (CRB p. 343).`,
+    };
+  }
+
+  // 0i. SLA limited-use frequency bucket validation (`per-day` / `per-week` / `per-month` / `per-year`)
+  if (profile.isSpellLike) {
+    if (profile.isAtWill || profile.slaFrequency?.unlimited) {
+      return { ok: true };
+    }
+    if (profile.slaFrequency?.usesValue !== null && profile.slaFrequency?.usesValue !== undefined) {
+      if (profile.slaFrequency.usesValue <= 0) {
         return {
           ok: false,
-          reason: `${rodDoc.name} (${classifiedRod.tier}, max level ${maxLvl}) cannot modify level-${profile.baseSpellLevel} ${profile.spellName}.`,
+          reason: `No remaining uses of spell-like ability ${profile.spellName} (${profile.slaFrequency.bucket ?? "limited"}).`,
         };
       }
-      if (
-        profile.activeRodMetamagicKey
-        && !matchesMetamagicRodName(String(rodDoc.name ?? ""), String(profile.activeRodMetamagicKey))
-      ) {
-        return {
-          ok: false,
-          reason: `${rodDoc.name} does not match requested metamagic "${profile.activeRodMetamagicKey}".`,
-        };
-      }
+      return { ok: true };
     }
   }
 
@@ -1324,11 +2003,20 @@ export function validateSpellCastResources(actor, spell, profile) {
   }
 
   if (profile.isSpontaneous) {
-    const slotInfo = getSlotEntryForLevel(profile.spellbook, profile.effectiveSlotLevel);
-    if (slotInfo && typeof slotInfo.entry?.value === "number" && slotInfo.entry.value <= 0) {
+    const slotInfo = getSlotEntryForLevel(profile.spellbook, effectiveSlotForCheck);
+    if (!slotInfo) {
+      // Fail closed whenever the spellbook defines configured levels and the required level is absent!
+      if (hasConfiguredSpellSlotLevels(profile.spellbook)) {
+        return {
+          ok: false,
+          reason: `No level ${effectiveSlotForCheck} spell slots available to cast ${profile.spellName}.`,
+        };
+      }
+    }
+    else if (typeof slotInfo.entry?.value === "number" && slotInfo.entry.value <= 0) {
       return {
         ok: false,
-        reason: `No level ${profile.effectiveSlotLevel} spell slots remaining to cast ${profile.spellName}.`,
+        reason: `No level ${effectiveSlotForCheck} spell slots remaining to cast ${profile.spellName}.`,
       };
     }
   }
@@ -1385,7 +2073,36 @@ export async function commitSpellResources(actor, spell, profile, { skipRodDebit
 
   try {
     if (!profile.isAtWill) {
-      if (profile.usesSpellPoints) {
+      if (
+        profile.isSpellLike
+        && !profile.slaFrequency?.unlimited
+        && typeof spell?.system?.uses?.value === "number"
+      ) {
+        const prevUses = spell.system.uses.value;
+        const nextUses = Math.max(0, prevUses - 1);
+        const delta = prevUses - nextUses;
+        if (typeof spell.update === "function") {
+          await spell.update({ "system.uses.value": nextUses });
+          if (delta > 0) {
+            undoOps.push(async () => {
+              const live = Number(spell.system?.uses?.value ?? nextUses);
+              const maxUses = Number(spell.system?.uses?.max);
+              await spell.update({ "system.uses.value": clampRefund(live, delta, maxUses) });
+            });
+          }
+        }
+        else if (typeof actor?.updateEmbeddedDocuments === "function" && spell.id) {
+          await actor.updateEmbeddedDocuments("Item", [{ _id: spell.id, "system.uses.value": nextUses }]);
+          if (delta > 0) {
+            undoOps.push(async () => {
+              const live = Number(spell.system?.uses?.value ?? nextUses);
+              const maxUses = Number(spell.system?.uses?.max);
+              await actor.updateEmbeddedDocuments("Item", [{ _id: spell.id, "system.uses.value": clampRefund(live, delta, maxUses) }]);
+            });
+          }
+        }
+      }
+      else if (profile.usesSpellPoints) {
         const spCost = Math.max(0, Math.floor(Number(profile.spellPointCost ?? 1)));
         if (spCost > 0) {
           const readSpBalance = () => {
@@ -2333,20 +3050,35 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
 
     let regionId = null;
     let createdRegionDoc = null;
-    if (!profile.isInstantaneous && typeof canvasObj.scene.createEmbeddedDocuments === "function") {
+    const createDurationRegion = async () => {
+      if (profile.isInstantaneous || typeof canvasObj.scene.createEmbeddedDocuments !== "function") {
+        return null;
+      }
       try {
         const created = await canvasObj.scene.createEmbeddedDocuments("Region", [
           typeof placed.toObject === "function" ? placed.toObject() : regionData,
         ]);
         createdRegionDoc = created?.[0] ?? null;
         regionId = createdRegionDoc?.id ?? null;
+        return createdRegionDoc;
       }
       catch {
         // Non-fatal: continue posting spell card even if duration region creation fails
+        return null;
       }
+    };
+    if (!options.deferDurationRegionCreate) {
+      await createDurationRegion();
     }
 
-    return { cancelled: false, tokens: captured, regionGeometry, regionId, createdRegionDoc };
+    return {
+      cancelled: false,
+      tokens: captured,
+      regionGeometry,
+      regionId,
+      createdRegionDoc,
+      ...(options.deferDurationRegionCreate ? { commitDurationRegion: createDurationRegion } : {}),
+    };
   }
 
   // Fallback: explicit `options.targets` or current `game.user.targets`
@@ -2464,6 +3196,7 @@ export async function executeSpellCast({
     targets,
     placedRegion,
     skipTemplate,
+    deferDurationRegionCreate: true,
     ...(useAbilityTemplate === undefined ? {} : { useAbilityTemplate }),
     ...(abilityTemplateClass ? { abilityTemplateClass } : {}),
     ...(action === null ? {} : { action }),
@@ -2474,7 +3207,211 @@ export async function executeSpellCast({
     return { cancelled: true };
   }
 
-  // 3. Build normalized target inputs (honoring hidden/SECRET, displayName privacy, and contextual aura save modifiers)
+  const secretDisp = globalThis.CONST?.TOKEN_DISPOSITIONS?.SECRET ?? -2;
+  const casterTokenHidden = Boolean(
+    profile.casterIsNpc
+    && (casterToken?.document?.hidden === true || casterToken?.document?.disposition === secretDisp),
+  );
+  let rawPublicCaster = String(actor?.name ?? "Caster");
+  if (casterTokenHidden) {
+    rawPublicCaster = "Caster";
+  }
+  else if (casterToken) {
+    rawPublicCaster = getPublicTokenNameForPlayers(casterToken, profile.casterIsNpc);
+  }
+  else if (
+    profile.casterIsNpc
+    && [0, 10, 20, 40].includes(actor?.prototypeToken?.displayName)
+  ) {
+    rawPublicCaster = "Caster";
+  }
+  const casterPublicName = rawPublicCaster === "Target" ? "Caster" : rawPublicCaster;
+
+  // Helper to roll 1d100 deterministically or via Foundry Roll
+  const rollPercentDie = async () => {
+    if (typeof rng === "function") {
+      return Math.max(1, Math.min(100, Math.floor(rng() * 100) + 1));
+    }
+    if (rng && typeof rng.rollDie === "function") {
+      return Math.max(1, Math.min(100, Math.trunc(rng.rollDie(100))));
+    }
+    const RollCtor = runtime?.Roll ?? globalThis.Roll;
+    if (typeof RollCtor === "function") {
+      try {
+        const r = new RollCtor("1d100");
+        await r.evaluate();
+        if (Number.isFinite(Number(r.total))) {
+          return Math.max(1, Math.min(100, Math.trunc(Number(r.total))));
+        }
+      }
+      catch {
+        // Fallback below
+      }
+    }
+    return Math.floor(Math.random() * 100) + 1;
+  };
+
+  // Wave 16B #9: Whisper NPC / non-player-owned / hidden-caster spell failure cards strictly to GM
+  // (failing closed if GM recipients are empty so NPC names/spells/ASF NEVER leak publicly!).
+  const postSpellFailureChat = async ({ title, failureMsg, extraFlags }) => {
+    const casterIsPrivate = Boolean(
+      profile.casterIsNpc
+      || actor?.hasPlayerOwner === false
+      || casterTokenHidden,
+    );
+    let whisperIds;
+    if (casterIsPrivate) {
+      const fromHelper = typeof ChatMsg?.getWhisperRecipients === "function"
+        ? ChatMsg.getWhisperRecipients("GM")
+        : null;
+      const resolvedGmIds = Array.isArray(fromHelper) && fromHelper.length > 0
+        ? fromHelper.map((u) => (typeof u === "string" ? u : u?.id)).filter(Boolean)
+        : Array.from(gameObj?.users ?? [])
+            .filter((u) => u?.isGM === true && u?.id)
+            .map((u) => u.id);
+      if (resolvedGmIds.length === 0) {
+        // Fail closed: never leak private NPC spell failure to public chat!
+        return null;
+      }
+      whisperIds = resolvedGmIds;
+    }
+    if (ChatMsg && typeof ChatMsg.create === "function") {
+      try {
+        const speaker = typeof ChatMsg.getSpeaker === "function"
+          ? ChatMsg.getSpeaker({ actor })
+          : { alias: actor?.name ?? "Caster" };
+        return await ChatMsg.create({
+          speaker,
+          ...(whisperIds ? { whisper: whisperIds } : {}),
+          content: `<div class="pf1-next-card pf1-next-asf-failure"><strong>${profile.spellName} — ${title}</strong><p>${failureMsg}</p></div>`,
+          flags: {
+            "pf1-next": {
+              type: "spell-failure",
+              spellId: profile.spellId,
+              spellName: profile.spellName,
+              ...extraFlags,
+            },
+          },
+        });
+      }
+      catch {
+        return null;
+      }
+    }
+    return null;
+  };
+
+  // 3. Roll Arcane Spell Failure / Deafened verbal failure BEFORE creating duration regions or rolling damage/saves
+  //    (Wave 9 #15: preserves RNG order and prevents wasted canvas region churn; slot is spent on failure per CRB pp. 83, 566!).
+  const shouldRollAsf = profile.kind === "arcane"
+    && !profile.isSpellLike
+    && profile.components?.somatic === true
+    && !profile.isStill
+    && profile.asfTotal > 0;
+  const shouldRollDeafened = !profile.isSpellLike
+    && profile.kind !== "psychic"
+    && profile.components?.verbal === true
+    && !profile.isSilent
+    && actorHasStatusOrBuff(actor, ["deafened"], /\bdeafened\b/i);
+
+  let preCommittedTx = null;
+  const ensureCommitted = async () => {
+    if (preCommittedTx) return { blocked: false, tx: preCommittedTx };
+    const actorCommitKey = actor ? getActorLockKey(actor) : null;
+    const commitOutcome = await withActorLock(actorCommitKey, async () => {
+      const recheck = validateSpellCastResources(actor, spell, profile);
+      if (!recheck.ok) {
+        return { blocked: true, reason: recheck.reason };
+      }
+      const tx = await commitSpellResources(actor, spell, profile, { skipRodDebit });
+      return { blocked: false, tx };
+    });
+    if (!commitOutcome.blocked) {
+      preCommittedTx = commitOutcome.tx;
+    }
+    return commitOutcome;
+  };
+
+  if (shouldRollAsf || shouldRollDeafened) {
+    // Check Shadow Magic legality BEFORE spending a slot on an illegal shadow cast!
+    if (profile.shadowMagic) {
+      const shadowProbe = resolveSpellCast({
+        id: profile.spellId,
+        spellName: profile.spellName,
+        spellLevel: profile.effectiveDcSpellLevel,
+        caster: { id: String(actor?.id ?? "caster"), name: String(actor?.name ?? "Caster"), casterLevel: profile.casterLevel },
+        sr: profile.sr,
+        shadowMagic: profile.shadowMagic,
+        targets: [],
+      });
+      if (shadowProbe.blocked) {
+        const blockMsg = shadowProbe.blockedReason ?? `Casting ${profile.spellName} is blocked by spell legality rules.`;
+        uiObj?.notifications?.warn?.(blockMsg);
+        return { blocked: true, reason: blockMsg, profile, resolution: shadowProbe };
+      }
+    }
+
+    let commitOutcome;
+    try {
+      commitOutcome = await ensureCommitted();
+    }
+    catch (err) {
+      uiObj?.notifications?.warn?.(`Could not spend spell slot for ${profile.spellName}: ${err?.message ?? "write error"}`);
+      return { blocked: true, reason: "resource-commit-failed", error: err };
+    }
+    if (commitOutcome.blocked) {
+      uiObj?.notifications?.warn?.(commitOutcome.reason);
+      return { blocked: true, reason: commitOutcome.reason };
+    }
+
+    if (shouldRollAsf) {
+      const asfRoll = await rollPercentDie();
+      if (asfRoll <= profile.asfTotal) {
+        const failureMsg = `Arcane Spell Failure! Rolled ${asfRoll}% vs ${profile.asfTotal}% ASF — ${profile.spellName} fails and its slot is expended.`;
+        uiObj?.notifications?.warn?.(failureMsg);
+        const failureChat = await postSpellFailureChat({
+          title: "Arcane Spell Failure",
+          failureMsg,
+          extraFlags: { asfRoll, asfTotal: profile.asfTotal },
+        });
+        return {
+          cast: false,
+          spellFailure: true,
+          asfRoll,
+          asfTotal: profile.asfTotal,
+          profile,
+          chatMessage: failureChat,
+          rodDebited: preCommittedTx.rodDebited,
+          rodRemainingUses: preCommittedTx.rodRemainingUses,
+        };
+      }
+    }
+
+    if (shouldRollDeafened) {
+      const deafRoll = await rollPercentDie();
+      if (deafRoll <= 20) {
+        const failureMsg = `Deafened Spell Failure! Rolled ${deafRoll}% vs 20% verbal failure — ${profile.spellName} fails and its slot is expended (CRB p. 566).`;
+        uiObj?.notifications?.warn?.(failureMsg);
+        const failureChat = await postSpellFailureChat({
+          title: "Deafened Verbal Failure",
+          failureMsg,
+          extraFlags: { deafenedFailureRoll: deafRoll, deafenedFailureChance: 20 },
+        });
+        return {
+          cast: false,
+          spellFailure: true,
+          deafenedFailure: true,
+          deafenedFailureRoll: deafRoll,
+          profile,
+          chatMessage: failureChat,
+          rodDebited: preCommittedTx.rodDebited,
+          rodRemainingUses: preCommittedTx.rodRemainingUses,
+        };
+      }
+    }
+  }
+
+  // 4. Build normalized target inputs (honoring hidden/SECRET, displayName privacy, protective buffs & contextual aura save modifiers)
   const targetInputs = capture.tokens
     .map((tok) => buildSpellTargetInputFromToken(tok, {
       isGM: resolvedIsGM,
@@ -2511,60 +3448,65 @@ export async function executeSpellCast({
     },
   );
 
-  // 4. Roll typed spell damage with PF1e Empower / Maximize rules
-  const rolledDamage = await rollSpellDamageParts(profile.damageSpecs, {
-    isEmpowered: profile.isEmpowered,
-    isMaximized: profile.isMaximized,
-    rng,
-  });
-
-  // 4b. For live touch-attack spells (`rsak` / `msak`, skipping Magic Missile), surface touch attack bonus / live roll
-  let touchAttackBanner = null;
-  if (profile.requiresTouchAttack) {
-    const touchLabel = profile.touchAttackKind === "melee-touch" ? "Melee Touch" : "Ranged Touch";
-    const signBonus = `${profile.touchAttackBonus >= 0 ? "+" : ""}${profile.touchAttackBonus}`;
-    const RollCtor = rng ? null : (runtime?.Roll ?? globalThis.Roll);
-    if (typeof RollCtor === "function") {
-      try {
-        const touchRoll = new RollCtor(`1d20 + ${profile.touchAttackBonus}`);
-        await touchRoll.evaluate();
-        const total = Math.trunc(Number(touchRoll.total) || 0);
-        const nat = Number(touchRoll.terms?.[0]?.results?.[0]?.result ?? null);
-        touchAttackBanner = Number.isFinite(nat)
-          ? `${touchLabel} ${total} (d20 ${nat} ${signBonus})`
-          : `${touchLabel} ${total} (${signBonus})`;
-      }
-      catch {
-        touchAttackBanner = `${touchLabel} ${signBonus}`;
-      }
+  // 5. Roll typed spell damage (per projectile for multi-ray / multi-missile spells!) with PF1e Empower / Maximize rules
+  const projectileDamageParts = [];
+  let rolledDamage;
+  if (profile.projectileCount > 1 && profile.damageSpecs.length > 0) {
+    const allRolls = [];
+    let grandTotal = 0;
+    const perRayTotals = [];
+    for (let i = 0; i < profile.projectileCount; i += 1) {
+      const r = await rollSpellDamageParts(profile.damageSpecs, {
+        isEmpowered: profile.isEmpowered,
+        isMaximized: profile.isMaximized,
+        rng,
+      });
+      projectileDamageParts.push(r.parts);
+      allRolls.push(...r.rolls);
+      grandTotal += r.totalRaw;
+      perRayTotals.push(r.totalRaw);
     }
-    else {
-      touchAttackBanner = `${touchLabel} ${signBonus}`;
+    const baseSpecLabel = profile.damageSpecs.map((s) => `${s.formula} ${s.damageType || "untyped"}`).join(" + ");
+    rolledDamage = {
+      parts: projectileDamageParts[0] ?? [],
+      totalRaw: grandTotal,
+      formulaLabel: `${profile.projectileCount}× (${baseSpecLabel}) [${perRayTotals.join(", ")}] (${grandTotal})`,
+      rolls: allRolls,
+    };
+  }
+  else {
+    rolledDamage = await rollSpellDamageParts(profile.damageSpecs, {
+      isEmpowered: profile.isEmpowered,
+      isMaximized: profile.isMaximized,
+      rng,
+    });
+    if (rolledDamage.parts.length > 0) {
+      projectileDamageParts.push(rolledDamage.parts);
     }
   }
+
+  const touchLabel = profile.touchAttackKind === "melee-touch" ? "Melee Touch" : "Ranged Touch";
+  const signBonus = `${profile.touchAttackBonus >= 0 ? "+" : ""}${profile.touchAttackBonus}`;
+  const touchAttackBanner = profile.requiresTouchAttack
+    ? `${touchLabel} ${signBonus}${profile.projectileCount > 1 ? ` (${profile.projectileCount} rays)` : ""}`
+    : null;
   const effectiveFormulaLabel = [touchAttackBanner, rolledDamage.formulaLabel].filter(Boolean).join(" · ") || null;
 
-  const secretDisp = globalThis.CONST?.TOKEN_DISPOSITIONS?.SECRET ?? -2;
-  const casterTokenHidden = Boolean(
-    profile.casterIsNpc
-    && (casterToken?.document?.hidden === true || casterToken?.document?.disposition === secretDisp),
-  );
-  let rawPublicCaster = String(actor?.name ?? "Caster");
-  if (casterTokenHidden) {
-    rawPublicCaster = "Caster";
-  }
-  else if (casterToken) {
-    rawPublicCaster = getPublicTokenNameForPlayers(casterToken, profile.casterIsNpc);
-  }
-  else if (
-    profile.casterIsNpc
-    && [0, 10, 20, 40].includes(actor?.prototypeToken?.displayName)
-  ) {
-    rawPublicCaster = "Caster";
-  }
-  const casterPublicName = rawPublicCaster === "Target" ? "Caster" : rawPublicCaster;
+  const isForceAttack = profile.spellContext.descriptors.includes("force")
+    || profile.damageSpecs.some((s) => String(s.damageType ?? "").toLowerCase() === "force");
+  const touchAttackSpec = profile.requiresTouchAttack
+    ? {
+        kind: profile.touchAttackKind,
+        bonus: profile.touchAttackBonus,
+        attackMode: isForceAttack ? "force" : (profile.touchAttackKind === "melee-touch" ? "melee" : "ranged"),
+        critThreatMin: profile.critThreatMin,
+        critMultiplier: profile.critMultiplier,
+        projectileCount: profile.projectileCount,
+        ...(projectileDamageParts.length > 0 ? { projectileDamageParts } : {}),
+      }
+    : undefined;
 
-  // 5. Resolve spell cast via pure TS engine
+  // 6. Resolve spell cast via pure TS engine
   const resolution = resolveSpellCast({
     id: profile.spellId,
     spellName: profile.spellName,
@@ -2592,25 +3534,32 @@ export async function executeSpellCast({
     metamagicSummary: profile.metamagicSummary,
     damageFormulaLabel: effectiveFormulaLabel,
     ...(profile.energyPolarity && profile.energyPolarity !== "none" ? { energyPolarity: profile.energyPolarity } : {}),
+    ...(profile.minHpFloor === undefined ? {} : { minHpFloor: profile.minHpFloor }),
     ...(profile.isAreaEffect ? { isAreaEffect: true } : {}),
+    ...(profile.isMagicMissile ? { isMagicMissile: true } : {}),
+    ...(profile.projectileCount > 1 ? { projectileCount: profile.projectileCount } : {}),
+    ...(profile.isMagicMissile && projectileDamageParts.length > 1 ? { projectileDamageParts } : {}),
+    ...(touchAttackSpec ? { touchAttack: touchAttackSpec } : {}),
     targets: targetInputs,
     ...(rng ? { rng } : {}),
   });
 
+  let createdDurationRegionDoc = capture.createdRegionDoc ?? null;
+  let finalRegionId = capture.regionId ?? null;
   const cleanupCreatedRegion = async () => {
-    if (capture.createdRegionDoc && typeof capture.createdRegionDoc.delete === "function") {
+    if (createdDurationRegionDoc && typeof createdDurationRegionDoc.delete === "function") {
       try {
-        await capture.createdRegionDoc.delete();
+        await createdDurationRegionDoc.delete();
         return;
       }
       catch {
         // Fall through to scene deleteEmbeddedDocuments
       }
     }
-    const canvasObj = runtime?.canvas ?? globalThis.canvas;
-    if (capture.createdRegionDoc?.id && typeof canvasObj?.scene?.deleteEmbeddedDocuments === "function") {
+    const cObj = runtime?.canvas ?? globalThis.canvas;
+    if (createdDurationRegionDoc?.id && typeof cObj?.scene?.deleteEmbeddedDocuments === "function") {
       try {
-        await canvasObj.scene.deleteEmbeddedDocuments("Region", [capture.createdRegionDoc.id]);
+        await cObj.scene.deleteEmbeddedDocuments("Region", [createdDurationRegionDoc.id]);
       }
       catch {
         // Best-effort cleanup
@@ -2618,15 +3567,16 @@ export async function executeSpellCast({
     }
   };
 
-  // 5b. Master Spec v2.5 L4.4 Shadow Magic cast-time legality gate (block BEFORE rendering or spending slots!)
+  // 6b. Master Spec v2.5 L4.4 Shadow Magic cast-time legality gate (block BEFORE rendering or spending slots!)
   if (resolution.blocked) {
+    if (preCommittedTx) await preCommittedTx.rollback();
     await cleanupCreatedRegion();
     const blockMsg = resolution.blockedReason ?? `Casting ${profile.spellName} is blocked by spell legality rules.`;
     uiObj?.notifications?.warn?.(blockMsg);
     return { blocked: true, reason: blockMsg, profile, resolution };
   }
 
-  // 6. Render strictly player-safe redacted HTML unconditionally (GM hydrates privately via client store!)
+  // 7. Render strictly player-safe redacted HTML unconditionally (GM hydrates privately via client store!)
   const persistedViewer = "player";
   const persistedViewModel = buildSpellChatCardViewModel(resolution, {
     viewer: persistedViewer,
@@ -2640,23 +3590,16 @@ export async function executeSpellCast({
       : `<div class="pf1-next-card pf1-next-spell-card" data-spell-id="${profile.spellId}">${profile.spellName}</div>`;
   }
   catch (err) {
+    if (preCommittedTx) await preCommittedTx.rollback();
     await cleanupCreatedRegion();
     uiObj?.notifications?.warn?.(`Could not render ${profile.spellName} chat card: ${err?.message ?? "render error"}`);
     return { blocked: true, reason: "render-failed", error: err };
   }
 
-  // 7. Serialize re-validation + atomic commit per actor via canonical `withActorLock` so concurrent casts never double-spend!
-  const actorCommitKey = actor ? getActorLockKey(actor) : null;
+  // 7b. Commit slot/rod atomically via `withActorLock` (if not already committed for ASF/Deafened roll)
   let resourceTx;
   try {
-    const commitOutcome = await withActorLock(actorCommitKey, async () => {
-      const recheck = validateSpellCastResources(actor, spell, profile);
-      if (!recheck.ok) {
-        return { blocked: true, reason: recheck.reason };
-      }
-      const tx = await commitSpellResources(actor, spell, profile, { skipRodDebit });
-      return { blocked: false, tx };
-    });
+    const commitOutcome = await ensureCommitted();
     if (commitOutcome.blocked) {
       await cleanupCreatedRegion();
       uiObj?.notifications?.warn?.(commitOutcome.reason);
@@ -2670,76 +3613,10 @@ export async function executeSpellCast({
     return { blocked: true, reason: "resource-commit-failed", error: err };
   }
 
-  // 7b. Master Spec v2.5 L4.6 Arcane Spell Failure (AbilityTypes.lean:175, CRB p. 83):
-  // Arcane somatic spells without Still Spell roll 1d100 vs ASF%; failure spends the slot and skips damage/saves!
-  const shouldRollAsf = profile.kind === "arcane"
-    && !profile.isSpellLike
-    && profile.components?.somatic === true
-    && !profile.isStill
-    && profile.asfTotal > 0;
-  if (shouldRollAsf) {
-    let asfRoll = null;
-    if (typeof rng === "function") {
-      asfRoll = Math.max(1, Math.min(100, Math.floor(rng() * 100) + 1));
-    }
-    else if (rng && typeof rng.rollDie === "function") {
-      asfRoll = Math.max(1, Math.min(100, Math.trunc(rng.rollDie(100))));
-    }
-    else if (typeof (runtime?.Roll ?? globalThis.Roll) === "function") {
-      const RollCtor = runtime?.Roll ?? globalThis.Roll;
-      try {
-        const r = new RollCtor("1d100");
-        await r.evaluate();
-        if (Number.isFinite(Number(r.total))) {
-          asfRoll = Math.max(1, Math.min(100, Math.trunc(Number(r.total))));
-        }
-      }
-      catch {
-        asfRoll = null;
-      }
-    }
-    if (asfRoll === null) {
-      asfRoll = Math.floor(Math.random() * 100) + 1;
-    }
-    if (asfRoll <= profile.asfTotal) {
-      await cleanupCreatedRegion();
-      const failureMsg = `Arcane Spell Failure! Rolled ${asfRoll}% vs ${profile.asfTotal}% ASF — ${profile.spellName} fails and its slot is expended.`;
-      uiObj?.notifications?.warn?.(failureMsg);
-      let failureChat = null;
-      if (ChatMsg && typeof ChatMsg.create === "function") {
-        try {
-          const speaker = typeof ChatMsg.getSpeaker === "function"
-            ? ChatMsg.getSpeaker({ actor })
-            : { alias: actor?.name ?? "Caster" };
-          failureChat = await ChatMsg.create({
-            speaker,
-            content: `<div class="pf1-next-card pf1-next-asf-failure"><strong>${profile.spellName} — Arcane Spell Failure</strong><p>${failureMsg}</p></div>`,
-            flags: {
-              "pf1-next": {
-                type: "spell-failure",
-                spellId: profile.spellId,
-                spellName: profile.spellName,
-                asfRoll,
-                asfTotal: profile.asfTotal,
-              },
-            },
-          });
-        }
-        catch {
-          // Slot is already spent per CRB p. 83; notification already displayed
-        }
-      }
-      return {
-        cast: false,
-        spellFailure: true,
-        asfRoll,
-        asfTotal: profile.asfTotal,
-        profile,
-        chatMessage: failureChat,
-        rodDebited: resourceTx.rodDebited,
-        rodRemainingUses: resourceTx.rodRemainingUses,
-      };
-    }
+  // 7c. Create duration region ONLY after ASF/Deafened & slot commit have succeeded!
+  if (typeof capture.commitDurationRegion === "function") {
+    createdDurationRegionDoc = await capture.commitDurationRegion();
+    finalRegionId = createdDurationRegionDoc?.id ?? finalRegionId;
   }
 
   // Build strictly player-safe public replay metadata (ZERO NPC defenses, ZERO NPC CL/SP/formula/identity, ZERO hidden/SECRET targets!)
@@ -2774,11 +3651,14 @@ export async function executeSpellCast({
       ? profile.saveSpec
       : (profile.saveSpec ? { type: profile.saveSpec.type, effect: profile.saveSpec.effect, persistent: Boolean(profile.saveSpec.persistent) } : null),
     template: profile.templateSpec ? { type: profile.templateSpec.type, distance: profile.templateSpec.distanceFt } : null,
-    regionId: capture.regionId,
+    regionId: finalRegionId,
     spellReplay: {
       spellId: profile.spellId,
       spellName: profile.spellName,
       spellLevel: profile.effectiveDcSpellLevel,
+      profileId: profile.spellbook?.bookId ?? null,
+      isSpellLike: profile.isSpellLike,
+      hasThoughtComponent: Boolean(!profile.isSpellLike && profile.components?.thought),
       school: profile.school,
       img: profile.img,
       caster: omitNpcCasterStats
@@ -2944,7 +3824,7 @@ export async function executeSpellCast({
     persistedViewModel,
     chatMessage,
     captureUnavailable,
-    regionId: capture.regionId,
+    regionId: finalRegionId,
     rodDebited: resourceTx.rodDebited,
     rodRemainingUses: resourceTx.rodRemainingUses,
   };

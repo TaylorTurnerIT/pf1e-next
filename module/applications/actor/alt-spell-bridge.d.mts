@@ -10,6 +10,14 @@ export function classifySpellProfile(spell: any, actor: any): {
   abilityKey: string;
   abilityTotal: number | null;
 };
+export function classifySlaFrequency(spell: any, isSpellLike?: boolean): {
+  bucket: "constant" | "at-will" | "per-day" | "per-week" | "per-month" | "per-year" | null;
+  unlimited: boolean;
+  usesValue: number | null;
+  usesMax: number | null;
+  resetsOnDailyRest: boolean;
+};
+export function applyIntensifiedCapIncrease(rawFormula: string): string;
 export function extractSpellActionProfile(spell: any, actor: any, options?: any): any;
 export function rollDeterministicFormula(formula: string, options?: any): number;
 export function rollSpellDamageParts(damageSpecs: any[], options?: any): Promise<{

@@ -36,6 +36,13 @@ import {
   type ShadowCastResult,
   type ShadowSpellKey,
 } from "../engine/shadow-disbelief";
+import {
+  evaluateConcealmentMissChance,
+  evaluateMirrorImageHit,
+  type ConcealmentAttackerCounters,
+  type ConcealmentSourceSpec,
+  type SpellDefenseProtectionsResult,
+} from "./spell-defense-mechanics";
 import { createRuleCitation, type RuleCitation, type SaveKey } from "../engine/types";
 import { isConditionOrTraitImmune } from "./conditions-next";
 import { evaluateSwarmDefenses, isSwarmImmuneToSingleTargetSpell } from "./universal-monster-rules";
@@ -332,13 +339,57 @@ export interface SpellTargetInput {
   readonly isConstruct?: boolean;
   readonly currentHp?: number;
   readonly maxHp?: number;
+  /** Target Touch AC for weaponlike ray/touch spells (CRB p. 184). */
+  readonly touchAc?: number;
+  /** True when the target has an active *Shield* spell (blocks *Magic Missile*, CRB p. 342). */
+  readonly hasShieldSpell?: boolean;
+  /** Active concealment/miss-chance sources on target (Blur, Displacement, Blink, Invisibility, etc.). */
+  readonly concealmentSources?: readonly ConcealmentSourceSpec[];
+  /** Active *Mirror Image* figment count (0..8). */
+  readonly mirrorImages?: number;
+  /** True when the target is invisible (for Mirror Image / concealment evaluation). */
+  readonly invisible?: boolean;
+  /** Evaluated active protective buff immunities & non-stacking bonuses from `evaluateSpellDefenseProtections`. */
+  readonly spellProtections?: SpellDefenseProtectionsResult;
   /** Optional pre-rolled d20 values for interactive table play or targeted overrides. */
   readonly preRolled?: {
     readonly sr?: number;
     readonly disbelief?: number;
     readonly save?: number;
     readonly persistentSave?: number;
+    readonly attackRolls?: readonly number[];
   };
+}
+
+export interface SpellTouchAttackSpec {
+  readonly kind: "melee-touch" | "ranged-touch";
+  readonly bonus: number;
+  readonly attackMode?: "melee" | "ranged" | "force";
+  readonly critThreatMin?: number;
+  readonly critMultiplier?: number;
+  readonly counters?: ConcealmentAttackerCounters;
+  /** Number of rays/projectiles aimed at this target (default 1). */
+  readonly projectileCount?: number;
+  /** Optional per-projectile damage parts (defaults to spell's `damageParts` per ray). */
+  readonly projectileDamageParts?: readonly (readonly DamagePart[])[];
+}
+
+export interface SpellTouchProjectileOutcome {
+  readonly projectileIndex: number;
+  readonly natural: number;
+  readonly attackBonus: number;
+  readonly total: number;
+  readonly targetTouchAc: number;
+  readonly hitsAc: boolean;
+  readonly concealmentMissChance: number;
+  readonly concealmentMissed: boolean;
+  readonly mirrorImageOutcome: string | null;
+  readonly hitRealTarget: boolean;
+  readonly critThreat: boolean;
+  readonly critConfirmNatural: number | null;
+  readonly critConfirmed: boolean;
+  readonly critMultiplier: number;
+  readonly finalHpDamage: number;
 }
 
 export interface SpellSaveSpec {
@@ -471,6 +522,14 @@ export interface SpellCastInput {
   readonly minHpFloor?: number;
   /** Explicit area-of-effect flag (triggers Swarm +50% AoE vulnerability and bypasses single-target swarm immunity). */
   readonly isAreaEffect?: boolean;
+  /** True for *Magic Missile* (auto-hits, blocked by *Shield* spell, bypasses Mirror Image). */
+  readonly isMagicMissile?: boolean;
+  /** Number of auto-hit projectiles (e.g. *Magic Missile* 1..5 missiles) when not using `touchAttack`. */
+  readonly projectileCount?: number;
+  /** Per-projectile damage parts for multi-missile auto-hit spells (e.g. *Magic Missile*). */
+  readonly projectileDamageParts?: readonly (readonly DamagePart[])[];
+  /** Weaponlike spell touch-attack spec (CRB pp. 184, 337: Touch AC, concealment, Mirror Image, 20/×2 crits). */
+  readonly touchAttack?: SpellTouchAttackSpec;
   readonly targets: readonly SpellTargetInput[];
   readonly rng?: SpellRngInput;
 }
@@ -492,6 +551,7 @@ export interface SpellResistanceOutcome {
 
 export interface ShadowDisbeliefOutcome {
   readonly active: true;
+  readonly status?: "resolved" | "pending" | "willing";
   readonly spellKey: ShadowSpellKey;
   readonly spellName: string;
   readonly solidShadows: boolean;
@@ -549,6 +609,7 @@ export interface TargetSpellResolutionState {
   readonly isConstruct?: boolean;
   readonly currentHp?: number;
   readonly maxHp?: number;
+  readonly spellProtections?: SpellDefenseProtectionsResult;
 }
 
 export interface TargetSpellOutcome {
@@ -568,6 +629,8 @@ export interface TargetSpellOutcome {
   readonly finalHpDamage: number;
   readonly hpHealAmount?: number;
   readonly polarityOutcome?: EnergyPolarityOutcomeKind;
+  readonly touchAttacks?: readonly SpellTouchProjectileOutcome[];
+  readonly mirrorImagesRemaining?: number;
   readonly appliedConditions: readonly AppliedSpellCondition[];
   readonly notes: readonly string[];
   /** Private target stats snapshot for deterministic interactive save/SR follow-ups (kept GM-only). */
@@ -728,6 +791,7 @@ function evaluateTargetDamageAndConditions(
   isAreaEffect = false,
   spellDescriptors: readonly string[] = [],
   targetConditionImmunity: readonly string[] = [],
+  spellProtections?: SpellDefenseProtectionsResult,
 ): {
   readonly damage: DamageResolutionResult | null;
   readonly finalHpDamage: number;
@@ -735,7 +799,7 @@ function evaluateTargetDamageAndConditions(
   readonly polarityOutcome?: EnergyPolarityOutcomeKind;
   readonly appliedConditions: readonly AppliedSpellCondition[];
 } {
-  if (saveOutcome?.status === "pending") {
+  if (saveOutcome?.status === "pending" || shadowOutcome?.status === "pending") {
     return {
       damage: null,
       finalHpDamage: 0,
@@ -868,6 +932,39 @@ function evaluateTargetDamageAndConditions(
     notes.push(`${featName} negated partial effect`);
   }
 
+  // CRB p. 340: For disbelieved nondamaging shadow effects:
+  // - Shadow Evocation / Greater Shadow Evocation have NO effect (0%) against disbelievers.
+  // - Shadow Conjuration / Greater Shadow Conjuration / Shades roll a SINGLE per-target d100
+  //   against effectiveReality * 100 (NOT a separate roll per condition!).
+  let shadowNonDamagingConditionsBlocked = false;
+  if (
+    shadowOutcome?.disbelieved &&
+    shadowMagic?.rollNonDamagingRealityCheck &&
+    shadowOutcome.realityMultiplier < 1.0
+  ) {
+    const isShadowEvocation =
+      shadowOutcome.spellKey === "shadow_evocation" ||
+      shadowOutcome.spellKey === "greater_shadow_evocation";
+    if (isShadowEvocation) {
+      shadowNonDamagingConditionsBlocked = true;
+      if (conditions.length > 0) {
+        notes.push("Disbelieved nondamaging Shadow Evocation has no effect (CRB p. 340)");
+      }
+    } else if (conditions.length > 0) {
+      const pctRoll = rng.rollDie(100);
+      if (pctRoll > shadowOutcome.realityPercent) {
+        shadowNonDamagingConditionsBlocked = true;
+        notes.push(`Disbelieved shadow nondamaging effect avoided (d% ${pctRoll} > ${shadowOutcome.realityPercent}%)`);
+      }
+    }
+  }
+
+  const fomBlocksCondition = (condId: string): boolean => {
+    if (!spellProtections?.freedomOfMovement.active) return false;
+    const norm = condId.trim().toLowerCase();
+    return norm === "paralyzed" || norm === "grappled" || norm === "entangled";
+  };
+
   for (const cond of conditions) {
     let shouldApply = false;
     switch (cond.applyOn) {
@@ -883,17 +980,13 @@ function evaluateTargetDamageAndConditions(
         break;
     }
 
-    if (
-      shouldApply &&
-      shadowOutcome?.disbelieved &&
-      shadowMagic?.rollNonDamagingRealityCheck &&
-      shadowOutcome.realityMultiplier < 1.0
-    ) {
-      const pctRoll = rng.rollDie(100);
-      if (pctRoll > shadowOutcome.realityPercent) {
-        shouldApply = false;
-        notes.push(`Disbelieved shadow condition (${cond.conditionId}) avoided`);
-      }
+    if (shouldApply && shadowNonDamagingConditionsBlocked) {
+      shouldApply = false;
+    }
+
+    if (shouldApply && fomBlocksCondition(cond.conditionId)) {
+      notes.push(`Freedom of Movement blocked ${formatConditionLabel(cond)}`);
+      shouldApply = false;
     }
 
     if (shouldApply) {
@@ -1017,6 +1110,16 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
   const isDeathSpell = spellDescriptors.includes("death");
   const isSleepSpell =
     spellDescriptors.includes("sleep") || /^(sleep|deep slumber)$/i.test(input.spellName.trim());
+  const isMentalControlSpell =
+    spellDescriptors.includes("charm") || spellDescriptors.includes("compulsion");
+  const isNegativeEnergySpell =
+    spellDescriptors.includes("negative")
+    || rawParts.some((p) => String(p.damageType ?? "").trim().toLowerCase() === "negative")
+    || input.energyPolarity === "harm-living-heal-undead";
+  const isInfoDivinationSpell = String(input.school ?? "").trim().toLowerCase().startsWith("div");
+  const isMagicMissile = Boolean(
+    input.isMagicMissile || /^magic\s+missile$/i.test(input.spellName.trim()),
+  );
 
   for (const target of included) {
     const disposition = normalizeDisposition(target.disposition);
@@ -1027,9 +1130,15 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
     const targetSr = Math.max(0, Math.trunc(target.sr ?? 0));
     const notes: string[] = [];
     const targetCondImm = target.conditionImmunity ?? [];
+    const creatureTypesLower = (target.defenses?.creatureTypes ?? []).map((t) => String(t).trim().toLowerCase());
     const targetIsUndead = Boolean(
-      target.isUndead || target.defenses?.isUndead || target.defenses?.creatureTypes?.includes("undead"),
+      target.isUndead || target.defenses?.isUndead || creatureTypesLower.includes("undead"),
     );
+    const targetIsConstruct = Boolean(
+      target.isConstruct || target.defenses?.isConstruct || creatureTypesLower.includes("construct"),
+    );
+    const targetIsPlant = creatureTypesLower.includes("plant");
+    const targetProtections = target.spellProtections;
     const targetState: TargetSpellResolutionState = {
       saves: { ...target.saves },
       sr: targetSr,
@@ -1043,11 +1152,15 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
       ...(target.isConstruct !== undefined ? { isConstruct: target.isConstruct } : {}),
       ...(target.currentHp !== undefined ? { currentHp: target.currentHp } : {}),
       ...(target.maxHp !== undefined ? { maxHp: target.maxHp } : {}),
+      ...(targetProtections ? { spellProtections: targetProtections } : {}),
     };
 
-    // 0. Creature-type / Swarm / Condition Spell Immunities (Bestiary pp. 315-316, CRB p. 22)
+    // 0. Creature-type / Swarm / Protective-Buff / Shield / Condition Spell Immunities
     let spellImmunityReason: string | null = null;
-    if (!isAreaEffect && target.defenses?.swarmSize) {
+    if (isMagicMissile && target.hasShieldSpell) {
+      spellImmunityReason = "Blocked by Shield spell (CRB p. 342)";
+    }
+    if (!spellImmunityReason && !isAreaEffect && target.defenses?.swarmSize) {
       const swarmDef = evaluateSwarmDefenses({
         constituentSize: target.defenses.swarmSize,
         isHiveMindOrIntelligent: !target.mindless,
@@ -1059,15 +1172,45 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
     if (
       !spellImmunityReason
       && isMindAffectingSpell
-      && (target.mindless || targetIsUndead || isConditionOrTraitImmune("mind-affecting", targetCondImm))
+      && (
+        target.mindless
+        || targetIsUndead
+        || targetIsConstruct
+        || targetIsPlant
+        || isConditionOrTraitImmune("mind-affecting", targetCondImm)
+      )
     ) {
       spellImmunityReason = "Target is immune to mind-affecting effects";
     }
-    if (!spellImmunityReason && isDeathSpell && (targetIsUndead || target.isConstruct)) {
+    if (!spellImmunityReason && isDeathSpell && (targetIsUndead || targetIsConstruct)) {
       spellImmunityReason = "Target is immune to death effects";
     }
     if (!spellImmunityReason && isSleepSpell && isConditionOrTraitImmune("sleep", targetCondImm)) {
       spellImmunityReason = "Target is immune to sleep effects";
+    }
+    // Protective buff immunities from `evaluateSpellDefenseProtections` (CRB pp. 264, 314, 327)
+    if (
+      !spellImmunityReason
+      && targetProtections?.deathWard.blocksNegativeEnergy
+      && isNegativeEnergySpell
+      && !targetIsUndead
+      && !target.negativeEnergyAffinity
+    ) {
+      spellImmunityReason = "Death Ward blocks negative energy and energy drain (CRB p. 264)";
+    }
+    if (
+      !spellImmunityReason
+      && targetProtections?.mindBlank.blocksInfoDivination
+      && isInfoDivinationSpell
+    ) {
+      spellImmunityReason = "Mind Blank blocks information-gathering divination (CRB p. 314)";
+    }
+    if (
+      !spellImmunityReason
+      && targetProtections?.protectionFromAlignment.blocksMentalControl
+      && isMentalControlSpell
+    ) {
+      spellImmunityReason = "Protection from Alignment blocks mental control (CRB p. 327)";
     }
     if (spellImmunityReason) {
       notes.push(spellImmunityReason);
@@ -1082,7 +1225,7 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
         affected: false,
         sr: {
           checked: false,
-          status: input.sr ? (targetSr > 0 ? "no-sr" : "no-sr") : "not-applicable",
+          status: input.sr ? (targetSr > 0 ? "not-applicable" : "no-sr") : "not-applicable",
           targetSr,
           natural: null,
           casterLevel,
@@ -1194,13 +1337,19 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
       continue;
     }
 
-    // 2. Shadow Magic Disbelief Check (CRB pp. 340-341; willing allies always get 100% reality)
+    // 2. Shadow Magic Disbelief Check (CRB pp. 340-341; willing allies always get 100% reality;
+    //    defer PC disbelief in prompt modes instead of eagerly auto-rolling!)
     let shadowOutcome: ShadowDisbeliefOutcome | null = null;
     if (input.shadowMagic && shadowAnalytics) {
       const willing = Boolean(target.willing);
+      const shouldDeferDisbelief =
+        !willing
+        && target.preRolled?.disbelief === undefined
+        && (saveResolutionMode === "prompt-all" || (saveResolutionMode === "auto-npc-prompt-pc" && !isNpc));
       if (willing) {
         shadowOutcome = {
           active: true,
+          status: "willing",
           spellKey: shadowAnalytics.spellKey,
           spellName: shadowAnalytics.spellName,
           solidShadows: shadowAnalytics.solidShadows,
@@ -1221,6 +1370,29 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
           originalBookVerified: false,
         };
         notes.push("Willing target accepts shadow spell at 100% reality");
+      } else if (shouldDeferDisbelief) {
+        shadowOutcome = {
+          active: true,
+          status: "pending",
+          spellKey: shadowAnalytics.spellKey,
+          spellName: shadowAnalytics.spellName,
+          solidShadows: shadowAnalytics.solidShadows,
+          legal: shadowAnalytics.legal,
+          blockedReason: shadowAnalytics.blockedReason,
+          effectiveSlotLevel: shadowAnalytics.effectiveSlotLevel,
+          disbeliefDc: shadowDisbeliefDc,
+          willing: false,
+          checked: false,
+          natural: null,
+          willBonus: target.saves.will,
+          total: null,
+          disbelieved: false,
+          baseReality: shadowAnalytics.baseReality,
+          effectiveReality: shadowEffectiveReality,
+          realityMultiplier: 1.0,
+          realityPercent: 100,
+          originalBookVerified: false,
+        };
       } else {
         const roll = rollSavingThrow(
           "will",
@@ -1234,6 +1406,7 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
         const realityPercent = Math.round(realityMultiplier * 100);
         shadowOutcome = {
           active: true,
+          status: "resolved",
           spellKey: shadowAnalytics.spellKey,
           spellName: shadowAnalytics.spellName,
           solidShadows: shadowAnalytics.solidShadows,
@@ -1259,12 +1432,233 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
       }
     }
 
-    // 3. Primary Saving Throw (Fort / Ref / Will)
+    // 2b. Weaponlike Spell Touch Attack / Multi-Ray Resolution (CRB pp. 184, 337)
+    let touchAttacks: SpellTouchProjectileOutcome[] | undefined;
+    let mirrorImagesRemaining: number | undefined;
+    let effectiveDamagePartsForTarget: readonly DamagePart[] = rawParts;
+    let touchHitAny = true;
+    let multiRayDamageOverride: { damage: DamageResolutionResult | null; finalHpDamage: number } | null = null;
+
+    if (input.touchAttack) {
+      const ta = input.touchAttack;
+      const projCount = Math.max(1, Math.trunc(ta.projectileCount ?? input.projectileCount ?? 1));
+      const targetTouchAc = typeof target.touchAc === "number" && Number.isFinite(target.touchAc)
+        ? Math.trunc(target.touchAc)
+        : 10;
+      const critThreatMin = Math.max(2, Math.min(20, Math.trunc(ta.critThreatMin ?? 20)));
+      const critMultiplier = Math.max(2, Math.trunc(ta.critMultiplier ?? 2));
+      const attackMode = ta.attackMode ?? (ta.kind === "melee-touch" ? "melee" : "ranged");
+      let currentImages = Math.max(0, Math.min(8, Math.trunc(target.mirrorImages ?? 0)));
+      const concealmentSources: readonly ConcealmentSourceSpec[] = target.concealmentSources ?? [];
+      const combatRngAdapter = { rollDie: (sides: number) => rng.rollDie(sides) };
+      const preAttackRolls = target.preRolled?.attackRolls ?? [];
+      let preRollIdx = 0;
+      const nextAttackD20 = (): number => {
+        if (preRollIdx < preAttackRolls.length) {
+          const v = preAttackRolls[preRollIdx]!;
+          preRollIdx += 1;
+          return Math.max(1, Math.min(20, Math.trunc(v)));
+        }
+        return rng.rollDie(20);
+      };
+
+      touchAttacks = [];
+      let hitCount = 0;
+      let totalRayFinalHp = 0;
+      let lastRayDamageResult: DamageResolutionResult | null = null;
+      const combinedPartBreakdowns: DamageResolutionResult["partBreakdowns"][number][] = [];
+
+      for (let pIdx = 0; pIdx < projCount; pIdx += 1) {
+        const nat = nextAttackD20();
+        const total = nat + Math.trunc(ta.bonus);
+        const hitsAc = nat === 1 ? false : (nat === 20 ? true : total >= targetTouchAc);
+        let concealmentMissChance = 0;
+        let concealmentMissed = false;
+        let mirrorImageOutcome: string | null = null;
+        let hitRealTarget = hitsAc;
+        let critThreat = false;
+        let critConfirmNatural: number | null = null;
+        let critConfirmed = false;
+        let appliedCritMult = 1;
+        let projFinalHp = 0;
+
+        if (hitsAc && (concealmentSources.length > 0 || ta.counters?.attackerBlinded)) {
+          const concRes = evaluateConcealmentMissChance({
+            sources: concealmentSources,
+            attackMode,
+            requiresAttackRoll: true,
+            counters: ta.counters,
+            rng: combatRngAdapter,
+          });
+          concealmentMissChance = concRes.effectiveMissChance;
+          if (concRes.missed === true) {
+            concealmentMissed = true;
+            hitRealTarget = false;
+          }
+        }
+
+        if (currentImages > 0 && !concealmentMissed) {
+          const missMargin = hitsAc ? 0 : Math.max(1, targetTouchAc - total);
+          const miRes = evaluateMirrorImageHit({
+            currentImages,
+            attackHitsTargetAc: hitsAc,
+            missMargin,
+            isAreaEffect: false,
+            isMagicMissile: false,
+            attackerHasTrueSeeing: ta.counters?.trueSeeing,
+            attackerHasBlindsight: ta.counters?.blindsight,
+            attackerEyesClosedOrBlinded: ta.counters?.attackerBlinded,
+            targetInvisible: target.invisible,
+            attackerSeesInvisible: ta.counters?.seeInvisibility,
+            rng: combatRngAdapter,
+          });
+          mirrorImageOutcome = miRes.outcome;
+          currentImages = miRes.imagesRemaining;
+          if (miRes.outcome === "hits-image") {
+            hitRealTarget = false;
+          }
+        }
+
+        if (hitRealTarget) {
+          hitCount += 1;
+          critThreat = nat >= critThreatMin;
+          if (critThreat && !target.defenses?.immuneCritical) {
+            critConfirmNatural = nextAttackD20();
+            const confirmTotal = critConfirmNatural + Math.trunc(ta.bonus);
+            critConfirmed = critConfirmNatural === 20
+              || (critConfirmNatural !== 1 && confirmTotal >= targetTouchAc);
+            if (critConfirmed) {
+              appliedCritMult = critMultiplier;
+              notes.push(`Ray #${pIdx + 1} confirmed critical hit (×${critMultiplier})`);
+            }
+          }
+
+          const baseProjParts = ta.projectileDamageParts?.[pIdx] ?? rawParts;
+          const realityMult = shadowOutcome ? shadowOutcome.realityMultiplier : 1.0;
+          const scaledProjParts: DamagePart[] = baseProjParts.map((part) => {
+            const critAmt = Math.max(0, Math.floor(part.amount)) * appliedCritMult;
+            return {
+              ...part,
+              amount: realityMult === 1.0 ? critAmt : Math.floor(critAmt * realityMult),
+            };
+          });
+          if (scaledProjParts.length > 0 && (!input.energyPolarity || input.energyPolarity === "none") && !input.save) {
+            const rayRes = resolveDamage(
+              {
+                parts: scaledProjParts,
+                isSpellOrSupernatural: true,
+                isMagical: true,
+                isAreaEffect: false,
+                ...(spellDescriptors.length > 0 ? { traits: spellDescriptors } : {}),
+                ...(!input.sr ? { ignoresDR: false } : {}),
+              },
+              target.defenses ?? {},
+            );
+            projFinalHp = rayRes.finalHpDamage;
+            totalRayFinalHp += projFinalHp;
+            lastRayDamageResult = rayRes;
+            for (const pb of rayRes.partBreakdowns) combinedPartBreakdowns.push(pb);
+          }
+        }
+
+        touchAttacks.push({
+          projectileIndex: pIdx,
+          natural: nat,
+          attackBonus: Math.trunc(ta.bonus),
+          total,
+          targetTouchAc,
+          hitsAc,
+          concealmentMissChance,
+          concealmentMissed,
+          mirrorImageOutcome,
+          hitRealTarget,
+          critThreat,
+          critConfirmNatural,
+          critConfirmed,
+          critMultiplier: appliedCritMult,
+          finalHpDamage: projFinalHp,
+        });
+      }
+
+      mirrorImagesRemaining = currentImages;
+      touchHitAny = hitCount > 0;
+      if (!touchHitAny) {
+        effectiveDamagePartsForTarget = [];
+        notes.push("Touch attack missed");
+      } else if (!input.save && (!input.energyPolarity || input.energyPolarity === "none")) {
+        multiRayDamageOverride = {
+          damage: lastRayDamageResult
+            ? {
+                ...lastRayDamageResult,
+                finalHpDamage: totalRayFinalHp,
+                partBreakdowns: combinedPartBreakdowns,
+              }
+            : null,
+          finalHpDamage: totalRayFinalHp,
+        };
+      } else {
+        // Scale parts for single-save/polarity touch spells (e.g., Disintegrate, Harm, Inflict)
+        const hitRay = touchAttacks.find((r) => r.hitRealTarget)!;
+        const mult = hitRay.critMultiplier;
+        effectiveDamagePartsForTarget = mult > 1
+          ? rawParts.map((p) => ({ ...p, amount: Math.max(0, Math.floor(p.amount)) * mult }))
+          : rawParts;
+      }
+    } else if (
+      isMagicMissile
+      && Array.isArray(input.projectileDamageParts)
+      && input.projectileDamageParts.length > 1
+    ) {
+      // Multi-missile Magic Missile: aggregate all missiles' force damage parts cleanly
+      effectiveDamagePartsForTarget = input.projectileDamageParts.flat();
+    }
+
+    if (input.touchAttack && !touchHitAny) {
+      outcomes.push({
+        targetId: target.id,
+        targetUuid,
+        targetName: target.name,
+        publicName,
+        disposition,
+        hidden,
+        isNpc,
+        affected: false,
+        sr: srOutcome,
+        shadow: shadowOutcome,
+        save: null,
+        damage: null,
+        rawDamageParts: rawParts,
+        finalHpDamage: 0,
+        touchAttacks,
+        ...(mirrorImagesRemaining !== undefined ? { mirrorImagesRemaining } : {}),
+        appliedConditions: [],
+        notes,
+        targetState,
+      });
+      continue;
+    }
+
+    // 3. Primary Saving Throw (Fort / Ref / Will) with protective buff bonuses (Death Ward +4 morale, Mind Blank +8 res, Prot +2 res)
     let saveOutcome: SavingThrowOutcome | null = null;
+    let protectionSaveBonus = 0;
+    if (targetProtections) {
+      if (isDeathSpell && targetProtections.deathWard.moraleBonusVsDeathEffects > 0) {
+        protectionSaveBonus += targetProtections.deathWard.moraleBonusVsDeathEffects;
+        notes.push(`Death Ward +${targetProtections.deathWard.moraleBonusVsDeathEffects} morale vs death`);
+      }
+      if (isMindAffectingSpell && targetProtections.mindBlank.resistanceBonusAddedVsMindAffecting > 0) {
+        protectionSaveBonus += targetProtections.mindBlank.resistanceBonusAddedVsMindAffecting;
+        notes.push(`Mind Blank +${targetProtections.mindBlank.resistanceBonusAddedVsMindAffecting} resistance vs mind-affecting`);
+      }
+      if (targetProtections.protectionFromAlignment.resistanceSaveBonusAdded > 0) {
+        protectionSaveBonus += targetProtections.protectionFromAlignment.resistanceSaveBonusAdded;
+        notes.push(`Protection from Alignment +${targetProtections.protectionFromAlignment.resistanceSaveBonusAdded} resistance`);
+      }
+    }
 
     if (input.save) {
       const saveSpec = input.save;
-      const saveBonus = target.saves[saveSpec.type];
+      const saveBonus = target.saves[saveSpec.type] + protectionSaveBonus;
       const shouldDeferSave =
         target.preRolled?.save === undefined && (
           saveResolutionMode === "prompt-all" ||
@@ -1343,35 +1737,58 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
       }
     }
 
-    // 4 & 5. Damage + Condition Resolution (deferred cleanly while save.status === "pending")
-    const evaluated = evaluateTargetDamageAndConditions(
-      rawParts,
-      conditions,
-      input.shadowMagic ?? null,
-      target.defenses,
-      saveOutcome,
-      input.save ?? null,
-      shadowOutcome,
-      rng,
-      notes,
-      input.energyPolarity && input.energyPolarity !== "none"
-        ? {
-          energyPolarity: input.energyPolarity,
-          ...(input.minHpFloor !== undefined ? { minHpFloor: input.minHpFloor } : {}),
-          targetInfo: {
-            isUndead: target.isUndead,
-            negativeEnergyAffinity: target.negativeEnergyAffinity,
-            isConstruct: target.isConstruct,
-            currentHp: target.currentHp,
-            maxHp: target.maxHp,
-          },
+    // 4 & 5. Damage + Condition Resolution (deferred cleanly while save or shadow disbelief is "pending")
+    const evaluated = multiRayDamageOverride
+      ? {
+          ...evaluateTargetDamageAndConditions(
+            [],
+            conditions,
+            input.shadowMagic ?? null,
+            target.defenses,
+            saveOutcome,
+            input.save ?? null,
+            shadowOutcome,
+            rng,
+            notes,
+            undefined,
+            Boolean(input.sr),
+            isAreaEffect,
+            spellDescriptors,
+            targetCondImm,
+            targetProtections,
+          ),
+          damage: multiRayDamageOverride.damage,
+          finalHpDamage: multiRayDamageOverride.finalHpDamage,
         }
-        : undefined,
-      Boolean(input.sr),
-      isAreaEffect,
-      spellDescriptors,
-      targetCondImm,
-    );
+      : evaluateTargetDamageAndConditions(
+          effectiveDamagePartsForTarget,
+          conditions,
+          input.shadowMagic ?? null,
+          target.defenses,
+          saveOutcome,
+          input.save ?? null,
+          shadowOutcome,
+          rng,
+          notes,
+          input.energyPolarity && input.energyPolarity !== "none"
+            ? {
+              energyPolarity: input.energyPolarity,
+              ...(input.minHpFloor !== undefined ? { minHpFloor: input.minHpFloor } : {}),
+              targetInfo: {
+                isUndead: target.isUndead,
+                negativeEnergyAffinity: target.negativeEnergyAffinity,
+                isConstruct: target.isConstruct,
+                currentHp: target.currentHp,
+                maxHp: target.maxHp,
+              },
+            }
+            : undefined,
+          Boolean(input.sr),
+          isAreaEffect,
+          spellDescriptors,
+          targetCondImm,
+          targetProtections,
+        );
 
     outcomes.push({
       targetId: target.id,
@@ -1390,6 +1807,8 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
       finalHpDamage: evaluated.finalHpDamage,
       ...(evaluated.hpHealAmount > 0 ? { hpHealAmount: evaluated.hpHealAmount } : {}),
       ...(evaluated.polarityOutcome ? { polarityOutcome: evaluated.polarityOutcome } : {}),
+      ...(touchAttacks ? { touchAttacks } : {}),
+      ...(mirrorImagesRemaining !== undefined ? { mirrorImagesRemaining } : {}),
       appliedConditions: evaluated.appliedConditions,
       notes,
       targetState,
@@ -1505,6 +1924,108 @@ export function applyTargetSrRoll(
       };
     }
 
+    // SR overcome: evaluate Shadow disbelief (CRB p. 340: overcoming SR triggers Shadow Will disbelief!)
+    let nextShadow: ShadowDisbeliefOutcome | null = outcome.shadow;
+    if (resolution.shadowMagic && resolution.shadowAnalytics && !nextShadow) {
+      const sm = resolution.shadowMagic;
+      const sa = resolution.shadowAnalytics;
+      const shadowEffectiveReality = effectiveRealityFraction(sm.spellKey, Boolean(sm.solidShadows));
+      const shadowDisbeliefDc = computeShadowDC({
+        spellKey: sm.spellKey,
+        casterStatMod: sm.casterStatMod ?? 0,
+        spellFocusBonus: sm.spellFocusBonus ?? 0,
+        extraDcBonus: sm.extraDcBonus ?? 0,
+        dcOverride: sm.disbeliefDc,
+      });
+      const willing = Boolean(outcome.targetState?.willing);
+      const willBonus = outcome.targetState?.saves.will ?? 0;
+      const shouldDeferDisbelief =
+        !willing
+        && !options.autoResolveSave
+        && (
+          resolution.saveResolutionMode === "prompt-all"
+          || (resolution.saveResolutionMode === "auto-npc-prompt-pc" && !outcome.isNpc)
+        );
+      if (willing) {
+        nextShadow = {
+          active: true,
+          status: "willing",
+          spellKey: sa.spellKey,
+          spellName: sa.spellName,
+          solidShadows: sa.solidShadows,
+          legal: sa.legal,
+          blockedReason: sa.blockedReason,
+          effectiveSlotLevel: sa.effectiveSlotLevel,
+          disbeliefDc: shadowDisbeliefDc,
+          willing: true,
+          checked: false,
+          natural: null,
+          willBonus,
+          total: null,
+          disbelieved: false,
+          baseReality: sa.baseReality,
+          effectiveReality: shadowEffectiveReality,
+          realityMultiplier: 1.0,
+          realityPercent: 100,
+          originalBookVerified: false,
+        };
+        notes.push("Willing target accepts shadow spell at 100% reality");
+      } else if (shouldDeferDisbelief) {
+        nextShadow = {
+          active: true,
+          status: "pending",
+          spellKey: sa.spellKey,
+          spellName: sa.spellName,
+          solidShadows: sa.solidShadows,
+          legal: sa.legal,
+          blockedReason: sa.blockedReason,
+          effectiveSlotLevel: sa.effectiveSlotLevel,
+          disbeliefDc: shadowDisbeliefDc,
+          willing: false,
+          checked: false,
+          natural: null,
+          willBonus,
+          total: null,
+          disbelieved: false,
+          baseReality: sa.baseReality,
+          effectiveReality: shadowEffectiveReality,
+          realityMultiplier: 1.0,
+          realityPercent: 100,
+          originalBookVerified: false,
+        };
+      } else {
+        const disbeliefRoll = rollSavingThrow("will", shadowDisbeliefDc, willBonus, rng);
+        const disbelieved = disbeliefRoll.passed;
+        const realityMultiplier = disbelieved ? shadowEffectiveReality : 1.0;
+        const realityPercent = Math.round(realityMultiplier * 100);
+        nextShadow = {
+          active: true,
+          status: "resolved",
+          spellKey: sa.spellKey,
+          spellName: sa.spellName,
+          solidShadows: sa.solidShadows,
+          legal: sa.legal,
+          blockedReason: sa.blockedReason,
+          effectiveSlotLevel: sa.effectiveSlotLevel,
+          disbeliefDc: shadowDisbeliefDc,
+          willing: false,
+          checked: true,
+          natural: disbeliefRoll.natural,
+          willBonus,
+          total: disbeliefRoll.total,
+          disbelieved,
+          baseReality: sa.baseReality,
+          effectiveReality: shadowEffectiveReality,
+          realityMultiplier,
+          realityPercent,
+          originalBookVerified: false,
+        };
+        if (disbelieved) {
+          notes.push(`Disbelieved shadow spell (${realityPercent}% reality)`);
+        }
+      }
+    }
+
     // SR overcome: transition save to pending (or auto-resolve if requested) and re-evaluate damage/conditions
     let nextSave: SavingThrowOutcome | null = outcome.save;
     if (resolution.saveSpec) {
@@ -1552,7 +2073,7 @@ export function applyTargetSrRoll(
       outcome.targetState?.defenses,
       nextSave,
       resolution.saveSpec,
-      outcome.shadow,
+      nextShadow,
       rng,
       notes,
       resolution.energyPolarity && resolution.energyPolarity !== "none"
@@ -1572,12 +2093,14 @@ export function applyTargetSrRoll(
       Boolean(resolution.isAreaEffect || resolution.template),
       resolution.spellContext?.descriptors ?? [],
       outcome.targetState?.conditionImmunity ?? [],
+      outcome.targetState?.spellProtections,
     );
 
     return {
       ...outcome,
       affected: true,
       sr: srOutcome,
+      shadow: nextShadow,
       save: nextSave,
       damage: evaluated.damage,
       finalHpDamage: evaluated.finalHpDamage,
@@ -1732,6 +2255,528 @@ export function resolvePendingNpcTargets(
   return current;
 }
 
+/**
+ * Pure deterministic state transition for a deferred Shadow Magic Will disbelief save
+ * (used when a PC target's Shadow disbelief was deferred in `"auto-npc-prompt-pc"` / `"prompt-all"` mode).
+ */
+export function applyTargetShadowDisbeliefRoll(
+  resolution: SpellCastResolution,
+  targetId: string,
+  natural: number,
+  options: {
+    readonly willBonusOverride?: number;
+    readonly rng?: SpellRngInput;
+    readonly forceOverwrite?: boolean;
+  } = {},
+): SpellCastResolution {
+  if (!resolution.shadowMagic || !resolution.shadowAnalytics) return resolution;
+  const rng = normalizeRng(options.rng);
+  const clampedNat = Math.max(1, Math.min(20, Math.trunc(natural)));
+
+  let changed = false;
+  const nextOutcomes = resolution.outcomes.map((outcome) => {
+    if (outcome.targetId !== targetId && outcome.targetUuid !== targetId) return outcome;
+    if (!outcome.sr.overcome || !outcome.shadow) return outcome;
+    if (!options.forceOverwrite && outcome.shadow.status !== "pending") return outcome;
+
+    changed = true;
+    const willBonus = options.willBonusOverride !== undefined && Number.isFinite(options.willBonusOverride)
+      ? Math.trunc(options.willBonusOverride)
+      : (outcome.targetState?.saves.will ?? outcome.shadow.willBonus);
+    const roll = rollSavingThrow("will", outcome.shadow.disbeliefDc, willBonus, rng, clampedNat);
+    const disbelieved = roll.passed;
+    const realityMultiplier = disbelieved ? outcome.shadow.effectiveReality : 1.0;
+    const realityPercent = Math.round(realityMultiplier * 100);
+    const nextShadow: ShadowDisbeliefOutcome = {
+      ...outcome.shadow,
+      status: "resolved",
+      checked: true,
+      natural: roll.natural,
+      willBonus,
+      total: roll.total,
+      disbelieved,
+      realityMultiplier,
+      realityPercent,
+    };
+    const notes = outcome.notes.filter((n) => !n.startsWith("Disbelieved shadow "));
+    if (disbelieved) {
+      notes.push(`Disbelieved shadow spell (${realityPercent}% reality)`);
+    }
+
+    const evaluated = evaluateTargetDamageAndConditions(
+      outcome.rawDamageParts.length > 0 ? outcome.rawDamageParts : resolution.rawDamageParts,
+      resolution.conditions,
+      resolution.shadowMagic,
+      outcome.targetState?.defenses,
+      outcome.save,
+      resolution.saveSpec,
+      nextShadow,
+      rng,
+      notes,
+      resolution.energyPolarity && resolution.energyPolarity !== "none"
+        ? {
+          energyPolarity: resolution.energyPolarity,
+          ...(resolution.minHpFloor !== undefined ? { minHpFloor: resolution.minHpFloor } : {}),
+          targetInfo: {
+            isUndead: outcome.targetState?.isUndead,
+            negativeEnergyAffinity: outcome.targetState?.negativeEnergyAffinity,
+            isConstruct: outcome.targetState?.isConstruct,
+            currentHp: outcome.targetState?.currentHp,
+            maxHp: outcome.targetState?.maxHp,
+          },
+        }
+        : undefined,
+      resolution.srApplies,
+      Boolean(resolution.isAreaEffect || resolution.template),
+      resolution.spellContext?.descriptors ?? [],
+      outcome.targetState?.conditionImmunity ?? [],
+      outcome.targetState?.spellProtections,
+    );
+
+    return {
+      ...outcome,
+      shadow: nextShadow,
+      damage: evaluated.damage,
+      finalHpDamage: evaluated.finalHpDamage,
+      ...(evaluated.hpHealAmount > 0 ? { hpHealAmount: evaluated.hpHealAmount } : {}),
+      ...(evaluated.polarityOutcome ? { polarityOutcome: evaluated.polarityOutcome } : {}),
+      appliedConditions: evaluated.appliedConditions,
+      notes,
+    };
+  });
+
+  return changed ? { ...resolution, outcomes: nextOutcomes } : resolution;
+}
+
+// ============================================================================
+// Pure-TS Dispel Magic / Greater Dispel Magic & Counterspell Engine (CRB pp. 207, 221, 272)
+// ============================================================================
+
+export type AbilitySourceType = "spell" | "spell-like" | "supernatural" | "extraordinary";
+
+export const ABILITY_TYPE_DISPEL_COUNTER_RULES: Readonly<Record<AbilitySourceType, {
+  readonly subjectToDispel: boolean;
+  readonly counterspellable: boolean;
+  readonly canCounterspell: boolean;
+}>> = Object.freeze({
+  spell: Object.freeze({ subjectToDispel: true, counterspellable: true, canCounterspell: true }),
+  "spell-like": Object.freeze({ subjectToDispel: true, counterspellable: false, canCounterspell: false }),
+  supernatural: Object.freeze({ subjectToDispel: false, counterspellable: false, canCounterspell: false }),
+  extraordinary: Object.freeze({ subjectToDispel: false, counterspellable: false, canCounterspell: false }),
+});
+
+export interface DispellableEffectSpec {
+  readonly id: string;
+  readonly name: string;
+  readonly casterLevel: number;
+  readonly abilityType?: AbilitySourceType;
+  /** Set `false` for explicitly undispellable effects (e.g., *Wall of Force*, instant effects). */
+  readonly dispellable?: boolean;
+  readonly targetId?: string;
+}
+
+export interface DispelCheckInput {
+  readonly mode: "targeted" | "area" | "magic-item";
+  readonly casterLevel: number;
+  readonly dispelBonus?: number;
+  readonly isGreaterDispel?: boolean;
+  readonly effects: readonly DispellableEffectSpec[];
+  /** Optional pre-rolled d20 values in descending-CL check order (for deterministic tests). */
+  readonly preRolledD20s?: readonly number[];
+  /** Optional pre-rolled d4 for `magic-item` suppression duration (`1..4` rounds). */
+  readonly preRolledSuppressD4?: number;
+  readonly rng?: SpellRngInput;
+}
+
+export interface DispelEffectAttempt {
+  readonly effectId: string;
+  readonly effectName: string;
+  readonly targetId: string | null;
+  readonly effectCasterLevel: number;
+  readonly abilityType: AbilitySourceType;
+  readonly skippedReason: "not-dispellable" | "cap-reached" | null;
+  readonly dc: number;
+  readonly natural: number | null;
+  readonly total: number | null;
+  readonly dispelled: boolean;
+}
+
+export interface DispelCheckResult {
+  readonly mode: "targeted" | "area" | "magic-item";
+  readonly isGreaterDispel: boolean;
+  readonly casterLevel: number;
+  readonly dispelBonus: number;
+  readonly maxDispelled: number;
+  readonly attempts: readonly DispelEffectAttempt[];
+  readonly dispelledEffectIds: readonly string[];
+  readonly suppressedRounds: number | null;
+  readonly originalBookVerified: false;
+}
+
+/**
+ * Resolves PF1e *Dispel Magic* / *Greater Dispel Magic* caster-level checks (CRB p. 272;
+ * `engine/ability_types.py`):
+ * - `1d20 + casterLevel + dispelBonus >= 11 + effectCL` (NO auto-fail on 1, NO auto-pass on 20).
+ * - Supernatural (`Su`) and Extraordinary (`Ex`) abilities are immune to dispelling.
+ * - Checks effects in descending caster-level order.
+ * - Targeted *Dispel Magic*: stops at 1 dispelled effect.
+ * - Targeted *Greater Dispel Magic*: dispels up to `max(1, floor(CL / 4))` effects.
+ * - Area *Greater Dispel Magic*: dispels up to 1 highest-CL effect per target.
+ * - Magic Item targeted dispel: suppresses the item for `1d4` rounds on success.
+ */
+export function resolveDispelCheck(input: DispelCheckInput): DispelCheckResult {
+  const rng = normalizeRng(input.rng);
+  const cl = Number.isFinite(input.casterLevel) ? Math.max(1, Math.trunc(input.casterLevel)) : 1;
+  const bonus = typeof input.dispelBonus === "number" && Number.isFinite(input.dispelBonus)
+    ? Math.trunc(input.dispelBonus)
+    : 0;
+  const isGreater = Boolean(input.isGreaterDispel);
+  const maxDispelled = input.mode === "targeted"
+    ? (isGreater ? Math.max(1, Math.floor(cl / 4)) : 1)
+    : (input.mode === "magic-item" ? 1 : Number.POSITIVE_INFINITY);
+
+  // Sort strictly highest caster level first (stable tie-break by original order)
+  const sorted = input.effects
+    .map((eff, idx) => ({ eff, idx }))
+    .sort((a, b) => {
+      const clA = Number.isFinite(a.eff.casterLevel) ? Math.trunc(a.eff.casterLevel) : 0;
+      const clB = Number.isFinite(b.eff.casterLevel) ? Math.trunc(b.eff.casterLevel) : 0;
+      return clB !== clA ? clB - clA : a.idx - b.idx;
+    })
+    .map((x) => x.eff);
+
+  let rollIdx = 0;
+  const nextD20 = (): number => {
+    if (input.preRolledD20s && rollIdx < input.preRolledD20s.length) {
+      const v = input.preRolledD20s[rollIdx]!;
+      rollIdx += 1;
+      return Math.max(1, Math.min(20, Math.trunc(v)));
+    }
+    return rng.rollDie(20);
+  };
+
+  const attempts: DispelEffectAttempt[] = [];
+  const dispelledEffectIds: string[] = [];
+  const areaDispelledByTarget = new Set<string>();
+  let suppressedRounds: number | null = null;
+
+  for (const eff of sorted) {
+    const abilityType: AbilitySourceType = eff.abilityType ?? "spell";
+    const effectCl = Number.isFinite(eff.casterLevel) ? Math.max(0, Math.trunc(eff.casterLevel)) : 0;
+    const dc = 11 + effectCl;
+    const targetKey = eff.targetId ?? "__default__";
+
+    if (eff.dispellable === false || !ABILITY_TYPE_DISPEL_COUNTER_RULES[abilityType].subjectToDispel) {
+      attempts.push({
+        effectId: eff.id,
+        effectName: eff.name,
+        targetId: eff.targetId ?? null,
+        effectCasterLevel: effectCl,
+        abilityType,
+        skippedReason: "not-dispellable",
+        dc,
+        natural: null,
+        total: null,
+        dispelled: false,
+      });
+      continue;
+    }
+
+    const hitCap = input.mode === "area"
+      ? areaDispelledByTarget.has(targetKey)
+      : dispelledEffectIds.length >= maxDispelled;
+    if (hitCap) {
+      attempts.push({
+        effectId: eff.id,
+        effectName: eff.name,
+        targetId: eff.targetId ?? null,
+        effectCasterLevel: effectCl,
+        abilityType,
+        skippedReason: "cap-reached",
+        dc,
+        natural: null,
+        total: null,
+        dispelled: false,
+      });
+      continue;
+    }
+
+    const natural = nextD20();
+    const total = natural + cl + bonus;
+    // CRB p. 272: Caster level checks do NOT auto-fail on 1 or auto-succeed on 20!
+    const dispelled = total >= dc;
+    if (dispelled) {
+      dispelledEffectIds.push(eff.id);
+      if (input.mode === "area") {
+        areaDispelledByTarget.add(targetKey);
+      }
+      if (input.mode === "magic-item" && suppressedRounds === null) {
+        const rawD4 = input.preRolledSuppressD4 !== undefined && Number.isFinite(input.preRolledSuppressD4)
+          ? Math.trunc(input.preRolledSuppressD4)
+          : rng.rollDie(4);
+        suppressedRounds = Math.max(1, Math.min(4, rawD4));
+      }
+    }
+
+    attempts.push({
+      effectId: eff.id,
+      effectName: eff.name,
+      targetId: eff.targetId ?? null,
+      effectCasterLevel: effectCl,
+      abilityType,
+      skippedReason: null,
+      dc,
+      natural,
+      total,
+      dispelled,
+    });
+  }
+
+  return {
+    mode: input.mode,
+    isGreaterDispel: isGreater,
+    casterLevel: cl,
+    dispelBonus: bonus,
+    maxDispelled: Number.isFinite(maxDispelled) ? maxDispelled : dispelledEffectIds.length,
+    attempts,
+    dispelledEffectIds,
+    suppressedRounds,
+    originalBookVerified: false,
+  };
+}
+
+export type CounterspellMethod = "exact" | "opposite" | "improved-counterspell" | "dispel";
+
+export interface CounterspellInput {
+  readonly incomingSpellName: string;
+  readonly incomingSpellLevel: number;
+  readonly incomingSpellSchool?: string;
+  readonly incomingCasterLevel: number;
+  readonly incomingAbilityType?: AbilitySourceType;
+  readonly counterAbilityType?: AbilitySourceType;
+  readonly method: CounterspellMethod;
+  readonly counterSpellName?: string;
+  readonly counterSpellLevel?: number;
+  readonly counterSpellSchool?: string;
+  readonly counterCasterLevel?: number;
+  readonly isGreaterDispel?: boolean;
+  readonly dispelBonus?: number;
+  readonly hasReadiedAction?: boolean;
+  readonly hasImprovedCounterspell?: boolean;
+  /** Spellcraft total modifier for DC `15 + incomingSpellLevel` identification (CRB p. 106). */
+  readonly spellcraftBonus?: number;
+  readonly alreadyIdentified?: boolean;
+  readonly preRolledSpellcraftD20?: number;
+  readonly preRolledClCheckD20?: number;
+  readonly rng?: SpellRngInput;
+}
+
+export interface CounterspellResult {
+  readonly countered: boolean;
+  readonly identified: boolean;
+  readonly spellcraftDc: number;
+  readonly spellcraftRoll: number | null;
+  readonly spellcraftTotal: number | null;
+  readonly clCheckDc: number | null;
+  readonly clCheckRoll: number | null;
+  readonly clCheckTotal: number | null;
+  readonly reason: string;
+  readonly originalBookVerified: false;
+}
+
+/**
+ * Resolves a PF1e Counterspell action (CRB pp. 106, 207, 221, 272; `engine/ability_types.py`):
+ * - Spell-like, Supernatural, and Extraordinary abilities CANNOT be counterspelled and CANNOT counterspell.
+ * - Requires a readied action and Spellcraft DC `15 + incomingSL` (unless already identified).
+ * - Exact spell, explicit opposite spell, or Improved Counterspell (same school, level >= SL + 1) auto-succeed.
+ * - *Dispel Magic* rolls `1d20 + CL + bonus >= 11 + incomingCL` (*Greater Dispel Magic* adds `+4` bonus, CRB p. 272; no nat 1/20 auto).
+ */
+export function resolveCounterspell(input: CounterspellInput): CounterspellResult {
+  const rng = normalizeRng(input.rng);
+  const incomingSl = Number.isFinite(input.incomingSpellLevel) ? Math.max(0, Math.trunc(input.incomingSpellLevel)) : 0;
+  const incomingCl = Number.isFinite(input.incomingCasterLevel) ? Math.max(1, Math.trunc(input.incomingCasterLevel)) : 1;
+  const incomingType: AbilitySourceType = input.incomingAbilityType ?? "spell";
+  const counterType: AbilitySourceType = input.counterAbilityType ?? "spell";
+  const spellcraftDc = 15 + incomingSl;
+
+  if (!ABILITY_TYPE_DISPEL_COUNTER_RULES[incomingType].counterspellable) {
+    return {
+      countered: false,
+      identified: false,
+      spellcraftDc,
+      spellcraftRoll: null,
+      spellcraftTotal: null,
+      clCheckDc: null,
+      clCheckRoll: null,
+      clCheckTotal: null,
+      reason: `Cannot counterspell a ${incomingType} ability (CRB p. 221).`,
+      originalBookVerified: false,
+    };
+  }
+  if (!ABILITY_TYPE_DISPEL_COUNTER_RULES[counterType].canCounterspell) {
+    return {
+      countered: false,
+      identified: false,
+      spellcraftDc,
+      spellcraftRoll: null,
+      spellcraftTotal: null,
+      clCheckDc: null,
+      clCheckRoll: null,
+      clCheckTotal: null,
+      reason: `A ${counterType} ability cannot be used to counterspell (CRB p. 221).`,
+      originalBookVerified: false,
+    };
+  }
+  if (input.hasReadiedAction === false) {
+    return {
+      countered: false,
+      identified: false,
+      spellcraftDc,
+      spellcraftRoll: null,
+      spellcraftTotal: null,
+      clCheckDc: null,
+      clCheckRoll: null,
+      clCheckTotal: null,
+      reason: "Counterspelling requires a readied action (CRB p. 207).",
+      originalBookVerified: false,
+    };
+  }
+
+  let identified = Boolean(input.alreadyIdentified);
+  let spellcraftRoll: number | null = null;
+  let spellcraftTotal: number | null = null;
+  if (!identified) {
+    const rawSc = input.preRolledSpellcraftD20 !== undefined && Number.isFinite(input.preRolledSpellcraftD20)
+      ? Math.max(1, Math.min(20, Math.trunc(input.preRolledSpellcraftD20)))
+      : rng.rollDie(20);
+    const scBonus = typeof input.spellcraftBonus === "number" && Number.isFinite(input.spellcraftBonus)
+      ? Math.trunc(input.spellcraftBonus)
+      : 0;
+    spellcraftRoll = rawSc;
+    spellcraftTotal = rawSc + scBonus;
+    identified = spellcraftTotal >= spellcraftDc;
+    if (!identified) {
+      return {
+        countered: false,
+        identified: false,
+        spellcraftDc,
+        spellcraftRoll,
+        spellcraftTotal,
+        clCheckDc: null,
+        clCheckRoll: null,
+        clCheckTotal: null,
+        reason: `Failed Spellcraft check (${spellcraftTotal} vs DC ${spellcraftDc}) to identify ${input.incomingSpellName}.`,
+        originalBookVerified: false,
+      };
+    }
+  }
+
+  if (input.method === "exact") {
+    const sameSpell = Boolean(
+      input.counterSpellName
+      && input.counterSpellName.trim().toLowerCase() === input.incomingSpellName.trim().toLowerCase(),
+    );
+    return {
+      countered: sameSpell,
+      identified: true,
+      spellcraftDc,
+      spellcraftRoll,
+      spellcraftTotal,
+      clCheckDc: null,
+      clCheckRoll: null,
+      clCheckTotal: null,
+      reason: sameSpell
+        ? `Countered ${input.incomingSpellName} with exact matching spell (CRB p. 207).`
+        : `Spell "${input.counterSpellName ?? ""}" does not match "${input.incomingSpellName}".`,
+      originalBookVerified: false,
+    };
+  }
+
+  if (input.method === "opposite") {
+    return {
+      countered: true,
+      identified: true,
+      spellcraftDc,
+      spellcraftRoll,
+      spellcraftTotal,
+      clCheckDc: null,
+      clCheckRoll: null,
+      clCheckTotal: null,
+      reason: `Countered ${input.incomingSpellName} with opposing spell ${input.counterSpellName ?? ""} (CRB p. 207).`,
+      originalBookVerified: false,
+    };
+  }
+
+  if (input.method === "improved-counterspell") {
+    const counterSl = typeof input.counterSpellLevel === "number" && Number.isFinite(input.counterSpellLevel)
+      ? Math.trunc(input.counterSpellLevel)
+      : 0;
+    const sameSchool = Boolean(
+      input.incomingSpellSchool
+      && input.counterSpellSchool
+      && input.incomingSpellSchool.trim().toLowerCase() === input.counterSpellSchool.trim().toLowerCase(),
+    );
+    if (!input.hasImprovedCounterspell) {
+      return {
+        countered: false,
+        identified: true,
+        spellcraftDc,
+        spellcraftRoll,
+        spellcraftTotal,
+        clCheckDc: null,
+        clCheckRoll: null,
+        clCheckTotal: null,
+        reason: "Requires the Improved Counterspell feat (CRB p. 126).",
+        originalBookVerified: false,
+      };
+    }
+    const valid = sameSchool && counterSl >= incomingSl + 1;
+    return {
+      countered: valid,
+      identified: true,
+      spellcraftDc,
+      spellcraftRoll,
+      spellcraftTotal,
+      clCheckDc: null,
+      clCheckRoll: null,
+      clCheckTotal: null,
+      reason: valid
+        ? `Countered ${input.incomingSpellName} via Improved Counterspell (same school, level ${counterSl} >= ${incomingSl + 1}).`
+        : `Improved Counterspell requires a same-school spell of at least level ${incomingSl + 1}.`,
+      originalBookVerified: false,
+    };
+  }
+
+  // Dispel Magic / Greater Dispel Magic counterspell (CRB p. 272: Greater Dispel grants +4 bonus)
+  const counterCl = typeof input.counterCasterLevel === "number" && Number.isFinite(input.counterCasterLevel)
+    ? Math.max(1, Math.trunc(input.counterCasterLevel))
+    : 1;
+  const greaterBonus = input.isGreaterDispel ? 4 : 0;
+  const extraBonus = typeof input.dispelBonus === "number" && Number.isFinite(input.dispelBonus)
+    ? Math.trunc(input.dispelBonus)
+    : 0;
+  const clCheckDc = 11 + incomingCl;
+  const clCheckRoll = input.preRolledClCheckD20 !== undefined && Number.isFinite(input.preRolledClCheckD20)
+    ? Math.max(1, Math.min(20, Math.trunc(input.preRolledClCheckD20)))
+    : rng.rollDie(20);
+  const clCheckTotal = clCheckRoll + counterCl + greaterBonus + extraBonus;
+  const countered = clCheckTotal >= clCheckDc;
+  return {
+    countered,
+    identified: true,
+    spellcraftDc,
+    spellcraftRoll,
+    spellcraftTotal,
+    clCheckDc,
+    clCheckRoll,
+    clCheckTotal,
+    reason: countered
+      ? `Dispel counterspell succeeded (${clCheckTotal} vs DC ${clCheckDc}).`
+      : `Dispel counterspell failed (${clCheckTotal} vs DC ${clCheckDc}).`,
+    originalBookVerified: false,
+  };
+}
+
 // ============================================================================
 // Exact PF1e Concentration Resolver (RE-010 / RE-017 Fix)
 // ============================================================================
@@ -1744,7 +2789,10 @@ export type ConcentrationSituation =
   | "violent"
   | "entangled"
   | "continuous-damage"
-  | "extremely-violent";
+  | "extremely-violent"
+  | "distracting-spell"
+  | "weather-wind-rain"
+  | "weather-wind-hail";
 
 export interface ConcentrationDCInput {
   readonly situation: ConcentrationSituation;
@@ -1753,6 +2801,8 @@ export interface ConcentrationDCInput {
   readonly damageTaken?: number;
   /** Required for `grappled` (grappler's Combat Maneuver Bonus). */
   readonly enemyCmb?: number;
+  /** Required for `distracting-spell` (non-damaging distracting spell's save DC, CRB Table 9-1). */
+  readonly distractingSpellDc?: number;
   /** Psychic Thought component (+10 Concentration DC unless centered via move action; OA p. 144). */
   readonly hasThoughtComponent?: boolean;
   /** True when the psychic caster spent a move action to center themselves (removes +10 Thought penalty). */
@@ -1783,7 +2833,9 @@ export interface ConcentrationDCResult {
  * - Psychic Thought component (uncentered): +10 DC (`centeredSelf: true` -> +0)
  */
 export function computeConcentrationDC(input: ConcentrationDCInput): ConcentrationDCResult {
-  const sl = Math.max(0, Math.trunc(input.spellLevel));
+  const safeInt = (v: number | undefined, fallback = 0): number =>
+    typeof v === "number" && Number.isFinite(v) ? Math.trunc(v) : fallback;
+  const sl = Math.max(0, safeInt(input.spellLevel, 0));
   const citation = createRuleCitation("CRB", { page: 206 });
   const thoughtPenalty = input.hasThoughtComponent === true && input.centeredSelf !== true ? 10 : 0;
 
@@ -1812,12 +2864,12 @@ export function computeConcentrationDC(input: ConcentrationDCInput): Concentrati
 
   switch (input.situation) {
     case "injury": {
-      const dmg = Math.max(0, Math.trunc(input.damageTaken ?? 0));
+      const dmg = Math.max(0, safeInt(input.damageTaken, 0));
       const dc = 10 + dmg + sl;
       return finalize("injury", dc, "10 + damage + SL", `10 (Base) + ${dmg} (Damage) + ${sl} (SL) = ${dc}`);
     }
     case "continuous-damage": {
-      const halfDmg = Math.floor(Math.max(0, Math.trunc(input.damageTaken ?? 0)) / 2);
+      const halfDmg = Math.floor(Math.max(0, safeInt(input.damageTaken, 0)) / 2);
       const dc = 10 + halfDmg + sl;
       return finalize(
         "continuous-damage",
@@ -1831,7 +2883,7 @@ export function computeConcentrationDC(input: ConcentrationDCInput): Concentrati
       return finalize("defensive", dc, "15 + 2*SL", `15 (Base) + ${2 * sl} (2 × SL ${sl}) = ${dc}`);
     }
     case "grappled": {
-      const cmb = Math.trunc(input.enemyCmb ?? 0);
+      const cmb = safeInt(input.enemyCmb, 0);
       const dc = 10 + cmb + sl;
       return finalize("grappled", dc, "10 + enemyCMB + SL", `10 (Base) + ${cmb} (Grappler CMB) + ${sl} (SL) = ${dc}`);
     }
@@ -1850,6 +2902,22 @@ export function computeConcentrationDC(input: ConcentrationDCInput): Concentrati
     case "entangled": {
       const dc = 15 + sl;
       return finalize("entangled", dc, "15 + SL", `15 (Base) + ${sl} (SL) = ${dc}`);
+    }
+    case "distracting-spell": {
+      // CRB Table 9-1: Affected by a non-damaging distracting spell -> DC = spell's save DC + SL
+      const spellDc = Math.max(0, safeInt(input.distractingSpellDc, 10));
+      const dc = spellDc + sl;
+      return finalize("distracting-spell", dc, "saveDC + SL", `${spellDc} (Distracting Spell DC) + ${sl} (SL) = ${dc}`);
+    }
+    case "weather-wind-rain": {
+      // CRB Table 9-1: Wind with rain or sleet -> DC = 5 + SL
+      const dc = 5 + sl;
+      return finalize("weather-wind-rain", dc, "5 + SL", `5 (Wind/Rain) + ${sl} (SL) = ${dc}`);
+    }
+    case "weather-wind-hail": {
+      // CRB Table 9-1: Wind with hail and debris -> DC = 10 + SL
+      const dc = 10 + sl;
+      return finalize("weather-wind-hail", dc, "10 + SL", `10 (Wind/Hail) + ${sl} (SL) = ${dc}`);
     }
   }
 }
@@ -1886,10 +2954,13 @@ export function resolveConcentrationCheck(
 ): ConcentrationCheckResult {
   const dcInfo = computeConcentrationDC(input);
   const rng = normalizeRng(input.rng);
-  const natural = input.preRolled ?? rng.rollDie(20);
-  const casterLevel = Math.max(0, Math.trunc(input.casterLevel));
-  const castingAbilityMod = Math.trunc(input.castingAbilityMod);
-  const bonus = Math.trunc(input.bonus ?? 0);
+  const rawNat = input.preRolled !== undefined && Number.isFinite(input.preRolled)
+    ? Math.max(1, Math.min(20, Math.trunc(input.preRolled)))
+    : rng.rollDie(20);
+  const natural = rawNat;
+  const casterLevel = Number.isFinite(input.casterLevel) ? Math.max(0, Math.trunc(input.casterLevel)) : 0;
+  const castingAbilityMod = Number.isFinite(input.castingAbilityMod) ? Math.trunc(input.castingAbilityMod) : 0;
+  const bonus = typeof input.bonus === "number" && Number.isFinite(input.bonus) ? Math.trunc(input.bonus) : 0;
   const total = natural + casterLevel + castingAbilityMod + bonus;
   const passed = total >= dcInfo.dc;
 
@@ -1938,6 +3009,7 @@ export interface SpellChatTargetRowView {
   /** Clean compact PF2e-style summary, e.g. `Passed (Evasion: 0)` (GM) or `Passed` (Player privacy). */
   readonly summaryText: string;
   readonly finalHpDamage: number;
+  readonly hpHealAmount?: number;
   readonly rawDamageTotal: number;
   readonly canRollSave: boolean;
   readonly saveType: SaveKey | null;
@@ -2048,7 +3120,7 @@ function buildTargetSummaryText(
   if (outcome.sr.status === "pending") {
     return "SR Pending";
   }
-  if (outcome.save?.status === "pending") {
+  if (outcome.save?.status === "pending" || outcome.shadow?.status === "pending") {
     return "Pending";
   }
 
@@ -2086,6 +3158,15 @@ function buildTargetSummaryText(
 
   if (outcome.shadow?.disbelieved) {
     parts.push(`${outcome.shadow.realityPercent}% shadow`);
+  }
+
+  const healAmt = Math.max(0, Math.floor(Number(outcome.hpHealAmount ?? 0) || 0));
+  if (healAmt > 0) {
+    parts.push(`Heals +${healAmt} HP`);
+  } else if (outcome.polarityOutcome === "immune-construct") {
+    parts.push("Immune (Construct)");
+  } else if (outcome.polarityOutcome === "unaffected") {
+    parts.push("Unaffected");
   }
 
   if (outcome.damage) {
@@ -2356,6 +3437,7 @@ export function buildSpellChatCardViewModel(
   const targetRows: SpellChatTargetRowView[] = [];
   const detailRows: SpellChatDetailRowView[] = [];
   let gmApplyAllDamageTotal = 0;
+  let gmApplyAllHealTotal = 0;
   let gmApplyAllTargetCount = 0;
   let gmPendingNpcCount = 0;
 
@@ -2367,7 +3449,10 @@ export function buildSpellChatCardViewModel(
 
     const redactNpcMath = isPlayerWithPrivacy && outcome.isNpc;
     const displayName = isPlayerWithPrivacy ? (outcome.publicName || outcome.targetName) : outcome.targetName;
-    const isPending = outcome.save?.status === "pending" || outcome.sr.status === "pending";
+    const isPending =
+      outcome.save?.status === "pending"
+      || outcome.sr.status === "pending"
+      || outcome.shadow?.status === "pending";
 
     let statusClass: SpellChatTargetRowView["statusClass"] = "affected";
     if (!outcome.sr.overcome) {
@@ -2388,13 +3473,17 @@ export function buildSpellChatCardViewModel(
     const saveType = outcome.save?.saveType ?? null;
     const rollSaveLabel = canRollSave && saveType ? `Roll ${SAVE_LABELS[saveType]}` : null;
 
+    const healAmount = Math.max(0, Math.floor(Number(outcome.hpHealAmount ?? 0) || 0));
     const hasDrPoolAbsorption = Boolean(
       outcome.damage?.poolUpdates?.some((u) => u.kind === "dr" && Number(u.absorbed ?? 0) > 0),
     );
-    const canApplyDamage = !redactNpcMath && !isPending && (outcome.finalHpDamage > 0 || hasDrPoolAbsorption);
-    const applyDamageLabel = outcome.finalHpDamage <= 0 && hasDrPoolAbsorption ? "Absorb" : "Apply";
+    const canApplyDamage = !redactNpcMath && !isPending && (outcome.finalHpDamage > 0 || healAmount > 0 || hasDrPoolAbsorption);
+    const applyDamageLabel = healAmount > 0 && outcome.finalHpDamage <= 0
+      ? "Heal"
+      : (outcome.finalHpDamage <= 0 && hasDrPoolAbsorption ? "Absorb" : "Apply");
     const canApplyHalf = !redactNpcMath && !isPending && resolution.rawDamageTotal > 0 && outcome.sr.overcome;
     const exposedDamage = redactNpcMath ? 0 : outcome.finalHpDamage;
+    const exposedHeal = redactNpcMath ? 0 : healAmount;
 
     let saveContextJson: string | null = null;
     if (!redactNpcMath && outcome.save && (outcome.save.status === "pass" || outcome.save.status === "fail")) {
@@ -2416,8 +3505,9 @@ export function buildSpellChatCardViewModel(
       }));
 
     if (viewer === "gm") {
-      if (!isPending && (outcome.finalHpDamage > 0 || hasDrPoolAbsorption)) {
+      if (!isPending && (outcome.finalHpDamage > 0 || healAmount > 0 || hasDrPoolAbsorption)) {
         gmApplyAllDamageTotal += outcome.finalHpDamage;
+        gmApplyAllHealTotal += healAmount;
         gmApplyAllTargetCount += 1;
       }
       if (outcome.isNpc && outcome.sr.overcome && outcome.save?.status === "pending") {
@@ -2433,6 +3523,7 @@ export function buildSpellChatCardViewModel(
       statusClass,
       summaryText: buildTargetSummaryText(outcome, redactNpcMath, resolution.rawDamageTotal),
       finalHpDamage: exposedDamage,
+      ...(exposedHeal > 0 ? { hpHealAmount: exposedHeal } : {}),
       rawDamageTotal: resolution.rawDamageTotal,
       canRollSave,
       saveType,
@@ -2458,7 +3549,9 @@ export function buildSpellChatCardViewModel(
 
   const applyAllAction = viewer === "gm" && gmApplyAllTargetCount > 0
     ? {
-      label: gmApplyAllDamageTotal > 0 ? `Apply All (${gmApplyAllDamageTotal})` : "Apply All (Absorb)",
+      label: gmApplyAllDamageTotal > 0
+        ? `Apply All (${gmApplyAllDamageTotal})`
+        : (gmApplyAllHealTotal > 0 ? `Apply All (+${gmApplyAllHealTotal} HP)` : "Apply All (Absorb)"),
       totalDamage: gmApplyAllDamageTotal,
       targetCount: gmApplyAllTargetCount,
     }
