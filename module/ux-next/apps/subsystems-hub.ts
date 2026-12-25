@@ -530,6 +530,68 @@ function isSubsystemTabId(raw: unknown): raw is SubsystemTabId {
   return typeof raw === "string" && (SUBSYSTEM_TAB_IDS as readonly string[]).includes(raw);
 }
 
+const SUBSYSTEM_VIOLATION_LABELS: Readonly<Record<string, string>> = Object.freeze({
+  missing_leadership_feat: "Requires the Leadership feat.",
+  synthesist_cannot_wear_armor_while_fused: "Synthesist cannot wear physical armor while fused.",
+  cure_spell_cannot_heal_synthesist_temp_hp:
+    "Cure spells cannot heal an eidolon temporary HP pool (use Rejuvenate Eidolon or Life Link).",
+  eidolon_huge_requires_large_evolution: "Huge evolution requires the Large evolution.",
+  eidolon_banished_by_summoner_ko: "Eidolon is banished while the summoner is unconscious or at 0 HP.",
+});
+
+export function humanizeSubsystemViolation(rawCode: string): string {
+  const trimmed = String(rawCode ?? "").trim();
+  if (!trimmed) return "Rule constraint not met.";
+  const direct = SUBSYSTEM_VIOLATION_LABELS[trimmed];
+  if (direct) return direct;
+
+  const [prefix, detail = "", extra = ""] = trimmed.split(":");
+  switch (prefix) {
+    case "leadership_requires_level_7":
+      return `Leadership requires character level 7 or higher (${detail.replace("<", " < ")}).`;
+    case "leadership_modifier_exceeds_cap":
+      return `Leadership modifier exceeds allowed cap (${detail.replace(">", " > ")}).`;
+    case "cohort_level_exceeds_cap":
+      return `Cohort level exceeds allowed maximum (${detail.replace(">", " > ")}).`;
+    case "negative_cohort_level":
+      return `Cohort level cannot be negative (${detail}).`;
+    case "eidolon_evolution_pool_exceeded":
+      return `Eidolon evolution points exceed pool maximum (${detail.replace(">", " > ")}).`;
+    case "eidolon_natural_attacks_exceed_cap":
+      return `Eidolon natural attacks exceed level cap (${detail.replace(">", " > ")}).`;
+    case "eidolon_large_requires_level_8":
+      return `Large evolution requires effective summoner level 8 (${detail.replace("<", " < ")}).`;
+    case "eidolon_huge_requires_level_13":
+      return `Huge evolution requires effective summoner level 13 (${detail.replace("<", " < ")}).`;
+    case "eidolon_pounce_requires_quadruped_form":
+      return `Pounce evolution requires quadruped base form (current: ${detail}).`;
+    case "master_summoner_sla_cap_exceeded":
+      return `Master Summoner active summon cap exceeded (${detail.replace(">", " > ")}).`;
+    case "standard_summoner_eidolon_and_sla_mutually_exclusive":
+      return `Summon Monster SLA cannot run while an eidolon is active (${detail.replace(">", " > ")}).`;
+    case "summoner_eidolon_shared_slot_conflict":
+      return `Shared magic item slot conflict on ${detail.replace(/_/g, " ")} (${extra.replace(">", " > ")}).`;
+    case "negative_life_link_transfer":
+      return `Life Link HP transfer cannot be negative (${detail}).`;
+    case "life_link_would_ko_summoner":
+      return `Life Link transfer would drop the summoner below 1 HP (${detail.replace(">", " > ")}).`;
+    case "eidolon_hp_merged_into_permanent":
+      return `Eidolon HP cannot merge into permanent HP (${detail.replace(">", " > ")}).`;
+    case "temp_hp_exceeds_eidolon_pool":
+      return `Temporary HP exceeds the eidolon HP pool (${detail.replace(">", " > ")}).`;
+    case "synthesist_exceeds_shared_standard_action":
+      return `Fused Synthesist shares 1 standard action per round (${detail.replace(">", " > ")}).`;
+    case "synthesist_exceeds_shared_move_action":
+      return `Fused Synthesist shares 1 move action per round (${detail.replace(">", " > ")}).`;
+    case "synthesist_exceeds_shared_swift_action":
+      return `Fused Synthesist shares 1 swift action per round (${detail.replace(">", " > ")}).`;
+    default: {
+      const cleaned = trimmed.replace(/_/g, " ").replace(/:/g, ": ").replace(/\s+/g, " ").trim();
+      return cleaned.length > 0 ? `${cleaned[0]!.toUpperCase()}${cleaned.slice(1)}.` : "Rule constraint not met.";
+    }
+  }
+}
+
 function getActorTechItems(actor: SubsystemsHubActorSnapshot): readonly SubsystemItemEntry[] {
   return actor.items.filter(
     (item) =>
@@ -2093,6 +2155,7 @@ export interface SubsystemsHubContext {
     readonly eidolon: EidolonProfile;
     readonly hasEidolon: boolean;
     readonly hasEidolonViolations: boolean;
+    readonly eidolonViolationLabels: readonly string[];
     readonly eidolonBaseFormOptions: readonly {
       readonly value: EidolonBaseForm;
       readonly label: string;
@@ -2101,6 +2164,7 @@ export interface SubsystemsHubContext {
     readonly synthesistFused: boolean;
     readonly synthesistState: SynthesistFusedState | null;
     readonly hasSynthesistViolations: boolean;
+    readonly synthesistViolationLabels: readonly string[];
     readonly synthesistArmorAttempt: boolean;
     readonly synthesistHealAttempt: SynthesistHealAttemptKind;
     readonly eidolonMaxHp: number;
@@ -2112,6 +2176,7 @@ export interface SubsystemsHubContext {
     readonly claimedCohortDecValue: number;
     readonly claimedCohortIncValue: number;
     readonly hasLeadershipViolations: boolean;
+    readonly leadershipViolationLabels: readonly string[];
     readonly followerSummary: readonly { readonly tier: number; readonly count: number }[];
   } | null;
   readonly occult: {
@@ -2772,6 +2837,7 @@ export function prepareSubsystemsHubContext(
       eidolon,
       hasEidolon: eidolon.hasEidolon,
       hasEidolonViolations: eidolon.violations.length > 0,
+      eidolonViolationLabels: eidolon.violations.map(humanizeSubsystemViolation),
       eidolonBaseFormOptions: (["biped", "quadruped", "serpentine", "aquatic", "tauric"] as const).map((form) => ({
         value: form,
         label: form[0]!.toUpperCase() + form.slice(1),
@@ -2780,6 +2846,7 @@ export function prepareSubsystemsHubContext(
       synthesistFused: state.companions.synthesistFused,
       synthesistState,
       hasSynthesistViolations: Boolean(synthesistState && synthesistState.violations.length > 0),
+      synthesistViolationLabels: (synthesistState?.violations ?? []).map(humanizeSubsystemViolation),
       synthesistArmorAttempt: state.companions.synthesistArmorAttempt,
       synthesistHealAttempt: state.companions.synthesistHealAttempt,
       eidolonMaxHp: effectiveEidolonMaxHp,
@@ -2791,6 +2858,7 @@ export function prepareSubsystemsHubContext(
       claimedCohortDecValue: Math.max(0, (state.companions.claimedCohortLevel ?? leadership.maxCohortLevel) - 1),
       claimedCohortIncValue: Math.min(20, (state.companions.claimedCohortLevel ?? leadership.maxCohortLevel) + 1),
       hasLeadershipViolations: leadership.violations.length > 0,
+      leadershipViolationLabels: leadership.violations.map(humanizeSubsystemViolation),
       followerSummary: leadership.maxFollowersByLevel.map((count, idx) => ({
         tier: idx + 1,
         count,

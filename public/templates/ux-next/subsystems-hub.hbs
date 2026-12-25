@@ -153,7 +153,7 @@
               {{/with}}
               {{#if hasEidolonViolations}}
                 <ul class="pf1-subsystems-warnings" role="alert">
-                  {{#each eidolon.violations}}
+                  {{#each eidolonViolationLabels}}
                     <li>{{this}}</li>
                   {{/each}}
                 </ul>
@@ -183,7 +183,7 @@
             {{/with}}
             {{#if hasSynthesistViolations}}
               <ul class="pf1-subsystems-warnings" role="alert">
-                {{#each synthesistState.violations}}
+                {{#each synthesistViolationLabels}}
                   <li>{{this}}</li>
                 {{/each}}
               </ul>
@@ -258,7 +258,7 @@
             </div>
             {{#if hasLeadershipViolations}}
               <ul class="pf1-subsystems-warnings" role="alert">
-                {{#each leadership.violations}}
+                {{#each leadershipViolationLabels}}
                   <li>{{this}}</li>
                 {{/each}}
               </ul>

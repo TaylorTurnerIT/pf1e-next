@@ -240,6 +240,11 @@ export async function runShardB(port = 30102) {
         // Move Goblin to (7, 7) -> dx=2, dy=2 diagonal (15 ft grid measure, legal 10-ft reach per CRB p. 193!)
         await nearTok.update({ x: 7 * gridPx, y: 7 * gridPx, elevation: 0 }, { animate: false });
         await allyTok.update({ x: 2 * gridPx, y: 2 * gridPx }, { animate: false });
+        for (let i = 0; i < 30; i += 1) {
+          const p = canvas.tokens?.placeables?.find((t) => t.id === nearTok.id);
+          if (p && Math.round(p.x) === 7 * gridPx && Math.round(p.y) === 7 * gridPx) break;
+          await waitMs(40);
+        }
         await waitMs(120);
 
         const dlgDiag = new pf1.applications.actor.AltAttackDialogPF({ actor: hero, strikeId: glaiveItem.id, mode: "single" });

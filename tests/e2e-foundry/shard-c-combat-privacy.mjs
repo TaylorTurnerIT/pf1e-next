@@ -471,8 +471,20 @@ export async function runShardC(port = 30103) {
             },
           },
         }]);
+        const waitForDelayCond = async (predicate, maxTries = 30, stepMs = 50) => {
+          for (let i = 0; i < maxTries; i += 1) {
+            if (predicate()) return true;
+            await new Promise((r) => setTimeout(r, stepMs));
+          }
+          return predicate();
+        };
         const actAfterRes = await uxCombat.actFromDelay(cA.id, "after");
-        await new Promise((r) => setTimeout(r, 150));
+        await waitForDelayCond(() => (
+          uxCombat.combatant?.id === cA.id
+          && cA.getFlag("pf1-next", "hasActed") === true
+          && !cA.getFlag("pf1-next", "turnPark")
+          && !uxActorB.effects.get(endTurnProbe.id)
+        ));
         ok(
           "phase2.delay_act_now_after_same_index_expires_departing_turn_end",
           Boolean(
@@ -484,53 +496,23 @@ export async function runShardC(port = 30103) {
           ),
         );
 
-        // 1c. Live Foundry v14 "before"-placement Act Now -> nextTurn back to cB:
-        //     - Fires cA's native `_onEndTurn`
-        //     - Suppresses BOTH PF1 turn-start (preserves `aoosUsed === 1`) AND Foundry native `_onStartTurn` / `_clearMovementHistoryOnStartTurn` on cB!
+        // 1c. PF1e CRB p. 203 (Wave 11 RAW): Delay NEVER allows `"before"` interruption of an active turn
+        //     (only Ready interrupts before an action). Calling `actFromDelay(..., "before")` must return null
+        //     and leave `cB` active without mutating `cB`'s `aoosUsed` or clearing `cA`'s Delay park flag!
         await uxCombat.update({ turn: uxCombat.turns.findIndex((t) => t.id === cB.id) });
         await new Promise((r) => setTimeout(r, 80));
         await cB.update({ "flags.pf1-next.aoosUsed": 1 });
         await cA.update({ "flags.pf1-next.turnPark": { kind: "delay", round: uxCombat.round, originalInit: cA.initiative, deferredTurnStart: false } });
         const actBeforeRes = await uxCombat.actFromDelay(cA.id, "before");
-        await new Promise((r) => setTimeout(r, 120));
-        const nativeEndTurnIds = [];
-        const nativeStartTurnIds = [];
-        let nativeMoveHistoryClears = 0;
-        const origOnEndTurn = uxCombat._onEndTurn.bind(uxCombat);
-        const origOnStartTurn = uxCombat._onStartTurn.bind(uxCombat);
-        const origClearMoveHistory = uxCombat._clearMovementHistoryOnStartTurn.bind(uxCombat);
-        uxCombat._onEndTurn = async (comb, ctx) => {
-          nativeEndTurnIds.push(comb?.id);
-          return origOnEndTurn(comb, ctx);
-        };
-        uxCombat._onStartTurn = async (comb, ctx) => {
-          nativeStartTurnIds.push(comb?.id);
-          return origOnStartTurn(comb, ctx);
-        };
-        uxCombat._clearMovementHistoryOnStartTurn = async (comb, ctx) => {
-          nativeMoveHistoryClears += 1;
-          return origClearMoveHistory(comb, ctx);
-        };
-        try {
-          await uxCombat.nextTurn();
-          await new Promise((r) => setTimeout(r, 150));
-        }
-        finally {
-          uxCombat._onEndTurn = origOnEndTurn;
-          uxCombat._onStartTurn = origOnStartTurn;
-          uxCombat._clearMovementHistoryOnStartTurn = origClearMoveHistory;
-        }
+        await new Promise((r) => setTimeout(r, 80));
         ok(
-          "phase2.delay_act_now_before_resumes_interrupted_without_double_turn_start",
-          Boolean(
-            actBeforeRes
+          "phase2.delay_act_now_before_rejected_per_crb_p203",
+          (actBeforeRes === null
             && uxCombat.combatant?.id === cB.id
             && cB.getFlag("pf1-next", "aoosUsed") === 1
-            && nativeEndTurnIds.includes(cA.id)
-            && !nativeStartTurnIds.includes(cB.id)
-            && nativeMoveHistoryClears === 0,
-          ),
+            && cA.getFlag("pf1-next", "turnPark")?.kind === "delay"),
         );
+        await cA.unsetFlag("pf1-next", "turnPark");
         await cA.update({ initiative: 20 });
         await new Promise((r) => setTimeout(r, 60));
 
@@ -646,9 +628,10 @@ export async function runShardC(port = 30103) {
         // 4. Turn-Start Strip XSS safety + no duplicate Fast Healing (auto-resolved by clock) + live Bleed click + deleteCombat cleanup
         await uxCombat.update({ round: (uxCombat.round ?? 1) + 1, turn: uxCombat.turns.findIndex((t) => t.id === cA.id) });
         let stripDom = null;
-        for (let i = 0; i < 15 && !stripDom; i += 1) {
-          await new Promise((r) => setTimeout(r, 80));
+        for (let i = 0; i < 30; i += 1) {
           stripDom = document.querySelector(".pf1-next-turn-strip");
+          if (stripDom?.querySelector?.('[data-prompt-kind="bleed"]')) break;
+          await new Promise((r) => setTimeout(r, 80));
         }
         ok("phase2.turn_strip_no_xss_execution", !globalThis.__pf1Xss && Boolean(stripDom) && !stripDom.innerHTML.includes("<svg"));
         const dupFhBtn = stripDom?.querySelector?.('[data-prompt-kind="fast-healing"]');
@@ -658,7 +641,7 @@ export async function runShardC(port = 30103) {
         if (bleedBtn) {
           const hpBeforeBleed = uxActorA.system.attributes.hp.value;
           bleedBtn.click();
-          await new Promise((r) => setTimeout(r, 160));
+          await waitForCond(() => uxActorA.system.attributes.hp.value < hpBeforeBleed);
           ok("phase2.turn_strip_bleed_applies_damage", uxActorA.system.attributes.hp.value < hpBeforeBleed);
         }
         await uxCombat.delete();

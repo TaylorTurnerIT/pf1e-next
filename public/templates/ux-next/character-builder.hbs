@@ -1022,7 +1022,7 @@
       {{#if subTabs.isStep3Skills}}
       <div class="pf1b-col" data-section="skills">
         <div class="pf1b-class-header">
-          <h3 class="pf1b-section-heading">All 35 PF1e Skills (Dot = Class Skill)</h3>
+          <h3 class="pf1b-section-heading">All {{skillRows.length}} PF1e Skills (Dot = Class Skill)</h3>
           <span class="pf1n-tag{{#if skillsBudget.overBudget}} pf1n-tag--danger{{else}} pf1n-tag--neutral{{/if}}">
             {{skillsBudget.spent}} / {{skillsBudget.total}} ranks (max {{skillsBudget.maxRankPerSkill}})
           </span>
