@@ -22,6 +22,7 @@
 
 import {
   evaluatePolymorphState,
+  itemHasWildEnchant,
   shiftSize,
   sizeStepsBetween,
 } from "../../engine/polymorph-engine.ts";
@@ -33,6 +34,7 @@ import {
   applySizeSpell,
   checkWildShapeEligibility,
   createPolymorphState,
+  evaluatePolymorphSpellcastingRestrictions,
 } from "../../combat-next/polymorph-manager.ts";
 import { humanizeSlug, paginateItems } from "../../ux-next/formatters.ts";
 import { ALT_SHEET_DEFAULT_THEME } from "../actor/alt-helpers.mjs";
@@ -547,6 +549,18 @@ export function detectActiveSizeEffectsOnActor(actor) {
   return { sizeEffects, docRefs };
 }
 
+function getActorPolymorphFeats(actor) {
+  let hasNaturalSpell = false;
+  let hasEschewMaterials = false;
+  for (const item of iterateCollection(actor?.items)) {
+    if (!item || item.system?.disabled === true) continue;
+    const lowerName = String(item.name ?? "").trim().toLowerCase();
+    if (/\bnatural\s+spell\b/.test(lowerName)) hasNaturalSpell = true;
+    if (/\beschew\s+materials\b/.test(lowerName)) hasEschewMaterials = true;
+  }
+  return { hasNaturalSpell, hasEschewMaterials };
+}
+
 function extractActorGear(actor) {
   const gear = [];
   for (const item of iterateCollection(actor?.items)) {
@@ -563,16 +577,45 @@ function extractActorGear(actor) {
       const isArmorOrShield = slot === "armor" || slot === "shield";
       const armorBonus = toFiniteNumber(item.system?.armor?.value, 0);
       const enhancementBonus = toFiniteNumber(item.system?.armor?.enh, 0);
-      const hasWild = /\bwild\b/i.test(name)
-        || (Array.isArray(item.system?.specialAbilities)
-          && item.system.specialAbilities.some((sa) => String(sa).trim().toLowerCase() === "wild"));
+      const specialAbilities = Array.isArray(item.system?.specialAbilities)
+        ? item.system.specialAbilities.map(String)
+        : [];
+      let explicitWild;
+      if (typeof item.system?.armor?.wild === "boolean") {
+        explicitWild = item.system.armor.wild;
+      }
+      else if (typeof item.flags?.["pf1-next"]?.hasWildEnchant === "boolean") {
+        explicitWild = item.flags["pf1-next"].hasWildEnchant;
+      }
+      const wildProbe = {
+        id: String(item.id ?? item._id ?? name),
+        name,
+        slot: isArmorOrShield ? slot : "slotless",
+        activationMode: "constant",
+        specialAbilities,
+      };
+      if (explicitWild !== undefined) wildProbe.hasWildEnchant = explicitWild;
+      const hasWild = itemHasWildEnchant(wildProbe);
+      const armorSubType = String(item.system?.armor?.subType ?? item.system?.subType ?? "").toLowerCase();
+      const rawSpeedPen = item.system?.armor?.speedPenalty;
+      const inferredSpeedPen = rawSpeedPen === undefined
+        ? (slot === "armor" && (armorSubType === "medium" || armorSubType === "heavy") ? 10 : 0)
+        : toFiniteNumber(rawSpeedPen, 0);
       gear.push({
         id: String(item.id ?? item._id ?? name),
         name,
         slot: ["armor", "shield", "weapon", "shoulders", "ring", "headband", "belt", "neck", "feet", "wrists", "hands", "head", "eyes", "chest", "body", "slotless"].includes(slot) ? slot : "slotless",
         activationMode: isArmorOrShield ? "constant" : (item.system?.actions?.length ? "activated" : "constant"),
         hasWildEnchant: hasWild,
-        ...(isArmorOrShield ? { armorBonus, enhancementBonus, armorCheckPenalty: toFiniteNumber(item.system?.armor?.acp, 0) } : {}),
+        ...(isArmorOrShield
+          ? {
+              armorBonus,
+              enhancementBonus,
+              armorCheckPenalty: toFiniteNumber(item.system?.armor?.acp, 0),
+              arcaneSpellFailure: toFiniteNumber(item.system?.spellFailure ?? item.system?.armor?.asf, 0),
+              speedPenalty: inferredSpeedPen,
+            }
+          : {}),
       });
     }
     else if (item.type === "weapon" && equipped !== false) {
@@ -627,6 +670,8 @@ export function extractActorPolymorphBaseline(actor) {
     }
   }
 
+  const polyFeats = getActorPolymorphFeats(actor);
+
   return {
     actorId: String(actor?.id ?? actor?.uuid ?? actor?.name ?? "actor"),
     name: String(actor?.name ?? "Character"),
@@ -642,6 +687,8 @@ export function extractActorPolymorphBaseline(actor) {
       ...(toFiniteNumber(sys.attributes?.speed?.climb?.total, 0) > 0 ? { climb: toFiniteNumber(sys.attributes.speed.climb.total, 0) } : {}),
       ...(toFiniteNumber(sys.attributes?.speed?.burrow?.total, 0) > 0 ? { burrow: toFiniteNumber(sys.attributes.speed.burrow.total, 0) } : {}),
     },
+    hasNaturalSpell: polyFeats.hasNaturalSpell,
+    hasEschewMaterials: polyFeats.hasEschewMaterials,
     gear: extractActorGear(actor),
     sizeEffects,
   };
@@ -699,7 +746,7 @@ export function listPolymorphCatalogEntries(options = {}) {
 
   for (const entry of Object.values(POLYMORPH_FORM_CATALOG)) {
     const familyGroup = resolveFamilyGroup(entry.spellFamily);
-    const isWildShapeForm = entry.wildShapeMinEffectiveLevel !== null || Boolean(entry.caveDruidMinLevel);
+    const isWildShapeForm = entry.wildShapeMinEffectiveLevel !== null || typeof entry.caveDruidMinLevel === "number";
     const wildShapeEligibility = druidInfo.druidLevel > 0 && isWildShapeForm
       ? checkWildShapeEligibility({
           druidLevel: druidInfo.druidLevel,
@@ -775,7 +822,9 @@ function formatAbilityDeltas(abilityBonuses, baseAbilities, nextAbilities) {
   const rows = [];
   for (const key of keys) {
     const bonus = abilityBonuses?.[key];
-    const delta = bonus?.value ?? (nextAbilities[key] - baseAbilities[key]);
+    // Use net score delta (includes CRB p. 212 pre-polymorph base-size shift for non-Small/Medium creatures)
+    const computedDelta = nextAbilities[key] - baseAbilities[key];
+    const delta = computedDelta === 0 ? (bonus?.value ?? 0) : computedDelta;
     if (!delta) continue;
     rows.push({
       key,
@@ -903,7 +952,7 @@ function buildSuppressionWarnings(evaluation, activeSizeSpellId = null, existing
  * Produces exact math parity for ability modifiers, natural armor, size changes,
  * movement modes, senses, natural attacks, gear melding, and RAW suppression warnings.
  */
-export function previewPolymorphForm(actor, formIdOrRule) {
+export function previewPolymorphForm(actor, formIdOrRule, options = {}) {
   const baseline = extractActorPolymorphBaseline(actor);
   const existingSnapshot = readFlag(actor, POLYMORPH_FLAG_SCOPE, POLYMORPH_FLAG_KEY) ?? null;
 
@@ -972,6 +1021,10 @@ export function previewPolymorphForm(actor, formIdOrRule) {
       replacesActiveForm: false,
       activeFormName: existingSnapshot?.activeFormName ?? null,
       wildShapeNote: null,
+      spellcastingRestrictions: evaluatePolymorphSpellcastingRestrictions(null, {
+        hasNaturalSpell: baseline.hasNaturalSpell,
+        hasEschewMaterials: baseline.hasEschewMaterials,
+      }),
       rawState: nextState,
       rawEvaluation: evalResult,
       original_book_verified: false,
@@ -984,14 +1037,6 @@ export function previewPolymorphForm(actor, formIdOrRule) {
     : null;
   const formRule = catalogEntry?.rule ?? (typeof formIdOrRule === "object" ? formIdOrRule : null);
   if (!formRule) return null;
-
-  const baseState = createPolymorphState(baseline);
-  const applyRes = applyPolymorphForm(baseState, catalogEntry ? catalogEntry.id : formRule);
-  if (!applyRes.applied) return null;
-
-  const nextState = applyRes.state;
-  const evalResult = nextState.evaluation;
-  const sizeMods = nextState.sizeModifiers;
 
   const druidInfo = getActorDruidInfo(actor);
   let wildShapeNote = null;
@@ -1010,6 +1055,27 @@ export function previewPolymorphForm(actor, formIdOrRule) {
       archetype: elig.archetype,
     };
   }
+
+  let activationSource = "spell";
+  if (options.activationMode === "wild-shape") {
+    activationSource = "wild-shape";
+  }
+  else if (options.activationMode === "spell") {
+    activationSource = "spell";
+  }
+  else if (wildShapeNote?.eligible || formRule.subschoolTag === "wild-shape") {
+    activationSource = "wild-shape";
+  }
+
+  const baseState = createPolymorphState(baseline);
+  const applyRes = applyPolymorphForm(baseState, catalogEntry ? catalogEntry.id : formRule, {
+    activationSource,
+  });
+  if (!applyRes.applied) return null;
+
+  const nextState = applyRes.state;
+  const evalResult = nextState.evaluation;
+  const sizeMods = nextState.sizeModifiers;
 
   const suppressedNames = evalResult.gearStatuses
     .filter((g) => !g.active)
@@ -1074,7 +1140,9 @@ export function previewPolymorphForm(actor, formIdOrRule) {
     isSuppressedByActivePolymorph: false,
     replacesActiveForm: Boolean(existingSnapshot && existingSnapshot.activeFormId !== formId),
     activeFormName: existingSnapshot?.activeFormName ?? null,
+    activationSource,
     wildShapeNote,
+    spellcastingRestrictions: nextState.spellcastingRestrictions,
     rawState: nextState,
     rawEvaluation: evalResult,
     original_book_verified: false,
@@ -1105,19 +1173,24 @@ function buildPolymorphBuffItemData(preview) {
       operator: "add",
     };
   }
-  if (preview.naturalArmorBonus && preview.naturalArmorBonus !== 0) {
-    const id = makePolymorphSubdocId("pna", changeIdx);
-    changes[id] = {
-      _id: id,
-      formula: String(preview.naturalArmorBonus),
-      target: "nac",
-      type: "base",
-      operator: "add",
-    };
+  // CRB p. 212: Polymorph natural armor replaces base/racial natural armor (does not stack with base NA).
+  if (preview.kind === "polymorph") {
+    const formNa = Math.max(0, Math.trunc(toFiniteNumber(preview.naturalArmorBonus, 0)));
+    const baseNa = Math.max(0, Math.trunc(toFiniteNumber(preview.rawState?.originalSnapshot?.naturalArmorBase, 0)));
+    if (formNa > 0 || baseNa > 0) {
+      const id = makePolymorphSubdocId("pna", changeIdx);
+      changes[id] = {
+        _id: id,
+        formula: String(formNa),
+        target: "nac",
+        type: "base",
+        operator: "set",
+      };
+    }
   }
 
   const rawRule = preview.kind === "polymorph"
-    ? (POLYMORPH_FORM_CATALOG[preview.formId]?.rule ?? null)
+    ? (preview.rawState?.activeForm ?? POLYMORPH_FORM_CATALOG[preview.formId]?.rule ?? null)
     : null;
   const spellSpec = preview.kind === "size-spell"
     ? (NON_POLYMORPH_SIZE_SPELLS[preview.formId] ?? null)
@@ -1134,7 +1207,7 @@ function buildPolymorphBuffItemData(preview) {
           selector: ["melee-damage", "damage"],
           damageType: "untyped",
           category: "weapon-base",
-          sizeStepDelta: { steps: 4, kind: "effective" },
+          sizeStepDelta: { steps: 2, kind: "effective" },
           predicate: ["attack:natural"],
           label: "Strong Jaw",
           sourceTag: "spell:strong-jaw",
@@ -1146,6 +1219,7 @@ function buildPolymorphBuffItemData(preview) {
     [POLYMORPH_MANAGED_FLAG]: true,
     polymorphFormId: preview.formId,
     polymorphItemRole: itemRole,
+    ...(preview.spellcastingRestrictions ? { spellcastingRestrictions: deepCloneJson(preview.spellcastingRestrictions) } : {}),
     ...(rawRule ? { rules: [deepCloneJson(rawRule)] } : {}),
     ...(effectiveSizeRules ? { rules: effectiveSizeRules } : {}),
   };
@@ -1327,9 +1401,33 @@ export async function applyLivePolymorphForm(actor, formIdOrRule, options = {}) 
   }
 
   return withActorPolymorphLock(actor, async () => {
-    const preview = previewPolymorphForm(actor, formIdOrRule);
+    const preview = previewPolymorphForm(actor, formIdOrRule, {
+      activationMode: options.activationMode,
+    });
     if (!preview) {
       return { applied: false, reason: "unknown-form" };
+    }
+
+    // Strict Wild Shape eligibility guard when explicitly activating via Wild Shape
+    const catEntryForEligibility = typeof formIdOrRule === "string"
+      ? (POLYMORPH_FORM_CATALOG[formIdOrRule] ?? null)
+      : null;
+    if (preview.kind === "polymorph" && options.activationMode === "wild-shape") {
+      const druidInfo = getActorDruidInfo(actor);
+      const wsCheck = catEntryForEligibility
+        ? checkWildShapeEligibility({
+            druidLevel: druidInfo.druidLevel,
+            archetype: druidInfo.archetype,
+            form: catEntryForEligibility,
+          })
+        : null;
+      if (!wsCheck || !wsCheck.eligible) {
+        return {
+          applied: false,
+          reason: "wild-shape-ineligible",
+          eligibility: wsCheck,
+        };
+      }
     }
 
     const existingSnapshot = readFlag(actor, POLYMORPH_FLAG_SCOPE, POLYMORPH_FLAG_KEY) ?? null;
@@ -1484,11 +1582,23 @@ export async function applyLivePolymorphForm(actor, formIdOrRule, options = {}) 
         }
       }
 
+      const previousManagedSizeSpell = replacingSizeSpellWithPolymorph
+        ? {
+            formId: existingSnapshot.activeFormId,
+            formName: existingSnapshot.activeFormName,
+            targetSize: existingSnapshot.targetSize,
+            createdItemIds: deepCloneJson(existingSnapshot.createdItemIds ?? []),
+          }
+        : (isReplacing && existingSnapshot.previousManagedSizeSpell
+            ? deepCloneJson(existingSnapshot.previousManagedSizeSpell)
+            : null);
+
       const nextSnapshot = {
         version: 1,
         activeFormId: preview.formId,
         activeFormName: preview.name,
         activeFormType: preview.kind,
+        activationSource: preview.activationSource ?? (preview.kind === "polymorph" ? "spell" : null),
         appliedAt: Date.now(),
         originalSize,
         targetSize,
@@ -1501,14 +1611,20 @@ export async function applyLivePolymorphForm(actor, formIdOrRule, options = {}) 
         suppressedSizeEffectIds: mergedSuppressedRefs.map((r) => r.id),
         suppressedSizeEffectItems: mergedSuppressedRefs,
         suppressedSizeSpells,
+        previousManagedSizeSpell,
         previousActiveFormId: isReplacing ? existingSnapshot.activeFormId : null,
+        spellcastingRestrictions: preview.spellcastingRestrictions ? deepCloneJson(preview.spellcastingRestrictions) : null,
         original_book_verified: false,
       };
 
       await writeFlag(actor, POLYMORPH_FLAG_SCOPE, POLYMORPH_FLAG_KEY, nextSnapshot);
 
-      // Debit 1 Wild Shape daily use when entering a Wild Shape-eligible form (non-blocking if casting via spell slot).
-      if (preview.kind === "polymorph" && options.spendWildShapeUse !== false) {
+      // Debit 1 Wild Shape daily use ONLY when entering an eligible Wild Shape form (and never on spell-only forms!).
+      if (
+        preview.kind === "polymorph"
+        && options.spendWildShapeUse !== false
+        && options.activationMode !== "spell"
+      ) {
         const wsItem = iterateCollection(actor?.items).find(
           (i) => i?.type === "feat"
             && !i.system?.disabled
@@ -1517,8 +1633,19 @@ export async function applyLivePolymorphForm(actor, formIdOrRule, options = {}) 
             && i.system.uses.value > 0,
         );
         const catEntry = POLYMORPH_FORM_CATALOG[preview.formId];
-        const isWildShapeForm = Boolean(catEntry && (catEntry.wildShapeMinEffectiveLevel !== null || catEntry.caveDruidMinLevel !== null));
-        if (wsItem && isWildShapeForm) {
+        const isWildShapeForm = Boolean(
+          catEntry
+          && (catEntry.wildShapeMinEffectiveLevel !== null || typeof catEntry.caveDruidMinLevel === "number"),
+        );
+        const druidInfo = getActorDruidInfo(actor);
+        const wsEligible = isWildShapeForm && druidInfo.druidLevel > 0
+          ? checkWildShapeEligibility({
+            druidLevel: druidInfo.druidLevel,
+            archetype: druidInfo.archetype,
+            form: catEntry,
+          }).eligible
+          : false;
+        if (wsItem && wsEligible) {
           const nextUses = Math.max(0, Math.floor(wsItem.system.uses.value) - 1);
           try {
             if (typeof wsItem.update === "function") {
@@ -1648,7 +1775,47 @@ export async function revertLivePolymorphForm(actor, options = {}) {
       snapshot.suppressedSizeEffectItems ?? [],
     );
 
-    // 5. Clear polymorph state flag cleanly.
+    // 5. If a manager-applied actual size spell (e.g. Enlarge Person) was suppressed by this
+    //    polymorph and just restored, re-apply its target size and preserve its snapshot so it
+    //    is never orphaned at Medium size!
+    const prevSizeSpell = snapshot.previousManagedSizeSpell;
+    const restoredManagedSizeSpellActive = Boolean(
+      prevSizeSpell
+      && Array.isArray(prevSizeSpell.createdItemIds)
+      && prevSizeSpell.createdItemIds.some((id) => restoredEffectIds.includes(id)),
+    );
+    if (restoredManagedSizeSpellActive && prevSizeSpell?.targetSize) {
+      const restoredSpellSize = normalizeSizeKey(prevSizeSpell.targetSize);
+      await applyTokenSizeToActor(actor, restoredSpellSize, runtime);
+      const restoredSizeSpellSnapshot = {
+        version: 1,
+        activeFormId: prevSizeSpell.formId,
+        activeFormName: prevSizeSpell.formName,
+        activeFormType: "size-spell",
+        appliedAt: Date.now(),
+        originalSize,
+        targetSize: restoredSpellSize,
+        originalPrototypeToken: deepCloneJson(snapshot.originalPrototypeToken ?? null),
+        originalTokens: deepCloneJson(snapshot.originalTokens ?? []),
+        createdItemIds: deepCloneJson(prevSizeSpell.createdItemIds),
+        effectiveSizeSpellItemIds: deepCloneJson(snapshot.effectiveSizeSpellItemIds ?? []),
+        suppressedSizeEffectIds: [],
+        suppressedSizeEffectItems: [],
+        suppressedSizeSpells: [],
+        previousActiveFormId: null,
+        original_book_verified: false,
+      };
+      await writeFlag(actor, POLYMORPH_FLAG_SCOPE, POLYMORPH_FLAG_KEY, restoredSizeSpellSnapshot);
+      return {
+        reverted: true,
+        restoredSize: restoredSpellSize,
+        restoredManagedSizeSpellId: prevSizeSpell.formId,
+        removedItemIds: [...(snapshot.createdItemIds ?? [])],
+        restoredEffectIds,
+      };
+    }
+
+    // 6. Clear polymorph state flag cleanly.
     await deleteFlag(actor, POLYMORPH_FLAG_SCOPE, POLYMORPH_FLAG_KEY);
 
     return {

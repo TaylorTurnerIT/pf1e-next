@@ -29,7 +29,11 @@ export type BuffDurationKind =
   | "minute/level"
   | "10 min/level"
   | "hour/level"
+  | "day/level"
   | "fixed-rounds"
+  | "fixed-minutes"
+  | "fixed-hours"
+  | "fixed-days"
   | "concentration"
   | "permanent";
 
@@ -41,6 +45,12 @@ export interface BuffDurationSpec {
   readonly casterLevel?: number;
   /** Explicit round count used for `fixed-rounds` (defaults to `1`). */
   readonly rounds?: number;
+  /** Explicit minute count used for `fixed-minutes` (defaults to `1`). */
+  readonly minutes?: number;
+  /** Explicit hour count used for `fixed-hours` (defaults to `1`). */
+  readonly hours?: number;
+  /** Explicit day count used for `fixed-days` (defaults to `1`). */
+  readonly days?: number;
   /** Optional duration multiplier (e.g. `2` for Extend Spell; defaults to `1`). */
   readonly multiplier?: number;
   /** Extra linger rounds after dropping concentration (e.g. Silent Image +2r; defaults to `0`). */
@@ -59,6 +69,10 @@ export interface TimedBuffInput {
   readonly expiryTiming?: BuffExpiryTiming;
   readonly sourceTag?: string;
   readonly concentrationActionCost?: "standard" | "move" | "swift";
+  /** Originating initiative count when cast in combat (CRB p. 178). */
+  readonly originInitiative?: number | null;
+  /** Originating order index in `initiativeOrder` when cast in combat. */
+  readonly originOrderIndex?: number | null;
 }
 
 export interface TimedBuff {
@@ -74,6 +88,8 @@ export interface TimedBuff {
   readonly expiresAtSeconds: number | null;
   readonly startedRound: number | null;
   readonly expiresOnRound: number | null;
+  readonly originInitiative: number | null;
+  readonly originOrderIndex: number | null;
   readonly concentrationState: "none" | "active" | "lingering";
   readonly concentrationPlusRounds: number;
   readonly concentrationActionCost: "standard" | "move" | "swift";
@@ -82,6 +98,8 @@ export interface TimedBuff {
 
 export interface ActorBleedState {
   readonly amount: number;
+  /** Optional dice formula (e.g. `"2d6"`, `"1d4"`). */
+  readonly formula?: string;
   readonly damageType?: string;
 }
 
@@ -97,7 +115,10 @@ export interface PeriodicActorState {
   readonly name: string;
   readonly hp: number;
   readonly maxHp: number;
-  readonly conScore: number;
+  /** Living Constitution score, or `null` for Undead/Constructs (destroyed at `<= 0 HP`, Bestiary pp. 307, 309). */
+  readonly conScore: number | null;
+  readonly isDead: boolean;
+  readonly isNonLiving: boolean;
   readonly bleed: ActorBleedState | null;
   readonly fastHealing: number;
   readonly regeneration: ActorRegenerationState | null;
@@ -108,7 +129,12 @@ export interface PeriodicActorInput {
   readonly name: string;
   readonly hp: number;
   readonly maxHp: number;
-  readonly conScore?: number;
+  /** Pass `null` explicitly for Undead/Constructs (never coerced to `10`). */
+  readonly conScore?: number | null;
+  readonly isDead?: boolean;
+  readonly isNonLiving?: boolean;
+  readonly isUndead?: boolean;
+  readonly isConstruct?: boolean;
   readonly bleed?: ActorBleedState | null;
   readonly fastHealing?: number;
   readonly regeneration?: {
@@ -124,6 +150,8 @@ export interface BuffClockState {
   readonly inCombat: boolean;
   readonly round: number;
   readonly initiativeOrder: readonly string[];
+  /** Optional map of combatant `actorId -> initiative score` for CRB p. 178 originating-count Delay/Ready expiry. */
+  readonly initiativeScores: Readonly<Record<string, number>>;
   readonly activeTurnIndex: number;
   readonly buffs: readonly TimedBuff[];
   readonly actors: Readonly<Record<string, PeriodicActorState>>;
@@ -236,9 +264,23 @@ export function computeDurationSeconds(spec: BuffDurationSpec): number | null {
       return cl * 10 * SECONDS_PER_MINUTE * mult;
     case "hour/level":
       return cl * SECONDS_PER_HOUR * mult;
+    case "day/level":
+      return cl * SECONDS_PER_DAY * mult;
     case "fixed-rounds": {
       const rounds = Math.max(1, Math.floor(spec.rounds ?? 1));
       return rounds * SECONDS_PER_ROUND * mult;
+    }
+    case "fixed-minutes": {
+      const minutes = Math.max(1, Math.floor(spec.minutes ?? 1));
+      return minutes * SECONDS_PER_MINUTE * mult;
+    }
+    case "fixed-hours": {
+      const hours = Math.max(1, Math.floor(spec.hours ?? 1));
+      return hours * SECONDS_PER_HOUR * mult;
+    }
+    case "fixed-days": {
+      const days = Math.max(1, Math.floor(spec.days ?? 1));
+      return days * SECONDS_PER_DAY * mult;
     }
     case "concentration":
       return null;
@@ -323,7 +365,6 @@ export function getDurationRingMetadata(
     && currentRound !== null
     && buff.expiresOnRound !== null
     && buff.totalDurationSeconds !== null
-    && buff.totalDurationSeconds <= SECONDS_PER_MINUTE
   ) {
     const roundRemaining = Math.max(0, buff.expiresOnRound - currentRound);
     const roundSeconds = roundRemaining * SECONDS_PER_ROUND;
@@ -355,23 +396,72 @@ export function getDurationRingMetadata(
 /*  State Creation & Actor / Buff Mutations (Pure Functional)                 */
 /* -------------------------------------------------------------------------- */
 
+function isPeriodicActorDead(actor: PeriodicActorState): boolean {
+  if (actor.isDead) return true;
+  if (actor.isNonLiving || actor.conScore === null) {
+    return actor.hp <= 0;
+  }
+  const hasActiveRegen = Boolean(
+    actor.regeneration
+    && actor.regeneration.amount > 0
+    && actor.regeneration.suppressedTurnsRemaining <= 0,
+  );
+  if (hasActiveRegen) {
+    return false;
+  }
+  return actor.hp <= -actor.conScore;
+}
+
+function rollSimpleDiceFormula(formula: string): number {
+  const m = /^\s*(\d+)\s*d\s*(\d+)(?:\s*([+-])\s*(\d+))?\s*$/i.exec(formula);
+  if (!m) {
+    const n = Number(formula);
+    return Number.isFinite(n) ? Math.max(0, Math.floor(n)) : 0;
+  }
+  const count = Math.max(1, Number(m[1]));
+  const sides = Math.max(1, Number(m[2]));
+  const sign = m[3] === "-" ? -1 : 1;
+  const bonus = m[4] ? Number(m[4]) * sign : 0;
+  let total = bonus;
+  for (let i = 0; i < count; i += 1) {
+    total += 1 + Math.floor(Math.random() * sides);
+  }
+  return Math.max(0, total);
+}
+
 function normalizePeriodicActor(input: PeriodicActorInput): PeriodicActorState {
-  return {
-    actorId: input.actorId,
-    name: input.name,
-    hp: input.hp,
-    maxHp: input.maxHp,
-    conScore: input.conScore ?? 10,
-    bleed: input.bleed ? { ...input.bleed } : null,
-    fastHealing: Math.max(0, Math.floor(input.fastHealing ?? 0)),
-    regeneration: input.regeneration
-      ? {
+  const isNonLiving = Boolean(
+    input.isNonLiving
+    || input.isUndead
+    || input.isConstruct
+    || input.conScore === null,
+  );
+  const conScore: number | null = isNonLiving || input.conScore === null
+    ? null
+    : (input.conScore === undefined ? 10 : Math.max(0, Math.floor(input.conScore)));
+  const regen = input.regeneration
+    ? {
         amount: Math.max(0, Math.floor(input.regeneration.amount)),
         suppressedByDamageTypes: input.regeneration.suppressedByDamageTypes.map((t) => t.trim().toLowerCase()),
         suppressedTurnsRemaining: Math.max(0, Math.floor(input.regeneration.suppressedTurnsRemaining ?? 0)),
         lastSuppressedBy: input.regeneration.lastSuppressedBy ?? null,
       }
-      : null,
+    : null;
+  const baseState: PeriodicActorState = {
+    actorId: input.actorId,
+    name: input.name,
+    hp: input.hp,
+    maxHp: input.maxHp,
+    conScore,
+    isDead: Boolean(input.isDead),
+    isNonLiving,
+    bleed: input.bleed ? { ...input.bleed } : null,
+    fastHealing: Math.max(0, Math.floor(input.fastHealing ?? 0)),
+    regeneration: regen,
+  };
+  return {
+    ...baseState,
+    isDead: baseState.isDead || isPeriodicActorDead(baseState),
   };
 }
 
@@ -380,10 +470,12 @@ export function createBuffClockState(options: {
   readonly inCombat?: boolean;
   readonly round?: number;
   readonly initiativeOrder?: readonly string[];
+  readonly initiativeScores?: Readonly<Record<string, number>>;
   readonly activeTurnIndex?: number;
   readonly actors?: readonly PeriodicActorInput[];
 } = {}): BuffClockState {
   const initiativeOrder = [...(options.initiativeOrder ?? [])];
+  const initiativeScores: Record<string, number> = { ...(options.initiativeScores ?? {}) };
   const inCombat = options.inCombat ?? initiativeOrder.length > 0;
   const actors: Record<string, PeriodicActorState> = {};
   for (const actor of options.actors ?? []) {
@@ -394,11 +486,45 @@ export function createBuffClockState(options: {
     inCombat,
     round: inCombat ? Math.max(1, Math.floor(options.round ?? 1)) : Math.max(0, Math.floor(options.round ?? 0)),
     initiativeOrder,
+    initiativeScores,
     activeTurnIndex: initiativeOrder.length > 0
       ? Math.max(0, Math.min(initiativeOrder.length - 1, Math.floor(options.activeTurnIndex ?? 0)))
       : 0,
     buffs: [],
     actors,
+  };
+}
+
+/**
+ * Updates a combatant's initiative score (e.g. after Delay or Ready) and re-sorts `initiativeOrder`
+ * while preserving the current active combatant index. Existing round-measured buffs retain their
+ * original `originInitiative` per CRB p. 178.
+ */
+export function updateCombatantInitiative(
+  state: BuffClockState,
+  actorId: string,
+  newInitiative: number,
+): BuffClockState {
+  const activeActorId = state.initiativeOrder[state.activeTurnIndex] ?? null;
+  const nextScores: Record<string, number> = {
+    ...state.initiativeScores,
+    [actorId]: newInitiative,
+  };
+  const baseOrder = state.initiativeOrder.includes(actorId)
+    ? [...state.initiativeOrder]
+    : [...state.initiativeOrder, actorId];
+  const nextOrder = [...baseOrder].sort((a, b) => {
+    const scoreA = nextScores[a] ?? -Infinity;
+    const scoreB = nextScores[b] ?? -Infinity;
+    if (scoreB !== scoreA) return scoreB - scoreA;
+    return baseOrder.indexOf(a) - baseOrder.indexOf(b);
+  });
+  const nextActiveIdx = activeActorId ? Math.max(0, nextOrder.indexOf(activeActorId)) : state.activeTurnIndex;
+  return {
+    ...state,
+    initiativeScores: nextScores,
+    initiativeOrder: nextOrder,
+    activeTurnIndex: nextActiveIdx,
   };
 }
 
@@ -421,6 +547,16 @@ export function addTimedBuff(state: BuffClockState, input: TimedBuffInput): Buff
   const expiryTiming: BuffExpiryTiming = input.expiryTiming ?? "caster-turn-start";
   const durationRounds = durationSeconds !== null ? Math.ceil(durationSeconds / SECONDS_PER_ROUND) : null;
 
+  const casterOrderIdx = state.inCombat ? state.initiativeOrder.indexOf(input.casterId) : -1;
+  const originInitiative = input.originInitiative !== undefined
+    ? input.originInitiative
+    : (state.inCombat && typeof state.initiativeScores[input.casterId] === "number"
+      ? state.initiativeScores[input.casterId]!
+      : null);
+  const originOrderIndex = input.originOrderIndex !== undefined
+    ? input.originOrderIndex
+    : (casterOrderIdx >= 0 ? casterOrderIdx : null);
+
   const buff: TimedBuff = {
     id: input.id,
     name: input.name,
@@ -434,16 +570,41 @@ export function addTimedBuff(state: BuffClockState, input: TimedBuffInput): Buff
     expiresAtSeconds: durationSeconds !== null ? state.worldTimeSeconds + durationSeconds : null,
     startedRound: state.inCombat ? state.round : null,
     expiresOnRound: state.inCombat && durationRounds !== null ? state.round + durationRounds : null,
+    originInitiative,
+    originOrderIndex,
     concentrationState: isConcentration ? "active" : "none",
     concentrationPlusRounds: Math.max(0, Math.floor(input.duration.concentrationPlusRounds ?? 0)),
     concentrationActionCost: input.concentrationActionCost ?? "standard",
     maxDurationSeconds: input.duration.maxDurationSeconds ?? null,
   };
 
-  const filtered = state.buffs.filter((b) => b.id !== input.id);
+  // CRB p. 206: You cannot concentrate on two spells simultaneously. Casting a new concentration
+  // spell drops any prior active concentration spell by the same caster (lingering if applicable).
+  const nextBuffs: TimedBuff[] = [];
+  for (const existing of state.buffs) {
+    if (existing.id === input.id) continue;
+    if (isConcentration && existing.casterId === input.casterId && existing.concentrationState === "active") {
+      if (existing.concentrationPlusRounds > 0) {
+        const lingerSeconds = existing.concentrationPlusRounds * SECONDS_PER_ROUND;
+        nextBuffs.push({
+          ...existing,
+          concentrationState: "lingering",
+          startedAtSeconds: state.worldTimeSeconds,
+          totalDurationSeconds: lingerSeconds,
+          expiresAtSeconds: state.worldTimeSeconds + lingerSeconds,
+          startedRound: state.inCombat ? state.round : null,
+          expiresOnRound: state.inCombat ? state.round + existing.concentrationPlusRounds : null,
+        });
+      }
+      continue;
+    }
+    nextBuffs.push(existing);
+  }
+  nextBuffs.push(buff);
+
   return {
     ...state,
-    buffs: [...filtered, buff],
+    buffs: nextBuffs,
   };
 }
 
@@ -472,14 +633,20 @@ export function recordDamageForClock(
     };
   }
 
+  const updatedActor: PeriodicActorState = {
+    ...actor,
+    hp: nextHp,
+    regeneration: nextRegen,
+  };
+  const nowDead = actor.isDead || isPeriodicActorDead(updatedActor);
+
   return {
     ...state,
     actors: {
       ...state.actors,
       [actorId]: {
-        ...actor,
-        hp: nextHp,
-        regeneration: nextRegen,
+        ...updatedActor,
+        isDead: nowDead,
       },
     },
   };
@@ -609,7 +776,7 @@ function processActorTurnStart(
       continue;
     }
 
-    // Standard timed buff expiration on caster turn start (or target turn start)
+    // Standard timed buff expiration on originating initiative count / caster turn start (CRB p. 178)
     const ownerActorId = buff.expiryTiming === "target-turn-start"
       ? buff.targetId
       : (buff.expiryTiming === "caster-turn-start" ? buff.casterId : null);
@@ -618,7 +785,26 @@ function processActorTurnStart(
     if (ownerActorId !== null) {
       const isOwnerTurn = ownerActorId === actorId;
       const ownerTrackedInCombat = inInitiative.has(ownerActorId);
-      if (isOwnerTurn) {
+      const currentActorInit = state.initiativeScores[actorId];
+
+      if (buff.expiryTiming === "caster-turn-start" && buff.expiresOnRound !== null) {
+        if (state.round > buff.expiresOnRound) {
+          // Catches Ready jumps or skipped caster turns across a round wrap
+          shouldExpire = true;
+        } else if (state.round === buff.expiresOnRound) {
+          if (buff.originInitiative !== null && typeof currentActorInit === "number") {
+            if (currentActorInit < buff.originInitiative) {
+              // Originating initiative count was already crossed (e.g. caster Delayed to lower count)
+              shouldExpire = true;
+            } else if (currentActorInit === buff.originInitiative) {
+              const casterCurrentInit = state.initiativeScores[buff.casterId];
+              shouldExpire = isOwnerTurn || (typeof casterCurrentInit === "number" && casterCurrentInit !== buff.originInitiative);
+            }
+          } else if (isOwnerTurn) {
+            shouldExpire = true;
+          }
+        }
+      } else if (isOwnerTurn) {
         if (buff.expiresOnRound !== null) {
           shouldExpire = state.round >= buff.expiresOnRound;
         } else if (buff.expiresAtSeconds !== null) {
@@ -647,11 +833,13 @@ function processActorTurnStart(
   let nextActors = state.actors;
   const actor = state.actors[actorId];
 
-  if (actor) {
+  // CRITICAL RAW GUARD: Dead/destroyed actors NEVER regenerate, fast-heal, or tick Bleed!
+  if (actor && !isPeriodicActorDead(actor)) {
     let hp = actor.hp;
     let regen = actor.regeneration;
+    let isDead = actor.isDead;
 
-    // 1. Regeneration (turn start — suppressed if hit by fire/acid since last turn)
+    // 1. Regeneration (turn start — suppressed if hit by fire/acid since last turn; never resurrects dead actors)
     if (regen && regen.amount > 0) {
       if (regen.suppressedTurnsRemaining > 0) {
         const suppressedBy = regen.lastSuppressedBy ?? regen.suppressedByDamageTypes[0] ?? "suppressed";
@@ -684,8 +872,8 @@ function processActorTurnStart(
       }
     }
 
-    // 2. Fast Healing (turn start — only while alive, i.e. hp > -conScore)
-    if (actor.fastHealing > 0 && hp > -actor.conScore) {
+    // 2. Fast Healing (turn start — only while alive)
+    if (actor.fastHealing > 0 && !isPeriodicActorDead({ ...actor, hp, regeneration: regen, isDead })) {
       const hpBefore = hp;
       const healed = Math.max(0, Math.min(actor.fastHealing, actor.maxHp - hp));
       hp += healed;
@@ -699,27 +887,34 @@ function processActorTurnStart(
       });
     }
 
-    // 3. Bleed (turn start — CRB p. 565)
-    if (actor.bleed && actor.bleed.amount > 0) {
-      const hpBefore = hp;
-      hp -= actor.bleed.amount;
-      events.push({
-        kind: "bleed-tick",
-        actorId: actor.actorId,
-        actorName: actor.name,
-        damage: actor.bleed.amount,
-        damageType: actor.bleed.damageType ?? "bleed",
-        hpBefore,
-        hpAfter: hp,
-      });
+    // 3. Bleed (turn start — CRB p. 565; supports flat amount and dice formula like "2d6")
+    if (actor.bleed) {
+      const bleedDamage = actor.bleed.formula
+        ? rollSimpleDiceFormula(actor.bleed.formula)
+        : Math.max(0, Math.floor(actor.bleed.amount));
+      if (bleedDamage > 0) {
+        const hpBefore = hp;
+        hp -= bleedDamage;
+        isDead = isDead || isPeriodicActorDead({ ...actor, hp, regeneration: regen, isDead });
+        events.push({
+          kind: "bleed-tick",
+          actorId: actor.actorId,
+          actorName: actor.name,
+          damage: bleedDamage,
+          damageType: actor.bleed.damageType ?? "bleed",
+          hpBefore,
+          hpAfter: hp,
+        });
+      }
     }
 
-    if (hp !== actor.hp || regen !== actor.regeneration) {
+    if (hp !== actor.hp || regen !== actor.regeneration || isDead !== actor.isDead) {
       nextActors = {
         ...state.actors,
         [actorId]: {
           ...actor,
           hp,
+          isDead,
           regeneration: regen,
         },
       };
@@ -741,12 +936,12 @@ function processActorTurnEnd(
 ): BuffClockState {
   const surviving: TimedBuff[] = [];
   for (const buff of state.buffs) {
-    if (
-      buff.expiryTiming === "target-turn-end"
-      && buff.targetId === endingActorId
-      && buff.expiresOnRound !== null
-      && state.round >= buff.expiresOnRound
-    ) {
+    const matchesTarget = buff.expiryTiming === "target-turn-end" && buff.targetId === endingActorId;
+    const expiredByRound = buff.expiresOnRound !== null && state.round >= buff.expiresOnRound;
+    const expiredByTime = buff.expiresOnRound === null
+      && buff.expiresAtSeconds !== null
+      && state.worldTimeSeconds >= buff.expiresAtSeconds;
+    if (matchesTarget && (expiredByRound || expiredByTime)) {
       expiredBuffs.push(buff);
       events.push({
         kind: "buff-expired",
@@ -831,6 +1026,23 @@ export function advanceCombatRound(state: BuffClockState, rounds = 1): ClockAdva
   const expiredBuffs: TimedBuff[] = [];
   let working: BuffClockState = { ...state, inCombat: true };
 
+  if (working.initiativeOrder.length > 0) {
+    // Advance exact remaining turns from `activeTurnIndex` across `count` full initiative cycles
+    // so no turn in Round N is skipped and no turn is double-processed on the next `advanceCombatTurn()`.
+    const totalTurns = count * working.initiativeOrder.length;
+    for (let t = 0; t < totalTurns; t += 1) {
+      const stepRes = advanceCombatTurn(working);
+      working = stepRes.state;
+      events.push(...stepRes.events);
+      expiredBuffs.push(...stepRes.expiredBuffs);
+    }
+    return {
+      state: working,
+      expiredBuffs,
+      events,
+    };
+  }
+
   for (let r = 0; r < count; r += 1) {
     working = {
       ...working,
@@ -838,39 +1050,32 @@ export function advanceCombatRound(state: BuffClockState, rounds = 1): ClockAdva
       worldTimeSeconds: working.worldTimeSeconds + SECONDS_PER_ROUND,
     };
 
-    if (working.initiativeOrder.length > 0) {
-      for (const actorId of working.initiativeOrder) {
-        working = processActorTurnStart(working, actorId, events, expiredBuffs);
-        working = processActorTurnEnd(working, actorId, events, expiredBuffs);
-      }
-    } else {
-      // No initiative order registered: process periodic states for all registered actors and time-expire buffs
-      for (const actorId of Object.keys(working.actors)) {
-        working = processActorTurnStart(working, actorId, events, expiredBuffs);
-      }
-      const remaining: TimedBuff[] = [];
-      for (const buff of working.buffs) {
-        if (
-          buff.durationKind !== "permanent"
-          && buff.concentrationState !== "active"
-          && buff.expiresAtSeconds !== null
-          && working.worldTimeSeconds >= buff.expiresAtSeconds
-        ) {
-          expiredBuffs.push(buff);
-          events.push({
-            kind: "buff-expired",
-            buffId: buff.id,
-            buffName: buff.name,
-            targetId: buff.targetId,
-            casterId: buff.casterId,
-            reason: "duration-elapsed",
-          });
-        } else {
-          remaining.push(buff);
-        }
-      }
-      working = { ...working, buffs: remaining };
+    // No initiative order registered: process periodic states for all registered actors and time-expire buffs
+    for (const actorId of Object.keys(working.actors)) {
+      working = processActorTurnStart(working, actorId, events, expiredBuffs);
     }
+    const remaining: TimedBuff[] = [];
+    for (const buff of working.buffs) {
+      if (
+        buff.durationKind !== "permanent"
+        && buff.concentrationState !== "active"
+        && buff.expiresAtSeconds !== null
+        && working.worldTimeSeconds >= buff.expiresAtSeconds
+      ) {
+        expiredBuffs.push(buff);
+        events.push({
+          kind: "buff-expired",
+          buffId: buff.id,
+          buffName: buff.name,
+          targetId: buff.targetId,
+          casterId: buff.casterId,
+          reason: "duration-elapsed",
+        });
+      } else {
+        remaining.push(buff);
+      }
+    }
+    working = { ...working, buffs: remaining };
   }
 
   return {
@@ -1069,6 +1274,10 @@ export class BuffClockManager {
     const res = dropConcentrationBuff(this.current, buffId);
     this.current = res.state;
     return res;
+  }
+
+  updateInitiative(actorId: string, newInitiative: number): void {
+    this.current = updateCombatantInitiative(this.current, actorId, newInitiative);
   }
 
   advanceCombatTurn(): ClockAdvanceResult {

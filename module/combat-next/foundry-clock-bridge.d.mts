@@ -1,3 +1,20 @@
+export function resolveSimpleBuffFormulaValue(rawValue: unknown, buffDoc?: any): number;
+export function resolveBuffDurationSeconds(buffDoc: any): number;
+export function parseBleedSpec(raw: unknown): {
+  isDice: boolean;
+  formula: string;
+  flatAmount: number | null;
+  average: number;
+};
+export function applyBleedToActor(
+  actor: any,
+  incomingBleed: number | string,
+  options?: { setCondition?: boolean },
+): Promise<{
+  previousBleed: number | string;
+  incomingBleed: number | string;
+  effectiveBleed: number | string;
+}>;
 export function buildCombatAnchor(options?: Record<string, any>): {
   combatantId: string | null;
   tokenId: string | null;

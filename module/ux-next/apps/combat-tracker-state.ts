@@ -42,6 +42,7 @@ export interface CombatantTrackerEntry {
   readonly hasCombatReflexes?: boolean;
   readonly dexMod?: number;
   readonly aoosUsed?: number;
+  readonly isFlatFooted?: boolean;
   readonly turnPark?: TurnParkFlag | null;
 }
 
@@ -91,27 +92,31 @@ export const ONE_ROUND_STANCE_MODES: readonly string[] = Object.freeze([
   "self:mode:lunge",
   "self:mode:fighting-defensively",
   "self:mode:total-defense",
+  "self:mode:combat-expertise",
 ]);
 
 /* -------------------------------------------------------------------------- */
-/*  Round-1 Flat-Footed (CRB p. 178) & Privacy-Safe AoO Pips                  */
+/*  Round-1 Flat-Footed (CRB pp. 178, 203) & Privacy-Safe AoO Pips            */
 /* -------------------------------------------------------------------------- */
 
 /**
- * Determine whether a combatant is flat-footed because they have not yet acted in Round 1.
+ * Determine whether a combatant is flat-footed because they have not yet acted in combat
+ * (including Round 2+ if the combatant delayed without acting, CRB pp. 178, 203).
  * Under `privacyMode: "player"` on non-owned NPCs, never inspects or reveals `hasUncannyDodge`!
  */
 export function isCombatantRound1FlatFooted(
   combat: Pick<CombatTrackerSnapshot, "started" | "round">,
   combatant: Pick<
     CombatantTrackerEntry,
-    "hasActed" | "surpriseOverrideCleared" | "hasUncannyDodge" | "isOwner" | "hasPlayerOwner" | "defeated"
+    "hasActed" | "surpriseOverrideCleared" | "hasUncannyDodge" | "isOwner" | "hasPlayerOwner" | "defeated" | "turnPark"
   >,
   options: { readonly privacyMode?: "player" | "gm" } = {},
 ): boolean {
-  if (!combat.started || combat.round !== 1) return false;
+  if (!combat.started || combat.round < 1) return false;
   if (combatant.defeated) return false;
   if (combatant.hasActed || combatant.surpriseOverrideCleared) return false;
+  // After Round 1, remain flat-footed if the combatant delayed without acting (CRB pp. 178, 203)
+  if (combat.round > 1 && combatant.turnPark?.kind !== "delay") return false;
 
   const privacyMode = options.privacyMode ?? "gm";
   const revealDefenses = privacyMode === "gm" || Boolean(combatant.isOwner || combatant.hasPlayerOwner);
@@ -123,16 +128,18 @@ export function isCombatantRound1FlatFooted(
 /**
  * Compute privacy-safe AoO pip readout for a combatant row.
  * Zero idle clutter: hidden when `aoosUsed === 0` and the viewer does not see Combat Reflexes capacity.
+ * CRB p. 180: Flat-footed combatants have `0` AoOs unless they have Combat Reflexes.
  */
 export function buildCombatantAoOPips(
   combatant: Pick<
     CombatantTrackerEntry,
-    "isOwner" | "hasPlayerOwner" | "hasCombatReflexes" | "dexMod" | "aoosUsed"
+    "isOwner" | "hasPlayerOwner" | "hasCombatReflexes" | "dexMod" | "aoosUsed" | "isFlatFooted"
   >,
-  options: { readonly isGM?: boolean } = {},
+  options: { readonly isGM?: boolean; readonly isFlatFooted?: boolean } = {},
 ): AoOPipViewModel {
   const used = Math.max(0, Math.floor(Number(combatant.aoosUsed ?? 0)));
   const revealFull = Boolean(options.isGM || combatant.isOwner || combatant.hasPlayerOwner);
+  const flatFooted = Boolean(options.isFlatFooted ?? combatant.isFlatFooted);
 
   if (!revealFull) {
     // Player viewing NPC: never expose Combat Reflexes or DEX mod; show at most 1 spent dot if visibly spent.
@@ -140,6 +147,17 @@ export function buildCombatantAoOPips(
       return { visible: false, totalCapacity: null, usedCount: 0, remainingCount: null, redacted: true };
     }
     return { visible: true, totalCapacity: null, usedCount: 1, remainingCount: null, redacted: true };
+  }
+
+  // CRB p. 180: Cannot make AoOs while flat-footed without Combat Reflexes
+  if (flatFooted && !combatant.hasCombatReflexes) {
+    return {
+      visible: false,
+      totalCapacity: 0,
+      usedCount: 0,
+      remainingCount: 0,
+      redacted: false,
+    };
   }
 
   const capacity = combatant.hasCombatReflexes
@@ -447,24 +465,26 @@ function computeAdjacentInitiativePlacement(
 
 /**
  * Compute permanent new initiative when a Delayed combatant clicks `Act Now` (CRB p. 203).
- * Validates `turnPark.kind === "delay"` and places them cleanly before or after the active combatant
- * without skipping adjacent or tied combatants or duplicating an initiative score.
+ * Strictly requires `turnPark.kind === "delay"`, rejects self-targeting, and places them
+ * strictly AFTER the active combatant (CRB p. 203 forbids interrupting an active turn with Delay).
  */
 export function computeActFromDelayPlan(
   snapshot: CombatTrackerSnapshot,
   delayedCombatantId: string,
-  placement: "before" | "after" = "after",
+  placement: "after" = "after",
 ): DelayActionResult | null {
+  if ((placement as string) !== "after") return null;
   const actor = snapshot.combatants.find((c) => c.id === delayedCombatantId);
   const active = snapshot.combatants[snapshot.turn];
   if (!actor || !active) return null;
-  if (actor.turnPark && actor.turnPark.kind !== "delay") return null;
+  if (actor.id === active.id) return null;
+  if (actor.turnPark?.kind !== "delay") return null;
 
   const { newInitiative, tiedNeighborUpdates } = computeAdjacentInitiativePlacement(
     snapshot,
     delayedCombatantId,
     active,
-    placement,
+    "after",
   );
 
   return {
@@ -487,6 +507,7 @@ export function computeTriggerReadyPlan(
   const actor = snapshot.combatants.find((c) => c.id === readiedCombatantId);
   const active = snapshot.combatants[snapshot.turn];
   if (!actor || !active) return null;
+  if (actor.id === active.id) return null;
   if (actor.turnPark?.kind !== "ready") return null;
 
   const { newInitiative, tiedNeighborUpdates } = computeAdjacentInitiativePlacement(

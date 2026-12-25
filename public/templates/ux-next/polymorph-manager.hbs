@@ -277,6 +277,11 @@
                 &middot; Melded: {{preview.gearSummary.meldedCount}}
                 &middot; Suppressed: {{preview.gearSummary.suppressedCount}}
               </p>
+              {{#if preview.spellcastingRestrictions}}
+                <p class="pf1-poly-muted">
+                  Spellcasting: <strong>{{preview.spellcastingRestrictions.summary}}</strong>
+                </p>
+              {{/if}}
               {{#if hasWildArmorRetained}}
                 <p class="pf1-poly-good-note">Retained via <em>Wild</em> armor enchant: {{#each preview.gearSummary.retainedWildArmor}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
               {{/if}}

@@ -33,14 +33,16 @@ const SUBSCHOOL_TAGS = new Set<string>([
   "alter-self",
   "beast-shape",
   "elemental-body",
+  "fey-form",
   "form-of-the-dragon",
   "giant-form",
+  "ooze-form",
   "plant-shape",
   "undead-anatomy",
   "vermin-shape",
   "wild-shape",
 ]);
-const POLY_BONUS_TYPES = new Set<string>(["size", "polymorph"]);
+export const POLY_BONUS_TYPES: ReadonlySet<string> = new Set<string>(["size"]);
 const SPEED_KEYS = new Set<string>(["land", "fly", "swim", "climb", "burrow"]);
 const FLY_MANEUVERABILITIES = new Set<string>(["clumsy", "poor", "average", "good", "perfect"]);
 const MELD_POLICIES = new Set<string>(["meld-all-non-constant", "resize-keep-worn", "keep-all"]);
@@ -85,7 +87,7 @@ export function validateRuleElement(source: unknown): RuleValidationResult<Polym
         errors.push(`abilityBonuses.${abl}.value must be a finite number`);
       }
       if (typeof bonus.bonusType !== "string" || !POLY_BONUS_TYPES.has(bonus.bonusType)) {
-        errors.push(`abilityBonuses.${abl}.bonusType must be "size" or "polymorph"`);
+        errors.push(`abilityBonuses.${abl}.bonusType must be "size"`);
       }
     }
   }
@@ -175,7 +177,7 @@ export function validateRuleElement(source: unknown): RuleValidationResult<Polym
     {
       ...raw,
       formName: raw.formName.trim(),
-      respectsWildArmorEnchant: raw.respectsWildArmorEnchant ?? true,
+      respectsWildArmorEnchant: raw.respectsWildArmorEnchant ?? (raw.subschoolTag === "wild-shape"),
       suppressNonPolymorphSizeSpells: raw.suppressNonPolymorphSizeSpells ?? true,
     },
     SCHEMA_METADATA.specificityTier,
@@ -203,7 +205,7 @@ export interface EvaluatedPolymorphResult {
   readonly suppressedForms: readonly string[];
   readonly meldedItemIds: ReadonlySet<string>;
   readonly suppressNonPolymorphSizeSpells: boolean;
-  readonly abilityBonuses: Partial<Record<AbilityKey, { value: number; bonusType: "size" | "polymorph" }>>;
+  readonly abilityBonuses: Partial<Record<AbilityKey, { value: number; bonusType: "size" }>>;
   readonly outcome: "resolved" | "ambiguous-gm-ruling";
   readonly ambiguities: readonly { readonly tiedForms: readonly string[]; readonly tier: SpecificityTier }[];
 }
@@ -258,7 +260,7 @@ export function evaluatePolymorphForms(
   const meldedItemIds = new Set<string>();
 
   if (activeForm.meldGearPolicy === "meld-all-non-constant") {
-    const respectsWild = activeForm.respectsWildArmorEnchant ?? true;
+    const respectsWild = activeForm.respectsWildArmorEnchant ?? (activeForm.subschoolTag === "wild-shape");
     for (let i = 0; i < gearItems.length; i += 1) {
       const item = gearItems[i]!;
       if (!item.isPhysicalGear) continue;

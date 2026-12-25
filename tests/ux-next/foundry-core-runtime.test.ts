@@ -1655,14 +1655,14 @@ describe("PF1e-Next Foundry Core Runtime Behavior", () => {
       expect(sameIdxCase.endTurnSpy.mock.calls[0]?.[0]).toMatchObject({ combatantId: "c-b" });
       expect(sameIdxCase.startTurnSpy).toHaveBeenCalledTimes(1);
 
-      // Case 3: Placement `"before"` (nextIdx = 0 < turn = 1) runs `_processTurnStart(A)` without prematurely ending B's turn!
+      // Case 3: CRB p. 203 forbids Delay from interrupting an active combatant ("before" placement is rejected)
       const beforeCase = makeDynamicCombat(true);
       const beforePlan = await CombatPF.prototype.actFromDelay.call(beforeCase.combat, beforeCase.cA.id, "before");
-      expect(beforePlan).not.toBeNull();
-      expect(beforeCase.combat.turn).toBe(0);
-      expect((beforeCase.combat.combatant as { id: string }).id).toBe("c-a");
+      expect(beforePlan).toBeNull();
+      expect(beforeCase.combat.turn).toBe(1);
+      expect((beforeCase.combat.combatant as { id: string }).id).toBe("c-b");
       expect(beforeCase.endTurnSpy).not.toHaveBeenCalled();
-      expect(beforeCase.startTurnSpy).toHaveBeenCalledTimes(1);
+      expect(beforeCase.startTurnSpy).not.toHaveBeenCalled();
     } finally {
       (globalThis as Record<string, unknown>).game = origGame;
       (globalThis as Record<string, unknown>).ui = origUi;
@@ -2201,17 +2201,16 @@ describe("PF1e-Next Foundry Core Runtime Behavior", () => {
       (globalThis as Record<string, unknown>).ui = { notifications: { warn: vi.fn(), info: vi.fn() } };
       (globalThis as Record<string, unknown>).ChatMessage = { create: vi.fn(async () => ({})) };
 
-      // 1. Rogue A acts BEFORE Fighter B in Round 1 -> Rogue starts turn, Fighter's turn-end does NOT fire!
+      // 1. CRB p. 203 forbids interrupting an active combatant with Delay ("before" placement returns null!)
       const beforePlan = await CombatPF.prototype.actFromDelay.call(combat, "c-ba", "before");
-      expect(beforePlan).not.toBeNull();
-      expect((combat.combatant as { id: string }).id).toBe("c-ba");
+      expect(beforePlan).toBeNull();
+      expect((combat.combatant as { id: string }).id).toBe("c-bb");
       expect(actB.expireActiveEffects).not.toHaveBeenCalled();
 
-      // 2. Rogue A finishes turn and advances to Fighter B in the SAME Round 1 ->
-      //    Rogue A ends turn, Fighter B resumes WITHOUT replaying turn-start (aoosUsed stays 1, NO second turnStart expiry!)
-      await (combat.update as (d: Record<string, unknown>, o?: Record<string, unknown>) => Promise<unknown>)({ turn: 1 }, { direction: 1 });
+      // 2. Returning to Fighter B in the SAME Round 1 (e.g. after running a held turn) does NOT replay turn-start
+      combat.turn = 0;
+      await (combat.update as (d: Record<string, unknown>, o?: Record<string, unknown>) => Promise<unknown>)({ turn: 1 }, { direction: 1, pf1: { resumeFromHeld: true } });
       expect((combat.combatant as { id: string }).id).toBe("c-bb");
-      expect(actA.expireActiveEffects).toHaveBeenCalledWith(expect.objectContaining({ event: "turnEnd", activeCombatantId: "c-ba" }));
       expect((cB.flags as Record<string, Record<string, unknown>>)["pf1-next"]?.aoosUsed).toBe(1);
       expect(actB.expireActiveEffects).not.toHaveBeenCalledWith(expect.objectContaining({ event: "turnStart" }));
 

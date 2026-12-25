@@ -48,7 +48,7 @@ function collectApplicableEffects(actor) {
   return Array.from(actor.effects ?? []);
 }
 
-function resolveSimpleBuffFormulaValue(rawValue, buffDoc) {
+export function resolveSimpleBuffFormulaValue(rawValue, buffDoc) {
   if (typeof rawValue === "number" && Number.isFinite(rawValue)) return rawValue;
   const raw = String(rawValue ?? "").trim();
   if (!raw) return NaN;
@@ -95,7 +95,7 @@ function resolveSimpleBuffFormulaValue(rawValue, buffDoc) {
   return NaN;
 }
 
-function resolveBuffDurationSeconds(buffDoc) {
+export function resolveBuffDurationSeconds(buffDoc) {
   const dur = buffDoc?.system?.duration ?? {};
   const units = String(dur.units ?? "").trim().toLowerCase();
   if (!units || units === "perm" || units === "permanent" || units === "inst" || units === "conc" || units === "concentration") {
@@ -239,6 +239,7 @@ export function evaluateNextEffectTurnExpiry(effect, {
   activeActorUuid = null,
   activeCombatantId = null,
   activeTokenId = null,
+  activeInitiative = null,
   departingRound = null,
   round = null,
 } = {}) {
@@ -262,6 +263,10 @@ export function evaluateNextEffectTurnExpiry(effect, {
 
   if (!timing) return null;
 
+  const originInitiative = typeof nextFlags.originInitiative === "number" && Number.isFinite(nextFlags.originInitiative)
+    ? nextFlags.originInitiative
+    : null;
+
   const originCombatId = typeof nextFlags.originCombatId === "string" && nextFlags.originCombatId.length > 0
     ? nextFlags.originCombatId
     : (typeof nextFlags.combat === "string" && nextFlags.combat.length > 0 ? nextFlags.combat : null);
@@ -280,10 +285,48 @@ export function evaluateNextEffectTurnExpiry(effect, {
   if (timing === "caster-turn-start") {
     if (event !== "turnStart" && event !== "casterTurnStart") return false;
     const casterUuid = typeof nextFlags.casterActorUuid === "string" ? nextFlags.casterActorUuid : null;
+    const effectiveRound = typeof round === "number" && Number.isFinite(round) ? round : Number(combat?.round ?? 0);
+    let resolvedActiveInit = null;
+    if (typeof activeInitiative === "number" && Number.isFinite(activeInitiative)) {
+      resolvedActiveInit = activeInitiative;
+    }
+    else if (typeof combat?.combatant?.initiative === "number" && Number.isFinite(combat.combatant.initiative)) {
+      resolvedActiveInit = combat.combatant.initiative;
+    }
+
+    // CRB p. 178: Round-measured effects end just before the originating initiative count
+    // (resilient to Delay moving caster lower or Ready jumping ahead of active turn index).
+    if (expiresOnRound !== null && effectiveRound > 0) {
+      if (effectiveRound > expiresOnRound) {
+        return true;
+      }
+      if (effectiveRound === expiresOnRound && originInitiative !== null && resolvedActiveInit !== null) {
+        if (resolvedActiveInit < originInitiative) {
+          return true;
+        }
+        if (resolvedActiveInit === originInitiative) {
+          if (matchAnchorIdentity(nextFlags.casterAnchor, casterUuid, activeSnapshot)) return true;
+          // If caster moved away from originInitiative, expire at the originating count
+          const combatantList = Array.isArray(combat?.combatants?.contents)
+            ? combat.combatants.contents
+            : Array.from(combat?.combatants ?? []);
+          const casterCombatant = combatantList.find((c) => matchAnchorIdentity(nextFlags.casterAnchor, casterUuid, {
+            combatantId: c?.id ?? null,
+            tokenId: c?.tokenId ?? c?.token?.id ?? null,
+            actorUuid: c?.actor?.uuid ?? null,
+          }));
+          if (casterCombatant && typeof casterCombatant.initiative === "number" && casterCombatant.initiative !== originInitiative) {
+            return true;
+          }
+          return false;
+        }
+        return false;
+      }
+    }
+
     if (nextFlags.casterAnchor || casterUuid) {
       if (!matchAnchorIdentity(nextFlags.casterAnchor, casterUuid, activeSnapshot)) return false;
     }
-    const effectiveRound = typeof round === "number" && Number.isFinite(round) ? round : Number(combat?.round ?? 0);
     if (expiresOnRound !== null && effectiveRound > 0) {
       return effectiveRound >= expiresOnRound;
     }
@@ -339,6 +382,8 @@ export async function expireAllActorEffects({
   canvasObj = defaultCanvas(),
   event = "time",
   worldTime,
+  worldTimeDelta = null,
+  forceInCombat = false,
   combat = null,
 } = {}) {
   if (!gameObj?.user?.isActiveGM) return { checked: 0, expired: 0 };
@@ -346,6 +391,8 @@ export async function expireAllActorEffects({
     ? worldTime
     : Number(gameObj?.time?.worldTime ?? 0);
   const activeCombat = combat ?? (gameObj?.combat?.started ? gameObj.combat : null);
+  const allowInCombatTimeJump = forceInCombat === true
+    || (typeof worldTimeDelta === "number" && Number.isFinite(worldTimeDelta) && worldTimeDelta > SECONDS_PER_ROUND);
   const combatActorUuids = new Set();
   const combatLinkedActorIds = new Set();
   if (activeCombat) {
@@ -364,8 +411,8 @@ export async function expireAllActorEffects({
   let expired = 0;
 
   for (const actor of actors) {
-    // During an active combat, combatant effects expire on combat turns rather than plain world-time ticks,
-    // UNLESS the actor is NOT in the active combat (e.g. off-scene party member, familiar, or off-combat unlinked token!).
+    // During an active combat, combatant effects expire on combat turns rather than 1-round world-time ticks,
+    // UNLESS the actor is NOT in the active combat OR the GM explicitly jumped world time by > 1 round (> 6s)!
     const isInActiveCombat = Boolean(
       activeCombat
       && (
@@ -373,7 +420,7 @@ export async function expireAllActorEffects({
         || (!actor.isToken && actor.id && combatLinkedActorIds.has(actor.id))
       ),
     );
-    if (event === "time" && isInActiveCombat) continue;
+    if (event === "time" && isInActiveCombat && !allowInCombatTimeJump) continue;
 
     checked += 1;
     try {
@@ -447,6 +494,7 @@ export async function expireCasterAnchoredEffects(casterActorUuid, {
   worldTime,
   activeCombatantId = null,
   activeTokenId = null,
+  activeInitiative = null,
   round = null,
 } = {}) {
   if (!gameObj?.user?.isActiveGM) return 0;
@@ -455,7 +503,17 @@ export async function expireCasterAnchoredEffects(casterActorUuid, {
     : (casterActorUuid?.actorUuid ?? null);
   const resolvedCombatantId = activeCombatantId ?? (typeof casterActorUuid === "object" ? casterActorUuid?.combatantId ?? null : null);
   const resolvedTokenId = activeTokenId ?? (typeof casterActorUuid === "object" ? casterActorUuid?.tokenId ?? null : null);
-  if (!activeActorUuid && !resolvedCombatantId && !resolvedTokenId) return 0;
+  let resolvedInitiative = null;
+  if (typeof activeInitiative === "number" && Number.isFinite(activeInitiative)) {
+    resolvedInitiative = activeInitiative;
+  }
+  else if (typeof casterActorUuid === "object" && typeof casterActorUuid?.initiative === "number") {
+    resolvedInitiative = casterActorUuid.initiative;
+  }
+  else if (typeof combat?.combatant?.initiative === "number") {
+    resolvedInitiative = combat.combatant.initiative;
+  }
+  if (!activeActorUuid && !resolvedCombatantId && !resolvedTokenId && resolvedInitiative === null) return 0;
   const resolvedRound = round ?? (typeof casterActorUuid === "object" ? casterActorUuid?.round ?? null : null);
 
   const resolvedWorldTime = typeof worldTime === "number" && Number.isFinite(worldTime)
@@ -479,6 +537,7 @@ export async function expireCasterAnchoredEffects(casterActorUuid, {
         activeActorUuid,
         activeCombatantId: resolvedCombatantId,
         activeTokenId: resolvedTokenId,
+        activeInitiative: resolvedInitiative,
         round: resolvedRound,
       });
       if (!shouldExpire) continue;
@@ -659,6 +718,77 @@ function parseLeadingPositiveInt(raw) {
   if (typeof raw === "number" && Number.isFinite(raw)) return Math.max(0, Math.floor(raw));
   const m = /(\d+)/.exec(String(raw ?? ""));
   return m ? Math.max(0, Number(m[1])) : 0;
+}
+
+const BLEED_DICE_RE = /^\s*(\d+)\s*d\s*(\d+)(?:\s*([+-])\s*(\d+))?\s*$/i;
+
+/**
+ * Parses a bleed specification (numeric flat value OR dice formula like `"2d6"` or `"1d6+2"`).
+ */
+export function parseBleedSpec(raw) {
+  if (typeof raw === "number" && Number.isFinite(raw)) {
+    const flat = Math.max(0, Math.floor(raw));
+    return {
+      isDice: false,
+      formula: flat > 0 ? String(flat) : "",
+      flatAmount: flat,
+      average: flat,
+    };
+  }
+  const str = String(raw ?? "").trim();
+  if (!str) {
+    return { isDice: false, formula: "", flatAmount: 0, average: 0 };
+  }
+  const diceMatch = BLEED_DICE_RE.exec(str);
+  if (diceMatch) {
+    const count = Math.max(1, Number(diceMatch[1]));
+    const sides = Math.max(1, Number(diceMatch[2]));
+    const sign = diceMatch[3] === "-" ? -1 : 1;
+    const bonus = diceMatch[4] ? Number(diceMatch[4]) * sign : 0;
+    const normFormula = bonus === 0
+      ? `${count}d${sides}`
+      : `${count}d${sides}${bonus > 0 ? `+${bonus}` : bonus}`;
+    const average = Math.max(0, count * ((sides + 1) / 2) + bonus);
+    return {
+      isDice: true,
+      formula: normFormula,
+      flatAmount: null,
+      average,
+    };
+  }
+  const flat = parseLeadingPositiveInt(str);
+  return {
+    isDice: false,
+    formula: flat > 0 ? String(flat) : "",
+    flatAmount: flat,
+    average: flat,
+  };
+}
+
+async function evaluateBleedFormulaRoll(formula) {
+  const RollClass = typeof Roll === "undefined" ? null : Roll;
+  if (typeof RollClass === "function") {
+    try {
+      const roll = await new RollClass(formula).evaluate();
+      if (typeof roll?.total === "number" && Number.isFinite(roll.total)) {
+        return Math.max(1, Math.floor(roll.total));
+      }
+    }
+    catch {
+      // Fall back to deterministic parser below
+    }
+  }
+  const m = BLEED_DICE_RE.exec(String(formula ?? ""));
+  if (!m) return parseLeadingPositiveInt(formula);
+  const count = Math.max(1, Number(m[1]));
+  const sides = Math.max(1, Number(m[2]));
+  const sign = m[3] === "-" ? -1 : 1;
+  const bonus = m[4] ? Number(m[4]) * sign : 0;
+  let sum = bonus;
+  for (let i = 0; i < count; i += 1) {
+    sum += 1 + Math.floor(Math.random() * sides);
+  }
+  return Math.max(1, sum);
 }
 
 function escapeTickHtml(str) {
@@ -922,27 +1052,62 @@ export async function processActorCombatTurnStart(actor, {
     ? `data-target-uuid="${escapeTickHtml(actorToken.document.uuid)}"`
     : (actorToken?.id ? `data-target-id="${escapeTickHtml(actorToken.id)}"` : `data-target-uuid="${escapeTickHtml(actorUuid)}"`);
 
-  // 2. Regeneration (Bestiary 1 p. 303, CRB p. 191: suppressed for 1 turn after taking fire/acid/etc. damage;
+  // 2. Regeneration (Bestiary 1 p. 303, CRB p. 191: suppressed for the ENTIRE round following fire/acid damage;
+  // never cleared at turn start while still in the suppressed round; clears at turn end or start of following round;
   // never heals the dead; prevents dying/death while active; heals full regenAmount to BOTH lethal & nonlethal)
   const regenAmount = parseLeadingPositiveInt(
     actor.flags?.["pf1-next"]?.regeneration?.amount ?? actor.system?.traits?.regen,
   );
   let hasActiveRegen = false;
   if (regenAmount > 0 && !statuses.has("dead")) {
-    const sup = actor.flags?.["pf1-next"]?.regenSuppressed;
-    const supTurns = Number(sup?.turnsRemaining ?? 0);
-    if (supTurns > 0) {
-      const supBy = String(sup?.suppressedBy ?? "damage");
-      const nextTurns = Math.max(0, supTurns - 1);
+    let sup = actor.flags?.["pf1-next"]?.regenSuppressed;
+    let supTurns = Number(sup?.turnsRemaining ?? 0);
+
+    // If suppression was already consumed on an earlier round (and turnEnd wasn't called),
+    // decrement it now at the start of the new round before evaluating this turn.
+    if (
+      supTurns > 0
+      && sup?.consumedOnRound !== undefined
+      && sup?.consumedOnRound !== null
+      && resolvedRound !== null
+      && sup.consumedOnRound !== resolvedRound
+    ) {
+      const nextTurnsAfterPrev = Math.max(0, supTurns - 1);
       if (typeof actor.update === "function") {
         await actor.update(
-          nextTurns > 0
-            ? { "flags.pf1-next.regenSuppressed.turnsRemaining": nextTurns }
+          nextTurnsAfterPrev > 0
+            ? {
+                "flags.pf1-next.regenSuppressed": {
+                  ...sup,
+                  turnsRemaining: nextTurnsAfterPrev,
+                  consumedOnRound: null,
+                },
+              }
             : { "flags.pf1-next.-=regenSuppressed": null },
         );
       }
+      sup = nextTurnsAfterPrev > 0
+        ? { ...sup, turnsRemaining: nextTurnsAfterPrev, consumedOnRound: null }
+        : undefined;
+      supTurns = nextTurnsAfterPrev;
+    }
+
+    if (supTurns > 0) {
+      const supBy = String(sup?.suppressedBy ?? "damage");
+      // Keep regenSuppressed ACTIVE (turnsRemaining >= 1) for the entire suppressed round
+      // so death checks and Stabilize prompts see regeneration as suppressed until turn end!
+      if (typeof actor.update === "function" && sup?.consumedOnRound !== resolvedRound) {
+        await actor.update({
+          "flags.pf1-next.regenSuppressed": {
+            ...sup,
+            suppressedBy: supBy,
+            turnsRemaining: supTurns,
+            consumedOnRound: resolvedRound ?? true,
+          },
+        });
+      }
       events.push({ kind: "regeneration-suppressed", actorId: actor.id, suppressedBy: supBy });
-      lines.push(`Regeneration suppressed this turn (${escapeTickHtml(supBy)}).`);
+      lines.push(`Regeneration suppressed this round (${escapeTickHtml(supBy)}).`);
     }
     else {
       hasActiveRegen = true;
@@ -967,7 +1132,7 @@ export async function processActorCombatTurnStart(actor, {
     actor.flags?.["pf1-next"]?.fastHealing ?? actor.system?.traits?.fastHealing,
   );
   const currentNonlethalAfterRegen = Math.max(0, Number(actor.system?.attributes?.hp?.nonlethal ?? 0) || 0);
-  if (fastHealing > 0 && !deathEval.isDead && (currentHp < maxHp || currentNonlethalAfterRegen > 0)) {
+  if (fastHealing > 0 && !deathEval.isDead && !statuses.has("dead") && (currentHp < maxHp || currentNonlethalAfterRegen > 0)) {
     const applied = await applyClaimedTurnStartHpDelta("fast-healing", -fastHealing, { dualHeal: true });
     if (applied) {
       const lethalHealed = Math.min(fastHealing, Math.max(0, maxHp - currentHp));
@@ -979,35 +1144,71 @@ export async function processActorCombatTurnStart(actor, {
     }
   }
 
-  // 4. Bleed (CRB p. 565)
-  const bleedAmount = parseLeadingPositiveInt(actor.flags?.["pf1-next"]?.bleedAmount)
-    || (statuses.has("bleed") ? 1 : 0);
-  if (statuses.has("bleed") && bleedAmount > 0) {
-    if (autoApply && typeof actor.applyDamage === "function") {
-      const applied = await applyClaimedTurnStartHpDelta("bleed", bleedAmount, { resolveDefenses: false });
-      if (applied) {
-        lines.push(`Bleed deals ${bleedAmount} damage.`);
+  // 4. Bleed (CRB p. 565: supports both flat integer amounts and dice formulas such as "2d6")
+  const rawBleedVal = actor.flags?.["pf1-next"]?.bleedFormula ?? actor.flags?.["pf1-next"]?.bleedAmount;
+  const hasRawBleed = rawBleedVal !== undefined && rawBleedVal !== null && String(rawBleedVal).trim() !== "";
+  const bleedSpec = hasRawBleed
+    ? parseBleedSpec(rawBleedVal)
+    : (statuses.has("bleed") ? parseBleedSpec(1) : parseBleedSpec(0));
+  if (statuses.has("bleed") && !statuses.has("dead") && bleedSpec.average > 0) {
+    if (bleedSpec.isDice) {
+      let rolledBleed = null;
+      if (autoApply && typeof actor.applyDamage === "function") {
+        rolledBleed = await evaluateBleedFormulaRoll(bleedSpec.formula);
+        const applied = await applyClaimedTurnStartHpDelta("bleed", rolledBleed, { resolveDefenses: false });
+        if (applied) {
+          lines.push(`Bleed (${escapeTickHtml(bleedSpec.formula)}) deals ${rolledBleed} damage.`);
+        }
       }
+      else {
+        lines.push(`Bleed: ${escapeTickHtml(bleedSpec.formula)} damage at start of turn.`);
+        actionsHtml.push(
+          `<button type="button" class="pf1-next-action-btn" data-action="pf1-next-damage" ${targetRefAttr} data-formula="${escapeTickHtml(bleedSpec.formula)}[bleed]" data-damage-types="bleed">Roll ${escapeTickHtml(bleedSpec.formula)} Bleed</button>`,
+        );
+      }
+      actionsHtml.push(
+        `<button type="button" class="pf1-next-action-btn" data-action="pf1-next-stop-bleed" ${targetRefAttr}>Stop Bleed</button>`,
+      );
+      events.push({
+        kind: "bleed-tick",
+        actorId: actor.id,
+        formula: bleedSpec.formula,
+        ...(rolledBleed === null ? {} : { damage: rolledBleed }),
+      });
     }
     else {
-      lines.push(`Bleed: ${bleedAmount} damage at start of turn.`);
+      const bleedAmount = bleedSpec.flatAmount;
+      if (autoApply && typeof actor.applyDamage === "function") {
+        const applied = await applyClaimedTurnStartHpDelta("bleed", bleedAmount, { resolveDefenses: false });
+        if (applied) {
+          lines.push(`Bleed deals ${bleedAmount} damage.`);
+        }
+      }
+      else {
+        lines.push(`Bleed: ${bleedAmount} damage at start of turn.`);
+        actionsHtml.push(
+          `<button type="button" class="pf1-next-action-btn" data-action="applyDamageNext" ${targetRefAttr} data-value="${bleedAmount}" data-ratio="1">Apply ${bleedAmount} Bleed</button>`,
+        );
+      }
       actionsHtml.push(
-        `<button type="button" class="pf1-next-action-btn" data-action="applyDamageNext" ${targetRefAttr} data-value="${bleedAmount}" data-ratio="1">Apply ${bleedAmount} Bleed</button>`,
+        `<button type="button" class="pf1-next-action-btn" data-action="pf1-next-stop-bleed" ${targetRefAttr}>Stop Bleed</button>`,
       );
+      events.push({ kind: "bleed-tick", actorId: actor.id, damage: bleedAmount, formula: String(bleedAmount) });
     }
-    actionsHtml.push(
-      `<button type="button" class="pf1-next-action-btn" data-action="pf1-next-stop-bleed" ${targetRefAttr}>Stop Bleed</button>`,
-    );
-    events.push({ kind: "bleed-tick", actorId: actor.id, damage: bleedAmount });
   }
 
-  // 5. Burning (CRB p. 444: 1d6 fire at start of turn)
-  if (statuses.has("burning")) {
-    lines.push("Burning: takes 1d6 fire damage at start of turn.");
+  // 5. Burning (CRB p. 444: DC 15 Reflex save to extinguish runs FIRST each round;
+  // success extinguishes the fire with NO 1d6 damage that round; failure deals 1d6 fire damage.)
+  if (statuses.has("burning") && !statuses.has("dead")) {
+    lines.push("Burning: roll DC 15 Reflex save first (+4 if rolling on ground) to extinguish; take 1d6 fire damage only on failure.");
     actionsHtml.push(
-      `<button type="button" class="pf1-next-action-btn" data-action="pf1-next-damage" ${targetRefAttr} data-formula="1d6[fire]" data-damage-types="fire">Roll 1d6 Fire</button>`,
+      `<button type="button" class="pf1-next-action-btn" data-action="pf1-next-check" ${targetRefAttr} data-check-type="ref" data-check-action="extinguish" data-dc="15">Extinguish (Ref DC 15)</button>`,
+      `<button type="button" class="pf1-next-action-btn" data-action="pf1-next-damage" ${targetRefAttr} data-formula="1d6[fire]" data-damage-types="fire">Roll 1d6 Fire (on fail)</button>`,
     );
-    events.push({ kind: "burning-tick", actorId: actor.id });
+    events.push(
+      { kind: "burning-extinguish-prompt", actorId: actor.id, dc: 15, preventDamageOnSuccess: true },
+      { kind: "burning-tick", actorId: actor.id, formula: "1d6", onFailedSaveOnly: true },
+    );
   }
 
   // 6. Dying stabilization (CRB pp. 190, 562: DC 10 Con check with negative HP + negative level penalties;
@@ -1024,7 +1225,7 @@ export async function processActorCombatTurnStart(actor, {
   }
 
   // 7. Confused (CRB p. 566: d% behavior table)
-  if (statuses.has("confused")) {
+  if (statuses.has("confused") && !statuses.has("dead")) {
     lines.push("Confused: roll d% (01–25 act normally, 26–50 babble, 51–75 hit self 1d8+Str, 76–100 attack nearest).");
     actionsHtml.push(
       `<button type="button" class="pf1-next-action-btn" data-action="pf1-next-confused" ${targetRefAttr}>Roll Confused (d%)</button>`,
@@ -1032,12 +1233,20 @@ export async function processActorCombatTurnStart(actor, {
     events.push({ kind: "confused-prompt", actorId: actor.id });
   }
 
-  // 8. Active Concentration maintenance reminder
+  // 8. Active Concentration maintenance reminder (preserves "swift", "move", and "standard" action costs)
   const activeConc = actor.flags?.["pf1-next"]?.concentration;
   if (activeConc && activeConc.active) {
-    const actionCost = activeConc.actionCost === "swift" ? "Swift" : "Standard";
-    lines.push(`Concentrating on ${escapeTickHtml(activeConc.spellName ?? "spell")} (${actionCost} action to maintain).`);
-    events.push({ kind: "concentration-prompt", actorId: actor.id, spellName: activeConc.spellName ?? "spell" });
+    const rawCost = String(activeConc.actionCost ?? "standard").trim().toLowerCase();
+    const actionCostLabel = rawCost === "swift"
+      ? "Swift"
+      : (rawCost === "move" ? "Move" : "Standard");
+    lines.push(`Concentrating on ${escapeTickHtml(activeConc.spellName ?? "spell")} (${actionCostLabel} action to maintain).`);
+    events.push({
+      kind: "concentration-prompt",
+      actorId: actor.id,
+      spellName: activeConc.spellName ?? "spell",
+      actionCost: rawCost === "swift" || rawCost === "move" ? rawCost : "standard",
+    });
   }
 
   // Post ONE compact quiet turn-tick card only when there is an actionable turn-start event
@@ -1133,36 +1342,31 @@ export async function processActorCombatTurnEnd(actor, {
 
   const events = [];
   const statuses = actor.statuses instanceof Set ? actor.statuses : new Set();
-  if (statuses.has("burning")) {
-    events.push({ kind: "burning-extinguish-prompt", actorId: actor.id, dc: 15 });
-    if (ChatMessageClass && typeof ChatMessageClass.create === "function") {
-      const actorUuid = actor.uuid ?? "";
-      const actorToken = typeof actor.getActiveTokens === "function" ? actor.getActiveTokens()[0] : null;
-      const targetRefAttr = actorToken?.document?.uuid
-        ? `data-target-uuid="${escapeTickHtml(actorToken.document.uuid)}"`
-        : (actorToken?.id ? `data-target-id="${escapeTickHtml(actorToken.id)}"` : `data-target-uuid="${escapeTickHtml(actorUuid)}"`);
-      const isNpc = String(actor.type ?? "").toLowerCase() === "npc";
-      const gmIds = isNpc && typeof ChatMessageClass.getWhisperRecipients === "function"
-        ? ChatMessageClass.getWhisperRecipients("GM").map((u) => (typeof u === "string" ? u : u?.id)).filter(Boolean)
-        : [];
-      const content = [
-        `<div class="pf1-next-card pf1-next-turn-tick">`,
-        `<header class="card-header"><div class="spell-heading"><h3 class="spell-name">${escapeTickHtml(actor.name ?? "Combatant")} — Turn End</h3></div></header>`,
-        `<ul class="detail-lines"><li>Burning: roll DC 15 Reflex save (+4 if rolling on ground) to extinguish flames.</li></ul>`,
-        `<div class="card-actions"><button type="button" class="pf1-next-action-btn" data-action="pf1-next-check" ${targetRefAttr} data-check-type="ref" data-check-action="extinguish" data-dc="15">Extinguish (Ref DC 15)</button></div>`,
-        "</div>",
-      ].join("");
-      try {
-        await ChatMessageClass.create({
-          content,
-          sound: null,
-          ...(gmIds.length > 0 ? { whisper: gmIds } : {}),
-          flags: { "pf1-next": { type: "turn-tick", actorUuid: actor.uuid ?? "" } },
-        });
-      }
-      catch {
-        // Non-fatal
-      }
+
+  // Bestiary p. 303: Clear Regeneration suppression at the end of the suppressed round (never if actor is dead!)
+  if (!statuses.has("dead")) {
+    const sup = actor.flags?.["pf1-next"]?.regenSuppressed;
+    const supTurns = Number(sup?.turnsRemaining ?? 0);
+    const endingRound = typeof departingRound === "number" && Number.isFinite(departingRound)
+      ? departingRound
+      : (combat?.round ?? null);
+    const consumedThisTurn = sup?.consumedOnRound === true
+      || (sup?.consumedOnRound !== undefined && sup?.consumedOnRound !== null
+        && (endingRound === null || sup.consumedOnRound === endingRound));
+    if (supTurns > 0 && consumedThisTurn && typeof actor.update === "function") {
+      const nextTurns = Math.max(0, supTurns - 1);
+      await actor.update(
+        nextTurns > 0
+          ? {
+              "flags.pf1-next.regenSuppressed": {
+                ...sup,
+                turnsRemaining: nextTurns,
+                consumedOnRound: null,
+              },
+            }
+          : { "flags.pf1-next.-=regenSuppressed": null },
+      );
+      events.push({ kind: "regeneration-suppression-ended", actorId: actor.id });
     }
   }
 
@@ -1253,23 +1457,37 @@ export function computeBuffDurationBadge(buffDoc, worldTimeSeconds = 0, currentR
 }
 
 /**
- * Applies or merges an HP Bleed value onto an actor per PF1e CRB p. 565:
- * overlapping HP bleed effects take the maximum value (`mergeBleedAmounts`) and NEVER stack.
+ * Applies or merges an HP Bleed value (numeric OR dice formula like `"2d6"`) onto an actor
+ * per PF1e CRB p. 565: overlapping HP bleed effects take the higher value and NEVER stack.
  *
  * @param {any} actor
- * @param {number} incomingBleed
+ * @param {number | string} incomingBleed
  * @param {{ setCondition?: boolean }} [options]
- * @returns {Promise<{ previousBleed: number, incomingBleed: number, effectiveBleed: number }>}
+ * @returns {Promise<{ previousBleed: number | string, incomingBleed: number | string, effectiveBleed: number | string }>}
  */
 export async function applyBleedToActor(actor, incomingBleed, { setCondition = true } = {}) {
-  const safeIncoming = Math.max(0, Math.floor(Number(incomingBleed) || 0));
+  const incomingSpec = parseBleedSpec(incomingBleed);
   const statuses = actor?.statuses instanceof Set ? actor.statuses : new Set();
-  const previousBleed = parseLeadingPositiveInt(actor?.flags?.["pf1-next"]?.bleedAmount)
-    || (statuses.has("bleed") ? 1 : 0);
-  const effectiveBleed = mergeBleedAmounts(previousBleed, safeIncoming);
+  const prevRaw = actor?.flags?.["pf1-next"]?.bleedAmount;
+  const prevSpec = prevRaw !== undefined && prevRaw !== null && String(prevRaw).trim() !== ""
+    ? parseBleedSpec(prevRaw)
+    : (statuses.has("bleed") ? parseBleedSpec(1) : parseBleedSpec(0));
 
-  if (actor && effectiveBleed > 0) {
-    if (effectiveBleed !== previousBleed && typeof actor.update === "function") {
+  let effectiveBleed;
+  if (!prevSpec.isDice && !incomingSpec.isDice) {
+    effectiveBleed = mergeBleedAmounts(prevSpec.flatAmount, incomingSpec.flatAmount);
+  }
+  else {
+    const winner = incomingSpec.average >= prevSpec.average ? incomingSpec : prevSpec;
+    effectiveBleed = winner.isDice ? winner.formula : winner.flatAmount;
+  }
+
+  const prevOut = prevSpec.isDice ? prevSpec.formula : prevSpec.flatAmount;
+  const incomingOut = incomingSpec.isDice ? incomingSpec.formula : incomingSpec.flatAmount;
+  const effectiveAvg = Math.max(prevSpec.average, incomingSpec.average);
+
+  if (actor && effectiveAvg > 0) {
+    if (effectiveBleed !== prevOut && typeof actor.update === "function") {
       await actor.update({ "flags.pf1-next.bleedAmount": effectiveBleed });
     }
     if (setCondition && !statuses.has("bleed") && typeof actor.setConditions === "function") {
@@ -1278,8 +1496,8 @@ export async function applyBleedToActor(actor, incomingBleed, { setCondition = t
   }
 
   return {
-    previousBleed,
-    incomingBleed: safeIncoming,
+    previousBleed: prevOut,
+    incomingBleed: incomingOut,
     effectiveBleed,
   };
 }

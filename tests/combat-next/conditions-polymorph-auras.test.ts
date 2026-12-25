@@ -583,7 +583,7 @@ describe("P2-3: PolymorphManager — Catalog, Cave Druid Wild Shape, Gear Meldin
     const caveL10Plant = checkWildShapeEligibility({
       druidLevel: 10,
       archetype: "cave-druid",
-      form: "plant-shape-1-assassin-vine",
+      form: "plant-shape-1-yellow-musk-creeper",
     });
     expect(caveL10Plant.eligible).toBe(false);
     expect(caveL10Plant.reason).toBe("cave-druid-cannot-assume-plant-form");
@@ -676,7 +676,7 @@ describe("P2-3: PolymorphManager — Catalog, Cave Druid Wild Shape, Gear Meldin
     expect(mgr.state.abilities.dex).toBe(10);
     expect(mgr.state.acBonusTotal).toBe(3); // +4 NA - 1 Large size (Full Plate +10 melded!)
 
-    // Synthesized natural attacks: Bite 2d6+5 (+10 = 6 BAB + 5 Str - 1 Large), 2 Claws 1d8+5 (+10)
+    // Synthesized natural attacks: Bite 2d6+5 (+10 = 6 BAB + 5 Str - 1 Large), 2 Claws 2d4+5 (+10)
     expect(mgr.state.naturalAttacks).toHaveLength(2);
     expect(mgr.state.naturalAttacks[0]).toMatchObject({
       name: "Bite",
@@ -688,7 +688,7 @@ describe("P2-3: PolymorphManager — Catalog, Cave Druid Wild Shape, Gear Meldin
       name: "Claw",
       count: 2,
       attackBonus: 10,
-      damageFormula: "1d8+5",
+      damageFormula: "2d4+5",
     });
 
     // Casting Enlarge Person while polymorphed MUST NOT double-stack size or Strength!

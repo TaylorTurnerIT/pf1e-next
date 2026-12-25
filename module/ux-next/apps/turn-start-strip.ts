@@ -21,6 +21,7 @@ import {
 export type TurnStartPromptKind =
   | "stabilize"
   | "bleed"
+  | "burning-extinguish"
   | "fast-healing"
   | "regeneration"
   | "regeneration-suppressed"
@@ -145,6 +146,19 @@ export function buildTurnStartStripContext(
       kind: "bleed",
       label: bleedFormula ? `Roll Bleed (${bleedFormula})` : "Roll Bleed",
       formula: bleedFormula || "1d6",
+      tone: "crimson",
+      actionable: true,
+    });
+  }
+
+  // 2b. Burning (CRB p. 444: DC 15 Reflex save runs FIRST; success prevents that round's 1d6 fire damage)
+  if (hasStatus(actor.statuses, "burning") && !isResolved("burning")) {
+    prompts.push({
+      id: "burning-extinguish",
+      kind: "burning-extinguish",
+      label: "Extinguish Fire (Ref DC 15)",
+      detail: "Success prevents 1d6 fire this round (+4 if rolling)",
+      formula: "1d6",
       tone: "crimson",
       actionable: true,
     });

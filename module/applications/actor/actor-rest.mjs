@@ -3,6 +3,7 @@ import {
   PF1_NEXT_FLAG_SCOPE,
   buildNonClobberingPreparedSpellsFlagUpdate,
   buildSmartRestSummary,
+  computeRawRestRecoveryPlan,
   planKeepYesterdaysPreparations,
   snapshotPreparedSpells,
 } from "../../ux-next/apps/smart-rest-helpers.ts";
@@ -86,13 +87,18 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
   _buildSmartRestView(hours = 8, keepChecked = false) {
     const safeHours = Number.isFinite(hours) && hours >= 0 ? Math.floor(hours) : 8;
     const smartRest = this._getSmartRestSummary(safeHours);
-    const canKeepPreparations = Boolean(smartRest.hasSavedPreparations || smartRest.hasCurrentPreparations);
+    const hasPreparations = Boolean(smartRest.hasSavedPreparations || smartRest.hasCurrentPreparations);
+    const canKeepPreparations = smartRest.isFullRest && hasPreparations;
     const keepLabel = smartRest.hasSavedPreparations
       ? `Keep Yesterday's Preparations (${smartRest.savedPreparationsCount})`
       : "Keep Yesterday's Preparations";
-    const keepDisabledReason = canKeepPreparations
-      ? ""
-      : "No prepared spells or saved preparation snapshot available for this actor.";
+    let keepDisabledReason = "";
+    if (!hasPreparations) {
+      keepDisabledReason = "No prepared spells or saved preparation snapshot available for this actor.";
+    }
+    else if (!smartRest.isFullRest) {
+      keepDisabledReason = "Requires at least 8 hours of rest to restore spell preparations.";
+    }
     const expiringBuffsText = smartRest.expiringBuffs.length > 0
       ? `Expiring during ${smartRest.hours}h rest: ${smartRest.expiringBuffs.map((b) => `${b.name} (${b.shortLabel})`).join(", ")}`
       : "";
@@ -214,6 +220,21 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
     }
 
     const syncSmartRestDom = (view, preserveKeepChecked) => {
+      const isFull = Boolean(view.smartRest?.isFullRest);
+      if (dailyInput) {
+        dailyInput.disabled = !isFull;
+        if (!isFull) {
+          dailyInput.checked = false;
+          this.#restoreDailyUses = false;
+        }
+      }
+      if (careInput) {
+        careInput.disabled = !isFull;
+        if (!isFull) {
+          careInput.checked = false;
+          this.#longTermCare = false;
+        }
+      }
       if (keepInput) {
         const nextChecked = preserveKeepChecked
           ? Boolean(keepInput.checked)
@@ -335,7 +356,22 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
   static async _rest(event, form, formData) {
     const rawOptions = { ...formData?.object };
     const keepYesterdaysPreparations = Boolean(rawOptions.keepYesterdaysPreparations);
+    const advanceWorldTime = Boolean(rawOptions.advanceWorldTime);
+    const expireBuffsOnRest = Boolean(rawOptions.expireBuffs ?? advanceWorldTime);
     delete rawOptions.keepYesterdaysPreparations;
+    delete rawOptions.advanceWorldTime;
+    delete rawOptions.expireBuffs;
+
+    const hours = Math.max(0, Math.floor(Number(rawOptions.hours ?? 8) || 0));
+    const worldTime = Number(globalThis.game?.time?.worldTime ?? 0) || 0;
+    const summaryBeforeRest = buildSmartRestSummary(this.actor, { hours, currentWorldTimeSeconds: worldTime });
+    const recoveryPlan = computeRawRestRecoveryPlan(this.actor, {
+      hours,
+      restoreHealth: rawOptions.restoreHealth !== false && Boolean(rawOptions.restoreHealth),
+      restoreDailyUses: Boolean(rawOptions.restoreDailyUses),
+      longTermCare: Boolean(rawOptions.longTermCare),
+      keepYesterdaysPreparations,
+    });
 
     const canMutateActor = Boolean(globalThis.game?.user?.isGM || this.actor?.isOwner);
     const existingFlag = this.actor?.getFlag?.(PF1_NEXT_FLAG_SCOPE, LAST_PREPARED_SPELLS_FLAG)
@@ -346,15 +382,85 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
     // - Never overwrite an existing snapshot with null/empty.
     // - When current prepared spells exist, update the snapshot (even on Day 2 evening with Keep checked)
     //   and prefer currentSnapshot so stale Day 1 snapshots never overwrite today's loadout.
-    const flagUpdate = buildNonClobberingPreparedSpellsFlagUpdate(existingFlag, currentSnapshot, {
-      preserveExisting: !currentSnapshot,
-    });
+    const flagUpdate = recoveryPlan.isFullRest
+      ? buildNonClobberingPreparedSpellsFlagUpdate(existingFlag, currentSnapshot, {
+          preserveExisting: !currentSnapshot,
+        })
+      : null;
 
-    await this.actor.performRest(rawOptions);
+    if (recoveryPlan.isFullRest) {
+      // Full night's rest (hours >= 8)
+      const restOptionsForPerform = {
+        ...rawOptions,
+        hours,
+        ...(recoveryPlan.isNonLiving ? { restoreHealth: false } : {}),
+      };
+      await this.actor.performRest(restOptionsForPerform);
+
+      if (canMutateActor && typeof this.actor?.update === "function") {
+        const postPatch = {};
+        // Multi-day complete bed rest scaling (`floor(hours / 24)` beyond upstream 1-day cap)
+        if (recoveryPlan.effectiveRestoreHealth && recoveryPlan.extraBedRestHp > 0) {
+          const curHp = Number(this.actor.system?.attributes?.hp?.value ?? 0);
+          const maxHp = Number(this.actor.system?.attributes?.hp?.max ?? curHp);
+          const nextHp = Math.min(maxHp, curHp + recoveryPlan.extraBedRestHp);
+          if (nextHp > curHp) postPatch["system.attributes.hp.value"] = nextHp;
+        }
+        if (recoveryPlan.effectiveRestoreHealth && recoveryPlan.extraBedRestAbilityDamage > 0) {
+          const abilities = this.actor.system?.abilities ?? {};
+          for (const [k, abil] of Object.entries(abilities)) {
+            const dmg = Number(abil?.damage ?? 0);
+            if (dmg > 0) {
+              postPatch[`system.abilities.${k}.damage`] = Math.max(0, dmg - recoveryPlan.extraBedRestAbilityDamage);
+            }
+          }
+        }
+        // OA p. 11: Full 8h rest clears ALL Kineticist Burn nonlethal (even >= 9 burn) and resets burn count to 0
+        if (recoveryPlan.clearKineticistBurn) {
+          postPatch["system.attributes.hp.nonlethal"] = recoveryPlan.nextNonlethalHp;
+          if (this.actor.flags?.[PF1_NEXT_FLAG_SCOPE]?.kineticist?.burn !== undefined) {
+            postPatch[`flags.${PF1_NEXT_FLAG_SCOPE}.kineticist.burn`] = 0;
+          }
+          if (this.actor.flags?.[PF1_NEXT_FLAG_SCOPE]?.burn !== undefined) {
+            postPatch[`flags.${PF1_NEXT_FLAG_SCOPE}.burn`] = 0;
+          }
+          if (this.actor.system?.resources?.burn?.value !== undefined) {
+            postPatch["system.resources.burn.value"] = 0;
+          }
+          if (this.actor.system?.attributes?.burn?.value !== undefined) {
+            postPatch["system.attributes.burn.value"] = 0;
+          }
+        }
+        if (Object.keys(postPatch).length > 0) {
+          await this.actor.update(postPatch);
+        }
+      }
+    }
+    else {
+      // CRB pp. 191, 218-220 & OA p. 11: Rests under 8 hours NEVER heal lethal HP, ability damage,
+      // Long-Term Care, daily spells/uses, or Kineticist Burn nonlethal damage.
+      // Only ordinary nonlethal damage heals at 1/HD per hour.
+      if (canMutateActor && recoveryPlan.ordinaryNonlethalHealed > 0 && typeof this.actor?.update === "function") {
+        await this.actor.update({
+          "system.attributes.hp.nonlethal": recoveryPlan.nextNonlethalHp,
+        });
+      }
+      if (typeof this.actor?.performRest === "function") {
+        const shortRestOpts = {
+          ...rawOptions,
+          hours,
+          restoreHealth: false,
+          restoreDailyUses: false,
+        };
+        if (rawOptions.longTermCare !== undefined) shortRestOpts.longTermCare = false;
+        await this.actor.performRest(shortRestOpts);
+      }
+    }
 
     if (!canMutateActor) return;
 
-    if (keepYesterdaysPreparations) {
+    // Gate Keep Yesterday's Preparations strictly on hours >= 8 AND restoreDailyUses === true
+    if (recoveryPlan.effectiveKeepPreparations) {
       const snapshotToRestore = currentSnapshot ?? existingFlag;
       const plan = planKeepYesterdaysPreparations(snapshotToRestore, this.actor);
       if (plan.ok && plan.itemUpdates.length > 0 && typeof this.actor.updateEmbeddedDocuments === "function") {
@@ -364,6 +470,20 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
 
     if (flagUpdate && typeof this.actor.setFlag === "function") {
       await this.actor.setFlag(flagUpdate.flagScope, flagUpdate.flagKey, flagUpdate.value);
+    }
+
+    // Optional world-time advancement and expiring buff cleanup on rest
+    const activeGame = typeof game === "undefined" ? null : game;
+    if (advanceWorldTime && hours > 0 && activeGame?.user?.isGM && typeof activeGame?.time?.advance === "function") {
+      await activeGame.time.advance(hours * 3_600);
+    }
+    if (expireBuffsOnRest && hours > 0 && summaryBeforeRest.expiringBuffs.length > 0) {
+      const buffUpdates = summaryBeforeRest.expiringBuffs
+        .filter((b) => b.source === "actor-buff-item")
+        .map((b) => ({ _id: b.id, "system.active": false }));
+      if (buffUpdates.length > 0 && typeof this.actor.updateEmbeddedDocuments === "function") {
+        await this.actor.updateEmbeddedDocuments("Item", buffUpdates);
+      }
     }
   }
 }

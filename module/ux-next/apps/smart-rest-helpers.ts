@@ -24,6 +24,7 @@ import {
   type BuffDurationKind,
   type TimedBuff,
 } from "../../combat-next/buff-clock-manager";
+import { resolveSimpleBuffFormulaValue } from "../../combat-next/foundry-clock-bridge.mjs";
 
 export const REST_8H_DURATION_SECONDS = REST_8H_SECONDS;
 export const PF1_NEXT_FLAG_SCOPE = "pf1-next" as const;
@@ -39,6 +40,7 @@ export interface ActorItemLike {
   readonly type?: string;
   readonly active?: boolean;
   readonly system?: Record<string, unknown>;
+  readonly flags?: Record<string, Record<string, unknown> | undefined>;
 }
 
 export interface ActorSnapshotLike {
@@ -81,6 +83,14 @@ export interface ExpiringRestBuffEntry {
 export interface SmartRestSummary {
   readonly hours: number;
   readonly durationSeconds: number;
+  readonly isFullRest: boolean;
+  readonly isNonLiving: boolean;
+  readonly kineticistBurn: {
+    readonly burnPoints: number;
+    readonly burnNonlethal: number;
+    readonly ordinaryNonlethal: number;
+    readonly clearsOnThisRest: boolean;
+  };
   readonly dirtyResources: {
     readonly missingHp: number;
     readonly currentHp: number;
@@ -110,12 +120,35 @@ export interface SmartRestSummary {
   readonly originalBookVerified: false;
 }
 
+export interface RawRestRecoveryPlan {
+  readonly hours: number;
+  readonly isFullRest: boolean;
+  readonly isNonLiving: boolean;
+  readonly completeBedRestDays: number;
+  readonly hd: number;
+  readonly effectiveRestoreHealth: boolean;
+  readonly effectiveRestoreDailyUses: boolean;
+  readonly effectiveLongTermCare: boolean;
+  readonly effectiveKeepPreparations: boolean;
+  readonly lethalHpHealed: number;
+  readonly ordinaryNonlethalHealed: number;
+  readonly burnPointsBefore: number;
+  readonly burnNonlethalBefore: number;
+  readonly burnNonlethalCleared: number;
+  readonly nextNonlethalHp: number;
+  readonly clearKineticistBurn: boolean;
+  readonly abilityDamageHealed: number;
+  readonly extraBedRestHp: number;
+  readonly extraBedRestAbilityDamage: number;
+}
+
 export interface PreparedSpellEntry {
   readonly spellId: string;
   readonly spellbook: string;
   readonly level: number;
   readonly name: string;
   readonly preparedMax: number;
+  readonly isDomainSlot?: boolean;
 }
 
 export interface LastPreparedSpellsSnapshot {
@@ -123,6 +156,7 @@ export interface LastPreparedSpellsSnapshot {
   readonly savedAtMs: number | null;
   readonly entries: readonly PreparedSpellEntry[];
   readonly slotCapsByBookAndLevel: Readonly<Record<string, Readonly<Record<string, number>>>>;
+  readonly domainSlotCapsByBookAndLevel?: Readonly<Record<string, Readonly<Record<string, number>>>>;
 }
 
 export interface PreparedSpellItemUpdate {
@@ -190,6 +224,12 @@ interface SpellcastingProfileMeta {
   readonly isSpontaneous: boolean;
   readonly cantripsLimited: boolean | null;
   readonly slotCaps: Map<number, number>;
+  readonly domainSlotCaps: Map<number, number>;
+}
+
+function isSpellDomainOrSchoolSlot(sys: Record<string, unknown> | null | undefined): boolean {
+  if (!sys) return false;
+  return sys.domain === true || sys.domainSlot === true || sys.schoolSlot === true;
 }
 
 function readSpellcastingProfiles(
@@ -200,13 +240,22 @@ function readSpellcastingProfiles(
   const ensureProfile = (bookKey: string): SpellcastingProfileMeta => {
     let meta = profiles.get(bookKey);
     if (!meta) {
-      meta = { isSpontaneous: false, cantripsLimited: null, slotCaps: new Map<number, number>() };
+      meta = {
+        isSpontaneous: false,
+        cantripsLimited: null,
+        slotCaps: new Map<number, number>(),
+        domainSlotCaps: new Map<number, number>(),
+      };
       profiles.set(bookKey, meta);
     }
     return meta;
   };
 
-  const readBookSpells = (meta: SpellcastingProfileMeta, spellsObj: Record<string, unknown> | null): void => {
+  const readBookSpells = (
+    meta: SpellcastingProfileMeta,
+    spellsObj: Record<string, unknown> | null,
+    bookDomainDefault: number | null = null,
+  ): void => {
     if (!spellsObj) return;
     for (let lvl = 0; lvl <= 9; lvl++) {
       const slot = asRecord(spellsObj[`spell${lvl}`]);
@@ -214,6 +263,15 @@ function readSpellcastingProfiles(
       const max = asFiniteNumber(slot.max);
       if (max !== null) {
         meta.slotCaps.set(lvl, Math.max(0, Math.floor(max)));
+      }
+      const domCap = asFiniteNumber(
+        slot.domainMax
+        ?? asRecord(slot.domain)?.max
+        ?? slot.domainSlotValue
+        ?? (lvl > 0 ? bookDomainDefault : null),
+      );
+      if (domCap !== null && domCap > 0) {
+        meta.domainSlotCaps.set(lvl, Math.max(0, Math.floor(domCap)));
       }
     }
   };
@@ -230,12 +288,14 @@ function readSpellcastingProfiles(
       const meta = ensureProfile(bookKey);
       const isSpont = book.spontaneous === true || book.spellPreparationMode === "spontaneous";
       const cantripsObj = asRecord(book.cantrips);
+      const bookDomainDefault = asFiniteNumber(book.domainSlotValue);
       profiles.set(bookKey, {
         isSpontaneous: meta.isSpontaneous || isSpont,
         cantripsLimited: typeof cantripsObj?.limited === "boolean" ? cantripsObj.limited : meta.cantripsLimited,
         slotCaps: meta.slotCaps,
+        domainSlotCaps: meta.domainSlotCaps,
       });
-      readBookSpells(profiles.get(bookKey)!, asRecord(book.spells));
+      readBookSpells(profiles.get(bookKey)!, asRecord(book.spells), bookDomainDefault);
     }
   }
 
@@ -258,10 +318,13 @@ function readSpellcastingProfiles(
       isSpontaneous: existing.isSpontaneous || isSpont,
       cantripsLimited,
       slotCaps: existing.slotCaps,
+      domainSlotCaps: existing.domainSlotCaps,
     };
     profiles.set(bookKey, meta);
 
-    // Live PF1e v14 system.levels[lvl].{preparation, slots}.max
+    const bookDomainDefault = asFiniteNumber(sys?.domainSlotValue);
+
+    // Live PF1e v14 system.levels[lvl].{preparation, slots, domain}.max
     const rawLevels = sys?.levels;
     if (rawLevels && typeof rawLevels === "object") {
       for (let lvl = 0; lvl <= 9; lvl++) {
@@ -275,12 +338,20 @@ function readSpellcastingProfiles(
         if (resolvedMax !== null) {
           meta.slotCaps.set(lvl, Math.max(0, Math.floor(resolvedMax)));
         }
+        const domMax = asFiniteNumber(
+          asRecord(levelData.domain)?.max
+          ?? levelData.domainSlotValue
+          ?? (lvl > 0 ? bookDomainDefault : null),
+        );
+        if (domMax !== null && domMax > 0) {
+          meta.domainSlotCaps.set(lvl, Math.max(0, Math.floor(domMax)));
+        }
       }
     }
 
     // Legacy fallbacks on spellcasting items
-    readBookSpells(meta, asRecord(sys?.spells));
-    readBookSpells(meta, asRecord(sys?.slots));
+    readBookSpells(meta, asRecord(sys?.spells), bookDomainDefault);
+    readBookSpells(meta, asRecord(sys?.slots), bookDomainDefault);
     const directMax = asRecord(sys?.slotMax);
     if (directMax) {
       for (let lvl = 0; lvl <= 9; lvl++) {
@@ -301,6 +372,214 @@ function readSlotCapsFromActor(actor: ActorSnapshotLike | null | undefined): Map
     if (meta.slotCaps.size > 0) caps.set(book, meta.slotCaps);
   }
   return caps;
+}
+
+function readDomainSlotCapsFromActor(actor: ActorSnapshotLike | null | undefined): Map<string, Map<number, number>> {
+  const caps = new Map<string, Map<number, number>>();
+  for (const [book, meta] of readSpellcastingProfiles(actor).entries()) {
+    if (meta.domainSlotCaps.size > 0) caps.set(book, meta.domainSlotCaps);
+  }
+  return caps;
+}
+
+/**
+ * Detects whether an actor is non-living (Undead or Construct — Bestiary 1 pp. 307, 309).
+ * Non-living creatures do not naturally heal HP or ability damage on rest.
+ */
+export function isNonLivingActor(actorSnapshot: ActorSnapshotLike | null | undefined): boolean {
+  const sys = asRecord(actorSnapshot?.system);
+  const traits = asRecord(sys?.traits);
+  if (traits?.living === false || traits?.undead === true || traits?.construct === true) {
+    return true;
+  }
+  const creatureTypes = traits?.creatureTypes;
+  if (Array.isArray(creatureTypes)) {
+    for (const ct of creatureTypes) {
+      const norm = String(ct ?? "").trim().toLowerCase();
+      if (norm === "undead" || norm === "construct") return true;
+    }
+  }
+  const details = asRecord(sys?.details);
+  const typeVal = String(details?.type ?? "").trim().toLowerCase();
+  if (typeVal === "undead" || typeVal === "construct") return true;
+  const abilities = asRecord(sys?.abilities);
+  const con = asRecord(abilities?.con);
+  if (con && ("total" in con) && con.total === null) {
+    return true;
+  }
+  return false;
+}
+
+function getActorHitDice(actorSnapshot: ActorSnapshotLike | null | undefined): number {
+  const sys = asRecord(actorSnapshot?.system);
+  const attrs = asRecord(sys?.attributes);
+  const hdObj = asRecord(attrs?.hd);
+  const details = asRecord(sys?.details);
+  const levelObj = asRecord(details?.level);
+  const hd = asFiniteNumber(hdObj?.total ?? attrs?.hd ?? levelObj?.value ?? details?.level);
+  if (hd !== null && hd > 0) return Math.floor(hd);
+  return 1;
+}
+
+/**
+ * Detects active Kineticist Burn points and their locked nonlethal damage floor (OA p. 11:
+ * each point of burn inflicts `1` nonlethal damage per character level that CANNOT be healed
+ * by short rests or healing magic and clears completely only after a full 8-hour rest).
+ */
+export function detectKineticistBurn(actorSnapshot: ActorSnapshotLike | null | undefined): {
+  readonly burnPoints: number;
+  readonly burnNonlethal: number;
+  readonly hd: number;
+} {
+  const hd = getActorHitDice(actorSnapshot);
+  const sys = asRecord(actorSnapshot?.system);
+  const nextFlags = asRecord(actorSnapshot?.flags?.[PF1_NEXT_FLAG_SCOPE]);
+  const kinFlags = asRecord(nextFlags?.kineticist);
+  const resources = asRecord(sys?.resources);
+  const burnRes = asRecord(resources?.burn);
+  const attrs = asRecord(sys?.attributes);
+  const burnAttr = asRecord(attrs?.burn);
+
+  let burnPoints = Math.max(
+    0,
+    Math.floor(
+      asFiniteNumber(
+        kinFlags?.burn
+        ?? nextFlags?.burn
+        ?? burnRes?.value
+        ?? burnAttr?.value,
+      ) ?? 0,
+    ),
+  );
+
+  if (burnPoints === 0) {
+    for (const item of toItemsArray(actorSnapshot)) {
+      const itemName = String(item.name ?? "").trim().toLowerCase();
+      if (itemName !== "burn" && itemName !== "kineticist burn") continue;
+      const itemSys = asRecord(item.system);
+      const uses = asRecord(itemSys?.uses);
+      const val = asFiniteNumber(itemSys?.burn ?? uses?.value);
+      if (val !== null && val > 0) {
+        burnPoints = Math.floor(val);
+        break;
+      }
+    }
+  }
+
+  return {
+    burnPoints,
+    burnNonlethal: burnPoints * hd,
+    hd,
+  };
+}
+
+/**
+ * Computes exact PF1e RAW rest recovery (CRB pp. 191, 218–220; OA p. 11):
+ * - Strictly gates lethal HP, ability damage, Long-Term Care, daily spells/uses,
+ *   and `Keep Yesterday's Preparations` on `hours >= 8` (and `restoreDailyUses === true` for Keep).
+ * - Scales complete 24-hour bed rest by `Math.floor(hours / 24)` days.
+ * - Isolates Kineticist Burn nonlethal damage so `< 8h` rests never heal burn, while `>= 8h`
+ *   rests clear all burn nonlethal (even if `>= 9` burn) and reset burn count to `0`.
+ */
+export function computeRawRestRecoveryPlan(
+  actorSnapshot: ActorSnapshotLike | null | undefined,
+  options: {
+    readonly hours?: number;
+    readonly restoreHealth?: boolean;
+    readonly restoreDailyUses?: boolean;
+    readonly longTermCare?: boolean;
+    readonly keepYesterdaysPreparations?: boolean;
+  } = {},
+): RawRestRecoveryPlan {
+  const hours = Math.max(0, Math.floor(asFiniteNumber(options.hours) ?? 8));
+  const isFullRest = hours >= 8;
+  const completeBedRestDays = hours >= 24 ? Math.floor(hours / 24) : 0;
+  const isNonLiving = isNonLivingActor(actorSnapshot);
+  const { burnPoints, burnNonlethal, hd } = detectKineticistBurn(actorSnapshot);
+
+  const sys = asRecord(actorSnapshot?.system);
+  const attrs = asRecord(sys?.attributes);
+  const hp = asRecord(attrs?.hp);
+  const maxHp = Math.max(0, asFiniteNumber(hp?.max) ?? 0);
+  const currentHp = asFiniteNumber(hp?.value) ?? maxHp;
+  const nonlethalHp = Math.max(0, asFiniteNumber(hp?.nonlethal) ?? 0);
+  const missingHp = Math.max(0, maxHp - currentHp);
+
+  const effectiveBurnNonlethal = Math.min(nonlethalHp, burnNonlethal);
+  const ordinaryNonlethal = Math.max(0, nonlethalHp - effectiveBurnNonlethal);
+
+  const requestedHealth = Boolean(options.restoreHealth);
+  const requestedDaily = Boolean(options.restoreDailyUses);
+  const requestedCare = Boolean(options.longTermCare);
+  const requestedKeep = Boolean(options.keepYesterdaysPreparations);
+
+  const effectiveRestoreHealth = !isNonLiving && requestedHealth;
+  const effectiveLongTermCare = isFullRest && effectiveRestoreHealth && requestedCare;
+  const effectiveRestoreDailyUses = isFullRest && requestedDaily;
+  const effectiveKeepPreparations = isFullRest && requestedDaily && requestedKeep;
+
+  let lethalHpHealed = 0;
+  let ordinaryNonlethalHealed = 0;
+  let burnNonlethalCleared = 0;
+  let abilityDamageHealed = 0;
+  let clearKineticistBurn = false;
+  let extraBedRestHp = 0;
+  let extraBedRestAbilityDamage = 0;
+
+  if (effectiveRestoreHealth) {
+    if (!isFullRest) {
+      // Short rest (< 8h): heals ONLY ordinary nonlethal at 1/HD per hour; NEVER lethal HP, ability damage, or burn!
+      ordinaryNonlethalHealed = Math.min(ordinaryNonlethal, hours * hd);
+    }
+    else {
+      const careMult = effectiveLongTermCare ? 2 : 1;
+      if (completeBedRestDays >= 1) {
+        const totalBedHp = completeBedRestDays * 2 * hd * careMult;
+        const singleDayBedHp = 2 * hd * careMult;
+        lethalHpHealed = Math.min(missingHp, totalBedHp);
+        abilityDamageHealed = completeBedRestDays * 2 * careMult;
+        extraBedRestHp = Math.max(0, totalBedHp - singleDayBedHp);
+        extraBedRestAbilityDamage = Math.max(0, abilityDamageHealed - 2 * careMult);
+      }
+      else {
+        lethalHpHealed = Math.min(missingHp, hd * careMult);
+        abilityDamageHealed = 1 * careMult;
+      }
+      ordinaryNonlethalHealed = Math.min(ordinaryNonlethal, hours * hd);
+      // OA p. 11: A full 8-hour night's rest clears ALL Kineticist Burn nonlethal and resets burn count
+      burnNonlethalCleared = effectiveBurnNonlethal;
+      clearKineticistBurn = burnPoints > 0;
+    }
+  }
+  else if (isFullRest && !isNonLiving && burnPoints > 0 && requestedDaily) {
+    // Even if restoreHealth was unchecked on a full 8h rest, burn clears on a full night's rest
+    burnNonlethalCleared = effectiveBurnNonlethal;
+    clearKineticistBurn = true;
+  }
+
+  const nextNonlethalHp = Math.max(0, nonlethalHp - ordinaryNonlethalHealed - burnNonlethalCleared);
+
+  return {
+    hours,
+    isFullRest,
+    isNonLiving,
+    completeBedRestDays,
+    hd,
+    effectiveRestoreHealth,
+    effectiveRestoreDailyUses,
+    effectiveLongTermCare,
+    effectiveKeepPreparations,
+    lethalHpHealed,
+    ordinaryNonlethalHealed,
+    burnPointsBefore: burnPoints,
+    burnNonlethalBefore: effectiveBurnNonlethal,
+    burnNonlethalCleared,
+    nextNonlethalHp,
+    clearKineticistBurn,
+    abilityDamageHealed,
+    extraBedRestHp,
+    extraBedRestAbilityDamage,
+  };
 }
 
 function shouldSkipSpellFromPreparationSnapshot(
@@ -338,9 +617,30 @@ function isNonRecoverableConsumable(item: ActorItemLike): boolean {
   return false;
 }
 
-function parseBuffDurationSeconds(item: ActorItemLike, casterLevelFallback = 1): number | null {
+function isConcentrationBuffItem(item: ActorItemLike): boolean {
   const sys = asRecord(item.system);
   const duration = asRecord(sys?.duration);
+  const unitsRaw = String(duration?.units ?? duration?.kind ?? "").trim().toLowerCase();
+  if (unitsRaw === "conc" || unitsRaw === "concentration") return true;
+  const nextFlags = asRecord(item.flags?.[PF1_NEXT_FLAG_SCOPE]);
+  return nextFlags?.requiresConcentration === true;
+}
+
+function parseBuffDurationSeconds(
+  item: ActorItemLike,
+  casterLevelFallback = 1,
+  currentWorldTimeSeconds = 0,
+): number | null {
+  const sys = asRecord(item.system);
+  const duration = asRecord(sys?.duration);
+  const nextFlags = asRecord(item.flags?.[PF1_NEXT_FLAG_SCOPE]);
+
+  // 1. Explicit world-time expiration timestamp (accounts for elapsed time)
+  const expiresAtWorldTime = asFiniteNumber(nextFlags?.expiresAtWorldTime);
+  if (expiresAtWorldTime !== null) {
+    return Math.max(0, expiresAtWorldTime - currentWorldTimeSeconds);
+  }
+
   if (!duration) return null;
 
   const unitsRaw = String(duration.units ?? duration.kind ?? "").trim().toLowerCase();
@@ -348,48 +648,93 @@ function parseBuffDurationSeconds(item: ActorItemLike, casterLevelFallback = 1):
     return null;
   }
 
-  const explicitSeconds = asFiniteNumber(duration.remainingSeconds ?? duration.seconds);
-  if (explicitSeconds !== null) return Math.max(0, explicitSeconds);
+  const explicitRemaining = asFiniteNumber(duration.remainingSeconds);
+  if (explicitRemaining !== null) return Math.max(0, explicitRemaining);
 
   const cl = Math.max(1, Math.floor(asFiniteNumber(duration.casterLevel ?? sys?.level) ?? casterLevelFallback));
-  if (
+  let totalSeconds: number | null = null;
+
+  const explicitSeconds = asFiniteNumber(duration.seconds);
+  if (explicitSeconds !== null) {
+    totalSeconds = Math.max(0, explicitSeconds);
+  }
+  else if (
     unitsRaw === "round/level"
     || unitsRaw === "minute/level"
     || unitsRaw === "10 min/level"
     || unitsRaw === "hour/level"
+    || unitsRaw === "day/level"
     || unitsRaw === "fixed-rounds"
+    || unitsRaw === "fixed-minutes"
+    || unitsRaw === "fixed-hours"
+    || unitsRaw === "fixed-days"
   ) {
-    return computeDurationSeconds({
+    const rawNum = asFiniteNumber(duration.value) ?? resolveSimpleBuffFormulaValue(duration.value, item);
+    const qty = Number.isFinite(rawNum) && rawNum > 0 ? Math.floor(rawNum) : 1;
+    totalSeconds = computeDurationSeconds({
       kind: unitsRaw as BuffDurationKind,
       casterLevel: cl,
-      rounds: Math.max(1, Math.floor(asFiniteNumber(duration.value) ?? 1)),
+      rounds: qty,
+      minutes: qty,
+      hours: qty,
+      days: qty,
       multiplier: Math.max(1, asFiniteNumber(duration.multiplier) ?? 1),
     });
   }
+  else {
+    const rawTotal = asFiniteNumber(duration.total);
+    let value = rawTotal !== null && rawTotal > 0 ? rawTotal : asFiniteNumber(duration.value);
+    if (value === null && duration.value !== undefined) {
+      const evaluated = resolveSimpleBuffFormulaValue(duration.value, {
+        ...item,
+        system: { ...(sys ?? {}), level: asFiniteNumber(sys?.level) ?? cl },
+      });
+      if (Number.isFinite(evaluated) && evaluated >= 0) {
+        value = evaluated;
+      }
+    }
+    if (value === null || value < 0) return null;
 
-  const value = asFiniteNumber(duration.value);
-  if (value === null || value < 0) return null;
-
-  switch (unitsRaw) {
-    case "turn":
-    case "turns":
-    case "round":
-    case "rounds":
-      return value * SECONDS_PER_ROUND;
-    case "minute":
-    case "minutes":
-    case "min":
-      return value * SECONDS_PER_MINUTE;
-    case "hour":
-    case "hours":
-    case "hr":
-      return value * SECONDS_PER_HOUR;
-    case "day":
-    case "days":
-      return value * SECONDS_PER_DAY;
-    default:
-      return null;
+    switch (unitsRaw) {
+      case "turn":
+      case "turns":
+      case "round":
+      case "rounds":
+        totalSeconds = value * SECONDS_PER_ROUND;
+        break;
+      case "tenmin":
+      case "10min":
+      case "10 min":
+      case "tenminutes":
+        totalSeconds = value * 10 * SECONDS_PER_MINUTE;
+        break;
+      case "minute":
+      case "minutes":
+      case "min":
+        totalSeconds = value * SECONDS_PER_MINUTE;
+        break;
+      case "hour":
+      case "hours":
+      case "hr":
+        totalSeconds = value * SECONDS_PER_HOUR;
+        break;
+      case "day":
+      case "days":
+        totalSeconds = value * SECONDS_PER_DAY;
+        break;
+      default:
+        return null;
+    }
   }
+
+  if (totalSeconds === null) return null;
+
+  // Subtract elapsed time when duration.start / startTime is recorded
+  const startTime = asFiniteNumber(duration.start ?? duration.startTime);
+  if (startTime !== null && currentWorldTimeSeconds > startTime) {
+    return Math.max(0, totalSeconds - (currentWorldTimeSeconds - startTime));
+  }
+  return Math.max(0, totalSeconds);
 }
 
 /**
@@ -418,13 +763,15 @@ export function normalizePreparedSpellsSnapshot(raw: unknown): LastPreparedSpell
       level,
       name: String(e.name ?? spellId),
       preparedMax,
+      ...(e.isDomainSlot === true ? { isDomainSlot: true } : {}),
     });
   }
 
-  const slotCapsByBookAndLevel: Record<string, Record<string, number>> = {};
-  const rawCaps = asRecord(rec.slotCapsByBookAndLevel);
-  if (rawCaps) {
-    for (const [book, rawBookLevels] of Object.entries(rawCaps)) {
+  const normalizeCapTable = (rawTable: unknown): Record<string, Record<string, number>> => {
+    const out: Record<string, Record<string, number>> = {};
+    const recTable = asRecord(rawTable);
+    if (!recTable) return out;
+    for (const [book, rawBookLevels] of Object.entries(recTable)) {
       if (!isSafeKey(book)) continue;
       const lvlObj = asRecord(rawBookLevels);
       if (!lvlObj) continue;
@@ -435,15 +782,20 @@ export function normalizePreparedSpellsSnapshot(raw: unknown): LastPreparedSpell
         if (lvlNum < 0 || lvlNum > 9 || maxNum === null) continue;
         outLevels[String(lvlNum)] = Math.max(0, Math.floor(maxNum));
       }
-      if (Object.keys(outLevels).length > 0) slotCapsByBookAndLevel[book] = outLevels;
+      if (Object.keys(outLevels).length > 0) out[book] = outLevels;
     }
-  }
+    return out;
+  };
+
+  const slotCapsByBookAndLevel = normalizeCapTable(rec.slotCapsByBookAndLevel);
+  const domainSlotCapsByBookAndLevel = normalizeCapTable(rec.domainSlotCapsByBookAndLevel);
 
   return {
     version: 1,
     savedAtMs: asFiniteNumber(rec.savedAtMs),
     entries,
     slotCapsByBookAndLevel,
+    ...(Object.keys(domainSlotCapsByBookAndLevel).length > 0 ? { domainSlotCapsByBookAndLevel } : {}),
   };
 }
 
@@ -478,22 +830,27 @@ export function snapshotPreparedSpells(
     if (preparedMax <= 0) continue;
 
     seenIds.add(spellId);
+    const isDomainSlot = isSpellDomainOrSchoolSlot(sys);
     entries.push({
       spellId,
       spellbook,
       level,
       name: String(item.name ?? spellId),
       preparedMax,
+      ...(isDomainSlot ? { isDomainSlot: true } : {}),
     });
   }
 
   if (entries.length === 0) return null;
+
+  const domainCaps = serializeSlotCaps(readDomainSlotCapsFromActor(actorSnapshot));
 
   return {
     version: 1,
     savedAtMs: options.nowMs ?? Date.now(),
     entries,
     slotCapsByBookAndLevel: serializeSlotCaps(readSlotCapsFromActor(actorSnapshot)),
+    ...(Object.keys(domainCaps).length > 0 ? { domainSlotCapsByBookAndLevel: domainCaps } : {}),
   };
 }
 
@@ -545,18 +902,19 @@ export function planKeepYesterdaysPreparations(
   }
 
   const ownedSpells = toItemsArray(currentActorSnapshot).filter((item) => item.type === "spell");
-  const ownedSpellIds = new Set<string>();
+  const ownedSpellById = new Map<string, ActorItemLike>();
   for (const item of ownedSpells) {
     const id = itemIdOf(item);
-    if (id) ownedSpellIds.add(id);
+    if (id) ownedSpellById.set(id, item);
   }
 
   const snapshotSpellIds = new Set(snapshot.entries.map((entry) => entry.spellId));
-  const touchedBookLevels = new Set<string>();
+  const touchedBuckets = new Set<string>();
 
   const profiles = readSpellcastingProfiles(currentActorSnapshot);
   const liveSlotCaps = readSlotCapsFromActor(currentActorSnapshot);
-  const usedByBookLevel = new Map<string, number>();
+  const liveDomainCaps = readDomainSlotCapsFromActor(currentActorSnapshot);
+  const usedByBucket = new Map<string, number>();
   const itemUpdates: PreparedSpellItemUpdate[] = [];
   const cappedEntries: CappedPreparationEntry[] = [];
   const skippedMissingSpellIds: string[] = [];
@@ -567,20 +925,34 @@ export function planKeepYesterdaysPreparations(
   for (const entry of snapshot.entries) {
     if (shouldSkipSpellFromPreparationSnapshot(profiles, entry.spellbook, entry.level)) continue;
     totalRequested += entry.preparedMax;
-    if (!ownedSpellIds.has(entry.spellId)) {
+    const ownedItem = ownedSpellById.get(entry.spellId);
+    if (!ownedItem) {
       skippedMissingSpellIds.push(entry.spellId);
       continue;
     }
 
-    const capKey = `${entry.spellbook}:${entry.level}`;
-    touchedBookLevels.add(capKey);
-    const liveCap = liveSlotCaps.get(entry.spellbook)?.get(entry.level);
-    const snapshotCapRaw = snapshot.slotCapsByBookAndLevel[entry.spellbook]?.[String(entry.level)];
-    const effectiveCap = liveCap !== undefined
-      ? liveCap
-      : (snapshotCapRaw !== undefined ? snapshotCapRaw : Infinity);
+    const isDomain = entry.isDomainSlot === true || isSpellDomainOrSchoolSlot(asRecord(ownedItem.system));
+    const bucketKind = isDomain ? "domain" : "general";
+    const bucketKey = `${entry.spellbook}:${entry.level}:${bucketKind}`;
+    touchedBuckets.add(bucketKey);
 
-    const usedSoFar = usedByBookLevel.get(capKey) ?? 0;
+    let effectiveCap: number;
+    if (isDomain) {
+      const liveDomCap = liveDomainCaps.get(entry.spellbook)?.get(entry.level);
+      const snapDomCap = snapshot.domainSlotCapsByBookAndLevel?.[entry.spellbook]?.[String(entry.level)];
+      effectiveCap = liveDomCap !== undefined
+        ? liveDomCap
+        : (snapDomCap !== undefined ? snapDomCap : 1);
+    }
+    else {
+      const liveCap = liveSlotCaps.get(entry.spellbook)?.get(entry.level);
+      const snapshotCapRaw = snapshot.slotCapsByBookAndLevel[entry.spellbook]?.[String(entry.level)];
+      effectiveCap = liveCap !== undefined
+        ? liveCap
+        : (snapshotCapRaw !== undefined ? snapshotCapRaw : Infinity);
+    }
+
+    const usedSoFar = usedByBucket.get(bucketKey) ?? 0;
     const remainingCap = effectiveCap === Infinity ? entry.preparedMax : Math.max(0, effectiveCap - usedSoFar);
     const granted = Math.min(entry.preparedMax, remainingCap);
 
@@ -595,7 +967,7 @@ export function planKeepYesterdaysPreparations(
       });
     }
 
-    usedByBookLevel.set(capKey, usedSoFar + granted);
+    usedByBucket.set(bucketKey, usedSoFar + granted);
     totalPreparedRestored += granted;
     itemUpdates.push({
       _id: entry.spellId,
@@ -604,7 +976,7 @@ export function planKeepYesterdaysPreparations(
     });
   }
 
-  // Clear other prepared spells in restored (spellbook, level) buckets so total prepared never exceeds slot caps
+  // Clear other prepared spells in restored (spellbook, level, general|domain) buckets so total prepared never exceeds slot caps
   for (const item of ownedSpells) {
     const id = itemIdOf(item);
     if (!id || snapshotSpellIds.has(id)) continue;
@@ -612,7 +984,8 @@ export function planKeepYesterdaysPreparations(
     const book = getSpellProfileKey(sys);
     const lvl = Math.max(0, Math.min(9, Math.trunc(asFiniteNumber(sys?.level) ?? 0)));
     if (shouldSkipSpellFromPreparationSnapshot(profiles, book, lvl)) continue;
-    if (!touchedBookLevels.has(`${book}:${lvl}`)) continue;
+    const bucketKind = isSpellDomainOrSchoolSlot(sys) ? "domain" : "general";
+    if (!touchedBuckets.has(`${book}:${lvl}:${bucketKind}`)) continue;
     const prep = asRecord(sys?.preparation);
     const curMax = Math.max(0, Math.floor(asFiniteNumber(prep?.max) ?? 0));
     const curVal = Math.max(0, Math.floor(asFiniteNumber(prep?.value) ?? 0));
@@ -652,7 +1025,10 @@ export function buildSmartRestSummary(
 ): SmartRestSummary {
   const hours = Math.max(0, Math.floor(asFiniteNumber(options.hours) ?? 8));
   const durationSeconds = hours * SECONDS_PER_HOUR;
+  const isFullRest = hours >= 8;
   const currentWorldTimeSeconds = Math.max(0, asFiniteNumber(options.currentWorldTimeSeconds) ?? 0);
+  const nonLiving = isNonLivingActor(actorSnapshot);
+  const burnInfo = detectKineticistBurn(actorSnapshot);
 
   const sys = asRecord(actorSnapshot?.system);
   const attrs = asRecord(sys?.attributes);
@@ -661,6 +1037,9 @@ export function buildSmartRestSummary(
   const currentHp = asFiniteNumber(hp?.value) ?? maxHp;
   const nonlethalHp = Math.max(0, asFiniteNumber(hp?.nonlethal) ?? 0);
   const missingHp = Math.max(0, maxHp - currentHp);
+  const effectiveBurnNonlethal = Math.min(nonlethalHp, burnInfo.burnNonlethal);
+  const ordinaryNonlethal = Math.max(0, nonlethalHp - effectiveBurnNonlethal);
+  const actorCasterLevelFallback = getActorHitDice(actorSnapshot);
 
   // Ability damage recovers on rest; Ability drain does NOT auto-recover.
   const abilityDamageKeys: string[] = [];
@@ -684,6 +1063,60 @@ export function buildSmartRestSummary(
   const seenBuffIds = new Set<string>();
   let nonRecoverableConsumableCount = 0;
 
+  const profiles = readSpellcastingProfiles(actorSnapshot);
+  const items = toItemsArray(actorSnapshot);
+
+  // First pass: collect individual prepared spell deficits so we never double-count them against slot-level `used`!
+  const preparedDeficitByBookLevel = new Map<string, number>();
+  for (const item of items) {
+    if (item.type !== "spell") continue;
+    const id = itemIdOf(item);
+    const name = String(item.name ?? id ?? "Item");
+    const itemSys = asRecord(item.system);
+    const prep = asRecord(itemSys?.preparation);
+    const max = Math.max(0, Math.floor(asFiniteNumber(prep?.max) ?? 0));
+    const val = Math.max(0, Math.floor(asFiniteNumber(prep?.value) ?? max));
+    if (max > 0 && val < max) {
+      const bookKey = getSpellProfileKey(itemSys);
+      const lvl = Math.max(0, Math.min(9, Math.trunc(asFiniteNumber(itemSys?.level) ?? 0)));
+      const deficit = max - val;
+      const blKey = `${bookKey}:${lvl}`;
+      preparedDeficitByBookLevel.set(blKey, (preparedDeficitByBookLevel.get(blKey) ?? 0) + deficit);
+      expendedSpellSlots.push({
+        spellbook: bookKey,
+        level: lvl,
+        value: val,
+        max,
+        expended: deficit,
+        kind: "prepared",
+        spellId: id,
+        name,
+      });
+    }
+  }
+
+  const pushDeduplicatedSlotDeficit = (
+    bookKey: string,
+    lvl: number,
+    val: number,
+    max: number,
+    expended: number,
+  ): void => {
+    const meta = profiles.get(bookKey);
+    const isPreparedBook = !meta?.isSpontaneous;
+    const accountedByPrepared = isPreparedBook ? (preparedDeficitByBookLevel.get(`${bookKey}:${lvl}`) ?? 0) : 0;
+    const residual = Math.max(0, expended - accountedByPrepared);
+    if (residual <= 0) return;
+    expendedSpellSlots.push({
+      spellbook: bookKey,
+      level: lvl,
+      value: Math.max(0, max - residual),
+      max,
+      expended: residual,
+      kind: "slot",
+    });
+  };
+
   // Legacy/normalized spellbooks on system.attributes.spells.spellbooks
   const sysSpells = asRecord(attrs?.spells);
   const spellbooks = asRecord(sysSpells?.spellbooks);
@@ -699,14 +1132,7 @@ export function buildSmartRestSummary(
           const max = Math.max(0, Math.floor(asFiniteNumber(slot.max) ?? 0));
           const val = Math.max(0, Math.floor(asFiniteNumber(slot.value) ?? max));
           if (max > 0 && val < max) {
-            expendedSpellSlots.push({
-              spellbook: bookKey,
-              level: lvl,
-              value: val,
-              max,
-              expended: max - val,
-              kind: "slot",
-            });
+            pushDeduplicatedSlotDeficit(bookKey, lvl, val, max, max - val);
           }
         }
       }
@@ -728,7 +1154,7 @@ export function buildSmartRestSummary(
     }
   }
 
-  for (const item of toItemsArray(actorSnapshot)) {
+  for (const item of items) {
     const id = itemIdOf(item);
     const name = String(item.name ?? id ?? "Item");
     const type = String(item.type ?? "unknown");
@@ -747,14 +1173,13 @@ export function buildSmartRestSummary(
           const slotUsed = asFiniteNumber(slotsObj?.used);
           if (slotMax !== null && slotMax > 0 && slotUsed !== null && slotUsed > 0) {
             const clampedUsed = Math.min(Math.floor(slotMax), Math.floor(slotUsed));
-            expendedSpellSlots.push({
-              spellbook: bookKey,
-              level: lvl,
-              value: Math.max(0, Math.floor(slotMax) - clampedUsed),
-              max: Math.floor(slotMax),
-              expended: clampedUsed,
-              kind: "slot",
-            });
+            pushDeduplicatedSlotDeficit(
+              bookKey,
+              lvl,
+              Math.max(0, Math.floor(slotMax) - clampedUsed),
+              Math.floor(slotMax),
+              clampedUsed,
+            );
           }
         }
       }
@@ -766,14 +1191,7 @@ export function buildSmartRestSummary(
           const max = Math.max(0, Math.floor(asFiniteNumber(slot.max) ?? 0));
           const val = Math.max(0, Math.floor(asFiniteNumber(slot.value) ?? max));
           if (max > 0 && val < max) {
-            expendedSpellSlots.push({
-              spellbook: bookKey,
-              level: lvl,
-              value: val,
-              max,
-              expended: max - val,
-              kind: "slot",
-            });
+            pushDeduplicatedSlotDeficit(bookKey, lvl, val, max, max - val);
           }
         }
       }
@@ -796,28 +1214,28 @@ export function buildSmartRestSummary(
     }
 
     if (type === "spell") {
-      const prep = asRecord(itemSys?.preparation);
-      const max = Math.max(0, Math.floor(asFiniteNumber(prep?.max) ?? 0));
-      const val = Math.max(0, Math.floor(asFiniteNumber(prep?.value) ?? max));
-      if (max > 0 && val < max) {
-        expendedSpellSlots.push({
-          spellbook: getSpellProfileKey(itemSys),
-          level: Math.max(0, Math.min(9, Math.trunc(asFiniteNumber(itemSys?.level) ?? 0))),
-          value: val,
-          max,
-          expended: max - val,
-          kind: "prepared",
-          spellId: id,
-          name,
-        });
-      }
+      // Handled in pass 1 above
       continue;
     }
 
     if (type === "buff") {
       const isActive = item.active === true || itemSys?.active === true;
       if (isActive && id && !seenBuffIds.has(id)) {
-        const remainingSeconds = parseBuffDurationSeconds(item);
+        if (isConcentrationBuffItem(item)) {
+          // CRB p. 206: 8 hours of rest/sleep breaks active concentration
+          if (isFullRest) {
+            seenBuffIds.add(id);
+            expiringBuffs.push({
+              id,
+              name,
+              remainingSeconds: 0,
+              shortLabel: "C",
+              source: "actor-buff-item",
+            });
+          }
+          continue;
+        }
+        const remainingSeconds = parseBuffDurationSeconds(item, actorCasterLevelFallback, currentWorldTimeSeconds);
         if (remainingSeconds !== null && remainingSeconds <= durationSeconds) {
           seenBuffIds.add(id);
           expiringBuffs.push({
@@ -868,12 +1286,20 @@ export function buildSmartRestSummary(
     if (tb.durationKind === "permanent") continue;
 
     let remainingSeconds: number | null = null;
+    let isConcExpiring = false;
     if (tb.durationKind === "concentration") {
       if (typeof tb.maxDurationSeconds === "number" && Number.isFinite(tb.maxDurationSeconds)) {
         const elapsed = typeof tb.startedAtSeconds === "number"
           ? Math.max(0, currentWorldTimeSeconds - tb.startedAtSeconds)
           : 0;
         remainingSeconds = Math.max(0, tb.maxDurationSeconds - elapsed);
+      }
+      if (isFullRest) {
+        // Sleep breaks concentration even for open-ended concentration buffs (CRB p. 206)
+        isConcExpiring = true;
+        if (remainingSeconds === null || remainingSeconds > durationSeconds) {
+          remainingSeconds = 0;
+        }
       }
     }
     else if (typeof tb.expiresAtSeconds === "number" && Number.isFinite(tb.expiresAtSeconds)) {
@@ -883,13 +1309,14 @@ export function buildSmartRestSummary(
       remainingSeconds = Math.max(0, tb.totalDurationSeconds);
     }
 
-    if (remainingSeconds !== null && remainingSeconds <= durationSeconds) {
+    if ((remainingSeconds !== null && remainingSeconds <= durationSeconds) || isConcExpiring) {
       seenBuffIds.add(id);
+      const rem = remainingSeconds ?? 0;
       expiringBuffs.push({
         id,
         name: String(tb.name ?? id),
-        remainingSeconds,
-        shortLabel: formatShortDurationLabel(remainingSeconds),
+        remainingSeconds: rem,
+        shortLabel: isConcExpiring && rem === 0 ? "C" : formatShortDurationLabel(rem),
         source: "timed-buff",
       });
     }
@@ -903,6 +1330,17 @@ export function buildSmartRestSummary(
   const hasDirtyDailyUses = totalExpendedSpells > 0 || depletedDailyItems.length > 0;
 
   const nonRecoverableNotes: string[] = [];
+  if (nonLiving) {
+    nonRecoverableNotes.push("Non-living creatures (Undead/Construct) do not naturally heal HP or ability damage on rest.");
+  }
+  if (!isFullRest) {
+    nonRecoverableNotes.push("Rests under 8 hours heal only ordinary nonlethal damage (no lethal HP, ability damage, or daily uses).");
+  }
+  if (!isFullRest && burnInfo.burnPoints > 0) {
+    nonRecoverableNotes.push(
+      `Kineticist Burn (${burnInfo.burnPoints} burn / ${effectiveBurnNonlethal} nonlethal) only clears after a full 8-hour rest.`,
+    );
+  }
   if (abilityDrainKeys.length > 0) {
     nonRecoverableNotes.push(`Ability drain (${abilityDrainKeys.join(", ")}) does not recover on rest.`);
   }
@@ -915,9 +1353,24 @@ export function buildSmartRestSummary(
   );
   const currentSnapshot = snapshotPreparedSpells(actorSnapshot);
 
+  const recommendedRestoreHealth = nonLiving
+    ? false
+    : (isFullRest
+      ? (hasDirtyHealth || burnInfo.burnPoints > 0)
+      : ordinaryNonlethal > 0);
+  const recommendedRestoreDailyUses = isFullRest && hasDirtyDailyUses;
+
   return {
     hours,
     durationSeconds,
+    isFullRest,
+    isNonLiving: nonLiving,
+    kineticistBurn: {
+      burnPoints: burnInfo.burnPoints,
+      burnNonlethal: effectiveBurnNonlethal,
+      ordinaryNonlethal,
+      clearsOnThisRest: isFullRest && burnInfo.burnPoints > 0,
+    },
     dirtyResources: {
       missingHp,
       currentHp,
@@ -937,8 +1390,8 @@ export function buildSmartRestSummary(
     expiringBuffs,
     nonRecoverableNotes,
     recommendedOptions: {
-      restoreHealth: hasDirtyHealth,
-      restoreDailyUses: hasDirtyDailyUses,
+      restoreHealth: recommendedRestoreHealth,
+      restoreDailyUses: recommendedRestoreDailyUses,
       hours,
     },
     savedPreparationsCount: savedSnapshot?.entries.length ?? 0,

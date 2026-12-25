@@ -377,7 +377,7 @@ describe("Audit Remediation Systemic Regressions", () => {
 
   it("supports Carnivorous Crystal 7d8 -> 16d8 Strong Jaw, Vigilante class, and zero double racial bonus on imported actors", () => {
     expect(POLYMORPH_FORM_CATALOG["cave-druid-ooze-carnivorous-crystal"]!.rule.naturalAttacks![0]!.dice).toBe("7d8");
-    expect(POLYMORPH_FORM_CATALOG["cave-druid-ooze-black-pudding"]).toBeDefined();
+    expect(POLYMORPH_FORM_CATALOG["cave-druid-ooze-gelatinous-cube"]).toBeDefined();
     expect(POLYMORPH_FORM_CATALOG["cave-druid-ooze-ochre-jelly"]).toBeDefined();
     expect(stepDamageDie("7d8", 4)).toBe("16d8");
 

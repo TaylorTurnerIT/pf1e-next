@@ -35,6 +35,36 @@ const SIZE_INDEX: Readonly<Record<SizeKey, number>> = Object.freeze({
   col: 8,
 });
 
+/**
+ * CRB p. 212 pre-polymorph ability score adjustments to Medium before applying polymorph
+ * spell bonuses (Small and Medium creatures receive no pre-polymorph adjustment).
+ */
+export interface PrePolymorphSizeAdjustment {
+  readonly str: number;
+  readonly dex: number;
+  readonly con: number;
+}
+
+export const PRE_POLYMORPH_SIZE_ADJUSTMENTS: Readonly<Record<SizeKey, PrePolymorphSizeAdjustment>> = Object.freeze({
+  fine: Object.freeze({ str: 10, dex: -8, con: 0 }),
+  dim: Object.freeze({ str: 8, dex: -6, con: 0 }),
+  tiny: Object.freeze({ str: 4, dex: -4, con: 0 }),
+  sm: Object.freeze({ str: 0, dex: 0, con: 0 }),
+  med: Object.freeze({ str: 0, dex: 0, con: 0 }),
+  lg: Object.freeze({ str: -4, dex: 2, con: -2 }),
+  huge: Object.freeze({ str: -8, dex: 4, con: -4 }),
+  grg: Object.freeze({ str: -12, dex: 4, con: -6 }),
+  col: Object.freeze({ str: -16, dex: 4, con: -8 }),
+});
+
+/**
+ * Returns CRB p. 212 pre-polymorph base-size adjustments (Fine..Tiny or Large..Colossal -> Medium).
+ * Small and Medium base sizes return zero adjustments.
+ */
+export function getPrePolymorphSizeAdjustment(baseSize: SizeKey): PrePolymorphSizeAdjustment {
+  return PRE_POLYMORPH_SIZE_ADJUSTMENTS[baseSize] ?? PRE_POLYMORPH_SIZE_ADJUSTMENTS.med;
+}
+
 const PHYSICAL_ARMOR_BONUS_TYPES = new Set<string>([
   "armor",
   "armorEnhancement",
@@ -158,6 +188,7 @@ export interface PolymorphEvaluationResult {
   readonly suppressedForms: readonly PolymorphFormRule[];
   readonly baseSize: SizeKey;
   readonly effectiveSize: SizeKey;
+  readonly prePolymorphAbilityAdjustment: PrePolymorphSizeAdjustment;
   readonly polymorphSizeSteps: number;
   readonly effectiveActualSizeSteps: number;
   readonly effectiveWeaponSizeSteps: number;
@@ -220,15 +251,28 @@ export function resolveSizeIncreaseSteps(input: {
   };
 }
 
-function itemHasWildEnchant(item: EquippedGearItem): boolean {
-  if (item.hasWildEnchant) {
+const WILD_ENCHANT_NAME_RE = /(?:^(?:\+\d+\s+)?wild\s+|\(\s*wild\s*\)|\+\d+\s+(?:[a-z-]+\s+)*wild\s+(?:armor|shield|plate|full\s+plate|half-plate|breastplate|hide|leather|studded|chain|scale|banded|splint|buckler|dragonhide|mithral|darkwood|wooden|steel)\b)/i;
+
+/**
+ * Checks whether an equipped armor/shield item carries the PF1e `Wild` armor/shield
+ * enchantment (CRB p. 463), avoiding false positives on names like "Armor of the Wild"
+ * or "Wildwood Breastplate".
+ */
+export function itemHasWildEnchant(item: EquippedGearItem): boolean {
+  if (item.hasWildEnchant === true) {
+    return true;
+  }
+  if (item.hasWildEnchant === false) {
+    return false;
+  }
+  if ((item.specialAbilities ?? []).some((sa) => sa.trim().toLowerCase() === "wild")) {
     return true;
   }
   const lowerName = item.name.trim().toLowerCase();
-  if (/\bwild\b/.test(lowerName)) {
-    return true;
+  if (/\bof\s+(?:the\s+)?wild\b/i.test(lowerName)) {
+    return false;
   }
-  return (item.specialAbilities ?? []).some((sa) => sa.trim().toLowerCase() === "wild");
+  return WILD_ENCHANT_NAME_RE.test(lowerName);
 }
 
 function selectActivePolymorphForm(
@@ -267,6 +311,8 @@ export function evaluatePolymorphState(input: {
   readonly forms: readonly PolymorphFormRule[];
   readonly gear: readonly EquippedGearItem[];
   readonly sizeEffects?: readonly ActiveSizeEffect[];
+  /** Explicit activation source: `Wild` armor applies strictly to `"wild-shape"`, never general polymorph `"spell"` (CRB p. 463). */
+  readonly activationSource?: "wild-shape" | "spell";
 }): PolymorphEvaluationResult {
   const { active: activeForm, suppressed: suppressedForms } = selectActivePolymorphForm(input.forms);
   const polymorphActive = activeForm !== null;
@@ -347,7 +393,12 @@ export function evaluatePolymorphState(input: {
     meldedItemIds.add(item.id);
 
     if (item.slot === "armor" || item.slot === "shield") {
-      const respectsWild = activeForm.respectsWildArmorEnchant !== false;
+      // CRB p. 463: `Wild` armor enchantment applies strictly during Wild Shape, not general polymorph spells.
+      const respectsWild = input.activationSource === "spell"
+        ? false
+        : (input.activationSource === "wild-shape"
+          ? activeForm.respectsWildArmorEnchant !== false
+          : (activeForm.respectsWildArmorEnchant ?? (activeForm.subschoolTag === "wild-shape")));
       if (respectsWild && itemHasWildEnchant(item)) {
         // PF1e Wild armor enchantment (CRB p. 463; FeatSchedule.lean:215):
         // preserves armor/enhancement bonus AND retains ACP, ASF, and speed penalties while melded.
@@ -548,6 +599,9 @@ export function evaluatePolymorphState(input: {
     suppressedForms,
     baseSize: input.baseSize,
     effectiveSize,
+    prePolymorphAbilityAdjustment: polymorphActive
+      ? getPrePolymorphSizeAdjustment(input.baseSize)
+      : PRE_POLYMORPH_SIZE_ADJUSTMENTS.med,
     polymorphSizeSteps,
     effectiveActualSizeSteps,
     effectiveWeaponSizeSteps: sizeStackRes.effectiveSteps,
@@ -667,6 +721,8 @@ export function filterBonusEntriesForPolymorph(
 export class PolymorphEngine {
   static sizeStepsBetween = sizeStepsBetween;
   static shiftSize = shiftSize;
+  static getPrePolymorphSizeAdjustment = getPrePolymorphSizeAdjustment;
+  static itemHasWildEnchant = itemHasWildEnchant;
   static resolveSizeIncreaseSteps = resolveSizeIncreaseSteps;
   static evaluate = evaluatePolymorphState;
   static filterModifiers = filterBonusEntriesForPolymorph;
@@ -676,6 +732,7 @@ export class PolymorphEngine {
     readonly forms: readonly PolymorphFormRule[];
     readonly gear: readonly EquippedGearItem[];
     readonly sizeEffects?: readonly ActiveSizeEffect[];
+    readonly activationSource?: "wild-shape" | "spell";
   }): PolymorphEvaluationResult {
     return evaluatePolymorphState(input);
   }

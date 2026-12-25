@@ -373,7 +373,8 @@ describe("Stage 3 #10 & #12 — Smart Rest, AoE Aiming & GM Illusion Launcher", 
       };
 
       const summary = buildSmartRestSummary(actor, { hours: 8, currentWorldTimeSeconds: 1_000 });
-      expect(summary.expiringBuffs.map((b) => b.id)).toEqual(["b-short", "tb-exp", "b-exact"]);
+      // Sleep during 8h rest breaks concentration (tb-conc) in addition to time-elapsed buffs (CRB p. 206)
+      expect(summary.expiringBuffs.map((b) => b.id)).toEqual(["tb-conc", "b-short", "tb-exp", "b-exact"]);
     });
 
     it("snapshots and restores Keep Yesterday's Preparations strictly within slot caps without clobbering", () => {
@@ -535,8 +536,8 @@ describe("Stage 3 #10 & #12 — Smart Rest, AoE Aiming & GM Illusion Launcher", 
       };
 
       const summary = buildSmartRestSummary(v14Actor);
-      // 1 used slot on wizard level 1 + 1 expended prepared Grease = 2
-      expect(summary.dirtyResources.totalExpendedSpells).toBe(2);
+      // 1 cast of prepared Grease is deduplicated against wizard level 1 slots.used=1 (never double-counted!)
+      expect(summary.dirtyResources.totalExpendedSpells).toBe(1);
 
       // Snapshot skips spontaneous known spell AND unlimited cantrip
       const snap = snapshotPreparedSpells(v14Actor, { nowMs: 200 });

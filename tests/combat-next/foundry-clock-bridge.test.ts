@@ -198,14 +198,15 @@ describe("Foundry Clock Bridge — RE-020 Off-Scene Expiry, Caster-Turn Timing &
     });
     const gameObj = { user: { isActiveGM: true }, actors: [troll], scenes: [], time: { worldTime: 12 } };
 
-    // Turn 1 after fire damage: regeneration suppressed -> HP stays 30, suppression clears!
+    // Turn 1 after fire damage: regeneration suppressed through the entire suppressed round (Bestiary p. 303) -> HP stays 30, flag remains active!
     const turn1 = await processActorCombatTurnStart(troll, { combat: { round: 2 }, ChatMessageClass: ChatMessage, gameObj, canvasObj: null });
     expect(troll.system.attributes.hp.value).toBe(30);
-    expect(troll.flags["pf1-next"].regenSuppressed).toBeUndefined();
+    expect(troll.flags["pf1-next"].regenSuppressed?.turnsRemaining).toBe(1);
     expect(turn1.events.some((e: any) => e.kind === "regeneration-suppressed")).toBe(true);
 
-    // Turn 2: regeneration resumes -> heals +5 HP to 35!
+    // Turn 2 (Round 3): suppression clears cleanly and regeneration resumes -> heals +5 HP to 35!
     const turn2 = await processActorCombatTurnStart(troll, { combat: { round: 3 }, ChatMessageClass: ChatMessage, gameObj, canvasObj: null });
+    expect(troll.flags["pf1-next"].regenSuppressed).toBeUndefined();
     expect(troll.system.attributes.hp.value).toBe(35);
     expect(turn2.events.some((e: any) => e.kind === "regeneration-tick" && e.amountHealed === 5)).toBe(true);
   });

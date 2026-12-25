@@ -450,7 +450,7 @@ describe("Stage 3 #9 — Live Polymorph & Wild Shape Manager UI", () => {
     expect(preview!.original_book_verified).toBe(false);
     // Special qualities deduplicated against Movement & Senses and formatted via humanizeSlug
     const sq = (preview as unknown as { specialQualities: string[] }).specialQualities;
-    expect(sq).toEqual(["Pounce", "Grab", "Rake"]);
+    expect(sq).toEqual(["Pounce", "Grab"]);
     expect(sq).not.toContain("low-light-vision");
     expect(sq).not.toContain("Low-Light Vision");
     expect(sq).not.toContain("Scent");
@@ -660,11 +660,16 @@ describe("Stage 3 #9 — Live Polymorph & Wild Shape Manager UI", () => {
     const snapAfterStrongJaw = actor.getFlag(POLYMORPH_FLAG_SCOPE, POLYMORPH_FLAG_KEY) as PolymorphSnapshot;
     expect(snapAfterStrongJaw.activeFormId).toBe("beast-shape-2-tiger");
 
-    // Reverting restores base size AND re-enables the suppressed Enlarge Person buff
+    // Reverting Dire Tiger re-enables the suppressed manager-applied Enlarge Person AND re-applies Large size (never orphaned at Medium!)
     const rev = await revertLivePolymorphForm(actor, { runtime });
     expect(rev.reverted).toBe(true);
-    expect(actor.system.traits.size).toBe("med");
+    expect(actor.system.traits.size).toBe("lg");
     expect(actor.items.find((i) => i.id === enlargeId)?.system?.active).toBe(true);
+
+    // Second revert cleanly removes Enlarge Person and restores base Medium size
+    const rev2 = await revertLivePolymorphForm(actor, { runtime });
+    expect(rev2.reverted).toBe(true);
+    expect(actor.system.traits.size).toBe("med");
   });
 
   it("PM-3: attaches PolymorphForm rule in flags['pf1-next'].rules, handles numeric sizes, and rolls back mid-flight failures", async () => {

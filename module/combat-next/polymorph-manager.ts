@@ -12,8 +12,13 @@
  *   (`effectiveDruidLevel = druidLevel - 2`, unlocked at L6, no Plant forms).
  * - Single-Polymorph Law (switching directly between forms supersedes the prior
  *   form while preserving the original base character snapshot).
- * - Exact CRB p. 211 gear melding (suppresses physical armor/shield & activated
- *   items while preserving continuous wondrous items and `Wild` armor AC with no ACP).
+ * - Exact CRB p. 211-212 gear melding (suppresses physical armor/shield & activated
+ *   items while preserving continuous wondrous items, and retains `Wild` armor AC
+ *   along with ACP, ASF, and speed penalties strictly during Wild Shape per CRB p. 463).
+ * - Replaces base-form biological senses and racial/base natural armor while polymorphed,
+ *   applies CRB p. 212 pre-polymorph base-size ability adjustments for creatures smaller
+ *   than Small or larger than Medium, and tracks spellcasting restrictions (`Natural Spell`
+ *   / `Eschew Materials` exemptions per CRB pp. 123, 131, 212).
  * - Suppresses non-polymorph actual size spells (`Enlarge Person` / `Reduce Person`)
  *   while polymorphed so size bonuses never double-stack.
  * - Synthesizes natural attack routines with exact PF1e primary/secondary/single-attack
@@ -28,8 +33,10 @@ import {
   type BonusLedgerEntry,
 } from "../engine/bonus-ledger";
 import {
+  PRE_POLYMORPH_SIZE_ADJUSTMENTS,
   evaluatePolymorphState,
   filterBonusEntriesForPolymorph,
+  getPrePolymorphSizeAdjustment,
   type ActiveSizeEffect,
   type EquippedGearItem,
   type PolymorphEvaluationResult,
@@ -151,11 +158,12 @@ export const POLYMORPH_FORM_CATALOG: Readonly<Record<string, PolymorphCatalogEnt
       senses: { lowLightVision: true, scent: 30 },
       reachFt: 5,
       naturalAttacks: [
-        { name: "Bite", dice: "1d6", damageTypes: ["bludgeoning", "piercing", "slashing"], primary: true, count: 1, limbId: "jaws", traits: ["trip"] },
+        // Beast Shape I does NOT grant Trip (requires Beast Shape II, CRB pp. 247-248)
+        { name: "Bite", dice: "1d6", damageTypes: ["bludgeoning", "piercing", "slashing"], primary: true, count: 1, limbId: "jaws" },
       ],
       specialQualities: ["low-light-vision", "scent"],
       meldGearPolicy: "meld-all-non-constant",
-      respectsWildArmorEnchant: true,
+      respectsWildArmorEnchant: false,
       suppressNonPolymorphSizeSpells: true,
     },
   }),
@@ -184,7 +192,7 @@ export const POLYMORPH_FORM_CATALOG: Readonly<Record<string, PolymorphCatalogEnt
       ],
       specialQualities: ["low-light-vision"],
       meldGearPolicy: "meld-all-non-constant",
-      respectsWildArmorEnchant: true,
+      respectsWildArmorEnchant: false,
       suppressNonPolymorphSizeSpells: true,
     },
   }),
@@ -211,11 +219,12 @@ export const POLYMORPH_FORM_CATALOG: Readonly<Record<string, PolymorphCatalogEnt
       reachFt: 5,
       naturalAttacks: [
         { name: "Bite", dice: "2d6", damageTypes: ["bludgeoning", "piercing", "slashing"], primary: true, count: 1, limbId: "jaws", traits: ["grab"] },
-        { name: "Claw", dice: "1d8", damageTypes: ["bludgeoning", "slashing"], primary: true, count: 2, limbId: "foreclaws", traits: ["grab"] },
+        // Bestiary 1 Dire Tiger has 2d4 claws; Beast Shape II does NOT grant Rake (requires Beast Shape III, CRB p. 248)
+        { name: "Claw", dice: "2d4", damageTypes: ["bludgeoning", "slashing"], primary: true, count: 2, limbId: "foreclaws", traits: ["grab"] },
       ],
-      specialQualities: ["low-light-vision", "scent", "pounce", "grab", "rake"],
+      specialQualities: ["low-light-vision", "scent", "pounce", "grab"],
       meldGearPolicy: "meld-all-non-constant",
-      respectsWildArmorEnchant: true,
+      respectsWildArmorEnchant: false,
       suppressNonPolymorphSizeSpells: true,
     },
   }),
@@ -246,7 +255,7 @@ export const POLYMORPH_FORM_CATALOG: Readonly<Record<string, PolymorphCatalogEnt
       ],
       specialQualities: ["low-light-vision"],
       meldGearPolicy: "meld-all-non-constant",
-      respectsWildArmorEnchant: true,
+      respectsWildArmorEnchant: false,
       suppressNonPolymorphSizeSpells: true,
     },
   }),
@@ -268,22 +277,24 @@ export const POLYMORPH_FORM_CATALOG: Readonly<Record<string, PolymorphCatalogEnt
         dex: { value: -4, bonusType: "size" },
       },
       naturalArmorBonus: 6,
-      speeds: { land: 40, swim: 30 },
-      senses: { lowLightVision: true, scent: 30 },
+      // Bestiary 2 Behemoth Hippopotamus: land 50 ft., no swim speed, no scent, no hold-breath under Beast Shape III
+      speeds: { land: 50 },
+      senses: { lowLightVision: true },
       reachFt: 15,
       naturalAttacks: [
         { name: "Bite", dice: "4d8", damageTypes: ["bludgeoning", "piercing", "slashing"], primary: true, count: 1, limbId: "jaws", traits: ["grab"] },
       ],
-      specialQualities: ["low-light-vision", "scent", "trample", "hold-breath"],
+      specialQualities: ["low-light-vision", "trample", "grab"],
       meldGearPolicy: "meld-all-non-constant",
-      respectsWildArmorEnchant: true,
+      respectsWildArmorEnchant: false,
       suppressNonPolymorphSizeSpells: true,
     },
   }),
 
-  "beast-shape-4-hydra": makeFormEntry({
-    id: "beast-shape-4-hydra",
-    name: "Five-Headed Hydra (Beast Shape IV)",
+  // Replaces non-RAW Huge Hydra (illegal for Beast Shape IV, which caps Magical Beasts at Large, CRB p. 248)
+  "beast-shape-4-chimera": makeFormEntry({
+    id: "beast-shape-4-chimera",
+    name: "Chimera (Beast Shape IV)",
     spellFamily: "beast-shape-4",
     spellLevel: 6,
     creatureCategory: "magical-beast",
@@ -291,7 +302,7 @@ export const POLYMORPH_FORM_CATALOG: Readonly<Record<string, PolymorphCatalogEnt
     citation: CRB(248),
     rule: {
       subschoolTag: "beast-shape",
-      formName: "Five-Headed Hydra (Beast Shape IV)",
+      formName: "Chimera (Beast Shape IV)",
       targetSize: "lg",
       abilityBonuses: {
         str: { value: 6, bonusType: "size" },
@@ -299,15 +310,19 @@ export const POLYMORPH_FORM_CATALOG: Readonly<Record<string, PolymorphCatalogEnt
         con: { value: 2, bonusType: "size" },
       },
       naturalArmorBonus: 6,
-      speeds: { land: 20, swim: 20 },
+      speeds: { land: 30, fly: 50 },
+      flyManeuverability: "poor",
       senses: { darkvision: 60, lowLightVision: true, scent: 30 },
-      reachFt: 10,
+      reachFt: 5,
       naturalAttacks: [
-        { name: "Bite", dice: "1d8", damageTypes: ["bludgeoning", "piercing", "slashing"], primary: true, count: 5, limbId: "heads" },
+        { name: "Bite (Dragon)", dice: "2d6", damageTypes: ["bludgeoning", "piercing", "slashing"], primary: true, count: 1, limbId: "dragon-head" },
+        { name: "Bite (Lion)", dice: "1d8", damageTypes: ["bludgeoning", "piercing", "slashing"], primary: true, count: 1, limbId: "lion-head" },
+        { name: "Gore", dice: "1d8", damageTypes: ["piercing"], primary: true, count: 1, limbId: "goat-head" },
+        { name: "Claw", dice: "1d6", damageTypes: ["bludgeoning", "slashing"], primary: true, count: 2, limbId: "foreclaws" },
       ],
-      specialQualities: ["darkvision-60", "low-light-vision", "scent", "pounce"],
+      specialQualities: ["darkvision-60", "low-light-vision", "scent"],
       meldGearPolicy: "meld-all-non-constant",
-      respectsWildArmorEnchant: true,
+      respectsWildArmorEnchant: false,
       suppressNonPolymorphSizeSpells: true,
     },
   }),
@@ -326,45 +341,50 @@ export const POLYMORPH_FORM_CATALOG: Readonly<Record<string, PolymorphCatalogEnt
       formName: "Carnivorous Crystal (Cave Druid Wild Shape)",
       targetSize: "med",
       abilityBonuses: { str: { value: 4, bonusType: "size" } },
-      naturalArmorBonus: 4,
-      speeds: { land: 20, climb: 20 },
+      // APG p. 98: Cave Druid ooze form grants NO natural armor bonus
+      naturalArmorBonus: 0,
+      // Bestiary 3 Carnivorous Crystal: speed 10 ft., climb 10 ft., slam 7d8 piercing/slashing (no supernatural subsonic hum)
+      speeds: { land: 10, climb: 10 },
       senses: { blindsense: 30 },
       reachFt: 5,
       naturalAttacks: [
-        { name: "Slam", dice: "7d8", damageTypes: ["bludgeoning", "piercing"], primary: true, count: 1, limbId: "pseudopod" },
+        { name: "Slam", dice: "7d8", damageTypes: ["piercing", "slashing"], primary: true, count: 1, limbId: "pseudopod" },
       ],
-      specialQualities: ["blindsense-30", "ooze-form", "subsonic-hum"],
+      specialQualities: ["blindsense-30", "ooze-form", "immune-poison", "immune-sneak-attack", "immune-critical"],
       meldGearPolicy: "meld-all-non-constant",
       respectsWildArmorEnchant: true,
       suppressNonPolymorphSizeSpells: true,
     },
   }),
 
-  "cave-druid-ooze-black-pudding": makeFormEntry({
-    id: "cave-druid-ooze-black-pudding",
-    name: "Black Pudding (Cave Druid Wild Shape)",
-    spellFamily: "beast-shape-3",
-    spellLevel: 5,
+  // Replaces non-RAW Huge Black Pudding (illegal for Cave Druid L12 Tiny/Large ooze, APG p. 98)
+  "cave-druid-ooze-gelatinous-cube": makeFormEntry({
+    id: "cave-druid-ooze-gelatinous-cube",
+    name: "Gelatinous Cube (Cave Druid Wild Shape)",
+    spellFamily: "beast-shape-4",
+    spellLevel: 6,
     creatureCategory: "ooze",
     wildShapeMinEffectiveLevel: null,
     caveDruidMinLevel: 12,
     citation: createRuleCitation("Advanced Player's Guide", { page: 98 }),
     rule: {
       subschoolTag: "wild-shape",
-      formName: "Black Pudding (Cave Druid Wild Shape)",
+      formName: "Gelatinous Cube (Cave Druid Wild Shape)",
       targetSize: "lg",
+      // APG p. 98 L12: as Beast Shape IV Large Magical Beast (+6 Str, -2 Dex, +2 Con) with 0 natural armor
       abilityBonuses: {
-        str: { value: 4, bonusType: "size" },
+        str: { value: 6, bonusType: "size" },
         dex: { value: -2, bonusType: "size" },
+        con: { value: 2, bonusType: "size" },
       },
-      naturalArmorBonus: 4,
-      speeds: { land: 20, climb: 20 },
-      senses: { blindsense: 30 },
-      reachFt: 10,
+      naturalArmorBonus: 0,
+      speeds: { land: 15 },
+      senses: { blindsense: 60 },
+      reachFt: 5,
       naturalAttacks: [
-        { name: "Slam", dice: "2d6", damageTypes: ["bludgeoning"], primary: true, count: 1, limbId: "pseudopod", traits: ["grab", "constrict"] },
+        { name: "Slam", dice: "1d6", damageTypes: ["bludgeoning"], primary: true, count: 1, limbId: "pseudopod" },
       ],
-      specialQualities: ["blindsense-30", "ooze-form", "grab", "constrict"],
+      specialQualities: ["blindsense-60", "ooze-form", "immune-poison", "immune-sneak-attack", "immune-critical"],
       meldGearPolicy: "meld-all-non-constant",
       respectsWildArmorEnchant: true,
       suppressNonPolymorphSizeSpells: true,
@@ -374,8 +394,8 @@ export const POLYMORPH_FORM_CATALOG: Readonly<Record<string, PolymorphCatalogEnt
   "cave-druid-ooze-ochre-jelly": makeFormEntry({
     id: "cave-druid-ooze-ochre-jelly",
     name: "Ochre Jelly (Cave Druid Wild Shape)",
-    spellFamily: "beast-shape-3",
-    spellLevel: 5,
+    spellFamily: "beast-shape-4",
+    spellLevel: 6,
     creatureCategory: "ooze",
     wildShapeMinEffectiveLevel: null,
     caveDruidMinLevel: 12,
@@ -384,18 +404,20 @@ export const POLYMORPH_FORM_CATALOG: Readonly<Record<string, PolymorphCatalogEnt
       subschoolTag: "wild-shape",
       formName: "Ochre Jelly (Cave Druid Wild Shape)",
       targetSize: "lg",
+      // APG p. 98 L12: as Beast Shape IV Large Magical Beast (+6 Str, -2 Dex, +2 Con), 0 NA, blindsense 60, Bestiary reach 5 ft.
       abilityBonuses: {
-        str: { value: 4, bonusType: "size" },
+        str: { value: 6, bonusType: "size" },
         dex: { value: -2, bonusType: "size" },
+        con: { value: 2, bonusType: "size" },
       },
-      naturalArmorBonus: 4,
+      naturalArmorBonus: 0,
       speeds: { land: 10, climb: 10 },
-      senses: { blindsense: 30 },
-      reachFt: 10,
+      senses: { blindsense: 60 },
+      reachFt: 5,
       naturalAttacks: [
         { name: "Slam", dice: "2d4", damageTypes: ["bludgeoning"], primary: true, count: 1, limbId: "pseudopod", traits: ["grab", "constrict"] },
       ],
-      specialQualities: ["blindsense-30", "ooze-form", "grab", "constrict"],
+      specialQualities: ["blindsense-60", "ooze-form", "grab", "constrict", "immune-poison", "immune-sneak-attack", "immune-critical"],
       meldGearPolicy: "meld-all-non-constant",
       respectsWildArmorEnchant: true,
       suppressNonPolymorphSizeSpells: true,
@@ -426,7 +448,7 @@ export const POLYMORPH_FORM_CATALOG: Readonly<Record<string, PolymorphCatalogEnt
       ],
       specialQualities: ["darkvision-60", "whirlwind"],
       meldGearPolicy: "meld-all-non-constant",
-      respectsWildArmorEnchant: true,
+      respectsWildArmorEnchant: false,
       suppressNonPolymorphSizeSpells: true,
     },
   }),
@@ -453,7 +475,7 @@ export const POLYMORPH_FORM_CATALOG: Readonly<Record<string, PolymorphCatalogEnt
       ],
       specialQualities: ["darkvision-60", "earth-glide"],
       meldGearPolicy: "meld-all-non-constant",
-      respectsWildArmorEnchant: true,
+      respectsWildArmorEnchant: false,
       suppressNonPolymorphSizeSpells: true,
     },
   }),
@@ -484,7 +506,7 @@ export const POLYMORPH_FORM_CATALOG: Readonly<Record<string, PolymorphCatalogEnt
       ],
       specialQualities: ["darkvision-60", "whirlwind", "immune-bleed", "immune-critical", "immune-sneak-attack"],
       meldGearPolicy: "meld-all-non-constant",
-      respectsWildArmorEnchant: true,
+      respectsWildArmorEnchant: false,
       suppressNonPolymorphSizeSpells: true,
     },
   }),
@@ -513,9 +535,10 @@ export const POLYMORPH_FORM_CATALOG: Readonly<Record<string, PolymorphCatalogEnt
       naturalAttacks: [
         { name: "Slam", dice: "2d8", damageTypes: ["bludgeoning"], primary: true, count: 2, limbId: "fists" },
       ],
-      specialQualities: ["darkvision-60", "earth-glide", "immune-bleed", "immune-critical", "immune-sneak-attack"],
+      // CRB p. 277: Elemental Body IV grants DR 5/—
+      specialQualities: ["darkvision-60", "earth-glide", "dr-5-untyped", "immune-bleed", "immune-critical", "immune-sneak-attack"],
       meldGearPolicy: "meld-all-non-constant",
-      respectsWildArmorEnchant: true,
+      respectsWildArmorEnchant: false,
       suppressNonPolymorphSizeSpells: true,
     },
   }),
@@ -540,16 +563,17 @@ export const POLYMORPH_FORM_CATALOG: Readonly<Record<string, PolymorphCatalogEnt
       naturalArmorBonus: 4,
       speeds: { land: 40, fly: 60, swim: 60 },
       flyManeuverability: "poor",
-      senses: { darkvision: 60, blindsense: 30 },
+      // CRB p. 286: Form of the Dragon I grants darkvision 60 ft. (blindsense requires FotD III)
+      senses: { darkvision: 60 },
       reachFt: 5,
       naturalAttacks: [
         { name: "Bite", dice: "1d8", damageTypes: ["bludgeoning", "piercing", "slashing"], primary: true, count: 1, limbId: "jaws" },
         { name: "Claw", dice: "1d6", damageTypes: ["bludgeoning", "slashing"], primary: true, count: 2, limbId: "foreclaws" },
         { name: "Wing", dice: "1d4", damageTypes: ["bludgeoning"], primary: false, count: 2, limbId: "wings" },
       ],
-      specialQualities: ["breath-weapon-6d8-fire", "resist-fire-20", "darkvision-60", "blindsense-30"],
+      specialQualities: ["breath-weapon-6d8-fire", "resist-fire-20", "vulnerability-cold", "darkvision-60"],
       meldGearPolicy: "meld-all-non-constant",
-      respectsWildArmorEnchant: true,
+      respectsWildArmorEnchant: false,
       suppressNonPolymorphSizeSpells: true,
     },
   }),
@@ -573,7 +597,8 @@ export const POLYMORPH_FORM_CATALOG: Readonly<Record<string, PolymorphCatalogEnt
       naturalArmorBonus: 6,
       speeds: { land: 40, fly: 90 },
       flyManeuverability: "poor",
-      senses: { darkvision: 60, blindsense: 30 },
+      // CRB p. 286: Form of the Dragon II grants darkvision 60 ft. (no blindsense) and resist 30 (not immunity)
+      senses: { darkvision: 60 },
       reachFt: 10,
       naturalAttacks: [
         { name: "Bite", dice: "2d6", damageTypes: ["bludgeoning", "piercing", "slashing"], primary: true, count: 1, limbId: "jaws" },
@@ -581,9 +606,9 @@ export const POLYMORPH_FORM_CATALOG: Readonly<Record<string, PolymorphCatalogEnt
         { name: "Wing", dice: "1d6", damageTypes: ["bludgeoning"], primary: false, count: 2, limbId: "wings" },
         { name: "Tail Slap", dice: "1d8", damageTypes: ["bludgeoning"], primary: false, count: 1, limbId: "tail" },
       ],
-      specialQualities: ["breath-weapon-8d8-fire", "immune-fire", "vulnerability-cold", "dr-5-magic"],
+      specialQualities: ["breath-weapon-8d8-fire", "resist-fire-30", "vulnerability-cold", "dr-5-magic", "darkvision-60"],
       meldGearPolicy: "meld-all-non-constant",
-      respectsWildArmorEnchant: true,
+      respectsWildArmorEnchant: false,
       suppressNonPolymorphSizeSpells: true,
     },
   }),
@@ -607,7 +632,8 @@ export const POLYMORPH_FORM_CATALOG: Readonly<Record<string, PolymorphCatalogEnt
       naturalArmorBonus: 8,
       speeds: { land: 40, fly: 120, swim: 60 },
       flyManeuverability: "poor",
-      senses: { darkvision: 60, blindsense: 30 },
+      // CRB p. 286: Form of the Dragon III grants darkvision 120 ft. and blindsense 60 ft.
+      senses: { darkvision: 120, blindsense: 60 },
       reachFt: 15,
       naturalAttacks: [
         { name: "Bite", dice: "2d8", damageTypes: ["bludgeoning", "piercing", "slashing"], primary: true, count: 1, limbId: "jaws" },
@@ -615,17 +641,18 @@ export const POLYMORPH_FORM_CATALOG: Readonly<Record<string, PolymorphCatalogEnt
         { name: "Wing", dice: "1d8", damageTypes: ["bludgeoning"], primary: false, count: 2, limbId: "wings" },
         { name: "Tail Slap", dice: "2d6", damageTypes: ["bludgeoning"], primary: false, count: 1, limbId: "tail" },
       ],
-      specialQualities: ["breath-weapon-12d8-fire", "immune-fire", "vulnerability-cold", "dr-10-magic", "frightful-presence"],
+      specialQualities: ["breath-weapon-12d8-fire", "immune-fire", "vulnerability-cold", "dr-10-magic", "frightful-presence", "darkvision-120", "blindsense-60"],
       meldGearPolicy: "meld-all-non-constant",
-      respectsWildArmorEnchant: true,
+      respectsWildArmorEnchant: false,
       suppressNonPolymorphSizeSpells: true,
     },
   }),
 
   /* -------------------------- Plant Shape I-III -------------------------- */
-  "plant-shape-1-assassin-vine": makeFormEntry({
-    id: "plant-shape-1-assassin-vine",
-    name: "Medium Plant (Plant Shape I)",
+  // Replaces non-RAW Large Assassin Vine (illegal for Plant Shape I, which caps at Small/Medium, CRB p. 321)
+  "plant-shape-1-yellow-musk-creeper": makeFormEntry({
+    id: "plant-shape-1-yellow-musk-creeper",
+    name: "Yellow Musk Creeper (Plant Shape I)",
     spellFamily: "plant-shape-1",
     spellLevel: 5,
     creatureCategory: "plant",
@@ -633,22 +660,23 @@ export const POLYMORPH_FORM_CATALOG: Readonly<Record<string, PolymorphCatalogEnt
     citation: CRB(321),
     rule: {
       subschoolTag: "plant-shape",
-      formName: "Medium Plant (Plant Shape I)",
+      formName: "Yellow Musk Creeper (Plant Shape I)",
       targetSize: "med",
       abilityBonuses: {
         str: { value: 2, bonusType: "size" },
         con: { value: 2, bonusType: "size" },
       },
       naturalArmorBonus: 2,
-      speeds: { land: 20 },
+      // Bestiary 1 Yellow Musk Creeper: Medium plant, speed 5 ft., tendril 1d4, no energy resistance under Plant Shape I
+      speeds: { land: 5 },
       senses: { lowLightVision: true },
       reachFt: 5,
       naturalAttacks: [
-        { name: "Slam", dice: "1d8", damageTypes: ["bludgeoning"], primary: true, count: 1, limbId: "vine", traits: ["grab"] },
+        { name: "Tendril", dice: "1d4", damageTypes: ["bludgeoning"], primary: true, count: 1, limbId: "tendril" },
       ],
-      specialQualities: ["low-light-vision", "grab", "resist-20"],
+      specialQualities: ["low-light-vision"],
       meldGearPolicy: "meld-all-non-constant",
-      respectsWildArmorEnchant: true,
+      respectsWildArmorEnchant: false,
       suppressNonPolymorphSizeSpells: true,
     },
   }),
@@ -676,9 +704,10 @@ export const POLYMORPH_FORM_CATALOG: Readonly<Record<string, PolymorphCatalogEnt
       naturalAttacks: [
         { name: "Slam", dice: "2d6", damageTypes: ["bludgeoning"], primary: true, count: 2, limbId: "vines", traits: ["grab", "constrict"] },
       ],
-      specialQualities: ["darkvision-60", "low-light-vision", "grab", "constrict"],
+      // CRB p. 321 Plant Shape II grants resist 20 electricity (capped from immunity) and resist 10 fire
+      specialQualities: ["darkvision-60", "low-light-vision", "grab", "constrict", "resist-electricity-20", "resist-fire-10"],
       meldGearPolicy: "meld-all-non-constant",
-      respectsWildArmorEnchant: true,
+      respectsWildArmorEnchant: false,
       suppressNonPolymorphSizeSpells: true,
     },
   }),
@@ -702,14 +731,15 @@ export const POLYMORPH_FORM_CATALOG: Readonly<Record<string, PolymorphCatalogEnt
       },
       naturalArmorBonus: 6,
       speeds: { land: 30 },
-      senses: { darkvision: 60, lowLightVision: true },
+      // Bestiary 1 Treant: low-light vision only (no darkvision), full DR 10/slashing, vulnerability to fire
+      senses: { lowLightVision: true },
       reachFt: 15,
       naturalAttacks: [
         { name: "Slam", dice: "2d6", damageTypes: ["bludgeoning"], primary: true, count: 2, limbId: "branches" },
       ],
-      specialQualities: ["darkvision-60", "low-light-vision", "dr-5-slashing", "trample"],
+      specialQualities: ["low-light-vision", "dr-10-slashing", "trample", "vulnerability-fire"],
       meldGearPolicy: "meld-all-non-constant",
-      respectsWildArmorEnchant: true,
+      respectsWildArmorEnchant: false,
       suppressNonPolymorphSizeSpells: true,
     },
   }),
@@ -739,10 +769,11 @@ export const POLYMORPH_FORM_CATALOG: Readonly<Record<string, PolymorphCatalogEnt
       naturalAttacks: [
         { name: "Slam", dice: "1d8", damageTypes: ["bludgeoning"], primary: true, count: 2, limbId: "fists" },
       ],
-      specialQualities: ["low-light-vision", "resist-fire-20", "rock-throwing"],
+      // CRB p. 290 Giant Form I: rock catching + rock throwing + resist fire 20 + vulnerability to cold
+      specialQualities: ["low-light-vision", "resist-fire-20", "vulnerability-cold", "rock-catching", "rock-throwing"],
       // Humanoid polymorph resizes worn gear instead of melding (CRB p. 212)
       meldGearPolicy: "resize-keep-worn",
-      respectsWildArmorEnchant: true,
+      respectsWildArmorEnchant: false,
       suppressNonPolymorphSizeSpells: true,
     },
   }),
@@ -765,15 +796,16 @@ export const POLYMORPH_FORM_CATALOG: Readonly<Record<string, PolymorphCatalogEnt
         con: { value: 6, bonusType: "size" },
       },
       naturalArmorBonus: 6,
-      speeds: { land: 50, swim: 40 },
+      // CRB p. 290 Giant Form II grants +10 ft. enhancement bonus to speed (Storm Giant 50/40 -> 60/50); Storm Giants lack rock throwing
+      speeds: { land: 60, swim: 50 },
       senses: { lowLightVision: true },
       reachFt: 15,
       naturalAttacks: [
         { name: "Slam", dice: "2d6", damageTypes: ["bludgeoning"], primary: true, count: 2, limbId: "fists" },
       ],
-      specialQualities: ["low-light-vision", "immune-electricity", "rock-throwing"],
+      specialQualities: ["low-light-vision", "immune-electricity", "speed-enhancement-10"],
       meldGearPolicy: "resize-keep-worn",
-      respectsWildArmorEnchant: true,
+      respectsWildArmorEnchant: false,
       suppressNonPolymorphSizeSpells: true,
     },
   }),
@@ -1029,6 +1061,113 @@ export function checkWildShapeEligibility(
 /*  Actor State, Natural Attack Synthesis & 1-Click Apply / Revert            */
 /* -------------------------------------------------------------------------- */
 
+export interface PolymorphSpellcastingRestrictions {
+  readonly canSpeak: boolean;
+  readonly canPerformSomatic: boolean;
+  readonly canAccessMaterialComponents: boolean;
+  readonly canBypassInexpensiveMaterials: boolean;
+  readonly verbalRestricted: boolean;
+  readonly somaticRestricted: boolean;
+  readonly materialRestricted: boolean;
+  readonly exemptionsApplied: readonly ("natural-spell" | "eschew-materials")[];
+  readonly summary: string;
+}
+
+/**
+ * Evaluates CRB pp. 123, 131, 212 spellcasting component restrictions while polymorphed:
+ * - Animals, Magical Beasts, Plants, Oozes, Vermin lack speech and somatic hands (unless Natural Spell in Wild Shape).
+ * - Dragons and Elementals can speak and perform somatic gestures, though melded gear blocks material/focus components.
+ * - Humanoid/Giant forms (`resize-keep-worn`) keep speech, hands, and gear access.
+ * - `Natural Spell` waives verbal, somatic, and material/focus restrictions strictly during Wild Shape (CRB p. 131).
+ * - `Eschew Materials` waives inexpensive (`<= 1 gp`) material components even when gear is melded (CRB p. 123).
+ */
+export function evaluatePolymorphSpellcastingRestrictions(
+  formOrEntry: PolymorphCatalogEntry | PolymorphFormRule | null,
+  options: {
+    readonly isWildShape?: boolean;
+    readonly hasNaturalSpell?: boolean;
+    readonly hasEschewMaterials?: boolean;
+  } = {},
+): PolymorphSpellcastingRestrictions {
+  if (!formOrEntry) {
+    return {
+      canSpeak: true,
+      canPerformSomatic: true,
+      canAccessMaterialComponents: true,
+      canBypassInexpensiveMaterials: Boolean(options.hasEschewMaterials),
+      verbalRestricted: false,
+      somaticRestricted: false,
+      materialRestricted: false,
+      exemptionsApplied: options.hasEschewMaterials ? ["eschew-materials"] : [],
+      summary: "Normal spellcasting",
+    };
+  }
+
+  const isEntry = "rule" in formOrEntry;
+  const rule: PolymorphFormRule = isEntry ? formOrEntry.rule : formOrEntry;
+  const category: WildShapeCreatureCategory | "humanoid" = isEntry
+    ? formOrEntry.creatureCategory
+    : (rule.subschoolTag === "giant-form"
+      ? "giant"
+      : (rule.subschoolTag === "form-of-the-dragon"
+        ? "dragon"
+        : (rule.subschoolTag === "elemental-body"
+          ? "elemental"
+          : (rule.subschoolTag === "plant-shape"
+            ? "plant"
+            : (rule.subschoolTag === "alter-self" ? "humanoid" : "animal")))));
+
+  const keepsGear = rule.meldGearPolicy === "resize-keep-worn" || rule.meldGearPolicy === "keep-all";
+  let canSpeak = keepsGear || category === "giant" || category === "humanoid" || category === "dragon" || category === "elemental";
+  let canPerformSomatic = keepsGear || category === "giant" || category === "humanoid" || category === "dragon" || category === "elemental";
+  let canAccessMaterialComponents = keepsGear;
+
+  const exemptionsApplied: Array<"natural-spell" | "eschew-materials"> = [];
+  const naturalSpellApplies = Boolean(options.isWildShape && options.hasNaturalSpell);
+  if (naturalSpellApplies) {
+    canSpeak = true;
+    canPerformSomatic = true;
+    canAccessMaterialComponents = true;
+    exemptionsApplied.push("natural-spell");
+  }
+
+  const canBypassInexpensiveMaterials = Boolean(canAccessMaterialComponents || options.hasEschewMaterials);
+  if (options.hasEschewMaterials) {
+    exemptionsApplied.push("eschew-materials");
+  }
+
+  const verbalRestricted = !canSpeak;
+  const somaticRestricted = !canPerformSomatic;
+  const materialRestricted = !canAccessMaterialComponents;
+
+  let summary: string;
+  if (!verbalRestricted && !somaticRestricted && !materialRestricted) {
+    summary = naturalSpellApplies
+      ? "Unrestricted (Natural Spell active in Wild Shape)"
+      : "Unrestricted (speech, somatic, and gear retained)";
+  } else {
+    const blocked: string[] = [];
+    if (verbalRestricted) blocked.push("Verbal");
+    if (somaticRestricted) blocked.push("Somatic");
+    if (materialRestricted) {
+      blocked.push(options.hasEschewMaterials ? "Costly Material/Focus" : "Material/Focus");
+    }
+    summary = `Restricted: ${blocked.join(", ")}`;
+  }
+
+  return {
+    canSpeak,
+    canPerformSomatic,
+    canAccessMaterialComponents,
+    canBypassInexpensiveMaterials,
+    verbalRestricted,
+    somaticRestricted,
+    materialRestricted,
+    exemptionsApplied,
+    summary,
+  };
+}
+
 export interface PolymorphActorBaseline {
   readonly actorId: string;
   readonly name: string;
@@ -1038,7 +1177,12 @@ export interface PolymorphActorBaseline {
   readonly naturalArmorBase?: number;
   readonly reachFt?: number;
   readonly speeds?: Readonly<Partial<Record<"land" | "fly" | "swim" | "climb" | "burrow", number>>>;
+  /** Original-form biological senses (replaced during polymorph per CRB p. 212). */
   readonly senses?: Readonly<Record<string, number | boolean>>;
+  /** Class/magic senses (e.g. See Invisibility, True Seeing) retained across polymorph forms. */
+  readonly retainedSenses?: Readonly<Record<string, number | boolean>>;
+  readonly hasNaturalSpell?: boolean;
+  readonly hasEschewMaterials?: boolean;
   readonly gear: readonly EquippedGearItem[];
   readonly bonusEntries?: readonly BonusLedgerEntry[];
   readonly sizeEffects?: readonly ActiveSizeEffect[];
@@ -1061,6 +1205,7 @@ export interface ManagedPolymorphState {
   /** Immutable baseline snapshot captured before the first polymorph (never overwritten on form swap). */
   readonly originalSnapshot: PolymorphActorBaseline;
   readonly polymorphActive: boolean;
+  readonly activationSource: "wild-shape" | "spell" | null;
   readonly activeForm: PolymorphFormRule | null;
   readonly activeFormId: string | null;
   readonly suppressedForms: readonly PolymorphFormRule[];
@@ -1074,6 +1219,7 @@ export interface ManagedPolymorphState {
   readonly acBonusTotal: number;
   readonly saveBonuses: Readonly<{ fort: number; ref: number; will: number }>;
   readonly naturalAttacks: readonly SynthesizedNaturalAttack[];
+  readonly spellcastingRestrictions: PolymorphSpellcastingRestrictions;
   readonly evaluation: PolymorphEvaluationResult;
   readonly activeBonusEntries: readonly BonusLedgerEntry[];
   readonly suppressedBonusEntries: readonly {
@@ -1097,6 +1243,9 @@ function cloneBaseline(baseline: PolymorphActorBaseline): PolymorphActorBaseline
     ...(baseline.reachFt !== undefined ? { reachFt: baseline.reachFt } : {}),
     ...(baseline.speeds !== undefined ? { speeds: { ...baseline.speeds } } : {}),
     ...(baseline.senses !== undefined ? { senses: { ...baseline.senses } } : {}),
+    ...(baseline.retainedSenses !== undefined ? { retainedSenses: { ...baseline.retainedSenses } } : {}),
+    ...(baseline.hasNaturalSpell !== undefined ? { hasNaturalSpell: baseline.hasNaturalSpell } : {}),
+    ...(baseline.hasEschewMaterials !== undefined ? { hasEschewMaterials: baseline.hasEschewMaterials } : {}),
     gear: baseline.gear.map((g) => ({
       ...g,
       ...(g.specialAbilities ? { specialAbilities: [...g.specialAbilities] } : {}),
@@ -1160,12 +1309,15 @@ function evaluateManagedState(
   baseline: PolymorphActorBaseline,
   forms: readonly PolymorphFormRule[],
   activeFormId: string | null,
+  activationSource: "wild-shape" | "spell" | null = null,
 ): ManagedPolymorphState {
+  const effectiveSource: "wild-shape" | "spell" | undefined = activationSource ?? undefined;
   const evaluation = evaluatePolymorphState({
     baseSize: baseline.baseSize,
     forms,
     gear: baseline.gear,
     sizeEffects: baseline.sizeEffects ?? [],
+    ...(effectiveSource ? { activationSource: effectiveSource } : {}),
   });
 
   const activeForm = evaluation.activeForm;
@@ -1198,15 +1350,32 @@ function evaluateManagedState(
     }
   }
 
-  // Add polymorph form ability bonuses & natural armor bonus
+  // CRB p. 212: Polymorph natural armor REPLACES base/racial natural armor (does not stack).
+  // When NOT polymorphed, include baseline.naturalArmorBase cleanly.
+  if (!activeForm && baseline.naturalArmorBase && baseline.naturalArmorBase > 0) {
+    combinedEntries.push({
+      target: "ac",
+      value: baseline.naturalArmorBase,
+      bonusType: "naturalArmor",
+      sourceTag: "base:natural-armor",
+      sourceLabel: "Base Natural Armor",
+    });
+  }
+
+  // Add polymorph form ability bonuses (combined with CRB p. 212 pre-polymorph base-size shift) & natural armor bonus
+  const preSizeAdj = activeForm
+    ? getPrePolymorphSizeAdjustment(baseline.baseSize)
+    : PRE_POLYMORPH_SIZE_ADJUSTMENTS.med;
   if (activeForm) {
     const polyTag = activeForm.sourceTag ?? `polymorph:${activeForm.formName}`;
     for (const abl of ABILITY_KEYS) {
-      const bonus = activeForm.abilityBonuses[abl];
-      if (!bonus || bonus.value === 0) continue;
+      const formBonus = activeForm.abilityBonuses[abl]?.value ?? 0;
+      const preAdj = abl === "str" ? preSizeAdj.str : (abl === "dex" ? preSizeAdj.dex : (abl === "con" ? preSizeAdj.con : 0));
+      const netDelta = preAdj + formBonus;
+      if (netDelta === 0) continue;
       combinedEntries.push({
         target: abl,
-        value: bonus.value,
+        value: netDelta,
         bonusType: "size",
         sourceTag: polyTag,
         sourceLabel: activeForm.formName,
@@ -1245,18 +1414,38 @@ function evaluateManagedState(
     ? { ...activeForm.speeds }
     : { ...(baseline.speeds ?? { land: 30 }) };
 
-  const senses: Record<string, number | boolean> = {
-    ...(baseline.senses ?? {}),
-    ...(activeForm?.senses ?? {}),
-  };
+  // CRB p. 212: Lose base-form biological senses (e.g. Dwarf darkvision) while polymorphed;
+  // retain class/magic senses (`baseline.retainedSenses`) and add the new form's senses.
+  const senses: Record<string, number | boolean> = activeForm
+    ? {
+        ...(baseline.retainedSenses ?? {}),
+        ...(activeForm.senses ?? {}),
+      }
+    : {
+        ...(baseline.senses ?? {}),
+        ...(baseline.retainedSenses ?? {}),
+      };
 
   const naturalAttacks = activeForm
     ? synthesizeNaturalAttacks(activeForm, baseline.bab, abilityMods.str, sizeModifiers.acAndAttack)
     : [];
 
+  const catalogEntryForRestrictions = activeFormId ? POLYMORPH_FORM_CATALOG[activeFormId] ?? activeForm : activeForm;
+  const isWildShapeActive = evaluation.polymorphActive
+    && (activationSource === "wild-shape" || activeForm?.subschoolTag === "wild-shape");
+  const spellcastingRestrictions = evaluatePolymorphSpellcastingRestrictions(
+    evaluation.polymorphActive ? catalogEntryForRestrictions : null,
+    {
+      isWildShape: isWildShapeActive,
+      hasNaturalSpell: baseline.hasNaturalSpell,
+      hasEschewMaterials: baseline.hasEschewMaterials,
+    },
+  );
+
   return {
     originalSnapshot: baseline,
     polymorphActive: evaluation.polymorphActive,
+    activationSource: evaluation.polymorphActive ? (activationSource ?? (isWildShapeActive ? "wild-shape" : "spell")) : null,
     activeForm,
     activeFormId: evaluation.polymorphActive ? activeFormId : null,
     suppressedForms: evaluation.suppressedForms,
@@ -1274,6 +1463,7 @@ function evaluateManagedState(
       will: ledger.total("will"),
     },
     naturalAttacks,
+    spellcastingRestrictions,
     evaluation,
     activeBonusEntries: filtered.activeEntries,
     suppressedBonusEntries: filtered.suppressedEntries,
@@ -1313,7 +1503,7 @@ export function applySizeSpell(
   };
 
   const forms = state.activeForm ? [state.activeForm] : [];
-  return evaluateManagedState(nextBaseline, forms, state.activeFormId);
+  return evaluateManagedState(nextBaseline, forms, state.activeFormId, state.activationSource);
 }
 
 export interface ApplyPolymorphOptions {
@@ -1322,6 +1512,8 @@ export interface ApplyPolymorphOptions {
     readonly druidLevel: number;
     readonly archetype?: "standard" | "cave-druid" | string;
   };
+  /** Explicit activation mode (`"wild-shape"` vs `"spell"`). Wild armor & Natural Spell apply strictly in Wild Shape. */
+  readonly activationSource?: "wild-shape" | "spell";
 }
 
 export interface ApplyPolymorphResult {
@@ -1385,12 +1577,19 @@ export function applyPolymorphForm(
     }
   }
 
+  const activationSource: "wild-shape" | "spell" = options.activationSource
+    ?? (options.wildShape || formRule.subschoolTag === "wild-shape" ? "wild-shape" : "spell");
+
+  const effectiveFormRule: PolymorphFormRule = activationSource === "wild-shape"
+    ? { ...formRule, respectsWildArmorEnchant: true }
+    : { ...formRule, respectsWildArmorEnchant: false };
+
   // Single-Polymorph Law: pass prior form + incoming form (later index wins; prior is recorded as suppressed)
   const forms: PolymorphFormRule[] = currentState.activeForm
-    ? [currentState.activeForm, formRule]
-    : [formRule];
+    ? [currentState.activeForm, effectiveFormRule]
+    : [effectiveFormRule];
 
-  const nextState = evaluateManagedState(currentState.originalSnapshot, forms, formId);
+  const nextState = evaluateManagedState(currentState.originalSnapshot, forms, formId, activationSource);
   return {
     applied: true,
     state: nextState,

@@ -10,6 +10,7 @@ import {
   type DamageDiceRule,
   type RollContext,
   type RulesetVariant,
+  type SizeKey,
 } from "../../engine/types";
 import {
   evaluateNumericValue,
@@ -30,7 +31,7 @@ import {
   type RuleValidationResult,
 } from "./base";
 
-const DIE_SIZES = new Set<string>(["d3", "d4", "d6", "d8", "d10", "d12"]);
+const DIE_SIZES = new Set<string>(["d2", "d3", "d4", "d6", "d8", "d10", "d12"]);
 const DAMAGE_CATEGORIES = new Set<string>([
   "weapon-base",
   "precision",
@@ -40,10 +41,23 @@ const DAMAGE_CATEGORIES = new Set<string>([
   "vital-strike",
 ]);
 const SIZE_STEP_KINDS = new Set<string>(["actual", "effective"]);
-const BASE_DIE_REGEX = /^\d+d\d+$/;
+const BASE_DIE_REGEX = /^(?:\d+d\d+|d\d+|1)$/;
 
-/** Standard PF1e weapon damage die progression ladder (Paizo Size FAQ). */
+const SIZE_INDEX: Readonly<Record<SizeKey, number>> = Object.freeze({
+  fine: 0,
+  dim: 1,
+  tiny: 2,
+  sm: 3,
+  med: 4,
+  lg: 5,
+  huge: 6,
+  grg: 7,
+  col: 8,
+});
+
+/** Standard PF1e weapon damage die progression ladder (CRB Table 6-5 & Paizo May 2015 Size FAQ). */
 export const PF1_DAMAGE_DIE_LADDER: readonly string[] = Object.freeze([
+  "1",
   "1d2",
   "1d3",
   "1d4",
@@ -65,6 +79,11 @@ export const PF1_DAMAGE_DIE_LADDER: readonly string[] = Object.freeze([
   "16d6",
   "16d8",
 ]);
+
+const LADDER_INDEX_1D6 = 4; // "1d6"
+const LADDER_INDEX_1D8 = 5; // "1d8"
+const LADDER_INDEX_1D10 = 6; // "1d10"
+const LADDER_INDEX_2D6 = 7; // "2d6"
 
 export const SCHEMA_METADATA: RuleElementSchemaMetadata<"DamageDice"> = Object.freeze({
   key: "DamageDice",
@@ -88,7 +107,7 @@ export function validateRuleElement(source: unknown): RuleValidationResult<Damag
   }
   if (source.dieSize !== undefined && source.dieSize !== null) {
     if (typeof source.dieSize !== "string" || !DIE_SIZES.has(source.dieSize)) {
-      errors.push('dieSize must be "d3", "d4", "d6", "d8", "d10", "d12", or null');
+      errors.push('dieSize must be "d2", "d3", "d4", "d6", "d8", "d10", "d12", or null');
     }
   }
   if (!isNonEmptyString(source.damageType)) {
@@ -115,6 +134,12 @@ export function validateRuleElement(source: unknown): RuleValidationResult<Damag
         || !SIZE_STEP_KINDS.has(source.sizeStepDelta.kind)
       ) {
         errors.push('sizeStepDelta.kind must be "actual" or "effective"');
+      }
+      if (
+        source.sizeStepDelta.isPolymorphSource !== undefined
+        && typeof source.sizeStepDelta.isPolymorphSource !== "boolean"
+      ) {
+        errors.push("sizeStepDelta.isPolymorphSource must be a boolean");
       }
     }
   }
@@ -172,23 +197,181 @@ export interface DamageDiceResolution {
   readonly ambiguities: readonly { readonly tiedOverrides: readonly string[]; readonly tier: SpecificityTier }[];
 }
 
-export function stepDamageDie(baseDie: string, steps: number): string {
-  if (steps === 0) return baseDie;
-  const idx = PF1_DAMAGE_DIE_LADDER.indexOf(baseDie);
-  if (idx === -1) {
-    // Paizo Size-Increase FAQ support for non-chart monster dice such as Carnivorous Crystal `7d8`:
-    // 7d8 -> +1 step (8d8) -> +2 steps / +1 size (12d8) -> +3/+4 steps / +2 sizes Strong Jaw (16d8).
-    if (baseDie === "7d8") {
-      if (steps <= -2) return "4d8";
-      if (steps === -1) return "6d8";
-      if (steps === 1) return "8d8";
-      if (steps === 2) return "12d8";
-      return "16d8";
-    }
-    return baseDie;
+function normalizeDamageDieExpression(raw: string): string {
+  const trimmed = String(raw ?? "").trim().toLowerCase();
+  if (/^d\d+$/.test(trimmed)) return `1${trimmed}`;
+  return trimmed;
+}
+
+function parseDieParts(die: string): { count: number; sides: number } | null {
+  const m = /^(\d+)d(\d+)$/.exec(die);
+  if (!m) return null;
+  const count = Number(m[1]);
+  const sides = Number(m[2]);
+  if (!Number.isInteger(count) || !Number.isInteger(sides) || count <= 0 || sides <= 0) return null;
+  return { count, sides };
+}
+
+function clampLadderIndex(idx: number): number {
+  return Math.min(PF1_DAMAGE_DIE_LADDER.length - 1, Math.max(0, idx));
+}
+
+function stepSingleChartOffset(die: string, chartSteps: number): string {
+  const norm = normalizeDamageDieExpression(die);
+  if (chartSteps === 0) return norm;
+
+  const directIdx = PF1_DAMAGE_DIE_LADDER.indexOf(norm);
+  if (directIdx !== -1) {
+    return PF1_DAMAGE_DIE_LADDER[clampLadderIndex(directIdx + chartSteps)]!;
   }
-  const targetIdx = Math.min(PF1_DAMAGE_DIE_LADDER.length - 1, Math.max(0, idx + steps));
-  return PF1_DAMAGE_DIE_LADDER[targetIdx]!;
+
+  const parts = parseDieParts(norm);
+  if (!parts) return norm;
+  const { count, sides } = parts;
+
+  // Paizo May 2015 Size FAQ non-ladder conversions:
+  // - 1d12 -> 2d6; general Nd12 -> (2N)d6
+  if (sides === 12) {
+    return stepSingleChartOffset(`${count * 2}d6`, chartSteps);
+  }
+
+  // - 2d4 -> 1d8; even Nd4 -> (N/2)d8; odd 3d4 -> 2d6; general odd Nd4 -> nearest d6/d8 equivalent
+  if (sides === 4 && count >= 2) {
+    if (count % 2 === 0) {
+      return stepSingleChartOffset(`${count / 2}d8`, chartSteps);
+    }
+    if (count === 3) {
+      return stepSingleChartOffset("2d6", chartSteps);
+    }
+    const equivSixes = Math.max(2, Math.round((count * 2.5) / 3.5));
+    return stepSingleChartOffset(`${equivSixes}d6`, chartSteps);
+  }
+
+  // - 2d10 -> scale 1d10 on chart and multiply die count by N (FAQ: 2d10 up +2 -> 4d8, down -1 -> 2d8, down -2 -> 2d6)
+  if (sides === 10 && count >= 2) {
+    const baseStepped = PF1_DAMAGE_DIE_LADDER[clampLadderIndex(LADDER_INDEX_1D10 + chartSteps)]!;
+    const steppedParts = parseDieParts(baseStepped);
+    if (steppedParts) {
+      return `${steppedParts.count * count}d${steppedParts.sides}`;
+    }
+    return baseStepped;
+  }
+
+  // - Non-ladder Nd6 / Nd8 (e.g. Carnivorous Crystal 7d8, 5d6, 5d8, 7d6):
+  //   bracket between adjacent same-die entries on the progression ladder.
+  if (sides === 6 || sides === 8) {
+    const sameDieIndices: Array<{ idx: number; count: number }> = [];
+    for (let i = 0; i < PF1_DAMAGE_DIE_LADDER.length; i += 1) {
+      const p = parseDieParts(PF1_DAMAGE_DIE_LADDER[i]!);
+      if (p && p.sides === sides) {
+        sameDieIndices.push({ idx: i, count: p.count });
+      }
+    }
+    let lowerIdx = sameDieIndices[0]!.idx;
+    let upperIdx = sameDieIndices[sameDieIndices.length - 1]!.idx;
+    for (let i = 0; i < sameDieIndices.length - 1; i += 1) {
+      const lo = sameDieIndices[i]!;
+      const hi = sameDieIndices[i + 1]!;
+      if (count > lo.count && count < hi.count) {
+        lowerIdx = lo.idx;
+        upperIdx = hi.idx;
+        break;
+      }
+    }
+    if (count > sameDieIndices[sameDieIndices.length - 1]!.count) {
+      // Scale beyond 16d6 / 16d8 conservatively: every 2 chart steps doubles or halves
+      const factor = chartSteps > 0 ? Math.pow(2, Math.floor((chartSteps + 1) / 2)) : 1 / Math.pow(2, Math.floor((Math.abs(chartSteps) + 1) / 2));
+      return `${Math.max(1, Math.round(count * factor))}d${sides}`;
+    }
+    if (chartSteps > 0) {
+      // +1 reaches upper bracket (e.g. 7d8 -> 8d8), +2 skips to next same-die tier (7d8 -> 12d8), +3/+4 -> 16d8
+      if (chartSteps === 1) return PF1_DAMAGE_DIE_LADDER[upperIdx]!;
+      if (chartSteps === 2) return PF1_DAMAGE_DIE_LADDER[clampLadderIndex(upperIdx + 2)]!;
+      return PF1_DAMAGE_DIE_LADDER[clampLadderIndex(upperIdx + 4)]!;
+    }
+    const downSteps = Math.abs(chartSteps);
+    if (downSteps === 1) return PF1_DAMAGE_DIE_LADDER[lowerIdx]!;
+    return PF1_DAMAGE_DIE_LADDER[clampLadderIndex(lowerIdx - (downSteps - 1) * 2)]!;
+  }
+
+  return norm;
+}
+
+function effectiveLadderIndexForThreshold(die: string): number {
+  const norm = normalizeDamageDieExpression(die);
+  const directIdx = PF1_DAMAGE_DIE_LADDER.indexOf(norm);
+  if (directIdx !== -1) return directIdx;
+  if (norm === "1d12") return LADDER_INDEX_2D6;
+  if (norm === "2d4") return LADDER_INDEX_1D8;
+  const parts = parseDieParts(norm);
+  if (!parts) return LADDER_INDEX_1D8;
+  const avg = parts.count * (parts.sides + 1) / 2;
+  if (avg <= 3.5) return LADDER_INDEX_1D6;
+  if (avg <= 4.5) return LADDER_INDEX_1D8;
+  return LADDER_INDEX_2D6;
+}
+
+/**
+ * Raw chart-step advancement on `PF1_DAMAGE_DIE_LADDER` (preserving bare `"d2"`,
+ * `"1"` floor, and FAQ conversions for `1d12`, `2d4`, `2d10`, `7d8`, etc.).
+ */
+export function stepDamageDie(baseDie: string, steps: number): string {
+  const norm = normalizeDamageDieExpression(baseDie);
+  if (steps === 0) return norm;
+  return stepSingleChartOffset(norm, Math.trunc(steps));
+}
+
+/**
+ * Exact Paizo CRB Table 6-5 & May 2015 Size Changes FAQ (`#v5748eaic9t3f`) weapon damage
+ * die scaling by **size categories** (not raw chart steps).
+ *
+ * - Increasing by 1 size category advances **2 chart steps**, UNLESS current size is `<= Small`
+ *   OR current damage die is `<= 1d6`, in which case it advances **1 chart step**.
+ * - Decreasing by 1 size category drops **2 chart steps**, UNLESS current size is `<= Medium`
+ *   OR current damage die is `<= 1d8`, in which case it drops **1 chart step**.
+ * - Converts non-ladder dice (`1d12 -> 2d6`, `2d4 -> 1d8`, `2d10 -> 4d8/2d8/2d6`, `7d8 -> 12d8/16d8`,
+ *   bare `"d2" -> "1d2"`).
+ * - Optional APG p. 247 `Strong Jaw` cap: for Gargantuan or Colossal creatures, doubles natural
+ *   attack damage dice when `options.isStrongJaw === true`.
+ */
+export function scaleDamageDieBySize(
+  baseDie: string,
+  initialSize: SizeKey = "med",
+  sizeDelta = 0,
+  options: { readonly isStrongJaw?: boolean } = {},
+): string {
+  const norm = normalizeDamageDieExpression(baseDie);
+  const delta = Math.trunc(sizeDelta);
+  if (delta === 0) return norm;
+
+  // APG p. 247: Strong Jaw on Gargantuan or Colossal creatures doubles natural attack damage dice
+  if (options.isStrongJaw && delta > 0 && (initialSize === "grg" || initialSize === "col")) {
+    const parts = parseDieParts(norm);
+    if (parts) return `${parts.count * 2}d${parts.sides}`;
+    if (norm === "1") return "2";
+    return norm;
+  }
+
+  const dir = delta > 0 ? 1 : -1;
+  let currentDie = norm;
+  let currentSizeIdx = SIZE_INDEX[initialSize] ?? SIZE_INDEX.med;
+
+  for (let i = 0; i < Math.abs(delta); i += 1) {
+    const thresholdIdx = effectiveLadderIndexForThreshold(currentDie);
+    if (dir > 0) {
+      // Increasing: 1 chart step if current size <= Small OR current die <= 1d6; else 2 chart steps
+      const chartSteps = (currentSizeIdx <= SIZE_INDEX.sm || thresholdIdx <= LADDER_INDEX_1D6) ? 1 : 2;
+      currentDie = stepSingleChartOffset(currentDie, chartSteps);
+      currentSizeIdx = Math.min(SIZE_INDEX.col, currentSizeIdx + 1);
+    } else {
+      // Decreasing: 1 chart step if current size <= Medium OR current die <= 1d8; else 2 chart steps
+      const chartSteps = (currentSizeIdx <= SIZE_INDEX.med || thresholdIdx <= LADDER_INDEX_1D8) ? -1 : -2;
+      currentDie = stepSingleChartOffset(currentDie, chartSteps);
+      currentSizeIdx = Math.max(SIZE_INDEX.fine, currentSizeIdx - 1);
+    }
+  }
+
+  return currentDie;
 }
 
 export function evaluateDamageDice(
@@ -224,9 +407,13 @@ export function evaluateDamageDice(
 
     if (rule.sizeStepDelta) {
       const { steps, kind } = rule.sizeStepDelta;
+      const isPolymorphSource = Boolean(
+        (rule.sizeStepDelta as { isPolymorphSource?: boolean }).isPolymorphSource,
+      );
       if (kind === "actual") {
-        // Under Polymorph, non-polymorph actual size spells are suppressed (CombatRules.lean:119-142).
-        if (!polymorphActive) {
+        // Under Polymorph, non-polymorph actual size spells are suppressed (CombatRules.lean:119-142),
+        // while polymorph-sourced actual size shifts (e.g. Giant Form / Alter Self) still apply.
+        if (!polymorphActive || isPolymorphSource) {
           if (steps > maxActualPositive) maxActualPositive = steps;
           if (steps < minActualNegative) minActualNegative = steps;
         }

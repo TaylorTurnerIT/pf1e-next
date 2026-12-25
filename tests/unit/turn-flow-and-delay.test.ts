@@ -92,7 +92,15 @@ describe("Anticipatory UX Phase 2 — PF1e RAW Delay vs. GM AFK Hold Turn", () =
     expect(delayed.kind).toBe("delay");
     expect(delayed.deferredTurnStart).toBe(false);
 
-    const plan = computeActFromDelayPlan(baseSnapshot, "c-valeros", "after");
+    const delayedSnapshot: CombatTrackerSnapshot = {
+      ...baseSnapshot,
+      combatants: [
+        { ...baseSnapshot.combatants[0]!, turnPark: delayed },
+        baseSnapshot.combatants[1]!,
+        baseSnapshot.combatants[2]!,
+      ],
+    };
+    const plan = computeActFromDelayPlan(delayedSnapshot, "c-valeros", "after");
     expect(plan).not.toBeNull();
     expect(plan?.newInitiative).toBe(13.99);
     expect(plan?.logMessage).toContain("Valeros acts from Delay");
