@@ -7,6 +7,7 @@
       class="pf1-next-turn-strip__btn is-{{tone}}"
       data-action="turnStripPrompt"
       data-prompt-kind="{{kind}}"
+      {{#if (eq kind "stabilize")}}data-tt-ref="turn:stabilize"{{else if (eq kind "bleed")}}data-tt-ref="turn:bleed"{{else if (eq kind "burning-extinguish")}}data-tt-ref="turn:burning"{{else if (eq kind "fast-healing")}}data-tt-ref="turn:fast-healing"{{else if (eq kind "regeneration")}}data-tt-ref="turn:regeneration"{{else if (eq kind "concentration")}}data-tt-ref="turn:concentration"{{/if}}
       {{#if amount}}data-amount="{{amount}}"{{/if}}
       {{#if formula}}data-formula="{{formula}}"{{/if}}
       {{#if effectId}}data-effect-id="{{effectId}}"{{/if}}>
@@ -14,7 +15,7 @@
       {{#if detail}}<small class="pf1-next-turn-strip__detail">{{detail}}</small>{{/if}}
     </button>
     {{else}}
-    <span class="pf1-next-turn-strip__note is-{{tone}}">
+    <span class="pf1-next-turn-strip__note is-{{tone}}"{{#if (eq kind "regeneration-suppressed")}} data-tt-ref="turn:regeneration" tabindex="0"{{else if (eq kind "regeneration")}} data-tt-ref="turn:regeneration" tabindex="0"{{else if (eq kind "stabilize")}} data-tt-ref="turn:stabilize" tabindex="0"{{else if (eq kind "bleed")}} data-tt-ref="turn:bleed" tabindex="0"{{else if (eq kind "burning-extinguish")}} data-tt-ref="turn:burning" tabindex="0"{{else if (eq kind "fast-healing")}} data-tt-ref="turn:fast-healing" tabindex="0"{{else if (eq kind "concentration")}} data-tt-ref="turn:concentration" tabindex="0"{{/if}}>
       <span>{{label}}</span>
       {{#if detail}}<small class="pf1-next-turn-strip__detail">{{detail}}</small>{{/if}}
     </span>

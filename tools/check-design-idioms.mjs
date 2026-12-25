@@ -769,14 +769,19 @@ export function runDesignIdiomChecks(rootDir = process.cwd()) {
       );
     }
     for (const match of css.matchAll(/\bopacity\s*:\s*([^;}{]+)/gi)) {
-      const value = match[1].trim();
-      const num = Number(value);
-      if (!Number.isNaN(num) && num < 1) {
+      const rawValue = match[1].trim();
+      const cleaned = rawValue.replace(/\s*!important\s*$/i, "").trim();
+      const pctMatch = cleaned.match(/^(-?(?:\d+(?:\.\d+)?|\.\d+))%$/);
+      const num = pctMatch ? Number(pctMatch[1]) / 100 : Number(cleaned);
+      // Allow opacity: 0 ONLY in css/next/tooltips.css for hidden tooltip fade-in endpoints;
+      // keep all other CSS files strict (opacity < 1 rejected) and ban fractional/negative values everywhere.
+      const allowZero = rel === "css/next/tooltips.css";
+      if (!Number.isNaN(num) && (num < 0 || (num === 0 && !allowZero) || (num > 0 && num < 1))) {
         addViolation(
           "banned-idiom",
           rel,
           lineOf(css, match.index ?? 0),
-          `Forbidden opacity < 1 ("opacity: ${value}")`,
+          `Forbidden opacity < 1 ("opacity: ${rawValue}")`,
         );
       }
     }
@@ -883,7 +888,7 @@ export function runDesignIdiomChecks(rootDir = process.cwd()) {
         "template-hygiene",
         rel,
         lineOf(hbs, match.index ?? 0),
-        "Forbidden raw title= attribute (use data-tooltip or aria-label)",
+        "Forbidden raw title= attribute (use data-pf1n-tooltip, data-tt-ref, data-tooltip, or aria-label)",
       );
     }
 

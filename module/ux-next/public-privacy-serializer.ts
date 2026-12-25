@@ -84,6 +84,8 @@ export const PF1_NEXT_TEMPLATE_PATHS = Object.freeze([
   DAMAGE_NEXT_CARD_TEMPLATE,
   SPELL_NEXT_CARD_TEMPLATE,
   TURN_START_STRIP_TEMPLATE,
+  "systems/pf1-next/templates/ux-next/parts/info-tooltip.hbs",
+  "systems/pf1-next/templates/ux-next/parts/detail-tooltip-button.hbs",
   "systems/pf1-next/templates/actors/alt/apps/alt-attack-dialog.hbs",
 ] as const);
 

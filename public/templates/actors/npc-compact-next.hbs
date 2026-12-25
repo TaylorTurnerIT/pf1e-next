@@ -95,7 +95,7 @@
     {{#if hasDefensePills}}
       <div class="pf1-npc-defense-pills" role="list" aria-label="Special Defenses">
         {{#each defensePills}}
-          <span class="pf1-npc-pill pf1-npc-pill--{{kind}}" role="listitem">
+          <span class="pf1-npc-pill pf1-npc-pill--{{kind}}" role="listitem"{{#with (lookup ../defensePillTooltips @index) as |ttRef|}} data-tt-ref="{{ttRef}}" tabindex="0"{{/with}}>
             <span class="pf1-npc-pill-k">{{label}}</span>
             <span class="pf1-npc-pill-v">{{value}}</span>
           </span>
@@ -111,14 +111,21 @@
         <span class="pf1-npc-sep" aria-hidden="true">·</span>
         <span>{{reachLine}}</span>
       {{/if}}
-      {{#if sensesLine}}
+      {{#if senseItems.length}}
+        <span class="pf1-npc-sep" aria-hidden="true">·</span>
+        <span><strong>Senses</strong> {{#each senseItems}}{{#if @index}}, {{/if}}{{#if tooltipRef}}<span data-tt-ref="{{tooltipRef}}" tabindex="0">{{label}}</span>{{else}}{{label}}{{/if}}{{/each}}</span>
+      {{else if sensesLine}}
         <span class="pf1-npc-sep" aria-hidden="true">·</span>
         <span><strong>Senses</strong> {{sensesLine}}</span>
       {{/if}}
     </div>
   {{else if sensesLine}}
     <div class="pf1-npc-movement-strip">
-      <span><strong>Senses</strong> {{sensesLine}}</span>
+      {{#if senseItems.length}}
+        <span><strong>Senses</strong> {{#each senseItems}}{{#if @index}}, {{/if}}{{#if tooltipRef}}<span data-tt-ref="{{tooltipRef}}" tabindex="0">{{label}}</span>{{else}}{{label}}{{/if}}{{/each}}</span>
+      {{else}}
+        <span><strong>Senses</strong> {{sensesLine}}</span>
+      {{/if}}
       {{#if reachLine}}
         <span class="pf1-npc-sep" aria-hidden="true">·</span>
         <span>{{reachLine}}</span>
@@ -302,7 +309,7 @@
         {{#each specialAbilities}}
           <li class="pf1-npc-ability-item" data-ability-id="{{id}}">
             <div class="pf1-npc-ability-head">
-              <span class="pf1-npc-ability-name">
+              <span class="pf1-npc-ability-name"{{#if tooltipRef}} data-tt-ref="{{tooltipRef}}" tabindex="0"{{/if}}>
                 {{name}}{{#if tagLabel}} <span class="pf1-npc-ability-tag">({{tagLabel}})</span>{{/if}}
               </span>
               <div class="pf1-npc-ability-actions">

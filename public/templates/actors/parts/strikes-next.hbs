@@ -66,9 +66,17 @@
               {{#if showGripControl}}
                 <div class="pf1-next-grip-group" role="group" aria-label="{{label}} grip">
                   {{#each gripButtons}}
-                    <button type="button" class="pf1-next-grip-btn{{#if active}} is-active{{/if}}" data-action="set-strike-grip" data-strike-id="{{../id}}" data-item-id="{{../sourceItemId}}" data-grip="{{value}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}"{{#unless ../../editable}} disabled{{/unless}}>
-                      {{label}}
-                    </button>
+                    {{#if ../../editable}}
+                      <button type="button" class="pf1-next-grip-btn{{#if active}} is-active{{/if}}" data-action="set-strike-grip" data-strike-id="{{../id}}" data-item-id="{{../sourceItemId}}" data-grip="{{value}}"{{#if tooltipRef}} data-tt-ref="{{tooltipRef}}"{{/if}} aria-pressed="{{#if active}}true{{else}}false{{/if}}">
+                        {{label}}
+                      </button>
+                    {{else}}
+                      <span class="pf1n-tip-wrap"{{#if tooltipRef}} tabindex="0" data-tt-ref="{{tooltipRef}}"{{/if}}>
+                        <button type="button" class="pf1-next-grip-btn{{#if active}} is-active{{/if}}" data-action="set-strike-grip" data-strike-id="{{../id}}" data-item-id="{{../sourceItemId}}" data-grip="{{value}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}" disabled>
+                          {{label}}
+                        </button>
+                      </span>
+                    {{/if}}
                   {{/each}}
                 </div>
               {{/if}}
@@ -142,9 +150,15 @@
 
                 {{#if inspect.hasTraits}}
                   <div class="pf1-next-drawer-traits">
-                    {{#each inspect.traitLabels}}
-                      <span class="pf1-next-trait-tag">{{this}}</span>
-                    {{/each}}
+                    {{#if inspect.traits.length}}
+                      {{#each inspect.traits}}
+                        <span class="pf1-next-trait-tag"{{#if tooltipRef}} tabindex="0" data-tt-ref="{{tooltipRef}}"{{/if}}>{{label}}</span>
+                      {{/each}}
+                    {{else}}
+                      {{#each inspect.traitLabels}}
+                        <span class="pf1-next-trait-tag">{{this}}</span>
+                      {{/each}}
+                    {{/if}}
                   </div>
                 {{/if}}
 
@@ -175,10 +189,19 @@
   {{#if hasManeuvers}}
     <div class="pf1-next-maneuvers" role="group" aria-label="Combat Maneuvers">
       {{#each maneuvers}}
-        <button type="button" class="pf1-next-maneuver-chip" data-action="roll-maneuver" data-strike-id="{{id}}" data-maneuver-id="{{maneuverId}}" aria-label="{{ariaLabel}}"{{#unless ../editable}} disabled{{/unless}}>
-          <span class="pf1-next-maneuver-name">{{label}}</span>
-          <span class="pf1-next-maneuver-bonus">{{formattedBonus}}</span>
-        </button>
+        {{#if ../editable}}
+          <button type="button" class="pf1-next-maneuver-chip" data-action="roll-maneuver" data-strike-id="{{id}}" data-maneuver-id="{{maneuverId}}"{{#if tooltipRef}} data-tt-ref="{{tooltipRef}}"{{/if}} aria-label="{{ariaLabel}}">
+            <span class="pf1-next-maneuver-name">{{label}}</span>
+            <span class="pf1-next-maneuver-bonus">{{formattedBonus}}</span>
+          </button>
+        {{else}}
+          <span class="pf1n-tip-wrap"{{#if tooltipRef}} tabindex="0" data-tt-ref="{{tooltipRef}}"{{/if}}>
+            <button type="button" class="pf1-next-maneuver-chip" data-action="roll-maneuver" data-strike-id="{{id}}" data-maneuver-id="{{maneuverId}}" aria-label="{{ariaLabel}}" disabled>
+              <span class="pf1-next-maneuver-name">{{label}}</span>
+              <span class="pf1-next-maneuver-bonus">{{formattedBonus}}</span>
+            </button>
+          </span>
+        {{/if}}
       {{/each}}
     </div>
   {{/if}}
