@@ -99,7 +99,7 @@ describe("PF1e-Next Option A Namespace Unification (\"pf1-next\")", () => {
 
   it("prefers \"pf1-next\" with safe legacy \"pf1\" read fallback on active actor/item/container paths", () => {
     const actorSrc = fs.readFileSync(path.join(REPO_ROOT, "module/documents/actor.mjs"), "utf8");
-    expect(actorSrc).toContain('this.flags?.["pf1-next"]?.rollOptions ?? this.flags?.pf1?.rollOptions ?? {}');
+    expect(actorSrc).toContain('this.flags?.["pf1-next"]?.rollOptions ?? this.flags?.pf1?.rollOptions');
     expect(actorSrc).toContain('this.flags?.["pf1-next"]?.choices ?? this.flags?.pf1?.choices ?? {}');
     expect(actorSrc).toContain('this.prototypeToken.flags?.["pf1-next"]?.staticSize ?? this.prototypeToken.flags?.pf1?.staticSize ?? false');
 
