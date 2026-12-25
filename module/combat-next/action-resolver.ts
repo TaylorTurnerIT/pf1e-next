@@ -62,6 +62,7 @@ import {
   type PredicatedDamageModifier,
 } from "./damage-pipeline";
 import type { StrikeDamagePart } from "./strike-factory";
+import { composeAdditiveDamageMultiplier } from "../rules/elements/critical-spec";
 import { computeEffectiveTouchAc } from "./target-defense-adapter";
 import { SWARM_IMMUNE_COMBAT_MANEUVERS } from "./universal-monster-rules";
 import type { ActionResolutionOutcome, WeaponGrip } from "./index";
@@ -117,6 +118,21 @@ export interface AttackSlotSpec {
   readonly isManyshot?: boolean;
   readonly isHaste?: boolean;
   readonly isRapidShot?: boolean;
+  /** Optional per-slot heterogeneous overrides (Combined Natural / Mixed / TWF Full Attacks). */
+  readonly damageInstances?: readonly DamageInstanceSpec[];
+  readonly critThreatMin?: number;
+  readonly critMultiplier?: number;
+  readonly critConfirmBonus?: number;
+  readonly isNaturalAttack?: boolean;
+  readonly drBypassTraits?: readonly string[];
+  readonly attackerDrTraits?: readonly string[];
+  readonly attackerAlignmentSubtypes?: readonly string[];
+  readonly onHitConditions?: readonly ActionConditionSpec[];
+  readonly onCritConditions?: readonly ActionConditionSpec[];
+  readonly selfBacklashFormula?: string;
+  readonly ignoresArmorAndShieldAC?: boolean;
+  readonly cannotHarmConstructsOrUndead?: boolean;
+  readonly extraDamageMultipliers?: readonly number[];
   /** Optional per-shot ammunition bypass & enhancement overrides (e.g. depleting enhanced/special ammo mid-volley). */
   readonly isActualAdamantine?: boolean;
   readonly traits?: readonly string[];
@@ -128,6 +144,44 @@ export interface AttackSlotSpec {
   readonly manyshotSecondaryEnhancementBonus?: number;
   readonly manyshotSecondaryIsMagical?: boolean;
   readonly manyshotSecondaryDamageBonusDelta?: number;
+}
+
+export interface FirearmActionSpec {
+  readonly era: "early" | "advanced";
+  readonly baseMisfire: number;
+  readonly broken?: boolean;
+  readonly alchemicalCartridge?: boolean;
+  readonly isScatter?: boolean;
+  readonly scatterConeFt?: number | null;
+  readonly explosionFormula?: string;
+}
+
+export interface SplashActionSpec {
+  readonly splashDamage: number;
+  readonly splashDamageType: string;
+  readonly saveDc?: number | null;
+  readonly radiusFt: number;
+  readonly rangeIncrementsThrown?: number;
+}
+
+export interface FirearmMisfireResult {
+  readonly misfired: true;
+  readonly effectiveMisfire: number;
+  readonly becameBroken: boolean;
+  readonly exploded: boolean;
+  readonly explosionDamage?: number;
+  readonly explosionSaveDc?: number;
+  readonly explosionRadiusFt?: number;
+}
+
+export interface SplashOutcomeResult {
+  readonly kind: "hit-splash" | "miss-scatter";
+  readonly splashDamage: number;
+  readonly splashDamageType: string;
+  readonly saveDc: number | null;
+  readonly radiusFt: number;
+  readonly scatterDirection?: number;
+  readonly scatterSquares?: number;
 }
 
 export interface TargetCombatProfile {
@@ -191,9 +245,19 @@ export interface ActionAttackInput {
   /** Optional normalized combat maneuver key (e.g. `"trip"`, `"bull-rush"`, `"grapple"`). */
   readonly maneuverType?: string;
   readonly defenseKind?: TargetDefenseKind;
-  readonly weaponGrip?: WeaponGrip;
+  readonly weaponGrip?: WeaponGrip | "natural-sole" | "natural-secondary";
   /** Attacker BAB (used for Power Attack/Deadly Aim scaling and iterative generation). */
   readonly bab?: number;
+  readonly isBow?: boolean;
+  readonly isRayOrSpellTouch?: boolean;
+  readonly isSplash?: boolean;
+  /** Optional extra PF1e additive damage multipliers (e.g., Mounted Lance `[2]`, Spirited Charge `[2, 2]`). */
+  readonly extraDamageMultipliers?: readonly number[];
+  readonly firearmSpec?: FirearmActionSpec | null;
+  readonly splashSpec?: SplashActionSpec | null;
+  readonly cleaveMode?: "cleave" | "great-cleave" | null;
+  /** True when critical hits are disabled on this attack (e.g. Scatter cone shots per UC p. 137). */
+  readonly disableCrits?: boolean;
   /** Base attack bonus before Stage-5 tactical toggles and iterative penalties. */
   readonly baseAttackBonus: number;
   /** When true (and `attacks` is omitted), auto-generates iteratives + Haste + Rapid Shot + Manyshot. */
@@ -213,6 +277,7 @@ export interface ActionAttackInput {
   readonly isActualAdamantine?: boolean;
   readonly isNaturalAttack?: boolean;
   readonly attackerDrTraits?: readonly string[];
+  readonly attackerAlignmentSubtypes?: readonly string[];
   readonly isMagical?: boolean;
   readonly isSpellOrSupernatural?: boolean;
   /** Explicit weapon-attack flag forwarded to DamagePipeline (defaults to `!isSpellOrSupernatural`). */
@@ -323,6 +388,10 @@ export interface AttackStepResult {
   readonly brilliantEnergyImmune?: boolean;
   /** Amount of armor + shield AC ignored by Brilliant Energy on this attack. */
   readonly brilliantEnergyIgnoredAc?: number;
+  /** Firearm misfire / broken / explosion outcome when a firearm misfires (UC pp. 136-137). */
+  readonly misfire?: FirearmMisfireResult | null;
+  /** Splash weapon adjacent splash or 1d8 miss-scatter outcome (CRB pp. 202-203, APG p. 27). */
+  readonly splashOutcome?: SplashOutcomeResult | null;
   readonly triggeredConditions: readonly ActionConditionSpec[];
 }
 
@@ -352,6 +421,10 @@ export interface FullAttackResolutionResult {
   readonly attackLedger: BonusResolution;
   readonly shadowedModifiers: readonly ShadowedModifierDiagnostic[];
   readonly triggeredConditions: readonly ActionConditionSpec[];
+  readonly firearmMisfired?: boolean;
+  readonly firearmBecameBroken?: boolean;
+  readonly firearmExploded?: boolean;
+  readonly cleavePenaltyApplied?: boolean;
   /** Per-attack structured dice rolled during resolution (attacker-only; safe for deterministic replay). */
   readonly recordedAttacks?: readonly RecordedAttackDice[];
 }
@@ -589,6 +662,7 @@ export function strikeDamagePartsToInstances(
         ? { scaleWithCritMultiplier: part.scaleWithCritMultiplier }
         : {}),
       ...(part.nonlethal !== undefined ? { nonlethal: part.nonlethal } : {}),
+      ...(part.predicate && part.predicate.length > 0 ? { predicate: part.predicate } : {}),
     };
   });
 }
@@ -596,15 +670,27 @@ export function strikeDamagePartsToInstances(
 /**
  * Generates PF1e iterative attack slots from BAB and active full-attack toggles
  * (`haste`, `rapidShot`, `manyshot`).
+ *
+ * - Manyshot applies strictly to bows (CRB p. 130; never crossbows, firearms, or rays).
+ * - Rapid Shot applies strictly to ranged weapons (never spell rays).
  */
 export function buildFullAttackSequence(options: {
   readonly bab: number;
   readonly fullAttack: boolean;
   readonly attackKind: AttackKind;
   readonly toggles?: ActionTacticalToggles;
+  readonly isBow?: boolean;
+  readonly isRayOrSpellTouch?: boolean;
+  readonly isFirearm?: boolean;
 }): readonly AttackSlotSpec[] {
   const toggles = options.toggles ?? {};
   const isRanged = isRangedKind(options.attackKind);
+  const isRay = Boolean(
+    options.isRayOrSpellTouch
+    || (options.attackKind === "ranged-touch" && !options.isFirearm && options.isBow !== true),
+  );
+  const manyshotAllowed = Boolean(toggles.manyshot && isRanged && !isRay && options.isBow !== false && !options.isFirearm);
+  const rapidShotAllowed = Boolean(toggles.rapidShot && isRanged && !isRay);
 
   if (!options.fullAttack) {
     return [{ label: "Attack", iterativePenalty: 0 }];
@@ -615,11 +701,11 @@ export function buildFullAttackSequence(options: {
 
   const slots: AttackSlotSpec[] = [];
 
-  // Primary attack (becomes Manyshot 2-arrow shot on ranged full attack if enabled).
+  // Primary attack (becomes Manyshot 2-arrow shot on bow full attack if enabled).
   slots.push({
-    label: toggles.manyshot && isRanged ? "Manyshot" : "Iterative 1",
+    label: manyshotAllowed ? "Manyshot" : "Iterative 1",
     iterativePenalty: 0,
-    isManyshot: Boolean(toggles.manyshot && isRanged),
+    isManyshot: manyshotAllowed,
   });
 
   // Haste bonus attack at highest BAB.
@@ -632,7 +718,7 @@ export function buildFullAttackSequence(options: {
   }
 
   // Rapid Shot bonus ranged attack at highest BAB.
-  if (toggles.rapidShot && isRanged) {
+  if (rapidShotAllowed) {
     slots.push({
       label: "Rapid Shot",
       iterativePenalty: 0,
@@ -735,41 +821,47 @@ function synthesizeTacticalModifiers(input: ActionAttackInput): {
   const attackEntries: PredicatedAttackModifier[] = [];
   const damageEntries: PredicatedDamageModifier[] = [];
 
-  if (toggles.powerAttack && isMelee) {
+  if (toggles.powerAttack && isMelee && !isTouch && bab >= 1) {
     const grip = input.weaponGrip ?? "1h";
-    const dmgBonus = grip === "2h" ? scaleTier * 3 : grip === "offhand" ? scaleTier : scaleTier * 2;
+    const isSoleNatural = grip === "natural-sole"
+      || Boolean(input.rollOptions?.includes("item:natural:primary-1.5x") || input.rollContext?.options.has("item:natural:primary-1.5x"));
+    const isSecondaryNatural = grip === "natural-secondary"
+      || Boolean(input.rollOptions?.includes("item:natural:secondary") || input.rollContext?.options.has("item:natural:secondary"));
+    const dmgBonus = grip === "2h" || isSoleNatural
+      ? scaleTier * 3
+      : (grip === "offhand" || isSecondaryNatural ? scaleTier : scaleTier * 2);
     attackEntries.push({
       target: attackTarget,
       bonusType: "penalty",
       value: -scaleTier,
-      sourceTag: "feat:power-attack",
+      sourceTag: "stance:power-attack:atk",
       sourceLabel: "Power Attack",
     });
     damageEntries.push({
       target: "damage",
       bonusType: "untyped",
       value: dmgBonus,
-      sourceTag: "feat:power-attack",
+      sourceTag: "stance:power-attack:dmg",
       sourceLabel: "Power Attack",
       multiplyOnCrit: true,
     });
   }
 
   // Master Spec v2.5 L3.1: Deadly Aim applies to firearm touch attacks (`attack:firearm-touch`),
-  // while remaining blocked on spell rays / non-firearm touch attacks (Tier4Systems.lean, InheritedRules.lean).
-  if (toggles.deadlyAim && isRanged && !isRayOrNonFirearmTouch) {
+  // while remaining blocked on spell rays / non-firearm touch attacks and splash weapons (CRB p. 121).
+  if (toggles.deadlyAim && isRanged && bab >= 1 && !isRayOrNonFirearmTouch && !input.isSplash) {
     attackEntries.push({
       target: attackTarget,
       bonusType: "penalty",
       value: -scaleTier,
-      sourceTag: "feat:deadly-aim",
+      sourceTag: "stance:deadly-aim:atk",
       sourceLabel: "Deadly Aim",
     });
     damageEntries.push({
       target: "damage",
       bonusType: "untyped",
       value: scaleTier * 2,
-      sourceTag: "feat:deadly-aim",
+      sourceTag: "stance:deadly-aim:dmg",
       sourceLabel: "Deadly Aim",
       multiplyOnCrit: true,
     });
@@ -795,12 +887,12 @@ function synthesizeTacticalModifiers(input: ActionAttackInput): {
     });
   }
 
-  if (toggles.rapidShot && isRanged && input.fullAttack) {
+  if (toggles.rapidShot && isRanged && input.fullAttack && !isRayOrNonFirearmTouch) {
     attackEntries.push({
       target: "ranged",
       bonusType: "penalty",
       value: -2,
-      sourceTag: "feat:rapid-shot",
+      sourceTag: "stance:rapid-shot:atk",
       sourceLabel: "Rapid Shot",
     });
   }
@@ -820,7 +912,7 @@ function synthesizeTacticalModifiers(input: ActionAttackInput): {
       target: attackTarget,
       bonusType: "untyped",
       value: 1,
-      sourceTag: "tactical:high-ground",
+      sourceTag: "tactical:higher-ground",
       sourceLabel: "Higher Ground",
     });
   }
@@ -928,6 +1020,9 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           fullAttack: Boolean(input.fullAttack),
           attackKind: input.attackKind,
           toggles,
+          isBow: input.isBow,
+          isRayOrSpellTouch: input.isRayOrSpellTouch,
+          isFirearm: Boolean(input.firearmSpec || input.rollOptions?.includes("attack:firearm-touch")),
         });
 
   const isFullAttack = Boolean(input.fullAttack) || slots.length > 1;
@@ -948,7 +1043,9 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     traits: input.traits,
     isActualAdamantine: input.isActualAdamantine,
     isNaturalAttack: input.isNaturalAttack,
+    isWeaponAttack,
     attackerDrTraits: input.attackerDrTraits,
+    attackerAlignmentSubtypes: input.attackerAlignmentSubtypes,
     isMagical: input.isMagical,
     isSpellOrSupernatural: input.isSpellOrSupernatural,
   });
@@ -1055,9 +1152,13 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
   let mirrorImagesPopped = 0;
   let totalRawDamage = 0;
   let totalFinalHpDamage = 0;
+  let firearmBrokenState = Boolean(input.firearmSpec?.broken);
+  let firearmMisfiredAny = false;
+  let firearmBecameBrokenAny = false;
+  let firearmExplodedAny = false;
 
-  const selfBacklashFormula = input.selfBacklashFormula?.trim() || undefined;
-  const rollBacklashIfActive = (
+  const rollBacklashForFormula = (
+    formula: string | undefined,
     label: string,
     connects: boolean,
     replayRec: RecordedAttackDice | undefined,
@@ -1066,23 +1167,50 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     readonly selfBacklashFormula?: string;
     readonly selfBacklashDamage?: number;
   } => {
-    if (!selfBacklashFormula) return {};
+    const cleanFormula = formula?.trim() || undefined;
+    if (!cleanFormula) return {};
     if (!connects) {
-      return { selfBacklashFormula, selfBacklashDamage: 0 };
+      return { selfBacklashFormula: cleanFormula, selfBacklashDamage: 0 };
     }
     const backlashBucket: number[] = [];
     const scopedRng = makeScopedDamageRng(replayRec?.selfBacklashDice, backlashBucket);
-    const rolled = rollDiceFormula(selfBacklashFormula, scopedRng, `${label}:self-backlash`);
+    const rolled = rollDiceFormula(cleanFormula, scopedRng, `${label}:self-backlash`);
     if (backlashBucket.length > 0) {
       recEntry.selfBacklashDice = backlashBucket;
     }
     return {
-      selfBacklashFormula,
+      selfBacklashFormula: cleanFormula,
       selfBacklashDamage: Math.max(0, Math.floor(rolled.total)),
     };
   };
 
+  const buildSplashOutcome = (hit: boolean): SplashOutcomeResult | null => {
+    const sp = input.splashSpec;
+    if (!sp) return null;
+    if (hit) {
+      return {
+        kind: "hit-splash",
+        splashDamage: sp.splashDamage,
+        splashDamageType: sp.splashDamageType,
+        saveDc: sp.saveDc ?? null,
+        radiusFt: sp.radiusFt,
+      };
+    }
+    const scatterDir = rng.rollDie(8, "splash:scatter-direction");
+    const scatterSquares = Math.max(1, Math.floor(sp.rangeIncrementsThrown ?? 1));
+    return {
+      kind: "miss-scatter",
+      splashDamage: sp.splashDamage,
+      splashDamageType: sp.splashDamageType,
+      saveDc: sp.saveDc ?? null,
+      radiusFt: sp.radiusFt,
+      scatterDirection: scatterDir,
+      scatterSquares,
+    };
+  };
+
   for (let i = 0; i < slots.length; i += 1) {
+    if (firearmExplodedAny) break;
     const slot = slots[i]!;
     const replayRec = input.recordedAttacks?.[i];
     const label = slot.label ?? (slots.length === 1 ? "Attack" : `Attack ${i + 1}`);
@@ -1112,12 +1240,47 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     const totalAttack = naturalRoll + attackBonus;
     const isManyshot = Boolean(slot.isManyshot);
 
+    // Per-slot heterogeneous overrides (Design Spec §2; 100% backward-compatible!)
+    const slotRawDamageInstances = slot.damageInstances ?? input.damageInstances;
+    const slotCritThreatMin = slot.critThreatMin !== undefined
+      ? Math.max(2, Math.min(20, Math.floor(slot.critThreatMin)))
+      : critThreatMin;
+    const slotCritMultiplier = slot.critMultiplier !== undefined
+      ? Math.max(2, Math.floor(slot.critMultiplier))
+      : critMultiplier;
+    const slotCritConfirmBonus = slot.critConfirmBonus !== undefined
+      ? slot.critConfirmBonus + critConfirmLedger.total
+      : totalCritConfirmBonus;
+    const slotIsNaturalAttack = slot.isNaturalAttack ?? input.isNaturalAttack;
+    const slotAttackerDrTraits = slot.attackerDrTraits ?? input.attackerDrTraits;
+    const slotAttackerAlignmentSubtypes = slot.attackerAlignmentSubtypes ?? input.attackerAlignmentSubtypes;
+    const slotOnHitConditions = slot.onHitConditions ?? input.onHitConditions ?? [];
+    const slotOnCritConditions = slot.onCritConditions ?? input.onCritConditions ?? [];
+    const slotSelfBacklashFormula = slot.selfBacklashFormula ?? input.selfBacklashFormula;
+    const slotIgnoresArmorAndShieldAC = slot.ignoresArmorAndShieldAC ?? input.ignoresArmorAndShieldAC;
+    const slotCannotHarmConstructsOrUndead = slot.cannotHarmConstructsOrUndead ?? input.cannotHarmConstructsOrUndead;
+    const slotExtraMults = slot.extraDamageMultipliers ?? input.extraDamageMultipliers ?? [];
+
     const slotPrimaryEnh = slot.enhancementBonus ?? input.enhancementBonus;
-    const slotPrimaryTraits = slot.traits ?? input.traits;
+    const slotPrimaryTraits = slot.drBypassTraits ?? slot.traits ?? input.traits;
     const slotPrimaryAdamantine = slot.isActualAdamantine ?? input.isActualAdamantine;
     const slotPrimaryMagical = slot.isMagical ?? input.isMagical;
-    const slotPrimaryInstances = applyDamageDelta(input.damageInstances, slot.damageBonusDelta);
-    const slotHasGhostTouch = slot.traits !== undefined
+    const slotPrimaryInstances = applyDamageDelta(slotRawDamageInstances, slot.damageBonusDelta);
+    const slotPrimaryDamageType =
+      slotPrimaryInstances.find((d) => d.category === "weapon-base")?.damageType ??
+      slotPrimaryInstances[0]?.damageType ??
+      primaryDamageType;
+    const slotHasPrecisionCapability = slot.damageInstances !== undefined
+      ? hasEligiblePrecisionDamage(slotPrimaryInstances, combinedDamageModifiers, rollContext)
+      : hasPrecisionCapability;
+    const rollBacklashIfActive = (
+      stepLabel: string,
+      connects: boolean,
+      rec: RecordedAttackDice | undefined,
+      entry: { selfBacklashDice?: number[] },
+    ) => rollBacklashForFormula(slotSelfBacklashFormula, stepLabel, connects, rec, entry);
+
+    const slotHasGhostTouch = (slot.drBypassTraits !== undefined || slot.traits !== undefined || slot.damageInstances !== undefined)
       ? computeEffectiveBypassTraits({
         parts: slotPrimaryInstances.map((d) => ({
           amount: 1,
@@ -1127,8 +1290,10 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         enhancementBonus: slotPrimaryEnh,
         traits: slotPrimaryTraits,
         isActualAdamantine: slotPrimaryAdamantine,
-        isNaturalAttack: input.isNaturalAttack,
-        attackerDrTraits: input.attackerDrTraits,
+        isNaturalAttack: slotIsNaturalAttack,
+        isWeaponAttack,
+        attackerDrTraits: slotAttackerDrTraits,
+        attackerAlignmentSubtypes: slotAttackerAlignmentSubtypes,
         isMagical: slotPrimaryMagical,
         isSpellOrSupernatural: input.isSpellOrSupernatural,
       }).has("ghostTouch")
@@ -1143,15 +1308,97 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     const slotSecAdamantine = slot.manyshotSecondaryIsActualAdamantine ?? slotPrimaryAdamantine;
     const slotSecMagical = slot.manyshotSecondaryIsMagical ?? slotPrimaryMagical;
     const slotSecInstances = applyDamageDelta(
-      input.damageInstances.filter((d) => d.category !== "precision"),
+      slotRawDamageInstances.filter((d) => d.category !== "precision"),
       slot.manyshotSecondaryDamageBonusDelta ?? slot.damageBonusDelta,
     );
+
+    // ------------------------------------------------------------------
+    // Firearm Misfire & Broken Explosion Check BEFORE Hit Check (UC pp. 136-137)
+    // ------------------------------------------------------------------
+    if (input.firearmSpec && !input.firearmSpec.isScatter) {
+      const effectiveMisfire = Math.max(
+        0,
+        Math.floor(input.firearmSpec.baseMisfire)
+          + (firearmBrokenState ? 4 : 0)
+          + (input.firearmSpec.alchemicalCartridge ? 1 : 0),
+      );
+      if (naturalRoll <= effectiveMisfire) {
+        firearmMisfiredAny = true;
+        missCount += 1;
+        let misfireResult: FirearmMisfireResult;
+        if (!firearmBrokenState) {
+          firearmBrokenState = true;
+          firearmBecameBrokenAny = true;
+          misfireResult = {
+            misfired: true,
+            effectiveMisfire,
+            becameBroken: true,
+            exploded: false,
+          };
+        } else if (input.firearmSpec.era === "early") {
+          firearmExplodedAny = true;
+          const expFormula = input.firearmSpec.explosionFormula
+            ?? slotPrimaryInstances[0]?.formula
+            ?? "1d8";
+          const rolledExp = rollDiceFormula(expFormula, rng, `${label}:misfire-explosion`);
+          misfireResult = {
+            misfired: true,
+            effectiveMisfire,
+            becameBroken: false,
+            exploded: true,
+            explosionDamage: Math.max(1, Math.floor(rolledExp.total)),
+            explosionSaveDc: 12,
+            explosionRadiusFt: 5,
+          };
+        } else {
+          // Advanced firearms do not explode when misfiring while broken (UC p. 136).
+          misfireResult = {
+            misfired: true,
+            effectiveMisfire,
+            becameBroken: false,
+            exploded: false,
+          };
+        }
+
+        attacks.push({
+          index: i,
+          label,
+          isManyshot,
+          arrowCount: isManyshot ? 2 : 1,
+          naturalRoll,
+          isNaturalOne,
+          isNaturalTwenty: false,
+          attackBonus,
+          iterativePenalty,
+          totalAttack,
+          defenseKind: hasTarget ? defenseKind : null,
+          targetDefenseValue: null,
+          margin: null,
+          hitStatus: "miss",
+          concealment: null,
+          mirrorImage: null,
+          critConfirm: null,
+          fortification: null,
+          damage: null,
+          manyshotSecondaryDamage: null,
+          finalHpDamage: 0,
+          rawRolledDamage: 0,
+          untargetedCritDamage: null,
+          misfire: misfireResult,
+          triggeredConditions: [],
+        });
+        continue;
+      }
+    }
 
     // ------------------------------------------------------------------
     // Zero-Target Theater-of-the-Mind Fallback
     // ------------------------------------------------------------------
     if (!hasTarget) {
-      const threatened = !isNaturalOne && (isNaturalTwenty || naturalRoll >= critThreatMin);
+      const threatened = !input.disableCrits
+        && input.attackKind !== "maneuver"
+        && !isNaturalOne
+        && (isNaturalTwenty || naturalRoll >= slotCritThreatMin);
       let critConfirm: CritConfirmCheckResult | null = null;
       if (threatened) {
         const confirmNat = typeof replayRec?.critConfirmD20 === "number"
@@ -1161,28 +1408,35 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         critConfirm = {
           threatened: true,
           naturalRoll: confirmNat,
-          confirmBonus: totalCritConfirmBonus,
-          total: confirmNat + attackBonus + totalCritConfirmBonus,
+          confirmBonus: slotCritConfirmBonus,
+          total: confirmNat + attackBonus + slotCritConfirmBonus,
           confirmed: false,
           blockedReason: "untargeted",
         };
       }
 
-      const hasDamageInstances = input.damageInstances.length > 0;
+      const hasDamageInstances = slotRawDamageInstances.length > 0;
+      const normalChargeMult = slotExtraMults.length > 0
+        ? composeAdditiveDamageMultiplier(1, ...slotExtraMults)
+        : 1;
+      const normalInstancesForRoll = normalChargeMult > 1
+        ? slotPrimaryInstances.filter((inst) => inst.category !== "crit-burst")
+        : slotPrimaryInstances;
       const primaryDmgBucket: number[] = [];
       const primaryDmgByKey: Record<string, number[]> = {};
       const normalDamage = isNaturalOne || !hasDamageInstances
         ? null
         : resolveDamagePipeline({
-            instances: slotPrimaryInstances,
+            instances: normalInstancesForRoll,
             targetDefense: {},
-            isCritical: false,
-            critMultiplier: 1,
+            isCritical: normalChargeMult > 1,
+            critMultiplier: normalChargeMult,
             enhancementBonus: slotPrimaryEnh,
             traits: slotPrimaryTraits,
             isActualAdamantine: slotPrimaryAdamantine,
-            isNaturalAttack: input.isNaturalAttack,
-            attackerDrTraits: input.attackerDrTraits,
+            isNaturalAttack: slotIsNaturalAttack,
+            attackerDrTraits: slotAttackerDrTraits,
+            attackerAlignmentSubtypes: slotAttackerAlignmentSubtypes,
             isMagical: slotPrimaryMagical,
             isSpellOrSupernatural: input.isSpellOrSupernatural,
             isWeaponAttack,
@@ -1192,7 +1446,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
             ignoresHardness: input.ignoresHardness,
             damageModifiers: combinedDamageModifiers,
             rollContext,
-            primaryDamageType,
+            primaryDamageType: slotPrimaryDamageType,
             gmPrivacyMode: false,
             rng: makeScopedDamageRng(replayRec?.damageDiceByKey ? undefined : replayRec?.damageDice, primaryDmgBucket),
             replayDiceByKey: replayRec?.damageDiceByKey,
@@ -1216,8 +1470,9 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           enhancementBonus: slotSecEnh,
           traits: slotSecTraits,
           isActualAdamantine: slotSecAdamantine,
-          isNaturalAttack: input.isNaturalAttack,
-          attackerDrTraits: input.attackerDrTraits,
+          isNaturalAttack: slotIsNaturalAttack,
+          attackerDrTraits: slotAttackerDrTraits,
+          attackerAlignmentSubtypes: slotAttackerAlignmentSubtypes,
           isMagical: slotSecMagical,
           isSpellOrSupernatural: input.isSpellOrSupernatural,
           isWeaponAttack,
@@ -1225,7 +1480,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           isRanged,
           damageModifiers: combinedDamageModifiers.filter((m) => !m.isPrecision),
           rollContext,
-          primaryDamageType,
+          primaryDamageType: slotPrimaryDamageType,
           gmPrivacyMode: false,
           rng: makeScopedDamageRng(replayRec?.manyshotSecondaryDamageDiceByKey ? undefined : replayRec?.manyshotSecondaryDamageDice, secDmgBucket),
           replayDiceByKey: replayRec?.manyshotSecondaryDamageDiceByKey,
@@ -1240,17 +1495,21 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
 
       const untargetedCritBucket: number[] = [];
       const untargetedCritByKey: Record<string, number[]> = {};
+      const composedCritMult = slotExtraMults.length > 0
+        ? composeAdditiveDamageMultiplier(slotCritMultiplier, ...slotExtraMults)
+        : slotCritMultiplier;
       const untargetedCritDamage = threatened && hasDamageInstances
         ? resolveDamagePipeline({
             instances: slotPrimaryInstances,
             targetDefense: {},
             isCritical: true,
-            critMultiplier,
+            critMultiplier: composedCritMult,
             enhancementBonus: slotPrimaryEnh,
             traits: slotPrimaryTraits,
             isActualAdamantine: slotPrimaryAdamantine,
-            isNaturalAttack: input.isNaturalAttack,
-            attackerDrTraits: input.attackerDrTraits,
+            isNaturalAttack: slotIsNaturalAttack,
+            attackerDrTraits: slotAttackerDrTraits,
+            attackerAlignmentSubtypes: slotAttackerAlignmentSubtypes,
             isMagical: slotPrimaryMagical,
             isSpellOrSupernatural: input.isSpellOrSupernatural,
             isWeaponAttack,
@@ -1258,7 +1517,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
             isRanged,
             damageModifiers: combinedDamageModifiers,
             rollContext,
-            primaryDamageType,
+            primaryDamageType: slotPrimaryDamageType,
             gmPrivacyMode: false,
             rng: makeScopedDamageRng(replayRec?.untargetedCritDamageDiceByKey ? undefined : replayRec?.untargetedCritDamageDice, untargetedCritBucket),
             replayDiceByKey: replayRec?.untargetedCritDamageDiceByKey,
@@ -1281,8 +1540,9 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         missCount += 1;
       }
 
-      const stepConditions = !isNaturalOne ? [...(input.onHitConditions ?? [])] : [];
+      const stepConditions = !isNaturalOne ? [...slotOnHitConditions] : [];
       allTriggeredConditions.push(...stepConditions);
+      const splashOutcome = buildSplashOutcome(!isNaturalOne);
 
       attacks.push({
         index: i,
@@ -1308,6 +1568,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         finalHpDamage: stepFinal,
         rawRolledDamage: stepRaw,
         untargetedCritDamage,
+        ...(splashOutcome ? { splashOutcome } : {}),
         ...rollBacklashIfActive(label, !isNaturalOne, replayRec, recEntry),
         triggeredConditions: stepConditions,
       });
@@ -1319,16 +1580,16 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     // ------------------------------------------------------------------
     const resolvedDef = resolveTargetDefenseValue(target, defenseKind, {
       isIncorporealAttack: input.isIncorporealAttack,
-      ignoresArmorAndShieldAC: input.ignoresArmorAndShieldAC,
+      ignoresArmorAndShieldAC: slotIgnoresArmorAndShieldAC,
     });
     const targetDefenseValue = resolvedDef.value;
     const margin = totalAttack - targetDefenseValue;
-    const brilliantEnergyMeta = input.ignoresArmorAndShieldAC
+    const brilliantEnergyMeta = slotIgnoresArmorAndShieldAC
       ? { brilliantEnergyIgnoredAc: resolvedDef.brilliantEnergyIgnoredAc }
       : {};
 
     // 0. Brilliant Energy passes harmlessly through constructs and undead (CRB p. 469)
-    if (input.cannotHarmConstructsOrUndead && isConstructOrUndeadTarget(target)) {
+    if (slotCannotHarmConstructsOrUndead && isConstructOrUndeadTarget(target)) {
       missCount += 1;
       attacks.push({
         index: i,
@@ -1406,6 +1667,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     // 1. Natural 1 Auto-Miss
     if (isNaturalOne) {
       missCount += 1;
+      const splashMiss = buildSplashOutcome(false);
       attacks.push({
         index: i,
         label,
@@ -1430,6 +1692,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         finalHpDamage: 0,
         rawRolledDamage: 0,
         untargetedCritDamage: null,
+        ...(splashMiss ? { splashOutcome: splashMiss } : {}),
         ...brilliantEnergyMeta,
         ...rollBacklashIfActive(label, false, replayRec, recEntry),
         triggeredConditions: [],
@@ -1486,6 +1749,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
       }
 
       missCount += 1;
+      const splashMiss = buildSplashOutcome(false);
       attacks.push({
         index: i,
         label,
@@ -1510,6 +1774,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         finalHpDamage: 0,
         rawRolledDamage: 0,
         untargetedCritDamage: null,
+        ...(splashMiss ? { splashOutcome: splashMiss } : {}),
         ...brilliantEnergyMeta,
         ...rollBacklashIfActive(label, false, replayRec, recEntry),
         triggeredConditions: [],
@@ -1639,8 +1904,10 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
       };
     }
 
-    // 5. Critical Threat & Confirmation Roll
-    const threatened = isNaturalTwenty || naturalRoll >= critThreatMin;
+    // 5. Critical Threat & Confirmation Roll (CRB p. 198: Combat Maneuvers NEVER threaten critical hits!)
+    const threatened = !input.disableCrits
+      && input.attackKind !== "maneuver"
+      && (isNaturalTwenty || naturalRoll >= slotCritThreatMin);
     let critConfirm: CritConfirmCheckResult | null = null;
     let critConfirmed = false;
 
@@ -1649,7 +1916,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         critConfirm = {
           threatened: true,
           naturalRoll: null,
-          confirmBonus: totalCritConfirmBonus,
+          confirmBonus: slotCritConfirmBonus,
           total: null,
           confirmed: false,
           blockedReason: "immune-critical",
@@ -1659,14 +1926,14 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           ? Math.max(1, Math.min(20, Math.floor(replayRec.critConfirmD20)))
           : rng.rollDie(20, `${label}:crit-confirm`);
         recEntry.critConfirmD20 = confirmNat;
-        const confirmTotal = confirmNat + attackBonus + totalCritConfirmBonus;
+        const confirmTotal = confirmNat + attackBonus + slotCritConfirmBonus;
         const confirmed =
           confirmNat === 20 || (confirmNat !== 1 && confirmTotal >= targetDefenseValue);
         critConfirmed = confirmed;
         critConfirm = {
           threatened: true,
           naturalRoll: confirmNat,
-          confirmBonus: totalCritConfirmBonus,
+          confirmBonus: slotCritConfirmBonus,
           total: confirmTotal,
           confirmed,
           blockedReason: confirmed ? "none" : "failed-confirm",
@@ -1684,7 +1951,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
 
     // 7. Fortification (25% / 50% / 75% / 100%, CRB p. 469) negates Critical Hits AND Sneak Attack
     let fortification: FortificationCheckResult | null = null;
-    const fortificationRelevant = critConfirmed || (hasPrecisionCapability && !suppressPrecision);
+    const fortificationRelevant = critConfirmed || (slotHasPrecisionCapability && !suppressPrecision);
     if (fortificationPercent > 0 && fortificationRelevant) {
       const fortRoll = typeof replayRec?.fortificationRoll === "number"
         ? Math.max(1, Math.min(100, Math.floor(replayRec.fortificationRoll)))
@@ -1718,10 +1985,20 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     }
 
     const stepConditions: ActionConditionSpec[] = [
-      ...(input.onHitConditions ?? []),
-      ...(critConfirmed ? (input.onCritConditions ?? []) : []),
+      ...slotOnHitConditions,
+      ...(critConfirmed ? slotOnCritConditions : []),
     ];
     allTriggeredConditions.push(...stepConditions);
+    const splashHit = buildSplashOutcome(true);
+
+    // Effective PF1e additive damage multiplier (CRB p. 12: Lance Charge x2 + Spirited Charge x2 = x3; + x3 crit = x5)
+    const effectiveHitMult = slotExtraMults.length > 0
+      ? composeAdditiveDamageMultiplier(critConfirmed ? slotCritMultiplier : 1, ...slotExtraMults)
+      : (critConfirmed ? slotCritMultiplier : 1);
+    const effectiveIsMultiplied = critConfirmed || effectiveHitMult > 1;
+    const effectivePrimaryInstances = !critConfirmed && effectiveHitMult > 1
+      ? slotPrimaryInstances.filter((inst) => inst.category !== "crit-burst")
+      : slotPrimaryInstances;
 
     // 8. Damage Resolution (Clustered Shots vs Immediate Per-Hit Defense Pipeline)
     if (clusteredShotsApplied) {
@@ -1733,9 +2010,9 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         // PF1e CRB p. 130: Arrow 1 gets crit & precision; Arrow 2 gets weapon + elemental only.
         clusteredHits.push({
           hitLabel: `${label} (Arrow 1)`,
-          instances: slotPrimaryInstances,
-          isCritical: critConfirmed,
-          critMultiplier,
+          instances: effectivePrimaryInstances,
+          isCritical: effectiveIsMultiplied,
+          critMultiplier: effectiveHitMult,
           suppressPrecision,
           precisionSuppressionReason,
           damageModifiers: combinedDamageModifiers,
@@ -1777,9 +2054,9 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
       } else {
         clusteredHits.push({
           hitLabel: label,
-          instances: slotPrimaryInstances,
-          isCritical: critConfirmed,
-          critMultiplier,
+          instances: effectivePrimaryInstances,
+          isCritical: effectiveIsMultiplied,
+          critMultiplier: effectiveHitMult,
           suppressPrecision,
           precisionSuppressionReason,
           damageModifiers: combinedDamageModifiers,
@@ -1823,11 +2100,12 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         finalHpDamage: 0,
         rawRolledDamage: 0,
         untargetedCritDamage: null,
+        ...(splashHit ? { splashOutcome: splashHit } : {}),
         ...brilliantEnergyMeta,
         ...rollBacklashIfActive(label, true, replayRec, recEntry),
         triggeredConditions: stepConditions,
       });
-    } else if (input.damageInstances.length === 0) {
+    } else if (slotRawDamageInstances.length === 0) {
       attacks.push({
         index: i,
         label,
@@ -1852,6 +2130,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         finalHpDamage: 0,
         rawRolledDamage: 0,
         untargetedCritDamage: null,
+        ...(splashHit ? { splashOutcome: splashHit } : {}),
         ...brilliantEnergyMeta,
         ...rollBacklashIfActive(label, true, replayRec, recEntry),
         triggeredConditions: stepConditions,
@@ -1860,15 +2139,16 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
       const primaryDmgBucket: number[] = [];
       const primaryDmgByKey: Record<string, number[]> = {};
       const primaryDamage = resolveDamagePipeline({
-        instances: slotPrimaryInstances,
+        instances: effectivePrimaryInstances,
         targetDefense: currentDefense,
-        isCritical: critConfirmed,
-        critMultiplier,
+        isCritical: effectiveIsMultiplied,
+        critMultiplier: effectiveHitMult,
         enhancementBonus: slotPrimaryEnh,
         traits: slotPrimaryTraits,
         isActualAdamantine: slotPrimaryAdamantine,
-        isNaturalAttack: input.isNaturalAttack,
-        attackerDrTraits: input.attackerDrTraits,
+        isNaturalAttack: slotIsNaturalAttack,
+        attackerDrTraits: slotAttackerDrTraits,
+        attackerAlignmentSubtypes: slotAttackerAlignmentSubtypes,
         isMagical: slotPrimaryMagical,
         isSpellOrSupernatural: input.isSpellOrSupernatural,
         isWeaponAttack,
@@ -1880,7 +2160,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         precisionSuppressionReason,
         damageModifiers: combinedDamageModifiers,
         rollContext,
-        primaryDamageType,
+        primaryDamageType: slotPrimaryDamageType,
         gmPrivacyMode,
         rng: makeScopedDamageRng(replayRec?.damageDiceByKey ? undefined : replayRec?.damageDice, primaryDmgBucket),
         replayDiceByKey: replayRec?.damageDiceByKey,
@@ -1908,8 +2188,9 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           enhancementBonus: slotSecEnh,
           traits: slotSecTraits,
           isActualAdamantine: slotSecAdamantine,
-          isNaturalAttack: input.isNaturalAttack,
-          attackerDrTraits: input.attackerDrTraits,
+          isNaturalAttack: slotIsNaturalAttack,
+          attackerDrTraits: slotAttackerDrTraits,
+          attackerAlignmentSubtypes: slotAttackerAlignmentSubtypes,
           isMagical: slotSecMagical,
           isSpellOrSupernatural: input.isSpellOrSupernatural,
           isWeaponAttack,
@@ -1920,7 +2201,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           suppressPrecision: true,
           damageModifiers: combinedDamageModifiers.filter((m) => !m.isPrecision),
           rollContext,
-          primaryDamageType,
+          primaryDamageType: slotPrimaryDamageType,
           gmPrivacyMode,
           rng: makeScopedDamageRng(replayRec?.manyshotSecondaryDamageDiceByKey ? undefined : replayRec?.manyshotSecondaryDamageDice, secDmgBucket),
           replayDiceByKey: replayRec?.manyshotSecondaryDamageDiceByKey,
@@ -1967,6 +2248,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         finalHpDamage: stepFinal,
         rawRolledDamage: stepRaw,
         untargetedCritDamage: null,
+        ...(splashHit ? { splashOutcome: splashHit } : {}),
         ...brilliantEnergyMeta,
         ...rollBacklashIfActive(label, true, replayRec, recEntry),
         triggeredConditions: stepConditions,
@@ -2002,6 +2284,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
       isActualAdamantine: hitAdam,
       isNaturalAttack: input.isNaturalAttack,
       attackerDrTraits: input.attackerDrTraits,
+      attackerAlignmentSubtypes: input.attackerAlignmentSubtypes,
       isMagical: hitMag,
       isSpellOrSupernatural: input.isSpellOrSupernatural,
       isWeaponAttack,
@@ -2046,6 +2329,10 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     attackLedger,
     shadowedModifiers: allShadowed,
     triggeredConditions: deduplicateConditions(allTriggeredConditions),
+    ...(firearmMisfiredAny ? { firearmMisfired: true } : {}),
+    ...(firearmBecameBrokenAny ? { firearmBecameBroken: true } : {}),
+    ...(firearmExplodedAny ? { firearmExploded: true } : {}),
+    ...(input.cleaveMode ? { cleavePenaltyApplied: true } : {}),
     recordedAttacks: recordedAttacksOut,
   };
 }
@@ -2289,13 +2576,41 @@ export function buildAttackChatCardContext(
       }
     }
 
+    if (atk.misfire) {
+      if (atk.misfire.exploded) {
+        attackRollLines.push(
+          `  MISFIRE EXPLOSION (1-${atk.misfire.effectiveMisfire}): firearm destroyed, ${atk.misfire.explosionDamage ?? 0} dmg in ${atk.misfire.explosionRadiusFt ?? 5}-ft burst (Ref DC ${atk.misfire.explosionSaveDc ?? 12} half)`,
+        );
+      } else if (atk.misfire.becameBroken) {
+        attackRollLines.push(`  MISFIRE (1-${atk.misfire.effectiveMisfire}): shot misses and firearm gains broken condition`);
+      } else {
+        attackRollLines.push(`  MISFIRE (1-${atk.misfire.effectiveMisfire}): shot misses`);
+      }
+    }
+
+    if (atk.splashOutcome) {
+      const saveText = atk.splashOutcome.saveDc ? ` (Ref DC ${atk.splashOutcome.saveDc} half)` : "";
+      if (atk.splashOutcome.kind === "hit-splash") {
+        attackRollLines.push(
+          `  Splash (${atk.splashOutcome.radiusFt} ft.): ${atk.splashOutcome.splashDamage} ${atk.splashOutcome.splashDamageType}${saveText}`,
+        );
+      } else {
+        attackRollLines.push(
+          `  Miss-Scatter: 1d8(${atk.splashOutcome.scatterDirection}) ${atk.splashOutcome.scatterSquares} sq., splash ${atk.splashOutcome.splashDamage} ${atk.splashOutcome.splashDamageType}${saveText}`,
+        );
+      }
+    }
+
     if (atk.critConfirm) {
       if (showDefenseDetails) {
         if (atk.critConfirm.blockedReason === "immune-critical") {
           attackRollLines.push("  Critical threat negated (target immune to critical hits)");
         } else if (atk.critConfirm.naturalRoll !== null && atk.critConfirm.total !== null) {
+          const confirmExtra = atk.critConfirm.confirmBonus !== 0
+            ? ` ${formatSigned(atk.critConfirm.confirmBonus)} confirm`
+            : "";
           attackRollLines.push(
-            `  Crit Confirm: d20(${atk.critConfirm.naturalRoll}) = ${atk.critConfirm.total} — ${atk.critConfirm.confirmed ? "confirmed" : atk.critConfirm.blockedReason}`,
+            `  Crit Confirm: d20(${atk.critConfirm.naturalRoll}) ${formatSigned(atk.attackBonus)}${confirmExtra} = ${atk.critConfirm.total} — ${atk.critConfirm.confirmed ? "confirmed" : atk.critConfirm.blockedReason}`,
           );
         }
       } else if (atk.critConfirm.confirmed) {
@@ -2494,6 +2809,153 @@ export function buildAttackChatCardContext(
       poolUpdateLines,
       shadowedLines,
     },
+  };
+}
+
+/**
+ * PF1e UC p. 137 Scatter Cone Multi-Target Resolution:
+ * - Applies a `-2` penalty to every attack roll in the cone.
+ * - Scatter shots CANNOT score critical hits.
+ * - Misfire occurs ONLY if EVERY target's attack roll falls within the effective misfire range!
+ */
+export interface ScatterConeAttackResult {
+  readonly perTargetResults: readonly FullAttackResolutionResult[];
+  readonly allMisfired: boolean;
+  readonly misfireResult: FirearmMisfireResult | null;
+}
+
+export function resolveScatterConeAttack(input: {
+  readonly baseInput: Omit<ActionAttackInput, "target" | "fullAttack" | "attacks">;
+  readonly targets: readonly TargetCombatProfile[];
+  readonly firearmSpec: FirearmActionSpec;
+  readonly rng?: CombatRng;
+}): ScatterConeAttackResult {
+  const rng = input.rng ?? input.baseInput.rng ?? createDefaultRng();
+  const effectiveMisfire = Math.max(
+    0,
+    Math.floor(input.firearmSpec.baseMisfire)
+      + (input.firearmSpec.broken ? 4 : 0)
+      + (input.firearmSpec.alchemicalCartridge ? 1 : 0),
+  );
+
+  const perTargetResults: FullAttackResolutionResult[] = [];
+  const naturalRolls: number[] = [];
+
+  for (let i = 0; i < input.targets.length; i += 1) {
+    const tgt = input.targets[i]!;
+    const scatterMod: PredicatedAttackModifier = {
+      target: "ranged",
+      value: -2,
+      bonusType: "penalty",
+      sourceTag: "firearm:scatter-cone",
+      sourceLabel: "Scatter Cone",
+    };
+    const res = resolveAction({
+      ...input.baseInput,
+      target: tgt,
+      fullAttack: false,
+      // Scatter shots cannot score critical hits (UC p. 137)
+      disableCrits: true,
+      // Suppress per-target misfire; scatter misfires ONLY if ALL rolls misfire!
+      firearmSpec: null,
+      attackModifiers: [...(input.baseInput.attackModifiers ?? []), scatterMod],
+      rng,
+    });
+    // Ensure Nat 20 never threatens crit on scatter
+    const sanitizedAttacks = res.attacks.map((atk) => {
+      naturalRolls.push(atk.naturalRoll);
+      if (atk.hitStatus === "critical-hit") {
+        return { ...atk, hitStatus: "hit" as const, critConfirm: null };
+      }
+      return { ...atk, critConfirm: null };
+    });
+    perTargetResults.push({ ...res, attacks: sanitizedAttacks, critCount: 0 });
+  }
+
+  const allMisfired = naturalRolls.length > 0 && naturalRolls.every((r) => r <= effectiveMisfire);
+  let misfireResult: FirearmMisfireResult | null = null;
+  if (allMisfired) {
+    if (!input.firearmSpec.broken) {
+      misfireResult = {
+        misfired: true,
+        effectiveMisfire,
+        becameBroken: true,
+        exploded: false,
+      };
+    } else if (input.firearmSpec.era === "early") {
+      const expFormula = input.firearmSpec.explosionFormula
+        ?? input.baseInput.damageInstances[0]?.formula
+        ?? "1d8";
+      const rolledExp = rollDiceFormula(expFormula, rng, "scatter:misfire-explosion");
+      misfireResult = {
+        misfired: true,
+        effectiveMisfire,
+        becameBroken: false,
+        exploded: true,
+        explosionDamage: Math.max(1, Math.floor(rolledExp.total)),
+        explosionSaveDc: 12,
+        explosionRadiusFt: 5,
+      };
+    } else {
+      misfireResult = {
+        misfired: true,
+        effectiveMisfire,
+        becameBroken: false,
+        exploded: false,
+      };
+    }
+  }
+
+  return {
+    perTargetResults,
+    allMisfired,
+    misfireResult,
+  };
+}
+
+/**
+ * PF1e CRB pp. 120, 125 Cleave & Great Cleave Standard-Action Sequence:
+ * - Primary hit at full BAB unlocks follow-up full-BAB swing vs an adjacent target in reach
+ *   (1 follow-up for Cleave; chained for Great Cleave, max 1× per target per round).
+ * - Always imposes `-2 AC` until the start of the attacker's next turn.
+ */
+export interface CleaveSequenceResult {
+  readonly mode: "cleave" | "great-cleave";
+  readonly acPenaltyApplied: -2;
+  readonly steps: readonly { readonly targetTokenId: string; readonly resolution: FullAttackResolutionResult }[];
+}
+
+export function resolveCleaveSequence(input: {
+  readonly mode: "cleave" | "great-cleave";
+  readonly baseInput: Omit<ActionAttackInput, "target" | "fullAttack" | "attacks" | "cleaveMode">;
+  readonly orderedTargets: readonly TargetCombatProfile[];
+  readonly rng?: CombatRng;
+}): CleaveSequenceResult {
+  const rng = input.rng ?? input.baseInput.rng ?? createDefaultRng();
+  const maxAttacks = input.mode === "great-cleave" ? input.orderedTargets.length : Math.min(2, input.orderedTargets.length);
+  const attackedIds = new Set<string>();
+  const steps: { readonly targetTokenId: string; readonly resolution: FullAttackResolutionResult }[] = [];
+
+  for (let i = 0; i < input.orderedTargets.length && steps.length < maxAttacks; i += 1) {
+    const tgt = input.orderedTargets[i]!;
+    if (attackedIds.has(tgt.tokenId)) continue;
+    attackedIds.add(tgt.tokenId);
+
+    const res = resolveAction({
+      ...input.baseInput,
+      target: tgt,
+      fullAttack: false,
+      cleaveMode: input.mode,
+      rng,
+    });
+    steps.push({ targetTokenId: tgt.tokenId, resolution: res });
+    if (res.hitCount === 0) break;
+  }
+
+  return {
+    mode: input.mode,
+    acPenaltyApplied: -2,
+    steps,
   };
 }
 

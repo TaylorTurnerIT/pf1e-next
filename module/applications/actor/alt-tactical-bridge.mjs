@@ -21,6 +21,7 @@ import {
   stepDamageDie,
 } from "../../rules/index.ts";
 import {
+  buildCombinedFullAttackRoutine,
   buildUnifiedStrikes,
   collectDrBypassTraits,
   formatSignedBonus,
@@ -786,6 +787,38 @@ export function extractStrikeItemInput(item, actorSystem = {}, gripOverrides = {
   const naturalPrimary = typeof firstAction?.naturalAttack?.primary === "boolean"
     ? firstAction.naturalAttack.primary
     : (typeof sys.primaryAttack === "boolean" ? sys.primaryAttack : undefined);
+  // Extract limbId for mixed weapon+natural limb exclusivity (Bestiary 1 pp. 301-302)
+  const limbId = firstAction?.naturalAttack?.limbId
+    ?? sys.limbId
+    ?? item?.flags?.["pf1-next"]?.limbId
+    ?? null;
+  // Extract firearm misfire, cartridge, scatter, and era metadata (UC pp. 136-139)
+  const rawMisfire = firstAction?.misfire ?? sys.ammo?.misfire ?? sys.misfire;
+  const misfireRange = (rawMisfire !== undefined && rawMisfire !== null && rawMisfire !== "" && Number.isFinite(Number(rawMisfire)))
+    ? Math.max(0, Math.floor(Number(rawMisfire)))
+    : undefined;
+  const alchemicalCartridge = Boolean(
+    firstAction?.ammo?.alchemicalCartridge
+    || sys.ammo?.alchemicalCartridge
+    || /alchemical\s+cartridge|paper\s+cartridge/i.test(String(ammo?.name ?? "")),
+  );
+  const isScatter = Boolean(
+    normalizedProps.sct
+    || normalizedProps.scatter
+    || firstAction?.scatter
+    || /\b(?:blunderbuss|dragon\s+pistol|shotgun|scatter)\b/i.test(String(item.name ?? "")),
+  );
+  const rawScatterCone = firstAction?.scatterConeFt ?? sys.scatterConeFt;
+  const scatterConeFt = (rawScatterCone !== undefined && Number.isFinite(Number(rawScatterCone)) && Number(rawScatterCone) > 0)
+    ? Math.floor(Number(rawScatterCone))
+    : undefined;
+  const firearmEra = sys.firearmEra === "early" || sys.firearmEra === "advanced" ? sys.firearmEra : undefined;
+  const rawCapacity = sys.ammo?.capacity ?? firstAction?.ammo?.capacity;
+  const capacity = (rawCapacity !== undefined && rawCapacity !== null && Number.isFinite(Number(rawCapacity)) && Number(rawCapacity) > 0)
+    ? Math.floor(Number(rawCapacity))
+    : undefined;
+  const isBomb = (isSplash && /\bbomb\b/i.test(String(item.name ?? "")))
+    || /\balchemist(?:'s)?\s+bomb\b/i.test(String(item.name ?? ""));
   // Master Spec v2.5 L3.2: extract `naturalCount` from leading/parenthetical counts (e.g. "2 Wings", "Claws (2)")
   let naturalCount;
   if (sys.subType === "natural") {
@@ -850,7 +883,15 @@ export function extractStrikeItemInput(item, actorSystem = {}, gripOverrides = {
     rangeIncrementFt,
     ammo,
     isTouch,
-    ...(isSplash ? { isSplash: true } : {}),
+    ...(isSplash || isBomb ? { isSplash: true } : {}),
+    ...(isBomb ? { isBomb: true } : {}),
+    ...(firearmEra ? { firearmEra } : {}),
+    ...(misfireRange === undefined ? {} : { misfireRange }),
+    ...(alchemicalCartridge ? { alchemicalCartridge: true } : {}),
+    ...(isScatter ? { isScatter: true } : {}),
+    ...(scatterConeFt === undefined ? {} : { scatterConeFt }),
+    ...(capacity === undefined ? {} : { capacity }),
+    ...(limbId ? { limbId: String(limbId) } : {}),
     ...(isReachWeapon ? { isReachWeapon: true } : {}),
     ...(actionBonus === 0 ? {} : { actionBonus }),
     ...(attackAbilityOverride === undefined ? {} : { attackAbilityOverride }),
@@ -893,8 +934,100 @@ function collectPassiveFeatOptions(items) {
     if (n.includes("double slice")) opts.push("self:feat:double-slice");
     if (n.includes("multiattack")) opts.push("self:feat:multiattack");
     if (n.includes("blind-fight")) opts.push("self:feat:blind-fight");
+    if (n.includes("critical focus")) opts.push("self:feat:critical-focus");
+    if (n.includes("rapid reload")) opts.push("self:feat:rapid-reload");
+    if (n.includes("musket master") || n.includes("fast musket")) opts.push("self:archetype:musket-master", "self:feature:fast-musket");
+    if (n.includes("savage charge")) opts.push("self:feat:savage-charge");
+    if (n.includes("pounce")) opts.push("self:feature:pounce");
+    if (n.includes("great cleave")) opts.push("self:feat:great-cleave", "self:feat:cleave");
+    else if (n.includes("cleave")) opts.push("self:feat:cleave");
   }
   return opts;
+}
+
+/**
+ * Parse parenthetical weapon-choice feats from standard Foundry PF1 feat items
+ * (`Improved Critical (Scimitar)`, `Weapon Focus (Longsword)`, `Weapon Specialization`, etc.),
+ * skipping any feat that already carries explicit `flags["pf1-next"].rules`.
+ *
+ * @param items
+ */
+function extractFoundryWeaponChoiceFeats(items) {
+  const choices = {
+    weaponFocus: [],
+    greaterWeaponFocus: [],
+    weaponSpecialization: [],
+    greaterWeaponSpecialization: [],
+    improvedCritical: [],
+  };
+  const extractChoice = (item, prefixRe) => {
+    const rawName = String(item.name ?? "").trim();
+    const paren = /\(([^)]+)\)/.exec(rawName);
+    if (paren?.[1]?.trim()) return paren[1].trim().toLowerCase();
+    const explicit = item.system?.weaponChoice ?? item.flags?.["pf1-next"]?.weaponChoice;
+    if (typeof explicit === "string" && explicit.trim()) return explicit.trim().toLowerCase();
+    const tag = String(item.system?.tag ?? "").trim().toLowerCase();
+    if (tag && prefixRe.test(tag)) {
+      const stripped = tag.replace(prefixRe, "").replaceAll(/[_-]+/g, " ").trim();
+      if (stripped) return stripped;
+    }
+    return null;
+  };
+  for (const item of items) {
+    if (item.system?.disabled) continue;
+    if (item.type !== "feat") continue;
+    const itemRules = Array.isArray(item.flags?.["pf1-next"]?.rules) ? item.flags["pf1-next"].rules : [];
+    if (itemRules.length > 0) continue;
+    const name = String(item.name ?? "");
+    const lower = name.toLowerCase();
+    if (lower.includes("improved critical")) {
+      const ch = extractChoice(item, /^improved[_-]?critical[_-]?/i);
+      if (ch && !choices.improvedCritical.includes(ch)) choices.improvedCritical.push(ch);
+    }
+    else if (lower.includes("greater weapon focus")) {
+      const ch = extractChoice(item, /^greater[_-]?weapon[_-]?focus[_-]?/i);
+      if (ch && !choices.greaterWeaponFocus.includes(ch)) choices.greaterWeaponFocus.push(ch);
+    }
+    else if (lower.includes("weapon focus")) {
+      const ch = extractChoice(item, /^weapon[_-]?focus[_-]?/i);
+      if (ch && !choices.weaponFocus.includes(ch)) choices.weaponFocus.push(ch);
+    }
+    else if (lower.includes("greater weapon specialization")) {
+      const ch = extractChoice(item, /^greater[_-]?weapon[_-]?specialization[_-]?/i);
+      if (ch && !choices.greaterWeaponSpecialization.includes(ch)) choices.greaterWeaponSpecialization.push(ch);
+    }
+    else if (lower.includes("weapon specialization")) {
+      const ch = extractChoice(item, /^weapon[_-]?specialization[_-]?/i);
+      if (ch && !choices.weaponSpecialization.includes(ch)) choices.weaponSpecialization.push(ch);
+    }
+  }
+  return choices;
+}
+
+/**
+ * Extract canonical creature alignment subtypes (`good`, `evil`, `lawful`, `chaotic`) from
+ * actor traits and embedded `race` items for Bestiary pp. 307-309 DR bypass on BOTH natural
+ * and wielded weapon attacks.
+ *
+ * @param actor
+ */
+function extractActorAlignmentSubtypes(actor) {
+  const ALIGN = new Set(["good", "evil", "lawful", "chaotic"]);
+  const out = new Set();
+  for (const sub of unwrapTraitList(actor?.system?.traits?.creatureSubtypes)) {
+    if (ALIGN.has(sub)) out.add(sub);
+  }
+  for (const item of Array.from(actor?.items ?? [])) {
+    if (String(item?.type ?? "").toLowerCase() !== "race") continue;
+    const rawSub = item.system?.creatureSubtypes;
+    const subs = typeof rawSub === "string"
+      ? rawSub.split(/[,;]+/).map((s) => s.trim().toLowerCase()).filter(Boolean)
+      : unwrapTraitList(rawSub);
+    for (const sub of subs) {
+      if (ALIGN.has(sub)) out.add(sub);
+    }
+  }
+  return Array.from(out);
 }
 
 /**
@@ -906,7 +1039,7 @@ function collectPassiveFeatOptions(items) {
  * @param classes
  * @param stanceSuboptions
  */
-export function synthesizeActorStanceRules(items, activeStances, classes = {}, stanceSuboptions = {}) {
+export function synthesizeActorStanceRules(items, activeStances, classes = {}, stanceSuboptions = {}, actor = null) {
   const rules = [];
   const hasOption = (opt) => activeStances.has(opt);
 
@@ -915,6 +1048,24 @@ export function synthesizeActorStanceRules(items, activeStances, classes = {}, s
       const itemRules = Array.isArray(item.flags?.["pf1-next"]?.rules) ? item.flags["pf1-next"].rules : [];
       return itemRules.some((r) => r?.option === optionKey || (Array.isArray(r?.predicate) && r.predicate.includes(optionKey)));
     });
+
+  // Critical Focus (+4 untyped bonus to critical confirmation rolls; CRB p. 120)
+  const hasCriticalFocusFeat = items.some(
+    (i) => !i.system?.disabled && i.type === "feat" && /\bcritical\s+focus\b/i.test(String(i.name ?? "")),
+  );
+  const hasCustomCriticalFocus = items.some((item) => {
+    const itemRules = Array.isArray(item.flags?.["pf1-next"]?.rules) ? item.flags["pf1-next"].rules : [];
+    return itemRules.some((r) => r?.key === "CriticalSpec" && (r?.confirmBonus !== undefined || /critical[- ]?focus/i.test(String(r?.sourceTag ?? r?.label ?? ""))));
+  });
+  if (hasCriticalFocusFeat && !hasCustomCriticalFocus) {
+    rules.push({
+      key: "CriticalSpec",
+      selector: "attack",
+      confirmBonus: 4,
+      sourceTag: "feat:critical-focus",
+      label: "Critical Focus",
+    });
+  }
 
   // Smite Evil (Paladin)
   if (items.some((i) => /smite\s+evil/i.test(String(i.name ?? ""))) && hasOption("self:mode:smite-evil") && !hasCustomRuleFor("self:mode:smite-evil")) {
@@ -941,10 +1092,11 @@ export function synthesizeActorStanceRules(items, activeStances, classes = {}, s
   }
 
   // EitR Defensive Stance (BAB >= 1 universal combat option: -step melee atk/CMB, +step dodge AC; Master Spec v2.5 L3.3)
+  // Uses canonical `stance:defensive-stance:*` sourceTags shared with `core-mechanics.ts` & `strike-factory.ts`.
   if (hasOption("self:mode:defensive-stance") && !hasCustomRuleFor("self:mode:defensive-stance")) {
     rules.push(
-      { key: "FlatModifier", selector: ["melee-attack", "cmb"], value: "-(1 + floor(@attributes.bab.total / 4))", bonusType: "penalty", sourceTag: "eitr:defensive-stance:penalty", label: "Defensive Stance", predicate: ["self:mode:defensive-stance", { gte: ["actor:bab", 1] }] },
-      { key: "FlatModifier", selector: "ac", value: "1 + floor(@attributes.bab.total / 4)", bonusType: "dodge", sourceTag: "eitr:defensive-stance:ac", label: "Defensive Stance", predicate: ["self:mode:defensive-stance", { gte: ["actor:bab", 1] }] },
+      { key: "FlatModifier", selector: ["melee-attack", "cmb"], value: "-(1 + floor(@attributes.bab.total / 4))", bonusType: "penalty", sourceTag: "stance:defensive-stance:atk", label: "Defensive Stance", predicate: ["self:mode:defensive-stance", { gte: ["actor:bab", 1] }] },
+      { key: "FlatModifier", selector: "ac", value: "1 + floor(@attributes.bab.total / 4)", bonusType: "dodge", sourceTag: "stance:defensive-stance:ac", label: "Defensive Stance", predicate: ["self:mode:defensive-stance", { gte: ["actor:bab", 1] }] },
     );
   }
 
@@ -1055,10 +1207,12 @@ export function synthesizeActorStanceRules(items, activeStances, classes = {}, s
     }
   }
 
-  // Fighting Defensively (-4 attack, +2 dodge AC)
+  // Fighting Defensively (-4 attack, +2 dodge AC, or +3 dodge AC with 3+ Acrobatics ranks; CRB p. 184)
   if (hasOption("self:mode:fighting-defensively") && !hasCustomRuleFor("self:mode:fighting-defensively")) {
+    const acrRanks = Number(actor?.system?.skills?.acr?.rank ?? actor?.system?.skills?.acrobatics?.rank ?? 0) || 0;
+    const dodgeAc = acrRanks >= 3 ? 3 : 2;
     rules.push(
-      { key: "FlatModifier", selector: "ac", value: 2, bonusType: "dodge", sourceTag: "mode:fighting-defensively:ac", label: "Fighting Defensively", predicate: ["self:mode:fighting-defensively"] },
+      { key: "FlatModifier", selector: "ac", value: dodgeAc, bonusType: "dodge", sourceTag: "stance:fighting-defensively:ac", label: "Fighting Defensively", predicate: ["self:mode:fighting-defensively"] },
     );
   }
 
@@ -1458,9 +1612,26 @@ export function buildPipelineBundleFromActor(
         strikeItems.push(extractStrikeItemInput(item, sys, gripOverrides, actor));
       }
     }
+    else if (
+      item.type === "equipment"
+      && enabled
+      && item.system?.equipped !== false
+      && String(item.system?.subType ?? "").toLowerCase() === "shield"
+    ) {
+      // Forward equipped shields so `resolveRoutineLimbBudget` tracks shield hand occupancy (Bestiary 1 p. 301).
+      strikeItems.push({
+        id: String(item.id),
+        name: String(item.name ?? "Shield"),
+        type: "equipment",
+        subType: "shield",
+        equipped: true,
+        carried: Boolean(item.system?.carried ?? true),
+        enabled: true,
+      });
+    }
   }
 
-  const synthesizedRules = synthesizeActorStanceRules(items, activeStances, classes, stanceSuboptions);
+  const synthesizedRules = synthesizeActorStanceRules(items, activeStances, classes, stanceSuboptions, actor);
   rules.push(...synthesizedRules);
 
   // Master Spec v2.5 L2.6: resolve spatial aura rules & AMF strictly per token (NEVER actor-wide flags!)
@@ -1556,11 +1727,15 @@ export function buildPipelineBundleFromActor(
   const targetCreatureOptions = canExposeTargetTypes
     ? collectTargetCreatureRollOptions(spatialOptions?.targetToken ?? null)
     : [];
+  const actionModeTag = typeof spatialOptions?.actionModeTag === "string" && spatialOptions.actionModeTag.trim()
+    ? spatialOptions.actionModeTag.trim()
+    : null;
   const strikeRollOptions = {
     options: new Set([
       ...combinedOptions,
       ...preparedActor.stage1.rollOptions.filter((r) => r.enabled).map((r) => r.option),
       ...targetCreatureOptions,
+      ...(actionModeTag ? [actionModeTag] : []),
     ]),
     gripOverrides,
   };
@@ -1603,17 +1778,37 @@ export function buildPipelineBundleFromActor(
     }
   }
   const enabledManeuvers = Array.from(enabledManeuversSet);
+  const weaponChoices = extractFoundryWeaponChoiceFeats(items);
+  const attackerAlignmentSubtypes = extractActorAlignmentSubtypes(actor);
+  const hasEquippedShield = strikeItems.some((it) => it.type === "equipment" && it.subType === "shield" && it.equipped !== false);
+  const wearingArmorOrShield = equippedArmors.some((a) => a.equipped !== false) || hasEquippedShield;
+  const wearingMediumOrHeavyArmorOrShield = hasEquippedShield || items.some((it) => {
+    if (it.type !== "equipment" || it.system?.equipped === false || it.system?.disabled) return false;
+    const sub = String(it.system?.subType ?? "").toLowerCase();
+    if (sub === "shield") return true;
+    if (sub === "armor") {
+      const armorCat = String(it.system?.equipmentSubtype ?? it.system?.armor?.type ?? "").toLowerCase();
+      if (armorCat.includes("medium") || armorCat.includes("heavy")) return true;
+      return !armorCat.includes("light") && Number(it.system?.armor?.value ?? 0) >= 5;
+    }
+    return false;
+  });
 
-  const strikeActorInput = (unarmedDamageDie || enabledManeuvers.length > 0)
-    ? {
-        preparedState: preparedActor,
-        bab: preparedActor.stage1._inputSnapshot.bab,
-        abilityMods: preparedActor.stage2.abilityMods,
-        ...(unarmedDamageDie ? { unarmedDamageDie } : {}),
-        ...(enabledManeuvers.length > 0 ? { enabledManeuvers } : {}),
-      }
-    : preparedActor;
+  const strikeActorInput = {
+    preparedState: preparedActor,
+    bab: preparedActor.stage1._inputSnapshot.bab,
+    abilityMods: preparedActor.stage2.abilityMods,
+    classes,
+    wearingArmorOrShield,
+    wearingMediumOrHeavyArmorOrShield,
+    ...(attackerAlignmentSubtypes.length > 0 ? { attackerAlignmentSubtypes } : {}),
+    weaponChoices,
+    ...(unarmedDamageDie ? { unarmedDamageDie } : {}),
+    ...(enabledManeuvers.length > 0 ? { enabledManeuvers } : {}),
+  };
   const unifiedStrikes = buildUnifiedStrikes(strikeActorInput, strikeItems, strikeRollOptions);
+  const naturalRoutine = buildCombinedFullAttackRoutine(strikeActorInput, strikeItems, strikeRollOptions, "natural");
+  const mixedRoutine = buildCombinedFullAttackRoutine(strikeActorInput, strikeItems, strikeRollOptions, "mixed");
   const bonusLedger = buildReconciledActorBonusLedger(actor, preparedActor, {
     spatialState: resolvedSpatialState,
   });
@@ -1625,7 +1820,11 @@ export function buildPipelineBundleFromActor(
     bonusLedger,
     ownedStanceItems,
     strikeItems,
+    strikeActorInput,
+    strikeRollOptions,
     unifiedStrikes,
+    naturalRoutine,
+    mixedRoutine,
     spatialState: resolvedSpatialState,
     inAntimagicField: Boolean(resolvedSpatialState?.inAntimagicField),
     spatialRefusalReason,
@@ -1715,13 +1914,26 @@ export function adaptFoundryTokenToTactical(token, gridSizePx = 100, activeStrik
     }
   }
 
-  // Creature types/subtypes immune to flanking (Elemental, Ooze, Swarm) — supports PF1 v12/v14 Trait & legacy arrays
-  const creatureTypes = unwrapTraitList(sys.traits?.creatureTypes);
-  const creatureSubtypes = unwrapTraitList(sys.traits?.creatureSubtypes);
+  // Creature types/subtypes immune to flanking (Elemental, Ooze, Swarm) — checks both actor traits
+  // AND embedded `race` items, plus `creatureSubtypes.includes("elemental")` (Bestiary 1 p. 308)!
+  const creatureTypes = [...unwrapTraitList(sys.traits?.creatureTypes)];
+  const creatureSubtypes = [...unwrapTraitList(sys.traits?.creatureSubtypes)];
+  for (const item of items) {
+    if (String(item?.type ?? "").toLowerCase() !== "race") continue;
+    const rTypes = typeof item.system?.creatureTypes === "string"
+      ? [item.system.creatureTypes.trim().toLowerCase()]
+      : unwrapTraitList(item.system?.creatureTypes);
+    const rSubs = typeof item.system?.creatureSubtypes === "string"
+      ? item.system.creatureSubtypes.split(/[,;]+/).map((s) => s.trim().toLowerCase()).filter(Boolean)
+      : unwrapTraitList(item.system?.creatureSubtypes);
+    for (const t of rTypes) if (t && !creatureTypes.includes(t)) creatureTypes.push(t);
+    for (const s of rSubs) if (s && !creatureSubtypes.includes(s)) creatureSubtypes.push(s);
+  }
   const hasSwarmItem = items.some((i) => !i.system?.disabled && /\bswarm\s+traits\b/i.test(String(i.name ?? "")));
   if (
     creatureTypes.some((t) => t === "ooze" || t === "elemental" || t === "swarm")
     || creatureSubtypes.includes("swarm")
+    || creatureSubtypes.includes("elemental")
     || hasSwarmItem
   ) {
     cannotBeFlanked = true;
@@ -1867,6 +2079,18 @@ function canExposeTargetCreatureTypes({ targetToken, isGM, gmPrivacyMode }) {
   return true;
 }
 
+function collectTargetAlignmentRollOptions(alignmentRaw) {
+  const align = String(alignmentRaw ?? "").trim().toLowerCase();
+  if (!align) return [];
+  const opts = ["target:alignment:known"];
+  if (align === "lg" || align === "ng" || align === "cg" || align.includes("good")) opts.push("target:alignment:good");
+  if (align === "le" || align === "ne" || align === "ce" || align.includes("evil")) opts.push("target:alignment:evil");
+  if (align === "lg" || align === "ln" || align === "le" || align.includes("lawful")) opts.push("target:alignment:lawful");
+  if (align === "cg" || align === "cn" || align === "ce" || align.includes("chaotic")) opts.push("target:alignment:chaotic");
+  if (align === "n" || align === "tn" || align === "neutral") opts.push("target:alignment:neutral");
+  return opts;
+}
+
 function collectTargetCreatureRollOptions(targetToken) {
   if (!targetToken) return [];
   const profile = buildTargetCombatProfileFromToken(targetToken);
@@ -1880,6 +2104,7 @@ function collectTargetCreatureRollOptions(targetToken) {
     const norm = String(s).trim().toLowerCase();
     if (norm) opts.push(`target:subtype:${norm}`);
   }
+  opts.push(...collectTargetAlignmentRollOptions(profile.alignment));
   return opts;
 }
 
@@ -2144,8 +2369,17 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
   let attackerTacticalPre = null;
   if (!targetToken && attackerToken) {
     attackerTacticalPre = adaptFoundryTokenToTactical(attackerToken, gridSizePx, strike, activeStances);
+    const firearmDecision = resolveFirearmRangeDecision({
+      isFirearm: Boolean(strike?.isFirearm),
+      firearmEra: strike?.firearmEra ?? null,
+      distanceFt: 0,
+      rangeIncrementFt,
+    });
+    const maxIncrements = strike?.isFirearm
+      ? firearmDecision.maxIncrements
+      : (isThrown ? 5 : 10);
     const maxRangedFt = !isMelee && rangeIncrementFt
-      ? rangeIncrementFt * (isThrown ? 5 : 10)
+      ? rangeIncrementFt * maxIncrements
       : Infinity;
 
     const candidates = placeables
@@ -2740,22 +2974,30 @@ export function computeAttackDialogPreview({ strike, mode = "full", attackIndex 
     advisoryWarnings.push("Target is outside legal reach/range — rolling untargeted unless Manual Range Override is checked.");
   }
 
+  const bakedAtkTags = new Set(
+    (strike?.breakdown?.attackModifiers ?? []).map((m) => String(m?.sourceTag ?? "").trim().toLowerCase()),
+  );
+  const flankingAlreadyBaked = bakedAtkTags.has("tactical:flanking") || bakedAtkTags.has("situation:flanking");
+  const higherGroundAlreadyBaked = bakedAtkTags.has("tactical:higher-ground") || bakedAtkTags.has("situation:high-ground");
+  const chargeAlreadyBaked = bakedAtkTags.has("tactical:charge") || bakedAtkTags.has("situation:charge");
+
   if (flankingActive) {
-    situationalAttackDelta += flankingBonus;
+    if (!flankingAlreadyBaked) situationalAttackDelta += flankingBonus;
     modifierTags.push(`Flanking +${flankingBonus}${flankingIsOverride ? " (Manual)" : " (Auto)"}`);
   }
   else if (flankingIsOverride) {
     modifierTags.push("Flanking OFF (Manual)");
   }
   if (higherGround) {
-    situationalAttackDelta += 1;
+    if (!higherGroundAlreadyBaked) situationalAttackDelta += 1;
     modifierTags.push("Higher Ground +1");
   }
+  const hasPounce = Boolean(actor && actorHasFeatOrFeature(actor, /\bpounce\b/i));
   if (charge) {
-    situationalAttackDelta += 2;
+    if (!chargeAlreadyBaked) situationalAttackDelta += 2;
     modifierTags.push("Charge +2 (−2 AC, 1 rd)");
-    if (mode === "full" && (strike?.attacks?.length ?? 0) > 1) {
-      advisoryWarnings.push("Charge normally allows one attack unless you have Pounce. −2 AC applies for 1 round when rolled.");
+    if (mode === "full" && (strike?.attacks?.length ?? 0) > 1 && !hasPounce) {
+      advisoryWarnings.push("Charge allows one attack without Pounce — clamped to 1 attack. −2 AC applies for 1 round when rolled.");
     }
   }
   if (targetProne) {
@@ -2796,8 +3038,29 @@ export function computeAttackDialogPreview({ strike, mode = "full", attackIndex 
     const clampedIdx = Math.max(0, Math.min(allChips.length - 1, Number(attackIndex) || 0));
     selectedChips = allChips[clampedIdx] ? [allChips[clampedIdx]] : [{ index: 0, bonus: 0, formattedBonus: "+0", kind: "primary" }];
   }
+  else if (charge && !hasPounce) {
+    // CRB p. 198: Charge permits only a single attack unless the attacker has Pounce!
+    selectedChips = allChips[0] ? [allChips[0]] : [{ index: 0, bonus: 0, formattedBonus: "+0", kind: "primary" }];
+  }
   else {
     selectedChips = allChips.length > 0 ? allChips : [{ index: 0, bonus: 0, formattedBonus: "+0", kind: "primary" }];
+  }
+
+  // UC pp. 136-138: Cap firearm full-attack shots when reload action is NOT free!
+  if (
+    mode === "full"
+    && selectedChips.length > 1
+    && strike?.isFirearm
+    && strike.firearmSpec
+    && strike.firearmSpec.effectiveReloadAction !== "free"
+  ) {
+    const chamberCap = Math.max(1, Number(strike.firearmSpec.capacity ?? strike.ammo?.capacity ?? 1) || 1);
+    if (selectedChips.length > chamberCap) {
+      selectedChips = selectedChips.slice(0, chamberCap);
+      advisoryWarnings.push(
+        `Reload requires a ${strike.firearmSpec.effectiveReloadAction} action — capped to ${chamberCap} loaded shot(s) this full attack.`,
+      );
+    }
   }
 
   let perChipAmmoAtkDeltas = [];
@@ -3227,8 +3490,9 @@ function resolveStrikeWeaponBypassSpec(strike, weaponItemDoc) {
     materials: fallbackMaterials,
     alignments: fallbackAlignments,
     specialQualities: extractMagicModQualities(weaponItemDoc?.system),
-    isNaturalAttack: false,
+    isNaturalAttack: strike?.category === "natural",
     attackerDrTraits: [],
+    attackerAlignmentSubtypes: Array.isArray(strike?.attackerAlignmentSubtypes) ? strike.attackerAlignmentSubtypes : [],
     isMagical: weaponEnhancement >= 1,
   };
 }
@@ -3439,6 +3703,13 @@ export async function executeStrikeAttackRoll({
   const defenseKind = isManeuver ? "cmd" : (isTouch ? "touch" : "ac");
   const attackLedgerTarget = isMelee ? "melee" : "ranged";
 
+  const bakedStrikeAtkTags = new Set(
+    (effectiveStrike?.breakdown?.attackModifiers ?? []).map((m) => String(m?.sourceTag ?? "").trim().toLowerCase()),
+  );
+  const strikeFlankingBaked = bakedStrikeAtkTags.has("tactical:flanking") || bakedStrikeAtkTags.has("situation:flanking");
+  const strikeHigherGroundBaked = bakedStrikeAtkTags.has("tactical:higher-ground") || bakedStrikeAtkTags.has("situation:high-ground");
+  const strikeChargeBaked = bakedStrikeAtkTags.has("tactical:charge") || bakedStrikeAtkTags.has("situation:charge");
+
   const attackModifiers = [];
   if (preview.smiteAtkAdjust !== 0) {
     attackModifiers.push({
@@ -3449,7 +3720,7 @@ export async function executeStrikeAttackRoll({
       sourceLabel: "Smite Evil (Non-Evil Target)",
     });
   }
-  if (preview.flankingActive) {
+  if (preview.flankingActive && !strikeFlankingBaked) {
     attackModifiers.push({
       target: attackLedgerTarget,
       bonusType: "circumstance",
@@ -3458,7 +3729,7 @@ export async function executeStrikeAttackRoll({
       sourceLabel: preview.flankingIsOverride ? "Flanking (Manual)" : "Flanking (Auto)",
     });
   }
-  if (isMelee && formState.higherGround) {
+  if (isMelee && formState.higherGround && !strikeHigherGroundBaked) {
     attackModifiers.push({
       target: attackLedgerTarget,
       bonusType: "circumstance",
@@ -3467,7 +3738,7 @@ export async function executeStrikeAttackRoll({
       sourceLabel: "Higher Ground",
     });
   }
-  if (isMelee && formState.charge) {
+  if (isMelee && formState.charge && !strikeChargeBaked) {
     attackModifiers.push({
       target: attackLedgerTarget,
       bonusType: "untyped",
@@ -3523,6 +3794,7 @@ export async function executeStrikeAttackRoll({
     isManyshot: Boolean(chip.manyshot),
     isHaste: chip.kind === "haste",
     isRapidShot: chip.kind === "rapid-shot",
+    ...(chip.damageDelta ? { damageBonusDelta: chip.damageDelta } : {}),
   }));
 
   // Plan ammunition BEFORE rolling (Manyshot = 2 arrows, abundant = 0 debit); debit AFTER ChatMessage succeeds!
@@ -3604,12 +3876,23 @@ export async function executeStrikeAttackRoll({
   };
 
   // Suppress targeted resolution for known illegal reach/range unless Manual Range Override is enabled
-  const targetProfile = tactical?.targetToken && !preview.suppressTargetedHit
+  const rawTargetProfile = tactical?.targetToken && !preview.suppressTargetedHit
     ? buildTargetCombatProfile(tactical.targetToken, {
         ...targetOverrides,
         concealmentPercent: preview.concealmentPercent,
       })
     : null;
+  // Attach authoritative target alignment tags onto targetProfile.rollOptions (never public actionInput!)
+  // so Holy/Unholy/Axiomatic/Anarchic resolve accurately without leaking alignment to players!
+  const targetAlignOpts = rawTargetProfile?.alignment
+    ? collectTargetAlignmentRollOptions(rawTargetProfile.alignment)
+    : [];
+  const targetProfile = rawTargetProfile && targetAlignOpts.length > 0
+    ? {
+        ...rawTargetProfile,
+        rollOptions: [...(rawTargetProfile.rollOptions ?? []), ...targetAlignOpts],
+      }
+    : rawTargetProfile;
 
   const clusteredShots = !isMelee && !isManeuver && mode === "full" && slots.length > 1
     && Boolean(effectiveStrike.clusteredShots || actorHasFeatOrFeature(actor, /clustered\s+shots/i));
@@ -3681,6 +3964,36 @@ export async function executeStrikeAttackRoll({
     ? effectiveStrike.selfBacklashFormula.trim()
     : undefined;
   const isIncorporealAttack = isActorOrStrikeIncorporeal(actor, effectiveStrike);
+  const attackerAlignmentSubtypes = Array.isArray(effectiveStrike.attackerAlignmentSubtypes) && effectiveStrike.attackerAlignmentSubtypes.length > 0
+    ? effectiveStrike.attackerAlignmentSubtypes
+    : extractActorAlignmentSubtypes(actor);
+  const firearmActionSpec = effectiveStrike.firearmSpec
+    ? {
+        era: effectiveStrike.firearmSpec.era,
+        baseMisfire: effectiveStrike.firearmSpec.baseMisfire,
+        broken: Boolean(effectiveStrike.firearmSpec.broken),
+        alchemicalCartridge: Boolean(effectiveStrike.firearmSpec.alchemicalCartridge),
+        isScatter: Boolean(effectiveStrike.firearmSpec.isScatter),
+        scatterConeFt: effectiveStrike.firearmSpec.scatterConeFt ?? null,
+        explosionFormula: effectiveStrike.damageParts?.[0]?.dice ?? "1d8",
+      }
+    : null;
+  const splashActionSpec = effectiveStrike.splashSpec
+    ? {
+        splashDamage: effectiveStrike.splashSpec.splashDamage,
+        splashDamageType: effectiveStrike.splashSpec.splashDamageType,
+        saveDc: effectiveStrike.splashSpec.saveDc ?? null,
+        radiusFt: effectiveStrike.splashSpec.radiusFt,
+        rangeIncrementsThrown: (tactical?.distanceFt && effectiveStrike.rangeIncrementFt)
+          ? Math.max(1, Math.ceil(tactical.distanceFt / effectiveStrike.rangeIncrementFt))
+          : 1,
+      }
+    : null;
+  let effectiveCleaveMode = effectiveStrike.cleaveMode ?? null;
+  if (!effectiveCleaveMode && isMelee && mode === "single") {
+    if (activeStances?.has?.("self:mode:great-cleave")) effectiveCleaveMode = "great-cleave";
+    else if (activeStances?.has?.("self:mode:cleave")) effectiveCleaveMode = "cleave";
+  }
 
   const publicActionInput = {
     actionName: `${effectiveStrike.label}${mode === "full" && slots.length > 1 ? " (Full Attack)" : ""}`,
@@ -3700,10 +4013,21 @@ export async function executeStrikeAttackRoll({
     traits: volleyTraits,
     ...(volleyEnhancement > 0 ? { enhancementBonus: volleyEnhancement } : {}),
     isActualAdamantine,
+    isNaturalAttack: effectiveStrike.category === "natural",
+    ...(effectiveStrike.weaponBypassSpec?.attackerDrTraits?.length > 0
+      ? { attackerDrTraits: effectiveStrike.weaponBypassSpec.attackerDrTraits }
+      : {}),
+    ...(attackerAlignmentSubtypes.length > 0 ? { attackerAlignmentSubtypes } : {}),
     isMagical: volleyIsMagical,
-    ...(effectiveStrike.isSplash ? { isAreaEffect: true } : {}),
+    ...(effectiveStrike.isSplash ? { isAreaEffect: true, isSplash: true } : {}),
+    ...(firearmActionSpec ? { firearmSpec: firearmActionSpec } : {}),
+    ...(splashActionSpec ? { splashSpec: splashActionSpec } : {}),
+    ...(effectiveCleaveMode ? { cleaveMode: effectiveCleaveMode } : {}),
     ...(Array.isArray(effectiveStrike.onHitConditions) && effectiveStrike.onHitConditions.length > 0
       ? { onHitConditions: effectiveStrike.onHitConditions }
+      : {}),
+    ...(Array.isArray(effectiveStrike.onCritConditions) && effectiveStrike.onCritConditions.length > 0
+      ? { onCritConditions: effectiveStrike.onCritConditions }
       : {}),
     ...(selfBacklashFormula ? { selfBacklashFormula } : {}),
     ...(effectiveStrike.ignoresArmorAndShieldAC ? { ignoresArmorAndShieldAC: true } : {}),
@@ -4107,6 +4431,70 @@ export async function executeStrikeAttackRoll({
     ui?.notifications?.warn?.(ammoPlan.warning);
   }
 
+  // UC pp. 136-137: Commit firearm broken / explosion state on misfire after chat creation!
+  if ((resolution.firearmBecameBroken || resolution.firearmExploded) && weaponItemDoc && (!expectsChat || chatMessage)) {
+    try {
+      if (typeof weaponItemDoc.update === "function") {
+        await weaponItemDoc.update({
+          "system.broken": true,
+          ...(resolution.firearmExploded ? { "system.hp.value": 0 } : {}),
+        });
+      }
+    }
+    catch (misfireErr) {
+      console.error("pf1-next | Could not commit firearm misfire state:", misfireErr);
+    }
+    if (resolution.firearmExploded) {
+      ui?.notifications?.warn?.(`${effectiveStrike.label} MISFIRED WHILE BROKEN AND EXPLODED (Ref DC 12 half, 5-ft burst)!`);
+    }
+    else {
+      ui?.notifications?.warn?.(`${effectiveStrike.label} misfired and gained the Broken condition.`);
+    }
+  }
+
+  // CRB pp. 120, 125: Auto-apply the 1-round Cleave (−2 AC until start of next turn) buff on the attacker!
+  if (effectiveCleaveMode && actor && (!expectsChat || chatMessage)) {
+    try {
+      const cleaveDuration = { value: "1", units: "round", end: "turnStart" };
+      const existingCleaveBuff = Array.from(actor.items ?? []).find(
+        (i) => i.type === "buff" && (i.flags?.["pf1-next"]?.autoCleavePenalty === true || i.system?.tag === "pf1-next-cleave-ac-penalty"),
+      );
+      if (existingCleaveBuff && typeof existingCleaveBuff.update === "function") {
+        await existingCleaveBuff.update(
+          { "system.active": true, "system.duration": cleaveDuration },
+          { pf1NextRefreshDuration: true },
+        );
+      }
+      else if (typeof actor.createEmbeddedDocuments === "function") {
+        await actor.createEmbeddedDocuments("Item", [{
+          name: "Cleave (−2 AC)",
+          type: "buff",
+          img: "icons/svg/sword.svg",
+          system: {
+            subType: "temp",
+            active: true,
+            tag: "pf1-next-cleave-ac-penalty",
+            duration: cleaveDuration,
+            changes: {
+              clvacpen: {
+                _id: "clvacpen",
+                formula: "-2",
+                target: "ac",
+                type: "untyped",
+              },
+            },
+          },
+          flags: {
+            "pf1-next": { autoCleavePenalty: true },
+          },
+        }]);
+      }
+    }
+    catch (cleaveErr) {
+      console.error("pf1-next | Could not auto-apply Cleave −2 AC buff:", cleaveErr);
+    }
+  }
+
   // PF1e CRB p. 198: Auto-apply the 1-round Charge (−2 AC until start of next turn) buff on the attacker!
   if (isMelee && formState.charge && actor && (!expectsChat || chatMessage)) {
     try {
@@ -4359,6 +4747,346 @@ export async function executeStrikeDamageRoll({ actor, strike, tactical }) {
   }
 
   return { grandTotal, detailLines, damageInstances, cardData, rolls, chatMessage };
+}
+
+/**
+ * Compute Attack Dialog preview for a Tier-2 Combined Natural or Mixed Weapon+Natural Full Attack Routine.
+ *
+ * @param root0
+ * @param root0.routine
+ * @param root0.tactical
+ * @param root0.formState
+ * @param root0.activeStances
+ * @param root0.actor
+ */
+export function computeCombinedRoutinePreview({ routine, tactical, formState, activeStances = new Set(), actor = null }) {
+  const basePreview = computeAttackDialogPreview({
+    strike: routine?.primaryStrike ?? null,
+    mode: "full",
+    attackIndex: 0,
+    tactical,
+    formState,
+    activeStances,
+    actor,
+    skipAmmoPlan: true,
+  });
+
+  const hasPounce = Boolean(actor && actorHasFeatOrFeature(actor, /\bpounce\b/i));
+  const chargeWithoutPounce = Boolean(formState?.charge && !hasPounce);
+  const rawSlots = Array.isArray(routine?.routineSlots) ? routine.routineSlots : [];
+  const effectiveSlots = chargeWithoutPounce && rawSlots.length > 0 ? [rawSlots[0]] : rawSlots;
+
+  const previewChips = effectiveSlots.map((slot, idx) => {
+    const total = Number(slot.attackBonus ?? 0) + basePreview.situationalAttackDelta;
+    return {
+      index: idx,
+      bonus: slot.attackBonus,
+      totalBonus: total,
+      formattedTotal: formatSignedBonus(total),
+      label: slot.label,
+      kind: slot.kind,
+      tag: slot.tag,
+    };
+  });
+
+  const attackPreviewSummary = previewChips
+    .map((c) => `${c.label} ${c.formattedTotal}`)
+    .join(", ");
+
+  return {
+    ...basePreview,
+    isMelee: true,
+    previewChips,
+    fittedAttackCount: previewChips.length,
+    attackPreviewSummary,
+    damagePreviewSummary: effectiveSlots.length > 0 ? `${effectiveSlots.length} attacks` : "",
+  };
+}
+
+/**
+ * Execute a Tier-2 Combined Natural or Mixed Weapon+Natural Full Attack Routine in a SINGLE
+ * `resolveAction` call using heterogeneous `AttackSlotSpec[]`, posting ONE standard
+ * `attack-next-card.hbs` card with sequential `Apply All Hits` and zero-leak `gmReplay` hydration!
+ *
+ * @param root0
+ * @param root0.actor
+ * @param root0.routine
+ * @param root0.tactical
+ * @param root0.formState
+ * @param root0.activeStances
+ * @param root0.isGM
+ * @param root0.gmPrivacyMode
+ */
+export async function executeCombinedRoutineRoll({
+  actor,
+  routine,
+  tactical,
+  formState = {},
+  activeStances = new Set(),
+  isGM,
+  gmPrivacyMode = false,
+}) {
+  if (!routine || !Array.isArray(routine.routineSlots) || routine.routineSlots.length === 0) {
+    return { blocked: true, reason: "no-routine-slots", warning: "No attacks available in this combined routine.", resolution: null, cardContext: null, persistedCardContext: null, preview: null, rolls: [], chatMessage: null };
+  }
+
+  const actorStatuses = actor?.statuses instanceof Set ? actor.statuses : null;
+  const hasPounce = Boolean(actor && actorHasFeatOrFeature(actor, /\bpounce\b/i));
+  const chargeWithoutPounce = Boolean(formState?.charge && !hasPounce);
+  if (actorStatuses && actorStatuses.size > 0) {
+    const requestedActionCategory = formState?.charge ? "charge" : "full";
+    const condCheck = evaluateActionConditionRestrictions(actorStatuses, requestedActionCategory);
+    if (!condCheck.allowed) {
+      const preview = computeCombinedRoutinePreview({ routine, tactical, formState, activeStances, actor });
+      const warning = condCheck.message || "Action blocked by active condition.";
+      ui?.notifications?.warn?.(warning);
+      return { blocked: true, reason: condCheck.reason, warning, resolution: null, cardContext: null, persistedCardContext: null, preview, rolls: [], chatMessage: null };
+    }
+  }
+
+  if (tactical?.noMeleeEnemyInReach && !formState?.manualRangeOverride) {
+    const preview = computeCombinedRoutinePreview({ routine, tactical, formState, activeStances, actor });
+    const warning = tactical.rangeMessage || "No enemy within melee reach — move closer to attack.";
+    ui?.notifications?.warn?.(warning);
+    return { blocked: true, reason: "no-melee-target-in-reach", warning, resolution: null, cardContext: null, persistedCardContext: null, preview, rolls: [], chatMessage: null };
+  }
+
+  const preview = computeCombinedRoutinePreview({ routine, tactical, formState, activeStances, actor });
+  const chosenSlots = chargeWithoutPounce ? [routine.routineSlots[0]] : routine.routineSlots;
+
+  const bakedAtkTags = new Set(
+    (routine.primaryStrike?.breakdown?.attackModifiers ?? []).map((m) => String(m?.sourceTag ?? "").trim().toLowerCase()),
+  );
+  const attackModifiers = [];
+  if (preview.smiteAtkAdjust !== 0) {
+    attackModifiers.push({ target: "melee", bonusType: "untyped", value: preview.smiteAtkAdjust, sourceTag: "tactical:smite-non-evil-suppress", sourceLabel: "Smite Evil (Non-Evil Target)" });
+  }
+  if (preview.flankingActive && !bakedAtkTags.has("tactical:flanking") && !bakedAtkTags.has("situation:flanking")) {
+    attackModifiers.push({ target: "melee", bonusType: "circumstance", value: preview.flankingBonus, sourceTag: "tactical:flanking", sourceLabel: preview.flankingIsOverride ? "Flanking (Manual)" : "Flanking (Auto)" });
+  }
+  if (formState.higherGround && !bakedAtkTags.has("tactical:higher-ground") && !bakedAtkTags.has("situation:high-ground")) {
+    attackModifiers.push({ target: "melee", bonusType: "circumstance", value: 1, sourceTag: "tactical:higher-ground", sourceLabel: "Higher Ground" });
+  }
+  if (formState.charge && !bakedAtkTags.has("tactical:charge") && !bakedAtkTags.has("situation:charge")) {
+    attackModifiers.push({ target: "melee", bonusType: "untyped", value: 2, sourceTag: "tactical:charge", sourceLabel: "Charge" });
+  }
+  if (formState.targetProne) {
+    attackModifiers.push({ target: "melee", bonusType: "untyped", value: 4, sourceTag: "tactical:target-prone", sourceLabel: "Target Prone" });
+  }
+  const miscAtk = Number(formState.miscAttack ?? 0) || 0;
+  if (miscAtk !== 0) {
+    attackModifiers.push({ target: "melee", bonusType: miscAtk < 0 ? "penalty" : "untyped", value: miscAtk, sourceTag: "dialog:misc-attack", sourceLabel: "Situational Misc" });
+  }
+
+  const firstBaseBonus = Number(chosenSlots[0]?.attackBonus ?? 0);
+  const heterogeneousSlots = chosenSlots.map((slot) => {
+    const slotDamageInstances = strikeDamagePartsToInstances(slot.damageParts ?? []).map((inst, idx) => {
+      const adjustedFlat = Number(inst.flatBonus ?? 0) + (idx === 0 ? preview.situationalDamageDelta : 0);
+      const next = { ...inst, label: inst.label || slot.label };
+      if (adjustedFlat === 0) delete next.flatBonus;
+      else next.flatBonus = adjustedFlat;
+      return next;
+    });
+    return {
+      label: slot.label,
+      iterativePenalty: Number(slot.attackBonus ?? 0) - firstBaseBonus,
+      isManyshot: Boolean(slot.isManyshot),
+      isHaste: slot.kind === "haste",
+      damageInstances: slotDamageInstances,
+      critThreatMin: slot.critThreatMin,
+      critMultiplier: slot.critMultiplier,
+      critConfirmBonus: slot.critConfirmBonus,
+      isNaturalAttack: slot.isNaturalAttack,
+      drBypassTraits: slot.drBypassTraits,
+      isActualAdamantine: slot.isActualAdamantine,
+      isMagical: slot.isMagical,
+      enhancementBonus: slot.enhancementBonus,
+      attackerDrTraits: slot.attackerDrTraits,
+      attackerAlignmentSubtypes: slot.attackerAlignmentSubtypes,
+      onHitConditions: slot.onHitConditions,
+      onCritConditions: slot.onCritConditions,
+      ...(slot.selfBacklashFormula ? { selfBacklashFormula: slot.selfBacklashFormula } : {}),
+      ...(slot.ignoresArmorAndShieldAC ? { ignoresArmorAndShieldAC: true } : {}),
+      ...(slot.cannotHarmConstructsOrUndead ? { cannotHarmConstructsOrUndead: true } : {}),
+    };
+  });
+
+  const targetOverrides = {
+    cover: preview.coverKey,
+    targetProne: Boolean(formState.targetProne),
+    ...(formState.concealmentTouched || (isActorBlinded(actor) && preview.concealmentPercent > 0)
+      ? { concealmentOverride: preview.concealmentPercent }
+      : {}),
+  };
+  const rawTargetProfile = tactical?.targetToken && !preview.suppressTargetedHit
+    ? buildTargetCombatProfile(tactical.targetToken, {
+        ...targetOverrides,
+        concealmentPercent: preview.concealmentPercent,
+      })
+    : null;
+  const targetAlignOpts = rawTargetProfile?.alignment
+    ? collectTargetAlignmentRollOptions(rawTargetProfile.alignment)
+    : [];
+  const targetProfile = rawTargetProfile && targetAlignOpts.length > 0
+    ? { ...rawTargetProfile, rollOptions: [...(rawTargetProfile.rollOptions ?? []), ...targetAlignOpts] }
+    : rawTargetProfile;
+
+  const firstSlot = heterogeneousSlots[0];
+  const publicActionInput = {
+    actionName: routine.label,
+    attackerName: String(actor?.name ?? "Attacker"),
+    attackerImg: routine.primaryStrike?.img ?? actor?.img,
+    attackKind: "melee",
+    defenseKind: "ac",
+    weaponGrip: routine.primaryStrike?.grip ?? "natural",
+    baseAttackBonus: firstBaseBonus,
+    fullAttack: heterogeneousSlots.length > 1,
+    attacks: heterogeneousSlots,
+    critThreatMin: firstSlot?.critThreatMin ?? 20,
+    critMultiplier: firstSlot?.critMultiplier ?? 2,
+    critConfirmBonus: firstSlot?.critConfirmBonus ?? 0,
+    damageInstances: firstSlot?.damageInstances ?? [],
+    traits: firstSlot?.drBypassTraits ?? [],
+    ...(firstSlot?.enhancementBonus > 0 ? { enhancementBonus: firstSlot.enhancementBonus } : {}),
+    isActualAdamantine: Boolean(firstSlot?.isActualAdamantine),
+    isNaturalAttack: Boolean(firstSlot?.isNaturalAttack),
+    attackerDrTraits: firstSlot?.attackerDrTraits ?? [],
+    attackerAlignmentSubtypes: firstSlot?.attackerAlignmentSubtypes ?? extractActorAlignmentSubtypes(actor),
+    isMagical: Boolean(firstSlot?.isMagical),
+    attackModifiers,
+    rollOptions: [formState?.charge ? "action:charge" : "action:full-attack"],
+  };
+
+  const { rng, recorded, recordedValues } = createRecordingCombatRng();
+  const resolution = resolveAction({
+    ...publicActionInput,
+    target: targetProfile,
+    gmPrivacyMode,
+    rng,
+  });
+  const rolls = await buildExactFoundryRolls(recorded);
+
+  const persistedIsGM = gmPrivacyMode ? false : Boolean(isGM ?? (typeof game !== "undefined" && game.user?.isGM));
+  const viewerIsGM = Boolean(isGM ?? (typeof game !== "undefined" && game.user?.isGM));
+  const persistedTargetName = targetProfile
+    ? getViewerSafeTokenName(tactical?.targetToken, false, "Target", { publicAudience: true })
+    : null;
+  const viewerTargetName = targetProfile
+    ? getViewerSafeTokenName(tactical?.targetToken, viewerIsGM, "Target")
+    : null;
+
+  const targetHasPlayerOwner = Boolean(targetProfile && tactical?.targetToken?.actor?.hasPlayerOwner);
+  const viewerOwnsTarget = Boolean(targetProfile && tactical?.targetToken?.actor?.isOwner === true);
+
+  const persistedCardContext = buildAttackChatCardContext(resolution, {
+    isGM: persistedIsGM,
+    targetOwnedByViewer: targetHasPlayerOwner,
+    targetTokenUuid: targetProfile ? (tactical?.targetTokenUuid ?? null) : null,
+    targetNameOverride: persistedTargetName,
+    tacticalTags: [...preview.modifierTags],
+  });
+  const cardContext = buildAttackChatCardContext(resolution, {
+    isGM: viewerIsGM,
+    targetOwnedByViewer: viewerOwnsTarget,
+    targetTokenUuid: targetProfile ? (tactical?.targetTokenUuid ?? null) : null,
+    targetNameOverride: viewerTargetName,
+    tacticalTags: [...preview.modifierTags],
+  });
+
+  const rawDamageInstancesByAttack = {};
+  for (const atk of resolution.attacks) {
+    const slotMeta = heterogeneousSlots[atk.index];
+    const lines = atk.damage?.auditLines ?? atk.damage?.playerView?.auditLines ?? [];
+    if (lines.length > 0) {
+      rawDamageInstancesByAttack[String(atk.index)] = lines.map((line) => ({
+        label: line.label,
+        damageType: line.damageType,
+        ...(Array.isArray(line.secondaryDamageTypes) && line.secondaryDamageTypes.length > 0
+          ? { secondaryDamageTypes: [...line.secondaryDamageTypes] }
+          : {}),
+        ...(line.isPrecision || line.category === "precision" ? { isPrecision: true } : {}),
+        amount: line.rawAmount,
+        traits: slotMeta?.drBypassTraits ?? [],
+        ...(slotMeta?.enhancementBonus > 0 ? { enhancementBonus: slotMeta.enhancementBonus } : {}),
+        isActualAdamantine: Boolean(slotMeta?.isActualAdamantine),
+        isNaturalAttack: Boolean(slotMeta?.isNaturalAttack),
+        isMagical: Boolean(slotMeta?.isMagical),
+        ...(line.isCritBonus ? { isCritBonus: true } : {}),
+        ...(line.nonlethal ? { nonlethal: true } : {}),
+      }));
+    }
+  }
+
+  const { mode: messageMode, isBlind } = resolveFoundryMessageMode();
+  const isBlindForViewer = isBlind && !viewerIsGM;
+
+  let chatMessage = null;
+  const renderTpl = globalThis.foundry?.applications?.handlebars?.renderTemplate ?? globalThis.renderTemplate;
+  if (typeof renderTpl === "function" && typeof ChatMessage !== "undefined") {
+    const html = await renderTpl(ATTACK_CARD_TEMPLATE, persistedCardContext);
+    const speaker = typeof ChatMessage.getSpeaker === "function" ? ChatMessage.getSpeaker({ actor }) : { alias: actor?.name };
+    const publicSafeResolution = targetProfile && persistedTargetName !== resolution.targetName
+      ? { ...resolution, targetName: persistedTargetName }
+      : resolution;
+    const pf1NextFlags = {
+      type: "strike-attack",
+      gmPrivacyMode: Boolean(gmPrivacyMode),
+      attackerActorUuid: actor?.uuid ?? (actor?.id ? `Actor.${actor.id}` : null),
+      ...(viewerIsGM ? { authoringGmSessionId: getLocalGmSessionId({ game: typeof game === "undefined" ? undefined : game }) } : {}),
+      strikeId: routine.id,
+      routineMode: routine.mode,
+      targetTokenId: targetProfile ? (tactical?.targetTokenId ?? null) : null,
+      targetTokenUuid: targetProfile ? (tactical?.targetTokenUuid ?? null) : null,
+      tacticalTags: [...(persistedCardContext.tacticalTags ?? [])],
+      rawDamageInstancesByAttack,
+      ...(gmPrivacyMode
+        ? {
+            gmReplay: {
+              actionInput: publicActionInput,
+              targetOverrides,
+              recordedAttacks: resolution.recordedAttacks ?? [],
+              ...(resolution.recordedAttacks?.length ? {} : { recordedDice: recordedValues }),
+              hadTarget: Boolean(targetProfile),
+            },
+          }
+        : { resolution: publicSafeResolution }),
+    };
+    const msgData = {
+      speaker,
+      content: html,
+      rolls,
+      flags: { "pf1-next": pf1NextFlags },
+    };
+    applyFoundryMessageMode(msgData, messageMode);
+    chatMessage = await ChatMessage.create(msgData);
+    if (viewerIsGM && chatMessage?.id) {
+      cacheGmAttackSnapshot(
+        String(chatMessage.id),
+        resolution,
+        [...preview.modifierTags],
+        {
+          systemId: "pf1-next",
+          game: typeof game === "undefined" ? undefined : game,
+          ChatMessage,
+        },
+        null,
+      );
+    }
+  }
+
+  if (typeof ui !== "undefined" && ui.notifications) {
+    if (isBlindForViewer) {
+      ui.notifications.info(`${routine.label}: Blind GM Roll sent to GM.`);
+    }
+    else {
+      const summaryText = targetProfile
+        ? `${resolution.hitCount}/${resolution.attacks.length} hit vs ${viewerTargetName}`
+        : `Rolled ${resolution.attacks.map((a) => a.totalAttack).join(" / ")}`;
+      ui.notifications.info(`${routine.label}: ${summaryText}`);
+    }
+  }
+
+  return { resolution, cardContext, persistedCardContext, preview, rolls, chatMessage };
 }
 
 // Re-export deterministic sequence helper for tests

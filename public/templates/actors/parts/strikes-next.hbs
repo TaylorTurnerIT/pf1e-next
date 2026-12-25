@@ -1,4 +1,32 @@
 <section class="pf1-next-strikes" data-part="strikes">
+  {{#if hasCombinedRoutine}}
+    <div class="pf1-next-combined-routine-bar" role="group" aria-label="Combined Full Attack Routine">
+      <button
+        type="button"
+        class="pf1-next-chip pf1-next-chip--full pf1-next-combined-routine-btn"
+        data-action="roll-combined-routine"
+        data-routine-mode="{{combinedRoutine.primaryMode}}"
+        aria-label="{{combinedRoutine.primaryLabel}}: {{combinedRoutine.primaryPreview}}"
+        {{#unless editable}} disabled{{/unless}}
+      >
+        <span class="pf1-next-combined-routine-label">{{combinedRoutine.primaryLabel}}</span>
+        <span class="pf1-next-combined-routine-preview">{{combinedRoutine.primaryPreview}}</span>
+      </button>
+      {{#if combinedRoutine.secondaryNaturalMode}}
+        <button
+          type="button"
+          class="pf1-next-chip pf1-next-combined-routine-secondary"
+          data-action="roll-combined-routine"
+          data-routine-mode="{{combinedRoutine.secondaryNaturalMode}}"
+          aria-label="{{combinedRoutine.secondaryNaturalLabel}}: {{combinedRoutine.secondaryNaturalPreview}}"
+          {{#unless editable}} disabled{{/unless}}
+        >
+          {{combinedRoutine.secondaryNaturalLabel}}
+        </button>
+      {{/if}}
+    </div>
+  {{/if}}
+
   {{#if hasStrikes}}
     <ol class="pf1-next-strikes-list" role="list">
       {{#each strikes}}

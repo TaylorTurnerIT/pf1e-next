@@ -366,7 +366,7 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
     citation: CITE_CRB(131),
     build: (params) => {
       const scope = params?.rulesetScope ?? "paizo_1pp";
-      const src = params?.sourceTag ?? "feat:power-attack";
+      const src = params?.sourceTag ?? "stance:power-attack";
       const label = params?.label ?? "Power Attack";
       const step = powerStepExpr(params);
       const cite = CITE_CRB(131);
@@ -391,27 +391,29 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           key: "FlatModifier",
           id: "power-attack-penalty",
           label: `${label} (Attack Penalty)`,
-          sourceTag: `${src}:penalty`,
+          sourceTag: `${src}:atk`,
           selector: ["melee-attack", "cmb"],
           value: `-(${step})`,
           bonusType: "penalty",
-          predicate: ["self:mode:power-attack", { not: "attack:touch" }],
+          predicate: ["self:mode:power-attack", { gte: ["actor:bab", 1] }, { not: "attack:touch" }],
           rulesetScope: scope,
           citation: cite,
         },
         {
           key: "FlatModifier",
           id: "power-attack-dmg-1h",
-          label: `${label} (1H Damage)`,
-          sourceTag: `${src}:damage`,
+          label: `${label} (1H / Light / Primary Damage)`,
+          sourceTag: `${src}:dmg`,
           selector: "melee-damage",
           value: `(${step}) * 2`,
           bonusType: "untyped",
           predicate: [
             "self:mode:power-attack",
+            { gte: ["actor:bab", 1] },
             { not: "item:held:2h" },
             { not: "item:offhand" },
-            { not: "item:light" },
+            { not: "item:natural:primary-1.5x" },
+            { not: "item:natural:secondary" },
             { not: "attack:touch" },
           ],
           rulesetScope: scope,
@@ -421,12 +423,13 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           key: "FlatModifier",
           id: "power-attack-dmg-2h",
           label: `${label} (2H / 1.5x Natural Damage)`,
-          sourceTag: `${src}:damage`,
+          sourceTag: `${src}:dmg`,
           selector: "melee-damage",
           value: `(${step}) * 3`,
           bonusType: "untyped",
           predicate: [
             "self:mode:power-attack",
+            { gte: ["actor:bab", 1] },
             { or: ["item:held:2h", "item:natural:primary-1.5x"] },
             { not: "attack:touch" },
           ],
@@ -437,12 +440,13 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           key: "FlatModifier",
           id: "power-attack-dmg-offhand",
           label: `${label} (Off-Hand / Secondary Damage)`,
-          sourceTag: `${src}:damage`,
+          sourceTag: `${src}:dmg`,
           selector: "melee-damage",
           value: step,
           bonusType: "untyped",
           predicate: [
             "self:mode:power-attack",
+            { gte: ["actor:bab", 1] },
             { or: ["item:offhand", "item:natural:secondary"] },
             { not: "attack:touch" },
           ],
@@ -463,7 +467,7 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
     citation: CITE_CRB(121),
     build: (params) => {
       const scope = params?.rulesetScope ?? "paizo_1pp";
-      const src = params?.sourceTag ?? "feat:deadly-aim";
+      const src = params?.sourceTag ?? "stance:deadly-aim";
       const label = params?.label ?? "Deadly Aim";
       const step = powerStepExpr(params);
       const cite = CITE_CRB(121);
@@ -488,11 +492,16 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           key: "FlatModifier",
           id: "deadly-aim-penalty",
           label: `${label} (Ranged Attack Penalty)`,
-          sourceTag: `${src}:penalty`,
+          sourceTag: `${src}:atk`,
           selector: "ranged-attack",
           value: `-(${step})`,
           bonusType: "penalty",
-          predicate: ["self:mode:deadly-aim", { or: [{ not: "attack:touch" }, "attack:firearm-touch"] }],
+          predicate: [
+            "self:mode:deadly-aim",
+            { gte: ["actor:bab", 1] },
+            { not: "item:splash" },
+            { or: [{ not: "attack:touch" }, "attack:firearm-touch"] },
+          ],
           rulesetScope: scope,
           citation: cite,
         },
@@ -500,11 +509,16 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           key: "FlatModifier",
           id: "deadly-aim-damage",
           label: `${label} (Ranged Damage)`,
-          sourceTag: `${src}:damage`,
+          sourceTag: `${src}:dmg`,
           selector: "ranged-damage",
           value: `(${step}) * 2`,
           bonusType: "untyped",
-          predicate: ["self:mode:deadly-aim", { or: [{ not: "attack:touch" }, "attack:firearm-touch"] }],
+          predicate: [
+            "self:mode:deadly-aim",
+            { gte: ["actor:bab", 1] },
+            { not: "item:splash" },
+            { or: [{ not: "attack:touch" }, "attack:firearm-touch"] },
+          ],
           rulesetScope: scope,
           citation: cite,
         },
@@ -522,7 +536,7 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
     citation: createRuleCitation("Pathfinder Companion: Sargava, the Lost Colony", { page: 25 }),
     build: (params) => {
       const scope = params?.rulesetScope ?? "paizo_1pp";
-      const src = params?.sourceTag ?? "feat:piranha-strike";
+      const src = params?.sourceTag ?? "stance:piranha-strike";
       const label = params?.label ?? "Piranha Strike";
       const step = powerStepExpr(params);
       const cite = createRuleCitation("Pathfinder Companion: Sargava, the Lost Colony", { page: 25 });
@@ -547,26 +561,33 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           key: "FlatModifier",
           id: "piranha-strike-penalty",
           label: `${label} (Attack Penalty)`,
-          sourceTag: `${src}:penalty`,
+          sourceTag: `${src}:atk`,
           selector: "melee-attack",
           value: `-(${step})`,
           bonusType: "penalty",
-          predicate: ["self:mode:piranha-strike", { or: ["item:light", "item:finesse"] }, { not: "attack:touch" }],
+          predicate: [
+            "self:mode:piranha-strike",
+            { gte: ["actor:bab", 1] },
+            { or: ["item:light", "attack:unarmed", "attack:natural"] },
+            { not: "attack:touch" },
+          ],
           rulesetScope: scope,
           citation: cite,
         },
         {
           key: "FlatModifier",
           id: "piranha-strike-damage-primary",
-          label: `${label} (Primary Light/Finesse Damage)`,
-          sourceTag: `${src}:damage`,
+          label: `${label} (Primary Light/Natural Damage)`,
+          sourceTag: `${src}:dmg`,
           selector: "melee-damage",
           value: `(${step}) * 2`,
           bonusType: "untyped",
           predicate: [
             "self:mode:piranha-strike",
-            { or: ["item:light", "item:finesse"] },
+            { gte: ["actor:bab", 1] },
+            { or: ["item:light", "attack:unarmed", "attack:natural"] },
             { not: "item:offhand" },
+            { not: "item:natural:secondary" },
             { not: "attack:touch" },
           ],
           rulesetScope: scope,
@@ -575,15 +596,16 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
         {
           key: "FlatModifier",
           id: "piranha-strike-damage-offhand",
-          label: `${label} (Off-Hand Light/Finesse Damage)`,
-          sourceTag: `${src}:damage`,
+          label: `${label} (Off-Hand / Secondary Damage)`,
+          sourceTag: `${src}:dmg`,
           selector: "melee-damage",
           value: step,
           bonusType: "untyped",
           predicate: [
             "self:mode:piranha-strike",
-            { or: ["item:light", "item:finesse"] },
-            "item:offhand",
+            { gte: ["actor:bab", 1] },
+            { or: ["item:light", "attack:unarmed", "attack:natural"] },
+            { or: ["item:offhand", "item:natural:secondary"] },
             { not: "attack:touch" },
           ],
           rulesetScope: scope,
@@ -603,7 +625,7 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
     citation: CITE_EITR(33),
     build: (params) => {
       const scope = params?.rulesetScope ?? "eitr_2021";
-      const src = params?.sourceTag ?? "eitr:risky-strike";
+      const src = params?.sourceTag ?? "stance:risky-strike";
       const label = params?.label ?? "Risky Strike";
       const step = powerStepExpr(params);
       const cite = CITE_EITR(33);
@@ -628,11 +650,16 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           key: "FlatModifier",
           id: "risky-strike-penalty",
           label: `${label} (Attack/CMB Penalty)`,
-          sourceTag: `${src}:penalty`,
+          sourceTag: `${src}:atk`,
           selector: ["attack", "cmb"],
           value: `-(${step})`,
           bonusType: "penalty",
-          predicate: ["self:mode:risky-strike", { gte: ["actor:bab", 1] }, { or: [{ not: "attack:touch" }, "attack:firearm-touch"] }],
+          predicate: [
+            "self:mode:risky-strike",
+            { gte: ["actor:bab", 1] },
+            { not: "item:splash" },
+            { or: [{ not: "attack:touch" }, "attack:firearm-touch"] },
+          ],
           rulesetScope: scope,
           citation: cite,
         },
@@ -640,7 +667,7 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           key: "FlatModifier",
           id: "risky-strike-dmg-standard",
           label: `${label} (1H/Light/Ranged Damage)`,
-          sourceTag: `${src}:damage`,
+          sourceTag: `${src}:dmg`,
           selector: ["melee-damage", "ranged-damage"],
           value: `(${step}) * 2`,
           bonusType: "untyped",
@@ -649,6 +676,9 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
             { gte: ["actor:bab", 1] },
             { not: "item:held:2h" },
             { not: "item:offhand" },
+            { not: "item:natural:primary-1.5x" },
+            { not: "item:natural:secondary" },
+            { not: "item:splash" },
             { or: [{ not: "attack:touch" }, "attack:firearm-touch"] },
           ],
           rulesetScope: scope,
@@ -658,7 +688,7 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           key: "FlatModifier",
           id: "risky-strike-dmg-2h",
           label: `${label} (2H / 1.5x Natural Damage)`,
-          sourceTag: `${src}:damage`,
+          sourceTag: `${src}:dmg`,
           selector: "melee-damage",
           value: `(${step}) * 3`,
           bonusType: "untyped",
@@ -675,7 +705,7 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           key: "FlatModifier",
           id: "risky-strike-dmg-offhand",
           label: `${label} (Off-Hand / Secondary Damage)`,
-          sourceTag: `${src}:damage`,
+          sourceTag: `${src}:dmg`,
           selector: "melee-damage",
           value: step,
           bonusType: "untyped",
@@ -702,7 +732,7 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
     citation: CITE_EITR(33),
     build: (params) => {
       const scope = params?.rulesetScope ?? "eitr_2021";
-      const src = params?.sourceTag ?? "eitr:defensive-stance";
+      const src = params?.sourceTag ?? "stance:defensive-stance";
       const label = params?.label ?? "Defensive Stance";
       const step = powerStepExpr(params);
       const cite = CITE_EITR(33);
@@ -728,7 +758,7 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           key: "FlatModifier",
           id: "defensive-stance-penalty",
           label: `${label} (Melee Attack/CMB Penalty)`,
-          sourceTag: `${src}:penalty`,
+          sourceTag: `${src}:atk`,
           selector: ["melee-attack", "cmb"],
           value: `-(${step})`,
           bonusType: "penalty",
@@ -762,7 +792,7 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
     citation: CITE_CRB(184),
     build: (params) => {
       const scope = params?.rulesetScope ?? "paizo_1pp";
-      const src = params?.sourceTag ?? "combat:fighting-defensively";
+      const src = params?.sourceTag ?? "stance:fighting-defensively";
       const label = params?.label ?? "Fighting Defensively";
       const baseAc = (params?.acrobaticsRanks ?? 0) >= 3 ? 3 : 2;
       const cite = CITE_CRB(184);
@@ -786,7 +816,7 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           key: "FlatModifier",
           id: "fighting-defensively-penalty",
           label: `${label} (Attack Penalty)`,
-          sourceTag: `${src}:penalty`,
+          sourceTag: `${src}:atk`,
           selector: "attack",
           value: -4,
           bonusType: "penalty",
@@ -832,7 +862,7 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
     citation: CITE_CRB(119),
     build: (params) => {
       const scope = params?.rulesetScope ?? "paizo_1pp";
-      const src = params?.sourceTag ?? "feat:combat-expertise";
+      const src = params?.sourceTag ?? "stance:combat-expertise";
       const label = params?.label ?? "Combat Expertise";
       const step = powerStepExpr(params);
       const cite = CITE_CRB(119);
@@ -857,7 +887,7 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           key: "FlatModifier",
           id: "combat-expertise-penalty",
           label: `${label} (Attack/CMB Penalty)`,
-          sourceTag: `${src}:penalty`,
+          sourceTag: `${src}:atk`,
           selector: ["melee-attack", "cmb"],
           value: `-(${step})`,
           bonusType: "penalty",
@@ -971,7 +1001,7 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
     citation: CITE_CRB(132),
     build: (params) => {
       const scope = params?.rulesetScope ?? "always";
-      const src = params?.sourceTag ?? "feat:rapid-shot";
+      const src = params?.sourceTag ?? "stance:rapid-shot";
       const label = params?.label ?? "Rapid Shot";
       const cite = CITE_CRB(132);
 
@@ -994,7 +1024,7 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           key: "FlatModifier",
           id: "rapid-shot-penalty",
           label: `${label} (Ranged Penalty)`,
-          sourceTag: `${src}:penalty`,
+          sourceTag: `${src}:atk`,
           selector: "ranged-attack",
           value: -2,
           bonusType: "penalty",
@@ -1074,7 +1104,7 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
     citation: CITE_CRB(136),
     build: (params) => {
       const scope = params?.rulesetScope ?? "always";
-      const src = params?.sourceTag ?? "feat:two-weapon-fighting";
+      const src = params?.sourceTag ?? "stance:twf";
       const label = params?.label ?? "Two-Weapon Fighting";
       const tier = params?.tier ?? "base";
       const onePpOffhandCount = tier === "greater" ? 3 : tier === "improved" ? 2 : 1;
@@ -1099,7 +1129,7 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           key: "FlatModifier",
           id: "twf-penalty-light",
           label: `${label} (Light/Finesse Off-Hand Penalty)`,
-          sourceTag: `${src}:penalty`,
+          sourceTag: `${src}:atk`,
           selector: "melee-attack",
           value: -2,
           bonusType: "penalty",
@@ -1111,7 +1141,7 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           key: "FlatModifier",
           id: "twf-penalty-standard",
           label: `${label} (Standard Off-Hand Penalty)`,
-          sourceTag: `${src}:penalty`,
+          sourceTag: `${src}:atk`,
           selector: "melee-attack",
           value: -4,
           bonusType: "penalty",

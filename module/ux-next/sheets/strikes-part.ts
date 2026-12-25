@@ -14,9 +14,11 @@ import type { PF1BonusType, ShadowedModifierDiagnostic } from "../../engine/type
 import type { PipelineStage4State, PreparedActorState } from "../../rules/index";
 import type { WeaponGrip } from "../../combat-next/index";
 import {
+  buildCombinedFullAttackRoutine,
   buildUnifiedStrikes,
   formatSignedBonus,
   type CombatManeuverId,
+  type CombinedAttackRoutineViewModel,
   type StrikeActorState,
   type StrikeAttackChipKind,
   type StrikeItemInput,
@@ -95,6 +97,9 @@ const TRAIT_DISPLAY_LABELS: Readonly<Record<string, string>> = Object.freeze({
   primary: "Primary",
   secondary: "Secondary",
   "touch-first-increment": "Touch (1st Inc.)",
+  "touch-five-increments": "Touch (5 Inc.)",
+  scatter: "Scatter",
+  splash: "Splash",
 });
 
 const SHADOW_REASON_LABELS: Readonly<Record<ShadowedModifierDiagnostic["reason"], string>> = Object.freeze({
@@ -187,10 +192,21 @@ export interface ManeuverChipView {
   readonly ariaLabel: string;
 }
 
+export interface CombinedRoutineBarView {
+  readonly primaryMode: "natural" | "mixed";
+  readonly primaryLabel: string;
+  readonly primaryPreview: string;
+  readonly secondaryNaturalMode: "natural" | null;
+  readonly secondaryNaturalLabel: string | null;
+  readonly secondaryNaturalPreview: string | null;
+}
+
 export interface StrikesPartContext {
   readonly editable: boolean;
   readonly strikes: readonly StrikeRowView[];
   readonly hasStrikes: boolean;
+  readonly combinedRoutine: CombinedRoutineBarView | null;
+  readonly hasCombinedRoutine: boolean;
   readonly maneuvers: readonly ManeuverChipView[];
   readonly hasManeuvers: boolean;
   readonly inspectedStrikeId: string | null;
@@ -204,6 +220,9 @@ export interface PrepareStrikesContextInput {
   readonly inspectedStrikeId?: string | null;
   /** Optional precomputed strikes to avoid duplicate synthesis during sheet render. */
   readonly strikes?: readonly UnifiedStrikeViewModel[];
+  /** Optional precomputed combined routines to avoid duplicate synthesis during sheet render. */
+  readonly naturalRoutine?: CombinedAttackRoutineViewModel | null;
+  readonly mixedRoutine?: CombinedAttackRoutineViewModel | null;
   readonly editable?: boolean;
 }
 
@@ -416,10 +435,41 @@ export function prepareStrikesContext(input: PrepareStrikesContextInput): Strike
     }
   }
 
+  // Zero-Clutter Gate: render compact combined routine bar ONLY when actor has a combined natural or mixed routine!
+  const naturalRoutine = input.naturalRoutine !== undefined
+    ? input.naturalRoutine
+    : buildCombinedFullAttackRoutine(input.actorState, input.items, input.rollOptions, "natural");
+  const mixedRoutine = input.mixedRoutine !== undefined
+    ? input.mixedRoutine
+    : buildCombinedFullAttackRoutine(input.actorState, input.items, input.rollOptions, "mixed");
+
+  let combinedRoutine: CombinedRoutineBarView | null = null;
+  if (mixedRoutine) {
+    combinedRoutine = {
+      primaryMode: "mixed",
+      primaryLabel: mixedRoutine.label,
+      primaryPreview: mixedRoutine.previewSummary,
+      secondaryNaturalMode: naturalRoutine ? "natural" : null,
+      secondaryNaturalLabel: naturalRoutine ? "Natural Only" : null,
+      secondaryNaturalPreview: naturalRoutine ? naturalRoutine.previewSummary : null,
+    };
+  } else if (naturalRoutine) {
+    combinedRoutine = {
+      primaryMode: "natural",
+      primaryLabel: naturalRoutine.label,
+      primaryPreview: naturalRoutine.previewSummary,
+      secondaryNaturalMode: null,
+      secondaryNaturalLabel: null,
+      secondaryNaturalPreview: null,
+    };
+  }
+
   return {
     editable: input.editable ?? true,
     strikes: strikeRows,
     hasStrikes: strikeRows.length > 0,
+    combinedRoutine,
+    hasCombinedRoutine: combinedRoutine !== null,
     maneuvers,
     hasManeuvers: maneuvers.length > 0,
     inspectedStrikeId,
@@ -462,6 +512,10 @@ export interface StrikesActionCallbacks {
   readonly onReloadAmmo?: (params: {
     readonly strikeId: string;
     readonly itemId: string;
+  }) => void | Promise<void>;
+  readonly onRollCombinedRoutine?: (params: {
+    readonly routineMode: "natural" | "mixed";
+    readonly skipDialog: boolean;
   }) => void | Promise<void>;
 }
 
@@ -531,6 +585,15 @@ export function createStrikesActionHandlers(
       const itemId = target.dataset?.itemId;
       if (!strikeId || !itemId || !callbacks.onReloadAmmo) return;
       return callbacks.onReloadAmmo({ strikeId, itemId });
+    },
+    "roll-combined-routine": (event, target) => {
+      const rawMode = target.dataset?.routineMode;
+      const routineMode: "natural" | "mixed" = rawMode === "mixed" ? "mixed" : "natural";
+      if (!callbacks.onRollCombinedRoutine) return;
+      return callbacks.onRollCombinedRoutine({
+        routineMode,
+        skipDialog: !event.shiftKey,
+      });
     },
   });
 }

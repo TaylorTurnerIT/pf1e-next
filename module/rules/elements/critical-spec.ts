@@ -6,8 +6,13 @@
  */
 
 import {
+  resolveBonusLedger,
+  type BonusLedgerEntry,
+} from "../../engine/bonus-ledger";
+import {
   SpecificityTier,
   type CriticalSpecRule,
+  type PF1BonusType,
   type RollContext,
   type RulesetVariant,
   type SaveKey,
@@ -172,7 +177,7 @@ export function evaluateCriticalSpec(
   const shadowedThreatExpansions: { source: string; shadowedBy: string }[] = [];
   let flatThreatExpand = 0;
   let multiplierDelta = 0;
-  let confirmBonus = 0;
+  const confirmEntries: BonusLedgerEntry[] = [];
   const seenMultiplierSources = new Set<string>();
   const onCritConditions: { conditionId: string; duration: string; save?: { type: SaveKey; dc: number } }[] = [];
 
@@ -184,7 +189,13 @@ export function evaluateCriticalSpec(
 
     if (options.selectorFilter) {
       const selectors = normalizeSelectors(rule.selector);
-      if (!selectors.includes(options.selectorFilter) && !selectors.includes("weapon-attack")) {
+      if (
+        !selectors.includes(options.selectorFilter)
+        && !selectors.includes("weapon-attack")
+        && !selectors.includes("attack")
+        && !selectors.includes("all-attacks")
+        && !selectors.includes("allattacks")
+      ) {
         continue;
       }
     }
@@ -217,7 +228,17 @@ export function evaluateCriticalSpec(
     }
 
     if (rule.confirmBonus !== undefined) {
-      confirmBonus += Math.floor(evaluateNumericValue(rule.confirmBonus, rollData, context.values));
+      const val = Math.floor(evaluateNumericValue(rule.confirmBonus, rollData, context.values));
+      if (val !== 0) {
+        const rawType = (rule as { bonusType?: PF1BonusType }).bonusType;
+        confirmEntries.push({
+          target: "crit-confirm",
+          value: val,
+          bonusType: rawType ?? (val < 0 ? "penalty" : "untyped"),
+          sourceTag: rule.sourceTag ?? rule.id ?? `crit-confirm-${i}`,
+          sourceLabel,
+        });
+      }
     }
 
     if (rule.onCritApplyCondition) {
@@ -236,6 +257,10 @@ export function evaluateCriticalSpec(
       });
     }
   }
+
+  const confirmBonus = confirmEntries.length > 0
+    ? resolveBonusLedger("crit-confirm", confirmEntries).total
+    : 0;
 
   const baseThreatWidth = Math.max(1, 21 - baseThreatMin);
   const expandedWidth = baseThreatWidth * threatRangeMultiplier + flatThreatExpand;

@@ -29,6 +29,7 @@ import type {
   FlatModifierRule,
   PF1RuleElementSource,
   PolymorphFormRule,
+  PredicateStatement,
   RollContext,
   RulesetVariant,
   ShadowedModifierDiagnostic,
@@ -157,11 +158,120 @@ const ELEMENTAL_QUALITY_DICE: Readonly<
   frost: { formula: "1d6", damageType: "cold", label: "Frost" },
   shock: { formula: "1d6", damageType: "electricity", label: "Shock" },
   corrosive: { formula: "1d6", damageType: "acid", label: "Corrosive" },
-  holy: { formula: "2d6", damageType: "good", label: "Holy" },
-  unholy: { formula: "2d6", damageType: "evil", label: "Unholy" },
-  axiomatic: { formula: "2d6", damageType: "lawful", label: "Axiomatic" },
-  anarchic: { formula: "2d6", damageType: "chaotic", label: "Anarchic" },
 });
+
+/**
+ * PF1e CRB p. 469 alignment-gated weapon special qualities (+2d6 vs opposing alignment only).
+ */
+const ALIGNMENT_QUALITY_DICE: Readonly<
+  Record<
+    string,
+    {
+      readonly formula: string;
+      readonly damageType: string;
+      readonly label: string;
+      readonly requiredTargetAlignment: "evil" | "good" | "chaotic" | "lawful";
+    }
+  >
+> = Object.freeze({
+  holy: { formula: "2d6", damageType: "good", label: "Holy", requiredTargetAlignment: "evil" },
+  unholy: { formula: "2d6", damageType: "evil", label: "Unholy", requiredTargetAlignment: "good" },
+  axiomatic: { formula: "2d6", damageType: "lawful", label: "Axiomatic", requiredTargetAlignment: "chaotic" },
+  anarchic: { formula: "2d6", damageType: "chaotic", label: "Anarchic", requiredTargetAlignment: "lawful" },
+});
+
+/**
+ * PF1e Bestiary 1 p. 302 Natural Attacks table: canonical primary vs secondary classification
+ * when an item/action does not specify an explicit `naturalAttack.primary` boolean.
+ */
+export const DEFAULT_NATURAL_PRIMARY: Readonly<Record<string, boolean>> = Object.freeze({
+  bite: true,
+  claw: true,
+  claws: true,
+  gore: true,
+  slam: true,
+  slams: true,
+  sting: true,
+  stinger: true,
+  talon: true,
+  talons: true,
+  beak: true,
+  horn: true,
+  horns: true,
+  wing: false,
+  wings: false,
+  hoof: false,
+  hooves: false,
+  tentacle: false,
+  tentacles: false,
+  tail: false,
+  "tail slap": false,
+  pincer: false,
+  pincers: false,
+  stamp: false,
+  stamps: false,
+  "wing buffet": false,
+});
+
+export function inferDefaultNaturalPrimary(name: string): boolean {
+  const norm = name
+    .trim()
+    .toLowerCase()
+    .replace(/^\d+\s+/, "")
+    .replace(/\s*\([^)]*\)\s*$/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (norm in DEFAULT_NATURAL_PRIMARY) {
+    return DEFAULT_NATURAL_PRIMARY[norm]!;
+  }
+  if (/\b(?:wing|hoof|hooves|tentacle|tail|pincer|stamp)\b/i.test(norm)) {
+    return false;
+  }
+  if (/\b(?:bite|claw|gore|slam|sting|talon|beak)\b/i.test(norm)) {
+    return true;
+  }
+  return true;
+}
+
+const ALIGNMENT_SUBTYPE_SET = new Set<string>(["good", "evil", "lawful", "chaotic"]);
+const NATURAL_DR_INHERIT_SET = new Set<string>(["magic", "epic"]);
+
+/**
+ * Canonical limb ID normalization (`right-hand` -> `hand-main`, `left-hand` -> `hand-off`,
+ * `both-hands` -> `hands-both`).
+ */
+export function normalizeLimbId(raw: string | null | undefined): string | null {
+  if (typeof raw !== "string") return null;
+  const norm = raw.trim().toLowerCase().replace(/[\s_]+/g, "-");
+  if (!norm) return null;
+  if (norm === "right-hand" || norm === "main-hand" || norm === "hand-main" || norm === "hand-right") {
+    return "hand-main";
+  }
+  if (norm === "left-hand" || norm === "off-hand" || norm === "hand-off" || norm === "hand-left") {
+    return "hand-off";
+  }
+  if (norm === "both-hands" || norm === "hands-both" || norm === "hands" || norm === "two-hands") {
+    return "hands-both";
+  }
+  return norm;
+}
+
+function inferNaturalLimbCategory(name: string, limbId: string | null): "hand" | "other" {
+  const normLimb = normalizeLimbId(limbId);
+  if (normLimb === "hand-main" || normLimb === "hand-off" || normLimb === "hands-both" || normLimb === "hand") {
+    return "hand";
+  }
+  if (normLimb !== null) {
+    return "other";
+  }
+  if (/\b(?:bite|gore|wings?|tail|hoof|hooves|sting|stinger|tentacles?|horns?|beak)\b/i.test(name)) {
+    return "other";
+  }
+  if (/\b(?:claws?|slams?|pincers?|talons?)\b/i.test(name)) {
+    return "hand";
+  }
+  return "other";
+}
 
 const BURST_QUALITY_DICE: Readonly<
   Record<
@@ -273,6 +383,8 @@ export interface StrikeAttackChip {
   readonly tag?: string;
   readonly manyshot?: boolean;
   readonly projectiles: number;
+  /** Optional per-chip flat damage delta (e.g., off-hand thrown 0.5x STR delta). */
+  readonly damageDelta?: number;
 }
 
 export interface StrikeDamagePart {
@@ -284,7 +396,77 @@ export interface StrikeDamagePart {
   readonly multiplyOnCrit: boolean;
   readonly scaleWithCritMultiplier?: boolean;
   readonly nonlethal?: boolean;
+  readonly predicate?: readonly PredicateStatement[];
   readonly label: string;
+}
+
+export interface SplashWeaponSpec {
+  readonly splashDamage: number;
+  readonly splashDamageType: string;
+  readonly saveDcFormula?: string;
+  readonly saveDc?: number;
+  readonly radiusFt: number;
+}
+
+export interface FirearmStrikeSpec {
+  readonly era: "early" | "advanced";
+  readonly baseMisfire: number;
+  readonly effectiveMisfire: number;
+  readonly broken: boolean;
+  readonly alchemicalCartridge: boolean;
+  readonly isScatter: boolean;
+  readonly scatterConeFt: number | null;
+  readonly capacity: number | null;
+  readonly effectiveReloadAction: "free" | "swift" | "move" | "standard" | "full-round";
+}
+
+export interface CombinedRoutineSlot {
+  readonly slotIndex: number;
+  readonly sourceStrikeId: string;
+  readonly sourceItemId: string;
+  readonly label: string;
+  readonly attackBonus: number;
+  readonly formattedBonus: string;
+  readonly kind: StrikeAttackChipKind;
+  readonly tag?: string;
+  readonly isManyshot?: boolean;
+  readonly damageParts: readonly StrikeDamagePart[];
+  readonly damageSummary: string;
+  readonly critThreatMin: number;
+  readonly critMultiplier: number;
+  readonly critConfirmBonus: number;
+  readonly drBypassTraits: readonly string[];
+  readonly isNaturalAttack: boolean;
+  readonly isActualAdamantine: boolean;
+  readonly isMagical: boolean;
+  readonly enhancementBonus: number;
+  readonly attackerDrTraits: readonly string[];
+  readonly attackerAlignmentSubtypes: readonly string[];
+  readonly onHitConditions: readonly {
+    readonly conditionId: string;
+    readonly label?: string;
+    readonly duration?: string;
+    readonly save?: { readonly type: "fort" | "ref" | "will"; readonly dc: number };
+  }[];
+  readonly onCritConditions: readonly {
+    readonly conditionId: string;
+    readonly label?: string;
+    readonly duration?: string;
+    readonly save?: { readonly type: "fort" | "ref" | "will"; readonly dc: number };
+  }[];
+  readonly selfBacklashFormula?: string;
+  readonly ignoresArmorAndShieldAC?: boolean;
+  readonly cannotHarmConstructsOrUndead?: boolean;
+}
+
+export interface CombinedAttackRoutineViewModel {
+  readonly id: "routine:natural" | "routine:mixed";
+  readonly mode: "natural" | "mixed";
+  readonly label: string;
+  readonly previewSummary: string;
+  readonly routineSlots: readonly CombinedRoutineSlot[];
+  readonly primaryStrike: UnifiedStrikeViewModel;
+  readonly occupiedHands: number;
 }
 
 export interface StrikeAmmoState {
@@ -324,6 +506,7 @@ export interface StrikeWeaponBypassSpec {
   readonly specialQualities: readonly string[];
   readonly isNaturalAttack: boolean;
   readonly attackerDrTraits: readonly string[];
+  readonly attackerAlignmentSubtypes?: readonly string[];
   readonly isMagical?: boolean;
   /** True when the weapon is a projectile launcher (bow/crossbow/firearm) whose material never confers adamantine. */
   readonly isProjectileLauncher?: boolean;
@@ -378,10 +561,20 @@ export interface UnifiedStrikeViewModel extends StrikeViewModel {
   readonly manyshotFirstStrike: boolean;
   readonly clusteredShots: boolean;
   readonly isSplash?: boolean;
+  readonly splashSpec?: SplashWeaponSpec | null;
+  readonly firearmSpec?: FirearmStrikeSpec | null;
+  readonly cleaveMode?: "cleave" | "great-cleave" | null;
+  readonly attackerAlignmentSubtypes?: readonly string[];
   readonly rangeIncrementFt: number | null;
   readonly reachFt: number | null;
   readonly minReachFt?: number | null;
   readonly onHitConditions?: readonly {
+    readonly conditionId: string;
+    readonly label?: string;
+    readonly duration?: string;
+    readonly save?: { readonly type: "fort" | "ref" | "will"; readonly dc: number };
+  }[];
+  readonly onCritConditions?: readonly {
     readonly conditionId: string;
     readonly label?: string;
     readonly duration?: string;
@@ -509,9 +702,17 @@ export interface StrikeItemInput {
   readonly isCrossbow?: boolean;
   readonly isFirearm?: boolean;
   readonly firearmEra?: "early" | "advanced" | null;
+  readonly misfireRange?: number | null;
+  readonly alchemicalCartridge?: boolean;
+  readonly isScatter?: boolean;
+  readonly scatterConeFt?: number | null;
+  readonly reloadAction?: string | null;
+  readonly capacity?: number | null;
   readonly isTouch?: boolean;
   readonly isRayOrSpellTouch?: boolean;
   readonly isSplash?: boolean;
+  readonly isBomb?: boolean;
+  readonly splashSpec?: SplashWeaponSpec | null;
   readonly isReachWeapon?: boolean;
   readonly actionBonus?: number;
   readonly attackAbilityOverride?: AbilityKey | null;
@@ -562,6 +763,10 @@ export interface StrikeActorState {
   readonly activePolymorph?: PolymorphFormRule | null;
   readonly meldedItemIds?: ReadonlySet<string> | readonly string[];
   readonly attackerDrTraits?: readonly string[];
+  readonly attackerAlignmentSubtypes?: readonly string[];
+  readonly classes?: Readonly<Record<string, number>>;
+  readonly wearingArmorOrShield?: boolean;
+  readonly wearingMediumOrHeavyArmorOrShield?: boolean;
   readonly activeOptions?: ReadonlySet<string> | readonly string[];
   readonly weaponChoices?: Readonly<Record<string, readonly string[]>>;
   readonly enabledManeuvers?: readonly CombatManeuverId[];
@@ -607,6 +812,8 @@ export interface StrikeRollOptions {
   readonly flurryOfBlows?: boolean;
   readonly spellCombat?: boolean;
   readonly defensiveStance?: boolean;
+  readonly cleave?: boolean;
+  readonly greatCleave?: boolean;
   readonly occupiedLimbIds?: readonly string[];
   readonly hasteAttackItemId?: string | null;
   readonly gripOverrides?: Readonly<Record<string, WeaponGrip>>;
@@ -657,6 +864,10 @@ interface NormalizedActorContext {
   readonly activePolymorph: PolymorphFormRule | null;
   readonly meldedItemIds: ReadonlySet<string>;
   readonly attackerDrTraits: readonly string[];
+  readonly attackerAlignmentSubtypes: readonly string[];
+  readonly classes: Readonly<Record<string, number>>;
+  readonly wearingArmorOrShield: boolean;
+  readonly wearingMediumOrHeavyArmorOrShield: boolean;
   readonly activeOptions: ReadonlySet<string>;
   readonly weaponChoices: Readonly<Record<string, readonly string[]>>;
   readonly enabledManeuvers: readonly CombatManeuverId[];
@@ -700,9 +911,17 @@ interface NormalizedStrikeItem {
   readonly isCrossbow: boolean;
   readonly isFirearm: boolean;
   readonly firearmEra: "early" | "advanced" | null;
+  readonly misfireRange: number | null;
+  readonly alchemicalCartridge: boolean;
+  readonly isScatter: boolean;
+  readonly scatterConeFt: number | null;
+  readonly reloadAction: string | null;
+  readonly capacity: number | null;
   readonly isTouch: boolean;
   readonly isRayOrSpellTouch: boolean;
   readonly isSplash: boolean;
+  readonly isBomb: boolean;
+  readonly splashSpec: SplashWeaponSpec | null;
   readonly isReachWeapon: boolean;
   readonly actionBonus: number;
   readonly attackAbilityOverride?: AbilityKey | null;
@@ -761,6 +980,7 @@ interface ResolvedRollFlags {
   readonly fightingDefensively: boolean;
   readonly combatExpertisePenalty: number;
   readonly defensiveStancePenalty: number;
+  readonly cleaveMode: "cleave" | "great-cleave" | null;
   readonly raging: boolean;
   readonly weaponFinesse: boolean;
   readonly fencingGrace: boolean;
@@ -993,17 +1213,70 @@ function normalizeStrikeItem(item: StrikeItemInput): NormalizedStrikeItem {
     || baseTypes.some((bt) => FIREARM_NAME_REGEX.test(bt))
     || FIREARM_NAME_REGEX.test(item.name),
   );
+  const isDoubleBarreledShotgun = /\bdouble[- ]?barreled\s+shotgun\b/i.test(item.name)
+    || baseTypes.some((bt) => /\bdouble[- ]?barreled\s+shotgun\b/i.test(bt));
+  const advancedFirearmPattern = /\b(?:revolver|rifle|shotgun|pepperbox\s+rifle|advanced)\b/i;
+  const sysFirearmEra = (sys as { firearmEra?: unknown } | undefined)?.firearmEra;
+  const explicitEra = item.firearmEra ?? (sysFirearmEra === "early" || sysFirearmEra === "advanced" ? sysFirearmEra : null);
   const firearmEra: "early" | "advanced" | null = !isFirearm
     ? null
-    : (item.firearmEra
-      ?? (/\b(?:revolver|rifle|shotgun|pepperbox\s+rifle|advanced)\b/i.test(item.name)
-        || baseTypes.some((bt) => /\b(?:revolver|rifle|shotgun|advanced)\b/i.test(bt))
+    : (explicitEra
+      ?? (!isDoubleBarreledShotgun && (
+        advancedFirearmPattern.test(item.name)
+        || baseTypes.some((bt) => advancedFirearmPattern.test(bt))
+      )
         ? "advanced"
         : "early"));
-  const isTouch = Boolean(item.isTouch || isFirearm || isSplash || item.isRayOrSpellTouch);
+  const firstActionAny = firstAction as Record<string, unknown> | undefined;
+  const sysAny = sys as Record<string, unknown> | undefined;
+  const rawMisfire = item.misfireRange
+    ?? (typeof firstActionAny?.misfire === "number" ? firstActionAny.misfire : null)
+    ?? (typeof (sysAny?.ammo as Record<string, unknown> | undefined)?.misfire === "number"
+      ? ((sysAny?.ammo as Record<string, unknown>).misfire as number)
+      : null);
+  const misfireRange: number | null = !isFirearm
+    ? null
+    : (typeof rawMisfire === "number" && Number.isFinite(rawMisfire) && rawMisfire >= 0
+      ? Math.floor(rawMisfire)
+      : (/\b(?:blunderbuss|culverin|dragon\s+pistol|double[- ]?barreled\s+shotgun)\b/i.test(item.name)
+        ? 2
+        : (firearmEra === "early" && weaponSubtype === "2h" ? 2 : 1)));
+  const alchemicalCartridge = Boolean(
+    item.alchemicalCartridge
+    || properties.has("alchemical-cartridge")
+    || /alchemical\s+cartridge|paper\s+cartridge/i.test(String(item.ammo?.name ?? "")),
+  );
+  const isScatter = Boolean(
+    item.isScatter
+    || properties.has("sct")
+    || properties.has("scatter")
+    || /\b(?:blunderbuss|dragon\s+pistol|shotgun|scatter)\b/i.test(item.name),
+  );
+  const scatterConeFt: number | null = !isScatter
+    ? null
+    : (typeof item.scatterConeFt === "number" && item.scatterConeFt > 0
+      ? Math.floor(item.scatterConeFt)
+      : (/\bshotgun\b/i.test(item.name) ? 20 : 15));
+  const reloadAction = typeof item.reloadAction === "string" && item.reloadAction.trim()
+    ? item.reloadAction.trim().toLowerCase()
+    : (typeof item.ammo?.reloadAction === "string" && item.ammo.reloadAction.trim()
+      ? item.ammo.reloadAction.trim().toLowerCase()
+      : null);
+  const rawCapacity = item.capacity ?? item.ammo?.capacity ?? (typeof (sysAny?.ammo as Record<string, unknown> | undefined)?.capacity === "number"
+    ? ((sysAny?.ammo as Record<string, unknown>).capacity as number)
+    : null);
+  const capacity = typeof rawCapacity === "number" && Number.isFinite(rawCapacity) && rawCapacity > 0
+    ? Math.floor(rawCapacity)
+    : null;
+  const isBomb = Boolean(
+    item.isBomb
+    || (isSplash && /\bbomb\b/i.test(item.name))
+    || /\balchemist(?:'s)?\s+bomb\b/i.test(item.name),
+  );
+  const isTouch = Boolean(item.isTouch || isFirearm || isSplash || isBomb || item.isRayOrSpellTouch);
   const isRayOrSpellTouch = Boolean(
     item.isRayOrSpellTouch
-    || (Boolean(item.isTouch) && !isFirearm && !isSplash && (weaponSubtype === "ranged" || /\b(?:ray|touch\s+spell)\b/i.test(item.name))),
+    || (Boolean(item.isTouch) && !isFirearm && !isSplash && !isBomb && (weaponSubtype === "ranged" || /\b(?:ray|touch\s+spell)\b/i.test(item.name))),
   );
   const isReachWeapon = Boolean(
     item.isReachWeapon || properties.has("rch") || properties.has("reach"),
@@ -1013,6 +1286,7 @@ function normalizeStrikeItem(item: StrikeItemInput): NormalizedStrikeItem {
     : 0;
   const isSpeedWeapon = Boolean(
     item.isSpeedWeapon
+    || properties.has("spd")
     || properties.has("speed")
     || specialQualities.some((q) => normalizeQualityKey(q) === "speed")
     || /\bspeed\b/i.test(item.name),
@@ -1043,7 +1317,7 @@ function normalizeStrikeItem(item: StrikeItemInput): NormalizedStrikeItem {
   const mercifulActive = item.mercifulActive ?? sys?.mercifulActive;
   const isMenacing = hasQualityMatch("menacing");
   const isBrilliantEnergy = hasQualityMatch("brilliant energy");
-  const limbId = typeof item.limbId === "string" && item.limbId.trim().length > 0 ? item.limbId.trim() : null;
+  const limbId = normalizeLimbId(item.limbId ?? (sysAny?.limbId as string | undefined) ?? null);
   const isComposite = Boolean(
     item.isComposite
     || properties.has("cmp")
@@ -1072,7 +1346,9 @@ function normalizeStrikeItem(item: StrikeItemInput): NormalizedStrikeItem {
 
   const description = item.description ?? sys?.description?.value ?? "";
   const sourceWeaponId = item.sourceWeaponId ?? sys?.links?.parent ?? null;
-  const naturalPrimary = item.naturalPrimary ?? firstAction?.naturalAttack?.primary ?? true;
+  const naturalPrimary = item.naturalPrimary
+    ?? firstAction?.naturalAttack?.primary
+    ?? inferDefaultNaturalPrimary(item.name);
   const naturalCount = Math.max(1, Math.floor(item.naturalCount ?? 1));
 
   let rangeIncrementFt: number | null = item.rangeIncrementFt ?? null;
@@ -1120,9 +1396,17 @@ function normalizeStrikeItem(item: StrikeItemInput): NormalizedStrikeItem {
     isCrossbow,
     isFirearm,
     firearmEra,
+    misfireRange,
+    alchemicalCartridge,
+    isScatter,
+    scatterConeFt,
+    reloadAction,
+    capacity,
     isTouch,
     isRayOrSpellTouch,
-    isSplash,
+    isSplash: isSplash || isBomb,
+    isBomb,
+    splashSpec: item.splashSpec ?? null,
     isReachWeapon,
     actionBonus,
     ...(item.attackAbilityOverride !== undefined ? { attackAbilityOverride: item.attackAbilityOverride } : {}),
@@ -1186,13 +1470,45 @@ function normalizeActorState(
       for (const id of direct.meldedItemIds) melded.add(id);
     }
 
-    // Collect attacker DR bypass traits for Bestiary UMR natural-attack inheritance (RE-008)
-    const attackerDrTraits = new Set<string>(direct?.attackerDrTraits ?? []);
+    // Bestiary p. 299: ONLY DR/magic and DR/epic grant natural-attack DR bypass via attacker's own DR.
+    // Alignment bypass comes strictly from creature alignment subtypes (Bestiary pp. 307-309) and applies
+    // to BOTH natural attacks AND wielded weapons.
+    const attackerDrTraits = new Set<string>();
+    for (const raw of direct?.attackerDrTraits ?? []) {
+      const norm = normalizeDamageTrait(raw);
+      if (NATURAL_DR_INHERIT_SET.has(norm)) attackerDrTraits.add(norm);
+    }
     for (const dr of s3.defenses.dr) {
       for (const trait of dr.bypassTraits) {
-        attackerDrTraits.add(trait);
+        const norm = normalizeDamageTrait(trait);
+        if (NATURAL_DR_INHERIT_SET.has(norm)) {
+          attackerDrTraits.add(norm);
+        }
       }
     }
+
+    const attackerAlignmentSubtypes = new Set<string>();
+    for (const raw of direct?.attackerAlignmentSubtypes ?? []) {
+      const norm = normalizeDamageTrait(raw);
+      if (ALIGNMENT_SUBTYPE_SET.has(norm)) attackerAlignmentSubtypes.add(norm);
+    }
+    for (const opt of activeOptions) {
+      const lower = opt.toLowerCase();
+      if (lower.startsWith("self:subtype:") || lower.startsWith("actor:subtype:")) {
+        const sub = normalizeDamageTrait(lower.split(":").pop() ?? "");
+        if (ALIGNMENT_SUBTYPE_SET.has(sub)) attackerAlignmentSubtypes.add(sub);
+      }
+    }
+
+    const classes: Record<string, number> = {
+      ...(s1._inputSnapshot.classes ?? {}),
+      ...(direct?.classes ?? {}),
+    };
+    const equippedArmors = s1._inputSnapshot.equippedArmors ?? [];
+    const wearingArmorOrShield = direct?.wearingArmorOrShield
+      ?? equippedArmors.some((a) => a.equipped !== false);
+    const wearingMediumOrHeavyArmorOrShield = direct?.wearingMediumOrHeavyArmorOrShield
+      ?? equippedArmors.some((a) => a.equipped !== false && (a.kind === "shield" || (a.baseAC >= 5)));
 
     const statReps: Partial<Record<"attack:melee" | "attack:ranged" | "damage:melee" | "damage:ranged" | "cmb", AbilityKey>> = {
       ...(direct?.statReplacements ?? {}),
@@ -1223,6 +1539,10 @@ function normalizeActorState(
       activePolymorph: direct?.activePolymorph !== undefined ? direct.activePolymorph : s2.activePolymorph,
       meldedItemIds: melded,
       attackerDrTraits: [...attackerDrTraits],
+      attackerAlignmentSubtypes: [...attackerAlignmentSubtypes],
+      classes,
+      wearingArmorOrShield,
+      wearingMediumOrHeavyArmorOrShield,
       activeOptions,
       weaponChoices: direct?.weaponChoices ?? {},
       enabledManeuvers: direct?.enabledManeuvers ?? [],
@@ -1259,7 +1579,15 @@ function normalizeActorState(
     statReplacements: actor.statReplacements ?? {},
     activePolymorph: actor.activePolymorph ?? null,
     meldedItemIds: melded,
-    attackerDrTraits: actor.attackerDrTraits ?? [],
+    attackerDrTraits: (actor.attackerDrTraits ?? [])
+      .map(normalizeDamageTrait)
+      .filter((t) => NATURAL_DR_INHERIT_SET.has(t)),
+    attackerAlignmentSubtypes: (actor.attackerAlignmentSubtypes ?? [])
+      .map(normalizeDamageTrait)
+      .filter((t) => ALIGNMENT_SUBTYPE_SET.has(t)),
+    classes: actor.classes ?? {},
+    wearingArmorOrShield: Boolean(actor.wearingArmorOrShield),
+    wearingMediumOrHeavyArmorOrShield: Boolean(actor.wearingMediumOrHeavyArmorOrShield),
     activeOptions,
     weaponChoices: actor.weaponChoices ?? {},
     enabledManeuvers: actor.enabledManeuvers ?? [],
@@ -1394,6 +1722,17 @@ function resolveRollFlags(
   const defensiveStancePenalty = defensiveStanceActive && combatExpertisePenalty === 0
     ? 1 + Math.floor(Math.max(0, actor.bab) / 4)
     : 0;
+  const greatCleaveActive = Boolean(
+    structured.greatCleave
+    || hasAnyOption(optionSet, ["self:mode:great-cleave", "attack:great-cleave"]),
+  );
+  const cleaveActive = Boolean(
+    structured.cleave
+    || hasAnyOption(optionSet, ["self:mode:cleave", "attack:cleave"]),
+  );
+  const cleaveMode: "cleave" | "great-cleave" | null = greatCleaveActive
+    ? "great-cleave"
+    : (cleaveActive ? "cleave" : null);
   const standardRaging = structured.raging
     ?? hasAnyOption(optionSet, [
       "self:mode:rage",
@@ -1461,6 +1800,8 @@ function resolveRollFlags(
   if (flurryOfBlows) optionSet.add("self:mode:flurry-of-blows");
   if (spellCombat) optionSet.add("self:mode:spell-combat");
   if (defensiveStanceActive) optionSet.add("self:mode:defensive-stance");
+  if (cleaveMode === "great-cleave") optionSet.add("self:mode:great-cleave");
+  else if (cleaveMode === "cleave") optionSet.add("self:mode:cleave");
   if (standardRaging) optionSet.add("self:mode:rage");
   if (!optionSet.has("action:full-attack") && !optionSet.has("action:charge") && !optionSet.has("action:spring-attack")) {
     optionSet.add("action:standard-attack");
@@ -1491,6 +1832,7 @@ function resolveRollFlags(
     fightingDefensively,
     combatExpertisePenalty,
     defensiveStancePenalty,
+    cleaveMode,
     raging,
     weaponFinesse,
     fencingGrace,
@@ -1590,6 +1932,10 @@ function deriveAvailableGrips(item: NormalizedStrikeItem): WeaponGrip[] {
       return ["thrown"];
     }
     return ["ranged"];
+  }
+  const isDoubleWeapon = item.properties.has("dbl") || item.properties.has("double");
+  if (isDoubleWeapon) {
+    return hasThrown ? ["2h", "1h", "thrown"] : ["2h", "1h"];
   }
   if (item.weaponSubtype === "2h") {
     return hasThrown ? ["2h", "thrown"] : ["2h"];
@@ -1763,6 +2109,7 @@ export function collectDrBypassTraits(input: {
   readonly ammo: StrikeAmmoInput | null;
   readonly isNaturalAttack: boolean;
   readonly attackerDrTraits: readonly string[];
+  readonly attackerAlignmentSubtypes?: readonly string[];
   readonly isMagical?: boolean;
   readonly isProjectileLauncher?: boolean;
 }): { readonly drBypassTraits: string[]; readonly isActualAdamantine: boolean } {
@@ -1834,7 +2181,9 @@ export function collectDrBypassTraits(input: {
     traits: explicitTraits,
     isActualAdamantine,
     isNaturalAttack: input.isNaturalAttack,
+    isWeaponAttack: !input.isNaturalAttack,
     attackerDrTraits: input.attackerDrTraits,
+    attackerAlignmentSubtypes: input.attackerAlignmentSubtypes,
     isMagical: input.isMagical,
   });
 
@@ -2116,6 +2465,17 @@ function synthesizeWeaponLikeStrike(params: {
   } else if (isTouchStrike) {
     strikeTags.push("attack:touch");
   }
+  if (item.isSplash) {
+    strikeTags.push("item:splash");
+  }
+  if (item.weaponSubtype === "light") {
+    strikeTags.push("item:light");
+  }
+  if (grip === "2h") {
+    strikeTags.push("item:held:2h");
+  } else if (grip === "offhand") {
+    strikeTags.push("item:offhand");
+  }
   if (isRayOrSpellTouch) {
     strikeTags.push("attack:ray", "attack:touch");
   }
@@ -2159,14 +2519,78 @@ function synthesizeWeaponLikeStrike(params: {
   const attackEntries: BonusLedgerEntry[] = [];
   const damageEntries: BonusLedgerEntry[] = [];
 
+  // Resolve Flurry of Blows profile early so Chained Monk / Brawler Str & PA 1.0x caps and BAB adjustments apply cleanly.
+  const unchainedMonkLvl = Math.max(
+    0,
+    Math.floor(actor.classes["unchained-monk"] ?? actor.classes.unchained_monk ?? actor.classes.monk_unchained ?? 0),
+  );
+  const chainedMonkLvl = Math.max(0, Math.floor(actor.classes.monk ?? 0));
+  const brawlerLvl = Math.max(0, Math.floor(actor.classes.brawler ?? 0));
+  const isMonkWeapon = isUnarmed
+    || item.properties.has("mnk")
+    || item.properties.has("monk")
+    || item.weaponGroups.some((g) => g.toLowerCase() === "monk");
+  const isCloseWeapon = item.weaponGroups.some((g) => g.toLowerCase() === "close");
+  let flurryStyle: "unchained-monk" | "chained-monk" | "brawler" | "generic" | null = null;
+  let flurryAttackPenalty = 0;
+  let flurryBabBonusDelta = 0;
+  let flurryCapStrAndPaTo1x = false;
+  const flurryExtraAttacks: { readonly offset: number; readonly tag: string }[] = [];
+
+  if (flags.flurryOfBlows && !isRangedLike && !isNatural) {
+    if (unchainedMonkLvl > 0) {
+      if (isMonkWeapon && !actor.wearingArmorOrShield) {
+        flurryStyle = "unchained-monk";
+        flurryExtraAttacks.push({ offset: 0, tag: "Flurry" });
+        if (unchainedMonkLvl >= 11) {
+          flurryExtraAttacks.push({ offset: 0, tag: "Flurry" });
+        }
+      }
+    } else if (chainedMonkLvl > 0) {
+      if (isMonkWeapon && !actor.wearingArmorOrShield) {
+        flurryStyle = "chained-monk";
+        flurryAttackPenalty = -2;
+        flurryBabBonusDelta = Math.max(0, chainedMonkLvl - Math.floor(chainedMonkLvl * 0.75));
+        flurryCapStrAndPaTo1x = true;
+        flurryExtraAttacks.push({ offset: 0, tag: "Flurry" });
+        if (chainedMonkLvl >= 8) flurryExtraAttacks.push({ offset: -5, tag: "Flurry" });
+        if (chainedMonkLvl >= 15) flurryExtraAttacks.push({ offset: -10, tag: "Flurry" });
+      }
+    } else if (brawlerLvl > 0) {
+      if ((isMonkWeapon || isCloseWeapon) && !actor.wearingMediumOrHeavyArmorOrShield) {
+        flurryStyle = "brawler";
+        flurryAttackPenalty = -2;
+        flurryCapStrAndPaTo1x = true;
+        if (brawlerLvl >= 2) flurryExtraAttacks.push({ offset: 0, tag: "Flurry" });
+        else flurryExtraAttacks.push({ offset: 0, tag: "Flurry" });
+        if (brawlerLvl >= 8) flurryExtraAttacks.push({ offset: -5, tag: "Flurry" });
+        if (brawlerLvl >= 15) flurryExtraAttacks.push({ offset: -10, tag: "Flurry" });
+      }
+    } else if (isMonkWeapon && !actor.wearingArmorOrShield) {
+      flurryStyle = "generic";
+      flurryExtraAttacks.push({ offset: 0, tag: "Flurry" });
+    }
+  }
+  const effectiveFlurryActive = flurryStyle !== null;
+  const effectiveBabForIteratives = actor.bab + flurryBabBonusDelta;
+
   // 1. Base Attack Bonus
-  if (actor.bab !== 0) {
+  if (effectiveBabForIteratives !== 0) {
     attackEntries.push({
       target: atkLedgerTarget,
-      value: actor.bab,
+      value: effectiveBabForIteratives,
       bonusType: "untyped",
       sourceTag: "actor:bab",
-      sourceLabel: "Base Attack Bonus",
+      sourceLabel: flurryBabBonusDelta > 0 ? "Base Attack Bonus (Flurry)" : "Base Attack Bonus",
+    });
+  }
+  if (flurryAttackPenalty !== 0) {
+    attackEntries.push({
+      target: atkLedgerTarget,
+      value: flurryAttackPenalty,
+      bonusType: "penalty",
+      sourceTag: "stance:flurry-of-blows:atk",
+      sourceLabel: "Flurry of Blows",
     });
   }
 
@@ -2246,11 +2670,16 @@ function synthesizeWeaponLikeStrike(params: {
       const mult = typeof item.damageAbilityMult === "number" && Number.isFinite(item.damageAbilityMult)
         ? item.damageAbilityMult
         : 1;
-      dmgAbilityValue = rawMod > 0 ? Math.floor(rawMod * mult) : rawMod;
+      dmgAbilityValue = mult === 0 ? 0 : (rawMod > 0 ? Math.floor(rawMod * mult) : rawMod);
       dmgAbilityLabel = mult === 1 ? dmgAbility.toUpperCase() : `${dmgAbility.toUpperCase()} (${mult}×)`;
     } else {
       dmgAbilityValue = 0;
     }
+  } else if (item.isBomb) {
+    // APG p. 27: Alchemist Bomb adds INT modifier to base 1d6 damage (multiplied on critical hit).
+    dmgAbility = "int";
+    dmgAbilityValue = actor.abilityMods.int;
+    dmgAbilityLabel = "INT";
   } else if (item.isSplash) {
     // PF1e CRB p. 158: Splash weapons (Acid, Alchemist's Fire) do not add STR to damage.
     dmgAbility = null;
@@ -2337,8 +2766,9 @@ function synthesizeWeaponLikeStrike(params: {
       }
     } else {
       dmgAbility = "str";
-      // Light weapons cannot gain 1.5x Str when held two-handed (CRB p. 141)
-      if (grip === "2h" && item.weaponSubtype !== "light" && !isUnarmed) {
+      // Light weapons cannot gain 1.5x Str when held two-handed (CRB p. 141);
+      // Chained Monk & Brawler Flurry cap Str to 1.0x even on 2H monk weapons (CRB p. 57 / ACG p. 24).
+      if (grip === "2h" && item.weaponSubtype !== "light" && !isUnarmed && !flurryCapStrAndPaTo1x) {
         dmgAbilityValue = strMod > 0 ? Math.floor(strMod * 1.5) : strMod;
         dmgAbilityLabel = "STR (1.5× 2H)";
       } else if (grip === "offhand" && !flags.hasDoubleSlice) {
@@ -2612,36 +3042,50 @@ function synthesizeWeaponLikeStrike(params: {
     replaceWithStackedEnh(damageEntries, dmgLedgerTarget);
   }
 
-  // 10. Combat Stances & Situational Roll Options (skip built-in fallback if already supplied by a Rule Element)
+  // 10. Combat Stances & Situational Roll Options (deduplicated by canonical stance family so Rule Elements NEVER double-stack!)
   const existingAtkTags = new Set<string>(attackEntries.map((e) => e.sourceTag.trim().toLowerCase()));
   const existingDmgTags = new Set<string>(damageEntries.map((e) => e.sourceTag.trim().toLowerCase()));
-  const addAtkIfAbsent = (entry: BonusLedgerEntry): void => {
-    const key = entry.sourceTag.trim().toLowerCase();
-    if (!existingAtkTags.has(key)) {
-      attackEntries.push(entry);
-      existingAtkTags.add(key);
+  const hasTagFamily = (tags: ReadonlySet<string>, familyKeys: readonly string[]): boolean => {
+    for (const tag of tags) {
+      for (const fam of familyKeys) {
+        if (tag === fam || tag.includes(`:${fam}`) || tag.startsWith(`${fam}:`)) {
+          return true;
+        }
+      }
     }
+    return false;
   };
-  const addDmgIfAbsent = (entry: BonusLedgerEntry): void => {
+  const addAtkIfAbsent = (entry: BonusLedgerEntry, familyKeys?: readonly string[]): void => {
     const key = entry.sourceTag.trim().toLowerCase();
-    if (!existingDmgTags.has(key)) {
-      damageEntries.push(entry);
-      existingDmgTags.add(key);
-    }
+    if (existingAtkTags.has(key)) return;
+    if (familyKeys && hasTagFamily(existingAtkTags, familyKeys)) return;
+    attackEntries.push(entry);
+    existingAtkTags.add(key);
+  };
+  const addDmgIfAbsent = (entry: BonusLedgerEntry, familyKeys?: readonly string[]): void => {
+    const key = entry.sourceTag.trim().toLowerCase();
+    if (existingDmgTags.has(key)) return;
+    if (familyKeys && hasTagFamily(existingDmgTags, familyKeys)) return;
+    damageEntries.push(entry);
+    existingDmgTags.add(key);
   };
 
   const babStep = 1 + Math.floor(Math.max(0, actor.bab) / 4);
 
-  // Power Attack / Risky Strike (melee, natural, unarmed)
-  if (!isRangedLike && (flags.powerAttack || flags.riskyStrike)) {
+  // Power Attack / Risky Strike (melee, natural, unarmed; CRB p. 131 requires BAB >= 1 and blocks touch attacks)
+  if (!isRangedLike && !isTouchStrike && actor.bab >= 1 && (flags.powerAttack || flags.riskyStrike)) {
     const isRisky = flags.riskyStrike && !flags.powerAttack;
     const label = isRisky ? "Risky Strike" : "Power Attack";
-    const srcTag = isRisky ? "mode:risky-strike" : "mode:power-attack";
+    const fam = isRisky ? ["risky-strike"] : ["power-attack"];
+    const atkTag = isRisky ? "stance:risky-strike:atk" : "stance:power-attack:atk";
+    const dmgTag = isRisky ? "stance:risky-strike:dmg" : "stance:power-attack:dmg";
     const paPenalty = -babStep;
     const basePaDmg = 2 * babStep;
 
-    const isTwoHandedScale = (grip === "2h" && item.weaponSubtype !== "light" && !isUnarmed)
-      || (isNatural && params.soleNaturalAttack && !flags.mixedNaturalRoutine);
+    const isTwoHandedScale = !flurryCapStrAndPaTo1x && (
+      (grip === "2h" && item.weaponSubtype !== "light" && !isUnarmed)
+      || (isNatural && params.soleNaturalAttack && !flags.mixedNaturalRoutine)
+    );
     const isOffhandScale = grip === "offhand" || isEffectiveSecondaryNatural;
 
     let paDamage = basePaDmg;
@@ -2655,72 +3099,81 @@ function synthesizeWeaponLikeStrike(params: {
       target: atkLedgerTarget,
       value: paPenalty,
       bonusType: "penalty",
-      sourceTag: srcTag,
+      sourceTag: atkTag,
       sourceLabel: label,
-    });
+    }, fam);
     addDmgIfAbsent({
       target: dmgLedgerTarget,
       value: paDamage,
       bonusType: "untyped",
-      sourceTag: srcTag,
+      sourceTag: dmgTag,
       sourceLabel: isTwoHandedScale ? `${label} (2H)` : (isOffhandScale ? `${label} (0.5×)` : label),
-    });
-  } else if (!isRangedLike && flags.piranhaStrike && (item.weaponSubtype === "light" || isUnarmed)) {
+    }, fam);
+  } else if (
+    !isRangedLike
+    && !isTouchStrike
+    && actor.bab >= 1
+    && flags.piranhaStrike
+    && (item.weaponSubtype === "light" || isUnarmed || isNatural)
+  ) {
     const psPenalty = -babStep;
     const basePsDmg = 2 * babStep;
-    const psDamage = grip === "offhand" ? Math.floor(basePsDmg * 0.5) : basePsDmg;
+    const isSecondaryOrOffhand = grip === "offhand" || isEffectiveSecondaryNatural;
+    const psDamage = isSecondaryOrOffhand ? Math.floor(basePsDmg * 0.5) : basePsDmg;
     addAtkIfAbsent({
       target: atkLedgerTarget,
       value: psPenalty,
       bonusType: "penalty",
-      sourceTag: "mode:piranha-strike",
+      sourceTag: "stance:piranha-strike:atk",
       sourceLabel: "Piranha Strike",
-    });
+    }, ["piranha-strike"]);
     addDmgIfAbsent({
       target: dmgLedgerTarget,
       value: psDamage,
       bonusType: "untyped",
-      sourceTag: "mode:piranha-strike",
-      sourceLabel: "Piranha Strike",
-    });
+      sourceTag: "stance:piranha-strike:dmg",
+      sourceLabel: isSecondaryOrOffhand ? "Piranha Strike (0.5×)" : "Piranha Strike",
+    }, ["piranha-strike"]);
   }
 
-  // Deadly Aim / EitR Ranged Risky Strike (ranged / thrown / firearm touch; blocked on rays — Master Spec v2.5 L3.1 & L3.3)
-  if (isRangedLike && flags.deadlyAim && !isRayOrSpellTouch) {
+  // Deadly Aim / EitR Ranged Risky Strike (ranged / thrown / firearm touch; blocked on rays & splash weapons — CRB p. 121)
+  if (isRangedLike && actor.bab >= 1 && flags.deadlyAim && !isRayOrSpellTouch && !item.isSplash) {
     addAtkIfAbsent({
       target: atkLedgerTarget,
       value: -babStep,
       bonusType: "penalty",
-      sourceTag: "mode:deadly-aim",
+      sourceTag: "stance:deadly-aim:atk",
       sourceLabel: "Deadly Aim",
-    });
+    }, ["deadly-aim"]);
     addDmgIfAbsent({
       target: dmgLedgerTarget,
       value: 2 * babStep,
       bonusType: "untyped",
-      sourceTag: "mode:deadly-aim",
+      sourceTag: "stance:deadly-aim:dmg",
       sourceLabel: "Deadly Aim",
-    });
+    }, ["deadly-aim"]);
   } else if (
     isRangedLike
+    && actor.bab >= 1
     && flags.riskyStrike
     && actor.rulesetVariant === "eitr_2021"
     && !isRayOrSpellTouch
+    && !item.isSplash
   ) {
     addAtkIfAbsent({
       target: atkLedgerTarget,
       value: -babStep,
       bonusType: "penalty",
-      sourceTag: "mode:risky-strike",
+      sourceTag: "stance:risky-strike:atk",
       sourceLabel: "Risky Strike",
-    });
+    }, ["risky-strike"]);
     addDmgIfAbsent({
       target: dmgLedgerTarget,
       value: 2 * babStep,
       bonusType: "untyped",
-      sourceTag: "mode:risky-strike",
+      sourceTag: "stance:risky-strike:dmg",
       sourceLabel: "Risky Strike",
-    });
+    }, ["risky-strike"]);
   }
 
   // Point-Blank Shot (ranged / thrown within 30 ft)
@@ -2731,14 +3184,14 @@ function synthesizeWeaponLikeStrike(params: {
       bonusType: "untyped",
       sourceTag: "feat:point-blank-shot",
       sourceLabel: "Point-Blank Shot",
-    });
+    }, ["point-blank-shot"]);
     addDmgIfAbsent({
       target: dmgLedgerTarget,
       value: 1,
       bonusType: "untyped",
       sourceTag: "feat:point-blank-shot",
       sourceLabel: "Point-Blank Shot",
-    });
+    }, ["point-blank-shot"]);
   }
 
   // Haste (+1 attack bonus on all weapon/natural attacks; same-source deduplicated with spell:haste)
@@ -2749,29 +3202,30 @@ function synthesizeWeaponLikeStrike(params: {
       bonusType: "untyped",
       sourceTag: "spell:haste",
       sourceLabel: "Haste",
-    });
+    }, ["haste"]);
   }
 
-  // Rapid Shot (-2 to all ranged attacks in full attack + 1 extra top-BAB arrow)
-  if (isRangedLike && flags.rapidShot) {
+  // Rapid Shot (-2 to all ranged attacks in full attack + 1 extra top-BAB arrow; blocked on rays/spell touch)
+  if (isRangedLike && !isRayOrSpellTouch && flags.rapidShot) {
     addAtkIfAbsent({
       target: atkLedgerTarget,
       value: -2,
       bonusType: "penalty",
-      sourceTag: "mode:rapid-shot",
+      sourceTag: "stance:rapid-shot:atk",
       sourceLabel: "Rapid Shot",
-    });
+    }, ["rapid-shot"]);
   }
 
   // Flanking (+2 melee), Menacing (+2 additional while flanking -> +4 total), Charge (+2 melee), High Ground (+1 melee)
+  // Unified canonical `tactical:*` sourceTags shared with `alt-tactical-bridge.mjs` and `action-resolver.ts`.
   if (!isRangedLike && flags.flanking) {
     addAtkIfAbsent({
       target: atkLedgerTarget,
       value: 2,
       bonusType: "untyped",
-      sourceTag: "situation:flanking",
+      sourceTag: "tactical:flanking",
       sourceLabel: "Flanking",
-    });
+    }, ["flanking"]);
     if (item.isMenacing) {
       addAtkIfAbsent({
         target: atkLedgerTarget,
@@ -2779,7 +3233,7 @@ function synthesizeWeaponLikeStrike(params: {
         bonusType: "untyped",
         sourceTag: "weapon:menacing",
         sourceLabel: "Menacing (Flanking)",
-      });
+      }, ["menacing"]);
     }
   }
   if (!isRangedLike && flags.charge) {
@@ -2787,46 +3241,46 @@ function synthesizeWeaponLikeStrike(params: {
       target: atkLedgerTarget,
       value: 2,
       bonusType: "untyped",
-      sourceTag: "situation:charge",
+      sourceTag: "tactical:charge",
       sourceLabel: "Charge",
-    });
+    }, ["charge"]);
   }
   if (!isRangedLike && flags.highGround) {
     addAtkIfAbsent({
       target: atkLedgerTarget,
       value: 1,
       bonusType: "untyped",
-      sourceTag: "situation:high-ground",
+      sourceTag: "tactical:higher-ground",
       sourceLabel: "Higher Ground",
-    });
+    }, ["high-ground", "higher-ground"]);
   }
 
-  // Fighting Defensively (-4 attack) / Combat Expertise (-step attack)
+  // Fighting Defensively (-4 attack) / Combat Expertise (-step attack) / EitR Defensive Stance (-step melee attack)
   if (flags.fightingDefensively) {
     addAtkIfAbsent({
       target: atkLedgerTarget,
       value: -4,
       bonusType: "penalty",
-      sourceTag: "mode:fighting-defensively",
+      sourceTag: "stance:fighting-defensively:atk",
       sourceLabel: "Fighting Defensively",
-    });
+    }, ["fighting-defensively"]);
   }
   if (flags.combatExpertisePenalty > 0) {
     addAtkIfAbsent({
       target: atkLedgerTarget,
       value: -flags.combatExpertisePenalty,
       bonusType: "penalty",
-      sourceTag: "mode:combat-expertise",
+      sourceTag: "stance:combat-expertise:atk",
       sourceLabel: "Combat Expertise",
-    });
+    }, ["combat-expertise"]);
   } else if (flags.defensiveStancePenalty > 0 && !isRangedLike) {
     addAtkIfAbsent({
       target: atkLedgerTarget,
       value: -flags.defensiveStancePenalty,
       bonusType: "penalty",
-      sourceTag: "mode:defensive-stance",
+      sourceTag: "stance:defensive-stance:atk",
       sourceLabel: "Defensive Stance",
-    });
+    }, ["defensive-stance"]);
   }
 
   // Magus Spell Combat (-2 attack penalty; requires a free off-hand — Master Spec v2.5 L3.3)
@@ -2836,9 +3290,9 @@ function synthesizeWeaponLikeStrike(params: {
       target: atkLedgerTarget,
       value: -2,
       bonusType: "penalty",
-      sourceTag: "mode:spell-combat",
+      sourceTag: "stance:spell-combat:atk",
       sourceLabel: "Spell Combat",
-    });
+    }, ["spell-combat"]);
   }
 
   // Natural Attack Secondary Penalty (-5, or -2 with Multiattack; CRB p. 182 / Bestiary p. 315)
@@ -2856,12 +3310,16 @@ function synthesizeWeaponLikeStrike(params: {
   // Two-Weapon Fighting Penalties (CRB p. 202 Table 8-6; applies to 1H/offhand melee AND thrown weapons/bombs, never 2H/bows/natural)
   const isThrownTwfEligible = grip === "thrown" && !isBow && !item.isCrossbow && !item.isFirearm;
   const twfAppliesToThisStrike = flags.twfActive && ((!isRangedLike && !isNatural && grip !== "2h") || isThrownTwfEligible);
+  let thrownOffhandLight = true;
   if (twfAppliesToThisStrike) {
     const offLight = isThrownTwfEligible
-      ? true
+      ? (flags.offhandLightOverride ?? (item.isSplash || isWeaponLightForOffhand(item)))
       : (grip === "offhand"
           ? (flags.offhandLightOverride ?? isWeaponLightForOffhand(item))
           : params.offhandIsLight);
+    if (isThrownTwfEligible) {
+      thrownOffhandLight = offLight;
+    }
 
     let twfPenalty: number;
     if (flags.hasTwfFeat) {
@@ -2872,15 +3330,15 @@ function synthesizeWeaponLikeStrike(params: {
       twfPenalty = offLight ? -4 : -6;
     }
 
-    attackEntries.push({
+    addAtkIfAbsent({
       target: atkLedgerTarget,
       value: twfPenalty,
       bonusType: "penalty",
-      sourceTag: "mode:two-weapon-fighting",
+      sourceTag: "stance:twf:atk",
       sourceLabel: grip === "offhand"
         ? (offLight ? "Two-Weapon Fighting (Off-Hand Light)" : "Two-Weapon Fighting (Off-Hand)")
         : (offLight ? "Two-Weapon Fighting (Light Off-Hand)" : "Two-Weapon Fighting"),
-    });
+    }, ["twf", "two-weapon-fighting"]);
   }
 
   // Resolve Attack & Damage via pure algebraic BonusLedger!
@@ -2981,10 +3439,12 @@ function synthesizeWeaponLikeStrike(params: {
     }
   } else {
     // Standard manufactured / ranged / unarmed BAB iterative progression (+6/+11/+16)
-    const babOffsets = computeBabIteratives(actor.bab);
+    const babOffsets = computeBabIteratives(effectiveBabForIteratives);
     // Furious Focus (APG p. 161): first 2H Power Attack / Risky Strike swing ignores the attack penalty!
     const furiousFocusFirstSwingBonus =
       !isRangedLike
+      && !isTouchStrike
+      && actor.bab >= 1
       && flags.furiousFocus
       && (flags.powerAttack || flags.riskyStrike)
       && grip === "2h"
@@ -3002,7 +3462,7 @@ function synthesizeWeaponLikeStrike(params: {
       projectiles: manyshotActiveOnFirst ? 2 : 1,
     });
 
-    if (isRangedLike && flags.rapidShot) {
+    if (isRangedLike && !isRayOrSpellTouch && flags.rapidShot) {
       chips.push({
         index: chips.length,
         bonus: topAttackBonus,
@@ -3013,58 +3473,76 @@ function synthesizeWeaponLikeStrike(params: {
       });
     }
 
-    // Thrown TWF / ITWF / GTWF off-hand throws (e.g. Fast Bombs / Thrown Daggers)
+    // Thrown TWF / ITWF / GTWF off-hand throws (CRB Table 8-6 + EitR GTWF progression)
     if (isThrownTwfEligible && flags.twfActive) {
+      const eitrThrownOffhandCount = actor.rulesetVariant === "eitr_2021"
+        ? getEitrGtwfOffhandAttacks(actor.bab, flags.hasTwfFeat, flags.hasGtwfFeat)
+        : 0;
+      const grantSecondThrownOffhand = actor.rulesetVariant === "eitr_2021"
+        ? eitrThrownOffhandCount >= 2
+        : flags.hasItwfFeat;
+      const grantThirdThrownOffhand = actor.rulesetVariant === "eitr_2021"
+        ? eitrThrownOffhandCount >= 3
+        : flags.hasGtwfFeat;
+      // Untrained TWF imposes -4/-8 (light) or -6/-10 (1H), i.e., an extra -4 on off-hand throws!
+      const untrainedOffhandDelta = flags.hasTwfFeat ? 0 : (thrownOffhandLight ? -4 : -4);
+      const thrownOffhandTopBonus = topAttackBonus + untrainedOffhandDelta;
+      // Off-hand thrown weapons apply 0.5x positive Str unless Double Slice is owned (CRB p. 113)
+      const thrownOffhandStrDelta = !item.isSplash && !flags.hasDoubleSlice && strMod > 0
+        ? Math.floor(strMod * 0.5) - strMod
+        : 0;
+
       chips.push({
         index: chips.length,
-        bonus: topAttackBonus,
-        formattedBonus: formatSignedBonus(topAttackBonus),
+        bonus: thrownOffhandTopBonus,
+        formattedBonus: formatSignedBonus(thrownOffhandTopBonus),
         kind: "offhand",
         tag: "TWF",
         projectiles: 1,
+        ...(thrownOffhandStrDelta !== 0 ? { damageDelta: thrownOffhandStrDelta } : {}),
       });
-      if (flags.hasItwfFeat) {
+      if (grantSecondThrownOffhand) {
         chips.push({
           index: chips.length,
-          bonus: topAttackBonus - 5,
-          formattedBonus: formatSignedBonus(topAttackBonus - 5),
+          bonus: thrownOffhandTopBonus - 5,
+          formattedBonus: formatSignedBonus(thrownOffhandTopBonus - 5),
           kind: "offhand",
           tag: "ITWF",
           projectiles: 1,
+          ...(thrownOffhandStrDelta !== 0 ? { damageDelta: thrownOffhandStrDelta } : {}),
         });
       }
-      if (flags.hasGtwfFeat) {
+      if (grantThirdThrownOffhand) {
         chips.push({
           index: chips.length,
-          bonus: topAttackBonus - 10,
-          formattedBonus: formatSignedBonus(topAttackBonus - 10),
+          bonus: thrownOffhandTopBonus - 10,
+          formattedBonus: formatSignedBonus(thrownOffhandTopBonus - 10),
           kind: "offhand",
           tag: "GTWF",
+          projectiles: 1,
+          ...(thrownOffhandStrDelta !== 0 ? { damageDelta: thrownOffhandStrDelta } : {}),
+        });
+      }
+    }
+
+    // Flurry of Blows (Unchained Monk L1/L11+, Chained Monk L1/L8/L15, Brawler L2/L8/L15)
+    if (effectiveFlurryActive) {
+      for (let f = 0; f < flurryExtraAttacks.length; f += 1) {
+        const extra = flurryExtraAttacks[f]!;
+        const flurryBonus = topAttackBonus + extra.offset;
+        chips.push({
+          index: chips.length,
+          bonus: flurryBonus,
+          formattedBonus: formatSignedBonus(flurryBonus),
+          kind: extra.offset === 0 ? "primary" : "offhand",
+          tag: extra.tag,
           projectiles: 1,
         });
       }
     }
 
-    // Flurry of Blows (Unchained Monk / Brawler): +1 extra attack at highest BAB on unarmed/monk weapons
-    const isFlurryEligible = flags.flurryOfBlows && (
-      isUnarmed
-      || item.properties.has("mnk")
-      || item.properties.has("monk")
-      || item.weaponGroups.some((g) => g.toLowerCase() === "monk")
-    );
-    if (isFlurryEligible) {
-      chips.push({
-        index: chips.length,
-        bonus: topAttackBonus,
-        formattedBonus: formatSignedBonus(topAttackBonus),
-        kind: "primary",
-        tag: "Flurry",
-        projectiles: 1,
-      });
-    }
-
     // Haste and Speed never stack: grant at most 1 bonus attack at highest BAB
-    if (flags.haste || item.isSpeedWeapon) {
+    if ((flags.haste || item.isSpeedWeapon) && params.grantHasteExtraAttack !== false) {
       chips.push({
         index: chips.length,
         bonus: topAttackBonus,
@@ -3088,6 +3566,28 @@ function synthesizeWeaponLikeStrike(params: {
   }
 
   const iterativeBonuses = chips.map((c) => c.bonus);
+  const effectiveFirstAttackTotal = chips[0]?.bonus ?? topAttackBonus;
+  const furiousFocusAppliedDelta = effectiveFirstAttackTotal - topAttackBonus;
+  const displayAttackModifiers: readonly ResolvedModifier[] = furiousFocusAppliedDelta > 0
+    ? [
+      ...atkResolution.winningModifiers,
+      {
+        id: undefined,
+        target: atkLedgerTarget,
+        originalTarget: atkLedgerTarget,
+        rawValue: furiousFocusAppliedDelta,
+        effectiveValue: furiousFocusAppliedDelta,
+        bonusType: "untyped",
+        sourceTag: "feat:furious-focus",
+        canonicalSourceTag: "feat:furious-focus",
+        sourceLabel: "Furious Focus (1st Attack)",
+        abilitySource: null,
+        abilityDerivation: "none",
+        isStatReplacement: false,
+        replacesAbility: null,
+      },
+    ]
+    : atkResolution.winningModifiers;
 
   // 12. Damage Dice Evaluation (Size steps, overrideBaseDie, elemental/precision dice)
   const dmgDiceRes = evaluateDamageDice(damageDiceRules, strikeContext, rollData, {
@@ -3101,9 +3601,39 @@ function synthesizeWeaponLikeStrike(params: {
     ? stepDamageDie(rawBaseDie, dmgDiceRes.totalSizeSteps)
     : rawBaseDie;
 
-  const baseDamageFormula = formatDamagePartFormula(effectiveBaseDie, flatDamageTotal);
-  const damageParts: StrikeDamagePart[] = [
-    {
+  let baseDamageFormula = formatDamagePartFormula(effectiveBaseDie, flatDamageTotal);
+  const damageParts: StrikeDamagePart[] = [];
+  if (item.isBomb) {
+    // APG p. 27: Alchemist Bomb splits base 1d6 + Int (multiplied on critical hit)
+    // from bonus (ceil(lvl/2) - 1)d6 (NOT multiplied on critical hit).
+    const bombDieMatch = /^(\d+)d(\d+)/i.exec(effectiveBaseDie.trim());
+    const bombDiceCount = bombDieMatch ? Math.max(1, Number.parseInt(bombDieMatch[1]!, 10)) : 1;
+    const bombDieSides = bombDieMatch ? bombDieMatch[2]! : "6";
+    const bombBaseDie = `1d${bombDieSides}`;
+    baseDamageFormula = formatDamagePartFormula(bombBaseDie, flatDamageTotal);
+    damageParts.push({
+      formula: baseDamageFormula,
+      dice: bombBaseDie,
+      flat: flatDamageTotal,
+      damageTypes: item.damageTypes,
+      category: "energy",
+      multiplyOnCrit: true,
+      label: item.name,
+    });
+    if (bombDiceCount > 1) {
+      const bonusFormula = `${bombDiceCount - 1}d${bombDieSides}`;
+      damageParts.push({
+        formula: bonusFormula,
+        dice: bonusFormula,
+        flat: 0,
+        damageTypes: item.damageTypes,
+        category: "elemental",
+        multiplyOnCrit: false,
+        label: "Bomb Bonus Dice",
+      });
+    }
+  } else {
+    damageParts.push({
       formula: baseDamageFormula,
       dice: effectiveBaseDie,
       flat: flatDamageTotal,
@@ -3112,8 +3642,8 @@ function synthesizeWeaponLikeStrike(params: {
       multiplyOnCrit: true,
       ...(mercifulActive ? { nonlethal: true } : {}),
       label: item.name,
-    },
-  ];
+    });
+  }
 
   // Weapon special qualities (Flaming/Frost/Shock/Corrosive/Burst/Holy/Bane/Vicious/Merciful) unless already present in extraDamageParts
   const seenQualityLabels = new Set<string>(item.extraDamageParts.map((p) => (p.label ?? "").toLowerCase()));
@@ -3182,6 +3712,37 @@ function synthesizeWeaponLikeStrike(params: {
         label: spec.label,
       });
       seenQualityLabels.add(spec.label.toLowerCase());
+      continue;
+    }
+    const alignSpec = ALIGNMENT_QUALITY_DICE[qual];
+    if (alignSpec && !seenQualityLabels.has(alignSpec.label.toLowerCase())) {
+      // CRB p. 469: Holy/Unholy/Axiomatic/Anarchic deal +2d6 ONLY vs opposing alignment!
+      // Zero-leak safe: if target alignment is known in rollOptions and does NOT match, omit;
+      // otherwise emit with Stage-5 predicate `{ or: [target:alignment:<req>, { not: target:alignment:known }] }`.
+      let targetAlignmentKnown = flags.optionSet.has("target:alignment:known");
+      if (!targetAlignmentKnown) {
+        for (const opt of flags.optionSet) {
+          if (opt.toLowerCase().startsWith("target:alignment:")) {
+            targetAlignmentKnown = true;
+            break;
+          }
+        }
+      }
+      const reqOpt = `target:alignment:${alignSpec.requiredTargetAlignment}`;
+      const matchesTargetAlign = !targetAlignmentKnown || flags.optionSet.has(reqOpt);
+      if (matchesTargetAlign) {
+        damageParts.push({
+          formula: alignSpec.formula,
+          dice: alignSpec.formula,
+          flat: 0,
+          damageTypes: [alignSpec.damageType],
+          category: "elemental",
+          multiplyOnCrit: false,
+          predicate: [{ or: [reqOpt, { not: "target:alignment:known" }] }],
+          label: alignSpec.label,
+        });
+        seenQualityLabels.add(alignSpec.label.toLowerCase());
+      }
     }
   }
 
@@ -3224,24 +3785,30 @@ function synthesizeWeaponLikeStrike(params: {
     seenQualityLabels.add("merciful");
   }
 
+  // CRB p. 136 & Paizo Vital Strike FAQ: strictly gated on standard attack action (NEVER full attacks
+  // or charges — unless EitR 2021 + Savage Charge on Charge/Spring Attack), takes MAX tier only
+  // (Vital/Improved/Greater never stack), and multiplies weapon dice terms ONLY (never flat bonuses).
+  const isStandardAttackAction = flags.optionSet.has("action:standard-attack")
+    && !flags.optionSet.has("action:full-attack")
+    && !flags.optionSet.has("action:charge");
+  const hasSavageChargeFeat = hasAnyOption(flags.optionSet, ["self:feat:savage-charge", "feat:savage-charge"]);
+  const eitrSavageChargeOk = actor.rulesetVariant === "eitr_2021"
+    && hasSavageChargeFeat
+    && (flags.optionSet.has("action:charge") || flags.optionSet.has("action:spring-attack"))
+    && !flags.optionSet.has("action:full-attack");
+  const vitalStrikeActionAllowed = isStandardAttackAction || eitrSavageChargeOk;
+
+  let maxVitalStrikeRolls = 0;
+  let maxVitalStrikeLabel = "Vital Strike";
+
   for (let i = 0; i < dmgDiceRes.extraDice.length; i += 1) {
     const extra = dmgDiceRes.extraDice[i]!;
     if (extra.category === "vital-strike") {
-      // Master Spec v2.5 L3.5: compute Vital Strike extra dice from actual post-size weapon dice (never hardcoded "d8")
-      const baseDieMatch = /^(\d+)d(\d+)$/i.exec(effectiveBaseDie.trim());
       const extraRolls = Math.max(1, Math.floor(extra.diceNumber || 1));
-      const vsFormula = baseDieMatch
-        ? `${Number.parseInt(baseDieMatch[1]!, 10) * extraRolls}d${baseDieMatch[2]!}`
-        : effectiveBaseDie;
-      damageParts.push({
-        formula: vsFormula,
-        dice: vsFormula,
-        flat: 0,
-        damageTypes: item.damageTypes,
-        category: "vital-strike",
-        multiplyOnCrit: false,
-        label: extra.sourceLabel,
-      });
+      if (extraRolls > maxVitalStrikeRolls) {
+        maxVitalStrikeRolls = extraRolls;
+        maxVitalStrikeLabel = extra.sourceLabel;
+      }
       continue;
     }
     damageParts.push({
@@ -3255,16 +3822,20 @@ function synthesizeWeaponLikeStrike(params: {
     });
   }
 
-  // Synthesize Vital Strike / Improved Vital Strike / Greater Vital Strike extra weapon dice when active
-  // and not already provided by an explicit `DamageDice` Rule Element (CRB p. 136).
-  if (flags.vitalStrikeTier > 0 && !damageParts.some((p) => p.category === "vital-strike")) {
-    const baseDieMatch = /^(\d+)d(\d+)/i.exec(effectiveBaseDie.trim());
-    if (baseDieMatch) {
-      const vsCount = Number.parseInt(baseDieMatch[1]!, 10) * flags.vitalStrikeTier;
-      const vsFormula = `${vsCount}d${baseDieMatch[2]!}`;
-      const vsLabel = flags.vitalStrikeTier === 3
-        ? "Greater Vital Strike"
-        : (flags.vitalStrikeTier === 2 ? "Improved Vital Strike" : "Vital Strike");
+  if (flags.vitalStrikeTier > maxVitalStrikeRolls) {
+    maxVitalStrikeRolls = flags.vitalStrikeTier;
+    maxVitalStrikeLabel = flags.vitalStrikeTier === 3
+      ? "Greater Vital Strike"
+      : (flags.vitalStrikeTier === 2 ? "Improved Vital Strike" : "Vital Strike");
+  }
+
+  if (vitalStrikeActionAllowed && maxVitalStrikeRolls > 0) {
+    // Parse ONLY weapon dice terms (`\d+d\d+`), ignoring flat constants (e.g. `1d8+2` -> `1d8` * tier).
+    const diceTerms = [...effectiveBaseDie.trim().matchAll(/(\d+)d(\d+)/gi)];
+    if (diceTerms.length > 0) {
+      const vsFormula = diceTerms
+        .map((m) => `${Number.parseInt(m[1]!, 10) * maxVitalStrikeRolls}d${m[2]!}`)
+        .join("+");
       damageParts.push({
         formula: vsFormula,
         dice: vsFormula,
@@ -3272,14 +3843,16 @@ function synthesizeWeaponLikeStrike(params: {
         damageTypes: item.damageTypes,
         category: "vital-strike",
         multiplyOnCrit: false,
-        label: vsLabel,
+        label: maxVitalStrikeLabel,
       });
     }
   }
 
-  // 13. Critical Spec Evaluation (Keen + Improved Critical never double-stack; broken forces 20/x2)
+  // 13. Critical Spec Evaluation (Keen + Improved Critical never double-stack; Keen requires P or S per CRB p. 469;
+  // broken weapons clamp threat/mult to 20/x2 while preserving confirmBonus & onCritConditions per CRB p. 566!)
   const localCritRules: CriticalSpecRule[] = [...critSpecRules];
-  if (item.keen) {
+  const keenEligible = item.damageTypes.includes("piercing") || item.damageTypes.includes("slashing");
+  if (item.keen && keenEligible) {
     localCritRules.push({
       key: "CriticalSpec",
       selector: "weapon-attack",
@@ -3300,24 +3873,25 @@ function synthesizeWeaponLikeStrike(params: {
     });
   }
 
+  const rawCritRes = evaluateCriticalSpec(
+    localCritRules,
+    item.critRange,
+    item.critMultiplier,
+    strikeContext,
+    rollData,
+    {
+      rulesetVariant: actor.rulesetVariant,
+      selectorFilter: isRangedLike ? "ranged-attack" : "melee-attack",
+    },
+  );
   const critRes = item.broken
     ? {
+      ...rawCritRes,
       effectiveThreatMin: 20,
       effectiveMultiplier: 2,
-      confirmBonus: 0,
       shadowedThreatExpansions: [] as readonly { source: string; shadowedBy: string }[],
     }
-    : evaluateCriticalSpec(
-      localCritRules,
-      item.critRange,
-      item.critMultiplier,
-      strikeContext,
-      rollData,
-      {
-        rulesetVariant: actor.rulesetVariant,
-        selectorFilter: isRangedLike ? "ranged-attack" : "melee-attack",
-      },
-    );
+    : rawCritRes;
 
   // Canonical damageFormula & concise damageSummary ("2d6+18 S")
   const formulaSegments: string[] = [baseDamageFormula];
@@ -3385,6 +3959,7 @@ function synthesizeWeaponLikeStrike(params: {
     specialQualities: item.specialQualities,
     isNaturalAttack: isNatural,
     attackerDrTraits: actor.attackerDrTraits,
+    attackerAlignmentSubtypes: actor.attackerAlignmentSubtypes,
     isMagical: weaponTierEnh >= 1 || isExternallyMagical,
     ...(grip === "ranged" ? { isProjectileLauncher: true } : {}),
     ...(item.isBrilliantEnergy
@@ -3417,7 +3992,61 @@ function synthesizeWeaponLikeStrike(params: {
     traits.add("natural");
     traits.add(isEffectiveSecondaryNatural ? "secondary" : "primary");
   }
-  if (item.isFirearm) traits.add("touch-first-increment");
+  if (item.isFirearm) {
+    traits.add(item.firearmEra === "advanced" ? "touch-five-increments" : "touch-first-increment");
+    if (item.isScatter) traits.add("scatter");
+  }
+
+  // Build structured Firearm & Splash specs for ActionResolver execution
+  let firearmSpec: FirearmStrikeSpec | null = null;
+  if (item.isFirearm && item.firearmEra) {
+    const baseMisfire = item.misfireRange ?? (item.firearmEra === "early" && item.weaponSubtype === "2h" ? 2 : 1);
+    const effectiveMisfire = baseMisfire + (item.broken ? 4 : 0) + (item.alchemicalCartridge ? 1 : 0);
+    const hasRapidReload = hasAnyOption(flags.optionSet, ["self:feat:rapid-reload", "feat:rapid-reload"]);
+    const hasMusketMaster = hasAnyOption(flags.optionSet, ["self:archetype:musket-master", "self:feature:fast-musket"]);
+    const effectiveReloadAction = computeFirearmEffectiveReloadAction({
+      firearmEra: item.firearmEra,
+      isTwoHanded: item.weaponSubtype === "2h" || /\b(?:musket|rifle|blunderbuss|shotgun)\b/i.test(item.name),
+      hasRapidReload,
+      hasMusketMaster,
+      alchemicalCartridge: item.alchemicalCartridge,
+      hasFreeHand: !params.hasOffhandWeapon,
+      explicitReloadAction: item.reloadAction,
+    });
+    firearmSpec = {
+      era: item.firearmEra,
+      baseMisfire,
+      effectiveMisfire,
+      broken: item.broken,
+      alchemicalCartridge: item.alchemicalCartridge,
+      isScatter: item.isScatter,
+      scatterConeFt: item.scatterConeFt,
+      capacity: item.capacity,
+      effectiveReloadAction,
+    };
+  }
+
+  let splashSpec: SplashWeaponSpec | null = item.splashSpec;
+  if (!splashSpec && item.isBomb) {
+    const alchLvl = Math.max(1, Math.floor(actor.classes.alchemist ?? actor.level));
+    const saveDc = 10 + Math.floor(alchLvl / 2) + actor.abilityMods.int;
+    splashSpec = {
+      splashDamage: Math.max(1, 1 + Math.max(0, flatDamageTotal)),
+      splashDamageType: item.damageTypes[0] ?? "fire",
+      saveDcFormula: "10 + floor(@classes.alchemist.level / 2) + @abilities.int.mod",
+      saveDc,
+      radiusFt: 5,
+    };
+  } else if (!splashSpec && item.isSplash) {
+    splashSpec = {
+      splashDamage: 1,
+      splashDamageType: item.damageTypes[0] ?? "acid",
+      radiusFt: 5,
+    };
+  }
+
+  const effectiveCleaveMode: "cleave" | "great-cleave" | null =
+    !isRangedLike && isStandardAttackAction && flags.cleaveMode ? flags.cleaveMode : null;
 
   // 15. Ammo State
   const ammo: StrikeAmmoState | null = item.ammo
@@ -3483,6 +4112,12 @@ function synthesizeWeaponLikeStrike(params: {
     firearmEra: item.firearmEra,
     isRayOrSpellTouch,
     ...(item.isSplash ? { isSplash: true } : {}),
+    ...(splashSpec ? { splashSpec } : {}),
+    ...(firearmSpec ? { firearmSpec } : {}),
+    ...(effectiveCleaveMode ? { cleaveMode: effectiveCleaveMode } : {}),
+    ...(actor.attackerAlignmentSubtypes.length > 0
+      ? { attackerAlignmentSubtypes: actor.attackerAlignmentSubtypes }
+      : {}),
     ...(isNatural ? { isNaturalPrimary: !isEffectiveSecondaryNatural } : {}),
     manyshotFirstStrike: manyshotActiveOnFirst,
     clusteredShots: isRangedLike && flags.clusteredShots,
@@ -3490,10 +4125,11 @@ function synthesizeWeaponLikeStrike(params: {
     reachFt,
     minReachFt,
     ...(item.onHitConditions.length > 0 ? { onHitConditions: item.onHitConditions } : {}),
+    ...(critRes.onCritConditions.length > 0 ? { onCritConditions: critRes.onCritConditions } : {}),
     shadowed,
     breakdown: {
-      attackTotal: topAttackBonus,
-      attackModifiers: atkResolution.winningModifiers,
+      attackTotal: effectiveFirstAttackTotal,
+      attackModifiers: displayAttackModifiers,
       damageTotal: flatDamageTotal,
       damageModifiers: dmgResolution.winningModifiers,
       shadowed,
@@ -3671,23 +4307,108 @@ function synthesizeManeuverStrike(params: {
     }
   }
 
+  // Route combat stance & situational attack modifiers into CMB (CRB pp. 119, 131, 198) without double-stacking.
+  const existingCmbTags = new Set<string>(entries.map((e) => e.sourceTag.trim().toLowerCase()));
+  const hasCmbFamily = (familyKeys: readonly string[]): boolean => {
+    for (const tag of existingCmbTags) {
+      for (const fam of familyKeys) {
+        if (tag === fam || tag.includes(`:${fam}`) || tag.startsWith(`${fam}:`)) {
+          return true;
+        }
+      }
+    }
+    return false;
+  };
+  const addCmbIfAbsent = (entry: BonusLedgerEntry, familyKeys: readonly string[]): void => {
+    const key = entry.sourceTag.trim().toLowerCase();
+    if (existingCmbTags.has(key) || hasCmbFamily(familyKeys)) return;
+    entries.push(entry);
+    existingCmbTags.add(key);
+  };
+  const cmbBabStep = 1 + Math.floor(Math.max(0, actor.bab) / 4);
+
+  if (actor.bab >= 1 && (flags.powerAttack || flags.riskyStrike)) {
+    const isRisky = flags.riskyStrike && !flags.powerAttack;
+    addCmbIfAbsent({
+      target: "cmb",
+      value: -cmbBabStep,
+      bonusType: "penalty",
+      sourceTag: isRisky ? "stance:risky-strike:atk" : "stance:power-attack:atk",
+      sourceLabel: isRisky ? "Risky Strike" : "Power Attack",
+    }, isRisky ? ["risky-strike"] : ["power-attack"]);
+  }
+  if (flags.fightingDefensively) {
+    addCmbIfAbsent({
+      target: "cmb",
+      value: -4,
+      bonusType: "penalty",
+      sourceTag: "stance:fighting-defensively:atk",
+      sourceLabel: "Fighting Defensively",
+    }, ["fighting-defensively"]);
+  }
+  if (flags.combatExpertisePenalty > 0) {
+    addCmbIfAbsent({
+      target: "cmb",
+      value: -flags.combatExpertisePenalty,
+      bonusType: "penalty",
+      sourceTag: "stance:combat-expertise:atk",
+      sourceLabel: "Combat Expertise",
+    }, ["combat-expertise"]);
+  } else if (flags.defensiveStancePenalty > 0) {
+    addCmbIfAbsent({
+      target: "cmb",
+      value: -flags.defensiveStancePenalty,
+      bonusType: "penalty",
+      sourceTag: "stance:defensive-stance:atk",
+      sourceLabel: "Defensive Stance",
+    }, ["defensive-stance"]);
+  }
+  if (flags.twfActive) {
+    const offLight = flags.offhandLightOverride ?? true;
+    const twfPen = flags.hasTwfFeat ? (offLight ? -2 : -4) : (offLight ? -4 : -6);
+    addCmbIfAbsent({
+      target: "cmb",
+      value: twfPen,
+      bonusType: "penalty",
+      sourceTag: "stance:twf:atk",
+      sourceLabel: "Two-Weapon Fighting",
+    }, ["twf", "two-weapon-fighting"]);
+  }
   if (flags.haste) {
-    entries.push({
+    addCmbIfAbsent({
       target: "cmb",
       value: 1,
       bonusType: "untyped",
       sourceTag: "spell:haste",
       sourceLabel: "Haste",
-    });
+    }, ["haste"]);
   }
   if (flags.flanking) {
-    entries.push({
+    addCmbIfAbsent({
       target: "cmb",
       value: 2,
       bonusType: "untyped",
-      sourceTag: "situation:flanking",
+      sourceTag: "tactical:flanking",
       sourceLabel: "Flanking",
-    });
+    }, ["flanking"]);
+  }
+  if (flags.charge) {
+    addCmbIfAbsent({
+      target: "cmb",
+      value: 2,
+      bonusType: "untyped",
+      sourceTag: "tactical:charge",
+      sourceLabel: "Charge",
+    }, ["charge"]);
+  }
+  if (flags.highGround) {
+    addCmbIfAbsent({
+      target: "cmb",
+      value: 1,
+      bonusType: "untyped",
+      sourceTag: "tactical:higher-ground",
+      sourceLabel: "Higher Ground",
+    }, ["high-ground", "higher-ground"]);
   }
 
   const res = resolveBonusLedger("cmb", entries);
@@ -3744,6 +4465,233 @@ function synthesizeManeuverStrike(params: {
 }
 
 /**
+ * Computes effective reload action for PF1e firearms (UC pp. 136-138).
+ * - Early 1H firearm: standard -> Rapid Reload: move -> + Alchemical Cartridge: free.
+ * - Early 2H firearm: full-round -> Rapid Reload: standard (Musket Master Fast Musket: move)
+ *   -> + Alchemical Cartridge: move (free with Rapid Reload + Musket Master).
+ * - Advanced firearm: move -> Rapid Reload: free.
+ */
+export function computeFirearmEffectiveReloadAction(input: {
+  readonly firearmEra: "early" | "advanced";
+  readonly isTwoHanded: boolean;
+  readonly hasRapidReload?: boolean;
+  readonly hasMusketMaster?: boolean;
+  readonly alchemicalCartridge?: boolean;
+  readonly hasFreeHand?: boolean;
+  readonly explicitReloadAction?: string | null;
+}): "free" | "swift" | "move" | "standard" | "full-round" {
+  const order: readonly ("free" | "swift" | "move" | "standard" | "full-round")[] = [
+    "free",
+    "swift",
+    "move",
+    "standard",
+    "full-round",
+  ];
+  const explicit = input.explicitReloadAction?.trim().toLowerCase();
+  if (
+    explicit === "free"
+    || explicit === "swift"
+    || explicit === "move"
+    || explicit === "standard"
+    || explicit === "full-round"
+  ) {
+    return explicit;
+  }
+
+  // Starting action index: 0=free, 1=swift, 2=move, 3=standard, 4=full-round
+  let idx: number;
+  if (input.firearmEra === "advanced") {
+    idx = 2; // move
+    if (input.hasRapidReload) idx = 0; // free
+  } else if (input.isTwoHanded && !input.hasMusketMaster) {
+    idx = 4; // full-round
+    if (input.hasRapidReload) idx = 3; // standard
+    if (input.alchemicalCartridge) idx = Math.max(2, idx - 1); // standard -> move
+  } else {
+    // Early 1H firearm OR Early 2H with Musket Master Fast Musket
+    idx = 3; // standard
+    if (input.hasRapidReload) idx = 2; // move
+    if (input.alchemicalCartridge) {
+      idx = input.hasRapidReload ? 0 : 2; // move -> free, or standard -> move
+    }
+  }
+
+  // Reloading a firearm requires a free hand; without one, cannot free-action reload during full attack.
+  if (input.hasFreeHand === false && idx === 0) {
+    idx = 2;
+  }
+  return order[Math.max(0, Math.min(order.length - 1, idx))]!;
+}
+
+export interface RoutineLimbBudgetInputWeapon {
+  readonly id?: string;
+  readonly name?: string;
+  readonly grip?: WeaponGrip | string | null;
+  readonly weaponSubtype?: string;
+  readonly limbId?: string | null;
+  readonly properties?: readonly string[] | ReadonlySet<string> | Readonly<Record<string, boolean>>;
+}
+
+export interface RoutineLimbBudgetInputShield {
+  readonly id?: string;
+  readonly name?: string;
+  readonly equipped?: boolean;
+  readonly isBuckler?: boolean;
+  readonly subType?: string;
+}
+
+export interface RoutineLimbBudgetInputNatural {
+  readonly id: string;
+  readonly name: string;
+  readonly limbId?: string | null;
+  readonly naturalCount?: number;
+}
+
+export interface RoutineLimbBudgetResult<T extends RoutineLimbBudgetInputNatural = RoutineLimbBudgetInputNatural> {
+  readonly occupiedHands: number;
+  readonly occupiedLimbs: ReadonlySet<string>;
+  readonly availableNaturals: readonly { readonly item: T; readonly effectiveCount: number }[];
+}
+
+/**
+ * Canonical PF1e limb budget & shield-hand occupancy resolver (Bestiary 1 pp. 301-302):
+ * - Normalizes limb aliases (`right-hand`/`right_hand` -> `hand-main`, `left-hand`/`left_hand` -> `hand-off`, `both-hands` -> `hands-both`).
+ * - Infers `hand` category for unannotated Claw/Slam/Pincer/Talon natural attacks (excluding Bite/Gore/Wing/Tail/Hoof/Sting/Tentacle/Horn).
+ * - Counts held weapons (`1h`: 1, `2h`: 2, `offhand`: 1, 2H ranged: 2) AND equipped non-buckler shields (+1 hand).
+ * - Decrements multi-count hand natural attacks by `occupiedHands` (`2 Claws` + `1H Longsword` -> `1` free claw!).
+ */
+export function resolveRoutineLimbBudget<T extends RoutineLimbBudgetInputNatural>(
+  weapons: readonly RoutineLimbBudgetInputWeapon[],
+  shields: readonly RoutineLimbBudgetInputShield[],
+  naturalItems: readonly T[],
+  extraOccupiedLimbIds: readonly string[] | ReadonlySet<string> = [],
+): RoutineLimbBudgetResult<T> {
+  const occupiedLimbs = new Set<string>();
+  let occupiedHands = 0;
+
+  for (const rawLimb of extraOccupiedLimbIds) {
+    const norm = normalizeLimbId(rawLimb);
+    if (!norm) continue;
+    if (norm === "hands-both") {
+      occupiedLimbs.add("hand-main");
+      occupiedLimbs.add("hand-off");
+      occupiedHands = Math.max(occupiedHands, 2);
+    } else {
+      occupiedLimbs.add(norm);
+      if (norm === "hand-main" || norm === "hand-off") {
+        occupiedHands += 1;
+      }
+    }
+  }
+
+  for (let i = 0; i < weapons.length; i += 1) {
+    const wep = weapons[i]!;
+    const explicitLimb = normalizeLimbId(wep.limbId);
+    if (explicitLimb) {
+      if (explicitLimb === "hands-both") {
+        occupiedLimbs.add("hand-main");
+        occupiedLimbs.add("hand-off");
+      } else {
+        occupiedLimbs.add(explicitLimb);
+      }
+    }
+    const grip = String(wep.grip ?? "").trim().toLowerCase();
+    const subtype = String(wep.weaponSubtype ?? "").trim().toLowerCase();
+    if (grip === "2h") {
+      occupiedLimbs.add("hand-main");
+      occupiedLimbs.add("hand-off");
+      occupiedHands += 2;
+    } else if (grip === "1h") {
+      occupiedLimbs.add("hand-main");
+      occupiedHands += 1;
+    } else if (grip === "offhand" || grip === "oh") {
+      occupiedLimbs.add("hand-off");
+      occupiedHands += 1;
+    } else if (grip === "ranged") {
+      if (subtype === "1h" || subtype === "light") {
+        occupiedLimbs.add("hand-main");
+        occupiedHands += 1;
+      } else {
+        occupiedLimbs.add("hand-main");
+        occupiedLimbs.add("hand-off");
+        occupiedHands += 2;
+      }
+    }
+  }
+
+  for (let i = 0; i < shields.length; i += 1) {
+    const sh = shields[i]!;
+    if (sh.equipped === false) continue;
+    const isBuckler = Boolean(sh.isBuckler || /\bbuckler\b/i.test(String(sh.name ?? "")));
+    if (isBuckler) continue;
+    occupiedLimbs.add("hand-off");
+    occupiedHands += 1;
+  }
+
+  let remainingHandOccupancy = occupiedHands;
+  const usedExplicitNonHandLimbs = new Set<string>();
+  const usedExplicitHandLimbs = new Set<string>();
+  const availableNaturals: { readonly item: T; readonly effectiveCount: number }[] = [];
+
+  for (let i = 0; i < naturalItems.length; i += 1) {
+    const nat = naturalItems[i]!;
+    const rawCount = Math.max(1, Math.floor(nat.naturalCount ?? 1));
+    const normLimb = normalizeLimbId(nat.limbId);
+    const category = inferNaturalLimbCategory(nat.name, normLimb);
+
+    if (normLimb === "hands-both") {
+      const freeCount = Math.max(0, rawCount - remainingHandOccupancy);
+      remainingHandOccupancy = Math.max(0, remainingHandOccupancy - rawCount);
+      if (freeCount > 0) {
+        availableNaturals.push({ item: nat, effectiveCount: freeCount });
+      }
+      continue;
+    }
+
+    if (normLimb === "hand-main" || normLimb === "hand-off") {
+      if (occupiedLimbs.has(normLimb) || usedExplicitHandLimbs.has(normLimb)) {
+        continue;
+      }
+      if (remainingHandOccupancy > 0) {
+        remainingHandOccupancy -= 1;
+        continue;
+      }
+      usedExplicitHandLimbs.add(normLimb);
+      availableNaturals.push({ item: nat, effectiveCount: rawCount });
+      continue;
+    }
+
+    if (normLimb && category === "other") {
+      if (occupiedLimbs.has(normLimb) || usedExplicitNonHandLimbs.has(normLimb)) {
+        continue;
+      }
+      usedExplicitNonHandLimbs.add(normLimb);
+      availableNaturals.push({ item: nat, effectiveCount: rawCount });
+      continue;
+    }
+
+    if (category === "hand") {
+      const deducted = Math.min(remainingHandOccupancy, rawCount);
+      const freeCount = rawCount - deducted;
+      remainingHandOccupancy -= deducted;
+      if (freeCount > 0) {
+        availableNaturals.push({ item: nat, effectiveCount: freeCount });
+      }
+      continue;
+    }
+
+    // Unannotated non-hand natural attack (e.g., Bite, Gore, Wings, Tail Slap, Hooves, Sting)
+    availableNaturals.push({ item: nat, effectiveCount: rawCount });
+  }
+
+  return {
+    occupiedHands,
+    occupiedLimbs,
+    availableNaturals,
+  };
+}
+
+/**
  * Synthesizes live `UnifiedStrikeViewModel[]` directly from equipped `weapon` items,
  * active natural attacks (item or active `PolymorphFormRule`), Unarmed Strike, and
  * enabled combat maneuvers.
@@ -3766,6 +4714,9 @@ export function buildUnifiedStrikes(
   // 1. Equipped, non-melded physical weapons (ignores pf1-core's `showInCombat: false` bug!)
   const equippedWeapons = normalizedItems.filter(
     (item) => item.type === "weapon" && item.equipped && item.carried && item.enabled && !isItemMelded(item),
+  );
+  const equippedShields = normalizedItems.filter(
+    (item) => item.type === "equipment" && item.subType === "shield" && item.equipped && item.enabled && !isItemMelded(item),
   );
 
   // Determine pre-pass grips so TWF off-hand light/non-light status is known across all melee strikes
@@ -3799,39 +4750,89 @@ export function buildUnifiedStrikes(
   }
 
   const flags = resolveRollFlags(actor, rollOptions, hasOffhandWeapon);
-  const effectiveOffhandLight = flags.offhandLightOverride ?? detectedOffhandIsLight ?? true;
+
+  // Double Weapons (CRB p. 144, Table 8-6 p. 202): when wielded in `1h` grip OR with TWF active
+  // (and no separate off-hand weapon), treat main end as `1h` and synthesize light off-hand end!
+  const doubleTwfWeaponIds = new Set<string>();
+  for (let i = 0; i < equippedWeapons.length; i += 1) {
+    const wep = equippedWeapons[i]!;
+    const isDouble = wep.properties.has("dbl") || wep.properties.has("double");
+    if (!isDouble) continue;
+    const grip = weaponGrips.get(wep.id) ?? "2h";
+    if (grip === "1h" || (flags.twfActive && !hasOffhandWeapon && grip === "2h")) {
+      weaponGrips.set(wep.id, "1h");
+      doubleTwfWeaponIds.add(wep.id);
+      hasOffhandWeapon = true;
+      detectedOffhandIsLight = true;
+    }
+  }
+
+  const effectiveFlags: ResolvedRollFlags = doubleTwfWeaponIds.size > 0 && !flags.twfActive && !flags.flurryOfBlows
+    ? { ...flags, twfActive: true }
+    : flags;
+  const effectiveOffhandLight = effectiveFlags.offhandLightOverride ?? detectedOffhandIsLight ?? true;
 
   // Detect redundant legacy Attack clones matching equipped weapons
-  const redundantMatches = flags.hideRedundantLegacyAttacks
+  const redundantMatches = effectiveFlags.hideRedundantLegacyAttacks
     ? detectRedundantLegacyAttacks(items)
     : [];
   const redundantLegacyIds = new Set<string>(redundantMatches.map((m) => m.legacyAttackId));
 
   const strikes: UnifiedStrikeViewModel[] = [];
+  let weaponConsumedHaste = false;
 
   // 2. Synthesize equipped weapon strikes
   for (let i = 0; i < equippedWeapons.length; i += 1) {
     const wep = equippedWeapons[i]!;
-    const grip = weaponGrips.get(wep.id) ?? resolveEffectiveGrip(wep, flags.gripOverrides);
+    const grip = weaponGrips.get(wep.id) ?? resolveEffectiveGrip(wep, effectiveFlags.gripOverrides);
     const category: StrikeCategory = grip === "ranged" || grip === "thrown" ? "ranged" : "melee";
     const availableGrips = deriveAvailableGrips(wep);
+    const isDoubleMain = doubleTwfWeaponIds.has(wep.id);
 
-    strikes.push(
-      synthesizeWeaponLikeStrike({
-        item: wep,
-        sourceType: "weapon",
-        category,
-        grip,
-        availableGrips,
-        actor,
-        flags,
-        offhandIsLight: effectiveOffhandLight,
-        hasPrimaryWeapon: hasPrimaryMeleeWeapon,
-        hasOffhandWeapon,
-        primaryHasSpeed,
-        soleNaturalAttack: false,
-      }),
-    );
+    const strike = synthesizeWeaponLikeStrike({
+      item: wep,
+      sourceType: "weapon",
+      category,
+      grip,
+      availableGrips,
+      actor,
+      flags: effectiveFlags,
+      offhandIsLight: isDoubleMain ? true : effectiveOffhandLight,
+      hasPrimaryWeapon: hasPrimaryMeleeWeapon,
+      hasOffhandWeapon,
+      primaryHasSpeed,
+      soleNaturalAttack: false,
+    });
+    if (strike.attacks.some((a) => a.kind === "haste")) {
+      weaponConsumedHaste = true;
+    }
+    strikes.push(strike);
+
+    if (isDoubleMain) {
+      const offhandDoubleItem: NormalizedStrikeItem = {
+        ...wep,
+        id: `${wep.id}:offhand`,
+        name: `${wep.name} (Off-Hand)`,
+        weaponSubtype: "light",
+        held: "offhand",
+      };
+      strikes.push(
+        synthesizeWeaponLikeStrike({
+          item: offhandDoubleItem,
+          sourceType: "weapon",
+          category: "melee",
+          grip: "offhand",
+          availableGrips: ["offhand"],
+          actor,
+          flags: effectiveFlags,
+          offhandIsLight: true,
+          hasPrimaryWeapon: true,
+          hasOffhandWeapon: true,
+          primaryHasSpeed: primaryHasSpeed || wep.isSpeedWeapon,
+          soleNaturalAttack: false,
+        }),
+      );
+    }
   }
 
   // 3. Synthesize non-redundant active legacy weapon/misc attacks (including ranged `subType: "natural"` like Rock/Heated Rock)
@@ -3850,7 +4851,7 @@ export function buildUnifiedStrikes(
   );
   for (let i = 0; i < standaloneLegacyAttacks.length; i += 1) {
     const atk = standaloneLegacyAttacks[i]!;
-    const grip = resolveEffectiveGrip(atk, flags.gripOverrides);
+    const grip = resolveEffectiveGrip(atk, effectiveFlags.gripOverrides);
     const category: StrikeCategory = grip === "ranged" || grip === "thrown" ? "ranged" : "melee";
     strikes.push(
       synthesizeWeaponLikeStrike({
@@ -3860,7 +4861,7 @@ export function buildUnifiedStrikes(
         grip,
         availableGrips: deriveAvailableGrips(atk),
         actor,
-        flags,
+        flags: effectiveFlags,
         offhandIsLight: effectiveOffhandLight,
         hasPrimaryWeapon: hasPrimaryMeleeWeapon,
         hasOffhandWeapon,
@@ -3871,43 +4872,14 @@ export function buildUnifiedStrikes(
   }
 
   // 4. Synthesize active natural attacks (both PolymorphForm natural attacks and innate natural attack items)
-  // Master Spec v2.5 L3.2 (CombatRules.lean:53-60, limbExclusivityLegal): reject natural attacks whose
-  // `limbId` is occupied by a manufactured weapon/shield in the routine OR duplicates another natural limb.
-  const occupiedLimbs = new Set<string>(flags.occupiedLimbIds);
-  if (flags.mixedNaturalRoutine) {
-    for (let i = 0; i < equippedWeapons.length; i += 1) {
-      const wep = equippedWeapons[i]!;
-      if (wep.limbId) occupiedLimbs.add(wep.limbId);
-      const grip = weaponGrips.get(wep.id);
-      if (grip === "2h") {
-        occupiedLimbs.add("hand-main");
-        occupiedLimbs.add("hand-off");
-      } else if (grip === "1h") {
-        occupiedLimbs.add("hand-main");
-      } else if (grip === "offhand") {
-        occupiedLimbs.add("hand-off");
-      }
-    }
-  }
-
-  const naturalItems: { readonly item: NormalizedStrikeItem; readonly sourceType: "natural" | "polymorph-natural" }[] = [];
-  const usedNaturalLimbs = new Set<string>();
-
-  const pushIfLimbAvailable = (
-    entry: { readonly item: NormalizedStrikeItem; readonly sourceType: "natural" | "polymorph-natural" },
-  ): void => {
-    const limb = entry.item.limbId;
-    if (limb) {
-      if (occupiedLimbs.has(limb) || usedNaturalLimbs.has(limb)) return;
-      usedNaturalLimbs.add(limb);
-    }
-    naturalItems.push(entry);
-  };
+  // Uses `resolveRoutineLimbBudget` for canonical limb alias normalization, shield occupancy,
+  // and multi-count hand decrement (e.g. `2 Claws` + `1H Longsword` -> `1` free claw!).
+  const rawNaturalCandidates: { readonly item: NormalizedStrikeItem; readonly sourceType: "natural" | "polymorph-natural" }[] = [];
 
   if (actor.activePolymorph?.naturalAttacks && actor.activePolymorph.naturalAttacks.length > 0) {
     for (let i = 0; i < actor.activePolymorph.naturalAttacks.length; i += 1) {
       const na = actor.activePolymorph.naturalAttacks[i]!;
-      pushIfLimbAvailable({
+      rawNaturalCandidates.push({
         sourceType: "polymorph-natural",
         item: normalizeStrikeItem({
           id: `polymorph:${actor.activePolymorph.formName.toLowerCase().replace(/\s+/g, "-")}:${na.limbId}:${i}`,
@@ -3932,9 +4904,40 @@ export function buildUnifiedStrikes(
       (item) => item.type === "attack" && item.subType === "natural" && !isRangedNaturalAttack(item) && item.enabled,
     );
     for (let i = 0; i < innateNaturals.length; i += 1) {
-      pushIfLimbAvailable({ sourceType: "natural", item: innateNaturals[i]! });
+      rawNaturalCandidates.push({ sourceType: "natural", item: innateNaturals[i]! });
     }
   }
+
+  const limbBudget = resolveRoutineLimbBudget(
+    effectiveFlags.mixedNaturalRoutine
+      ? equippedWeapons.map((w) => ({
+        id: w.id,
+        name: w.name,
+        grip: doubleTwfWeaponIds.has(w.id) ? "2h" : (weaponGrips.get(w.id) ?? "1h"),
+        weaponSubtype: w.weaponSubtype,
+        limbId: w.limbId,
+      }))
+      : [],
+    effectiveFlags.mixedNaturalRoutine
+      ? equippedShields.map((s) => ({ id: s.id, name: s.name, equipped: s.equipped, subType: s.subType }))
+      : [],
+    rawNaturalCandidates.map((entry) => ({
+      id: entry.item.id,
+      name: entry.item.name,
+      limbId: entry.item.limbId,
+      naturalCount: entry.item.naturalCount,
+      entry,
+    })),
+    effectiveFlags.occupiedLimbIds,
+  );
+
+  const naturalItems: { readonly item: NormalizedStrikeItem; readonly sourceType: "natural" | "polymorph-natural" }[] =
+    limbBudget.availableNaturals.map(({ item: wrapped, effectiveCount }) => ({
+      sourceType: wrapped.entry.sourceType,
+      item: effectiveCount === wrapped.entry.item.naturalCount
+        ? wrapped.entry.item
+        : { ...wrapped.entry.item, naturalCount: effectiveCount },
+    }));
 
   const totalNaturalCount = naturalItems.reduce((sum, entry) => sum + entry.item.naturalCount, 0);
   const distinctNaturalTypes = new Set(
@@ -3942,20 +4945,22 @@ export function buildUnifiedStrikes(
   ).size;
   const isSoleNaturalAttack = naturalItems.length === 1 && totalNaturalCount === 1;
   const isSingleNaturalType = distinctNaturalTypes === 1 && totalNaturalCount > 1;
-  let grantedNaturalHaste = false;
+
+  // Master Spec v2.5 L3.2 ([PF1-RAW]): Haste grants AT MOST 1 extra attack across the natural
+  // routine on ANY natural attack (primary OR secondary), preferring `hasteAttackItemId` if set.
+  // Under `mixedNaturalRoutine`, if an equipped weapon already received Haste, do NOT duplicate Haste onto natural attacks!
   const explicitHasteItemPresent = Boolean(
-    flags.hasteAttackItemId && naturalItems.some((e) => e.item.id === flags.hasteAttackItemId),
+    effectiveFlags.hasteAttackItemId && naturalItems.some((e) => e.item.id === effectiveFlags.hasteAttackItemId),
   );
+  let grantedNaturalHaste = effectiveFlags.mixedNaturalRoutine && weaponConsumedHaste;
 
   for (let i = 0; i < naturalItems.length; i += 1) {
     const entry = naturalItems[i]!;
-    // Master Spec v2.5 L3.2 ([PF1-RAW]): Haste grants at most 1 extra attack across the natural
-    // routine on ANY natural attack (primary OR secondary), preferring `hasteAttackItemId` if set.
     const wantsHasteHere = explicitHasteItemPresent
-      ? entry.item.id === flags.hasteAttackItemId
+      ? entry.item.id === effectiveFlags.hasteAttackItemId
       : !grantedNaturalHaste;
     const grantHasteHere = wantsHasteHere && !grantedNaturalHaste;
-    if (grantHasteHere && (flags.haste || entry.item.isSpeedWeapon)) {
+    if (grantHasteHere && (effectiveFlags.haste || entry.item.isSpeedWeapon)) {
       grantedNaturalHaste = true;
     }
     strikes.push(
@@ -3966,7 +4971,7 @@ export function buildUnifiedStrikes(
         grip: "natural",
         availableGrips: ["natural"],
         actor,
-        flags,
+        flags: effectiveFlags,
         offhandIsLight: false,
         hasPrimaryWeapon: hasPrimaryMeleeWeapon,
         hasOffhandWeapon,
@@ -4039,4 +5044,268 @@ export function buildUnifiedStrikes(
   }
 
   return strikes;
+}
+
+function mergeRollOptionsForRoutine(
+  rollOptions: StrikeRollOptionsInput,
+  overrides: Partial<StrikeRollOptions>,
+): StrikeRollOptions {
+  if (!rollOptions) {
+    return {
+      includeUnarmed: false,
+      includeManeuvers: false,
+      ...overrides,
+      options: new Set(["action:full-attack"]),
+    };
+  }
+  if (isRollContext(rollOptions)) {
+    const opts = new Set<string>(rollOptions.options);
+    opts.add("action:full-attack");
+    opts.delete("action:standard-attack");
+    return {
+      options: opts,
+      includeUnarmed: false,
+      includeManeuvers: false,
+      ...overrides,
+    };
+  }
+  if (rollOptions instanceof Set || Array.isArray(rollOptions)) {
+    const opts = new Set<string>(rollOptions);
+    opts.add("action:full-attack");
+    opts.delete("action:standard-attack");
+    return {
+      options: opts,
+      includeUnarmed: false,
+      includeManeuvers: false,
+      ...overrides,
+    };
+  }
+  const structuredRollOpts = rollOptions as StrikeRollOptions;
+  const opts = new Set<string>(structuredRollOpts.options ?? []);
+  opts.add("action:full-attack");
+  opts.delete("action:standard-attack");
+  return {
+    ...structuredRollOpts,
+    options: opts,
+    includeUnarmed: false,
+    includeManeuvers: false,
+    ...overrides,
+  };
+}
+
+function formatRoutinePreviewEntry(strike: UnifiedStrikeViewModel): string {
+  const cleanLabel = strike.label.replace(/\s*\(×\d+\)\s*$/i, "").trim();
+  const nonHasteChips = strike.attacks.filter((c) => c.kind !== "haste");
+  const hasteChips = strike.attacks.filter((c) => c.kind === "haste");
+  if (strike.category === "natural") {
+    const count = nonHasteChips.length;
+    const bonus = nonHasteChips[0]?.formattedBonus ?? formatSignedBonus(strike.breakdown.attackTotal);
+    const hasLeadingCount = /^\d+\s+/.test(cleanLabel);
+    const baseText = count > 1 && !hasLeadingCount
+      ? `${count} ${cleanLabel} ${bonus}`
+      : `${cleanLabel} ${bonus}`;
+    return hasteChips.length > 0 ? `${baseText} (+${hasteChips[0]!.tag ?? "Haste"} ${hasteChips[0]!.formattedBonus})` : baseText;
+  }
+  const bonuses = strike.attacks.map((c) => c.formattedBonus).join("/");
+  return `${cleanLabel} ${bonuses}`;
+}
+
+/**
+ * Tier-2 Pure Builder for Combined Natural & Mixed Weapon+Natural Full Attack Routines
+ * (Bestiary 1 pp. 301-302; Design Spec §1).
+ *
+ * - `mode: "natural"`: collects all active natural attacks (polymorph or innate). Returns `null`
+ *   if fewer than 2 total natural attacks OR only 1 natural strike row (which already exposes its
+ *   own `Full` button -> zero clutter!).
+ * - `mode: "mixed"`: collects primary melee weapon iteratives (plus TWF off-hand if active) +
+ *   all free-limb natural attacks forcibly demoted to secondary (`-5` / `-2 Multiattack`,
+ *   `0.5× Str`, `0.5× PA`) respecting equipped shields and multi-count claw decrement.
+ *   Returns `null` unless actor has BOTH an equipped melee weapon AND at least 1 free-limb natural attack.
+ * - Enforces at most ONE Haste/Speed bonus attack across the ENTIRE combined routine.
+ */
+export function buildCombinedFullAttackRoutine(
+  actorState: StrikeActorState | PreparedActorState | PipelineStage4State,
+  items: readonly StrikeItemInput[],
+  rollOptions: StrikeRollOptionsInput | undefined,
+  mode: "natural" | "mixed",
+): CombinedAttackRoutineViewModel | null {
+  const actor = normalizeActorState(actorState);
+  const normalizedItems = items.map(normalizeStrikeItem);
+  // In pure natural combined routines without explicit `hasteAttackItemId`, prefer the first primary
+  // natural attack over secondary natural attacks for the single Haste bonus attack.
+  let preferredNaturalHasteItemId: string | null | undefined = undefined;
+  const existingHasteId = (
+    rollOptions
+    && typeof rollOptions === "object"
+    && !isRollContext(rollOptions)
+    && !(rollOptions instanceof Set)
+    && !Array.isArray(rollOptions)
+  )
+    ? (rollOptions as StrikeRollOptions).hasteAttackItemId
+    : undefined;
+  if (mode === "natural" && !existingHasteId) {
+    if (actor.activePolymorph?.naturalAttacks && actor.activePolymorph.naturalAttacks.length > 0) {
+      const polyPrimIdx = actor.activePolymorph.naturalAttacks.findIndex((na) => na.primary);
+      if (polyPrimIdx >= 0) {
+        const na = actor.activePolymorph.naturalAttacks[polyPrimIdx]!;
+        preferredNaturalHasteItemId = `polymorph:${actor.activePolymorph.formName.toLowerCase().replace(/\s+/g, "-")}:${na.limbId}:${polyPrimIdx}`;
+      }
+    } else {
+      const innateNaturals = normalizedItems.filter(
+        (it) => it.type === "attack" && it.subType === "natural" && it.enabled && it.weaponSubtype !== "ranged" && !(it.rangeIncrementFt !== null && it.rangeIncrementFt > 0),
+      );
+      const firstPrimary = innateNaturals.find((it) => it.naturalPrimary);
+      if (firstPrimary) {
+        preferredNaturalHasteItemId = firstPrimary.id;
+      }
+    }
+  }
+  const routineRollOpts = mergeRollOptionsForRoutine(rollOptions, {
+    mixedNaturalRoutine: mode === "mixed",
+    ...(preferredNaturalHasteItemId ? { hasteAttackItemId: preferredNaturalHasteItemId } : {}),
+  });
+
+  const strikes = buildUnifiedStrikes(actorState, items, routineRollOpts);
+
+  let selectedStrikes: UnifiedStrikeViewModel[] = [];
+  let occupiedHands = 0;
+
+  if (mode === "natural") {
+    const naturalStrikes = strikes.filter((s) => s.category === "natural");
+    const totalNaturalAttacks = naturalStrikes.reduce(
+      (sum, s) => sum + s.attacks.filter((c) => c.kind !== "haste").length,
+      0,
+    );
+    // Zero-clutter gate: <2 natural attacks or single natural row already having its own Full button
+    if (totalNaturalAttacks < 2 || naturalStrikes.length < 2) {
+      return null;
+    }
+    selectedStrikes = naturalStrikes;
+  } else {
+    const meleeWeapons = strikes.filter((s) => s.category === "melee" && s.sourceType === "weapon");
+    const naturalStrikes = strikes.filter((s) => s.category === "natural");
+    if (meleeWeapons.length === 0 || naturalStrikes.length === 0) {
+      return null;
+    }
+    // Primary melee weapon + optional TWF off-hand weapon (if active) + free-limb secondary naturals
+    const primaryWeapon = meleeWeapons.find((s) => s.grip === "2h" || s.grip === "1h") ?? meleeWeapons[0]!;
+    const offhandWeapon = meleeWeapons.find((s) => s.id !== primaryWeapon.id && s.grip === "offhand") ?? null;
+    selectedStrikes = offhandWeapon
+      ? [primaryWeapon, offhandWeapon, ...naturalStrikes]
+      : [primaryWeapon, ...naturalStrikes];
+
+    const polyMeldsWeapons = actor.activePolymorph?.meldGearPolicy === "meld-all-non-constant";
+    const eqWeapons = normalizedItems.filter(
+      (it) => it.type === "weapon" && it.equipped && it.carried && it.enabled && !it.melded && !(polyMeldsWeapons && it.type === "weapon"),
+    );
+    const eqShields = normalizedItems.filter(
+      (it) => it.type === "equipment" && it.subType === "shield" && it.equipped && it.enabled && !it.melded,
+    );
+    const budget = resolveRoutineLimbBudget(
+      eqWeapons.map((w) => ({
+        id: w.id,
+        name: w.name,
+        grip: resolveEffectiveGrip(w, routineRollOpts.gripOverrides ?? {}),
+        weaponSubtype: w.weaponSubtype,
+        limbId: w.limbId,
+      })),
+      eqShields.map((s) => ({ id: s.id, name: s.name, equipped: s.equipped, subType: s.subType })),
+      [],
+      routineRollOpts.occupiedLimbIds ?? [],
+    );
+    occupiedHands = budget.occupiedHands;
+  }
+
+  // Enforce strictly ONE Haste/Speed bonus attack across the ENTIRE routine!
+  // Prefer `hasteAttackItemId`, else highest-bonus primary weapon/natural strike.
+  const hasteItemId = routineRollOpts.hasteAttackItemId ?? null;
+  const hasteCandidates = selectedStrikes.filter((s) => s.attacks.some((c) => c.kind === "haste"));
+  let winningHasteStrikeId: string | null = null;
+  if (hasteCandidates.length > 0) {
+    const explicitMatch = hasteItemId
+      ? hasteCandidates.find((s) => s.sourceItemId === hasteItemId || s.id === hasteItemId)
+      : null;
+    if (explicitMatch) {
+      winningHasteStrikeId = explicitMatch.id;
+    } else {
+      const sorted = [...hasteCandidates].sort((a, b) => {
+        // In mixed mode, prefer manufactured primary weapon; in natural mode, prefer primary natural.
+        const aPrimary = a.category === "melee" ? 2 : (a.isNaturalPrimary ? 1 : 0);
+        const bPrimary = b.category === "melee" ? 2 : (b.isNaturalPrimary ? 1 : 0);
+        if (bPrimary !== aPrimary) return bPrimary - aPrimary;
+        return (b.attacks[0]?.bonus ?? 0) - (a.attacks[0]?.bonus ?? 0);
+      });
+      winningHasteStrikeId = sorted[0]!.id;
+    }
+  }
+
+  const routineSlots: CombinedRoutineSlot[] = [];
+  const previewSegments: string[] = [];
+
+  for (let sIdx = 0; sIdx < selectedStrikes.length; sIdx += 1) {
+    const strike = selectedStrikes[sIdx]!;
+    const keptChips = strike.attacks.filter((chip) => chip.kind !== "haste" || strike.id === winningHasteStrikeId);
+    if (keptChips.length === 0) continue;
+
+    const strikeForPreview: UnifiedStrikeViewModel = keptChips.length === strike.attacks.length
+      ? strike
+      : { ...strike, attacks: keptChips };
+    previewSegments.push(formatRoutinePreviewEntry(strikeForPreview));
+
+    const cleanName = strike.label.replace(/\s*\(×\d+\)\s*$/i, "").trim();
+    const enhBonus = strike.weaponBypassSpec?.enh ?? 0;
+    const isMagical = Boolean(strike.weaponBypassSpec?.isMagical || strike.drBypassTraits.includes("magic"));
+    const isNaturalAttack = strike.category === "natural";
+    const attackerDrTraits = strike.weaponBypassSpec?.attackerDrTraits ?? actor.attackerDrTraits;
+    const attackerAlignmentSubtypes = strike.attackerAlignmentSubtypes ?? actor.attackerAlignmentSubtypes;
+
+    for (let cIdx = 0; cIdx < keptChips.length; cIdx += 1) {
+      const chip = keptChips[cIdx]!;
+      const slotLabel = keptChips.length > 1
+        ? `${cleanName} #${cIdx + 1}${chip.tag ? ` (${chip.tag})` : ""}`
+        : `${cleanName}${chip.tag ? ` (${chip.tag})` : ""}`;
+      routineSlots.push({
+        slotIndex: routineSlots.length,
+        sourceStrikeId: strike.id,
+        sourceItemId: strike.sourceItemId,
+        label: slotLabel,
+        attackBonus: chip.bonus,
+        formattedBonus: chip.formattedBonus,
+        kind: chip.kind,
+        ...(chip.tag ? { tag: chip.tag } : {}),
+        ...(chip.manyshot ? { isManyshot: true } : {}),
+        damageParts: strike.damageParts,
+        damageSummary: strike.damageSummary,
+        critThreatMin: strike.critThreatMin,
+        critMultiplier: strike.critMultiplier,
+        critConfirmBonus: strike.critConfirmBonus,
+        drBypassTraits: strike.drBypassTraits,
+        isNaturalAttack,
+        isActualAdamantine: Boolean(strike.isActualAdamantine),
+        isMagical,
+        enhancementBonus: enhBonus,
+        attackerDrTraits,
+        attackerAlignmentSubtypes,
+        onHitConditions: strike.onHitConditions ?? [],
+        onCritConditions: strike.onCritConditions ?? [],
+        ...(strike.selfBacklashFormula ? { selfBacklashFormula: strike.selfBacklashFormula } : {}),
+        ...(strike.ignoresArmorAndShieldAC ? { ignoresArmorAndShieldAC: true } : {}),
+        ...(strike.cannotHarmConstructsOrUndead ? { cannotHarmConstructsOrUndead: true } : {}),
+      });
+    }
+  }
+
+  if (routineSlots.length < 2) {
+    return null;
+  }
+
+  return {
+    id: mode === "natural" ? "routine:natural" : "routine:mixed",
+    mode,
+    label: mode === "natural" ? "Full Natural Attack" : "Full Routine (Weapon + Natural)",
+    previewSummary: previewSegments.join(", "),
+    routineSlots,
+    primaryStrike: selectedStrikes[0]!,
+    occupiedHands,
+  };
 }

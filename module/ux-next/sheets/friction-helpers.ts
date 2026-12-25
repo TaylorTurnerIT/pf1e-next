@@ -31,6 +31,8 @@ const MELEE_ONLY_STANCES = new Set([
   "self:mode:charge",
   "self:mode:flurry-of-blows",
   "self:mode:spell-combat",
+  "self:mode:cleave",
+  "self:mode:great-cleave",
 ]);
 
 const RANGED_ONLY_STANCES = new Set([
@@ -49,6 +51,20 @@ const FULL_ATTACK_ONLY_STANCES = new Set([
   "self:mode:spell-combat",
 ]);
 
+const VITAL_STRIKE_STANCES = new Set([
+  "self:mode:vital-strike",
+  "self:mode:improved-vital-strike",
+  "self:mode:greater-vital-strike",
+]);
+
+export const STANDARD_ATTACK_ONLY_STANCES = new Set([
+  "self:mode:vital-strike",
+  "self:mode:improved-vital-strike",
+  "self:mode:greater-vital-strike",
+  "self:mode:cleave",
+  "self:mode:great-cleave",
+]);
+
 const TARGET_BOUND_STANCES = new Set([
   "self:mode:smite-evil",
   "self:mode:challenge",
@@ -57,21 +73,44 @@ const TARGET_BOUND_STANCES = new Set([
 
 /**
  * Filter combat stances to match the chosen strike category (`melee` vs `ranged`) and attack mode
- * (`single` vs `full`), pausing full-attack-only stances quietly on single attacks.
+ * (`single` vs `full`), pausing full-attack-only stances on single attacks and standard-attack-only
+ * stances (`Vital Strike`, `Cleave`) on full attacks or ineligible charges.
  */
 export function filterStancesForStrike(
   toggles: readonly StanceToggleDescriptor[],
-  options: { readonly category: "melee" | "ranged"; readonly mode: "single" | "full" },
+  options: {
+    readonly category: "melee" | "ranged";
+    readonly mode: "single" | "full";
+    readonly charge?: boolean;
+    readonly springAttack?: boolean;
+    readonly rulesetVariant?: "paizo_1pp" | "eitr_2021";
+    readonly hasSavageCharge?: boolean;
+  },
 ): readonly FilteredStanceDescriptor[] {
   const out: FilteredStanceDescriptor[] = [];
+  const eitrSavageChargeOk = options.rulesetVariant === "eitr_2021"
+    && Boolean(options.hasSavageCharge)
+    && Boolean(options.charge || options.springAttack)
+    && options.mode !== "full";
+
   for (const t of toggles) {
     if (options.category === "melee" && RANGED_ONLY_STANCES.has(t.id)) continue;
     if (options.category === "ranged" && MELEE_ONLY_STANCES.has(t.id)) continue;
     const pausedFullOnly = options.mode === "single" && t.active && FULL_ATTACK_ONLY_STANCES.has(t.id);
+    const isStandardOnly = STANDARD_ATTACK_ONLY_STANCES.has(t.id);
+    const isVitalStrike = VITAL_STRIKE_STANCES.has(t.id);
+    const pausedStandardOnly = t.active && isStandardOnly && (
+      options.mode === "full"
+      || (Boolean(options.charge || options.springAttack) && !(isVitalStrike && eitrSavageChargeOk))
+    );
+    const paused = pausedFullOnly || pausedStandardOnly;
+    let pauseReason: string | null = null;
+    if (pausedFullOnly) pauseReason = "Requires Full Attack";
+    else if (pausedStandardOnly) pauseReason = "Requires Standard Attack";
     out.push({
       ...t,
-      paused: pausedFullOnly,
-      pauseReason: pausedFullOnly ? "Requires Full Attack" : null,
+      paused,
+      pauseReason,
     });
   }
   return out;
@@ -268,6 +307,7 @@ export interface PreparedAttackSubmissionPlan {
   readonly isBow: boolean;
   readonly isCrossbow: boolean;
   readonly blockedWithoutOverride: boolean;
+  readonly actionModeTag: "action:standard-attack" | "action:full-attack" | "action:charge";
 }
 
 /**
@@ -302,8 +342,13 @@ export function prepareAttackSubmissionPlan(input: {
   readonly stanceTargets?: Readonly<Record<string, string | null | undefined>>;
   readonly currentTargetUuid?: string | null;
   readonly overrideConditionBlocks?: boolean;
+  readonly charge?: boolean;
+  readonly springAttack?: boolean;
+  readonly rulesetVariant?: "paizo_1pp" | "eitr_2021";
+  readonly hasSavageCharge?: boolean;
 }): PreparedAttackSubmissionPlan {
   const { isBow, isCrossbow } = classifyBowOrCrossbow(input.weapon);
+  const chargeActive = Boolean(input.charge || input.activeStances.includes("self:mode:charge"));
   const targetBound = evaluateTargetBoundModes({
     activeStances: input.activeStances,
     stanceTargets: input.stanceTargets ?? {},
@@ -311,20 +356,33 @@ export function prepareAttackSubmissionPlan(input: {
   });
   const strikeFiltered = filterStancesForStrike(
     targetBound.effectiveStances.map((id) => ({ id, label: id, active: true })),
-    { category: input.category, mode: input.mode },
+    {
+      category: input.category,
+      mode: input.mode,
+      charge: chargeActive,
+      springAttack: input.springAttack,
+      rulesetVariant: input.rulesetVariant,
+      hasSavageCharge: input.hasSavageCharge,
+    },
   );
   const effectiveStances = strikeFiltered.filter((s) => !s.paused).map((s) => s.id);
   const pausedModes = [
     ...targetBound.pausedModes,
     ...strikeFiltered.filter((s) => s.paused).map((s) => s.id),
   ];
+  const requestedStancesForGates = chargeActive && !effectiveStances.includes("self:mode:charge")
+    ? [...effectiveStances, "self:mode:charge"]
+    : effectiveStances;
   const conditionGates = evaluateConditionLegalityGates({
     statuses: input.statuses,
     isBow,
     isCrossbow,
     isTwoHanded: input.weapon.weaponGrip === "2h",
-    requestedStances: effectiveStances,
+    requestedStances: requestedStancesForGates,
   });
+  const actionModeTag: "action:standard-attack" | "action:full-attack" | "action:charge" = chargeActive
+    ? "action:charge"
+    : (input.mode === "full" ? "action:full-attack" : "action:standard-attack");
   return {
     effectiveStances,
     pausedModes,
@@ -332,6 +390,7 @@ export function prepareAttackSubmissionPlan(input: {
     isBow,
     isCrossbow,
     blockedWithoutOverride: conditionGates.blocks.length > 0 && !input.overrideConditionBlocks,
+    actionModeTag,
   };
 }
 

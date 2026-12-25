@@ -27,7 +27,9 @@ import {
   buildDefaultAttackFormState,
   buildPipelineBundleFromActor,
   computeAttackDialogPreview,
+  computeCombinedRoutinePreview,
   evaluateLiveTacticalSituation,
+  executeCombinedRoutineRoll,
   executeStrikeAttackRoll,
   findActorCompatibleAmmo,
   hasTrackedMagazine,
@@ -91,9 +93,10 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
     this.#stanceSuboptions = { ...actor?.getFlag?.("pf1-next", STANCE_SUBOPTIONS_FLAG_KEY) };
 
     const bundle = buildPipelineBundleFromActor(this.actor, this.#activeStances, this.#gripOverrides, this.#stanceSuboptions);
-    const strike = this.#findStrike(bundle.unifiedStrikes);
-    this.#strikeAvailable = Boolean(strike);
-    this.#strikeLabel = strike?.label ?? "Weapon Unavailable";
+    const routine = this.#findRoutine(bundle);
+    const strike = routine ? routine.primaryStrike : this.#findStrike(bundle.unifiedStrikes);
+    this.#strikeAvailable = this.#isCombinedRoutineMode() ? Boolean(routine) : Boolean(strike);
+    this.#strikeLabel = routine ? routine.label : (strike?.label ?? "Weapon Unavailable");
     this.#tactical = evaluateLiveTacticalSituation({
       actor: this.actor,
       strike,
@@ -132,10 +135,83 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
 
   get title() {
     if (!this.#strikeAvailable) return "Attack — Weapon Unavailable";
+    if (this.#mode === "combined-natural" || this.#mode === "combined-mixed") {
+      return this.#strikeLabel;
+    }
     let modeSuffix = "Attack";
     if (this.#mode === "full") modeSuffix = "Full Attack";
     else if (this.#mode === "maneuver") modeSuffix = "Combat Maneuver";
     return `${this.#strikeLabel} — ${modeSuffix}`;
+  }
+
+  #isCombinedRoutineMode() {
+    return this.#mode === "combined-natural" || this.#mode === "combined-mixed";
+  }
+
+  #findRoutine(bundle) {
+    if (this.#mode === "combined-natural") return bundle?.naturalRoutine ?? null;
+    if (this.#mode === "combined-mixed") return bundle?.mixedRoutine ?? null;
+    return null;
+  }
+
+  #hasSavageCharge() {
+    return Array.from(this.actor?.items ?? []).some(
+      (i) => !i.system?.disabled && /\bsavage\s+charge\b/i.test(String(i.name ?? "")),
+    );
+  }
+
+  #planAndRebuild({ baseBundle, baseStrike, tactical }) {
+    const strikeCategory = this.#isCombinedRoutineMode()
+      ? "melee"
+      : (baseStrike?.category === "ranged" ? "ranged" : "melee");
+    const planMode = (this.#mode === "full" || this.#isCombinedRoutineMode()) ? "full" : "single";
+    const strikeSourceId = baseStrike?.sourceItemId ?? baseStrike?.itemId ?? null;
+    const sourceItem = strikeSourceId ? this.actor?.items?.get?.(strikeSourceId) : null;
+    const rawGroups = sourceItem?.system?.weaponGroups?.total ?? sourceItem?.system?.weaponGroups?.value ?? [];
+    const weaponGroups = Array.isArray(rawGroups)
+      ? rawGroups
+      : (rawGroups instanceof Set ? Array.from(rawGroups) : []);
+    const stanceTargets = this.actor?.getFlag?.("pf1-next", "stanceTargets")
+      ?? this.actor?.flags?.["pf1-next"]?.stanceTargets
+      ?? {};
+    const plan = prepareAttackSubmissionPlan({
+      category: strikeCategory,
+      mode: planMode,
+      statuses: this.actor?.statuses ?? [],
+      weapon: {
+        label: baseStrike?.label,
+        tag: sourceItem?.system?.tag,
+        weaponGroups,
+        weaponGrip: baseStrike?.grip ?? baseStrike?.weaponGrip,
+      },
+      activeStances: Array.from(this.#activeStances),
+      stanceTargets,
+      currentTargetUuid: tactical?.targetToken?.document?.uuid ?? tactical?.targetToken?.id ?? null,
+      charge: Boolean(this.#formState?.charge),
+      rulesetVariant: baseBundle?.rulesetVariant ?? "paizo_1pp",
+      hasSavageCharge: this.#hasSavageCharge(),
+    });
+    const effectiveStances = new Set(plan.effectiveStances);
+    const rebuiltBundle = buildPipelineBundleFromActor(
+      this.actor,
+      effectiveStances,
+      this.#gripOverrides,
+      this.#stanceSuboptions,
+      { actionModeTag: plan.actionModeTag },
+    );
+    const rebuiltRoutine = this.#findRoutine(rebuiltBundle);
+    const rebuiltStrike = rebuiltRoutine
+      ? rebuiltRoutine.primaryStrike
+      : (this.#findStrike(rebuiltBundle.unifiedStrikes) ?? baseStrike);
+    return {
+      plan,
+      effectiveStances,
+      sourceItem,
+      strikeCategory,
+      bundle: rebuiltBundle,
+      routine: rebuiltRoutine,
+      strike: rebuiltStrike,
+    };
   }
 
   #findStrike(unifiedStrikes) {
@@ -268,19 +344,34 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
   #patchPreviewInPlace() {
     const root = this.element;
     if (!root) return;
-    const bundle = buildPipelineBundleFromActor(this.actor, this.#activeStances, this.#gripOverrides, this.#stanceSuboptions);
-    const strike = this.#findStrike(bundle.unifiedStrikes);
-    if (!strike) return;
+    const baseBundle = buildPipelineBundleFromActor(this.actor, this.#activeStances, this.#gripOverrides, this.#stanceSuboptions);
+    const baseRoutine = this.#findRoutine(baseBundle);
+    const baseStrike = baseRoutine ? baseRoutine.primaryStrike : this.#findStrike(baseBundle.unifiedStrikes);
+    if (!baseStrike) return;
 
-    const preview = computeAttackDialogPreview({
-      strike,
-      mode: this.#mode,
-      attackIndex: this.#attackIndex,
+    const { effectiveStances, strike, routine } = this.#planAndRebuild({
+      baseBundle,
+      baseStrike,
       tactical: this.#tactical,
-      formState: this.#formState,
-      activeStances: this.#activeStances,
-      actor: this.actor,
     });
+
+    const preview = this.#isCombinedRoutineMode()
+      ? computeCombinedRoutinePreview({
+          routine,
+          tactical: this.#tactical,
+          formState: this.#formState,
+          activeStances: effectiveStances,
+          actor: this.actor,
+        })
+      : computeAttackDialogPreview({
+          strike,
+          mode: this.#mode,
+          attackIndex: this.#attackIndex,
+          tactical: this.#tactical,
+          formState: this.#formState,
+          activeStances: effectiveStances,
+          actor: this.actor,
+        });
 
     const valEl = root.querySelector(".pf1alt-atk-preview-val");
     if (valEl) valEl.textContent = preview.attackPreviewSummary;
@@ -331,21 +422,49 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
   }
 
   async _prepareContext() {
-    const bundle = buildPipelineBundleFromActor(this.actor, this.#activeStances, this.#gripOverrides, this.#stanceSuboptions);
-    const strike = this.#findStrike(bundle.unifiedStrikes);
-    this.#strikeAvailable = Boolean(strike);
-    this.#strikeLabel = strike ? strike.label : "Weapon Unavailable";
+    const baseBundle = buildPipelineBundleFromActor(this.actor, this.#activeStances, this.#gripOverrides, this.#stanceSuboptions);
+    const baseRoutine = this.#findRoutine(baseBundle);
+    const baseStrike = baseRoutine ? baseRoutine.primaryStrike : this.#findStrike(baseBundle.unifiedStrikes);
+    const isCombinedMode = this.#isCombinedRoutineMode();
 
-    const dockVm = buildRollOptionsDockViewModel(bundle.preparedActor, bundle.ownedStanceItems, bundle.rulesetVariant, {
+    this.#tactical = evaluateLiveTacticalSituation({
+      actor: this.actor,
+      strike: baseStrike,
+      activeStances: this.#activeStances,
+    });
+    refreshAutoAttackFormState(this.#formState, this.#tactical, baseStrike, this.actor, this.#activeStances);
+
+    // Run `prepareAttackSubmissionPlan` BEFORE building final strike/routine so paused stances
+    // (Rapid Shot/Manyshot on single attack, Vital Strike on full attack, wrong-target Smite Evil)
+    // and action mode tags NEVER bake into the previewed or rolled strike!
+    const {
+      plan: sharedPlan,
+      effectiveStances: effectiveStancesForPreview,
+      sourceItem,
+      strikeCategory,
+      bundle,
+      routine,
+      strike,
+    } = this.#planAndRebuild({ baseBundle, baseStrike, tactical: this.#tactical });
+
+    this.#strikeAvailable = isCombinedMode ? Boolean(routine) : Boolean(strike);
+    this.#strikeLabel = routine ? routine.label : (strike ? strike.label : "Weapon Unavailable");
+
+    const dockVm = buildRollOptionsDockViewModel(baseBundle.preparedActor, baseBundle.ownedStanceItems, baseBundle.rulesetVariant, {
       activeToggles: Object.fromEntries(
         Array.from(this.#activeStances, (opt) => [opt, this.#stanceSuboptions[opt] ?? true]),
       ),
     });
     const rawOwnedStances = dockVm.topBarToggles.filter((t) => !t.isUniversal);
-    const strikeCategory = strike?.category === "ranged" ? "ranged" : "melee";
     const filteredMeta = filterStancesForStrike(
       rawOwnedStances.map((t) => ({ id: t.option, label: t.label, active: Boolean(t.active) })),
-      { category: strikeCategory, mode: this.#mode === "full" ? "full" : "single" },
+      {
+        category: strikeCategory,
+        mode: (this.#mode === "full" || isCombinedMode) ? "full" : "single",
+        charge: Boolean(this.#formState.charge),
+        rulesetVariant: baseBundle.rulesetVariant,
+        hasSavageCharge: this.#hasSavageCharge(),
+      },
     );
     const filteredById = new Map(filteredMeta.map((f) => [f.id, f]));
     const ownedStances = rawOwnedStances
@@ -355,42 +474,10 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
         return { ...t, paused: Boolean(meta?.paused), pauseReason: meta?.pauseReason ?? null };
       });
 
-    this.#tactical = evaluateLiveTacticalSituation({
-      actor: this.actor,
-      strike,
-      activeStances: this.#activeStances,
-    });
-    refreshAutoAttackFormState(this.#formState, this.#tactical, strike, this.actor, this.#activeStances);
-
-    // Shared single-source attack preparation (used identically by BOTH preview and submission!)
-    const strikeSourceId = strike?.sourceItemId ?? strike?.itemId ?? null;
-    const sourceItem = strikeSourceId ? this.actor?.items?.get?.(strikeSourceId) : null;
-    const rawGroups = sourceItem?.system?.weaponGroups?.total ?? sourceItem?.system?.weaponGroups?.value ?? [];
-    const weaponGroups = Array.isArray(rawGroups)
-      ? rawGroups
-      : (rawGroups instanceof Set ? Array.from(rawGroups) : []);
-    const stanceTargets = this.actor?.getFlag?.("pf1-next", "stanceTargets")
-      ?? this.actor?.flags?.["pf1-next"]?.stanceTargets
-      ?? {};
-    const sharedPlan = prepareAttackSubmissionPlan({
-      category: strikeCategory,
-      mode: this.#mode === "full" ? "full" : "single",
-      statuses: this.actor?.statuses ?? [],
-      weapon: {
-        label: strike?.label,
-        tag: sourceItem?.system?.tag,
-        weaponGroups,
-        weaponGrip: strike?.weaponGrip,
-      },
-      activeStances: Array.from(this.#activeStances),
-      stanceTargets,
-      currentTargetUuid: this.#tactical?.targetToken?.document?.uuid ?? this.#tactical?.targetToken?.id ?? null,
-    });
     const condGates = sharedPlan.conditionGates;
     if (condGates.autoConcealmentPercent > 0 && !this.#formState.concealmentTouched) {
       this.#formState.concealmentPercent = Math.max(Number(this.#formState.concealmentPercent || 0), condGates.autoConcealmentPercent);
     }
-    const effectiveStancesForPreview = new Set(sharedPlan.effectiveStances);
 
     // Single inline reach pivot chip (`Switch to <Backup>` or `Enable Lunge`) when in reach dead-zone or out of reach
     let reachRangeStatus = "in-reach";
@@ -419,15 +506,23 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
         })
       : null;
 
-    const preview = computeAttackDialogPreview({
-      strike,
-      mode: this.#mode,
-      attackIndex: this.#attackIndex,
-      tactical: this.#tactical,
-      formState: this.#formState,
-      activeStances: effectiveStancesForPreview,
-      actor: this.actor,
-    });
+    const preview = isCombinedMode
+      ? computeCombinedRoutinePreview({
+          routine,
+          tactical: this.#tactical,
+          formState: this.#formState,
+          activeStances: effectiveStancesForPreview,
+          actor: this.actor,
+        })
+      : computeAttackDialogPreview({
+          strike,
+          mode: this.#mode,
+          attackIndex: this.#attackIndex,
+          tactical: this.#tactical,
+          formState: this.#formState,
+          activeStances: effectiveStancesForPreview,
+          actor: this.actor,
+        });
     if (condGates.blocks.length > 0 || sharedPlan.pausedModes.length > 0) {
       const extraAdvisories = [
         ...condGates.blocks.map((b) => b.reason),
@@ -439,9 +534,10 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
     const effectiveAttackCount = preview.ammoBlocked
       ? preview.previewChips.length
       : (preview.fittedAttackCount ?? preview.previewChips.length);
-    const isFull = this.#mode === "full" && effectiveAttackCount > 1;
+    const isFull = (this.#mode === "full" || isCombinedMode) && effectiveAttackCount > 1;
     let modeLabel = "Single Attack";
-    if (!strike) modeLabel = "Weapon Unavailable";
+    if (!this.#strikeAvailable) modeLabel = "Weapon Unavailable";
+    else if (isCombinedMode) modeLabel = routine?.label ?? "Combined Full Attack";
     else if (this.#mode === "maneuver") modeLabel = "Combat Maneuver";
     else if (isFull) modeLabel = "Full Attack";
     else if (this.#attackIndex > 0) modeLabel = `Iterative Attack #${this.#attackIndex + 1}`;
@@ -674,44 +770,30 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
 
     try {
       this.#syncLiveDomInputs();
-      const bundle = buildPipelineBundleFromActor(this.actor, this.#activeStances, this.#gripOverrides, this.#stanceSuboptions);
-      const strike = this.#findStrike(bundle.unifiedStrikes);
-      if (!strike) {
+      const baseBundle = buildPipelineBundleFromActor(this.actor, this.#activeStances, this.#gripOverrides, this.#stanceSuboptions);
+      const baseRoutine = this.#findRoutine(baseBundle);
+      const baseStrike = baseRoutine ? baseRoutine.primaryStrike : this.#findStrike(baseBundle.unifiedStrikes);
+      if (!baseStrike || (this.#isCombinedRoutineMode() && !baseRoutine)) {
         ui.notifications?.warn?.("That weapon or strike is no longer available on this character.");
         await this.close();
         return;
       }
 
-      // Recompute live geometry & shared attack preparation (identical to preview!) at confirmation time!
+      // Recompute live geometry & shared attack preparation BEFORE rebuilding final strike/routine
+      // so paused stances & action mode tags NEVER leak into executed attacks!
       this.#tactical = evaluateLiveTacticalSituation({
         actor: this.actor,
-        strike,
+        strike: baseStrike,
         activeStances: this.#activeStances,
       });
-      refreshAutoAttackFormState(this.#formState, this.#tactical, strike, this.actor, this.#activeStances);
+      refreshAutoAttackFormState(this.#formState, this.#tactical, baseStrike, this.actor, this.#activeStances);
 
-      const sourceItem = strike?.itemId ? this.actor?.items?.get?.(strike.itemId) : null;
-      const rawGroups = sourceItem?.system?.weaponGroups?.total ?? sourceItem?.system?.weaponGroups?.value ?? [];
-      const weaponGroups = Array.isArray(rawGroups)
-        ? rawGroups
-        : (rawGroups instanceof Set ? Array.from(rawGroups) : []);
-      const stanceTargets = this.actor?.getFlag?.("pf1-next", "stanceTargets")
-        ?? this.actor?.flags?.["pf1-next"]?.stanceTargets
-        ?? {};
-      const submitPlan = prepareAttackSubmissionPlan({
-        category: strike?.category === "ranged" ? "ranged" : "melee",
-        mode: this.#mode === "full" ? "full" : "single",
-        statuses: this.actor?.statuses ?? [],
-        weapon: {
-          label: strike?.label,
-          tag: sourceItem?.system?.tag,
-          weaponGroups,
-          weaponGrip: strike?.weaponGrip,
-        },
-        activeStances: Array.from(this.#activeStances),
-        stanceTargets,
-        currentTargetUuid: this.#tactical?.targetToken?.document?.uuid ?? this.#tactical?.targetToken?.id ?? null,
-      });
+      const {
+        plan: submitPlan,
+        effectiveStances: effectiveStancesForSubmit,
+        strike,
+        routine,
+      } = this.#planAndRebuild({ baseBundle, baseStrike, tactical: this.#tactical });
 
       if (submitPlan.conditionGates.autoConcealmentPercent > 0 && !this.#formState.concealmentTouched) {
         this.#formState.concealmentPercent = Math.max(
@@ -738,21 +820,30 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
         }
       }
 
-      const effectiveStancesForSubmit = new Set(submitPlan.effectiveStances);
       const gmSetting = typeof game === "undefined" ? "gm-only" : game.settings?.get?.(PF1CONST.SYSTEM_ID, "showNpcDcAndAc");
       const gmPrivacyMode = gmSetting !== "always";
 
-      const result = await executeStrikeAttackRoll({
-        actor: this.actor,
-        strike,
-        mode: this.#mode,
-        attackIndex: this.#attackIndex,
-        tactical: this.#tactical,
-        formState: this.#formState,
-        activeStances: effectiveStancesForSubmit,
-        isGM: Boolean(typeof game !== "undefined" && game.user?.isGM),
-        gmPrivacyMode,
-      });
+      const result = this.#isCombinedRoutineMode()
+        ? await executeCombinedRoutineRoll({
+            actor: this.actor,
+            routine,
+            tactical: this.#tactical,
+            formState: this.#formState,
+            activeStances: effectiveStancesForSubmit,
+            isGM: Boolean(typeof game !== "undefined" && game.user?.isGM),
+            gmPrivacyMode,
+          })
+        : await executeStrikeAttackRoll({
+            actor: this.actor,
+            strike,
+            mode: this.#mode,
+            attackIndex: this.#attackIndex,
+            tactical: this.#tactical,
+            formState: this.#formState,
+            activeStances: effectiveStancesForSubmit,
+            isGM: Boolean(typeof game !== "undefined" && game.user?.isGM),
+            gmPrivacyMode,
+          });
 
       if (result?.blocked) {
         // Clear `#rolling` BEFORE re-rendering so `_prepareContext()` computes the exact fresh `canRoll` state!

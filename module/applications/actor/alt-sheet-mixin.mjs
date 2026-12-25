@@ -30,7 +30,7 @@ import { AltAttackDialogPF } from "./alt-attack-dialog.mjs";
 import { AltBuilderAppPF, AltHpAdjustPopoverPF, AltInspectorAppPF, AltMetamagicAppPF } from "./alt-next-apps.mjs";
 import { AltNoteEditorPF } from "./alt-note-editor.mjs";
 import { evaluateRageDropHazard } from "../../ux-next/apps/turn-start-strip.ts";
-import { findMatchingSpellRecallItem } from "../../ux-next/sheets/friction-helpers.ts";
+import { findMatchingSpellRecallItem, prepareAttackSubmissionPlan } from "../../ux-next/sheets/friction-helpers.ts";
 import { getActorLockKey, withActorLock } from "../../ux-next/actor-lock.ts";
 import {
   bindSheetResourceHistoryControls,
@@ -53,6 +53,7 @@ import {
   buildDefaultAttackFormState,
   buildPipelineBundleFromActor,
   evaluateLiveTacticalSituation,
+  executeCombinedRoutineRoll,
   executeStrikeAttackRoll,
   executeStrikeDamageRoll,
   extractAmmoStackMeta,
@@ -170,6 +171,7 @@ export const AltSheetMixin = (BaseClass) =>
         "roll-strike-attack": AltActorSheetBase.#onRollStrikeAttack,
         "roll-strike-full": AltActorSheetBase.#onRollStrikeFull,
         "roll-strike-damage": AltActorSheetBase.#onRollStrikeDamage,
+        "roll-combined-routine": AltActorSheetBase.#onRollCombinedRoutine,
         "roll-maneuver": AltActorSheetBase.#onRollManeuver,
         "set-strike-grip": AltActorSheetBase.#onSetStrikeGrip,
         "reload-strike-ammo": AltActorSheetBase.#onReloadStrikeAmmo,
@@ -488,7 +490,7 @@ export const AltSheetMixin = (BaseClass) =>
         }),
       );
 
-      const { rulesetVariant, preparedActor, bonusLedger, ownedStanceItems, strikeItems, unifiedStrikes } = this.#buildBundle();
+      const { rulesetVariant, preparedActor, bonusLedger, ownedStanceItems, strikeItems, unifiedStrikes, naturalRoutine, mixedRoutine } = this.#buildBundle();
 
       const rawStanceDock = buildRollOptionsDockViewModel(preparedActor, ownedStanceItems, rulesetVariant, {
         activeToggles: Object.fromEntries(
@@ -507,6 +509,8 @@ export const AltSheetMixin = (BaseClass) =>
         actorState: preparedActor,
         items: strikeItems,
         strikes: unifiedStrikes,
+        naturalRoutine,
+        mixedRoutine,
         rollOptions: preparedActor.stage1.rollOptions,
         inspectedStrikeId: this.#inspectedStrikeId,
         editable: canEdit,
@@ -1119,6 +1123,49 @@ export const AltSheetMixin = (BaseClass) =>
       this.render({ parts: ["summary", "combat"] });
     }
 
+    #prepareFastRollStrike({ bundle, strike, mode, tactical }) {
+      const sourceItemId = strike?.sourceItemId ?? strike?.itemId ?? null;
+      const sourceItem = sourceItemId ? this.actor?.items?.get?.(sourceItemId) : null;
+      const rawGroups = sourceItem?.system?.weaponGroups?.total ?? sourceItem?.system?.weaponGroups?.value ?? [];
+      const weaponGroups = Array.isArray(rawGroups)
+        ? rawGroups
+        : (rawGroups instanceof Set ? Array.from(rawGroups) : []);
+      const stanceTargets = this.actor?.getFlag?.("pf1-next", "stanceTargets")
+        ?? this.actor?.flags?.["pf1-next"]?.stanceTargets
+        ?? {};
+      const hasSavageCharge = Array.from(this.actor?.items ?? []).some(
+        (i) => !i.system?.disabled && /\bsavage\s+charge\b/i.test(String(i.name ?? "")),
+      );
+      const plan = prepareAttackSubmissionPlan({
+        category: strike?.category === "ranged" ? "ranged" : "melee",
+        mode: mode === "full" ? "full" : "single",
+        statuses: this.actor?.statuses ?? [],
+        weapon: {
+          label: strike?.label,
+          tag: sourceItem?.system?.tag,
+          weaponGroups,
+          weaponGrip: strike?.grip ?? strike?.weaponGrip,
+        },
+        activeStances: Array.from(this.#activeStances),
+        stanceTargets,
+        currentTargetUuid: tactical?.targetToken?.document?.uuid ?? tactical?.targetToken?.id ?? null,
+        rulesetVariant: bundle?.rulesetVariant ?? "paizo_1pp",
+        hasSavageCharge,
+      });
+      const effectiveStances = new Set(plan.effectiveStances);
+      const rebuiltBundle = buildPipelineBundleFromActor(
+        this.actor,
+        effectiveStances,
+        { ...this.#gripOverrides },
+        this.#stanceSuboptions,
+        { actionModeTag: plan.actionModeTag },
+      );
+      const rebuiltStrike = rebuiltBundle.unifiedStrikes.find((s) => s.id === strike.id)
+        ?? rebuiltBundle.unifiedStrikes.find((s) => s.sourceItemId === strike.sourceItemId)
+        ?? strike;
+      return { plan, effectiveStances, rebuiltBundle, rebuiltStrike };
+    }
+
     static async #onRollStrikeAttack(event, target) {
       if (this.actor?.isOwner === false) {
         ui.notifications?.warn?.("Only the GM or owner can roll attacks for this actor.");
@@ -1146,17 +1193,30 @@ export const AltSheetMixin = (BaseClass) =>
             strike,
             activeStances: this.#activeStances,
           });
+          const { plan, effectiveStances, rebuiltStrike } = this.#prepareFastRollStrike({
+            bundle,
+            strike,
+            mode: "single",
+            tactical,
+          });
+          if (plan.blockedWithoutOverride) {
+            ui.notifications?.warn?.(plan.conditionGates.blocks[0]?.reason ?? "Attack blocked by active condition.");
+            return;
+          }
           const gmSetting = game?.settings?.get?.(SYSTEM_ID, "showNpcDcAndAc");
           const gmPrivacyMode = gmSetting !== "always";
-          const formState = buildDefaultAttackFormState(tactical, strike, this.actor, this.#activeStances);
+          const formState = buildDefaultAttackFormState(tactical, rebuiltStrike, this.actor, effectiveStances);
+          if (plan.conditionGates.autoConcealmentPercent > 0) {
+            formState.concealmentPercent = Math.max(Number(formState.concealmentPercent || 0), plan.conditionGates.autoConcealmentPercent);
+          }
           await executeStrikeAttackRoll({
             actor: this.actor,
-            strike,
+            strike: rebuiltStrike,
             mode: "single",
             attackIndex,
             tactical,
             formState,
-            activeStances: this.#activeStances,
+            activeStances: effectiveStances,
             isGM: Boolean(game?.user?.isGM),
             gmPrivacyMode,
           });
@@ -1215,17 +1275,30 @@ export const AltSheetMixin = (BaseClass) =>
             strike,
             activeStances: this.#activeStances,
           });
+          const { plan, effectiveStances, rebuiltStrike } = this.#prepareFastRollStrike({
+            bundle,
+            strike,
+            mode: "full",
+            tactical,
+          });
+          if (plan.blockedWithoutOverride) {
+            ui.notifications?.warn?.(plan.conditionGates.blocks[0]?.reason ?? "Attack blocked by active condition.");
+            return;
+          }
           const gmSetting = game?.settings?.get?.(SYSTEM_ID, "showNpcDcAndAc");
           const gmPrivacyMode = gmSetting !== "always";
-          const formState = buildDefaultAttackFormState(tactical, strike, this.actor, this.#activeStances);
+          const formState = buildDefaultAttackFormState(tactical, rebuiltStrike, this.actor, effectiveStances);
+          if (plan.conditionGates.autoConcealmentPercent > 0) {
+            formState.concealmentPercent = Math.max(Number(formState.concealmentPercent || 0), plan.conditionGates.autoConcealmentPercent);
+          }
           await executeStrikeAttackRoll({
             actor: this.actor,
-            strike,
+            strike: rebuiltStrike,
             mode: "full",
             attackIndex: 0,
             tactical,
             formState,
-            activeStances: this.#activeStances,
+            activeStances: effectiveStances,
             isGM: Boolean(game?.user?.isGM),
             gmPrivacyMode,
           });
@@ -1249,6 +1322,90 @@ export const AltSheetMixin = (BaseClass) =>
           actor: this.actor,
           strikeId: strike.id,
           mode: "full",
+          attackIndex: 0,
+          activeStances: this.#activeStances,
+          gripOverrides: { ...this.#gripOverrides },
+          sheet: this,
+        }, { id: dialogId }),
+        { replace: true },
+      );
+    }
+
+    static async #onRollCombinedRoutine(event, target) {
+      if (this.actor?.isOwner === false) {
+        ui.notifications?.warn?.("Only the GM or owner can roll attacks for this actor.");
+        return;
+      }
+      const rawMode = target.dataset?.routineMode;
+      const routineMode = rawMode === "mixed" ? "mixed" : "natural";
+      const dialogMode = routineMode === "mixed" ? "combined-mixed" : "combined-natural";
+
+      const bundle = this.#buildBundle();
+      const routine = routineMode === "mixed" ? bundle.mixedRoutine : bundle.naturalRoutine;
+      if (!routine) {
+        ui.notifications?.warn?.("That combined attack routine is no longer available. Refresh the sheet.");
+        return;
+      }
+
+      if (shouldSkipStrikeRollDialog(event)) {
+        if (this.#rolling) return;
+        this.#rolling = true;
+        if (target && "disabled" in target) target.disabled = true;
+        target?.classList?.toggle?.("is-busy", true);
+        try {
+          const tactical = evaluateLiveTacticalSituation({
+            actor: this.actor,
+            strike: routine.primaryStrike,
+            activeStances: this.#activeStances,
+          });
+          const { plan, effectiveStances, rebuiltBundle } = this.#prepareFastRollStrike({
+            bundle,
+            strike: routine.primaryStrike,
+            mode: "full",
+            tactical,
+          });
+          if (plan.blockedWithoutOverride) {
+            ui.notifications?.warn?.(plan.conditionGates.blocks[0]?.reason ?? "Attack blocked by active condition.");
+            return;
+          }
+          const rebuiltRoutine = routineMode === "mixed"
+            ? (rebuiltBundle.mixedRoutine ?? routine)
+            : (rebuiltBundle.naturalRoutine ?? routine);
+          const gmSetting = game?.settings?.get?.(SYSTEM_ID, "showNpcDcAndAc");
+          const gmPrivacyMode = gmSetting !== "always";
+          const formState = buildDefaultAttackFormState(tactical, rebuiltRoutine.primaryStrike, this.actor, effectiveStances);
+          if (plan.conditionGates.autoConcealmentPercent > 0) {
+            formState.concealmentPercent = Math.max(Number(formState.concealmentPercent || 0), plan.conditionGates.autoConcealmentPercent);
+          }
+          await executeCombinedRoutineRoll({
+            actor: this.actor,
+            routine: rebuiltRoutine,
+            tactical,
+            formState,
+            activeStances: effectiveStances,
+            isGM: Boolean(game?.user?.isGM),
+            gmPrivacyMode,
+          });
+        }
+        catch (err) {
+          console.error("pf1-next | Shift+Click combined routine failed:", err);
+          ui.notifications?.warn?.(`Combined full attack failed: ${err?.message ?? "unexpected error"}`);
+        }
+        finally {
+          this.#rolling = false;
+          if (target && "disabled" in target) target.disabled = false;
+          target?.classList?.toggle?.("is-busy", false);
+        }
+        return;
+      }
+
+      const dialogId = `pf1alt-attack-dialog-${sanitizeWindowKey(this.actor)}`;
+      await openSingletonWindow(
+        dialogId,
+        () => new AltAttackDialogPF({
+          actor: this.actor,
+          strikeId: routine.id,
+          mode: dialogMode,
           attackIndex: 0,
           activeStances: this.#activeStances,
           gripOverrides: { ...this.#gripOverrides },
@@ -1326,17 +1483,27 @@ export const AltSheetMixin = (BaseClass) =>
             strike,
             activeStances: this.#activeStances,
           });
+          const { plan, effectiveStances, rebuiltStrike } = this.#prepareFastRollStrike({
+            bundle,
+            strike,
+            mode: "single",
+            tactical,
+          });
+          if (plan.blockedWithoutOverride) {
+            ui.notifications?.warn?.(plan.conditionGates.blocks[0]?.reason ?? "Combat maneuver blocked by active condition.");
+            return;
+          }
           const gmSetting = game?.settings?.get?.(SYSTEM_ID, "showNpcDcAndAc");
           const gmPrivacyMode = gmSetting !== "always";
-          const formState = buildDefaultAttackFormState(tactical, strike, this.actor, this.#activeStances);
+          const formState = buildDefaultAttackFormState(tactical, rebuiltStrike, this.actor, effectiveStances);
           await executeStrikeAttackRoll({
             actor: this.actor,
-            strike,
+            strike: rebuiltStrike,
             mode: "maneuver",
             attackIndex: 0,
             tactical,
             formState,
-            activeStances: this.#activeStances,
+            activeStances: effectiveStances,
             isGM: Boolean(game?.user?.isGM),
             gmPrivacyMode,
           });

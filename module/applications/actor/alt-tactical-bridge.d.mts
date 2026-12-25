@@ -1,5 +1,9 @@
 import type { BonusLedger } from "../../engine/bonus-ledger";
-import type { StrikeItemInput, UnifiedStrikeViewModel } from "../../combat-next/strike-factory";
+import type {
+  CombinedAttackRoutineViewModel,
+  StrikeItemInput,
+  UnifiedStrikeViewModel,
+} from "../../combat-next/strike-factory";
 import type { PreparedActorState } from "../../rules/pipeline";
 import type { TacticalToken } from "../../ux-next/canvas/tactical-overlays";
 import type { AttackNextCardContext, FullAttackResolutionResult } from "../../combat-next/action-resolver";
@@ -65,6 +69,8 @@ export function synthesizeActorStanceRules(
   items: readonly Record<string, unknown>[],
   activeStances: ReadonlySet<string>,
   classes?: Record<string, number>,
+  stanceSuboptions?: Record<string, string>,
+  actor?: unknown,
 ): readonly Record<string, unknown>[];
 export function buildReconciledActorBonusLedger(
   actor: unknown,
@@ -91,6 +97,8 @@ export interface PipelineActorBundle {
   ownedStanceItems: Record<string, unknown>[];
   strikeItems: StrikeItemInput[];
   unifiedStrikes: UnifiedStrikeViewModel[];
+  naturalRoutine: CombinedAttackRoutineViewModel | null;
+  mixedRoutine: CombinedAttackRoutineViewModel | null;
   spatialState?: unknown;
   inAntimagicField?: boolean;
   spatialRefusalReason?: string | null;
@@ -276,6 +284,34 @@ export function executeStrikeAttackRoll(input: {
   cardContext: AttackNextCardContext | null;
   persistedCardContext: AttackNextCardContext | null;
   preview: AttackDialogPreview;
+  rolls: unknown[];
+  chatMessage: unknown;
+}>;
+
+export function computeCombinedRoutinePreview(input: {
+  routine: CombinedAttackRoutineViewModel | null;
+  tactical: LiveTacticalSituation | Record<string, unknown>;
+  formState: AttackDialogFormState | Record<string, unknown>;
+  activeStances?: ReadonlySet<string>;
+  actor?: unknown;
+}): AttackDialogPreview;
+
+export function executeCombinedRoutineRoll(input: {
+  actor: unknown;
+  routine: CombinedAttackRoutineViewModel | null;
+  tactical: LiveTacticalSituation | Record<string, unknown>;
+  formState?: AttackDialogFormState | Record<string, unknown>;
+  activeStances?: ReadonlySet<string>;
+  isGM?: boolean;
+  gmPrivacyMode?: boolean;
+}): Promise<{
+  blocked?: boolean;
+  reason?: string;
+  warning?: string | null;
+  resolution: FullAttackResolutionResult | null;
+  cardContext: AttackNextCardContext | null;
+  persistedCardContext: AttackNextCardContext | null;
+  preview: AttackDialogPreview | null;
   rolls: unknown[];
   chatMessage: unknown;
 }>;
