@@ -15,6 +15,14 @@
 export type ArmorCategory = "light" | "medium" | "heavy";
 export type EquipmentKind = "weapon" | "armor" | "shield";
 export type MaterialCategory = "base" | "special" | "addon" | "primitive";
+export type EnchantmentRoleCategory =
+  | "elemental"
+  | "alignment"
+  | "combat-crit"
+  | "defense-saves"
+  | "utility";
+export type AuraStrength = "none" | "faint" | "moderate" | "strong" | "overwhelming";
+export type AuraSchoolCode = "abj" | "con" | "div" | "enc" | "evo" | "ill" | "nec" | "trs" | "uni";
 
 export type CanonicalMaterialId =
   | "steel"
@@ -90,6 +98,26 @@ export interface SpecialMaterialDef {
   readonly ignoresHardnessBelow: number | null;
   /** One-time gp surcharge when first enchanting a weapon (e.g., 2000 gp for coldIron). */
   readonly weaponEnchantmentSurchargeGp: number;
+  /** Mundane armor cost add-on by armor category (e.g., mithral +1k/+4k/+9k, adamantine +5k/+10k/+15k). */
+  readonly armorCostGpByCategory?: Readonly<Record<ArmorCategory, number>> | null;
+  /** Mundane shield flat cost add-on (e.g., mithral +1k, darkwood +150 built-in mwk). */
+  readonly shieldCostGp?: number;
+  /** Mundane flat weapon cost add-on (e.g., adamantine +3k, alchemicalSilver default +90). */
+  readonly weaponFlatCostGp?: number;
+  /** Mundane weapon cost add-on keyed by weapon handedness (e.g., alchemicalSilver +20/+90/+180). */
+  readonly weaponCostGpByHandedness?: Readonly<Record<"light" | "1h" | "2h", number>> | null;
+  /** Mundane per-pound cost add-on for weapons (e.g., mithral +500 gp/lb, darkwood +10 gp/lb). */
+  readonly weaponCostPerLbGp?: number;
+  /** Mundane per-pound cost add-on for armor (e.g., darkwood +10 gp/lb). */
+  readonly armorCostPerLbGp?: number;
+  /** Mundane per-pound cost add-on for shields (e.g., darkwood +10 gp/lb). */
+  readonly shieldCostPerLbGp?: number;
+  /** Base weapon price multiplier (e.g., coldIron 2x base weapon price). */
+  readonly weaponBasePriceMultiplier?: number;
+  /** Base armor/shield price multiplier (e.g., coldIron 2x, glaucite 3x). */
+  readonly armorBasePriceMultiplier?: number;
+  /** True when armor/shield costs double the masterwork price (e.g., dragonhide CRB p. 154). */
+  readonly doublesMasterworkArmorPrice?: boolean;
   readonly allowed: {
     readonly weapon: boolean;
     readonly ammo: boolean;
@@ -329,6 +357,7 @@ export const SPECIAL_MATERIALS: Readonly<Record<CanonicalMaterialId, SpecialMate
     slashingPiercingDamagePenalty: 0,
     ignoresHardnessBelow: null,
     weaponEnchantmentSurchargeGp: 0,
+    weaponBasePriceMultiplier: 0.5,
     allowed: { weapon: true, ammo: true, armor: false, shield: false },
     original_book_verified: false,
   },
@@ -358,6 +387,8 @@ export const SPECIAL_MATERIALS: Readonly<Record<CanonicalMaterialId, SpecialMate
     slashingPiercingDamagePenalty: 0,
     ignoresHardnessBelow: null,
     weaponEnchantmentSurchargeGp: 0,
+    weaponBasePriceMultiplier: 0.25,
+    armorBasePriceMultiplier: 0.25,
     allowed: { weapon: true, ammo: true, armor: true, shield: true },
     original_book_verified: false,
   },
@@ -387,6 +418,9 @@ export const SPECIAL_MATERIALS: Readonly<Record<CanonicalMaterialId, SpecialMate
     slashingPiercingDamagePenalty: 0,
     ignoresHardnessBelow: null,
     weaponEnchantmentSurchargeGp: 0,
+    armorCostGpByCategory: { light: 1000, medium: 4000, heavy: 9000 },
+    shieldCostGp: 1000,
+    weaponCostPerLbGp: 500,
     allowed: { weapon: true, ammo: true, armor: true, shield: true },
     original_book_verified: false,
   },
@@ -416,6 +450,8 @@ export const SPECIAL_MATERIALS: Readonly<Record<CanonicalMaterialId, SpecialMate
     slashingPiercingDamagePenalty: 0,
     ignoresHardnessBelow: 20,
     weaponEnchantmentSurchargeGp: 0,
+    armorCostGpByCategory: { light: 5000, medium: 10000, heavy: 15000 },
+    weaponFlatCostGp: 3000,
     allowed: { weapon: true, ammo: true, armor: true, shield: false },
     original_book_verified: false,
   },
@@ -445,6 +481,8 @@ export const SPECIAL_MATERIALS: Readonly<Record<CanonicalMaterialId, SpecialMate
     slashingPiercingDamagePenalty: 0,
     ignoresHardnessBelow: null,
     weaponEnchantmentSurchargeGp: 2000,
+    weaponBasePriceMultiplier: 2,
+    armorBasePriceMultiplier: 2,
     allowed: { weapon: true, ammo: true, armor: true, shield: true },
     original_book_verified: false,
   },
@@ -474,6 +512,8 @@ export const SPECIAL_MATERIALS: Readonly<Record<CanonicalMaterialId, SpecialMate
     slashingPiercingDamagePenalty: -1,
     ignoresHardnessBelow: null,
     weaponEnchantmentSurchargeGp: 0,
+    weaponFlatCostGp: 90,
+    weaponCostGpByHandedness: { light: 20, "1h": 90, "2h": 180 },
     allowed: { weapon: true, ammo: true, armor: false, shield: false },
     original_book_verified: false,
   },
@@ -503,6 +543,12 @@ export const SPECIAL_MATERIALS: Readonly<Record<CanonicalMaterialId, SpecialMate
     slashingPiercingDamagePenalty: 0,
     ignoresHardnessBelow: null,
     weaponEnchantmentSurchargeGp: 0,
+    armorCostGpByCategory: { light: 150, medium: 150, heavy: 150 },
+    shieldCostGp: 150,
+    weaponFlatCostGp: 300,
+    weaponCostPerLbGp: 10,
+    armorCostPerLbGp: 10,
+    shieldCostPerLbGp: 10,
     allowed: { weapon: true, ammo: true, armor: true, shield: true },
     original_book_verified: false,
   },
@@ -532,6 +578,7 @@ export const SPECIAL_MATERIALS: Readonly<Record<CanonicalMaterialId, SpecialMate
     slashingPiercingDamagePenalty: 0,
     ignoresHardnessBelow: null,
     weaponEnchantmentSurchargeGp: 0,
+    armorCostGpByCategory: { light: 750, medium: 1500, heavy: 0 },
     allowed: { weapon: false, ammo: false, armor: true, shield: false },
     original_book_verified: false,
   },
@@ -561,6 +608,8 @@ export const SPECIAL_MATERIALS: Readonly<Record<CanonicalMaterialId, SpecialMate
     slashingPiercingDamagePenalty: 0,
     ignoresHardnessBelow: null,
     weaponEnchantmentSurchargeGp: 0,
+    armorBasePriceMultiplier: 2,
+    doublesMasterworkArmorPrice: true,
     allowed: { weapon: false, ammo: false, armor: true, shield: true },
     original_book_verified: false,
   },
@@ -619,6 +668,7 @@ export const SPECIAL_MATERIALS: Readonly<Record<CanonicalMaterialId, SpecialMate
     slashingPiercingDamagePenalty: 0,
     ignoresHardnessBelow: null,
     weaponEnchantmentSurchargeGp: 0,
+    armorCostGpByCategory: { light: 1000, medium: 2000, heavy: 0 },
     allowed: { weapon: false, ammo: false, armor: true, shield: false },
     original_book_verified: false,
   },
@@ -648,6 +698,7 @@ export const SPECIAL_MATERIALS: Readonly<Record<CanonicalMaterialId, SpecialMate
     slashingPiercingDamagePenalty: 0,
     ignoresHardnessBelow: null,
     weaponEnchantmentSurchargeGp: 0,
+    weaponFlatCostGp: 1500,
     allowed: { weapon: true, ammo: true, armor: false, shield: false },
     original_book_verified: false,
   },
@@ -677,6 +728,8 @@ export const SPECIAL_MATERIALS: Readonly<Record<CanonicalMaterialId, SpecialMate
     slashingPiercingDamagePenalty: 0,
     ignoresHardnessBelow: null,
     weaponEnchantmentSurchargeGp: 0,
+    armorCostGpByCategory: { light: 1000, medium: 2000, heavy: 3000 },
+    weaponFlatCostGp: 1000,
     allowed: { weapon: true, ammo: true, armor: true, shield: false },
     original_book_verified: false,
   },
@@ -706,6 +759,8 @@ export const SPECIAL_MATERIALS: Readonly<Record<CanonicalMaterialId, SpecialMate
     slashingPiercingDamagePenalty: 0,
     ignoresHardnessBelow: null,
     weaponEnchantmentSurchargeGp: 0,
+    weaponBasePriceMultiplier: 3,
+    armorBasePriceMultiplier: 3,
     allowed: { weapon: true, ammo: true, armor: true, shield: true },
     original_book_verified: false,
   },
@@ -735,6 +790,12 @@ export const SPECIAL_MATERIALS: Readonly<Record<CanonicalMaterialId, SpecialMate
     slashingPiercingDamagePenalty: 0,
     ignoresHardnessBelow: null,
     weaponEnchantmentSurchargeGp: 0,
+    armorCostGpByCategory: { light: 150, medium: 150, heavy: 150 },
+    shieldCostGp: 150,
+    weaponFlatCostGp: 300,
+    weaponCostPerLbGp: 50,
+    armorCostPerLbGp: 50,
+    shieldCostPerLbGp: 50,
     allowed: { weapon: true, ammo: true, armor: true, shield: true },
     original_book_verified: false,
   },
@@ -764,6 +825,8 @@ export const SPECIAL_MATERIALS: Readonly<Record<CanonicalMaterialId, SpecialMate
     slashingPiercingDamagePenalty: 0,
     ignoresHardnessBelow: null,
     weaponEnchantmentSurchargeGp: 0,
+    armorCostGpByCategory: { light: 10000, medium: 30000, heavy: 60000 },
+    weaponFlatCostGp: 6000,
     allowed: { weapon: true, ammo: true, armor: true, shield: false },
     original_book_verified: false,
   },
@@ -793,6 +856,7 @@ export const SPECIAL_MATERIALS: Readonly<Record<CanonicalMaterialId, SpecialMate
     slashingPiercingDamagePenalty: 0,
     ignoresHardnessBelow: null,
     weaponEnchantmentSurchargeGp: 0,
+    weaponFlatCostGp: 5000,
     allowed: { weapon: true, ammo: true, armor: false, shield: false },
     original_book_verified: false,
   },
@@ -822,6 +886,9 @@ export const SPECIAL_MATERIALS: Readonly<Record<CanonicalMaterialId, SpecialMate
     slashingPiercingDamagePenalty: 0,
     ignoresHardnessBelow: null,
     weaponEnchantmentSurchargeGp: 0,
+    armorCostGpByCategory: { light: 500, medium: 1000, heavy: 1500 },
+    shieldCostGp: 100,
+    weaponFlatCostGp: 500,
     allowed: { weapon: true, ammo: true, armor: true, shield: true },
     original_book_verified: false,
   },
@@ -851,6 +918,8 @@ export const SPECIAL_MATERIALS: Readonly<Record<CanonicalMaterialId, SpecialMate
     slashingPiercingDamagePenalty: 0,
     ignoresHardnessBelow: null,
     weaponEnchantmentSurchargeGp: 3000,
+    weaponBasePriceMultiplier: 1.5,
+    armorBasePriceMultiplier: 1.5,
     allowed: { weapon: true, ammo: true, armor: true, shield: true },
     original_book_verified: false,
   },
@@ -881,6 +950,9 @@ export const SPECIAL_MATERIALS: Readonly<Record<CanonicalMaterialId, SpecialMate
     slashingPiercingDamagePenalty: 0,
     ignoresHardnessBelow: null,
     weaponEnchantmentSurchargeGp: 0,
+    armorCostGpByCategory: { light: 4000, medium: 8000, heavy: 12000 },
+    shieldCostGp: 2000,
+    weaponFlatCostGp: 500,
     allowed: { weapon: true, ammo: true, armor: true, shield: true },
     original_book_verified: false,
   },
@@ -910,6 +982,8 @@ export const SPECIAL_MATERIALS: Readonly<Record<CanonicalMaterialId, SpecialMate
     slashingPiercingDamagePenalty: 0,
     ignoresHardnessBelow: null,
     weaponEnchantmentSurchargeGp: 0,
+    armorCostGpByCategory: { light: 6000, medium: 6000, heavy: 6000 },
+    weaponFlatCostGp: 1000,
     allowed: { weapon: true, ammo: true, armor: true, shield: false },
     original_book_verified: false,
   },
@@ -939,6 +1013,7 @@ export const SPECIAL_MATERIALS: Readonly<Record<CanonicalMaterialId, SpecialMate
     slashingPiercingDamagePenalty: 0,
     ignoresHardnessBelow: null,
     weaponEnchantmentSurchargeGp: 0,
+    weaponFlatCostGp: 750,
     allowed: { weapon: true, ammo: true, armor: false, shield: false },
     original_book_verified: false,
   },
@@ -968,6 +1043,9 @@ export const SPECIAL_MATERIALS: Readonly<Record<CanonicalMaterialId, SpecialMate
     slashingPiercingDamagePenalty: 0,
     ignoresHardnessBelow: null,
     weaponEnchantmentSurchargeGp: 0,
+    armorCostGpByCategory: { light: 750, medium: 9000, heavy: 12000 },
+    shieldCostGp: 7000,
+    weaponFlatCostGp: 6000,
     allowed: { weapon: true, ammo: true, armor: true, shield: true },
     original_book_verified: false,
   },
@@ -997,6 +1075,9 @@ export const SPECIAL_MATERIALS: Readonly<Record<CanonicalMaterialId, SpecialMate
     slashingPiercingDamagePenalty: 0,
     ignoresHardnessBelow: null,
     weaponEnchantmentSurchargeGp: 0,
+    weaponCostPerLbGp: 25,
+    armorCostPerLbGp: 25,
+    shieldCostPerLbGp: 25,
     allowed: { weapon: true, ammo: true, armor: true, shield: true },
     original_book_verified: false,
   },
@@ -1026,6 +1107,7 @@ export const SPECIAL_MATERIALS: Readonly<Record<CanonicalMaterialId, SpecialMate
     slashingPiercingDamagePenalty: 0,
     ignoresHardnessBelow: null,
     weaponEnchantmentSurchargeGp: 0,
+    weaponFlatCostGp: 200,
     allowed: { weapon: true, ammo: true, armor: false, shield: false },
     original_book_verified: false,
   },
@@ -1055,6 +1137,9 @@ export const SPECIAL_MATERIALS: Readonly<Record<CanonicalMaterialId, SpecialMate
     slashingPiercingDamagePenalty: 0,
     ignoresHardnessBelow: null,
     weaponEnchantmentSurchargeGp: 0,
+    armorCostGpByCategory: { light: 1000, medium: 2000, heavy: 4500 },
+    shieldCostGp: 3000,
+    weaponFlatCostGp: 1000,
     allowed: { weapon: true, ammo: true, armor: true, shield: true },
     original_book_verified: false,
   },
@@ -1468,6 +1553,10 @@ export interface WeaponEnchantmentDef {
   readonly name: string;
   readonly equivalentBonus: number;
   readonly flatPriceGp: number;
+  readonly casterLevel: number;
+  readonly auraSchool: AuraSchoolCode;
+  readonly roleCategory: EnchantmentRoleCategory;
+  readonly summary: string;
   readonly meleeOnly: boolean;
   readonly rangedOnly: boolean;
   readonly requiredDamageTypes: readonly ("slashing" | "piercing" | "bludgeoning")[] | null;
@@ -1484,6 +1573,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Flaming",
     equivalentBonus: 1,
     flatPriceGp: 0,
+    casterLevel: 10,
+    auraSchool: "evo",
+    roleCategory: "elemental",
+    summary: "+1d6 fire damage on hit",
     meleeOnly: false,
     rangedOnly: false,
     requiredDamageTypes: null,
@@ -1498,6 +1591,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Frost",
     equivalentBonus: 1,
     flatPriceGp: 0,
+    casterLevel: 8,
+    auraSchool: "evo",
+    roleCategory: "elemental",
+    summary: "+1d6 cold damage on hit",
     meleeOnly: false,
     rangedOnly: false,
     requiredDamageTypes: null,
@@ -1512,6 +1609,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Shock",
     equivalentBonus: 1,
     flatPriceGp: 0,
+    casterLevel: 8,
+    auraSchool: "evo",
+    roleCategory: "elemental",
+    summary: "+1d6 electricity damage on hit",
     meleeOnly: false,
     rangedOnly: false,
     requiredDamageTypes: null,
@@ -1526,6 +1627,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Corrosive",
     equivalentBonus: 1,
     flatPriceGp: 0,
+    casterLevel: 10,
+    auraSchool: "evo",
+    roleCategory: "elemental",
+    summary: "+1d6 acid damage on hit",
     meleeOnly: false,
     rangedOnly: false,
     requiredDamageTypes: null,
@@ -1540,6 +1645,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Flaming Burst",
     equivalentBonus: 2,
     flatPriceGp: 0,
+    casterLevel: 12,
+    auraSchool: "evo",
+    roleCategory: "elemental",
+    summary: "+1d6 fire damage (+1d10/2d10/3d10 on crit)",
     meleeOnly: false,
     rangedOnly: false,
     requiredDamageTypes: null,
@@ -1554,6 +1663,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Icy Burst",
     equivalentBonus: 2,
     flatPriceGp: 0,
+    casterLevel: 10,
+    auraSchool: "evo",
+    roleCategory: "elemental",
+    summary: "+1d6 cold damage (+1d10/2d10/3d10 on crit)",
     meleeOnly: false,
     rangedOnly: false,
     requiredDamageTypes: null,
@@ -1568,6 +1681,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Shocking Burst",
     equivalentBonus: 2,
     flatPriceGp: 0,
+    casterLevel: 10,
+    auraSchool: "evo",
+    roleCategory: "elemental",
+    summary: "+1d6 electricity damage (+1d10/2d10/3d10 on crit)",
     meleeOnly: false,
     rangedOnly: false,
     requiredDamageTypes: null,
@@ -1582,6 +1699,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Corrosive Burst",
     equivalentBonus: 2,
     flatPriceGp: 0,
+    casterLevel: 12,
+    auraSchool: "evo",
+    roleCategory: "elemental",
+    summary: "+1d6 acid damage (+1d10/2d10/3d10 on crit)",
     meleeOnly: false,
     rangedOnly: false,
     requiredDamageTypes: null,
@@ -1596,6 +1717,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Holy",
     equivalentBonus: 2,
     flatPriceGp: 0,
+    casterLevel: 7,
+    auraSchool: "evo",
+    roleCategory: "alignment",
+    summary: "Good-aligned; +2d6 damage vs. evil creatures",
     meleeOnly: false,
     rangedOnly: false,
     requiredDamageTypes: null,
@@ -1610,6 +1735,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Unholy",
     equivalentBonus: 2,
     flatPriceGp: 0,
+    casterLevel: 7,
+    auraSchool: "evo",
+    roleCategory: "alignment",
+    summary: "Evil-aligned; +2d6 damage vs. good creatures",
     meleeOnly: false,
     rangedOnly: false,
     requiredDamageTypes: null,
@@ -1624,6 +1753,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Axiomatic",
     equivalentBonus: 2,
     flatPriceGp: 0,
+    casterLevel: 7,
+    auraSchool: "evo",
+    roleCategory: "alignment",
+    summary: "Lawful-aligned; +2d6 damage vs. chaotic creatures",
     meleeOnly: false,
     rangedOnly: false,
     requiredDamageTypes: null,
@@ -1638,6 +1771,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Anarchic",
     equivalentBonus: 2,
     flatPriceGp: 0,
+    casterLevel: 7,
+    auraSchool: "evo",
+    roleCategory: "alignment",
+    summary: "Chaotic-aligned; +2d6 damage vs. lawful creatures",
     meleeOnly: false,
     rangedOnly: false,
     requiredDamageTypes: null,
@@ -1652,6 +1789,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Bane",
     equivalentBonus: 1,
     flatPriceGp: 0,
+    casterLevel: 8,
+    auraSchool: "con",
+    roleCategory: "combat-crit",
+    summary: "+2 higher enhancement and +2d6 damage vs. chosen foe",
     meleeOnly: false,
     rangedOnly: false,
     requiredDamageTypes: null,
@@ -1666,6 +1807,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Keen",
     equivalentBonus: 1,
     flatPriceGp: 0,
+    casterLevel: 10,
+    auraSchool: "trs",
+    roleCategory: "combat-crit",
+    summary: "Doubles critical threat range (does not stack with Improved Critical)",
     meleeOnly: true,
     rangedOnly: false,
     requiredDamageTypes: ["piercing", "slashing"],
@@ -1680,6 +1825,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Ghost Touch",
     equivalentBonus: 1,
     flatPriceGp: 0,
+    casterLevel: 9,
+    auraSchool: "con",
+    roleCategory: "utility",
+    summary: "Deals full damage to incorporeal creatures",
     meleeOnly: false,
     rangedOnly: false,
     requiredDamageTypes: null,
@@ -1694,6 +1843,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Agile",
     equivalentBonus: 1,
     flatPriceGp: 0,
+    casterLevel: 7,
+    auraSchool: "trs",
+    roleCategory: "combat-crit",
+    summary: "Uses Dexterity instead of Strength for melee damage",
     meleeOnly: true,
     rangedOnly: false,
     requiredDamageTypes: null,
@@ -1708,6 +1861,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Furious",
     equivalentBonus: 1,
     flatPriceGp: 0,
+    casterLevel: 8,
+    auraSchool: "enc",
+    roleCategory: "combat-crit",
+    summary: "+2 higher enhancement bonus while raging",
     meleeOnly: true,
     rangedOnly: false,
     requiredDamageTypes: null,
@@ -1722,6 +1879,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Vicious",
     equivalentBonus: 1,
     flatPriceGp: 0,
+    casterLevel: 9,
+    auraSchool: "nec",
+    roleCategory: "combat-crit",
+    summary: "+2d6 damage on hit; wielder takes 1d6 backlash damage",
     meleeOnly: true,
     rangedOnly: false,
     requiredDamageTypes: null,
@@ -1736,6 +1897,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Merciful",
     equivalentBonus: 1,
     flatPriceGp: 0,
+    casterLevel: 5,
+    auraSchool: "con",
+    roleCategory: "utility",
+    summary: "Toggleable: deals nonlethal damage and +1d6 extra damage",
     meleeOnly: false,
     rangedOnly: false,
     requiredDamageTypes: null,
@@ -1750,6 +1915,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Menacing",
     equivalentBonus: 1,
     flatPriceGp: 0,
+    casterLevel: 10,
+    auraSchool: "ill",
+    roleCategory: "combat-crit",
+    summary: "Increases flanking bonus by +2 for wielder and allies",
     meleeOnly: true,
     rangedOnly: false,
     requiredDamageTypes: null,
@@ -1764,6 +1933,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Speed",
     equivalentBonus: 3,
     flatPriceGp: 0,
+    casterLevel: 7,
+    auraSchool: "trs",
+    roleCategory: "combat-crit",
+    summary: "1 extra attack at highest BAB on full attack (does not stack with Haste)",
     meleeOnly: false,
     rangedOnly: false,
     requiredDamageTypes: null,
@@ -1778,6 +1951,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Courageous",
     equivalentBonus: 1,
     flatPriceGp: 0,
+    casterLevel: 3,
+    auraSchool: "enc",
+    roleCategory: "defense-saves",
+    summary: "Adds enhancement bonus as morale bonus on saves vs. fear",
     meleeOnly: true,
     rangedOnly: false,
     requiredDamageTypes: null,
@@ -1792,6 +1969,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Cruel",
     equivalentBonus: 1,
     flatPriceGp: 0,
+    casterLevel: 5,
+    auraSchool: "nec",
+    roleCategory: "combat-crit",
+    summary: "Sickens shaken/frightened foes on hit; grants 5 temp HP on kill",
     meleeOnly: false,
     rangedOnly: false,
     requiredDamageTypes: null,
@@ -1806,6 +1987,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Spell Storing",
     equivalentBonus: 1,
     flatPriceGp: 0,
+    casterLevel: 12,
+    auraSchool: "evo",
+    roleCategory: "utility",
+    summary: "Stores one targeted spell (up to 3rd level) to discharge on hit",
     meleeOnly: true,
     rangedOnly: false,
     requiredDamageTypes: null,
@@ -1820,6 +2005,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Impact",
     equivalentBonus: 2,
     flatPriceGp: 0,
+    casterLevel: 9,
+    auraSchool: "trs",
+    roleCategory: "combat-crit",
+    summary: "Deals damage as one size category larger; boosts bull rush",
     meleeOnly: true,
     rangedOnly: false,
     requiredDamageTypes: null,
@@ -1834,6 +2023,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Brilliant Energy",
     equivalentBonus: 4,
     flatPriceGp: 0,
+    casterLevel: 16,
+    auraSchool: "trs",
+    roleCategory: "combat-crit",
+    summary: "Ignores nonliving armor/shield AC; cannot harm undead or constructs",
     meleeOnly: false,
     rangedOnly: false,
     requiredDamageTypes: null,
@@ -1848,6 +2041,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Vorpal",
     equivalentBonus: 5,
     flatPriceGp: 0,
+    casterLevel: 18,
+    auraSchool: "nec",
+    roleCategory: "combat-crit",
+    summary: "Severs head on confirmed natural 20 critical hit (slashing melee)",
     meleeOnly: true,
     rangedOnly: false,
     requiredDamageTypes: ["slashing"],
@@ -1862,6 +2059,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Seeking",
     equivalentBonus: 1,
     flatPriceGp: 0,
+    casterLevel: 12,
+    auraSchool: "div",
+    roleCategory: "utility",
+    summary: "Negates miss chance from concealment on ranged attacks",
     meleeOnly: false,
     rangedOnly: true,
     requiredDamageTypes: null,
@@ -1876,6 +2077,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Adaptive",
     equivalentBonus: 0,
     flatPriceGp: 1000,
+    casterLevel: 1,
+    auraSchool: "trs",
+    roleCategory: "utility",
+    summary: "Composite bow automatically adjusts to wielder's Strength modifier",
     meleeOnly: false,
     rangedOnly: true,
     requiredDamageTypes: null,
@@ -1890,6 +2095,10 @@ export const WEAPON_ENCHANTMENTS: Readonly<Record<WeaponEnchantmentId, WeaponEnc
     name: "Impervious",
     equivalentBonus: 0,
     flatPriceGp: 3000,
+    casterLevel: 7,
+    auraSchool: "trs",
+    roleCategory: "defense-saves",
+    summary: "Doubles enhancement bonus to hardness and HP; resists rust and sunder",
     meleeOnly: false,
     rangedOnly: false,
     requiredDamageTypes: null,
@@ -1934,6 +2143,10 @@ export interface ArmorShieldEnchantmentDef {
   readonly name: string;
   readonly equivalentBonus: number;
   readonly flatPriceGp: number;
+  readonly casterLevel: number;
+  readonly auraSchool: AuraSchoolCode;
+  readonly roleCategory: EnchantmentRoleCategory;
+  readonly summary: string;
   readonly allowedOn: {
     readonly armor: boolean;
     readonly shield: boolean;
@@ -1957,6 +2170,10 @@ export const ARMOR_SHIELD_ENCHANTMENTS: Readonly<Record<ArmorShieldEnchantmentId
     name: "Fortification (Light)",
     equivalentBonus: 1,
     flatPriceGp: 0,
+    casterLevel: 13,
+    auraSchool: "abj",
+    roleCategory: "defense-saves",
+    summary: "25% chance to negate critical hits and sneak attacks",
     allowedOn: { armor: true, shield: true },
     lightArmorOnly: false,
     tierGroup: "fortification",
@@ -1974,6 +2191,10 @@ export const ARMOR_SHIELD_ENCHANTMENTS: Readonly<Record<ArmorShieldEnchantmentId
     name: "Fortification (Moderate)",
     equivalentBonus: 3,
     flatPriceGp: 0,
+    casterLevel: 13,
+    auraSchool: "abj",
+    roleCategory: "defense-saves",
+    summary: "50% chance to negate critical hits and sneak attacks",
     allowedOn: { armor: true, shield: true },
     lightArmorOnly: false,
     tierGroup: "fortification",
@@ -1991,6 +2212,10 @@ export const ARMOR_SHIELD_ENCHANTMENTS: Readonly<Record<ArmorShieldEnchantmentId
     name: "Fortification (Heavy)",
     equivalentBonus: 5,
     flatPriceGp: 0,
+    casterLevel: 13,
+    auraSchool: "abj",
+    roleCategory: "defense-saves",
+    summary: "75% chance to negate critical hits and sneak attacks",
     allowedOn: { armor: true, shield: true },
     lightArmorOnly: false,
     tierGroup: "fortification",
@@ -2008,6 +2233,10 @@ export const ARMOR_SHIELD_ENCHANTMENTS: Readonly<Record<ArmorShieldEnchantmentId
     name: "Invulnerability",
     equivalentBonus: 3,
     flatPriceGp: 0,
+    casterLevel: 18,
+    auraSchool: "abj",
+    roleCategory: "defense-saves",
+    summary: "Grants DR 5/magic",
     allowedOn: { armor: true, shield: false },
     lightArmorOnly: false,
     tierGroup: null,
@@ -2025,6 +2254,10 @@ export const ARMOR_SHIELD_ENCHANTMENTS: Readonly<Record<ArmorShieldEnchantmentId
     name: "Ghost Touch",
     equivalentBonus: 3,
     flatPriceGp: 0,
+    casterLevel: 15,
+    auraSchool: "trs",
+    roleCategory: "defense-saves",
+    summary: "Armor/shield bonus and enhancement apply against incorporeal touch attacks",
     allowedOn: { armor: true, shield: true },
     lightArmorOnly: false,
     tierGroup: null,
@@ -2042,6 +2275,10 @@ export const ARMOR_SHIELD_ENCHANTMENTS: Readonly<Record<ArmorShieldEnchantmentId
     name: "Wild",
     equivalentBonus: 3,
     flatPriceGp: 0,
+    casterLevel: 9,
+    auraSchool: "trs",
+    roleCategory: "utility",
+    summary: "Retains armor/shield AC bonus while in Wild Shape",
     allowedOn: { armor: true, shield: true },
     lightArmorOnly: false,
     tierGroup: null,
@@ -2059,6 +2296,10 @@ export const ARMOR_SHIELD_ENCHANTMENTS: Readonly<Record<ArmorShieldEnchantmentId
     name: "Glamered",
     equivalentBonus: 0,
     flatPriceGp: 2700,
+    casterLevel: 10,
+    auraSchool: "ill",
+    roleCategory: "utility",
+    summary: "Disguises armor as normal clothing on command",
     allowedOn: { armor: true, shield: false },
     lightArmorOnly: false,
     tierGroup: null,
@@ -2076,6 +2317,10 @@ export const ARMOR_SHIELD_ENCHANTMENTS: Readonly<Record<ArmorShieldEnchantmentId
     name: "Comfort",
     equivalentBonus: 0,
     flatPriceGp: 5000,
+    casterLevel: 5,
+    auraSchool: "trs",
+    roleCategory: "utility",
+    summary: "Reduces ACP by 1 (min 0); sleep in armor without fatigue",
     allowedOn: { armor: true, shield: false },
     lightArmorOnly: false,
     tierGroup: null,
@@ -2094,6 +2339,10 @@ export const ARMOR_SHIELD_ENCHANTMENTS: Readonly<Record<ArmorShieldEnchantmentId
     name: "Shadow",
     equivalentBonus: 0,
     flatPriceGp: 3750,
+    casterLevel: 5,
+    auraSchool: "ill",
+    roleCategory: "utility",
+    summary: "+5 competence bonus on Stealth checks",
     allowedOn: { armor: true, shield: false },
     lightArmorOnly: false,
     tierGroup: "shadow",
@@ -2111,6 +2360,10 @@ export const ARMOR_SHIELD_ENCHANTMENTS: Readonly<Record<ArmorShieldEnchantmentId
     name: "Shadow (Improved)",
     equivalentBonus: 0,
     flatPriceGp: 15000,
+    casterLevel: 10,
+    auraSchool: "ill",
+    roleCategory: "utility",
+    summary: "+10 competence bonus on Stealth checks",
     allowedOn: { armor: true, shield: false },
     lightArmorOnly: false,
     tierGroup: "shadow",
@@ -2128,6 +2381,10 @@ export const ARMOR_SHIELD_ENCHANTMENTS: Readonly<Record<ArmorShieldEnchantmentId
     name: "Shadow (Greater)",
     equivalentBonus: 0,
     flatPriceGp: 33750,
+    casterLevel: 15,
+    auraSchool: "ill",
+    roleCategory: "utility",
+    summary: "+15 competence bonus on Stealth checks",
     allowedOn: { armor: true, shield: false },
     lightArmorOnly: false,
     tierGroup: "shadow",
@@ -2145,6 +2402,10 @@ export const ARMOR_SHIELD_ENCHANTMENTS: Readonly<Record<ArmorShieldEnchantmentId
     name: "Slick",
     equivalentBonus: 0,
     flatPriceGp: 3750,
+    casterLevel: 4,
+    auraSchool: "con",
+    roleCategory: "utility",
+    summary: "+5 competence bonus on Escape Artist checks",
     allowedOn: { armor: true, shield: false },
     lightArmorOnly: false,
     tierGroup: "slick",
@@ -2162,6 +2423,10 @@ export const ARMOR_SHIELD_ENCHANTMENTS: Readonly<Record<ArmorShieldEnchantmentId
     name: "Slick (Improved)",
     equivalentBonus: 0,
     flatPriceGp: 15000,
+    casterLevel: 10,
+    auraSchool: "con",
+    roleCategory: "utility",
+    summary: "+10 competence bonus on Escape Artist checks",
     allowedOn: { armor: true, shield: false },
     lightArmorOnly: false,
     tierGroup: "slick",
@@ -2179,6 +2444,10 @@ export const ARMOR_SHIELD_ENCHANTMENTS: Readonly<Record<ArmorShieldEnchantmentId
     name: "Slick (Greater)",
     equivalentBonus: 0,
     flatPriceGp: 33750,
+    casterLevel: 15,
+    auraSchool: "con",
+    roleCategory: "utility",
+    summary: "+15 competence bonus on Escape Artist checks",
     allowedOn: { armor: true, shield: false },
     lightArmorOnly: false,
     tierGroup: "slick",
@@ -2196,6 +2465,10 @@ export const ARMOR_SHIELD_ENCHANTMENTS: Readonly<Record<ArmorShieldEnchantmentId
     name: "Energy Resistance (Minor)",
     equivalentBonus: 0,
     flatPriceGp: 18000,
+    casterLevel: 3,
+    auraSchool: "abj",
+    roleCategory: "elemental",
+    summary: "Energy resistance 10 against one chosen energy type",
     allowedOn: { armor: true, shield: true },
     lightArmorOnly: false,
     tierGroup: "energyResistance",
@@ -2213,6 +2486,10 @@ export const ARMOR_SHIELD_ENCHANTMENTS: Readonly<Record<ArmorShieldEnchantmentId
     name: "Energy Resistance (Improved)",
     equivalentBonus: 0,
     flatPriceGp: 42000,
+    casterLevel: 7,
+    auraSchool: "abj",
+    roleCategory: "elemental",
+    summary: "Energy resistance 20 against one chosen energy type",
     allowedOn: { armor: true, shield: true },
     lightArmorOnly: false,
     tierGroup: "energyResistance",
@@ -2230,6 +2507,10 @@ export const ARMOR_SHIELD_ENCHANTMENTS: Readonly<Record<ArmorShieldEnchantmentId
     name: "Energy Resistance (Greater)",
     equivalentBonus: 0,
     flatPriceGp: 66000,
+    casterLevel: 11,
+    auraSchool: "abj",
+    roleCategory: "elemental",
+    summary: "Energy resistance 30 against one chosen energy type",
     allowedOn: { armor: true, shield: true },
     lightArmorOnly: false,
     tierGroup: "energyResistance",
@@ -2247,6 +2528,10 @@ export const ARMOR_SHIELD_ENCHANTMENTS: Readonly<Record<ArmorShieldEnchantmentId
     name: "Spell Resistance (13)",
     equivalentBonus: 2,
     flatPriceGp: 0,
+    casterLevel: 15,
+    auraSchool: "abj",
+    roleCategory: "defense-saves",
+    summary: "Grants Spell Resistance 13",
     allowedOn: { armor: true, shield: true },
     lightArmorOnly: false,
     tierGroup: "spellResistance",
@@ -2264,6 +2549,10 @@ export const ARMOR_SHIELD_ENCHANTMENTS: Readonly<Record<ArmorShieldEnchantmentId
     name: "Spell Resistance (15)",
     equivalentBonus: 3,
     flatPriceGp: 0,
+    casterLevel: 15,
+    auraSchool: "abj",
+    roleCategory: "defense-saves",
+    summary: "Grants Spell Resistance 15",
     allowedOn: { armor: true, shield: true },
     lightArmorOnly: false,
     tierGroup: "spellResistance",
@@ -2281,6 +2570,10 @@ export const ARMOR_SHIELD_ENCHANTMENTS: Readonly<Record<ArmorShieldEnchantmentId
     name: "Spell Resistance (17)",
     equivalentBonus: 4,
     flatPriceGp: 0,
+    casterLevel: 15,
+    auraSchool: "abj",
+    roleCategory: "defense-saves",
+    summary: "Grants Spell Resistance 17",
     allowedOn: { armor: true, shield: true },
     lightArmorOnly: false,
     tierGroup: "spellResistance",
@@ -2298,6 +2591,10 @@ export const ARMOR_SHIELD_ENCHANTMENTS: Readonly<Record<ArmorShieldEnchantmentId
     name: "Spell Resistance (19)",
     equivalentBonus: 5,
     flatPriceGp: 0,
+    casterLevel: 15,
+    auraSchool: "abj",
+    roleCategory: "defense-saves",
+    summary: "Grants Spell Resistance 19",
     allowedOn: { armor: true, shield: true },
     lightArmorOnly: false,
     tierGroup: "spellResistance",
@@ -2315,6 +2612,10 @@ export const ARMOR_SHIELD_ENCHANTMENTS: Readonly<Record<ArmorShieldEnchantmentId
     name: "Brawling",
     equivalentBonus: 3,
     flatPriceGp: 0,
+    casterLevel: 5,
+    auraSchool: "trs",
+    roleCategory: "combat-crit",
+    summary: "+2 untyped bonus on unarmed attack/damage and grapple CMB/CMD (light armor)",
     allowedOn: { armor: true, shield: false },
     lightArmorOnly: true,
     tierGroup: null,
@@ -2332,6 +2633,10 @@ export const ARMOR_SHIELD_ENCHANTMENTS: Readonly<Record<ArmorShieldEnchantmentId
     name: "Bashing",
     equivalentBonus: 1,
     flatPriceGp: 0,
+    casterLevel: 8,
+    auraSchool: "trs",
+    roleCategory: "combat-crit",
+    summary: "Shield bash deals damage as two size categories larger (as +1 weapon)",
     allowedOn: { armor: false, shield: true },
     lightArmorOnly: false,
     tierGroup: null,
@@ -2349,6 +2654,10 @@ export const ARMOR_SHIELD_ENCHANTMENTS: Readonly<Record<ArmorShieldEnchantmentId
     name: "Animated",
     equivalentBonus: 2,
     flatPriceGp: 0,
+    casterLevel: 12,
+    auraSchool: "trs",
+    roleCategory: "utility",
+    summary: "Floats on command for 4 rounds, freeing shield hand",
     allowedOn: { armor: false, shield: true },
     lightArmorOnly: false,
     tierGroup: null,
@@ -2366,6 +2675,10 @@ export const ARMOR_SHIELD_ENCHANTMENTS: Readonly<Record<ArmorShieldEnchantmentId
     name: "Arrow Deflection",
     equivalentBonus: 2,
     flatPriceGp: 0,
+    casterLevel: 5,
+    auraSchool: "abj",
+    roleCategory: "defense-saves",
+    summary: "Deflects one ranged attack per round (Reflex DC 20)",
     allowedOn: { armor: false, shield: true },
     lightArmorOnly: false,
     tierGroup: null,
@@ -2383,6 +2696,10 @@ export const ARMOR_SHIELD_ENCHANTMENTS: Readonly<Record<ArmorShieldEnchantmentId
     name: "Determination",
     equivalentBonus: 0,
     flatPriceGp: 30000,
+    casterLevel: 10,
+    auraSchool: "con",
+    roleCategory: "defense-saves",
+    summary: "1/day auto-casts Breath of Life when brought to 0 HP or below",
     allowedOn: { armor: true, shield: true },
     lightArmorOnly: false,
     tierGroup: null,
@@ -2426,6 +2743,8 @@ export interface EnchantmentBudgetInput {
   readonly baseEnhancement: number;
   readonly specialAbilityIds: readonly string[];
   readonly basePriceGp?: number;
+  /** Original (unmodified) item weight in lbs for per-pound special materials (e.g., mithral weapons, darkwood). */
+  readonly baseWeightLb?: number;
   readonly materialId?: string | null;
   readonly masterwork?: boolean;
   readonly damageTypes?: readonly string[];
@@ -2444,11 +2763,103 @@ export interface EnchantmentBudgetResult {
   readonly totalEffectiveBonus: number;
   readonly basePriceGp: number;
   readonly masterworkCostGp: number;
+  /** Mundane special-material base cost delta (e.g., Mithral +4k medium armor, Cold Iron +1x base, Darkwood mwk + 10/lb). */
+  readonly materialBaseCostGp: number;
+  /** Total mundane item cost: basePriceGp + materialBaseCostGp + masterworkCostGp. */
+  readonly mundaneCostGp: number;
   readonly enhancementCostGp: number;
   readonly flatAbilityCostGp: number;
   readonly materialSurchargeGp: number;
+  /** Legacy total price (basePriceGp + masterworkCostGp + magic costs); preserved unchanged for backward compatibility. */
   readonly totalPriceGp: number;
+  /** Full RAW market price: mundaneCostGp + enhancementCostGp + flatAbilityCostGp + materialSurchargeGp. */
+  readonly marketPriceGp: number;
+  /** RAW craft cost (CRB p. 549): mundaneCostGp + floor((enhancementCostGp + flatAbilityCostGp + materialSurchargeGp) / 2). */
+  readonly craftCostGp: number;
+  /** Item Caster Level (CRB pp. 462, 468): max(3 * baseEnhancement, max(ability CLs)), or 0 when non-magical. */
+  readonly casterLevel: number;
+  /** Detect Magic aura strength band (CRB p. 266 / BaseItemModel.auraStrength). */
+  readonly auraStrength: AuraStrength;
+  /** Primary aura school code (`"abj" | "evo" | ...`), or `null` when non-magical. */
+  readonly auraSchool: AuraSchoolCode | null;
   readonly resolvedAbilityIds: readonly string[];
+}
+
+/**
+ * Map Caster Level to PF1e Detect Magic aura strength band (CRB p. 266).
+ */
+export function getAuraStrengthFromCasterLevel(casterLevel: number): AuraStrength {
+  if (!Number.isFinite(casterLevel) || casterLevel < 1) return "none";
+  if (casterLevel < 6) return "faint";
+  if (casterLevel < 12) return "moderate";
+  if (casterLevel < 21) return "strong";
+  return "overwhelming";
+}
+
+/**
+ * Compute mundane special-material base cost delta in gp (excluding magical enchantment surcharges).
+ */
+export function evaluateMaterialBaseCostGp(params: {
+  readonly kind: EquipmentKind;
+  readonly material: SpecialMaterialDef | null;
+  readonly basePriceGp: number;
+  readonly baseWeightLb?: number;
+  readonly armorCategory?: ArmorCategory;
+  readonly weaponHandedness?: "light" | "1h" | "2h";
+}): number {
+  const { kind, material, basePriceGp, armorCategory, weaponHandedness } = params;
+  const baseWeightLb = Number.isFinite(params.baseWeightLb) && (params.baseWeightLb ?? 0) > 0
+    ? (params.baseWeightLb ?? 0)
+    : 0;
+  if (!material) return 0;
+
+  let cost = 0;
+
+  if (kind === "weapon") {
+    const mult = material.weaponBasePriceMultiplier ?? 1;
+    if (mult !== 1) {
+      cost += Math.round(basePriceGp * (mult - 1));
+    }
+    if (material.weaponCostGpByHandedness && weaponHandedness) {
+      cost += material.weaponCostGpByHandedness[weaponHandedness];
+    } else if (material.weaponFlatCostGp) {
+      cost += material.weaponFlatCostGp;
+    }
+    if (material.weaponCostPerLbGp && baseWeightLb > 0) {
+      cost += Math.round(material.weaponCostPerLbGp * baseWeightLb);
+    }
+    return cost;
+  }
+
+  // Armor or Shield
+  if (material.doublesMasterworkArmorPrice) {
+    // CRB p. 154 (Dragonhide): costs double masterwork armor/shield = 2 * (base + 150).
+    // Because masterworkIncluded is true (masterworkCostGp === 0), the delta over basePriceGp is basePriceGp + 300.
+    return Math.round(basePriceGp + 300);
+  }
+
+  const armorMult = material.armorBasePriceMultiplier ?? 1;
+  if (armorMult !== 1) {
+    cost += Math.round(basePriceGp * (armorMult - 1));
+  }
+
+  if (kind === "armor") {
+    if (material.armorCostGpByCategory && armorCategory) {
+      cost += material.armorCostGpByCategory[armorCategory];
+    }
+    if (material.armorCostPerLbGp && baseWeightLb > 0) {
+      cost += Math.round(material.armorCostPerLbGp * baseWeightLb);
+    }
+  } else {
+    if (material.shieldCostGp) {
+      cost += material.shieldCostGp;
+    }
+    if (material.shieldCostPerLbGp && baseWeightLb > 0) {
+      cost += Math.round(material.shieldCostPerLbGp * baseWeightLb);
+    }
+  }
+
+  return cost;
 }
 
 /**
@@ -2457,9 +2868,13 @@ export interface EnchantmentBudgetResult {
 export function evaluateEnchantmentBudget(input: EnchantmentBudgetInput): EnchantmentBudgetResult {
   const errors: string[] = [];
   const basePriceGp = input.basePriceGp ?? 0;
+  const baseWeightLb = input.baseWeightLb ?? 0;
 
   if (!Number.isFinite(basePriceGp) || basePriceGp < 0) {
     errors.push(`basePriceGp must be a non-negative finite number (got ${String(basePriceGp)})`);
+  }
+  if (!Number.isFinite(baseWeightLb) || baseWeightLb < 0) {
+    errors.push(`baseWeightLb must be a non-negative finite number (got ${String(baseWeightLb)})`);
   }
   if (!Number.isInteger(input.baseEnhancement) || input.baseEnhancement < 0) {
     errors.push(`baseEnhancement must be a non-negative integer (got ${String(input.baseEnhancement)})`);
@@ -2483,6 +2898,7 @@ export function evaluateEnchantmentBudget(input: EnchantmentBudgetInput): Enchan
   let specialBonusEquivalent = 0;
   let flatAbilityCostGp = 0;
   const resolvedAbilityIds: string[] = [];
+  const resolvedClEntries: Array<{ readonly casterLevel: number; readonly auraSchool: AuraSchoolCode }> = [];
   const seenIds = new Set<string>();
   const seenTierGroups = new Map<string, string>();
 
@@ -2506,6 +2922,7 @@ export function evaluateEnchantmentBudget(input: EnchantmentBudgetInput): Enchan
       const def = WEAPON_ENCHANTMENTS[id];
       resolvedDefs.push(def);
       resolvedAbilityIds.push(id);
+      resolvedClEntries.push({ casterLevel: def.casterLevel, auraSchool: def.auraSchool });
 
       if (def.tierGroup !== null) {
         const existing = seenTierGroups.get(def.tierGroup);
@@ -2564,6 +2981,7 @@ export function evaluateEnchantmentBudget(input: EnchantmentBudgetInput): Enchan
       const def = ARMOR_SHIELD_ENCHANTMENTS[id];
       resolvedDefs.push(def);
       resolvedAbilityIds.push(id);
+      resolvedClEntries.push({ casterLevel: def.casterLevel, auraSchool: def.auraSchool });
 
       if (isShield && !def.allowedOn.shield) {
         errors.push(`Special ability "${id}" cannot be placed on a shield`);
@@ -2602,6 +3020,17 @@ export function evaluateEnchantmentBudget(input: EnchantmentBudgetInput): Enchan
     ? (input.kind === "weapon" ? 300 : 150)
     : 0;
 
+  const materialBaseCostGp = evaluateMaterialBaseCostGp({
+    kind: input.kind,
+    material: mat,
+    basePriceGp: Number.isFinite(basePriceGp) && basePriceGp >= 0 ? basePriceGp : 0,
+    baseWeightLb: Number.isFinite(baseWeightLb) && baseWeightLb >= 0 ? baseWeightLb : 0,
+    armorCategory: input.armorCategory,
+    weaponHandedness: input.weaponHandedness,
+  });
+
+  const mundaneCostGp = basePriceGp + materialBaseCostGp + masterworkCostGp;
+
   const bonusCostMultiplier = input.kind === "weapon" ? 2000 : 1000;
   const enhancementCostGp = totalEffectiveBonus > 0
     ? totalEffectiveBonus * totalEffectiveBonus * bonusCostMultiplier
@@ -2611,11 +3040,38 @@ export function evaluateEnchantmentBudget(input: EnchantmentBudgetInput): Enchan
     ? mat.weaponEnchantmentSurchargeGp
     : 0;
 
+  const magicCostGp = enhancementCostGp + flatAbilityCostGp + materialSurchargeGp;
+
   const totalPriceGp = basePriceGp
     + masterworkCostGp
-    + enhancementCostGp
-    + flatAbilityCostGp
-    + materialSurchargeGp;
+    + magicCostGp;
+
+  const marketPriceGp = mundaneCostGp + magicCostGp;
+  const craftCostGp = mundaneCostGp + Math.floor(magicCostGp / 2);
+
+  // CRB pp. 462, 468: CL = max(3 * baseEnhancement, max(ability CLs))
+  let casterLevel = 0;
+  let auraSchool: AuraSchoolCode | null = null;
+  if (isEnchanted) {
+    const baseEnhCl = Math.max(0, input.baseEnhancement) * 3;
+    const defaultSchool: AuraSchoolCode = input.kind === "weapon" ? "evo" : "abj";
+    casterLevel = baseEnhCl;
+    auraSchool = defaultSchool;
+
+    let highestAbilityCl = -1;
+    let highestAbilitySchool: AuraSchoolCode | null = null;
+    for (const entry of resolvedClEntries) {
+      if (entry.casterLevel > highestAbilityCl) {
+        highestAbilityCl = entry.casterLevel;
+        highestAbilitySchool = entry.auraSchool;
+      }
+    }
+    if (highestAbilityCl >= casterLevel && highestAbilitySchool !== null) {
+      casterLevel = highestAbilityCl;
+      auraSchool = highestAbilitySchool;
+    }
+  }
+  const auraStrength = getAuraStrengthFromCasterLevel(casterLevel);
 
   return {
     legal: errors.length === 0,
@@ -2626,10 +3082,17 @@ export function evaluateEnchantmentBudget(input: EnchantmentBudgetInput): Enchan
     totalEffectiveBonus,
     basePriceGp,
     masterworkCostGp,
+    materialBaseCostGp,
+    mundaneCostGp,
     enhancementCostGp,
     flatAbilityCostGp,
     materialSurchargeGp,
     totalPriceGp,
+    marketPriceGp,
+    craftCostGp,
+    casterLevel,
+    auraStrength,
+    auraSchool,
     resolvedAbilityIds,
   };
 }
