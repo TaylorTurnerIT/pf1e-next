@@ -110,7 +110,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
    * @returns {object | void}
    */
   static _initializeActor(actor, config) {
-    if (["haunt", "vehicle", "trap"].includes(actor.type)) return;
+    if (["haunt", "vehicle", "trap", "party"].includes(actor.type)) return;
 
     const { longTermCare, restoreHealth, restoreUses, restOptions } = config;
 
@@ -458,7 +458,13 @@ export async function rest({
   skipDialog = false,
   restOptions = {},
 } = {}) {
-  actors = actors.filter((a) => a instanceof Actor && a.isOwner);
+  if (!Array.isArray(actors) || actors.length === 0) {
+    const activeParty = getActiveParty();
+    if (activeParty) {
+      actors = activeParty.system?.resolvedMembers ?? [];
+    }
+  }
+  actors = actors.filter((a) => a instanceof Actor && a.type !== "party" && a.isOwner);
   if (actors.length === 0) throw new Error("No valid actors chosen to rest");
 
   if (typeof watches === "boolean") watches = watches ? "solo" : "none";
@@ -469,4 +475,170 @@ export async function rest({
   else {
     return PartyRestConfig.open({ actors, watches, hours, restoreUses, restoreHealth, longTermCare, restOptions });
   }
+}
+
+/* -------------------------------------------- */
+/*  Active Party Registry & Lifecycle Helpers   */
+/* -------------------------------------------- */
+
+export const ACTIVE_PARTY_UNSET = "__unset__";
+
+/**
+ * List all world `party` actors sorted alphabetically by name.
+ *
+ * @returns {pf1.documents.ActorPF[]}
+ */
+export function getParties() {
+  const actors = game.actors;
+  if (!actors) return [];
+  return Array.from(actors)
+    .filter((a) => a?.type === "party")
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/**
+ * Retrieve the currently active `party` actor, or `null` if none is active.
+ *
+ * @returns {pf1.documents.ActorPF | null}
+ */
+export function getActiveParty() {
+  if (!game.actors) return null;
+  let activeId;
+  try {
+    activeId = String(game.settings?.get?.(PF1CONST.SYSTEM_ID, "activeParty") ?? "");
+  }
+  catch {
+    activeId = "";
+  }
+  if (!activeId || activeId === ACTIVE_PARTY_UNSET) return null;
+  const party = game.actors.get(activeId) ?? null;
+  return party?.type === "party" ? party : null;
+}
+
+/**
+ * Set the active world party actor (GM-only). Pass `null` or `""` to deactivate.
+ *
+ * @param {pf1.documents.ActorPF | string | null} partyOrId
+ * @returns {Promise<string>}
+ */
+export async function setActiveParty(partyOrId) {
+  if (!game.user?.isGM) return "";
+  const id = typeof partyOrId === "string"
+    ? partyOrId.trim()
+    : (partyOrId?.type === "party" ? String(partyOrId.id ?? "") : "");
+  await game.settings.set(PF1CONST.SYSTEM_ID, "activeParty", id);
+  return id;
+}
+
+/**
+ * Create a new `party` actor with player-friendly ownership (so players can open the sheet & shared stash).
+ *
+ * @param {object} [options]
+ * @param {string} [options.name] - Party name.
+ * @param {pf1.documents.ActorPF[]} [options.members] - Optional initial members.
+ * @param {boolean} [options.activate=true] - Make this the active party.
+ * @param {boolean} [options.renderSheet=false] - Open the new party's sheet after creation.
+ * @returns {Promise<pf1.documents.ActorPF | null>}
+ */
+export async function createParty({
+  name,
+  members = [],
+  activate = true,
+  renderSheet = false,
+} = {}) {
+  if (!Actor.canUserCreate(game.user)) return null;
+
+  const partyName = String(name ?? "").trim() || _loc("PF1.Party.DefaultName");
+  const memberRefs = members
+    .filter((m) => m && m.type !== "party" && m.uuid)
+    .map((m) => ({ uuid: m.uuid, role: "", notes: "" }));
+
+  const ownerLevel = CONST.DOCUMENT_OWNERSHIP_LEVELS?.OWNER ?? 3;
+  const party = await Actor.create({
+    name: partyName,
+    type: "party",
+    img: pf1.config?.defaultIcons?.actors?.party ?? "icons/svg/tower-flag.svg",
+    ownership: { default: ownerLevel },
+    system: {
+      members: memberRefs,
+    },
+  });
+
+  if (!party) return null;
+  if (activate && game.user?.isGM) {
+    await setActiveParty(party);
+  }
+  if (renderSheet) {
+    party.sheet?.render(true);
+  }
+  return party;
+}
+
+/**
+ * Ensure a default world party exists on first load for an active GM when `activeParty` has never been set.
+ * Never recreates a party if the GM intentionally deactivated or deleted it (`activeParty === ""`).
+ *
+ * @returns {Promise<pf1.documents.ActorPF | null>}
+ */
+export async function ensureDefaultParty() {
+  if (!game.user?.isActiveGM) return getActiveParty();
+
+  let currentSetting;
+  try {
+    currentSetting = String(game.settings.get(PF1CONST.SYSTEM_ID, "activeParty") ?? ACTIVE_PARTY_UNSET);
+  }
+  catch {
+    return null;
+  }
+
+  if (currentSetting !== ACTIVE_PARTY_UNSET) {
+    return getActiveParty();
+  }
+
+  const existing = getParties();
+  if (existing.length > 0) {
+    await setActiveParty(existing[0]);
+    return existing[0];
+  }
+
+  // Seed initial party with any existing player-owned characters in the world
+  const playerPcs = Array.from(game.actors ?? []).filter(
+    (a) => a?.type === "character" && a.hasPlayerOwner,
+  );
+  return createParty({
+    name: _loc("PF1.Party.DefaultName"),
+    members: playerPcs,
+    activate: true,
+    renderSheet: false,
+  });
+}
+
+/**
+ * Add an actor to the currently active party (creating one first if GM and none exists).
+ *
+ * @param {pf1.documents.ActorPF} actor
+ * @returns {Promise<pf1.documents.ActorPF | null>}
+ */
+export async function addActorToActiveParty(actor) {
+  if (!actor || actor.type === "party") return null;
+  let party = getActiveParty();
+  if (!party && game.user?.isGM) {
+    party = await createParty({ activate: true, renderSheet: false });
+  }
+  if (!party) return null;
+  await party.system.addMembers([actor]);
+  return party;
+}
+
+/**
+ * Remove an actor from the currently active party.
+ *
+ * @param {pf1.documents.ActorPF | string} actorOrId
+ * @returns {Promise<pf1.documents.ActorPF | null>}
+ */
+export async function removeActorFromActiveParty(actorOrId) {
+  const party = getActiveParty();
+  if (!party) return null;
+  await party.system.removeMembers([actorOrId]);
+  return party;
 }

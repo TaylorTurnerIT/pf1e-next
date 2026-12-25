@@ -1,0 +1,144 @@
+<div class="pf1n-party-overview">
+  <div class="pf1n-party-section-bar">
+    <h3>{{localize "PF1.Party.MembersHeading"}}</h3>
+    {{#if editable}}
+    <button type="button" class="pf1n-party-btn" data-action="addMember">
+      <i class="fa-solid fa-user-plus" inert></i>
+      <span>{{localize "PF1.Party.AddMember"}}</span>
+    </button>
+    {{/if}}
+  </div>
+
+  {{#if partyView.hasMembers}}
+  <div class="pf1n-party-member-grid">
+    {{#each partyView.members}}
+    <article class="pf1n-member-card" data-member-uuid="{{uuid}}" data-entry-id="{{id}}">
+      <header class="pf1n-member-card__head">
+        <button type="button"
+                class="pf1n-member-card__portrait-btn"
+                data-action="openMemberSheet"
+                data-member-uuid="{{uuid}}"
+                data-tooltip="{{localize 'PF1.Party.OpenMemberSheet'}}">
+          {{#if img}}
+          <img class="pf1n-member-card__portrait" src="{{img}}" alt="{{name}}" loading="lazy">
+          {{else}}
+          <span class="pf1n-member-card__portrait pf1n-member-card__portrait--empty">
+            <i class="fa-solid fa-user" inert></i>
+          </span>
+          {{/if}}
+        </button>
+        <div class="pf1n-member-card__ident">
+          <div class="pf1n-member-card__name-row">
+            <a class="pf1n-member-card__name ellipsis"
+               data-action="openMemberSheet"
+               data-member-uuid="{{uuid}}">{{name}}</a>
+            {{#if roleLabel}}
+            <span class="pf1n-party-tag">{{roleLabel}}</span>
+            {{/if}}
+          </div>
+          {{#if metaLine}}
+          <div class="pf1n-member-card__meta ellipsis">{{metaLine}}</div>
+          {{/if}}
+        </div>
+        {{#if @root.editable}}
+        <button type="button"
+                class="pf1n-member-card__remove icon-btn"
+                data-action="removeMember"
+                data-member-uuid="{{uuid}}"
+                data-tooltip="{{localize 'PF1.Party.RemoveFromParty'}}"
+                aria-label="{{localize 'PF1.Party.RemoveFromParty'}}">
+          <i class="fa-solid fa-xmark" inert></i>
+        </button>
+        {{/if}}
+      </header>
+
+      <div class="pf1n-member-card__hp">
+        <div class="pf1n-member-card__hp-row">
+          <span class="pf1n-member-card__label">{{localize "PF1.HPShort"}}</span>
+          <span class="pf1n-member-card__hp-val">
+            <strong>{{hp.value}}</strong> / {{hp.max}}{{#if hp.hasTemp}} <span class="pf1n-member-card__temp">(+{{hp.temp}})</span>{{/if}}
+          </span>
+        </div>
+        <div class="pf1n-hp-bar">
+          <div class="pf1n-hp-bar__fill pf1n-hp-bar__fill--{{hp.state}}" style="width: {{hp.pct}}%"></div>
+        </div>
+      </div>
+
+      <div class="pf1n-member-card__stats">
+        <div class="pf1n-stat-pill">
+          <span class="pf1n-stat-pill__k">{{localize "PF1.ACNormal"}}</span>
+          <span class="pf1n-stat-pill__v">{{ac}} <span class="pf1n-stat-pill__sub">({{touchAc}}/{{flatFootedAc}})</span></span>
+        </div>
+        <div class="pf1n-stat-pill">
+          <span class="pf1n-stat-pill__k">{{localize "PF1.CMDAbbr"}}</span>
+          <span class="pf1n-stat-pill__v">{{cmd}}</span>
+        </div>
+        <div class="pf1n-stat-pill">
+          <span class="pf1n-stat-pill__k">{{localize "PF1.SavingThrow.fortShort"}} / {{localize "PF1.SavingThrow.refShort"}} / {{localize "PF1.SavingThrow.willShort"}}</span>
+          <span class="pf1n-stat-pill__v">{{fortFormatted}} / {{refFormatted}} / {{willFormatted}}</span>
+        </div>
+      </div>
+
+      <div class="pf1n-member-card__secondary">
+        <span><strong>{{localize "PF1.Party.PercShort"}}</strong> {{perceptionFormatted}}</span>
+        <span><strong>{{localize "PF1.Party.SmShort"}}</strong> {{senseMotiveFormatted}}</span>
+        <span><strong>{{localize "PF1.InitShort"}}</strong> {{initiativeFormatted}}</span>
+        <span><strong>{{localize "PF1.Speed"}}</strong> {{speedFt}} ft</span>
+      </div>
+
+      {{#if (or hasSenses hasConditions)}}
+      <div class="pf1n-member-card__chips">
+        {{#each senses}}
+        <span class="pf1n-party-chip pf1n-party-chip--sense">{{this}}</span>
+        {{/each}}
+        {{#each conditions}}
+        <span class="pf1n-party-chip pf1n-party-chip--cond">{{label}}</span>
+        {{/each}}
+      </div>
+      {{/if}}
+    </article>
+    {{/each}}
+  </div>
+
+  <div class="pf1n-party-traits-grid">
+    {{#if partyView.hasLanguages}}
+    <details class="pf1n-party-disclosure" open>
+      <summary>{{localize "PF1.Party.SharedLanguages"}} ({{partyView.languages.length}})</summary>
+      <ul class="pf1n-party-trait-list plain">
+        {{#each partyView.languages}}
+        <li>
+          <strong>{{label}}</strong>
+          <span class="pf1n-party-trait-speakers">{{#each speakers}}{{#unless @first}}, {{/unless}}{{this}}{{/each}}</span>
+        </li>
+        {{/each}}
+      </ul>
+    </details>
+    {{/if}}
+
+    {{#if partyView.hasSensesSummary}}
+    <details class="pf1n-party-disclosure" open>
+      <summary>{{localize "PF1.Party.PartySenses"}} ({{partyView.senses.length}})</summary>
+      <ul class="pf1n-party-trait-list plain">
+        {{#each partyView.senses}}
+        <li>
+          <strong>{{label}}</strong>
+          <span class="pf1n-party-trait-speakers">{{#each speakers}}{{#unless @first}}, {{/unless}}{{this}}{{/each}}</span>
+        </li>
+        {{/each}}
+      </ul>
+    </details>
+    {{/if}}
+  </div>
+  {{else}}
+  <div class="pf1n-party-empty-state">
+    <i class="fa-solid fa-users" inert></i>
+    <p>{{localize "PF1.Party.EmptyOverview"}}</p>
+    {{#if editable}}
+    <button type="button" class="pf1n-party-btn pf1n-party-btn--primary" data-action="addMember">
+      <i class="fa-solid fa-user-plus" inert></i>
+      <span>{{localize "PF1.Party.AddMember"}}</span>
+    </button>
+    {{/if}}
+  </div>
+  {{/if}}
+</div>

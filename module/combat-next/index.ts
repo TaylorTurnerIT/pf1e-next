@@ -95,3 +95,5 @@ export * from "./encounter-tuner";
 export * from "./maneuver-inheritance";
 export * from "./spell-defense-mechanics";
 export * from "./universal-monster-rules";
+export * from "./demoralize-and-area-effects";
+export * from "./tactical-ai/index";

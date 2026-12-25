@@ -61,6 +61,7 @@ import * as pf1eNextFigmentBridge from "./ux-next/canvas/foundry-figment-bridge.
 import * as pf1eNextClockBridge from "./combat-next/foundry-clock-bridge.mjs";
 import * as pf1eNextSpellBridge from "./applications/actor/alt-spell-bridge.mjs";
 import { registerPartyMonitorUI } from "./applications/ux-next/alt-party-monitor-app.mjs";
+import { registerKnowledgeCheckUI } from "./applications/ux-next/alt-knowledge-check-app.mjs";
 import { registerMigrationWorkbenchUI } from "./applications/ux-next/alt-migration-workbench-app.mjs";
 import { registerResourceHistoryUI } from "./applications/ux-next/alt-resource-history-app.mjs";
 import { registerPolymorphUI } from "./applications/ux-next/alt-polymorph-app.mjs";
@@ -191,6 +192,7 @@ Hooks.once("init", function pf1Init() {
     haunt: pf1.models.actor.HauntModel,
     trap: pf1.models.actor.TrapModel,
     vehicle: pf1.models.actor.VehicleModel,
+    party: pf1.models.actor.PartyModel,
   });
 
   // Item
@@ -315,6 +317,7 @@ Hooks.once("init", function pf1Init() {
   pf1eNextAuraBridge.registerCanvasAuraBridge();
   pf1eNextFigmentBridge.registerCanvasFigmentBridge();
   pf1.applications.partyMonitorUI = registerPartyMonitorUI();
+  pf1.applications.knowledgeCheckUI = registerKnowledgeCheckUI();
   pf1.applications.migrationWorkbenchUI = registerMigrationWorkbenchUI();
   pf1.applications.resourceHistoryUI = registerResourceHistoryUI();
   pf1.applications.autoApplyBridge = registerAutoApplyBridge(globalThis);
@@ -412,6 +415,17 @@ Hooks.once("init", function pf1Init() {
       return new foundry.utils.Collection(packs.map((p) => [p.metadata.name, p]));
     },
   });
+
+  // Expose `game.actors.party` getter (PF2e-style convenience accessor for active party)
+  const actorsProto = game.actors?.constructor?.prototype ?? foundry.documents?.collections?.Actors?.prototype;
+  if (actorsProto && !Object.getOwnPropertyDescriptor(actorsProto, "party")) {
+    Object.defineProperty(actorsProto, "party", {
+      get() {
+        return pf1.utils.party.getActiveParty();
+      },
+      configurable: true,
+    });
+  }
 
   markDeprecations();
 
@@ -740,6 +754,19 @@ Hooks.once("setup", function pf1Setup() {
     pack.applicationClass = pf1.applications.sidebar.CompendiumPF;
   }
 
+  // Ensure `game.actors.party` getter is attached on the live Actors collection
+  if (game.actors && !("party" in game.actors)) {
+    const liveProto = Object.getPrototypeOf(game.actors);
+    if (liveProto && !Object.getOwnPropertyDescriptor(liveProto, "party")) {
+      Object.defineProperty(liveProto, "party", {
+        get() {
+          return pf1.utils.party.getActiveParty();
+        },
+        configurable: true,
+      });
+    }
+  }
+
   pf1.utils.internal.callOldHook("pf1PostSetup", "pf1.setup", false);
   Hooks.callAll("pf1.setup");
 });
@@ -773,8 +800,17 @@ Hooks.once("ready", async () => {
 
   // First launch
   const firstLaunch = game.settings.get(PF1CONST.SYSTEM_ID, "firstLaunch");
+  const isNewWorld = firstLaunch && pf1.utils.internal.isNewWorld();
+
+  // Ensure default world party exists on first launch for the active GM without blocking on CampaignSetup
+  if (game.user?.isActiveGM) {
+    pf1.utils.party.ensureDefaultParty().catch((err) => {
+      console.warn("PF1 | Failed to initialize default party:", err);
+    });
+  }
+
   if (firstLaunch) {
-    if (pf1.utils.internal.isNewWorld()) {
+    if (isNewWorld) {
       Hooks.callAll("pf1.nue.firstLaunch");
 
       if (game.user.isActiveGM) {
@@ -839,4 +875,50 @@ Hooks.on("canvasReady", async (canvas) => {
 Hooks.on("getSceneControlButtons", function adjustDefaultConeAngle(buttons) {
   // Foundry defaults to 60 degrees
   buttons.regions.tools.cone.shapeData.angle = 90;
+});
+
+// Deploy party member tokens when dragging a Party actor / Party Folder onto a Scene canvas
+Hooks.on("dropCanvasData", (canvas, data) => {
+  if (data?.type !== "Actor" || !canvas?.scene) return;
+  const actor = data.uuid ? fromUuidSync(data.uuid) : (data.id ? game.actors?.get(data.id) : null);
+  if (!actor || actor.type !== "party") return;
+
+  if (!game.user?.can("TOKEN_CREATE")) return false;
+  actor.system.deployTokensToScene(canvas.scene, { x: data.x, y: data.y, skipExisting: true }).then((created) => {
+    if (created.length > 0) {
+      ui.notifications?.info(_loc("PF1.Party.DeployedTokens", { count: created.length, name: actor.name }));
+    }
+    else {
+      ui.notifications?.info(_loc("PF1.Party.AllMembersAlreadyOnScene", { name: actor.name }));
+    }
+  });
+  return false;
+});
+
+// Keep open Party Sheets and Actors Directory synchronized when party members or parties change
+Hooks.on("updateActor", (actor) => {
+  if (!actor || actor.type === "party") return;
+  for (const app of foundry.applications.instances.values()) {
+    if (app?.document?.type === "party" && app.document.system?.hasMember?.(actor)) {
+      app.render();
+    }
+  }
+});
+
+Hooks.on("deleteActor", (actor) => {
+  if (!actor) return;
+  if (actor.type === "party") {
+    const activeId = game.settings?.get?.(PF1CONST.SYSTEM_ID, "activeParty");
+    if (activeId === actor.id && game.user?.isActiveGM) {
+      const nextParty = pf1.utils.party.getParties().find((p) => p.id !== actor.id);
+      pf1.utils.party.setActiveParty(nextParty ?? "");
+    }
+    return;
+  }
+  for (const app of foundry.applications.instances.values()) {
+    if (app?.document?.type === "party" && app.document.system?.hasMember?.(actor)) {
+      app.render();
+    }
+  }
+  ui.actors?.render({ parts: ["directory"] });
 });

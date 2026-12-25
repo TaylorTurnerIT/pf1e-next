@@ -2872,8 +2872,9 @@
   background: var(--pf1alt-buttonbg-active);
 }
 
-/* Zero-specificity base defaults so embedded components (.pf1alt-atk-*, .pf1-next-*, .pf1b-*) keep full styling authority */
-:where(.pf1alt.sheet, .pf1alt.app) :where(span, .attribute-value) {
+/* Zero-specificity base default for legacy attribute values; never target bare `span`,
+ * which breaks CSS `color` inheritance inside embedded buttons, chips, and tags. */
+:where(.pf1alt.sheet, .pf1alt.app) :where(.attribute-value) {
   color: var(--pf1alt-font-color);
 }
 

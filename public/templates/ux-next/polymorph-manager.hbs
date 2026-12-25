@@ -81,6 +81,7 @@
                 class="pf1-poly-form-item{{#if isSelected}} is-selected{{/if}}{{#if isActive}} is-current{{/if}}"
                 data-action="select-form"
                 data-form-id="{{id}}"
+                {{#if isWildShapeForm}}{{#if wildShapeEligible}}data-tt-ref="poly:ws-ok"{{/if}}{{/if}}
               >
                 <span class="pf1-poly-form-row-top">
                   <span class="pf1-poly-form-name">{{name}}</span>
@@ -138,15 +139,17 @@
             <h3 class="pf1-poly-preview-title">{{preview.name}}</h3>
             <p class="pf1-poly-preview-sub">{{preview.familyLabel}}</p>
           </div>
+          {{#if isPreviewActiveForm}}<span class="pf1n-tip-wrap" tabindex="0" data-pf1n-tooltip="{{applyButtonDisabledReason}}">{{/if}}
           <button
             type="button"
             class="pf1n-btn pf1n-btn--primary pf1-poly-btn"
             data-action="apply-form"
             data-form-id="{{preview.formId}}"
-            {{#if isPreviewActiveForm}}disabled data-tooltip="{{applyButtonDisabledReason}}"{{/if}}
+            {{#if isPreviewActiveForm}}disabled{{/if}}
           >
             {{applyButtonLabel}}
           </button>
+          {{#if isPreviewActiveForm}}</span>{{/if}}
         </div>
 
         {{#if preview.replacesActiveForm}}
@@ -191,7 +194,10 @@
         {{#if isPreviewTabStats}}
           <div class="pf1n-grid-2 pf1n-grid-2--fill-odd pf1-poly-grid">
             <div class="pf1n-card pf1-poly-card">
-              <h4 class="pf1n-card-title">Size &amp; Defense</h4>
+              <h4 class="pf1n-card-title">
+                Size &amp; Defense
+                <button type="button" class="pf1n-detail-tip" data-tt-ref="poly:size-stacking" aria-label="Polymorph size stacking rules"><span aria-hidden="true">i</span></button>
+              </h4>
               <dl class="pf1n-kv pf1-poly-kv">
                 <div><dt>Size Change</dt><dd>{{preview.baseSizeLabel}} &rarr; {{preview.targetSizeLabel}} ({{preview.sizeStepFormatted}})</dd></div>
                 <div><dt>AC / Attack</dt><dd>{{preview.sizeModifiers.acAndAttack}}</dd></div>
@@ -271,7 +277,10 @@
             {{/if}}
 
             <div class="pf1n-card pf1-poly-card pf1-poly-card-wide">
-              <h4 class="pf1n-card-title">Gear Melding</h4>
+              <h4 class="pf1n-card-title">
+                Gear Melding
+                <button type="button" class="pf1n-detail-tip" data-tt-ref="poly:gear-melding" aria-label="Polymorph melded gear rules"><span aria-hidden="true">i</span></button>
+              </h4>
               <p class="pf1-poly-muted">
                 Policy: <strong>{{preview.gearSummary.meldPolicy}}</strong>
                 &middot; Melded: {{preview.gearSummary.meldedCount}}

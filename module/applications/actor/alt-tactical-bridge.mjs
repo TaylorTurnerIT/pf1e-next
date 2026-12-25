@@ -17,6 +17,12 @@ import { BonusLedger } from "../../engine/bonus-ledger.ts";
 import { normalizeClassTag } from "../../engine/class-tags.ts";
 import { DEFAULT_TOKEN_SPATIAL_REGISTRY } from "../../combat-next/aura-manager.ts";
 import {
+  detectActorDemoralizeModifiers,
+  evaluateAreaDemoralize,
+  evaluateDemoralizeTarget,
+  getDemoralizeActionsForActorItems,
+} from "../../combat-next/demoralize-and-area-effects.ts";
+import {
   DEFAULT_ACTOR_PREPARATION_PIPELINE,
   extractPipelineItemMetadata,
   scaleDamageDieBySize,
@@ -6287,8 +6293,35 @@ export function getAvailableClassActionsForActor(actor) {
   if (bardLvl >= 8 && hasFeature(/\bdirge\s+of\s+doom\b/i)) {
     add("dirge-of-doom", "Dirge of Doom", "class-mode");
   }
+  if (hasFeature(/\bdazzling\s+display\b/i)) {
+    add("dazzling-display", "Dazzling Display", "area-demoralize");
+  }
+  if (hasFeature(/\bdreadful\s+carnage\b/i)) {
+    add("dreadful-carnage", "Dreadful Carnage", "area-demoralize");
+  }
 
   return actions;
+}
+
+/**
+ * Returns basic universal combat actions available to any actor (such as Intimidate: Demoralize)
+ * plus feat/spell/deed-gated Demoralize & Area-Demoralize actions (Dazzling Display, Dreadful
+ * Carnage, Gory Finish, Violent Display, Blistering Invective, Cornugon Smash, Enforcer,
+ * Menacing Swordplay, Intimidating Glare) when owned.
+ *
+ * @param actor
+ */
+export function getAvailableBasicActionsForActor(actor) {
+  if (!actor) return [];
+  const items = Array.from(actor.items ?? []).filter((i) => i && !i.system?.disabled);
+  return getDemoralizeActionsForActorItems(items).map((spec) => ({
+    kind: spec.mode,
+    label: spec.label,
+    category: spec.area ? "area-demoralize" : (spec.mode === "demoralize" ? "basic-action" : "demoralize-variant"),
+    actionCost: spec.actionCost,
+    rangeFt: spec.radiusFt,
+    area: spec.area,
+  }));
 }
 
 /**
@@ -6596,6 +6629,71 @@ export function evaluateActorClassAction(actor, actionKind, params = {}) {
         mode: "dirge-of-doom",
         bardLevel: Number(params.bardLevel ?? classes.bard ?? 1),
       });
+
+    case "demoralize":
+    case "dazzling-display":
+    case "dreadful-carnage":
+    case "gory-finish":
+    case "violent-display":
+    case "blistering-invective":
+    case "cornugon-smash":
+    case "enforcer":
+    case "menacing-swordplay":
+    case "intimidating-glare":
+    case "area-demoralize": {
+      const detectedMods = detectActorDemoralizeModifiers(items, actor.flags);
+      const actorToken = params.actorToken ?? {
+        id: String(actor.id ?? "actor"),
+        name: String(actor.name ?? "Actor"),
+        x: Number(params.actorX ?? 0),
+        y: Number(params.actorY ?? 0),
+        elevationFt: Number(params.actorElevationFt ?? 0),
+        levelId: params.levelId ?? null,
+        disposition: params.actorDisposition ?? "friendly",
+      };
+      const actorSize = String(params.actorSize ?? sys.traits?.size ?? "med");
+      const checkTotal = Number(
+        params.checkTotal
+        ?? (Number(params.d20Roll ?? 10) + Number(sys.skills?.int?.mod ?? 0)),
+      );
+      const actorInput = {
+        token: actorToken,
+        size: actorSize,
+        checkTotal,
+        sizeModifierAlreadyApplied: Boolean(params.sizeModifierAlreadyApplied),
+        bonusDurationRounds: Number(params.bonusDurationRounds ?? detectedMods.bonusDurationRounds),
+        allowFearEscalation: params.allowFearEscalation === undefined
+          ? detectedMods.allowFearEscalation
+          : Boolean(params.allowFearEscalation),
+        ...(params.nonlethalDamageDealt === undefined ? {} : { nonlethalDamageDealt: Number(params.nonlethalDamageDealt) }),
+        ...(params.isCriticalHit === undefined ? {} : { isCriticalHit: Boolean(params.isCriticalHit) }),
+        ...(params.frightenThresholdRounds === undefined
+          ? (detectedMods.frightenThresholdRounds === null ? {} : { frightenThresholdRounds: detectedMods.frightenThresholdRounds })
+          : { frightenThresholdRounds: params.frightenThresholdRounds }),
+        mode: kind,
+      };
+      const isSingleTargetMode
+        = kind === "demoralize"
+          || kind === "cornugon-smash"
+          || kind === "enforcer"
+          || kind === "menacing-swordplay"
+          || kind === "intimidating-glare";
+      if (isSingleTargetMode && params.target && !Array.isArray(params.candidates)) {
+        return evaluateDemoralizeTarget(actorInput, params.target, {
+          maxRangeFt: Number(params.radiusFt ?? params.maxRangeFt ?? 30),
+          ...(Array.isArray(params.blockers) ? { blockers: params.blockers } : {}),
+          ...(typeof params.checkLineOfEffect === "function" ? { checkLineOfEffect: params.checkLineOfEffect } : {}),
+        });
+      }
+      return evaluateAreaDemoralize(actorInput, Array.isArray(params.candidates) ? params.candidates : [], {
+        radiusFt: Number(params.radiusFt ?? params.maxRangeFt ?? 30),
+        shape: params.shape === "cone" ? "cone" : "emanation",
+        affects: params.affects ?? "enemies",
+        ...(params.placedOrigin ? { placedOrigin: params.placedOrigin } : {}),
+        ...(Array.isArray(params.blockers) ? { blockers: params.blockers } : {}),
+        ...(typeof params.checkLineOfEffect === "function" ? { checkLineOfEffect: params.checkLineOfEffect } : {}),
+      });
+    }
 
     default:
       return null;

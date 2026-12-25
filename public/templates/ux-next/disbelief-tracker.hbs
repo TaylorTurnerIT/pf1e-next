@@ -13,13 +13,13 @@
         <span class="pf1n-tag pf1n-tag--neutral pf1-next-dt-tag">{{marker.subschoolLabel}}</span>
         <span class="pf1-next-dt-dc">Will DC {{marker.dc}}</span>
         {{#if marker.isFleeting}}
-        <span class="pf1n-tag pf1n-tag--danger pf1-next-dt-tag is-fleeting">Fleeting</span>
+        <span class="pf1n-tag pf1n-tag--danger pf1-next-dt-tag is-fleeting" tabindex="0" data-tt-ref="ill:fleeting">Fleeting</span>
         {{/if}}
         {{#if marker.mindBlankProtected}}
-        <span class="pf1n-tag pf1n-tag--accent pf1-next-dt-tag is-warded">Mind Blank</span>
+        <span class="pf1n-tag pf1n-tag--accent pf1-next-dt-tag is-warded" tabindex="0" data-tt-ref="ill:mind-blank">Mind Blank</span>
         {{/if}}
         {{#if marker.shadowRealityLabel}}
-        <span class="pf1n-tag pf1n-tag--accent pf1-next-dt-tag is-shadow">{{marker.shadowRealityLabel}}</span>
+        <span class="pf1n-tag pf1n-tag--accent pf1-next-dt-tag is-shadow" tabindex="0" data-tt-ref="ill:shadow-reality">{{marker.shadowRealityLabel}}</span>
         {{/if}}
       </div>
     </div>
@@ -89,6 +89,7 @@
                 class="pf1n-btn pf1n-btn--sm pf1-next-dt-roll-btn"
                 data-action="rollInformedDisbelief"
                 data-observer-id="{{observerId}}"
+                data-tt-ref="ill:informed"
                 aria-label="Roll informed Will disbelief (+4) for {{name}}"
               >
                 +4 Informed
@@ -98,6 +99,7 @@
                 class="pf1n-btn pf1n-btn--sm pf1-next-dt-roll-btn"
                 data-action="applyIncontrovertibleProof"
                 data-observer-id="{{observerId}}"
+                data-tt-ref="ill:proof"
                 aria-label="Apply incontrovertible proof for {{name}}"
               >
                 Proof

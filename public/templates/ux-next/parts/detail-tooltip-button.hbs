@@ -1,0 +1,19 @@
+{{! Top-layer portal (i) trigger button safe inside overflow: hidden panels, tables, and Foundry windows.
+    Params:
+      text       (string, optional)  Tooltip body text (maps to data-pf1n-tooltip)
+      title      (string, optional)  Optional bold tooltip heading (maps to data-pf1n-tooltip-title)
+      meta       (string, optional)  Optional muted italic footer (maps to data-pf1n-tooltip-meta)
+      ref        (string, optional)  Deduplicated tooltip-map key (maps to data-tt-ref)
+      ariaLabel  (string, optional)  Accessible label for the button (default: "More information")
+      class      (string, optional)  Additional CSS classes }}
+<button
+  type="button"
+  class="pf1n-detail-tip{{#if class}} {{class}}{{/if}}"
+  aria-label="{{#if ariaLabel}}{{ariaLabel}}{{else}}More information{{/if}}"
+  {{#if ref}}data-tt-ref="{{ref}}"{{/if}}
+  {{#if title}}data-pf1n-tooltip-title="{{title}}"{{/if}}
+  {{#if text}}data-pf1n-tooltip="{{text}}"{{/if}}
+  {{#if meta}}data-pf1n-tooltip-meta="{{meta}}"{{/if}}
+>
+  <span aria-hidden="true">i</span>
+</button>

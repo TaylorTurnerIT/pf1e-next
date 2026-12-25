@@ -929,7 +929,8 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
     expect(css).not.toContain("> span:first {");
     expect(css).toContain("> span:first-child");
     expect(css).not.toContain("rgba(0, 0, 0, 0.2) !important");
-    expect(css).toContain(":where(.pf1alt.sheet, .pf1alt.app) :where(span, .attribute-value)");
+    expect(css).not.toContain(":where(.pf1alt.sheet, .pf1alt.app) :where(span,");
+    expect(css).toContain(":where(.pf1alt.sheet, .pf1alt.app) :where(.attribute-value)");
     expect(css).toContain(":where(.pf1alt.sheet, .pf1alt.app) :where(input[type=\"number\"])");
     expect(css).toContain(".theme-dark .pf1alt.sheet.theme-light");
     expect(css).toContain(".pf1alt.sheet.theme-dark .rollable.image-d20");
