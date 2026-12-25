@@ -629,15 +629,11 @@ export class Conditions extends Registry {
       mechanics: {
         // PF1e CRB p. 568: Pinned denies Dex bonus to AC/CMD and imposes -4 AC/CMD WITHOUT
         // zeroing global Dexterity modifier (preserving Reflex saves, Initiative, Escape Artist).
+        // AC penalty propagates once to CMD and flat-footed CMD via RE-006 (CRB p. 199); do not emit duplicate cmd change.
         changes: [
           {
             formula: -4,
             target: "ac",
-            type: "untyped",
-          },
-          {
-            formula: -4,
-            target: "cmd",
             type: "untyped",
           },
         ],

@@ -31,6 +31,72 @@ import {
  * RE-006 pre-evaluated negative AC tracking, server-side resolveDamageDefenses seam, and
  * token-scoped Antimagic Field legacy `system.changes` suppression. */
 
+const STANDARD_FRACTIONAL_CLASS_TYPES = new Set(["base", "prestige", "npc", "racial"]);
+
+/**
+ * Compute exact integer-sixth fractional base save total (Pathfinder Unchained p. 96),
+ * avoiding IEEE-754 truncation (e.g., `1/3 + 4/3 + 1/3 -> 2` exact) and requiring `hitDice > 0`.
+ *
+ * @param {Iterable<object>} classes
+ * @param {string} saveId
+ * @returns {{ baseTotal: number, hasGoodSave: boolean }}
+ */
+function computeExactFractionalSaveTotal(classes, saveId) {
+  let sixths = 0;
+  let extraFloat = 0;
+  let hasGoodSave = false;
+
+  for (const cls of classes) {
+    const sys = cls?.system ?? {};
+    const saveEntry = sys.savingThrows?.[saveId];
+    if (!saveEntry) continue;
+
+    const hasExplicitHd = sys.hitDice !== undefined || sys.level !== undefined;
+    const rawHd = sys.hitDice ?? sys.level ?? 0;
+    const hitDice = hasExplicitHd
+      ? (Number.isFinite(Number(rawHd)) ? Math.max(0, Math.trunc(Number(rawHd))) : 0)
+      : null;
+
+    const saveType = saveEntry.value;
+    if (hitDice !== null && hitDice <= 0 && saveType !== "custom") continue;
+
+    const classType = cls.subType || sys.subType || "base";
+    const isStandardProgression = hitDice !== null
+      && hitDice > 0
+      && (saveType === "high" || saveType === "low")
+      && STANDARD_FRACTIONAL_CLASS_TYPES.has(classType);
+
+    if (isStandardProgression) {
+      sixths += (saveType === "high" ? 3 : 2) * hitDice;
+      const goodAllowed = globalThis.pf1?.config?.classFractionalSavingThrowFormulas?.[classType]?.goodSave ?? true;
+      if (saveEntry.good === true || (saveEntry.good === undefined && saveType === "high" && goodAllowed === true)) {
+        hasGoodSave = true;
+      }
+    }
+    else {
+      const clsBase = Number(saveEntry.base ?? 0);
+      if (Number.isFinite(clsBase) && clsBase !== 0) {
+        const asSixths = Math.round(clsBase * 6);
+        if (Math.abs(clsBase * 6 - asSixths) < 1e-6) {
+          sixths += asSixths;
+        }
+        else {
+          extraFloat += clsBase;
+        }
+      }
+      if (saveEntry.good === true && (hitDice === null || hitDice > 0)) {
+        hasGoodSave = true;
+      }
+    }
+  }
+
+  const baseTotal = extraFloat === 0
+    ? Math.floor(sixths / 6)
+    : Math.floor((sixths / 6) + extraFloat);
+
+  return { baseTotal, hasGoodSave };
+}
+
 const LEGACY_AMF_CONSTANT_WORN_SLOTS = new Set([
   "ring",
   "neck",
@@ -1106,9 +1172,12 @@ export class ActorPF extends foundry.documents.Actor {
    */
   getDenyDexCauses() {
     if (this._denyDexCauses instanceof Set) return this._denyDexCauses;
+    const overloadedLevel = globalThis.pf1?.config?.encumbranceLevels?.overloaded ?? 3;
+    const isOverloaded = (this.system?.attributes?.encumbrance?.level ?? 0) >= overloadedLevel;
     return collectDenyDexCauses({
       statusIds: this.statuses,
       hasNonStatusLoseDexFlag: this._nonStatusLoseDexToAC ?? Boolean(this.changeFlags?.has?.("loseDexToAC")),
+      ...(isOverloaded ? { extraCauses: ["other"] } : {}),
     });
   }
 
@@ -1836,7 +1905,11 @@ export class ActorPF extends foundry.documents.Actor {
       for (const abl of ["str", "dex", "con", "int", "wis", "cha"]) {
         const entry = this.system.abilities[abl];
         if (!entry) continue;
-        baseAbilities[abl] = entry.total ?? entry.value ?? 10;
+        // Preserve nullable non-abilities (e.g., Undead/Construct Con —, Incorporeal Str —, Mindless Int —)
+        const hasNoScore = Boolean(this.changeFlags?.has?.(`noAblScore.${abl}`))
+          || entry.value === null
+          || entry.total === null;
+        baseAbilities[abl] = hasNoScore ? null : (entry.total ?? entry.value ?? 10);
         abilityDamage[abl] = entry.damage ?? 0;
         abilityPenalty[abl] = entry.penalty ?? 0;
       }
@@ -1894,15 +1967,21 @@ export class ActorPF extends foundry.documents.Actor {
       const explicitBase = saves?.[saveId]?.base;
       let total = Number.isFinite(Number(explicitBase)) ? Number(explicitBase) : 0;
       if (classItems.length > 0) {
-        let classSum = 0;
-        let hasGood = false;
-        for (const clsItem of classItems) {
-          const saveEntry = clsItem?.system?.savingThrows?.[saveId];
-          const clsBase = Number(saveEntry?.base ?? 0);
-          if (Number.isFinite(clsBase)) classSum += clsBase;
-          if (useFractionalSaves && saveEntry?.good === true) hasGood = true;
+        if (useFractionalSaves) {
+          const { baseTotal, hasGoodSave } = computeExactFractionalSaveTotal(classItems, saveId);
+          total += baseTotal + (hasGoodSave ? 2 : 0);
         }
-        total += useFractionalSaves ? Math.floor(classSum) + (hasGood ? 2 : 0) : classSum;
+        else {
+          for (const clsItem of classItems) {
+            const saveEntry = clsItem?.system?.savingThrows?.[saveId];
+            if (!saveEntry) continue;
+            const hasExplicitHd = clsItem?.system?.hitDice !== undefined || clsItem?.system?.level !== undefined;
+            const clsHd = clsItem?.system?.hitDice ?? clsItem?.system?.level ?? 0;
+            if (hasExplicitHd && !(clsHd > 0) && saveEntry.value !== "custom") continue;
+            const clsBase = Number(saveEntry.base ?? 0);
+            if (Number.isFinite(clsBase)) total += clsBase;
+          }
+        }
       }
       return total;
     };
@@ -1982,11 +2061,52 @@ export class ActorPF extends foundry.documents.Actor {
       ? this.getNonAuraManagedStatuses()
       : (this.statuses ?? new Set());
 
+    // Collect known skill identifiers so `all-skills` selectors project cleanly to `skill:*`
+    const knownSkillsSet = new Set();
+    if (this.skills && typeof this.skills.keys === "function") {
+      for (const key of this.skills.keys()) {
+        if (key) knownSkillsSet.add(String(key));
+      }
+    }
+    if (this.system?.skills && typeof this.system.skills === "object") {
+      for (const [key, skl] of Object.entries(this.system.skills)) {
+        if (key) knownSkillsSet.add(String(key));
+        if (skl?.subSkills && typeof skl.subSkills === "object") {
+          for (const subKey of Object.keys(skl.subSkills)) {
+            if (subKey) knownSkillsSet.add(`${key}.${subKey}`);
+          }
+        }
+      }
+    }
+    if (Array.isArray(this.itemTypes?.skill)) {
+      for (const sklItem of this.itemTypes.skill) {
+        const fid = sklItem?.system?.fullIdentifier ?? sklItem?.system?.identifier;
+        if (fid) knownSkillsSet.add(String(fid));
+      }
+    }
+    const knownSkills = [...knownSkillsSet];
+
+    // Forward negative levels (`energyDrain`) into pipeline conditions and roll context stacks
+    const energyDrain = Math.max(0, Math.trunc(Number(this.system?.attributes?.energyDrain ?? 0) || 0));
+    const baseRollContextValues = new Map();
+    const pipelineConditions = [...effectiveStatuses];
+    if (energyDrain > 0) {
+      baseRollContextValues.set("condition:energy-drained:stacks", energyDrain);
+      baseRollContextValues.set("actor:energyDrain", energyDrain);
+      const hasEnergyDrained = pipelineConditions.some((cond) => {
+        const norm = String(cond).trim().toLowerCase();
+        return norm === "energy-drained" || norm === "energydrain" || norm === "energy_drained";
+      });
+      if (!hasEnergyDrained) {
+        pipelineConditions.push("energy-drained");
+      }
+    }
+
     const prepared = DEFAULT_ACTOR_PREPARATION_PIPELINE.prepare({
       actorId: this.id ?? "actor",
       rulesetVariant,
       rules: activeAuraRules,
-      baseRollContext: { options: new Set(), values: new Map() },
+      baseRollContext: { options: new Set(), values: baseRollContextValues },
       items,
       baseAbilities,
       abilityDamage,
@@ -1997,6 +2117,8 @@ export class ActorPF extends foundry.documents.Actor {
       bab: this.system?.attributes?.bab?.total ?? 0,
       baseSaves,
       classes,
+      knownSkills,
+      energyDrain,
       armorMaxDex: this.system?.attributes?.maxDexBonus ?? null,
       equippedArmors,
       loseDexToAC: typeof this.getEffectiveLoseDexToAC === "function"
@@ -2009,7 +2131,7 @@ export class ActorPF extends foundry.documents.Actor {
             hasNonStatusLoseDexFlag: this._nonStatusLoseDexToAC ?? Boolean(this.changeFlags?.has?.("loseDexToAC")),
           }),
       hasUncannyDodge: typeof this._hasUncannyDodge === "boolean" ? this._hasUncannyDodge : hasUncannyDodge(nonSkillView),
-      conditions: [...effectiveStatuses],
+      conditions: pipelineConditions,
       inAntimagicField,
       rollOptionToggles: this.flags?.["pf1-next"]?.rollOptions ?? this.flags?.pf1?.rollOptions ?? {},
       storedChoices: this.flags?.["pf1-next"]?.choices ?? this.flags?.pf1?.choices ?? {},
@@ -3565,7 +3687,7 @@ export class ActorPF extends foundry.documents.Actor {
     // Restore health and ability damage
     if (restoreHealth === true) {
       const healUpdate = this.system.onRestUpdate?.(options);
-      if (healUpdate) {
+      if (healUpdate && !foundry.utils.isEmpty(healUpdate)) {
         healUpdate._id = this.id;
         operations.push({
           action: "update",
@@ -4117,10 +4239,13 @@ export class ActorPF extends foundry.documents.Actor {
    * @todo Move to base character model
    *
    * @protected
+   * @param {object} [options]
+   * @param {boolean} [options.applyTargets=true] - When false, only recomputes `level`/`penaltyBase`/`penalty` without mutating derived targets.
    */
-  updateWoundThreshold() {
+  updateWoundThreshold({ applyTargets = true } = {}) {
     /** @type {pf1.applications.settings.HealthConfigModel} */
-    const hpConfig = game.settings.get(PF1CONST.SYSTEM_ID, "healthConfig");
+    const hpConfig = globalThis.game?.settings?.get?.(PF1CONST.SYSTEM_ID, "healthConfig");
+    if (!hpConfig) return;
     const hpActorConfig = hpConfig.getActorConfig(this);
     const usage = hpActorConfig.rules.useWoundThresholds;
     const vigor = hpActorConfig.rules.useWoundsAndVigor;
@@ -4152,7 +4277,27 @@ export class ActorPF extends foundry.documents.Actor {
     wt.penaltyBase = level * wtMult; // To aid relevant formulas
     wt.penalty = level * wtMult + wtMod;
 
+    if (!applyTargets) return;
+
     const penalty = wt.penalty;
+    // Detect any wound-threshold skill penalty already applied via the built-in `_woundThresholdSkills` MetaChange
+    let appliedSkillPenalty = 0;
+    if (this.changes) {
+      const changeIter = typeof this.changes.values === "function" ? this.changes.values() : this.changes;
+      for (const ch of changeIter) {
+        if (
+          ch?.target === "skills"
+          && ch.builtIn === true
+          && ch.formula === "-@attributes.woundThresholds.penalty"
+          && typeof ch.value === "number"
+          && Number.isFinite(ch.value)
+          && ch.value < 0
+        ) {
+          appliedSkillPenalty = Math.max(appliedSkillPenalty, -ch.value);
+        }
+      }
+    }
+
     // TODO: Convert to changes
     if (penalty === 0) {
       this.changes.delete("woundThreshold");
@@ -4161,11 +4306,13 @@ export class ActorPF extends foundry.documents.Actor {
       const changeFlatKeys = pf1.config.woundThresholdChangeTargets;
       for (const fk of changeFlatKeys) {
         if (fk === "cl") continue; // HACK: Handle CL change in spellcasting
-        const flats = this.getChangeTargets(fk, "untyped", -penalty);
+        const deltaPenalty = fk === "skills" ? penalty - appliedSkillPenalty : penalty;
+        if (deltaPenalty === 0) continue;
+        const flats = this.getChangeTargets(fk, "untyped", -deltaPenalty);
         for (const k of flats) {
           if (!k) continue;
           const curValue = foundry.utils.getProperty(this, k) ?? 0;
-          foundry.utils.setProperty(this, k, curValue - penalty);
+          foundry.utils.setProperty(this, k, curValue - deltaPenalty);
         }
       }
 
@@ -4644,24 +4791,36 @@ export class ActorPF extends foundry.documents.Actor {
 
       const itemACP = item.system.armor.acp;
       const bonusAcp = isShield ? shieldAcpBonus : armorAcpBonus;
+      const isBroken = item.system.isBroken ?? false;
       const effectiveACP = Math.max(0, itemACP + bonusAcp);
+      // CRB p. 566: Broken armor/shield doubles its ACP on skills before Armor Training reduction (`itemACP * 2 + bonusAcp`)
+      const effectiveSkillACP = isBroken ? Math.max(0, itemACP * 2 + bonusAcp) : effectiveACP;
 
-      if (effectiveACP) {
+      if (effectiveACP || effectiveSkillACP) {
         const _acp = acp[eqType];
-        if (effectiveACP > _acp.value) {
+        if (
+          effectiveACP > _acp.value
+          || (effectiveACP === _acp.value && effectiveSkillACP > _acp.skill)
+        ) {
           _acp.value = effectiveACP;
+          _acp.skill = effectiveSkillACP;
           _acp.item = item;
-          _acp.skill = _acp.broken ? Math.max(0, itemACP * 2 + bonusAcp) : effectiveACP;
+        }
+        else if (effectiveSkillACP > _acp.skill) {
+          _acp.skill = effectiveSkillACP;
+          if (!_acp.item) _acp.item = item;
         }
 
-        try {
-          if (!item.system.getProficiency(false)) {
-            attackACPPenalty += effectiveACP;
-            attackACPPenaltySources.push({ value: effectiveACP, item });
+        if (effectiveACP) {
+          try {
+            if (!item.system.getProficiency(false)) {
+              attackACPPenalty += effectiveACP;
+              attackACPPenaltySources.push({ value: effectiveACP, item });
+            }
           }
-        }
-        catch {
-          /* item does not support proficiency */
+          catch {
+            /* item does not support proficiency */
+          }
         }
       }
 
@@ -4677,11 +4836,9 @@ export class ActorPF extends foundry.documents.Actor {
       }
     }
 
-    const brokenArmor = acp.armor.broken ? acp.armor.value : 0;
-    const brokenShield = acp.shield.broken ? acp.shield.value : 0;
-
-    // Return result
+    // Return result (use per-slot skill ACP directly so broken armor + Armor Training matches tooltips & RAW)
     const totalACP = acp.armor.value + acp.shield.value;
+    const totalSkillACP = acp.armor.skill + acp.shield.skill;
     const result = {
       acp: {
         total: totalACP,
@@ -4689,7 +4846,7 @@ export class ActorPF extends foundry.documents.Actor {
           total: attackACPPenalty,
           sources: attackACPPenaltySources,
         },
-        skill: totalACP + brokenArmor + brokenShield,
+        skill: totalSkillACP,
         ...acp,
       },
       maxDex: {

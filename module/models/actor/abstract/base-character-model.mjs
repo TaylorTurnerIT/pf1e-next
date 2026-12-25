@@ -1,9 +1,192 @@
 import * as PF1CONST from "../../../const.mjs";
 import { BaseActorModel } from "./base-actor-model.mjs";
 import { RollPF } from "@dice/roll.mjs";
+import { reduceLegacyChanges } from "@root/engine/legacy-change-reducer.ts";
 
-/* Modified by PF1e-Next (2026-12-07): fixed RE-005 reach clobbering, RE-006 AC-penalty CMD omission,
- * RE-014 Reflex refAbl check, RE-015 loseDexToAC CMD clamping/dodge stripping, and RE-025 multi-armor AC mixing. */
+/* Modified by PF1e-Next (2026-12-07, 2026-12-25): fixed RE-005 reach clobbering, RE-006 AC-penalty CMD omission,
+ * RE-014 Reflex refAbl check, RE-015 loseDexToAC CMD clamping/dodge/haste stripping, RE-025 multi-armor AC mixing,
+ * Wave 2B userPenalty sign, exact fractional saves/BAB, CRB Table 7-4 carrying capacity & overloaded load,
+ * Undead/Construct Con — & bonus HP auto-wiring, min 1 HP/HD, drain floor, negative-level Init, and wound thresholds. */
+
+const STANDARD_FRACTIONAL_CLASS_TYPES = new Set(["base", "prestige", "npc", "racial"]);
+
+/**
+ * Normalize a Foundry Change / MetaChange or lightweight mock into a plain entry for `reduceLegacyChanges`.
+ *
+ * @param {object} ch - Change instance or mock
+ * @returns {object}
+ */
+function toLegacyReducerEntry(ch) {
+  return {
+    id: ch.id,
+    _id: ch._id,
+    uniqueId: ch.uniqueId,
+    target: ch.target,
+    type: ch.type,
+    operator: ch.operator,
+    value: ch.value,
+    isActive: ch.isActive ?? true,
+    document: ch.document,
+    parent: ch.parent,
+    constraints: ch.constraints,
+    abilitySource: ch.abilitySource,
+    abilityDerivation: ch.abilityDerivation,
+  };
+}
+
+/**
+ * Compute exact integer-rational fractional base save total (in sixths, Pathfinder Unchained p. 96)
+ * so floating-point sums like `1/3 + 4/3 + 1/3` yield exact `2` rather than `1.9999999999999998 -> 1`.
+ *
+ * @param {Iterable<object>} classes - Class items on the actor
+ * @param {string} saveId - Saving throw key (`"fort" | "ref" | "will"`)
+ * @returns {{ baseTotal: number, hasGoodSave: boolean }}
+ */
+export function computeExactFractionalSaveTotal(classes, saveId) {
+  let sixths = 0;
+  let extraFloat = 0;
+  let hasGoodSave = false;
+
+  for (const cls of classes) {
+    const sys = cls?.system ?? {};
+    const saveEntry = sys.savingThrows?.[saveId];
+    if (!saveEntry) continue;
+
+    const hasExplicitHd = sys.hitDice !== undefined || sys.level !== undefined;
+    const rawHd = sys.hitDice ?? sys.level ?? 0;
+    const hitDice = hasExplicitHd
+      ? (Number.isFinite(Number(rawHd)) ? Math.max(0, Math.trunc(Number(rawHd))) : 0)
+      : null;
+
+    const saveType = saveEntry.value;
+    if (hitDice !== null && hitDice <= 0) {
+      if (saveType !== "custom") continue;
+    }
+
+    const classType = cls.subType || sys.subType || "base";
+    const isStandardProgression = hitDice !== null
+      && hitDice > 0
+      && (saveType === "high" || saveType === "low")
+      && STANDARD_FRACTIONAL_CLASS_TYPES.has(classType);
+
+    if (isStandardProgression) {
+      sixths += (saveType === "high" ? 3 : 2) * hitDice;
+      const goodAllowed = globalThis.pf1?.config?.classFractionalSavingThrowFormulas?.[classType]?.goodSave ?? true;
+      if (saveEntry.good === true || (saveEntry.good === undefined && saveType === "high" && goodAllowed === true)) {
+        hasGoodSave = true;
+      }
+    }
+    else {
+      const clsBase = Number(saveEntry.base ?? 0);
+      if (Number.isFinite(clsBase) && clsBase !== 0) {
+        const asSixths = Math.round(clsBase * 6);
+        if (Math.abs(clsBase * 6 - asSixths) < 1e-6) {
+          sixths += asSixths;
+        }
+        else {
+          extraFloat += clsBase;
+        }
+      }
+      if (saveEntry.good === true && (hitDice === null || hitDice > 0)) {
+        hasGoodSave = true;
+      }
+    }
+  }
+
+  const baseTotal = extraFloat === 0
+    ? Math.floor(sixths / 6)
+    : Math.floor((sixths / 6) + extraFloat);
+
+  return { baseTotal, hasGoodSave };
+}
+
+/**
+ * Compute exact BAB total (integer quarters in fractional mode, Pathfinder Unchained p. 96).
+ *
+ * @param {Iterable<object>} classes - Class items on the actor
+ * @param {boolean} useFractional - Whether fractional base bonuses are enabled
+ * @returns {number}
+ */
+export function computeExactFractionalBabTotal(classes, useFractional) {
+  let quarters = 0;
+  let extraFloat = 0;
+  let standardSum = 0;
+
+  for (const cls of classes) {
+    const sys = cls?.system ?? {};
+    const hasExplicitHd = sys.hitDice !== undefined || sys.level !== undefined;
+    const rawHd = sys.hitDice ?? sys.level ?? 0;
+    const hitDice = hasExplicitHd
+      ? (Number.isFinite(Number(rawHd)) ? Math.max(0, Math.trunc(Number(rawHd))) : 0)
+      : null;
+
+    if (hitDice !== null && hitDice <= 0 && sys.bab !== "custom") continue;
+
+    if (useFractional) {
+      const babRate = sys.bab;
+      if (hitDice !== null && hitDice > 0 && (babRate === "high" || babRate === "med" || babRate === "low")) {
+        let rateNum = 2;
+        if (babRate === "high") rateNum = 4;
+        else if (babRate === "med") rateNum = 3;
+        quarters += rateNum * hitDice;
+      }
+      else {
+        const clsBab = Number(sys.babBase ?? 0);
+        if (Number.isFinite(clsBab) && clsBab !== 0) {
+          const asQuarters = Math.round(clsBab * 4);
+          if (Math.abs(clsBab * 4 - asQuarters) < 1e-6) {
+            quarters += asQuarters;
+          }
+          else {
+            extraFloat += clsBab;
+          }
+        }
+      }
+    }
+    else {
+      const clsBab = Number(sys.babBase ?? 0);
+      if (Number.isFinite(clsBab)) {
+        standardSum += clsBab;
+      }
+    }
+  }
+
+  if (!useFractional) return Math.floor(standardSum);
+  return extraFloat === 0
+    ? Math.floor(quarters / 4)
+    : Math.floor((quarters / 4) + extraFloat);
+}
+
+/**
+ * Compute exact CRB Table 7-4 heavy carrying capacity in pounds (CRB p. 171, "Tremendous Strength").
+ * Clamps non-finite, null, or `<= 0` Strength scores to `0`, and uses discrete decade `4^n`
+ * scaling from Table 7-4 rows 20–29 for `Str >= 30`.
+ *
+ * @param {number | null | undefined} rawCarryStr - Effective carrying Strength score
+ * @param {number} carryMultiplier - Size/quadruped/item carrying multiplier
+ * @param {readonly number[]} table - CRB Table 7-4 heavy load lookup (`0..30`)
+ * @returns {number}
+ */
+export function computeCarryHeavyLoad(rawCarryStr, carryMultiplier, table) {
+  const carryStr = typeof rawCarryStr === "number" && Number.isFinite(rawCarryStr) && rawCarryStr > 0
+    ? Math.floor(rawCarryStr)
+    : 0;
+  const safeMult = typeof carryMultiplier === "number" && Number.isFinite(carryMultiplier) && carryMultiplier > 0
+    ? carryMultiplier
+    : 0;
+
+  let baseHeavy;
+  if (carryStr >= 30) {
+    const baseIndex = 20 + (carryStr % 10);
+    const decades = Math.floor((carryStr - 20) / 10);
+    baseHeavy = (table[baseIndex] ?? 0) * (4 ** decades);
+  }
+  else {
+    baseHeavy = table[carryStr] ?? 0;
+  }
+
+  return Math.floor(baseHeavy * safeMult);
+}
 
 /**
  * Base data model for character-type actors (Character & NPC)
@@ -925,12 +1108,8 @@ export class BaseCharacterModel extends BaseActorModel {
     this.details.level.value = level;
     this.details.mythicTier = mythic;
 
-    // Reset BAB
-    let babTotal = 0;
-    for (const cls of classes) {
-      babTotal += cls.system.babBase;
-    }
-    this.attributes.bab.total = Math.floor(babTotal);
+    // Reset BAB (exact integer quarters under fractional rules, Pathfinder Unchained p. 96)
+    this.attributes.bab.total = computeExactFractionalBabTotal(classes, Boolean(pf1.settings?.fractional));
 
     this._setClassSkills();
     this._prepareSkills();
@@ -1304,10 +1483,62 @@ export class BaseCharacterModel extends BaseActorModel {
   }
 
   /**
+   * Populate creature type flags (`humanoid`, `undead`, `construct`, `living`) early enough
+   * for `_prepareChangeFlags()` and `_prepareChanges()`, inspecting both `traits.creatureTypes`
+   * and active racial-HD class tags (`"undead"` / `"construct"`).
+   *
+   * @protected
+   */
+  _prepareCreatureTypeTraits() {
+    if (this.parent?.items) {
+      this._finalizeTraits();
+    }
+
+    const creatureTypes = this.traits?.creatureTypes?.standard;
+    let isHumanoid = Boolean(creatureTypes?.has?.("humanoid"));
+    let isUndead = Boolean(creatureTypes?.has?.("undead"));
+    let isConstruct = Boolean(creatureTypes?.has?.("construct"));
+
+    if (this.parent?.items) {
+      for (const item of this.parent.items) {
+        if (item.isActive === false) continue;
+        if (item.type === "class" && item.subType === "racial") {
+          const tag = String(item.system?.tag ?? "").trim().toLowerCase();
+          switch (tag) {
+            case "undead":
+              isUndead = true;
+              break;
+            case "construct":
+              isConstruct = true;
+              break;
+            case "humanoid":
+              isHumanoid = true;
+              break;
+          }
+        }
+      }
+    }
+
+    if (creatureTypes instanceof Set) {
+      if (isUndead) creatureTypes.add("undead");
+      if (isConstruct) creatureTypes.add("construct");
+    }
+
+    if (this.traits) {
+      this.traits.humanoid = isHumanoid;
+      this.traits.undead = isUndead;
+      this.traits.construct = isConstruct;
+      this.traits.living = !isUndead && !isConstruct;
+    }
+  }
+
+  /**
    * Propagate evaluated negative AC changes to CMD and Flat-Footed CMD (RE-006).
    *
    * Upstream applyChanges() resolves change.getTargets() prior to change.evaluate(),
    * so negative AC changes with non-CMD-default types miss CMD during change application.
+   * Routes evaluated AC-to-CMD penalties through `reduceLegacyChanges` for canonical
+   * `sourceKey` deduplication and guards `cmdOnlyTypes` on `ffDenies` (Uncanny Dodge).
    *
    * @protected
    */
@@ -1327,21 +1558,76 @@ export class BaseCharacterModel extends BaseActorModel {
       "penalty",
     ]);
     const cmdOnlyTypes = new Set(["dodge", "haste"]);
+    const ffDenies = typeof this.parent?.getFlatFootedDeniesDex === "function"
+      ? this.parent.getFlatFootedDeniesDex()
+      : true;
+
+    const appliedCmdPenalties = [];
+    const missedCmdPenalties = [];
+    const appliedFfCmdPenalties = [];
+    const missedFfCmdPenalties = [];
 
     for (const ch of changes) {
-      if (ch.target !== "ac" || ch.operator !== "add") continue;
-      if (ch.type === "size") continue; // PF1e CRB p. 199: CMD uses its own Special Size Modifier, never AC size penalty
-      if (typeof ch.value !== "number" || !Number.isFinite(ch.value) || !(ch.value < 0)) continue;
-      if (preEvaluated?.has(ch.uniqueId)) continue;
-      if (cmdAlwaysBoth.has(ch.type) || ch.type === undefined) continue;
+      if (ch.isActive === false || ch.operator !== "add") continue;
+      if (typeof ch.value !== "number" || !Number.isFinite(ch.value)) continue;
+      const isNegativePenalty = ch.value < 0 || (ch.type === "penalty" && ch.value > 0);
+      if (!isNegativePenalty) continue;
 
-      if (cmdOnlyTypes.has(ch.type)) {
-        this.attributes.cmd.flatFootedTotal += ch.value;
+      if (ch.target === "cmd") {
+        const entry = toLegacyReducerEntry(ch);
+        appliedCmdPenalties.push(entry);
+        if (!cmdOnlyTypes.has(ch.type) || !ffDenies) {
+          appliedFfCmdPenalties.push(entry);
+        }
+        continue;
+      }
+
+      if (ch.target === "ffcmd") {
+        appliedFfCmdPenalties.push(toLegacyReducerEntry(ch));
+        continue;
+      }
+
+      if (ch.target !== "ac") continue;
+      if (ch.type === "size") continue; // PF1e CRB p. 199: CMD uses its own Special Size Modifier, never AC size penalty
+
+      const entry = toLegacyReducerEntry(ch);
+      const wasPreEval = Boolean(preEvaluated?.has(ch.uniqueId));
+      const alwaysBoth = cmdAlwaysBoth.has(ch.type) || ch.type === undefined;
+      const isCmdOnly = cmdOnlyTypes.has(ch.type);
+
+      if (wasPreEval || alwaysBoth || isCmdOnly) {
+        appliedCmdPenalties.push(entry);
       }
       else {
-        this.attributes.cmd.total += ch.value;
-        this.attributes.cmd.flatFootedTotal += ch.value;
+        missedCmdPenalties.push(entry);
       }
+
+      if (wasPreEval || alwaysBoth || (!ffDenies && isCmdOnly)) {
+        appliedFfCmdPenalties.push(entry);
+      }
+      else if (!isCmdOnly || ffDenies) {
+        missedFfCmdPenalties.push(entry);
+      }
+    }
+
+    if (missedCmdPenalties.length > 0) {
+      const prevTotal = reduceLegacyChanges(appliedCmdPenalties, {
+        targetPath: "system.attributes.cmd.total",
+      }).total;
+      const nextTotal = reduceLegacyChanges([...appliedCmdPenalties, ...missedCmdPenalties], {
+        targetPath: "system.attributes.cmd.total",
+      }).total;
+      this.attributes.cmd.total += nextTotal - prevTotal;
+    }
+
+    if (missedFfCmdPenalties.length > 0) {
+      const prevFfTotal = reduceLegacyChanges(appliedFfCmdPenalties, {
+        targetPath: "system.attributes.cmd.flatFootedTotal",
+      }).total;
+      const nextFfTotal = reduceLegacyChanges([...appliedFfCmdPenalties, ...missedFfCmdPenalties], {
+        targetPath: "system.attributes.cmd.flatFootedTotal",
+      }).total;
+      this.attributes.cmd.flatFootedTotal += nextFfTotal - prevFfTotal;
     }
   }
 
@@ -1496,6 +1782,11 @@ export class BaseCharacterModel extends BaseActorModel {
    * @returns {object} Update data object
    */
   onRestUpdate(options = {}) {
+    // Bestiary 1 pp. 307, 309: Non-living creatures (Undead and Constructs) do not naturally heal HP on rest.
+    if (this.traits?.living === false || this.traits?.undead || this.traits?.construct) {
+      return {};
+    }
+
     const hp = this.attributes.hp,
       wounds = this.attributes?.wounds,
       vigor = this.attributes?.vigor;
@@ -1591,6 +1882,12 @@ export class BaseCharacterModel extends BaseActorModel {
       this.attributes.maxDexBonus = Math.min(encumbrance.maxDex ?? Infinity, gear.maxDex.total ?? Infinity);
       this.abilities.dex.maxBonus = Math.min(this.abilities.dex.maxBonus, this.attributes.maxDexBonus);
     }
+
+    // Refresh wound threshold level/penalty (without mutating targets) so built-in
+    // `-@attributes.woundThresholds.penalty` MetaChanges evaluate with live penalties during applyChanges().
+    if (this.attributes.hp?.max > 0 && typeof this.parent?.updateWoundThreshold === "function") {
+      this.parent.updateWoundThreshold({ applyTargets: false });
+    }
   }
 
   /**
@@ -1619,23 +1916,35 @@ export class BaseCharacterModel extends BaseActorModel {
 
     this._computeCarryCapacity();
 
-    // Determine load level
-    encumbrance.level = pf1.config.encumbranceLevels.light;
-    if (encumbrance.carriedWeight > encumbrance.levels.medium) {
-      encumbrance.level = pf1.config.encumbranceLevels.heavy;
+    const encLevels = pf1.config.encumbranceLevels;
+    const overloadedLevel = encLevels.overloaded ?? 3;
+
+    // Determine load level (CRB p. 170: > heavy load is overloaded)
+    encumbrance.level = encLevels.light;
+    encumbrance.overloaded = false;
+    if (encumbrance.carriedWeight > encumbrance.levels.heavy) {
+      encumbrance.level = overloadedLevel;
+      encumbrance.overloaded = true;
+    }
+    else if (encumbrance.carriedWeight > encumbrance.levels.medium) {
+      encumbrance.level = encLevels.heavy;
     }
     else if (encumbrance.carriedWeight > encumbrance.levels.light) {
-      encumbrance.level = pf1.config.encumbranceLevels.medium;
+      encumbrance.level = encLevels.medium;
     }
 
     switch (encumbrance.level) {
-      case pf1.config.encumbranceLevels.medium:
+      case encLevels.medium:
         encumbrance.acp = 3;
         encumbrance.maxDex = 3;
         break;
-      case pf1.config.encumbranceLevels.heavy:
+      case encLevels.heavy:
         encumbrance.acp = 6;
         encumbrance.maxDex = 1;
+        break;
+      case overloadedLevel:
+        encumbrance.acp = 6;
+        encumbrance.maxDex = 0;
         break;
       default:
         encumbrance.acp = 0;
@@ -1660,11 +1969,7 @@ export class BaseCharacterModel extends BaseActorModel {
     if (this.attributes.quadruped) carryMultiplier *= pf1.config.encumbranceMultipliers.quadruped[size];
     else carryMultiplier *= pf1.config.encumbranceMultipliers.normal[size];
     const table = pf1.config.encumbranceLoads;
-    let heavy = Math.floor(table[carryStr] * carryMultiplier);
-    if (carryStr >= table.length) {
-      const multiplierCount = (carryStr - (table.length - 1)) / 10;
-      heavy = Math.floor(table.at(-1) * 4 ** multiplierCount * carryMultiplier);
-    }
+    let heavy = computeCarryHeavyLoad(carryStr, carryMultiplier, table);
 
     // Convert to world unit system
     // TODO: Do not pre-convert
@@ -1687,11 +1992,7 @@ export class BaseCharacterModel extends BaseActorModel {
     if (this.attributes.quadruped) carryMultiplier *= pf1.config.encumbranceMultipliers.quadruped[size];
     else carryMultiplier *= pf1.config.encumbranceMultipliers.normal[size];
     const table = pf1.config.encumbranceLoads;
-    let heavy = Math.floor(table[carryStr] * carryMultiplier);
-    if (carryStr >= table.length) {
-      const multiplierCount = (carryStr - (table.length - 1)) / 10;
-      heavy = Math.floor(table.at(-1) * 4 ** multiplierCount * carryMultiplier);
-    }
+    const heavy = computeCarryHeavyLoad(carryStr, carryMultiplier, table);
 
     // Set levels
     const levels = this.attributes.encumbrance.levels;
@@ -1729,6 +2030,18 @@ export class BaseCharacterModel extends BaseActorModel {
 
     // Ability Scores
     for (const a of Object.keys(this.abilities)) {
+      // Ability Drain (CRB p. 555: drain cannot reduce an ability score below 0)
+      const drainChange = new pf1.models.components.MetaChange({
+        formula: `-@abilities.${a}.drain`,
+        target: `~${a}Drain`,
+        type: "untyped",
+        flavor: _loc("PF1.AbilityScore.Drain"),
+        priority: -750,
+      });
+      drainChange.constraints = {
+        min: 0,
+      };
+
       // Base
       changes.push(
         new pf1.models.components.MetaChange({
@@ -1737,17 +2050,10 @@ export class BaseCharacterModel extends BaseActorModel {
           type: "base",
           flavor: pf1.config.bonusTypes.base,
         }),
-        // Ability Drain
+        drainChange,
+        // Ability penalty (uniformly non-positive so it stacks with condition penalties & subtracts under W&V)
         new pf1.models.components.MetaChange({
-          formula: `-@abilities.${a}.drain`,
-          target: `~${a}Drain`,
-          type: "untyped",
-          flavor: _loc("PF1.AbilityScore.Drain"),
-          priority: -750,
-        }),
-        // Ability penalty
-        new pf1.models.components.MetaChange({
-          formula: `@abilities.${a}.userPenalty`,
+          formula: `-@abilities.${a}.userPenalty`,
           target: `${a}Pen`,
           type: "untyped",
           flavor: _loc("PF1.AbilityScore.Penalty"),
@@ -1759,17 +2065,43 @@ export class BaseCharacterModel extends BaseActorModel {
     // Add class data to saving throws
     const useFractional = pf1.settings.fractional;
     for (const [saveId, save] of Object.entries(this.attributes.savingThrows)) {
-      let hasGoodSave = false;
       save.total = save.base ?? 0;
 
-      let totalSave = 0;
-      for (const cls of allClasses) {
-        const base = cls.system.savingThrows[saveId].base;
+      if (useFractional) {
+        // Exact integer-sixth fractional save accumulation (Pathfinder Unchained p. 96)
+        const { baseTotal, hasGoodSave } = computeExactFractionalSaveTotal(allClasses, saveId);
+        changes.push(
+          new pf1.models.components.MetaChange({
+            formula: baseTotal,
+            target: saveId,
+            type: "untypedPerm",
+            flavor: _loc("PF1.ModifierType.base"),
+            builtIn: true,
+          }),
+        );
 
-        if (useFractional) {
-          if (cls.system.savingThrows[saveId].good === true) hasGoodSave = true;
+        // Fractional bonus +2 when at least one class with hitDice > 0 has a good save
+        if (hasGoodSave) {
+          const goodSaveFormula = pf1.config.classFractionalSavingThrowFormulas.goodSaveBonus;
+          const total = RollPF.safeRollSync(goodSaveFormula).total;
+          changes.push(
+            new pf1.models.components.MetaChange({
+              formula: total,
+              target: saveId,
+              type: "untypedPerm",
+              flavor: _loc("PF1.SavingThrow.GoodBonus"),
+              builtIn: true,
+            }),
+          );
         }
-        else {
+      }
+      else {
+        for (const cls of allClasses) {
+          const saveEntry = cls.system.savingThrows[saveId];
+          const hasExplicitHd = cls.system.hitDice !== undefined || cls.system.level !== undefined;
+          const clsHd = cls.system.hitDice ?? cls.system.level ?? 0;
+          const base = (hasExplicitHd && !(clsHd > 0) && saveEntry.value !== "custom") ? 0 : saveEntry.base;
+
           // Add per class change
           changes.push(
             new pf1.models.components.MetaChange({
@@ -1781,32 +2113,44 @@ export class BaseCharacterModel extends BaseActorModel {
             }),
           );
         }
-        totalSave += base;
+      }
+    }
+
+    // Construct size bonus HP (Bestiary 1 p. 307: Sm +10, Med +20, Lg +30, Huge +40, Grg +60, Col +80)
+    // Skip if an active embedded item (such as the Construct racial-HD class) already provides size-based Construct mhp.
+    if (this.traits?.construct) {
+      let hasBakedConstructSizeHp = false;
+      if (this.parent?.items) {
+        for (const item of this.parent.items) {
+          if (item.isActive === false) continue;
+          const itemChanges = item.changes ?? item.system?.changes;
+          if (!itemChanges) continue;
+          const changeList = typeof itemChanges[Symbol.iterator] === "function"
+            ? itemChanges
+            : Object.values(itemChanges);
+          const isConstructRacialClass = item.type === "class"
+            && item.subType === "racial"
+            && String(item.system?.tag ?? "").trim().toLowerCase() === "construct";
+          for (const ch of changeList) {
+            if (ch?.target !== "mhp") continue;
+            const formulaStr = String(ch.formula ?? "");
+            if (isConstructRacialClass || formulaStr.includes("@size")) {
+              hasBakedConstructSizeHp = true;
+              break;
+            }
+          }
+          if (hasBakedConstructSizeHp) break;
+        }
       }
 
-      if (useFractional) {
-        // Add shared change with fractional
+      if (!hasBakedConstructSizeHp) {
         changes.push(
           new pf1.models.components.MetaChange({
-            formula: Math.floor(totalSave),
-            target: saveId,
+            formula: "max(0, @size - 2) * 10 + max(0, @size - 6) * 10",
+            operator: "add",
+            target: "mhp",
             type: "untypedPerm",
-            flavor: _loc("PF1.ModifierType.base"),
-            builtIn: true,
-          }),
-        );
-      }
-
-      // Fractional bonus +2 when one class has good save
-      if (useFractional && hasGoodSave) {
-        const goodSaveFormula = pf1.config.classFractionalSavingThrowFormulas.goodSaveBonus;
-        const total = RollPF.safeRollSync(goodSaveFormula).total;
-        changes.push(
-          new pf1.models.components.MetaChange({
-            formula: total,
-            target: saveId,
-            type: "untypedPerm",
-            flavor: _loc("PF1.SavingThrow.GoodBonus"),
+            flavor: pf1.config.creatureTypes?.construct ?? _loc("PF1.CreatureTypes.construct"),
             builtIn: true,
           }),
         );
@@ -2239,13 +2583,14 @@ export class BaseCharacterModel extends BaseActorModel {
         flavor: _loc("PF1.NegativeLevels"),
         builtIn: true,
       }),
-      // Wound Threshold to all skills
-      // BUG: This does nothing since the penalty is calculated independent of the change system
+      // Wound Threshold to all skills (runs after mhp changes once woundThresholds.penalty is refreshed)
       new pf1.models.components.MetaChange({
+        _id: "_woundThresholdSkills",
         formula: "-@attributes.woundThresholds.penalty",
         operator: "add",
         target: "skills",
         type: "untyped",
+        priority: -800,
         flavor: _loc("PF1.WoundThreshold"),
         builtIn: true,
       }),
@@ -2303,7 +2648,7 @@ export class BaseCharacterModel extends BaseActorModel {
       changes.push(ch);
     }
 
-    // Negative level to hit points and init
+    // Negative level to hit points and init (CRB pp. 178, 562)
     if (this.attributes.energyDrain > 0) {
       changes.push(
         new pf1.models.components.MetaChange({
@@ -2321,6 +2666,15 @@ export class BaseCharacterModel extends BaseActorModel {
           target: "vigor",
           type: "untyped",
           priority: -750,
+          flavor: _loc("PF1.NegativeLevels"),
+          builtIn: true,
+        }),
+        new pf1.models.components.MetaChange({
+          formula: "-@attributes.energyDrain",
+          operator: "add",
+          target: "init",
+          type: "untyped",
+          priority: -100,
           flavor: _loc("PF1.NegativeLevels"),
           builtIn: true,
         }),
@@ -2502,17 +2856,6 @@ export class BaseCharacterModel extends BaseActorModel {
 
   /** @inheritDoc */
   _preparePostChanges() {
-    const profiles = this.parent.itemTypes.spellcasting;
-    if (profiles.length) {
-      const rollData = this.parent.getRollData({ refresh: true });
-
-      // Set spellcasting info
-      for (const profile of profiles) {
-        const _rollData = { ...rollData }; // Shallow top-level copy to remove need for clean-up.
-        profile.system.finalizeData(_rollData);
-      }
-    }
-
     this._prepareNaturalReach();
 
     /** @type {pf1.documents.ActorPF["changeFlags"]} */
@@ -2526,21 +2869,53 @@ export class BaseCharacterModel extends BaseActorModel {
       }
     }
 
-    // Round health
+    // Round health and enforce minimum 1 HP per Hit Die before negative-level penalties (CRB p. 12)
     /** @type {pf1.applications.settings.HealthConfigModel} */
     const healthConfig = game.settings.get(PF1CONST.SYSTEM_ID, "healthConfig");
     const round = { up: Math.ceil, nearest: Math.round, down: Math.floor }[healthConfig.rounding];
     for (const k of ["hp", "vigor"]) {
       this.attributes[k].max = round(this.attributes[k].max);
     }
+    const hdTotal = Math.max(0, this.attributes.hd?.total ?? 0);
+    if (hdTotal > 0) {
+      const energyDrainPenalty = Math.max(0, this.attributes.energyDrain || 0) * 5;
+      const hpBeforeDrain = this.attributes.hp.max + energyDrainPenalty;
+      if (hpBeforeDrain < hdTotal) {
+        this.attributes.hp.max = Math.max(hdTotal, hpBeforeDrain) - energyDrainPenalty;
+      }
+    }
 
-    // Shared attack total
-    // TODO: Move this info into the change system
-    const totalAtk = this.attributes.bab.total - this.attributes.acp.attackPenalty - this.attributes.energyDrain;
-    this.attributes.attack.shared = totalAtk;
+    // Reconcile shared attack base delta without overwriting additional `~attackCore` changes
+    const expectedSharedBase = this.attributes.bab.total - this.attributes.acp.attackPenalty - this.attributes.energyDrain;
+    let builtInSharedSum = 0;
+    if (this.parent?.changes) {
+      for (const ch of this.parent.changes) {
+        if (
+          ch.target === "~attackCore"
+          && ch.builtIn === true
+          && ch.operator === "add"
+          && typeof ch.value === "number"
+          && Number.isFinite(ch.value)
+        ) {
+          builtInSharedSum += ch.value;
+        }
+      }
+    }
+    this.attributes.attack.shared = (this.attributes.attack.shared ?? 0) + (expectedSharedBase - builtInSharedSum);
 
-    // Update wound threshold
+    // Update wound threshold BEFORE finalizing spellcasting so CL and derived totals see live penalties
     this.parent.updateWoundThreshold();
+
+    const profiles = this.parent.itemTypes.spellcasting;
+    if (profiles.length) {
+      const rollData = this.parent.getRollData({ refresh: true });
+
+      // Set spellcasting info
+      for (const profile of profiles) {
+        const _rollData = { ...rollData }; // Shallow top-level copy to remove need for clean-up.
+        profile.system.finalizeData(_rollData);
+      }
+    }
 
     // Propagate evaluated negative AC penalties to CMD & FF-CMD (RE-006)
     this._propagateAcPenaltiesToCmd();
@@ -2555,9 +2930,11 @@ export class BaseCharacterModel extends BaseActorModel {
       let acAblMod = this.abilities[acAbl]?.mod ?? 0;
       let acTouchAblMod = this.abilities[acTouchAbl]?.mod ?? 0;
       let cmdDexAblMod = this.abilities[cmdDexAbl]?.mod ?? 0;
-      const effLoseDex = typeof this.parent?.getEffectiveLoseDexToAC === "function"
+      const overloadedLevel = pf1.config.encumbranceLevels?.overloaded ?? 3;
+      const isOverloaded = (this.attributes.encumbrance?.level ?? 0) >= overloadedLevel;
+      const effLoseDex = (typeof this.parent?.getEffectiveLoseDexToAC === "function"
         ? this.parent.getEffectiveLoseDexToAC()
-        : chFlags.has("loseDexToAC");
+        : chFlags.has("loseDexToAC")) || isOverloaded;
       const ffLoseDex = typeof this.parent?.getFlatFootedDeniesDex === "function"
         ? this.parent.getFlatFootedDeniesDex()
         : true;
@@ -2572,20 +2949,101 @@ export class BaseCharacterModel extends BaseActorModel {
       if (effLoseDex) {
         acAblMod = Math.min(acAblMod, 0);
         acTouchAblMod = Math.min(acTouchAblMod, 0);
-        // RE-015: losing Dex to AC also clamps positive Dex and strips positive Dodge bonuses on CMD
+        // RE-015: losing Dex to AC also clamps positive Dex and strips positive Dodge/Haste bonuses on CMD/AC in reducer order
         cmdDexAblMod = Math.min(cmdDexAblMod, 0);
 
         if (this.parent?.changes) {
+          const cmdAlwaysBoth = new Set([
+            "deflection",
+            "circumstance",
+            "insight",
+            "luck",
+            "morale",
+            "profane",
+            "sacred",
+            "penalty",
+          ]);
+          const cmdApplied = [];
+          const acApplied = [];
+          const tacApplied = [];
+          let hasCmdDodgeOrHaste = false;
+          let hasAcHaste = false;
+          let hasTacHaste = false;
+
           for (const ch of this.parent.changes) {
-            if (
-              ch.target === "cmd"
-              && ch.operator === "add"
-              && ch.type === "dodge"
-              && typeof ch.value === "number"
-              && ch.value > 0
-            ) {
-              this.attributes.cmd.total -= ch.value;
+            if (ch.isActive === false || ch.operator !== "add") continue;
+            if (typeof ch.value !== "number" || !Number.isFinite(ch.value)) continue;
+
+            const entry = toLegacyReducerEntry(ch);
+            switch (ch.target) {
+              case "cmd":
+                cmdApplied.push(entry);
+                if ((ch.type === "dodge" || ch.type === "haste") && ch.value > 0) {
+                  hasCmdDodgeOrHaste = true;
+                }
+                break;
+              case "ac":
+                // Positive dodge targeting `ac` was already skipped during applyChanges() by change.mjs when dexDenied.
+                if (!(ch.type === "dodge" && ch.value > 0)) {
+                  acApplied.push(entry);
+                  tacApplied.push(entry);
+                  if (ch.type === "haste" && ch.value > 0) {
+                    hasAcHaste = true;
+                    hasTacHaste = true;
+                    hasCmdDodgeOrHaste = true;
+                  }
+                  if (
+                    ch.type !== "size"
+                    && (cmdAlwaysBoth.has(ch.type) || ch.type === undefined || ch.type === "haste" || ch.type === "dodge")
+                  ) {
+                    cmdApplied.push(entry);
+                  }
+                }
+                break;
+              case "tac":
+                if (!(ch.type === "dodge" && ch.value > 0)) {
+                  tacApplied.push(entry);
+                  if (ch.type === "haste" && ch.value > 0) hasTacHaste = true;
+                }
+                break;
             }
+          }
+
+          if (hasCmdDodgeOrHaste) {
+            const beforeCmd = reduceLegacyChanges(cmdApplied, {
+              targetPath: "system.attributes.cmd.total",
+            }).total;
+            const afterCmd = reduceLegacyChanges(
+              cmdApplied.filter((e) => !((e.type === "dodge" || e.type === "haste") && e.value > 0)),
+              { targetPath: "system.attributes.cmd.total" },
+            ).total;
+            this.attributes.cmd.total += afterCmd - beforeCmd;
+          }
+
+          if (hasAcHaste) {
+            const beforeAc = reduceLegacyChanges(acApplied, {
+              targetPath: "system.attributes.ac.normal.total",
+            }).total;
+            const afterAc = reduceLegacyChanges(
+              acApplied.filter((e) => !(e.type === "haste" && e.value > 0)),
+              { targetPath: "system.attributes.ac.normal.total" },
+            ).total;
+            const acHasteDelta = afterAc - beforeAc;
+            this.attributes.ac.normal.total += acHasteDelta;
+            if (!ffLoseDex) {
+              this.attributes.ac.flatFooted.total += acHasteDelta;
+            }
+          }
+
+          if (hasTacHaste) {
+            const beforeTac = reduceLegacyChanges(tacApplied, {
+              targetPath: "system.attributes.ac.touch.total",
+            }).total;
+            const afterTac = reduceLegacyChanges(
+              tacApplied.filter((e) => !(e.type === "haste" && e.value > 0)),
+              { targetPath: "system.attributes.ac.touch.total" },
+            ).total;
+            this.attributes.ac.touch.total += afterTac - beforeTac;
           }
         }
       }
@@ -2617,8 +3075,17 @@ export class BaseCharacterModel extends BaseActorModel {
     encumbrance.slowed = false;
 
     const encLevel = encumbrance.level;
-    if (encLevel > 0) {
-      const encLevels = pf1.config.encumbranceLevels;
+    const encLevels = pf1.config.encumbranceLevels;
+    const overloadedLevel = encLevels?.overloaded ?? 3;
+    const isOverloaded = encLevel >= overloadedLevel;
+    encumbrance.overloaded = isOverloaded;
+
+    if (isOverloaded) {
+      // CRB p. 170: Overloaded (> heavy load) cannot be bypassed by heavy-load speed exemptions
+      encumbrance.slowed = true;
+      encumbrance.heavyLoad = true;
+    }
+    else if (encLevel > 0) {
       if (encLevel >= encLevels.heavy) {
         if (!chFlags.has("noHeavyEncumbrance")) {
           encumbrance.slowed = true;
@@ -2653,7 +3120,13 @@ export class BaseCharacterModel extends BaseActorModel {
       // TODO: Somehow make this ignore additional set operators
       move.unhindered = speed; // @since PF1 v10
 
-      if (encumbrance.slowed && speed > 0) {
+      if (isOverloaded && speed > 0) {
+        // CRB p. 170: Carrying > heavy load (up to 2x heavy = carry) restricts movement to 5 ft full-round stagger;
+        // exceeding 2x heavy prevents moving with the load (0 ft).
+        const maxCarry = encumbrance.levels?.carry ?? ((encumbrance.levels?.heavy ?? 0) * 2);
+        move.total = encumbrance.carriedWeight > maxCarry ? 0 : Math.min(speed, 5);
+      }
+      else if (encumbrance.slowed && speed > 0) {
         move.total = pf1.documents.ActorPF.getReducedMovementSpeed(speed);
       }
     }
@@ -2803,9 +3276,29 @@ export class BaseCharacterModel extends BaseActorModel {
   _prepareChangeFlags() {
     super._prepareChangeFlags();
 
+    // Detect undead/construct creature types before evaluating noAblScore and HP/Fort ability defaults
+    this._prepareCreatureTypeTraits();
+
     const flags = this.parent.changeFlags;
 
-    if (this.traits.ci.total.has("moraleEffects")) flags.add("immuneToMorale");
+    if (this.traits.ci?.total?.has?.("moraleEffects")) flags.add("immuneToMorale");
+
+    // Bestiary 1 pp. 307, 309: Undead and Constructs have no Constitution score (Con —).
+    if (this.traits.undead || this.traits.construct) {
+      flags.add("noAblScore.con");
+    }
+
+    // Bestiary 1 p. 309 / 316: Undead default HP and Fortitude save ability to Charisma unless explicitly overridden.
+    if (this.traits.undead) {
+      const explicitHpAbl = this._source?.attributes?.hpAbility;
+      if ((explicitHpAbl === undefined || explicitHpAbl === null) && this.attributes.hpAbility === "con") {
+        this.attributes.hpAbility = "cha";
+      }
+      const fortSave = this.attributes.savingThrows?.fort;
+      if (fortSave && (fortSave.ability === "con" || fortSave.ability === undefined || fortSave.ability === null)) {
+        fortSave.ability = "cha";
+      }
+    }
 
     for (const [ablKey, abl] of Object.entries(this.abilities)) {
       const key = `noAblScore.${ablKey}`;
@@ -2895,7 +3388,7 @@ export class BaseCharacterModel extends BaseActorModel {
     // parts.push(...changeParts);
 
     // HACK: To deal with above
-    const baseBab = Math.floor(actor.itemTypes.class.reduce((total, cls) => total + cls.system.babBase, 0));
+    const baseBab = computeExactFractionalBabTotal(actor.itemTypes.class, Boolean(pf1.settings?.fractional));
     const simplifiedBabFormula = pf1.utils.formula.simplify([baseBab, ...changeParts].join(" + "));
     parts.push(pf1.utils.formula.combineFlavor(simplifiedBabFormula, _loc("PF1.BAB.Abbr")));
 
@@ -3038,6 +3531,12 @@ export class BaseCharacterModel extends BaseActorModel {
       // TODO: Ability modifier should be restored so these can be set to correctly modify the roll
       // parts.push(`${value}[${name}]`);
       genericNotes.push({ text: `${value} ${name}` });
+    }
+
+    // Add non-proficient armor check penalty to Strength/Dexterity ability checks (CRB p. 150)
+    if (pf1.config.acpAbilityScores.has(abilityId) && this.attributes.acp?.attackPenalty > 0) {
+      const acpLabel = _loc("PF1.ACP.Label");
+      parts.push(`-@attributes.acp.attackPenalty[${acpLabel}]`);
     }
 
     // Add negative levels
@@ -4360,12 +4859,16 @@ export class BaseCharacterModel extends BaseActorModel {
 
     const addMaxDex = () => {
       let encMaxDex = null;
+      const overloadedLevel = pf1.config.encumbranceLevels.overloaded ?? 3;
       switch (this.attributes.encumbrance.level) {
         case pf1.config.encumbranceLevels.medium:
           encMaxDex = 3;
           break;
         case pf1.config.encumbranceLevels.heavy:
           encMaxDex = 1;
+          break;
+        case overloadedLevel:
+          encMaxDex = 0;
           break;
       }
 
@@ -4514,11 +5017,13 @@ export class BaseCharacterModel extends BaseActorModel {
       case "system.attributes.acp.skill": {
         // Add encumbrance source details
         let encACPPenalty = null;
+        const overloadedLevel = pf1.config.encumbranceLevels.overloaded ?? 3;
         switch (this.attributes.encumbrance.level) {
           case pf1.config.encumbranceLevels.medium:
             encACPPenalty = 3;
             break;
           case pf1.config.encumbranceLevels.heavy:
+          case overloadedLevel:
             encACPPenalty = 6;
             break;
         }

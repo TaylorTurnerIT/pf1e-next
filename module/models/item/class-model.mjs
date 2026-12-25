@@ -336,13 +336,19 @@ export class ClassModel extends BaseItemModel {
       if (saveType === "custom") {
         formula = saveData.custom || "0";
       }
-      else {
+      else if (this.hitDice > 0) {
         formula = saveFormulas[classType][saveType];
+      }
+      else {
+        // PF1e RAW: A 0-HD / 0-level class grants +0 base save and does not grant the +2 good-save bonus.
+        formula = "0";
       }
       if (formula == null) formula = "0";
       const total = RollPF.safeRollSync(formula, { level: this.level, hitDice: this.hitDice }).total;
       saveData.base = total;
-      if (useFractional) saveData.good = saveFormulas[classType].goodSave === true && saveType === "high";
+      if (useFractional) {
+        saveData.good = this.hitDice > 0 && saveFormulas[classType].goodSave === true && saveType === "high";
+      }
     }
 
     // Prepare BAB
@@ -352,8 +358,11 @@ export class ClassModel extends BaseItemModel {
     if (this.bab === "custom") {
       formula = this.babFormula;
     }
-    else {
+    else if (this.hitDice > 0) {
       formula = babFormulas[this.bab];
+    }
+    else {
+      formula = "0";
     }
     if (formula?.length) {
       this.babBase = RollPF.safeRollSync(formula, { level: this.level, hitDice: this.hitDice }).total;

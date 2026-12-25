@@ -1024,6 +1024,7 @@ export const encumbranceLevels = /** @type {const} */ ({
   light: 0,
   medium: 1,
   heavy: 2,
+  overloaded: 3,
 });
 
 /**
