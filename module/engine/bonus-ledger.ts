@@ -55,19 +55,19 @@ const TOUCH_AC_EXCLUDED_TYPES: ReadonlySet<PF1BonusType> = new Set<PF1BonusType>
   "naturalArmorEnhancement",
 ]);
 
-/** AC bonus types that apply to CMD when projecting AC modifiers to CMD (CRB p. 199). */
+/**
+ * Strict CRB p. 199 positive AC bonus types that project to CMD:
+ * circumstance, deflection, dodge, insight, luck, morale, profane, and sacred.
+ */
 const CMD_APPLICABLE_AC_TYPES: ReadonlySet<PF1BonusType> = new Set<PF1BonusType>([
-  "dodge",
+  "circumstance",
   "deflection",
+  "dodge",
   "insight",
   "luck",
   "morale",
   "profane",
   "sacred",
-  "circumstance",
-  "racial",
-  "untyped",
-  "penalty",
 ]);
 
 const BONUS_TYPE_ALIASES: Readonly<Record<string, PF1BonusType>> = Object.freeze({
@@ -162,6 +162,14 @@ const TARGET_ALIASES: Readonly<Record<string, string>> = Object.freeze({
   initiative: "init",
   cmb: "cmb",
   cmd: "cmd",
+  "cmd-ff": "cmd-ff",
+  cmd_ff: "cmd-ff",
+  cmdff: "cmd-ff",
+  "cmd-flat-footed": "cmd-ff",
+  "cmd:ff": "cmd-ff",
+  "cmd:flat-footed": "cmd-ff",
+  flatfootedcmd: "cmd-ff",
+  flat_footed_cmd: "cmd-ff",
   cl: "cl",
   "caster-level": "cl",
   caster_level: "cl",
@@ -172,6 +180,7 @@ const DEFAULT_REPLACED_ABILITY_BY_TARGET: Readonly<Record<string, AbilityKey>> =
   touch: "dex",
   flatFooted: "dex",
   cmd: "dex",
+  "cmd-ff": "dex",
   init: "dex",
   ref: "dex",
   ranged: "dex",
@@ -353,6 +362,8 @@ export function expandProjectedTargets(target: string): readonly string[] {
       return ["attack", "melee", "ranged"];
     case "ac":
       return ["ac", "touch", "flatFooted"];
+    case "cmd":
+      return ["cmd", "cmd-ff"];
     default:
       return [norm];
   }
@@ -620,11 +631,24 @@ function entryAppliesToTarget(
   if (projected.includes(resolvedTarget)) {
     return true;
   }
-  if (options.projectAcToCmd && resolvedTarget === "cmd" && entry.originalTarget === "ac") {
+  if (
+    options.projectAcToCmd &&
+    (resolvedTarget === "cmd" || resolvedTarget === "cmd-ff") &&
+    entry.originalTarget === "ac"
+  ) {
+    // PF1e CRB p. 199: CMD uses its own Special Size Modifier (opposite sign of AC size mod),
+    // never AC size bonuses or AC size penalties.
+    if (entry.bonusType === "size") {
+      return false;
+    }
     if (entry.effectiveValue < 0 || entry.bonusType === "penalty") {
       return true;
     }
-    return CMD_APPLICABLE_AC_TYPES.has(entry.bonusType);
+    if (CMD_APPLICABLE_AC_TYPES.has(entry.bonusType)) {
+      return true;
+    }
+    // Base Dexterity modifier to AC projects to CMD (and is stripped on cmd-ff / deny-Dex below).
+    return entry.bonusType === "untyped" && entry.abilitySource === "dex";
   }
   return false;
 }

@@ -105,15 +105,29 @@ export function computeShadowDC(input: {
   readonly dcOverride?: number;
 }): number {
   if (input.dcOverride !== undefined) {
+    if (!Number.isFinite(input.dcOverride)) {
+      throw new RangeError(`dcOverride must be finite, got ${input.dcOverride}`);
+    }
     return Math.trunc(input.dcOverride);
+  }
+  if (!Number.isFinite(input.casterStatMod)) {
+    throw new RangeError(`casterStatMod must be finite, got ${input.casterStatMod}`);
+  }
+  const spellFocusBonus = input.spellFocusBonus ?? 0;
+  if (!Number.isFinite(spellFocusBonus)) {
+    throw new RangeError(`spellFocusBonus must be finite, got ${spellFocusBonus}`);
+  }
+  const extraDcBonus = input.extraDcBonus ?? 0;
+  if (!Number.isFinite(extraDcBonus)) {
+    throw new RangeError(`extraDcBonus must be finite, got ${extraDcBonus}`);
   }
   const spec = getShadowSpell(input.spellKey);
   return (
     10 +
     spec.spellLevel +
     Math.trunc(input.casterStatMod) +
-    Math.trunc(input.spellFocusBonus ?? 0) +
-    Math.trunc(input.extraDcBonus ?? 0)
+    Math.trunc(spellFocusBonus) +
+    Math.trunc(extraDcBonus)
   );
 }
 
@@ -153,7 +167,18 @@ export function effectiveShadowSlotLevel(input: {
   readonly chargesRemaining?: number;
 }): number {
   const spec = getShadowSpell(input.spellKey);
+  const rawReducer = input.metamagicReducer ?? 0;
+  if (!Number.isFinite(rawReducer) || rawReducer < 0) {
+    throw new RangeError(`metamagicReducer must be finite and nonnegative, got ${rawReducer}`);
+  }
+  const rawExtra = input.extraMetamagicAdjustment ?? 0;
+  if (!Number.isFinite(rawExtra) || rawExtra < 0) {
+    throw new RangeError(`extraMetamagicAdjustment must be finite and nonnegative, got ${rawExtra}`);
+  }
   const rawCharges = input.metamagicRodCharges ?? input.chargesRemaining;
+  if (rawCharges !== undefined && !Number.isFinite(rawCharges)) {
+    throw new RangeError(`metamagicRodCharges must be finite, got ${rawCharges}`);
+  }
   const hasCharges = rawCharges === undefined ? true : Math.trunc(rawCharges) > 0;
   const tierMaxLevel =
     input.metamagicRodTier !== undefined && input.metamagicRodTier !== null
@@ -161,12 +186,16 @@ export function effectiveShadowSlotLevel(input: {
       : 9;
   const rodApplies = Boolean(input.metamagicRod) && hasCharges && spec.spellLevel <= tierMaxLevel;
   const solidAdj = input.solidShadows && !rodApplies ? 1 : 0;
-  const extraAdj = Math.max(0, Math.trunc(input.extraMetamagicAdjustment ?? 0));
+  const extraAdj = Math.trunc(rawExtra);
   const totalRaw = solidAdj + extraAdj;
   if (totalRaw <= 0) {
     return spec.spellLevel;
   }
-  const adj = Math.max(0, totalRaw - Math.max(0, Math.trunc(input.metamagicReducer ?? 0)));
+  // PF1e Round-10 (R10-07 #4): Wayang Spellhunter caps at <= 3rd-level spells (DEP p. 29);
+  // 4th-9th level Shadow spells permit at most -1 from Magical Lineage.
+  const maxTraitReducer = spec.spellLevel <= 3 ? 2 : 1;
+  const effReducer = Math.min(Math.trunc(rawReducer), maxTraitReducer);
+  const adj = Math.max(0, totalRaw - effReducer);
   return spec.spellLevel + adj;
 }
 
@@ -258,8 +287,29 @@ export function evaluateShadowCast(input: ShadowCastInput): ShadowCastResult {
   const spellFocusBonus = input.spellFocusBonus ?? 0;
   const extraDcBonus = input.extraDcBonus ?? 0;
   const v = input.baseValue ?? 1.0;
-  const pSecFail = clampNumber(input.secondarySaveFailProb ?? 1.0, 0.0, 1.0);
-  const secPart = clampNumber(input.secondaryPartialMult ?? 0.5, 0.0, 1.0);
+  if (!Number.isFinite(v) || v < 0.0) {
+    throw new RangeError(`baseValue must be finite and nonnegative, got ${v}`);
+  }
+  if (!Number.isFinite(input.targetWillMod)) {
+    throw new RangeError(`targetWillMod must be finite, got ${input.targetWillMod}`);
+  }
+  const rawReducer = input.metamagicReducer ?? 0;
+  if (!Number.isFinite(rawReducer) || rawReducer < 0) {
+    throw new RangeError(`metamagicReducer must be finite and nonnegative, got ${rawReducer}`);
+  }
+  if (input.mimickedSpellLevel !== undefined && !Number.isFinite(input.mimickedSpellLevel)) {
+    throw new RangeError(`mimickedSpellLevel must be finite, got ${input.mimickedSpellLevel}`);
+  }
+  const rawSecFail = input.secondarySaveFailProb ?? 1.0;
+  const rawSecPart = input.secondaryPartialMult ?? 0.5;
+  if (!Number.isFinite(rawSecFail)) {
+    throw new RangeError(`secondarySaveFailProb must be finite, got ${rawSecFail}`);
+  }
+  if (!Number.isFinite(rawSecPart)) {
+    throw new RangeError(`secondaryPartialMult must be finite, got ${rawSecPart}`);
+  }
+  const pSecFail = clampNumber(rawSecFail, 0.0, 1.0);
+  const secPart = clampNumber(rawSecPart, 0.0, 1.0);
 
   const dc = computeShadowDC({
     spellKey: input.spellKey,
@@ -270,7 +320,11 @@ export function evaluateShadowCast(input: ShadowCastInput): ShadowCastResult {
   });
   const pDisbelieve = disbeliefProbability(dc, input.targetWillMod);
   const r = effectiveRealityFraction(input.spellKey, solidShadows);
-  const reducer = Math.max(0, Math.trunc(input.metamagicReducer ?? 0));
+  const reducer = Math.trunc(rawReducer);
+  const rawCharges = input.metamagicRodCharges ?? input.chargesRemaining;
+  if (rawCharges !== undefined && !Number.isFinite(rawCharges)) {
+    throw new RangeError(`metamagicRodCharges must be finite, got ${rawCharges}`);
+  }
   const slotLvl = effectiveShadowSlotLevel({
     spellKey: input.spellKey,
     solidShadows,
@@ -282,16 +336,31 @@ export function evaluateShadowCast(input: ShadowCastInput): ShadowCastResult {
     ...(input.chargesRemaining !== undefined ? { chargesRemaining: input.chargesRemaining } : {}),
   });
 
-  const reducerExceeded = reducer > 1;
+  const maxTraitReducer = spec.spellLevel <= 3 ? 2 : 1;
+  const reducerExceeded = reducer > maxTraitReducer;
   let legal = true;
   let blockedReason: string | null = null;
+  if (reducerExceeded) {
+    legal = false;
+    blockedReason = `metamagic_reducer_${reducer}_exceeds_max_trait_cap_${maxTraitReducer}`;
+  }
+  if (solidShadows && Boolean(input.metamagicRod)) {
+    const hasCharges = rawCharges === undefined ? true : Math.trunc(rawCharges) > 0;
+    const tierMaxLevel =
+      input.metamagicRodTier !== undefined && input.metamagicRodTier !== null
+        ? (SHADOW_ROD_MAX_SPELL_LEVEL[input.metamagicRodTier] ?? 0)
+        : 9;
+    if (!hasCharges) {
+      legal = false;
+      blockedReason = `metamagic_rod_charges_${Math.trunc(rawCharges ?? 0)}_exhausted`;
+    } else if (spec.spellLevel > tierMaxLevel) {
+      legal = false;
+      blockedReason = `metamagic_rod_tier_${String(input.metamagicRodTier)}_max_level_${tierMaxLevel}_below_${spec.spellLevel}`;
+    }
+  }
   if (slotLvl > 9) {
     legal = false;
     blockedReason = `effective_slot_level_${slotLvl}_exceeds_9_requires_reducer_or_rod`;
-  }
-  if (reducerExceeded) {
-    legal = false;
-    blockedReason = `metamagic_reducer_${reducer}_exceeds_max_trait_cap_1`;
   }
   if (
     input.mimickedSpellLevel !== undefined &&
@@ -310,7 +379,9 @@ export function evaluateShadowCast(input: ShadowCastInput): ShadowCastResult {
   let cvarTail10Pct: number;
   let outcomes: Array<readonly [number, number]>;
 
-  if (reducerExceeded || (input.mimickedSpellLevel !== undefined && !legal)) {
+  // Any illegal shadow cast (slotLvl > 9, reducerExceeded, invalid/depleted rod, or mimicked level cap)
+  // produces strictly 0 EV and 0 disbelieved floor (matching engine/shadow_magic.py Round-10 hardening).
+  if (!legal) {
     expectedMult = 0.0;
     expectedValue = 0.0;
     variance = 0.0;
@@ -424,15 +495,24 @@ export function evaluateShadowToolbox(input: ShadowToolboxInput): ShadowToolboxR
   let pSingleRef: number;
 
   if (input.perToolProbs !== undefined) {
+    for (const p of input.perToolProbs) {
+      if (!Number.isFinite(p)) {
+        throw new RangeError(`perToolProbs entries must be finite, got ${p}`);
+      }
+    }
     probs = input.perToolProbs.map((p) => clampNumber(p, 0.0, 1.0));
     kEff = probs.length;
     pSingleRef = probs.length > 0 ? Math.max(...probs) : 0.0;
   } else {
     const kTools = input.kTools ?? 6;
-    if (kTools < 1) {
-      throw new Error(`kTools must be >= 1, got ${kTools}`);
+    if (!Number.isFinite(kTools) || !Number.isInteger(kTools) || kTools < 1) {
+      throw new RangeError(`kTools must be a finite integer >= 1, got ${kTools}`);
     }
-    const pS = clampNumber(input.pSingle ?? 0.12, 0.0, 1.0);
+    const rawPSingle = input.pSingle ?? 0.12;
+    if (!Number.isFinite(rawPSingle)) {
+      throw new RangeError(`pSingle must be finite, got ${rawPSingle}`);
+    }
+    const pS = clampNumber(rawPSingle, 0.0, 1.0);
     probs = Array.from({ length: kTools }, () => pS);
     kEff = kTools;
     pSingleRef = pS;

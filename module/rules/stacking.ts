@@ -10,6 +10,7 @@
 
 import {
   isAbilityTarget,
+  normalizeBonusType,
   resolveBonusLedger,
   type BonusLedgerEntry,
 } from "../engine/bonus-ledger";
@@ -98,8 +99,15 @@ export function projectTargetSelectors(
   entry: LedgerModifierEntry,
   options: StackingLedgerOptions = {},
 ): LedgerModifierEntry[] {
-  const { target, value, bonusType } = entry;
+  const { target, value } = entry;
+  // Normalize bonusType aliases (e.g. "naturalarmorenhancement", "natural_armor") BEFORE
+  // Touch AC exclusion and CMD AC projection checks (CRB pp. 179, 199).
+  const bonusType = normalizeBonusType(entry.bonusType);
+  const normalizedEntry = bonusType === entry.bonusType ? entry : { ...entry, bonusType };
   const isPenalty = value < 0 || bonusType === "penalty";
+  // PF1e CRB p. 199: CMD applies its own Special Size Modifier (opposite sign of AC size mod),
+  // so negative `size` AC modifiers must never project into CMD or FF-CMD.
+  const isAcPenaltyForCmd = isPenalty && bonusType !== "size";
   const hasUD = Boolean(options.hasUncannyDodge);
   const denyDex = options.denyDexCauses !== undefined
     ? effectiveDenyDex(options.denyDexCauses, hasUD)
@@ -110,82 +118,82 @@ export function projectTargetSelectors(
 
   if (target === "all-saves") {
     return [
-      { ...entry, target: "fort" },
-      { ...entry, target: "ref" },
-      { ...entry, target: "will" },
+      { ...normalizedEntry, target: "fort" },
+      { ...normalizedEntry, target: "ref" },
+      { ...normalizedEntry, target: "will" },
     ];
   }
 
   if (target === "ac") {
     const projected: LedgerModifierEntry[] = [];
     const isPositiveDodge = !isPenalty && bonusType === "dodge";
-    const isPositiveDexOrDodge = isPositiveDodge || (!isPenalty && entry.abilitySource === "dex");
+    const isPositiveDexOrDodge = isPositiveDodge || (!isPenalty && normalizedEntry.abilitySource === "dex");
 
     // ac-normal (positive dodge & Dex stripped iff effectiveDenyDex)
     if (!(denyDex && isPositiveDexOrDodge)) {
-      projected.push({ ...entry, target: "ac-normal" });
+      projected.push({ ...normalizedEntry, target: "ac-normal" });
     }
 
     // ac-touch (excludes armor/shield/natural armor bonuses; penalties still apply; positive dodge & Dex stripped iff effectiveDenyDex)
     if ((isPenalty || !TOUCH_EXCLUDED_AC_TYPES.has(bonusType)) && !(denyDex && isPositiveDexOrDodge)) {
-      projected.push({ ...entry, target: "ac-touch" });
+      projected.push({ ...normalizedEntry, target: "ac-touch" });
     }
 
     // ac-ff (positive dodge & Dex stripped iff flatFootedDeniesDex; Uncanny Dodge retains unless non-exempt cause active)
     if (!(ffDenyDex && isPositiveDexOrDodge)) {
-      projected.push({ ...entry, target: "ac-ff" });
+      projected.push({ ...normalizedEntry, target: "ac-ff" });
     }
 
-    // cmd (RE-006 + RE-015: ALL AC penalties apply; listed AC bonus types apply; positive dodge & Dex stripped iff effectiveDenyDex)
-    if (isPenalty || (CMD_POSITIVE_AC_TYPES.has(bonusType) && !(denyDex && isPositiveDexOrDodge))) {
-      projected.push({ ...entry, target: "cmd" });
+    // cmd (RE-006 + RE-015: non-size AC penalties apply; listed CRB p. 199 AC bonus types apply; positive dodge & Dex stripped iff effectiveDenyDex)
+    if (isAcPenaltyForCmd || (!isPenalty && CMD_POSITIVE_AC_TYPES.has(bonusType) && !(denyDex && isPositiveDexOrDodge))) {
+      projected.push({ ...normalizedEntry, target: "cmd" });
     }
 
-    // cmd-ff (RE-006: ALL AC penalties apply; non-dodge CMD AC bonus types apply; positive dodge & Dex retained iff !ffDenyDex)
-    if (isPenalty || ((CMD_FF_POSITIVE_AC_TYPES.has(bonusType) || isPositiveDodge) && !(ffDenyDex && isPositiveDexOrDodge))) {
-      projected.push({ ...entry, target: "cmd-ff" });
+    // cmd-ff (RE-006: non-size AC penalties apply; non-dodge CMD AC bonus types apply; positive dodge & Dex retained iff !ffDenyDex)
+    if (isAcPenaltyForCmd || (!isPenalty && (CMD_FF_POSITIVE_AC_TYPES.has(bonusType) || isPositiveDodge) && !(ffDenyDex && isPositiveDexOrDodge))) {
+      projected.push({ ...normalizedEntry, target: "cmd-ff" });
     }
 
     return projected;
   }
 
   if (target === "cmd") {
-    const isPositiveDexOrDodge = !isPenalty && (bonusType === "dodge" || entry.abilitySource === "dex");
+    const isPositiveDexOrDodge = !isPenalty && (bonusType === "dodge" || normalizedEntry.abilitySource === "dex");
     const projected: LedgerModifierEntry[] = [];
     if (!(denyDex && isPositiveDexOrDodge)) {
-      projected.push({ ...entry, target: "cmd" });
+      projected.push({ ...normalizedEntry, target: "cmd" });
     }
     if (!(ffDenyDex && isPositiveDexOrDodge)) {
-      projected.push({ ...entry, target: "cmd-ff" });
+      projected.push({ ...normalizedEntry, target: "cmd-ff" });
     }
     return projected;
   }
 
   if (target === "attack") {
     return [
-      { ...entry, target: "attack" },
-      { ...entry, target: "melee-attack" },
-      { ...entry, target: "ranged-attack" },
+      { ...normalizedEntry, target: "attack" },
+      { ...normalizedEntry, target: "melee-attack" },
+      { ...normalizedEntry, target: "ranged-attack" },
     ];
   }
 
   if (target === "damage") {
     return [
-      { ...entry, target: "damage" },
-      { ...entry, target: "melee-damage" },
-      { ...entry, target: "ranged-damage" },
+      { ...normalizedEntry, target: "damage" },
+      { ...normalizedEntry, target: "melee-damage" },
+      { ...normalizedEntry, target: "ranged-damage" },
     ];
   }
 
   if (target === "all-skills" && options.knownSkills && options.knownSkills.length > 0) {
-    const projected: LedgerModifierEntry[] = [{ ...entry, target: "all-skills" }];
+    const projected: LedgerModifierEntry[] = [{ ...normalizedEntry, target: "all-skills" }];
     for (let i = 0; i < options.knownSkills.length; i += 1) {
-      projected.push({ ...entry, target: `skill:${options.knownSkills[i]!}` });
+      projected.push({ ...normalizedEntry, target: `skill:${options.knownSkills[i]!}` });
     }
     return projected;
   }
 
-  return [entry];
+  return [normalizedEntry];
 }
 
 /**
@@ -210,7 +218,8 @@ export class RulesBonusLedger implements StackingLedgerLike {
 
   add(entry: LedgerModifierEntry): void {
     if (!Number.isFinite(entry.value) || entry.value === 0) return;
-    this.entries.push(entry);
+    const bonusType = normalizeBonusType(entry.bonusType);
+    this.entries.push(bonusType === entry.bonusType ? entry : { ...entry, bonusType });
   }
 
   addAll(entries: readonly LedgerModifierEntry[]): void {

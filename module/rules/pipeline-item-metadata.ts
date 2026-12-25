@@ -892,7 +892,9 @@ export function extractPipelineItemMetadata(
   const eqSub = String(sys.equipmentSubtype ?? "").toLowerCase();
   const isArmorOrShield =
     isEquipment
-    && (sub === "armor" || sub === "shield" || ARMOR_SUBTYPE_ARMOR.has(eqSub) || ARMOR_SUBTYPE_SHIELD.has(eqSub));
+    && (sub === "armor"
+      || sub === "shield"
+      || (sub === "" && (ARMOR_SUBTYPE_ARMOR.has(eqSub) || ARMOR_SUBTYPE_SHIELD.has(eqSub))));
   const isPhysicalGear =
     typeof item.isPhysical === "boolean"
       ? item.isPhysical

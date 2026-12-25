@@ -267,8 +267,10 @@ describe("Wave C7-A3 — Campaign-2 Differential Fuzz Fixes & Unimplemented Gaps
   });
 
   describe("4. DR enhancement bypass, Metamagic rod applicability & Swarm/Incorporeal parity", () => {
-    it("matches metamagic_slot_rod when an inapplicable Lesser rod is owned alongside a covering reducer", () => {
-      const legalWithReducer = {
+    it("enforces metamagic_slot_rod legality for feat+reducer, rejects inapplicable Lesser rod on L9 Shades, and blocks slot > 9", () => {
+      // RAW (CRB p. 536; Wave 1 unmasked metamagic_slot_rod): attempting a Lesser Metamagic Rod (max L3)
+      // on 9th-level Shades MUST be illegal (ROD_LEVEL_CAP_EXCEEDED), even with a covering trait reducer.
+      const illegalWrongTierRod = {
         family: "combat_spell",
         subfamily: "metamagic_slot_rod",
         original_book_verified: false,
@@ -292,18 +294,36 @@ describe("Wave C7-A3 — Campaign-2 Differential Fuzz Fixes & Unimplemented Gaps
           effectiveSlotLevel: 9,
           rodApplies: false,
           multipleRodsBlocked: false,
+          z3Status: "PROVEN_ILLEGAL_UNSAT",
+          unsatAxiomIds: ["A_METAMAGIC_04"],
+        },
+      };
+      expect(evaluateCasePureTs(illegalWrongTierRod, pf1eNextNs).status).toBe("MATCH");
+
+      // Owning the Solid Shadows feat + Magical Lineage reducer (no rod attempted) is legal at slot 9.
+      const legalFeatWithReducer = {
+        ...illegalWrongTierRod,
+        input: {
+          ...illegalWrongTierRod.input,
+          metamagicRod: false,
+          metamagicRodTier: null,
+          metamagicRodCharges: 0,
+          rodsAttemptedCount: 0,
+        },
+        expected: {
+          ...illegalWrongTierRod.expected,
           z3Status: "PROVEN_LEGAL",
           unsatAxiomIds: [],
         },
       };
-      expect(evaluateCasePureTs(legalWithReducer, pf1eNextNs).status).toBe("MATCH");
+      expect(evaluateCasePureTs(legalFeatWithReducer, pf1eNextNs).status).toBe("MATCH");
 
       // Without reducer, shades + Solid Shadows hits slot 10 and MUST stay illegal.
       const illegalNoReducer = {
-        ...legalWithReducer,
-        input: { ...legalWithReducer.input, metamagicReducer: 0, claimedEffectiveSlot: 10 },
+        ...legalFeatWithReducer,
+        input: { ...legalFeatWithReducer.input, metamagicReducer: 0, claimedEffectiveSlot: 10 },
         expected: {
-          ...legalWithReducer.expected,
+          ...legalFeatWithReducer.expected,
           effectiveSlotLevel: 10,
           z3Status: "PROVEN_ILLEGAL_UNSAT",
           unsatAxiomIds: ["A_METAMAGIC_01"],

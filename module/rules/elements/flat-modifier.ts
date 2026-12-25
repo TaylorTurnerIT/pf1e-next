@@ -5,6 +5,7 @@
  * algebraic BonusLedger.
  */
 
+import { normalizeBonusType } from "../../engine/bonus-ledger";
 import {
   PF1_STACKING_BONUS_TYPES,
   SpecificityTier,
@@ -168,13 +169,15 @@ export function evaluateFlatModifier(
   let value = evaluateNumericValue(rule.value, rollData, context.values);
   if (!Number.isFinite(value)) return [];
 
+  const bonusType = normalizeBonusType(rule.bonusType);
+
   if (rule.minFloor !== undefined && rule.minFloor !== null && value < rule.minFloor) {
     value = rule.minFloor;
   }
   if (rule.maxCap !== undefined && rule.maxCap !== null && value > rule.maxCap) {
     value = rule.maxCap;
   }
-  if (rule.bonusType === "penalty" && value > 0) {
+  if (bonusType === "penalty" && value > 0) {
     value = -value;
   }
   if (value === 0) return [];
@@ -183,7 +186,7 @@ export function evaluateFlatModifier(
   const sourceTag = rule.sourceTag ?? options.defaultSourceTag ?? rule.id ?? rule.label ?? "flat-modifier";
   const sourceLabel = rule.label ?? options.defaultSourceLabel ?? sourceTag;
   const abilitySource = rule.abilitySource ?? null;
-  const isStackingType = (PF1_STACKING_BONUS_TYPES as readonly string[]).includes(rule.bonusType);
+  const isStackingType = (PF1_STACKING_BONUS_TYPES as readonly string[]).includes(bonusType);
   const abilityDerivation: AbilityDerivation = rule.abilityDerivation
     ?? (abilitySource ? (isStackingType ? "untypedAbilityMod" : "typedFromAbility") : "none");
 
@@ -192,7 +195,7 @@ export function evaluateFlatModifier(
     resolved.push({
       target: selectors[i]!,
       value,
-      bonusType: rule.bonusType,
+      bonusType,
       sourceTag,
       sourceLabel,
       abilitySource,

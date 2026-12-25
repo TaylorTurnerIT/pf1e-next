@@ -182,7 +182,7 @@ describe("Fix Wave: P0 Privacy, P1 Shadow/Incorporeal/EitR, P2 isBroken Deprecat
       expect(res.disbelievedFloorValue).toBe(0);
     });
 
-    it("enforces metamagicReducer <= 1 legality and preserves golden L10 Shades failure value", () => {
+    it("enforces metamagicReducer <= 1 legality and zeroes EV for illegal L10 Shades casts (Round-10 RAW parity)", () => {
       const legalShades = evaluateShadowCast({
         spellKey: "shades",
         targetWillMod: 11,
@@ -206,7 +206,8 @@ describe("Fix Wave: P0 Privacy, P1 Shadow/Incorporeal/EitR, P2 isBroken Deprecat
       });
       expect(goldenIllegalShades.legal).toBe(false);
       expect(goldenIllegalShades.effectiveSlotLevel).toBe(10);
-      expect(goldenIllegalShades.expectedValue).toBeCloseTo(45.0, 5);
+      expect(goldenIllegalShades.expectedValue).toBe(0);
+      expect(goldenIllegalShades.disbelievedFloorValue).toBe(0);
     });
 
     it("enforces metamagicRodTier max spell levels and requires remaining charges > 0", () => {

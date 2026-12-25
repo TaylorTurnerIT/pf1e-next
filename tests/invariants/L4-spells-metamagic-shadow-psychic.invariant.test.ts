@@ -341,7 +341,7 @@ describe("L4 — Spells, Metamagic, Shadow, Psychic, ASF & Clocks Invariants", (
   });
 
   describe("L4.4 — Shadow Magic Cast-Time Legality Gate & Golden Oracle Preservation (Tier3Systems.lean:281)", () => {
-    it("preserves golden oracle shadow disbelief result (tests/engine/shadow-disbelief.test.ts:194-220)", () => {
+    it("zeroes expectedValue and disbelievedFloorValue for illegal slot > 9 shadow casts (Round-10 RAW parity with engine/shadow_magic.py)", () => {
       const golden = evaluateShadowCast({
         spellKey: "shades",
         casterStatMod: 6,
@@ -354,7 +354,9 @@ describe("L4 — Spells, Metamagic, Shadow, Psychic, ASF & Clocks Invariants", (
         baseValue: 45.0,
       });
       expect(golden.legal).toBe(false);
-      expect(golden.expectedValue).toBeCloseTo(45.0, 5);
+      expect(golden.effectiveSlotLevel).toBe(10);
+      expect(golden.expectedValue).toBe(0);
+      expect(golden.disbelievedFloorValue).toBe(0);
     });
 
     it("[L4.4-A] resolveSpellCast and placeFigmentMarker block illegal shadow casts (including F4 stacked metamagic) before emitting damage or markers", () => {

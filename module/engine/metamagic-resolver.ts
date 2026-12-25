@@ -87,6 +87,8 @@ export interface MetamagicResolutionInput {
   readonly ownedRods?: readonly OwnedMetamagicRod[];
   /** Explicit rod name/metamagic claimed by the cast (optional; auto-matched when omitted). */
   readonly requestedRod?: string;
+  /** Optional explicit count of Metamagic Rods attempted on this cast (CRB p. 536: max 1 per spell). */
+  readonly rodsAttemptedCount?: number;
   /** True if caster has Magical Lineage trait on this spell (-1 metamagic cost). */
   readonly hasMagicalLineage?: boolean;
   /** True if caster has Wayang Spellhunter trait on this spell (-1 cost, base level <= 3 only). */
@@ -508,11 +510,17 @@ export function resolveMetamagic(input: MetamagicResolutionInput): MetamagicReso
     }
   }
 
-  if (rodsNeeded > 1) {
+  const explicitRodsAttempted =
+    input.rodsAttemptedCount !== undefined && Number.isFinite(input.rodsAttemptedCount)
+      ? Math.max(0, Math.trunc(input.rodsAttemptedCount))
+      : 0;
+  const effectiveRodsAttempted = Math.max(rodsNeeded, explicitRodsAttempted);
+
+  if (effectiveRodsAttempted > 1) {
     violations.push({
       code: "MULTIPLE_RODS_FORBIDDEN",
       axiomId: "A_METAMAGIC_04",
-      message: `Cannot apply ${rodsNeeded} Metamagic Rods to "${input.spellName}" (CRB p. 536: max 1 rod per spell).`,
+      message: `Cannot apply ${effectiveRodsAttempted} Metamagic Rods to "${input.spellName}" (CRB p. 536: max 1 rod per spell).`,
     });
   }
 

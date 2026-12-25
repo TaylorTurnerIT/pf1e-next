@@ -1920,9 +1920,10 @@ export function createActorPreparationPipeline(
       const cmdFlatFooted = 10 + baseline.bab + mods.str + stage2.sizeSpecialMod
         + resolveDerivedBucket("cmd-ff", cmdDexAbility, ffCmdDexMod, "base:cmd-dex-ability");
 
-      // 4C. CMB
+      // 4C. CMB (CRB p. 198: Tiny, Diminutive, and Fine creatures use Dexterity instead of Strength)
       const cmbRep = reps.get("cmb");
-      const cmbAblMod = cmbRep ? cmbRep.effectiveMod : mods.str;
+      const usesTinyDexCmb = stage2.size === "fine" || stage2.size === "dim" || stage2.size === "tiny";
+      const cmbAblMod = cmbRep ? cmbRep.effectiveMod : (usesTinyDexCmb ? mods.dex : mods.str);
       const cmb = baseline.bab + cmbAblMod + stage2.sizeSpecialMod + (totals.get("cmb") ?? 0);
 
       // 4D. Saving Throws (with StatReplacement e.g. Sidestep Secret Cha to Ref)

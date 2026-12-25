@@ -211,9 +211,8 @@ describe("Wave C4 Part 1: Concealment & Miss Chance (CRB p. 197)", () => {
     expect(blinkBlindFight.effectiveProbabilityAfterBlindFight).toBeCloseTo(0.5, 6);
     expect(blinkBlindFight.missed).toBe(true);
 
-    // Blindsight / True Seeing / See Invisibility / See Ethereal leave 20% ethereal Blink.
+    // True Seeing / See Invisibility / See Ethereal leave 20% ethereal Blink (CRB p. 249).
     for (const counters of [
-      { blindsight: true },
       { trueSeeing: true },
       { seeInvisibility: true },
       { seeEthereal: true },
@@ -225,6 +224,29 @@ describe("Wave C4 Part 1: Concealment & Miss Chance (CRB p. 197)", () => {
       });
       expect(res.effectiveMissChance).toBe(20);
     }
+
+    // CRB p. 249 & Bestiary 1 p. 298: Blindsight cannot perceive ethereal creatures; Blink remains 50%.
+    expect(
+      evaluateConcealmentMissChance({
+        sources: [{ kind: "blink" }],
+        attackMode: "melee",
+        counters: { blindsight: true },
+      }).effectiveMissChance,
+    ).toBe(50);
+
+    // Blink ethereal miss chance combines independently with concealment (Blur 20% + Blink 50% = 60%, Displacement 50% + Blink 50% = 75%).
+    expect(
+      evaluateConcealmentMissChance({
+        sources: [{ kind: "blur" }, { kind: "blink" }],
+        attackMode: "melee",
+      }).effectiveMissChance,
+    ).toBe(60);
+    expect(
+      evaluateConcealmentMissChance({
+        sources: [{ kind: "displacement" }, { kind: "blink" }],
+        attackMode: "melee",
+      }).effectiveMissChance,
+    ).toBe(75);
 
     // Force + see invisible or ethereal drops Blink to 0%.
     expect(

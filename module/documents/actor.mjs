@@ -20,12 +20,141 @@ import {
 } from "@root/engine/deny-dex.ts";
 import {
   DEFAULT_ACTOR_PREPARATION_PIPELINE,
+  abilityTypeToAuraPowerType,
   extractPipelineItemMetadata,
+  isSuppressedByAntimagicField,
+  normalizeAbilityType,
   resolveIncomingDamage,
 } from "@root/rules/index.ts";
 
 /* Modified by PF1e-Next (2026-12-07): wired non-breaking actor.pf1eNext 5-stage preparation hook,
- * RE-006 pre-evaluated negative AC tracking, and server-side resolveDamageDefenses seam. */
+ * RE-006 pre-evaluated negative AC tracking, server-side resolveDamageDefenses seam, and
+ * token-scoped Antimagic Field legacy `system.changes` suppression. */
+
+const LEGACY_AMF_CONSTANT_WORN_SLOTS = new Set([
+  "ring",
+  "neck",
+  "shoulders",
+  "belt",
+  "headband",
+  "head",
+  "eyes",
+  "wrists",
+  "hands",
+  "feet",
+  "chest",
+  "body",
+  "slotless",
+]);
+
+/**
+ * Classify a Foundry legacy ItemPF document for PF1e RAW Antimagic Field suppression
+ * (CRB pp. 221-222, 241-242): suppresses `(Su)`, `(Sp)`, spell buffs, and magical worn gear
+ * while keeping `(Ex)`, `(Na)`/natural abilities, mundane armor/shields, traits, and
+ * instantaneous `inherent` bonuses intact.
+ *
+ * @param {object} item - Foundry ItemPF-like document.
+ * @returns {{ suppressed: boolean, abilityType: string, powerType: string, reason: string | null }}
+ */
+function classifyLegacyItemForAmf(item) {
+  const notSuppressed = { suppressed: false, abilityType: "none", powerType: "mundane", reason: null };
+  if (!item) return notSuppressed;
+
+  const sys = item.system ?? {};
+  const flagsNext = item.flags?.["pf1-next"] ?? {};
+  if (
+    flagsNext.amfExempt === true
+    || flagsNext.artifactOrDeity === true
+    || flagsNext.instantaneousConjurationCreation === true
+  ) {
+    return notSuppressed;
+  }
+
+  // Instantaneous Wish/Manual/Tome inherent ability bonuses survive AMF (CRB p. 242).
+  if (item.type === "feat" && item.changes?.size > 0) {
+    const allInherent = Array.from(item.changes).every((ch) => ch?.type === "inherent");
+    if (allInherent) return notSuppressed;
+  }
+
+  const rawAbilityType
+    = sys.abilityType
+      ?? flagsNext.abilityType
+      ?? item.flags?.pf1Fuzz?.abilityKind
+      ?? null;
+  if (typeof rawAbilityType === "string" && rawAbilityType.trim().length > 0) {
+    const cleaned = rawAbilityType.trim().replaceAll("_", "");
+    const normalized = normalizeAbilityType(cleaned);
+    if (normalized === "ex" || normalized === "natural") {
+      return {
+        suppressed: false,
+        abilityType: normalized,
+        powerType: abilityTypeToAuraPowerType(normalized) ?? "mundane",
+        reason: null,
+      };
+    }
+    if (isSuppressedByAntimagicField(normalized, { inAntimagicField: true })) {
+      return {
+        suppressed: true,
+        abilityType: normalized,
+        powerType: abilityTypeToAuraPowerType(normalized) ?? "spell",
+        reason: `suppressed-by-amf:${normalized}`,
+      };
+    }
+  }
+
+  const lowerName = String(item.name ?? "").trim().toLowerCase();
+  const lowerTag = String(sys.tag ?? "").trim().toLowerCase();
+  if (/\(ex\)/.test(lowerName) || lowerTag.startsWith("ex:") || /\(na\)/.test(lowerName) || lowerTag.startsWith("na:")) {
+    const abType = /\(na\)/.test(lowerName) || lowerTag.startsWith("na:") ? "natural" : "ex";
+    return {
+      suppressed: false,
+      abilityType: abType,
+      powerType: abType === "ex" ? "Ex" : "mundane",
+      reason: null,
+    };
+  }
+  if (/\(su\)/.test(lowerName) || lowerTag.startsWith("su:")) {
+    return { suppressed: true, abilityType: "su", powerType: "Su", reason: "suppressed-by-amf:su" };
+  }
+  if (/\(sp\)/.test(lowerName) || lowerTag.startsWith("sp:")) {
+    return { suppressed: true, abilityType: "sp", powerType: "Sp", reason: "suppressed-by-amf:sp" };
+  }
+
+  if (item.type === "buff" || item.type === "spell") {
+    return { suppressed: true, abilityType: "spell", powerType: "spell", reason: "suppressed-by-amf:spell" };
+  }
+
+  if (item.type === "equipment") {
+    const sub = String(sys.subType ?? "").trim().toLowerCase();
+    const eqSub = String(sys.equipmentSubtype ?? "").trim().toLowerCase();
+    // EquipmentModel defaults `equipmentSubtype` to "lightArmor" on all equipment (including "wondrous"),
+    // so only consult `equipmentSubtype` when `subType` is omitted (matching `EquipmentModel#isArmor`).
+    const isArmorOrShield = sub === "armor"
+      || sub === "shield"
+      || (sub === "" && (eqSub.includes("armor") || eqSub.includes("shield")));
+    if (isArmorOrShield) {
+      // Base mundane armor/shield stays active; enhancement bonus is suppressed separately in BaseCharacterModel.
+      return notSuppressed;
+    }
+    const slot = String(sys.slot ?? item.flags?.pf1Fuzz?.slot ?? "").trim().toLowerCase();
+    if (
+      flagsNext.isConstantMagicBonus === true
+      || sub === "wondrous"
+      || sub === "other"
+      || LEGACY_AMF_CONSTANT_WORN_SLOTS.has(slot)
+      || (Number(sys.cl ?? 0) > 0)
+    ) {
+      return {
+        suppressed: true,
+        abilityType: "none",
+        powerType: "magic-item",
+        reason: "suppressed-by-amf:magic-item",
+      };
+    }
+  }
+
+  return notSuppressed;
+}
 
 /**
  * Actor Document
@@ -529,6 +658,46 @@ export class ActorPF extends foundry.documents.Actor {
   }
 
   /**
+   * Resolve token-scoped spatial state & Antimagic Field flag cleanly without reading legacy actor-wide flags.
+   *
+   * @internal
+   * @param {{ spatialState?: any, spatialTokenRef?: { sceneId: string, tokenId: string } | null, spatialRegistry?: any, isPlayerAction?: boolean }} [spatialOptions]
+   * @returns {{ resolvedSpatialState: any, inAntimagicField: boolean, spatialRefusalReason: string | null }}
+   */
+  _resolveSpatialAmfState(spatialOptions = {}) {
+    const opts = (spatialOptions && Object.keys(spatialOptions).length > 0)
+      ? spatialOptions
+      : (this._pf1eNextSpatialOptions ?? {});
+    const spatialRegistry = opts?.spatialRegistry ?? DEFAULT_TOKEN_SPATIAL_REGISTRY;
+    let resolvedSpatialState = opts?.spatialState ?? null;
+    let spatialRefusalReason = null;
+    if (!resolvedSpatialState) {
+      const explicitTokenRef = opts?.spatialTokenRef
+        ?? (this.isToken && this.token?.id
+          ? { sceneId: String(this.token.parent?.id ?? "default-scene"), tokenId: String(this.token.id) }
+          : null);
+      if (explicitTokenRef) {
+        const lookup = spatialRegistry.resolveSpatialStateForActor({
+          actorKey: String(this.uuid ?? this.id ?? ""),
+          tokenRef: explicitTokenRef,
+          isPlayerAction: opts?.isPlayerAction === true,
+        });
+        if (lookup.ok) {
+          resolvedSpatialState = lookup.state;
+        }
+        else if (lookup.reason !== "token-not-found") {
+          spatialRefusalReason = lookup.reason;
+        }
+      }
+    }
+    return {
+      resolvedSpatialState,
+      inAntimagicField: Boolean(resolvedSpatialState?.inAntimagicField),
+      spatialRefusalReason,
+    };
+  }
+
+  /**
    * Prepare {@link changes} and {@link changeOverrides}
    *
    * @internal
@@ -540,6 +709,11 @@ export class ActorPF extends foundry.documents.Actor {
     const hasNonStatusLoseDexFlag = this.changeFlags.has("loseDexToAC");
     this._prepareItemFlags();
 
+    const { inAntimagicField } = this._resolveSpatialAmfState();
+    this._pf1eNextInAntimagicField = inAntimagicField;
+    /** @type {Array<{ itemId: string | null, itemName: string | null, ruleId: string | null, powerType: string, abilityType: string, reason: string }>} */
+    const legacySuppressedAntimagic = [];
+
     /** @type {pf1.models.components.Change[]} */
     const changes = [];
 
@@ -549,12 +723,43 @@ export class ActorPF extends foundry.documents.Actor {
     // From embedded items
     for (const item of this.items) {
       if (item.isActive) {
+        if (inAntimagicField) {
+          const amfCheck = classifyLegacyItemForAmf(item);
+          if (amfCheck.suppressed) {
+            legacySuppressedAntimagic.push({
+              itemId: item.id ?? null,
+              itemName: item.name ?? null,
+              ruleId: null,
+              powerType: amfCheck.powerType,
+              abilityType: amfCheck.abilityType,
+              reason: amfCheck.reason ?? "suppressed-by-amf:magic-item",
+            });
+            continue;
+          }
+          // Record magic armor/shield enhancement suppression (base mundane AC remains active).
+          if (
+            item.type === "equipment"
+            && (item.system?.subType === "armor" || item.system?.subType === "shield")
+            && Number(item.system?.armor?.enh ?? 0) > 0
+          ) {
+            legacySuppressedAntimagic.push({
+              itemId: item.id ?? null,
+              itemName: item.name ?? null,
+              ruleId: null,
+              powerType: "magic-item",
+              abilityType: "none",
+              reason: "suppressed-by-amf:magic-item",
+            });
+          }
+        }
         item.system._prepareChanges?.(changes);
         if (item.changes?.size) {
           changes.push(...item.changes);
         }
       }
     }
+
+    this._pf1eNextLegacySuppressedAntimagic = legacySuppressedAntimagic;
 
     const effectiveStatuses = typeof this.getNonAuraManagedStatuses === "function"
       ? this.getNonAuraManagedStatuses()
@@ -1708,33 +1913,71 @@ export class ActorPF extends foundry.documents.Actor {
     };
 
     // Master Spec v2.5 L2.6: resolve spatial aura rules & AMF strictly per token (NEVER actor-wide flags!)
-    const spatialRegistry = spatialOptions?.spatialRegistry ?? DEFAULT_TOKEN_SPATIAL_REGISTRY;
-    let resolvedSpatialState = spatialOptions?.spatialState ?? null;
-    let spatialRefusalReason = null;
-    if (!resolvedSpatialState) {
-      const explicitTokenRef = spatialOptions?.spatialTokenRef
-        ?? (this.isToken && this.token?.id
-          ? { sceneId: String(this.token.parent?.id ?? "default-scene"), tokenId: String(this.token.id) }
-          : null);
-      if (explicitTokenRef) {
-        const lookup = spatialRegistry.resolveSpatialStateForActor({
-          actorKey: String(this.uuid ?? this.id ?? ""),
-          tokenRef: explicitTokenRef,
-          isPlayerAction: spatialOptions?.isPlayerAction === true,
-        });
-        if (lookup.ok) {
-          resolvedSpatialState = lookup.state;
-        }
-        else if (lookup.reason !== "token-not-found") {
-          spatialRefusalReason = lookup.reason;
-        }
-      }
+    const hasExplicitSpatialArgs = spatialOptions && Object.keys(spatialOptions).length > 0;
+    const effectiveSpatialOptions = hasExplicitSpatialArgs
+      ? spatialOptions
+      : (this._pf1eNextSpatialOptions ?? {});
+    const {
+      resolvedSpatialState,
+      inAntimagicField,
+      spatialRefusalReason,
+    } = typeof this._resolveSpatialAmfState === "function"
+      ? this._resolveSpatialAmfState(effectiveSpatialOptions)
+      : (() => {
+          const spatialRegistry = effectiveSpatialOptions?.spatialRegistry ?? DEFAULT_TOKEN_SPATIAL_REGISTRY;
+          let state = effectiveSpatialOptions?.spatialState ?? null;
+          let refusal = null;
+          if (!state) {
+            const explicitTokenRef = effectiveSpatialOptions?.spatialTokenRef
+              ?? (this.isToken && this.token?.id
+                ? { sceneId: String(this.token.parent?.id ?? "default-scene"), tokenId: String(this.token.id) }
+                : null);
+            if (explicitTokenRef) {
+              const lookup = spatialRegistry.resolveSpatialStateForActor({
+                actorKey: String(this.uuid ?? this.id ?? ""),
+                tokenRef: explicitTokenRef,
+                isPlayerAction: effectiveSpatialOptions?.isPlayerAction === true,
+              });
+              if (lookup.ok) state = lookup.state;
+              else if (lookup.reason !== "token-not-found") refusal = lookup.reason;
+            }
+          }
+          return {
+            resolvedSpatialState: state,
+            inAntimagicField: Boolean(state?.inAntimagicField),
+            spatialRefusalReason: refusal,
+          };
+        })();
+
+    if (hasExplicitSpatialArgs) {
+      this._pf1eNextSpatialOptions = spatialOptions;
     }
+
+    // When token-scoped AMF state changes on a live Foundry ActorPF (e.g. entering/leaving an
+    // Antimagic Field via `_preparePf1eNext({ spatialState })`), reset & re-prepare the actor once
+    // (`reset()` restores DataModel fields from `_source` before calling `prepareData()`) so
+    // `_prepareChanges()` and `applyChanges()` suppress or restore legacy magical `system.changes`.
+    const appliedAmf = Boolean(this._pf1eNextAppliedAmf);
+    if (
+      (typeof this.reset === "function" || typeof this.prepareData === "function")
+      && !this._pf1eNextRepreparing
+      && inAntimagicField !== appliedAmf
+    ) {
+      this._pf1eNextRepreparing = true;
+      try {
+        if (typeof this.reset === "function") this.reset();
+        else this.prepareData();
+      }
+      finally {
+        this._pf1eNextRepreparing = false;
+      }
+      return;
+    }
+    this._pf1eNextAppliedAmf = inAntimagicField;
 
     const activeAuraRules = Array.isArray(resolvedSpatialState?.activeRules)
       ? resolvedSpatialState.activeRules
       : [];
-    const inAntimagicField = Boolean(resolvedSpatialState?.inAntimagicField);
     const effectiveStatuses = typeof this.getNonAuraManagedStatuses === "function"
       ? this.getNonAuraManagedStatuses()
       : (this.statuses ?? new Set());
@@ -1772,17 +2015,52 @@ export class ActorPF extends foundry.documents.Actor {
       storedChoices: this.flags?.["pf1-next"]?.choices ?? this.flags?.pf1?.choices ?? {},
     });
 
+    // Merge legacy `system.changes` AMF suppression diagnostics with pipeline rule-element diagnostics
+    // (deduplicating by itemId so items carrying both legacy changes and rules are counted once).
+    const pipelineSuppressed = prepared.stage4.derived.diagnostics.suppressedAntimagic ?? [];
+    const legacySuppressed = inAntimagicField && Array.isArray(this._pf1eNextLegacySuppressedAntimagic)
+      ? this._pf1eNextLegacySuppressedAntimagic
+      : [];
+    let mergedSuppressed = pipelineSuppressed;
+    if (legacySuppressed.length > 0) {
+      const seenItemIds = new Set(pipelineSuppressed.map((d) => d.itemId).filter(Boolean));
+      const additions = legacySuppressed.filter((d) => !d.itemId || !seenItemIds.has(d.itemId));
+      if (additions.length > 0) {
+        mergedSuppressed = Object.freeze([...pipelineSuppressed, ...additions]);
+      }
+    }
+
+    const mergedDiagnostics = mergedSuppressed === pipelineSuppressed
+      ? prepared.stage4.derived.diagnostics
+      : Object.freeze({
+          ...prepared.stage4.derived.diagnostics,
+          suppressedAntimagic: mergedSuppressed,
+        });
+    const mergedDerived = mergedDiagnostics === prepared.stage4.derived.diagnostics
+      ? prepared.stage4.derived
+      : Object.freeze({
+          ...prepared.stage4.derived,
+          diagnostics: mergedDiagnostics,
+        });
+    const mergedStage1 = mergedSuppressed === pipelineSuppressed
+      ? prepared.stage1
+      : Object.freeze({
+          ...prepared.stage1,
+          suppressedAntimagicCount: mergedSuppressed.length,
+          suppressedAntimagicDiagnostics: mergedSuppressed,
+        });
+
     this.pf1eNext = Object.freeze({
       pipeline: DEFAULT_ACTOR_PREPARATION_PIPELINE,
-      stage1: prepared.stage1,
+      stage1: mergedStage1,
       stage2: prepared.stage2,
       stage3: prepared.stage3,
       stage4: prepared.stage4,
       spatialState: resolvedSpatialState,
       inAntimagicField,
       spatialRefusalReason,
-      derived: prepared.stage4.derived,
-      diagnostics: prepared.stage4.derived.diagnostics,
+      derived: mergedDerived,
+      diagnostics: mergedDiagnostics,
       evaluateRollContext: (domain, extraPredicates) =>
         DEFAULT_ACTOR_PREPARATION_PIPELINE.evaluateRollContext(prepared.stage4, domain, extraPredicates),
       resolveDamageDefenses: (instances, options) => this.resolveDamageDefenses(instances, options),

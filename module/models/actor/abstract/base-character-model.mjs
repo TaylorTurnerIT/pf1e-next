@@ -2138,7 +2138,8 @@ export class BaseCharacterModel extends BaseActorModel {
 
       // Ignore armor with zero value
       const normalAC = item.system.armor?.value || 0;
-      const enhAC = item.system.armor?.enh || 0;
+      // CRB p. 241: Antimagic Field suppresses magic armor/shield enhancement bonuses while preserving mundane base AC.
+      const enhAC = this.parent?._pf1eNextInAntimagicField === true ? 0 : (item.system.armor?.enh || 0);
       if (!(normalAC + enhAC)) continue;
 
       const isBroken = item.system.isBroken;
@@ -2771,12 +2772,18 @@ export class BaseCharacterModel extends BaseActorModel {
   prepareCMB() {
     const shrAtk = this.attributes.attack.shared ?? 0,
       genAtk = this.attributes.attack.general ?? 0,
-      cmbAbl = this.attributes.cmbAbility,
-      cmbAblMod = this.abilities[cmbAbl]?.mod ?? 0,
       size = this.traits.size.value,
+      explicitCmbAbl = this._source?.attributes?.cmbAbility,
+      isTinyOrSmaller = typeof size === "number" && size <= 2,
+      // PF1e CRB p. 198: Tiny, Diminutive, and Fine creatures use Dexterity instead of Strength for CMB unless overridden.
+      cmbAbl = (isTinyOrSmaller && (explicitCmbAbl === undefined || explicitCmbAbl === null) && this.attributes.cmbAbility === "str")
+        ? "dex"
+        : this.attributes.cmbAbility,
+      cmbAblMod = this.abilities[cmbAbl]?.mod ?? 0,
       szCMBMod = Object.values(pf1.config.sizeSpecialMods)[size] ?? 0,
       cmbBonus = this.attributes.cmb.bonus ?? 0,
       cmb = shrAtk + genAtk + szCMBMod + cmbBonus + cmbAblMod;
+    this.attributes.cmbAbility = cmbAbl;
     this.attributes.cmb.total = cmb;
   }
 

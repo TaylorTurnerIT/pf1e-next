@@ -49,12 +49,23 @@ const WIRE_SIZE_TO_FOUNDRY = Object.freeze({
   Colossal: "col",
 });
 
+const WIRE_ABILITY_KIND_TO_PF1 = Object.freeze({
+  spell_arcane: "spell",
+  spell_divine: "spell",
+  spell_psychic: "spell",
+  sp: "sp",
+  su: "su",
+  ex: "ex",
+  na: "natural",
+});
+
 const WIRE_BONUS_TO_PF1_CHANGE = Object.freeze({
   enhancement: "enh",
   naturalarmorenhancement: "enh",
   resistance: "resist",
   deflection: "deflection",
   natural: "untyped",
+  naturalarmor: "untyped",
   dodge: "dodge",
   // Real Foundry ActorPF uses `{ target: "aac", type: "base" }` for physical armor and Mage Armor
   // (`packs/buffs/spells/mage-armor.IlO0CNpAIKZtNYu8.yaml:14-15`), which is non-stacking in `config.mjs`.
@@ -167,6 +178,8 @@ export async function createFoundryEvaluator(options = {}) {
       csCls.prototype._attachFrameListeners = () => {};
       csCls.prototype._insertElement = () => {};
       csCls.prototype._updateFrame = () => {};
+      csCls.prototype._updatePosition = (pos) => pos;
+      csCls.prototype.setPosition = (pos) => pos;
       csCls.prototype.bringToFront = () => {};
     }
   }
@@ -177,6 +190,13 @@ export async function createFoundryEvaluator(options = {}) {
       appV2Proto.bringToFront = function headlessBringToFront(...args) {
         if (!this?.element?.ownerDocument) return;
         return origBringToFront.apply(this, args);
+      };
+    }
+    if (typeof appV2Proto._updatePosition === "function") {
+      const origUpdatePosition = appV2Proto._updatePosition;
+      appV2Proto._updatePosition = function headlessUpdatePosition(pos) {
+        if (!this?.element?.parentElement) return pos;
+        return origUpdatePosition.call(this, pos);
       };
     }
     if (typeof appV2Proto._attachFrameListeners === "function") {
@@ -199,6 +219,16 @@ export async function createFoundryEvaluator(options = {}) {
   // Silence Foundry deprecation warnings during high-throughput fuzzing.
   if (CONFIG?.compatibility && CONST?.COMPATIBILITY_MODES?.SILENT !== undefined) {
     CONFIG.compatibility.mode = CONST.COMPATIBILITY_MODES.SILENT;
+  }
+  // Ensure `game.time.worldTime` is a finite number in headless mode so `actor.setCondition()`
+  // ActiveEffectPF creation passes Foundry v14 `start.time` schema validation.
+  if (game?.time && typeof game.time.worldTime !== "number") {
+    try {
+      Object.defineProperty(game.time, "worldTime", { value: 0, writable: true, configurable: true });
+    }
+    catch {
+      // Ignore if non-configurable
+    }
   }
 
   // Pre-load and cache class document objects from the real `pf1-next.classes` compendium.
@@ -275,24 +305,23 @@ export async function createFoundryEvaluator(options = {}) {
     let chIdx = 1;
     const nextCid = () => `fz${String(chIdx++).padStart(6, "0")}`;
 
-    // Skip AMF in raw Foundry v14 comparison unless token-scoped AMF flag exists on ActorPF
-    // (we still test non-AMF derived sheets, gear, saves, abilities, AC, CMB, CMD in full!).
-    if (!inp.inAmf) {
-      for (const [ab, val] of Object.entries(inp.gearAbilityBonuses ?? {})) {
-        const n = Number(val);
-        if (!n) continue;
-        const cid = nextCid();
-        embeddedItems.push({
-          name: `Gear +${n} ${ab.toUpperCase()}`,
-          type: "equipment",
-          system: {
-            subType: "wondrous",
-            equipped: true,
-            carried: true,
-            changes: { [cid]: { _id: cid, formula: String(n), target: ab, type: "enh" } },
-          },
-        });
-      }
+    // Always instantiate ALL magical gear, class features, bonuses, and buffs on the real ActorPF
+    // so token-scoped AMF (`_preparePf1eNext({ spatialState: { inAntimagicField: true } })`) is tested
+    // honestly instead of pre-deleting magical items before Actor.create!
+    for (const [ab, val] of Object.entries(inp.gearAbilityBonuses ?? {})) {
+      const n = Number(val);
+      if (!n) continue;
+      const cid = nextCid();
+      embeddedItems.push({
+        name: `Gear +${n} ${ab.toUpperCase()}`,
+        type: "equipment",
+        system: {
+          subType: "wondrous",
+          equipped: true,
+          carried: true,
+          changes: { [cid]: { _id: cid, formula: String(n), target: ab, type: "enh" } },
+        },
+      });
     }
 
     for (const [ab, val] of Object.entries(inp.inherentBonuses ?? {})) {
@@ -302,6 +331,7 @@ export async function createFoundryEvaluator(options = {}) {
       embeddedItems.push({
         name: `Inherent +${n} ${ab.toUpperCase()}`,
         type: "feat",
+        flags: { "pf1-next": { amfExempt: true } },
         system: {
           subType: "misc",
           changes: { [cid]: { _id: cid, formula: String(n), target: ab, type: "inherent" } },
@@ -309,7 +339,7 @@ export async function createFoundryEvaluator(options = {}) {
       });
     }
 
-    if (!inp.inAmf && exp.cloakResistance > 0) {
+    if (exp.cloakResistance > 0) {
       const cid = nextCid();
       embeddedItems.push({
         name: `Cloak of Resistance +${exp.cloakResistance}`,
@@ -322,7 +352,7 @@ export async function createFoundryEvaluator(options = {}) {
         },
       });
     }
-    if (!inp.inAmf && exp.ringDeflection > 0) {
+    if (exp.ringDeflection > 0) {
       const cid = nextCid();
       embeddedItems.push({
         name: `Ring of Protection +${exp.ringDeflection}`,
@@ -335,7 +365,7 @@ export async function createFoundryEvaluator(options = {}) {
         },
       });
     }
-    if (!inp.inAmf && exp.amuletNaturalArmor > 0) {
+    if (exp.amuletNaturalArmor > 0) {
       const cid = nextCid();
       embeddedItems.push({
         name: `Amulet of Natural Armor +${exp.amuletNaturalArmor}`,
@@ -349,13 +379,15 @@ export async function createFoundryEvaluator(options = {}) {
       });
     }
 
-    if (!inp.inAmf && exp.divineGrace > 0) {
+    const paladinLvl = Number(inp.classLevels?.["class:paladin"] ?? 0);
+    if (paladinLvl >= 2) {
       const cid = nextCid();
       embeddedItems.push({
-        name: "Divine Grace",
+        name: "Divine Grace (Su)",
         type: "feat",
         system: {
           subType: "classFeat",
+          abilityType: "su",
           changes: { [cid]: { _id: cid, formula: "max(0, @abilities.cha.mod)", target: "allSavingThrows", type: "untyped" } },
         },
       });
@@ -412,10 +444,8 @@ export async function createFoundryEvaluator(options = {}) {
       });
     }
 
-    // Active bonuses (filtered by AMF if inAmf so we verify real ActorPF stacking!)
+    // Active bonuses (with authentic PF1e abilityType so real ActorPF AMF filters Su/Sp/spell!)
     for (const b of inp.bonuses ?? []) {
-      const isSup = inp.inAmf && b.abilityKind !== "ex" && b.abilityKind !== "na";
-      if (isSup) continue;
       const resolved = resolvePf1ChangeTargetAndType(b.target, b.bonusType);
       if (!resolved) continue;
       const abSrc = typeof b.abilitySource === "string" ? b.abilitySource.trim().toLowerCase() : "";
@@ -435,19 +465,22 @@ export async function createFoundryEvaluator(options = {}) {
         }
       }
       const cid = nextCid();
+      const mappedAbilityType = WIRE_ABILITY_KIND_TO_PF1[b.abilityKind] ?? "none";
       embeddedItems.push({
         name: b.source,
         type: "feat",
+        flags: { "pf1-next": { abilityType: mappedAbilityType } },
         system: {
           subType: "misc",
+          abilityType: mappedAbilityType,
           changes: { [cid]: { _id: cid, formula, target: resolved.target, type: resolved.type } },
         },
       });
     }
 
+    const expectedBuffNames = new Set();
     for (const buff of inp.activeBuffs ?? []) {
-      const isSup = inp.inAmf && buff.abilityKind !== "ex" && buff.abilityKind !== "na";
-      if (isSup) continue;
+      expectedBuffNames.add(buff.name);
       // Map `Barkskin (Su)` and `naturalArmorEnhancement` directly to `{ target: "nac", type: "enh" }`
       // so it non-stacks authentically with `Amulet of Natural Armor` in real `ActorPF`.
       const isBarkskinEnh = (
@@ -460,11 +493,14 @@ export async function createFoundryEvaluator(options = {}) {
         : resolvePf1ChangeTargetAndType(buff.target, buff.bonusType);
       if (!resolved) continue;
       const cid = nextCid();
+      const mappedAbilityType = WIRE_ABILITY_KIND_TO_PF1[buff.abilityKind] ?? "spell";
       embeddedItems.push({
         name: buff.name,
         type: "buff",
+        flags: { "pf1-next": { abilityType: mappedAbilityType }, pf1Fuzz: { isDerivedBuff: true } },
         system: {
           active: true,
+          abilityType: mappedAbilityType,
           changes: { [cid]: { _id: cid, formula: String(buff.value), target: resolved.target, type: resolved.type } },
         },
       });
@@ -495,8 +531,39 @@ export async function createFoundryEvaluator(options = {}) {
       });
       actorsCreated += 1;
 
+      // Apply REAL token-scoped Antimagic Field on the live Foundry ActorPF!
+      if (inp.inAmf) {
+        actor._preparePf1eNext({ spatialState: { inAntimagicField: true, activeRules: [] } });
+      }
+
       const mismatches = [];
       const gaps = [];
+
+      if (inp.inAmf) {
+        if (!actor.pf1eNext?.inAntimagicField) {
+          mismatches.push({
+            field: "inAntimagicField",
+            expected: true,
+            actual: Boolean(actor.pf1eNext?.inAntimagicField),
+            triggeringRuleOrItem: "foundry_amf_state",
+            detail: "ActorPF failed to activate token-scoped inAntimagicField state.",
+          });
+        }
+        const suppressedList = actor.pf1eNext?.diagnostics?.suppressedAntimagic ?? [];
+        const buffItemIds = new Set(
+          actor.items.filter((it) => it.flags?.pf1Fuzz?.isDerivedBuff === true).map((it) => it.id),
+        );
+        const actualSuppressedBuffs = suppressedList.filter((d) => buffItemIds.has(d.itemId)).length;
+        if (actualSuppressedBuffs !== exp.amfSuppressedCount) {
+          mismatches.push({
+            field: "amfSuppressedCount",
+            expected: exp.amfSuppressedCount,
+            actual: actualSuppressedBuffs,
+            triggeringRuleOrItem: "foundry_amf_buff_suppression",
+            detail: `ActorPF suppressed ${actualSuppressedBuffs} buffs in AMF, oracle expected ${exp.amfSuppressedCount}.`,
+          });
+        }
+      }
 
       for (const ab of ["str", "dex", "con", "int", "wis", "cha"]) {
         const actual = Number(actor.system.abilities?.[ab]?.total ?? 0);
@@ -577,6 +644,26 @@ export async function createFoundryEvaluator(options = {}) {
           detail: `ActorPF flat-footed AC mismatch (expected ${exp.flatFootedAc}, got ${actualFf}).`,
         });
       }
+      const actualCmb = Number(actor.system.attributes?.cmb?.total ?? 0);
+      if (actualCmb !== exp.cmb) {
+        mismatches.push({
+          field: "cmb",
+          expected: exp.cmb,
+          actual: actualCmb,
+          triggeringRuleOrItem: `foundry_cmb_${inp.size}`,
+          detail: `ActorPF CMB mismatch (expected ${exp.cmb}, got ${actualCmb}, size=${inp.size}, cmbAbility=${actor.system.attributes?.cmbAbility}).`,
+        });
+      }
+      const actualCmd = Number(actor.system.attributes?.cmd?.total ?? 0);
+      if (actualCmd !== exp.cmd) {
+        mismatches.push({
+          field: "cmd",
+          expected: exp.cmd,
+          actual: actualCmd,
+          triggeringRuleOrItem: "foundry_cmd",
+          detail: `ActorPF CMD mismatch (expected ${exp.cmd}, got ${actualCmd}).`,
+        });
+      }
 
       if (mismatches.length > 0) {
         return { status: CLASSIFICATION.REAL_DIVERGENCE, mismatches, gaps, hydrationGaps: [] };
@@ -626,12 +713,14 @@ export async function createFoundryEvaluator(options = {}) {
     const makeBuffDoc = (b, cid, active = true) => {
       const resolved = resolvePf1ChangeTargetAndType(b.target, b.bonusType);
       if (!resolved) return null;
+      const mappedAbilityType = WIRE_ABILITY_KIND_TO_PF1[b.abilityKind] ?? "spell";
       return {
         name: b.name,
         type: "buff",
-        flags: { pf1Fuzz: { buffId: b.id, abilityKind: b.abilityKind } },
+        flags: { "pf1-next": { abilityType: mappedAbilityType }, pf1Fuzz: { buffId: b.id, abilityKind: b.abilityKind } },
         system: {
           active,
+          abilityType: mappedAbilityType,
           changes: { [cid]: { _id: cid, formula: String(b.value), target: resolved.target, type: resolved.type } },
         },
       };
@@ -688,10 +777,15 @@ export async function createFoundryEvaluator(options = {}) {
       actorsCreated += 1;
 
       const sim = {
+        maxHp: inp.maxHp,
+        hitDice: Number.isFinite(Number(inp.hitDice)) ? Number(inp.hitDice) : 0,
         currentHp: inp.maxHp,
         nonlethal: 0,
+        tempHp: 0,
         bleed: 0,
         inAmf: false,
+        fearState: "none",
+        fatigueState: "none",
         items: new Map((inp.initialItems ?? []).map((it) => [it.id, it])),
         buffs: new Map((inp.initialBuffs ?? []).map((b) => [b.id, b])),
       };
@@ -700,45 +794,68 @@ export async function createFoundryEvaluator(options = {}) {
       const findItemDoc = (itemId) => actor.items.find((d) => d.flags?.pf1Fuzz?.itemId === itemId);
       const findBuffDoc = (buffId) => actor.items.find((d) => d.flags?.pf1Fuzz?.buffId === buffId);
 
+      // Apply REAL token-scoped Antimagic Field on ActorPF instead of manually toggling equipped/active!
       const syncAmfSuppression = async (inAmf) => {
-        const updates = [];
-        for (const doc of actor.items) {
-          const itemId = doc.flags?.pf1Fuzz?.itemId;
-          if (itemId) {
-            const slot = doc.flags?.pf1Fuzz?.slot;
-            const isMagic = ["shoulders", "ring", "neck", "belt", "headband"].includes(slot);
-            const wantEquipped = !(inAmf && isMagic);
-            if (Boolean(doc.system.equipped) !== wantEquipped) {
-              updates.push({ _id: doc.id, "system.equipped": wantEquipped });
-            }
-          }
-          const buffId = doc.flags?.pf1Fuzz?.buffId;
-          if (buffId) {
-            const ak = doc.flags?.pf1Fuzz?.abilityKind;
-            const isSup = inAmf && ak !== "ex" && ak !== "na";
-            const wantActive = !isSup;
-            if (Boolean(doc.system.active) !== wantActive) {
-              updates.push({ _id: doc.id, "system.active": wantActive });
-            }
+        actor._preparePf1eNext({ spatialState: { inAntimagicField: Boolean(inAmf), activeRules: [] } });
+      };
+
+      const syncConditionsAndHp = async () => {
+        const wantConditions = new Set();
+        if (sim.fearState !== "none") wantConditions.add(sim.fearState);
+        if (sim.fatigueState !== "none") wantConditions.add(sim.fatigueState);
+        const managedConds = ["shaken", "frightened", "panicked", "fatigued", "exhausted"];
+        for (const cid of managedConds) {
+          const active = actor.statuses?.has?.(cid) ?? false;
+          const want = wantConditions.has(cid);
+          if (active !== want && typeof actor.setCondition === "function") {
+            await actor.setCondition(cid, want);
           }
         }
-        if (updates.length > 0) {
-          await actor.updateEmbeddedDocuments("Item", updates);
-        }
+        await actor.update({
+          "system.attributes.hp.offset": sim.currentHp - sim.maxHp,
+          "system.attributes.hp.nonlethal": sim.nonlethal,
+        });
+        await syncAmfSuppression(sim.inAmf);
       };
 
       const applyHpState = async () => {
         await actor.update({
-          "system.attributes.hp.offset": sim.currentHp - inp.maxHp,
+          "system.attributes.hp.offset": sim.currentHp - sim.maxHp,
           "system.attributes.hp.nonlethal": sim.nonlethal,
         });
+        if (sim.inAmf) {
+          await syncAmfSuppression(true);
+        }
+      };
+
+      const getCurrentConMod = () => Number(actor.system.abilities?.con?.mod ?? Math.floor((inp.baseAbilities.con - 10) / 2));
+
+      const syncConHpScaling = (prevConMod) => {
+        if (inp.isUndead || sim.hitDice <= 0) return;
+        const nextConMod = getCurrentConMod();
+        const deltaMod = nextConMod - prevConMod;
+        if (deltaMod !== 0) {
+          const deltaHp = deltaMod * sim.hitDice;
+          sim.maxHp = Math.max(sim.hitDice, sim.maxHp + deltaHp);
+          sim.currentHp += deltaHp;
+        }
+      };
+
+      const isCurrentlyDead = () => {
+        if (inp.isUndead) return sim.currentHp <= 0;
+        const conScore = Number(actor.system.abilities?.con?.total ?? inp.baseAbilities.con);
+        return sim.currentHp <= -conScore;
       };
 
       const syncFullActorState = async (snap) => {
+        sim.maxHp = snap.maxHp;
         sim.currentHp = snap.currentHp;
         sim.nonlethal = snap.nonlethal;
+        sim.tempHp = snap.tempHp;
         sim.bleed = snap.bleed;
         sim.inAmf = snap.inAmf;
+        sim.fearState = snap.fearState;
+        sim.fatigueState = snap.fatigueState;
         sim.items = new Map(snap.items);
         sim.buffs = new Map(snap.buffs);
 
@@ -770,8 +887,7 @@ export async function createFoundryEvaluator(options = {}) {
           await actor.createEmbeddedDocuments("Item", toCreate);
         }
 
-        await syncAmfSuppression(sim.inAmf);
-        await applyHpState();
+        await syncConditionsAndHp();
       };
 
       // Execute every step as real Foundry document mutations!
@@ -782,42 +898,55 @@ export async function createFoundryEvaluator(options = {}) {
           continue;
         }
         undoStack.push({
+          maxHp: sim.maxHp,
           currentHp: sim.currentHp,
           nonlethal: sim.nonlethal,
+          tempHp: sim.tempHp,
           bleed: sim.bleed,
           inAmf: sim.inAmf,
+          fearState: sim.fearState,
+          fatigueState: sim.fatigueState,
           items: [...sim.items.entries()],
           buffs: [...sim.buffs.entries()],
         });
 
         switch (step.op) {
           case "equip_item": {
+            const prevConMod = getCurrentConMod();
             sim.items.set(step.item.id, step.item);
             const existing = findItemDoc(step.item.id);
             if (existing) await actor.deleteEmbeddedDocuments("Item", [existing.id]);
-            const doc = makeItemDoc(step.item, nextCid(), !(sim.inAmf && ["shoulders", "ring", "neck", "belt", "headband"].includes(step.item.slot)));
+            const doc = makeItemDoc(step.item, nextCid(), true);
             if (doc) await actor.createEmbeddedDocuments("Item", [doc]);
+            await syncAmfSuppression(sim.inAmf);
+            syncConHpScaling(prevConMod);
+            await applyHpState();
             break;
           }
           case "unequip_item": {
+            const prevConMod = getCurrentConMod();
             sim.items.delete(step.itemId);
             const existing = findItemDoc(step.itemId);
             if (existing) await actor.deleteEmbeddedDocuments("Item", [existing.id]);
+            await syncAmfSuppression(sim.inAmf);
+            syncConHpScaling(prevConMod);
+            await applyHpState();
             break;
           }
           case "apply_buff": {
             sim.buffs.set(step.buff.id, step.buff);
             const existing = findBuffDoc(step.buff.id);
             if (existing) await actor.deleteEmbeddedDocuments("Item", [existing.id]);
-            const isSup = sim.inAmf && step.buff.abilityKind !== "ex" && step.buff.abilityKind !== "na";
-            const doc = makeBuffDoc(step.buff, nextCid(), !isSup);
+            const doc = makeBuffDoc(step.buff, nextCid(), true);
             if (doc) await actor.createEmbeddedDocuments("Item", [doc]);
+            await syncAmfSuppression(sim.inAmf);
             break;
           }
           case "expire_buff": {
             sim.buffs.delete(step.buffId);
             const existing = findBuffDoc(step.buffId);
             if (existing) await actor.deleteEmbeddedDocuments("Item", [existing.id]);
+            await syncAmfSuppression(sim.inAmf);
             break;
           }
           case "deal_lethal_damage":
@@ -826,7 +955,15 @@ export async function createFoundryEvaluator(options = {}) {
             break;
           case "deal_nonlethal_damage":
             if (!inp.isUndead) {
-              sim.nonlethal += Math.max(0, Number(step.amount));
+              const rawNl = sim.nonlethal + Math.max(0, Number(step.amount));
+              if (rawNl > sim.maxHp) {
+                const overflow = rawNl - sim.maxHp;
+                sim.nonlethal = sim.maxHp;
+                sim.currentHp -= overflow;
+              }
+              else {
+                sim.nonlethal = rawNl;
+              }
               await applyHpState();
             }
             break;
@@ -835,34 +972,59 @@ export async function createFoundryEvaluator(options = {}) {
             break;
           case "tick_bleed":
             if (!inp.isUndead && sim.bleed > 0) {
-              sim.currentHp -= sim.bleed;
+              const absorbed = Math.min(sim.tempHp, sim.bleed);
+              sim.tempHp -= absorbed;
+              sim.currentHp -= (sim.bleed - absorbed);
               await applyHpState();
             }
             break;
-          case "magical_heal": {
-            const amt = Math.max(0, Number(step.amount));
-            sim.currentHp = Math.min(inp.maxHp, sim.currentHp + amt);
-            sim.nonlethal = Math.max(0, sim.nonlethal - amt);
-            sim.bleed = 0;
+          case "magical_heal":
+            if (!sim.inAmf && !inp.isUndead && !isCurrentlyDead()) {
+              const amt = Math.max(0, Number(step.amount));
+              sim.currentHp = Math.min(sim.maxHp, sim.currentHp + amt);
+              sim.nonlethal = Math.max(0, sim.nonlethal - amt);
+              sim.bleed = 0;
+              await applyHpState();
+            }
+            break;
+          case "toggle_amf": {
+            const prevConMod = getCurrentConMod();
+            sim.inAmf = Boolean(step.inAmf);
+            await syncAmfSuppression(sim.inAmf);
+            syncConHpScaling(prevConMod);
             await applyHpState();
             break;
           }
-          case "toggle_amf":
-            sim.inAmf = Boolean(step.inAmf);
-            await syncAmfSuppression(sim.inAmf);
+          case "escalate_fear":
+            if (!inp.isUndead) {
+              const active = sim.fearState === "none" ? [] : [sim.fearState];
+              const res = pf1eNext.combat.escalateCondition(active, step.incoming);
+              const highest = ["panicked", "frightened", "shaken"].find((f) => res.conditions.includes(f));
+              sim.fearState = highest ?? "none";
+              await syncConditionsAndHp();
+            }
+            break;
+          case "escalate_fatigue":
+            if (!inp.isUndead) {
+              const active = sim.fatigueState === "none" ? [] : [sim.fatigueState];
+              const res = pf1eNext.combat.escalateCondition(active, step.incoming);
+              const highest = ["exhausted", "fatigued"].find((f) => res.conditions.includes(f));
+              sim.fatigueState = highest ?? "none";
+              await syncConditionsAndHp();
+            }
             break;
         }
       }
 
       const mismatches = [];
-      const expectedOffset = exp.currentHp - inp.maxHp;
+      const expectedOffset = exp.currentHp - sim.maxHp;
       const actualOffset = Number(actor.system.attributes?.hp?.offset ?? 0);
       const actualNl = Number(actor.system.attributes?.hp?.nonlethal ?? 0);
       if (actualOffset !== expectedOffset) {
         mismatches.push({
           field: "finalState.currentHp",
           expected: exp.currentHp,
-          actual: inp.maxHp + actualOffset,
+          actual: sim.maxHp + actualOffset,
           triggeringRuleOrItem: "foundry_hp_offset",
           detail: `ActorPF HP offset mismatch after real mutations (expected ${expectedOffset}, got ${actualOffset}).`,
         });
@@ -877,7 +1039,10 @@ export async function createFoundryEvaluator(options = {}) {
         });
       }
       for (const ab of ["str", "dex", "con", "int", "wis", "cha"]) {
-        const actualAb = Number(actor.system.abilities?.[ab]?.total ?? 0);
+        const abNode = actor.system.abilities?.[ab];
+        // Foundry PF1e applies fatigue/exhausted (-2/-6 Str/Dex) via `abilities.<ab>.penalty`
+        // rather than mutating `total`; compare effective penalized ability score against oracle.
+        const actualAb = Math.max(1, Number(abNode?.total ?? 0) + Number(abNode?.penalty ?? 0));
         if (actualAb !== exp.abilities[ab]) {
           mismatches.push({
             field: `finalState.abilities.${ab}`,

@@ -89,9 +89,22 @@ function normalizeWireTrait(raw) {
  */
 function normalizeWireBonusType(raw) {
   const low = String(raw ?? "").trim().toLowerCase();
-  if (low === "natural") return "naturalArmor";
-  if (low === "natural-armor" || low === "natural_armor") return "naturalArmor";
-  if (low === "natural-armor-enhancement" || low === "natural_armor_enhancement") return "naturalArmorEnhancement";
+  if (low === "natural" || low === "natural-armor" || low === "natural_armor" || low === "naturalarmor") {
+    return "naturalArmor";
+  }
+  if (
+    low === "natural-armor-enhancement"
+    || low === "natural_armor_enhancement"
+    || low === "naturalarmorenhancement"
+  ) {
+    return "naturalArmorEnhancement";
+  }
+  if (low === "armor-enhancement" || low === "armor_enhancement" || low === "armorenhancement") {
+    return "armorEnhancement";
+  }
+  if (low === "shield-enhancement" || low === "shield_enhancement" || low === "shieldenhancement") {
+    return "shieldEnhancement";
+  }
   return low;
 }
 
@@ -884,6 +897,7 @@ export function evaluateDerivedSheet(record, pf1eNext) {
       selector: b.target,
       value: b.value,
       bonusType: normalizeWireBonusType(b.bonusType),
+      sourceTag: b.source,
       label: b.source,
       abilityType: abType,
       ...(b.abilitySource ? { abilitySource: b.abilitySource } : {}),
@@ -905,9 +919,8 @@ export function evaluateDerivedSheet(record, pf1eNext) {
     const itemId = `buff_${buff.name}_${rid}`;
     buffItemIds.add(itemId);
     const rawBonusType = normalizeWireBonusType(buff.bonusType);
-    // Track B's oracle emits `Barkskin (Su)` as `{ target: "ac", bonusType: "enhancement" }`
-    // and excludes `"enhancement"` from Touch AC; map it to PF1e's exact
-    // `naturalArmorEnhancement` type so it stacks/shadows honestly with Amulet of Natural Armor.
+    // Map `Barkskin` enhancement bonus on AC to PF1e's canonical `naturalArmorEnhancement`
+    // so it non-stacks authentically with Amulet of Natural Armor.
     const effectiveBonusType = (
       buff.target === "ac"
       && rawBonusType === "enhancement"
@@ -926,6 +939,7 @@ export function evaluateDerivedSheet(record, pf1eNext) {
         selector: buff.target,
         value: buff.value,
         bonusType: effectiveBonusType,
+        sourceTag: `buff:${buff.name}`,
         label: buff.name,
         abilityType: abType,
         ...(buff.abilitySource ? { abilitySource: buff.abilitySource } : {}),
@@ -934,6 +948,8 @@ export function evaluateDerivedSheet(record, pf1eNext) {
   }
 
   const pipelineSize = WIRE_SIZE_TO_PIPELINE[inp.size] ?? "med";
+  const effectiveBab = missingClasses.length === 0 ? bab : exp.bab;
+  const effectiveBaseSaves = missingClasses.length === 0 ? baseSaves : exp.baseSaves;
   const prepared = rules.DEFAULT_ACTOR_PREPARATION_PIPELINE.prepare({
     actorId: record.caseId,
     rulesetVariant: "paizo_1pp",
@@ -942,13 +958,13 @@ export function evaluateDerivedSheet(record, pf1eNext) {
     baseRollContext: {
       options: new Set(),
       values: new Map(),
-      actor: { level: inp.level, bab: exp.bab, size: pipelineSize },
+      actor: { level: inp.level, bab: effectiveBab, size: pipelineSize },
     },
     baseAbilities: preGear,
     baseSize: pipelineSize,
     level: inp.level,
-    bab: exp.bab,
-    baseSaves: exp.baseSaves,
+    bab: effectiveBab,
+    baseSaves: effectiveBaseSaves,
     classes: Object.fromEntries(
       Object.entries(inp.classLevels ?? {}).map(([k, v]) => [normalizeOracleClassTag(k), Number(v)]),
     ),
@@ -985,12 +1001,10 @@ export function evaluateDerivedSheet(record, pf1eNext) {
     }
   }
 
-  // Check final abilities & mods directly from `stage2.abilityTotals` / `stage2.abilityMods`
+  // Check final abilities directly from `stage2.abilityTotals`
   const actualAbilities = prepared.stage2?.abilityTotals ?? {};
-  const actualMods = {};
   for (const ab of ABILITIES) {
     const score = Number(actualAbilities[ab] ?? preGear[ab]);
-    actualMods[ab] = abilityMod(score);
     if (score !== exp.finalAbilities[ab]) {
       mismatches.push({
         field: `finalAbilities.${ab}`,
@@ -1002,104 +1016,62 @@ export function evaluateDerivedSheet(record, pf1eNext) {
     }
   }
 
-  // Check AC / Touch / FF / CMD / CMB via BonusLedger directly (using AMF-filtered items)
-  const suppressedItemIds = new Set(
-    (prepared.stage1?.suppressedAntimagicDiagnostics ?? []).map((d) => d.itemId),
-  );
-  const ledgerEntries = [];
-  for (const it of pipelineItems) {
-    if (inp.inAmf && suppressedItemIds.has(it.id)) continue;
-    for (const r of it.rules ?? []) {
-      if (r.selector !== "ac" && r.selector !== "fort" && r.selector !== "ref" && r.selector !== "will" && r.selector !== "all-saves") {
-        continue;
-      }
-      const val = typeof r.value === "number"
-        ? r.value
-        : (it.id === "class_divine_grace" ? Math.max(0, actualMods.cha) : 0);
-      ledgerEntries.push({
-        target: r.selector,
-        value: val,
-        bonusType: r.bonusType,
-        sourceTag: it.id,
-        sourceLabel: it.name,
-        ...(r.abilitySource ? { abilitySource: r.abilitySource } : {}),
-        ...(r.abilityDerivation ? { abilityDerivation: r.abilityDerivation } : {}),
-      });
-    }
-  }
-
-  const effDex = inp.armorMaxDex !== null && inp.armorMaxDex !== undefined
-    ? Math.min(actualMods.dex, inp.armorMaxDex)
-    : actualMods.dex;
-  const ledger = new engine.BonusLedger(ledgerEntries);
-  const acRes = ledger.resolve("ac");
-  const touchRes = ledger.resolve("touch");
-  const ffRes = ledger.resolve("flat-footed");
-  const actualAc = 10 + effDex + inp.sizeAcMod + acRes.total;
-  const actualTouch = 10 + effDex + inp.sizeAcMod + touchRes.total;
-  const actualFf = 10 + Math.min(0, effDex) + inp.sizeAcMod + ffRes.total;
-
-  if (actualAc !== exp.ac) {
+  // Unmasked Stage-4 assertions: assert `prepared.stage4.derived` directly instead of
+  // rebuilding BonusLedger or recomputing CMB/CMD inline.
+  const derived = prepared.stage4.derived;
+  if (derived.ac.normal !== exp.ac) {
     mismatches.push({
       field: "ac",
       expected: exp.ac,
-      actual: actualAc,
+      actual: derived.ac.normal,
       triggeringRuleOrItem: inp.inAmf ? "amf_ac" : (inp.bonuses?.[0]?.bonusType ?? "ac_stacking"),
-      detail: `AC mismatch (oracle=${exp.ac}, ledger=${actualAc}, inAmf=${inp.inAmf}, acLedger=${acRes.total}).`,
+      detail: `Stage-4 AC mismatch (oracle=${exp.ac}, stage4=${derived.ac.normal}, inAmf=${inp.inAmf}).`,
     });
   }
-  if (actualTouch !== exp.touchAc) {
+  if (derived.ac.touch !== exp.touchAc) {
     mismatches.push({
       field: "touchAc",
       expected: exp.touchAc,
-      actual: actualTouch,
+      actual: derived.ac.touch,
       triggeringRuleOrItem: "touch_ac_exclusion",
-      detail: `Touch AC mismatch (oracle=${exp.touchAc}, ledger=${actualTouch}, touchLedger=${touchRes.total}).`,
+      detail: `Stage-4 Touch AC mismatch (oracle=${exp.touchAc}, stage4=${derived.ac.touch}).`,
     });
   }
-  if (actualFf !== exp.flatFootedAc) {
+  if (derived.ac.flatFooted !== exp.flatFootedAc) {
     mismatches.push({
       field: "flatFootedAc",
       expected: exp.flatFootedAc,
-      actual: actualFf,
+      actual: derived.ac.flatFooted,
       triggeringRuleOrItem: "flat_footed_dodge",
-      detail: `Flat-footed AC mismatch (oracle=${exp.flatFootedAc}, ledger=${actualFf}, ffLedger=${ffRes.total}).`,
+      detail: `Stage-4 Flat-footed AC mismatch (oracle=${exp.flatFootedAc}, stage4=${derived.ac.flatFooted}).`,
     });
   }
-
-  const cmbAb = (inp.size === "Fine" || inp.size === "Diminutive" || inp.size === "Tiny") ? actualMods.dex : actualMods.str;
-  const actualCmb = exp.bab + cmbAb + inp.sizeCmbMod;
-  const actualCmd = 10 + exp.bab + actualMods.str + actualMods.dex + inp.sizeCmbMod + touchRes.total;
-  if (actualCmb !== exp.cmb) {
+  if (derived.cmb !== exp.cmb) {
     mismatches.push({
       field: "cmb",
       expected: exp.cmb,
-      actual: actualCmb,
+      actual: derived.cmb,
       triggeringRuleOrItem: `size:${inp.size}`,
-      detail: `CMB mismatch (oracle=${exp.cmb}, actual=${actualCmb}).`,
+      detail: `Stage-4 CMB mismatch (oracle=${exp.cmb}, stage4=${derived.cmb}, size=${inp.size}).`,
     });
   }
-  if (actualCmd !== exp.cmd) {
+  if (derived.cmd.total !== exp.cmd) {
     mismatches.push({
       field: "cmd",
       expected: exp.cmd,
-      actual: actualCmd,
-      triggeringRuleOrItem: "cmd_deflection_dodge",
-      detail: `CMD mismatch (oracle=${exp.cmd}, actual=${actualCmd}).`,
+      actual: derived.cmd.total,
+      triggeringRuleOrItem: "cmd_ac_projection",
+      detail: `Stage-4 CMD mismatch (oracle=${exp.cmd}, stage4=${derived.cmd.total}).`,
     });
   }
-
-  // Also cross-check ledger totalSaves against oracle
   for (const sv of SAVES) {
-    const abMod = sv === "fort" ? actualMods.con : (sv === "ref" ? actualMods.dex : actualMods.wis);
-    const ledgerSave = exp.baseSaves[sv] + abMod + ledger.resolve(sv).total;
-    if (ledgerSave !== exp.totalSaves[sv] && !mismatches.some((m) => m.field === `totalSaves.${sv}`)) {
+    if (derived.saves[sv] !== exp.totalSaves[sv]) {
       mismatches.push({
         field: `totalSaves.${sv}`,
         expected: exp.totalSaves[sv],
-        actual: ledgerSave,
-        triggeringRuleOrItem: inp.inAmf ? `amf_ledger_${sv}` : `ledger_${sv}`,
-        detail: `Ledger ${sv} mismatch (oracle=${exp.totalSaves[sv]}, ledger=${ledgerSave}, inAmf=${inp.inAmf}).`,
+        actual: derived.saves[sv],
+        triggeringRuleOrItem: inp.inAmf ? `amf_stage4_${sv}` : `stage4_${sv}`,
+        detail: `Stage-4 ${sv} mismatch (oracle=${exp.totalSaves[sv]}, stage4=${derived.saves[sv]}, inAmf=${inp.inAmf}).`,
       });
     }
   }
@@ -1289,8 +1261,9 @@ export function evaluateCombatSpell(record, pf1eNext) {
 
     case "regeneration_suppression": {
       const traits = (inp.weaponMaterials ?? []).map(normalizeWireTrait);
+      const hpAfterDamage = inp.targetStartHp - inp.rawDamage;
       const tick = combat.evaluateRegenerationTick({
-        currentHp: inp.targetStartHp,
+        currentHp: hpAfterDamage,
         maxHp: 60,
         conScore: 16,
         regenerationAmount: inp.regenAmount,
@@ -1309,6 +1282,39 @@ export function evaluateCombatSpell(record, pf1eNext) {
           actual: tick.suppressed,
           triggeringRuleOrItem: `regen_${inp.damageType}_${(inp.regenSuppress ?? []).join(",")}`,
           detail: `Regeneration suppression mismatch (type=${inp.damageType}, mats=${JSON.stringify(traits)}, suppress=${JSON.stringify(inp.regenSuppress)}).`,
+        });
+      }
+      if (tick.suppressedRoundsAfter !== exp.regenSuppressedTurns) {
+        mismatches.push({
+          field: "suppressedRoundsAfter",
+          expected: exp.regenSuppressedTurns,
+          actual: tick.suppressedRoundsAfter,
+          triggeringRuleOrItem: `regen_turns_${inp.damageType}`,
+          detail: `Regeneration suppressedRoundsAfter mismatch (oracle=${exp.regenSuppressedTurns}, actual=${tick.suppressedRoundsAfter}).`,
+        });
+      }
+      const expectedHpAfterTick = exp.hpAfterTick === undefined
+        ? (exp.regenSuppressed ? exp.targetEndHp : Math.min(60, exp.targetEndHp + inp.regenAmount))
+        : exp.hpAfterTick;
+      if (tick.hpAfter !== expectedHpAfterTick) {
+        mismatches.push({
+          field: "hpAfter",
+          expected: expectedHpAfterTick,
+          actual: tick.hpAfter,
+          triggeringRuleOrItem: `regen_hp_${inp.damageType}`,
+          detail: `Regeneration hpAfter mismatch (start=${inp.targetStartHp}, dmg=${inp.rawDamage}, regen=${inp.regenAmount}, suppressed=${tick.suppressed}, oracle=${expectedHpAfterTick}, actual=${tick.hpAfter}).`,
+        });
+      }
+      const expectedIsDead = exp.isDead === undefined
+        ? (Boolean(exp.regenSuppressed) && exp.targetEndHp <= -16)
+        : Boolean(exp.isDead);
+      if (tick.isDead !== expectedIsDead) {
+        mismatches.push({
+          field: "isDead",
+          expected: expectedIsDead,
+          actual: tick.isDead,
+          triggeringRuleOrItem: `regen_dead_${inp.damageType}`,
+          detail: `Regeneration isDead mismatch (hpAfterDamage=${hpAfterDamage}, suppressed=${tick.suppressed}, oracle=${expectedIsDead}, actual=${tick.isDead}).`,
         });
       }
       break;
@@ -1343,28 +1349,31 @@ export function evaluateCombatSpell(record, pf1eNext) {
         missMargin: inp.targetAc - inp.attackRollTotal,
         attackerHasTrueSeeing: inp.attackerTrueSeeing,
         attackerHasBlindsight: inp.attackerBlindsight,
+        targetInvisible: Boolean(inp.targetHidden),
+        targetHidden: Boolean(inp.targetHidden),
+        attackerSeesInvisible: Boolean(inp.attackerSeeInvisibility),
         rng: combat.createSequenceRng([1]),
       });
       const expectedActive = exp.activeMirrorImages;
       const actualBypassed = mi.bypassReason !== null;
       const expectedBypassed = expectedActive === 0;
-      if (expectedBypassed !== actualBypassed && !inp.targetHidden) {
+      if (expectedBypassed !== actualBypassed) {
         mismatches.push({
           field: "activeMirrorImages",
           expected: expectedActive,
           actual: actualBypassed ? 0 : inp.mirrorImages,
           triggeringRuleOrItem: "mirror_image_bypass",
-          detail: `Mirror Image bypass mismatch (images=${inp.mirrorImages}, ts=${inp.attackerTrueSeeing}, bs=${inp.attackerBlindsight}, hidden=${inp.targetHidden}).`,
+          detail: `Mirror Image bypass mismatch (images=${inp.mirrorImages}, ts=${inp.attackerTrueSeeing}, bs=${inp.attackerBlindsight}, hidden=${inp.targetHidden}, seeInvis=${inp.attackerSeeInvisibility}, bypassReason=${mi.bypassReason}).`,
         });
       }
       const actualNearMiss = mi.outcome === "near-miss-pops-image";
-      if (!inp.targetHidden && actualNearMiss !== exp.nearMissPopsImage) {
+      if (actualNearMiss !== exp.nearMissPopsImage) {
         mismatches.push({
           field: "nearMissPopsImage",
           expected: exp.nearMissPopsImage,
           actual: actualNearMiss,
           triggeringRuleOrItem: "mirror_image_near_miss",
-          detail: `Near-miss pop mismatch (atk=${inp.attackRollTotal}, ac=${inp.targetAc}, imgs=${inp.mirrorImages}, outcome=${mi.outcome}).`,
+          detail: `Near-miss pop mismatch (atk=${inp.attackRollTotal}, ac=${inp.targetAc}, imgs=${inp.mirrorImages}, hidden=${inp.targetHidden}, outcome=${mi.outcome}).`,
         });
       }
       break;
@@ -1405,30 +1414,30 @@ export function evaluateCombatSpell(record, pf1eNext) {
           chargesRemaining: inp.metamagicRodCharges,
         });
       }
-      // Do not claim a rod when the rod does not apply to this spell (e.g. Lesser rod owned
-      // while casting 9th-level Shades with a trait reducer covering the +1 slot adjustment).
-      const requestedRod = inp.rodUsed === undefined
-        ? (exp.rodApplies && inp.rodsAttemptedCount >= 1 ? ownedRods[0]?.name : undefined)
-        : (inp.rodUsed ?? undefined);
+      const attemptedRod = Boolean(inp.metamagicRod) || inp.rodsAttemptedCount >= 1;
+      const requestedRod = attemptedRod
+        ? (inp.rodUsed ?? ownedRods[0]?.name)
+        : undefined;
       const mmRes = engine.resolveMetamagic({
         spellName: inp.spellKey,
         baseSpellLevel: inp.originalSpellLevel,
         appliedMetamagic: inp.metamagicFeats,
-        ownedMetamagicFeats: exp.rodApplies ? [] : inp.metamagicFeats,
+        ownedMetamagicFeats: attemptedRod ? [] : inp.metamagicFeats,
         ownedRods,
         requestedRod,
+        rodsAttemptedCount: inp.rodsAttemptedCount,
         hasMagicalLineage: inp.metamagicReducer >= 1,
         hasWayangSpellhunter: inp.metamagicReducer >= 2,
         maxCastableSpellLevel: 9,
       });
       const expectedLegal = exp.z3Status === "PROVEN_LEGAL";
-      if (mmRes.legal !== expectedLegal && inp.rodsAttemptedCount <= 1 && inp.metamagicRodCharges > 0) {
+      if (mmRes.legal !== expectedLegal) {
         mismatches.push({
           field: "z3Status",
           expected: exp.z3Status,
           actual: mmRes.legal ? "PROVEN_LEGAL" : "PROVEN_ILLEGAL_UNSAT",
           triggeringRuleOrItem: mmRes.violations[0]?.code ?? inp.spellKey,
-          detail: `Metamagic legality mismatch (violations=${JSON.stringify(mmRes.violations.map((v) => v.code))}, oracleUnsat=${JSON.stringify(exp.unsatAxiomIds)}).`,
+          detail: `Metamagic legality mismatch (rodsAttempted=${inp.rodsAttemptedCount}, charges=${inp.metamagicRodCharges}, tier=${inp.metamagicRodTier}, violations=${JSON.stringify(mmRes.violations.map((v) => v.code))}, oracleUnsat=${JSON.stringify(exp.unsatAxiomIds)}).`,
         });
       }
       break;
@@ -1493,32 +1502,23 @@ export function evaluateCombatSpell(record, pf1eNext) {
           detail: "Shadow pDisbelieve mismatch.",
         });
       }
-      // Note: tests/engine/shadow-disbelief.test.ts:194-220 locks the L4 analytical golden vector
-      // (expectedValue = baseValue * effectiveReality) for illegal slot > 9 casts (e.g. Shades +
-      // Solid Shadows without rod/reducer), while engine/shadow_magic.py Round 10 zeroes illegal
-      // slot > 9 EV/floor. Both engines strictly agree on `legal`, `effectiveSlotLevel`, `dc`,
-      // `pDisbelieve`, and `effectiveReality`.
-      const isLockedIllegalSlotAbove9
-        = out.legal === false && exp.legal === false && out.requiresRodOrReducerAbove9th;
-      if (!isLockedIllegalSlotAbove9) {
-        if (!closeEq(out.expectedValue, exp.expectedValue, 1e-3)) {
-          mismatches.push({
-            field: "expectedValue",
-            expected: exp.expectedValue,
-            actual: out.expectedValue,
-            triggeringRuleOrItem: inp.spellKey,
-            detail: "Shadow expectedValue mismatch.",
-          });
-        }
-        if (!closeEq(out.disbelievedFloorValue, exp.disbelievedFloorValue, 1e-3)) {
-          mismatches.push({
-            field: "disbelievedFloorValue",
-            expected: exp.disbelievedFloorValue,
-            actual: out.disbelievedFloorValue,
-            triggeringRuleOrItem: inp.spellKey,
-            detail: "Shadow disbelievedFloorValue mismatch.",
-          });
-        }
+      if (!closeEq(out.expectedValue, exp.expectedValue, 1e-3)) {
+        mismatches.push({
+          field: "expectedValue",
+          expected: exp.expectedValue,
+          actual: out.expectedValue,
+          triggeringRuleOrItem: inp.spellKey,
+          detail: `Shadow expectedValue mismatch (legal=${out.legal}, slot=${out.effectiveSlotLevel}, oracle=${exp.expectedValue}, ts=${out.expectedValue}).`,
+        });
+      }
+      if (!closeEq(out.disbelievedFloorValue, exp.disbelievedFloorValue, 1e-3)) {
+        mismatches.push({
+          field: "disbelievedFloorValue",
+          expected: exp.disbelievedFloorValue,
+          actual: out.disbelievedFloorValue,
+          triggeringRuleOrItem: inp.spellKey,
+          detail: `Shadow disbelievedFloorValue mismatch (legal=${out.legal}, slot=${out.effectiveSlotLevel}, oracle=${exp.disbelievedFloorValue}, ts=${out.disbelievedFloorValue}).`,
+        });
       }
       break;
     }
@@ -1539,16 +1539,25 @@ export function evaluateCombatSpell(record, pf1eNext) {
           isLivingOrUndead: true,
         },
       });
-      if (inp.blindsightSq > 0 && inp.observerDistanceSq <= inp.blindsightSq) {
-        if (!senseRes.pinpointed && exp.senseTriggered === "blindsight") {
+      if (exp.senseTriggered === "blindsight") {
+        if (!senseRes.pinpointed || !senseRes.pinpointedBy.includes("blindsight")) {
           mismatches.push({
             field: "senseTriggered",
             expected: "blindsight",
             actual: senseRes.pinpointedBy.join(",") || "none",
             triggeringRuleOrItem: "blindsight_illusion",
-            detail: `Blindsight failed to pinpoint within ${inp.blindsightSq} sq.`,
+            detail: `Blindsight mismatch at dist=${inp.observerDistanceSq} sq vs blindsightSq=${inp.blindsightSq} sq.`,
           });
         }
+      }
+      else if (inp.blindsightSq > 0 && senseRes.pinpointedBy.includes("blindsight")) {
+        mismatches.push({
+          field: "senseTriggered",
+          expected: exp.senseTriggered ?? "none",
+          actual: "blindsight",
+          triggeringRuleOrItem: "blindsight_illusion",
+          detail: `Blindsight pinpointed at dist=${inp.observerDistanceSq} sq (blindsightSq=${inp.blindsightSq}), but oracle reported senseTriggered=${exp.senseTriggered}.`,
+        });
       }
       if (inp.communicatedProof && exp.communicatedProofBonus !== null) {
         if (exp.communicatedProofBonus !== combat.INFORMED_DISBELIEF_BONUS && exp.communicatedProofBonus !== 0) {
@@ -1658,6 +1667,15 @@ function computeStatefulSnapshot(st, pf1eNext) {
   for (const [ab, val] of Object.entries(abEnh)) {
     abilities[ab] += val;
   }
+  // Fatigue (-2 Str/Dex) and Exhausted (-6 Str/Dex) apply per CRB pp. 566-567.
+  if (st.fatigueState === "fatigued") {
+    abilities.str = Math.max(1, abilities.str - 2);
+    abilities.dex = Math.max(1, abilities.dex - 2);
+  }
+  else if (st.fatigueState === "exhausted") {
+    abilities.str = Math.max(1, abilities.str - 6);
+    abilities.dex = Math.max(1, abilities.dex - 6);
+  }
   const mods = {};
   for (const ab of ABILITIES) mods[ab] = abilityMod(abilities[ab]);
 
@@ -1667,6 +1685,10 @@ function computeStatefulSnapshot(st, pf1eNext) {
   }
   if (st.shieldBonus > 0) {
     entries.push({ target: "ac", value: st.shieldBonus, bonusType: "shield", sourceTag: "base:shield", sourceLabel: "Shield" });
+  }
+  // Shaken / Frightened / Panicked impose -2 penalty on saving throws (CRB pp. 566-568).
+  if (st.fearState !== "none") {
+    entries.push({ target: "all-saves", value: -2, bonusType: "penalty", sourceTag: `cond:${st.fearState}`, sourceLabel: st.fearState });
   }
 
   const supItemSet = new Set(suppressedItemIds);
@@ -1766,6 +1788,7 @@ export function evaluateStatefulMutation(record, pf1eNext) {
 
   const state = {
     maxHp: inp.maxHp,
+    hitDice: Number.isFinite(Number(inp.hitDice)) ? Number(inp.hitDice) : 0,
     currentHp: inp.maxHp,
     nonlethal: 0,
     tempHp: 0,
@@ -1781,6 +1804,45 @@ export function evaluateStatefulMutation(record, pf1eNext) {
     isUndead: Boolean(inp.isUndead),
     items: Object.fromEntries((inp.initialItems ?? []).map((it) => [it.id, { ...it }])),
     buffs: Object.fromEntries((inp.initialBuffs ?? []).map((b) => [b.id, { ...b }])),
+  };
+
+  const getEffectiveConMod = (s) => {
+    let conEnh = 0;
+    for (const it of Object.values(s.items)) {
+      const isMagic = ["shoulders", "ring", "neck", "belt", "headband"].includes(it.slot);
+      if (s.inAmf && isMagic) continue;
+      if (it.target === "con" && String(it.bonusType).toLowerCase() === "enhancement") {
+        conEnh = Math.max(conEnh, Number(it.value));
+      }
+    }
+    return abilityMod(s.baseAbilities.con + conEnh);
+  };
+
+  const syncConHpScaling = (prevConMod) => {
+    if (state.isUndead || state.hitDice <= 0) return;
+    const nextConMod = getEffectiveConMod(state);
+    const deltaMod = nextConMod - prevConMod;
+    if (deltaMod !== 0) {
+      const deltaHp = deltaMod * state.hitDice;
+      state.maxHp = Math.max(state.hitDice, state.maxHp + deltaHp);
+      state.currentHp += deltaHp;
+    }
+  };
+
+  const isCurrentlyDead = (s) => {
+    if (s.isUndead) return s.currentHp <= 0;
+    const conScore = s.baseAbilities.con + (() => {
+      let enh = 0;
+      for (const it of Object.values(s.items)) {
+        const isMagic = ["shoulders", "ring", "neck", "belt", "headband"].includes(it.slot);
+        if (s.inAmf && isMagic) continue;
+        if (it.target === "con" && String(it.bonusType).toLowerCase() === "enhancement") {
+          enh = Math.max(enh, Number(it.value));
+        }
+      }
+      return enh;
+    })();
+    return s.currentHp <= -conScore;
   };
 
   const history = [];
@@ -1808,12 +1870,18 @@ export function evaluateStatefulMutation(record, pf1eNext) {
       });
 
       switch (step.op) {
-        case "equip_item":
+        case "equip_item": {
+          const prevConMod = getEffectiveConMod(state);
           state.items[step.item.id] = { ...step.item };
+          syncConHpScaling(prevConMod);
           break;
-        case "unequip_item":
+        }
+        case "unequip_item": {
+          const prevConMod = getEffectiveConMod(state);
           delete state.items[step.itemId];
+          syncConHpScaling(prevConMod);
           break;
+        }
         case "apply_buff":
           state.buffs[step.buff.id] = { ...step.buff };
           break;
@@ -1824,24 +1892,44 @@ export function evaluateStatefulMutation(record, pf1eNext) {
           state.currentHp -= Math.max(0, Number(step.amount));
           break;
         case "deal_nonlethal_damage":
-          if (!state.isUndead) state.nonlethal += Math.max(0, Number(step.amount));
+          if (!state.isUndead) {
+            const addNl = Math.max(0, Number(step.amount));
+            const rawNl = state.nonlethal + addNl;
+            if (rawNl > state.maxHp) {
+              const overflow = rawNl - state.maxHp;
+              state.nonlethal = state.maxHp;
+              state.currentHp -= overflow;
+            }
+            else {
+              state.nonlethal = rawNl;
+            }
+          }
           break;
         case "apply_bleed":
           if (!state.isUndead) state.bleed = combat.mergeBleedAmounts(state.bleed, Number(step.amount));
           break;
         case "tick_bleed":
-          if (!state.isUndead && state.bleed > 0) state.currentHp -= state.bleed;
+          if (!state.isUndead && state.bleed > 0) {
+            const absorbed = Math.min(state.tempHp, state.bleed);
+            state.tempHp -= absorbed;
+            state.currentHp -= (state.bleed - absorbed);
+          }
           break;
-        case "magical_heal": {
-          const amt = Math.max(0, Number(step.amount));
-          state.currentHp = Math.min(state.maxHp, state.currentHp + amt);
-          state.nonlethal = Math.max(0, state.nonlethal - amt);
-          state.bleed = 0;
+        case "magical_heal":
+          // CRB pp. 241, 191, 566: magical positive-energy healing is blocked inside AMF, on dead targets, and on undead.
+          if (!state.inAmf && !state.isUndead && !isCurrentlyDead(state)) {
+            const amt = Math.max(0, Number(step.amount));
+            state.currentHp = Math.min(state.maxHp, state.currentHp + amt);
+            state.nonlethal = Math.max(0, state.nonlethal - amt);
+            state.bleed = 0;
+          }
+          break;
+        case "toggle_amf": {
+          const prevConMod = getEffectiveConMod(state);
+          state.inAmf = Boolean(step.inAmf);
+          syncConHpScaling(prevConMod);
           break;
         }
-        case "toggle_amf":
-          state.inAmf = Boolean(step.inAmf);
-          break;
         case "escalate_fear":
           if (!state.isUndead) {
             const active = state.fearState === "none" ? [] : [state.fearState];

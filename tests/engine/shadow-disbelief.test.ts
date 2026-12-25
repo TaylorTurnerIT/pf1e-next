@@ -191,6 +191,9 @@ const PYTHON_ORACLE_VECTORS: ReadonlyArray<{
     },
   },
   {
+    // RAW (CRB pp. 340-341; UM p. 156; engine/shadow_magic.py Round-10 hardening):
+    // Casting Shades (9th) + Solid Shadows (+1) without a rod or reducer requires a 10th-level slot,
+    // which is illegal and produces strictly 0.0 expectedValue, 0.0 disbelievedFloorValue, and Infinity break-even.
     label: "Shades + Solid Shadows without rod/reducer (L10 illegal)",
     input: {
       spellKey: "shades",
@@ -209,13 +212,13 @@ const PYTHON_ORACLE_VECTORS: ReadonlyArray<{
       dc: 27,
       pDisbelieve: 0.25,
       effectiveReality: 1.0,
-      expectedMultiplier: 1.0,
-      expectedValue: 45.0,
+      expectedMultiplier: 0.0,
+      expectedValue: 0.0,
       variance: 0.0,
       stdDev: 0.0,
-      disbelievedFloorValue: 45.0,
-      cvarTail10Pct: 45.0,
-      breakEvenVersatilityFactor: 1.0,
+      disbelievedFloorValue: 0.0,
+      cvarTail10Pct: 0.0,
+      breakEvenVersatilityFactor: Number.POSITIVE_INFINITY,
     },
   },
   {
@@ -303,9 +306,13 @@ describe("ShadowDisbeliefResolver — Exact Parity with engine/shadow_magic.py (
       expect(Math.abs(actual.stdDev - vec.expected.stdDev)).toBeLessThan(1e-9);
       expect(Math.abs(actual.disbelievedFloorValue - vec.expected.disbelievedFloorValue)).toBeLessThan(1e-9);
       expect(Math.abs(actual.cvarTail10Pct - vec.expected.cvarTail10Pct)).toBeLessThan(1e-9);
-      expect(
-        Math.abs(actual.breakEvenVersatilityFactor - vec.expected.breakEvenVersatilityFactor),
-      ).toBeLessThan(1e-9);
+      if (Number.isFinite(vec.expected.breakEvenVersatilityFactor)) {
+        expect(
+          Math.abs(actual.breakEvenVersatilityFactor - vec.expected.breakEvenVersatilityFactor),
+        ).toBeLessThan(1e-9);
+      } else {
+        expect(actual.breakEvenVersatilityFactor).toBe(vec.expected.breakEvenVersatilityFactor);
+      }
       expect(actual.originalBookVerified).toBe(false);
     });
   }

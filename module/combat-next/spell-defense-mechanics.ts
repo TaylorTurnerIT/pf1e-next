@@ -249,24 +249,21 @@ export function evaluateConcealmentMissChance(
           effectivePercent = 0;
           bypassedBy.push("force+seeInvisibleOrEthereal");
         } else if (canSeeEtherealOrInvis) {
-          // Visual/invisibility component pierced; 20% ethereal Blink miss chance remains.
+          // Visual/invisibility component pierced; 20% ethereal Blink miss chance remains (CRB p. 249).
           effectivePercent = Math.min(basePercent, 20);
           if (counters.trueSeeing) bypassedBy.push("trueSeeing(visual-only)");
           if (counters.seeInvisibility) bypassedBy.push("seeInvisibility(visual-only)");
           if (counters.seeEthereal) bypassedBy.push("seeEthereal(visual-only)");
         } else if (attackMode === "force") {
-          // Force strikes ethereal creatures; 20% visual miss chance still remains without seeing invisible/ethereal.
+          // Force strikes ethereal creatures; 20% visual miss chance still remains without seeing invisible/ethereal (CRB p. 249).
           effectivePercent = Math.min(basePercent, 20);
           bypassedBy.push("force(ethereal-only)");
-        } else if (counters.blindsight) {
-          // Blindsight perceives position on Material plane, not etherealness -> 20% remains.
-          effectivePercent = Math.min(basePercent, 20);
-          bypassedBy.push("blindsight(visual-only)");
         } else if (isRangedSeeking) {
           // Seeking negates concealment component; ethereal 20% still remains unless Force + see invis/ethereal.
           effectivePercent = Math.min(basePercent, 20);
           bypassedBy.push("seekingWeapon(concealment-only)");
         }
+        // CRB p. 249 & Bestiary 1 p. 298: Blindsight cannot perceive ethereal creatures and does NOT reduce Blink's 50% miss chance.
         break;
       }
 
@@ -347,23 +344,41 @@ export function evaluateConcealmentMissChance(
     });
   }
 
-  // Strict max-wins non-stacking across all remaining un-bypassed sources.
-  let effectiveMissChance = 0;
-  let dominantSource: ConcealmentSourceKind | "attackerBlinded" | null = null;
+  // Strict max-wins non-stacking across concealment sources (CRB p. 197), while Blink's ethereal
+  // phase miss chance (CRB p. 249) combines independently with concealment: 1 - (1 - p_conc) * (1 - p_blink).
+  let maxConcealmentPercent = 0;
+  let dominantConcealmentSource: ConcealmentSourceKind | "attackerBlinded" | null = null;
+  let maxBlinkPercent = 0;
+
   for (const src of evaluatedSources) {
-    if (src.effectivePercent > effectiveMissChance) {
-      effectiveMissChance = src.effectivePercent;
-      dominantSource = src.kind;
+    if (src.kind === "blink") {
+      if (src.effectivePercent > maxBlinkPercent) {
+        maxBlinkPercent = src.effectivePercent;
+      }
+    } else if (src.effectivePercent > maxConcealmentPercent) {
+      maxConcealmentPercent = src.effectivePercent;
+      dominantConcealmentSource = src.kind;
     }
   }
 
+  let effectiveMissChance = 0;
+  let dominantSource: ConcealmentSourceKind | "attackerBlinded" | null = null;
+  if (maxConcealmentPercent > 0 && maxBlinkPercent > 0) {
+    effectiveMissChance = Math.round(
+      (1 - (1 - maxConcealmentPercent / 100) * (1 - maxBlinkPercent / 100)) * 100,
+    );
+    dominantSource = maxBlinkPercent >= maxConcealmentPercent ? "blink" : dominantConcealmentSource;
+  } else if (maxBlinkPercent > 0) {
+    effectiveMissChance = maxBlinkPercent;
+    dominantSource = "blink";
+  } else if (maxConcealmentPercent > 0) {
+    effectiveMissChance = maxConcealmentPercent;
+    dominantSource = dominantConcealmentSource;
+  }
+
   // CRB p. 249: Blind-Fight does not help against Blink's ethereal miss chance.
-  const hasNonBlinkDominantSource = evaluatedSources.some(
-    (src) =>
-      src.kind !== "blink" &&
-      effectiveMissChance > 0 &&
-      src.effectivePercent >= effectiveMissChance,
-  );
+  const hasNonBlinkDominantSource =
+    maxConcealmentPercent > 0 && maxBlinkPercent === 0;
   const blindFightEligible = Boolean(
     counters.blindFight &&
       attackMode === "melee" &&
@@ -424,6 +439,7 @@ export type MirrorImageBypassReason =
   | "true-seeing"
   | "blindsight"
   | "attacker-eyes-closed-or-blinded"
+  | "target-invisible"
   | null;
 
 export interface MirrorImageHitInput {
@@ -436,6 +452,12 @@ export interface MirrorImageHitInput {
   readonly attackerHasTrueSeeing?: boolean;
   readonly attackerHasBlindsight?: boolean;
   readonly attackerEyesClosedOrBlinded?: boolean;
+  /** True when the target is invisible (CRB p. 314: Mirror Image has no effect if attacker cannot see target). */
+  readonly targetInvisible?: boolean;
+  /** True when the target is hidden / unseen by the attacker (CRB p. 314). */
+  readonly targetHidden?: boolean;
+  /** True when the attacker has See Invisibility or another effect revealing an invisible target. */
+  readonly attackerSeesInvisible?: boolean;
   readonly rng?: CombatRng;
 }
 
@@ -478,8 +500,10 @@ export function evaluateMirrorImageHit(
   input: MirrorImageHitInput,
 ): MirrorImageHitResult {
   const images = Math.min(8, finiteInt(input.currentImages, 0, 0));
+  const targetUnseen = Boolean((input.targetInvisible || input.targetHidden) && !input.attackerSeesInvisible);
   const requiresConcealmentHandoff = Boolean(
-    input.attackerEyesClosedOrBlinded &&
+    (input.attackerEyesClosedOrBlinded || targetUnseen) &&
+      !input.attackerHasTrueSeeing &&
       !input.attackerHasBlindsight &&
       !input.isAreaEffect &&
       !input.isMagicMissile,
@@ -498,6 +522,8 @@ export function evaluateMirrorImageHit(
     bypassReason = "blindsight";
   } else if (input.attackerEyesClosedOrBlinded) {
     bypassReason = "attacker-eyes-closed-or-blinded";
+  } else if (targetUnseen) {
+    bypassReason = "target-invisible";
   }
 
   if (bypassReason !== null) {
