@@ -2155,7 +2155,7 @@ async function main() {
       const pc = game.actors.get(pcId);
       // Seed bleed + active concentration so Turn-Start Strip is guaranteed rich & live
       await pc.setFlag("pf1-next", "bleedAmount", 2);
-      await pc.setFlag("pf1-next", "concentration", { active: true, spellName: "Haste", id: "haste-conc" });
+      await pc.setFlag("pf1-next", "concentration", { active: true, spellName: "Detect Magic", id: "detect-magic-conc" });
       await pc.update({ "system.attributes.conditions.bleed": true });
 
       const combat = await Combat.create({ scene: canvas.scene.id, active: true });
