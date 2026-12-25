@@ -1,4 +1,4 @@
-{{! Opt-In Spellbook Metamagic Drawer (Progressive Disclosure — Never Rendered on Combat Sheet) }}
+{{! Opt-In Spellbook Metamagic Drawer (Zero-Scroll Two-Column Architecture — Never Rendered on Combat Sheet) }}
 <section
   class="pf1n-app-shell pf1-next-metamagic-drawer"
   role="dialog"
@@ -80,152 +80,156 @@
 
   {{#if hasSelectedSpell}}
   <div class="pf1n-app-body pf1-next-drawer-body">
-    {{#if hasOwnedFeats}}
-    <section class="pf1-next-mm-section" data-section="feats">
-      <h4 class="pf1-next-section-label">Metamagic Feats</h4>
-      <div class="pf1-next-mm-feat-list" role="group" aria-label="Owned Metamagic Feats">
-        {{#each featRows}}
-        <button
-          type="button"
-          class="pf1-next-mm-feat-row{{#if active}} is-active{{/if}}"
-          data-action="toggleMetamagic"
-          data-metamagic="{{key}}"
-          aria-pressed="{{#if active}}true{{else}}false{{/if}}"
-        >
-          <span class="pf1-next-mm-feat-main">
-            <span class="pf1-next-mm-feat-name">{{shortLabel}}</span>
-            <span class="pf1-next-mm-feat-summary">{{summary}}</span>
-          </span>
-          <span class="pf1-next-mm-feat-cost">
-            {{#if coveredByRod}}
-            <span class="pf1n-tag pf1n-tag--accent pf1-next-mm-tag">Rod</span>
-            {{else if coveredByPerfection}}
-            <span class="pf1n-tag pf1n-tag--ok pf1-next-mm-tag">Free</span>
-            {{else}}
-            <span class="pf1-next-mm-adjust">{{slotAdjustLabel}}</span>
-            {{/if}}
-          </span>
-        </button>
-        {{/each}}
-      </div>
-
-      {{#if showHeightenSelector}}
-      <div class="pf1-next-mm-heighten-bar">
-        <label class="pf1-next-mm-heighten-label" for="pf1-next-heighten-level">Heighten To</label>
-        <div class="pf1n-select-wrap">
-          <select
-            id="pf1-next-heighten-level"
-            class="pf1-next-mm-select"
-            data-action="setHeightenLevel"
-          >
-            {{#each heightenOptions}}
-            <option value="{{level}}"{{#if selected}} selected{{/if}}>{{label}}</option>
-            {{/each}}
-          </select>
-        </div>
-      </div>
-      {{/if}}
-    </section>
-    {{/if}}
-
-    {{#if hasReducers}}
-    <section class="pf1-next-mm-section" data-section="reducers">
-      <h4 class="pf1-next-section-label">Cost Reducers</h4>
-      <ul class="pf1-next-mm-reducer-list" role="list">
-        {{#each reducers}}
-        <li class="pf1-next-mm-reducer-row{{#if active}} is-active{{/if}}{{#unless eligible}} is-ineligible{{/unless}}">
-          <span class="pf1-next-mm-reducer-main">
-            <span class="pf1-next-mm-reducer-name">{{label}}</span>
-            {{#if active}}
-            <span class="pf1n-tag pf1n-tag--accent">Active</span>
-            {{/if}}
-          </span>
-          <span class="pf1-next-mm-reducer-detail">{{detail}}</span>
-        </li>
-        {{/each}}
-      </ul>
-    </section>
-    {{/if}}
-
-    {{#if hasRods}}
-    <section class="pf1-next-mm-section" data-section="rods">
-      <h4 class="pf1-next-section-label">Metamagic Rods</h4>
-      <ul class="pf1-next-mm-item-list" role="list">
-        {{#each rods}}
-        <li class="pf1-next-mm-item-row{{#if active}} is-active{{/if}}" data-rod-id="{{id}}">
-          <div class="pf1-next-mm-item-info">
-            <span class="pf1-next-mm-item-name">{{name}}</span>
-            <span class="pf1-next-mm-item-meta">
-              {{tierLabel}}
-              <span class="pf1-next-drawer-sep" aria-hidden="true">·</span>
-              {{chargesLabel}} daily
-              {{#if disabledReason}}
-              <span class="pf1-next-drawer-sep" aria-hidden="true">·</span>
-              <span class="pf1-next-mm-reason">{{disabledReason}}</span>
-              {{/if}}
-            </span>
-          </div>
-          <div class="pf1-next-mm-item-actions">
-            {{#if active}}
-            <button
-              type="button"
-              class="pf1n-btn pf1n-btn--ghost pf1n-btn--sm pf1-next-btn pf1-next-btn--subtle"
-              data-action="applyMetamagicRod"
-              data-rod-id=""
-              aria-label="Remove {{name}}"
-            >
-              Remove
-            </button>
-            {{/if}}
-            <button
-              type="button"
-              class="pf1n-btn pf1n-btn--sm pf1-next-btn{{#if active}} pf1-next-btn--active{{/if}}"
-              data-action="applyMetamagicRod"
-              data-rod-id="{{id}}"
-              {{#if active}}disabled{{else}}{{#unless canApply}}disabled{{/unless}}{{/if}}
-            >
-              {{#if active}}Applied{{else}}Apply Rod{{/if}}
-            </button>
-          </div>
-        </li>
-        {{/each}}
-      </ul>
-    </section>
-    {{/if}}
-
-    {{#if hasRecallItems}}
-    <section class="pf1-next-mm-section" data-section="recall">
-      <h4 class="pf1-next-section-label">Spell Recall</h4>
-      <ul class="pf1-next-mm-item-list" role="list">
-        {{#each recallItems}}
-        <li class="pf1-next-mm-item-row" data-recall-id="{{id}}">
-          <div class="pf1-next-mm-item-info">
-            <span class="pf1-next-mm-item-name">{{name}}</span>
-            <span class="pf1-next-mm-item-meta">
-              {{levelLabel}} Level
-              <span class="pf1-next-drawer-sep" aria-hidden="true">·</span>
-              {{chargesLabel}} daily
-              {{#if disabledReason}}
-              <span class="pf1-next-drawer-sep" aria-hidden="true">·</span>
-              <span class="pf1-next-mm-reason">{{disabledReason}}</span>
-              {{/if}}
-            </span>
-          </div>
+    <div class="pf1-next-mm-layout">
+      {{#if hasOwnedFeats}}
+      <section class="pf1-next-mm-section" data-section="feats">
+        <h4 class="pf1-next-section-label">Metamagic Feats</h4>
+        <div class="pf1-next-mm-feat-list" role="group" aria-label="Owned Metamagic Feats">
+          {{#each featRows}}
           <button
             type="button"
-            class="pf1n-btn pf1n-btn--sm pf1-next-btn"
-            data-action="recallSpell"
-            data-item-id="{{id}}"
-            {{#if ../spell}}data-spell-id="{{../spell.id}}"{{/if}}
-            {{#unless canRecall}}disabled{{/unless}}
+            class="pf1-next-mm-feat-row{{#if active}} is-active{{/if}}"
+            data-action="toggleMetamagic"
+            data-metamagic="{{key}}"
+            aria-pressed="{{#if active}}true{{else}}false{{/if}}"
           >
-            Recall
+            <span class="pf1-next-mm-feat-main">
+              <span class="pf1-next-mm-feat-name">{{shortLabel}}</span>
+              <span class="pf1-next-mm-feat-summary">{{summary}}</span>
+            </span>
+            <span class="pf1-next-mm-feat-cost">
+              {{#if coveredByRod}}
+              <span class="pf1n-tag pf1n-tag--accent pf1-next-mm-tag">Rod</span>
+              {{else if coveredByPerfection}}
+              <span class="pf1n-tag pf1n-tag--ok pf1-next-mm-tag">Free</span>
+              {{else}}
+              <span class="pf1-next-mm-adjust">{{slotAdjustLabel}}</span>
+              {{/if}}
+            </span>
           </button>
-        </li>
-        {{/each}}
-      </ul>
-    </section>
-    {{/if}}
+          {{/each}}
+        </div>
+
+        {{#if showHeightenSelector}}
+        <div class="pf1-next-mm-heighten-bar">
+          <label class="pf1-next-mm-heighten-label" for="pf1-next-heighten-level">Heighten To</label>
+          <div class="pf1n-select-wrap">
+            <select
+              id="pf1-next-heighten-level"
+              class="pf1-next-mm-select"
+              data-action="setHeightenLevel"
+            >
+              {{#each heightenOptions}}
+              <option value="{{level}}"{{#if selected}} selected{{/if}}>{{label}}</option>
+              {{/each}}
+            </select>
+          </div>
+        </div>
+        {{/if}}
+      </section>
+      {{/if}}
+
+      <div class="pf1-next-mm-side-col">
+        {{#if hasReducers}}
+        <section class="pf1-next-mm-section" data-section="reducers">
+          <h4 class="pf1-next-section-label">Cost Reducers</h4>
+          <ul class="pf1-next-mm-reducer-list" role="list">
+            {{#each reducers}}
+            <li class="pf1-next-mm-reducer-row{{#if active}} is-active{{/if}}{{#unless eligible}} is-ineligible{{/unless}}">
+              <span class="pf1-next-mm-reducer-main">
+                <span class="pf1-next-mm-reducer-name">{{label}}</span>
+                {{#if active}}
+                <span class="pf1n-tag pf1n-tag--accent">Active</span>
+                {{/if}}
+              </span>
+              <span class="pf1-next-mm-reducer-detail">{{detail}}</span>
+            </li>
+            {{/each}}
+          </ul>
+        </section>
+        {{/if}}
+
+        {{#if hasRods}}
+        <section class="pf1-next-mm-section" data-section="rods">
+          <h4 class="pf1-next-section-label">Metamagic Rods</h4>
+          <ul class="pf1-next-mm-item-list" role="list">
+            {{#each rods}}
+            <li class="pf1-next-mm-item-row{{#if active}} is-active{{/if}}" data-rod-id="{{id}}">
+              <div class="pf1-next-mm-item-info">
+                <span class="pf1-next-mm-item-name">{{name}}</span>
+                <span class="pf1-next-mm-item-meta">
+                  {{tierLabel}}
+                  <span class="pf1-next-drawer-sep" aria-hidden="true">·</span>
+                  {{chargesLabel}} daily
+                  {{#if disabledReason}}
+                  <span class="pf1-next-drawer-sep" aria-hidden="true">·</span>
+                  <span class="pf1-next-mm-reason">{{disabledReason}}</span>
+                  {{/if}}
+                </span>
+              </div>
+              <div class="pf1-next-mm-item-actions">
+                {{#if active}}
+                <button
+                  type="button"
+                  class="pf1n-btn pf1n-btn--ghost pf1n-btn--sm pf1-next-btn pf1-next-btn--subtle"
+                  data-action="applyMetamagicRod"
+                  data-rod-id=""
+                  aria-label="Remove {{name}}"
+                >
+                  Remove
+                </button>
+                {{/if}}
+                <button
+                  type="button"
+                  class="pf1n-btn pf1n-btn--sm pf1-next-btn{{#if active}} pf1-next-btn--active{{/if}}"
+                  data-action="applyMetamagicRod"
+                  data-rod-id="{{id}}"
+                  {{#if active}}disabled{{else}}{{#unless canApply}}disabled{{/unless}}{{/if}}
+                >
+                  {{#if active}}Applied{{else}}Apply Rod{{/if}}
+                </button>
+              </div>
+            </li>
+            {{/each}}
+          </ul>
+        </section>
+        {{/if}}
+
+        {{#if hasRecallItems}}
+        <section class="pf1-next-mm-section" data-section="recall">
+          <h4 class="pf1-next-section-label">Spell Recall</h4>
+          <ul class="pf1-next-mm-item-list" role="list">
+            {{#each recallItems}}
+            <li class="pf1-next-mm-item-row" data-recall-id="{{id}}">
+              <div class="pf1-next-mm-item-info">
+                <span class="pf1-next-mm-item-name">{{name}}</span>
+                <span class="pf1-next-mm-item-meta">
+                  {{levelLabel}} Level
+                  <span class="pf1-next-drawer-sep" aria-hidden="true">·</span>
+                  {{chargesLabel}} daily
+                  {{#if disabledReason}}
+                  <span class="pf1-next-drawer-sep" aria-hidden="true">·</span>
+                  <span class="pf1-next-mm-reason">{{disabledReason}}</span>
+                  {{/if}}
+                </span>
+              </div>
+              <button
+                type="button"
+                class="pf1n-btn pf1n-btn--sm pf1-next-btn"
+                data-action="recallSpell"
+                data-item-id="{{id}}"
+                {{#if ../spell}}data-spell-id="{{../spell.id}}"{{/if}}
+                {{#unless canRecall}}disabled{{/unless}}
+              >
+                Recall
+              </button>
+            </li>
+            {{/each}}
+          </ul>
+        </section>
+        {{/if}}
+      </div>
+    </div>
 
     {{#unless hasOwnedFeats}}
     {{#unless hasRods}}

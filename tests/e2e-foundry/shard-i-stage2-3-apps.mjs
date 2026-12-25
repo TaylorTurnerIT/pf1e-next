@@ -808,14 +808,22 @@ export async function runShardI(port = 30109) {
       await new Promise((r) => setTimeout(r, 250));
       uxOk("builder.opened_from_sheet_button", true);
 
-      // Step 1: Expand ARTs & Character Traits
-      await gm.eval(({ sel }) => {
-        const arts = document.querySelector(`${sel} details[data-section="alternate-racial-traits"]`);
-        const traits = document.querySelector(`${sel} details[data-section="character-traits"]`);
-        if (arts) arts.open = true;
-        if (traits) traits.open = true;
-      }, { sel: builderWinSel });
-      await new Promise((r) => setTimeout(r, 150));
+      // Step 1: Switch through ARTs & Character Traits sub-tabs cleanly
+      const artTabBtn = await gm.page.$(`${builderWinSel} [data-action="setBuilderSubTab"][data-group="step1"][data-subtab="arts"]`);
+      if (artTabBtn) {
+        await artTabBtn.click();
+        await new Promise((r) => setTimeout(r, 150));
+      }
+      const traitTabBtn = await gm.page.$(`${builderWinSel} [data-action="setBuilderSubTab"][data-group="step1"][data-subtab="traits"]`);
+      if (traitTabBtn) {
+        await traitTabBtn.click();
+        await new Promise((r) => setTimeout(r, 150));
+      }
+      const coreTabBtn = await gm.page.$(`${builderWinSel} [data-action="setBuilderSubTab"][data-group="step1"][data-subtab="core"]`);
+      if (coreTabBtn) {
+        await coreTabBtn.click();
+        await new Promise((r) => setTimeout(r, 150));
+      }
       mergeAudit(await auditWindowGeometry(gm, {
         prefix: "builder_step1_light",
         windowSelector: builderWinSel,
@@ -836,9 +844,12 @@ export async function runShardI(port = 30109) {
       await gm.page.click(`${builderWinSel} [data-action="toggleFractionalBaseBonuses"]`);
       await new Promise((r) => setTimeout(r, 200));
 
+      const prestigeTabBtn = await gm.page.$(`${builderWinSel} [data-action="setBuilderSubTab"][data-group="step2"][data-subtab="prestige"]`);
+      if (prestigeTabBtn) {
+        await prestigeTabBtn.click();
+        await new Promise((r) => setTimeout(r, 150));
+      }
       const prestigeSetup = await gm.eval(async ({ sel }) => {
-        const details = document.querySelector(`${sel} details[data-section="prestige-classes"]`);
-        if (details) details.open = true;
         const buttons = Array.from(document.querySelectorAll(`${sel} [data-action="setPrestigeClassLevel"][data-delta="1"]`));
         // Prefer Eldritch Knight or Arcane Trickster so a casting target <select> appears
         const castingBtn = buttons.find((b) => /eldritch|arcane|mystic|loremaster/i.test(b.dataset.prestigeId || b.getAttribute("aria-label") || "")) || buttons[0] || null;
@@ -849,10 +860,6 @@ export async function runShardI(port = 30109) {
       if (prestigeSetup.targetId) {
         await gm.page.click(`${builderWinSel} [data-action="setPrestigeClassLevel"][data-delta="1"][data-prestige-id="${prestigeSetup.targetId}"]`);
         await new Promise((r) => setTimeout(r, 250));
-        await gm.eval(({ sel }) => {
-          const details = document.querySelector(`${sel} details[data-section="prestige-classes"]`);
-          if (details) details.open = true;
-        }, { sel: builderWinSel });
       }
 
       const prestigeSelectExists = await gm.page.$(`${builderWinSel} select[data-action="setPrestigeCastingTarget"]`);

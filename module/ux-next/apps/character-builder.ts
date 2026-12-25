@@ -117,6 +117,8 @@ import {
   formatSchoolName,
   getRoleDisplayLabel,
   humanizeSlug,
+  paginateItems,
+  type PaginationSlice,
 } from "../formatters";
 
 /* -------------------------------------------------------------------------- */
@@ -2168,10 +2170,64 @@ export interface BuilderBlockerItemView {
   readonly stepLabel: string | null;
 }
 
+export interface BuilderStepSubTabsView {
+  readonly step1: "core" | "arts" | "traits";
+  readonly step2: "archetypes" | "diff" | "prestige";
+  readonly step3: "abilities" | "skills";
+  readonly step4: "browse" | "selected";
+  readonly step5: "guardrails" | "spells";
+  readonly isStep1Core: boolean;
+  readonly isStep1Arts: boolean;
+  readonly isStep1Traits: boolean;
+  readonly isStep2Archetypes: boolean;
+  readonly isStep2Diff: boolean;
+  readonly isStep2Prestige: boolean;
+  readonly isStep3Abilities: boolean;
+  readonly isStep3Skills: boolean;
+  readonly isStep4Browse: boolean;
+  readonly isStep4Selected: boolean;
+  readonly isStep5Guardrails: boolean;
+  readonly isStep5Spells: boolean;
+}
+
+export interface BuilderTraitCategoryTabView {
+  readonly category: string;
+  readonly label: string;
+  readonly count: number;
+  readonly active: boolean;
+}
+
+export interface BuilderSpellLevelTabView {
+  readonly id: string;
+  readonly label: string;
+  readonly count: number;
+  readonly active: boolean;
+}
+
 export interface PrepareCharacterBuilderContextOptions {
   readonly spellClassMap?: Readonly<Record<string, Readonly<Record<string, number>>>>;
   readonly spellSearch?: string;
+  readonly spellLevelFilter?: string;
+  readonly traitCategory?: string;
+  readonly traitSearch?: string;
   readonly featSummaryMap?: Readonly<Record<string, string>>;
+  readonly subTabs?: Partial<{
+    readonly step1: "core" | "arts" | "traits";
+    readonly step2: "archetypes" | "diff" | "prestige";
+    readonly step3: "abilities" | "skills";
+    readonly step4: "browse" | "selected";
+    readonly step5: "guardrails" | "spells";
+  }>;
+  readonly pages?: Partial<{
+    readonly art: number;
+    readonly trait: number;
+    readonly arch: number;
+    readonly diff: number;
+    readonly prestige: number;
+    readonly feat: number;
+    readonly spell: number;
+    readonly feature: number;
+  }>;
 }
 
 export interface CharacterBuilderContext {
@@ -2192,6 +2248,7 @@ export interface CharacterBuilderContext {
   readonly isStepAbilitiesSkills: boolean;
   readonly isStepFeatsChoices: boolean;
   readonly isStepSpellsSummary: boolean;
+  readonly subTabs: BuilderStepSubTabsView;
   readonly steps: readonly BuilderStepRailItem[];
   readonly canGoBack: boolean;
   readonly canGoNext: boolean;
@@ -2221,11 +2278,16 @@ export interface CharacterBuilderContext {
   readonly artValidation: EvaluateAlternateRacialTraitsResult;
   readonly characterTraitValidation: EvaluateCharacterTraitsResult;
   readonly artOptions: readonly BuilderArtOptionView[];
+  readonly pagedArtOptions: PaginationSlice<BuilderArtOptionView>;
   readonly selectedArtOptions: readonly BuilderArtOptionView[];
   readonly hasSelectedAlternateRacialTraits: boolean;
   readonly hasArtConflict: boolean;
   readonly characterTraitOptions: readonly BuilderCharacterTraitOptionView[];
   readonly characterTraitGroups: readonly BuilderCharacterTraitGroupView[];
+  readonly traitCategoryTabs: readonly BuilderTraitCategoryTabView[];
+  readonly traitSearch: string;
+  readonly pagedCharacterTraits: PaginationSlice<BuilderCharacterTraitOptionView>;
+  readonly hasPagedCharacterTraits: boolean;
   readonly selectedCharacterTraitOptions: readonly BuilderCharacterTraitOptionView[];
   readonly hasSelectedCharacterTraits: boolean;
   readonly hasCharacterTraitConflict: boolean;
@@ -2243,12 +2305,15 @@ export interface CharacterBuilderContext {
   readonly classes: readonly (BuilderClassDefinition & { readonly active: boolean; readonly currentLevel: number; readonly hasLevels: boolean })[];
   readonly classLevels: Readonly<Record<string, number>>;
   readonly archetypeDiff: ArchetypeDiffMatrixView;
+  readonly pagedArchetypes: PaginationSlice<ArchetypeChoiceView>;
+  readonly pagedTimelineLevels: PaginationSlice<ArchetypeTimelineLevelRow>;
   readonly fractionalBaseSummary: FractionalBaseBonusesResult;
   readonly prestigeClassLevels: Readonly<Record<string, number>>;
   readonly prestigeCastingTargets: Readonly<Record<string, string>>;
   readonly favoredPrestigeClassId: string | null;
   readonly prestigiousSpellcasterCount: number;
   readonly prestigeCatalog: readonly BuilderPrestigeClassView[];
+  readonly pagedPrestigeCatalog: PaginationSlice<BuilderPrestigeClassView>;
   readonly selectedPrestigeClasses: readonly BuilderPrestigeClassView[];
   readonly prestigeEvaluation: BuilderPrestigeEvaluationSummary;
 
@@ -2288,6 +2353,7 @@ export interface CharacterBuilderContext {
   readonly hasActiveChoiceSets: boolean;
   readonly unresolvedChoiceSetCount: number;
   readonly visibleFeats: readonly BuilderFeatRowView[];
+  readonly pagedFeats: PaginationSlice<BuilderFeatRowView>;
   readonly hasVisibleFeats: boolean;
   readonly featById: ReadonlyMap<string, BuilderFeatRowView>;
   readonly eitrCapabilities: EitrActorCapabilities;
@@ -2311,6 +2377,10 @@ export interface CharacterBuilderContext {
     readonly spellsTruncated: boolean;
     readonly spellTruncationLabel: string | null;
     readonly availableSpells: readonly BuilderSpellOptionView[];
+    readonly spellLevelFilter: string;
+    readonly spellLevelTabs: readonly BuilderSpellLevelTabView[];
+    readonly pagedSpells: PaginationSlice<BuilderSpellOptionView>;
+    readonly hasPagedSpells: boolean;
     readonly selectedSpells: readonly BuilderSpellOptionView[];
     readonly hasAvailableSpells: boolean;
     readonly hasSelectedSpells: boolean;
@@ -2332,6 +2402,7 @@ export interface CharacterBuilderContext {
     readonly formattedInitiative: string;
     readonly spellDc: number | null;
     readonly activeClassFeatures: readonly string[];
+    readonly pagedActiveClassFeatures: PaginationSlice<string>;
   };
 
   // Progressive Disclosure Advisor (ONLY Steps 4 & 5!)
@@ -6003,16 +6074,48 @@ export function prepareCharacterBuilderContext(
     ? `Showing ${MAX_VISIBLE_SPELLS} of ${totalAvailableSpellCount} spells — search above to narrow.`
     : null;
 
-  const availableSpells: BuilderSpellOptionView[] = matchedSpellEntries
-    .slice(0, MAX_VISIBLE_SPELLS)
-    .map(({ sp, effectiveLevel, schoolLabel }) => ({
+  const allAvailableSpells: BuilderSpellOptionView[] = matchedSpellEntries.map(
+    ({ sp, effectiveLevel, schoolLabel }) => ({
       spellId: sp.spellId,
       name: sp.name,
       level: effectiveLevel,
       school: schoolLabel,
       selected: selectedSpellSet.has(sp.spellId),
       linkKind: sp.linkKind,
-    }));
+    }),
+  );
+
+  const availableSpells: BuilderSpellOptionView[] = allAvailableSpells.slice(0, MAX_VISIBLE_SPELLS);
+
+  const spellLevelCounts = new Map<number, number>();
+  for (const sp of allAvailableSpells) {
+    spellLevelCounts.set(sp.level, (spellLevelCounts.get(sp.level) ?? 0) + 1);
+  }
+  const availableLevels = [...spellLevelCounts.keys()].sort((a, b) => a - b);
+  const rawSpellLevelFilter = String(options?.spellLevelFilter ?? "all");
+  const spellLevelFilter =
+    rawSpellLevelFilter !== "all" && spellLevelCounts.has(Number(rawSpellLevelFilter))
+      ? rawSpellLevelFilter
+      : "all";
+  const spellLevelTabs: BuilderSpellLevelTabView[] = [
+    {
+      id: "all",
+      label: "All",
+      count: allAvailableSpells.length,
+      active: spellLevelFilter === "all",
+    },
+    ...availableLevels.map((lvl) => ({
+      id: String(lvl),
+      label: `L${lvl}`,
+      count: spellLevelCounts.get(lvl) ?? 0,
+      active: spellLevelFilter === String(lvl),
+    })),
+  ];
+  const levelFilteredSpells =
+    spellLevelFilter === "all"
+      ? allAvailableSpells
+      : allAvailableSpells.filter((sp) => String(sp.level) === spellLevelFilter);
+  const pagedSpells = paginateItems(levelFilteredSpells, options?.pages?.spell ?? 1, 15, "spells");
 
   const selectedSpells: BuilderSpellOptionView[] = state.selectedSpellIds.map((id) => {
     const found = index.getCompiledSpellEffectLink(id);
@@ -6657,6 +6760,72 @@ export function prepareCharacterBuilderContext(
       return a.name.localeCompare(b.name);
     });
 
+  const step1Sub = options?.subTabs?.step1 ?? "core";
+  const step2Sub = options?.subTabs?.step2 ?? "archetypes";
+  const step3Sub = options?.subTabs?.step3 ?? "abilities";
+  const step4Sub = options?.subTabs?.step4 ?? "browse";
+  const step5Sub = options?.subTabs?.step5 ?? "guardrails";
+  const effectiveStep5Sub =
+    step5Sub === "spells" && !isCaster && !derived.hasAlchemistExtracts ? "guardrails" : step5Sub;
+  const subTabs: BuilderStepSubTabsView = {
+    step1: step1Sub,
+    step2: step2Sub,
+    step3: step3Sub,
+    step4: step4Sub,
+    step5: effectiveStep5Sub,
+    isStep1Core: step1Sub === "core",
+    isStep1Arts: step1Sub === "arts",
+    isStep1Traits: step1Sub === "traits",
+    isStep2Archetypes: step2Sub === "archetypes",
+    isStep2Diff: step2Sub === "diff",
+    isStep2Prestige: step2Sub === "prestige",
+    isStep3Abilities: step3Sub === "abilities",
+    isStep3Skills: step3Sub === "skills",
+    isStep4Browse: step4Sub === "browse",
+    isStep4Selected: step4Sub === "selected",
+    isStep5Guardrails: effectiveStep5Sub === "guardrails",
+    isStep5Spells: effectiveStep5Sub === "spells",
+  };
+
+  const pagedArtOptions = paginateItems(artOptions, options?.pages?.art ?? 1, 8, "traits");
+  const traitSearchRaw = String(options?.traitSearch ?? "");
+  const traitSearchLower = traitSearchRaw.trim().toLowerCase();
+  const rawTraitCategory = String(options?.traitCategory ?? "all");
+  const validTraitCategories = new Set(characterTraitGroups.map((g) => g.category));
+  const traitCategory = rawTraitCategory !== "all" && validTraitCategories.has(rawTraitCategory)
+    ? rawTraitCategory
+    : "all";
+  const traitCategoryTabs: BuilderTraitCategoryTabView[] = [
+    {
+      category: "all",
+      label: "All",
+      count: characterTraitOptions.length,
+      active: traitCategory === "all",
+    },
+    ...characterTraitGroups.map((g) => ({
+      category: g.category,
+      label: g.categoryLabel,
+      count: g.traits.length,
+      active: traitCategory === g.category,
+    })),
+  ];
+  const filteredCharacterTraits = characterTraitOptions.filter((tr) => {
+    if (traitCategory !== "all" && tr.category !== traitCategory) return false;
+    if (traitSearchLower) {
+      return (
+        tr.name.toLowerCase().includes(traitSearchLower) ||
+        tr.categoryLabel.toLowerCase().includes(traitSearchLower)
+      );
+    }
+    return true;
+  });
+  const pagedCharacterTraits = paginateItems(filteredCharacterTraits, options?.pages?.trait ?? 1, 8, "traits");
+  const pagedArchetypes = paginateItems(archInfo.primaryDiff.availableArchetypes, options?.pages?.arch ?? 1, 6, "archetypes");
+  const pagedTimelineLevels = paginateItems(archInfo.primaryDiff.nonEmptyTimeline, options?.pages?.diff ?? 1, 8, "levels");
+  const pagedPrestigeCatalog = paginateItems(prestigeCatalog, options?.pages?.prestige ?? 1, 4, "classes");
+  const pagedFeats = paginateItems(filteredFeats, options?.pages?.feat ?? 1, 5, "feats");
+  const pagedActiveClassFeatures = paginateItems(derived.activeFeatureLabels, options?.pages?.feature ?? 1, 14, "features");
+
   return {
     template: CHARACTER_BUILDER_TEMPLATE,
     appOptions: CHARACTER_BUILDER_APP_OPTIONS,
@@ -6675,6 +6844,7 @@ export function prepareCharacterBuilderContext(
     isStepAbilitiesSkills: state.activeStep === "abilities-skills",
     isStepFeatsChoices: state.activeStep === "feats-choices",
     isStepSpellsSummary: state.activeStep === "spells-summary",
+    subTabs,
     steps,
     canGoBack: activeStepIdx > 0,
     canGoNext:
@@ -6714,11 +6884,16 @@ export function prepareCharacterBuilderContext(
     artValidation,
     characterTraitValidation,
     artOptions,
+    pagedArtOptions,
     selectedArtOptions,
     hasSelectedAlternateRacialTraits: selectedArtOptions.length > 0,
     hasArtConflict: !artValidation.legal,
     characterTraitOptions,
     characterTraitGroups,
+    traitCategoryTabs,
+    traitSearch: traitSearchRaw,
+    pagedCharacterTraits,
+    hasPagedCharacterTraits: pagedCharacterTraits.items.length > 0,
     selectedCharacterTraitOptions,
     hasSelectedCharacterTraits: selectedCharacterTraitOptions.length > 0,
     hasCharacterTraitConflict: !characterTraitValidation.legal,
@@ -6747,12 +6922,15 @@ export function prepareCharacterBuilderContext(
     }),
     classLevels: state.classLevels,
     archetypeDiff: archInfo.primaryDiff,
+    pagedArchetypes,
+    pagedTimelineLevels,
     fractionalBaseSummary: derived.fractionalBaseSummary,
     prestigeClassLevels,
     prestigeCastingTargets,
     favoredPrestigeClassId,
     prestigiousSpellcasterCount,
     prestigeCatalog,
+    pagedPrestigeCatalog,
     selectedPrestigeClasses,
     prestigeEvaluation,
 
@@ -6817,6 +6995,7 @@ export function prepareCharacterBuilderContext(
     hasActiveChoiceSets: activeChoiceSets.length > 0,
     unresolvedChoiceSetCount,
     visibleFeats,
+    pagedFeats,
     hasVisibleFeats: visibleFeats.length > 0,
     featById,
     eitrCapabilities: derived.eitrCapabilities,
@@ -6835,6 +7014,10 @@ export function prepareCharacterBuilderContext(
       spellsTruncated,
       spellTruncationLabel,
       availableSpells,
+      spellLevelFilter,
+      spellLevelTabs,
+      pagedSpells,
+      hasPagedSpells: pagedSpells.items.length > 0,
       selectedSpells,
       hasAvailableSpells: availableSpells.length > 0,
       hasSelectedSpells: selectedSpells.length > 0,
@@ -6856,6 +7039,7 @@ export function prepareCharacterBuilderContext(
       formattedInitiative: formatSigned(derived.initiative),
       spellDc: derived.spellDc,
       activeClassFeatures: derived.activeFeatureLabels,
+      pagedActiveClassFeatures,
     },
 
     showBenchpressingAdvisor: benchPanel.visible,

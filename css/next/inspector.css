@@ -10,7 +10,8 @@
 :is(.pf1-next-metamagic-drawer, .pf1-next-build-inspector) {
   display: flex;
   flex-direction: column;
-  height: 100%;
+  height: auto;
+  max-height: min(86vh, 760px);
   min-width: 0;
   min-height: 0;
   border: 0;
@@ -131,6 +132,20 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.pf1-next-build-inspector .pf1-next-upgrade-grid,
+.pf1-next-build-inspector .pf1-next-audit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pf1n-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf1-next-build-inspector .pf1-next-inspector-tabs {
+  flex: 0 0 auto;
 }
 
 .pf1-next-build-inspector .pf1-next-imbalance-summary {
@@ -274,6 +289,38 @@
   color: var(--pf1n-status-danger);
   font-size: var(--pf1n-fs-xs);
   font-weight: 600;
+}
+
+.pf1-next-metamagic-drawer .pf1-next-mm-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--pf1n-space-3);
+  align-items: start;
+  min-width: 0;
+}
+
+.pf1-next-metamagic-drawer .pf1-next-mm-layout:has(> :only-child),
+.pf1-next-metamagic-drawer .pf1-next-mm-layout:not(:has(.pf1-next-mm-side-col .pf1-next-mm-section)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pf1-next-metamagic-drawer .pf1-next-mm-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf1n-space-3);
+  min-width: 0;
+}
+
+.pf1-next-metamagic-drawer .pf1-next-mm-side-col:not(:has(.pf1-next-mm-section)) {
+  display: none;
+}
+
+@container (max-width: 620px) {
+  .pf1-next-metamagic-drawer .pf1-next-mm-layout,
+  .pf1-next-build-inspector .pf1-next-upgrade-grid,
+  .pf1-next-build-inspector .pf1-next-audit-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .pf1-next-metamagic-drawer .pf1-next-mm-feat-list,

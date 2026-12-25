@@ -551,8 +551,8 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
       resizable: true,
     },
     position: {
-      width: 780,
-      height: 620,
+      width: 960,
+      height: "auto",
     },
     actions: {
       switchSubsystemTab: AltSubsystemsHubAppPF.#onAction,
@@ -569,6 +569,7 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
       mythicRestPool: AltSubsystemsHubAppPF.#onAction,
       techUseCharge: AltSubsystemsHubAppPF.#onAction,
       rollUeLootTable: AltSubsystemsHubAppPF.#onAction,
+      lootSetPage: AltSubsystemsHubAppPF.#onAction,
     },
   };
 
@@ -802,6 +803,14 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
           ...(ds.query === undefined ? {} : { query: String(ds.query) }),
           ...(ds.tableId === undefined ? {} : { tableId: ds.tableId || null }),
         };
+      case "lootSetPage": {
+        const patch = {};
+        const page = parseOptionalInt(ds.page);
+        if (page !== undefined) patch.page = page;
+        const delta = parseOptionalInt(ds.delta);
+        if (delta !== undefined) patch.delta = delta;
+        return { type: "lootSetPage", ...patch };
+      }
       default:
         return null;
     }
@@ -827,7 +836,7 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
     if (!action) return null;
 
     const viewerIsGm = isCurrentUserGm(this.#runtime);
-    if ((action.type === "rollUeLootTable" || action.type === "lootSetFilter") && !viewerIsGm) {
+    if ((action.type === "rollUeLootTable" || action.type === "lootSetFilter" || action.type === "lootSetPage") && !viewerIsGm) {
       notifyUnauthorized(this.#runtime, "use the GM Ultimate Equipment Loot Roller");
       return {
         ok: false,
@@ -837,7 +846,7 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
       };
     }
 
-    if (viewerIsGm && (action.type === "rollUeLootTable" || action.type === "lootSetFilter" || (action.type === "switchSubsystemTab" && action.tab === "loot"))) {
+    if (viewerIsGm && (action.type === "rollUeLootTable" || action.type === "lootSetFilter" || action.type === "lootSetPage" || (action.type === "switchSubsystemTab" && action.tab === "loot"))) {
       await this.#ensureRuleIndexForGm();
     }
 
@@ -857,6 +866,7 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
     // never receive a redundant broadcast or lose their saved activeTab.
     const isGmLootOnlyAction = action.type === "rollUeLootTable"
       || action.type === "lootSetFilter"
+      || action.type === "lootSetPage"
       || (action.type === "switchSubsystemTab" && action.tab === "loot");
     if (result.ok && !isGmLootOnlyAction) {
       await this.#persistFlagState(this.#state);

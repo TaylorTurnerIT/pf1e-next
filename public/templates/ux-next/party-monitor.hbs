@@ -194,82 +194,113 @@
             </div>
           </div>
 
-          {{#if encounterTuner.hasWeakSaveVulnerabilities}}
-            <div class="pf1n-card pf1-pm-tuner-block">
-              <h3 class="pf1n-card-title pf1-pm-block-heading">Party Weak-Save Risks</h3>
-              <ul class="pf1-pm-risk-list" role="list">
-                {{#each encounterTuner.weakSaveVulnerabilities}}
-                  <li class="pf1-pm-risk-item is-{{severity}}">
-                    <span class="pf1-pm-risk-msg">{{message}}</span>
-                  </li>
-                {{/each}}
-              </ul>
-            </div>
-          {{/if}}
-
-          {{#if encounterTuner.hasThreatWarnings}}
-            <div class="pf1n-card pf1-pm-tuner-block">
-              <h3 class="pf1n-card-title pf1-pm-block-heading">Defense &amp; SR Risks</h3>
-              <ul class="pf1-pm-risk-list" role="list">
-                {{#each encounterTuner.threatWarnings}}
-                  <li class="pf1-pm-risk-item is-{{severity}}">
-                    <span class="pf1-pm-risk-msg">{{message}}</span>
-                  </li>
-                {{/each}}
-              </ul>
-            </div>
-          {{/if}}
-
-          {{#if encounterTuner.hasSpotlightTips}}
-            <div class="pf1n-card pf1-pm-tuner-block">
-              <h3 class="pf1n-card-title pf1-pm-block-heading">Spotlight Share</h3>
-              <ul class="pf1-pm-spotlight-list" role="list">
-                {{#each encounterTuner.memberSpotlight}}
-                  <li class="pf1-pm-spotlight-row is-{{status}}">
-                    <span class="pf1-pm-spotlight-name">{{pcName}}</span>
-                    <progress
-                      class="pf1-pm-spotlight-progress"
-                      value="{{outputSharePct}}"
-                      max="100"
-                      aria-label="{{pcName}} spotlight share {{outputSharePct}}%"
-                    >{{outputSharePct}}%</progress>
-                    <span class="pf1-pm-spotlight-pct">{{outputSharePct}}%</span>
-                  </li>
-                {{/each}}
-              </ul>
-              <ul class="pf1-pm-tips-list" role="list">
-                {{#each encounterTuner.spotlightTips}}
-                  <li>{{this}}</li>
-                {{/each}}
-              </ul>
-            </div>
-          {{/if}}
-
           {{#if encounterTuner.hasTweakSuggestions}}
-            <div class="pf1n-card pf1-pm-tuner-block">
-              <h3 class="pf1n-card-title pf1-pm-block-heading">Minimal Monster Tweaks</h3>
-              <ul class="pf1-pm-tweak-list" role="list">
-                {{#each encounterTuner.tweakSuggestions}}
-                  <li class="pf1-pm-tweak-card{{#if inTargetBand}} is-target-hit{{/if}}">
-                    <div class="pf1-pm-tweak-info">
-                      <div class="pf1-pm-tweak-label">{{label}}</div>
-                      <p class="pf1-pm-tweak-desc">{{description}}</p>
-                      <div class="pf1-pm-tweak-proj">
-                        Win {{projectedWinProbabilityPct}}% · TPK {{projectedTpkRiskPct}}% · {{projectedExpectedRounds}} rd
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      class="pf1n-btn pf1n-btn--sm pf1-pm-tweak-btn"
-                      data-action="apply-encounter-tweak"
-                      data-tweak-id="{{id}}"
-                    >
-                      Apply
-                    </button>
-                  </li>
-                {{/each}}
-              </ul>
+            <nav class="pf1n-subtabs" role="tablist" aria-label="Encounter Balance Details">
+              <button
+                type="button"
+                role="tab"
+                class="pf1n-subtab{{#unless isTunerTweaksSubTab}} is-active{{/unless}}"
+                data-action="switch-tuner-subtab"
+                data-subtab="overview"
+                aria-selected="{{#unless isTunerTweaksSubTab}}true{{else}}false{{/unless}}"
+              >
+                Risks &amp; Spotlight
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="pf1n-subtab{{#if isTunerTweaksSubTab}} is-active{{/if}}"
+                data-action="switch-tuner-subtab"
+                data-subtab="tweaks"
+                aria-selected="{{#if isTunerTweaksSubTab}}true{{else}}false{{/if}}"
+              >
+                Monster Tweaks ({{encounterTuner.tweakSuggestions.length}})
+              </button>
+            </nav>
+          {{/if}}
+
+          {{#unless isTunerTweaksSubTab}}
+            <div class="pf1n-grid-2 pf1n-grid-2--fill-odd pf1-pm-tuner-grid">
+              {{#if encounterTuner.hasWeakSaveVulnerabilities}}
+                <div class="pf1n-card pf1-pm-tuner-block">
+                  <h3 class="pf1n-card-title pf1-pm-block-heading">Party Weak-Save Risks</h3>
+                  <ul class="pf1-pm-risk-list" role="list">
+                    {{#each encounterTuner.weakSaveVulnerabilities}}
+                      <li class="pf1-pm-risk-item is-{{severity}}">
+                        <span class="pf1-pm-risk-msg">{{message}}</span>
+                      </li>
+                    {{/each}}
+                  </ul>
+                </div>
+              {{/if}}
+
+              {{#if encounterTuner.hasThreatWarnings}}
+                <div class="pf1n-card pf1-pm-tuner-block">
+                  <h3 class="pf1n-card-title pf1-pm-block-heading">Defense &amp; SR Risks</h3>
+                  <ul class="pf1-pm-risk-list" role="list">
+                    {{#each encounterTuner.threatWarnings}}
+                      <li class="pf1-pm-risk-item is-{{severity}}">
+                        <span class="pf1-pm-risk-msg">{{message}}</span>
+                      </li>
+                    {{/each}}
+                  </ul>
+                </div>
+              {{/if}}
+
+              {{#if encounterTuner.hasSpotlightTips}}
+                <div class="pf1n-card pf1-pm-tuner-block">
+                  <h3 class="pf1n-card-title pf1-pm-block-heading">Spotlight Share</h3>
+                  <ul class="pf1-pm-spotlight-list" role="list">
+                    {{#each encounterTuner.memberSpotlight}}
+                      <li class="pf1-pm-spotlight-row is-{{status}}">
+                        <span class="pf1-pm-spotlight-name">{{pcName}}</span>
+                        <progress
+                          class="pf1-pm-spotlight-progress"
+                          value="{{outputSharePct}}"
+                          max="100"
+                          aria-label="{{pcName}} spotlight share {{outputSharePct}}%"
+                        >{{outputSharePct}}%</progress>
+                        <span class="pf1-pm-spotlight-pct">{{outputSharePct}}%</span>
+                      </li>
+                    {{/each}}
+                  </ul>
+                  <ul class="pf1-pm-tips-list" role="list">
+                    {{#each encounterTuner.spotlightTips}}
+                      <li>{{this}}</li>
+                    {{/each}}
+                  </ul>
+                </div>
+              {{/if}}
             </div>
+          {{/unless}}
+
+          {{#if isTunerTweaksSubTab}}
+            {{#if encounterTuner.hasTweakSuggestions}}
+              <div class="pf1n-card pf1-pm-tuner-block">
+                <h3 class="pf1n-card-title pf1-pm-block-heading">Minimal Monster Tweaks</h3>
+                <ul class="pf1-pm-tweak-list pf1n-grid-2" role="list">
+                  {{#each encounterTuner.tweakSuggestions}}
+                    <li class="pf1-pm-tweak-card{{#if inTargetBand}} is-target-hit{{/if}}">
+                      <div class="pf1-pm-tweak-info">
+                        <div class="pf1-pm-tweak-label">{{label}}</div>
+                        <p class="pf1-pm-tweak-desc">{{description}}</p>
+                        <div class="pf1-pm-tweak-proj">
+                          Win {{projectedWinProbabilityPct}}% · TPK {{projectedTpkRiskPct}}% · {{projectedExpectedRounds}} rd
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        class="pf1n-btn pf1n-btn--sm pf1-pm-tweak-btn"
+                        data-action="apply-encounter-tweak"
+                        data-tweak-id="{{id}}"
+                      >
+                        Apply
+                      </button>
+                    </li>
+                  {{/each}}
+                </ul>
+              </div>
+            {{/if}}
           {{/if}}
         {{else}}
           <div class="pf1n-empty-state pf1-pm-tuner-empty">

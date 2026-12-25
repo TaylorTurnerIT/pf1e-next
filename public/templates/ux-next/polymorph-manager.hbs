@@ -1,4 +1,4 @@
-{{! PF1e-Next Live Polymorph & Wild Shape Manager }}
+{{! PF1e-Next Live Polymorph & Wild Shape Manager (Zero-Scroll Paginated Catalog & Tabbed Preview) }}
 {{#if authorized}}
 <section class="pf1n-app-shell pf1-poly-shell" aria-label="Polymorph and Wild Shape Manager">
   <header class="pf1n-app-header pf1-poly-header">
@@ -74,7 +74,7 @@
     <aside class="pf1-poly-catalog" aria-label="Available Forms">
       {{#if hasForms}}
         <ul class="pf1-poly-form-list" role="listbox" aria-label="Polymorph Forms">
-          {{#each forms}}
+          {{#each pagedForms.items}}
             <li role="option" aria-selected="{{#if isSelected}}true{{else}}false{{/if}}">
               <button
                 type="button"
@@ -82,14 +82,16 @@
                 data-action="select-form"
                 data-form-id="{{id}}"
               >
-                <span class="pf1-poly-form-name">{{name}}</span>
+                <span class="pf1-poly-form-row-top">
+                  <span class="pf1-poly-form-name">{{name}}</span>
+                  {{#if isActive}}
+                    <span class="pf1n-tag pf1n-tag--ok pf1-poly-mini-tag">Active</span>
+                  {{/if}}
+                </span>
                 <span class="pf1-poly-form-meta">
                   <span class="pf1-poly-form-family">{{familyLabel}}</span>
                   <span class="pf1-poly-form-size">{{targetSizeLabel}}</span>
                 </span>
-                {{#if isActive}}
-                  <span class="pf1n-tag pf1n-tag--ok pf1-poly-mini-tag">Active</span>
-                {{/if}}
                 {{#if isWildShapeForm}}
                   {{#if wildShapeEligible}}
                     <span class="pf1n-tag pf1n-tag--ok pf1-poly-mini-tag">WS OK</span>
@@ -99,6 +101,31 @@
             </li>
           {{/each}}
         </ul>
+        {{#if pagedForms.showPager}}
+          <div class="pf1n-pager pf1-poly-pager" role="navigation" aria-label="Form Catalog Pages">
+            <span class="pf1n-pager-info">{{pagedForms.page}} / {{pagedForms.totalPages}} ({{pagedForms.totalItems}})</span>
+            <div class="pf1n-pager-controls">
+              <button
+                type="button"
+                class="pf1n-btn pf1n-btn--sm pf1-poly-btn"
+                data-action="set-catalog-page"
+                data-delta="-1"
+                {{#unless pagedForms.hasPrev}}disabled{{/unless}}
+              >
+                Prev
+              </button>
+              <button
+                type="button"
+                class="pf1n-btn pf1n-btn--sm pf1-poly-btn"
+                data-action="set-catalog-page"
+                data-delta="1"
+                {{#unless pagedForms.hasNext}}disabled{{/unless}}
+              >
+                Next
+              </button>
+            </div>
+          </div>
+        {{/if}}
       {{else}}
         <p class="pf1n-empty-state pf1-poly-empty">No matching forms for this filter.</p>
       {{/if}}
@@ -138,98 +165,127 @@
           </ul>
         {{/if}}
 
-        <div class="pf1n-grid-2 pf1n-grid-2--fill-odd pf1-poly-grid">
-          <div class="pf1n-card pf1-poly-card">
-            <h4 class="pf1n-card-title">Size &amp; Defense</h4>
-            <dl class="pf1n-kv pf1-poly-kv">
-              <div><dt>Size Change</dt><dd>{{preview.baseSizeLabel}} &rarr; {{preview.targetSizeLabel}} ({{preview.sizeStepFormatted}})</dd></div>
-              <div><dt>AC / Attack</dt><dd>{{preview.sizeModifiers.acAndAttack}}</dd></div>
-              <div><dt>CMB / CMD</dt><dd>{{preview.sizeModifiers.cmbAndCmd}}</dd></div>
-              <div><dt>Natural Armor</dt><dd>+{{preview.naturalArmorBonus}}</dd></div>
-              <div><dt>Reach</dt><dd>{{preview.sizeModifiers.reachFt}} ft.</dd></div>
-              <div><dt>Stealth / Fly</dt><dd>{{preview.sizeModifiers.stealth}} / {{preview.sizeModifiers.fly}}</dd></div>
-            </dl>
-          </div>
+        <nav class="pf1n-subtabs" role="tablist" aria-label="Form Details">
+          <button
+            type="button"
+            role="tab"
+            class="pf1n-subtab{{#if isPreviewTabStats}} is-active{{/if}}"
+            data-action="switch-preview-tab"
+            data-tab="stats"
+            aria-selected="{{#if isPreviewTabStats}}true{{else}}false{{/if}}"
+          >
+            Stats &amp; Attacks
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="pf1n-subtab{{#if isPreviewTabQualities}} is-active{{/if}}"
+            data-action="switch-preview-tab"
+            data-tab="qualities"
+            aria-selected="{{#if isPreviewTabQualities}}true{{else}}false{{/if}}"
+          >
+            Qualities &amp; Gear Melding
+          </button>
+        </nav>
 
-          <div class="pf1n-card pf1-poly-card">
-            <h4 class="pf1n-card-title">Ability Modifiers</h4>
-            {{#if hasAbilityChanges}}
-              <ul class="pf1-poly-stat-list">
-                {{#each preview.abilityChanges}}
-                  <li>
-                    <span class="pf1-poly-stat-key">{{label}}</span>
-                    <span class="pf1-poly-stat-val">{{deltaFormatted}} {{bonusType}}</span>
-                    <span class="pf1-poly-stat-range">{{baseScore}} &rarr; {{newScore}}</span>
-                  </li>
-                {{/each}}
-              </ul>
-            {{else}}
-              <p class="pf1-poly-muted">No ability score changes.</p>
-            {{/if}}
-          </div>
+        {{#if isPreviewTabStats}}
+          <div class="pf1n-grid-2 pf1n-grid-2--fill-odd pf1-poly-grid">
+            <div class="pf1n-card pf1-poly-card">
+              <h4 class="pf1n-card-title">Size &amp; Defense</h4>
+              <dl class="pf1n-kv pf1-poly-kv">
+                <div><dt>Size Change</dt><dd>{{preview.baseSizeLabel}} &rarr; {{preview.targetSizeLabel}} ({{preview.sizeStepFormatted}})</dd></div>
+                <div><dt>AC / Attack</dt><dd>{{preview.sizeModifiers.acAndAttack}}</dd></div>
+                <div><dt>CMB / CMD</dt><dd>{{preview.sizeModifiers.cmbAndCmd}}</dd></div>
+                <div><dt>Natural Armor</dt><dd>+{{preview.naturalArmorBonus}}</dd></div>
+                <div><dt>Reach</dt><dd>{{preview.sizeModifiers.reachFt}} ft.</dd></div>
+                <div><dt>Stealth / Fly</dt><dd>{{preview.sizeModifiers.stealth}} / {{preview.sizeModifiers.fly}}</dd></div>
+              </dl>
+            </div>
 
-          <div class="pf1n-card pf1-poly-card">
-            <h4 class="pf1n-card-title">Movement &amp; Senses</h4>
-            {{#if hasSpeeds}}
-              <ul class="pf1-poly-chip-list">
-                {{#each preview.speeds}}
-                  <li class="pf1n-tag pf1n-tag--neutral">{{label}} {{formatted}}</li>
-                {{/each}}
-              </ul>
-            {{/if}}
-            {{#if hasSenses}}
-              <ul class="pf1-poly-chip-list pf1-poly-sense-row">
-                {{#each preview.senses}}
-                  <li class="pf1n-tag pf1n-tag--accent">{{formatted}}</li>
-                {{/each}}
-              </ul>
-            {{else}}
-              <p class="pf1-poly-muted">No additional senses granted.</p>
-            {{/if}}
-          </div>
+            <div class="pf1n-card pf1-poly-card">
+              <h4 class="pf1n-card-title">Ability Modifiers</h4>
+              {{#if hasAbilityChanges}}
+                <ul class="pf1-poly-stat-list">
+                  {{#each preview.abilityChanges}}
+                    <li>
+                      <span class="pf1-poly-stat-key">{{label}}</span>
+                      <span class="pf1-poly-stat-val">{{deltaFormatted}} {{bonusType}}</span>
+                      <span class="pf1-poly-stat-range">{{baseScore}} &rarr; {{newScore}}</span>
+                    </li>
+                  {{/each}}
+                </ul>
+              {{else}}
+                <p class="pf1-poly-muted">No ability score changes.</p>
+              {{/if}}
+            </div>
 
-          <div class="pf1n-card pf1-poly-card">
-            <h4 class="pf1n-card-title">Natural Attacks</h4>
-            {{#if hasNaturalAttacks}}
-              <ul class="pf1-poly-attack-list">
-                {{#each preview.naturalAttacks}}
-                  <li>
-                    <span class="pf1-poly-atk-summary">{{summary}}</span>
-                    <span class="pf1-poly-atk-role">{{roleLabel}}</span>
-                  </li>
-                {{/each}}
-              </ul>
-            {{else}}
-              <p class="pf1-poly-muted">No natural attacks granted.</p>
-            {{/if}}
-          </div>
-        </div>
+            <div class="pf1n-card pf1-poly-card">
+              <h4 class="pf1n-card-title">Movement &amp; Senses</h4>
+              {{#if hasSpeeds}}
+                <ul class="pf1-poly-chip-list">
+                  {{#each preview.speeds}}
+                    <li class="pf1n-tag pf1n-tag--neutral">{{label}} {{formatted}}</li>
+                  {{/each}}
+                </ul>
+              {{/if}}
+              {{#if hasSenses}}
+                <ul class="pf1-poly-chip-list pf1-poly-sense-row">
+                  {{#each preview.senses}}
+                    <li class="pf1n-tag pf1n-tag--accent">{{formatted}}</li>
+                  {{/each}}
+                </ul>
+              {{else}}
+                <p class="pf1-poly-muted">No additional senses granted.</p>
+              {{/if}}
+            </div>
 
-        {{#if hasSpecialQualities}}
-          <div class="pf1n-card pf1-poly-card pf1-poly-card-wide">
-            <h4 class="pf1n-card-title">Special Qualities</h4>
-            <ul class="pf1-poly-chip-list">
-              {{#each preview.specialQualities}}
-                <li class="pf1n-tag pf1n-tag--neutral">{{this}}</li>
-              {{/each}}
-            </ul>
+            <div class="pf1n-card pf1-poly-card">
+              <h4 class="pf1n-card-title">Natural Attacks</h4>
+              {{#if hasNaturalAttacks}}
+                <ul class="pf1-poly-attack-list">
+                  {{#each preview.naturalAttacks}}
+                    <li>
+                      <span class="pf1-poly-atk-summary">{{summary}}</span>
+                      <span class="pf1-poly-atk-role">{{roleLabel}}</span>
+                    </li>
+                  {{/each}}
+                </ul>
+              {{else}}
+                <p class="pf1-poly-muted">No natural attacks granted.</p>
+              {{/if}}
+            </div>
           </div>
         {{/if}}
 
-        <div class="pf1n-card pf1-poly-card pf1-poly-card-wide">
-          <h4 class="pf1n-card-title">Gear Melding (CRB p. 212)</h4>
-          <p class="pf1-poly-muted">
-            Policy: <strong>{{preview.gearSummary.meldPolicy}}</strong>
-            &middot; Melded: {{preview.gearSummary.meldedCount}}
-            &middot; Suppressed: {{preview.gearSummary.suppressedCount}}
-          </p>
-          {{#if hasWildArmorRetained}}
-            <p class="pf1-poly-good-note">Retained via <em>Wild</em> armor enchant: {{#each preview.gearSummary.retainedWildArmor}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
-          {{/if}}
-          {{#if hasGearSuppressed}}
-            <p class="pf1-poly-muted">Suppressed while in form: {{#each preview.gearSummary.suppressedNames}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
-          {{/if}}
-        </div>
+        {{#if isPreviewTabQualities}}
+          <div class="pf1n-grid-2 pf1n-grid-2--fill-odd pf1-poly-grid">
+            {{#if hasSpecialQualities}}
+              <div class="pf1n-card pf1-poly-card pf1-poly-card-wide">
+                <h4 class="pf1n-card-title">Special Qualities</h4>
+                <ul class="pf1-poly-chip-list">
+                  {{#each preview.specialQualities}}
+                    <li class="pf1n-tag pf1n-tag--neutral">{{this}}</li>
+                  {{/each}}
+                </ul>
+              </div>
+            {{/if}}
+
+            <div class="pf1n-card pf1-poly-card pf1-poly-card-wide">
+              <h4 class="pf1n-card-title">Gear Melding (CRB p. 212)</h4>
+              <p class="pf1-poly-muted">
+                Policy: <strong>{{preview.gearSummary.meldPolicy}}</strong>
+                &middot; Melded: {{preview.gearSummary.meldedCount}}
+                &middot; Suppressed: {{preview.gearSummary.suppressedCount}}
+              </p>
+              {{#if hasWildArmorRetained}}
+                <p class="pf1-poly-good-note">Retained via <em>Wild</em> armor enchant: {{#each preview.gearSummary.retainedWildArmor}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+              {{/if}}
+              {{#if hasGearSuppressed}}
+                <p class="pf1-poly-muted">Suppressed while in form: {{#each preview.gearSummary.suppressedNames}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+              {{/if}}
+            </div>
+          </div>
+        {{/if}}
       {{else}}
         <p class="pf1n-empty-state pf1-poly-empty">Select a form to preview stat deltas and natural attacks.</p>
       {{/if}}

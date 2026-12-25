@@ -369,7 +369,7 @@ describe("Wave UI-1A — Live Character Builder UI Wiring (ARTs, Traits, Fractio
     expect(compiled.warnings).toEqual([]);
     expect(css).toContain("font-variant-numeric: tabular-nums");
     expect(css).toContain("overflow-wrap: anywhere");
-    expect(css).toContain("max-height: 18rem");
+    expect(css).not.toContain("overflow-y: auto");
     expect(css).toContain("min-width: 0");
     expect(css).toContain("--pf1n-accent");
     expect(css).toContain("animation: none");
@@ -377,8 +377,9 @@ describe("Wave UI-1A — Live Character Builder UI Wiring (ARTs, Traits, Fractio
     expect(css).toContain(".pf1b-disclosure-summary:active");
     expect(css).toContain(".pf1b-btn:active:not(:disabled)");
 
-    // Template hygiene: no duplicate `open` attribute on trait groups, no false-red on unselected prestige rows
-    expect(rawTemplate.includes("{{#if selectedCount}} open{{else if hasConflict}} open{{/if}}")).toBe(true);
+    // Template hygiene: zero-scroll tabbed ARTs/Traits/Prestige, no false-red on unselected prestige rows
+    expect(rawTemplate.includes('data-action="setBuilderSubTab"')).toBe(true);
+    expect(rawTemplate.includes('data-action="setBuilderPage"')).toBe(true);
     expect(rawTemplate.includes("{{#if selected}} is-active{{#unless legal}} is-conflict{{/unless}}{{/if}}")).toBe(true);
     expect(rawTemplate.includes("{{#if selectedCount}} open{{/if}}{{#if hasConflict}} open{{/if}}")).toBe(false);
   });

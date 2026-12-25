@@ -178,7 +178,7 @@
 
     {{#if isTabOccult}}
       {{#with occult}}
-        <div class="pf1n-grid-2 pf1n-grid-2--fill-odd pf1-subsystems-grid" role="tabpanel" aria-label="Occult Subsystems">
+        <div class="pf1-subsystems-grid pf1-subsystems-grid--occult" role="tabpanel" aria-label="Occult Subsystems">
           <article class="pf1n-card pf1-subsystems-card">
             <h3 class="pf1n-card-title"><i class="fa-solid fa-fire-flame-curved" aria-hidden="true"></i> Kineticist Burn &amp; Gather Power</h3>
             <dl class="pf1n-kv pf1-subsystems-kv">
@@ -231,46 +231,6 @@
           </article>
 
           <article class="pf1n-card pf1-subsystems-card">
-            <h3 class="pf1n-card-title"><i class="fa-solid fa-gem" aria-hidden="true"></i> Occultist Mental Focus</h3>
-            <p class="pf1-subsystems-muted">
-              Pool: {{occultistFocus.allocatedTotal}} / {{occultistFocus.totalFocusPool}}
-              (Generic: {{occultistFocus.remainingGenericFocus}})
-            </p>
-            <ul class="pf1-subsystems-focus-list">
-              {{#each occultistSchools}}
-                <li class="pf1-subsystems-focus-row">
-                  <span class="pf1-subsystems-focus-name">{{label}} ({{resonantPowerName}}: +{{resonantBonus}})</span>
-                  <span class="pf1-subsystems-focus-controls">
-                    <button
-                      type="button"
-                      class="pf1n-btn pf1n-btn--sm pf1-subsystems-btn is-mini"
-                      data-action="occultistAdjustFocus"
-                      data-school="{{school}}"
-                      data-delta="-1"
-                      aria-label="Decrease {{label}} focus"
-                      {{#unless canDecrease}}disabled data-tooltip="{{decreaseDisabledReason}}"{{/unless}}
-                    >
-                      -
-                    </button>
-                    <span class="pf1-subsystems-focus-pts">{{allocatedPoints}}</span>
-                    <button
-                      type="button"
-                      class="pf1n-btn pf1n-btn--sm pf1-subsystems-btn is-mini"
-                      data-action="occultistAdjustFocus"
-                      data-school="{{school}}"
-                      data-delta="1"
-                      aria-label="Increase {{label}} focus"
-                      {{#unless canIncrease}}disabled data-tooltip="{{increaseDisabledReason}}"{{/unless}}
-                    >
-                      +
-                    </button>
-                  </span>
-                </li>
-              {{/each}}
-            </ul>
-          </article>
-
-          <article class="pf1n-card pf1-subsystems-card">
             <h3 class="pf1n-card-title"><i class="fa-solid fa-eye" aria-hidden="true"></i> Mesmerist Stare &amp; Medium Spirit</h3>
             <dl class="pf1n-kv pf1-subsystems-kv">
               <div><dt>Hypnotic Will Penalty</dt><dd>{{mesmeristStare.willSavePenalty}}</dd></div>
@@ -307,6 +267,51 @@
                 -1 Influence
               </button>
             </div>
+          </article>
+
+          <article class="pf1n-card pf1-subsystems-card pf1-subsystems-card--wide">
+            <div class="pf1-subsystems-card-head">
+              <h3 class="pf1n-card-title"><i class="fa-solid fa-gem" aria-hidden="true"></i> Occultist Mental Focus</h3>
+              <span class="pf1-subsystems-muted">
+                Pool: {{occultistFocus.allocatedTotal}} / {{occultistFocus.totalFocusPool}}
+                (Generic: {{occultistFocus.remainingGenericFocus}})
+              </span>
+            </div>
+            <ul class="pf1-subsystems-focus-list">
+              {{#each occultistSchools}}
+                <li class="pf1-subsystems-focus-row">
+                  <span class="pf1-subsystems-focus-name">
+                    <strong>{{label}}</strong>
+                    <span class="pf1-subsystems-muted">{{resonantPowerName}}: +{{resonantBonus}}</span>
+                  </span>
+                  <span class="pf1-subsystems-focus-controls">
+                    <button
+                      type="button"
+                      class="pf1n-btn pf1n-btn--sm pf1-subsystems-btn is-mini"
+                      data-action="occultistAdjustFocus"
+                      data-school="{{school}}"
+                      data-delta="-1"
+                      aria-label="Decrease {{label}} focus"
+                      {{#unless canDecrease}}disabled data-tooltip="{{decreaseDisabledReason}}"{{/unless}}
+                    >
+                      -
+                    </button>
+                    <span class="pf1-subsystems-focus-pts">{{allocatedPoints}}</span>
+                    <button
+                      type="button"
+                      class="pf1n-btn pf1n-btn--sm pf1-subsystems-btn is-mini"
+                      data-action="occultistAdjustFocus"
+                      data-school="{{school}}"
+                      data-delta="1"
+                      aria-label="Increase {{label}} focus"
+                      {{#unless canIncrease}}disabled data-tooltip="{{increaseDisabledReason}}"{{/unless}}
+                    >
+                      +
+                    </button>
+                  </span>
+                </li>
+              {{/each}}
+            </ul>
           </article>
         </div>
       {{/with}}
@@ -442,8 +447,30 @@
                   </li>
                 {{/each}}
               </ul>
-              {{#if isTruncated}}
-                <div class="pf1n-list-truncation" role="status">{{truncationNotice}}</div>
+              {{#if showPager}}
+                <div class="pf1n-pager" role="navigation" aria-label="Loot Table Pages">
+                  <span class="pf1n-pager-info">{{pagerRangeLabel}}</span>
+                  <div class="pf1n-pager-controls">
+                    <button
+                      type="button"
+                      class="pf1n-btn pf1n-btn--sm pf1-subsystems-btn"
+                      data-action="lootSetPage"
+                      data-delta="-1"
+                      {{#unless hasPrevPage}}disabled{{/unless}}
+                    >
+                      Prev
+                    </button>
+                    <button
+                      type="button"
+                      class="pf1n-btn pf1n-btn--sm pf1-subsystems-btn"
+                      data-action="lootSetPage"
+                      data-delta="1"
+                      {{#unless hasNextPage}}disabled{{/unless}}
+                    >
+                      Next
+                    </button>
+                  </div>
+                </div>
               {{/if}}
             {{else}}
               <div class="pf1n-empty-state" role="status">No Ultimate Equipment tables match this filter.</div>

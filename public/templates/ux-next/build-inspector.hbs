@@ -1,4 +1,4 @@
-{{! Opt-In Role-Aware Build Inspector (Progressive Disclosure — Never Rendered on Combat Sheet) }}
+{{! Opt-In Role-Aware Build Inspector (Zero-Scroll Tabbed Architecture — Never Rendered on Combat Sheet) }}
 <section
   class="pf1-next-build-inspector pf1n-app-shell"
   role="dialog"
@@ -6,6 +6,7 @@
   data-app="build-inspector"
   data-role="{{inspectorRole}}"
   data-level="{{level}}"
+  data-active-tab="{{activeTab}}"
   data-original-book-verified="false"
 >
   <header class="pf1n-app-header pf1-next-drawer-header">
@@ -44,79 +45,106 @@
     </div>
   </nav>
 
+  <nav class="pf1n-app-header pf1n-tabs pf1-next-inspector-tabs" role="tablist" aria-label="Build Inspector Views">
+    <button
+      type="button"
+      role="tab"
+      class="pf1n-tab{{#if isTabBenchmarks}} is-active{{/if}}"
+      data-action="switchInspectorTab"
+      data-tab="benchmarks"
+      aria-selected="{{#if isTabBenchmarks}}true{{else}}false{{/if}}"
+    >
+      Benchmarks (CR {{level}})
+    </button>
+    <button
+      type="button"
+      role="tab"
+      class="pf1n-tab{{#if isTabStacking}} is-active{{/if}}"
+      data-action="switchInspectorTab"
+      data-tab="stacking"
+      aria-selected="{{#if isTabStacking}}true{{else}}false{{/if}}"
+    >
+      <span>Stacking &amp; Errata</span>
+      {{#if hasStackingIssues}}
+      <span class="pf1n-tag pf1n-tag--warn">{{stackingIssueCount}}</span>
+      {{else}}
+      <span class="pf1n-tag pf1n-tag--ok">Clean</span>
+      {{/if}}
+    </button>
+    {{#if hasTableBandRows}}
+    <button
+      type="button"
+      role="tab"
+      class="pf1n-tab{{#if isTabBands}} is-active{{/if}}"
+      data-action="switchInspectorTab"
+      data-tab="bands"
+      aria-selected="{{#if isTabBands}}true{{else}}false{{/if}}"
+    >
+      <span>Standard-30 Bands</span>
+      <span class="pf1n-tag pf1n-tag--neutral">{{tableBandSummary}}</span>
+    </button>
+    {{/if}}
+  </nav>
+
   <div class="pf1n-app-body pf1-next-drawer-body">
-    {{#if hasDefenseImbalance}}
-    <section class="pf1n-banner pf1n-banner--danger pf1-next-imbalance-panel" role="alert" data-section="defense-imbalance">
-      <div class="pf1-next-imbalance-body">
-        <h4 class="pf1-next-imbalance-heading">{{defenseImbalanceHeadline}}</h4>
-        <ul class="pf1-next-imbalance-list" role="list">
-          {{#each defenseImbalanceNotices}}
-          <li class="pf1-next-imbalance-item" data-defense="{{vulnerableDefense}}">
-            <p class="pf1-next-imbalance-summary">{{summary}}</p>
-            <p class="pf1-next-imbalance-fix">{{fixSummary}}</p>
+    {{#if isTabBenchmarks}}
+      {{#if hasDefenseImbalance}}
+      <section class="pf1n-banner pf1n-banner--danger pf1-next-imbalance-panel" role="alert" data-section="defense-imbalance">
+        <div class="pf1-next-imbalance-body">
+          <h4 class="pf1-next-imbalance-heading">{{defenseImbalanceHeadline}}</h4>
+          <ul class="pf1-next-imbalance-list" role="list">
+            {{#each defenseImbalanceNotices}}
+            <li class="pf1-next-imbalance-item" data-defense="{{vulnerableDefense}}">
+              <p class="pf1-next-imbalance-summary">{{summary}}</p>
+              <p class="pf1-next-imbalance-fix">{{fixSummary}}</p>
+            </li>
+            {{/each}}
+          </ul>
+        </div>
+      </section>
+      {{/if}}
+
+      {{#if attritionWarning}}
+      <p class="pf1n-banner pf1n-banner--warn pf1-next-attrition-note" data-section="attrition">{{attritionWarning}}</p>
+      {{/if}}
+
+      {{#if hasMetrics}}
+      <section class="pf1-next-inspector-section" data-section="benchmarks">
+        {{> "systems/pf1-next/templates/ux-next/parts/benchpressing-matrix.hbs"
+          metricRows=metricRows
+          hasExemptMetrics=hasExemptMetrics
+          inspectorRoleLabel=inspectorRoleLabel
+          exemptMetricLabels=exemptMetricLabels
+          showContext=true
+          metricColumnLabel="Stat"
+          ariaLabel="Role-Aware Benchmarks"
+        }}
+      </section>
+      {{/if}}
+
+      {{#if hasUpgradeAdvice}}
+      <section class="pf1-next-inspector-section" data-section="upgrades">
+        <h4 class="pf1-next-section-label">Upgrade Check</h4>
+        <ul class="pf1-next-upgrade-grid" role="list">
+          {{#each upgradeAdvice}}
+          <li class="pf1n-card pf1-next-upgrade-row" data-candidate-id="{{candidateId}}">
+            <div class="pf1-next-upgrade-head">
+              <span class="pf1-next-upgrade-name">{{candidateName}}</span>
+              <span class="pf1n-tag pf1n-tag--accent">{{badge}}</span>
+            </div>
+            <span class="pf1-next-upgrade-reason">{{reason}}</span>
           </li>
           {{/each}}
         </ul>
-      </div>
-    </section>
+      </section>
+      {{/if}}
     {{/if}}
 
-    {{#if attritionWarning}}
-    <p class="pf1n-banner pf1n-banner--warn pf1-next-attrition-note" data-section="attrition">{{attritionWarning}}</p>
-    {{/if}}
-
-    {{#if hasMetrics}}
-    <section class="pf1-next-inspector-section" data-section="benchmarks">
-      <h4 class="pf1-next-section-label">Role-Aware Benchmarks (CR {{level}})</h4>
-      {{> "systems/pf1-next/templates/ux-next/parts/benchpressing-matrix.hbs"
-        metricRows=metricRows
-        hasExemptMetrics=hasExemptMetrics
-        inspectorRoleLabel=inspectorRoleLabel
-        exemptMetricLabels=exemptMetricLabels
-        showContext=true
-        metricColumnLabel="Stat"
-        ariaLabel="Role-Aware Benchmarks"
-      }}
-    </section>
-    {{/if}}
-
-    {{#if hasUpgradeAdvice}}
-    <section class="pf1-next-inspector-section" data-section="upgrades">
-      <h4 class="pf1-next-section-label">Upgrade Check</h4>
-      <ul class="pf1-next-upgrade-list" role="list">
-        {{#each upgradeAdvice}}
-        <li class="pf1n-card pf1-next-upgrade-row" data-candidate-id="{{candidateId}}">
-          <div class="pf1-next-upgrade-head">
-            <span class="pf1-next-upgrade-name">{{candidateName}}</span>
-            <span class="pf1n-tag pf1n-tag--accent">{{badge}}</span>
-          </div>
-          <span class="pf1-next-upgrade-reason">{{reason}}</span>
-        </li>
-        {{/each}}
-      </ul>
-    </section>
-    {{/if}}
-
-    <details
-      class="pf1n-disclosure"
-      data-section="stacking-audit"
-      {{#if stackingAuditExpanded}}open{{/if}}
-    >
-      <summary
-        class="pf1-next-disclosure-summary"
-        data-action="toggleInspectorSection"
-        data-section="stackingAudit"
-      >
-        <span class="pf1-next-disclosure-title">Stacking &amp; Errata Audit</span>
-        {{#unless hasStackingIssues}}
-        <span class="pf1-next-disclosure-quiet">No active overlaps</span>
-        {{/unless}}
-      </summary>
-
-      <div class="pf1n-disclosure-body">
+    {{#if isTabStacking}}
+      <section class="pf1-next-inspector-section" data-section="stacking-audit" role="tabpanel" aria-label="Stacking and Errata Audit">
         {{#if hasStackingIssues}}
-        <ul class="pf1-next-audit-list" role="list">
-          {{#each stackingIssues}}
+        <ul class="pf1-next-audit-grid" role="list">
+          {{#each pagedStackingIssues.items}}
           <li class="pf1n-card pf1n-card--warn pf1-next-audit-row" data-category="{{category}}">
             <div class="pf1-next-audit-header">
               <span class="pf1-next-audit-target">{{targetLabel}}</span>
@@ -126,28 +154,42 @@
           </li>
           {{/each}}
         </ul>
-        {{else}}
-        <p class="pf1-next-drawer-empty">No shadowed bonuses or stacking conflicts detected.</p>
+        {{#if pagedStackingIssues.showPager}}
+        <div class="pf1n-pager">
+          <span class="pf1n-pager-info">{{pagedStackingIssues.rangeLabel}}</span>
+          <div class="pf1n-pager-controls">
+            <button
+              type="button"
+              class="pf1n-btn pf1n-btn--sm"
+              data-action="setInspectorStackingPage"
+              data-delta="-1"
+              {{#unless pagedStackingIssues.hasPrev}}disabled{{/unless}}
+            >
+              Prev
+            </button>
+            <button
+              type="button"
+              class="pf1n-btn pf1n-btn--sm"
+              data-action="setInspectorStackingPage"
+              data-delta="1"
+              {{#unless pagedStackingIssues.hasNext}}disabled{{/unless}}
+            >
+              Next
+            </button>
+          </div>
+        </div>
         {{/if}}
-      </div>
-    </details>
+        {{else}}
+        <div class="pf1n-empty-state">
+          <p class="pf1-next-drawer-empty">No shadowed bonuses or stacking conflicts detected.</p>
+        </div>
+        {{/if}}
+      </section>
+    {{/if}}
 
-    {{#if hasTableBandRows}}
-    <details
-      class="pf1n-disclosure"
-      data-section="table-bands"
-      {{#if tableBandsExpanded}}open{{/if}}
-    >
-      <summary
-        class="pf1-next-disclosure-summary"
-        data-action="toggleInspectorSection"
-        data-section="tableBands"
-      >
-        <span class="pf1-next-disclosure-title">Standard-30 Table Band Comparison</span>
-        <span class="pf1-next-disclosure-quiet">{{tableBandSummary}}</span>
-      </summary>
-
-      <div class="pf1n-disclosure-body">
+    {{#if isTabBands}}
+      {{#if hasTableBandRows}}
+      <section class="pf1-next-inspector-section" data-section="table-bands" role="tabpanel" aria-label="Standard-30 Table Band Comparison">
         <table class="pf1n-table pf1-next-band-table">
           <thead>
             <tr>
@@ -172,8 +214,8 @@
             {{/each}}
           </tbody>
         </table>
-      </div>
-    </details>
+      </section>
+      {{/if}}
     {{/if}}
   </div>
 

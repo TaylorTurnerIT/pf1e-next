@@ -12,6 +12,7 @@ import {
   getRoleDisplayLabel,
   humanizeSlug,
   normalizeBenchmarkRole,
+  paginateItems,
   stripFoundryDocIds,
   toBuilderRole,
   toInspectorRole,
@@ -514,6 +515,38 @@ describe("Phase 2B: Display Formatters, Unified Role Registry & Bench-Pressing P
       expect(builderHtml).not.toContain('<th scope="col">Context</th>');
       expect(builderHtml).not.toContain("Exempt for");
       expect(builderHtml).toContain("pf1n-bench-dot is-blue");
+    });
+  });
+
+  describe("paginateItems", () => {
+    it("clamps pages cleanly and computes exact zero-scroll range metadata", () => {
+      const sample = Array.from({ length: 25 }, (_, i) => `item-${i + 1}`);
+      const p1 = paginateItems(sample, 1, 10, "tables");
+      expect(p1.page).toBe(1);
+      expect(p1.totalPages).toBe(3);
+      expect(p1.items).toHaveLength(10);
+      expect(p1.hasPrev).toBe(false);
+      expect(p1.hasNext).toBe(true);
+      expect(p1.showPager).toBe(true);
+      expect(p1.rangeLabel).toBe("Page 1 / 3 · 1–10 of 25 tables");
+
+      const p3 = paginateItems(sample, 99, 10, "tables");
+      expect(p3.page).toBe(3);
+      expect(p3.items).toHaveLength(5);
+      expect(p3.hasPrev).toBe(true);
+      expect(p3.hasNext).toBe(false);
+      expect(p3.rangeLabel).toBe("Page 3 / 3 · 21–25 of 25 tables");
+
+      const single = paginateItems(sample.slice(0, 4), 0, 10, "forms");
+      expect(single.page).toBe(1);
+      expect(single.showPager).toBe(false);
+      expect(single.rangeLabel).toBe("4 forms");
+
+      const empty = paginateItems([], 2, 10, "feats");
+      expect(empty.page).toBe(1);
+      expect(empty.totalPages).toBe(1);
+      expect(empty.items).toEqual([]);
+      expect(empty.rangeLabel).toBe("0 feats");
     });
   });
 });

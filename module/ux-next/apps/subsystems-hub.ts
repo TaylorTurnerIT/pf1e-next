@@ -20,7 +20,9 @@
 
 import {
   formatTableChainNames,
+  paginateItems,
   stripFoundryDocIds,
+  type PaginationSlice,
 } from "../formatters";
 import {
   computeAnimalCompanionProfile,
@@ -257,6 +259,7 @@ export interface LootHubState {
   readonly selectedTableId: string | null;
   readonly lastSeed: number | null;
   readonly lastOutcome: RolledLootOutcome | null;
+  readonly page?: number;
 }
 
 export interface SubsystemsHubState {
@@ -370,6 +373,11 @@ export type SubsystemsHubAction =
     readonly type: "lootSetFilter";
     readonly query?: string;
     readonly tableId?: string | null;
+  }
+  | {
+    readonly type: "lootSetPage";
+    readonly page?: number;
+    readonly delta?: number;
   }
   | {
     readonly type: "rollUeLootTable";
@@ -1436,6 +1444,24 @@ export function dispatchSubsystemsHubAction(
             action.tableId !== undefined
               ? (action.tableId ? String(action.tableId) : null)
               : state.loot.selectedTableId,
+          page: 1,
+        },
+      });
+    }
+
+    case "lootSetPage": {
+      if (!viewerIsGm) {
+        return fail(state, "gm_only_loot_roller_denied");
+      }
+      const currentPage = state.loot.page ?? 1;
+      const nextPage = action.page !== undefined
+        ? Math.max(1, toFiniteInt(action.page, 1))
+        : Math.max(1, currentPage + toFiniteInt(action.delta, 0));
+      return succeed({
+        ...state,
+        loot: {
+          ...state.loot,
+          page: nextPage,
         },
       });
     }
@@ -1531,7 +1557,7 @@ function formatLootOutcomeChain(
   return formatTableChainNames(names.join(" -> "));
 }
 
-const UE_TABLE_DISPLAY_LIMIT = 60;
+const UE_TABLE_PAGE_SIZE = 10;
 
 /* -------------------------------------------------------------------------- */
 /*  View-Model Builder (`prepareSubsystemsHubContext`)                        */
@@ -1685,6 +1711,12 @@ export interface SubsystemsHubContext {
     readonly displayedTableCount: number;
     readonly isTruncated: boolean;
     readonly truncationNotice: string;
+    readonly page: number;
+    readonly totalPages: number;
+    readonly hasPrevPage: boolean;
+    readonly hasNextPage: boolean;
+    readonly showPager: boolean;
+    readonly pagerRangeLabel: string;
     readonly searchQuery: string;
     readonly selectedTableId: string | null;
     readonly tables: readonly {
@@ -1694,6 +1726,13 @@ export interface SubsystemsHubContext {
       readonly resultCount: number;
       readonly isSelected: boolean;
     }[];
+    readonly pagedTables: PaginationSlice<{
+      readonly id: string;
+      readonly name: string;
+      readonly formula: string;
+      readonly resultCount: number;
+      readonly isSelected: boolean;
+    }>;
     readonly hasTables: boolean;
     readonly lastOutcome: RolledLootOutcome | null;
     readonly hasLastOutcome: boolean;
@@ -2035,8 +2074,15 @@ export function prepareSubsystemsHubContext(
       : allTables;
     const selectedId =
       state.loot.selectedTableId ?? filtered[0]?.id ?? allTables[0]?.id ?? null;
-    const displayedTables = filtered.slice(0, UE_TABLE_DISPLAY_LIMIT);
-    const isTruncated = filtered.length > UE_TABLE_DISPLAY_LIMIT;
+    const mappedTables = filtered.map((t) => ({
+      id: t.id,
+      name: stripFoundryDocIds(t.name) || t.name,
+      formula: t.formula,
+      resultCount: t.results.length,
+      isSelected: t.id === selectedId,
+    }));
+    const pagedTables = paginateItems(mappedTables, state.loot.page ?? 1, UE_TABLE_PAGE_SIZE, "tables");
+    const isTruncated = pagedTables.showPager;
     const lastOutcome = state.loot.lastOutcome;
     const leaf = lastOutcome ? getLeafLootOutcome(lastOutcome) : null;
     const rawOutcomeLabel = leaf
@@ -2045,20 +2091,19 @@ export function prepareSubsystemsHubContext(
     loot = {
       totalTableCount: allTables.length,
       filteredTableCount: filtered.length,
-      displayedTableCount: displayedTables.length,
+      displayedTableCount: pagedTables.items.length,
       isTruncated,
-      truncationNotice: isTruncated
-        ? `Showing ${displayedTables.length} of ${filtered.length} tables — filter above to narrow`
-        : "",
+      truncationNotice: isTruncated ? pagedTables.rangeLabel : "",
+      page: pagedTables.page,
+      totalPages: pagedTables.totalPages,
+      hasPrevPage: pagedTables.hasPrev,
+      hasNextPage: pagedTables.hasNext,
+      showPager: pagedTables.showPager,
+      pagerRangeLabel: pagedTables.rangeLabel,
       searchQuery: state.loot.searchQuery,
       selectedTableId: selectedId,
-      tables: displayedTables.map((t) => ({
-        id: t.id,
-        name: stripFoundryDocIds(t.name) || t.name,
-        formula: t.formula,
-        resultCount: t.results.length,
-        isSelected: t.id === selectedId,
-      })),
+      tables: pagedTables.items,
+      pagedTables,
       hasTables: filtered.length > 0,
       lastOutcome,
       hasLastOutcome: Boolean(lastOutcome),

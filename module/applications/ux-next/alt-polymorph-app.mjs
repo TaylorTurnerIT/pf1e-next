@@ -34,7 +34,7 @@ import {
   checkWildShapeEligibility,
   createPolymorphState,
 } from "../../combat-next/polymorph-manager.ts";
-import { humanizeSlug } from "../../ux-next/formatters.ts";
+import { humanizeSlug, paginateItems } from "../../ux-next/formatters.ts";
 import { ALT_SHEET_DEFAULT_THEME } from "../actor/alt-helpers.mjs";
 
 export const POLYMORPH_FLAG_SCOPE = "pf1-next";
@@ -1628,6 +1628,8 @@ export class AltPolymorphAppPF extends BaseApplication {
   #familyFilter = "all";
   #searchQuery = "";
   #selectedFormId = "beast-shape-1-wolf";
+  #catalogPage = 1;
+  #previewTab = "stats";
   #renderAbortController = null;
   #restoreSearchSelection = null;
   #onCloseCallback = null;
@@ -1659,8 +1661,8 @@ export class AltPolymorphAppPF extends BaseApplication {
       resizable: true,
     },
     position: {
-      width: 760,
-      height: 580,
+      width: 960,
+      height: "auto",
     },
     actions: {
       "select-form": AltPolymorphAppPF.#onAction,
@@ -1668,6 +1670,8 @@ export class AltPolymorphAppPF extends BaseApplication {
       "apply-form": AltPolymorphAppPF.#onAction,
       "revert-form": AltPolymorphAppPF.#onAction,
       "clear-search": AltPolymorphAppPF.#onAction,
+      "set-catalog-page": AltPolymorphAppPF.#onAction,
+      "switch-preview-tab": AltPolymorphAppPF.#onAction,
     },
   };
 
@@ -1727,6 +1731,22 @@ export class AltPolymorphAppPF extends BaseApplication {
         return this.applySelectedForm(target?.dataset?.formId ?? this.#selectedFormId);
       case "revert-form":
         return this.revertCurrentForm();
+      case "set-catalog-page": {
+        const delta = Number(target?.dataset?.delta ?? 0);
+        if (Number.isFinite(delta) && delta !== 0) {
+          this.#catalogPage = Math.max(1, this.#catalogPage + Math.trunc(delta));
+          await this.render({ force: true });
+        }
+        return this.#catalogPage;
+      }
+      case "switch-preview-tab": {
+        const tab = target?.dataset?.tab;
+        if (tab === "stats" || tab === "qualities") {
+          this.#previewTab = tab;
+          await this.render({ force: true });
+        }
+        return this.#previewTab;
+      }
       default:
         return null;
     }
@@ -1763,6 +1783,7 @@ export class AltPolymorphAppPF extends BaseApplication {
         searchInput.addEventListener("input", (ev) => {
           const inputEl = ev?.target;
           this.#searchQuery = String(inputEl?.value ?? "");
+          this.#catalogPage = 1;
           this.#restoreSearchSelection = {
             start: inputEl?.selectionStart ?? this.#searchQuery.length,
             end: inputEl?.selectionEnd ?? this.#searchQuery.length,
@@ -1796,12 +1817,14 @@ export class AltPolymorphAppPF extends BaseApplication {
     if (!isActorOwnerOrGm(this.#actor, this.#runtime)) return;
     if (!FAMILY_GROUPS.some((g) => g.key === family)) return;
     this.#familyFilter = family;
+    this.#catalogPage = 1;
     await this.render({ force: true });
   }
 
   async setSearchQuery(query) {
     if (!isActorOwnerOrGm(this.#actor, this.#runtime)) return;
     this.#searchQuery = String(query ?? "");
+    this.#catalogPage = 1;
     await this.render({ force: true });
   }
 
@@ -1813,6 +1836,15 @@ export class AltPolymorphAppPF extends BaseApplication {
     const result = await applyLivePolymorphForm(this.#actor, formId, { runtime: this.#runtime });
     if (result.applied) {
       this.#selectedFormId = result.snapshot?.activeFormId ?? formId;
+      const allEntries = listPolymorphCatalogEntries({
+        actor: this.#actor,
+        family: this.#familyFilter,
+        query: this.#searchQuery,
+      });
+      const hitIdx = allEntries.findIndex((e) => e.id === this.#selectedFormId);
+      if (hitIdx !== -1) {
+        this.#catalogPage = Math.floor(hitIdx / 6) + 1;
+      }
       await this.render({ force: true });
     }
     return result;
@@ -1870,6 +1902,8 @@ export class AltPolymorphAppPF extends BaseApplication {
       ...entry,
       isSelected: entry.id === this.#selectedFormId,
     }));
+    const pagedForms = paginateItems(forms, this.#catalogPage, 6, "forms");
+    this.#catalogPage = pagedForms.page;
 
     const preview = previewPolymorphForm(this.#actor, this.#selectedFormId);
     const isPreviewActiveForm = Boolean(snapshot && preview && snapshot.activeFormId === preview.formId);
@@ -1901,7 +1935,11 @@ export class AltPolymorphAppPF extends BaseApplication {
         isActive: group.key === this.#familyFilter,
       })),
       forms,
+      pagedForms,
       hasForms: forms.length > 0,
+      previewTab: this.#previewTab,
+      isPreviewTabStats: this.#previewTab === "stats",
+      isPreviewTabQualities: this.#previewTab === "qualities",
       searchQuery: this.#searchQuery,
       preview,
       hasPreview: Boolean(preview),

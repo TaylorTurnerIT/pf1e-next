@@ -65,67 +65,148 @@
     {{/if}}
 
     {{#if hasEntries}}
-      <div class="pf1-rh-timeline">
-        {{#if hasRedoEntries}}
-          <section class="pf1-rh-section" aria-label="Redo Stack">
-            <h3 class="pf1-rh-section-heading">Undone (Redo) &middot; {{redoCount}}</h3>
-            <ol class="pf1-rh-list" role="list">
-              {{#each redoEntries}}
-                <li class="pf1-rh-row is-redo{{#if isTop}} is-top{{/if}}" data-entry-id="{{id}}">
-                  <div class="pf1-rh-row-main">
-                    <span class="pf1-rh-row-label">{{label}}</span>
-                    <span class="pf1-rh-row-delta{{#if isNegativeDelta}} is-danger{{/if}}{{#if isPositiveDelta}} is-ok{{/if}}">{{deltaSummary}}</span>
-                  </div>
-                  <div class="pf1-rh-row-foot">
-                    <span class="pf1-rh-row-meta">
-                      {{#if hasCombatInfo}}{{combatLabel}} &middot; {{/if}}{{userLabel}}{{#if timeLabel}} &middot; {{timeLabel}}{{/if}}
-                    </span>
-                    {{#if showJumpButton}}
-                      <button
-                        type="button"
-                        class="pf1n-btn pf1n-btn--sm pf1-rh-jump-btn"
-                        data-action="history-jump"
-                        data-entry-id="{{id}}"
-                      >
-                        Redo to here
-                      </button>
-                    {{/if}}
-                  </div>
-                </li>
-              {{/each}}
-            </ol>
-          </section>
-        {{/if}}
+      {{#if hasBothStacks}}
+        <nav class="pf1n-subtabs" role="tablist" aria-label="History Stacks">
+          <button
+            type="button"
+            role="tab"
+            class="pf1n-subtab{{#unless isRedoTab}} is-active{{/unless}}"
+            data-action="history-switch-tab"
+            data-stack="undo"
+            aria-selected="{{#unless isRedoTab}}true{{else}}false{{/unless}}"
+          >
+            Applied (Undo · {{undoCount}})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="pf1n-subtab{{#if isRedoTab}} is-active{{/if}}"
+            data-action="history-switch-tab"
+            data-stack="redo"
+            aria-selected="{{#if isRedoTab}}true{{else}}false{{/if}}"
+          >
+            Undone (Redo · {{redoCount}})
+          </button>
+        </nav>
+      {{/if}}
 
-        {{#if hasUndoEntries}}
-          <section class="pf1-rh-section" aria-label="Undo Stack">
-            <h3 class="pf1-rh-section-heading">Applied (Undo) &middot; {{undoCount}}</h3>
-            <ol class="pf1-rh-list" role="list">
-              {{#each undoEntries}}
-                <li class="pf1-rh-row is-undo{{#if isTop}} is-top{{/if}}" data-entry-id="{{id}}">
-                  <div class="pf1-rh-row-main">
-                    <span class="pf1-rh-row-label">{{label}}</span>
-                    <span class="pf1-rh-row-delta{{#if isNegativeDelta}} is-danger{{/if}}{{#if isPositiveDelta}} is-ok{{/if}}">{{deltaSummary}}</span>
+      <div class="pf1-rh-timeline">
+        {{#if isRedoTab}}
+          {{#if hasRedoEntries}}
+            <section class="pf1-rh-section" aria-label="Redo Stack">
+              <h3 class="pf1-rh-section-heading">Undone (Redo) &middot; {{redoCount}}</h3>
+              <ol class="pf1-rh-list" role="list">
+                {{#each pagedRedo.items}}
+                  <li class="pf1-rh-row is-redo{{#if isTop}} is-top{{/if}}" data-entry-id="{{id}}">
+                    <div class="pf1-rh-row-main">
+                      <span class="pf1-rh-row-label">{{label}}</span>
+                      <span class="pf1-rh-row-delta{{#if isNegativeDelta}} is-danger{{/if}}{{#if isPositiveDelta}} is-ok{{/if}}">{{deltaSummary}}</span>
+                    </div>
+                    <div class="pf1-rh-row-foot">
+                      <span class="pf1-rh-row-meta">
+                        {{#if hasCombatInfo}}{{combatLabel}} &middot; {{/if}}{{userLabel}}{{#if timeLabel}} &middot; {{timeLabel}}{{/if}}
+                      </span>
+                      {{#if showJumpButton}}
+                        <button
+                          type="button"
+                          class="pf1n-btn pf1n-btn--sm pf1-rh-jump-btn"
+                          data-action="history-jump"
+                          data-entry-id="{{id}}"
+                        >
+                          Redo to here
+                        </button>
+                      {{/if}}
+                    </div>
+                  </li>
+                {{/each}}
+              </ol>
+              {{#if pagedRedo.showPager}}
+                <div class="pf1n-pager">
+                  <span class="pf1n-pager-info">{{pagedRedo.rangeLabel}}</span>
+                  <div class="pf1n-pager-controls">
+                    <button
+                      type="button"
+                      class="pf1n-btn pf1n-btn--sm pf1-rh-btn"
+                      data-action="history-set-page"
+                      data-stack="redo"
+                      data-delta="-1"
+                      {{#unless pagedRedo.hasPrev}}disabled{{/unless}}
+                    >
+                      Prev
+                    </button>
+                    <button
+                      type="button"
+                      class="pf1n-btn pf1n-btn--sm pf1-rh-btn"
+                      data-action="history-set-page"
+                      data-stack="redo"
+                      data-delta="1"
+                      {{#unless pagedRedo.hasNext}}disabled{{/unless}}
+                    >
+                      Next
+                    </button>
                   </div>
-                  <div class="pf1-rh-row-foot">
-                    <span class="pf1-rh-row-meta">
-                      {{#if hasCombatInfo}}{{combatLabel}} &middot; {{/if}}{{userLabel}}{{#if timeLabel}} &middot; {{timeLabel}}{{/if}}
-                    </span>
-                    {{#if showJumpButton}}
-                      <button
-                        type="button"
-                        class="pf1n-btn pf1n-btn--sm pf1-rh-jump-btn"
-                        data-action="history-jump"
-                        data-entry-id="{{id}}"
-                      >
-                        Undo to here
-                      </button>
-                    {{/if}}
+                </div>
+              {{/if}}
+            </section>
+          {{/if}}
+        {{else}}
+          {{#if hasUndoEntries}}
+            <section class="pf1-rh-section" aria-label="Undo Stack">
+              <h3 class="pf1-rh-section-heading">Applied (Undo) &middot; {{undoCount}}</h3>
+              <ol class="pf1-rh-list" role="list">
+                {{#each pagedUndo.items}}
+                  <li class="pf1-rh-row is-undo{{#if isTop}} is-top{{/if}}" data-entry-id="{{id}}">
+                    <div class="pf1-rh-row-main">
+                      <span class="pf1-rh-row-label">{{label}}</span>
+                      <span class="pf1-rh-row-delta{{#if isNegativeDelta}} is-danger{{/if}}{{#if isPositiveDelta}} is-ok{{/if}}">{{deltaSummary}}</span>
+                    </div>
+                    <div class="pf1-rh-row-foot">
+                      <span class="pf1-rh-row-meta">
+                        {{#if hasCombatInfo}}{{combatLabel}} &middot; {{/if}}{{userLabel}}{{#if timeLabel}} &middot; {{timeLabel}}{{/if}}
+                      </span>
+                      {{#if showJumpButton}}
+                        <button
+                          type="button"
+                          class="pf1n-btn pf1n-btn--sm pf1-rh-jump-btn"
+                          data-action="history-jump"
+                          data-entry-id="{{id}}"
+                        >
+                          Undo to here
+                        </button>
+                      {{/if}}
+                    </div>
+                  </li>
+                {{/each}}
+              </ol>
+              {{#if pagedUndo.showPager}}
+                <div class="pf1n-pager">
+                  <span class="pf1n-pager-info">{{pagedUndo.rangeLabel}}</span>
+                  <div class="pf1n-pager-controls">
+                    <button
+                      type="button"
+                      class="pf1n-btn pf1n-btn--sm pf1-rh-btn"
+                      data-action="history-set-page"
+                      data-stack="undo"
+                      data-delta="-1"
+                      {{#unless pagedUndo.hasPrev}}disabled{{/unless}}
+                    >
+                      Prev
+                    </button>
+                    <button
+                      type="button"
+                      class="pf1n-btn pf1n-btn--sm pf1-rh-btn"
+                      data-action="history-set-page"
+                      data-stack="undo"
+                      data-delta="1"
+                      {{#unless pagedUndo.hasNext}}disabled{{/unless}}
+                    >
+                      Next
+                    </button>
                   </div>
-                </li>
-              {{/each}}
-            </ol>
-          </section>
+                </div>
+              {{/if}}
+            </section>
+          {{/if}}
         {{/if}}
       </div>
     {{else}}

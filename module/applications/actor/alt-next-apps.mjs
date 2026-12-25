@@ -55,6 +55,8 @@ import {
   openBuildInspector,
   prepareBuildInspectorContext,
   setBuildInspectorRole,
+  setBuildInspectorStackingPage,
+  setBuildInspectorTab,
   toggleBuildInspectorSection,
 } from "../../ux-next/apps/build-inspector.ts";
 import {
@@ -103,6 +105,7 @@ import {
   openDisbeliefTracker,
   prepareDisbeliefTrackerContext,
 } from "../../ux-next/apps/disbelief-tracker.ts";
+import { paginateItems } from "../../ux-next/formatters.ts";
 import {
   projectFigmentOpacityByObserver,
   projectFigmentOpacityByUser,
@@ -291,11 +294,13 @@ export class AltInspectorAppPF extends HandlebarsApplicationMixin(ApplicationV2)
       resizable: true,
     },
     position: {
-      width: 640,
-      height: 680,
+      width: 880,
+      height: "auto",
     },
     actions: {
       selectInspectorRole: AltInspectorAppPF.#onSelectRole,
+      switchInspectorTab: AltInspectorAppPF.#onSwitchTab,
+      setInspectorStackingPage: AltInspectorAppPF.#onSetStackingPage,
       toggleInspectorSection: AltInspectorAppPF.#onToggleSection,
       closeBuildInspector: AltInspectorAppPF.#onClose,
     },
@@ -363,6 +368,21 @@ export class AltInspectorAppPF extends HandlebarsApplicationMixin(ApplicationV2)
     const role = target.dataset?.role;
     if (!role) return;
     this.#uiState = setBuildInspectorRole(this.#uiState, role);
+    this.render({ force: false });
+  }
+
+  static #onSwitchTab(_event, target) {
+    const tab = target.dataset?.tab;
+    if (tab !== "benchmarks" && tab !== "stacking" && tab !== "bands") return;
+    this.#uiState = setBuildInspectorTab(this.#uiState, tab);
+    this.render({ force: false });
+  }
+
+  static #onSetStackingPage(_event, target) {
+    const delta = Number(target.dataset?.delta ?? 0);
+    if (!Number.isFinite(delta) || delta === 0) return;
+    const current = Number(this.#uiState?.stackingPage ?? 1);
+    this.#uiState = setBuildInspectorStackingPage(this.#uiState, Math.max(1, current + Math.trunc(delta)));
     this.render({ force: false });
   }
 
@@ -487,6 +507,30 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
   #spellSearch = "";
   #spellSearchTimer = null;
   #pendingSpellSearchFocus = null;
+  #spellLevelFilter = "all";
+  #traitCategory = "all";
+  #traitSearch = "";
+  #traitSearchTimer = null;
+  #pendingTraitSearchFocus = null;
+  #subTabs = {
+    step1: "core",
+    step2: "archetypes",
+    step3: "abilities",
+    step4: "browse",
+    step5: "guardrails",
+  };
+
+  #pages = {
+    art: 1,
+    trait: 1,
+    arch: 1,
+    diff: 1,
+    prestige: 1,
+    feat: 1,
+    spell: 1,
+    feature: 1,
+  };
+
   #finalizing = false;
 
   constructor(actor, options = {}) {
@@ -650,11 +694,15 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
       resizable: true,
     },
     position: {
-      width: 960,
+      width: 1_080,
       height: 760,
     },
     actions: {
       setBuilderStep: AltBuilderAppPF.#onSetStep,
+      setBuilderSubTab: AltBuilderAppPF.#onSetSubTab,
+      setBuilderPage: AltBuilderAppPF.#onSetPage,
+      setBuilderTraitCategory: AltBuilderAppPF.#onSetTraitCategory,
+      setBuilderSpellLevel: AltBuilderAppPF.#onSetSpellLevel,
       goToStep: AltBuilderAppPF.#onGoToStep,
       nextBuilderStep: AltBuilderAppPF.#onNextStep,
       prevBuilderStep: AltBuilderAppPF.#onPrevStep,
@@ -725,6 +773,11 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
       ...(spellClassMap ? { spellClassMap } : {}),
       ...(featSummaryMap ? { featSummaryMap } : {}),
       spellSearch: this.#spellSearch,
+      spellLevelFilter: this.#spellLevelFilter,
+      traitCategory: this.#traitCategory,
+      traitSearch: this.#traitSearch,
+      subTabs: this.#subTabs,
+      pages: this.#pages,
     });
     const isOwner = this.actor?.isOwner !== false;
     const rawArchHistory = this.actor?.getFlag?.("pf1-next", "archetypeHistory")
@@ -792,6 +845,7 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
         this.#searchTimer = setTimeout(() => {
           this.#searchTimer = null;
           this.#pendingSearchFocus = { pos };
+          this.#pages.feat = 1;
           this.#state = setFeatBrowserFilter(this.#state, { search: val });
           this.render({ force: false });
         }, 120);
@@ -817,6 +871,7 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
           this.#spellSearchTimer = null;
           this.#pendingSpellSearchFocus = { pos };
           this.#spellSearch = val;
+          this.#pages.spell = 1;
           this.render({ force: false });
         }, 120);
       }, { signal });
@@ -871,21 +926,26 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
 
     const traitSearchInput = root.querySelector('input[name="traitSearch"]');
     if (traitSearchInput) {
-      traitSearchInput.addEventListener("input", (ev) => {
-        const query = String(ev.currentTarget.value ?? "").trim().toLowerCase();
-        for (const groupEl of root.querySelectorAll('[data-section="character-traits"] .pf1b-trait-group')) {
-          let matchCount = 0;
-          for (const itemEl of groupEl.querySelectorAll(".pf1b-trait-item")) {
-            const label = String(itemEl.dataset?.traitName ?? itemEl.textContent ?? "").toLowerCase();
-            const matched = query.length === 0 || label.includes(query);
-            itemEl.hidden = !matched;
-            if (matched) matchCount += 1;
-          }
-          groupEl.hidden = query.length > 0 && matchCount === 0;
-          if (query.length > 0 && matchCount > 0 && "open" in groupEl) {
-            groupEl.open = true;
-          }
+      if (this.#pendingTraitSearchFocus) {
+        traitSearchInput.focus();
+        const pos = this.#pendingTraitSearchFocus.pos;
+        if (typeof traitSearchInput.setSelectionRange === "function") {
+          traitSearchInput.setSelectionRange(pos, pos);
         }
+        this.#pendingTraitSearchFocus = null;
+      }
+      traitSearchInput.addEventListener("input", (ev) => {
+        const el = ev.currentTarget;
+        const val = String(el.value ?? "");
+        const pos = el.selectionStart ?? val.length;
+        if (this.#traitSearchTimer) clearTimeout(this.#traitSearchTimer);
+        this.#traitSearchTimer = setTimeout(() => {
+          this.#traitSearchTimer = null;
+          this.#pendingTraitSearchFocus = { pos };
+          this.#traitSearch = val;
+          this.#pages.trait = 1;
+          this.render({ force: false });
+        }, 120);
       }, { signal });
     }
   }
@@ -895,6 +955,8 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
     this.#searchTimer = null;
     if (this.#spellSearchTimer) clearTimeout(this.#spellSearchTimer);
     this.#spellSearchTimer = null;
+    if (this.#traitSearchTimer) clearTimeout(this.#traitSearchTimer);
+    this.#traitSearchTimer = null;
     this.#renderAbort?.abort();
     this.#renderAbort = null;
     return super._onClose?.(options);
@@ -907,10 +969,48 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
     this.render({ force: false });
   }
 
+  static #onSetSubTab(_event, target) {
+    const group = target.dataset?.group;
+    const subtab = target.dataset?.subtab;
+    if (!group || !subtab || !(group in this.#subTabs)) return;
+    this.#subTabs = { ...this.#subTabs, [group]: subtab };
+    this.render({ force: false });
+  }
+
+  static #onSetPage(_event, target) {
+    const pager = target.dataset?.pager;
+    if (!pager || !(pager in this.#pages)) return;
+    const current = Number(this.#pages[pager] ?? 1);
+    const explicitPage = target.dataset?.page === undefined ? null : Number(target.dataset.page);
+    const delta = target.dataset?.delta === undefined ? 0 : Number(target.dataset.delta);
+    const next = explicitPage !== null && Number.isFinite(explicitPage)
+      ? Math.max(1, Math.trunc(explicitPage))
+      : Math.max(1, current + (Number.isFinite(delta) ? Math.trunc(delta) : 0));
+    this.#pages = { ...this.#pages, [pager]: next };
+    this.render({ force: false });
+  }
+
+  static #onSetTraitCategory(_event, target) {
+    const category = String(target.dataset?.category ?? "all");
+    this.#traitCategory = category || "all";
+    this.#pages = { ...this.#pages, trait: 1 };
+    this.render({ force: false });
+  }
+
+  static #onSetSpellLevel(_event, target) {
+    const level = String(target.dataset?.level ?? "all");
+    this.#spellLevelFilter = level || "all";
+    this.#pages = { ...this.#pages, spell: 1 };
+    this.render({ force: false });
+  }
+
   static #onGoToStep(_event, target) {
     const raw = String(target.dataset?.step ?? "").trim();
     if (!raw) return;
     const stepId = BUILDER_STEP_NUMBER_TO_ID[Number(raw)] ?? raw;
+    if (stepId === "class-archetypes" && target.dataset?.subtab) {
+      this.#subTabs = { ...this.#subTabs, step2: target.dataset.subtab };
+    }
     this.#state = setBuilderStep(this.#state, stepId);
     this.render({ force: false });
   }
@@ -935,6 +1035,7 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
   static #onSelectRace(_event, target) {
     const raceId = target.dataset?.raceId;
     if (!raceId) return;
+    this.#pages = { ...this.#pages, art: 1 };
     this.#state = selectRace(this.#state, raceId);
     this.render({ force: false });
   }
@@ -1078,6 +1179,7 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
   static #onSelectClass(_event, target) {
     const classTag = target.dataset?.classTag;
     if (!classTag) return;
+    this.#pages = { ...this.#pages, arch: 1, diff: 1 };
     this.#state = selectClass(this.#state, classTag, this.#getCurrentClassLevel());
     this.render({ force: false });
   }
@@ -1124,6 +1226,7 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
   static #onFilterFeatStatus(_event, target) {
     const status = target.dataset?.status;
     if (!status) return;
+    this.#pages = { ...this.#pages, feat: 1 };
     this.#state = setFeatBrowserFilter(this.#state, { statusFilter: status });
     this.render({ force: false });
   }
@@ -1656,8 +1759,8 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
       resizable: true,
     },
     position: {
-      width: 480,
-      height: 540,
+      width: 780,
+      height: "auto",
     },
     actions: {
       toggleMetamagic: AltMetamagicAppPF.#onToggleMetamagic,
@@ -2325,6 +2428,8 @@ export class AltDisbeliefTrackerAppPF extends HandlebarsApplicationMixin(Applica
   #persistState;
   #rng;
   #busy = false;
+  #activeTab = "observers";
+  #observerPage = 1;
 
   constructor(markerId, managerState, options = {}) {
     const safeKey = String(markerId ?? "illusion").replaceAll(/[^a-zA-Z0-9_-]/g, "_");
@@ -2344,7 +2449,7 @@ export class AltDisbeliefTrackerAppPF extends HandlebarsApplicationMixin(Applica
   }
 
   static DEFAULT_OPTIONS = {
-    classes: ["pf1n-app", "pf1alt-next-window", "pf1alt-disbelief-window", ALT_SHEET_DEFAULT_THEME],
+    classes: ["pf1n-app", "is-shell-managed", "pf1alt-next-window", "pf1alt-disbelief-window", ALT_SHEET_DEFAULT_THEME],
     tag: "div",
     window: {
       title: "Disbelief Tracker",
@@ -2352,13 +2457,15 @@ export class AltDisbeliefTrackerAppPF extends HandlebarsApplicationMixin(Applica
       minimizable: false,
     },
     position: {
-      width: 380,
+      width: 520,
       height: "auto",
     },
     actions: {
       setBeliefState: AltDisbeliefTrackerAppPF.#onSetBeliefState,
       rollObserverDisbelief: AltDisbeliefTrackerAppPF.#onRollObserverDisbelief,
       rollBatchDisbelief: AltDisbeliefTrackerAppPF.#onRollBatchDisbelief,
+      switchDisbeliefTab: AltDisbeliefTrackerAppPF.#onSwitchTab,
+      setDisbeliefPage: AltDisbeliefTrackerAppPF.#onSetPage,
       closeDisbeliefTracker: AltDisbeliefTrackerAppPF.#onClose,
     },
   };
@@ -2366,7 +2473,6 @@ export class AltDisbeliefTrackerAppPF extends HandlebarsApplicationMixin(Applica
   static PARTS = {
     tracker: {
       template: DISBELIEF_TRACKER_TEMPLATE,
-      scrollable: [".pf1-next-dt-list"],
     },
   };
 
@@ -2390,14 +2496,22 @@ export class AltDisbeliefTrackerAppPF extends HandlebarsApplicationMixin(Applica
   async _prepareContext() {
     const isGm = Boolean(globalThis.game?.user?.isGM);
     const marker = this.#managerState?.markers?.[this.#markerId] ?? null;
+    const baseCtx = prepareDisbeliefTrackerContext({
+      isGm,
+      marker,
+      isOpen: this.#uiState.open,
+      selectedObserverIds: this.#uiState.selectedObserverIds,
+    });
+    const pagedObservers = paginateItems(baseCtx.observers ?? [], this.#observerPage, 3, "observers");
+    this.#observerPage = pagedObservers.page;
+    const activeTab = this.#activeTab === "notes" && baseCtx.hasMetaDetails ? "notes" : "observers";
     // Return a shallow extensible copy so Foundry v14 HandlebarsApplicationMixin can attach `partId`.
     return {
-      ...prepareDisbeliefTrackerContext({
-        isGm,
-        marker,
-        isOpen: this.#uiState.open,
-        selectedObserverIds: this.#uiState.selectedObserverIds,
-      }),
+      ...baseCtx,
+      pagedObservers,
+      activeTab,
+      isObserversTab: activeTab === "observers",
+      isNotesTab: activeTab === "notes",
     };
   }
 
@@ -2465,6 +2579,20 @@ export class AltDisbeliefTrackerAppPF extends HandlebarsApplicationMixin(Applica
       observerId,
       ...(this.#rng === undefined ? {} : { rng: this.#rng }),
     });
+  }
+
+  static #onSwitchTab(_event, target) {
+    const tab = target?.dataset?.tab;
+    if (tab !== "observers" && tab !== "notes") return;
+    this.#activeTab = tab;
+    this.render({ force: false });
+  }
+
+  static #onSetPage(_event, target) {
+    const delta = Number(target?.dataset?.delta ?? 0);
+    if (!Number.isFinite(delta) || delta === 0) return;
+    this.#observerPage = Math.max(1, this.#observerPage + Math.trunc(delta));
+    this.render({ force: false });
   }
 
   static async #onRollBatchDisbelief() {

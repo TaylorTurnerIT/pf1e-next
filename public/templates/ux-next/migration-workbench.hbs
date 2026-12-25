@@ -75,7 +75,7 @@
           <textarea
             class="pf1-mw-textarea"
             data-mw-json-input
-            rows="10"
+            rows="7"
             spellcheck="false"
             placeholder='{"name": "Legacy Fighter", "type": "character", "system": {...}, "items": [...]}'
           >{{draftJson}}</textarea>
@@ -153,57 +153,88 @@
             </div>
           </div>
 
-          {{#if preview.hasStatRows}}
-            <div class="pf1n-card pf1-mw-block">
-              <h3 class="pf1n-card-title pf1-mw-block-heading">Before vs After Stat Preview (In-Memory)</h3>
-              <table class="pf1n-table pf1-mw-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Stat</th>
-                    <th scope="col" class="is-num">Legacy</th>
-                    <th scope="col" class="is-num">PF1e-Next</th>
-                    <th scope="col" class="is-num">Delta</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {{#each preview.statRows}}
-                    <tr class="{{#if changed}}is-changed{{/if}}">
-                      <td>{{label}}</td>
-                      <td class="is-num">{{before}}</td>
-                      <td class="is-num">{{after}}</td>
-                      <td class="is-num">{{deltaFormatted}}</td>
+          {{#if hasPreviewDiagnostics}}
+            <nav class="pf1n-subtabs" role="tablist" aria-label="Dry-Run Details">
+              <button
+                type="button"
+                role="tab"
+                class="pf1n-subtab{{#unless isPreviewDiagnosticsSubTab}} is-active{{/unless}}"
+                data-action="switch-mw-preview-subtab"
+                data-subtab="stats"
+                aria-selected="{{#unless isPreviewDiagnosticsSubTab}}true{{else}}false{{/unless}}"
+              >
+                Stat Preview
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="pf1n-subtab{{#if isPreviewDiagnosticsSubTab}} is-active{{/if}}"
+                data-action="switch-mw-preview-subtab"
+                data-subtab="diagnostics"
+                aria-selected="{{#if isPreviewDiagnosticsSubTab}}true{{else}}false{{/if}}"
+              >
+                Collisions &amp; Diagnostics ({{preview.collisionCount}} / {{preview.warningCount}})
+              </button>
+            </nav>
+          {{/if}}
+
+          {{#unless isPreviewDiagnosticsSubTab}}
+            {{#if preview.hasStatRows}}
+              <div class="pf1n-card pf1-mw-block">
+                <h3 class="pf1n-card-title pf1-mw-block-heading">Before vs After Stat Preview (In-Memory)</h3>
+                <table class="pf1n-table pf1-mw-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Stat</th>
+                      <th scope="col" class="is-num">Legacy</th>
+                      <th scope="col" class="is-num">PF1e-Next</th>
+                      <th scope="col" class="is-num">Delta</th>
                     </tr>
-                  {{/each}}
-                </tbody>
-              </table>
-            </div>
-          {{/if}}
+                  </thead>
+                  <tbody>
+                    {{#each preview.statRows}}
+                      <tr class="{{#if changed}}is-changed{{/if}}">
+                        <td>{{label}}</td>
+                        <td class="is-num">{{before}}</td>
+                        <td class="is-num">{{after}}</td>
+                        <td class="is-num">{{deltaFormatted}}</td>
+                      </tr>
+                    {{/each}}
+                  </tbody>
+                </table>
+              </div>
+            {{/if}}
+          {{/unless}}
 
-          {{#if preview.hasCollisions}}
-            <div class="pf1n-card pf1-mw-block">
-              <h3 class="pf1n-card-title pf1-mw-block-heading">Existing World Collisions</h3>
-              <ul class="pf1-mw-list" role="list">
-                {{#each preview.collisions}}
-                  <li class="pf1-mw-list-item is-warn">
-                    <span class="pf1n-tag pf1n-tag--warn">{{matchBy}}</span>
-                    <strong>{{docKind}}:</strong> {{incomingName}} matches existing "{{existingName}}" ({{existingId}}).
-                  </li>
-                {{/each}}
-              </ul>
-            </div>
-          {{/if}}
+          {{#if isPreviewDiagnosticsSubTab}}
+            <div class="pf1n-grid-2 pf1n-grid-2--fill-odd">
+              {{#if preview.hasCollisions}}
+                <div class="pf1n-card pf1-mw-block">
+                  <h3 class="pf1n-card-title pf1-mw-block-heading">Existing World Collisions</h3>
+                  <ul class="pf1-mw-list" role="list">
+                    {{#each preview.collisions}}
+                      <li class="pf1-mw-list-item is-warn">
+                        <span class="pf1n-tag pf1n-tag--warn">{{matchBy}}</span>
+                        <strong>{{docKind}}:</strong> {{incomingName}} matches existing "{{existingName}}" ({{existingId}}).
+                      </li>
+                    {{/each}}
+                  </ul>
+                </div>
+              {{/if}}
 
-          {{#if preview.warningCount}}
-            <div class="pf1n-card pf1-mw-block">
-              <h3 class="pf1n-card-title pf1-mw-block-heading">Diagnostics &amp; Warnings</h3>
-              <ul class="pf1-mw-list" role="list">
-                {{#each preview.warnings}}
-                  <li class="pf1-mw-list-item is-{{severity}}">
-                    <span class="pf1n-tag pf1-mw-severity-tag--{{severity}}">{{severity}}</span>
-                    <strong>{{title}}:</strong> {{message}}
-                  </li>
-                {{/each}}
-              </ul>
+              {{#if preview.warningCount}}
+                <div class="pf1n-card pf1-mw-block">
+                  <h3 class="pf1n-card-title pf1-mw-block-heading">Diagnostics &amp; Warnings</h3>
+                  <ul class="pf1-mw-list" role="list">
+                    {{#each preview.warnings}}
+                      <li class="pf1-mw-list-item is-{{severity}}">
+                        <span class="pf1n-tag pf1-mw-severity-tag--{{severity}}">{{severity}}</span>
+                        <strong>{{title}}:</strong> {{message}}
+                      </li>
+                    {{/each}}
+                  </ul>
+                </div>
+              {{/if}}
             </div>
           {{/if}}
         {{else}}
@@ -219,74 +250,126 @@
 
     {{#if isRollbackTab}}
       <section class="pf1-mw-panel" role="tabpanel" aria-label="Rollback and World-Swap Guide">
-        <div class="pf1n-card pf1-mw-block" data-backup-flag="legacyBackup">
-          <div class="pf1-mw-block-head-row">
-            <h2 class="pf1-mw-heading">Rollback Snapshots</h2>
-            <button type="button" class="pf1n-btn pf1n-btn--sm" data-action="refresh-mw-rollback">
-              Refresh
-            </button>
-          </div>
+        <nav class="pf1n-subtabs" role="tablist" aria-label="Rollback Sections">
+          <button
+            type="button"
+            role="tab"
+            class="pf1n-subtab{{#unless isRollbackChecklistSubTab}} is-active{{/unless}}"
+            data-action="switch-mw-rollback-subtab"
+            data-subtab="snapshots"
+            aria-selected="{{#unless isRollbackChecklistSubTab}}true{{else}}false{{/unless}}"
+          >
+            Rollback Snapshots ({{rollbackCandidates.length}})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="pf1n-subtab{{#if isRollbackChecklistSubTab}} is-active{{/if}}"
+            data-action="switch-mw-rollback-subtab"
+            data-subtab="checklist"
+            aria-selected="{{#if isRollbackChecklistSubTab}}true{{else}}false{{/if}}"
+          >
+            World-Swap Guide
+          </button>
+        </nav>
 
-          {{#if hasRollbackResult}}
-            {{#if rollbackResult.ok}}
-              <div class="pf1n-banner pf1n-banner--ok" role="status">
-                <span>Restored {{rollbackResult.docType}} "{{rollbackResult.name}}" from its backup snapshot.</span>
-              </div>
-            {{/if}}
-          {{/if}}
+        {{#unless isRollbackChecklistSubTab}}
+          <div class="pf1n-card pf1-mw-block" data-backup-flag="legacyBackup">
+            <div class="pf1-mw-block-head-row">
+              <h2 class="pf1-mw-heading">Rollback Snapshots</h2>
+              <button type="button" class="pf1n-btn pf1n-btn--sm" data-action="refresh-mw-rollback">
+                Refresh
+              </button>
+            </div>
 
-          {{#if hasRollbackCandidates}}
-            <table class="pf1n-table pf1-mw-table">
-              <thead>
-                <tr>
-                  <th scope="col">Document</th>
-                  <th scope="col">Type</th>
-                  <th scope="col">Format</th>
-                  <th scope="col" class="is-num">Rules</th>
-                  <th scope="col">Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                {{#each rollbackCandidates}}
-                  <tr>
-                    <td>{{name}}</td>
-                    <td>{{docType}} ({{subType}})</td>
-                    <td>{{sourceFormat}}</td>
-                    <td class="is-num">{{liftedRulesCount}}</td>
-                    <td>
-                      <button
-                        type="button"
-                        class="pf1n-btn pf1n-btn--danger pf1n-btn--sm"
-                        data-action="rollback-mw-doc"
-                        data-doc-type="{{docType}}"
-                        data-doc-id="{{id}}"
-                      >
-                        Rollback
-                      </button>
-                    </td>
-                  </tr>
-                {{/each}}
-              </tbody>
-            </table>
-          {{else}}
-            <p class="pf1-mw-subtext">No world Actors or Items currently carry a rollback backup snapshot.</p>
-          {{/if}}
-        </div>
-
-        <div class="pf1n-card pf1-mw-block">
-          <h2 class="pf1-mw-heading">World-Swap Checklist (<code>pf1</code> → <code>pf1-next</code>)</h2>
-          <ol class="pf1-mw-checklist">
-            {{#each worldSwapChecklist}}
-              <li class="pf1-mw-check-item">
-                <span class="pf1n-tag pf1n-tag--accent pf1-mw-step-num">{{step}}</span>
-                <div>
-                  <strong>{{title}}</strong>
-                  <p>{{detail}}</p>
+            {{#if hasRollbackResult}}
+              {{#if rollbackResult.ok}}
+                <div class="pf1n-banner pf1n-banner--ok" role="status">
+                  <span>Restored {{rollbackResult.docType}} "{{rollbackResult.name}}" from its backup snapshot.</span>
                 </div>
-              </li>
-            {{/each}}
-          </ol>
-        </div>
+              {{/if}}
+            {{/if}}
+
+            {{#if hasRollbackCandidates}}
+              <table class="pf1n-table pf1-mw-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Document</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Format</th>
+                    <th scope="col" class="is-num">Rules</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {{#each pagedRollbackCandidates.items}}
+                    <tr>
+                      <td>{{name}}</td>
+                      <td>{{docType}} ({{subType}})</td>
+                      <td>{{sourceFormat}}</td>
+                      <td class="is-num">{{liftedRulesCount}}</td>
+                      <td>
+                        <button
+                          type="button"
+                          class="pf1n-btn pf1n-btn--danger pf1n-btn--sm"
+                          data-action="rollback-mw-doc"
+                          data-doc-type="{{docType}}"
+                          data-doc-id="{{id}}"
+                        >
+                          Rollback
+                        </button>
+                      </td>
+                    </tr>
+                  {{/each}}
+                </tbody>
+              </table>
+              {{#if pagedRollbackCandidates.showPager}}
+                <div class="pf1n-pager">
+                  <span class="pf1n-pager-info">{{pagedRollbackCandidates.rangeLabel}}</span>
+                  <div class="pf1n-pager-controls">
+                    <button
+                      type="button"
+                      class="pf1n-btn pf1n-btn--sm"
+                      data-action="set-mw-rollback-page"
+                      data-delta="-1"
+                      {{#unless pagedRollbackCandidates.hasPrev}}disabled{{/unless}}
+                    >
+                      Prev
+                    </button>
+                    <button
+                      type="button"
+                      class="pf1n-btn pf1n-btn--sm"
+                      data-action="set-mw-rollback-page"
+                      data-delta="1"
+                      {{#unless pagedRollbackCandidates.hasNext}}disabled{{/unless}}
+                    >
+                      Next
+                    </button>
+                  </div>
+                </div>
+              {{/if}}
+            {{else}}
+              <p class="pf1-mw-subtext">No world Actors or Items currently carry a rollback backup snapshot.</p>
+            {{/if}}
+          </div>
+        {{/unless}}
+
+        {{#if isRollbackChecklistSubTab}}
+          <div class="pf1n-card pf1-mw-block">
+            <h2 class="pf1-mw-heading">World-Swap Checklist (<code>pf1</code> → <code>pf1-next</code>)</h2>
+            <ol class="pf1-mw-checklist">
+              {{#each worldSwapChecklist}}
+                <li class="pf1-mw-check-item">
+                  <span class="pf1n-tag pf1n-tag--accent pf1-mw-step-num">{{step}}</span>
+                  <div>
+                    <strong>{{title}}</strong>
+                    <p>{{detail}}</p>
+                  </div>
+                </li>
+              {{/each}}
+            </ol>
+          </div>
+        {{/if}}
       </section>
     {{/if}}
   </div>

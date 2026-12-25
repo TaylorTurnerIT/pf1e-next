@@ -563,3 +563,61 @@ export function containsRawDeveloperLeak(visibleText: string | null | undefined)
   }
   return [...found];
 }
+
+/* -------------------------------------------------------------------------- */
+/*  Deterministic Zero-Scroll Modal Pagination Helper                         */
+/* -------------------------------------------------------------------------- */
+
+export interface PaginationSlice<T> {
+  readonly items: readonly T[];
+  readonly page: number;
+  readonly totalPages: number;
+  readonly pageSize: number;
+  readonly totalItems: number;
+  readonly startIndex: number;
+  readonly endIndex: number;
+  readonly hasPrev: boolean;
+  readonly hasNext: boolean;
+  readonly showPager: boolean;
+  readonly rangeLabel: string;
+}
+
+/**
+ * Slices an array into a clamped 1-indexed page with consistent range metadata
+ * for zero-scroll modal catalogs.
+ */
+export function paginateItems<T>(
+  allItems: readonly T[],
+  requestedPage: number = 1,
+  requestedPageSize: number = 10,
+  unitLabel: string = "items",
+): PaginationSlice<T> {
+  const pageSize = Math.max(1, Math.trunc(Number.isFinite(requestedPageSize) ? requestedPageSize : 10));
+  const totalItems = allItems.length;
+  const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+  const rawPage = Number.isFinite(requestedPage) ? Math.trunc(requestedPage) : 1;
+  const page = Math.max(1, Math.min(totalPages, rawPage));
+  const start = (page - 1) * pageSize;
+  const items = allItems.slice(start, start + pageSize);
+  const startIndex = totalItems === 0 ? 0 : start + 1;
+  const endIndex = totalItems === 0 ? 0 : start + items.length;
+  const rangeLabel = totalItems === 0
+    ? `0 ${unitLabel}`
+    : totalPages > 1
+      ? `Page ${page} / ${totalPages} · ${startIndex}–${endIndex} of ${totalItems} ${unitLabel}`
+      : `${totalItems} ${unitLabel}`;
+
+  return {
+    items,
+    page,
+    totalPages,
+    pageSize,
+    totalItems,
+    startIndex,
+    endIndex,
+    hasPrev: page > 1,
+    hasNext: page < totalPages,
+    showPager: totalPages > 1,
+    rangeLabel,
+  };
+}

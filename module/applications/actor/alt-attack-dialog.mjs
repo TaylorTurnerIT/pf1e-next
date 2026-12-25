@@ -109,7 +109,7 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       resizable: true,
     },
     position: {
-      width: 510,
+      width: 560,
       height: "auto",
     },
     actions: {

@@ -114,9 +114,16 @@
   white-space: nowrap;
 }
 
-/* Scrollable Main Stage & Grid Layouts */
+/* Zero-Scroll Main Stage & Grid Layouts */
 .pf1-next-character-builder .pf1b-stage {
-  padding: var(--pf1n-space-4);
+  padding: var(--pf1n-space-3) var(--pf1n-space-4);
+}
+
+.pf1-next-character-builder .pf1b-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf1n-space-3);
+  min-width: 0;
 }
 
 .pf1-next-character-builder .pf1b-two-col {
@@ -128,7 +135,7 @@
 
 .pf1-next-character-builder .pf1b-split-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
   gap: var(--pf1n-space-4);
   align-items: start;
 }
@@ -140,11 +147,50 @@
   align-items: start;
 }
 
+.pf1-next-character-builder .pf1b-summary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+  gap: var(--pf1n-space-3);
+  align-items: start;
+}
+
 .pf1-next-character-builder .pf1b-col {
   display: flex;
   flex-direction: column;
-  gap: var(--pf1n-space-3);
+  gap: var(--pf1n-space-2);
   min-width: 0;
+}
+
+.pf1-next-character-builder .pf1b-inline-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pf1n-space-2);
+}
+
+.pf1-next-character-builder .pf1b-inline-subtabs {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.pf1-next-character-builder .pf1b-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pf1n-space-2);
+  min-width: 0;
+}
+
+.pf1-next-character-builder .pf1b-search-inline {
+  flex: 1 1 13rem;
+  min-width: 11rem;
+  max-width: 22rem;
+}
+
+.pf1-next-character-builder .pf1b-line-clamp {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .pf1-next-character-builder .pf1b-section-heading {
@@ -186,7 +232,8 @@
 }
 
 .pf1-next-character-builder .pf1b-blocker-banner {
-  margin-bottom: var(--pf1n-space-4);
+  margin-bottom: 0;
+  padding: var(--pf1n-space-1) var(--pf1n-space-3);
 }
 
 /* Forms, Alignment Grid & Pill Rows */
@@ -234,11 +281,16 @@
 }
 
 /* Race & Class Grids */
-.pf1-next-character-builder .pf1b-card-grid,
-.pf1-next-character-builder .pf1b-class-grid {
+.pf1-next-character-builder .pf1b-card-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--pf1n-space-2);
+}
+
+.pf1-next-character-builder .pf1b-class-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--pf1n-space-1);
 }
 
 .pf1-next-character-builder .pf1b-choice-card,
@@ -271,6 +323,13 @@
   gap: var(--pf1n-space-1);
   padding: var(--pf1n-space-1) var(--pf1n-space-2);
   font-size: var(--pf1n-fs-xs);
+}
+
+.pf1-next-character-builder .pf1b-class-chip-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .pf1-next-character-builder .pf1b-class-chip.has-levels {
@@ -330,6 +389,11 @@
 .pf1-next-character-builder
   :is(
     .pf1b-arch-list,
+    .pf1b-arch-grid,
+    .pf1b-prestige-grid,
+    .pf1b-compact-grid-2,
+    .pf1b-skill-grid-3,
+    .pf1b-feature-chip-grid,
     .pf1b-timeline,
     .pf1b-diff-entries,
     .pf1b-conflict-list,
@@ -342,6 +406,19 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.pf1-next-character-builder .pf1b-compact-grid-2,
+.pf1-next-character-builder .pf1b-arch-grid,
+.pf1-next-character-builder .pf1b-prestige-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pf1n-space-2);
+  min-width: 0;
+}
+
+.pf1-next-character-builder .pf1b-compact-card {
+  padding: var(--pf1n-space-2);
 }
 
 .pf1-next-character-builder .pf1b-disclosure-summary {
@@ -373,19 +450,6 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--pf1n-space-2);
-  margin-bottom: var(--pf1n-space-2);
-}
-
-.pf1-next-character-builder .pf1b-trait-groups,
-.pf1-next-character-builder .pf1b-prestige-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--pf1n-space-1);
-  max-height: 18rem;
-  margin-top: var(--pf1n-space-2);
-  overflow-x: hidden;
-  overflow-y: auto;
-  min-width: 0;
 }
 
 .pf1-next-character-builder .pf1b-compact-list {
@@ -599,6 +663,13 @@
   gap: var(--pf1n-space-2);
 }
 
+.pf1-next-character-builder .pf1b-timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pf1n-space-2);
+  align-items: start;
+}
+
 .pf1-next-character-builder .pf1b-timeline-level {
   display: grid;
   grid-template-columns: 2.5rem minmax(0, 1fr);
@@ -768,11 +839,63 @@
   color: var(--pf1n-ink-muted);
 }
 
-.pf1-next-character-builder .pf1b-scroll-panel {
-  max-height: 24rem;
-  overflow-y: auto;
+.pf1-next-character-builder .pf1b-step-adj--compact {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.pf1-next-character-builder .pf1b-skill-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--pf1n-space-1);
+  min-width: 0;
+}
+
+.pf1-next-character-builder .pf1b-skill-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pf1n-space-1);
+  min-width: 0;
+  padding: 0.125rem var(--pf1n-space-2);
   border: 1px solid var(--pf1n-border-subtle);
-  border-radius: var(--pf1n-radius-sm);
+  border-radius: var(--pf1n-radius-xs);
+  background: var(--pf1n-bg-elevated);
+  font-size: var(--pf1n-fs-xs);
+}
+
+.pf1-next-character-builder .pf1b-skill-cell.is-over {
+  border-color: var(--pf1n-status-danger);
+  background: var(--pf1n-status-danger-surface);
+}
+
+.pf1-next-character-builder .pf1b-skill-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.pf1-next-character-builder .pf1b-skill-controls {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.pf1-next-character-builder .pf1b-skill-rank {
+  min-width: 1.1rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.pf1-next-character-builder .pf1b-skill-total {
+  min-width: 1.9rem;
+  text-align: right;
+  font-weight: 700;
+  color: var(--pf1n-accent);
 }
 
 .pf1-next-character-builder .pf1b-cs-dot {
@@ -840,21 +963,22 @@
 .pf1-next-character-builder .pf1b-feat-list {
   display: flex;
   flex-direction: column;
-  gap: var(--pf1n-space-2);
+  gap: var(--pf1n-space-1);
 }
 
 .pf1-next-character-builder .pf1b-feat-row {
   flex-direction: row;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: var(--pf1n-space-3);
+  gap: var(--pf1n-space-2);
+  padding: var(--pf1n-space-2);
 }
 
 .pf1-next-character-builder .pf1b-feat-main {
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  gap: var(--pf1n-space-1);
+  gap: 0.125rem;
   min-width: 0;
 }
 
@@ -895,16 +1019,50 @@
 }
 
 /* Summary Step & Searchable Spell Picker */
+.pf1-next-character-builder [data-section="spells-summary"].pf1b-panel {
+  gap: var(--pf1n-space-2);
+}
+
+.pf1-next-character-builder [data-section="summary-benchpressing"] .pf1n-bench-matrix th,
+.pf1-next-character-builder [data-section="summary-benchpressing"] .pf1n-bench-matrix td {
+  padding: 0.2rem var(--pf1n-space-2);
+}
+
+.pf1-next-character-builder [data-section="summary-benchpressing"] .pf1n-bench-stat-name,
+.pf1-next-character-builder [data-section="summary-benchpressing"] .pf1n-bench-stat-rel {
+  display: inline;
+}
+
+.pf1-next-character-builder [data-section="summary-benchpressing"] .pf1n-bench-stat-rel {
+  margin-inline-start: var(--pf1n-space-1);
+}
+
+.pf1-next-character-builder [data-section="summary-benchpressing"] .pf1n-bench-stat-rel::before {
+  content: "· ";
+}
+
+.pf1-next-character-builder [data-section="summary-benchpressing"] .pf1n-bench-exempt {
+  padding-top: var(--pf1n-space-1);
+}
+
 .pf1-next-character-builder .pf1b-summary-strip {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
   gap: var(--pf1n-space-2);
-  margin-bottom: var(--pf1n-space-3);
+  margin-bottom: 0;
 }
 
 .pf1-next-character-builder .pf1b-stat-box {
   gap: 0.125rem;
-  padding: var(--pf1n-space-2);
+  padding: var(--pf1n-space-1) var(--pf1n-space-2);
+}
+
+.pf1-next-character-builder .pf1b-summary-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pf1n-space-2);
 }
 
 .pf1-next-character-builder .pf1b-summary-chips {
@@ -912,8 +1070,28 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--pf1n-space-1);
-  margin: 0 0 var(--pf1n-space-3);
+  margin: 0;
   min-width: 0;
+}
+
+.pf1-next-character-builder .pf1b-feature-chip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pf1n-space-1);
+  min-width: 0;
+}
+
+.pf1-next-character-builder .pf1b-feature-chip {
+  min-width: 0;
+  padding: var(--pf1n-space-1) var(--pf1n-space-2);
+  border: 1px solid var(--pf1n-border-subtle);
+  border-radius: var(--pf1n-radius-xs);
+  background: var(--pf1n-bg-elevated);
+  font-size: var(--pf1n-fs-xs);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .pf1-next-character-builder .pf1b-tradition-line {
@@ -930,7 +1108,7 @@
 
 .pf1-next-character-builder .pf1b-spell-catalog-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--pf1n-space-1);
 }
 
@@ -1029,12 +1207,19 @@
 @container (max-width: 720px) {
   .pf1-next-character-builder .pf1b-two-col,
   .pf1-next-character-builder .pf1b-split-layout,
-  .pf1-next-character-builder .pf1b-advisor-layout {
+  .pf1-next-character-builder .pf1b-advisor-layout,
+  .pf1-next-character-builder .pf1b-summary-grid,
+  .pf1-next-character-builder .pf1b-compact-grid-2,
+  .pf1-next-character-builder .pf1b-arch-grid,
+  .pf1-next-character-builder .pf1b-prestige-grid,
+  .pf1-next-character-builder .pf1b-timeline-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .pf1-next-character-builder .pf1b-card-grid,
-  .pf1-next-character-builder .pf1b-class-grid {
+  .pf1-next-character-builder .pf1b-class-grid,
+  .pf1-next-character-builder .pf1b-skill-grid-3,
+  .pf1-next-character-builder .pf1b-spell-catalog-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

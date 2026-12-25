@@ -812,7 +812,7 @@ describe("Live Resource History App, Privacy Split & Concurrency", () => {
     expect(RESOURCE_HISTORY_APP_CONFIG.classes).toContain("pf1n-app");
     expect(RESOURCE_HISTORY_APP_CONFIG.classes).toContain("is-shell-managed");
     expect(AltResourceHistoryAppPF.DEFAULT_OPTIONS.classes).not.toContain("themed");
-    expect(AltResourceHistoryAppPF.DEFAULT_OPTIONS.position).toEqual({ width: 420, height: "auto" });
+    expect(AltResourceHistoryAppPF.DEFAULT_OPTIONS.position).toEqual({ width: 520, height: "auto" });
 
     const runtime = createMockRuntime({ isGM: true });
     const controller = registerResourceHistoryUI(runtime);

@@ -1,4 +1,4 @@
-{{! GM-Only On-Demand Illusion Disbelief Tracker (Progressive Disclosure & Zero Clutter) }}
+{{! GM-Only On-Demand Illusion Disbelief Tracker (Zero-Scroll Tabbed & Paginated Architecture) }}
 {{#if visible}}
 <section
   class="pf1n-app-shell pf1-next-disbelief-tracker"
@@ -38,66 +38,118 @@
   {{/if}}
 
   <div class="pf1n-app-body pf1-next-dt-body">
-    {{#if hasObservers}}
-    <ul class="pf1-next-dt-list">
-      {{#each observers}}
-      <li
-        class="pf1n-card pf1-next-dt-row {{#if isGhosted}}is-ghosted{{/if}} {{#if isSelected}}is-selected{{/if}}"
-        data-observer-id="{{observerId}}"
-        data-belief="{{beliefState}}"
+    {{#if hasMetaDetails}}
+    <nav class="pf1n-subtabs" role="tablist" aria-label="Disbelief Tracker Views">
+      <button
+        type="button"
+        role="tab"
+        class="pf1n-subtab{{#unless isNotesTab}} is-active{{/unless}}"
+        data-action="switchDisbeliefTab"
+        data-tab="observers"
+        aria-selected="{{#unless isNotesTab}}true{{else}}false{{/unless}}"
       >
-        <div class="pf1-next-dt-row-head">
-          <span class="pf1-next-dt-name">{{name}}</span>
-          <button
-            type="button"
-            class="pf1n-btn pf1n-btn--sm pf1-next-dt-roll-btn"
-            data-action="rollObserverDisbelief"
-            data-observer-id="{{observerId}}"
-            aria-label="Roll Will disbelief for {{name}}"
-          >
-            Roll Will
-          </button>
-        </div>
-
-        <div class="pf1n-segmented pf1-next-dt-chips" role="group" aria-label="Belief state for {{name}}">
-          {{#each chips}}
-          <button
-            type="button"
-            class="pf1n-segmented-btn pf1-next-dt-chip is-{{state}} {{#if active}}is-active{{/if}}"
-            data-action="setBeliefState"
-            data-observer-id="{{../observerId}}"
-            data-belief-state="{{state}}"
-            aria-pressed="{{#if active}}true{{else}}false{{/if}}"
-          >
-            {{label}}
-          </button>
-          {{/each}}
-        </div>
-
-        {{#if note}}
-        <div class="pf1-next-dt-note">{{note}}</div>
-        {{/if}}
-        {{#if lastRollSummary}}
-        <div class="pf1-next-dt-roll-result">{{lastRollSummary}}</div>
-        {{/if}}
-      </li>
-      {{/each}}
-    </ul>
-    {{else}}
-    <p class="pf1-next-dt-empty">No nearby observers.</p>
+        Observers ({{observers.length}})
+      </button>
+      <button
+        type="button"
+        role="tab"
+        class="pf1n-subtab{{#if isNotesTab}} is-active{{/if}}"
+        data-action="switchDisbeliefTab"
+        data-tab="notes"
+        aria-selected="{{#if isNotesTab}}true{{else}}false{{/if}}"
+      >
+        Rules Notes
+      </button>
+    </nav>
     {{/if}}
 
-    {{#if hasMetaDetails}}
-    <details class="pf1n-disclosure pf1-next-dt-details">
-      <summary class="pf1-next-dt-summary">Rules Notes</summary>
-      <div class="pf1n-disclosure-body">
+    {{#unless isNotesTab}}
+      {{#if hasObservers}}
+      <ul class="pf1-next-dt-list">
+        {{#each pagedObservers.items}}
+        <li
+          class="pf1n-card pf1-next-dt-row {{#if isGhosted}}is-ghosted{{/if}} {{#if isSelected}}is-selected{{/if}}"
+          data-observer-id="{{observerId}}"
+          data-belief="{{beliefState}}"
+        >
+          <div class="pf1-next-dt-row-head">
+            <span class="pf1-next-dt-name">{{name}}</span>
+            <button
+              type="button"
+              class="pf1n-btn pf1n-btn--sm pf1-next-dt-roll-btn"
+              data-action="rollObserverDisbelief"
+              data-observer-id="{{observerId}}"
+              aria-label="Roll Will disbelief for {{name}}"
+            >
+              Roll Will
+            </button>
+          </div>
+
+          <div class="pf1n-segmented pf1-next-dt-chips" role="group" aria-label="Belief state for {{name}}">
+            {{#each chips}}
+            <button
+              type="button"
+              class="pf1n-segmented-btn pf1-next-dt-chip is-{{state}} {{#if active}}is-active{{/if}}"
+              data-action="setBeliefState"
+              data-observer-id="{{../observerId}}"
+              data-belief-state="{{state}}"
+              aria-pressed="{{#if active}}true{{else}}false{{/if}}"
+            >
+              {{label}}
+            </button>
+            {{/each}}
+          </div>
+
+          {{#if note}}
+          <div class="pf1-next-dt-note">{{note}}</div>
+          {{/if}}
+          {{#if lastRollSummary}}
+          <div class="pf1-next-dt-roll-result">{{lastRollSummary}}</div>
+          {{/if}}
+        </li>
+        {{/each}}
+      </ul>
+      {{#if pagedObservers.showPager}}
+      <div class="pf1n-pager">
+        <span class="pf1n-pager-info">{{pagedObservers.rangeLabel}}</span>
+        <div class="pf1n-pager-controls">
+          <button
+            type="button"
+            class="pf1n-btn pf1n-btn--sm"
+            data-action="setDisbeliefPage"
+            data-delta="-1"
+            {{#unless pagedObservers.hasPrev}}disabled{{/unless}}
+          >
+            Prev
+          </button>
+          <button
+            type="button"
+            class="pf1n-btn pf1n-btn--sm"
+            data-action="setDisbeliefPage"
+            data-delta="1"
+            {{#unless pagedObservers.hasNext}}disabled{{/unless}}
+          >
+            Next
+          </button>
+        </div>
+      </div>
+      {{/if}}
+      {{else}}
+      <p class="pf1-next-dt-empty">No nearby observers.</p>
+      {{/if}}
+    {{/unless}}
+
+    {{#if isNotesTab}}
+      {{#if hasMetaDetails}}
+      <section class="pf1n-card pf1-next-dt-details" role="tabpanel" aria-label="Illusion Rules Notes">
+        <h4 class="pf1n-card-title">Rules Notes</h4>
         <ul class="pf1-next-dt-details-list">
           {{#each metaDetails}}
           <li>{{this}}</li>
           {{/each}}
         </ul>
-      </div>
-    </details>
+      </section>
+      {{/if}}
     {{/if}}
   </div>
 

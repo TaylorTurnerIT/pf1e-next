@@ -1038,7 +1038,10 @@ describe("P2-4: GM-Only Disbelief Tracker, Zero-Clutter Caster HUD, Template & C
     expect(hbs).toContain("pf1n-app-shell");
     expect(hbs).toContain("pf1n-segmented");
     expect(hbs).toContain("pf1n-tag");
-    expect(hbs).toContain("pf1n-disclosure");
+    expect(hbs).toContain("pf1n-subtabs");
+    expect(hbs).toContain("pf1n-pager");
+    expect(hbs).toContain('data-action="switchDisbeliefTab"');
+    expect(hbs).toContain('data-action="setDisbeliefPage"');
     expect(hbs).toContain('data-action="setBeliefState"');
     expect(hbs).toContain('data-action="rollObserverDisbelief"');
     expect(hbs).toContain('data-action="rollBatchDisbelief"');

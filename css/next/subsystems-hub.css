@@ -56,6 +56,8 @@
 
 .pf1-subsystems-shell {
   container-type: inline-size;
+  height: auto;
+  max-height: min(86vh, 740px);
   min-width: 0;
   min-height: 0;
   font-variant-numeric: tabular-nums;
@@ -127,6 +129,32 @@
 
 .pf1-subsystems-grid {
   min-width: 0;
+}
+
+.pf1-subsystems-grid--occult {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--pf1n-space-3);
+  align-items: start;
+}
+
+.pf1-subsystems-card--wide {
+  grid-column: 1 / -1;
+}
+
+.pf1-subsystems-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pf1n-space-2);
+  padding-bottom: var(--pf1n-space-1);
+  border-bottom: 1px solid var(--pf1n-border-subtle);
+}
+
+.pf1-subsystems-card-head .pf1n-card-title {
+  border-bottom: 0;
+  padding-bottom: 0;
 }
 
 .pf1-subsystems-loot-panel {
@@ -205,12 +233,22 @@
   overflow-wrap: anywhere;
 }
 
-.pf1-subsystems-focus-list,
+.pf1-subsystems-focus-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--pf1n-space-2);
+  min-width: 0;
+}
+
 .pf1-subsystems-loot-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--pf1n-space-1);
   min-width: 0;
 }
@@ -340,12 +378,22 @@
 }
 
 @container (max-width: 680px) {
-  .pf1-subsystems-grid {
+  .pf1-subsystems-grid,
+  .pf1-subsystems-grid--occult,
+  .pf1-subsystems-loot-list {
     grid-template-columns: 1fr;
+  }
+
+  .pf1-subsystems-focus-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @container (max-width: 520px) {
+  .pf1-subsystems-focus-list {
+    grid-template-columns: 1fr;
+  }
+
   .pf1-subsystems-header,
   .pf1-subsystems-tabs,
   .pf1-subsystems-body {

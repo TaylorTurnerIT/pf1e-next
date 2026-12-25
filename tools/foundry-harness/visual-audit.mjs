@@ -132,7 +132,14 @@ async function waitFrames(page, count = 3) {
  * @param {import("playwright-core").Page} page
  */
 async function dismissNotificationsAndToasts(page) {
+  await page.mouse.move(1, 1).catch(() => {});
   await page.evaluate(() => {
+    try {
+      globalThis.game?.tooltip?.deactivate?.();
+    }
+    catch {
+      /* noop */
+    }
     const notif = document.getElementById("notifications");
     if (notif) {
       for (const el of notif.querySelectorAll(".notification")) {
@@ -141,6 +148,10 @@ async function dismissNotificationsAndToasts(page) {
     }
     for (const el of document.querySelectorAll(".notification, .tour-overlay, .tour-tooltip")) {
       el.remove();
+    }
+    for (const tip of document.querySelectorAll("#tooltip, aside.tooltip")) {
+      tip.classList.remove("active");
+      tip.textContent = "";
     }
   });
 }
@@ -381,10 +392,11 @@ async function auditSurface(page, selector, surfaceName, {
   theme = "light",
   requiredSelectors = [],
   checkWindowBackdrop = true,
+  checkNoVerticalScroll = false,
   minContrastMode = "aaa",
 } = {}) {
   return page.evaluate(
-    ({ selector, surfaceName, theme, requiredSelectors, checkWindowBackdrop, minContrastMode }) => {
+    ({ selector, surfaceName, theme, requiredSelectors, checkWindowBackdrop, checkNoVerticalScroll, minContrastMode }) => {
       const root = document.querySelector(selector);
       if (!root) {
         return {
@@ -395,6 +407,8 @@ async function auditSurface(page, selector, surfaceName, {
           missingRequiredSelectors: [...requiredSelectors],
           horizontalOverflowTotal: 0,
           horizontalOverflow: [],
+          verticalOverflowTotal: 0,
+          verticalOverflow: [],
           clippedControlsTotal: 0,
           clippedControls: [],
           footerClipFailureTotal: 0,
@@ -730,6 +744,41 @@ async function auditSurface(page, selector, surfaceName, {
         }
       }
 
+      // 2b. Zero-Scroll Modal Guard (`scrollHeight <= clientHeight + 2`)
+      const verticalOverflow = [];
+      if (checkNoVerticalScroll) {
+        const vSeen = new Set();
+        const vCandidates = [
+          root,
+          ...root.querySelectorAll(
+            ".window-content, .pf1n-app-shell, .pf1n-app-body, .pf1-poly-catalog, .pf1-poly-preview, .pf1b-stage, .pf1b-panel, .pf1-subsystems-body, .pf1-next-drawer-body, .pf1-pm-body, .pf1-mw-body, .pf1-rh-body, .pf1-next-dt-body, .pf1alt-atk-body, div, section, main, aside, ul, ol",
+          ),
+        ];
+        for (const el of vCandidates) {
+          if (!isVisibleEl(el)) continue;
+          if (el.tagName === "TEXTAREA" || el.tagName === "INPUT" || el.tagName === "SELECT") continue;
+          const st = globalThis.getComputedStyle(el);
+          const isExplicitScrollBox = st.overflowY === "auto" || st.overflowY === "scroll";
+          const isKeyModalContainer = el === root
+            || el.matches(".window-content, .pf1n-app-shell, .pf1n-app-body, .pf1-poly-catalog, .pf1-poly-preview, .pf1b-stage, .pf1-subsystems-body, .pf1-next-drawer-body, .pf1-pm-body, .pf1-mw-body, .pf1-rh-body, .pf1-next-dt-body, .pf1alt-atk-body");
+          if (!isExplicitScrollBox && !isKeyModalContainer) continue;
+          const diff = el.scrollHeight - el.clientHeight;
+          if (diff > 2 && el.clientHeight > 0) {
+            const sel = describeEl(el);
+            const key = `${sel}:${el.scrollHeight}:${el.clientHeight}`;
+            if (vSeen.has(key)) continue;
+            vSeen.add(key);
+            verticalOverflow.push({
+              selector: sel,
+              scrollHeight: el.scrollHeight,
+              clientHeight: el.clientHeight,
+              overflowPx: diff,
+              overflowY: st.overflowY,
+            });
+          }
+        }
+      }
+
       // 3. Interactive Controls Clip Guard (Horizontal AND Vertical inside `overflow: hidden/clip` ancestors)
       const clippedControls = [];
       const controls = root.querySelectorAll("button, a, input:not([type='hidden']), select, textarea, [data-action]");
@@ -1021,6 +1070,7 @@ async function auditSurface(page, selector, surfaceName, {
         missingRequiredSelectors.length > 0
         || aaFailureCount > 0
         || horizontalOverflow.length > 0
+        || verticalOverflow.length > 0
         || clippedControls.length > 0
         || footerClipFailures.length > 0
         || tableAlignFailures.length > 0
@@ -1047,6 +1097,8 @@ async function auditSurface(page, selector, surfaceName, {
         missingRequiredSelectors,
         horizontalOverflowTotal: horizontalOverflow.length,
         horizontalOverflow: horizontalOverflow.slice(0, 25),
+        verticalOverflowTotal: verticalOverflow.length,
+        verticalOverflow: verticalOverflow.slice(0, 25),
         clippedControlsTotal: clippedControls.length,
         clippedControls: clippedControls.slice(0, 25),
         footerClipFailureTotal: footerClipFailures.length,
@@ -1068,7 +1120,7 @@ async function auditSurface(page, selector, surfaceName, {
         failed,
       };
     },
-    { selector, surfaceName, theme, requiredSelectors, checkWindowBackdrop, minContrastMode },
+    { selector, surfaceName, theme, requiredSelectors, checkWindowBackdrop, checkNoVerticalScroll, minContrastMode },
   );
 }
 
@@ -1219,6 +1271,7 @@ async function main() {
       surfacesFailed: 0,
       aaFailureCount: 0,
       horizontalOverflowTotal: 0,
+      verticalOverflowTotal: 0,
       clippedControlsTotal: 0,
       footerClipFailureTotal: 0,
       tableAlignFailureTotal: 0,
@@ -1634,6 +1687,7 @@ async function main() {
       theme = "light",
       requiredSelectors = [],
       checkWindowBackdrop = true,
+      checkNoVerticalScroll = false,
       fullViewport = false,
       pad = 12,
     } = {}) => {
@@ -1642,6 +1696,7 @@ async function main() {
         theme,
         requiredSelectors,
         checkWindowBackdrop,
+        checkNoVerticalScroll,
         minContrastMode: opts.minContrastMode,
       });
       const diff = handleBaseline(filename, shot.outPath, opts);
@@ -1652,7 +1707,7 @@ async function main() {
       const tag = audit.failed || !diff.passed ? "FAIL" : "PASS";
       console.log(
         `[${tag}] ${filename} (${shot.width}x${shot.height}, ${Math.round(shot.bytes / 1024)}KB, ${theme}) `
-        + `aa=${audit.aaFailureCount} ov=${audit.horizontalOverflowTotal} clip=${audit.clippedControlsTotal} `
+        + `aa=${audit.aaFailureCount} ov=${audit.horizontalOverflowTotal} vov=${audit.verticalOverflowTotal} clip=${audit.clippedControlsTotal} `
         + `foot=${audit.footerClipFailureTotal} tbl=${audit.tableAlignFailureTotal} ts=${audit.textShadowFailureTotal} `
         + `alphaFail=${audit.backdropAlphaFailures.length} darkLum=${audit.darkLuminanceFailureTotal} `
         + `mono=${audit.monogramContrastFailures.length} leak=${audit.developerLeaks.length} `
@@ -1753,45 +1808,66 @@ async function main() {
       if (pc?.sheet?.rendered) await pc.sheet.close({ animate: false });
     }, setup);
 
-    // Scene 06: Builder Step 1 (Light)
-    await gm.eval(({ sel }) => {
-      const arts = document.querySelector(`${sel} details[data-section="alternate-racial-traits"]`);
-      const traits = document.querySelector(`${sel} details[data-section="character-traits"]`);
-      if (arts) arts.open = true;
-      if (traits) traits.open = true;
-    }, { sel: builderSel });
+    // Scene 06: Builder Step 1 Core (Light) — zero vertical scroll
     await centerAndFitWindow(page, builderSel, { maxW: 1120, maxH: 880 });
     await record("06-builder-step1-light", builderSel, "06-builder-step1-light.png", {
       theme: "light",
+      checkNoVerticalScroll: true,
       requiredSelectors: [builderSel, `${builderSel} .pf1-next-character-builder`],
     });
 
-    // Scene 07: Builder Step 2 (Dark)
+    // Scene 06b: Builder Step 1 Alternate Racial Traits sub-tab (Dark) — zero vertical scroll
+    await flushChatLog(gm);
+    await ensureTheme("dark");
+    await page.click(`${builderSel} [data-action="setBuilderSubTab"][data-group="step1"][data-subtab="arts"]`);
+    await new Promise((r) => setTimeout(r, 180));
+    await centerAndFitWindow(page, builderSel, { maxW: 1120, maxH: 880 });
+    await record("06b-builder-step1-arts-dark", builderSel, "06b-builder-step1-arts-dark.png", {
+      theme: "dark",
+      checkNoVerticalScroll: true,
+      requiredSelectors: [builderSel, `${builderSel} [data-section="alternate-racial-traits"]`],
+    });
+
+    // Scene 07: Builder Step 2 Classes & Archetypes (Dark) — zero vertical scroll
     await flushChatLog(gm);
     await ensureTheme("dark");
     await page.click(`${builderSel} [data-action="setBuilderStep"][data-step="class-archetypes"]`);
     await page.waitForSelector(`${builderSel} [data-action="toggleFractionalBaseBonuses"]`, { timeout: 10000 });
     await page.click(`${builderSel} [data-action="toggleFractionalBaseBonuses"]`);
     await new Promise((r) => setTimeout(r, 200));
+    // Add Eldritch Knight via Prestige sub-tab then return to Archetypes tab so Step 5 still shows Eldritch Knight chip & Step 2 shows Archetypes cleanly
+    await page.click(`${builderSel} [data-action="setBuilderSubTab"][data-group="step2"][data-subtab="prestige"]`);
+    await new Promise((r) => setTimeout(r, 180));
     await gm.eval(({ sel }) => {
-      const prestige = document.querySelector(`${sel} details[data-section="prestige-classes"]`);
-      if (prestige) prestige.open = true;
       const buttons = Array.from(document.querySelectorAll(`${sel} [data-action="setPrestigeClassLevel"][data-delta="1"]`));
       const ek = buttons.find((b) => /eldritch|arcane|mystic/i.test(b.dataset.prestigeId || b.getAttribute("aria-label") || ""));
       if (ek) ek.click();
     }, { sel: builderSel });
-    await new Promise((r) => setTimeout(r, 250));
-    await gm.eval(({ sel }) => {
-      const prestige = document.querySelector(`${sel} details[data-section="prestige-classes"]`);
-      if (prestige) prestige.open = true;
-    }, { sel: builderSel });
+    await new Promise((r) => setTimeout(r, 220));
+    await page.click(`${builderSel} [data-action="setBuilderSubTab"][data-group="step2"][data-subtab="archetypes"]`);
+    await new Promise((r) => setTimeout(r, 180));
     await centerAndFitWindow(page, builderSel, { maxW: 1120, maxH: 880 });
     await record("07-builder-step2-dark", builderSel, "07-builder-step2-dark.png", {
       theme: "dark",
+      checkNoVerticalScroll: true,
       requiredSelectors: [builderSel, `${builderSel} [data-action="toggleFractionalBaseBonuses"]`],
     });
 
-    // Scene 08a: Builder Step 4 (Light)
+    // Scene 07b: Builder Step 3 All 35 Skills 3-Column Grid (Dark) — zero vertical scroll
+    await flushChatLog(gm);
+    await ensureTheme("dark");
+    await page.click(`${builderSel} [data-action="setBuilderStep"][data-step="abilities-skills"]`);
+    await new Promise((r) => setTimeout(r, 180));
+    await page.click(`${builderSel} [data-action="setBuilderSubTab"][data-group="step3"][data-subtab="skills"]`);
+    await new Promise((r) => setTimeout(r, 180));
+    await centerAndFitWindow(page, builderSel, { maxW: 1120, maxH: 880 });
+    await record("07b-builder-step3-skills-dark", builderSel, "07b-builder-step3-skills-dark.png", {
+      theme: "dark",
+      checkNoVerticalScroll: true,
+      requiredSelectors: [builderSel, `${builderSel} [data-section="skills"]`],
+    });
+
+    // Scene 08a: Builder Step 4 Feats & Choices (Light) — zero vertical scroll
     await flushChatLog(gm);
     await ensureTheme("light");
     await page.click(`${builderSel} [data-action="setBuilderStep"][data-step="feats-choices"]`);
@@ -1799,10 +1875,11 @@ async function main() {
     await centerAndFitWindow(page, builderSel, { maxW: 1120, maxH: 880 });
     await record("08a-builder-step4-light", builderSel, "08a-builder-step4-light.png", {
       theme: "light",
+      checkNoVerticalScroll: true,
       requiredSelectors: [builderSel],
     });
 
-    // Scene 08b: Builder Step 5 (Dark)
+    // Scene 08b: Builder Step 5 Guardrails & Features (Dark) — zero vertical scroll
     await flushChatLog(gm);
     await ensureTheme("dark");
     await page.click(`${builderSel} [data-action="setBuilderStep"][data-step="spells-summary"]`);
@@ -1811,11 +1888,25 @@ async function main() {
     await centerAndFitWindow(page, builderSel, { maxW: 1120, maxH: 880 });
     await record("08b-builder-step5-dark", builderSel, "08b-builder-step5-dark.png", {
       theme: "dark",
+      checkNoVerticalScroll: true,
       requiredSelectors: [builderSel],
     });
+
+    // Scene 08c: Builder Step 5 Spellbook sub-tab (Dark) — zero vertical scroll
+    const spellTabBtn = await page.$(`${builderSel} [data-action="setBuilderSubTab"][data-group="step5"][data-subtab="spells"]`);
+    if (spellTabBtn) {
+      await spellTabBtn.click();
+      await new Promise((r) => setTimeout(r, 200));
+      await centerAndFitWindow(page, builderSel, { maxW: 1120, maxH: 880 });
+      await record("08c-builder-step5-spells-dark", builderSel, "08c-builder-step5-spells-dark.png", {
+        theme: "dark",
+        checkNoVerticalScroll: true,
+        requiredSelectors: [builderSel, `${builderSel} [data-section="spell-picker"]`],
+      });
+    }
     await closeAllWindowsExcept(page);
 
-    // Scenes 09-12: AltSubsystemsHubAppPF
+    // Scenes 09-12: AltSubsystemsHubAppPF (natural 960px width, zero vertical scroll)
     const hubSel = `#pf1-next-subsystems-hub-${setup.pcId}`;
     await flushChatLog(gm);
     await ensureTheme("light");
@@ -1830,9 +1921,10 @@ async function main() {
     // Scene 09: Companions (Light)
     await page.click(`${hubSel} [data-action="switchSubsystemTab"][data-tab="companions"]`);
     await page.waitForSelector(`${hubSel} .pf1-subsystems-grid`, { timeout: 5000 });
-    await centerAndFitWindow(page, hubSel, { forceW: 820, maxW: 900, maxH: 840 });
+    await centerAndFitWindow(page, hubSel, { maxW: 1040, maxH: 840 });
     await record("09-subsystems-companions-light", hubSel, "09-subsystems-companions-light.png", {
       theme: "light",
+      checkNoVerticalScroll: true,
       requiredSelectors: [hubSel, `${hubSel} .pf1-subsystems-grid`],
     });
 
@@ -1841,9 +1933,10 @@ async function main() {
     await ensureTheme("dark");
     await page.click(`${hubSel} [data-action="switchSubsystemTab"][data-tab="occult"]`);
     await page.waitForSelector(`${hubSel} .pf1-subsystems-grid`, { timeout: 5000 });
-    await centerAndFitWindow(page, hubSel, { forceW: 820, maxW: 900, maxH: 840 });
+    await centerAndFitWindow(page, hubSel, { maxW: 1040, maxH: 840 });
     await record("10-subsystems-occult-dark", hubSel, "10-subsystems-occult-dark.png", {
       theme: "dark",
+      checkNoVerticalScroll: true,
       requiredSelectors: [hubSel, `${hubSel} .pf1-subsystems-grid`],
     });
 
@@ -1852,9 +1945,10 @@ async function main() {
     await ensureTheme("light");
     await page.click(`${hubSel} [data-action="switchSubsystemTab"][data-tab="mythic-tech"]`);
     await page.waitForSelector(`${hubSel} .pf1-subsystems-grid`, { timeout: 5000 });
-    await centerAndFitWindow(page, hubSel, { forceW: 820, maxW: 900, maxH: 840 });
+    await centerAndFitWindow(page, hubSel, { maxW: 1040, maxH: 840 });
     await record("11-subsystems-mythic-tech-light", hubSel, "11-subsystems-mythic-tech-light.png", {
       theme: "light",
+      checkNoVerticalScroll: true,
       requiredSelectors: [hubSel, `${hubSel} .pf1-subsystems-grid`],
     });
 
@@ -1869,15 +1963,16 @@ async function main() {
       await lootBtn.click();
       await new Promise((r) => setTimeout(r, 350));
     }
-    await centerAndFitWindow(page, hubSel, { forceW: 860, maxW: 920, maxH: 860 });
+    await centerAndFitWindow(page, hubSel, { maxW: 1040, maxH: 860 });
     await record("12-subsystems-loot-gm-dark", hubSel, "12-subsystems-loot-gm-dark.png", {
       theme: "dark",
+      checkNoVerticalScroll: true,
       requiredSelectors: [hubSel, `${hubSel} .pf1-subsystems-loot-panel`],
     });
     await closeAllWindowsExcept(page);
     await flushChatLog(gm);
 
-    // Scene 13: Build Inspector (Dark)
+    // Scene 13: Build Inspector Benchmarks (Dark) — zero vertical scroll
     await ensureTheme("dark");
     const inspSel = await gm.eval(async ({ pcId }) => {
       const pc = game.actors.get(pcId);
@@ -1895,11 +1990,22 @@ async function main() {
     await centerAndFitWindow(page, inspSel, { maxW: 960, maxH: 860 });
     await record("13-build-inspector-dark", inspSel, "13-build-inspector-dark.png", {
       theme: "dark",
+      checkNoVerticalScroll: true,
       requiredSelectors: [inspSel],
+    });
+
+    // Scene 13b: Build Inspector Stacking & Errata tab (Dark) — zero vertical scroll
+    await page.click(`${inspSel} [data-action="switchInspectorTab"][data-tab="stacking"]`);
+    await new Promise((r) => setTimeout(r, 180));
+    await centerAndFitWindow(page, inspSel, { maxW: 960, maxH: 860 });
+    await record("13b-build-inspector-stacking-dark", inspSel, "13b-build-inspector-stacking-dark.png", {
+      theme: "dark",
+      checkNoVerticalScroll: true,
+      requiredSelectors: [inspSel, `${inspSel} [data-section="stacking-audit"]`],
     });
     await closeAllWindowsExcept(page);
 
-    // Scene 14: Resource History Drawer (Light)
+    // Scene 14: Resource History Drawer (Light) — zero vertical scroll
     await flushChatLog(gm);
     await ensureTheme("light");
     const rhSel = await gm.eval(async ({ pcId }) => {
@@ -1911,11 +2017,12 @@ async function main() {
     await centerAndFitWindow(page, rhSel, { maxW: 820, maxH: 820 });
     await record("14-resource-history-light", rhSel, "14-resource-history-light.png", {
       theme: "light",
+      checkNoVerticalScroll: true,
       requiredSelectors: [rhSel],
     });
     await closeAllWindowsExcept(page);
 
-    // Scene 15: Polymorph & Wild Shape Manager (Dark)
+    // Scene 15: Polymorph & Wild Shape Manager (Dark) — zero vertical scroll
     await flushChatLog(gm);
     await ensureTheme("dark");
     const polySel = await gm.eval(async ({ pcId }) => {
@@ -1928,9 +2035,10 @@ async function main() {
       }
       return `#pf1-next-polymorph-manager-${pcId}`;
     }, setup);
-    await centerAndFitWindow(page, polySel, { maxW: 980, maxH: 860 });
+    await centerAndFitWindow(page, polySel, { maxW: 1040, maxH: 860 });
     await record("15-polymorph-manager-dark", polySel, "15-polymorph-manager-dark.png", {
       theme: "dark",
+      checkNoVerticalScroll: true,
       requiredSelectors: [polySel],
     });
     await gm.eval(async ({ pcId }) => {
@@ -1940,7 +2048,7 @@ async function main() {
     }, setup);
     await closeAllWindowsExcept(page);
 
-    // Scene 16: Populated Party Monitor Dock (Dark)
+    // Scene 16: Populated Party Monitor Dock (Dark) — zero vertical scroll
     await flushChatLog(gm);
     await ensureTheme("dark");
     const pmSel = "#pf1-next-party-monitor";
@@ -1953,11 +2061,12 @@ async function main() {
     await centerAndFitWindow(page, pmSel, { maxW: 980, maxH: 860 });
     await record("16-party-monitor-dark", pmSel, "16-party-monitor-dark.png", {
       theme: "dark",
+      checkNoVerticalScroll: true,
       requiredSelectors: [pmSel],
     });
     await closeAllWindowsExcept(page);
 
-    // Scene 17: AltAttackDialogPF (Light)
+    // Scene 17: AltAttackDialogPF (Light) — zero vertical scroll
     await flushChatLog(gm);
     await ensureTheme("light");
     const atkSel = await gm.eval(async ({ pcId, swordId }) => {
@@ -1974,11 +2083,12 @@ async function main() {
     await centerAndFitWindow(page, atkSel, { maxW: 860, maxH: 840 });
     await record("17-attack-dialog-light", atkSel, "17-attack-dialog-light.png", {
       theme: "light",
+      checkNoVerticalScroll: true,
       requiredSelectors: [atkSel],
     });
     await closeAllWindowsExcept(page);
 
-    // Scene 18: Metamagic Spell Drawer (Dark)
+    // Scene 18: Metamagic Spell Drawer (Dark) — zero vertical scroll
     await flushChatLog(gm);
     await ensureTheme("dark");
     const mmSel = await gm.eval(async ({ pcId, fireballId }) => {
@@ -1994,14 +2104,15 @@ async function main() {
       }
       return mm.element?.id ? `#${mm.element.id}` : ".pf1alt-metamagic-window";
     }, setup);
-    await centerAndFitWindow(page, mmSel, { maxW: 860, maxH: 840 });
+    await centerAndFitWindow(page, mmSel, { maxW: 900, maxH: 840 });
     await record("18-metamagic-drawer-dark", mmSel, "18-metamagic-drawer-dark.png", {
       theme: "dark",
+      checkNoVerticalScroll: true,
       requiredSelectors: [mmSel],
     });
     await closeAllWindowsExcept(page);
 
-    // Scene 19: World Migration Workbench (Light)
+    // Scene 19: World Migration Workbench (Light) — zero vertical scroll
     await flushChatLog(gm);
     await ensureTheme("light");
     const mwSel = "#pf1-next-migration-workbench";
@@ -2032,6 +2143,7 @@ async function main() {
     await centerAndFitWindow(page, mwSel, { maxW: 1040, maxH: 860 });
     await record("19-migration-workbench-light", mwSel, "19-migration-workbench-light.png", {
       theme: "light",
+      checkNoVerticalScroll: true,
       requiredSelectors: [mwSel],
     });
     await closeAllWindowsExcept(page);
@@ -2251,6 +2363,7 @@ async function main() {
     await centerAndFitWindow(page, dtSel, { maxW: 600, maxH: 820 });
     await record("21-disbelief-tracker-light", dtSel, "21-disbelief-tracker-light.png", {
       theme: "light",
+      checkNoVerticalScroll: true,
       requiredSelectors: [dtSel],
     });
     await closeAllWindowsExcept(page);
@@ -2268,6 +2381,7 @@ async function main() {
     await centerAndFitWindow(page, restSel, { maxW: 720, maxH: 820 });
     await record("22-smart-rest-dialog-dark", restSel, "22-smart-rest-dialog-dark.png", {
       theme: "dark",
+      checkNoVerticalScroll: true,
       requiredSelectors: [restSel],
     });
     await closeAllWindowsExcept(page);
@@ -2284,6 +2398,7 @@ async function main() {
       if (a.failed) s.surfacesFailed += 1;
       s.aaFailureCount += a.aaFailureCount;
       s.horizontalOverflowTotal += a.horizontalOverflowTotal;
+      s.verticalOverflowTotal += a.verticalOverflowTotal ?? 0;
       s.clippedControlsTotal += a.clippedControlsTotal;
       s.footerClipFailureTotal += a.footerClipFailureTotal;
       s.tableAlignFailureTotal += a.tableAlignFailureTotal;
@@ -2299,10 +2414,11 @@ async function main() {
     s.diffFailureTotal = report.diffs.filter((d) => !d.passed).length;
     s.runtimeErrorTotal = report.consoleErrors.length + report.pageErrors.length;
     s.passed = (
-      s.scenesCaptured === 23
+      s.scenesCaptured >= 27
       && s.surfacesFailed === 0
       && s.aaFailureCount === 0
       && s.horizontalOverflowTotal === 0
+      && s.verticalOverflowTotal === 0
       && s.clippedControlsTotal === 0
       && s.footerClipFailureTotal === 0
       && s.tableAlignFailureTotal === 0

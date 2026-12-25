@@ -78,8 +78,19 @@
     grid-column: 1 / -1;
   }
 
+  .pf1n-grid-3 {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--pf1n-space-2);
+    align-items: start;
+    width: 100%;
+    min-width: 0;
+  }
+
   @container (max-width: 680px) {
-    .pf1n-grid-2 {
+    .pf1n-grid-2,
+    .pf1n-grid-3 {
       grid-template-columns: 1fr;
     }
   }
@@ -454,6 +465,97 @@
   .pf1n-tab[aria-disabled="true"] {
     color: var(--pf1n-disabled-ink);
     cursor: not-allowed;
+  }
+
+  /* Compact Inline Sub-Tabs (Zero-Scroll Section Switching Inside Modals) */
+  .pf1n-subtabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--pf1n-space-1);
+    min-width: 0;
+    padding-bottom: var(--pf1n-space-1);
+    border-bottom: 1px solid var(--pf1n-border-subtle);
+  }
+
+  .pf1n-subtab {
+    appearance: none;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--pf1n-space-1);
+    min-height: 1.75rem;
+    margin: 0;
+    padding: 0.2rem var(--pf1n-space-2);
+    border: 1px solid var(--pf1n-border-subtle);
+    border-radius: var(--pf1n-radius-sm);
+    background: var(--pf1n-bg-elevated);
+    color: var(--pf1n-ink-muted);
+    font-family: var(--pf1n-font-sans);
+    font-size: var(--pf1n-fs-xs);
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: none;
+    transition:
+      background-color var(--pf1n-transition-fast),
+      border-color var(--pf1n-transition-fast),
+      color var(--pf1n-transition-fast);
+  }
+
+  .pf1n-subtab[aria-selected="true"],
+  .pf1n-subtab.is-active {
+    border-color: var(--pf1n-accent);
+    background: var(--pf1n-accent-surface);
+    color: var(--pf1n-accent);
+    font-weight: 700;
+    box-shadow: inset 0 0 0 1px var(--pf1n-accent);
+  }
+
+  .pf1n-subtab[aria-selected="true"] .pf1n-tag--neutral,
+  .pf1n-subtab.is-active .pf1n-tag--neutral {
+    border-color: var(--pf1n-accent-border);
+    background: var(--pf1n-bg-elevated);
+    color: var(--pf1n-ink);
+  }
+
+  .pf1n-subtab:disabled,
+  .pf1n-subtab[aria-disabled="true"] {
+    border-color: var(--pf1n-disabled-border);
+    border-style: dashed;
+    background: var(--pf1n-disabled-bg);
+    color: var(--pf1n-disabled-ink);
+    cursor: not-allowed;
+  }
+
+  /* Zero-Scroll Catalog Pagination Strip */
+  .pf1n-pager {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pf1n-space-2);
+    min-width: 0;
+    padding-top: var(--pf1n-space-2);
+    border-top: 1px solid var(--pf1n-border-subtle);
+    font-size: var(--pf1n-fs-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pf1n-pager-info {
+    color: var(--pf1n-ink-muted);
+    font-size: var(--pf1n-fs-xs);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pf1n-pager-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pf1n-space-1);
+    flex: 0 0 auto;
   }
 
   /* Horizontal Toolbar Action Row */
@@ -972,9 +1074,7 @@
     flex-direction: column;
     gap: var(--pf1n-space-1);
     min-height: 0;
-    max-height: 18rem;
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow: visible;
   }
 
   /* Compact Numeric Input */
@@ -1189,6 +1289,7 @@
   .pf1n-btn:focus-visible,
   .pf1n-toggle:focus-visible,
   .pf1n-tab:focus-visible,
+  .pf1n-subtab:focus-visible,
   .pf1n-select-wrap select:focus-visible,
   .pf1n-disclosure > summary:focus-visible,
   .pf1n-catalog-picker-search:focus-visible,
@@ -1249,6 +1350,12 @@
       color: var(--pf1n-ink);
     }
 
+    .pf1n-subtab:hover:not(:disabled):not([aria-disabled="true"]) {
+      border-color: var(--pf1n-accent-border);
+      background: var(--pf1n-bg-hover);
+      color: var(--pf1n-accent);
+    }
+
     .pf1n-select-wrap select:hover:not(:disabled) {
       border-color: var(--pf1n-accent-border);
       background: var(--pf1n-bg-hover);
@@ -1267,6 +1374,7 @@
     .pf1n-toggle,
     .pf1n-segmented-btn,
     .pf1n-tab,
+    .pf1n-subtab,
     .pf1n-select-wrap select,
     .pf1n-disclosure > summary,
     .pf1n-disclosure > summary::before,

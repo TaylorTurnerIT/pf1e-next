@@ -47,6 +47,8 @@ import type {
 import {
   getRoleDisplayLabel,
   normalizeBenchmarkRole,
+  paginateItems,
+  type PaginationSlice,
 } from "../formatters";
 
 export const BUILD_INSPECTOR_TEMPLATE =
@@ -64,7 +66,7 @@ export const BUILD_INSPECTOR_APP_OPTIONS = Object.freeze({
     resizable: true,
   }),
   position: Object.freeze({
-    width: 560,
+    width: 880,
     height: "auto" as const,
   }),
   template: BUILD_INSPECTOR_TEMPLATE,
@@ -112,9 +114,13 @@ export interface BuildInspectorProvenance {
   readonly calibrationSummary: string;
 }
 
+export type BuildInspectorTabId = "benchmarks" | "stacking" | "bands";
+
 export interface BuildInspectorState {
   readonly open: boolean;
   readonly selectedRole: BuildInspectorRoleInput | null;
+  readonly activeTab?: BuildInspectorTabId;
+  readonly stackingPage?: number;
   readonly stackingAuditExpanded: boolean | null;
   readonly tableBandsExpanded: boolean;
 }
@@ -236,8 +242,14 @@ export interface BuildInspectorContext {
   readonly hasUpgradeAdvice: boolean;
   readonly attritionWarning: string | null;
   readonly stackingIssues: readonly StackingAuditIssueView[];
+  readonly pagedStackingIssues: PaginationSlice<StackingAuditIssueView>;
+  readonly stackingIssueCount: number;
   readonly hasStackingIssues: boolean;
   readonly stackingAuditExpanded: boolean;
+  readonly activeTab: BuildInspectorTabId;
+  readonly isTabBenchmarks: boolean;
+  readonly isTabStacking: boolean;
+  readonly isTabBands: boolean;
   readonly tableBandSummary: OverallTableBand;
   readonly tableBandRows: readonly Standard30BandRowView[];
   readonly hasTableBandRows: boolean;
@@ -820,8 +832,38 @@ export function createBuildInspectorState(
   return Object.freeze({
     open: false,
     selectedRole: initialRole,
+    activeTab: "benchmarks" as const,
+    stackingPage: 1,
     stackingAuditExpanded: null,
     tableBandsExpanded: false,
+  });
+}
+
+/**
+ * Switches the active zero-scroll tab inside the Build Inspector.
+ */
+export function setBuildInspectorTab(
+  state: BuildInspectorState,
+  tab: BuildInspectorTabId,
+): BuildInspectorState {
+  return Object.freeze({
+    ...state,
+    activeTab: tab,
+    stackingAuditExpanded: tab === "stacking" ? true : state.stackingAuditExpanded,
+    tableBandsExpanded: tab === "bands" ? true : state.tableBandsExpanded,
+  });
+}
+
+/**
+ * Sets the active page for the Stacking & Errata Audit list.
+ */
+export function setBuildInspectorStackingPage(
+  state: BuildInspectorState,
+  page: number,
+): BuildInspectorState {
+  return Object.freeze({
+    ...state,
+    stackingPage: Math.max(1, Math.trunc(Number.isFinite(page) ? page : 1)),
   });
 }
 
@@ -988,6 +1030,8 @@ export function prepareBuildInspectorContext(
 
   const stackingIssues = buildStackingAuditIssues(collectShadowedDiagnostics(input));
   const hasStackingIssues = stackingIssues.length > 0;
+  const pagedStackingIssues = paginateItems(stackingIssues, uiState.stackingPage ?? 1, 6, "issues");
+  const activeTab: BuildInspectorTabId = uiState.activeTab ?? "benchmarks";
   // Collapses cleanly when there are zero issues!
   const stackingAuditExpanded = hasStackingIssues
     ? (uiState.stackingAuditExpanded ?? true)
@@ -1042,8 +1086,14 @@ export function prepareBuildInspectorContext(
     hasUpgradeAdvice: upgradeAdvice.length > 0,
     attritionWarning: evaluation.attritionOverlay?.warning ?? null,
     stackingIssues,
+    pagedStackingIssues,
+    stackingIssueCount: stackingIssues.length,
     hasStackingIssues,
     stackingAuditExpanded,
+    activeTab,
+    isTabBenchmarks: activeTab === "benchmarks",
+    isTabStacking: activeTab === "stacking",
+    isTabBands: activeTab === "bands",
     tableBandSummary,
     tableBandRows: Object.freeze(tableBandRows),
     hasTableBandRows: tableBandRows.length > 0,
@@ -1065,6 +1115,8 @@ export interface BuildInspectorActionTargetLike {
 
 export interface BuildInspectorActionCallbacks {
   readonly onSelectRole?: (role: InspectorRoleId) => void | Promise<void>;
+  readonly onSwitchTab?: (tab: BuildInspectorTabId) => void | Promise<void>;
+  readonly onSetStackingPage?: (delta: number) => void | Promise<void>;
   readonly onToggleSection?: (section: "stackingAudit" | "tableBands") => void | Promise<void>;
   readonly onClose?: () => void | Promise<void>;
 }
@@ -1085,6 +1137,18 @@ export function createBuildInspectorActionHandlers(
       const role = target.dataset?.role as InspectorRoleId | undefined;
       if (!role || !(role in INSPECTOR_ROLE_META) || !callbacks.onSelectRole) return;
       return callbacks.onSelectRole(role);
+    },
+    switchInspectorTab: (_event, target) => {
+      const tab = target.dataset?.tab as BuildInspectorTabId | undefined;
+      if ((tab !== "benchmarks" && tab !== "stacking" && tab !== "bands") || !callbacks.onSwitchTab) {
+        return;
+      }
+      return callbacks.onSwitchTab(tab);
+    },
+    setInspectorStackingPage: (_event, target) => {
+      const delta = Number(target.dataset?.delta ?? "0");
+      if (!Number.isFinite(delta) || delta === 0 || !callbacks.onSetStackingPage) return;
+      return callbacks.onSetStackingPage(Math.trunc(delta));
     },
     toggleInspectorSection: (_event, target) => {
       const section = target.dataset?.section;

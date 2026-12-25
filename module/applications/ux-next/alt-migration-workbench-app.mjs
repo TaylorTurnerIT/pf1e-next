@@ -31,6 +31,7 @@ import {
   importPf1World,
   rollbackImportedDocument,
 } from "../../compat/pf1-importer.ts";
+import { paginateItems } from "../../ux-next/formatters.ts";
 import { ALT_SHEET_DEFAULT_THEME } from "../actor/alt-helpers.mjs";
 
 export const MIGRATION_WORKBENCH_ID = "pf1-next-migration-workbench";
@@ -858,6 +859,9 @@ const BaseApplication = resolveApplicationBase();
 export class AltMigrationWorkbenchAppPF extends BaseApplication {
   #runtime;
   #activeTab = "import";
+  #previewSubTab = "stats";
+  #rollbackSubTab = "snapshots";
+  #rollbackPage = 1;
   #draftJson = "";
   #lastError = null;
   #staged = null;
@@ -896,11 +900,14 @@ export class AltMigrationWorkbenchAppPF extends BaseApplication {
       resizable: true,
     },
     position: {
-      width: 720,
+      width: 840,
       height: "auto",
     },
     actions: {
       "switch-mw-tab": AltMigrationWorkbenchAppPF.#onAction,
+      "switch-mw-preview-subtab": AltMigrationWorkbenchAppPF.#onAction,
+      "switch-mw-rollback-subtab": AltMigrationWorkbenchAppPF.#onAction,
+      "set-mw-rollback-page": AltMigrationWorkbenchAppPF.#onAction,
       "run-mw-preview": AltMigrationWorkbenchAppPF.#onAction,
       "commit-mw-import": AltMigrationWorkbenchAppPF.#onAction,
       "clear-mw-staged": AltMigrationWorkbenchAppPF.#onAction,
@@ -1066,7 +1073,11 @@ export class AltMigrationWorkbenchAppPF extends BaseApplication {
     }
 
     const rollbackCandidates = collectRollbackCandidates(this.#runtime);
+    const pagedRollbackCandidates = paginateItems(rollbackCandidates, this.#rollbackPage, 6, "snapshots");
+    this.#rollbackPage = pagedRollbackCandidates.page;
     const hasPreview = this.#staged !== null;
+    const hasPreviewDiagnostics = Boolean(this.#staged?.summary?.hasCollisions || this.#staged?.summary?.warningCount);
+    const activePreviewSubTab = this.#previewSubTab === "diagnostics" && hasPreviewDiagnostics ? "diagnostics" : "stats";
     const canCommit = hasPreview
       && !this.#staged.committed
       && !this.#commitInFlight
@@ -1078,6 +1089,11 @@ export class AltMigrationWorkbenchAppPF extends BaseApplication {
       isImportTab: this.#activeTab === "import",
       isPreviewTab: this.#activeTab === "preview",
       isRollbackTab: this.#activeTab === "rollback",
+      hasPreviewDiagnostics,
+      isPreviewStatsSubTab: activePreviewSubTab === "stats",
+      isPreviewDiagnosticsSubTab: activePreviewSubTab === "diagnostics",
+      isRollbackSnapshotsSubTab: this.#rollbackSubTab === "snapshots",
+      isRollbackChecklistSubTab: this.#rollbackSubTab === "checklist",
       draftJson: this.#draftJson,
       hasError: Boolean(this.#lastError),
       errorMessage: this.#lastError?.error ?? "",
@@ -1091,6 +1107,7 @@ export class AltMigrationWorkbenchAppPF extends BaseApplication {
       hasRollbackResult: this.#lastRollbackResult !== null,
       rollbackResult: this.#lastRollbackResult,
       rollbackCandidates,
+      pagedRollbackCandidates,
       hasRollbackCandidates: rollbackCandidates.length > 0,
       worldSwapChecklist: WORLD_SWAP_CHECKLIST,
       originalBookVerified: false,
@@ -1101,6 +1118,30 @@ export class AltMigrationWorkbenchAppPF extends BaseApplication {
     if (!isCurrentUserGm(this.#runtime)) return null;
     if (actionName === "switch-mw-tab") {
       return this.switchTab(target?.dataset?.tab);
+    }
+    if (actionName === "switch-mw-preview-subtab") {
+      const subtab = target?.dataset?.subtab;
+      if (subtab === "stats" || subtab === "diagnostics") {
+        this.#previewSubTab = subtab;
+        await this.render({ force: true });
+      }
+      return this.#previewSubTab;
+    }
+    if (actionName === "switch-mw-rollback-subtab") {
+      const subtab = target?.dataset?.subtab;
+      if (subtab === "snapshots" || subtab === "checklist") {
+        this.#rollbackSubTab = subtab;
+        await this.render({ force: true });
+      }
+      return this.#rollbackSubTab;
+    }
+    if (actionName === "set-mw-rollback-page") {
+      const delta = Number(target?.dataset?.delta ?? 0);
+      if (Number.isFinite(delta) && delta !== 0) {
+        this.#rollbackPage = Math.max(1, this.#rollbackPage + Math.trunc(delta));
+        await this.render({ force: true });
+      }
+      return this.#rollbackPage;
     }
     if (actionName === "run-mw-preview") {
       const textarea = this.element?.querySelector?.("[data-mw-json-input]");

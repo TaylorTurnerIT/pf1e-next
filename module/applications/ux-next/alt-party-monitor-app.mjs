@@ -585,6 +585,7 @@ const BaseApplication = resolveApplicationBase();
 export class AltPartyMonitorAppPF extends BaseApplication {
   #runtime;
   #activeTab = "party";
+  #tunerSubTab = "overview";
   #lastGroupRoll = null;
   #stagedMonsters = null;
   #encounterReport = null;
@@ -626,11 +627,12 @@ export class AltPartyMonitorAppPF extends BaseApplication {
       resizable: true,
     },
     position: {
-      width: 680,
+      width: 820,
       height: "auto",
     },
     actions: {
       "switch-party-tab": AltPartyMonitorAppPF.#onAction,
+      "switch-tuner-subtab": AltPartyMonitorAppPF.#onAction,
       "secret-group-roll": AltPartyMonitorAppPF.#onAction,
       "clear-group-roll": AltPartyMonitorAppPF.#onAction,
       "run-encounter-check": AltPartyMonitorAppPF.#onAction,
@@ -649,6 +651,14 @@ export class AltPartyMonitorAppPF extends BaseApplication {
     if (!isCurrentUserGm(this.#runtime)) return;
     const actionName = target?.dataset?.action;
     if (!actionName) return;
+    if (actionName === "switch-tuner-subtab") {
+      const subtab = target?.dataset?.subtab;
+      if (subtab === "overview" || subtab === "tweaks") {
+        this.#tunerSubTab = subtab;
+        await this.render({ force: true });
+      }
+      return;
+    }
     const handler = this.#actionHandlers[actionName];
     if (typeof handler === "function") {
       await handler(event, target);
@@ -660,6 +670,14 @@ export class AltPartyMonitorAppPF extends BaseApplication {
    */
   async dispatchAction(actionName, event = {}, target = {}) {
     if (!isCurrentUserGm(this.#runtime)) return;
+    if (actionName === "switch-tuner-subtab") {
+      const subtab = target?.dataset?.subtab;
+      if (subtab === "overview" || subtab === "tweaks") {
+        this.#tunerSubTab = subtab;
+        await this.render({ force: true });
+      }
+      return;
+    }
     const handler = this.#actionHandlers[actionName];
     if (typeof handler === "function") {
       await handler(event, target);
@@ -727,7 +745,7 @@ export class AltPartyMonitorAppPF extends BaseApplication {
       this.#encounterReport = report;
     }
 
-    return preparePartyMonitorContext({
+    const ctx = preparePartyMonitorContext({
       members,
       viewerIsGm: true,
       activeTab: this.#activeTab,
@@ -736,6 +754,14 @@ export class AltPartyMonitorAppPF extends BaseApplication {
       encounterMonsters: monsters,
       encounterReport: report,
     });
+    const hasTweaks = Boolean(ctx.encounterTuner?.hasTweakSuggestions);
+    const activeTunerSubTab = this.#tunerSubTab === "tweaks" && hasTweaks ? "tweaks" : "overview";
+    return {
+      ...ctx,
+      tunerSubTab: activeTunerSubTab,
+      isTunerOverviewSubTab: activeTunerSubTab === "overview",
+      isTunerTweaksSubTab: activeTunerSubTab === "tweaks",
+    };
   }
 
   async switchTab(tab) {

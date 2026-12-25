@@ -21,6 +21,7 @@
 
 import { encodeFoundryFlagKey } from "../../combat-next/target-defense-adapter.ts";
 import { getActorLockKey, withActorLock } from "../../ux-next/actor-lock.ts";
+import { paginateItems } from "../../ux-next/formatters.ts";
 import {
   GM_NPC_RESOURCE_HISTORY_SETTING,
   HISTORY_REPLAY_UPDATE_OPTION,
@@ -821,6 +822,9 @@ export class AltResourceHistoryAppPF extends BaseApplication {
   #runtime;
   #npcStore;
   #lastWarning = null;
+  #activeStack = "undo";
+  #undoPage = 1;
+  #redoPage = 1;
 
   constructor(actor, options = {}) {
     const actorKey = getActorUuid(actor).replaceAll(/[^a-zA-Z0-9_-]/g, "_");
@@ -844,7 +848,7 @@ export class AltResourceHistoryAppPF extends BaseApplication {
       resizable: true,
     },
     position: {
-      width: 420,
+      width: 520,
       height: "auto",
     },
     actions: {
@@ -853,6 +857,8 @@ export class AltResourceHistoryAppPF extends BaseApplication {
       "history-jump": AltResourceHistoryAppPF.#onAction,
       "history-clear": AltResourceHistoryAppPF.#onAction,
       "history-dismiss-warning": AltResourceHistoryAppPF.#onAction,
+      "history-switch-tab": AltResourceHistoryAppPF.#onAction,
+      "history-set-page": AltResourceHistoryAppPF.#onAction,
     },
   };
 
@@ -900,7 +906,7 @@ export class AltResourceHistoryAppPF extends BaseApplication {
       runtime: this.#runtime,
       npcStore: this.#npcStore,
     });
-    return buildHistoryViewModel(res.state, {
+    const vm = buildHistoryViewModel(res.state, {
       authorized: res.ok,
       deniedReason: res.reason,
       actorUuid: getActorUuid(this.#actor),
@@ -909,6 +915,27 @@ export class AltResourceHistoryAppPF extends BaseApplication {
       lastWarning: this.#lastWarning,
       maxEntries: RESOURCE_HISTORY_LIMIT,
     });
+    const pagedUndo = paginateItems(vm.undoEntries ?? [], this.#undoPage, 5, "steps");
+    const pagedRedo = paginateItems(vm.redoEntries ?? [], this.#redoPage, 5, "steps");
+    this.#undoPage = pagedUndo.page;
+    this.#redoPage = pagedRedo.page;
+    const hasBothStacks = Boolean(vm.hasUndoEntries && vm.hasRedoEntries);
+    let activeStack = "undo";
+    if (this.#activeStack === "redo" && vm.hasRedoEntries) {
+      activeStack = "redo";
+    }
+    else if (!vm.hasUndoEntries && vm.hasRedoEntries) {
+      activeStack = "redo";
+    }
+    return {
+      ...vm,
+      pagedUndo,
+      pagedRedo,
+      hasBothStacks,
+      activeStack,
+      isUndoTab: activeStack === "undo",
+      isRedoTab: activeStack === "redo",
+    };
   }
 
   async dispatchAction(actionName, _event = {}, target = {}) {
@@ -953,6 +980,28 @@ export class AltResourceHistoryAppPF extends BaseApplication {
         this.#lastWarning = null;
         await this.render({ force: true });
         return { ok: true };
+      case "history-switch-tab": {
+        const stack = target?.dataset?.stack;
+        if (stack === "undo" || stack === "redo") {
+          this.#activeStack = stack;
+          await this.render({ force: true });
+        }
+        return { ok: true, activeStack: this.#activeStack };
+      }
+      case "history-set-page": {
+        const stack = target?.dataset?.stack === "redo" ? "redo" : "undo";
+        const delta = Number(target?.dataset?.delta ?? 0);
+        if (Number.isFinite(delta) && delta !== 0) {
+          if (stack === "redo") {
+            this.#redoPage = Math.max(1, this.#redoPage + Math.trunc(delta));
+          }
+          else {
+            this.#undoPage = Math.max(1, this.#undoPage + Math.trunc(delta));
+          }
+          await this.render({ force: true });
+        }
+        return { ok: true };
+      }
       default:
         return { ok: false, reason: "unknown-action" };
     }

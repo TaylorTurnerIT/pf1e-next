@@ -784,7 +784,10 @@ describe("Wave UI-1B: Foundry ApplicationV2 Bridge, Privacy, Registration & Temp
     expect(fighterCtx.occult?.canAcceptBurn).toBe(false);
     expect(fighterCtx.occult?.canSpendPhrenic).toBe(false);
     expect(fighterCtx.loot?.isTruncated).toBe(true);
-    expect(fighterCtx.loot?.truncationNotice).toBe("Showing 60 of 65 tables — filter above to narrow");
+    expect(fighterCtx.loot?.page).toBe(1);
+    expect(fighterCtx.loot?.totalPages).toBe(7);
+    expect(fighterCtx.loot?.displayedTableCount).toBe(10);
+    expect(fighterCtx.loot?.truncationNotice).toBe("Page 1 / 7 · 1–10 of 65 tables");
     expect(fighterCtx.loot?.tables[0]?.name).toBe("Table 1");
 
     const templateActions = new Set(
@@ -808,6 +811,7 @@ describe("Wave UI-1B: Foundry ApplicationV2 Bridge, Privacy, Registration & Temp
       "mythicRestPool",
       "techUseCharge",
       "rollUeLootTable",
+      "lootSetPage",
     ];
     for (const action of requiredActions) {
       expect(templateActions.has(action), `Missing data-action="${action}" in template`).toBe(true);
