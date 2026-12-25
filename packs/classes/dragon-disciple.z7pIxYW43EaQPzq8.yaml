@@ -1,0 +1,59 @@
+_id: z7pIxYW43EaQPzq8
+_key: '!items!z7pIxYW43EaQPzq8'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789624815000
+img: systems/pf1-next/icons/skills/red_12.jpg
+name: Dragon Disciple
+system:
+  bab: med
+  classSkills:
+    - diplomacy
+    - escapeArtist
+    - fly
+    - knowledge
+    - perception
+    - spellcraft
+  description:
+    summary: >-
+      The dragon disciple awakens latent draconic power, gaining natural
+      armor, ability boosts, breath weapons, and dragon form.
+    value: >-
+      <p>Channeling draconic ancestry through spontaneous arcane magic,
+      the dragon disciple transforms body and spirit alike. Levels advance
+      draconic bloodline powers, natural armor, physical and mental
+      ability scores, bite attacks, breath weapons, blindsense, and form
+      of the dragon, while advancing arcane casting at levels 2, 3, 4, 6,
+      7, 8, and 10.</p>
+  hd: 12
+  level: 1
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1-next.class-abilities.Item.GxjgVZuQlQCkXh3L
+      - level: 1
+        uuid: Compendium.pf1-next.class-abilities.Item.okjQ77jSa3ZCywD5
+      - level: 2
+        uuid: Compendium.pf1-next.class-abilities.Item.MnM4XxtBoVRlkLNw
+      - level: 2
+        uuid: Compendium.pf1-next.class-abilities.Item.TCZ54c5RIOXPCNaw
+      - level: 3
+        uuid: Compendium.pf1-next.class-abilities.Item.3NoSpB82LTmE5aTu
+      - level: 5
+        uuid: Compendium.pf1-next.class-abilities.Item.VlNI5yLtcwzciTYx
+      - level: 7
+        uuid: Compendium.pf1-next.class-abilities.Item.WAWmAfco2jBbkKr0
+  savingThrows:
+    fort:
+      value: high
+    ref:
+      value: low
+    will:
+      value: high
+  skillsPerLevel: 2
+  sources:
+    - id: PZO1110
+      pages: 380-382
+  subType: prestige
+  tag: dragon_disciple
+type: class

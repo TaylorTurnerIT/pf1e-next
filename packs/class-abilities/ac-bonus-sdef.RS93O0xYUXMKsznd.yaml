@@ -1,0 +1,34 @@
+_id: RS93O0xYUXMKsznd
+_key: '!items!RS93O0xYUXMKsznd'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/items/armor/shield-steel.PNG
+name: AC Bonus (SDEF)
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Stalwart Defender
+  changes:
+    kfkzzwmc:
+      _id: kfkzzwmc
+      formula: '1 + floor((@class.unlevel - 1) / 3)'
+      target: ac
+      type: dodge
+    icbaontb:
+      _id: icbaontb
+      formula: '1 + floor((@class.unlevel - 1) / 3)'
+      target: cmd
+      type: dodge
+  description:
+    value: >-
+      <p>A stalwart defender receives a dodge bonus to Armor Class that
+      starts at +1 at 1st level and improves by +1 every 3 levels
+      thereafter (+2 at 4th, +3 at 7th, +4 at 10th).</p>
+  sources:
+    - id: PZO1115
+      pages: 276
+  subType: classFeat
+  tag: acBonusSdef
+type: feat

@@ -1,0 +1,24 @@
+_id: x5saFjs2SuFBLFZe
+_key: '!items!x5saFjs2SuFBLFZe'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/skills/shadow_11.jpg
+name: Hide in Plain Sight (ASN)
+system:
+  abilityType: su
+  associations:
+    classes:
+      - Assassin
+  description:
+    value: >-
+      <p>At 8th level, an assassin can use the Stealth skill even while
+      being observed. As long as he is within 10 feet of an area of dim
+      light, an assassin can hide himself from view in the open without
+      having anything to actually hide behind.</p>
+  sources:
+    - id: PZO1110
+      pages: 379
+  subType: classFeat
+  tag: hideInPlainSightAsn
+type: feat

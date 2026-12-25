@@ -147,7 +147,8 @@ describe("ResistanceDRResolver — PF1e Damage, DR, Hardness, ER, Immunity, Vuln
     expect(vulnOnly.vulnerabilityBonusTotal).toBe(10);
     expect(vulnOnly.finalHpDamage).toBe(30);
 
-    // Energy Resistance 10 + Fire Vulnerability: (20 - 10) * 1.5 = 15
+    // Energy Resistance 10 + Fire Vulnerability (Bestiary p. 305 / Paizo FAQ):
+    // Vulnerability (+50%) applies strictly BEFORE Energy Resistance -> max(0, floor(20 * 1.5) - 10) = 20
     const resistAndVuln = resolver.resolve(
       { parts: [{ amount: 20, damageType: "fire" }] },
       {
@@ -158,9 +159,9 @@ describe("ResistanceDRResolver — PF1e Damage, DR, Hardness, ER, Immunity, Vuln
         energyVulnerability: ["fire"],
       },
     );
+    expect(resistAndVuln.vulnerabilityBonusTotal).toBe(10);
     expect(resistAndVuln.energyResistedTotal).toBe(10);
-    expect(resistAndVuln.vulnerabilityBonusTotal).toBe(5);
-    expect(resistAndVuln.finalHpDamage).toBe(15);
+    expect(resistAndVuln.finalHpDamage).toBe(20);
 
     // Energy Immunity supersedes vulnerability -> 0 damage
     const immune = resolver.resolve(

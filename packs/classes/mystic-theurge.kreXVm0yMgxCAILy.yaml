@@ -1,0 +1,45 @@
+_id: kreXVm0yMgxCAILy
+_key: '!items!kreXVm0yMgxCAILy'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789624815000
+img: systems/pf1-next/icons/spells/runes-blue-2.jpg
+name: Mystic Theurge
+system:
+  bab: low
+  classSkills:
+    - knowledge.arcana
+    - knowledge.religion
+    - senseMotive
+    - spellcraft
+  description:
+    summary: >-
+      The mystic theurge advances both arcane and divine spellcasting
+      simultaneously.
+    value: >-
+      <p>Bridging scholarly arcana and divine faith, the mystic theurge
+      advances both an existing arcane spellcasting class and an existing
+      divine spellcasting class at every level, unlocking combined spells
+      and culminating in dual-casting spell synthesis.</p>
+  hd: 6
+  level: 1
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1-next.class-abilities.Item.56KbC0l1vRlrtkem
+      - level: 10
+        uuid: Compendium.pf1-next.class-abilities.Item.TBEYCyLcTR5oJITs
+  savingThrows:
+    fort:
+      value: low
+    ref:
+      value: low
+    will:
+      value: high
+  skillsPerLevel: 2
+  sources:
+    - id: PZO1110
+      pages: 387-388
+  subType: prestige
+  tag: mystic_theurge
+type: class

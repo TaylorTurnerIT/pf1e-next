@@ -13,7 +13,7 @@ system:
   changes:
     0iguyvon:
       _id: 0iguyvon
-      formula: '@class.unlevel - @attributes.bab.total'
+      formula: '@class.unlevel - floor(@class.unlevel * 0.75)'
       target: cmb
       type: untyped
   description:

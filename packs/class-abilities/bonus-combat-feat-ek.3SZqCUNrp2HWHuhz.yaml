@@ -1,0 +1,25 @@
+_id: 3SZqCUNrp2HWHuhz
+_key: '!items!3SZqCUNrp2HWHuhz'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/feats/weapon-focus.jpg
+name: Bonus Combat Feat (EK)
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Eldritch Knight
+  description:
+    value: >-
+      <p>At 1st level, an eldritch knight may choose a bonus combat feat.
+      This is in addition to the feats that a character of any class
+      normally gets from advancing levels. The character must still meet
+      any prerequisites for these bonus combat feats. An eldritch knight
+      gains an additional combat feat at 5th and 9th level.</p>
+  sources:
+    - id: PZO1110
+      pages: 384
+  subType: classFeat
+  tag: bonusCombatFeatEk
+type: feat

@@ -1,0 +1,65 @@
+_id: v4ts0K4OiHsH4TYj
+_key: '!items!v4ts0K4OiHsH4TYj'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789624815000
+img: systems/pf1-next/icons/skills/armor_01.jpg
+name: Stalwart Defender
+system:
+  alignment: Any lawful
+  armorProf:
+    - lgt
+    - med
+    - hvy
+    - shl
+  bab: high
+  classSkills:
+    - acrobatics
+    - climb
+    - intimidate
+    - perception
+    - senseMotive
+  description:
+    summary: >-
+      The stalwart defender is an immovable bulwark fortified by Defensive
+      Stance, dodge AC, and damage reduction.
+    value: >-
+      <p>Rooting into the battlefield like living stone, the stalwart
+      defender anchors the line against overwhelming assaults. Stalwart
+      defenders gain scaling dodge AC bonus, defensive stance, defensive
+      powers, uncanny dodge, damage reduction, and mobile defense.</p>
+  hd: 12
+  level: 1
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1-next.class-abilities.Item.RS93O0xYUXMKsznd
+      - level: 1
+        uuid: Compendium.pf1-next.class-abilities.Item.XUrjZ0gSC9gUxOIM
+      - level: 2
+        uuid: Compendium.pf1-next.class-abilities.Item.f1DlE5AV9dIdSZCu
+      - level: 3
+        uuid: Compendium.pf1-next.class-abilities.Item.7WaQxnVaaoL4AGr8
+      - level: 5
+        uuid: Compendium.pf1-next.class-abilities.Item.6p6aRXir6fLHxtau
+      - level: 7
+        uuid: Compendium.pf1-next.class-abilities.Item.ZfnHhhTFQVo0Lj4P
+      - level: 8
+        uuid: Compendium.pf1-next.class-abilities.Item.dS7M0CmG9odBM5ZD
+  savingThrows:
+    fort:
+      value: high
+    ref:
+      value: low
+    will:
+      value: high
+  skillsPerLevel: 2
+  sources:
+    - id: PZO1115
+      pages: 276-278
+  subType: prestige
+  tag: stalwart_defender
+  weaponProf:
+    - simple
+    - martial
+type: class

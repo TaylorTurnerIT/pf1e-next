@@ -1745,12 +1745,18 @@ export interface EscalateConditionOptions {
   readonly immunities?: Iterable<string>;
   /** Optional creature types whose mandatory trait immunities should be merged automatically. */
   readonly creatureTypes?: Iterable<string>;
+  /** Optional mindless override for vermin (`false` = intelligent vermin without mind-affecting immunity). */
+  readonly isMindless?: boolean;
   /** Paladin Aura of Courage (3rd-level Su): grants immunity to fear unless suppressed. */
   readonly hasPaladinAuraOfCourage?: boolean;
-  /** Antipaladin Aura of Cowardice (3rd-level Su): strips fear immunity within 10 ft. */
+  /** Antipaladin Aura of Cowardice (3rd-level Su): strips fear immunity ONLY (preserves mind-affecting immunity, APG FAQ). */
   readonly fearImmunitySuppressed?: boolean;
   /** Optional list of stripped immunities (e.g. `["fear"]` from Aura of Cowardice). */
   readonly strippedImmunities?: Iterable<string>;
+  /** Mesmerist Hypnotic Stare is currently active on this target (required for Psychic Inception, OA p. 40). */
+  readonly mesmeristHypnoticStareActive?: boolean;
+  /** Mesmerist Psychic Inception Bold Stare (OA p. 40: bypasses mind-affecting immunity when Stare is active, target gets +2 save & 50% ignore on non-damage effects). */
+  readonly mesmeristPsychicInception?: boolean;
   /**
    * When false (e.g. Demoralize or Bardic Dirge of Doom), fear effects cannot escalate
    * beyond the incoming fear tier. Default: `true` (standard CRB p. 567 cumulative fear).
@@ -1764,6 +1770,32 @@ export interface EscalateConditionOptions {
   readonly existingDurationRounds?: number | null;
   /** Optional incoming duration in rounds. */
   readonly incomingDurationRounds?: number | null;
+}
+
+export interface PsychicInceptionBypassResult {
+  readonly active: boolean;
+  readonly bypassesMindAffecting: boolean;
+  readonly targetSaveBonus: 0 | 2;
+  readonly nonDamageIgnoreChancePercent: 0 | 50;
+}
+
+/**
+ * Evaluates Mesmerist Hypnotic Stare + Psychic Inception Bold Stare bypass (OA p. 40):
+ * Active ONLY when BOTH `mesmeristHypnoticStareActive` and `mesmeristPsychicInception` are true.
+ * Bypasses mindless / mind-affecting immunity, granting the target `+2` on saves and a `50%`
+ * chance to ignore non-damage effects each round.
+ */
+export function evaluatePsychicInceptionBypass(options: {
+  readonly mesmeristHypnoticStareActive?: boolean;
+  readonly mesmeristPsychicInception?: boolean;
+}): PsychicInceptionBypassResult {
+  const active = Boolean(options.mesmeristHypnoticStareActive && options.mesmeristPsychicInception);
+  return Object.freeze({
+    active,
+    bypassesMindAffecting: active,
+    targetSaveBonus: active ? 2 : 0,
+    nonDamageIgnoreChancePercent: active ? 50 : 0,
+  });
 }
 
 export interface ConditionEscalationResult {
@@ -1805,22 +1837,37 @@ function normalizeConditionSet(activeConditions: Iterable<string>): PF1Condition
   return [...seen];
 }
 
+const MIND_AFFECTING_CONDITIONS: ReadonlySet<PF1ConditionId> = new Set<PF1ConditionId>([
+  "shaken",
+  "frightened",
+  "panicked",
+  "cowering",
+  "confused",
+  "fascinated",
+  "dazed",
+]);
+
 export function hasImmunityToCondition(
   target: PF1ConditionId,
   options: EscalateConditionOptions,
   rawIncoming?: string,
 ): boolean {
-  const immSet = new Set<string>();
+  const explicitImmSet = new Set<string>();
   if (options.immunities) {
     for (const imm of options.immunities) {
-      immSet.add(imm.trim().toLowerCase());
+      explicitImmSet.add(imm.trim().toLowerCase());
     }
   }
+  const creatureImmSet = new Set<string>();
   if (options.creatureTypes) {
-    for (const imm of getCreatureTypeImmunities(options.creatureTypes)) {
-      immSet.add(imm);
+    for (const imm of getCreatureTypeImmunities(options.creatureTypes, {
+      ...(options.isMindless !== undefined ? { isMindless: options.isMindless } : {}),
+    })) {
+      creatureImmSet.add(imm);
     }
   }
+  const immSet = new Set<string>([...explicitImmSet, ...creatureImmSet]);
+
   const strippedSet = new Set<string>();
   if (options.strippedImmunities) {
     for (const st of options.strippedImmunities) {
@@ -1830,25 +1877,56 @@ export function hasImmunityToCondition(
   const fearSuppressed = Boolean(options.fearImmunitySuppressed) || strippedSet.has("fear");
   for (const st of strippedSet) {
     immSet.delete(st);
+    explicitImmSet.delete(st);
+    creatureImmSet.delete(st);
   }
+
+  const psychicInception = evaluatePsychicInceptionBypass(options);
+  const hasMindAffectingImmunity =
+    immSet.has("mindaffecting")
+    || immSet.has("mind-affecting")
+    || immSet.has("mind affecting");
 
   const rawLower = typeof rawIncoming === "string" ? rawIncoming.trim().toLowerCase() : "";
   const def = PF1_NEXT_CONDITIONS[target];
 
   if (def.track === "fear") {
+    // Paizo APG FAQ: Antipaladin Aura of Cowardice strips FEAR immunity ONLY —
+    // mind-affecting immunity (Undead, Construct, Ooze, Plant, Mindless Vermin) remains intact
+    // unless separately bypassed (e.g. Mesmerist Hypnotic Stare + Psychic Inception).
+    if (hasMindAffectingImmunity && !psychicInception.bypassesMindAffecting) {
+      return true;
+    }
     if (fearSuppressed) {
       return false;
     }
     if (options.hasPaladinAuraOfCourage) {
       return true;
     }
+    // If Psychic Inception bypassed creature-type mind-affecting immunity, check whether
+    // the creature still has an independent explicit fear immunity (not merely creature-type mind-affecting).
+    if (psychicInception.bypassesMindAffecting && hasMindAffectingImmunity) {
+      return (
+        explicitImmSet.has("fear")
+        || explicitImmSet.has(target)
+        || (rawLower.length > 0 && explicitImmSet.has(rawLower))
+      );
+    }
     return (
       immSet.has("fear")
-      || immSet.has("mindaffecting")
-      || immSet.has("mind-affecting")
+      || hasMindAffectingImmunity
       || immSet.has(target)
       || (rawLower.length > 0 && immSet.has(rawLower))
     );
+  }
+
+  if (MIND_AFFECTING_CONDITIONS.has(target) && hasMindAffectingImmunity && psychicInception.bypassesMindAffecting) {
+    // Psychic Inception bypasses mind-affecting & mindless-derived immunity for mental conditions
+    // unless an independent explicit immunity to the specific condition remains.
+    if (explicitImmSet.has(target) || (rawLower.length > 0 && explicitImmSet.has(rawLower))) {
+      return true;
+    }
+    return false;
   }
 
   if (rawLower && immSet.has(rawLower)) {
@@ -1869,22 +1947,54 @@ export function hasImmunityToCondition(
 export function isConditionOrTraitImmune(
   incomingId: string,
   immunities: readonly string[] | undefined,
+  options: Pick<
+    EscalateConditionOptions,
+    | "creatureTypes"
+    | "isMindless"
+    | "hasPaladinAuraOfCourage"
+    | "fearImmunitySuppressed"
+    | "strippedImmunities"
+    | "mesmeristHypnoticStareActive"
+    | "mesmeristPsychicInception"
+  > = {},
 ): boolean {
-  if (!immunities || immunities.length === 0) return false;
   const rawLower = String(incomingId ?? "").trim().toLowerCase();
   if (!rawLower) return false;
-  const immSet = new Set(immunities.map((s) => String(s ?? "").trim().toLowerCase()).filter(Boolean));
-  if (immSet.has(rawLower)) return true;
-  if (rawLower === "mind-affecting" || rawLower === "mindaffecting") {
-    if (immSet.has("mind-affecting") || immSet.has("mindaffecting") || immSet.has("mind affecting")) {
-      return true;
-    }
-  }
   const resolved = resolveConditionId(rawLower);
   if (resolved) {
-    return hasImmunityToCondition(resolved, { immunities }, rawLower);
+    return hasImmunityToCondition(resolved, { ...options, immunities }, rawLower);
   }
-  return false;
+  const combined = new Set<string>();
+  for (const s of immunities ?? []) {
+    const clean = String(s ?? "").trim().toLowerCase();
+    if (clean) combined.add(clean);
+  }
+  if (options.creatureTypes) {
+    for (const s of getCreatureTypeImmunities(options.creatureTypes, {
+      ...(options.isMindless !== undefined ? { isMindless: options.isMindless } : {}),
+    })) {
+      combined.add(s);
+    }
+  }
+  if (combined.size === 0) return false;
+  if (options.strippedImmunities) {
+    for (const st of options.strippedImmunities) {
+      combined.delete(String(st).trim().toLowerCase());
+    }
+  }
+  const psychicInception = evaluatePsychicInceptionBypass(options);
+  if (rawLower === "mind-affecting" || rawLower === "mindaffecting" || rawLower === "mind affecting") {
+    if (psychicInception.bypassesMindAffecting) return false;
+    return combined.has("mind-affecting") || combined.has("mindaffecting") || combined.has("mind affecting");
+  }
+  if (rawLower === "fear") {
+    const hasMa = combined.has("mind-affecting") || combined.has("mindaffecting") || combined.has("mind affecting");
+    if (hasMa && !psychicInception.bypassesMindAffecting) return true;
+    if (options.fearImmunitySuppressed) return false;
+    if (options.hasPaladinAuraOfCourage) return true;
+    return combined.has("fear");
+  }
+  return combined.has(rawLower);
 }
 
 /**
@@ -2277,14 +2387,21 @@ export function resolveEffectiveTrackedConditions(
       }
 
       const distinct = [...bySource.values()];
-      const escalating = distinct.filter((d) => d.allowEscalation);
-      const nonEscalatingMax = distinct
-        .filter((d) => !d.allowEscalation)
-        .reduce((m, d) => Math.max(m, d.rank), 0);
-      const escalatingRank = escalating.length > 0
-        ? Math.min(FEAR_TRACK.length, escalating.reduce((sum, d) => sum + d.rank, 0))
-        : 0;
-      const finalRank = Math.max(nonEscalatingMax, escalatingRank);
+      // Fold distinct fear sources in application order so:
+      // - Non-escalating source (Dirge of Doom / Demoralize) CANNOT escalate existing fear
+      //   (escalating shaken + Dirge -> shaken; Dirge + Demoralize -> shaken).
+      // - Escalating source (Cause Fear / Scare) DOES escalate on top of non-escalating fear
+      //   (Dirge + escalating shaken -> frightened).
+      let finalRank = 0;
+      for (const d of distinct) {
+        if (finalRank === 0) {
+          finalRank = d.rank;
+        } else if (d.allowEscalation) {
+          finalRank = Math.min(FEAR_TRACK.length, finalRank + d.rank);
+        } else {
+          finalRank = Math.max(finalRank, d.rank);
+        }
+      }
       const finalCond = FEAR_TRACK[Math.max(0, finalRank - 1)]!;
       effectiveSet.add(finalCond);
       durations[finalCond] = longestFearDuration;
@@ -2828,21 +2945,24 @@ export interface NonlethalThresholdEvaluation {
 }
 
 /**
- * Evaluates PF1e CRB p. 191 nonlethal damage thresholds:
- * - When `nonlethal === currentHp` (and both `> 0`): creature becomes **Staggered**.
- * - When `nonlethal > currentHp` (and `currentHp > 0`): creature falls **Unconscious**.
+ * Evaluates PF1e CRB pp. 190–191 nonlethal damage thresholds against `currentHp + tempHp`:
+ * - When `nonlethal === effectiveHp` (and `nonlethal > 0`): creature becomes **Staggered**.
+ * - When `nonlethal > effectiveHp` (or `effectiveHp <= 0` with `nonlethal > 0`): creature falls **Unconscious**.
  */
 export function evaluateNonlethalThresholds(
   currentHp: number,
   nonlethal: number,
+  tempHp = 0,
 ): NonlethalThresholdEvaluation {
   const hp = Number.isFinite(currentHp) ? Math.trunc(currentHp) : 0;
+  const temp = Number.isFinite(tempHp) ? Math.max(0, Math.trunc(tempHp)) : 0;
   const nld = Number.isFinite(nonlethal) ? Math.max(0, Math.trunc(nonlethal)) : 0;
-  if (nld > 0 && hp > 0) {
-    if (nld > hp) {
+  const effectiveHp = hp + temp;
+  if (nld > 0) {
+    if (effectiveHp <= 0 || nld > effectiveHp) {
       return Object.freeze({ threshold: "unconscious", conditionToApply: "unconscious" });
     }
-    if (nld === hp) {
+    if (nld === effectiveHp) {
       return Object.freeze({ threshold: "staggered", conditionToApply: "staggered" });
     }
   }

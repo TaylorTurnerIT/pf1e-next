@@ -14,6 +14,7 @@ export const PF1E_NEXT_MIGRATION_SCHEMA_VERSION = "12.0.0" as const;
 export const PF1E_NEXT_ENGINE_VERSION = PF1E_NEXT_MIGRATION_SCHEMA_VERSION;
 
 export * from "./types";
+export * from "./class-tags";
 export * from "./bonus-ledger";
 export * from "./deny-dex";
 export * from "./legacy-change-reducer";

@@ -1,0 +1,38 @@
+_id: gqH9ftrFYn07DiFC
+_key: '!items!gqH9ftrFYn07DiFC'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/spells/enchant-magenta-2.jpg
+name: Ranged Legerdemain
+system:
+  abilityType: su
+  actions:
+    be4AY09DcosRNL7H:
+      _id: be4AY09DcosRNL7H
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      name: Use
+      range:
+        units: ft
+      sort: 0
+  associations:
+    classes:
+      - Arcane Trickster
+  description:
+    value: >-
+      <p>An arcane trickster can use Disable Device and Sleight of Hand at
+      a range of 30 feet. Working at a distance increases the normal skill
+      check DC by 5, and an arcane trickster cannot take 10 on this check.
+      Any object to be manipulated must weigh 5 pounds or less. She can
+      only use this ability if she has at least 1 rank in the skill being
+      used.</p>
+  sources:
+    - id: PZO1110
+      pages: 376
+  subType: classFeat
+  tag: rangedLegerdemain
+type: feat

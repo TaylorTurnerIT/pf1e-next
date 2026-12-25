@@ -1,0 +1,39 @@
+_id: TBEYCyLcTR5oJITs
+_key: '!items!TBEYCyLcTR5oJITs'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/spells/beam-eerie-3.jpg
+name: Spell Synthesis
+system:
+  abilityType: su
+  actions:
+    yYc6NZ7lEAjdGHrA:
+      _id: yYc6NZ7lEAjdGHrA
+      activation:
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      name: Use
+      range:
+        units: personal
+      sort: 0
+  associations:
+    classes:
+      - Mystic Theurge
+  description:
+    value: >-
+      <p>At 10th level, a mystic theurge can cast two spells, one from
+      each of his spellcasting classes, using one full-round action. Both
+      spells must have the same casting time. He can use this ability once
+      per day.</p>
+  sources:
+    - id: PZO1110
+      pages: 388
+  subType: classFeat
+  tag: spellSynthesis
+  uses:
+    maxFormula: 1
+    per: day
+type: feat

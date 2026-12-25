@@ -1,0 +1,29 @@
+_id: aEHy8xQ3embz6YTc
+_key: '!items!aEHy8xQ3embz6YTc'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/feats/improved-initiative.jpg
+name: Improved Reaction
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Duelist
+  changes:
+    y0pkh6sb:
+      _id: y0pkh6sb
+      formula: 'if(gte(@class.unlevel, 8), 4, 2)'
+      target: init
+      type: untyped
+  description:
+    value: >-
+      <p>At 2nd level, a duelist gains a +2 bonus on initiative checks. At
+      8th level, the bonus increases to +4. This bonus stacks with the
+      benefit provided by Improved Initiative.</p>
+  sources:
+    - id: PZO1110
+      pages: 382
+  subType: classFeat
+  tag: improvedReaction
+type: feat

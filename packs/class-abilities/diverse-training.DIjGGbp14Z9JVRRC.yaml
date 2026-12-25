@@ -1,0 +1,24 @@
+_id: DIjGGbp14Z9JVRRC
+_key: '!items!DIjGGbp14Z9JVRRC'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/skills/weapon_22.jpg
+name: Diverse Training
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Eldritch Knight
+  description:
+    value: >-
+      <p>An eldritch knight adds his level to any levels of fighter he
+      might have for the purpose of meeting the prerequisites for feats.
+      If he has no levels in fighter, his eldritch knight levels count as
+      fighter levels for the purpose of meeting feat prerequisites.</p>
+  sources:
+    - id: PZO1110
+      pages: 384
+  subType: classFeat
+  tag: diverseTraining
+type: feat

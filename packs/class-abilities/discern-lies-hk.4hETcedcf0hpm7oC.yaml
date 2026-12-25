@@ -1,0 +1,38 @@
+_id: 4hETcedcf0hpm7oC
+_key: '!items!4hETcedcf0hpm7oC'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/skills/emerald_11.jpg
+name: Discern Lies (Iron Knight)
+system:
+  abilityType: sp
+  actions:
+    HeDnWtroBfEruRgX:
+      _id: HeDnWtroBfEruRgX
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      name: Use
+      range:
+        units: close
+      sort: 0
+  associations:
+    classes:
+      - Iron Knight
+  description:
+    value: >-
+      <p>At 2nd level, an iron knight can use discern lies as a spell-like
+      ability a number of times per day equal to 3 + her Charisma modifier
+      (minimum 1). Her caster level equals her total character level.</p>
+  sources:
+    - id: PZO9226
+      pages: 276
+  subType: classFeat
+  tag: discernLiesHk
+  uses:
+    maxFormula: 'max(1, 3 + @abilities.cha.mod)'
+    per: day
+type: feat

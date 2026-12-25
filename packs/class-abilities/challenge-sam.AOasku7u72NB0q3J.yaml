@@ -38,4 +38,8 @@ system:
     - id: PZO1118
       pages: '18'
   subType: classFeat
+  tag: challengeSam
+  uses:
+    maxFormula: 1 + floor((@class.unlevel - 1) / 3)
+    per: day
 type: feat

@@ -1,0 +1,52 @@
+_id: ReubY7PMB2jKGtLf
+_key: '!items!ReubY7PMB2jKGtLf'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789624815000
+img: systems/pf1-next/icons/skills/yellow_37.jpg
+name: Eldritch Knight
+system:
+  bab: high
+  classSkills:
+    - climb
+    - knowledge.arcana
+    - knowledge.nobility
+    - linguistics
+    - ride
+    - senseMotive
+    - spellcraft
+    - swim
+  description:
+    summary: >-
+      The eldritch knight unites full martial prowess with high-level
+      arcane spellcasting.
+    value: >-
+      <p>Equally deadly with blade and spellbook, the eldritch knight
+      maintains full base attack bonus progression while advancing
+      existing arcane spellcasting at levels 2 through 10, gaining diverse
+      training, bonus combat feats at 1st, 5th, and 9th level, and spell
+      critical at 10th level.</p>
+  hd: 10
+  level: 1
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1-next.class-abilities.Item.3SZqCUNrp2HWHuhz
+      - level: 1
+        uuid: Compendium.pf1-next.class-abilities.Item.DIjGGbp14Z9JVRRC
+      - level: 10
+        uuid: Compendium.pf1-next.class-abilities.Item.jt8On30RNz0Cd0Ci
+  savingThrows:
+    fort:
+      value: high
+    ref:
+      value: low
+    will:
+      value: low
+  skillsPerLevel: 2
+  sources:
+    - id: PZO1110
+      pages: 384-385
+  subType: prestige
+  tag: eldritch_knight
+type: class

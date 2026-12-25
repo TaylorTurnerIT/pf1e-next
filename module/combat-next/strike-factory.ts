@@ -18,6 +18,7 @@ import {
   type BonusLedgerEntry,
   type ResolvedModifier,
 } from "../engine/bonus-ledger";
+import { normalizeClassTag } from "../engine/class-tags";
 import {
   resolveCombatManeuver,
   type ResolveCombatManeuverResult,
@@ -46,11 +47,17 @@ import {
   evaluateFlatModifier,
   evaluateStatReplacements,
   getEitrGtwfOffhandAttacks,
-  stepDamageDie,
+  scaleDamageDieBySize,
   type FormulaRollData,
   type PipelineStage4State,
   type PreparedActorState,
 } from "../rules/index";
+import {
+  OCCULTIST_IMPLEMENT_SCHOOLS,
+  allocateOccultistFocus,
+  evaluateMediumSpirit,
+  evaluateMesmeristStare,
+} from "../rules/occult-subsystems-engine";
 import type { StrikeViewModel, WeaponGrip } from "./index";
 
 /* -------------------------------------------------------------------------- */
@@ -798,6 +805,27 @@ export interface StrikeActorState {
   readonly enabledManeuvers?: readonly CombatManeuverId[];
   readonly unarmedDamageDie?: string;
   readonly improvedUnarmedStrike?: boolean;
+  /** Optional remaining Ki Pool points for Monk / Unchained Monk Ki Strike DR bypass (PU p. 16 / CRB p. 59). */
+  readonly kiPoolRemaining?: number;
+  /** Optional Foundry-style actor flags (`flags["pf1-next"].subsystemsHub`) for Occult/Companion strike synthesis. */
+  readonly flags?: Readonly<Record<string, unknown>>;
+  /** Optional direct Subsystems Hub state snapshot (alternative to `flags["pf1-next"].subsystemsHub`). */
+  readonly subsystemsHub?: Readonly<{
+    readonly occult?: Readonly<{
+      readonly kineticistCurrentBurn?: number;
+      readonly psychicCentered?: boolean;
+      readonly psychicHasLogicalSpell?: boolean;
+      readonly psychicHasIntuitiveSpell?: boolean;
+      readonly occultistBonusFocus?: number;
+      readonly occultistAllocations?: Readonly<Record<string, number>>;
+      readonly mesmeristTargetStaredAt?: boolean;
+      readonly mesmeristTriggerSource?: "ally" | "mesmerist";
+      readonly mesmeristAlreadyTriggeredThisRound?: boolean;
+      readonly mediumSpirit?: string;
+      readonly mediumCurrentInfluence?: number;
+      readonly mediumAfterTabooBanishment?: boolean;
+    }>;
+  }> | null;
   readonly shadowed?: readonly ShadowedModifierDiagnostic[];
   readonly preparedState?: PreparedActorState | PipelineStage4State;
 }
@@ -901,6 +929,21 @@ interface NormalizedActorContext {
   readonly enabledManeuvers: readonly CombatManeuverId[];
   readonly unarmedDamageDie: string | null;
   readonly improvedUnarmedStrike: boolean;
+  readonly kiPoolRemaining: number | undefined;
+  readonly occultHub: Readonly<{
+    readonly kineticistCurrentBurn?: number;
+    readonly psychicCentered?: boolean;
+    readonly psychicHasLogicalSpell?: boolean;
+    readonly psychicHasIntuitiveSpell?: boolean;
+    readonly occultistBonusFocus?: number;
+    readonly occultistAllocations?: Readonly<Record<string, number>>;
+    readonly mesmeristTargetStaredAt?: boolean;
+    readonly mesmeristTriggerSource?: "ally" | "mesmerist";
+    readonly mesmeristAlreadyTriggeredThisRound?: boolean;
+    readonly mediumSpirit?: string;
+    readonly mediumCurrentInfluence?: number;
+    readonly mediumAfterTabooBanishment?: boolean;
+  }> | null;
   readonly baseShadowed: readonly ShadowedModifierDiagnostic[];
   readonly stage4: PipelineStage4State | null;
 }
@@ -916,6 +959,7 @@ interface NormalizedStrikeItem {
   readonly melded: boolean;
   readonly subType: string;
   readonly weaponSubtype: "light" | "1h" | "2h" | "ranged";
+  readonly size: SizeKey | null;
   readonly held: string | null;
   readonly availableGrips?: readonly WeaponGrip[];
   readonly enh: number;
@@ -1401,6 +1445,7 @@ function normalizeStrikeItem(item: StrikeItemInput): NormalizedStrikeItem {
     melded: Boolean(item.melded),
     subType,
     weaponSubtype,
+    size: (item.size ?? sys?.size ?? null) as SizeKey | null,
     held,
     ...(item.availableGrips ? { availableGrips: item.availableGrips } : {}),
     enh,
@@ -1462,6 +1507,64 @@ function normalizeStrikeItem(item: StrikeItemInput): NormalizedStrikeItem {
     description,
     rules: item.rules ?? sys?.rules ?? [],
   };
+}
+
+function normalizeClassMap(
+  rawClasses: Readonly<Record<string, number>> | undefined,
+): Record<string, number> {
+  const out: Record<string, number> = {};
+  if (!rawClasses) return out;
+  for (const [rawKey, rawVal] of Object.entries(rawClasses)) {
+    const lvl = typeof rawVal === "number" && Number.isFinite(rawVal) ? Math.max(0, Math.floor(rawVal)) : 0;
+    if (lvl <= 0) continue;
+    const canon = normalizeClassTag(rawKey);
+    if (!canon) continue;
+    out[canon] = Math.max(out[canon] ?? 0, lvl);
+  }
+  return out;
+}
+
+function getNormalizedClassLevel(
+  classes: Readonly<Record<string, number>>,
+  canonicalTag: string,
+): number {
+  const norm = normalizeClassTag(canonicalTag);
+  const direct = classes[norm];
+  if (typeof direct === "number" && Number.isFinite(direct)) {
+    return Math.max(0, Math.floor(direct));
+  }
+  let best = 0;
+  for (const [k, v] of Object.entries(classes)) {
+    if (normalizeClassTag(k) === norm && typeof v === "number" && Number.isFinite(v)) {
+      best = Math.max(best, Math.floor(v));
+    }
+  }
+  return best;
+}
+
+function extractOccultHubState(
+  direct: StrikeActorState | null,
+  stage4: PipelineStage4State | null,
+): NormalizedActorContext["occultHub"] {
+  if (direct?.subsystemsHub?.occult) {
+    return direct.subsystemsHub.occult;
+  }
+  const directFlags = direct?.flags as Record<string, unknown> | undefined;
+  const directPf1Next = directFlags?.["pf1-next"] as Record<string, unknown> | undefined;
+  const directHub = directPf1Next?.subsystemsHub as { occult?: NormalizedActorContext["occultHub"] } | undefined;
+  if (directHub?.occult) {
+    return directHub.occult;
+  }
+  const snapAny = stage4?._stage1?._inputSnapshot as unknown as Record<string, unknown> | undefined;
+  const snapFlags = snapAny?.flags as Record<string, unknown> | undefined;
+  const snapPf1Next = snapFlags?.["pf1-next"] as Record<string, unknown> | undefined;
+  const snapHub = (snapAny?.subsystemsHub ?? snapPf1Next?.subsystemsHub) as
+    | { occult?: NormalizedActorContext["occultHub"] }
+    | undefined;
+  if (snapHub?.occult) {
+    return snapHub.occult;
+  }
+  return null;
 }
 
 function normalizeActorState(
@@ -1528,10 +1631,10 @@ function normalizeActorState(
       }
     }
 
-    const classes: Record<string, number> = {
+    const classes: Record<string, number> = normalizeClassMap({
       ...(s1._inputSnapshot.classes ?? {}),
       ...(direct?.classes ?? {}),
-    };
+    });
     const equippedArmors = s1._inputSnapshot.equippedArmors ?? [];
     const wearingArmorOrShield = direct?.wearingArmorOrShield
       ?? equippedArmors.some((a) => a.equipped !== false);
@@ -1547,6 +1650,15 @@ function normalizeActorState(
         statReps[key] = rep.effectiveAbility;
       }
     }
+
+    const stage4KiVal = stage4.rollContext.values.get("pool:ki:remaining");
+    const kiPoolRemaining =
+      typeof direct?.kiPoolRemaining === "number" && Number.isFinite(direct.kiPoolRemaining)
+        ? Math.max(0, Math.floor(direct.kiPoolRemaining))
+        : (typeof stage4KiVal === "number" && Number.isFinite(stage4KiVal)
+          ? Math.max(0, Math.floor(stage4KiVal))
+          : undefined);
+    const occultHub = extractOccultHubState(direct, stage4);
 
     return {
       actorId: direct?.actorId ?? s1.actorId,
@@ -1586,6 +1698,8 @@ function normalizeActorState(
         || activeOptions.has("feat:improved-unarmed-strike")
         || activeOptions.has("self:feat:improved-unarmed-strike"),
       ),
+      kiPoolRemaining,
+      occultHub,
       baseShadowed: direct?.shadowed ?? s3.shadowed,
       stage4,
     };
@@ -1619,7 +1733,7 @@ function normalizeActorState(
     attackerAlignmentSubtypes: (actor.attackerAlignmentSubtypes ?? [])
       .map(normalizeDamageTrait)
       .filter((t) => ALIGNMENT_SUBTYPE_SET.has(t)),
-    classes: actor.classes ?? {},
+    classes: normalizeClassMap(actor.classes),
     wearingArmorOrShield: Boolean(actor.wearingArmorOrShield),
     wearingMediumOrHeavyArmorOrShield: Boolean(actor.wearingMediumOrHeavyArmorOrShield),
     activeOptions,
@@ -1637,6 +1751,10 @@ function normalizeActorState(
       || activeOptions.has("feat:improved-unarmed-strike")
       || activeOptions.has("self:feat:improved-unarmed-strike"),
     ),
+    kiPoolRemaining: typeof actor.kiPoolRemaining === "number" && Number.isFinite(actor.kiPoolRemaining)
+      ? Math.max(0, Math.floor(actor.kiPoolRemaining))
+      : undefined,
+    occultHub: extractOccultHubState(actor, null),
     baseShadowed: actor.shadowed ?? [],
     stage4: null,
   };
@@ -1688,7 +1806,13 @@ function resolveRollFlags(
     ?? hasAnyOption(optionSet, ["self:feat:clustered-shots", "feat:clustered-shots", "clustered-shots", "clusteredShots"]);
 
   const flurryOfBlows = structured.flurryOfBlows
-    ?? hasAnyOption(optionSet, ["self:mode:flurry-of-blows", "attack:flurry-of-blows", "flurry-of-blows"]);
+    ?? hasAnyOption(optionSet, [
+      "self:mode:flurry-of-blows",
+      "self:ability:brawler-s-flurry",
+      "self:mode:brawler-s-flurry",
+      "attack:flurry-of-blows",
+      "flurry-of-blows",
+    ]);
   const spellCombat = structured.spellCombat
     ?? hasAnyOption(optionSet, ["self:mode:spell-combat", "attack:spell-combat", "spell-combat"]);
 
@@ -2259,6 +2383,24 @@ function buildStrikeRollContext(
   const values = new Map<string, number | string>(actor.stage4?.rollContext.values ?? []);
   values.set("actor:bab", actor.bab);
   values.set("actor:level", actor.level);
+  for (const [clsTag, clsLvl] of Object.entries(actor.classes)) {
+    values.set(`class:${clsTag}:level`, clsLvl);
+  }
+  if (actor.kiPoolRemaining !== undefined && !values.has("pool:ki:remaining")) {
+    values.set("pool:ki:remaining", actor.kiPoolRemaining);
+  }
+  if (actor.occultHub) {
+    if (typeof actor.occultHub.kineticistCurrentBurn === "number") {
+      values.set("pool:burn:current", Math.max(0, Math.floor(actor.occultHub.kineticistCurrentBurn)));
+    }
+    if (actor.occultHub.psychicCentered) options.add("self:psychic:centered");
+    if (actor.occultHub.psychicHasLogicalSpell) options.add("self:psychic:logical-spell");
+    if (actor.occultHub.psychicHasIntuitiveSpell) options.add("self:psychic:intuitive-spell");
+    if (actor.occultHub.mesmeristTargetStaredAt) options.add("target:hypnotic-stare");
+    if (actor.occultHub.mediumSpirit) {
+      options.add(`self:medium:spirit:${String(actor.occultHub.mediumSpirit).trim().toLowerCase()}`);
+    }
+  }
   for (const [k, mod] of Object.entries(actor.abilityMods)) {
     values.set(`ability:${k}:mod`, mod);
   }
@@ -2327,6 +2469,7 @@ function projectRuleTargetForStrike(
   rawTarget: string,
   domain: "melee" | "ranged" | "cmb",
   maneuverId?: CombatManeuverId,
+  isKineticBlast = false,
 ): "attack" | "damage" | null {
   const norm = rawTarget.trim().toLowerCase();
   if (domain === "cmb") {
@@ -2349,12 +2492,14 @@ function projectRuleTargetForStrike(
     || norm === "allattacks"
     || norm === "all-attacks"
     || norm === "weapon-attack"
+    || (isKineticBlast && (norm === "kinetic-blast-attack" || norm === "attack:kinetic-blast"))
     || (domain === "melee" && (norm === "melee" || norm === "melee-attack" || norm === "attack:melee"))
     || (domain === "ranged" && (norm === "ranged" || norm === "ranged-attack" || norm === "attack:ranged"));
   if (atkMatch) return "attack";
 
   const dmgMatch = norm === "damage"
     || norm === "weapon-damage"
+    || (isKineticBlast && (norm === "kinetic-blast-damage" || norm === "damage:kinetic-blast"))
     || (domain === "melee" && (norm === "melee-damage" || norm === "damage:melee"))
     || (domain === "ranged" && (norm === "ranged-damage" || norm === "damage:ranged"));
   if (dmgMatch) return "damage";
@@ -2490,6 +2635,13 @@ function synthesizeWeaponLikeStrike(params: {
   const isTouchStrike = item.isTouch;
   const isRayOrSpellTouch = item.isRayOrSpellTouch;
 
+  const isKineticBlast =
+    item.subType === "kinetic-blast"
+    || item.properties.has("kinetic-blast")
+    || item.baseTypes.some((bt) => bt === "kinetic-blast" || bt === "kinetic blast")
+    || item.weaponGroups.some((g) => g.toLowerCase() === "kinetic-blast" || g.toLowerCase() === "kinetic blast")
+    || /\bkinetic\s+blast\b/i.test(item.name);
+
   const strikeTags: string[] = [
     isRangedLike ? "attack:ranged" : "attack:melee",
     `attack:grip:${grip}`,
@@ -2499,6 +2651,41 @@ function synthesizeWeaponLikeStrike(params: {
     `item:subtype:${item.weaponSubtype}`,
     `weapon:subtype:${item.weaponSubtype}`,
   ];
+  // Canonical weapon & target predicates consumed by Swashbuckler, Slayer, Ranger, Investigator, Kineticist curated rules
+  if (!isRangedLike) {
+    strikeTags.push("item:melee");
+  }
+  const hasPiercingType = item.damageTypes.includes("piercing");
+  if (hasPiercingType) {
+    strikeTags.push("item:piercing");
+  }
+  if (!isRangedLike && !isNatural && hasPiercingType && (item.weaponSubtype === "light" || item.weaponSubtype === "1h")) {
+    strikeTags.push("item:light-or-1h-piercing");
+  }
+  if (
+    hasAnyOption(flags.optionSet, [
+      "target:studied-by-self",
+      "self:mode:studied-target",
+      "self:mode:studied-combat",
+      "studied-target",
+      "studiedTarget",
+    ])
+  ) {
+    strikeTags.push("target:studied-by-self");
+  }
+  if (
+    hasAnyOption(flags.optionSet, [
+      "target:quarry-by-self",
+      "self:mode:quarry",
+      "self:mode:improved-quarry",
+      "quarry",
+    ])
+  ) {
+    strikeTags.push("target:quarry-by-self");
+  }
+  if (isKineticBlast) {
+    strikeTags.push("item:kinetic-blast", "weapon:kinetic-blast", "attack:kinetic-blast");
+  }
   if (item.isFirearm) {
     strikeTags.push("attack:firearm-touch", "weapon:firearm");
     if (item.firearmEra) strikeTags.push(`weapon:firearm:${item.firearmEra}`);
@@ -2559,54 +2746,145 @@ function synthesizeWeaponLikeStrike(params: {
   const attackEntries: BonusLedgerEntry[] = [];
   const damageEntries: BonusLedgerEntry[] = [];
 
-  // Resolve Flurry of Blows profile early so Chained Monk / Brawler Str & PA 1.0x caps and BAB adjustments apply cleanly.
-  const unchainedMonkLvl = Math.max(
-    0,
-    Math.floor(actor.classes["unchained-monk"] ?? actor.classes.unchained_monk ?? actor.classes.monk_unchained ?? 0),
-  );
-  const chainedMonkLvl = Math.max(0, Math.floor(actor.classes.monk ?? 0));
-  const brawlerLvl = Math.max(0, Math.floor(actor.classes.brawler ?? 0));
+  // Resolve Flurry of Blows profile across Monk / Unchained Monk / Brawler (L2+) / Sacred Fist Warpriest.
+  // Always select the BEST legal Flurry profile across multiclass combinations (never let Monk 1 shadow Brawler 15!),
+  // strictly unlock Brawler Flurry at L2 (ACG p. 24), scale extra attacks strictly on class level (not actor:level),
+  // and support Feral Combat Training natural weapons in Flurry (UC p. 100).
+  const unchainedMonkLvl = getNormalizedClassLevel(actor.classes, "unchained_monk");
+  const chainedMonkLvl = getNormalizedClassLevel(actor.classes, "monk");
+  const brawlerLvl = getNormalizedClassLevel(actor.classes, "brawler");
+  const warpriestLvl = getNormalizedClassLevel(actor.classes, "warpriest");
+  const hasSacredFistArchetype =
+    getNormalizedClassLevel(actor.classes, "sacred_fist") > 0
+    || getNormalizedClassLevel(actor.classes, "warpriest_sacred_fist") > 0
+    || hasAnyOption(flags.optionSet, [
+      "self:archetype:sacred-fist",
+      "archetype:sacred-fist",
+      "sacred-fist",
+      "class:warpriest:sacred-fist",
+    ]);
+  const sacredFistLvl = hasSacredFistArchetype
+    ? Math.max(
+        getNormalizedClassLevel(actor.classes, "sacred_fist"),
+        getNormalizedClassLevel(actor.classes, "warpriest_sacred_fist"),
+        warpriestLvl,
+      )
+    : 0;
+
   const isMonkWeapon = isUnarmed
     || item.properties.has("mnk")
     || item.properties.has("monk")
     || item.weaponGroups.some((g) => g.toLowerCase() === "monk");
   const isCloseWeapon = item.weaponGroups.some((g) => g.toLowerCase() === "close");
-  let flurryStyle: "unchained-monk" | "chained-monk" | "brawler" | "generic" | null = null;
+  const hasFeralCombatOption = hasAnyOption(flags.optionSet, [
+    "self:feat:feral-combat-training",
+    "feat:feral-combat-training",
+    "feral-combat-training",
+  ]);
+  const feralCombatEligible = isNatural && (
+    (actor.weaponChoices.feralCombatTraining && actor.weaponChoices.feralCombatTraining.length > 0)
+      ? choiceMatchesWeapon(actor.weaponChoices.feralCombatTraining, item)
+      : hasFeralCombatOption
+  );
+
+  interface FlurryCandidate {
+    readonly style: "unchained-monk" | "chained-monk" | "brawler" | "sacred-fist" | "generic";
+    readonly classLevel: number;
+    readonly penalty: number;
+    readonly babDelta: number;
+    readonly capStrAndPaTo1x: boolean;
+    readonly extraAttacks: readonly { readonly offset: number; readonly tag: string }[];
+  }
+
+  let flurryStyle: FlurryCandidate["style"] | null = null;
   let flurryAttackPenalty = 0;
   let flurryBabBonusDelta = 0;
   let flurryCapStrAndPaTo1x = false;
   const flurryExtraAttacks: { readonly offset: number; readonly tag: string }[] = [];
 
-  if (flags.flurryOfBlows && !isRangedLike && !isNatural) {
-    if (unchainedMonkLvl > 0) {
-      if (isMonkWeapon && !actor.wearingArmorOrShield) {
-        flurryStyle = "unchained-monk";
-        flurryExtraAttacks.push({ offset: 0, tag: "Flurry" });
-        if (unchainedMonkLvl >= 11) {
-          flurryExtraAttacks.push({ offset: 0, tag: "Flurry" });
-        }
-      }
-    } else if (chainedMonkLvl > 0) {
-      if (isMonkWeapon && !actor.wearingArmorOrShield) {
-        flurryStyle = "chained-monk";
-        flurryAttackPenalty = -2;
-        flurryBabBonusDelta = Math.max(0, chainedMonkLvl - Math.floor(chainedMonkLvl * 0.75));
-        flurryCapStrAndPaTo1x = true;
-        flurryExtraAttacks.push({ offset: 0, tag: "Flurry" });
-        if (chainedMonkLvl >= 8) flurryExtraAttacks.push({ offset: -5, tag: "Flurry" });
-        if (chainedMonkLvl >= 15) flurryExtraAttacks.push({ offset: -10, tag: "Flurry" });
-      }
-    } else if (brawlerLvl > 0) {
-      if ((isMonkWeapon || isCloseWeapon) && !actor.wearingMediumOrHeavyArmorOrShield) {
-        flurryStyle = "brawler";
-        flurryAttackPenalty = -2;
-        flurryCapStrAndPaTo1x = true;
-        if (brawlerLvl >= 2) flurryExtraAttacks.push({ offset: 0, tag: "Flurry" });
-        else flurryExtraAttacks.push({ offset: 0, tag: "Flurry" });
-        if (brawlerLvl >= 8) flurryExtraAttacks.push({ offset: -5, tag: "Flurry" });
-        if (brawlerLvl >= 15) flurryExtraAttacks.push({ offset: -10, tag: "Flurry" });
-      }
-    } else if (isMonkWeapon && !actor.wearingArmorOrShield) {
+  if (flags.flurryOfBlows && !isRangedLike && (!isNatural || feralCombatEligible) && grip !== "offhand") {
+    const candidates: FlurryCandidate[] = [];
+    const monkWeaponEligible = isMonkWeapon || feralCombatEligible;
+    const brawlerWeaponEligible = isMonkWeapon || isCloseWeapon || feralCombatEligible;
+
+    if (unchainedMonkLvl >= 1 && monkWeaponEligible && !actor.wearingArmorOrShield) {
+      const extras: { offset: number; tag: string }[] = [{ offset: 0, tag: "Flurry" }];
+      if (unchainedMonkLvl >= 11) extras.push({ offset: 0, tag: "Flurry" });
+      candidates.push({
+        style: "unchained-monk",
+        classLevel: unchainedMonkLvl,
+        penalty: 0,
+        babDelta: 0,
+        capStrAndPaTo1x: false,
+        extraAttacks: extras,
+      });
+    }
+    if (chainedMonkLvl >= 1 && monkWeaponEligible && !actor.wearingArmorOrShield) {
+      const extras: { offset: number; tag: string }[] = [{ offset: 0, tag: "Flurry" }];
+      if (chainedMonkLvl >= 8) extras.push({ offset: -5, tag: "Flurry" });
+      if (chainedMonkLvl >= 15) extras.push({ offset: -10, tag: "Flurry" });
+      candidates.push({
+        style: "chained-monk",
+        classLevel: chainedMonkLvl,
+        penalty: -2,
+        babDelta: Math.max(0, chainedMonkLvl - Math.floor(chainedMonkLvl * 0.75)),
+        capStrAndPaTo1x: true,
+        extraAttacks: extras,
+      });
+    }
+    // ACG p. 24: Brawler's Flurry unlocks strictly at Brawler level 2 (NEVER level 1!).
+    if (brawlerLvl >= 2 && brawlerWeaponEligible && !actor.wearingMediumOrHeavyArmorOrShield) {
+      const extras: { offset: number; tag: string }[] = [{ offset: 0, tag: "Flurry" }];
+      if (brawlerLvl >= 8) extras.push({ offset: -5, tag: "Flurry" });
+      if (brawlerLvl >= 15) extras.push({ offset: -10, tag: "Flurry" });
+      candidates.push({
+        style: "brawler",
+        classLevel: brawlerLvl,
+        penalty: -2,
+        babDelta: 0,
+        capStrAndPaTo1x: true,
+        extraAttacks: extras,
+      });
+    }
+    // ACG p. 130: Sacred Fist Warpriest gains Flurry of Blows as a Chained Monk using Warpriest level.
+    if (sacredFistLvl >= 1 && monkWeaponEligible && !actor.wearingArmorOrShield) {
+      const extras: { offset: number; tag: string }[] = [{ offset: 0, tag: "Flurry" }];
+      if (sacredFistLvl >= 8) extras.push({ offset: -5, tag: "Flurry" });
+      if (sacredFistLvl >= 15) extras.push({ offset: -10, tag: "Flurry" });
+      candidates.push({
+        style: "sacred-fist",
+        classLevel: sacredFistLvl,
+        penalty: -2,
+        babDelta: Math.max(0, sacredFistLvl - Math.floor(sacredFistLvl * 0.75)),
+        capStrAndPaTo1x: true,
+        extraAttacks: extras,
+      });
+    }
+
+    if (candidates.length > 0) {
+      candidates.sort((a, b) => {
+        const aTotalAtks = computeBabIteratives(actor.bab + a.babDelta).length + a.extraAttacks.length;
+        const bTotalAtks = computeBabIteratives(actor.bab + b.babDelta).length + b.extraAttacks.length;
+        if (bTotalAtks !== aTotalAtks) return bTotalAtks - aTotalAtks;
+        const aTopBonus = a.babDelta + a.penalty;
+        const bTopBonus = b.babDelta + b.penalty;
+        if (bTopBonus !== aTopBonus) return bTopBonus - aTopBonus;
+        return b.classLevel - a.classLevel;
+      });
+      const best = candidates[0]!;
+      flurryStyle = best.style;
+      flurryAttackPenalty = best.penalty;
+      flurryBabBonusDelta = best.babDelta;
+      flurryCapStrAndPaTo1x = best.capStrAndPaTo1x;
+      flurryExtraAttacks.push(...best.extraAttacks);
+    } else if (
+      unchainedMonkLvl === 0
+      && chainedMonkLvl === 0
+      && brawlerLvl === 0
+      && sacredFistLvl === 0
+      && monkWeaponEligible
+      && !actor.wearingArmorOrShield
+    ) {
       flurryStyle = "generic";
       flurryExtraAttacks.push({ offset: 0, tag: "Flurry" });
     }
@@ -2724,14 +3002,37 @@ function synthesizeWeaponLikeStrike(params: {
     // PF1e CRB p. 158: Splash weapons (Acid, Alchemist's Fire) do not add STR to damage.
     dmgAbility = null;
     dmgAbilityValue = 0;
-  } else if (contextDmgRep) {
-    dmgAbility = contextDmgRep.effectiveAbility;
-    dmgAbilityValue = contextDmgRep.effectiveMod;
-    dmgAbilityLabel = dmgAbility.toUpperCase();
-  } else if (actor.statReplacements[dmgRepKey]) {
-    dmgAbility = actor.statReplacements[dmgRepKey]!;
-    dmgAbilityValue = actor.abilityMods[dmgAbility] ?? 0;
-    dmgAbilityLabel = dmgAbility.toUpperCase();
+  } else if (contextDmgRep || actor.statReplacements[dmgRepKey]) {
+    // PU p. 20 (Finesse Training) & Guided: melee damage StatReplacement applies 1.5x 2H
+    // (non-light, non-unarmed, non-1x-capped Flurry) and 0.5x off-hand (unless Double Slice)!
+    dmgAbility = contextDmgRep ? contextDmgRep.effectiveAbility : actor.statReplacements[dmgRepKey]!;
+    const rawRepMod = contextDmgRep ? contextDmgRep.effectiveMod : (actor.abilityMods[dmgAbility] ?? 0);
+    if (!isRangedLike && !isNatural) {
+      if (grip === "2h" && item.weaponSubtype !== "light" && !isUnarmed && !flurryCapStrAndPaTo1x) {
+        dmgAbilityValue = rawRepMod > 0 ? Math.floor(rawRepMod * 1.5) : rawRepMod;
+        dmgAbilityLabel = `${dmgAbility.toUpperCase()} (1.5× 2H)`;
+      } else if (grip === "offhand" && !flags.hasDoubleSlice) {
+        dmgAbilityValue = rawRepMod > 0 ? Math.floor(rawRepMod * 0.5) : rawRepMod;
+        dmgAbilityLabel = `${dmgAbility.toUpperCase()} (0.5× Off-Hand)`;
+      } else {
+        dmgAbilityValue = rawRepMod;
+        dmgAbilityLabel = dmgAbility.toUpperCase();
+      }
+    } else if (isNatural) {
+      if (isEffectiveSecondaryNatural) {
+        dmgAbilityValue = rawRepMod > 0 ? Math.floor(rawRepMod * 0.5) : rawRepMod;
+        dmgAbilityLabel = `${dmgAbility.toUpperCase()} (0.5× Secondary)`;
+      } else if (params.soleNaturalAttack && !flags.mixedNaturalRoutine) {
+        dmgAbilityValue = rawRepMod > 0 ? Math.floor(rawRepMod * 1.5) : rawRepMod;
+        dmgAbilityLabel = `${dmgAbility.toUpperCase()} (1.5× Sole Natural)`;
+      } else {
+        dmgAbilityValue = rawRepMod;
+        dmgAbilityLabel = dmgAbility.toUpperCase();
+      }
+    } else {
+      dmgAbilityValue = rawRepMod;
+      dmgAbilityLabel = dmgAbility.toUpperCase();
+    }
   } else if (grip === "ranged") {
     if (item.isCrossbow || item.isFirearm) {
       dmgAbility = null;
@@ -2987,11 +3288,157 @@ function synthesizeWeaponLikeStrike(params: {
 
   for (let i = 0; i < actor.bonusEntries.length; i += 1) {
     const entry = actor.bonusEntries[i]!;
-    const proj = projectRuleTargetForStrike(entry.target, atkDomainTarget);
+    const proj = projectRuleTargetForStrike(entry.target, atkDomainTarget, undefined, isKineticBlast);
     if (proj === "attack") {
       attackEntries.push({ ...entry, target: atkLedgerTarget });
     } else if (proj === "damage") {
       damageEntries.push({ ...entry, target: dmgLedgerTarget });
+    }
+  }
+
+  // 8b. Subsystems Hub (`flags["pf1-next"].subsystemsHub`) Occult strike synthesis:
+  // Kineticist Elemental Overflow (OA p. 11), Occultist Intense Focus (OA p. 54),
+  // Medium Spirit Bonus / Penalty (OA pp. 30-35), and Mesmerist Painful Stare (OA p. 42).
+  const occultPainfulStareParts: StrikeDamagePart[] = [];
+  if (actor.occultHub) {
+    const occ = actor.occultHub;
+    // Kineticist Elemental Overflow: +min(burn, floor(L/3)) attack, +2*atk damage on kinetic blasts
+    const kinLvl = getNormalizedClassLevel(actor.classes, "kineticist");
+    const kinBurn = Math.max(0, Math.floor(Number(occ.kineticistCurrentBurn ?? 0)));
+    if (kinLvl >= 3 && kinBurn > 0 && isKineticBlast) {
+      const overflowAtk = Math.min(kinBurn, Math.floor(kinLvl / 3));
+      if (overflowAtk > 0) {
+        attackEntries.push({
+          target: atkLedgerTarget,
+          value: overflowAtk,
+          bonusType: "untyped",
+          sourceTag: "class:kineticist:elemental-overflow:atk",
+          sourceLabel: "Elemental Overflow",
+        });
+        damageEntries.push({
+          target: dmgLedgerTarget,
+          value: overflowAtk * 2,
+          bonusType: "untyped",
+          sourceTag: "class:kineticist:elemental-overflow:dmg",
+          sourceLabel: "Elemental Overflow",
+        });
+      }
+    }
+
+    // Occultist Resonant Powers (OA p. 47 / p. 54 Intense Focus on spell/kinetic damage)
+    const occLvl = getNormalizedClassLevel(actor.classes, "occultist");
+    if (occLvl >= 1 && occ.occultistAllocations) {
+      const allocations = OCCULTIST_IMPLEMENT_SCHOOLS
+        .map((school) => ({
+          school,
+          points: Math.max(0, Math.floor(Number(occ.occultistAllocations?.[school] ?? 0))),
+        }))
+        .filter((a) => a.points > 0);
+      if (allocations.length > 0) {
+        const focusRes = allocateOccultistFocus({
+          occultistLevel: occLvl,
+          intMod: actor.abilityMods.int,
+          bonusFocus: occ.occultistBonusFocus ?? 0,
+          allocations,
+        });
+        if (focusRes.legal) {
+          const evoPower = focusRes.resonantPowers.find((p) => p.school === "evocation");
+          if (evoPower && evoPower.resonantBonus > 0 && (isRayOrSpellTouch || isKineticBlast)) {
+            damageEntries.push({
+              target: dmgLedgerTarget,
+              value: evoPower.resonantBonus,
+              bonusType: "untyped",
+              sourceTag: "class:occultist:intense-focus",
+              sourceLabel: "Intense Focus",
+            });
+          }
+        }
+      }
+    }
+
+    // Medium Spirit Bonus / Penalty (OA pp. 30-35)
+    const medLvl = getNormalizedClassLevel(actor.classes, "medium");
+    if (medLvl >= 1 && occ.mediumSpirit) {
+      const medRes = evaluateMediumSpirit({
+        mediumLevel: medLvl,
+        spirit: occ.mediumSpirit,
+        currentInfluence: occ.mediumCurrentInfluence,
+        afterTabooBanishment: occ.mediumAfterTabooBanishment,
+      });
+      if (medRes.legal && medRes.spirit) {
+        if (medRes.spirit === "champion" && !isRayOrSpellTouch) {
+          if (medRes.spiritBonus > 0) {
+            attackEntries.push({
+              target: atkLedgerTarget,
+              value: medRes.spiritBonus,
+              bonusType: "untyped",
+              sourceTag: "class:medium:champion:spirit-bonus:atk",
+              sourceLabel: "Champion Spirit Bonus",
+            });
+            damageEntries.push({
+              target: dmgLedgerTarget,
+              value: medRes.spiritBonus,
+              bonusType: "untyped",
+              sourceTag: "class:medium:champion:spirit-bonus:dmg",
+              sourceLabel: "Champion Spirit Bonus",
+            });
+          }
+          // OA p. 32: Champion Seance Boon grants +2 to non-spell damage rolls.
+          damageEntries.push({
+            target: dmgLedgerTarget,
+            value: 2,
+            bonusType: "untyped",
+            sourceTag: "class:medium:champion:seance-boon",
+            sourceLabel: "Champion Seance Boon",
+          });
+        }
+        if (medRes.spiritPenaltyActive && medRes.spiritPenalty < 0 && !isRayOrSpellTouch) {
+          if (medRes.spiritPenaltyTargets.includes("non_spell_attack_rolls")) {
+            attackEntries.push({
+              target: atkLedgerTarget,
+              value: medRes.spiritPenalty,
+              bonusType: "penalty",
+              sourceTag: "class:medium:spirit-penalty:atk",
+              sourceLabel: "Medium Spirit Penalty",
+            });
+          }
+          if (medRes.spiritPenaltyTargets.includes("non_spell_damage_rolls")) {
+            damageEntries.push({
+              target: dmgLedgerTarget,
+              value: medRes.spiritPenalty,
+              bonusType: "penalty",
+              sourceTag: "class:medium:spirit-penalty:dmg",
+              sourceLabel: "Medium Spirit Penalty",
+            });
+          }
+        }
+      }
+    }
+
+    // Mesmerist Painful Stare precision rider (OA p. 42)
+    const mesLvl = getNormalizedClassLevel(actor.classes, "mesmerist");
+    if (mesLvl >= 1 && occ.mesmeristTargetStaredAt && !occ.mesmeristAlreadyTriggeredThisRound) {
+      const stareRes = evaluateMesmeristStare({
+        mesmeristLevel: mesLvl,
+        targetStaredAt: true,
+        triggerSource: occ.mesmeristTriggerSource ?? "mesmerist",
+        alreadyTriggeredThisRound: false,
+      });
+      if (stareRes.painfulStareAllowed && (stareRes.flatBonusDamage > 0 || stareRes.bonusDamageDiceCount > 0)) {
+        const diceStr = stareRes.bonusDamageDiceCount > 0 ? `${stareRes.bonusDamageDiceCount}d${stareRes.bonusDamageDieSides}` : "";
+        const formula = diceStr && stareRes.flatBonusDamage > 0
+          ? `${diceStr}+${stareRes.flatBonusDamage}`
+          : (diceStr || String(stareRes.flatBonusDamage));
+        occultPainfulStareParts.push({
+          formula,
+          dice: diceStr,
+          flat: stareRes.flatBonusDamage,
+          damageTypes: ["precision"],
+          category: "precision",
+          multiplyOnCrit: false,
+          label: "Painful Stare",
+        });
+      }
     }
   }
 
@@ -3021,7 +3468,7 @@ function synthesizeWeaponLikeStrike(params: {
         inquisitorBaneEnhFromRules = Math.max(inquisitorBaneEnhFromRules, Math.floor(ev.value));
         continue;
       }
-      const proj = projectRuleTargetForStrike(ev.target, atkDomainTarget);
+      const proj = projectRuleTargetForStrike(ev.target, atkDomainTarget, undefined, isKineticBlast);
       if (proj === "attack") {
         attackEntries.push({
           target: atkLedgerTarget,
@@ -3054,56 +3501,81 @@ function synthesizeWeaponLikeStrike(params: {
     : 0;
   const totalSituationalEnhBonus = situationalEnhBonus + appliedInquisitorBaneEnh;
 
-  // PF1e Ultimate Magic p. 10 (Arcane Pool): stacks with a weapon's permanent enhancement bonus
-  // up to a maximum of +5, without stacking with external spell enhancement buffs (Magic Weapon / GMW).
-  const isArcanePoolTag = (tag: string): boolean => tag.startsWith("class:magus:arcane-pool:");
-  const arcanePoolAtk = attackEntries.reduce(
-    (max, entry) => (entry.bonusType === "enhancement" && entry.value > max && isArcanePoolTag(entry.sourceTag) ? entry.value : max),
-    0,
-  );
-  const arcanePoolDmg = damageEntries.reduce(
-    (max, entry) => (entry.bonusType === "enhancement" && entry.value > max && isArcanePoolTag(entry.sourceTag) ? entry.value : max),
-    0,
-  );
-  const arcanePoolBonus = Math.min(arcanePoolAtk, arcanePoolDmg);
-  const poolWithWeapon = Math.min(5, item.enh + arcanePoolBonus) + totalSituationalEnhBonus;
-  const stackedWeaponEnh = arcanePoolBonus > 0
+  // PF1e UM p. 10 (Arcane Pool), ACG p. 60 (Warpriest Sacred Weapon), CRB p. 63 (Paladin Divine Bond):
+  // class weapon enhancement abilities stack with a weapon's permanent enhancement bonus up to +5,
+  // without stacking with external spell enhancement buffs (Magic Weapon / GMW).
+  const classifyWeaponEnhStacker = (rawTag: string): "Arcane Pool" | "Sacred Weapon" | "Divine Bond" | null => {
+    const tag = rawTag.trim().toLowerCase();
+    if (tag.startsWith("class:magus:arcane-pool") || tag.includes("arcane-pool")) return "Arcane Pool";
+    if (tag.startsWith("class:warpriest:sacred-weapon") || tag.includes("sacred-weapon")) return "Sacred Weapon";
+    if (tag.startsWith("class:paladin:divine-bond") || tag.includes("divine-bond")) return "Divine Bond";
+    return null;
+  };
+  const isWeaponEnhStackerTag = (tag: string): boolean => classifyWeaponEnhStacker(tag) !== null;
+
+  let stackerAtk = 0;
+  let stackerDmg = 0;
+  let stackerLabel: "Arcane Pool" | "Sacred Weapon" | "Divine Bond" = "Arcane Pool";
+  for (const entry of attackEntries) {
+    const kind = entry.bonusType === "enhancement" ? classifyWeaponEnhStacker(entry.sourceTag) : null;
+    if (kind && entry.value > stackerAtk) {
+      stackerAtk = entry.value;
+      stackerLabel = kind;
+    }
+  }
+  for (const entry of damageEntries) {
+    const kind = entry.bonusType === "enhancement" ? classifyWeaponEnhStacker(entry.sourceTag) : null;
+    if (kind && entry.value > stackerDmg) {
+      stackerDmg = entry.value;
+      stackerLabel = kind;
+    }
+  }
+  const weaponStackerBonus = Math.min(stackerAtk, stackerDmg);
+  const poolWithWeapon = Math.min(5, item.enh + weaponStackerBonus) + totalSituationalEnhBonus;
+  const stackedWeaponEnh = weaponStackerBonus > 0
     ? Math.max(effectiveEnh + appliedInquisitorBaneEnh, poolWithWeapon)
     : Math.max(effectiveEnh, item.enh + totalSituationalEnhBonus);
-  const weaponTierEnh = arcanePoolBonus > 0
+  const weaponTierEnh = weaponStackerBonus > 0
     ? Math.max(item.enh + totalSituationalEnhBonus, poolWithWeapon)
     : item.enh + totalSituationalEnhBonus;
-  if (arcanePoolBonus > 0 || appliedInquisitorBaneEnh > 0) {
+  if (weaponStackerBonus > 0 || appliedInquisitorBaneEnh > 0) {
     const ownEnhTag = `weapon:enh:${item.id}`;
     const ownMwTag = `weapon:masterwork:${item.id}`;
-    const replaceWithStackedEnh = (list: BonusLedgerEntry[], target: string): void => {
+    const replaceWithStackedEnh = (list: BonusLedgerEntry[], target: string, isDamageList: boolean): void => {
       for (let idx = list.length - 1; idx >= 0; idx -= 1) {
         const tag = list[idx]!.sourceTag;
-        if (isArcanePoolTag(tag) || tag === ownEnhTag || tag === ownMwTag) {
+        if (isWeaponEnhStackerTag(tag) || tag === ownEnhTag || tag === ownMwTag) {
           list.splice(idx, 1);
         }
       }
-      const baseWithPool = Math.min(5, item.enh + arcanePoolBonus);
-      const appliedPool = Math.max(0, Math.min(arcanePoolBonus, baseWithPool - item.enh));
+      const baseWithPool = Math.min(5, item.enh + weaponStackerBonus);
+      const appliedPool = Math.max(0, Math.min(weaponStackerBonus, baseWithPool - item.enh));
+      // Prevent `formulaIncludesEnh` double-counting: when item's damage formula ALREADY includes `item.enh`,
+      // emit only the incremental enhancement bonus above `item.enh` into `damageEntries`!
+      const valueToEmit = isDamageList && item.formulaIncludesEnh
+        ? Math.max(0, stackedWeaponEnh - item.enh)
+        : stackedWeaponEnh;
+      if (valueToEmit <= 0) return;
+
       const parts: string[] = [];
-      if (item.enh > 0) parts.push(`Enhancement (+${item.enh})`);
-      if (appliedPool > 0) parts.push(`Arcane Pool (+${appliedPool})`);
+      if (item.enh > 0 && !(isDamageList && item.formulaIncludesEnh)) parts.push(`Enhancement (+${item.enh})`);
+      if (appliedPool > 0) parts.push(`${stackerLabel} (+${appliedPool})`);
       if (baneActive || appliedInquisitorBaneEnh > 0) parts.push("Bane (+2)");
       if (furiousActive) parts.push("Furious (+2)");
       list.push({
         target,
-        value: stackedWeaponEnh,
+        value: valueToEmit,
         bonusType: "enhancement",
         sourceTag: ownEnhTag,
         sourceLabel: parts.length > 0
-          ? (arcanePoolBonus > 0 && appliedPool < arcanePoolBonus
-              ? `${parts.join(" + ")} (pool capped at +${baseWithPool})`
+          ? (weaponStackerBonus > 0 && appliedPool < weaponStackerBonus
+              ? `${parts.join(" + ")} (capped at +${baseWithPool})`
               : parts.join(" + "))
-          : `Enhancement (+${stackedWeaponEnh})`,
+          : `Enhancement (+${valueToEmit})`,
       });
     };
-    replaceWithStackedEnh(attackEntries, atkLedgerTarget);
-    replaceWithStackedEnh(damageEntries, dmgLedgerTarget);
+    replaceWithStackedEnh(attackEntries, atkLedgerTarget, false);
+    replaceWithStackedEnh(damageEntries, dmgLedgerTarget, true);
   }
 
   // 10. Combat Stances & Situational Roll Options (deduplicated by canonical stance family so Rule Elements NEVER double-stack!)
@@ -3416,8 +3888,8 @@ function synthesizeWeaponLikeStrike(params: {
   const chips: StrikeAttackChip[] = [];
   const manyshotActiveOnFirst = isBow && flags.manyshot;
 
-  if (isNatural) {
-    // Natural attacks NEVER receive BAB iteratives (CRB p. 182)
+  if (isNatural && !(effectiveFlurryActive && feralCombatEligible)) {
+    // Natural attacks NEVER receive BAB iteratives (CRB p. 182), unless used via Feral Combat Training in Flurry.
     const kind: StrikeAttackChipKind = isEffectiveSecondaryNatural ? "natural-secondary" : "natural-primary";
     for (let n = 0; n < item.naturalCount; n += 1) {
       chips.push({
@@ -3429,10 +3901,9 @@ function synthesizeWeaponLikeStrike(params: {
         projectiles: 1,
       });
     }
-    // Master Spec v2.5 L3.2 ([PF1-RAW]): Haste grants at most 1 extra attack per full-attack routine
-    // (never stacking with Speed) on primary OR secondary natural attacks, preserving the weapon's
-    // exact resolved routine modifiers (e.g. -5 / -2 Multiattack + 0.5x Str) plus Haste's +1 attack.
-    if ((flags.haste || item.isSpeedWeapon) && params.grantHasteExtraAttack !== false) {
+    // Formal Proof Parity (`CombatRules.lean:77-80` & `z3_legality_prover.py:7450`):
+    // Haste grants at most 1 extra attack on PRIMARY natural attacks ONLY — NEVER on secondary natural attacks!
+    if (!isEffectiveSecondaryNatural && (flags.haste || item.isSpeedWeapon) && params.grantHasteExtraAttack !== false) {
       chips.push({
         index: chips.length,
         bonus: topAttackBonus,
@@ -3443,62 +3914,65 @@ function synthesizeWeaponLikeStrike(params: {
       });
     }
   } else if (grip === "offhand") {
-    // Off-hand iteratives:
-    // - 1PP: TWF (1), ITWF (+1 at -5), GTWF (+1 at -10)
-    // - EitR 2021 (ElephantInTheRoom.lean:241, Master Spec v2.5 L3.3): requires BOTH TWF and GTWF
-    //   for 2 (BAB 6..10) or 3 (BAB >= 11) off-hand attacks; TWF alone grants 1 off-hand attack.
-    const eitrOffhandCount = actor.rulesetVariant === "eitr_2021"
-      ? getEitrGtwfOffhandAttacks(actor.bab, flags.hasTwfFeat, flags.hasGtwfFeat)
-      : 0;
-    const grantSecondOffhand = actor.rulesetVariant === "eitr_2021"
-      ? eitrOffhandCount >= 2
-      : flags.hasItwfFeat;
-    const grantThirdOffhand = actor.rulesetVariant === "eitr_2021"
-      ? eitrOffhandCount >= 3
-      : flags.hasGtwfFeat;
+    // Off-hand iteratives are forbidden during Flurry of Blows (CRB p. 57 / Paizo Flurry FAQ).
+    if (!flags.flurryOfBlows) {
+      // Off-hand iteratives:
+      // - 1PP: TWF (1), ITWF (+1 at -5), GTWF (+1 at -10)
+      // - EitR 2021 (ElephantInTheRoom.lean:241, Master Spec v2.5 L3.3): requires BOTH TWF and GTWF
+      //   for 2 (BAB 6..10) or 3 (BAB >= 11) off-hand attacks; TWF alone grants 1 off-hand attack.
+      const eitrOffhandCount = actor.rulesetVariant === "eitr_2021"
+        ? getEitrGtwfOffhandAttacks(actor.bab, flags.hasTwfFeat, flags.hasGtwfFeat)
+        : 0;
+      const grantSecondOffhand = actor.rulesetVariant === "eitr_2021"
+        ? eitrOffhandCount >= 2
+        : flags.hasItwfFeat;
+      const grantThirdOffhand = actor.rulesetVariant === "eitr_2021"
+        ? eitrOffhandCount >= 3
+        : flags.hasGtwfFeat;
 
-    chips.push({
-      index: 0,
-      bonus: topAttackBonus,
-      formattedBonus: formatSignedBonus(topAttackBonus),
-      kind: "offhand",
-      tag: "OH",
-      projectiles: 1,
-    });
-    if (grantSecondOffhand) {
       chips.push({
-        index: 1,
-        bonus: topAttackBonus - 5,
-        formattedBonus: formatSignedBonus(topAttackBonus - 5),
-        kind: "offhand",
-        tag: "ITWF",
-        projectiles: 1,
-      });
-    }
-    if (grantThirdOffhand) {
-      chips.push({
-        index: 2,
-        bonus: topAttackBonus - 10,
-        formattedBonus: formatSignedBonus(topAttackBonus - 10),
-        kind: "offhand",
-        tag: "GTWF",
-        projectiles: 1,
-      });
-    }
-    const grantOffhandExtraAttack = (flags.haste && !params.hasPrimaryWeapon)
-      || (item.isSpeedWeapon && !flags.haste && !params.primaryHasSpeed);
-    if (grantOffhandExtraAttack) {
-      chips.splice(1, 0, {
-        index: 1,
+        index: 0,
         bonus: topAttackBonus,
         formattedBonus: formatSignedBonus(topAttackBonus),
-        kind: "haste",
-        tag: flags.haste ? "Haste" : "Speed",
+        kind: "offhand",
+        tag: "OH",
         projectiles: 1,
       });
-      // Re-index sequentially
-      for (let c = 0; c < chips.length; c += 1) {
-        chips[c] = { ...chips[c]!, index: c };
+      if (grantSecondOffhand) {
+        chips.push({
+          index: 1,
+          bonus: topAttackBonus - 5,
+          formattedBonus: formatSignedBonus(topAttackBonus - 5),
+          kind: "offhand",
+          tag: "ITWF",
+          projectiles: 1,
+        });
+      }
+      if (grantThirdOffhand) {
+        chips.push({
+          index: 2,
+          bonus: topAttackBonus - 10,
+          formattedBonus: formatSignedBonus(topAttackBonus - 10),
+          kind: "offhand",
+          tag: "GTWF",
+          projectiles: 1,
+        });
+      }
+      const grantOffhandExtraAttack = (flags.haste && !params.hasPrimaryWeapon)
+        || (item.isSpeedWeapon && !flags.haste && !params.primaryHasSpeed);
+      if (grantOffhandExtraAttack) {
+        chips.splice(1, 0, {
+          index: 1,
+          bonus: topAttackBonus,
+          formattedBonus: formatSignedBonus(topAttackBonus),
+          kind: "haste",
+          tag: flags.haste ? "Haste" : "Speed",
+          projectiles: 1,
+        });
+        // Re-index sequentially
+        for (let c = 0; c < chips.length; c += 1) {
+          chips[c] = { ...chips[c]!, index: c };
+        }
       }
     }
   } else {
@@ -3653,17 +4127,61 @@ function synthesizeWeaponLikeStrike(params: {
     ]
     : atkResolution.winningModifiers;
 
-  // 12. Damage Dice Evaluation (Size steps, overrideBaseDie, elemental/precision dice)
-  const dmgDiceRes = evaluateDamageDice(damageDiceRules, strikeContext, rollData, {
+  // 12. Damage Dice Evaluation (Paizo May 2015 Size FAQ `scaleDamageDieBySize`, max 1 actual + 1 effective,
+  // Gargantuan/Colossal Strong Jaw doubling, overrideBaseDie, kinetic-blast-damage, and elemental/precision dice)
+  const baseDmgDiceRes = evaluateDamageDice(damageDiceRules, strikeContext, rollData, {
     rulesetVariant: actor.rulesetVariant,
     selectorFilter: isRangedLike ? "ranged-damage" : "melee-damage",
     polymorphActive: Boolean(actor.activePolymorph),
   });
+  const kineticDiceRes = isKineticBlast
+    ? evaluateDamageDice(damageDiceRules, strikeContext, rollData, {
+        rulesetVariant: actor.rulesetVariant,
+        selectorFilter: "kinetic-blast-damage",
+        polymorphActive: Boolean(actor.activePolymorph),
+      })
+    : null;
+  const dmgDiceRes = kineticDiceRes
+    ? {
+        ...baseDmgDiceRes,
+        overrideBaseDie: kineticDiceRes.overrideBaseDie ?? baseDmgDiceRes.overrideBaseDie,
+        extraDice: [
+          ...baseDmgDiceRes.extraDice,
+          ...kineticDiceRes.extraDice.filter(
+            (kd) => !baseDmgDiceRes.extraDice.some(
+              (bd) => bd.sourceLabel === kd.sourceLabel && bd.formula === kd.formula && bd.damageType === kd.damageType,
+            ),
+          ),
+        ],
+      }
+    : baseDmgDiceRes;
 
   const rawBaseDie = dmgDiceRes.overrideBaseDie ?? item.damageDice;
-  const effectiveBaseDie = dmgDiceRes.totalSizeSteps !== 0
-    ? stepDamageDie(rawBaseDie, dmgDiceRes.totalSizeSteps)
-    : rawBaseDie;
+  const initialWeaponSize: SizeKey = item.size ?? actor.size;
+  const hasStrongJawEffect =
+    hasAnyOption(flags.optionSet, ["spell:strong-jaw", "self:buff:strong-jaw", "self:spell:strong-jaw"])
+    || damageDiceRules.some(
+      (r) =>
+        !r.ignored
+        && r.sizeStepDelta?.kind === "effective"
+        && /strong[\s_-]?jaw/i.test(`${r.sourceTag ?? ""} ${r.label ?? ""}`),
+    );
+  const SIZE_ORDER_FOR_DIE: readonly SizeKey[] = ["fine", "dim", "tiny", "sm", "med", "lg", "huge", "grg", "col"];
+  let effectiveBaseDie = rawBaseDie;
+  if (dmgDiceRes.actualSizeSteps !== 0 || dmgDiceRes.effectiveSizeSteps !== 0) {
+    let workingSize = initialWeaponSize;
+    if (dmgDiceRes.actualSizeSteps !== 0) {
+      effectiveBaseDie = scaleDamageDieBySize(effectiveBaseDie, workingSize, dmgDiceRes.actualSizeSteps);
+      const idx = SIZE_ORDER_FOR_DIE.indexOf(workingSize);
+      const nextIdx = Math.max(0, Math.min(SIZE_ORDER_FOR_DIE.length - 1, (idx === -1 ? 4 : idx) + Math.trunc(dmgDiceRes.actualSizeSteps)));
+      workingSize = SIZE_ORDER_FOR_DIE[nextIdx]!;
+    }
+    if (dmgDiceRes.effectiveSizeSteps !== 0) {
+      effectiveBaseDie = scaleDamageDieBySize(effectiveBaseDie, workingSize, dmgDiceRes.effectiveSizeSteps, {
+        isStrongJaw: hasStrongJawEffect,
+      });
+    }
+  }
 
   let baseDamageFormula = formatDamagePartFormula(effectiveBaseDie, flatDamageTotal);
   const damageParts: StrikeDamagePart[] = [];
@@ -3912,6 +4430,10 @@ function synthesizeWeaponLikeStrike(params: {
     }
   }
 
+  for (let i = 0; i < occultPainfulStareParts.length; i += 1) {
+    damageParts.push(occultPainfulStareParts[i]!);
+  }
+
   // 13. Critical Spec Evaluation (Keen + Improved Critical never double-stack; Keen requires P or S per CRB p. 469;
   // broken weapons clamp threat/mult to 20/x2 while preserving confirmBonus & onCritConditions per CRB p. 566!)
   const localCritRules: CriticalSpecRule[] = [...critSpecRules];
@@ -4010,15 +4532,20 @@ function synthesizeWeaponLikeStrike(params: {
   // Magus Arcane Pool stacks with permanent weapon enhancement up to +5 (`weaponTierEnh`) above.
   const externalMagicEnh = Math.min(externalEnhAttack, externalEnhDamage);
   const isExternallyMagical = externalMagicEnh >= 1;
-  // Monk Ki Pool unarmed DR bypass (CRB p. 59 / Unchained p. 16: magic L4, cold iron + silver L7, lawful L10, adamantine L16)
-  const monkKiLvl = Math.max(
-    Math.floor(actor.classes.monk ?? 0),
-    Math.floor(actor.classes.unchained_monk ?? 0),
-    Math.floor(actor.classes.monk_unchained ?? 0),
+  // Monk Ki Pool unarmed DR bypass:
+  // - Unchained Monk (PU p. 16): magic at L3, cold iron + silver at L7, lawful at L10, adamantine at L16.
+  // - Chained Monk (CRB p. 59): magic at L4, cold iron + silver at L7, lawful at L10, adamantine at L16.
+  const chainedMonkKiLvl = getNormalizedClassLevel(actor.classes, "monk");
+  const unchainedMonkKiLvl = getNormalizedClassLevel(actor.classes, "unchained_monk");
+  const monkKiLvl = Math.max(chainedMonkKiLvl, unchainedMonkKiLvl);
+  const kiMagicMinLvl = unchainedMonkKiLvl >= 3 ? 3 : 4;
+  const kiRemainingValue = Math.max(
+    actor.kiPoolRemaining ?? 0,
+    Number(strikeContext.values.get("pool:ki:remaining") ?? 0),
   );
-  const kiPoolActive = isUnarmed && monkKiLvl >= 4 && (
+  const kiPoolActive = isUnarmed && monkKiLvl >= kiMagicMinLvl && (
     hasAnyOption(flags.optionSet, ["self:feature:ki-pool-active", "self:mode:ki-pool", "ki-pool:active"])
-    || Number(strikeContext.values.get("pool:ki:remaining") ?? 0) >= 1
+    || kiRemainingValue >= 1
   );
   const kiExtraQualities: string[] = [];
   const kiExtraAlignments: string[] = [];
@@ -4030,7 +4557,7 @@ function synthesizeWeaponLikeStrike(params: {
   }
 
   // Inquisitor Smiting Judgment DR bypass (APG p. 39: magic L1, alignment L6, adamantine L10)
-  const inqSmitingLvl = Math.floor(actor.classes.inquisitor ?? 0);
+  const inqSmitingLvl = getNormalizedClassLevel(actor.classes, "inquisitor");
   const smitingActive = smitingDrBypassFromRules || hasAnyOption(flags.optionSet, ["self:mode:judgment:smiting"]);
   const smitingExtraQualities: string[] = [];
   const smitingExtraAlignments: string[] = [];
@@ -4135,7 +4662,7 @@ function synthesizeWeaponLikeStrike(params: {
 
   let splashSpec: SplashWeaponSpec | null = item.splashSpec;
   if (!splashSpec && item.isBomb) {
-    const alchLvl = Math.max(1, Math.floor(actor.classes.alchemist ?? actor.level));
+    const alchLvl = Math.max(1, getNormalizedClassLevel(actor.classes, "alchemist") || actor.level);
     const saveDc = 10 + Math.floor(alchLvl / 2) + actor.abilityMods.int;
     splashSpec = {
       splashDamage: Math.max(1, 1 + Math.max(0, flatDamageTotal)),
@@ -5244,19 +5771,30 @@ export function buildUnifiedStrikes(
   const isSoleNaturalAttack = naturalItems.length === 1 && totalNaturalCount === 1;
   const isSingleNaturalType = distinctNaturalTypes === 1 && totalNaturalCount > 1;
 
-  // Master Spec v2.5 L3.2 ([PF1-RAW]): Haste grants AT MOST 1 extra attack across the natural
-  // routine on ANY natural attack (primary OR secondary), preferring `hasteAttackItemId` if set.
-  // Under `mixedNaturalRoutine`, if an equipped weapon already received Haste, do NOT duplicate Haste onto natural attacks!
+  // Formal Proof Parity (`CombatRules.lean:77-80` & `z3_legality_prover.py:7450`):
+  // Haste grants AT MOST 1 extra attack across the natural routine on PRIMARY natural attacks ONLY
+  // (NEVER on secondary natural attacks!). Under `mixedNaturalRoutine`, all natural attacks are demoted
+  // to secondary and NEVER receive Haste.
   const explicitHasteItemPresent = Boolean(
-    effectiveFlags.hasteAttackItemId && naturalItems.some((e) => e.item.id === effectiveFlags.hasteAttackItemId),
+    effectiveFlags.hasteAttackItemId
+    && naturalItems.some(
+      (e) =>
+        e.item.id === effectiveFlags.hasteAttackItemId
+        && !effectiveFlags.mixedNaturalRoutine
+        && (e.item.naturalPrimary || isSoleNaturalAttack || isSingleNaturalType),
+    ),
   );
   let grantedNaturalHaste = effectiveFlags.mixedNaturalRoutine && weaponConsumedHaste;
 
   for (let i = 0; i < naturalItems.length; i += 1) {
     const entry = naturalItems[i]!;
-    const wantsHasteHere = explicitHasteItemPresent
-      ? entry.item.id === effectiveFlags.hasteAttackItemId
-      : !grantedNaturalHaste;
+    const entryIsSecondary = effectiveFlags.mixedNaturalRoutine
+      || (!entry.item.naturalPrimary && !isSoleNaturalAttack && !isSingleNaturalType);
+    const wantsHasteHere = !entryIsSecondary && (
+      explicitHasteItemPresent
+        ? entry.item.id === effectiveFlags.hasteAttackItemId
+        : !grantedNaturalHaste
+    );
     const grantHasteHere = wantsHasteHere && !grantedNaturalHaste;
     if (grantHasteHere && (effectiveFlags.haste || entry.item.isSpeedWeapon)) {
       grantedNaturalHaste = true;
@@ -5480,6 +6018,21 @@ export function buildCombinedFullAttackRoutine(
     }
     selectedStrikes = naturalStrikes;
   } else {
+    // CRB p. 57 / Paizo Flurry FAQ: Flurry of Blows cannot be combined with free mixed secondary natural attacks
+    // or TWF off-hand attacks (use Feral Combat Training to make a natural attack part of the Flurry itself).
+    const flurryRequested = Boolean(
+      routineRollOpts.flurryOfBlows
+      || (routineRollOpts.options && hasAnyOption(new Set(routineRollOpts.options), [
+        "self:mode:flurry-of-blows",
+        "self:ability:brawler-s-flurry",
+        "self:mode:brawler-s-flurry",
+        "attack:flurry-of-blows",
+        "flurry-of-blows",
+      ])),
+    );
+    if (flurryRequested) {
+      return null;
+    }
     const meleeWeapons = strikes.filter((s) => s.category === "melee" && s.sourceType === "weapon");
     const naturalStrikes = strikes.filter((s) => s.category === "natural");
     if (meleeWeapons.length === 0 || naturalStrikes.length === 0) {

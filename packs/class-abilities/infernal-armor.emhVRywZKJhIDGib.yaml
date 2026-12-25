@@ -1,0 +1,24 @@
+_id: emhVRywZKJhIDGib
+_key: '!items!emhVRywZKJhIDGib'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/spells/fire-arrows-2.jpg
+name: Infernal Armor
+system:
+  abilityType: su
+  associations:
+    classes:
+      - Iron Knight
+  description:
+    value: >-
+      <p>At 9th level, while wearing heavy plate armor, an iron knight
+      gains fire resistance 30, acid resistance 10, cold resistance 10,
+      and the ability to see perfectly in darkness of any kind, even
+      magical darkness.</p>
+  sources:
+    - id: PZO9226
+      pages: 277
+  subType: classFeat
+  tag: infernalArmor
+type: feat

@@ -93,6 +93,7 @@ system:
       <p>Alchemists can learn new types of bombs as discoveries (see the
       <em>Discovery</em> ability) as they level up. An alchemist’s bomb, like an
       extract, becomes inert if used or carried by anyone else.</p>
+  showInCombat: true
   sources:
     - id: PZO1115
       pages: '28'

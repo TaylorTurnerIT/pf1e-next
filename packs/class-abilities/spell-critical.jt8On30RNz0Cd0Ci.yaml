@@ -1,0 +1,36 @@
+_id: jt8On30RNz0Cd0Ci
+_key: '!items!jt8On30RNz0Cd0Ci'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/spells/beam-magenta-2.jpg
+name: Spell Critical
+system:
+  abilityType: su
+  actions:
+    np7aa6kjuFnZPp7e:
+      _id: np7aa6kjuFnZPp7e
+      activation:
+        type: swift
+        unchained:
+          type: action
+      name: Cast Swift Spell
+      range:
+        units: personal
+      sort: 0
+  associations:
+    classes:
+      - Eldritch Knight
+  description:
+    value: >-
+      <p>At 10th level, whenever an eldritch knight successfully confirms
+      a critical hit, he can cast a spell as a swift action. The spell
+      must include the target of the attack as one of its targets or in
+      its area of effect. Casting this spell does not provoke an attack of
+      opportunity.</p>
+  sources:
+    - id: PZO1110
+      pages: 385
+  subType: classFeat
+  tag: spellCritical
+type: feat

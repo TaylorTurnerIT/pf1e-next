@@ -1,0 +1,41 @@
+_id: UOaryGjvHueaXbQY
+_key: '!items!UOaryGjvHueaXbQY'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/skills/violet_04.jpg
+name: Impromptu Sneak Attack
+system:
+  abilityType: ex
+  actions:
+    PxTgdC2RKIED8k9O:
+      _id: PxTgdC2RKIED8k9O
+      activation:
+        type: free
+        unchained:
+          type: free
+      name: Use
+      range:
+        units: personal
+      sort: 0
+  associations:
+    classes:
+      - Arcane Trickster
+  description:
+    value: >-
+      <p>Beginning at 3rd level, once per day an arcane trickster can
+      declare one melee or ranged attack she makes to be a sneak attack
+      (the target can be no more than 30 feet distant if the impromptu
+      sneak attack is a ranged attack). The target of an impromptu sneak
+      attack loses any Dexterity bonus to AC, but only against that
+      attack. At 7th level, an arcane trickster can use this ability twice
+      per day.</p>
+  sources:
+    - id: PZO1110
+      pages: 376
+  subType: classFeat
+  tag: impromptuSneakAttack
+  uses:
+    maxFormula: '1 + if(gte(@class.unlevel, 7), 1)'
+    per: day
+type: feat

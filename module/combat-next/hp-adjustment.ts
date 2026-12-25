@@ -43,6 +43,24 @@ export const HP_ADJUST_DAMAGE_TYPES = Object.freeze([
   { value: "negative", label: "Negative" },
 ] as const);
 
+export type TempHpDrainPriority = "rage_first" | "eidolon" | "standard";
+
+export interface TempHpSourceEntry {
+  readonly sourceTag: string;
+  readonly amount: number;
+  readonly priority?: TempHpDrainPriority;
+}
+
+export interface TempHpDrainResult {
+  readonly totalBefore: number;
+  readonly totalAfter: number;
+  readonly totalConsumed: number;
+  readonly remainingSources: Readonly<Record<string, number>>;
+  readonly consumedBySource: Readonly<Record<string, number>>;
+  readonly eidolonTempHpDepleted: boolean;
+  readonly synthesistBanished: boolean;
+}
+
 export interface HpAdjustmentActorSnapshot {
   readonly actorId?: string;
   readonly name: string;
@@ -53,7 +71,17 @@ export interface HpAdjustmentActorSnapshot {
   readonly hpTemp: number;
   /** Optional active Temp HP breakdown by source tag (CRB pp. 190, 208: same source replaces with max; distinct sources stack). */
   readonly tempHpSources?: Readonly<Record<string, number>>;
+  /** Optional explicit drain priority per source tag (`rage_first` -> `eidolon` -> `standard`). */
+  readonly tempHpSourcePriorities?: Readonly<Record<string, TempHpDrainPriority>>;
+  /** Optional ordered Temp HP entries with explicit per-source priority. */
+  readonly tempHpEntries?: readonly TempHpSourceEntry[];
   readonly hpNonlethal: number;
+  /** Kineticist active burn points (OA p. 10: `burnPoints * characterLevel` nonlethal is unhealable until 8h rest). */
+  readonly burnPoints?: number;
+  /** Character level used with `burnPoints` to derive unhealable Burn nonlethal floor. */
+  readonly characterLevel?: number;
+  /** Explicit unhealable nonlethal floor (e.g. Kineticist Burn `burnPoints * characterLevel`). */
+  readonly burnNonlethalFloor?: number;
   readonly isBleeding?: boolean;
   readonly bleedAmount?: number;
   readonly dualHeal?: boolean;
@@ -81,6 +109,8 @@ export interface HpAdjustmentInput {
   readonly dualHeal?: boolean;
   /** Optional source tag for Temp HP stacking (same source takes max; distinct source stacks). */
   readonly sourceTag?: string;
+  /** Optional drain priority for an incoming Temp HP source (`rage_first` | `eidolon` | `standard`). */
+  readonly tempHpPriority?: TempHpDrainPriority;
   /** Explicit Temp HP stacking mode when `tempHpSources` is not tracked. */
   readonly tempHpStacking?: "same-source-replace" | "different-source-stack";
   readonly reason?: string;
@@ -104,6 +134,14 @@ export interface HpAdjustmentPreview {
   readonly before: HpStateValues;
   readonly after: HpStateValues;
   readonly tempConsumed: number;
+  /** Optional updated Temp HP breakdown by source tag after damage/temp-hp adjustment. */
+  readonly tempHpSourcesAfter?: Readonly<Record<string, number>>;
+  /** Optional Temp HP amount consumed per source tag according to `rage_first` -> `eidolon` -> `standard`. */
+  readonly tempConsumedBySource?: Readonly<Record<string, number>>;
+  /** True when a Synthesist Eidolon Temp HP source dropped from `> 0` to `0`, banishing the fused eidolon (UM p. 80). */
+  readonly synthesistBanished?: boolean;
+  /** Effective Kineticist unhealable Burn nonlethal floor respected during healing. */
+  readonly burnNonlethalFloor?: number;
   readonly nonlethalOverflowLethal: number;
   readonly nonlethalTransition: NonlethalThresholdEvaluation;
   readonly bleedCleared: boolean;
@@ -127,6 +165,159 @@ function toSafeInt(val: number | undefined, fallback = 0): number {
   return typeof val === "number" && Number.isFinite(val) ? Math.trunc(val) : fallback;
 }
 
+const TEMP_HP_PRIORITY_ORDER: Readonly<Record<TempHpDrainPriority, number>> = Object.freeze({
+  rage_first: 0,
+  eidolon: 1,
+  standard: 2,
+});
+
+/**
+ * Classifies a Temp HP source tag into its PF1e RAW drain priority tier:
+ * - `rage_first` (PU p. 10: Unchained Rage Temp HP drains first before False Life / Aid).
+ * - `eidolon` (UM p. 80: Synthesist Eidolon Temp HP shell; hitting 0 banishes the eidolon).
+ * - `standard` (spells & general sources like False Life / Aid / Vampiric Touch).
+ */
+export function classifyTempHpDrainPriority(
+  sourceTag: string,
+  explicitPriorities?: Readonly<Record<string, TempHpDrainPriority>>,
+): TempHpDrainPriority {
+  const norm = String(sourceTag ?? "").trim().toLowerCase();
+  if (explicitPriorities) {
+    for (const [k, p] of Object.entries(explicitPriorities)) {
+      if (k.trim().toLowerCase() === norm) return p;
+    }
+  }
+  if (norm.includes("rage")) return "rage_first";
+  if (norm.includes("eidolon") || norm.includes("synthesist")) return "eidolon";
+  return "standard";
+}
+
+/**
+ * Drains tracked Temp HP sources in deterministic PF1e priority order (`rage_first` -> `eidolon` -> `standard`),
+ * preserving remaining non-rage sources (`False Life` / `Aid`) and flagging Synthesist banishment when
+ * an `eidolon` pool drops from `> 0` to `0` (UM p. 80).
+ */
+export function drainTempHpByPriority(
+  sources: Readonly<Record<string, number>> | readonly TempHpSourceEntry[],
+  damageAmount: number,
+  explicitPriorities?: Readonly<Record<string, TempHpDrainPriority>>,
+): TempHpDrainResult {
+  const entries: Array<{ key: string; amount: number; priority: TempHpDrainPriority; index: number }> = [];
+  if (Array.isArray(sources)) {
+    sources.forEach((entry, idx) => {
+      const amt = Math.max(0, toSafeInt(entry.amount, 0));
+      if (amt <= 0) return;
+      const key = String(entry.sourceTag ?? `source-${idx}`).trim() || `source-${idx}`;
+      entries.push({
+        key,
+        amount: amt,
+        priority: entry.priority ?? classifyTempHpDrainPriority(key, explicitPriorities),
+        index: idx,
+      });
+    });
+  } else {
+    Object.entries(sources).forEach(([key, rawAmt], idx) => {
+      const amt = Math.max(0, toSafeInt(rawAmt, 0));
+      if (amt <= 0) return;
+      entries.push({
+        key,
+        amount: amt,
+        priority: classifyTempHpDrainPriority(key, explicitPriorities),
+        index: idx,
+      });
+    });
+  }
+
+  const totalBefore = entries.reduce((s, e) => s + e.amount, 0);
+  let remainingDamage = Math.max(0, Math.floor(Number(damageAmount) || 0));
+  const sorted = [...entries].sort((a, b) => {
+    const pDiff = TEMP_HP_PRIORITY_ORDER[a.priority] - TEMP_HP_PRIORITY_ORDER[b.priority];
+    return pDiff !== 0 ? pDiff : a.index - b.index;
+  });
+
+  const remainingSources: Record<string, number> = {};
+  const consumedBySource: Record<string, number> = {};
+  let totalConsumed = 0;
+  let hadEidolonTempHp = false;
+  let remainingEidolonTempHp = 0;
+
+  for (const item of sorted) {
+    if (item.priority === "eidolon" && item.amount > 0) {
+      hadEidolonTempHp = true;
+    }
+    const spent = Math.min(item.amount, remainingDamage);
+    const left = item.amount - spent;
+    remainingDamage -= spent;
+    totalConsumed += spent;
+    if (spent > 0) {
+      consumedBySource[item.key] = (consumedBySource[item.key] ?? 0) + spent;
+    }
+    if (left > 0) {
+      remainingSources[item.key] = (remainingSources[item.key] ?? 0) + left;
+      if (item.priority === "eidolon") {
+        remainingEidolonTempHp += left;
+      }
+    }
+  }
+
+  const totalAfter = Math.max(0, totalBefore - totalConsumed);
+  const eidolonTempHpDepleted = hadEidolonTempHp && remainingEidolonTempHp === 0;
+
+  return Object.freeze({
+    totalBefore,
+    totalAfter,
+    totalConsumed,
+    remainingSources: Object.freeze(remainingSources),
+    consumedBySource: Object.freeze(consumedBySource),
+    eidolonTempHpDepleted,
+    synthesistBanished: eidolonTempHpDepleted,
+  });
+}
+
+function resolveSnapshotBurnFloor(snapshot: HpAdjustmentActorSnapshot): number {
+  const explicit = typeof snapshot.burnNonlethalFloor === "number" && Number.isFinite(snapshot.burnNonlethalFloor)
+    ? Math.max(0, Math.floor(snapshot.burnNonlethalFloor))
+    : 0;
+  const computed = typeof snapshot.burnPoints === "number" && Number.isFinite(snapshot.burnPoints) && snapshot.burnPoints > 0
+    ? Math.max(0, Math.floor(snapshot.burnPoints)) * Math.max(1, Math.floor(Number(snapshot.characterLevel ?? 1) || 1))
+    : 0;
+  return Math.max(explicit, computed);
+}
+
+function resolveSnapshotTempEntries(snapshot: HpAdjustmentActorSnapshot): {
+  readonly hasTrackedSources: boolean;
+  readonly sourcesMap: Record<string, number>;
+  readonly prioritiesMap: Record<string, TempHpDrainPriority>;
+  readonly trackedSum: number;
+} {
+  const sourcesMap: Record<string, number> = {};
+  const prioritiesMap: Record<string, TempHpDrainPriority> = {
+    ...(snapshot.tempHpSourcePriorities ?? {}),
+  };
+  let hasTrackedSources = false;
+
+  if (snapshot.tempHpEntries && snapshot.tempHpEntries.length > 0) {
+    hasTrackedSources = true;
+    for (const entry of snapshot.tempHpEntries) {
+      const amt = Math.max(0, toSafeInt(entry.amount, 0));
+      if (amt <= 0) continue;
+      const key = String(entry.sourceTag ?? "").trim();
+      if (!key) continue;
+      sourcesMap[key] = amt;
+      if (entry.priority) prioritiesMap[key] = entry.priority;
+    }
+  } else if (snapshot.tempHpSources) {
+    hasTrackedSources = true;
+    for (const [key, val] of Object.entries(snapshot.tempHpSources)) {
+      const amt = Math.max(0, toSafeInt(val, 0));
+      if (amt > 0) sourcesMap[key] = amt;
+    }
+  }
+
+  const trackedSum = Object.values(sourcesMap).reduce((s, v) => s + v, 0);
+  return { hasTrackedSources, sourcesMap, prioritiesMap, trackedSum };
+}
+
 /**
  * Computes a deterministic, non-mutating before/after preview for a tracked manual HP adjustment.
  */
@@ -137,8 +328,13 @@ export function previewTrackedHpAdjustment(
   const mode: HpAdjustmentMode = input.mode;
   const curHp = toSafeInt(snapshot.hpCurrent, 0);
   const maxHp = Math.max(0, toSafeInt(snapshot.hpMax, curHp));
-  const curTemp = Math.max(0, toSafeInt(snapshot.hpTemp, 0));
+  const trackedTemp = resolveSnapshotTempEntries(snapshot);
+  const rawHpTemp = Math.max(0, toSafeInt(snapshot.hpTemp, 0));
+  const curTemp = trackedTemp.trackedSum > 0 && rawHpTemp === 0
+    ? trackedTemp.trackedSum
+    : rawHpTemp;
   const curNonlethal = Math.max(0, toSafeInt(snapshot.hpNonlethal, 0));
+  const burnNonlethalFloor = resolveSnapshotBurnFloor(snapshot);
   const before: HpStateValues = Object.freeze({
     hp: curHp,
     max: maxHp,
@@ -161,8 +357,9 @@ export function previewTrackedHpAdjustment(
       before,
       after: before,
       tempConsumed: 0,
+      burnNonlethalFloor,
       nonlethalOverflowLethal: 0,
-      nonlethalTransition: evaluateNonlethalThresholds(curHp + curTemp, curNonlethal),
+      nonlethalTransition: evaluateNonlethalThresholds(curHp, curNonlethal, curTemp),
       bleedCleared: false,
       tempHpReplaced: false,
       damageType,
@@ -208,8 +405,25 @@ export function previewTrackedHpAdjustment(
       }
     }
 
-    const tempConsumed = healedAmount > 0 ? 0 : Math.min(curTemp, effectiveAmount);
-    const afterTemp = curTemp - tempConsumed;
+    let tempConsumed = healedAmount > 0 ? 0 : Math.min(curTemp, effectiveAmount);
+    let afterTemp = curTemp - tempConsumed;
+    let tempHpSourcesAfter: Readonly<Record<string, number>> | undefined;
+    let tempConsumedBySource: Readonly<Record<string, number>> | undefined;
+    let synthesistBanished = false;
+
+    if (healedAmount === 0 && trackedTemp.hasTrackedSources && trackedTemp.trackedSum > 0) {
+      const drain = drainTempHpByPriority(
+        trackedTemp.sourcesMap,
+        effectiveAmount,
+        trackedTemp.prioritiesMap,
+      );
+      tempConsumed = drain.totalConsumed;
+      afterTemp = Math.max(0, curTemp - tempConsumed);
+      tempHpSourcesAfter = drain.remainingSources;
+      tempConsumedBySource = drain.consumedBySource;
+      synthesistBanished = drain.synthesistBanished;
+    }
+
     const afterHp = healedAmount > 0
       ? Math.min(maxHp, curHp + healedAmount)
       : curHp - (effectiveAmount - tempConsumed);
@@ -231,8 +445,11 @@ export function previewTrackedHpAdjustment(
       before,
       after,
       tempConsumed,
+      ...(tempHpSourcesAfter !== undefined ? { tempHpSourcesAfter, tempConsumedBySource } : {}),
+      synthesistBanished,
+      burnNonlethalFloor,
       nonlethalOverflowLethal: 0,
-      nonlethalTransition: evaluateNonlethalThresholds(afterHp + afterTemp, curNonlethal),
+      nonlethalTransition: evaluateNonlethalThresholds(afterHp, curNonlethal, afterTemp),
       bleedCleared: false,
       tempHpReplaced: false,
       ...(healedAmount > 0 ? { healedAmount, healedUndead } : {}),
@@ -246,7 +463,11 @@ export function previewTrackedHpAdjustment(
     const isMagical = input.isMagicalHealing !== false;
     const afterHp = Math.min(maxHp, curHp + rawAmount);
     const effectiveHeal = Math.max(0, afterHp - curHp);
-    const afterNonlethal = dualHeal ? Math.max(0, curNonlethal - rawAmount) : curNonlethal;
+    // OA p. 10: Kineticist Burn nonlethal (`burnPoints * characterLevel`) cannot be healed until 8h rest.
+    const unhealableFloor = Math.min(curNonlethal, burnNonlethalFloor);
+    const afterNonlethal = dualHeal
+      ? Math.max(unhealableFloor, curNonlethal - rawAmount)
+      : curNonlethal;
     const bleedCleared = isMagical && hasBleed;
 
     const after: HpStateValues = Object.freeze({
@@ -267,8 +488,9 @@ export function previewTrackedHpAdjustment(
       before,
       after,
       tempConsumed: 0,
+      burnNonlethalFloor,
       nonlethalOverflowLethal: 0,
-      nonlethalTransition: evaluateNonlethalThresholds(afterHp + curTemp, afterNonlethal),
+      nonlethalTransition: evaluateNonlethalThresholds(afterHp, afterNonlethal, curTemp),
       bleedCleared,
       tempHpReplaced: false,
       damageType: "healing",
@@ -303,8 +525,25 @@ export function previewTrackedHpAdjustment(
     const nonlethalRoom = Math.max(0, maxHp - curNonlethal);
     const appliedNonlethal = healedAmount > 0 ? 0 : Math.min(nonlethalRoom, effectiveAmount);
     const overflowLethal = healedAmount > 0 ? 0 : Math.max(0, effectiveAmount - appliedNonlethal);
-    const tempConsumed = Math.min(curTemp, overflowLethal);
-    const afterTemp = curTemp - tempConsumed;
+    let tempConsumed = Math.min(curTemp, overflowLethal);
+    let afterTemp = curTemp - tempConsumed;
+    let tempHpSourcesAfter: Readonly<Record<string, number>> | undefined;
+    let tempConsumedBySource: Readonly<Record<string, number>> | undefined;
+    let synthesistBanished = false;
+
+    if (overflowLethal > 0 && trackedTemp.hasTrackedSources && trackedTemp.trackedSum > 0) {
+      const drain = drainTempHpByPriority(
+        trackedTemp.sourcesMap,
+        overflowLethal,
+        trackedTemp.prioritiesMap,
+      );
+      tempConsumed = drain.totalConsumed;
+      afterTemp = Math.max(0, curTemp - tempConsumed);
+      tempHpSourcesAfter = drain.remainingSources;
+      tempConsumedBySource = drain.consumedBySource;
+      synthesistBanished = drain.synthesistBanished;
+    }
+
     const afterHp = healedAmount > 0
       ? Math.min(maxHp, curHp + healedAmount)
       : curHp - (overflowLethal - tempConsumed);
@@ -328,8 +567,11 @@ export function previewTrackedHpAdjustment(
       before,
       after,
       tempConsumed,
+      ...(tempHpSourcesAfter !== undefined ? { tempHpSourcesAfter, tempConsumedBySource } : {}),
+      synthesistBanished,
+      burnNonlethalFloor,
       nonlethalOverflowLethal: overflowLethal,
-      nonlethalTransition: evaluateNonlethalThresholds(afterHp + afterTemp, afterNonlethal),
+      nonlethalTransition: evaluateNonlethalThresholds(afterHp, afterNonlethal, afterTemp),
       bleedCleared: false,
       tempHpReplaced: false,
       ...(healedAmount > 0 ? { healedAmount, healedUndead } : {}),
@@ -341,32 +583,57 @@ export function previewTrackedHpAdjustment(
   // mode === "temp-hp" (CRB pp. 190, 208: same source takes max; distinct sources stack)
   let afterTemp: number;
   let tempHpReplaced: boolean;
+  let tempHpSourcesAfter: Readonly<Record<string, number>> | undefined;
   const normalizedTag = typeof input.sourceTag === "string" ? input.sourceTag.trim().toLowerCase() : "";
-  if (input.tempHpStacking === "different-source-stack") {
+
+  if (input.tempHpStacking === "same-source-replace") {
+    afterTemp = Math.max(curTemp, rawAmount);
+    tempHpReplaced = rawAmount > curTemp;
+  } else if (input.tempHpStacking === "different-source-stack") {
     afterTemp = curTemp + rawAmount;
     tempHpReplaced = rawAmount > 0;
-  } else if (normalizedTag && snapshot.tempHpSources) {
+    if (trackedTemp.hasTrackedSources || normalizedTag) {
+      const nextMap: Record<string, number> = { ...trackedTemp.sourcesMap };
+      if (!trackedTemp.hasTrackedSources && curTemp > 0) {
+        nextMap.existing = curTemp;
+      }
+      const key = input.sourceTag?.trim() || "incoming";
+      nextMap[key] = (nextMap[key] ?? 0) + rawAmount;
+      tempHpSourcesAfter = Object.freeze(nextMap);
+    }
+  } else if (normalizedTag) {
+    const nextMap: Record<string, number> = { ...trackedTemp.sourcesMap };
+    if (!trackedTemp.hasTrackedSources && curTemp > 0) {
+      nextMap.existing = curTemp;
+    }
+    let matchedKey: string | undefined;
     let existingForTag: number | undefined;
-    for (const [k, v] of Object.entries(snapshot.tempHpSources)) {
+    for (const [k, v] of Object.entries(nextMap)) {
       if (k.trim().toLowerCase() === normalizedTag) {
+        matchedKey = k;
         existingForTag = Math.max(0, toSafeInt(v, 0));
         break;
       }
     }
-    if (existingForTag !== undefined) {
-      // Same source: keep higher value (CRB p. 208, e.g., False Life + False Life)
-      const delta = Math.max(0, rawAmount - existingForTag);
+    if (existingForTag !== undefined && matchedKey !== undefined) {
+      // Same source: keep higher value (CRB p. 208, e.g. False Life + False Life)
+      const best = Math.max(existingForTag, rawAmount);
+      const delta = Math.max(0, best - existingForTag);
+      nextMap[matchedKey] = best;
       afterTemp = curTemp + delta;
       tempHpReplaced = delta > 0;
     } else {
-      // Distinct source: stacks cleanly (e.g., Aid + False Life)
+      // Distinct source: stacks cleanly (CRB p. 208, e.g. Aid + False Life + Unchained Rage)
+      nextMap[input.sourceTag!.trim()] = rawAmount;
       afterTemp = curTemp + rawAmount;
       tempHpReplaced = rawAmount > 0;
     }
+    tempHpSourcesAfter = Object.freeze(nextMap);
   } else {
     afterTemp = Math.max(curTemp, rawAmount);
     tempHpReplaced = rawAmount > curTemp;
   }
+
   const after: HpStateValues = Object.freeze({
     hp: curHp,
     max: maxHp,
@@ -385,8 +652,11 @@ export function previewTrackedHpAdjustment(
     before,
     after,
     tempConsumed: 0,
+    ...(tempHpSourcesAfter !== undefined ? { tempHpSourcesAfter } : {}),
+    synthesistBanished: false,
+    burnNonlethalFloor,
     nonlethalOverflowLethal: 0,
-    nonlethalTransition: evaluateNonlethalThresholds(curHp + afterTemp, curNonlethal),
+    nonlethalTransition: evaluateNonlethalThresholds(curHp, curNonlethal, afterTemp),
     bleedCleared: false,
     tempHpReplaced,
     damageType: "temp-hp",

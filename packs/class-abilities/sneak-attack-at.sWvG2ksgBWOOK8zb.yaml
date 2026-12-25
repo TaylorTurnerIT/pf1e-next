@@ -1,0 +1,25 @@
+_id: sWvG2ksgBWOOK8zb
+_key: '!items!sWvG2ksgBWOOK8zb'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/items/weapons/dagger.png
+name: Sneak Attack (AT)
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Arcane Trickster
+  description:
+    value: >-
+      <p>At 2nd level, and every 2 arcane trickster levels thereafter, the
+      arcane trickster deals an extra 1d6 points of precision damage when
+      flanking a target or when the target is denied its Dexterity bonus
+      to AC. This damage stacks with sneak attack damage from other
+      sources.</p>
+  sources:
+    - id: PZO1110
+      pages: 376
+  subType: classFeat
+  tag: sneakAttackAt
+type: feat

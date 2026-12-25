@@ -1,0 +1,26 @@
+_id: l0fOhTxi2Rme5T7Z
+_key: '!items!l0fOhTxi2Rme5T7Z'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/skills/green_03.jpg
+name: Favored Terrain (HW)
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Horizon Walker
+  description:
+    value: >-
+      <p>At 1st level, a horizon walker selects a favored terrain from the
+      ranger favored terrain table and gains a +2 bonus on initiative
+      checks and Knowledge (geography), Perception, Stealth, and Survival
+      checks while in that terrain. At 2nd, 4th, 5th, 7th, and 8th level,
+      he selects an additional favored terrain and increases the bonus in
+      one favored terrain by +2.</p>
+  sources:
+    - id: PZO1115
+      pages: 265
+  subType: classFeat
+  tag: favoredTerrainHw
+type: feat

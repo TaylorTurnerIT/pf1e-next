@@ -620,7 +620,11 @@ export interface PolymorphFilteredModifiers {
   readonly activeEntries: readonly BonusLedgerEntry[];
   readonly suppressedEntries: readonly {
     readonly entry: BonusLedgerEntry;
-    readonly reason: "melded-physical-armor" | "suppressed-item" | "suppressed-size-spell";
+    readonly reason:
+      | "melded-physical-armor"
+      | "replaced-racial-natural-armor"
+      | "suppressed-item"
+      | "suppressed-size-spell";
   }[];
 }
 
@@ -668,7 +672,11 @@ export function filterBonusEntriesForPolymorph(
   const activeEntries: BonusLedgerEntry[] = [];
   const suppressedEntries: Array<{
     readonly entry: BonusLedgerEntry;
-    readonly reason: "melded-physical-armor" | "suppressed-item" | "suppressed-size-spell";
+    readonly reason:
+      | "melded-physical-armor"
+      | "replaced-racial-natural-armor"
+      | "suppressed-item"
+      | "suppressed-size-spell";
   }> = [];
 
   const meldsGear = polyState.activeForm.meldGearPolicy === "meld-all-non-constant";
@@ -706,6 +714,35 @@ export function filterBonusEntriesForPolymorph(
       !SPELL_ARMOR_TOKENS.some((tok) => srcLower.includes(tok))
     ) {
       suppressedEntries.push({ entry, reason: "melded-physical-armor" });
+      continue;
+    }
+
+    // CRB p. 212: Polymorph replaces base racial natural armor with the new form's natural armor,
+    // even when the new form has +0 natural armor (e.g. Cave Druid Ooze Form).
+    // Enhancement bonuses to natural armor (`naturalArmorEnhancement` like Amulet of Natural Armor /
+    // Barkskin) and the polymorph form's own natural armor bonus remain active.
+    const isPolymorphFormNaturalArmor =
+      srcLower.includes("polymorph")
+      || srcLower.includes("wild-shape")
+      || srcLower.includes("wild_shape")
+      || srcLower.includes("wild shape")
+      || srcLower.includes("form_natural_armor")
+      || srcLower.includes("form-natural-armor")
+      || srcLower.includes("form:")
+      || srcLower.includes("beast-shape")
+      || srcLower.includes("beast_shape")
+      || srcLower.includes("elemental-body")
+      || srcLower.includes("plant-shape")
+      || srcLower.includes("ooze-form")
+      || srcLower.includes("dragon-form")
+      || srcLower.includes("form-of-the-dragon");
+    if (
+      (normTarget === "ac" || normTarget === "flatFooted" || normTarget === "ac-normal" || normTarget === "ac-ff") &&
+      normType === "naturalArmor" &&
+      entry.value > 0 &&
+      !isPolymorphFormNaturalArmor
+    ) {
+      suppressedEntries.push({ entry, reason: "replaced-racial-natural-armor" });
       continue;
     }
 

@@ -1,0 +1,61 @@
+_id: pwp6SiRU8fuwFDlr
+_key: '!items!pwp6SiRU8fuwFDlr'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789624815000
+img: systems/pf1-next/icons/items/weapons/rapier.png
+name: Duelist
+system:
+  bab: high
+  classSkills:
+    - acrobatics
+    - bluff
+    - escapeArtist
+    - perception
+    - perform
+    - senseMotive
+  description:
+    summary: >-
+      The duelist is a swift, intelligent swashbuckler relying on Canny
+      Defense, Precise Strike, and Parry.
+    value: >-
+      <p>Unencumbered by heavy armor or shields, the duelist turns agility
+      and intellect into impenetrable defense and surgical piercing
+      strikes. Duelists gain canny defense, precise strike, improved
+      reaction, parry, enhanced mobility, riposte, and elaborate
+      defense.</p>
+  hd: 10
+  level: 1
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1-next.class-abilities.Item.pfDyCIrkgu01QUBl
+      - level: 1
+        uuid: Compendium.pf1-next.class-abilities.Item.slkhahdUVIOO2T69
+      - level: 2
+        uuid: Compendium.pf1-next.class-abilities.Item.aEHy8xQ3embz6YTc
+      - level: 2
+        uuid: Compendium.pf1-next.class-abilities.Item.n76xySnThiCe1Bx3
+      - level: 3
+        uuid: Compendium.pf1-next.class-abilities.Item.bf0IpkTRQLLAUuoK
+      - level: 5
+        uuid: Compendium.pf1-next.class-abilities.Item.duNhQQIdQ32QiAWU
+      - level: 7
+        uuid: Compendium.pf1-next.class-abilities.Item.dMbujkLYK3vWC4pB
+  savingThrows:
+    fort:
+      value: low
+    ref:
+      value: high
+    will:
+      value: low
+  skillsPerLevel: 4
+  sources:
+    - id: PZO1110
+      pages: 382-384
+  subType: prestige
+  tag: duelist
+  weaponProf:
+    - simple
+    - martial
+type: class

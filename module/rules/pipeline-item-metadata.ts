@@ -15,6 +15,7 @@
  */
 
 import type { PF1RuleElementSource } from "../engine/types";
+import { getCompiledClassAbilityRules } from "./compiled-index";
 import type { ActorEquipmentArmorInput, ActorItemInput } from "./pipeline";
 
 const KNOWN_SIZE_SPELL_PATTERN =
@@ -688,13 +689,66 @@ export interface FoundryLikeActorContext {
 }
 
 /**
- * Merges `item.flags["pf1-next"].rules` and `item.system.rules`, deduplicating by `rule.id`
- * with `flags["pf1-next"].rules` taking precedence (mirroring `roll-options-dock.ts:635`).
+ * Resolves the canonical compendium source UUID for an item if present.
+ */
+function resolveItemCompendiumSource(item: FoundryLikeItem): string {
+  return (
+    (typeof item._stats?.compendiumSource === "string" && item._stats.compendiumSource.trim())
+    || (typeof item.flags?.["pf1-next"]?.grantSourceUuid === "string" && item.flags["pf1-next"].grantSourceUuid.trim())
+    || (typeof item.flags?.["pf1-next"]?.sourceUuid === "string" && item.flags["pf1-next"].sourceUuid.trim())
+    || (typeof item.flags?.core?.sourceId === "string" && item.flags.core.sourceId.trim())
+    || ""
+  );
+}
+
+/**
+ * Looks up compiled class-ability Rule Elements from the default CompiledRuleIndex,
+ * keyed strictly by canonical `sourceUuid` or item ID (never fuzzy name matching),
+ * for class-ability items.
+ */
+function resolveCompiledClassAbilityRulesForItem(item: FoundryLikeItem): readonly PF1RuleElementSource[] {
+  const compendiumSource = resolveItemCompendiumSource(item);
+  const subType = String(item.system?.subType ?? "").trim().toLowerCase();
+  const isClassAbilityCandidate =
+    compendiumSource.includes(".class-abilities.")
+    || (item.type === "feat" && (subType === "classfeat" || subType === "classfeature"));
+
+  if (!isClassAbilityCandidate) return [];
+
+  if (compendiumSource) {
+    const byUuid = getCompiledClassAbilityRules(compendiumSource);
+    if (byUuid.length > 0) return byUuid;
+  }
+
+  const itemId = String(item.id ?? item._id ?? "").trim();
+  if (itemId) {
+    const byId = getCompiledClassAbilityRules(itemId);
+    if (byId.length > 0) return byId;
+  }
+
+  return [];
+}
+
+/**
+ * Merges `item.flags["pf1-next"].rules`, `item.system.rules`, and compiled class-ability
+ * overlays (`getCompiledClassAbilityRules`), deduplicating by `rule.id` with explicit
+ * `flags["pf1-next"].rules` taking precedence (mirroring `roll-options-dock.ts:635`).
  */
 export function mergeDeduplicatedItemRules(item: FoundryLikeItem): readonly PF1RuleElementSource[] {
-  const flagRules = Array.isArray(item.flags?.["pf1-next"]?.rules) ? item.flags["pf1-next"].rules : [];
+  const hasExplicitFlagRules = Array.isArray(item.flags?.["pf1-next"]?.rules);
+  const flagRules = hasExplicitFlagRules ? item.flags!["pf1-next"]!.rules! : [];
   const sysRules = Array.isArray(item.system?.rules) ? item.system.rules : [];
 
+  // Explicit `flags["pf1-next"].rules` always takes precedence over compiled class-ability overlays
+  // so hand-authored overrides never double-apply alongside compiled rules.
+  const compiledClassAbilityRules =
+    flagRules.length === 0 && sysRules.length === 0
+      ? resolveCompiledClassAbilityRulesForItem(item)
+      : [];
+
+  if (flagRules.length === 0 && sysRules.length === 0) {
+    return compiledClassAbilityRules;
+  }
   if (flagRules.length === 0) return sysRules;
   if (sysRules.length === 0) return flagRules;
 
@@ -1057,6 +1111,7 @@ export function extractPipelineItemMetadata(
             : Boolean(item.isBroken),
       hasWildEnchant,
       equipped: true,
+      isNonMetal,
     };
   }
 

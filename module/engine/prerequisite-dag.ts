@@ -11,6 +11,9 @@
  */
 
 import type { AbilityKey, ArchetypeReplaceRule, RulesetVariant } from "./types";
+import { normalizeClassTag } from "./class-tags";
+
+export { normalizeClassTag };
 
 export const PF1_ALIGNMENTS = [
   "LG",
@@ -742,15 +745,6 @@ export function normalizeFeatId(raw: string): string {
   if (snake === "armor_proficiency_medium") return "feat:medium_armor_proficiency";
   if (snake === "armor_proficiency_heavy") return "feat:heavy_armor_proficiency";
   return `feat:${snake}`;
-}
-
-/**
- * Normalizes a class name or ID into canonical snake_case tag (e.g. `"class:Unchained Monk"` -> `"unchained_monk"`).
- */
-export function normalizeClassTag(raw: string): string {
-  const lower = raw.trim().toLowerCase();
-  const stripped = lower.startsWith("class:") ? lower.slice(6) : lower;
-  return stripped.replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
 }
 
 /**
@@ -1566,7 +1560,8 @@ export const BASE_CLASS_FEATURE_UNLOCKS: Readonly<Record<string, readonly BaseCl
  */
 const CLASS_FEATURE_EQUIVALENCE_ALIASES: Readonly<Record<string, readonly string[]>> = Object.freeze({
   brawlers_flurry: ["flurry_of_blows"],
-  raging_song: ["bardic_performance", "rage"],
+  // ACG p. 49: Skald Raging Song counts as Bardic Performance, NOT Barbarian Rage.
+  raging_song: ["bardic_performance"],
   bloodrage: ["rage"],
   panache: ["grit"],
   grit: ["panache"],
@@ -2164,6 +2159,11 @@ export interface ActorPrerequisiteState {
   readonly rangerHuntersBondChoice?: "animal_companion" | "companions";
   /** Optional explicit channel polarity for Neutral Cleric/Warpriest. */
   readonly channelEnergyPolarity?: "positive" | "negative";
+  /**
+   * Optional feat slot kind (e.g., `"general"`, `"combat"`, `"warpriest_bonus"`).
+   * Warpriest Fighter-level equivalence (ACG p. 60) applies strictly inside `"warpriest_bonus"` slots.
+   */
+  readonly featSlotKind?: string;
 }
 
 export interface PrerequisiteCheckResult {
@@ -2177,20 +2177,63 @@ export interface PrerequisiteCheckResult {
 }
 
 /**
+ * Official PF1e mutually exclusive class groups (UC p. 13, PU p. 8):
+ * a character cannot take levels in two classes from the same group.
+ */
+export const CLASS_MUTUAL_EXCLUSION_GROUPS: readonly (readonly string[])[] = Object.freeze([
+  Object.freeze(["rogue", "unchained_rogue", "ninja"]),
+  Object.freeze(["barbarian", "unchained_barbarian"]),
+  Object.freeze(["monk", "unchained_monk"]),
+  Object.freeze(["summoner", "unchained_summoner"]),
+]);
+
+export interface ClassMutualExclusionConflict {
+  readonly group: readonly string[];
+  readonly presentClasses: readonly string[];
+  readonly message: string;
+}
+
+/**
+ * Detects mutually exclusive class multiclass violations (Rogue/Unchained Rogue/Ninja,
+ * Barbarian/Unchained Barbarian, Monk/Unchained Monk, Summoner/Unchained Summoner).
+ */
+export function checkClassMutualExclusions(
+  classLevels: Readonly<Record<string, number>>,
+): readonly ClassMutualExclusionConflict[] {
+  const active = new Set<string>();
+  for (const [rawCls, lvl] of Object.entries(classLevels)) {
+    if (lvl > 0) active.add(normalizeClassTag(rawCls));
+  }
+  const conflicts: ClassMutualExclusionConflict[] = [];
+  for (const group of CLASS_MUTUAL_EXCLUSION_GROUPS) {
+    const present = group.filter((c) => active.has(c));
+    if (present.length > 1) {
+      conflicts.push({
+        group,
+        presentClasses: present,
+        message: `Mutually exclusive classes cannot be combined on the same character: ${present.join(" + ")} (UC p. 13 / PU p. 8).`,
+      });
+    }
+  }
+  return conflicts;
+}
+
+/**
  * Canonical PF1e effective Fighter-level calculation for combat feat prerequisites:
  * - `fighter`: full level
  * - `brawler` (Martial Training, ACG p. 23): full level
  * - `swashbuckler` (Swashbuckler Finesse, ACG p. 56): full level
- * - `warpriest` (Bonus Feats / Fighter Training, ACG p. 60): full level
+ * - `warpriest` (Bonus Feats, ACG p. 60): full level STRICTLY inside `warpriest_bonus` feat slots
  * - `eldritch_knight` (Diverse Training, CRB p. 381): full level
  * - `magus` (Fighter Training, UM p. 11): floor(magusLevel / 2) starting at L10;
- *   Kensai Magus (UC p. 55): max(0, magusLevel - 3) starting at L7
+ *   Kensai Magus (UC p. 55) & Myrmidarch Magus (UC p. 56): max(0, magusLevel - 3) starting at L7
  * Non-fighter classes (`cleric`, `wizard`, `rogue`, `cavalier`, `gunslinger`, `samurai`, etc.)
  * strictly contribute `0`.
  */
 export function computeEffectiveFighterLevel(
   classLevels: Readonly<Record<string, number>>,
   archetypeIds: readonly string[] = [],
+  options?: { readonly featSlotKind?: string },
 ): number {
   let fighter = 0;
   let brawler = 0;
@@ -2208,14 +2251,18 @@ export function computeEffectiveFighterLevel(
     else if (norm === "eldritch_knight") eldritchKnight += lvl;
     else if (norm === "magus") magus += lvl;
   }
-  const isKensai = archetypeIds.some((a) => a.trim().toLowerCase().includes("kensai"));
+  const hasEarlyFighterTrainingMagus = archetypeIds.some((a) => {
+    const low = a.trim().toLowerCase();
+    return low.includes("kensai") || low.includes("myrmidarch");
+  });
   const magusFighterEq =
-    isKensai && magus >= 7
+    hasEarlyFighterTrainingMagus && magus >= 7
       ? Math.max(0, magus - 3)
       : magus >= 10
         ? Math.floor(magus / 2)
         : 0;
-  return fighter + brawler + swash + warpriest + eldritchKnight + magusFighterEq;
+  const warpriestFighterEq = options?.featSlotKind === "warpriest_bonus" ? warpriest : 0;
+  return fighter + brawler + swash + warpriestFighterEq + eldritchKnight + magusFighterEq;
 }
 
 const PARAMETERIZED_FEAT_PREFIXES: readonly string[] = Object.freeze([
@@ -2442,18 +2489,41 @@ function computeDerivedFeatureDice(
   }
 
   if (fNorm === "sneak_attack") {
-    let dice = 0;
+    const allArchIds = [
+      ...(state.archetypeIds ?? []),
+      ...(state.archetypes ?? []).map((a) => a.id ?? a.sourceTag ?? a.label ?? ""),
+    ].map((x) => x.trim().toLowerCase());
+    const isVivisectionist = allArchIds.some((a) => a.includes("vivisectionist"));
+
+    // UC p. 13 / PU p. 8: Rogue, Unchained Rogue, and Ninja are mutually exclusive;
+    // never sum mutually exclusive classes together.
+    // UM p. 20: Vivisectionist Alchemist levels stack with Rogue levels for Sneak Attack
+    // (`ceil((rogueLike + vivi) / 2)`), rather than adding two separate `ceil(L/2)` pools.
+    let rogueLikeMax = 0;
+    let viviAlchemist = 0;
+    let assassin = 0;
+    let slayer = 0;
+    let arcaneTrickster = 0;
     for (const [rawCls, lvl] of Object.entries(state.classLevels)) {
       if (!(lvl > 0)) continue;
       const cls = normalizeClassTag(rawCls);
-      if (cls === "rogue" || cls === "unchained_rogue" || cls === "ninja" || cls === "assassin") {
-        dice += Math.ceil(lvl / 2);
+      if (cls === "rogue" || cls === "unchained_rogue" || cls === "ninja") {
+        rogueLikeMax = Math.max(rogueLikeMax, lvl);
+      } else if (cls === "alchemist" && isVivisectionist) {
+        viviAlchemist += lvl;
+      } else if (cls === "assassin") {
+        assassin += lvl;
       } else if (cls === "slayer") {
-        dice += Math.floor(lvl / 3);
+        slayer += lvl;
       } else if (cls === "arcane_trickster") {
-        dice += Math.floor(lvl / 2);
+        arcaneTrickster += lvl;
       }
     }
+    let dice =
+      Math.ceil((rogueLikeMax + viviAlchemist) / 2)
+      + Math.ceil(assassin / 2)
+      + Math.floor(slayer / 3)
+      + Math.floor(arcaneTrickster / 2);
     if (dice >= 1 && ownedFeats.has("feat:accomplished_sneak_attacker")) {
       dice = Math.min(Math.ceil(Math.max(1, state.characterLevel) / 2), dice + 1);
     }
@@ -2586,7 +2656,9 @@ function getEffectiveClassLevel(
   let total = 0;
 
   if (reqNorm === "fighter") {
-    total = computeEffectiveFighterLevel(state.classLevels, archIds);
+    total = computeEffectiveFighterLevel(state.classLevels, archIds, {
+      ...(state.featSlotKind !== undefined ? { featSlotKind: state.featSlotKind } : {}),
+    });
   } else {
     for (const [rawCls, lvl] of Object.entries(state.classLevels)) {
       const norm = normalizeClassTag(rawCls);

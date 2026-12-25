@@ -40,6 +40,6 @@ system:
   subType: classFeat
   tag: grit
   uses:
-    maxFormula: '@abilities.wis.mod'
+    maxFormula: max(1, @abilities.wis.mod)
     per: day
 type: feat

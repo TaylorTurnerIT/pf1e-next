@@ -50,6 +50,8 @@ system:
         uuid: Compendium.pf1.class-abilities.Item.RzEzudurxQFirFoF
       - level: 7
         uuid: Compendium.pf1.class-abilities.Item.iqeyCQIIVnNt0p3h
+      - level: 19
+        uuid: Compendium.pf1-next.class-abilities.Item.NwTe1Q2utlsmOAqK
       - level: 20
         uuid: Compendium.pf1.class-abilities.Item.McXAM1BoPHZLO1n4
   savingThrows:

@@ -1,0 +1,26 @@
+_id: GxjgVZuQlQCkXh3L
+_key: '!items!GxjgVZuQlQCkXh3L'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/skills/red_05.jpg
+name: Blood of Dragons
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Dragon Disciple
+  description:
+    value: >-
+      <p>A dragon disciple adds his level to his sorcerer levels when
+      determining the powers gained from his bloodline. If the dragon
+      disciple does not have levels of sorcerer, he instead gains
+      bloodline powers of the draconic bloodline, using his dragon
+      disciple level as his sorcerer level to determine the bonuses
+      gained.</p>
+  sources:
+    - id: PZO1110
+      pages: 380
+  subType: classFeat
+  tag: bloodOfDragons
+type: feat

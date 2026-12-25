@@ -1,0 +1,56 @@
+_id: qqWGtgvUFnh9KXxU
+_key: '!items!qqWGtgvUFnh9KXxU'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789624815000
+img: systems/pf1-next/icons/skills/green_03.jpg
+name: Horizon Walker
+system:
+  bab: high
+  classSkills:
+    - climb
+    - diplomacy
+    - handleAnimal
+    - knowledge.geography
+    - knowledge.nature
+    - knowledge.planes
+    - linguistics
+    - perception
+    - stealth
+    - survival
+    - swim
+  description:
+    summary: >-
+      The horizon walker masters perilous environments and planar
+      landscapes across every frontier.
+    value: >-
+      <p>Hardened by relentless travel across deserts, mountains, oceans,
+      and outer planes, the horizon walker adapts body and combat style to
+      dominate every landscape. Horizon walkers gain favored terrain,
+      terrain mastery, terrain dominance, and master of all lands.</p>
+  hd: 10
+  level: 1
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1-next.class-abilities.Item.l0fOhTxi2Rme5T7Z
+      - level: 3
+        uuid: Compendium.pf1-next.class-abilities.Item.usCjK4ug98hBUFHZ
+      - level: 3
+        uuid: Compendium.pf1-next.class-abilities.Item.zxKQETM0tALg77LB
+      - level: 10
+        uuid: Compendium.pf1-next.class-abilities.Item.SvyznZk8H87KDa3L
+  savingThrows:
+    fort:
+      value: high
+    ref:
+      value: low
+    will:
+      value: low
+  skillsPerLevel: 6
+  sources:
+    - id: PZO1115
+      pages: 265-267
+  subType: prestige
+  tag: horizon_walker
+type: class

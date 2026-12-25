@@ -427,6 +427,8 @@ def slugify_kebab(text: str) -> str:
 
 def normalize_class_slug(class_name: str) -> str:
     s = class_name.lower().strip()
+    if s == "iron knight":
+        return "hellknight"
     m = re.match(r"^([a-z]+)\s*\(unchained\)$", s)
     if m:
         return f"unchained_{m.group(1)}"
@@ -642,7 +644,7 @@ def extract_supplement_links(txt: str) -> List[Dict[str, Any]]:
         if not uuid_m:
             continue
         raw_uuid = uuid_m.group(1).strip().strip("'\"")
-        pm = re.match(r"^Compendium\.pf1\.(class-abilities|feats)\.Item\.([A-Za-z0-9]+)$", raw_uuid)
+        pm = re.match(r"^Compendium\.pf1(?:-next)?\.(class-abilities|feats)\.Item\.([A-Za-z0-9]+)$", raw_uuid)
         if not pm:
             # Skip buffs and any non-class-ability/non-feat link targets
             continue
@@ -721,6 +723,7 @@ def is_safe_formula(expr: str) -> bool:
 def normalize_change_formula(
     raw_formula: str,
     primary_class_slug: str,
+    all_class_slugs: Sequence[str] = (),
 ) -> Optional[Any]:
     """Return a finite number, canonical formula string, BracketedValue, or None."""
     s = raw_formula.strip().strip("'").strip('"').replace("\n", " ")
@@ -734,7 +737,16 @@ def normalize_change_formula(
         return num
 
     # Normalize known Foundry paths -> canonical PF1e-Next paths
-    cls_ref = f"@classes.{primary_class_slug}.level" if primary_class_slug else "@details.level.value"
+    uniq_slugs: List[str] = []
+    for cs in all_class_slugs:
+        if cs and cs not in uniq_slugs:
+            uniq_slugs.append(cs)
+    if len(uniq_slugs) > 1:
+        cls_ref = "max(" + ", ".join(f"@classes.{cs}.level" for cs in uniq_slugs) + ")"
+    elif primary_class_slug:
+        cls_ref = f"@classes.{primary_class_slug}.level"
+    else:
+        cls_ref = "@details.level.value"
     s = s.replace("@class.unlevel", cls_ref)
     s = s.replace("@class.level", cls_ref)
     s = s.replace("@attributes.hd.total", "@details.level.value")
@@ -1374,7 +1386,16 @@ def extract_prose_rules(
                 rules.append(rule)
 
         # 4. Immunity (strictly guard negation / enemy / non-self subjects; NO source:* bleed!)
-        if not neg_subj and not re.search(r"\b(?:not|no\s+longer|never|loses?|target|targets|enemy|enemies|creatures?\s+are)\b", st, re.I):
+        if not neg_subj and not re.search(
+            r"\b(?:not|no\s+longer|never|loses?|target|targets|enemy|enemies|"
+            r"creatures?\s+(?:that\s+are\s+|who\s+are\s+)?(?:are\s+|is\s+)?immune\b|"
+            r"creatures?\s+(?:are|that\s+are|who\s+are)\b|"
+            r"anyone\s+(?:who\s+is\s+)?immune\b|"
+            r"(?:is|are)\s+also\s+immune\b|"
+            r"immune\s+to\s+(?:this|these|that|such|the\s+(?:ability|effect|effects|attack|deed|power)))\b",
+            st,
+            re.I,
+        ):
             for m in immune_re.finditer(st):
                 raw_list = m.group(1).lower()
                 energies: List[str] = []
@@ -1893,7 +1914,8 @@ def compile_class_abilities(
         # Automated lowering:
         # - Top-level docs: structured changes + conservative prose extractors + activation RollOption
         # - Subfolder docs: STRICT structured YAML lifting ONLY (changes + verified supplement GrantItems + activation RollOption)
-        primary_class_slug = normalize_class_slug(classes[0]) if classes else ""
+        all_class_slugs = [normalize_class_slug(c) for c in classes if c]
+        primary_class_slug = all_class_slugs[0] if all_class_slugs else ""
         desc = extract_description_plain(txt)
         ability_unlock_level = extract_leading_unlock_level(desc)
         ability_lvl_pred = make_level_predicate(ability_unlock_level, primary_class_slug)
@@ -1934,7 +1956,7 @@ def compile_class_abilities(
             sel = map_change_target(raw_tgt)
             if not sel:
                 continue
-            val = normalize_change_formula(ch["formula"], primary_class_slug)
+            val = normalize_change_formula(ch["formula"], primary_class_slug, all_class_slugs)
             if val is None:
                 continue
             bt = normalize_bonus_type(ch["type"], val, raw_tgt)

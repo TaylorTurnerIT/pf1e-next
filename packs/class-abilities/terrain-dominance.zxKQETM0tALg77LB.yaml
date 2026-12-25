@@ -1,0 +1,25 @@
+_id: zxKQETM0tALg77LB
+_key: '!items!zxKQETM0tALg77LB'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/spells/leaf-jade-2.jpg
+name: Terrain Dominance
+system:
+  abilityType: su
+  associations:
+    classes:
+      - Horizon Walker
+  description:
+    value: >-
+      <p>At 3rd, 6th, and 9th level, a horizon walker learns total
+      dominance over one terrain he has already selected for terrain
+      mastery. He gains a +1 bonus on attack and damage rolls against
+      creatures native to that terrain, plus a terrain-specific spell-like
+      ability usable 3 + Wisdom modifier times per day.</p>
+  sources:
+    - id: PZO1115
+      pages: 266
+  subType: classFeat
+  tag: terrainDominance
+type: feat

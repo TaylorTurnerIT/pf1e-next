@@ -1,0 +1,24 @@
+_id: usCjK4ug98hBUFHZ
+_key: '!items!usCjK4ug98hBUFHZ'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/skills/green_18.jpg
+name: Terrain Mastery (HW)
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Horizon Walker
+  description:
+    value: >-
+      <p>At 3rd, 6th, and 9th level, a horizon walker masters one of his
+      favored terrains, gaining permanent physiological adaptations and
+      skill bonuses associated with that environment (such as darkvision,
+      tremorsense, immunity to fatigue, or bonus movement).</p>
+  sources:
+    - id: PZO1115
+      pages: 265
+  subType: classFeat
+  tag: terrainMasteryHw
+type: feat

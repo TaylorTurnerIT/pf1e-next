@@ -1,0 +1,35 @@
+_id: duNhQQIdQ32QiAWU
+_key: '!items!duNhQQIdQ32QiAWU'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/skills/weapon_29.jpg
+name: Riposte (DUE)
+system:
+  abilityType: ex
+  actions:
+    nZ6tYWOb9TZaDyzY:
+      _id: nZ6tYWOb9TZaDyzY
+      activation:
+        type: immediate
+        unchained:
+          type: action
+      name: Riposte
+      range:
+        units: melee
+      sort: 0
+  associations:
+    classes:
+      - Duelist
+  description:
+    value: >-
+      <p>Starting at 5th level, a duelist can make an attack of
+      opportunity against any creature whose attack she successfully
+      parries, so long as the creature she is attacking is within
+      reach.</p>
+  sources:
+    - id: PZO1110
+      pages: 383
+  subType: classFeat
+  tag: riposteDue
+type: feat

@@ -13,10 +13,10 @@
     "traitEntries": 1988,
     "racialTraitEntries": 1642,
     "archetypes": 183,
-    "classAbilities": 2452,
-    "classAbilitiesCount": 2452,
+    "classAbilities": 2511,
+    "classAbilitiesCount": 2511,
     "classAbilitySubfolderCount": 474,
-    "classAbilityCuratedApplied": 205,
+    "classAbilityCuratedApplied": 269,
     "equipmentCatalogEntries": 2260,
     "curatedEquipmentOverlayRules": 80,
     "curatedConsumables": 59,
@@ -40,7 +40,7 @@
     "ultimateEquipmentResultsCount": 3851,
     "companionsRhdUeRules": 3,
     "eitrFeatsCovered": 187,
-    "totalValidatedRuleElements": 18913,
+    "totalValidatedRuleElements": 19018,
     "invalidRuleElements": 0,
     "danglingLegacyPf1Uuids": 0,
     "curatedOverridesApplied": 330
@@ -51,8 +51,8 @@
       "sha256": "9994f47da07ac25e2b42ec198c0eeda8e8dba63e3c212a7375c5d347063a0499"
     },
     "compiled_class_abilities.json": {
-      "bytes": 2842267,
-      "sha256": "db6027947c7c4287b46f93bc9cd50e53cc39404e2d54ad179749e0b386d0fbe0"
+      "bytes": 2960126,
+      "sha256": "80a6a74c573125be0f9c7aee764dff1569193ec082605d74aa3efb1aa18e4d79"
     },
     "compiled_companions_rhd_ue.json": {
       "bytes": 1524957,

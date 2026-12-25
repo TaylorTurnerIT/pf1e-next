@@ -1,0 +1,27 @@
+_id: pUO9Nn5TiAThJP5g
+_key: '!items!pUO9Nn5TiAThJP5g'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/items/armor/fullplate.PNG
+name: Iron Knight Armor
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Iron Knight
+  description:
+    value: >-
+      <p>At 2nd level, an iron knight learns to be more maneuverable while
+      wearing heavy armor. Whenever she wears armor, she reduces the armor
+      check penalty by 1 (to a minimum of 0) and increases the maximum
+      Dexterity bonus allowed by her armor by 1. At 5th and 8th level,
+      these bonuses increase by 1 each (to -3 ACP and +3 maximum Dexterity
+      bonus at 8th level). She can also move at her normal speed while
+      wearing medium armor (and heavy armor at 5th level).</p>
+  sources:
+    - id: PZO9226
+      pages: 276
+  subType: classFeat
+  tag: ironKnightArmor
+type: feat

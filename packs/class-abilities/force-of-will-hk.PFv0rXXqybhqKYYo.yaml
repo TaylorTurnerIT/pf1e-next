@@ -1,0 +1,26 @@
+_id: PFv0rXXqybhqKYYo
+_key: '!items!PFv0rXXqybhqKYYo'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/spells/protect-royal-2.jpg
+name: Force of Will (Iron Knight)
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Iron Knight
+  description:
+    value: >-
+      <p>At 3rd level, an iron knight gains a +2 bonus on Will saves
+      against spells with one chosen descriptor (charm, compulsion, fear,
+      or illusion). At 6th level, she selects a second descriptor and her
+      bonus against the first increases to +4. At 9th level, she selects a
+      third descriptor, the second increases to +4, and the first
+      increases to +6.</p>
+  sources:
+    - id: PZO9226
+      pages: 277
+  subType: classFeat
+  tag: forceOfWillHk
+type: feat

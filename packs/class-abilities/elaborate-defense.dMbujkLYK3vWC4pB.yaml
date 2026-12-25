@@ -1,0 +1,24 @@
+_id: dMbujkLYK3vWC4pB
+_key: '!items!dMbujkLYK3vWC4pB'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/skills/blue_34.jpg
+name: Elaborate Defense
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Duelist
+  description:
+    value: >-
+      <p>At 7th level and higher, if a duelist chooses to fight
+      defensively or use total defense in melee combat, she gains an
+      additional +1 dodge bonus to AC for every 3 levels of duelist she
+      has attained.</p>
+  sources:
+    - id: PZO1110
+      pages: 383
+  subType: classFeat
+  tag: elaborateDefense
+type: feat

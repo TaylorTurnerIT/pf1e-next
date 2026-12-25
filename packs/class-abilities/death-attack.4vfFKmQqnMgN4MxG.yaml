@@ -1,0 +1,39 @@
+_id: 4vfFKmQqnMgN4MxG
+_key: '!items!4vfFKmQqnMgN4MxG'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/skills/blood_07.jpg
+name: Death Attack
+system:
+  abilityType: ex
+  actions:
+    WXQKtmvLJpCtu5UJ:
+      _id: WXQKtmvLJpCtu5UJ
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      name: Study / Strike
+      range:
+        units: melee
+      sort: 0
+  associations:
+    classes:
+      - Assassin
+  description:
+    value: >-
+      <p>If an assassin studies his victim for 3 rounds and then makes a
+      sneak attack with a melee weapon that successfully deals damage, the
+      sneak attack has the additional effect of possibly either paralyzing
+      or killing the target (assassin's choice). The target must succeed
+      at a Fortitude save (DC 10 + the assassin's class level + the
+      assassin's Intelligence modifier) or die or be paralyzed for 1d6
+      rounds plus 1 round per level of the assassin.</p>
+  sources:
+    - id: PZO1110
+      pages: 378
+  subType: classFeat
+  tag: deathAttack
+type: feat

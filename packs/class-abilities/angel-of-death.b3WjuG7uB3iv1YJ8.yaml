@@ -1,0 +1,38 @@
+_id: b3WjuG7uB3iv1YJ8
+_key: '!items!b3WjuG7uB3iv1YJ8'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/skills/shadow_17.jpg
+name: Angel of Death
+system:
+  abilityType: su
+  actions:
+    6mNK6E8vVg0T5dWS:
+      _id: 6mNK6E8vVg0T5dWS
+      activation:
+        type: free
+        unchained:
+          type: free
+      name: Use
+      range:
+        units: melee
+      sort: 0
+  associations:
+    classes:
+      - Assassin
+  description:
+    value: >-
+      <p>At 10th level, the assassin becomes a master of death. Once per
+      day, when the assassin makes a successful death attack, he can cause
+      the target's body to crumble to dust, preventing raise dead and
+      resurrection (though true resurrection works as normal).</p>
+  sources:
+    - id: PZO1110
+      pages: 379
+  subType: classFeat
+  tag: angelOfDeath
+  uses:
+    maxFormula: 1
+    per: day
+type: feat

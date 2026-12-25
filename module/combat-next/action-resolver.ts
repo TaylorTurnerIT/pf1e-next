@@ -89,6 +89,11 @@ import {
   computeTripCmdLegBonus,
   normalizeManeuverKind,
 } from "./maneuver-inheritance";
+import {
+  evaluateConcealmentMissChance,
+  type ConcealmentAttackerCounters,
+  type ConcealmentSourceSpec,
+} from "./spell-defense-mechanics";
 import type { ActionResolutionOutcome, WeaponGrip } from "./index";
 
 export { createDefaultRng, createSeededRng, createSequenceRng, type CombatRng };
@@ -148,6 +153,8 @@ export interface DefenderParryReactionInput {
   readonly defenderSize: SizeKey;
   readonly parryAttackBonus: number;
   readonly parryD20Roll?: number;
+  /** Optional per-attack deterministic d20 parry rolls for iterative melee full-attacks. */
+  readonly parryD20Rolls?: readonly number[];
   readonly targetWithinMeleeReach?: boolean;
   readonly immediateActionAvailable?: boolean;
 }
@@ -168,6 +175,7 @@ export interface AttackSlotSpec {
   readonly isHaste?: boolean;
   readonly isRapidShot?: boolean;
   /** Optional per-slot heterogeneous overrides (Combined Natural / Mixed / TWF Full Attacks). */
+  readonly weaponGrip?: WeaponGrip | "natural-sole" | "natural-secondary";
   readonly damageInstances?: readonly DamageInstanceSpec[];
   readonly critThreatMin?: number;
   readonly critMultiplier?: number;
@@ -248,6 +256,8 @@ export interface TargetCombatProfile {
   readonly denyDexCauses?: ReadonlySet<DenyDexCause>;
   /** Concealment miss chance percentage (e.g. `20` for Blur/Dim Light, `50` for Total/Displacement). */
   readonly concealmentPercent?: number;
+  /** Explicit concealment & miss-chance sources evaluated via `evaluateConcealmentMissChance` (Blink + Displacement = 60%, Entropic Shield, Darkness, Fog). */
+  readonly concealmentSources?: readonly ConcealmentSourceSpec[];
   /** Invisible targets grant 50% concealment and disable Mirror Image (CRB p. 314). */
   readonly invisible?: boolean;
   /** Active Mirror Image figment count (`0..8`). */
@@ -389,6 +399,10 @@ export interface ActionAttackInput {
   readonly ignoresMirrorImage?: boolean;
   /** Blind attacker suffers 50% concealment and cannot see Mirror Image figments. */
   readonly attackerBlind?: boolean;
+  /** Optional attacker concealment/illusion counters (`seeInvisibility`, `trueSeeing`, `blindsight`, `darkvision`, `seekingWeapon`, `ghostTouch`, etc.). */
+  readonly concealmentCounters?: ConcealmentAttackerCounters;
+  /** Optional ruleset variant (`"paizo_1pp"` | `"eitr_2021"`) for EitR Savage Charge Vital Strike gating. */
+  readonly rulesetVariant?: "paizo_1pp" | "eitr_2021";
   /** True when the attack is an incorporeal touch attack (Ghost Touch armor/shield AC counts per CRB p. 463). */
   readonly isIncorporealAttack?: boolean;
   /** Self-inflicted backlash dice formula for `vicious` weapons (e.g. `"1d6"`). */
@@ -1041,6 +1055,105 @@ function synthesizeTacticalModifiers(input: ActionAttackInput): {
   return { attackEntries, damageEntries };
 }
 
+function powerAttackDamageForGrip(
+  grip: WeaponGrip | "natural-sole" | "natural-secondary",
+  scaleTier: number,
+): number {
+  if (grip === "2h" || grip === "natural-sole") {
+    return scaleTier * 3;
+  }
+  if (grip === "offhand" || grip === "natural-secondary") {
+    return scaleTier;
+  }
+  return scaleTier * 2;
+}
+
+function resolveSlotEffectiveGrip(
+  slot: AttackSlotSpec,
+  input: ActionAttackInput,
+  hasManufacturedSlot: boolean,
+  totalNaturalSlots: number,
+): WeaponGrip | "natural-sole" | "natural-secondary" {
+  if (slot.weaponGrip) {
+    return slot.weaponGrip;
+  }
+  const label = slot.label ?? "";
+  if (slot.isNaturalAttack) {
+    const looksSecondary =
+      hasManufacturedSlot
+      || (typeof slot.extraModifier === "number" && slot.extraModifier < 0)
+      || /\b(?:2nd|secondary)\b/i.test(label);
+    if (looksSecondary) {
+      return "natural-secondary";
+    }
+    if (totalNaturalSlots === 1 && input.weaponGrip === "natural-sole") {
+      return "natural-sole";
+    }
+    if (input.weaponGrip === "natural-secondary" || input.weaponGrip === "natural-sole") {
+      return input.weaponGrip;
+    }
+    return "1h";
+  }
+  if (/\b(?:off[- ]?hand|oh|twf|itwf|gtwf)\b/i.test(label)) {
+    return "offhand";
+  }
+  return input.weaponGrip ?? "1h";
+}
+
+function estimateVitalStrikeScore(inst: DamageInstanceSpec): number {
+  if (typeof inst.fixedAmount === "number" && Number.isFinite(inst.fixedAmount)) {
+    return inst.fixedAmount;
+  }
+  const formula = (inst.formula ?? "").trim();
+  let score = 0;
+  for (const m of formula.matchAll(/(\d+)d(\d+)/gi)) {
+    const count = Number.parseInt(m[1]!, 10);
+    const sides = Number.parseInt(m[2]!, 10);
+    score += count * (sides + 1) / 2;
+  }
+  const labelLower = (inst.label ?? "").toLowerCase();
+  const tierBonus = labelLower.includes("greater") ? 0.03 : (labelLower.includes("improved") ? 0.02 : 0.01);
+  return score + tierBonus;
+}
+
+/**
+ * PF1e CRB p. 136 & Paizo Vital Strike FAQ:
+ * - Vital Strike applies strictly on standard attack actions (NEVER full attacks, and NEVER 1PP
+ *   charges — allowed on Charge/Spring Attack only under EitR 2021 + Savage Charge).
+ * - Vital Strike, Improved Vital Strike, and Greater Vital Strike NEVER stack; keep only the
+ *   highest tier when multiple `vital-strike` instances are present.
+ */
+function sanitizeVitalStrikeInstances(
+  instances: readonly DamageInstanceSpec[],
+  allowed: boolean,
+): readonly DamageInstanceSpec[] {
+  let hasVitalStrike = false;
+  for (const inst of instances) {
+    if (inst.category === "vital-strike") {
+      hasVitalStrike = true;
+      break;
+    }
+  }
+  if (!hasVitalStrike) {
+    return instances;
+  }
+  if (!allowed) {
+    return instances.filter((inst) => inst.category !== "vital-strike");
+  }
+  let bestIdx = -1;
+  let bestScore = -1;
+  for (let idx = 0; idx < instances.length; idx += 1) {
+    const inst = instances[idx]!;
+    if (inst.category !== "vital-strike") continue;
+    const score = estimateVitalStrikeScore(inst);
+    if (score > bestScore) {
+      bestScore = score;
+      bestIdx = idx;
+    }
+  }
+  return instances.filter((inst, idx) => inst.category !== "vital-strike" || idx === bestIdx);
+}
+
 function hasEligiblePrecisionDamage(
   instances: readonly DamageInstanceSpec[],
   damageModifiers: readonly PredicatedDamageModifier[],
@@ -1131,6 +1244,32 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
   const isFullAttack = Boolean(input.fullAttack) || slots.length > 1;
   const clusteredShotsApplied = Boolean(hasTarget && toggles.clusteredShots && isRanged && isFullAttack);
 
+  const isChargeAction = Boolean(
+    toggles.charge || rollContext.options.has("action:charge") || rollContext.options.has("attack:charge"),
+  );
+  const isEitrRuleset =
+    input.rulesetVariant === "eitr_2021" || rollContext.options.has("ruleset:eitr_2021");
+  const hasSavageCharge =
+    rollContext.options.has("self:feat:savage-charge") || rollContext.options.has("feat:savage-charge");
+  const vitalStrikeAllowed = !isFullAttack && (!isChargeAction || (isEitrRuleset && hasSavageCharge));
+
+  const babForToggles = Math.max(0, Math.floor(input.bab ?? Math.max(0, input.baseAttackBonus)));
+  const powerAttackScaleTier = 1 + Math.floor(babForToggles / 4);
+  const powerAttackActive = Boolean(
+    toggles.powerAttack && isMelee && input.attackKind !== "melee-touch" && babForToggles >= 1,
+  );
+  const hasManufacturedSlot = slots.some((s) => !s.isNaturalAttack);
+  const totalNaturalSlots = slots.filter((s) => Boolean(s.isNaturalAttack)).length;
+
+  // Track Swashbuckler Opportune Parry & Riposte panache/AoO/immediate budget across iterative melee attacks.
+  let parryPanacheRemaining = input.defenderParryReaction
+    ? Math.max(0, Math.floor(input.defenderParryReaction.panacheRemaining))
+    : 0;
+  let parryAoosRemaining = input.defenderParryReaction
+    ? Math.max(0, Math.floor(input.defenderParryReaction.aoosRemaining))
+    : 0;
+  let parryImmediateAvailable = input.defenderParryReaction?.immediateActionAvailable ?? true;
+
   const critThreatMin = Math.max(2, Math.min(20, Math.floor(input.critThreatMin ?? 20)));
   const critMultiplier = Math.max(2, Math.floor(input.critMultiplier ?? 2));
   const defenseKind = resolveDefaultDefenseKind(input.attackKind, input.defenseKind);
@@ -1157,58 +1296,178 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
   // Mutable live state tracked cleanly across iteratives in this full attack (input is never mutated).
   let currentDefense: TargetDefenseProfile = target?.defense ? { ...target.defense } : {};
   let mirrorImagesRemaining = Math.max(0, Math.floor(target?.mirrorImages ?? 0));
-  const canSeeFigments = Boolean(
-    hasTarget && !input.attackerBlind && !target.invisible && !input.ignoresMirrorImage,
-  );
 
-  // Special Senses & Effective Concealment Bridge (Bestiary pp. 298-304; CRB p. 185: take max, never stack).
+  // Special Senses, Concealment Miss Chance (`evaluateConcealmentMissChance`), and Mirror Image sight bridge
+  // (CRB pp. 185, 197, 249, 278, 314, 338; Bestiary pp. 298-304).
+  const distanceFt = typeof input.targetDistanceFt === "number" && Number.isFinite(input.targetDistanceFt)
+    ? input.targetDistanceFt
+    : 5;
+  const mergedCounters: ConcealmentAttackerCounters = {
+    attackerBlinded: Boolean(
+      input.attackerBlind
+      || input.observerSenses?.observerIsBlinded
+      || input.concealmentCounters?.attackerBlinded,
+    ),
+    blindsight: Boolean(
+      input.concealmentCounters?.blindsight
+      || ((input.observerSenses?.blindsightFt ?? 0) >= distanceFt)
+      || rollContext.options.has("self:sense:blindsight"),
+    ),
+    trueSeeing: Boolean(
+      input.concealmentCounters?.trueSeeing
+      || ((input.observerSenses?.trueSeeingFt ?? 0) >= distanceFt)
+      || rollContext.options.has("self:sense:true-seeing"),
+    ),
+    seeInvisibility: Boolean(
+      input.concealmentCounters?.seeInvisibility
+      || input.observerSenses?.seeInvisibility
+      || rollContext.options.has("self:sense:see-invisibility"),
+    ),
+    seeEthereal: Boolean(input.concealmentCounters?.seeEthereal),
+    darkvision: Boolean(
+      input.concealmentCounters?.darkvision
+      || ((input.observerSenses?.darkvisionFt ?? 0) >= distanceFt),
+    ),
+    lowLightVision: Boolean(
+      input.concealmentCounters?.lowLightVision
+      || input.observerSenses?.lowLightVision,
+    ),
+    seeInDarkness: Boolean(
+      input.concealmentCounters?.seeInDarkness
+      || input.observerSenses?.seeInDarkness,
+    ),
+    seekingWeapon: Boolean(
+      input.concealmentCounters?.seekingWeapon
+      || rollContext.options.has("weapon:seeking"),
+    ),
+    ghostTouch: Boolean(
+      input.concealmentCounters?.ghostTouch
+      || hasGhostTouch,
+    ),
+    targetGlitterdustedOrFaerieFired: Boolean(
+      input.concealmentCounters?.targetGlitterdustedOrFaerieFired,
+    ),
+  };
+
   let specialSensesResult: SpecialSensesDetectionResult | null = null;
   let effectiveConcealment = 0;
   let sensesIgnoreMirrorImage = false;
+  const mergedTargetSense: TargetSenseStateInput = {
+    isInvisible: Boolean(target?.invisible),
+    isUndead: Boolean(
+      target?.isUndead
+      || target?.creatureTypes?.some((t) => String(t).trim().toLowerCase() === "undead"),
+    ),
+    isDead: Boolean(target?.isDead),
+    isLiving: !target?.isUndead
+      && !target?.isConstruct
+      && !target?.isDead
+      && !(target?.creatureTypes ?? []).some((t) => {
+        const n = String(t).trim().toLowerCase();
+        return n === "undead" || n === "construct";
+      }),
+    ...(target?.senseState ?? {}),
+    ...(input.targetSenseState ?? {}),
+  };
+
   if (hasTarget && input.observerSenses) {
-    const inferredUndead = Boolean(
-      target.isUndead
-      || target.creatureTypes?.some((t) => String(t).trim().toLowerCase() === "undead"),
-    );
-    const inferredConstruct = Boolean(
-      target.isConstruct
-      || target.creatureTypes?.some((t) => String(t).trim().toLowerCase() === "construct"),
-    );
-    const mergedTargetSense: TargetSenseStateInput = {
-      isInvisible: Boolean(target.invisible),
-      isUndead: inferredUndead,
-      isDead: Boolean(target.isDead),
-      isLiving: !inferredUndead && !inferredConstruct && !target.isDead,
-      ...(target.senseState ?? {}),
-      ...(input.targetSenseState ?? {}),
-    };
     specialSensesResult = evaluateSpecialSensesDetection({
       senses: {
         ...input.observerSenses,
-        observerIsBlinded: Boolean(input.attackerBlind || input.observerSenses.observerIsBlinded),
+        observerIsBlinded: Boolean(mergedCounters.attackerBlinded),
       },
-      distanceFt: typeof input.targetDistanceFt === "number" && Number.isFinite(input.targetDistanceFt)
-        ? input.targetDistanceFt
-        : 5,
+      distanceFt,
       target: mergedTargetSense,
     });
-    if (specialSensesResult.visualConcealmentNegated) {
+    if (specialSensesResult.visualConcealmentNegated && (mergedCounters.trueSeeing || mergedCounters.blindsight)) {
       sensesIgnoreMirrorImage = true;
     }
   }
+
+  // Build unified concealment source list for `evaluateConcealmentMissChance` (`Blink + Displacement = 60%`, `Entropic Shield`, `Darkness`/`Fog`).
+  const concealmentSources: ConcealmentSourceSpec[] = [...(target?.concealmentSources ?? [])];
+  if (hasTarget && target.invisible && !concealmentSources.some((s) => s.kind === "invisibility")) {
+    concealmentSources.push({ kind: "invisibility" });
+  }
+  if (mergedTargetSense.inMagicalDarkness && !concealmentSources.some((s) => s.kind === "magicalDarkness")) {
+    concealmentSources.push({ kind: "magicalDarkness" });
+  } else if (mergedTargetSense.inMundaneDarkness && !concealmentSources.some((s) => s.kind === "darkness")) {
+    concealmentSources.push({ kind: "darkness" });
+  } else if (mergedTargetSense.inDimLight && !concealmentSources.some((s) => s.kind === "dimLight")) {
+    concealmentSources.push({ kind: "dimLight" });
+  }
+  const obscuredBySmoke = Boolean(mergedTargetSense.inSmoke && !input.observerSenses?.smokeVision);
+  const obscuredByFog = Boolean(mergedTargetSense.inFog && !input.observerSenses?.fogVision);
+  if (
+    (obscuredBySmoke || obscuredByFog)
+    && !concealmentSources.some((s) => s.kind === "customPercent" && (s.percent ?? 0) >= 50)
+  ) {
+    concealmentSources.push({ kind: "customPercent", percent: 50, label: obscuredByFog ? "fog" : "smoke" });
+  }
+
+  const concEval = hasTarget && (concealmentSources.length > 0 || mergedCounters.attackerBlinded)
+    ? evaluateConcealmentMissChance({
+      sources: concealmentSources,
+      attackMode: isMelee ? "melee" : "ranged",
+      requiresAttackRoll: true,
+      counters: mergedCounters,
+    })
+    : null;
+
+  // CRB pp. 314, 338:
+  // - `See Invisibility` sees invisible creatures AND their invisible Mirror Image figments (Mirror Image APPLIES!).
+  // - Unseen targets (invisible without See Invisibility, or obscured at 50% in Darkness/Magical Darkness/Fog)
+  //   cannot have their figments seen -> Mirror Image is BYPASSED!
+  // - `True Seeing`, `Blindsight`, blinded attacker, or explicit `ignoresMirrorImage` bypass Mirror Image.
+  const targetUnseenByInvisibility = Boolean(
+    hasTarget
+    && target.invisible
+    && !mergedCounters.seeInvisibility
+    && !mergedCounters.trueSeeing
+    && !mergedCounters.targetGlitterdustedOrFaerieFired,
+  );
+  const targetUnseenByDarknessOrFog = Boolean(
+    concEval?.evaluatedSources.some(
+      (s) =>
+        s.effectivePercent >= 50
+        && (
+          s.kind === "darkness"
+          || s.kind === "magicalDarkness"
+          || (s.kind === "customPercent" && /fog|smoke|dark|obscur|unseen/i.test(s.label))
+        ),
+    )
+    || (
+      (obscuredBySmoke || obscuredByFog)
+      && !mergedCounters.blindsight
+    ),
+  );
+  const canSeeFigments = Boolean(
+    hasTarget
+    && !mergedCounters.attackerBlinded
+    && !mergedCounters.trueSeeing
+    && !mergedCounters.blindsight
+    && !input.ignoresMirrorImage
+    && !targetUnseenByInvisibility
+    && !targetUnseenByDarknessOrFog,
+  );
   const effectiveCanSeeFigments = canSeeFigments && !sensesIgnoreMirrorImage;
 
   if (hasTarget && !input.ignoresConcealment) {
+    const rawTargetConcealment = Math.max(0, Math.min(100, Math.floor(target.concealmentPercent ?? 0)));
+    const concEvalMiss = concEval?.effectiveMissChance ?? 0;
     if (specialSensesResult) {
       effectiveConcealment = specialSensesResult.visualConcealmentNegated
-        ? 0
+        ? concEvalMiss
         : Math.max(
             specialSensesResult.effectiveConcealmentPercent,
-            Math.max(0, Math.min(100, Math.floor(target.concealmentPercent ?? 0))),
+            rawTargetConcealment,
+            concEvalMiss,
           );
+    } else if (concEval) {
+      effectiveConcealment = Math.max(rawTargetConcealment, concEvalMiss);
     } else {
-      effectiveConcealment = Math.max(0, Math.min(100, Math.floor(target.concealmentPercent ?? 0)));
-      if (target.invisible || input.attackerBlind) {
+      effectiveConcealment = rawTargetConcealment;
+      if (target.invisible || mergedCounters.attackerBlinded) {
         effectiveConcealment = Math.max(effectiveConcealment, 50);
       }
     }
@@ -1439,13 +1698,25 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     );
     const slotPrimaryAdamantine = slot.isActualAdamantine ?? input.isActualAdamantine;
     const slotPrimaryMagical = slot.isMagical ?? input.isMagical;
-    const slotPrimaryInstances = applyDamageDelta(slotRawDamageInstances, slot.damageBonusDelta);
+    const slotPrimaryInstances = sanitizeVitalStrikeInstances(
+      applyDamageDelta(slotRawDamageInstances, slot.damageBonusDelta),
+      vitalStrikeAllowed,
+    );
     const slotPrimaryDamageType =
       slotPrimaryInstances.find((d) => d.category === "weapon-base")?.damageType ??
       slotPrimaryInstances[0]?.damageType ??
       primaryDamageType;
+    // Per-slot Power Attack grip scaling on heterogeneous full attacks (e.g., 2H primary + secondary natural bite or off-hand TWF).
+    const slotEffectiveGrip = resolveSlotEffectiveGrip(slot, input, hasManufacturedSlot, totalNaturalSlots);
+    const slotDamageModifiers: readonly PredicatedDamageModifier[] = powerAttackActive
+      ? combinedDamageModifiers.map((mod) =>
+          mod.sourceTag === "stance:power-attack:dmg"
+            ? { ...mod, value: powerAttackDamageForGrip(slotEffectiveGrip, powerAttackScaleTier) }
+            : mod,
+        )
+      : combinedDamageModifiers;
     const slotHasPrecisionCapability = slot.damageInstances !== undefined
-      ? hasEligiblePrecisionDamage(slotPrimaryInstances, combinedDamageModifiers, rollContext)
+      ? hasEligiblePrecisionDamage(slotPrimaryInstances, slotDamageModifiers, rollContext)
       : hasPrecisionCapability;
     const rollBacklashIfActive = (
       stepLabel: string,
@@ -1481,9 +1752,12 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     const slotSecTraits = slot.manyshotSecondaryTraits ?? slotPrimaryTraits;
     const slotSecAdamantine = slot.manyshotSecondaryIsActualAdamantine ?? slotPrimaryAdamantine;
     const slotSecMagical = slot.manyshotSecondaryIsMagical ?? slotPrimaryMagical;
-    const slotSecInstances = applyDamageDelta(
-      slotRawDamageInstances.filter((d) => d.category !== "precision"),
-      slot.manyshotSecondaryDamageBonusDelta ?? slot.damageBonusDelta,
+    const slotSecInstances = sanitizeVitalStrikeInstances(
+      applyDamageDelta(
+        slotRawDamageInstances.filter((d) => d.category !== "precision"),
+        slot.manyshotSecondaryDamageBonusDelta ?? slot.damageBonusDelta,
+      ),
+      false,
     );
 
     // ------------------------------------------------------------------
@@ -1603,8 +1877,9 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         : resolveDamagePipeline({
             instances: normalInstancesForRoll,
             targetDefense: {},
-            isCritical: normalChargeMult > 1,
-            critMultiplier: normalChargeMult,
+            isCritical: false,
+            critMultiplier: 1,
+            nonCritMultiplier: normalChargeMult,
             enhancementBonus: slotPrimaryEnh,
             traits: slotPrimaryTraits,
             isActualAdamantine: slotPrimaryAdamantine,
@@ -1618,7 +1893,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
             isRanged,
             ignoresDR: input.ignoresDR,
             ignoresHardness: input.ignoresHardness,
-            damageModifiers: combinedDamageModifiers,
+            damageModifiers: slotDamageModifiers,
             rollContext,
             primaryDamageType: slotPrimaryDamageType,
             gmPrivacyMode: false,
@@ -1652,7 +1927,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           isWeaponAttack,
           isAreaEffect: input.isAreaEffect,
           isRanged,
-          damageModifiers: combinedDamageModifiers.filter((m) => !m.isPrecision),
+          damageModifiers: slotDamageModifiers.filter((m) => !m.isPrecision),
           rollContext,
           primaryDamageType: slotPrimaryDamageType,
           gmPrivacyMode: false,
@@ -1669,15 +1944,13 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
 
       const untargetedCritBucket: number[] = [];
       const untargetedCritByKey: Record<string, number[]> = {};
-      const composedCritMult = slotExtraMults.length > 0
-        ? composeAdditiveDamageMultiplier(slotCritMultiplier, ...slotExtraMults)
-        : slotCritMultiplier;
       const untargetedCritDamage = threatened && hasDamageInstances
         ? resolveDamagePipeline({
             instances: slotPrimaryInstances,
             targetDefense: {},
             isCritical: true,
-            critMultiplier: composedCritMult,
+            critMultiplier: slotCritMultiplier,
+            nonCritMultiplier: normalChargeMult,
             enhancementBonus: slotPrimaryEnh,
             traits: slotPrimaryTraits,
             isActualAdamantine: slotPrimaryAdamantine,
@@ -1689,7 +1962,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
             isWeaponAttack,
             isAreaEffect: input.isAreaEffect,
             isRanged,
-            damageModifiers: combinedDamageModifiers,
+            damageModifiers: slotDamageModifiers,
             rollContext,
             primaryDamageType: slotPrimaryDamageType,
             gmPrivacyMode: false,
@@ -1927,13 +2200,28 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
       )
       : [];
     let parryReaction: OpportuneParryResult | null = null;
-    if (input.attackKind === "melee" && input.defenderParryReaction && i === 0) {
-      const parryD20 = input.defenderParryReaction.parryD20Roll ?? rng.rollDie(20, `${label}:parry`);
+    if (
+      input.attackKind === "melee"
+      && input.defenderParryReaction
+      && (i === 0 || (parryPanacheRemaining > 0 && parryAoosRemaining > 0))
+    ) {
+      const parryD20 =
+        input.defenderParryReaction.parryD20Rolls?.[i]
+        ?? input.defenderParryReaction.parryD20Roll
+        ?? rng.rollDie(20, `${label}:parry`);
       parryReaction = evaluateOpportuneParryAndRiposte({
         ...input.defenderParryReaction,
+        panacheRemaining: parryPanacheRemaining,
+        aoosRemaining: parryAoosRemaining,
+        immediateActionAvailable: parryImmediateAvailable,
         parryD20Roll: parryD20,
         incomingAttackTotal: totalAttack,
       });
+      parryPanacheRemaining = parryReaction.panacheRemainingAfter;
+      parryAoosRemaining = parryReaction.aoosRemainingAfter;
+      if (parryReaction.riposteEligible) {
+        parryImmediateAvailable = false;
+      }
       if (parryReaction.attackNegated) {
         missCount += 1;
         attacks.push({
@@ -2261,12 +2549,13 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     allTriggeredConditions.push(...stepConditions);
     const splashHit = buildSplashOutcome(true);
 
-    // Effective PF1e additive damage multiplier (CRB p. 12: Lance Charge x2 + Spirited Charge x2 = x3; + x3 crit = x5)
-    const effectiveHitMult = slotExtraMults.length > 0
-      ? composeAdditiveDamageMultiplier(critConfirmed ? slotCritMultiplier : 1, ...slotExtraMults)
-      : (critConfirmed ? slotCritMultiplier : 1);
-    const effectiveIsMultiplied = critConfirmed || effectiveHitMult > 1;
-    const effectivePrimaryInstances = !critConfirmed && effectiveHitMult > 1
+    // Effective PF1e additive damage multiplier (CRB p. 12: Lance Charge x2 + Spirited Charge x2 = x3; + x3 crit = x5).
+    // Keep non-critical charge multipliers (`nonCritMultiplier`) strictly separate from `isCritical` so
+    // `immuneCritical` NEVER strips Mounted Spirited Charge damage!
+    const chargeNonCritMult = slotExtraMults.length > 0
+      ? composeAdditiveDamageMultiplier(1, ...slotExtraMults)
+      : 1;
+    const effectivePrimaryInstances = !critConfirmed && chargeNonCritMult > 1
       ? slotPrimaryInstances.filter((inst) => inst.category !== "crit-burst")
       : slotPrimaryInstances;
 
@@ -2281,11 +2570,12 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         clusteredHits.push({
           hitLabel: `${label} (Arrow 1)`,
           instances: effectivePrimaryInstances,
-          isCritical: effectiveIsMultiplied,
-          critMultiplier: effectiveHitMult,
+          isCritical: critConfirmed,
+          critMultiplier: critConfirmed ? slotCritMultiplier : 1,
+          nonCritMultiplier: chargeNonCritMult,
           suppressPrecision,
           precisionSuppressionReason,
-          damageModifiers: combinedDamageModifiers,
+          damageModifiers: slotDamageModifiers,
           traits: slotPrimaryTraits,
           enhancementBonus: slotPrimaryEnh,
           isActualAdamantine: slotPrimaryAdamantine,
@@ -2306,7 +2596,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           isCritical: false,
           critMultiplier: 1,
           suppressPrecision: true,
-          damageModifiers: combinedDamageModifiers.filter((m) => !m.isPrecision),
+          damageModifiers: slotDamageModifiers.filter((m) => !m.isPrecision),
           traits: slotSecTraits,
           enhancementBonus: slotSecEnh,
           isActualAdamantine: slotSecAdamantine,
@@ -2325,11 +2615,12 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         clusteredHits.push({
           hitLabel: label,
           instances: effectivePrimaryInstances,
-          isCritical: effectiveIsMultiplied,
-          critMultiplier: effectiveHitMult,
+          isCritical: critConfirmed,
+          critMultiplier: critConfirmed ? slotCritMultiplier : 1,
+          nonCritMultiplier: chargeNonCritMult,
           suppressPrecision,
           precisionSuppressionReason,
-          damageModifiers: combinedDamageModifiers,
+          damageModifiers: slotDamageModifiers,
           traits: slotPrimaryTraits,
           enhancementBonus: slotPrimaryEnh,
           isActualAdamantine: slotPrimaryAdamantine,
@@ -2415,8 +2706,9 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
       const primaryDamage = resolveDamagePipeline({
         instances: effectivePrimaryInstances,
         targetDefense: currentDefense,
-        isCritical: effectiveIsMultiplied,
-        critMultiplier: effectiveHitMult,
+        isCritical: critConfirmed,
+        critMultiplier: critConfirmed ? slotCritMultiplier : 1,
+        nonCritMultiplier: chargeNonCritMult,
         enhancementBonus: slotPrimaryEnh,
         traits: slotPrimaryTraits,
         isActualAdamantine: slotPrimaryAdamantine,
@@ -2432,7 +2724,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         ignoresHardness: input.ignoresHardness,
         suppressPrecision,
         precisionSuppressionReason,
-        damageModifiers: combinedDamageModifiers,
+        damageModifiers: slotDamageModifiers,
         rollContext,
         primaryDamageType: slotPrimaryDamageType,
         gmPrivacyMode,
@@ -2473,7 +2765,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           ignoresDR: slotIgnoresDR,
           ignoresHardness: input.ignoresHardness,
           suppressPrecision: true,
-          damageModifiers: combinedDamageModifiers.filter((m) => !m.isPrecision),
+          damageModifiers: slotDamageModifiers.filter((m) => !m.isPrecision),
           rollContext,
           primaryDamageType: slotPrimaryDamageType,
           gmPrivacyMode,

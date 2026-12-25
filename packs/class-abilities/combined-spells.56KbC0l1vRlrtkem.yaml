@@ -1,0 +1,26 @@
+_id: 56KbC0l1vRlrtkem
+_key: '!items!56KbC0l1vRlrtkem'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/spells/runes-blue-3.jpg
+name: Combined Spells
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Mystic Theurge
+  description:
+    value: >-
+      <p>A mystic theurge can prepare and cast spells from one of his
+      spellcasting classes using the available slots from any of his other
+      spellcasting classes. Spells prepared or cast in this way take up a
+      slot one level higher than they originally occupied. At 1st level,
+      he can use this ability on 1st-level spells, increasing by one spell
+      level at 3rd, 5th, 7th, and 9th level (up to 5th-level spells).</p>
+  sources:
+    - id: PZO1110
+      pages: 388
+  subType: classFeat
+  tag: combinedSpells
+type: feat

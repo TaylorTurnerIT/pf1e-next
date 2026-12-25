@@ -2,35 +2,36 @@
   "schemaVersion": "1.0.0",
   "compiler": "tools/compile_class_abilities.py",
   "original_book_verified": false,
-  "totalYamlFiles": 4714,
+  "totalYamlFiles": 4764,
   "folderDocsSkipped": 41,
-  "totalScanned": 4673,
+  "totalScanned": 4723,
   "subfolderYamlFiles": 715,
   "subfolderFolderDocsSkipped": 30,
   "subfolderScanned": 685,
   "subfolderCount": 474,
-  "compiledCount": 2452,
-  "curatedApplied": 205,
-  "wasProseOnlyCount": 314,
-  "totalRuleElements": 3196,
+  "compiledCount": 2511,
+  "curatedApplied": 269,
+  "wasProseOnlyCount": 304,
+  "totalRuleElements": 3301,
   "invalidRuleElements": 0,
   "danglingLegacyPf1Uuids": 0,
   "ruleTypeCounts": {
-    "ActionTrigger": 15,
-    "Aura": 36,
-    "ChoiceSet": 8,
-    "DamageDice": 27,
-    "FlatModifier": 386,
-    "GrantItem": 681,
-    "ResistanceDR": 157,
-    "RollOption": 1840,
+    "ActionTrigger": 18,
+    "Aura": 40,
+    "ChoiceSet": 18,
+    "CriticalSpec": 1,
+    "DamageDice": 32,
+    "FlatModifier": 426,
+    "GrantItem": 683,
+    "ResistanceDR": 158,
+    "RollOption": 1879,
     "StatReplacement": 46
   },
   "byAbilityType": {
-    "ex": 468,
-    "null": 366,
-    "sp": 392,
-    "su": 1226
+    "ex": 506,
+    "null": 365,
+    "sp": 395,
+    "su": 1245
   },
   "classAbilities": [
     {
@@ -1126,13 +1127,7 @@
           "withAbility": "dex",
           "mode": "replace-if-higher",
           "predicate": [
-            {
-              "or": [
-                "item:light",
-                "item:piercing"
-              ]
-            },
-            "item:melee"
+            "item:light-or-1h-piercing"
           ],
           "citation": {
             "book": "Advanced Class Guide",
@@ -2034,6 +2029,162 @@
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
             "page": 67
+          }
+        }
+      ]
+    },
+    {
+      "id": "1HQUUhQhowqKfmCA",
+      "name": "Inspired Rage",
+      "tag": "inspiredRage",
+      "abilityType": "su",
+      "classes": [
+        "Skald"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.1HQUUhQhowqKfmCA",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "inspired-rage-toggle",
+          "label": "Inspired Rage (Raging Song)",
+          "sourceTag": "class-feature:skald:inspired-rage",
+          "domain": "all",
+          "option": "self:mode:inspired-rage",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "mutuallyExclusiveWith": [
+            "self:mode:rage",
+            "self:mode:bloodrage"
+          ],
+          "resourceCost": {
+            "poolTag": "raging-song",
+            "amount": 1,
+            "per": "round"
+          },
+          "citation": {
+            "book": "Advanced Class Guide",
+            "page": 50,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "inspired-rage-str-con",
+          "label": "Inspired Rage (+2/+4/+6 Morale Str/Con)",
+          "sourceTag": "class-feature:skald:inspired-rage:abilities",
+          "selector": [
+            "str",
+            "con"
+          ],
+          "value": {
+            "field": "class:skald:level",
+            "brackets": [
+              {
+                "start": 1,
+                "end": 7,
+                "value": 2
+              },
+              {
+                "start": 8,
+                "end": 15,
+                "value": 4
+              },
+              {
+                "start": 16,
+                "value": 6
+              }
+            ]
+          },
+          "bonusType": "morale",
+          "predicate": [
+            "self:mode:inspired-rage"
+          ],
+          "citation": {
+            "book": "Advanced Class Guide",
+            "page": 50,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "inspired-rage-will",
+          "label": "Inspired Rage (+1/+2/+3/+4 Morale Will)",
+          "sourceTag": "class-feature:skald:inspired-rage:will",
+          "selector": "will",
+          "value": {
+            "field": "class:skald:level",
+            "brackets": [
+              {
+                "start": 1,
+                "end": 3,
+                "value": 1
+              },
+              {
+                "start": 4,
+                "end": 11,
+                "value": 2
+              },
+              {
+                "start": 12,
+                "end": 19,
+                "value": 3
+              },
+              {
+                "start": 20,
+                "value": 4
+              }
+            ]
+          },
+          "bonusType": "morale",
+          "predicate": [
+            "self:mode:inspired-rage"
+          ],
+          "citation": {
+            "book": "Advanced Class Guide",
+            "page": 50,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "inspired-rage-ac-penalty",
+          "label": "Inspired Rage (-1 AC Penalty)",
+          "sourceTag": "class-feature:skald:inspired-rage:ac",
+          "selector": "ac",
+          "value": -1,
+          "bonusType": "penalty",
+          "predicate": [
+            "self:mode:inspired-rage"
+          ],
+          "citation": {
+            "book": "Advanced Class Guide",
+            "page": 50,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "Aura",
+          "id": "inspired-rage-aura",
+          "label": "Inspired Rage (30-ft. Raging Song Aura)",
+          "sourceTag": "class-feature:skald:inspired-rage:aura",
+          "slug": "inspired-rage",
+          "radiusFt": 30,
+          "shape": "emanation",
+          "affects": "self-and-allies",
+          "requiresLineOfEffect": false,
+          "effects": [],
+          "predicate": [
+            "self:mode:inspired-rage"
+          ],
+          "citation": {
+            "book": "Advanced Class Guide",
+            "page": 50,
+            "originalBookVerified": false
           }
         }
       ]
@@ -3897,7 +4048,8 @@
           "actionCost": "free",
           "mutuallyExclusiveWith": [
             "self:mode:combat-expertise",
-            "self:mode:defensive-stance"
+            "self:mode:defensive-stance",
+            "self:mode:bloodrage"
           ],
           "resourceCost": {
             "poolTag": "rage-rounds",
@@ -3920,7 +4072,7 @@
             "melee-damage",
             "thrown-damage"
           ],
-          "value": 2,
+          "value": "2 + clamp(floor((max(@classes.unchained_barbarian.level, @classes.barbarian.level) - 1) / 10), 0, 1) + clamp(floor(max(@classes.unchained_barbarian.level, @classes.barbarian.level) / 20), 0, 1)",
           "bonusType": "untyped",
           "predicate": [
             "self:mode:rage"
@@ -3937,8 +4089,8 @@
           "label": "Rage (Unchained Will)",
           "sourceTag": "class-feature:rage-unchained:will",
           "selector": "will",
-          "value": 2,
-          "bonusType": "morale",
+          "value": "2 + clamp(floor((max(@classes.unchained_barbarian.level, @classes.barbarian.level) - 1) / 10), 0, 1) + clamp(floor(max(@classes.unchained_barbarian.level, @classes.barbarian.level) / 20), 0, 1)",
+          "bonusType": "untyped",
           "predicate": [
             "self:mode:rage"
           ],
@@ -5169,7 +5321,7 @@
           "label": "Purity Subdomain (all-saves)",
           "sourceTag": "class-feature:purity_subdomain:all-saves",
           "selector": "all-saves",
-          "value": "1 + floor(@classes.cleric.level / 5)",
+          "value": "1 + floor(max(@classes.cleric.level, @classes.inquisitor.level) / 5)",
           "bonusType": "resistance",
           "citation": {
             "book": "Paizo PZO1115",
@@ -5310,39 +5462,49 @@
     {
       "id": "2qcz39w9O2Qlms0Q",
       "name": "Poison Resistance",
-      "tag": "poison_resistance",
+      "tag": "poisonResistance",
       "abilityType": "ex",
       "classes": [
         "Alchemist",
         "Investigator"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.2qcz39w9O2Qlms0Q",
-      "source": "compiled",
-      "wasProseOnly": true,
+      "source": "curated",
+      "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "FlatModifier",
-          "id": "2qcz39w9O2Qlms0Q-fm-0",
-          "label": "Poison Resistance (+2)",
-          "sourceTag": "class-feature:poison_resistance:all-saves",
+          "id": "poison-resistance-saves",
+          "label": "Poison Resistance (+2/+4/+6 vs Poison)",
+          "sourceTag": "class-feature:poison-resistance",
           "selector": "all-saves",
-          "value": 2,
+          "value": "min(6, floor((max(@classes.alchemist.level, @classes.investigator.level) + 1) / 3) * 2)",
           "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO1115",
-            "originalBookVerified": false,
-            "page": 31
-          },
           "predicate": [
             {
-              "gte": [
-                "class:alchemist:level",
-                2
+              "or": [
+                {
+                  "gte": [
+                    "class:alchemist:level",
+                    2
+                  ]
+                },
+                {
+                  "gte": [
+                    "class:investigator:level",
+                    2
+                  ]
+                }
               ]
             },
             "source:poison"
-          ]
+          ],
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "page": 31,
+            "originalBookVerified": false
+          }
         }
       ]
     },
@@ -6233,6 +6395,43 @@
       ]
     },
     {
+      "id": "3NoSpB82LTmE5aTu",
+      "name": "Breath Weapon (DD)",
+      "tag": "breathWeaponDd",
+      "abilityType": "su",
+      "classes": [
+        "Dragon Disciple"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.3NoSpB82LTmE5aTu",
+      "source": "compiled",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "3NoSpB82LTmE5aTu-toggle",
+          "label": "Breath Weapon (DD)",
+          "sourceTag": "class-feature:breathWeaponDd",
+          "domain": "all",
+          "option": "self:ability:breath-weapon-dd",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "citation": {
+            "book": "Paizo PZO1110",
+            "originalBookVerified": false,
+            "page": 381
+          },
+          "resourceCost": {
+            "poolTag": "breath-weapon-dd",
+            "amount": 1,
+            "per": "use"
+          }
+        }
+      ]
+    },
+    {
       "id": "3OyZAQkE27iAmOnB",
       "name": "Teaching Moment",
       "tag": "teachingMoment",
@@ -6560,6 +6759,91 @@
       ]
     },
     {
+      "id": "3bTdUz0hhYIJF2j6",
+      "name": "Weapon Mastery (ORA)",
+      "tag": "weaponMasteryOra",
+      "abilityType": "ex",
+      "classes": [
+        "Oracle"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.3bTdUz0hhYIJF2j6",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "or-weapon-mastery",
+          "label": "Weapon Mastery (Weapon Focus, IC at 8th, GWF at 12th)",
+          "sourceTag": "class-feature:revelation:weapon-mastery",
+          "domain": "class-feature",
+          "option": "self:revelation:weapon-mastery",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "page": 45,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "GrantItem",
+          "id": "or-weapon-mastery-wf",
+          "label": "Weapon Mastery (Bonus Feat: Weapon Focus)",
+          "sourceTag": "class-feature:revelation:weapon-mastery:wf",
+          "uuid": "Compendium.pf1-next.feats.n250dFlbykAIAg5Z",
+          "minLevel": 1,
+          "trackAsBonusFeat": true,
+          "onDeleteActions": {
+            "grantee": "detach",
+            "granter": "cascade"
+          },
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "page": 45,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "GrantItem",
+          "id": "or-weapon-mastery-ic",
+          "label": "Weapon Mastery (Bonus Feat: Improved Critical)",
+          "sourceTag": "class-feature:revelation:weapon-mastery:ic",
+          "uuid": "Compendium.pf1-next.feats.TbOPtIL8Fv8obXtP",
+          "minLevel": 8,
+          "trackAsBonusFeat": true,
+          "onDeleteActions": {
+            "grantee": "detach",
+            "granter": "cascade"
+          },
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "page": 45,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "GrantItem",
+          "id": "or-weapon-mastery-gwf",
+          "label": "Weapon Mastery (Bonus Feat: Greater Weapon Focus)",
+          "sourceTag": "class-feature:revelation:weapon-mastery:gwf",
+          "uuid": "Compendium.pf1-next.feats.IER2MzJrjSvxMlNS",
+          "minLevel": 12,
+          "trackAsBonusFeat": true,
+          "onDeleteActions": {
+            "grantee": "detach",
+            "granter": "cascade"
+          },
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "page": 45,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "3baGVQA2k2blgRAD",
       "name": "Lizard Aspect",
       "tag": "lizard_aspect",
@@ -6652,6 +6936,37 @@
           "citation": {
             "book": "Advanced Class Guide",
             "page": 58,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "3d9Rgw40NV8ohRtf",
+      "name": "Witch's Familiar",
+      "tag": "witchFamiliar",
+      "abilityType": "ex",
+      "classes": [
+        "Witch"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.3d9Rgw40NV8ohRtf",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "witch-familiar-marker",
+          "label": "Witch's Familiar (Spell Conduit & Alertness)",
+          "sourceTag": "class-feature:witch:familiar",
+          "domain": "all",
+          "option": "self:feature:familiar",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "page": 65,
             "originalBookVerified": false
           }
         }
@@ -8603,6 +8918,45 @@
       ]
     },
     {
+      "id": "4U69gg3altKZvFHD",
+      "name": "Unshakable",
+      "tag": "unshakable",
+      "abilityType": "ex",
+      "classes": [
+        "Vigilante"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.4U69gg3altKZvFHD",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "unshakable-marker",
+          "label": "Unshakable (+Vigilante Level to Intimidate DC)",
+          "sourceTag": "class-feature:vigilante:unshakable",
+          "domain": "all",
+          "option": "self:feature:unshakable",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "predicate": [
+            {
+              "gte": [
+                "class:vigilante:level",
+                3
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Ultimate Intrigue",
+            "page": 11,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "4UI7srpR6vBbs9i1",
       "name": "Enhanced Senses",
       "tag": "enhanced_senses",
@@ -9159,6 +9513,43 @@
       ]
     },
     {
+      "id": "4hETcedcf0hpm7oC",
+      "name": "Discern Lies (Iron Knight)",
+      "tag": "discernLiesHk",
+      "abilityType": "sp",
+      "classes": [
+        "Iron Knight"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.4hETcedcf0hpm7oC",
+      "source": "compiled",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "4hETcedcf0hpm7oC-toggle",
+          "label": "Discern Lies (Iron Knight)",
+          "sourceTag": "class-feature:discernLiesHk",
+          "domain": "all",
+          "option": "self:ability:discern-lies-iron-knight",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "citation": {
+            "book": "Paizo PZO9226",
+            "originalBookVerified": false,
+            "page": 276
+          },
+          "resourceCost": {
+            "poolTag": "discern-lies-iron-knight",
+            "amount": 1,
+            "per": "use"
+          }
+        }
+      ]
+    },
+    {
       "id": "4puFBgiy3BBNYCys",
       "name": "Erosion Touch",
       "tag": "erosionTouch",
@@ -9412,6 +9803,63 @@
             "poolTag": "subjugate",
             "amount": 1,
             "per": "use"
+          }
+        }
+      ]
+    },
+    {
+      "id": "4vfFKmQqnMgN4MxG",
+      "name": "Death Attack",
+      "tag": "deathAttack",
+      "abilityType": "ex",
+      "classes": [
+        "Assassin"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.4vfFKmQqnMgN4MxG",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "asn-death-attack-toggle",
+          "label": "Death Attack (3-Round Studied Strike)",
+          "sourceTag": "class-feature:assassin:death-attack",
+          "domain": "melee-attack",
+          "option": "self:mode:death-attack",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 378,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "ActionTrigger",
+          "id": "asn-death-attack-trigger",
+          "label": "Death Attack (Fortitude Save vs Paralyze/Death)",
+          "sourceTag": "class-feature:assassin:death-attack:trigger",
+          "event": "on-hit",
+          "actionCost": "none",
+          "predicate": [
+            "self:mode:death-attack"
+          ],
+          "outcome": {
+            "kind": "apply-condition",
+            "conditionId": "paralyzed",
+            "duration": "1d6 + @classes.assassin.level rounds",
+            "save": {
+              "type": "fort",
+              "dc": "10 + @classes.assassin.level + @abilities.int.mod"
+            }
+          },
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 378,
+            "originalBookVerified": false
           }
         }
       ]
@@ -9678,6 +10126,37 @@
             "poolTag": "synergistic-touch",
             "amount": 1,
             "per": "use"
+          }
+        }
+      ]
+    },
+    {
+      "id": "56KbC0l1vRlrtkem",
+      "name": "Combined Spells",
+      "tag": "combinedSpells",
+      "abilityType": "ex",
+      "classes": [
+        "Mystic Theurge"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.56KbC0l1vRlrtkem",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "mt-combined-spells-marker",
+          "label": "Combined Spells (Cross-Class Casting +1 Slot Level)",
+          "sourceTag": "class-feature:mystic-theurge:combined-spells",
+          "domain": "all",
+          "option": "self:feature:combined-spells",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 388,
+            "originalBookVerified": false
           }
         }
       ]
@@ -10777,7 +11256,8 @@
           "actionCost": "free",
           "mutuallyExclusiveWith": [
             "self:mode:combat-expertise",
-            "self:mode:defensive-stance"
+            "self:mode:defensive-stance",
+            "self:mode:rage"
           ],
           "resourceCost": {
             "poolTag": "bloodrage-rounds",
@@ -10799,7 +11279,25 @@
             "str",
             "con"
           ],
-          "value": 4,
+          "value": {
+            "field": "class:bloodrager:level",
+            "brackets": [
+              {
+                "start": 1,
+                "end": 10,
+                "value": 4
+              },
+              {
+                "start": 11,
+                "end": 19,
+                "value": 6
+              },
+              {
+                "start": 20,
+                "value": 8
+              }
+            ]
+          },
           "bonusType": "morale",
           "predicate": [
             "self:mode:bloodrage"
@@ -10816,7 +11314,25 @@
           "label": "Bloodrage (Will)",
           "sourceTag": "class-feature:bloodrage:will",
           "selector": "will",
-          "value": 2,
+          "value": {
+            "field": "class:bloodrager:level",
+            "brackets": [
+              {
+                "start": 1,
+                "end": 10,
+                "value": 2
+              },
+              {
+                "start": 11,
+                "end": 19,
+                "value": 3
+              },
+              {
+                "start": 20,
+                "value": 4
+              }
+            ]
+          },
           "bonusType": "morale",
           "predicate": [
             "self:mode:bloodrage"
@@ -11585,6 +12101,38 @@
       ]
     },
     {
+      "id": "6QYWxa2kGlRlRg5X",
+      "name": "Detect Chaos",
+      "tag": "detectChaosHk",
+      "abilityType": "sp",
+      "classes": [
+        "Iron Knight"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.6QYWxa2kGlRlRg5X",
+      "source": "compiled",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "6QYWxa2kGlRlRg5X-toggle",
+          "label": "Detect Chaos",
+          "sourceTag": "class-feature:detectChaosHk",
+          "domain": "all",
+          "option": "self:ability:detect-chaos",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "citation": {
+            "book": "Paizo PZO9226",
+            "originalBookVerified": false,
+            "page": 276
+          }
+        }
+      ]
+    },
+    {
       "id": "6QoaFhevY4s7zYfp",
       "name": "Mimic Metamagic",
       "tag": "mimic_metamagic",
@@ -12342,6 +12890,56 @@
             "book": "Paizo PZO1134",
             "originalBookVerified": false,
             "page": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "6p6aRXir6fLHxtau",
+      "name": "Damage Reduction (SDEF)",
+      "tag": "damageReductionSdef",
+      "abilityType": "ex",
+      "classes": [
+        "Stalwart Defender"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.6p6aRXir6fLHxtau",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ResistanceDR",
+          "id": "sdef-dr",
+          "label": "Stalwart Defender Damage Reduction (DR 1/3/5/-)",
+          "sourceTag": "class-feature:stalwart-defender:dr",
+          "kind": "dr",
+          "value": {
+            "field": "class:stalwart_defender:level",
+            "brackets": [
+              {
+                "start": 5,
+                "end": 6,
+                "value": 1
+              },
+              {
+                "start": 7,
+                "end": 9,
+                "value": 3
+              },
+              {
+                "start": 10,
+                "value": 5
+              }
+            ]
+          },
+          "bypass": {
+            "logic": "none",
+            "traits": []
+          },
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "page": 278,
+            "originalBookVerified": false
           }
         }
       ]
@@ -13910,7 +14508,7 @@
           "label": "Towering Ego (will)",
           "sourceTag": "class-feature:towering_ego:will",
           "selector": "will",
-          "value": "@abilities.cha.mod",
+          "value": "max(0, @abilities.cha.mod)",
           "bonusType": "untyped",
           "citation": {
             "book": "Paizo PZO1132",
@@ -17309,44 +17907,6 @@
       ]
     },
     {
-      "id": "9l1EOZ2l3wLudvJN",
-      "name": "Master Strike (UC)",
-      "tag": "master_strike_unchained",
-      "abilityType": "ex",
-      "classes": [
-        "Rogue (Unchained)"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.9l1EOZ2l3wLudvJN",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "ResistanceDR",
-          "id": "9l1EOZ2l3wLudvJN-imm-0",
-          "label": "Master Strike (UC) (Immunity)",
-          "sourceTag": "class-feature:master_strike_unchained:immunity",
-          "kind": "immunity",
-          "citation": {
-            "book": "Paizo PZO1131",
-            "originalBookVerified": false,
-            "page": 20
-          },
-          "conditionOrTraitImmunities": [
-            "sneak attack"
-          ],
-          "predicate": [
-            {
-              "gte": [
-                "class:unchained_rogue:level",
-                20
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "9lXaxRP47Ju9xjPr",
       "name": "Air Elemental School",
       "tag": "air_elemental_school",
@@ -18322,7 +18882,7 @@
     {
       "id": "AOasku7u72NB0q3J",
       "name": "Challenge (SAM)",
-      "tag": "challenge_sam",
+      "tag": "challengeSam",
       "abilityType": "ex",
       "classes": [
         "Samurai"
@@ -18336,7 +18896,7 @@
           "key": "RollOption",
           "id": "AOasku7u72NB0q3J-toggle",
           "label": "Challenge (SAM)",
-          "sourceTag": "class-feature:challenge_sam",
+          "sourceTag": "class-feature:challengeSam",
           "domain": "all",
           "option": "self:ability:challenge-sam",
           "toggleable": true,
@@ -18347,6 +18907,11 @@
             "book": "Paizo PZO1118",
             "originalBookVerified": false,
             "page": 18
+          },
+          "resourceCost": {
+            "poolTag": "challenge-sam",
+            "amount": 1,
+            "per": "use"
           }
         }
       ]
@@ -22697,6 +23262,37 @@
       ]
     },
     {
+      "id": "DIjGGbp14Z9JVRRC",
+      "name": "Diverse Training",
+      "tag": "diverseTraining",
+      "abilityType": "ex",
+      "classes": [
+        "Eldritch Knight"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.DIjGGbp14Z9JVRRC",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ek-diverse-training-marker",
+          "label": "Diverse Training (Counts as Fighter Level for Feats)",
+          "sourceTag": "class-feature:eldritch-knight:diverse-training",
+          "domain": "all",
+          "option": "self:feature:diverse-training",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 384,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "DJwvfomhkKGiYE8g",
       "name": "Monkey Aspect",
       "tag": "monkey_aspect",
@@ -24315,7 +24911,7 @@
           "label": "Maneuver Training (cmb)",
           "sourceTag": "class-feature:maneuver_training:cmb",
           "selector": "cmb",
-          "value": "@classes.monk.level - @attributes.bab.total",
+          "value": "@classes.monk.level - floor(@classes.monk.level * 0.75)",
           "bonusType": "untyped",
           "citation": {
             "book": "Paizo PZO1110",
@@ -25665,7 +26261,7 @@
       "id": "F5mCXQR9VZfKfpTH",
       "name": "Sorcerer Bloodline",
       "tag": "sorcererBloodline",
-      "abilityType": "su",
+      "abilityType": "ex",
       "classes": [
         "Sorcerer"
       ],
@@ -25675,20 +26271,59 @@
       "original_book_verified": false,
       "rules": [
         {
-          "key": "GrantItem",
-          "id": "sorcerer-eschew-materials-grant",
-          "label": "Sorcerer Bonus Feat (Eschew Materials)",
-          "sourceTag": "class-feature:sorcerer-bloodline:eschew",
-          "uuid": "Compendium.pf1-next.feats.ElqchQT5WB625HPg",
-          "minLevel": 1,
-          "trackAsBonusFeat": true,
-          "onDeleteActions": {
-            "grantee": "detach",
-            "granter": "cascade"
-          },
+          "key": "ChoiceSet",
+          "id": "sorcerer-bloodline-choice",
+          "label": "Sorcerer Bloodline",
+          "sourceTag": "class-feature:sorcerer-bloodline",
+          "flag": "sorcererBloodline",
+          "prompt": "PF1.Choice.Bloodline",
+          "choices": [
+            {
+              "value": "aberrant",
+              "label": "Aberrant"
+            },
+            {
+              "value": "abyssal",
+              "label": "Abyssal"
+            },
+            {
+              "value": "arcane",
+              "label": "Arcane"
+            },
+            {
+              "value": "celestial",
+              "label": "Celestial"
+            },
+            {
+              "value": "destined",
+              "label": "Destined"
+            },
+            {
+              "value": "draconic",
+              "label": "Draconic"
+            },
+            {
+              "value": "elemental",
+              "label": "Elemental"
+            },
+            {
+              "value": "fey",
+              "label": "Fey"
+            },
+            {
+              "value": "infernal",
+              "label": "Infernal"
+            },
+            {
+              "value": "undead",
+              "label": "Undead"
+            }
+          ],
+          "adjustName": true,
+          "rollOptionPrefix": "self:bloodline",
           "citation": {
             "book": "Pathfinder RPG Core Rulebook",
-            "page": 73,
+            "page": 71,
             "originalBookVerified": false
           }
         }
@@ -26538,6 +27173,45 @@
       ]
     },
     {
+      "id": "FsOPunvM3kGqD32i",
+      "name": "Greater Bloodrage",
+      "tag": "greaterBloodrage",
+      "abilityType": "su",
+      "classes": [
+        "Bloodrager"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.FsOPunvM3kGqD32i",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "greater-bloodrage-marker",
+          "label": "Greater Bloodrage (+6 Str/Con, +3 Will)",
+          "sourceTag": "class-feature:greater-bloodrage",
+          "domain": "all",
+          "option": "self:feature:greater_bloodrage",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                11
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Advanced Class Guide",
+            "page": 17,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "FtjnSe7NBnMdKmJJ",
       "name": "Touch of the Void",
       "tag": "touchOfTheVoid",
@@ -27054,6 +27728,86 @@
             "book": "Paizo PZO1129",
             "originalBookVerified": false,
             "page": 37
+          }
+        }
+      ]
+    },
+    {
+      "id": "GBkIhC1Bpp2MAD4e",
+      "name": "Hex",
+      "tag": "hex",
+      "abilityType": "su",
+      "classes": [
+        "Witch"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.GBkIhC1Bpp2MAD4e",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "witch-hex-toggle",
+          "label": "Witch Hex",
+          "sourceTag": "class-feature:witch:hex",
+          "domain": "all",
+          "option": "self:mode:witch-hex",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "page": 65,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "ChoiceSet",
+          "id": "witch-hex-choice",
+          "label": "Witch Primary Hex",
+          "sourceTag": "class-feature:witch:hex:choice",
+          "flag": "witchHex",
+          "prompt": "PF1.Choice.Hex",
+          "choices": [
+            {
+              "value": "cackle",
+              "label": "Cackle"
+            },
+            {
+              "value": "evil-eye",
+              "label": "Evil Eye"
+            },
+            {
+              "value": "flight",
+              "label": "Flight"
+            },
+            {
+              "value": "fortune",
+              "label": "Fortune"
+            },
+            {
+              "value": "healing",
+              "label": "Healing"
+            },
+            {
+              "value": "misfortune",
+              "label": "Misfortune"
+            },
+            {
+              "value": "slumber",
+              "label": "Slumber"
+            },
+            {
+              "value": "ward",
+              "label": "Ward"
+            }
+          ],
+          "rollOptionPrefix": "self:witch:hex",
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "page": 65,
+            "originalBookVerified": false
           }
         }
       ]
@@ -28476,6 +29230,44 @@
       ]
     },
     {
+      "id": "H234FwVkpLGSbiiu",
+      "name": "Save Bonus against Poison",
+      "tag": "saveBonusAgainstPoisonAsn",
+      "abilityType": "ex",
+      "classes": [
+        "Assassin"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.H234FwVkpLGSbiiu",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "asn-save-poison-bonus",
+          "label": "Assassin Save Bonus vs Poison (+1..+5)",
+          "sourceTag": "class-feature:assassin:save-poison",
+          "selector": "all-saves",
+          "value": "floor(@classes.assassin.level / 2)",
+          "bonusType": "untyped",
+          "predicate": [
+            {
+              "gte": [
+                "class:assassin:level",
+                2
+              ]
+            },
+            "source:poison"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 379,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "H2LczaspdINB2MIt",
       "name": "Ki Mount (UC)",
       "tag": "ki_mount_unchained",
@@ -29440,7 +30232,7 @@
       ],
       "uuid": "Compendium.pf1-next.class-abilities.HZ2oSGU7xXLjz8Rp",
       "source": "compiled",
-      "wasProseOnly": true,
+      "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
@@ -29459,30 +30251,6 @@
             "originalBookVerified": false,
             "page": 11
           }
-        },
-        {
-          "key": "ResistanceDR",
-          "id": "HZ2oSGU7xXLjz8Rp-imm-0",
-          "label": "Targeting (Immunity)",
-          "sourceTag": "class-feature:targeting:immunity",
-          "kind": "immunity",
-          "citation": {
-            "book": "Paizo PZO1118",
-            "originalBookVerified": false,
-            "page": 11
-          },
-          "conditionOrTraitImmunities": [
-            "sneak attack"
-          ],
-          "predicate": [
-            {
-              "gte": [
-                "class:gunslinger:level",
-                7
-              ]
-            },
-            "self:ability:targeting"
-          ]
         }
       ]
     },
@@ -29692,6 +30460,32 @@
       "original_book_verified": false,
       "rules": [
         {
+          "key": "ChoiceSet",
+          "id": "finesse-training-weapon-choice",
+          "label": "Finesse Training (Chosen Weapon)",
+          "sourceTag": "class-feature:finesse-training",
+          "flag": "finesseTrainingWeapon",
+          "prompt": "PF1.Choice.Weapon",
+          "choices": {
+            "query": "weapons"
+          },
+          "adjustName": true,
+          "rollOptionPrefix": "self:finesse-training",
+          "predicate": [
+            {
+              "gte": [
+                "class:unchained_rogue:level",
+                3
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Pathfinder Unchained",
+            "page": 21,
+            "originalBookVerified": false
+          }
+        },
+        {
           "key": "StatReplacement",
           "id": "finesse-training-dex-dmg",
           "label": "Finesse Training (Dex to Melee Damage)",
@@ -29701,6 +30495,12 @@
           "withAbility": "dex",
           "mode": "replace-if-higher",
           "predicate": [
+            {
+              "gte": [
+                "class:unchained_rogue:level",
+                3
+              ]
+            },
             {
               "or": [
                 "item:light",
@@ -30854,7 +31654,7 @@
           "label": "Fortification Subdomain (all-saves)",
           "sourceTag": "class-feature:fortification_subdomain:all-saves",
           "selector": "all-saves",
-          "value": "1 + floor(@classes.cleric.level / 5)",
+          "value": "1 + floor(max(@classes.cleric.level, @classes.inquisitor.level) / 5)",
           "bonusType": "resistance",
           "citation": {
             "book": "Paizo PZO9460",
@@ -31282,7 +32082,7 @@
           "label": "Order of the Guard (skill:knowledge.nobility)",
           "sourceTag": "class-feature:order_of_the_guard:skill:knowledge.nobility",
           "selector": "skill:knowledge.nobility",
-          "value": "max(1, floor(@classes.cavalier.level / 2))",
+          "value": "max(1, floor(max(@classes.cavalier.level, @classes.samurai.level) / 2))",
           "bonusType": "untyped",
           "citation": {
             "book": "Paizo PZO9268",
@@ -31551,6 +32351,56 @@
       ]
     },
     {
+      "id": "J2rIdwacRuGkgwVJ",
+      "name": "Shared Consciousness",
+      "tag": "sharedConsciousness",
+      "abilityType": "su",
+      "classes": [
+        "Spiritualist"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.J2rIdwacRuGkgwVJ",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "shared-consciousness-toggle",
+          "label": "Shared Consciousness (Phantom in Consciousness)",
+          "sourceTag": "class-feature:spiritualist:shared-consciousness",
+          "domain": "all",
+          "option": "self:spiritualist:phantom-confined",
+          "toggleable": true,
+          "defaultValue": true,
+          "placement": "sheet-actions",
+          "actionCost": "passive",
+          "citation": {
+            "book": "Occult Adventures",
+            "page": 74,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "shared-consciousness-will",
+          "label": "Shared Consciousness (+4 Will vs Mind-Affecting)",
+          "sourceTag": "class-feature:spiritualist:shared-consciousness:will",
+          "selector": "will",
+          "value": 4,
+          "bonusType": "untyped",
+          "predicate": [
+            "self:spiritualist:phantom-confined",
+            "source:mind-affecting"
+          ],
+          "citation": {
+            "book": "Occult Adventures",
+            "page": 74,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "J34N08s9KELedVtO",
       "name": "Touch of Silence",
       "tag": "touchOfSilence",
@@ -31736,16 +32586,21 @@
           "sourceTag": "class-feature:flurry-of-blows:extra-attacks",
           "selector": "full-attack-extra-attacks",
           "value": {
-            "field": "actor:level",
+            "field": "class:monk:level",
             "brackets": [
               {
                 "start": 1,
-                "end": 10,
+                "end": 7,
                 "value": 1
               },
               {
-                "start": 11,
+                "start": 8,
+                "end": 14,
                 "value": 2
+              },
+              {
+                "start": 15,
+                "value": 3
               }
             ]
           },
@@ -34548,44 +35403,6 @@
       ]
     },
     {
-      "id": "KmVwFz2ajNtvgvbp",
-      "name": "Master Strike",
-      "tag": "master_strike",
-      "abilityType": "ex",
-      "classes": [
-        "Rogue"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.KmVwFz2ajNtvgvbp",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "ResistanceDR",
-          "id": "KmVwFz2ajNtvgvbp-imm-0",
-          "label": "Master Strike (Immunity)",
-          "sourceTag": "class-feature:master_strike:immunity",
-          "kind": "immunity",
-          "citation": {
-            "book": "Paizo PZO1110",
-            "originalBookVerified": false,
-            "page": 70
-          },
-          "conditionOrTraitImmunities": [
-            "sneak attack"
-          ],
-          "predicate": [
-            {
-              "gte": [
-                "class:rogue:level",
-                20
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "KnnoxYDiEydW3vFo",
       "name": "Death's Shot",
       "tag": "death_s_shot",
@@ -37028,10 +37845,10 @@
     {
       "id": "McXAM1BoPHZLO1n4",
       "name": "Weapon Mastery",
-      "tag": "weapon_mastery",
+      "tag": "weaponMastery",
       "abilityType": "ex",
       "classes": [
-        "Oracle"
+        "Fighter"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.McXAM1BoPHZLO1n4",
       "source": "curated",
@@ -37039,15 +37856,68 @@
       "original_book_verified": false,
       "rules": [
         {
+          "key": "ChoiceSet",
+          "id": "fighter-weapon-mastery-choice",
+          "label": "Weapon Mastery (Chosen Weapon)",
+          "sourceTag": "class-feature:fighter:weapon-mastery",
+          "flag": "weaponMasteryWeapon",
+          "prompt": "PF1.Choice.Weapon",
+          "choices": {
+            "query": "weapons"
+          },
+          "adjustName": true,
+          "rollOptionPrefix": "self:weapon-mastery",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 56,
+            "originalBookVerified": false
+          }
+        },
+        {
           "key": "RollOption",
-          "id": "or-weapon-mastery",
-          "label": "Weapon Mastery (Weapon Focus, IC at 8th, GWF at 12th)",
-          "sourceTag": "class-feature:revelation:weapon-mastery",
-          "domain": "class-feature",
-          "option": "self:revelation:weapon-mastery",
+          "id": "fighter-weapon-mastery-active",
+          "label": "Weapon Mastery (Auto-Confirm Crits & Immune to Disarm)",
+          "sourceTag": "class-feature:fighter:weapon-mastery",
+          "domain": "attack",
+          "option": "self:fighter:weapon-mastery",
           "toggleable": false,
           "defaultValue": true,
-          "placement": "hidden"
+          "placement": "hidden",
+          "predicate": [
+            {
+              "gte": [
+                "class:fighter:level",
+                20
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 56,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "CriticalSpec",
+          "id": "fighter-weapon-mastery-crit-mult",
+          "label": "Weapon Mastery (+1 Crit Multiplier)",
+          "sourceTag": "class-feature:fighter:weapon-mastery:crit-mult",
+          "selector": "weapon-attack",
+          "multiplierDelta": 1,
+          "predicate": [
+            {
+              "gte": [
+                "class:fighter:level",
+                20
+              ]
+            },
+            "self:fighter:weapon-mastery"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 56,
+            "originalBookVerified": false
+          }
         }
       ]
     },
@@ -37300,6 +38170,92 @@
       ]
     },
     {
+      "id": "MnM4XxtBoVRlkLNw",
+      "name": "Ability Boost (DD)",
+      "tag": "abilityBoostDd",
+      "abilityType": "ex",
+      "classes": [
+        "Dragon Disciple"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.MnM4XxtBoVRlkLNw",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "dd-ability-boost-str",
+          "label": "Dragon Disciple Strength Boost (+2 at L2, +4 at L4)",
+          "sourceTag": "class-feature:dragon-disciple:boost-str",
+          "selector": "str",
+          "value": {
+            "field": "class:dragon_disciple:level",
+            "brackets": [
+              {
+                "start": 2,
+                "end": 3,
+                "value": 2
+              },
+              {
+                "start": 4,
+                "value": 4
+              }
+            ]
+          },
+          "bonusType": "untyped",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 380,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "dd-ability-boost-con",
+          "label": "Dragon Disciple Constitution Boost (+2 at L6)",
+          "sourceTag": "class-feature:dragon-disciple:boost-con",
+          "selector": "con",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            {
+              "gte": [
+                "class:dragon_disciple:level",
+                6
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 380,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "dd-ability-boost-int",
+          "label": "Dragon Disciple Intelligence Boost (+2 at L8)",
+          "sourceTag": "class-feature:dragon-disciple:boost-int",
+          "selector": "int",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            {
+              "gte": [
+                "class:dragon_disciple:level",
+                8
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 380,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "MoYtXZ0fYDw7If8G",
       "name": "Startling Shot",
       "tag": "startling_shot",
@@ -37397,6 +38353,14 @@
             "amount": 1,
             "per": "round"
           },
+          "predicate": [
+            {
+              "gte": [
+                "class:inquisitor:level",
+                5
+              ]
+            }
+          ],
           "citation": {
             "book": "Advanced Player's Guide",
             "page": 39,
@@ -37422,13 +38386,10 @@
         },
         {
           "key": "FlatModifier",
-          "id": "inquisitor-bane-bonus",
+          "id": "inquisitor-bane-enh",
           "label": "Bane (+2 Effective Enhancement)",
-          "sourceTag": "class-feature:inquisitor-bane:bonus",
-          "selector": [
-            "attack",
-            "damage"
-          ],
+          "sourceTag": "class-feature:inquisitor-bane:enh",
+          "selector": "weapon-effective-enh-bane",
           "value": 2,
           "bonusType": "untyped",
           "predicate": [
@@ -37454,11 +38415,44 @@
           "multiplyOnCrit": false,
           "predicate": [
             "self:mode:inquisitor-bane",
-            "target:bane-matched"
+            "target:bane-matched",
+            {
+              "lt": [
+                "class:inquisitor:level",
+                12
+              ]
+            }
           ],
           "citation": {
             "book": "Advanced Player's Guide",
             "page": 39,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "DamageDice",
+          "id": "inquisitor-greater-bane-dice",
+          "label": "Greater Bane (+4d6)",
+          "sourceTag": "class-feature:inquisitor-bane:greater-dice",
+          "selector": "weapon-damage",
+          "diceNumber": 4,
+          "dieSize": "d6",
+          "damageType": "untyped",
+          "category": "weapon-base",
+          "multiplyOnCrit": false,
+          "predicate": [
+            "self:mode:inquisitor-bane",
+            "target:bane-matched",
+            {
+              "gte": [
+                "class:inquisitor:level",
+                12
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "page": 40,
             "originalBookVerified": false
           }
         }
@@ -38387,7 +39381,7 @@
     {
       "id": "NOhmhKgboJ9qdGvg",
       "name": "Elemental Overflow",
-      "tag": "elemental_overflow",
+      "tag": "elementalOverflow",
       "abilityType": "ex",
       "classes": [
         "Kineticist"
@@ -38415,15 +39409,20 @@
                 3
               ]
             }
-          ]
+          ],
+          "citation": {
+            "book": "Occult Adventures",
+            "page": 13,
+            "originalBookVerified": false
+          }
         },
         {
           "key": "FlatModifier",
           "id": "kin-overflow-atk",
-          "label": "Elemental Overflow (+burn attack, capped by lvl/3)",
-          "sourceTag": "class-feature:kineticist:elemental-overflow",
+          "label": "Elemental Overflow (+1 per 3 levels attack)",
+          "sourceTag": "class-feature:kineticist:elemental-overflow:atk",
           "selector": "attack",
-          "value": "min(floor(@classes.kineticist.level / 3), 1)",
+          "value": "floor(@classes.kineticist.level / 3)",
           "bonusType": "untyped",
           "predicate": [
             "self:kineticist:elemental-overflow-active",
@@ -38433,7 +39432,35 @@
                 3
               ]
             }
-          ]
+          ],
+          "citation": {
+            "book": "Occult Adventures",
+            "page": 13,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "kin-overflow-dmg",
+          "label": "Elemental Overflow (+2 per 3 levels damage)",
+          "sourceTag": "class-feature:kineticist:elemental-overflow:dmg",
+          "selector": "damage",
+          "value": "2 * floor(@classes.kineticist.level / 3)",
+          "bonusType": "untyped",
+          "predicate": [
+            "self:kineticist:elemental-overflow-active",
+            {
+              "gte": [
+                "class:kineticist:level",
+                3
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Occult Adventures",
+            "page": 13,
+            "originalBookVerified": false
+          }
         }
       ]
     },
@@ -38979,6 +40006,45 @@
             "sickened",
             "nauseated"
           ]
+        }
+      ]
+    },
+    {
+      "id": "NoJMNxuXDTHzPMcm",
+      "name": "Mighty Bloodrage",
+      "tag": "mightyBloodrage",
+      "abilityType": "su",
+      "classes": [
+        "Bloodrager"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.NoJMNxuXDTHzPMcm",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "mighty-bloodrage-marker",
+          "label": "Mighty Bloodrage (+8 Str/Con, +4 Will)",
+          "sourceTag": "class-feature:mighty-bloodrage",
+          "domain": "all",
+          "option": "self:feature:mighty_bloodrage",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                20
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Advanced Class Guide",
+            "page": 17,
+            "originalBookVerified": false
+          }
         }
       ]
     },
@@ -40891,6 +41957,115 @@
       ]
     },
     {
+      "id": "PFv0rXXqybhqKYYo",
+      "name": "Force of Will (Iron Knight)",
+      "tag": "forceOfWillHk",
+      "abilityType": "ex",
+      "classes": [
+        "Iron Knight"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.PFv0rXXqybhqKYYo",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ChoiceSet",
+          "id": "hk-force-of-will-choice",
+          "label": "Force of Will Descriptor",
+          "sourceTag": "class-feature:hellknight:force-of-will",
+          "flag": "ironKnightForceOfWill",
+          "prompt": "PF1.Choice.Descriptor",
+          "choices": [
+            {
+              "value": "charm",
+              "label": "Charm"
+            },
+            {
+              "value": "compulsion",
+              "label": "Compulsion"
+            },
+            {
+              "value": "fear",
+              "label": "Fear"
+            },
+            {
+              "value": "illusion",
+              "label": "Illusion"
+            }
+          ],
+          "rollOptionPrefix": "self:hk-fow",
+          "citation": {
+            "book": "Paizo PZO9226",
+            "page": 277,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "hk-force-of-will-save",
+          "label": "Force of Will (+2/+4/+6 Will)",
+          "sourceTag": "class-feature:hellknight:force-of-will:will",
+          "selector": "will",
+          "value": {
+            "field": "class:hellknight:level",
+            "brackets": [
+              {
+                "start": 3,
+                "end": 5,
+                "value": 2
+              },
+              {
+                "start": 6,
+                "end": 8,
+                "value": 4
+              },
+              {
+                "start": 9,
+                "value": 6
+              }
+            ]
+          },
+          "bonusType": "untyped",
+          "predicate": [
+            {
+              "or": [
+                {
+                  "and": [
+                    "self:hk-fow:charm",
+                    "source:charm"
+                  ]
+                },
+                {
+                  "and": [
+                    "self:hk-fow:compulsion",
+                    "source:compulsion"
+                  ]
+                },
+                {
+                  "and": [
+                    "self:hk-fow:fear",
+                    "source:fear"
+                  ]
+                },
+                {
+                  "and": [
+                    "self:hk-fow:illusion",
+                    "source:illusion"
+                  ]
+                }
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Paizo PZO9226",
+            "page": 277,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "PGGPzJqGE3kO6RRr",
       "name": "Divine Bond (Weapon)",
       "tag": "divine_bond_weapon",
@@ -41369,7 +42544,7 @@
           "label": "Bardic Knowledge (skill:knowledge)",
           "sourceTag": "class-feature:bardic_knowledge:skill:knowledge",
           "selector": "skill:knowledge",
-          "value": "max(1, floor(@classes.bard.level / 2))",
+          "value": "max(1, floor(max(@classes.bard.level, @classes.skald.level) / 2))",
           "bonusType": "untyped",
           "citation": {
             "book": "Paizo PZO1110",
@@ -43335,52 +44510,27 @@
     {
       "id": "QyW6ly6dN84Ev6AY",
       "name": "Banner (SAM)",
-      "tag": "banner_sam",
+      "tag": "bannerSam",
       "abilityType": "ex",
       "classes": [
         "Samurai"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.QyW6ly6dN84Ev6AY",
-      "source": "compiled",
-      "wasProseOnly": true,
+      "source": "curated",
+      "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
-          "key": "FlatModifier",
-          "id": "QyW6ly6dN84Ev6AY-fm-0",
-          "label": "Banner (SAM) (+2 morale)",
-          "sourceTag": "class-feature:banner_sam:all-saves",
-          "selector": "all-saves",
-          "value": 2,
-          "bonusType": "morale",
-          "citation": {
-            "book": "Paizo PZO1118",
-            "originalBookVerified": false,
-            "page": 20
-          },
-          "predicate": [
-            {
-              "gte": [
-                "class:samurai:level",
-                5
-              ]
-            },
-            "source:fear"
-          ]
-        },
-        {
-          "key": "FlatModifier",
-          "id": "QyW6ly6dN84Ev6AY-fm-1",
-          "label": "Banner (SAM) (+1 morale)",
-          "sourceTag": "class-feature:banner_sam:attack",
-          "selector": "attack",
-          "value": 1,
-          "bonusType": "morale",
-          "citation": {
-            "book": "Paizo PZO1118",
-            "originalBookVerified": false,
-            "page": 20
-          },
+          "key": "RollOption",
+          "id": "bannerSam-toggle",
+          "label": "Banner (SAM) Displayed",
+          "sourceTag": "class-feature:bannerSam",
+          "domain": "all",
+          "option": "self:mode:banner",
+          "toggleable": true,
+          "defaultValue": true,
+          "placement": "sheet-actions",
+          "actionCost": "passive",
           "predicate": [
             {
               "gte": [
@@ -43388,7 +44538,120 @@
                 5
               ]
             }
-          ]
+          ],
+          "citation": {
+            "book": "Ultimate Combat",
+            "page": 20,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "bannerSam-fear-saves",
+          "label": "Banner (SAM) (Morale vs Fear)",
+          "sourceTag": "class-feature:bannerSam:fear",
+          "selector": "all-saves",
+          "value": {
+            "field": "class:samurai:level",
+            "brackets": [
+              {
+                "start": 5,
+                "end": 9,
+                "value": 2
+              },
+              {
+                "start": 10,
+                "end": 14,
+                "value": 3
+              },
+              {
+                "start": 15,
+                "end": 19,
+                "value": 4
+              },
+              {
+                "start": 20,
+                "value": 5
+              }
+            ]
+          },
+          "bonusType": "morale",
+          "predicate": [
+            "self:mode:banner",
+            "source:fear"
+          ],
+          "citation": {
+            "book": "Ultimate Combat",
+            "page": 20,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "bannerSam-charge-attack",
+          "label": "Banner (SAM) (Morale Charge Attack)",
+          "sourceTag": "class-feature:bannerSam:charge",
+          "selector": "attack",
+          "value": {
+            "field": "class:samurai:level",
+            "brackets": [
+              {
+                "start": 5,
+                "end": 9,
+                "value": 1
+              },
+              {
+                "start": 10,
+                "end": 14,
+                "value": 2
+              },
+              {
+                "start": 15,
+                "end": 19,
+                "value": 3
+              },
+              {
+                "start": 20,
+                "value": 4
+              }
+            ]
+          },
+          "bonusType": "morale",
+          "predicate": [
+            "self:mode:banner",
+            "attack:charge"
+          ],
+          "citation": {
+            "book": "Ultimate Combat",
+            "page": 20,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "Aura",
+          "id": "bannerSam-aura",
+          "label": "Banner (SAM) (60-ft. Aura)",
+          "sourceTag": "class-feature:bannerSam:aura",
+          "slug": "samurai-banner",
+          "radiusFt": 60,
+          "shape": "emanation",
+          "affects": "self-and-allies",
+          "requiresLineOfEffect": true,
+          "effects": [],
+          "predicate": [
+            "self:mode:banner",
+            {
+              "gte": [
+                "class:samurai:level",
+                5
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Ultimate Combat",
+            "page": 20,
+            "originalBookVerified": false
+          }
         }
       ]
     },
@@ -43738,6 +45001,7 @@
       "abilityType": "ex",
       "classes": [
         "Barbarian",
+        "Barbarian (Unchained)",
         "Bloodrager"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.RENIeTVjWB7Mq6Mw",
@@ -43751,7 +45015,7 @@
           "label": "Damage Reduction (DR/-)",
           "sourceTag": "class-feature:barbarian-dr",
           "kind": "dr",
-          "value": "max(0, floor((max(@classes.barbarian.level, @classes.bloodrager.level) - 4) / 3))",
+          "value": "max(0, floor((max(@classes.barbarian.level, @classes.unchained_barbarian.level, @classes.bloodrager.level) - 4) / 3))",
           "bypass": {
             "logic": "none",
             "traits": []
@@ -44417,31 +45681,81 @@
       ]
     },
     {
+      "id": "RS93O0xYUXMKsznd",
+      "name": "AC Bonus (SDEF)",
+      "tag": "acBonusSdef",
+      "abilityType": "ex",
+      "classes": [
+        "Stalwart Defender"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.RS93O0xYUXMKsznd",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "sdef-ac-bonus",
+          "label": "Stalwart Defender AC Bonus (+1/+2/+3/+4 Dodge)",
+          "sourceTag": "class-feature:stalwart-defender:ac-bonus",
+          "selector": [
+            "ac",
+            "cmd"
+          ],
+          "value": {
+            "field": "class:stalwart_defender:level",
+            "brackets": [
+              {
+                "start": 1,
+                "end": 3,
+                "value": 1
+              },
+              {
+                "start": 4,
+                "end": 6,
+                "value": 2
+              },
+              {
+                "start": 7,
+                "end": 9,
+                "value": 3
+              },
+              {
+                "start": 10,
+                "value": 4
+              }
+            ]
+          },
+          "bonusType": "dodge",
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "page": 276,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "Rao7jnaGBzSbltiw",
       "name": "Spiritual Interference",
-      "tag": "spiritual_interference",
+      "tag": "spiritualInterference",
       "abilityType": "ex",
       "classes": [
         "Spiritualist"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.Rao7jnaGBzSbltiw",
-      "source": "compiled",
-      "wasProseOnly": true,
+      "source": "curated",
+      "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "FlatModifier",
-          "id": "Rao7jnaGBzSbltiw-fm-0",
-          "label": "Spiritual Interference (+2 circumstance)",
-          "sourceTag": "class-feature:spiritual_interference:all-saves",
-          "selector": "all-saves",
+          "id": "spiritual-interference-ac",
+          "label": "Spiritual Interference (+2 Shield AC adjacent to Phantom)",
+          "sourceTag": "class-feature:spiritualist:interference:ac",
+          "selector": "ac",
           "value": 2,
-          "bonusType": "circumstance",
-          "citation": {
-            "book": "Paizo PZO1132",
-            "originalBookVerified": false,
-            "page": 75
-          },
+          "bonusType": "shield",
           "predicate": [
             {
               "gte": [
@@ -44449,8 +45763,36 @@
                 4
               ]
             },
-            "source:mind-affecting"
-          ]
+            "self:spiritualist:adjacent-to-phantom"
+          ],
+          "citation": {
+            "book": "Occult Adventures",
+            "page": 76,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "spiritual-interference-saves",
+          "label": "Spiritual Interference (+2 Circumstance Saves adjacent to Phantom)",
+          "sourceTag": "class-feature:spiritualist:interference:saves",
+          "selector": "all-saves",
+          "value": 2,
+          "bonusType": "circumstance",
+          "predicate": [
+            {
+              "gte": [
+                "class:spiritualist:level",
+                4
+              ]
+            },
+            "self:spiritualist:adjacent-to-phantom"
+          ],
+          "citation": {
+            "book": "Occult Adventures",
+            "page": 76,
+            "originalBookVerified": false
+          }
         }
       ]
     },
@@ -45179,6 +46521,132 @@
             ]
           },
           "bonusType": "untyped",
+          "predicate": [
+            {
+              "or": [
+                {
+                  "and": [
+                    "self:weapon-training:axes",
+                    "weapon:group:axes"
+                  ]
+                },
+                {
+                  "and": [
+                    "self:weapon-training:heavy-blades",
+                    "weapon:group:heavy-blades"
+                  ]
+                },
+                {
+                  "and": [
+                    "self:weapon-training:blades_heavy",
+                    "weapon:group:blades_heavy"
+                  ]
+                },
+                {
+                  "and": [
+                    "self:weapon-training:light-blades",
+                    "weapon:group:light-blades"
+                  ]
+                },
+                {
+                  "and": [
+                    "self:weapon-training:blades_light",
+                    "weapon:group:blades_light"
+                  ]
+                },
+                {
+                  "and": [
+                    "self:weapon-training:bows",
+                    "weapon:group:bows"
+                  ]
+                },
+                {
+                  "and": [
+                    "self:weapon-training:close",
+                    "weapon:group:close"
+                  ]
+                },
+                {
+                  "and": [
+                    "self:weapon-training:crossbows",
+                    "weapon:group:crossbows"
+                  ]
+                },
+                {
+                  "and": [
+                    "self:weapon-training:double",
+                    "weapon:group:double"
+                  ]
+                },
+                {
+                  "and": [
+                    "self:weapon-training:firearms",
+                    "weapon:group:firearms"
+                  ]
+                },
+                {
+                  "and": [
+                    "self:weapon-training:flails",
+                    "weapon:group:flails"
+                  ]
+                },
+                {
+                  "and": [
+                    "self:weapon-training:hammers",
+                    "weapon:group:hammers"
+                  ]
+                },
+                {
+                  "and": [
+                    "self:weapon-training:monk",
+                    "weapon:group:monk"
+                  ]
+                },
+                {
+                  "and": [
+                    "self:weapon-training:natural",
+                    "weapon:group:natural"
+                  ]
+                },
+                {
+                  "and": [
+                    "self:weapon-training:polearms",
+                    "weapon:group:polearms"
+                  ]
+                },
+                {
+                  "and": [
+                    "self:weapon-training:siege-engines",
+                    "weapon:group:siege-engines"
+                  ]
+                },
+                {
+                  "and": [
+                    "self:weapon-training:siege_engines",
+                    "weapon:group:siege_engines"
+                  ]
+                },
+                {
+                  "and": [
+                    "self:weapon-training:spears",
+                    "weapon:group:spears"
+                  ]
+                },
+                {
+                  "and": [
+                    "self:weapon-training:thrown",
+                    "weapon:group:thrown"
+                  ]
+                },
+                {
+                  "and": [
+                    "self:weapon-training:tribal",
+                    "weapon:group:tribal"
+                  ]
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Pathfinder RPG Core Rulebook",
             "page": 56,
@@ -45196,30 +46664,64 @@
         "Warpriest"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.Rzexvt4z8taA8dCu",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "Rzexvt4z8taA8dCu-toggle",
-          "label": "Fervor",
-          "sourceTag": "class-feature:fervor",
+          "id": "fervor-swift-cast-toggle",
+          "label": "Fervor (Swift Self-Cast / Heal)",
+          "sourceTag": "class-feature:warpriest:fervor",
           "domain": "all",
-          "option": "self:ability:fervor",
+          "option": "self:mode:fervor",
           "toggleable": true,
           "defaultValue": false,
-          "placement": "sheet-actions",
-          "actionCost": "standard",
-          "citation": {
-            "book": "Paizo PZO1129",
-            "originalBookVerified": false,
-            "page": 60
-          },
+          "placement": "combat-dock",
+          "actionCost": "swift",
           "resourceCost": {
             "poolTag": "fervor",
             "amount": 1,
             "per": "use"
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:warpriest:level",
+                2
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Advanced Class Guide",
+            "page": 61,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "DamageDice",
+          "id": "fervor-dice",
+          "label": "Fervor (1d6..6d6 Energy)",
+          "sourceTag": "class-feature:warpriest:fervor:dice",
+          "selector": "channel-energy",
+          "diceNumber": "floor((@classes.warpriest.level + 1) / 3)",
+          "dieSize": "d6",
+          "damageType": "positive",
+          "category": "energy",
+          "multiplyOnCrit": false,
+          "predicate": [
+            "self:mode:fervor",
+            {
+              "gte": [
+                "class:warpriest:level",
+                2
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Advanced Class Guide",
+            "page": 61,
+            "originalBookVerified": false
           }
         }
       ]
@@ -45516,7 +47018,7 @@
           "label": "Defense Subdomain (all-saves)",
           "sourceTag": "class-feature:defense_subdomain:all-saves",
           "selector": "all-saves",
-          "value": "1 + floor(@classes.cleric.level / 5)",
+          "value": "1 + floor(max(@classes.cleric.level, @classes.inquisitor.level) / 5)",
           "bonusType": "resistance",
           "citation": {
             "book": "Paizo PZO1115",
@@ -46560,6 +48062,46 @@
       ]
     },
     {
+      "id": "SvyznZk8H87KDa3L",
+      "name": "Master of All Lands",
+      "tag": "masterOfAllLands",
+      "abilityType": "ex",
+      "classes": [
+        "Horizon Walker"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.SvyznZk8H87KDa3L",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ResistanceDR",
+          "id": "hw-master-of-all-lands-imm",
+          "label": "Master of All Lands (Immune to Exhaustion, Fatigue, Nauseated)",
+          "sourceTag": "class-feature:horizon-walker:master-of-all-lands",
+          "kind": "immunity",
+          "conditionOrTraitImmunities": [
+            "exhaustion",
+            "fatigue",
+            "nauseated"
+          ],
+          "predicate": [
+            {
+              "gte": [
+                "class:horizon_walker:level",
+                10
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "page": 267,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "Sy1M5VOCitnDDNKw",
       "name": "Evocation School",
       "tag": "evocationSchool",
@@ -46949,6 +48491,51 @@
       ]
     },
     {
+      "id": "TBEYCyLcTR5oJITs",
+      "name": "Spell Synthesis",
+      "tag": "spellSynthesis",
+      "abilityType": "su",
+      "classes": [
+        "Mystic Theurge"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.TBEYCyLcTR5oJITs",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "mt-spell-synthesis-toggle",
+          "label": "Spell Synthesis (Dual Arcane+Divine Full-Round Cast)",
+          "sourceTag": "class-feature:mystic-theurge:spell-synthesis",
+          "domain": "all",
+          "option": "self:mode:spell-synthesis",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "resourceCost": {
+            "poolTag": "spell-synthesis",
+            "amount": 1,
+            "per": "use"
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:mystic_theurge:level",
+                10
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 388,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "TCJLNZV7CGfv65lR",
       "name": "Strength of Shadows",
       "tag": "strength_of_shadows",
@@ -47187,6 +48774,38 @@
             "book": "Paizo PZO1118",
             "originalBookVerified": false,
             "page": 55
+          }
+        }
+      ]
+    },
+    {
+      "id": "TMpfSlpC7To6uXGE",
+      "name": "Seamless Guise",
+      "tag": "seamlessGuise",
+      "abilityType": "ex",
+      "classes": [
+        "Vigilante"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.TMpfSlpC7To6uXGE",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "seamless-guise-disguise",
+          "label": "Seamless Guise (+20 Circumstance Disguise in Identity)",
+          "sourceTag": "class-feature:vigilante:seamless-guise",
+          "selector": "skill:disguise",
+          "value": 20,
+          "bonusType": "circumstance",
+          "predicate": [
+            "self:vigilante:in-chosen-identity"
+          ],
+          "citation": {
+            "book": "Ultimate Intrigue",
+            "page": 10,
+            "originalBookVerified": false
           }
         }
       ]
@@ -48230,6 +49849,14 @@
           "defaultValue": false,
           "placement": "sheet-actions",
           "actionCost": "passive",
+          "predicate": [
+            {
+              "gte": [
+                "class:ranger:level",
+                3
+              ]
+            }
+          ],
           "citation": {
             "book": "Pathfinder RPG Core Rulebook",
             "page": 65,
@@ -48248,7 +49875,30 @@
             "skill:ste",
             "skill:sur"
           ],
-          "value": 2,
+          "value": {
+            "field": "class:ranger:level",
+            "brackets": [
+              {
+                "start": 3,
+                "end": 7,
+                "value": 2
+              },
+              {
+                "start": 8,
+                "end": 12,
+                "value": 4
+              },
+              {
+                "start": 13,
+                "end": 17,
+                "value": 6
+              },
+              {
+                "start": 18,
+                "value": 8
+              }
+            ]
+          },
           "bonusType": "untyped",
           "predicate": [
             "self:env:favored-terrain"
@@ -48556,30 +50206,83 @@
         "Warpriest"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.UBv1y1h93jrnhWxO",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "UBv1y1h93jrnhWxO-toggle",
-          "label": "Sacred Armor",
-          "sourceTag": "class-feature:sacredArmor",
-          "domain": "all",
-          "option": "self:ability:sacred-armor",
+          "id": "sacred-armor-toggle",
+          "label": "Sacred Armor Enhancement",
+          "sourceTag": "class-feature:warpriest:sacred-armor",
+          "domain": "ac",
+          "option": "self:mode:sacred-armor",
           "toggleable": true,
           "defaultValue": false,
           "placement": "combat-dock",
           "actionCost": "swift",
-          "citation": {
-            "book": "Paizo PZO1129",
-            "originalBookVerified": false,
-            "page": 63
-          },
           "resourceCost": {
             "poolTag": "sacred-armor",
             "amount": 1,
-            "per": "use"
+            "per": "minute"
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:warpriest:level",
+                7
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Advanced Class Guide",
+            "page": 62,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "sacred-armor-enh",
+          "label": "Sacred Armor (+1..+5 Armor Enhancement)",
+          "sourceTag": "class-feature:warpriest:sacred-armor:enh",
+          "selector": "ac",
+          "value": {
+            "field": "class:warpriest:level",
+            "brackets": [
+              {
+                "start": 7,
+                "end": 9,
+                "value": 1
+              },
+              {
+                "start": 10,
+                "end": 12,
+                "value": 2
+              },
+              {
+                "start": 13,
+                "end": 15,
+                "value": 3
+              },
+              {
+                "start": 16,
+                "end": 18,
+                "value": 4
+              },
+              {
+                "start": 19,
+                "value": 5
+              }
+            ]
+          },
+          "bonusType": "armorEnhancement",
+          "predicate": [
+            "self:mode:sacred-armor"
+          ],
+          "citation": {
+            "book": "Advanced Class Guide",
+            "page": 62,
+            "originalBookVerified": false
           }
         }
       ]
@@ -48984,6 +50687,51 @@
             "poolTag": "aurora-borealis",
             "amount": 1,
             "per": "use"
+          }
+        }
+      ]
+    },
+    {
+      "id": "UOaryGjvHueaXbQY",
+      "name": "Impromptu Sneak Attack",
+      "tag": "impromptuSneakAttack",
+      "abilityType": "ex",
+      "classes": [
+        "Arcane Trickster"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.UOaryGjvHueaXbQY",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "at-impromptu-sa-toggle",
+          "label": "Impromptu Sneak Attack",
+          "sourceTag": "class-feature:arcane-trickster:impromptu-sa",
+          "domain": "attack",
+          "option": "self:mode:impromptu-sneak-attack",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "resourceCost": {
+            "poolTag": "impromptu-sneak-attack",
+            "amount": 1,
+            "per": "use"
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:arcane_trickster:level",
+                3
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 376,
+            "originalBookVerified": false
           }
         }
       ]
@@ -49642,31 +51390,80 @@
     {
       "id": "UwcsrKHgN6mEo8Bd",
       "name": "Brawler's Flurry",
-      "tag": "brawler_s_flurry",
+      "tag": "brawlerSFlurry",
       "abilityType": "ex",
       "classes": [
         "Brawler"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.UwcsrKHgN6mEo8Bd",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "UwcsrKHgN6mEo8Bd-toggle",
+          "id": "brawler-flurry-toggle",
           "label": "Brawler's Flurry",
-          "sourceTag": "class-feature:brawler_s_flurry",
-          "domain": "all",
-          "option": "self:ability:brawler-s-flurry",
+          "sourceTag": "class-feature:brawler-flurry",
+          "domain": "melee-attack",
+          "option": "self:mode:flurry-of-blows",
           "toggleable": true,
           "defaultValue": false,
-          "placement": "sheet-actions",
-          "actionCost": "standard",
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "predicate": [
+            {
+              "gte": [
+                "class:brawler:level",
+                2
+              ]
+            }
+          ],
           "citation": {
-            "book": "Paizo PZO1129",
-            "originalBookVerified": false,
-            "page": 23
+            "book": "Advanced Class Guide",
+            "page": 23,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "brawler-flurry-extra-attacks",
+          "label": "Brawler's Flurry (Extra Attacks)",
+          "sourceTag": "class-feature:brawler-flurry:extra-attacks",
+          "selector": "full-attack-extra-attacks",
+          "value": {
+            "field": "class:brawler:level",
+            "brackets": [
+              {
+                "start": 2,
+                "end": 7,
+                "value": 1
+              },
+              {
+                "start": 8,
+                "end": 14,
+                "value": 2
+              },
+              {
+                "start": 15,
+                "value": 3
+              }
+            ]
+          },
+          "bonusType": "untyped",
+          "predicate": [
+            "self:mode:flurry-of-blows",
+            {
+              "or": [
+                "self:unarmored",
+                "self:armor:light"
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Advanced Class Guide",
+            "page": 23,
+            "originalBookVerified": false
           }
         }
       ]
@@ -51008,6 +52805,48 @@
       ]
     },
     {
+      "id": "VlNI5yLtcwzciTYx",
+      "name": "Blindsense (DD)",
+      "tag": "blindsenseDd",
+      "abilityType": "ex",
+      "classes": [
+        "Dragon Disciple"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.VlNI5yLtcwzciTYx",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "dd-blindsense-range",
+          "label": "Dragon Disciple Blindsense (30 ft. / 60 ft.)",
+          "sourceTag": "class-feature:dragon-disciple:blindsense",
+          "selector": "sense:blindsense",
+          "value": {
+            "field": "class:dragon_disciple:level",
+            "brackets": [
+              {
+                "start": 5,
+                "end": 9,
+                "value": 30
+              },
+              {
+                "start": 10,
+                "value": 60
+              }
+            ]
+          },
+          "bonusType": "untyped",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 381,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "VnzaJlpvW7QeAVt6",
       "name": "Elemental Strikes",
       "tag": "elementalStrikes",
@@ -51666,6 +53505,43 @@
       ]
     },
     {
+      "id": "WAWmAfco2jBbkKr0",
+      "name": "Dragon Form (DD)",
+      "tag": "dragonFormDd",
+      "abilityType": "sp",
+      "classes": [
+        "Dragon Disciple"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.WAWmAfco2jBbkKr0",
+      "source": "compiled",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "WAWmAfco2jBbkKr0-toggle",
+          "label": "Dragon Form (DD)",
+          "sourceTag": "class-feature:dragonFormDd",
+          "domain": "all",
+          "option": "self:ability:dragon-form-dd",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "citation": {
+            "book": "Paizo PZO1110",
+            "originalBookVerified": false,
+            "page": 381
+          },
+          "resourceCost": {
+            "poolTag": "dragon-form-dd",
+            "amount": 1,
+            "per": "use"
+          }
+        }
+      ]
+    },
+    {
       "id": "WD6mL10EcSPRBnGg",
       "name": "Arcane Cloak",
       "tag": "arcane_cloak",
@@ -52089,7 +53965,8 @@
           "actionCost": "free",
           "mutuallyExclusiveWith": [
             "self:mode:combat-expertise",
-            "self:mode:defensive-stance"
+            "self:mode:defensive-stance",
+            "self:mode:bloodrage"
           ],
           "resourceCost": {
             "poolTag": "rage-rounds",
@@ -53371,42 +55248,116 @@
     {
       "id": "X7gqbGkXTox6Ojhy",
       "name": "Inspire Greatness",
-      "tag": "inspire_greatness",
+      "tag": "inspireGreatness",
       "abilityType": "su",
       "classes": [
         "Bard"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.X7gqbGkXTox6Ojhy",
-      "source": "compiled",
-      "wasProseOnly": true,
+      "source": "curated",
+      "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
-          "key": "FlatModifier",
-          "id": "X7gqbGkXTox6Ojhy-fm-0",
-          "label": "Inspire Greatness (+2 competence)",
-          "sourceTag": "class-feature:inspire_greatness:attack",
-          "selector": "attack",
-          "value": 2,
-          "bonusType": "competence",
+          "key": "RollOption",
+          "id": "inspire-greatness-toggle",
+          "label": "Inspire Greatness",
+          "sourceTag": "class-feature:inspire-greatness",
+          "domain": "all",
+          "option": "self:mode:inspire-greatness",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "standard",
+          "resourceCost": {
+            "poolTag": "bardic-performance",
+            "amount": 1,
+            "per": "round"
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:bard:level",
+                9
+              ]
+            }
+          ],
           "citation": {
-            "book": "Paizo PZO1110",
-            "originalBookVerified": false,
-            "page": 37
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 37,
+            "originalBookVerified": false
           }
         },
         {
           "key": "FlatModifier",
-          "id": "X7gqbGkXTox6Ojhy-fm-1",
-          "label": "Inspire Greatness (+1 competence)",
-          "sourceTag": "class-feature:inspire_greatness:fort",
+          "id": "inspire-greatness-atk",
+          "label": "Inspire Greatness (+2 Competence Attack)",
+          "sourceTag": "class-feature:inspire-greatness:attack",
+          "selector": "attack",
+          "value": 2,
+          "bonusType": "competence",
+          "predicate": [
+            "self:mode:inspire-greatness",
+            {
+              "gte": [
+                "class:bard:level",
+                9
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 37,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "inspire-greatness-fort",
+          "label": "Inspire Greatness (+1 Competence Fortitude)",
+          "sourceTag": "class-feature:inspire-greatness:fort",
           "selector": "fort",
           "value": 1,
           "bonusType": "competence",
+          "predicate": [
+            "self:mode:inspire-greatness",
+            {
+              "gte": [
+                "class:bard:level",
+                9
+              ]
+            }
+          ],
           "citation": {
-            "book": "Paizo PZO1110",
-            "originalBookVerified": false,
-            "page": 37
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 37,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "Aura",
+          "id": "inspire-greatness-aura",
+          "label": "Inspire Greatness (30-ft. Performance Aura)",
+          "sourceTag": "class-feature:inspire-greatness:aura",
+          "slug": "inspire-greatness",
+          "radiusFt": 30,
+          "shape": "emanation",
+          "affects": "self-and-allies",
+          "requiresLineOfEffect": false,
+          "effects": [],
+          "predicate": [
+            "self:mode:inspire-greatness",
+            {
+              "gte": [
+                "class:bard:level",
+                9
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 37,
+            "originalBookVerified": false
           }
         }
       ]
@@ -53878,6 +55829,125 @@
       ]
     },
     {
+      "id": "XUrjZ0gSC9gUxOIM",
+      "name": "Defensive Stance",
+      "tag": "defensiveStance",
+      "abilityType": "ex",
+      "classes": [
+        "Stalwart Defender"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.XUrjZ0gSC9gUxOIM",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "sdef-defensive-stance-toggle",
+          "label": "Defensive Stance",
+          "sourceTag": "class-feature:stalwart-defender:defensive-stance",
+          "domain": "all",
+          "option": "self:mode:defensive-stance",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "mutuallyExclusiveWith": [
+            "self:mode:rage",
+            "self:mode:bloodrage"
+          ],
+          "resourceCost": {
+            "poolTag": "defensive-stance-rounds",
+            "amount": 1,
+            "per": "round"
+          },
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "page": 276,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "sdef-stance-ac",
+          "label": "Defensive Stance (+2 Dodge AC)",
+          "sourceTag": "class-feature:stalwart-defender:defensive-stance:ac",
+          "selector": [
+            "ac",
+            "cmd"
+          ],
+          "value": 2,
+          "bonusType": "dodge",
+          "predicate": [
+            "self:mode:defensive-stance"
+          ],
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "page": 276,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "sdef-stance-str-con",
+          "label": "Defensive Stance (+4 Morale Str/Con)",
+          "sourceTag": "class-feature:stalwart-defender:defensive-stance:abilities",
+          "selector": [
+            "str",
+            "con"
+          ],
+          "value": 4,
+          "bonusType": "morale",
+          "predicate": [
+            "self:mode:defensive-stance"
+          ],
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "page": 276,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "sdef-stance-will",
+          "label": "Defensive Stance (+2 Morale Will)",
+          "sourceTag": "class-feature:stalwart-defender:defensive-stance:will",
+          "selector": "will",
+          "value": 2,
+          "bonusType": "morale",
+          "predicate": [
+            "self:mode:defensive-stance"
+          ],
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "page": 276,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "ActionTrigger",
+          "id": "sdef-stance-fatigue",
+          "label": "Defensive Stance (Post-Stance Fatigue)",
+          "sourceTag": "class-feature:stalwart-defender:defensive-stance:fatigue",
+          "event": "on-turn-end",
+          "actionCost": "none",
+          "predicate": [
+            "self:mode:defensive-stance-ended"
+          ],
+          "outcome": {
+            "kind": "apply-condition",
+            "conditionId": "fatigued",
+            "duration": "2 * rounds-stanced"
+          },
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "page": 276,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "XW0kBaUMVklwlS0x",
       "name": "Nature Spirit Manifestation",
       "tag": "natureSpiritManifestation",
@@ -54282,7 +56352,35 @@
             "skill:sen",
             "skill:sur"
           ],
-          "value": 2,
+          "value": {
+            "field": "class:ranger:level",
+            "brackets": [
+              {
+                "start": 1,
+                "end": 4,
+                "value": 2
+              },
+              {
+                "start": 5,
+                "end": 9,
+                "value": 4
+              },
+              {
+                "start": 10,
+                "end": 14,
+                "value": 6
+              },
+              {
+                "start": 15,
+                "end": 19,
+                "value": 8
+              },
+              {
+                "start": 20,
+                "value": 10
+              }
+            ]
+          },
           "bonusType": "untyped",
           "predicate": [
             "target:favored-enemy"
@@ -54953,30 +57051,86 @@
         "Warpriest"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.YGbFrqaGvnCbAKKV",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "YGbFrqaGvnCbAKKV-toggle",
-          "label": "Sacred Weapon",
-          "sourceTag": "class-feature:sacredWeapon",
-          "domain": "all",
-          "option": "self:ability:sacred-weapon",
+          "id": "sacred-weapon-toggle",
+          "label": "Sacred Weapon Enhancement",
+          "sourceTag": "class-feature:warpriest:sacred-weapon",
+          "domain": "attack",
+          "option": "self:mode:sacred-weapon",
           "toggleable": true,
           "defaultValue": false,
           "placement": "combat-dock",
           "actionCost": "swift",
-          "citation": {
-            "book": "Paizo PZO1129",
-            "originalBookVerified": false,
-            "page": 60
-          },
           "resourceCost": {
             "poolTag": "sacred-weapon",
             "amount": 1,
-            "per": "use"
+            "per": "round"
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:warpriest:level",
+                4
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Advanced Class Guide",
+            "page": 61,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "sacred-weapon-enh",
+          "label": "Sacred Weapon (+1..+5 Enhancement)",
+          "sourceTag": "class:warpriest:sacred-weapon:enh",
+          "selector": [
+            "attack",
+            "damage"
+          ],
+          "value": {
+            "field": "class:warpriest:level",
+            "brackets": [
+              {
+                "start": 4,
+                "end": 7,
+                "value": 1
+              },
+              {
+                "start": 8,
+                "end": 11,
+                "value": 2
+              },
+              {
+                "start": 12,
+                "end": 15,
+                "value": 3
+              },
+              {
+                "start": 16,
+                "end": 19,
+                "value": 4
+              },
+              {
+                "start": 20,
+                "value": 5
+              }
+            ]
+          },
+          "bonusType": "enhancement",
+          "predicate": [
+            "self:mode:sacred-weapon"
+          ],
+          "citation": {
+            "book": "Advanced Class Guide",
+            "page": 61,
+            "originalBookVerified": false
           }
         }
       ]
@@ -56650,37 +58804,64 @@
     {
       "id": "Z53orCz6KeTS5LOb",
       "name": "AC Bonus (BRA)",
-      "tag": "ac_bonus_bra",
+      "tag": "acBonusBra",
       "abilityType": "ex",
       "classes": [
         "Brawler"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.Z53orCz6KeTS5LOb",
-      "source": "compiled",
-      "wasProseOnly": true,
+      "source": "curated",
+      "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "FlatModifier",
-          "id": "Z53orCz6KeTS5LOb-fm-0",
-          "label": "AC Bonus (BRA) (+1 dodge)",
-          "sourceTag": "class-feature:ac_bonus_bra:ac",
-          "selector": "ac",
-          "value": 1,
-          "bonusType": "dodge",
-          "citation": {
-            "book": "Paizo PZO1129",
-            "originalBookVerified": false,
-            "page": 24
+          "id": "brawler-ac-bonus",
+          "label": "AC Bonus (Brawler Dodge L4/9/13/18)",
+          "sourceTag": "class-feature:brawler:ac-bonus",
+          "selector": [
+            "ac",
+            "cmd"
+          ],
+          "value": {
+            "field": "class:brawler:level",
+            "brackets": [
+              {
+                "start": 4,
+                "end": 8,
+                "value": 1
+              },
+              {
+                "start": 9,
+                "end": 12,
+                "value": 2
+              },
+              {
+                "start": 13,
+                "end": 17,
+                "value": 3
+              },
+              {
+                "start": 18,
+                "value": 4
+              }
+            ]
           },
+          "bonusType": "dodge",
           "predicate": [
             {
-              "gte": [
-                "class:brawler:level",
-                4
+              "or": [
+                "self:unarmored",
+                "self:armor:light"
               ]
-            }
-          ]
+            },
+            "self:load:light"
+          ],
+          "citation": {
+            "book": "Advanced Class Guide",
+            "page": 24,
+            "originalBookVerified": false
+          }
         }
       ]
     },
@@ -57451,6 +59632,86 @@
       ]
     },
     {
+      "id": "ZhQM4K4dqStS6qRn",
+      "name": "Mystery",
+      "tag": "oracleMystery",
+      "abilityType": "ex",
+      "classes": [
+        "Oracle"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.ZhQM4K4dqStS6qRn",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ChoiceSet",
+          "id": "oracle-mystery-choice",
+          "label": "Oracle Mystery",
+          "sourceTag": "class-feature:oracle-mystery",
+          "flag": "oracleMystery",
+          "prompt": "PF1.Choice.Mystery",
+          "choices": [
+            {
+              "value": "battle",
+              "label": "Battle"
+            },
+            {
+              "value": "bones",
+              "label": "Bones"
+            },
+            {
+              "value": "flame",
+              "label": "Flame"
+            },
+            {
+              "value": "heavens",
+              "label": "Heavens"
+            },
+            {
+              "value": "life",
+              "label": "Life"
+            },
+            {
+              "value": "lore",
+              "label": "Lore"
+            },
+            {
+              "value": "lunar",
+              "label": "Lunar"
+            },
+            {
+              "value": "nature",
+              "label": "Nature"
+            },
+            {
+              "value": "stone",
+              "label": "Stone"
+            },
+            {
+              "value": "time",
+              "label": "Time"
+            },
+            {
+              "value": "waves",
+              "label": "Waves"
+            },
+            {
+              "value": "wind",
+              "label": "Wind"
+            }
+          ],
+          "adjustName": true,
+          "rollOptionPrefix": "self:oracle:mystery",
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "page": 43,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "Zi8PhdwJRQfN71AD",
       "name": "Plant Domain",
       "tag": "plant_domain",
@@ -58002,30 +60263,38 @@
         "Spiritualist"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.aBXAFSi18n9Sndjf",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "aBXAFSi18n9Sndjf-toggle",
+          "id": "bonded-manifestation-toggle",
           "label": "Bonded Manifestation",
-          "sourceTag": "class-feature:bondedManifestation",
+          "sourceTag": "class-feature:spiritualist:bonded-manifestation",
           "domain": "all",
-          "option": "self:ability:bonded-manifestation",
+          "option": "self:mode:bonded-manifestation",
           "toggleable": true,
           "defaultValue": false,
           "placement": "combat-dock",
           "actionCost": "swift",
-          "citation": {
-            "book": "Paizo PZO1132",
-            "originalBookVerified": false,
-            "page": 74
-          },
           "resourceCost": {
             "poolTag": "bonded-manifestation",
             "amount": 1,
-            "per": "use"
+            "per": "round"
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:spiritualist:level",
+                3
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Occult Adventures",
+            "page": 75,
+            "originalBookVerified": false
           }
         }
       ]
@@ -58127,6 +60396,48 @@
             "book": "Paizo PZO9457",
             "originalBookVerified": false,
             "page": 19
+          }
+        }
+      ]
+    },
+    {
+      "id": "aEHy8xQ3embz6YTc",
+      "name": "Improved Reaction",
+      "tag": "improvedReaction",
+      "abilityType": "ex",
+      "classes": [
+        "Duelist"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.aEHy8xQ3embz6YTc",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "duelist-improved-reaction",
+          "label": "Improved Reaction (+2 / +4 Initiative)",
+          "sourceTag": "class-feature:duelist:improved-reaction",
+          "selector": "init",
+          "value": {
+            "field": "class:duelist:level",
+            "brackets": [
+              {
+                "start": 2,
+                "end": 7,
+                "value": 2
+              },
+              {
+                "start": 8,
+                "value": 4
+              }
+            ]
+          },
+          "bonusType": "untyped",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 382,
+            "originalBookVerified": false
           }
         }
       ]
@@ -58727,6 +61038,46 @@
       ]
     },
     {
+      "id": "ajANy4UICi3LcRpM",
+      "name": "Summon Shadow",
+      "tag": "summonShadow",
+      "abilityType": "su",
+      "classes": [
+        "Shadowdancer"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.ajANy4UICi3LcRpM",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "sd-summon-shadow-marker",
+          "label": "Shadow Companion Active",
+          "sourceTag": "class-feature:shadowdancer:summon-shadow",
+          "domain": "all",
+          "option": "self:companion:shadow",
+          "toggleable": true,
+          "defaultValue": true,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "predicate": [
+            {
+              "gte": [
+                "class:shadowdancer:level",
+                3
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 391,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "ajbY8L23aokzbhlR",
       "name": "Opportunist",
       "tag": "opportunist",
@@ -59322,6 +61673,43 @@
             "book": "Paizo PZO1121",
             "originalBookVerified": false,
             "page": 153
+          }
+        }
+      ]
+    },
+    {
+      "id": "b3WjuG7uB3iv1YJ8",
+      "name": "Angel of Death",
+      "tag": "angelOfDeath",
+      "abilityType": "su",
+      "classes": [
+        "Assassin"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.b3WjuG7uB3iv1YJ8",
+      "source": "compiled",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "b3WjuG7uB3iv1YJ8-toggle",
+          "label": "Angel of Death",
+          "sourceTag": "class-feature:angelOfDeath",
+          "domain": "all",
+          "option": "self:ability:angel-of-death",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "citation": {
+            "book": "Paizo PZO1110",
+            "originalBookVerified": false,
+            "page": 379
+          },
+          "resourceCost": {
+            "poolTag": "angel-of-death",
+            "amount": 1,
+            "per": "use"
           }
         }
       ]
@@ -60177,6 +62565,46 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "bf0IpkTRQLLAUuoK",
+      "name": "Enhanced Mobility",
+      "tag": "enhancedMobility",
+      "abilityType": "ex",
+      "classes": [
+        "Duelist"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.bf0IpkTRQLLAUuoK",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "duelist-enhanced-mobility",
+          "label": "Enhanced Mobility (+4 AC vs Movement AoO)",
+          "sourceTag": "class-feature:duelist:enhanced-mobility",
+          "selector": "ac",
+          "value": 4,
+          "bonusType": "dodge",
+          "predicate": [
+            {
+              "gte": [
+                "class:duelist:level",
+                3
+              ]
+            },
+            "self:unarmored",
+            "self:no-shield",
+            "attack:aoo-movement"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 383,
+            "originalBookVerified": false
+          }
         }
       ]
     },
@@ -61375,6 +63803,38 @@
       ]
     },
     {
+      "id": "caHXpWVlJLxRKvOS",
+      "name": "Dual Identity",
+      "tag": "dualIdentity",
+      "abilityType": "ex",
+      "classes": [
+        "Vigilante"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.caHXpWVlJLxRKvOS",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "dual-identity-toggle",
+          "label": "Vigilante Identity Active",
+          "sourceTag": "class-feature:vigilante:dual-identity",
+          "domain": "all",
+          "option": "self:vigilante:vigilante-identity",
+          "toggleable": true,
+          "defaultValue": true,
+          "placement": "sheet-actions",
+          "actionCost": "passive",
+          "citation": {
+            "book": "Ultimate Intrigue",
+            "page": 10,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "caNEmbCtoHA7NYtZ",
       "name": "Summon Monster",
       "tag": "summonMonster",
@@ -62311,6 +64771,52 @@
             "book": "Paizo PZO9299",
             "originalBookVerified": false,
             "page": 19
+          }
+        }
+      ]
+    },
+    {
+      "id": "dMbujkLYK3vWC4pB",
+      "name": "Elaborate Defense",
+      "tag": "elaborateDefense",
+      "abilityType": "ex",
+      "classes": [
+        "Duelist"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.dMbujkLYK3vWC4pB",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "duelist-elaborate-defense",
+          "label": "Elaborate Defense (+1 per 3 Duelist Levels Dodge AC)",
+          "sourceTag": "class-feature:duelist:elaborate-defense",
+          "selector": [
+            "ac",
+            "cmd"
+          ],
+          "value": "floor(@classes.duelist.level / 3)",
+          "bonusType": "dodge",
+          "predicate": [
+            {
+              "gte": [
+                "class:duelist:level",
+                7
+              ]
+            },
+            {
+              "or": [
+                "self:mode:fighting-defensively",
+                "self:mode:total-defense"
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 383,
+            "originalBookVerified": false
           }
         }
       ]
@@ -63298,6 +65804,38 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "duNhQQIdQ32QiAWU",
+      "name": "Riposte (DUE)",
+      "tag": "riposteDue",
+      "abilityType": "ex",
+      "classes": [
+        "Duelist"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.duNhQQIdQ32QiAWU",
+      "source": "compiled",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "duNhQQIdQ32QiAWU-toggle",
+          "label": "Riposte (DUE)",
+          "sourceTag": "class-feature:riposteDue",
+          "domain": "all",
+          "option": "self:ability:riposte-due",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "citation": {
+            "book": "Paizo PZO1110",
+            "originalBookVerified": false,
+            "page": 383
+          }
         }
       ]
     },
@@ -64341,6 +66879,46 @@
       ]
     },
     {
+      "id": "eM1RMYR1EUBuUVTv",
+      "name": "Shifter's Fury",
+      "tag": "shifterSFury",
+      "abilityType": "ex",
+      "classes": [
+        "Shifter"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.eM1RMYR1EUBuUVTv",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "shifters-fury-toggle",
+          "label": "Shifter's Fury (Iterative Natural Attack)",
+          "sourceTag": "class-feature:shifter:fury",
+          "domain": "melee-attack",
+          "option": "self:mode:shifters-fury",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "predicate": [
+            {
+              "gte": [
+                "class:shifter:level",
+                6
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Ultimate Wilderness",
+            "page": 28,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "eROVW8PzBztdcMd6",
       "name": "Repose Domain",
       "tag": "repose_domain",
@@ -64967,6 +67545,72 @@
             "poolTag": "telekinetic-protection",
             "amount": 1,
             "per": "use"
+          }
+        }
+      ]
+    },
+    {
+      "id": "emhVRywZKJhIDGib",
+      "name": "Infernal Armor",
+      "tag": "infernalArmor",
+      "abilityType": "su",
+      "classes": [
+        "Iron Knight"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.emhVRywZKJhIDGib",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ResistanceDR",
+          "id": "hk-infernal-armor-fire",
+          "label": "Infernal Armor (Fire Resistance 30)",
+          "sourceTag": "class-feature:hellknight:infernal-armor:fire",
+          "kind": "energy-resistance",
+          "value": 30,
+          "energyTypes": [
+            "fire"
+          ],
+          "predicate": [
+            {
+              "gte": [
+                "class:hellknight:level",
+                9
+              ]
+            },
+            "self:armor:heavy"
+          ],
+          "citation": {
+            "book": "Paizo PZO9226",
+            "page": 277,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "ResistanceDR",
+          "id": "hk-infernal-armor-acid-cold",
+          "label": "Infernal Armor (Acid/Cold Resistance 10)",
+          "sourceTag": "class-feature:hellknight:infernal-armor:acid-cold",
+          "kind": "energy-resistance",
+          "value": 10,
+          "energyTypes": [
+            "acid",
+            "cold"
+          ],
+          "predicate": [
+            {
+              "gte": [
+                "class:hellknight:level",
+                9
+              ]
+            },
+            "self:armor:heavy"
+          ],
+          "citation": {
+            "book": "Paizo PZO9226",
+            "page": 277,
+            "originalBookVerified": false
           }
         }
       ]
@@ -66104,6 +68748,61 @@
             "book": "Paizo PZO1132",
             "originalBookVerified": false,
             "page": 53
+          }
+        }
+      ]
+    },
+    {
+      "id": "fi5PsRq1XW7MStPM",
+      "name": "Shifter Claws",
+      "tag": "shifterClaws",
+      "abilityType": "su",
+      "classes": [
+        "Shifter"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.fi5PsRq1XW7MStPM",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "shifter-claws-toggle",
+          "label": "Shifter Claws Manifested",
+          "sourceTag": "class-feature:shifter:claws",
+          "domain": "melee-attack",
+          "option": "self:mode:shifter-claws",
+          "toggleable": true,
+          "defaultValue": true,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "citation": {
+            "book": "Ultimate Wilderness",
+            "page": 27,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "shifter-claws-dr-magic",
+          "label": "Shifter Claws (Bypass DR/Magic at L3+)",
+          "sourceTag": "class-feature:shifter:claws:magic",
+          "selector": "attack-bypass-dr-magic",
+          "value": 1,
+          "bonusType": "untyped",
+          "predicate": [
+            "self:mode:shifter-claws",
+            {
+              "gte": [
+                "class:shifter:level",
+                3
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Ultimate Wilderness",
+            "page": 27,
+            "originalBookVerified": false
           }
         }
       ]
@@ -67318,6 +70017,38 @@
       ]
     },
     {
+      "id": "gqH9ftrFYn07DiFC",
+      "name": "Ranged Legerdemain",
+      "tag": "rangedLegerdemain",
+      "abilityType": "su",
+      "classes": [
+        "Arcane Trickster"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.gqH9ftrFYn07DiFC",
+      "source": "compiled",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "gqH9ftrFYn07DiFC-toggle",
+          "label": "Ranged Legerdemain",
+          "sourceTag": "class-feature:rangedLegerdemain",
+          "domain": "all",
+          "option": "self:ability:ranged-legerdemain",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "citation": {
+            "book": "Paizo PZO1110",
+            "originalBookVerified": false,
+            "page": 376
+          }
+        }
+      ]
+    },
+    {
       "id": "gs8tXwBidqre5Apf",
       "name": "Body of Earth",
       "tag": "bodyOfEarth",
@@ -68045,6 +70776,43 @@
             "book": "Paizo PZO1132",
             "originalBookVerified": false,
             "page": 57
+          }
+        }
+      ]
+    },
+    {
+      "id": "hDrsGBv7qSuDf93e",
+      "name": "Shadow Jump",
+      "tag": "shadowJump",
+      "abilityType": "su",
+      "classes": [
+        "Shadowdancer"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.hDrsGBv7qSuDf93e",
+      "source": "compiled",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "hDrsGBv7qSuDf93e-toggle",
+          "label": "Shadow Jump",
+          "sourceTag": "class-feature:shadowJump",
+          "domain": "all",
+          "option": "self:ability:shadow-jump",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "move",
+          "citation": {
+            "book": "Paizo PZO1110",
+            "originalBookVerified": false,
+            "page": 391
+          },
+          "resourceCost": {
+            "poolTag": "shadow-jump",
+            "amount": 1,
+            "per": "use"
           }
         }
       ]
@@ -70052,6 +72820,43 @@
             "book": "Paizo PZO9495",
             "originalBookVerified": false,
             "page": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "iXYUJqBkebbocVqn",
+      "name": "Tricky Spells",
+      "tag": "trickySpells",
+      "abilityType": "su",
+      "classes": [
+        "Arcane Trickster"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.iXYUJqBkebbocVqn",
+      "source": "compiled",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "iXYUJqBkebbocVqn-toggle",
+          "label": "Tricky Spells",
+          "sourceTag": "class-feature:trickySpells",
+          "domain": "all",
+          "option": "self:ability:tricky-spells",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "free",
+          "citation": {
+            "book": "Paizo PZO1110",
+            "originalBookVerified": false,
+            "page": 377
+          },
+          "resourceCost": {
+            "poolTag": "tricky-spells",
+            "amount": 1,
+            "per": "use"
           }
         }
       ]
@@ -72176,6 +74981,46 @@
       ]
     },
     {
+      "id": "jt8On30RNz0Cd0Ci",
+      "name": "Spell Critical",
+      "tag": "spellCritical",
+      "abilityType": "su",
+      "classes": [
+        "Eldritch Knight"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.jt8On30RNz0Cd0Ci",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ek-spell-critical-toggle",
+          "label": "Spell Critical (Swift Spell on Confirmed Crit)",
+          "sourceTag": "class-feature:eldritch-knight:spell-critical",
+          "domain": "all",
+          "option": "self:mode:spell-critical",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "swift",
+          "predicate": [
+            {
+              "gte": [
+                "class:eldritch_knight:level",
+                10
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 385,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "jupPFbct1SQu9V60",
       "name": "Ki Hurricane (UC)",
       "tag": "ki_hurricane_unchained",
@@ -72681,6 +75526,56 @@
       ]
     },
     {
+      "id": "kMjMAG6Gjs7unAz5",
+      "name": "Damage Reduction (SKA)",
+      "tag": "damageReductionSka",
+      "abilityType": "ex",
+      "classes": [
+        "Skald"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.kMjMAG6Gjs7unAz5",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ResistanceDR",
+          "id": "skald-dr",
+          "label": "Damage Reduction (Skald DR 1/2/3/-)",
+          "sourceTag": "class-feature:skald:dr",
+          "kind": "dr",
+          "value": {
+            "field": "class:skald:level",
+            "brackets": [
+              {
+                "start": 9,
+                "end": 13,
+                "value": 1
+              },
+              {
+                "start": 14,
+                "end": 18,
+                "value": 2
+              },
+              {
+                "start": 19,
+                "value": 3
+              }
+            ]
+          },
+          "bypass": {
+            "logic": "none",
+            "traits": []
+          },
+          "citation": {
+            "book": "Advanced Class Guide",
+            "page": 52,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "kNKFpjB3akN4XBHk",
       "name": "No Escape (UC)",
       "tag": "no_escape_unchained",
@@ -72876,16 +75771,65 @@
       "original_book_verified": false,
       "rules": [
         {
+          "key": "ChoiceSet",
+          "id": "channel-energy-polarity",
+          "label": "Channel Energy (Positive or Negative)",
+          "sourceTag": "class-feature:channel-energy:polarity",
+          "flag": "channelEnergyPolarity",
+          "prompt": "PF1.Choice.ChannelPolarity",
+          "choices": [
+            {
+              "value": "positive",
+              "label": "Positive Energy"
+            },
+            {
+              "value": "negative",
+              "label": "Negative Energy"
+            }
+          ],
+          "rollOptionPrefix": "self:channel-energy",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 40,
+            "originalBookVerified": false
+          }
+        },
+        {
           "key": "DamageDice",
-          "id": "channel-energy-dice",
-          "label": "Channel Energy",
-          "sourceTag": "class-feature:channel-energy:dice",
+          "id": "channel-energy-dice-positive",
+          "label": "Channel Positive Energy",
+          "sourceTag": "class-feature:channel-energy:dice:positive",
           "selector": "channel-energy",
           "diceNumber": "ceil(@classes.cleric.level / 2)",
           "dieSize": "d6",
           "damageType": "positive",
           "category": "energy",
           "multiplyOnCrit": false,
+          "predicate": [
+            {
+              "not": "self:channel-energy:negative"
+            }
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 40,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "DamageDice",
+          "id": "channel-energy-dice-negative",
+          "label": "Channel Negative Energy",
+          "sourceTag": "class-feature:channel-energy:dice:negative",
+          "selector": "channel-energy",
+          "diceNumber": "ceil(@classes.cleric.level / 2)",
+          "dieSize": "d6",
+          "damageType": "negative",
+          "category": "energy",
+          "multiplyOnCrit": false,
+          "predicate": [
+            "self:channel-energy:negative"
+          ],
           "citation": {
             "book": "Pathfinder RPG Core Rulebook",
             "page": 40,
@@ -72898,7 +75842,7 @@
           "label": "Channel Energy (Daily Uses)",
           "sourceTag": "class-feature:channel-energy:pool",
           "selector": "pool:channel-energy",
-          "value": "3 + max(0, @abilities.cha.mod)",
+          "value": "max(1, 3 + @abilities.cha.mod)",
           "bonusType": "untyped",
           "citation": {
             "book": "Pathfinder RPG Core Rulebook",
@@ -73316,6 +76260,70 @@
       ]
     },
     {
+      "id": "kkVnlOkjhww8MoHc",
+      "name": "Oracle's Curse",
+      "tag": "oracleCurse",
+      "abilityType": "ex",
+      "classes": [
+        "Oracle"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.kkVnlOkjhww8MoHc",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ChoiceSet",
+          "id": "oracle-curse-choice",
+          "label": "Oracle's Curse",
+          "sourceTag": "class-feature:oracle-curse",
+          "flag": "oracleCurse",
+          "prompt": "PF1.Choice.Curse",
+          "choices": [
+            {
+              "value": "blackened",
+              "label": "Blackened"
+            },
+            {
+              "value": "clouded-vision",
+              "label": "Clouded Vision"
+            },
+            {
+              "value": "deaf",
+              "label": "Deaf"
+            },
+            {
+              "value": "haunted",
+              "label": "Haunted"
+            },
+            {
+              "value": "lame",
+              "label": "Lame"
+            },
+            {
+              "value": "legalistic",
+              "label": "Legalistic"
+            },
+            {
+              "value": "tongues",
+              "label": "Tongues"
+            },
+            {
+              "value": "wasting",
+              "label": "Wasting"
+            }
+          ],
+          "adjustName": true,
+          "rollOptionPrefix": "self:oracle:curse",
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "page": 43,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "kmHyhrJZg8zE15oh",
       "name": "Twilight Talon Improvisation",
       "tag": "twilight_talon_improvisation",
@@ -73570,6 +76578,104 @@
       ]
     },
     {
+      "id": "kxAi5fSWizpfE4vY",
+      "name": "Smite Chaos",
+      "tag": "smiteChaos",
+      "abilityType": "su",
+      "classes": [
+        "Iron Knight"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.kxAi5fSWizpfE4vY",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "hk-smite-chaos-toggle",
+          "label": "Smite Chaos",
+          "sourceTag": "class-feature:hellknight:smite-chaos",
+          "domain": "all",
+          "option": "self:mode:smite-chaos",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "swift",
+          "resourceCost": {
+            "poolTag": "smite-chaos",
+            "amount": 1,
+            "per": "use"
+          },
+          "citation": {
+            "book": "Paizo PZO9226",
+            "page": 276,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "hk-smite-chaos-attack",
+          "label": "Smite Chaos (+Cha Attack)",
+          "sourceTag": "class-feature:hellknight:smite-chaos:attack",
+          "selector": "attack",
+          "value": "max(0, @abilities.cha.mod)",
+          "bonusType": "untyped",
+          "abilitySource": "cha",
+          "abilityDerivation": "untypedAbilityMod",
+          "predicate": [
+            "self:mode:smite-chaos",
+            "target:smited-by-self",
+            "target:alignment:chaotic"
+          ],
+          "citation": {
+            "book": "Paizo PZO9226",
+            "page": 276,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "hk-smite-chaos-damage",
+          "label": "Smite Chaos (+Level Damage)",
+          "sourceTag": "class-feature:hellknight:smite-chaos:damage",
+          "selector": "damage",
+          "value": "@classes.hellknight.level",
+          "bonusType": "untyped",
+          "predicate": [
+            "self:mode:smite-chaos",
+            "target:smited-by-self",
+            "target:alignment:chaotic"
+          ],
+          "citation": {
+            "book": "Paizo PZO9226",
+            "page": 276,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "hk-smite-chaos-ac",
+          "label": "Smite Chaos (+Cha Deflection AC)",
+          "sourceTag": "class-feature:hellknight:smite-chaos:ac",
+          "selector": "ac",
+          "value": "max(0, @abilities.cha.mod)",
+          "bonusType": "deflection",
+          "abilitySource": "cha",
+          "abilityDerivation": "typedFromAbility",
+          "predicate": [
+            "self:mode:smite-chaos",
+            "target:smited-by-self",
+            "target:alignment:chaotic"
+          ],
+          "citation": {
+            "book": "Paizo PZO9226",
+            "page": 276,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "kyXbAniqHTcnYbsA",
       "name": "Crystal Sight (SHA)",
       "tag": "crystal_sight_sha",
@@ -73602,6 +76708,84 @@
             "poolTag": "crystal-sight-sha",
             "amount": 1,
             "per": "use"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l0fOhTxi2Rme5T7Z",
+      "name": "Favored Terrain (HW)",
+      "tag": "favoredTerrainHw",
+      "abilityType": "ex",
+      "classes": [
+        "Horizon Walker"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.l0fOhTxi2Rme5T7Z",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "hw-favored-terrain-toggle",
+          "label": "In Horizon Walker Favored Terrain",
+          "sourceTag": "class-feature:horizon-walker:favored-terrain",
+          "domain": "all",
+          "option": "self:env:favored-terrain",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "passive",
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "page": 265,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "hw-favored-terrain-bonus",
+          "label": "Favored Terrain (Horizon Walker)",
+          "sourceTag": "class-feature:horizon-walker:favored-terrain:bonus",
+          "selector": [
+            "init",
+            "skill:knw",
+            "skill:per",
+            "skill:ste",
+            "skill:sur"
+          ],
+          "value": {
+            "field": "class:horizon_walker:level",
+            "brackets": [
+              {
+                "start": 1,
+                "end": 3,
+                "value": 2
+              },
+              {
+                "start": 4,
+                "end": 6,
+                "value": 4
+              },
+              {
+                "start": 7,
+                "end": 9,
+                "value": 6
+              },
+              {
+                "start": 10,
+                "value": 8
+              }
+            ]
+          },
+          "bonusType": "untyped",
+          "predicate": [
+            "self:env:favored-terrain"
+          ],
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "page": 265,
+            "originalBookVerified": false
           }
         }
       ]
@@ -73721,7 +76905,7 @@
     {
       "id": "l52geoeGQcQz84AE",
       "name": "Defensive Instinct",
-      "tag": "defensive_instinct",
+      "tag": "defensiveInstinct",
       "abilityType": "ex",
       "classes": [
         "Shifter"
@@ -73745,6 +76929,12 @@
           "abilitySource": "wis",
           "abilityDerivation": "untypedAbilityMod",
           "predicate": [
+            {
+              "gte": [
+                "class:shifter:level",
+                2
+              ]
+            },
             "self:unarmored",
             "self:no-shield",
             "self:load:light"
@@ -73766,6 +76956,12 @@
           "abilitySource": "wis",
           "abilityDerivation": "untypedAbilityMod",
           "predicate": [
+            {
+              "gte": [
+                "class:shifter:level",
+                2
+              ]
+            },
             "self:armor:nonmetal",
             {
               "not": "self:unarmored"
@@ -73782,7 +76978,7 @@
         {
           "key": "FlatModifier",
           "id": "defensive-instinct-level",
-          "label": "Defensive Instinct (Shifter Level Scaling)",
+          "label": "Defensive Instinct (Shifter Level Scaling L4/8/12/16/20)",
           "sourceTag": "class-feature:defensive-instinct:level",
           "selector": [
             "ac",
@@ -73791,6 +76987,12 @@
           "value": "floor(@classes.shifter.level / 4)",
           "bonusType": "untyped",
           "predicate": [
+            {
+              "gte": [
+                "class:shifter:level",
+                4
+              ]
+            },
             "self:unarmored",
             "self:no-shield",
             "self:load:light"
@@ -76733,6 +79935,58 @@
       ]
     },
     {
+      "id": "n76xySnThiCe1Bx3",
+      "name": "Parry (DUE)",
+      "tag": "parryDue",
+      "abilityType": "ex",
+      "classes": [
+        "Duelist"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.n76xySnThiCe1Bx3",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ActionTrigger",
+          "id": "duelist-parry-trigger",
+          "label": "Duelist Parry",
+          "sourceTag": "class-feature:duelist:parry",
+          "event": "on-attack-roll",
+          "actionCost": "immediate",
+          "weaponPreconditions": {
+            "meleeOnly": true,
+            "handedness": [
+              "light",
+              "1h"
+            ],
+            "damageTypes": [
+              "piercing"
+            ]
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:duelist:level",
+                2
+              ]
+            }
+          ],
+          "outcome": {
+            "kind": "prompt-reaction",
+            "promptLabel": "Parry Incoming Melee Attack",
+            "opposedRoll": "attack",
+            "onSuccess": "Negate incoming melee attack"
+          },
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 382,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "n9nNRePDWDGftoT4",
       "name": "Fire of Belief",
       "tag": "fireOfBelief",
@@ -77358,7 +80612,7 @@
           "label": "Protection Domain (all-saves)",
           "sourceTag": "class-feature:protection_domain:all-saves",
           "selector": "all-saves",
-          "value": "1 + floor(@classes.cleric.level / 5)",
+          "value": "1 + floor(max(@classes.cleric.level, @classes.inquisitor.level) / 5)",
           "bonusType": "resistance",
           "citation": {
             "book": "Paizo PZO1110",
@@ -77588,31 +80842,66 @@
     {
       "id": "nVwveeNV71Bg7YnY",
       "name": "Studied Combat",
-      "tag": "studied_combat",
+      "tag": "studiedCombat",
       "abilityType": "ex",
       "classes": [
         "Investigator"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.nVwveeNV71Bg7YnY",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "RollOption",
-          "id": "nVwveeNV71Bg7YnY-toggle",
+          "id": "studied-combat-toggle",
           "label": "Studied Combat",
-          "sourceTag": "class-feature:studied_combat",
+          "sourceTag": "class-feature:studied-combat",
           "domain": "all",
-          "option": "self:ability:studied-combat",
+          "option": "self:mode:studied-combat",
           "toggleable": true,
           "defaultValue": false,
-          "placement": "sheet-actions",
+          "placement": "combat-dock",
           "actionCost": "move",
+          "predicate": [
+            {
+              "gte": [
+                "class:investigator:level",
+                4
+              ]
+            }
+          ],
           "citation": {
-            "book": "Paizo PZO1129",
-            "originalBookVerified": false,
-            "page": 34
+            "book": "Advanced Class Guide",
+            "page": 34,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "studied-combat-bonus",
+          "label": "Studied Combat (+1/2 Investigator Level Insight)",
+          "sourceTag": "class-feature:studied-combat:bonus",
+          "selector": [
+            "melee-attack",
+            "melee-damage"
+          ],
+          "value": "floor(@classes.investigator.level / 2)",
+          "bonusType": "insight",
+          "predicate": [
+            "self:mode:studied-combat",
+            "target:studied-by-self",
+            {
+              "gte": [
+                "class:investigator:level",
+                4
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Advanced Class Guide",
+            "page": 34,
+            "originalBookVerified": false
           }
         }
       ]
@@ -79366,6 +82655,53 @@
       ]
     },
     {
+      "id": "okjQ77jSa3ZCywD5",
+      "name": "Natural Armor Increase",
+      "tag": "naturalArmorIncreaseDd",
+      "abilityType": "ex",
+      "classes": [
+        "Dragon Disciple"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.okjQ77jSa3ZCywD5",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "dd-natural-armor-bonus",
+          "label": "Dragon Disciple Natural Armor Increase (+1/+2/+3)",
+          "sourceTag": "class-feature:dragon-disciple:natural-armor",
+          "selector": "ac",
+          "value": {
+            "field": "class:dragon_disciple:level",
+            "brackets": [
+              {
+                "start": 1,
+                "end": 3,
+                "value": 1
+              },
+              {
+                "start": 4,
+                "end": 6,
+                "value": 2
+              },
+              {
+                "start": 7,
+                "value": 3
+              }
+            ]
+          },
+          "bonusType": "naturalArmor",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 380,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "olJX96Z42ysdW3m3",
       "name": "Racing Current (UC)",
       "tag": "racing_current_unchained",
@@ -79883,10 +83219,47 @@
       ]
     },
     {
+      "id": "p9koG7J03jg4WmyX",
+      "name": "Darkvision (SD)",
+      "tag": "darkvisionSd",
+      "abilityType": "ex",
+      "classes": [
+        "Shadowdancer"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.p9koG7J03jg4WmyX",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "sd-darkvision-range",
+          "label": "Shadowdancer Darkvision (60 ft.)",
+          "sourceTag": "class-feature:shadowdancer:darkvision",
+          "selector": "sense:darkvision",
+          "value": 60,
+          "bonusType": "untyped",
+          "predicate": [
+            {
+              "gte": [
+                "class:shadowdancer:level",
+                2
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 391,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "pEODJDoTk7uhCZY7",
       "name": "Trapfinding",
       "tag": "trapfinding",
-      "abilityType": null,
+      "abilityType": "ex",
       "classes": [
         "Rogue",
         "Rogue (Unchained)",
@@ -79894,22 +83267,39 @@
         "Slayer"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.pEODJDoTk7uhCZY7",
-      "source": "compiled",
+      "source": "curated",
       "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
           "key": "FlatModifier",
-          "id": "pEODJDoTk7uhCZY7-ch-0",
-          "label": "Trapfinding (skill:disableDevice)",
-          "sourceTag": "class-feature:trapfinding:skill:disableDevice",
+          "id": "trapfinding-disable-device",
+          "label": "Trapfinding (Disable Device)",
+          "sourceTag": "class-feature:trapfinding:disable-device",
           "selector": "skill:disableDevice",
-          "value": "max(1, floor(@classes.rogue.level / 2))",
+          "value": "max(1, floor(max(@classes.rogue.level, @classes.unchained_rogue.level, @classes.investigator.level, @classes.slayer.level) / 2))",
           "bonusType": "untyped",
           "citation": {
-            "book": "Paizo PZO1110",
-            "originalBookVerified": false,
-            "page": 63
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 68,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "trapfinding-perception-traps",
+          "label": "Trapfinding (Perception vs Traps)",
+          "sourceTag": "class-feature:trapfinding:perception",
+          "selector": "skill:perception",
+          "value": "max(1, floor(max(@classes.rogue.level, @classes.unchained_rogue.level, @classes.investigator.level, @classes.slayer.level) / 2))",
+          "bonusType": "untyped",
+          "predicate": [
+            "source:trap"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 68,
+            "originalBookVerified": false
           }
         }
       ]
@@ -80557,6 +83947,85 @@
       ]
     },
     {
+      "id": "pUO9Nn5TiAThJP5g",
+      "name": "Iron Knight Armor",
+      "tag": "ironKnightArmor",
+      "abilityType": "ex",
+      "classes": [
+        "Iron Knight"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.pUO9Nn5TiAThJP5g",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "hk-armor-max-dex",
+          "label": "Iron Knight Armor (+1/+2/+3 Max Dex)",
+          "sourceTag": "class-feature:hellknight:armor:max-dex",
+          "selector": "armor-max-dex:armor",
+          "value": {
+            "field": "class:hellknight:level",
+            "brackets": [
+              {
+                "start": 2,
+                "end": 4,
+                "value": 1
+              },
+              {
+                "start": 5,
+                "end": 7,
+                "value": 2
+              },
+              {
+                "start": 8,
+                "value": 3
+              }
+            ]
+          },
+          "bonusType": "untyped",
+          "citation": {
+            "book": "Paizo PZO9226",
+            "page": 276,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "hk-armor-acp",
+          "label": "Iron Knight Armor (-1/-2/-3 ACP Reduction)",
+          "sourceTag": "class-feature:hellknight:armor:acp",
+          "selector": "armor-check-penalty:armor",
+          "value": {
+            "field": "class:hellknight:level",
+            "brackets": [
+              {
+                "start": 2,
+                "end": 4,
+                "value": 1
+              },
+              {
+                "start": 5,
+                "end": 7,
+                "value": 2
+              },
+              {
+                "start": 8,
+                "value": 3
+              }
+            ]
+          },
+          "bonusType": "untyped",
+          "citation": {
+            "book": "Paizo PZO9226",
+            "page": 276,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "pVJhodGnj550G0Hq",
       "name": "Resilience of the Faithful",
       "tag": "resilience_of_the_faithful",
@@ -80755,6 +84224,245 @@
             "poolTag": "vaultkeeper-s-boon",
             "amount": 1,
             "per": "use"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pfDyCIrkgu01QUBl",
+      "name": "Precise Strike (DUE)",
+      "tag": "preciseStrikeDue",
+      "abilityType": "ex",
+      "classes": [
+        "Duelist"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.pfDyCIrkgu01QUBl",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "duelist-precise-strike",
+          "label": "Precise Strike (+Duelist Level Precision Damage)",
+          "sourceTag": "class-feature:duelist:precise-strike",
+          "selector": "melee-damage",
+          "value": "@classes.duelist.level",
+          "bonusType": "untyped",
+          "predicate": [
+            "item:light-or-1h-piercing",
+            "self:no-shield"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 382,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "ph7qA9fJX3iPuqxa",
+      "name": "Shifter Aspect",
+      "tag": "shifterAspect",
+      "abilityType": "su",
+      "classes": [
+        "Shifter"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.ph7qA9fJX3iPuqxa",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "shifter-aspect-toggle",
+          "label": "Shifter Minor Aspect",
+          "sourceTag": "class-feature:shifter:aspect",
+          "domain": "all",
+          "option": "self:mode:shifter-aspect",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "combat-dock",
+          "actionCost": "swift",
+          "resourceCost": {
+            "poolTag": "shifter-aspect",
+            "amount": 1,
+            "per": "minute"
+          },
+          "citation": {
+            "book": "Ultimate Wilderness",
+            "page": 25,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "ChoiceSet",
+          "id": "shifter-aspect-choice",
+          "label": "Shifter Aspect",
+          "sourceTag": "class-feature:shifter:aspect:choice",
+          "flag": "shifterAspect",
+          "prompt": "PF1.Choice.ShifterAspect",
+          "choices": [
+            {
+              "value": "bear",
+              "label": "Bear (+Con)"
+            },
+            {
+              "value": "bull",
+              "label": "Bull (+Str)"
+            },
+            {
+              "value": "deinonychus",
+              "label": "Deinonychus (+Init)"
+            },
+            {
+              "value": "falcon",
+              "label": "Falcon (+Perception)"
+            },
+            {
+              "value": "frog",
+              "label": "Frog (+Swim/Acrobatics)"
+            },
+            {
+              "value": "monkey",
+              "label": "Monkey (+Climb/Acrobatics)"
+            },
+            {
+              "value": "mouse",
+              "label": "Mouse (Evasion)"
+            },
+            {
+              "value": "owl",
+              "label": "Owl (+Stealth)"
+            },
+            {
+              "value": "stag",
+              "label": "Stag (+Speed)"
+            },
+            {
+              "value": "tiger",
+              "label": "Tiger (+Dex)"
+            },
+            {
+              "value": "wolf",
+              "label": "Wolf (Scent)"
+            }
+          ],
+          "adjustName": true,
+          "rollOptionPrefix": "self:shifter:aspect",
+          "citation": {
+            "book": "Ultimate Wilderness",
+            "page": 25,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "shifter-aspect-bull-str",
+          "label": "Bull Aspect (+2/+4/+6 Enhancement Str)",
+          "sourceTag": "class-feature:shifter:aspect:bull",
+          "selector": "str",
+          "value": {
+            "field": "class:shifter:level",
+            "brackets": [
+              {
+                "start": 1,
+                "end": 7,
+                "value": 2
+              },
+              {
+                "start": 8,
+                "end": 14,
+                "value": 4
+              },
+              {
+                "start": 15,
+                "value": 6
+              }
+            ]
+          },
+          "bonusType": "enhancement",
+          "predicate": [
+            "self:mode:shifter-aspect",
+            "self:shifter:aspect:bull"
+          ],
+          "citation": {
+            "book": "Ultimate Wilderness",
+            "page": 26,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "shifter-aspect-bear-con",
+          "label": "Bear Aspect (+2/+4/+6 Enhancement Con)",
+          "sourceTag": "class-feature:shifter:aspect:bear",
+          "selector": "con",
+          "value": {
+            "field": "class:shifter:level",
+            "brackets": [
+              {
+                "start": 1,
+                "end": 7,
+                "value": 2
+              },
+              {
+                "start": 8,
+                "end": 14,
+                "value": 4
+              },
+              {
+                "start": 15,
+                "value": 6
+              }
+            ]
+          },
+          "bonusType": "enhancement",
+          "predicate": [
+            "self:mode:shifter-aspect",
+            "self:shifter:aspect:bear"
+          ],
+          "citation": {
+            "book": "Ultimate Wilderness",
+            "page": 26,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "shifter-aspect-tiger-dex",
+          "label": "Tiger Aspect (+2/+4/+6 Enhancement Dex)",
+          "sourceTag": "class-feature:shifter:aspect:tiger",
+          "selector": "dex",
+          "value": {
+            "field": "class:shifter:level",
+            "brackets": [
+              {
+                "start": 1,
+                "end": 7,
+                "value": 2
+              },
+              {
+                "start": 8,
+                "end": 14,
+                "value": 4
+              },
+              {
+                "start": 15,
+                "value": 6
+              }
+            ]
+          },
+          "bonusType": "enhancement",
+          "predicate": [
+            "self:mode:shifter-aspect",
+            "self:shifter:aspect:tiger"
+          ],
+          "citation": {
+            "book": "Ultimate Wilderness",
+            "page": 26,
+            "originalBookVerified": false
           }
         }
       ]
@@ -81125,46 +84833,21 @@
         "Cavalier"
       ],
       "uuid": "Compendium.pf1-next.class-abilities.pqu1Mvo46iRpVH3I",
-      "source": "compiled",
-      "wasProseOnly": true,
+      "source": "curated",
+      "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
-          "key": "FlatModifier",
-          "id": "pqu1Mvo46iRpVH3I-fm-0",
-          "label": "Banner (+2 morale)",
-          "sourceTag": "class-feature:banner:all-saves",
-          "selector": "all-saves",
-          "value": 2,
-          "bonusType": "morale",
-          "citation": {
-            "book": "Paizo PZO1115",
-            "originalBookVerified": false,
-            "page": 34
-          },
-          "predicate": [
-            {
-              "gte": [
-                "class:cavalier:level",
-                5
-              ]
-            },
-            "source:fear"
-          ]
-        },
-        {
-          "key": "FlatModifier",
-          "id": "pqu1Mvo46iRpVH3I-fm-1",
-          "label": "Banner (+1 morale)",
-          "sourceTag": "class-feature:banner:attack",
-          "selector": "attack",
-          "value": 1,
-          "bonusType": "morale",
-          "citation": {
-            "book": "Paizo PZO1115",
-            "originalBookVerified": false,
-            "page": 34
-          },
+          "key": "RollOption",
+          "id": "banner-toggle",
+          "label": "Banner Displayed",
+          "sourceTag": "class-feature:banner",
+          "domain": "all",
+          "option": "self:mode:banner",
+          "toggleable": true,
+          "defaultValue": true,
+          "placement": "sheet-actions",
+          "actionCost": "passive",
           "predicate": [
             {
               "gte": [
@@ -81172,7 +84855,120 @@
                 5
               ]
             }
-          ]
+          ],
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "page": 34,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "banner-fear-saves",
+          "label": "Banner (Morale vs Fear)",
+          "sourceTag": "class-feature:banner:fear",
+          "selector": "all-saves",
+          "value": {
+            "field": "class:cavalier:level",
+            "brackets": [
+              {
+                "start": 5,
+                "end": 9,
+                "value": 2
+              },
+              {
+                "start": 10,
+                "end": 14,
+                "value": 3
+              },
+              {
+                "start": 15,
+                "end": 19,
+                "value": 4
+              },
+              {
+                "start": 20,
+                "value": 5
+              }
+            ]
+          },
+          "bonusType": "morale",
+          "predicate": [
+            "self:mode:banner",
+            "source:fear"
+          ],
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "page": 34,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "banner-charge-attack",
+          "label": "Banner (Morale Charge Attack)",
+          "sourceTag": "class-feature:banner:charge",
+          "selector": "attack",
+          "value": {
+            "field": "class:cavalier:level",
+            "brackets": [
+              {
+                "start": 5,
+                "end": 9,
+                "value": 1
+              },
+              {
+                "start": 10,
+                "end": 14,
+                "value": 2
+              },
+              {
+                "start": 15,
+                "end": 19,
+                "value": 3
+              },
+              {
+                "start": 20,
+                "value": 4
+              }
+            ]
+          },
+          "bonusType": "morale",
+          "predicate": [
+            "self:mode:banner",
+            "attack:charge"
+          ],
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "page": 34,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "Aura",
+          "id": "banner-aura",
+          "label": "Banner (60-ft. Aura)",
+          "sourceTag": "class-feature:banner:aura",
+          "slug": "cavalier-banner",
+          "radiusFt": 60,
+          "shape": "emanation",
+          "affects": "self-and-allies",
+          "requiresLineOfEffect": true,
+          "effects": [],
+          "predicate": [
+            "self:mode:banner",
+            {
+              "gte": [
+                "class:cavalier:level",
+                5
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "page": 34,
+            "originalBookVerified": false
+          }
         }
       ]
     },
@@ -83120,6 +86916,45 @@
       ]
     },
     {
+      "id": "r25Fa3dUO5iOWaci",
+      "name": "Surprise Spells",
+      "tag": "surpriseSpells",
+      "abilityType": "ex",
+      "classes": [
+        "Arcane Trickster"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.r25Fa3dUO5iOWaci",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "at-surprise-spells-marker",
+          "label": "Surprise Spells (Add Sneak Attack to Damaging Spells vs Flat-Footed)",
+          "sourceTag": "class-feature:arcane-trickster:surprise-spells",
+          "domain": "damage",
+          "option": "self:feature:surprise-spells",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "predicate": [
+            {
+              "gte": [
+                "class:arcane_trickster:level",
+                10
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 377,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "r3WmhyQ79ll1a7G4",
       "name": "Earth Element",
       "tag": "earthElement",
@@ -83833,7 +87668,7 @@
           "label": "Solitude Subdomain (all-saves)",
           "sourceTag": "class-feature:solitude_subdomain:all-saves",
           "selector": "all-saves",
-          "value": "1 + floor(@classes.cleric.level / 5)",
+          "value": "1 + floor(max(@classes.cleric.level, @classes.inquisitor.level) / 5)",
           "bonusType": "resistance",
           "citation": {
             "book": "Paizo PZO9443",
@@ -84322,6 +88157,45 @@
             "poolTag": "laughing-touch",
             "amount": 1,
             "per": "use"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rmzUjpMld0deM9Aa",
+      "name": "Mighty Rage (UC)",
+      "tag": "mightyRageUc",
+      "abilityType": "ex",
+      "classes": [
+        "Barbarian (Unchained)"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.rmzUjpMld0deM9Aa",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "mighty-rage-uc-marker",
+          "label": "Mighty Rage (Unchained +4/+4/+4, 4*lvl Temp HP)",
+          "sourceTag": "class-feature:mighty-rage-uc",
+          "domain": "all",
+          "option": "self:feature:mighty_rage_uc",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "predicate": [
+            {
+              "gte": [
+                "class:unchained_barbarian:level",
+                20
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Pathfinder Unchained",
+            "page": 11,
+            "originalBookVerified": false
           }
         }
       ]
@@ -85755,6 +89629,53 @@
       ]
     },
     {
+      "id": "sWvG2ksgBWOOK8zb",
+      "name": "Sneak Attack (AT)",
+      "tag": "sneakAttackAt",
+      "abilityType": "ex",
+      "classes": [
+        "Arcane Trickster"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.sWvG2ksgBWOOK8zb",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "DamageDice",
+          "id": "at-sneak-attack-dice",
+          "label": "Sneak Attack (Arcane Trickster)",
+          "sourceTag": "class-feature:arcane-trickster:sneak-attack",
+          "selector": "weapon-damage",
+          "diceNumber": "floor(@classes.arcane_trickster.level / 2)",
+          "dieSize": "d6",
+          "damageType": "precision",
+          "category": "precision",
+          "multiplyOnCrit": false,
+          "predicate": [
+            {
+              "gte": [
+                "class:arcane_trickster:level",
+                2
+              ]
+            },
+            {
+              "or": [
+                "target:flanked",
+                "target:denied-dex",
+                "self:mode:impromptu-sneak-attack"
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 376,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "sX5gXukiTYkgf8sD",
       "name": "Moonbeam",
       "tag": "moonbeam",
@@ -86122,6 +90043,49 @@
             "book": "Paizo PZO9461",
             "originalBookVerified": false,
             "page": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "slkhahdUVIOO2T69",
+      "name": "Canny Defense",
+      "tag": "cannyDefense",
+      "abilityType": "ex",
+      "classes": [
+        "Duelist"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.slkhahdUVIOO2T69",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "duelist-canny-defense",
+          "label": "Canny Defense (+min(Int, Duelist Level) Dodge AC)",
+          "sourceTag": "class-feature:duelist:canny-defense",
+          "selector": [
+            "ac",
+            "cmd"
+          ],
+          "value": "max(0, min(@abilities.int.mod, @classes.duelist.level))",
+          "bonusType": "dodge",
+          "abilitySource": "int",
+          "abilityDerivation": "untypedAbilityMod",
+          "predicate": [
+            {
+              "or": [
+                "self:unarmored",
+                "self:armor:light"
+              ]
+            },
+            "self:no-shield"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 382,
+            "originalBookVerified": false
           }
         }
       ]
@@ -87320,6 +91284,43 @@
             "book": "Paizo PZO1134",
             "originalBookVerified": false,
             "page": 17
+          }
+        }
+      ]
+    },
+    {
+      "id": "tV96T9shWgXEmYdi",
+      "name": "Order Disciplines",
+      "tag": "orderDisciplines",
+      "abilityType": "su",
+      "classes": [
+        "Iron Knight"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.tV96T9shWgXEmYdi",
+      "source": "compiled",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "tV96T9shWgXEmYdi-toggle",
+          "label": "Order Disciplines",
+          "sourceTag": "class-feature:orderDisciplines",
+          "domain": "all",
+          "option": "self:ability:order-disciplines",
+          "toggleable": true,
+          "defaultValue": false,
+          "placement": "sheet-actions",
+          "actionCost": "standard",
+          "citation": {
+            "book": "Paizo PZO9226",
+            "originalBookVerified": false,
+            "page": 277
+          },
+          "resourceCost": {
+            "poolTag": "order-disciplines",
+            "amount": 1,
+            "per": "use"
           }
         }
       ]
@@ -90305,6 +94306,46 @@
       ]
     },
     {
+      "id": "vTE94sQboMmdAakT",
+      "name": "Vigilante Specialization",
+      "tag": "vigilanteSpecialization",
+      "abilityType": "ex",
+      "classes": [
+        "Vigilante"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.vTE94sQboMmdAakT",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "ChoiceSet",
+          "id": "vigilante-specialization-choice",
+          "label": "Vigilante Specialization (Avenger or Stalker)",
+          "sourceTag": "class-feature:vigilante:specialization",
+          "flag": "vigilanteSpecialization",
+          "prompt": "PF1.Choice.VigilanteSpecialization",
+          "choices": [
+            {
+              "value": "avenger",
+              "label": "Avenger (Full BAB)"
+            },
+            {
+              "value": "stalker",
+              "label": "Stalker (Hidden Strike)"
+            }
+          ],
+          "adjustName": true,
+          "rollOptionPrefix": "self:vigilante:spec",
+          "citation": {
+            "book": "Ultimate Intrigue",
+            "page": 11,
+            "originalBookVerified": false
+          }
+        }
+      ]
+    },
+    {
       "id": "vTOtyGhb6uKUDLEI",
       "name": "Fire Sculptor",
       "tag": "fire_sculptor",
@@ -90708,6 +94749,37 @@
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
             "page": 118
+          }
+        }
+      ]
+    },
+    {
+      "id": "vfHfbU8054xqvz4K",
+      "name": "Hide in Plain Sight (SD)",
+      "tag": "hideInPlainSightSd",
+      "abilityType": "su",
+      "classes": [
+        "Shadowdancer"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.vfHfbU8054xqvz4K",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "sd-hips-marker",
+          "label": "Hide in Plain Sight (Stealth While Observed Near Dim Light)",
+          "sourceTag": "class-feature:shadowdancer:hips",
+          "domain": "all",
+          "option": "self:feature:hide-in-plain-sight",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 391,
+            "originalBookVerified": false
           }
         }
       ]
@@ -91461,7 +95533,7 @@
       ],
       "uuid": "Compendium.pf1-next.class-abilities.wO5J51vEaMyWpgWQ",
       "source": "compiled",
-      "wasProseOnly": true,
+      "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
@@ -91480,30 +95552,6 @@
             "originalBookVerified": false,
             "page": 12
           }
-        },
-        {
-          "key": "ResistanceDR",
-          "id": "wO5J51vEaMyWpgWQ-imm-0",
-          "label": "Stunning Shot (Immunity)",
-          "sourceTag": "class-feature:stunning_shot:immunity",
-          "kind": "immunity",
-          "citation": {
-            "book": "Paizo PZO1118",
-            "originalBookVerified": false,
-            "page": 12
-          },
-          "conditionOrTraitImmunities": [
-            "critical hits"
-          ],
-          "predicate": [
-            {
-              "gte": [
-                "class:gunslinger:level",
-                19
-              ]
-            },
-            "self:ability:stunning-shot"
-          ]
         }
       ]
     },
@@ -91589,6 +95637,45 @@
             "poolTag": "nanite-surge",
             "amount": 1,
             "per": "use"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wQzDpnuEOloBB7ZH",
+      "name": "Greater Rage (UC)",
+      "tag": "greaterRageUc",
+      "abilityType": "ex",
+      "classes": [
+        "Barbarian (Unchained)"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.wQzDpnuEOloBB7ZH",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "greater-rage-uc-marker",
+          "label": "Greater Rage (Unchained +3/+3/+3, 3*lvl Temp HP)",
+          "sourceTag": "class-feature:greater-rage-uc",
+          "domain": "all",
+          "option": "self:feature:greater_rage_uc",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden",
+          "predicate": [
+            {
+              "gte": [
+                "class:unchained_barbarian:level",
+                11
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Pathfinder Unchained",
+            "page": 11,
+            "originalBookVerified": false
           }
         }
       ]
@@ -93500,6 +97587,46 @@
             "book": "Paizo PZO1132",
             "originalBookVerified": false,
             "page": 52
+          }
+        }
+      ]
+    },
+    {
+      "id": "xY12ZvXpPPzfHTzM",
+      "name": "Sneak Attack (ASN)",
+      "tag": "sneakAttackAsn",
+      "abilityType": "ex",
+      "classes": [
+        "Assassin"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.xY12ZvXpPPzfHTzM",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "DamageDice",
+          "id": "asn-sneak-attack-dice",
+          "label": "Sneak Attack (Assassin)",
+          "sourceTag": "class-feature:assassin:sneak-attack",
+          "selector": "weapon-damage",
+          "diceNumber": "ceil(@classes.assassin.level / 2)",
+          "dieSize": "d6",
+          "damageType": "precision",
+          "category": "precision",
+          "multiplyOnCrit": false,
+          "predicate": [
+            {
+              "or": [
+                "target:flanked",
+                "target:denied-dex"
+              ]
+            }
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 378,
+            "originalBookVerified": false
           }
         }
       ]
@@ -98054,6 +102181,47 @@
             "poolTag": "taboo-domain-power",
             "amount": 1,
             "per": "use"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zxKQETM0tALg77LB",
+      "name": "Terrain Dominance",
+      "tag": "terrainDominance",
+      "abilityType": "su",
+      "classes": [
+        "Horizon Walker"
+      ],
+      "uuid": "Compendium.pf1-next.class-abilities.zxKQETM0tALg77LB",
+      "source": "curated",
+      "wasProseOnly": false,
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "FlatModifier",
+          "id": "hw-terrain-dominance-combat",
+          "label": "Terrain Dominance (+1 Attack/Damage vs Native Creatures)",
+          "sourceTag": "class-feature:horizon-walker:terrain-dominance",
+          "selector": [
+            "attack",
+            "damage"
+          ],
+          "value": 1,
+          "bonusType": "untyped",
+          "predicate": [
+            {
+              "gte": [
+                "class:horizon_walker:level",
+                3
+              ]
+            },
+            "target:terrain-dominated"
+          ],
+          "citation": {
+            "book": "Advanced Player's Guide",
+            "page": 266,
+            "originalBookVerified": false
           }
         }
       ]

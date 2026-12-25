@@ -1,0 +1,24 @@
+_id: vfHfbU8054xqvz4K
+_key: '!items!vfHfbU8054xqvz4K'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/skills/shadow_11.jpg
+name: Hide in Plain Sight (SD)
+system:
+  abilityType: su
+  associations:
+    classes:
+      - Shadowdancer
+  description:
+    value: >-
+      <p>A shadowdancer can use the Stealth skill even while being
+      observed. As long as she is within 10 feet of an area of dim light,
+      a shadowdancer can hide herself from view in the open without
+      anything to actually hide behind.</p>
+  sources:
+    - id: PZO1110
+      pages: 391
+  subType: classFeat
+  tag: hideInPlainSightSd
+type: feat

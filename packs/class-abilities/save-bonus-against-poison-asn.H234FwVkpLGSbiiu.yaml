@@ -1,0 +1,23 @@
+_id: H234FwVkpLGSbiiu
+_key: '!items!H234FwVkpLGSbiiu'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/skills/violet_16.jpg
+name: Save Bonus against Poison
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Assassin
+  description:
+    value: >-
+      <p>At 2nd level, an assassin gains a +1 saving throw bonus against
+      poisons. This bonus increases by +1 every two assassin levels
+      thereafter, to a maximum of +5 at 10th level.</p>
+  sources:
+    - id: PZO1110
+      pages: 379
+  subType: classFeat
+  tag: saveBonusAgainstPoisonAsn
+type: feat

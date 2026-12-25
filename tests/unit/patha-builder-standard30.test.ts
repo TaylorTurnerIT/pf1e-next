@@ -266,7 +266,9 @@ describe("Path A-2: Core Builder & Prerequisite DAG Standard-30 Fixes", () => {
     expect(computeEffectiveFighterLevel({ fighter: 4 })).toBe(4);
     expect(computeEffectiveFighterLevel({ brawler: 8 })).toBe(8);
     expect(computeEffectiveFighterLevel({ swashbuckler: 12 })).toBe(12);
-    expect(computeEffectiveFighterLevel({ warpriest: 12 })).toBe(12);
+    // ACG p. 60: Warpriest Fighter-level equivalence applies strictly in warpriest_bonus slots
+    expect(computeEffectiveFighterLevel({ warpriest: 12 })).toBe(0);
+    expect(computeEffectiveFighterLevel({ warpriest: 12 }, [], { featSlotKind: "warpriest_bonus" })).toBe(12);
     expect(computeEffectiveFighterLevel({ magus: 9 })).toBe(0);
     expect(computeEffectiveFighterLevel({ magus: 10 })).toBe(5);
     expect(computeEffectiveFighterLevel({ magus: 12 })).toBe(6);
@@ -303,10 +305,12 @@ describe("Path A-2: Core Builder & Prerequisite DAG Standard-30 Fixes", () => {
     };
 
     const wpOwned = ["feat:weapon_focus", "feat:weapon_specialization", "feat:greater_weapon_focus"];
-    expect(checkFeatPrerequisites(ws, makeBaseState({ classLevels: { warpriest: 4 }, characterLevel: 4, bab: 3, ownedFeats: wpOwned })).legal).toBe(true);
-    expect(checkFeatPrerequisites(ws, makeBaseState({ classLevels: { warpriest: 3 }, characterLevel: 3, bab: 2, ownedFeats: wpOwned })).legal).toBe(false);
-    expect(checkFeatPrerequisites(gwf, makeBaseState({ classLevels: { warpriest: 8 }, characterLevel: 8, bab: 6, ownedFeats: wpOwned })).legal).toBe(true);
-    expect(checkFeatPrerequisites(gws, makeBaseState({ classLevels: { warpriest: 12 }, characterLevel: 12, bab: 9, ownedFeats: wpOwned })).legal).toBe(true);
+    // Warpriest qualifies inside warpriest_bonus slots, NOT in general feat slots (ACG p. 60)
+    expect(checkFeatPrerequisites(ws, makeBaseState({ classLevels: { warpriest: 4 }, characterLevel: 4, bab: 3, ownedFeats: wpOwned })).legal).toBe(false);
+    expect(checkFeatPrerequisites(ws, makeBaseState({ classLevels: { warpriest: 4 }, characterLevel: 4, bab: 3, ownedFeats: wpOwned, featSlotKind: "warpriest_bonus" })).legal).toBe(true);
+    expect(checkFeatPrerequisites(ws, makeBaseState({ classLevels: { warpriest: 3 }, characterLevel: 3, bab: 2, ownedFeats: wpOwned, featSlotKind: "warpriest_bonus" })).legal).toBe(false);
+    expect(checkFeatPrerequisites(gwf, makeBaseState({ classLevels: { warpriest: 8 }, characterLevel: 8, bab: 6, ownedFeats: wpOwned, featSlotKind: "warpriest_bonus" })).legal).toBe(true);
+    expect(checkFeatPrerequisites(gws, makeBaseState({ classLevels: { warpriest: 12 }, characterLevel: 12, bab: 9, ownedFeats: wpOwned, featSlotKind: "warpriest_bonus" })).legal).toBe(true);
 
     // Negative boundary: Cleric L12 MUST fail all three
     expect(checkFeatPrerequisites(ws, makeBaseState({ classLevels: { cleric: 12 }, ownedFeats: wpOwned })).legal).toBe(false);

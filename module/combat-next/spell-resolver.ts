@@ -46,6 +46,7 @@ import {
 import { createRuleCitation, type RuleCitation, type SaveKey } from "../engine/types";
 import { isConditionOrTraitImmune } from "./conditions-next";
 import { evaluateSwarmDefenses, isSwarmImmuneToSingleTargetSpell } from "./universal-monster-rules";
+import { evaluateMesmeristStare } from "../rules/occult-subsystems-engine";
 
 // ============================================================================
 // Deterministic Injectable RNG
@@ -349,6 +350,19 @@ export interface SpellTargetInput {
   readonly mirrorImages?: number;
   /** True when the target is invisible (for Mirror Image / concealment evaluation). */
   readonly invisible?: boolean;
+  /** True when the target is an unattended object (auto-disbelieves Shadow Magic per CRB pp. 340-341). */
+  readonly isObject?: boolean;
+  /** True when the target stands inside an Antimagic Field (CRB p. 241). */
+  readonly inAntimagicField?: boolean;
+  /** Optional active Mesmerist Hypnotic Stare & Psychic Inception metadata on this target (OA pp. 39-43). */
+  readonly mesmeristStare?: {
+    readonly mesmeristLevel: number;
+    readonly targetStaredAt?: boolean;
+    readonly rangeFt?: number;
+    readonly hasPsychicInception?: boolean;
+    /** Optional deterministic d100 roll (`<= 50` succeeds) for Psychic Inception's 50% mind-affecting bypass. */
+    readonly psychicInceptionRoll?: number;
+  } | null;
   /** Evaluated active protective buff immunities & non-stacking bonuses from `evaluateSpellDefenseProtections`. */
   readonly spellProtections?: SpellDefenseProtectionsResult;
   /** Optional pre-rolled d20 values for interactive table play or targeted overrides. */
@@ -427,6 +441,8 @@ export interface ShadowMagicSpellConfig {
    * (<= effectiveReality * 100) per CRB p. 340.
    */
   readonly rollNonDamagingRealityCheck?: boolean;
+  /** Explicit override for damaging vs nondamaging shadow spells (defaults to `rawParts.length > 0`). */
+  readonly isDamaging?: boolean;
 }
 
 /**
@@ -467,6 +483,40 @@ export interface SpellCasterInput {
   readonly spellPenetrationBonus?: number;
   /** True if the caster is an NPC (used by GM Privacy Mode to hide spell DC from players). */
   readonly isNpc?: boolean;
+  /** True when the caster is inside an Antimagic Field (CRB p. 241). */
+  readonly inAntimagicField?: boolean;
+  /** True when the caster is in Barbarian / Unchained Barbarian Rage (CRB p. 33). */
+  readonly isRaging?: boolean;
+  /** True when the caster is in Bloodrager Bloodrage (ACG p. 17). */
+  readonly isBloodraging?: boolean;
+  /** True when the caster has Bloodcasting (ACG p. 17: permits Bloodrager spells during Bloodrage). */
+  readonly hasBloodcasting?: boolean;
+  /** True when the cast spell belongs to the Bloodrager spell list (for Bloodcasting exemption). */
+  readonly isBloodragerSpell?: boolean;
+  /** True when the caster accepted Skald Inspired Rage (ACG p. 49: blocks spellcasting). */
+  readonly isInspiredRage?: boolean;
+  readonly acceptedInspiredRage?: boolean;
+  /** Active polymorph spellcasting component restrictions from `evaluatePolymorphSpellcastingRestrictions` (CRB p. 212). */
+  readonly polymorphRestrictions?: {
+    readonly canSpeak?: boolean;
+    readonly canPerformSomatic?: boolean;
+    readonly canAccessMaterialComponents?: boolean;
+    readonly canBypassInexpensiveMaterials?: boolean;
+  } | null;
+  /** Active condition slugs on the caster (e.g. `["shaken"]` for Psychic emotion component lockouts, OA p. 144). */
+  readonly statuses?: readonly string[];
+  /** Optional active roll-option tags on the caster (`self:mode:rage`, `self:mode:bloodrage`, `self:mode:inspired-rage`, `self:feature:bloodcasting`, `self:condition:antimagic-field`). */
+  readonly activeOptions?: readonly string[] | ReadonlySet<string>;
+}
+
+export interface SpellComponentsSpec {
+  readonly verbal?: boolean;
+  readonly somatic?: boolean;
+  readonly material?: boolean;
+  readonly costlyMaterial?: boolean;
+  readonly focus?: boolean;
+  readonly emotion?: boolean;
+  readonly thought?: boolean;
 }
 
 export interface SpellCastContextMetadata {
@@ -530,6 +580,21 @@ export interface SpellCastInput {
   readonly projectileDamageParts?: readonly (readonly DamagePart[])[];
   /** Weaponlike spell touch-attack spec (CRB pp. 184, 337: Touch AC, concealment, Mirror Image, 20/×2 crits). */
   readonly touchAttack?: SpellTouchAttackSpec;
+  /** Optional spell component requirements enforced against Polymorph & Psychic emotion lockouts. */
+  readonly components?: SpellComponentsSpec;
+  /** True when the cast occurs inside an Antimagic Field (CRB p. 241). */
+  readonly inAntimagicField?: boolean;
+  /** True when the spell is cast from the Bloodrager spell list (permits Bloodcasting while Bloodraging). */
+  readonly isBloodragerSpell?: boolean;
+  /** Optional caster-side Mesmerist Hypnotic Stare configuration (applies to targets in `targetIds` or all included targets). */
+  readonly mesmeristStare?: {
+    readonly mesmeristLevel: number;
+    readonly targetStaredAt?: boolean;
+    readonly rangeFt?: number;
+    readonly hasPsychicInception?: boolean;
+    readonly targetIds?: readonly string[];
+    readonly psychicInceptionRoll?: number;
+  } | null;
   readonly targets: readonly SpellTargetInput[];
   readonly rng?: SpellRngInput;
 }
@@ -1030,12 +1095,133 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
     input.excludedTargetIds ?? [],
   );
 
+  // CRB pp. 340-341: Shadow Magic spells ALWAYS allow Spell Resistance (`SR: yes`), even when mimicking `SR: no`.
+  const effectiveSrApplies = Boolean(input.sr || input.shadowMagic);
+
+  // Cast-time lockout enforcement: Antimagic Field (CRB p. 241), Rage / Bloodrage (unless Bloodcasting) /
+  // Inspired Rage (CRB p. 33, ACG pp. 17, 49), Polymorph V/S/M restrictions (CRB p. 212), and Psychic emotion (OA p. 144).
+  const casterOpts = new Set<string>(
+    input.caster.activeOptions
+      ? [...input.caster.activeOptions].map((o) => String(o).trim().toLowerCase())
+      : [],
+  );
+  const makeBlockedResolution = (reason: string, analytics: ShadowCastResult | null = null): SpellCastResolution => ({
+    spellId: input.id ?? input.spellName.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+    spellName: input.spellName,
+    spellLevel: Math.max(0, Math.trunc(input.spellLevel)),
+    school: input.school ?? null,
+    img: input.img ?? null,
+    caster: {
+      id: input.caster.id ?? "caster",
+      name: input.caster.name,
+      ...(input.caster.publicName ? { publicName: input.caster.publicName } : {}),
+      casterLevel,
+      spellPenetrationBonus: spBonus,
+      isNpc: casterIsNpc,
+    },
+    ...(input.spellContext ? { spellContext: input.spellContext } : {}),
+    srApplies: effectiveSrApplies,
+    saveSpec: input.save ?? null,
+    saveResolutionMode,
+    targetFilter,
+    rawDamageTotal: 0,
+    rawDamageParts: [],
+    conditions: [],
+    shadowMagic: input.shadowMagic ?? null,
+    shadowAnalytics: analytics,
+    metamagicSummary: input.metamagicSummary ?? null,
+    damageFormulaLabel: input.damageFormulaLabel ?? null,
+    outcomes: [],
+    skippedTargets: skipped,
+    blocked: true,
+    blockedReason: reason,
+    effectUuid: input.effectUuid ?? null,
+    effectLabel: input.effectLabel ?? null,
+    template: input.template ?? null,
+    originalBookVerified: false,
+  });
+
+  if (
+    input.inAntimagicField
+    || input.caster.inAntimagicField
+    || casterOpts.has("self:condition:antimagic-field")
+    || casterOpts.has("in-antimagic-field")
+  ) {
+    return makeBlockedResolution("Spellcasting is suppressed inside an Antimagic Field (CRB p. 241).");
+  }
+
+  const casterIsRaging = Boolean(
+    input.caster.isRaging
+    || casterOpts.has("self:mode:rage")
+    || casterOpts.has("self:condition:raging")
+    || casterOpts.has("self:condition:rage"),
+  );
+  const casterIsInspiredRage = Boolean(
+    input.caster.isInspiredRage
+    || input.caster.acceptedInspiredRage
+    || casterOpts.has("self:mode:inspired-rage")
+    || casterOpts.has("self:condition:inspired-rage"),
+  );
+  const casterIsBloodraging = Boolean(
+    input.caster.isBloodraging
+    || casterOpts.has("self:mode:bloodrage")
+    || casterOpts.has("self:condition:bloodrage"),
+  );
+  const casterHasBloodcasting = Boolean(
+    input.caster.hasBloodcasting
+    || casterOpts.has("self:feature:bloodcasting"),
+  );
+  const isBloodragerSpell = input.isBloodragerSpell ?? input.caster.isBloodragerSpell ?? true;
+
+  if (casterIsRaging) {
+    return makeBlockedResolution("Cannot cast spells while Raging (CRB p. 33).");
+  }
+  if (casterIsInspiredRage) {
+    return makeBlockedResolution("Cannot cast spells while accepting Skald Inspired Rage (ACG p. 49).");
+  }
+  if (casterIsBloodraging && !(casterHasBloodcasting && isBloodragerSpell)) {
+    return makeBlockedResolution(
+      casterHasBloodcasting
+        ? "Bloodcasting permits only Bloodrager spells while Bloodraging (ACG p. 17)."
+        : "Cannot cast spells while Bloodraging without Bloodcasting (ACG p. 17).",
+    );
+  }
+
+  if (input.caster.polymorphRestrictions && input.components) {
+    const poly = input.caster.polymorphRestrictions;
+    const comp = input.components;
+    if (comp.verbal && poly.canSpeak === false) {
+      return makeBlockedResolution("Polymorph form cannot provide Verbal (V) component (CRB p. 212).");
+    }
+    if (comp.somatic && poly.canPerformSomatic === false) {
+      return makeBlockedResolution("Polymorph form cannot provide Somatic (S) component (CRB p. 212).");
+    }
+    if ((comp.costlyMaterial || comp.focus) && poly.canAccessMaterialComponents === false) {
+      return makeBlockedResolution("Melded gear blocks costly Material/Focus component while polymorphed (CRB p. 212).");
+    }
+    if (
+      comp.material
+      && poly.canAccessMaterialComponents === false
+      && !poly.canBypassInexpensiveMaterials
+    ) {
+      return makeBlockedResolution("Melded gear blocks Material (M) component without Eschew Materials (CRB p. 212).");
+    }
+  }
+
+  if (input.components?.emotion && input.caster.statuses && input.caster.statuses.length > 0) {
+    const emotionRes = evaluatePsychicEmotionRestriction(input.caster.statuses, true);
+    if (!emotionRes.allowed) {
+      return makeBlockedResolution(emotionRes.reason ?? "Blocked by Psychic emotion component restriction (OA p. 144).");
+    }
+  }
+
   let shadowAnalytics: ShadowCastResult | null = null;
   let shadowDisbeliefDc = 0;
   let shadowEffectiveReality = 1.0;
 
   if (input.shadowMagic) {
     const sm = input.shadowMagic;
+    const shadowIsDamaging = sm.isDamaging ?? (rawParts.length > 0);
     shadowEffectiveReality = effectiveRealityFraction(sm.spellKey, Boolean(sm.solidShadows));
     shadowDisbeliefDc = computeShadowDC({
       spellKey: sm.spellKey,
@@ -1057,46 +1243,16 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
       mimickedSpellLevel: sm.mimickedSpellLevel,
       metamagicReducer: sm.metamagicReducer,
       metamagicRod: sm.metamagicRod,
+      isDamaging: shadowIsDamaging,
     });
 
     // Master Spec v2.5 L4.4 (Tier3Systems.lean:281, Tier5Unified.lean:120):
     // Enforce cast-time shadow legality gate BEFORE emitting any target damage or outcomes!
     if (!shadowAnalytics.legal) {
-      return {
-        spellId: input.id ?? input.spellName.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-        spellName: input.spellName,
-        spellLevel: Math.max(0, Math.trunc(input.spellLevel)),
-        school: input.school ?? null,
-        img: input.img ?? null,
-        caster: {
-          id: input.caster.id ?? "caster",
-          name: input.caster.name,
-          ...(input.caster.publicName ? { publicName: input.caster.publicName } : {}),
-          casterLevel,
-          spellPenetrationBonus: spBonus,
-          isNpc: casterIsNpc,
-        },
-        ...(input.spellContext ? { spellContext: input.spellContext } : {}),
-        srApplies: input.sr,
-        saveSpec: input.save ?? null,
-        saveResolutionMode,
-        targetFilter,
-        rawDamageTotal: 0,
-        rawDamageParts: [],
-        conditions: [],
-        shadowMagic: input.shadowMagic,
+      return makeBlockedResolution(
+        shadowAnalytics.blockedReason ?? "Illegal shadow magic spell cast.",
         shadowAnalytics,
-        metamagicSummary: input.metamagicSummary ?? null,
-        damageFormulaLabel: input.damageFormulaLabel ?? null,
-        outcomes: [],
-        skippedTargets: skipped,
-        blocked: true,
-        blockedReason: shadowAnalytics.blockedReason ?? "Illegal shadow magic spell cast.",
-        effectUuid: input.effectUuid ?? null,
-        effectLabel: input.effectLabel ?? null,
-        template: input.template ?? null,
-        originalBookVerified: false,
-      };
+      );
     }
   }
 
@@ -1138,7 +1294,45 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
       target.isConstruct || target.defenses?.isConstruct || creatureTypesLower.includes("construct"),
     );
     const targetIsPlant = creatureTypesLower.includes("plant");
+    const targetIsOoze = creatureTypesLower.includes("ooze");
+    // Bestiary p. 310: Vermin are mindless (immune to mind-affecting) unless explicitly intelligent (`mindless === false`).
+    const targetIsMindlessVermin = creatureTypesLower.includes("vermin") && target.mindless !== false;
+    const targetIsObject = Boolean(target.isObject || creatureTypesLower.includes("object"));
     const targetProtections = target.spellProtections;
+
+    const rawTargetImmuneMindAffecting = Boolean(
+      target.mindless
+      || targetIsUndead
+      || targetIsConstruct
+      || targetIsPlant
+      || targetIsOoze
+      || targetIsMindlessVermin
+      || isConditionOrTraitImmune("mind-affecting", targetCondImm),
+    );
+
+    // Mesmerist Hypnotic Stare (`-2` / `-3` Will) & Psychic Inception (50% mind-affecting immunity bypass, OA pp. 39-43).
+    const activeStareInput =
+      target.mesmeristStare
+      ?? (input.mesmeristStare && (!input.mesmeristStare.targetIds || input.mesmeristStare.targetIds.includes(target.id))
+        ? input.mesmeristStare
+        : null);
+    const mesmeristStareResult = activeStareInput
+      ? evaluateMesmeristStare({
+          mesmeristLevel: activeStareInput.mesmeristLevel,
+          targetStaredAt: activeStareInput.targetStaredAt ?? true,
+          triggerSource: "mesmerist",
+          ...(activeStareInput.rangeFt !== undefined ? { rangeFt: activeStareInput.rangeFt } : {}),
+          targetImmuneMindAffecting: rawTargetImmuneMindAffecting,
+          hasPsychicInception: activeStareInput.hasPsychicInception,
+        })
+      : null;
+    const stareWillPenalty = mesmeristStareResult?.hypnoticStareActive
+      ? mesmeristStareResult.willSavePenalty
+      : 0;
+    if (stareWillPenalty < 0) {
+      notes.push(`Mesmerist Hypnotic Stare (${stareWillPenalty} Will)`);
+    }
+
     const targetState: TargetSpellResolutionState = {
       saves: { ...target.saves },
       sr: targetSr,
@@ -1155,9 +1349,12 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
       ...(targetProtections ? { spellProtections: targetProtections } : {}),
     };
 
-    // 0. Creature-type / Swarm / Protective-Buff / Shield / Condition Spell Immunities
+    // 0. Antimagic Field / Creature-type / Swarm / Protective-Buff / Shield / Condition Spell Immunities
     let spellImmunityReason: string | null = null;
-    if (isMagicMissile && target.hasShieldSpell) {
+    if (target.inAntimagicField) {
+      spellImmunityReason = "Target is inside an Antimagic Field (CRB p. 241)";
+    }
+    if (!spellImmunityReason && isMagicMissile && target.hasShieldSpell) {
       spellImmunityReason = "Blocked by Shield spell (CRB p. 342)";
     }
     if (!spellImmunityReason && !isAreaEffect && target.defenses?.swarmSize) {
@@ -1169,18 +1366,19 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
         spellImmunityReason = "Swarm is immune to single-target spells";
       }
     }
-    if (
-      !spellImmunityReason
-      && isMindAffectingSpell
-      && (
-        target.mindless
-        || targetIsUndead
-        || targetIsConstruct
-        || targetIsPlant
-        || isConditionOrTraitImmune("mind-affecting", targetCondImm)
-      )
-    ) {
-      spellImmunityReason = "Target is immune to mind-affecting effects";
+    if (!spellImmunityReason && isMindAffectingSpell && rawTargetImmuneMindAffecting) {
+      if (mesmeristStareResult?.hypnoticStareActive && mesmeristStareResult.psychicInceptionActive) {
+        const inceptionRoll = activeStareInput?.psychicInceptionRoll ?? rng.rollDie(100);
+        if (inceptionRoll <= mesmeristStareResult.mindAffectingEffectChancePct) {
+          notes.push(
+            `Mesmerist Psychic Inception bypassed mind-affecting immunity (d% ${inceptionRoll} <= ${mesmeristStareResult.mindAffectingEffectChancePct}%)`,
+          );
+        } else {
+          spellImmunityReason = `Mesmerist Psychic Inception 50% check failed (d% ${inceptionRoll} > ${mesmeristStareResult.mindAffectingEffectChancePct}%)`;
+        }
+      } else {
+        spellImmunityReason = "Target is immune to mind-affecting effects";
+      }
     }
     if (!spellImmunityReason && isDeathSpell && (targetIsUndead || targetIsConstruct)) {
       spellImmunityReason = "Target is immune to death effects";
@@ -1225,7 +1423,7 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
         affected: false,
         sr: {
           checked: false,
-          status: input.sr ? (targetSr > 0 ? "not-applicable" : "no-sr") : "not-applicable",
+          status: effectiveSrApplies ? (targetSr > 0 ? "not-applicable" : "no-sr") : "not-applicable",
           targetSr,
           natural: null,
           casterLevel,
@@ -1245,9 +1443,9 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
       continue;
     }
 
-    // 1. Spell Resistance Check (skipped cleanly when sr === false, target has no SR, or target lowers SR)
+    // 1. Spell Resistance Check (CRB pp. 340-341: Shadow Magic ALWAYS allows SR even if `input.sr === false`).
     let srOutcome: SpellResistanceOutcome;
-    if (!input.sr) {
+    if (!effectiveSrApplies) {
       srOutcome = {
         checked: false,
         status: "not-applicable",
@@ -1337,16 +1535,45 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
       continue;
     }
 
-    // 2. Shadow Magic Disbelief Check (CRB pp. 340-341; willing allies always get 100% reality;
+    // 2. Shadow Magic Disbelief Check (CRB pp. 340-341: willing allies get 100% reality;
+    //    objects automatically disbelieve; nondamaging Shadow Evocation uses `disbelievedMultiplier` = 0%;
     //    defer PC disbelief in prompt modes instead of eagerly auto-rolling!)
     let shadowOutcome: ShadowDisbeliefOutcome | null = null;
     if (input.shadowMagic && shadowAnalytics) {
       const willing = Boolean(target.willing);
+      const disbelievedMult = shadowAnalytics.disbelievedMultiplier;
+      const effectiveWillForShadow = target.saves.will + stareWillPenalty;
       const shouldDeferDisbelief =
         !willing
+        && !targetIsObject
         && target.preRolled?.disbelief === undefined
         && (saveResolutionMode === "prompt-all" || (saveResolutionMode === "auto-npc-prompt-pc" && !isNpc));
-      if (willing) {
+      if (targetIsObject) {
+        const realityPercent = Math.round(disbelievedMult * 100);
+        shadowOutcome = {
+          active: true,
+          status: "resolved",
+          spellKey: shadowAnalytics.spellKey,
+          spellName: shadowAnalytics.spellName,
+          solidShadows: shadowAnalytics.solidShadows,
+          legal: shadowAnalytics.legal,
+          blockedReason: shadowAnalytics.blockedReason,
+          effectiveSlotLevel: shadowAnalytics.effectiveSlotLevel,
+          disbeliefDc: shadowDisbeliefDc,
+          willing: false,
+          checked: false,
+          natural: null,
+          willBonus: effectiveWillForShadow,
+          total: null,
+          disbelieved: true,
+          baseReality: shadowAnalytics.baseReality,
+          effectiveReality: shadowEffectiveReality,
+          realityMultiplier: disbelievedMult,
+          realityPercent,
+          originalBookVerified: false,
+        };
+        notes.push(`Object automatically disbelieves shadow spell (${realityPercent}% reality, CRB pp. 340-341)`);
+      } else if (willing) {
         shadowOutcome = {
           active: true,
           status: "willing",
@@ -1360,7 +1587,7 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
           willing: true,
           checked: false,
           natural: null,
-          willBonus: target.saves.will,
+          willBonus: effectiveWillForShadow,
           total: null,
           disbelieved: false,
           baseReality: shadowAnalytics.baseReality,
@@ -1384,7 +1611,7 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
           willing: false,
           checked: false,
           natural: null,
-          willBonus: target.saves.will,
+          willBonus: effectiveWillForShadow,
           total: null,
           disbelieved: false,
           baseReality: shadowAnalytics.baseReality,
@@ -1397,12 +1624,12 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
         const roll = rollSavingThrow(
           "will",
           shadowDisbeliefDc,
-          target.saves.will,
+          effectiveWillForShadow,
           rng,
           target.preRolled?.disbelief,
         );
         const disbelieved = roll.passed;
-        const realityMultiplier = disbelieved ? shadowEffectiveReality : 1.0;
+        const realityMultiplier = disbelieved ? disbelievedMult : 1.0;
         const realityPercent = Math.round(realityMultiplier * 100);
         shadowOutcome = {
           active: true,
@@ -1417,7 +1644,7 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
           willing: false,
           checked: true,
           natural: roll.natural,
-          willBonus: target.saves.will,
+          willBonus: effectiveWillForShadow,
           total: roll.total,
           disbelieved,
           baseReality: shadowAnalytics.baseReality,
@@ -1467,6 +1694,8 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
       let totalRayFinalHp = 0;
       let lastRayDamageResult: DamageResolutionResult | null = null;
       const combinedPartBreakdowns: DamageResolutionResult["partBreakdowns"][number][] = [];
+      let volleyPrecisionApplied = false;
+      const shadowPending = shadowOutcome?.status === "pending";
 
       for (let pIdx = 0; pIdx < projCount; pIdx += 1) {
         const nat = nextAttackD20();
@@ -1474,6 +1703,7 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
         const hitsAc = nat === 1 ? false : (nat === 20 ? true : total >= targetTouchAc);
         let concealmentMissChance = 0;
         let concealmentMissed = false;
+        let unseenInDarknessOrFog = false;
         let mirrorImageOutcome: string | null = null;
         let hitRealTarget = hitsAc;
         let critThreat = false;
@@ -1482,18 +1712,29 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
         let appliedCritMult = 1;
         let projFinalHp = 0;
 
-        if (hitsAc && (concealmentSources.length > 0 || ta.counters?.attackerBlinded)) {
+        if (concealmentSources.length > 0 || ta.counters?.attackerBlinded) {
           const concRes = evaluateConcealmentMissChance({
             sources: concealmentSources,
             attackMode,
             requiresAttackRoll: true,
             counters: ta.counters,
-            rng: combatRngAdapter,
+            ...(hitsAc ? { rng: combatRngAdapter } : {}),
           });
-          concealmentMissChance = concRes.effectiveMissChance;
-          if (concRes.missed === true) {
-            concealmentMissed = true;
-            hitRealTarget = false;
+          unseenInDarknessOrFog = concRes.evaluatedSources.some(
+            (s) =>
+              s.effectivePercent >= 50
+              && (
+                s.kind === "darkness"
+                || s.kind === "magicalDarkness"
+                || (s.kind === "customPercent" && /fog|smoke|dark|obscur|unseen/i.test(s.label))
+              ),
+          );
+          if (hitsAc) {
+            concealmentMissChance = concRes.effectiveMissChance;
+            if (concRes.missed === true) {
+              concealmentMissed = true;
+              hitRealTarget = false;
+            }
           }
         }
 
@@ -1507,7 +1748,7 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
             isMagicMissile: false,
             attackerHasTrueSeeing: ta.counters?.trueSeeing,
             attackerHasBlindsight: ta.counters?.blindsight,
-            attackerEyesClosedOrBlinded: ta.counters?.attackerBlinded,
+            attackerEyesClosedOrBlinded: Boolean(ta.counters?.attackerBlinded || unseenInDarknessOrFog),
             targetInvisible: target.invisible,
             attackerSeesInvisible: ta.counters?.seeInvisibility,
             rng: combatRngAdapter,
@@ -1533,31 +1774,50 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
             }
           }
 
-          const baseProjParts = ta.projectileDamageParts?.[pIdx] ?? rawParts;
-          const realityMult = shadowOutcome ? shadowOutcome.realityMultiplier : 1.0;
-          const scaledProjParts: DamagePart[] = baseProjParts.map((part) => {
-            const critAmt = Math.max(0, Math.floor(part.amount)) * appliedCritMult;
-            return {
-              ...part,
-              amount: realityMult === 1.0 ? critAmt : Math.floor(critAmt * realityMult),
-            };
-          });
-          if (scaledProjParts.length > 0 && (!input.energyPolarity || input.energyPolarity === "none") && !input.save) {
-            const rayRes = resolveDamage(
-              {
-                parts: scaledProjParts,
-                isSpellOrSupernatural: true,
-                isMagical: true,
-                isAreaEffect: false,
-                ...(spellDescriptors.length > 0 ? { traits: spellDescriptors } : {}),
-                ...(!input.sr ? { ignoresDR: false } : {}),
-              },
-              target.defenses ?? {},
-            );
-            projFinalHp = rayRes.finalHpDamage;
-            totalRayFinalHp += projFinalHp;
-            lastRayDamageResult = rayRes;
-            for (const pb of rayRes.partBreakdowns) combinedPartBreakdowns.push(pb);
+          if (!shadowPending) {
+            const baseProjParts = ta.projectileDamageParts?.[pIdx] ?? rawParts;
+            const realityMult = shadowOutcome ? shadowOutcome.realityMultiplier : 1.0;
+            // CRB p. 184 & Paizo Volley FAQ: Precision damage NEVER multiplies on critical hits
+            // and applies strictly ONCE per multi-ray volley (to the first hitting ray only!).
+            const scaledProjParts: DamagePart[] = [];
+            let rayUsedPrecision = false;
+            for (const part of baseProjParts) {
+              if (part.isPrecision) {
+                if (volleyPrecisionApplied) continue;
+                rayUsedPrecision = true;
+                const baseAmt = Math.max(0, Math.floor(part.amount));
+                scaledProjParts.push({
+                  ...part,
+                  amount: realityMult === 1.0 ? baseAmt : Math.floor(baseAmt * realityMult),
+                });
+              } else {
+                const critAmt = Math.max(0, Math.floor(part.amount)) * appliedCritMult;
+                scaledProjParts.push({
+                  ...part,
+                  amount: realityMult === 1.0 ? critAmt : Math.floor(critAmt * realityMult),
+                });
+              }
+            }
+            if (rayUsedPrecision) {
+              volleyPrecisionApplied = true;
+            }
+            if (scaledProjParts.length > 0 && (!input.energyPolarity || input.energyPolarity === "none") && !input.save) {
+              const rayRes = resolveDamage(
+                {
+                  parts: scaledProjParts,
+                  isSpellOrSupernatural: true,
+                  isMagical: true,
+                  isAreaEffect: false,
+                  ...(spellDescriptors.length > 0 ? { traits: spellDescriptors } : {}),
+                  ...(!effectiveSrApplies ? { ignoresDR: false } : {}),
+                },
+                target.defenses ?? {},
+              );
+              projFinalHp = rayRes.finalHpDamage;
+              totalRayFinalHp += projFinalHp;
+              lastRayDamageResult = rayRes;
+              for (const pb of rayRes.partBreakdowns) combinedPartBreakdowns.push(pb);
+            }
           }
         }
 
@@ -1585,6 +1845,8 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
       if (!touchHitAny) {
         effectiveDamagePartsForTarget = [];
         notes.push("Touch attack missed");
+      } else if (shadowPending) {
+        multiRayDamageOverride = null;
       } else if (!input.save && (!input.energyPolarity || input.energyPolarity === "none")) {
         multiRayDamageOverride = {
           damage: lastRayDamageResult
@@ -1597,11 +1859,16 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
           finalHpDamage: totalRayFinalHp,
         };
       } else {
-        // Scale parts for single-save/polarity touch spells (e.g., Disintegrate, Harm, Inflict)
+        // Scale parts for single-save/polarity touch spells (e.g., Disintegrate, Harm, Inflict); never multiply precision!
         const hitRay = touchAttacks.find((r) => r.hitRealTarget)!;
         const mult = hitRay.critMultiplier;
         effectiveDamagePartsForTarget = mult > 1
-          ? rawParts.map((p) => ({ ...p, amount: Math.max(0, Math.floor(p.amount)) * mult }))
+          ? rawParts.map((p) => ({
+              ...p,
+              amount: p.isPrecision
+                ? Math.max(0, Math.floor(p.amount))
+                : Math.max(0, Math.floor(p.amount)) * mult,
+            }))
           : rawParts;
       }
     } else if (
@@ -1658,7 +1925,10 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
 
     if (input.save) {
       const saveSpec = input.save;
-      const saveBonus = target.saves[saveSpec.type] + protectionSaveBonus;
+      const saveBonus =
+        target.saves[saveSpec.type]
+        + protectionSaveBonus
+        + (saveSpec.type === "will" ? stareWillPenalty : 0);
       const shouldDeferSave =
         target.preRolled?.save === undefined && (
           saveResolutionMode === "prompt-all" ||
@@ -1738,7 +2008,7 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
     }
 
     // 4 & 5. Damage + Condition Resolution (deferred cleanly while save or shadow disbelief is "pending")
-    const evaluated = multiRayDamageOverride
+    const evaluated = multiRayDamageOverride && shadowOutcome?.status !== "pending"
       ? {
           ...evaluateTargetDamageAndConditions(
             [],
@@ -1751,7 +2021,7 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
             rng,
             notes,
             undefined,
-            Boolean(input.sr),
+            effectiveSrApplies,
             isAreaEffect,
             spellDescriptors,
             targetCondImm,
@@ -1783,7 +2053,7 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
               },
             }
             : undefined,
-          Boolean(input.sr),
+          effectiveSrApplies,
           isAreaEffect,
           spellDescriptors,
           targetCondImm,
@@ -1830,7 +2100,7 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
       isNpc: casterIsNpc,
     },
     ...(input.spellContext ? { spellContext: input.spellContext } : {}),
-    srApplies: input.sr,
+    srApplies: effectiveSrApplies,
     saveSpec: input.save ?? null,
     saveResolutionMode,
     targetFilter,

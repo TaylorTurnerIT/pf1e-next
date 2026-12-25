@@ -43,6 +43,20 @@ export interface HpActorLifeState {
   readonly conDamage?: number;
   readonly regenerationAmount?: number;
   readonly regenerationSuppressed?: boolean;
+  /** Mythic Tier (`>= 1` grants Hard to Kill per MA p. 11: `-2 * Con` death threshold + auto-stabilize). */
+  readonly mythicTier?: number;
+  /** Explicit Mythic `Hard to Kill` flag (MA p. 11: death at `-2 * Con`, auto-stabilize below 0 HP). */
+  readonly hasHardToKill?: boolean;
+  /** Diehard feat flag (CRB p. 122: auto-stabilize below 0 HP and act as `disabled`/`staggered`). */
+  readonly hasDiehard?: boolean;
+  /** Bestiary `Ferocity` UMR (Bestiary p. 300: stay conscious & staggered below 0 HP while still dying/bleeding 1/round). */
+  readonly hasFerocity?: boolean;
+  /** Half-Orc `Orc Ferocity` racial trait (ARG p. 136: 1 round conscious/staggered at/below 0 HP once/day). */
+  readonly hasOrcFerocity?: boolean;
+  /** Whether the 1/day `Orc Ferocity` use has already been expended today. */
+  readonly orcFerocityUsedToday?: boolean;
+  /** Whether the actor is currently within its single active `Orc Ferocity` round. */
+  readonly orcFerocityActiveThisRound?: boolean;
   readonly statuses?: ReadonlySet<string> | readonly string[];
 }
 
@@ -57,8 +71,20 @@ export interface HpStateTransitionOptions {
   readonly lethalHealingAmount?: number;
   /** Positive lethal HP damage applied during this transition (for re-dying if stable). */
   readonly lethalDamageApplied?: number;
-  /** Optional Diehard feat flag (remains staggered rather than unconscious at negative HP). */
+  /** Optional Mythic Tier override (`>= 1` grants Hard to Kill, MA p. 11). */
+  readonly mythicTier?: number;
+  /** Optional Mythic `Hard to Kill` flag (`-2 * Con` death threshold + auto-stabilize below 0 HP). */
+  readonly hasHardToKill?: boolean;
+  /** Optional Diehard feat flag (CRB p. 122: auto-stabilizes below 0 HP and acts as disabled/staggered). */
   readonly hasDiehard?: boolean;
+  /** Optional Bestiary `Ferocity` flag (Bestiary p. 300: conscious & staggered below 0 HP while still dying). */
+  readonly hasFerocity?: boolean;
+  /** Optional `Orc Ferocity` flag (ARG p. 136: 1 round conscious/staggered below 0 HP once/day). */
+  readonly hasOrcFerocity?: boolean;
+  /** Whether `Orc Ferocity` has already been used today. */
+  readonly orcFerocityUsedToday?: boolean;
+  /** Whether the actor is currently in its single active `Orc Ferocity` round. */
+  readonly orcFerocityActiveThisRound?: boolean;
 }
 
 export type HpLifeState =
@@ -84,6 +110,7 @@ export interface HpDeathEvaluation {
   readonly deathThreshold: number;
   readonly conScore: number | null;
   readonly hasActiveRegeneration: boolean;
+  readonly hasHardToKill?: boolean;
   readonly reason: HpDeathReason;
 }
 
@@ -102,6 +129,12 @@ export interface HpStateTransitionResult {
   readonly hasActiveRegeneration: boolean;
   readonly nonlethalState: "none" | "staggered" | "unconscious";
   readonly autoStabilized: boolean;
+  /** True when the actor remains conscious below 0 HP (Diehard, Ferocity, or active Orc Ferocity). */
+  readonly consciousBelowZero?: boolean;
+  /** True when the actor continues losing 1 HP/round while below 0 HP (dying / Ferocity without stabilization). */
+  readonly bleedsEachRound?: boolean;
+  /** True when Orc Ferocity activates on this transition (1 round conscious/staggered below 0 HP, 1/day). */
+  readonly orcFerocityTriggered?: boolean;
   readonly conditionsToApply: readonly string[];
   readonly conditionsToClear: readonly string[];
   /** Minimal diff of condition statuses (`true` to apply, `false` to clear) relative to `actorState.statuses`. */
@@ -279,6 +312,43 @@ export function extractActorLifeState(actor: unknown): HpActorLifeState {
       ? (rawStatuses as ReadonlySet<string>)
       : (Array.isArray(rawStatuses) ? (rawStatuses as readonly string[]) : undefined);
 
+  const detailsObj = (sys.details && typeof sys.details === "object" ? sys.details : {}) as Record<string, unknown>;
+  const mythicTierRaw =
+    typeof nextFlags.mythicTier === "number"
+      ? nextFlags.mythicTier
+      : (typeof detailsObj.mythicTier === "number"
+          ? detailsObj.mythicTier
+          : (typeof (detailsObj.mythicTier as { value?: unknown } | undefined)?.value === "number"
+              ? (detailsObj.mythicTier as { value: number }).value
+              : 0));
+  const mythicTier = Math.max(0, toSafeInt(mythicTierRaw, 0));
+
+  let itemHasHardToKill = false;
+  let itemHasDiehard = false;
+  let itemHasFerocity = false;
+  let itemHasOrcFerocity = false;
+  const items = rec.items as Iterable<{ type?: string; name?: unknown }> | undefined;
+  if (items && typeof items[Symbol.iterator] === "function") {
+    for (const item of items) {
+      const normName = String(item?.name ?? "").trim().toLowerCase();
+      if (!normName) continue;
+      if (normName === "hard to kill" || normName.includes("hard to kill")) itemHasHardToKill = true;
+      if (normName === "diehard") itemHasDiehard = true;
+      if (normName === "orc ferocity" || normName.includes("orc ferocity")) {
+        itemHasOrcFerocity = true;
+      } else if (normName === "ferocity") {
+        itemHasFerocity = true;
+      }
+    }
+  }
+
+  const hasHardToKill = Boolean(nextFlags.hasHardToKill === true || mythicTier >= 1 || itemHasHardToKill);
+  const hasDiehard = Boolean(nextFlags.hasDiehard === true || itemHasDiehard);
+  const hasFerocity = Boolean(nextFlags.hasFerocity === true || itemHasFerocity);
+  const hasOrcFerocity = Boolean(nextFlags.hasOrcFerocity === true || itemHasOrcFerocity);
+  const orcFerocityUsedToday = Boolean(nextFlags.orcFerocityUsedToday === true);
+  const orcFerocityActiveThisRound = Boolean(nextFlags.orcFerocityActiveThisRound === true);
+
   return Object.freeze({
     conScore,
     hasNoConScore: explicitNoCon,
@@ -290,6 +360,13 @@ export function extractActorLifeState(actor: unknown): HpActorLifeState {
     conDamage,
     regenerationAmount,
     regenerationSuppressed,
+    mythicTier,
+    hasHardToKill,
+    hasDiehard,
+    hasFerocity,
+    hasOrcFerocity,
+    orcFerocityUsedToday,
+    orcFerocityActiveThisRound,
     statuses,
   });
 }
@@ -350,7 +427,13 @@ export function isActorDeadOrDestroyed(
         ? 10
         : (Number.isFinite(Number(actorState.conScore)) ? Math.trunc(Number(actorState.conScore)) : 10));
 
-  const deathThreshold = destroyedAtZero ? 0 : -(Math.max(0, conScore ?? 0));
+  const hasHardToKill = Boolean(
+    !destroyedAtZero
+    && (actorState.hasHardToKill === true
+      || (typeof actorState.mythicTier === "number" && Number.isFinite(actorState.mythicTier) && actorState.mythicTier >= 1)),
+  );
+  const conMultiplier = hasHardToKill ? 2 : 1;
+  const deathThreshold = destroyedAtZero ? 0 : -(Math.max(0, conScore ?? 0) * conMultiplier);
   const regenAmount = Math.max(0, Math.floor(Number(actorState.regenerationAmount ?? 0) || 0));
   const hasActiveRegeneration = !destroyedAtZero && regenAmount > 0 && !actorState.regenerationSuppressed;
 
@@ -368,6 +451,7 @@ export function isActorDeadOrDestroyed(
       deathThreshold,
       conScore,
       hasActiveRegeneration: false,
+      hasHardToKill,
       reason: "already-dead",
     });
   }
@@ -378,6 +462,7 @@ export function isActorDeadOrDestroyed(
       deathThreshold: 0,
       conScore,
       hasActiveRegeneration: false,
+      hasHardToKill,
       reason: "con-zero",
     });
   }
@@ -388,6 +473,7 @@ export function isActorDeadOrDestroyed(
       deathThreshold,
       conScore,
       hasActiveRegeneration: false,
+      hasHardToKill,
       reason: "con-damage",
     });
   }
@@ -398,6 +484,7 @@ export function isActorDeadOrDestroyed(
       deathThreshold,
       conScore,
       hasActiveRegeneration: false,
+      hasHardToKill,
       reason: "energy-drain-hd",
     });
   }
@@ -408,16 +495,18 @@ export function isActorDeadOrDestroyed(
       deathThreshold: 0,
       conScore: null,
       hasActiveRegeneration: false,
+      hasHardToKill: false,
       reason: "undead-construct-zero-hp",
     });
   }
-  if (!destroyedAtZero && !hasActiveRegeneration && conScore !== null && curHp <= -conScore) {
+  if (!destroyedAtZero && !hasActiveRegeneration && conScore !== null && curHp <= deathThreshold) {
     return Object.freeze({
       isDead: true,
       destroyedAtZero: false,
       deathThreshold,
       conScore,
       hasActiveRegeneration: false,
+      hasHardToKill,
       reason: "negative-con-hp",
     });
   }
@@ -428,6 +517,7 @@ export function isActorDeadOrDestroyed(
     deathThreshold,
     conScore,
     hasActiveRegeneration,
+    hasHardToKill,
     reason: "none",
   });
 }
@@ -458,7 +548,18 @@ export function evaluateHpStateTransition(
   const wasStaggered = hasStatus(statuses, "staggered");
   const wasUnconscious = hasStatus(statuses, "unconscious");
 
-  const deathEval = isActorDeadOrDestroyed(afterHp, actorState);
+  const effectiveMythicTier = options.mythicTier ?? actorState.mythicTier ?? 0;
+  const hasHardToKill = Boolean(
+    options.hasHardToKill
+    ?? actorState.hasHardToKill
+    ?? (typeof effectiveMythicTier === "number" && effectiveMythicTier >= 1),
+  );
+  const effectiveActorState: HpActorLifeState = {
+    ...actorState,
+    mythicTier: effectiveMythicTier,
+    hasHardToKill,
+  };
+  const deathEval = isActorDeadOrDestroyed(afterHp, effectiveActorState);
   const nlBefore = evaluateNonlethalThresholdWithTemp(beforeHp, beforeTemp, beforeNl);
   const nlAfter = evaluateNonlethalThresholdWithTemp(afterHp, afterTemp, afterNl);
 
@@ -526,37 +627,136 @@ export function evaluateHpStateTransition(
 
   let lifeState: HpLifeState = "alive";
   let autoStabilized = false;
-  const hasDiehard = Boolean(options.hasDiehard);
+  let consciousBelowZero = false;
+  let bleedsEachRound = false;
+  let orcFerocityTriggered = false;
+
+  const hasDiehard = Boolean(options.hasDiehard ?? actorState.hasDiehard);
+  const hasFerocity = Boolean(options.hasFerocity ?? actorState.hasFerocity);
+  const hasOrcFerocity = Boolean(options.hasOrcFerocity ?? actorState.hasOrcFerocity);
+  const orcFerocityUsedToday = Boolean(options.orcFerocityUsedToday ?? actorState.orcFerocityUsedToday);
+  const orcFerocityActiveThisRound = Boolean(options.orcFerocityActiveThisRound ?? actorState.orcFerocityActiveThisRound);
 
   if (afterHp < 0) {
-    if (wasDisabled) clearCond("disabled");
-    if (deathEval.hasActiveRegeneration) {
-      // Active regeneration prevents dying/bleedout; creature is unconscious if < 0 HP (unless Diehard)
+    const canTriggerOrcFerocity = hasOrcFerocity && (orcFerocityActiveThisRound || !orcFerocityUsedToday);
+    const healedAboveZeroOrStabilized = lethalHealed >= 1 || (options.isHealing === true && afterHp > beforeHp);
+
+    if (hasDiehard) {
+      // CRB p. 122: Diehard automatically stabilizes below 0 HP (no Con check needed)
+      // and lets the actor remain conscious and act as disabled/staggered.
+      lifeState = "disabled";
+      autoStabilized = !wasStable || wasDying || beforeHp >= 0 || lethalDamaged > 0;
+      consciousBelowZero = true;
+      bleedsEachRound = false;
+      if (wasDying) clearCond("dying");
+      if (wasUnconscious) clearCond("unconscious");
+      applyCond("stable");
+      applyCond("disabled");
+      applyCond("staggered");
+    } else if (deathEval.hasActiveRegeneration) {
+      // Active regeneration prevents dying/bleedout; creature is unconscious if < 0 HP (unless Ferocity/Orc Ferocity)
       lifeState = "stable";
       if (wasDying) clearCond("dying");
-      if (!hasDiehard) applyCond("unconscious");
-    } else if (lethalHealed >= 1 || (options.isHealing === true && afterHp > beforeHp)) {
+      if (wasDisabled) clearCond("disabled");
+      if (hasFerocity || canTriggerOrcFerocity) {
+        consciousBelowZero = true;
+        if (wasUnconscious) clearCond("unconscious");
+        applyCond("staggered");
+        if (!hasFerocity && canTriggerOrcFerocity) {
+          orcFerocityTriggered = true;
+          applyCond("disabled");
+        }
+      } else {
+        applyCond("unconscious");
+      }
+    } else if (hasHardToKill) {
+      // Mythic Adventures p. 11: Hard to Kill automatically stabilizes below 0 HP without a Con check.
+      lifeState = "stable";
+      autoStabilized = !wasStable || wasDying || beforeHp >= 0 || lethalDamaged > 0;
+      bleedsEachRound = false;
+      if (wasDying) clearCond("dying");
+      applyCond("stable");
+      if (hasFerocity) {
+        consciousBelowZero = true;
+        if (wasUnconscious) clearCond("unconscious");
+        if (wasDisabled) clearCond("disabled");
+        applyCond("staggered");
+      } else if (canTriggerOrcFerocity) {
+        consciousBelowZero = true;
+        orcFerocityTriggered = true;
+        lifeState = "disabled";
+        if (wasUnconscious) clearCond("unconscious");
+        applyCond("disabled");
+        applyCond("staggered");
+      } else {
+        if (wasDisabled) clearCond("disabled");
+        applyCond("unconscious");
+      }
+    } else if (canTriggerOrcFerocity && !hasFerocity && !healedAboveZeroOrStabilized) {
+      // ARG p. 136: Orc Ferocity — once/day when brought below 0 HP, fight on for 1 round as if disabled/staggered
+      // before falling unconscious and beginning to die at the end of the next turn.
+      lifeState = "disabled";
+      consciousBelowZero = true;
+      bleedsEachRound = false;
+      orcFerocityTriggered = true;
+      if (wasDying) clearCond("dying");
+      if (wasUnconscious) clearCond("unconscious");
+      applyCond("disabled");
+      applyCond("staggered");
+    } else if (healedAboveZeroOrStabilized) {
       // CRB p. 190: >= 1 HP healed auto-stabilizes a dying creature even while still at negative HP
+      if (wasDisabled) clearCond("disabled");
       lifeState = "stable";
       autoStabilized = wasDying || beforeHp < 0;
       if (wasDying) clearCond("dying");
       applyCond("stable");
-      if (!hasDiehard) applyCond("unconscious");
+      if (hasFerocity) {
+        consciousBelowZero = true;
+        if (wasUnconscious) clearCond("unconscious");
+        applyCond("staggered");
+      } else {
+        applyCond("unconscious");
+      }
     } else if (wasStable && lethalDamaged > 0) {
       // CRB p. 190: a stable character who takes additional lethal damage starts dying again
+      if (wasDisabled) clearCond("disabled");
       lifeState = "dying";
+      bleedsEachRound = true;
       clearCond("stable");
       applyCond("dying");
-      if (!hasDiehard) applyCond("unconscious");
+      if (hasFerocity) {
+        // Bestiary p. 300: Ferocity remains conscious and staggered while still dying (loses 1 HP/round).
+        consciousBelowZero = true;
+        if (wasUnconscious) clearCond("unconscious");
+        applyCond("staggered");
+      } else {
+        applyCond("unconscious");
+      }
     } else if (wasStable) {
+      if (wasDisabled) clearCond("disabled");
       lifeState = "stable";
       if (wasDying) clearCond("dying");
-      if (!hasDiehard) applyCond("unconscious");
+      if (hasFerocity) {
+        consciousBelowZero = true;
+        if (wasUnconscious) clearCond("unconscious");
+        applyCond("staggered");
+      } else {
+        applyCond("unconscious");
+      }
     } else {
+      if (wasDisabled) clearCond("disabled");
       lifeState = "dying";
+      bleedsEachRound = true;
       if (wasStable) clearCond("stable");
       applyCond("dying");
-      if (!hasDiehard) applyCond("unconscious");
+      if (hasFerocity) {
+        // Bestiary p. 300: Ferocity stays conscious and staggered below 0 HP while still dying/bleeding 1/round.
+        consciousBelowZero = true;
+        if (wasUnconscious) clearCond("unconscious");
+        applyCond("staggered");
+      } else {
+        applyCond("unconscious");
+      }
     }
   } else if (afterHp === 0) {
     // CRB p. 189: Disabled at exactly 0 HP
@@ -600,7 +800,7 @@ export function evaluateHpStateTransition(
       const recoveredFromStaggered = Boolean(
         wasStaggered
         && (
-          beforeHp === 0
+          beforeHp <= 0
           || wasDisabled
           || nlBefore.threshold === "staggered"
           || nlBefore.threshold === "unconscious"
@@ -628,6 +828,9 @@ export function evaluateHpStateTransition(
     hasActiveRegeneration: deathEval.hasActiveRegeneration,
     nonlethalState: nlAfter.threshold,
     autoStabilized,
+    consciousBelowZero,
+    bleedsEachRound,
+    orcFerocityTriggered,
     conditionsToApply: Object.freeze(toApply),
     conditionsToClear: Object.freeze(toClear),
     conditionPatch: Object.freeze(patch),
@@ -688,7 +891,7 @@ export function computeStabilizeCheckParams(
     });
   }
 
-  if (isStableStatus) {
+  if (isStableStatus || lifeState.hasDiehard || lifeState.hasHardToKill) {
     return Object.freeze({
       eligible: false,
       reason: "already-stable",

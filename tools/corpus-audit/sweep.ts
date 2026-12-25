@@ -297,6 +297,7 @@ const DOWNSTREAM_RESOLVER_SELECTORS = new Set<string>([
   "crit-confirm",
   "weapon-attack",
   "weapon-damage",
+  "weapon-effective-enh-bane",
   "bomb-damage",
   "kinetic-blast-damage",
   "lay-on-hands",
@@ -1604,7 +1605,10 @@ export async function runCorpusMetamorphicSweep(
     const extraClasses: Record<string, number> = {};
     for (const cls of entry.classes) {
       const normalized = cls.trim().toLowerCase().replace(/\s+/g, "_");
-      if (normalized) extraClasses[normalized] = 12;
+      if (normalized) {
+        extraClasses[normalized] = 12;
+        if (normalized === "iron_knight") extraClasses["hellknight"] = 12;
+      }
     }
     for (const cls of meta.classRefs) extraClasses[cls] = 12;
     const baseClassFeatures = meta.replacedFeatures;

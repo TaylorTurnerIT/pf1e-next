@@ -126,6 +126,7 @@ export interface MetamagicViolation {
     | "WAYANG_LEVEL_CAP_EXCEEDED"
     | "SPELL_PERFECTION_PREREQS_UNMET"
     | "SPELL_PERFECTION_WRONG_SPELL"
+    | "SPELL_PERFECTION_EXCEEDS_9TH"
     | "EXCEEDS_MAX_SLOT_LEVEL"
     | "CASTING_ABILITY_TOO_LOW"
     | "INVALID_HEIGHTEN_LEVEL"
@@ -620,7 +621,21 @@ export function resolveMetamagic(input: MetamagicResolutionInput): MetamagicReso
     normalizedApplied.length > 0 && netAdjustmentBeforeFloor < 0;
   const effectiveSlotLevel = Math.max(baseLevel, baseLevel + netAdjustmentBeforeFloor);
 
-  // 6. Slot level cap (<= min(9, maxCastable)) & Spell Perfection 9th-level cap
+  // 6. Slot level cap (<= min(9, maxCastable)) & Spell Perfection 9th-level pre-reduction ceiling (APG p. 170)
+  if (spellPerfectionActive && spellPerfectionAdjustmentSaved > 0) {
+    const prePerfectionLevel = Math.max(
+      baseLevel,
+      baseLevel + rawMetamagicAdjustment - rodAdjustmentSaved - effectiveReducerApplied,
+    );
+    if (prePerfectionLevel > 9) {
+      violations.push({
+        code: "SPELL_PERFECTION_EXCEEDS_9TH",
+        axiomId: "A_METAMAGIC_01",
+        message: `Spell Perfection on "${input.spellName}" cannot apply free metamagic when total modified level before reduction (${prePerfectionLevel}) exceeds 9th level (APG p. 170).`,
+      });
+    }
+  }
+
   if (effectiveSlotLevel > 9 || effectiveSlotLevel > maxCastable) {
     violations.push({
       code: "EXCEEDS_MAX_SLOT_LEVEL",
@@ -650,12 +665,13 @@ export function resolveMetamagic(input: MetamagicResolutionInput): MetamagicReso
   const hasNonQuicken = normalizedApplied.some((k) => k !== "quicken spell");
 
   if (hasQuicken) {
+    // CRB p. 128 & p. 536: a spontaneous full-round spell modified by any non-Quicken
+    // metamagic feat has casting time > 1 full round and CANNOT be quickened even via a Rod of Quicken.
     const spontaneousExceedsFullRound =
       Boolean(input.isSpontaneousCaster)
       && baseTime === "full-round"
       && hasNonQuicken
-      && !input.spontaneousCastingTimeExempt
-      && rodCoveredMetamagic !== "quicken spell";
+      && !input.spontaneousCastingTimeExempt;
     if (baseTime === "longer" || spontaneousExceedsFullRound) {
       violations.push({
         code: "LONG_CAST_QUICKEN_FORBIDDEN",
@@ -677,8 +693,9 @@ export function resolveMetamagic(input: MetamagicResolutionInput): MetamagicReso
     }
   }
 
-  // 8. Save DC spell level (CRB p. 113: only Heighten Spell raises effective DC spell level)
-  const effectiveDcSpellLevel = baseLevel + heightenDelta;
+  // 8. Save DC spell level (CRB pp. 113, 126: only Heighten Spell raises effective DC spell level,
+  // and Heighten Spell's effective DC level cannot exceed the actual cast slot level when reducers apply).
+  const effectiveDcSpellLevel = Math.min(effectiveSlotLevel, baseLevel + heightenDelta);
 
   return {
     legal: violations.length === 0,

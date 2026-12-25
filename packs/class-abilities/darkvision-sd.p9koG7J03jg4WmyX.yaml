@@ -1,0 +1,23 @@
+_id: p9koG7J03jg4WmyX
+_key: '!items!p9koG7J03jg4WmyX'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/skills/shadow_15.jpg
+name: Darkvision (SD)
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Shadowdancer
+  description:
+    value: >-
+      <p>At 2nd level, a shadowdancer gains darkvision out to a range of
+      60 feet. If she already has darkvision, the range increases by 30
+      feet.</p>
+  sources:
+    - id: PZO1110
+      pages: 391
+  subType: classFeat
+  tag: darkvisionSd
+type: feat

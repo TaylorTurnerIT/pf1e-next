@@ -1,0 +1,23 @@
+_id: SvyznZk8H87KDa3L
+_key: '!items!SvyznZk8H87KDa3L'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/spells/leaf-orange-3.jpg
+name: Master of All Lands
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Horizon Walker
+  description:
+    value: >-
+      <p>At 10th level, a horizon walker becomes immune to exhaustion,
+      fatigue, and nauseated conditions, and treats all terrains as
+      favored terrains (+2 bonus if not otherwise selected).</p>
+  sources:
+    - id: PZO1115
+      pages: 267
+  subType: classFeat
+  tag: masterOfAllLands
+type: feat

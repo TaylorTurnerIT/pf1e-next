@@ -1,0 +1,23 @@
+_id: VlNI5yLtcwzciTYx
+_key: '!items!VlNI5yLtcwzciTYx'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/skills/yellow_19.jpg
+name: Blindsense (DD)
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Dragon Disciple
+  description:
+    value: >-
+      <p>At 5th level, the dragon disciple gains blindsense with a range
+      of 30 feet. At 10th level, the range of this ability increases to 60
+      feet.</p>
+  sources:
+    - id: PZO1110
+      pages: 381
+  subType: classFeat
+  tag: blindsenseDd
+type: feat

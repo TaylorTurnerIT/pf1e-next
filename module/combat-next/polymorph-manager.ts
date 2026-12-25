@@ -50,6 +50,7 @@ import {
   type RuleCitation,
   type SizeKey,
 } from "../engine/types";
+import { scaleDamageDieBySize } from "../rules/elements/damage-dice";
 
 /* -------------------------------------------------------------------------- */
 /*  PF1e Size Tables (CRB p. 195, p. 199)                                     */
@@ -1105,17 +1106,22 @@ export function evaluatePolymorphSpellcastingRestrictions(
 
   const isEntry = "rule" in formOrEntry;
   const rule: PolymorphFormRule = isEntry ? formOrEntry.rule : formOrEntry;
+  const normSubschool = String(rule.subschoolTag ?? "").trim().toLowerCase().replace(/[\s_]+/g, "-");
+  const isHumanoidSubschool =
+    normSubschool === "alter-self"
+    || normSubschool.startsWith("fey-form")
+    || normSubschool.startsWith("undead-anatomy");
   const category: WildShapeCreatureCategory | "humanoid" = isEntry
     ? formOrEntry.creatureCategory
-    : (rule.subschoolTag === "giant-form"
+    : (normSubschool === "giant-form"
       ? "giant"
-      : (rule.subschoolTag === "form-of-the-dragon"
+      : (normSubschool === "form-of-the-dragon"
         ? "dragon"
-        : (rule.subschoolTag === "elemental-body"
+        : (normSubschool === "elemental-body"
           ? "elemental"
-          : (rule.subschoolTag === "plant-shape"
+          : (normSubschool === "plant-shape"
             ? "plant"
-            : (rule.subschoolTag === "alter-self" ? "humanoid" : "animal")))));
+            : (isHumanoidSubschool ? "humanoid" : "animal")))));
 
   const keepsGear = rule.meldGearPolicy === "resize-keep-worn" || rule.meldGearPolicy === "keep-all";
   let canSpeak = keepsGear || category === "giant" || category === "humanoid" || category === "dragon" || category === "elemental";
@@ -1183,6 +1189,8 @@ export interface PolymorphActorBaseline {
   readonly retainedSenses?: Readonly<Record<string, number | boolean>>;
   readonly hasNaturalSpell?: boolean;
   readonly hasEschewMaterials?: boolean;
+  /** True when the actor is inside an Antimagic Field (CRB p. 241: suppresses Polymorph & Wild Shape). */
+  readonly inAntimagicField?: boolean;
   readonly gear: readonly EquippedGearItem[];
   readonly bonusEntries?: readonly BonusLedgerEntry[];
   readonly sizeEffects?: readonly ActiveSizeEffect[];
@@ -1205,6 +1213,11 @@ export interface ManagedPolymorphState {
   /** Immutable baseline snapshot captured before the first polymorph (never overwritten on form swap). */
   readonly originalSnapshot: PolymorphActorBaseline;
   readonly polymorphActive: boolean;
+  readonly inAntimagicField: boolean;
+  readonly suppressedByAntimagicField: boolean;
+  readonly suspendedForm: PolymorphFormRule | null;
+  readonly suspendedFormId: string | null;
+  readonly suspendedActivationSource: "wild-shape" | "spell" | null;
   readonly activationSource: "wild-shape" | "spell" | null;
   readonly activeForm: PolymorphFormRule | null;
   readonly activeFormId: string | null;
@@ -1224,7 +1237,7 @@ export interface ManagedPolymorphState {
   readonly activeBonusEntries: readonly BonusLedgerEntry[];
   readonly suppressedBonusEntries: readonly {
     readonly entry: BonusLedgerEntry;
-    readonly reason: "melded-physical-armor" | "suppressed-item" | "suppressed-size-spell";
+    readonly reason: "melded-physical-armor" | "replaced-racial-natural-armor" | "suppressed-item" | "suppressed-size-spell";
   }[];
 }
 
@@ -1246,6 +1259,7 @@ function cloneBaseline(baseline: PolymorphActorBaseline): PolymorphActorBaseline
     ...(baseline.retainedSenses !== undefined ? { retainedSenses: { ...baseline.retainedSenses } } : {}),
     ...(baseline.hasNaturalSpell !== undefined ? { hasNaturalSpell: baseline.hasNaturalSpell } : {}),
     ...(baseline.hasEschewMaterials !== undefined ? { hasEschewMaterials: baseline.hasEschewMaterials } : {}),
+    ...(baseline.inAntimagicField !== undefined ? { inAntimagicField: baseline.inAntimagicField } : {}),
     gear: baseline.gear.map((g) => ({
       ...g,
       ...(g.specialAbilities ? { specialAbilities: [...g.specialAbilities] } : {}),
@@ -1260,6 +1274,9 @@ function synthesizeNaturalAttacks(
   bab: number,
   strMod: number,
   sizeAttackMod: number,
+  effectiveSize: SizeKey = form.targetSize,
+  effectiveWeaponSizeSteps = 0,
+  isStrongJaw = false,
 ): readonly SynthesizedNaturalAttack[] {
   const defs = form.naturalAttacks ?? [];
   if (defs.length === 0) return [];
@@ -1286,9 +1303,13 @@ function synthesizeNaturalAttacks(
       strDamageBonus = strMod > 0 ? Math.floor(strMod * 0.5) : strMod;
     }
 
+    const scaledDice = effectiveWeaponSizeSteps !== 0
+      ? scaleDamageDieBySize(def.dice, effectiveSize, effectiveWeaponSizeSteps, { isStrongJaw })
+      : def.dice;
+
     const damageFormula = strDamageBonus === 0
-      ? def.dice
-      : (strDamageBonus > 0 ? `${def.dice}+${strDamageBonus}` : `${def.dice}${strDamageBonus}`);
+      ? scaledDice
+      : (strDamageBonus > 0 ? `${scaledDice}+${strDamageBonus}` : `${scaledDice}${strDamageBonus}`);
 
     return {
       name: def.name,
@@ -1296,7 +1317,7 @@ function synthesizeNaturalAttacks(
       primary: effectivePrimary,
       limbId: def.limbId,
       attackBonus,
-      dice: def.dice,
+      dice: scaledDice,
       strDamageBonus,
       damageFormula,
       damageTypes: [...def.damageTypes],
@@ -1310,18 +1331,33 @@ function evaluateManagedState(
   forms: readonly PolymorphFormRule[],
   activeFormId: string | null,
   activationSource: "wild-shape" | "spell" | null = null,
+  inAntimagicFieldOverride?: boolean,
 ): ManagedPolymorphState {
+  const inAntimagicField = Boolean(inAntimagicFieldOverride ?? baseline.inAntimagicField);
   const effectiveSource: "wild-shape" | "spell" | undefined = activationSource ?? undefined;
+
+  // CRB p. 241: Antimagic Field suppresses Polymorph spells, Wild Shape (Su), and magical size spells
+  // while the creature remains inside the field, restoring baseline form/stats/gear cleanly.
+  const suspendedCandidate = forms.length > 0 ? forms[forms.length - 1]! : null;
+  const suppressedByAntimagicField = inAntimagicField && suspendedCandidate !== null;
+  const effectiveForms: readonly PolymorphFormRule[] = inAntimagicField ? [] : forms;
+  const effectiveSizeEffects: readonly ActiveSizeEffect[] = inAntimagicField ? [] : (baseline.sizeEffects ?? []);
+
   const evaluation = evaluatePolymorphState({
     baseSize: baseline.baseSize,
-    forms,
+    forms: effectiveForms,
     gear: baseline.gear,
-    sizeEffects: baseline.sizeEffects ?? [],
+    sizeEffects: effectiveSizeEffects,
     ...(effectiveSource ? { activationSource: effectiveSource } : {}),
   });
 
   const activeForm = evaluation.activeForm;
-  const combinedEntries: BonusLedgerEntry[] = [...(baseline.bonusEntries ?? [])];
+  const suppressedSizeIds = inAntimagicField
+    ? new Set((baseline.sizeEffects ?? []).map((e) => e.id).filter((id): id is string => Boolean(id)))
+    : new Set<string>();
+  const combinedEntries: BonusLedgerEntry[] = (baseline.bonusEntries ?? []).filter(
+    (entry) => !(inAntimagicField && entry.id && suppressedSizeIds.has(entry.id)),
+  );
 
   // Auto-inject physical armor/shield AC entries from gear if not already explicitly provided
   const existingEntryIds = new Set(combinedEntries.map((e) => e.id).filter((id): id is string => Boolean(id)));
@@ -1426,8 +1462,26 @@ function evaluateManagedState(
         ...(baseline.retainedSenses ?? {}),
       };
 
+  const hasActiveStrongJaw = effectiveSizeEffects.some(
+    (e) =>
+      e.kind === "effective"
+      && (
+        e.id === "spell:strong-jaw"
+        || e.sourceTag === "spell:strong_jaw"
+        || /strong[\s_-]?jaw/i.test(e.name ?? "")
+      ),
+  );
+
   const naturalAttacks = activeForm
-    ? synthesizeNaturalAttacks(activeForm, baseline.bab, abilityMods.str, sizeModifiers.acAndAttack)
+    ? synthesizeNaturalAttacks(
+        activeForm,
+        baseline.bab,
+        abilityMods.str,
+        sizeModifiers.acAndAttack,
+        evaluation.effectiveSize,
+        evaluation.effectiveWeaponSizeSteps,
+        hasActiveStrongJaw,
+      )
     : [];
 
   const catalogEntryForRestrictions = activeFormId ? POLYMORPH_FORM_CATALOG[activeFormId] ?? activeForm : activeForm;
@@ -1445,10 +1499,15 @@ function evaluateManagedState(
   return {
     originalSnapshot: baseline,
     polymorphActive: evaluation.polymorphActive,
+    inAntimagicField,
+    suppressedByAntimagicField,
+    suspendedForm: suppressedByAntimagicField ? suspendedCandidate : null,
+    suspendedFormId: suppressedByAntimagicField ? activeFormId : null,
+    suspendedActivationSource: suppressedByAntimagicField ? activationSource : null,
     activationSource: evaluation.polymorphActive ? (activationSource ?? (isWildShapeActive ? "wild-shape" : "spell")) : null,
     activeForm,
     activeFormId: evaluation.polymorphActive ? activeFormId : null,
-    suppressedForms: evaluation.suppressedForms,
+    suppressedForms: suppressedByAntimagicField ? forms : evaluation.suppressedForms,
     effectiveSize: evaluation.effectiveSize,
     sizeModifiers,
     reachFt,
@@ -1502,8 +1561,32 @@ export function applySizeSpell(
     bonusEntries: [...prevBonuses, ...preset.bonusEntries],
   };
 
-  const forms = state.activeForm ? [state.activeForm] : [];
-  return evaluateManagedState(nextBaseline, forms, state.activeFormId, state.activationSource);
+  const forms = state.activeForm
+    ? [state.activeForm]
+    : (state.suspendedForm ? [state.suspendedForm] : []);
+  const formId = state.activeFormId ?? state.suspendedFormId;
+  const actSource = state.activationSource ?? state.suspendedActivationSource;
+  return evaluateManagedState(nextBaseline, forms, formId, actSource, state.inAntimagicField);
+}
+
+/**
+ * Toggles Antimagic Field suppression (CRB p. 241): suppresses active Polymorph / Wild Shape
+ * and magical size spells while inside an AMF, and seamlessly resumes them when exiting.
+ */
+export function setAntimagicField(
+  state: ManagedPolymorphState,
+  inAntimagicField: boolean,
+): ManagedPolymorphState {
+  const nextBaseline: PolymorphActorBaseline = {
+    ...state.originalSnapshot,
+    inAntimagicField,
+  };
+  const forms = state.activeForm
+    ? [state.activeForm]
+    : (state.suspendedForm ? [state.suspendedForm] : []);
+  const formId = state.activeFormId ?? state.suspendedFormId;
+  const actSource = state.activationSource ?? state.suspendedActivationSource;
+  return evaluateManagedState(nextBaseline, forms, formId, actSource, inAntimagicField);
 }
 
 export interface ApplyPolymorphOptions {
@@ -1514,6 +1597,8 @@ export interface ApplyPolymorphOptions {
   };
   /** Explicit activation mode (`"wild-shape"` vs `"spell"`). Wild armor & Natural Spell apply strictly in Wild Shape. */
   readonly activationSource?: "wild-shape" | "spell";
+  /** True when the actor is currently inside an Antimagic Field (blocks activation per CRB p. 241). */
+  readonly inAntimagicField?: boolean;
 }
 
 export interface ApplyPolymorphResult {
@@ -1533,6 +1618,14 @@ export function applyPolymorphForm(
   formIdOrRule: string | PolymorphFormRule,
   options: ApplyPolymorphOptions = {},
 ): ApplyPolymorphResult {
+  if (options.inAntimagicField || currentState.inAntimagicField) {
+    return {
+      applied: false,
+      state: currentState,
+      error: "Polymorph suppressed inside an Antimagic Field (CRB p. 241)",
+    };
+  }
+
   let formRule: PolymorphFormRule | undefined;
   let catalogEntry: PolymorphCatalogEntry | undefined;
   let formId: string;
@@ -1638,6 +1731,11 @@ export class PolymorphManager {
 
   applySizeSpell(spellId: SizeSpellPreset["id"]): ManagedPolymorphState {
     this.current = applySizeSpell(this.current, spellId);
+    return this.current;
+  }
+
+  setAntimagicField(inAntimagicField: boolean): ManagedPolymorphState {
+    this.current = setAntimagicField(this.current, inAntimagicField);
     return this.current;
   }
 

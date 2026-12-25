@@ -34,6 +34,9 @@ export interface LedgerModifierEntry {
   readonly sourceLabel: string;
   readonly abilitySource?: AbilityKey | null;
   readonly abilityDerivation?: AbilityDerivation;
+  readonly isStatReplacement?: boolean;
+  readonly replacesAbility?: AbilityKey | null;
+  readonly denyWhenFlatFooted?: boolean;
 }
 
 export interface LedgerResolutionResult {
@@ -91,6 +94,9 @@ const CMD_FF_POSITIVE_AC_TYPES = new Set<PF1BonusType>([
   "profane",
   "sacred",
 ]);
+
+const CMD_UNTYPED_AC_SOURCE_RE =
+  /\b(monk|scaled[-_\s]?fist|shifter|defensive[-_\s]?instinct|ac[-_\s]?bonus)\b/i;
 
 const STACKING_TARGET_ALIASES: Readonly<Record<string, string>> = Object.freeze({
   allsaves: "all-saves",
@@ -206,7 +212,11 @@ export function projectTargetSelectors(
     ? flatFootedDeniesDex(options.denyDexCauses, hasUD)
     : !hasUD;
   const isPositiveDodge = !isPenalty && bonusType === "dodge";
-  const isPositiveDexOrDodge = isPositiveDodge || (!isPenalty && normalizedEntry.abilitySource === "dex");
+  const isReplacedDexToAc = Boolean(normalizedEntry.isStatReplacement && normalizedEntry.replacesAbility === "dex");
+  const isDexDeniedReplacement = isReplacedDexToAc && normalizedEntry.denyWhenFlatFooted !== false;
+  const isPositiveDexOrDodge =
+    isPositiveDodge
+    || (!isPenalty && (normalizedEntry.abilitySource === "dex" || isDexDeniedReplacement));
 
   if (target === "all-saves") {
     return [
@@ -234,13 +244,19 @@ export function projectTargetSelectors(
       projected.push({ ...normalizedEntry, target: "ac-ff" });
     }
 
-    // cmd (RE-006 + RE-015: non-size AC penalties apply; listed CRB p. 199 AC bonus types apply; positive dodge & Dex stripped iff effectiveDenyDex)
-    if (isAcPenaltyForCmd || (!isPenalty && CMD_POSITIVE_AC_TYPES.has(bonusType) && !(denyDex && isPositiveDexOrDodge))) {
+    // cmd (RE-006 + RE-015: non-size AC penalties apply; listed CRB p. 199 AC bonus types + Monk/Scaled Fist/Shifter untyped AC + Dex-to-AC replacements apply; positive dodge & Dex stripped iff effectiveDenyDex)
+    const isCmdProjectingUntypedAc =
+      bonusType === "untyped"
+      && (normalizedEntry.abilitySource === "dex"
+        || CMD_UNTYPED_AC_SOURCE_RE.test(`${normalizedEntry.sourceTag} ${normalizedEntry.sourceLabel}`));
+    const cmdTypeAllowed = CMD_POSITIVE_AC_TYPES.has(bonusType) || isReplacedDexToAc || isCmdProjectingUntypedAc;
+    if (isAcPenaltyForCmd || (!isPenalty && cmdTypeAllowed && !(denyDex && isPositiveDexOrDodge))) {
       projected.push({ ...normalizedEntry, target: "cmd" });
     }
 
-    // cmd-ff (RE-006: non-size AC penalties apply; non-dodge CMD AC bonus types apply; positive dodge & Dex retained iff !ffDenyDex)
-    if (isAcPenaltyForCmd || (!isPenalty && (CMD_FF_POSITIVE_AC_TYPES.has(bonusType) || isPositiveDodge) && !(ffDenyDex && isPositiveDexOrDodge))) {
+    // cmd-ff (RE-006: non-size AC penalties apply; non-dodge CMD AC bonus types + Monk/Scaled Fist/Shifter untyped AC + Dex-to-AC replacements apply; positive dodge & Dex retained iff !ffDenyDex)
+    const cmdFfTypeAllowed = CMD_FF_POSITIVE_AC_TYPES.has(bonusType) || isPositiveDodge || isReplacedDexToAc || isCmdProjectingUntypedAc;
+    if (isAcPenaltyForCmd || (!isPenalty && cmdFfTypeAllowed && !(ffDenyDex && isPositiveDexOrDodge))) {
       projected.push({ ...normalizedEntry, target: "cmd-ff" });
     }
 
@@ -411,6 +427,9 @@ export class RulesBonusLedger implements StackingLedgerLike {
         sourceLabel: entry.sourceLabel,
         ...(entry.abilitySource !== undefined ? { abilitySource: entry.abilitySource } : {}),
         ...(entry.abilityDerivation !== undefined ? { abilityDerivation: entry.abilityDerivation } : {}),
+        ...(entry.isStatReplacement !== undefined ? { isStatReplacement: entry.isStatReplacement } : {}),
+        ...(entry.replacesAbility !== undefined ? { replacesAbility: entry.replacesAbility } : {}),
+        ...(entry.denyWhenFlatFooted !== undefined ? { denyWhenFlatFooted: entry.denyWhenFlatFooted } : {}),
       }));
 
       const res = resolveBonusLedger(canonicalTarget, ledgerEntries, {

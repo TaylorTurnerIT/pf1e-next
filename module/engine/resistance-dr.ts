@@ -820,7 +820,19 @@ export function resolveDamage(
     }
     const afterObjectHalving = current;
 
-    // 5. Energy Resistance (non-stacking highest + finite Protection from Energy pool)
+    // 5. Energy Vulnerability (+50% applied strictly BEFORE Energy Resistance per Bestiary p. 305 / Paizo FAQ:
+    //    effective = max(0, floor(raw * 1.5) - ER); fixes RE-001 & RE-002)
+    let afterVulnerability = current;
+    if (isEnergyPart(part) && !immuneEnergy.has(normType) && vulnerableEnergy.has(normType) && current > 0) {
+      const amplified = Math.floor(current * 1.5);
+      const bonus = amplified - current;
+      vulnerabilityBonusTotal += bonus;
+      current = amplified;
+      afterVulnerability = current;
+      notes.push(`vulnerable to ${normType} (+50%: +${bonus})`);
+    }
+
+    // 6. Energy Resistance (non-stacking highest + finite Protection from Energy pool, applied AFTER Vulnerability)
     let afterResistance = current;
     if (isEnergyPart(part) && current > 0) {
       const matchingPools = erPoolState.filter((p) => p.energyType === normType);
@@ -857,17 +869,6 @@ export function resolveDamage(
         notes.push(`resisted ${resistApplied} (${constLabel})`);
       }
       afterResistance = current;
-    }
-
-    // 6. Energy Vulnerability (+50% applied cleanly before HP loss; fixes RE-001 & RE-002)
-    let afterVulnerability = current;
-    if (isEnergyPart(part) && !immuneEnergy.has(normType) && vulnerableEnergy.has(normType) && current > 0) {
-      const amplified = Math.floor(current * 1.5);
-      const bonus = amplified - current;
-      vulnerabilityBonusTotal += bonus;
-      current = amplified;
-      afterVulnerability = current;
-      notes.push(`vulnerable to ${normType} (+50%: +${bonus})`);
     }
 
     // 7. Determine if this part belongs to the physical DR bucket.

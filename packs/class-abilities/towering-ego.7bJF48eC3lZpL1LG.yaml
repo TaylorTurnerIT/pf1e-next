@@ -13,7 +13,7 @@ system:
   changes:
     hu6at6e7:
       _id: hu6at6e7
-      formula: '@abilities.cha.mod'
+      formula: max(0, @abilities.cha.mod)
       target: will
       type: untyped
   description:

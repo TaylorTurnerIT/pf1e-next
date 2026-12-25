@@ -1,0 +1,25 @@
+_id: slkhahdUVIOO2T69
+_key: '!items!slkhahdUVIOO2T69'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/feats/dodge.jpg
+name: Canny Defense
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Duelist
+  description:
+    value: >-
+      <p>When wearing light or no armor and not using a shield, a duelist
+      adds 1 point of Intelligence bonus (if any) per duelist class level
+      as a dodge bonus to her Armor Class while wielding a melee weapon.
+      If a duelist is caught flat-footed or otherwise denied her Dexterity
+      bonus, she also loses this bonus.</p>
+  sources:
+    - id: PZO1110
+      pages: 382
+  subType: classFeat
+  tag: cannyDefense
+type: feat

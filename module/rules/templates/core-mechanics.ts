@@ -262,6 +262,12 @@ function buildRageTemplate(
   const label = params?.label ?? config.name;
   const scope = params?.rulesetScope ?? "always";
 
+  const opposingRageOption =
+    config.option === "self:mode:rage"
+      ? ["self:mode:bloodrage"]
+      : config.option === "self:mode:bloodrage"
+        ? ["self:mode:rage"]
+        : [];
   const toggle: RollOptionRule = {
     key: "RollOption",
     id: `${config.id}-toggle`,
@@ -273,7 +279,7 @@ function buildRageTemplate(
     defaultValue: params?.defaultActive ?? false,
     placement: "combat-dock",
     actionCost: "free",
-    mutuallyExclusiveWith: ["self:mode:combat-expertise", "self:mode:defensive-stance"],
+    mutuallyExclusiveWith: ["self:mode:combat-expertise", "self:mode:defensive-stance", ...opposingRageOption],
     resourceCost: { poolTag: config.poolTag, amount: 1, per: "round" },
     rulesetScope: scope,
     citation: config.citation,
@@ -1264,6 +1270,13 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
         ],
       };
 
+      const higherTierExclusions: PredicateStatement[] =
+        tier === "base"
+          ? [{ not: "self:feat:improved-vital-strike" }, { not: "self:feat:greater-vital-strike" }]
+          : tier === "improved"
+            ? [{ not: "self:feat:greater-vital-strike" }]
+            : [];
+
       return [
         {
           key: "RollOption",
@@ -1283,12 +1296,13 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           key: "FlatModifier",
           id: `vital-strike-${tier}-rolls`,
           label: `${label} (Extra Weapon Dice Rolls)`,
-          sourceTag: `${src}:rolls`,
+          // Shared sourceTag ensures Vital / Improved / Greater collapse via BonusLedger max instead of stacking to 6.
+          sourceTag: "feat:vital-strike:rolls",
           selector: "vital-strike-extra-weapon-dice-rolls",
           value: extraRolls,
           bonusType: "untyped",
           critical: false,
-          predicate: ["self:mode:vital-strike", legalActionPred],
+          predicate: ["self:mode:vital-strike", { not: "self:action:full-attack" }, legalActionPred],
           rulesetScope: scope,
           citation: cite,
         },
@@ -1296,14 +1310,14 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           key: "DamageDice",
           id: `vital-strike-${tier}-dice`,
           label,
-          sourceTag: `${src}:dice`,
+          sourceTag: "feat:vital-strike:dice",
           selector: "weapon-damage",
           diceNumber: extraRolls,
           dieSize: "d8",
           damageType: "weapon",
           category: "vital-strike",
           multiplyOnCrit: false,
-          predicate: ["self:mode:vital-strike", legalActionPred],
+          predicate: ["self:mode:vital-strike", { not: "self:action:full-attack" }, legalActionPred, ...higherTierExclusions],
           rulesetScope: scope,
           citation: cite,
         },
@@ -1855,7 +1869,7 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           defaultValue: params?.defaultActive ?? false,
           placement: "combat-dock",
           actionCost: "free",
-          mutuallyExclusiveWith: ["self:mode:combat-expertise", "self:mode:defensive-stance"],
+          mutuallyExclusiveWith: ["self:mode:combat-expertise", "self:mode:defensive-stance", "self:mode:bloodrage"],
           resourceCost: { poolTag: "rage-rounds", amount: 1, per: "round" },
           rulesetScope: scope,
           citation: cite,
@@ -2191,6 +2205,14 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
         : "target:bane-matched";
       const cite = CITE_APG(39);
 
+      // APG p. 39: Inquisitor Bane elevates weapon effective enhancement by +2 (lifting DR bypass tier
+      // and preventing double-stacking on an already-matching Bane weapon) and upgrades to Greater Bane (4d6) at L12.
+      const inqLvl = classLevelExpr("inquisitor", params);
+      const baneDice: DamageDiceRule["diceNumber"] = params?.classLevel !== undefined
+        ? (params.classLevel >= 12 ? 4 : 2)
+        : `2 + 2 * floor(min(${inqLvl}, 12) / 12)`;
+      const baneDiceLabel = params?.classLevel !== undefined && params.classLevel >= 12 ? "+4d6" : "+2d6/+4d6";
+
       return [
         {
           key: "RollOption",
@@ -2223,10 +2245,10 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           key: "FlatModifier",
           id: "inquisitor-bane-bonus",
           label: `${label} (+2 Effective Enhancement)`,
-          sourceTag: `${src}:bonus`,
-          selector: ["attack", "damage"],
+          sourceTag: "weapon-effective-enh-bane",
+          selector: "weapon-effective-enh-bane",
           value: 2,
-          bonusType: "untyped",
+          bonusType: "enhancement",
           predicate: ["self:mode:inquisitor-bane", targetPred],
           rulesetScope: scope,
           citation: cite,
@@ -2234,10 +2256,10 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
         {
           key: "DamageDice",
           id: "inquisitor-bane-dice",
-          label: `${label} (+2d6)`,
+          label: `${label} (${baneDiceLabel})`,
           sourceTag: `${src}:dice`,
           selector: "weapon-damage",
-          diceNumber: 2,
+          diceNumber: baneDice,
           dieSize: "d6",
           damageType: "untyped",
           category: "weapon-base",
@@ -2648,7 +2670,7 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
       const extraAttacksValue: FlatModifierRule["value"] = params?.classLevel !== undefined
         ? (params.classLevel >= 11 ? 2 : 1)
         : {
-          field: "actor:level",
+          field: "class:monk:level",
           brackets: [
             { start: 1, end: 10, value: 1 },
             { start: 11, value: 2 },
@@ -3069,7 +3091,8 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           label: "Kineticist Burn (Nonlethal HP Cost)",
           sourceTag: `${src}:burn-nonlethal`,
           selector: "burn-nonlethal-damage",
-          value: `(${burnExpr}) * (${kinLvl})`,
+          // OA p. 10: Burn deals 1 point of nonlethal damage per total CHARACTER level (not Kineticist class level).
+          value: `(${burnExpr}) * (@details.level.value)`,
           bonusType: "untyped",
           predicate: overflowPred,
           rulesetScope: scope,

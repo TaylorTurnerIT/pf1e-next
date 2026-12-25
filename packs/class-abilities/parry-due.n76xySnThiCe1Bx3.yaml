@@ -1,0 +1,36 @@
+_id: n76xySnThiCe1Bx3
+_key: '!items!n76xySnThiCe1Bx3'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/skills/weapon_27.jpg
+name: Parry (DUE)
+system:
+  abilityType: ex
+  actions:
+    Iw3qstUoGrwTTRXk:
+      _id: Iw3qstUoGrwTTRXk
+      activation:
+        type: immediate
+        unchained:
+          type: action
+      name: Parry
+      range:
+        units: melee
+      sort: 0
+  associations:
+    classes:
+      - Duelist
+  description:
+    value: >-
+      <p>At 2nd level, a duelist learns to parry the attacks of other
+      creatures, causing them to miss. Whenever the duelist takes a full
+      attack action with a light or one-handed piercing weapon, she can
+      elect not to take one of her attacks and attempt to parry a melee
+      attack made against her or an adjacent ally.</p>
+  sources:
+    - id: PZO1110
+      pages: 382
+  subType: classFeat
+  tag: parryDue
+type: feat

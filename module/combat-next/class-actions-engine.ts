@@ -19,6 +19,7 @@
  */
 
 import type { SizeKey } from "../engine/types";
+import { normalizeClassTag } from "../engine/class-tags";
 import { SIZE_RANK_ORDER } from "./universal-monster-rules";
 
 export const CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED = false as const;
@@ -164,6 +165,7 @@ export function evaluateResourcePoolTransaction(
 export const CANONICAL_STANCE_RESOURCE_TRANSACTIONS: Readonly<Record<string, ResourcePoolTransaction>> = Object.freeze({
   "self:mode:rage": normalizeResourcePoolTransaction({ poolTag: "rage", amount: 1, per: "round" }),
   "self:mode:bloodrage": normalizeResourcePoolTransaction({ poolTag: "bloodrage", amount: 1, per: "round" }),
+  "self:mode:inspired-rage": normalizeResourcePoolTransaction({ poolTag: "raging-song", amount: 1, per: "round" }),
   "self:mode:smite-evil": normalizeResourcePoolTransaction({ poolTag: "smite-evil", amount: 1, per: "use" }),
   "self:mode:smite-good": normalizeResourcePoolTransaction({ poolTag: "smite-good", amount: 1, per: "use" }),
   "self:mode:inspire-courage": normalizeResourcePoolTransaction({ poolTag: "bardic-performance", amount: 1, per: "round" }),
@@ -176,6 +178,63 @@ export const CANONICAL_STANCE_RESOURCE_TRANSACTIONS: Readonly<Record<string, Res
   "self:mode:arcane-pool": normalizeResourcePoolTransaction({ poolTag: "arcane-pool", amount: 1, per: "minute" }),
   "self:mode:mutagen": normalizeResourcePoolTransaction({ poolTag: "mutagen", amount: 1, per: "use" }),
 });
+
+/**
+ * Mutual-exclusion stance groups under Paizo 1PP RAW:
+ * - `rage-bloodrage` (ACG p. 17): Cannot combine Barbarian/Unchained Rage with Bloodrager Bloodrage.
+ * - `bardic-performance` (CRB p. 36): Only one bardic performance / raging song active at once.
+ */
+export const CANONICAL_STANCE_EXCLUSIVITY_GROUPS: Readonly<Record<string, readonly string[]>> = Object.freeze({
+  "rage-bloodrage": Object.freeze(["self:mode:rage", "self:mode:bloodrage"]),
+  "bardic-performance": Object.freeze([
+    "self:mode:inspire-courage",
+    "self:mode:inspire-competence",
+    "self:mode:dirge-of-doom",
+    "self:mode:inspired-rage",
+  ]),
+});
+
+export interface StanceMutualExclusionResult {
+  readonly allowed: boolean;
+  readonly conflictingModes: readonly string[];
+  readonly exclusivityGroup: string | null;
+  readonly reason: string | null;
+  readonly original_book_verified: false;
+}
+
+/**
+ * Evaluates whether `requestedMode` conflicts with any currently active stance modes
+ * (e.g. `self:mode:rage` vs `self:mode:bloodrage` per ACG p. 17).
+ */
+export function evaluateStanceMutualExclusion(input: {
+  readonly activeModes: readonly string[];
+  readonly requestedMode: string;
+}): StanceMutualExclusionResult {
+  const req = String(input.requestedMode ?? "").trim().toLowerCase();
+  const activeSet = new Set(input.activeModes.map((m) => String(m ?? "").trim().toLowerCase()).filter(Boolean));
+  const conflicts: string[] = [];
+  let matchedGroup: string | null = null;
+
+  for (const [groupName, members] of Object.entries(CANONICAL_STANCE_EXCLUSIVITY_GROUPS)) {
+    if (!members.includes(req)) continue;
+    for (const member of members) {
+      if (member !== req && activeSet.has(member)) {
+        matchedGroup = groupName;
+        if (!conflicts.includes(member)) conflicts.push(member);
+      }
+    }
+  }
+
+  return Object.freeze({
+    allowed: conflicts.length === 0,
+    conflictingModes: Object.freeze(conflicts),
+    exclusivityGroup: matchedGroup,
+    reason: conflicts.length > 0
+      ? `Cannot activate "${req}" while mutually exclusive mode(s) [${conflicts.join(", ")}] are active.`
+      : null,
+    original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+  });
+}
 
 export function getCanonicalStanceResourceTransaction(optionKey: string): ResourcePoolTransaction | null {
   return CANONICAL_STANCE_RESOURCE_TRANSACTIONS[optionKey] ?? null;
@@ -251,12 +310,23 @@ export function evaluateTurnStartModeTicks(input: TurnStartModeTickInput): TurnS
 export interface RageProfileInput {
   readonly isUnchainedBarbarian: boolean;
   readonly isBloodrager?: boolean;
+  /** Optional raw class tag (normalized via `normalizeClassTag`, e.g. `"barbarianUnchained"` -> Unchained Barbarian). */
+  readonly classTag?: string;
   /** Barbarian or Bloodrager class level (controls +4/+6/+8 or +2/+3/+4 tier at L1/L11/L20). */
   readonly classLevel: number;
   /** Total character Hit Dice (Chained Barbarian / Bloodrager HP gain scales with total HD, CRB p. 32). */
   readonly totalHitDice?: number;
   readonly hasTirelessRage?: boolean;
   readonly hasMomentOfClarity?: boolean;
+  /**
+   * Rounds elapsed since previous Unchained Rage ended (PU p. 10: re-entering Rage within 1 minute
+   * / 10 rounds grants `0` temporary HP).
+   */
+  readonly roundsSinceLastRageEnd?: number;
+  /** Explicit remaining cooldown rounds before Unchained Rage Temp HP can refresh again (`> 0` blocks Temp HP). */
+  readonly tempHpCooldownRoundsRemaining?: number;
+  /** Optional currently active stances to enforce Rage vs Bloodrage mutual exclusion (ACG p. 17). */
+  readonly activeModes?: readonly string[];
 }
 
 export interface RageProfileResult {
@@ -274,9 +344,13 @@ export interface RageProfileResult {
   readonly acPenalty: number;
   /** Chained/Bloodrager: real max+current HP gained (`floor(conBonus/2) * totalHD`). */
   readonly realHpGain: number;
-  /** Unchained Barbarian: temporary HP gained (`tierStep * barbarianLevel`). */
+  /** Unchained Barbarian: temporary HP gained (`tierStep * barbarianLevel`, or `0` during 1-minute cooldown). */
   readonly tempHpGain: number;
   readonly hpIsTemporary: boolean;
+  /** True when Unchained Barbarian re-entered rage within 1 minute (10 rounds) of ending a prior rage (PU p. 10). */
+  readonly tempHpBlockedByCooldown?: boolean;
+  /** True when blocked by simultaneous Rage + Bloodrage mutual exclusion (ACG p. 17). */
+  readonly blockedByMutualExclusion?: boolean;
   readonly blocksSpellcasting: boolean;
   readonly allowsBloodragerSpells: boolean;
   readonly preventsPostRageFatigue: boolean;
@@ -288,18 +362,33 @@ export interface RageProfileResult {
  * - Chained Barbarian (CRB p. 32) & Bloodrager (ACG p. 16): `+4/+6/+8 morale` Str & Con,
  *   `+2/+3/+4 morale` Will, `-2` AC, `+2/+3/+4 * totalHD` max+current HP.
  * - Unchained Barbarian (Unchained p. 10): `+2/+3/+4` **untyped** melee atk, melee+thrown dmg,
- *   Will saves, `-2` AC, `2/3/4 * barbLevel` temporary HP.
+ *   Will saves, `-2` AC, `2/3/4 * barbLevel` temporary HP (0 if re-raging within 1 minute / 10 rounds).
+ * - Enforces Rage vs Bloodrage mutual exclusion when `activeModes` is provided (ACG p. 17).
  */
 export function resolveRageProfile(input: RageProfileInput): RageProfileResult {
+  const normTag = input.classTag ? normalizeClassTag(input.classTag) : "";
+  const isUnchained = Boolean(input.isUnchainedBarbarian) || normTag === "unchained_barbarian";
+  const isBloodrager = (Boolean(input.isBloodrager) || normTag === "bloodrager") && !isUnchained;
   const clsLvl = Math.max(1, Math.floor(Number(input.classLevel) || 1));
   const totalHd = Math.max(clsLvl, Math.floor(Number(input.totalHitDice ?? clsLvl) || clsLvl));
   const tier: "base" | "greater" | "mighty" = clsLvl >= 20 ? "mighty" : (clsLvl >= 11 ? "greater" : "base");
   const step = tier === "mighty" ? 4 : (tier === "greater" ? 3 : 2);
-  const isBloodrager = Boolean(input.isBloodrager) && !input.isUnchainedBarbarian;
   const tirelessByLevel = clsLvl >= 17;
   const preventsPostRageFatigue = Boolean(input.hasTirelessRage) || tirelessByLevel;
 
-  if (input.isUnchainedBarbarian) {
+  const requestedMode = isBloodrager ? "self:mode:bloodrage" : "self:mode:rage";
+  const blockedByMutualExclusion = input.activeModes
+    ? !evaluateStanceMutualExclusion({ activeModes: input.activeModes, requestedMode }).allowed
+    : false;
+
+  if (isUnchained) {
+    const onCooldown =
+      (typeof input.roundsSinceLastRageEnd === "number"
+        && Number.isFinite(input.roundsSinceLastRageEnd)
+        && input.roundsSinceLastRageEnd < 10)
+      || (typeof input.tempHpCooldownRoundsRemaining === "number"
+        && Number.isFinite(input.tempHpCooldownRoundsRemaining)
+        && input.tempHpCooldownRoundsRemaining > 0);
     return Object.freeze({
       variant: "unchained-barbarian",
       tier,
@@ -314,8 +403,10 @@ export function resolveRageProfile(input: RageProfileInput): RageProfileResult {
       willBonusType: "untyped",
       acPenalty: -2,
       realHpGain: 0,
-      tempHpGain: step * clsLvl,
+      tempHpGain: onCooldown ? 0 : step * clsLvl,
       hpIsTemporary: true,
+      tempHpBlockedByCooldown: onCooldown,
+      blockedByMutualExclusion,
       blocksSpellcasting: !input.hasMomentOfClarity,
       allowsBloodragerSpells: false,
       preventsPostRageFatigue,
@@ -340,6 +431,8 @@ export function resolveRageProfile(input: RageProfileInput): RageProfileResult {
     realHpGain: step * totalHd,
     tempHpGain: 0,
     hpIsTemporary: false,
+    tempHpBlockedByCooldown: false,
+    blockedByMutualExclusion,
     blocksSpellcasting: !input.hasMomentOfClarity,
     allowsBloodragerSpells: isBloodrager && clsLvl >= 4,
     preventsPostRageFatigue,
@@ -351,6 +444,12 @@ export interface RageEndEffectsInput extends RageProfileInput {
   readonly roundsRaged: number;
   readonly currentHp: number;
   readonly currentTempHp?: number;
+  /** Remaining Unchained Rage Temp HP pool (PU p. 10: ONLY remaining Rage Temp HP is removed, preserving False Life / Aid). */
+  readonly remainingRageTempHp?: number;
+  /** Non-Rage Temp HP currently active (e.g. False Life / Aid), never stolen when Rage ends. */
+  readonly nonRageTempHp?: number;
+  /** Tracked Temp HP breakdown by source tag; keys containing `"rage"` are stripped while others are preserved. */
+  readonly tempHpSources?: Readonly<Record<string, number>>;
   readonly fatigueImmune?: boolean;
 }
 
@@ -361,6 +460,12 @@ export interface RageEndEffectsResult {
   readonly tempHpRemoved: number;
   readonly projectedHp: number;
   readonly projectedTempHp: number;
+  /** Preserved non-rage Temp HP (e.g. False Life / Aid) after stripping remaining Unchained Rage Temp HP. */
+  readonly nonRageTempHpPreserved?: number;
+  /** Updated Temp HP sources after removing Rage Temp HP (when `tempHpSources` was provided). */
+  readonly tempHpSourcesAfter?: Readonly<Record<string, number>>;
+  /** PU p. 10: 1-minute (10-round) cooldown before Unchained Rage Temp HP can be gained again. */
+  readonly rageTempHpCooldownRounds?: number;
   readonly suddenDeathHazard: boolean;
   readonly original_book_verified: false;
 }
@@ -368,16 +473,58 @@ export interface RageEndEffectsResult {
 /**
  * Resolve post-rage cleanup when Rage or Bloodrage ends:
  * - Applies `fatigued` for `2 * roundsRaged` rounds unless Tireless Rage (L17+) or fatigue-immune.
- * - Strips Core/Bloodrager real Con HP (`realHpGain`) or Unchained temporary HP (`min(currentTempHp, tempHpGain)`).
+ * - Strips Core/Bloodrager real Con HP (`realHpGain`) or ONLY remaining Unchained Rage temporary HP
+ *   (never stealing `False Life` / `Aid` Temp HP, PU p. 10) and sets the 10-round (1-minute) re-rage
+ *   Temp HP cooldown.
  */
 export function evaluateRageEndEffects(input: RageEndEffectsInput): RageEndEffectsResult {
   const profile = resolveRageProfile(input);
   const rounds = Math.max(1, Math.floor(Number(input.roundsRaged) || 1));
   const applyFatigued = !profile.preventsPostRageFatigue && !input.fatigueImmune;
   const fatiguedRounds = applyFatigued ? rounds * 2 : 0;
-  const curTemp = Math.max(0, Math.floor(Number(input.currentTempHp ?? 0) || 0));
+
+  let curTemp = Math.max(0, Math.floor(Number(input.currentTempHp ?? 0) || 0));
+  let tempHpRemoved = 0;
+  let tempHpSourcesAfter: Readonly<Record<string, number>> | undefined;
+
+  if (input.tempHpSources) {
+    const remainingMap: Record<string, number> = {};
+    let trackedTotal = 0;
+    let ragePoolTotal = 0;
+    for (const [k, rawVal] of Object.entries(input.tempHpSources)) {
+      const amt = Math.max(0, Math.floor(Number(rawVal) || 0));
+      if (amt <= 0) continue;
+      trackedTotal += amt;
+      if (k.trim().toLowerCase().includes("rage")) {
+        ragePoolTotal += amt;
+      } else {
+        remainingMap[k] = amt;
+      }
+    }
+    if (curTemp === 0 && trackedTotal > 0) {
+      curTemp = trackedTotal;
+    }
+    if (profile.hpIsTemporary) {
+      const explicitRemaining = input.remainingRageTempHp !== undefined
+        ? Math.max(0, Math.floor(input.remainingRageTempHp))
+        : ragePoolTotal;
+      tempHpRemoved = Math.min(curTemp, explicitRemaining);
+      tempHpSourcesAfter = Object.freeze(remainingMap);
+    } else {
+      tempHpSourcesAfter = Object.freeze({ ...input.tempHpSources });
+    }
+  } else if (profile.hpIsTemporary) {
+    if (input.remainingRageTempHp !== undefined) {
+      tempHpRemoved = Math.min(curTemp, Math.max(0, Math.floor(input.remainingRageTempHp)));
+    } else if (input.nonRageTempHp !== undefined) {
+      const protectedTemp = Math.max(0, Math.floor(input.nonRageTempHp));
+      tempHpRemoved = Math.min(Math.max(0, curTemp - protectedTemp), profile.tempHpGain);
+    } else {
+      tempHpRemoved = Math.min(curTemp, profile.tempHpGain);
+    }
+  }
+
   const realHpRemoved = profile.hpIsTemporary ? 0 : profile.realHpGain;
-  const tempHpRemoved = profile.hpIsTemporary ? Math.min(curTemp, profile.tempHpGain) : 0;
   const projectedHp = input.currentHp - realHpRemoved;
   const projectedTempHp = Math.max(0, curTemp - tempHpRemoved);
 
@@ -388,7 +535,78 @@ export function evaluateRageEndEffects(input: RageEndEffectsInput): RageEndEffec
     tempHpRemoved,
     projectedHp,
     projectedTempHp,
+    nonRageTempHpPreserved: projectedTempHp,
+    ...(tempHpSourcesAfter !== undefined ? { tempHpSourcesAfter } : {}),
+    rageTempHpCooldownRounds: profile.hpIsTemporary ? 10 : 0,
     suddenDeathHazard: !profile.hpIsTemporary && projectedHp <= 0,
+    original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+  });
+}
+
+export interface SynthesistEidolonTempHpInput {
+  readonly eidolonTempHpBefore: number;
+  readonly damageApplied: number;
+  readonly otherTempHp?: number;
+  readonly summonerCurrentHp: number;
+  /** Optional Fused Link sacrifice (UM p. 80: summoner may sacrifice own HP to prevent eidolon reaching 0 HP). */
+  readonly fusedLinkSacrificeHp?: number;
+}
+
+export interface SynthesistEidolonTempHpResult {
+  readonly eidolonTempHpAfter: number;
+  readonly otherTempHpAfter: number;
+  readonly overflowDamageToSummoner: number;
+  readonly summonerHpAfter: number;
+  readonly fusedLinkPreventedBanish: boolean;
+  /** True when eidolon Temp HP reaches 0 and is NOT saved by Fused Link -> eidolon immediately banished (UM p. 80). */
+  readonly banished: boolean;
+  readonly original_book_verified: false;
+}
+
+/**
+ * Evaluates Synthesist Summoner fused Eidolon Temp HP drain and zero-Temp-HP banishment (UM p. 80):
+ * - When fused Eidolon Temp HP drops to `0`, the eidolon is immediately sent back to its home plane
+ *   unless the Summoner uses Fused Link to sacrifice HP and keep the eidolon above `0` HP.
+ */
+export function evaluateSynthesistEidolonTempHp(
+  input: SynthesistEidolonTempHpInput,
+): SynthesistEidolonTempHpResult {
+  const eidBefore = Math.max(0, Math.floor(Number(input.eidolonTempHpBefore) || 0));
+  const dmg = Math.max(0, Math.floor(Number(input.damageApplied) || 0));
+  const otherTemp = Math.max(0, Math.floor(Number(input.otherTempHp ?? 0) || 0));
+  const sumHp = Math.trunc(Number(input.summonerCurrentHp) || 0);
+  const sacrifice = Math.max(0, Math.floor(Number(input.fusedLinkSacrificeHp ?? 0) || 0));
+
+  const absorbedByEidolon = Math.min(eidBefore, dmg);
+  let eidAfter = eidBefore - absorbedByEidolon;
+  let remainingDmg = dmg - absorbedByEidolon;
+
+  const absorbedByOther = Math.min(otherTemp, remainingDmg);
+  const otherTempHpAfter = otherTemp - absorbedByOther;
+  remainingDmg -= absorbedByOther;
+
+  let sumHpAfter = sumHp - remainingDmg;
+  let fusedLinkPreventedBanish = false;
+
+  if (eidBefore > 0 && eidAfter === 0 && sacrifice > 0 && remainingDmg === 0) {
+    // Fused Link transfers damage points to the summoner so the eidolon stays at >= 1 HP
+    const effectiveSacrifice = Math.min(sacrifice, absorbedByEidolon);
+    if (effectiveSacrifice > 0) {
+      eidAfter = effectiveSacrifice;
+      sumHpAfter -= effectiveSacrifice;
+      fusedLinkPreventedBanish = true;
+    }
+  }
+
+  const banished = eidBefore > 0 && eidAfter <= 0;
+
+  return Object.freeze({
+    eidolonTempHpAfter: eidAfter,
+    otherTempHpAfter,
+    overflowDamageToSummoner: remainingDmg,
+    summonerHpAfter: sumHpAfter,
+    fusedLinkPreventedBanish,
+    banished,
     original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
   });
 }
@@ -758,12 +976,17 @@ export interface AlchemistMutagenResult {
 }
 
 /**
- * Evaluate Alchemist Mutagen / Greater / Grand Mutagen (APG p. 28, UM p. 16) or Cognatogen.
- * Always includes the RAW `-2` mental penalty (`-2 Int` for Str, `-2 Wis` for Dex, `-2 Cha` for Con).
+ * Evaluate Alchemist Mutagen / Greater / Grand Mutagen (APG p. 28, UM p. 16) or Cognatogen /
+ * Greater Cognatogen / Grand Cognatogen (UM p. 16):
+ * - Always includes the RAW `-2` paired penalty (`str<->int`, `dex<->wis`, `con<->cha`).
+ * - Greater populates primary (`+6`) & secondary (`+4`) bonuses + `-2` to both paired scores (`+4` NA).
+ * - Grand populates primary (`+8`), secondary (`+6`), & tertiary (`+4`) bonuses + `-2` to all three paired scores (`+6` NA).
  */
 export function evaluateAlchemistMutagen(input: {
   readonly variant: MutagenVariant;
   readonly secondaryVariant?: MutagenVariant;
+  readonly primaryMental?: "int" | "wis" | "cha";
+  readonly secondaryMental?: "int" | "wis" | "cha";
   readonly tier?: MutagenTier;
   readonly isCognatogen?: boolean;
 }): AlchemistMutagenResult {
@@ -781,11 +1004,34 @@ export function evaluateAlchemistMutagen(input: {
     dex: "wis",
     con: "cha",
   };
+  const mentalToPhysical: Record<"int" | "wis" | "cha", MutagenVariant> = {
+    int: "str",
+    wis: "dex",
+    cha: "con",
+  };
 
   if (isCognatogen) {
-    const mentalKey = physicalToMental[input.variant];
-    deltas[mentalKey] = primaryBonus;
-    deltas[input.variant] = -2;
+    const primaryPhys: MutagenVariant = input.primaryMental
+      ? mentalToPhysical[input.primaryMental]
+      : input.variant;
+    deltas[physicalToMental[primaryPhys]] = primaryBonus;
+    deltas[primaryPhys] = -2;
+    if (tier === "greater" || tier === "grand") {
+      const others = (["str", "dex", "con"] as const).filter((k) => k !== primaryPhys);
+      const secPhys: MutagenVariant =
+        input.secondaryMental && mentalToPhysical[input.secondaryMental] !== primaryPhys
+          ? mentalToPhysical[input.secondaryMental]
+          : (input.secondaryVariant && input.secondaryVariant !== primaryPhys
+              ? input.secondaryVariant
+              : others[0]!);
+      const tertPhys = others.find((k) => k !== secPhys)!;
+      deltas[physicalToMental[secPhys]] = secondaryBonus;
+      deltas[secPhys] = -2;
+      if (tier === "grand") {
+        deltas[physicalToMental[tertPhys]] = tertiaryBonus;
+        deltas[tertPhys] = -2;
+      }
+    }
   } else {
     deltas[input.variant] = primaryBonus;
     deltas[physicalToMental[input.variant]] = -2;
@@ -956,24 +1202,27 @@ export interface MonkKiPoolResult {
 /**
  * Evaluate Monk / Unchained Monk Ki Pool (CRB p. 59 / Unchained p. 16):
  * - Unlocked at L4 (Chained) or L3 (Unchained).
- * - While `currentKi >= 1`, unarmed strikes bypass `magic` (L4), `coldIron` + `alchemicalSilver` (L7),
- *   `lawful` (L10), and `adamantine` (L16).
+ * - While `currentKi >= 1`, unarmed strikes bypass `magic` (L4 Chained / L3 Unchained, PU p. 16),
+ *   `coldIron` + `alchemicalSilver` (L7), `lawful` (L10), and `adamantine` (L16).
  */
 export function evaluateMonkKiPool(input: {
   readonly monkLevel: number;
   readonly abilityMod: number;
   readonly currentKi: number;
   readonly isUnchained?: boolean;
+  readonly classTag?: string;
 }): MonkKiPoolResult {
   const lvl = Math.max(0, Math.floor(Number(input.monkLevel) || 0));
-  const unlockLvl = input.isUnchained ? 3 : 4;
+  const isUnchained = Boolean(input.isUnchained)
+    || (typeof input.classTag === "string" && normalizeClassTag(input.classTag) === "unchained_monk");
+  const unlockLvl = isUnchained ? 3 : 4;
   const unlocked = lvl >= unlockLvl;
   const maxPool = unlocked ? Math.max(1, Math.floor(lvl / 2) + Math.trunc(Number(input.abilityMod) || 0)) : 0;
   const currentKi = unlocked ? Math.max(0, Math.floor(Number(input.currentKi) || 0)) : 0;
   const traits: string[] = [];
 
   if (unlocked && currentKi >= 1) {
-    if (lvl >= 4) traits.push("magic");
+    if (lvl >= unlockLvl) traits.push("magic");
     if (lvl >= 7) traits.push("coldIron", "alchemicalSilver");
     if (lvl >= 10) traits.push("lawful");
     if (lvl >= 16) traits.push("adamantine");
@@ -2050,6 +2299,1862 @@ export function evaluateMagusSpellRecall(input: MagusSpellRecallInput): MagusSpe
     poolCost,
     remainingAfter: pool - poolCost,
     usedImprovedRecall: improved,
+    original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+  });
+}
+
+/* -------------------------------------------------------------------------- */
+/*  7. Generalized Class Turn-Loop Evaluators (Core/Base/Hybrid/Occult/Alt)   */
+/* -------------------------------------------------------------------------- */
+
+/* --- 7A. Antipaladin Smite Good & Touch of Corruption (APG pp. 118-119) --- */
+
+const SMITE_GOOD_DOUBLE_TYPES = new Set(["outsider", "dragon"]);
+
+export interface SmiteGoodEvaluationInput {
+  readonly antipaladinLevel: number;
+  readonly chaMod: number;
+  readonly targetIsGood: boolean | null;
+  readonly targetCreatureTypes?: readonly string[];
+  readonly targetHasClericOrPaladinLevels?: boolean;
+  readonly isFirstHit?: boolean;
+  readonly isSmitedTarget?: boolean;
+  readonly gmPrivacyMode?: boolean;
+  readonly targetName?: string;
+}
+
+export interface SmiteGoodEvaluationResult {
+  readonly effective: boolean;
+  readonly maxDailyUses: number;
+  readonly attackBonus: number;
+  readonly damageBonus: number;
+  readonly isDoubleFirstHit: boolean;
+  readonly deflectionAcBonus: number;
+  readonly deflectionScopedToTargetOnly: true;
+  readonly bypassAllDr: boolean;
+  readonly spendDailyUse: true;
+  readonly warningMessage: string | null;
+  readonly original_book_verified: false;
+}
+
+/**
+ * Evaluate Antipaladin Smite Good (APG p. 119):
+ * - Daily uses = `1 + floor((antipaladinLevel - 1) / 3)` (strictly class-level scaled).
+ * - Uses `max(0, chaMod)` for attack & deflection AC (scoped only to smited target).
+ * - First hit vs good outsider, good dragon, or good cleric/paladin deals `2 * antipaladinLevel`.
+ * - Bypasses ALL DR against the smited good target; expends daily use even if target is non-Good.
+ */
+export function evaluateSmiteGood(input: SmiteGoodEvaluationInput): SmiteGoodEvaluationResult {
+  const lvl = Math.max(1, Math.floor(Number(input.antipaladinLevel) || 1));
+  const chaBonus = Math.max(0, Math.trunc(Number(input.chaMod) || 0));
+  const maxDailyUses = 1 + Math.floor((lvl - 1) / 3);
+  const isSmitedTarget = input.isSmitedTarget !== false;
+
+  if (!isSmitedTarget) {
+    return Object.freeze({
+      effective: false,
+      maxDailyUses,
+      attackBonus: 0,
+      damageBonus: 0,
+      isDoubleFirstHit: false,
+      deflectionAcBonus: 0,
+      deflectionScopedToTargetOnly: true,
+      bypassAllDr: false,
+      spendDailyUse: true,
+      warningMessage: null,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+
+  if (input.targetIsGood === false) {
+    const safeTarget = input.targetName ? ` ${input.targetName}` : "";
+    const warningMessage = input.gmPrivacyMode
+      ? "Smite Good has no effect against this target (daily use still expended)."
+      : `Smite Good has no effect against non-Good target${safeTarget} (daily use still expended).`;
+    return Object.freeze({
+      effective: false,
+      maxDailyUses,
+      attackBonus: 0,
+      damageBonus: 0,
+      isDoubleFirstHit: false,
+      deflectionAcBonus: 0,
+      deflectionScopedToTargetOnly: true,
+      bypassAllDr: false,
+      spendDailyUse: true,
+      warningMessage,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+
+  const normalizedTypes = (input.targetCreatureTypes ?? []).map((t) => String(t).trim().toLowerCase());
+  const matchesDoubleTarget = Boolean(input.targetHasClericOrPaladinLevels)
+    || normalizedTypes.some((t) => SMITE_GOOD_DOUBLE_TYPES.has(t));
+  const isDoubleFirstHit = Boolean(input.isFirstHit) && matchesDoubleTarget;
+
+  return Object.freeze({
+    effective: true,
+    maxDailyUses,
+    attackBonus: chaBonus,
+    damageBonus: isDoubleFirstHit ? lvl * 2 : lvl,
+    isDoubleFirstHit,
+    deflectionAcBonus: chaBonus,
+    deflectionScopedToTargetOnly: true,
+    bypassAllDr: true,
+    spendDailyUse: true,
+    warningMessage: null,
+    original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+  });
+}
+
+const CRUELTY_UNLOCK_LEVELS: Readonly<Record<string, { readonly minLevel: number; readonly condition: string }>> = Object.freeze({
+  fatigued: { minLevel: 3, condition: "fatigued" },
+  shaken: { minLevel: 3, condition: "shaken" },
+  sickened: { minLevel: 3, condition: "sickened" },
+  dazed: { minLevel: 6, condition: "dazed" },
+  diseased: { minLevel: 6, condition: "diseased" },
+  staggered: { minLevel: 6, condition: "staggered" },
+  cursed: { minLevel: 9, condition: "cursed" },
+  exhausted: { minLevel: 9, condition: "exhausted" },
+  frightened: { minLevel: 9, condition: "frightened" },
+  nauseated: { minLevel: 9, condition: "nauseated" },
+  poisoned: { minLevel: 9, condition: "poisoned" },
+  blinded: { minLevel: 12, condition: "blinded" },
+  deafened: { minLevel: 12, condition: "deafened" },
+  paralyzed: { minLevel: 12, condition: "paralyzed" },
+  stunned: { minLevel: 12, condition: "stunned" },
+});
+
+export interface TouchOfCorruptionResult {
+  readonly unlocked: boolean;
+  readonly diceCount: number;
+  readonly formula: string;
+  readonly maxDailyUses: number;
+  readonly actionCost: "swift" | "standard";
+  readonly provokesAoO: false;
+  readonly requiresMeleeTouchAttack: boolean;
+  readonly allowsSaveForDamage: false;
+  readonly allowsSpellResistance: false;
+  readonly effect: "damage-living" | "heal-undead";
+  readonly crueltySaveDc: number;
+  readonly appliedCruelties: readonly string[];
+  readonly original_book_verified: false;
+}
+
+/**
+ * Evaluate Antipaladin Touch of Corruption & Cruelties (APG p. 119):
+ * - Unlocked at L2 (`floor(lvl/2)d6`, daily uses = `max(1, floor(lvl/2) + chaMod)`).
+ * - Harms living (melee touch, no save on damage, no SR; Cruelties allow Fort DC `10 + floor(lvl/2) + chaMod`).
+ * - Heals undead (swift action on self if undead, standard touch on allied undead).
+ */
+export function evaluateTouchOfCorruption(input: {
+  readonly antipaladinLevel: number;
+  readonly chaMod: number;
+  readonly targetIsSelf?: boolean;
+  readonly targetIsUndead?: boolean;
+  readonly ownedCruelties?: readonly string[];
+  readonly selectedCruelties?: readonly string[];
+}): TouchOfCorruptionResult {
+  const lvl = Math.max(0, Math.floor(Number(input.antipaladinLevel) || 0));
+  const unlocked = lvl >= 2;
+  const diceCount = unlocked ? Math.floor(lvl / 2) : 0;
+  const cha = Math.trunc(Number(input.chaMod) || 0);
+  const maxDailyUses = unlocked ? Math.max(1, Math.floor(lvl / 2) + cha) : 0;
+  const isUndead = Boolean(input.targetIsUndead);
+  const isSelfUndead = Boolean(input.targetIsSelf) && isUndead;
+  const crueltySaveDc = 10 + Math.floor(lvl / 2) + cha;
+
+  const appliedCruelties: string[] = [];
+  if (unlocked && !isUndead) {
+    const ownedSet = new Set((input.ownedCruelties ?? []).map((c) => String(c).trim().toLowerCase()));
+    const requested = input.selectedCruelties ?? input.ownedCruelties ?? [];
+    for (const raw of requested) {
+      const key = String(raw).trim().toLowerCase();
+      const spec = CRUELTY_UNLOCK_LEVELS[key];
+      if (!spec || lvl < spec.minLevel) continue;
+      if (ownedSet.size > 0 && !ownedSet.has(key)) continue;
+      if (!appliedCruelties.includes(spec.condition)) {
+        appliedCruelties.push(spec.condition);
+      }
+    }
+  }
+
+  return Object.freeze({
+    unlocked,
+    diceCount,
+    formula: diceCount > 0 ? `${diceCount}d6` : "0",
+    maxDailyUses,
+    actionCost: isSelfUndead ? "swift" : "standard",
+    provokesAoO: false,
+    requiresMeleeTouchAttack: !isUndead,
+    allowsSaveForDamage: false,
+    allowsSpellResistance: false,
+    effect: isUndead ? "heal-undead" : "damage-living",
+    crueltySaveDc,
+    appliedCruelties: Object.freeze(appliedCruelties),
+    original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+  });
+}
+
+/* --- 7B. Cavalier & Samurai Challenge + Samurai Resolve (APG p. 32 / UC p. 19) --- */
+
+export type SamuraiResolveMode = "determined" | "resolute" | "unstoppable" | "greater-resolve" | "true-resolve";
+
+export interface SamuraiResolveEvaluation {
+  readonly unlocked: boolean;
+  readonly maxDailyUses: number;
+  readonly greaterResolveUnlocked: boolean;
+  readonly trueResolveUnlocked: boolean;
+  readonly mode: SamuraiResolveMode | null;
+  readonly actionCost: "standard" | "immediate" | "free" | null;
+  readonly removesConditions: readonly string[];
+  readonly rerollsFortOrWillSave: boolean;
+  readonly autoStabilizesAndActsConscious: boolean;
+  readonly preventsDeathAtOneHp: boolean;
+}
+
+export interface ChallengeEvaluationInput {
+  readonly classTag?: string;
+  readonly variant?: "cavalier" | "samurai";
+  readonly classLevel: number;
+  readonly isTargetChallenged?: boolean;
+  readonly attackerIsChallengedTarget?: boolean;
+  readonly resolveMode?: SamuraiResolveMode;
+  readonly resolveUsesRemaining?: number;
+}
+
+export interface ChallengeEvaluationResult {
+  readonly variant: "cavalier" | "samurai";
+  readonly actionCost: "swift";
+  readonly maxDailyUses: number;
+  readonly meleeDamageBonus: number;
+  readonly acPenaltyVsNonChallenged: -2;
+  readonly effectiveAcPenalty: 0 | -2;
+  readonly resolve: SamuraiResolveEvaluation | null;
+  readonly original_book_verified: false;
+}
+
+/**
+ * Evaluate Cavalier / Samurai Challenge (APG p. 32, UC pp. 19–20):
+ * - Daily uses = `1 + floor((classLevel - 1) / 3)`.
+ * - `+classLevel` melee damage vs challenged target; `-2` AC vs ALL attacks from non-challenged foes.
+ * - For Samurai, evaluates Resolve (L1+, `ceil(lvl / 2)` uses/day), Greater Resolve (L9+), and True Resolve (L17+).
+ */
+export function evaluateChallenge(input: ChallengeEvaluationInput): ChallengeEvaluationResult {
+  const normTag = input.classTag ? normalizeClassTag(input.classTag) : "";
+  const variant: "cavalier" | "samurai" =
+    input.variant === "samurai" || normTag === "samurai" ? "samurai" : "cavalier";
+  const lvl = Math.max(1, Math.floor(Number(input.classLevel) || 1));
+  const maxDailyUses = 1 + Math.floor((lvl - 1) / 3);
+  const isTargetChallenged = input.isTargetChallenged !== false;
+  const attackerIsChallenged = input.attackerIsChallengedTarget === true;
+
+  let resolve: SamuraiResolveEvaluation | null = null;
+  if (variant === "samurai") {
+    const resolveMax = Math.max(1, Math.ceil(lvl / 2));
+    const greaterUnlocked = lvl >= 9;
+    const trueUnlocked = lvl >= 17;
+    const usesAvail = input.resolveUsesRemaining ?? resolveMax;
+    const mode = input.resolveMode ?? null;
+    const hasUses = mode === "true-resolve" ? usesAvail >= 2 : usesAvail >= 1;
+    const modeLegal = mode === null
+      ? false
+      : mode === "greater-resolve"
+        ? greaterUnlocked && hasUses
+        : mode === "true-resolve"
+          ? trueUnlocked && hasUses
+          : hasUses;
+
+    resolve = Object.freeze({
+      unlocked: true,
+      maxDailyUses: resolveMax,
+      greaterResolveUnlocked: greaterUnlocked,
+      trueResolveUnlocked: trueUnlocked,
+      mode: modeLegal ? mode : null,
+      actionCost: !modeLegal
+        ? null
+        : mode === "determined"
+          ? "standard"
+          : mode === "unstoppable"
+            ? "free"
+            : "immediate",
+      removesConditions: Object.freeze(
+        modeLegal && mode === "determined" ? ["fatigued", "shaken", "sickened"] : [],
+      ),
+      rerollsFortOrWillSave: Boolean(modeLegal && (mode === "resolute" || mode === "greater-resolve")),
+      autoStabilizesAndActsConscious: Boolean(modeLegal && mode === "unstoppable"),
+      preventsDeathAtOneHp: Boolean(modeLegal && mode === "true-resolve"),
+    });
+  }
+
+  return Object.freeze({
+    variant,
+    actionCost: "swift",
+    maxDailyUses,
+    meleeDamageBonus: isTargetChallenged ? lvl : 0,
+    acPenaltyVsNonChallenged: -2,
+    effectiveAcPenalty: attackerIsChallenged ? 0 : -2,
+    resolve,
+    original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+  });
+}
+
+/* --- 7C. Generalized TargetedScalingStance (Studied Combat/Target, Favored Enemy, Quarry) --- */
+
+export type TargetedScalingStanceKind =
+  | "studied-combat"
+  | "studied-target"
+  | "favored-enemy"
+  | "quarry";
+
+export interface TargetedScalingStanceInput {
+  readonly kind: TargetedScalingStanceKind;
+  readonly classLevel: number;
+  readonly classTag?: string;
+  readonly intMod?: number;
+  readonly hasQuickStudy?: boolean;
+  readonly targetIsDesignated?: boolean;
+  readonly targetCreatureTypes?: readonly string[];
+  readonly targetCreatureSubtypes?: readonly string[];
+  /** For `favored-enemy`: list of `{ type, bonus }` pairs (e.g. `{ type: "undead", bonus: 4 }`). */
+  readonly favoredEnemies?: readonly { readonly type: string; readonly bonus: number }[];
+  /** Optional explicit Improved Quarry flag (auto-enabled at L19 Ranger/Slayer). */
+  readonly improvedQuarry?: boolean;
+}
+
+export interface TargetedScalingStanceResult {
+  readonly kind: TargetedScalingStanceKind;
+  readonly unlocked: boolean;
+  readonly active: boolean;
+  readonly bonusType: "insight" | "untyped";
+  readonly attackBonus: number;
+  readonly damageBonus: number;
+  readonly skillBonus: number;
+  readonly abilityDcBonus: number;
+  readonly autoConfirmCrits: boolean;
+  readonly actionCost: "free" | "swift" | "move" | "standard" | null;
+  readonly maxSimultaneousTargets: number;
+  readonly durationRounds: number | null;
+  readonly original_book_verified: false;
+}
+
+/**
+ * Generalized targeted-bonus stance evaluator covering:
+ * - Investigator `Studied Combat` (L4+, `+floor(L/2)` insight melee atk/dmg, ACG p. 31)
+ * - Slayer `Studied Target` (L1+, `+1..+5` untyped atk/dmg/skills/DCs, ACG p. 53)
+ * - Ranger `Favored Enemy` (L1+, `+2/+4/+6/+8/+10` untyped vs matching type/subtype, CRB p. 64)
+ * - Ranger/Slayer `Quarry` & `Improved Quarry` (`+2/+4` insight atk + auto-confirm crits, CRB p. 66 / ACG p. 55)
+ */
+export function evaluateTargetedScalingStance(
+  input: TargetedScalingStanceInput,
+): TargetedScalingStanceResult {
+  const lvl = Math.max(0, Math.floor(Number(input.classLevel) || 0));
+  const designated = input.targetIsDesignated !== false;
+
+  if (input.kind === "studied-combat") {
+    const unlocked = lvl >= 4;
+    const bonus = unlocked && designated ? Math.floor(lvl / 2) : 0;
+    const durationRounds = unlocked ? Math.max(1, Math.trunc(Number(input.intMod ?? 1) || 1)) : 0;
+    return Object.freeze({
+      kind: "studied-combat",
+      unlocked,
+      active: unlocked && designated,
+      bonusType: "insight",
+      attackBonus: bonus,
+      damageBonus: bonus,
+      skillBonus: 0,
+      abilityDcBonus: 0,
+      autoConfirmCrits: false,
+      actionCost: unlocked ? (input.hasQuickStudy ? "swift" : "move") : null,
+      maxSimultaneousTargets: unlocked ? 1 : 0,
+      durationRounds,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+
+  if (input.kind === "studied-target") {
+    const unlocked = lvl >= 1;
+    const tier = unlocked ? Math.min(5, 1 + Math.floor(lvl / 5)) : 0;
+    const bonus = unlocked && designated ? tier : 0;
+    return Object.freeze({
+      kind: "studied-target",
+      unlocked,
+      active: unlocked && designated,
+      bonusType: "untyped",
+      attackBonus: bonus,
+      damageBonus: bonus,
+      skillBonus: bonus,
+      abilityDcBonus: bonus,
+      autoConfirmCrits: false,
+      actionCost: !unlocked ? null : (lvl >= 7 ? "swift" : "move"),
+      maxSimultaneousTargets: tier,
+      durationRounds: null,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+
+  if (input.kind === "favored-enemy") {
+    const unlocked = lvl >= 1;
+    const maxLegalBonus = unlocked ? 2 + 2 * Math.floor(lvl / 5) : 0;
+    const targetTags = new Set(
+      [...(input.targetCreatureTypes ?? []), ...(input.targetCreatureSubtypes ?? [])]
+        .map((t) => String(t).trim().toLowerCase())
+        .filter(Boolean),
+    );
+    let bestBonus = 0;
+    for (const fe of input.favoredEnemies ?? []) {
+      const feType = String(fe.type ?? "").trim().toLowerCase();
+      if (!feType) continue;
+      if (targetTags.size === 0 || targetTags.has(feType)) {
+        const clamped = Math.min(maxLegalBonus, Math.max(0, Math.floor(fe.bonus / 2) * 2));
+        if (clamped > bestBonus) bestBonus = clamped;
+      }
+    }
+    const active = unlocked && designated && bestBonus > 0;
+    return Object.freeze({
+      kind: "favored-enemy",
+      unlocked,
+      active,
+      bonusType: "untyped",
+      attackBonus: active ? bestBonus : 0,
+      damageBonus: active ? bestBonus : 0,
+      skillBonus: active ? bestBonus : 0,
+      abilityDcBonus: 0,
+      autoConfirmCrits: false,
+      actionCost: null,
+      maxSimultaneousTargets: unlocked ? 1 + Math.floor(lvl / 5) : 0,
+      durationRounds: null,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+
+  // kind === "quarry"
+  const normTag = input.classTag ? normalizeClassTag(input.classTag) : "ranger";
+  const unlockLvl = normTag === "slayer" ? 14 : 11;
+  const unlocked = lvl >= unlockLvl;
+  const improved = unlocked && (Boolean(input.improvedQuarry) || lvl >= 19);
+  const active = unlocked && designated;
+  const bonus = active ? (improved ? 4 : 2) : 0;
+
+  return Object.freeze({
+    kind: "quarry",
+    unlocked,
+    active,
+    bonusType: "insight",
+    attackBonus: bonus,
+    damageBonus: 0,
+    skillBonus: 0,
+    abilityDcBonus: 0,
+    autoConfirmCrits: active,
+    actionCost: !unlocked ? null : (improved ? "free" : "standard"),
+    maxSimultaneousTargets: unlocked ? 1 : 0,
+    durationRounds: null,
+    original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+  });
+}
+
+/* --- 7D. Generalized PrecisionRiderDice (Sneak Attack, Studied/Precise Strike, Painful Stare, Hidden Strike) --- */
+
+export type PrecisionRiderKind =
+  | "sneak-attack"
+  | "studied-strike"
+  | "precise-strike"
+  | "painful-stare"
+  | "hidden-strike";
+
+export interface PrecisionRiderInput {
+  readonly kind: PrecisionRiderKind;
+  readonly classLevel: number;
+  readonly classTag?: string;
+  /** Optional explicit dice override for multiclass Sneak Attack stacks. */
+  readonly diceCountOverride?: number;
+  readonly targetImmuneToPrecision?: boolean;
+  readonly targetHasConcealment?: boolean;
+  readonly ignoresConcealment?: boolean;
+  /** For `sneak-attack`: target is flanked or denied Dex to AC. */
+  readonly targetDeniedDexOrFlanked?: boolean;
+  /** For `precise-strike`: panache remaining (`>= 1` required), free off-hand, eligible weapon, swift double spend. */
+  readonly panacheRemaining?: number;
+  readonly offHandFree?: boolean;
+  readonly weaponEligible?: boolean;
+  readonly spendPanacheToDouble?: boolean;
+  /** For `painful-stare`: true when triggered by Mesmerist's own attack (adds `+floor(L/3)d6`). */
+  readonly triggeredByMesmeristSelf?: boolean;
+  readonly alreadyTriggeredThisRound?: boolean;
+  /** For `hidden-strike`: true when target is unaware (1d8 per die), false for reduced tier (1d4 per die). */
+  readonly targetUnaware?: boolean;
+}
+
+export interface PrecisionRiderResult {
+  readonly kind: PrecisionRiderKind;
+  readonly active: boolean;
+  readonly blockedReason: string | null;
+  readonly diceCount: number;
+  readonly dieSize: "d4" | "d6" | "d8" | null;
+  readonly flatBonus: number;
+  readonly formula: string;
+  readonly multiplyOnCrit: false;
+  readonly isPrecisionDamage: true;
+  readonly endsStudiedCombat: boolean;
+  readonly panacheSpent: number;
+  readonly original_book_verified: false;
+}
+
+/**
+ * Generalized precision damage rider evaluator covering Sneak Attack, Studied Strike,
+ * Swashbuckler Precise Strike (`+L`/`2L`), Mesmerist Painful Stare, and Vigilante Hidden Strike (`1d8`/`1d4`).
+ * Precision damage NEVER multiplies on critical hits (`multiplyOnCrit: false`).
+ */
+export function evaluatePrecisionRiderDice(input: PrecisionRiderInput): PrecisionRiderResult {
+  const lvl = Math.max(0, Math.floor(Number(input.classLevel) || 0));
+  const blocked = (reason: string): PrecisionRiderResult =>
+    Object.freeze({
+      kind: input.kind,
+      active: false,
+      blockedReason: reason,
+      diceCount: 0,
+      dieSize: null,
+      flatBonus: 0,
+      formula: "0",
+      multiplyOnCrit: false,
+      isPrecisionDamage: true,
+      endsStudiedCombat: false,
+      panacheSpent: 0,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+
+  if (input.targetImmuneToPrecision) {
+    return blocked("target-immune-to-precision");
+  }
+  if (input.targetHasConcealment && !input.ignoresConcealment && input.kind !== "painful-stare") {
+    return blocked("target-has-concealment");
+  }
+
+  if (input.kind === "sneak-attack") {
+    if (input.targetDeniedDexOrFlanked === false) {
+      return blocked("target-not-flanked-or-denied-dex");
+    }
+    const normTag = input.classTag ? normalizeClassTag(input.classTag) : "rogue";
+    const diceCount = input.diceCountOverride !== undefined
+      ? Math.max(0, Math.floor(input.diceCountOverride))
+      : (normTag === "slayer" ? Math.floor(lvl / 3) : Math.ceil(lvl / 2));
+    if (diceCount <= 0) return blocked("not-unlocked");
+    return Object.freeze({
+      kind: "sneak-attack",
+      active: true,
+      blockedReason: null,
+      diceCount,
+      dieSize: "d6",
+      flatBonus: 0,
+      formula: `${diceCount}d6`,
+      multiplyOnCrit: false,
+      isPrecisionDamage: true,
+      endsStudiedCombat: false,
+      panacheSpent: 0,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+
+  if (input.kind === "studied-strike") {
+    if (lvl < 4) return blocked("not-unlocked");
+    const diceCount = Math.floor((lvl - 2) / 2);
+    return Object.freeze({
+      kind: "studied-strike",
+      active: true,
+      blockedReason: null,
+      diceCount,
+      dieSize: "d6",
+      flatBonus: 0,
+      formula: `${diceCount}d6`,
+      multiplyOnCrit: false,
+      isPrecisionDamage: true,
+      endsStudiedCombat: true,
+      panacheSpent: 0,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+
+  if (input.kind === "precise-strike") {
+    if (lvl < 3) return blocked("not-unlocked");
+    const panache = Math.max(0, Math.floor(Number(input.panacheRemaining ?? 1) || 0));
+    if (panache < 1) return blocked("no-panache");
+    if (input.weaponEligible === false) return blocked("ineligible-weapon");
+    if (input.offHandFree === false) return blocked("off-hand-not-free");
+    const doubled = Boolean(input.spendPanacheToDouble) && panache >= 1;
+    const flatBonus = doubled ? lvl * 2 : lvl;
+    return Object.freeze({
+      kind: "precise-strike",
+      active: true,
+      blockedReason: null,
+      diceCount: 0,
+      dieSize: null,
+      flatBonus,
+      formula: `${flatBonus}`,
+      multiplyOnCrit: false,
+      isPrecisionDamage: true,
+      endsStudiedCombat: false,
+      panacheSpent: doubled ? 1 : 0,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+
+  if (input.kind === "painful-stare") {
+    if (lvl < 1) return blocked("not-unlocked");
+    if (input.alreadyTriggeredThisRound) return blocked("once-per-round");
+    const flatBonus = Math.max(1, Math.floor(lvl / 2));
+    const diceCount = input.triggeredByMesmeristSelf ? Math.floor(lvl / 3) : 0;
+    const formula = diceCount > 0 ? `${diceCount}d6+${flatBonus}` : `${flatBonus}`;
+    return Object.freeze({
+      kind: "painful-stare",
+      active: true,
+      blockedReason: null,
+      diceCount,
+      dieSize: diceCount > 0 ? "d6" : null,
+      flatBonus,
+      formula,
+      multiplyOnCrit: false,
+      isPrecisionDamage: true,
+      endsStudiedCombat: false,
+      panacheSpent: 0,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+
+  // kind === "hidden-strike" (Vigilante Stalker, UI p. 11)
+  if (lvl < 1) return blocked("not-unlocked");
+  const diceCount = Math.ceil(lvl / 2);
+  const dieSize: "d8" | "d4" = input.targetUnaware !== false ? "d8" : "d4";
+  return Object.freeze({
+    kind: "hidden-strike",
+    active: true,
+    blockedReason: null,
+    diceCount,
+    dieSize,
+    flatBonus: 0,
+    formula: `${diceCount}${dieSize}`,
+    multiplyOnCrit: false,
+    isPrecisionDamage: true,
+    endsStudiedCombat: false,
+    panacheSpent: 0,
+    original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+  });
+}
+
+/* --- 7E. Warpriest Sacred Weapon, Fervor & Sacred Armor (ACG pp. 60-62) --- */
+
+const SACRED_WEAPON_DICE_TABLE: Readonly<Record<"sm" | "med" | "lg", readonly [string, string, string, string, string]>> = Object.freeze({
+  sm: Object.freeze(["1d4", "1d6", "1d8", "1d10", "2d6"] as const),
+  med: Object.freeze(["1d6", "1d8", "1d10", "2d6", "2d8"] as const),
+  lg: Object.freeze(["1d8", "2d6", "2d8", "3d6", "3d8"] as const),
+});
+
+export interface WarpriestSacredWeaponResult {
+  readonly sacredDamageDie: string;
+  readonly enhancementUnlocked: boolean;
+  readonly enhancementBudget: number;
+  readonly maxRoundsPerDay: number;
+  readonly actionCost: "swift";
+  readonly budgetResolution: WeaponEnhancementBudgetResult;
+  readonly original_book_verified: false;
+}
+
+export function evaluateWarpriestSacredWeapon(input: {
+  readonly warpriestLevel: number;
+  readonly size?: "sm" | "med" | "lg";
+  readonly baseWeaponEnh?: number;
+  readonly baseSpecialEquivalent?: number;
+  readonly allocatedNumericEnh?: number;
+  readonly selectedProperties?: readonly string[];
+}): WarpriestSacredWeaponResult {
+  const lvl = Math.max(1, Math.floor(Number(input.warpriestLevel) || 1));
+  const tierIdx = lvl >= 20 ? 4 : (lvl >= 15 ? 3 : (lvl >= 10 ? 2 : (lvl >= 5 ? 1 : 0)));
+  const size = input.size ?? "med";
+  const sacredDamageDie = SACRED_WEAPON_DICE_TABLE[size][tierIdx]!;
+  const enhancementUnlocked = lvl >= 4;
+  const enhancementBudget = enhancementUnlocked ? Math.min(5, Math.floor(lvl / 4)) : 0;
+
+  const budgetResolution = evaluateWeaponEnhancementBudget({
+    baseNumericEnh: input.baseWeaponEnh ?? 0,
+    baseSpecialEquivalent: input.baseSpecialEquivalent ?? 0,
+    pointBudget: enhancementBudget,
+    classLevel: lvl,
+    ...(input.allocatedNumericEnh !== undefined ? { allocatedNumericEnh: input.allocatedNumericEnh } : {}),
+    ...(input.selectedProperties ? { selectedProperties: input.selectedProperties } : {}),
+  });
+
+  return Object.freeze({
+    sacredDamageDie,
+    enhancementUnlocked,
+    enhancementBudget,
+    maxRoundsPerDay: enhancementUnlocked ? lvl : 0,
+    actionCost: "swift",
+    budgetResolution,
+    original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+  });
+}
+
+export interface WarpriestFervorResult {
+  readonly unlocked: boolean;
+  readonly maxDailyUses: number;
+  readonly diceCount: number;
+  readonly formula: string;
+  readonly mode: "heal" | "harm" | "swift-self-spell";
+  readonly allowed: boolean;
+  readonly reason: string | null;
+  readonly actionCost: "swift" | "standard";
+  readonly provokesAoO: false;
+  readonly ignoresSomaticComponents: boolean;
+  readonly expendsSpellSlot: boolean;
+  readonly original_book_verified: false;
+}
+
+/**
+ * Evaluate Warpriest Fervor (ACG p. 61):
+ * - Unlocked at L2; daily uses = `max(1, floor(lvl / 2) + wisMod)`.
+ * - Healing/harming scales `1d6` at L2, `+1d6` every 3 levels (`2d6` L5 .. `7d6` L20).
+ * - `swift-self-spell` casts any Warpriest spell (`castingTime <= 1 round`) targeting self ONLY as a
+ *   swift action without AoO or somatic components (still consumes the spell slot).
+ */
+export function evaluateWarpriestFervor(input: {
+  readonly warpriestLevel: number;
+  readonly wisMod: number;
+  readonly mode: "heal" | "harm" | "swift-self-spell";
+  readonly targetIsSelf?: boolean;
+  readonly spellTargetsSelfOnly?: boolean;
+  readonly spellCastingTimeExceedsOneRound?: boolean;
+}): WarpriestFervorResult {
+  const lvl = Math.max(0, Math.floor(Number(input.warpriestLevel) || 0));
+  const unlocked = lvl >= 2;
+  const wis = Math.trunc(Number(input.wisMod) || 0);
+  const maxDailyUses = unlocked ? Math.max(1, Math.floor(lvl / 2) + wis) : 0;
+  const diceCount = unlocked ? 1 + Math.floor((lvl - 2) / 3) : 0;
+
+  if (!unlocked) {
+    return Object.freeze({
+      unlocked: false,
+      maxDailyUses: 0,
+      diceCount: 0,
+      formula: "0",
+      mode: input.mode,
+      allowed: false,
+      reason: "Fervor unlocks at Warpriest level 2.",
+      actionCost: "standard",
+      provokesAoO: false,
+      ignoresSomaticComponents: false,
+      expendsSpellSlot: false,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+
+  if (input.mode === "swift-self-spell") {
+    if (input.spellTargetsSelfOnly === false) {
+      return Object.freeze({
+        unlocked: true,
+        maxDailyUses,
+        diceCount,
+        formula: `${diceCount}d6`,
+        mode: "swift-self-spell",
+        allowed: false,
+        reason: "Fervor swift casting applies only to Warpriest spells targeting self.",
+        actionCost: "swift",
+        provokesAoO: false,
+        ignoresSomaticComponents: true,
+        expendsSpellSlot: true,
+        original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+      });
+    }
+    if (input.spellCastingTimeExceedsOneRound) {
+      return Object.freeze({
+        unlocked: true,
+        maxDailyUses,
+        diceCount,
+        formula: `${diceCount}d6`,
+        mode: "swift-self-spell",
+        allowed: false,
+        reason: "Fervor cannot accelerate spells with casting time longer than 1 round.",
+        actionCost: "swift",
+        provokesAoO: false,
+        ignoresSomaticComponents: true,
+        expendsSpellSlot: true,
+        original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+      });
+    }
+    return Object.freeze({
+      unlocked: true,
+      maxDailyUses,
+      diceCount,
+      formula: `${diceCount}d6`,
+      mode: "swift-self-spell",
+      allowed: true,
+      reason: null,
+      actionCost: "swift",
+      provokesAoO: false,
+      ignoresSomaticComponents: true,
+      expendsSpellSlot: true,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+
+  return Object.freeze({
+    unlocked: true,
+    maxDailyUses,
+    diceCount,
+    formula: `${diceCount}d6`,
+    mode: input.mode,
+    allowed: true,
+    reason: null,
+    actionCost: input.targetIsSelf ? "swift" : "standard",
+    provokesAoO: false,
+    ignoresSomaticComponents: false,
+    expendsSpellSlot: false,
+    original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+  });
+}
+
+export interface WarpriestSacredArmorResult {
+  readonly unlocked: boolean;
+  readonly pointBudget: number;
+  readonly maxMinutesPerDay: number;
+  readonly actionCost: "swift";
+  readonly addedNumericEnh: number;
+  readonly finalNumericEnh: number;
+  readonly totalEquivalentBonus: number;
+  readonly valid: boolean;
+  readonly errors: readonly string[];
+  readonly original_book_verified: false;
+}
+
+/**
+ * Evaluate Warpriest Sacred Armor (ACG p. 62):
+ * - Unlocked at L7 (`+1` at L7, `+2` L10, `+3` L13, `+4` L16, `+5` L19), swift action, `warpriestLevel` minutes/day.
+ * - Caps numeric armor enhancement at `+5` and total modified armor equivalent at `+10`.
+ */
+export function evaluateWarpriestSacredArmor(input: {
+  readonly warpriestLevel: number;
+  readonly baseArmorEnh?: number;
+  readonly baseSpecialEquivalent?: number;
+  readonly specialPropertyEquivalent?: number;
+  readonly allocatedNumericEnh?: number;
+}): WarpriestSacredArmorResult {
+  const lvl = Math.max(0, Math.floor(Number(input.warpriestLevel) || 0));
+  const unlocked = lvl >= 7;
+  const pointBudget = unlocked ? Math.min(5, 1 + Math.floor((lvl - 7) / 3)) : 0;
+  const baseEnh = Math.max(0, Math.floor(Number(input.baseArmorEnh ?? 0) || 0));
+  const baseSpec = Math.max(0, Math.floor(Number(input.baseSpecialEquivalent ?? 0) || 0));
+  const propCost = Math.max(0, Math.floor(Number(input.specialPropertyEquivalent ?? 0) || 0));
+  const errors: string[] = [];
+
+  if (!unlocked) {
+    return Object.freeze({
+      unlocked: false,
+      pointBudget: 0,
+      maxMinutesPerDay: 0,
+      actionCost: "swift",
+      addedNumericEnh: 0,
+      finalNumericEnh: baseEnh,
+      totalEquivalentBonus: baseEnh + baseSpec,
+      valid: false,
+      errors: Object.freeze(["Sacred Armor unlocks at Warpriest level 7."]),
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+
+  const maxAddableNumeric = Math.max(0, 5 - baseEnh);
+  const desiredNumeric = input.allocatedNumericEnh !== undefined
+    ? Math.max(0, Math.floor(input.allocatedNumericEnh))
+    : Math.min(maxAddableNumeric, Math.max(0, pointBudget - propCost));
+  if (desiredNumeric > maxAddableNumeric) {
+    errors.push(`Numeric armor enhancement cannot exceed +5 (armor already +${baseEnh}).`);
+  }
+  const addedNumericEnh = Math.min(desiredNumeric, maxAddableNumeric);
+  const finalNumericEnh = baseEnh + addedNumericEnh;
+  const spent = addedNumericEnh + propCost;
+  if (spent > pointBudget) {
+    errors.push(`Sacred Armor allocation (${spent}) exceeds budget (${pointBudget}).`);
+  }
+  if (propCost > 0 && finalNumericEnh < 1) {
+    errors.push("Armor must have at least +1 numeric enhancement before adding special properties.");
+  }
+  const totalEquivalentBonus = finalNumericEnh + baseSpec + propCost;
+  if (totalEquivalentBonus > 10) {
+    errors.push(`Total armor equivalent (+${totalEquivalentBonus}) exceeds maximum +10.`);
+  }
+
+  return Object.freeze({
+    unlocked: true,
+    pointBudget,
+    maxMinutesPerDay: lvl,
+    actionCost: "swift",
+    addedNumericEnh,
+    finalNumericEnh,
+    totalEquivalentBonus,
+    valid: errors.length === 0,
+    errors: Object.freeze(errors),
+    original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+  });
+}
+
+/* --- 7F. Skald Inspired Rage (ACG p. 49) --- */
+
+export interface SkaldInspiredRageInput {
+  readonly skaldLevel: number;
+  /** Ally MUST explicitly opt in to receive Inspired Rage (ACG p. 49). */
+  readonly allyAccepted: boolean;
+  readonly isSkaldSelf?: boolean;
+  /** Optional ally Barbarian / Bloodrager class level for own-rage tier substitution (ACG p. 49). */
+  readonly allyOwnRageClassTag?: string;
+  readonly allyOwnRageLevel?: number;
+  readonly allyUseOwnRageValues?: boolean;
+  readonly allyHasMomentOfClarity?: boolean;
+}
+
+export interface SkaldInspiredRageResult {
+  readonly active: boolean;
+  readonly startActionCost: "standard" | "move" | "swift";
+  readonly countsAsRageFeatureForPrereqs: false;
+  readonly usedAllyOwnRageValues: boolean;
+  readonly strBonus: number;
+  readonly conBonus: number;
+  readonly meleeAttackBonus: number;
+  readonly meleeDamageBonus: number;
+  readonly willSaveBonus: number;
+  readonly bonusType: "morale" | "untyped" | null;
+  readonly acPenalty: number;
+  readonly blocksSpellcasting: boolean;
+  readonly allowsSkaldSpells: boolean;
+  readonly causesPostRageFatigue: false;
+  readonly original_book_verified: false;
+}
+
+/**
+ * Evaluate Skald Inspired Rage (ACG p. 49):
+ * - Raging Song uses Bardic Performance rounds (NEVER grants Barbarian `rage` prerequisite).
+ * - Opt-in per ally: `+2/+4/+6 morale` Str & Con (L1/L8/L16), `+1/+2/+3 morale` Will, `-1` AC,
+ *   blocks spellcasting/concentration (Skald may cast Skald spells), NO post-rage fatigue.
+ * - Allies with their own Rage / Bloodrage / Unchained Rage may substitute their own Rage values
+ *   without spending their own Rage rounds or suffering fatigue.
+ */
+export function evaluateSkaldInspiredRage(
+  input: SkaldInspiredRageInput,
+): SkaldInspiredRageResult {
+  const lvl = Math.max(1, Math.floor(Number(input.skaldLevel) || 1));
+  const startActionCost: "standard" | "move" | "swift" = lvl >= 13 ? "swift" : (lvl >= 7 ? "move" : "standard");
+
+  if (!input.allyAccepted) {
+    return Object.freeze({
+      active: false,
+      startActionCost,
+      countsAsRageFeatureForPrereqs: false,
+      usedAllyOwnRageValues: false,
+      strBonus: 0,
+      conBonus: 0,
+      meleeAttackBonus: 0,
+      meleeDamageBonus: 0,
+      willSaveBonus: 0,
+      bonusType: null,
+      acPenalty: 0,
+      blocksSpellcasting: false,
+      allowsSkaldSpells: Boolean(input.isSkaldSelf),
+      causesPostRageFatigue: false,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+
+  const allyOwnTag = input.allyOwnRageClassTag ? normalizeClassTag(input.allyOwnRageClassTag) : "";
+  const allyOwnLvl = Math.max(0, Math.floor(Number(input.allyOwnRageLevel ?? 0) || 0));
+  const canSubstitute = allyOwnLvl >= 1
+    && input.allyUseOwnRageValues !== false
+    && (allyOwnTag === "barbarian" || allyOwnTag === "unchained_barbarian" || allyOwnTag === "bloodrager");
+
+  if (canSubstitute) {
+    const ownProfile = resolveRageProfile({
+      isUnchainedBarbarian: allyOwnTag === "unchained_barbarian",
+      isBloodrager: allyOwnTag === "bloodrager",
+      classLevel: allyOwnLvl,
+      hasMomentOfClarity: input.allyHasMomentOfClarity,
+    });
+    return Object.freeze({
+      active: true,
+      startActionCost,
+      countsAsRageFeatureForPrereqs: false,
+      usedAllyOwnRageValues: true,
+      strBonus: ownProfile.strBonus,
+      conBonus: ownProfile.conBonus,
+      meleeAttackBonus: ownProfile.meleeAttackBonus,
+      meleeDamageBonus: ownProfile.meleeDamageBonus,
+      willSaveBonus: ownProfile.willSaveBonus,
+      bonusType: ownProfile.variant === "unchained-barbarian" ? "untyped" : "morale",
+      acPenalty: ownProfile.acPenalty,
+      blocksSpellcasting: !input.allyHasMomentOfClarity && !input.isSkaldSelf,
+      allowsSkaldSpells: Boolean(input.isSkaldSelf),
+      causesPostRageFatigue: false,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+
+  const tier = lvl >= 16 ? 3 : (lvl >= 8 ? 2 : 1);
+  return Object.freeze({
+    active: true,
+    startActionCost,
+    countsAsRageFeatureForPrereqs: false,
+    usedAllyOwnRageValues: false,
+    strBonus: tier * 2,
+    conBonus: tier * 2,
+    meleeAttackBonus: 0,
+    meleeDamageBonus: 0,
+    willSaveBonus: tier,
+    bonusType: "morale",
+    acPenalty: -1,
+    blocksSpellcasting: !input.allyHasMomentOfClarity && !input.isSkaldSelf,
+    allowsSkaldSpells: Boolean(input.isSkaldSelf),
+    causesPostRageFatigue: false,
+    original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+  });
+}
+
+/* --- 7G. Witch Hex & Cackle (APG p. 66) + Unchained Rogue Debilitating Injury (PU p. 21) --- */
+
+const CACKLE_EXTENDABLE_HEXES = new Set([
+  "agony",
+  "charm",
+  "evil-eye",
+  "fortune",
+  "misfortune",
+]);
+
+export interface WitchHexEvaluationResult {
+  readonly allowed: boolean;
+  readonly reason: "ok" | "tier-not-unlocked" | "locked-out-24h";
+  readonly saveDc: number;
+  readonly locksOutTargetFor24Hours: boolean;
+  readonly cackleExtendable: boolean;
+  readonly extendedRoundsRemaining: number | null;
+  readonly original_book_verified: false;
+}
+
+/**
+ * Evaluate Witch Hex (APG p. 66):
+ * - Save DC = `10 + floor(witchLevel / 2) + intMod + bonus`.
+ * - Enforces Major Hex (L10+) and Grand Hex (L18+) unlock tiers.
+ * - Enforces 24-hour per-target lockout and Cackle (`move` action) `+1` round extension on
+ *   `agony`, `charm`, `evil-eye`, `fortune`, and `misfortune`.
+ */
+export function evaluateWitchHex(input: {
+  readonly witchLevel: number;
+  readonly intMod: number;
+  readonly hexId: string;
+  readonly tier?: "base" | "major" | "grand";
+  readonly bonusDc?: number;
+  readonly targetAlreadyTargetedWithin24h?: boolean;
+  readonly exemptFrom24hLockout?: boolean;
+  readonly currentDurationRounds?: number;
+  readonly cackleUsedThisRound?: boolean;
+}): WitchHexEvaluationResult {
+  const lvl = Math.max(1, Math.floor(Number(input.witchLevel) || 1));
+  const intMod = Math.trunc(Number(input.intMod) || 0);
+  const saveDc = 10 + Math.floor(lvl / 2) + intMod + Math.trunc(Number(input.bonusDc ?? 0) || 0);
+  const tier = input.tier ?? "base";
+  const hexKey = String(input.hexId ?? "").trim().toLowerCase().replaceAll(/\s+/g, "-");
+  const cackleExtendable = CACKLE_EXTENDABLE_HEXES.has(hexKey);
+  const baseDur = typeof input.currentDurationRounds === "number" && Number.isFinite(input.currentDurationRounds)
+    ? Math.max(0, Math.floor(input.currentDurationRounds))
+    : null;
+  const extendedRoundsRemaining = baseDur !== null
+    ? (input.cackleUsedThisRound && cackleExtendable ? baseDur + 1 : baseDur)
+    : null;
+
+  if ((tier === "major" && lvl < 10) || (tier === "grand" && lvl < 18)) {
+    return Object.freeze({
+      allowed: false,
+      reason: "tier-not-unlocked",
+      saveDc,
+      locksOutTargetFor24Hours: false,
+      cackleExtendable,
+      extendedRoundsRemaining,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+
+  if (input.targetAlreadyTargetedWithin24h && !input.exemptFrom24hLockout) {
+    return Object.freeze({
+      allowed: false,
+      reason: "locked-out-24h",
+      saveDc,
+      locksOutTargetFor24Hours: true,
+      cackleExtendable,
+      extendedRoundsRemaining,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+
+  return Object.freeze({
+    allowed: true,
+    reason: "ok",
+    saveDc,
+    locksOutTargetFor24Hours: !input.exemptFrom24hLockout,
+    cackleExtendable,
+    extendedRoundsRemaining,
+    original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+  });
+}
+
+export type DebilitatingInjuryMode = "bewildered" | "disoriented" | "hampered";
+
+export interface DebilitatingInjuryResult {
+  readonly unlocked: boolean;
+  readonly maxSimultaneous: number;
+  readonly activeModes: readonly DebilitatingInjuryMode[];
+  readonly acPenaltyVsAll: number;
+  readonly acPenaltyVsRogue: number;
+  readonly attackPenaltyVsAll: number;
+  readonly attackPenaltyVsRogue: number;
+  readonly speedMultiplier: 1 | 0.5;
+  readonly blocksFiveFootStep: boolean;
+  readonly durationRounds: 1;
+  readonly original_book_verified: false;
+}
+
+/**
+ * Evaluate Unchained Rogue Debilitating Injury (PU p. 21):
+ * - Unlocked at L4 (1 injury; Double Debilitation L10+ allows 2 simultaneous distinct injuries).
+ * - `bewildered`: `-2` AC vs all (`-4` L4, `-6` L10, `-8` L16 vs the rogue).
+ * - `disoriented`: `-2` attack vs all (`-4` L4, `-6` L10, `-8` L16 vs the rogue).
+ * - `hampered`: half speed and cannot take a 5-foot step.
+ */
+export function evaluateDebilitatingInjury(input: {
+  readonly unchainedRogueLevel: number;
+  readonly modes: readonly DebilitatingInjuryMode[];
+}): DebilitatingInjuryResult {
+  const lvl = Math.max(0, Math.floor(Number(input.unchainedRogueLevel) || 0));
+  const unlocked = lvl >= 4;
+  const maxSimultaneous = lvl >= 10 ? 2 : (unlocked ? 1 : 0);
+
+  const deduped: DebilitatingInjuryMode[] = [];
+  for (const m of input.modes) {
+    if ((m === "bewildered" || m === "disoriented" || m === "hampered") && !deduped.includes(m)) {
+      deduped.push(m);
+    }
+  }
+  const activeModes = unlocked ? deduped.slice(0, maxSimultaneous) : [];
+  const activeSet = new Set(activeModes);
+  const vsSelfPenalty = unlocked ? -(4 + 2 * Math.floor((lvl - 4) / 6)) : 0;
+
+  return Object.freeze({
+    unlocked,
+    maxSimultaneous,
+    activeModes: Object.freeze(activeModes),
+    acPenaltyVsAll: activeSet.has("bewildered") ? -2 : 0,
+    acPenaltyVsRogue: activeSet.has("bewildered") ? vsSelfPenalty : 0,
+    attackPenaltyVsAll: activeSet.has("disoriented") ? -2 : 0,
+    attackPenaltyVsRogue: activeSet.has("disoriented") ? vsSelfPenalty : 0,
+    speedMultiplier: activeSet.has("hampered") ? 0.5 : 1,
+    blocksFiveFootStep: activeSet.has("hampered"),
+    durationRounds: 1,
+    original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+  });
+}
+
+/* --- 7H. Bard Versatile Performance (CRB p. 38) --- */
+
+export type PerformCategoryKey =
+  | "act"
+  | "comedy"
+  | "dance"
+  | "keyboard"
+  | "oratory"
+  | "percussion"
+  | "sing"
+  | "string"
+  | "wind";
+
+export const VERSATILE_PERFORMANCE_TABLE: Readonly<Record<PerformCategoryKey, readonly [string, string]>> = Object.freeze({
+  act: Object.freeze(["bluff", "disguise"] as const),
+  comedy: Object.freeze(["bluff", "intimidate"] as const),
+  dance: Object.freeze(["acrobatics", "fly"] as const),
+  keyboard: Object.freeze(["diplomacy", "intimidate"] as const),
+  oratory: Object.freeze(["diplomacy", "sense-motive"] as const),
+  percussion: Object.freeze(["handle-animal", "intimidate"] as const),
+  sing: Object.freeze(["bluff", "sense-motive"] as const),
+  string: Object.freeze(["bluff", "diplomacy"] as const),
+  wind: Object.freeze(["diplomacy", "handle-animal"] as const),
+});
+
+export interface VersatilePerformanceResult {
+  readonly unlocked: boolean;
+  readonly maxCategories: number;
+  readonly activeCategories: readonly PerformCategoryKey[];
+  readonly substitutedBy: PerformCategoryKey | null;
+  readonly effectiveTotal: number;
+  readonly usedSubstitution: boolean;
+  readonly original_book_verified: false;
+}
+
+/**
+ * Evaluate Bard Versatile Performance (CRB p. 38):
+ * - Unlocks 1 Perform category at L2, +1 every 4 levels (L6, L10, L14, L18; max 5).
+ * - Allows substituting the matching Perform skill total in place of either associated skill.
+ */
+export function evaluateVersatilePerformance(input: {
+  readonly bardLevel: number;
+  readonly selectedCategories: readonly PerformCategoryKey[];
+  readonly performTotals: Readonly<Partial<Record<PerformCategoryKey, number>>>;
+  readonly targetSkill: string;
+  readonly baseSkillTotal: number;
+}): VersatilePerformanceResult {
+  const lvl = Math.max(0, Math.floor(Number(input.bardLevel) || 0));
+  const unlocked = lvl >= 2;
+  const maxCategories = unlocked ? Math.min(5, 1 + Math.floor((lvl - 2) / 4)) : 0;
+  const activeCategories = input.selectedCategories
+    .filter((c): c is PerformCategoryKey => c in VERSATILE_PERFORMANCE_TABLE)
+    .slice(0, maxCategories);
+  const normSkill = String(input.targetSkill ?? "").trim().toLowerCase().replaceAll(/[\s_]+/g, "-");
+  const baseTotal = Math.trunc(Number(input.baseSkillTotal) || 0);
+
+  let bestCat: PerformCategoryKey | null = null;
+  let bestVal = baseTotal;
+
+  for (const cat of activeCategories) {
+    const skills = VERSATILE_PERFORMANCE_TABLE[cat];
+    if (!skills.includes(normSkill)) continue;
+    const perfTotal = input.performTotals[cat];
+    if (typeof perfTotal === "number" && Number.isFinite(perfTotal) && Math.trunc(perfTotal) > bestVal) {
+      bestVal = Math.trunc(perfTotal);
+      bestCat = cat;
+    }
+  }
+
+  return Object.freeze({
+    unlocked,
+    maxCategories,
+    activeCategories: Object.freeze(activeCategories),
+    substitutedBy: bestCat,
+    effectiveTotal: bestVal,
+    usedSubstitution: bestCat !== null,
+    original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+  });
+}
+
+/* --- 7I. Weapon Class Damage Stat (UC Rogue Finesse Training & Gunslinger Gun Training) + Gunslinger Grit --- */
+
+export type WeaponDamageGrip =
+  | "light"
+  | "1h"
+  | "2h"
+  | "offhand"
+  | "primary-natural"
+  | "secondary-natural"
+  | "ranged-firearm";
+
+export interface WeaponClassDamageStatResult {
+  readonly feature: "finesse-training" | "gun-training" | "none";
+  readonly unlocked: boolean;
+  readonly applies: boolean;
+  readonly damageAbility: "dex" | "str" | "none";
+  readonly gripMultiplier: 1.5 | 1 | 0.5;
+  readonly damageBonus: number;
+  readonly preventsBrokenMisfireIncrease: boolean;
+  readonly original_book_verified: false;
+}
+
+/**
+ * Evaluate class-driven Dex-to-damage overrides:
+ * - Unchained Rogue `Finesse Training` (L3+, PU p. 20): substitutes Dex for Str on trained
+ *   finesseable melee weapons with full PF1e grip scaling (`1.5x` 2H, `1.0x` 1H/light, `0.5x` offhand/secondary).
+ * - Gunslinger `Gun Training` (L5+, UC p. 11): adds Dex mod to trained firearm damage and prevents
+ *   misfire value increase when firing a broken firearm.
+ */
+export function evaluateWeaponClassDamageStat(input: {
+  readonly classTag: string;
+  readonly classLevel: number;
+  readonly dexMod: number;
+  readonly strMod?: number;
+  readonly weaponName: string;
+  readonly trainedWeapons: readonly string[];
+  readonly grip: WeaponDamageGrip;
+  readonly isFinesseable?: boolean;
+  readonly isFirearm?: boolean;
+  readonly hasDoubleSlice?: boolean;
+}): WeaponClassDamageStatResult {
+  const normClass = normalizeClassTag(input.classTag);
+  const lvl = Math.max(0, Math.floor(Number(input.classLevel) || 0));
+  const dex = Math.trunc(Number(input.dexMod) || 0);
+  const str = Math.trunc(Number(input.strMod ?? 0) || 0);
+  const normWeapon = String(input.weaponName ?? "").trim().toLowerCase();
+  const trainedSet = new Set(input.trainedWeapons.map((w) => String(w).trim().toLowerCase()).filter(Boolean));
+
+  const scaleStat = (mod: number, mult: 1.5 | 1 | 0.5): number => {
+    if (mod < 0) return mod; // PF1e CRB: negative ability penalties are never multiplied or halved
+    return Math.floor(mod * mult);
+  };
+
+  if (normClass === "unchained_rogue") {
+    const maxTrained = lvl >= 19 ? 3 : (lvl >= 11 ? 2 : (lvl >= 3 ? 1 : 0));
+    const unlocked = lvl >= 3;
+    const matched = unlocked
+      && input.isFinesseable !== false
+      && input.grip !== "ranged-firearm"
+      && [...trainedSet].slice(0, maxTrained).includes(normWeapon);
+    const mult: 1.5 | 1 | 0.5 = input.grip === "2h"
+      ? 1.5
+      : ((input.grip === "offhand" && !input.hasDoubleSlice) || input.grip === "secondary-natural" ? 0.5 : 1);
+    return Object.freeze({
+      feature: "finesse-training",
+      unlocked,
+      applies: matched,
+      damageAbility: matched ? "dex" : "str",
+      gripMultiplier: mult,
+      damageBonus: matched ? scaleStat(dex, mult) : scaleStat(str, mult),
+      preventsBrokenMisfireIncrease: false,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+
+  if (normClass === "gunslinger") {
+    const maxTrained = lvl >= 5 ? Math.min(4, 1 + Math.floor((lvl - 5) / 4)) : 0;
+    const unlocked = lvl >= 5;
+    const matched = unlocked
+      && (input.isFirearm !== false || input.grip === "ranged-firearm")
+      && [...trainedSet].slice(0, maxTrained).includes(normWeapon);
+    return Object.freeze({
+      feature: "gun-training",
+      unlocked,
+      applies: matched,
+      damageAbility: matched ? "dex" : "none",
+      gripMultiplier: 1,
+      damageBonus: matched ? dex : 0,
+      preventsBrokenMisfireIncrease: matched,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+
+  return Object.freeze({
+    feature: "none",
+    unlocked: false,
+    applies: false,
+    damageAbility: input.grip === "ranged-firearm" ? "none" : "str",
+    gripMultiplier: input.grip === "2h" ? 1.5 : (input.grip === "offhand" || input.grip === "secondary-natural" ? 0.5 : 1),
+    damageBonus: input.grip === "ranged-firearm" ? 0 : scaleStat(str, input.grip === "2h" ? 1.5 : 1),
+    preventsBrokenMisfireIncrease: false,
+    original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+  });
+}
+
+export interface GunslingerGritResult {
+  readonly maxGrit: number;
+  readonly regained: number;
+  readonly nextGrit: number;
+  readonly reason: "ok" | "at-cap" | "not-firearm" | "target-hd-too-low" | "no-event";
+  readonly original_book_verified: false;
+}
+
+/**
+ * Evaluate Gunslinger Grit pool cap (`max(1, wisMod)`, UC p. 9) and regain (+1 on confirmed firearm crit
+ * or killing blow vs foe with `HD >= max(1, floor(characterLevel / 2))`).
+ */
+export function evaluateGunslingerGrit(input: {
+  readonly wisMod: number;
+  readonly currentGrit: number;
+  readonly maxGritOverride?: number;
+  readonly event?: "confirmed-crit" | "killing-blow" | "daring-act" | null;
+  readonly isFirearm?: boolean;
+  readonly targetHitDice?: number;
+  readonly characterLevel?: number;
+}): GunslingerGritResult {
+  const maxGrit = input.maxGritOverride !== undefined
+    ? Math.max(1, Math.floor(input.maxGritOverride))
+    : Math.max(1, Math.trunc(Number(input.wisMod) || 0));
+  const cur = Math.max(0, Math.min(maxGrit, Math.floor(Number(input.currentGrit) || 0)));
+
+  if (!input.event) {
+    return Object.freeze({ maxGrit, regained: 0, nextGrit: cur, reason: "no-event", original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED });
+  }
+  if (input.event !== "daring-act" && input.isFirearm === false) {
+    return Object.freeze({ maxGrit, regained: 0, nextGrit: cur, reason: "not-firearm", original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED });
+  }
+  const minHd = Math.max(1, Math.floor(Math.max(1, Number(input.characterLevel ?? 1)) / 2));
+  if (input.event !== "daring-act" && input.targetHitDice !== undefined && input.targetHitDice < minHd) {
+    return Object.freeze({ maxGrit, regained: 0, nextGrit: cur, reason: "target-hd-too-low", original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED });
+  }
+  if (cur >= maxGrit) {
+    return Object.freeze({ maxGrit, regained: 0, nextGrit: cur, reason: "at-cap", original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED });
+  }
+
+  return Object.freeze({
+    maxGrit,
+    regained: 1,
+    nextGrit: Math.min(maxGrit, cur + 1),
+    reason: "ok",
+    original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+  });
+}
+
+/* --- 7J. Investigator Inspiration (ACG p. 31) --- */
+
+const BASE_FREE_INSPIRATION_SKILLS = new Set(["knowledge", "linguistics", "spellcraft"]);
+
+export interface InvestigatorInspirationResult {
+  readonly maxPool: number;
+  readonly allowed: boolean;
+  readonly reason: "ok" | "insufficient-inspiration" | "untrained-free-skill";
+  readonly cost: 0 | 1 | 2;
+  readonly isFreeUse: boolean;
+  readonly dieFormula: "1d6" | "1d8";
+  readonly actionCost: "free" | "immediate";
+  readonly remainingAfter: number;
+  readonly original_book_verified: false;
+}
+
+/**
+ * Evaluate Investigator Inspiration (ACG p. 31):
+ * - Pool max = `max(1, floor(investigatorLevel / 2) + intMod)`.
+ * - Die = `1d6` (`1d8` at L20 True Inspiration or with Amazing Inspiration talent L7+).
+ * - Free (0 uses) on trained Knowledge/Linguistics/Spellcraft (and talent-unlocked free skills; L20 free on all skills).
+ * - 1 use on other skill/ability checks (free action); 2 uses on attacks/saves (immediate action, reduced to 1 by Combat Inspiration / L20).
+ */
+export function evaluateInvestigatorInspiration(input: {
+  readonly investigatorLevel: number;
+  readonly intMod: number;
+  readonly currentInspiration: number;
+  readonly checkKind: "skill" | "ability" | "attack" | "save";
+  readonly skillKey?: string;
+  readonly isTrained?: boolean;
+  readonly talentFreeSkills?: readonly string[];
+  readonly hasAmazingInspiration?: boolean;
+  readonly hasCombatInspiration?: boolean;
+}): InvestigatorInspirationResult {
+  const lvl = Math.max(1, Math.floor(Number(input.investigatorLevel) || 1));
+  const intMod = Math.trunc(Number(input.intMod) || 0);
+  const maxPool = Math.max(1, Math.floor(lvl / 2) + intMod);
+  const cur = Math.max(0, Math.floor(Number(input.currentInspiration) || 0));
+  const dieFormula: "1d6" | "1d8" = lvl >= 20 || (Boolean(input.hasAmazingInspiration) && lvl >= 7) ? "1d8" : "1d6";
+
+  const isAttackOrSave = input.checkKind === "attack" || input.checkKind === "save";
+  const actionCost: "free" | "immediate" = isAttackOrSave ? "immediate" : "free";
+
+  let cost: 0 | 1 | 2 = 1;
+  if (isAttackOrSave) {
+    cost = (Boolean(input.hasCombatInspiration) || lvl >= 20) ? 1 : 2;
+  } else if (input.checkKind === "skill") {
+    const normSkill = String(input.skillKey ?? "").trim().toLowerCase().replaceAll(/[\s_]+/g, "-");
+    const extraFree = new Set((input.talentFreeSkills ?? []).map((s) => String(s).trim().toLowerCase().replaceAll(/[\s_]+/g, "-")));
+    const matchesBaseFree = normSkill.startsWith("knowledge") || BASE_FREE_INSPIRATION_SKILLS.has(normSkill);
+    const matchesTalentFree = extraFree.has(normSkill);
+    if (lvl >= 20 || ((matchesBaseFree || matchesTalentFree) && input.isTrained !== false)) {
+      cost = 0;
+    } else {
+      cost = 1;
+    }
+  }
+
+  if (cur < cost) {
+    return Object.freeze({
+      maxPool,
+      allowed: false,
+      reason: "insufficient-inspiration",
+      cost,
+      isFreeUse: cost === 0,
+      dieFormula,
+      actionCost,
+      remainingAfter: cur,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+
+  return Object.freeze({
+    maxPool,
+    allowed: true,
+    reason: "ok",
+    cost,
+    isFreeUse: cost === 0,
+    dieFormula,
+    actionCost,
+    remainingAfter: cur - cost,
+    original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+  });
+}
+
+/* --- 7K. Brawler Martial Flexibility (ACG p. 25) --- */
+
+export interface BrawlerMartialFlexibilityResult {
+  readonly allowed: boolean;
+  readonly reason: "ok" | "no-uses" | "too-many-feats" | "no-feats-requested";
+  readonly maxDailyUses: number;
+  readonly maxSimultaneousFeats: number;
+  readonly actionCost: "free" | "swift" | "move" | null;
+  readonly durationRounds: 10;
+  readonly grantedFeats: readonly string[];
+  readonly usesRemainingAfter: number;
+  readonly original_book_verified: false;
+}
+
+/**
+ * Evaluate Brawler Martial Flexibility (ACG p. 25):
+ * - Daily uses = `3 + floor(brawlerLevel / 2)`, duration = `1 minute` (10 rounds).
+ * - Simultaneous temporary combat feats & action economy:
+ *   - L1-5: 1 feat (`move`)
+ *   - L6-9: 1 feat (`swift`) or 2 feats (`move`)
+ *   - L10-11: 1-2 feats (`swift`) or 3 feats (`move`)
+ *   - L12-19: 1 feat (`free`), 2 feats (`swift`), or 3 feats (`move`)
+ *   - L20: 1 feat (`free`) or any number of feats (`swift`)
+ */
+export function evaluateBrawlerMartialFlexibility(input: {
+  readonly brawlerLevel: number;
+  readonly usesRemaining: number;
+  readonly requestedFeats: readonly string[];
+}): BrawlerMartialFlexibilityResult {
+  const lvl = Math.max(1, Math.floor(Number(input.brawlerLevel) || 1));
+  const maxDailyUses = 3 + Math.floor(lvl / 2);
+  const uses = Math.max(0, Math.floor(Number(input.usesRemaining) || 0));
+  const feats = input.requestedFeats.map((f) => String(f).trim()).filter(Boolean);
+  const maxSimultaneousFeats = lvl >= 20 ? Math.max(3, feats.length) : (lvl >= 10 ? 3 : (lvl >= 6 ? 2 : 1));
+
+  if (feats.length === 0) {
+    return Object.freeze({
+      allowed: false,
+      reason: "no-feats-requested",
+      maxDailyUses,
+      maxSimultaneousFeats,
+      actionCost: null,
+      durationRounds: 10,
+      grantedFeats: Object.freeze([]),
+      usesRemainingAfter: uses,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+  if (uses < 1) {
+    return Object.freeze({
+      allowed: false,
+      reason: "no-uses",
+      maxDailyUses,
+      maxSimultaneousFeats,
+      actionCost: null,
+      durationRounds: 10,
+      grantedFeats: Object.freeze([]),
+      usesRemainingAfter: uses,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+  if (lvl < 20 && feats.length > maxSimultaneousFeats) {
+    return Object.freeze({
+      allowed: false,
+      reason: "too-many-feats",
+      maxDailyUses,
+      maxSimultaneousFeats,
+      actionCost: null,
+      durationRounds: 10,
+      grantedFeats: Object.freeze([]),
+      usesRemainingAfter: uses,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+
+  let actionCost: "free" | "swift" | "move";
+  if (lvl >= 20) {
+    actionCost = feats.length === 1 ? "free" : "swift";
+  } else if (lvl >= 12) {
+    actionCost = feats.length === 1 ? "free" : (feats.length === 2 ? "swift" : "move");
+  } else if (lvl >= 10) {
+    actionCost = feats.length <= 2 ? "swift" : "move";
+  } else if (lvl >= 6) {
+    actionCost = feats.length === 1 ? "swift" : "move";
+  } else {
+    actionCost = "move";
+  }
+
+  return Object.freeze({
+    allowed: true,
+    reason: "ok",
+    maxDailyUses,
+    maxSimultaneousFeats,
+    actionCost,
+    durationRounds: 10,
+    grantedFeats: Object.freeze(feats),
+    usesRemainingAfter: uses - 1,
+    original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+  });
+}
+
+/* --- 7L. Shifter Claws, Minor/Major Aspects & Defensive Instinct (UW pp. 26-28) --- */
+
+export interface ShifterClawsAndAspectResult {
+  readonly clawDamageDie: string;
+  readonly clawCritMultiplier: 2 | 3;
+  readonly clawDrBypassTraits: readonly string[];
+  readonly aspectsKnown: number;
+  readonly maxSimultaneousMinorAspects: number;
+  readonly minorAspectMinutesPerDay: number;
+  readonly minorAspectIsPolymorph: false;
+  readonly majorAspectUnlocked: boolean;
+  readonly majorAspectHoursPerDay: number;
+  readonly defensiveInstinctUnlocked: boolean;
+  readonly defensiveInstinctAcBonus: number;
+  readonly defensiveInstinctCmdBonus: number;
+  readonly stacksWithMonkAcBonus: false;
+  readonly original_book_verified: false;
+}
+
+/**
+ * Evaluate Shifter Claws, Shifter Aspects, and Defensive Instinct (UW pp. 26–28):
+ * - Claws (Medium): `1d4` (L1), `1d6` (L7), `1d8` (L11), `1d10` (L13); crit `x3` at L17;
+ *   bypasses `coldIron`/`magic`/`alchemicalSilver` at L3 and `adamantine`/`all` (`DR/—`) at L19.
+ * - Minor Aspect: `3 + shifterLevel` min/day, non-polymorph; 1 aspect (L1), 2 (L5), 3 (L10), 4 (L15);
+ *   Chimeric Aspect allows 2 simultaneous at L9+, Greater Chimeric 3 at L14+.
+ * - Major Aspect (Wild Shape): unlocked at L4 (`shifterLevel + wisMod` hours/day, min 1).
+ * - Defensive Instinct (L2+): unarmored = `max(0, wisMod) + floor(lvl/4)`; nonmetal armor/shield =
+ *   `floor(max(0, wisMod)/2) + floor(lvl/4)`; metal armor/shield or immobilized/encumbered = `0`.
+ */
+export function evaluateShifterClawsAndAspect(input: {
+  readonly shifterLevel: number;
+  readonly wisMod: number;
+  readonly size?: "sm" | "med";
+  readonly armorState?: "unarmored" | "nonmetal-armor" | "metal-armor";
+  readonly isEncumberedOrImmobilized?: boolean;
+  readonly hasMonkAcBonus?: boolean;
+}): ShifterClawsAndAspectResult {
+  const lvl = Math.max(1, Math.floor(Number(input.shifterLevel) || 1));
+  const wis = Math.trunc(Number(input.wisMod) || 0);
+  const isSmall = input.size === "sm";
+
+  const clawDamageDie = lvl >= 13
+    ? (isSmall ? "1d8" : "1d10")
+    : lvl >= 11
+      ? (isSmall ? "1d6" : "1d8")
+      : lvl >= 7
+        ? (isSmall ? "1d4" : "1d6")
+        : (isSmall ? "1d3" : "1d4");
+  const clawCritMultiplier: 2 | 3 = lvl >= 17 ? 3 : 2;
+  const drTraits: string[] = [];
+  if (lvl >= 3) drTraits.push("coldIron", "magic", "alchemicalSilver");
+  if (lvl >= 19) drTraits.push("adamantine", "all");
+
+  const aspectsKnown = lvl >= 15 ? 4 : (lvl >= 10 ? 3 : (lvl >= 5 ? 2 : 1));
+  const maxSimultaneousMinorAspects = lvl >= 14 ? 3 : (lvl >= 9 ? 2 : 1);
+  const minorAspectMinutesPerDay = 3 + lvl;
+  const majorAspectUnlocked = lvl >= 4;
+  const majorAspectHoursPerDay = majorAspectUnlocked ? Math.max(1, lvl + wis) : 0;
+
+  const defensiveInstinctUnlocked = lvl >= 2;
+  const armorState = input.armorState ?? "unarmored";
+  let acBonus = 0;
+  if (defensiveInstinctUnlocked && !input.isEncumberedOrImmobilized && !input.hasMonkAcBonus && armorState !== "metal-armor") {
+    const posWis = Math.max(0, wis);
+    const wisPart = armorState === "nonmetal-armor" ? Math.floor(posWis / 2) : posWis;
+    acBonus = wisPart + Math.floor(lvl / 4);
+  }
+
+  return Object.freeze({
+    clawDamageDie,
+    clawCritMultiplier,
+    clawDrBypassTraits: Object.freeze(drTraits),
+    aspectsKnown,
+    maxSimultaneousMinorAspects,
+    minorAspectMinutesPerDay,
+    minorAspectIsPolymorph: false,
+    majorAspectUnlocked,
+    majorAspectHoursPerDay,
+    defensiveInstinctUnlocked,
+    defensiveInstinctAcBonus: acBonus,
+    defensiveInstinctCmdBonus: acBonus,
+    stacksWithMonkAcBonus: false,
+    original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+  });
+}
+
+/* --- 7M. Medium Spirit Surge & Influence Tracking (OA p. 31) --- */
+
+export interface MediumSpiritSurgeResult {
+  readonly allowed: boolean;
+  readonly reason: "ok" | "npc-locked";
+  readonly spiritBonus: number;
+  readonly surgeDieFormula: "1d6" | "1d8" | "1d10";
+  readonly influenceBefore: number;
+  readonly influenceAfter: number;
+  readonly influencePenaltyActive: boolean;
+  /** OA p. 31: At 5 points of Influence, the spirit takes control and the Medium becomes an NPC for 24 hours. */
+  readonly npcLocked: boolean;
+  readonly original_book_verified: false;
+}
+
+/**
+ * Evaluate Medium Spirit Surge & Spirit Influence (OA p. 31):
+ * - Spirit Surge die: `1d6` (L1–9), `1d8` (L10–19), `1d10` (L20).
+ * - Spirit Bonus: `+1` (L1), `+2` (L4), `+3` (L8), `+4` (L12), `+5` (L16), `+6` (L20).
+ * - Each surge adds `+1` Influence; at `>= 3` the spirit's Influence penalty applies; at `>= 5`
+ *   the Medium loses control (`npcLocked: true`) for 24 hours.
+ */
+export function evaluateMediumSpiritSurge(input: {
+  readonly mediumLevel: number;
+  readonly currentInfluence: number;
+  readonly invokeSurge?: boolean;
+}): MediumSpiritSurgeResult {
+  const lvl = Math.max(1, Math.floor(Number(input.mediumLevel) || 1));
+  const before = Math.max(0, Math.floor(Number(input.currentInfluence) || 0));
+  const spiritBonus = lvl < 4 ? 1 : 1 + Math.floor(lvl / 4);
+  const surgeDieFormula: "1d6" | "1d8" | "1d10" = lvl >= 20 ? "1d10" : (lvl >= 10 ? "1d8" : "1d6");
+
+  if (before >= 5) {
+    return Object.freeze({
+      allowed: false,
+      reason: "npc-locked",
+      spiritBonus,
+      surgeDieFormula,
+      influenceBefore: before,
+      influenceAfter: before,
+      influencePenaltyActive: true,
+      npcLocked: true,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+
+  const invoke = input.invokeSurge !== false;
+  const after = invoke ? Math.min(5, before + 1) : before;
+  return Object.freeze({
+    allowed: true,
+    reason: "ok",
+    spiritBonus,
+    surgeDieFormula,
+    influenceBefore: before,
+    influenceAfter: after,
+    influencePenaltyActive: after >= 3,
+    npcLocked: after >= 5,
+    original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+  });
+}
+
+/* --- 7N. Cleric/Druid Spontaneous Conversion & Wizard Opposition School Slot Cost (CRB pp. 41, 50, 79) --- */
+
+export interface SpontaneousConversionResult {
+  readonly allowed: boolean;
+  readonly reason:
+    | "ok"
+    | "class-cannot-convert"
+    | "domain-slot-cannot-convert"
+    | "cantrip-cannot-convert"
+    | "target-level-exceeds-slot"
+    | "wrong-conversion-family";
+  readonly allowedFamily: "cure" | "inflict" | "summon-natures-ally" | null;
+  readonly slotLevelExpended: number;
+  readonly convertedSpellLevel: number;
+  readonly original_book_verified: false;
+}
+
+/**
+ * Evaluate Cleric (Cure/Inflict) and Druid (Summon Nature's Ally) Spontaneous Conversion (CRB pp. 41, 50):
+ * - Cannot convert 0-level orisons or Domain slots.
+ * - Converted spell level must be `>= 1` and `<= preparedSlotLevel`.
+ */
+export function evaluateSpontaneousConversion(input: {
+  readonly classTag: string;
+  readonly preparedSlotLevel: number;
+  readonly targetSpellLevel?: number;
+  readonly isDomainSlot?: boolean;
+  readonly clericPolarity?: "positive" | "negative";
+  readonly requestedFamily?: "cure" | "inflict" | "summon-natures-ally";
+}): SpontaneousConversionResult {
+  const normClass = normalizeClassTag(input.classTag);
+  const slotLvl = Math.floor(Number(input.preparedSlotLevel) || 0);
+  const targetLvl = input.targetSpellLevel !== undefined ? Math.floor(input.targetSpellLevel) : slotLvl;
+
+  let allowedFamily: "cure" | "inflict" | "summon-natures-ally" | null = null;
+  if (normClass === "cleric") {
+    allowedFamily = input.clericPolarity === "negative" ? "inflict" : "cure";
+  } else if (normClass === "druid") {
+    allowedFamily = "summon-natures-ally";
+  }
+
+  if (!allowedFamily) {
+    return Object.freeze({
+      allowed: false,
+      reason: "class-cannot-convert",
+      allowedFamily: null,
+      slotLevelExpended: 0,
+      convertedSpellLevel: 0,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+  if (input.isDomainSlot) {
+    return Object.freeze({
+      allowed: false,
+      reason: "domain-slot-cannot-convert",
+      allowedFamily,
+      slotLevelExpended: 0,
+      convertedSpellLevel: 0,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+  if (slotLvl <= 0 || targetLvl <= 0) {
+    return Object.freeze({
+      allowed: false,
+      reason: "cantrip-cannot-convert",
+      allowedFamily,
+      slotLevelExpended: 0,
+      convertedSpellLevel: 0,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+  if (targetLvl > slotLvl) {
+    return Object.freeze({
+      allowed: false,
+      reason: "target-level-exceeds-slot",
+      allowedFamily,
+      slotLevelExpended: 0,
+      convertedSpellLevel: 0,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+  if (input.requestedFamily && input.requestedFamily !== allowedFamily) {
+    return Object.freeze({
+      allowed: false,
+      reason: "wrong-conversion-family",
+      allowedFamily,
+      slotLevelExpended: 0,
+      convertedSpellLevel: 0,
+      original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+
+  return Object.freeze({
+    allowed: true,
+    reason: "ok",
+    allowedFamily,
+    slotLevelExpended: slotLvl,
+    convertedSpellLevel: targetLvl,
+    original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
+  });
+}
+
+export interface WizardOppositionSlotCostResult {
+  readonly isOppositionSchool: boolean;
+  readonly slotCost: 1 | 2;
+  readonly allowed: boolean;
+  readonly remainingSlotsAfter: number;
+  readonly reason: "ok" | "insufficient-slots";
+  readonly original_book_verified: false;
+}
+
+/**
+ * Evaluate Wizard Opposition School preparation slot cost (CRB p. 79):
+ * - Preparing a spell from an opposition school requires **2 spell slots** of that level.
+ * - Universalist wizards have no opposition schools (`slotCost = 1`).
+ */
+export function evaluateWizardOppositionSlotCost(input: {
+  readonly spellSchool: string;
+  readonly oppositionSchools: readonly string[];
+  readonly isUniversalist?: boolean;
+  readonly availableSlotsAtLevel: number;
+}): WizardOppositionSlotCostResult {
+  const normSchool = String(input.spellSchool ?? "").trim().toLowerCase();
+  const oppSet = new Set(input.oppositionSchools.map((s) => String(s).trim().toLowerCase()).filter(Boolean));
+  const isOppositionSchool = !input.isUniversalist && normSchool.length > 0 && oppSet.has(normSchool);
+  const slotCost: 1 | 2 = isOppositionSchool ? 2 : 1;
+  const avail = Math.max(0, Math.floor(Number(input.availableSlotsAtLevel) || 0));
+  const allowed = avail >= slotCost;
+
+  return Object.freeze({
+    isOppositionSchool,
+    slotCost,
+    allowed,
+    remainingSlotsAfter: allowed ? avail - slotCost : avail,
+    reason: allowed ? "ok" : "insufficient-slots",
     original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
   });
 }

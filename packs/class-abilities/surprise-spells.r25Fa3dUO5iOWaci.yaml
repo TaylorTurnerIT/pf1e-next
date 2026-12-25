@@ -1,0 +1,26 @@
+_id: r25Fa3dUO5iOWaci
+_key: '!items!r25Fa3dUO5iOWaci'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/spells/explosion-magenta-3.jpg
+name: Surprise Spells
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Arcane Trickster
+  description:
+    value: >-
+      <p>At 10th level, an arcane trickster can add her sneak attack
+      damage to any spell that deals damage, if the targets are
+      flat-footed. This additional damage only applies to spells that deal
+      hit point damage, and the additional damage is of the same type as
+      the spell. If the spell allows a saving throw to negate or halve the
+      damage, it also negates or halves the sneak attack damage.</p>
+  sources:
+    - id: PZO1110
+      pages: 377
+  subType: classFeat
+  tag: surpriseSpells
+type: feat

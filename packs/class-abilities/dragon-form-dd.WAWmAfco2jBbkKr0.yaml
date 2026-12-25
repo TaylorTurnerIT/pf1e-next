@@ -1,0 +1,44 @@
+_id: WAWmAfco2jBbkKr0
+_key: '!items!WAWmAfco2jBbkKr0'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/skills/red_30.jpg
+name: Dragon Form (DD)
+system:
+  abilityType: sp
+  actions:
+    9GSpJra3uu6KZh1X:
+      _id: 9GSpJra3uu6KZh1X
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: minute
+        value: '@class.unlevel'
+      name: Transform
+      range:
+        units: personal
+      sort: 0
+  associations:
+    classes:
+      - Dragon Disciple
+  description:
+    value: >-
+      <p>At 7th level, a dragon disciple can assume the form of a dragon.
+      This ability works like form of the dragon I. At 10th level, this
+      ability functions as form of the dragon II and the dragon disciple
+      can use this ability twice per day. His caster level for this effect
+      is equal to his effective sorcerer levels for his draconic
+      bloodline.</p>
+  sources:
+    - id: PZO1110
+      pages: 381
+  subType: classFeat
+  tag: dragonFormDd
+  uses:
+    maxFormula: '1 + if(gte(@class.unlevel, 10), 1)'
+    per: day
+type: feat

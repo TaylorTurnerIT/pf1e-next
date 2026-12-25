@@ -1,0 +1,44 @@
+_id: XUrjZ0gSC9gUxOIM
+_key: '!items!XUrjZ0gSC9gUxOIM'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/skills/armor_01.jpg
+name: Defensive Stance
+system:
+  abilityType: ex
+  actions:
+    lGDfgmz4clxUxmtt:
+      _id: lGDfgmz4clxUxmtt
+      activation:
+        type: free
+        unchained:
+          type: free
+      duration:
+        units: round
+        value: 1
+      name: Enter Stance
+      range:
+        units: personal
+      sort: 0
+  associations:
+    classes:
+      - Stalwart Defender
+  description:
+    value: >-
+      <p>At 1st level, a stalwart defender can enter a defensive stance as
+      a free action for 4 + Con modifier rounds per day (+2 rounds per
+      level after 1st). While in a defensive stance, he gains a +2 dodge
+      bonus to AC, a +4 morale bonus to Strength and Constitution, and a
+      +2 morale bonus on Will saves, but cannot willingly move from his
+      current position. When the defensive stance ends, he is fatigued for
+      twice the number of rounds spent in the stance.</p>
+  sources:
+    - id: PZO1115
+      pages: 276
+  subType: classFeat
+  tag: defensiveStance
+  uses:
+    maxFormula: '4 + @abilities.con.mod + (@class.unlevel - 1) * 2'
+    per: day
+type: feat

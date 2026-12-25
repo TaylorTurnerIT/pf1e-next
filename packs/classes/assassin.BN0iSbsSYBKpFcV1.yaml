@@ -1,0 +1,79 @@
+_id: BN0iSbsSYBKpFcV1
+_key: '!items!BN0iSbsSYBKpFcV1'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789624815000
+img: systems/pf1-next/icons/skills/shadow_03.jpg
+name: Assassin
+system:
+  alignment: Any evil
+  armorProf:
+    - lgt
+  bab: med
+  classSkills:
+    - acrobatics
+    - bluff
+    - climb
+    - diplomacy
+    - disableDevice
+    - disguise
+    - escapeArtist
+    - intimidate
+    - linguistics
+    - perception
+    - senseMotive
+    - sleightOfHand
+    - stealth
+    - swim
+    - useMagicDevice
+  description:
+    summary: >-
+      The assassin is a cold-blooded killer specializing in death attacks,
+      poisons, and stealth.
+    value: >-
+      <p>Trained in lethal ambush, toxic craft, and silent infiltration,
+      the assassin studies targets before delivering a fatal strike.
+      Assassins advance sneak attack, poison resilience, uncanny dodge,
+      hide in plain sight, and angel of death.</p>
+  hd: 8
+  level: 1
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1-next.class-abilities.Item.4vfFKmQqnMgN4MxG
+      - level: 1
+        uuid: Compendium.pf1-next.class-abilities.Item.A54sLfcyoR5HGNbP
+      - level: 1
+        uuid: Compendium.pf1-next.class-abilities.Item.xY12ZvXpPPzfHTzM
+      - level: 2
+        uuid: Compendium.pf1-next.class-abilities.Item.7WaQxnVaaoL4AGr8
+      - level: 2
+        uuid: Compendium.pf1-next.class-abilities.Item.H234FwVkpLGSbiiu
+      - level: 5
+        uuid: Compendium.pf1-next.class-abilities.Item.ZfnHhhTFQVo0Lj4P
+      - level: 8
+        uuid: Compendium.pf1-next.class-abilities.Item.x5saFjs2SuFBLFZe
+      - level: 10
+        uuid: Compendium.pf1-next.class-abilities.Item.b3WjuG7uB3iv1YJ8
+  savingThrows:
+    fort:
+      value: low
+    ref:
+      value: high
+    will:
+      value: low
+  skillsPerLevel: 4
+  sources:
+    - id: PZO1110
+      pages: 378-380
+  subType: prestige
+  tag: assassin
+  weaponProf:
+    - Crossbow
+    - Dagger
+    - Dart
+    - Rapier
+    - Sap
+    - Shortbow
+    - Shortsword
+type: class

@@ -1,0 +1,39 @@
+_id: hDrsGBv7qSuDf93e
+_key: '!items!hDrsGBv7qSuDf93e'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/skills/shadow_07.jpg
+name: Shadow Jump
+system:
+  abilityType: su
+  actions:
+    FgGXk4nw9BMZCPYU:
+      _id: FgGXk4nw9BMZCPYU
+      activation:
+        type: move
+        unchained:
+          type: action
+      name: Jump
+      range:
+        units: ft
+      sort: 0
+  associations:
+    classes:
+      - Shadowdancer
+  description:
+    value: >-
+      <p>At 4th level, a shadowdancer gains the ability to travel between
+      shadows as if by means of a dimension door spell. She can jump up to
+      40 feet per day at 4th level, increasing to 80 feet at 6th level,
+      160 feet at 8th level, and 320 feet at 10th level, split among
+      multiple jumps in 10-foot increments.</p>
+  sources:
+    - id: PZO1110
+      pages: 391
+  subType: classFeat
+  tag: shadowJump
+  uses:
+    maxFormula: 'if(gte(@class.unlevel, 10), 320, if(gte(@class.unlevel, 8), 160, if(gte(@class.unlevel, 6), 80, 40)))'
+    per: day
+type: feat

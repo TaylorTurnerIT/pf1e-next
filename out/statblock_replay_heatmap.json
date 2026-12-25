@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAtUtc": "2026-12-25T07:40:26.962Z",
+  "generatedAtUtc": "2026-12-25T18:32:40.127Z",
   "original_book_verified": false,
   "headlessRuntime": {
     "booted": true,
@@ -8,7 +8,7 @@
     "foundryAppDir": "/Applications/Foundry Virtual Tabletop.app/Contents/Resources/app",
     "systemId": "pf1-next",
     "systemVersion": "0.1.0-alpha.1",
-    "bootMs": 1544.46,
+    "bootMs": 1481.22,
     "ruleIndex": {
       "featPrereqCount": 2938,
       "spellEffectLinkCount": 2589,
@@ -16,7 +16,7 @@
       "traitEntryCount": 1988,
       "racialTraitEntryCount": 1642,
       "archetypeCount": 183,
-      "classAbilityCount": 2452,
+      "classAbilityCount": 2511,
       "equipmentCatalogCount": 2260,
       "curatedConsumableCount": 59,
       "curatedSpellBuffCount": 126,
@@ -62,7 +62,7 @@
         "pf1-next.skills-background",
         "pf1-next.skills-consolidated"
       ],
-      "cachedDocumentCount": 11717
+      "cachedDocumentCount": 11777
     }
   },
   "packIndexCounts": {
@@ -73,11 +73,11 @@
     "itemPackEntries": 1927,
     "compiledEquipEntries": 3453
   },
-  "elapsedMs": 11138,
+  "elapsedMs": 10857,
   "summary": {
     "corpus1Inventory10": "10/10",
     "corpus2Standard30Core": "30/30",
-    "corpus2Standard30DagLegal": "29/30",
+    "corpus2Standard30DagLegal": "28/30",
     "corpus3aBasicMonsters": "15/15",
     "corpus3bBestiary60": "60/60",
     "totalUniqueGaps": 26,
@@ -158,7 +158,7 @@
     "total": 30,
     "coreStatsMatched": 30,
     "coreStatsFailed": 0,
-    "dagLegalBuilds": 29,
+    "dagLegalBuilds": 28,
     "contentMaterialization": {
       "buildsOk": 30,
       "buildsTotal": 30,
@@ -596,8 +596,12 @@
             "delta": -2
           }
         },
-        "dagValid": true,
-        "dagFailures": [],
+        "dagValid": false,
+        "dagFailures": [
+          "feat:weapon_specialization: Requires fighter level 4 (has 0)",
+          "feat:greater_weapon_focus: Requires fighter level 8 (has 0)",
+          "feat:greater_weapon_specialization: Requires fighter level 12 (has 0)"
+        ],
         "contentMaterializedOk": true,
         "materializationErrors": [],
         "missingFeats": [],

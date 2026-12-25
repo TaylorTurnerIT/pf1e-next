@@ -351,7 +351,7 @@ describe("Class Abilities Compiler (Wave C1)", () => {
       actorId: "fighter-wt",
       rulesetVariant: "paizo_1pp",
       rules: wt.rules,
-      baseRollContext: emptyRollContext(),
+      baseRollContext: { options: new Set(["weapon:group:heavy-blades"]), values: new Map() },
       classes: { fighter: 13 },
       level: 13,
       bab: 13,
@@ -673,7 +673,7 @@ describe("Class Abilities Compiler (Wave C1)", () => {
     }
   });
 
-  it("enforces Rage (UC) morale Will bonus (non-stacking with Heroism) and bracketed temp HP scaling (L5/L11/L20)", () => {
+  it("enforces Rage (UC) untyped Will bonus (stacks with Heroism per PU p. 10) and bracketed temp HP scaling (L5/L11/L20)", () => {
     const rageUc = mustEntryById("2Az38ZPYwjYBKZd2");
     const combatRule = rageUc.rules.find((r) => r.id === "rage-uc-combat");
     const willRule = rageUc.rules.find((r) => r.id === "rage-uc-will");
@@ -683,7 +683,7 @@ describe("Class Abilities Compiler (Wave C1)", () => {
       "melee-damage",
       "thrown-damage",
     ]);
-    expect(willRule?.key === "FlatModifier" ? willRule.bonusType : undefined).toBe("morale");
+    expect(willRule?.key === "FlatModifier" ? willRule.bonusType : undefined).toBe("untyped");
     expect(willRule?.key === "FlatModifier" ? willRule.selector : undefined).toBe("will");
 
     const heroismWill: PF1RuleElementSource = {
@@ -708,8 +708,8 @@ describe("Class Abilities Compiler (Wave C1)", () => {
       bab: 5,
       rollOptionToggles: { "self:mode:rage": true },
     });
-    // Morale +2 Rage Will does NOT stack with Morale +2 Heroism (1 + 2 = 3, NOT 5)
-    expect(withHeroism.stage4.derived.saves.will).toBe(3);
+    // Pathfinder Unchained p. 10: Unchained Rage Will bonus is untyped and stacks with Morale +2 Heroism (1 + 2 + 2 = 5)
+    expect(withHeroism.stage4.derived.saves.will).toBe(5);
     expect(withHeroism.stage3.totals.get("melee-attack")).toBe(2);
     expect(withHeroism.stage3.totals.get("melee-damage")).toBe(2);
     expect(withHeroism.stage3.totals.get("thrown-damage")).toBe(2);
@@ -807,7 +807,7 @@ describe("Class Abilities Compiler (Wave C1)", () => {
     expect(pack.subfolderCount ?? 0).toBeGreaterThanOrEqual(400);
     expect(pack.compiledCount).toBeGreaterThanOrEqual(2200);
     expect(pack.curatedApplied).toBeGreaterThanOrEqual(110);
-    expect(pack.wasProseOnlyCount).toBe(314);
+    expect(pack.wasProseOnlyCount).toBe(304);
     expect(pack.invalidRuleElements).toBe(0);
     expect(pack.danglingLegacyPf1Uuids).toBe(0);
   });

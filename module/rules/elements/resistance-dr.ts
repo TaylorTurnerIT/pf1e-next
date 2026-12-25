@@ -843,10 +843,10 @@ export function resolveIncomingDamage(
         damageType: p.damageType,
         immune: p.rawAmount > 0 && p.afterImmunity === 0,
         objectHalved: Math.max(0, p.afterImmunity - p.afterObjectHalving),
-        vulnerabilityBonus: Math.max(0, p.afterVulnerability - p.afterResistance),
-        incorporealReduced: Math.max(0, p.afterVulnerability - p.afterIncorporeal),
+        vulnerabilityBonus: Math.max(0, p.afterVulnerability - p.afterObjectHalving),
+        incorporealReduced: Math.max(0, p.afterResistance - p.afterIncorporeal),
         drAbsorbed: Math.max(0, (p.afterSwarmWeapon ?? p.afterIncorporeal) - p.afterDR),
-        energyResistAbsorbed: Math.max(0, p.afterObjectHalving - p.afterResistance),
+        energyResistAbsorbed: Math.max(0, p.afterVulnerability - p.afterResistance),
         hardnessAbsorbed: Math.max(0, p.afterDR - p.afterHardness),
       };
     }

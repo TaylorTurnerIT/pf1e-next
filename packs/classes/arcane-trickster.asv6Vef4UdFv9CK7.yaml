@@ -1,0 +1,64 @@
+_id: asv6Vef4UdFv9CK7
+_key: '!items!asv6Vef4UdFv9CK7'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789624815000
+img: systems/pf1-next/icons/spells/enchant-magenta-3.jpg
+name: Arcane Trickster
+system:
+  alignment: Any non-lawful
+  bab: low
+  classSkills:
+    - acrobatics
+    - appraise
+    - bluff
+    - climb
+    - diplomacy
+    - disableDevice
+    - disguise
+    - escapeArtist
+    - knowledge
+    - perception
+    - senseMotive
+    - sleightOfHand
+    - spellcraft
+    - stealth
+    - swim
+  description:
+    summary: >-
+      The arcane trickster blends stealth and sneak attacks with arcane
+      spellcasting.
+    value: >-
+      <p>With a sharp mind and quick fingers, the arcane trickster weaves
+      arcane magic together with precision strikes and subterfuge. Every
+      level of arcane trickster advances an existing arcane spellcasting
+      class while granting ranged legerdemain, sneak attack, impromptu
+      sneak attack, tricky spells, and surprise spells.</p>
+  hd: 6
+  level: 1
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1-next.class-abilities.Item.gqH9ftrFYn07DiFC
+      - level: 2
+        uuid: Compendium.pf1-next.class-abilities.Item.sWvG2ksgBWOOK8zb
+      - level: 3
+        uuid: Compendium.pf1-next.class-abilities.Item.UOaryGjvHueaXbQY
+      - level: 5
+        uuid: Compendium.pf1-next.class-abilities.Item.iXYUJqBkebbocVqn
+      - level: 10
+        uuid: Compendium.pf1-next.class-abilities.Item.r25Fa3dUO5iOWaci
+  savingThrows:
+    fort:
+      value: low
+    ref:
+      value: high
+    will:
+      value: high
+  skillsPerLevel: 4
+  sources:
+    - id: PZO1110
+      pages: 376-378
+  subType: prestige
+  tag: arcane_trickster
+type: class

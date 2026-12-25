@@ -1,0 +1,25 @@
+_id: pfDyCIrkgu01QUBl
+_key: '!items!pfDyCIrkgu01QUBl'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/items/weapons/rapier.png
+name: Precise Strike (DUE)
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Duelist
+  description:
+    value: >-
+      <p>A duelist gains the ability to strike precisely with a light or
+      one-handed piercing weapon, adding her duelist level to her damage
+      roll. When making a precise strike, a duelist cannot attack with a
+      weapon in her other hand or use a shield. This precision damage is
+      not multiplied on a critical hit.</p>
+  sources:
+    - id: PZO1110
+      pages: 382
+  subType: classFeat
+  tag: preciseStrikeDue
+type: feat

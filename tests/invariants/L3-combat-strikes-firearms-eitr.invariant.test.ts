@@ -132,8 +132,11 @@ describe("L3 — Combat Strikes, Firearms, Natural Routines & EitR Invariants", 
         ["self:buff:haste", "self:feat:multiattack"],
       );
       const wing = strikes.find((s) => s.label === "Wing")!;
-      // Two wings + 1 Haste extra wing = 3 chips; BAB 8 + Str 6 - 2 (Multiattack) + 1 (Haste) = +13; Str dmg = floor(6 * 0.5) = +3
-      expect(wing.attacks.length).toBe(3);
+      const bite = strikes.find((s) => s.label === "Bite")!;
+      // CombatRules.lean:77: Haste grants 1 extra attack on primary natural attacks (Bite -> 2),
+      // NEVER on secondary natural attacks (Wing stays 2, keeping Multiattack -2 and +1 Haste).
+      expect(bite.attacks.length).toBe(2);
+      expect(wing.attacks.length).toBe(2);
       expect(wing.attacks[0]!.bonus).toBe(13);
       expect(wing.breakdown.damageTotal).toBe(3);
     });

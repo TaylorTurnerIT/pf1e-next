@@ -80,7 +80,9 @@ import {
 import { evaluateGrantItem, normalizeGrantUuid, type EvaluatedGrantedItem } from "./elements/grant-item";
 import { buildEitrSyntheticRules } from "./eitr-ruleset";
 import { computeMythicPipelineModifiers, type MythicPathSlug } from "./mythic-and-tech-engine";
-import { normalizeClassTag } from "../engine/prerequisite-dag";
+import { normalizeClassTag } from "../engine/class-tags";
+import { getPrePolymorphSizeAdjustment } from "../engine/polymorph-engine";
+import { kineticistElementalOverflow } from "./occult-subsystems-engine";
 import {
   evaluateMetamagicModifiers,
   type EvaluatedMetamagicProfile,
@@ -141,6 +143,44 @@ export interface ActorEquipmentArmorInput {
   readonly isBroken?: boolean;
   readonly hasWildEnchant?: boolean;
   readonly equipped?: boolean;
+  readonly isNonMetal?: boolean;
+}
+
+export interface SubsystemsHubPipelineState {
+  readonly kineticist?: {
+    readonly burn?: number;
+    readonly kineticistLevel?: number;
+    readonly overflowAbilityPicks?: readonly AbilityKey[];
+  };
+  readonly occultist?: {
+    readonly resonantPowers?: readonly {
+      readonly school: string;
+      readonly focusInvested?: number;
+      readonly selector?: string | readonly string[];
+      readonly bonusType?: FlatModifierRule["bonusType"];
+      readonly value?: number;
+      readonly label?: string;
+    }[];
+  };
+  readonly medium?: {
+    readonly spirit?: string;
+    readonly spiritBonus?: number;
+    readonly influence?: number;
+    readonly seanceBoonSelector?: string;
+    readonly seanceBoonValue?: number;
+  };
+  readonly mesmerist?: {
+    readonly stareActive?: boolean;
+    readonly painfulStareActive?: boolean;
+    readonly psychicInception?: boolean;
+    readonly mesmeristLevel?: number;
+  };
+  readonly psychic?: {
+    readonly centered?: boolean;
+    readonly logicalSpell?: boolean;
+    readonly intuitiveSpell?: boolean;
+    readonly phrenicPoolRemaining?: number;
+  };
 }
 
 export interface ActorItemInput {
@@ -236,6 +276,13 @@ export interface ActorPipelineInput {
   readonly mythicAbilityPicks?: readonly AbilityKey[];
   /** Optional base movement speeds in feet (default: land 30 for Med+/20 for Small-, others 0). */
   readonly speeds?: Partial<Record<"land" | "fly" | "swim" | "climb" | "burrow", number>>;
+  /** Optional Subsystems Hub live state (also read from `flags["pf1-next"].subsystemsHub`). */
+  readonly subsystemsHub?: SubsystemsHubPipelineState;
+  readonly flags?: {
+    readonly ["pf1-next"]?: {
+      readonly subsystemsHub?: SubsystemsHubPipelineState;
+    };
+  };
 }
 
 export interface SuppressedAntimagicDiagnostic {
@@ -434,9 +481,12 @@ interface NormalizedActorBaseline {
   readonly bab: number;
   readonly baseSaves: Readonly<Record<SaveKey, number>>;
   readonly classes: Readonly<Record<string, number>>;
+  readonly rollDataClasses: Readonly<Record<string, number>>;
   readonly armorMaxDex: number | null;
   readonly encumbranceMaxDex: number | null;
   readonly equippedArmors: readonly ActorEquipmentArmorInput[];
+  readonly hasEquipmentContext: boolean;
+  readonly hasEncumbranceContext: boolean;
   readonly loseDexToAC: boolean;
   readonly denyDexCauses: ReadonlySet<DenyDexCause>;
   readonly hasUncannyDodge: boolean;
@@ -1253,13 +1303,20 @@ export function createActorPreparationPipeline(
           : 1;
       const immobile = Boolean(compiledConditions?.immobile);
 
-      const classes = input.classes ? { ...input.classes } : {};
+      const classes: Record<string, number> = {};
+      const rollDataClasses: Record<string, number> = {};
       let computedLevel = 0;
-      for (const [clsTag, clsLvl] of Object.entries(classes)) {
-        if (clsLvl > 0) {
-          computedLevel += clsLvl;
-          activeOptions.add(`self:class:${clsTag}`);
+      for (const [rawClsTag, clsLvl] of Object.entries(input.classes ?? {})) {
+        if (!(clsLvl > 0)) continue;
+        const clsTag = normalizeClassTag(rawClsTag);
+        if (!clsTag) continue;
+        classes[clsTag] = (classes[clsTag] ?? 0) + clsLvl;
+        rollDataClasses[clsTag] = classes[clsTag]!;
+        if (rawClsTag !== clsTag) {
+          rollDataClasses[rawClsTag] = (rollDataClasses[rawClsTag] ?? 0) + clsLvl;
         }
+        computedLevel += clsLvl;
+        activeOptions.add(`self:class:${clsTag}`);
       }
       const level = input.level ?? Math.max(1, computedLevel);
 
@@ -1658,6 +1715,259 @@ export function createActorPreparationPipeline(
       for (const [clsTag, clsLvl] of Object.entries(classes)) {
         stage1Values.set(`class:${clsTag}:level`, clsLvl);
       }
+      // Expose base-class level alias for Unchained classes so shared Monk/Rogue/Barbarian/Summoner
+      // BracketedValues (e.g. Flurry of Blows `class:monk:level`) scale cleanly on Unchained builds.
+      if ((classes.unchained_monk ?? 0) > (classes.monk ?? 0)) {
+        stage1Values.set("class:monk:level", classes.unchained_monk!);
+      }
+      if ((classes.unchained_rogue ?? 0) > (classes.rogue ?? 0)) {
+        stage1Values.set("class:rogue:level", classes.unchained_rogue!);
+      }
+      if ((classes.unchained_barbarian ?? 0) > (classes.barbarian ?? 0)) {
+        stage1Values.set("class:barbarian:level", classes.unchained_barbarian!);
+      }
+      if ((classes.unchained_summoner ?? 0) > (classes.summoner ?? 0)) {
+        stage1Values.set("class:summoner:level", classes.unchained_summoner!);
+      }
+
+      // Wire `flags["pf1-next"].subsystemsHub` (or direct `input.subsystemsHub`) into Stage 1/2
+      // for Kineticist Overflow/Burn, Occultist Resonant Powers, Medium Spirit Bonus/Penalty,
+      // Mesmerist Painful Stare, and Psychic flags.
+      const hubState = input.subsystemsHub ?? input.flags?.["pf1-next"]?.subsystemsHub;
+      if (hubState) {
+        if (hubState.kineticist) {
+          const burn = Math.max(0, Math.trunc(hubState.kineticist.burn ?? 0));
+          const kinLvl = Math.max(0, Math.trunc(hubState.kineticist.kineticistLevel ?? classes.kineticist ?? 0));
+          stage1Values.set("self:burn", burn);
+          if (burn > 0) {
+            activeOptions.add("self:burn");
+            pushEnvelopeWithAmfGate({
+              rule: {
+                key: "FlatModifier",
+                id: "subsystems-hub-kineticist-burn-nonlethal",
+                label: "Kineticist Burn (Nonlethal)",
+                sourceTag: "subsystems-hub:kineticist:burn",
+                selector: "burn-nonlethal-damage",
+                value: burn * level,
+                bonusType: "untyped",
+              },
+              itemId: null,
+              itemTag: "subsystems-hub:kineticist",
+              itemName: "Kineticist Burn",
+              itemSourceUuid: null,
+              owningClassTag: "kineticist",
+              isSizeSpell: false,
+              powerType: "Ex",
+              abilityType: "ex",
+              amfExempt: true,
+            });
+            const overflow = kineticistElementalOverflow(kinLvl, burn);
+            if (overflow.active) {
+              activeOptions.add("self:kineticist:elemental-overflow");
+              if (overflow.attackBonus > 0) {
+                pushEnvelopeWithAmfGate({
+                  rule: {
+                    key: "FlatModifier",
+                    id: "subsystems-hub-kineticist-overflow-attack",
+                    label: "Elemental Overflow (Attack)",
+                    sourceTag: "subsystems-hub:kineticist:overflow:attack",
+                    selector: "kinetic-blast-attack",
+                    value: overflow.attackBonus,
+                    bonusType: "untyped",
+                  },
+                  itemId: null,
+                  itemTag: "subsystems-hub:kineticist",
+                  itemName: "Elemental Overflow",
+                  itemSourceUuid: null,
+                  owningClassTag: "kineticist",
+                  isSizeSpell: false,
+                  powerType: "Ex",
+                  abilityType: "ex",
+                  amfExempt: true,
+                });
+              }
+              if (overflow.damageBonus > 0) {
+                pushEnvelopeWithAmfGate({
+                  rule: {
+                    key: "FlatModifier",
+                    id: "subsystems-hub-kineticist-overflow-damage",
+                    label: "Elemental Overflow (Damage)",
+                    sourceTag: "subsystems-hub:kineticist:overflow:damage",
+                    selector: "kinetic-blast-damage",
+                    value: overflow.damageBonus,
+                    bonusType: "untyped",
+                  },
+                  itemId: null,
+                  itemTag: "subsystems-hub:kineticist",
+                  itemName: "Elemental Overflow",
+                  itemSourceUuid: null,
+                  owningClassTag: "kineticist",
+                  isSizeSpell: false,
+                  powerType: "Ex",
+                  abilityType: "ex",
+                  amfExempt: true,
+                });
+              }
+              const picks = hubState.kineticist.overflowAbilityPicks ?? [];
+              for (let p = 0; p < Math.min(picks.length, overflow.statBonuses.length); p += 1) {
+                const abl = picks[p]!;
+                const val = overflow.statBonuses[p]!;
+                if (val > 0) {
+                  pushEnvelopeWithAmfGate({
+                    rule: {
+                      key: "FlatModifier",
+                      id: `subsystems-hub-kineticist-overflow-stat-${abl}`,
+                      label: `Elemental Overflow (${abl.toUpperCase()})`,
+                      sourceTag: `subsystems-hub:kineticist:overflow:${abl}`,
+                      selector: abl,
+                      value: val,
+                      bonusType: "size",
+                    },
+                    itemId: null,
+                    itemTag: "subsystems-hub:kineticist",
+                    itemName: "Elemental Overflow",
+                    itemSourceUuid: null,
+                    owningClassTag: "kineticist",
+                    isSizeSpell: false,
+                    powerType: "Ex",
+                    abilityType: "ex",
+                    amfExempt: true,
+                  });
+                }
+              }
+            }
+          }
+        }
+        if (hubState.occultist?.resonantPowers) {
+          for (let r = 0; r < hubState.occultist.resonantPowers.length; r += 1) {
+            const rp = hubState.occultist.resonantPowers[r]!;
+            const schoolSlug = rp.school.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-");
+            if (schoolSlug) activeOptions.add(`self:occultist:resonant:${schoolSlug}`);
+            if (rp.selector && typeof rp.value === "number" && rp.value !== 0) {
+              pushEnvelopeWithAmfGate({
+                rule: {
+                  key: "FlatModifier",
+                  id: `subsystems-hub-occultist-resonant-${schoolSlug}-${r}`,
+                  label: rp.label ?? `Occultist Resonant Power (${rp.school})`,
+                  sourceTag: `subsystems-hub:occultist:resonant:${schoolSlug}`,
+                  selector: typeof rp.selector === "string" ? rp.selector : [...rp.selector],
+                  value: rp.value,
+                  bonusType: rp.bonusType ?? "enhancement",
+                },
+                itemId: null,
+                itemTag: "subsystems-hub:occultist",
+                itemName: rp.label ?? "Occultist Resonant Power",
+                itemSourceUuid: null,
+                owningClassTag: "occultist",
+                isSizeSpell: false,
+                powerType: "Su",
+                abilityType: "su",
+                amfExempt: false,
+              });
+            }
+          }
+        }
+        if (hubState.medium) {
+          const spirit = hubState.medium.spirit?.trim().toLowerCase();
+          if (spirit) activeOptions.add(`self:medium:spirit:${spirit}`);
+          const influence = Math.max(0, Math.trunc(hubState.medium.influence ?? 0));
+          stage1Values.set("self:medium:influence", influence);
+          if (influence >= 5) {
+            activeOptions.add("self:medium:npc-controlled");
+          }
+          const spiritBonus = Math.trunc(hubState.medium.spiritBonus ?? 0);
+          if (spiritBonus !== 0) {
+            const spiritSelectors =
+              spirit === "champion"
+                ? ["attack", "damage", "fort"]
+                : spirit === "guardian"
+                  ? ["ac", "fort", "ref", "will"]
+                  : spirit === "trickster"
+                    ? ["all-skills", "ref", "init"]
+                    : ["all-checks"];
+            pushEnvelopeWithAmfGate({
+              rule: {
+                key: "FlatModifier",
+                id: `subsystems-hub-medium-spirit-bonus-${spirit ?? "active"}`,
+                label: `Medium Spirit Bonus (${spirit ?? "spirit"})`,
+                sourceTag: `subsystems-hub:medium:spirit:${spirit ?? "active"}`,
+                selector: spiritSelectors,
+                value: spiritBonus,
+                bonusType: "untyped",
+              },
+              itemId: null,
+              itemTag: "subsystems-hub:medium",
+              itemName: "Medium Spirit Bonus",
+              itemSourceUuid: null,
+              owningClassTag: "medium",
+              isSizeSpell: false,
+              powerType: "Su",
+              abilityType: "su",
+              amfExempt: false,
+            });
+          }
+          if (hubState.medium.seanceBoonSelector && typeof hubState.medium.seanceBoonValue === "number" && hubState.medium.seanceBoonValue !== 0) {
+            pushEnvelopeWithAmfGate({
+              rule: {
+                key: "FlatModifier",
+                id: "subsystems-hub-medium-seance-boon",
+                label: "Medium Seance Boon",
+                sourceTag: "subsystems-hub:medium:seance-boon",
+                selector: hubState.medium.seanceBoonSelector,
+                value: hubState.medium.seanceBoonValue,
+                bonusType: "untyped",
+              },
+              itemId: null,
+              itemTag: "subsystems-hub:medium",
+              itemName: "Medium Seance Boon",
+              itemSourceUuid: null,
+              owningClassTag: "medium",
+              isSizeSpell: false,
+              powerType: "Su",
+              abilityType: "su",
+              amfExempt: false,
+            });
+          }
+        }
+        if (hubState.mesmerist) {
+          if (hubState.mesmerist.stareActive) activeOptions.add("self:mesmerist:stare-active");
+          if (hubState.mesmerist.psychicInception) activeOptions.add("self:mesmerist:psychic-inception");
+          if (hubState.mesmerist.painfulStareActive) {
+            activeOptions.add("self:mesmerist:painful-stare");
+            const mesmLvl = Math.max(1, Math.trunc(hubState.mesmerist.mesmeristLevel ?? classes.mesmerist ?? 1));
+            const bonusDmg = Math.max(1, Math.floor(mesmLvl / 2));
+            pushEnvelopeWithAmfGate({
+              rule: {
+                key: "FlatModifier",
+                id: "subsystems-hub-mesmerist-painful-stare",
+                label: "Painful Stare",
+                sourceTag: "subsystems-hub:mesmerist:painful-stare",
+                selector: "damage",
+                value: bonusDmg,
+                bonusType: "untyped",
+                critical: false,
+              },
+              itemId: null,
+              itemTag: "subsystems-hub:mesmerist",
+              itemName: "Painful Stare",
+              itemSourceUuid: null,
+              owningClassTag: "mesmerist",
+              isSizeSpell: false,
+              powerType: "Su",
+              abilityType: "su",
+              amfExempt: false,
+            });
+          }
+        }
+        if (hubState.psychic) {
+          if (hubState.psychic.centered) activeOptions.add("self:psychic:centered");
+          if (hubState.psychic.logicalSpell) activeOptions.add("self:psychic:logical-spell");
+          if (hubState.psychic.intuitiveSpell) activeOptions.add("self:psychic:intuitive-spell");
+          if (typeof hubState.psychic.phrenicPoolRemaining === "number") {
+            stage1Values.set("pool:phrenic:remaining", Math.max(0, Math.trunc(hubState.psychic.phrenicPoolRemaining)));
+          }
+        }
+      }
 
       const stage1Ctx: RollContext = { options: activeOptions, values: stage1Values };
 
@@ -1755,6 +2065,15 @@ export function createActorPreparationPipeline(
         for (const opt of rollOptionRes.activeOptions) {
           activeOptions.add(opt);
         }
+      }
+
+      // Emit canonical target-stance aliases only when target-match markers are explicitly present
+      // (never mark every unstudied target as studied when only `self:mode:studied-target` is toggled!).
+      if (activeOptions.has("target:studied") || activeOptions.has("self:studied-target-match")) {
+        activeOptions.add("target:studied-by-self");
+      }
+      if (activeOptions.has("target:quarry") || activeOptions.has("self:quarry-target-match")) {
+        activeOptions.add("target:quarry-by-self");
       }
 
       // 1E. Resolve GrantItem rules using owning class level (NOT total character level!) & canonical UUID dedup
@@ -1920,9 +2239,15 @@ export function createActorPreparationPipeline(
         bab: input.bab ?? 0,
         baseSaves: Object.freeze(baseSaves),
         classes: Object.freeze(classes),
+        rollDataClasses: Object.freeze(rollDataClasses),
         armorMaxDex: input.armorMaxDex ?? null,
         encumbranceMaxDex: input.encumbranceMaxDex ?? null,
         equippedArmors: Object.freeze(effectiveEquippedArmors),
+        hasEquipmentContext: input.equippedArmors !== undefined || input.items !== undefined,
+        hasEncumbranceContext:
+          input.equippedArmors !== undefined
+          || input.items !== undefined
+          || input.encumbranceMaxDex !== undefined,
         loseDexToAC: effectiveLoseDexToAC,
         denyDexCauses,
         hasUncannyDodge: actorHasUncannyDodge,
@@ -1990,13 +2315,70 @@ export function createActorPreparationPipeline(
         stage2Options.add(`self:polymorph:${polyRes.activeForm.subschoolTag}`);
       }
 
-      // 2B. Filter out melded-gear rules and suppressed non-polymorph size spells
+      // 2B. Filter out melded-gear rules and suppressed non-polymorph size spells (including
+      // unflagged size-spell penalties such as Enlarge Person / Reduce Person / Righteous Might).
+      const SIZE_SPELL_SOURCE_REGEX =
+        /\b(enlarge[\s_-]person|reduce[\s_-]person|righteous[\s_-]might|legendary[\s_-]proportions|frightful[\s_-]aspect|animal[\s_-]growth|giant[\s_-]vermin)\b/i;
       const survivingEnvelopes: RuleEnvelope[] = [];
       for (let i = 0; i < stage1._envelopes.length; i += 1) {
         const env = stage1._envelopes[i]!;
         if (env.itemId && polyRes.meldedItemIds.has(env.itemId)) continue;
-        if (polyRes.suppressNonPolymorphSizeSpells && env.isSizeSpell) continue;
+        if (polyRes.suppressNonPolymorphSizeSpells) {
+          if (env.isSizeSpell) continue;
+          const srcProbe = `${env.itemTag ?? ""} ${env.itemName ?? ""} ${env.rule.sourceTag ?? ""} ${env.rule.label ?? ""}`;
+          if (SIZE_SPELL_SOURCE_REGEX.test(srcProbe)) continue;
+        }
         survivingEnvelopes.push(env);
+      }
+
+      // Emit canonical post-polymorph armor/shield/load actor-state predicates ONLY when equipment/load
+      // state was actually provided (never override synthetic rule-only tests that control armor tags
+      // strictly through `baseRollContext.options`).
+      if (baseline.hasEquipmentContext) {
+        const stage2RespectsWild = polyRes.activeForm
+          ? (polyRes.activeForm.respectsWildArmorEnchant ?? (polyRes.activeForm.subschoolTag === "wild-shape"))
+          : false;
+        const activeArmorItem = selectBestArmorByKind(baseline.equippedArmors, polyRes.meldedItemIds, stage2RespectsWild, "armor");
+        const activeShieldItem = selectBestArmorByKind(baseline.equippedArmors, polyRes.meldedItemIds, stage2RespectsWild, "shield");
+        const hasExplicitArmorTag =
+          stage2Options.has("self:armor:light")
+          || stage2Options.has("self:armor:medium")
+          || stage2Options.has("self:armor:heavy")
+          || stage2Options.has("self:armor:metal")
+          || stage2Options.has("armor:light")
+          || stage2Options.has("armor:medium")
+          || stage2Options.has("armor:heavy");
+        const hasAnyActiveArmorFromItems =
+          !activeArmorItem
+          && baseline.gearItems.some(
+            (g) => g.isArmorOrShield && !polyRes.meldedItemIds.has(g.id) && !stage2Options.has("self:unarmored"),
+          );
+        if (!activeArmorItem && !hasAnyActiveArmorFromItems && !hasExplicitArmorTag) {
+          stage2Options.add("self:unarmored");
+          stage2Options.add("self:armor:nonmetal");
+        } else if (activeArmorItem) {
+          const armorNameLower = activeArmorItem.item.name.toLowerCase();
+          const isNonMetalArmor =
+            activeArmorItem.item.isNonMetal === true
+            || /\b(padded|leather|hide|dragonhide|darkleaf|darkwood|wood|cloth|leaf|bone|chitin)\b/.test(armorNameLower);
+          if (isNonMetalArmor) {
+            stage2Options.add("self:armor:nonmetal");
+          }
+        }
+        if (!activeShieldItem && !stage2Options.has("self:shield:equipped") && !stage2Options.has("self:shield")) {
+          stage2Options.add("self:no-shield");
+        }
+      }
+      if (baseline.hasEncumbranceContext) {
+        const isHeavyOrMedLoad =
+          stage2Options.has("self:encumbrance:medium")
+          || stage2Options.has("self:encumbrance:heavy")
+          || stage2Options.has("self:load:medium")
+          || stage2Options.has("self:load:heavy")
+          || (baseline.encumbranceMaxDex !== null && baseline.encumbranceMaxDex <= 3);
+        if (!isHeavyOrMedLoad) {
+          stage2Options.add("self:load:light");
+        }
       }
 
       // Stage 2 rollData contains ONLY Stage 1 structural values (cannot read AC/saves/skills/ability mods)
@@ -2011,7 +2393,7 @@ export function createActorPreparationPipeline(
         },
         movement: stage2SpeedNodes,
         classes: Object.fromEntries(
-          Object.entries(baseline.classes).map(([k, lvl]) => [k, { level: lvl }]),
+          Object.entries(baseline.rollDataClasses).map(([k, lvl]) => [k, { level: lvl }]),
         ),
         item: {
           level: baseline.level,
@@ -2085,7 +2467,22 @@ export function createActorPreparationPipeline(
       // 2D. Resolve Ability Scores (str..cha) via BonusLedger & FREEZE before Stage 3
       const abilityLedger = createLedger({});
       if (polyRes.activeForm) {
+        // CRB p. 212: Non-Medium/non-Small creatures adjust their physical scores to Medium
+        // BEFORE applying polymorph spell size bonuses.
+        const prePolyAdj = getPrePolymorphSizeAdjustment(baseline.baseSize);
         const polyTag = polyRes.activeForm.sourceTag ?? `polymorph:${polyRes.activeForm.formName}`;
+        for (const preAbl of ["str", "dex", "con"] as const) {
+          const adjVal = prePolyAdj[preAbl];
+          if (adjVal !== 0) {
+            abilityLedger.add({
+              target: preAbl,
+              value: adjVal,
+              bonusType: "untyped",
+              sourceTag: `${polyTag}:pre-size-adjustment`,
+              sourceLabel: `${polyRes.activeForm.formName} (Pre-Polymorph Size Adjustment)`,
+            });
+          }
+        }
         for (const abl of ABILITY_KEYS) {
           const bonus = polyRes.abilityBonuses[abl];
           if (!bonus || bonus.value === 0) continue;
@@ -2178,11 +2575,12 @@ export function createActorPreparationPipeline(
               }
             }
           }
-          const basePlusPos = baseline.baseAbilities[abl] + posSum;
-          const afterPenalties = basePlusPos >= 1
-            ? Math.max(1, basePlusPos + nonDrainPenSum)
-            : Math.max(0, basePlusPos + nonDrainPenSum);
-          total = Math.max(0, afterPenalties + drainPenSum);
+          // CRB p. 555: Apply permanent Ability Drain BEFORE temporary penalties;
+          // temporary ability penalties cannot reduce a score below 1 (unless already 0 from Drain).
+          const afterDrain = Math.max(0, baseline.baseAbilities[abl] + posSum + drainPenSum);
+          total = afterDrain >= 1
+            ? Math.max(1, afterDrain + nonDrainPenSum)
+            : 0;
         } else {
           const rawTotal = baseline.baseAbilities[abl] + (abilityRes.totals.get(abl) ?? 0);
           total = baseline.baseAbilities[abl] >= 1 ? Math.max(1, rawTotal) : Math.max(0, rawTotal);
@@ -2243,7 +2641,10 @@ export function createActorPreparationPipeline(
         };
       }
 
-      const respectsWild = stage2.activePolymorph?.respectsWildArmorEnchant ?? true;
+      // CRB p. 463: Wild armor enchantment applies strictly to Wild Shape, never polymorph spells.
+      const respectsWild = stage2.activePolymorph
+        ? (stage2.activePolymorph.respectsWildArmorEnchant ?? (stage2.activePolymorph.subschoolTag === "wild-shape"))
+        : false;
       const bestArmor = selectBestArmorByKind(baseline.equippedArmors, stage2.meldedItemIds, respectsWild, "armor");
       const bestShield = selectBestArmorByKind(baseline.equippedArmors, stage2.meldedItemIds, respectsWild, "shield");
 
@@ -2343,7 +2744,7 @@ export function createActorPreparationPipeline(
         }),
         classes: Object.freeze(
           Object.fromEntries(
-            Object.entries(baseline.classes).map(([k, lvl]) => [k, Object.freeze({ level: lvl })]),
+            Object.entries(baseline.rollDataClasses).map(([k, lvl]) => [k, Object.freeze({ level: lvl })]),
           ),
         ),
         skills: Object.freeze(skillsRollData),
@@ -2416,15 +2817,21 @@ export function createActorPreparationPipeline(
 
       // Compute effective armor maxDex cap across non-melded equipped armors/shields and encumbrance.
       // CRB p. 212: Melded non-Wild armor applies no Max Dex cap, so ignore pre-polymorph armorMaxDex
-      // when any equipped armor melded into the polymorph form.
+      // when any equipped armor (from `equippedArmors` OR `input.items`) melded into the polymorph form.
       const anyArmorMelded =
         stage2.activePolymorph !== null &&
-        baseline.equippedArmors.some(
+        (baseline.equippedArmors.some(
           (item) =>
             item.equipped !== false &&
             stage2.meldedItemIds.has(item.id) &&
             !(respectsWild && item.hasWildEnchant),
-        );
+        )
+        || baseline.gearItems.some(
+          (item) =>
+            item.isArmorOrShield &&
+            stage2.meldedItemIds.has(item.id) &&
+            !(respectsWild && item.hasWildEnchant),
+        ));
       let effectiveArmorMaxDex: number | null = anyArmorMelded
         ? baseline.encumbranceMaxDex
         : baseline.armorMaxDex;
@@ -2569,10 +2976,19 @@ export function createActorPreparationPipeline(
         }
       }
 
-      // 3C. Resolve StatReplacement rules
+      // 3C. Resolve StatReplacement rules against post-paralysis effective ability mods
+      // (so `replace-if-higher` sees effective Dex/Str -5 when paralyzed).
+      const effectiveStage3AbilityMods: Record<AbilityKey, number> = {
+        str: getEffectiveAbilityMod("str", stage2.abilityMods, baseline),
+        dex: getEffectiveAbilityMod("dex", stage2.abilityMods, baseline),
+        con: getEffectiveAbilityMod("con", stage2.abilityMods, baseline),
+        int: getEffectiveAbilityMod("int", stage2.abilityMods, baseline),
+        wis: getEffectiveAbilityMod("wis", stage2.abilityMods, baseline),
+        cha: getEffectiveAbilityMod("cha", stage2.abilityMods, baseline),
+      };
       const statRepRes = evaluateStatReplacements(
         statRepRules,
-        stage2.abilityMods,
+        effectiveStage3AbilityMods,
         stage3Context,
         stage1.rulesetVariant,
       );
@@ -3062,6 +3478,7 @@ export function createActorPreparationPipeline(
       const auras = evaluateAuras(auraRules, stage3._stage3Context, stage3._rollData, stage1.rulesetVariant);
       const damageDice = evaluateDamageDice(damageDiceRules, stage3._stage3Context, stage3._rollData, {
         rulesetVariant: stage1.rulesetVariant,
+        polymorphActive: stage2.activePolymorph !== null,
       });
       const metamagic = evaluateMetamagicModifiers(metamagicRules, 1, stage3._stage3Context, {
         rulesetVariant: stage1.rulesetVariant,
@@ -3195,9 +3612,53 @@ export function createActorPreparationPipeline(
 
       // Clone RollContext without ever mutating stage4.rollContext
       const clonedContext = cloneRollContext(stage4.rollContext, mergedOptions, extraValues);
+      if (clonedContext.options.has("target:studied") || clonedContext.options.has("self:studied-target-match")) {
+        (clonedContext.options as Set<string>).add("target:studied-by-self");
+      }
+      if (clonedContext.options.has("target:quarry") || clonedContext.options.has("self:quarry-target-match")) {
+        (clonedContext.options as Set<string>).add("target:quarry-by-self");
+      }
+      const baseline = stage1._inputSnapshot;
+
+      // Re-evaluate roll-time Deny-Dex predicates (`self:denied-dex`, `target:invisible`,
+      // `self:flat-footed`, etc.) cleanly without mutating Stage 1/3 baseline state.
+      const rollTimeStatusIds: string[] = [];
+      const rollTimeExtraCauses: DenyDexCause[] = [];
+      for (const opt of clonedContext.options) {
+        if (opt.startsWith("self:condition:")) {
+          rollTimeStatusIds.push(opt.slice("self:condition:".length));
+        } else if (opt === "self:flat-footed" || opt === "self:flatFooted") {
+          rollTimeExtraCauses.push("flatFooted");
+        } else if (opt === "target:invisible" || opt === "attacker:invisible") {
+          rollTimeExtraCauses.push("invisible-attacker");
+        } else if (opt === "self:feinted") {
+          rollTimeExtraCauses.push("feinted");
+        }
+      }
+      const hasGenericRollTimeDeny =
+        clonedContext.options.has("self:denied-dex")
+        || clonedContext.options.has("self:lose-dex-to-ac");
+      const stage5RollTimeCauses = collectDenyDexCauses({
+        statusIds: rollTimeStatusIds,
+        extraCauses: rollTimeExtraCauses,
+        hasNonStatusLoseDexFlag: hasGenericRollTimeDeny && rollTimeExtraCauses.length === 0 && rollTimeStatusIds.length === 0,
+      });
+      const stage5DenyDexCauses = new Set<DenyDexCause>(baseline.denyDexCauses);
+      for (const c of stage5RollTimeCauses) {
+        stage5DenyDexCauses.add(c);
+      }
+      const stage5LoseDexToAC = effectiveDenyDex(stage5DenyDexCauses, baseline.hasUncannyDodge);
+      const stage5FfDeniesDex = flatFootedDeniesDex(stage5DenyDexCauses, baseline.hasUncannyDodge);
 
       // Clone Stage 3 unconditional ledger without ever mutating stage3
-      const clonedLedger = stage3._unconditionalLedger.clone();
+      const clonedLedger =
+        stage3._unconditionalLedger instanceof RulesBonusLedger
+          ? stage3._unconditionalLedger.clone({
+              denyDexCauses: stage5DenyDexCauses,
+              hasUncannyDodge: baseline.hasUncannyDodge,
+              knownSkills: baseline.knownSkills,
+            })
+          : stage3._unconditionalLedger.clone();
       const stage5Aliases = new Set<string>(stage3._unconditionalAliases);
 
       // Re-evaluate all predicated and deferred FlatModifier rules against cloned Stage 5 context
@@ -3234,7 +3695,6 @@ export function createActorPreparationPipeline(
       const triggerRules: ActionTriggerRule[] = [];
       const spellLinkEnvelopes: { rule: SpellEffectLinkRule; env: RuleEnvelope }[] = [];
 
-      const baseline = stage1._inputSnapshot;
       for (let i = 0; i < stage3._survivingEnvelopes.length; i += 1) {
         const env = stage3._survivingEnvelopes[i]!;
         const rule = env.rule;
@@ -3263,9 +3723,17 @@ export function createActorPreparationPipeline(
         }
       }
 
+      const effectiveStage5AbilityMods: Record<AbilityKey, number> = {
+        str: getEffectiveAbilityMod("str", stage2.abilityMods, baseline),
+        dex: getEffectiveAbilityMod("dex", stage2.abilityMods, baseline),
+        con: getEffectiveAbilityMod("con", stage2.abilityMods, baseline),
+        int: getEffectiveAbilityMod("int", stage2.abilityMods, baseline),
+        wis: getEffectiveAbilityMod("wis", stage2.abilityMods, baseline),
+        cha: getEffectiveAbilityMod("cha", stage2.abilityMods, baseline),
+      };
       const stage5StatRepRes = evaluateStatReplacements(
         statRepRules,
-        stage2.abilityMods,
+        effectiveStage5AbilityMods,
         clonedContext,
         stage1.rulesetVariant,
       );
@@ -3295,6 +3763,8 @@ export function createActorPreparationPipeline(
         targetDomain: string,
         repsMap: ReadonlyMap<string, ResolvedStatReplacement>,
         ctx: RollContext,
+        loseDexFlag: boolean,
+        ffDeniesDexFlag: boolean,
       ): {
         readonly targets: readonly string[];
         readonly bases: readonly BaseAbilityContribution[];
@@ -3314,7 +3784,7 @@ export function createActorPreparationPipeline(
             const respectsMaxDex = acRep ? acRep.respectsArmorMaxDex : true;
             const denyFF = acRep ? acRep.denyWhenFlatFooted : true;
             const isFF = targetDomain === "ac-ff";
-            const denied = (isFF ? baseline.flatFootedDeniesDex : baseline.loseDexToAC) && denyFF;
+            const denied = (isFF ? ffDeniesDexFlag : loseDexFlag) && denyFF;
             const baseForLedger = denied ? Math.min(0, rawMod) : rawMod;
             const maxDexCap = (!denied && respectsMaxDex) ? stage3.effectiveArmorMaxDex : null;
             const appliedBase = maxDexCap !== null ? Math.min(maxDexCap, baseForLedger) : baseForLedger;
@@ -3335,7 +3805,7 @@ export function createActorPreparationPipeline(
             const strMod = effMod("str");
             const denyFF = cmdRep ? cmdRep.denyWhenFlatFooted : true;
             const isFF = targetDomain === "cmd-ff";
-            const denied = (isFF ? baseline.flatFootedDeniesDex : baseline.loseDexToAC) && denyFF;
+            const denied = (isFF ? ffDeniesDexFlag : loseDexFlag) && denyFF;
             const dexForLedger = denied ? Math.min(0, rawDex) : rawDex;
             const bases: BaseAbilityContribution[] = [];
             let appliedSum = 0;
@@ -3460,8 +3930,20 @@ export function createActorPreparationPipeline(
       const evaluateStage5BucketDomain = (
         targetDomain: string,
       ): { readonly stage4Total: number; readonly stage5Total: number } => {
-        const s4Spec = buildDomainBucketSpec(targetDomain, stage3.statReplacements, stage3._stage3Context);
-        const s5Spec = buildDomainBucketSpec(targetDomain, stage5StatRepRes.byTarget, clonedContext);
+        const s4Spec = buildDomainBucketSpec(
+          targetDomain,
+          stage3.statReplacements,
+          stage3._stage3Context,
+          baseline.loseDexToAC,
+          baseline.flatFootedDeniesDex,
+        );
+        const s5Spec = buildDomainBucketSpec(
+          targetDomain,
+          stage5StatRepRes.byTarget,
+          clonedContext,
+          stage5LoseDexToAC,
+          stage5FfDeniesDex,
+        );
         if (s4Spec && s5Spec) {
           const s4Bucket = resolveDerivedBucketWithLedger(
             stage3._stage3Ledger,
@@ -3482,7 +3964,7 @@ export function createActorPreparationPipeline(
             targetDomain,
             s5Spec.bases,
             {
-              denyDexCauses: baseline.denyDexCauses,
+              denyDexCauses: stage5DenyDexCauses,
               hasUncannyDodge: baseline.hasUncannyDodge,
               maxDexCap: s5Spec.maxDexCap,
               maxDexAbility: s5Spec.maxDexAbility,
@@ -3533,6 +4015,7 @@ export function createActorPreparationPipeline(
       const selectorFilter = domain !== "all" ? domain : undefined;
       const damageDice = evaluateDamageDice(damageDiceRules, clonedContext, stage3._rollData, {
         rulesetVariant: stage1.rulesetVariant,
+        polymorphActive: stage2.activePolymorph !== null,
         ...(selectorFilter !== undefined ? { selectorFilter } : {}),
       });
       const criticalSpec = evaluateCriticalSpec(critSpecRules, 20, 2, clonedContext, stage3._rollData, {

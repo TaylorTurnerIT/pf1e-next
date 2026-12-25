@@ -578,7 +578,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
     expect(fetchedUrls).toHaveLength(15);
     expect(fetchedUrls[0]).toContain("systems/pf1-next/packs/next-overrides/");
     expect(loadedFromUrl.getStats().archetypeCount).toBe(183);
-    expect(loadedFromUrl.getStats().classAbilityCount).toBe(2452);
+    expect(loadedFromUrl.getStats().classAbilityCount).toBe(2511);
     expect(loadedFromUrl.getStats().racesCatalogCount).toBe(80);
     expect(loadedFromUrl.getStats().mythicPathsCount).toBe(6);
     expect(loadedFromUrl.getStats().technologyItemsCount).toBe(274);
@@ -603,7 +603,7 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
       Object.keys(monsterCatalogPack.curatedOverlays.templates).length
         + Object.keys(monsterCatalogPack.curatedOverlays.abilities).length,
     );
-    expect(manifest.counts.classAbilitiesCount).toBe(2452);
+    expect(manifest.counts.classAbilitiesCount).toBe(2511);
     expect(manifest.counts.classAbilitySubfolderCount).toBe(474);
     expect(manifest.counts.curatedOverridesApplied).toBe(330);
     expect(manifest.counts.racesCatalogCount).toBe(80);
@@ -619,8 +619,8 @@ describe("PF1e-Next Automated Compendium Compiler & Compiled Rule Index", () => 
     expect(manifest.counts.curatedMonsterTemplates).toBe(44);
     expect(manifest.counts.curatedMonsterAbilities).toBe(64);
     expect(manifest.counts.curatedMonsterOverlayRules).toBe(268);
-    expect(manifest.counts.totalValidatedRuleElements).toBe(18913);
-    expect(coverageReport.validationGate.totalRuleElementsValidated).toBe(18913);
+    expect(manifest.counts.totalValidatedRuleElements).toBe(19018);
+    expect(coverageReport.validationGate.totalRuleElementsValidated).toBe(19018);
     expect(manifest.files[COMPILED_PACK_FILENAMES.racesCatalog]?.bytes).toBeGreaterThan(0);
     expect(manifest.files[COMPILED_PACK_FILENAMES.racesCatalog]?.sha256).toMatch(/^[0-9a-f]{64}$/);
     expect(manifest.files[COMPILED_PACK_FILENAMES.mythicTech]?.bytes).toBeGreaterThan(0);

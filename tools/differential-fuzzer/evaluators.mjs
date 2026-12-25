@@ -2682,7 +2682,7 @@ export function evaluatePolymorphSizeLadder(record, pf1eNext) {
     inp.baseDie,
     baseSizeKey,
     totalSteps,
-    { isStrongJaw: Boolean(inp.strongJawActive) && actualSteps === 0 },
+    { isStrongJaw: Boolean(inp.strongJawActive) },
   );
   const actualStrongJawOnly = rules.scaleDamageDieBySize(
     inp.baseDie,

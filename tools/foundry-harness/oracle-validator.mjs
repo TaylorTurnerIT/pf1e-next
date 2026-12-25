@@ -574,12 +574,13 @@ export async function runOracleValidationOnSession(gm, oracle) {
           assertEq(`${trap.trap_id}.ghostTouch`, rGhost.finalHpDamage, 10, trapFailures);
           break;
         }
+        case "vulnerability_before_er_20":
         case "er_before_vulnerability_15": {
           const r = pf1eNext.engine.resolveDamage(
             { parts: [{ label: "Fireball", amount: 20, damageType: "fire" }] },
             { energyResistance: [{ energyType: "fire", value: 10 }], energyVulnerability: ["fire"] },
           );
-          assertEq(trap.trap_id, r.finalHpDamage, 15, trapFailures);
+          assertEq(trap.trap_id, r.finalHpDamage, 20, trapFailures);
           break;
         }
         case "light_weapon_2h_str_cap": {

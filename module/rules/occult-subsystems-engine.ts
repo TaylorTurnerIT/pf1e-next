@@ -209,6 +209,10 @@ export interface KineticistBlastInput {
   readonly conMod: number;
   readonly currentHp: number;
   readonly currentBurn: number;
+  /** Existing nonlethal damage already on the kineticist (including prior burn or combat nonlethal; CRB p. 190). */
+  readonly existingNonlethal?: number;
+  /** Active temporary HP on the kineticist (increases nonlethal KO threshold per CRB p. 190: `nl > currentHp + tempHp`). */
+  readonly tempHp?: number;
   readonly rawInfusionBurn?: number;
   readonly rawMetakinesisBurn?: number;
   readonly isComposite?: boolean;
@@ -219,6 +223,12 @@ export interface KineticistBlastInput {
   readonly internalBufferSpent?: number;
   /** OA p. 11: Creatures immune to nonlethal damage cannot accept burn (0-burn blasts remain legal). */
   readonly immuneNonlethal?: boolean;
+  /** Active state lockouts: Kineticist wild talents are Spell-Like Abilities requiring concentration. */
+  readonly inRage?: boolean;
+  readonly inBloodrage?: boolean;
+  readonly inInspiredRage?: boolean;
+  readonly inAntimagicField?: boolean;
+  readonly polymorphBlocksConcentration?: boolean;
 }
 
 export interface KineticistBlastResult {
@@ -287,6 +297,16 @@ export function evaluateKineticistBlast(input: KineticistBlastInput): Kineticist
     blockedReason = `character_level_below_kineticist_level:${charLvl}<${kinLvl}`;
   } else if (gatherMode === null) {
     blockedReason = `unknown_gather_power_mode:${input.gatherMode}`;
+  } else if (input.inAntimagicField) {
+    blockedReason = "antimagic_field_blocks_kinetic_blast";
+  } else if (input.inRage) {
+    blockedReason = "rage_blocks_kinetic_blast";
+  } else if (input.inBloodrage) {
+    blockedReason = "bloodrage_blocks_kinetic_blast";
+  } else if (input.inInspiredRage) {
+    blockedReason = "inspired_rage_blocks_kinetic_blast";
+  } else if (input.polymorphBlocksConcentration) {
+    blockedReason = "polymorph_blocks_kinetic_blast";
   }
 
   let gatherRed = 0;
@@ -329,18 +349,30 @@ export function evaluateKineticistBlast(input: KineticistBlastInput): Kineticist
     }
   }
 
-  const prospectiveNonlethal = charLvl > 0 ? prospectiveTotalBurn * charLvl : 0;
-  // CRB p. 191 & Tier5Unified.lean:99: strictly `>` knocks unconscious; `===` is staggered & legal!
-  const prospectiveUnconscious = prospectiveNonlethal > currentHp;
+  const existingBurnNonlethal = charLvl > 0 ? currentBurn * charLvl : 0;
+  const existingTotalNonlethal = Math.max(
+    existingBurnNonlethal,
+    toFiniteInt(input.existingNonlethal ?? existingBurnNonlethal, existingBurnNonlethal),
+  );
+  const preExistingNonBurnNonlethal = Math.max(0, existingTotalNonlethal - existingBurnNonlethal);
+  const tempHp = Math.max(0, toFiniteInt(input.tempHp ?? 0, 0));
+  const effectiveHpForKo = currentHp + tempHp;
+
+  const prospectiveBurnNonlethal = charLvl > 0 ? prospectiveTotalBurn * charLvl : 0;
+  const prospectiveTotalNonlethal = preExistingNonBurnNonlethal + prospectiveBurnNonlethal;
+  // CRB p. 190-191 & Tier5Unified.lean:99: strictly `nl_total > currentHp + tempHp` knocks unconscious;
+  // `nl_total === currentHp + tempHp` is staggered & legal!
+  const prospectiveUnconscious = prospectiveTotalNonlethal > effectiveHpForKo;
   if (blockedReason === null && prospectiveUnconscious) {
-    blockedReason = `burn_nonlethal_ko:${prospectiveNonlethal}>${currentHp}`;
+    blockedReason = `burn_nonlethal_ko:${prospectiveTotalNonlethal}>${effectiveHpForKo}`;
   }
 
   const canUseBlast = blockedReason === null;
   const totalBurnAfter = canUseBlast ? prospectiveTotalBurn : currentBurn;
   const nonlethalDamage = charLvl > 0 ? totalBurnAfter * charLvl : 0;
-  const isUnconscious = canUseBlast ? nonlethalDamage > currentHp : prospectiveUnconscious;
-  const isStaggered = !isUnconscious && nonlethalDamage === currentHp && currentHp > 0;
+  const totalNonlethalAfter = preExistingNonBurnNonlethal + nonlethalDamage;
+  const isUnconscious = canUseBlast ? totalNonlethalAfter > effectiveHpForKo : prospectiveUnconscious;
+  const isStaggered = !isUnconscious && totalNonlethalAfter === effectiveHpForKo && effectiveHpForKo > 0;
   const elementalOverflow = kineticistElementalOverflow(kinLvl, totalBurnAfter);
 
   return {
@@ -573,6 +605,13 @@ export interface PsychicCastInput {
   readonly phrenicAmplifications?: readonly PhrenicAmplificationRequest[];
   /** OA p. 64: Dual Amplification (Psychic L11+) permits up to 2 amplifications per spell. */
   readonly hasDualAmplification?: boolean;
+  /** Active state lockouts: Rage / Bloodrage (without Bloodcasting) / Inspired Rage / AMF / Polymorph. */
+  readonly inRage?: boolean;
+  readonly inBloodrage?: boolean;
+  readonly hasBloodcasting?: boolean;
+  readonly inInspiredRage?: boolean;
+  readonly inAntimagicField?: boolean;
+  readonly polymorphBlocksCasting?: boolean;
 }
 
 export interface PsychicCastResult {
@@ -685,7 +724,17 @@ export function evaluatePsychicCast(input: PsychicCastInput): PsychicCastResult 
   }
 
   let blockedReason: string | null = null;
-  if (
+  if (input.inAntimagicField) {
+    blockedReason = "antimagic_field_blocks_spellcasting";
+  } else if (input.inRage) {
+    blockedReason = "rage_blocks_spellcasting";
+  } else if (input.inBloodrage && !input.hasBloodcasting) {
+    blockedReason = "bloodrage_blocks_spellcasting";
+  } else if (input.inInspiredRage) {
+    blockedReason = "inspired_rage_blocks_spellcasting";
+  } else if (input.polymorphBlocksCasting) {
+    blockedReason = "polymorph_blocks_spellcasting";
+  } else if (
     effectiveHasEmotion
     && blockingEmotionConditions.length > 0
     && !hasEmotionImmunity

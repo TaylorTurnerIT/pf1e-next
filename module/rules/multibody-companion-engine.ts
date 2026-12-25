@@ -23,6 +23,8 @@
  * Provenance: `original_book_verified: false`.
  */
 
+import { normalizeClassTag } from "../engine/class-tags";
+
 /* -------------------------------------------------------------------------- */
 /*  Shared Helpers & Canonical Normalizers                                    */
 /* -------------------------------------------------------------------------- */
@@ -31,12 +33,8 @@ function toSnakeToken(raw: unknown): string | null {
   if (typeof raw !== "string") return null;
   const trimmed = raw.trim();
   if (trimmed.length === 0) return null;
-  const snake = trimmed
-    .replace(/([a-z0-9])([A-Z])/g, "$1_$2")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "_")
-    .replace(/^_+|_+$/g, "");
-  return snake.length > 0 ? snake : null;
+  const norm = normalizeClassTag(trimmed);
+  return norm.length > 0 ? norm : null;
 }
 
 function toFiniteInt(value: number, fallback = 0): number {
@@ -71,6 +69,7 @@ const ANIMAL_COMPANION_CLASS_PROGRESSION: Readonly<Record<string, AnimalCompanio
     animal_domain: "ranger_minus_3",
     animal_ally: "ranger_minus_3",
     paladin: "paladin_mount",
+    antipaladin: "paladin_mount",
   });
 
 /** Normalize a companion-granting class or archetype slug. Returns `null` if unknown. */
@@ -85,8 +84,10 @@ export function normalizeAnimalCompanionClass(raw: unknown): string | null {
 export interface CompanionClassLevelEntry {
   readonly classSlug: string;
   readonly level: number;
-  /** True when a feature-gated class (Sorcerer/Magus/Bloodrager/Arcanist) owns the qualifying bloodline/arcana/exploit. */
+  /** True when a feature-gated class (Sorcerer/Magus/Bloodrager/Arcanist/Alchemist) owns the qualifying bloodline/arcana/exploit/discovery. */
   readonly hasFamiliarFeature?: boolean;
+  /** False when a bond-choice class (Druid/Ranger/Paladin/Antipaladin) chose Domain/Companions/Weapon instead of Animal Companion/Mount. */
+  readonly hasCompanionFeature?: boolean;
 }
 
 export interface AnimalCompanionInput {
@@ -94,6 +95,11 @@ export interface AnimalCompanionInput {
   readonly totalCharacterLevel: number;
   readonly hasBoonCompanion?: boolean;
   readonly companionInt?: number;
+  /** Optional explicit Nature/Hunter/Divine/Fiendish bond selections. */
+  readonly druidNatureBondChoice?: "animal_companion" | "domain";
+  readonly rangerHuntersBondChoice?: "animal_companion" | "companions";
+  readonly paladinBondChoice?: "mount" | "weapon";
+  readonly antipaladinBondChoice?: "mount" | "weapon";
 }
 
 export interface AnimalCompanionSpecialAbilities {
@@ -207,6 +213,17 @@ export function computeAnimalCompanionProfile(
     if (!canonical) {
       unrecognizedClasses.push(entry.classSlug);
       warnings.push(`unrecognized_companion_class:${entry.classSlug}`);
+      continue;
+    }
+
+    if (
+      entry.hasCompanionFeature === false
+      || (canonical === "druid" && input.druidNatureBondChoice === "domain")
+      || (canonical === "ranger" && input.rangerHuntersBondChoice === "companions")
+      || (canonical === "paladin" && input.paladinBondChoice === "weapon")
+      || (canonical === "antipaladin" && input.antipaladinBondChoice === "weapon")
+    ) {
+      warnings.push(`companion_bond_not_selected:${canonical}`);
       continue;
     }
 
@@ -390,12 +407,13 @@ const UNCONDITIONAL_FAMILIAR_CLASSES: ReadonlySet<string> = new Set([
   "adept",
 ]);
 
-/** Classes that only grant a familiar with a specific bloodline, arcana, or exploit. */
+/** Classes that only grant a familiar with a specific bloodline, arcana, exploit, or discovery. */
 const FEATURE_GATED_FAMILIAR_CLASSES: ReadonlySet<string> = new Set([
   "arcanist",
   "magus",
   "sorcerer",
   "bloodrager",
+  "alchemist",
 ]);
 
 const FAMILIAR_CLASSES: ReadonlySet<string> = new Set([
@@ -615,9 +633,17 @@ export interface FamiliarInput {
   readonly masterSkillRanksBySkill?: Readonly<Record<string, number>>;
   readonly familiarOwnSkillRanks?: number;
   readonly masterSkillRanks?: number;
-  /** Feature/bloodline/arcana/exploit names owned by the master (gates Sorcerer/Magus/Bloodrager/Arcanist). */
+  /** Feature/bloodline/arcana/exploit/discovery names owned by the master (gates Sorcerer/Magus/Bloodrager/Arcanist/Alchemist). */
   readonly grantedFeatureTokens?: readonly string[];
   readonly withinArmsReach?: boolean;
+  /** Animal Archive p. 18: Boon Companion adds +4 to effective familiar master level (capped at totalCharacterLevel). */
+  readonly hasBoonCompanion?: boolean;
+  /** Master total character level (used for Boon Companion cap and familiar effectiveHitDice per CRB p. 82). */
+  readonly totalCharacterLevel?: number;
+  /** Familiar's own racial Hit Dice (default 1; effectiveHitDice = max(baseFamiliarHd, masterTotalCharacterLevel)). */
+  readonly baseFamiliarHd?: number;
+  /** Wizard Arcane Bond choice (`"familiar"` vs `"bonded_object"` — Bonded Object Wizards do NOT grant familiar levels). */
+  readonly wizardArcaneBondChoice?: "familiar" | "bonded_object";
 }
 
 export interface FamiliarProfile {
@@ -626,6 +652,9 @@ export interface FamiliarProfile {
   readonly speciesName: string | null;
   readonly masterBonusLabel: string | null;
   readonly effectiveMasterLevel: number;
+  readonly boonCompanionBonus: number;
+  /** CRB p. 82: For effects related to HD, a familiar uses `max(baseFamiliarHd, masterCharacterLevel)`. */
+  readonly effectiveHitDice: number;
   readonly maxHp: number;
   readonly baseAttackBonus: number;
   readonly saves: {
@@ -657,21 +686,30 @@ function hasQualifyingFamiliarFeature(
   grantedTokens: readonly string[],
 ): boolean {
   if (entry.hasFamiliarFeature === true) return true;
+  if (entry.hasFamiliarFeature === false) return false;
   const normalized = grantedTokens
     .map((t) => toSnakeToken(t))
     .filter((t): t is string => t !== null);
+  // Strictly scope each feature-gated class to its OWN class-specific familiar feature
+  // so possessing a familiar from another class (e.g. Witch 1) NEVER leaks into
+  // Draconic Sorcerer 10 or base Arcanist 5!
   for (const tok of normalized) {
-    if (FAMILIAR_GRANTING_FEATURE_TOKENS.has(tok)) return true;
-    if (classSlug === "sorcerer" && (tok.includes("arcane_bloodline") || tok.includes("bloodline_familiar") || tok === "familiar")) {
+    if (
+      classSlug === "sorcerer"
+      && (tok === "arcane_bloodline" || tok === "bloodline_familiar" || tok === "sorcerer_familiar" || tok === "arcane_bond_familiar")
+    ) {
       return true;
     }
-    if (classSlug === "magus" && (tok.includes("familiar_arcana") || tok.includes("familiar"))) {
+    if (classSlug === "magus" && (tok === "familiar_arcana" || tok === "magus_familiar")) {
       return true;
     }
-    if (classSlug === "bloodrager" && (tok.includes("bloodline_familiar") || tok.includes("familiar"))) {
+    if (classSlug === "bloodrager" && (tok === "bloodline_familiar" || tok === "bloodrager_familiar")) {
       return true;
     }
-    if (classSlug === "arcanist" && (tok.includes("familiar_exploit") || tok.includes("familiar"))) {
+    if (classSlug === "arcanist" && (tok === "familiar_exploit" || tok === "arcanist_familiar")) {
+      return true;
+    }
+    if (classSlug === "alchemist" && (tok === "tumor_familiar" || tok === "alchemist_familiar")) {
       return true;
     }
   }
@@ -699,6 +737,15 @@ export function computeFamiliarProfile(input: FamiliarInput): FamiliarProfile {
   const baseSaves = input.baseFamiliarSaves ?? speciesStats?.baseSaves ?? { fort: 2, ref: 2, will: 0 };
   const masterBaseSaves = input.masterBaseSaves ?? input.masterSaves;
 
+  const normalizedGrantedTokens = grantedTokens
+    .map((t) => toSnakeToken(t))
+    .filter((t): t is string => t !== null);
+  const wizardChoseBondedObject =
+    input.wizardArcaneBondChoice === "bonded_object"
+    || normalizedGrantedTokens.includes("bonded_object")
+    || normalizedGrantedTokens.includes("arcane_bond_object");
+
+  let totalClassLevelSum = 0;
   let effLvl = 0;
   for (const entry of input.masterClassLevels) {
     const level = toFiniteInt(entry.level, 0);
@@ -706,6 +753,7 @@ export function computeFamiliarProfile(input: FamiliarInput): FamiliarProfile {
       if (level < 0) warnings.push(`negative_class_level:${entry.classSlug}:${level}`);
       continue;
     }
+    totalClassLevelSum += level;
     const canonical = normalizeFamiliarClass(entry.classSlug);
     if (!canonical) {
       unrecognizedClasses.push(entry.classSlug);
@@ -713,6 +761,10 @@ export function computeFamiliarProfile(input: FamiliarInput): FamiliarProfile {
       continue;
     }
     if (canonical === "adept" && level < 2) {
+      continue;
+    }
+    if (canonical === "wizard" && (entry.hasFamiliarFeature === false || (wizardChoseBondedObject && entry.hasFamiliarFeature !== true))) {
+      warnings.push("wizard_bonded_object_does_not_grant_familiar");
       continue;
     }
     if (FEATURE_GATED_FAMILIAR_CLASSES.has(canonical)) {
@@ -724,7 +776,23 @@ export function computeFamiliarProfile(input: FamiliarInput): FamiliarProfile {
     effLvl += level;
   }
 
-  effLvl = Math.min(20, effLvl);
+  const masterTotalCharLevel = Math.max(
+    totalClassLevelSum,
+    toFiniteInt(input.totalCharacterLevel ?? totalClassLevelSum, totalClassLevelSum),
+  );
+  let boonCompanionBonus = 0;
+  if (effLvl >= 1 && input.hasBoonCompanion) {
+    const capped = Math.min(20, masterTotalCharLevel, effLvl + 4);
+    boonCompanionBonus = Math.max(0, capped - effLvl);
+    effLvl = capped;
+  } else {
+    if (effLvl === 0 && input.hasBoonCompanion) {
+      warnings.push("boon_companion_requires_existing_familiar_feature");
+    }
+    effLvl = Math.min(20, effLvl);
+  }
+  const baseFamHd = Math.max(1, toFiniteInt(input.baseFamiliarHd ?? 1, 1));
+  const effectiveHitDice = effLvl >= 1 ? Math.max(baseFamHd, masterTotalCharLevel) : baseFamHd;
   const masterHp = Math.max(0, toFiniteInt(input.masterMaxHp, 0));
   const maxHp = Math.max(1, Math.floor(masterHp / 2));
 
@@ -748,6 +816,8 @@ export function computeFamiliarProfile(input: FamiliarInput): FamiliarProfile {
       speciesName: speciesStats?.name ?? null,
       masterBonusLabel: speciesStats?.masterBonusLabel ?? null,
       effectiveMasterLevel: 0,
+      boonCompanionBonus: 0,
+      effectiveHitDice,
       maxHp: 0,
       baseAttackBonus: baseBab,
       saves: {
@@ -799,6 +869,8 @@ export function computeFamiliarProfile(input: FamiliarInput): FamiliarProfile {
     speciesName: speciesStats?.name ?? null,
     masterBonusLabel: speciesStats?.masterBonusLabel ?? null,
     effectiveMasterLevel: effLvl,
+    boonCompanionBonus,
+    effectiveHitDice,
     maxHp,
     baseAttackBonus: Math.max(baseBab, toFiniteInt(input.masterBab, 0)),
     saves: {
@@ -952,14 +1024,21 @@ export function getEidolonHitDice(effectiveSummonerLevel: number): number {
   return clamped - Math.floor(clamped / 4);
 }
 
-/** APG Table 2-9 / Unchained Table 1-6 Armor Bonus (`+0` at L1..2, `+2` every 2 levels up to `+16` at L20). */
+/** Exact APG Table 2-9 / Unchained Table 1-6 Armor Bonus indexed by Summoner level 0..20. */
+const EIDOLON_ARMOR_BONUS_TABLE: readonly number[] = Object.freeze([
+  0, // 0
+  0, 0, 2, 2, 4, // 1..5
+  4, 6, 6, 6, 8, // 6..10
+  8, 10, 10, 12, 12, // 11..15
+  12, 14, 14, 16, 16, // 16..20
+]);
+
+/** APG Table 2-9 / Unchained Table 1-6 Armor Bonus (`+0` at L1..2, exact table up to `+16` at L20). */
 export function getEidolonArmorBonus(effectiveSummonerLevel: number): number {
   const lvl = toFiniteInt(effectiveSummonerLevel, 0);
-  if (lvl < 2) return 0;
+  if (lvl < 1) return 0;
   const clamped = Math.min(20, lvl);
-  // APG Table 2-9: L1:0, L2:0, L3:2, L4:2, L5:4, L6:4, L7:6, L8:6, L9:6, L10:8, L11:8, L12:10, L13:10, L14:12, L15:12, L16:12, L17:14, L18:14, L19:16, L20:16
-  const hd = getEidolonHitDice(clamped);
-  return Math.max(0, 2 * Math.floor((hd + 1) / 2) - (hd === 1 ? 2 : 0));
+  return EIDOLON_ARMOR_BONUS_TABLE[clamped] ?? 0;
 }
 
 /** APG Table 2-9 / Unchained Table 1-6 Str/Dex bonus (`+1` at L2, +1 every 2 levels up to +8 at L20). */
@@ -979,6 +1058,7 @@ export function deriveEidolonBaseStats(
   baseForm: EidolonBaseForm = "biped",
   hasLargeEvolution = false,
   hasHugeEvolution = false,
+  isUnchained = false,
 ): {
   readonly hitDice: number;
   readonly baseAttackBonus: number;
@@ -994,9 +1074,13 @@ export function deriveEidolonBaseStats(
   const base = EIDOLON_BASE_FORM_ABILITIES[baseForm] ?? EIDOLON_BASE_FORM_ABILITIES.biped;
   const goodSaves = EIDOLON_GOOD_SAVES_BY_FORM[baseForm] ?? EIDOLON_GOOD_SAVES_BY_FORM.biped;
 
-  const sizeStr = (hasLargeEvolution ? 8 : 0) + (hasHugeEvolution ? 8 : 0);
+  // PU p. 35: Unchained Eidolon Large/Huge evolutions grant half the Str/Con bonuses
+  // (+4/+8 Str, +2/+4 Con total) compared to APG Chained Eidolon (+8/+16 Str, +4/+8 Con).
+  const strStep = isUnchained ? 4 : 8;
+  const conStep = isUnchained ? 2 : 4;
+  const sizeStr = (hasLargeEvolution ? strStep : 0) + (hasHugeEvolution ? strStep : 0);
   const sizeDex = (hasLargeEvolution ? -2 : 0) + (hasHugeEvolution ? -2 : 0);
-  const sizeCon = (hasLargeEvolution ? 4 : 0) + (hasHugeEvolution ? 4 : 0);
+  const sizeCon = (hasLargeEvolution ? conStep : 0) + (hasHugeEvolution ? conStep : 0);
 
   const abilities: AbilityBlock = {
     str: base.str + strDexBonus + sizeStr,
@@ -1048,6 +1132,8 @@ export interface EidolonProfileInput {
   readonly targetHasProtectionFromEvil?: boolean;
   readonly beatSpellResistance?: boolean;
   readonly lifeLinkTransferHp?: number;
+  /** CRB p. 241 / APG p. 54: Eidolons wink out while inside an Antimagic Field. */
+  readonly inAntimagicField?: boolean;
 }
 
 export interface EidolonProfile {
@@ -1070,6 +1156,7 @@ export interface EidolonProfile {
   readonly averageMaxHp: number;
   readonly eidolonActive: boolean;
   readonly banishedBySummonerKo: boolean;
+  readonly suppressedByAntimagicField: boolean;
   readonly concurrencyLegal: boolean;
   readonly maxConcurrentSlaWhileEidolonActive: number;
   readonly sharedSlotConflicts: readonly string[];
@@ -1120,6 +1207,7 @@ export function evaluateEidolonProfile(input: EidolonProfileInput): EidolonProfi
       averageMaxHp: 0,
       eidolonActive: false,
       banishedBySummonerKo: false,
+      suppressedByAntimagicField: Boolean(input.inAntimagicField),
       concurrencyLegal: true,
       maxConcurrentSlaWhileEidolonActive: 0,
       sharedSlotConflicts: [],
@@ -1169,10 +1257,12 @@ export function evaluateEidolonProfile(input: EidolonProfileInput): EidolonProfi
   }
 
   // Summoner KO immediate banishment (APG p. 54 / multibody_power_engine.py:337-341)
+  // CRB p. 241: Antimagic Field suppresses summoned/called eidolon while inside area.
   const summonerHp = input.summonerCurrentHp !== undefined ? toFiniteInt(input.summonerCurrentHp, 1) : 1;
   const banishedBySummonerKo = Boolean(input.summonerUnconscious) || summonerHp <= 0;
+  const suppressedByAntimagicField = Boolean(input.inAntimagicField);
   const requestedActive = input.eidolonActive ?? true;
-  const eidolonActive = requestedActive && !banishedBySummonerKo;
+  const eidolonActive = requestedActive && !banishedBySummonerKo && !suppressedByAntimagicField;
   if (requestedActive && banishedBySummonerKo) {
     violations.push("eidolon_banished_by_summoner_ko");
   }
@@ -1205,7 +1295,7 @@ export function evaluateEidolonProfile(input: EidolonProfileInput): EidolonProfi
     }
   }
 
-  const derived = deriveEidolonBaseStats(effectiveEidolonLevel, baseForm, hasLarge, hasHuge);
+  const derived = deriveEidolonBaseStats(effectiveEidolonLevel, baseForm, hasLarge, hasHuge, isUnchained);
   const lifeLinkAvailable = summonerLevel >= 1 && !banishedBySummonerKo;
   const lifeLinkMaxSafeTransfer = Math.max(0, summonerHp - 1);
   if (input.lifeLinkTransferHp !== undefined) {
@@ -1237,6 +1327,7 @@ export function evaluateEidolonProfile(input: EidolonProfileInput): EidolonProfi
     averageMaxHp: derived.averageMaxHp,
     eidolonActive,
     banishedBySummonerKo,
+    suppressedByAntimagicField,
     concurrencyLegal,
     maxConcurrentSlaWhileEidolonActive,
     sharedSlotConflicts,
@@ -1281,8 +1372,12 @@ export interface SynthesistFusedInput {
   readonly eidolonAbilities: AbilityBlock;
   readonly summonerMaxHp: number;
   readonly eidolonMaxHp: number;
-  /** Optional Summoner base BAB and Eidolon BAB (UM p. 80: Synthesist uses Eidolon BAB while fused). */
+  /** Optional Summoner base BAB and Eidolon BAB (Paizo Synthesist FAQ: Eidolon BAB replaces ONLY Summoner class BAB, preserving multiclass BAB). */
   readonly summonerBab?: number;
+  /** Optional Summoner-only class BAB (when provided alongside `summonerBab`, non-Summoner BAB = `max(0, summonerBab - summonerClassBab)`). */
+  readonly summonerClassBab?: number;
+  /** Optional non-Summoner multiclass BAB (e.g., Fighter 5 -> `+5`), added directly on top of `eidolonBab`. */
+  readonly nonSummonerBab?: number;
   readonly eidolonBab?: number;
   /** Optional Summoner base saves (UM p. 80: fused uses Summoner base saves + Eidolon Con/Dex, PC Wis). */
   readonly summonerBaseSaves?: { readonly fort: number; readonly ref: number; readonly will: number };
@@ -1294,11 +1389,15 @@ export interface SynthesistFusedInput {
   readonly claimedMoveActionsPerRound?: number;
   readonly claimedSwiftActionsPerRound?: number;
   readonly healingAttemptKind?: "none" | "cure_spell" | "rejuvenate_eidolon" | "life_link";
+  /** CRB p. 241: Inside an Antimagic Field, the fused Eidolon winks out and physical stats revert to the Summoner. */
+  readonly inAntimagicField?: boolean;
 }
 
 export interface SynthesistFusedState {
   readonly legal: boolean;
   readonly violations: readonly string[];
+  readonly fusedActive: boolean;
+  readonly suppressedByAntimagicField: boolean;
   readonly fusedAbilities: AbilityBlock;
   readonly fusedBab: number | null;
   readonly fusedSaves: { readonly fort: number; readonly ref: number; readonly will: number } | null;
@@ -1329,18 +1428,29 @@ export function evaluateSynthesistFusedState(
   input: SynthesistFusedInput,
 ): SynthesistFusedState {
   const violations: string[] = [];
+  const suppressedByAntimagicField = Boolean(input.inAntimagicField);
+  const fusedActive = !suppressedByAntimagicField;
 
-  const fusedAbilities: AbilityBlock = {
-    str: toFiniteInt(input.eidolonAbilities.str, 10),
-    dex: toFiniteInt(input.eidolonAbilities.dex, 10),
-    con: toFiniteInt(input.eidolonAbilities.con, 10),
-    int: toFiniteInt(input.summonerAbilities.int, 10),
-    wis: toFiniteInt(input.summonerAbilities.wis, 10),
-    cha: toFiniteInt(input.summonerAbilities.cha, 10),
-  };
+  const fusedAbilities: AbilityBlock = fusedActive
+    ? {
+        str: toFiniteInt(input.eidolonAbilities.str, 10),
+        dex: toFiniteInt(input.eidolonAbilities.dex, 10),
+        con: toFiniteInt(input.eidolonAbilities.con, 10),
+        int: toFiniteInt(input.summonerAbilities.int, 10),
+        wis: toFiniteInt(input.summonerAbilities.wis, 10),
+        cha: toFiniteInt(input.summonerAbilities.cha, 10),
+      }
+    : {
+        str: toFiniteInt(input.summonerAbilities.str, 10),
+        dex: toFiniteInt(input.summonerAbilities.dex, 10),
+        con: toFiniteInt(input.summonerAbilities.con, 10),
+        int: toFiniteInt(input.summonerAbilities.int, 10),
+        wis: toFiniteInt(input.summonerAbilities.wis, 10),
+        cha: toFiniteInt(input.summonerAbilities.cha, 10),
+      };
 
   const permanentHpPool = Math.max(0, toFiniteInt(input.summonerMaxHp, 0));
-  const tempHpPool = Math.max(0, toFiniteInt(input.eidolonMaxHp, 0));
+  const tempHpPool = fusedActive ? Math.max(0, toFiniteInt(input.eidolonMaxHp, 0)) : 0;
 
   if (
     input.claimedPermanentHp !== undefined &&
@@ -1405,8 +1515,19 @@ export function evaluateSynthesistFusedState(
     tempHpHealingReason = null;
   }
 
-  // UM p. 80: While fused, Synthesist uses the Eidolon's BAB and recomputes Fort/Ref from Eidolon Con/Dex + PC base saves.
-  const fusedBab = input.eidolonBab !== undefined ? Math.max(0, toFiniteInt(input.eidolonBab, 0)) : null;
+  // Paizo Synthesist FAQ: While fused, Eidolon BAB replaces ONLY Summoner class BAB,
+  // preserving non-Summoner multiclass BAB (e.g. Synthesist 5 / Fighter 5 -> Eidolon 4 + Fighter 5 = 9).
+  const derivedNonSummonerBab =
+    input.nonSummonerBab !== undefined
+      ? Math.max(0, toFiniteInt(input.nonSummonerBab, 0))
+      : input.summonerBab !== undefined && input.summonerClassBab !== undefined
+        ? Math.max(0, toFiniteInt(input.summonerBab, 0) - toFiniteInt(input.summonerClassBab, 0))
+        : 0;
+  const fusedBab = !fusedActive
+    ? (input.summonerBab !== undefined ? Math.max(0, toFiniteInt(input.summonerBab, 0)) : null)
+    : input.eidolonBab !== undefined
+      ? Math.max(0, toFiniteInt(input.eidolonBab, 0)) + derivedNonSummonerBab
+      : null;
   const fusedSaves = input.summonerBaseSaves
     ? {
         fort: toFiniteInt(input.summonerBaseSaves.fort, 0) + Math.floor((fusedAbilities.con - 10) / 2),
@@ -1418,6 +1539,8 @@ export function evaluateSynthesistFusedState(
   return {
     legal: violations.length === 0,
     violations,
+    fusedActive,
+    suppressedByAntimagicField,
     fusedAbilities,
     fusedBab,
     fusedSaves,
@@ -1580,6 +1703,238 @@ export function evaluateLeadership(input: LeadershipInput): LeadershipEvaluation
     rawScore,
     maxCohortLevel,
     maxFollowersByLevel,
+    original_book_verified: false,
+  };
+}
+
+/* -------------------------------------------------------------------------- */
+/*  5. Spiritualist Phantom (OA pp. 72-76)                                    */
+/* -------------------------------------------------------------------------- */
+
+export type PhantomManifestationMode = "harbored" | "ectoplasmic" | "incorporeal";
+
+export type PhantomEmotionalFocus =
+  | "anger"
+  | "dedication"
+  | "despair"
+  | "fear"
+  | "hatred"
+  | "jealousy"
+  | "zeal"
+  | string;
+
+export interface SpiritualistPhantomInput {
+  readonly spiritualistLevel: number;
+  readonly manifestation: PhantomManifestationMode;
+  readonly emotionalFocus?: PhantomEmotionalFocus;
+  readonly baseAbilities?: Partial<AbilityBlock>;
+  readonly inAntimagicField?: boolean;
+  readonly spiritualistUnconscious?: boolean;
+  readonly distanceFeetFromSpiritualist?: number;
+}
+
+export interface SpiritualistPhantomProfile {
+  readonly hasPhantom: boolean;
+  readonly spiritualistLevel: number;
+  readonly manifestation: PhantomManifestationMode;
+  readonly activeManifestation: boolean;
+  readonly suppressedByAntimagicField: boolean;
+  readonly hitDice: number;
+  readonly baseAttackBonus: number;
+  readonly baseSaves: { readonly fort: number; readonly ref: number; readonly will: number };
+  readonly naturalArmorBonus: number;
+  readonly deflectionAcBonus: number;
+  readonly strDexBonus: number;
+  readonly slamDamageDie: string;
+  readonly drSlashing: number;
+  readonly isIncorporeal: boolean;
+  readonly sharedConsciousnessActive: boolean;
+  readonly sharedConsciousnessWillBonus: number;
+  readonly ethericTetherMaxRangeFeet: number;
+  readonly withinEthericTether: boolean;
+  readonly original_book_verified: false;
+}
+
+/** Exact OA Table 1-13 Phantom Hit Dice indexed by Spiritualist level 0..20. */
+const PHANTOM_HD_TABLE: readonly number[] = Object.freeze([
+  0,
+  2, 2, 3, 3, 4,
+  5, 5, 6, 6, 7,
+  8, 8, 9, 9, 10,
+  11, 11, 12, 12, 15,
+]);
+
+/**
+ * Evaluates a Spiritualist's Phantom (OA pp. 72-76):
+ * - Ectoplasmic form: corporeal, natural armor bonus, slam attacks, DR 5/slashing at L5 (DR 10/slashing at L15).
+ * - Incorporeal form: incorporeal subtype, deflection AC = max(1, chaMod), no corporeal natural armor.
+ * - Harbored in Spiritualist's consciousness: grants Shared Consciousness (`+4` Will vs mind-affecting).
+ * - Antimagic Field suppresses a manifested Phantom (returning it to consciousness / winking out).
+ */
+export function evaluateSpiritualistPhantom(
+  input: SpiritualistPhantomInput,
+): SpiritualistPhantomProfile {
+  const lvl = Math.max(0, Math.min(20, toFiniteInt(input.spiritualistLevel, 0)));
+  const suppressedByAntimagicField = Boolean(input.inAntimagicField);
+  if (lvl < 1) {
+    return {
+      hasPhantom: false,
+      spiritualistLevel: 0,
+      manifestation: input.manifestation,
+      activeManifestation: false,
+      suppressedByAntimagicField,
+      hitDice: 0,
+      baseAttackBonus: 0,
+      baseSaves: { fort: 0, ref: 0, will: 0 },
+      naturalArmorBonus: 0,
+      deflectionAcBonus: 0,
+      strDexBonus: 0,
+      slamDamageDie: "1d6",
+      drSlashing: 0,
+      isIncorporeal: false,
+      sharedConsciousnessActive: false,
+      sharedConsciousnessWillBonus: 0,
+      ethericTetherMaxRangeFeet: 0,
+      withinEthericTether: true,
+      original_book_verified: false,
+    };
+  }
+
+  const hd = PHANTOM_HD_TABLE[lvl] ?? Math.max(2, Math.floor((lvl * 3) / 4) + 1);
+  const bab = Math.floor((hd * 3) / 4);
+  const goodSave = 2 + Math.floor(hd / 2);
+  const poorSave = Math.floor(hd / 3);
+  const strDexBonus = Math.floor(lvl / 2) > 0 ? Math.min(8, Math.floor((lvl + 1) / 3)) : 0;
+  const armorBonus = lvl >= 2 ? 2 * Math.floor(lvl / 2) : 0;
+  const chaScore = toFiniteInt(input.baseAbilities?.cha ?? 14, 14);
+  const chaMod = Math.floor((chaScore - 10) / 2);
+
+  const ethericTetherMaxRangeFeet = 50 + 10 * lvl;
+  const dist = Math.max(0, toFiniteInt(input.distanceFeetFromSpiritualist ?? 0, 0));
+  const withinEthericTether = dist <= ethericTetherMaxRangeFeet;
+
+  const isHarbored =
+    input.manifestation === "harbored"
+    || suppressedByAntimagicField
+    || Boolean(input.spiritualistUnconscious);
+  const activeManifestation = !isHarbored && withinEthericTether;
+  const isIncorporeal = activeManifestation && input.manifestation === "incorporeal";
+  const isEctoplasmic = activeManifestation && input.manifestation === "ectoplasmic";
+
+  const slamDamageDie =
+    lvl >= 19 ? "2d8"
+      : lvl >= 15 ? "2d6"
+        : lvl >= 11 ? "1d10"
+          : lvl >= 7 ? "1d8"
+            : "1d6";
+  const drSlashing = isEctoplasmic ? (lvl >= 15 ? 10 : lvl >= 5 ? 5 : 0) : 0;
+
+  // Shared Consciousness (OA p. 73): active while harbored inside the Spiritualist's mind (+4 Will vs mind-affecting)
+  const sharedConsciousnessActive = input.manifestation === "harbored" && !suppressedByAntimagicField;
+  const sharedConsciousnessWillBonus = sharedConsciousnessActive ? 4 : 0;
+
+  return {
+    hasPhantom: true,
+    spiritualistLevel: lvl,
+    manifestation: input.manifestation,
+    activeManifestation,
+    suppressedByAntimagicField,
+    hitDice: hd,
+    baseAttackBonus: bab,
+    baseSaves: {
+      fort: goodSave,
+      ref: poorSave,
+      will: goodSave,
+    },
+    naturalArmorBonus: isEctoplasmic ? armorBonus : 0,
+    deflectionAcBonus: isIncorporeal ? Math.max(1, chaMod) : 0,
+    strDexBonus,
+    slamDamageDie,
+    drSlashing,
+    isIncorporeal,
+    sharedConsciousnessActive,
+    sharedConsciousnessWillBonus,
+    ethericTetherMaxRangeFeet,
+    withinEthericTether,
+    original_book_verified: false,
+  };
+}
+
+/* -------------------------------------------------------------------------- */
+/*  6. Shadowdancer Shadow Companion (CRB p. 385)                             */
+/* -------------------------------------------------------------------------- */
+
+export interface ShadowCompanionInput {
+  readonly shadowdancerLevel: number;
+  readonly masterMaxHp: number;
+  readonly masterBab: number;
+  readonly masterBaseSaves: {
+    readonly fort: number;
+    readonly ref: number;
+    readonly will: number;
+  };
+  readonly masterAlignment?: string;
+  readonly masterSkillRanksBySkill?: Readonly<Record<string, number>>;
+  readonly inAntimagicField?: boolean;
+}
+
+export interface ShadowCompanionProfile {
+  readonly hasShadowCompanion: boolean;
+  readonly active: boolean;
+  readonly suppressedByAntimagicField: boolean;
+  readonly maxHp: number;
+  readonly baseAttackBonus: number;
+  readonly saves: { readonly fort: number; readonly ref: number; readonly will: number };
+  readonly isUndead: true;
+  readonly isIncorporeal: true;
+  readonly canCreateSpawn: false;
+  readonly strengthDamageDie: "1d6";
+  readonly alignment: string;
+  readonly effectiveSkillRanksBySkill: Readonly<Record<string, number>>;
+  readonly original_book_verified: false;
+}
+
+/**
+ * Evaluates a Shadowdancer's Shadow Companion (CRB p. 385, unlocked at Shadowdancer L3+):
+ * - Incorporeal Undead with 1d6 Str damage touch attack, cannot create spawn.
+ * - Uses Shadowdancer's alignment, BAB, base saves, and `floor(masterMaxHp / 2)` HP.
+ * - Suppressed inside an Antimagic Field (`Su` summoned shadow companion).
+ */
+export function evaluateShadowCompanion(
+  input: ShadowCompanionInput,
+): ShadowCompanionProfile {
+  const sdLvl = Math.max(0, toFiniteInt(input.shadowdancerLevel, 0));
+  const suppressedByAntimagicField = Boolean(input.inAntimagicField);
+  const hasShadowCompanion = sdLvl >= 3;
+  const masterHp = Math.max(0, toFiniteInt(input.masterMaxHp, 0));
+  const maxHp = hasShadowCompanion ? Math.max(1, Math.floor(masterHp / 2)) : 0;
+
+  const baseOwnSkills: Record<string, number> = { fly: 3, per: 3, ste: 3 };
+  const effectiveSkillRanksBySkill: Record<string, number> = { ...baseOwnSkills };
+  for (const [k, v] of Object.entries(input.masterSkillRanksBySkill ?? {})) {
+    const val = Math.max(0, toFiniteInt(v, 0));
+    effectiveSkillRanksBySkill[k] = Math.max(effectiveSkillRanksBySkill[k] ?? 0, val);
+  }
+
+  return {
+    hasShadowCompanion,
+    active: hasShadowCompanion && !suppressedByAntimagicField,
+    suppressedByAntimagicField,
+    maxHp,
+    baseAttackBonus: hasShadowCompanion ? Math.max(0, toFiniteInt(input.masterBab, 0)) : 0,
+    saves: hasShadowCompanion
+      ? {
+          fort: toFiniteInt(input.masterBaseSaves.fort, 0),
+          ref: toFiniteInt(input.masterBaseSaves.ref, 0),
+          will: toFiniteInt(input.masterBaseSaves.will, 0),
+        }
+      : { fort: 0, ref: 0, will: 0 },
+    isUndead: true,
+    isIncorporeal: true,
+    canCreateSpawn: false,
+    strengthDamageDie: "1d6",
+    alignment: input.masterAlignment ?? "N",
+    effectiveSkillRanksBySkill,
     original_book_verified: false,
   };
 }

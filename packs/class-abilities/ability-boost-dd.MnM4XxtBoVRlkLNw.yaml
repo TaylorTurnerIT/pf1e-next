@@ -1,0 +1,25 @@
+_id: MnM4XxtBoVRlkLNw
+_key: '!items!MnM4XxtBoVRlkLNw'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/skills/red_09.jpg
+name: Ability Boost (DD)
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Dragon Disciple
+  description:
+    value: >-
+      <p>As a dragon disciple gains levels in this prestige class, his
+      ability scores increase: +2 Strength at 2nd level, an additional +2
+      Strength at 4th level (+4 total), +2 Constitution at 6th level, and
+      +2 Intelligence at 8th level. These increases stack and are gained
+      as if through level advancement.</p>
+  sources:
+    - id: PZO1110
+      pages: 380
+  subType: classFeat
+  tag: abilityBoostDd
+type: feat

@@ -1880,7 +1880,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     expect(applyObj.instances[1]?.energyResistAbsorbed).toBe(0);
   });
 
-  it("achieves 100% engine-to-Apply parity on Energy Resistance before Energy Vulnerability", () => {
+  it("achieves 100% engine-to-Apply parity on Energy Vulnerability (+50%) strictly before Energy Resistance (Bestiary p. 305)", () => {
     const engErVuln = resolveEngineDamageDefenses(
       { parts: [{ amount: 20, damageType: "fire" }] },
       { energyResistance: [{ energyType: "fire", value: 10 }], energyVulnerability: ["fire"] },
@@ -1889,10 +1889,11 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       { dr: [], energyResistance: new Map([["fire", 10]]), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(["fire"]), hardness: 0 },
       [{ amount: 20, damageType: "fire" }],
     );
-    expect(engErVuln.finalHpDamage).toBe(15);
+    // Bestiary p. 305 / Paizo FAQ: floor(20 * 1.5) - 10 = 20
+    expect(engErVuln.finalHpDamage).toBe(20);
     expect(applyErVuln.totalDamage).toBe(engErVuln.finalHpDamage);
     expect(applyErVuln.instances[0]?.energyResistAbsorbed).toBe(10);
-    expect(applyErVuln.instances[0]?.vulnerabilityBonus).toBe(5);
+    expect(applyErVuln.instances[0]?.vulnerabilityBonus).toBe(10);
   });
 
   it("blocks +4 weapon with mixed isActualAdamantine false and undefined parts from bypassing Hardness 10", () => {

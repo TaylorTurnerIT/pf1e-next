@@ -129,6 +129,14 @@ export interface RegenerationTickInput {
   readonly suppressedBy: readonly string[];
   readonly incomingDamageParts?: readonly RegenerationDamagePart[];
   readonly suppressedRoundsRemaining?: number;
+  /** Optional current nonlethal damage (CRB p. 191, Bestiary p. 303: regeneration heals equal nonlethal). */
+  readonly nonlethal?: number;
+  /** Optional Kineticist Burn points (`burnPoints * characterLevel` nonlethal is unhealable until 8h rest, OA p. 10). */
+  readonly burnPoints?: number;
+  /** Character level used with `burnPoints` to derive unhealable Burn nonlethal floor. */
+  readonly characterLevel?: number;
+  /** Explicit unhealable nonlethal floor (e.g. Kineticist Burn). */
+  readonly burnNonlethalFloor?: number;
   /**
    * When `true` (used by turn-start clock ticks such as `evaluateTurnStartUmrTicks`), newly
    * triggered suppression is consumed on THIS turn's tick so `suppressedRoundsAfter` is `0`
@@ -144,10 +152,28 @@ export interface RegenerationTickResult {
   readonly triggeredBy: readonly string[];
   readonly amountHealed: number;
   readonly hpAfter: number;
+  readonly nonlethalHealed: number;
+  readonly nonlethalAfter: number;
+  readonly burnNonlethalFloor: number;
+  /** Regeneration is an Extraordinary (Ex) ability — NEVER clears bleed (Bestiary p. 303, CRB p. 565). */
+  readonly mundaneHealing: true;
+  readonly clearsBleed: false;
   readonly canDieFromHpDamage: boolean;
   readonly isDead: boolean;
   readonly isUnconscious: boolean;
   readonly original_book_verified: false;
+}
+
+function resolveBurnNonlethalFloor(input: {
+  readonly burnPoints?: number;
+  readonly characterLevel?: number;
+  readonly burnNonlethalFloor?: number;
+}): number {
+  const explicit = finiteInt(input.burnNonlethalFloor, 0, 0);
+  const computed = input.burnPoints !== undefined && Number.isFinite(input.burnPoints) && input.burnPoints > 0
+    ? finiteInt(input.burnPoints, 0, 0) * Math.max(1, finiteInt(input.characterLevel, 1, 1))
+    : 0;
+  return Math.max(explicit, computed);
 }
 
 /**
@@ -155,7 +181,9 @@ export interface RegenerationTickResult {
  *
  * - Normalizes `suppressedBy` and incoming damage/trait tags with `normalizeDamageTrait`.
  * - Only hits dealing `> 0` damage suppress regeneration for 1 round.
- * - While active (`!suppressed`), creature heals up to `maxHp` and cannot die from HP damage.
+ * - While active (`!suppressed`), creature heals lethal HP up to `maxHp` AND equal nonlethal
+ *   damage (strictly respecting any unhealable Kineticist Burn floor, OA p. 10), cannot die
+ *   from HP damage, and flags `mundaneHealing: true` (`Ex`) so bleed is never cleared.
  * - While suppressed, heals `0` and dies when `currentHp <= -conScore`.
  */
 export function evaluateRegenerationTick(
@@ -165,6 +193,8 @@ export function evaluateRegenerationTick(
   const maxHp = finiteInt(input.maxHp, 0, 0);
   const conScore = finiteInt(input.conScore, 10, 0);
   const regenAmount = finiteInt(input.regenerationAmount, 0, 0);
+  const currentNonlethal = finiteInt(input.nonlethal, 0, 0);
+  const burnNonlethalFloor = resolveBurnNonlethalFloor(input);
   const priorSuppressedRounds = finiteInt(input.suppressedRoundsRemaining, 0, 0);
 
   const suppressSet = new Set<string>();
@@ -217,6 +247,11 @@ export function evaluateRegenerationTick(
       triggeredBy: Object.freeze(triggeredBy),
       amountHealed: 0,
       hpAfter: currentHp,
+      nonlethalHealed: 0,
+      nonlethalAfter: currentNonlethal,
+      burnNonlethalFloor,
+      mundaneHealing: true,
+      clearsBleed: false,
       canDieFromHpDamage: true,
       isDead: currentHp <= -conScore,
       isUnconscious: currentHp < 0,
@@ -226,6 +261,10 @@ export function evaluateRegenerationTick(
 
   const amountHealed = Math.min(regenAmount, Math.max(0, maxHp - currentHp));
   const hpAfter = currentHp + amountHealed;
+  const effectiveFloor = Math.min(currentNonlethal, burnNonlethalFloor);
+  const healableNonlethal = Math.max(0, currentNonlethal - effectiveFloor);
+  const nonlethalHealed = Math.min(regenAmount, healableNonlethal);
+  const nonlethalAfter = currentNonlethal - nonlethalHealed;
 
   return Object.freeze({
     suppressed: false,
@@ -233,6 +272,11 @@ export function evaluateRegenerationTick(
     triggeredBy: Object.freeze([]),
     amountHealed,
     hpAfter,
+    nonlethalHealed,
+    nonlethalAfter,
+    burnNonlethalFloor,
+    mundaneHealing: true,
+    clearsBleed: false,
     canDieFromHpDamage: false,
     isDead: false,
     isUnconscious: hpAfter < 0,
@@ -248,6 +292,12 @@ export interface FastHealingTickInput {
   readonly isDead?: boolean;
   /** Optional current nonlethal damage (CRB p. 191: fast healing also heals equal nonlethal even at full HP). */
   readonly nonlethal?: number;
+  /** Optional Kineticist Burn points (`burnPoints * characterLevel` nonlethal is unhealable until 8h rest, OA p. 10). */
+  readonly burnPoints?: number;
+  /** Character level used with `burnPoints` to derive unhealable Burn nonlethal floor. */
+  readonly characterLevel?: number;
+  /** Explicit unhealable nonlethal floor (e.g. Kineticist Burn). */
+  readonly burnNonlethalFloor?: number;
 }
 
 export interface FastHealingTickResult {
@@ -255,6 +305,10 @@ export interface FastHealingTickResult {
   readonly hpAfter: number;
   readonly nonlethalHealed: number;
   readonly nonlethalAfter: number;
+  readonly burnNonlethalFloor: number;
+  /** Fast Healing is an Extraordinary (Ex) ability — NEVER clears bleed (Bestiary p. 300, CRB p. 565). */
+  readonly mundaneHealing: true;
+  readonly clearsBleed: false;
   readonly isDead: boolean;
   readonly stoppedBecauseDead: boolean;
   readonly original_book_verified: false;
@@ -265,7 +319,9 @@ export interface FastHealingTickResult {
  *
  * Fast healing stops immediately when dead (`isDead || currentHp <= -conScore`)
  * and never resurrects a dead creature. While alive, heals lethal HP up to `maxHp`
- * AND removes an equal amount of nonlethal damage (even when `currentHp === maxHp`).
+ * AND removes an equal amount of nonlethal damage (even when `currentHp === maxHp`,
+ * strictly respecting any unhealable Kineticist Burn floor, OA p. 10), and flags
+ * `mundaneHealing: true` (`Ex`) so bleed is never cleared.
  */
 export function evaluateFastHealingTick(
   input: FastHealingTickInput,
@@ -275,6 +331,7 @@ export function evaluateFastHealingTick(
   const conScore = finiteInt(input.conScore, 10, 0);
   const fastHealingAmount = finiteInt(input.fastHealingAmount, 0, 0);
   const currentNonlethal = finiteInt(input.nonlethal, 0, 0);
+  const burnNonlethalFloor = resolveBurnNonlethalFloor(input);
   const isDead = Boolean(input.isDead) || currentHp <= -conScore;
 
   if (isDead) {
@@ -283,6 +340,9 @@ export function evaluateFastHealingTick(
       hpAfter: currentHp,
       nonlethalHealed: 0,
       nonlethalAfter: currentNonlethal,
+      burnNonlethalFloor,
+      mundaneHealing: true,
+      clearsBleed: false,
       isDead: true,
       stoppedBecauseDead: true,
       original_book_verified: UMR_ORIGINAL_BOOK_VERIFIED,
@@ -291,7 +351,9 @@ export function evaluateFastHealingTick(
 
   const amountHealed = Math.min(fastHealingAmount, Math.max(0, maxHp - currentHp));
   const hpAfter = currentHp + amountHealed;
-  const nonlethalHealed = Math.min(fastHealingAmount, currentNonlethal);
+  const effectiveFloor = Math.min(currentNonlethal, burnNonlethalFloor);
+  const healableNonlethal = Math.max(0, currentNonlethal - effectiveFloor);
+  const nonlethalHealed = Math.min(fastHealingAmount, healableNonlethal);
   const nonlethalAfter = currentNonlethal - nonlethalHealed;
 
   return Object.freeze({
@@ -299,6 +361,9 @@ export function evaluateFastHealingTick(
     hpAfter,
     nonlethalHealed,
     nonlethalAfter,
+    burnNonlethalFloor,
+    mundaneHealing: true,
+    clearsBleed: false,
     isDead: false,
     stoppedBecauseDead: false,
     original_book_verified: UMR_ORIGINAL_BOOK_VERIFIED,
@@ -655,8 +720,8 @@ export function evaluateSpecialSensesDetection(
     pinpointedBy.push("blindsight");
   }
 
-  // 2. Lifesense: pinpoints LIVING non-dead creatures ONLY and negates visual darkness/invisibility.
-  if (lifesenseFt > 0 && distanceFt <= lifesenseFt && isLivingTarget) {
+  // 2. Lifesense: pinpoints LIVING non-dead creatures ONLY and negates visual darkness/invisibility (requires Line of Effect, Bestiary p. 301).
+  if (lifesenseFt > 0 && distanceFt <= lifesenseFt && isLivingTarget && hasLineOfEffect) {
     detected = true;
     pinpointed = true;
     visualConcealmentNegated = true;
@@ -691,12 +756,14 @@ export function evaluateSpecialSensesDetection(
   }
 
   // 6. Visual senses (disabled when observer is blinded or lacks Line of Effect).
+  // CRB p. 363: True Seeing pierces both normal and magical darkness (Deeper Darkness) within range,
+  // but does NOT pierce non-magical concealment such as fog or smoke.
   const inTrueSeeingRange = trueSeeingFt > 0 && distanceFt <= trueSeeingFt;
   const invisibilityPierced = !isInvisible || seeInvisibility || inTrueSeeingRange;
   const inDarkvisionRange = darkvisionFt > 0 && distanceFt <= darkvisionFt;
   const darknessPierced = !inMagicalDarkness
     ? (!inMundaneDarkness || seeInDarkness || inDarkvisionRange || inTrueSeeingRange)
-    : seeInDarkness;
+    : (seeInDarkness || inTrueSeeingRange);
   const dimLightPierced = !inDimLight || seeInDarkness || lowLightVision || inDarkvisionRange || inTrueSeeingRange;
   const smokePierced = !inSmoke || smokeVision || fogVision;
   const fogPierced = !inFog || fogVision || smokeVision;
@@ -715,21 +782,22 @@ export function evaluateSpecialSensesDetection(
       sensesTriggered.push("smoke-vision");
       pinpointedBy.push("smoke-vision");
     }
-    if (inMagicalDarkness && seeInDarkness) {
-      sensesTriggered.push("see-in-darkness");
-      pinpointedBy.push("see-in-darkness");
+    if (inMagicalDarkness && (seeInDarkness || inTrueSeeingRange)) {
+      const label = seeInDarkness ? "see-in-darkness" : "true-seeing";
+      if (!sensesTriggered.includes(label)) sensesTriggered.push(label);
+      if (!pinpointedBy.includes(label)) pinpointedBy.push(label);
     } else if (inMundaneDarkness) {
-      const label = seeInDarkness ? "see-in-darkness" : "darkvision";
-      sensesTriggered.push(label);
-      pinpointedBy.push(label);
+      const label = seeInDarkness ? "see-in-darkness" : (inDarkvisionRange ? "darkvision" : "true-seeing");
+      if (!sensesTriggered.includes(label)) sensesTriggered.push(label);
+      if (!pinpointedBy.includes(label)) pinpointedBy.push(label);
     } else if (inDimLight && dimLightPierced) {
       const label = seeInDarkness
         ? "see-in-darkness"
         : lowLightVision
           ? "low-light-vision"
-          : "darkvision";
-      sensesTriggered.push(label);
-      pinpointedBy.push(label);
+          : (inDarkvisionRange ? "darkvision" : "true-seeing");
+      if (!sensesTriggered.includes(label)) sensesTriggered.push(label);
+      if (!pinpointedBy.includes(label)) pinpointedBy.push(label);
     } else if (sensesTriggered.length === 0) {
       sensesTriggered.push("normal-vision");
       pinpointedBy.push("normal-vision");

@@ -1,0 +1,24 @@
+_id: dS7M0CmG9odBM5ZD
+_key: '!items!dS7M0CmG9odBM5ZD'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/feats/step-up.jpg
+name: Mobile Defense
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Stalwart Defender
+  description:
+    value: >-
+      <p>At 8th level, a stalwart defender can adjust his position while
+      maintaining a defensive stance. While in a defensive stance, he can
+      take one 5-foot step each round without losing the benefits of the
+      stance.</p>
+  sources:
+    - id: PZO1115
+      pages: 278
+  subType: classFeat
+  tag: mobileDefense
+type: feat

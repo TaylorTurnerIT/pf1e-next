@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "original_book_verified": false,
-  "durationMs": 14910,
-  "packsDir": "/Users/taylor/.t3/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32/antigravity-acp/worktrees/a00bba3b-d9f6-4457-af07-768636bc8f19/swarm-w14-fix-packs-compilers-6aeab3ff-pf1e-next/packs/next-overrides",
+  "durationMs": 16099,
+  "packsDir": "/Users/taylor/Projects/pf1e-next/packs/next-overrides",
   "totalPacksLoaded": 15,
   "packsLoaded": [
     "compiled_feats_prereqs.json",
@@ -54,8 +54,8 @@
     },
     {
       "filename": "compiled_class_abilities.json",
-      "mountedEntries": 2452,
-      "totalRules": 3196,
+      "mountedEntries": 2511,
+      "totalRules": 3301,
       "metadataRecords": 0
     },
     {
@@ -114,34 +114,34 @@
     }
   ],
   "counts": {
-    "manifestTotalValidatedRuleElements": 18913,
+    "manifestTotalValidatedRuleElements": 19018,
     "manifestInvalidRuleElements": 0,
     "manifestDanglingLegacyPf1Uuids": 0,
-    "loadedRuleElements": 18913,
+    "loadedRuleElements": 19018,
     "nestedRulesAudited": 2659,
-    "mountedEntries": 13821,
+    "mountedEntries": 13880,
     "metadataOnlyRecords": 6237,
     "ruleKeyCounts": {
-      "ActionTrigger": 47,
+      "ActionTrigger": 50,
       "ArchetypeReplace": 183,
-      "Aura": 127,
-      "ChoiceSet": 104,
-      "CriticalSpec": 32,
-      "DamageDice": 162,
-      "FlatModifier": 6550,
-      "GrantItem": 681,
+      "Aura": 131,
+      "ChoiceSet": 114,
+      "CriticalSpec": 33,
+      "DamageDice": 167,
+      "FlatModifier": 6590,
+      "GrantItem": 683,
       "MetamagicModifier": 109,
       "PolymorphForm": 124,
-      "ResistanceDR": 861,
-      "RollOption": 7274,
+      "ResistanceDR": 862,
+      "RollOption": 7313,
       "SpellEffectLink": 2589,
       "StatReplacement": 70
     },
-    "totalPipelineRuns": 89639
+    "totalPipelineRuns": 90072
   },
   "law1FormulaAndRuntime": {
-    "entriesChecked": 13821,
-    "formulaStringsChecked": 443,
+    "entriesChecked": 13880,
+    "formulaStringsChecked": 457,
     "abilityScoresTested": [
       8,
       10,
@@ -171,25 +171,25 @@
     "findings": []
   },
   "law2SelectorsAndNoOps": {
-    "flatModifierSelectorInstances": 7939,
-    "uniqueFlatModifierSelectors": 150,
+    "flatModifierSelectorInstances": 7992,
+    "uniqueFlatModifierSelectors": 151,
     "selectorClassificationCounts": {
       "PIPELINE_STAGE4_CONSUMED": 109,
-      "DOWNSTREAM_RESOLVER_CONSUMED": 10,
+      "DOWNSTREAM_RESOLVER_CONSUMED": 11,
       "UNREGISTERED_OR_DEAD_SELECTOR": 31
     },
     "selectorInstanceClassificationCounts": {
-      "PIPELINE_STAGE4_CONSUMED": 7781,
-      "DOWNSTREAM_RESOLVER_CONSUMED": 86,
-      "UNREGISTERED_OR_DEAD_SELECTOR": 72
+      "PIPELINE_STAGE4_CONSUMED": 7829,
+      "DOWNSTREAM_RESOLVER_CONSUMED": 87,
+      "UNREGISTERED_OR_DEAD_SELECTOR": 76
     },
-    "otherRuleSelectorsChecked": 264,
+    "otherRuleSelectorsChecked": 270,
     "otherDeadSelectors": 0,
     "entryActivationCounts": {
-      "PRODUCED_MECHANICAL_DELTA": 5482,
-      "METADATA_ROLL_OPTION_ONLY": 5922,
+      "PRODUCED_MECHANICAL_DELTA": 5499,
+      "METADATA_ROLL_OPTION_ONLY": 5954,
       "SILENT_NOOP_WHEN_ACTIVE": 1,
-      "EXPECTED_CONTEXTUAL_GATED": 1841,
+      "EXPECTED_CONTEXTUAL_GATED": 1851,
       "NON_PIPELINE_METADATA_RULE": 575
     },
     "deadSelectorsTop25": [
@@ -232,6 +232,16 @@
         "ruleKey": "FlatModifier",
         "selector": "natural-damage",
         "detail": "5 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
+      },
+      {
+        "law": 2,
+        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
+        "pack": "compiled_class_abilities.json",
+        "entryId": "5JFfSqLMCpbRmERa",
+        "name": "Armor Training",
+        "ruleKey": "FlatModifier",
+        "selector": "armor-check-penalty:armor",
+        "detail": "4 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
       },
       {
         "law": 2,
@@ -290,8 +300,28 @@
         "entryId": "5JFfSqLMCpbRmERa",
         "name": "Armor Training",
         "ruleKey": "FlatModifier",
-        "selector": "armor-check-penalty:armor",
-        "detail": "3 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
+        "selector": "armor-max-dex:armor",
+        "detail": "2 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
+      },
+      {
+        "law": 2,
+        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
+        "pack": "compiled_class_abilities.json",
+        "entryId": "BNP9ZzsT0hEy2V31",
+        "name": "Smiting",
+        "ruleKey": "FlatModifier",
+        "selector": "attack-bypass-dr-magic",
+        "detail": "2 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
+      },
+      {
+        "law": 2,
+        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
+        "pack": "compiled_class_abilities.json",
+        "entryId": "JKJoHy5NveXGaZqv",
+        "name": "Flurry of Blows",
+        "ruleKey": "FlatModifier",
+        "selector": "full-attack-extra-attacks",
+        "detail": "2 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
       },
       {
         "law": 2,
@@ -357,16 +387,6 @@
         "law": 2,
         "category": "UNREGISTERED_OR_DEAD_SELECTOR",
         "pack": "compiled_class_abilities.json",
-        "entryId": "5JFfSqLMCpbRmERa",
-        "name": "Armor Training",
-        "ruleKey": "FlatModifier",
-        "selector": "armor-max-dex:armor",
-        "detail": "1 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
-        "law": 2,
-        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "pack": "compiled_class_abilities.json",
         "entryId": "BNP9ZzsT0hEy2V31",
         "name": "Smiting",
         "ruleKey": "FlatModifier",
@@ -387,16 +407,6 @@
         "law": 2,
         "category": "UNREGISTERED_OR_DEAD_SELECTOR",
         "pack": "compiled_class_abilities.json",
-        "entryId": "BNP9ZzsT0hEy2V31",
-        "name": "Smiting",
-        "ruleKey": "FlatModifier",
-        "selector": "attack-bypass-dr-magic",
-        "detail": "1 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
-        "law": 2,
-        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "pack": "compiled_class_abilities.json",
         "entryId": "HhyKCR44xtxPvTgl",
         "name": "Hammerblow",
         "ruleKey": "FlatModifier",
@@ -411,16 +421,6 @@
         "name": "Arcane Strike",
         "ruleKey": "FlatModifier",
         "selector": "attack-trait-magic",
-        "detail": "1 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
-        "law": 2,
-        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "pack": "compiled_class_abilities.json",
-        "entryId": "JKJoHy5NveXGaZqv",
-        "name": "Flurry of Blows",
-        "ruleKey": "FlatModifier",
-        "selector": "full-attack-extra-attacks",
         "detail": "1 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
       },
       {
@@ -494,6 +494,15 @@
         "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
       },
       {
+        "selector": "armor-check-penalty:armor",
+        "count": 4,
+        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
+        "samplePack": "compiled_class_abilities.json",
+        "sampleEntryId": "5JFfSqLMCpbRmERa",
+        "sampleName": "Armor Training",
+        "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
+      },
+      {
         "selector": "carry-str",
         "count": 4,
         "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
@@ -539,12 +548,30 @@
         "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
       },
       {
-        "selector": "armor-check-penalty:armor",
-        "count": 3,
+        "selector": "armor-max-dex:armor",
+        "count": 2,
         "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
         "samplePack": "compiled_class_abilities.json",
         "sampleEntryId": "5JFfSqLMCpbRmERa",
         "sampleName": "Armor Training",
+        "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
+      },
+      {
+        "selector": "attack-bypass-dr-magic",
+        "count": 2,
+        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
+        "samplePack": "compiled_class_abilities.json",
+        "sampleEntryId": "BNP9ZzsT0hEy2V31",
+        "sampleName": "Smiting",
+        "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
+      },
+      {
+        "selector": "full-attack-extra-attacks",
+        "count": 2,
+        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
+        "samplePack": "compiled_class_abilities.json",
+        "sampleEntryId": "JKJoHy5NveXGaZqv",
+        "sampleName": "Flurry of Blows",
         "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
       },
       {
@@ -602,15 +629,6 @@
         "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
       },
       {
-        "selector": "armor-max-dex:armor",
-        "count": 1,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_class_abilities.json",
-        "sampleEntryId": "5JFfSqLMCpbRmERa",
-        "sampleName": "Armor Training",
-        "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
         "selector": "attack-bypass-dr-adamantine",
         "count": 1,
         "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
@@ -621,15 +639,6 @@
       },
       {
         "selector": "attack-bypass-dr-aligned",
-        "count": 1,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_class_abilities.json",
-        "sampleEntryId": "BNP9ZzsT0hEy2V31",
-        "sampleName": "Smiting",
-        "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
-        "selector": "attack-bypass-dr-magic",
         "count": 1,
         "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
         "samplePack": "compiled_class_abilities.json",
@@ -653,15 +662,6 @@
         "samplePack": "compiled_item_rules.json",
         "sampleEntryId": "feat:arcane_strike",
         "sampleName": "Arcane Strike",
-        "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
-        "selector": "full-attack-extra-attacks",
-        "count": 1,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_class_abilities.json",
-        "sampleEntryId": "JKJoHy5NveXGaZqv",
-        "sampleName": "Flurry of Blows",
         "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
       },
       {
@@ -739,17 +739,17 @@
     ]
   },
   "law3Reversibility": {
-    "entriesChecked": 13821,
-    "entriesPassed": 13821,
+    "entriesChecked": 13880,
+    "entriesPassed": 13880,
     "entriesFailed": 0,
-    "stage5NonMutationChecked": 13821,
-    "stage5NonMutationPassed": 13821,
+    "stage5NonMutationChecked": 13880,
+    "stage5NonMutationPassed": 13880,
     "stage5NonMutationFailed": 0,
     "baseContextUnmutated": true,
     "findings": []
   },
   "law4AmfAndAbilityType": {
-    "entriesWithDeclaredAbilityType": 4702,
+    "entriesWithDeclaredAbilityType": 4761,
     "monsterCatalogMetadataCount": 430,
     "monsterCatalogAbilityTypes": {
       "ex": 103,
@@ -758,18 +758,18 @@
       "su": 95
     },
     "mountedAbilityTypeCounts": {
-      "ex": 499,
-      "null": 421,
-      "sp": 392,
+      "ex": 537,
+      "null": 420,
+      "sp": 395,
       "spell": 2140,
-      "su": 1250
+      "su": 1269
     },
-    "suSpSpellEntriesChecked": 3782,
-    "suSpSpellRulesSuppressed": 6857,
+    "suSpSpellEntriesChecked": 3804,
+    "suSpSpellRulesSuppressed": 6902,
     "suSpSpellLeaks": 0,
-    "exEntriesChecked": 499,
+    "exEntriesChecked": 537,
     "exRulesOverSuppressed": 0,
-    "nullEntriesChecked": 421,
+    "nullEntriesChecked": 420,
     "nullEntriesWithRulesSuppressed": 0,
     "exemptOrStructuralPreserved": 2,
     "findings": []

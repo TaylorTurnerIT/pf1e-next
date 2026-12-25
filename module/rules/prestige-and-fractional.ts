@@ -24,6 +24,7 @@
  */
 
 import { EITR_FEAT_ALIASES, isEitrUniversalPrereqSatisfied } from "../engine/prerequisite-dag";
+import { normalizeClassTag } from "../engine/class-tags";
 import type { RulesetVariant } from "../engine/types";
 
 /* -------------------------------------------------------------------------- */
@@ -53,6 +54,16 @@ function toFiniteInt(value: number, fallback = 0): number {
 
 export type BabProgressionRate = "high" | "med" | "low";
 export type SaveProgressionRate = "good" | "poor";
+export type VigilanteSpecialization = "avenger" | "stalker";
+
+/**
+ * UI p. 11: Vigilante specialization sets BAB progression:
+ * - Avenger -> `"high"` (full BAB = level)
+ * - Stalker -> `"med"` (3/4 BAB = floor(3 * level / 4), grants Hidden Strike)
+ */
+export function getVigilanteBabRate(specialization: VigilanteSpecialization = "stalker"): BabProgressionRate {
+  return specialization === "avenger" ? "high" : "med";
+}
 
 export interface ClassProgressionEntry {
   readonly classSlug: string;
@@ -63,6 +74,8 @@ export interface ClassProgressionEntry {
   readonly willRate: SaveProgressionRate;
   /** True for PF1e Prestige Classes (CRB p. 375 save progression: good = floor((lvl+1)/2), poor = floor((lvl+1)/3)). */
   readonly isPrestige?: boolean;
+  /** Optional Vigilante specialization override (`avenger` -> full BAB, `stalker` -> 3/4 BAB). */
+  readonly vigilanteSpecialization?: VigilanteSpecialization;
 }
 
 export interface RationalValue {
@@ -167,9 +180,14 @@ export function computeFractionalBaseBonuses(
     const lvl = Math.max(0, toFiniteInt(entry.level, 0));
     if (lvl === 0) continue;
 
+    const effectiveBabRate: BabProgressionRate =
+      normalizeClassTag(entry.classSlug) === "vigilante" && entry.vigilanteSpecialization !== undefined
+        ? getVigilanteBabRate(entry.vigilanteSpecialization)
+        : entry.babRate;
+
     totalLevel += lvl;
-    babNum4 += babQuarterNumerator(entry.babRate) * lvl;
-    stdBab += standardBabForClass(entry.babRate, lvl);
+    babNum4 += babQuarterNumerator(effectiveBabRate) * lvl;
+    stdBab += standardBabForClass(effectiveBabRate, lvl);
 
     fortNum6 += saveSixthNumerator(entry.fortRate) * lvl;
     refNum6 += saveSixthNumerator(entry.refRate) * lvl;
@@ -260,6 +278,18 @@ export interface PrestigeEntryPrereqs {
   readonly requiresSkillFocusKnowledge?: boolean;
   /** CRB p. 383 Loremaster: ability to cast 7 different divination spells (one >= 3rd level). */
   readonly minDivinationSpells?: number;
+  /** APG p. 280 Stalwart Defender: proficiency with light and medium armor. */
+  readonly requiresLightAndMediumArmorProficiency?: boolean;
+  /** CRB p. 378 Dragon Disciple: race cannot already be of the dragon type. */
+  readonly forbidDragonRace?: boolean;
+  /** CRB p. 378 Dragon Disciple: required known language(s) (e.g. Draconic). */
+  readonly requiredLanguages?: readonly string[];
+  /** CRB p. 378 Dragon Disciple: if candidate has Sorcerer levels, bloodline must be Draconic. */
+  readonly requiresSorcererDraconicBloodline?: boolean;
+  /** ISWG p. 279 Hellknight: must slay a devil with HD > character HD in single combat. */
+  readonly requiresHellknightDevilSlay?: boolean;
+  /** CRB p. 378 Assassin: must kill someone for no other reason than to join the assassins. */
+  readonly requiresAssassinSpecialKill?: boolean;
 }
 
 export interface PrestigeClassSpec {
@@ -455,6 +485,9 @@ export const PRESTIGE_CLASS_CATALOG: Readonly<Record<string, PrestigeClassSpec>>
       skillRanks: { knowledge_arcana: 5 },
       minArcaneSpellLevel: 1,
       requiresSpontaneousArcane: true,
+      forbidDragonRace: true,
+      requiredLanguages: ["draconic"],
+      requiresSorcererDraconicBloodline: true,
     },
     {
       skillsPerLevel: 2,
@@ -512,6 +545,7 @@ export const PRESTIGE_CLASS_CATALOG: Readonly<Record<string, PrestigeClassSpec>>
     {
       alignmentConstraint: "evil",
       skillRanks: { disguise: 2, stealth: 5 },
+      requiresAssassinSpecialKill: true,
     },
     {
       skillsPerLevel: 4,
@@ -634,6 +668,7 @@ export const PRESTIGE_CLASS_CATALOG: Readonly<Record<string, PrestigeClassSpec>>
       alignmentConstraint: "lawful",
       minBab: 7,
       requiredFeats: ["dodge", "endurance", "toughness"],
+      requiresLightAndMediumArmorProficiency: true,
     },
     {
       skillsPerLevel: 2,
@@ -661,6 +696,7 @@ export const PRESTIGE_CLASS_CATALOG: Readonly<Record<string, PrestigeClassSpec>>
       minBab: 5,
       skillRanks: { intimidate: 5, knowledge_planes: 2 },
       requiredFeats: ["heavy_armor_proficiency"],
+      requiresHellknightDevilSlay: true,
     },
     {
       skillsPerLevel: 2,
@@ -829,7 +865,46 @@ export interface PrestigeCandidateSnapshot {
   readonly divinationSpellCount?: number;
   /** Optional Evangelist aligned class slug (may be a non-casting martial class per ISG p. 198). */
   readonly alignedClassSlug?: string;
+  /** Optional armor proficiencies (e.g. `["light", "medium"]` for Stalwart Defender). */
+  readonly armorProficiencies?: readonly string[];
+  /** Optional explicit flag for light + medium armor proficiency (APG p. 280 Stalwart Defender). */
+  readonly hasLightAndMediumArmorProficiency?: boolean;
+  /** Optional creature type (e.g. `"dragon"` fails Dragon Disciple nondragon gate). */
+  readonly creatureType?: string;
+  /** Optional known languages (e.g. `["common", "draconic"]` for Dragon Disciple). */
+  readonly languages?: readonly string[];
+  /** Optional Sorcerer bloodline slug (Dragon Disciple requires `"draconic"` if candidate has Sorcerer levels). */
+  readonly sorcererBloodline?: string;
+  /** Optional Hellknight test completion flag (slaying a devil in single combat). */
+  readonly passedHellknightTest?: boolean;
+  /** Optional Assassin initiation special kill completion flag. */
+  readonly completedAssassinKill?: boolean;
 }
+
+const LIGHT_AND_MEDIUM_ARMOR_CLASSES: ReadonlySet<string> = new Set([
+  "fighter",
+  "barbarian",
+  "unchained_barbarian",
+  "paladin",
+  "antipaladin",
+  "ranger",
+  "cavalier",
+  "samurai",
+  "cleric",
+  "druid",
+  "inquisitor",
+  "oracle",
+  "warpriest",
+  "hunter",
+  "slayer",
+  "bloodrager",
+  "skald",
+  "shaman",
+  "shifter",
+  "occultist",
+  "hellknight",
+  "stalwart_defender",
+]);
 
 const ALL_MARTIAL_PROF_CLASSES: ReadonlySet<string> = new Set([
   "fighter",
@@ -1046,7 +1121,7 @@ export function evaluatePrestigeClassProgression(
       hasAllMartial = false;
     } else {
       const hasMartialClass = Object.entries(cand.classLevels ?? {}).some(
-        ([cls, lvl]) => lvl > 0 && ALL_MARTIAL_PROF_CLASSES.has(toSnakeToken(cls) ?? ""),
+        ([cls, lvl]) => lvl > 0 && ALL_MARTIAL_PROF_CLASSES.has(normalizeClassTag(cls)),
       );
       if (hasMartialClass) {
         hasAllMartial = true;
@@ -1058,6 +1133,73 @@ export function evaluatePrestigeClassProgression(
     if (!hasAllMartial) {
       entryIssues.push("missing_all_martial_weapon_proficiency");
     }
+  }
+
+  // APG p. 280 Stalwart Defender: proficiency with light and medium armor
+  if (prereqs.requiresLightAndMediumArmorProficiency) {
+    let hasArmorProf = false;
+    if (cand.hasLightAndMediumArmorProficiency === true) {
+      hasArmorProf = true;
+    } else if (cand.hasLightAndMediumArmorProficiency === false) {
+      hasArmorProf = false;
+    } else if (cand.armorProficiencies) {
+      const armorSet = new Set(cand.armorProficiencies.map((a) => toSnakeToken(a) ?? ""));
+      const hasLight = armorSet.has("light") || armorSet.has("light_armor") || armorSet.has("medium") || armorSet.has("heavy");
+      const hasMedium = armorSet.has("medium") || armorSet.has("medium_armor") || armorSet.has("heavy") || armorSet.has("heavy_armor");
+      hasArmorProf = hasLight && hasMedium;
+    } else if (
+      rawFeatSet.has("medium_armor_proficiency")
+      || rawFeatSet.has("heavy_armor_proficiency")
+      || rawFeatSet.has("armor_proficiency_medium")
+      || rawFeatSet.has("armor_proficiency_heavy")
+    ) {
+      hasArmorProf = true;
+    } else if (cand.classLevels) {
+      hasArmorProf = Object.entries(cand.classLevels).some(
+        ([cls, lvl]) => lvl > 0 && LIGHT_AND_MEDIUM_ARMOR_CLASSES.has(normalizeClassTag(cls)),
+      );
+    }
+    if (!hasArmorProf) {
+      entryIssues.push("missing_light_and_medium_armor_proficiency");
+    }
+  }
+
+  // CRB p. 378 Dragon Disciple: nondragon race, Draconic language, and Sorcerer Draconic Bloodline
+  if (prereqs.forbidDragonRace) {
+    const raceTok = toSnakeToken(cand.race);
+    const typeTok = toSnakeToken(cand.creatureType);
+    if (typeTok === "dragon" || raceTok === "dragon" || (raceTok !== null && raceTok.includes("true_dragon"))) {
+      entryIssues.push(`race_forbids_dragon:${cand.creatureType ?? cand.race ?? "dragon"}`);
+    }
+  }
+  if (prereqs.requiredLanguages && prereqs.requiredLanguages.length > 0 && cand.languages !== undefined) {
+    const langSet = new Set(cand.languages.map((l) => toSnakeToken(l) ?? ""));
+    for (const reqLang of prereqs.requiredLanguages) {
+      if (!langSet.has(reqLang)) {
+        entryIssues.push(`missing_language:${reqLang}`);
+      }
+    }
+  }
+  if (prereqs.requiresSorcererDraconicBloodline) {
+    const hasSorcerer =
+      cand.castingClasses.some((c) => normalizeClassTag(c.classSlug) === "sorcerer" && c.baseLevels > 0)
+      || Object.entries(cand.classLevels ?? {}).some(([cls, lvl]) => normalizeClassTag(cls) === "sorcerer" && lvl > 0);
+    if (hasSorcerer && cand.sorcererBloodline !== undefined) {
+      const blTok = toSnakeToken(cand.sorcererBloodline);
+      if (blTok !== "draconic") {
+        entryIssues.push(`dragon_disciple_requires_draconic_bloodline:${cand.sorcererBloodline}`);
+      }
+    }
+  }
+
+  // ISWG p. 279 Hellknight: devil-slaying test
+  if (prereqs.requiresHellknightDevilSlay && cand.passedHellknightTest !== true) {
+    entryIssues.push("missing_hellknight_devil_slay_test");
+  }
+
+  // CRB p. 378 Assassin: special kill requirement
+  if (prereqs.requiresAssassinSpecialKill && cand.completedAssassinKill !== true) {
+    entryIssues.push("missing_assassin_special_kill");
   }
 
   // CRB p. 374 Arcane Archer: Elf or Half-Elf race + Weapon Focus (any bow / EitR Bows group)

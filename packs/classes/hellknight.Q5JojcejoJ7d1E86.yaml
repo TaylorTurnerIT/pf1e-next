@@ -1,0 +1,60 @@
+_id: Q5JojcejoJ7d1E86
+_key: '!items!Q5JojcejoJ7d1E86'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789624815000
+img: systems/pf1-next/icons/items/armor/fullplate.PNG
+name: Iron Knight
+system:
+  alignment: Any lawful
+  bab: high
+  classSkills:
+    - intimidate
+    - knowledge.planes
+    - perception
+    - ride
+    - senseMotive
+  description:
+    summary: >-
+      The iron knight is a ruthless lawful enforcer clad in heavy armor
+      who smites chaos with unyielding discipline.
+    value: >-
+      <p>Devoted to absolute order and merciless enforcement of the law,
+      the iron knight combines heavy-armor mastery with supernatural
+      smiting against chaotic foes. Iron knights gain aura of law, detect
+      chaos, smite chaos, heavy armor training, discern lies, order
+      disciplines, force of will, and infernal armor.</p>
+  hd: 10
+  level: 1
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1-next.class-abilities.Item.6QYWxa2kGlRlRg5X
+      - level: 1
+        uuid: Compendium.pf1-next.class-abilities.Item.9Us43XsCkSCnUIM7
+      - level: 1
+        uuid: Compendium.pf1-next.class-abilities.Item.kxAi5fSWizpfE4vY
+      - level: 2
+        uuid: Compendium.pf1-next.class-abilities.Item.4hETcedcf0hpm7oC
+      - level: 2
+        uuid: Compendium.pf1-next.class-abilities.Item.pUO9Nn5TiAThJP5g
+      - level: 3
+        uuid: Compendium.pf1-next.class-abilities.Item.PFv0rXXqybhqKYYo
+      - level: 3
+        uuid: Compendium.pf1-next.class-abilities.Item.tV96T9shWgXEmYdi
+      - level: 9
+        uuid: Compendium.pf1-next.class-abilities.Item.emhVRywZKJhIDGib
+  savingThrows:
+    fort:
+      value: high
+    ref:
+      value: low
+    will:
+      value: low
+  skillsPerLevel: 2
+  sources:
+    - id: PZO9226
+      pages: 276-277
+  subType: prestige
+  tag: hellknight
+type: class

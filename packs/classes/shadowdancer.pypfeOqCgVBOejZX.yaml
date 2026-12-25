@@ -1,0 +1,77 @@
+_id: pypfeOqCgVBOejZX
+_key: '!items!pypfeOqCgVBOejZX'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789624815000
+img: systems/pf1-next/icons/skills/shadow_11.jpg
+name: Shadowdancer
+system:
+  armorProf:
+    - lgt
+  bab: med
+  classSkills:
+    - acrobatics
+    - bluff
+    - diplomacy
+    - disguise
+    - escapeArtist
+    - perception
+    - perform
+    - sleightOfHand
+    - stealth
+  description:
+    summary: >-
+      The shadowdancer slips between shadows, commanding an undead shadow
+      companion and short-range shadow jumps.
+    value: >-
+      <p>Operating on the border between light and darkness, the
+      shadowdancer vanishes even under direct observation and teleports
+      through pools of shadow. Shadowdancers gain hide in plain sight,
+      evasion, darkvision, uncanny dodge, summon shadow, shadow jump, and
+      slippery mind.</p>
+  hd: 8
+  level: 1
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1-next.class-abilities.Item.vfHfbU8054xqvz4K
+      - level: 2
+        uuid: Compendium.pf1-next.class-abilities.Item.7WaQxnVaaoL4AGr8
+      - level: 2
+        uuid: Compendium.pf1-next.class-abilities.Item.KQYCRLEdD4bGA5ak
+      - level: 2
+        uuid: Compendium.pf1-next.class-abilities.Item.p9koG7J03jg4WmyX
+      - level: 3
+        uuid: Compendium.pf1-next.class-abilities.Item.ajANy4UICi3LcRpM
+      - level: 4
+        uuid: Compendium.pf1-next.class-abilities.Item.hDrsGBv7qSuDf93e
+      - level: 5
+        uuid: Compendium.pf1-next.class-abilities.Item.ZfnHhhTFQVo0Lj4P
+      - level: 7
+        uuid: Compendium.pf1-next.class-abilities.Item.yPccV66H2s3uM0wA
+  savingThrows:
+    fort:
+      value: low
+    ref:
+      value: high
+    will:
+      value: low
+  skillsPerLevel: 6
+  sources:
+    - id: PZO1110
+      pages: 390-392
+  subType: prestige
+  tag: shadowdancer
+  weaponProf:
+    - Club
+    - Crossbow
+    - Dagger
+    - Dart
+    - Mace
+    - Morningstar
+    - Quarterstaff
+    - Rapier
+    - Sap
+    - Shortbow
+    - Shortsword
+type: class

@@ -1,0 +1,36 @@
+_id: ajANy4UICi3LcRpM
+_key: '!items!ajANy4UICi3LcRpM'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/skills/shadow_19.jpg
+name: Summon Shadow
+system:
+  abilityType: su
+  actions:
+    GJRQDzyNDkrc8uv2:
+      _id: GJRQDzyNDkrc8uv2
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      name: Summon
+      range:
+        units: close
+      sort: 0
+  associations:
+    classes:
+      - Shadowdancer
+  description:
+    value: >-
+      <p>At 3rd level, a shadowdancer can summon a shadow, an undead
+      shade. This shadow serves as a companion to the shadowdancer and can
+      communicate intelligibly with her. It has half her hit points and
+      uses her base attack bonus and base save bonuses.</p>
+  sources:
+    - id: PZO1110
+      pages: 391
+  subType: classFeat
+  tag: summonShadow
+type: feat

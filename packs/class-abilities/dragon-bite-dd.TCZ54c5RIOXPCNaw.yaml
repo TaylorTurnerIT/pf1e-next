@@ -1,0 +1,26 @@
+_id: TCZ54c5RIOXPCNaw
+_key: '!items!TCZ54c5RIOXPCNaw'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/skills/red_29.jpg
+name: Dragon Bite
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Dragon Disciple
+  description:
+    value: >-
+      <p>At 2nd level, whenever the dragon disciple uses his bloodline to
+      grow claws, he also gains a bite attack. This is a primary natural
+      attack that deals 1d6 points of damage (1d4 if Small), plus 1-1/2
+      times the dragon disciple's Strength modifier. Upon reaching 6th
+      level, this bite also deals 1d6 points of energy damage matching his
+      draconic heritage.</p>
+  sources:
+    - id: PZO1110
+      pages: 381
+  subType: classFeat
+  tag: dragonBiteDd
+type: feat

@@ -1,0 +1,25 @@
+_id: f1DlE5AV9dIdSZCu
+_key: '!items!f1DlE5AV9dIdSZCu'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/skills/armor_02.jpg
+name: Defensive Powers
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Stalwart Defender
+  description:
+    value: >-
+      <p>As a stalwart defender gains levels, he augments his defensive
+      stance with defensive powers at 2nd, 4th, 6th, 8th, and 10th level
+      (such as Bulwark, Clear Mind, Fearless Defense, Halting Blow,
+      Increased Damage Reduction, Internal Fortitude, Mighty Resilience,
+      Renewed Defense, or Smash).</p>
+  sources:
+    - id: PZO1115
+      pages: 277
+  subType: classFeat
+  tag: defensivePowers
+type: feat

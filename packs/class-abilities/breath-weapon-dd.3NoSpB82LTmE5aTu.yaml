@@ -1,0 +1,40 @@
+_id: 3NoSpB82LTmE5aTu
+_key: '!items!3NoSpB82LTmE5aTu'
+_stats:
+  coreVersion: '14.370'
+  createdTime: 1789626105000
+img: systems/pf1-next/icons/spells/fire-arrows-3.jpg
+name: Breath Weapon (DD)
+system:
+  abilityType: su
+  actions:
+    NQVWNhzVlrSTTgce:
+      _id: NQVWNhzVlrSTTgce
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      name: Use
+      range:
+        units: ft
+      sort: 0
+  associations:
+    classes:
+      - Dragon Disciple
+  description:
+    value: >-
+      <p>At 3rd level, a dragon disciple gains the breath weapon bloodline
+      power, even if his level does not yet grant that power. Once his
+      level is high enough to grant this ability through the bloodline,
+      the dragon disciple gains an additional use of his breath weapon
+      each day (2/day at 7th level, 3/day at 10th level).</p>
+  sources:
+    - id: PZO1110
+      pages: 381
+  subType: classFeat
+  tag: breathWeaponDd
+  uses:
+    maxFormula: '1 + if(gte(@class.unlevel, 7), 1) + if(gte(@class.unlevel, 10), 1)'
+    per: day
+type: feat

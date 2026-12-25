@@ -149,7 +149,7 @@ describe("P1-4: Target-Aware AoE Spell Resolver", () => {
         },
       ],
       // Giant 1 fails Ref (d20=5 -> 8 < 18): 35 * 1.5 = 52
-      // Giant 2 passes Ref (d20=15 -> 21 >= 18): half = 17, minus ER 10 = 7, vuln * 1.5 = floor(10.5) = 10
+      // Giant 2 passes Ref (d20=15 -> 21 >= 18): half = 17, vuln * 1.5 = floor(25.5) = 25 (+8), minus ER 10 = 15 (Bestiary p. 305)
       rng: createSequenceRng([5, 15]),
     });
 
@@ -159,8 +159,8 @@ describe("P1-4: Target-Aware AoE Spell Resolver", () => {
 
     const giantPass = vsFrostGiants.outcomes[1]!;
     expect(giantPass.damage?.energyResistedTotal).toBe(10);
-    expect(giantPass.damage?.vulnerabilityBonusTotal).toBe(3);
-    expect(giantPass.finalHpDamage).toBe(10);
+    expect(giantPass.damage?.vulnerabilityBonusTotal).toBe(8);
+    expect(giantPass.finalHpDamage).toBe(15);
   });
 
   it("supports Stalwart and Mettle on Fortitude/Will partial spells", () => {

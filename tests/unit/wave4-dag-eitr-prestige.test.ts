@@ -315,7 +315,8 @@ describe("Wave 4B — Prerequisite DAG, EitR 2021, Prestige Classes, ArchetypeRe
       expect(brawlerFeatures.has("flurry_of_blows")).toBe(true);
       const skaldFeatures = computeClassFeaturesForBuild({ skald: 1 }).activeFeatures;
       expect(skaldFeatures.has("bardic_performance")).toBe(true);
-      expect(skaldFeatures.has("rage")).toBe(true);
+      // ACG p. 49: Skald Raging Song counts as Bardic Performance, NOT Barbarian Rage
+      expect(skaldFeatures.has("rage")).toBe(false);
       expect(computeClassFeaturesForBuild({ swashbuckler: 1 }).activeFeatures.has("grit")).toBe(true);
       expect(computeClassFeaturesForBuild({ gunslinger: 1 }).activeFeatures.has("panache")).toBe(true);
 
@@ -608,7 +609,7 @@ describe("Wave 4B — Prerequisite DAG, EitR 2021, Prestige Classes, ArchetypeRe
       ).toBe(false);
       expect(
         evaluatePrestigeClassProgression({
-          candidate: { bab: 7, alignment: "LN", skillRanks: {}, feats: ["dodge", "endurance", "toughness"], castingClasses: [] },
+          candidate: { bab: 7, alignment: "LN", skillRanks: {}, feats: ["dodge", "endurance", "toughness"], classLevels: { fighter: 7 }, castingClasses: [] },
           advancement: { prestigeClassId: "stalwart_defender", prestigeLevels: 1, boundTargetClasses: [] },
         }).legal,
       ).toBe(true);

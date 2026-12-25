@@ -686,8 +686,20 @@ function entryAppliesToTarget(
     if (CMD_APPLICABLE_AC_TYPES.has(entry.bonusType)) {
       return true;
     }
-    // Base Dexterity modifier to AC projects to CMD (and is stripped on cmd-ff / deny-Dex below).
-    return entry.bonusType === "untyped" && entry.abilitySource === "dex";
+    // Untyped AC bonuses project to CMD strictly for base Dex-to-AC, Dex-to-AC StatReplacements
+    // (e.g. Oracle Nature's Whispers), and explicit Monk/Scaled Fist/Shifter AC Bonus features
+    // (CRB pp. 57, 199; Paizo FAQ). Generic untyped AC bonuses remain excluded from CMD.
+    if (entry.isStatReplacement && entry.replacesAbility === "dex") {
+      return true;
+    }
+    if (entry.bonusType === "untyped") {
+      if (entry.abilitySource === "dex") {
+        return true;
+      }
+      const srcProbe = `${entry.sourceTag} ${entry.sourceLabel}`;
+      return /\b(monk|scaled[-_\s]?fist|shifter|defensive[-_\s]?instinct|ac[-_\s]?bonus)\b/i.test(srcProbe);
+    }
+    return false;
   }
   return false;
 }
