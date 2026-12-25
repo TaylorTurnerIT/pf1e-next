@@ -69,10 +69,21 @@ export interface SpatialToken {
   readonly faction?: string;
   /** True when the token is hidden/invisible to players (mechanical aura runs GM-side; UI ring hidden). */
   readonly hidden?: boolean;
+  /**
+   * When `disposition === "secret"`, indicates whether this hidden emitter is hostile to friendly PCs
+   * (defaults to `true` for SECRET emitters unless explicitly `false`).
+   */
+  readonly secretHostile?: boolean;
   /** Facing angle in degrees for directional cone auras (`0` = East/+X, `90` = South/+Y). */
   readonly facingDeg?: number;
   /** Optional base immunities carried by this token before aura resolution (e.g. `["fear"]`). */
   readonly baseImmunities?: readonly string[];
+  /** Optional Hit Dice for strict HD-capped auras such as Frightful Presence (`target.hitDice < maxTargetHdExclusive`). */
+  readonly hitDice?: number;
+  /** True when the target is deafened (blocks audible-only components). */
+  readonly isDeafened?: boolean;
+  /** True when the target is blinded (blocks visual-only components). */
+  readonly isBlinded?: boolean;
 }
 
 export interface LineOfEffectBlocker {
@@ -114,7 +125,31 @@ export interface SpatialAuraSource {
   readonly coneAngleDeg?: number;
   /** Optional player-visibility override for canvas hover aura rings. */
   readonly showToPlayers?: boolean;
+  /** Optional strict exclusive Hit Dice ceiling (Bestiary p. 300 Frightful Presence: affects ONLY targets with `HD < maxTargetHdExclusive`). */
+  readonly maxTargetHdExclusive?: number;
+  /** True when the aura is mind-affecting (blocked by mind-affecting immunity). */
+  readonly mindAffecting?: boolean;
+  /** True when target must be able to hear the emitter (CRB p. 38 Dirge of Doom requires audible + visual). */
+  readonly requiresAudible?: boolean;
+  /** True when target must be able to see the emitter (CRB p. 38 Dirge of Doom requires audible + visual). */
+  readonly requiresVisual?: boolean;
+  /** Optional duration formula string for save-gated effects (e.g. `"5d6"` rounds for Frightful Presence). */
+  readonly durationFormula?: string;
+  /** Optional persistence duration in rounds once granted (e.g. `10` rounds / 1 minute for Paladin Aura of Justice). */
+  readonly persistDurationRounds?: number;
   readonly active?: boolean;
+}
+
+export interface PendingAuraSave {
+  readonly auraId: string;
+  readonly slug: string;
+  readonly label: string;
+  readonly emitterTokenId: string;
+  readonly saveType: "fort" | "ref" | "will";
+  readonly dc: number;
+  readonly immuneOnSuccessHours: number;
+  readonly appliedConditions: readonly PF1ConditionId[];
+  readonly durationFormula: string | null;
 }
 
 export interface SpatialAuraEvaluationOptions {
@@ -124,6 +159,12 @@ export interface SpatialAuraEvaluationOptions {
     emitter: SpatialToken,
     target: SpatialToken,
     aura: SpatialAuraSource,
+  ) => boolean;
+  /** Optional GM-authoritative 24h per-emitter save-immunity predicate. */
+  readonly isImmuneToAuraSave?: (
+    targetTokenId: string,
+    emitterTokenId: string,
+    auraSlug: string,
   ) => boolean;
 }
 
@@ -141,6 +182,7 @@ export interface ActiveAuraApplication {
   readonly allowFearEscalation: boolean;
   readonly grantedImmunities: readonly string[];
   readonly strippedImmunities: readonly string[];
+  readonly pendingSaves: readonly PendingAuraSave[];
 }
 
 export interface SuppressedAuraRecord {
@@ -170,7 +212,11 @@ export interface TokenAuraState {
   readonly strippedImmunities: readonly string[];
   /** Net active immunities after combining base + aura grants minus stripped immunities (e.g. Cowardice). */
   readonly effectiveImmunities: readonly string[];
+  /** Save-gated aura prompts (e.g. Fear Aura, Frightful Presence) excluding targets with active 24h immunity receipts. */
+  readonly pendingSaves?: readonly PendingAuraSave[];
   readonly inAntimagicField: boolean;
+  /** True when a multi-square creature partially overlaps an AMF but is NOT fully encompassed (CRB p. 241: unaffected!). */
+  readonly partiallyOverlapsAntimagicField?: boolean;
 }
 
 export interface SpatialAuraEvaluation {
@@ -233,6 +279,43 @@ export function measurePF1eDistanceFt(
 
   const squares = aMax + Math.floor((bMid + cMin) / 2);
   return squares * stepFt;
+}
+
+/**
+ * Checks whether an emanation centered on `emitter` with radius `radiusFt` fully encompasses
+ * EVERY square occupied by `target` (CRB p. 241: a multi-square creature partially outside an
+ * Antimagic Field is unaffected by the field).
+ */
+export function doesAuraFullyEncompassTarget(
+  emitter: Pick<SpatialToken, "x" | "y" | "elevationFt" | "footprintSquares" | "footprintHeightSquares">,
+  target: Pick<SpatialToken, "x" | "y" | "elevationFt" | "footprintSquares" | "footprintHeightSquares">,
+  radiusFt: number,
+  gridFeetPerSquare = 5,
+): boolean {
+  const tW = Math.max(1, Math.floor(target.footprintSquares ?? 1));
+  const tH = Math.max(1, Math.floor(target.footprintHeightSquares ?? tW));
+  if (tW === 1 && tH === 1) {
+    return measurePF1eDistanceFt(emitter, target, gridFeetPerSquare) <= radiusFt;
+  }
+  for (let dx = 0; dx < tW; dx += 1) {
+    for (let dy = 0; dy < tH; dy += 1) {
+      const squareDist = measurePF1eDistanceFt(
+        emitter,
+        {
+          x: target.x + dx,
+          y: target.y + dy,
+          elevationFt: target.elevationFt,
+          footprintSquares: 1,
+          footprintHeightSquares: 1,
+        },
+        gridFeetPerSquare,
+      );
+      if (squareDist > radiusFt) {
+        return false;
+      }
+    }
+  }
+  return true;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -560,6 +643,30 @@ export function createPaladinAuraOfJustice(
             deferred: true,
             citation: CRB(62),
           },
+          {
+            key: "RollOption",
+            id: "aura:paladin-justice:dr-bypass",
+            label: "Aura of Justice (Smite Bypasses DR)",
+            sourceTag: "class:paladin:aura-of-justice",
+            domain: "aura",
+            option: "self:aura:paladin-justice:dr-bypass",
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+            citation: CRB(62),
+          },
+          {
+            key: "RollOption",
+            id: "aura:paladin-justice:double-first-hit",
+            label: "Aura of Justice (2x First Hit vs Evil Outsider/Dragon/Undead)",
+            sourceTag: "class:paladin:aura-of-justice",
+            domain: "aura",
+            option: "self:aura:paladin-justice:double-first-hit",
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+            citation: CRB(62),
+          },
         ],
       },
     ],
@@ -570,6 +677,7 @@ export function createPaladinAuraOfJustice(
     emitterTokenId,
     rule,
     powerType: "Su",
+    persistDurationRounds: 10,
   };
 }
 
@@ -637,12 +745,14 @@ export function createBardicInspireCourage(
   bonus = 1,
   options: { readonly id?: string; readonly radiusFt?: number } = {},
 ): SpatialAuraSource {
-  const clampedBonus = Math.max(1, Math.min(4, Math.floor(bonus)));
-  const radiusFt = options.radiusFt ?? 30;
+  // No max-4 clamp: Master Performer / Grand Master Performer / Banner of Ancient Kings scale to +5/+6.
+  const scaledBonus = Math.max(1, Math.floor(Number.isFinite(bonus) ? bonus : 1));
+  // CRB p. 37: Inspire Courage affects allies able to perceive the performance (default 60 ft perception envelope when unspecified).
+  const radiusFt = options.radiusFt ?? 60;
   const rule: AuraRule = {
     key: "Aura",
     id: options.id ?? `aura:bard-inspire-courage:${emitterTokenId}`,
-    label: `Inspire Courage (+${clampedBonus})`,
+    label: `Inspire Courage (+${scaledBonus})`,
     sourceTag: "class:bard:inspire-courage",
     specificityTier: SpecificityTier.CLASS_FEATURE,
     slug: "bard-inspire-courage",
@@ -651,6 +761,7 @@ export function createBardicInspireCourage(
     affects: "self-and-allies",
     requiresLineOfEffect: true,
     suppressesMagic: false,
+    powerType: "Su",
     citation: CRB(37),
     effects: [
       {
@@ -658,10 +769,10 @@ export function createBardicInspireCourage(
           {
             key: "FlatModifier",
             id: "aura:bard-inspire-courage:charm-fear",
-            label: `Inspire Courage (+${clampedBonus} Morale vs Charm/Fear)`,
+            label: `Inspire Courage (+${scaledBonus} Morale vs Charm/Fear)`,
             sourceTag: "class:bard:inspire-courage",
             selector: "all-saves",
-            value: clampedBonus,
+            value: scaledBonus,
             bonusType: "morale",
             predicate: [{ or: ["save:against:charm", "save:against:fear"] }],
             deferred: true,
@@ -670,10 +781,10 @@ export function createBardicInspireCourage(
           {
             key: "FlatModifier",
             id: "aura:bard-inspire-courage:atk-dmg",
-            label: `Inspire Courage (+${clampedBonus} Competence Attack & Weapon Damage)`,
+            label: `Inspire Courage (+${scaledBonus} Competence Attack & Weapon Damage)`,
             sourceTag: "class:bard:inspire-courage",
-            selector: ["attack", "damage"],
-            value: clampedBonus,
+            selector: ["attack", "weapon-damage"],
+            value: scaledBonus,
             bonusType: "competence",
             citation: CRB(37),
           },
@@ -707,6 +818,7 @@ export function createBardicDirgeOfDoom(
     affects: "enemies",
     requiresLineOfEffect: true,
     suppressesMagic: false,
+    powerType: "Su",
     citation: CRB(38),
     effects: [
       {
@@ -735,37 +847,78 @@ export function createBardicDirgeOfDoom(
     powerType: "Su",
     appliedConditions: ["shaken"],
     allowFearEscalation: false,
+    mindAffecting: true,
+    requiresAudible: true,
+    requiresVisual: true,
   };
 }
 
-export function createMagicCircleAgainstEvil(
+export type MagicCircleAlignment = "evil" | "good" | "law" | "chaos";
+
+const MAGIC_CIRCLE_LABELS: Readonly<Record<MagicCircleAlignment, string>> = Object.freeze({
+  evil: "Magic Circle against Evil",
+  good: "Magic Circle against Good",
+  law: "Magic Circle against Law",
+  chaos: "Magic Circle against Chaos",
+});
+
+export function createMagicCircleAgainstAlignment(
   emitterTokenId: string,
+  alignment: MagicCircleAlignment,
   options: { readonly id?: string; readonly radiusFt?: number } = {},
 ): SpatialAuraSource {
   const radiusFt = options.radiusFt ?? 10;
+  const title = MAGIC_CIRCLE_LABELS[alignment];
+  const slug = `magic-circle-against-${alignment}`;
+  const sourceTag = `spell:${slug}`;
   const rule: AuraRule = {
     key: "Aura",
-    id: options.id ?? `aura:magic-circle-evil:${emitterTokenId}`,
-    label: "Magic Circle against Evil",
-    sourceTag: "spell:magic-circle-against-evil",
+    id: options.id ?? `aura:magic-circle-${alignment}:${emitterTokenId}`,
+    label: title,
+    sourceTag,
     specificityTier: SpecificityTier.FEAT_OR_SPELL_EXCEPTION,
-    slug: "magic-circle-against-evil",
+    slug,
     radiusFt,
     shape: "emanation",
     affects: "self-and-allies",
     requiresLineOfEffect: true,
     suppressesMagic: false,
+    powerType: "spell",
     citation: CRB(308),
     effects: [
       {
         inlineRules: [
           {
             key: "RollOption",
-            id: "aura:magic-circle-evil:opt",
-            label: "Magic Circle against Evil",
-            sourceTag: "spell:magic-circle-against-evil",
+            id: `aura:magic-circle-${alignment}:opt`,
+            label: title,
+            sourceTag,
             domain: "aura",
-            option: "self:aura:magic-circle-against-evil",
+            option: `self:aura:${slug}`,
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+            citation: CRB(308),
+          },
+          {
+            key: "RollOption",
+            id: `aura:magic-circle-${alignment}:suppress-mental-control`,
+            label: `${title} (Suppresses Ongoing Mental Control / Possession)`,
+            sourceTag,
+            domain: "aura",
+            option: `self:aura:${slug}:suppress-mental-control`,
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+            citation: CRB(308),
+          },
+          {
+            key: "RollOption",
+            id: `aura:magic-circle-${alignment}:hedge-summoned`,
+            label: `${title} (Hedges Out Bodily Contact by Summoned ${alignment.charAt(0).toUpperCase() + alignment.slice(1)} Creatures)`,
+            sourceTag,
+            domain: "aura",
+            option: `self:aura:${slug}:hedge-summoned-${alignment}`,
             toggleable: false,
             defaultValue: true,
             placement: "hidden",
@@ -773,25 +926,25 @@ export function createMagicCircleAgainstEvil(
           },
           {
             key: "FlatModifier",
-            id: "aura:magic-circle-evil:ac",
-            label: "Magic Circle against Evil (+2 Deflection AC vs Evil)",
-            sourceTag: "spell:magic-circle-against-evil",
+            id: `aura:magic-circle-${alignment}:ac`,
+            label: `${title} (+2 Deflection AC vs ${alignment.charAt(0).toUpperCase() + alignment.slice(1)})`,
+            sourceTag,
             selector: "ac",
             value: 2,
             bonusType: "deflection",
-            predicate: ["source:alignment:evil"],
+            predicate: [`source:alignment:${alignment}`],
             deferred: true,
             citation: CRB(308),
           },
           {
             key: "FlatModifier",
-            id: "aura:magic-circle-evil:saves",
-            label: "Magic Circle against Evil (+2 Resistance Saves vs Evil)",
-            sourceTag: "spell:magic-circle-against-evil",
+            id: `aura:magic-circle-${alignment}:saves`,
+            label: `${title} (+2 Resistance Saves vs ${alignment.charAt(0).toUpperCase() + alignment.slice(1)})`,
+            sourceTag,
             selector: "all-saves",
             value: 2,
             bonusType: "resistance",
-            predicate: ["source:alignment:evil"],
+            predicate: [`source:alignment:${alignment}`],
             deferred: true,
             citation: CRB(308),
           },
@@ -805,6 +958,184 @@ export function createMagicCircleAgainstEvil(
     emitterTokenId,
     rule,
     powerType: "spell",
+  };
+}
+
+export function createMagicCircleAgainstEvil(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number } = {},
+): SpatialAuraSource {
+  return createMagicCircleAgainstAlignment(emitterTokenId, "evil", options);
+}
+
+export function createMagicCircleAgainstGood(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number } = {},
+): SpatialAuraSource {
+  return createMagicCircleAgainstAlignment(emitterTokenId, "good", options);
+}
+
+export function createMagicCircleAgainstLaw(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number } = {},
+): SpatialAuraSource {
+  return createMagicCircleAgainstAlignment(emitterTokenId, "law", options);
+}
+
+export function createMagicCircleAgainstChaos(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number } = {},
+): SpatialAuraSource {
+  return createMagicCircleAgainstAlignment(emitterTokenId, "chaos", options);
+}
+
+/**
+ * Supernatural Fear Aura (Bestiary p. 300): Will save or become shaken/frightened/panicked;
+ * targets who succeed are immune to this emitter's Fear Aura for 24 hours.
+ */
+export function createFearAura(
+  emitterTokenId: string,
+  options: {
+    readonly id?: string;
+    readonly radiusFt?: number;
+    readonly saveDc?: number;
+    readonly monsterHd?: number;
+    readonly chaMod?: number;
+    readonly immuneOnSuccessHours?: number;
+    readonly conditionId?: PF1ConditionId;
+    readonly durationFormula?: string;
+    readonly label?: string;
+  } = {},
+): SpatialAuraSource {
+  const radiusFt = options.radiusFt ?? 20;
+  const dc = options.saveDc !== undefined && Number.isFinite(options.saveDc)
+    ? Math.floor(options.saveDc)
+    : 10 + Math.floor(Math.max(1, options.monsterHd ?? 1) / 2) + Math.floor(options.chaMod ?? 0);
+  const immuneHours = options.immuneOnSuccessHours ?? 24;
+  const conditionId: PF1ConditionId = options.conditionId ?? "shaken";
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:fear-aura:${emitterTokenId}`,
+    label: options.label ?? "Fear Aura",
+    sourceTag: "umr:fear-aura",
+    specificityTier: SpecificityTier.CLASS_FEATURE,
+    slug: "fear-aura",
+    radiusFt,
+    shape: "emanation",
+    affects: "enemies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    powerType: "Su",
+    citation: createRuleCitation("Bestiary", { page: 300 }),
+    effects: [
+      {
+        save: {
+          type: "will",
+          dc: String(dc),
+          immuneOnSuccessHours: immuneHours,
+        },
+        inlineRules: [
+          {
+            key: "RollOption",
+            id: `aura:fear-aura:opt:${emitterTokenId}`,
+            label: "Inside Fear Aura",
+            sourceTag: "umr:fear-aura",
+            domain: "aura",
+            option: "self:aura:fear-aura",
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+            citation: createRuleCitation("Bestiary", { page: 300 }),
+          },
+        ],
+      },
+    ],
+  };
+
+  return {
+    id: rule.id!,
+    emitterTokenId,
+    rule,
+    powerType: "Su",
+    appliedConditions: [conditionId],
+    mindAffecting: true,
+    durationFormula: options.durationFormula ?? "1d6",
+  };
+}
+
+/**
+ * Extraordinary Frightful Presence (Bestiary p. 300):
+ * - `(Ex)` ability (ignores Antimagic Field!).
+ * - Strict `<` Hit Dice cap: affects ONLY opponents with fewer Hit Dice than the creature.
+ * - Default duration `5d6` rounds; successful Will save grants 24-hour immunity against this emitter.
+ */
+export function createFrightfulPresenceAura(
+  emitterTokenId: string,
+  options: {
+    readonly id?: string;
+    readonly radiusFt?: number;
+    readonly monsterHd: number;
+    readonly chaMod?: number;
+    readonly saveDc?: number;
+    readonly immuneOnSuccessHours?: number;
+    readonly durationFormula?: string;
+    readonly label?: string;
+  },
+): SpatialAuraSource {
+  const radiusFt = options.radiusFt ?? 30;
+  const monsterHd = Math.max(1, Math.floor(options.monsterHd));
+  const dc = options.saveDc !== undefined && Number.isFinite(options.saveDc)
+    ? Math.floor(options.saveDc)
+    : 10 + Math.floor(monsterHd / 2) + Math.floor(options.chaMod ?? 0);
+  const immuneHours = options.immuneOnSuccessHours ?? 24;
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:frightful-presence:${emitterTokenId}`,
+    label: options.label ?? "Frightful Presence",
+    sourceTag: "umr:frightful-presence",
+    specificityTier: SpecificityTier.CLASS_FEATURE,
+    slug: "frightful-presence",
+    radiusFt,
+    shape: "emanation",
+    affects: "enemies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    powerType: "Ex",
+    citation: createRuleCitation("Bestiary", { page: 300 }),
+    effects: [
+      {
+        save: {
+          type: "will",
+          dc: String(dc),
+          immuneOnSuccessHours: immuneHours,
+        },
+        inlineRules: [
+          {
+            key: "RollOption",
+            id: `aura:frightful-presence:opt:${emitterTokenId}`,
+            label: "Frightful Presence (Ex)",
+            sourceTag: "umr:frightful-presence",
+            domain: "aura",
+            option: "self:aura:frightful-presence",
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+            citation: createRuleCitation("Bestiary", { page: 300 }),
+          },
+        ],
+      },
+    ],
+  };
+
+  return {
+    id: rule.id!,
+    emitterTokenId,
+    rule,
+    powerType: "Ex",
+    appliedConditions: ["shaken"],
+    maxTargetHdExclusive: monsterHd,
+    mindAffecting: true,
+    durationFormula: options.durationFormula ?? "5d6",
   };
 }
 
@@ -887,8 +1218,13 @@ function areEnemies(emitter: SpatialToken, target: SpatialToken): boolean {
   if (emitter.faction && target.faction) {
     return emitter.faction !== target.faction;
   }
-  if (emitter.disposition === "secret" || target.disposition === "secret") return false;
-  if (emitter.disposition === "neutral" || target.disposition === "neutral") return false;
+  // Hidden / SECRET (-2) targets (e.g. secret traps) are excluded from friendly emitters' auras,
+  // but SECRET (-2) hostile emitters (e.g. GM-hidden Antipaladin or Pit Fiend) still project hostile auras onto friendly PCs!
+  if (target.disposition === "secret" || target.disposition === "neutral") return false;
+  if (emitter.disposition === "secret") {
+    return emitter.secretHostile !== false && target.disposition === "friendly";
+  }
+  if (emitter.disposition === "neutral") return false;
   return emitter.disposition !== target.disposition;
 }
 
@@ -975,6 +1311,43 @@ function collectRulesForTarget(aura: SpatialAuraSource, isOrigin: boolean): read
   return rules;
 }
 
+function collectPendingSavesForTarget(
+  aura: SpatialAuraSource,
+  isOrigin: boolean,
+): readonly PendingAuraSave[] {
+  const saves: PendingAuraSave[] = [];
+  for (const eff of aura.rule.effects) {
+    if (!eff.save) continue;
+    let predicateMatches = true;
+    if (eff.predicate && eff.predicate.length > 0) {
+      for (const stmt of eff.predicate) {
+        if (stmt === "self:is-aura-origin") {
+          if (!isOrigin) predicateMatches = false;
+        } else if (typeof stmt === "object" && "not" in stmt && stmt.not === "self:is-aura-origin") {
+          if (isOrigin) predicateMatches = false;
+        }
+      }
+    }
+    if (!predicateMatches) continue;
+    const numericDc = typeof eff.save.dc === "number"
+      ? Math.floor(eff.save.dc)
+      : Math.floor(Number(eff.save.dc));
+    if (!Number.isFinite(numericDc)) continue;
+    saves.push(Object.freeze({
+      auraId: aura.id,
+      slug: aura.rule.slug,
+      label: aura.rule.label ?? aura.rule.slug,
+      emitterTokenId: aura.emitterTokenId,
+      saveType: eff.save.type,
+      dc: numericDc,
+      immuneOnSuccessHours: eff.save.immuneOnSuccessHours ?? 24,
+      appliedConditions: Object.freeze(aura.appliedConditions ? [...aura.appliedConditions] : []),
+      durationFormula: aura.durationFormula ?? null,
+    }));
+  }
+  return Object.freeze(saves);
+}
+
 /**
  * Evaluates all active spatial auras across all canvas tokens with exact PF1e 1-2-1-2
  * 2D/3D diagonal distance, Line-of-Effect blocker occlusion, disposition filtering, and
@@ -1014,6 +1387,7 @@ export function evaluateSpatialAuras(
 
   // Pass 1: Identify all tokens covered by an active Antimagic Field (`suppressesMagic === true`)
   const antimagicTokenIds = new Set<string>();
+  const partialAmfTokenIds = new Set<string>();
   const amfSources = activeSources.filter((a) => a.rule.suppressesMagic === true);
   const nonAmfSources = activeSources.filter((a) => a.rule.suppressesMagic !== true);
 
@@ -1057,6 +1431,12 @@ export function evaluateSpatialAuras(
       }
 
       const isOrigin = emitter.id === target.id;
+      // CRB p. 241: If a multi-square creature is larger than or extends outside the AMF barrier, it is unaffected.
+      if (!isOrigin && !doesAuraFullyEncompassTarget(emitter, target, radiusFt, gridFeetPerSquare)) {
+        partialAmfTokenIds.add(target.id);
+        continue;
+      }
+
       antimagicTokenIds.add(target.id);
       bucket.activeAuras.push({
         auraId: amf.id,
@@ -1075,6 +1455,7 @@ export function evaluateSpatialAuras(
           ...(amf.grantedImmunities ?? []),
         ],
         strippedImmunities: amf.stripsImmunities ? [...amf.stripsImmunities] : [],
+        pendingSaves: collectPendingSavesForTarget(amf, isOrigin),
       });
     }
   }
@@ -1095,6 +1476,31 @@ export function evaluateSpatialAuras(
       const distanceFt = measurePF1eDistanceFt(emitter, target, gridFeetPerSquare);
       if (distanceFt > radiusFt) continue;
       if (aura.rule.shape === "cone" && !isTargetInsideAuraCone(emitter, target, aura.coneAngleDeg ?? 90)) continue;
+
+      // Strict exclusive HD cap (e.g. Frightful Presence: affects ONLY targets with fewer HD than monster)
+      if (
+        aura.maxTargetHdExclusive !== undefined
+        && target.hitDice !== undefined
+        && Number.isFinite(target.hitDice)
+        && target.hitDice >= aura.maxTargetHdExclusive
+      ) {
+        continue;
+      }
+
+      // Sensory gates (e.g. Dirge of Doom requires audible + visual perception per CRB p. 38)
+      if (aura.requiresAudible && target.isDeafened) {
+        continue;
+      }
+      if (aura.requiresVisual && target.isBlinded) {
+        continue;
+      }
+
+      // GM-authoritative 24h per-emitter save immunity receipt check
+      const isSaveImmune = options.isImmuneToAuraSave?.(target.id, emitter.id, aura.rule.slug) ?? false;
+      const hasSaveEffects = aura.rule.effects.some((eff) => Boolean(eff.save));
+      if (isSaveImmune && hasSaveEffects) {
+        continue;
+      }
 
       const loe = hasClearLoE(emitter, target, aura);
       const bucket = buckets.get(target.id)!;
@@ -1129,6 +1535,12 @@ export function evaluateSpatialAuras(
       }
 
       const isOrigin = emitter.id === target.id;
+      const pendingSaves = collectPendingSavesForTarget(aura, isOrigin);
+      // Save-gated auras prompt a save first rather than auto-applying conditions unconditionally
+      const immediateConditions = pendingSaves.length > 0
+        ? []
+        : (aura.appliedConditions ? [...aura.appliedConditions] : []);
+
       bucket.activeAuras.push({
         auraId: aura.id,
         slug: aura.rule.slug,
@@ -1139,13 +1551,14 @@ export function evaluateSpatialAuras(
         suppressesMagic: false,
         isOrigin,
         rules: collectRulesForTarget(aura, isOrigin),
-        appliedConditions: aura.appliedConditions ? [...aura.appliedConditions] : [],
+        appliedConditions: immediateConditions,
         allowFearEscalation: aura.allowFearEscalation !== false,
         grantedImmunities: [
           ...(isOrigin ? (aura.selfImmunities ?? []) : []),
           ...(aura.grantedImmunities ?? []),
         ],
         strippedImmunities: aura.stripsImmunities ? [...aura.stripsImmunities] : [],
+        pendingSaves,
       });
     }
   }
@@ -1160,6 +1573,7 @@ export function evaluateSpatialAuras(
     const nonEscalatingCandidateSet = new Set<PF1ConditionId>();
     const grantedImmunitySet = new Set<string>();
     const strippedImmunitySet = new Set<string>();
+    const allPendingSaves: PendingAuraSave[] = [];
 
     for (const app of bucket.activeAuras) {
       for (const r of app.rules) activeRules.push(r);
@@ -1170,6 +1584,7 @@ export function evaluateSpatialAuras(
       }
       for (const imm of app.grantedImmunities) grantedImmunitySet.add(imm.trim().toLowerCase());
       for (const strip of app.strippedImmunities) strippedImmunitySet.add(strip.trim().toLowerCase());
+      for (const ps of app.pendingSaves) allPendingSaves.push(ps);
     }
 
     const nonEscalatingConditions = [...nonEscalatingCandidateSet].filter((c) => !escalatingConditionSet.has(c));
@@ -1185,7 +1600,11 @@ export function evaluateSpatialAuras(
       effectiveImmunitySet.delete(stripped);
     }
 
-    const isFearImmune = effectiveImmunitySet.has("fear");
+    const isMindAffectingImmune =
+      effectiveImmunitySet.has("mind-affecting")
+      || effectiveImmunitySet.has("mindaffecting")
+      || effectiveImmunitySet.has("mind affecting");
+    const isFearImmune = effectiveImmunitySet.has("fear") || isMindAffectingImmune;
     const filteredConditions = [...conditionSet].filter((c) => {
       const lower = String(c).toLowerCase();
       if (effectiveImmunitySet.has(lower)) return false;
@@ -1195,11 +1614,25 @@ export function evaluateSpatialAuras(
       return true;
     });
     const filteredNonEscalating = nonEscalatingConditions.filter((c) => filteredConditions.includes(c));
+    const filteredPendingSaves = allPendingSaves.filter((ps) => {
+      if (
+        isFearImmune
+        && (ps.slug === "fear-aura"
+          || ps.slug === "frightful-presence"
+          || ps.appliedConditions.some((c) => c === "shaken" || c === "frightened" || c === "panicked" || c === "cowering"))
+      ) {
+        return false;
+      }
+      return true;
+    });
     const filteredRules = isFearImmune
       ? activeRules.filter((r) => {
           const idLower = String(r.id ?? "").toLowerCase();
           const optLower = r.key === "RollOption" ? String(r.option ?? "").toLowerCase() : "";
-          return !idLower.includes("dirge-of-doom") && !optLower.includes("dirge-of-doom");
+          return !idLower.includes("dirge-of-doom")
+            && !optLower.includes("dirge-of-doom")
+            && !idLower.includes("fear-aura")
+            && !idLower.includes("frightful-presence");
         })
       : activeRules;
 
@@ -1214,7 +1647,9 @@ export function evaluateSpatialAuras(
       grantedImmunities: Object.freeze([...grantedImmunitySet]),
       strippedImmunities: Object.freeze([...strippedImmunitySet]),
       effectiveImmunities: Object.freeze([...effectiveImmunitySet]),
+      pendingSaves: Object.freeze(filteredPendingSaves),
       inAntimagicField: antimagicTokenIds.has(token.id),
+      partiallyOverlapsAntimagicField: !antimagicTokenIds.has(token.id) && partialAmfTokenIds.has(token.id),
     });
   }
 
@@ -1409,14 +1844,88 @@ export function setAuthoritativeSpatialWriterReady(ready: boolean): void {
   authoritativeSpatialWriterReady = Boolean(ready);
 }
 
+export interface AuraSaveImmunityReceipt {
+  readonly targetKey: string;
+  readonly emitterId: string;
+  readonly auraSlug: string;
+  readonly grantedAtMs: number;
+  readonly expiresAtMs: number;
+}
+
 /**
  * GM-private token-scoped spatial state store keyed strictly by `${sceneId}:${tokenId}`.
- * Replaces all legacy actor-wide `auraRules`/`auraState`/`auraManaged` flags and effects.
+ * Replaces all legacy actor-wide `auraRules`/`auraState`/`auraManaged` flags and effects,
+ * and stores GM-authoritative per-emitter 24h aura save-immunity receipts (e.g. Fear Aura, Frightful Presence).
  */
 export class TokenSpatialRegistry {
   private readonly byTokenKey = new Map<string, TokenSpatialRecord>();
   private readonly tokenKeysByScene = new Map<string, Set<string>>();
   private readonly tokenKeysByActor = new Map<string, Set<string>>();
+  private readonly saveImmunities = new Map<string, AuraSaveImmunityReceipt>();
+
+  private static formatImmunityKey(targetKey: string, emitterId: string, auraSlug: string): string {
+    return `${String(targetKey).trim()}::${String(emitterId).trim()}::${String(auraSlug).trim().toLowerCase()}`;
+  }
+
+  recordAuraSaveImmunity(
+    targetKey: string,
+    emitterId: string,
+    auraSlug: string,
+    hours = 24,
+    nowMs = Date.now(),
+  ): AuraSaveImmunityReceipt {
+    const cleanHours = Number.isFinite(hours) && hours > 0 ? hours : 24;
+    const receipt: AuraSaveImmunityReceipt = Object.freeze({
+      targetKey: String(targetKey).trim(),
+      emitterId: String(emitterId).trim(),
+      auraSlug: String(auraSlug).trim().toLowerCase(),
+      grantedAtMs: nowMs,
+      expiresAtMs: nowMs + Math.round(cleanHours * 3_600_000),
+    });
+    const key = TokenSpatialRegistry.formatImmunityKey(receipt.targetKey, receipt.emitterId, receipt.auraSlug);
+    this.saveImmunities.set(key, receipt);
+    return receipt;
+  }
+
+  hasAuraSaveImmunity(
+    targetKey: string,
+    emitterId: string,
+    auraSlug: string,
+    nowMs = Date.now(),
+  ): boolean {
+    const key = TokenSpatialRegistry.formatImmunityKey(targetKey, emitterId, auraSlug);
+    const receipt = this.saveImmunities.get(key);
+    if (!receipt) return false;
+    if (nowMs >= receipt.expiresAtMs) {
+      this.saveImmunities.delete(key);
+      return false;
+    }
+    return true;
+  }
+
+  listAuraSaveImmunities(targetKey: string, nowMs = Date.now()): readonly AuraSaveImmunityReceipt[] {
+    const cleanTarget = String(targetKey).trim();
+    const out: AuraSaveImmunityReceipt[] = [];
+    for (const [k, rec] of this.saveImmunities.entries()) {
+      if (nowMs >= rec.expiresAtMs) {
+        this.saveImmunities.delete(k);
+        continue;
+      }
+      if (rec.targetKey === cleanTarget) out.push(rec);
+    }
+    return Object.freeze(out);
+  }
+
+  clearAuraSaveImmunities(targetKey?: string): void {
+    if (!targetKey) {
+      this.saveImmunities.clear();
+      return;
+    }
+    const cleanTarget = String(targetKey).trim();
+    for (const [k, rec] of this.saveImmunities.entries()) {
+      if (rec.targetKey === cleanTarget) this.saveImmunities.delete(k);
+    }
+  }
 
   setSceneStates(sceneId: string, records: readonly TokenSpatialRecord[]): void {
     const cleanSceneId = String(sceneId ?? "").trim() || "default-scene";
@@ -1471,6 +1980,7 @@ export class TokenSpatialRegistry {
     this.byTokenKey.clear();
     this.tokenKeysByScene.clear();
     this.tokenKeysByActor.clear();
+    this.saveImmunities.clear();
   }
 
   getTokenRecord(ref: SpatialTokenRef): TokenSpatialRecord | null {

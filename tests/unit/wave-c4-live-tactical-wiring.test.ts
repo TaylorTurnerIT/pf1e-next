@@ -928,7 +928,7 @@ describe("Wave C4 — Live Tactical Bridge Wiring", () => {
       expect(JSON.stringify(privMsg.flags["pf1-next"])).not.toContain("target:type:");
       expect(JSON.stringify(privMsg.flags["pf1-next"])).not.toContain("target:subtype:");
 
-      // 3. GM with gmPrivacyMode: true -> also leaks ZERO target creature types into gmReplay.actionInput.rollOptions
+      // 3. GM with gmPrivacyMode: true -> keeps gmReplay strictly in GM-local client storage (never in public flags) & zero target leaks
       stubDiceSequence([0.7]);
       const gmPrivExec = await executeStrikeAttackRoll({
         actor,
@@ -938,9 +938,9 @@ describe("Wave C4 — Live Tactical Bridge Wiring", () => {
         isGM: true,
         gmPrivacyMode: true,
       });
-      expect(
-        getMsg(gmPrivExec).flags["pf1-next"].gmReplay!.actionInput.rollOptions.some((o) => o.startsWith("target:")),
-      ).toBe(false);
+      expect(getMsg(gmPrivExec).flags["pf1-next"].gmReplay).toBeUndefined();
+      expect(JSON.stringify(getMsg(gmPrivExec).flags["pf1-next"])).not.toContain("target:type:");
+      expect(JSON.stringify(getMsg(gmPrivExec).flags["pf1-next"])).not.toContain("target:subtype:");
 
       // 4. Non-GM with gmPrivacyMode: false against hidden / SECRET target -> fails closed (NO Bane leak)
       stubDiceSequence([0.7]);

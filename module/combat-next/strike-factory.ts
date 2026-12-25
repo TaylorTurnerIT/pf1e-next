@@ -19,6 +19,10 @@ import {
   type ResolvedModifier,
 } from "../engine/bonus-ledger";
 import {
+  resolveCombatManeuver,
+  type ResolveCombatManeuverResult,
+} from "./maneuver-inheritance";
+import {
   computeEffectiveBypassTraits,
   normalizeDamageTrait,
 } from "../engine/resistance-dr";
@@ -97,8 +101,11 @@ export const COMBAT_MANEUVER_IDS = [
   "bull-rush",
   "overrun",
   "dirty-trick",
+  "drag",
   "steal",
   "reposition",
+  "feint",
+  "aid-another",
   "hamstring",
 ] as const;
 
@@ -112,8 +119,11 @@ const MANEUVER_LABELS: Readonly<Record<CombatManeuverId, string>> = Object.freez
   "bull-rush": "Bull Rush",
   overrun: "Overrun",
   "dirty-trick": "Dirty Trick",
+  drag: "Drag",
   steal: "Steal",
   reposition: "Reposition",
+  feint: "Feint",
+  "aid-another": "Aid Another",
   hamstring: "Hamstring",
 });
 
@@ -581,6 +591,16 @@ export interface UnifiedStrikeViewModel extends StrikeViewModel {
     readonly save?: { readonly type: "fort" | "ref" | "will"; readonly dc: number };
   }[];
   readonly maneuverId?: CombatManeuverId;
+  /** Unified 12-maneuver metadata (AoO provocation, action type, defense kind, Fury's Fall, Aid Another bonus). */
+  readonly maneuverMeta?: {
+    readonly provokesAoo: boolean;
+    readonly targetProvokesAooOnSuccess: boolean;
+    readonly actionType: ResolveCombatManeuverResult["actionType"];
+    readonly defenseKind: ResolveCombatManeuverResult["defenseKind"];
+    readonly aidAnotherBonus: number;
+    readonly furysFallApplied: boolean;
+    readonly furysFallBlockedByFaq: boolean;
+  };
   readonly breakdown: StrikeModifierBreakdown;
 }
 
@@ -769,6 +789,10 @@ export interface StrikeActorState {
   readonly wearingMediumOrHeavyArmorOrShield?: boolean;
   readonly activeOptions?: ReadonlySet<string> | readonly string[];
   readonly weaponChoices?: Readonly<Record<string, readonly string[]>>;
+  /** Optional Bluff total for Feint maneuver synthesis. */
+  readonly bluffTotal?: number;
+  /** Optional free-hand count for Grapple (-4 penalty when < 2 free hands, CRB p. 199). */
+  readonly freeHands?: number;
   readonly enabledManeuvers?: readonly CombatManeuverId[];
   readonly unarmedDamageDie?: string;
   readonly improvedUnarmedStrike?: boolean;
@@ -870,6 +894,8 @@ interface NormalizedActorContext {
   readonly wearingMediumOrHeavyArmorOrShield: boolean;
   readonly activeOptions: ReadonlySet<string>;
   readonly weaponChoices: Readonly<Record<string, readonly string[]>>;
+  readonly bluffTotal: number;
+  readonly freeHands: number | undefined;
   readonly enabledManeuvers: readonly CombatManeuverId[];
   readonly unarmedDamageDie: string | null;
   readonly improvedUnarmedStrike: boolean;
@@ -1545,6 +1571,12 @@ function normalizeActorState(
       wearingMediumOrHeavyArmorOrShield,
       activeOptions,
       weaponChoices: direct?.weaponChoices ?? {},
+      bluffTotal: typeof direct?.bluffTotal === "number" && Number.isFinite(direct.bluffTotal)
+        ? Math.floor(direct.bluffTotal)
+        : ((direct?.abilityMods ?? s2.abilityMods).cha ?? 0),
+      freeHands: typeof direct?.freeHands === "number" && Number.isFinite(direct.freeHands)
+        ? Math.max(0, Math.floor(direct.freeHands))
+        : undefined,
       enabledManeuvers: direct?.enabledManeuvers ?? [],
       unarmedDamageDie: direct?.unarmedDamageDie ?? null,
       improvedUnarmedStrike: Boolean(
@@ -1590,6 +1622,12 @@ function normalizeActorState(
     wearingMediumOrHeavyArmorOrShield: Boolean(actor.wearingMediumOrHeavyArmorOrShield),
     activeOptions,
     weaponChoices: actor.weaponChoices ?? {},
+    bluffTotal: typeof actor.bluffTotal === "number" && Number.isFinite(actor.bluffTotal)
+      ? Math.floor(actor.bluffTotal)
+      : (actor.abilityMods?.cha ?? 0),
+    freeHands: typeof actor.freeHands === "number" && Number.isFinite(actor.freeHands)
+      ? Math.max(0, Math.floor(actor.freeHands))
+      : undefined,
     enabledManeuvers: actor.enabledManeuvers ?? [],
     unarmedDamageDie: actor.unarmedDamageDie ?? null,
     improvedUnarmedStrike: Boolean(
@@ -4186,19 +4224,167 @@ function synthesizeManeuverStrike(params: {
     });
   }
 
-  // CMB Ability: Str by default; Dex with Agile Maneuvers or EitR 2021 finesse weapon
-  let cmbAbility: AbilityKey = "str";
-  const contextCmbRep = statRepRes.byTarget.get("cmb");
-  const eitrFinesseManeuver = actor.rulesetVariant === "eitr_2021"
+  // CMB Ability: Tiny/Dim/Fine ALWAYS use Dex (CRB p. 198); otherwise Str by default,
+  // or Dex with Agile Maneuvers / EitR Agile Combatant / Paizo 1PP FAQ Weapon Finesse on weapon maneuvers!
+  const isTinyOrSmaller = actor.size === "fine" || actor.size === "dim" || actor.size === "tiny";
+  const hasWeaponFinesse =
+    flags.weaponFinesse
+    || actor.rulesetVariant === "eitr_2021"
+    || strikeContext.options.has("self:feat:weapon-finesse")
+    || strikeContext.options.has("feat:weapon-finesse");
+  const weaponFinesseManeuver =
+    hasWeaponFinesse
     && WEAPON_BASED_MANEUVERS.has(maneuverId)
     && primaryMeleeWeapon !== null
     && isWeaponFinessable(primaryMeleeWeapon);
+  const hasAgileCombatant =
+    actor.rulesetVariant === "eitr_2021"
+    && (strikeContext.options.has("self:feat:agile-combatant") || strikeContext.options.has("feat:agile-combatant"));
+
+  // Collect owned feat slugs from rollOptions for unified 12-maneuver resolver (Improved/Greater/Deft/Powerful/Unarmed/Fury's Fall)
+  const ownedManeuverFeats = new Set<string>();
+  for (const opt of strikeContext.options) {
+    const low = opt.trim().toLowerCase();
+    if (low.startsWith("self:feat:")) ownedManeuverFeats.add(low.slice("self:feat:".length));
+    else if (low.startsWith("feat:")) ownedManeuverFeats.add(low.slice("feat:".length));
+  }
+  if (flags.agileManeuvers) ownedManeuverFeats.add("agile-maneuvers");
+  if (hasWeaponFinesse) ownedManeuverFeats.add("weapon-finesse");
+
+  // Extract explicit weapon maneuver traits using kebab-case CombatManeuverId keys (fixing camelCase mismatch!)
+  const extractWeaponManeuverTraits = (wep: NormalizedStrikeItem | null): CombatManeuverId[] => {
+    if (!wep) return [];
+    const aliasPairs: ReadonlyArray<readonly [CombatManeuverId, readonly string[]]> = [
+      ["trip", ["trp", "trip"]],
+      ["disarm", ["dis", "disarm"]],
+      ["sunder", ["snd", "sunder"]],
+      ["grapple", ["grp", "grapple"]],
+      ["reposition", ["rep", "reposition"]],
+      ["bull-rush", ["bull-rush", "bullrush"]],
+      ["drag", ["drag"]],
+      ["dirty-trick", ["dirty-trick", "dirtytrick"]],
+      ["steal", ["steal"]],
+      ["overrun", ["overrun"]],
+    ];
+    const matched: CombatManeuverId[] = [];
+    for (const [mid, keys] of aliasPairs) {
+      if (
+        keys.some((k) => wep.properties.has(k) || wep.specialQualities.some((q) => q.trim().toLowerCase() === k))
+      ) {
+        matched.push(mid);
+      }
+    }
+    return matched;
+  };
+  const weaponTraitsList = extractWeaponManeuverTraits(primaryMeleeWeapon);
+  const hasExplicitManeuverTrait = weaponTraitsList.includes(maneuverId);
+
+  // Resolve authoritative maneuver ruleset metadata via unified 12-maneuver resolver
+  const unifiedManeuver = resolveCombatManeuver({
+    maneuver: maneuverId,
+    rulesetVariant: actor.rulesetVariant,
+    bab: actor.bab,
+    strMod: actor.abilityMods.str ?? 0,
+    dexMod: actor.abilityMods.dex ?? 0,
+    sizeMod: sizeSpecialMod,
+    actorSize: actor.size,
+    ownedFeats: ownedManeuverFeats,
+    weaponUsed: Boolean(primaryMeleeWeapon),
+    weaponFinessable: Boolean(primaryMeleeWeapon && isWeaponFinessable(primaryMeleeWeapon)),
+    weaponTraits: weaponTraitsList,
+    weaponEnhancement: primaryMeleeWeapon
+      ? (primaryMeleeWeapon.enh > 0 ? primaryMeleeWeapon.enh : (primaryMeleeWeapon.masterwork ? 1 : 0))
+      : 0,
+    isUnarmed: primaryMeleeWeapon === null,
+    freeHands: actor.freeHands,
+    bluffTotal: actor.bluffTotal,
+  });
+
+  // Feint uses Bluff check directly (no BAB/size/weapon bonuses, CRB p. 201)
+  if (maneuverId === "feint" && unifiedManeuver) {
+    const feintEntries: BonusLedgerEntry[] = [
+      {
+        target: "cmb",
+        value: actor.bluffTotal,
+        bonusType: "untyped",
+        sourceTag: "skill:bluff",
+        sourceLabel: "Bluff",
+      },
+    ];
+    const feintRes = resolveBonusLedger("cmb", feintEntries);
+    const chip: StrikeAttackChip = {
+      index: 0,
+      bonus: feintRes.total,
+      formattedBonus: formatSignedBonus(feintRes.total),
+      kind: "maneuver",
+      projectiles: 1,
+    };
+    return {
+      id: `maneuver:${maneuverId}`,
+      label,
+      sourceItemId: `maneuver:${maneuverId}`,
+      sourceType: "maneuver",
+      category: "maneuver",
+      grip: "1h",
+      iterativeBonuses: [feintRes.total],
+      attacks: [chip],
+      damageFormula: "",
+      damageSummary: "",
+      damageParts: [],
+      critRange: "20",
+      critMultiplier: 2,
+      critSummary: "",
+      critThreatMin: 20,
+      critConfirmBonus: 0,
+      availableGrips: [],
+      ammo: null,
+      traits: ["maneuver", maneuverId],
+      drBypassTraits: [],
+      proficient: true,
+      broken: false,
+      isTouch: false,
+      isFirearm: false,
+      firearmEra: null,
+      isRayOrSpellTouch: false,
+      manyshotFirstStrike: false,
+      clusteredShots: false,
+      rangeIncrementFt: null,
+      reachFt: actor.reachFt,
+      maneuverId,
+      maneuverMeta: {
+        provokesAoo: unifiedManeuver.provokesAoo,
+        targetProvokesAooOnSuccess: unifiedManeuver.targetProvokesAooOnSuccess,
+        actionType: unifiedManeuver.actionType,
+        defenseKind: unifiedManeuver.defenseKind,
+        aidAnotherBonus: unifiedManeuver.aidAnotherBonus,
+        furysFallApplied: false,
+        furysFallBlockedByFaq: false,
+      },
+      shadowed: feintRes.shadowedModifiers,
+      breakdown: {
+        attackTotal: feintRes.total,
+        attackModifiers: feintRes.winningModifiers,
+        damageTotal: 0,
+        damageModifiers: [],
+        shadowed: feintRes.shadowedModifiers,
+        shadowedThreatExpansions: [],
+      },
+    };
+  }
+
+  let cmbAbility: AbilityKey = "str";
+  const contextCmbRep = statRepRes.byTarget.get("cmb");
 
   if (contextCmbRep) {
     cmbAbility = contextCmbRep.effectiveAbility;
   } else if (actor.statReplacements.cmb) {
     cmbAbility = actor.statReplacements.cmb;
-  } else if ((flags.agileManeuvers || eitrFinesseManeuver) && actor.abilityMods.dex > actor.abilityMods.str) {
+  } else if (isTinyOrSmaller) {
+    cmbAbility = "dex";
+  } else if (
+    (flags.agileManeuvers || hasAgileCombatant || weaponFinesseManeuver)
+    && actor.abilityMods.dex > actor.abilityMods.str
+  ) {
     cmbAbility = "dex";
   }
 
@@ -4215,6 +4401,23 @@ function synthesizeManeuverStrike(params: {
     });
   }
 
+  // Fury's Fall (Paizo June 2013 FAQ safe via abilitySource:"dex" + abilityDerivation:"untypedAbilityMod"):
+  // Stacks with Str, automatically blocked by BonusLedger if primary CMB ability is already Dex!
+  if (maneuverId === "trip" && (ownedManeuverFeats.has("furys-fall") || ownedManeuverFeats.has("fury-s-fall"))) {
+    const dexMod = actor.abilityMods.dex ?? 0;
+    if (dexMod !== 0) {
+      entries.push({
+        target: "cmb",
+        value: dexMod,
+        bonusType: "untyped",
+        sourceTag: "feat:furys-fall",
+        sourceLabel: "Fury's Fall (Dex)",
+        abilitySource: "dex",
+        abilityDerivation: "untypedAbilityMod",
+      });
+    }
+  }
+
   if (actor.cmbBonus !== 0) {
     entries.push({
       target: "cmb",
@@ -4225,30 +4428,9 @@ function synthesizeManeuverStrike(params: {
     });
   }
 
-  // Master Spec v2.5 L3.5: Grant weapon bonuses for trip/disarm/sunder OR any maneuver matching a
-  // weapon's explicit maneuver trait; PF1 RAW grants +2 untyped bonus on Disarm for disarm weapons,
-  // while Trip grants drop-to-avoid-counter-trip eligibility (NOT an untyped +2).
-  const weaponHasManeuverTrait = (wep: NormalizedStrikeItem | null, mid: CombatManeuverId): boolean => {
-    if (!wep) return false;
-    const aliases: Readonly<Record<string, readonly string[]>> = {
-      trip: ["trp", "trip"],
-      disarm: ["dis", "disarm"],
-      sunder: ["snd", "sunder"],
-      grapple: ["grp", "grapple"],
-      reposition: ["rep", "reposition"],
-      bullRush: ["bull-rush", "bullrush"],
-      drag: ["drag"],
-      dirtyTrick: ["dirty-trick", "dirtytrick"],
-    };
-    const keys = aliases[mid] ?? [mid.toLowerCase()];
-    for (const k of keys) {
-      if (wep.properties.has(k)) return true;
-      if (wep.specialQualities.some((q) => q.trim().toLowerCase() === k)) return true;
-    }
-    return false;
-  };
-  const hasExplicitManeuverTrait = weaponHasManeuverTrait(primaryMeleeWeapon, maneuverId);
-  if ((WEAPON_BASED_MANEUVERS.has(maneuverId) || hasExplicitManeuverTrait) && primaryMeleeWeapon) {
+  // Weapon bonus inheritance (trip/disarm/sunder OR explicit weapon maneuver trait such as Mancatcher grapple)
+  const weaponEnhOrMwkApplies = (WEAPON_BASED_MANEUVERS.has(maneuverId) || hasExplicitManeuverTrait || maneuverId === "aid-another") && primaryMeleeWeapon !== null;
+  if (weaponEnhOrMwkApplies && primaryMeleeWeapon) {
     if (primaryMeleeWeapon.enh > 0) {
       entries.push({
         target: "cmb",
@@ -4275,6 +4457,39 @@ function synthesizeManeuverStrike(params: {
         sourceLabel: `${primaryMeleeWeapon.name} (Disarm +2)`,
       });
     }
+    // Inherit Weapon Focus / Greater Weapon Focus on weapon-based or trait-matched maneuvers
+    const wfBonus =
+      (choiceMatchesWeapon(actor.weaponChoices.weaponFocus, primaryMeleeWeapon) ? 1 : 0)
+      + (choiceMatchesWeapon(actor.weaponChoices.greaterWeaponFocus, primaryMeleeWeapon) ? 1 : 0);
+    if (wfBonus > 0) {
+      entries.push({
+        target: "cmb",
+        value: wfBonus,
+        bonusType: "untyped",
+        sourceTag: `feat:weapon-focus:${primaryMeleeWeapon.id}`,
+        sourceLabel: wfBonus >= 2 ? "Greater Weapon Focus" : "Weapon Focus",
+      });
+    }
+  }
+
+  // Unarmed Disarm -4 and Grapple <2 free hands -4 (CRB p. 199)
+  if (maneuverId === "disarm" && primaryMeleeWeapon === null) {
+    entries.push({
+      target: "cmb",
+      value: -4,
+      bonusType: "penalty",
+      sourceTag: "maneuver:disarm:unarmed",
+      sourceLabel: "Unarmed Disarm (-4)",
+    });
+  }
+  if (maneuverId === "grapple" && actor.freeHands !== undefined && actor.freeHands < 2) {
+    entries.push({
+      target: "cmb",
+      value: -4,
+      bonusType: "penalty",
+      sourceTag: "maneuver:grapple:fewer-than-two-hands",
+      sourceLabel: "Grapple (<2 Free Hands, -4)",
+    });
   }
 
   for (let i = 0; i < actor.bonusEntries.length; i += 1) {
@@ -4452,6 +4667,19 @@ function synthesizeManeuverStrike(params: {
     rangeIncrementFt: null,
     reachFt: actor.reachFt,
     maneuverId,
+    ...(unifiedManeuver
+      ? {
+        maneuverMeta: {
+          provokesAoo: unifiedManeuver.provokesAoo,
+          targetProvokesAooOnSuccess: unifiedManeuver.targetProvokesAooOnSuccess,
+          actionType: unifiedManeuver.actionType,
+          defenseKind: unifiedManeuver.defenseKind,
+          aidAnotherBonus: unifiedManeuver.aidAnotherBonus,
+          furysFallApplied: unifiedManeuver.furysFallApplied,
+          furysFallBlockedByFaq: unifiedManeuver.furysFallBlockedByFaq,
+        },
+      }
+      : {}),
     shadowed: res.shadowedModifiers,
     breakdown: {
       attackTotal: res.total,

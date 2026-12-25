@@ -348,22 +348,31 @@ describe("Wave C5 Part 1 — Universal Monster Rules & Special Senses Engine", (
       expect(flying.sensesTriggered).toEqual([]);
     });
 
-    it("Lifesense detects living/undead and negates concealment, but ignores constructs", () => {
+    it("Lifesense detects living non-dead creatures ONLY and negates concealment, ignoring undead/dead/constructs", () => {
+      const living = evaluateSpecialSensesDetection({
+        senses: { lifesenseFt: 60 },
+        distanceFt: 40,
+        target: { isInvisible: true, inMagicalDarkness: true, isLiving: true },
+      });
+      expect(living.detected).toBe(true);
+      expect(living.pinpointed).toBe(true);
+      expect(living.effectiveConcealmentPercent).toBe(0);
+      expect(living.visualConcealmentNegated).toBe(true);
+      expect(living.sensesTriggered).toContain("lifesense");
+
       const undead = evaluateSpecialSensesDetection({
         senses: { lifesenseFt: 60 },
         distanceFt: 40,
-        target: { isInvisible: true, inMagicalDarkness: true, isLivingOrUndead: true },
+        target: { isInvisible: true, inMagicalDarkness: true, isUndead: true, isLivingOrUndead: true },
       });
-      expect(undead.detected).toBe(true);
-      expect(undead.pinpointed).toBe(true);
-      expect(undead.effectiveConcealmentPercent).toBe(0);
-      expect(undead.visualConcealmentNegated).toBe(true);
-      expect(undead.sensesTriggered).toContain("lifesense");
+      expect(undead.detected).toBe(false);
+      expect(undead.pinpointed).toBe(false);
+      expect(undead.effectiveConcealmentPercent).toBe(50);
 
       const construct = evaluateSpecialSensesDetection({
         senses: { lifesenseFt: 60 },
         distanceFt: 20,
-        target: { inMundaneDarkness: true, isLivingOrUndead: false },
+        target: { inMundaneDarkness: true, isLiving: false },
       });
       expect(construct.detected).toBe(false);
       expect(construct.pinpointed).toBe(false);

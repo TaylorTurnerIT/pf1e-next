@@ -425,7 +425,10 @@ export const PF1_NEXT_CONDITIONS: Readonly<Record<PF1ConditionId, PF1ConditionDe
     name: "Cowering",
     aliases: ["cower"],
     summary: "Frozen in fear: can take no actions, takes -2 penalty to AC, and loses Dexterity bonus to AC.",
+    track: "fear",
+    trackRank: 4,
     impliedConditions: [],
+    supersedesConditions: ["shaken", "frightened", "panicked"],
     denyDexToAC: true,
     effectiveDexZero: false,
     effectiveStrZero: false,
@@ -433,6 +436,7 @@ export const PF1_NEXT_CONDITIONS: Readonly<Record<PF1ConditionId, PF1ConditionDe
     immobile: true,
     blocksRunOrCharge: true,
     blocksAoO: true,
+    blocksImmediateActions: true,
     blocksSpellcasting: true,
     blocksTwoHandedActions: true,
     dropsHeldItems: false,
@@ -459,6 +463,7 @@ export const PF1_NEXT_CONDITIONS: Readonly<Record<PF1ConditionId, PF1ConditionDe
     immobile: true,
     blocksRunOrCharge: true,
     blocksAoO: true,
+    blocksImmediateActions: true,
     blocksSpellcasting: true,
     blocksTwoHandedActions: true,
     dropsHeldItems: false,
@@ -739,6 +744,7 @@ export const PF1_NEXT_CONDITIONS: Readonly<Record<PF1ConditionId, PF1ConditionDe
     immobile: true,
     blocksRunOrCharge: true,
     blocksAoO: true,
+    blocksImmediateActions: true,
     blocksSpellcasting: true,
     blocksTwoHandedActions: true,
     dropsHeldItems: false,
@@ -1075,6 +1081,7 @@ export const PF1_NEXT_CONDITIONS: Readonly<Record<PF1ConditionId, PF1ConditionDe
     immobile: false,
     blocksRunOrCharge: true,
     blocksAoO: true,
+    blocksImmediateActions: true,
     blocksSpellcasting: true,
     blocksConcentration: true,
     blocksTwoHandedActions: false,
@@ -1104,7 +1111,7 @@ export const PF1_NEXT_CONDITIONS: Readonly<Record<PF1ConditionId, PF1ConditionDe
     immobile: false,
     blocksRunOrCharge: false,
     blocksAoO: true,
-    blocksSpellcasting: true,
+    blocksSpellcasting: false,
     blocksTwoHandedActions: false,
     dropsHeldItems: true,
     actionRestriction: "unrestricted",
@@ -1394,7 +1401,7 @@ export const PF1_NEXT_CONDITIONS: Readonly<Record<PF1ConditionId, PF1ConditionDe
     effectiveStrZero: false,
     speedMultiplier: 1,
     immobile: false,
-    blocksRunOrCharge: true,
+    blocksRunOrCharge: false,
     blocksAoO: false,
     blocksSpellcasting: false,
     blocksTwoHandedActions: false,
@@ -1488,9 +1495,219 @@ const ALIAS_LOOKUP: ReadonlyMap<string, PF1ConditionId> = (() => {
 })();
 
 const FEAR_TRACK: readonly PF1ConditionId[] = Object.freeze(["shaken", "frightened", "panicked"]);
+const FEAR_EXCLUSIVE_TRACK: readonly PF1ConditionId[] = Object.freeze(["shaken", "frightened", "panicked", "cowering"]);
 const FATIGUE_TRACK: readonly PF1ConditionId[] = Object.freeze(["fatigued", "exhausted"]);
 const DYING_TRACK: readonly PF1ConditionId[] = Object.freeze(["disabled", "stable", "dying", "dead"]);
 const GRAPPLE_TRACK: readonly PF1ConditionId[] = Object.freeze(["grappled", "pinned"]);
+
+/* -------------------------------------------------------------------------- */
+/*  Canonical Creature-Type Condition & Trait Immunities (Bestiary pp. 307-309)*/
+/* -------------------------------------------------------------------------- */
+
+export type CanonicalImmuneCreatureType =
+  | "undead"
+  | "construct"
+  | "plant"
+  | "elemental"
+  | "vermin"
+  | "ooze";
+
+/**
+ * Bestiary pp. 307-309 creature-type trait immunities:
+ * - `undead`: immune to physical ability damage ONLY (`str/dex/con`) — vulnerable to `int/wis/cha` damage!
+ * - `construct`: immune to ALL 6 ability damage scores (`ability-damage`).
+ * - `plant`, `elemental`, `vermin`, `ooze`: canonical type immunity bundles.
+ */
+export const CREATURE_TYPE_IMMUNITIES: Readonly<Record<CanonicalImmuneCreatureType, readonly string[]>> = Object.freeze({
+  undead: Object.freeze([
+    "mind-affecting",
+    "bleed",
+    "death",
+    "disease",
+    "paralysis",
+    "paralyzed",
+    "poison",
+    "sleep",
+    "stun",
+    "stunned",
+    "fatigue",
+    "fatigued",
+    "exhausted",
+    "energy-drain",
+    "nonlethal",
+    "ability-drain",
+    "ability-damage-str",
+    "ability-damage-dex",
+    "ability-damage-con",
+    "fear",
+    "shaken",
+    "frightened",
+    "panicked",
+    "cowering",
+    "dazed",
+    "confused",
+    "fascinated",
+    "sickened",
+    "nauseated",
+    "fortitude-non-object",
+  ]),
+  construct: Object.freeze([
+    "mind-affecting",
+    "bleed",
+    "death",
+    "disease",
+    "necromancy",
+    "paralysis",
+    "paralyzed",
+    "poison",
+    "sleep",
+    "stun",
+    "stunned",
+    "fatigue",
+    "fatigued",
+    "exhausted",
+    "energy-drain",
+    "nonlethal",
+    "ability-drain",
+    "ability-damage",
+    "ability-damage-str",
+    "ability-damage-dex",
+    "ability-damage-con",
+    "ability-damage-int",
+    "ability-damage-wis",
+    "ability-damage-cha",
+    "fear",
+    "shaken",
+    "frightened",
+    "panicked",
+    "cowering",
+    "dazed",
+    "confused",
+    "fascinated",
+    "sickened",
+    "nauseated",
+    "fortitude-non-object",
+  ]),
+  plant: Object.freeze([
+    "mind-affecting",
+    "paralysis",
+    "paralyzed",
+    "poison",
+    "polymorph",
+    "sleep",
+    "stun",
+    "stunned",
+    "fear",
+    "shaken",
+    "frightened",
+    "panicked",
+    "cowering",
+    "dazed",
+    "confused",
+    "fascinated",
+  ]),
+  elemental: Object.freeze([
+    "bleed",
+    "paralysis",
+    "paralyzed",
+    "poison",
+    "sleep",
+    "stun",
+    "stunned",
+    "critical-hits",
+    "flanking",
+    "precision",
+  ]),
+  vermin: Object.freeze([
+    "mind-affecting",
+    "fear",
+    "shaken",
+    "frightened",
+    "panicked",
+    "cowering",
+    "dazed",
+    "confused",
+    "fascinated",
+    "sleep",
+  ]),
+  ooze: Object.freeze([
+    "mind-affecting",
+    "gaze",
+    "visual",
+    "illusion-visual",
+    "poison",
+    "sleep",
+    "paralysis",
+    "paralyzed",
+    "polymorph",
+    "stun",
+    "stunned",
+    "critical-hits",
+    "flanking",
+    "precision",
+    "trip",
+    "prone",
+    "fear",
+    "shaken",
+    "frightened",
+    "panicked",
+    "cowering",
+    "dazed",
+    "confused",
+    "fascinated",
+  ]),
+});
+
+const CREATURE_TYPE_ALIAS_MAP: Readonly<Record<string, CanonicalImmuneCreatureType>> = Object.freeze({
+  undead: "undead",
+  construct: "construct",
+  constructs: "construct",
+  plant: "plant",
+  plants: "plant",
+  elemental: "elemental",
+  elementals: "elemental",
+  vermin: "vermin",
+  ooze: "ooze",
+  oozes: "ooze",
+});
+
+/**
+ * Returns the union of mandatory PF1e RAW condition & trait immunities derived from an actor's
+ * creature types (`undead`, `construct`, `plant`, `elemental`, `vermin`, `ooze`).
+ * Intelligent (`isMindless === false`) vermin do not receive mindless `mind-affecting` immunity.
+ */
+export function getCreatureTypeImmunities(
+  creatureTypes: Iterable<string> | null | undefined,
+  options: { readonly isMindless?: boolean } = {},
+): readonly string[] {
+  if (!creatureTypes) return Object.freeze([]);
+  const out = new Set<string>();
+  for (const raw of creatureTypes) {
+    const key = String(raw ?? "").trim().toLowerCase().replace(/[\s_-]+/g, "");
+    const canonical = CREATURE_TYPE_ALIAS_MAP[key];
+    if (!canonical) continue;
+    if (canonical === "vermin" && options.isMindless === false) {
+      continue;
+    }
+    for (const imm of CREATURE_TYPE_IMMUNITIES[canonical]) {
+      out.add(imm);
+    }
+  }
+  return Object.freeze([...out]);
+}
+
+/**
+ * Checks whether a creature of `creatureTypes` is immune to ability damage to a specific score
+ * (Bestiary pp. 307-309: Undead are immune to physical `str`/`dex`/`con` damage ONLY, while
+ * Constructs are immune to all 6 ability scores).
+ */
+export function isAbilityDamageImmuneForCreatureTypes(
+  ability: "str" | "dex" | "con" | "int" | "wis" | "cha",
+  creatureTypes: Iterable<string> | null | undefined,
+): boolean {
+  const imm = new Set(getCreatureTypeImmunities(creatureTypes));
+  return imm.has("ability-damage") || imm.has(`ability-damage-${ability}`);
+}
 
 const ACTION_RESTRICTION_SEVERITY: Readonly<Record<ActionRestrictionKind, number>> = Object.freeze({
   unrestricted: 0,
@@ -1526,15 +1743,27 @@ export function getConditionRules(conditionId: string): readonly PF1RuleElementS
 export interface EscalateConditionOptions {
   /** Condition or trait immunities (e.g. `"fear"`, `"fatigue"`, `"paralyzed"`, `"mind-affecting"`). */
   readonly immunities?: Iterable<string>;
+  /** Optional creature types whose mandatory trait immunities should be merged automatically. */
+  readonly creatureTypes?: Iterable<string>;
   /** Paladin Aura of Courage (3rd-level Su): grants immunity to fear unless suppressed. */
   readonly hasPaladinAuraOfCourage?: boolean;
   /** Antipaladin Aura of Cowardice (3rd-level Su): strips fear immunity within 10 ft. */
   readonly fearImmunitySuppressed?: boolean;
+  /** Optional list of stripped immunities (e.g. `["fear"]` from Aura of Cowardice). */
+  readonly strippedImmunities?: Iterable<string>;
   /**
    * When false (e.g. Demoralize or Bardic Dirge of Doom), fear effects cannot escalate
    * beyond the incoming fear tier. Default: `true` (standard CRB p. 567 cumulative fear).
    */
   readonly allowFearEscalation?: boolean;
+  /** Optional source ID of the incoming condition effect (same source NEVER escalates, CRB p. 208). */
+  readonly sourceId?: string | null;
+  /** Source IDs currently active on the matching condition track. */
+  readonly existingSourceIds?: Iterable<string>;
+  /** Optional existing duration in rounds on the track (used to guarantee longer duration is preserved). */
+  readonly existingDurationRounds?: number | null;
+  /** Optional incoming duration in rounds. */
+  readonly incomingDurationRounds?: number | null;
 }
 
 export interface ConditionEscalationResult {
@@ -1543,14 +1772,28 @@ export interface ConditionEscalationResult {
   readonly blockedByImmunity: boolean;
   readonly escalatedFrom: PF1ConditionId | null;
   readonly escalatedTo: PF1ConditionId | null;
+  /** Preserved duration (`max(existing, incoming)`) when numeric durations were provided. */
+  readonly preservedDurationRounds?: number | null;
   readonly reason:
     | "applied"
     | "escalated"
     | "superseded-lower-tier"
     | "already-at-higher-tier"
     | "already-active"
+    | "same-source-no-escalation"
     | "blocked-by-immunity"
     | "unknown-condition";
+}
+
+function mergeDurationRounds(
+  existing: number | null | undefined,
+  incoming: number | null | undefined,
+): number | null | undefined {
+  const hasExisting = typeof existing === "number" && Number.isFinite(existing) && existing >= 0;
+  const hasIncoming = typeof incoming === "number" && Number.isFinite(incoming) && incoming >= 0;
+  if (!hasExisting && !hasIncoming) return undefined;
+  if (hasExisting && hasIncoming) return Math.max(existing, incoming);
+  return hasExisting ? existing : incoming;
 }
 
 function normalizeConditionSet(activeConditions: Iterable<string>): PF1ConditionId[] {
@@ -1573,20 +1816,43 @@ export function hasImmunityToCondition(
       immSet.add(imm.trim().toLowerCase());
     }
   }
-  const rawLower = typeof rawIncoming === "string" ? rawIncoming.trim().toLowerCase() : "";
-  if (rawLower && immSet.has(rawLower)) {
-    return true;
+  if (options.creatureTypes) {
+    for (const imm of getCreatureTypeImmunities(options.creatureTypes)) {
+      immSet.add(imm);
+    }
+  }
+  const strippedSet = new Set<string>();
+  if (options.strippedImmunities) {
+    for (const st of options.strippedImmunities) {
+      strippedSet.add(String(st).trim().toLowerCase());
+    }
+  }
+  const fearSuppressed = Boolean(options.fearImmunitySuppressed) || strippedSet.has("fear");
+  for (const st of strippedSet) {
+    immSet.delete(st);
   }
 
+  const rawLower = typeof rawIncoming === "string" ? rawIncoming.trim().toLowerCase() : "";
   const def = PF1_NEXT_CONDITIONS[target];
+
   if (def.track === "fear") {
-    if (options.fearImmunitySuppressed) {
+    if (fearSuppressed) {
       return false;
     }
     if (options.hasPaladinAuraOfCourage) {
       return true;
     }
-    return immSet.has("fear") || immSet.has("mindaffecting") || immSet.has("mind-affecting") || immSet.has(target);
+    return (
+      immSet.has("fear")
+      || immSet.has("mindaffecting")
+      || immSet.has("mind-affecting")
+      || immSet.has(target)
+      || (rawLower.length > 0 && immSet.has(rawLower))
+    );
+  }
+
+  if (rawLower && immSet.has(rawLower)) {
+    return true;
   }
 
   if (def.track === "fatigue") {
@@ -1661,9 +1927,63 @@ export function escalateCondition(
 
   const nextSet = new Set<PF1ConditionId>(current);
   const incomingDef = PF1_NEXT_CONDITIONS[incoming];
+  const preservedDurationRounds = mergeDurationRounds(
+    options.existingDurationRounds,
+    options.incomingDurationRounds,
+  );
+  const withDuration = (
+    res: Omit<ConditionEscalationResult, "preservedDurationRounds">,
+  ): ConditionEscalationResult => ({
+    ...res,
+    ...(preservedDurationRounds !== undefined ? { preservedDurationRounds } : {}),
+  });
 
-  // 1. Fear Track (CRB p. 567): cumulative escalation shaken -> frightened -> panicked
+  const normalizedSourceId = typeof options.sourceId === "string" && options.sourceId.trim().length > 0
+    ? options.sourceId.trim().toLowerCase()
+    : null;
+  const existingSources = new Set<string>();
+  if (options.existingSourceIds) {
+    for (const s of options.existingSourceIds) {
+      const clean = String(s ?? "").trim().toLowerCase();
+      if (clean) existingSources.add(clean);
+    }
+  }
+  const isSameSource = normalizedSourceId !== null && existingSources.has(normalizedSourceId);
+
+  // 1. Fear Track (CRB p. 567): cumulative escalation shaken -> frightened -> panicked (+ cowering rank 4)
   if (incomingDef.track === "fear") {
+    if (nextSet.has("cowering")) {
+      return withDuration({
+        conditions: [...nextSet],
+        applied: "cowering",
+        blockedByImmunity: false,
+        escalatedFrom: null,
+        escalatedTo: null,
+        reason: incoming === "cowering"
+          ? (isSameSource ? "same-source-no-escalation" : "already-active")
+          : "already-at-higher-tier",
+      });
+    }
+
+    if (incoming === "cowering") {
+      let superseded: PF1ConditionId | null = null;
+      for (const fearId of FEAR_EXCLUSIVE_TRACK) {
+        if (nextSet.has(fearId) && fearId !== "cowering") {
+          superseded = fearId;
+          nextSet.delete(fearId);
+        }
+      }
+      nextSet.add("cowering");
+      return withDuration({
+        conditions: [...nextSet],
+        applied: "cowering",
+        blockedByImmunity: false,
+        escalatedFrom: superseded,
+        escalatedTo: superseded ? "cowering" : null,
+        reason: superseded ? "superseded-lower-tier" : "applied",
+      });
+    }
+
     let highestExistingRank = 0;
     let highestExistingId: PF1ConditionId | null = null;
     for (const id of current) {
@@ -1677,14 +1997,29 @@ export function escalateCondition(
 
     if (highestExistingRank === 0) {
       nextSet.add(incoming);
-      return {
+      return withDuration({
         conditions: [...nextSet],
         applied: incoming,
         blockedByImmunity: false,
         escalatedFrom: null,
         escalatedTo: null,
         reason: "applied",
-      };
+      });
+    }
+
+    if (isSameSource) {
+      const targetRank = Math.max(highestExistingRank, incomingRank);
+      const targetId = FEAR_TRACK[targetRank - 1]!;
+      for (const fearId of FEAR_TRACK) nextSet.delete(fearId);
+      nextSet.add(targetId);
+      return withDuration({
+        conditions: [...nextSet],
+        applied: targetId,
+        blockedByImmunity: false,
+        escalatedFrom: null,
+        escalatedTo: null,
+        reason: "same-source-no-escalation",
+      });
     }
 
     const allowEscalation = options.allowFearEscalation !== false;
@@ -1699,114 +2034,126 @@ export function escalateCondition(
     nextSet.add(targetId);
 
     if (targetRank > highestExistingRank) {
-      return {
+      return withDuration({
         conditions: [...nextSet],
         applied: targetId,
         blockedByImmunity: false,
         escalatedFrom: highestExistingId,
         escalatedTo: targetId,
         reason: "escalated",
-      };
+      });
     }
 
-    return {
+    return withDuration({
       conditions: [...nextSet],
       applied: targetId,
       blockedByImmunity: false,
       escalatedFrom: null,
       escalatedTo: null,
       reason: highestExistingRank > incomingRank ? "already-at-higher-tier" : "already-active",
-    };
+    });
   }
 
-  // 2. Fatigue Track (CRB p. 567): fatigued + fatigued -> exhausted
+  // 2. Fatigue Track (CRB p. 567): fatigued + fatigued -> exhausted (never from same source)
   if (incomingDef.track === "fatigue") {
     const hasFatigued = nextSet.has("fatigued");
     const hasExhausted = nextSet.has("exhausted");
 
     if (hasExhausted) {
       nextSet.delete("fatigued");
-      return {
+      return withDuration({
         conditions: [...nextSet],
         applied: "exhausted",
         blockedByImmunity: false,
         escalatedFrom: null,
         escalatedTo: null,
-        reason: incoming === "fatigued" ? "already-at-higher-tier" : "already-active",
-      };
+        reason: incoming === "fatigued"
+          ? "already-at-higher-tier"
+          : (isSameSource ? "same-source-no-escalation" : "already-active"),
+      });
     }
 
     if (hasFatigued) {
+      if (isSameSource && incoming === "fatigued") {
+        return withDuration({
+          conditions: [...nextSet],
+          applied: "fatigued",
+          blockedByImmunity: false,
+          escalatedFrom: null,
+          escalatedTo: null,
+          reason: "same-source-no-escalation",
+        });
+      }
       nextSet.delete("fatigued");
       nextSet.add("exhausted");
-      return {
+      return withDuration({
         conditions: [...nextSet],
         applied: "exhausted",
         blockedByImmunity: false,
         escalatedFrom: "fatigued",
         escalatedTo: "exhausted",
         reason: "escalated",
-      };
+      });
     }
 
     nextSet.add(incoming);
-    return {
+    return withDuration({
       conditions: [...nextSet],
       applied: incoming,
       blockedByImmunity: false,
       escalatedFrom: null,
       escalatedTo: null,
       reason: "applied",
-    };
+    });
   }
 
-  // 3. Grapple Track (CRB p. 568): pinned supersedes grappled (never stack)
+  // 3. Grapple Track (CRB p. 568): pinned supersedes grappled (never stack, preserves longer duration)
   if (incomingDef.track === "grapple") {
     if (incoming === "pinned") {
       const hadGrappled = nextSet.delete("grappled");
       nextSet.add("pinned");
-      return {
+      return withDuration({
         conditions: [...nextSet],
         applied: "pinned",
         blockedByImmunity: false,
         escalatedFrom: hadGrappled ? "grappled" : null,
         escalatedTo: hadGrappled ? "pinned" : null,
         reason: hadGrappled ? "superseded-lower-tier" : "applied",
-      };
+      });
     }
     if (nextSet.has("pinned")) {
-      return {
+      return withDuration({
         conditions: [...nextSet],
         applied: "pinned",
         blockedByImmunity: false,
         escalatedFrom: null,
         escalatedTo: null,
         reason: "already-at-higher-tier",
-      };
+      });
     }
     const alreadyHad = nextSet.has("grappled");
     nextSet.add("grappled");
-    return {
+    return withDuration({
       conditions: [...nextSet],
       applied: "grappled",
       blockedByImmunity: false,
       escalatedFrom: null,
       escalatedTo: null,
-      reason: alreadyHad ? "already-active" : "applied",
-    };
+      reason: alreadyHad ? (isSameSource ? "same-source-no-escalation" : "already-active") : "applied",
+    });
   }
 
   // 4. Dying Track: disabled (1) -> stable (2) -> dying (3) -> dead (4)
   if (incomingDef.track === "dying") {
     if (nextSet.has("dead") && incoming !== "dead") {
-      return {
+      return withDuration({
         conditions: [...nextSet],
         applied: "dead",
         blockedByImmunity: false,
         escalatedFrom: null,
         escalatedTo: null,
         reason: "already-at-higher-tier",
-      };
+      });
     }
     let previous: PF1ConditionId | null = null;
     for (const dyingId of DYING_TRACK) {
@@ -1816,27 +2163,332 @@ export function escalateCondition(
       }
     }
     nextSet.add(incoming);
-    return {
+    return withDuration({
       conditions: [...nextSet],
       applied: incoming,
       blockedByImmunity: false,
       escalatedFrom: previous && previous !== incoming ? previous : null,
       escalatedTo: previous && previous !== incoming ? incoming : null,
       reason: previous === incoming ? "already-active" : (previous ? "superseded-lower-tier" : "applied"),
-    };
+    });
   }
 
   // 5. Standalone condition
   const alreadyPresent = nextSet.has(incoming);
   nextSet.add(incoming);
-  return {
+  return withDuration({
     conditions: [...nextSet],
     applied: incoming,
     blockedByImmunity: false,
     escalatedFrom: null,
     escalatedTo: null,
     reason: alreadyPresent ? "already-active" : "applied",
+  });
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Source-Tracked, Duration-Preserving Condition Ledger (CRB pp. 208, 567)   */
+/* -------------------------------------------------------------------------- */
+
+export interface ConditionSourceInstance {
+  readonly sourceId: string;
+  readonly conditionId: PF1ConditionId;
+  /** Remaining rounds (`null` = indefinite / aura-maintained). */
+  readonly remainingTurns: number | null;
+  /** When `false` (e.g. Demoralize, Dirge of Doom), cannot escalate fear above its own tier. */
+  readonly allowEscalation: boolean;
+}
+
+export interface TrackedConditionApplyInput {
+  readonly sourceId: string;
+  readonly conditionId: string;
+  readonly durationTurns?: number | null;
+  readonly allowEscalation?: boolean;
+}
+
+export interface TrackedConditionResolution {
+  readonly instances: readonly ConditionSourceInstance[];
+  readonly effectiveConditions: readonly PF1ConditionId[];
+  readonly effectiveDurations: Readonly<Partial<Record<PF1ConditionId, number | null>>>;
+  readonly blockedByImmunity: boolean;
+  readonly escalated: boolean;
+  readonly sameSourceRefreshed: boolean;
+}
+
+function maxNullableDuration(a: number | null, b: number | null): number | null {
+  if (a === null || b === null) return null;
+  return Math.max(a, b);
+}
+
+/**
+ * Derives the exact active PF1e conditions and preserved durations from source-keyed instances.
+ * - Distinct overlapping fear instances escalate ONLY during overlap and downgrade cleanly when
+ *   the shorter instance expires (never wiping the longer underlying duration!).
+ * - Same `sourceId` never stacks/escalates.
+ * - Distinct overlapping `fatigued` instances escalate to `exhausted` during overlap and
+ *   preserve the longer remaining duration.
+ * - `pinned` supersedes `grappled` while keeping the longer underlying grapple duration.
+ */
+export function resolveEffectiveTrackedConditions(
+  instances: readonly ConditionSourceInstance[],
+): {
+  readonly effectiveConditions: readonly PF1ConditionId[];
+  readonly effectiveDurations: Readonly<Partial<Record<PF1ConditionId, number | null>>>;
+} {
+  const effectiveSet = new Set<PF1ConditionId>();
+  const durations: Partial<Record<PF1ConditionId, number | null>> = {};
+
+  const recordDuration = (cond: PF1ConditionId, turns: number | null): void => {
+    if (cond in durations) {
+      durations[cond] = maxNullableDuration(durations[cond] ?? null, turns);
+    } else {
+      durations[cond] = turns;
+    }
   };
+
+  // Fear track
+  const fearInstances = instances.filter((inst) => PF1_NEXT_CONDITIONS[inst.conditionId].track === "fear");
+  if (fearInstances.length > 0) {
+    const coweringInsts = fearInstances.filter((i) => i.conditionId === "cowering");
+    let longestFearDuration: number | null = fearInstances[0]!.remainingTurns;
+    for (let i = 1; i < fearInstances.length; i += 1) {
+      longestFearDuration = maxNullableDuration(longestFearDuration, fearInstances[i]!.remainingTurns);
+    }
+
+    if (coweringInsts.length > 0) {
+      effectiveSet.add("cowering");
+      durations.cowering = longestFearDuration;
+    } else {
+      // Deduplicate by sourceId (keeping highest rank & longest duration per distinct source)
+      const bySource = new Map<string, { rank: number; turns: number | null; allowEscalation: boolean }>();
+      for (const inst of fearInstances) {
+        const rank = FEAR_TRACK.indexOf(inst.conditionId) + 1;
+        const key = inst.sourceId.trim().toLowerCase();
+        const prev = bySource.get(key);
+        if (!prev) {
+          bySource.set(key, { rank, turns: inst.remainingTurns, allowEscalation: inst.allowEscalation });
+        } else {
+          bySource.set(key, {
+            rank: Math.max(prev.rank, rank),
+            turns: maxNullableDuration(prev.turns, inst.remainingTurns),
+            allowEscalation: prev.allowEscalation || inst.allowEscalation,
+          });
+        }
+      }
+
+      const distinct = [...bySource.values()];
+      const escalating = distinct.filter((d) => d.allowEscalation);
+      const nonEscalatingMax = distinct
+        .filter((d) => !d.allowEscalation)
+        .reduce((m, d) => Math.max(m, d.rank), 0);
+      const escalatingRank = escalating.length > 0
+        ? Math.min(FEAR_TRACK.length, escalating.reduce((sum, d) => sum + d.rank, 0))
+        : 0;
+      const finalRank = Math.max(nonEscalatingMax, escalatingRank);
+      const finalCond = FEAR_TRACK[Math.max(0, finalRank - 1)]!;
+      effectiveSet.add(finalCond);
+      durations[finalCond] = longestFearDuration;
+    }
+  }
+
+  // Fatigue track
+  const fatigueInstances = instances.filter((inst) => PF1_NEXT_CONDITIONS[inst.conditionId].track === "fatigue");
+  if (fatigueInstances.length > 0) {
+    const bySource = new Map<string, { id: PF1ConditionId; turns: number | null }>();
+    let longestFatigueDuration: number | null = fatigueInstances[0]!.remainingTurns;
+    for (const inst of fatigueInstances) {
+      longestFatigueDuration = maxNullableDuration(longestFatigueDuration, inst.remainingTurns);
+      const key = inst.sourceId.trim().toLowerCase();
+      const prev = bySource.get(key);
+      if (!prev) {
+        bySource.set(key, { id: inst.conditionId, turns: inst.remainingTurns });
+      } else {
+        bySource.set(key, {
+          id: prev.id === "exhausted" || inst.conditionId === "exhausted" ? "exhausted" : "fatigued",
+          turns: maxNullableDuration(prev.turns, inst.remainingTurns),
+        });
+      }
+    }
+    const distinctFatigue = [...bySource.values()];
+    const hasExhausted = distinctFatigue.some((d) => d.id === "exhausted");
+    const effectiveFatigue: PF1ConditionId = hasExhausted || distinctFatigue.length >= 2 ? "exhausted" : "fatigued";
+    effectiveSet.add(effectiveFatigue);
+    durations[effectiveFatigue] = longestFatigueDuration;
+  }
+
+  // Grapple track
+  const grappleInstances = instances.filter((inst) => PF1_NEXT_CONDITIONS[inst.conditionId].track === "grapple");
+  if (grappleInstances.length > 0) {
+    let longestGrapple: number | null = grappleInstances[0]!.remainingTurns;
+    let hasPinned = false;
+    for (const inst of grappleInstances) {
+      longestGrapple = maxNullableDuration(longestGrapple, inst.remainingTurns);
+      if (inst.conditionId === "pinned") hasPinned = true;
+    }
+    const cond: PF1ConditionId = hasPinned ? "pinned" : "grappled";
+    effectiveSet.add(cond);
+    durations[cond] = longestGrapple;
+  }
+
+  // Dying track
+  const dyingInstances = instances.filter((inst) => PF1_NEXT_CONDITIONS[inst.conditionId].track === "dying");
+  if (dyingInstances.length > 0) {
+    let maxIdx = -1;
+    let longestDying: number | null = dyingInstances[0]!.remainingTurns;
+    for (const inst of dyingInstances) {
+      longestDying = maxNullableDuration(longestDying, inst.remainingTurns);
+      const idx = DYING_TRACK.indexOf(inst.conditionId);
+      if (idx > maxIdx) maxIdx = idx;
+    }
+    if (maxIdx >= 0) {
+      const cond = DYING_TRACK[maxIdx]!;
+      effectiveSet.add(cond);
+      durations[cond] = longestDying;
+    }
+  }
+
+  // Standalone conditions
+  for (const inst of instances) {
+    if (PF1_NEXT_CONDITIONS[inst.conditionId].track) continue;
+    effectiveSet.add(inst.conditionId);
+    recordDuration(inst.conditionId, inst.remainingTurns);
+  }
+
+  return Object.freeze({
+    effectiveConditions: Object.freeze([...effectiveSet]),
+    effectiveDurations: Object.freeze(durations),
+  });
+}
+
+/**
+ * Applies a source-tracked condition instance to an existing instance list with full immunity,
+ * same-source non-escalation, and duration preservation.
+ */
+export function applyTrackedConditionInstance(
+  existingInstances: readonly ConditionSourceInstance[],
+  incoming: TrackedConditionApplyInput,
+  options: EscalateConditionOptions = {},
+): TrackedConditionResolution {
+  const canonical = resolveConditionId(incoming.conditionId);
+  const priorResolved = resolveEffectiveTrackedConditions(existingInstances);
+  if (!canonical) {
+    return Object.freeze({
+      instances: Object.freeze([...existingInstances]),
+      effectiveConditions: priorResolved.effectiveConditions,
+      effectiveDurations: priorResolved.effectiveDurations,
+      blockedByImmunity: false,
+      escalated: false,
+      sameSourceRefreshed: false,
+    });
+  }
+
+  if (hasImmunityToCondition(canonical, options, incoming.conditionId)) {
+    return Object.freeze({
+      instances: Object.freeze([...existingInstances]),
+      effectiveConditions: priorResolved.effectiveConditions,
+      effectiveDurations: priorResolved.effectiveDurations,
+      blockedByImmunity: true,
+      escalated: false,
+      sameSourceRefreshed: false,
+    });
+  }
+
+  const cleanSource = String(incoming.sourceId ?? "").trim() || `anon:${canonical}`;
+  const cleanSourceKey = cleanSource.toLowerCase();
+  const track = PF1_NEXT_CONDITIONS[canonical].track;
+  const incomingTurns = incoming.durationTurns === undefined
+    ? null
+    : (incoming.durationTurns === null ? null : Math.max(0, Math.floor(incoming.durationTurns)));
+  const allowEscalation = incoming.allowEscalation ?? (options.allowFearEscalation !== false);
+
+  const nextInstances: ConditionSourceInstance[] = [];
+  let sameSourceRefreshed = false;
+
+  for (const inst of existingInstances) {
+    const instTrack = PF1_NEXT_CONDITIONS[inst.conditionId].track;
+    const sameTrack = track !== undefined && instTrack === track;
+    const sameId = inst.conditionId === canonical;
+    if (inst.sourceId.trim().toLowerCase() === cleanSourceKey && (sameTrack || sameId)) {
+      sameSourceRefreshed = true;
+      const keepCond = (PF1_NEXT_CONDITIONS[inst.conditionId].trackRank ?? 0) >= (PF1_NEXT_CONDITIONS[canonical].trackRank ?? 0)
+        ? inst.conditionId
+        : canonical;
+      nextInstances.push(Object.freeze({
+        sourceId: inst.sourceId,
+        conditionId: keepCond,
+        remainingTurns: maxNullableDuration(inst.remainingTurns, incomingTurns),
+        allowEscalation: inst.allowEscalation || allowEscalation,
+      }));
+    } else {
+      nextInstances.push(inst);
+    }
+  }
+
+  if (!sameSourceRefreshed) {
+    nextInstances.push(Object.freeze({
+      sourceId: cleanSource,
+      conditionId: canonical,
+      remainingTurns: incomingTurns,
+      allowEscalation,
+    }));
+  }
+
+  const nextResolved = resolveEffectiveTrackedConditions(nextInstances);
+  const escalated = !sameSourceRefreshed && nextResolved.effectiveConditions.some(
+    (c) => !priorResolved.effectiveConditions.includes(c) && c !== canonical,
+  );
+
+  return Object.freeze({
+    instances: Object.freeze(nextInstances),
+    effectiveConditions: nextResolved.effectiveConditions,
+    effectiveDurations: nextResolved.effectiveDurations,
+    blockedByImmunity: false,
+    escalated,
+    sameSourceRefreshed,
+  });
+}
+
+/**
+ * Advances all finite-duration tracked condition instances by `turns` rounds and re-derives
+ * effective track tiers dynamically (so `frightened` from 10r + 1r `shaken` downgrades cleanly
+ * back to `shaken` for the remaining 9 rounds after round 1!).
+ */
+export function tickTrackedConditionInstances(
+  existingInstances: readonly ConditionSourceInstance[],
+  turns = 1,
+): {
+  readonly instances: readonly ConditionSourceInstance[];
+  readonly expiredSourceIds: readonly string[];
+  readonly effectiveConditions: readonly PF1ConditionId[];
+  readonly effectiveDurations: Readonly<Partial<Record<PF1ConditionId, number | null>>>;
+} {
+  const step = Math.max(0, Math.floor(turns));
+  const remaining: ConditionSourceInstance[] = [];
+  const expiredSourceIds: string[] = [];
+
+  for (const inst of existingInstances) {
+    if (inst.remainingTurns === null) {
+      remaining.push(inst);
+      continue;
+    }
+    const after = inst.remainingTurns - step;
+    if (after <= 0) {
+      expiredSourceIds.push(inst.sourceId);
+    } else {
+      remaining.push(Object.freeze({
+        ...inst,
+        remainingTurns: after,
+      }));
+    }
+  }
+
+  const resolved = resolveEffectiveTrackedConditions(remaining);
+  return Object.freeze({
+    instances: Object.freeze(remaining),
+    expiredSourceIds: Object.freeze(expiredSourceIds),
+    effectiveConditions: resolved.effectiveConditions,
+    effectiveDurations: resolved.effectiveDurations,
+  });
 }
 
 /* -------------------------------------------------------------------------- */
@@ -1909,7 +2561,7 @@ export function compileActiveConditionRules(
   }
 
   // Enforce non-stacking track hierarchies even if caller passed raw overlapping conditions
-  collapseExclusiveTrack(explicitSet, FEAR_TRACK);
+  collapseExclusiveTrack(explicitSet, FEAR_EXCLUSIVE_TRACK);
   collapseExclusiveTrack(explicitSet, FATIGUE_TRACK);
   collapseExclusiveTrack(explicitSet, GRAPPLE_TRACK);
   collapseExclusiveTrack(explicitSet, DYING_TRACK);
@@ -1958,6 +2610,13 @@ export function compileActiveConditionRules(
     readonly label: string;
   }> = [];
 
+  const hasHelplessAndProne = effectiveSet.has("helpless") && effectiveSet.has("prone");
+  const isParalyzedActive = effectiveSet.has("paralyzed");
+  const hasNonParalyzedNoneRestriction = effectiveConditions.some(
+    (cid) => cid !== "paralyzed" && cid !== "helpless" && PF1_NEXT_CONDITIONS[cid].actionRestriction === "none",
+  );
+  const hasExplicitHelplessWithoutParalyzed = explicitSet.has("helpless") && !isParalyzedActive;
+
   for (const id of effectiveConditions) {
     const def = PF1_NEXT_CONDITIONS[id];
     rollOptions.add(`self:condition:${id}`);
@@ -1970,13 +2629,33 @@ export function compileActiveConditionRules(
     if (def.immobile) immobile = true;
     if (def.blocksRunOrCharge) blocksRunOrCharge = true;
     if (def.blocksAoO) blocksAoO = true;
-    if (def.blocksImmediateActions) blocksImmediateActions = true;
-    if (def.blocksSpellcasting) blocksSpellcasting = true;
-    if (def.blocksConcentration) blocksConcentration = true;
+    if (def.blocksImmediateActions) {
+      // Paralyzed implies helpless, but CRB p. 568 allows purely mental actions (incl. mental immediate actions).
+      if (!(id === "helpless" && isParalyzedActive && !hasNonParalyzedNoneRestriction)) {
+        blocksImmediateActions = true;
+      }
+    }
+    if (def.blocksSpellcasting) {
+      if (!(id === "helpless" && isParalyzedActive && !hasNonParalyzedNoneRestriction)) {
+        blocksSpellcasting = true;
+      }
+    }
+    if (def.blocksConcentration) {
+      if (!(id === "helpless" && isParalyzedActive && !hasNonParalyzedNoneRestriction)) {
+        blocksConcentration = true;
+      }
+    }
     if (def.blocksTwoHandedActions) blocksTwoHandedActions = true;
     if (def.dropsHeldItems) dropsHeldItems = true;
-    if (ACTION_RESTRICTION_SEVERITY[def.actionRestriction] > ACTION_RESTRICTION_SEVERITY[actionRestriction]) {
-      actionRestriction = def.actionRestriction;
+
+    // CRB p. 568: Paralyzed implies Helpless, yet preserves `"mental-only"` action restriction
+    // unless another incapacitating condition (e.g. unconscious, stunned, dazed) imposes `"none"`.
+    const effectiveRestriction: ActionRestrictionKind =
+      id === "helpless" && isParalyzedActive && !hasNonParalyzedNoneRestriction && !hasExplicitHelplessWithoutParalyzed
+        ? "mental-only"
+        : def.actionRestriction;
+    if (ACTION_RESTRICTION_SEVERITY[effectiveRestriction] > ACTION_RESTRICTION_SEVERITY[actionRestriction]) {
+      actionRestriction = effectiveRestriction;
     }
     if (def.concealmentMissChance && def.concealmentMissChance > concealmentMissChance) {
       concealmentMissChance = def.concealmentMissChance;
@@ -1996,6 +2675,10 @@ export function compileActiveConditionRules(
     }
 
     for (const rule of def.rules) {
+      // CRB p. 567: Helpless's -4 AC vs melee is equivalent to Prone and MUST NOT double-stack on Unconscious!
+      if (hasHelplessAndProne && id === "prone" && rule.id === "cond:prone:ac-vs-melee") {
+        continue;
+      }
       if (rule.key === "RollOption") {
         rollOptions.add(rule.option);
       }
@@ -2045,7 +2728,7 @@ export type CombatActionCategory =
 
 export interface ActionConditionRestrictionResult {
   readonly allowed: boolean;
-  readonly reason: "ok" | "nauseated-move-only" | "staggered-no-full-round" | "incapacitated";
+  readonly reason: "ok" | "nauseated-move-only" | "staggered-no-full-round" | "paralyzed-mental-only" | "incapacitated";
   readonly message: string | null;
   /** True when Staggered permits a CRB p. 198 restricted standard-action Charge (half movement up to speed). */
   readonly restrictedChargeHalfMove: boolean;
@@ -2054,6 +2737,8 @@ export interface ActionConditionRestrictionResult {
 /**
  * Evaluates PF1e RAW action-economy restrictions from active conditions (Master Spec v2.5 L2.5;
  * CegarHardening.lean:388-419):
+ * - `paralyzed` (`"mental-only"`): permits purely mental actions (`options.isPurelyMental === true`),
+ *   blocks physical movement/attacks/somatic spells (CRB p. 568).
  * - `nauseated` (`self:action:move-only`): blocks ALL attacks, ALL spells, ALL full-round actions,
  *   and ALL swift actions (permits 1 move action only).
  * - `staggered` (`self:cannot-full-round`): permits 1 move OR 1 standard action (including restricted
@@ -2063,6 +2748,7 @@ export interface ActionConditionRestrictionResult {
 export function evaluateActionConditionRestrictions(
   rawConditions: Iterable<string> | null | undefined,
   action: CombatActionCategory,
+  options: { readonly isPurelyMental?: boolean } = {},
 ): ActionConditionRestrictionResult {
   const compiled = compileActiveConditionRules(rawConditions ? Array.from(rawConditions) : []);
 
@@ -2071,6 +2757,23 @@ export function evaluateActionConditionRestrictions(
       allowed: false,
       reason: "incapacitated",
       message: "Incapacitated: cannot take actions.",
+      restrictedChargeHalfMove: false,
+    });
+  }
+
+  if (compiled.actionRestriction === "mental-only") {
+    if (options.isPurelyMental === true) {
+      return Object.freeze({
+        allowed: true,
+        reason: "ok",
+        message: null,
+        restrictedChargeHalfMove: false,
+      });
+    }
+    return Object.freeze({
+      allowed: false,
+      reason: "paralyzed-mental-only",
+      message: "Paralyzed: may take purely mental actions only (CRB p. 568).",
       restrictedChargeHalfMove: false,
     });
   }
@@ -2154,4 +2857,14 @@ export function mergeBleedAmounts(existingBleed: number, incomingBleed: number):
   const prev = Number.isFinite(existingBleed) ? Math.max(0, Math.floor(existingBleed)) : 0;
   const next = Number.isFinite(incomingBleed) ? Math.max(0, Math.floor(incomingBleed)) : 0;
   return Math.max(prev, next);
+}
+
+/**
+ * Merges overlapping Ability Damage/Drain Bleed effects per PF1e CRB p. 565:
+ * Unlike HP bleed, ability damage bleed effects stack cumulatively (`sum`).
+ */
+export function mergeAbilityBleedAmounts(existingBleed: number, incomingBleed: number): number {
+  const prev = Number.isFinite(existingBleed) ? Math.max(0, Math.floor(existingBleed)) : 0;
+  const next = Number.isFinite(incomingBleed) ? Math.max(0, Math.floor(incomingBleed)) : 0;
+  return prev + next;
 }

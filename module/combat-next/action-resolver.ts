@@ -64,7 +64,20 @@ import {
 import type { StrikeDamagePart } from "./strike-factory";
 import { composeAdditiveDamageMultiplier } from "../rules/elements/critical-spec";
 import { computeEffectiveTouchAc } from "./target-defense-adapter";
-import { SWARM_IMMUNE_COMBAT_MANEUVERS } from "./universal-monster-rules";
+import {
+  SWARM_IMMUNE_COMBAT_MANEUVERS,
+  evaluateMonsterSpecialAttack,
+  evaluateSpecialSensesDetection,
+  type MonsterSpecialAttackInput,
+  type MonsterSpecialAttackResult,
+  type ObserverSensesInput,
+  type SpecialSensesDetectionResult,
+  type TargetSenseStateInput,
+} from "./universal-monster-rules";
+import {
+  computeTripCmdLegBonus,
+  normalizeManeuverKind,
+} from "./maneuver-inheritance";
 import type { ActionResolutionOutcome, WeaponGrip } from "./index";
 
 export { createDefaultRng, createSeededRng, createSequenceRng, type CombatRng };
@@ -214,10 +227,26 @@ export interface TargetCombatProfile {
   readonly shieldAcBonus?: number;
   /** Optional creature type tags (e.g., `"undead"`, `"construct"`) for Brilliant Energy immunity. */
   readonly creatureTypes?: readonly string[];
-  /** Explicit flag marking target as undead (immune to Brilliant Energy). */
+  /** Explicit flag marking target as undead (immune to Brilliant Energy & Lifesense). */
   readonly isUndead?: boolean;
-  /** Explicit flag marking target as construct (immune to Brilliant Energy). */
+  /** Explicit flag marking target as construct (immune to Brilliant Energy & Lifesense). */
   readonly isConstruct?: boolean;
+  /** Explicit flag marking target as dead (ignored by Lifesense). */
+  readonly isDead?: boolean;
+  /** Optional target leg count / quadruped / legless state for Trip CMD bonuses & immunity (CRB p. 199). */
+  readonly legCount?: number;
+  readonly isQuadruped?: boolean;
+  readonly isLegless?: boolean;
+  readonly isFlyingOrSwimming?: boolean;
+  /** Optional Feint defense stats (CRB p. 201: DC = max(10 + BAB + Wis, 10 + Sense Motive)). */
+  readonly bab?: number;
+  readonly wisMod?: number;
+  readonly senseMotiveTotal?: number;
+  /** Optional target sensory conditions (lighting, smoke/fog, ground contact, LoE) for Special Senses bridge. */
+  readonly senseState?: TargetSenseStateInput;
+  /** Optional target size rank (`0..8`) & Hit Dice for UMR triggers (Grab, Swallow Whole, Crush, Frightful Presence). */
+  readonly sizeRank?: number;
+  readonly hitDice?: number;
   readonly rollOptions?: readonly string[];
   readonly rollValues?: Readonly<Record<string, number | string>>;
 }
@@ -242,8 +271,33 @@ export interface ActionAttackInput {
   readonly attackerName?: string;
   readonly attackerImg?: string;
   readonly attackKind: AttackKind;
-  /** Optional normalized combat maneuver key (e.g. `"trip"`, `"bull-rush"`, `"grapple"`). */
+  /** Optional normalized combat maneuver key (e.g. `"trip"`, `"bull-rush"`, `"grapple"`, `"feint"`, `"aid-another"`). */
   readonly maneuverType?: string;
+  /** Damage taken from an AoO provoked by a combat maneuver (CRB p. 198: penalizes CMB check). */
+  readonly aooDamageTaken?: number;
+  /** Observer's special senses (Blindsight, Blindsense, Tremorsense, Lifesense, Scent, See in Darkness, Smoke Vision). */
+  readonly observerSenses?: ObserverSensesInput | null;
+  /** Distance in feet to target for special senses evaluation (defaults to `5` when omitted). */
+  readonly targetDistanceFt?: number | null;
+  /** Optional target lighting/obscurement overrides for special senses evaluation. */
+  readonly targetSenseState?: TargetSenseStateInput | null;
+  /** Optional declarative UMR hit/charge triggers evaluated automatically when attacks resolve. */
+  readonly umrHooks?: {
+    readonly grab?: Omit<Extract<MonsterSpecialAttackInput, { readonly kind: "grab" }>, "kind">;
+    readonly constrict?: Omit<Extract<MonsterSpecialAttackInput, { readonly kind: "constrict" }>, "kind">;
+    readonly rend?: Omit<Extract<MonsterSpecialAttackInput, { readonly kind: "rend" }>, "kind" | "qualifyingHitsThisTurn" | "sameTarget"> & {
+      readonly qualifyingAttackLabels?: readonly string[];
+    };
+    readonly tripOnHit?: Omit<Extract<MonsterSpecialAttackInput, { readonly kind: "trip-on-hit" }>, "kind" | "hitSucceeded">;
+    readonly rake?: Omit<Extract<MonsterSpecialAttackInput, { readonly kind: "rake" }>, "kind">;
+    readonly swallowWhole?: Omit<Extract<MonsterSpecialAttackInput, { readonly kind: "swallow-whole" }>, "kind">;
+    readonly trample?: Omit<Extract<MonsterSpecialAttackInput, { readonly kind: "trample" }>, "kind">;
+    readonly crush?: Omit<Extract<MonsterSpecialAttackInput, { readonly kind: "crush" }>, "kind">;
+    readonly energyDrain?: Omit<Extract<MonsterSpecialAttackInput, { readonly kind: "energy-drain" }>, "kind">;
+    readonly frightfulPresence?: Omit<Extract<MonsterSpecialAttackInput, { readonly kind: "frightful-presence" }>, "kind">;
+    readonly breathWeapon?: Omit<Extract<MonsterSpecialAttackInput, { readonly kind: "breath-weapon" }>, "kind">;
+    readonly pounce?: Omit<Extract<MonsterSpecialAttackInput, { readonly kind: "pounce" }>, "kind">;
+  } | null;
   readonly defenseKind?: TargetDefenseKind;
   readonly weaponGrip?: WeaponGrip | "natural-sole" | "natural-secondary";
   /** Attacker BAB (used for Power Attack/Deadly Aim scaling and iterative generation). */
@@ -425,6 +479,10 @@ export interface FullAttackResolutionResult {
   readonly firearmBecameBroken?: boolean;
   readonly firearmExploded?: boolean;
   readonly cleavePenaltyApplied?: boolean;
+  /** Resolved Special Senses detection result when `observerSenses` was supplied (Wave 7B). */
+  readonly specialSensesResult?: SpecialSensesDetectionResult | null;
+  /** Universal Monster Rule special-attack triggers evaluated on hits/charge (Wave 7A). */
+  readonly umrTriggers?: readonly MonsterSpecialAttackResult[];
   /** Per-attack structured dice rolled during resolution (attacker-only; safe for deterministic replay). */
   readonly recordedAttacks?: readonly RecordedAttackDice[];
 }
@@ -1058,12 +1116,56 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     hasTarget && !input.attackerBlind && !target.invisible && !input.ignoresMirrorImage,
   );
 
-  // Effective concealment (CRB p. 185: multiple concealments do not stack; take max).
+  // Special Senses & Effective Concealment Bridge (Bestiary pp. 298-304; CRB p. 185: take max, never stack).
+  let specialSensesResult: SpecialSensesDetectionResult | null = null;
   let effectiveConcealment = 0;
+  let sensesIgnoreMirrorImage = false;
+  if (hasTarget && input.observerSenses) {
+    const inferredUndead = Boolean(
+      target.isUndead
+      || target.creatureTypes?.some((t) => String(t).trim().toLowerCase() === "undead"),
+    );
+    const inferredConstruct = Boolean(
+      target.isConstruct
+      || target.creatureTypes?.some((t) => String(t).trim().toLowerCase() === "construct"),
+    );
+    const mergedTargetSense: TargetSenseStateInput = {
+      isInvisible: Boolean(target.invisible),
+      isUndead: inferredUndead,
+      isDead: Boolean(target.isDead),
+      isLiving: !inferredUndead && !inferredConstruct && !target.isDead,
+      ...(target.senseState ?? {}),
+      ...(input.targetSenseState ?? {}),
+    };
+    specialSensesResult = evaluateSpecialSensesDetection({
+      senses: {
+        ...input.observerSenses,
+        observerIsBlinded: Boolean(input.attackerBlind || input.observerSenses.observerIsBlinded),
+      },
+      distanceFt: typeof input.targetDistanceFt === "number" && Number.isFinite(input.targetDistanceFt)
+        ? input.targetDistanceFt
+        : 5,
+      target: mergedTargetSense,
+    });
+    if (specialSensesResult.visualConcealmentNegated) {
+      sensesIgnoreMirrorImage = true;
+    }
+  }
+  const effectiveCanSeeFigments = canSeeFigments && !sensesIgnoreMirrorImage;
+
   if (hasTarget && !input.ignoresConcealment) {
-    effectiveConcealment = Math.max(0, Math.min(100, Math.floor(target.concealmentPercent ?? 0)));
-    if (target.invisible || input.attackerBlind) {
-      effectiveConcealment = Math.max(effectiveConcealment, 50);
+    if (specialSensesResult) {
+      effectiveConcealment = specialSensesResult.visualConcealmentNegated
+        ? 0
+        : Math.max(
+            specialSensesResult.effectiveConcealmentPercent,
+            Math.max(0, Math.min(100, Math.floor(target.concealmentPercent ?? 0))),
+          );
+    } else {
+      effectiveConcealment = Math.max(0, Math.min(100, Math.floor(target.concealmentPercent ?? 0)));
+      if (target.invisible || input.attackerBlind) {
+        effectiveConcealment = Math.max(effectiveConcealment, 50);
+      }
     }
   }
 
@@ -1209,6 +1311,25 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     };
   };
 
+  const normalizedManeuverKind = input.attackKind === "maneuver"
+    ? normalizeManeuverKind(input.maneuverType ?? input.actionName)
+    : null;
+  const aooManeuverPenalty =
+    input.attackKind === "maneuver"
+    && typeof input.aooDamageTaken === "number"
+    && Number.isFinite(input.aooDamageTaken)
+    && input.aooDamageTaken > 0
+      ? -Math.floor(input.aooDamageTaken)
+      : 0;
+  const tripLegBonusEval =
+    normalizedManeuverKind === "trip" && hasTarget
+      ? computeTripCmdLegBonus(target.legCount, {
+          isQuadruped: target.isQuadruped,
+          isLegless: target.isLegless,
+          isFlyingOrSwimming: target.isFlyingOrSwimming,
+        })
+      : null;
+
   for (let i = 0; i < slots.length; i += 1) {
     if (firearmExplodedAny) break;
     const slot = slots[i]!;
@@ -1216,7 +1337,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     const label = slot.label ?? (slots.length === 1 ? "Attack" : `Attack ${i + 1}`);
     const iterativePenalty = slot.iterativePenalty ?? 0;
     const attackBonus =
-      input.baseAttackBonus + attackLedger.total + iterativePenalty + (slot.extraModifier ?? 0);
+      input.baseAttackBonus + attackLedger.total + iterativePenalty + (slot.extraModifier ?? 0) + aooManeuverPenalty;
     const naturalRoll = typeof replayRec?.d20 === "number"
       ? Math.max(1, Math.min(20, Math.floor(replayRec.d20)))
       : rng.rollDie(20, `${label}:attack`);
@@ -1582,7 +1703,16 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
       isIncorporealAttack: input.isIncorporealAttack,
       ignoresArmorAndShieldAC: slotIgnoresArmorAndShieldAC,
     });
-    const targetDefenseValue = resolvedDef.value;
+    let targetDefenseValue = resolvedDef.value;
+    if (normalizedManeuverKind === "aid-another") {
+      targetDefenseValue = 10;
+    } else if (normalizedManeuverKind === "feint" && (target.bab !== undefined || target.senseMotiveTotal !== undefined)) {
+      const babDc = 10 + Math.floor(target.bab ?? 0) + Math.floor(target.wisMod ?? 0);
+      const smDc = 10 + Math.floor(target.senseMotiveTotal ?? 0);
+      targetDefenseValue = Math.max(babDc, smDc);
+    } else if (tripLegBonusEval && !tripLegBonusEval.immuneToTrip) {
+      targetDefenseValue += tripLegBonusEval.cmdBonus;
+    }
     const margin = totalAttack - targetDefenseValue;
     const brilliantEnergyMeta = slotIgnoresArmorAndShieldAC
       ? { brilliantEnergyIgnoredAc: resolvedDef.brilliantEnergyIgnoredAc }
@@ -1622,7 +1752,38 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
       continue;
     }
 
-    // 0b. Swarm Combat Maneuver Immunity (Bestiary p. 315): swarms cannot be tripped, grappled, bull rushed, etc.
+    // 0b. Legless/Flying Trip Immunity (CRB p. 199) & Swarm Combat Maneuver Immunity (Bestiary p. 315)
+    if (tripLegBonusEval?.immuneToTrip) {
+      missCount += 1;
+      attacks.push({
+        index: i,
+        label,
+        isManyshot,
+        arrowCount: isManyshot ? 2 : 1,
+        naturalRoll,
+        isNaturalOne,
+        isNaturalTwenty,
+        attackBonus,
+        iterativePenalty,
+        totalAttack,
+        defenseKind: resolvedDef.effectiveKind,
+        targetDefenseValue,
+        margin,
+        hitStatus: "miss",
+        concealment: null,
+        mirrorImage: null,
+        critConfirm: null,
+        fortification: null,
+        damage: null,
+        manyshotSecondaryDamage: null,
+        finalHpDamage: 0,
+        rawRolledDamage: 0,
+        untargetedCritDamage: null,
+        ...rollBacklashIfActive(label, false, replayRec, recEntry),
+        triggeredConditions: [],
+      });
+      continue;
+    }
     if (input.attackKind === "maneuver" && currentDefense.swarmSize) {
       const normalizedManeuver = String(input.maneuverType ?? input.actionName ?? "")
         .trim()
@@ -1706,7 +1867,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     if (!hitsDefense) {
       // Exact PF1e Mirror Image near-miss rule (CRB p. 314): missing by <= 5 pops a figment!
       const missBy = targetDefenseValue - totalAttack;
-      if (mirrorImagesRemaining > 0 && canSeeFigments && missBy > 0 && missBy <= 5) {
+      if (mirrorImagesRemaining > 0 && effectiveCanSeeFigments && missBy > 0 && missBy <= 5) {
         const before = mirrorImagesRemaining;
         mirrorImagesRemaining -= 1;
         mirrorImagesPopped += 1;
@@ -1844,7 +2005,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
 
     // 4. Mirror Image Hit Selection (CRB p. 314): roll 1d(images + 1); 1 = real target, >1 = figment
     let mirrorImage: MirrorImageCheckResult | null = null;
-    if (mirrorImagesRemaining > 0 && canSeeFigments) {
+    if (mirrorImagesRemaining > 0 && effectiveCanSeeFigments) {
       const before = mirrorImagesRemaining;
       const dieSides = before + 1;
       const imgRoll = typeof replayRec?.mirrorImageRoll === "number"
@@ -2304,6 +2465,75 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     totalFinalHpDamage = clusteredDamage.finalHpDamage;
   }
 
+  // Evaluate Wave 7A Universal Monster Rule hit/charge hooks (same-target Rend counter, Grab, Constrict, Trip-on-hit, etc.)
+  const umrTriggers: MonsterSpecialAttackResult[] = [];
+  if (input.umrHooks) {
+    const hooks = input.umrHooks;
+    const hitsLanded = attacks.filter((a) => a.hitStatus === "hit" || a.hitStatus === "critical-hit");
+    const anyHit = hitsLanded.length > 0;
+    if (hooks.pounce) {
+      const pRes = evaluateMonsterSpecialAttack({ kind: "pounce", ...hooks.pounce });
+      if (pRes) umrTriggers.push(pRes);
+    }
+    if (hooks.frightfulPresence) {
+      const fpRes = evaluateMonsterSpecialAttack({ kind: "frightful-presence", ...hooks.frightfulPresence });
+      if (fpRes) umrTriggers.push(fpRes);
+    }
+    if (hooks.trample) {
+      const trRes = evaluateMonsterSpecialAttack({ kind: "trample", ...hooks.trample });
+      if (trRes) umrTriggers.push(trRes);
+    }
+    if (hooks.crush) {
+      const crRes = evaluateMonsterSpecialAttack({ kind: "crush", ...hooks.crush });
+      if (crRes) umrTriggers.push(crRes);
+    }
+    if (hooks.breathWeapon) {
+      const bwRes = evaluateMonsterSpecialAttack({ kind: "breath-weapon", ...hooks.breathWeapon });
+      if (bwRes) umrTriggers.push(bwRes);
+    }
+    if (anyHit) {
+      if (hooks.grab) {
+        const gRes = evaluateMonsterSpecialAttack({ kind: "grab", ...hooks.grab });
+        if (gRes) umrTriggers.push(gRes);
+      }
+      if (hooks.constrict) {
+        const cRes = evaluateMonsterSpecialAttack({ kind: "constrict", ...hooks.constrict });
+        if (cRes) umrTriggers.push(cRes);
+      }
+      if (hooks.tripOnHit) {
+        const tRes = evaluateMonsterSpecialAttack({ kind: "trip-on-hit", hitSucceeded: true, ...hooks.tripOnHit });
+        if (tRes) umrTriggers.push(tRes);
+      }
+      if (hooks.energyDrain) {
+        const edRes = evaluateMonsterSpecialAttack({ kind: "energy-drain", ...hooks.energyDrain });
+        if (edRes) umrTriggers.push(edRes);
+      }
+      if (hooks.rake) {
+        const rkRes = evaluateMonsterSpecialAttack({ kind: "rake", ...hooks.rake });
+        if (rkRes) umrTriggers.push(rkRes);
+      }
+      if (hooks.swallowWhole) {
+        const swRes = evaluateMonsterSpecialAttack({ kind: "swallow-whole", ...hooks.swallowWhole });
+        if (swRes) umrTriggers.push(swRes);
+      }
+      if (hooks.rend) {
+        const labelFilter = hooks.rend.qualifyingAttackLabels;
+        const qualifyingCount = labelFilter && labelFilter.length > 0
+          ? hitsLanded.filter((h) => labelFilter.some((lf) => h.label.toLowerCase().includes(lf.toLowerCase()))).length
+          : hitsLanded.length;
+        const rendRes = evaluateMonsterSpecialAttack({
+          kind: "rend",
+          qualifyingHitsThisTurn: qualifyingCount,
+          sameTarget: true,
+          alreadyTriggeredThisRound: hooks.rend.alreadyTriggeredThisRound,
+          damageFormula: hooks.rend.damageFormula,
+          strMod: hooks.rend.strMod,
+        });
+        if (rendRes) umrTriggers.push(rendRes);
+      }
+    }
+  }
+
   return {
     actionName: input.actionName,
     attackerName: input.attackerName ?? null,
@@ -2333,6 +2563,8 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     ...(firearmBecameBrokenAny ? { firearmBecameBroken: true } : {}),
     ...(firearmExplodedAny ? { firearmExploded: true } : {}),
     ...(input.cleaveMode ? { cleavePenaltyApplied: true } : {}),
+    ...(specialSensesResult ? { specialSensesResult } : {}),
+    ...(umrTriggers.length > 0 ? { umrTriggers: Object.freeze(umrTriggers) } : {}),
     recordedAttacks: recordedAttacksOut,
   };
 }
@@ -2735,11 +2967,14 @@ export function buildAttackChatCardContext(
     (s) => `${s.sourceLabel} (${formatSigned(s.lostValue)} ${s.bonusType}) shadowed by ${s.shadowedByLabel}`,
   );
 
+  // Privacy Seal (#56.W16.2): Redact exact NPC save DCs (`FORT DC 22` -> `FORT Save`) when !showDefenseDetails!
   const conditions = result.triggeredConditions.map((c) => ({
     conditionId: c.conditionId,
     label: c.label ?? c.conditionId,
     duration: c.duration ?? null,
-    saveLabel: c.save ? `${c.save.type.toUpperCase()} DC ${c.save.dc}` : null,
+    saveLabel: c.save
+      ? (showDefenseDetails ? `${c.save.type.toUpperCase()} DC ${c.save.dc}` : `${c.save.type.toUpperCase()} Save`)
+      : null,
   }));
 
   const hasContent =

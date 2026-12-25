@@ -26,7 +26,12 @@
 
 import { normalizeDamageTrait } from "../engine/resistance-dr";
 import type { SizeKey } from "../engine/types";
-import { mergeBleedAmounts } from "./conditions-next";
+import {
+  getCreatureTypeImmunities,
+  isConditionOrTraitImmune,
+  mergeBleedAmounts,
+  type PF1ConditionId,
+} from "./conditions-next";
 
 export const UMR_ORIGINAL_BOOK_VERIFIED = false as const;
 
@@ -124,6 +129,13 @@ export interface RegenerationTickInput {
   readonly suppressedBy: readonly string[];
   readonly incomingDamageParts?: readonly RegenerationDamagePart[];
   readonly suppressedRoundsRemaining?: number;
+  /**
+   * When `true` (used by turn-start clock ticks such as `evaluateTurnStartUmrTicks`), newly
+   * triggered suppression is consumed on THIS turn's tick so `suppressedRoundsAfter` is `0`
+   * (strict 1-round suppression, Bestiary p. 303). When omitted/false (hit-time oracle check),
+   * returns `1` round remaining for the upcoming turn.
+   */
+  readonly consumeCurrentTurnSuppression?: boolean;
 }
 
 export interface RegenerationTickResult {
@@ -191,8 +203,11 @@ export function evaluateRegenerationTick(
 
   const newlySuppressed = triggeredBy.length > 0;
   const suppressed = newlySuppressed || priorSuppressedRounds > 0;
+  // Bestiary p. 303: Suppressing damage disables regeneration for 1 round only:
+  // - At turn-start tick (`consumeCurrentTurnSuppression: true`), this tick consumes that 1 round (`0` remaining).
+  // - At hit-time evaluation (default), queues `1` round for the creature's upcoming turn.
   const suppressedRoundsAfter = newlySuppressed
-    ? Math.max(1, priorSuppressedRounds - 1)
+    ? (input.consumeCurrentTurnSuppression ? Math.max(0, priorSuppressedRounds - 1) : Math.max(1, priorSuppressedRounds - 1))
     : Math.max(0, priorSuppressedRounds - 1);
 
   if (suppressed || regenAmount <= 0) {
@@ -231,21 +246,26 @@ export interface FastHealingTickInput {
   readonly conScore: number;
   readonly fastHealingAmount: number;
   readonly isDead?: boolean;
+  /** Optional current nonlethal damage (CRB p. 191: fast healing also heals equal nonlethal even at full HP). */
+  readonly nonlethal?: number;
 }
 
 export interface FastHealingTickResult {
   readonly amountHealed: number;
   readonly hpAfter: number;
+  readonly nonlethalHealed: number;
+  readonly nonlethalAfter: number;
   readonly isDead: boolean;
   readonly stoppedBecauseDead: boolean;
   readonly original_book_verified: false;
 }
 
 /**
- * Evaluates a creature's turn-start Fast Healing tick (Bestiary p. 300).
+ * Evaluates a creature's turn-start Fast Healing tick (Bestiary p. 300, CRB p. 191).
  *
  * Fast healing stops immediately when dead (`isDead || currentHp <= -conScore`)
- * and never resurrects a dead creature.
+ * and never resurrects a dead creature. While alive, heals lethal HP up to `maxHp`
+ * AND removes an equal amount of nonlethal damage (even when `currentHp === maxHp`).
  */
 export function evaluateFastHealingTick(
   input: FastHealingTickInput,
@@ -254,12 +274,15 @@ export function evaluateFastHealingTick(
   const maxHp = finiteInt(input.maxHp, 0, 0);
   const conScore = finiteInt(input.conScore, 10, 0);
   const fastHealingAmount = finiteInt(input.fastHealingAmount, 0, 0);
+  const currentNonlethal = finiteInt(input.nonlethal, 0, 0);
   const isDead = Boolean(input.isDead) || currentHp <= -conScore;
 
   if (isDead) {
     return Object.freeze({
       amountHealed: 0,
       hpAfter: currentHp,
+      nonlethalHealed: 0,
+      nonlethalAfter: currentNonlethal,
       isDead: true,
       stoppedBecauseDead: true,
       original_book_verified: UMR_ORIGINAL_BOOK_VERIFIED,
@@ -268,10 +291,14 @@ export function evaluateFastHealingTick(
 
   const amountHealed = Math.min(fastHealingAmount, Math.max(0, maxHp - currentHp));
   const hpAfter = currentHp + amountHealed;
+  const nonlethalHealed = Math.min(fastHealingAmount, currentNonlethal);
+  const nonlethalAfter = currentNonlethal - nonlethalHealed;
 
   return Object.freeze({
     amountHealed,
     hpAfter,
+    nonlethalHealed,
+    nonlethalAfter,
     isDead: false,
     stoppedBecauseDead: false,
     original_book_verified: UMR_ORIGINAL_BOOK_VERIFIED,
@@ -317,7 +344,10 @@ export interface SwarmDefensesInput {
 
 export interface SwarmDefensesResult {
   readonly constituentSize: SwarmConstituentSize;
+  /** Slashing/piercing weapon damage multiplier (`0` for Fine/Dim, `0.5` for Tiny). */
   readonly weaponDamageMultiplier: 0 | 0.5;
+  /** Bludgeoning weapon damage multiplier (`0` for Fine/Dim, `1` for Tiny per Bestiary p. 315). */
+  readonly bludgeoningWeaponDamageMultiplier: 0 | 1;
   readonly aoeDamageMultiplier: 1.5;
   readonly immuneToWeaponDamage: boolean;
   readonly immuneToSingleTargetSpells: true;
@@ -340,11 +370,13 @@ export function evaluateSwarmDefenses(
   }
 
   const weaponDamageMultiplier: 0 | 0.5 = constituentSize === "tiny" ? 0.5 : 0;
+  const bludgeoningWeaponDamageMultiplier: 0 | 1 = constituentSize === "tiny" ? 1 : 0;
   const mindAffectingSingleTargetApplies = Boolean(input.isHiveMindOrIntelligent);
 
   return Object.freeze({
     constituentSize,
     weaponDamageMultiplier,
+    bludgeoningWeaponDamageMultiplier,
     aoeDamageMultiplier: 1.5,
     immuneToWeaponDamage: weaponDamageMultiplier === 0,
     immuneToSingleTargetSpells: true,
@@ -353,6 +385,23 @@ export function evaluateSwarmDefenses(
     immuneToCombatManeuvers: SWARM_IMMUNE_COMBAT_MANEUVERS,
     original_book_verified: UMR_ORIGINAL_BOOK_VERIFIED,
   });
+}
+
+/**
+ * Returns the exact physical weapon damage multiplier against a swarm for a given physical type
+ * (Bestiary p. 315: Tiny swarms take 100% bludgeoning, 50% slashing/piercing; Fine/Diminutive take 0%).
+ */
+export function getSwarmWeaponDamageMultiplier(
+  defenses: SwarmDefensesResult,
+  damageTypes: readonly string[] | string,
+): 0 | 0.5 | 1 {
+  if (defenses.constituentSize !== "tiny") return 0;
+  const list = Array.isArray(damageTypes) ? damageTypes : [damageTypes];
+  for (const raw of list) {
+    const norm = normalizeDamageTrait(raw);
+    if (norm === "bludgeoning" || norm === "b") return 1;
+  }
+  return 0.5;
 }
 
 /**
@@ -375,6 +424,8 @@ export interface SwarmAttackInput {
   readonly swarmDamageFormula: string;
   readonly targetDistractionSaveRoll?: number;
   readonly targetImmuneToNausea?: boolean;
+  /** Optional spell level if casting inside swarm squares (Bestiary p. 315: Concentration DC 20 + SL). */
+  readonly spellLevel?: number;
 }
 
 export interface SwarmAttackResult {
@@ -385,6 +436,8 @@ export interface SwarmAttackResult {
   readonly distractionSaved: boolean | null;
   readonly conditionApplied: "nauseated" | null;
   readonly conditionDurationRounds: number;
+  /** Concentration DC for spellcasting inside a swarm (`20 + spellLevel`, Bestiary p. 315). */
+  readonly concentrationDc: number | null;
   readonly original_book_verified: false;
 }
 
@@ -404,6 +457,9 @@ export function evaluateSwarmAttack(input: SwarmAttackInput): SwarmAttackResult 
   const roll = hasRoll ? Math.floor(input.targetDistractionSaveRoll) : null;
   const saved = roll === null ? null : roll >= distractionDc;
   const nauseated = saved === false && !input.targetImmuneToNausea;
+  const concentrationDc = isFiniteNumber(input.spellLevel)
+    ? 20 + Math.max(0, Math.floor(input.spellLevel))
+    : null;
 
   return Object.freeze({
     autoHitsOccupiedSquares: true,
@@ -413,6 +469,7 @@ export function evaluateSwarmAttack(input: SwarmAttackInput): SwarmAttackResult 
     distractionSaved: saved,
     conditionApplied: nauseated ? "nauseated" : null,
     conditionDurationRounds: nauseated ? 1 : 0,
+    concentrationDc,
     original_book_verified: UMR_ORIGINAL_BOOK_VERIFIED,
   });
 }
@@ -433,7 +490,15 @@ export interface ObserverSensesInput {
   readonly scentFt?: number;
   readonly hasScent?: boolean;
   readonly seeInDarkness?: boolean;
+  readonly seeInvisibility?: boolean;
+  readonly trueSeeingFt?: number;
+  readonly smokeVision?: boolean;
+  readonly fogVision?: boolean;
   readonly allAroundVision?: boolean;
+  /** True when the observer is blinded (disables visual senses; Blindsight/Tremorsense/Lifesense/Scent still work). */
+  readonly observerIsBlinded?: boolean;
+  /** False when the observer is airborne/not touching the ground (disables Tremorsense). Defaults to `true`. */
+  readonly observerIsTouchingGround?: boolean;
 }
 
 export interface TargetSenseStateInput {
@@ -441,8 +506,21 @@ export interface TargetSenseStateInput {
   readonly inMundaneDarkness?: boolean;
   readonly inMagicalDarkness?: boolean;
   readonly inDimLight?: boolean;
+  readonly inSmoke?: boolean;
+  readonly inFog?: boolean;
   readonly isTouchingGround?: boolean;
+  /** Target elevation in feet (`> 0` without explicit `isTouchingGround: true` blocks Tremorsense). */
+  readonly elevationFt?: number;
+  /** True for living non-dead creatures (Bestiary p. 301 Lifesense detects living creatures ONLY). */
+  readonly isLiving?: boolean;
+  /** True for undead creatures (NOT detected by Lifesense per Bestiary p. 301). */
+  readonly isUndead?: boolean;
+  /** True for dead creatures/corpses (NOT detected by Lifesense). */
+  readonly isDead?: boolean;
+  /** @deprecated Prefer `isLiving` + `isUndead` + `isDead`. Retained for compatibility when `isLiving` is omitted. */
   readonly isLivingOrUndead?: boolean;
+  /** Line of Effect between observer and target (defaults to `true`; `false` blocks Blindsight/Blindsense/visual). */
+  readonly hasLineOfEffect?: boolean;
   readonly windDirection?: ScentWindDirection;
 }
 
@@ -499,20 +577,44 @@ export function evaluateSpecialSensesDetection(
   const inMundaneDarkness = Boolean(target.inMundaneDarkness);
   const inMagicalDarkness = Boolean(target.inMagicalDarkness);
   const inDimLight = Boolean(target.inDimLight);
-  const isTouchingGround = Boolean(target.isTouchingGround);
-  const isLivingOrUndead = Boolean(target.isLivingOrUndead);
+  const inSmoke = Boolean(target.inSmoke);
+  const inFog = Boolean(target.inFog);
+  const hasLineOfEffect = target.hasLineOfEffect !== false;
+  const observerIsBlinded = Boolean(senses.observerIsBlinded);
+  const observerIsTouchingGround = senses.observerIsTouchingGround !== false;
+  const targetElevation = isFiniteNumber(target.elevationFt) ? target.elevationFt : 0;
+  const isTouchingGround =
+    target.isTouchingGround !== undefined
+      ? Boolean(target.isTouchingGround)
+      : targetElevation <= 0;
+
+  // Bestiary p. 301: Lifesense detects LIVING non-dead creatures ONLY (never undead, constructs, or corpses!).
+  const isLivingTarget =
+    target.isUndead === true || target.isDead === true
+      ? false
+      : target.isLiving !== undefined
+        ? Boolean(target.isLiving)
+        : Boolean(target.isLivingOrUndead);
+
   const windDirection = normalizeWindDirection(target.windDirection);
   const cannotBeFlanked = Boolean(senses.allAroundVision);
   const effectiveScentRangeFt = computeEffectiveScentRangeFt(senses, windDirection);
 
+  const distanceValid = isFiniteNumber(input.distanceFt) && input.distanceFt >= 0;
+  const distanceFt = distanceValid ? input.distanceFt : -1;
+
+  // Smoke/fog concealment (CRB p. 285 Fog Cloud / Obscuring Mist): 20% at <= 5 ft, 50% beyond 5 ft.
+  const smokeFogConcealment: 0 | 20 | 50 =
+    inSmoke || inFog ? (distanceValid && distanceFt <= 5 ? 20 : 50) : 0;
+
   const baselineConcealment: 0 | 20 | 50 =
-    isInvisible || inMagicalDarkness || inMundaneDarkness
+    observerIsBlinded || isInvisible || inMagicalDarkness || inMundaneDarkness || smokeFogConcealment === 50
       ? 50
-      : inDimLight
+      : inDimLight || smokeFogConcealment === 20
         ? 20
         : 0;
 
-  if (!isFiniteNumber(input.distanceFt) || input.distanceFt < 0) {
+  if (!distanceValid) {
     return Object.freeze({
       detected: false,
       pinpointed: false,
@@ -526,14 +628,17 @@ export function evaluateSpecialSensesDetection(
     });
   }
 
-  const distanceFt = input.distanceFt;
   const blindsightFt = finiteInt(senses.blindsightFt, 0, 0);
   const blindsenseFt = finiteInt(senses.blindsenseFt, 0, 0);
   const tremorsenseFt = finiteInt(senses.tremorsenseFt, 0, 0);
   const lifesenseFt = finiteInt(senses.lifesenseFt, 0, 0);
   const darkvisionFt = finiteInt(senses.darkvisionFt, 0, 0);
+  const trueSeeingFt = finiteInt(senses.trueSeeingFt, 0, 0);
   const seeInDarkness = Boolean(senses.seeInDarkness);
+  const seeInvisibility = Boolean(senses.seeInvisibility);
   const lowLightVision = Boolean(senses.lowLightVision);
+  const smokeVision = Boolean(senses.smokeVision);
+  const fogVision = Boolean(senses.fogVision);
 
   const sensesTriggered: string[] = [];
   const pinpointedBy: string[] = [];
@@ -541,8 +646,8 @@ export function evaluateSpecialSensesDetection(
   let pinpointed = false;
   let visualConcealmentNegated = false;
 
-  // 1. Blindsight: pinpoints AND negates visual concealment within range.
-  if (blindsightFt > 0 && distanceFt <= blindsightFt) {
+  // 1. Blindsight: pinpoints AND negates visual concealment within range (requires Line of Effect).
+  if (blindsightFt > 0 && distanceFt <= blindsightFt && hasLineOfEffect) {
     detected = true;
     pinpointed = true;
     visualConcealmentNegated = true;
@@ -550,8 +655,8 @@ export function evaluateSpecialSensesDetection(
     pinpointedBy.push("blindsight");
   }
 
-  // 2. Lifesense: pinpoints living/undead ONLY and negates visual darkness/invisibility.
-  if (lifesenseFt > 0 && distanceFt <= lifesenseFt && isLivingOrUndead) {
+  // 2. Lifesense: pinpoints LIVING non-dead creatures ONLY and negates visual darkness/invisibility.
+  if (lifesenseFt > 0 && distanceFt <= lifesenseFt && isLivingTarget) {
     detected = true;
     pinpointed = true;
     visualConcealmentNegated = true;
@@ -559,16 +664,16 @@ export function evaluateSpecialSensesDetection(
     pinpointedBy.push("lifesense");
   }
 
-  // 3. Blindsense: pinpoints square, target STILL retains visual concealment.
-  if (blindsenseFt > 0 && distanceFt <= blindsenseFt) {
+  // 3. Blindsense: pinpoints square (requires LoE), target STILL retains visual concealment.
+  if (blindsenseFt > 0 && distanceFt <= blindsenseFt && hasLineOfEffect) {
     detected = true;
     pinpointed = true;
     sensesTriggered.push("blindsense");
     pinpointedBy.push("blindsense");
   }
 
-  // 4. Tremorsense: pinpoints ONLY targets touching the ground; retains visual concealment.
-  if (tremorsenseFt > 0 && distanceFt <= tremorsenseFt && isTouchingGround) {
+  // 4. Tremorsense: pinpoints ONLY when BOTH observer and target touch the ground; retains visual concealment.
+  if (tremorsenseFt > 0 && distanceFt <= tremorsenseFt && isTouchingGround && observerIsTouchingGround) {
     detected = true;
     pinpointed = true;
     sensesTriggered.push("tremorsense");
@@ -585,19 +690,31 @@ export function evaluateSpecialSensesDetection(
     }
   }
 
-  // 6. Visual senses (cannot defeat invisibility on their own).
-  // Per CRB p. 195, dim light grants 20% concealment, NOT undetected status.
+  // 6. Visual senses (disabled when observer is blinded or lacks Line of Effect).
+  const inTrueSeeingRange = trueSeeingFt > 0 && distanceFt <= trueSeeingFt;
+  const invisibilityPierced = !isInvisible || seeInvisibility || inTrueSeeingRange;
   const inDarkvisionRange = darkvisionFt > 0 && distanceFt <= darkvisionFt;
   const darknessPierced = !inMagicalDarkness
-    ? (!inMundaneDarkness || seeInDarkness || inDarkvisionRange)
+    ? (!inMundaneDarkness || seeInDarkness || inDarkvisionRange || inTrueSeeingRange)
     : seeInDarkness;
-  const dimLightPierced = !inDimLight || seeInDarkness || lowLightVision || inDarkvisionRange;
-  const visualDetected = !isInvisible && darknessPierced;
-  const visualClear = visualDetected && dimLightPierced;
+  const dimLightPierced = !inDimLight || seeInDarkness || lowLightVision || inDarkvisionRange || inTrueSeeingRange;
+  const smokePierced = !inSmoke || smokeVision || fogVision;
+  const fogPierced = !inFog || fogVision || smokeVision;
+  const visualDetected = !observerIsBlinded && hasLineOfEffect && invisibilityPierced && darknessPierced && (smokePierced || smokeFogConcealment < 50) && (fogPierced || smokeFogConcealment < 50);
+  const visualClear = !observerIsBlinded && hasLineOfEffect && invisibilityPierced && darknessPierced && dimLightPierced && smokePierced && fogPierced;
 
   if (visualDetected) {
     detected = true;
     pinpointed = true;
+    if (isInvisible && (inTrueSeeingRange || seeInvisibility)) {
+      const label = inTrueSeeingRange ? "true-seeing" : "see-invisibility";
+      sensesTriggered.push(label);
+      pinpointedBy.push(label);
+    }
+    if ((inSmoke && smokeVision) || (inFog && (fogVision || smokeVision))) {
+      sensesTriggered.push("smoke-vision");
+      pinpointedBy.push("smoke-vision");
+    }
     if (inMagicalDarkness && seeInDarkness) {
       sensesTriggered.push("see-in-darkness");
       pinpointedBy.push("see-in-darkness");
@@ -613,14 +730,21 @@ export function evaluateSpecialSensesDetection(
           : "darkvision";
       sensesTriggered.push(label);
       pinpointedBy.push(label);
-    } else {
+    } else if (sensesTriggered.length === 0) {
       sensesTriggered.push("normal-vision");
       pinpointedBy.push("normal-vision");
     }
   }
 
-  const effectiveConcealmentPercent: 0 | 20 | 50 =
-    visualConcealmentNegated || visualClear ? 0 : baselineConcealment;
+  let effectiveConcealmentPercent: 0 | 20 | 50 = baselineConcealment;
+  if (visualConcealmentNegated || visualClear) {
+    effectiveConcealmentPercent = 0;
+  } else if (visualDetected) {
+    // Recompute remaining visual concealment from unpierced conditions
+    const remSmokeFog: 0 | 20 | 50 = (!smokePierced || !fogPierced) ? smokeFogConcealment : 0;
+    const remDim: 0 | 20 = !dimLightPierced ? 20 : 0;
+    effectiveConcealmentPercent = Math.max(remSmokeFog, remDim) as 0 | 20 | 50;
+  }
 
   return Object.freeze({
     detected,
@@ -652,6 +776,10 @@ export const MONSTER_SPECIAL_ATTACK_KINDS = [
   "gaze",
   "energy-drain",
   "bleed",
+  "crush",
+  "trip-on-hit",
+  "rock-catching",
+  "channel-resistance",
 ] as const;
 
 export type MonsterSpecialAttackKind = (typeof MONSTER_SPECIAL_ATTACK_KINDS)[number];
@@ -669,6 +797,11 @@ const SPECIAL_ATTACK_KIND_ALIASES: Readonly<Record<string, MonsterSpecialAttackK
   gaze: "gaze",
   energydrain: "energy-drain",
   bleed: "bleed",
+  crush: "crush",
+  triponhit: "trip-on-hit",
+  trip: "trip-on-hit",
+  rockcatching: "rock-catching",
+  channelresistance: "channel-resistance",
 });
 
 export function normalizeSpecialAttackKind(raw: string): MonsterSpecialAttackKind | null {
@@ -683,6 +816,8 @@ export type MonsterSpecialAttackInput =
     readonly targetSizeRank: number;
     readonly grabAnySize?: boolean;
     readonly baseGrappleCmb?: number;
+    /** Bestiary p. 301: Hold with only the grabbing limb (-20 CMB, attacker avoids `grappled` condition). */
+    readonly useLimbOnly?: boolean;
   }
   | {
     readonly kind: "constrict";
@@ -693,18 +828,26 @@ export type MonsterSpecialAttackInput =
     readonly kind: "pounce";
     readonly isCharging: boolean;
     readonly canFullAttack?: boolean;
+    /** Staggered creatures cannot perform a full attack, so Pounce is blocked (CRB p. 568). */
+    readonly isStaggered?: boolean;
   }
   | {
     readonly kind: "rake";
     readonly startedTurnGrappling?: boolean;
     readonly executingPounce?: boolean;
+    /** Must target the grappled foe (defaults to `true` when omitted for backward compat). */
+    readonly targetIsGrappledFoe?: boolean;
+    readonly maintainedGrapple?: boolean;
     readonly clawCount?: number;
   }
   | {
     readonly kind: "rend";
     readonly qualifyingHitsThisTurn: number;
+    /** Guard: Rend requires 2+ qualifying hits against the SAME target (defaults to `true` when omitted). */
+    readonly sameTarget?: boolean;
     readonly alreadyTriggeredThisRound?: boolean;
     readonly damageFormula?: string;
+    readonly strMod?: number;
   }
   | {
     readonly kind: "trample";
@@ -713,6 +856,8 @@ export type MonsterSpecialAttackInput =
     readonly attackerSizeRank: number;
     readonly targetSizeRank: number;
     readonly defenderTakesAoo?: boolean;
+    readonly defenderCanTakeAoo?: boolean;
+    readonly alreadyTrampledTargetThisRound?: boolean;
     readonly targetReflexSaveRoll?: number;
   }
   | {
@@ -722,15 +867,24 @@ export type MonsterSpecialAttackInput =
     readonly targetSizeRank: number;
     readonly naturalArmor: number;
     readonly monsterMaxHp: number;
+    readonly startedTurnGrappling?: boolean;
+    readonly hasFastSwallow?: boolean;
+    readonly grappleCheckSucceeded?: boolean;
     readonly weaponIsLightSlashingOrPiercing?: boolean;
     readonly damageDealtToStomach?: number;
+    readonly priorCumulativeStomachDamage?: number;
   }
   | {
     readonly kind: "breath-weapon";
     readonly hitDice: number;
     readonly conMod: number;
+    readonly shape?: "cone" | "line";
+    readonly lengthFt?: number;
+    readonly saveType?: "ref" | "fort" | "will";
+    readonly saveEffect?: "half" | "negates";
     readonly rechargeRoundsRemaining?: number;
     readonly rechargeDurationRounds?: number;
+    readonly rechargeRoll1d4?: number;
     readonly targetReflexSaveRoll?: number;
   }
   | {
@@ -738,11 +892,20 @@ export type MonsterSpecialAttackInput =
     readonly monsterHd: number;
     readonly targetHd: number;
     readonly chaMod: number;
+    readonly rangeFt?: number;
+    readonly distanceFt?: number;
+    readonly hasLineOfSight?: boolean;
     readonly targetImmuneFor24Hours?: boolean;
+    readonly targetImmuneToFear?: boolean;
+    readonly targetImmuneToMindAffecting?: boolean;
     readonly targetWillSaveRoll?: number;
   }
   | {
     readonly kind: "gaze";
+    readonly rangeFt?: number;
+    readonly distanceFt?: number;
+    readonly isActiveGazeAction?: boolean;
+    readonly targetIsBlindedOrSightless?: boolean;
     readonly avertingEyes?: boolean;
     readonly closingEyes?: boolean;
     readonly avertRollPercent?: number;
@@ -762,13 +925,52 @@ export type MonsterSpecialAttackInput =
     readonly incomingBleed: number;
     readonly healCheckRoll?: number;
     readonly magicalHealingApplied?: boolean;
+  }
+  | {
+    readonly kind: "crush";
+    readonly hitDice: number;
+    readonly conMod: number;
+    readonly strMod?: number;
+    readonly attackerSizeRank: number;
+    readonly targetSizeRank: number;
+    readonly isAirborneOrJumping?: boolean;
+    readonly targetReflexSaveRoll?: number;
+  }
+  | {
+    readonly kind: "trip-on-hit";
+    readonly hitSucceeded: boolean;
+    readonly baseTripCmb?: number;
+    readonly targetCmd?: number;
+    readonly targetIsLegless?: boolean;
+    readonly tripRoll?: number;
+  }
+  | {
+    readonly kind: "rock-catching";
+    readonly rockSize: "small" | "medium" | "large";
+    readonly isMagicalRock?: boolean;
+    readonly rockLargerThanCreature?: boolean;
+    readonly alreadyUsedThisRound?: boolean;
+    readonly hasFreeHandOrReady?: boolean;
+    readonly reflexSaveRoll?: number;
+  }
+  | {
+    readonly kind: "channel-resistance";
+    readonly resistanceBonus: number;
+    readonly baseWillSave?: number;
+    readonly baseHitDice?: number;
+    readonly isChannelOrCommandUndeadEffect?: boolean;
   };
 
 export type MonsterSpecialAttackResult =
   | {
     readonly kind: "grab";
     readonly eligible: boolean;
+    readonly provokesAoo: false;
+    readonly actionCost: "free";
     readonly grappleCmbBonus: 0 | 4;
+    readonly maintainGrappleBonus: 0 | 4;
+    readonly limbOnlyPenalty: 0 | -20;
+    readonly attackerGainsGrappledCondition: boolean;
     readonly effectiveGrappleCmb: number | null;
     readonly reason: string | null;
     readonly original_book_verified: false;
@@ -784,6 +986,7 @@ export type MonsterSpecialAttackResult =
     readonly kind: "pounce";
     readonly fullAttackOnCharge: true;
     readonly triggered: boolean;
+    readonly blockedByStaggered: boolean;
     readonly original_book_verified: false;
   }
   | {
@@ -797,12 +1000,15 @@ export type MonsterSpecialAttackResult =
     readonly triggered: boolean;
     readonly alreadyTriggeredAfter: boolean;
     readonly damageFormula: string | null;
+    readonly defaultStrMultiplier: 1.5;
     readonly original_book_verified: false;
   }
   | {
     readonly kind: "trample";
     readonly eligible: boolean;
     readonly reflexDc: number;
+    readonly actionCost: "full-round";
+    readonly movementMultiplier: 2;
     readonly aooAttackPenalty: 0 | -4;
     readonly forfeitsSave: boolean;
     readonly damageMultiplier: 0 | 0.5 | 1 | null;
@@ -813,13 +1019,20 @@ export type MonsterSpecialAttackResult =
     readonly eligible: boolean;
     readonly stomachAc: number;
     readonly cutOutDamageThreshold: number;
+    readonly cumulativeStomachDamage: number;
     readonly canCutOut: boolean;
+    readonly swallowedTargetCondition: "grappled";
     readonly original_book_verified: false;
   }
   | {
     readonly kind: "breath-weapon";
     readonly ready: boolean;
+    readonly shape: "cone" | "line";
+    readonly lengthFt: number;
+    readonly saveType: "ref" | "fort" | "will";
+    readonly saveEffect: "half" | "negates";
     readonly reflexDc: number;
+    readonly rechargeFormula: "1d4";
     readonly rechargeRoundsBefore: number;
     readonly rechargeRoundsAfterUse: number;
     readonly rechargeRoundsAfterTick: number;
@@ -830,6 +1043,9 @@ export type MonsterSpecialAttackResult =
     readonly kind: "frightful-presence";
     readonly eligible: boolean;
     readonly hdEligible: boolean;
+    readonly inRange: boolean;
+    readonly powerType: "Ex";
+    readonly durationFormula: "5d6";
     readonly willDc: number;
     readonly saved: boolean | null;
     readonly grants24HourImmunity: boolean;
@@ -838,7 +1054,10 @@ export type MonsterSpecialAttackResult =
   }
   | {
     readonly kind: "gaze";
-    readonly stance: "normal" | "averting-eyes" | "closing-eyes";
+    readonly inRange: boolean;
+    readonly rangeFt: number;
+    readonly isActiveGazeAction: boolean;
+    readonly stance: "normal" | "averting-eyes" | "closing-eyes" | "blinded-immune";
     readonly avoidSaveChancePercent: 0 | 50 | 100;
     readonly immuneToGaze: boolean;
     readonly targetConcealmentPercent: 0 | 20 | 50;
@@ -852,9 +1071,11 @@ export type MonsterSpecialAttackResult =
     readonly savePenalty: number;
     readonly skillPenalty: number;
     readonly abilityCheckPenalty: number;
+    readonly cmbPenalty: number;
     readonly cmdPenalty: number;
     readonly casterLevelPenalty: number;
     readonly maxHpPenalty: number;
+    readonly attackerTempHpGained: number;
     readonly instantDeath: boolean;
     readonly fortDc24h: number;
     readonly recovery24hSaved: boolean | null;
@@ -869,6 +1090,42 @@ export type MonsterSpecialAttackResult =
     readonly stoppedByMagicalHealing: boolean;
     readonly stopped: boolean;
     readonly bleedAfterStopCheck: number;
+    readonly original_book_verified: false;
+  }
+  | {
+    readonly kind: "crush";
+    readonly eligible: boolean;
+    readonly reflexDc: number;
+    readonly saved: boolean | null;
+    readonly conditionApplied: "pinned" | null;
+    readonly defaultStrMultiplier: 1.5;
+    readonly reason: string | null;
+    readonly original_book_verified: false;
+  }
+  | {
+    readonly kind: "trip-on-hit";
+    readonly triggered: boolean;
+    readonly provokesAoo: false;
+    readonly noCounterTripOnFailBy10: true;
+    readonly actionCost: "free";
+    readonly succeeded: boolean | null;
+    readonly conditionApplied: "prone" | null;
+    readonly original_book_verified: false;
+  }
+  | {
+    readonly kind: "rock-catching";
+    readonly eligible: boolean;
+    readonly reflexDc: number;
+    readonly caught: boolean | null;
+    readonly reason: string | null;
+    readonly original_book_verified: false;
+  }
+  | {
+    readonly kind: "channel-resistance";
+    readonly resistanceBonus: number;
+    readonly willSaveBonus: number;
+    readonly effectiveWillSave: number | null;
+    readonly effectiveHdVsUndeadControl: number | null;
     readonly original_book_verified: false;
   };
 
@@ -897,13 +1154,19 @@ export function evaluateMonsterSpecialAttack(
         Boolean(data.grabAnySize) ||
         Math.floor(data.targetSizeRank) <= Math.floor(data.attackerSizeRank);
       const grappleCmbBonus: 0 | 4 = eligible ? 4 : 0;
+      const limbOnlyPenalty: 0 | -20 = eligible && data.useLimbOnly ? -20 : 0;
       const effectiveGrappleCmb = isFiniteNumber(data.baseGrappleCmb)
-        ? Math.floor(data.baseGrappleCmb) + grappleCmbBonus
+        ? Math.floor(data.baseGrappleCmb) + grappleCmbBonus + limbOnlyPenalty
         : null;
       return Object.freeze({
         kind: "grab",
         eligible,
+        provokesAoo: false,
+        actionCost: "free",
         grappleCmbBonus,
+        maintainGrappleBonus: eligible ? 4 : 0,
+        limbOnlyPenalty,
+        attackerGainsGrappledCondition: eligible && !data.useLimbOnly,
         effectiveGrappleCmb,
         reason: eligible
           ? null
@@ -929,17 +1192,23 @@ export function evaluateMonsterSpecialAttack(
 
     case "pounce": {
       const data = input as Extract<MonsterSpecialAttackInput, { readonly kind: "pounce" }>;
+      const blockedByStaggered = Boolean(data.isStaggered);
       return Object.freeze({
         kind: "pounce",
         fullAttackOnCharge: true,
-        triggered: Boolean(data.isCharging) && data.canFullAttack !== false,
+        triggered: Boolean(data.isCharging) && data.canFullAttack !== false && !blockedByStaggered,
+        blockedByStaggered,
         original_book_verified: UMR_ORIGINAL_BOOK_VERIFIED,
       });
     }
 
     case "rake": {
       const data = input as Extract<MonsterSpecialAttackInput, { readonly kind: "rake" }>;
-      const triggered = Boolean(data.startedTurnGrappling) || Boolean(data.executingPounce);
+      const targetValid = data.targetIsGrappledFoe !== false;
+      const grappleValid = data.maintainedGrapple !== false;
+      const triggered =
+        targetValid
+        && (Boolean(data.executingPounce) || (Boolean(data.startedTurnGrappling) && grappleValid));
       const clawCount = data.clawCount !== undefined ? finiteInt(data.clawCount, 2, 0) : 2;
       return Object.freeze({
         kind: "rake",
@@ -955,16 +1224,19 @@ export function evaluateMonsterSpecialAttack(
         return null;
       }
       const hits = Math.max(0, Math.floor(data.qualifyingHitsThisTurn));
+      const sameTarget = data.sameTarget !== false;
       const already = Boolean(data.alreadyTriggeredThisRound);
-      const triggered = hits >= 2 && !already;
-      const formula = typeof data.damageFormula === "string"
-        ? data.damageFormula.trim()
-        : "";
+      const triggered = sameTarget && hits >= 2 && !already;
+      const rawFormula = typeof data.damageFormula === "string" ? data.damageFormula.trim() : "";
+      const fallbackFormula = rawFormula.length === 0 && isFiniteNumber(data.strMod)
+        ? `1d6+${Math.floor(data.strMod * 1.5)}`
+        : rawFormula;
       return Object.freeze({
         kind: "rend",
         triggered,
         alreadyTriggeredAfter: already || triggered,
-        damageFormula: triggered && formula.length > 0 ? formula : null,
+        damageFormula: triggered && fallbackFormula.length > 0 ? fallbackFormula : null,
+        defaultStrMultiplier: 1.5,
         original_book_verified: UMR_ORIGINAL_BOOK_VERIFIED,
       });
     }
@@ -981,8 +1253,11 @@ export function evaluateMonsterSpecialAttack(
       }
       const hd = Math.max(1, Math.floor(data.hitDice));
       const reflexDc = 10 + Math.floor(hd / 2) + Math.floor(data.strMod);
-      const eligible = Math.floor(data.targetSizeRank) < Math.floor(data.attackerSizeRank);
-      const forfeitsSave = eligible && Boolean(data.defenderTakesAoo);
+      const eligible =
+        !data.alreadyTrampledTargetThisRound &&
+        Math.floor(data.targetSizeRank) < Math.floor(data.attackerSizeRank);
+      const canTakeAoo = data.defenderCanTakeAoo !== false;
+      const forfeitsSave = eligible && canTakeAoo && Boolean(data.defenderTakesAoo);
       const aooAttackPenalty: 0 | -4 = forfeitsSave ? -4 : 0;
 
       let damageMultiplier: 0 | 0.5 | 1 | null;
@@ -1000,6 +1275,8 @@ export function evaluateMonsterSpecialAttack(
         kind: "trample",
         eligible,
         reflexDc,
+        actionCost: "full-round",
+        movementMultiplier: 2,
         aooAttackPenalty,
         forfeitsSave,
         damageMultiplier,
@@ -1017,22 +1294,30 @@ export function evaluateMonsterSpecialAttack(
       ) {
         return null;
       }
+      const timingEligible = data.startedTurnGrappling !== false || Boolean(data.hasFastSwallow);
+      const checkEligible = data.grappleCheckSucceeded !== false;
       const eligible =
         Boolean(data.targetIsGrappledOrPinned) &&
+        timingEligible &&
+        checkEligible &&
         Math.floor(data.targetSizeRank) < Math.floor(data.attackerSizeRank);
       const stomachAc = 10 + Math.floor(Math.max(0, Math.floor(data.naturalArmor)) / 2);
       const cutOutDamageThreshold = Math.max(1, Math.floor(Math.max(0, Math.floor(data.monsterMaxHp)) / 10));
+      const priorDmg = finiteInt(data.priorCumulativeStomachDamage, 0, 0);
+      const currentDmg = isFiniteNumber(data.damageDealtToStomach) ? Math.max(0, Math.floor(data.damageDealtToStomach)) : 0;
+      const cumulativeStomachDamage = priorDmg + currentDmg;
       const canCutOut =
         Boolean(data.weaponIsLightSlashingOrPiercing) &&
-        isFiniteNumber(data.damageDealtToStomach) &&
-        Math.floor(data.damageDealtToStomach) >= cutOutDamageThreshold;
+        cumulativeStomachDamage >= cutOutDamageThreshold;
 
       return Object.freeze({
         kind: "swallow-whole",
         eligible,
         stomachAc,
         cutOutDamageThreshold,
+        cumulativeStomachDamage,
         canCutOut,
+        swallowedTargetCondition: "grappled",
         original_book_verified: UMR_ORIGINAL_BOOK_VERIFIED,
       });
     }
@@ -1044,8 +1329,14 @@ export function evaluateMonsterSpecialAttack(
       }
       const hd = Math.max(1, Math.floor(data.hitDice));
       const reflexDc = 10 + Math.floor(hd / 2) + Math.floor(data.conMod);
+      const shape: "cone" | "line" = data.shape === "line" ? "line" : "cone";
+      const lengthFt = finiteInt(data.lengthFt, shape === "line" ? 60 : 30, 5);
+      const saveType: "ref" | "fort" | "will" = data.saveType ?? "ref";
+      const saveEffect: "half" | "negates" = data.saveEffect ?? "half";
       const rechargeRoundsBefore = finiteInt(data.rechargeRoundsRemaining, 0, 0);
-      const rechargeDurationRounds = finiteInt(data.rechargeDurationRounds, 1, 0);
+      const rechargeDurationRounds = data.rechargeRoll1d4 !== undefined && isFiniteNumber(data.rechargeRoll1d4)
+        ? Math.min(4, Math.max(1, Math.floor(data.rechargeRoll1d4)))
+        : finiteInt(data.rechargeDurationRounds, 1, 0);
       const ready = rechargeRoundsBefore === 0;
       const rechargeRoundsAfterUse = ready ? rechargeDurationRounds : rechargeRoundsBefore;
       const rechargeRoundsAfterTick = ready ? 0 : Math.max(0, rechargeRoundsBefore - 1);
@@ -1054,7 +1345,8 @@ export function evaluateMonsterSpecialAttack(
       if (!ready) {
         damageMultiplier = 0;
       } else if (isFiniteNumber(data.targetReflexSaveRoll)) {
-        damageMultiplier = Math.floor(data.targetReflexSaveRoll) >= reflexDc ? 0.5 : 1;
+        const saved = Math.floor(data.targetReflexSaveRoll) >= reflexDc;
+        damageMultiplier = saved ? (saveEffect === "negates" ? 0 : 0.5) : 1;
       } else {
         damageMultiplier = null;
       }
@@ -1062,7 +1354,12 @@ export function evaluateMonsterSpecialAttack(
       return Object.freeze({
         kind: "breath-weapon",
         ready,
+        shape,
+        lengthFt,
+        saveType,
+        saveEffect,
         reflexDc,
+        rechargeFormula: "1d4",
         rechargeRoundsBefore,
         rechargeRoundsAfterUse,
         rechargeRoundsAfterTick,
@@ -1083,8 +1380,15 @@ export function evaluateMonsterSpecialAttack(
       const monsterHd = Math.max(1, Math.floor(data.monsterHd));
       const targetHd = Math.max(0, Math.floor(data.targetHd));
       const willDc = 10 + Math.floor(monsterHd / 2) + Math.floor(data.chaMod);
-      const hdEligible = targetHd <= monsterHd;
-      const eligible = hdEligible && !data.targetImmuneFor24Hours;
+      // Bestiary pp. 91, 300: STRICT `<` ("fewer Hit Dice than the creature") — equal HD is immune!
+      const hdEligible = targetHd < monsterHd;
+      const rangeFt = finiteInt(data.rangeFt, 30, 5);
+      const inRange = !isFiniteNumber(data.distanceFt) || data.distanceFt <= rangeFt;
+      const witnessOk = data.hasLineOfSight !== false;
+      const immune = Boolean(
+        data.targetImmuneFor24Hours || data.targetImmuneToFear || data.targetImmuneToMindAffecting,
+      );
+      const eligible = hdEligible && inRange && witnessOk && !immune;
       const saved =
         eligible && isFiniteNumber(data.targetWillSaveRoll)
           ? Math.floor(data.targetWillSaveRoll) >= willDc
@@ -1096,6 +1400,9 @@ export function evaluateMonsterSpecialAttack(
         kind: "frightful-presence",
         eligible,
         hdEligible,
+        inRange,
+        powerType: "Ex",
+        durationFormula: "5d6",
         willDc,
         saved,
         grants24HourImmunity: saved === true,
@@ -1106,9 +1413,43 @@ export function evaluateMonsterSpecialAttack(
 
     case "gaze": {
       const data = input as Extract<MonsterSpecialAttackInput, { readonly kind: "gaze" }>;
+      const rangeFt = finiteInt(data.rangeFt, 30, 5);
+      const inRange = !isFiniteNumber(data.distanceFt) || data.distanceFt <= rangeFt;
+      const isActiveGazeAction = Boolean(data.isActiveGazeAction);
+      if (!inRange) {
+        return Object.freeze({
+          kind: "gaze",
+          inRange: false,
+          rangeFt,
+          isActiveGazeAction,
+          stance: "normal",
+          avoidSaveChancePercent: 100,
+          immuneToGaze: true,
+          targetConcealmentPercent: 0,
+          mustAttemptSave: false,
+          original_book_verified: UMR_ORIGINAL_BOOK_VERIFIED,
+        });
+      }
+      if (data.targetIsBlindedOrSightless) {
+        return Object.freeze({
+          kind: "gaze",
+          inRange: true,
+          rangeFt,
+          isActiveGazeAction,
+          stance: "blinded-immune",
+          avoidSaveChancePercent: 100,
+          immuneToGaze: true,
+          targetConcealmentPercent: 50,
+          mustAttemptSave: false,
+          original_book_verified: UMR_ORIGINAL_BOOK_VERIFIED,
+        });
+      }
       if (data.closingEyes) {
         return Object.freeze({
           kind: "gaze",
+          inRange: true,
+          rangeFt,
+          isActiveGazeAction,
           stance: "closing-eyes",
           avoidSaveChancePercent: 100,
           immuneToGaze: true,
@@ -1123,6 +1464,9 @@ export function evaluateMonsterSpecialAttack(
           : null;
         return Object.freeze({
           kind: "gaze",
+          inRange: true,
+          rangeFt,
+          isActiveGazeAction,
           stance: "averting-eyes",
           avoidSaveChancePercent: 50,
           immuneToGaze: false,
@@ -1133,6 +1477,9 @@ export function evaluateMonsterSpecialAttack(
       }
       return Object.freeze({
         kind: "gaze",
+        inRange: true,
+        rangeFt,
+        isActiveGazeAction,
         stance: "normal",
         avoidSaveChancePercent: 0,
         immuneToGaze: false,
@@ -1170,9 +1517,11 @@ export function evaluateMonsterSpecialAttack(
         savePenalty: -totalNegativeLevels,
         skillPenalty: -totalNegativeLevels,
         abilityCheckPenalty: -totalNegativeLevels,
+        cmbPenalty: -totalNegativeLevels,
         cmdPenalty: -totalNegativeLevels,
         casterLevelPenalty: -totalNegativeLevels,
         maxHpPenalty: -5 * totalNegativeLevels,
+        attackerTempHpGained: 5 * incoming,
         instantDeath: totalNegativeLevels >= targetHd,
         fortDc24h,
         recovery24hSaved,
@@ -1204,5 +1553,453 @@ export function evaluateMonsterSpecialAttack(
         original_book_verified: UMR_ORIGINAL_BOOK_VERIFIED,
       });
     }
+
+    case "crush": {
+      const data = input as Extract<MonsterSpecialAttackInput, { readonly kind: "crush" }>;
+      if (
+        !isFiniteNumber(data.hitDice)
+        || !isFiniteNumber(data.conMod)
+        || !isFiniteNumber(data.attackerSizeRank)
+        || !isFiniteNumber(data.targetSizeRank)
+      ) {
+        return null;
+      }
+      const hd = Math.max(1, Math.floor(data.hitDice));
+      const reflexDc = 10 + Math.floor(hd / 2) + Math.floor(data.conMod);
+      const attackerSize = Math.floor(data.attackerSizeRank);
+      const targetSize = Math.floor(data.targetSizeRank);
+      const airborneOk = data.isAirborneOrJumping !== false;
+      // Bestiary p. 299: Huge or larger flying/jumping creature; affects targets at least 3 size categories smaller.
+      const eligible = airborneOk && attackerSize >= SIZE_RANK_ORDER.huge && targetSize <= attackerSize - 3;
+      const saved =
+        eligible && isFiniteNumber(data.targetReflexSaveRoll)
+          ? Math.floor(data.targetReflexSaveRoll) >= reflexDc
+          : null;
+      const reason = !airborneOk
+        ? "Attacker must be airborne or jumping to Crush."
+        : attackerSize < SIZE_RANK_ORDER.huge
+          ? "Crush requires attacker size Huge or larger."
+          : targetSize > attackerSize - 3
+            ? "Target must be at least 3 size categories smaller than attacker."
+            : null;
+      return Object.freeze({
+        kind: "crush",
+        eligible,
+        reflexDc,
+        saved,
+        conditionApplied: eligible && saved === false ? "pinned" : null,
+        defaultStrMultiplier: 1.5,
+        reason,
+        original_book_verified: UMR_ORIGINAL_BOOK_VERIFIED,
+      });
+    }
+
+    case "trip-on-hit": {
+      const data = input as Extract<MonsterSpecialAttackInput, { readonly kind: "trip-on-hit" }>;
+      const triggered = Boolean(data.hitSucceeded) && !data.targetIsLegless;
+      let succeeded: boolean | null = null;
+      if (triggered && isFiniteNumber(data.tripRoll) && isFiniteNumber(data.targetCmd)) {
+        const total = Math.floor(data.tripRoll) + (isFiniteNumber(data.baseTripCmb) ? Math.floor(data.baseTripCmb) : 0);
+        succeeded = total >= Math.floor(data.targetCmd);
+      }
+      return Object.freeze({
+        kind: "trip-on-hit",
+        triggered,
+        provokesAoo: false,
+        noCounterTripOnFailBy10: true,
+        actionCost: "free",
+        succeeded,
+        conditionApplied: succeeded === true ? "prone" : null,
+        original_book_verified: UMR_ORIGINAL_BOOK_VERIFIED,
+      });
+    }
+
+    case "rock-catching": {
+      const data = input as Extract<MonsterSpecialAttackInput, { readonly kind: "rock-catching" }>;
+      const baseDc = data.rockSize === "small" ? 15 : data.rockSize === "medium" ? 20 : 25;
+      const reflexDc = baseDc + (data.isMagicalRock ? 2 : 0) + (data.rockLargerThanCreature ? 2 : 0);
+      const eligible = !data.alreadyUsedThisRound && data.hasFreeHandOrReady !== false;
+      const caught = eligible && isFiniteNumber(data.reflexSaveRoll)
+        ? Math.floor(data.reflexSaveRoll) >= reflexDc
+        : null;
+      const reason = data.alreadyUsedThisRound
+        ? "Rock Catching can only be used once per round."
+        : data.hasFreeHandOrReady === false
+          ? "Requires a free hand or readied action."
+          : null;
+      return Object.freeze({
+        kind: "rock-catching",
+        eligible,
+        reflexDc,
+        caught,
+        reason,
+        original_book_verified: UMR_ORIGINAL_BOOK_VERIFIED,
+      });
+    }
+
+    case "channel-resistance": {
+      const data = input as Extract<MonsterSpecialAttackInput, { readonly kind: "channel-resistance" }>;
+      if (!isFiniteNumber(data.resistanceBonus)) return null;
+      const resistanceBonus = Math.max(0, Math.floor(data.resistanceBonus));
+      const applies = data.isChannelOrCommandUndeadEffect !== false;
+      const willSaveBonus = applies ? resistanceBonus : 0;
+      const effectiveWillSave = isFiniteNumber(data.baseWillSave)
+        ? Math.floor(data.baseWillSave) + willSaveBonus
+        : null;
+      const effectiveHdVsUndeadControl = isFiniteNumber(data.baseHitDice)
+        ? Math.max(1, Math.floor(data.baseHitDice)) + willSaveBonus
+        : null;
+      return Object.freeze({
+        kind: "channel-resistance",
+        resistanceBonus,
+        willSaveBonus,
+        effectiveWillSave,
+        effectiveHdVsUndeadControl,
+        original_book_verified: UMR_ORIGINAL_BOOK_VERIFIED,
+      });
+    }
   }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  5. Generalized Pure-TS AfflictionEngine (CRB pp. 557-558)                 */
+/* -------------------------------------------------------------------------- */
+
+export type AfflictionKind = "poison" | "disease" | "curse";
+export type AfflictionAbilityKey = "str" | "dex" | "con" | "int" | "wis" | "cha";
+
+export interface AfflictionEffectPayload {
+  readonly abilityDamage?: Partial<Record<AfflictionAbilityKey, number>>;
+  readonly abilityDrain?: Partial<Record<AfflictionAbilityKey, number>>;
+  readonly hpDamage?: number;
+  readonly conditions?: readonly PF1ConditionId[];
+}
+
+export interface AfflictionSpec {
+  readonly id: string;
+  readonly name: string;
+  readonly kind: AfflictionKind;
+  readonly saveType?: "fort" | "will" | "ref";
+  readonly baseDc: number;
+  /** Onset delay in rounds (`0` = immediate; first save triggers immediately when onset reaches `0`). */
+  readonly onsetRounds?: number;
+  /** Save cadence in rounds (`1` = 1/round for most poisons). */
+  readonly frequencyRounds: number;
+  /** Maximum duration in rounds (`null` for unbounded diseases/curses). */
+  readonly maxDurationRounds?: number | null;
+  /** Consecutive successful saves required to cure (`1` or `2`). */
+  readonly consecutiveCuresRequired?: number;
+  /** Primary/recurring effect applied on failed saves. */
+  readonly effect: AfflictionEffectPayload;
+  /** Optional initial effect (if distinct from secondary effect). */
+  readonly initialEffect?: AfflictionEffectPayload;
+  /** Poison stacking (CRB p. 558): defaults to `true` for poisons. */
+  readonly isPoisonStackable?: boolean;
+}
+
+export interface AfflictionState {
+  readonly spec: AfflictionSpec;
+  readonly active: boolean;
+  readonly cured: boolean;
+  readonly expired: boolean;
+  readonly doses: number;
+  readonly currentDc: number;
+  readonly onsetRemainingRounds: number;
+  readonly nextSaveInRounds: number;
+  readonly remainingDurationRounds: number | null;
+  readonly consecutiveSaves: number;
+  readonly failedSaveCount: number;
+  readonly original_book_verified: false;
+}
+
+export interface AfflictionTickResult {
+  readonly state: AfflictionState;
+  readonly saveRequired: boolean;
+  readonly saveDc: number;
+  readonly saved: boolean | null;
+  readonly blockedByImmunity: boolean;
+  readonly curedThisTick: boolean;
+  readonly expiredThisTick: boolean;
+  readonly appliedEffect: AfflictionEffectPayload | null;
+  readonly original_book_verified: false;
+}
+
+export function createAfflictionState(spec: AfflictionSpec): AfflictionState {
+  const baseDc = finiteInt(spec.baseDc, 10, 1);
+  const onset = finiteInt(spec.onsetRounds, 0, 0);
+  const freq = Math.max(1, finiteInt(spec.frequencyRounds, 1, 1));
+  const maxDur = spec.maxDurationRounds === null || spec.maxDurationRounds === undefined
+    ? null
+    : Math.max(1, finiteInt(spec.maxDurationRounds, 1, 1));
+  return Object.freeze({
+    spec: Object.freeze({
+      ...spec,
+      saveType: spec.saveType ?? "fort",
+      onsetRounds: onset,
+      frequencyRounds: freq,
+      maxDurationRounds: maxDur,
+      consecutiveCuresRequired: Math.max(1, finiteInt(spec.consecutiveCuresRequired, 1, 1)),
+      isPoisonStackable: spec.isPoisonStackable ?? spec.kind === "poison",
+    }),
+    active: true,
+    cured: false,
+    expired: false,
+    doses: 1,
+    currentDc: baseDc,
+    onsetRemainingRounds: onset,
+    // When onset === 0, save triggers on the very first tick (nextSaveInRounds = 0).
+    nextSaveInRounds: onset === 0 ? 0 : onset,
+    remainingDurationRounds: maxDur,
+    consecutiveSaves: 0,
+    failedSaveCount: 0,
+    original_book_verified: UMR_ORIGINAL_BOOK_VERIFIED,
+  });
+}
+
+/**
+ * CRB p. 558 Poison Dose Stacking:
+ * Each additional dose increases the save DC by `+2` and extends the remaining duration by
+ * `+50%` of the poison's base duration (without spawning duplicate parallel affliction timers!).
+ */
+export function applyAdditionalPoisonDose(
+  state: AfflictionState,
+  additionalDoses = 1,
+): AfflictionState {
+  const extra = Math.max(1, finiteInt(additionalDoses, 1, 1));
+  if (!state.active || state.spec.isPoisonStackable === false) {
+    return state;
+  }
+  const baseDur = state.spec.maxDurationRounds;
+  const addedDuration = baseDur !== null && baseDur !== undefined
+    ? Math.floor(baseDur * 0.5) * extra
+    : 0;
+  const nextRemaining = state.remainingDurationRounds !== null
+    ? state.remainingDurationRounds + addedDuration
+    : null;
+
+  return Object.freeze({
+    ...state,
+    doses: state.doses + extra,
+    currentDc: state.currentDc + 2 * extra,
+    remainingDurationRounds: nextRemaining,
+  });
+}
+
+/**
+ * Advances an affliction by 1 round:
+ * - Onset expiry triggers the FIRST save immediately upon reaching `0` (no off-by-one wait!).
+ * - Respects creature-type & explicit immunities (`poison`/`disease`/`curse`).
+ * - Tracks consecutive successful saves toward `consecutiveCuresRequired`.
+ * - Emits full `abilityDamage`, `abilityDrain`, `hpDamage`, and `conditions` payloads on failed saves.
+ */
+export function advanceAfflictionRound(
+  state: AfflictionState,
+  saveRoll?: number | null,
+  options: {
+    readonly creatureTypes?: Iterable<string>;
+    readonly immunities?: Iterable<string>;
+  } = {},
+): AfflictionTickResult {
+  if (!state.active) {
+    return Object.freeze({
+      state,
+      saveRequired: false,
+      saveDc: state.currentDc,
+      saved: null,
+      blockedByImmunity: false,
+      curedThisTick: false,
+      expiredThisTick: false,
+      appliedEffect: null,
+      original_book_verified: UMR_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+
+  const combinedImmunities = [
+    ...(options.immunities ? Array.from(options.immunities) : []),
+    ...(options.creatureTypes ? getCreatureTypeImmunities(options.creatureTypes) : []),
+  ];
+  if (isConditionOrTraitImmune(state.spec.kind, combinedImmunities)) {
+    const immuneState: AfflictionState = Object.freeze({
+      ...state,
+      active: false,
+      cured: true,
+    });
+    return Object.freeze({
+      state: immuneState,
+      saveRequired: false,
+      saveDc: state.currentDc,
+      saved: null,
+      blockedByImmunity: true,
+      curedThisTick: true,
+      expiredThisTick: false,
+      appliedEffect: null,
+      original_book_verified: UMR_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+
+  // Handle onset countdown: when onset reaches 0 on THIS round, trigger the first save immediately!
+  let nextOnset = state.onsetRemainingRounds;
+  let saveDueNow = false;
+  let nextSaveCountdown = state.nextSaveInRounds;
+
+  if (nextOnset > 0) {
+    nextOnset = Math.max(0, nextOnset - 1);
+    if (nextOnset === 0) {
+      saveDueNow = true;
+      nextSaveCountdown = 0;
+    } else {
+      nextSaveCountdown = nextOnset;
+    }
+  } else {
+    if (nextSaveCountdown <= 0) {
+      saveDueNow = true;
+    } else {
+      nextSaveCountdown -= 1;
+      if (nextSaveCountdown === 0) {
+        saveDueNow = true;
+      }
+    }
+  }
+
+  if (!saveDueNow) {
+    const nextRemaining = state.remainingDurationRounds !== null
+      ? Math.max(0, state.remainingDurationRounds - 1)
+      : null;
+    const expired = nextRemaining === 0;
+    const nextState: AfflictionState = Object.freeze({
+      ...state,
+      active: !expired,
+      expired,
+      onsetRemainingRounds: nextOnset,
+      nextSaveInRounds: nextSaveCountdown,
+      remainingDurationRounds: nextRemaining,
+    });
+    return Object.freeze({
+      state: nextState,
+      saveRequired: false,
+      saveDc: state.currentDc,
+      saved: null,
+      blockedByImmunity: false,
+      curedThisTick: false,
+      expiredThisTick: expired,
+      appliedEffect: null,
+      original_book_verified: UMR_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+
+  // Save is due now
+  if (!isFiniteNumber(saveRoll)) {
+    return Object.freeze({
+      state: Object.freeze({
+        ...state,
+        onsetRemainingRounds: 0,
+        nextSaveInRounds: 0,
+      }),
+      saveRequired: true,
+      saveDc: state.currentDc,
+      saved: null,
+      blockedByImmunity: false,
+      curedThisTick: false,
+      expiredThisTick: false,
+      appliedEffect: null,
+      original_book_verified: UMR_ORIGINAL_BOOK_VERIFIED,
+    });
+  }
+
+  const saved = Math.floor(saveRoll) >= state.currentDc;
+  const curesNeeded = Math.max(1, state.spec.consecutiveCuresRequired ?? 1);
+  const nextConsecutiveSaves = saved ? state.consecutiveSaves + 1 : 0;
+  const cured = nextConsecutiveSaves >= curesNeeded;
+  const nextFailedCount = saved ? state.failedSaveCount : state.failedSaveCount + 1;
+  const nextRemaining = state.remainingDurationRounds !== null
+    ? Math.max(0, state.remainingDurationRounds - 1)
+    : null;
+  const expired = !cured && nextRemaining === 0;
+  const appliedEffect = !saved
+    ? (state.failedSaveCount === 0 && state.spec.initialEffect ? state.spec.initialEffect : state.spec.effect)
+    : null;
+
+  const nextState: AfflictionState = Object.freeze({
+    ...state,
+    active: !cured && !expired,
+    cured,
+    expired,
+    onsetRemainingRounds: 0,
+    nextSaveInRounds: state.spec.frequencyRounds,
+    remainingDurationRounds: nextRemaining,
+    consecutiveSaves: nextConsecutiveSaves,
+    failedSaveCount: nextFailedCount,
+  });
+
+  return Object.freeze({
+    state: nextState,
+    saveRequired: true,
+    saveDc: state.currentDc,
+    saved,
+    blockedByImmunity: false,
+    curedThisTick: cured,
+    expiredThisTick: expired,
+    appliedEffect,
+    original_book_verified: UMR_ORIGINAL_BOOK_VERIFIED,
+  });
+}
+
+/* -------------------------------------------------------------------------- */
+/*  6. Turn-Start UMR Tick Aggregator (Pure-TS Bridge for Clock Hooks)        */
+/* -------------------------------------------------------------------------- */
+
+export interface TurnStartUmrTicksInput {
+  readonly regeneration?: RegenerationTickInput | null;
+  readonly fastHealing?: FastHealingTickInput | null;
+  readonly swarmAttack?: SwarmAttackInput | null;
+  readonly breathWeapon?: Extract<MonsterSpecialAttackInput, { readonly kind: "breath-weapon" }> | null;
+  readonly afflictions?: readonly {
+    readonly state: AfflictionState;
+    readonly saveRoll?: number | null;
+    readonly creatureTypes?: Iterable<string>;
+    readonly immunities?: Iterable<string>;
+  }[];
+}
+
+export interface TurnStartUmrTicksResult {
+  readonly regeneration: RegenerationTickResult | null;
+  readonly fastHealing: FastHealingTickResult | null;
+  readonly swarmAttack: SwarmAttackResult | null;
+  readonly breathWeapon: Extract<MonsterSpecialAttackResult, { readonly kind: "breath-weapon" }> | null;
+  readonly afflictions: readonly AfflictionTickResult[];
+  readonly original_book_verified: false;
+}
+
+/**
+ * Pure-TS turn-start UMR coordinator aggregating Regeneration, Fast Healing (with nonlethal & dead
+ * guards), Swarm Distraction, Breath Weapon recharge decay, and AfflictionEngine round ticks.
+ */
+export function evaluateTurnStartUmrTicks(
+  input: TurnStartUmrTicksInput,
+): TurnStartUmrTicksResult {
+  const regeneration = input.regeneration
+    ? evaluateRegenerationTick({
+      consumeCurrentTurnSuppression: true,
+      ...input.regeneration,
+    })
+    : null;
+  const fastHealing = input.fastHealing ? evaluateFastHealingTick(input.fastHealing) : null;
+  const swarmAttack = input.swarmAttack ? evaluateSwarmAttack(input.swarmAttack) : null;
+  const rawBreath = input.breathWeapon ? evaluateMonsterSpecialAttack(input.breathWeapon) : null;
+  const breathWeapon = rawBreath?.kind === "breath-weapon" ? rawBreath : null;
+  const afflictions = (input.afflictions ?? []).map((entry) =>
+    advanceAfflictionRound(entry.state, entry.saveRoll, {
+      creatureTypes: entry.creatureTypes,
+      immunities: entry.immunities,
+    }),
+  );
+
+  return Object.freeze({
+    regeneration,
+    fastHealing,
+    swarmAttack,
+    breathWeapon,
+    afflictions: Object.freeze(afflictions),
+    original_book_verified: UMR_ORIGINAL_BOOK_VERIFIED,
+  });
 }

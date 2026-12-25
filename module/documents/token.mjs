@@ -186,15 +186,31 @@ export class TokenDocumentPF extends foundry.documents.TokenDocument {
     const lightPerception = { id: "lightPerception", enabled: true, range: vision };
     this.detectionModes.push(lightPerception);
 
-    // Darkvision, also includes blindsight until we have a better representation
+    // Darkvision ONLY sets darkvision vision mode — NEVER conflate Blindsight with Darkvision!
+    // (Blindsight works in Deeper Darkness/fog and while blinded, and uses its own `blindSight` detection mode.)
     const darkvision = senses.dv?.total ?? 0;
-    const blindsight = senses.bs?.total ?? 0;
-    const blackAndWhite = Math.max(darkvision, blindsight);
+    const seeInDarkness = Boolean(senses.sid || senses.seeInDarkness);
 
-    if (blackAndWhite > 0) {
+    if (seeInDarkness) {
+      this.sight.visionMode = "darkvision";
+      basicMode.range = Math.max(baseRange, convertDistance(Math.max(darkvision, 120)));
+      this.detectionModes.push({ id: "seeInDarkness", enabled: true, range: Infinity });
+    }
+    else if (darkvision > 0) {
       this.sight.visionMode = "darkvision";
       // Upgrade basic mode range if greater
-      basicMode.range = Math.max(baseRange, convertDistance(blackAndWhite));
+      basicMode.range = Math.max(baseRange, convertDistance(darkvision));
+    }
+
+    // Smoke Vision / Fog Vision (Bestiary / racial traits)
+    const hasSmokeVision = Boolean(
+      senses.smokeVision
+      || senses.fogVision
+      || actor.flags?.["pf1-next"]?.smokeVision
+      || actor.flags?.["pf1-next"]?.fogVision,
+    );
+    if (hasSmokeVision) {
+      this.detectionModes.push({ id: "smokeVision", enabled: true, range: Math.max(basicMode.range, convertDistance(darkvision || 60)) });
     }
 
     // -----------------------
@@ -210,7 +226,7 @@ export class TokenDocumentPF extends foundry.documents.TokenDocument {
       // Add normal vision within range of true seeing
       const trr = convertDistance(trueseeing);
       basicMode.range = Math.max(trr, basicMode.range);
-      if (trueseeing > blackAndWhite) this.sight.visionMode = "basic";
+      if (trueseeing > darkvision && !seeInDarkness) this.sight.visionMode = "basic";
 
       this.detectionModes.push({ id: "seeInvisibility", enabled: true, range: trr, limited: true });
     }
@@ -222,9 +238,17 @@ export class TokenDocumentPF extends foundry.documents.TokenDocument {
       this.detectionModes.push({ id: "feelTremor", enabled: true, range: convertDistance(senses.ts?.total) });
     }
 
-    // Lifesense
+    // Lifesense (living non-dead creatures only)
     if (senses.ls?.total) {
       this.detectionModes.push({ id: "lifesense", enabled: true, range: convertDistance(senses.ls?.total) });
+    }
+
+    // Scent (default 30 ft when enabled without explicit numeric total)
+    const scentRange = typeof senses.sc === "boolean"
+      ? (senses.sc ? 30 : 0)
+      : Number(senses.sc?.total ?? (senses.sc?.value ? 30 : 0));
+    if (Number.isFinite(scentRange) && scentRange > 0) {
+      this.detectionModes.push({ id: "scent", enabled: true, range: convertDistance(scentRange) });
     }
 
     // Blind sense
@@ -232,7 +256,7 @@ export class TokenDocumentPF extends foundry.documents.TokenDocument {
       this.detectionModes.push({ id: "blindSense", enabled: true, range: convertDistance(senses.bse?.total) });
     }
 
-    // Blind sight
+    // Blind sight (strictly separate from darkvision!)
     if (senses.bs?.total) {
       this.detectionModes.push({ id: "blindSight", enabled: true, range: convertDistance(senses.bs?.total) });
     }
@@ -354,10 +378,18 @@ export class TokenDocumentPF extends foundry.documents.TokenDocument {
   static MOVEMENT_DISABLING_CONDITIONS = new Set([
     "stunned",
     "petrified",
-    "sleeping",
+    "sleep",
     "paralyzed",
     "unconscious",
     "helpless",
+    "grappled",
+    "pinned",
+    "cowering",
+    "dazed",
+    "dead",
+    "dying",
+    "stable",
+    "fascinated",
   ]);
 
   /**

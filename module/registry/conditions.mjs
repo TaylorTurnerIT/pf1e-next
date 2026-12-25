@@ -129,7 +129,7 @@ export class Conditions extends Registry {
   /**
    * An array of allowed tracks of condition advancement.
    */
-  static TRACKS = /** @type {const} */ (["dying", "fear", "lethargy", "movement"]);
+  static TRACKS = /** @type {const} */ (["dying", "fear", "grapple", "lethargy", "movement"]);
 
   /**
    * @internal
@@ -481,6 +481,7 @@ export class Conditions extends Registry {
         // TODO: Display on spellcasting
         // TODO: Display on using two-handed actions
       },
+      track: "grapple",
       hud: {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
@@ -640,6 +641,7 @@ export class Conditions extends Registry {
         flags: ["loseDexToAC"],
       },
       // TODO: Display in spellcasting actions
+      track: "grapple",
       showInAction: false,
       hud: {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),

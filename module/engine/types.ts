@@ -453,6 +453,8 @@ export interface AuraRule extends PF1RuleElementBase {
   affects: "self-and-allies" | "allies" | "enemies" | "all";
   requiresLineOfEffect?: boolean;
   suppressesMagic?: boolean;
+  /** PF1e ability/effect source category governing AMF suppression (`Ex`/`mundane` ignore AMF). */
+  powerType?: "Ex" | "Su" | "Sp" | "spell" | "magic-item" | "mundane";
   effects: Array<{
     uuid?: string;
     inlineRules?: PF1RuleElementSource[];

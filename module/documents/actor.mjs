@@ -3,6 +3,7 @@ import { RollPF } from "@dice/roll.mjs";
 import { DEFAULT_TOKEN_SPATIAL_REGISTRY } from "@root/combat-next/aura-manager.ts";
 import {
   escalateCondition,
+  getCreatureTypeImmunities,
   resolveConditionId,
 } from "@root/combat-next/conditions-next.ts";
 import {
@@ -1694,6 +1695,28 @@ export class ActorPF extends foundry.documents.Actor {
       ci.add(entry);
     }
 
+    // Bestiary pp. 307-309: Auto-derive mandatory creature-type immunities (undead, construct, plant, elemental, vermin, ooze)
+    const rawTypes = this.system?.traits?.creatureTypes;
+    const creatureTypesList = [];
+    if (rawTypes instanceof Set || Array.isArray(rawTypes)) {
+      for (const t of rawTypes) creatureTypesList.push(String(t));
+    }
+    else if (rawTypes && typeof rawTypes === "object") {
+      const iterable = rawTypes.total ?? rawTypes.standard ?? rawTypes.value;
+      if (iterable instanceof Set || Array.isArray(iterable)) {
+        for (const t of iterable) creatureTypesList.push(String(t));
+      }
+      if (rawTypes.custom instanceof Set || Array.isArray(rawTypes.custom)) {
+        for (const t of rawTypes.custom) creatureTypesList.push(String(t));
+      }
+    }
+    if (creatureTypesList.length > 0) {
+      const isMindless = this.system?.mindless === false ? false : undefined;
+      for (const imm of getCreatureTypeImmunities(creatureTypesList, { isMindless })) {
+        ci.add(imm);
+      }
+    }
+
     // Map immunities to actual conditions
     // TODO: Unify the IDs where possible
     const mindAffectingConditions = [
@@ -2869,11 +2892,24 @@ export class ActorPF extends foundry.documents.Actor {
 
       if (value) {
         const canonicalId = resolveConditionId(targetId) ?? resolveConditionId(rawId);
+        const incomingSourceId = context.pf1?.sourceId
+          ?? (typeof value === "object" ? value?.flags?.["pf1-next"]?.sourceId : null)
+          ?? null;
+        const existingTrackSourceIds = [];
+        for (const eff of Array.from(this.effects ?? [])) {
+          const effSourceId = eff?.flags?.["pf1-next"]?.sourceId;
+          if (typeof effSourceId === "string" && effSourceId.trim().length > 0) {
+            existingTrackSourceIds.push(effSourceId);
+          }
+        }
         const escalated = canonicalId
           ? escalateCondition(currentStatuses, canonicalId, {
               immunities: combinedImmunities,
+              fearImmunitySuppressed: strippedSet.has("fear"),
               strippedImmunities: strippedSet,
               allowFearEscalation,
+              sourceId: incomingSourceId,
+              existingSourceIds: existingTrackSourceIds,
             })
           : null;
 
@@ -2897,7 +2933,11 @@ export class ActorPF extends foundry.documents.Actor {
         if (
           explicitEscalate !== false
           && !isInteractive
-          && (escalated?.reason === "already-at-higher-tier" || escalated?.reason === "already-active")
+          && (
+            escalated?.reason === "already-at-higher-tier"
+            || escalated?.reason === "already-active"
+            || escalated?.reason === "same-source-no-escalation"
+          )
         ) {
           continue;
         }
@@ -2910,6 +2950,14 @@ export class ActorPF extends foundry.documents.Actor {
           if (escCond) {
             escalatedFromMap.set(escCond.id, escalated.escalatedFrom ?? condition.id);
             targetId = escCond.id;
+          }
+        }
+        else if (escalated?.reason === "superseded-lower-tier" && escalated.escalatedFrom) {
+          const supersededCond = resolveRegistryCondition(escalated.escalatedFrom);
+          if (supersededCond && supersededCond.id !== targetId) {
+            escalatedFromMap.set(targetId, supersededCond.id);
+            conditions[supersededCond.id] = false;
+            currentStatuses.delete(supersededCond.id);
           }
         }
         else if (
@@ -2978,9 +3026,11 @@ export class ActorPF extends foundry.documents.Actor {
             "flags.pf1-next.autoDelete": true,
           });
 
-          // Carry over prior track duration & expiry metadata when escalating (e.g. shaken 5r -> frightened 5r)
+          // Carry over prior track duration & expiry metadata when escalating (e.g. shaken 10r + shaken 1r -> frightened 10r).
+          // Applies to BOTH boolean and object-valued condition updates, keeping whichever duration is longer!
           const priorConditionId = escalatedFromMap.get(conditionId);
-          if (priorConditionId && typeof value !== "object") {
+          let inheritedDurationToPreserve = null;
+          if (priorConditionId) {
             const priorAe = this.effects.find((eff) => eff.statuses?.has?.(priorConditionId));
             if (priorAe) {
               const inherited = {};
@@ -2994,6 +3044,7 @@ export class ActorPF extends foundry.documents.Actor {
                   || clonedDuration.startRound != null
                 ) {
                   inherited.duration = clonedDuration;
+                  inheritedDurationToPreserve = clonedDuration;
                 }
               }
               const priorNextFlags = priorAe.flags?.["pf1-next"];
@@ -3017,9 +3068,31 @@ export class ActorPF extends foundry.documents.Actor {
             ae.updateSource({ statuses });
           }
 
-          // Special object creation data
+          // Special object creation data (preserving longer inherited duration on escalation!)
           if (typeof value === "object") {
-            ae.updateSource(value);
+            const mergedValue = foundry.utils.deepClone(value);
+            if (inheritedDurationToPreserve && mergedValue.duration && typeof mergedValue.duration === "object") {
+              const priorSec = Number.isFinite(Number(inheritedDurationToPreserve.seconds))
+                ? Number(inheritedDurationToPreserve.seconds)
+                : (Number.isFinite(Number(inheritedDurationToPreserve.rounds)) ? Number(inheritedDurationToPreserve.rounds) * 6 : -1);
+              const nextSec = Number.isFinite(Number(mergedValue.duration.seconds))
+                ? Number(mergedValue.duration.seconds)
+                : (Number.isFinite(Number(mergedValue.duration.rounds)) ? Number(mergedValue.duration.rounds) * 6 : -1);
+              if (priorSec > nextSec) {
+                mergedValue.duration = {
+                  ...mergedValue.duration,
+                  ...inheritedDurationToPreserve,
+                };
+              }
+            }
+            else if (inheritedDurationToPreserve && !mergedValue.duration) {
+              mergedValue.duration = inheritedDurationToPreserve;
+            }
+            ae.updateSource(mergedValue);
+          }
+
+          if (context.pf1?.sourceId && !ae.flags?.["pf1-next"]?.sourceId) {
+            ae.updateSource({ "flags.pf1-next.sourceId": String(context.pf1.sourceId) });
           }
 
           toCreate.push(ae.toObject());

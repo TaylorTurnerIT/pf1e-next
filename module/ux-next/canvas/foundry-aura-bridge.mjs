@@ -21,14 +21,30 @@ import {
   createAntipaladinAuraOfCowardice,
   createBardicDirgeOfDoom,
   createBardicInspireCourage,
+  createFearAura,
+  createFrightfulPresenceAura,
+  createMagicCircleAgainstChaos,
   createMagicCircleAgainstEvil,
+  createMagicCircleAgainstGood,
+  createMagicCircleAgainstLaw,
   createPaladinAuraOfCourage,
   createPaladinAuraOfJustice,
   createPaladinAuraOfResolve,
   evaluateSpatialAuras,
 } from "../../combat-next/aura-manager.ts";
 
-const INCAPACITATING_STATUSES = new Set(["dead", "unconscious", "sleep", "dying", "helpless"]);
+// CRB p. 61: Conscious-only class auras drop when unconscious, dead, asleep, or dying
+// (NOT when merely paralyzed/bound/helpless while conscious!).
+const INCAPACITATING_STATUSES = new Set(["dead", "unconscious", "sleep", "dying"]);
+
+function actorRemainsConsciousAtNegativeHp(actor) {
+  const items = Array.from(actor?.items ?? []);
+  return items.some((it) => {
+    if (!it || it.system?.disabled) return false;
+    const n = String(it.name ?? "").trim().toLowerCase();
+    return /\bdiehard\b|\bferocity\b/.test(n);
+  });
+}
 
 /**
  * Maps Foundry v14 numeric token dispositions (`-2..1`) to AuraManager dispositions.
@@ -57,11 +73,14 @@ export function isActorUnconsciousOrDead(actor) {
   const statuses = actor.statuses instanceof Set
     ? actor.statuses
     : new Set(Array.isArray(actor.statuses) ? actor.statuses : []);
+  const consciousAtNegHp = actorRemainsConsciousAtNegativeHp(actor);
   for (const st of statuses) {
-    if (INCAPACITATING_STATUSES.has(String(st).trim().toLowerCase())) return true;
+    const norm = String(st).trim().toLowerCase();
+    if (norm === "dying" && consciousAtNegHp) continue;
+    if (INCAPACITATING_STATUSES.has(norm)) return true;
   }
   const hpVal = actor.system?.attributes?.hp?.value;
-  if (typeof hpVal === "number" && Number.isFinite(hpVal) && hpVal < 0) return true;
+  if (typeof hpVal === "number" && Number.isFinite(hpVal) && hpVal < 0 && !consciousAtNegHp) return true;
   return false;
 }
 
@@ -119,6 +138,16 @@ export function buildSpatialTokenFromPlaceable(tokenLike, gridSizePx = 100) {
   // Foundry token rotation 0° faces South (+Y = 90° in standard atan2 coordinates)
   const facingDeg = (((rawRotation + 90) % 360) + 360) % 360;
   const faction = doc?.flags?.["pf1-next"]?.faction ?? actor?.flags?.["pf1-next"]?.faction;
+  const statuses = actor?.statuses instanceof Set
+    ? actor.statuses
+    : new Set(Array.isArray(actor?.statuses) ? actor.statuses : []);
+  const normStatuses = new Set(Array.from(statuses, (s) => String(s).trim().toLowerCase()));
+  const rawHd = Number(actor?.system?.attributes?.hd?.total ?? actor?.system?.details?.level?.value);
+  const hitDice = Number.isFinite(rawHd) && rawHd > 0 ? Math.floor(rawHd) : undefined;
+  const explicitSecretHostile = doc?.flags?.["pf1-next"]?.secretHostile ?? actor?.flags?.["pf1-next"]?.secretHostile;
+  const secretHostile = disp === "secret"
+    ? (explicitSecretHostile === undefined ? !actor?.hasPlayerOwner : Boolean(explicitSecretHostile))
+    : undefined;
 
   return {
     id: String(doc?.id ?? tokenLike?.id ?? ""),
@@ -132,8 +161,12 @@ export function buildSpatialTokenFromPlaceable(tokenLike, gridSizePx = 100) {
     disposition: disp,
     ...(typeof faction === "string" && faction.trim() ? { faction: faction.trim() } : {}),
     hidden: Boolean(doc?.hidden || disp === "secret"),
+    ...(secretHostile === undefined ? {} : { secretHostile }),
     facingDeg,
     baseImmunities: extractActorBaseImmunities(actor),
+    ...(hitDice === undefined ? {} : { hitDice }),
+    ...(normStatuses.has("deaf") || normStatuses.has("deafened") ? { isDeafened: true } : {}),
+    ...(normStatuses.has("blind") || normStatuses.has("blinded") ? { isBlinded: true } : {}),
   };
 }
 
@@ -242,6 +275,15 @@ export function collectTokenAuraSources(tokenLike, actor) {
     else if (name.includes("magic circle against evil") && explicitlyActive) {
       pushSource(createMagicCircleAgainstEvil(tokenId), false);
     }
+    else if (name.includes("magic circle against good") && explicitlyActive) {
+      pushSource(createMagicCircleAgainstGood(tokenId), false);
+    }
+    else if (name.includes("magic circle against law") && explicitlyActive) {
+      pushSource(createMagicCircleAgainstLaw(tokenId), false);
+    }
+    else if (name.includes("magic circle against chaos") && explicitlyActive) {
+      pushSource(createMagicCircleAgainstChaos(tokenId), false);
+    }
     else if (name.includes("aura of courage")) {
       pushSource(createPaladinAuraOfCourage(tokenId), true);
     }
@@ -254,20 +296,38 @@ export function collectTokenAuraSources(tokenLike, actor) {
     else if (name.includes("aura of cowardice")) {
       pushSource(createAntipaladinAuraOfCowardice(tokenId), true);
     }
+    else if (name.includes("fear aura") && explicitlyActive) {
+      const monsterHd = Number(actor.system?.attributes?.hd?.total ?? actor.system?.details?.level?.value ?? 1);
+      const explicitDc = Number(item.flags?.["pf1-next"]?.saveDc);
+      pushSource(createFearAura(tokenId, {
+        monsterHd,
+        chaMod,
+        ...(Number.isFinite(explicitDc) && explicitDc > 0 ? { saveDc: explicitDc } : {}),
+      }), true);
+    }
+    else if (name.includes("frightful presence") && explicitlyActive) {
+      const monsterHd = Number(actor.system?.attributes?.hd?.total ?? actor.system?.details?.level?.value ?? 1);
+      const explicitDc = Number(item.flags?.["pf1-next"]?.saveDc);
+      pushSource(createFrightfulPresenceAura(tokenId, {
+        monsterHd,
+        chaMod,
+        ...(Number.isFinite(explicitDc) && explicitDc > 0 ? { saveDc: explicitDc } : {}),
+      }), true);
+    }
     else if (name.includes("inspire courage") && explicitlyActive) {
-      const explicitBonus = Number(item.system?.level ?? item.flags?.["pf1-next"]?.inspireBonus);
-      let bonus = 1;
-      if (Number.isFinite(explicitBonus) && explicitBonus >= 1 && explicitBonus <= 6) {
-        bonus = Math.floor(explicitBonus);
+      // CRB p. 37: explicit flags["pf1-next"].inspireBonus override (supports +5/+6 Master Performer);
+      // otherwise map item.system.level / bardLevel strictly through `1 + floor((lvl + 1) / 6)`.
+      const explicitOverride = Number(item.flags?.["pf1-next"]?.inspireBonus);
+      let bonus;
+      if (Number.isFinite(explicitOverride) && explicitOverride >= 1) {
+        bonus = Math.floor(explicitOverride);
       }
-      else if (bardLevel >= 17) {
-        bonus = 4;
-      }
-      else if (bardLevel >= 11) {
-        bonus = 3;
-      }
-      else if (bardLevel >= 5) {
-        bonus = 2;
+      else {
+        const rawLevel = Number(item.system?.level);
+        const effectiveLvl = Number.isFinite(rawLevel) && rawLevel >= 1
+          ? Math.floor(rawLevel)
+          : Math.max(1, Math.floor(bardLevel));
+        bonus = 1 + Math.floor((effectiveLvl + 1) / 6);
       }
       pushSource(createBardicInspireCourage(tokenId, bonus), true);
     }
@@ -514,6 +574,11 @@ export async function syncCanvasAuras(runtime = {}) {
   const evalOptions = {
     ...(Array.isArray(runtime.blockers) ? { blockers: runtime.blockers } : {}),
     ...(checkLineOfEffect ? { checkLineOfEffect } : {}),
+    isImmuneToAuraSave: runtime.isImmuneToAuraSave ?? ((targetTokenId, emitterTokenId, auraSlug) => (
+      typeof registry.hasAuraSaveImmunity === "function"
+        ? registry.hasAuraSaveImmunity(`${sceneId}:${targetTokenId}`, emitterTokenId, auraSlug)
+        : false
+    )),
   };
 
   const evaluation = manager
@@ -545,10 +610,20 @@ export async function syncCanvasAuras(runtime = {}) {
       publicProjection,
     });
 
-    // Write public projection ONLY onto visible TokenDocuments (never hidden/SECRET tokens, never Actor docs!)
-    if (!isHiddenToken && doc && typeof doc.update === "function") {
+    // Write public projection ONLY onto visible TokenDocuments (never hidden/SECRET tokens, never Actor docs!).
+    // Security (#56.W16.9): Clear any stale `tokenSpatialProjection` when a token becomes hidden or SECRET!
+    if (doc && typeof doc.update === "function") {
       const existingProjection = doc.flags?.["pf1-next"]?.tokenSpatialProjection ?? null;
-      if (!projectionsEqual(existingProjection, publicProjection)) {
+      if (isHiddenToken) {
+        if (existingProjection !== null) {
+          await doc.update(
+            { "flags.pf1-next.-=tokenSpatialProjection": null },
+            { pf1NextAuraSync: true },
+          );
+          updatedTokens += 1;
+        }
+      }
+      else if (!projectionsEqual(existingProjection, publicProjection)) {
         await doc.update(
           { "flags.pf1-next.tokenSpatialProjection": publicProjection },
           { pf1NextAuraSync: true },
@@ -686,6 +761,7 @@ export function registerCanvasAuraBridge(runtime = {}, options = {}) {
       && !("rotation" in change)
       && !("width" in change)
       && !("height" in change)
+      && !(change.flags?.["pf1-next"] && ("faction" in change.flags["pf1-next"] || "secretHostile" in change.flags["pf1-next"]))
     ) {
       return;
     }
@@ -696,7 +772,11 @@ export function registerCanvasAuraBridge(runtime = {}, options = {}) {
   onHook("deleteWall", () => scheduleSync());
   onHook("updateActor", (_actor, change, opts) => {
     if (opts?.pf1NextAuraSync) return;
-    if (change?.system?.attributes?.hp || change?.flags?.["pf1-next"]?.emittedAuras) {
+    if (
+      change?.system?.attributes?.hp
+      || change?.flags?.["pf1-next"]?.emittedAuras
+      || change?.flags?.["pf1-next"]?.faction
+    ) {
       scheduleSync();
     }
   });
@@ -704,6 +784,10 @@ export function registerCanvasAuraBridge(runtime = {}, options = {}) {
   onHook("updateItem", () => scheduleSync());
   onHook("deleteItem", () => scheduleSync());
   onHook("createActiveEffect", (ae) => {
+    if (ae?.flags?.["pf1-next"]?.auraManaged) return;
+    scheduleSync();
+  });
+  onHook("updateActiveEffect", (ae) => {
     if (ae?.flags?.["pf1-next"]?.auraManaged) return;
     scheduleSync();
   });

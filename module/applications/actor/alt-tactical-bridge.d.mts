@@ -329,3 +329,13 @@ export function executeStrikeDamageRoll(input: {
   chatMessage: unknown;
   error?: string;
 }>;
+
+export function isActorBlinded(actor: unknown): boolean;
+export function extractObserverSensesFromActor(actor: unknown): Record<string, unknown>;
+export function extractTargetSenseStateFromToken(targetToken: unknown): Record<string, unknown>;
+export function extractActorCombatUmrHooks(
+  actor: unknown,
+  strike: unknown,
+  targetProfile: unknown,
+  isCharging?: boolean,
+): Record<string, unknown> | null;

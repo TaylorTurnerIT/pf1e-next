@@ -9,6 +9,7 @@ import {
   SpecificityTier,
   type AuraRule,
   type PF1RuleElementSource,
+  type PredicateStatement,
   type RollContext,
   type RulesetVariant,
   type SaveKey,
@@ -36,6 +37,7 @@ import {
 
 const SHAPES = new Set<string>(["emanation", "cone"]);
 const AFFECTS = new Set<string>(["self-and-allies", "allies", "enemies", "all"]);
+const POWER_TYPES = new Set<string>(["Ex", "Su", "Sp", "spell", "magic-item", "mundane"]);
 
 export const SCHEMA_METADATA: RuleElementSchemaMetadata<"Aura"> = Object.freeze({
   key: "Aura",
@@ -70,6 +72,9 @@ export function validateRuleElement(source: unknown): RuleValidationResult<AuraR
   }
   if (source.suppressesMagic !== undefined && typeof source.suppressesMagic !== "boolean") {
     errors.push("suppressesMagic must be a boolean");
+  }
+  if (source.powerType !== undefined && (typeof source.powerType !== "string" || !POWER_TYPES.has(source.powerType))) {
+    errors.push('powerType must be "Ex", "Su", "Sp", "spell", "magic-item", or "mundane"');
   }
 
   if (!Array.isArray(source.effects)) {
@@ -150,6 +155,7 @@ export function validateRuleElement(source: unknown): RuleValidationResult<AuraR
       shape: raw.shape ?? "emanation",
       requiresLineOfEffect: raw.requiresLineOfEffect ?? true,
       suppressesMagic: raw.suppressesMagic ?? false,
+      ...(raw.powerType !== undefined ? { powerType: raw.powerType } : {}),
     },
     defaultTier,
   );
@@ -164,6 +170,7 @@ export function isAuraRule(source: unknown): source is AuraRule {
 }
 
 export interface EvaluatedAura {
+  readonly id?: string;
   readonly slug: string;
   readonly label: string;
   readonly radiusFt: number;
@@ -171,9 +178,12 @@ export interface EvaluatedAura {
   readonly affects: AuraRule["affects"];
   readonly requiresLineOfEffect: boolean;
   readonly suppressesMagic: boolean;
+  readonly powerType: NonNullable<AuraRule["powerType"]>;
+  readonly visual?: AuraRule["visual"];
   readonly effects: readonly {
     uuid?: string;
     inlineRules?: readonly PF1RuleElementSource[];
+    predicate?: readonly PredicateStatement[];
     save?: { type: SaveKey; dc: number; immuneOnSuccessHours?: number };
   }[];
 }
@@ -195,7 +205,11 @@ export function evaluateAuras(
     const radiusFt = Math.max(0, evaluateNumericValue(rule.radiusFt, rollData, context.values));
     if (radiusFt <= 0) continue;
 
+    const powerType: NonNullable<AuraRule["powerType"]> =
+      rule.powerType ?? (rule.suppressesMagic ? "spell" : "Su");
+
     active.push({
+      ...(rule.id !== undefined ? { id: rule.id } : {}),
       slug: rule.slug,
       label: rule.label ?? rule.slug,
       radiusFt,
@@ -203,9 +217,12 @@ export function evaluateAuras(
       affects: rule.affects,
       requiresLineOfEffect: rule.requiresLineOfEffect ?? true,
       suppressesMagic: rule.suppressesMagic ?? false,
+      powerType,
+      ...(rule.visual !== undefined ? { visual: rule.visual } : {}),
       effects: rule.effects.map((eff) => ({
         ...(eff.uuid !== undefined ? { uuid: eff.uuid } : {}),
         ...(eff.inlineRules !== undefined ? { inlineRules: eff.inlineRules } : {}),
+        ...(eff.predicate !== undefined ? { predicate: eff.predicate } : {}),
         ...(eff.save
           ? {
             save: {

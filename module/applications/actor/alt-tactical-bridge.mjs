@@ -32,7 +32,16 @@ import {
   resolveAction,
   strikeDamagePartsToInstances,
 } from "../../combat-next/action-resolver.ts";
-import { evaluateActionConditionRestrictions } from "../../combat-next/conditions-next.ts";
+import {
+  escalateCondition,
+  evaluateActionConditionRestrictions,
+  resolveConditionId,
+} from "../../combat-next/conditions-next.ts";
+import {
+  SIZE_RANK_ORDER,
+  evaluateMonsterSpecialAttack,
+  evaluateSpecialSensesDetection,
+} from "../../combat-next/universal-monster-rules.ts";
 import {
   detectActorRageImmunities,
   evaluateRageEntryLegality,
@@ -1667,6 +1676,39 @@ export function buildPipelineBundleFromActor(
     rules.push(...activeAuraRules);
   }
 
+  // Wire actor conditions + spatial aura `appliedConditions` (respecting `nonEscalatingConditions` like Bard Dirge of Doom)
+  const baseActorConditions = [];
+  const rawActorStatuses = actor?.statuses instanceof Set
+    ? Array.from(actor.statuses)
+    : (Array.isArray(actor?.statuses) ? actor.statuses : []);
+  for (const st of rawActorStatuses) {
+    const canon = resolveConditionId(String(st));
+    if (canon) baseActorConditions.push(canon);
+  }
+  const spatialApplied = Array.isArray(resolvedSpatialState?.appliedConditions)
+    ? resolvedSpatialState.appliedConditions
+    : [];
+  const spatialNonEscalating = new Set(
+    Array.isArray(resolvedSpatialState?.nonEscalatingConditions)
+      ? resolvedSpatialState.nonEscalatingConditions.map((c) => resolveConditionId(String(c)) ?? String(c).toLowerCase())
+      : [],
+  );
+  let effectivePipelineConditions = [...baseActorConditions];
+  for (const cond of spatialApplied) {
+    const canon = resolveConditionId(String(cond));
+    if (!canon) continue;
+    const escalated = escalateCondition(effectivePipelineConditions, canon, {
+      allowFearEscalation: !spatialNonEscalating.has(canon),
+      immunities: Array.isArray(resolvedSpatialState?.effectiveImmunities)
+        ? resolvedSpatialState.effectiveImmunities
+        : undefined,
+      strippedImmunities: Array.isArray(resolvedSpatialState?.strippedImmunities)
+        ? resolvedSpatialState.strippedImmunities
+        : undefined,
+    });
+    effectivePipelineConditions = [...escalated.conditions];
+  }
+
   const passiveFeatOptions = collectPassiveFeatOptions(items);
   const combinedOptions = new Set([...activeStances, ...passiveFeatOptions]);
 
@@ -1714,6 +1756,7 @@ export function buildPipelineBundleFromActor(
       will: Number(sys.attributes?.savingThrows?.will?.base ?? 0),
     },
     classes,
+    ...(effectivePipelineConditions.length > 0 ? { conditions: effectivePipelineConditions } : {}),
     inAntimagicField: Boolean(resolvedSpatialState?.inAntimagicField),
     rollOptionToggles,
   };
@@ -1766,8 +1809,11 @@ export function buildPipelineBundleFromActor(
     ["bull-rush", /\b(?:improved|greater)\s+bull\s+rush\b/i],
     ["disarm", /\b(?:improved|greater)\s+disarm\b/i],
     ["dirty-trick", /\b(?:improved|greater)\s+dirty\s+trick\b/i],
+    ["drag", /\b(?:improved|greater)\s+drag\b/i],
     ["steal", /\b(?:improved|greater)\s+steal\b/i],
     ["reposition", /\b(?:improved|greater)\s+reposition\b/i],
+    ["feint", /\b(?:improved|greater)\s+feint\b/i],
+    ["aid-another", /\b(?:helpful|bodyguard|swift\s+aid)\b/i],
   ];
   for (const item of items) {
     if (item.system?.disabled) continue;
@@ -1794,11 +1840,13 @@ export function buildPipelineBundleFromActor(
     return false;
   });
 
+  const bluffTotal = Number(sys.skills?.blf?.mod ?? sys.abilities?.cha?.mod ?? 0);
   const strikeActorInput = {
     preparedState: preparedActor,
     bab: preparedActor.stage1._inputSnapshot.bab,
     abilityMods: preparedActor.stage2.abilityMods,
     classes,
+    bluffTotal: Number.isFinite(bluffTotal) ? Math.floor(bluffTotal) : 0,
     wearingArmorOrShield,
     wearingMediumOrHeavyArmorOrShield,
     ...(attackerAlignmentSubtypes.length > 0 ? { attackerAlignmentSubtypes } : {}),
@@ -2822,17 +2870,266 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
  *
  * @param actor
  */
-function isActorBlinded(actor) {
+function actorHasCanonicalStatus(actor, canonicalId) {
   const statuses = actor?.statuses;
-  if (statuses instanceof Set && statuses.has("blinded")) return true;
-  if (Array.isArray(statuses) && statuses.some((s) => String(s).toLowerCase() === "blinded")) return true;
-  if (actor?.system?.attributes?.conditions?.blinded) return true;
+  if (statuses instanceof Set) {
+    for (const s of statuses) {
+      if (resolveConditionId(String(s)) === canonicalId) return true;
+    }
+  }
+  else if (Array.isArray(statuses)) {
+    if (statuses.some((s) => resolveConditionId(String(s)) === canonicalId)) return true;
+  }
+  const condObj = actor?.system?.attributes?.conditions;
+  if (condObj && typeof condObj === "object") {
+    for (const [k, v] of Object.entries(condObj)) {
+      if (v && resolveConditionId(k) === canonicalId) return true;
+    }
+  }
   return false;
+}
+
+export function isActorBlinded(actor) {
+  return actorHasCanonicalStatus(actor, "blinded");
+}
+
+function isActorStaggered(actor) {
+  return actorHasCanonicalStatus(actor, "staggered");
+}
+
+function canActorPounceOnCharge(actor) {
+  if (!actor || !actorHasFeatOrFeature(actor, /\bpounce\b/i)) return false;
+  const pounceRes = evaluateMonsterSpecialAttack({
+    kind: "pounce",
+    isCharging: true,
+    isStaggered: isActorStaggered(actor),
+  });
+  return Boolean(pounceRes && pounceRes.kind === "pounce" && pounceRes.triggered);
+}
+
+/**
+ * Extracts normalized `ObserverSensesInput` from an actor's `system.traits.senses` & flags
+ * for the Wave 7B Special Senses Concealment Bridge (`evaluateSpecialSensesDetection`).
+ *
+ * @param {any} actor
+ * @returns {import("../../combat-next/universal-monster-rules.ts").ObserverSensesInput}
+ */
+export function extractObserverSensesFromActor(actor) {
+  const s = actor?.system?.traits?.senses ?? {};
+  const flags = actor?.flags?.["pf1-next"] ?? {};
+  const numVal = (v) => {
+    const n = typeof v === "object" && v !== null ? Number(v.total ?? v.value ?? 0) : Number(v ?? 0);
+    return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+  };
+  const scentRaw = s.sc;
+  const scentFt = typeof scentRaw === "boolean" ? (scentRaw ? 30 : 0) : numVal(scentRaw);
+  const items = Array.from(actor?.items ?? []);
+  const hasFeature = (re) => items.some((it) => it && !it.system?.disabled && re.test(String(it.name ?? "")));
+  const actorFlying = actorHasCanonicalStatus(actor, "flying")
+    || Boolean(actor?.statuses instanceof Set && (actor.statuses.has("fly") || actor.statuses.has("hover")))
+    || Number(actor?.token?.elevation ?? 0) > 0;
+
+  return {
+    darkvisionFt: numVal(s.dv),
+    lowLightVision: Boolean(s.ll?.enabled || s.ll === true),
+    blindsightFt: numVal(s.bs),
+    blindsenseFt: numVal(s.bse),
+    tremorsenseFt: numVal(s.ts),
+    lifesenseFt: numVal(s.ls),
+    scentFt,
+    hasScent: scentFt > 0 || Boolean(s.sc === true || hasFeature(/\bscent\b/i)),
+    seeInDarkness: Boolean(s.sid || s.seeInDarkness || flags.seeInDarkness || hasFeature(/\bsee\s+in\s+darkness\b/i)),
+    seeInvisibility: Boolean(s.si || s.seeInvisibility || flags.seeInvisibility),
+    trueSeeingFt: numVal(s.tr),
+    smokeVision: Boolean(s.smokeVision || flags.smokeVision || hasFeature(/\bsmoke\s+vision\b/i)),
+    fogVision: Boolean(s.fogVision || flags.fogVision || hasFeature(/\bfog\s+vision\b|\bgaze\s+through\s+fog\b/i)),
+    allAroundVision: Boolean(s.allAroundVision || flags.allAroundVision || hasFeature(/\ball[- ]around\s+vision\b/i)),
+    observerIsBlinded: isActorBlinded(actor),
+    observerIsTouchingGround: !actorFlying,
+  };
+}
+
+/**
+ * Extracts normalized `TargetSenseStateInput` from a target token/actor (strictly for GM-side
+ * resolution or non-hidden visible targets).
+ *
+ * @param {any} targetToken
+ * @returns {import("../../combat-next/universal-monster-rules.ts").TargetSenseStateInput}
+ */
+export function extractTargetSenseStateFromToken(targetToken) {
+  const doc = targetToken?.document ?? targetToken;
+  const actor = targetToken?.actor ?? doc?.actor ?? null;
+  const types = new Set(unwrapTraitList(actor?.system?.traits?.creatureTypes).map((t) => String(t).toLowerCase()));
+  const isUndead = types.has("undead");
+  const isConstruct = types.has("construct");
+  const isDead = actorHasCanonicalStatus(actor, "dead");
+  const isInvisible = actorHasCanonicalStatus(actor, "invisible");
+  const elevationFt = Number(doc?.elevation ?? 0);
+  const flying = Boolean(
+    actor?.statuses instanceof Set && (actor.statuses.has("fly") || actor.statuses.has("hover")),
+  ) || elevationFt > 0;
+  const envFlags = doc?.flags?.["pf1-next"] ?? actor?.flags?.["pf1-next"] ?? {};
+
+  return {
+    isInvisible,
+    inMundaneDarkness: Boolean(envFlags.inMundaneDarkness),
+    inMagicalDarkness: Boolean(envFlags.inMagicalDarkness),
+    inDimLight: Boolean(envFlags.inDimLight),
+    inSmoke: Boolean(envFlags.inSmoke),
+    inFog: Boolean(envFlags.inFog),
+    elevationFt: Number.isFinite(elevationFt) ? elevationFt : 0,
+    isTouchingGround: !flying,
+    isLiving: !isUndead && !isConstruct && !isDead,
+    isUndead,
+    isDead,
+    hasLineOfEffect: envFlags.hasLineOfEffect !== false,
+  };
+}
+
+/**
+ * Extracts declarative Wave 7A UMR combat hooks (Grab, Constrict, Rend, Trip-on-hit, Energy Drain,
+ * Frightful Presence, Pounce) from actor features & active strike metadata.
+ *
+ * @param {any} actor
+ * @param {any} strike
+ * @param {any} targetProfile
+ * @param {boolean} isCharging
+ */
+export function extractActorCombatUmrHooks(actor, strike, targetProfile, isCharging = false) {
+  if (!actor) return null;
+  const items = Array.from(actor.items ?? []).filter((it) => it && !it.system?.disabled);
+  const hasNamed = (re) => items.some((it) => re.test(String(it.name ?? "")));
+  const hooks = {};
+  const sizeKey = normalizeSizeKey(actor.system?.traits?.size);
+  const attackerSizeRank = SIZE_RANK_ORDER[sizeKey] ?? SIZE_RANK_ORDER.med;
+  const targetSizeRank = typeof targetProfile?.sizeRank === "number" ? targetProfile.sizeRank : SIZE_RANK_ORDER.med;
+  const hd = Math.max(1, Number(actor.system?.attributes?.hd?.total ?? actor.system?.details?.level?.value ?? 1) || 1);
+  const strMod = Number(actor.system?.abilities?.str?.mod ?? 0) || 0;
+  const chaMod = Number(actor.system?.abilities?.cha?.mod ?? 0) || 0;
+
+  if (isCharging && hasNamed(/\bpounce\b/i)) {
+    hooks.pounce = { isCharging: true, isStaggered: isActorStaggered(actor) };
+  }
+  if (hasNamed(/\bgrab\b/i) && (strike?.category === "natural" || strike?.sourceType === "natural")) {
+    hooks.grab = {
+      attackerSizeRank,
+      targetSizeRank,
+      baseGrappleCmb: Number(actor.system?.attributes?.cmb?.total ?? 0) || 0,
+    };
+  }
+  if (hasNamed(/\bconstrict\b/i)) {
+    hooks.constrict = { grappleSucceeded: false, damageFormula: `1d6+${Math.max(0, strMod)}` };
+  }
+  if (hasNamed(/\brend\b/i)) {
+    hooks.rend = { strMod, qualifyingAttackLabels: ["claw"] };
+  }
+  if (hasNamed(/\btrip\b/i) && (strike?.category === "natural" || strike?.sourceType === "natural")) {
+    hooks.tripOnHit = {
+      baseTripCmb: Number(actor.system?.attributes?.cmb?.total ?? 0) || 0,
+      ...(typeof targetProfile?.cmd === "number" ? { targetCmd: targetProfile.cmd } : {}),
+    };
+  }
+  if (hasNamed(/\benergy\s+drain\b/i)) {
+    hooks.energyDrain = {
+      monsterHd: hd,
+      chaMod,
+      targetHd: typeof targetProfile?.hitDice === "number" ? targetProfile.hitDice : 1,
+    };
+  }
+  if (hasNamed(/\bfrightful\s+presence\b/i)) {
+    hooks.frightfulPresence = {
+      monsterHd: hd,
+      chaMod,
+      targetHd: typeof targetProfile?.hitDice === "number" ? targetProfile.hitDice : 1,
+    };
+  }
+
+  return Object.keys(hooks).length > 0 ? hooks : null;
+}
+
+function sanitizeRecordedAttacksForPublicReplay(recordedAttacks) {
+  if (!Array.isArray(recordedAttacks)) return [];
+  return recordedAttacks.map((rec) => {
+    if (!rec || typeof rec !== "object") return rec;
+    // Privacy Seal (#56.W16.2): NEVER leak concealmentRolls, mirrorImageRoll, or fortificationRoll on public flags!
+    const {
+      concealmentRolls: _c,
+      mirrorImageRoll: _m,
+      fortificationRoll: _f,
+      ...attackerSafe
+    } = rec;
+    return attackerSafe;
+  });
+}
+
+function sanitizeRawDamageInstancesForPublicFlags(rawMap, isNpcAttacker, gmPrivacyMode) {
+  if (!gmPrivacyMode || !isNpcAttacker || !rawMap || typeof rawMap !== "object") {
+    return rawMap;
+  }
+  const redacted = {};
+  for (const [key, list] of Object.entries(rawMap)) {
+    if (!Array.isArray(list)) continue;
+    redacted[key] = list.map((inst) => ({
+      label: inst.label,
+      damageType: inst.damageType,
+      amount: inst.amount,
+      ...(inst.nonlethal ? { nonlethal: true } : {}),
+      ...(typeof inst.hitGroup === "number" && inst.hitGroup > 0 ? { hitGroup: inst.hitGroup } : {}),
+    }));
+  }
+  return redacted;
+}
+
+function buildPublicGmReplayFlags({ gmPrivacyMode, viewerIsGM, publicActionInput, recordedAttacks, recordedValues, hadTarget }) {
+  if (!gmPrivacyMode) return {};
+  // Privacy Seal (#56.W16.2): GM-authored cards keep full snapshots strictly in GM-local `scope:"client"` storage — NEVER in public flags!
+  if (viewerIsGM) return {};
+  // Player-authored cards omit `targetOverrides` and strip defense-roll dice (`concealmentRolls`/`mirrorImageRoll`/`fortificationRoll`).
+  const safeRecorded = sanitizeRecordedAttacksForPublicReplay(recordedAttacks);
+  return {
+    gmReplay: {
+      actionInput: publicActionInput,
+      recordedAttacks: safeRecorded,
+      ...(safeRecorded.length > 0 ? {} : { recordedDice: recordedValues }),
+      hadTarget: Boolean(hadTarget),
+    },
+  };
 }
 
 function computeEffectiveAutoConcealment(tactical, actor) {
   const baseAuto = Number(tactical?.autoConcealmentPercent ?? 0) || 0;
-  return isActorBlinded(actor) ? Math.max(baseAuto, 50) : baseAuto;
+  const blinded = isActorBlinded(actor);
+  if (!actor) return baseAuto;
+
+  const senses = extractObserverSensesFromActor(actor);
+  const hasSpecialSense = Boolean(
+    senses.blindsightFt > 0
+    || senses.lifesenseFt > 0
+    || senses.seeInDarkness
+    || senses.seeInvisibility
+    || senses.trueSeeingFt > 0
+    || senses.smokeVision
+    || senses.fogVision
+    || senses.darkvisionFt > 0
+    || senses.lowLightVision
+    || senses.blindsenseFt > 0
+    || senses.tremorsenseFt > 0
+    || senses.hasScent,
+  );
+  if (hasSpecialSense && tactical?.targetToken) {
+    const doc = tactical.targetToken.document ?? tactical.targetToken;
+    const isSecretOrHidden = Boolean(doc?.hidden || Number(doc?.disposition) === -2);
+    if (!isSecretOrHidden) {
+      const targetState = extractTargetSenseStateFromToken(tactical.targetToken);
+      const dist = Number.isFinite(tactical.distanceFt) ? tactical.distanceFt : 5;
+      const senseEval = evaluateSpecialSensesDetection({ senses, distanceFt: dist, target: targetState });
+      if (senseEval.visualConcealmentNegated) {
+        return 0;
+      }
+      return Math.max(baseAuto, senseEval.effectiveConcealmentPercent);
+    }
+  }
+  return blinded ? Math.max(baseAuto, 50) : baseAuto;
 }
 
 export function buildDefaultAttackFormState(tactical, strike, actor, activeStances = new Set()) {
@@ -2992,7 +3289,7 @@ export function computeAttackDialogPreview({ strike, mode = "full", attackIndex 
     if (!higherGroundAlreadyBaked) situationalAttackDelta += 1;
     modifierTags.push("Higher Ground +1");
   }
-  const hasPounce = Boolean(actor && actorHasFeatOrFeature(actor, /\bpounce\b/i));
+  const hasPounce = canActorPounceOnCharge(actor);
   if (charge) {
     if (!chargeAlreadyBaked) situationalAttackDelta += 2;
     modifierTags.push("Charge +2 (−2 AC, 1 rd)");
@@ -4039,9 +4336,17 @@ export async function executeStrikeAttackRoll({
   };
 
   const { rng, recorded, recordedValues } = createRecordingCombatRng();
+  const observerSenses = extractObserverSensesFromActor(actor);
+  const targetSenseState = tactical?.targetToken ? extractTargetSenseStateFromToken(tactical.targetToken) : null;
+  const umrHooks = extractActorCombatUmrHooks(actor, effectiveStrike, targetProfile, Boolean(formState.charge));
   const resolution = resolveAction({
     ...publicActionInput,
     target: targetProfile,
+    attackerBlind: isActorBlinded(actor),
+    observerSenses,
+    targetDistanceFt: tactical?.distanceFt ?? null,
+    ...(targetSenseState ? { targetSenseState } : {}),
+    ...(umrHooks ? { umrHooks } : {}),
     gmPrivacyMode,
     rng,
   });
@@ -4252,6 +4557,12 @@ export async function executeStrikeAttackRoll({
     const publicSafeResolution = targetProfile && persistedTargetName !== resolution.targetName
       ? { ...resolution, targetName: persistedTargetName }
       : resolution;
+    const isNpcAttacker = actor?.hasPlayerOwner === false || actor?.type === "npc";
+    const publicRawDamageInstances = sanitizeRawDamageInstancesForPublicFlags(
+      rawDamageInstancesByAttack,
+      isNpcAttacker,
+      gmPrivacyMode,
+    );
     const pf1NextFlags = {
       type: "strike-attack",
       gmPrivacyMode: Boolean(gmPrivacyMode),
@@ -4271,18 +4582,17 @@ export async function executeStrikeAttackRoll({
       flankingOverride: preview.flankingIsOverride,
       tacticalBanner: persistedTacticalBanner,
       tacticalTags: [...(persistedCardContext.tacticalTags ?? [])],
-      rawDamageInstancesByAttack,
+      rawDamageInstancesByAttack: publicRawDamageInstances,
       ...(ammoPlan.commit ? { ammoCommitPending: true, ammoCommitPendingAt: Date.now() } : {}),
       ...(gmPrivacyMode
-        ? {
-            gmReplay: {
-              actionInput: publicActionInput,
-              targetOverrides,
-              recordedAttacks: resolution.recordedAttacks ?? [],
-              ...(resolution.recordedAttacks?.length ? {} : { recordedDice: recordedValues }),
-              hadTarget: Boolean(targetProfile),
-            },
-          }
+        ? buildPublicGmReplayFlags({
+            gmPrivacyMode,
+            viewerIsGM,
+            publicActionInput,
+            recordedAttacks: resolution.recordedAttacks ?? [],
+            recordedValues,
+            hadTarget: Boolean(targetProfile),
+          })
         : { resolution: publicSafeResolution }),
     };
 
@@ -4771,7 +5081,7 @@ export function computeCombinedRoutinePreview({ routine, tactical, formState, ac
     skipAmmoPlan: true,
   });
 
-  const hasPounce = Boolean(actor && actorHasFeatOrFeature(actor, /\bpounce\b/i));
+  const hasPounce = canActorPounceOnCharge(actor);
   const chargeWithoutPounce = Boolean(formState?.charge && !hasPounce);
   const rawSlots = Array.isArray(routine?.routineSlots) ? routine.routineSlots : [];
   const effectiveSlots = chargeWithoutPounce && rawSlots.length > 0 ? [rawSlots[0]] : rawSlots;
@@ -4831,7 +5141,7 @@ export async function executeCombinedRoutineRoll({
   }
 
   const actorStatuses = actor?.statuses instanceof Set ? actor.statuses : null;
-  const hasPounce = Boolean(actor && actorHasFeatOrFeature(actor, /\bpounce\b/i));
+  const hasPounce = canActorPounceOnCharge(actor);
   const chargeWithoutPounce = Boolean(formState?.charge && !hasPounce);
   if (actorStatuses && actorStatuses.size > 0) {
     const requestedActionCategory = formState?.charge ? "charge" : "full";
@@ -4958,9 +5268,17 @@ export async function executeCombinedRoutineRoll({
   };
 
   const { rng, recorded, recordedValues } = createRecordingCombatRng();
+  const observerSenses = extractObserverSensesFromActor(actor);
+  const targetSenseState = tactical?.targetToken ? extractTargetSenseStateFromToken(tactical.targetToken) : null;
+  const umrHooks = extractActorCombatUmrHooks(actor, routine.primaryStrike, targetProfile, Boolean(formState.charge));
   const resolution = resolveAction({
     ...publicActionInput,
     target: targetProfile,
+    attackerBlind: isActorBlinded(actor),
+    observerSenses,
+    targetDistanceFt: tactical?.distanceFt ?? null,
+    ...(targetSenseState ? { targetSenseState } : {}),
+    ...(umrHooks ? { umrHooks } : {}),
     gmPrivacyMode,
     rng,
   });
@@ -5028,6 +5346,12 @@ export async function executeCombinedRoutineRoll({
     const publicSafeResolution = targetProfile && persistedTargetName !== resolution.targetName
       ? { ...resolution, targetName: persistedTargetName }
       : resolution;
+    const isNpcAttacker = actor?.hasPlayerOwner === false || actor?.type === "npc";
+    const publicRawDamageInstances = sanitizeRawDamageInstancesForPublicFlags(
+      rawDamageInstancesByAttack,
+      isNpcAttacker,
+      gmPrivacyMode,
+    );
     const pf1NextFlags = {
       type: "strike-attack",
       gmPrivacyMode: Boolean(gmPrivacyMode),
@@ -5038,17 +5362,16 @@ export async function executeCombinedRoutineRoll({
       targetTokenId: targetProfile ? (tactical?.targetTokenId ?? null) : null,
       targetTokenUuid: targetProfile ? (tactical?.targetTokenUuid ?? null) : null,
       tacticalTags: [...(persistedCardContext.tacticalTags ?? [])],
-      rawDamageInstancesByAttack,
+      rawDamageInstancesByAttack: publicRawDamageInstances,
       ...(gmPrivacyMode
-        ? {
-            gmReplay: {
-              actionInput: publicActionInput,
-              targetOverrides,
-              recordedAttacks: resolution.recordedAttacks ?? [],
-              ...(resolution.recordedAttacks?.length ? {} : { recordedDice: recordedValues }),
-              hadTarget: Boolean(targetProfile),
-            },
-          }
+        ? buildPublicGmReplayFlags({
+            gmPrivacyMode,
+            viewerIsGM,
+            publicActionInput,
+            recordedAttacks: resolution.recordedAttacks ?? [],
+            recordedValues,
+            hadTarget: Boolean(targetProfile),
+          })
         : { resolution: publicSafeResolution }),
     };
     const msgData = {

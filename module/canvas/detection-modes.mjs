@@ -142,8 +142,13 @@ export class DetectionModeLifesensePF extends foundry.canvas.perception.Detectio
     const rv = super._canDetect(visionSource, target);
 
     if (rv) {
-      const traits = target.actor?.system?.traits;
+      const actor = target.actor;
+      const traits = actor?.system?.traits;
       if (!traits?.living) {
+        return false;
+      }
+      // Bestiary p. 301: Lifesense detects LIVING non-dead creatures ONLY (never dead corpses!).
+      if (actor?.statuses?.has?.(CONFIG.specialStatusEffects.DEAD) || actor?.statuses?.has?.("dead")) {
         return false;
       }
     }
@@ -196,10 +201,16 @@ export class DetectionModeTremorPF extends foundry.canvas.perception.DetectionMo
 
     const source = visionSource?.object;
 
-    // Tremorsense only works while touching the ground
+    // Tremorsense only works while BOTH observer and target are touching the ground
+    const sourceElev = Number(source?.document?.elevation ?? 0);
+    const targetElev = Number(target?.document?.elevation ?? 0);
     if (
-      source.document.hasStatusEffect(CONFIG.specialStatusEffects.FLY)
+      sourceElev > 0
+      || targetElev > 0
+      || source.document.hasStatusEffect(CONFIG.specialStatusEffects.FLY)
       || source.document.hasStatusEffect(CONFIG.specialStatusEffects.HOVER)
+      || target.document.hasStatusEffect(CONFIG.specialStatusEffects.FLY)
+      || target.document.hasStatusEffect(CONFIG.specialStatusEffects.HOVER)
     ) {
       return false;
     }
@@ -269,5 +280,43 @@ export class DetectionModeThoughtSensePF extends foundry.canvas.perception.Detec
     }
 
     return rv;
+  }
+}
+
+/**
+ * Scent detection mode (Bestiary p. 304).
+ *
+ * Registered at `CONFIG.Canvas.detectionModes.scent`
+ *
+ * @internal
+ * @hideconstructor
+ */
+export class DetectionModeScentPF extends foundry.canvas.perception.DetectionMode {
+  static ID = "scent";
+  static LABEL = "PF1.Sense.scent";
+  static DETECTION_TYPE = foundry.canvas.perception.DetectionMode.DETECTION_TYPES.OTHER;
+  static PRIORITY = 200_400;
+
+  constructor(data = {}, ...args) {
+    data.walls = false;
+    super(data, ...args);
+  }
+}
+
+/**
+ * See in Darkness detection mode (Bestiary p. 304): pierces magical and mundane darkness.
+ *
+ * @internal
+ * @hideconstructor
+ */
+export class DetectionModeSeeInDarknessPF extends foundry.canvas.perception.DetectionMode {
+  static ID = "seeInDarkness";
+  static LABEL = "PF1.Sense.seeInDark";
+  static DETECTION_TYPE = foundry.canvas.perception.DetectionMode.DETECTION_TYPES.SIGHT;
+  static PRIORITY = 100_050;
+
+  constructor(data = {}, ...args) {
+    data.walls = true;
+    super(data, ...args);
   }
 }
