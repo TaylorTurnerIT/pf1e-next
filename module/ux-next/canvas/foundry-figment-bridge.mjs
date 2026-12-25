@@ -16,7 +16,7 @@
 import {
   BELIEVED_OPACITY,
   DISBELIEVED_OPACITY,
-  SHADOW_GAMBIT_ENERGY_TYPES,
+  SHADOW_GAMBIT_DAMAGE_TYPES,
   buildConcealSpellCardPayload,
   canUseShadowGambit,
   dismissFigmentMarker,
@@ -24,6 +24,44 @@ import {
   resolveConcealSpellCheck,
   resolveShadowGambit,
 } from "../../combat-next/figment-manager.ts";
+
+/**
+ * GM-local private registry mapping placed Tile/Token document IDs (or object refs)
+ * to secret illusion marker IDs so public Tile/Token flags NEVER expose `isFigmentMarker`
+ * or `figmentMarkerId` to players.
+ */
+const privateFigmentPlaceableById = new Map();
+const privateFigmentPlaceableByRef = new WeakMap();
+
+export function registerPrivateFigmentPlaceable(placeableOrDoc, markerId) {
+  const doc = placeableOrDoc?.document ?? placeableOrDoc;
+  const id = String(markerId ?? "").trim();
+  if (!doc || !id) return;
+  if (typeof doc === "object") {
+    privateFigmentPlaceableByRef.set(doc, id);
+  }
+  const docId = String(doc?.uuid ?? doc?.id ?? "").trim();
+  if (docId) {
+    privateFigmentPlaceableById.set(docId, id);
+  }
+}
+
+export function getPrivateFigmentMarkerId(placeableOrDoc) {
+  const doc = placeableOrDoc?.document ?? placeableOrDoc;
+  if (!doc) return null;
+  if (typeof doc === "object" && privateFigmentPlaceableByRef.has(doc)) {
+    return privateFigmentPlaceableByRef.get(doc) ?? null;
+  }
+  const docId = String(doc?.uuid ?? doc?.id ?? "").trim();
+  if (docId && privateFigmentPlaceableById.has(docId)) {
+    return privateFigmentPlaceableById.get(docId) ?? null;
+  }
+  return null;
+}
+
+export function clearPrivateFigmentPlaceables() {
+  privateFigmentPlaceableById.clear();
+}
 
 /**
  * Computes the minimal privacy-safe per-user opacity projection for a Figment marker.
@@ -66,21 +104,26 @@ export function projectFigmentOpacityByUser(marker, users = []) {
  * @param {Iterable<{ id: string, isGM?: boolean }>} [users]
  * @returns {Record<string, number>}
  */
-export function projectFigmentOpacityByObserver(marker, users = []) {
+export function projectFigmentOpacityByObserver(marker, users = [], options = {}) {
   const byObserver = {};
   if (!marker || !marker.observers) return byObserver;
+  // CRB p. 299: Non-caster disbelievers cannot see through Illusory Wall.
+  if (marker.opaqueToDisbelievers) return byObserver;
   const userList = Array.from(users ?? []).filter((u) => u?.id);
   const gmIds = new Set(userList.filter((u) => u.isGM).map((u) => String(u.id)));
   const nonGmIds = new Set(userList.filter((u) => !u.isGM).map((u) => String(u.id)));
   const hasUserDirectory = userList.length > 0;
+  const viewerUserId = options?.viewerUserId ? String(options.viewerUserId) : null;
 
   for (const [observerId, obs] of Object.entries(marker.observers)) {
     if (obs?.beliefState !== "disbelieved") continue;
     if (obs?.hidden === true) continue;
+    if (typeof obs?.opacity === "number" && obs.opacity >= BELIEVED_OPACITY) continue;
     const owners = Array.isArray(obs?.ownerUserIds)
       ? obs.ownerUserIds.map(String).filter(Boolean)
       : [];
     if (owners.length === 0) continue;
+    if (viewerUserId && !owners.includes(viewerUserId)) continue;
     const hasNonGmPlayerOwner = owners.some((uid) => {
       if (gmIds.has(uid)) return false;
       return hasUserDirectory ? nonGmIds.has(uid) : true;
@@ -124,7 +167,16 @@ export function computeMarkerOpacityForViewer(placeableOrDoc, runtime = {}) {
     });
   }
 
-  // 2. When the player actively controls token(s) and per-observer projection exists, evaluate the active observer(s)
+  // 2. Neutral privacy-safe viewer alpha map (no illusion metadata leaked in flag keys)
+  const viewerAlpha = flags.viewerAlpha;
+  if (viewerAlpha && typeof viewerAlpha === "object") {
+    const projected = Number(viewerAlpha[userId]);
+    if (Number.isFinite(projected) && projected < BELIEVED_OPACITY) {
+      return DISBELIEVED_OPACITY;
+    }
+  }
+
+  // 3. When the player actively controls token(s) and per-observer projection exists, evaluate the active observer(s)
   const byObserver = flags.figmentOpacityByObserver;
   if (controlledObserverIds.length > 0 && byObserver && typeof byObserver === "object") {
     const allControlledDisbelieved = controlledObserverIds.every((id) => {
@@ -134,7 +186,7 @@ export function computeMarkerOpacityForViewer(placeableOrDoc, runtime = {}) {
     return allControlledDisbelieved ? DISBELIEVED_OPACITY : BELIEVED_OPACITY;
   }
 
-  // 3. Otherwise read the privacy-safe per-user opacity projection
+  // 4. Legacy per-user opacity projection fallback
   const byUser = flags.figmentOpacityByUser;
   if (byUser && typeof byUser === "object") {
     const projected = Number(byUser[userId]);
@@ -156,7 +208,14 @@ export function computeMarkerOpacityForViewer(placeableOrDoc, runtime = {}) {
 export function applyFigmentOpacityToPlaceable(placeable, runtime = {}) {
   const doc = placeable?.document ?? placeable;
   const flags = doc?.flags?.["pf1-next"];
-  if (!flags?.isFigmentMarker && !flags?.figmentMarkerId && !runtime.marker) {
+  const hasViewerAlpha = Boolean(flags?.viewerAlpha && typeof flags.viewerAlpha === "object");
+  if (
+    !hasViewerAlpha
+    && !flags?.isFigmentMarker
+    && !flags?.figmentMarkerId
+    && !getPrivateFigmentMarkerId(placeable)
+    && !runtime.marker
+  ) {
     return { applied: false, opacity: BELIEVED_OPACITY };
   }
 
@@ -212,6 +271,7 @@ export async function openDisbeliefTrackerForMarker(placeableOrDoc, managerState
   const doc = placeableOrDoc?.document ?? placeableOrDoc;
   const markerId = String(
     runtime.markerId
+    ?? getPrivateFigmentMarkerId(doc)
     ?? doc?.flags?.["pf1-next"]?.figmentMarkerId
     ?? doc?.id
     ?? "",
@@ -238,6 +298,7 @@ export async function openDisbeliefTrackerForMarker(placeableOrDoc, managerState
  * @returns {boolean}
  */
 function isFigmentPlaceable(placeableOrDoc) {
+  if (getPrivateFigmentMarkerId(placeableOrDoc)) return true;
   const doc = placeableOrDoc?.document ?? placeableOrDoc;
   const flags = doc?.flags?.["pf1-next"];
   return Boolean(flags?.isFigmentMarker || flags?.figmentMarkerId);
@@ -557,7 +618,8 @@ export function resolveShadowGambitTrigger(state, input, runtime = {}) {
     };
   }
 
-  if (!SHADOW_GAMBIT_ENERGY_TYPES.includes(input.energyType)) {
+  const chosenDamageType = input.damageType ?? input.energyType;
+  if (!SHADOW_GAMBIT_DAMAGE_TYPES.includes(chosenDamageType)) {
     return {
       ok: false,
       reason: "invalid-energy-type",
@@ -567,7 +629,7 @@ export function resolveShadowGambitTrigger(state, input, runtime = {}) {
       finalHpDamage: 0,
       removedMarkerId: null,
       removedEffectIds: [],
-      error: `Invalid energy type "${String(input.energyType ?? "")}".`,
+      error: `Invalid damage type "${String(chosenDamageType ?? "")}".`,
     };
   }
 
@@ -585,7 +647,11 @@ export function resolveShadowGambitTrigger(state, input, runtime = {}) {
     };
   }
 
-  const eligibility = canUseShadowGambit(input.caster, marker);
+  const eligibility = canUseShadowGambit(input.caster, marker, {
+    targetVisible: input.target.visible,
+    targetAdjacentOrWithin: input.target.adjacentOrWithinFigment,
+    targetDistanceToFigmentFt: input.target.distanceToFigmentFt,
+  });
   if (!eligibility.eligible) {
     return {
       ok: false,

@@ -160,12 +160,18 @@ export interface ElementalOverflowResult {
   readonly active: boolean;
   readonly attackBonus: number;
   readonly damageBonus: number;
+  readonly fortificationChancePct: number;
   readonly statBonuses: readonly number[];
 }
 
 /**
  * OA p. 12: Elemental Overflow bonuses.
- * Attack bonus = `min(totalBurn, floor(level / 3))`, damage bonus = `2 * attackBonus`.
+ * - L3+: Attack bonus = `min(totalBurn, floor(level / 3))`, damage bonus = `2 * attackBonus`,
+ *   fortification chance (crit/sneak negation) = `min(100, 5 * totalBurn)`.
+ * - Physical stat size bonuses:
+ *   - L6+ & burn >= 3: `[2, 2]` (+2 to two physical stats)
+ *   - L11+ & burn >= 5: `[4, 2, 2]` (+4/+2/+2 to three physical stats)
+ *   - L16+ & burn >= 7: `[6, 4, 2]` (+6/+4/+2 to three physical stats)
  */
 export function kineticistElementalOverflow(
   kineticistLevel: number,
@@ -174,19 +180,26 @@ export function kineticistElementalOverflow(
   const lvl = toFiniteInt(kineticistLevel, 0);
   const burn = toFiniteInt(totalBurn, 0);
   if (lvl < 3 || burn <= 0) {
-    return { active: false, attackBonus: 0, damageBonus: 0, statBonuses: [] };
+    return {
+      active: false,
+      attackBonus: 0,
+      damageBonus: 0,
+      fortificationChancePct: 0,
+      statBonuses: [],
+    };
   }
   const attackBonus = Math.min(burn, Math.floor(lvl / 3));
   const damageBonus = 2 * attackBonus;
+  const fortificationChancePct = Math.min(100, 5 * burn);
   let statBonuses: readonly number[] = [];
   if (lvl >= 16 && burn >= 7) {
     statBonuses = [6, 4, 2];
   } else if (lvl >= 11 && burn >= 5) {
-    statBonuses = [4, 2];
+    statBonuses = [4, 2, 2];
   } else if (lvl >= 6 && burn >= 3) {
-    statBonuses = [2];
+    statBonuses = [2, 2];
   }
-  return { active: true, attackBonus, damageBonus, statBonuses };
+  return { active: true, attackBonus, damageBonus, fortificationChancePct, statBonuses };
 }
 
 export interface KineticistBlastInput {
@@ -204,6 +217,8 @@ export interface KineticistBlastInput {
   readonly bothHandsFree?: boolean;
   readonly usedMoveActionThisTurn?: boolean;
   readonly internalBufferSpent?: number;
+  /** OA p. 11: Creatures immune to nonlethal damage cannot accept burn (0-burn blasts remain legal). */
+  readonly immuneNonlethal?: boolean;
 }
 
 export interface KineticistBlastResult {
@@ -225,6 +240,7 @@ export interface KineticistBlastResult {
   readonly burnNonlethalHealable: false;
   readonly isStaggered: boolean;
   readonly isUnconscious: boolean;
+  readonly overflowFortificationChancePct: number;
   readonly elementalOverflow: ElementalOverflowResult;
   readonly original_book_verified: false;
 }
@@ -291,6 +307,11 @@ export function evaluateKineticistBlast(input: KineticistBlastInput): Kineticist
     if (blockedReason === null) {
       blockedReason = `internal_buffer_exceeds_cap:${bufSpent}>${bufCap}`;
     }
+  } else if (bufSpent > 1) {
+    // OA p. 11: Internal Buffer can spend at most 1 point per wild talent.
+    if (blockedReason === null) {
+      blockedReason = `internal_buffer_exceeds_per_talent_limit:${bufSpent}>1`;
+    }
   } else {
     effectiveBuffer = bufSpent;
   }
@@ -299,7 +320,9 @@ export function evaluateKineticistBlast(input: KineticistBlastInput): Kineticist
   const prospectiveTotalBurn = currentBurn + netBurn;
 
   if (blockedReason === null) {
-    if (netBurn > maxRound) {
+    if (input.immuneNonlethal && netBurn > 0) {
+      blockedReason = "immune_nonlethal_cannot_accept_burn";
+    } else if (netBurn > maxRound) {
       blockedReason = `exceeds_max_burn_per_round:${netBurn}>${maxRound}`;
     } else if (prospectiveTotalBurn > maxDay) {
       blockedReason = `exceeds_daily_burn_cap:${prospectiveTotalBurn}>${maxDay}`;
@@ -318,6 +341,7 @@ export function evaluateKineticistBlast(input: KineticistBlastInput): Kineticist
   const nonlethalDamage = charLvl > 0 ? totalBurnAfter * charLvl : 0;
   const isUnconscious = canUseBlast ? nonlethalDamage > currentHp : prospectiveUnconscious;
   const isStaggered = !isUnconscious && nonlethalDamage === currentHp && currentHp > 0;
+  const elementalOverflow = kineticistElementalOverflow(kinLvl, totalBurnAfter);
 
   return {
     canUseBlast,
@@ -338,27 +362,177 @@ export function evaluateKineticistBlast(input: KineticistBlastInput): Kineticist
     burnNonlethalHealable: false,
     isStaggered,
     isUnconscious,
-    elementalOverflow: kineticistElementalOverflow(kinLvl, totalBurnAfter),
+    overflowFortificationChancePct: elementalOverflow.fortificationChancePct,
+    elementalOverflow,
     original_book_verified: false,
   };
 }
 
 /* -------------------------------------------------------------------------- */
-/*  2. Psychic Spellcasting & Phrenic Pool (OA pp. 144-146)                   */
+/*  2. Psychic Spellcasting, Phrenic Pool & Phrenic Amplifications (OA 62-146)*/
 /* -------------------------------------------------------------------------- */
 
-const EMOTION_BLOCKING_CONDITIONS: ReadonlySet<string> = new Set([
+/**
+ * OA p. 144 & CRB p. 566: Non-harmless fear and negative emotion conditions
+ * that block Psychic emotion components. Excludes `"confused"` (compulsion)
+ * and non-spell Barbarian `"rage"`.
+ */
+export const EMOTION_BLOCKING_CONDITIONS: ReadonlySet<string> = new Set([
   "shaken",
   "frightened",
   "panicked",
+  "cowering",
   "fear",
-  "confused",
-  "enraged",
-  "rage",
   "crushing_despair",
   "emotion_negative",
   "morale_negative",
 ]);
+
+export interface PhrenicAmplificationSpec {
+  readonly id: string;
+  readonly name: string;
+  readonly minPoints: number;
+  readonly maxPoints: number;
+  readonly major: boolean;
+  readonly citation: string;
+}
+
+export const PHRENIC_AMPLIFICATIONS: Readonly<Record<string, PhrenicAmplificationSpec>> =
+  Object.freeze({
+    defensive_prognostication: Object.freeze({
+      id: "defensive_prognostication",
+      name: "Defensive Prognostication",
+      minPoints: 1,
+      maxPoints: 2,
+      major: false,
+      citation: "OA p. 62",
+    }),
+    focused_force: Object.freeze({
+      id: "focused_force",
+      name: "Focused Force",
+      minPoints: 1,
+      maxPoints: 1,
+      major: false,
+      citation: "OA p. 62",
+    }),
+    intense_focus: Object.freeze({
+      id: "intense_focus",
+      name: "Intense Focus",
+      minPoints: 1,
+      maxPoints: 2,
+      major: false,
+      citation: "OA p. 62",
+    }),
+    mind_over_matter: Object.freeze({
+      id: "mind_over_matter",
+      name: "Mind over Matter",
+      minPoints: 1,
+      maxPoints: 1,
+      major: false,
+      citation: "OA p. 63",
+    }),
+    ongoing_defense: Object.freeze({
+      id: "ongoing_defense",
+      name: "Ongoing Defense",
+      minPoints: 1,
+      maxPoints: 1,
+      major: false,
+      citation: "OA p. 63",
+    }),
+    overpowering_mind: Object.freeze({
+      id: "overpowering_mind",
+      name: "Overpowering Mind",
+      minPoints: 2,
+      maxPoints: 2,
+      major: false,
+      citation: "OA p. 63",
+    }),
+    relentless_casting: Object.freeze({
+      id: "relentless_casting",
+      name: "Relentless Casting",
+      minPoints: 1,
+      maxPoints: 1,
+      major: false,
+      citation: "OA p. 63",
+    }),
+    underhanded_casting: Object.freeze({
+      id: "underhanded_casting",
+      name: "Underhanded Casting",
+      minPoints: 1,
+      maxPoints: 1,
+      major: false,
+      citation: "OA p. 63",
+    }),
+    will_of_the_dead: Object.freeze({
+      id: "will_of_the_dead",
+      name: "Will of the Dead",
+      minPoints: 2,
+      maxPoints: 2,
+      major: false,
+      citation: "OA p. 63",
+    }),
+    dispelling_pulse: Object.freeze({
+      id: "dispelling_pulse",
+      name: "Dispelling Pulse",
+      minPoints: 2,
+      maxPoints: 2,
+      major: true,
+      citation: "OA p. 64",
+    }),
+    mimic_metamagic: Object.freeze({
+      id: "mimic_metamagic",
+      name: "Mimic Metamagic",
+      minPoints: 1,
+      maxPoints: 6,
+      major: true,
+      citation: "OA p. 64",
+    }),
+    space_rending_spell: Object.freeze({
+      id: "space_rending_spell",
+      name: "Space-Rending Spell",
+      minPoints: 2,
+      maxPoints: 2,
+      major: true,
+      citation: "OA p. 64",
+    }),
+    synaptic_shock: Object.freeze({
+      id: "synaptic_shock",
+      name: "Synaptic Shock",
+      minPoints: 2,
+      maxPoints: 2,
+      major: true,
+      citation: "OA p. 65",
+    }),
+    turning_shield: Object.freeze({
+      id: "turning_shield",
+      name: "Turning Shield",
+      minPoints: 2,
+      maxPoints: 2,
+      major: true,
+      citation: "OA p. 65",
+    }),
+  });
+
+export function normalizePhrenicAmplification(raw: unknown): PhrenicAmplificationSpec | null {
+  const token = toSnakeToken(raw);
+  if (!token) return null;
+  return Object.prototype.hasOwnProperty.call(PHRENIC_AMPLIFICATIONS, token)
+    ? (PHRENIC_AMPLIFICATIONS[token] ?? null)
+    : null;
+}
+
+export type PsychicConditionEntry =
+  | string
+  | {
+    readonly name: string;
+    readonly descriptors?: readonly string[];
+    readonly harmless?: boolean;
+  };
+
+export interface PhrenicAmplificationRequest {
+  readonly id: string;
+  readonly points?: number;
+}
 
 export type PsychicDisciplineAbility = "wis" | "cha";
 
@@ -368,11 +542,19 @@ export interface PsychicCastInput {
   readonly casterLevel: number;
   readonly castingStatMod: number;
   readonly centered?: boolean;
+  /** OA p. 144: Centering requires an available move action (defaults to `true`). */
+  readonly moveActionAvailable?: boolean;
   readonly hasThoughtComponent?: boolean;
   readonly hasEmotionComponent?: boolean;
+  /** OA p. 128: Logical Spell removes **emotion** components (does NOT waive Thought +10 DC). */
   readonly hasLogicalSpell?: boolean;
+  /** OA p. 128: Intuitive Spell removes **thought** components (waives Thought +10 DC). */
+  readonly hasIntuitiveSpell?: boolean;
   readonly hasEmotionImmunity?: boolean;
-  readonly activeConditions?: readonly string[];
+  /** OA p. 144: Harmless emotion effects do not block psychic emotion components. */
+  readonly emotionEffectHarmless?: boolean;
+  readonly harmlessConditions?: readonly string[];
+  readonly activeConditions?: readonly PsychicConditionEntry[];
   readonly castDefensively?: boolean;
   readonly grappled?: boolean;
   readonly grapplerCmd?: number;
@@ -380,12 +562,17 @@ export interface PsychicCastInput {
   readonly extraConcentrationBonus?: number;
   readonly inSilence?: boolean;
   readonly armorAsfPct?: number;
-  /** Optional Phrenic Pool check. */
+  /** Optional Phrenic Pool & Amplification checks (OA pp. 62-65). */
   readonly disciplineAbility?: PsychicDisciplineAbility;
   readonly wisMod?: number;
   readonly chaMod?: number;
   readonly priorPhrenicSpent?: number;
   readonly phrenicPointsToSpend?: number;
+  /** OA p. 62: Phrenic Amplifications apply to psychic spells only (defaults to `true`). */
+  readonly isPsychicSpell?: boolean;
+  readonly phrenicAmplifications?: readonly PhrenicAmplificationRequest[];
+  /** OA p. 64: Dual Amplification (Psychic L11+) permits up to 2 amplifications per spell. */
+  readonly hasDualAmplification?: boolean;
 }
 
 export interface PsychicCastResult {
@@ -394,46 +581,91 @@ export interface PsychicCastResult {
   readonly ignoresAsf: true;
   readonly ignoresSilence: true;
   readonly effectiveAsfPct: 0;
+  readonly hasLogicalSpell: boolean;
+  readonly hasIntuitiveSpell: boolean;
   readonly thoughtDcPenalty: number;
   readonly concentrationCheckNeeded: boolean;
   readonly concentrationDc: number;
   readonly concentrationBonus: number;
   readonly concentrationPassProb: number;
   readonly moveActionConsumed: boolean;
+  readonly centeringBlockedNoMoveAction: boolean;
   readonly maxPhrenicPool: number | null;
   readonly phrenicRemainingAfter: number | null;
+  readonly appliedAmplifications: readonly string[];
+  readonly amplificationCostTotal: number;
   readonly blockingEmotionConditions: readonly string[];
   readonly original_book_verified: false;
 }
 
 /**
- * Evaluate Psychic spellcasting (OA p. 144) and optional Phrenic Pool conservation (OA p. 145).
+ * Evaluate Psychic spellcasting (OA pp. 62-65, 128, 144-146):
  * - Always ignores Arcane Spell Failure and `Silence`.
- * - Thought component adds `+10` to concentration DC unless centered (move action) or Logical Spell.
- * - Emotion component blocked by fear / negative emotion / confused / enraged unless immune.
- * - Phrenic Pool = `max(1, floor(level / 2) + disciplineMod)` when `disciplineAbility` is supplied.
+ * - `Logical Spell` removes **emotion** components (permits casting while frightened/shaken/cowering).
+ * - `Intuitive Spell` removes **thought** components (waives `+10` Thought Concentration DC).
+ * - Centering requires an available move action (`moveActionAvailable !== false`).
+ * - Emotion component blocked strictly by non-harmless fear/negative emotion effects
+ *   (including `cowering`, excluding `confused` and non-spell Barbarian `rage`).
+ * - Phrenic Pool = `max(0, floor(level / 2) + disciplineMod)` (OA p. 62: no min-1 floor).
+ * - Phrenic Amplifications enforce psychic-spell-only, max 1/spell (2 with Dual Amplification at L11+),
+ *   major amplification L11+ gate, and exact pool conservation.
  */
 export function evaluatePsychicCast(input: PsychicCastInput): PsychicCastResult {
   const spellLvl = Math.max(0, toFiniteInt(input.spellLevel, 0));
   const cl = Math.max(0, toFiniteInt(input.casterLevel, 0));
+  const psyLvl = Math.max(0, toFiniteInt(input.psychicLevel ?? cl, cl));
   const statMod = toFiniteInt(input.castingStatMod, 0);
   const extraConc = toFiniteInt(input.extraConcentrationBonus ?? 0, 0);
   const hasThought = input.hasThoughtComponent ?? true;
   const hasEmotion = input.hasEmotionComponent ?? true;
-  const centered = Boolean(input.centered);
+  const centeredRequested = Boolean(input.centered);
+  const moveActionAvailable = input.moveActionAvailable ?? true;
+  const centeredEffective = centeredRequested && moveActionAvailable;
+  const centeringBlockedNoMoveAction = centeredRequested && !moveActionAvailable;
   const hasLogicalSpell = Boolean(input.hasLogicalSpell);
+  const hasIntuitiveSpell = Boolean(input.hasIntuitiveSpell);
   const hasEmotionImmunity = Boolean(input.hasEmotionImmunity);
+  const emotionEffectHarmless = Boolean(input.emotionEffectHarmless);
+
+  const harmlessSet = new Set<string>();
+  for (const h of input.harmlessConditions ?? []) {
+    const tok = toSnakeToken(h);
+    if (tok) harmlessSet.add(tok);
+  }
 
   const blockingEmotionConditions: string[] = [];
   for (const cond of input.activeConditions ?? []) {
-    const token = toSnakeToken(cond);
-    if (token && EMOTION_BLOCKING_CONDITIONS.has(token) && !blockingEmotionConditions.includes(token)) {
-      blockingEmotionConditions.push(token);
+    if (typeof cond === "string") {
+      if (cond.toLowerCase().includes("harmless")) continue;
+      const token = toSnakeToken(cond);
+      if (!token || harmlessSet.has(token)) continue;
+      if (EMOTION_BLOCKING_CONDITIONS.has(token) && !blockingEmotionConditions.includes(token)) {
+        blockingEmotionConditions.push(token);
+      }
+    } else if (cond && typeof cond === "object") {
+      if (cond.harmless === true) continue;
+      const rawName = String(cond.name ?? "");
+      if (rawName.toLowerCase().includes("harmless")) continue;
+      const token = toSnakeToken(rawName);
+      if (token && harmlessSet.has(token)) continue;
+      const descriptors = (cond.descriptors ?? []).map((d) => String(d).trim().toLowerCase());
+      const hasEmotionOrFearDescriptor =
+        descriptors.includes("emotion") || descriptors.includes("fear");
+      const matchesCondition = Boolean(token && EMOTION_BLOCKING_CONDITIONS.has(token));
+      if (hasEmotionOrFearDescriptor || matchesCondition) {
+        const label = token ?? "emotion_effect";
+        if (!blockingEmotionConditions.includes(label)) {
+          blockingEmotionConditions.push(label);
+        }
+      }
     }
   }
   blockingEmotionConditions.sort();
 
-  const thoughtDcPenalty = hasThought && !centered && !hasLogicalSpell ? 10 : 0;
+  // OA p. 128: Intuitive Spell removes thought components (+10 DC waived); Logical Spell removes emotion components.
+  const effectiveHasThought = hasThought && !hasIntuitiveSpell;
+  const effectiveHasEmotion = hasEmotion && !hasLogicalSpell;
+  const thoughtDcPenalty = effectiveHasThought && !centeredEffective ? 10 : 0;
   const concBonus = cl + statMod + extraConc;
 
   let baseDc = 0;
@@ -453,14 +685,62 @@ export function evaluatePsychicCast(input: PsychicCastInput): PsychicCastResult 
   }
 
   let blockedReason: string | null = null;
-  if (hasEmotion && blockingEmotionConditions.length > 0 && !hasEmotionImmunity) {
+  if (
+    effectiveHasEmotion
+    && blockingEmotionConditions.length > 0
+    && !hasEmotionImmunity
+    && !emotionEffectHarmless
+  ) {
     blockedReason = `emotion_component_blocked:${blockingEmotionConditions.join(",")}`;
+  }
+
+  // Validate Phrenic Amplifications (OA pp. 62-65)
+  const requestedAmps = input.phrenicAmplifications ?? [];
+  const appliedAmplifications: string[] = [];
+  let amplificationCostTotal = 0;
+  if (requestedAmps.length > 0) {
+    if (input.isPsychicSpell === false) {
+      if (blockedReason === null) blockedReason = "phrenic_amplification_requires_psychic_spell";
+    }
+    const maxAmps = input.hasDualAmplification && psyLvl >= 11 ? 2 : 1;
+    if (requestedAmps.length > maxAmps) {
+      if (blockedReason === null) {
+        blockedReason = `phrenic_amplification_limit_exceeded:${requestedAmps.length}>${maxAmps}`;
+      }
+    }
+    const seenAmpIds = new Set<string>();
+    for (const req of requestedAmps) {
+      const spec = normalizePhrenicAmplification(req.id);
+      if (!spec) {
+        if (blockedReason === null) blockedReason = `unknown_phrenic_amplification:${String(req.id)}`;
+        continue;
+      }
+      if (seenAmpIds.has(spec.id)) {
+        if (blockedReason === null) blockedReason = `duplicate_phrenic_amplification:${spec.id}`;
+        continue;
+      }
+      seenAmpIds.add(spec.id);
+      if (spec.major && psyLvl < 11) {
+        if (blockedReason === null) {
+          blockedReason = `major_phrenic_amplification_requires_level_11:${spec.id}`;
+        }
+        continue;
+      }
+      const pts = req.points !== undefined ? toFiniteInt(req.points, spec.minPoints) : spec.minPoints;
+      if (pts < spec.minPoints || pts > spec.maxPoints) {
+        if (blockedReason === null) {
+          blockedReason = `invalid_phrenic_amplification_cost:${spec.id}:${pts}`;
+        }
+        continue;
+      }
+      appliedAmplifications.push(spec.id);
+      amplificationCostTotal += pts;
+    }
   }
 
   let maxPhrenicPool: number | null = null;
   let phrenicRemainingAfter: number | null = null;
   if (input.disciplineAbility !== undefined) {
-    const psyLvl = Math.max(0, toFiniteInt(input.psychicLevel ?? cl, cl));
     const discMod =
       input.disciplineAbility === "wis"
         ? toFiniteInt(input.wisMod ?? statMod, 0)
@@ -470,19 +750,28 @@ export function evaluatePsychicCast(input: PsychicCastInput): PsychicCastResult 
     if (!Number.isFinite(discMod)) {
       if (blockedReason === null) blockedReason = "invalid_psychic_discipline_ability";
     } else {
-      maxPhrenicPool = psyLvl < 1 ? 0 : Math.max(1, Math.floor(psyLvl / 2) + discMod);
+      // OA p. 62: Phrenic Pool = floor(psychicLevel / 2) + Wis/Cha mod, minimum 0 (no min-1 floor).
+      maxPhrenicPool = psyLvl < 1 ? 0 : Math.max(0, Math.floor(psyLvl / 2) + discMod);
       const prior = toFiniteInt(input.priorPhrenicSpent ?? 0, 0);
-      const spend = toFiniteInt(input.phrenicPointsToSpend ?? 0, 0);
-      if (prior < 0 || spend < 0) {
+      const rawSpend =
+        input.phrenicPointsToSpend !== undefined
+          ? toFiniteInt(input.phrenicPointsToSpend, 0)
+          : amplificationCostTotal;
+      if (prior < 0 || rawSpend < 0) {
         if (blockedReason === null) blockedReason = "negative_phrenic_points";
         phrenicRemainingAfter = Math.max(0, maxPhrenicPool - Math.max(0, prior));
-      } else if (prior + spend > maxPhrenicPool) {
+      } else if (amplificationCostTotal > 0 && rawSpend < amplificationCostTotal) {
         if (blockedReason === null) {
-          blockedReason = `phrenic_pool_exceeded:${prior + spend}>${maxPhrenicPool}`;
+          blockedReason = `phrenic_amplification_insufficient_points:${rawSpend}<${amplificationCostTotal}`;
+        }
+        phrenicRemainingAfter = Math.max(0, maxPhrenicPool - prior);
+      } else if (prior + rawSpend > maxPhrenicPool) {
+        if (blockedReason === null) {
+          blockedReason = `phrenic_pool_exceeded:${prior + rawSpend}>${maxPhrenicPool}`;
         }
         phrenicRemainingAfter = Math.max(0, maxPhrenicPool - prior);
       } else {
-        phrenicRemainingAfter = maxPhrenicPool - prior - spend;
+        phrenicRemainingAfter = maxPhrenicPool - prior - rawSpend;
       }
     }
   }
@@ -497,14 +786,19 @@ export function evaluatePsychicCast(input: PsychicCastInput): PsychicCastResult 
     ignoresAsf: true,
     ignoresSilence: true,
     effectiveAsfPct: 0,
+    hasLogicalSpell,
+    hasIntuitiveSpell,
     thoughtDcPenalty,
     concentrationCheckNeeded: canCast && concNeeded,
     concentrationDc: concDc,
     concentrationBonus: concBonus,
     concentrationPassProb: passProb,
-    moveActionConsumed: centered,
+    moveActionConsumed: centeredEffective,
+    centeringBlockedNoMoveAction,
     maxPhrenicPool,
     phrenicRemainingAfter,
+    appliedAmplifications: canCast ? appliedAmplifications : [],
+    amplificationCostTotal: canCast ? amplificationCostTotal : 0,
     blockingEmotionConditions,
     original_book_verified: false,
   };
@@ -535,6 +829,17 @@ export function normalizeImplementSchool(raw: unknown): OccultistImplementSchool
     : null;
 }
 
+/**
+ * OA p. 47 Table 1-8: Maximum implement schools known by Occultist level.
+ * L0: 0, L1: 2, L2-5: 3, L6-9: 4, L10-13: 5, L14-17: 6, L18-20: 7.
+ */
+export function occultistMaxImplementSchools(occultistLevel: number): number {
+  const lvl = toFiniteInt(occultistLevel, 0);
+  if (lvl < 1) return 0;
+  if (lvl === 1) return 2;
+  return Math.min(7, 3 + Math.floor((lvl - 2) / 4));
+}
+
 export interface OccultistSchoolAllocation {
   readonly school: string;
   readonly points: number;
@@ -545,6 +850,10 @@ export interface OccultistFocusInput {
   readonly intMod: number;
   readonly bonusFocus?: number;
   readonly allocations: readonly OccultistSchoolAllocation[];
+  /** Optional explicit list of implement schools learned by this Occultist. */
+  readonly knownSchools?: readonly string[];
+  /** Optional generic focus power cost requested (OA p. 47: costs 2x generic mental focus). */
+  readonly genericFocusSpendRequested?: number;
 }
 
 export interface OccultistResonantSummary {
@@ -553,6 +862,11 @@ export interface OccultistResonantSummary {
   readonly resonantPowerName: string;
   readonly resonantBonus: number;
   readonly nextThresholdPoints: number | null;
+  readonly effectScope: string;
+  readonly activationAction: "passive" | "standard";
+  readonly endsOnAttack: boolean;
+  readonly sensoryUnlocks: readonly string[];
+  readonly undeadSavePenalty: number;
 }
 
 export interface OccultistFocusResult {
@@ -561,6 +875,10 @@ export interface OccultistFocusResult {
   readonly totalFocusPool: number;
   readonly allocatedTotal: number;
   readonly remainingGenericFocus: number;
+  readonly maxImplementSchools: number;
+  readonly investedSchoolCount: number;
+  readonly genericFocusCostMultiplier: 2;
+  readonly genericFocusActualCost: number;
   readonly resonantPowers: readonly OccultistResonantSummary[];
   readonly original_book_verified: false;
 }
@@ -584,10 +902,15 @@ function computeResonantPower(
         resonantPowerName: "Warding Talisman",
         resonantBonus: bonus,
         nextThresholdPoints: bonus < cap ? (Math.floor(pts / 2) + 1) * 2 : null,
+        effectScope: "resistance_bonus_all_saves",
+        activationAction: "passive",
+        endsOnAttack: false,
+        sensoryUnlocks: [],
+        undeadSavePenalty: 0,
       };
     }
     case "conjuration": {
-      // Casting Focus (PZO1132 p. 51): +1 to conjuration casting check/duration tier per 2 pts (max level).
+      // Casting Focus (PZO1132 p. 51): +1 CL for conjuration rounds/level duration only per 2 pts (max level).
       const cap = lvl;
       const bonus = Math.min(cap, Math.floor(pts / 2));
       return {
@@ -596,18 +919,34 @@ function computeResonantPower(
         resonantPowerName: "Casting Focus",
         resonantBonus: bonus,
         nextThresholdPoints: bonus < cap ? (Math.floor(pts / 2) + 1) * 2 : null,
+        effectScope: "conjuration_duration_cl_rounds_per_level_only",
+        activationAction: "passive",
+        endsOnAttack: false,
+        sensoryUnlocks: [],
+        undeadSavePenalty: 0,
       };
     }
     case "divination": {
-      // Third Eye (PZO1132 p. 52): +1 insight bonus to Perception per 2 pts (max level).
+      // Third Eye (PZO1132 p. 52): +1 insight Perception per 2 pts (max level) + sensory unlocks by level & focus.
       const cap = lvl;
       const bonus = Math.min(cap, Math.floor(pts / 2));
+      const sensoryUnlocks: string[] = [];
+      if (lvl >= 3 && pts >= 3) sensoryUnlocks.push("low_light_vision");
+      if (lvl >= 5 && pts >= 6) sensoryUnlocks.push("darkvision_60ft");
+      if (lvl >= 7 && pts >= 9) sensoryUnlocks.push("see_invisibility");
+      if (lvl >= 13 && pts >= 12) sensoryUnlocks.push("blindsense_60ft");
+      if (lvl >= 19 && pts >= 15) sensoryUnlocks.push("blindsight_30ft");
       return {
         school,
         allocatedPoints: pts,
         resonantPowerName: "Third Eye",
         resonantBonus: bonus,
         nextThresholdPoints: bonus < cap ? (Math.floor(pts / 2) + 1) * 2 : null,
+        effectScope: "insight_perception_and_senses",
+        activationAction: "passive",
+        endsOnAttack: false,
+        sensoryUnlocks,
+        undeadSavePenalty: 0,
       };
     }
     case "enchantment": {
@@ -620,6 +959,11 @@ function computeResonantPower(
         resonantPowerName: "Glorious Presence",
         resonantBonus: bonus,
         nextThresholdPoints: bonus < cap ? (Math.floor(pts / 2) + 1) * 2 : null,
+        effectScope: "competence_bonus_cha_skills_and_checks",
+        activationAction: "passive",
+        endsOnAttack: false,
+        sensoryUnlocks: [],
+        undeadSavePenalty: 0,
       };
     }
     case "evocation": {
@@ -632,10 +976,15 @@ function computeResonantPower(
         resonantPowerName: "Intense Focus",
         resonantBonus: bonus,
         nextThresholdPoints: bonus < cap ? (Math.floor(pts / 2) + 1) * 2 : null,
+        effectScope: "evocation_spell_damage",
+        activationAction: "passive",
+        endsOnAttack: false,
+        sensoryUnlocks: [],
+        undeadSavePenalty: 0,
       };
     }
     case "illusion": {
-      // Distortion (PZO1132 p. 55): 5% concealment per pt, capped at min(50%, 5% + 5% * floor(level / 2)).
+      // Distortion (PZO1132 p. 55): Standard action to gain 5% concealment/pt (max min(50%, 5% + 5%*floor(L/2))) until attack.
       const cap = Math.min(50, 5 + 5 * Math.floor(lvl / 2));
       const bonus = Math.min(cap, pts * 5);
       return {
@@ -644,18 +993,29 @@ function computeResonantPower(
         resonantPowerName: "Distortion",
         resonantBonus: bonus,
         nextThresholdPoints: bonus < cap ? pts + 1 : null,
+        effectScope: bonus >= 50 ? "concealment_and_invisibility_until_attack" : "concealment_until_attack",
+        activationAction: "standard",
+        endsOnAttack: true,
+        sensoryUnlocks: [],
+        undeadSavePenalty: 0,
       };
     }
     case "necromancy": {
-      // Necromantic Focus (PZO1132 p. 56): +2 extra controlled undead HD per pt (max 4 * level).
+      // Necromantic Focus (PZO1132 p. 56): +2 controlled undead HD/pt (max 4*L) + -1 save penalty vs bearer's spells per 4 pts.
       const cap = 4 * lvl;
       const bonus = Math.min(cap, 2 * pts);
+      const undeadSavePenalty = -Math.floor(pts / 4);
       return {
         school,
         allocatedPoints: pts,
         resonantPowerName: "Necromantic Focus",
         resonantBonus: bonus,
         nextThresholdPoints: bonus < cap ? pts + 1 : null,
+        effectScope: "undead_hd_and_save_penalty",
+        activationAction: "passive",
+        endsOnAttack: false,
+        sensoryUnlocks: [],
+        undeadSavePenalty,
       };
     }
     case "transmutation": {
@@ -668,25 +1028,53 @@ function computeResonantPower(
         resonantPowerName: "Physical Enhancement",
         resonantBonus: bonus,
         nextThresholdPoints: bonus < cap ? (Math.floor(pts / 3) + 1) * 3 : null,
+        effectScope: "enhancement_bonus_physical_ability",
+        activationAction: "passive",
+        endsOnAttack: false,
+        sensoryUnlocks: [],
+        undeadSavePenalty: 0,
       };
     }
   }
 }
 
 /**
- * Allocate Occultist Mental Focus across implement schools with strict pool conservation.
- * Total focus pool = `max(0, occultistLevel + intMod + bonusFocus)`.
+ * Allocate Occultist Mental Focus across implement schools with strict pool conservation,
+ * OA p. 47 implement-school caps, occultistLevel >= 1 gating, and generic-focus 2x cost.
  */
 export function allocateOccultistFocus(input: OccultistFocusInput): OccultistFocusResult {
   const violations: string[] = [];
   const lvl = Math.max(0, toFiniteInt(input.occultistLevel, 0));
   const intMod = toFiniteInt(input.intMod, 0);
   const bonusFocus = Math.max(0, toFiniteInt(input.bonusFocus ?? 0, 0));
-  const totalFocusPool = Math.max(0, lvl + intMod + bonusFocus);
+  // OA p. 47: Requires Occultist level >= 1 for any mental focus pool.
+  const totalFocusPool = lvl < 1 ? 0 : Math.max(0, lvl + intMod + bonusFocus);
+  const maxImplementSchools = occultistMaxImplementSchools(lvl);
+
+  let knownSet: Set<OccultistImplementSchool> | null = null;
+  if (input.knownSchools !== undefined) {
+    knownSet = new Set<OccultistImplementSchool>();
+    for (const raw of input.knownSchools) {
+      const s = normalizeImplementSchool(raw);
+      if (!s) {
+        violations.push(`unknown_implement_school:${raw}`);
+        continue;
+      }
+      if (knownSet.has(s)) {
+        violations.push(`duplicate_known_implement_school:${s}`);
+        continue;
+      }
+      knownSet.add(s);
+    }
+    if (knownSet.size > maxImplementSchools) {
+      violations.push(`implement_schools_exceed_cap:${knownSet.size}>${maxImplementSchools}`);
+    }
+  }
 
   const seenSchools = new Set<OccultistImplementSchool>();
   const resonantPowers: OccultistResonantSummary[] = [];
   let allocatedTotal = 0;
+  let investedSchoolCount = 0;
 
   for (const alloc of input.allocations) {
     const school = normalizeImplementSchool(alloc.school);
@@ -705,12 +1093,33 @@ export function allocateOccultistFocus(input: OccultistFocusInput): OccultistFoc
       violations.push(`negative_focus_allocation:${school}:${pts}`);
       continue;
     }
+    if (pts > 0) {
+      investedSchoolCount += 1;
+      if (knownSet !== null && !knownSet.has(school)) {
+        violations.push(`unowned_implement_school:${school}`);
+      }
+    }
     allocatedTotal += pts;
-    resonantPowers.push(computeResonantPower(school, pts, lvl));
+    resonantPowers.push(computeResonantPower(school, lvl < 1 ? 0 : pts, lvl));
   }
 
+  if (lvl < 1 && allocatedTotal > 0) {
+    violations.push(`invalid_occultist_level:${lvl}`);
+  }
+  if (investedSchoolCount > maxImplementSchools) {
+    violations.push(`implement_schools_exceed_cap:${investedSchoolCount}>${maxImplementSchools}`);
+  }
   if (allocatedTotal > totalFocusPool) {
     violations.push(`mental_focus_exceeds_pool:${allocatedTotal}>${totalFocusPool}`);
+  }
+
+  const remainingGenericFocus = Math.max(0, totalFocusPool - allocatedTotal);
+  const genericReq = Math.max(0, toFiniteInt(input.genericFocusSpendRequested ?? 0, 0));
+  const genericFocusActualCost = genericReq * 2;
+  if (genericReq > 0 && genericFocusActualCost > remainingGenericFocus) {
+    violations.push(
+      `generic_focus_insufficient:${genericFocusActualCost}>${remainingGenericFocus}`,
+    );
   }
 
   return {
@@ -718,21 +1127,35 @@ export function allocateOccultistFocus(input: OccultistFocusInput): OccultistFoc
     violations,
     totalFocusPool,
     allocatedTotal,
-    remainingGenericFocus: totalFocusPool - allocatedTotal,
+    remainingGenericFocus: Math.max(0, remainingGenericFocus - (genericFocusActualCost <= remainingGenericFocus ? genericFocusActualCost : 0)),
+    maxImplementSchools,
+    investedSchoolCount,
+    genericFocusCostMultiplier: 2,
+    genericFocusActualCost,
     resonantPowers,
     original_book_verified: false,
   };
 }
 
 /* -------------------------------------------------------------------------- */
-/*  4. Mesmerist Hypnotic Stare & Painful Stare (OA pp. 39-40)                */
+/*  4. Mesmerist Hypnotic Stare & Painful Stare (OA pp. 39-43)                */
 /* -------------------------------------------------------------------------- */
+
+export const MESMERIST_STARE_MAX_RANGE_FT = 30 as const;
 
 export interface MesmeristStareInput {
   readonly mesmeristLevel: number;
   readonly targetStaredAt: boolean;
   readonly triggerSource: "ally" | "mesmerist";
   readonly alreadyTriggeredThisRound?: boolean;
+  /** OA p. 39: Hypnotic Stare requires target within 30 feet. */
+  readonly rangeFt?: number;
+  /** OA p. 42: Painful Stare is precision damage (blocked by precision immunity). */
+  readonly targetImmunePrecision?: boolean;
+  /** OA p. 39: Hypnotic Stare is mind-affecting (blocked unless Psychic Inception). */
+  readonly targetImmuneMindAffecting?: boolean;
+  /** OA p. 43: Psychic Inception Bold Stare bypasses mind-affecting/mindless immunity. */
+  readonly hasPsychicInception?: boolean;
 }
 
 export interface MesmeristStareResult {
@@ -744,18 +1167,43 @@ export interface MesmeristStareResult {
   readonly bonusDamageDiceCount: number;
   readonly bonusDamageDieSides: 6;
   readonly expectedPainfulStareDamage: number;
+  readonly isPrecision: true;
+  readonly multiplyOnCrit: false;
+  readonly isMindAffecting: true;
+  readonly maxRangeFt: 30;
+  readonly psychicInceptionActive: boolean;
+  readonly mindAffectingEffectChancePct: number;
   readonly original_book_verified: false;
 }
 
 /**
- * Evaluate Mesmerist Hypnotic Stare & Painful Stare (OA p. 39).
- * - Hypnotic Stare applies `-2` Will (`-3` at Mesmerist L8+).
- * - Painful Stare triggers at most ONCE per round:
+ * Evaluate Mesmerist Hypnotic Stare & Painful Stare (OA pp. 39-43).
+ * - Hypnotic Stare applies `-2` Will (`-3` at Mesmerist L8+), 30-ft range, mind-affecting
+ *   (requires `Psychic Inception` against mindless or mind-affecting-immune targets).
+ * - Painful Stare triggers at most ONCE per round, is precision damage (`isPrecision: true`,
+ *   `multiplyOnCrit: false`, blocked by `targetImmunePrecision`):
  *   - Base flat bonus (any trigger): `max(1, floor(mesmeristLevel / 2))`.
- *   - Additional precision dice when triggered by the **Mesmerist**: `+1d6` per 3 levels (no min 1d6; 0d6 at L1-2).
+ *   - Additional precision dice when triggered by the **Mesmerist**: `+1d6` per 3 levels (0d6 at L1-2).
  */
 export function evaluateMesmeristStare(input: MesmeristStareInput): MesmeristStareResult {
   const lvl = Math.max(0, toFiniteInt(input.mesmeristLevel, 0));
+  const hasPsychicInception = Boolean(input.hasPsychicInception);
+  const immuneMindAffecting = Boolean(input.targetImmuneMindAffecting);
+  const psychicInceptionActive = immuneMindAffecting && hasPsychicInception;
+  const mindAffectingEffectChancePct = immuneMindAffecting
+    ? (hasPsychicInception ? 50 : 0)
+    : 100;
+
+  const baseMeta = {
+    isPrecision: true as const,
+    multiplyOnCrit: false as const,
+    isMindAffecting: true as const,
+    maxRangeFt: MESMERIST_STARE_MAX_RANGE_FT,
+    psychicInceptionActive,
+    mindAffectingEffectChancePct,
+    original_book_verified: false as const,
+  };
+
   if (lvl < 1) {
     return {
       hypnoticStareActive: false,
@@ -766,7 +1214,7 @@ export function evaluateMesmeristStare(input: MesmeristStareInput): MesmeristSta
       bonusDamageDiceCount: 0,
       bonusDamageDieSides: 6,
       expectedPainfulStareDamage: 0,
-      original_book_verified: false,
+      ...baseMeta,
     };
   }
 
@@ -782,7 +1230,49 @@ export function evaluateMesmeristStare(input: MesmeristStareInput): MesmeristSta
       bonusDamageDiceCount: 0,
       bonusDamageDieSides: 6,
       expectedPainfulStareDamage: 0,
-      original_book_verified: false,
+      ...baseMeta,
+    };
+  }
+
+  if (input.rangeFt !== undefined && Number.isFinite(input.rangeFt) && input.rangeFt > MESMERIST_STARE_MAX_RANGE_FT) {
+    return {
+      hypnoticStareActive: false,
+      willSavePenalty: 0,
+      painfulStareAllowed: false,
+      blockedReason: `target_out_of_hypnotic_stare_range:${Math.trunc(input.rangeFt)}>${MESMERIST_STARE_MAX_RANGE_FT}`,
+      flatBonusDamage: 0,
+      bonusDamageDiceCount: 0,
+      bonusDamageDieSides: 6,
+      expectedPainfulStareDamage: 0,
+      ...baseMeta,
+    };
+  }
+
+  if (immuneMindAffecting && !hasPsychicInception) {
+    return {
+      hypnoticStareActive: false,
+      willSavePenalty: 0,
+      painfulStareAllowed: false,
+      blockedReason: "target_immune_mind_affecting",
+      flatBonusDamage: 0,
+      bonusDamageDiceCount: 0,
+      bonusDamageDieSides: 6,
+      expectedPainfulStareDamage: 0,
+      ...baseMeta,
+    };
+  }
+
+  if (input.targetImmunePrecision) {
+    return {
+      hypnoticStareActive: true,
+      willSavePenalty,
+      painfulStareAllowed: false,
+      blockedReason: "target_immune_precision",
+      flatBonusDamage: 0,
+      bonusDamageDiceCount: 0,
+      bonusDamageDieSides: 6,
+      expectedPainfulStareDamage: 0,
+      ...baseMeta,
     };
   }
 
@@ -796,7 +1286,7 @@ export function evaluateMesmeristStare(input: MesmeristStareInput): MesmeristSta
       bonusDamageDiceCount: 0,
       bonusDamageDieSides: 6,
       expectedPainfulStareDamage: 0,
-      original_book_verified: false,
+      ...baseMeta,
     };
   }
 
@@ -813,12 +1303,12 @@ export function evaluateMesmeristStare(input: MesmeristStareInput): MesmeristSta
     bonusDamageDiceCount,
     bonusDamageDieSides: 6,
     expectedPainfulStareDamage,
-    original_book_verified: false,
+    ...baseMeta,
   };
 }
 
 /* -------------------------------------------------------------------------- */
-/*  5. Medium Spirit Influence & NPC Takeover Lock (OA pp. 30-31)             */
+/*  5. Medium Spirit Influence & NPC Takeover Lock (OA pp. 30-35)             */
 /* -------------------------------------------------------------------------- */
 
 export const MEDIUM_SPIRITS = [
@@ -832,6 +1322,55 @@ export const MEDIUM_SPIRITS = [
 
 export type MediumSpiritLegend = (typeof MEDIUM_SPIRITS)[number];
 
+export interface MediumSpiritPenaltyMeta {
+  readonly numericPenaltyTargets: readonly string[];
+  readonly nonNumericPenalty: string | null;
+  readonly citation: string;
+}
+
+export const MEDIUM_SPIRIT_PENALTIES: Readonly<Record<MediumSpiritLegend, MediumSpiritPenaltyMeta>> =
+  Object.freeze({
+    archmage: Object.freeze({
+      numericPenaltyTargets: Object.freeze([
+        "strength_checks",
+        "strength_skills",
+        "non_spell_attack_rolls",
+        "non_spell_damage_rolls",
+      ]),
+      nonNumericPenalty: null,
+      citation: "OA p. 32",
+    }),
+    champion: Object.freeze({
+      numericPenaltyTargets: Object.freeze([
+        "intelligence_checks",
+        "intelligence_skills",
+        "concentration_checks",
+      ]),
+      nonNumericPenalty: null,
+      citation: "OA p. 32",
+    }),
+    guardian: Object.freeze({
+      numericPenaltyTargets: Object.freeze(["initiative", "reflex_saves"]),
+      nonNumericPenalty: "Compelled to defend allies and avoid reckless offense.",
+      citation: "OA p. 33",
+    }),
+    hierophant: Object.freeze({
+      numericPenaltyTargets: Object.freeze(["bluff", "disguise", "sleight_of_hand", "stealth"]),
+      nonNumericPenalty: "Compelled to uphold the spirit's divine/ethical strictures.",
+      citation: "OA p. 34",
+    }),
+    marshal: Object.freeze({
+      numericPenaltyTargets: Object.freeze(["initiative", "perception", "stealth"]),
+      nonNumericPenalty: null,
+      citation: "OA p. 34",
+    }),
+    trickster: Object.freeze({
+      numericPenaltyTargets: Object.freeze(["will_saves", "sense_motive"]),
+      nonNumericPenalty: "Compelled toward deceit, subtlety, and self-interest.",
+      citation: "OA p. 35",
+    }),
+  });
+
 export function normalizeMediumSpirit(raw: unknown): MediumSpiritLegend | null {
   const token = toSnakeToken(raw);
   if (!token) return null;
@@ -843,8 +1382,13 @@ export function normalizeMediumSpirit(raw: unknown): MediumSpiritLegend | null {
 export interface MediumSpiritInput {
   readonly mediumLevel: number;
   readonly spirit: string;
-  readonly currentInfluence: number;
+  /** Starting/current influence (defaults to `1` when channeled, `2` after taboo banishment, `0` when unchanneled). */
+  readonly currentInfluence?: number;
   readonly influenceDelta?: number;
+  /** True when a spirit is currently channeled (defaults to `true`, enforcing `1..5` influence range). */
+  readonly isChanneled?: boolean;
+  /** OA p. 31: Re-channeling after taboo banishment starts at `2` influence instead of `1`. */
+  readonly afterTabooBanishment?: boolean;
 }
 
 export interface MediumSpiritResult {
@@ -853,24 +1397,32 @@ export interface MediumSpiritResult {
   readonly spirit: MediumSpiritLegend | null;
   readonly influenceBefore: number;
   readonly influenceAfter: number;
+  readonly minInfluence: number;
+  readonly maxInfluence: 5;
   readonly spiritBonus: number;
   readonly spiritPenaltyActive: boolean;
   readonly spiritPenalty: number;
+  readonly spiritPenaltyTargets: readonly string[];
+  readonly spiritPenaltyNotes: string | null;
   readonly npcTakeoverLocked: boolean;
   readonly playerHasControl: boolean;
   readonly original_book_verified: false;
 }
 
 /**
- * Evaluate Medium spirit influence tracker, Spirit Bonus scaling, and NPC takeover lock.
+ * Evaluate Medium spirit influence tracker, Spirit Bonus scaling, and NPC takeover lock (OA pp. 30-35).
+ * - Seance starts at `1` influence (`2` after taboo banishment); clamped to `1..5` while channeled.
  * - Spirit Bonus: `+1` (L1-3), `+2` (L4-7), `+3` (L8-11), `+4` (L12-15), `+5` (L16-19), `+6` (L20).
- * - Spirit Penalty (`-2`) activates at influence `>= 3`.
- * - NPC takeover lock engages strictly at influence `>= 6` (OA p. 31).
+ * - Influence Penalty activates at influence `>= 3` and equals `-spiritBonus` (with per-spirit targets/notes).
+ * - NPC takeover lock engages strictly at influence `>= 5` (OA p. 31).
  */
 export function evaluateMediumSpirit(input: MediumSpiritInput): MediumSpiritResult {
   const violations: string[] = [];
   const lvl = toFiniteInt(input.mediumLevel, 0);
   const spirit = normalizeMediumSpirit(input.spirit);
+  const isChanneled = input.isChanneled ?? true;
+  const afterTabooBanishment = Boolean(input.afterTabooBanishment);
+  const minInfluence = isChanneled ? (afterTabooBanishment ? 2 : 1) : 0;
 
   if (lvl < 1 || lvl > 20) {
     violations.push(`invalid_medium_level:${lvl}`);
@@ -879,22 +1431,26 @@ export function evaluateMediumSpirit(input: MediumSpiritInput): MediumSpiritResu
     violations.push(`unknown_medium_spirit:${input.spirit}`);
   }
 
-  const rawBefore = toFiniteInt(input.currentInfluence, 0);
+  const rawBefore =
+    input.currentInfluence !== undefined
+      ? toFiniteInt(input.currentInfluence, minInfluence)
+      : minInfluence;
   const delta = toFiniteInt(input.influenceDelta ?? 0, 0);
   if (rawBefore < 0) {
     violations.push(`negative_spirit_influence:${rawBefore}`);
   }
-  const influenceBefore = Math.max(0, rawBefore);
+  const influenceBefore = clamp(Math.max(0, rawBefore), minInfluence, 5);
   const rawAfter = influenceBefore + delta;
   if (rawAfter < 0) {
     violations.push(`influence_delta_below_zero:${rawAfter}`);
   }
-  const influenceAfter = clamp(rawAfter, 0, 6);
+  const influenceAfter = clamp(rawAfter, minInfluence, 5);
 
   const spiritBonus = lvl >= 1 ? 1 + Math.floor(Math.min(20, lvl) / 4) : 0;
   const spiritPenaltyActive = influenceAfter >= 3;
-  const spiritPenalty = spiritPenaltyActive ? -2 : 0;
-  const npcTakeoverLocked = influenceAfter >= 6;
+  const spiritPenalty = spiritPenaltyActive ? -spiritBonus : 0;
+  const penaltyMeta = spirit ? MEDIUM_SPIRIT_PENALTIES[spirit] : null;
+  const npcTakeoverLocked = influenceAfter >= 5;
 
   return {
     legal: violations.length === 0,
@@ -902,9 +1458,13 @@ export function evaluateMediumSpirit(input: MediumSpiritInput): MediumSpiritResu
     spirit,
     influenceBefore,
     influenceAfter,
+    minInfluence,
+    maxInfluence: 5,
     spiritBonus,
     spiritPenaltyActive,
     spiritPenalty,
+    spiritPenaltyTargets: spiritPenaltyActive && penaltyMeta ? penaltyMeta.numericPenaltyTargets : [],
+    spiritPenaltyNotes: spiritPenaltyActive && penaltyMeta ? penaltyMeta.nonNumericPenalty : null,
     npcTakeoverLocked,
     playerHasControl: !npcTakeoverLocked,
     original_book_verified: false,

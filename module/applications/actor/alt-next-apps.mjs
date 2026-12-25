@@ -99,6 +99,9 @@ import {
   setHeightenTargetLevel,
 } from "../../ux-next/apps/metamagic-drawer.ts";
 import {
+  ILLUSION_BELIEF_STATES,
+} from "../../combat-next/figment-manager.ts";
+import {
   DISBELIEF_TRACKER_TEMPLATE,
   createDisbeliefTrackerState,
   dispatchDisbeliefTrackerAction,
@@ -107,8 +110,8 @@ import {
 } from "../../ux-next/apps/disbelief-tracker.ts";
 import { paginateItems } from "../../ux-next/formatters.ts";
 import {
-  projectFigmentOpacityByObserver,
   projectFigmentOpacityByUser,
+  registerPrivateFigmentPlaceable,
   syncCanvasFigmentOpacities,
 } from "../../ux-next/canvas/foundry-figment-bridge.mjs";
 
@@ -2512,6 +2515,8 @@ export class AltDisbeliefTrackerAppPF extends HandlebarsApplicationMixin(Applica
     actions: {
       setBeliefState: AltDisbeliefTrackerAppPF.#onSetBeliefState,
       rollObserverDisbelief: AltDisbeliefTrackerAppPF.#onRollObserverDisbelief,
+      rollInformedDisbelief: AltDisbeliefTrackerAppPF.#onRollInformedDisbelief,
+      applyIncontrovertibleProof: AltDisbeliefTrackerAppPF.#onApplyIncontrovertibleProof,
       rollBatchDisbelief: AltDisbeliefTrackerAppPF.#onRollBatchDisbelief,
       switchDisbeliefTab: AltDisbeliefTrackerAppPF.#onSwitchTab,
       setDisbeliefPage: AltDisbeliefTrackerAppPF.#onSetPage,
@@ -2584,19 +2589,19 @@ export class AltDisbeliefTrackerAppPF extends HandlebarsApplicationMixin(Applica
         await this.#persistState(this.#managerState);
       }
 
-      // Sync ONLY privacy-safe per-user / per-observer opacity projections onto the placed Tile/Token document
-      // Use Foundry `==` force-replace so reverting an observer back to Believes deletes stale 0.3 keys!
+      // Register marker privately for GM HUD without leaking `isFigmentMarker`, `figmentMarkerId`,
+      // or other players' `figmentOpacityByObserver` onto public Tile/Token document flags!
+      // Sync ONLY a neutral per-user alpha map (`viewerAlpha`) via Foundry `==` force-replace.
       const marker = this.#managerState?.markers?.[this.#markerId];
-      if (marker && this.#placeableDoc && typeof this.#placeableDoc.update === "function") {
-        const users = Array.from(globalThis.game?.users ?? []);
-        const opacityByUser = projectFigmentOpacityByUser(marker, users);
-        const opacityByObserver = projectFigmentOpacityByObserver(marker, users);
-        await this.#placeableDoc.update({
-          "flags.pf1-next.isFigmentMarker": true,
-          "flags.pf1-next.figmentMarkerId": marker.id,
-          "flags.pf1-next.==figmentOpacityByUser": opacityByUser,
-          "flags.pf1-next.==figmentOpacityByObserver": opacityByObserver,
-        });
+      if (marker && this.#placeableDoc) {
+        registerPrivateFigmentPlaceable(this.#placeableDoc, marker.id);
+        if (typeof this.#placeableDoc.update === "function") {
+          const users = Array.from(globalThis.game?.users ?? []);
+          const opacityByUser = projectFigmentOpacityByUser(marker, users);
+          await this.#placeableDoc.update({
+            "flags.pf1-next.==viewerAlpha": opacityByUser,
+          });
+        }
       }
       syncCanvasFigmentOpacities();
 
@@ -2613,6 +2618,7 @@ export class AltDisbeliefTrackerAppPF extends HandlebarsApplicationMixin(Applica
     const observerId = target?.dataset?.observerId;
     const beliefState = target?.dataset?.beliefState;
     if (!observerId || !beliefState) return;
+    if (!ILLUSION_BELIEF_STATES.includes(beliefState)) return;
     await this.#commitAction({
       type: "setBeliefState",
       observerId,
@@ -2627,6 +2633,25 @@ export class AltDisbeliefTrackerAppPF extends HandlebarsApplicationMixin(Applica
       type: "rollObserverDisbelief",
       observerId,
       ...(this.#rng === undefined ? {} : { rng: this.#rng }),
+    });
+  }
+
+  static async #onRollInformedDisbelief(_event, target) {
+    const observerId = target?.dataset?.observerId;
+    if (!observerId) return;
+    await this.#commitAction({
+      type: "rollInformedDisbelief",
+      observerId,
+      ...(this.#rng === undefined ? {} : { rng: this.#rng }),
+    });
+  }
+
+  static async #onApplyIncontrovertibleProof(_event, target) {
+    const observerId = target?.dataset?.observerId;
+    if (!observerId) return;
+    await this.#commitAction({
+      type: "applyIncontrovertibleProof",
+      observerId,
     });
   }
 

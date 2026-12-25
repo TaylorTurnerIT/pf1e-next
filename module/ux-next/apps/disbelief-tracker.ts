@@ -59,6 +59,8 @@ export const DISBELIEF_TRACKER_APP_CONFIG = Object.freeze({
   actions: Object.freeze({
     setBeliefState: "setBeliefState",
     rollObserverDisbelief: "rollObserverDisbelief",
+    rollInformedDisbelief: "rollInformedDisbelief",
+    applyIncontrovertibleProof: "applyIncontrovertibleProof",
     rollBatchDisbelief: "rollBatchDisbelief",
     closeDisbeliefTracker: "closeDisbeliefTracker",
   }),
@@ -298,13 +300,14 @@ export function prepareDisbeliefTrackerContext(
     });
   });
 
+  // CRB p. 173: Zero free disbelief saves — batch disbelief targets strictly "interacted" observers only!
   const batchTargetIds =
     selectedSet.size > 0
       ? observerRecords
-        .filter((obs) => selectedSet.has(obs.observerId))
+        .filter((obs) => selectedSet.has(obs.observerId) && obs.beliefState === "interacted")
         .map((obs) => obs.observerId)
       : observerRecords
-        .filter((obs) => obs.beliefState !== "disbelieved")
+        .filter((obs) => obs.beliefState === "interacted")
         .map((obs) => obs.observerId);
 
   const metaDetails: string[] = [];
@@ -522,8 +525,20 @@ export type DisbeliefTrackerAction =
   | {
     readonly type: "rollObserverDisbelief";
     readonly observerId: string;
+    readonly informedByDisbeliever?: boolean;
+    readonly proofProvided?: boolean;
     readonly preRolled?: number;
     readonly rng?: SpellRngInput;
+  }
+  | {
+    readonly type: "rollInformedDisbelief";
+    readonly observerId: string;
+    readonly preRolled?: number;
+    readonly rng?: SpellRngInput;
+  }
+  | {
+    readonly type: "applyIncontrovertibleProof";
+    readonly observerId: string;
   }
   | {
     readonly type: "rollBatchDisbelief";
@@ -572,6 +587,9 @@ export function dispatchDisbeliefTrackerAction(
 
   switch (action.type) {
     case "setBeliefState": {
+      if (!(ILLUSION_BELIEF_STATES as readonly string[]).includes(action.beliefState)) {
+        return { managerState, uiState, authorized: true };
+      }
       const nextManager = setObserverBeliefState(
         managerState,
         uiState.markerId,
@@ -586,17 +604,49 @@ export function dispatchDisbeliefTrackerAction(
         uiState.markerId,
         action.observerId,
         {
+          informedByDisbeliever: action.informedByDisbeliever,
+          proofProvided: action.proofProvided,
           preRolled: action.preRolled,
           rng: action.rng,
         },
       );
       return { managerState: res.state, uiState, authorized: true };
     }
+    case "rollInformedDisbelief": {
+      const res = resolveObserverDisbelief(
+        managerState,
+        uiState.markerId,
+        action.observerId,
+        {
+          informedByDisbeliever: true,
+          preRolled: action.preRolled,
+          rng: action.rng,
+        },
+      );
+      return { managerState: res.state, uiState, authorized: true };
+    }
+    case "applyIncontrovertibleProof": {
+      const res = resolveObserverDisbelief(
+        managerState,
+        uiState.markerId,
+        action.observerId,
+        { proofProvided: true },
+      );
+      return { managerState: res.state, uiState, authorized: true };
+    }
     case "rollBatchDisbelief": {
+      // CRB p. 173: Batch disbelief strictly targets "interacted" observers only.
+      const marker = managerState.markers[uiState.markerId];
+      const eligibleIds = marker
+        ? action.observerIds.filter((id) => marker.observers[id]?.beliefState === "interacted")
+        : [];
+      if (eligibleIds.length === 0) {
+        return { managerState, uiState, authorized: true };
+      }
       const res = batchResolveObserverDisbelief(
         managerState,
         uiState.markerId,
-        action.observerIds,
+        eligibleIds,
         { rng: action.rng },
       );
       return { managerState: res.state, uiState, authorized: true };

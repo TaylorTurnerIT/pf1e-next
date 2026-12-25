@@ -296,10 +296,34 @@ export function extractSubsystemsHubActorSnapshot(actor, runtime = globalThis) {
     }
   }
   for (const eff of iterateCollection(actor?.effects)) {
-    if (eff && eff.disabled !== true && eff.name) {
-      activeConditions.push(String(eff.name));
+    if (!eff || eff.disabled === true) continue;
+    const effFlags = readFlag(eff, SUBSYSTEMS_HUB_FLAG_SCOPE, "emotion")
+      ?? eff.flags?.[SUBSYSTEMS_HUB_FLAG_SCOPE]
+      ?? null;
+    const rawName = String(eff.name ?? "").trim();
+    const isHarmless = effFlags?.harmless === true || eff.system?.harmless === true || /\bharmless\b/i.test(rawName);
+    if (isHarmless) continue;
+    const rawDescriptors = effFlags?.descriptors ?? eff.system?.descriptors ?? [];
+    const descriptors = Array.isArray(rawDescriptors)
+      ? rawDescriptors.map((d) => String(d).trim().toLowerCase()).filter(Boolean)
+      : [];
+    const statuses = iterateCollection(eff.statuses).map((s) => String(s).trim().toLowerCase()).filter(Boolean);
+    for (const st of statuses) {
+      if (!activeConditions.includes(st)) activeConditions.push(st);
+    }
+    if (descriptors.length > 0 && rawName) {
+      activeConditions.push({ name: rawName, descriptors, harmless: false });
+    }
+    else if (rawName && /\b(shaken|frightened|panicked|cowering|fear|crushing\s+despair)\b/i.test(rawName)) {
+      activeConditions.push(rawName);
     }
   }
+
+  const ciRaw = iterateCollection(sys.traits?.ci?.total ?? sys.traits?.ci?.value ?? []);
+  const immuneNonlethal = Boolean(
+    readFlag(actor, SUBSYSTEMS_HUB_FLAG_SCOPE, "immuneNonlethal")
+    || ciRaw.some((v) => /nonlethal/i.test(String(v))),
+  );
 
   const linkedActors = [];
   const viewerIsGm = isCurrentUserGm(runtime);
@@ -345,6 +369,7 @@ export function extractSubsystemsHubActorSnapshot(actor, runtime = globalThis) {
     feats,
     items: itemEntries,
     activeConditions,
+    immuneNonlethal,
     wearsPhysicalArmor,
     armorAcBonus,
     mythicPath: mythicData?.path ?? null,
@@ -562,6 +587,7 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
       kineticistAcceptBurn: AltSubsystemsHubAppPF.#onAction,
       kineticistResetBurn: AltSubsystemsHubAppPF.#onAction,
       psychicSpendPhrenic: AltSubsystemsHubAppPF.#onAction,
+      psychicRestPhrenic: AltSubsystemsHubAppPF.#onAction,
       occultistAdjustFocus: AltSubsystemsHubAppPF.#onAction,
       mesmeristTriggerStare: AltSubsystemsHubAppPF.#onAction,
       mediumAdjustInfluence: AltSubsystemsHubAppPF.#onAction,
@@ -726,6 +752,14 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
         if (rawMeta !== undefined) patch.rawMetakinesisBurn = rawMeta;
         const isComp = parseOptionalBool(ds.isComposite);
         if (isComp !== undefined) patch.isComposite = isComp;
+        const bothHandsFree = parseOptionalBool(ds.bothHandsFree);
+        if (bothHandsFree !== undefined) patch.bothHandsFree = bothHandsFree;
+        const usedMoveAction = parseOptionalBool(ds.usedMoveAction);
+        if (usedMoveAction !== undefined) patch.usedMoveAction = usedMoveAction;
+        const internalBufferSpent = parseOptionalInt(ds.internalBufferSpent);
+        if (internalBufferSpent !== undefined) patch.internalBufferSpent = internalBufferSpent;
+        const apply = parseOptionalBool(ds.apply);
+        if (apply !== undefined) patch.apply = apply;
         return { type: "kineticistAcceptBurn", ...patch };
       }
       case "kineticistResetBurn":
@@ -738,8 +772,12 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
         if (centered !== undefined) patch.centered = centered;
         const logical = parseOptionalBool(ds.hasLogicalSpell);
         if (logical !== undefined) patch.hasLogicalSpell = logical;
+        const intuitive = parseOptionalBool(ds.hasIntuitiveSpell);
+        if (intuitive !== undefined) patch.hasIntuitiveSpell = intuitive;
         return { type: "psychicSpendPhrenic", ...patch };
       }
+      case "psychicRestPhrenic":
+        return { type: "psychicRestPhrenic" };
       case "occultistAdjustFocus": {
         const patch = { school: String(ds.school ?? "") };
         const delta = parseOptionalInt(ds.delta);
@@ -755,6 +793,8 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
         }
         const resetRound = parseOptionalBool(ds.resetRound);
         if (resetRound !== undefined) patch.resetRound = resetRound;
+        const apply = parseOptionalBool(ds.apply);
+        if (apply !== undefined) patch.apply = apply;
         return { type: "mesmeristTriggerStare", ...patch };
       }
       case "mediumAdjustInfluence": {
@@ -764,6 +804,8 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
         if (delta !== undefined) patch.delta = delta;
         const reset = parseOptionalBool(ds.reset);
         if (reset !== undefined) patch.reset = reset;
+        const afterTabooBanishment = parseOptionalBool(ds.afterTabooBanishment);
+        if (afterTabooBanishment !== undefined) patch.afterTabooBanishment = afterTabooBanishment;
         return { type: "mediumAdjustInfluence", ...patch };
       }
       case "mythicSpendPower": {
@@ -933,6 +975,23 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
       companionSelect.addEventListener("change", (ev) => {
         const uuid = String(ev?.target?.value ?? "") || null;
         this.dispatchAction({ type: "updateCompanionConfig", linkedCompanionUuid: uuid });
+      }, { signal });
+    }
+
+    const gatherSelect = this.element?.querySelector?.('[data-role="kineticist-gather-mode"]');
+    if (gatherSelect && typeof gatherSelect.addEventListener === "function") {
+      gatherSelect.addEventListener("change", (ev) => {
+        const gatherMode = String(ev?.target?.value ?? "none");
+        this.dispatchAction({ type: "kineticistAcceptBurn", gatherMode, apply: false });
+      }, { signal });
+    }
+
+    const stareSourceSelect = this.element?.querySelector?.('[data-role="mesmerist-trigger-source"]');
+    if (stareSourceSelect && typeof stareSourceSelect.addEventListener === "function") {
+      stareSourceSelect.addEventListener("change", (ev) => {
+        const val = String(ev?.target?.value ?? "mesmerist");
+        const triggerSource = val === "ally" ? "ally" : "mesmerist";
+        this.dispatchAction({ type: "mesmeristTriggerStare", triggerSource, apply: false });
       }, { signal });
     }
 

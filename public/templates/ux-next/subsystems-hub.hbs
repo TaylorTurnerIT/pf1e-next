@@ -185,18 +185,29 @@
               <div><dt>Current Burn</dt><dd>{{kineticistCurrentBurn}} / {{kineticistBlast.dailyBurnCap}}</dd></div>
               <div><dt>Max Burn / Round</dt><dd>{{kineticistBlast.maxBurnPerRound}}</dd></div>
               <div><dt>Supercharge (L11+)</dt><dd>{{#if kineticistBlast.superchargeActive}}Active{{else}}Inactive{{/if}}</dd></div>
+              <div><dt>Overflow Fortification</dt><dd>{{kineticistBlast.overflowFortificationChancePct}}%</dd></div>
               <div><dt>Nonlethal Damage</dt><dd>{{kineticistBlast.nonlethalDamage}}</dd></div>
               <div><dt>Status</dt><dd>{{#if kineticistBlast.isUnconscious}}KO Blocked{{else}}{{#if kineticistBlast.isStaggered}}Staggered{{else}}Ready{{/if}}{{/if}}</dd></div>
             </dl>
+            <label class="pf1-subsystems-field">
+              <span>Gather Power Mode</span>
+              <span class="pf1n-select-wrap">
+                <select data-role="kineticist-gather-mode" aria-label="Kineticist Gather Power Mode">
+                  {{#each gatherModeOptions}}
+                    <option value="{{value}}" {{#if isSelected}}selected{{/if}}>{{label}}</option>
+                  {{/each}}
+                </select>
+              </span>
+            </label>
             <div class="pf1n-action-row pf1-subsystems-actions">
               <button
                 type="button"
                 class="pf1n-btn pf1-subsystems-btn"
                 data-action="kineticistAcceptBurn"
-                data-gather-mode="move"
+                data-gather-mode="{{kineticistGatherMode}}"
                 {{#unless canAcceptBurn}}disabled data-tooltip="{{acceptBurnDisabledReason}}"{{/unless}}
               >
-                Accept Burn (Move Gather)
+                Accept Burn
               </button>
               <button
                 type="button"
@@ -215,6 +226,7 @@
               <div><dt>Thought DC Penalty</dt><dd>+{{psychicCast.thoughtDcPenalty}}</dd></div>
               <div><dt>Concentration DC</dt><dd>{{psychicCast.concentrationDc}}</dd></div>
               <div><dt>Phrenic Remaining</dt><dd>{{psychicCast.phrenicRemainingAfter}} / {{psychicCast.maxPhrenicPool}}</dd></div>
+              <div><dt>Logical / Intuitive</dt><dd>{{#if psychicHasLogicalSpell}}Logical{{else}}Emotion{{/if}} / {{#if psychicHasIntuitiveSpell}}Intuitive{{else}}Thought{{/if}}</dd></div>
               <div><dt>Status</dt><dd>{{#if psychicCast.canCast}}Can Cast{{else}}Blocked{{/if}}</dd></div>
             </dl>
             <div class="pf1n-action-row pf1-subsystems-actions">
@@ -227,6 +239,32 @@
               >
                 Spend 1 Phrenic
               </button>
+              <button
+                type="button"
+                class="pf1n-btn pf1-subsystems-btn"
+                data-action="psychicRestPhrenic"
+                {{#unless canRestPhrenic}}disabled data-tooltip="{{restPhrenicDisabledReason}}"{{/unless}}
+              >
+                Rest Phrenic
+              </button>
+              <button
+                type="button"
+                class="pf1n-btn pf1-subsystems-btn"
+                data-action="psychicSpendPhrenic"
+                data-points="0"
+                data-has-logical-spell="{{#if psychicHasLogicalSpell}}false{{else}}true{{/if}}"
+              >
+                {{#if psychicHasLogicalSpell}}Disable Logical{{else}}Logical Spell{{/if}}
+              </button>
+              <button
+                type="button"
+                class="pf1n-btn pf1-subsystems-btn"
+                data-action="psychicSpendPhrenic"
+                data-points="0"
+                data-has-intuitive-spell="{{#if psychicHasIntuitiveSpell}}false{{else}}true{{/if}}"
+              >
+                {{#if psychicHasIntuitiveSpell}}Disable Intuitive{{else}}Intuitive Spell{{/if}}
+              </button>
             </div>
           </article>
 
@@ -235,18 +273,37 @@
             <dl class="pf1n-kv pf1-subsystems-kv">
               <div><dt>Hypnotic Will Penalty</dt><dd>{{mesmeristStare.willSavePenalty}}</dd></div>
               <div><dt>Painful Stare</dt><dd>{{#if mesmeristAlreadyTriggeredThisRound}}Used This Round{{else}}Ready (+{{mesmeristStare.flatBonusDamage}}){{/if}}</dd></div>
-              <div><dt>Medium Spirit</dt><dd>{{mediumSpiritLabel}} ({{mediumResult.influenceAfter}}/6)</dd></div>
+              <div><dt>Medium Spirit</dt><dd>{{mediumSpiritLabel}} ({{mediumResult.influenceAfter}}/5)</dd></div>
               <div><dt>Spirit Penalty / Lock</dt><dd>{{mediumResult.spiritPenalty}}{{#if mediumResult.npcTakeoverLocked}} (NPC Takeover){{/if}}</dd></div>
             </dl>
+            <label class="pf1-subsystems-field">
+              <span>Painful Stare Trigger</span>
+              <span class="pf1n-select-wrap">
+                <select data-role="mesmerist-trigger-source" aria-label="Painful Stare Trigger Source">
+                  {{#each mesmeristTriggerOptions}}
+                    <option value="{{value}}" {{#if isSelected}}selected{{/if}}>{{label}}</option>
+                  {{/each}}
+                </select>
+              </span>
+            </label>
             <div class="pf1n-action-row pf1-subsystems-actions">
               <button
                 type="button"
                 class="pf1n-btn pf1-subsystems-btn"
                 data-action="mesmeristTriggerStare"
-                data-trigger-source="mesmerist"
+                data-trigger-source="{{mesmeristTriggerSource}}"
                 {{#unless canTriggerStare}}disabled data-tooltip="{{triggerStareDisabledReason}}"{{/unless}}
               >
                 Trigger Painful Stare
+              </button>
+              <button
+                type="button"
+                class="pf1n-btn pf1-subsystems-btn"
+                data-action="mesmeristTriggerStare"
+                data-reset-round="true"
+                {{#unless canResetStareRound}}disabled data-tooltip="{{resetStareRoundDisabledReason}}"{{/unless}}
+              >
+                Reset Round
               </button>
               <button
                 type="button"

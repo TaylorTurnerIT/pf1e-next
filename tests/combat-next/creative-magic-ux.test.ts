@@ -113,15 +113,24 @@ describe("P2-4: Tier-C Creative Magic & Illusion State Machine", () => {
       expect(placed.marker.baseDurationRounds).toBe(item.baseDurationRounds);
       expect(placed.marker.actionCost).toBe("standard");
     }
-    // Programmed Image stays permanent while awaiting trigger, then counts down once triggered
-    const prog = placeFigmentMarker(createFigmentManagerState(), {
-      id: "prog-1",
+    // Programmed Image stays permanent while awaiting trigger, rejects Fleeting Spell (UI p. 150),
+    // and counts down 1 round/level once triggered!
+    const fleetingProg = placeFigmentMarker(createFigmentManagerState(), {
+      id: "prog-fleeting",
       spellKey: "programmed_image",
       caster: createGnomeIllusionist({ casterLevel: 2, feats: ["Fleeting Spell"], classFeatures: [] }),
       isFleeting: true,
     });
+    expect(fleetingProg.blocked).toBe(true);
+    expect(fleetingProg.blockedReason).toContain("fleeting_spell_ineligible_permanent");
+
+    const prog = placeFigmentMarker(createFigmentManagerState(), {
+      id: "prog-1",
+      spellKey: "programmed_image",
+      caster: createGnomeIllusionist({ casterLevel: 1, feats: [], classFeatures: [] }),
+    });
     expect(prog.marker.awaitingTrigger).toBe(true);
-    expect(prog.marker.effectiveDurationRounds).toBe(1); // 50% of CL 2
+    expect(prog.marker.effectiveDurationRounds).toBe(1);
     const stillArmed = advanceCreativeMagicRound(prog.state);
     expect(stillArmed.state.markers["prog-1"]?.status).toBe("active");
     expect(stillArmed.state.markers["prog-1"]?.remainingDurationRounds).toBe(1);
@@ -161,7 +170,9 @@ describe("P2-4: Tier-C Creative Magic & Illusion State Machine", () => {
     // Major Image base 3 + Extended Illusions 4 = 7 linger rounds
     expect(placedMajor.marker.lingerRounds).toBe(7);
 
-    // 3. Maintain Swift on Silent Image works cleanly
+    // 3. Duplicate maintain in the same round is rejected; advancing to Round 2 resets maintainedThisRound -> Maintain Swift succeeds!
+    expect(manager.maintain("marker-silent-1").maintained).toBe(false);
+    manager.advanceRound();
     const maint = manager.maintain("marker-silent-1");
     expect(maint.maintained).toBe(true);
     expect(maint.actionCost).toBe("swift");
@@ -212,7 +223,7 @@ describe("P2-4: Tier-C Creative Magic & Illusion State Machine", () => {
     expect(finalAdv.removedEffectIds).toContain("effect-silent-aura");
     expect(finalAdv.state.markers["marker-silent-1"]?.status).toBe("expired");
 
-    // 8. Extended Illusions fallback (+2) when wizardLevel is omitted
+    // 8. Extended Illusions fallback (+1 minimum per CRB p. 81) when wizardLevel is omitted
     const noWizLevelCaster = createGnomeIllusionist({
       wizardLevel: undefined,
       hasExtendedIllusions: true,
@@ -221,8 +232,8 @@ describe("P2-4: Tier-C Creative Magic & Illusion State Machine", () => {
       spellKey: "silent_image",
       caster: noWizLevelCaster,
     });
-    expect(fallbackPlaced.marker.extendedIllusionsBonusRounds).toBe(2);
-    expect(fallbackPlaced.marker.lingerRounds).toBe(2);
+    expect(fallbackPlaced.marker.extendedIllusionsBonusRounds).toBe(1);
+    expect(fallbackPlaced.marker.lingerRounds).toBe(1);
   });
 
   it("enforces Fleeting Spell 50% duration, Swift dismiss without linger, and atomic linked-effect removal", () => {
@@ -288,7 +299,7 @@ describe("P2-4: Tier-C Creative Magic & Illusion State Machine", () => {
     expect(normalDismiss.marker?.status).toBe("dismissed");
   });
 
-  it("resolves Shadow Gambit snap attacks (1d6 x SL, 0 damage on disbelief, atomic consumption, feat/figment gates)", () => {
+  it("resolves Shadow Gambit snap attacks (1d6 x SL, half damage on disbelief, 7 damage types, touch/Fort/Ref delivery, atomic consumption)", () => {
     const gnome = createGnomeIllusionist({ casterLevel: 10, castingAbilityMod: 6 });
     const otherCaster = createGnomeIllusionist({ id: "actor-other", feats: [] });
     let state = createFigmentManagerState();
@@ -323,21 +334,23 @@ describe("P2-4: Tier-C Creative Magic & Illusion State Machine", () => {
     expect(blockedGlamer.ok).toBe(false);
     expect(blockedGlamer.figmentConsumed).toBe(false);
 
-    // Case A: Target FAILS Will disbelief (d20(8) + 2 = 10 < DC 19) -> takes 3d6 acid (4+5+6=15) minus ER 5 = 10 HP!
+    // Case A: Target FAILS Will disbelief (d20(8)+2=10 < 19) AND fails Ref save (d20(4)+2=6 < 19) -> 3d6 acid (15) - ER 5 = 10 HP!
     const hitSnap = resolveShadowGambit(state, {
       markerId: "fig-major-1",
       caster: gnome,
       energyType: "acid",
+      delivery: "ref-half",
       target: {
         id: "orc-1",
         name: "Orc Brute",
         willSaveBonus: 2,
+        refSaveBonus: 2,
         defenses: {
           energyResistance: [{ energyType: "acid", value: 5, sourceLabel: "Resist Acid 5" }],
         },
       },
-      // 3d6 = [4, 5, 6] (raw 15), Will d20 = 8
-      rng: createSequenceRng([4, 5, 6, 8]),
+      // 3d6 = [4, 5, 6] (raw 15), Will d20 = 8, Ref d20 = 4
+      rng: createSequenceRng([4, 5, 6, 8, 4]),
     });
     expect(hitSnap.ok).toBe(true);
     expect(hitSnap.diceFormula).toBe("3d6");
@@ -359,7 +372,7 @@ describe("P2-4: Tier-C Creative Magic & Illusion State Machine", () => {
     });
     expect(doubleSnap.ok).toBe(false);
 
-    // Case B: Target PASSES Will disbelief (d20(15) + 6 = 21 >= DC 19) -> 0 damage per RAW, figment STILL consumed!
+    // Case B: Target PASSES Will disbelief (d20(15)+6=21 >= 19) & fails Fort save (d20(3)+4=7 < 19) -> HALF damage (floor(18/2) = 9, NOT 0)!
     const fig2 = placeFigmentMarker(hitSnap.state, {
       id: "fig-major-2",
       spellKey: "major_image",
@@ -368,18 +381,20 @@ describe("P2-4: Tier-C Creative Magic & Illusion State Machine", () => {
     const disbelievedSnap = resolveShadowGambit(fig2.state, {
       markerId: "fig-major-2",
       caster: gnome,
-      energyType: "electricity",
-      target: { id: "cleric-1", name: "Enemy Cleric", willSaveBonus: 6 },
-      rng: createSequenceRng([6, 6, 6, 15]),
+      damageType: "bludgeoning",
+      delivery: "fort-half",
+      target: { id: "cleric-1", name: "Enemy Cleric", willSaveBonus: 6, fortSaveBonus: 4 },
+      rng: createSequenceRng([6, 6, 6, 15, 3]),
     });
     expect(disbelievedSnap.ok).toBe(true);
     expect(disbelievedSnap.rawDamage).toBe(18);
     expect(disbelievedSnap.disbelieved).toBe(true);
-    expect(disbelievedSnap.finalHpDamage).toBe(0);
+    expect(disbelievedSnap.damageAfterDisbelief).toBe(9);
+    expect(disbelievedSnap.finalHpDamage).toBe(9);
     expect(disbelievedSnap.figmentConsumed).toBe(true);
     expect(disbelievedSnap.state.markers["fig-major-2"]?.status).toBe("consumed-shadow-gambit");
 
-    // Case C: Target who ALREADY disbelieved the figment automatically takes 0 damage without rolling a new save
+    // Case C: Target who ALREADY disbelieved takes HALF damage (5) on melee touch hit without rolling a new Will save!
     const fig3 = placeFigmentMarker(disbelievedSnap.state, {
       id: "fig-minor-3",
       spellKey: "minor_image",
@@ -397,13 +412,16 @@ describe("P2-4: Tier-C Creative Magic & Illusion State Machine", () => {
       markerId: "fig-minor-3",
       caster: gnome,
       energyType: "cold",
-      target: { id: "monk-1", name: "Disbelieving Monk", willSaveBonus: 12 },
-      rng: createSequenceRng([5, 5]), // only 2d6 consumed, NO d20 Will save needed
+      delivery: "melee-touch",
+      meleeTouchAttackBonus: 6,
+      target: { id: "monk-1", name: "Disbelieving Monk", willSaveBonus: 12, touchAc: 15 },
+      rng: createSequenceRng([5, 5, 12]), // 2d6=10 -> disbelieved half=5, melee touch 12+6=18 >= 15 hit!
     });
     expect(alreadyDisbelievedSnap.ok).toBe(true);
     expect(alreadyDisbelievedSnap.alreadyDisbelieved).toBe(true);
     expect(alreadyDisbelievedSnap.willSave).toBeNull();
-    expect(alreadyDisbelievedSnap.finalHpDamage).toBe(0);
+    expect(alreadyDisbelievedSnap.touchAttack?.hit).toBe(true);
+    expect(alreadyDisbelievedSnap.finalHpDamage).toBe(5);
     expect(alreadyDisbelievedSnap.figmentConsumed).toBe(true);
   });
 
@@ -661,21 +679,27 @@ describe("P2-4: Tier-C Creative Magic & Illusion State Machine", () => {
     expect(piercedLate.opacity).toBe(0.3);
   });
 
-  it("rolls Conceal Spell / Cunning Caster Bluff + Sleight of Hand secretly and NEVER leaks caster rolls to non-GM", () => {
-    // Sequence:
-    // Caster Bluff: d20(12) + 14 = 26
-    // Caster Sleight of Hand: d20(10) + 12 = 22
-    // Guard 1 (untrained Spellcraft): Per d20(8) + 9 = 17 (< 22), SM d20(9) + 7 = 16 (< 26) -> Undetected
-    // Wizard 2 (trained Spellcraft): Per d20(15) + 10 = 25 (>= 22!), SM d20(5) + 8 = 13 (< 26), SC d20(12) + 14 = 26 (>= 26 & >= 15+3=18) -> Detected & Identified!
+  it("resolves Conceal Spell (static DCs, casting-time slowdown, best-skill + SL) and Cunning Caster (Bluff vs Perception) secretly without leaking to non-GM", () => {
+    // Conceal Spell (UI p. 80):
+    // Static main DC = 15 + max(bluffRanks=10, disguiseRanks=8) + chaMod(4) = 29
+    // Static somatic DC = 15 + sleightOfHandRanks(8) + dexMod(4) = 27
+    // Guard 1 (best=Per 9, +SL 3): d20(8) + 9 + 3 = 20 (< 27, < 29) -> Undetected
+    // Court Archmage (best=SC 14, +SL 3): d20(15) + 14 + 3 = 32 (>= 29 & >= 27, SC 29 >= 18) -> Detected & Identified!
     const conceal = resolveConcealSpellCheck({
       variant: "conceal-spell",
       spellName: "Major Image",
       spellLevel: 3,
+      baseCastingTime: "standard",
       caster: {
         id: "actor-gnome",
         name: "Fimble",
         bluffBonus: 14,
         sleightOfHandBonus: 12,
+        bluffRanks: 10,
+        disguiseRanks: 8,
+        chaMod: 4,
+        sleightOfHandRanks: 8,
+        dexMod: 4,
       },
       observers: [
         {
@@ -693,13 +717,17 @@ describe("P2-4: Tier-C Creative Magic & Illusion State Machine", () => {
           spellcraftBonus: 14,
         },
       ],
-      rng: createSequenceRng([12, 10, 8, 9, 15, 5, 12]),
+      rng: createSequenceRng([8, 15]), // 1 roll per observer (zero caster d20 rolls!)
     });
 
     expect(conceal.gmOnly).toBe(true);
     expect(conceal.whisperToGmOnly).toBe(true);
-    expect(conceal.secretCasterRolls.bluff.total).toBe(26);
-    expect(conceal.secretCasterRolls.sleightOfHand.total).toBe(22);
+    expect(conceal.effectiveCastingTime).toBe("full-round");
+    expect(conceal.castingTimeSlowed).toBe(true);
+    expect(conceal.concealStaticDc).toBe(29);
+    expect(conceal.somaticStaticDc).toBe(27);
+    expect(conceal.secretCasterRolls.bluff.total).toBe(29);
+    expect(conceal.secretCasterRolls.sleightOfHand?.total).toBe(27);
     expect(conceal.anyObserverDetected).toBe(true);
 
     const guard = conceal.observers[0]!;
@@ -707,9 +735,9 @@ describe("P2-4: Tier-C Creative Magic & Illusion State Machine", () => {
     expect(guard.spellcraft).toBeNull();
 
     const archmage = conceal.observers[1]!;
-    expect(archmage.perception?.beatSleightOfHand).toBe(true);
-    expect(archmage.senseMotive?.beatBluff).toBe(false);
-    expect(archmage.spellcraft?.beatConcealment).toBe(true);
+    expect(archmage.bestCheck?.skill).toBe("spellcraft");
+    expect(archmage.bestCheck?.spellLevelBonus).toBe(3);
+    expect(archmage.bestCheck?.total).toBe(32);
     expect(archmage.spellcraft?.identifiedSpell).toBe(true);
     expect(archmage.detectedCasting).toBe(true);
     expect(archmage.identifiedSpell).toBe(true);
@@ -717,8 +745,8 @@ describe("P2-4: Tier-C Creative Magic & Illusion State Machine", () => {
     // GM payload sees full secret rolls and observer details
     const gmPayload = buildConcealSpellCardPayload(conceal, { viewer: "gm" });
     expect(gmPayload.visible).toBe(true);
-    expect(gmPayload.casterRolls?.bluff.total).toBe(26);
-    expect(gmPayload.casterRolls?.sleightOfHand.total).toBe(22);
+    expect(gmPayload.casterRolls?.bluff.total).toBe(29);
+    expect(gmPayload.casterRolls?.sleightOfHand?.total).toBe(27);
     expect(gmPayload.observers).toHaveLength(2);
 
     // Non-GM / player payload NEVER leaks secret caster rolls, spell identity, or NPC opposed rolls!
@@ -730,36 +758,35 @@ describe("P2-4: Tier-C Creative Magic & Illusion State Machine", () => {
     expect(playerPayload.observers).toEqual([]);
     expect(playerPayload.anyObserverDetected).toBeNull();
     const serializedPlayer = JSON.stringify(playerPayload);
-    expect(serializedPlayer).not.toContain("26");
-    expect(serializedPlayer).not.toContain("22");
+    expect(serializedPlayer).not.toContain("29");
+    expect(serializedPlayer).not.toContain("27");
     expect(serializedPlayer).not.toContain("Major Image");
     expect(serializedPlayer).not.toContain("Court Archmage");
 
-    // Cunning Caster variant with component penalty & pending 1-click observer buttons
+    // Cunning Caster variant: Bluff (-4 component penalty) opposed strictly by Perception (no Sleight/Sense Motive/Spellcraft!)
     const cunning = resolveConcealSpellCheck({
       variant: "cunning-caster",
       spellName: "Suggestion",
       spellLevel: 3,
+      baseCastingTime: "standard",
       caster: {
         id: "actor-bard",
         name: "Lem",
         bluffBonus: 18,
-        sleightOfHandBonus: 10,
         cunningCasterPenalty: -4,
       },
       observers: [
         { observerId: "npc-noble", name: "Lord", perceptionBonus: 6, senseMotiveBonus: 10, spellcraftBonus: 8 },
       ],
       rollObserversImmediately: false,
-      preRolledCaster: { bluff: 10, sleightOfHand: 11 },
+      preRolledCaster: { bluff: 10 },
     });
+    expect(cunning.castingTimeSlowed).toBe(false);
     expect(cunning.secretCasterRolls.bluff.total).toBe(24); // 10 + 18 - 4
-    expect(cunning.secretCasterRolls.sleightOfHand.total).toBe(21);
+    expect(cunning.secretCasterRolls.sleightOfHand).toBeNull();
     expect(cunning.observers[0]?.rolled).toBe(false);
     expect(cunning.observers[0]?.pendingCheckButtons.map((b) => b.skill)).toEqual([
       "perception",
-      "sense-motive",
-      "spellcraft",
     ]);
   });
 
@@ -857,12 +884,13 @@ describe("P2-4: GM-Only Disbelief Tracker, Zero-Clutter Caster HUD, Template & C
     const placed = placeFigmentMarker(createFigmentManagerState(), {
       id: "marker-1",
       spellKey: "major_image",
+      targetKind: "creature",
       caster: gnome,
       isFleeting: true,
       mindBlankProtected: true,
       observers: [
-        { observerId: "obs-1", name: "Bandit", ownerUserId: "user-gm", willSaveBonus: 2 },
-        { observerId: "obs-2", name: "Valeros", ownerUserId: "user-valeros", willSaveBonus: 5 },
+        { observerId: "obs-1", name: "Bandit", ownerUserId: "user-gm", willSaveBonus: 2, initialBeliefState: "interacted" },
+        { observerId: "obs-2", name: "Valeros", ownerUserId: "user-valeros", willSaveBonus: 5, initialBeliefState: "believes" },
       ],
     });
 
@@ -921,7 +949,7 @@ describe("P2-4: GM-Only Disbelief Tracker, Zero-Clutter Caster HUD, Template & C
     );
     expect(rejectedDispatch.authorized).toBe(false);
     expect(rejectedDispatch.managerState.markers["marker-1"]?.observers["obs-1"]?.beliefState).toBe(
-      "believes",
+      "interacted",
     );
 
     // GM action dispatch updates observer state and ghosts opacity cleanly
@@ -1003,7 +1031,7 @@ describe("P2-4: GM-Only Disbelief Tracker, Zero-Clutter Caster HUD, Template & C
     });
     expect(cleanHud.controls.map((c) => c.label)).toEqual(["Conceal Spell"]);
 
-    // Stopping concentration on a non-fleeting Major Image hides Maintain [Swift] while lingering, keeps Shadow Gambit
+    // Stopping concentration on a non-fleeting Major Image hides BOTH Maintain [Swift] and Shadow Gambit while lingering (Inner Sea Magic p. 15 requires ongoing control!)
     const lingerState = stopConcentration(
       placeFigmentMarker(createFigmentManagerState(), {
         id: "gnome-linger",
@@ -1018,7 +1046,6 @@ describe("P2-4: GM-Only Disbelief Tracker, Zero-Clutter Caster HUD, Template & C
       state: lingerState,
     });
     expect(lingerHud.controls.map((c) => c.label)).toEqual([
-      "Shadow Gambit",
       "Conceal Spell",
     ]);
   });

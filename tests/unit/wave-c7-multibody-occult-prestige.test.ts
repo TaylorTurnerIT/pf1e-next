@@ -649,9 +649,23 @@ describe("occult-subsystems-engine: psychic, occultist, mesmerist & medium", () 
     expect(secondTrigger.blockedReason).toBe("painful_stare_once_per_round_cap");
   });
 
-  it("locks Medium player control strictly at spirit influence >= 6", () => {
+  it("locks Medium player control strictly at spirit influence >= 5 and scales Influence Penalty to -spiritBonus (OA pp. 30-35)", () => {
     expect(normalizeMediumSpirit("Champion")).toBe("champion");
     expect(normalizeMediumSpirit("nonexistent")).toBeNull();
+
+    const inf4 = evaluateMediumSpirit({
+      mediumLevel: 8,
+      spirit: "champion",
+      currentInfluence: 3,
+      influenceDelta: 1,
+    });
+    expect(inf4.legal).toBe(true);
+    expect(inf4.influenceAfter).toBe(4);
+    expect(inf4.spiritBonus).toBe(3); // +1 L1, +2 L4, +3 L8
+    expect(inf4.spiritPenaltyActive).toBe(true);
+    expect(inf4.spiritPenalty).toBe(-3); // -spiritBonus, not hardcoded -2
+    expect(inf4.npcTakeoverLocked).toBe(false);
+    expect(inf4.playerHasControl).toBe(true);
 
     const inf5 = evaluateMediumSpirit({
       mediumLevel: 8,
@@ -659,22 +673,10 @@ describe("occult-subsystems-engine: psychic, occultist, mesmerist & medium", () 
       currentInfluence: 4,
       influenceDelta: 1,
     });
-    expect(inf5.legal).toBe(true);
     expect(inf5.influenceAfter).toBe(5);
-    expect(inf5.spiritBonus).toBe(3); // +1 L1, +2 L4, +3 L8
-    expect(inf5.spiritPenaltyActive).toBe(true);
-    expect(inf5.npcTakeoverLocked).toBe(false);
-    expect(inf5.playerHasControl).toBe(true);
-
-    const inf6 = evaluateMediumSpirit({
-      mediumLevel: 8,
-      spirit: "champion",
-      currentInfluence: 5,
-      influenceDelta: 1,
-    });
-    expect(inf6.influenceAfter).toBe(6);
-    expect(inf6.npcTakeoverLocked).toBe(true);
-    expect(inf6.playerHasControl).toBe(false);
+    expect(inf5.spiritPenalty).toBe(-3);
+    expect(inf5.npcTakeoverLocked).toBe(true);
+    expect(inf5.playerHasControl).toBe(false);
   });
 });
 

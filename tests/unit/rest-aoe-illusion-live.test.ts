@@ -1176,9 +1176,11 @@ describe("Stage 3 #10 & #12 — Smart Rest, AoE Aiming & GM Illusion Launcher", 
           markerId: "fig-sg",
           caster: casterProfile,
           energyType: "fire",
-          target: { id: "gob-1", name: "Goblin", willSaveBonus: 0 },
+          delivery: "ref-half",
+          target: { id: "gob-1", name: "Goblin", willSaveBonus: 0, refSaveBonus: 0 },
           preRolledDamageDice: [4],
           preRolledWillSave: 2,
+          preRolledDeliveryRoll: 2,
           actor: { id: "caster-1", isOwner: true },
         },
         { game: { user: { id: "p1", isGM: false } } },
@@ -1223,7 +1225,8 @@ describe("Stage 3 #10 & #12 — Smart Rest, AoE Aiming & GM Illusion Launcher", 
       expect(gmView.ok).toBe(true);
       expect(gmView.viewer).toBe("gm");
       expect(gmView.cardPayload.visible).toBe(true);
-      expect(gmView.cardPayload.casterRolls.bluff.total).toBe(24);
+      // UI p. 80 Conceal Spell static DC: 15 + 12 = 27
+      expect(gmView.cardPayload.casterRolls.bluff.total).toBe(27);
       expect(gmView.resolution.observers.length).toBe(1);
 
       const forbiddenView = buildConcealSpellState(

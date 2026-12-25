@@ -55,6 +55,7 @@ import {
   type OccultistFocusResult,
   type OccultistImplementSchool,
   type PsychicCastResult,
+  type PsychicConditionEntry,
   type PsychicDisciplineAbility,
 } from "../../rules/occult-subsystems-engine";
 import {
@@ -190,7 +191,8 @@ export interface SubsystemsHubActorSnapshot {
   readonly classes: readonly SubsystemClassEntry[];
   readonly feats: readonly string[];
   readonly items: readonly SubsystemItemEntry[];
-  readonly activeConditions?: readonly string[];
+  readonly activeConditions?: readonly PsychicConditionEntry[];
+  readonly immuneNonlethal?: boolean;
   readonly wearsPhysicalArmor?: boolean;
   readonly armorAcBonus?: number;
   readonly mythicPath?: string | null;
@@ -227,6 +229,7 @@ export interface OccultHubState {
   readonly psychicCentered: boolean;
   readonly psychicCastDefensively: boolean;
   readonly psychicHasLogicalSpell: boolean;
+  readonly psychicHasIntuitiveSpell: boolean;
   readonly occultistBonusFocus: number;
   readonly occultistAllocations: Readonly<Record<OccultistImplementSchool, number>>;
   readonly mesmeristTargetStaredAt: boolean;
@@ -234,6 +237,7 @@ export interface OccultHubState {
   readonly mesmeristAlreadyTriggeredThisRound: boolean;
   readonly mediumSpirit: MediumSpiritLegend;
   readonly mediumCurrentInfluence: number;
+  readonly mediumAfterTabooBanishment?: boolean;
 }
 
 export interface MythicTechHubState {
@@ -320,6 +324,7 @@ export type SubsystemsHubAction =
     readonly centered?: boolean;
     readonly castDefensively?: boolean;
     readonly hasLogicalSpell?: boolean;
+    readonly hasIntuitiveSpell?: boolean;
     readonly disciplineAbility?: PsychicDisciplineAbility;
   }
   | { readonly type: "psychicRestPhrenic" }
@@ -335,12 +340,14 @@ export type SubsystemsHubAction =
     readonly triggerSource?: "ally" | "mesmerist";
     readonly targetStaredAt?: boolean;
     readonly resetRound?: boolean;
+    readonly apply?: boolean;
   }
   | {
     readonly type: "mediumAdjustInfluence";
     readonly spirit?: string;
     readonly delta?: number;
     readonly reset?: boolean;
+    readonly afterTabooBanishment?: boolean;
   }
   | {
     readonly type: "mythicConfigure";
@@ -705,6 +712,7 @@ export function createSubsystemsHubState(
       psychicCentered: Boolean(saved?.occult?.psychicCentered),
       psychicCastDefensively: saved?.occult?.psychicCastDefensively ?? true,
       psychicHasLogicalSpell: Boolean(saved?.occult?.psychicHasLogicalSpell),
+      psychicHasIntuitiveSpell: Boolean(saved?.occult?.psychicHasIntuitiveSpell),
       occultistBonusFocus: Math.max(0, toFiniteInt(saved?.occult?.occultistBonusFocus ?? 0, 0)),
       occultistAllocations,
       mesmeristTargetStaredAt: saved?.occult?.mesmeristTargetStaredAt ?? true,
@@ -712,7 +720,11 @@ export function createSubsystemsHubState(
         saved?.occult?.mesmeristTriggerSource === "ally" ? "ally" : "mesmerist",
       mesmeristAlreadyTriggeredThisRound: Boolean(saved?.occult?.mesmeristAlreadyTriggeredThisRound),
       mediumSpirit: savedSpirit,
-      mediumCurrentInfluence: Math.max(0, Math.min(6, toFiniteInt(saved?.occult?.mediumCurrentInfluence ?? 0, 0))),
+      mediumCurrentInfluence: Math.max(
+        saved?.occult?.mediumAfterTabooBanishment ? 2 : 1,
+        Math.min(5, toFiniteInt(saved?.occult?.mediumCurrentInfluence ?? (saved?.occult?.mediumAfterTabooBanishment ? 2 : 1), 1)),
+      ),
+      mediumAfterTabooBanishment: Boolean(saved?.occult?.mediumAfterTabooBanishment),
     },
     mythicTech: {
       mythicPath: savedPath,
@@ -957,14 +969,35 @@ export function dispatchSubsystemsHubAction(
         bothHandsFree,
         usedMoveActionThisTurn: usedMoveAction,
         internalBufferSpent,
+        immuneNonlethal: Boolean(actor.immuneNonlethal),
       });
+
+      const applyBurn = action.apply !== false;
+      if (!applyBurn) {
+        return succeed(
+          {
+            ...state,
+            occult: {
+              ...state.occult,
+              kineticistGatherMode: gatherMode,
+              kineticistRawInfusionBurn: rawInfusionBurn,
+              kineticistRawMetakinesisBurn: rawMetakinesisBurn,
+              kineticistIsComposite: isComposite,
+              kineticistBothHandsFree: bothHandsFree,
+              kineticistUsedMoveAction: usedMoveAction,
+              kineticistInternalBufferSpent: internalBufferSpent,
+            },
+          },
+          `Gather Power set to ${gatherMode}.`,
+          blast,
+        );
+      }
 
       if (!blast.canUseBlast) {
         return fail(state, blast.blockedReason ?? "kineticist_blast_blocked");
       }
 
-      const applyBurn = action.apply !== false;
-      const nextBurn = applyBurn ? blast.totalBurnAfter : state.occult.kineticistCurrentBurn;
+      const nextBurn = blast.totalBurnAfter;
       const notice = blast.isStaggered
         ? `Burn accepted (${nextBurn}): STAGGERED (nonlethal ${blast.nonlethalDamage} = HP ${actor.currentHp}).`
         : `Burn updated to ${nextBurn} (net +${blast.netBurn}, nonlethal ${blast.nonlethalDamage}).`;
@@ -1014,6 +1047,7 @@ export function dispatchSubsystemsHubAction(
       const centered = action.centered ?? state.occult.psychicCentered;
       const castDefensively = action.castDefensively ?? state.occult.psychicCastDefensively;
       const hasLogicalSpell = action.hasLogicalSpell ?? state.occult.psychicHasLogicalSpell;
+      const hasIntuitiveSpell = action.hasIntuitiveSpell ?? state.occult.psychicHasIntuitiveSpell;
       const effPsychicLevel = levels.psychicLevel;
       const intMod = abilityMod(actor.abilities.int);
       const wisMod = abilityMod(actor.abilities.wis);
@@ -1027,6 +1061,7 @@ export function dispatchSubsystemsHubAction(
         centered,
         castDefensively,
         hasLogicalSpell,
+        hasIntuitiveSpell,
         activeConditions: actor.activeConditions ?? [],
         disciplineAbility,
         wisMod,
@@ -1051,9 +1086,12 @@ export function dispatchSubsystemsHubAction(
             psychicCentered: centered,
             psychicCastDefensively: castDefensively,
             psychicHasLogicalSpell: hasLogicalSpell,
+            psychicHasIntuitiveSpell: hasIntuitiveSpell,
           },
         },
-        `Spent ${points} Phrenic Pool point(s); ${castResult.phrenicRemainingAfter ?? 0} remaining.`,
+        points > 0
+          ? `Spent ${points} Phrenic Pool point(s); ${castResult.phrenicRemainingAfter ?? 0} remaining.`
+          : `Psychic cast options updated (Thought DC +${castResult.thoughtDcPenalty}).`,
         castResult,
       );
     }
@@ -1134,6 +1172,19 @@ export function dispatchSubsystemsHubAction(
 
       const targetStaredAt = action.targetStaredAt ?? state.occult.mesmeristTargetStaredAt;
       const triggerSource = action.triggerSource ?? state.occult.mesmeristTriggerSource;
+      if (action.apply === false) {
+        return succeed(
+          {
+            ...state,
+            occult: {
+              ...state.occult,
+              mesmeristTargetStaredAt: targetStaredAt,
+              mesmeristTriggerSource: triggerSource,
+            },
+          },
+          `Painful Stare trigger source set to ${triggerSource}.`,
+        );
+      }
       const stareResult = evaluateMesmeristStare({
         mesmeristLevel: levels.mesmeristLevel,
         targetStaredAt,
@@ -1166,6 +1217,9 @@ export function dispatchSubsystemsHubAction(
       if (!spirit) {
         return fail(state, `unknown_medium_spirit:${String(spiritRaw)}`);
       }
+      const afterTabooBanishment =
+        action.afterTabooBanishment ?? Boolean(state.occult.mediumAfterTabooBanishment);
+      const startInfluence = afterTabooBanishment ? 2 : 1;
       if (action.reset) {
         return succeed(
           {
@@ -1173,10 +1227,11 @@ export function dispatchSubsystemsHubAction(
             occult: {
               ...state.occult,
               mediumSpirit: spirit,
-              mediumCurrentInfluence: 0,
+              mediumCurrentInfluence: startInfluence,
+              mediumAfterTabooBanishment: afterTabooBanishment,
             },
           },
-          `Medium spirit influence reset (${SPIRIT_LABELS[spirit]}: 0/6).`,
+          `Medium spirit influence reset (${SPIRIT_LABELS[spirit]}: ${startInfluence}/5).`,
         );
       }
 
@@ -1186,6 +1241,8 @@ export function dispatchSubsystemsHubAction(
         spirit,
         currentInfluence: state.occult.mediumCurrentInfluence,
         influenceDelta: delta,
+        isChanneled: true,
+        afterTabooBanishment,
       });
 
       if (!mediumResult.legal) {
@@ -1193,10 +1250,10 @@ export function dispatchSubsystemsHubAction(
       }
 
       const notice = mediumResult.npcTakeoverLocked
-        ? `Spirit Influence reached 6/6: NPC TAKEOVER LOCK (${SPIRIT_LABELS[spirit]} controls body).`
+        ? `Spirit Influence reached 5/5: NPC TAKEOVER LOCK (${SPIRIT_LABELS[spirit]} controls body).`
         : mediumResult.spiritPenaltyActive
-          ? `Spirit Influence ${mediumResult.influenceAfter}/6 (-2 spirit penalty active).`
-          : `Spirit Influence ${mediumResult.influenceAfter}/6 (${SPIRIT_LABELS[spirit]}).`;
+          ? `Spirit Influence ${mediumResult.influenceAfter}/5 (${mediumResult.spiritPenalty} spirit penalty active).`
+          : `Spirit Influence ${mediumResult.influenceAfter}/5 (${SPIRIT_LABELS[spirit]}).`;
 
       return succeed(
         {
@@ -1205,6 +1262,7 @@ export function dispatchSubsystemsHubAction(
             ...state.occult,
             mediumSpirit: spirit,
             mediumCurrentInfluence: mediumResult.influenceAfter,
+            mediumAfterTabooBanishment: afterTabooBanishment,
           },
         },
         notice,
@@ -1631,11 +1689,14 @@ export interface SubsystemsHubContext {
     readonly psychicCast: PsychicCastResult;
     readonly canSpendPhrenic: boolean;
     readonly spendPhrenicDisabledReason: string;
+    readonly canRestPhrenic: boolean;
+    readonly restPhrenicDisabledReason: string;
     readonly psychicPriorPhrenicSpent: number;
     readonly psychicSpellLevel: number;
     readonly psychicCentered: boolean;
     readonly psychicCastDefensively: boolean;
     readonly psychicHasLogicalSpell: boolean;
+    readonly psychicHasIntuitiveSpell: boolean;
     readonly occultistLevel: number;
     readonly hasOccultist: boolean;
     readonly occultistFocus: OccultistFocusResult;
@@ -1654,9 +1715,17 @@ export interface SubsystemsHubContext {
     readonly mesmeristLevel: number;
     readonly hasMesmerist: boolean;
     readonly mesmeristStare: MesmeristStareResult;
+    readonly mesmeristTriggerSource: "ally" | "mesmerist";
+    readonly mesmeristTriggerOptions: readonly {
+      readonly value: "mesmerist" | "ally";
+      readonly label: string;
+      readonly isSelected: boolean;
+    }[];
     readonly mesmeristAlreadyTriggeredThisRound: boolean;
     readonly canTriggerStare: boolean;
     readonly triggerStareDisabledReason: string;
+    readonly canResetStareRound: boolean;
+    readonly resetStareRoundDisabledReason: string;
     readonly mediumLevel: number;
     readonly hasMedium: boolean;
     readonly mediumSpirit: MediumSpiritLegend;
@@ -1891,6 +1960,7 @@ export function prepareSubsystemsHubContext(
     bothHandsFree: state.occult.kineticistBothHandsFree,
     usedMoveActionThisTurn: state.occult.kineticistUsedMoveAction,
     internalBufferSpent: state.occult.kineticistInternalBufferSpent,
+    immuneNonlethal: Boolean(actor.immuneNonlethal),
   });
 
   const psychicCast = evaluatePsychicCast({
@@ -1901,6 +1971,7 @@ export function prepareSubsystemsHubContext(
     centered: state.occult.psychicCentered,
     castDefensively: state.occult.psychicCastDefensively,
     hasLogicalSpell: state.occult.psychicHasLogicalSpell,
+    hasIntuitiveSpell: state.occult.psychicHasIntuitiveSpell,
     activeConditions: actor.activeConditions ?? [],
     disciplineAbility: state.occult.psychicDisciplineAbility,
     wisMod: abilityMod(actor.abilities.wis),
@@ -1922,7 +1993,11 @@ export function prepareSubsystemsHubContext(
   const hasOccultist = levels.occultistLevel > 0;
   const occultistSchools = occultistFocus.resonantPowers.map((entry) => {
     const canDecrease = hasOccultist && entry.allocatedPoints > 0;
-    const canIncrease = hasOccultist && occultistFocus.remainingGenericFocus > 0;
+    const atImplementCap =
+      entry.allocatedPoints === 0
+      && occultistFocus.investedSchoolCount >= occultistFocus.maxImplementSchools;
+    const canIncrease =
+      hasOccultist && occultistFocus.remainingGenericFocus > 0 && !atImplementCap;
     return {
       school: entry.school,
       label: SCHOOL_LABELS[entry.school],
@@ -1939,9 +2014,11 @@ export function prepareSubsystemsHubContext(
       canIncrease,
       increaseDisabledReason: !hasOccultist
         ? "Requires Occultist levels."
-        : occultistFocus.remainingGenericFocus <= 0
-          ? "No generic mental focus remaining."
-          : "",
+        : atImplementCap
+          ? `Implement school cap reached (${occultistFocus.maxImplementSchools}).`
+          : occultistFocus.remainingGenericFocus <= 0
+            ? "No generic mental focus remaining."
+            : "",
     };
   });
 
@@ -1957,14 +2034,16 @@ export function prepareSubsystemsHubContext(
     spirit: state.occult.mediumSpirit,
     currentInfluence: state.occult.mediumCurrentInfluence,
     influenceDelta: 0,
+    isChanneled: true,
+    afterTabooBanishment: Boolean(state.occult.mediumAfterTabooBanishment),
   });
 
   const hasKineticist = levels.kineticistLevel > 0;
-  const canAcceptBurn = hasKineticist && !kineticistBlast.isUnconscious;
+  const canAcceptBurn = hasKineticist && kineticistBlast.canUseBlast;
   const acceptBurnDisabledReason = !hasKineticist
     ? "Requires Kineticist levels."
-    : kineticistBlast.isUnconscious
-      ? "Blocked while unconscious from nonlethal burn damage."
+    : !kineticistBlast.canUseBlast
+      ? (kineticistBlast.blockedReason ?? "Kinetic blast or burn is currently blocked.")
       : "";
   const canResetBurn = hasKineticist && state.occult.kineticistCurrentBurn > 0;
   const resetBurnDisabledReason = !hasKineticist
@@ -1983,6 +2062,12 @@ export function prepareSubsystemsHubContext(
       : phrenicRemaining <= 0
         ? "No Phrenic Pool points remaining."
         : "";
+  const canRestPhrenic = hasPsychic && state.occult.psychicPriorPhrenicSpent > 0;
+  const restPhrenicDisabledReason = !hasPsychic
+    ? "Requires Psychic levels."
+    : state.occult.psychicPriorPhrenicSpent <= 0
+      ? "Phrenic Pool is already full."
+      : "";
 
   const hasMesmerist = levels.mesmeristLevel > 0;
   const canTriggerStare =
@@ -1996,19 +2081,25 @@ export function prepareSubsystemsHubContext(
       : !mesmeristStare.painfulStareAllowed
         ? "Painful Stare is not currently available."
         : "";
+  const canResetStareRound = hasMesmerist && state.occult.mesmeristAlreadyTriggeredThisRound;
+  const resetStareRoundDisabledReason = !hasMesmerist
+    ? "Requires Mesmerist levels."
+    : !state.occult.mesmeristAlreadyTriggeredThisRound
+      ? "Painful Stare is already ready this round."
+      : "";
 
   const hasMedium = levels.mediumLevel > 0;
-  const canIncreaseInfluence = hasMedium && mediumResult.influenceAfter < 6;
+  const canIncreaseInfluence = hasMedium && mediumResult.influenceAfter < 5;
   const increaseInfluenceDisabledReason = !hasMedium
     ? "Requires Medium levels."
-    : mediumResult.influenceAfter >= 6
-      ? "Spirit influence is already at maximum (6/6)."
+    : mediumResult.influenceAfter >= 5
+      ? "Spirit influence is already at maximum (5/5 — NPC Takeover)."
       : "";
-  const canDecreaseInfluence = hasMedium && mediumResult.influenceAfter > 0;
+  const canDecreaseInfluence = hasMedium && mediumResult.influenceAfter > mediumResult.minInfluence;
   const decreaseInfluenceDisabledReason = !hasMedium
     ? "Requires Medium levels."
-    : mediumResult.influenceAfter <= 0
-      ? "Spirit influence is already at 0."
+    : mediumResult.influenceAfter <= mediumResult.minInfluence
+      ? `Spirit influence is already at minimum (${mediumResult.minInfluence}/5).`
       : "";
 
   // 3. Mythic & Tech view-model
@@ -2179,11 +2270,14 @@ export function prepareSubsystemsHubContext(
       psychicCast,
       canSpendPhrenic,
       spendPhrenicDisabledReason,
+      canRestPhrenic,
+      restPhrenicDisabledReason,
       psychicPriorPhrenicSpent: state.occult.psychicPriorPhrenicSpent,
       psychicSpellLevel: state.occult.psychicSpellLevel,
       psychicCentered: state.occult.psychicCentered,
       psychicCastDefensively: state.occult.psychicCastDefensively,
       psychicHasLogicalSpell: state.occult.psychicHasLogicalSpell,
+      psychicHasIntuitiveSpell: state.occult.psychicHasIntuitiveSpell,
       occultistLevel: levels.occultistLevel,
       hasOccultist,
       occultistFocus,
@@ -2191,9 +2285,16 @@ export function prepareSubsystemsHubContext(
       mesmeristLevel: levels.mesmeristLevel,
       hasMesmerist,
       mesmeristStare,
+      mesmeristTriggerSource: state.occult.mesmeristTriggerSource,
+      mesmeristTriggerOptions: [
+        { value: "mesmerist", label: "Mesmerist", isSelected: state.occult.mesmeristTriggerSource === "mesmerist" },
+        { value: "ally", label: "Ally", isSelected: state.occult.mesmeristTriggerSource === "ally" },
+      ],
       mesmeristAlreadyTriggeredThisRound: state.occult.mesmeristAlreadyTriggeredThisRound,
       canTriggerStare,
       triggerStareDisabledReason,
+      canResetStareRound,
+      resetStareRoundDisabledReason,
       mediumLevel: levels.mediumLevel,
       hasMedium,
       mediumSpirit: state.occult.mediumSpirit,

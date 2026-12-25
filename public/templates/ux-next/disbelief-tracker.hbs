@@ -74,15 +74,35 @@
         >
           <div class="pf1-next-dt-row-head">
             <span class="pf1-next-dt-name">{{name}}</span>
-            <button
-              type="button"
-              class="pf1n-btn pf1n-btn--sm pf1-next-dt-roll-btn"
-              data-action="rollObserverDisbelief"
-              data-observer-id="{{observerId}}"
-              aria-label="Roll Will disbelief for {{name}}"
-            >
-              Roll Will
-            </button>
+            <div class="pf1n-action-row">
+              <button
+                type="button"
+                class="pf1n-btn pf1n-btn--sm pf1-next-dt-roll-btn"
+                data-action="rollObserverDisbelief"
+                data-observer-id="{{observerId}}"
+                aria-label="Roll Will disbelief for {{name}}"
+              >
+                Roll Will
+              </button>
+              <button
+                type="button"
+                class="pf1n-btn pf1n-btn--sm pf1-next-dt-roll-btn"
+                data-action="rollInformedDisbelief"
+                data-observer-id="{{observerId}}"
+                aria-label="Roll informed Will disbelief (+4) for {{name}}"
+              >
+                +4 Informed
+              </button>
+              <button
+                type="button"
+                class="pf1n-btn pf1n-btn--sm pf1-next-dt-roll-btn"
+                data-action="applyIncontrovertibleProof"
+                data-observer-id="{{observerId}}"
+                aria-label="Apply incontrovertible proof for {{name}}"
+              >
+                Proof
+              </button>
+            </div>
           </div>
 
           <div class="pf1n-segmented pf1-next-dt-chips" role="group" aria-label="Belief state for {{name}}">

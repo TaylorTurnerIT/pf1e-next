@@ -5,6 +5,9 @@ import type {
   ShadowGambitInput,
 } from "../../combat-next/figment-manager";
 
+export function registerPrivateFigmentPlaceable(placeableOrDoc: any, markerId: string): void;
+export function getPrivateFigmentMarkerId(placeableOrDoc: any): string | null;
+export function clearPrivateFigmentPlaceables(): void;
 export function projectFigmentOpacityByUser(
   marker: FigmentMarker,
   users?: Iterable<{ id: string; isGM?: boolean }>,
@@ -12,6 +15,7 @@ export function projectFigmentOpacityByUser(
 export function projectFigmentOpacityByObserver(
   marker: FigmentMarker,
   users?: Iterable<{ id: string; isGM?: boolean }>,
+  options?: { viewerUserId?: string },
 ): Record<string, number>;
 export function computeMarkerOpacityForViewer(placeableOrDoc: any, runtime?: Record<string, any>): number;
 export function applyFigmentOpacityToPlaceable(

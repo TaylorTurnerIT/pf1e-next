@@ -151,12 +151,18 @@ const SHADOW_ROD_MAX_SPELL_LEVEL: Readonly<Record<ShadowMetamagicRodTier, number
   greater: 9,
 });
 
+export interface EffectiveShadowSlotResolution {
+  readonly effectiveSlotLevel: number;
+  readonly legal: boolean;
+  readonly blockedReason: string | null;
+  readonly rodApplied: boolean;
+}
+
 /**
- * Returns effective spell slot level (+1 for Solid Shadows + any extra stacked metamagic unless rod/reducer).
- * Enforces PF1e metamagic rod tier maximum spell levels (`lesser <= 3`, `normal <= 6`, `greater <= 9`)
- * and remaining charge checks (`metamagicRodCharges` / `chargesRemaining > 0`).
+ * Resolves effective spell slot level and rod/reducer legality for Solid Shadows (UM p. 156).
+ * Matches `pf1e-algebraic-engine/engine/shadow_magic.py::resolve_effective_slot_level`.
  */
-export function effectiveShadowSlotLevel(input: {
+export function resolveEffectiveShadowSlotLevel(input: {
   readonly spellKey: ShadowSpellKey;
   readonly solidShadows?: boolean;
   readonly extraMetamagicAdjustment?: number;
@@ -165,7 +171,7 @@ export function effectiveShadowSlotLevel(input: {
   readonly metamagicRodTier?: ShadowMetamagicRodTier | null;
   readonly metamagicRodCharges?: number;
   readonly chargesRemaining?: number;
-}): number {
+}): EffectiveShadowSlotResolution {
   const spec = getShadowSpell(input.spellKey);
   const rawReducer = input.metamagicReducer ?? 0;
   if (!Number.isFinite(rawReducer) || rawReducer < 0) {
@@ -179,24 +185,82 @@ export function effectiveShadowSlotLevel(input: {
   if (rawCharges !== undefined && !Number.isFinite(rawCharges)) {
     throw new RangeError(`metamagicRodCharges must be finite, got ${rawCharges}`);
   }
-  const hasCharges = rawCharges === undefined ? true : Math.trunc(rawCharges) > 0;
-  const tierMaxLevel =
-    input.metamagicRodTier !== undefined && input.metamagicRodTier !== null
-      ? (SHADOW_ROD_MAX_SPELL_LEVEL[input.metamagicRodTier] ?? 0)
-      : 9;
-  const rodApplies = Boolean(input.metamagicRod) && hasCharges && spec.spellLevel <= tierMaxLevel;
-  const solidAdj = input.solidShadows && !rodApplies ? 1 : 0;
+  const reducer = Math.trunc(rawReducer);
+  const maxTraitReducer = spec.spellLevel <= 3 ? 2 : 1;
+  let legal = true;
+  let blockedReason: string | null = null;
+  if (reducer > maxTraitReducer) {
+    legal = false;
+    blockedReason = `metamagic_reducer_${reducer}_exceeds_max_trait_cap_${maxTraitReducer}`;
+  }
+
+  let rodApplied = false;
+  if (input.solidShadows && Boolean(input.metamagicRod)) {
+    const hasCharges = rawCharges === undefined ? true : Math.trunc(rawCharges) > 0;
+    const tierMaxLevel =
+      input.metamagicRodTier !== undefined && input.metamagicRodTier !== null
+        ? (SHADOW_ROD_MAX_SPELL_LEVEL[input.metamagicRodTier] ?? 0)
+        : 9;
+    if (!hasCharges) {
+      legal = false;
+      blockedReason = `metamagic_rod_charges_${Math.trunc(rawCharges ?? 0)}_exhausted`;
+    } else if (spec.spellLevel > tierMaxLevel) {
+      legal = false;
+      blockedReason = `metamagic_rod_tier_${String(input.metamagicRodTier)}_max_level_${tierMaxLevel}_below_${spec.spellLevel}`;
+    } else {
+      rodApplied = true;
+    }
+  }
+
+  const solidAdj = input.solidShadows && !rodApplied ? 1 : 0;
   const extraAdj = Math.trunc(rawExtra);
   const totalRaw = solidAdj + extraAdj;
-  if (totalRaw <= 0) {
-    return spec.spellLevel;
+  let effectiveSlotLevel = spec.spellLevel;
+  if (totalRaw > 0) {
+    // PF1e Round-10 (R10-07 #4): Wayang Spellhunter caps at <= 3rd-level spells (DEP p. 29);
+    // 4th-9th level Shadow spells permit at most -1 from Magical Lineage.
+    const effReducer = Math.min(reducer, maxTraitReducer);
+    const adj = Math.max(0, totalRaw - effReducer);
+    effectiveSlotLevel = spec.spellLevel + adj;
   }
-  // PF1e Round-10 (R10-07 #4): Wayang Spellhunter caps at <= 3rd-level spells (DEP p. 29);
-  // 4th-9th level Shadow spells permit at most -1 from Magical Lineage.
-  const maxTraitReducer = spec.spellLevel <= 3 ? 2 : 1;
-  const effReducer = Math.min(Math.trunc(rawReducer), maxTraitReducer);
-  const adj = Math.max(0, totalRaw - effReducer);
-  return spec.spellLevel + adj;
+
+  if (effectiveSlotLevel > 9) {
+    legal = false;
+    if (blockedReason === null) {
+      blockedReason = `effective_slot_level_${effectiveSlotLevel}_exceeds_9_requires_reducer_or_rod`;
+    }
+  }
+
+  return {
+    effectiveSlotLevel,
+    legal,
+    blockedReason,
+    rodApplied,
+  };
+}
+
+/**
+ * Returns effective spell slot level (+1 for Solid Shadows + any extra stacked metamagic unless rod/reducer).
+ * Enforces PF1e metamagic rod tier maximum spell levels (`lesser <= 3`, `normal <= 6`, `greater <= 9`)
+ * and remaining charge checks (`metamagicRodCharges` / `chargesRemaining > 0`).
+ * When `strictRod: true` is passed and an illegal rod tier or depleted rod is supplied, throws `RangeError`.
+ */
+export function effectiveShadowSlotLevel(input: {
+  readonly spellKey: ShadowSpellKey;
+  readonly solidShadows?: boolean;
+  readonly extraMetamagicAdjustment?: number;
+  readonly metamagicReducer?: number;
+  readonly metamagicRod?: boolean;
+  readonly metamagicRodTier?: ShadowMetamagicRodTier | null;
+  readonly metamagicRodCharges?: number;
+  readonly chargesRemaining?: number;
+  readonly strictRod?: boolean;
+}): number {
+  const res = resolveEffectiveShadowSlotLevel(input);
+  if (input.strictRod && input.solidShadows && Boolean(input.metamagicRod) && !res.rodApplied) {
+    throw new RangeError(res.blockedReason ?? "illegal_metamagic_rod");
+  }
+  return res.effectiveSlotLevel;
 }
 
 /**
@@ -244,6 +308,14 @@ export interface ShadowCastInput {
   readonly metamagicRodTier?: ShadowMetamagicRodTier | null;
   readonly metamagicRodCharges?: number;
   readonly chargesRemaining?: number;
+  /** CRB p. 341: Disbelieved nondamaging Shadow Evocation / Greater Shadow Evocation deals 0% effect. */
+  readonly isDamaging?: boolean;
+  /** CRB pp. 340-341: Objects automatically disbelieve shadow spells (`pDisbelieve = 1.0`). */
+  readonly isObjectTarget?: boolean;
+  /** CRB pp. 340-341: Shadow spells always allow Spell Resistance (`SR: yes`). */
+  readonly targetSr?: number;
+  readonly casterLevel?: number;
+  readonly srPenetrationBonus?: number;
 }
 
 export interface ShadowCastResult {
@@ -257,8 +329,14 @@ export interface ShadowCastResult {
   readonly legal: boolean;
   readonly blockedReason: string | null;
   readonly solidShadows: boolean;
+  readonly isDamaging: boolean;
+  readonly isObjectTarget: boolean;
+  readonly srApplies: true;
+  readonly targetSr: number;
+  readonly srPassProb: number;
   readonly baseReality: number;
   readonly effectiveReality: number;
+  readonly disbelievedMultiplier: number;
   readonly dc: number;
   readonly targetWillMod: number;
   readonly pDisbelieve: number;
@@ -283,6 +361,8 @@ export interface ShadowCastResult {
 export function evaluateShadowCast(input: ShadowCastInput): ShadowCastResult {
   const spec = getShadowSpell(input.spellKey);
   const solidShadows = Boolean(input.solidShadows);
+  const isDamaging = input.isDamaging ?? true;
+  const isObjectTarget = Boolean(input.isObjectTarget);
   const casterStatMod = input.casterStatMod ?? 6;
   const spellFocusBonus = input.spellFocusBonus ?? 0;
   const extraDcBonus = input.extraDcBonus ?? 0;
@@ -308,6 +388,12 @@ export function evaluateShadowCast(input: ShadowCastInput): ShadowCastResult {
   if (!Number.isFinite(rawSecPart)) {
     throw new RangeError(`secondaryPartialMult must be finite, got ${rawSecPart}`);
   }
+  const rawTargetSr = input.targetSr ?? 0;
+  const rawCasterLevel = input.casterLevel ?? 10;
+  const rawSrPen = input.srPenetrationBonus ?? 0;
+  if (!Number.isFinite(rawTargetSr) || !Number.isFinite(rawCasterLevel) || !Number.isFinite(rawSrPen)) {
+    throw new RangeError("targetSr, casterLevel, and srPenetrationBonus must be finite");
+  }
   const pSecFail = clampNumber(rawSecFail, 0.0, 1.0);
   const secPart = clampNumber(rawSecPart, 0.0, 1.0);
 
@@ -318,14 +404,26 @@ export function evaluateShadowCast(input: ShadowCastInput): ShadowCastResult {
     extraDcBonus,
     dcOverride: input.dcOverride,
   });
-  const pDisbelieve = disbeliefProbability(dc, input.targetWillMod);
+  // CRB pp. 340-341: Objects automatically disbelieve shadow spells (pDisbelieve = 1.0).
+  const pDisbelieve = isObjectTarget
+    ? 1.0
+    : disbeliefProbability(dc, input.targetWillMod);
   const r = effectiveRealityFraction(input.spellKey, solidShadows);
+  // CRB p. 341: Disbelieved nondamaging Shadow Evocation / Greater Shadow Evocation has 0% effect.
+  const disbelievedMult =
+    !isDamaging && (spec.key === "shadow_evocation" || spec.key === "greater_shadow_evocation")
+      ? 0.0
+      : r;
+  // CRB pp. 340-341: Shadow spells always allow Spell Resistance (SR: yes), even when mimicking SR: no.
+  const srApplies = true as const;
+  const srVal = Math.max(0, Math.trunc(rawTargetSr));
+  const srPassProb =
+    srVal <= 0
+      ? 1.0
+      : clampNumber((21.0 + Math.trunc(rawCasterLevel) + Math.trunc(rawSrPen) - srVal) / 20.0, 0.0, 1.0);
+
   const reducer = Math.trunc(rawReducer);
-  const rawCharges = input.metamagicRodCharges ?? input.chargesRemaining;
-  if (rawCharges !== undefined && !Number.isFinite(rawCharges)) {
-    throw new RangeError(`metamagicRodCharges must be finite, got ${rawCharges}`);
-  }
-  const slotLvl = effectiveShadowSlotLevel({
+  const slotInfo = resolveEffectiveShadowSlotLevel({
     spellKey: input.spellKey,
     solidShadows,
     extraMetamagicAdjustment: input.extraMetamagicAdjustment ?? 0,
@@ -335,33 +433,10 @@ export function evaluateShadowCast(input: ShadowCastInput): ShadowCastResult {
     ...(input.metamagicRodCharges !== undefined ? { metamagicRodCharges: input.metamagicRodCharges } : {}),
     ...(input.chargesRemaining !== undefined ? { chargesRemaining: input.chargesRemaining } : {}),
   });
+  const slotLvl = slotInfo.effectiveSlotLevel;
 
-  const maxTraitReducer = spec.spellLevel <= 3 ? 2 : 1;
-  const reducerExceeded = reducer > maxTraitReducer;
-  let legal = true;
-  let blockedReason: string | null = null;
-  if (reducerExceeded) {
-    legal = false;
-    blockedReason = `metamagic_reducer_${reducer}_exceeds_max_trait_cap_${maxTraitReducer}`;
-  }
-  if (solidShadows && Boolean(input.metamagicRod)) {
-    const hasCharges = rawCharges === undefined ? true : Math.trunc(rawCharges) > 0;
-    const tierMaxLevel =
-      input.metamagicRodTier !== undefined && input.metamagicRodTier !== null
-        ? (SHADOW_ROD_MAX_SPELL_LEVEL[input.metamagicRodTier] ?? 0)
-        : 9;
-    if (!hasCharges) {
-      legal = false;
-      blockedReason = `metamagic_rod_charges_${Math.trunc(rawCharges ?? 0)}_exhausted`;
-    } else if (spec.spellLevel > tierMaxLevel) {
-      legal = false;
-      blockedReason = `metamagic_rod_tier_${String(input.metamagicRodTier)}_max_level_${tierMaxLevel}_below_${spec.spellLevel}`;
-    }
-  }
-  if (slotLvl > 9) {
-    legal = false;
-    blockedReason = `effective_slot_level_${slotLvl}_exceeds_9_requires_reducer_or_rod`;
-  }
+  let legal = slotInfo.legal;
+  let blockedReason = slotInfo.blockedReason;
   if (
     input.mimickedSpellLevel !== undefined &&
     (Math.trunc(input.mimickedSpellLevel) < 0 ||
@@ -389,28 +464,42 @@ export function evaluateShadowCast(input: ShadowCastInput): ShadowCastResult {
     disbelievedFloorValue = 0.0;
     cvarTail10Pct = 0.0;
     outcomes = [[1.0, 0.0]];
-  } else if (Math.abs(pSecFail - 1.0) < 1e-12) {
-    expectedMult = 1.0 - pDisbelieve + pDisbelieve * r;
+  } else if (Math.abs(pSecFail - 1.0) < 1e-12 && srPassProb >= 1.0 - 1e-12) {
+    expectedMult = 1.0 - pDisbelieve + pDisbelieve * disbelievedMult;
     expectedValue = expectedMult * v;
-    variance = pDisbelieve * (1.0 - pDisbelieve) * ((1.0 - r) * v) ** 2;
+    variance = pDisbelieve * (1.0 - pDisbelieve) * ((1.0 - disbelievedMult) * v) ** 2;
     stdDev = Math.sqrt(Math.max(0.0, variance));
-    disbelievedFloorValue = r * v;
+    disbelievedFloorValue = disbelievedMult * v;
     if (pDisbelieve >= 0.1) {
-      cvarTail10Pct = r * v;
+      cvarTail10Pct = disbelievedMult * v;
     } else {
-      cvarTail10Pct = (pDisbelieve * r * v + (0.1 - pDisbelieve) * v) / 0.1;
+      cvarTail10Pct = (pDisbelieve * disbelievedMult * v + (0.1 - pDisbelieve) * v) / 0.1;
     }
     outcomes = [
       [1.0 - pDisbelieve, v],
-      [pDisbelieve, r * v],
+      [pDisbelieve, disbelievedMult * v],
     ];
   } else {
-    outcomes = [
-      [(1.0 - pDisbelieve) * pSecFail, v],
-      [(1.0 - pDisbelieve) * (1.0 - pSecFail), secPart * v],
-      [pDisbelieve * pSecFail, r * v],
-      [pDisbelieve * (1.0 - pSecFail), r * secPart * v],
-    ];
+    const baseOutcomes: Array<readonly [number, number]> =
+      Math.abs(pSecFail - 1.0) < 1e-12
+        ? [
+          [1.0 - pDisbelieve, v],
+          [pDisbelieve, disbelievedMult * v],
+        ]
+        : [
+          [(1.0 - pDisbelieve) * pSecFail, v],
+          [(1.0 - pDisbelieve) * (1.0 - pSecFail), secPart * v],
+          [pDisbelieve * pSecFail, disbelievedMult * v],
+          [pDisbelieve * (1.0 - pSecFail), disbelievedMult * secPart * v],
+        ];
+    if (srPassProb < 1.0 - 1e-12) {
+      outcomes = [
+        [1.0 - srPassProb, 0.0],
+        ...baseOutcomes.map(([p, val]): readonly [number, number] => [srPassProb * p, val]),
+      ];
+    } else {
+      outcomes = baseOutcomes;
+    }
     expectedValue = outcomes.reduce((acc, [p, val]) => acc + p * val, 0.0);
     expectedMult = v !== 0.0 ? expectedValue / v : 0.0;
     variance = outcomes.reduce((acc, [p, val]) => acc + p * (val - expectedValue) ** 2, 0.0);
@@ -439,8 +528,14 @@ export function evaluateShadowCast(input: ShadowCastInput): ShadowCastResult {
     legal,
     blockedReason,
     solidShadows,
+    isDamaging,
+    isObjectTarget,
+    srApplies,
+    targetSr: srVal,
+    srPassProb,
     baseReality: spec.baseReality,
     effectiveReality: r,
+    disbelievedMultiplier: disbelievedMult,
     dc,
     targetWillMod: input.targetWillMod,
     pDisbelieve,
@@ -467,7 +562,15 @@ export interface ShadowToolboxInput extends ShadowCastInput {
 
 export interface ShadowToolboxResult {
   readonly spellKey: ShadowSpellKey;
+  readonly legal: boolean;
+  readonly blockedReason: string | null;
   readonly solidShadows: boolean;
+  readonly isDamaging: boolean;
+  readonly isObjectTarget: boolean;
+  readonly srApplies: true;
+  readonly targetSr: number;
+  readonly srPassProb: number;
+  readonly disbelievedMultiplier: number;
   readonly kTools: number;
   readonly pSingleReference: number;
   readonly pApplicableToolbox: number;
@@ -551,7 +654,15 @@ export function evaluateShadowToolbox(input: ShadowToolboxInput): ShadowToolboxR
 
   return {
     spellKey: input.spellKey,
+    legal: castRes.legal,
+    blockedReason: castRes.blockedReason,
     solidShadows: Boolean(input.solidShadows),
+    isDamaging: castRes.isDamaging,
+    isObjectTarget: castRes.isObjectTarget,
+    srApplies: true,
+    targetSr: castRes.targetSr,
+    srPassProb: castRes.srPassProb,
+    disbelievedMultiplier: castRes.disbelievedMultiplier,
     kTools: kEff,
     pSingleReference: pSingleRef,
     pApplicableToolbox,
@@ -576,6 +687,7 @@ export class ShadowDisbeliefResolver {
   static getSpell = getShadowSpell;
   static computeDC = computeShadowDC;
   static effectiveReality = effectiveRealityFraction;
+  static resolveEffectiveSlotLevel = resolveEffectiveShadowSlotLevel;
   static effectiveSlotLevel = effectiveShadowSlotLevel;
   static disbeliefProbability = disbeliefProbability;
   static evaluateCast = evaluateShadowCast;
