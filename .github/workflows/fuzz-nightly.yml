@@ -1,0 +1,97 @@
+name: Nightly Fuzz
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      fuzz_seed:
+        description: "Optional explicit seed (defaults to UTC YYYYMMDD)"
+        required: false
+        type: string
+      fuzz_scale:
+        description: "Fuzz iteration scale multiplier (default: 10)"
+        required: false
+        default: "10"
+        type: string
+
+concurrency:
+  group: fuzz-nightly-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deep-fuzz:
+    name: Deep Property & Invariant Fuzz
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Resolve nightly fuzz parameters
+        id: fuzz
+        env:
+          INPUT_SEED: ${{ inputs.fuzz_seed }}
+          INPUT_SCALE: ${{ inputs.fuzz_scale }}
+        run: |
+          SEED="${INPUT_SEED:-$(date -u +%Y%m%d)}"
+          SCALE="${INPUT_SCALE:-10}"
+          echo "seed=${SEED}" >> "${GITHUB_OUTPUT}"
+          echo "scale=${SCALE}" >> "${GITHUB_OUTPUT}"
+          mkdir -p fuzz-logs
+          {
+            echo "### Nightly Fuzz Parameters"
+            echo "- \`FUZZ_SEED=${SEED}\`"
+            echo "- \`FUZZ_SCALE=${SCALE}\`"
+          } >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Run scaled invariant suite
+        env:
+          FUZZ_SEED: ${{ steps.fuzz.outputs.seed }}
+          FUZZ_SCALE: ${{ steps.fuzz.outputs.scale }}
+        run: |
+          set -o pipefail
+          npm run test:invariants 2>&1 | tee fuzz-logs/invariants.log
+
+      - name: Run scaled fuzz suite
+        env:
+          FUZZ_SEED: ${{ steps.fuzz.outputs.seed }}
+          FUZZ_SCALE: ${{ steps.fuzz.outputs.scale }}
+        run: |
+          set -o pipefail
+          npm run test:fuzz 2>&1 | tee fuzz-logs/fuzz.log
+
+      - name: Record failure replay instructions
+        if: failure()
+        env:
+          SEED: ${{ steps.fuzz.outputs.seed }}
+          SCALE: ${{ steps.fuzz.outputs.scale }}
+        run: |
+          {
+            echo "### Replay Commands"
+            echo '```bash'
+            echo "FUZZ_SEED=${SEED} FUZZ_SCALE=${SCALE} npm run test:invariants"
+            echo "FUZZ_SEED=${SEED} FUZZ_SCALE=${SCALE} npm run test:fuzz"
+            echo '```'
+          } >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Upload fuzz failure logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuzz-nightly-logs-${{ steps.fuzz.outputs.seed }}
+          path: fuzz-logs/
+          retention-days: 14
+          if-no-files-found: ignore
