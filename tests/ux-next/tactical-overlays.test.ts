@@ -459,32 +459,32 @@ describe("evaluateCover — CRB p. 195 Corner-to-Corner Wall Cover, Soft Cover &
     expect(overParapet.canAttack).toBe(true);
   });
 
-  it("detects +2 Soft Cover from intervening creature footprints on ranged and reach attacks, not off-axis or adjacent melee", () => {
+  it("detects +4 Soft Cover from intervening creature footprints on ranged and reach attacks, not off-axis or adjacent melee", () => {
     const archer = makeToken({ id: "archer", x: 0, y: 1 });
     const allyInLine = makeToken({ id: "ally", x: 1, y: 1 });
     const target = makeEnemy({ id: "goblin", x: 2, y: 1 });
 
-    // Ranged attack through ally -> +2 Soft Cover
+    // Ranged attack through ally -> +4 Soft Cover (CRB p. 195)
     const rangedSoft = evaluateCover(archer, target, {
       attackKind: "ranged",
       creatures: [archer, allyInLine, target],
     });
     expect(rangedSoft.rawCoverLevel).toBe("soft");
     expect(rangedSoft.effectiveCoverLevel).toBe("soft");
-    expect(rangedSoft.acBonus).toBe(2);
+    expect(rangedSoft.acBonus).toBe(4);
     expect(rangedSoft.reflexSaveBonus).toBe(0);
     expect(rangedSoft.canAttack).toBe(true);
-    expect(rangedSoft.badge?.text).toBe("+2 Soft Cover");
+    expect(rangedSoft.badge?.text).toBe("+4 Soft Cover");
     expect(rangedSoft.predicateOptions).toContain("target:cover:soft");
 
-    // Non-adjacent 10-ft reach weapon melee attack past intervening ally -> +2 Soft Cover
+    // Non-adjacent 10-ft reach weapon melee attack past intervening ally -> +4 Soft Cover
     const reachSoft = evaluateCover(
       { ...archer, isReachWeapon: true },
       target,
       { attackKind: "melee", creatures: [archer, allyInLine, target] },
     );
     expect(reachSoft.effectiveCoverLevel).toBe("soft");
-    expect(reachSoft.acBonus).toBe(2);
+    expect(reachSoft.acBonus).toBe(4);
 
     // Intervening creature off to the side at (1,0) -> archer picks bottom-right corner (1,2) -> NO soft cover!
     const offAxisAlly = makeToken({ id: "side-ally", x: 1, y: 0 });

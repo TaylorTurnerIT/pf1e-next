@@ -309,11 +309,10 @@ Hooks.once("init", function pf1Init() {
     DocumentSheetConfig.registerSheet(Actor, "pf1", app, { ...app.SHEET_CONFIG });
   }
 
-  // Register PF1e-Next runtime bindings (optional Compact NPC Sheet, enrichers, chat delegates)
+  // Register PF1e-Next runtime bindings (optional Compact NPC Sheet, enrichers, chat delegates, consolidated hover overlays)
   pf1eNextUx.registerPF1NextRuntime({ systemId: PF1CONST.SYSTEM_ID });
-  // Register PF1e-Next live spatial canvas bridges (GM-authoritative auras, opt-in hover overlays, figment opacity)
+  // Register PF1e-Next live spatial canvas bridges (GM-authoritative auras, figment opacity)
   pf1eNextAuraBridge.registerCanvasAuraBridge();
-  pf1eNextOverlayLayer.registerCanvasOverlayLayer();
   pf1eNextFigmentBridge.registerCanvasFigmentBridge();
   pf1.applications.partyMonitorUI = registerPartyMonitorUI();
   pf1.applications.migrationWorkbenchUI = registerMigrationWorkbenchUI();

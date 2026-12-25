@@ -6,8 +6,10 @@
  *   and hover/drag-triggered ONLY — NEVER painting permanent lines across the battlemap.
  * - Strictly Paizo 1PP RAW:
  *   - Opposite-sides / opposite-corners flanking across 1x1..6x6 footprints (CRB p. 153),
- *     rejecting 90-degree WotR-style positioning, with Outflank (+4) and Pack Flanking.
- *   - Corner-to-corner Cover (+4), Soft Cover (+2), Total Cover, and Improved Precise Shot
+ *     rejecting 90-degree WotR-style positioning, with Outflank (+4), Pack Flanking,
+ *     Gang Up (APG p. 161), and Improved Uncanny Dodge rogue-level bypass (CRB pp. 34, 69).
+ *   - Corner-to-corner Cover (+4), Soft Cover (+4), Partial Cover (+2/+1), Improved Cover (+8/+4),
+ *     adjacent melee 16-corner worst-case Cover, Total Cover, and Improved Precise Shot
  *     raycasting (CRB pp. 195-196).
  *   - Exact PF1e 1-2-1-2 diagonal reach & 10-ft diagonal corner exception (CRB pp. 193-194)
  *     including reach-weapon inner dead-zone donuts and adjacent-threat bypasses.
@@ -138,6 +140,15 @@ export const NATURAL_REACH_LONG_FT: Readonly<Record<SizeKey, number>> = Object.f
 /*  Canonical Token, Wall & Settings Types                                    */
 /* -------------------------------------------------------------------------- */
 
+export interface WeaponReachProfile {
+  readonly id?: string;
+  readonly name: string;
+  readonly isRanged: boolean;
+  readonly isReachWeapon: boolean;
+  readonly maxReachFt: number;
+  readonly minReachFt: number;
+}
+
 export interface TacticalToken {
   readonly id: string;
   readonly name?: string;
@@ -159,6 +170,8 @@ export interface TacticalToken {
   readonly isReachWeapon?: boolean;
   readonly maxReachFt?: number;
   readonly minReachFt?: number;
+  /** Per-weapon reach profiles (e.g. Huge Dragon 15-ft Bite vs 10-ft Claws). */
+  readonly weaponReachProfiles?: readonly WeaponReachProfile[];
   /** True when creature wields only a ranged weapon (no melee threat unless Snap Shot or adjacent backup). */
   readonly rangedOnly?: boolean;
   readonly hasSnapShot?: boolean;
@@ -176,12 +189,21 @@ export interface TacticalToken {
   readonly hasOutflank?: boolean;
   readonly hasPackFlanking?: boolean;
   readonly hasSoloTactics?: boolean;
+  /** Gang Up (APG p. 161): flank whenever >= 2 qualifying allies threaten the target. */
+  readonly hasGangUp?: boolean;
   /** Linked companion token ID for Pack Flanking (ACG p. 153). */
   readonly companionId?: string;
   readonly hasImprovedPreciseShot?: boolean;
-  /** True for creatures immune to flanking (All-Around Vision, Elemental, Ooze, Improved Uncanny Dodge). */
+  /** True for creatures with absolute flanking immunity (All-Around Vision, Elemental, Ooze, Swarm). */
   readonly cannotBeFlanked?: boolean;
   readonly allAroundVision?: boolean;
+  /**
+   * Effective class level for Improved Uncanny Dodge (CRB pp. 34, 69).
+   * Bypassed only when `attacker.attackerFlankingClassLevel >= target.improvedUncannyDodgeLevel + 4`.
+   */
+  readonly improvedUncannyDodgeLevel?: number;
+  /** Attacker's Rogue/equivalent class level for bypassing target's Improved Uncanny Dodge. */
+  readonly attackerFlankingClassLevel?: number;
 
   /* --- AoO, Mobility & Condition State --- */
   readonly cmd?: number;
@@ -203,11 +225,16 @@ export interface WallSegment {
   readonly y1: number;
   readonly x2: number;
   readonly y2: number;
-  /** Default true: provides +4 Cover when crossed. */
+  /** Default true: provides Cover when crossed. */
   readonly blocksCover?: boolean;
   /** Default true (false for low walls / arrow slits): blocks Line of Effect and allows Total Cover. */
   readonly blocksLineOfEffect?: boolean;
   readonly isLowWall?: boolean;
+  /** Partial Cover barrier (+2 AC / +1 Ref, CRB p. 196). */
+  readonly isPartialCover?: boolean;
+  /** Improved Cover barrier such as an arrow slit (+8 AC / +4 Ref, CRB p. 196). */
+  readonly isImprovedCover?: boolean;
+  readonly coverTier?: "partial" | "standard" | "improved";
 }
 
 export interface TacticalOverlaySettings {
@@ -699,10 +726,8 @@ export function computeReachRing(
     if (token.maxReachFt !== undefined) {
       maxReachFt = Math.max(0, token.maxReachFt + lungeBonus);
     } else if (isReachWeapon) {
-      // CRB p. 142: A reach weapon doubles natural reach (Long Arm / extra reach bonus adds linearly).
-      maxReachFt = baseNaturalReachFt > 0
-        ? Math.max(0, baseNaturalReachFt * 2 + reachBonusFt + lungeBonus)
-        : 0;
+      // CRB p. 142: A reach weapon doubles natural reach; additive reach bonuses (Long Arm, Lunge) still apply on 0-ft Tiny creatures.
+      maxReachFt = Math.max(0, baseNaturalReachFt * 2 + reachBonusFt + lungeBonus);
     } else {
       maxReachFt = Math.max(0, effectiveNatural + lungeBonus);
     }
@@ -854,7 +879,7 @@ export function doesTokenThreatenTarget(
 
 export type BoxBorder = "left" | "right" | "top" | "bottom";
 
-export type FlankingMode = "opposite-borders" | "opposite-corners" | "pack-flanking";
+export type FlankingMode = "opposite-borders" | "opposite-corners" | "pack-flanking" | "gang-up";
 
 export type RejectedFlankReason =
   | "same-as-attacker"
@@ -906,6 +931,8 @@ export interface FlankingEvaluationResult {
   readonly flankingBonus: 0 | 2 | 4;
   readonly outflankActive: boolean;
   readonly packFlankingActive: boolean;
+  readonly gangUpActive: boolean;
+  readonly bypassedImprovedUncannyDodge: boolean;
   readonly targetCannotBeFlanked: boolean;
   readonly attackerEligible: boolean;
   readonly ineligibilityReason:
@@ -1108,12 +1135,14 @@ export function evaluateFlanking(
 
   const fail = (
     reason: NonNullable<FlankingEvaluationResult["ineligibilityReason"]>,
-    opts: { attackerEligible?: boolean; targetCannotBeFlanked?: boolean; rejectedAllies?: RejectedFlankAlly[] } = {},
+    opts: { attackerEligible?: boolean; targetCannotBeFlanked?: boolean; bypassedImprovedUncannyDodge?: boolean; rejectedAllies?: RejectedFlankAlly[] } = {},
   ): FlankingEvaluationResult => ({
     isFlanking: false,
     flankingBonus: 0,
     outflankActive: false,
     packFlankingActive: false,
+    gangUpActive: false,
+    bypassedImprovedUncannyDodge: opts.bypassedImprovedUncannyDodge ?? false,
     targetCannotBeFlanked: opts.targetCannotBeFlanked ?? false,
     attackerEligible: opts.attackerEligible ?? false,
     ineligibilityReason: reason,
@@ -1133,7 +1162,24 @@ export function evaluateFlanking(
   if (isTokenIncapacitated(attacker)) {
     return fail("attacker-incapacitated");
   }
-  if (options.privacyMode !== "player" && (target.cannotBeFlanked || target.allAroundVision)) {
+  const iudLevel =
+    typeof target.improvedUncannyDodgeLevel === "number"
+    && Number.isFinite(target.improvedUncannyDodgeLevel)
+    && target.improvedUncannyDodgeLevel > 0
+      ? Math.floor(target.improvedUncannyDodgeLevel)
+      : 0;
+  const attackerFlankClassLvl =
+    typeof attacker.attackerFlankingClassLevel === "number"
+    && Number.isFinite(attacker.attackerFlankingClassLevel)
+    && attacker.attackerFlankingClassLevel > 0
+      ? Math.floor(attacker.attackerFlankingClassLevel)
+      : 0;
+  const absoluteFlankImmunity = target.cannotBeFlanked === true || target.allAroundVision === true;
+  const blockedByIud = !absoluteFlankImmunity && iudLevel > 0 && attackerFlankClassLvl < iudLevel + 4;
+  const bypassedImprovedUncannyDodge =
+    options.privacyMode !== "player" && !absoluteFlankImmunity && iudLevel > 0 && attackerFlankClassLvl >= iudLevel + 4;
+
+  if (options.privacyMode !== "player" && (absoluteFlankImmunity || blockedByIud)) {
     return fail("target-cannot-be-flanked", { attackerEligible: true, targetCannotBeFlanked: true });
   }
 
@@ -1153,6 +1199,7 @@ export function evaluateFlanking(
 
   const allMatches: FlankingPairMatch[] = [];
   const rejectedAllies: RejectedFlankAlly[] = [];
+  const qualifyingThreateningAllies: Array<{ readonly ally: TacticalToken; readonly squares: GridCoord[] }> = [];
 
   for (const ally of allies) {
     if (ally.id === attacker.id) {
@@ -1220,6 +1267,7 @@ export function evaluateFlanking(
     const outflankActive = isOutflankActiveForPair(attacker, ally);
     const bonus: 2 | 4 = outflankActive ? 4 : 2;
     const allySquares = getTokenOccupiedSquares(ally);
+    qualifyingThreateningAllies.push({ ally, squares: allySquares });
 
     // 1. Check strict opposite-borders / opposite-corners geometry across all occupied square pairs (CRB p. 153 Exception).
     let bestGeometricMatch: FlankingPairMatch | null = null;
@@ -1287,21 +1335,58 @@ export function evaluateFlanking(
     rejectedAllies.push({ allyId: ally.id, reason: "not-opposite-sides" });
   }
 
+  // 3. Gang Up (APG p. 161): attacker flanks target whenever at least 2 qualifying allies threaten target.
+  if (attacker.hasGangUp === true && qualifyingThreateningAllies.length >= 2) {
+    const matchedAllyIds = new Set(allMatches.map((m) => m.allyId));
+    const gangUpMatchedIds = new Set<string>();
+    const sqA = attackerSquares[0]!;
+    for (const { ally, squares } of qualifyingThreateningAllies) {
+      if (matchedAllyIds.has(ally.id)) continue;
+      const outflankActive = isOutflankActiveForPair(attacker, ally);
+      const bonus: 2 | 4 = outflankActive ? 4 : 2;
+      allMatches.push({
+        allyId: ally.id,
+        mode: "gang-up",
+        bonus,
+        outflankActive,
+        attackerSquare: sqA,
+        allySquare: squares[0]!,
+        attackerPoint: getTokenCenter(attacker),
+        allyPoint: getTokenCenter(ally),
+        entryPoint: null,
+        exitPoint: null,
+        entryBorders: [],
+        exitBorders: [],
+      });
+      gangUpMatchedIds.add(ally.id);
+    }
+    if (gangUpMatchedIds.size > 0) {
+      for (let i = rejectedAllies.length - 1; i >= 0; i -= 1) {
+        if (gangUpMatchedIds.has(rejectedAllies[i]!.allyId)) {
+          rejectedAllies.splice(i, 1);
+        }
+      }
+    }
+  }
+
   if (allMatches.length === 0) {
-    return fail("no-qualifying-ally", { attackerEligible: true, rejectedAllies });
+    return fail("no-qualifying-ally", { attackerEligible: true, bypassedImprovedUncannyDodge, rejectedAllies });
   }
 
   // Pick the highest-bonus match (Outflank +4 over +2), preferring geometric opposite-sides on ties.
+  const modePriority = (m: FlankingMode): number =>
+    m === "opposite-borders" || m === "opposite-corners" ? 0 : m === "pack-flanking" ? 1 : 2;
   allMatches.sort((a, b) => {
     if (b.bonus !== a.bonus) return b.bonus - a.bonus;
-    if (a.mode === "pack-flanking" && b.mode !== "pack-flanking") return 1;
-    if (b.mode === "pack-flanking" && a.mode !== "pack-flanking") return -1;
+    const pDiff = modePriority(a.mode) - modePriority(b.mode);
+    if (pDiff !== 0) return pDiff;
     return a.allyId.localeCompare(b.allyId);
   });
 
   const winningMatch = allMatches[0]!;
   const outflankActive = winningMatch.outflankActive;
   const packFlankingActive = winningMatch.mode === "pack-flanking";
+  const gangUpActive = winningMatch.mode === "gang-up";
   const flankingBonus: 2 | 4 = winningMatch.bonus;
 
   const predicateOptions: string[] = ["attack:flanking"];
@@ -1310,6 +1395,9 @@ export function evaluateFlanking(
   }
   if (packFlankingActive) {
     predicateOptions.push("attack:pack-flanking");
+  }
+  if (gangUpActive) {
+    predicateOptions.push("attack:gang-up");
   }
 
   const fromGrid = winningMatch.attackerPoint;
@@ -1323,7 +1411,7 @@ export function evaluateFlanking(
     color: outflankActive ? 0x6eb8cc : 0x4b93a8,
     alpha: 0.72,
     widthPx: 2,
-    dashed: packFlankingActive,
+    dashed: packFlankingActive || gangUpActive,
   };
 
   const badgePosGrid: Point2D = {
@@ -1343,6 +1431,8 @@ export function evaluateFlanking(
     flankingBonus,
     outflankActive,
     packFlankingActive,
+    gangUpActive,
+    bypassedImprovedUncannyDodge,
     targetCannotBeFlanked: false,
     attackerEligible: true,
     ineligibilityReason: null,
@@ -1461,7 +1551,7 @@ export function findBestOneStepFlankSquare(
 /*  Subsystem 2: CRB p. 195 Corner-to-Corner Cover & Soft Cover Raycaster     */
 /* -------------------------------------------------------------------------- */
 
-export type CoverLevel = "none" | "soft" | "cover" | "total";
+export type CoverLevel = "none" | "partial" | "soft" | "cover" | "improved" | "total";
 
 export interface CoverRayResult {
   readonly attackerCorner: Point2D;
@@ -1477,8 +1567,10 @@ export interface EvaluateCoverOptions {
   readonly attackKind?: TacticalAttackKind;
   readonly walls?: readonly WallSegment[];
   readonly creatures?: readonly TacticalToken[];
-  /** Soft Cover AC bonus (defaults to `2` per PF1e-Next architecture spec; overrideable to `4`). */
+  /** Soft Cover AC bonus (defaults to `4` per PF1e CRB p. 195). */
   readonly softCoverAcBonus?: number;
+  /** Optional explicit cover degree override (CRB p. 196 Partial +2/+1 or Improved +8/+4). */
+  readonly coverDegreeOverride?: "partial" | "improved";
   readonly gridSizePx?: number;
 }
 
@@ -1761,13 +1853,49 @@ function doesCreatureFootprintBlockRay(
 
 const COVER_SEVERITY: Readonly<Record<CoverLevel, number>> = Object.freeze({
   none: 0,
-  soft: 1,
-  cover: 2,
-  total: 3,
+  partial: 1,
+  soft: 2,
+  cover: 3,
+  improved: 4,
+  total: 5,
 });
 
+function resolveWallCoverTier(wall: WallSegment): "partial" | "standard" | "improved" {
+  if (wall.coverTier === "improved" || wall.isImprovedCover) return "improved";
+  if (wall.coverTier === "partial" || wall.isPartialCover) return "partial";
+  return "standard";
+}
+
+function classifyCoverFromRayCounts(
+  totalRays: number,
+  loeBlocked: number,
+  improvedWallBlocked: number,
+  standardWallBlocked: number,
+  partialWallBlocked: number,
+  softBlocked: number,
+  overrideDegree?: "partial" | "improved",
+): CoverLevel {
+  let rawLevel: CoverLevel = "none";
+  if (loeBlocked === totalRays) {
+    rawLevel = "total";
+  } else if (improvedWallBlocked > 0) {
+    rawLevel = "improved";
+  } else if (standardWallBlocked > 0) {
+    rawLevel = "cover";
+  } else if (softBlocked > 0) {
+    rawLevel = "soft";
+  } else if (partialWallBlocked > 0) {
+    rawLevel = "partial";
+  }
+  if (rawLevel === "cover" && (overrideDegree === "partial" || overrideDegree === "improved")) {
+    return overrideDegree;
+  }
+  return rawLevel;
+}
+
 /**
- * Evaluates PF1e CRB pp. 195-196 corner-to-corner Cover (+4), Soft Cover (+2),
+ * Evaluates PF1e CRB pp. 195-196 corner-to-corner Cover (+4), Soft Cover (+4),
+ * Partial Cover (+2/+1), Improved Cover (+8/+4), adjacent melee 16-corner worst-case Cover,
  * Total Cover, and Improved Precise Shot bypass against walls and intervening creatures.
  */
 export function evaluateCover(
@@ -1778,12 +1906,13 @@ export function evaluateCover(
   const attackKind: TacticalAttackKind = options.attackKind ?? "ranged";
   const walls = options.walls ?? [];
   const creatures = options.creatures ?? [];
-  const softCoverAcBonus = options.softCoverAcBonus ?? 2;
+  const softCoverAcBonus = options.softCoverAcBonus ?? 4;
   const gridSizePx = options.gridSizePx ?? DEFAULT_GRID_SIZE_PX;
   const citation = createRuleCitation("CRB", { page: 195 });
 
   const isRanged = attackKind === "ranged" || attackKind === "ranged-touch";
   const distanceFt = measureTokenDistanceFt(attacker, target);
+  const isAdjacentMelee = !isRanged && distanceFt <= 5;
   // CRB pp. 195-196: Soft cover applies to ranged attacks and non-adjacent melee (reach) attacks.
   const softCoverApplicable = isRanged || distanceFt > 5;
 
@@ -1795,6 +1924,95 @@ export function evaluateCover(
 
   const attackerSquares = getTokenOccupiedSquares(attacker);
   const targetSquares = getTokenOccupiedSquares(target);
+
+  const traceSingleRay = (
+    cornerA: Point2D,
+    cornerT: Point2D,
+    centerA: Point2D,
+    centerT: Point2D,
+  ): {
+    readonly ray: CoverRayResult;
+    readonly wallTier: "none" | "partial" | "standard" | "improved";
+  } => {
+    const blockingWallIdSet = new Set<string>();
+    let rayBlockedWall = false;
+    let rayBlockedLoE = false;
+    let wallTier: "none" | "partial" | "standard" | "improved" = "none";
+    const promoteTier = (tier: "partial" | "standard" | "improved"): void => {
+      if (tier === "improved") wallTier = "improved";
+      else if (tier === "standard" && wallTier !== "improved") wallTier = "standard";
+      else if (tier === "partial" && wallTier === "none") wallTier = "partial";
+    };
+
+    for (let wi = 0; wi < walls.length; wi += 1) {
+      const wall = walls[wi]!;
+      const wallBlocksCover = wall.blocksCover !== false;
+      const wallBlocksLoE = wall.isLowWall || wall.isImprovedCover || wall.isPartialCover
+        ? false
+        : wall.blocksLineOfEffect !== false;
+      if (!wallBlocksCover && !wallBlocksLoE) continue;
+
+      if (doesWallBlockRay(cornerA, cornerT, centerA, centerT, wall)) {
+        if (wallBlocksCover) {
+          rayBlockedWall = true;
+          promoteTier(resolveWallCoverTier(wall));
+        }
+        if (wallBlocksLoE) rayBlockedLoE = true;
+        blockingWallIdSet.add(wall.id ?? `wall-${wi}`);
+      }
+    }
+
+    // Check shared wall vertices (Foundry tiled wall seams & solid pillar corners).
+    if (walls.length >= 2) {
+      const nudgedA: Point2D = {
+        x: cornerA.x + (centerA.x - cornerA.x) * RAY_NUDGE,
+        y: cornerA.y + (centerA.y - cornerA.y) * RAY_NUDGE,
+      };
+      const nudgedB: Point2D = {
+        x: cornerT.x + (centerT.x - cornerT.x) * RAY_NUDGE,
+        y: cornerT.y + (centerT.y - cornerT.y) * RAY_NUDGE,
+      };
+      if (!rayBlockedWall) {
+        const coverJunctionIds = findBlockedWallJunctionIds(nudgedA, nudgedB, walls, false);
+        if (coverJunctionIds.length > 0) {
+          rayBlockedWall = true;
+          promoteTier("standard");
+          for (const id of coverJunctionIds) blockingWallIdSet.add(id);
+        }
+      }
+      if (!rayBlockedLoE) {
+        const loeJunctionIds = findBlockedWallJunctionIds(nudgedA, nudgedB, walls, true);
+        if (loeJunctionIds.length > 0) {
+          rayBlockedLoE = true;
+          for (const id of loeJunctionIds) blockingWallIdSet.add(id);
+        }
+      }
+    }
+
+    const blockingWallIds = Array.from(blockingWallIdSet);
+
+    const blockingCreatureIds: string[] = [];
+    let rayBlockedCreature = false;
+    for (const ic of interveningCreatures) {
+      if (doesCreatureFootprintBlockRay(cornerA, cornerT, centerA, centerT, ic.bounds)) {
+        rayBlockedCreature = true;
+        blockingCreatureIds.push(ic.id);
+      }
+    }
+
+    return {
+      ray: {
+        attackerCorner: cornerA,
+        targetCorner: cornerT,
+        blockedByWall: rayBlockedWall,
+        blockedLineOfEffect: rayBlockedLoE,
+        blockedByCreature: rayBlockedCreature,
+        blockingWallIds,
+        blockingCreatureIds,
+      },
+      wallTier,
+    };
+  };
 
   interface CandidateEvaluation {
     readonly attackerSquare: GridCoord;
@@ -1810,127 +2028,164 @@ export function evaluateCover(
 
   let best: CandidateEvaluation | null = null;
 
-  for (const sqA of attackerSquares) {
-    const centerA = getSquareCenter(sqA);
-    const cornersA = getSquareCorners(sqA);
+  if (isAdjacentMelee) {
+    // CRB p. 195: Adjacent melee grants cover if ANY of the 16 corner-to-corner lines passes through a wall.
+    const adjacentPairs: Array<{ readonly sqA: GridCoord; readonly sqT: GridCoord }> = [];
+    for (const sqA of attackerSquares) {
+      for (const sqT of targetSquares) {
+        if (measurePf1DistanceFt(sqA, sqT) <= 5) {
+          adjacentPairs.push({ sqA, sqT });
+        }
+      }
+    }
+    if (adjacentPairs.length === 0) {
+      for (const sqA of attackerSquares) {
+        for (const sqT of targetSquares) {
+          adjacentPairs.push({ sqA, sqT });
+        }
+      }
+    }
 
-    for (const sqT of targetSquares) {
+    for (const { sqA, sqT } of adjacentPairs) {
+      const centerA = getSquareCenter(sqA);
       const centerT = getSquareCenter(sqT);
+      const cornersA = getSquareCorners(sqA);
       const cornersT = getSquareCorners(sqT);
 
+      const rays: CoverRayResult[] = [];
+      let wallBlocked = 0;
+      let loeBlocked = 0;
+      let improvedWallBlocked = 0;
+      let standardWallBlocked = 0;
+      let partialWallBlocked = 0;
+      let worstCornerA = cornersA[0]!;
+      let worstCornerWallCount = -1;
+
       for (const cornerA of cornersA) {
-        const rays: CoverRayResult[] = [];
-        let wallBlocked = 0;
-        let loeBlocked = 0;
-        let softBlocked = 0;
-
+        let cornerWallCount = 0;
         for (const cornerT of cornersT) {
-          const blockingWallIdSet = new Set<string>();
-          let rayBlockedWall = false;
-          let rayBlockedLoE = false;
-
-          for (let wi = 0; wi < walls.length; wi += 1) {
-            const wall = walls[wi]!;
-            const wallBlocksCover = wall.blocksCover !== false;
-            const wallBlocksLoE = wall.isLowWall ? false : wall.blocksLineOfEffect !== false;
-            if (!wallBlocksCover && !wallBlocksLoE) continue;
-
-            if (doesWallBlockRay(cornerA, cornerT, centerA, centerT, wall)) {
-              if (wallBlocksCover) rayBlockedWall = true;
-              if (wallBlocksLoE) rayBlockedLoE = true;
-              blockingWallIdSet.add(wall.id ?? `wall-${wi}`);
-            }
+          const { ray, wallTier } = traceSingleRay(cornerA, cornerT, centerA, centerT);
+          rays.push(ray);
+          if (ray.blockedByWall) {
+            wallBlocked += 1;
+            cornerWallCount += 1;
+            if (wallTier === "improved") improvedWallBlocked += 1;
+            else if (wallTier === "partial") partialWallBlocked += 1;
+            else standardWallBlocked += 1;
           }
-
-          // Check shared wall vertices (Foundry tiled wall seams & solid pillar corners).
-          if (walls.length >= 2) {
-            const nudgedA: Point2D = {
-              x: cornerA.x + (centerA.x - cornerA.x) * RAY_NUDGE,
-              y: cornerA.y + (centerA.y - cornerA.y) * RAY_NUDGE,
-            };
-            const nudgedB: Point2D = {
-              x: cornerT.x + (centerT.x - cornerT.x) * RAY_NUDGE,
-              y: cornerT.y + (centerT.y - cornerT.y) * RAY_NUDGE,
-            };
-            if (!rayBlockedWall) {
-              const coverJunctionIds = findBlockedWallJunctionIds(nudgedA, nudgedB, walls, false);
-              if (coverJunctionIds.length > 0) {
-                rayBlockedWall = true;
-                for (const id of coverJunctionIds) blockingWallIdSet.add(id);
-              }
-            }
-            if (!rayBlockedLoE) {
-              const loeJunctionIds = findBlockedWallJunctionIds(nudgedA, nudgedB, walls, true);
-              if (loeJunctionIds.length > 0) {
-                rayBlockedLoE = true;
-                for (const id of loeJunctionIds) blockingWallIdSet.add(id);
-              }
-            }
-          }
-
-          const blockingWallIds = Array.from(blockingWallIdSet);
-
-          const blockingCreatureIds: string[] = [];
-          let rayBlockedCreature = false;
-          for (const ic of interveningCreatures) {
-            if (doesCreatureFootprintBlockRay(cornerA, cornerT, centerA, centerT, ic.bounds)) {
-              rayBlockedCreature = true;
-              blockingCreatureIds.push(ic.id);
-            }
-          }
-
-          if (rayBlockedWall) wallBlocked += 1;
-          if (rayBlockedLoE) loeBlocked += 1;
-          if (rayBlockedCreature) softBlocked += 1;
-
-          rays.push({
-            attackerCorner: cornerA,
-            targetCorner: cornerT,
-            blockedByWall: rayBlockedWall,
-            blockedLineOfEffect: rayBlockedLoE,
-            blockedByCreature: rayBlockedCreature,
-            blockingWallIds,
-            blockingCreatureIds,
-          });
+          if (ray.blockedLineOfEffect) loeBlocked += 1;
         }
-
-        let rawLevel: CoverLevel = "none";
-        if (loeBlocked === 4) {
-          rawLevel = "total";
-        } else if (wallBlocked > 0) {
-          rawLevel = "cover";
-        } else if (softBlocked > 0) {
-          rawLevel = "soft";
+        if (cornerWallCount > worstCornerWallCount) {
+          worstCornerWallCount = cornerWallCount;
+          worstCornerA = cornerA;
         }
+      }
 
-        const distSq = (cornerA.x - centerT.x) ** 2 + (cornerA.y - centerT.y) ** 2;
+      const rawLevel = classifyCoverFromRayCounts(
+        16,
+        loeBlocked,
+        improvedWallBlocked,
+        standardWallBlocked,
+        partialWallBlocked,
+        0,
+        options.coverDegreeOverride,
+      );
+      const distSq = (centerA.x - centerT.x) ** 2 + (centerA.y - centerT.y) ** 2;
+      const isBetter =
+        best === null
+        || COVER_SEVERITY[rawLevel] < COVER_SEVERITY[best.rawLevel]
+        || (
+          COVER_SEVERITY[rawLevel] === COVER_SEVERITY[best.rawLevel]
+          && (
+            wallBlocked < best.wallBlocked
+            || (wallBlocked === best.wallBlocked && distSq < best.distSq - EPSILON)
+          )
+        );
+      if (isBetter) {
+        best = {
+          attackerSquare: sqA,
+          attackerCorner: worstCornerA,
+          targetSquare: sqT,
+          rays,
+          wallBlocked,
+          loeBlocked,
+          softBlocked: 0,
+          rawLevel,
+          distSq,
+        };
+      }
+    }
+  } else {
+    // Ranged & non-adjacent reach attacks: attacker picks the single best corner (CRB p. 195).
+    for (const sqA of attackerSquares) {
+      const centerA = getSquareCenter(sqA);
+      const cornersA = getSquareCorners(sqA);
 
-        const isBetter =
-          best === null
-          || COVER_SEVERITY[rawLevel] < COVER_SEVERITY[best.rawLevel]
-          || (
-            COVER_SEVERITY[rawLevel] === COVER_SEVERITY[best.rawLevel]
-            && (
-              wallBlocked + softBlocked < best.wallBlocked + best.softBlocked
-              || (
-                wallBlocked + softBlocked === best.wallBlocked + best.softBlocked
-                && distSq < best.distSq - EPSILON
-              )
-            )
+      for (const sqT of targetSquares) {
+        const centerT = getSquareCenter(sqT);
+        const cornersT = getSquareCorners(sqT);
+
+        for (const cornerA of cornersA) {
+          const rays: CoverRayResult[] = [];
+          let wallBlocked = 0;
+          let loeBlocked = 0;
+          let softBlocked = 0;
+          let improvedWallBlocked = 0;
+          let standardWallBlocked = 0;
+          let partialWallBlocked = 0;
+
+          for (const cornerT of cornersT) {
+            const { ray, wallTier } = traceSingleRay(cornerA, cornerT, centerA, centerT);
+            rays.push(ray);
+            if (ray.blockedByWall) {
+              wallBlocked += 1;
+              if (wallTier === "improved") improvedWallBlocked += 1;
+              else if (wallTier === "partial") partialWallBlocked += 1;
+              else standardWallBlocked += 1;
+            }
+            if (ray.blockedLineOfEffect) loeBlocked += 1;
+            if (ray.blockedByCreature) softBlocked += 1;
+          }
+
+          const rawLevel = classifyCoverFromRayCounts(
+            4,
+            loeBlocked,
+            improvedWallBlocked,
+            standardWallBlocked,
+            partialWallBlocked,
+            softBlocked,
+            options.coverDegreeOverride,
           );
 
-        if (isBetter) {
-          best = {
-            attackerSquare: sqA,
-            attackerCorner: cornerA,
-            targetSquare: sqT,
-            rays,
-            wallBlocked,
-            loeBlocked,
-            softBlocked,
-            rawLevel,
-            distSq,
-          };
+          const distSq = (cornerA.x - centerT.x) ** 2 + (cornerA.y - centerT.y) ** 2;
+
+          const isBetter =
+            best === null
+            || COVER_SEVERITY[rawLevel] < COVER_SEVERITY[best.rawLevel]
+            || (
+              COVER_SEVERITY[rawLevel] === COVER_SEVERITY[best.rawLevel]
+              && (
+                wallBlocked + softBlocked < best.wallBlocked + best.softBlocked
+                || (
+                  wallBlocked + softBlocked === best.wallBlocked + best.softBlocked
+                  && distSq < best.distSq - EPSILON
+                )
+              )
+            );
+
+          if (isBetter) {
+            best = {
+              attackerSquare: sqA,
+              attackerCorner: cornerA,
+              targetSquare: sqT,
+              rays,
+              wallBlocked,
+              loeBlocked,
+              softBlocked,
+              rawLevel,
+              distSq,
+            };
+          }
         }
       }
     }
@@ -1944,7 +2199,8 @@ export function evaluateCover(
   const ignoredByImprovedPreciseShot =
     isRanged
     && attacker.hasImprovedPreciseShot === true
-    && (rawCoverLevel === "cover" || rawCoverLevel === "soft");
+    && rawCoverLevel !== "none"
+    && rawCoverLevel !== "total";
 
   const effectiveCoverLevel: CoverLevel = ignoredByImprovedPreciseShot ? "none" : rawCoverLevel;
 
@@ -1960,6 +2216,11 @@ export function evaluateCover(
       canAttack = false;
       predicateOptions.push("target:cover:total");
       break;
+    case "improved":
+      acBonus = 8;
+      reflexSaveBonus = 4;
+      predicateOptions.push("target:cover", "target:cover:improved");
+      break;
     case "cover":
       acBonus = 4;
       reflexSaveBonus = 2;
@@ -1969,6 +2230,11 @@ export function evaluateCover(
       acBonus = softCoverAcBonus;
       reflexSaveBonus = 0;
       predicateOptions.push("target:cover", "target:cover:soft");
+      break;
+    case "partial":
+      acBonus = 2;
+      reflexSaveBonus = 1;
+      predicateOptions.push("target:cover", "target:cover:partial");
       break;
     case "none":
       break;
@@ -2029,6 +2295,14 @@ export function evaluateCover(
       text: "Total Cover",
       tone: "crimson",
     };
+  } else if (effectiveCoverLevel === "improved") {
+    badge = {
+      kind: "cover-badge",
+      positionGrid: badgePosGrid,
+      positionPx: gridPointToPixels(badgePosGrid, gridSizePx),
+      text: "+8 Improved Cover",
+      tone: "crimson",
+    };
   } else if (effectiveCoverLevel === "cover") {
     badge = {
       kind: "cover-badge",
@@ -2043,6 +2317,14 @@ export function evaluateCover(
       positionGrid: badgePosGrid,
       positionPx: gridPointToPixels(badgePosGrid, gridSizePx),
       text: `+${softCoverAcBonus} Soft Cover`,
+      tone: "slate",
+    };
+  } else if (effectiveCoverLevel === "partial") {
+    badge = {
+      kind: "cover-badge",
+      positionGrid: badgePosGrid,
+      positionPx: gridPointToPixels(badgePosGrid, gridSizePx),
+      text: "+2 Partial Cover",
       tone: "slate",
     };
   }
@@ -2081,6 +2363,8 @@ export interface PreviewMovementAoOOptions {
   /** Moving at full speed while using Acrobatics adds +10 to the DC (CRB p. 87). */
   readonly acrobaticsFullSpeed?: boolean;
   readonly walls?: readonly WallSegment[];
+  /** Optional full list of creatures on the scene (allies + enemies) for Soft Cover AoO blocking (CRB p. 195). */
+  readonly creatures?: readonly TacticalToken[];
   readonly gridSizePx?: number;
 }
 
@@ -2221,9 +2505,14 @@ export function previewMovementAoOs(
   );
   const totalDistanceFt = measurePathDistanceFt(expandedPath);
 
+  const coverCreatures = options.creatures ?? [mover, ...enemies];
+  const moverConds = new Set((mover.conditions ?? []).map((c) => c.toLowerCase()));
+  const fiveFootBlockedByCondition =
+    moverConds.has("prone") || moverConds.has("grappled") || moverConds.has("pinned");
   const isValidFiveFootStep =
     movementMode === "five-foot-step"
     && !options.difficultTerrain
+    && !fiveFootBlockedByCondition
     && expandedPath.length <= 2
     && totalDistanceFt <= 5;
 
@@ -2302,15 +2591,14 @@ export function previewMovementAoOs(
         continue;
       }
 
-      // CRB p. 195: Cannot take AoOs against an opponent with wall Cover relative to you.
-      if (options.walls && options.walls.length > 0) {
-        const coverAtFrom = evaluateCover(enemy, moverAtFrom, {
-          attackKind: "melee",
-          walls: options.walls,
-        });
-        if (coverAtFrom.rawCoverLevel === "cover" || coverAtFrom.rawCoverLevel === "total") {
-          continue;
-        }
+      // CRB p. 195: Cannot take AoOs against an opponent with wall Cover OR Soft Cover relative to you.
+      const coverAtFrom = evaluateCover(enemy, moverAtFrom, {
+        attackKind: "melee",
+        walls: options.walls,
+        creatures: coverCreatures,
+      });
+      if (coverAtFrom.rawCoverLevel !== "none") {
+        continue;
       }
 
       // CRB p. 193: Withdraw protects the starting square (stepIndex === 0) from VISIBLE enemies.

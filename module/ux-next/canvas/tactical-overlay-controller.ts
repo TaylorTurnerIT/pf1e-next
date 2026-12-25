@@ -17,15 +17,21 @@
 
 import type { SizeKey } from "../../engine/types";
 import {
+  NATURAL_REACH_LONG_FT,
+  NATURAL_REACH_TALL_FT,
   computeReachRing,
   evaluateCover,
   evaluateFlanking,
   findBestOneStepFlankSquare,
   getTokenCenter,
+  getTokenFootprint,
+  measureFootprintToSquareFt,
+  measureTokenDistanceFt,
+  type CreatureStature,
   type GridCoord,
-  type Point2D,
-  type TacticalToken,
+  type TacticalAttackKind,
   type TokenDisposition,
+  type WeaponReachProfile,
 } from "./tactical-overlays";
 import {
   buildDragMovementPlan,
@@ -35,6 +41,7 @@ import {
   type DragMovementPlan,
 } from "./drag-movement-planner";
 import { SceneWallCache, type FoundryWallDocLike } from "./scene-wall-adapter";
+import { getVisibleHoverAurasForToken } from "./foundry-aura-bridge.mjs";
 
 /* -------------------------------------------------------------------------- */
 /*  Injectable PIXI & Runtime Interfaces (Zero Hard Foundry Globals)          */
@@ -109,24 +116,54 @@ export interface CanvasTokenLike {
     readonly uuid?: string;
     readonly name?: string;
     readonly isOwner?: boolean;
-    readonly statuses?: ReadonlySet<string>;
+    readonly statuses?: ReadonlySet<string> | readonly string[];
+    readonly classes?: Record<string, { readonly level?: number } | undefined>;
+    readonly flags?: Record<string, Record<string, unknown> | undefined>;
+    readonly pf1eNext?: {
+      readonly stage4?: {
+        readonly derived?: {
+          readonly reach?: { readonly melee?: number };
+          readonly reachFt?: number;
+        };
+      };
+    };
     readonly system?: {
+      readonly details?: { readonly level?: { readonly value?: number } };
       readonly traits?: {
-        readonly size?: string | number | { readonly base?: string; readonly value?: string | number };
+        readonly size?: string | number | { readonly base?: string; readonly value?: string | number; readonly stature?: string };
+        readonly stature?: string;
         readonly reach?: { readonly total?: { readonly melee?: number }; readonly melee?: number };
+        readonly creatureTypes?: unknown;
+        readonly creatureSubtypes?: unknown;
       };
       readonly attributes?: {
         readonly speed?: { readonly land?: { readonly total?: number } };
         readonly cmd?: { readonly total?: number };
+        readonly conditions?: Record<string, boolean | undefined>;
       };
       readonly abilities?: { readonly dex?: { readonly mod?: number } };
     };
     readonly items?: Iterable<{
+      readonly id?: string;
       readonly name?: string;
       readonly type?: string;
       readonly system?: Record<string, unknown>;
     }>;
   } | null;
+}
+
+export interface SceneRegionLike {
+  readonly flags?: Record<string, Record<string, unknown> | undefined>;
+  readonly difficultTerrain?: boolean;
+  readonly shapes?: readonly {
+    readonly type?: string;
+    readonly x?: number;
+    readonly y?: number;
+    readonly width?: number;
+    readonly height?: number;
+    readonly radius?: number;
+  }[];
+  readonly testPoint?: (pt: { x: number; y: number; elevation?: number }) => boolean;
 }
 
 export interface TacticalOverlayRuntimeLike {
@@ -155,6 +192,8 @@ export interface TacticalOverlayRuntimeLike {
       readonly id?: string;
       readonly grid?: { readonly size?: number; readonly distance?: number };
       readonly walls?: Iterable<FoundryWallDocLike>;
+      readonly regions?: Iterable<SceneRegionLike> | { readonly contents?: readonly SceneRegionLike[] };
+      readonly flags?: Record<string, Record<string, unknown> | undefined>;
     } | null;
     readonly interface?: PixiContainerLike | null;
     readonly tokens?: {
@@ -263,41 +302,311 @@ function isEditableElement(target: EventTarget | null): boolean {
   return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable === true;
 }
 
+function unwrapTraitStrings(raw: unknown): string[] {
+  if (!raw) return [];
+  if (typeof raw === "string") {
+    return raw.split(/[,;]/).map((s) => s.trim().toLowerCase()).filter(Boolean);
+  }
+  if (raw instanceof Set) {
+    return Array.from(raw).map((s) => String(s).trim().toLowerCase()).filter(Boolean);
+  }
+  if (Array.isArray(raw)) {
+    return raw.map((s) => String(s).trim().toLowerCase()).filter(Boolean);
+  }
+  if (typeof raw === "object") {
+    const rec = raw as { total?: unknown; value?: unknown; base?: unknown; custom?: unknown };
+    const out = new Set<string>();
+    for (const part of [rec.total, rec.value, rec.base, rec.custom]) {
+      for (const s of unwrapTraitStrings(part)) out.add(s);
+    }
+    return Array.from(out);
+  }
+  return [];
+}
+
+function hasWeaponProp(props: unknown, ...keys: string[]): boolean {
+  if (!props) return false;
+  if (props instanceof Set) {
+    return keys.some((k) => props.has(k));
+  }
+  if (Array.isArray(props)) {
+    const lower = new Set(props.map((p) => String(p).toLowerCase()));
+    return keys.some((k) => lower.has(k));
+  }
+  if (typeof props === "object") {
+    const rec = props as Record<string, unknown>;
+    return keys.some((k) => Boolean(rec[k]));
+  }
+  return false;
+}
+
+function getFirstAction(item: { readonly system?: Record<string, unknown> }): Record<string, unknown> | null {
+  const actions = item.system?.actions;
+  if (!actions) return null;
+  if (Array.isArray(actions)) return (actions[0] as Record<string, unknown> | undefined) ?? null;
+  if (typeof actions === "object") {
+    const iterable = actions as { contents?: unknown[]; [Symbol.iterator]?: () => Iterator<unknown> };
+    if (Array.isArray(iterable.contents)) return (iterable.contents[0] as Record<string, unknown> | undefined) ?? null;
+    if (typeof iterable[Symbol.iterator] === "function") {
+      for (const a of iterable as Iterable<unknown>) {
+        if (a && typeof a === "object") return a as Record<string, unknown>;
+      }
+    }
+    const vals = Object.values(actions as Record<string, unknown>);
+    return (vals[0] as Record<string, unknown> | undefined) ?? null;
+  }
+  return null;
+}
+
+const IUD_STACKING_CLASS_RE = /\b(rogue|barbarian|bloodrager|slayer|skald|ninja|shadowdancer|assassin|stalwart defender)\b/i;
+const FLANK_BYPASS_CLASS_RE = /\b(rogue|ninja|assassin|arcane trickster|vivisectionist)\b/i;
+
 export function adaptCanvasTokenToTactical(
   token: CanvasTokenLike,
   gridSizePx: number,
 ): DragEnemyCandidate {
   const doc = token.document;
   const actor = token.actor;
+  const safeGridPx = Number.isFinite(gridSizePx) && gridSizePx > 0 ? gridSizePx : 100;
   const rawX = Number(token.x ?? doc?.x ?? 0);
   const rawY = Number(token.y ?? doc?.y ?? 0);
-  const gx = Math.round(rawX / gridSizePx);
-  const gy = Math.round(rawY / gridSizePx);
+  const gx = Math.round(rawX / safeGridPx);
+  const gy = Math.round(rawY / safeGridPx);
   const widthSquares = Math.max(1, Math.round(Number(doc?.width ?? 1)));
-  const heightSquares = Math.max(1, Math.round(Number(doc?.height ?? 1)));
-  const size = mapSizeKey(actor?.system?.traits?.size);
-  const rawReach = actor?.system?.traits?.reach?.total?.melee ?? actor?.system?.traits?.reach?.melee;
+  const heightSquares = Math.max(1, Math.round(Number(doc?.height ?? doc?.width ?? 1)));
+  const traits = actor?.system?.traits;
+  const size = mapSizeKey(traits?.size);
+
+  const rawStature =
+    traits?.stature
+    ?? (traits?.size && typeof traits.size === "object" ? traits.size.stature : undefined)
+    ?? actor?.flags?.["pf1-next"]?.stature;
+  const stature: CreatureStature = String(rawStature ?? "").trim().toLowerCase() === "long" ? "long" : "tall";
+
+  const rawReach =
+    actor?.pf1eNext?.stage4?.derived?.reach?.melee
+    ?? actor?.pf1eNext?.stage4?.derived?.reachFt
+    ?? traits?.reach?.total?.melee
+    ?? traits?.reach?.melee;
   const parsedReach = Number(rawReach);
-  const reachFt = rawReach !== undefined && rawReach !== null && Number.isFinite(parsedReach) && parsedReach >= 0
-    ? parsedReach
-    : undefined;
+  const explicitNaturalReachFt =
+    rawReach !== undefined && rawReach !== null && Number.isFinite(parsedReach) && parsedReach >= 0
+      ? parsedReach
+      : undefined;
+  const effectiveNaturalReachFt =
+    explicitNaturalReachFt
+    ?? (stature === "long" ? NATURAL_REACH_LONG_FT[size] : NATURAL_REACH_TALL_FT[size]);
+
   const rawDisp = typeof doc?.disposition === "number" ? doc.disposition : 0;
   const disposition = mapDisposition(rawDisp);
-  const conditions = actor?.statuses ? Array.from(actor.statuses) : [];
+
+  // Collect normalized conditions from actor.statuses and actor.system.attributes.conditions
+  const conditionSet = new Set<string>();
+  if (actor?.statuses) {
+    for (const s of actor.statuses) {
+      const k = String(s).trim().toLowerCase();
+      if (k) conditionSet.add(k);
+    }
+  }
+  const attrConds = actor?.system?.attributes?.conditions;
+  if (attrConds && typeof attrConds === "object") {
+    for (const [k, v] of Object.entries(attrConds)) {
+      if (v === true) conditionSet.add(k.trim().toLowerCase());
+    }
+  }
+  const conditions = Array.from(conditionSet);
+  const isFlatFooted =
+    conditionSet.has("flat-footed")
+    || conditionSet.has("flatfooted")
+    || Boolean(actor?.flags?.["pf1-next"]?.isFlatFooted);
+
   const cmd = Number(actor?.system?.attributes?.cmd?.total);
   const dexMod = Number(actor?.system?.abilities?.dex?.mod);
 
   let hasOutflank = false;
+  let hasPackFlanking = false;
+  let hasSoloTactics = false;
+  let hasGangUp = false;
   let hasImprovedPreciseShot = false;
   let hasCombatReflexes = false;
+  let hasSnapShot = false;
+  let hasImprovedSnapShot = false;
+  let hasShortHaft = false;
+  let hasArmorSpikes = false;
+  let hasBite = false;
+  let hasImprovedUnarmed = false;
+  let allAroundVision = false;
+  let cannotBeFlanked = false;
+  let hasImprovedUncannyDodge = false;
+  let iudClassLevelSum = 0;
+  let flankBypassClassLevelSum = 0;
+
+  let equippedWeaponCount = 0;
+  let hasMeleeWeapon = false;
+  let hasNonReachMeleeWeapon = false;
+  let anyReachWeapon = false;
+  let bestMeleeMaxReachFt: number | undefined;
+  const weaponReachProfiles: WeaponReachProfile[] = [];
+
   if (actor?.items) {
     for (const item of actor.items) {
-      const lower = String(item?.name ?? "").toLowerCase();
-      if (lower.includes("outflank")) hasOutflank = true;
-      if (lower.includes("improved precise shot")) hasImprovedPreciseShot = true;
-      if (lower.includes("combat reflexes")) hasCombatReflexes = true;
+      if (!item || item.system?.disabled === true) continue;
+      const itemType = String(item.type ?? "").toLowerCase();
+      const lower = String(item.name ?? "").trim().toLowerCase();
+
+      if (itemType === "class") {
+        const lvl = Math.max(0, Math.floor(Number(item.system?.level ?? 0) || 0));
+        if (IUD_STACKING_CLASS_RE.test(lower)) iudClassLevelSum += lvl;
+        if (FLANK_BYPASS_CLASS_RE.test(lower)) flankBypassClassLevelSum += lvl;
+      }
+
+      if (itemType === "feat" || itemType === "class") {
+        if (lower.includes("outflank")) hasOutflank = true;
+        if (lower.includes("pack flanking")) hasPackFlanking = true;
+        if (lower.includes("solo tactics")) hasSoloTactics = true;
+        if (lower.includes("gang up")) hasGangUp = true;
+        if (lower.includes("improved precise shot")) hasImprovedPreciseShot = true;
+        if (lower.includes("combat reflexes")) hasCombatReflexes = true;
+        if (lower.includes("all-around vision")) {
+          allAroundVision = true;
+          cannotBeFlanked = true;
+        }
+        if (lower.includes("improved uncanny dodge")) {
+          hasImprovedUncannyDodge = true;
+        }
+        if (lower.includes("improved snap shot")) {
+          hasSnapShot = true;
+          hasImprovedSnapShot = true;
+        } else if (lower.includes("snap shot")) {
+          hasSnapShot = true;
+        }
+        if (lower.includes("short haft")) hasShortHaft = true;
+        if (lower.includes("improved unarmed strike")) hasImprovedUnarmed = true;
+        if (/\bswarm\s+traits\b/i.test(lower)) cannotBeFlanked = true;
+      }
+
+      if (itemType === "weapon" || itemType === "attack") {
+        const isEquipped = item.system?.equipped !== undefined
+          ? Boolean(item.system.equipped)
+          : itemType === "attack";
+        if (!isEquipped) continue;
+
+        equippedWeaponCount += 1;
+        const weaponSubtype = String(item.system?.weaponSubtype ?? "").toLowerCase();
+        const subType = String(item.system?.subType ?? "").toLowerCase();
+        const firstAction = getFirstAction(item);
+        const firstActionType = String(firstAction?.actionType ?? "").toLowerCase();
+        const isRangedItem =
+          weaponSubtype === "ranged"
+          || firstActionType === "rwak"
+          || firstActionType === "rsak";
+
+        if (lower.includes("armor spikes")) hasArmorSpikes = true;
+        if (lower.includes("bite") && subType === "natural") hasBite = true;
+
+        const isReachItem = !isRangedItem && hasWeaponProp(item.system?.properties, "rch", "reach");
+        const explicitItemReach = Number(item.system?.reachFt);
+        const actionRange = firstAction?.range as { value?: unknown; units?: unknown; maxIncrements?: unknown } | undefined;
+        const actionRangeUnits = String(actionRange?.units ?? "").toLowerCase();
+        const actionRangeVal = Number(actionRange?.value);
+
+        let profileMaxReachFt = 0;
+        let profileMinReachFt = 0;
+        if (!isRangedItem) {
+          hasMeleeWeapon = true;
+          if (!isReachItem) hasNonReachMeleeWeapon = true;
+          if (Number.isFinite(explicitItemReach) && explicitItemReach >= 0) {
+            profileMaxReachFt = explicitItemReach;
+          } else if (
+            (actionRangeUnits === "ft" || actionRangeUnits === "reach" || actionRangeUnits === "melee")
+            && Number.isFinite(actionRangeVal)
+            && actionRangeVal > 0
+          ) {
+            profileMaxReachFt = actionRangeVal;
+          } else if (isReachItem) {
+            profileMaxReachFt = effectiveNaturalReachFt * 2;
+          } else {
+            profileMaxReachFt = effectiveNaturalReachFt;
+          }
+          if (isReachItem) {
+            anyReachWeapon = true;
+            profileMinReachFt = effectiveNaturalReachFt;
+          }
+          bestMeleeMaxReachFt = Math.max(bestMeleeMaxReachFt ?? 0, profileMaxReachFt);
+        }
+
+        weaponReachProfiles.push({
+          ...(item.id ? { id: String(item.id) } : {}),
+          name: String(item.name ?? "Weapon"),
+          isRanged: isRangedItem,
+          isReachWeapon: isReachItem,
+          maxReachFt: profileMaxReachFt,
+          minReachFt: profileMinReachFt,
+        });
+      }
     }
   }
+
+  // Fallback to actor.classes map when class items are not enumerated
+  if (actor?.classes && typeof actor.classes === "object") {
+    if (iudClassLevelSum === 0) {
+      for (const [clsKey, clsObj] of Object.entries(actor.classes)) {
+        if (IUD_STACKING_CLASS_RE.test(clsKey)) {
+          iudClassLevelSum += Math.max(0, Math.floor(Number(clsObj?.level ?? 0) || 0));
+        }
+      }
+    }
+    if (flankBypassClassLevelSum === 0) {
+      for (const [clsKey, clsObj] of Object.entries(actor.classes)) {
+        if (FLANK_BYPASS_CLASS_RE.test(clsKey)) {
+          flankBypassClassLevelSum += Math.max(0, Math.floor(Number(clsObj?.level ?? 0) || 0));
+        }
+      }
+    }
+  }
+
+  // Creature types/subtypes with absolute flanking immunity (Elemental, Ooze, Swarm)
+  const creatureTypes = unwrapTraitStrings(traits?.creatureTypes);
+  const creatureSubtypes = unwrapTraitStrings(traits?.creatureSubtypes);
+  if (
+    creatureTypes.some((t) => t === "ooze" || t === "elemental" || t === "swarm")
+    || creatureSubtypes.includes("swarm")
+  ) {
+    cannotBeFlanked = true;
+  }
+
+  const explicitIudLevel = Number(actor?.flags?.["pf1-next"]?.improvedUncannyDodgeLevel);
+  const improvedUncannyDodgeLevel = hasImprovedUncannyDodge
+    ? (Number.isFinite(explicitIudLevel) && explicitIudLevel > 0
+        ? Math.floor(explicitIudLevel)
+        : (iudClassLevelSum > 0
+            ? iudClassLevelSum
+            : Math.max(1, Math.floor(Number(actor?.system?.details?.level?.value ?? 1) || 1))))
+    : (Number.isFinite(explicitIudLevel) && explicitIudLevel > 0 ? Math.floor(explicitIudLevel) : undefined);
+
+  const explicitFlankBypassLevel = Number(actor?.flags?.["pf1-next"]?.flankingClassLevel);
+  const attackerFlankingClassLevel =
+    Number.isFinite(explicitFlankBypassLevel) && explicitFlankBypassLevel > 0
+      ? Math.floor(explicitFlankBypassLevel)
+      : (flankBypassClassLevelSum > 0 ? flankBypassClassLevelSum : undefined);
+
+  const rawCompanionId = doc?.flags?.["pf1-next"]?.companionId ?? actor?.flags?.["pf1-next"]?.companionId;
+  const companionId = typeof rawCompanionId === "string" && rawCompanionId.trim().length > 0
+    ? rawCompanionId.trim()
+    : undefined;
+
+  const hasAdjacentMeleeBackup =
+    hasNonReachMeleeWeapon || hasArmorSpikes || hasBite || hasShortHaft || hasImprovedUnarmed;
+  const rangedOnly = equippedWeaponCount > 0 && !hasMeleeWeapon && !hasAdjacentMeleeBackup;
+  const isReachWeapon = anyReachWeapon;
+  const maxReachFt =
+    !rangedOnly && bestMeleeMaxReachFt !== undefined && (isReachWeapon || bestMeleeMaxReachFt > effectiveNaturalReachFt)
+      ? bestMeleeMaxReachFt
+      : undefined;
+  const minReachFt =
+    !rangedOnly && isReachWeapon
+      ? (hasAdjacentMeleeBackup ? 0 : effectiveNaturalReachFt)
+      : undefined;
 
   return {
     id: String(token.id ?? doc?.id ?? ""),
@@ -305,7 +614,19 @@ export function adaptCanvasTokenToTactical(
     x: gx,
     y: gy,
     size,
-    ...(reachFt !== undefined ? { naturalReachFt: reachFt } : {}),
+    stature,
+    ...(explicitNaturalReachFt !== undefined ? { naturalReachFt: explicitNaturalReachFt } : {}),
+    ...(maxReachFt !== undefined ? { maxReachFt } : {}),
+    ...(minReachFt !== undefined ? { minReachFt } : {}),
+    ...(weaponReachProfiles.length > 0 ? { weaponReachProfiles } : {}),
+    isReachWeapon,
+    rangedOnly,
+    hasSnapShot,
+    hasImprovedSnapShot,
+    hasArmorSpikes,
+    hasBite,
+    hasShortHaft,
+    ...(hasAdjacentMeleeBackup && isReachWeapon ? { threatensAdjacent: true } : {}),
     widthSquares,
     heightSquares,
     disposition,
@@ -313,12 +634,21 @@ export function adaptCanvasTokenToTactical(
     cmd: Number.isFinite(cmd) ? cmd : 10,
     dexMod: Number.isFinite(dexMod) ? dexMod : 0,
     hasOutflank,
+    hasPackFlanking,
+    hasSoloTactics,
+    hasGangUp,
+    ...(companionId ? { companionId } : {}),
     hasImprovedPreciseShot,
     hasCombatReflexes,
+    allAroundVision,
+    cannotBeFlanked,
+    ...(improvedUncannyDodgeLevel !== undefined ? { improvedUncannyDodgeLevel } : {}),
+    ...(attackerFlankingClassLevel !== undefined ? { attackerFlankingClassLevel } : {}),
+    isFlatFooted,
     conditions,
     hidden: doc?.hidden === true,
     visible: token.visible !== false,
-    invisible: conditions.includes("invisible"),
+    invisible: conditionSet.has("invisible"),
     rawDisposition: rawDisp,
     levelId: doc?.level ?? null,
   };
@@ -375,6 +705,7 @@ export class TacticalOverlayController {
   #dragActive = false;
   #dragMover: CanvasTokenLike | null = null;
   #dragPath: GridCoord[] = [];
+  #dragDifficultTerrainOverride: boolean | undefined = undefined;
   #withdrawActive = false;
   #acrobaticsState: AcrobaticsToggleState = "off";
   #lastDragPlan: DragMovementPlan | null = null;
@@ -740,14 +1071,45 @@ export class TacticalOverlayController {
 
     let badgeSlot = 0;
 
-    // 1. Subtle reach footprint around attacker (cool steel-blue outline)
+    // 1. Subtle reach footprint around attacker (cool steel-blue outline + slate dead-zone donut when present)
     const reachRing = computeReachRing(attackerAdapted, { offTurnOnly: false, gridSizePx });
-    this.#gfx.lineStyle?.(1.5, COLOR_STEEL, 0.42);
-    this.#gfx.beginFill?.(COLOR_STEEL, 0.06);
-    for (const sq of reachRing.threatenedSquares) {
-      this.#gfx.drawRect?.(sq.x * gridSizePx + 2, sq.y * gridSizePx + 2, gridSizePx - 4, gridSizePx - 4);
+    if (reachRing.threatenedSquares.length > 0) {
+      this.#gfx.lineStyle?.(1.5, COLOR_STEEL, 0.42);
+      this.#gfx.beginFill?.(COLOR_STEEL, 0.06);
+      for (const sq of reachRing.threatenedSquares) {
+        this.#gfx.drawRect?.(sq.x * gridSizePx + 2, sq.y * gridSizePx + 2, gridSizePx - 4, gridSizePx - 4);
+      }
+      this.#gfx.endFill?.();
     }
-    this.#gfx.endFill?.();
+    if (reachRing.deadZoneSquares.length > 0) {
+      this.#gfx.lineStyle?.(1.25, COLOR_SLATE, 0.38);
+      this.#gfx.beginFill?.(COLOR_SLATE, 0.05);
+      for (const sq of reachRing.deadZoneSquares) {
+        this.#gfx.drawRect?.(sq.x * gridSizePx + 4, sq.y * gridSizePx + 4, gridSizePx - 8, gridSizePx - 8);
+      }
+      this.#gfx.endFill?.();
+    }
+
+    // 1b. Consolidated opt-in hover aura rings (5-10-5 grid cells, zero duplicate hoverToken layer)
+    const visibleAuras = getVisibleHoverAurasForToken(hoveredToken, this.#runtime as Record<string, unknown>);
+    if (visibleAuras.length > 0) {
+      const hoveredFootprint = getTokenFootprint(hoveredAdapted);
+      const gridDistFt = Number(this.#runtime.canvas?.scene?.grid?.distance ?? 5) || 5;
+      for (const ring of visibleAuras) {
+        const radiusSq = Math.ceil(ring.radiusFt / gridDistFt);
+        this.#gfx.lineStyle?.(1.25, ring.color, Math.min(0.6, ring.alpha * 2.4));
+        this.#gfx.beginFill?.(ring.color, ring.alpha * 0.7);
+        for (let gy = hoveredFootprint.minY - radiusSq; gy < hoveredFootprint.maxY + radiusSq; gy += 1) {
+          for (let gx = hoveredFootprint.minX - radiusSq; gx < hoveredFootprint.maxX + radiusSq; gx += 1) {
+            const distFt = measureFootprintToSquareFt(hoveredFootprint, { x: gx, y: gy });
+            if (distFt <= ring.radiusFt) {
+              this.#gfx.drawRect?.(gx * gridSizePx + 2, gy * gridSizePx + 2, gridSizePx - 4, gridSizePx - 4);
+            }
+          }
+        }
+        this.#gfx.endFill?.();
+      }
+    }
 
     // 2. If hovering another token while controlling a PC, evaluate flanking, 1-step flank whisper, and cover
     if (targetAdapted) {
@@ -802,14 +1164,23 @@ export class TacticalOverlayController {
         }
       }
 
+      // Infer attackKind from attacker's active weapon capability & distance rather than hardcoding "ranged".
+      const distToTargetFt = measureTokenDistanceFt(attackerAdapted, targetAdapted);
+      const coverAttackKind: TacticalAttackKind = attackerAdapted.rangedOnly
+        ? "ranged"
+        : (reachRing.maxReachFt > 0 && distToTargetFt <= reachRing.maxReachFt ? "melee" : "ranged");
+
       const cover = evaluateCover(attackerAdapted, targetAdapted, {
-        attackKind: "ranged",
+        attackKind: coverAttackKind,
         walls,
         creatures: visibleOthers.filter((t) => t.id !== targetAdapted.id),
         gridSizePx,
       });
       if (cover.effectiveCoverLevel !== "none" && cover.badge) {
-        const lineColor = cover.effectiveCoverLevel === "soft" ? COLOR_SLATE : COLOR_CRIMSON;
+        const lineColor =
+          cover.effectiveCoverLevel === "soft" || cover.effectiveCoverLevel === "partial"
+            ? COLOR_SLATE
+            : COLOR_CRIMSON;
         this.#gfx.lineStyle?.(1.75, lineColor, 0.65);
         for (const ray of cover.renderRays) {
           if (ray.kind !== "cover-ray-clear") {
@@ -836,7 +1207,11 @@ export class TacticalOverlayController {
     return this.#dragActive ? (this.#dragMover?.id ?? null) : null;
   }
 
-  onDragWaypoints(moverToken: CanvasTokenLike, waypointsGrid: readonly GridCoord[]): DragMovementPlan | null {
+  onDragWaypoints(
+    moverToken: CanvasTokenLike,
+    waypointsGrid: readonly GridCoord[],
+    options?: { readonly difficultTerrain?: boolean },
+  ): DragMovementPlan | null {
     this.#cancelHoverTimer();
     if (!moverToken || waypointsGrid.length <= 1) {
       this.cancelDrag();
@@ -852,7 +1227,59 @@ export class TacticalOverlayController {
     this.#dragActive = true;
     this.#dragMover = moverToken;
     this.#dragPath = waypointsGrid.map((p) => ({ x: Math.round(p.x), y: Math.round(p.y) }));
+    this.#dragDifficultTerrainOverride = options?.difficultTerrain;
     return this.#recomputeActiveDrag();
+  }
+
+  #detectPathDifficultTerrain(moverToken: CanvasTokenLike, gridSizePx: number): boolean {
+    if (this.#dragDifficultTerrainOverride !== undefined) {
+      return this.#dragDifficultTerrainOverride;
+    }
+    if (moverToken.document?.flags?.["pf1-next"]?.difficultTerrain === true) return true;
+    const scene = this.#runtime.canvas?.scene;
+    if (scene?.flags?.["pf1-next"]?.difficultTerrain === true) return true;
+
+    const rawRegions = scene?.regions;
+    if (!rawRegions) return false;
+    let regionList: readonly SceneRegionLike[] = [];
+    if (Array.isArray(rawRegions)) {
+      regionList = rawRegions;
+    } else if (typeof rawRegions === "object") {
+      const col = rawRegions as { contents?: readonly SceneRegionLike[]; [Symbol.iterator]?: () => Iterator<SceneRegionLike> };
+      if (Array.isArray(col.contents)) regionList = col.contents;
+      else if (typeof col[Symbol.iterator] === "function") regionList = Array.from(col as Iterable<SceneRegionLike>);
+    }
+
+    for (const region of regionList) {
+      const isDiff = region?.difficultTerrain === true || region?.flags?.["pf1-next"]?.difficultTerrain === true;
+      if (!isDiff) continue;
+      for (let i = 1; i < this.#dragPath.length; i += 1) {
+        const sq = this.#dragPath[i]!;
+        const pt = { x: (sq.x + 0.5) * gridSizePx, y: (sq.y + 0.5) * gridSizePx };
+        if (typeof region.testPoint === "function") {
+          try {
+            if (region.testPoint(pt)) return true;
+          } catch {
+            // Ignore partial mock errors
+          }
+        } else if (Array.isArray(region.shapes)) {
+          for (const sh of region.shapes) {
+            const sx = Number(sh.x ?? 0);
+            const sy = Number(sh.y ?? 0);
+            const sw = Number(sh.width ?? 0);
+            const shH = Number(sh.height ?? 0);
+            if (sw > 0 && shH > 0 && pt.x >= sx && pt.x <= sx + sw && pt.y >= sy && pt.y <= sy + shH) {
+              return true;
+            }
+            const sr = Number(sh.radius ?? 0);
+            if (sr > 0 && (pt.x - sx) ** 2 + (pt.y - sy) ** 2 <= sr * sr) {
+              return true;
+            }
+          }
+        }
+      }
+    }
+    return false;
   }
 
   #recomputeActiveDrag(): DragMovementPlan | null {
@@ -862,13 +1289,14 @@ export class TacticalOverlayController {
     const isGM = this.isGmView();
     const privacyMode = isGM ? "gm" : "player";
     const moverAdapted = adaptCanvasTokenToTactical(this.#dragMover, gridSizePx);
+    const difficultTerrain = this.#detectPathDifficultTerrain(this.#dragMover, gridSizePx);
     const pathHash = buildDragPathHash(
       moverAdapted.id,
       this.#dragPath,
       this.#withdrawActive,
       this.#acrobaticsState,
     );
-    const renderKey = `drag|${pathHash}|gm:${isGM ? 1 : 0}`;
+    const renderKey = `drag|${pathHash}|dt:${difficultTerrain ? 1 : 0}|gm:${isGM ? 1 : 0}`;
     if (renderKey === this.#lastRenderKey && this.#lastDragPlan) {
       return this.#lastDragPlan;
     }
@@ -883,7 +1311,7 @@ export class TacticalOverlayController {
       .filter((t) => t.disposition === moverAdapted.disposition || t.disposition === "neutral");
 
     const walls = this.#getSceneWalls(moverAdapted.levelId);
-    const baseSpeedFt = Number(this.#dragMover.actor?.system?.attributes?.speed?.land?.total ?? 30);
+    const rawSpeed = Number(this.#dragMover.actor?.system?.attributes?.speed?.land?.total ?? 30);
 
     const plan = buildDragMovementPlan({
       mover: moverAdapted,
@@ -891,9 +1319,10 @@ export class TacticalOverlayController {
       enemies,
       occupants,
       walls,
-      baseSpeedFt: Number.isFinite(baseSpeedFt) && baseSpeedFt > 0 ? baseSpeedFt : 30,
+      baseSpeedFt: Number.isFinite(rawSpeed) && rawSpeed >= 0 ? rawSpeed : 30,
       withdrawActive: this.#withdrawActive,
       acrobaticsState: this.#acrobaticsState,
+      difficultTerrain,
       privacyMode,
       gridSizePx,
     });
@@ -996,6 +1425,7 @@ export class TacticalOverlayController {
     this.#dragActive = false;
     this.#dragMover = null;
     this.#dragPath = [];
+    this.#dragDifficultTerrainOverride = undefined;
     this.#withdrawActive = false;
     this.#acrobaticsState = "off";
     this.#lastDragPlan = null;

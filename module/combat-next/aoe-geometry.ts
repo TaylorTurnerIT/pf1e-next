@@ -11,6 +11,53 @@
 
 export const NEG_INF_WIRE_SENTINEL = "__PF1_NEG_INF__";
 export const POS_INF_WIRE_SENTINEL = "__PF1_POS_INF__";
+const AOE_RAY_NUDGE = 1e-4;
+
+function nudgeOriginToward(
+  origin: { readonly x: number; readonly y: number },
+  target: { readonly x: number; readonly y: number },
+): { x: number; y: number } {
+  const dx = target.x - origin.x;
+  const dy = target.y - origin.y;
+  const dist = Math.hypot(dx, dy);
+  if (dist <= 1e-4) return { x: origin.x, y: origin.y };
+  const t = Math.min(AOE_RAY_NUDGE, 0.05 / dist);
+  return {
+    x: origin.x + dx * t,
+    y: origin.y + dy * t,
+  };
+}
+
+function pf1GridDistanceFt(dxCells: number, dyCells: number, gridDistFt = 5): number {
+  const adx = Math.abs(dxCells);
+  const ady = Math.abs(dyCells);
+  return (Math.max(adx, ady) + Math.floor(Math.min(adx, ady) / 2)) * gridDistFt;
+}
+
+function isOnGridLine(coordPx: number, gridPx: number): boolean {
+  const eps = Math.max(1e-3, gridPx * 1e-4);
+  return Math.abs(coordPx - Math.round(coordPx / gridPx) * gridPx) <= eps;
+}
+
+function measureGridCellDistanceFromOriginFt(
+  ox: number,
+  oy: number,
+  gx: number,
+  gy: number,
+  gridPx: number,
+  gridDistFt: number,
+): number {
+  if (isOnGridLine(ox, gridPx) && isOnGridLine(oy, gridPx)) {
+    const ix = Math.round(ox / gridPx);
+    const iy = Math.round(oy / gridPx);
+    const farDx = Math.max(Math.abs(gx - ix), Math.abs(gx + 1 - ix));
+    const farDy = Math.max(Math.abs(gy - iy), Math.abs(gy + 1 - iy));
+    return pf1GridDistanceFt(farDx, farDy, gridDistFt);
+  }
+  const ogx = Math.floor(ox / gridPx);
+  const ogy = Math.floor(oy / gridPx);
+  return pf1GridDistanceFt(gx - ogx, gy - ogy, gridDistFt);
+}
 
 export interface RegionElevationBounds {
   readonly bottom?: number | string | null;
@@ -440,11 +487,17 @@ function pointInPolygon2D(
  * Pure 2D horizontal membership test for a single Foundry v14 Region shape:
  * `circle`, `ellipse`, `rectangle`/`rect` (with `anchorX`/`anchorY`/`rotation`),
  * `cone`, `line`/`ray`, `emanation` (with `base` + `radius`), `ring`, and `polygon`.
+ *
+ * When `shape.gridBased !== false`, bursts/circles, emanations, rings, cones, and lines
+ * use exact PF1e CRB pp. 193, 214 5-10-5 grid-intersection measurement and single-row
+ * 5-ft cardinal line traversal.
  */
 export function testSingleShape2D(
   shape: V14RegionShapeData,
   pt: { x: number; y: number },
   pxPerFt = 20,
+  gridSizePx?: number,
+  gridDistanceFt = 5,
 ): boolean {
   if (typeof shape.testPoint === "function") {
     try {
@@ -456,6 +509,12 @@ export function testSingleShape2D(
   const shapeType = String(shape.type ?? "circle").toLowerCase();
   const sx = Number(shape.x ?? 0);
   const sy = Number(shape.y ?? 0);
+  const safePxPerFt = Number.isFinite(pxPerFt) && pxPerFt > 0 ? pxPerFt : 20;
+  const safeGridDistFt = Number.isFinite(gridDistanceFt) && gridDistanceFt > 0 ? gridDistanceFt : 5;
+  const gridPx = Number.isFinite(Number(gridSizePx)) && Number(gridSizePx) > 0
+    ? Number(gridSizePx)
+    : safeGridDistFt * safePxPerFt;
+  const useGrid5105 = shape.gridBased !== false;
 
   if (shapeType === "polygon") {
     return Array.isArray(shape.points) ? pointInPolygon2D(pt, shape.points) : false;
@@ -501,12 +560,28 @@ export function testSingleShape2D(
   if (shapeType === "cone") {
     const r = Number(shape.radius ?? 0);
     if (r <= 0) return false;
+    const coneAngle = Math.max(1, Number(shape.angle ?? 90));
+    const rotDeg = Number(shape.rotation ?? 0);
+
+    if (useGrid5105) {
+      const dx = pt.x - sx;
+      const dy = pt.y - sy;
+      if (dx * dx + dy * dy < 1e-4) return true;
+      const gx = Math.floor(pt.x / gridPx);
+      const gy = Math.floor(pt.y / gridPx);
+      const radiusFt = r / safePxPerFt;
+      const cellDistFt = measureGridCellDistanceFromOriginFt(sx, sy, gx, gy, gridPx, safeGridDistFt);
+      if (cellDistFt > radiusFt + 1e-6) return false;
+      const ptDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
+      let diff = ((((ptDeg - rotDeg) % 360) + 540) % 360) - 180;
+      diff = Math.abs(diff);
+      return diff <= coneAngle / 2 + 0.5;
+    }
+
     const dx = pt.x - sx;
     const dy = pt.y - sy;
     if (dx * dx + dy * dy > r * r + 1) return false;
     if (dx * dx + dy * dy < 1e-4) return true;
-    const coneAngle = Math.max(1, Number(shape.angle ?? 90));
-    const rotDeg = Number(shape.rotation ?? 0);
     const ptDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
     let diff = ((((ptDeg - rotDeg) % 360) + 540) % 360) - 180;
     diff = Math.abs(diff);
@@ -515,11 +590,58 @@ export function testSingleShape2D(
 
   if (shapeType === "line" || shapeType === "ray") {
     const len = Number(shape.length ?? shape.radius ?? 0);
-    const wid = Math.max(1, Number(shape.width ?? 5 * pxPerFt));
+    const wid = Math.max(1, Number(shape.width ?? safeGridDistFt * safePxPerFt));
     if (len <= 0) return false;
     const rotRad = (Number(shape.rotation ?? 0) * Math.PI) / 180;
     const cosR = Math.cos(rotRad);
     const sinR = Math.sin(rotRad);
+
+    if (useGrid5105) {
+      const gx = Math.floor(pt.x / gridPx);
+      const gy = Math.floor(pt.y / gridPx);
+      const lengthFt = len / safePxPerFt;
+
+      if (wid <= gridPx + 1) {
+        // Strict single-row 5-ft cardinal line (CRB p. 214: occupies one 5-ft square side, never 10 ft wide).
+        if (Math.abs(sinR) <= 1e-6) {
+          const lineGy = Math.floor((sy + 1e-4) / gridPx);
+          if (gy !== lineGy) return false;
+          const cx = (gx + 0.5) * gridPx;
+          const ex = sx + cosR * len;
+          return cx >= Math.min(sx, ex) - 1e-4 && cx <= Math.max(sx, ex) + 1e-4;
+        }
+        if (Math.abs(cosR) <= 1e-6) {
+          const lineGx = Math.floor((sx + 1e-4) / gridPx);
+          if (gx !== lineGx) return false;
+          const cy = (gy + 0.5) * gridPx;
+          const ey = sy + sinR * len;
+          return cy >= Math.min(sy, ey) - 1e-4 && cy <= Math.max(sy, ey) + 1e-4;
+        }
+
+        // Angled / diagonal 5-ft supercover line with PF1e 5-10-5 length bound.
+        const cellDistFt = measureGridCellDistanceFromOriginFt(sx, sy, gx, gy, gridPx, safeGridDistFt);
+        if (cellDistFt > lengthFt + 1e-6) return false;
+        const tx1 = (gx * gridPx - sx) / cosR;
+        const tx2 = ((gx + 1) * gridPx - sx) / cosR;
+        const ty1 = (gy * gridPx - sy) / sinR;
+        const ty2 = ((gy + 1) * gridPx - sy) / sinR;
+        const tEnter = Math.max(0, Math.min(tx1, tx2), Math.min(ty1, ty2));
+        const tExit = Math.min(Math.max(tx1, tx2), Math.max(ty1, ty2));
+        return tExit > tEnter + 1e-4;
+      }
+
+      // Wider grid-based line (e.g. 10-ft wide): evaluate at cell center with 5-10-5 length cap.
+      const cellDistFt = measureGridCellDistanceFromOriginFt(sx, sy, gx, gy, gridPx, safeGridDistFt);
+      if (cellDistFt > lengthFt + 1e-6) return false;
+      const cx = (gx + 0.5) * gridPx;
+      const cy = (gy + 0.5) * gridPx;
+      const dx = cx - sx;
+      const dy = cy - sy;
+      const along = dx * cosR + dy * sinR;
+      const perp = Math.abs(-dx * sinR + dy * cosR);
+      return along >= -1 && along <= len + 1 && perp <= wid / 2 - 1e-3;
+    }
+
     const dx = pt.x - sx;
     const dy = pt.y - sy;
     const along = dx * cosR + dy * sinR;
@@ -531,6 +653,14 @@ export function testSingleShape2D(
     const outerR = Number(shape.radius ?? 0);
     const innerR = Math.max(0, Number(shape.innerRadius ?? shape.holeRadius ?? 0));
     if (outerR <= 0) return false;
+    if (useGrid5105) {
+      const gx = Math.floor(pt.x / gridPx);
+      const gy = Math.floor(pt.y / gridPx);
+      const outerFt = outerR / safePxPerFt;
+      const innerFt = innerR / safePxPerFt;
+      const cellDistFt = measureGridCellDistanceFromOriginFt(sx, sy, gx, gy, gridPx, safeGridDistFt);
+      return cellDistFt <= outerFt + 1e-6 && (innerFt <= 0 || cellDistFt > innerFt + 1e-6);
+    }
     const dx = pt.x - sx;
     const dy = pt.y - sy;
     const d2 = dx * dx + dy * dy;
@@ -541,6 +671,31 @@ export function testSingleShape2D(
     const r = Number(shape.radius ?? 0);
     if (r < 0) return false;
     const base = shape.base;
+    if (useGrid5105) {
+      const gx = Math.floor(pt.x / gridPx);
+      const gy = Math.floor(pt.y / gridPx);
+      const radiusFt = r / safePxPerFt;
+      if (base && typeof base === "object") {
+        const baseW = Number((base as { width?: number }).width ?? 0);
+        const baseH = Number((base as { height?: number }).height ?? 0);
+        const baseX = Number((base as { x?: number }).x ?? sx);
+        const baseY = Number((base as { y?: number }).y ?? sy);
+        if (baseW > 0 && baseH > 0) {
+          const minGx = Math.floor((baseX + 1e-4) / gridPx);
+          const minGy = Math.floor((baseY + 1e-4) / gridPx);
+          const maxGx = Math.max(minGx + 1, Math.round((baseX + baseW) / gridPx));
+          const maxGy = Math.max(minGy + 1, Math.round((baseY + baseH) / gridPx));
+          const clampedX = Math.min(Math.max(gx, minGx), maxGx - 1);
+          const clampedY = Math.min(Math.max(gy, minGy), maxGy - 1);
+          return pf1GridDistanceFt(gx - clampedX, gy - clampedY, safeGridDistFt) <= radiusFt + 1e-6;
+        }
+        const baseR = Number((base as { radius?: number }).radius ?? 0);
+        const totalFt = (baseR + r) / safePxPerFt;
+        return measureGridCellDistanceFromOriginFt(baseX, baseY, gx, gy, gridPx, safeGridDistFt) <= totalFt + 1e-6;
+      }
+      return measureGridCellDistanceFromOriginFt(sx, sy, gx, gy, gridPx, safeGridDistFt) <= radiusFt + 1e-6;
+    }
+
     if (base && typeof base === "object") {
       const baseW = Number((base as { width?: number }).width ?? 0);
       const baseH = Number((base as { height?: number }).height ?? 0);
@@ -563,9 +718,15 @@ export function testSingleShape2D(
     return dx * dx + dy * dy <= r * r + 1;
   }
 
-  // Default: circle
+  // Default: circle / burst
   const r = Number(shape.radius ?? 0);
   if (r <= 0) return false;
+  if (useGrid5105) {
+    const gx = Math.floor(pt.x / gridPx);
+    const gy = Math.floor(pt.y / gridPx);
+    const radiusFt = r / safePxPerFt;
+    return measureGridCellDistanceFromOriginFt(sx, sy, gx, gy, gridPx, safeGridDistFt) <= radiusFt + 1e-6;
+  }
   const dx = pt.x - sx;
   const dy = pt.y - sy;
   return dx * dx + dy * dy <= r * r + 1;
@@ -582,6 +743,8 @@ export function testComposedRegionHorizontal(
   pt: { x: number; y: number },
   polygonTree?: RegionPolygonTreeLike | null,
   pxPerFt = 20,
+  gridSizePx?: number,
+  gridDistanceFt = 5,
 ): boolean {
   if (polygonTree && typeof polygonTree.testPoint === "function") {
     try {
@@ -593,7 +756,7 @@ export function testComposedRegionHorizontal(
   let inside = false;
   for (const shape of shapes) {
     if (!shape) continue;
-    if (testSingleShape2D(shape, pt, pxPerFt)) {
+    if (testSingleShape2D(shape, pt, pxPerFt, gridSizePx, gridDistanceFt)) {
       inside = shape.hole === true ? false : true;
     }
   }
@@ -706,7 +869,8 @@ export function computeSpreadReachableCells(input: ComputeSpreadInput): Map<stri
     ];
     for (const [gx, gy] of seedCells) {
       const center = cellCenter(gx, gy);
-      if (!isWallBlocked({ x: originX, y: originY }, center)) {
+      const nudgedOrigin = nudgeOriginToward({ x: originX, y: originY }, center);
+      if (!isWallBlocked(nudgedOrigin, center)) {
         pushNode({ gx, gy, parity: 1, costFt: gridDistanceFt });
       }
     }
@@ -943,21 +1107,37 @@ export function evaluateReplayGeometryContainsToken(
     const dx = pt.x - loeOrigin.x;
     const dy = pt.y - loeOrigin.y;
     if (dx * dx + dy * dy < 1e-4) return true;
-    return !wallTester(loeOrigin, pt);
+    const nudgedOrigin = nudgeOriginToward(loeOrigin, pt);
+    return !wallTester(nudgedOrigin, pt);
   };
 
-  const sphericalTypes = new Set(["circle", "burst", "cone", "emanation", "ring"]);
+  const sphericalTypes = new Set(["circle", "burst", "emanation", "ring"]);
   const primaryRadiusPx = Number(geom.radius ?? shapes[0]?.radius ?? 0);
   const checkSpherical3D = sphericalTypes.has(shapeType) && primaryRadiusPx > 0 && Math.abs(dzPx) > 1e-4;
+  const checkCone3D = shapeType === "cone" && primaryRadiusPx > 0 && Math.abs(dzPx) > 1e-4;
+  const coneHalfTan = checkCone3D
+    ? Math.tan(((Math.max(1, Number(geom.angle ?? shapes[0]?.angle ?? 90)) / 2) * Math.PI) / 180)
+    : 0;
 
   return points.some((pt) => {
-    if (!testComposedRegionHorizontal(shapes, pt, geom.polygonTree, pxPerFt)) {
+    if (!testComposedRegionHorizontal(shapes, pt, geom.polygonTree, pxPerFt, gridPx, gridDistFt)) {
       return false;
     }
     if (checkSpherical3D) {
       const dx = pt.x - geom.x;
       const dy = pt.y - geom.y;
       if (dx * dx + dy * dy + dzPx * dzPx > primaryRadiusPx * primaryRadiusPx + 1) {
+        return false;
+      }
+    }
+    if (checkCone3D) {
+      const dx = pt.x - geom.x;
+      const dy = pt.y - geom.y;
+      const horizDist = Math.hypot(dx, dy);
+      if (dx * dx + dy * dy + dzPx * dzPx > primaryRadiusPx * primaryRadiusPx + 1) {
+        return false;
+      }
+      if (Math.abs(dzPx) > horizDist * coneHalfTan + 1e-4) {
         return false;
       }
     }

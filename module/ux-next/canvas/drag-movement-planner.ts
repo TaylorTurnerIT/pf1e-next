@@ -96,6 +96,7 @@ export interface DragMovementPlan {
   readonly provokingEnemyCount: number;
   readonly chargeTargetId: string | null;
   readonly chargeEligible: boolean;
+  readonly acrobaticsHalfSpeedExceeded?: boolean;
   readonly threatPerimeters: readonly DragThreatPerimeter[];
   readonly pathHighlights: readonly DragPathTileHighlight[];
   readonly provokingVectors: readonly DragProvokingVector[];
@@ -127,12 +128,13 @@ const COLOR_STEEL = 0x6eb8cc;
 const COLOR_SLATE = 0x6c8aa5;
 const COLOR_GREEN = 0x53c987;
 
+// CRB p. 198: Staggered creatures CAN take a restricted standard-action Charge up to 1x baseSpeedFt!
 const CHARGE_BLOCKING_CONDITIONS = new Set([
   "fatigued",
   "exhausted",
-  "staggered",
   "prone",
   "grappled",
+  "pinned",
   "entangled",
   "paralyzed",
   "stunned",
@@ -141,6 +143,21 @@ const CHARGE_BLOCKING_CONDITIONS = new Set([
   "helpless",
   "unconscious",
   "dead",
+]);
+
+const FIVE_FOOT_STEP_BLOCKING_CONDITIONS = new Set([
+  "prone",
+  "grappled",
+  "pinned",
+  "paralyzed",
+  "stunned",
+  "dazed",
+  "nauseated",
+  "helpless",
+  "unconscious",
+  "dead",
+  "petrified",
+  "cowering",
 ]);
 
 function isEnemyVisibleToPlanner(
@@ -230,6 +247,72 @@ function segmentCrossesWall(a: Point2D, b: Point2D, walls: readonly WallSegment[
 }
 
 /**
+ * Checks whether moving `mover`'s full occupied footprint (`1x1..6x6`) along `path`
+ * crosses any solid wall — including every footprint square track, diagonal hard corners
+ * (CRB p. 193), and internal footprint straddling.
+ */
+function sweptFootprintCrossesWall(
+  mover: TacticalToken,
+  path: readonly GridCoord[],
+  walls: readonly WallSegment[],
+): boolean {
+  if (walls.length === 0 || path.length < 2) return false;
+  const fp = getTokenFootprint(mover);
+  const start = path[0]!;
+  const end = path[path.length - 1]!;
+
+  // 1. Check direct start-to-end ray for every square in the mover's footprint.
+  for (let ox = 0; ox < fp.width; ox += 1) {
+    for (let oy = 0; oy < fp.height; oy += 1) {
+      const a: Point2D = { x: start.x + ox + 0.5, y: start.y + oy + 0.5 };
+      const b: Point2D = { x: end.x + ox + 0.5, y: end.y + oy + 0.5 };
+      if (segmentCrossesWall(a, b, walls)) return true;
+    }
+  }
+
+  // 2. Check every adjacent step for every footprint square (including diagonal hard corners and footprint straddling).
+  for (let i = 0; i < path.length - 1; i += 1) {
+    const cur = path[i]!;
+    const nxt = path[i + 1]!;
+    const dx = nxt.x - cur.x;
+    const dy = nxt.y - cur.y;
+    const isDiag = dx !== 0 && dy !== 0;
+
+    for (let ox = 0; ox < fp.width; ox += 1) {
+      for (let oy = 0; oy < fp.height; oy += 1) {
+        const fromPt: Point2D = { x: cur.x + ox + 0.5, y: cur.y + oy + 0.5 };
+        const toPt: Point2D = { x: nxt.x + ox + 0.5, y: nxt.y + oy + 0.5 };
+        if (segmentCrossesWall(fromPt, toPt, walls)) return true;
+        if (isDiag) {
+          // CRB p. 193: Cannot move diagonally past a hard wall corner.
+          const orthoX: Point2D = { x: cur.x + dx + ox + 0.5, y: cur.y + oy + 0.5 };
+          const orthoY: Point2D = { x: cur.x + ox + 0.5, y: cur.y + dy + oy + 0.5 };
+          if (
+            segmentCrossesWall(fromPt, orthoX, walls)
+            || segmentCrossesWall(orthoX, toPt, walls)
+            || segmentCrossesWall(fromPt, orthoY, walls)
+            || segmentCrossesWall(orthoY, toPt, walls)
+          ) {
+            return true;
+          }
+        }
+        // Ensure Large+ footprint never straddles a wall at the entered square.
+        if (ox + 1 < fp.width) {
+          const rightNeighbor: Point2D = { x: nxt.x + ox + 1.5, y: nxt.y + oy + 0.5 };
+          if (segmentCrossesWall(toPt, rightNeighbor, walls)) return true;
+        }
+        if (oy + 1 < fp.height) {
+          const downNeighbor: Point2D = { x: nxt.x + ox + 0.5, y: nxt.y + oy + 1.5 };
+          if (segmentCrossesWall(toPt, downNeighbor, walls)) return true;
+        }
+      }
+    }
+  }
+
+  return false;
+}
+
+/**
  * Expand sparse ruler waypoints (e.g. `[(0,0), (4,0)]`) into every traversed grid square
  * using Chebyshev/Bresenham interpolation so Charge closest-square, occupancy, and AoO checks
  * never skip intermediate squares.
@@ -273,7 +356,8 @@ export function buildDragMovementPlan(input: DragMovementPlanInput): DragMovemen
   const privacyMode = input.privacyMode ?? "player";
   const gridSizePx = input.gridSizePx ?? 100;
   const walls = input.walls ?? [];
-  const baseSpeedFt = Math.max(5, Number(input.baseSpeedFt ?? 30));
+  const rawSpeed = Number(input.baseSpeedFt ?? 30);
+  const baseSpeedFt = Number.isFinite(rawSpeed) && rawSpeed >= 0 ? rawSpeed : 30;
   const withdrawActive = Boolean(input.withdrawActive);
   const acrobaticsState: AcrobaticsToggleState = input.acrobaticsState ?? "off";
   const path = expandSparseGridPath(input.path);
@@ -287,6 +371,7 @@ export function buildDragMovementPlan(input: DragMovementPlanInput): DragMovemen
       provokingEnemyCount: 0,
       chargeTargetId: null,
       chargeEligible: false,
+      acrobaticsHalfSpeedExceeded: false,
       threatPerimeters: [],
       pathHighlights: [],
       provokingVectors: [],
@@ -308,9 +393,12 @@ export function buildDragMovementPlan(input: DragMovementPlanInput): DragMovemen
     ),
   ];
 
-  // Determine Charge eligibility: straight line, >= 10 ft, <= 2x speed, unobstructed by walls OR creatures (swept footprint),
-  // stopping at the closest square along the line from which the mover threatens a visible foe (CRB p. 198).
+  // Determine Charge eligibility: straight line, >= 10 ft, <= 2x speed (or 1x speed when Staggered, CRB p. 198),
+  // unobstructed by walls OR creatures across the mover's FULL swept footprint,
+  // stopping at the closest square along the line from which the mover threatens a visible foe.
   const moverConds = new Set((input.mover.conditions ?? []).map((c) => c.toLowerCase()));
+  const isStaggered = moverConds.has("staggered");
+  const maxChargeDistanceFt = isStaggered ? baseSpeedFt : baseSpeedFt * 2;
   const blockedFromCharge = Boolean(input.difficultTerrain)
     || Array.from(moverConds).some((c) => CHARGE_BLOCKING_CONDITIONS.has(c));
   let chargeTargetId: string | null = null;
@@ -319,13 +407,11 @@ export function buildDragMovementPlan(input: DragMovementPlanInput): DragMovemen
     && acrobaticsState === "off"
     && !blockedFromCharge
     && totalDistanceFt >= 10
-    && totalDistanceFt <= baseSpeedFt * 2
+    && totalDistanceFt <= maxChargeDistanceFt
     && isStraightLinePath(input.path)
   ) {
-    const startCenter: Point2D = { x: path[0]!.x + 0.5, y: path[0]!.y + 0.5 };
     const endCoord = path[path.length - 1]!;
-    const endCenter: Point2D = { x: endCoord.x + 0.5, y: endCoord.y + 0.5 };
-    // Check wall obstruction AND swept-footprint creature obstruction along every traversed square (except start)
+    // Check wall obstruction (ALL occupied footprint squares) AND swept-footprint creature obstruction
     const occupantFootprints = visibleOccupants.map((o) => getTokenOccupiedSquares(o));
     let creatureBlockingLane = false;
     for (let i = 1; i < path.length; i += 1) {
@@ -336,7 +422,7 @@ export function buildDragMovementPlan(input: DragMovementPlanInput): DragMovemen
         break;
       }
     }
-    if (!creatureBlockingLane && !segmentCrossesWall(startCenter, endCenter, walls)) {
+    if (!creatureBlockingLane && !sweptFootprintCrossesWall(input.mover, path, walls)) {
       const moverAtEnd: TacticalToken = { ...input.mover, x: endCoord.x, y: endCoord.y };
       const moverReach = computeReachRing(moverAtEnd, { offTurnOnly: false, gridSizePx });
       for (const foe of visibleEnemies) {
@@ -363,21 +449,38 @@ export function buildDragMovementPlan(input: DragMovementPlanInput): DragMovemen
   }
   const chargeEligible = chargeTargetId !== null;
 
-  // Classify movement mode
+  // CRB p. 189: 5-ft step is prohibited when speed <= 5 ft, in difficult terrain,
+  // while prone/grappled/pinned/incapacitated, crossing a wall, or entering an enemy's space.
+  const fiveFootBlockedByCondition = Array.from(moverConds).some((c) => FIVE_FOOT_STEP_BLOCKING_CONDITIONS.has(c));
+  const fiveFootDestSquares = path.length === 2
+    ? getTokenOccupiedSquares({ ...input.mover, x: path[1]!.x, y: path[1]!.y })
+    : [];
+  const fiveFootOverlapsEnemy = path.length === 2
+    && visibleEnemies.some((e) => squaresOverlap(fiveFootDestSquares, getTokenOccupiedSquares(e)));
+  const fiveFootCrossesWall = path.length === 2
+    && sweptFootprintCrossesWall(input.mover, path, walls);
   const isFiveFootStep =
     !withdrawActive
     && acrobaticsState === "off"
     && !input.difficultTerrain
+    && baseSpeedFt > 5
+    && !fiveFootBlockedByCondition
+    && !fiveFootOverlapsEnemy
+    && !fiveFootCrossesWall
     && path.length === 2
     && totalDistanceFt === 5;
+
+  // CRB p. 87: Moving faster than half speed with Acrobatics incurs the +10 full-speed DC penalty.
+  const acrobaticsHalfSpeedExceeded = acrobaticsState === "half" && totalDistanceFt > baseSpeedFt / 2;
+  const effectiveAcrobaticsFull = acrobaticsState === "full" || acrobaticsHalfSpeedExceeded;
 
   let mode: DragMovementMode;
   if (withdrawActive) {
     mode = "withdraw";
+  } else if (effectiveAcrobaticsFull) {
+    mode = "acrobatics-full";
   } else if (acrobaticsState === "half") {
     mode = "acrobatics-half";
-  } else if (acrobaticsState === "full") {
-    mode = "acrobatics-full";
   } else if (isFiveFootStep) {
     mode = "five-foot-step";
   } else if (chargeEligible) {
@@ -386,7 +489,8 @@ export function buildDragMovementPlan(input: DragMovementPlanInput): DragMovemen
     mode = "move";
   }
 
-  // Run AoO preview (using Withdraw immunity when withdrawActive, 5-ft step immunity when isFiveFootStep)
+  // Run AoO preview (using Withdraw immunity when withdrawActive, 5-ft step immunity when isFiveFootStep,
+  // and passing all visible creatures so Soft Cover blocks reach-weapon AoOs per CRB p. 195).
   const movementMode: MovementActionMode = mode === "five-foot-step"
     ? "five-foot-step"
     : mode === "withdraw"
@@ -396,8 +500,9 @@ export function buildDragMovementPlan(input: DragMovementPlanInput): DragMovemen
   const aooPreview = previewMovementAoOs(input.mover, path, visibleEnemies, {
     movementMode,
     difficultTerrain: input.difficultTerrain,
-    acrobaticsFullSpeed: acrobaticsState === "full",
+    acrobaticsFullSpeed: effectiveAcrobaticsFull,
     walls,
+    creatures: [input.mover, ...visibleOccupants],
     gridSizePx,
   });
 
@@ -484,7 +589,7 @@ export function buildDragMovementPlan(input: DragMovementPlanInput): DragMovemen
             baseCmd
             + (throughEnemySpace ? 5 : 0)
             + additionalOpponents * 2
-            + (acrobaticsState === "full" ? 10 : 0);
+            + (effectiveAcrobaticsFull ? 10 : 0);
           acrobaticsChecks.push({
             enemyId: foe.id,
             enemyName: foe.name ?? "Enemy",
@@ -574,9 +679,6 @@ export function buildDragMovementPlan(input: DragMovementPlanInput): DragMovemen
     modeLabel = `${provokingCount} AoO · [W] Withdraw / [A] Tumble`;
   }
 
-  // Silence unused import lint while keeping bounds helper ready for multi-tile perimeters
-  void getTokenFootprint;
-
   return {
     mode,
     modeLabel,
@@ -584,6 +686,7 @@ export function buildDragMovementPlan(input: DragMovementPlanInput): DragMovemen
     provokingEnemyCount: provokingCount,
     chargeTargetId,
     chargeEligible,
+    acrobaticsHalfSpeedExceeded,
     threatPerimeters,
     pathHighlights,
     provokingVectors,

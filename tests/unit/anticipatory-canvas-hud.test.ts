@@ -203,7 +203,7 @@ describe("Anticipatory UX Phase 1 — Palette, Geometry & Wall Adapter", () => {
       { id: "w1", c: [200, 0, 200, 300], move: 20, door: 0, ds: 0 },
       { id: "open-door", c: [300, 0, 300, 100], move: 20, door: 1, ds: 1 },
       { id: "ethereal", c: [400, 0, 400, 100], move: 0, door: 0, ds: 0 },
-      { id: "low-wall", c: [500, 0, 500, 200], move: 20, sight: 0, door: 0, ds: 0 },
+      { id: "low-wall", c: [500, 0, 500, 200], move: 20, sight: 0, door: 0, ds: 0, flags: { "pf1-next": { isLowWall: true } } },
       { id: "other-level", c: [600, 0, 600, 200], move: 20, levels: new Set(["level-2"]) },
     ];
     const segs = adaptFoundryWallsToSegments(walls, { gridSizePx: 100, levelId: "level-1" });

@@ -77,7 +77,14 @@ export function adaptFoundryWallsToSegments(
     if (Math.abs(x2 - x1) < 1e-6 && Math.abs(y2 - y1) < 1e-6) continue;
 
     const pf1Flags = raw.flags?.["pf1-next"] ?? raw.flags?.pf1;
-    const isLowWall = Boolean(pf1Flags?.isLowWall) || (raw.sight === 0 && moveVal > 0 && doorType === 0);
+    // Require an explicit low-wall flag instead of inferring from `sight === 0` (so glass windows / Wall of Force block LoE!).
+    const isLowWall = Boolean(pf1Flags?.isLowWall);
+    const isPartialCover = Boolean(pf1Flags?.isPartialCover);
+    const isImprovedCover = Boolean(pf1Flags?.isImprovedCover);
+    const rawCoverTier = typeof pf1Flags?.coverTier === "string" ? pf1Flags.coverTier : undefined;
+    const coverTier = rawCoverTier === "partial" || rawCoverTier === "standard" || rawCoverTier === "improved"
+      ? rawCoverTier
+      : undefined;
 
     out.push({
       id: typeof raw.id === "string" ? raw.id : undefined,
@@ -86,8 +93,11 @@ export function adaptFoundryWallsToSegments(
       x2,
       y2,
       blocksCover: true,
-      blocksLineOfEffect: !isLowWall,
+      blocksLineOfEffect: !isLowWall && !isImprovedCover && !isPartialCover,
       isLowWall,
+      ...(isPartialCover ? { isPartialCover } : {}),
+      ...(isImprovedCover ? { isImprovedCover } : {}),
+      ...(coverTier ? { coverTier } : {}),
     });
   }
 
