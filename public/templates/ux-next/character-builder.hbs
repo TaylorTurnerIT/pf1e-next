@@ -30,6 +30,7 @@
           class="pf1n-segmented-btn{{#if isPaizo1pp}} is-active{{/if}}"
           data-action="setRulesetVariant"
           data-ruleset="paizo_1pp"
+          data-tt-ref="bldr:paizo-1pp"
           aria-pressed="{{#if isPaizo1pp}}true{{else}}false{{/if}}"
         >
           Paizo 1PP
@@ -39,6 +40,7 @@
           class="pf1n-segmented-btn{{#if isEitr2021}} is-active{{/if}}"
           data-action="setRulesetVariant"
           data-ruleset="eitr_2021"
+          data-tt-ref="bldr:eitr-2021"
           aria-pressed="{{#if isEitr2021}}true{{else}}false{{/if}}"
         >
           EitR 2021
@@ -1267,7 +1269,7 @@
                   <div class="pf1b-choiceset-info">
                     <label class="pf1b-choiceset-label" for="pf1b-choice-{{#if pickId}}{{pickId}}{{else}}{{featId}}{{/if}}">{{prompt}}</label>
                     {{#if upgradedToWeaponGroup}}
-                    <span class="pf1n-tag pf1n-tag--neutral">EitR Fighter Weapon Group</span>
+                    <span class="pf1n-tag pf1n-tag--neutral" tabindex="0" data-tt-ref="bldr:eitr-weapon-group">EitR Fighter Weapon Group</span>
                     {{/if}}
                   </div>
                   <span class="pf1n-select-wrap">
@@ -1330,7 +1332,7 @@
         <aside class="pf1n-card pf1b-advisor-rail" data-section="benchpressing-advisor" aria-label="Role-Aware Bench-Pressing Advisor">
           <div class="pf1b-advisor-header">
             <h3 class="pf1b-section-heading">Build Balance ({{benchpressing.roleLabel}})</h3>
-            <span class="pf1n-tag pf1n-tag--accent">{{benchpressing.defenseBalanceScore}}/100</span>
+            <span class="pf1n-tag pf1n-tag--accent" tabindex="0" data-tt-ref="bldr:defense-balance">{{benchpressing.defenseBalanceScore}}/100</span>
           </div>
 
           {{#if benchpressing.hasDefenseImbalance}}
@@ -1484,7 +1486,7 @@
         <div class="pf1b-col" data-section="summary-benchpressing">
           <div class="pf1b-advisor-header">
             <h3 class="pf1b-section-heading">Role-Aware Guardrail Check (CR {{level}})</h3>
-            <span class="pf1n-tag pf1n-tag--accent">{{benchpressing.defenseBalanceScore}}/100</span>
+            <span class="pf1n-tag pf1n-tag--accent" tabindex="0" data-tt-ref="bldr:defense-balance">{{benchpressing.defenseBalanceScore}}/100</span>
           </div>
 
           {{> "systems/pf1-next/templates/ux-next/parts/benchpressing-matrix.hbs"

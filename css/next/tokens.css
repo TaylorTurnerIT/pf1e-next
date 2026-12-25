@@ -31,6 +31,7 @@
   --pf1n-radius-sm: 4px;
   --pf1n-radius-md: 6px;
   --pf1n-radius-lg: 8px;
+  --pf1n-radius-tooltip: 10px;
   --pf1n-radius-tag: var(--pf1n-radius-xs);
 
   /* Spacing Scale */
@@ -163,6 +164,13 @@
 
   --pf1n-shadow-sm: 0 2px 6px rgba(22, 21, 18, 0.1);
   --pf1n-shadow-md: 0 10px 26px rgba(22, 21, 18, 0.16);
+  --pf1n-shadow-floating: 0 4px 12px rgba(22, 21, 18, 0.15);
+
+  /* Floating Tooltips (Portal + Inline Info) */
+  --pf1n-tooltip-bg: var(--pf1n-bg-elevated);
+  --pf1n-tooltip-border: var(--pf1n-border-strong);
+  --pf1n-z-tooltip: 10000;
+  --pf1n-z-tooltip-bridge: 9999;
 }
 
 .theme-dark {
@@ -284,4 +292,9 @@
 
   --pf1n-shadow-sm: 0 2px 10px rgba(4, 6, 8, 0.5);
   --pf1n-shadow-md: 0 12px 32px rgba(4, 6, 8, 0.68);
+  --pf1n-shadow-floating: 0 4px 12px rgba(4, 6, 8, 0.6);
+
+  /* Floating Tooltips (Re-declared in .theme-dark so descendants resolve dark) */
+  --pf1n-tooltip-bg: var(--pf1n-bg-elevated);
+  --pf1n-tooltip-border: var(--pf1n-border-strong);
 }

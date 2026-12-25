@@ -23,6 +23,7 @@ const CSS_FILES = [
   "css/alt-sheet/pf1-alt-sheet.css",
   "css/alt-sheet/pf1-alt-chat.css",
   "css/next/ux-core.css",
+  "css/next/tooltips.css",
   "css/next/strikes.css",
   "css/next/chat-cards.css",
   "css/next/creative-magic.css",
@@ -667,6 +668,174 @@ html.pf1n-embedded-root {
   font-size: 0.82rem;
   font-weight: 700;
   flex: 0 0 auto;
+}
+
+/* Tooltip System Preview Section (showcase index only) */
+.pf1n-tt-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--pf1n-border-subtle);
+  border-radius: var(--pf1n-radius-lg);
+  background: var(--pf1n-bg-surface);
+  color: var(--pf1n-ink);
+}
+.pf1n-tt-showcase-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+}
+.pf1n-tt-showcase-title {
+  margin: 0;
+  font-size: var(--pf1n-fs-base);
+  font-weight: 700;
+  color: var(--pf1n-ink);
+}
+.pf1n-tt-showcase-sub {
+  margin: 0;
+  font-size: var(--pf1n-fs-xs);
+  color: var(--pf1n-ink-muted);
+}
+.pf1n-tt-showcase-sub code,
+.pf1n-tt-card-badge code {
+  font-family: var(--pf1n-font-mono);
+  font-size: 0.92em;
+}
+.pf1n-tt-polarity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+@media (max-width: 860px) {
+  .pf1n-tt-polarity-grid { grid-template-columns: 1fr; }
+}
+.pf1n-tt-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--pf1n-border-strong);
+  border-radius: var(--pf1n-radius-md);
+  background: var(--pf1n-bg-surface);
+  color: var(--pf1n-ink);
+}
+.pf1n-tt-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--pf1n-border-subtle);
+}
+.pf1n-tt-card-badge {
+  font-size: var(--pf1n-fs-xs);
+  font-weight: 700;
+  color: var(--pf1n-ink);
+}
+.pf1n-tt-card-note {
+  font-size: var(--pf1n-fs-xs);
+  color: var(--pf1n-ink-muted);
+}
+.pf1n-tt-static-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+@media (max-width: 560px) {
+  .pf1n-tt-static-grid { grid-template-columns: 1fr; }
+}
+.pf1n-tt-static-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.pf1n-tt-static {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  opacity: 1;
+}
+.pf1n-tt-static::before,
+.pf1n-tt-static::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: var(--tt-arrow-x, 50%);
+  transform: translateX(-50%);
+  border-style: solid;
+  pointer-events: none;
+}
+.pf1n-tt-static::before {
+  border-width: 7px;
+  border-color: var(--pf1n-tooltip-border) transparent transparent transparent;
+  z-index: 1;
+}
+.pf1n-tt-static::after {
+  border-width: 6px;
+  border-color: var(--pf1n-tooltip-bg) transparent transparent transparent;
+  z-index: 2;
+}
+.pf1n-tt-static[data-placement="bottom"]::before,
+.pf1n-tt-static[data-placement="bottom"]::after {
+  top: auto;
+  bottom: 100%;
+}
+.pf1n-tt-static[data-placement="bottom"]::before {
+  border-color: transparent transparent var(--pf1n-tooltip-border) transparent;
+}
+.pf1n-tt-static[data-placement="bottom"]::after {
+  border-color: transparent transparent var(--pf1n-tooltip-bg) transparent;
+}
+.pf1n-tt-anchor-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px dashed var(--pf1n-border-control);
+  border-radius: var(--pf1n-radius-xs);
+  background: var(--pf1n-bg-subtle);
+  color: var(--pf1n-ink-muted);
+  font-size: var(--pf1n-fs-xs);
+  font-weight: 600;
+}
+.pf1n-tt-live-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--pf1n-border-subtle);
+}
+.pf1n-tt-live-label {
+  font-size: var(--pf1n-fs-xs);
+  font-weight: 700;
+  color: var(--pf1n-ink-muted);
+}
+.pf1n-tt-trigger-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.pf1n-tt-inline-dock {
+  padding: 0;
+}
+.pf1n-tt-labeled-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--pf1n-fs-xs);
+  font-weight: 600;
+  color: var(--pf1n-ink);
 }
 `;
 
@@ -2143,6 +2312,117 @@ const SCREEN_SHEET_BUFFS_SPELLS = `
 </div>
 `;
 
+/**
+ * Renders one polarity card (Dark or Light) for the Tooltip System preview section.
+ *
+ * @param {"dark" | "light"} theme
+ * @returns {string}
+ */
+function renderTooltipPreviewCard(theme) {
+  const isLight = theme === "light";
+  const label = isLight ? "Light" : "Dark";
+  const inlineId = `pf1n-tt-inline-info-${theme}`;
+  return `
+    <article class="pf1n-tt-card theme-${theme}" aria-label="${label} Theme Tooltip Preview">
+      <header class="pf1n-tt-card-head">
+        <span class="pf1n-tt-card-badge">${label} Polarity (<code>.theme-${theme}</code>)</span>
+        <span class="pf1n-tt-card-note">7px/6px caret · tabular-nums</span>
+      </header>
+
+      <div class="pf1n-tt-static-grid">
+        <div class="pf1n-tt-static-slot">
+          <div class="pf1n-tooltip pf1n-tt-static" data-placement="top" role="note" aria-label="${label} top-placed portal tooltip preview">
+            <span class="pf1n-tooltip-title">Spell Combat</span>
+            <span class="pf1n-tooltip-desc">Cast 1 Magus spell (≤1 standard action) + full melee attack at -2 to all attacks. Requires 1 free hand.</span>
+            <span class="pf1n-tooltip-meta">Full-round action · UM p. 10</span>
+          </div>
+          <span class="pf1n-tt-anchor-chip">Top placement</span>
+        </div>
+
+        <div class="pf1n-tt-static-slot">
+          <span class="pf1n-tt-anchor-chip">Bottom-flipped</span>
+          <div class="pf1n-tooltip pf1n-tt-static" data-placement="bottom" role="note" aria-label="${label} bottom-flipped portal tooltip preview">
+            <span class="pf1n-tooltip-title">Two-Handed Grip (2H)</span>
+            <span class="pf1n-tooltip-desc">Adds 1.5× Str to melee damage and +50% Power Attack damage (not light weapons). Uses both hands.</span>
+            <span class="pf1n-tooltip-meta">CRB p. 141</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pf1n-tt-live-bar">
+        <span class="pf1n-tt-live-label">Live triggers</span>
+        <div class="pf1n-tt-trigger-row">
+          <div class="pf1-next-stance-dock pf1n-tt-inline-dock">
+            <div class="pf1-next-stance-item is-active">
+              <button
+                type="button"
+                class="pf1-next-stance-pill is-active"
+                aria-pressed="true"
+                data-pf1n-tooltip-title="Spell Combat"
+                data-pf1n-tooltip="Cast one Magus spell (≤1 standard action) and make a full melee attack with a light or one-handed weapon at -2 to all attacks. Requires one free hand; cast defensively to avoid AoOs."
+                data-pf1n-tooltip-meta="Full-round action · UM p. 10"
+              ><span class="pf1-next-stance-label">Spell Combat</span></button>
+            </div>
+          </div>
+
+          <div class="pf1-next-grip-group" role="group" aria-label="${label} weapon grip preview">
+            <button type="button" class="pf1-next-grip-btn" data-tt-ref="grip:1h" aria-pressed="false">1H</button>
+            <button type="button" class="pf1-next-grip-btn is-active" data-tt-ref="grip:2h" aria-pressed="true">2H</button>
+          </div>
+
+          <span class="pf1n-tt-labeled-trigger">
+            <span>Slot Floor</span>
+            <button
+              type="button"
+              class="pf1n-detail-tip"
+              data-tt-ref="mm:base-floor"
+              aria-label="Base Slot Floor rule details"
+            ><span aria-hidden="true">i</span></button>
+          </span>
+
+          <span class="pf1n-tt-labeled-trigger">
+            <span>Inline CSS</span>
+            <span
+              class="pf1n-info-tooltip info-tooltip pf1n-info-tooltip--end info-tooltip--end pf1n-info-tooltip--focusable info-tooltip--focusable"
+              role="note"
+              tabindex="0"
+              aria-label="Inline CSS-only tooltip details"
+              aria-describedby="${inlineId}"
+            >
+              <span class="pf1n-info-icon info-icon" aria-hidden="true">i</span>
+              <span class="pf1n-info-tooltip-content info-tooltip-content" id="${inlineId}" role="tooltip">Pure CSS hover and focus bubble with 12px hover bridge and Esc dismissal.</span>
+            </span>
+          </span>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+const TOOLTIP_SYSTEM_SHOWCASE = `
+<section class="pf1n-tt-showcase" aria-label="Tooltip System Preview">
+  <header class="pf1n-tt-showcase-head">
+    <h2 class="pf1n-tt-showcase-title">Tooltip System Preview</h2>
+    <p class="pf1n-tt-showcase-sub">Top-layer portal (<code>popover="manual"</code> + <code>.is-visible</code> fallback) and inline CSS-only info bubbles. Hover, focus, or press Esc on live triggers.</p>
+  </header>
+  <div class="pf1n-tt-polarity-grid">
+    ${renderTooltipPreviewCard("dark")}
+    ${renderTooltipPreviewCard("light")}
+  </div>
+</section>
+`;
+
+/**
+ * Renders a complete standalone or embedded HTML preview document.
+ *
+ * @param {object} opts
+ * @param {string} opts.title
+ * @param {string} opts.bodyHtml
+ * @param {"dark" | "light"} [opts.theme="dark"]
+ * @param {boolean} [opts.embedded=false]
+ * @param {string} [opts.extraScript=""]
+ * @returns {string}
+ */
 function renderPage({ title, bodyHtml, theme = "dark", embedded = false, extraScript = "" }) {
   const nextCss = loadBundledNextCss();
   const themeClass = theme === "light" ? "theme-light" : "theme-dark";
@@ -2218,6 +2498,7 @@ export function generateShowcases() {
       <button type="button" class="pf1n-quiet-btn" id="pf1n-theme-toggle">Switch to Light Theme</button>
     </header>
     ${panels}
+    ${TOOLTIP_SYSTEM_SHOWCASE}
   `;
 
   const interactiveJs = `
@@ -2274,6 +2555,17 @@ export function generateShowcases() {
         pill.closest('.pf1-next-stance-item')?.classList.toggle('is-active', next);
       });
     });
+    document.querySelectorAll('.pf1n-tt-showcase .pf1-next-grip-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const group = btn.closest('.pf1-next-grip-group');
+        if (!group) return;
+        group.querySelectorAll('.pf1-next-grip-btn').forEach((other) => {
+          const active = other === btn;
+          other.classList.toggle('is-active', active);
+          other.setAttribute('aria-pressed', String(active));
+        });
+      });
+    });
     document.querySelectorAll('.pf1-next-inspect-toggle').forEach((btn) => {
       btn.addEventListener('click', () => {
         const row = btn.closest('.pf1-next-strike-row');
@@ -2285,6 +2577,256 @@ export function generateShowcases() {
         drawer.hidden = !next;
       });
     });
+    (() => {
+      const TT_SELECTOR = '[data-pf1n-tooltip], [data-pf1n-tooltip-title], [data-tt-ref]';
+      const INLINE_SELECTOR = '.pf1n-info-tooltip, .info-tooltip';
+      const TT_MAP = {
+        'grip:1h': {
+          n: 'One-Handed Grip (1H)',
+          d: 'Adds 1× Strength modifier to melee damage (1× Power Attack bonus). Keeps your off-hand free for Spell Combat, a shield, or a second weapon.',
+          s: 'CRB p. 141',
+        },
+        'grip:2h': {
+          n: 'Two-Handed Grip (2H)',
+          d: 'Adds 1.5× Strength modifier to melee damage and +50% Power Attack damage (not for light weapons). Requires both hands; incompatible with non-buckler shields or Spell Combat.',
+          s: 'CRB p. 141',
+        },
+        'mm:base-floor': {
+          n: 'Base Slot Floor',
+          d: 'Metamagic cost reducers (such as Magical Lineage or Wayang Spellhunter) cannot drop a spell below its base spell level.',
+          s: 'Paizo FAQ',
+        },
+      };
+      const portal = document.getElementById('pf1n-global-tooltip') || (() => {
+        const el = document.createElement('div');
+        el.id = 'pf1n-global-tooltip';
+        el.setAttribute('popover', 'manual');
+        el.className = 'pf1n-tooltip ui-tooltip';
+        el.setAttribute('role', 'tooltip');
+        el.setAttribute('aria-hidden', 'true');
+        const t = document.createElement('span');
+        t.className = 'pf1n-tooltip-title ui-tooltip-title';
+        const d = document.createElement('span');
+        d.className = 'pf1n-tooltip-desc ui-tooltip-desc';
+        const m = document.createElement('span');
+        m.className = 'pf1n-tooltip-meta ui-tooltip-meta';
+        el.append(t, d, m);
+        document.body.appendChild(el);
+        return el;
+      })();
+      const titleEl = portal.querySelector('.pf1n-tooltip-title');
+      const descEl = portal.querySelector('.pf1n-tooltip-desc');
+      const metaEl = portal.querySelector('.pf1n-tooltip-meta');
+      const hasPopover = typeof portal.showPopover === 'function';
+      const dismissed = new WeakSet();
+      let activeTrigger = null;
+      let hoveredTrigger = null;
+      let focusedTrigger = null;
+      let describedTrigger = null;
+      let hoveredInline = null;
+      let pointerOnPortal = false;
+      let closeTimer = null;
+      let rafId = 0;
+
+      const setSlot = (el, val) => {
+        el.textContent = val || '';
+        el.style.display = val ? '' : 'none';
+      };
+      const syncTheme = (trigger) => {
+        const scoped = trigger.closest('.theme-dark, .theme-light') || document.documentElement;
+        const isDark = scoped.classList.contains('theme-dark');
+        portal.classList.toggle('theme-dark', isDark);
+        portal.classList.toggle('theme-light', !isDark);
+      };
+      const positionAt = (trigger) => {
+        const rect = trigger.getBoundingClientRect();
+        const gap = 8;
+        const margin = 8;
+        const arrowInset = 17;
+        const w = portal.offsetWidth;
+        const h = portal.offsetHeight;
+        const vw = globalThis.innerWidth || document.documentElement.clientWidth || 1024;
+        const vh = globalThis.innerHeight || document.documentElement.clientHeight || 768;
+        const cx = rect.left + rect.width / 2;
+        const topAbove = rect.top - gap - h;
+        const topBelow = rect.bottom + gap;
+        const placeBottom = topAbove < margin;
+        const maxTop = Math.max(margin, vh - margin - h);
+        const top = placeBottom ? Math.min(topBelow, maxTop) : Math.max(margin, topAbove);
+        const maxLeft = Math.max(margin, vw - margin - w);
+        const left = Math.min(Math.max(margin, cx - w / 2), maxLeft);
+        const innerW = Math.max(0, w - 2);
+        const arrowMin = Math.min(arrowInset, innerW / 2);
+        const arrowMax = Math.max(arrowMin, innerW - arrowInset);
+        const arrowX = Math.min(Math.max(arrowMin, cx - left - 1), arrowMax);
+        portal.dataset.placement = placeBottom ? 'bottom' : 'top';
+        portal.style.left = left + 'px';
+        portal.style.top = top + 'px';
+        portal.style.setProperty('--tt-arrow-x', arrowX + 'px');
+      };
+      const cancelClose = () => {
+        if (closeTimer !== null) {
+          clearTimeout(closeTimer);
+          closeTimer = null;
+        }
+      };
+      const close = () => {
+        cancelClose();
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        if (describedTrigger) {
+          describedTrigger.removeAttribute('aria-describedby');
+          describedTrigger = null;
+        }
+        if (hasPopover) {
+          try {
+            if (portal.matches(':popover-open')) portal.hidePopover();
+          } catch {
+            // Fallback handled below
+          }
+        }
+        portal.classList.remove('is-visible');
+        portal.setAttribute('aria-hidden', 'true');
+        activeTrigger = null;
+      };
+      const show = (trigger) => {
+        const ref = trigger.dataset.ttRef;
+        const rec = ref ? TT_MAP[ref] : null;
+        const title = rec ? rec.n : trigger.dataset.pf1nTooltipTitle;
+        const desc = rec ? rec.d : trigger.dataset.pf1nTooltip;
+        const meta = rec ? rec.s : trigger.dataset.pf1nTooltipMeta;
+        if (!title && !desc) return;
+        cancelClose();
+        setSlot(titleEl, title);
+        setSlot(descEl, desc);
+        setSlot(metaEl, meta);
+        syncTheme(trigger);
+        activeTrigger = trigger;
+        if (describedTrigger && describedTrigger !== trigger) {
+          describedTrigger.removeAttribute('aria-describedby');
+          describedTrigger = null;
+        }
+        if (!trigger.getAttribute('aria-describedby')) {
+          trigger.setAttribute('aria-describedby', portal.id);
+          describedTrigger = trigger;
+        }
+        if (hasPopover) {
+          try {
+            if (!portal.matches(':popover-open')) portal.showPopover();
+          } catch {
+            portal.classList.add('is-visible');
+          }
+        } else {
+          portal.classList.add('is-visible');
+        }
+        portal.setAttribute('aria-hidden', 'false');
+        positionAt(trigger);
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+          rafId = 0;
+          if (activeTrigger === trigger) positionAt(trigger);
+        });
+      };
+      const sync = () => {
+        const next = (hoveredTrigger && !dismissed.has(hoveredTrigger) && hoveredTrigger)
+          || (pointerOnPortal && activeTrigger && !dismissed.has(activeTrigger) && activeTrigger)
+          || (focusedTrigger && !dismissed.has(focusedTrigger) && focusedTrigger)
+          || null;
+        if (!next) {
+          if (activeTrigger) close();
+          return;
+        }
+        if (activeTrigger !== next) show(next);
+        else cancelClose();
+      };
+      const scheduleClose = () => {
+        cancelClose();
+        closeTimer = setTimeout(() => {
+          closeTimer = null;
+          sync();
+        }, 100);
+      };
+      document.addEventListener('mouseover', (e) => {
+        const inline = e.target instanceof Element ? e.target.closest(INLINE_SELECTOR) : null;
+        if (inline) hoveredInline = inline;
+        if (e.target instanceof Node && portal.contains(e.target)) {
+          pointerOnPortal = true;
+          cancelClose();
+          return;
+        }
+        const trigger = e.target instanceof Element ? e.target.closest(TT_SELECTOR) : null;
+        pointerOnPortal = false;
+        hoveredTrigger = trigger;
+        if (trigger) {
+          if (dismissed.has(trigger)) sync();
+          else {
+            cancelClose();
+            if (trigger !== activeTrigger) show(trigger);
+          }
+        } else if (activeTrigger && activeTrigger !== focusedTrigger) {
+          scheduleClose();
+        }
+      });
+      document.addEventListener('mouseout', (e) => {
+        const to = e.relatedTarget instanceof Node ? e.relatedTarget : null;
+        if (hoveredInline && (!to || !hoveredInline.contains(to))) {
+          hoveredInline.removeAttribute('data-tooltip-dismissed');
+          hoveredInline = null;
+        }
+        if (e.target instanceof Node && portal.contains(e.target) && (!to || !portal.contains(to))) {
+          pointerOnPortal = false;
+          scheduleClose();
+          return;
+        }
+        const left = e.target instanceof Element ? e.target.closest(TT_SELECTOR) : null;
+        if (left && (!to || !left.contains(to))) {
+          dismissed.delete(left);
+          if (hoveredTrigger === left) hoveredTrigger = null;
+          scheduleClose();
+        }
+      });
+      document.addEventListener('focusin', (e) => {
+        const trigger = e.target instanceof Element ? e.target.closest(TT_SELECTOR) : null;
+        if (!trigger) return;
+        focusedTrigger = trigger;
+        if (!dismissed.has(trigger)) {
+          cancelClose();
+          if (trigger !== activeTrigger) show(trigger);
+        }
+      });
+      document.addEventListener('focusout', (e) => {
+        const to = e.relatedTarget instanceof Node ? e.relatedTarget : null;
+        const inline = e.target instanceof Element ? e.target.closest(INLINE_SELECTOR) : null;
+        if (inline && (!to || !inline.contains(to))) {
+          inline.removeAttribute('data-tooltip-dismissed');
+        }
+        const left = e.target instanceof Element ? e.target.closest(TT_SELECTOR) : null;
+        if (left && (!to || !left.contains(to))) {
+          dismissed.delete(left);
+          if (focusedTrigger === left) focusedTrigger = null;
+          scheduleClose();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (activeTrigger || hoveredTrigger || focusedTrigger) {
+          if (activeTrigger) dismissed.add(activeTrigger);
+          if (hoveredTrigger) dismissed.add(hoveredTrigger);
+          if (focusedTrigger) dismissed.add(focusedTrigger);
+          pointerOnPortal = false;
+          close();
+        }
+        const activeInline = document.activeElement instanceof Element
+          ? document.activeElement.closest(INLINE_SELECTOR)
+          : null;
+        if (activeInline) activeInline.setAttribute('data-tooltip-dismissed', 'true');
+        if (hoveredInline) hoveredInline.setAttribute('data-tooltip-dismissed', 'true');
+      });
+      globalThis.addEventListener('scroll', () => { if (activeTrigger) close(); }, { capture: true, passive: true });
+      globalThis.addEventListener('resize', () => { if (activeTrigger) close(); }, { passive: true });
+    })();
   `;
 
   const outPath = path.join(sandboxDir, "ui-showcase.html");

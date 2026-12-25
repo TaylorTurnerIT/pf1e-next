@@ -29,6 +29,7 @@ import {
   type PartyMemberProfile,
   type WeakSaveVulnerability,
 } from "../../combat-next/encounter-tuner";
+import type { EncounterStrategyBrief } from "../../combat-next/tactical-ai/index";
 
 export const PARTY_MONITOR_TEMPLATE =
   "systems/pf1-next/templates/ux-next/party-monitor.hbs" as const;
@@ -306,6 +307,8 @@ export interface EncounterTunerPanelView {
   readonly recommendedTweak: EncounterTweakSuggestion | null;
   readonly tweakSuggestions: readonly EncounterTweakSuggestion[];
   readonly hasTweakSuggestions: boolean;
+  readonly strategyBrief: EncounterStrategyBrief | null;
+  readonly hasStrategyBrief: boolean;
   readonly report: EncounterBalanceReport;
   readonly original_book_verified: false;
 }
@@ -320,6 +323,8 @@ export interface PreparePartyMonitorContextInput {
   readonly encounterOptions?: EvaluateEncounterOptions;
   /** Optional precomputed report to avoid re-running simulation during re-render. */
   readonly encounterReport?: EncounterBalanceReport | null;
+  /** Optional GM-only pre-encounter tactical strategy brief. */
+  readonly encounterStrategyBrief?: EncounterStrategyBrief | null;
 }
 
 export interface PartyMonitorContext {
@@ -332,6 +337,7 @@ export interface PartyMonitorContext {
   readonly rows: readonly PartyMonitorPcRow[];
   readonly hasRows: boolean;
   readonly secretRollButtons: readonly SecretGroupRollButtonView[];
+  readonly showKnowledgeButton: boolean;
   readonly lastGroupRoll: SecretGroupRollResult | null;
   readonly hasLastGroupRoll: boolean;
   readonly hasEncounterConfigured: boolean;
@@ -512,6 +518,7 @@ function buildEncounterTunerPanelView(
   report: EncounterBalanceReport,
   encounterName: string | null,
   monsters: readonly EncounterMonsterProfile[],
+  strategyBrief: EncounterStrategyBrief | null = null,
 ): EncounterTunerPanelView {
   const verdictMeta = VERDICT_DISPLAY[report.verdict];
   const monsterParts = monsters.map((m) => {
@@ -550,6 +557,8 @@ function buildEncounterTunerPanelView(
     recommendedTweak: report.recommendedTweak,
     tweakSuggestions: report.tweakSuggestions,
     hasTweakSuggestions: report.tweakSuggestions.length > 0,
+    strategyBrief,
+    hasStrategyBrief: strategyBrief !== null,
     report,
     original_book_verified: DEFAULT_PROVENANCE.original_book_verified,
   };
@@ -587,6 +596,7 @@ export function preparePartyMonitorContext(
       rows: [],
       hasRows: false,
       secretRollButtons: [],
+      showKnowledgeButton: false,
       lastGroupRoll: null,
       hasLastGroupRoll: false,
       hasEncounterConfigured: false,
@@ -656,6 +666,7 @@ export function preparePartyMonitorContext(
       report,
       input.encounterName ?? null,
       encounterMonsters,
+      input.encounterStrategyBrief ?? null,
     );
   }
 
@@ -669,6 +680,7 @@ export function preparePartyMonitorContext(
     rows,
     hasRows: rows.length > 0,
     secretRollButtons,
+    showKnowledgeButton: true,
     lastGroupRoll: input.lastGroupRoll ?? null,
     hasLastGroupRoll: Boolean(input.lastGroupRoll && input.lastGroupRoll.entries.length > 0),
     hasEncounterConfigured,
@@ -697,6 +709,7 @@ export interface PartyMonitorActionCallbacks {
     readonly promptDc: boolean;
   }) => void | Promise<void>;
   readonly onClearGroupRoll?: () => void | Promise<void>;
+  readonly onOpenKnowledgeCheck?: () => void | Promise<void>;
   readonly onRunEncounterCheck?: () => void | Promise<void>;
   readonly onApplyEncounterTweak?: (params: { readonly tweakId: string }) => void | Promise<void>;
   readonly onOpenActor?: (params: { readonly actorId: string }) => void | Promise<void>;
@@ -727,6 +740,10 @@ export function createPartyMonitorActionHandlers(
     "clear-group-roll": () => {
       if (!callbacks.onClearGroupRoll) return;
       return callbacks.onClearGroupRoll();
+    },
+    "open-knowledge-check": () => {
+      if (!callbacks.onOpenKnowledgeCheck) return;
+      return callbacks.onOpenKnowledgeCheck();
     },
     "run-encounter-check": () => {
       if (!callbacks.onRunEncounterCheck) return;

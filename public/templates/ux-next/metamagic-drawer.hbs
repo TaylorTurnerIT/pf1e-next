@@ -40,7 +40,7 @@
           <span class="pf1-next-mm-delta">({{netSlotAdjustmentLabel}})</span>
           {{/if}}
           {{#if reducerFloorHit}}
-          <span class="pf1n-tag pf1n-tag--accent pf1-next-mm-tag">Base Floor</span>
+          <span class="pf1n-tag pf1n-tag--accent pf1-next-mm-tag" tabindex="0" data-tt-ref="mm:base-floor">Base Floor</span>
           {{/if}}
         </span>
       </div>
@@ -50,13 +50,16 @@
         <span class="pf1-next-mm-stat-value">
           {{effectiveDcSpellLevel}}
           {{#if isHeightened}}
-          <span class="pf1n-tag pf1n-tag--accent pf1-next-mm-tag">Heightened</span>
+          <span class="pf1n-tag pf1n-tag--accent pf1-next-mm-tag" tabindex="0" data-tt-ref="mm:heightened">Heightened</span>
           {{/if}}
         </span>
       </div>
 
       <div class="pf1-next-mm-stat">
-        <span class="pf1-next-mm-stat-label">Casting Time</span>
+        <span class="pf1-next-mm-stat-label">
+          Casting Time
+          <button type="button" class="pf1n-detail-tip" data-tt-ref="mm:casting-time" aria-label="Metamagic casting time rules"><span aria-hidden="true">i</span></button>
+        </span>
         <span class="pf1-next-mm-stat-value">
           {{castingTimeLabel}}
         </span>
@@ -91,6 +94,7 @@
             class="pf1-next-mm-feat-row{{#if active}} is-active{{/if}}"
             data-action="toggleMetamagic"
             data-metamagic="{{key}}"
+            {{#if coveredByRod}}data-tt-ref="mm:rod"{{else if coveredByPerfection}}data-tt-ref="mm:free"{{/if}}
             aria-pressed="{{#if active}}true{{else}}false{{/if}}"
           >
             <span class="pf1-next-mm-feat-main">
@@ -99,9 +103,9 @@
             </span>
             <span class="pf1-next-mm-feat-cost">
               {{#if coveredByRod}}
-              <span class="pf1n-tag pf1n-tag--accent pf1-next-mm-tag">Rod</span>
+              <span class="pf1n-tag pf1n-tag--accent pf1-next-mm-tag" data-tt-ref="mm:rod">Rod</span>
               {{else if coveredByPerfection}}
-              <span class="pf1n-tag pf1n-tag--ok pf1-next-mm-tag">Free</span>
+              <span class="pf1n-tag pf1n-tag--ok pf1-next-mm-tag" data-tt-ref="mm:free">Free</span>
               {{else}}
               <span class="pf1-next-mm-adjust">{{slotAdjustLabel}}</span>
               {{/if}}

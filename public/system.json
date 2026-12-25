@@ -352,6 +352,9 @@
       },
       "trap": {
         "htmlFields": ["notes", "effect"]
+      },
+      "party": {
+        "htmlFields": ["details.description", "details.notes", "details.gmNotes"]
       }
     },
     "Item": {

@@ -10,8 +10,8 @@
   <div class="pf1-hp-adjust-modes" role="tablist" aria-label="HP Adjustment Mode">
     <button type="button" class="pf1-hp-mode-btn {{#if isDamage}}is-active{{/if}}" data-action="setMode" data-mode="damage" role="tab" aria-selected="{{#if isDamage}}true{{else}}false{{/if}}">Damage</button>
     <button type="button" class="pf1-hp-mode-btn {{#if isHeal}}is-active{{/if}}" data-action="setMode" data-mode="heal" role="tab" aria-selected="{{#if isHeal}}true{{else}}false{{/if}}">Heal</button>
-    <button type="button" class="pf1-hp-mode-btn {{#if isNonlethal}}is-active{{/if}}" data-action="setMode" data-mode="nonlethal" role="tab" aria-selected="{{#if isNonlethal}}true{{else}}false{{/if}}">Nonlethal</button>
-    <button type="button" class="pf1-hp-mode-btn {{#if isTempHp}}is-active{{/if}}" data-action="setMode" data-mode="temp-hp" role="tab" aria-selected="{{#if isTempHp}}true{{else}}false{{/if}}">Temp HP</button>
+    <button type="button" class="pf1-hp-mode-btn {{#if isNonlethal}}is-active{{/if}}" data-action="setMode" data-mode="nonlethal" data-tt-ref="hp:nonlethal" role="tab" aria-selected="{{#if isNonlethal}}true{{else}}false{{/if}}">Nonlethal</button>
+    <button type="button" class="pf1-hp-mode-btn {{#if isTempHp}}is-active{{/if}}" data-action="setMode" data-mode="temp-hp" data-tt-ref="hp:temp" role="tab" aria-selected="{{#if isTempHp}}true{{else}}false{{/if}}">Temp HP</button>
   </div>
 
   <div class="pf1-hp-adjust-amount-row">
@@ -36,7 +36,7 @@
           {{/each}}
         </select>
       </label>
-      <label class="pf1-hp-check">
+      <label class="pf1-hp-check" data-tt-ref="hp:resolve-defenses">
         <input type="checkbox" name="resolveDefenses" {{#if resolveDefenses}}checked{{/if}} />
         <span>Apply DR/ER</span>
       </label>
@@ -45,11 +45,11 @@
 
   {{#if isHeal}}
     <div class="pf1-hp-adjust-options-row">
-      <label class="pf1-hp-check">
+      <label class="pf1-hp-check" data-tt-ref="hp:magical-healing">
         <input type="checkbox" name="isMagicalHealing" {{#if isMagicalHealing}}checked{{/if}} />
         <span>Magical healing (stops Bleed)</span>
       </label>
-      <label class="pf1-hp-check">
+      <label class="pf1-hp-check" data-tt-ref="hp:dual-heal">
         <input type="checkbox" name="dualHeal" {{#if dualHeal}}checked{{/if}} />
         <span>Dual-heal Nonlethal</span>
       </label>

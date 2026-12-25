@@ -25,3 +25,4 @@ export * from "./polymorph-engine";
 export * from "./metamagic-resolver";
 export * from "./shadow-disbelief";
 export * from "./benchpressing-advisor";
+export * from "./knowledge-engine";

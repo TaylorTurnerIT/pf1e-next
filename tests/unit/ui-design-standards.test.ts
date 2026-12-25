@@ -823,6 +823,7 @@ describe("UI Design Standards: Layers, Alpha-Composited WCAG AA Tokens & Unslop 
           "  .x { --pf1b-bg: #ff00aa; color: oklch(0.6 0.2 250); font-size: 10px; border-radius: 999px; opacity: 0.5; transition: all 1s; }",
           "}",
           "td { display: flex; }",
+          ":where(.pf1alt.sheet, .pf1alt.app) :where(span, .attribute-value) { color: var(--pf1n-ink); }",
         ].join("\n"),
       );
       fs.writeFileSync(
@@ -841,12 +842,47 @@ describe("UI Design Standards: Layers, Alpha-Composited WCAG AA Tokens & Unslop 
       expect(rules).toContain("literal-color");
       expect(rules).toContain("typography-floor");
       expect(rules).toContain("banned-idiom");
+      expect(rules).toContain("inline-color-hijack");
       expect(rules).toContain("tool-window-classes");
       expect(rules).toContain("template-hygiene");
       expect(rules).toContain("dead-data-action");
+
+      // Also verify nested container-wide `span { color: ... }` is caught, while `color: inherit` passes.
+      fs.writeFileSync(
+        path.join(tmpRoot, "css/next/bad.css"),
+        [
+          ".pf1alt.sheet {",
+          "  span { color: var(--pf1n-ink); }",
+          "}",
+        ].join("\n"),
+      );
+      const nestedNeg = runDesignIdiomChecks(tmpRoot);
+      expect(nestedNeg.violations.some((v) => v.rule === "inline-color-hijack")).toBe(true);
+
+      fs.writeFileSync(
+        path.join(tmpRoot, "css/next/bad.css"),
+        [
+          ".pf1alt.sheet .pf1-next-chip--full :is(span, i) { color: inherit; }",
+          ".pf1alt.sheet .pf1-next-chip--full .pf1-next-combined-routine-label { color: var(--pf1n-primary-ink); }",
+        ].join("\n"),
+      );
+      const inheritOk = runDesignIdiomChecks(tmpRoot);
+      expect(inheritOk.violations.filter((v) => v.rule === "inline-color-hijack")).toEqual([]);
     }
     finally {
       fs.rmSync(tmpRoot, { recursive: true, force: true });
     }
+  });
+
+  it("preserves primary-ink inheritance and wrapping on combined routine chips in strikes.css and pf1-alt-sheet.css", () => {
+    const altCss = stripCssComments(fs.readFileSync(path.join(ROOT, "css/alt-sheet/pf1-alt-sheet.css"), "utf8"));
+    expect(altCss).not.toMatch(/:where\(\.pf1alt\.sheet,\s*\.pf1alt\.app\)\s*:where\(\s*span\b/);
+
+    const strikesCss = stripCssComments(fs.readFileSync(path.join(ROOT, "css/next/strikes.css"), "utf8"));
+    expect(strikesCss).toContain(".pf1-next-combined-routine-bar");
+    expect(strikesCss).toContain(".pf1-next-combined-routine-btn");
+    expect(strikesCss).toContain(".pf1-next-combined-routine-label");
+    expect(strikesCss).toContain(".pf1-next-combined-routine-preview");
+    expect(strikesCss).toContain(".pf1-next-chip--full :is(span, i)");
   });
 });

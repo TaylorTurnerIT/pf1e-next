@@ -1,0 +1,42 @@
+<div class="pf1n-party-notes">
+  <section class="pf1n-party-card">
+    <header class="pf1n-party-card__head">
+      <h3>{{localize "PF1.Party.SharedNotes"}}</h3>
+    </header>
+    <div class="pf1n-party-editor">
+      {{formInput fields.details.fields.notes enriched=notesHTML value=system.details.notes toggled=true disabled=(not editable)}}
+    </div>
+  </section>
+
+  {{#if partyView.gmNotesVisible}}
+  <section class="pf1n-party-card pf1n-party-card--gm">
+    <header class="pf1n-party-card__head">
+      <h3>{{localize "PF1.Party.GmNotes"}}</h3>
+      <span class="pf1n-party-tag">{{localize "PF1.Party.GmOnlyBadge"}}</span>
+    </header>
+    <div class="pf1n-party-editor">
+      {{formInput fields.details.fields.gmNotes enriched=gmNotesHTML value=system.details.gmNotes toggled=true disabled=(not editable)}}
+    </div>
+  </section>
+
+  <details class="pf1n-party-disclosure">
+    <summary>{{localize "PF1.Party.ManagementHeading"}}</summary>
+    <div class="pf1n-party-mgmt-actions">
+      {{#unless isActiveParty}}
+      <button type="button" class="pf1n-party-btn pf1n-party-btn--primary" data-action="setActiveParty">
+        <i class="fa-solid fa-star" inert></i>
+        <span>{{localize "PF1.Party.SetActive"}}</span>
+      </button>
+      {{/unless}}
+      <button type="button" class="pf1n-party-btn" data-action="addMember">
+        <i class="fa-solid fa-user-plus" inert></i>
+        <span>{{localize "PF1.Party.AddMember"}}</span>
+      </button>
+      <button type="button" class="pf1n-party-btn" data-action="openPartyMonitor">
+        <i class="fa-solid fa-gauge-high" inert></i>
+        <span>{{localize "PF1.Party.OpenMonitor"}}</span>
+      </button>
+    </div>
+  </details>
+  {{/if}}
+</div>

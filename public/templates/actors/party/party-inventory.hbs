@@ -1,0 +1,111 @@
+<div class="pf1n-party-stash">
+  <section class="pf1n-party-currency-panel">
+    <div class="pf1n-party-currency-inputs">
+      <label class="pf1n-coin-field">
+        <span class="pf1n-coin-field__label">{{localize "PF1.Currency.Abbr.pp"}}</span>
+        <input type="number" name="system.currency.pp" value="{{system.currency.pp}}" min="0" step="1" {{#unless editable}}disabled{{/unless}}>
+      </label>
+      <label class="pf1n-coin-field">
+        <span class="pf1n-coin-field__label">{{localize "PF1.Currency.Abbr.gp"}}</span>
+        <input type="number" name="system.currency.gp" value="{{system.currency.gp}}" min="0" step="1" {{#unless editable}}disabled{{/unless}}>
+      </label>
+      <label class="pf1n-coin-field">
+        <span class="pf1n-coin-field__label">{{localize "PF1.Currency.Abbr.sp"}}</span>
+        <input type="number" name="system.currency.sp" value="{{system.currency.sp}}" min="0" step="1" {{#unless editable}}disabled{{/unless}}>
+      </label>
+      <label class="pf1n-coin-field">
+        <span class="pf1n-coin-field__label">{{localize "PF1.Currency.Abbr.cp"}}</span>
+        <input type="number" name="system.currency.cp" value="{{system.currency.cp}}" min="0" step="1" {{#unless editable}}disabled{{/unless}}>
+      </label>
+    </div>
+
+    <div class="pf1n-party-currency-summary">
+      <span><strong>{{localize "PF1.Party.StashCoins"}}:</strong> {{partyView.stashCurrencyGp}} gp</span>
+      <span><strong>{{localize "PF1.Party.StashItems"}}:</strong> {{partyView.stashItemsGp}} gp</span>
+      <span><strong>{{localize "PF1.Party.StashTotal"}}:</strong> {{partyView.stashTotalGp}} gp</span>
+      {{#if encumbrance.carryLabel}}
+      <span><strong>{{localize "PF1.Weight"}}:</strong> {{encumbrance.carryLabel}}</span>
+      {{/if}}
+    </div>
+
+    <div class="pf1n-party-currency-actions">
+      <button type="button"
+              class="pf1n-party-btn pf1n-party-btn--primary"
+              data-action="distributeCurrency"
+              {{#unless partyView.canSplitCurrency}}disabled{{/unless}}>
+        <i class="fa-solid fa-coins" inert></i>
+        <span>{{localize "PF1.Party.SplitCurrency"}}</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="pf1n-party-stash__body">
+    {{#each inventory as |section sid|}}
+    {{#if (or section.items.length @root.editable)}}
+    <div class="pf1n-stash-section" data-section-id="{{section.id}}">
+      <header class="pf1n-stash-section__head flexrow">
+        <h4>{{section.label}}</h4>
+        <span class="pf1n-stash-section__col pf1n-stash-section__col--qty">{{localize "PF1.Quantity"}}</span>
+        <span class="pf1n-stash-section__col pf1n-stash-section__col--wt">{{localize "PF1.Weight"}}</span>
+        <span class="pf1n-stash-section__col pf1n-stash-section__col--val">{{localize "PF1.Value"}}</span>
+        <span class="pf1n-stash-section__col pf1n-stash-section__col--act">
+          {{#if @root.editable}}
+          <button type="button"
+                  class="icon-btn"
+                  data-action="itemCreate"
+                  data-create="{{section.path}}"
+                  data-tooltip="{{localize 'PF1.CreateItem'}}">
+            <i class="fa-solid fa-plus" inert></i>
+          </button>
+          {{/if}}
+        </span>
+      </header>
+
+      {{#if section.items.length}}
+      <ol class="item-list pf1n-stash-list plain">
+        {{#each section.items as |item|}}
+        <li class="item pf1n-stash-item flexrow" data-item-id="{{item.id}}" draggable="true">
+          <div class="pf1n-stash-item__name-cell">
+            <img class="pf1n-stash-item__img" src="{{item.img}}" alt="{{item.name}}" loading="lazy">
+            <a class="pf1n-stash-item__name ellipsis" data-action="itemEdit">{{item.name}}</a>
+          </div>
+          <span class="pf1n-stash-section__col pf1n-stash-section__col--qty">{{item.quantity}}</span>
+          <span class="pf1n-stash-section__col pf1n-stash-section__col--wt">{{item.units.weight}}</span>
+          <span class="pf1n-stash-section__col pf1n-stash-section__col--val">{{item.price.identified}} gp</span>
+          <span class="pf1n-stash-section__col pf1n-stash-section__col--act pf1n-stash-item__controls">
+            {{#if (and @root.editable @root.partyView.hasMembers)}}
+            <button type="button"
+                    class="icon-btn"
+                    data-action="giveItemToMember"
+                    data-item-id="{{item.id}}"
+                    data-tooltip="{{localize 'PF1.Party.GiveToMember'}}"
+                    aria-label="{{localize 'PF1.Party.GiveToMember'}}">
+              <i class="fa-solid fa-hand-holding-heart" inert></i>
+            </button>
+            {{/if}}
+            {{#if @root.editable}}
+            <button type="button"
+                    class="icon-btn"
+                    data-action="itemEdit"
+                    data-tooltip="{{localize 'PF1.EditItem'}}"
+                    aria-label="{{localize 'PF1.EditItem'}}">
+              <i class="fa-solid fa-pen-to-square" inert></i>
+            </button>
+            <button type="button"
+                    class="icon-btn"
+                    data-action="itemDelete"
+                    data-tooltip="{{localize 'PF1.DeleteItem'}}"
+                    aria-label="{{localize 'PF1.DeleteItem'}}">
+              <i class="fa-solid fa-trash" inert></i>
+            </button>
+            {{/if}}
+          </span>
+        </li>
+        {{/each}}
+      </ol>
+      {{/if}}
+    </div>
+    {{/if}}
+    {{/each}}
+  </section>
+</div>
