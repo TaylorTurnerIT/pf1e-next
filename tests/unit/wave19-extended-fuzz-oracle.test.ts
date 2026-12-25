@@ -33,7 +33,7 @@ const PURE_TS_NS = {
 };
 
 describe("Wave 19A: Golden Proof Oracle Sync & Secret Keeper Trait Split", () => {
-  it("contains synced Wave 18 proof-oracle.json with 10 builds, 15 traps, 135 Z3 traps, 14 EitR checks, and 283 Lean witnesses", () => {
+  it("contains synced Wave 18 proof-oracle.json with 10 builds, 15 traps, 135 Z3 traps, 14 EitR checks, and 305 Lean witnesses", () => {
     const oracle = JSON.parse(fs.readFileSync(ORACLE_PATH, "utf8")) as {
       original_book_verified: boolean;
       build_count: number;

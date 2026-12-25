@@ -7,13 +7,29 @@ on:
   pull_request:
     branches:
       - main
+  workflow_dispatch:
+    inputs:
+      fuzz_seed:
+        description: "Deterministic fuzz seed override (default: 20261224)"
+        required: false
+        default: "20261224"
+        type: string
+      fuzz_scale:
+        description: "Fuzz iteration scale multiplier (default: 1)"
+        required: false
+        default: "1"
+        type: string
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
-  ci:
-    name: Verify & Build
+  static-gates:
+    name: Static Gates
     runs-on: ubuntu-latest
 
     steps:
@@ -35,14 +51,80 @@ jobs:
       - name: Check UI design idioms
         run: npm run lint:design
 
+      - name: Check OGL PI, UUIDs & provenance (source)
+        run: npm run lint:packs -- --skip-compiled-packs
+
+      - name: Validate pack folder structure
+        run: npm run qa:folders
+
       - name: Run ESLint
         run: npm run lint
+
+  unit-tests:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
 
       - name: Run unit tests
         run: npm run test:unit
 
+  invariants-and-fuzz:
+    name: Invariants & Fuzz
+    runs-on: ubuntu-latest
+    env:
+      FUZZ_SEED: ${{ inputs.fuzz_seed || '20261224' }}
+      FUZZ_SCALE: ${{ inputs.fuzz_scale || '1' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
       - name: Run Lean-grounded invariant tests
         run: npm run test:invariants
 
+      - name: Run deterministic blocking fuzz suite
+        run: npm run test:fuzz
+
+  build-and-pack-verify:
+    name: Build & Pack Hygiene
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
       - name: Build production dist and compendiums
         run: npm run build:ci
+
+      - name: Check OGL PI, UUIDs & provenance (including compiled packs)
+        run: npm run lint:packs

@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import fc from "fast-check";
 import * as yaml from "js-yaml";
 import { describe, expect, it } from "vitest";
+import { assertFuzz } from "../fuzz/_fuzz-config";
 
 import {
   UuidRewriter,
@@ -214,7 +215,7 @@ describe("UuidRewriter", () => {
     );
     const idArb = fc.stringMatching(/^[A-Za-z0-9]{8,16}$/);
 
-    fc.assert(
+    assertFuzz(
       fc.property(packArb, idArb, idArb, (pack, docId, iconName) => {
         const doc = {
           img: `systems/pf1/icons/${iconName}.webp`,
@@ -231,6 +232,7 @@ describe("UuidRewriter", () => {
         expect(second.brokenCount).toBe(0);
         expect(second.value).toEqual(first.value);
       }),
+      { baseRuns: 100, fileHint: "tests/compat/uuid-rewriter.test.ts" },
     );
   });
 });
