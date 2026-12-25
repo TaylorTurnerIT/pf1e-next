@@ -51,9 +51,9 @@
   flex: 0 0 2rem;
   width: 2rem;
   height: 2rem;
-  border: 1px solid var(--pf1n-border-strong);
+  border: 1px solid var(--pf1n-anchor-border);
   border-radius: var(--pf1n-radius-sm);
-  background: var(--pf1n-box-content-bg);
+  background: var(--pf1n-anchor-bg-deep);
   object-fit: cover;
 }
 
@@ -63,9 +63,9 @@
   flex: 0 0 2rem;
   width: 2rem;
   height: 2rem;
-  border: 1px solid var(--pf1n-border-strong);
+  border: 1px solid var(--pf1n-anchor-border);
   border-radius: var(--pf1n-radius-sm);
-  background: var(--pf1n-box-header-bg);
+  background: var(--pf1n-anchor-bg);
 }
 
 .pf1-next-strike-name {
@@ -76,7 +76,7 @@
   cursor: pointer;
   font: inherit;
   font-size: var(--pf1n-fs-base);
-  font-weight: 600;
+  font-weight: 700;
   padding: 0.125rem 0;
   text-align: left;
   min-width: 0;
@@ -139,11 +139,23 @@
   display: inline-flex;
   align-items: baseline;
   gap: var(--pf1n-space-1);
-  font-weight: 600;
+  background: var(--pf1n-well-bg);
+  font-weight: 700;
+}
+
+.pf1-next-chip:first-child:not(.pf1-next-chip--full),
+.pf1-next-chip:first-child:not(.pf1-next-chip--full) .pf1-next-chip-bonus {
+  color: var(--pf1n-anchor-accent);
 }
 
 .pf1-next-chip:first-child:not(.pf1-next-chip--full) {
-  border-color: var(--pf1n-accent-border);
+  background: var(--pf1n-anchor-bg);
+  border-color: var(--pf1n-anchor-border);
+  font-weight: 800;
+}
+
+.pf1-next-chip:first-child:not(.pf1-next-chip--full) .pf1-next-chip-suffix {
+  color: var(--pf1n-anchor-ink-muted);
 }
 
 .pf1-next-chip-suffix {
@@ -156,7 +168,7 @@
   background: var(--pf1n-primary);
   border-color: var(--pf1n-primary);
   color: var(--pf1n-primary-ink);
-  font-weight: 600;
+  font-weight: 700;
   padding-inline: var(--pf1n-space-2);
 }
 
@@ -173,9 +185,9 @@
 }
 
 .pf1-next-damage-btn {
-  background: var(--pf1n-bg-elevated);
-  border-color: var(--pf1n-border-control);
-  font-weight: 500;
+  background: var(--pf1n-well-bg);
+  border-color: var(--pf1n-border-subtle);
+  font-weight: 600;
   white-space: nowrap;
   color: var(--pf1n-ink);
 }
@@ -189,10 +201,10 @@
 
 .pf1-next-grip-group {
   display: inline-flex;
-  border: 1px solid var(--pf1n-border-control);
+  border: 1px solid var(--pf1n-border-subtle);
   border-radius: var(--pf1n-radius-sm);
   overflow: hidden;
-  background: var(--pf1n-bg-elevated);
+  background: var(--pf1n-bg-surface);
 }
 
 .pf1-next-grip-btn {
@@ -210,9 +222,10 @@
 }
 
 .pf1-next-grip-btn.is-active {
-  background: var(--pf1n-primary);
-  color: var(--pf1n-primary-ink);
+  background: var(--pf1n-accent-surface);
+  color: var(--pf1n-accent);
   font-weight: 700;
+  box-shadow: inset 0 -2px 0 var(--pf1n-accent);
 }
 
 .pf1-next-ammo-btn {
@@ -864,6 +877,16 @@
   .pf1-next-maneuver-chip:not(:disabled):hover {
     background: var(--pf1n-bg-hover);
     border-color: var(--pf1n-accent-border);
+  }
+
+  .pf1-next-chip:first-child:not(.pf1-next-chip--full):not(:disabled):hover,
+  .pf1-next-chip:first-child:not(.pf1-next-chip--full):not(:disabled):hover .pf1-next-chip-bonus {
+    color: var(--pf1n-anchor-ink);
+  }
+
+  .pf1-next-chip:first-child:not(.pf1-next-chip--full):not(:disabled):hover {
+    background: var(--pf1n-anchor-bg-deep);
+    border-color: var(--pf1n-anchor-accent);
   }
 
   .pf1-next-chip--full:not(:disabled):hover {

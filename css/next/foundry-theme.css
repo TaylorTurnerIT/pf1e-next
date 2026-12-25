@@ -330,6 +330,50 @@
     opacity: 1;
   }
 
+  /* Character Sheet Visual Hierarchy: Deep-Obsidian Window Chrome & Grounded Canvas */
+  .pf1alt.sheet {
+    --color-header-background: var(--pf1n-anchor-bg);
+    --pf1-header-bg: var(--pf1n-anchor-bg);
+    --pf1-app-border-color: var(--pf1n-anchor-border);
+  }
+
+  .pf1alt.sheet > .window-header {
+    background: var(--pf1n-anchor-bg);
+    color: var(--pf1n-anchor-ink);
+    border-bottom: 1px solid var(--pf1n-anchor-border);
+  }
+
+  .pf1alt.sheet > .window-header .window-title,
+  .pf1alt.sheet > .window-header :is(.header-control, a, button),
+  .pf1alt.sheet > .window-header :is(.header-control, a, button, .toggle-mode) span {
+    color: var(--pf1n-anchor-ink);
+    --button-text-color: var(--pf1n-anchor-ink);
+    --button-hover-background-color: var(--pf1n-anchor-hover);
+    --button-hover-text-color: var(--pf1n-anchor-ink);
+    --button-hover-border-color: var(--pf1n-anchor-accent);
+    --button-focus-outline-color: var(--pf1n-anchor-accent);
+  }
+
+  .pf1alt.sheet > .window-header :is(.header-control, a, button):hover {
+    background: var(--pf1n-anchor-hover);
+    border-color: var(--pf1n-anchor-accent);
+    color: var(--pf1n-anchor-ink);
+  }
+
+  .pf1alt.sheet > .window-content {
+    background: var(--pf1n-bg-canvas);
+  }
+
+  .pf1alt.sheet.actor .sheet-header .pf1alt-portrait-frame {
+    border: 2px solid var(--pf1n-anchor-border);
+    background: var(--pf1n-anchor-bg-deep);
+  }
+
+  .pf1alt.sheet.actor .sheet-header .pf1alt-portrait-frame > .pf1n-media-monogram {
+    background: var(--pf1n-anchor-bg);
+    color: var(--pf1n-anchor-ink);
+  }
+
   /* Beat legacy item-filters.css (--color-text-subtle = #7a7971) on Alt-Sheet filter pills */
   .pf1alt.sheet .inventory-filters .filter-list .filter-rule {
     color: var(--pf1n-ink-muted);

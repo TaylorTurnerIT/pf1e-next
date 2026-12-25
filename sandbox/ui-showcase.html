@@ -200,15 +200,37 @@
   --pf1n-violet: #4f1d4a;
   --pf1n-violet-surface: color-mix(in srgb, var(--pf1n-violet) 10%, var(--pf1n-bg-elevated));
 
+  /* Deep-Black Structural Anchor & Recessed Well Surfaces (Tier-1 Visual Weight) */
+  --pf1n-anchor-bg: #15171d;
+  --pf1n-anchor-bg-deep: #0d0f14;
+  --pf1n-anchor-hover: #222630;
+  --pf1n-anchor-border: #2c313d;
+  --pf1n-anchor-ink: #f4f1ea;
+  --pf1n-anchor-ink-muted: #c8c4bc;
+  --pf1n-anchor-accent: #f2d466;
+  --pf1n-anchor-rollable: #7ad1e8;
+  --pf1n-anchor-danger: #fcb2ca;
+  --pf1n-well-bg: #fcfaf6;
+
+  /* Subtle Semantic Hierarchy Accents (Restrained Category Signals) */
+  --pf1n-tier-vital-bar: #2d7a47;
+  --pf1n-tier-vital-tint: color-mix(in srgb, var(--pf1n-status-ok) 6%, var(--pf1n-bg-elevated));
+  --pf1n-tier-defense-bar: #1f5c7a;
+  --pf1n-tier-defense-tint: color-mix(in srgb, var(--pf1n-blue) 6%, var(--pf1n-bg-elevated));
+  --pf1n-tier-offense-bar: #a8761c;
+  --pf1n-tier-offense-tint: color-mix(in srgb, var(--pf1n-accent) 6%, var(--pf1n-bg-elevated));
+  --pf1n-tier-arcane-bar: #6b3575;
+  --pf1n-tier-arcane-tint: color-mix(in srgb, var(--pf1n-violet) 6%, var(--pf1n-bg-elevated));
+
   --pf1n-shadow-sm: 0 2px 6px rgba(22, 21, 18, 0.1);
   --pf1n-shadow-md: 0 10px 26px rgba(22, 21, 18, 0.16);
 }
 
 .theme-dark {
-  /* High-Contrast Dark Surfaces ("Deep Ink-Slate & Luminous Accents", H=245deg) */
-  --pf1n-bg-canvas: #060b10;
-  --pf1n-bg-surface: #0f151b;
-  --pf1n-bg-elevated: #141b23;
+  /* High-Contrast Dark Surfaces ("Deep Carbon Obsidian & Luminous Accents", H=245deg) */
+  --pf1n-bg-canvas: #040608;
+  --pf1n-bg-surface: #0c1016;
+  --pf1n-bg-elevated: #12171f;
   --pf1n-bg-subtle: rgba(227, 233, 238, 0.038);
   --pf1n-bg-hover: color-mix(in srgb, var(--pf1n-accent) 6%, transparent);
   --pf1n-bg-active: color-mix(in srgb, var(--pf1n-accent) 9%, transparent);
@@ -219,10 +241,10 @@
   --pf1n-blind-bg: #13121e;
   --pf1n-blind-border: #7c858e;
 
-  /* Structural Cool Ink-Slate Surfaces */
-  --pf1n-box-header-bg: #111820;
+  /* Structural Deep Obsidian Surfaces */
+  --pf1n-box-header-bg: #0b0f15;
   --pf1n-box-header-ink: #e3e9ee;
-  --pf1n-box-content-bg: #0b1117;
+  --pf1n-box-content-bg: #080b10;
   --pf1n-zebra-odd: rgba(227, 233, 238, 0.025);
   --pf1n-zebra-even: rgba(227, 233, 238, 0.05);
   --pf1n-charname: #f7d856;
@@ -299,8 +321,30 @@
   --pf1n-violet: #bfb7fd;
   --pf1n-violet-surface: color-mix(in srgb, var(--pf1n-violet) 10%, var(--pf1n-bg-elevated));
 
-  --pf1n-shadow-sm: 0 2px 10px rgba(6, 11, 16, 0.44);
-  --pf1n-shadow-md: 0 12px 32px rgba(6, 11, 16, 0.6);
+  /* Deep-Black Structural Anchor & Recessed Well Surfaces (Tier-1 Visual Weight) */
+  --pf1n-anchor-bg: #05070a;
+  --pf1n-anchor-bg-deep: #020305;
+  --pf1n-anchor-hover: #171e28;
+  --pf1n-anchor-border: #2c3440;
+  --pf1n-anchor-ink: #eef2f6;
+  --pf1n-anchor-ink-muted: #b8c0c8;
+  --pf1n-anchor-accent: #f7d856;
+  --pf1n-anchor-rollable: #51c9e8;
+  --pf1n-anchor-danger: #fcb2ca;
+  --pf1n-well-bg: #030507;
+
+  /* Subtle Semantic Hierarchy Accents (Restrained Category Signals) */
+  --pf1n-tier-vital-bar: #4ea86d;
+  --pf1n-tier-vital-tint: color-mix(in srgb, var(--pf1n-status-ok) 7%, var(--pf1n-bg-elevated));
+  --pf1n-tier-defense-bar: #3d9ab8;
+  --pf1n-tier-defense-tint: color-mix(in srgb, var(--pf1n-blue) 7%, var(--pf1n-bg-elevated));
+  --pf1n-tier-offense-bar: #d4b042;
+  --pf1n-tier-offense-tint: color-mix(in srgb, var(--pf1n-accent) 6%, var(--pf1n-bg-elevated));
+  --pf1n-tier-arcane-bar: #9f92e8;
+  --pf1n-tier-arcane-tint: color-mix(in srgb, var(--pf1n-violet) 8%, var(--pf1n-bg-elevated));
+
+  --pf1n-shadow-sm: 0 2px 10px rgba(4, 6, 8, 0.5);
+  --pf1n-shadow-md: 0 12px 32px rgba(4, 6, 8, 0.68);
 }
 
 
@@ -635,6 +679,50 @@
   :is(.application.pf1n-app, .pf1.application, .pf1alt, .pf1-alt, #chat) :is(input, textarea)::placeholder {
     color: var(--pf1n-ink-muted);
     opacity: 1;
+  }
+
+  /* Character Sheet Visual Hierarchy: Deep-Obsidian Window Chrome & Grounded Canvas */
+  .pf1alt.sheet {
+    --color-header-background: var(--pf1n-anchor-bg);
+    --pf1-header-bg: var(--pf1n-anchor-bg);
+    --pf1-app-border-color: var(--pf1n-anchor-border);
+  }
+
+  .pf1alt.sheet > .window-header {
+    background: var(--pf1n-anchor-bg);
+    color: var(--pf1n-anchor-ink);
+    border-bottom: 1px solid var(--pf1n-anchor-border);
+  }
+
+  .pf1alt.sheet > .window-header .window-title,
+  .pf1alt.sheet > .window-header :is(.header-control, a, button),
+  .pf1alt.sheet > .window-header :is(.header-control, a, button, .toggle-mode) span {
+    color: var(--pf1n-anchor-ink);
+    --button-text-color: var(--pf1n-anchor-ink);
+    --button-hover-background-color: var(--pf1n-anchor-hover);
+    --button-hover-text-color: var(--pf1n-anchor-ink);
+    --button-hover-border-color: var(--pf1n-anchor-accent);
+    --button-focus-outline-color: var(--pf1n-anchor-accent);
+  }
+
+  .pf1alt.sheet > .window-header :is(.header-control, a, button):hover {
+    background: var(--pf1n-anchor-hover);
+    border-color: var(--pf1n-anchor-accent);
+    color: var(--pf1n-anchor-ink);
+  }
+
+  .pf1alt.sheet > .window-content {
+    background: var(--pf1n-bg-canvas);
+  }
+
+  .pf1alt.sheet.actor .sheet-header .pf1alt-portrait-frame {
+    border: 2px solid var(--pf1n-anchor-border);
+    background: var(--pf1n-anchor-bg-deep);
+  }
+
+  .pf1alt.sheet.actor .sheet-header .pf1alt-portrait-frame > .pf1n-media-monogram {
+    background: var(--pf1n-anchor-bg);
+    color: var(--pf1n-anchor-ink);
   }
 
   /* Beat legacy item-filters.css (--color-text-subtle = #7a7971) on Alt-Sheet filter pills */
@@ -3657,7 +3745,7 @@
   --pf1alt-warning-color: var(--pf1n-status-danger);
 }
 
-.theme-dark .pf1alt.sheet:not(.theme-light) input[type="text"],
+.theme-dark .pf1alt.sheet:not(.theme-light) input[type="text"]:not([name="name"]),
 .theme-dark .pf1alt.sheet:not(.theme-light) input[type="number"],
 .theme-dark .pf1alt.sheet:not(.theme-light) select,
 .theme-dark .pf1alt.sheet:not(.theme-light) span.text-box,
@@ -3665,7 +3753,7 @@
 .theme-dark .pf1alt.app:not(.theme-light) input[type="number"],
 .theme-dark .pf1alt.app:not(.theme-light) select,
 .theme-dark .pf1alt.app:not(.theme-light) span.text-box,
-.pf1alt.sheet.theme-dark input[type="text"],
+.pf1alt.sheet.theme-dark input[type="text"]:not([name="name"]),
 .pf1alt.sheet.theme-dark input[type="number"],
 .pf1alt.sheet.theme-dark select,
 .pf1alt.sheet.theme-dark span.text-box,
@@ -5701,6 +5789,579 @@
   opacity: 1;
 }
 
+/* ------------------------------------------------------------------------- */
+/*  Visual Hierarchy Augmentation: Deep-Black Anchors & Subtle Color Tiers   */
+/* ------------------------------------------------------------------------- */
+
+/* Window chrome anchored on deep obsidian */
+.pf1alt.sheet {
+  --color-header-background: var(--pf1n-anchor-bg);
+  --pf1-header-bg: var(--pf1n-anchor-bg);
+  --pf1alt-win-header-ink: var(--pf1n-anchor-ink);
+  --pf1alt-win-header-border: var(--pf1n-anchor-border);
+  --pf1alt-win-header-hover-bg: var(--pf1n-anchor-hover);
+  --pf1alt-win-header-focus: var(--pf1n-anchor-accent);
+}
+
+.theme-dark .pf1alt.sheet:not(.theme-light),
+.pf1alt.sheet.theme-dark {
+  --color-header-background: var(--pf1n-anchor-bg);
+  --pf1-header-bg: var(--pf1n-anchor-bg);
+  --pf1alt-win-header-ink: var(--pf1n-anchor-ink);
+  --pf1alt-win-header-border: var(--pf1n-anchor-border);
+  --pf1alt-win-header-hover-bg: var(--pf1n-anchor-hover);
+  --pf1alt-win-header-focus: var(--pf1n-anchor-accent);
+}
+
+/* Character Identity Header: grounded elevation + crisp dark obsidian anchors */
+.pf1alt.sheet.actor .sheet-header {
+  background: var(--pf1n-bg-elevated);
+  border-bottom: 1px solid var(--pf1n-border-subtle);
+  padding: var(--pf1n-space-2) var(--pf1n-space-3);
+}
+
+.theme-dark .pf1alt.sheet.actor:not(.theme-light) .sheet-header,
+.pf1alt.sheet.actor.theme-dark .sheet-header {
+  background: var(--pf1n-anchor-bg);
+  border-bottom: 1px solid var(--pf1n-anchor-border);
+}
+
+/* Borderless authoritative display charname in play mode (both Light & Dark) */
+.pf1alt.sheet.actor .sheet-header h1.charname input[name="name"],
+.theme-dark .pf1alt.sheet.actor:not(.theme-light) .sheet-header h1.charname input[name="name"],
+.pf1alt.sheet.actor.theme-dark .sheet-header h1.charname input[name="name"] {
+  background: transparent;
+  border-color: transparent;
+  color: var(--pf1n-charname);
+  font-family: var(--pf1n-font-display);
+  font-size: var(--pf1n-fs-xl);
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  padding: 2px var(--pf1n-space-1);
+}
+
+.pf1alt.sheet.actor .sheet-header h1.charname input[name="name"]:not(:disabled):hover,
+.pf1alt.sheet.actor .sheet-header h1.charname input[name="name"]:not(:disabled):focus {
+  background: var(--pf1n-well-bg);
+  border-color: var(--pf1n-accent);
+}
+
+/* Portrait Frame: deep obsidian anchor on top-left */
+.pf1alt.sheet.actor .sheet-header .pf1alt-portrait-frame {
+  border: 2px solid var(--pf1n-anchor-border);
+  border-radius: var(--pf1n-radius-sm);
+  background: var(--pf1n-anchor-bg-deep);
+}
+
+.pf1alt.sheet.actor .sheet-header .pf1alt-portrait-frame > .pf1n-media-monogram {
+  background: var(--pf1n-anchor-bg);
+  color: var(--pf1n-anchor-ink);
+  letter-spacing: 0.04em;
+}
+
+/* Level Badge: high-weight deep-black focal pill with subtle gold accent edge */
+.pf1alt.sheet.actor .sheet-header .charlevel .level {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--pf1n-space-2);
+  border: 1px solid var(--pf1n-anchor-border);
+  border-left: 3px solid var(--pf1n-anchor-accent);
+  border-radius: var(--pf1n-radius-xs);
+  background: var(--pf1n-anchor-bg);
+  color: var(--pf1n-anchor-ink);
+  font-size: var(--pf1n-fs-md);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pf1alt.sheet.actor .sheet-header .charlevel .level > span {
+  color: var(--pf1n-anchor-ink);
+}
+
+/* XP Track & NPC CR Recessed Wells */
+.pf1alt.sheet.actor .sheet-header .xpbar {
+  background: var(--pf1n-well-bg);
+  border: 1px solid var(--pf1n-border-subtle);
+}
+
+.pf1alt.sheet.actor .sheet-header .experience span.text-box,
+.pf1alt.sheet.actor .sheet-header .pf1alt-npc-cr-row .cr-input {
+  background: var(--pf1n-well-bg);
+  border: 1px solid var(--pf1n-border-subtle);
+  font-weight: 700;
+}
+
+/* Quiet Tier-3 Utility Buttons in Header & Resource History Bar */
+.pf1alt.sheet.actor .pf1alt-next-tool {
+  background: var(--pf1n-bg-surface);
+  border: 1px solid var(--pf1n-border-subtle);
+  color: var(--pf1n-ink-muted);
+  transition:
+    background-color var(--pf1n-transition-fast),
+    border-color var(--pf1n-transition-fast),
+    color var(--pf1n-transition-fast);
+}
+
+.pf1alt.sheet.actor .pf1alt-next-tool:not(:disabled):hover {
+  background: var(--pf1n-bg-hover);
+  border-color: var(--pf1n-border-control);
+  color: var(--pf1n-ink);
+}
+
+.pf1alt.sheet.actor .pf1alt-resource-history-controls {
+  background: var(--pf1n-bg-surface);
+  border-bottom: 1px solid var(--pf1n-border-subtle);
+  padding: 3px var(--pf1n-space-3);
+}
+
+.pf1alt.sheet.actor .pf1alt-resource-history-controls .pf1alt-next-tool {
+  background: transparent;
+  border-color: var(--pf1n-border-subtle);
+}
+
+.pf1alt.sheet.actor .pf1alt-resource-history-controls .pf1alt-next-tool:disabled {
+  background: var(--pf1n-disabled-bg);
+  border-color: var(--pf1n-disabled-border);
+  color: var(--pf1n-disabled-ink);
+}
+
+/* Primary Navigation Ribbon: Deep Obsidian Wayfinding Bar */
+.pf1alt.sheet.actor .sheet-navigation:not(.subtabs):not(.spellbooks) {
+  background: var(--pf1n-anchor-bg);
+  border: 0;
+  border-bottom: 2px solid var(--pf1n-anchor-border);
+  padding: 0 var(--pf1n-space-2);
+  gap: 2px;
+}
+
+.pf1alt.sheet.actor .sheet-navigation:not(.subtabs):not(.spellbooks) .item {
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  color: var(--pf1n-anchor-ink-muted);
+  padding: var(--pf1n-space-1) var(--pf1n-space-2);
+  transition:
+    background-color var(--pf1n-transition-fast),
+    border-color var(--pf1n-transition-fast),
+    color var(--pf1n-transition-fast);
+}
+
+.pf1alt.sheet.actor .sheet-navigation:not(.subtabs):not(.spellbooks) .item:hover {
+  background: var(--pf1n-anchor-hover);
+  color: var(--pf1n-anchor-ink);
+}
+
+.pf1alt.sheet.actor .sheet-navigation:not(.subtabs):not(.spellbooks) .item.active {
+  background: var(--pf1n-anchor-hover);
+  color: var(--pf1n-anchor-accent);
+  border: 0;
+  border-bottom: 3px solid var(--pf1n-anchor-accent);
+  font-weight: 700;
+}
+
+/* Subordinate Sub-Tabs (e.g., Spellbooks) stay visually distinct from Primary Nav */
+.pf1alt.sheet.actor .sheet-navigation:is(.subtabs, .spellbooks) {
+  background: var(--pf1n-bg-surface);
+  border: 0;
+  border-bottom: 1px solid var(--pf1n-border-subtle);
+  margin: 0 0 var(--pf1n-space-2);
+  padding: 0 var(--pf1n-space-2);
+}
+
+.pf1alt.sheet.actor .sheet-navigation:is(.subtabs, .spellbooks) .item {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--pf1n-ink-muted);
+}
+
+.pf1alt.sheet.actor .sheet-navigation:is(.subtabs, .spellbooks) .item.active {
+  background: var(--pf1n-tier-arcane-tint);
+  color: var(--pf1n-accent);
+  border: 0;
+  border-bottom: 2px solid var(--pf1n-tier-arcane-bar);
+  font-weight: 700;
+}
+
+/* Grounded Sheet Tab Canvas (clear figure-ground contrast behind elevated cards) */
+.pf1alt.sheet .window-content .tab {
+  background: var(--pf1n-bg-canvas);
+}
+
+/* Elevated Summary Panels framed cleanly against the canvas */
+.pf1alt.sheet.actor .tab.details .tri-column {
+  gap: var(--pf1n-space-2);
+  padding: var(--pf1n-space-2);
+}
+
+.pf1alt.sheet.actor .tab.details .ability-scores-simple,
+.pf1alt.sheet.actor .tab.details .details-attack-simple,
+.pf1alt.sheet.actor .tab.details .details-skills-list,
+.pf1alt.sheet.actor .pf1alt-next-combat-strip {
+  background: var(--pf1n-bg-elevated);
+  border: 1px solid var(--pf1n-border-subtle) !important;
+  border-radius: var(--pf1n-radius-md);
+  margin: 0;
+}
+
+.pf1alt.sheet.actor .tab.details .details-skills-list {
+  margin: 0 var(--pf1n-space-2) var(--pf1n-space-2);
+}
+
+/* Tier-1 Deep-Black Major Panel Headers with Subtle Semantic Category Rules */
+.pf1alt.sheet.actor .tab.details .ability-scores-simple .ability-box-name,
+.pf1alt.sheet.actor .tab.details .details-attack-simple > h4.box-name,
+.pf1alt.sheet.actor .tab.details .details-skills-list > h4.box-name {
+  background: var(--pf1n-anchor-bg);
+  color: var(--pf1n-anchor-ink);
+  border-radius: var(--pf1n-radius-sm) var(--pf1n-radius-sm) 0 0;
+  font-family: var(--pf1n-font-display);
+  font-size: var(--pf1n-fs-md);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant: normal;
+  height: auto;
+  line-height: 1.25;
+  padding: 5px var(--pf1n-space-2);
+  margin: 0;
+}
+
+.pf1alt.sheet.actor .tab.details .ability-scores-simple .ability-box-name,
+.pf1alt.sheet.actor .tab.details .details-skills-list > h4.box-name {
+  border-bottom: 2px solid var(--pf1n-tier-defense-bar);
+}
+
+.pf1alt.sheet.actor .tab.details .details-attack-simple > h4.box-name {
+  border-bottom: 2px solid var(--pf1n-tier-offense-bar);
+}
+
+/* Column 1: Abilities — Score vs Focal Deep-Obsidian Modifier Badge */
+.pf1alt.sheet.actor .tab.details .ability-scores-simple .ability-simple {
+  align-items: center;
+  padding: 0 var(--pf1n-space-2);
+  margin: 0;
+  border-bottom: 1px solid var(--pf1n-border-subtle);
+}
+
+.pf1alt.sheet.actor .tab.details .ability-scores-simple .ability-simple > .flexrow {
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--pf1n-space-2);
+}
+
+.pf1alt.sheet.actor .tab.details .ability-scores-simple h4.ability-name {
+  font-size: var(--pf1n-fs-md);
+  line-height: 1.2;
+}
+
+.pf1alt.sheet.actor .tab.details .ability-scores-simple h4.ability-value-text {
+  font-size: var(--pf1n-fs-md);
+  font-weight: 600;
+  color: var(--pf1n-ink-muted);
+  height: auto;
+  line-height: 1.2;
+}
+
+.pf1alt.sheet.actor .tab.details .ability-scores-simple h4.ability-mod-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 2.35rem;
+  height: 1.7rem;
+  padding: 0 6px;
+  border-radius: var(--pf1n-radius-xs);
+  border: 1px solid var(--pf1n-anchor-border);
+  background: var(--pf1n-anchor-bg-deep);
+  color: var(--pf1n-anchor-ink);
+  font-size: var(--pf1n-fs-base);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.pf1alt.sheet.actor .tab.details .ability-scores-simple h4.ability-mod-text.ability-damaged {
+  color: var(--pf1n-anchor-danger) !important;
+}
+
+/* Column 2: Rest Button (Subordinate) + Hit Points Hero Anchor */
+.pf1alt.sheet.actor .tri-column > ul.attributes.hp-and-stats {
+  gap: var(--pf1n-space-1);
+}
+
+.pf1alt.sheet.actor .tri-column > ul.attributes.hp-and-stats button.rest {
+  min-height: 1.85rem;
+  padding: 3px var(--pf1n-space-2);
+  border: 1px solid var(--pf1n-border-subtle);
+  border-radius: var(--pf1n-radius-sm);
+  background: var(--pf1n-bg-elevated);
+  color: var(--pf1n-ink);
+  font-weight: 600;
+  transition:
+    background-color var(--pf1n-transition-fast),
+    border-color var(--pf1n-transition-fast),
+    color var(--pf1n-transition-fast);
+}
+
+.pf1alt.sheet.actor .tri-column > ul.attributes.hp-and-stats button.rest:not(:disabled):hover {
+  background: var(--pf1n-bg-hover);
+  border-color: var(--pf1n-border-control);
+  color: var(--pf1n-accent);
+}
+
+/* Framed Elevated Stat Tiles across Summary, Combat & Attributes */
+.pf1alt.sheet.actor ul.attributes li.attribute {
+  background: var(--pf1n-bg-elevated);
+  border: 1px solid var(--pf1n-border-subtle) !important;
+  border-radius: var(--pf1n-radius-sm);
+  box-shadow: none;
+}
+
+.pf1alt.sheet.actor ul.attributes li.attribute > h4.box-title,
+.pf1alt.sheet.actor ul.attributes li.attribute > div > h4.box-title {
+  background: var(--pf1n-box-header-bg);
+  color: var(--pf1n-box-header-ink);
+  border-bottom: 1px solid var(--pf1n-border-subtle);
+  border-radius: var(--pf1n-radius-xs) var(--pf1n-radius-xs) 0 0;
+  font-size: var(--pf1n-fs-sm);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 4px;
+}
+
+.pf1alt.sheet.actor ul.attributes li.attribute > h4.box-title.rollable {
+  color: var(--pf1n-rollable);
+}
+
+.pf1alt.sheet.actor ul.attributes li.attribute .attribute-value {
+  font-weight: 800;
+  color: var(--pf1n-ink);
+}
+
+/* Hit Points Hero Card: Deep Obsidian Header + Subtle Vitality Accent + Recessed Current HP Well */
+.pf1alt.sheet.actor ul.attributes li.attribute.health {
+  background: var(--pf1n-tier-vital-tint);
+  border: 1px solid var(--pf1n-border-strong) !important;
+  border-radius: var(--pf1n-radius-md);
+  padding-bottom: 6px;
+}
+
+.pf1alt.sheet.actor ul.attributes li.attribute.health h4.attribute-name.box-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pf1n-space-1);
+  background: var(--pf1n-anchor-bg);
+  color: var(--pf1n-anchor-ink);
+  border-bottom: 2px solid var(--pf1n-tier-vital-bar);
+  border-radius: var(--pf1n-radius-sm) var(--pf1n-radius-sm) 0 0;
+  padding: 4px var(--pf1n-space-2);
+  font-size: var(--pf1n-fs-md);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pf1alt.sheet.actor ul.attributes li.attribute.health h4.attribute-name.box-title > span {
+  color: var(--pf1n-anchor-ink);
+}
+
+.pf1alt.sheet.actor ul.attributes li.attribute.health .pf1-next-hp-adjust-trigger {
+  background: var(--pf1n-anchor-bg-deep);
+  border: 1px solid var(--pf1n-anchor-accent);
+  color: var(--pf1n-anchor-accent);
+  font-weight: 700;
+  padding: 2px 7px;
+}
+
+.pf1alt.sheet.actor ul.attributes li.attribute.health .pf1-next-hp-adjust-trigger:hover {
+  background: var(--pf1n-anchor-hover);
+  color: var(--pf1n-anchor-ink);
+  border-color: var(--pf1n-anchor-ink);
+}
+
+.pf1alt.sheet.actor ul.attributes li.attribute.health .attribute-value.multiple {
+  align-items: center;
+  padding: 6px var(--pf1n-space-2) 2px;
+}
+
+.pf1alt.sheet.actor ul.attributes li.attribute.health span.hp-current-input {
+  background: var(--pf1n-well-bg);
+  border: 1px solid var(--pf1n-border-control);
+  border-radius: var(--pf1n-radius-sm);
+  color: var(--pf1n-ink);
+  font-size: var(--pf1n-fs-xl);
+  font-weight: 800;
+  line-height: 1.3;
+  min-height: 2rem;
+  padding: 2px var(--pf1n-space-2);
+}
+
+.pf1alt.sheet.actor ul.attributes li.attribute.health .attribute-value.multiple > div.attribute {
+  font-size: var(--pf1n-fs-xl);
+  font-weight: 700;
+  color: var(--pf1n-ink-muted);
+}
+
+.pf1alt.sheet.actor .tri-column > ul.attributes.hp-and-stats .pf1alt-hp-substats {
+  background: var(--pf1n-bg-subtle);
+  padding: var(--pf1n-space-1) var(--pf1n-space-2) 2px;
+}
+
+.pf1alt.sheet.actor .tri-column > ul.attributes.hp-and-stats .pf1alt-hp-substat span.hp-temp-input,
+.pf1alt.sheet.actor .tri-column > ul.attributes.hp-and-stats .pf1alt-hp-substat span.hp-nonlethal-input {
+  background: var(--pf1n-well-bg);
+  border: 1px solid var(--pf1n-border-subtle);
+}
+
+/* Primary AC & CMD Defense Hero Tiles: Deep Obsidian Header + Subtle Steel-Blue Accent */
+.pf1alt.sheet.actor ul.attributes li.attribute.armor-class[data-armorclass="normal"],
+.pf1alt.sheet.actor ul.attributes li.attribute.cmd {
+  background: var(--pf1n-tier-defense-tint);
+  border: 1px solid var(--pf1n-border-strong) !important;
+  border-top: 2px solid var(--pf1n-tier-defense-bar) !important;
+}
+
+.pf1alt.sheet.actor ul.attributes li.attribute.armor-class[data-armorclass="normal"] > h4.box-title,
+.pf1alt.sheet.actor ul.attributes li.attribute.cmd > h4.box-title {
+  background: var(--pf1n-anchor-bg);
+  color: var(--pf1n-anchor-ink);
+  border-bottom: 2px solid var(--pf1n-tier-defense-bar);
+}
+
+.pf1alt.sheet.actor ul.attributes li.attribute.armor-class[data-armorclass="normal"] > h4.box-title,
+.pf1alt.sheet.actor ul.attributes li.attribute.armor-class[data-armorclass="normal"] .attribute-value,
+.pf1alt.sheet.actor ul.attributes li.attribute.cmd .attribute-value {
+  font-weight: 800;
+}
+
+.pf1alt.sheet.actor ul.attributes li.attribute.cmd > h4.box-title a {
+  color: var(--pf1n-anchor-ink-muted);
+}
+
+/* Subtle Category Top Accents across Combat & Saving Throw Tiles */
+.pf1alt.sheet.actor ul.attributes li.attribute.saving-throw {
+  border-top: 2px solid var(--pf1n-tier-defense-bar) !important;
+}
+
+.pf1alt.sheet.actor ul.attributes li.attribute.bab,
+.pf1alt.sheet.actor ul.attributes li.attribute.cmb,
+.pf1alt.sheet.actor ul.attributes li.attribute.attack.melee,
+.pf1alt.sheet.actor ul.attributes li.attribute.attack.ranged {
+  border-top: 2px solid var(--pf1n-tier-offense-bar) !important;
+}
+
+.pf1alt.sheet.actor ul.attributes li.attribute.initiative {
+  border-top: 2px solid var(--pf1n-tier-defense-bar) !important;
+}
+
+/* Quick Actions & Combat Strip Internal Layering */
+.pf1alt.sheet.actor .pf1alt-next-quick-stances {
+  background: var(--pf1n-well-bg);
+  border-bottom: 1px solid var(--pf1n-border-subtle);
+  padding: var(--pf1n-space-1) var(--pf1n-space-2);
+}
+
+.pf1alt.sheet.actor .pf1alt-next-combat-strip {
+  margin: var(--pf1n-space-2) var(--pf1n-space-1) var(--pf1n-space-1);
+  padding: var(--pf1n-space-2);
+  border-top: 2px solid var(--pf1n-tier-offense-bar) !important;
+}
+
+/* Skills Sub-Header & Clean Dividers (replace legacy 2px groove) */
+.pf1alt.sheet.actor .tab.details .details-skills-list .skill-header {
+  border: 0;
+  border-bottom: 1px solid var(--pf1n-border-subtle);
+  background: var(--pf1n-box-header-bg);
+  padding: 2px 0;
+}
+
+.pf1alt.sheet.actor .tab.details .details-skills-list .skill-header h3 {
+  font-size: var(--pf1n-fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--pf1n-ink-muted);
+}
+
+.pf1alt.sheet.actor .block-header {
+  color: var(--pf1n-ink);
+  letter-spacing: 0.04em;
+}
+
+.pf1alt.sheet.actor h2.block-header::after,
+.pf1alt.sheet.actor h3.block-header::before,
+.pf1alt.sheet.actor h3.block-header::after {
+  border-top: 1px solid var(--pf1n-border-subtle) !important;
+}
+
+/* Item List & Spellbook Group Headers: Deep Obsidian Anchors */
+.pf1alt.sheet.actor .item-list {
+  background: var(--pf1n-bg-elevated);
+  border: 1px solid var(--pf1n-border-subtle);
+  border-radius: var(--pf1n-radius-sm);
+}
+
+.pf1alt.sheet.actor .item-list .item-list-header {
+  background: var(--pf1n-anchor-bg);
+  color: var(--pf1n-anchor-ink);
+  border: 0;
+  border-bottom: 2px solid var(--pf1n-tier-offense-bar);
+}
+
+.pf1alt.sheet.actor .tab.spellbook .item-list .item-list-header {
+  border-bottom: 2px solid var(--pf1n-tier-arcane-bar);
+}
+
+.pf1alt.sheet.actor .item-list .item-list-header h3,
+.pf1alt.sheet.actor .item-list .item-list-header .item-detail,
+.pf1alt.sheet.actor .item-list .item-list-header .item-detail > *,
+.pf1alt.sheet.actor .item-list .item-list-header .spell-uses,
+.pf1alt.sheet.actor .item-list .item-list-header .spell-uses span,
+.pf1alt.sheet.actor .item-list .item-list-header .pf1alt-conc-dc-help,
+.pf1alt.sheet.actor .item-list .item-list-header a {
+  color: var(--pf1n-anchor-ink);
+}
+
+.pf1alt.sheet.actor .item-list .item-list-header .item-detail {
+  border-color: var(--pf1n-anchor-border);
+}
+
+.pf1alt.sheet.actor .item-list .item-list-header .icon-pf {
+  background-color: var(--pf1n-anchor-ink);
+}
+
+.pf1alt.sheet.actor .item-list .item-list-header span.text-box,
+.pf1alt.sheet.actor .item-list .item-list-header input.text-box {
+  background: var(--pf1n-anchor-bg-deep);
+  border-color: var(--pf1n-anchor-border);
+  color: var(--pf1n-anchor-ink);
+}
+
+/* Spellbook Config Strip: Subtle Arcane Accent Card */
+.pf1alt.sheet.actor .tab.spellbook .inventory-filters.spellbook-configuration {
+  background: var(--pf1n-tier-arcane-tint);
+  border: 1px solid var(--pf1n-border-subtle);
+  border-left: 3px solid var(--pf1n-tier-arcane-bar);
+  border-radius: var(--pf1n-radius-sm);
+  margin: 0 0 var(--pf1n-space-2);
+  padding: var(--pf1n-space-1) var(--pf1n-space-2);
+}
+
+.pf1alt.sheet.actor .tab.spellbook .spell-range {
+  border-top: 1px solid var(--pf1n-border-subtle);
+  border-bottom: 0;
+  margin: 0;
+  padding: var(--pf1n-space-1) 0 0;
+}
+
+.pf1alt.sheet.actor .tab.spellbook .item-list.pf1alt-spell-list .item-detail.spell-uses .text-box {
+  background: var(--pf1n-well-bg);
+  border-color: var(--pf1n-border-subtle);
+  font-weight: 700;
+}
+
 /* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
   .pf1alt.sheet *,
@@ -6430,6 +7091,13 @@
   cursor: pointer;
 }
 
+.pf1alt.sheet.actor ul.attributes li.attribute.health .pf1-next-hp-adjust-trigger {
+  border-color: var(--pf1n-anchor-accent);
+  background: var(--pf1n-anchor-bg-deep);
+  color: var(--pf1n-anchor-accent);
+  font-weight: 700;
+}
+
 .pf1-next-hp-adjust {
   display: flex;
   flex-direction: column;
@@ -6614,6 +7282,12 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .pf1alt.sheet.actor ul.attributes li.attribute.health .pf1-next-hp-adjust-trigger:hover {
+    border-color: var(--pf1n-anchor-ink);
+    background: var(--pf1n-anchor-hover);
+    color: var(--pf1n-anchor-ink);
+  }
+
   .pf1-next-hp-adjust-trigger:hover,
   .pf1-hp-mode-btn:not(.is-active):hover,
   .pf1-hp-preset-btn:hover,
@@ -6693,9 +7367,9 @@
   flex: 0 0 2rem;
   width: 2rem;
   height: 2rem;
-  border: 1px solid var(--pf1n-border-strong);
+  border: 1px solid var(--pf1n-anchor-border);
   border-radius: var(--pf1n-radius-sm);
-  background: var(--pf1n-box-content-bg);
+  background: var(--pf1n-anchor-bg-deep);
   object-fit: cover;
 }
 
@@ -6705,9 +7379,9 @@
   flex: 0 0 2rem;
   width: 2rem;
   height: 2rem;
-  border: 1px solid var(--pf1n-border-strong);
+  border: 1px solid var(--pf1n-anchor-border);
   border-radius: var(--pf1n-radius-sm);
-  background: var(--pf1n-box-header-bg);
+  background: var(--pf1n-anchor-bg);
 }
 
 .pf1-next-strike-name {
@@ -6718,7 +7392,7 @@
   cursor: pointer;
   font: inherit;
   font-size: var(--pf1n-fs-base);
-  font-weight: 600;
+  font-weight: 700;
   padding: 0.125rem 0;
   text-align: left;
   min-width: 0;
@@ -6781,11 +7455,23 @@
   display: inline-flex;
   align-items: baseline;
   gap: var(--pf1n-space-1);
-  font-weight: 600;
+  background: var(--pf1n-well-bg);
+  font-weight: 700;
+}
+
+.pf1-next-chip:first-child:not(.pf1-next-chip--full),
+.pf1-next-chip:first-child:not(.pf1-next-chip--full) .pf1-next-chip-bonus {
+  color: var(--pf1n-anchor-accent);
 }
 
 .pf1-next-chip:first-child:not(.pf1-next-chip--full) {
-  border-color: var(--pf1n-accent-border);
+  background: var(--pf1n-anchor-bg);
+  border-color: var(--pf1n-anchor-border);
+  font-weight: 800;
+}
+
+.pf1-next-chip:first-child:not(.pf1-next-chip--full) .pf1-next-chip-suffix {
+  color: var(--pf1n-anchor-ink-muted);
 }
 
 .pf1-next-chip-suffix {
@@ -6798,7 +7484,7 @@
   background: var(--pf1n-primary);
   border-color: var(--pf1n-primary);
   color: var(--pf1n-primary-ink);
-  font-weight: 600;
+  font-weight: 700;
   padding-inline: var(--pf1n-space-2);
 }
 
@@ -6815,9 +7501,9 @@
 }
 
 .pf1-next-damage-btn {
-  background: var(--pf1n-bg-elevated);
-  border-color: var(--pf1n-border-control);
-  font-weight: 500;
+  background: var(--pf1n-well-bg);
+  border-color: var(--pf1n-border-subtle);
+  font-weight: 600;
   white-space: nowrap;
   color: var(--pf1n-ink);
 }
@@ -6831,10 +7517,10 @@
 
 .pf1-next-grip-group {
   display: inline-flex;
-  border: 1px solid var(--pf1n-border-control);
+  border: 1px solid var(--pf1n-border-subtle);
   border-radius: var(--pf1n-radius-sm);
   overflow: hidden;
-  background: var(--pf1n-bg-elevated);
+  background: var(--pf1n-bg-surface);
 }
 
 .pf1-next-grip-btn {
@@ -6852,9 +7538,10 @@
 }
 
 .pf1-next-grip-btn.is-active {
-  background: var(--pf1n-primary);
-  color: var(--pf1n-primary-ink);
+  background: var(--pf1n-accent-surface);
+  color: var(--pf1n-accent);
   font-weight: 700;
+  box-shadow: inset 0 -2px 0 var(--pf1n-accent);
 }
 
 .pf1-next-ammo-btn {
@@ -7506,6 +8193,16 @@
   .pf1-next-maneuver-chip:not(:disabled):hover {
     background: var(--pf1n-bg-hover);
     border-color: var(--pf1n-accent-border);
+  }
+
+  .pf1-next-chip:first-child:not(.pf1-next-chip--full):not(:disabled):hover,
+  .pf1-next-chip:first-child:not(.pf1-next-chip--full):not(:disabled):hover .pf1-next-chip-bonus {
+    color: var(--pf1n-anchor-ink);
+  }
+
+  .pf1-next-chip:first-child:not(.pf1-next-chip--full):not(:disabled):hover {
+    background: var(--pf1n-anchor-bg-deep);
+    border-color: var(--pf1n-anchor-accent);
   }
 
   .pf1-next-chip--full:not(:disabled):hover {

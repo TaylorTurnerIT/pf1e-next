@@ -380,6 +380,13 @@
   cursor: pointer;
 }
 
+.pf1alt.sheet.actor ul.attributes li.attribute.health .pf1-next-hp-adjust-trigger {
+  border-color: var(--pf1n-anchor-accent);
+  background: var(--pf1n-anchor-bg-deep);
+  color: var(--pf1n-anchor-accent);
+  font-weight: 700;
+}
+
 .pf1-next-hp-adjust {
   display: flex;
   flex-direction: column;
@@ -564,6 +571,12 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .pf1alt.sheet.actor ul.attributes li.attribute.health .pf1-next-hp-adjust-trigger:hover {
+    border-color: var(--pf1n-anchor-ink);
+    background: var(--pf1n-anchor-hover);
+    color: var(--pf1n-anchor-ink);
+  }
+
   .pf1-next-hp-adjust-trigger:hover,
   .pf1-hp-mode-btn:not(.is-active):hover,
   .pf1-hp-preset-btn:hover,

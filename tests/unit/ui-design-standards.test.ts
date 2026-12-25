@@ -480,10 +480,27 @@ describe("UI Design Standards: Layers, Alpha-Composited WCAG AA Tokens & Unslop 
         }
       }
 
-      // 4. Button / header / hover / disabled contrast checks >= 7.0:1 AAA
+      // 4. Button / header / hover / disabled / deep-anchor contrast checks >= 7.0:1 AAA
       const explicitPairs: ReadonlyArray<readonly [string, string, number]> = [
         ["--pf1n-box-header-ink", "--pf1n-box-header-bg", 7.0],
         ["--pf1n-charname", "--pf1n-box-header-bg", 7.0],
+        ["--pf1n-anchor-ink", "--pf1n-anchor-bg", 7.0],
+        ["--pf1n-anchor-ink", "--pf1n-anchor-bg-deep", 7.0],
+        ["--pf1n-anchor-ink", "--pf1n-anchor-hover", 7.0],
+        ["--pf1n-anchor-ink-muted", "--pf1n-anchor-bg", 7.0],
+        ["--pf1n-anchor-ink-muted", "--pf1n-anchor-hover", 7.0],
+        ["--pf1n-anchor-accent", "--pf1n-anchor-bg", 7.0],
+        ["--pf1n-anchor-accent", "--pf1n-anchor-bg-deep", 7.0],
+        ["--pf1n-anchor-accent", "--pf1n-anchor-hover", 7.0],
+        ["--pf1n-anchor-rollable", "--pf1n-anchor-bg", 7.0],
+        ["--pf1n-anchor-danger", "--pf1n-anchor-bg-deep", 7.0],
+        ["--pf1n-ink", "--pf1n-well-bg", 7.0],
+        ["--pf1n-ink-muted", "--pf1n-well-bg", 7.0],
+        ["--pf1n-ink", "--pf1n-tier-vital-tint", 7.0],
+        ["--pf1n-ink-muted", "--pf1n-tier-vital-tint", 7.0],
+        ["--pf1n-ink", "--pf1n-tier-defense-tint", 7.0],
+        ["--pf1n-ink", "--pf1n-tier-offense-tint", 7.0],
+        ["--pf1n-ink", "--pf1n-tier-arcane-tint", 7.0],
         ["--pf1n-primary-ink", "--pf1n-primary", 7.0],
         ["--pf1n-primary-ink", "--pf1n-primary-hover", 7.0],
         ["--pf1n-accent-ink", "--pf1n-accent", 7.0],
