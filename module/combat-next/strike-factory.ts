@@ -411,7 +411,7 @@ export interface StrikeDamagePart {
   readonly dice: string;
   readonly flat: number;
   readonly damageTypes: readonly string[];
-  readonly category: "weapon-base" | "precision" | "elemental" | "energy" | "crit-burst" | "bleed" | "vital-strike";
+  readonly category: "weapon-base" | "weapon-extra" | "precision" | "elemental" | "energy" | "crit-burst" | "bleed" | "vital-strike";
   readonly multiplyOnCrit: boolean;
   readonly scaleWithCritMultiplier?: boolean;
   readonly nonlethal?: boolean;

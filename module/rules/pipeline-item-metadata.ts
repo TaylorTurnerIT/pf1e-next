@@ -1027,7 +1027,7 @@ export function extractPipelineItemMetadata(
   const isPhysicalGear =
     typeof item.isPhysical === "boolean"
       ? item.isPhysical
-      : type === "equipment" || type === "weapon" || type === "consumable" || type === "loot" || type === "container";
+      : type === "equipment" || type === "weapon" || type === "consumable" || type === "ammo" || type === "loot" || type === "container";
 
   const armorMeta = isArmorOrShield
     ? extractArmorEnchantmentsAndMaterial(item)
@@ -1045,7 +1045,13 @@ export function extractPipelineItemMetadata(
   const isSizeSpell = detectItemIsSizeSpell(item);
   const rules = mergeDeduplicatedItemRules(item);
 
-  const enabled =
+  const isNonPassiveItemType =
+    type === "spell"
+    || type === "consumable"
+    || type === "ammo"
+    || (type === "loot" && sub === "ammo");
+
+  const baseEnabled =
     typeof item.isActive === "boolean"
       ? item.isActive
       : type === "buff"
@@ -1053,6 +1059,14 @@ export function extractPipelineItemMetadata(
         : type === "weapon" || type === "equipment"
           ? Boolean(sys.equipped ?? true)
           : !sys.disabled;
+
+  const hasSpellEffectLink = rules.some((r) => r.key === "SpellEffectLink" && !r.ignored);
+  const enabled = isNonPassiveItemType
+    ? (hasSpellEffectLink ? baseEnabled : false)
+    : baseEnabled;
+  const pipelineRules = isNonPassiveItemType
+    ? rules.filter((r) => r.key === "SpellEffectLink")
+    : rules;
 
   const compendiumSource =
     (typeof item._stats?.compendiumSource === "string" && item._stats.compendiumSource.trim())
@@ -1076,7 +1090,7 @@ export function extractPipelineItemMetadata(
     ...(compendiumSource ? { uuid: compendiumSource, sourceUuid: compendiumSource } : item.uuid ? { uuid: item.uuid } : {}),
     ...(owningClassTag ? { classTag: owningClassTag } : {}),
     enabled,
-    rules,
+    rules: pipelineRules,
     choices: item.flags?.["pf1-next"]?.choices ?? item.flags?.pf1?.choices ?? {},
     isPhysicalGear,
     isArmorOrShield,

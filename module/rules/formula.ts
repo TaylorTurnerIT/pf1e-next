@@ -25,6 +25,7 @@ const ROLL_TIME_PREFIXES = [
   "source:",
   "spell:",
   "domain:",
+  "save:",
 ] as const;
 
 /**
@@ -366,6 +367,101 @@ function evalNode(node: ExprNode, rollData: FormulaRollData, contextValues?: Rea
   }
 }
 
+export type FormulaSyntaxValidationResult =
+  | { readonly valid: true }
+  | { readonly valid: false; readonly error: string };
+
+const SUPPORTED_FORMULA_FUNCTIONS: Readonly<
+  Record<string, { readonly minArgs: number; readonly maxArgs: number }>
+> = Object.freeze({
+  floor: { minArgs: 1, maxArgs: 1 },
+  ceil: { minArgs: 1, maxArgs: 1 },
+  round: { minArgs: 1, maxArgs: 1 },
+  abs: { minArgs: 1, maxArgs: 1 },
+  min: { minArgs: 1, maxArgs: Infinity },
+  max: { minArgs: 1, maxArgs: Infinity },
+  clamp: { minArgs: 3, maxArgs: 3 },
+});
+
+function validateFormulaAst(node: ExprNode): void {
+  switch (node.kind) {
+    case "literal":
+      if (!Number.isFinite(node.value)) {
+        throw new Error(`Invalid numeric literal "${String(node.value)}"`);
+      }
+      return;
+    case "var":
+      if (!node.path || node.path.trim().length === 0) {
+        throw new Error("Empty variable reference in formula");
+      }
+      return;
+    case "unary":
+      validateFormulaAst(node.operand);
+      return;
+    case "binary":
+      validateFormulaAst(node.left);
+      validateFormulaAst(node.right);
+      return;
+    case "call": {
+      const spec = SUPPORTED_FORMULA_FUNCTIONS[node.name];
+      if (!spec) {
+        throw new Error(`Unsupported formula function "${node.name}"`);
+      }
+      if (node.args.length < spec.minArgs || node.args.length > spec.maxArgs) {
+        const expected =
+          spec.minArgs === spec.maxArgs
+            ? `${spec.minArgs}`
+            : spec.maxArgs === Infinity
+              ? `at least ${spec.minArgs}`
+              : `${spec.minArgs} to ${spec.maxArgs}`;
+        throw new Error(
+          `Function "${node.name}" expects ${expected} argument(s), got ${node.args.length}`,
+        );
+      }
+      for (let i = 0; i < node.args.length; i += 1) {
+        validateFormulaAst(node.args[i]!);
+      }
+      return;
+    }
+  }
+}
+
+/**
+ * Strictly parse and validate a formula string using the recursive-descent
+ * tokenizer/parser, throwing an Error on syntax or unsupported-function errors.
+ */
+export function assertValidFormulaSyntax(formula: string): void {
+  if (typeof formula !== "string") {
+    throw new Error("Formula must be a string");
+  }
+  const trimmed = formula.trim();
+  if (!trimmed) {
+    throw new Error("Empty formula");
+  }
+  const tokens = tokenizeFormula(trimmed);
+  if (tokens.length === 0) {
+    throw new Error("Empty formula");
+  }
+  const ast = new FormulaParser(tokens).parse();
+  validateFormulaAst(ast);
+}
+
+/**
+ * Validate formula syntax using the real recursive-descent parser without
+ * silently swallowing syntax errors as 0.
+ */
+export function validateFormulaSyntax(formula: string): FormulaSyntaxValidationResult {
+  try {
+    assertValidFormulaSyntax(formula);
+    return { valid: true };
+  } catch (err) {
+    return {
+      valid: false,
+      error: err instanceof Error ? err.message : String(err),
+    };
+  }
+}
+
 /**
  * Evaluate a static number, arithmetic FormulaString, or BracketedValue deterministically.
  */
@@ -546,7 +642,7 @@ function isRollTimeTag(tag: string): boolean {
 
 /**
  * Returns true if any predicate statement inspects roll-time namespaces
- * (`target:*`, `attack:*`, `action:*`, `item:*`, `source:*`, `spell:*`, `domain:*`).
+ * (`target:*`, `attack:*`, `action:*`, `item:*`, `source:*`, `spell:*`, `domain:*`, `save:*`).
  */
 export function predicateUsesRollTimeNamespace(
   predicates: readonly PredicateStatement[] | undefined,
