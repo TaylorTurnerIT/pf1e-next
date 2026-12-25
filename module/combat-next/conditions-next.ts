@@ -2076,6 +2076,9 @@ export function escalateCondition(
   // 1. Fear Track (CRB p. 567): cumulative escalation shaken -> frightened -> panicked (+ cowering rank 4)
   if (incomingDef.track === "fear") {
     if (nextSet.has("cowering")) {
+      for (const fearId of FEAR_TRACK) {
+        nextSet.delete(fearId);
+      }
       return withDuration({
         conditions: [...nextSet],
         applied: "cowering",

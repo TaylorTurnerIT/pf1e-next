@@ -260,7 +260,7 @@ export function detectActorDemoralizeModifiers(
   flags?: Record<string, unknown> | null,
 ): ActorDemoralizeModifiers {
   const names: string[] = [];
-  let damnationFeatCount = 0;
+  const distinctDamnationFeats = new Set<string>();
   let hasSoullessGaze = false;
   let hasThugFrightening = false;
   let hasShatterDefenses = false;
@@ -274,15 +274,19 @@ export function detectActorDemoralizeModifiers(
     names.push(name);
     if (/\bsoulless\s+gaze\b/i.test(name)) {
       hasSoullessGaze = true;
-      damnationFeatCount += 1;
-    } else if (/\bfiend\s+skin\b|\bmaleficium\b|\bmask\s+of\s+virtue\b/i.test(name)) {
-      damnationFeatCount += 1;
+      distinctDamnationFeats.add("soulless-gaze");
+    } else if (/\bfiend\s+skin\b/i.test(name)) {
+      distinctDamnationFeats.add("fiend-skin");
+    } else if (/\bmaleficium\b/i.test(name)) {
+      distinctDamnationFeats.add("maleficium");
+    } else if (/\bmask\s+of\s+virtue\b/i.test(name)) {
+      distinctDamnationFeats.add("mask-of-virtue");
     }
     if (/\bfrightening\b.*\bthug\b|\bthug\b.*\bfrightening\b|^frightening$/i.test(name)) {
       hasThugFrightening = true;
     }
     if (/\bshatter\s+defenses\b/i.test(name)) hasShatterDefenses = true;
-    if (/\bdraconic\s+malice\b/i.test(name) && (item.type !== "buff" || item.system?.active)) {
+    if (/\bdraconic\s+malice\b/i.test(name) && ((item.type !== "buff" && item.type !== "spell") || item.system?.active)) {
       hasDraconicMalice = true;
     }
     if (/\bbanner\s+of\s+doom\b/i.test(name)) hasBannerOfDoom = true;
@@ -291,7 +295,7 @@ export function detectActorDemoralizeModifiers(
   const nextFlags = (flags?.["pf1-next"] as Record<string, unknown> | undefined) ?? {};
   const allowFearEscalation = Boolean(
     nextFlags.soullessGazeEscalates
-    || (hasSoullessGaze && damnationFeatCount >= 2),
+    || (hasSoullessGaze && distinctDamnationFeats.size >= 2),
   );
 
   return Object.freeze({

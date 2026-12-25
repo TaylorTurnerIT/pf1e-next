@@ -52,6 +52,7 @@ import {
   evaluateSpatialAuras,
 } from "../../combat-next/aura-manager.ts";
 import {
+  DEMORALIZE_ACTION_SPECS,
   buildDemoralizeChatCardViewModel,
   createPlacedAreaEffectRegionData,
   detectActorDemoralizeModifiers,
@@ -1282,7 +1283,50 @@ export function registerCanvasAuraBridge(runtime = {}, options = {}) {
 /*  Live Foundry Placed Area-Effect Regions & Demoralize Execution            */
 /* -------------------------------------------------------------------------- */
 
-function buildDemoralizeTargetFromPlaceable(tokenLike, gridSizePx, sceneId, registry) {
+function isTokenInSilenceZone(tokenState) {
+  if (!tokenState) return false;
+  if (Array.isArray(tokenState.activeAuras) && tokenState.activeAuras.some((a) => String(a?.slug ?? "").toLowerCase() === "silence")) {
+    return true;
+  }
+  if (Array.isArray(tokenState.activeRules) && tokenState.activeRules.some((r) => r?.key === "RollOption" && r?.option === "self:zone:silenced")) {
+    return true;
+  }
+  return false;
+}
+
+const FOUNDRY_SIZE_INDEX_TO_KEY = Object.freeze({
+  0: "fine",
+  1: "dim",
+  2: "tiny",
+  3: "sm",
+  4: "med",
+  5: "lg",
+  6: "huge",
+  7: "grg",
+  8: "col",
+});
+
+function extractSizeKey(rawSize) {
+  if (typeof rawSize === "string") {
+    const trimmed = rawSize.trim();
+    if (trimmed) {
+      const asNum = Number(trimmed);
+      if (Number.isInteger(asNum) && asNum in FOUNDRY_SIZE_INDEX_TO_KEY) {
+        return FOUNDRY_SIZE_INDEX_TO_KEY[asNum];
+      }
+      return trimmed;
+    }
+  }
+  if (typeof rawSize === "number" && Number.isInteger(rawSize) && rawSize in FOUNDRY_SIZE_INDEX_TO_KEY) {
+    return FOUNDRY_SIZE_INDEX_TO_KEY[rawSize];
+  }
+  if (rawSize && typeof rawSize === "object") {
+    return extractSizeKey(rawSize.value ?? rawSize.base ?? "med");
+  }
+  return "med";
+}
+
+function buildDemoralizeTargetFromPlaceable(tokenLike, gridSizePx, sceneId, registry, actorInSilenceZone = false) {
   const doc = tokenLike?.document ?? tokenLike;
   const actor = tokenLike?.actor ?? doc?.actor ?? null;
   const spatial = buildSpatialTokenFromPlaceable(tokenLike, gridSizePx);
@@ -1290,7 +1334,7 @@ function buildDemoralizeTargetFromPlaceable(tokenLike, gridSizePx, sceneId, regi
   const hitDice = Number.isFinite(rawHd) && rawHd >= 0 ? Math.floor(rawHd) : 1;
   const rawWisMod = Number(actor?.system?.abilities?.wis?.mod ?? 0);
   const wisMod = Number.isFinite(rawWisMod) ? Math.trunc(rawWisMod) : 0;
-  const size = String(actor?.system?.traits?.size ?? "med");
+  const size = extractSizeKey(actor?.system?.traits?.size);
 
   const tokenState = typeof registry?.getTokenState === "function"
     ? registry.getTokenState({ sceneId, tokenId: spatial.id })
@@ -1301,8 +1345,27 @@ function buildDemoralizeTargetFromPlaceable(tokenLike, gridSizePx, sceneId, regi
   const fearImmunitySuppressed = Array.isArray(tokenState?.strippedImmunities)
     && tokenState.strippedImmunities.some((s) => String(s).trim().toLowerCase() === "fear");
 
+  const appliedConds = Array.isArray(tokenState?.appliedConditions)
+    ? tokenState.appliedConditions.map((c) => String(c).trim().toLowerCase())
+    : [];
+  const isDeafened = Boolean(
+    spatial.isDeafened
+    || appliedConds.includes("deafened")
+    || isTokenInSilenceZone(tokenState)
+    || actorInSilenceZone,
+  );
+  const isBlinded = Boolean(spatial.isBlinded || appliedConds.includes("blinded"));
+
+  const mergedSpatial = (isDeafened !== Boolean(spatial.isDeafened) || isBlinded !== Boolean(spatial.isBlinded))
+    ? {
+        ...spatial,
+        ...(isDeafened ? { isDeafened: true } : {}),
+        ...(isBlinded ? { isBlinded: true } : {}),
+      }
+    : spatial;
+
   return {
-    token: spatial,
+    token: mergedSpatial,
     hitDice,
     wisMod,
     size,
@@ -1461,7 +1524,7 @@ export async function executeLiveDemoralize(options, runtime = {}) {
         levelId: null,
         disposition: "friendly",
       };
-  const actorSize = String(options?.actorSize ?? actor?.system?.traits?.size ?? "med");
+  const actorSize = extractSizeKey(options?.actorSize ?? actor?.system?.traits?.size);
 
   const allPlaceables = Array.from(canvasRef?.tokens?.placeables ?? []);
   const placeablesById = new Map();
@@ -1563,18 +1626,25 @@ export async function executeLiveDemoralize(options, runtime = {}) {
     mode,
   };
 
+  const actorTokenState = typeof registry?.getTokenState === "function"
+    ? registry.getTokenState({ sceneId, tokenId: spatialActorToken.id })
+    : null;
+  const actorInSilenceZone = isTokenInSilenceZone(actorTokenState);
+
   const candidates = rawTargetTokens
     .filter(Boolean)
     .map((tok) => {
-      const targetInput = buildDemoralizeTargetFromPlaceable(tok, gridSizePx, sceneId, registry);
+      const targetInput = buildDemoralizeTargetFromPlaceable(tok, gridSizePx, sceneId, registry, actorInSilenceZone);
       if (detectedMods?.hasDraconicMalice && !targetInput.fearImmunitySuppressed) {
         return { ...targetInput, fearImmunitySuppressed: true };
       }
       return targetInput;
     });
 
+  const isSingleTargetMode = DEMORALIZE_ACTION_SPECS[mode]?.area === false;
+
   let result;
-  if (mode === "demoralize" && !placedOrigin && Array.isArray(options?.targets)) {
+  if (isSingleTargetMode && !placedOrigin && Array.isArray(options?.targets)) {
     const outcomes = candidates.map((cand) => evaluateDemoralizeTarget(actorInput, cand, {
       maxRangeFt: radiusFt,
       gridFeetPerSquare,
@@ -1585,9 +1655,9 @@ export async function executeLiveDemoralize(options, runtime = {}) {
       ...(checkLineOfEffect ? { checkLineOfEffect } : {}),
     }));
     result = {
-      mode: "demoralize",
-      label: actorInput.label ?? "Demoralize (Intimidate)",
-      sourceId: `action:demoralize:${spatialActorToken.id}`,
+      mode,
+      label: actorInput.label ?? DEMORALIZE_ACTION_SPECS[mode]?.label ?? "Demoralize (Intimidate)",
+      sourceId: `action:${mode}:${spatialActorToken.id}`,
       emitterTokenId: spatialActorToken.id,
       radiusFt,
       shape: "emanation",
