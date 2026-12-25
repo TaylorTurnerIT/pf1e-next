@@ -32,10 +32,10 @@ describe("Corpus-Wide Mount, No-Op, Reversibility & AMF Metamorphic Sweep", () =
     });
 
     expect(report.totalPacksLoaded).toBe(15);
-    expect(report.counts.mountedEntries).toBe(13880);
-    expect(report.counts.manifestTotalValidatedRuleElements).toBe(19018);
+    expect(report.counts.mountedEntries).toBe(13884);
+    expect(report.counts.manifestTotalValidatedRuleElements).toBe(19153);
     expect(report.counts.loadedRuleElements).toBe(report.counts.manifestTotalValidatedRuleElements);
-    expect(report.counts.nestedRulesAudited).toBe(2659);
+    expect(report.counts.nestedRulesAudited).toBe(2790);
     expect(report.counts.totalPipelineRuns).toBeGreaterThan(80000);
     expect(report.durationMs).toBeLessThan(30000);
     expect(fs.existsSync(OUTPUT_REPORT_PATH)).toBe(true);
@@ -49,7 +49,7 @@ describe("Corpus-Wide Mount, No-Op, Reversibility & AMF Metamorphic Sweep", () =
   }, 60000);
 
   it("Law 1: enforces zero runtime crashes, zero NaN/Infinity values, zero unsupported functions, and zero unresolved @refs", () => {
-    expect(report.law1FormulaAndRuntime.formulaStringsChecked).toBe(457);
+    expect(report.law1FormulaAndRuntime.formulaStringsChecked).toBe(489);
     expect(report.law1FormulaAndRuntime.runtimeErrors).toBe(0);
     expect(report.law1FormulaAndRuntime.nonFiniteValues).toBe(0);
     expect(report.law1FormulaAndRuntime.unsupportedFunctionErrors).toBe(0);
@@ -63,7 +63,7 @@ describe("Corpus-Wide Mount, No-Op, Reversibility & AMF Metamorphic Sweep", () =
 
   it("Law 2: records exact dead-selector, silent-no-op, mechanical-delta vs roll-option-only, and contextual-gated classifications", () => {
     expect(report.law2SelectorsAndNoOps.uniqueFlatModifierSelectors).toBe(151);
-    expect(report.law2SelectorsAndNoOps.flatModifierSelectorInstances).toBe(7992);
+    expect(report.law2SelectorsAndNoOps.flatModifierSelectorInstances).toBe(8005);
     expect(report.law2SelectorsAndNoOps.allDeadSelectorBuckets.length).toBe(31);
     expect(report.law2SelectorsAndNoOps.selectorInstanceClassificationCounts.UNREGISTERED_OR_DEAD_SELECTOR).toBe(76);
     expect(report.law2SelectorsAndNoOps.otherRuleSelectorsChecked).toBe(270);
@@ -71,7 +71,7 @@ describe("Corpus-Wide Mount, No-Op, Reversibility & AMF Metamorphic Sweep", () =
     expect(report.law2SelectorsAndNoOps.deadSelectorsTop25.length).toBe(25);
     expect(report.law2SelectorsAndNoOps.silentNoOpsTop25.length).toBe(1);
     // Wave 14 + Wave A (10 Prestige packs + curated class abilities + canonical Unchained normalization):
-    expect(report.law2SelectorsAndNoOps.entryActivationCounts.PRODUCED_MECHANICAL_DELTA).toBe(5499);
+    expect(report.law2SelectorsAndNoOps.entryActivationCounts.PRODUCED_MECHANICAL_DELTA).toBe(5504);
     expect(report.law2SelectorsAndNoOps.entryActivationCounts.METADATA_ROLL_OPTION_ONLY).toBe(5954);
     expect(report.law2SelectorsAndNoOps.entryActivationCounts.NON_PIPELINE_METADATA_RULE).toBe(575);
     expect(report.law2SelectorsAndNoOps.entryActivationCounts.SILENT_NOOP_WHEN_ACTIVE).toBe(1);
@@ -95,11 +95,11 @@ describe("Corpus-Wide Mount, No-Op, Reversibility & AMF Metamorphic Sweep", () =
 
   it("Law 4: checks AMF suppression across all abilityType-declared entries (Su/Sp/spell vs Ex vs null)", () => {
     expect(report.law4AmfAndAbilityType.monsterCatalogMetadataCount).toBe(430);
-    expect(report.law4AmfAndAbilityType.entriesWithDeclaredAbilityType).toBe(4761);
-    expect(report.law4AmfAndAbilityType.suSpSpellEntriesChecked).toBe(3804);
-    expect(report.law4AmfAndAbilityType.suSpSpellRulesSuppressed).toBe(6902);
+    expect(report.law4AmfAndAbilityType.entriesWithDeclaredAbilityType).toBe(4765);
+    expect(report.law4AmfAndAbilityType.suSpSpellEntriesChecked).toBe(3807);
+    expect(report.law4AmfAndAbilityType.suSpSpellRulesSuppressed).toBe(7031);
     expect(report.law4AmfAndAbilityType.exemptOrStructuralPreserved).toBe(2);
-    expect(report.law4AmfAndAbilityType.exEntriesChecked).toBe(537);
+    expect(report.law4AmfAndAbilityType.exEntriesChecked).toBe(538);
     expect(report.law4AmfAndAbilityType.nullEntriesChecked).toBe(420);
     expect(report.law4AmfAndAbilityType.suSpSpellLeaks).toBe(0);
     expect(report.law4AmfAndAbilityType.exRulesOverSuppressed).toBe(0);

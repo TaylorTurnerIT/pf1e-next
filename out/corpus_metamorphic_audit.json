@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "original_book_verified": false,
-  "durationMs": 16099,
-  "packsDir": "/Users/taylor/Projects/pf1e-next/packs/next-overrides",
+  "durationMs": 17104,
+  "packsDir": "/Users/taylor/.t3/worktrees/taylor/t3-fuzz-catalog-keyword-de735c1df3eba673/Projects/pf1e-next/packs/next-overrides",
   "totalPacksLoaded": 15,
   "packsLoaded": [
     "compiled_feats_prereqs.json",
@@ -31,7 +31,7 @@
     {
       "filename": "compiled_spell_effect_links.json",
       "mountedEntries": 2589,
-      "totalRules": 5234,
+      "totalRules": 5314,
       "metadataRecords": 0
     },
     {
@@ -55,7 +55,7 @@
     {
       "filename": "compiled_class_abilities.json",
       "mountedEntries": 2511,
-      "totalRules": 3301,
+      "totalRules": 3338,
       "metadataRecords": 0
     },
     {
@@ -73,13 +73,13 @@
     {
       "filename": "curated_spell_buffs.json",
       "mountedEntries": 126,
-      "totalRules": 288,
+      "totalRules": 295,
       "metadataRecords": 0
     },
     {
       "filename": "compiled_monster_catalog.json",
-      "mountedEntries": 108,
-      "totalRules": 268,
+      "mountedEntries": 112,
+      "totalRules": 279,
       "metadataRecords": 430
     },
     {
@@ -114,34 +114,34 @@
     }
   ],
   "counts": {
-    "manifestTotalValidatedRuleElements": 19018,
+    "manifestTotalValidatedRuleElements": 19153,
     "manifestInvalidRuleElements": 0,
     "manifestDanglingLegacyPf1Uuids": 0,
-    "loadedRuleElements": 19018,
-    "nestedRulesAudited": 2659,
-    "mountedEntries": 13880,
+    "loadedRuleElements": 19153,
+    "nestedRulesAudited": 2790,
+    "mountedEntries": 13884,
     "metadataOnlyRecords": 6237,
     "ruleKeyCounts": {
       "ActionTrigger": 50,
       "ArchetypeReplace": 183,
-      "Aura": 131,
+      "Aura": 136,
       "ChoiceSet": 114,
       "CriticalSpec": 33,
       "DamageDice": 167,
-      "FlatModifier": 6590,
+      "FlatModifier": 6600,
       "GrantItem": 683,
       "MetamagicModifier": 109,
       "PolymorphForm": 124,
       "ResistanceDR": 862,
-      "RollOption": 7313,
+      "RollOption": 7433,
       "SpellEffectLink": 2589,
       "StatReplacement": 70
     },
-    "totalPipelineRuns": 90072
+    "totalPipelineRuns": 90098
   },
   "law1FormulaAndRuntime": {
-    "entriesChecked": 13880,
-    "formulaStringsChecked": 457,
+    "entriesChecked": 13884,
+    "formulaStringsChecked": 489,
     "abilityScoresTested": [
       8,
       10,
@@ -171,7 +171,7 @@
     "findings": []
   },
   "law2SelectorsAndNoOps": {
-    "flatModifierSelectorInstances": 7992,
+    "flatModifierSelectorInstances": 8005,
     "uniqueFlatModifierSelectors": 151,
     "selectorClassificationCounts": {
       "PIPELINE_STAGE4_CONSUMED": 109,
@@ -179,17 +179,17 @@
       "UNREGISTERED_OR_DEAD_SELECTOR": 31
     },
     "selectorInstanceClassificationCounts": {
-      "PIPELINE_STAGE4_CONSUMED": 7829,
-      "DOWNSTREAM_RESOLVER_CONSUMED": 87,
+      "PIPELINE_STAGE4_CONSUMED": 7841,
+      "DOWNSTREAM_RESOLVER_CONSUMED": 88,
       "UNREGISTERED_OR_DEAD_SELECTOR": 76
     },
     "otherRuleSelectorsChecked": 270,
     "otherDeadSelectors": 0,
     "entryActivationCounts": {
-      "PRODUCED_MECHANICAL_DELTA": 5499,
+      "PRODUCED_MECHANICAL_DELTA": 5504,
       "METADATA_ROLL_OPTION_ONLY": 5954,
       "SILENT_NOOP_WHEN_ACTIVE": 1,
-      "EXPECTED_CONTEXTUAL_GATED": 1851,
+      "EXPECTED_CONTEXTUAL_GATED": 1850,
       "NON_PIPELINE_METADATA_RULE": 575
     },
     "deadSelectorsTop25": [
@@ -739,17 +739,17 @@
     ]
   },
   "law3Reversibility": {
-    "entriesChecked": 13880,
-    "entriesPassed": 13880,
+    "entriesChecked": 13884,
+    "entriesPassed": 13884,
     "entriesFailed": 0,
-    "stage5NonMutationChecked": 13880,
-    "stage5NonMutationPassed": 13880,
+    "stage5NonMutationChecked": 13884,
+    "stage5NonMutationPassed": 13884,
     "stage5NonMutationFailed": 0,
     "baseContextUnmutated": true,
     "findings": []
   },
   "law4AmfAndAbilityType": {
-    "entriesWithDeclaredAbilityType": 4761,
+    "entriesWithDeclaredAbilityType": 4765,
     "monsterCatalogMetadataCount": 430,
     "monsterCatalogAbilityTypes": {
       "ex": 103,
@@ -758,16 +758,16 @@
       "su": 95
     },
     "mountedAbilityTypeCounts": {
-      "ex": 537,
+      "ex": 538,
       "null": 420,
       "sp": 395,
       "spell": 2140,
-      "su": 1269
+      "su": 1272
     },
-    "suSpSpellEntriesChecked": 3804,
-    "suSpSpellRulesSuppressed": 6902,
+    "suSpSpellEntriesChecked": 3807,
+    "suSpSpellRulesSuppressed": 7031,
     "suSpSpellLeaks": 0,
-    "exEntriesChecked": 537,
+    "exEntriesChecked": 538,
     "exRulesOverSuppressed": 0,
     "nullEntriesChecked": 420,
     "nullEntriesWithRulesSuppressed": 0,

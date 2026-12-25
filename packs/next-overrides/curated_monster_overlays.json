@@ -3297,7 +3297,23 @@
           "affects": "enemies",
           "requiresLineOfEffect": true,
           "suppressesMagic": false,
-          "effects": []
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "umr:mental-static:aura-effect",
+                  "label": "Mental Static Aura (Concentration Check vs Thought / Ongoing Spells)",
+                  "sourceTag": "umr:mental-static-aura",
+                  "domain": "aura",
+                  "option": "self:aura:mental-static",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -3821,15 +3837,49 @@
       "original_book_verified": false,
       "rules": [
         {
-          "key": "RollOption",
-          "id": "ta:sacrilegious-aura",
-          "label": "Sacrilegious Aura",
+          "key": "Aura",
+          "id": "ta:sacrilegious-aura:emanation",
+          "label": "Sacrilegious Aura (30-ft. Doubled Desecrate)",
           "sourceTag": "ta:sacrilegious-aura",
-          "domain": "traits",
-          "option": "self:ta:sacrilegious-aura",
-          "toggleable": false,
-          "defaultValue": true,
-          "placement": "hidden"
+          "slug": "sacrilegious-aura",
+          "radiusFt": 30,
+          "shape": "emanation",
+          "affects": "all",
+          "requiresLineOfEffect": true,
+          "suppressesMagic": false,
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "ta:sacrilegious-aura:opt",
+                  "label": "Inside Sacrilegious Aura",
+                  "sourceTag": "ta:sacrilegious-aura",
+                  "domain": "aura",
+                  "option": "self:aura:sacrilegious-aura",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden"
+                },
+                {
+                  "key": "FlatModifier",
+                  "id": "ta:sacrilegious-aura:undead-profane",
+                  "label": "Sacrilegious Aura (+2 Profane Undead Attack/Damage/Saves)",
+                  "sourceTag": "ta:sacrilegious-aura",
+                  "selector": [
+                    "attack",
+                    "weapon-damage",
+                    "all-saves"
+                  ],
+                  "value": 2,
+                  "bonusType": "profane",
+                  "predicate": [
+                    "self:type:undead"
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -3861,15 +3911,38 @@
       "original_book_verified": false,
       "rules": [
         {
-          "key": "RollOption",
-          "id": "ta:great-despair-aura",
-          "label": "Great Despair Aura",
+          "key": "Aura",
+          "id": "ta:great-despair-aura:emanation",
+          "label": "Great Despair Aura (30-ft. Will Paralyzed/Shaken)",
           "sourceTag": "ta:great-despair-aura",
-          "domain": "traits",
-          "option": "self:ta:great-despair-aura",
-          "toggleable": false,
-          "defaultValue": true,
-          "placement": "hidden"
+          "slug": "great-despair-aura",
+          "radiusFt": 30,
+          "shape": "emanation",
+          "affects": "enemies",
+          "requiresLineOfEffect": true,
+          "suppressesMagic": false,
+          "effects": [
+            {
+              "save": {
+                "type": "will",
+                "dc": "10 + floor(@details.level.value / 2) + @abilities.cha.mod",
+                "immuneOnSuccessHours": 24
+              },
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "ta:great-despair-aura:opt",
+                  "label": "Inside Great Despair Aura",
+                  "sourceTag": "ta:great-despair-aura",
+                  "domain": "aura",
+                  "option": "self:aura:great-despair-aura",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -4101,6 +4174,156 @@
           "sourceTag": "ta:shadow-sr",
           "domain": "traits",
           "option": "self:ta:shadow-sr",
+          "toggleable": false,
+          "defaultValue": true,
+          "placement": "hidden"
+        }
+      ]
+    },
+    "qX4GXcNxcEHMA0zq": {
+      "id": "qX4GXcNxcEHMA0zq",
+      "name": "Fear Aura (Nightmare Creature)",
+      "pack": "template-abilities",
+      "uuid": "Compendium.pf1-next.template-abilities.Item.qX4GXcNxcEHMA0zq",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "Aura",
+          "id": "ta:nightmare-fear-aura:emanation",
+          "label": "Fear Aura (Nightmare Creature, 60-ft. Will Shaken)",
+          "sourceTag": "ta:nightmare-fear-aura",
+          "slug": "fear-aura",
+          "radiusFt": 60,
+          "shape": "emanation",
+          "affects": "enemies",
+          "requiresLineOfEffect": true,
+          "suppressesMagic": false,
+          "effects": [
+            {
+              "save": {
+                "type": "will",
+                "dc": "10 + floor(@details.level.value / 2) + @abilities.cha.mod",
+                "immuneOnSuccessHours": 24
+              },
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "ta:nightmare-fear-aura:opt",
+                  "label": "Inside Nightmare Creature Fear Aura",
+                  "sourceTag": "ta:nightmare-fear-aura",
+                  "domain": "aura",
+                  "option": "self:aura:fear-aura",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Q10tRa6OLKYQ7WIi": {
+      "id": "Q10tRa6OLKYQ7WIi",
+      "name": "Frightful Presence (Nightmare Creature)",
+      "pack": "template-abilities",
+      "uuid": "Compendium.pf1-next.template-abilities.Item.Q10tRa6OLKYQ7WIi",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "Aura",
+          "id": "ta:nightmare-frightful-presence:emanation",
+          "label": "Frightful Presence (Nightmare Creature, 30-ft. Su)",
+          "sourceTag": "ta:nightmare-frightful-presence",
+          "slug": "frightful-presence",
+          "radiusFt": 30,
+          "shape": "emanation",
+          "affects": "enemies",
+          "requiresLineOfEffect": true,
+          "suppressesMagic": false,
+          "powerType": "Su",
+          "effects": [
+            {
+              "save": {
+                "type": "will",
+                "dc": "10 + floor(@details.level.value / 2) + @abilities.cha.mod",
+                "immuneOnSuccessHours": 24
+              },
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "ta:nightmare-frightful-presence:opt",
+                  "label": "Inside Nightmare Creature Frightful Presence",
+                  "sourceTag": "ta:nightmare-frightful-presence",
+                  "domain": "aura",
+                  "option": "self:aura:frightful-presence",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "bf3EBXbwhT85Qq16": {
+      "id": "bf3EBXbwhT85Qq16",
+      "name": "Poison Spore Cloud",
+      "pack": "template-abilities",
+      "uuid": "Compendium.pf1-next.template-abilities.Item.bf3EBXbwhT85Qq16",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "Aura",
+          "id": "ta:poison-spore-cloud:emanation",
+          "label": "Poison Spore Cloud (15-ft. Inhaled Poison)",
+          "sourceTag": "ta:poison-spore-cloud",
+          "slug": "poison-spore-cloud",
+          "radiusFt": 15,
+          "shape": "emanation",
+          "affects": "all",
+          "requiresLineOfEffect": true,
+          "suppressesMagic": false,
+          "powerType": "Ex",
+          "effects": [
+            {
+              "save": {
+                "type": "fort",
+                "dc": "10 + floor(@details.level.value / 2) + @abilities.con.mod"
+              },
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "ta:poison-spore-cloud:opt",
+                  "label": "Inside Poison Spore Cloud",
+                  "sourceTag": "ta:poison-spore-cloud",
+                  "domain": "aura",
+                  "option": "self:aura:poison-spore-cloud",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "ambL7m669puVDCH1": {
+      "id": "ambL7m669puVDCH1",
+      "name": "Cowering Fear",
+      "pack": "template-abilities",
+      "uuid": "Compendium.pf1-next.template-abilities.Item.ambL7m669puVDCH1",
+      "original_book_verified": false,
+      "rules": [
+        {
+          "key": "RollOption",
+          "id": "ta:cowering-fear",
+          "label": "Cowering Fear (Upgrades Frightful Presence Shaken/Panicked to Cowering)",
+          "sourceTag": "ta:cowering-fear",
+          "domain": "aura",
+          "option": "self:feature:cowering-fear",
           "toggleable": false,
           "defaultValue": true,
           "placement": "hidden"

@@ -785,8 +785,8 @@ describe("Wave C5 Stage-2 CompiledRuleIndex & barrel integration", () => {
 
     const stats = loadedIndex.getStats();
     expect(stats.monsterCatalogCount).toBe(430);
-    expect(stats.curatedMonsterOverlayCount).toBe(108);
-    expect(loadedIndex.getAllCuratedMonsterOverlays()).toHaveLength(108);
+    expect(stats.curatedMonsterOverlayCount).toBe(112);
+    expect(loadedIndex.getAllCuratedMonsterOverlays()).toHaveLength(112);
 
     // O(1) lookup by ID, tag, name, 4-seg UUID, 3-seg UUID, and legacy Compendium.pf1.* UUID
     const celEntry = loadedIndex.getCompiledMonsterEntry("8kHcvgFNoGObDhQ8");

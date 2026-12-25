@@ -6,6 +6,11 @@ import type {
   PlacedAreaEffectRegionPayload,
 } from "../../combat-next/demoralize-and-area-effects";
 
+export const CANONICAL_RUNTIME_AURA_HANDLERS: ReadonlyArray<{
+  readonly slug: string;
+  readonly kind: "token-aura" | "placed-zone";
+  readonly matchPattern: RegExp;
+}>;
 export function mapFoundryDisposition(raw: number | string | undefined): "friendly" | "neutral" | "hostile" | "secret";
 export function isActorUnconsciousOrDead(actor: any): boolean;
 export function extractActorBaseImmunities(actor: any): string[];
