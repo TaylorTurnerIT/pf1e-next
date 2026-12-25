@@ -48,11 +48,42 @@ const SUPPORTED_MINIMUM_VERSION = "0.82.5";
 export const UPDATE_CHUNK_SIZE = 50;
 
 /**
- * An indicator for whether the system is currently migrating the world.
+ * Mutable migration lifecycle state holder.
+ * Always update through {@link setIsMigrating} (never assign directly to an ES module namespace export).
+ */
+export const migrationState = {
+  isMigrating: false,
+};
+
+/**
+ * Live read-only ESM binding reflecting whether the system is currently migrating the world.
+ * Mutate strictly via {@link setIsMigrating}.
  *
  * @type {boolean}
  */
-export const isMigrating = false;
+export let isMigrating = false;
+
+/**
+ * Read whether the system is currently migrating the world.
+ *
+ * @returns {boolean}
+ */
+export function getIsMigrating() {
+  return migrationState.isMigrating;
+}
+
+/**
+ * Update whether the system is currently migrating the world.
+ *
+ * @param {boolean} value
+ * @returns {boolean}
+ */
+export function setIsMigrating(value) {
+  const normalized = Boolean(value);
+  migrationState.isMigrating = normalized;
+  isMigrating = normalized;
+  return normalized;
+}
 
 /**
  * Migrate compendiums.
@@ -78,7 +109,7 @@ export async function migrateCompendiums(
 ) {
   if (!noHooks) {
     pf1.utils.internal.callOldHook("pf1MigrationStarted", "pf1.migration.start", false, { scope: "packs", packs: foundry.utils.deepClone(packs) });
-    Hooks.callAll("pf.migration.start", { scope: "packs", packs: foundry.utils.deepClone(packs) });
+    Hooks.callAll("pf1.migration.start", { scope: "packs", packs: foundry.utils.deepClone(packs) });
   }
 
   if (packs === null) packs = [...game.packs];
@@ -130,7 +161,7 @@ export async function migrateCompendiums(
 
   if (!noHooks) {
     pf1.utils.internal.callOldHook("pf1MigrationFinished", "pf1.migration.finished", false, { scope: "packs", packs: foundry.utils.deepClone(packs) });
-    Hooks.callAll("pf.migration.finished", { scope: "packs", packs: foundry.utils.deepClone(packs) });
+    Hooks.callAll("pf1.migration.finished", { scope: "packs", packs: foundry.utils.deepClone(packs) });
   }
 }
 
@@ -207,7 +238,7 @@ export { migrateSystem };
  */
 export async function migrateModules({ unlock = true, server = true, fast = true, legacy = false, _state, dialog = {} } = {}) {
   pf1.utils.internal.callOldHook("pf1MigrationStarted", "pf1.migration.start", false, { scope: "modules" });
-  Hooks.callAll("pf.migration.start", { scope: "modules" });
+  Hooks.callAll("pf1.migration.start", { scope: "modules" });
 
   _state = await initializeStateAndDialog(_state, "PF1.Migration.Category.Modules", dialog);
   _state.unlock = unlock;
@@ -223,7 +254,7 @@ export async function migrateModules({ unlock = true, server = true, fast = true
   _state.finish();
 
   pf1.utils.internal.callOldHook("pf1MigrationFinished", "pf1.migration.finished", false, { scope: "modules" });
-  Hooks.callAll("pf.migration.finished", { scope: "modules" });
+  Hooks.callAll("pf1.migration.finished", { scope: "modules" });
 }
 
 /**

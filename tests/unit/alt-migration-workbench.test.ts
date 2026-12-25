@@ -765,7 +765,9 @@ describe("AltMigrationWorkbenchAppPF — GM-Only Legacy pf1 Migration Workbench"
     expect(liveEmbedded.deleteEmbeddedDocuments).toHaveBeenCalledWith("Item", ["live-item-1"]);
     expect(liveEmbedded.createEmbeddedDocuments).toHaveBeenCalledTimes(1);
     const recreatedItem = (liveEmbedded.createEmbeddedDocuments?.mock.calls[0]?.[1] as Array<Record<string, unknown>>)?.[0];
-    expect(recreatedItem?._id).toBeUndefined();
+    const createOpts = liveEmbedded.createEmbeddedDocuments?.mock.calls[0]?.[2] as Record<string, unknown> | undefined;
+    expect(recreatedItem?._id).toBe("item-ring-1");
+    expect(createOpts).toEqual({ keepId: true });
     expect(liveEmbedded.unsetFlag).toHaveBeenCalledWith("pf1-next", "customTag");
     expect(liveEmbedded.unsetFlag).toHaveBeenCalledWith("pf1-next", "legacyBackup");
     expect(liveEmbedded.unsetFlag).toHaveBeenCalledWith("pf1-next", "migrationMeta");

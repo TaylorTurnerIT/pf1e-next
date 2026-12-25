@@ -22,18 +22,64 @@ export interface CombatTurnParkExecutionOptions {
   readonly expectedActiveCombatantId?: string | null;
 }
 
+interface AsyncLocalStorageLike<T> {
+  getStore(): T | undefined;
+  run<R>(store: T, callback: () => R): R;
+}
+
+function createTurnParkLocksAls(): AsyncLocalStorageLike<ReadonlySet<string>> | null {
+  try {
+    const proc = (globalThis as {
+      process?: { getBuiltinModule?: (id: string) => { AsyncLocalStorage?: new <T>() => AsyncLocalStorageLike<T> } };
+    }).process;
+    const AsyncLocalStorageCtor = proc?.getBuiltinModule?.("node:async_hooks")?.AsyncLocalStorage;
+    return typeof AsyncLocalStorageCtor === "function" ? new AsyncLocalStorageCtor<ReadonlySet<string>>() : null;
+  } catch {
+    return null;
+  }
+}
+
 const COMBAT_TURN_PARK_LOCKS = new Map<string, Promise<void>>();
+const TURN_PARK_HELD_ALS = createTurnParkLocksAls();
+const TURN_PARK_BROWSER_FLOW_HELD = new Map<number, ReadonlySet<string>>();
+const TURN_PARK_FLOW_FRAME_RE = /__pf1TurnParkLockFlow_(\d+)\b/g;
+let turnParkFlowSeq = 0;
+
+function getCurrentHeldTurnParkLocks(): ReadonlySet<string> {
+  const fromAls = TURN_PARK_HELD_ALS?.getStore();
+  if (fromAls) return fromAls;
+  if (TURN_PARK_BROWSER_FLOW_HELD.size === 0) return new Set<string>();
+  const stack = new Error().stack;
+  if (!stack) return new Set<string>();
+  const merged = new Set<string>();
+  TURN_PARK_FLOW_FRAME_RE.lastIndex = 0;
+  let match: RegExpExecArray | null;
+  while ((match = TURN_PARK_FLOW_FRAME_RE.exec(stack)) !== null) {
+    const flowSet = TURN_PARK_BROWSER_FLOW_HELD.get(Number(match[1]));
+    if (!flowSet) continue;
+    for (const k of flowSet) merged.add(k);
+  }
+  return merged;
+}
 
 /**
  * Serialize Ready/Delay turn-park operations per lock key (for example `exec:<combatId>` or
  * `relay:<combatId>`) so rapid double-clicks or concurrent multi-client requests cannot observe
  * the same un-cleared `turnPark` marker or interleave initiative/turn mutations.
+ *
+ * Re-entrant for the same async flow when already holding `lockKey` (so `_confirmDeferredRoundWrap`
+ * can run cleanly inside `exec:<combatId>` without deadlocking).
  */
 export async function withCombatTurnParkLock<T>(
   lockKey: string,
   fn: () => Promise<T>,
 ): Promise<T> {
   const key = lockKey || "combat-default";
+  const currentHeld = getCurrentHeldTurnParkLocks();
+  if (currentHeld.has(key)) {
+    return await fn();
+  }
+
   const prev = COMBAT_TURN_PARK_LOCKS.get(key) ?? Promise.resolve();
   let releaseCurrent!: () => void;
   const current = new Promise<void>((resolve) => {
@@ -42,8 +88,26 @@ export async function withCombatTurnParkLock<T>(
   const tail = prev.then(() => current, () => current);
   COMBAT_TURN_PARK_LOCKS.set(key, tail);
   await prev;
+  const nextHeld = new Set<string>(currentHeld);
+  nextHeld.add(key);
   try {
-    return await fn();
+    if (TURN_PARK_HELD_ALS) {
+      return await TURN_PARK_HELD_ALS.run(nextHeld, fn);
+    }
+    turnParkFlowSeq += 1;
+    const flowId = turnParkFlowSeq;
+    const markerName = `__pf1TurnParkLockFlow_${flowId}`;
+    TURN_PARK_BROWSER_FLOW_HELD.set(flowId, nextHeld);
+    const runner = {
+      async [markerName](): Promise<T> {
+        return await fn();
+      },
+    };
+    try {
+      return await runner[markerName]!();
+    } finally {
+      TURN_PARK_BROWSER_FLOW_HELD.delete(flowId);
+    }
   } finally {
     releaseCurrent();
     if (COMBAT_TURN_PARK_LOCKS.get(key) === tail) {
@@ -166,7 +230,7 @@ export function requestGmCombatTurnParkAction(params: {
 
   requestCounter += 1;
   const requestId = `ctp-${Date.now()}-${requestCounter}`;
-  const systemId = String(gameObj.system?.id ?? params.runtime?.systemId ?? "pf1");
+  const systemId = String(gameObj.system?.id ?? params.runtime?.systemId ?? "pf1-next");
   const channel = `system.${systemId}`;
   const timeoutMs = Math.max(50, Number(params.timeoutMs ?? 4000));
 
@@ -258,7 +322,7 @@ export async function handleCombatTurnParkSocketMessage(
     ? (typeof msg.expectedActiveCombatantId === "string" ? msg.expectedActiveCombatantId : null)
     : undefined;
 
-  const systemId = String(runtime.game?.system?.id ?? runtime.systemId ?? "pf1");
+  const systemId = String(runtime.game?.system?.id ?? runtime.systemId ?? "pf1-next");
   const channel = `system.${systemId}`;
   const sendReply = (ok: boolean, plan: DelayActionResult | null, reason?: string): void => {
     if (!senderId || typeof runtime.game?.socket?.emit !== "function") return;
@@ -280,16 +344,7 @@ export async function handleCombatTurnParkSocketMessage(
     return true;
   }
 
-  interface DeferredRoundWrap {
-    readonly combat: {
-      readonly _confirmDeferredRoundWrap?: (
-        wrapCheck: { readonly expectedRound: number; readonly expectedTurn: number | null; readonly expectedActiveId: string | null },
-      ) => Promise<unknown>;
-    };
-    readonly wrapCheck: { readonly expectedRound: number; readonly expectedTurn: number | null; readonly expectedActiveId: string | null };
-  }
-
-  const lockOutcome = await withCombatTurnParkLock<{ handled: boolean; deferredRoundWrap?: DeferredRoundWrap }>(`exec:${combatId}`, async () => {
+  const handled = await withCombatTurnParkLock<boolean>(`exec:${combatId}`, async () => {
     const combat = runtime.game?.combats?.get?.(combatId);
     const combatant = combat?.combatants?.get?.(combatantId);
     const senderUser = runtime.game?.users?.get?.(senderId);
@@ -305,7 +360,7 @@ export async function handleCombatTurnParkSocketMessage(
     );
     if (!authorized || !combat || !combatant) {
       sendReply(false, null, "unauthorized");
-      return { handled: true };
+      return true;
     }
 
     // Reject stale relayed requests if combat ended, moved rounds, or changed active combatant in flight!
@@ -315,7 +370,7 @@ export async function handleCombatTurnParkSocketMessage(
       || (expectedActiveCombatantId !== undefined && (combat.combatant?.id ?? null) !== expectedActiveCombatantId)
     ) {
       sendReply(false, null, "stale-turn");
-      return { handled: true };
+      return true;
     }
 
     const execOptions: CombatTurnParkExecutionOptions = {
@@ -327,7 +382,7 @@ export async function handleCombatTurnParkSocketMessage(
     if (action === "nextTurn") {
       if ((combat.combatant?.id ?? null) !== combatantId) {
         sendReply(false, null, "stale-turn");
-        return { handled: true };
+        return true;
       }
       try {
         const res = await combat.nextTurn?.(execOptions) as
@@ -335,13 +390,31 @@ export async function handleCombatTurnParkSocketMessage(
           | null
           | undefined;
         if (res && typeof res === "object" && res._needsConfirmRoundWrap) {
-          return { handled: true, deferredRoundWrap: { combat, wrapCheck: res._needsConfirmRoundWrap } };
+          const wrapCheck = res._needsConfirmRoundWrap;
+          const preWrapRound = Number(combat.round ?? wrapCheck.expectedRound ?? 0);
+          const wrapRes = await combat._confirmDeferredRoundWrap?.(wrapCheck);
+          if (!wrapRes) {
+            sendReply(false, null, "stale-turn");
+            return true;
+          }
+          const resRound = (wrapRes && typeof wrapRes === "object" && "round" in wrapRes)
+            ? Number((wrapRes as { round?: unknown }).round)
+            : Number(combat.round ?? preWrapRound);
+          const currentRound = Number(combat.round ?? preWrapRound);
+          const roundAdvanced = (Number.isFinite(resRound) && resRound > preWrapRound)
+            || (Number.isFinite(currentRound) && currentRound > preWrapRound);
+          if (!roundAdvanced) {
+            sendReply(false, null, "round-wrap-cancelled");
+            return true;
+          }
+          sendReply(true, null);
+          return true;
         }
         sendReply(Boolean(res), null, res ? undefined : "action-rejected");
       } catch {
         sendReply(false, null, "execution-error");
       }
-      return { handled: true };
+      return true;
     }
 
     // Require an active matching Delay/Ready turnPark flag so consumed or absent parks can never replay!
@@ -353,7 +426,7 @@ export async function handleCombatTurnParkSocketMessage(
     const requiredParkKind = action === "triggerReady" ? "ready" : "delay";
     if (parkFlag?.kind !== requiredParkKind) {
       sendReply(false, null, "turn-park-consumed");
-      return { handled: true };
+      return true;
     }
 
     try {
@@ -364,17 +437,8 @@ export async function handleCombatTurnParkSocketMessage(
     } catch {
       sendReply(false, null, "execution-error");
     }
-    return { handled: true };
+    return true;
   });
 
-  if (lockOutcome.deferredRoundWrap) {
-    const { combat, wrapCheck } = lockOutcome.deferredRoundWrap;
-    try {
-      const res = await combat._confirmDeferredRoundWrap?.(wrapCheck);
-      sendReply(Boolean(res), null, res ? undefined : "stale-turn");
-    } catch {
-      sendReply(false, null, "execution-error");
-    }
-  }
-  return lockOutcome.handled;
+  return handled;
 }

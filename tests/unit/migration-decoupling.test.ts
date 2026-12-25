@@ -606,10 +606,10 @@ describe("Migration decoupling, marker unification, and legacy copy", () => {
     const copiedSecond = await settingMod.copyLegacyWorldSettings();
     expect(copiedSecond).toEqual([]);
 
-    // Full migrate() handles JSON-string "false" allowBackgroundSkills safely and missing sheetClasses.Actor
+    // Full migrate() handles JSON-string "false" allowBackgroundSkills safely and preserves legacy setting for rollback
     await settingMod.migrate();
     expect(env.values.get(`${SYSTEM_ID}.skills`)).toEqual({ background: false });
-    expect(deleteBgsk).toHaveBeenCalledTimes(1);
+    expect(deleteBgsk).not.toHaveBeenCalled();
   });
 
   it("copies legacy flags in pf1-importer.ts without clobbering pf1-next values and preserves lossless rollback", () => {

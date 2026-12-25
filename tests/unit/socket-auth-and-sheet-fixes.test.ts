@@ -208,13 +208,15 @@ describe("socket.mjs channel, auth, and validation hardening", () => {
 
   it("allows authorized owner currencyTransfer and rejects unauthorized player or spoofed payload userId", async () => {
     const source = makeActor({ id: "pc-a", owners: [ownerUser.id], currency: { gp: 100 } });
-    const stash = makeActor({ id: "stash-1", limited: [ownerUser.id, attackerUser.id], currency: { gp: 10 } });
+    const stash = makeActor({ id: "stash-1", owners: [ownerUser.id], limited: [attackerUser.id], currency: { gp: 10 } });
+    const limitedNpc = makeActor({ id: "npc-limited", limited: [ownerUser.id], currency: { gp: 5 } });
     uuidRegistry.set(source.uuid, source);
     uuidRegistry.set(stash.uuid, stash);
+    uuidRegistry.set(limitedNpc.uuid, limitedNpc);
 
     const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
 
-    // Authorized owner transfer succeeds
+    // Authorized owner transfer to owned stash succeeds
     const ok = await socketMod.runSocketFunction(
       {
         eventType: "currencyTransfer",
@@ -233,6 +235,22 @@ describe("socket.mjs channel, auth, and validation hardening", () => {
     expect(ok).toBe(true);
     expect(transferSpy).toHaveBeenCalledTimes(1);
     expect(transferSpy).toHaveBeenCalledWith(source, stash, { gp: 25 }, false, false, false);
+
+    // Non-GM player with only LIMITED permission on unowned NPC MUST be rejected
+    transferSpy.mockClear();
+    const limitedDenied = await socketMod.runSocketFunction(
+      {
+        eventType: "currencyTransfer",
+        data: {
+          sourceActor: source.uuid,
+          destActor: limitedNpc.uuid,
+          amount: { gp: 10 },
+        },
+      },
+      ownerUser.id,
+    );
+    expect(limitedDenied).toBe(false);
+    expect(transferSpy).not.toHaveBeenCalled();
 
     // Unauthorized attacker with SPOOFED payload userId (gm-1 / player-a) MUST be rejected
     transferSpy.mockClear();
@@ -297,7 +315,7 @@ describe("socket.mjs channel, auth, and validation hardening", () => {
 
   it("rejects negative, NaN, Infinity, float, non-numeric, zero, unknown-key, over-balance, and overflow currency amounts", async () => {
     const source = makeActor({ id: "pc-a", owners: [ownerUser.id], currency: { gp: 50, sp: 10 } });
-    const dest = makeActor({ id: "pc-b", limited: [ownerUser.id], currency: { gp: Number.MAX_SAFE_INTEGER - 2 } });
+    const dest = makeActor({ id: "pc-b", owners: [ownerUser.id], currency: { gp: Number.MAX_SAFE_INTEGER - 2 } });
     uuidRegistry.set(source.uuid, source);
     uuidRegistry.set(dest.uuid, dest);
 
@@ -342,8 +360,9 @@ describe("socket.mjs channel, auth, and validation hardening", () => {
         { id: "comp-item", name: "Compendium Sword", type: "weapon", pack: "pf1-next.weapons", inCompendium: true },
       ],
     });
-    const recipient = makeActor({ id: "stash-1", limited: [ownerUser.id, attackerUser.id] });
+    const recipient = makeActor({ id: "stash-1", owners: [ownerUser.id], limited: [attackerUser.id] });
     const secretNpc = makeActor({ id: "npc-secret" });
+    const limitedNpc = makeActor({ id: "npc-limited-gift", limited: [ownerUser.id] });
     const compActor = makeActor({ id: "comp-actor", pack: "pf1-next.bestiary", owners: [ownerUser.id] });
 
     const dagger = source.items.get("dagger-1");
@@ -353,6 +372,7 @@ describe("socket.mjs channel, auth, and validation hardening", () => {
     uuidRegistry.set(source.uuid, source);
     uuidRegistry.set(recipient.uuid, recipient);
     uuidRegistry.set(secretNpc.uuid, secretNpc);
+    uuidRegistry.set(limitedNpc.uuid, limitedNpc);
     uuidRegistry.set(compActor.uuid, compActor);
     uuidRegistry.set(dagger.uuid, dagger);
     uuidRegistry.set(zeroQty.uuid, zeroQty);
@@ -376,9 +396,13 @@ describe("socket.mjs channel, auth, and validation hardening", () => {
     expect(createDocsSpy).not.toHaveBeenCalled();
     expect(dagger.delete).not.toHaveBeenCalled();
 
-    // Non-GM targeting un-viewable secret NPC rejected
+    // Non-GM targeting un-viewable secret NPC or LIMITED-only unowned NPC rejected
     expect(await socketMod.runSocketFunction(
       { eventType: "giveItem", uuid: dagger.uuid, target: secretNpc.uuid },
+      ownerUser.id,
+    )).toBe(false);
+    expect(await socketMod.runSocketFunction(
+      { eventType: "giveItem", uuid: dagger.uuid, target: limitedNpc.uuid },
       ownerUser.id,
     )).toBe(false);
 
@@ -427,9 +451,9 @@ describe("socket.mjs channel, auth, and validation hardening", () => {
       ],
     });
     const noInvSystemCtor = { metadata: { inventory: false } };
-    const noInvTarget = makeActor({ id: "no-inv", limited: [ownerUser.id] });
+    const noInvTarget = makeActor({ id: "no-inv", owners: [ownerUser.id] });
     Object.setPrototypeOf(noInvTarget.system, { constructor: noInvSystemCtor });
-    const normalTarget = makeActor({ id: "stash-ok", limited: [ownerUser.id] });
+    const normalTarget = makeActor({ id: "stash-ok", owners: [ownerUser.id] });
 
     for (const item of [source.items.get("dagger-ok"), source.items.get("feat-1"), source.items.get("undef-phys")]) {
       uuidRegistry.set(item.uuid, item);
@@ -476,8 +500,8 @@ describe("socket.mjs channel, auth, and validation hardening", () => {
         { id: "sword-race", name: "Unique Sword", type: "weapon", isPhysical: true, system: { quantity: 1 } },
       ],
     });
-    const destA = makeActor({ id: "stash-a", limited: [ownerUser.id], currency: { gp: 0 } });
-    const destB = makeActor({ id: "stash-b", limited: [ownerUser.id], currency: { gp: 0 } });
+    const destA = makeActor({ id: "stash-a", owners: [ownerUser.id], currency: { gp: 0 } });
+    const destB = makeActor({ id: "stash-b", owners: [ownerUser.id], currency: { gp: 0 } });
     source.isOwner = true;
     destA.isOwner = true;
     destB.isOwner = true;

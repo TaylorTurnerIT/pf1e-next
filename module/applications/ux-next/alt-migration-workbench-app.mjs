@@ -838,7 +838,80 @@ function stripDocumentIds(doc) {
 }
 
 function buildRollbackUpdatePayload(restored) {
-  return stripDocumentIds(restored);
+  const cleaned = deepClone(restored);
+  delete cleaned._id;
+  delete cleaned.id;
+  return cleaned;
+}
+
+function getEmbeddedDocId(entry) {
+  const id = entry?._id ?? entry?.id;
+  return typeof id === "string" && id.length > 0 ? id : null;
+}
+
+function snapshotEmbeddedCollection(collection) {
+  const out = [];
+  for (const entry of iterateCollection(collection)) {
+    const plain = docToPlainSnapshot(entry);
+    if (!isPlainRecord(plain)) continue;
+    const copy = deepClone(plain);
+    const id = getEmbeddedDocId(entry) ?? getEmbeddedDocId(copy);
+    if (id && !copy._id) copy._id = id;
+    out.push(copy);
+  }
+  return out;
+}
+
+/**
+ * Safely stages restoration of an embedded collection (`Item` or `ActiveEffect`)
+ * preserving original `_id`s via `{ keepId: true }`.
+ *
+ * Deletes only IDs that collide with restored documents before creating restored
+ * entries, restores colliding snapshots on create failure, and deletes stale
+ * non-colliding entries only after create succeeds.
+ */
+async function stageEmbeddedCollectionRollback(targetDoc, embeddedName, existingSnapshots, desiredDocs) {
+  const desired = Array.isArray(desiredDocs) ? deepClone(desiredDocs) : [];
+  const desiredIdSet = new Set(
+    desired
+      .map((entry) => getEmbeddedDocId(entry))
+      .filter((id) => id !== null),
+  );
+  const existingIds = existingSnapshots
+    .map((entry) => getEmbeddedDocId(entry))
+    .filter((id) => id !== null);
+
+  const collidingIds = existingIds.filter((id) => desiredIdSet.has(id));
+  const staleIds = existingIds.filter((id) => !desiredIdSet.has(id));
+  const collidingSnapshots = existingSnapshots.filter((entry) => {
+    const id = getEmbeddedDocId(entry);
+    return id !== null && collidingIds.includes(id);
+  });
+
+  if (collidingIds.length > 0) {
+    await targetDoc.deleteEmbeddedDocuments(embeddedName, collidingIds);
+  }
+
+  if (desired.length > 0) {
+    try {
+      await targetDoc.createEmbeddedDocuments(embeddedName, desired, { keepId: true });
+    }
+    catch (createErr) {
+      if (collidingSnapshots.length > 0) {
+        try {
+          await targetDoc.createEmbeddedDocuments(embeddedName, collidingSnapshots, { keepId: true });
+        }
+        catch {
+          // Best-effort recovery; legacyBackup remains untouched on targetDoc
+        }
+      }
+      throw createErr;
+    }
+  }
+
+  if (staleIds.length > 0) {
+    await targetDoc.deleteEmbeddedDocuments(embeddedName, staleIds);
+  }
 }
 
 function collectCurrentNextFlagKeys(targetDoc) {
@@ -1552,30 +1625,44 @@ export class AltMigrationWorkbenchAppPF extends BaseApplication {
         ? restored.flags[MIGRATION_WORKBENCH_FLAG_NAMESPACE]
         : null;
       const currentNextKeys = collectCurrentNextFlagKeys(targetDoc);
-      const useEmbeddedItemOps = normalizedType === "Actor"
-        && typeof targetDoc.deleteEmbeddedDocuments === "function"
+      const useEmbeddedApi = typeof targetDoc.deleteEmbeddedDocuments === "function"
         && typeof targetDoc.createEmbeddedDocuments === "function";
+      const useEmbeddedItemOps = normalizedType === "Actor" && useEmbeddedApi;
+      const previousItems = useEmbeddedItemOps ? snapshotEmbeddedCollection(targetDoc.items) : [];
       const restoredItems = useEmbeddedItemOps && Array.isArray(updatePayload.items)
-        ? updatePayload.items
+        ? deepClone(updatePayload.items)
         : null;
       if (useEmbeddedItemOps) {
         delete updatePayload.items;
       }
 
-      try {
-        await targetDoc.update(updatePayload, { recursive: false, diff: false });
+      const previousEffects = useEmbeddedApi ? snapshotEmbeddedCollection(targetDoc.effects) : [];
+      const hasEffectRestore = Array.isArray(updatePayload.effects) || previousEffects.length > 0;
+      const useEmbeddedEffectOps = useEmbeddedApi && hasEffectRestore;
+      const restoredEffects = useEmbeddedEffectOps
+        ? (Array.isArray(updatePayload.effects) ? deepClone(updatePayload.effects) : [])
+        : null;
+      if (useEmbeddedEffectOps) {
+        delete updatePayload.effects;
+      }
 
-        if (useEmbeddedItemOps && Array.isArray(restored.items)) {
-          const existingIds = iterateCollection(targetDoc.items)
-            .map((entry) => entry?.id ?? entry?._id)
-            .filter((id) => typeof id === "string" && id.length > 0);
-          if (existingIds.length > 0) {
-            await targetDoc.deleteEmbeddedDocuments("Item", existingIds);
-          }
-          if (restoredItems && restoredItems.length > 0) {
-            await targetDoc.createEmbeddedDocuments("Item", restoredItems);
-          }
+      let itemsRestored = false;
+      let effectsRestored = false;
+      try {
+        // Stage embedded Item and ActiveEffect restoration BEFORE updating the parent
+        // document or clearing flags["pf1-next"].legacyBackup, so a mid-rollback failure
+        // never leaves the actor with 0 items and 0 backup.
+        if (useEmbeddedItemOps && Array.isArray(restoredItems)) {
+          await stageEmbeddedCollectionRollback(targetDoc, "Item", previousItems, restoredItems);
+          itemsRestored = true;
         }
+
+        if (useEmbeddedEffectOps && Array.isArray(restoredEffects)) {
+          await stageEmbeddedCollectionRollback(targetDoc, "ActiveEffect", previousEffects, restoredEffects);
+          effectsRestored = true;
+        }
+
+        await targetDoc.update(updatePayload, { recursive: false, diff: false });
 
         if (typeof targetDoc.unsetFlag === "function") {
           const keysToUnset = new Set([...currentNextKeys, "legacyBackup", "migrationMeta"]);
@@ -1587,6 +1674,25 @@ export class AltMigrationWorkbenchAppPF extends BaseApplication {
         }
       }
       catch (err) {
+        // Best-effort recovery of already-staged embedded collections; legacyBackup is still intact
+        if (effectsRestored) {
+          try {
+            const currentEffects = snapshotEmbeddedCollection(targetDoc.effects);
+            await stageEmbeddedCollectionRollback(targetDoc, "ActiveEffect", currentEffects, previousEffects);
+          }
+          catch {
+            // Non-fatal; legacyBackup remains intact
+          }
+        }
+        if (itemsRestored) {
+          try {
+            const currentItems = snapshotEmbeddedCollection(targetDoc.items);
+            await stageEmbeddedCollectionRollback(targetDoc, "Item", currentItems, previousItems);
+          }
+          catch {
+            // Non-fatal; legacyBackup remains intact
+          }
+        }
         const detail = err instanceof Error ? err.message : String(err);
         this.#lastError = {
           ok: false,

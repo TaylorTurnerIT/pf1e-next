@@ -37,19 +37,43 @@ function createHeldLocksStorage(): AsyncLocalStorageLike<ReadonlySet<string>> | 
 const RESOURCE_LOCK_QUEUES = new Map<string, Promise<unknown>>();
 const HELD_LOCKS_ALS = createHeldLocksStorage();
 const SYNC_HELD_STACK: Array<ReadonlySet<string>> = [];
+const BROWSER_FLOW_HELD = new Map<number, ReadonlySet<string>>();
 const POST_LOCK_DEFERRED_CALLBACKS: Array<() => void | Promise<void>> = [];
+const BROWSER_FLOW_FRAME_RE = /__pf1LockFlow_(\d+)\b/g;
+const DEFAULT_BROWSER_LOCK_TIMEOUT_MS = 15_000;
+let browserLockTimeoutMs = DEFAULT_BROWSER_LOCK_TIMEOUT_MS;
+let browserFlowSeq = 0;
 let activeLockHoldCount = 0;
+
+function getBrowserStackHeldLocks(): ReadonlySet<string> | null {
+  if (HELD_LOCKS_ALS || BROWSER_FLOW_HELD.size === 0) return null;
+  const stack = new Error().stack;
+  if (!stack) return null;
+  let found: Set<string> | null = null;
+  BROWSER_FLOW_FRAME_RE.lastIndex = 0;
+  let match: RegExpExecArray | null;
+  while ((match = BROWSER_FLOW_FRAME_RE.exec(stack)) !== null) {
+    const flowId = Number(match[1]);
+    const heldSet = BROWSER_FLOW_HELD.get(flowId);
+    if (!heldSet) continue;
+    found ??= new Set<string>();
+    for (const key of heldSet) found.add(key);
+  }
+  return found;
+}
 
 function getCurrentHeldLocks(parent?: LockContext | null): ReadonlySet<string> {
   const fromAls = HELD_LOCKS_ALS?.getStore();
   const fromStack = SYNC_HELD_STACK.length > 0 ? SYNC_HELD_STACK[SYNC_HELD_STACK.length - 1] : undefined;
+  const fromBrowserStack = getBrowserStackHeldLocks();
   const fromParent = parent?.held;
-  if (!fromAls && !fromStack && !fromParent) return new Set<string>();
-  if (fromAls && !fromStack && !fromParent) return fromAls;
-  if (fromParent && !fromAls && !fromStack) return fromParent;
+  if (!fromAls && !fromStack && !fromBrowserStack && !fromParent) return new Set<string>();
+  if (fromAls && !fromStack && !fromBrowserStack && !fromParent) return fromAls;
+  if (fromParent && !fromAls && !fromStack && !fromBrowserStack) return fromParent;
   const merged = new Set<string>();
   if (fromAls) for (const k of fromAls) merged.add(k);
   if (fromStack) for (const k of fromStack) merged.add(k);
+  if (fromBrowserStack) for (const k of fromBrowserStack) merged.add(k);
   if (fromParent) for (const k of fromParent) merged.add(k);
   return merged;
 }
@@ -94,44 +118,105 @@ function flushDeferredCallbacksIfIdle(): void {
   }
 }
 
+async function waitForQueueSlot(
+  prev: Promise<unknown>,
+  key: string,
+  timeoutMs?: number,
+): Promise<void> {
+  const effectiveTimeout = timeoutMs ?? (HELD_LOCKS_ALS ? 0 : browserLockTimeoutMs);
+  if (!effectiveTimeout || effectiveTimeout <= 0 || !Number.isFinite(effectiveTimeout)) {
+    await prev.catch(() => undefined);
+    return;
+  }
+
+  let timer: ReturnType<typeof setTimeout> | null = null;
+  try {
+    await Promise.race([
+      prev.catch(() => undefined),
+      new Promise<never>((_resolve, reject) => {
+        timer = setTimeout(() => {
+          reject(
+            new Error(
+              `Lock acquisition timeout/deadlock on "${key}" after ${effectiveTimeout}ms (pass parent: ctx across await boundaries or use *_Unlocked helper).`,
+            ),
+          );
+        }, effectiveTimeout);
+        if (typeof (timer as { unref?: () => void }).unref === "function") {
+          (timer as { unref: () => void }).unref();
+        }
+      }),
+    ]);
+  } finally {
+    if (timer !== null) clearTimeout(timer);
+  }
+}
+
 async function acquireOrderedKeys<T>(
   keys: readonly string[],
   idx: number,
   flowHeld: ReadonlySet<string>,
   task: (ctx: LockContext) => Promise<T>,
+  timeoutMs?: number,
 ): Promise<T> {
   if (idx >= keys.length) {
-    return task(Object.freeze({ held: new Set<string>(flowHeld) }));
+    return await task(Object.freeze({ held: new Set<string>(flowHeld) }));
   }
   const key = keys[idx]!;
   if (flowHeld.has(key)) {
     throw new Error(`Lock re-entrancy violation on "${key}" (use *_Unlocked helper inside lock).`);
   }
 
-  const prev = RESOURCE_LOCK_QUEUES.get(key) ?? Promise.resolve();
+  const existingPrev = RESOURCE_LOCK_QUEUES.get(key);
   let releaseCurrent!: () => void;
   const currentGate = new Promise<void>((resolve) => {
     releaseCurrent = resolve;
   });
-  const tail = prev.catch(() => undefined).then(() => currentGate);
+  const tail = existingPrev ? existingPrev.catch(() => undefined).then(() => currentGate) : currentGate;
   RESOURCE_LOCK_QUEUES.set(key, tail);
 
-  await prev.catch(() => undefined);
+  if (existingPrev) {
+    try {
+      await waitForQueueSlot(existingPrev, key, timeoutMs);
+    } catch (waitErr) {
+      releaseCurrent();
+      if (RESOURCE_LOCK_QUEUES.get(key) === tail) {
+        RESOURCE_LOCK_QUEUES.delete(key);
+      }
+      flushDeferredCallbacksIfIdle();
+      throw waitErr;
+    }
+  } else {
+    await Promise.resolve();
+  }
+
   const nextHeld = new Set<string>(flowHeld);
   nextHeld.add(key);
   activeLockHoldCount += 1;
   try {
     if (HELD_LOCKS_ALS) {
-      return await HELD_LOCKS_ALS.run(nextHeld, () => acquireOrderedKeys(keys, idx + 1, nextHeld, task));
+      return await HELD_LOCKS_ALS.run(nextHeld, () => acquireOrderedKeys(keys, idx + 1, nextHeld, task, timeoutMs));
     }
-    SYNC_HELD_STACK.push(nextHeld);
-    let nextPromise: Promise<T>;
+    browserFlowSeq += 1;
+    const flowId = browserFlowSeq;
+    const markerName = `__pf1LockFlow_${flowId}`;
+    BROWSER_FLOW_HELD.set(flowId, nextHeld);
+    const runner = {
+      async [markerName](): Promise<T> {
+        SYNC_HELD_STACK.push(nextHeld);
+        let nextPromise: Promise<T>;
+        try {
+          nextPromise = acquireOrderedKeys(keys, idx + 1, nextHeld, task, timeoutMs);
+        } finally {
+          SYNC_HELD_STACK.pop();
+        }
+        return await nextPromise;
+      },
+    };
     try {
-      nextPromise = acquireOrderedKeys(keys, idx + 1, nextHeld, task);
+      return await runner[markerName]!();
     } finally {
-      SYNC_HELD_STACK.pop();
+      BROWSER_FLOW_HELD.delete(flowId);
     }
-    return await nextPromise;
   } finally {
     activeLockHoldCount = Math.max(0, activeLockHoldCount - 1);
     releaseCurrent();
@@ -144,22 +229,36 @@ async function acquireOrderedKeys<T>(
 
 /**
  * Acquires locks in strict global canonical order for this async flow:
- * 1. Optional `card:<messageId>` FIRST (fails if THIS flow already holds any `actor:*` lock).
+ * 1. Distinct `card:<messageId>` locks FIRST, sorted lexicographically (fails if THIS flow
+ *    already holds any `actor:*` lock or any lexicographically later `card:*` lock).
  * 2. Distinct `actor:<storageKey>` locks sorted lexicographically.
  * Independent concurrent flows wait cleanly in FIFO queues without throwing.
  */
 export function withOrderedLocks<T>(
   params: {
     readonly cardMessageId?: string | null;
+    readonly cardMessageIds?: readonly string[];
     readonly actorKeys?: readonly string[];
     readonly parent?: LockContext | null;
+    readonly timeoutMs?: number;
   },
   task: (ctx: LockContext) => Promise<T>,
 ): Promise<T> {
   const held = getCurrentHeldLocks(params.parent);
   const ordered: string[] = [];
-  if (params.cardMessageId) {
-    const cardKey = getCardLockKey(params.cardMessageId);
+
+  const uniqueCards = Array.from(
+    new Set(
+      [
+        ...(params.cardMessageId ? [params.cardMessageId] : []),
+        ...(params.cardMessageIds ?? []),
+      ].filter((id): id is string => typeof id === "string" && id.length > 0),
+    ),
+  )
+    .map((id) => (id.startsWith("card:") ? id : getCardLockKey(id)))
+    .sort((a, b) => a.localeCompare(b));
+
+  for (const cardKey of uniqueCards) {
     if (held.has(cardKey)) {
       return Promise.reject(
         new Error(`Lock re-entrancy violation on "${cardKey}" (use *_Unlocked helper inside lock).`),
@@ -168,12 +267,18 @@ export function withOrderedLocks<T>(
     for (const h of held) {
       if (h.startsWith("actor:")) {
         return Promise.reject(
-          new Error(`Lock order violation: cannot acquire card lock "${params.cardMessageId}" while holding "${h}".`),
+          new Error(`Lock order violation: cannot acquire card lock "${cardKey}" while holding "${h}".`),
+        );
+      }
+      if (h.startsWith("card:") && h.localeCompare(cardKey) > 0) {
+        return Promise.reject(
+          new Error(`Lock order violation: cannot acquire "${cardKey}" while holding "${h}".`),
         );
       }
     }
-    ordered.push(cardKey);
   }
+  ordered.push(...uniqueCards);
+
   const uniqueActors = Array.from(new Set((params.actorKeys ?? []).filter(Boolean)))
     .map((k) => (k.startsWith("actor:") ? k : `actor:${k}`))
     .sort((a, b) => a.localeCompare(b));
@@ -196,7 +301,7 @@ export function withOrderedLocks<T>(
   if (ordered.length === 0) {
     return task(Object.freeze({ held: new Set<string>(held) }));
   }
-  return acquireOrderedKeys(ordered, 0, held, task);
+  return acquireOrderedKeys(ordered, 0, held, task, params.timeoutMs);
 }
 
 export function withCardLock<T>(
@@ -221,9 +326,15 @@ export function isAnyLockHeld(): boolean {
   return activeLockHoldCount > 0;
 }
 
+export function setBrowserLockTimeoutMsForTests(timeoutMs: number): void {
+  browserLockTimeoutMs = timeoutMs;
+}
+
 export function clearLockStateForTests(): void {
   RESOURCE_LOCK_QUEUES.clear();
   SYNC_HELD_STACK.length = 0;
+  BROWSER_FLOW_HELD.clear();
   POST_LOCK_DEFERRED_CALLBACKS.length = 0;
+  browserLockTimeoutMs = DEFAULT_BROWSER_LOCK_TIMEOUT_MS;
   activeLockHoldCount = 0;
 }

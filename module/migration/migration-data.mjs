@@ -1,4 +1,4 @@
-export const movedAssets = {
+const _movedAssetsNext = {
   "systems/pf1-next/icons/conditions/bleed.png": "systems/pf1-next/icons/conditions/bleed.svg",
   "systems/pf1-next/icons/conditions/confused.png": "systems/pf1-next/icons/conditions/confused.svg",
   "systems/pf1-next/icons/conditions/cowering.png": "systems/pf1-next/icons/conditions/cowering.svg",
@@ -58,6 +58,13 @@ export const movedAssets = {
   "systems/pf1-next/icons/skills/blue_09.jpg": "icons/magic/nature/tree-spirit-blue.webp",
 };
 
+export const movedAssets = Object.fromEntries(
+  Object.entries(_movedAssetsNext).flatMap(([key, target]) => [
+    [key, target],
+    [key.replace(/^systems\/pf1-next\//, "systems/pf1/"), target],
+  ]),
+);
+
 /**
  * Material ID changes done with v10.5
  */
@@ -83,7 +90,7 @@ export const materialChanges = {
 /**
  * Moved compendium content.
  */
-export const moved = /** @type {const} */ ({
+const _movedNext = /** @type {const} */ ({
   // Trapfinding (v10)
   "Compendium.pf1-next.class-abilities.Item.OhHKCLQXoMlYNodk": "Compendium.pf1-next.class-abilities.Item.pEODJDoTk7uhCZY7",
   // Trap Sense (v10)
@@ -103,6 +110,13 @@ export const moved = /** @type {const} */ ({
   "Compendium.pf1-next.class-abilities.Item.TTn7hey3SfqaTsLr": "Compendium.pf1-next.class-abilities.Item.8VUae7CIgCidvSfg",
 });
 
+export const moved = Object.fromEntries(
+  Object.entries(_movedNext).flatMap(([key, target]) => [
+    [key, target],
+    [key.replace(/^Compendium\.pf1-next\./, "Compendium.pf1."), target],
+  ]),
+);
+
 export const SHEET_RENAMES = /** @type {const} */ ({
   ActorSheetPFCharacter: "CharacterSheetPF",
   ActorSheetPFNPC: "NPCSheetPF",
@@ -111,6 +125,26 @@ export const SHEET_RENAMES = /** @type {const} */ ({
   ActorSheetPFVehicle: "VehicleSheetPF",
   ActorSheetPFTrap: "TrapSheetPF",
   ActorSheetPFHaunt: "HauntSheetPF",
+});
+
+export const ITEM_SHEET_RENAMES = /** @type {const} */ ({
+  ItemSheetPF: "ItemSheetPF",
+  ItemSheetPF_Container: "ContainerSheetPF",
+  WeaponSheetPF: "WeaponSheetPF",
+  BuffSheetPF: "BuffSheetPF",
+  ClassSheetPF: "ClassSheetPF",
+  AttackSheetPF: "AttackSheetPF",
+  AmmoSheetPF: "AmmoSheetPF",
+  ImplantSheetPF: "ImplantSheetPF",
+  LootSheetPF: "LootSheetPF",
+  SpellSheetPF: "SpellSheetPF",
+  FeatureSheetPF: "FeatureSheetPF",
+  SkillSheetPF: "SkillSheetPF",
+  RaceSheetPF: "RaceSheetPF",
+  SpellcastingSheetPF: "SpellcastingSheetPF",
+  EquipmentSheetPF: "EquipmentSheetPF",
+  ContainerSheetPF: "ContainerSheetPF",
+  ConsumableSheetPF: "ConsumableSheetPF",
 });
 
 export const compendiumRenames = /** @type {const} */ ({

@@ -54,7 +54,7 @@ export interface GmWriterLeaseResult {
   readonly acquired: boolean;
   readonly worldId: string;
   readonly sessionId: string;
-  readonly reason: "ok" | "not-active-gm" | "web-locks-unavailable" | "held-by-another-tab";
+  readonly reason: "ok" | "not-active-gm" | "web-locks-unavailable" | "held-by-another-tab" | "lease-released";
   readonly message: string | null;
 }
 
@@ -67,7 +67,9 @@ export interface CardAutomationEligibility {
 const SESSION_STORAGE_KEY = "pf1-next:gm-session-id";
 
 let inMemoryFallbackSessionId: string | null = null;
+let leaseEpoch = 0;
 let activeLeaseState: {
+  epoch: number;
   worldId: string;
   sessionId: string;
   releaseLock: (() => void) | null;
@@ -75,10 +77,50 @@ let activeLeaseState: {
   heartbeatTimer: ReturnType<typeof setInterval> | null;
 } | null = null;
 let pendingAcquire: {
+  epoch: number;
   worldId: string;
   sessionId: string;
   promise: Promise<GmWriterLeaseResult>;
 } | null = null;
+interface AsyncLocalStorageLike<T> {
+  getStore(): T | undefined;
+  run<R>(store: T, callback: () => R): R;
+}
+
+function createGmWriterAls(): AsyncLocalStorageLike<ReadonlySet<string>> | null {
+  try {
+    const proc = (globalThis as {
+      process?: { getBuiltinModule?: (id: string) => { AsyncLocalStorage?: new <T>() => AsyncLocalStorageLike<T> } };
+    }).process;
+    const AsyncLocalStorageCtor = proc?.getBuiltinModule?.("node:async_hooks")?.AsyncLocalStorage;
+    return typeof AsyncLocalStorageCtor === "function" ? new AsyncLocalStorageCtor<ReadonlySet<string>>() : null;
+  } catch {
+    return null;
+  }
+}
+
+const gmWriterTaskQueues = new Map<string, Promise<unknown>>();
+const GM_WRITER_HELD_ALS = createGmWriterAls();
+const GM_WRITER_BROWSER_FLOW_HELD = new Map<number, ReadonlySet<string>>();
+const GM_WRITER_FLOW_FRAME_RE = /__pf1GmWriterFlow_(\d+)\b/g;
+let gmWriterFlowSeq = 0;
+
+function getCurrentHeldGmWriterWorlds(): ReadonlySet<string> {
+  const fromAls = GM_WRITER_HELD_ALS?.getStore();
+  if (fromAls) return fromAls;
+  if (GM_WRITER_BROWSER_FLOW_HELD.size === 0) return new Set<string>();
+  const stack = new Error().stack;
+  if (!stack) return new Set<string>();
+  const merged = new Set<string>();
+  GM_WRITER_FLOW_FRAME_RE.lastIndex = 0;
+  let match: RegExpExecArray | null;
+  while ((match = GM_WRITER_FLOW_FRAME_RE.exec(stack)) !== null) {
+    const flowSet = GM_WRITER_BROWSER_FLOW_HELD.get(Number(match[1]));
+    if (!flowSet) continue;
+    for (const w of flowSet) merged.add(w);
+  }
+  return merged;
+}
 
 function generateSessionId(): string {
   const cryptoObj = (globalThis as { crypto?: { randomUUID?: () => string } }).crypto;
@@ -131,6 +173,17 @@ export function setLocalGmSessionIdForTests(sessionId: string | null): void {
 }
 
 export function isActiveGmRuntime(runtime?: GmWriterRuntimeLike): boolean {
+  const users = runtime?.game?.users;
+  if (users && "activeGM" in users) {
+    const activeGM = users.activeGM;
+    if (!activeGM) return false;
+    if (typeof activeGM.isSelf === "boolean") return activeGM.isSelf;
+    const userId = runtime?.game?.user?.id;
+    if (typeof activeGM.id === "string" && typeof userId === "string") {
+      return activeGM.id === userId;
+    }
+    return false;
+  }
   const user = runtime?.game?.user;
   if (!user) return false;
   if (typeof user.isActiveGM === "boolean") return user.isActiveGM;
@@ -196,9 +249,10 @@ export async function acquireGmWriterLease(
     return pendingAcquire.promise;
   }
 
-  const runAcquire = async (): Promise<GmWriterLeaseResult> => {
-    releaseGmWriterLease(runtime);
+  releaseGmWriterLease(runtime);
+  const myEpoch = leaseEpoch;
 
+  const runAcquire = async (): Promise<GmWriterLeaseResult> => {
     const lockName = `pf1-next:gm-writer:${worldId}`;
     const leaseKey = `pf1-next:gm-writer-lease:${worldId}`;
     const channelName = `pf1-next:gm-writer-channel:${worldId}`;
@@ -229,7 +283,7 @@ export async function acquireGmWriterLease(
 
     if (!locks || typeof locks.request !== "function") {
       if (runtime.requireWebLocks || inBrowser) {
-        setAuthoritativeSpatialWriterReady(false);
+        if (myEpoch === leaseEpoch) setAuthoritativeSpatialWriterReady(false);
         return Object.freeze({
           acquired: false,
           worldId,
@@ -238,8 +292,18 @@ export async function acquireGmWriterLease(
           message: "Exclusive Web Locks API is unavailable; automatic GM writes are disabled to prevent duplicate multi-tab mutations.",
         });
       }
+      if (myEpoch !== leaseEpoch) {
+        return Object.freeze({
+          acquired: false,
+          worldId,
+          sessionId,
+          reason: "lease-released",
+          message: "GM writer lease acquisition was cancelled by a concurrent release.",
+        });
+      }
       const ch = publishLeaseMetadata();
       activeLeaseState = {
+        epoch: myEpoch,
         worldId,
         sessionId,
         releaseLock: null,
@@ -268,6 +332,12 @@ export async function acquireGmWriterLease(
             resolveDecision();
             return;
           }
+          // Epoch invalidated while lock request was in flight: release immediately without leaking!
+          if (myEpoch !== leaseEpoch) {
+            acquired = false;
+            resolveDecision();
+            return;
+          }
           acquired = true;
           const holdPromise = new Promise<void>((resolveRelease) => {
             releaseLockFn = resolveRelease;
@@ -282,6 +352,22 @@ export async function acquireGmWriterLease(
     });
 
     await resolved;
+
+    if (myEpoch !== leaseEpoch) {
+      if (acquired) {
+        (releaseLockFn as (() => void) | null)?.();
+      }
+      if (!activeLeaseState) {
+        setAuthoritativeSpatialWriterReady(false);
+      }
+      return Object.freeze({
+        acquired: false,
+        worldId,
+        sessionId,
+        reason: "lease-released",
+        message: "GM writer lease acquisition was cancelled by a concurrent release.",
+      });
+    }
 
     if (!isActiveGmRuntime(runtime)) {
       if (acquired) {
@@ -324,6 +410,7 @@ export async function acquireGmWriterLease(
     }
 
     activeLeaseState = {
+      epoch: myEpoch,
       worldId,
       sessionId,
       releaseLock: releaseLockFn,
@@ -346,11 +433,13 @@ export async function acquireGmWriterLease(
       pendingAcquire = null;
     }
   });
-  pendingAcquire = { worldId, sessionId, promise };
+  pendingAcquire = { epoch: myEpoch, worldId, sessionId, promise };
   return promise;
 }
 
 export function releaseGmWriterLease(runtime?: GmWriterRuntimeLike): void {
+  leaseEpoch += 1;
+  pendingAcquire = null;
   if (!activeLeaseState) {
     setAuthoritativeSpatialWriterReady(false);
     return;
@@ -381,23 +470,73 @@ export function isGmWriterLeaseActive(worldId?: string): boolean {
 }
 
 /**
- * Executes an authoritative GM mutation only while holding the exclusive single-tab GM writer
- * lease AND after rechecking `isActiveGmRuntime(runtime)` immediately before dispatch.
+ * Executes an authoritative GM mutation strictly serialized per world on this tab,
+ * only while holding the exclusive single-tab GM writer lease AND after rechecking
+ * `isActiveGmRuntime(runtime)` immediately before dispatch.
  */
 export async function withExclusiveGmWriter<T>(
   runtime: GmWriterRuntimeLike,
   task: () => Promise<T>,
 ): Promise<{ readonly executed: true; readonly result: T } | { readonly executed: false; readonly reason: string }> {
-  const lease = await acquireGmWriterLease(runtime);
-  if (!lease.acquired) {
-    return { executed: false, reason: lease.message ?? lease.reason };
+  const worldId = String(runtime.game?.world?.id ?? "default-world");
+  const heldWorlds = getCurrentHeldGmWriterWorlds();
+
+  const runAttempt = async (): Promise<
+    { readonly executed: true; readonly result: T } | { readonly executed: false; readonly reason: string }
+  > => {
+    const lease = await acquireGmWriterLease(runtime);
+    if (!lease.acquired) {
+      return { executed: false, reason: lease.message ?? lease.reason };
+    }
+    if (!isActiveGmRuntime(runtime)) {
+      releaseGmWriterLease(runtime);
+      return { executed: false, reason: "Lost active GM status before dispatch." };
+    }
+    const result = await task();
+    return { executed: true, result };
+  };
+
+  // Flow-reentrant when a nested helper runs inside an active same-tab writer turn
+  // (for example, auto-apply bridge calling snapshot capture while holding the turn).
+  if (heldWorlds.has(worldId)) {
+    return await runAttempt();
   }
-  if (!isActiveGmRuntime(runtime)) {
-    releaseGmWriterLease(runtime);
-    return { executed: false, reason: "Lost active GM status before dispatch." };
+
+  const prev = gmWriterTaskQueues.get(worldId) ?? Promise.resolve();
+  let releaseTurn!: () => void;
+  const currentGate = new Promise<void>((resolve) => {
+    releaseTurn = resolve;
+  });
+  const tail = prev.catch(() => undefined).then(() => currentGate);
+  gmWriterTaskQueues.set(worldId, tail);
+
+  await prev.catch(() => undefined);
+  const nextHeld = new Set<string>(heldWorlds);
+  nextHeld.add(worldId);
+  try {
+    if (GM_WRITER_HELD_ALS) {
+      return await GM_WRITER_HELD_ALS.run(nextHeld, runAttempt);
+    }
+    gmWriterFlowSeq += 1;
+    const flowId = gmWriterFlowSeq;
+    const markerName = `__pf1GmWriterFlow_${flowId}`;
+    GM_WRITER_BROWSER_FLOW_HELD.set(flowId, nextHeld);
+    const runner = {
+      async [markerName]() {
+        return await runAttempt();
+      },
+    };
+    try {
+      return await runner[markerName]!();
+    } finally {
+      GM_WRITER_BROWSER_FLOW_HELD.delete(flowId);
+    }
+  } finally {
+    releaseTurn();
+    if (gmWriterTaskQueues.get(worldId) === tail) {
+      gmWriterTaskQueues.delete(worldId);
+    }
   }
-  const result = await task();
-  return { executed: true, result };
 }
 
 /**
@@ -451,6 +590,7 @@ export function evaluateCardAutomationEligibility(params: {
 
 export function clearGmWriterStateForTests(): void {
   releaseGmWriterLease();
-  pendingAcquire = null;
+  gmWriterTaskQueues.clear();
+  GM_WRITER_BROWSER_FLOW_HELD.clear();
   inMemoryFallbackSessionId = null;
 }

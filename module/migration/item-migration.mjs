@@ -3,11 +3,17 @@ import {
   contextMarker,
   copyLegacyDocumentFlags,
   hasCurrentMigrationMarker,
+  rewriteLegacyPf1AssetPath,
+  rewriteLegacyPf1Text,
+  rewriteLegacyPf1Uuid,
   setMigratedVersion,
 } from "./migration-utils.mjs";
-import { materialChanges } from "./migration-data.mjs";
+import { ITEM_SHEET_RENAMES, materialChanges } from "./migration-data.mjs";
 import * as _action from "./action-migration.mjs";
 import * as commonMigration from "./common-migration.mjs";
+
+const ABILITY_KEYS = new Set(["str", "dex", "con", "int", "wis", "cha"]);
+const CURRENT_ITEM_SHEET_NAMES = new Set(Object.values(ITEM_SHEET_RENAMES));
 
 /**
  * Migrate singular item document.
@@ -137,6 +143,8 @@ async function _migrateData(item, { marker = true, legacy = false, prune = false
   }
 
   await _migrateLinks(itemData, systemUpdate, { actor });
+  _migrateLegacyPaths(itemData, systemUpdate, updateData);
+  _migrateSheetSelection(itemData, updateData);
   _migrateLimitedUses(itemData, systemUpdate);
   _migrateMaterials(itemData, systemUpdate);
   _migrateDefaultAmmo(itemData, systemUpdate, updateData);
@@ -394,18 +402,20 @@ async function _migrateLinks(itemData, systemUpdate, { actor }) {
 
       // Transform non-relative UUIDs to new format
       if (link.uuid?.[0] !== "." && link.uuid) {
-        const uuid = pf1.utils.internal.uniformUuid(link.uuid, actor);
+        const uuid = pf1?.utils?.internal?.uniformUuid
+          ? pf1.utils.internal.uniformUuid(link.uuid, actor)
+          : link.uuid;
         if (link.uuid !== uuid) {
           link.uuid = uuid;
           updated = true;
         }
       }
 
-      // Handle moved compendium content
+      // Rewrite legacy pf1 compendium UUIDs (including renamed packs) and resolve moved compendium content
       if (link.uuid) {
-        const movedUuid = pf1.migrations.moved[link.uuid];
-        if (movedUuid) {
-          link.uuid = movedUuid;
+        const rewrittenUuid = rewriteLegacyPf1Uuid(link.uuid);
+        if (rewrittenUuid !== link.uuid) {
+          link.uuid = rewrittenUuid;
           updated = true;
         }
       }
@@ -425,6 +435,61 @@ async function _migrateLinks(itemData, systemUpdate, { actor }) {
       );
     }
   }
+}
+
+/**
+ * Rewrite legacy `systems/pf1/` asset paths and `Compendium.pf1.*` references on item fields.
+ *
+ * @param {object} itemData
+ * @param {object} systemUpdate
+ * @param {object} updateData
+ */
+function _migrateLegacyPaths(itemData, systemUpdate, updateData) {
+  if (typeof itemData.img === "string" && itemData.img) {
+    const newImg = rewriteLegacyPf1AssetPath(itemData.img);
+    if (newImg !== itemData.img) {
+      updateData.img = newImg;
+    }
+  }
+
+  const desc = itemData.system?.description;
+  if (desc && typeof desc === "object") {
+    for (const field of ["value", "unidentified", "instructions"]) {
+      if (typeof desc[field] === "string" && desc[field]) {
+        const rewritten = rewriteLegacyPf1Text(desc[field]);
+        if (rewritten !== desc[field]) {
+          foundry.utils.setProperty(systemUpdate, `description.${field}`, rewritten);
+        }
+      }
+    }
+  }
+
+  if (typeof itemData.system?.reference === "string" && itemData.system.reference) {
+    const rewrittenRef = rewriteLegacyPf1Uuid(itemData.system.reference);
+    if (rewrittenRef !== itemData.system.reference) {
+      systemUpdate.reference = rewrittenRef;
+    }
+  }
+}
+
+/**
+ * Migrate per-item forced `flags.core.sheetClass` from `pf1.*` to `pf1-next.*`.
+ *
+ * @param {object} itemData
+ * @param {object} updateData
+ */
+function _migrateSheetSelection(itemData, updateData) {
+  const forcedSheet = itemData.flags?.core?.sheetClass;
+  if (!forcedSheet || typeof forcedSheet !== "string") return;
+
+  const [scope, sheetName] = forcedSheet.split(".", 2);
+  if (scope !== LEGACY_SYSTEM_ID) return;
+
+  const newName = ITEM_SHEET_RENAMES[sheetName]
+    ?? (CURRENT_ITEM_SHEET_NAMES.has(sheetName) ? sheetName : undefined);
+  if (!newName) return;
+
+  foundry.utils.setProperty(updateData, "flags.core.sheetClass", `${SYSTEM_ID}.${newName}`);
 }
 
 /**
@@ -478,7 +543,7 @@ function _migrateMaterials(itemData, systemUpdate) {
         addons = addons.filter((ma) => ma !== tg);
         foundry.utils.setProperty(systemUpdate, `${materialPath}.addon`, addons);
 
-        if (!itemData.system.material?.normal?.value) {
+        if (!material?.normal?.value) {
           foundry.utils.setProperty(systemUpdate, `${materialPath}.normal.value`, tg);
         }
       }
@@ -591,9 +656,9 @@ function _migrateChanges(itemData, systemUpdate, { legacy = false } = {}) {
     // Remove use of penalty modifier type
     // @since PF1 v10
     if (change.type === "penalty") {
-      // Convert the special ability score case to specific target
-      if (change.target?.length) {
-        foundry.utils.setProperty(systemUpdate, `changes.${key}.target`, `${change.target}Pen`);
+      // Convert ONLY ability score targets (str/dex/con/int/wis/cha) to `<ability>Pen`
+      if (ABILITY_KEYS.has(target)) {
+        foundry.utils.setProperty(systemUpdate, `changes.${key}.target`, `${target}Pen`);
       }
       foundry.utils.setProperty(systemUpdate, `changes.${key}.type`, "untyped");
     }
@@ -747,8 +812,15 @@ function _migrateClassAssociationsToSupplements(itemData, systemUpdate, options)
   if (!Array.isArray(classAssociations)) return;
 
   systemUpdate.links ??= {};
-  const supplements = systemUpdate.links?.supplements ?? [];
-  systemUpdate.links.supplements = [...supplements, ...classAssociations];
+  const existingSupplements = systemUpdate.links?.supplements ?? itemData.system?.links?.supplements ?? [];
+  const supplements = Array.isArray(existingSupplements) ? foundry.utils.deepClone(existingSupplements) : [];
+  const migratedAssociations = foundry.utils.deepClone(classAssociations).map((entry) => {
+    if (entry && typeof entry === "object" && typeof entry.uuid === "string") {
+      entry.uuid = rewriteLegacyPf1Uuid(entry.uuid);
+    }
+    return entry;
+  });
+  systemUpdate.links.supplements = [...supplements, ...migratedAssociations];
 
   if (options.replace)
     delete systemUpdate._pending.classAssociations;
@@ -777,6 +849,20 @@ function _migrateActiveEffects(itemData, { mutate = false } = {}) {
 
     const updated = false;
     const effectUpdate = mutate ? effect : {};
+
+    // Rewrite legacy systems/pf1/ asset paths on embedded ActiveEffect icons
+    if (typeof effect.img === "string" && effect.img) {
+      const newImg = rewriteLegacyPf1AssetPath(effect.img);
+      if (newImg !== effect.img) {
+        effectUpdate.img = newImg;
+      }
+    }
+    if (typeof effect.icon === "string" && effect.icon) {
+      const newIcon = rewriteLegacyPf1AssetPath(effect.icon);
+      if (newIcon !== effect.icon) {
+        effectUpdate.icon = newIcon;
+      }
+    }
 
     // Convert method of tracker identification
     if (itemType === "buff" && (effect.flags?.[SYSTEM_ID]?.tracker ?? effect.flags?.[LEGACY_SYSTEM_ID]?.tracker) && originalEffectType === "base") {

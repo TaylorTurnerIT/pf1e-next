@@ -49,6 +49,28 @@ const RA_ICON_MAP = /** @type {const} */ ({
 });
 
 /**
+ * Parse untrusted chat HTML inside an inert document (no browsing context) so inline
+ * event handlers (`onerror`, `onload`) and external resource fetches never execute.
+ *
+ * @param {string} htmlText
+ * @returns {HTMLElement | null}
+ */
+function parseInertHtml(htmlText) {
+  const source = String(htmlText ?? "");
+  if (typeof DOMParser === "function") {
+    const doc = new DOMParser().parseFromString(source, "text/html");
+    return doc?.body ?? null;
+  }
+  if (typeof document !== "undefined" && typeof document.implementation?.createHTMLDocument === "function") {
+    const inertDoc = document.implementation.createHTMLDocument("");
+    const container = inertDoc.createElement("div");
+    container.innerHTML = source;
+    return container;
+  }
+  return null;
+}
+
+/**
  * Migrate chat messages.
  *
  * @param {object} options - Additional options
@@ -61,7 +83,7 @@ const RA_ICON_MAP = /** @type {const} */ ({
 export async function migrate({ fast, legacy = false, _state, dialog = null, noHooks = false } = {}) {
   if (!noHooks) {
     pf1.utils.internal.callOldHook("pf1MigrationStarted", "pf1.migration.start", false, { scope: "chat" });
-    Hooks.callAll("pf.migration.start", { scope: "chat" });
+    Hooks.callAll("pf1.migration.start", { scope: "chat" });
   }
 
   // Locally generated state tracker
@@ -138,7 +160,7 @@ export async function migrate({ fast, legacy = false, _state, dialog = null, noH
 
   if (!noHooks) {
     pf1.utils.internal.callOldHook("pf1MigrationFinished", "pf1.migration.finished", false, { scope: "chat" });
-    Hooks.callAll("pf.migration.finished", { scope: "chat" });
+    Hooks.callAll("pf1.migration.finished", { scope: "chat" });
   }
 }
 
@@ -155,7 +177,7 @@ export async function migrate({ fast, legacy = false, _state, dialog = null, noH
  * @param {MigrationState} [options._state] - State tracker. Internal use only.
  * @returns {Promise<pf1.documents.ChatMessagePF | object | null>} - Returns null if no update is needed, promise if commit is true, object otherwise.
  */
-async function _migrateMessage(cm, { legacy = false, commit = true, _state } = {}) {
+export async function _migrateMessage(cm, { legacy = false, commit = true, _state } = {}) {
   const updateData = _migrateMessageData(cm.toObject(), { legacy });
 
   if (updateData.type && updateData.type !== cm.type) {
@@ -187,7 +209,7 @@ async function _migrateMessage(cm, { legacy = false, commit = true, _state } = {
  * @param {boolean} [options.legacy]
  * @returns {object} - Update data
  */
-function _migrateMessageData(cmData, { legacy = false } = {}) {
+export function _migrateMessageData(cmData, { legacy = false } = {}) {
   const updateData = {};
 
   const flags = cmData.flags?.pf1;
@@ -299,49 +321,58 @@ function _migrateMessageData(cmData, { legacy = false } = {}) {
 
   // Migrate inline rolls
   if (cmData.content?.length && cmData.content.includes("inline-roll inline-result")) {
-    const html = document.createElement("div");
-    html.innerHTML = cmData.content;
-    let updated = false;
-    for (const inlineRoll of html.querySelectorAll(".inline-roll.inline-result")) {
-      if (inlineRoll.dataset.roll?.length) continue;
+    const html = parseInertHtml(cmData.content);
+    if (html) {
+      let updated = false;
+      for (const inlineRoll of html.querySelectorAll(".inline-roll.inline-result")) {
+        const rawRoll = inlineRoll.dataset?.roll;
+        if (!rawRoll?.length) continue;
 
-      const json = JSON.parse(decodeURIComponent(inlineRoll.dataset.roll));
-      const newRoll = _migrateRollData(json);
-      if (newRoll) {
-        inlineRoll.dataset.roll = encodeURIComponent(JSON.stringify(newRoll));
-        updated = true;
+        let json;
+        try {
+          json = JSON.parse(decodeURIComponent(rawRoll));
+        }
+        catch {
+          continue;
+        }
+        const newRoll = _migrateRollData(json);
+        if (newRoll) {
+          inlineRoll.dataset.roll = encodeURIComponent(JSON.stringify(newRoll));
+          updated = true;
+        }
       }
-    }
-    if (updated) {
-      updateData.content = html.innerHTML;
+      if (updated) {
+        updateData.content = html.innerHTML;
+      }
     }
   }
 
   // Migrate icons
   if (cmData.content?.length && (cmData.content.includes("ra-") || cmData.content.includes("icon-pf-"))) {
     const content = updateData.content ?? cmData.content;
-    const html = document.createElement("div");
-    html.innerHTML = content;
-    let updated = false;
+    const html = parseInertHtml(content);
+    if (html) {
+      let updated = false;
 
-    for (const [oldIcon, newIcon] of Object.entries(RA_ICON_MAP)) {
-      for (const iconElement of html.querySelectorAll(`.ra.ra-${oldIcon}`)) {
-        iconElement.classList.remove("icon-pf", `ra-${oldIcon}`, "ra");
-        iconElement.classList.add(`pf-${newIcon}`, "pf-icon");
-        updated = true;
+      for (const [oldIcon, newIcon] of Object.entries(RA_ICON_MAP)) {
+        for (const iconElement of html.querySelectorAll(`.ra.ra-${oldIcon}`)) {
+          iconElement.classList.remove("icon-pf", `ra-${oldIcon}`, "ra");
+          iconElement.classList.add(`pf-${newIcon}`, "pf-icon");
+          updated = true;
+        }
       }
-    }
 
-    for (const [oldIcon, newIcon] of Object.entries(ICON_MAP)) {
-      for (const iconElement of html.querySelectorAll(`.icon-pf.${oldIcon}`)) {
-        iconElement.classList.remove("icon-pf", oldIcon);
-        iconElement.classList.add(`pf-${newIcon}`, "pf-icon");
-        updated = true;
+      for (const [oldIcon, newIcon] of Object.entries(ICON_MAP)) {
+        for (const iconElement of html.querySelectorAll(`.icon-pf.${oldIcon}`)) {
+          iconElement.classList.remove("icon-pf", oldIcon);
+          iconElement.classList.add(`pf-${newIcon}`, "pf-icon");
+          updated = true;
+        }
       }
-    }
 
-    if (updated) {
-      updateData.content = html.innerHTML;
+      if (updated) {
+        updateData.content = html.innerHTML;
+      }
     }
   }
 
@@ -355,9 +386,10 @@ function _migrateMessageData(cmData, { legacy = false } = {}) {
  * @returns {object | null} - Update data
  * @since PF1 v12
  */
-function _migrateCardActions(msg) {
-  const dom = document.createElement("div");
-  dom.innerHTML = msg.content;
+export function _migrateCardActions(msg) {
+  if (!msg?.content?.length) return null;
+  const dom = parseInertHtml(msg.content);
+  if (!dom) return null;
 
   // Primary save button; unchanged
   // const save = dom.querySelector(".card-button-group [data-action='save']");
@@ -414,6 +446,7 @@ function _migrateCardActions(msg) {
     for (const el of targets.querySelectorAll(".target-image")) {
       if (!el.dataset.action) {
         el.dataset.action = "focusToken";
+        modified = true;
       }
     }
   }

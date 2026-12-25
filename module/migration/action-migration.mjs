@@ -222,7 +222,7 @@ function _migrateConditionals(action, updateData, options) {
 function _migrateConditionalModifier(mod) {
   const modUpdate = {};
 
-  if (mod.subtTarget?.length) {
+  if (mod.subTarget?.length) {
     // Convert subtarget
     const reResult = /^attack\.(?<iter>\d+)/.exec(mod.subTarget);
     if (reResult) {
@@ -239,8 +239,10 @@ function _migrateConditionalModifier(mod) {
       }
     }
 
-    // Remove redundant subtarget
-    if (["cl", "dc"].includes(mod.target)) delete mod.subTarget;
+    // Remove redundant subtarget without mutating the source modifier object
+    if (["cl", "dc"].includes(mod.target) && mod.subTarget !== undefined) {
+      modUpdate.subTarget = _del;
+    }
     // Move misc.charges to charges
     if (mod.target === "misc") {
       if (mod.subTarget === "charges") {

@@ -1,7 +1,7 @@
 import { LEGACY_SYSTEM_ID, MIGRATION_SCHEMA_VERSION, SYSTEM_ID } from "../const.mjs";
 import { MigrationState } from "./migration-state.mjs";
 import { MigrationDialog } from "@app/migration/migration-dialog.mjs";
-import { moved, compendiumRenames, OLD_SKILL_DATA } from "./migration-data.mjs";
+import { moved, movedAssets, compendiumRenames, OLD_SKILL_DATA } from "./migration-data.mjs";
 
 export const SUPPORTED_DOCUMENT_TYPES = new Set(["Actor", "Item", "Scene", "RollTable", "Macro", "JournalEntry"]);
 
@@ -173,4 +173,88 @@ export function clearEmptyValues(obj) {
     if (value === null || value === "" || value?.length === 0)
       delete obj[key];
   }
+}
+
+const LEGACY_COMPENDIUM_UUID_RE = /\bCompendium\.pf1\.([A-Za-z0-9_-]+)(?=\.|$)/g;
+const NEXT_RENAMED_PACK_UUID_RE = /\bCompendium\.pf1-next\.([A-Za-z0-9_-]+)(?=\.|$)/g;
+const LEGACY_AT_COMPENDIUM_RE = /@Compendium\[pf1\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_.-]+)\]/g;
+const LEGACY_ASSET_PATH_RE = /systems\/pf1\//g;
+
+/**
+ * Rewrite a single compendium UUID from legacy `pf1` namespace and renamed pack IDs
+ * (`pf1e-rules` -> `rules`, `commonbuffs` -> `buffs`, `racialhd` -> `racial-hd`, etc.)
+ * into canonical `pf1-next` form, resolving `moved` redirects.
+ *
+ * @param {string} uuid
+ * @returns {string}
+ */
+export function rewriteLegacyPf1Uuid(uuid) {
+  if (typeof uuid !== "string" || !uuid) return uuid;
+
+  const movedMap = globalThis.pf1?.migrations?.moved;
+  let next = movedMap?.[uuid] ?? moved[uuid] ?? uuid;
+
+  next = next.replaceAll(LEGACY_COMPENDIUM_UUID_RE, (_m, pack) => {
+    const mappedPack = compendiumRenames[pack] ?? pack;
+    return `Compendium.${SYSTEM_ID}.${mappedPack}`;
+  });
+
+  next = next.replaceAll(NEXT_RENAMED_PACK_UUID_RE, (full, pack) => {
+    const mappedPack = compendiumRenames[pack];
+    return mappedPack ? `Compendium.${SYSTEM_ID}.${mappedPack}` : full;
+  });
+
+  next = movedMap?.[next] ?? moved[next] ?? next;
+  return next;
+}
+
+/**
+ * Rewrite a legacy `systems/pf1/` asset path and resolve `movedAssets` mappings.
+ *
+ * @param {string} assetPath
+ * @returns {string}
+ */
+export function rewriteLegacyPf1AssetPath(assetPath) {
+  if (typeof assetPath !== "string" || !assetPath) return assetPath;
+
+  const assetMap = globalThis.pf1?.migrations?.assets;
+  const direct = assetMap?.[assetPath] ?? movedAssets[assetPath];
+  if (direct) return direct;
+
+  if (!assetPath.includes("systems/pf1/")) return assetPath;
+  const rewritten = assetPath.replaceAll(LEGACY_ASSET_PATH_RE, `systems/${SYSTEM_ID}/`);
+  return assetMap?.[rewritten] ?? movedAssets[rewritten] ?? rewritten;
+}
+
+/**
+ * Rewrite legacy `Compendium.pf1.*`, `@Compendium[pf1.*]`, renamed `pf1-next` packs,
+ * and `systems/pf1/` asset paths inside freeform HTML/text or macro scripts.
+ *
+ * @param {string} text
+ * @returns {string}
+ */
+export function rewriteLegacyPf1Text(text) {
+  if (typeof text !== "string" || !text) return text;
+  let out = text;
+
+  out = out.replaceAll(LEGACY_AT_COMPENDIUM_RE, (_m, pack, rest) => {
+    const mappedPack = compendiumRenames[pack] ?? pack;
+    return `@Compendium[${SYSTEM_ID}.${mappedPack}.${rest}]`;
+  });
+
+  out = out.replaceAll(LEGACY_COMPENDIUM_UUID_RE, (_m, pack) => {
+    const mappedPack = compendiumRenames[pack] ?? pack;
+    return `Compendium.${SYSTEM_ID}.${mappedPack}`;
+  });
+
+  out = out.replaceAll(NEXT_RENAMED_PACK_UUID_RE, (full, pack) => {
+    const mappedPack = compendiumRenames[pack];
+    return mappedPack ? `Compendium.${SYSTEM_ID}.${mappedPack}` : full;
+  });
+
+  if (out.includes("systems/pf1/")) {
+    out = out.replaceAll(LEGACY_ASSET_PATH_RE, `systems/${SYSTEM_ID}/`);
+  }
+
+  return out;
 }

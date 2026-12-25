@@ -63,6 +63,18 @@ const SKIP_LEGACY_COPY_FLAG_KEYS: ReadonlySet<string> = new Set([
   "migration",
   "legacyBackup",
   "migrationMeta",
+  "visionPermission",
+  "visionSharing",
+  "lowLightVision",
+  "lowLightVisionMultiplier",
+  "lowLightVisionMultiplierBright",
+  "defaultAmmo",
+  "duration",
+  "abundant",
+  "show",
+  "metadata",
+  "identifiedInfo",
+  "subject",
 ]);
 
 /**
@@ -1533,6 +1545,52 @@ function attachRulesToSystem(
   systemObj.rules = merged;
 }
 
+function extractExistingLegacyBackup<T extends Record<string, unknown>>(
+  doc: T,
+): T | null {
+  if (!canRollbackDocument(doc)) return null;
+  const flags = doc.flags as Record<string, unknown>;
+  const nextFlags = flags[LEGACY_BACKUP_NAMESPACE] as Record<string, unknown>;
+  return deepClone(nextFlags.legacyBackup as T);
+}
+
+/**
+ * Returns a clone with `flags["pf1-next"].legacyBackup` and `migrationMeta` stripped
+ * so re-importing an already-migrated document never traverses or mutates the preserved
+ * original backup snapshot.
+ */
+function stripBackupEnvelopeForMigration<T extends Record<string, unknown>>(doc: T): T {
+  const cloned = deepClone(doc) as Record<string, unknown>;
+  if (!isPlainRecord(cloned.flags)) return cloned as T;
+  const nextFlags = cloned.flags[LEGACY_BACKUP_NAMESPACE];
+  if (!isPlainRecord(nextFlags)) return cloned as T;
+  const cleanedNext = { ...nextFlags };
+  delete cleanedNext.legacyBackup;
+  delete cleanedNext.migrationMeta;
+  const cleanedFlags = { ...cloned.flags };
+  if (Object.keys(cleanedNext).length > 0) {
+    cleanedFlags[LEGACY_BACKUP_NAMESPACE] = cleanedNext;
+  } else {
+    delete cleanedFlags[LEGACY_BACKUP_NAMESPACE];
+  }
+  cloned.flags = cleanedFlags;
+  return cloned as T;
+}
+
+function stripLiftedItemLegacyFields(systemObj: Record<string, unknown>): void {
+  delete systemObj.changes;
+  delete systemObj.changeFlags;
+  delete systemObj.contextNotes;
+}
+
+function stripLiftedActorTraitLegacyFields(traitsObj: Record<string, unknown>): void {
+  delete traitsObj.dr;
+  delete traitsObj.eres;
+  delete traitsObj.dv;
+  delete traitsObj.di;
+  delete traitsObj.ci;
+}
+
 function attachBackupFlag<T extends Record<string, unknown>>(
   migrated: T,
   originalSnapshot: T,
@@ -1543,7 +1601,10 @@ function attachBackupFlag<T extends Record<string, unknown>>(
     ? { ...(existingFlags[LEGACY_BACKUP_NAMESPACE] as Record<string, unknown>) }
     : {};
 
-  existingNextFlags.legacyBackup = originalSnapshot;
+  // Never overwrite an already-present original pf1 legacyBackup on re-import
+  if (!isPlainRecord(existingNextFlags.legacyBackup)) {
+    existingNextFlags.legacyBackup = originalSnapshot;
+  }
   existingNextFlags.migrationMeta = meta;
   existingFlags[LEGACY_BACKUP_NAMESPACE] = existingNextFlags;
 
@@ -1910,11 +1971,14 @@ export class Pf1Importer implements Pf1WorldImporter {
     item: T,
     options?: Pf1ImportOptions,
   ): ImportedDocumentResult<T> {
-    const originalSnapshot = deepClone(item);
-    const preview = this.previewImportMigration(originalSnapshot, options);
+    const existingBackup = extractExistingLegacyBackup(item);
+    const originalSnapshot = existingBackup ?? deepClone(item);
+    const workingInput = existingBackup ? stripBackupEnvelopeForMigration(item) : deepClone(item);
+    const preview = this.previewImportMigration(workingInput, options);
     const liftLegacyRules = options?.liftLegacyRules ?? true;
+    const preserveLegacyFields = options?.preserveLegacyFields ?? true;
 
-    const rewriteRes = this.rewriter.rewriteDocument(originalSnapshot, options?.uuidOptions);
+    const rewriteRes = this.rewriter.rewriteDocument(workingInput, options?.uuidOptions);
     const migrated = copyLegacyPf1FlagsToNext(deepClone(rewriteRes.value) as Record<string, unknown>).document;
     updateStatsSystemId(migrated);
 
@@ -1924,6 +1988,9 @@ export class Pf1Importer implements Pf1WorldImporter {
         migrated.system = {};
       }
       attachRulesToSystem(migrated.system as Record<string, unknown>, adapted.rules);
+    }
+    if (!preserveLegacyFields && liftLegacyRules && isPlainRecord(migrated.system)) {
+      stripLiftedItemLegacyFields(migrated.system as Record<string, unknown>);
     }
 
     const withBackup = attachBackupFlag(migrated as T, originalSnapshot, {
@@ -1961,11 +2028,14 @@ export class Pf1Importer implements Pf1WorldImporter {
     actor: T,
     options?: Pf1ImportOptions,
   ): ImportedDocumentResult<T> {
-    const originalSnapshot = deepClone(actor);
-    const preview = this.previewImportMigration(originalSnapshot, options);
+    const existingBackup = extractExistingLegacyBackup(actor);
+    const originalSnapshot = existingBackup ?? deepClone(actor);
+    const workingInput = existingBackup ? stripBackupEnvelopeForMigration(actor) : deepClone(actor);
+    const preview = this.previewImportMigration(workingInput, options);
     const liftLegacyRules = options?.liftLegacyRules ?? true;
+    const preserveLegacyFields = options?.preserveLegacyFields ?? true;
 
-    const rewriteRes = this.rewriter.rewriteDocument(originalSnapshot, options?.uuidOptions);
+    const rewriteRes = this.rewriter.rewriteDocument(workingInput, options?.uuidOptions);
     const migrated = copyLegacyPf1FlagsToNext(deepClone(rewriteRes.value) as Record<string, unknown>).document;
     updateStatsSystemId(migrated);
 
@@ -1986,6 +2056,9 @@ export class Pf1Importer implements Pf1WorldImporter {
       if (liftLegacyRules && traitsRes.rules.length > 0) {
         attachRulesToSystem(migrated.system as Record<string, unknown>, traitsRes.rules);
       }
+      if (!preserveLegacyFields && liftLegacyRules) {
+        stripLiftedActorTraitLegacyFields(migrated.system.traits as Record<string, unknown>);
+      }
     }
 
     // Lift embedded items
@@ -1997,9 +2070,14 @@ export class Pf1Importer implements Pf1WorldImporter {
         const adapted = this.adapter.adaptItem(clonedItem as LegacyItemDocumentInput);
         diagnostics.push(...adapted.diagnostics);
         liftedRulesCount += adapted.rules.length;
-        if (liftLegacyRules && adapted.rules.length > 0) {
+        if (liftLegacyRules && (adapted.rules.length > 0 || !preserveLegacyFields)) {
           const nextSys = isPlainRecord(clonedItem.system) ? { ...clonedItem.system } : {};
-          attachRulesToSystem(nextSys, adapted.rules);
+          if (adapted.rules.length > 0) {
+            attachRulesToSystem(nextSys, adapted.rules);
+          }
+          if (!preserveLegacyFields) {
+            stripLiftedItemLegacyFields(nextSys);
+          }
           clonedItem.system = nextSys;
         }
         return clonedItem;
@@ -2054,10 +2132,12 @@ export class Pf1Importer implements Pf1WorldImporter {
     world: Pf1WorldBundleInput,
     options?: Pf1ImportOptions,
   ): ImportedWorldResult {
-    const originalWorld = deepClone(world);
-    const preview = this.previewImportMigration(originalWorld, options);
+    const existingWorldBackup = extractExistingLegacyBackup(world);
+    const originalWorld = existingWorldBackup ?? deepClone(world);
+    const workingWorld = existingWorldBackup ? stripBackupEnvelopeForMigration(world) : deepClone(world);
+    const preview = this.previewImportMigration(workingWorld, options);
 
-    const migratedWorld = copyLegacyPf1FlagsToNext(deepClone(originalWorld) as Record<string, unknown>).document;
+    const migratedWorld = copyLegacyPf1FlagsToNext(deepClone(workingWorld) as Record<string, unknown>).document;
     migratedWorld.system = NEXT_SYSTEM_ID_VALUE;
 
     let liftedRulesCount = 0;
@@ -2066,7 +2146,7 @@ export class Pf1Importer implements Pf1WorldImporter {
     const diagnostics: LegacyAdapterDiagnostic[] = [];
 
     const importedActors: Record<string, unknown>[] = [];
-    for (const actor of originalWorld.actors ?? []) {
+    for (const actor of workingWorld.actors ?? []) {
       const res = this.importActor(actor, {
         ...options,
         sourceFormat: "pf1-actor",
@@ -2077,12 +2157,12 @@ export class Pf1Importer implements Pf1WorldImporter {
       brokenLinks.push(...res.brokenLinks);
       diagnostics.push(...res.diagnostics);
     }
-    if (originalWorld.actors !== undefined) {
+    if (workingWorld.actors !== undefined) {
       migratedWorld.actors = importedActors;
     }
 
     const importedItems: Record<string, unknown>[] = [];
-    for (const item of originalWorld.items ?? []) {
+    for (const item of workingWorld.items ?? []) {
       const res = this.importItem(item, {
         ...options,
         sourceFormat: "pf1-item",
@@ -2093,12 +2173,12 @@ export class Pf1Importer implements Pf1WorldImporter {
       brokenLinks.push(...res.brokenLinks);
       diagnostics.push(...res.diagnostics);
     }
-    if (originalWorld.items !== undefined) {
+    if (workingWorld.items !== undefined) {
       migratedWorld.items = importedItems;
     }
 
     const importedPacks: Record<string, unknown>[] = [];
-    for (const packDoc of originalWorld.packs ?? []) {
+    for (const packDoc of workingWorld.packs ?? []) {
       const res = this.importDocument(packDoc, options);
       importedPacks.push(res.document);
       liftedRulesCount += res.liftedRulesCount;
@@ -2106,7 +2186,7 @@ export class Pf1Importer implements Pf1WorldImporter {
       brokenLinks.push(...res.brokenLinks);
       diagnostics.push(...res.diagnostics);
     }
-    if (originalWorld.packs !== undefined) {
+    if (workingWorld.packs !== undefined) {
       migratedWorld.packs = importedPacks;
     }
 
@@ -2199,8 +2279,10 @@ export class Pf1Importer implements Pf1WorldImporter {
     entry: StatblockLibraryEntryInput,
     options?: Pf1ImportOptions,
   ): ImportedDocumentResult<Record<string, unknown>> {
-    const originalEntry = deepClone(entry);
-    const normalizedActor = normalizeStatblockEntryToActor(originalEntry);
+    const existingBackup = extractExistingLegacyBackup(entry);
+    const originalEntry = existingBackup ?? deepClone(entry);
+    const workingEntry = existingBackup ? stripBackupEnvelopeForMigration(entry) : deepClone(entry);
+    const normalizedActor = normalizeStatblockEntryToActor(workingEntry);
     const imported = this.importActor(normalizedActor, {
       ...options,
       sourceFormat: "pf1-statblock-library",

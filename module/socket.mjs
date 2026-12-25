@@ -1,4 +1,5 @@
 import * as PF1CONST from "./const.mjs";
+import { getActorLockKey, withOrderedLocks } from "./ux-next/actor-lock.ts";
 
 /**
  * Resolve the dynamic Foundry socket channel for this system.
@@ -55,6 +56,8 @@ function canControlActor(sender, actor) {
 
 /**
  * Check whether the server-authenticated sender may send gifts/currency to the destination Actor.
+ * Requires GM status or OWNER permission on the recipient (never letting a LIMITED/OBSERVER
+ * player dump items or coins onto unowned NPCs).
  *
  * @param {object} sender
  * @param {object} actor
@@ -64,7 +67,7 @@ function canTargetActor(sender, actor) {
   if (!sender || !actor) return false;
   if (sender.isGM) return true;
   if (typeof actor.testUserPermission !== "function") return false;
-  return Boolean(actor.testUserPermission(sender, CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED));
+  return Boolean(actor.testUserPermission(sender, CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER));
 }
 
 /**
@@ -76,28 +79,6 @@ function canTargetActor(sender, actor) {
  */
 function supportsInventory(actor) {
   return actor?.system?.constructor?.metadata?.inventory !== false;
-}
-
-/**
- * FIFO async mutex serializing all GM-side socket mutations (`currencyTransfer`, `giveItem`)
- * so concurrent packets cannot observe stale balances or pre-delete item collections.
- */
-let mutationQueueTail = Promise.resolve();
-
-/**
- * Run a socket mutation exclusively in arrival order.
- *
- * @template T
- * @param {() => Promise<T>} fn
- * @returns {Promise<T>}
- */
-function withSocketMutationLock(fn) {
-  const run = mutationQueueTail.then(fn, fn);
-  mutationQueueTail = run.then(
-    () => {},
-    () => {},
-  );
-  return run;
 }
 
 /**
@@ -183,105 +164,122 @@ export async function runSocketFunction(msg, senderId) {
 
   try {
     switch (msg.eventType) {
-      case "currencyTransfer":
+      case "currencyTransfer": {
         if (!isPrimaryGM) return false;
 
-        return await withSocketMutationLock(async () => {
-          const data = msg.data;
-          if (!data || typeof data !== "object") return false;
-          if (typeof data.sourceActor !== "string" || !data.sourceActor) return false;
-          if (typeof data.destActor !== "string" || !data.destActor) return false;
+        const data = msg.data;
+        if (!data || typeof data !== "object") return false;
+        if (typeof data.sourceActor !== "string" || !data.sourceActor) return false;
+        if (typeof data.destActor !== "string" || !data.destActor) return false;
 
-          const sourceActor = await fromUuid(data.sourceActor);
-          const destActor = await fromUuid(data.destActor);
-          if (!isWorldActor(sourceActor) || !isWorldActor(destActor)) return false;
-          if (!supportsInventory(destActor)) return false;
+        const initialSourceActor = await fromUuid(data.sourceActor);
+        const initialDestActor = await fromUuid(data.destActor);
+        if (!isWorldActor(initialSourceActor) || !isWorldActor(initialDestActor)) return false;
 
-          if (!canControlActor(sender, sourceActor)) {
-            console.warn(`PF1 | Unauthorized currencyTransfer rejected for user ${senderId} on ${sourceActor.uuid}`);
-            return false;
-          }
-          if (!canTargetActor(sender, destActor)) {
-            console.warn(`PF1 | Forbidden currencyTransfer destination rejected for user ${senderId} on ${destActor.uuid}`);
-            return false;
-          }
+        return await withOrderedLocks(
+          { actorKeys: [getActorLockKey(initialSourceActor), getActorLockKey(initialDestActor)] },
+          async () => {
+            const sourceActor = await fromUuid(data.sourceActor);
+            const destActor = await fromUuid(data.destActor);
+            if (!isWorldActor(sourceActor) || !isWorldActor(destActor)) return false;
+            if (!supportsInventory(sourceActor) || !supportsInventory(destActor)) return false;
 
-          let source = sourceActor;
-          let dest = destActor;
-          let sourceAlt = Boolean(data.sourceAlt);
-          let destAlt = Boolean(data.destAlt);
-
-          if (data.sourceContainer) {
-            if (typeof data.sourceContainer !== "string") return false;
-            const container = sourceActor.items.get(data.sourceContainer);
-            if (!container || container.type !== "container" || !isWorldItemOfActor(container, sourceActor)) return false;
-            source = container;
-            sourceAlt = false;
-          }
-          if (data.destContainer) {
-            if (typeof data.destContainer !== "string") return false;
-            const container = destActor.items.get(data.destContainer);
-            if (!container || container.type !== "container" || !isWorldItemOfActor(container, destActor)) return false;
-            dest = container;
-            destAlt = false;
-          }
-
-          if (source === dest && sourceAlt === destAlt) return false;
-
-          const sanitizedAmount = sanitizeTransferAmount(data.amount, source, sourceAlt, dest, destAlt);
-          if (!sanitizedAmount) return false;
-
-          const result = await pf1.applications.CurrencyTransfer.transfer(source, dest, sanitizedAmount, sourceAlt, destAlt, false);
-          return Boolean(result);
-        });
-      case "giveItem":
-        if (!isPrimaryGM) return false;
-
-        return await withSocketMutationLock(async () => {
-          if (typeof msg.uuid !== "string" || !msg.uuid) return false;
-          if (typeof msg.target !== "string" || !msg.target) return false;
-
-          const sourceItem = await fromUuid(msg.uuid);
-          const targetActor = await fromUuid(msg.target);
-          if (!sourceItem || !isWorldActor(targetActor)) return false;
-          if (!supportsInventory(targetActor)) return false;
-
-          const sourceActor = sourceItem.parent ?? sourceItem.actor ?? null;
-          if (!isWorldActor(sourceActor) || !isWorldItemOfActor(sourceItem, sourceActor)) return false;
-          if (sourceActor === targetActor || sourceActor.uuid === targetActor.uuid) return false;
-
-          if (!canControlActor(sender, sourceActor)) {
-            console.warn(`PF1 | Unauthorized giveItem rejected for user ${senderId} on ${sourceItem.uuid}`);
-            return false;
-          }
-          if (!canTargetActor(sender, targetActor)) {
-            console.warn(`PF1 | Forbidden giveItem target rejected for user ${senderId} on ${targetActor.uuid}`);
-            return false;
-          }
-
-          if (!sourceItem.isPhysical) return false;
-          const rawQty = sourceItem.system?.quantity;
-          if (rawQty !== undefined) {
-            if (typeof rawQty !== "number" || !Number.isFinite(rawQty) || !Number.isSafeInteger(rawQty) || rawQty <= 0) {
+            if (!canControlActor(sender, sourceActor)) {
+              console.warn(`PF1 | Unauthorized currencyTransfer rejected for user ${senderId} on ${sourceActor.uuid}`);
               return false;
             }
-          }
+            if (!canTargetActor(sender, destActor)) {
+              console.warn(`PF1 | Forbidden currencyTransfer destination rejected for user ${senderId} on ${destActor.uuid}`);
+              return false;
+            }
 
-          const updates = await pf1.utils.container.getImportData(sourceItem, targetActor.items);
-          if (!Array.isArray(updates) || updates.length === 0) return false;
+            let source = sourceActor;
+            let dest = destActor;
+            let sourceAlt = Boolean(data.sourceAlt);
+            let destAlt = Boolean(data.destAlt);
 
-          const created = await Item.implementation.createDocuments(updates, {
-            parent: targetActor,
-            keepId: true,
-            pf1: { action: "importContainer", origin: sourceItem.uuid },
-          });
+            if (data.sourceContainer) {
+              if (typeof data.sourceContainer !== "string") return false;
+              const container = sourceActor.items.get(data.sourceContainer);
+              if (!container || container.type !== "container" || !isWorldItemOfActor(container, sourceActor)) return false;
+              source = container;
+              sourceAlt = false;
+            }
+            if (data.destContainer) {
+              if (typeof data.destContainer !== "string") return false;
+              const container = destActor.items.get(data.destContainer);
+              if (!container || container.type !== "container" || !isWorldItemOfActor(container, destActor)) return false;
+              dest = container;
+              destAlt = false;
+            }
 
-          if (created?.length) {
-            await sourceItem.delete();
-            return true;
-          }
-          return false;
-        });
+            if (source === dest && sourceAlt === destAlt) return false;
+
+            const sanitizedAmount = sanitizeTransferAmount(data.amount, source, sourceAlt, dest, destAlt);
+            if (!sanitizedAmount) return false;
+
+            const result = await pf1.applications.CurrencyTransfer.transfer(source, dest, sanitizedAmount, sourceAlt, destAlt, false);
+            return Boolean(result);
+          },
+        );
+      }
+      case "giveItem": {
+        if (!isPrimaryGM) return false;
+        if (typeof msg.uuid !== "string" || !msg.uuid) return false;
+        if (typeof msg.target !== "string" || !msg.target) return false;
+
+        const initialItem = await fromUuid(msg.uuid);
+        const initialTargetActor = await fromUuid(msg.target);
+        if (!initialItem || !isWorldActor(initialTargetActor)) return false;
+        const initialSourceActor = initialItem.parent ?? initialItem.actor ?? null;
+        if (!isWorldActor(initialSourceActor)) return false;
+
+        return await withOrderedLocks(
+          { actorKeys: [getActorLockKey(initialSourceActor), getActorLockKey(initialTargetActor)] },
+          async () => {
+            const sourceItem = await fromUuid(msg.uuid);
+            const targetActor = await fromUuid(msg.target);
+            if (!sourceItem || !isWorldActor(targetActor)) return false;
+
+            const sourceActor = sourceItem.parent ?? sourceItem.actor ?? null;
+            if (!isWorldActor(sourceActor) || !isWorldItemOfActor(sourceItem, sourceActor)) return false;
+            if (!supportsInventory(sourceActor) || !supportsInventory(targetActor)) return false;
+            if (sourceActor === targetActor || sourceActor.uuid === targetActor.uuid) return false;
+
+            if (!canControlActor(sender, sourceActor)) {
+              console.warn(`PF1 | Unauthorized giveItem rejected for user ${senderId} on ${sourceItem.uuid}`);
+              return false;
+            }
+            if (!canTargetActor(sender, targetActor)) {
+              console.warn(`PF1 | Forbidden giveItem target rejected for user ${senderId} on ${targetActor.uuid}`);
+              return false;
+            }
+
+            if (!sourceItem.isPhysical) return false;
+            const rawQty = sourceItem.system?.quantity;
+            if (rawQty !== undefined) {
+              if (typeof rawQty !== "number" || !Number.isFinite(rawQty) || !Number.isSafeInteger(rawQty) || rawQty <= 0) {
+                return false;
+              }
+            }
+
+            const updates = await pf1.utils.container.getImportData(sourceItem, targetActor.items);
+            if (!Array.isArray(updates) || updates.length === 0) return false;
+
+            const created = await Item.implementation.createDocuments(updates, {
+              parent: targetActor,
+              keepId: true,
+              pf1: { action: "importContainer", origin: sourceItem.uuid },
+            });
+
+            if (created?.length) {
+              await sourceItem.delete();
+              return true;
+            }
+            return false;
+          },
+        );
+      }
       case "refreshActorSheets":
         if (sender.hasPermission?.(CONST.USER_PERMISSIONS.SETTINGS_MODIFY)) {
           pf1.utils.refreshActors({ renderOnly: true });

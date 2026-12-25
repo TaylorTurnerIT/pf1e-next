@@ -5,6 +5,7 @@ import {
   contextMarker,
   copyLegacyDocumentFlags,
   hasCurrentMigrationMarker,
+  rewriteLegacyPf1AssetPath,
   setMigratedVersion,
   clearEmptyValues,
 } from "./migration-utils.mjs";
@@ -21,8 +22,9 @@ import * as commonMigration from "./common-migration.mjs";
 export async function migrate(actor, { commit = true, legacy, prune = false, marker = true, _dryRun = false } = {}) {
   if (commit) console.debug("PF1 | Migration | Starting |", actor.name, actor.uuid);
 
-  /** @type {Array<foundry.abstract.types.DatabaseUpdateOperation>} */
+  /** @type {Array<foundry.abstract.types.DatabaseUpdateOperation> | null} */
   const operations = await _migrateData(actor, { prune, legacy, marker });
+  if (!operations) return null;
 
   // TODO: Move to _migrateData()
   // Cross item updates
@@ -30,15 +32,29 @@ export async function migrate(actor, { commit = true, legacy, prune = false, mar
 
   // Merge resource updates into item updates
   if (resourceUpdates?.length) {
-    const _itemUpdates = operations.find((op) => op.operator === "update" && op.documentName === "Item");
+    let itemUpdateOp = operations.find(
+      (op) => op.action === "update" && op.documentName === "Item" && op.parent === actor,
+    );
+    if (!itemUpdateOp) {
+      itemUpdateOp = {
+        action: "update",
+        documentName: "Item",
+        updates: [],
+        parent: actor,
+        pack: actor.pack,
+        ...contextMarker(),
+      };
+      operations.push(itemUpdateOp);
+    }
+    itemUpdateOp.updates ??= [];
 
     for (const resUpdate of resourceUpdates) {
-      const op = _itemUpdates.find((e) => e._id === resUpdate._id);
-      if (op) {
-        foundry.utils.mergeObject(op, resUpdate);
+      const existing = itemUpdateOp.updates.find((e) => e._id === resUpdate._id);
+      if (existing) {
+        foundry.utils.mergeObject(existing, resUpdate);
       }
       else {
-        _itemUpdates.push(resUpdate);
+        itemUpdateOp.updates.push(resUpdate);
       }
     }
   }
@@ -110,6 +126,7 @@ async function _migrateData(actor, { prune = false, legacy = false, marker = tru
 
   _migrateSheetSelection(actorData, updateData);
   _migrateSensesFromToken(actorData, updateData);
+  _migrateActorAssetPaths(actorData, updateData);
 
   _migrateLanguages(actorData, updateData);
 
@@ -393,7 +410,8 @@ function _migrateSpellcastingProfiles(actor, actorData, itemOps) {
             break;
           case "feat": {
             const oldf = actor.itemTypes.feat.find((feat) => {
-              const f = feat.getFlag("pf1-next", "migratedFor");
+              const f = feat.getFlag?.(SYSTEM_ID, "migratedFor") ?? feat.getFlag?.(LEGACY_SYSTEM_ID, "migratedFor");
+              if (!f || typeof f !== "object") return false;
               if ((f.class || "") !== (profileData.class || "")) return false;
               return f.identifier === profileId;
             });
@@ -572,6 +590,28 @@ function _migrateSheetSelection(actorData, updateData) {
   if (!newName) return;
 
   foundry.utils.setProperty(updateData, "flags.core.sheetClass", `${SYSTEM_ID}.${newName}`);
+}
+
+/**
+ * Rewrite legacy `systems/pf1/` and `movedAssets` image paths on actors and prototype tokens.
+ *
+ * @param {object} actorData
+ * @param {object} updateData
+ */
+function _migrateActorAssetPaths(actorData, updateData) {
+  if (typeof actorData.img === "string" && actorData.img) {
+    const newImg = rewriteLegacyPf1AssetPath(actorData.img);
+    if (newImg !== actorData.img) {
+      updateData.img = newImg;
+    }
+  }
+  const tokenSrc = actorData.prototypeToken?.texture?.src;
+  if (typeof tokenSrc === "string" && tokenSrc) {
+    const newSrc = rewriteLegacyPf1AssetPath(tokenSrc);
+    if (newSrc !== tokenSrc) {
+      foundry.utils.setProperty(updateData, "prototypeToken.texture.src", newSrc);
+    }
+  }
 }
 
 /**
