@@ -525,6 +525,11 @@ export function runDesignIdiomChecks(rootDir = process.cwd()) {
   const hbsChatNextFiles = walkFiles(rootDir, "public/templates/chat", ".hbs").filter((rel) =>
     /-next[^/]*\.hbs$/.test(rel),
   );
+  const hbsAuthoringFiles = [
+    "public/templates/items/parts/item-effects.hbs",
+    "public/templates/items/parts/item-forge.hbs",
+    "public/templates/widgets/item-create.hbs",
+  ].filter((rel) => fs.existsSync(path.join(rootDir, rel)));
   const hbsSingleFiles = [
     "public/templates/apps/actor-rest.hbs",
     "public/templates/actors/npc-compact-next.hbs",
@@ -535,6 +540,7 @@ export function runDesignIdiomChecks(rootDir = process.cwd()) {
       ...hbsAltFiles,
       ...hbsActorNextParts,
       ...hbsChatNextFiles,
+      ...hbsAuthoringFiles,
       ...hbsSingleFiles,
     ]),
   ].sort((a, b) => a.localeCompare(b));
@@ -927,6 +933,7 @@ export function runDesignIdiomChecks(rootDir = process.cwd()) {
   // ---------------------------------------------------------------------------
   const appHandlerFiles = walkFiles(rootDir, "module/applications", ".mjs");
   const actorAppHandlerFiles = walkFiles(rootDir, "module/applications/actor", ".mjs");
+  const itemAppHandlerFiles = walkFiles(rootDir, "module/applications/item", ".mjs");
   const uxNextAppHandlerFiles = walkFiles(rootDir, "module/applications/ux-next", ".mjs");
   const readJoined = (files) => files.filter((rel) => fs.existsSync(path.join(rootDir, rel))).map((rel) => readFile(rel)).join("\n");
 
@@ -955,6 +962,8 @@ export function runDesignIdiomChecks(rootDir = process.cwd()) {
     "module/ux-next/public-privacy-serializer.ts",
   ]);
   const altSheetSurfaceText = readJoined([...actorAppHandlerFiles, ...uxNextAppHandlerFiles]);
+  const itemSheetSurfaceText = readJoined([...itemAppHandlerFiles, ...uxNextAppHandlerFiles]);
+  const itemCreateSurfaceText = readJoined(["module/applications/item/item-create.mjs"]);
   const uxNextToolSurfaceText = readJoined([
     ...uxNextAppHandlerFiles,
     ...appHandlerFiles,
@@ -969,6 +978,12 @@ export function runDesignIdiomChecks(rootDir = process.cwd()) {
     }
     if (rel.startsWith("public/templates/chat/")) {
       return chatNextSurfaceText;
+    }
+    if (rel === "public/templates/widgets/item-create.hbs") {
+      return itemCreateSurfaceText;
+    }
+    if (rel.startsWith("public/templates/items/")) {
+      return itemSheetSurfaceText;
     }
     if (
       rel.startsWith("public/templates/actors/alt/")
@@ -985,6 +1000,7 @@ export function runDesignIdiomChecks(rootDir = process.cwd()) {
       ...hbsAltFiles,
       ...hbsActorNextParts,
       ...hbsChatNextFiles,
+      ...hbsAuthoringFiles,
       ...(fs.existsSync(path.join(rootDir, "public/templates/actors/npc-compact-next.hbs"))
         ? ["public/templates/actors/npc-compact-next.hbs"]
         : []),
