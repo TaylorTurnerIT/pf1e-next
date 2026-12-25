@@ -105,34 +105,46 @@
 /* Combat Tracker Tactical Badges (FF, Delay, Ready, Hold, AoO Pips, NPC Spotlight) */
 :is(#combat, #combat-popout) .combat-tracker li.combatant {
   min-width: 0;
+  gap: var(--pf1n-space-1);
 }
 
 :is(#combat, #combat-popout) .combat-tracker li.combatant .token-name {
+  flex: 1 1 auto;
   min-width: 0;
 }
 
 :is(#combat, #combat-popout) .combat-tracker li.combatant .combatant-controls {
-  min-width: 0;
+  display: flex;
   flex-wrap: wrap;
-  gap: var(--pf1n-space-1);
+  align-items: center;
+  min-width: 0;
+  gap: 2px var(--pf1n-space-1);
 }
 
 :is(#combat, #combat-popout) .combat-tracker li.combatant .token-initiative {
-  flex: 0 0 auto;
-  min-width: 2.75rem;
+  flex: 0 0 3.25rem;
+  width: 3.25rem;
+  min-width: 3.25rem;
+  max-width: 3.25rem;
 }
 
 :is(#combat, #combat-popout) .combat-tracker li.combatant .token-initiative input.initiative-input {
+  width: 100%;
+  min-width: 0;
   max-width: 100%;
+  padding: 0 4px;
+  text-align: center;
   box-sizing: border-box;
 }
 
 .pf1-next-tracker-tactical {
   display: inline-flex;
+  flex: 1 0 100%;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--pf1n-space-1);
-  margin-left: var(--pf1n-space-1);
+  margin-left: 0;
+  margin-top: 2px;
   min-width: 0;
   max-width: 100%;
 }
@@ -142,13 +154,13 @@
   align-items: center;
   justify-content: center;
   gap: var(--pf1n-space-1);
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   width: auto;
   min-width: 0;
-  min-height: 1.5rem;
+  min-height: 1.35rem;
   height: auto;
   margin: 0;
-  padding: 0.125rem var(--pf1n-space-2);
+  padding: 0.125rem 0.4rem;
   border-radius: var(--pf1n-radius-xs);
   border: 1px solid var(--pf1n-border-control);
   background: var(--pf1n-box-content-bg);
@@ -156,7 +168,7 @@
   font-family: var(--pf1n-font-sans);
   font-size: var(--pf1n-fs-xs);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.15;
   white-space: nowrap;
   box-shadow: none;
   cursor: pointer;

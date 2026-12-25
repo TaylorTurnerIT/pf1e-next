@@ -405,34 +405,33 @@
   font-weight: 700;
 }
 
-/* Narrow container: primary Attack/Damage always sit ABOVE secondary grip/ammo controls (zero order: 3 inversion) */
+/* Narrow container: crisp 2-row layout (Name on Row 1, Attack/Damage + Controls on Row 2) */
 @container (max-width: 520px) {
   .pf1-next-strike-main {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
+    gap: var(--pf1n-space-1) var(--pf1n-space-2);
   }
 
   .pf1-next-strike-identity {
-    grid-column: 1 / 2;
-    grid-row: 1;
-  }
-
-  .pf1-next-strike-controls {
-    grid-column: 2 / 3;
+    grid-column: 1 / -1;
     grid-row: 1;
   }
 
   .pf1-next-strike-actions {
-    grid-column: 1 / -1;
+    grid-column: 1 / 2;
     grid-row: 2;
   }
 
-  /* Weapons with secondary grip or ammo controls place those cleanly BELOW primary Attack/Damage */
-  .pf1-next-strike-main:has(.pf1-next-grip-group, .pf1-next-ammo-btn) .pf1-next-strike-identity {
-    grid-column: 1 / -1;
-    grid-row: 1;
+  .pf1-next-strike-controls {
+    grid-column: 2 / 3;
+    grid-row: 2;
+    justify-content: flex-end;
   }
+}
 
+/* Very narrow container: place secondary grip/ammo controls cleanly below primary Attack/Damage */
+@container (max-width: 280px) {
   .pf1-next-strike-main:has(.pf1-next-grip-group, .pf1-next-ammo-btn) .pf1-next-strike-actions {
     grid-column: 1 / -1;
     grid-row: 2;

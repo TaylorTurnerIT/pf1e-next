@@ -365,6 +365,8 @@
   }
 
   .pf1alt.sheet.actor .sheet-header .pf1alt-portrait-frame {
+    width: 3.75rem;
+    height: 3.75rem;
     border: 2px solid var(--pf1n-anchor-border);
     background: var(--pf1n-anchor-bg-deep);
   }

@@ -177,9 +177,11 @@
     {{/if}}
   </div>
 
-  <div class="summary-classes">
-    {{#each classes.0.items}}
-      <img src="{{img}}" alt="{{name}}" class="summary-class-icon" data-tooltip-extended="item.{{id}}.level" />
-    {{/each}}
-  </div>
+  {{#if altSummaryClasses.length}}
+    <div class="summary-classes">
+      {{#each altSummaryClasses}}
+        <img src="{{img}}" alt="{{name}}" class="summary-class-icon" data-tooltip-extended="item.{{id}}.level" />
+      {{/each}}
+    </div>
+  {{/if}}
 </header>

@@ -647,6 +647,14 @@ export const AltSheetMixin = (BaseClass) =>
       }
 
       const altPortrait = formatActorMonogram(this.actor?.name, this.actor?.img);
+      const rawSummaryClasses = Array.isArray(context.classes?.[0]?.items) ? context.classes[0].items : [];
+      const isNpcActor = this.actor?.type === "npc" || Boolean(context.isNPC);
+      const altSummaryClasses = rawSummaryClasses.filter((cls) => {
+        if (!cls) return false;
+        const subType = String(cls.subType ?? cls.system?.subType ?? "").toLowerCase();
+        if (isNpcActor && subType === "racial") return false;
+        return !formatActorMonogram(cls.name, cls.img).isPlaceholderImg;
+      });
       const alignmentsMap = context.config?.alignments ?? globalThis.pf1?.config?.alignments ?? {};
       const rawAlignment = String(sys.details?.alignment ?? "").trim();
       const rawAlignmentLabel = rawAlignment && Object.prototype.hasOwnProperty.call(alignmentsMap, rawAlignment)
@@ -666,6 +674,7 @@ export const AltSheetMixin = (BaseClass) =>
 
       context.altSheet = altSheet;
       context.altPortrait = altPortrait;
+      context.altSummaryClasses = altSummaryClasses;
       context.altHeaderMetaItems = altHeaderMetaItems;
       context.altHeaderMetaText = altHeaderMetaItems.join(" · ");
       context.altAbilities = altAbilities;
