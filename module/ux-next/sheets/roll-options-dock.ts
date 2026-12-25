@@ -25,6 +25,15 @@ import type {
 import { evaluatePredicates, matchesRulesetScope } from "../../rules/formula";
 import type { EvaluatedRollOption } from "../../rules/elements/roll-option";
 import {
+  ALL_INQUISITOR_JUDGMENTS,
+  evaluateResourcePoolTransaction,
+  getBardicPerformanceActionCost,
+  getCanonicalStanceResourceTransaction,
+  getMaxSimultaneousJudgments,
+  normalizeResourcePoolTransaction,
+  type ResourcePoolTransaction,
+} from "../../combat-next/class-actions-engine";
+import {
   DEFAULT_ACTOR_PREPARATION_PIPELINE,
   type ActorItemInput,
   type DerivedActorTotals,
@@ -98,6 +107,8 @@ export interface RollOptionToggleView {
   readonly suppressedBy: string | null;
   readonly suboptions: readonly RollOptionSuboptionView[];
   readonly selectedSuboption: string | null;
+  readonly maxActiveSuboptions?: number;
+  readonly resourceTransaction?: ResourcePoolTransaction | null;
   readonly bridgedOptions: readonly string[];
 }
 
@@ -120,8 +131,11 @@ export interface BuildCharacterScopedTogglesOptions {
 export interface ApplyToggleUpdateOptions {
   readonly domain?: string;
   readonly suboption?: string | null;
+  readonly suboptions?: readonly string[];
   readonly rulesetVariant?: RulesetVariant;
   readonly extraPredicates?: ExtraRollPredicates;
+  /** Live remaining resource pool counts keyed by canonical `poolTag` (enforces `ResourcePoolTransaction`). */
+  readonly resourcePools?: Readonly<Record<string, number>>;
 }
 
 export interface ToggleUpdateResult {
@@ -132,6 +146,13 @@ export interface ToggleUpdateResult {
   readonly disabledConflicts: readonly string[];
   readonly preparedActor: PreparedActorState;
   readonly stage5: PipelineStage5Result;
+  readonly blocked?: boolean;
+  readonly blockedReason?: string | null;
+  readonly resourceDelta?: {
+    readonly poolTag: string;
+    readonly debited: number;
+    readonly remainingAfter: number;
+  } | null;
 }
 
 interface CanonicalToggleDescriptor {
@@ -418,6 +439,42 @@ const CANONICAL_OWNED_TOGGLES: readonly CanonicalToggleDescriptor[] = Object.fre
     rulesetScope: "always",
     matchKeys: ["inspire_courage", "bardic_performance_inspire_courage", "self:mode:inspire-courage"],
     featureTag: "inspire_courage",
+    mutuallyExclusiveWith: ["self:mode:inspire-competence", "self:mode:dirge-of-doom"],
+  },
+  {
+    option: "self:mode:inspire-competence",
+    label: "Inspire Competence",
+    group: "class-modes",
+    category: "class-mode",
+    domain: "all",
+    actionCost: "standard",
+    rulesetScope: "always",
+    matchKeys: ["inspire_competence", "bardic_performance_inspire_competence", "self:mode:inspire-competence"],
+    featureTag: "inspire_competence",
+    mutuallyExclusiveWith: ["self:mode:inspire-courage", "self:mode:dirge-of-doom"],
+  },
+  {
+    option: "self:mode:dirge-of-doom",
+    label: "Dirge of Doom",
+    group: "class-modes",
+    category: "class-mode",
+    domain: "all",
+    actionCost: "move",
+    rulesetScope: "always",
+    matchKeys: ["dirge_of_doom", "bardic_performance_dirge_of_doom", "self:mode:dirge-of-doom"],
+    featureTag: "dirge_of_doom",
+    mutuallyExclusiveWith: ["self:mode:inspire-courage", "self:mode:inspire-competence"],
+  },
+  {
+    option: "self:mode:spellstrike",
+    label: "Spellstrike",
+    group: "class-modes",
+    category: "melee-stance",
+    domain: "attack",
+    actionCost: "free",
+    rulesetScope: "always",
+    matchKeys: ["spellstrike", "class_feature:magus:spellstrike", "self:mode:spellstrike"],
+    featureTag: "spellstrike",
   },
   {
     option: "self:mode:inquisitor-bane",
@@ -1261,6 +1318,69 @@ export function buildCharacterScopedToggles(
     }));
   }
 
+  // 2C. Populate Alchemist Mutagen STR/DEX/CON picker when no custom rule supplied suboptions.
+  const mutagenCandidate = byOption.get("self:mode:mutagen");
+  if (mutagenCandidate && mutagenCandidate.suboptions.length === 0) {
+    const rawMutSub = typeof options.activeToggles?.["self:mode:mutagen"] === "string"
+      ? options.activeToggles["self:mode:mutagen"].trim().toLowerCase()
+      : "str";
+    const selectedMut = rawMutSub === "dex" || rawMutSub === "con" ? rawMutSub : "str";
+    mutagenCandidate.selectedSuboption = selectedMut;
+    mutagenCandidate.suboptions = [
+      { value: "str", label: "Strength (+4 Str, -2 Int, +2 NA)", selected: selectedMut === "str" },
+      { value: "dex", label: "Dexterity (+4 Dex, -2 Wis, +2 NA)", selected: selectedMut === "dex" },
+      { value: "con", label: "Constitution (+4 Con, -2 Cha, +2 NA)", selected: selectedMut === "con" },
+    ];
+  }
+
+  // 2D. Populate Inquisitor Judgment all-9 suboptions & level-scaled multi-select cap (1/2/3).
+  const inqLvl = Number(context.values.get("class:inquisitor:level") ?? 0) || 0;
+  const judgmentCandidate = byOption.get("self:mode:judgment");
+  if (judgmentCandidate && judgmentCandidate.suboptions.length === 0) {
+    const rawJudgSub = typeof options.activeToggles?.["self:mode:judgment"] === "string"
+      ? options.activeToggles["self:mode:judgment"].trim().toLowerCase()
+      : "destruction";
+    const selectedSet = new Set(rawJudgSub.split(",").map((s) => s.trim()).filter(Boolean));
+    if (selectedSet.size === 0) selectedSet.add("destruction");
+    const judgmentLabels: Record<string, string> = {
+      destruction: "Destruction (+Damage)",
+      healing: "Healing (Fast Healing)",
+      justice: "Justice (+Attack)",
+      piercing: "Piercing (+Concentration/SR)",
+      protection: "Protection (+AC)",
+      purity: "Purity (+Saves)",
+      resiliency: "Resiliency (DR)",
+      resistance: "Resistance (Energy)",
+      smiting: "Smiting (DR Bypass)",
+    };
+    judgmentCandidate.selectedSuboption = Array.from(selectedSet)[0] ?? "destruction";
+    judgmentCandidate.suboptions = ALL_INQUISITOR_JUDGMENTS.map((val) => ({
+      value: val,
+      label: judgmentLabels[val] ?? val,
+      selected: selectedSet.has(val),
+    }));
+  }
+
+  // 2E. Scale Bardic Performance start action cost by Bard level (Standard L1-6 / Move L7-12 / Swift L13+; CRB p. 36)
+  // and gate Dirge of Doom to Bard L8+.
+  const bardLvl = Number(context.values.get("class:bard:level") ?? 0) || 0;
+  if (bardLvl > 0) {
+    const perfAction = getBardicPerformanceActionCost(bardLvl);
+    for (const perfOpt of ["self:mode:inspire-courage", "self:mode:inspire-competence", "self:mode:dirge-of-doom"] as const) {
+      const cand = byOption.get(perfOpt);
+      if (!cand) continue;
+      if (perfOpt === "self:mode:dirge-of-doom" && bardLvl < 8) {
+        byOption.delete(perfOpt);
+        continue;
+      }
+      if (perfOpt === "self:mode:inspire-competence" && bardLvl < 3) {
+        byOption.delete(perfOpt);
+        continue;
+      }
+      cand.actionCost = perfAction;
+    }
+  }
+
   // 3. Under EitR 2021, grant universal Risky Strike & Defensive Stance ONLY to martial chassis
   //    with BAB >= 1 (never cluttering pure caster sheets like Wizard 12!).
   if (effectiveVariant === "eitr_2021" && bab >= 1 && isMartialChassisForEitr(stage1, ownedItems)) {
@@ -1329,6 +1449,11 @@ export function buildCharacterScopedToggles(
     const showInTopBar = candidate.isUniversal ? active : true;
     const surface: RollOptionDockSurface = showInTopBar ? "top-bar" : "situational-menu";
 
+    const resourceTransaction = getCanonicalStanceResourceTransaction(candidate.option);
+    const maxActiveSuboptions = candidate.option === "self:mode:judgment"
+      ? getMaxSimultaneousJudgments(inqLvl > 0 ? inqLvl : 1)
+      : undefined;
+
     views.push(
       Object.freeze({
         option: candidate.option,
@@ -1347,6 +1472,8 @@ export function buildCharacterScopedToggles(
         suppressedBy,
         suboptions: Object.freeze(candidate.suboptions),
         selectedSuboption: candidate.selectedSuboption,
+        ...(maxActiveSuboptions !== undefined ? { maxActiveSuboptions } : {}),
+        ...(resourceTransaction ? { resourceTransaction } : {}),
         bridgedOptions: Object.freeze(dedupeStrings(candidate.bridgedOptions)),
       }),
     );
@@ -1425,7 +1552,63 @@ export function applyToggleUpdate(
   const { stage1, stage2, stage3, stage4 } = actor;
   const effectiveVariant: RulesetVariant = options.rulesetVariant ?? stage1.rulesetVariant;
   const domain = options.domain ?? "all";
-  const suboption = enabled && options.suboption ? options.suboption : null;
+  const multiSubs = enabled && options.suboptions && options.suboptions.length > 0
+    ? options.suboptions.map((s) => String(s).trim()).filter(Boolean)
+    : (enabled && options.suboption
+        ? (options.suboption.includes(",")
+            ? options.suboption.split(",").map((s) => s.trim()).filter(Boolean)
+            : [options.suboption.trim()])
+        : []);
+  const suboption = multiSubs[0] ?? null;
+
+  // Enforce ResourcePoolTransaction when live resourcePools are supplied and enabling a resource-backed mode.
+  let resourceDelta: ToggleUpdateResult["resourceDelta"] = null;
+  if (enabled && options.resourcePools) {
+    const stage1Entry = stage1.rollOptions.find((e) => e.option === optionId);
+    const ruleEnv = stage1._envelopes.find((e) => e.rule.key === "RollOption" && (e.rule as RollOptionRule).option === optionId);
+    const ruleRc = ruleEnv ? (ruleEnv.rule as RollOptionRule).resourceCost : null;
+    const tx = stage1Entry?.resourceTransaction
+      ?? (ruleRc ? normalizeResourcePoolTransaction(ruleRc) : getCanonicalStanceResourceTransaction(optionId));
+    if (tx) {
+      const aliasTags = [tx.poolTag];
+      if (tx.poolTag === "rage-rounds") aliasTags.push("rage");
+      else if (tx.poolTag === "rage") aliasTags.push("rage-rounds");
+      else if (tx.poolTag === "bloodrage-rounds") aliasTags.push("bloodrage");
+      else if (tx.poolTag === "bloodrage") aliasTags.push("bloodrage-rounds");
+      const matchedTag = aliasTags.find((tag) => options.resourcePools![tag] !== undefined);
+      if (matchedTag !== undefined) {
+        const res = evaluateResourcePoolTransaction({
+          transaction: tx,
+          phase: "activate",
+          available: options.resourcePools[matchedTag]!,
+        });
+        if (res.blocked) {
+          const noopStage5 = DEFAULT_ACTOR_PREPARATION_PIPELINE.evaluateRollContext(
+            stage4,
+            domain,
+            options.extraPredicates,
+          );
+          return Object.freeze({
+            option: optionId,
+            enabled: false,
+            selectedSuboption: null,
+            activeOptions: stage4.rollContext.options,
+            disabledConflicts: Object.freeze([]),
+            preparedActor: Object.freeze({ stage1, stage2, stage3, stage4 }),
+            stage5: noopStage5,
+            blocked: true,
+            blockedReason: res.message,
+            resourceDelta: null,
+          });
+        }
+        resourceDelta = Object.freeze({
+          poolTag: matchedTag,
+          debited: res.debited,
+          remainingAfter: res.nextRemaining,
+        });
+      }
+    }
+  }
 
   const baseline = getOrCaptureStage4Baseline(stage3, stage4);
   const nextOptions = new Set<string>(stage4.rollContext.options);
@@ -1468,8 +1651,8 @@ export function applyToggleUpdate(
 
     clearOptionAndSuboptions(optionId);
     nextOptions.add(optionId);
-    if (suboption) {
-      nextOptions.add(`${optionId}:${suboption}`);
+    for (const sub of multiSubs) {
+      nextOptions.add(`${optionId}:${sub}`);
     }
     for (let i = 0; i < bridgedKeys.length; i += 1) {
       nextOptions.add(bridgedKeys[i]!);
@@ -1615,6 +1798,9 @@ export function applyToggleUpdate(
     disabledConflicts: Object.freeze(disabledConflicts),
     preparedActor: updatedPreparedActor,
     stage5,
+    blocked: false,
+    blockedReason: null,
+    resourceDelta,
   });
 }
 

@@ -13,6 +13,8 @@
  * - Spent prepared spell -> charged Pearl of Power / Runestone of Power 1-click confirm Recall.
  */
 
+import { evaluateMagusSpellRecall } from "../../combat-next/class-actions-engine";
+
 export interface StanceToggleDescriptor {
   readonly id: string;
   readonly label: string;
@@ -130,6 +132,8 @@ export function evaluateConditionLegalityGates(input: {
   readonly isCrossbow?: boolean;
   readonly isTwoHanded?: boolean;
   readonly requestedStances?: readonly string[];
+  readonly fatigueImmune?: boolean;
+  readonly exhaustionImmune?: boolean;
 }): ConditionLegalityResult {
   const st = input.statuses instanceof Set ? input.statuses : new Set(input.statuses);
   const blocks: { code: string; reason: string; overridable: true }[] = [];
@@ -148,12 +152,16 @@ export function evaluateConditionLegalityGates(input: {
       overridable: true,
     });
   }
-  if (st.has("fatigued") || st.has("exhausted")) {
+  const blockedByExhaustion = st.has("exhausted") && !input.exhaustionImmune;
+  const blockedByFatigue = st.has("fatigued") && !input.fatigueImmune;
+  if (blockedByExhaustion || blockedByFatigue) {
     const req = new Set(input.requestedStances ?? []);
-    if (req.has("self:mode:rage")) {
+    if (req.has("self:mode:rage") || req.has("self:mode:bloodrage")) {
       blocks.push({
         code: "fatigued-rage",
-        reason: "Fatigued or exhausted characters cannot enter Rage (CRB p. 32).",
+        reason: blockedByExhaustion
+          ? "Exhausted characters cannot enter Rage or Bloodrage without exhaustion immunity (CRB p. 32)."
+          : "Fatigued characters cannot enter Rage or Bloodrage without fatigue immunity (CRB p. 32).",
         overridable: true,
       });
     }
@@ -293,11 +301,15 @@ export function evaluateZeroAmmoContinuity(input: {
 }
 
 export interface SpellRecallMatch {
+  readonly sourceType: "item" | "pool";
   readonly itemId: string;
   readonly itemName: string;
-  readonly kind: "pearl-of-power" | "runestone-of-power";
+  readonly kind: "pearl-of-power" | "runestone-of-power" | "magus-spell-recall" | "magus-improved-spell-recall";
   readonly spellLevel: number;
   readonly chargesRemaining: number;
+  readonly poolCost: number;
+  readonly actionCost: "standard" | "swift";
+  readonly allowUnpreparedSpellbook?: boolean;
 }
 
 export interface PreparedAttackSubmissionPlan {
@@ -346,6 +358,8 @@ export function prepareAttackSubmissionPlan(input: {
   readonly springAttack?: boolean;
   readonly rulesetVariant?: "paizo_1pp" | "eitr_2021";
   readonly hasSavageCharge?: boolean;
+  readonly fatigueImmune?: boolean;
+  readonly exhaustionImmune?: boolean;
 }): PreparedAttackSubmissionPlan {
   const { isBow, isCrossbow } = classifyBowOrCrossbow(input.weapon);
   const chargeActive = Boolean(input.charge || input.activeStances.includes("self:mode:charge"));
@@ -379,6 +393,8 @@ export function prepareAttackSubmissionPlan(input: {
     isCrossbow,
     isTwoHanded: input.weapon.weaponGrip === "2h",
     requestedStances: requestedStancesForGates,
+    fatigueImmune: input.fatigueImmune,
+    exhaustionImmune: input.exhaustionImmune,
   });
   const actionModeTag: "action:standard-attack" | "action:full-attack" | "action:charge" = chargeActive
     ? "action:charge"
@@ -430,13 +446,65 @@ export function findMatchingSpellRecallItem(input: {
       || new RegExp(`\\(${input.spellLevel}\\)`).test(lower);
     if (matchesLevel) {
       return {
+        sourceType: "item",
         itemId: item.id,
         itemName: item.name,
         kind: isPearl ? "pearl-of-power" : "runestone-of-power",
         spellLevel: input.spellLevel,
         chargesRemaining: item.charges,
+        poolCost: 1,
+        actionCost: "standard",
       };
     }
   }
   return null;
+}
+
+/**
+ * Generalized `SpellPoolRecall` matcher supporting BOTH item-backed recall (Pearl/Runestone of Power)
+ * and pool-backed recall (Magus Spell Recall L4+ / Improved Spell Recall L11+ via Arcane Pool).
+ */
+export function findMatchingSpellRecallSource(input: {
+  readonly spellLevel: number;
+  readonly preparedValue: number;
+  readonly preparedMax: number;
+  readonly preparationMode?: "prepared" | "spontaneous" | "auto";
+  readonly ownedItems: readonly { readonly id: string; readonly name: string; readonly charges: number }[];
+  readonly magusLevel?: number;
+  readonly arcanePoolItemId?: string | null;
+  readonly arcanePoolItemName?: string;
+  readonly arcanePoolRemaining?: number;
+  readonly spellWasPreparedToday?: boolean;
+}): SpellRecallMatch | null {
+  // Prefer swift-action Magus Spell Recall when available on a Magus spell
+  if ((input.magusLevel ?? 0) >= 4 && (input.arcanePoolRemaining ?? 0) > 0 && input.preparedValue <= 0) {
+    const wasPrepared = input.spellWasPreparedToday ?? (input.preparedMax > 0);
+    const evalRes = evaluateMagusSpellRecall({
+      magusLevel: input.magusLevel ?? 0,
+      spellLevel: input.spellLevel,
+      arcanePoolRemaining: input.arcanePoolRemaining ?? 0,
+      spellWasPreparedToday: wasPrepared,
+    });
+    if (evalRes.allowed) {
+      return {
+        sourceType: "pool",
+        itemId: input.arcanePoolItemId ?? "arcane-pool",
+        itemName: input.arcanePoolItemName ?? (evalRes.usedImprovedRecall ? "Improved Spell Recall (Arcane Pool)" : "Spell Recall (Arcane Pool)"),
+        kind: evalRes.usedImprovedRecall ? "magus-improved-spell-recall" : "magus-spell-recall",
+        spellLevel: input.spellLevel,
+        chargesRemaining: input.arcanePoolRemaining ?? 0,
+        poolCost: evalRes.poolCost,
+        actionCost: "swift",
+        allowUnpreparedSpellbook: evalRes.usedImprovedRecall,
+      };
+    }
+  }
+
+  return findMatchingSpellRecallItem({
+    spellLevel: input.spellLevel,
+    preparedValue: input.preparedValue,
+    preparedMax: input.preparedMax,
+    preparationMode: input.preparationMode,
+    ownedItems: input.ownedItems,
+  });
 }

@@ -25,6 +25,7 @@ import {
   evaluateTokensOnSceneForGeometry,
 } from "../../combat-next/aoe-geometry.ts";
 import { evaluateActionConditionRestrictions } from "../../combat-next/conditions-next.ts";
+import { evaluateAbilityStateExclusivity } from "../../rules/ability-type-amf.ts";
 import {
   buildSpellChatCardViewModel,
   evaluatePsychicEmotionRestriction,
@@ -1789,6 +1790,39 @@ function actorHasStatusOrBuff(actor, statusNames, buffRe) {
  * @param profile
  */
 export function validateSpellCastResources(actor, spell, profile) {
+  // 0. Rage / Bloodrage Spellcasting Lockout (CRB p. 32; ACG p. 17 Bloodrager L4+ bloodrager-spell carve-out; Moment of Clarity carve-out)
+  const activeStancesRaw = actor?.getFlag?.("pf1-next", "activeStances")
+    ?? actor?.flags?.["pf1-next"]?.activeStances
+    ?? [];
+  const activeStanceSet = new Set(Array.isArray(activeStancesRaw) ? activeStancesRaw : []);
+  const rageActive = activeStanceSet.has("self:mode:rage") || activeStanceSet.has("self:mode:bloodrage");
+  if (rageActive) {
+    const itemsArr = Array.from(actor?.items ?? []);
+    const hasMomentOfClarity = activeStanceSet.has("self:mode:moment-of-clarity")
+      || itemsArr.some((i) => !i?.system?.disabled && /\bmoment\s+of\s+clarity\b/i.test(String(i?.name ?? "")) && Boolean(i?.system?.active));
+    const isBloodraging = activeStanceSet.has("self:mode:bloodrage");
+    const bloodragerClass = itemsArr.find(
+      (i) => i?.type === "class" && (/bloodrager/i.test(String(i?.name ?? "")) || String(i?.system?.tag ?? "").toLowerCase() === "bloodrager"),
+    );
+    const bloodragerLvl = Number(bloodragerClass?.system?.level ?? 0) || 0;
+    const spellBookName = String(profile?.spellbook?.name ?? profile?.spellbook?.class ?? spell?.system?.spellbook ?? "").toLowerCase();
+    const isBloodragerSpell = isBloodraging && bloodragerLvl >= 4 && (
+      spellBookName.includes("bloodrager")
+      || Boolean(spell?.system?.learnedAt?.class?.bloodrager)
+      || (Array.isArray(spell?.system?.learnedAt?.class) && spell.system.learnedAt.class.some((e) => Array.isArray(e) && /bloodrager/i.test(String(e[0] ?? ""))))
+    );
+    const stateCheck = evaluateAbilityStateExclusivity({
+      rage: true,
+      rageAllowsSpellcastingAndSkills: hasMomentOfClarity || isBloodragerSpell,
+    });
+    if (!stateCheck.canCastSpells) {
+      return {
+        ok: false,
+        reason: `Cannot cast "${profile?.spellName ?? spell?.name ?? "spell"}" while in ${isBloodraging ? "Bloodrage" : "Rage"} (CRB p. 32).`,
+      };
+    }
+  }
+
   // 0a. L4.1 Ambiguous unmarked `_hd`/`sl` profile guard (must classify explicitly)
   if (profile?.classification?.requiresExplicitClassification) {
     return {

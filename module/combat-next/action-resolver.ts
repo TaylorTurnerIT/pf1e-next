@@ -41,11 +41,22 @@ import {
   type TargetDefenseProfile,
 } from "../engine/resistance-dr";
 import type {
+  ActionTriggerRule,
   PredicateStatement,
   RollContext,
   SaveKey,
   ShadowedModifierDiagnostic,
+  SizeKey,
 } from "../engine/types";
+import {
+  evaluateActionTriggers,
+  type EvaluatedActionTrigger,
+  type TriggerWeaponInfo,
+} from "../rules/elements/action-trigger";
+import {
+  evaluateOpportuneParryAndRiposte,
+  type OpportuneParryResult,
+} from "./class-actions-engine";
 import {
   applyPoolUpdatesToDefense,
   createDefaultRng,
@@ -122,6 +133,31 @@ export interface ActionTacticalToggles {
   readonly pointBlankShot?: boolean;
 }
 
+export interface DefenderParryReactionInput {
+  readonly weapon: {
+    readonly isMelee: boolean;
+    readonly handedness: "light" | "1h" | "2h" | "natural";
+    readonly damageTypes: readonly string[];
+    readonly name?: string;
+    readonly baseTypes?: readonly string[];
+  };
+  readonly weaponEquivalenceFeats?: readonly string[];
+  readonly panacheRemaining: number;
+  readonly aoosRemaining: number;
+  readonly attackerSize: SizeKey;
+  readonly defenderSize: SizeKey;
+  readonly parryAttackBonus: number;
+  readonly parryD20Roll?: number;
+  readonly targetWithinMeleeReach?: boolean;
+  readonly immediateActionAvailable?: boolean;
+}
+
+export interface DefenderActionTriggerInput {
+  readonly rules: readonly ActionTriggerRule[];
+  readonly weapon?: TriggerWeaponInfo;
+  readonly resourcePools?: Readonly<Record<string, number>>;
+}
+
 export interface AttackSlotSpec {
   readonly label?: string;
   /** Iterative step penalty (e.g. `0`, `-5`, `-10`, `-15`). */
@@ -145,6 +181,7 @@ export interface AttackSlotSpec {
   readonly selfBacklashFormula?: string;
   readonly ignoresArmorAndShieldAC?: boolean;
   readonly cannotHarmConstructsOrUndead?: boolean;
+  readonly ignoresDR?: boolean;
   readonly extraDamageMultipliers?: readonly number[];
   /** Optional per-shot ammunition bypass & enhancement overrides (e.g. depleting enhanced/special ammo mid-volley). */
   readonly isActualAdamantine?: boolean;
@@ -340,6 +377,10 @@ export interface ActionAttackInput {
   readonly isAreaEffect?: boolean;
   readonly ignoresDR?: boolean;
   readonly ignoresHardness?: boolean;
+  /** Optional Swashbuckler Opportune Parry & Riposte defender reaction evaluated on incoming melee attacks. */
+  readonly defenderParryReaction?: DefenderParryReactionInput | null;
+  /** Optional generic ActionTrigger reaction rules evaluated on `on-attack-roll` (Wave 12 CombatReactionTrigger). */
+  readonly defenderActionTriggers?: DefenderActionTriggerInput | null;
   /** True Seeing / Seeking bow bypasses concealment miss chance. */
   readonly ignoresConcealment?: boolean;
   /** Shadow Strike / True Seeing allows Sneak Attack through concealment. */
@@ -446,6 +487,10 @@ export interface AttackStepResult {
   readonly misfire?: FirearmMisfireResult | null;
   /** Splash weapon adjacent splash or 1d8 miss-scatter outcome (CRB pp. 202-203, APG p. 27). */
   readonly splashOutcome?: SplashOutcomeResult | null;
+  /** Swashbuckler Opportune Parry & Riposte outcome when a defender reaction is evaluated on this melee attack. */
+  readonly parryReaction?: OpportuneParryResult | null;
+  /** Generic ActionTrigger reactions fired on `on-attack-roll` for this attack. */
+  readonly firedReactions?: readonly EvaluatedActionTrigger[];
   readonly triggeredConditions: readonly ActionConditionSpec[];
 }
 
@@ -1384,6 +1429,14 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
 
     const slotPrimaryEnh = slot.enhancementBonus ?? input.enhancementBonus;
     const slotPrimaryTraits = slot.drBypassTraits ?? slot.traits ?? input.traits;
+    const slotIgnoresDR = Boolean(
+      slot.ignoresDR
+      ?? input.ignoresDR
+      ?? (slotPrimaryTraits ?? []).some((t) => {
+        const norm = String(t).trim().toLowerCase();
+        return norm === "bypass-all-dr" || norm === "all-dr";
+      }),
+    );
     const slotPrimaryAdamantine = slot.isActualAdamantine ?? input.isActualAdamantine;
     const slotPrimaryMagical = slot.isMagical ?? input.isMagical;
     const slotPrimaryInstances = applyDamageDelta(slotRawDamageInstances, slot.damageBonusDelta);
@@ -1861,6 +1914,62 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
       continue;
     }
 
+    // 1B. CombatReactionTrigger: Swashbuckler Opportune Parry & Riposte + generic ActionTrigger reactions
+    const firedReactions: EvaluatedActionTrigger[] = input.defenderActionTriggers
+      ? evaluateActionTriggers(
+        input.defenderActionTriggers.rules,
+        "on-attack-roll",
+        rollContext,
+        {
+          weapon: input.defenderActionTriggers.weapon,
+          resourcePools: input.defenderActionTriggers.resourcePools,
+        },
+      )
+      : [];
+    let parryReaction: OpportuneParryResult | null = null;
+    if (input.attackKind === "melee" && input.defenderParryReaction && i === 0) {
+      const parryD20 = input.defenderParryReaction.parryD20Roll ?? rng.rollDie(20, `${label}:parry`);
+      parryReaction = evaluateOpportuneParryAndRiposte({
+        ...input.defenderParryReaction,
+        parryD20Roll: parryD20,
+        incomingAttackTotal: totalAttack,
+      });
+      if (parryReaction.attackNegated) {
+        missCount += 1;
+        attacks.push({
+          index: i,
+          label,
+          isManyshot,
+          arrowCount: isManyshot ? 2 : 1,
+          naturalRoll,
+          isNaturalOne: false,
+          isNaturalTwenty,
+          attackBonus,
+          iterativePenalty,
+          totalAttack,
+          defenseKind: resolvedDef.effectiveKind,
+          targetDefenseValue,
+          margin,
+          hitStatus: "miss",
+          concealment: null,
+          mirrorImage: null,
+          critConfirm: null,
+          fortification: null,
+          damage: null,
+          manyshotSecondaryDamage: null,
+          finalHpDamage: 0,
+          rawRolledDamage: 0,
+          untargetedCritDamage: null,
+          parryReaction,
+          ...(firedReactions.length > 0 ? { firedReactions } : {}),
+          ...brilliantEnergyMeta,
+          ...rollBacklashIfActive(label, false, replayRec, recEntry),
+          triggeredConditions: [],
+        });
+        continue;
+      }
+    }
+
     // 2. AC / Touch / FF / CMD Comparison (Natural 20 Auto-Hits)
     const hitsDefense = isNaturalTwenty || totalAttack >= targetDefenseValue;
 
@@ -2262,6 +2371,8 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         rawRolledDamage: 0,
         untargetedCritDamage: null,
         ...(splashHit ? { splashOutcome: splashHit } : {}),
+        ...(parryReaction ? { parryReaction } : {}),
+        ...(firedReactions.length > 0 ? { firedReactions } : {}),
         ...brilliantEnergyMeta,
         ...rollBacklashIfActive(label, true, replayRec, recEntry),
         triggeredConditions: stepConditions,
@@ -2292,6 +2403,8 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         rawRolledDamage: 0,
         untargetedCritDamage: null,
         ...(splashHit ? { splashOutcome: splashHit } : {}),
+        ...(parryReaction ? { parryReaction } : {}),
+        ...(firedReactions.length > 0 ? { firedReactions } : {}),
         ...brilliantEnergyMeta,
         ...rollBacklashIfActive(label, true, replayRec, recEntry),
         triggeredConditions: stepConditions,
@@ -2315,7 +2428,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         isWeaponAttack,
         isAreaEffect: input.isAreaEffect,
         isRanged,
-        ignoresDR: input.ignoresDR,
+        ignoresDR: slotIgnoresDR,
         ignoresHardness: input.ignoresHardness,
         suppressPrecision,
         precisionSuppressionReason,
@@ -2357,7 +2470,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           isWeaponAttack,
           isAreaEffect: input.isAreaEffect,
           isRanged,
-          ignoresDR: input.ignoresDR,
+          ignoresDR: slotIgnoresDR,
           ignoresHardness: input.ignoresHardness,
           suppressPrecision: true,
           damageModifiers: combinedDamageModifiers.filter((m) => !m.isPrecision),
@@ -2410,6 +2523,8 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         rawRolledDamage: stepRaw,
         untargetedCritDamage: null,
         ...(splashHit ? { splashOutcome: splashHit } : {}),
+        ...(parryReaction ? { parryReaction } : {}),
+        ...(firedReactions.length > 0 ? { firedReactions } : {}),
         ...brilliantEnergyMeta,
         ...rollBacklashIfActive(label, true, replayRec, recEntry),
         triggeredConditions: stepConditions,

@@ -29,6 +29,11 @@ import {
   extractActorLifeState,
   isActorDeadOrDestroyed,
 } from "./hp-state-machine.ts";
+import { evaluateTurnStartUmrTicks } from "./universal-monster-rules.ts";
+import {
+  evaluateTurnStartModeTicks,
+  getCanonicalStanceResourceTransaction,
+} from "./class-actions-engine.ts";
 import { getActorLockKey, withActorLock } from "../ux-next/actor-lock.ts";
 
 const defaultGame = () => (typeof game === "undefined" ? undefined : game);
@@ -1249,29 +1254,153 @@ export async function processActorCombatTurnStart(actor, {
     });
   }
 
-  // Post ONE compact quiet turn-tick card only when there is an actionable turn-start event
+  // 8B. Wave 6+7 Universal Monster Rule turn-start ticks (Breath Weapon recharge decay, Swarm distraction, Afflictions)
+  const umrFlag = actor.flags?.["pf1-next"]?.umrTurnTicks;
+  if (umrFlag && typeof umrFlag === "object") {
+    const normalizedUmrInput = {
+      ...umrFlag,
+      ...(umrFlag.breathWeapon
+        ? { breathWeapon: { kind: "breath-weapon", ...umrFlag.breathWeapon } }
+        : {}),
+    };
+    const umrTickRes = evaluateTurnStartUmrTicks(normalizedUmrInput);
+    if (umrTickRes.breathWeapon) {
+      events.push({ kind: "umr-breath-weapon-tick", actorId: actor.id, result: umrTickRes.breathWeapon });
+      if (umrTickRes.breathWeapon.ready || umrTickRes.breathWeapon.rechargeRoundsAfterTick === 0) {
+        lines.push(`Breath Weapon is recharged and ready (DC ${umrTickRes.breathWeapon.reflexDc}).`);
+      }
+      else if (umrTickRes.breathWeapon.rechargeRoundsAfterTick > 0) {
+        lines.push(`Breath Weapon recharging (${umrTickRes.breathWeapon.rechargeRoundsAfterTick} round(s) remaining).`);
+      }
+    }
+    if (umrTickRes.swarmAttack) {
+      events.push({ kind: "umr-swarm-tick", actorId: actor.id, result: umrTickRes.swarmAttack });
+      lines.push(`Swarm automatic damage (${umrTickRes.swarmAttack.damageFormula}; Distraction DC ${umrTickRes.swarmAttack.distractionDc}).`);
+    }
+    for (const affRes of umrTickRes.afflictions) {
+      events.push({ kind: "umr-affliction-tick", actorId: actor.id, result: affRes });
+      if (affRes.cured) {
+        lines.push(`Affliction cured (${escapeTickHtml(affRes.afflictionName ?? "affliction")}).`);
+      }
+      else if (affRes.active) {
+        lines.push(`Affliction tick: ${escapeTickHtml(affRes.afflictionName ?? "affliction")} (DC ${affRes.saveDc ?? "—"}).`);
+      }
+    }
+  }
+
+  // 8C. Wave 12 Per-round Resource-Backed Stance Maintenance Tick (Rage, Bloodrage, Bardic Performance, Bane)
+  const activeStancesRaw = actor.flags?.["pf1-next"]?.activeStances;
+  if (Array.isArray(activeStancesRaw) && activeStancesRaw.length > 0) {
+    const poolItemsByTag = new Map();
+    const poolBalances = {};
+    const itemsArr = Array.from(actor.items ?? []);
+    for (const opt of activeStancesRaw) {
+      const tx = getCanonicalStanceResourceTransaction(opt);
+      if (!tx || tx.tickOnTurnStart <= 0) continue;
+      if (poolItemsByTag.has(tx.poolTag)) continue;
+      const matched = itemsArr.find((i) => {
+        if (!i || i.type === "spell" || i.type === "weapon" || i.system?.disabled) return false;
+        const maxVal = Number(i.system?.uses?.max ?? 0);
+        if (!Number.isFinite(maxVal) || maxVal <= 0) return false;
+        const tag = String(i.system?.tag ?? "").trim().toLowerCase().replaceAll("_", "-");
+        const nm = String(i.name ?? "").trim().toLowerCase();
+        return tag === tx.poolTag || nm.includes(tx.poolTag.replaceAll("-", " "));
+      });
+      if (matched) {
+        poolItemsByTag.set(tx.poolTag, matched);
+        poolBalances[tx.poolTag] = Number(matched.system?.uses?.value ?? 0);
+      }
+    }
+    if (poolItemsByTag.size > 0) {
+      const modeTick = evaluateTurnStartModeTicks({
+        activeModes: activeStancesRaw,
+        pools: poolBalances,
+      });
+      const itemUpdates = [];
+      for (const entry of modeTick.entries) {
+        const poolDoc = poolItemsByTag.get(entry.poolTag);
+        if (poolDoc && entry.debited > 0) {
+          itemUpdates.push({ _id: poolDoc.id, "system.uses.value": entry.remainingAfter });
+        }
+        events.push({
+          kind: entry.expired ? "stance-resource-expired" : "stance-resource-tick",
+          actorId: actor.id,
+          option: entry.option,
+          poolTag: entry.poolTag,
+          debited: entry.debited,
+          remainingAfter: entry.remainingAfter,
+        });
+        lines.push(
+          entry.expired
+            ? `${escapeTickHtml(entry.poolTag)} depleted (0 remaining) — stance ended.`
+            : `${escapeTickHtml(entry.poolTag)}: -${entry.debited} round (${entry.remainingAfter} remaining).`,
+        );
+      }
+      if (itemUpdates.length > 0 && typeof actor.updateEmbeddedDocuments === "function") {
+        try {
+          await actor.updateEmbeddedDocuments("Item", itemUpdates);
+        }
+        catch {
+          // Non-fatal
+        }
+      }
+      if (modeTick.expiredModes.length > 0 && typeof actor.update === "function") {
+        const expiredSet = new Set(modeTick.expiredModes);
+        const remainingStances = activeStancesRaw.filter((s) => !expiredSet.has(s));
+        try {
+          await actor.update({ "flags.pf1-next.activeStances": remainingStances });
+        }
+        catch {
+          // Non-fatal
+        }
+      }
+      // Increment active Rage round counter when Rage / Bloodrage continued cleanly
+      const rageContinued = modeTick.entries.some(
+        (e) => e.continued && (e.option === "self:mode:rage" || e.option === "self:mode:bloodrage"),
+      );
+      if (rageContinued && typeof actor.update === "function") {
+        const prevRounds = Math.max(1, Number(actor.flags?.["pf1-next"]?.rageRoundsActive ?? 1) || 1);
+        try {
+          await actor.update({ "flags.pf1-next.rageRoundsActive": prevRounds + 1 });
+        }
+        catch {
+          // Non-fatal
+        }
+      }
+    }
+  }
+
+  // Post ONE compact quiet turn-tick card only when there is an actionable turn-start event.
+  // Wave 16 #9 Privacy Hardening: gate on `!actor.hasPlayerOwner || isHidden` (NOT just `actor.type === "npc"`),
+  // and FAIL CLOSED when a private actor has zero GM whisper recipients (never leak villain ticks publicly!).
   if (lines.length > 0 && ChatMessageClass && typeof ChatMessageClass.create === "function") {
-    const isNpc = String(actor.type ?? "").toLowerCase() === "npc";
-    const gmIds = isNpc && typeof ChatMessageClass.getWhisperRecipients === "function"
+    const isHiddenToken = Boolean(actorToken?.document?.hidden ?? actorToken?.hidden ?? false);
+    const hasPlayerOwner = actor.hasPlayerOwner === undefined
+      ? String(actor.type ?? "").toLowerCase() !== "npc"
+      : Boolean(actor.hasPlayerOwner);
+    const isPrivate = !hasPlayerOwner || isHiddenToken;
+    const gmIds = isPrivate && typeof ChatMessageClass.getWhisperRecipients === "function"
       ? ChatMessageClass.getWhisperRecipients("GM").map((u) => (typeof u === "string" ? u : u?.id)).filter(Boolean)
       : [];
-    const content = [
-      `<div class="pf1-next-card pf1-next-turn-tick">`,
-      `<header class="card-header"><div class="spell-heading"><h3 class="spell-name">${escapeTickHtml(actor.name ?? "Combatant")} — Turn Start</h3></div></header>`,
-      `<ul class="detail-lines">${lines.map((l) => `<li>${l}</li>`).join("")}</ul>`,
-      actionsHtml.length > 0 ? `<div class="card-actions">${actionsHtml.join("")}</div>` : "",
-      "</div>",
-    ].join("");
-    try {
-      await ChatMessageClass.create({
-        content,
-        sound: null,
-        ...(gmIds.length > 0 ? { whisper: gmIds } : {}),
-        flags: { "pf1-next": { type: "turn-tick", actorUuid } },
-      });
-    }
-    catch {
-      // Non-fatal
+    if (!isPrivate || gmIds.length > 0) {
+      const content = [
+        `<div class="pf1-next-card pf1-next-turn-tick">`,
+        `<header class="card-header"><div class="spell-heading"><h3 class="spell-name">${escapeTickHtml(actor.name ?? "Combatant")} — Turn Start</h3></div></header>`,
+        `<ul class="detail-lines">${lines.map((l) => `<li>${l}</li>`).join("")}</ul>`,
+        actionsHtml.length > 0 ? `<div class="card-actions">${actionsHtml.join("")}</div>` : "",
+        "</div>",
+      ].join("");
+      try {
+        await ChatMessageClass.create({
+          content,
+          sound: null,
+          ...(isPrivate ? { whisper: gmIds } : {}),
+          flags: { "pf1-next": { type: "turn-tick", actorUuid } },
+        });
+      }
+      catch {
+        // Non-fatal
+      }
     }
   }
 

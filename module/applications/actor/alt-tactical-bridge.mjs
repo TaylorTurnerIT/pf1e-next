@@ -47,6 +47,19 @@ import {
   evaluateRageEntryLegality,
 } from "../../ux-next/sheets/roll-options-dock.ts";
 import {
+  ALL_INQUISITOR_JUDGMENTS,
+  ARCANE_POOL_WEAPON_PROPERTIES,
+  evaluateAlchemistMutagen,
+  evaluateBardicPerformance,
+  evaluateFighterWeaponTraining,
+  evaluateInquisitorJudgments,
+  evaluateResourcePoolTransaction,
+  evaluateSmiteEvil,
+  evaluateWeaponEnhancementBudget,
+  getCanonicalStanceResourceTransaction,
+  resolveRageProfile,
+} from "../../combat-next/class-actions-engine.ts";
+import {
   buildTargetCombatProfileFromToken,
   extractActorDefenses,
   hasWeaponProperty,
@@ -124,7 +137,51 @@ const MUTUALLY_EXCLUSIVE_STANCES = Object.freeze({
   "self:mode:twf": ["self:mode:flurry-of-blows"],
   "self:mode:two-weapon-fighting": ["self:mode:flurry-of-blows"],
   "self:mode:flurry-of-blows": ["self:mode:twf", "self:mode:two-weapon-fighting"],
+  "self:mode:inspire-courage": ["self:mode:inspire-competence", "self:mode:dirge-of-doom"],
+  "self:mode:inspire-competence": ["self:mode:inspire-courage", "self:mode:dirge-of-doom"],
+  "self:mode:dirge-of-doom": ["self:mode:inspire-courage", "self:mode:inspire-competence"],
 });
+
+const POOL_TAG_ITEM_PATTERNS = Object.freeze({
+  rage: /\brage\b/i,
+  bloodrage: /\bbloodrage\b/i,
+  "smite-evil": /\bsmite\s+evil\b/i,
+  "smite-good": /\bsmite\s+good\b/i,
+  "bardic-performance": /\bbardic\s+performance\b|\binspire\s+courage\b/i,
+  "inquisitor-bane": /\bbane\b/i,
+  "inquisitor-judgment": /\bjudgment\b/i,
+  "cavalier-challenge": /\bchallenge\b/i,
+  "arcane-pool": /\barcane\s+pool\b/i,
+  mutagen: /\bmutagen\b/i,
+});
+
+/**
+ * Locate the actor's tracked resource pool item (`system.uses.max > 0` or numeric `system.uses.value`)
+ * backing a canonical `poolTag` (`rage`, `smite-evil`, `bardic-performance`, `inquisitor-bane`, etc.).
+ *
+ * @param actor
+ * @param poolTag
+ */
+export function findActorStancePoolItem(actor, poolTag) {
+  if (!actor || !poolTag) return null;
+  const items = Array.from(actor.items ?? []);
+  const normTag = String(poolTag).trim().toLowerCase().replaceAll("-", "_");
+  const pattern = POOL_TAG_ITEM_PATTERNS[poolTag] ?? null;
+
+  for (const item of items) {
+    if (!item || item.type === "spell" || item.type === "weapon" || item.system?.disabled) continue;
+    const uses = item.system?.uses;
+    if (!uses || (typeof uses.value !== "number" && typeof uses.max !== "number")) continue;
+    const maxVal = Number(uses.max ?? 0);
+    if (!Number.isFinite(maxVal) || maxVal <= 0) continue;
+    const itemTag = String(item.system?.tag ?? "").trim().toLowerCase();
+    const itemName = String(item.name ?? "").trim();
+    if (itemTag === normTag || itemTag === poolTag || (pattern && pattern.test(itemName))) {
+      return item;
+    }
+  }
+  return null;
+}
 
 /**
  * Single shared PF1e firearm range & Touch AC decision (Master Spec v2.5 L3.1; Tier4Systems.lean:221-225):
@@ -188,6 +245,38 @@ export function toggleStanceWithExclusivity(activeStances, optionKey, actor = nu
     }
   }
 
+  let resourceTransaction = null;
+  let poolItem = null;
+  if (enabling && actor) {
+    const tx = getCanonicalStanceResourceTransaction(optionKey);
+    if (tx) {
+      poolItem = findActorStancePoolItem(actor, tx.poolTag);
+      if (poolItem) {
+        const available = Number(poolItem.system?.uses?.value ?? 0);
+        const maxPool = Number(poolItem.system?.uses?.max ?? available);
+        const txRes = evaluateResourcePoolTransaction({
+          transaction: tx,
+          phase: "activate",
+          available,
+          maxPool,
+        });
+        if (txRes.blocked) {
+          return {
+            nextStances: next,
+            enabling: false,
+            disabledConflicts: [],
+            blocked: true,
+            reason: txRes.reason,
+            message: txRes.message,
+            resourceTransaction: txRes,
+            poolItem,
+          };
+        }
+        resourceTransaction = txRes;
+      }
+    }
+  }
+
   if (enabling) {
     next.add(optionKey);
     const conflicts = MUTUALLY_EXCLUSIVE_STANCES[optionKey] ?? [];
@@ -202,7 +291,15 @@ export function toggleStanceWithExclusivity(activeStances, optionKey, actor = nu
     next.delete(optionKey);
   }
 
-  return { nextStances: next, enabling, disabledConflicts, blocked: false, reason: "ok", message: null };
+  return {
+    nextStances: next,
+    enabling,
+    disabledConflicts,
+    blocked: false,
+    reason: "ok",
+    message: null,
+    ...(resourceTransaction ? { resourceTransaction, poolItem } : {}),
+  };
 }
 
 /**
@@ -1076,28 +1173,73 @@ export function synthesizeActorStanceRules(items, activeStances, classes = {}, s
     });
   }
 
-  // Smite Evil (Paladin)
+  // Smite Evil (Paladin, CRB p. 60): max(0, Cha) atk, +PaladinLevel dmg (2x first hit vs evil outsider/dragon/undead),
+  // target-scoped deflection AC, and full DR bypass (`attack-bypass-dr-all`).
   if (items.some((i) => /smite\s+evil/i.test(String(i.name ?? ""))) && hasOption("self:mode:smite-evil") && !hasCustomRuleFor("self:mode:smite-evil")) {
     const paladinLevel = Math.max(1, Number(classes.paladin ?? 1));
     rules.push(
-      { key: "FlatModifier", selector: "attack", value: "@abilities.cha.mod", bonusType: "untyped", sourceTag: "class:paladin:smite-evil:atk", label: "Smite Evil", predicate: ["self:mode:smite-evil"] },
+      { key: "FlatModifier", selector: "attack", value: "max(0, @abilities.cha.mod)", bonusType: "untyped", sourceTag: "class:paladin:smite-evil:atk", label: "Smite Evil", abilitySource: "cha", abilityDerivation: "untypedAbilityMod", predicate: ["self:mode:smite-evil"] },
       { key: "FlatModifier", selector: "damage", value: paladinLevel, bonusType: "untyped", sourceTag: "class:paladin:smite-evil:dmg", label: "Smite Evil", predicate: ["self:mode:smite-evil"] },
-      { key: "FlatModifier", selector: "ac", value: "@abilities.cha.mod", bonusType: "deflection", sourceTag: "class:paladin:smite-evil:ac", label: "Smite Evil", abilitySource: "cha", abilityDerivation: "typedFromAbility", predicate: ["self:mode:smite-evil"] },
+      {
+        key: "FlatModifier",
+        selector: "damage",
+        value: paladinLevel * 2,
+        bonusType: "untyped",
+        sourceTag: "class:paladin:smite-evil:dmg",
+        label: "Smite Evil (First Hit 2x vs Evil Outsider/Dragon/Undead)",
+        predicate: [
+          "self:mode:smite-evil",
+          "attack:first-hit",
+          { or: ["target:type:outsider", "target:type:dragon", "target:type:undead"] },
+        ],
+      },
+      { key: "FlatModifier", selector: "ac", value: "max(0, @abilities.cha.mod)", bonusType: "deflection", sourceTag: "class:paladin:smite-evil:ac", label: "Smite Evil (vs Smited Target)", abilitySource: "cha", abilityDerivation: "typedFromAbility", predicate: ["self:mode:smite-evil", "target:smited-by-self", "target:alignment:evil"] },
+      { key: "FlatModifier", selector: "attack-bypass-dr-all", value: 1, bonusType: "untyped", sourceTag: "class:paladin:smite-evil:dr-bypass", label: "Smite Evil (Bypass All DR)", predicate: ["self:mode:smite-evil"] },
     );
   }
 
-  // Rage / Bloodrage
+  // Rage / Bloodrage (CRB p. 32 vs Unchained p. 10 vs ACG p. 16)
   const hasRage = items.some((i) => /\brage\b/i.test(String(i.name ?? "")) && i.type !== "spell");
   const hasBloodrage = items.some((i) => /bloodrage/i.test(String(i.name ?? "")) && i.type !== "spell");
   if ((hasRage && hasOption("self:mode:rage") && !hasCustomRuleFor("self:mode:rage"))
     || (hasBloodrage && hasOption("self:mode:bloodrage") && !hasCustomRuleFor("self:mode:bloodrage"))) {
-    const modeOpt = hasOption("self:mode:bloodrage") ? "self:mode:bloodrage" : "self:mode:rage";
-    const label = modeOpt === "self:mode:bloodrage" ? "Bloodrage" : "Rage";
-    rules.push(
-      { key: "FlatModifier", selector: "melee-attack", value: 2, bonusType: "morale", sourceTag: `class:${label.toLowerCase()}:atk`, label, predicate: [modeOpt] },
-      { key: "FlatModifier", selector: "melee-damage", value: 2, bonusType: "morale", sourceTag: `class:${label.toLowerCase()}:dmg`, label, predicate: [modeOpt] },
-      { key: "FlatModifier", selector: "ac", value: -2, bonusType: "penalty", sourceTag: `class:${label.toLowerCase()}:ac`, label, predicate: [modeOpt] },
+    const isBloodrage = hasOption("self:mode:bloodrage");
+    const modeOpt = isBloodrage ? "self:mode:bloodrage" : "self:mode:rage";
+    const label = isBloodrage ? "Bloodrage" : "Rage";
+    const isUnchainedBarb = !isBloodrage && (
+      Number(classes["unchained-barbarian"] ?? classes.unchained_barbarian ?? classes.barbarian_unchained ?? 0) > 0
+      || items.some((i) => i.type === "class" && /unchained/i.test(String(i.name ?? "")) && /barbarian/i.test(String(i.name ?? "")))
     );
+    const rageClsLvl = isBloodrage
+      ? Math.max(1, Number(classes.bloodrager ?? 1))
+      : Math.max(1, Number(classes["unchained-barbarian"] ?? classes.unchained_barbarian ?? classes.barbarian_unchained ?? classes.barbarian ?? 1));
+    const totalHd = Math.max(rageClsLvl, Number(actor?.system?.attributes?.hd?.total ?? rageClsLvl) || rageClsLvl);
+    const rageProf = resolveRageProfile({
+      isUnchainedBarbarian: isUnchainedBarb,
+      isBloodrager: isBloodrage,
+      classLevel: rageClsLvl,
+      totalHitDice: totalHd,
+    });
+    if (rageProf.variant === "unchained-barbarian") {
+      // Unchained Barbarian (Unchained p. 10): +2/+3/+4 UNTYPED (stacks with Heroism/Bless!) melee atk,
+      // melee+thrown dmg, Will saves, -2 AC, and temporary HP.
+      rules.push(
+        { key: "FlatModifier", selector: "melee-attack", value: rageProf.meleeAttackBonus, bonusType: "untyped", sourceTag: "class:rage-unchained:atk", label: "Rage (Unchained)", predicate: [modeOpt] },
+        { key: "FlatModifier", selector: ["melee-damage", "thrown-damage"], value: rageProf.meleeDamageBonus, bonusType: "untyped", sourceTag: "class:rage-unchained:dmg", label: "Rage (Unchained)", predicate: [modeOpt] },
+        { key: "FlatModifier", selector: "will", value: rageProf.willSaveBonus, bonusType: "untyped", sourceTag: "class:rage-unchained:will", label: "Rage (Unchained)", predicate: [modeOpt] },
+        { key: "FlatModifier", selector: "temp-hp", value: rageProf.tempHpGain, bonusType: "untyped", sourceTag: "class:rage-unchained:temp-hp", label: "Rage (Unchained Temp HP)", predicate: [modeOpt] },
+        { key: "FlatModifier", selector: "ac", value: rageProf.acPenalty, bonusType: "penalty", sourceTag: "class:rage-unchained:ac", label: "Rage (Unchained)", predicate: [modeOpt] },
+      );
+    }
+    else {
+      // Chained Barbarian (CRB p. 32) & Bloodrager (ACG p. 16): +4/+6/+8 morale Str & Con, +2/+3/+4 morale Will, -2 AC.
+      rules.push(
+        { key: "FlatModifier", selector: "str", value: rageProf.strBonus, bonusType: "morale", sourceTag: `class:${label.toLowerCase()}:str`, label, predicate: [modeOpt] },
+        { key: "FlatModifier", selector: "con", value: rageProf.conBonus, bonusType: "morale", sourceTag: `class:${label.toLowerCase()}:con`, label, predicate: [modeOpt] },
+        { key: "FlatModifier", selector: "will", value: rageProf.willSaveBonus, bonusType: "morale", sourceTag: `class:${label.toLowerCase()}:will`, label, predicate: [modeOpt] },
+        { key: "FlatModifier", selector: "ac", value: rageProf.acPenalty, bonusType: "penalty", sourceTag: `class:${label.toLowerCase()}:ac`, label, predicate: [modeOpt] },
+      );
+    }
   }
 
   // EitR Defensive Stance (BAB >= 1 universal combat option: -step melee atk/CMB, +step dodge AC; Master Spec v2.5 L3.3)
@@ -1119,20 +1261,67 @@ export function synthesizeActorStanceRules(items, activeStances, classes = {}, s
     );
   }
 
-  // Inspire Courage (Bard: +1 at 1st, +2 at 5th, +3 at 11th, +4 at 17th)
+  // Inspire Courage (Bard, CRB p. 37: +1/+2/+3/+4 competence atk & dmg AND morale saves vs charm & fear)
   if (items.some((i) => /inspire\s+courage/i.test(String(i.name ?? ""))) && hasOption("self:mode:inspire-courage") && !hasCustomRuleFor("self:mode:inspire-courage")) {
     const bardLvl = Math.max(1, Number(classes.bard ?? 1));
-    let bonus = 1;
-    if (bardLvl >= 17) bonus = 4;
-    else if (bardLvl >= 11) bonus = 3;
-    else if (bardLvl >= 5) bonus = 2;
+    const perf = evaluateBardicPerformance({ mode: "inspire-courage", bardLevel: bardLvl });
     rules.push(
-      { key: "FlatModifier", selector: "attack", value: bonus, bonusType: "competence", sourceTag: "class:bard:inspire-courage:atk", label: "Inspire Courage", predicate: ["self:mode:inspire-courage"] },
-      { key: "FlatModifier", selector: "damage", value: bonus, bonusType: "competence", sourceTag: "class:bard:inspire-courage:dmg", label: "Inspire Courage", predicate: ["self:mode:inspire-courage"] },
+      { key: "FlatModifier", selector: "attack", value: perf.attackBonus, bonusType: "competence", sourceTag: "class:bard:inspire-courage:atk", label: "Inspire Courage", predicate: ["self:mode:inspire-courage"] },
+      { key: "FlatModifier", selector: "damage", value: perf.damageBonus, bonusType: "competence", sourceTag: "class:bard:inspire-courage:dmg", label: "Inspire Courage", predicate: ["self:mode:inspire-courage"] },
+      { key: "FlatModifier", selector: "all-saves", value: perf.saveVsCharmFearBonus, bonusType: "morale", sourceTag: "class:bard:inspire-courage:saves", label: "Inspire Courage (vs Charm/Fear)", predicate: ["self:mode:inspire-courage", { or: ["source:charm", "source:fear"] }] },
     );
   }
 
-  // Bane (Inquisitor: +2 enhancement attack & damage — matches BOTH `self:mode:inquisitor-bane` from dock AND `self:mode:bane`)
+  // Inquisitor Judgment (APG pp. 38-40: all 9 Judgments, Evil=profane vs sacred, Second L8 / Third L16 multi-select!)
+  if (items.some((i) => /\bjudgment\b/i.test(String(i.name ?? "")) && i.type !== "spell") && hasOption("self:mode:judgment") && !hasCustomRuleFor("self:mode:judgment")) {
+    const inqLvl = Math.max(1, Number(classes.inquisitor ?? 1));
+    const rawSub = stanceSuboptions?.["self:mode:judgment"];
+    const requestedSubs = Array.isArray(rawSub)
+      ? rawSub
+      : String(rawSub ?? "destruction").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
+    const activeSubs = requestedSubs.filter((s) => ALL_INQUISITOR_JUDGMENTS.includes(s));
+    const alignment = String(actor?.system?.details?.alignment ?? "");
+    const energyChoice = String(stanceSuboptions?.["self:mode:judgment:energy"] ?? "fire").trim().toLowerCase();
+    const res = evaluateInquisitorJudgments({
+      inquisitorLevel: inqLvl,
+      activeJudgments: activeSubs.length > 0 ? activeSubs : ["destruction"],
+      alignment,
+      resistanceEnergyType: ["acid", "cold", "electricity", "fire", "sonic"].includes(energyChoice) ? energyChoice : "fire",
+    });
+    if (res.damageBonus > 0) {
+      rules.push({ key: "FlatModifier", selector: "damage", value: res.damageBonus, bonusType: res.bonusType, sourceTag: "class:inquisitor:judgment:destruction", label: "Judgment: Destruction", predicate: ["self:mode:judgment"] });
+    }
+    if (res.fastHealing > 0) {
+      rules.push({ key: "FlatModifier", selector: "fast-healing", value: res.fastHealing, bonusType: "untyped", sourceTag: "class:inquisitor:judgment:healing", label: "Judgment: Healing", predicate: ["self:mode:judgment"] });
+    }
+    if (res.attackBonus > 0) {
+      rules.push({ key: "FlatModifier", selector: "attack", value: res.attackBonus, bonusType: res.bonusType, sourceTag: "class:inquisitor:judgment:justice", label: "Judgment: Justice", predicate: ["self:mode:judgment"] });
+    }
+    if (res.critConfirmExtraBonus > 0) {
+      rules.push({ key: "FlatModifier", selector: "crit-confirm", value: res.critConfirmExtraBonus, bonusType: res.bonusType, sourceTag: "class:inquisitor:judgment:justice:crit", label: "Judgment: Justice (L10+ Crit Confirm)", predicate: ["self:mode:judgment"] });
+    }
+    if (res.acBonus > 0) {
+      rules.push({ key: "FlatModifier", selector: "ac", value: res.acBonus, bonusType: res.bonusType, sourceTag: "class:inquisitor:judgment:protection", label: "Judgment: Protection", predicate: ["self:mode:judgment"] });
+    }
+    if (res.saveBonus > 0) {
+      rules.push({ key: "FlatModifier", selector: "all-saves", value: res.saveBonus, bonusType: res.bonusType, sourceTag: "class:inquisitor:judgment:purity", label: "Judgment: Purity", predicate: ["self:mode:judgment"] });
+    }
+    if (res.concentrationAndSrBonus > 0) {
+      rules.push({ key: "FlatModifier", selector: ["concentration", "spell-penetration"], value: res.concentrationAndSrBonus, bonusType: res.bonusType, sourceTag: "class:inquisitor:judgment:piercing", label: "Judgment: Piercing", predicate: ["self:mode:judgment"] });
+    }
+    if (res.drValue > 0 && res.drBypassTrait) {
+      rules.push({ key: "ResistanceDR", kind: "dr", value: res.drValue, bypass: { logic: "or", traits: [res.drBypassTrait] }, sourceTag: "class:inquisitor:judgment:resiliency", label: "Judgment: Resiliency", predicate: ["self:mode:judgment"] });
+    }
+    if (res.energyResistanceValue > 0 && res.energyResistanceType) {
+      rules.push({ key: "ResistanceDR", kind: "energy-resistance", value: res.energyResistanceValue, energyTypes: [res.energyResistanceType], sourceTag: "class:inquisitor:judgment:resistance", label: "Judgment: Resistance", predicate: ["self:mode:judgment"] });
+    }
+    if (res.smitingDrBypassTraits.length > 0) {
+      rules.push({ key: "FlatModifier", selector: "attack-dr-bypass-smiting", value: 1, bonusType: "untyped", sourceTag: "class:inquisitor:judgment:smiting", label: "Judgment: Smiting", predicate: ["self:mode:judgment"] });
+    }
+  }
+
+  // Bane (Inquisitor, APG p. 40 / CRB p. 469): +2 EFFECTIVE enhancement (for atk, dmg, AND DR bypass; never
+  // double-stacks with weapon Bane!) + 2d6/4d6 untyped weapon bonus damage (`multiplyOnCrit: false`).
   const baneOption = hasOption("self:mode:inquisitor-bane")
     ? "self:mode:inquisitor-bane"
     : (hasOption("self:mode:bane") ? "self:mode:bane" : null);
@@ -1144,10 +1333,15 @@ export function synthesizeActorStanceRules(items, activeStances, classes = {}, s
   ) {
     const inqLvl = Math.max(1, Number(classes.inquisitor ?? 1));
     const baneDiceCount = inqLvl >= 12 ? 4 : 2;
+    const chosenBaneType = typeof stanceSuboptions?.[baneOption] === "string"
+      ? stanceSuboptions[baneOption].trim().toLowerCase()
+      : "";
+    const banePred = chosenBaneType
+      ? [baneOption, { or: [`target:type:${chosenBaneType}`, `target:subtype:${chosenBaneType}`, { not: "target:has-type" }] }]
+      : [baneOption];
     rules.push(
-      { key: "FlatModifier", selector: "attack", value: 2, bonusType: "untyped", sourceTag: "class:inquisitor:bane:atk", label: "Bane", predicate: [baneOption] },
-      { key: "FlatModifier", selector: "damage", value: 2, bonusType: "untyped", sourceTag: "class:inquisitor:bane:dmg", label: "Bane", predicate: [baneOption] },
-      { key: "DamageDice", selector: ["damage", "melee-damage", "ranged-damage"], diceNumber: baneDiceCount, dieSize: "d6", damageType: "untyped", category: "elemental", multiplyOnCrit: false, sourceTag: "class:inquisitor:bane:dice", label: "Bane", predicate: [baneOption] },
+      { key: "FlatModifier", selector: "weapon-effective-enh-bane", value: 2, bonusType: "untyped", sourceTag: "class:inquisitor:bane:enh", label: "Bane (+2 Effective Enhancement)", predicate: banePred },
+      { key: "DamageDice", selector: ["damage", "melee-damage", "ranged-damage"], diceNumber: baneDiceCount, dieSize: "d6", damageType: "untyped", category: "weapon-base", multiplyOnCrit: false, sourceTag: "class:inquisitor:bane:dice", label: "Bane", predicate: banePred },
     );
   }
 
@@ -1159,10 +1353,10 @@ export function synthesizeActorStanceRules(items, activeStances, classes = {}, s
     );
   }
 
-  // Arcane Pool (Magus, Ultimate Magic p. 10: +1 per 4 levels, max +5 enhancement on ONE held weapon)
+  // Arcane Pool (Magus, UM p. 10: +1..+5 numeric enhancement AND special weapon properties within +5 enh / +10 total cap)
   if (items.some((i) => /arcane\s+pool/i.test(String(i.name ?? ""))) && hasOption("self:mode:arcane-pool") && !hasCustomRuleFor("self:mode:arcane-pool")) {
     const magusLvl = Math.max(1, Number(classes.magus ?? 1));
-    const bonus = Math.min(5, 1 + Math.floor((magusLvl - 1) / 4));
+    const budget = Math.min(5, 1 + Math.floor((magusLvl - 1) / 4));
     const equippedWeapons = items.filter(
       (i) => i?.type === "weapon" && i.system?.equipped !== false && i.system?.carried !== false,
     );
@@ -1175,44 +1369,135 @@ export function synthesizeActorStanceRules(items, activeStances, classes = {}, s
     const defaultMelee = equippedWeapons.find(
       (w) => w.system?.weaponSubtype !== "ranged" && w.system?.subType !== "ranged",
     ) ?? null;
+    const resolvedWeapon = chosenWeapon ?? defaultMelee ?? equippedWeapons[0] ?? null;
     const targetWeaponId = chosenWeapon
       ? String(chosenWeapon.id)
       : (chosenId === "unarmed-strike"
           ? "unarmed-strike"
-          : String((defaultMelee ?? equippedWeapons[0])?.id ?? "unarmed-strike"));
+          : String(resolvedWeapon?.id ?? "unarmed-strike"));
+    const rawProps = stanceSuboptions?.["self:mode:arcane-pool:properties"];
+    const selectedProps = Array.isArray(rawProps)
+      ? rawProps
+      : (typeof rawProps === "string" && rawProps.trim()
+          ? rawProps.split(",").map((p) => p.trim().toLowerCase()).filter(Boolean)
+          : []);
+    const baseEnh = Number(resolvedWeapon?.system?.enh ?? 0) || 0;
+    const budgetRes = evaluateWeaponEnhancementBudget({
+      baseNumericEnh: baseEnh,
+      pointBudget: budget,
+      classLevel: magusLvl,
+      selectedProperties: selectedProps,
+    });
+    const numericBonus = selectedProps.length > 0 && budgetRes.valid ? budgetRes.addedNumericEnh : budget;
     const poolPred = ["self:mode:arcane-pool", `weapon:id:${targetWeaponId}`];
-    rules.push(
-      { key: "FlatModifier", selector: "attack", value: bonus, bonusType: "enhancement", sourceTag: "class:magus:arcane-pool:atk", label: "Arcane Pool", predicate: poolPred },
-      { key: "FlatModifier", selector: "damage", value: bonus, bonusType: "enhancement", sourceTag: "class:magus:arcane-pool:dmg", label: "Arcane Pool", predicate: poolPred },
-    );
+    if (numericBonus > 0) {
+      rules.push(
+        { key: "FlatModifier", selector: "attack", value: numericBonus, bonusType: "enhancement", sourceTag: "class:magus:arcane-pool:atk", label: "Arcane Pool", predicate: poolPred },
+        { key: "FlatModifier", selector: "damage", value: numericBonus, bonusType: "enhancement", sourceTag: "class:magus:arcane-pool:dmg", label: "Arcane Pool", predicate: poolPred },
+      );
+    }
+    if (budgetRes.valid) {
+      for (const prop of budgetRes.appliedProperties) {
+        const spec = ARCANE_POOL_WEAPON_PROPERTIES[prop.key];
+        if (spec?.extraDamageDice) {
+          rules.push({
+            key: "DamageDice",
+            selector: ["damage", "melee-damage", "ranged-damage"],
+            diceNumber: spec.extraDamageDice.diceNumber,
+            dieSize: spec.extraDamageDice.dieSize,
+            damageType: spec.extraDamageDice.damageType,
+            category: "energy",
+            multiplyOnCrit: false,
+            sourceTag: `class:magus:arcane-pool:prop:${prop.key}`,
+            label: `Arcane Pool (${spec.label})`,
+            predicate: poolPred,
+          });
+        }
+        if (spec?.grantsKeen) {
+          rules.push({
+            key: "CriticalSpec",
+            selector: "attack",
+            threatRangeDouble: true,
+            sourceTag: "class:magus:arcane-pool:prop:keen",
+            label: "Arcane Pool (Keen)",
+            predicate: poolPred,
+          });
+        }
+      }
+    }
   }
 
-  // Mutagen (Alchemist: respects STR / DEX / CON variant instead of hardcoding +2 melee!)
-  const mutagenItems = items.filter((i) => /\bmutagen\b/i.test(String(i.name ?? "")));
+  // Mutagen (Alchemist, APG p. 28: real +4/+6/+8 alchemical Str/Dex/Con, -2 mental penalty, +2/+4/+6 natural armor!)
+  const mutagenItems = items.filter((i) => /\b(mutagen|cognatogen)\b/i.test(String(i.name ?? "")) && i.type !== "spell");
   if (mutagenItems.length > 0 && hasOption("self:mode:mutagen") && !hasCustomRuleFor("self:mode:mutagen")) {
     const rawSub = String(stanceSuboptions?.["self:mode:mutagen"] ?? "").toLowerCase();
     const mutNames = mutagenItems.map((i) => String(i.name ?? "").toLowerCase()).join(" ");
-    const isDexMutagen = rawSub.includes("dex") || (/\b(dex|dexterity)\s+mutagen\b|\bmutagen\s*\(\s*dex/i.test(mutNames));
-    const isConMutagen = !isDexMutagen && (rawSub.includes("con") || (/\b(con|constitution)\s+mutagen\b|\bmutagen\s*\(\s*con/i.test(mutNames)));
-    if (isDexMutagen) {
-      rules.push(
-        { key: "FlatModifier", selector: "ranged-attack", value: 2, bonusType: "alchemical", sourceTag: "class:alchemist:mutagen:ranged", label: "Dexterity Mutagen", predicate: ["self:mode:mutagen"] },
-        { key: "FlatModifier", selector: "ref", value: 2, bonusType: "alchemical", sourceTag: "class:alchemist:mutagen:ref", label: "Dexterity Mutagen", predicate: ["self:mode:mutagen"] },
-        { key: "FlatModifier", selector: "ac", value: 2, bonusType: "naturalArmor", sourceTag: "class:alchemist:mutagen:ac", label: "Dexterity Mutagen", predicate: ["self:mode:mutagen"] },
-      );
+    const variant = rawSub.includes("dex") || /\b(dex|dexterity)\s+mutagen\b|\bmutagen\s*\(\s*dex/i.test(mutNames)
+      ? "dex"
+      : (rawSub.includes("con") || /\b(con|constitution)\s+mutagen\b|\bmutagen\s*\(\s*con/i.test(mutNames) ? "con" : "str");
+    const tier = /\bgrand\s+mutagen\b/i.test(mutNames)
+      ? "grand"
+      : (/\bgreater\s+mutagen\b/i.test(mutNames) ? "greater" : "standard");
+    const isCognatogen = rawSub.includes("cog") || (/\bcognatogen\b/i.test(mutNames) && !/\bmutagen\b/i.test(mutNames));
+    const mutRes = evaluateAlchemistMutagen({ variant, tier, isCognatogen });
+    const mutLabel = isCognatogen ? "Cognatogen" : `${variant.toUpperCase()} Mutagen`;
+    for (const [ablKey, delta] of Object.entries(mutRes.abilityDeltas)) {
+      if (!delta) continue;
+      rules.push({
+        key: "FlatModifier",
+        selector: ablKey,
+        value: delta,
+        bonusType: delta > 0 ? "alchemical" : "penalty",
+        sourceTag: `class:alchemist:mutagen:${ablKey}`,
+        label: mutLabel,
+        predicate: ["self:mode:mutagen"],
+      });
     }
-    else if (isConMutagen) {
-      rules.push(
-        { key: "FlatModifier", selector: "fort", value: 2, bonusType: "alchemical", sourceTag: "class:alchemist:mutagen:fort", label: "Constitution Mutagen", predicate: ["self:mode:mutagen"] },
-        { key: "FlatModifier", selector: "ac", value: 2, bonusType: "naturalArmor", sourceTag: "class:alchemist:mutagen:ac", label: "Constitution Mutagen", predicate: ["self:mode:mutagen"] },
-      );
+    rules.push({
+      key: "FlatModifier",
+      selector: "ac",
+      value: mutRes.naturalArmorBonus,
+      bonusType: "naturalArmor",
+      sourceTag: "class:alchemist:mutagen:ac",
+      label: mutLabel,
+      predicate: ["self:mode:mutagen"],
+    });
+  }
+
+  // Fighter Weapon Training (CRB p. 56 + Gloves of Dueling +2, UE p. 242)
+  const fighterLvl = Number(classes.fighter ?? 0);
+  const wtItems = items.filter((i) => !i.system?.disabled && /\bweapon\s+training\b/i.test(String(i.name ?? "")) && i.type !== "spell");
+  if (fighterLvl >= 5 && wtItems.length > 0 && !hasCustomRuleFor("class:fighter:weapon-training")) {
+    const hasGloves = items.some((i) => !i.system?.disabled && i.system?.equipped !== false && /\bgloves\s+of\s+dueling\b/i.test(String(i.name ?? "")));
+    const trainedGroups = [];
+    for (const wti of wtItems) {
+      const m = /\(([^)]+)\)/.exec(String(wti.name ?? ""));
+      const explicit = wti.flags?.["pf1-next"]?.weaponTrainingGroup ?? m?.[1];
+      if (explicit) {
+        const g = String(explicit).trim().toLowerCase();
+        if (g && !trainedGroups.includes(g)) trainedGroups.push(g);
+      }
     }
-    else {
-      rules.push(
-        { key: "FlatModifier", selector: "melee-attack", value: 2, bonusType: "alchemical", sourceTag: "class:alchemist:mutagen:atk", label: "Mutagen", predicate: ["self:mode:mutagen"] },
-        { key: "FlatModifier", selector: "melee-damage", value: 2, bonusType: "alchemical", sourceTag: "class:alchemist:mutagen:dmg", label: "Mutagen", predicate: ["self:mode:mutagen"] },
-        { key: "FlatModifier", selector: "ac", value: 2, bonusType: "naturalArmor", sourceTag: "class:alchemist:mutagen:ac", label: "Mutagen", predicate: ["self:mode:mutagen"] },
-      );
+    if (trainedGroups.length > 0) {
+      for (const grp of trainedGroups) {
+        const wtRes = evaluateFighterWeaponTraining({
+          fighterLevel: fighterLvl,
+          weaponGroups: [grp],
+          trainedGroups,
+          hasGlovesOfDueling: hasGloves,
+        });
+        if (wtRes.attackBonus > 0) {
+          rules.push({
+            key: "FlatModifier",
+            selector: ["attack", "damage", "cmb", "cmd-disarm", "cmd-sunder"],
+            value: wtRes.attackBonus,
+            bonusType: "untyped",
+            sourceTag: `class:fighter:weapon-training:${grp}`,
+            label: wtRes.includesGlovesOfDueling ? `Weapon Training (${grp}, Gloves of Dueling)` : `Weapon Training (${grp})`,
+            predicate: [`weapon:group:${grp}`],
+          });
+        }
+      }
     }
   }
 
@@ -3312,19 +3597,31 @@ export function computeAttackDialogPreview({ strike, mode = "full", attackIndex 
   const modifierTags = [];
   const advisoryWarnings = [];
 
-  // Suppress Smite Evil bonus when attacking a known non-evil target (PF1e RAW)
+  // Suppress Smite Evil bonus (atk, dmg, deflection AC, DR bypass) against non-evil targets without
+  // leaking hidden NPC alignment under GM Privacy Mode (CRB p. 60).
   const smiteActiveNonEvil = Boolean(activeStances?.has?.("self:mode:smite-evil") && tactical?.hasTargetToken && tactical?.targetIsEvil === false);
   let smiteAtkAdjust = 0;
   let smiteDmgAdjust = 0;
   if (smiteActiveNonEvil) {
-    const chaMod = Number(actor?.system?.abilities?.cha?.mod ?? 0);
+    const chaMod = Math.max(0, Number(actor?.system?.abilities?.cha?.mod ?? 0));
     const palClass = Array.from(actor?.items ?? []).find((i) => i.type === "class" && /paladin/i.test(String(i.system?.tag ?? i.name ?? "")));
     const palLvl = palClass ? Math.max(1, Number(palClass.system?.level ?? 1)) : 0;
+    const targetPrivacyActive = (typeof game !== "undefined" && game.settings?.get?.("pf1-next", "gmPrivacyMode") !== false)
+      && tactical?.targetToken?.actor?.hasPlayerOwner === false;
+    const smiteEval = evaluateSmiteEvil({
+      paladinLevel: Math.max(1, palLvl),
+      chaMod,
+      targetIsEvil: false,
+      gmPrivacyMode: targetPrivacyActive,
+      targetName: tactical.targetName,
+    });
     smiteAtkAdjust = chaMod > 0 ? -chaMod : 0;
     smiteDmgAdjust = palLvl > 0 ? -palLvl : 0;
     situationalAttackDelta += smiteAtkAdjust;
     situationalDamageDelta += smiteDmgAdjust;
-    advisoryWarnings.push(`Smite Evil has no effect against non-Evil target ${tactical.targetName} (bonus suppressed).`);
+    if (smiteEval.warningMessage) {
+      advisoryWarnings.push(smiteEval.warningMessage);
+    }
   }
 
   const suppressTargetedHit = Boolean(tactical?.hasTargetToken && tactical.inRange === false && !formState?.manualRangeOverride);
@@ -4390,6 +4687,7 @@ export async function executeStrikeAttackRoll({
     ...(selfBacklashFormula ? { selfBacklashFormula } : {}),
     ...(effectiveStrike.ignoresArmorAndShieldAC ? { ignoresArmorAndShieldAC: true } : {}),
     ...(effectiveStrike.cannotHarmConstructsOrUndead ? { cannotHarmConstructsOrUndead: true } : {}),
+    ...(effectiveStrike.ignoresDR && !(activeStances?.has?.("self:mode:smite-evil") && tactical?.targetIsEvil === false) ? { ignoresDR: true } : {}),
     ...(isIncorporealAttack ? { isIncorporealAttack: true } : {}),
     attackModifiers,
     rollOptions: strikeRollOptions,

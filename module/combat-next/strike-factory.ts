@@ -541,6 +541,8 @@ export interface UnifiedStrikeViewModel extends StrikeViewModel {
   readonly availableGrips: readonly WeaponGrip[];
   readonly ammo: StrikeAmmoState | null;
   readonly drBypassTraits: readonly string[];
+  /** True when an active rule such as Smite Evil (`attack-bypass-dr-all`) bypasses ALL Damage Reduction. */
+  readonly ignoresDR?: boolean;
   /** True ONLY when the striking weapon (or fired ammunition for projectile weapons) is physically Adamantine. */
   readonly isActualAdamantine?: boolean;
   /** Hardness ignore threshold (`20` for actual adamantine melee weapons or loaded adamantine ammo). */
@@ -2994,6 +2996,9 @@ function synthesizeWeaponLikeStrike(params: {
   }
 
   // 9. Stage 5 Pipeline & Item FlatModifier Rules
+  let bypassAllDrFromRules = false;
+  let smitingDrBypassFromRules = false;
+  let inquisitorBaneEnhFromRules = 0;
   for (let i = 0; i < flatEnvelopes.length; i += 1) {
     const env = flatEnvelopes[i]!;
     const evaluated = evaluateFlatModifier(env.rule, strikeContext, rollData, {
@@ -3003,6 +3008,19 @@ function synthesizeWeaponLikeStrike(params: {
     });
     for (let j = 0; j < evaluated.length; j += 1) {
       const ev = evaluated[j]!;
+      const normTarget = ev.target.trim().toLowerCase();
+      if (normTarget === "attack-bypass-dr-all" && ev.value > 0) {
+        bypassAllDrFromRules = true;
+        continue;
+      }
+      if (normTarget === "attack-dr-bypass-smiting" && ev.value > 0) {
+        smitingDrBypassFromRules = true;
+        continue;
+      }
+      if (normTarget === "weapon-effective-enh-bane" && ev.value > 0) {
+        inquisitorBaneEnhFromRules = Math.max(inquisitorBaneEnhFromRules, Math.floor(ev.value));
+        continue;
+      }
       const proj = projectRuleTargetForStrike(ev.target, atkDomainTarget);
       if (proj === "attack") {
         attackEntries.push({
@@ -3028,6 +3046,14 @@ function synthesizeWeaponLikeStrike(params: {
     }
   }
 
+  // PF1e APG p. 40 / CRB p. 469 (Inquisitor Bane): raises weapon's effective enhancement bonus by +2
+  // for attack, damage, AND DR bypass thresholds (+1 -> +3 cold iron/silver, +3 -> +5 alignment),
+  // without double-stacking if the weapon ALREADY has matching Bane!
+  const appliedInquisitorBaneEnh = !baneActive && inquisitorBaneEnhFromRules > 0
+    ? inquisitorBaneEnhFromRules
+    : 0;
+  const totalSituationalEnhBonus = situationalEnhBonus + appliedInquisitorBaneEnh;
+
   // PF1e Ultimate Magic p. 10 (Arcane Pool): stacks with a weapon's permanent enhancement bonus
   // up to a maximum of +5, without stacking with external spell enhancement buffs (Magic Weapon / GMW).
   const isArcanePoolTag = (tag: string): boolean => tag.startsWith("class:magus:arcane-pool:");
@@ -3040,14 +3066,14 @@ function synthesizeWeaponLikeStrike(params: {
     0,
   );
   const arcanePoolBonus = Math.min(arcanePoolAtk, arcanePoolDmg);
-  const poolWithWeapon = Math.min(5, item.enh + arcanePoolBonus) + situationalEnhBonus;
+  const poolWithWeapon = Math.min(5, item.enh + arcanePoolBonus) + totalSituationalEnhBonus;
   const stackedWeaponEnh = arcanePoolBonus > 0
-    ? Math.max(effectiveEnh, poolWithWeapon)
-    : effectiveEnh;
+    ? Math.max(effectiveEnh + appliedInquisitorBaneEnh, poolWithWeapon)
+    : Math.max(effectiveEnh, item.enh + totalSituationalEnhBonus);
   const weaponTierEnh = arcanePoolBonus > 0
-    ? Math.max(item.enh + situationalEnhBonus, poolWithWeapon)
-    : item.enh + situationalEnhBonus;
-  if (arcanePoolBonus > 0) {
+    ? Math.max(item.enh + totalSituationalEnhBonus, poolWithWeapon)
+    : item.enh + totalSituationalEnhBonus;
+  if (arcanePoolBonus > 0 || appliedInquisitorBaneEnh > 0) {
     const ownEnhTag = `weapon:enh:${item.id}`;
     const ownMwTag = `weapon:masterwork:${item.id}`;
     const replaceWithStackedEnh = (list: BonusLedgerEntry[], target: string): void => {
@@ -3062,7 +3088,7 @@ function synthesizeWeaponLikeStrike(params: {
       const parts: string[] = [];
       if (item.enh > 0) parts.push(`Enhancement (+${item.enh})`);
       if (appliedPool > 0) parts.push(`Arcane Pool (+${appliedPool})`);
-      if (baneActive) parts.push("Bane (+2)");
+      if (baneActive || appliedInquisitorBaneEnh > 0) parts.push("Bane (+2)");
       if (furiousActive) parts.push("Furious (+2)");
       list.push({
         target,
@@ -3070,10 +3096,10 @@ function synthesizeWeaponLikeStrike(params: {
         bonusType: "enhancement",
         sourceTag: ownEnhTag,
         sourceLabel: parts.length > 0
-          ? (appliedPool < arcanePoolBonus
+          ? (arcanePoolBonus > 0 && appliedPool < arcanePoolBonus
               ? `${parts.join(" + ")} (pool capped at +${baseWithPool})`
               : parts.join(" + "))
-          : `Arcane Pool (+${stackedWeaponEnh})`,
+          : `Enhancement (+${stackedWeaponEnh})`,
       });
     };
     replaceWithStackedEnh(attackEntries, atkLedgerTarget);
@@ -3984,6 +4010,42 @@ function synthesizeWeaponLikeStrike(params: {
   // Magus Arcane Pool stacks with permanent weapon enhancement up to +5 (`weaponTierEnh`) above.
   const externalMagicEnh = Math.min(externalEnhAttack, externalEnhDamage);
   const isExternallyMagical = externalMagicEnh >= 1;
+  // Monk Ki Pool unarmed DR bypass (CRB p. 59 / Unchained p. 16: magic L4, cold iron + silver L7, lawful L10, adamantine L16)
+  const monkKiLvl = Math.max(
+    Math.floor(actor.classes.monk ?? 0),
+    Math.floor(actor.classes.unchained_monk ?? 0),
+    Math.floor(actor.classes.monk_unchained ?? 0),
+  );
+  const kiPoolActive = isUnarmed && monkKiLvl >= 4 && (
+    hasAnyOption(flags.optionSet, ["self:feature:ki-pool-active", "self:mode:ki-pool", "ki-pool:active"])
+    || Number(strikeContext.values.get("pool:ki:remaining") ?? 0) >= 1
+  );
+  const kiExtraQualities: string[] = [];
+  const kiExtraAlignments: string[] = [];
+  if (kiPoolActive) {
+    kiExtraQualities.push("magic");
+    if (monkKiLvl >= 7) kiExtraQualities.push("coldIron", "alchemicalSilver");
+    if (monkKiLvl >= 10) kiExtraAlignments.push("lawful");
+    if (monkKiLvl >= 16) kiExtraQualities.push("adamantine");
+  }
+
+  // Inquisitor Smiting Judgment DR bypass (APG p. 39: magic L1, alignment L6, adamantine L10)
+  const inqSmitingLvl = Math.floor(actor.classes.inquisitor ?? 0);
+  const smitingActive = smitingDrBypassFromRules || hasAnyOption(flags.optionSet, ["self:mode:judgment:smiting"]);
+  const smitingExtraQualities: string[] = [];
+  const smitingExtraAlignments: string[] = [];
+  if (smitingActive) {
+    smitingExtraQualities.push("magic");
+    if (inqSmitingLvl >= 6) {
+      for (const alignSub of actor.attackerAlignmentSubtypes) {
+        smitingExtraAlignments.push(alignSub);
+      }
+    }
+    if (inqSmitingLvl >= 10) smitingExtraQualities.push("adamantine");
+  }
+
+  const extraClassBypassQualities = [...kiExtraQualities, ...smitingExtraQualities];
+  const extraClassBypassAlignments = [...kiExtraAlignments, ...smitingExtraAlignments];
   const baseWeaponBypassSpec: StrikeWeaponBypassSpec = {
     damageTypes: item.damageTypes,
     enh: weaponTierEnh,
@@ -3993,22 +4055,29 @@ function synthesizeWeaponLikeStrike(params: {
     externalEnhDamage,
     masterwork: isMasterworkWeapon,
     materials: item.materials,
-    alignments: item.alignments,
-    specialQualities: item.specialQualities,
+    alignments: extraClassBypassAlignments.length > 0
+      ? [...item.alignments, ...extraClassBypassAlignments]
+      : item.alignments,
+    specialQualities: extraClassBypassQualities.length > 0
+      ? [...item.specialQualities, ...extraClassBypassQualities]
+      : item.specialQualities,
     isNaturalAttack: isNatural,
     attackerDrTraits: actor.attackerDrTraits,
     attackerAlignmentSubtypes: actor.attackerAlignmentSubtypes,
-    isMagical: weaponTierEnh >= 1 || isExternallyMagical,
+    isMagical: weaponTierEnh >= 1 || isExternallyMagical || kiPoolActive || smitingActive,
     ...(grip === "ranged" ? { isProjectileLauncher: true } : {}),
     ...(item.isBrilliantEnergy
       ? { ignoresArmorAndShieldAC: true, cannotHarmConstructsOrUndead: true }
       : {}),
   };
-  const { drBypassTraits, isActualAdamantine } = collectDrBypassTraits({
+  const { drBypassTraits: rawDrBypassTraits, isActualAdamantine } = collectDrBypassTraits({
     ...baseWeaponBypassSpec,
     ammo: item.ammo,
-    isMagical: weaponTierEnh >= 1 || (item.ammo?.enh ?? 0) >= 1 || isExternallyMagical,
+    isMagical: weaponTierEnh >= 1 || (item.ammo?.enh ?? 0) >= 1 || isExternallyMagical || kiPoolActive || smitingActive,
   });
+  const drBypassTraits = bypassAllDrFromRules
+    ? [...new Set([...rawDrBypassTraits, "bypass-all-dr"])].sort()
+    : rawDrBypassTraits;
   const weaponBypassSpec: StrikeWeaponBypassSpec = {
     ...baseWeaponBypassSpec,
     ...(isActualAdamantine ? { ignoresHardnessBelow: 20 } : {}),
@@ -4134,6 +4203,7 @@ function synthesizeWeaponLikeStrike(params: {
     ammo,
     traits: [...traits].sort(),
     drBypassTraits,
+    ...(bypassAllDrFromRules ? { ignoresDR: true } : {}),
     isActualAdamantine,
     ...(isActualAdamantine ? { ignoresHardnessBelow: 20 } : {}),
     ...(item.isVicious ? { selfBacklashFormula: "1d6" } : {}),

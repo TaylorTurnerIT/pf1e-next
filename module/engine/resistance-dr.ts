@@ -986,7 +986,18 @@ export function resolveDamage(
     (attack.isSpell === true || (Boolean(attack.isSpellOrSupernatural) && !isSupernaturalPhysicalStrike))
     && attack.ignoresDR !== false;
 
-  if (totalPhysicalDamage > 0 && !attack.ignoresDR && !spellIgnoresDr && (defense.dr?.length ?? 0) > 0) {
+  const explicitBypassAllDr = Boolean(attack.ignoresDR)
+    || (attack.traits ?? []).some((t) => {
+      const norm = normalizeDamageTrait(t);
+      return norm === "bypass-all-dr" || norm === "all-dr";
+    });
+
+  if (totalPhysicalDamage > 0 && explicitBypassAllDr && (defense.dr?.length ?? 0) > 0) {
+    const hasPositiveDr = (defense.dr ?? []).some((spec) => safeFiniteNonNegInt(spec?.value) > 0);
+    if (hasPositiveDr) {
+      drBypassed = true;
+    }
+  } else if (totalPhysicalDamage > 0 && !explicitBypassAllDr && !spellIgnoresDr && (defense.dr?.length ?? 0) > 0) {
     const allDr = defense.dr ?? [];
     const drSignature = (spec: DamageReductionSpec): string =>
       `${spec.bypassLogic}:${spec.bypassTraits.map(normalizeDamageTrait).filter(Boolean).sort().join(",")}`;

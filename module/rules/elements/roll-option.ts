@@ -11,7 +11,22 @@ import {
   type RollOptionRule,
   type RulesetVariant,
 } from "../../engine/types";
+import {
+  evaluateResourcePoolTransaction,
+  normalizeResourcePoolTransaction,
+  type ResourcePoolCheckInput,
+  type ResourcePoolCheckResult,
+  type ResourcePoolTransaction,
+} from "../../combat-next/class-actions-engine";
 import { evaluatePredicates, matchesRulesetScope } from "../formula";
+
+export {
+  evaluateResourcePoolTransaction,
+  normalizeResourcePoolTransaction,
+  type ResourcePoolCheckInput,
+  type ResourcePoolCheckResult,
+  type ResourcePoolTransaction,
+};
 import {
   isFiniteNumber,
   isNonEmptyString,
@@ -115,6 +130,12 @@ export function validateRuleElement(source: unknown): RuleValidationResult<RollO
       ) {
         errors.push('resourceCost.per must be "round", "use", or "minute"');
       }
+      const rc = source.resourceCost as Record<string, unknown>;
+      for (const field of ["debitOnActivate", "tickOnTurnStart", "refundOnCancel", "minimumRemaining"] as const) {
+        if (rc[field] !== undefined && (!isFiniteNumber(rc[field]) || (rc[field] as number) < 0)) {
+          errors.push(`resourceCost.${field} must be a non-negative finite number when provided`);
+        }
+      }
     }
   }
 
@@ -151,9 +172,11 @@ export interface EvaluatedRollOption {
   readonly domain: string;
   readonly enabled: boolean;
   readonly selectedSuboption: string | null;
+  readonly selectedSuboptions?: readonly string[];
   readonly toggleable: boolean;
   readonly placement: NonNullable<RollOptionRule["placement"]>;
   readonly suppressedBy: string | null;
+  readonly resourceTransaction?: ResourcePoolTransaction | null;
 }
 
 export interface RollOptionResolution {
@@ -164,7 +187,7 @@ export interface RollOptionResolution {
 
 export function evaluateRollOptions(
   rules: readonly RollOptionRule[],
-  toggleState: Readonly<Record<string, boolean | string>>,
+  toggleState: Readonly<Record<string, boolean | string | readonly string[]>>,
   context: RollContext,
   rulesetVariant: RulesetVariant = "paizo_1pp",
 ): RollOptionResolution {
@@ -197,12 +220,20 @@ export function evaluateRollOptions(
 
     let enabled = false;
     let selectedSuboption: string | null = null;
+    let selectedSuboptions: string[] = [];
 
     if (typeof effective === "boolean") {
       enabled = effective;
+    } else if (Array.isArray(effective)) {
+      selectedSuboptions = effective.map((s) => String(s).trim()).filter(Boolean);
+      enabled = selectedSuboptions.length > 0;
+      selectedSuboption = selectedSuboptions[0] ?? null;
     } else if (typeof effective === "string" && effective.length > 0) {
       enabled = true;
-      selectedSuboption = effective;
+      selectedSuboptions = effective.includes(",")
+        ? effective.split(",").map((s) => s.trim()).filter(Boolean)
+        : [effective];
+      selectedSuboption = selectedSuboptions[0] ?? effective;
     }
 
     let suppressedBy: string | null = null;
@@ -233,19 +264,25 @@ export function evaluateRollOptions(
     if (enabled) {
       enabledMap.set(rule.option, rule);
       activeOptions.add(rule.option);
-      if (selectedSuboption) {
-        activeOptions.add(`${rule.option}:${selectedSuboption}`);
+      for (const sub of selectedSuboptions) {
+        activeOptions.add(`${rule.option}:${sub}`);
       }
     }
+
+    const resourceTransaction = rule.resourceCost
+      ? normalizeResourcePoolTransaction(rule.resourceCost)
+      : null;
 
     entries.push({
       option: rule.option,
       domain: rule.domain,
       enabled,
       selectedSuboption,
+      ...(selectedSuboptions.length > 0 ? { selectedSuboptions: Object.freeze(selectedSuboptions) } : {}),
       toggleable: rule.toggleable ?? false,
       placement: rule.placement ?? (rule.toggleable ? "combat-dock" : "hidden"),
       suppressedBy,
+      ...(resourceTransaction ? { resourceTransaction } : {}),
     });
   }
 

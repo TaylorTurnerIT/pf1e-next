@@ -360,7 +360,9 @@ describe("Audit Remediation Systemic Regressions", () => {
       [{ id: "m1", name: "Dexterity Mutagen", type: "buff" }],
       new Set(["self:mode:mutagen"]),
     );
-    expect(dexRules.some((r) => r.selector === "ranged-attack")).toBe(true);
+    expect(dexRules.some((r) => r.selector === "dex" && r.value === 4 && r.bonusType === "alchemical")).toBe(true);
+    expect(dexRules.some((r) => r.selector === "wis" && r.value === -2 && r.bonusType === "penalty")).toBe(true);
+    expect(dexRules.some((r) => r.selector === "ac" && r.value === 2 && r.bonusType === "naturalArmor")).toBe(true);
     expect(dexRules.some((r) => r.selector === "melee-attack")).toBe(false);
 
     const rangedFiltered = filterStancesForStrike(

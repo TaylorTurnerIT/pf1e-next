@@ -734,7 +734,11 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
     const option = target.dataset?.option;
     if (!option) return;
     this.#syncLiveDomInputs();
-    const { nextStances } = toggleStanceWithExclusivity(this.#activeStances, option);
+    const { nextStances, blocked, message } = toggleStanceWithExclusivity(this.#activeStances, option, this.actor);
+    if (blocked) {
+      ui.notifications?.warn?.(message || `Cannot activate ${option}.`);
+      return;
+    }
     this.#activeStances = nextStances;
     this.#stancesDirty = true;
     this.render({ force: false });

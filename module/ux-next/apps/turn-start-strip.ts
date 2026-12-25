@@ -17,6 +17,11 @@ import {
   isActorDeadOrDestroyed,
   type HpActorLifeState,
 } from "../../combat-next/hp-state-machine";
+import {
+  evaluateTurnStartModeTicks,
+  type TurnStartModeTickResult,
+} from "../../combat-next/class-actions-engine";
+import { getDeathThresholdHp } from "../../rules/mythic-and-tech-engine";
 
 export type TurnStartPromptKind =
   | "stabilize"
@@ -25,7 +30,8 @@ export type TurnStartPromptKind =
   | "fast-healing"
   | "regeneration"
   | "regeneration-suppressed"
-  | "concentration";
+  | "concentration"
+  | "stance-resource-tick";
 
 export interface TurnStartPrompt {
   readonly id: string;
@@ -64,6 +70,14 @@ export interface TurnStartActorInput {
   readonly concentrationEffects?: readonly { readonly id: string; readonly name: string }[];
   /** Periodic/actionable kinds already resolved during this combat round (prevents duplicate ticks). */
   readonly resolvedKinds?: ReadonlySet<string> | readonly string[];
+  /** Mythic Tier (MA p. 11: Tier >= 1 grants Hard to Kill — death at `-2 * Con` and auto-stabilize below 0 HP). */
+  readonly mythicTier?: number;
+  /** Explicit Mythic Hard to Kill override. */
+  readonly hasHardToKill?: boolean;
+  /** Active per-round resource-backed stances (`self:mode:rage`, `self:mode:bloodrage`, `self:mode:inspire-courage`, `self:mode:inquisitor-bane`). */
+  readonly activeResourceModes?: readonly string[];
+  /** Current remaining units keyed by canonical `poolTag` (`rage`, `bloodrage`, `bardic-performance`, `inquisitor-bane`). */
+  readonly resourcePools?: Readonly<Record<string, number>>;
 }
 
 export interface TurnStartStripContext {
@@ -71,6 +85,9 @@ export interface TurnStartStripContext {
   readonly actorId: string;
   readonly actorName: string;
   readonly prompts: readonly TurnStartPrompt[];
+  readonly deathThresholdHp?: number;
+  readonly hardToKillActive?: boolean;
+  readonly stanceTickResult?: TurnStartModeTickResult | null;
 }
 
 function hasStatus(statuses: ReadonlySet<string> | readonly string[] | undefined, key: string): boolean {
@@ -111,13 +128,35 @@ export function buildTurnStartStripContext(
     statuses: actor.statuses,
   };
   const deathEval = isActorDeadOrDestroyed(actor.hp, lifeState);
-  if (deathEval.isDead) {
-    return { shouldDisplay: false, actorId: actor.id, actorName: actor.name, prompts: [] };
+  const mythicTier = Math.max(0, Math.trunc(Number(actor.mythicTier ?? 0) || 0));
+  const hardToKillActive = !deathEval.destroyedAtZero && (actor.hasHardToKill === true || mythicTier >= 1);
+  const effectiveCon = deathEval.conScore ?? (actor.conScore === null ? 0 : (actor.conScore ?? 10));
+  const effectiveDeathThreshold = deathEval.destroyedAtZero
+    ? 0
+    : getDeathThresholdHp(effectiveCon, mythicTier, { hasHardToKill: actor.hasHardToKill });
+
+  // Mythic Hard to Kill (MA p. 11): extends death threshold from `-Con` to `-2 * Con`
+  // (non-HP death causes like already-dead, Con=0, Con-damage, energy-drain, or undead/construct<=0 still apply!)
+  const isHpOnlyDeath = deathEval.reason === "negative-con-hp";
+  const effectiveIsDead = isHpOnlyDeath && hardToKillActive
+    ? actor.hp <= effectiveDeathThreshold
+    : deathEval.isDead;
+  if (effectiveIsDead) {
+    return {
+      shouldDisplay: false,
+      actorId: actor.id,
+      actorName: actor.name,
+      prompts: [],
+      deathThresholdHp: effectiveDeathThreshold,
+      hardToKillActive,
+      stanceTickResult: null,
+    };
   }
   const hasActiveRegen = deathEval.hasActiveRegeneration;
 
   const prompts: TurnStartPrompt[] = [];
-  const isStable = hasStatus(actor.statuses, "stable");
+  // Mythic Hard to Kill auto-stabilizes below 0 HP (MA p. 11)
+  const isStable = hasStatus(actor.statuses, "stable") || hardToKillActive;
   const currentNonlethal = Math.max(0, Math.floor(Number(actor.nonlethal ?? 0) || 0));
   const needsHealing = actor.hp < actor.maxHp || currentNonlethal > 0;
   const energyDrainPenalty = Math.max(0, Math.trunc(Number(actor.energyDrain ?? 0) || 0));
@@ -216,22 +255,55 @@ export function buildTurnStartStripContext(
     });
   }
 
+  // 6. Active per-round resource-backed stances (Rage, Bloodrage, Bardic Performance, Inquisitor Bane)
+  let stanceTickResult: TurnStartModeTickResult | null = null;
+  if ((actor.activeResourceModes?.length ?? 0) > 0 && actor.resourcePools) {
+    stanceTickResult = evaluateTurnStartModeTicks({
+      activeModes: actor.activeResourceModes!,
+      pools: actor.resourcePools,
+    });
+    for (const entry of stanceTickResult.entries) {
+      if (isResolved(`stance-tick:${entry.option}`)) continue;
+      prompts.push({
+        id: `stance-tick-${entry.poolTag}`,
+        kind: "stance-resource-tick",
+        label: entry.expired
+          ? `End ${entry.poolTag} (0 remaining)`
+          : `Maintain ${entry.poolTag} (-${entry.debited}, ${entry.remainingAfter} left)`,
+        detail: entry.expired
+          ? "Resource pool depleted; mode ends at turn start."
+          : `Consumes ${entry.debited} round(s) at turn start.`,
+        tone: entry.expired ? "crimson" : "steel",
+        amount: entry.debited,
+        effectId: entry.option,
+        actionable: true,
+      });
+    }
+  }
+
   return {
     shouldDisplay: prompts.length > 0,
     actorId: actor.id,
     actorName: actor.name,
     prompts,
+    deathThresholdHp: effectiveDeathThreshold,
+    hardToKillActive,
+    stanceTickResult,
   };
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Core Barbarian Rage-Drop Death Guard (CRB p. 32 vs. Unchained p. 10)      */
+/*  Core Barbarian & Bloodrager Rage-Drop Death Guard (CRB p. 32 / ACG p. 16) */
 /* -------------------------------------------------------------------------- */
 
 export interface RageDropHazardInput {
   readonly currentHp: number;
   readonly barbarianLevel: number;
-  /** Total character Hit Dice (multiclass Core Barbarians lose `floor(conBonus/2) * totalHitDice`, CRB p. 32). Defaults to `barbarianLevel`. */
+  /** Bloodrager class level (ACG p. 16 Bloodrage also grants real Con HP +4/+6/+8 -> Sudden Death cliff). */
+  readonly bloodragerLevel?: number;
+  /** Mode key being toggled off (`self:mode:rage` or `self:mode:bloodrage`). */
+  readonly modeOption?: "self:mode:rage" | "self:mode:bloodrage";
+  /** Total character Hit Dice (multiclass Core Barbarians/Bloodragers lose `floor(conBonus/2) * totalHitDice`). Defaults to class level. */
   readonly totalHitDice?: number;
   readonly isUnchainedBarbarian: boolean;
   readonly rageConBonus?: number;
@@ -245,28 +317,33 @@ export interface RageDropHazardResult {
 }
 
 /**
- * Evaluate whether ending Rage on a Core Barbarian (whose Rage grants +Con HP rather than temp HP)
- * would drop the character to `<= 0` HP (Sudden Barbarian Death Syndrome!).
- * Uses `barbarianLevel` for the Rage Con bonus tier (+4/+6/+8) and `totalHitDice` for total HP loss.
+ * Evaluate whether ending Rage or Bloodrage on a Core Barbarian or Bloodrager (whose Rage grants
+ * +Con HP rather than temp HP) would drop the character to `<= 0` HP (Sudden Barbarian Death Syndrome!).
+ * Uses class level for the Con bonus tier (+4/+6/+8 at L1/L11/L20) and `totalHitDice` for total HP loss.
  * Unchained Barbarians use temporary HP so dropping Rage never drops real HP.
  */
 export function evaluateRageDropHazard(input: RageDropHazardInput): RageDropHazardResult {
-  const barbLvl = Math.max(0, Math.floor(Number(input.barbarianLevel)));
-  if (input.isUnchainedBarbarian || barbLvl <= 0) {
+  const isBloodrage = input.modeOption === "self:mode:bloodrage" || ((input.bloodragerLevel ?? 0) > 0 && input.barbarianLevel <= 0);
+  const effectiveClassLvl = Math.max(
+    0,
+    Math.floor(Number(isBloodrage ? (input.bloodragerLevel ?? input.barbarianLevel) : input.barbarianLevel)),
+  );
+  if ((!isBloodrage && input.isUnchainedBarbarian) || effectiveClassLvl <= 0) {
     return { hazardous: false, hpLoss: 0, projectedHp: input.currentHp, warningText: null };
   }
   const totalHd = Math.max(
-    barbLvl,
-    Math.floor(Number(input.totalHitDice ?? barbLvl)) || barbLvl,
+    effectiveClassLvl,
+    Math.floor(Number(input.totalHitDice ?? effectiveClassLvl)) || effectiveClassLvl,
   );
   const conBonus = input.rageConBonus !== undefined
     ? Math.max(0, Math.floor(input.rageConBonus))
-    : (barbLvl >= 20 ? 8 : barbLvl >= 11 ? 6 : 4);
+    : (effectiveClassLvl >= 20 ? 8 : effectiveClassLvl >= 11 ? 6 : 4);
   const hpLoss = Math.floor(conBonus / 2) * totalHd;
   const projectedHp = input.currentHp - hpLoss;
   const hazardous = projectedHp <= 0;
+  const modeName = isBloodrage ? "Bloodrage" : "Core Rage";
   const warningText = hazardous
-    ? `Ending Core Rage removes ${hpLoss} max/current HP (${input.currentHp} → ${projectedHp} HP). End Rage anyway?`
+    ? `Ending ${modeName} removes ${hpLoss} max/current HP (${input.currentHp} → ${projectedHp} HP). End ${modeName} anyway?`
     : null;
   return { hazardous, hpLoss, projectedHp, warningText };
 }

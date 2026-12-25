@@ -30,7 +30,9 @@ import { AltAttackDialogPF } from "./alt-attack-dialog.mjs";
 import { AltBuilderAppPF, AltHpAdjustPopoverPF, AltInspectorAppPF, AltMetamagicAppPF } from "./alt-next-apps.mjs";
 import { AltNoteEditorPF } from "./alt-note-editor.mjs";
 import { evaluateRageDropHazard } from "../../ux-next/apps/turn-start-strip.ts";
-import { findMatchingSpellRecallItem, prepareAttackSubmissionPlan } from "../../ux-next/sheets/friction-helpers.ts";
+import { findMatchingSpellRecallSource, prepareAttackSubmissionPlan } from "../../ux-next/sheets/friction-helpers.ts";
+import { evaluateRageEndEffects } from "../../combat-next/class-actions-engine.ts";
+import { detectActorRageImmunities } from "../../ux-next/sheets/roll-options-dock.ts";
 import { getActorLockKey, withActorLock } from "../../ux-next/actor-lock.ts";
 import {
   bindSheetResourceHistoryControls,
@@ -1824,13 +1826,29 @@ export const AltSheetMixin = (BaseClass) =>
       const toggleId = target.dataset.option || target.dataset.toggleId || target.dataset.stanceId;
       if (!toggleId) return;
       this.#syncStancesFromActor();
-      const { nextStances, enabling, disabledConflicts } = toggleStanceWithExclusivity(this.#activeStances, toggleId);
+      const {
+        nextStances,
+        enabling,
+        disabledConflicts,
+        blocked,
+        message: blockedMessage,
+        resourceTransaction,
+        poolItem,
+      } = toggleStanceWithExclusivity(this.#activeStances, toggleId, this.actor);
       const label = target.textContent?.trim() || toggleId;
 
-      // Core Barbarian Rage-Drop Guard (Phase A3): warn before ending Rage when HP would drop to <= 0
-      if (!enabling && toggleId === "self:mode:rage") {
+      if (blocked) {
+        ui.notifications?.warn?.(blockedMessage || `${label} cannot be activated right now.`);
+        return;
+      }
+
+      // Core Barbarian & Bloodrager Rage-Drop Guard (Phase A3 + Wave 12): warn before ending Rage/Bloodrage when HP <= 0
+      const isRageToggle = toggleId === "self:mode:rage" || toggleId === "self:mode:bloodrage";
+      let rageEndMeta = null;
+      if (!enabling && isRageToggle) {
         const classes = Array.from(this.actor?.itemTypes?.class ?? []);
         let barbLvl = 0;
+        let bloodragerLvl = 0;
         let totalClassLevels = 0;
         let isUnchained = false;
         for (const cls of classes) {
@@ -1841,12 +1859,19 @@ export const AltSheetMixin = (BaseClass) =>
             barbLvl += lvl;
             if (nm.includes("unchained")) isUnchained = true;
           }
+          if (nm.includes("bloodrager")) {
+            bloodragerLvl += lvl;
+          }
         }
+        const isBloodrageMode = toggleId === "self:mode:bloodrage" || (bloodragerLvl > 0 && barbLvl <= 0);
         const totalHd = Number(this.actor?.system?.attributes?.hd?.total ?? totalClassLevels) || totalClassLevels;
         const curHp = Number(this.actor?.system?.attributes?.hp?.value ?? 1);
+        const curTempHp = Number(this.actor?.system?.attributes?.hp?.temp ?? 0);
         const hazard = evaluateRageDropHazard({
           currentHp: curHp,
           barbarianLevel: barbLvl,
+          bloodragerLevel: bloodragerLvl,
+          modeOption: isBloodrageMode ? "self:mode:bloodrage" : "self:mode:rage",
           totalHitDice: totalHd,
           isUnchainedBarbarian: isUnchained,
         });
@@ -1854,17 +1879,93 @@ export const AltSheetMixin = (BaseClass) =>
           const DialogV2 = globalThis.foundry?.applications?.api?.DialogV2;
           if (typeof DialogV2?.confirm === "function") {
             const confirmed = await DialogV2.confirm({
-              window: { title: "Core Rage Drop Warning" },
+              window: { title: `${isBloodrageMode ? "Bloodrage" : "Core Rage"} Drop Warning` },
               content: `<p>${hazard.warningText}</p>`,
-              yes: { label: "End Rage" },
+              yes: { label: isBloodrageMode ? "End Bloodrage" : "End Rage" },
               no: { label: "Keep Raging" },
             });
             if (!confirmed) return;
           }
         }
+        const roundsRaged = Math.max(
+          1,
+          Number(this.actor?.getFlag?.(ALT_SHEET_FLAG_SCOPE, "rageRoundsActive")
+            ?? this.actor?.flags?.[ALT_SHEET_FLAG_SCOPE]?.rageRoundsActive
+            ?? 1) || 1,
+        );
+        const hasTirelessRage = Array.from(this.actor?.items ?? []).some(
+          (i) => !i?.system?.disabled && /\btireless\s+(?:blood)?rage\b/i.test(String(i?.name ?? "")),
+        );
+        const imm = detectActorRageImmunities(this.actor);
+        rageEndMeta = evaluateRageEndEffects({
+          isUnchainedBarbarian: isUnchained && !isBloodrageMode,
+          isBloodrager: isBloodrageMode,
+          classLevel: Math.max(1, isBloodrageMode ? bloodragerLvl : barbLvl),
+          totalHitDice: totalHd,
+          roundsRaged,
+          hasTirelessRage,
+          fatigueImmune: imm.fatigueImmune,
+          currentHp: curHp,
+          currentTempHp: curTempHp,
+        });
       }
       const prevShadowed = this.#captureShadowedSnapshot();
       try {
+        // Debit ResourcePoolTransaction uses when activating a resource-backed stance
+        if (enabling && poolItem && resourceTransaction?.debited > 0 && typeof this.actor.updateEmbeddedDocuments === "function") {
+          await this.actor.updateEmbeddedDocuments("Item", [
+            { _id: poolItem.id, "system.uses.value": resourceTransaction.nextRemaining },
+          ]);
+        }
+
+        // Track bound target UUID in `flags["pf1-next"].stanceTargets` for target-bound modes (Smite Evil, Challenge, Studied Target)
+        const targetBoundStances = new Set(["self:mode:smite-evil", "self:mode:challenge", "self:mode:studied-target"]);
+        if (targetBoundStances.has(toggleId) && typeof this.actor.setFlag === "function") {
+          const prevTargets = {
+            ...(this.actor.getFlag?.(ALT_SHEET_FLAG_SCOPE, "stanceTargets")
+              ?? this.actor.flags?.[ALT_SHEET_FLAG_SCOPE]?.stanceTargets),
+          };
+          if (enabling) {
+            const firstTarget = typeof game === "undefined" ? null : Array.from(game.user?.targets ?? [])[0];
+            const targetUuid = firstTarget?.document?.uuid ?? firstTarget?.actor?.uuid ?? null;
+            if (targetUuid) prevTargets[toggleId] = targetUuid;
+          }
+          else {
+            delete prevTargets[toggleId];
+          }
+          await this.actor.setFlag(ALT_SHEET_FLAG_SCOPE, "stanceTargets", prevTargets);
+        }
+
+        // Track Rage rounds counter on activation / apply post-rage fatigue & HP removal on deactivation
+        if (isRageToggle && enabling && typeof this.actor.setFlag === "function") {
+          await this.actor.setFlag(ALT_SHEET_FLAG_SCOPE, "rageRoundsActive", 1);
+        }
+        else if (isRageToggle && !enabling && rageEndMeta) {
+          if (typeof this.actor.setFlag === "function") {
+            await this.actor.setFlag(ALT_SHEET_FLAG_SCOPE, "rageRoundsActive", 0);
+          }
+          if (typeof this.actor.update === "function") {
+            const hpPatch = {};
+            if (rageEndMeta.realHpRemoved > 0) {
+              hpPatch["system.attributes.hp.value"] = rageEndMeta.projectedHp;
+            }
+            if (rageEndMeta.tempHpRemoved > 0) {
+              hpPatch["system.attributes.hp.temp"] = rageEndMeta.projectedTempHp;
+            }
+            if (Object.keys(hpPatch).length > 0) {
+              await this.actor.update(hpPatch);
+            }
+          }
+          if (rageEndMeta.applyFatigued) {
+            if (typeof this.actor.setConditions === "function") {
+              await this.actor.setConditions({ fatigued: true });
+            }
+            else if (typeof this.actor.setCondition === "function") {
+              await this.actor.setCondition("fatigued", true);
+            }
+          }
+        }
+
         if (typeof this.actor.setFlag === "function") {
           await this.actor.setFlag(ALT_SHEET_FLAG_SCOPE, ACTIVE_STANCES_FLAG_KEY, Array.from(nextStances));
           this.#activeStances = nextStances;
@@ -1896,7 +1997,8 @@ export const AltSheetMixin = (BaseClass) =>
         }, event);
         this.#emitStackingCollisionWhisper(prevShadowed);
         const conflictNote = disabledConflicts.length > 0 ? " (disabled conflicting stance)" : "";
-        ui.notifications?.info?.(`${label}: ${enabling ? "ON" : "OFF"}${conflictNote}`);
+        const fatigueNote = rageEndMeta?.applyFatigued ? ` — Fatigued (${rageEndMeta.fatiguedRounds} rd)` : "";
+        ui.notifications?.info?.(`${label}: ${enabling ? "ON" : "OFF"}${conflictNote}${fatigueNote}`);
       }
       catch (err) {
         console.error("pf1-next | Failed to persist combat stance:", err);
@@ -2069,24 +2171,35 @@ export const AltSheetMixin = (BaseClass) =>
         };
 
         const initialSlot = resolveRecallSlotInfo(this.actor, item);
-        if (initialSlot.spellLvl > 0 && initialSlot.val <= 0 && initialSlot.max > 0) {
-          const ownedRecallCandidates = Array.from(this.actor?.items ?? [], (i) => ({
+        if (initialSlot.spellLvl > 0 && initialSlot.val <= 0) {
+          const actorItemsArr = Array.from(this.actor?.items ?? []);
+          const ownedRecallCandidates = actorItemsArr.map((i) => ({
             id: String(i.id ?? ""),
             name: String(i.name ?? ""),
             charges: Number(i.system?.uses?.value ?? 0),
           }));
-          const recallMatch = findMatchingSpellRecallItem({
+          const magusClassItem = actorItemsArr.find((i) => i.type === "class" && /magus/i.test(String(i.system?.tag ?? i.name ?? "")));
+          const magusLevel = Number(magusClassItem?.system?.level ?? 0) || 0;
+          const arcanePoolItem = actorItemsArr.find((i) => i.type !== "spell" && /\barcane\s+pool\b/i.test(String(i.name ?? "")));
+          const recallMatch = findMatchingSpellRecallSource({
             spellLevel: initialSlot.spellLvl,
             preparedValue: initialSlot.val,
             preparedMax: initialSlot.max,
             preparationMode: initialSlot.prepMode,
             ownedItems: ownedRecallCandidates,
+            magusLevel,
+            arcanePoolItemId: arcanePoolItem?.id ? String(arcanePoolItem.id) : null,
+            arcanePoolItemName: arcanePoolItem?.name ? String(arcanePoolItem.name) : "Arcane Pool",
+            arcanePoolRemaining: Number(arcanePoolItem?.system?.uses?.value ?? 0),
+            spellWasPreparedToday: initialSlot.max > 0,
           });
           if (recallMatch && typeof foundry?.applications?.api?.DialogV2?.confirm === "function") {
+            const costAmount = Math.max(1, Number(recallMatch.poolCost ?? 1));
+            const costUnit = recallMatch.sourceType === "pool" ? `point${costAmount > 1 ? "s" : ""}` : "charge";
             const actionVerb = initialSlot.isSpontaneous ? "restore 1 daily slot for" : "recall";
             const recallOk = await foundry.applications.api.DialogV2.confirm({
               window: { title: `Recall ${item.name}?` },
-              content: `<p><strong>${item.name}</strong> has 0 casts left. Spend 1 charge of <strong>${recallMatch.itemName}</strong> (${recallMatch.chargesRemaining} left) to ${actionVerb} it?</p>`,
+              content: `<p><strong>${item.name}</strong> has 0 casts left. Spend ${costAmount} ${costUnit} of <strong>${recallMatch.itemName}</strong> (${recallMatch.chargesRemaining} left) to ${actionVerb} it?</p>`,
             });
             if (recallOk) {
               await withActorLock(getActorLockKey(this.actor), async () => {
@@ -2094,12 +2207,12 @@ export const AltSheetMixin = (BaseClass) =>
                 const liveSpell = this.actor.items?.get?.(item.id);
                 const liveRecall = this.actor.items?.get?.(recallMatch.itemId);
                 const liveCharges = Number(liveRecall?.system?.uses?.value ?? 0);
-                if (!liveSpell || !liveRecall || liveCharges <= 0) {
-                  ui.notifications?.warn?.(`${recallMatch.itemName} no longer has charges available.`);
+                if (!liveSpell || !liveRecall || liveCharges < costAmount) {
+                  ui.notifications?.warn?.(`${recallMatch.itemName} no longer has enough charges available.`);
                   return;
                 }
                 const liveSlot = resolveRecallSlotInfo(this.actor, liveSpell);
-                if (liveSlot.max <= 0 || liveSlot.val > 0) {
+                if ((liveSlot.max <= 0 && !recallMatch.allowUnpreparedSpellbook) || liveSlot.val > 0) {
                   ui.notifications?.info?.(
                     liveSlot.isSpontaneous
                       ? `Level ${liveSlot.spellLvl} spontaneous slots are already available.`
@@ -2113,13 +2226,13 @@ export const AltSheetMixin = (BaseClass) =>
                     // Single atomic embedded-item update for item-backed spellcasting profile + Runestone charge!
                     await this.actor.updateEmbeddedDocuments("Item", [
                       { _id: liveSlot.doc.id, [liveSlot.path]: nextSlotVal },
-                      { _id: liveRecall.id, "system.uses.value": Math.max(0, liveCharges - 1) },
+                      { _id: liveRecall.id, "system.uses.value": Math.max(0, liveCharges - costAmount) },
                     ]);
                   }
                   else {
                     // Two-document write: debit charge and compensate cleanly if actor slot restoration throws!
                     await this.actor.updateEmbeddedDocuments("Item", [
-                      { _id: liveRecall.id, "system.uses.value": Math.max(0, liveCharges - 1) },
+                      { _id: liveRecall.id, "system.uses.value": Math.max(0, liveCharges - costAmount) },
                     ]);
                     try {
                       await this.actor.update?.({ [liveSlot.path]: nextSlotVal });
@@ -2139,9 +2252,10 @@ export const AltSheetMixin = (BaseClass) =>
                   ui.notifications?.info?.(`Restored 1 level-${liveSlot.spellLvl} spell slot with ${liveRecall.name}.`);
                 }
                 else {
+                  const nextPrepVal = liveSlot.max > 0 ? Math.min(liveSlot.max, liveSlot.val + 1) : 1;
                   await this.actor.updateEmbeddedDocuments("Item", [
-                    { _id: liveSpell.id, "system.preparation.value": Math.min(liveSlot.max, liveSlot.val + 1) },
-                    { _id: liveRecall.id, "system.uses.value": Math.max(0, liveCharges - 1) },
+                    { _id: liveSpell.id, "system.preparation.value": nextPrepVal },
+                    { _id: liveRecall.id, "system.uses.value": Math.max(0, liveCharges - costAmount) },
                   ]);
                   ui.notifications?.info?.(`Recalled ${liveSpell.name} with ${liveRecall.name}.`);
                 }

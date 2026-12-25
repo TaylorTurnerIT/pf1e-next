@@ -75,6 +75,8 @@ export interface CoreTemplateParams {
   readonly inspireCourageBonus?: number;
   readonly studiedTargetBonus?: number;
   readonly judgmentMode?: JudgmentMode;
+  readonly alignment?: string;
+  readonly hasGlovesOfDueling?: boolean;
   readonly rageVariant?: "base" | "greater" | "mighty";
   readonly acrobaticsRanks?: number;
   readonly sneakAttackDice?: number;
@@ -2253,7 +2255,7 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
     id: "inquisitor-judgment",
     name: "Inquisitor Judgment",
     category: "class-mode",
-    summary: "Swift action multi-mode sacred Judgment (Destruction, Justice, Protection, Purity, Piercing, Resiliency, Resistance, Healing, Smiting).",
+    summary: "Swift action multi-mode sacred/profane Judgment (all 9: Destruction, Healing, Justice, Piercing, Protection, Purity, Resiliency, Resistance, Smiting) with L10+ scaling and Second/Third Judgment support.",
     rulesetScope: "always",
     citation: CITE_APG(39),
     build: (params) => {
@@ -2262,7 +2264,16 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
       const label = params?.label ?? "Judgment";
       const inqLvl = classLevelExpr("inquisitor", params);
       const energy = params?.energyType ?? "fire";
+      const alignRaw = String(params?.alignment ?? "").trim().toLowerCase();
+      const isEvil = alignRaw === "le" || alignRaw === "ne" || alignRaw === "ce" || alignRaw.includes("evil");
+      const isGood = alignRaw === "lg" || alignRaw === "ng" || alignRaw === "cg" || alignRaw.includes("good");
+      const isLawful = alignRaw === "lg" || alignRaw === "ln" || alignRaw === "le" || alignRaw.includes("lawful");
+      const isChaotic = alignRaw === "cg" || alignRaw === "cn" || alignRaw === "ce" || alignRaw.includes("chaotic");
+      const bonusType: "sacred" | "profane" = isEvil ? "profane" : "sacred";
+      const oppositeDrTrait = isGood ? "evil" : (isEvil ? "good" : (isLawful ? "chaotic" : (isChaotic ? "lawful" : "magic")));
       const cite = CITE_APG(39);
+      const scale3 = `1 + floor((${inqLvl}) / 3)`;
+      const scale5 = `1 + floor((${inqLvl}) / 5)`;
 
       return [
         {
@@ -2278,13 +2289,13 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           actionCost: "swift",
           suboptions: [
             { value: "destruction", label: "Destruction (+Damage)" },
+            { value: "healing", label: "Healing (Fast Healing)" },
             { value: "justice", label: "Justice (+Attack)" },
+            { value: "piercing", label: "Piercing (+Concentration/SR)" },
             { value: "protection", label: "Protection (+AC)" },
             { value: "purity", label: "Purity (+Saves)" },
-            { value: "piercing", label: "Piercing (+Concentration/SR)" },
-            { value: "resiliency", label: "Resiliency (DR/magic)" },
+            { value: "resiliency", label: "Resiliency (DR)" },
             { value: "resistance", label: "Resistance (Energy)" },
-            { value: "healing", label: "Healing (Fast Healing)" },
             { value: "smiting", label: "Smiting (DR Bypass)" },
           ],
           resourceCost: { poolTag: "inquisitor-judgment", amount: 1, per: "use" },
@@ -2297,9 +2308,21 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           label: `${label}: Destruction`,
           sourceTag: `${src}:destruction`,
           selector: "damage",
-          value: `1 + floor((${inqLvl}) / 3)`,
-          bonusType: "sacred",
+          value: scale3,
+          bonusType,
           predicate: ["self:mode:judgment:destruction"],
+          rulesetScope: scope,
+          citation: cite,
+        },
+        {
+          key: "FlatModifier",
+          id: "judgment-healing",
+          label: `${label}: Healing (Fast Healing)`,
+          sourceTag: `${src}:healing`,
+          selector: "fast-healing",
+          value: scale3,
+          bonusType: "untyped",
+          predicate: ["self:mode:judgment:healing"],
           rulesetScope: scope,
           citation: cite,
         },
@@ -2309,9 +2332,21 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           label: `${label}: Justice`,
           sourceTag: `${src}:justice`,
           selector: "attack",
-          value: `1 + floor((${inqLvl}) / 5)`,
-          bonusType: "sacred",
+          value: scale5,
+          bonusType,
           predicate: ["self:mode:judgment:justice"],
+          rulesetScope: scope,
+          citation: cite,
+        },
+        {
+          key: "FlatModifier",
+          id: "judgment-justice-crit-confirm",
+          label: `${label}: Justice (L10+ Crit Confirm Bonus)`,
+          sourceTag: `${src}:justice:crit`,
+          selector: "crit-confirm",
+          value: scale5,
+          bonusType,
+          predicate: ["self:mode:judgment:justice", { gte: ["class:inquisitor:level", 10] }],
           rulesetScope: scope,
           citation: cite,
         },
@@ -2321,9 +2356,21 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           label: `${label}: Protection`,
           sourceTag: `${src}:protection`,
           selector: "ac",
-          value: `1 + floor((${inqLvl}) / 5)`,
-          bonusType: "sacred",
+          value: scale5,
+          bonusType,
           predicate: ["self:mode:judgment:protection"],
+          rulesetScope: scope,
+          citation: cite,
+        },
+        {
+          key: "FlatModifier",
+          id: "judgment-protection-vs-crit",
+          label: `${label}: Protection (L10+ vs Crit Confirm)`,
+          sourceTag: `${src}:protection:crit`,
+          selector: "ac-vs-crit-confirm",
+          value: scale5,
+          bonusType,
+          predicate: ["self:mode:judgment:protection", { gte: ["class:inquisitor:level", 10] }],
           rulesetScope: scope,
           citation: cite,
         },
@@ -2333,9 +2380,25 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           label: `${label}: Purity`,
           sourceTag: `${src}:purity`,
           selector: "all-saves",
-          value: `1 + floor((${inqLvl}) / 5)`,
-          bonusType: "sacred",
+          value: scale5,
+          bonusType,
           predicate: ["self:mode:judgment:purity"],
+          rulesetScope: scope,
+          citation: cite,
+        },
+        {
+          key: "FlatModifier",
+          id: "judgment-purity-afflictions",
+          label: `${label}: Purity (L10+ vs Curses/Diseases/Poisons)`,
+          sourceTag: `${src}:purity:affliction`,
+          selector: "all-saves",
+          value: scale5,
+          bonusType,
+          predicate: [
+            "self:mode:judgment:purity",
+            { gte: ["class:inquisitor:level", 10] },
+            { or: ["source:curse", "source:disease", "source:poison"] },
+          ],
           rulesetScope: scope,
           citation: cite,
         },
@@ -2345,8 +2408,8 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           label: `${label}: Piercing`,
           sourceTag: `${src}:piercing`,
           selector: ["concentration", "spell-penetration"],
-          value: `1 + floor((${inqLvl}) / 3)`,
-          bonusType: "sacred",
+          value: scale3,
+          bonusType,
           predicate: ["self:mode:judgment:piercing"],
           rulesetScope: scope,
           citation: cite,
@@ -2357,9 +2420,21 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           label: `${label}: Resiliency`,
           sourceTag: `${src}:resiliency`,
           kind: "dr",
-          value: `1 + floor((${inqLvl}) / 5)`,
+          value: scale5,
           bypass: { logic: "or", traits: ["magic"] },
-          predicate: ["self:mode:judgment:resiliency"],
+          predicate: ["self:mode:judgment:resiliency", { lt: ["class:inquisitor:level", 10] }],
+          rulesetScope: scope,
+          citation: cite,
+        },
+        {
+          key: "ResistanceDR",
+          id: "judgment-resiliency-l10",
+          label: `${label}: Resiliency (L10+ Alignment DR)`,
+          sourceTag: `${src}:resiliency:l10`,
+          kind: "dr",
+          value: scale5,
+          bypass: { logic: "or", traits: [oppositeDrTrait] },
+          predicate: ["self:mode:judgment:resiliency", { gte: ["class:inquisitor:level", 10] }],
           rulesetScope: scope,
           citation: cite,
         },
@@ -2369,9 +2444,21 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           label: `${label}: Resistance`,
           sourceTag: `${src}:resistance`,
           kind: "energy-resistance",
-          value: `2 * (1 + floor((${inqLvl}) / 3))`,
+          value: `2 * (${scale3})`,
           energyTypes: [energy],
           predicate: ["self:mode:judgment:resistance"],
+          rulesetScope: scope,
+          citation: cite,
+        },
+        {
+          key: "FlatModifier",
+          id: "judgment-smiting",
+          label: `${label}: Smiting (DR Bypass magic/alignment/adamantine)`,
+          sourceTag: `${src}:smiting`,
+          selector: "attack-dr-bypass-smiting",
+          value: 1,
+          bonusType: "untyped",
+          predicate: ["self:mode:judgment:smiting"],
           rulesetScope: scope,
           citation: cite,
         },
@@ -2485,8 +2572,10 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           id: "weapon-training-bonus",
           label,
           sourceTag: src,
-          selector: ["attack", "damage", "cmb"],
-          value: bonusValue,
+          selector: ["attack", "damage", "cmb", "cmd-disarm", "cmd-sunder"],
+          value: params?.hasGlovesOfDueling
+            ? (typeof bonusValue === "number" ? bonusValue + 2 : bonusValue)
+            : bonusValue,
           bonusType: "untyped",
           predicate: weaponPreds,
           rulesetScope: scope,
@@ -2596,18 +2685,33 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
       ];
 
       if (style === "chained") {
-        rules.push({
-          key: "FlatModifier",
-          id: "flurry-of-blows-chained-penalty",
-          label: `${label} (Chained Penalty)`,
-          sourceTag: `${src}:penalty`,
-          selector: "melee-attack",
-          value: -2,
-          bonusType: "penalty",
-          predicate: ["self:mode:flurry-of-blows"],
-          rulesetScope: scope,
-          citation: CITE_CRB(57),
-        });
+        const monkLvl = classLevelExpr("monk", params);
+        rules.push(
+          {
+            key: "FlatModifier",
+            id: "flurry-of-blows-chained-bab-sub",
+            label: `${label} (Chained Monk Full-Level BAB Substitution)`,
+            sourceTag: `${src}:bab-sub`,
+            selector: "melee-attack",
+            value: `max(0, (${monkLvl}) - floor((${monkLvl}) * 3 / 4))`,
+            bonusType: "untyped",
+            predicate: ["self:mode:flurry-of-blows"],
+            rulesetScope: scope,
+            citation: CITE_CRB(57),
+          },
+          {
+            key: "FlatModifier",
+            id: "flurry-of-blows-chained-penalty",
+            label: `${label} (Chained Penalty)`,
+            sourceTag: `${src}:penalty`,
+            selector: "melee-attack",
+            value: -2,
+            bonusType: "penalty",
+            predicate: ["self:mode:flurry-of-blows"],
+            rulesetScope: scope,
+            citation: CITE_CRB(57),
+          },
+        );
       }
 
       return rules;
@@ -2740,7 +2844,7 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
     id: "alchemist-bombs",
     name: "Alchemist Bombs",
     category: "scaling-pool",
-    summary: "Scaling ceil(AlchemistLevel / 2) d6 energy bomb dice (extra dice not multiplied on crit) + Int mod damage and daily bomb pool.",
+    summary: "Base 1d6 + Int mod (multiplied on crit) plus scaling (ceil(AlchemistLevel / 2) - 1)d6 extra energy dice (not multiplied on crit), splash damage, and daily bomb pool.",
     rulesetScope: "always",
     citation: CITE_APG(27),
     build: (params) => {
@@ -2750,18 +2854,32 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
       const alchLvl = classLevelExpr("alchemist", params);
       const dmgType = params?.energyType ?? "fire";
       const cite = CITE_APG(27);
-      const diceNumber: DamageDiceRule["diceNumber"] = params?.bombDice !== undefined
-        ? params.bombDice
-        : `ceil((${alchLvl}) / 2)`;
+      const extraDiceNumber: DamageDiceRule["diceNumber"] = params?.bombDice !== undefined
+        ? Math.max(0, Math.floor(params.bombDice) - 1)
+        : `max(0, ceil((${alchLvl}) / 2) - 1)`;
 
-      return [
+      const rules: PF1RuleElementSource[] = [
+        {
+          key: "DamageDice",
+          id: "alchemist-bombs-base-dice",
+          label: `${label} (${dmgType}, base)`,
+          sourceTag: `${src}:dice:base`,
+          selector: "bomb-damage",
+          diceNumber: 1,
+          dieSize: "d6",
+          damageType: dmgType,
+          category: "energy",
+          multiplyOnCrit: true,
+          rulesetScope: scope,
+          citation: cite,
+        },
         {
           key: "DamageDice",
           id: "alchemist-bombs-dice",
-          label: `${label} (${dmgType})`,
+          label: `${label} (${dmgType}, extra)`,
           sourceTag: `${src}:dice`,
           selector: "bomb-damage",
-          diceNumber,
+          diceNumber: extraDiceNumber,
           dieSize: "d6",
           damageType: dmgType,
           category: "energy",
@@ -2794,6 +2912,7 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           citation: cite,
         },
       ];
+      return rules;
     },
   },
 
@@ -2837,7 +2956,7 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           label: `${label} (Daily Uses)`,
           sourceTag: `${src}:pool`,
           selector: "pool:channel-energy",
-          value: "3 + max(0, @abilities.cha.mod)",
+          value: "max(0, 3 + @abilities.cha.mod)",
           bonusType: "untyped",
           rulesetScope: scope,
           citation: cite,
@@ -2999,7 +3118,7 @@ const TEMPLATE_ENTRIES: readonly CoreRuleTemplateDefinition[] = [
           label: `${label} (Daily Uses)`,
           sourceTag: `${src}:pool`,
           selector: "pool:lay-on-hands",
-          value: `floor((${palLvl}) / 2) + max(0, @abilities.cha.mod)`,
+          value: `max(1, floor((${palLvl}) / 2) + @abilities.cha.mod)`,
           bonusType: "untyped",
           rulesetScope: scope,
           citation: cite,
