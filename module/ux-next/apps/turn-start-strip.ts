@@ -13,6 +13,11 @@
  * - Never auto-rolls Stabilize or silently deducts Bleed HP — every action requires 1 click.
  */
 
+import {
+  isActorDeadOrDestroyed,
+  type HpActorLifeState,
+} from "../../combat-next/hp-state-machine";
+
 export type TurnStartPromptKind =
   | "stabilize"
   | "bleed"
@@ -40,7 +45,15 @@ export interface TurnStartActorInput {
   readonly hasPlayerOwner: boolean;
   readonly hp: number;
   readonly maxHp: number;
-  readonly conScore?: number;
+  readonly nonlethal?: number;
+  readonly conScore?: number | null;
+  readonly hasNoConScore?: boolean;
+  readonly isUndead?: boolean;
+  readonly isConstruct?: boolean;
+  readonly creatureTypes?: readonly string[];
+  readonly hitDice?: number | null;
+  readonly energyDrain?: number;
+  readonly conDamage?: number;
   readonly statuses?: ReadonlySet<string> | readonly string[];
   readonly bleedFormula?: string | null;
   readonly fastHealing?: number;
@@ -83,26 +96,42 @@ export function buildTurnStartStripContext(
   }
 
   const isResolved = (kind: string): boolean => hasStatus(actor.resolvedKinds, kind);
-  const conScore = Number.isFinite(Number(actor.conScore)) && Number(actor.conScore) > 0
-    ? Math.floor(Number(actor.conScore))
-    : 10;
-  const hasActiveRegen = Math.floor(Number(actor.regeneration ?? 0)) > 0 && !actor.regenerationSuppressed;
-  const isDead = hasStatus(actor.statuses, "dead") || (!hasActiveRegen && actor.hp <= -conScore);
-  if (isDead) {
+  const lifeState: HpActorLifeState = {
+    conScore: actor.conScore,
+    hasNoConScore: actor.hasNoConScore,
+    isUndead: actor.isUndead,
+    isConstruct: actor.isConstruct,
+    creatureTypes: actor.creatureTypes,
+    hitDice: actor.hitDice,
+    energyDrain: actor.energyDrain,
+    conDamage: actor.conDamage,
+    regenerationAmount: actor.regeneration,
+    regenerationSuppressed: actor.regenerationSuppressed,
+    statuses: actor.statuses,
+  };
+  const deathEval = isActorDeadOrDestroyed(actor.hp, lifeState);
+  if (deathEval.isDead) {
     return { shouldDisplay: false, actorId: actor.id, actorName: actor.name, prompts: [] };
   }
+  const hasActiveRegen = deathEval.hasActiveRegeneration;
 
   const prompts: TurnStartPrompt[] = [];
   const isStable = hasStatus(actor.statuses, "stable");
+  const currentNonlethal = Math.max(0, Math.floor(Number(actor.nonlethal ?? 0) || 0));
+  const needsHealing = actor.hp < actor.maxHp || currentNonlethal > 0;
+  const energyDrainPenalty = Math.max(0, Math.trunc(Number(actor.energyDrain ?? 0) || 0));
 
-  // 1. Dying stabilization prompt (CRB p. 190; skipped while pending active Regeneration heals & prevents dying)
-  if ((!hasActiveRegen || isResolved("regeneration")) && actor.hp < 0 && !isStable && !isResolved("stabilize")) {
+  // 1. Dying stabilization prompt (CRB pp. 190, 562; skipped for Undead/Constructs & while active Regeneration prevents dying)
+  if (!deathEval.destroyedAtZero && (!hasActiveRegen || isResolved("regeneration")) && actor.hp < 0 && !isStable && !isResolved("stabilize")) {
     const penalty = Math.abs(Math.floor(actor.hp));
+    const detail = energyDrainPenalty > 0
+      ? `Con check (${-penalty} HP, ${-energyDrainPenalty} negative level${energyDrainPenalty > 1 ? "s" : ""})`
+      : `Con check (${-penalty} penalty)`;
     prompts.push({
       id: "stabilize",
       kind: "stabilize",
       label: "Stabilize (DC 10)",
-      detail: `Con check (${-penalty} penalty)`,
+      detail,
       tone: "crimson",
       actionable: true,
     });
@@ -121,9 +150,9 @@ export function buildTurnStartStripContext(
     });
   }
 
-  // 3. Fast Healing
+  // 3. Fast Healing (CRB p. 191, Bestiary 1 p. 300: triggers for missing lethal HP OR active nonlethal damage)
   const fh = Math.max(0, Math.floor(Number(actor.fastHealing ?? 0)));
-  if (fh > 0 && actor.hp < actor.maxHp && !isResolved("fast-healing")) {
+  if (fh > 0 && needsHealing && !isResolved("fast-healing")) {
     prompts.push({
       id: "fast-healing",
       kind: "fast-healing",
@@ -134,9 +163,9 @@ export function buildTurnStartStripContext(
     });
   }
 
-  // 4. Regeneration (honoring suppression from fire/acid etc.)
+  // 4. Regeneration (honoring suppression from fire/acid etc.; triggers for missing lethal HP OR active nonlethal)
   const regen = Math.max(0, Math.floor(Number(actor.regeneration ?? 0)));
-  if (regen > 0 && actor.hp < actor.maxHp && !isResolved("regeneration")) {
+  if (regen > 0 && needsHealing && !isResolved("regeneration")) {
     if (actor.regenerationSuppressed) {
       prompts.push({
         id: "regen-suppressed",

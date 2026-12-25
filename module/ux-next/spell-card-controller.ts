@@ -34,6 +34,7 @@ import {
   buildSpellTargetInputFromToken,
   computeContextualSaveDeltaForActor,
 } from "../combat-next/target-defense-adapter";
+import { computeStabilizeCheckParams } from "../combat-next/hp-state-machine";
 import type { SaveKey } from "../engine/types";
 import {
   getActorLockKey,
@@ -1481,7 +1482,7 @@ export async function handlePF1NextSpellOrEnricherAction(
             continue;
           }
           const drPoolUpdates = (outcome.damage?.poolUpdates ?? [])
-            .filter((u) => u.kind === "dr" && Number(u.absorbed ?? 0) > 0) as unknown as readonly Record<string, unknown>[];
+            .filter((u) => (u.kind === "dr" || u.kind === "energy-resistance") && Number(u.absorbed ?? 0) > 0) as unknown as readonly Record<string, unknown>[];
           const healAmount = Math.max(0, Math.floor(Number(outcome.hpHealAmount ?? 0) || 0));
           if (outcome.finalHpDamage <= 0 && healAmount <= 0 && drPoolUpdates.length === 0) continue;
 
@@ -1542,6 +1543,14 @@ export async function handlePF1NextSpellOrEnricherAction(
               ...(saveContext ? { saveContext } : {}),
               ...(taggedRawParts.length > 0 ? { rawHitParts: taggedRawParts } : {}),
               ...(preMitigatedParts.length > 0 ? { preMitigatedParts } : {}),
+              ...(typeof outcome.damage?.regenerationSuppressed === "boolean"
+                ? {
+                    regenerationSuppressed: outcome.damage.regenerationSuppressed,
+                    ...(outcome.damage.regenerationSuppressedBy?.length
+                      ? { regenerationSuppressedBy: outcome.damage.regenerationSuppressedBy }
+                      : {}),
+                  }
+                : {}),
               ...(drPoolUpdates.length > 0 ? { drPoolUpdates } : {}),
               ...(opId ? { opId, messageId: msgId, cardTimestamp, isHiddenOrSecret } : {}),
               _locksHeld: true,
@@ -1849,31 +1858,84 @@ export async function handlePF1NextSpellOrEnricherAction(
     }
     const isSave = checkType === "fort" || checkType === "ref" || checkType === "will";
     const summaries: string[] = [];
+    let resolvedCount = 0;
     for (const actor of owned) {
       const actorRec = actor as {
         name?: string;
+        statuses?: Set<string> | readonly string[];
         setCondition?: (id: string, enabled: boolean) => Promise<unknown>;
         setConditions?: (map: Record<string, boolean>) => Promise<unknown>;
-        system?: { skills?: Record<string, { mod?: number }>; abilities?: Record<string, { mod?: number }> };
+        toggleStatusEffect?: (id: string, opts?: Record<string, unknown>) => Promise<unknown>;
+        applyDamage?: (amount: number, opts?: Record<string, unknown>) => Promise<unknown>;
+        update?: (data: Record<string, unknown>) => Promise<unknown>;
+        system?: {
+          attributes?: { hp?: { value?: number }; energyDrain?: number };
+          skills?: Record<string, { mod?: number }>;
+          abilities?: Record<string, { mod?: number }>;
+        };
       };
+
+      if (payload.checkAction === "stabilize") {
+        const stabParams = computeStabilizeCheckParams(actorRec, payload.dc);
+        if (!stabParams.eligible) {
+          const reasonMsg = stabParams.reason === "dead"
+            ? `${actorRec.name ?? "Actor"} is already dead.`
+            : stabParams.reason === "already-stable"
+              ? `${actorRec.name ?? "Actor"} is already stable.`
+              : stabParams.reason === "undead-or-construct"
+                ? `${actorRec.name ?? "Actor"} does not roll to stabilize.`
+                : stabParams.reason === "active-regeneration"
+                  ? `${actorRec.name ?? "Actor"} has active regeneration and does not need to stabilize.`
+                  : `${actorRec.name ?? "Actor"} is no longer dying.`;
+          notify?.warn?.(reasonMsg);
+          continue;
+        }
+        const nat = await rollD20Natural(runtime);
+        const total = nat + stabParams.conMod - stabParams.energyDrainPenalty;
+        const passed = total >= stabParams.dc;
+        let outcomeExtra = "";
+        if (passed) {
+          if (typeof actorRec.setConditions === "function") {
+            await actorRec.setConditions({ dying: false, stable: true });
+          } else if (typeof actorRec.setCondition === "function") {
+            await actorRec.setCondition("dying", false);
+            await actorRec.setCondition("stable", true);
+          } else if (typeof actorRec.toggleStatusEffect === "function") {
+            await actorRec.toggleStatusEffect("stable", { active: true });
+            const hasDying = actorRec.statuses instanceof Set
+              ? actorRec.statuses.has("dying")
+              : Array.isArray(actorRec.statuses) && actorRec.statuses.includes("dying");
+            if (hasDying) await actorRec.toggleStatusEffect("dying", { active: false });
+          }
+          outcomeExtra = " — Stabilized";
+        } else {
+          // CRB p. 190: Failed stabilize check loses 1 HP (and checks death at -Con)
+          if (typeof actorRec.applyDamage === "function") {
+            await actorRec.applyDamage(1, { resolveDefenses: false });
+          } else if (typeof actorRec.update === "function" && stabParams.liveHp !== null) {
+            await actorRec.update({ "system.attributes.hp.value": stabParams.liveHp - 1 });
+          }
+          const isNowDead = actorRec.statuses instanceof Set
+            ? actorRec.statuses.has("dead")
+            : Array.isArray(actorRec.statuses) && actorRec.statuses.includes("dead");
+          outcomeExtra = isNowDead ? " — Lost 1 HP (Dead)" : " — Lost 1 HP";
+        }
+        resolvedCount += 1;
+        summaries.push(`${actorRec.name ?? "Actor"}: ${total} vs DC ${stabParams.dc} (${passed ? "Pass" : "Fail"}${outcomeExtra})`);
+        continue;
+      }
+
       const nat = await rollD20Natural(runtime);
-      const mod = isSave
+      const energyDrainPenalty = Math.max(0, Math.trunc(Number(actorRec.system?.attributes?.energyDrain ?? 0) || 0));
+      const baseMod = isSave
         ? getActorSaveBonus(actor, checkType)
-        : Number(actorRec.system?.skills?.[checkType]?.mod ?? actorRec.system?.abilities?.[checkType]?.mod ?? 0) || 0;
-      const total = nat + mod;
+        : (Number(actorRec.system?.skills?.[checkType]?.mod ?? actorRec.system?.abilities?.[checkType]?.mod ?? 0) || 0) - energyDrainPenalty;
+      const total = nat + baseMod;
       const passed = payload.dc !== null && payload.dc !== undefined
         ? (isSave ? (nat === 20 || (nat !== 1 && total >= payload.dc)) : total >= payload.dc)
         : null;
       let outcomeExtra = "";
-      if (passed === true && payload.checkAction === "stabilize") {
-        if (typeof actorRec.setConditions === "function") {
-          await actorRec.setConditions({ dying: false, stable: true });
-        } else if (typeof actorRec.setCondition === "function") {
-          await actorRec.setCondition("dying", false);
-          await actorRec.setCondition("stable", true);
-        }
-        outcomeExtra = " — Stabilized";
-      } else if (passed === true && payload.checkAction === "extinguish") {
+      if (passed === true && payload.checkAction === "extinguish") {
         if (typeof actorRec.setCondition === "function") {
           await actorRec.setCondition("burning", false);
         }
@@ -1882,10 +1944,14 @@ export async function handlePF1NextSpellOrEnricherAction(
       const dcNote = payload.dc !== null && payload.dc !== undefined
         ? ` vs DC ${payload.dc} (${passed ? "Pass" : "Fail"}${outcomeExtra})`
         : "";
+      resolvedCount += 1;
       summaries.push(`${actorRec.name ?? "Actor"}: ${total}${dcNote}`);
     }
+    if (resolvedCount === 0) {
+      return { applied: false, count: 0 };
+    }
     notify?.info?.(`${checkType.toUpperCase()} — ${summaries.join("; ")}`);
-    return { applied: true, count: owned.length };
+    return { applied: true, count: resolvedCount };
   }
 
   // 8b. Bound Turn-Start Confused Behavior Roll (`pf1-next-confused`, CRB p. 566)

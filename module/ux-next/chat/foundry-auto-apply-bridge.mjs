@@ -58,13 +58,37 @@ import {
 const SYSTEM_ID = "pf1-next";
 const VALID_ACTIVE_MODES = new Set(["gm-only", "authenticated-owner"]);
 const PRIVATE_ROLL_MODES = new Set(["gmroll", "blindroll", "selfroll", "secret"]);
-const MISS_STATUSES = new Set(["miss", "fumble", "concealed-miss", "image-pop"]);
-const HIT_STATUSES = new Set(["hit", "crit", "critical", "crit-confirm", "crit-threat"]);
+// Canonical `DetailedHitStatus` sets from `action-resolver.ts` (plus legacy aliases)
+const MISS_STATUSES = new Set([
+  "miss",
+  "fumble",
+  "concealment-miss",
+  "mirror-image-popped",
+  "concealed-miss",
+  "image-pop",
+]);
+const HIT_STATUSES = new Set([
+  "hit",
+  "critical-hit",
+  "crit",
+  "critical",
+  "crit-confirm",
+  "crit-threat",
+]);
 const DEFAULT_SNAPSHOT_SETTLE_SCHEDULE_MS = Object.freeze([0, 10, 20, 40, 80, 150]);
 const SYNTHETIC_TOKEN_ACTOR_UUID_RE = /^Scene\.([^.]+)\.Token\.([^.]+)\.Actor\.([^.]+)$/;
 const SCENE_TOKEN_UUID_RE = /^Scene\.([^.]+)\.Token\.([^.]+)(?:\.Actor\.([^.]+))?$/;
 const BARE_ACTOR_UUID_RE = /^Actor\.([^.]+)$/;
-const INVISIBLE_OR_VANISH_RE = /\b(?:invisib|vanish)/i;
+// Matches true invisibility/vanish buffs while excluding counter/detection buffs (`See Invisibility`, `Invisibility Purge`, etc.)
+const NON_INVISIBILITY_COUNTER_RE = /\b(?:see|purge|reveal|negate|counter|detect|locate|dispel|suppress)\s+invisibility\b|\binvisibility\s+(?:purge|alarm|ward|detector|bane|negation|suppression)\b/i;
+const INVISIBLE_OR_VANISH_RE = /(?:^|\b)(?:(?:greater|mass|improved|swift)\s+)?invisib|\bvanish\b/i;
+
+function isInvisibilityBuffName(rawName) {
+  const name = String(rawName ?? "").trim();
+  if (!name) return false;
+  if (NON_INVISIBILITY_COUNTER_RE.test(name)) return false;
+  return INVISIBLE_OR_VANISH_RE.test(name);
+}
 
 const gmUndoReceiptStores = new WeakMap();
 
@@ -601,8 +625,31 @@ function mapRawHitParts(rawInstances) {
       ...inst,
       amount: Math.max(0, Math.floor(Number(inst?.amount ?? inst?.value ?? 0))),
       damageType: String(inst?.damageType ?? inst?.type ?? "untyped"),
+      ...(Array.isArray(inst?.secondaryDamageTypes) && inst.secondaryDamageTypes.length > 0
+        ? { secondaryDamageTypes: inst.secondaryDamageTypes }
+        : {}),
       ...(typeof inst?.hitGroup === "number" && Number.isFinite(inst.hitGroup) ? { hitGroup: inst.hitGroup } : {}),
-      ...(Array.isArray(inst?.traits) ? { traits: inst.traits } : {}),
+      ...(Array.isArray(inst?.traits) && inst.traits.length > 0 ? { traits: inst.traits } : {}),
+      ...(Array.isArray(inst?.partTraits) && inst.partTraits.length > 0 ? { partTraits: inst.partTraits } : {}),
+      ...(typeof inst?.enhancementBonus === "number" && Number.isFinite(inst.enhancementBonus)
+        ? { enhancementBonus: inst.enhancementBonus }
+        : {}),
+      ...(typeof inst?.isActualAdamantine === "boolean" ? { isActualAdamantine: inst.isActualAdamantine } : {}),
+      ...(typeof inst?.isMagical === "boolean" ? { isMagical: inst.isMagical } : {}),
+      ...(typeof inst?.isRanged === "boolean" ? { isRanged: inst.isRanged } : {}),
+      ...(typeof inst?.isAreaEffect === "boolean" ? { isAreaEffect: inst.isAreaEffect } : {}),
+      ...(typeof inst?.isWeaponAttack === "boolean" ? { isWeaponAttack: inst.isWeaponAttack } : {}),
+      ...(typeof inst?.ignoresDR === "boolean" ? { ignoresDR: inst.ignoresDR } : {}),
+      ...(typeof inst?.ignoresHardness === "boolean" ? { ignoresHardness: inst.ignoresHardness } : {}),
+      ...(typeof inst?.isNaturalAttack === "boolean" ? { isNaturalAttack: inst.isNaturalAttack } : {}),
+      ...(typeof inst?.isChannelEnergy === "boolean" ? { isChannelEnergy: inst.isChannelEnergy } : {}),
+      ...(Array.isArray(inst?.attackerDrTraits) && inst.attackerDrTraits.length > 0
+        ? { attackerDrTraits: inst.attackerDrTraits }
+        : {}),
+      ...(Array.isArray(inst?.attackerAlignmentSubtypes) && inst.attackerAlignmentSubtypes.length > 0
+        ? { attackerAlignmentSubtypes: inst.attackerAlignmentSubtypes }
+        : {}),
+      ...(inst?.nonlethal === true ? { nonlethal: true } : {}),
     }))
     .filter((p) => p.amount > 0);
   return parts.length > 0 ? parts : undefined;
@@ -616,10 +663,10 @@ function mapRawHitParts(rawInstances) {
  */
 function classifyAttackOutcome(atk) {
   let hit = null;
-  if (typeof atk?.hitStatus === "string") {
-    const status = atk.hitStatus.trim().toLowerCase();
-    if (MISS_STATUSES.has(status)) hit = false;
-    else if (HIT_STATUSES.has(status)) hit = true;
+  const normStatus = typeof atk?.hitStatus === "string" ? atk.hitStatus.trim().toLowerCase() : "";
+  if (normStatus) {
+    if (MISS_STATUSES.has(normStatus)) hit = false;
+    else if (HIT_STATUSES.has(normStatus)) hit = true;
   }
   else if (typeof atk?.hit === "boolean") {
     hit = atk.hit;
@@ -629,7 +676,10 @@ function classifyAttackOutcome(atk) {
   if (typeof atk?.criticalStatus === "string" && atk.criticalStatus.trim().length > 0) {
     criticalStatus = atk.criticalStatus.trim().toLowerCase();
   }
-  else if (atk?.hitStatus === "crit-threat") {
+  else if (normStatus === "critical-hit" || normStatus === "crit-confirm") {
+    criticalStatus = "confirmed";
+  }
+  else if (normStatus === "crit-threat") {
     criticalStatus = "threat";
   }
   else if (atk?.critConfirm?.threatened === true) {
@@ -800,10 +850,17 @@ export function extractAutoApplyCandidates(message, runtime = globalThis) {
       ? resolution.actionName.trim()
       : "Attack";
 
+    const rawByAttack = pf1Flags.rawDamageInstancesByAttack && typeof pf1Flags.rawDamageInstancesByAttack === "object"
+      ? pf1Flags.rawDamageInstancesByAttack
+      : null;
+
     if (resolution.clusteredShotsApplied === true && resolution.clusteredDamage) {
-      const netDamage = typeof resolution.clusteredDamage.totalDamage === "number"
-        ? resolution.clusteredDamage.totalDamage
-        : Number(resolution.totalFinalHpDamage ?? NaN);
+      const cd = resolution.clusteredDamage;
+      const netDamage = typeof cd.finalHpDamage === "number"
+        ? cd.finalHpDamage
+        : (typeof cd.totalDamage === "number"
+            ? cd.totalDamage
+            : Number(resolution.totalFinalHpDamage ?? NaN));
       const clusteredAttacks = Array.isArray(resolution.attacks) ? resolution.attacks : [];
       let clusteredCritStatus = "none";
       for (const atk of clusteredAttacks) {
@@ -817,6 +874,27 @@ export function extractAutoApplyCandidates(message, runtime = globalThis) {
           clusteredCritStatus = "confirmed";
         }
       }
+      let clusteredRawParts = rawByAttack ? mapRawHitParts(rawByAttack.clustered) : undefined;
+      if (!clusteredRawParts && rawByAttack) {
+        const aggregated = [];
+        for (const list of Object.values(rawByAttack)) {
+          if (Array.isArray(list)) aggregated.push(...list);
+        }
+        clusteredRawParts = mapRawHitParts(aggregated);
+      }
+      const clusteredPreMitigatedParts = Array.isArray(cd.auditLines)
+        ? cd.auditLines
+            .filter((l) => Number(l?.finalAmount ?? 0) > 0)
+            .map((l) => ({
+              damageType: String(l.damageType ?? "untyped"),
+              finalAmount: Math.floor(Number(l.finalAmount)),
+              ...(l.nonlethal ? { nonlethal: true } : {}),
+            }))
+        : undefined;
+      const clusteredPoolUpdates = Array.isArray(cd.poolUpdates)
+        ? cd.poolUpdates.filter((u) => (u?.kind === "dr" || u?.kind === "energy-resistance") && Number(u?.absorbed ?? 0) > 0)
+        : undefined;
+      const clusteredNonlethal = Math.max(0, Math.floor(Number(cd.nonlethalDamage ?? 0) || 0));
       candidates.push({
         cardType,
         isClustered: true,
@@ -837,6 +915,7 @@ export function extractAutoApplyCandidates(message, runtime = globalThis) {
         hasUnresolvedSave: false,
         saveContext: null,
         netDamage,
+        nonlethalDamage: clusteredNonlethal,
         label: `${actionName} (Clustered Shots)`,
         round,
         turn,
@@ -844,14 +923,23 @@ export function extractAutoApplyCandidates(message, runtime = globalThis) {
         isBlind: rollPrivacy.isBlind,
         isSecret: rollPrivacy.isSecret,
         isSpellOrSupernatural: false,
-        rawHitParts: undefined,
+        rawHitParts: clusteredRawParts,
+        ...(clusteredPreMitigatedParts && clusteredPreMitigatedParts.length > 0
+          ? { preMitigatedParts: clusteredPreMitigatedParts }
+          : {}),
+        ...(clusteredPoolUpdates && clusteredPoolUpdates.length > 0
+          ? { drPoolUpdates: clusteredPoolUpdates }
+          : {}),
+        ...(typeof cd.defenseAudit?.regenerationSuppressed === "boolean"
+          ? {
+              regenerationSuppressed: cd.defenseAudit.regenerationSuppressed,
+              regenerationSuppressedBy: cd.defenseAudit.regenerationSuppressedBy ?? [],
+            }
+          : {}),
       });
       return candidates;
     }
 
-    const rawByAttack = pf1Flags.rawDamageInstancesByAttack && typeof pf1Flags.rawDamageInstancesByAttack === "object"
-      ? pf1Flags.rawDamageInstancesByAttack
-      : null;
     const attacks = Array.isArray(resolution.attacks) ? resolution.attacks : [];
     for (let i = 0; i < attacks.length; i += 1) {
       const atk = attacks[i];
@@ -860,13 +948,43 @@ export function extractAutoApplyCandidates(message, runtime = globalThis) {
         ? atk.index
         : i;
       const { hit, criticalStatus } = classifyAttackOutcome(atk);
-      const netDamage = typeof atk.finalHpDamage === "number"
-        ? atk.finalHpDamage
-        : (typeof atk.damage?.totalDamage === "number" ? atk.damage.totalDamage : NaN);
+      let netDamage = NaN;
+      if (typeof atk.finalHpDamage === "number") netDamage = atk.finalHpDamage;
+      else if (typeof atk.damage?.finalHpDamage === "number") netDamage = atk.damage.finalHpDamage;
+      else if (typeof atk.damage?.totalDamage === "number") netDamage = atk.damage.totalDamage;
       const atkLabel = typeof atk.label === "string" && atk.label.trim()
         ? `${actionName} (${atk.label.trim()})`
         : actionName;
       const rawHitParts = rawByAttack ? mapRawHitParts(rawByAttack[String(hitIndex)]) : undefined;
+      const atkAuditLines = [
+        ...(Array.isArray(atk.damage?.auditLines) ? atk.damage.auditLines : []),
+        ...(Array.isArray(atk.manyshotSecondaryDamage?.auditLines) ? atk.manyshotSecondaryDamage.auditLines : []),
+      ];
+      const atkPreMitigatedParts = atkAuditLines
+        .filter((l) => Number(l?.finalAmount ?? 0) > 0)
+        .map((l) => ({
+          damageType: String(l.damageType ?? "untyped"),
+          finalAmount: Math.floor(Number(l.finalAmount)),
+          ...(l.nonlethal ? { nonlethal: true } : {}),
+        }));
+      const atkPoolUpdates = [
+        ...(Array.isArray(atk.damage?.poolUpdates) ? atk.damage.poolUpdates : []),
+        ...(Array.isArray(atk.manyshotSecondaryDamage?.poolUpdates) ? atk.manyshotSecondaryDamage.poolUpdates : []),
+      ].filter((u) => (u?.kind === "dr" || u?.kind === "energy-resistance") && Number(u?.absorbed ?? 0) > 0);
+      const atkNonlethal = Math.max(
+        0,
+        Math.floor(Number(atk.damage?.nonlethalDamage ?? 0) + Number(atk.manyshotSecondaryDamage?.nonlethalDamage ?? 0)),
+      );
+      const hasAtkRegenAudit = Boolean(atk.damage?.defenseAudit || atk.manyshotSecondaryDamage?.defenseAudit);
+      const atkRegenSup = hasAtkRegenAudit
+        ? Boolean(atk.damage?.defenseAudit?.regenerationSuppressed || atk.manyshotSecondaryDamage?.defenseAudit?.regenerationSuppressed)
+        : undefined;
+      const atkRegenBy = hasAtkRegenAudit
+        ? [...new Set([
+            ...(atk.damage?.defenseAudit?.regenerationSuppressedBy ?? []),
+            ...(atk.manyshotSecondaryDamage?.defenseAudit?.regenerationSuppressedBy ?? []),
+          ])]
+        : [];
 
       candidates.push({
         cardType,
@@ -888,6 +1006,7 @@ export function extractAutoApplyCandidates(message, runtime = globalThis) {
         hasUnresolvedSave: false,
         saveContext: null,
         netDamage,
+        nonlethalDamage: atkNonlethal,
         label: atkLabel,
         round,
         turn,
@@ -896,6 +1015,11 @@ export function extractAutoApplyCandidates(message, runtime = globalThis) {
         isSecret: rollPrivacy.isSecret,
         isSpellOrSupernatural: false,
         rawHitParts,
+        ...(atkPreMitigatedParts.length > 0 ? { preMitigatedParts: atkPreMitigatedParts } : {}),
+        ...(atkPoolUpdates.length > 0 ? { drPoolUpdates: atkPoolUpdates } : {}),
+        ...(typeof atkRegenSup === "boolean"
+          ? { regenerationSuppressed: atkRegenSup, regenerationSuppressedBy: atkRegenBy }
+          : {}),
       });
     }
     return candidates;
@@ -969,7 +1093,28 @@ export function extractAutoApplyCandidates(message, runtime = globalThis) {
     const netDamage = typeof outcome.finalHpDamage === "number"
       ? outcome.finalHpDamage
       : (typeof outcome.damage?.totalDamage === "number" ? outcome.damage.totalDamage : NaN);
-    const rawHitParts = mapRawHitParts(outcome.rawDamageParts);
+    const spellDescriptors = Array.isArray(spellResolution.spellContext?.descriptors)
+      ? spellResolution.spellContext.descriptors.filter((d) => typeof d === "string" && d.trim().length > 0)
+      : [];
+    const baseRawParts = mapRawHitParts(outcome.rawDamageParts);
+    const rawHitParts = baseRawParts && spellDescriptors.length > 0
+      ? baseRawParts.map((p) => ({
+          ...p,
+          traits: [...new Set([...(Array.isArray(p.traits) ? p.traits : []), ...spellDescriptors])],
+        }))
+      : baseRawParts;
+    const spellPreMitigatedParts = Array.isArray(outcome.damage?.partBreakdowns)
+      ? outcome.damage.partBreakdowns
+          .filter((p) => Number(p?.finalDamage ?? 0) > 0)
+          .map((p) => ({
+            damageType: String(p.damageType ?? "untyped"),
+            finalAmount: Math.floor(Number(p.finalDamage)),
+            ...(spellDescriptors.length > 0 ? { traits: spellDescriptors } : {}),
+          }))
+      : undefined;
+    const spellPoolUpdates = Array.isArray(outcome.damage?.poolUpdates)
+      ? outcome.damage.poolUpdates.filter((u) => (u?.kind === "dr" || u?.kind === "energy-resistance") && Number(u?.absorbed ?? 0) > 0)
+      : undefined;
 
     candidates.push({
       cardType,
@@ -1005,6 +1150,14 @@ export function extractAutoApplyCandidates(message, runtime = globalThis) {
       isSecret: rollPrivacy.isSecret,
       isSpellOrSupernatural: true,
       rawHitParts,
+      ...(spellPreMitigatedParts && spellPreMitigatedParts.length > 0 ? { preMitigatedParts: spellPreMitigatedParts } : {}),
+      ...(spellPoolUpdates && spellPoolUpdates.length > 0 ? { drPoolUpdates: spellPoolUpdates } : {}),
+      ...(typeof outcome.damage?.regenerationSuppressed === "boolean"
+        ? {
+            regenerationSuppressed: outcome.damage.regenerationSuppressed,
+            regenerationSuppressedBy: outcome.damage.regenerationSuppressedBy ?? [],
+          }
+        : {}),
     });
   }
 
@@ -1054,14 +1207,14 @@ function isActorOrTokenInvisible(tok, tokDoc, actor) {
       if (eff.statuses && typeof eff.statuses.has === "function" && (eff.statuses.has("invisible") || eff.statuses.has("invisibility") || eff.statuses.has("vanish"))) {
         return true;
       }
-      if (INVISIBLE_OR_VANISH_RE.test(String(eff.name ?? eff.label ?? ""))) return true;
+      if (isInvisibilityBuffName(eff.name ?? eff.label ?? "")) return true;
     }
   }
   if (actor?.items) {
     for (const item of actor.items) {
       const isBuffActive = item?.system?.active === true || item?.active === true;
       if (!item || item.type !== "buff" || !isBuffActive) continue;
-      if (INVISIBLE_OR_VANISH_RE.test(String(item.name ?? ""))) return true;
+      if (isInvisibilityBuffName(item.name ?? "")) return true;
     }
   }
   return false;
@@ -1585,6 +1738,14 @@ export async function processAutoApplyChatMessage(message, runtime = globalThis,
           const beforeSnap = readActorHealthSnapshot(targetActor);
           const hiddenActorUuids = decision.gmOnlyHistory ? new Set([targetStorageKey]) : new Set();
 
+          const candidateNonlethal = Math.max(0, Math.floor(Number(candidate.nonlethalDamage ?? 0) || 0));
+          const allNonlethalParts = Array.isArray(candidate.rawHitParts)
+            && candidate.rawHitParts.length > 0
+            && candidate.rawHitParts.every((p) => p?.nonlethal === true || String(p?.damageType ?? "").toLowerCase() === "nonlethal");
+          const effectiveApplyMode = (candidateNonlethal > 0 && candidateNonlethal >= decision.netDamage) || allNonlethalParts
+            ? "nonlethal"
+            : "damage";
+
           const actionRes = await handlePF1NextChatAction(
             {
               action: actionName,
@@ -1593,7 +1754,8 @@ export async function processAutoApplyChatMessage(message, runtime = globalThis,
               attackIndex: opAttackIndex,
               value: decision.netDamage,
               ratio: 1,
-              applyMode: "damage",
+              applyMode: effectiveApplyMode,
+              ...(candidateNonlethal > 0 ? { nonlethalDamage: candidateNonlethal } : {}),
               conditionId: null,
               duration: null,
               isSpellOrSupernatural: candidate.isSpellOrSupernatural,
@@ -1604,6 +1766,20 @@ export async function processAutoApplyChatMessage(message, runtime = globalThis,
               isHiddenOrSecret: decision.gmOnlyHistory,
               hiddenActorUuids,
               rawHitParts: candidate.rawHitParts,
+              ...(Array.isArray(candidate.preMitigatedParts) && candidate.preMitigatedParts.length > 0
+                ? { preMitigatedParts: candidate.preMitigatedParts }
+                : {}),
+              ...(Array.isArray(candidate.drPoolUpdates) && candidate.drPoolUpdates.length > 0
+                ? { drPoolUpdates: candidate.drPoolUpdates }
+                : {}),
+              ...(typeof candidate.regenerationSuppressed === "boolean"
+                ? {
+                    regenerationSuppressed: candidate.regenerationSuppressed,
+                    ...(Array.isArray(candidate.regenerationSuppressedBy) && candidate.regenerationSuppressedBy.length > 0
+                      ? { regenerationSuppressedBy: candidate.regenerationSuppressedBy }
+                      : {}),
+                  }
+                : {}),
               pinnedActors: [targetActor],
               _locksHeld: true,
             },

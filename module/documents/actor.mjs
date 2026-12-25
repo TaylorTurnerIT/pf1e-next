@@ -3,9 +3,13 @@ import { RollPF } from "@dice/roll.mjs";
 import { DEFAULT_TOKEN_SPATIAL_REGISTRY } from "@root/combat-next/aura-manager.ts";
 import {
   escalateCondition,
-  evaluateNonlethalThresholds,
   resolveConditionId,
 } from "@root/combat-next/conditions-next.ts";
+import {
+  evaluateHpStateTransition,
+  evaluateNonlethalThresholdWithTemp,
+  extractActorLifeState,
+} from "@root/combat-next/hp-state-machine.ts";
 import {
   buildFoundryFlagMapReplacePatch,
   encodeFoundryFlagKey,
@@ -2252,11 +2256,13 @@ export class ActorPF extends foundry.documents.Actor {
       const traitsList = Array.isArray(inst?.traits)
         ? inst.traits
         : (inst?.materials ? [...inst.materials] : []);
+      const partTraitsList = Array.isArray(inst?.partTraits) ? inst.partTraits : null;
       return {
         amount,
         damageType,
         ...(secondaryDamageTypes.length > 0 ? { secondaryDamageTypes } : {}),
         traits: traitsList,
+        ...(partTraitsList && partTraitsList.length > 0 ? { partTraits: partTraitsList } : {}),
         enhancementBonus: Number(inst?.enhancementBonus ?? 0),
         ...(typeof inst?.isActualAdamantine === "boolean" ? { isActualAdamantine: inst.isActualAdamantine } : {}),
         ...(typeof inst?.isMagical === "boolean" ? { isMagical: inst.isMagical } : {}),
@@ -2267,6 +2273,16 @@ export class ActorPF extends foundry.documents.Actor {
         ...(typeof inst?.isPrecision === "boolean" ? { isPrecision: inst.isPrecision } : {}),
         ...(typeof inst?.partGhostTouch === "boolean" ? { partGhostTouch: inst.partGhostTouch } : {}),
         ...(typeof inst?.partMagical === "boolean" ? { partMagical: inst.partMagical } : {}),
+        ...(typeof inst?.ignoresDR === "boolean" ? { ignoresDR: inst.ignoresDR } : {}),
+        ...(typeof inst?.ignoresHardness === "boolean" ? { ignoresHardness: inst.ignoresHardness } : {}),
+        ...(typeof inst?.isNaturalAttack === "boolean" ? { isNaturalAttack: inst.isNaturalAttack } : {}),
+        ...(typeof inst?.isChannelEnergy === "boolean" ? { isChannelEnergy: inst.isChannelEnergy } : {}),
+        ...(typeof inst?.fullDamageToObjects === "boolean" ? { fullDamageToObjects: inst.fullDamageToObjects } : {}),
+        ...(Array.isArray(inst?.attackerDrTraits) && inst.attackerDrTraits.length > 0 ? { attackerDrTraits: inst.attackerDrTraits } : {}),
+        ...(Array.isArray(inst?.attackerAlignmentSubtypes) && inst.attackerAlignmentSubtypes.length > 0
+          ? { attackerAlignmentSubtypes: inst.attackerAlignmentSubtypes }
+          : {}),
+        ...(inst?.nonlethal === true ? { nonlethal: true } : {}),
       };
     });
 
@@ -2295,6 +2311,11 @@ export class ActorPF extends foundry.documents.Actor {
         ...(options?.isSpellOrSupernatural ? { isSpellOrSupernatural: true } : {}),
         ...(typeof options?.isWeaponAttack === "boolean" ? { isWeaponAttack: options.isWeaponAttack } : {}),
         ...(typeof options?.isAreaEffect === "boolean" ? { isAreaEffect: options.isAreaEffect } : {}),
+        ...(typeof options?.ignoresDR === "boolean" ? { ignoresDR: options.ignoresDR } : {}),
+        ...(typeof options?.isChannelEnergy === "boolean" ? { isChannelEnergy: options.isChannelEnergy } : {}),
+        ...(Array.isArray(options?.attackerAlignmentSubtypes) && options.attackerAlignmentSubtypes.length > 0
+          ? { attackerAlignmentSubtypes: options.attackerAlignmentSubtypes }
+          : {}),
       },
     );
   }
@@ -3129,9 +3150,28 @@ export class ActorPF extends foundry.documents.Actor {
             ...inst,
             amount: Math.floor(Number(inst?.amount ?? inst?.value ?? 0) * preRatio),
           }));
+      const inferredAreaEffect = typeof options.isAreaEffect === "boolean"
+        ? options.isAreaEffect
+        : (scaledInstances.some((inst) => inst?.isAreaEffect === true) ? true : undefined);
+      const inferredWeaponAttack = typeof options.isWeaponAttack === "boolean"
+        ? options.isWeaponAttack
+        : (scaledInstances.some((inst) => inst?.isWeaponAttack === true) ? true : undefined);
+      const inferredIgnoresDr = typeof options.ignoresDR === "boolean"
+        ? options.ignoresDR
+        : (scaledInstances.some((inst) => inst?.ignoresDR === true) ? true : undefined);
+      const inferredChannelEnergy = typeof options.isChannelEnergy === "boolean"
+        ? options.isChannelEnergy
+        : (scaledInstances.some((inst) => inst?.isChannelEnergy === true) ? true : undefined);
       const breakdown = this.resolveDamageDefenses(scaledInstances, {
         ...(hasSaveContext ? { save: options.save } : {}),
         ...(options.isSpellOrSupernatural ? { isSpellOrSupernatural: true } : {}),
+        ...(typeof inferredAreaEffect === "boolean" ? { isAreaEffect: inferredAreaEffect } : {}),
+        ...(typeof inferredWeaponAttack === "boolean" ? { isWeaponAttack: inferredWeaponAttack } : {}),
+        ...(typeof inferredIgnoresDr === "boolean" ? { ignoresDR: inferredIgnoresDr } : {}),
+        ...(typeof inferredChannelEnergy === "boolean" ? { isChannelEnergy: inferredChannelEnergy } : {}),
+        ...(Array.isArray(options.attackerAlignmentSubtypes) && options.attackerAlignmentSubtypes.length > 0
+          ? { attackerAlignmentSubtypes: options.attackerAlignmentSubtypes }
+          : {}),
       });
       options.defenseBreakdown = breakdown;
       options._defensesResolved = true;
@@ -3268,12 +3308,101 @@ export class ActorPF extends foundry.documents.Actor {
     if (!hp) throw new Error("No health data found!");
 
     const tmp = hp.temp || 0;
+    const beforeHpSnapshot = {
+      hp: Number(hp.value ?? 0) || 0,
+      maxHp: Math.max(0, Number(hp.max ?? hp.value ?? 0) || 0),
+      tempHp: Math.max(0, tmp),
+      nonlethal: Math.max(0, Number(hp.nonlethal ?? 0) || 0),
+    };
+    const actorLifeState = extractActorLifeState(this);
+    const extractedDefensesForImmunity = extractActorDefenses(this);
+    const isImmuneToNonlethal
+      = actorLifeState.isUndead
+        || actorLifeState.isConstruct
+        || extractedDefensesForImmunity.energyImmunity.some((e) => String(e).trim().toLowerCase() === "nonlethal");
+
+    // Partition incoming positive damage into lethal vs nonlethal components (supports Sap/Merciful pure-nonlethal
+    // AND hybrid lethal+nonlethal attacks, while enforcing Undead/Construct nonlethal immunity even without damageInstances).
+    let effectiveAsNonlethal = asNonlethal;
+    let splitNonlethalDamage = 0;
+    let splitLethalDamage = value;
+    if (!useWoundsAndVigor && value > 0) {
+      if (effectiveAsNonlethal) {
+        splitNonlethalDamage = value;
+        splitLethalDamage = 0;
+      }
+      else if (typeof options.splitNonlethalAmount === "number" && Number.isFinite(options.splitNonlethalAmount) && options.splitNonlethalAmount > 0) {
+        splitNonlethalDamage = Math.min(value, Math.floor(options.splitNonlethalAmount));
+        splitLethalDamage = Math.max(0, value - splitNonlethalDamage);
+        if (splitLethalDamage === 0 && splitNonlethalDamage > 0) effectiveAsNonlethal = true;
+      }
+      else {
+        const partEntries = Array.isArray(options.defenseBreakdown?.instances) && options.defenseBreakdown.instances.length > 0
+          ? options.defenseBreakdown.instances.map((entry, idx) => ({
+              amount: Math.max(0, Math.floor(Number(entry?.finalAmount ?? entry?.finalDamage ?? entry?.amount ?? 0) || 0)),
+              nonlethal: entry?.nonlethal === true
+                || String(entry?.damageType ?? "").trim().toLowerCase() === "nonlethal"
+                || (Array.isArray(rawTypedInstances) && rawTypedInstances[idx]?.nonlethal === true),
+            }))
+          : (Array.isArray(rawTypedInstances) && rawTypedInstances.length > 0
+              ? rawTypedInstances.map((inst) => ({
+                  amount: Math.max(0, Math.floor(Number(inst?.amount ?? inst?.value ?? 0) || 0)),
+                  nonlethal: Boolean(
+                    inst?.nonlethal === true
+                    || String(inst?.damageType ?? "").trim().toLowerCase() === "nonlethal"
+                    || (inst?.types && typeof inst.types.has === "function" && inst.types.has("nonlethal")),
+                  ),
+                }))
+              : []);
+        const nlSum = partEntries.reduce((s, p) => s + (p.nonlethal ? p.amount : 0), 0);
+        const lSum = partEntries.reduce((s, p) => s + (p.nonlethal ? 0 : p.amount), 0);
+        if (nlSum > 0) {
+          if (lSum === 0) {
+            effectiveAsNonlethal = true;
+            splitNonlethalDamage = value;
+            splitLethalDamage = 0;
+          }
+          else {
+            const totalParts = nlSum + lSum;
+            splitNonlethalDamage = totalParts === value
+              ? nlSum
+              : Math.min(value, Math.round((value * nlSum) / totalParts));
+            splitLethalDamage = Math.max(0, value - splitNonlethalDamage);
+          }
+        }
+      }
+      if (isImmuneToNonlethal && splitNonlethalDamage > 0) {
+        splitNonlethalDamage = 0;
+        if (splitLethalDamage <= 0) {
+          if ((nextDrPoolFlag || nextErPoolFlag || appliedOpsUpdate) && typeof this.update === "function") {
+            const immPatch = {};
+            applyPoolMapToPatch(immPatch, "flags.pf1-next.drPoolRemaining", nextDrPoolFlag, staleDrPoolKeys);
+            applyPoolMapToPatch(immPatch, "flags.pf1-next.erPoolRemaining", nextErPoolFlag, staleErPoolKeys);
+            if (appliedOpsUpdate) immPatch["flags.pf1-next.appliedOps"] = appliedOpsUpdate;
+            await this.update(immPatch);
+          }
+          return false;
+        }
+        effectiveAsNonlethal = false;
+        value = splitLethalDamage;
+      }
+    }
+
+    const postDefenseLethalDamage = (!isHealing && !effectiveAsNonlethal)
+      ? Math.max(0, useWoundsAndVigor ? value : splitLethalDamage)
+      : 0;
 
     const updateData = {};
 
     // Wounds & Vigor vs Normal Hit Points
     let nonlethalTransition = null;
+    let hpTransition = null;
     let shouldClearBleedCondition = false;
+    let finalHpAfter = beforeHpSnapshot.hp;
+    let finalTempAfter;
+    let finalNonlethalAfter = beforeHpSnapshot.nonlethal;
+    let totalTempConsumed;
+
     if (useWoundsAndVigor) {
       const currentHealth = hp.value;
       let woundAdjust = 0;
@@ -3285,11 +3414,15 @@ export class ActorPF extends foundry.documents.Actor {
 
       // Temp HP adjustment
       const dt = value > 0 ? Math.min(tmp, value) : 0;
+      totalTempConsumed = dt;
       value -= dt;
 
       // Nonlethal damage
       if (asNonlethal && value > 0) {
-        if (currentHealth > 0) {
+        if (isImmuneToNonlethal) {
+          value = 0;
+        }
+        else if (currentHealth > 0) {
           value = Math.min(currentHealth, value);
         }
         else {
@@ -3311,7 +3444,9 @@ export class ActorPF extends foundry.documents.Actor {
         }
 
         if (newHP !== hp.value) updateData["system.attributes.vigor.value"] = newHP;
+        finalHpAfter = newHP;
       }
+      finalTempAfter = Math.max(0, tmp - dt);
 
       if (woundAdjust !== 0) {
         const wounds = this.system.attributes.wounds;
@@ -3320,36 +3455,61 @@ export class ActorPF extends foundry.documents.Actor {
     }
     // Normal Hit Points
     else {
-      // Nonlethal damage
       let nld = 0;
-      if (asNonlethal) {
-        if (value > 0) {
-          nld = Math.min(hp.max - hp.nonlethal, value);
-          value -= nld;
-        }
-        // Nonlethal healing
-        else if (value < 0) {
+      let lethalIncoming = 0;
+      let dt = 0;
+      let remainingTemp = Math.max(0, tmp);
+
+      if (isHealing) {
+        if (asNonlethal) {
           nld = value;
-          value = 0;
+          lethalIncoming = 0;
+        }
+        else {
+          lethalIncoming = value;
+          if (dualHeal) {
+            nld = value;
+          }
         }
       }
-      // Dual healing heals also nonlethal
-      else if (isHealing && dualHeal) {
-        nld = value;
+      else {
+        // PF1e CRB p. 190: Temporary HP absorbs ANY incoming damage (lethal and nonlethal) first!
+        if (splitLethalDamage > 0) {
+          const dtLethal = Math.min(remainingTemp, splitLethalDamage);
+          remainingTemp -= dtLethal;
+          dt += dtLethal;
+          lethalIncoming += splitLethalDamage - dtLethal;
+        }
+        if (splitNonlethalDamage > 0) {
+          const dtNonlethal = Math.min(remainingTemp, splitNonlethalDamage);
+          dt += dtNonlethal;
+          const remainingNl = splitNonlethalDamage - dtNonlethal;
+          // Clamp nonlethal room >= 0 so `nonlethal > hp.max` (e.g., Rage ending) NEVER amplifies lethal damage!
+          const nonlethalRoom = Math.max(0, (hp.max || 0) - (hp.nonlethal || 0));
+          nld = Math.min(nonlethalRoom, remainingNl);
+          const overflowLethal = Math.max(0, remainingNl - nld);
+          lethalIncoming += overflowLethal;
+        }
       }
 
-      // Temp HP adjustment
-      const dt = isHealing ? 0 : Math.min(tmp, value);
-
-      // Create update data
+      totalTempConsumed = dt;
       const nextNonlethal = nld === 0 ? (hp.nonlethal || 0) : Math.max(0, (hp.nonlethal || 0) + nld);
+      const nextTemp = Math.max(0, tmp - dt);
       if (nld !== 0) updateData["system.attributes.hp.nonlethal"] = nextNonlethal;
-      if (dt !== 0) updateData["system.attributes.hp.temp"] = tmp - dt;
-      const newHp = Math.min(hp.value - (value - dt), hp.max);
+      if (dt !== 0) updateData["system.attributes.hp.temp"] = nextTemp;
+      const newHp = Math.min(hp.value - lethalIncoming, hp.max);
       if (newHp !== hp.value) updateData["system.attributes.hp.value"] = newHp;
 
-      // PF1e CRB p. 191 nonlethal thresholds: nonlethal === HP -> staggered, nonlethal > HP -> unconscious
-      nonlethalTransition = evaluateNonlethalThresholds(newHp, nextNonlethal);
+      finalHpAfter = newHp;
+      finalTempAfter = nextTemp;
+      finalNonlethalAfter = nextNonlethal;
+
+      // PF1e CRB pp. 190–191 nonlethal thresholds (including Temp HP in effective HP total)
+      const nlEval = evaluateNonlethalThresholdWithTemp(newHp, nextTemp, nextNonlethal);
+      nonlethalTransition = {
+        threshold: nlEval.threshold,
+        conditionToApply: nlEval.conditionToApply,
+      };
       options.nonlethalTransition = nonlethalTransition;
       if (callerOptions) callerOptions.nonlethalTransition = nonlethalTransition;
 
@@ -3371,92 +3531,228 @@ export class ActorPF extends foundry.documents.Actor {
       }
     }
 
+    // Reconcile per-source Temp HP tracker when Temp HP is absorbed by damage
+    if (totalTempConsumed > 0 && this.flags?.["pf1-next"]?.tempHpSources && typeof this.flags["pf1-next"].tempHpSources === "object") {
+      if (finalTempAfter <= 0) {
+        updateData["flags.pf1-next.-=tempHpSources"] = null;
+      }
+      else {
+        const nextSources = {};
+        let drain = totalTempConsumed;
+        for (const [k, rawAmt] of Object.entries(this.flags["pf1-next"].tempHpSources)) {
+          const amt = Math.max(0, Math.floor(Number(rawAmt) || 0));
+          if (amt <= 0) continue;
+          if (drain > 0) {
+            const take = Math.min(amt, drain);
+            drain -= take;
+            if (amt > take) nextSources[k] = amt - take;
+          }
+          else {
+            nextSources[k] = amt;
+          }
+        }
+        updateData["flags.pf1-next.tempHpSources"] = nextSources;
+      }
+    }
+
     applyPoolMapToPatch(updateData, "flags.pf1-next.drPoolRemaining", nextDrPoolFlag, staleDrPoolKeys);
     applyPoolMapToPatch(updateData, "flags.pf1-next.erPoolRemaining", nextErPoolFlag, staleErPoolKeys);
     if (appliedOpsUpdate) {
       updateData["flags.pf1-next.appliedOps"] = appliedOpsUpdate;
     }
 
-    // Track Regeneration suppression when lethal damage of a suppressing type (e.g. fire/acid for a Troll) lands
-    if (value > 0 && !asNonlethal) {
-      const normalizeBypassToken = (raw) => {
-        const kebab = String(raw ?? "")
-          .trim()
-          .replaceAll(/([a-z])([A-Z])/g, "$1-$2")
-          .toLowerCase()
-          .replaceAll(/[\s_]+/g, "-");
-        if (kebab === "alchemical-silver" || kebab === "silvered") return "silver";
-        return kebab;
-      };
-      const rawRegen = String(this.system?.traits?.regen ?? "").trim();
-      const explicitRegen = this.flags?.["pf1-next"]?.regeneration;
-      const suppressTypes = new Set();
-      for (const list of [explicitRegen?.suppressedByDamageTypes, explicitRegen?.suppressedBy]) {
-        if (Array.isArray(list)) {
-          for (const t of list) {
-            const norm = normalizeBypassToken(t);
-            if (norm) suppressTypes.add(norm);
-          }
-        }
+    // Track Regeneration suppression when lethal damage of a suppressing type (e.g. fire/acid for a Troll) lands.
+    // Checked against `postDefenseLethalDamage > 0` so Temp HP absorption / Wounds & Vigor do NOT mask valid suppression!
+    let regenSuppressedThisHit = false;
+    if (postDefenseLethalDamage > 0 && !effectiveAsNonlethal) {
+      const existingSupTurns = Math.max(
+        0,
+        Math.floor(Number(this.flags?.["pf1-next"]?.regenSuppressed?.turnsRemaining ?? 0) || 0),
+      );
+      if (options.defenseBreakdown?.regenerationSuppressed === true) {
+        const byList = Array.isArray(options.defenseBreakdown.regenerationSuppressedBy)
+          ? options.defenseBreakdown.regenerationSuppressedBy.filter(Boolean)
+          : [];
+        const matchedType = String(byList[0] ?? "damage");
+        updateData["flags.pf1-next.regenSuppressed"] = {
+          suppressedBy: matchedType,
+          turnsRemaining: Math.max(existingSupTurns, 1),
+          round: globalThis.game?.combat?.round ?? null,
+          worldTime: globalThis.game?.time?.worldTime ?? 0,
+        };
+        regenSuppressedThisHit = true;
       }
-      if (rawRegen) {
-        const regenTokenRe = /\b(alchemical\s+silver|cold[\s_-]+iron|ghost[\s_-]+touch|adamantine|bludgeoning|piercing|slashing|silver(?:ed)?|electric(?:ity)?|epic|acid|fire|cold|sonic|force|positive|negative|good|evil|lawful|chaotic)\b/gi;
-        const paren = /\(([^)]+)\)/.exec(rawRegen)?.[1] ?? rawRegen.replace(/^\d+\s*\/?\s*/, "");
-        for (const segment of paren.split(/\bor\b|\band\b|[,;/]+/i)) {
-          regenTokenRe.lastIndex = 0;
-          for (let m = regenTokenRe.exec(segment); m !== null; m = regenTokenRe.exec(segment)) {
-            const clean = normalizeBypassToken(m[1]);
-            if (clean) suppressTypes.add(clean);
-          }
-        }
-      }
-      if (suppressTypes.size > 0) {
-        const positiveAmount = (entry) => Number(
-          entry?.finalAmount ?? entry?.finalDamage ?? entry?.amount ?? entry?.value ?? 0,
-        ) > 0;
-        let rawSources = [];
-        if (Array.isArray(options.defenseBreakdown?.instances)) {
-          rawSources = options.defenseBreakdown.instances.map((entry, idx) => ({
-            entry,
-            input: Array.isArray(rawTypedInstances) ? rawTypedInstances[idx] : null,
-          }));
-        }
-        else if (Array.isArray(options.defenseBreakdown?.partBreakdowns)) {
-          rawSources = options.defenseBreakdown.partBreakdowns.map((entry, idx) => ({
-            entry,
-            input: Array.isArray(rawTypedInstances) ? rawTypedInstances[idx] : null,
-          }));
-        }
-        else if (Array.isArray(rawTypedInstances)) {
-          rawSources = rawTypedInstances.map((entry) => ({ entry, input: entry }));
-        }
-        let matchedType = null;
-        for (const { entry, input } of rawSources) {
-          if (!positiveAmount(entry)) continue;
-          const candidates = [];
-          for (const src of [entry, input]) {
-            if (!src) continue;
-            if (src.damageType) candidates.push(src.damageType);
-            if (src.types) candidates.push(...src.types);
-            if (Array.isArray(src.traits)) candidates.push(...src.traits);
-            if (src.materials) candidates.push(...src.materials);
-          }
-          for (const rawCand of candidates) {
-            const norm = normalizeBypassToken(rawCand);
-            if (norm && suppressTypes.has(norm)) {
-              matchedType = norm;
-              break;
+      else if (options.defenseBreakdown?.regenerationSuppressed !== false) {
+        const ENERGY_DAMAGE_TYPES = new Set([
+          "fire", "cold", "electricity", "acid", "sonic", "force", "positive", "negative",
+        ]);
+        const WEAPON_TRAIT_TOKENS = new Set([
+          "silver", "cold-iron", "adamantine", "magic", "epic",
+          "good", "evil", "lawful", "chaotic",
+          "bludgeoning", "piercing", "slashing", "ghost-touch",
+        ]);
+        const normalizeBypassToken = (raw) => {
+          const kebab = String(raw ?? "")
+            .trim()
+            .replaceAll(/([a-z])([A-Z])/g, "$1-$2")
+            .toLowerCase()
+            .replaceAll(/[\s_]+/g, "-");
+          if (kebab === "alchemical-silver" || kebab === "silvered") return "silver";
+          if (kebab === "electric") return "electricity";
+          if (kebab === "coldiron") return "cold-iron";
+          return kebab;
+        };
+        const rawRegen = String(this.system?.traits?.regen ?? "").trim();
+        const explicitRegen = this.flags?.["pf1-next"]?.regeneration;
+        // Each alternative in `suppressClauses` is an array of required tokens (AND within clause, OR across clauses).
+        const suppressClauses = [];
+        for (const list of [explicitRegen?.suppressedByDamageTypes, explicitRegen?.suppressedBy]) {
+          if (Array.isArray(list)) {
+            for (const t of list) {
+              const norm = normalizeBypassToken(t);
+              if (norm) suppressClauses.push([norm]);
             }
           }
-          if (matchedType) break;
         }
-        if (matchedType) {
-          updateData["flags.pf1-next.regenSuppressed"] = {
-            suppressedBy: matchedType,
-            turnsRemaining: 1,
-            round: globalThis.game?.combat?.round ?? null,
-            worldTime: globalThis.game?.time?.worldTime ?? 0,
-          };
+        if (rawRegen) {
+          const regenTokenRe = /\b(alchemical\s+silver|cold[\s_-]+iron|ghost[\s_-]+touch|adamantine|bludgeoning|piercing|slashing|silver(?:ed)?|electric(?:ity)?|epic|acid|fire|cold|sonic|force|positive|negative|good|evil|lawful|chaotic)\b/gi;
+          const paren = /\(([^)]+)\)/.exec(rawRegen)?.[1] ?? rawRegen.replace(/^\d+\s*\/?\s*/, "");
+          for (const orSegment of paren.split(/\bor\b|[,;/]+/i)) {
+            const andParts = orSegment.split(/\band\b/i);
+            const clauseTokens = [];
+            for (const andSeg of andParts) {
+              regenTokenRe.lastIndex = 0;
+              for (let m = regenTokenRe.exec(andSeg); m !== null; m = regenTokenRe.exec(andSeg)) {
+                const clean = normalizeBypassToken(m[1]);
+                if (clean && !clauseTokens.includes(clean)) clauseTokens.push(clean);
+              }
+            }
+            if (clauseTokens.length > 0) suppressClauses.push(clauseTokens);
+          }
+        }
+        if (suppressClauses.length > 0) {
+          const positiveAmount = (entry) => Number(
+            entry?.finalAmount ?? entry?.finalDamage ?? entry?.amount ?? entry?.value ?? 0,
+          ) > 0;
+          let rawSources = [];
+          if (Array.isArray(options.defenseBreakdown?.instances)) {
+            rawSources = options.defenseBreakdown.instances.map((entry, idx) => ({
+              entry,
+              input: Array.isArray(rawTypedInstances) ? rawTypedInstances[idx] : null,
+            }));
+          }
+          else if (Array.isArray(options.defenseBreakdown?.partBreakdowns)) {
+            rawSources = options.defenseBreakdown.partBreakdowns.map((entry, idx) => ({
+              entry,
+              input: Array.isArray(rawTypedInstances) ? rawTypedInstances[idx] : null,
+            }));
+          }
+          else if (Array.isArray(rawTypedInstances)) {
+            rawSources = rawTypedInstances.map((entry) => ({ entry, input: entry }));
+          }
+          let matchedType = null;
+          for (const { entry, input } of rawSources) {
+            if (!positiveAmount(entry)) continue;
+            const partTypeNorm = normalizeBypassToken(entry?.damageType ?? input?.damageType ?? "");
+            const isEnergyRider = ENERGY_DAMAGE_TYPES.has(partTypeNorm)
+              && options.isSpellOrSupernatural !== true
+              && entry?.isSpellOrSupernatural !== true
+              && input?.isSpellOrSupernatural !== true;
+            const tokenSet = new Set();
+            const addToken = (tok) => {
+              const norm = normalizeBypassToken(tok);
+              if (norm) tokenSet.add(norm);
+            };
+            if (partTypeNorm) tokenSet.add(partTypeNorm);
+            for (const src of [entry, input]) {
+              if (!src) continue;
+              if (src.types) {
+                for (const t of src.types) addToken(t);
+              }
+              if (Array.isArray(src.secondaryDamageTypes)) {
+                for (const s of src.secondaryDamageTypes) addToken(s);
+              }
+              if (Array.isArray(src.partTraits)) {
+                for (const pt of src.partTraits) addToken(pt);
+              }
+              // Guard energy riders on weapons from inheriting weapon material/alignment traits (e.g., Silver Flaming sword)
+              if (Array.isArray(src.traits)) {
+                for (const tr of src.traits) {
+                  const normTr = normalizeBypassToken(tr);
+                  if (!normTr) continue;
+                  if (isEnergyRider && WEAPON_TRAIT_TOKENS.has(normTr)) continue;
+                  tokenSet.add(normTr);
+                }
+              }
+              if (!isEnergyRider && src.materials) {
+                for (const mat of src.materials) addToken(mat);
+              }
+              if (!isEnergyRider && src.isActualAdamantine === true) {
+                tokenSet.add("adamantine");
+              }
+            }
+            for (const clause of suppressClauses) {
+              if (clause.every((req) => tokenSet.has(req))) {
+                matchedType = clause.join(" and ");
+                break;
+              }
+            }
+            if (matchedType) break;
+          }
+          if (matchedType) {
+            updateData["flags.pf1-next.regenSuppressed"] = {
+              suppressedBy: matchedType,
+              turnsRemaining: Math.max(existingSupTurns, 1),
+              round: globalThis.game?.combat?.round ?? null,
+              worldTime: globalThis.game?.time?.worldTime ?? 0,
+            };
+            regenSuppressedThisHit = true;
+          }
+        }
+      }
+    }
+
+    // Evaluate canonical PF1e RAW HP / Death / Disabled / Dying / Healing / Massive Damage state machine
+    if (!useWoundsAndVigor) {
+      let massiveDamageEnabled = options.massiveDamage === true;
+      if (!massiveDamageEnabled) {
+        try {
+          massiveDamageEnabled = Boolean(globalThis.game?.settings?.get?.(PF1CONST.SYSTEM_ID, "massiveDamage"));
+        }
+        catch {
+          massiveDamageEnabled = false;
+        }
+      }
+      const effectiveLifeState = regenSuppressedThisHit
+        ? { ...actorLifeState, regenerationSuppressed: true }
+        : actorLifeState;
+      const lethalHealed = isHealing && !asNonlethal ? Math.max(0, finalHpAfter - beforeHpSnapshot.hp) : 0;
+      const lethalDamaged = isHealing ? 0 : Math.max(0, beforeHpSnapshot.hp - finalHpAfter);
+      hpTransition = evaluateHpStateTransition(
+        beforeHpSnapshot,
+        {
+          hp: finalHpAfter,
+          maxHp: beforeHpSnapshot.maxHp,
+          tempHp: finalTempAfter,
+          nonlethal: finalNonlethalAfter,
+        },
+        effectiveLifeState,
+        {
+          singleAttackDamage: postDefenseLethalDamage,
+          massiveDamageEnabled,
+          isHealing,
+          lethalHealingAmount: lethalHealed,
+          lethalDamageApplied: lethalDamaged,
+        },
+      );
+      options.hpTransition = hpTransition;
+      if (callerOptions) callerOptions.hpTransition = hpTransition;
+      if (hpTransition.massiveDamageTriggered) {
+        options.massiveDamageTriggered = true;
+        options.massiveDamageSaveDc = hpTransition.massiveDamageSaveDc;
+        if (callerOptions) {
+          callerOptions.massiveDamageTriggered = true;
+          callerOptions.massiveDamageSaveDc = hpTransition.massiveDamageSaveDc;
         }
       }
     }
@@ -3467,11 +3763,23 @@ export class ActorPF extends foundry.documents.Actor {
       return updated;
     }
 
-    // Master Spec v2.5 L2.5: stop Bleed condition on magical HP healing & apply CRB p. 191 nonlethal thresholds
+    // Master Spec v2.5 L2.5 + Wave 3B: stop Bleed on magical HP healing & commit HP/Death/Nonlethal transitions
     if (shouldClearBleedCondition && this.statuses?.has?.("bleed") && typeof this.setConditions === "function") {
       await this.setConditions({ bleed: false });
     }
-    if (
+    if (hpTransition && options.applyHpConditions !== false && typeof this.setConditions === "function") {
+      const condPatch = { ...hpTransition.conditionPatch };
+      if (options.applyNonlethalConditions === false) {
+        if (hpTransition.lifeState === "alive") {
+          delete condPatch.staggered;
+          delete condPatch.unconscious;
+        }
+      }
+      if (Object.keys(condPatch).length > 0) {
+        await this.setConditions(condPatch);
+      }
+    }
+    else if (
       nonlethalTransition?.conditionToApply
       && options.applyNonlethalConditions !== false
       && typeof this.setConditions === "function"
@@ -3585,16 +3893,69 @@ export class ActorPF extends foundry.documents.Actor {
    * @param {boolean} [options.set] - If true, the temporary hit points are set to the provide value instead of added to existing.
    * @returns {ReturnType<typeof this.update>} - Updated document or undefined if no update occurred
    */
-  async addTempHP(value, { set = false } = {}) {
+  async addTempHP(value, { set = false, sourceTag = null } = {}) {
     /** @type {pf1.applications.settings.HealthConfigModel} */
     const healthConfig = game.settings.get(PF1CONST.SYSTEM_ID, "healthConfig");
     const hpActorConfig = healthConfig.getActorConfig(this);
     const vigor = hpActorConfig.rules.useWoundsAndVigor;
+    const poolKey = vigor ? "vigor" : "hp";
 
-    const curTHP = (vigor ? this.system.attributes.vigor.temp : this.system.attributes.hp.temp) || 0;
-    const newTHP = Math.max(0, set ? value : curTHP + value);
+    const curTHP = Math.max(0, Number(vigor ? this.system.attributes.vigor.temp : this.system.attributes.hp.temp) || 0);
+    const normTag = typeof sourceTag === "string" && sourceTag.trim().length > 0
+      ? encodeFoundryFlagKey(sourceTag.trim().toLowerCase())
+      : null;
 
-    return this.update({ system: { attributes: { [vigor ? "vigor" : "hp"]: { temp: newTHP } } } });
+    if (!normTag) {
+      const newTHP = Math.max(0, set ? value : curTHP + value);
+      const patch = { system: { attributes: { [poolKey]: { temp: newTHP } } } };
+      if (set && newTHP <= 0 && this.flags?.["pf1-next"]?.tempHpSources) {
+        patch["flags.pf1-next.-=tempHpSources"] = null;
+      }
+      return this.update(patch);
+    }
+
+    // PF1e CRB p. 208: Temporary HP from the same source does NOT stack (keep higher); distinct sources stack!
+    const incoming = Math.max(0, Math.floor(Number(value) || 0));
+    const rawSources = this.flags?.["pf1-next"]?.tempHpSources;
+    const nextSources = {};
+    let trackedSum = 0;
+    if (curTHP > 0 && rawSources && typeof rawSources === "object") {
+      for (const [k, v] of Object.entries(rawSources)) {
+        const amt = Math.max(0, Math.floor(Number(v) || 0));
+        if (amt > 0) {
+          nextSources[k] = amt;
+          trackedSum += amt;
+        }
+      }
+      // Reconcile tracked entries if damage reduced curTHP outside addTempHP
+      if (trackedSum > curTHP) {
+        let excess = trackedSum - curTHP;
+        for (const k of Object.keys(nextSources)) {
+          if (excess <= 0) break;
+          const take = Math.min(nextSources[k], excess);
+          nextSources[k] -= take;
+          excess -= take;
+          if (nextSources[k] <= 0) delete nextSources[k];
+        }
+        trackedSum = curTHP;
+      }
+    }
+    const untaggedRemainder = Math.max(0, curTHP - trackedSum);
+    const prevForTag = nextSources[normTag] ?? 0;
+    const resolvedForTag = set ? incoming : Math.max(prevForTag, incoming);
+    if (resolvedForTag > 0) {
+      nextSources[normTag] = resolvedForTag;
+    }
+    else {
+      delete nextSources[normTag];
+    }
+    const newTrackedSum = Object.values(nextSources).reduce((s, n) => s + n, 0);
+    const newTHP = Math.max(0, untaggedRemainder + newTrackedSum);
+
+    return this.update({
+      [`system.attributes.${poolKey}.temp`]: newTHP,
+      "flags.pf1-next.tempHpSources": nextSources,
+    });
   }
 
   /**

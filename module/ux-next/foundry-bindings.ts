@@ -14,6 +14,10 @@ import {
   renderEnricherHtml,
 } from "../chat/next-enrichers";
 import type { FullAttackResolutionResult } from "../combat-next/action-resolver";
+import {
+  computeStabilizeCheckParams,
+  extractActorLifeState,
+} from "../combat-next/hp-state-machine";
 import type { SpellCastResolution } from "../combat-next/spell-resolver";
 import { extractActorDefenses } from "../combat-next/target-defense-adapter";
 import {
@@ -273,13 +277,40 @@ function mapRawHitPartsForLivePools(
 ): ChatActionPayload["rawHitParts"] {
   if (!Array.isArray(rawInstances) || rawInstances.length === 0) return undefined;
   const parts = rawInstances
-    .map((inst) => ({
-      ...inst,
-      amount: Math.max(0, Math.floor(Number(inst?.amount ?? inst?.value ?? 0))),
-      damageType: String(inst?.damageType ?? inst?.type ?? "untyped"),
-      ...(typeof inst?.hitGroup === "number" && Number.isFinite(inst.hitGroup) ? { hitGroup: inst.hitGroup } : {}),
-      ...(Array.isArray(inst?.traits) ? { traits: inst.traits as readonly string[] } : {}),
-    }))
+    .map((inst) => {
+      const traitsList = Array.isArray(inst?.traits) ? (inst.traits as readonly string[]) : undefined;
+      const partTraitsList = Array.isArray(inst?.partTraits) ? (inst.partTraits as readonly string[]) : undefined;
+      return {
+        ...inst,
+        amount: Math.max(0, Math.floor(Number(inst?.amount ?? inst?.value ?? 0))),
+        damageType: String(inst?.damageType ?? inst?.type ?? "untyped"),
+        ...(Array.isArray(inst?.secondaryDamageTypes) && inst.secondaryDamageTypes.length > 0
+          ? { secondaryDamageTypes: inst.secondaryDamageTypes as readonly string[] }
+          : {}),
+        ...(typeof inst?.hitGroup === "number" && Number.isFinite(inst.hitGroup) ? { hitGroup: inst.hitGroup } : {}),
+        ...(traitsList && traitsList.length > 0 ? { traits: traitsList } : {}),
+        ...(partTraitsList && partTraitsList.length > 0 ? { partTraits: partTraitsList } : {}),
+        ...(typeof inst?.enhancementBonus === "number" && Number.isFinite(inst.enhancementBonus)
+          ? { enhancementBonus: inst.enhancementBonus }
+          : {}),
+        ...(typeof inst?.isActualAdamantine === "boolean" ? { isActualAdamantine: inst.isActualAdamantine } : {}),
+        ...(typeof inst?.isMagical === "boolean" ? { isMagical: inst.isMagical } : {}),
+        ...(typeof inst?.isRanged === "boolean" ? { isRanged: inst.isRanged } : {}),
+        ...(typeof inst?.isAreaEffect === "boolean" ? { isAreaEffect: inst.isAreaEffect } : {}),
+        ...(typeof inst?.isWeaponAttack === "boolean" ? { isWeaponAttack: inst.isWeaponAttack } : {}),
+        ...(typeof inst?.ignoresDR === "boolean" ? { ignoresDR: inst.ignoresDR } : {}),
+        ...(typeof inst?.ignoresHardness === "boolean" ? { ignoresHardness: inst.ignoresHardness } : {}),
+        ...(typeof inst?.isNaturalAttack === "boolean" ? { isNaturalAttack: inst.isNaturalAttack } : {}),
+        ...(typeof inst?.isChannelEnergy === "boolean" ? { isChannelEnergy: inst.isChannelEnergy } : {}),
+        ...(Array.isArray(inst?.attackerDrTraits) && inst.attackerDrTraits.length > 0
+          ? { attackerDrTraits: inst.attackerDrTraits as readonly string[] }
+          : {}),
+        ...(Array.isArray(inst?.attackerAlignmentSubtypes) && inst.attackerAlignmentSubtypes.length > 0
+          ? { attackerAlignmentSubtypes: inst.attackerAlignmentSubtypes as readonly string[] }
+          : {}),
+        ...(inst?.nonlethal === true ? { nonlethal: true } : {}),
+      };
+    })
     .filter((p) => p.amount > 0);
   return parts.length > 0 ? parts : undefined;
 }
@@ -1357,6 +1388,11 @@ export function registerPF1NextRuntime(
                   beforeByUuid.set(snap.actorUuid, snap);
                   actorsByUuid.set(snap.actorUuid, a);
                 }
+                const resSourceAll =
+                  (msgFlags?.resolution && typeof msgFlags.resolution === "object"
+                    ? (msgFlags.resolution as FullAttackResolutionResult)
+                    : null)
+                  ?? (runtime.game?.user?.isGM ? findPersistedGmSnapshot(clickedMsgId, runtime)?.resolution ?? null : null);
                 for (const idx of indices) {
                   const rowBtn = (root as { querySelector?: (sel: string) => { dataset?: Record<string, string | undefined> } | null })
                     ?.querySelector?.(`[data-action="applyDamageNext"][data-attack-index="${idx}"][data-ratio="1"]`);
@@ -1367,6 +1403,36 @@ export function registerPF1NextRuntime(
                     : null;
                   const rowPreMit = rowBtn?.dataset?.preMitigated === "true";
                   const rawHitParts = mapRawHitPartsForLivePools(rowRawInst);
+                  const atkAll = Array.isArray(resSourceAll?.attacks)
+                    ? (resSourceAll.attacks.find((a) => a.index === idx) ?? resSourceAll.attacks[idx])
+                    : undefined;
+                  const rowNonlethalDamage = rowPreMit && atkAll
+                    ? Math.max(0, Math.floor(Number(atkAll.damage?.nonlethalDamage ?? 0) + Number(atkAll.manyshotSecondaryDamage?.nonlethalDamage ?? 0)))
+                    : 0;
+                  const rowPreMitParts = rowPreMit && atkAll
+                    ? [
+                        ...(atkAll.damage?.auditLines ?? []),
+                        ...(atkAll.manyshotSecondaryDamage?.auditLines ?? []),
+                      ]
+                        .filter((l) => l.finalAmount > 0)
+                        .map((l) => ({
+                          damageType: l.damageType,
+                          finalAmount: l.finalAmount,
+                          ...(l.nonlethal ? { nonlethal: true } : {}),
+                        }))
+                    : [];
+                  const rowRegenSup = rowPreMit && atkAll
+                    ? Boolean(
+                        atkAll.damage?.defenseAudit?.regenerationSuppressed
+                        || atkAll.manyshotSecondaryDamage?.defenseAudit?.regenerationSuppressed,
+                      )
+                    : undefined;
+                  const rowRegenSupBy = rowPreMit && atkAll
+                    ? [...new Set([
+                        ...(atkAll.damage?.defenseAudit?.regenerationSuppressedBy ?? []),
+                        ...(atkAll.manyshotSecondaryDamage?.defenseAudit?.regenerationSuppressedBy ?? []),
+                      ])]
+                    : [];
                   const hitPayload: ChatActionPayload = {
                     ...basePayload,
                     action: "applyDamageNext",
@@ -1378,9 +1444,14 @@ export function registerPF1NextRuntime(
                     ...(allRecipientsHidden ? { isHiddenOrSecret: true } : {}),
                     ...(clickedMsgId ? { messageId: clickedMsgId, cardTimestamp } : {}),
                     ...(rawHitParts && rawHitParts.length > 0 ? { rawHitParts } : {}),
+                    ...(rowNonlethalDamage > 0 ? { nonlethalDamage: rowNonlethalDamage } : {}),
                     ...(!rowPreMit && Array.isArray(rowRawInst) && rowRawInst.length > 0
                       ? { damageInstances: rowRawInst, resolveDefenses: true }
-                      : {}),
+                      : {
+                          ...(rowPreMitParts.length > 0 ? { preMitigatedParts: rowPreMitParts } : {}),
+                          ...(typeof rowRegenSup === "boolean" ? { regenerationSuppressed: rowRegenSup } : {}),
+                          ...(rowRegenSupBy.length > 0 ? { regenerationSuppressedBy: rowRegenSupBy } : {}),
+                        }),
                   };
                   const outcome = await handlePF1NextChatAction(hitPayload, runtime);
                   if (outcome.applied || (outcome.mitigatedZeroCount ?? 0) > 0) {
@@ -1574,10 +1645,13 @@ export function registerPF1NextRuntime(
             ? typedInstances.reduce((sum, inst) => sum + Math.max(0, Number(inst?.amount ?? inst?.value ?? 0)), 0)
             : null;
 
-          // When the GM clicks Apply on a pre-mitigated strike OR spell card, forward finite DR pool updates
-          // (e.g., Stoneskin) AND positive resolved damage parts (for Troll Regeneration suppression)!
+          // When the GM clicks Apply on a pre-mitigated strike OR spell card, forward finite DR/ER pool updates,
+          // positive resolved damage parts (with nonlethal & traits), AND canonical regeneration suppression!
           let preMitigatedDrPoolUpdates: readonly Record<string, unknown>[] | undefined;
-          let preMitigatedParts: readonly { readonly damageType: string; readonly finalAmount: number }[] | undefined;
+          let preMitigatedParts: ChatActionPayload["preMitigatedParts"];
+          let preMitigatedRegenSuppressed: boolean | undefined;
+          let preMitigatedRegenSuppressedBy: readonly string[] | undefined;
+          let preMitigatedNonlethalDamage = 0;
           let targetOutcomeIsHiddenOrSecret = false;
           const clickedMsgId = typeof msgObj?.id === "string" && msgObj.id.length > 0 ? msgObj.id : null;
           if (sameTargetAlreadyMitigated && msgFlags?.type === "strike-attack" && basePayload.action !== "applyConditionNext") {
@@ -1588,8 +1662,23 @@ export function registerPF1NextRuntime(
               ?? (runtime.game?.user?.isGM ? findPersistedGmSnapshot(clickedMsgId, runtime)?.resolution ?? null : null);
             if (resSource) {
               let updates: readonly { readonly kind?: string; readonly absorbed?: number }[] = [];
-              if (btn.dataset.clustered === "true") {
-                updates = resSource.clusteredDamage?.poolUpdates ?? [];
+              const collectedParts: Array<{ damageType: string; finalAmount: number; nonlethal?: boolean }> = [];
+              const regenBySet = new Set<string>();
+              let anyRegenSup: boolean | undefined;
+              if (btn.dataset.clustered === "true" && resSource.clusteredDamage) {
+                updates = resSource.clusteredDamage.poolUpdates ?? [];
+                preMitigatedNonlethalDamage = Math.max(0, Math.floor(Number(resSource.clusteredDamage.nonlethalDamage ?? 0)));
+                anyRegenSup = Boolean(resSource.clusteredDamage.defenseAudit?.regenerationSuppressed);
+                for (const b of resSource.clusteredDamage.defenseAudit?.regenerationSuppressedBy ?? []) regenBySet.add(b);
+                for (const l of resSource.clusteredDamage.auditLines ?? []) {
+                  if (l.finalAmount > 0) {
+                    collectedParts.push({
+                      damageType: l.damageType,
+                      finalAmount: l.finalAmount,
+                      ...(l.nonlethal ? { nonlethal: true } : {}),
+                    });
+                  }
+                }
               } else if (basePayload.attackIndex !== null) {
                 const atk = resSource.attacks.find((a) => a.index === basePayload.attackIndex)
                   ?? resSource.attacks[basePayload.attackIndex];
@@ -1598,6 +1687,27 @@ export function registerPF1NextRuntime(
                     ...(atk.damage?.poolUpdates ?? []),
                     ...(atk.manyshotSecondaryDamage?.poolUpdates ?? []),
                   ];
+                  preMitigatedNonlethalDamage = Math.max(
+                    0,
+                    Math.floor(Number(atk.damage?.nonlethalDamage ?? 0) + Number(atk.manyshotSecondaryDamage?.nonlethalDamage ?? 0)),
+                  );
+                  if (atk.damage?.defenseAudit || atk.manyshotSecondaryDamage?.defenseAudit) {
+                    anyRegenSup = Boolean(
+                      atk.damage?.defenseAudit?.regenerationSuppressed
+                      || atk.manyshotSecondaryDamage?.defenseAudit?.regenerationSuppressed,
+                    );
+                    for (const b of atk.damage?.defenseAudit?.regenerationSuppressedBy ?? []) regenBySet.add(b);
+                    for (const b of atk.manyshotSecondaryDamage?.defenseAudit?.regenerationSuppressedBy ?? []) regenBySet.add(b);
+                  }
+                  for (const l of [...(atk.damage?.auditLines ?? []), ...(atk.manyshotSecondaryDamage?.auditLines ?? [])]) {
+                    if (l.finalAmount > 0) {
+                      collectedParts.push({
+                        damageType: l.damageType,
+                        finalAmount: l.finalAmount,
+                        ...(l.nonlethal ? { nonlethal: true } : {}),
+                      });
+                    }
+                  }
                 }
               }
               const finitePoolUpdates = updates.filter(
@@ -1605,6 +1715,13 @@ export function registerPF1NextRuntime(
               );
               if (finitePoolUpdates.length > 0) {
                 preMitigatedDrPoolUpdates = finitePoolUpdates as unknown as readonly Record<string, unknown>[];
+              }
+              if (collectedParts.length > 0) {
+                preMitigatedParts = collectedParts;
+              }
+              if (typeof anyRegenSup === "boolean") {
+                preMitigatedRegenSuppressed = anyRegenSup;
+                if (regenBySet.size > 0) preMitigatedRegenSuppressedBy = [...regenBySet];
               }
             }
           } else if (
@@ -1629,11 +1746,22 @@ export function registerPF1NextRuntime(
                 if (finitePoolUpdates.length > 0) {
                   preMitigatedDrPoolUpdates = finitePoolUpdates as unknown as readonly Record<string, unknown>[];
                 }
+                const spellDescriptors = (spellRes?.spellContext?.descriptors ?? []).filter(Boolean);
                 const parts = (matchedOutcome.damage?.partBreakdowns ?? [])
                   .filter((p) => p.finalDamage > 0)
-                  .map((p) => ({ damageType: p.damageType, finalAmount: p.finalDamage }));
+                  .map((p) => ({
+                    damageType: p.damageType,
+                    finalAmount: p.finalDamage,
+                    ...(spellDescriptors.length > 0 ? { traits: spellDescriptors } : {}),
+                  }));
                 if (parts.length > 0) {
                   preMitigatedParts = parts;
+                }
+                if (typeof matchedOutcome.damage?.regenerationSuppressed === "boolean") {
+                  preMitigatedRegenSuppressed = matchedOutcome.damage.regenerationSuppressed;
+                  if (matchedOutcome.damage.regenerationSuppressedBy?.length) {
+                    preMitigatedRegenSuppressedBy = matchedOutcome.damage.regenerationSuppressedBy;
+                  }
                 }
               }
             }
@@ -1661,6 +1789,7 @@ export function registerPF1NextRuntime(
             ...(initialHiddenUuidsRow.size > 0 ? { hiddenActorUuids: initialHiddenUuidsRow } : {}),
             ...(clickedMsgId ? { messageId: clickedMsgId, cardTimestamp, isHiddenOrSecret: initialAllHiddenRow } : {}),
             ...(rawHitPartsForLiveDr && rawHitPartsForLiveDr.length > 0 ? { rawHitParts: rawHitPartsForLiveDr } : {}),
+            ...(preMitigatedNonlethalDamage > 0 ? { nonlethalDamage: preMitigatedNonlethalDamage } : {}),
             ...(useTypedDefenses && typedInstances
               ? {
                   value: rawInstancesTotal !== null && rawInstancesTotal > 0 ? rawInstancesTotal : basePayload.value,
@@ -1670,6 +1799,10 @@ export function registerPF1NextRuntime(
               : {
                   ...(preMitigatedDrPoolUpdates ? { drPoolUpdates: preMitigatedDrPoolUpdates } : {}),
                   ...(preMitigatedParts ? { preMitigatedParts } : {}),
+                  ...(typeof preMitigatedRegenSuppressed === "boolean"
+                    ? { regenerationSuppressed: preMitigatedRegenSuppressed }
+                    : {}),
+                  ...(preMitigatedRegenSuppressedBy ? { regenerationSuppressedBy: preMitigatedRegenSuppressedBy } : {}),
                 }),
           };
 
@@ -2147,9 +2280,7 @@ export function registerPF1NextRuntime(
       }
       const supObj = activeActor.flags?.["pf1-next"]?.regenSuppressed as { turnsRemaining?: number; suppressedBy?: string } | undefined;
       const regenSuppressed = Boolean(activeActor.flags?.["pf1-next"]?.regenerationSuppressed || Number(supObj?.turnsRemaining ?? 0) > 0);
-      const conTotalVal = Number((activeActor.system as { abilities?: { con?: { total?: number; value?: number } } } | undefined)?.abilities?.con?.total
-        ?? (activeActor.system as { abilities?: { con?: { total?: number; value?: number } } } | undefined)?.abilities?.con?.value
-        ?? 10);
+      const actorLife = extractActorLifeState(activeActor);
       const initialResolvedForStrip = readResolvedTurnStartKinds(activeActor);
       // Single-writer authority: when an active GM clock client is running in the live world,
       // the GM combat clock owns automatic Fast Healing, non-suppressed Regeneration, and auto-Bleed
@@ -2180,7 +2311,15 @@ export function registerPF1NextRuntime(
         hasPlayerOwner: Boolean(activeActor.hasPlayerOwner),
         hp: Number(activeActor.system?.attributes?.hp?.value ?? 1),
         maxHp: Number(activeActor.system?.attributes?.hp?.max ?? 1),
-        conScore: Number.isFinite(conTotalVal) && conTotalVal > 0 ? conTotalVal : 10,
+        nonlethal: Math.max(0, Number((activeActor.system?.attributes?.hp as { nonlethal?: number } | undefined)?.nonlethal ?? 0) || 0),
+        conScore: actorLife.conScore,
+        hasNoConScore: actorLife.hasNoConScore,
+        isUndead: actorLife.isUndead,
+        isConstruct: actorLife.isConstruct,
+        creatureTypes: actorLife.creatureTypes,
+        hitDice: actorLife.hitDice,
+        energyDrain: actorLife.energyDrain,
+        conDamage: actorLife.conDamage,
         statuses: activeActor.statuses,
         bleedFormula: bleedFormulaResolved,
         fastHealing: fhMatch ? Number(fhMatch[0]) : 0,
@@ -2277,80 +2416,107 @@ export function registerPF1NextRuntime(
                 resolvedThisClick = true;
               } else if (prompt.kind === "stabilize") {
                 // Master Spec v2.5 L8: NEVER hold `withActorLock` while the interactive roll dialog is open!
-                // CRB p. 190: DC 10 Constitution check with a penalty equal to negative HP total.
-                const liveHp = Number(activeActor.system?.attributes?.hp?.value ?? 0);
-                const negPenalty = Math.abs(Math.min(0, Math.floor(liveHp)));
-                const conMod = Number(activeActor.system?.abilities?.con?.mod ?? 0) || 0;
-                const rollOpts: Record<string, unknown> = {
-                  parts: negPenalty > 0 ? [`-${negPenalty}[Dying]`] : [],
-                  dc: 10,
-                  flavor: `Stabilize Check (DC 10${negPenalty > 0 ? `, -${negPenalty} negative HP` : ""})`,
-                };
-                let checkTotal: number | null = null;
-                let cancelled = false;
-                if (typeof activeActor.system?.rollAbility === "function") {
-                  const rollRes = await activeActor.system.rollAbility("con", rollOpts);
-                  if (rollRes == null) {
-                    cancelled = true;
-                  } else {
-                    const typedRes = rollRes as { roll?: { total?: number }; total?: number; rolls?: Array<{ total?: number }> };
-                    const totalVal = Number(typedRes.roll?.total ?? typedRes.total ?? typedRes.rolls?.[0]?.total);
-                    if (Number.isFinite(totalVal)) checkTotal = totalVal;
-                  }
-                } else if (typeof activeActor.rollAbilityTest === "function") {
-                  const rollRes = await activeActor.rollAbilityTest("con", rollOpts);
-                  if (rollRes == null) {
-                    cancelled = true;
-                  } else {
-                    const typedRes = rollRes as { roll?: { total?: number }; total?: number; rolls?: Array<{ total?: number }> };
-                    const totalVal = Number(typedRes.roll?.total ?? typedRes.total ?? typedRes.rolls?.[0]?.total);
-                    if (Number.isFinite(totalVal)) checkTotal = totalVal;
-                  }
+                // CRB pp. 190, 562: DC 10 Constitution check with negative HP + negative level penalties.
+                const preStabParams = computeStabilizeCheckParams(activeActor);
+                if (!preStabParams.eligible) {
+                  runtime.ui?.notifications?.info?.(`${activeActor.name ?? "Actor"} no longer needs a stabilize check.`);
+                  resolvedThisClick = true;
                 } else {
-                  const RollCtor = runtime.Roll ?? (g as { Roll?: FoundryRuntimeAdapter["Roll"] }).Roll;
-                  if (typeof RollCtor === "function") {
-                    const roll = new RollCtor(`1d20 + ${conMod} - ${negPenalty}`);
-                    await roll.evaluate();
-                    checkTotal = Number(roll.total ?? 0);
-                  }
-                }
-                if (!cancelled) {
-                  await withActorLock(getActorLockKey(activeActor), async () => {
-                    if (isStaleStripTurn()) {
-                      runtime.ui?.notifications?.info?.("Stabilize roll discarded because the combat turn has moved on.");
-                      resolvedThisClick = true;
-                      return;
-                    }
-                    // Re-check persisted per-turn record inside actor lock in case another client resolved it while dialog was open
-                    if (readResolvedTurnStartKinds(activeActor).has(kindKey)) {
-                      runtime.ui?.notifications?.info?.(`${prompt.label} was already resolved this turn.`);
-                      resolvedThisClick = true;
-                      return;
-                    }
-                    if (checkTotal !== null) {
-                      const postRollHp = Number(activeActor.system?.attributes?.hp?.value ?? 0);
-                      const stillNeedsStabilize = postRollHp < 0
-                        && !activeActor.statuses?.has?.("dead")
-                        && !activeActor.statuses?.has?.("stable");
-                      const stabilized = checkTotal >= 10;
-                      if (stabilized && stillNeedsStabilize && typeof activeActor.toggleStatusEffect === "function") {
-                        await activeActor.toggleStatusEffect("stable", { active: true });
-                      }
-                      runtime.ui?.notifications?.info?.(
-                        stabilized
-                          ? `${activeActor.name ?? "Actor"} stabilized (${checkTotal} vs DC 10, -${negPenalty} penalty).`
-                          : `${activeActor.name ?? "Actor"} failed to stabilize (${checkTotal} vs DC 10, -${negPenalty} penalty).`,
-                      );
-                    }
-                    // Re-check liveness after awaited status write so a mid-await round advance or deletion
-                    // never allows this stale handler to overwrite a newer round's turnStartResolved claim!
-                    if (!isStaleStripTurn()) {
-                      const persisted = await persistResolvedTurnStartKind(activeActor, kindKey, () => !isStaleStripTurn());
-                      resolvedThisClick = persisted || isStaleStripTurn();
+                  const negPenalty = preStabParams.negHpPenalty;
+                  const conMod = preStabParams.conMod;
+                  const energyDrainPenalty = preStabParams.energyDrainPenalty;
+                  const rollOpts: Record<string, unknown> = {
+                    parts: negPenalty > 0 ? [`-${negPenalty}[Dying]`] : [],
+                    dc: 10,
+                    flavor: `Stabilize Check (DC 10${negPenalty > 0 ? `, -${negPenalty} negative HP` : ""}${energyDrainPenalty > 0 ? `, -${energyDrainPenalty} negative level(s)` : ""})`,
+                  };
+                  let checkTotal: number | null = null;
+                  let cancelled = false;
+                  if (typeof activeActor.system?.rollAbility === "function") {
+                    const rollRes = await activeActor.system.rollAbility("con", rollOpts);
+                    if (rollRes == null) {
+                      cancelled = true;
                     } else {
-                      resolvedThisClick = true;
+                      const typedRes = rollRes as { roll?: { total?: number }; total?: number; rolls?: Array<{ total?: number }> };
+                      const totalVal = Number(typedRes.roll?.total ?? typedRes.total ?? typedRes.rolls?.[0]?.total);
+                      if (Number.isFinite(totalVal)) checkTotal = totalVal;
                     }
-                  });
+                  } else if (typeof activeActor.rollAbilityTest === "function") {
+                    const rollRes = await activeActor.rollAbilityTest("con", rollOpts);
+                    if (rollRes == null) {
+                      cancelled = true;
+                    } else {
+                      const typedRes = rollRes as { roll?: { total?: number }; total?: number; rolls?: Array<{ total?: number }> };
+                      const totalVal = Number(typedRes.roll?.total ?? typedRes.total ?? typedRes.rolls?.[0]?.total);
+                      if (Number.isFinite(totalVal)) checkTotal = totalVal;
+                    }
+                  } else {
+                    const RollCtor = runtime.Roll ?? (g as { Roll?: FoundryRuntimeAdapter["Roll"] }).Roll;
+                    if (typeof RollCtor === "function") {
+                      const drainTerm = energyDrainPenalty > 0 ? ` - ${energyDrainPenalty}` : "";
+                      const roll = new RollCtor(`1d20 + ${conMod} - ${negPenalty}${drainTerm}`);
+                      await roll.evaluate();
+                      checkTotal = Number(roll.total ?? 0);
+                    }
+                  }
+                  if (!cancelled) {
+                    await withActorLock(getActorLockKey(activeActor), async () => {
+                      if (isStaleStripTurn()) {
+                        runtime.ui?.notifications?.info?.("Stabilize roll discarded because the combat turn has moved on.");
+                        resolvedThisClick = true;
+                        return;
+                      }
+                      // Re-check persisted per-turn record inside actor lock in case another client resolved it while dialog was open
+                      if (readResolvedTurnStartKinds(activeActor).has(kindKey)) {
+                        runtime.ui?.notifications?.info?.(`${prompt.label} was already resolved this turn.`);
+                        resolvedThisClick = true;
+                        return;
+                      }
+                      if (checkTotal !== null) {
+                        const postStabParams = computeStabilizeCheckParams(activeActor);
+                        const stabilized = checkTotal >= 10;
+                        if (postStabParams.eligible) {
+                          const actorWithConds = activeActor as typeof activeActor & {
+                            setConditions?: (map: Record<string, boolean>) => Promise<unknown>;
+                            setCondition?: (id: string, active: boolean) => Promise<unknown>;
+                          };
+                          if (stabilized) {
+                            if (typeof actorWithConds.setConditions === "function") {
+                              await actorWithConds.setConditions({ dying: false, stable: true });
+                            } else if (typeof actorWithConds.setCondition === "function") {
+                              await actorWithConds.setCondition("dying", false);
+                              await actorWithConds.setCondition("stable", true);
+                            } else if (typeof activeActor.toggleStatusEffect === "function") {
+                              await activeActor.toggleStatusEffect("stable", { active: true });
+                              if (activeActor.statuses?.has?.("dying") && !isStaleStripTurn()) {
+                                await activeActor.toggleStatusEffect("dying", { active: false });
+                              }
+                            }
+                          } else {
+                            // CRB p. 190: Failed stabilize check loses 1 HP (and evaluates death at -Con)
+                            if (typeof activeActor.applyDamage === "function") {
+                              await activeActor.applyDamage(1, { resolveDefenses: false });
+                            } else if (typeof activeActor.update === "function" && postStabParams.liveHp !== null) {
+                              await activeActor.update({ "system.attributes.hp.value": postStabParams.liveHp - 1 });
+                            }
+                          }
+                        }
+                        runtime.ui?.notifications?.info?.(
+                          stabilized
+                            ? `${activeActor.name ?? "Actor"} stabilized (${checkTotal} vs DC 10, -${negPenalty} penalty).`
+                            : `${activeActor.name ?? "Actor"} failed to stabilize (${checkTotal} vs DC 10, -${negPenalty} penalty) and lost 1 HP.`,
+                        );
+                      }
+                      // Re-check liveness after awaited status/HP write so a mid-await round advance or deletion
+                      // never allows this stale handler to overwrite a newer round's turnStartResolved claim!
+                      if (!isStaleStripTurn()) {
+                        const persisted = await persistResolvedTurnStartKind(activeActor, kindKey, () => !isStaleStripTurn());
+                        resolvedThisClick = persisted || isStaleStripTurn();
+                      } else {
+                        resolvedThisClick = true;
+                      }
+                    });
+                  }
                 }
               } else {
                 await withActorLock(getActorLockKey(activeActor), async () => {
@@ -2372,7 +2538,15 @@ export function registerPF1NextRuntime(
                       return;
                     }
                     if (typeof activeActor.applyDamage === "function") {
-                      await activeActor.applyDamage(-healAmt);
+                      const activeNl = Math.max(
+                        0,
+                        Number((activeActor.system?.attributes?.hp as { nonlethal?: number } | undefined)?.nonlethal ?? 0) || 0,
+                      );
+                      if (activeNl > 0 || prompt.kind === "regeneration") {
+                        await activeActor.applyDamage(-healAmt, { dualHeal: true });
+                      } else {
+                        await activeActor.applyDamage(-healAmt);
+                      }
                     }
                     resolvedThisClick = true;
                   } else if (prompt.kind === "bleed") {

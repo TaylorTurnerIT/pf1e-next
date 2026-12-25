@@ -2728,6 +2728,14 @@ export class AltHpAdjustPopoverPF extends HandlebarsApplicationMixin(Application
           ...(extracted.energyVulnerability.length > 0 ? { energyVulnerability: extracted.energyVulnerability } : {}),
           ...(extracted.hardness > 0 ? { hardness: extracted.hardness } : {}),
           ...(extracted.isObject ? { isObject: true } : {}),
+          ...(extracted.incorporeal ? { incorporeal: true } : {}),
+          ...(extracted.swarmSize ? { swarmSize: extracted.swarmSize } : {}),
+          ...(extracted.regeneration ? { regeneration: extracted.regeneration } : {}),
+          ...(extracted.creatureTypes?.includes("undead") ? { isUndead: true } : {}),
+          ...(extracted.creatureTypes?.length > 0 ? { creatureTypes: extracted.creatureTypes } : {}),
+          ...(extracted.immunePrecision ? { immunePrecision: true } : {}),
+          ...(extracted.immuneCritical ? { immuneCritical: true } : {}),
+          ...(extracted.saveFeatures ? { saveFeatures: extracted.saveFeatures } : {}),
         }
       : undefined;
 
@@ -2913,6 +2921,7 @@ export class AltHpAdjustPopoverPF extends HandlebarsApplicationMixin(Application
 
     this.#busy = true;
     try {
+      let applyOptionsOut = null;
       switch (preview.mode) {
         case "temp-hp":
           if (preview.tempHpReplaced && typeof actor.update === "function") {
@@ -2921,10 +2930,11 @@ export class AltHpAdjustPopoverPF extends HandlebarsApplicationMixin(Application
           break;
         case "damage":
           if (typeof actor.applyDamage === "function") {
-            await actor.applyDamage(preview.rawAmount, {
+            applyOptionsOut = {
               resolveDefenses: this.#resolveDefenses,
               damageInstances: [{ amount: preview.rawAmount, damageType: preview.damageType }],
-            });
+            };
+            await actor.applyDamage(preview.rawAmount, applyOptionsOut);
           }
           else if (typeof actor.update === "function") {
             await actor.update({
@@ -2935,10 +2945,11 @@ export class AltHpAdjustPopoverPF extends HandlebarsApplicationMixin(Application
           break;
         case "heal":
           if (typeof actor.applyDamage === "function") {
-            await actor.applyDamage(-preview.rawAmount, {
+            applyOptionsOut = {
               dualHeal: this.#dualHeal,
               mundaneHealing: !this.#isMagicalHealing,
-            });
+            };
+            await actor.applyDamage(-preview.rawAmount, applyOptionsOut);
           }
           else if (typeof actor.update === "function") {
             await actor.update({
@@ -2949,10 +2960,11 @@ export class AltHpAdjustPopoverPF extends HandlebarsApplicationMixin(Application
           break;
         case "nonlethal":
           if (typeof actor.applyDamage === "function") {
-            await actor.applyDamage(preview.rawAmount, {
+            applyOptionsOut = {
               asNonlethal: true,
               resolveDefenses: false,
-            });
+            };
+            await actor.applyDamage(preview.rawAmount, applyOptionsOut);
           }
           else if (typeof actor.update === "function") {
             await actor.update({
@@ -2963,8 +2975,67 @@ export class AltHpAdjustPopoverPF extends HandlebarsApplicationMixin(Application
           break;
       }
 
+      // Build the audit card strictly from ACTUAL post-apply actor snapshots so it NEVER diverges from live `applyDamage`!
+      const afterSnapshot = this.#buildActorSnapshot();
+      const actualAfter = {
+        hp: afterSnapshot.hpCurrent,
+        max: afterSnapshot.hpMax,
+        temp: afterSnapshot.hpTemp,
+        nonlethal: afterSnapshot.hpNonlethal,
+      };
+      const actualTempConsumed = Math.max(0, preview.before.temp - actualAfter.temp);
+      const actualHpLoss = Math.max(0, preview.before.hp - actualAfter.hp);
+      const actualHpGain = Math.max(0, actualAfter.hp - preview.before.hp);
+      const actualNonlethalGain = Math.max(0, actualAfter.nonlethal - preview.before.nonlethal);
+      const actualNonlethalHealed = Math.max(0, preview.before.nonlethal - actualAfter.nonlethal);
+      let observedEffectiveAmount = Math.max(0, actualAfter.temp - preview.before.temp);
+      switch (preview.mode) {
+        case "damage":
+          observedEffectiveAmount = typeof applyOptionsOut?.defenseBreakdown?.totalDamage === "number"
+            ? Math.max(0, Math.floor(applyOptionsOut.defenseBreakdown.totalDamage))
+            : actualHpLoss + actualTempConsumed;
+          break;
+        case "heal":
+          observedEffectiveAmount = actualHpGain > 0 ? actualHpGain : actualNonlethalHealed;
+          break;
+        case "nonlethal":
+          observedEffectiveAmount = actualNonlethalGain + actualHpLoss + actualTempConsumed;
+          break;
+        default:
+          break;
+      }
+      const actualDefenseReduction = preview.mode === "damage" && this.#resolveDefenses
+        ? preview.rawAmount - observedEffectiveAmount
+        : preview.defenseReduction;
+      let actualDefenseSummary = preview.defenseSummary;
+      if (preview.mode === "damage" && this.#resolveDefenses) {
+        if (actualDefenseReduction > 0) {
+          actualDefenseSummary = `Defenses absorbed ${actualDefenseReduction} (${preview.rawAmount} -> ${observedEffectiveAmount})`;
+        }
+        else if (actualDefenseReduction < 0) {
+          actualDefenseSummary = `Vulnerability amplified by +${Math.abs(actualDefenseReduction)} (${preview.rawAmount} -> ${observedEffectiveAmount})`;
+        }
+        else {
+          actualDefenseSummary = null;
+        }
+      }
+      const actualAuditPreview = {
+        ...preview,
+        effectiveAmount: observedEffectiveAmount,
+        defenseReduction: actualDefenseReduction,
+        defenseSummary: actualDefenseSummary,
+        after: actualAfter,
+        tempConsumed: actualTempConsumed,
+        nonlethalOverflowLethal: preview.mode === "nonlethal" ? actualHpLoss : preview.nonlethalOverflowLethal,
+        nonlethalTransition: applyOptionsOut?.nonlethalTransition ?? preview.nonlethalTransition,
+        bleedCleared: typeof applyOptionsOut?.bleedStopped === "boolean"
+          ? applyOptionsOut.bleedStopped
+          : (preview.bleedCleared && !afterSnapshot.isBleeding),
+        tempHpReplaced: preview.mode === "temp-hp" ? actualAfter.temp > preview.before.temp : preview.tempHpReplaced,
+      };
+
       const gmPrivacyMode = globalThis.game?.settings?.get?.(PF1CONST.SYSTEM_ID, "showNpcDcAndAc") !== "always";
-      const audit = formatTrackedHpAuditCard(snapshot, preview, { gmPrivacyMode, viewer: "gm" });
+      const audit = formatTrackedHpAuditCard(snapshot, actualAuditPreview, { gmPrivacyMode, viewer: "gm" });
       if (typeof ChatMessage !== "undefined" && typeof ChatMessage.create === "function") {
         const whisper = audit.whisperToGmOnly && typeof ChatMessage.getWhisperRecipients === "function"
           ? ChatMessage.getWhisperRecipients("GM").map((u) => (typeof u === "string" ? u : u?.id)).filter(Boolean)

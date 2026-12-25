@@ -253,6 +253,33 @@ export interface PF1NextRuntimeRegistrationResult {
 }
 
 
+export interface RawHitPartInput extends DamagePart {
+  readonly hitGroup?: number;
+  readonly traits?: readonly string[];
+  readonly enhancementBonus?: number;
+  readonly isActualAdamantine?: boolean;
+  readonly isMagical?: boolean;
+  readonly isRanged?: boolean;
+  readonly isAreaEffect?: boolean;
+  readonly isWeaponAttack?: boolean;
+  readonly ignoresDR?: boolean;
+  readonly ignoresHardness?: boolean;
+  readonly isNaturalAttack?: boolean;
+  readonly isChannelEnergy?: boolean;
+  readonly fullDamageToObjects?: boolean;
+  readonly attackerDrTraits?: readonly string[];
+  readonly attackerAlignmentSubtypes?: readonly string[];
+  readonly nonlethal?: boolean;
+}
+
+export interface PreMitigatedPartInput {
+  readonly damageType: string;
+  readonly finalAmount: number;
+  readonly traits?: readonly string[];
+  readonly partTraits?: readonly string[];
+  readonly nonlethal?: boolean;
+}
+
 export interface ChatActionPayload {
   readonly action: string;
   readonly targetId: string | null;
@@ -267,9 +294,14 @@ export interface ChatActionPayload {
   readonly damageInstances?: readonly Record<string, unknown>[];
   readonly resolveDefenses?: boolean;
   readonly drPoolUpdates?: readonly Record<string, unknown>[];
-  readonly preMitigatedParts?: readonly { readonly damageType: string; readonly finalAmount: number }[];
+  readonly preMitigatedParts?: readonly PreMitigatedPartInput[];
+  readonly regenerationSuppressed?: boolean;
+  readonly regenerationSuppressedBy?: readonly string[];
+  readonly nonlethalDamage?: number;
   readonly saveContext?: SaveResolutionContext;
   readonly isSpellOrSupernatural?: boolean;
+  readonly isAreaEffect?: boolean;
+  readonly isWeaponAttack?: boolean;
   readonly saveType?: SaveKey | null;
   readonly checkType?: string | null;
   readonly checkAction?: string | null;
@@ -289,7 +321,7 @@ export interface ChatActionPayload {
   readonly isHiddenOrSecret?: boolean;
   /** Optional per-recipient hidden actor UUIDs for mixed visible/hidden batches (keeps visible recipients on public receipts). */
   readonly hiddenActorUuids?: ReadonlySet<string>;
-  readonly rawHitParts?: readonly (DamagePart & { readonly hitGroup?: number })[];
+  readonly rawHitParts?: readonly RawHitPartInput[];
   readonly pinnedActors?: readonly unknown[];
   readonly _locksHeld?: boolean;
 }
@@ -754,41 +786,160 @@ export function buildRemovedAppliedOpsPatch(
   return buildFoundryFlagMapReplacePatch("flags.pf1-next.appliedOps.ids", nextIds, removedKeys);
 }
 
+const PHYSICAL_DAMAGE_TYPES_LIVE = new Set(["bludgeoning", "piercing", "slashing"]);
+
 /**
- * Recompute finite DR/ER pool absorption and final HP damage against the target actor's
- * CURRENT live `flags["pf1-next"].drPoolRemaining` (called strictly inside `withActorLock`).
- * Resolves each distinct `hitGroup` independently (preserving Manyshot per-arrow Stoneskin/DR math!)
- * while threading updated finite pool balances sequentially from group to group.
+ * Shared per-`hitGroup` attack metadata mapper preserving ALL bypass traits and attack flags
+ * (`traits`, `partTraits`, `enhancementBonus`, `isActualAdamantine`, `isMagical`, `isRanged`,
+ * `isAreaEffect`, `isWeaponAttack`, `ignoresDR`, `ignoresHardness`, `isNaturalAttack`,
+ * `isChannelEnergy`, `attackerDrTraits`, `attackerAlignmentSubtypes`, `fullDamageToObjects`).
  */
-export function recomputeLiveDrPoolDamageForActor(
+export function buildHitGroupAttackInput(
+  groupParts: readonly RawHitPartInput[],
+  options: {
+    readonly saveContext?: SaveResolutionContext;
+    readonly isSpellOrSupernatural?: boolean;
+    readonly isAreaEffect?: boolean;
+    readonly isWeaponAttack?: boolean;
+  } = {},
+): Record<string, unknown> {
+  const traitSet = new Set<string>();
+  const attackerDrTraitSet = new Set<string>();
+  const attackerAlignSet = new Set<string>();
+  let maxEnh = 0;
+  let anyActualAdamantineTrue = false;
+  let anyActualAdamantineFalse = false;
+  let anyMagicalTrue = false;
+  let anyMagicalFalse = false;
+  let anyRanged = false;
+  let anyAreaEffect = options.isAreaEffect === true;
+  let anyWeaponAttackTrue = options.isWeaponAttack === true;
+  let anyWeaponAttackFalse = options.isWeaponAttack === false;
+  let anyIgnoresDr = false;
+  let anyIgnoresHardness = false;
+  let anyNaturalAttack = false;
+  let anyChannelEnergy = false;
+  let anyFullDamageToObjects = false;
+
+  const normalizedParts: DamagePart[] = [];
+  for (const part of groupParts) {
+    const normType = String(part.damageType ?? "untyped").trim().toLowerCase() || "untyped";
+    const partTraitsMerged = [
+      ...(Array.isArray(part.partTraits) ? part.partTraits : []),
+      ...(Array.isArray(part.traits) ? part.traits : []),
+    ].filter((t): t is string => typeof t === "string" && t.trim().length > 0);
+    const uniquePartTraits = [...new Set(partTraitsMerged)];
+
+    normalizedParts.push({
+      ...part,
+      amount: Math.max(0, Math.floor(Number(part.amount ?? 0))),
+      damageType: normType,
+      ...(uniquePartTraits.length > 0 ? { partTraits: uniquePartTraits } : {}),
+    });
+
+    for (const t of uniquePartTraits) traitSet.add(t);
+    if (PHYSICAL_DAMAGE_TYPES_LIVE.has(normType)) traitSet.add(normType);
+    if (Array.isArray(part.secondaryDamageTypes)) {
+      for (const s of part.secondaryDamageTypes) {
+        const ns = String(s ?? "").trim().toLowerCase();
+        if (PHYSICAL_DAMAGE_TYPES_LIVE.has(ns)) traitSet.add(ns);
+      }
+    }
+    if (typeof part.enhancementBonus === "number" && Number.isFinite(part.enhancementBonus) && part.enhancementBonus > maxEnh) {
+      maxEnh = part.enhancementBonus;
+    }
+    if (part.isActualAdamantine === true) anyActualAdamantineTrue = true;
+    if (part.isActualAdamantine === false) anyActualAdamantineFalse = true;
+    if (part.isMagical === true) anyMagicalTrue = true;
+    if (part.isMagical === false) anyMagicalFalse = true;
+    if (part.isRanged === true) anyRanged = true;
+    if (part.isAreaEffect === true) anyAreaEffect = true;
+    if (part.isWeaponAttack === true) anyWeaponAttackTrue = true;
+    if (part.isWeaponAttack === false) anyWeaponAttackFalse = true;
+    if (part.ignoresDR === true) anyIgnoresDr = true;
+    if (part.ignoresHardness === true) anyIgnoresHardness = true;
+    if (part.isNaturalAttack === true) anyNaturalAttack = true;
+    if (part.isChannelEnergy === true) anyChannelEnergy = true;
+    if (part.fullDamageToObjects === true) anyFullDamageToObjects = true;
+    if (Array.isArray(part.attackerDrTraits)) {
+      for (const dt of part.attackerDrTraits) {
+        if (typeof dt === "string" && dt.trim()) attackerDrTraitSet.add(dt);
+      }
+    }
+    if (Array.isArray(part.attackerAlignmentSubtypes)) {
+      for (const al of part.attackerAlignmentSubtypes) {
+        if (typeof al === "string" && al.trim()) attackerAlignSet.add(al);
+      }
+    }
+  }
+
+  const isActualAdamantine = anyActualAdamantineTrue
+    ? true
+    : (anyActualAdamantineFalse ? false : undefined);
+  const isMagical = anyMagicalTrue
+    ? true
+    : (anyMagicalFalse ? false : undefined);
+  const isWeaponAttack = anyWeaponAttackTrue
+    ? true
+    : (anyWeaponAttackFalse ? false : undefined);
+
+  return {
+    parts: normalizedParts,
+    ...(traitSet.size > 0 ? { traits: [...traitSet] } : {}),
+    ...(maxEnh > 0 ? { enhancementBonus: maxEnh } : {}),
+    ...(isActualAdamantine !== undefined ? { isActualAdamantine } : {}),
+    ...(isMagical !== undefined ? { isMagical } : {}),
+    ...(anyRanged ? { isRanged: true } : {}),
+    ...(anyAreaEffect ? { isAreaEffect: true } : {}),
+    ...(isWeaponAttack !== undefined ? { isWeaponAttack } : {}),
+    ...(anyIgnoresDr ? { ignoresDR: true } : {}),
+    ...(anyIgnoresHardness ? { ignoresHardness: true } : {}),
+    ...(anyNaturalAttack ? { isNaturalAttack: true } : {}),
+    ...(anyChannelEnergy ? { isChannelEnergy: true } : {}),
+    ...(anyFullDamageToObjects ? { fullDamageToObjects: true } : {}),
+    ...(attackerDrTraitSet.size > 0 ? { attackerDrTraits: [...attackerDrTraitSet] } : {}),
+    ...(attackerAlignSet.size > 0 ? { attackerAlignmentSubtypes: [...attackerAlignSet] } : {}),
+    ...(options.saveContext ? { save: options.saveContext } : {}),
+    ...(options.isSpellOrSupernatural ? { isSpellOrSupernatural: true } : {}),
+  };
+}
+
+function evaluateGroupedLiveDamage(
   actor: unknown,
   params: {
-    readonly rawHitParts: readonly (DamagePart & { readonly hitGroup?: number })[];
+    readonly rawHitParts: readonly RawHitPartInput[];
     readonly ratio?: number;
     readonly saveContext?: SaveResolutionContext;
     readonly isSpellOrSupernatural?: boolean;
+    readonly isAreaEffect?: boolean;
+    readonly isWeaponAttack?: boolean;
   },
 ): {
-  readonly recomputed: boolean;
+  readonly hasFinitePool: boolean;
   readonly finalHpDamage: number;
+  readonly nonlethalDamage: number;
   readonly drPoolUpdates: readonly Record<string, unknown>[];
-  readonly preMitigatedParts: readonly { readonly damageType: string; readonly finalAmount: number }[];
+  readonly preMitigatedParts: readonly PreMitigatedPartInput[];
+  readonly regenerationSuppressed: boolean;
+  readonly regenerationSuppressedBy: readonly string[];
 } {
   const liveDefenses = extractActorDefenses(actor);
   const hasFinitePool = liveDefenses.dr.some((d) => typeof d.poolRemaining === "number")
     || liveDefenses.energyResistance.some((e) => typeof e.poolRemaining === "number");
-  if (!hasFinitePool || params.rawHitParts.length === 0) {
-    return { recomputed: false, finalHpDamage: 0, drPoolUpdates: [], preMitigatedParts: [] };
-  }
+
+  // Skip `ratio` pre-scaling whenever `saveContext` is supplied (prevents double-halving, matching actor.mjs!)
+  const hasSaveContext = Boolean(params.saveContext && typeof params.saveContext === "object");
   const ratio = typeof params.ratio === "number" && Number.isFinite(params.ratio) && params.ratio > 0 ? params.ratio : 1;
-  const scaledParts = params.rawHitParts.map((p) => ({
-    ...p,
-    amount: Math.max(0, Math.floor(p.amount * ratio)),
-  }));
+  const scaledParts: RawHitPartInput[] = (!hasSaveContext && ratio !== 1)
+    ? params.rawHitParts.map((p) => ({
+        ...p,
+        amount: Math.max(0, Math.floor(p.amount * ratio)),
+      }))
+    : [...params.rawHitParts];
 
   // Group parts by `hitGroup` while preserving original order (exact parity with resolveIncomingDamage)
   const groupOrder: number[] = [];
-  const groups = new Map<number, DamagePart[]>();
+  const groups = new Map<number, RawHitPartInput[]>();
   for (const part of scaledParts) {
     const gid = typeof part.hitGroup === "number" && Number.isFinite(part.hitGroup) ? part.hitGroup : 0;
     let bucket = groups.get(gid);
@@ -803,17 +954,22 @@ export function recomputeLiveDrPoolDamageForActor(
   let activeDr = liveDefenses.dr.map((d) => ({ ...d }));
   let activeEr = liveDefenses.energyResistance.map((e) => ({ ...e }));
   let totalFinalHpDamage = 0;
+  let totalNonlethalDamage = 0;
+  let regenSuppressed = false;
+  const regenSuppressedBySet = new Set<string>();
   const drPoolMap = new Map<string, { readonly kind: string; readonly id: string; readonly absorbed: number; readonly remainingAfter: number }>();
-  const preMitigatedParts: { readonly damageType: string; readonly finalAmount: number }[] = [];
+  const preMitigatedParts: PreMitigatedPartInput[] = [];
 
   for (const gid of groupOrder) {
     const groupParts = groups.get(gid)!;
+    const attackInput = buildHitGroupAttackInput(groupParts, {
+      saveContext: params.saveContext,
+      isSpellOrSupernatural: params.isSpellOrSupernatural,
+      isAreaEffect: params.isAreaEffect,
+      isWeaponAttack: params.isWeaponAttack,
+    });
     const res = resolveDamage(
-      {
-        parts: groupParts,
-        ...(params.saveContext ? { save: params.saveContext } : {}),
-        ...(params.isSpellOrSupernatural ? { isSpellOrSupernatural: true } : {}),
-      },
+      attackInput as unknown as Parameters<typeof resolveDamage>[0],
       {
         ...liveDefenses,
         dr: activeDr,
@@ -821,9 +977,30 @@ export function recomputeLiveDrPoolDamageForActor(
       },
     );
     totalFinalHpDamage += res.finalHpDamage;
-    for (const p of res.partBreakdowns ?? []) {
+    if (res.regenerationSuppressed) {
+      regenSuppressed = true;
+      for (const b of res.regenerationSuppressedBy ?? []) {
+        if (b) regenSuppressedBySet.add(b);
+      }
+    }
+    const breakdowns = res.partBreakdowns ?? [];
+    for (let i = 0; i < breakdowns.length; i += 1) {
+      const p = breakdowns[i]!;
+      const srcPart = groupParts[i];
       if (p.finalDamage > 0) {
-        preMitigatedParts.push({ damageType: p.damageType, finalAmount: p.finalDamage });
+        const isNl = Boolean(srcPart?.nonlethal === true || p.damageType === "nonlethal");
+        if (isNl) totalNonlethalDamage += p.finalDamage;
+        const mergedTraits = [
+          ...(Array.isArray(srcPart?.partTraits) ? srcPart.partTraits : []),
+          ...(Array.isArray(srcPart?.traits) ? srcPart.traits : []),
+        ].filter((t): t is string => typeof t === "string" && t.trim().length > 0);
+        const uniqTraits = [...new Set(mergedTraits)];
+        preMitigatedParts.push({
+          damageType: p.damageType,
+          finalAmount: p.finalDamage,
+          ...(uniqTraits.length > 0 ? { traits: uniqTraits } : {}),
+          ...(isNl ? { nonlethal: true } : {}),
+        });
       }
     }
     for (const u of res.poolUpdates ?? []) {
@@ -847,12 +1024,76 @@ export function recomputeLiveDrPoolDamageForActor(
     }
   }
 
-  const drPoolUpdates = Array.from(drPoolMap.values()) as unknown as readonly Record<string, unknown>[];
+  return {
+    hasFinitePool,
+    finalHpDamage: totalFinalHpDamage,
+    nonlethalDamage: totalNonlethalDamage,
+    drPoolUpdates: Array.from(drPoolMap.values()) as unknown as readonly Record<string, unknown>[],
+    preMitigatedParts,
+    regenerationSuppressed: regenSuppressed,
+    regenerationSuppressedBy: [...regenSuppressedBySet].sort(),
+  };
+}
+
+/**
+ * Recompute finite DR/ER pool absorption and final HP damage against the target actor's
+ * CURRENT live `flags["pf1-next"].drPoolRemaining` (called strictly inside `withActorLock`).
+ * Resolves each distinct `hitGroup` independently (preserving Manyshot per-arrow Stoneskin/DR math!)
+ * while threading updated finite pool balances sequentially from group to group.
+ */
+export function recomputeLiveDrPoolDamageForActor(
+  actor: unknown,
+  params: {
+    readonly rawHitParts: readonly RawHitPartInput[];
+    readonly ratio?: number;
+    readonly saveContext?: SaveResolutionContext;
+    readonly isSpellOrSupernatural?: boolean;
+    readonly isAreaEffect?: boolean;
+    readonly isWeaponAttack?: boolean;
+  },
+): {
+  readonly recomputed: boolean;
+  readonly finalHpDamage: number;
+  readonly nonlethalDamage: number;
+  readonly drPoolUpdates: readonly Record<string, unknown>[];
+  readonly preMitigatedParts: readonly PreMitigatedPartInput[];
+  readonly regenerationSuppressed: boolean;
+  readonly regenerationSuppressedBy: readonly string[];
+} {
+  if (params.rawHitParts.length === 0) {
+    return {
+      recomputed: false,
+      finalHpDamage: 0,
+      nonlethalDamage: 0,
+      drPoolUpdates: [],
+      preMitigatedParts: [],
+      regenerationSuppressed: false,
+      regenerationSuppressedBy: [],
+    };
+  }
+  const liveDefenses = extractActorDefenses(actor);
+  const hasFinitePool = liveDefenses.dr.some((d) => typeof d.poolRemaining === "number")
+    || liveDefenses.energyResistance.some((e) => typeof e.poolRemaining === "number");
+  if (!hasFinitePool) {
+    return {
+      recomputed: false,
+      finalHpDamage: 0,
+      nonlethalDamage: 0,
+      drPoolUpdates: [],
+      preMitigatedParts: [],
+      regenerationSuppressed: false,
+      regenerationSuppressedBy: [],
+    };
+  }
+  const evaluated = evaluateGroupedLiveDamage(actor, params);
   return {
     recomputed: true,
-    finalHpDamage: totalFinalHpDamage,
-    drPoolUpdates,
-    preMitigatedParts,
+    finalHpDamage: evaluated.finalHpDamage,
+    nonlethalDamage: evaluated.nonlethalDamage,
+    drPoolUpdates: evaluated.drPoolUpdates,
+    preMitigatedParts: evaluated.preMitigatedParts,
+    regenerationSuppressed: evaluated.regenerationSuppressed,
+    regenerationSuppressedBy: evaluated.regenerationSuppressedBy,
   };
 }
 
@@ -1019,10 +1260,13 @@ export async function handlePF1NextChatAction(
           const applyMode: SmartApplyMode = payload.applyMode ?? "damage";
           const modeAdjusted = resolveApplyModeAdjustment(delta, applyMode, 1);
           const isHealMode = applyMode === "heal";
-          const isNonlethalMode = applyMode === "nonlethal";
+          let isNonlethalMode = applyMode === "nonlethal";
           let effectiveDelta = isHealMode ? modeAdjusted.amount : delta;
           let effectiveDrPoolUpdates = isHealMode ? undefined : payload.drPoolUpdates;
           let effectivePreMitigatedParts = isHealMode ? undefined : payload.preMitigatedParts;
+          let effectiveRegenSuppressed: boolean | undefined = isHealMode ? undefined : payload.regenerationSuppressed;
+          let effectiveRegenSuppressedBy: readonly string[] | undefined = isHealMode ? undefined : payload.regenerationSuppressedBy;
+          let effectiveNonlethalDamage = isHealMode ? 0 : Math.max(0, Math.floor(Number(payload.nonlethalDamage ?? 0) || 0));
           let liveRecomputed = false;
           if (!isHealMode && Array.isArray(payload.rawHitParts) && payload.rawHitParts.length > 0) {
             const liveRes = recomputeLiveDrPoolDamageForActor(targetActor, {
@@ -1030,28 +1274,68 @@ export async function handlePF1NextChatAction(
               ratio: payload.ratio,
               saveContext: payload.saveContext,
               isSpellOrSupernatural: payload.isSpellOrSupernatural,
+              isAreaEffect: payload.isAreaEffect,
+              isWeaponAttack: payload.isWeaponAttack,
             });
             if (liveRes.recomputed) {
               liveRecomputed = true;
               effectiveDelta = liveRes.finalHpDamage;
               effectiveDrPoolUpdates = liveRes.drPoolUpdates;
               effectivePreMitigatedParts = liveRes.preMitigatedParts;
+              effectiveRegenSuppressed = liveRes.regenerationSuppressed;
+              effectiveRegenSuppressedBy = liveRes.regenerationSuppressedBy;
+              effectiveNonlethalDamage = liveRes.nonlethalDamage;
             } else if (
               (!effectivePreMitigatedParts || effectivePreMitigatedParts.length === 0)
               && effectiveDelta > 0
             ) {
-              // Preserve typed damage parts & traits even without finite DR/ER pools so ActorPF#applyDamage
-              // can suppress Regeneration (e.g., Acid/Fire on Troll or Good weapons/spells on Pit Fiend).
-              const ratio = typeof payload.ratio === "number" && Number.isFinite(payload.ratio) && payload.ratio > 0 ? payload.ratio : 1;
-              effectivePreMitigatedParts = payload.rawHitParts
-                .filter((p) => Number(p?.amount ?? 0) > 0)
-                .map((p) => ({
-                  damageType: String(p.damageType ?? "untyped"),
-                  finalAmount: Math.max(1, Math.floor(Number(p.amount) * ratio)),
-                  ...(Array.isArray(p.partTraits) && p.partTraits.length > 0 ? { traits: [...p.partTraits] } : {}),
-                }));
+              // NEVER pass unmitigated `rawHitParts` as `finalAmount` (fixes resisted fire suppressing Troll regen!).
+              // Evaluate canonical `resolveDamage` against live defenses to extract post-mitigation parts & regen suppression!
+              const postMit = evaluateGroupedLiveDamage(targetActor, {
+                rawHitParts: payload.rawHitParts,
+                ratio: payload.ratio,
+                saveContext: payload.saveContext,
+                isSpellOrSupernatural: payload.isSpellOrSupernatural,
+                isAreaEffect: payload.isAreaEffect,
+                isWeaponAttack: payload.isWeaponAttack,
+              });
+              effectivePreMitigatedParts = postMit.preMitigatedParts;
+              effectiveRegenSuppressed = postMit.regenerationSuppressed;
+              effectiveRegenSuppressedBy = postMit.regenerationSuppressedBy;
+              if (effectiveNonlethalDamage === 0 && postMit.nonlethalDamage > 0) {
+                effectiveNonlethalDamage = postMit.nonlethalDamage;
+              }
             }
           }
+
+          // Infer pure-nonlethal mode (Sap / Merciful strikes) when all positive damage is nonlethal
+          if (!isHealMode && !isNonlethalMode && effectiveDelta > 0) {
+            if (effectiveNonlethalDamage > 0 && effectiveNonlethalDamage >= effectiveDelta) {
+              isNonlethalMode = true;
+            } else if (
+              Array.isArray(effectivePreMitigatedParts)
+              && effectivePreMitigatedParts.length > 0
+              && effectivePreMitigatedParts.every((p) => p.nonlethal === true || p.damageType === "nonlethal")
+            ) {
+              isNonlethalMode = true;
+            } else if (
+              Array.isArray(payload.rawHitParts)
+              && payload.rawHitParts.length > 0
+              && payload.rawHitParts.every((p) => p.nonlethal === true || String(p.damageType ?? "").toLowerCase() === "nonlethal")
+            ) {
+              isNonlethalMode = true;
+            } else if (
+              Array.isArray(payload.damageInstances)
+              && payload.damageInstances.length > 0
+              && payload.damageInstances.every((inst) => inst?.nonlethal === true || String(inst?.damageType ?? "").toLowerCase() === "nonlethal")
+            ) {
+              isNonlethalMode = true;
+            }
+          }
+
+          const splitNonlethalAmount = !isHealMode && !isNonlethalMode && effectiveNonlethalDamage > 0 && effectiveNonlethalDamage < effectiveDelta
+            ? effectiveNonlethalDamage
+            : 0;
 
           if (typeof targetActor.applyDamage === "function") {
             const hpBefore = Number(targetActor.system?.attributes?.hp?.value ?? Number.NaN);
@@ -1063,6 +1347,9 @@ export async function handlePF1NextChatAction(
             const hasPreMitigatedParts = !isHealMode && !hasTypedInstances
               && Array.isArray(effectivePreMitigatedParts)
               && effectivePreMitigatedParts.length > 0;
+            const targetHasRegen = Boolean(extractActorDefenses(targetActor).regeneration);
+            const hasRegenInfo = !isHealMode && !hasTypedInstances
+              && (effectiveRegenSuppressed === true || (effectiveRegenSuppressed === false && targetHasRegen));
 
             let applyOpts: Record<string, unknown> | undefined;
             if (hasTypedInstances) {
@@ -1071,19 +1358,28 @@ export async function handlePF1NextChatAction(
                 damageInstances: payload.damageInstances,
                 resolveDefenses: payload.resolveDefenses !== false,
                 ...(isNonlethalMode ? { asNonlethal: true } : {}),
+                ...(splitNonlethalAmount > 0 ? { splitNonlethalAmount } : {}),
                 ...(payload.saveContext ? { save: payload.saveContext } : {}),
                 ...(payload.isSpellOrSupernatural ? { isSpellOrSupernatural: true } : {}),
+                ...(typeof payload.isAreaEffect === "boolean" ? { isAreaEffect: payload.isAreaEffect } : {}),
+                ...(typeof payload.isWeaponAttack === "boolean" ? { isWeaponAttack: payload.isWeaponAttack } : {}),
                 ...(nextVisibleAppliedOps ? { appliedOpsUpdate: nextVisibleAppliedOps } : {}),
               };
-            } else if (hasPreMitigatedPools || hasPreMitigatedParts || nextVisibleAppliedOps || isNonlethalMode) {
+            } else if (hasPreMitigatedPools || hasPreMitigatedParts || hasRegenInfo || nextVisibleAppliedOps || isNonlethalMode || splitNonlethalAmount > 0) {
               applyOpts = {
                 ...(isNonlethalMode ? { asNonlethal: true } : {}),
-                ...(hasPreMitigatedPools || hasPreMitigatedParts
+                ...(splitNonlethalAmount > 0 ? { splitNonlethalAmount } : {}),
+                ...(payload.isSpellOrSupernatural ? { isSpellOrSupernatural: true } : {}),
+                ...(hasPreMitigatedPools || hasPreMitigatedParts || hasRegenInfo
                   ? {
                       defenseBreakdown: {
                         totalDamage: effectiveDelta,
                         ...(hasPreMitigatedPools ? { drPoolUpdates: effectiveDrPoolUpdates } : {}),
                         ...(hasPreMitigatedParts ? { instances: effectivePreMitigatedParts } : {}),
+                        ...(hasRegenInfo ? { regenerationSuppressed: effectiveRegenSuppressed } : {}),
+                        ...(effectiveRegenSuppressedBy && effectiveRegenSuppressedBy.length > 0
+                          ? { regenerationSuppressedBy: effectiveRegenSuppressedBy }
+                          : {}),
                       },
                     }
                   : {}),

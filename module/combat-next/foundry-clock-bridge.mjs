@@ -24,6 +24,11 @@ import {
   getDurationRingMetadata,
 } from "./buff-clock-manager.ts";
 import { mergeBleedAmounts } from "./conditions-next.ts";
+import {
+  computeStabilizeCheckParams,
+  extractActorLifeState,
+  isActorDeadOrDestroyed,
+} from "./hp-state-machine.ts";
 import { getActorLockKey, withActorLock } from "../ux-next/actor-lock.ts";
 
 const defaultGame = () => (typeof game === "undefined" ? undefined : game);
@@ -859,7 +864,21 @@ export async function processActorCombatTurnStart(actor, {
       // Commit HP change and turn claim in a single atomic actor update when applyDamage is absent!
       try {
         const liveHp = Number(actor.system?.attributes?.hp?.value ?? currentHp);
-        return await persistTurnStartClaim(kind, { "system.attributes.hp.value": liveHp - deltaAmount });
+        const liveMax = Number(actor.system?.attributes?.hp?.max ?? maxHp);
+        const liveNonlethal = Math.max(0, Number(actor.system?.attributes?.hp?.nonlethal ?? 0) || 0);
+        const hpPatch = {};
+        if (deltaAmount < 0) {
+          const healMag = Math.abs(deltaAmount);
+          const nextHp = Math.min(liveMax, liveHp + healMag);
+          if (nextHp !== liveHp) hpPatch["system.attributes.hp.value"] = nextHp;
+          if (applyOpts?.dualHeal && liveNonlethal > 0) {
+            hpPatch["system.attributes.hp.nonlethal"] = Math.max(0, liveNonlethal - healMag);
+          }
+        }
+        else {
+          hpPatch["system.attributes.hp.value"] = liveHp - deltaAmount;
+        }
+        return await persistTurnStartClaim(kind, hpPatch);
       }
       catch {
         return false;
@@ -870,8 +889,32 @@ export async function processActorCombatTurnStart(actor, {
   const hpObj = actor.system?.attributes?.hp ?? {};
   let currentHp = Number(hpObj.value ?? 0);
   const maxHp = Number(hpObj.max ?? currentHp);
-  const conScore = Number(actor.system?.abilities?.con?.total ?? 10) || 10;
+  const lifeState = extractActorLifeState(actor);
+  const deathEval = isActorDeadOrDestroyed(currentHp, lifeState);
   const statuses = actor.statuses instanceof Set ? actor.statuses : new Set();
+
+  // CRITICAL RAW GUARD (CRB pp. 189–191, Bestiary 1 pp. 303, 307, 316):
+  // If dead/destroyed (including Undead/Construct at <= 0 HP, Con === 0, energyDrain >= HD,
+  // OR suppressed Regeneration at <= -Con), mark `dead`, NEVER clear `regenSuppressed` to revive,
+  // and skip Regeneration, Fast Healing, Bleed, Burning, Stabilize, and Confused ticks!
+  if (deathEval.isDead) {
+    if (!statuses.has("dead")) {
+      if (typeof actor.setConditions === "function") {
+        await actor.setConditions({
+          dead: true,
+          dying: false,
+          stable: false,
+          disabled: false,
+          unconscious: false,
+        });
+      }
+      else if (typeof actor.setCondition === "function") {
+        await actor.setCondition("dead", true);
+      }
+    }
+    return { events };
+  }
+
   const autoApply = Boolean(gameObj?.settings?.get?.(PF1CONST.SYSTEM_ID, "autoApplyDamage"));
   const actorUuid = actor.uuid ?? "";
   const actorToken = typeof actor.getActiveTokens === "function" ? actor.getActiveTokens()[0] : null;
@@ -879,8 +922,8 @@ export async function processActorCombatTurnStart(actor, {
     ? `data-target-uuid="${escapeTickHtml(actorToken.document.uuid)}"`
     : (actorToken?.id ? `data-target-id="${escapeTickHtml(actorToken.id)}"` : `data-target-uuid="${escapeTickHtml(actorUuid)}"`);
 
-  // 2. Regeneration (CRB p. 303: suppressed for 1 turn after taking fire/acid/etc. damage; never heals the dead;
-  // prevents dying/death while active and heals both lethal and nonlethal damage per CRB p. 191)
+  // 2. Regeneration (Bestiary 1 p. 303, CRB p. 191: suppressed for 1 turn after taking fire/acid/etc. damage;
+  // never heals the dead; prevents dying/death while active; heals full regenAmount to BOTH lethal & nonlethal)
   const regenAmount = parseLeadingPositiveInt(
     actor.flags?.["pf1-next"]?.regeneration?.amount ?? actor.system?.traits?.regen,
   );
@@ -905,33 +948,34 @@ export async function processActorCombatTurnStart(actor, {
       hasActiveRegen = true;
       const currentNonlethal = Math.max(0, Number(actor.system?.attributes?.hp?.nonlethal ?? 0) || 0);
       if (currentHp < maxHp || currentNonlethal > 0) {
-        const heal = currentHp < maxHp ? Math.min(regenAmount, maxHp - currentHp) : Math.min(regenAmount, currentNonlethal);
-        if (heal > 0) {
-          const healOpts = currentHp < maxHp ? { dualHeal: true } : { asNonlethal: true };
-          const applied = await applyClaimedTurnStartHpDelta("regeneration", -heal, healOpts);
-          if (applied) {
-            if (currentHp < maxHp) currentHp += heal;
-            events.push({ kind: "regeneration-tick", actorId: actor.id, amountHealed: heal });
-            lines.push(`Regeneration heals +${heal} HP.`);
-          }
+        const applied = await applyClaimedTurnStartHpDelta("regeneration", -regenAmount, { dualHeal: true });
+        if (applied) {
+          const lethalHealed = Math.min(regenAmount, Math.max(0, maxHp - currentHp));
+          const nonlethalHealed = Math.min(regenAmount, currentNonlethal);
+          currentHp = Number(actor.system?.attributes?.hp?.value ?? Math.min(maxHp, currentHp + lethalHealed));
+          const reportedHeal = Math.max(lethalHealed, nonlethalHealed);
+          events.push({ kind: "regeneration-tick", actorId: actor.id, amountHealed: reportedHeal });
+          lines.push(`Regeneration heals +${reportedHeal} HP.`);
         }
       }
     }
   }
 
-  // 3. Fast Healing (CRB p. 300: only while alive, hp > -Con)
+  // 3. Fast Healing (Bestiary 1 p. 300, CRB p. 191: while alive, triggers for missing lethal HP OR active nonlethal;
+  // passes full fastHealing with dualHeal: true so nonlethal is never clamped to missing lethal HP!)
   const fastHealing = parseLeadingPositiveInt(
     actor.flags?.["pf1-next"]?.fastHealing ?? actor.system?.traits?.fastHealing,
   );
-  if (fastHealing > 0 && currentHp > -conScore && currentHp < maxHp) {
-    const heal = Math.min(fastHealing, maxHp - currentHp);
-    if (heal > 0) {
-      const applied = await applyClaimedTurnStartHpDelta("fast-healing", -heal);
-      if (applied) {
-        currentHp += heal;
-        events.push({ kind: "fast-healing-tick", actorId: actor.id, amountHealed: heal });
-        lines.push(`Fast Healing restores +${heal} HP.`);
-      }
+  const currentNonlethalAfterRegen = Math.max(0, Number(actor.system?.attributes?.hp?.nonlethal ?? 0) || 0);
+  if (fastHealing > 0 && !deathEval.isDead && (currentHp < maxHp || currentNonlethalAfterRegen > 0)) {
+    const applied = await applyClaimedTurnStartHpDelta("fast-healing", -fastHealing, { dualHeal: true });
+    if (applied) {
+      const lethalHealed = Math.min(fastHealing, Math.max(0, maxHp - currentHp));
+      const nonlethalHealed = Math.min(fastHealing, currentNonlethalAfterRegen);
+      currentHp = Number(actor.system?.attributes?.hp?.value ?? Math.min(maxHp, currentHp + lethalHealed));
+      const reportedHeal = Math.max(lethalHealed, nonlethalHealed);
+      events.push({ kind: "fast-healing-tick", actorId: actor.id, amountHealed: reportedHeal });
+      lines.push(`Fast Healing restores +${reportedHeal} HP.`);
     }
   }
 
@@ -966,10 +1010,13 @@ export async function processActorCombatTurnStart(actor, {
     events.push({ kind: "burning-tick", actorId: actor.id });
   }
 
-  // 6. Dying stabilization (CRB p. 566: DC 10 Con check with negative HP penalty; skipped while Regeneration is active)
-  if (!hasActiveRegen && (statuses.has("dying") || (currentHp < 0 && !statuses.has("stable") && !statuses.has("dead"))) && currentHp > -conScore) {
-    const dc = 10 + Math.abs(Math.min(0, currentHp));
-    lines.push(`Dying: DC 10 Constitution check (penalty ${Math.min(0, currentHp)}, effective DC ${dc}) to stabilize.`);
+  // 6. Dying stabilization (CRB pp. 190, 562: DC 10 Con check with negative HP + negative level penalties;
+  // skipped for Undead/Constructs, dead/destroyed actors, or while Regeneration is active)
+  const stabParams = computeStabilizeCheckParams(actor);
+  if (!hasActiveRegen && stabParams.eligible) {
+    const dc = stabParams.dc;
+    const drainNote = stabParams.energyDrainPenalty > 0 ? `, -${stabParams.energyDrainPenalty} negative level(s)` : "";
+    lines.push(`Dying: DC 10 Constitution check (penalty -${stabParams.negHpPenalty}${drainNote}, effective DC ${dc}) to stabilize.`);
     actionsHtml.push(
       `<button type="button" class="pf1-next-action-btn" data-action="pf1-next-check" ${targetRefAttr} data-check-type="con" data-check-action="stabilize" data-dc="${dc}">Stabilize (DC ${dc})</button>`,
     );
