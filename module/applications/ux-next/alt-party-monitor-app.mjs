@@ -10,8 +10,9 @@
  *   every action handler, snapshot adapter, secret roll, scene control button, and edge tab.
  * - Secret/blind group rolls enforce `CONST.DICE_ROLL_MODES.BLIND`, `blind: true`, and a
  *   non-empty GM-only `whisper` array — never leaking totals to player clients.
- * - Collapsed viewport edge tab by default for GM; completely absent for players.
- *   Click expands, `Esc` collapses, and `teardown()` cleans up all hooks and DOM nodes.
+ * - Collapsed bottom-left launcher button next to `#players` / FPS counter by default for GM;
+ *   completely absent for players. Click expands, `Esc` collapses, and `teardown()` cleans up
+ *   all hooks and DOM nodes.
  */
 
 import {
@@ -34,6 +35,10 @@ import {
 import { ALT_SHEET_DEFAULT_THEME } from "../actor/alt-helpers.mjs";
 
 const EDGE_TAB_ID = "pf1-pm-edge-tab";
+const ANCHOR_GAP_PX = 8;
+const FALLBACK_ANCHOR_OFFSET_PX = 16;
+const FALLBACK_TAB_WIDTH_PX = 80;
+const FALLBACK_TAB_HEIGHT_PX = 32;
 const SCENE_TOOL_NAME = "partyMonitor";
 const REFRESH_HOOKS = Object.freeze([
   "updateActor",
@@ -1196,24 +1201,63 @@ export function attachPartyMonitorSceneControl(buttons, options = {}) {
   return false;
 }
 
-function syncEdgeTabSidebarOffset(edgeTab, runtime) {
+function getPlayersAnchorElement(doc) {
+  if (typeof doc?.getElementById !== "function") return null;
+  return doc.getElementById("players-active") ?? doc.getElementById("players");
+}
+
+function syncEdgeTabAnchorPosition(edgeTab, runtime) {
   if (!edgeTab) return;
   const doc = runtime?.document;
-  const sidebar = typeof doc?.getElementById === "function" ? doc.getElementById("sidebar") : null;
-  let offsetPx = 0;
+  const anchor = getPlayersAnchorElement(doc);
+  const playersContainer = typeof doc?.getElementById === "function"
+    ? (doc.getElementById("players") ?? anchor)
+    : anchor;
+  const hotbar = typeof doc?.getElementById === "function" ? doc.getElementById("hotbar") : null;
+  const viewportHeight = Number(runtime?.innerHeight ?? doc?.documentElement?.clientHeight ?? 0);
 
-  if (sidebar && typeof sidebar.getBoundingClientRect === "function") {
-    const rect = sidebar.getBoundingClientRect();
-    const viewportWidth = Number(runtime?.innerWidth ?? doc?.documentElement?.clientWidth ?? 0);
-    if (rect.width > 0 && viewportWidth > 0 && rect.left < viewportWidth) {
-      offsetPx = Math.max(0, Math.round(viewportWidth - rect.left));
+  let leftPx = FALLBACK_ANCHOR_OFFSET_PX;
+  let bottomPx = FALLBACK_ANCHOR_OFFSET_PX;
+
+  if (anchor && typeof anchor.getBoundingClientRect === "function") {
+    const rect = anchor.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      leftPx = Math.max(ANCHOR_GAP_PX, Math.round(rect.right + ANCHOR_GAP_PX));
+      if (viewportHeight > 0) {
+        bottomPx = Math.max(ANCHOR_GAP_PX, Math.round(viewportHeight - rect.bottom));
+      }
+
+      if (hotbar && typeof hotbar.getBoundingClientRect === "function") {
+        const hotbarRect = hotbar.getBoundingClientRect();
+        const tabRect = typeof edgeTab.getBoundingClientRect === "function"
+          ? edgeTab.getBoundingClientRect()
+          : null;
+        const tabWidth = tabRect?.width > 0 ? tabRect.width : FALLBACK_TAB_WIDTH_PX;
+        const tabHeight = tabRect?.height > 0 ? tabRect.height : FALLBACK_TAB_HEIGHT_PX;
+        const overlapsHotbarX = hotbarRect.width > 0
+          && (leftPx + tabWidth + ANCHOR_GAP_PX) > hotbarRect.left
+          && leftPx < hotbarRect.right;
+        const overlapsHotbarY = hotbarRect.height > 0
+          && rect.bottom > hotbarRect.top
+          && (rect.bottom - tabHeight) < hotbarRect.bottom;
+        if (overlapsHotbarX && overlapsHotbarY && viewportHeight > 0) {
+          const isExpanded = playersContainer?.classList?.contains?.("expanded") === true;
+          const stackBase = isExpanded && typeof playersContainer?.getBoundingClientRect === "function"
+            ? playersContainer.getBoundingClientRect()
+            : rect;
+          leftPx = Math.max(ANCHOR_GAP_PX, Math.round(rect.left));
+          bottomPx = Math.max(ANCHOR_GAP_PX, Math.round(viewportHeight - stackBase.top + ANCHOR_GAP_PX));
+        }
+      }
     }
   }
 
   if (typeof edgeTab.style?.setProperty === "function") {
-    edgeTab.style.setProperty("--pf1-pm-sidebar-offset", `${offsetPx}px`);
+    edgeTab.style.setProperty("--pf1-pm-anchor-left", `${leftPx}px`);
+    edgeTab.style.setProperty("--pf1-pm-anchor-bottom", `${bottomPx}px`);
   }
-  edgeTab.setAttribute?.("data-sidebar-offset", String(offsetPx));
+  edgeTab.setAttribute?.("data-anchor-left", String(leftPx));
+  edgeTab.setAttribute?.("data-anchor-bottom", String(bottomPx));
 }
 
 function mountGmEdgeTab(runtime, { onToggle }) {
@@ -1223,7 +1267,7 @@ function mountGmEdgeTab(runtime, { onToggle }) {
 
   const existing = typeof doc.getElementById === "function" ? doc.getElementById(EDGE_TAB_ID) : null;
   if (existing) {
-    syncEdgeTabSidebarOffset(existing, runtime);
+    syncEdgeTabAnchorPosition(existing, runtime);
     return existing;
   }
 
@@ -1235,10 +1279,20 @@ function mountGmEdgeTab(runtime, { onToggle }) {
   btn.setAttribute?.("aria-expanded", "false");
   btn.setAttribute?.("aria-controls", PARTY_MONITOR_APP_CONFIG.id);
   btn.setAttribute?.("data-gm-only", "true");
-  btn.textContent = "Party";
+  if (typeof btn.append === "function") {
+    const icon = doc.createElement("i");
+    icon.className = "fa-solid fa-users";
+    icon.setAttribute?.("aria-hidden", "true");
+    const label = doc.createElement("span");
+    label.textContent = "Party";
+    btn.append(icon, label);
+  }
+  else {
+    btn.textContent = "Party";
+  }
   btn.addEventListener?.("click", () => onToggle());
   doc.body.append(btn);
-  syncEdgeTabSidebarOffset(btn, runtime);
+  syncEdgeTabAnchorPosition(btn, runtime);
   return btn;
 }
 
@@ -1251,9 +1305,9 @@ function setEdgeTabExpanded(edgeTab, expanded) {
 }
 
 /**
- * Registers the GM-only Party Monitor edge tab, scene-control tool button, Escape
- * key collapse handler, and live refresh hooks. Safe to call in `init` or `ready`.
- * Non-GM clients receive a clean no-op controller with zero DOM or hook footprint.
+ * Registers the GM-only Party Monitor bottom-left launcher button, scene-control tool
+ * button, Escape key collapse handler, and live refresh hooks. Safe to call in `init` or
+ * `ready`. Non-GM clients receive a clean no-op controller with zero DOM or hook footprint.
  */
 export function registerPartyMonitorUI(runtime = globalThis) {
   const userAlreadyResolved = runtime?.game?.user != null;
@@ -1277,17 +1331,19 @@ export function registerPartyMonitorUI(runtime = globalThis) {
   let gmActivated = false;
   let keydownAttached = false;
   let resizeAttached = false;
-  let sidebarObserver = null;
+  let anchorObserver = null;
+  let observedTargets = [];
+  let pendingSyncFrame = null;
   const registeredHooks = [];
 
-  const syncSidebarOffset = () => {
-    syncEdgeTabSidebarOffset(edgeTab, runtime);
+  const syncAnchorPosition = () => {
+    syncEdgeTabAnchorPosition(edgeTab, runtime);
   };
 
   const syncExpandedState = (isOpen) => {
     expanded = Boolean(isOpen);
     setEdgeTabExpanded(edgeTab, expanded);
-    syncSidebarOffset();
+    syncAnchorPosition();
   };
 
   const getActiveApp = () => getSingletonApp(runtime);
@@ -1371,28 +1427,58 @@ export function registerPartyMonitorUI(runtime = globalThis) {
     keydownAttached = false;
   };
 
-  const detachSidebarTracking = () => {
-    if (resizeAttached && typeof runtime?.removeEventListener === "function") {
-      runtime.removeEventListener("resize", syncSidebarOffset);
+  const cancelPendingSyncFrame = () => {
+    if (pendingSyncFrame !== null && typeof runtime?.cancelAnimationFrame === "function") {
+      runtime.cancelAnimationFrame(pendingSyncFrame);
     }
-    resizeAttached = false;
-    if (sidebarObserver) {
-      sidebarObserver.disconnect?.();
-      sidebarObserver = null;
-    }
+    pendingSyncFrame = null;
   };
 
-  const attachSidebarTracking = () => {
+  const detachAnchorTracking = () => {
+    cancelPendingSyncFrame();
+    if (resizeAttached && typeof runtime?.removeEventListener === "function") {
+      runtime.removeEventListener("resize", syncAnchorPosition);
+    }
+    resizeAttached = false;
+    if (anchorObserver) {
+      anchorObserver.disconnect?.();
+      anchorObserver = null;
+    }
+    observedTargets = [];
+  };
+
+  const attachAnchorTracking = () => {
     if (!resizeAttached && typeof runtime?.addEventListener === "function") {
-      runtime.addEventListener("resize", syncSidebarOffset);
+      runtime.addEventListener("resize", syncAnchorPosition);
       resizeAttached = true;
     }
     const ResizeObserverCtor = runtime?.ResizeObserver;
-    const sidebar = typeof doc?.getElementById === "function" ? doc.getElementById("sidebar") : null;
-    if (!sidebarObserver && typeof ResizeObserverCtor === "function" && sidebar) {
-      sidebarObserver = new ResizeObserverCtor(() => syncSidebarOffset());
-      sidebarObserver.observe?.(sidebar);
+    if (typeof ResizeObserverCtor !== "function") return;
+    const targets = [
+      typeof doc?.getElementById === "function" ? doc.getElementById("players") : null,
+      typeof doc?.getElementById === "function" ? doc.getElementById("players-active") : null,
+      typeof doc?.getElementById === "function" ? doc.getElementById("hotbar") : null,
+    ].filter((el, idx, arr) => Boolean(el) && arr.indexOf(el) === idx);
+    const sameTargets = targets.length === observedTargets.length
+      && targets.every((el, idx) => el === observedTargets[idx]);
+    if (sameTargets && anchorObserver) return;
+    if (anchorObserver) {
+      anchorObserver.disconnect?.();
+      anchorObserver = null;
     }
+    observedTargets = targets;
+    if (targets.length > 0) {
+      anchorObserver = new ResizeObserverCtor(() => syncAnchorPosition());
+      for (const target of targets) {
+        anchorObserver.observe?.(target);
+      }
+    }
+  };
+
+  const onAnchorUiRender = () => {
+    if (tornDown) return;
+    attachAnchorTracking();
+    syncAnchorPosition();
   };
 
   const activateForGm = () => {
@@ -1405,12 +1491,22 @@ export function registerPartyMonitorUI(runtime = globalThis) {
     for (const hookName of REFRESH_HOOKS) {
       registerHook(hookName, refresh);
     }
-    registerHook("collapseSidebar", syncSidebarOffset);
+    registerHook("renderPlayers", onAnchorUiRender);
+    registerHook("renderHotbar", onAnchorUiRender);
     if (!edgeTab) {
       edgeTab = mountGmEdgeTab(runtime, { onToggle: toggle });
     }
-    attachSidebarTracking();
-    syncSidebarOffset();
+    attachAnchorTracking();
+    syncAnchorPosition();
+    if (typeof runtime?.requestAnimationFrame === "function") {
+      pendingSyncFrame = runtime.requestAnimationFrame(() => {
+        pendingSyncFrame = null;
+        if (!tornDown) {
+          attachAnchorTracking();
+          syncAnchorPosition();
+        }
+      });
+    }
   };
 
   const teardown = () => {
@@ -1418,7 +1514,7 @@ export function registerPartyMonitorUI(runtime = globalThis) {
     tornDown = true;
 
     detachKeydown();
-    detachSidebarTracking();
+    detachAnchorTracking();
     detachAllHooks();
 
     if (edgeTab) {
