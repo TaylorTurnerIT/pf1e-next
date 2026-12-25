@@ -1,0 +1,75 @@
+<div class="pf1n-party-header">
+  <img class="profile pf1n-party-header__portrait"
+       src="{{actor.img}}"
+       alt="{{actor.name}}"
+       data-action="editImage"
+       data-edit="img"
+       data-tooltip="{{actor.name}}">
+  <div class="pf1n-party-header__content">
+    <div class="pf1n-party-header__top">
+      <input class="pf1n-party-header__name"
+             name="name"
+             type="text"
+             value="{{actor.name}}"
+             placeholder="{{localize 'PF1.Party.DefaultName'}}"
+             {{#unless editable}}disabled{{/unless}}>
+      <div class="pf1n-party-header__actions">
+        <button type="button"
+                class="pf1n-party-btn"
+                data-action="restParty"
+                {{#unless partyView.hasMembers}}disabled{{/unless}}
+                data-tooltip="{{localize 'PF1.Party.RestParty'}}">
+          <i class="fa-solid fa-campground" inert></i>
+          <span>{{localize "PF1.Party.RestShort"}}</span>
+        </button>
+        {{#if partyView.viewerIsGm}}
+        <button type="button"
+                class="pf1n-party-btn"
+                data-action="awardXp"
+                {{#unless partyView.hasMembers}}disabled{{/unless}}
+                data-tooltip="{{localize 'PF1.Party.AwardXp'}}">
+          <i class="fa-solid fa-trophy" inert></i>
+          <span>{{localize "PF1.Party.XpShort"}}</span>
+        </button>
+        <button type="button"
+                class="pf1n-party-btn"
+                data-action="deployParty"
+                {{#unless partyView.hasMembers}}disabled{{/unless}}
+                data-tooltip="{{localize 'PF1.Party.DeployToScene'}}">
+          <i class="fa-solid fa-map-pin" inert></i>
+          <span>{{localize "PF1.Party.DeployShort"}}</span>
+        </button>
+        {{/if}}
+        <button type="button"
+                class="pf1n-party-btn pf1n-party-btn--primary"
+                data-action="distributeCurrency"
+                {{#unless partyView.canSplitCurrency}}disabled{{/unless}}
+                data-tooltip="{{localize 'PF1.Party.SplitCurrency'}}">
+          <i class="fa-solid fa-coins" inert></i>
+          <span>{{localize "PF1.Party.SplitShort"}}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="pf1n-party-header__meta">
+      {{#if isActiveParty}}
+      <span class="pf1n-party-badge pf1n-party-badge--active">{{localize "PF1.Party.ActiveBadge"}}</span>
+      {{/if}}
+      <span>{{localize "PF1.Party.MemberCount" count=partyView.memberCount}}</span>
+      {{#if partyView.hasMembers}}
+      <span class="pf1n-party-dot" aria-hidden="true">·</span>
+      <span>{{localize "PF1.Party.AplShort" apl=partyView.apl.apl}}</span>
+      <span class="pf1n-party-dot" aria-hidden="true">·</span>
+      <span>{{localize "PF1.Party.StashGold" gp=partyView.stashTotalGp}}</span>
+      <span class="pf1n-party-dot" aria-hidden="true">·</span>
+      <span>
+        {{#if isMetricDist}}
+        {{partyView.travel.kmPerDay}} km/{{localize "PF1.Party.DayShort"}}
+        {{else}}
+        {{partyView.travel.milesPerDay}} mi/{{localize "PF1.Party.DayShort"}}
+        {{/if}}
+      </span>
+      {{/if}}
+    </div>
+  </div>
+</div>

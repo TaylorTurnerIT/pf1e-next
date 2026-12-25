@@ -15,5 +15,6 @@ export * from "./haunt-sheet.mjs";
 export * from "./trap-sheet.mjs";
 export * from "./npc-sheet.mjs";
 export * from "./vehicle-sheet.mjs";
+export * from "./party-sheet.mjs";
 
 export * from "./actor-rest.mjs";

@@ -2944,7 +2944,7 @@ export const conditionalTargets = /** @type {const} */ ({
 });
 
 // Default filters to exclude secondary actors
-const baseActorFilters = () => ({ actor: { exclude: ["haunt", "vehicle", "trap"] } });
+const baseActorFilters = () => ({ actor: { exclude: ["haunt", "vehicle", "trap", "party"] } });
 const baseTypeFilters = () => ({ exclude: ["dodge", "deflection", "resist", "haste"] });
 
 /**
@@ -4008,6 +4008,7 @@ export const defaultIcons = /** @type {const} */ ({
     basic: "icons/svg/castle.svg",
     trap: "icons/svg/net.svg",
     vehicle: "icons/svg/stone-path.svg",
+    party: "icons/svg/tower-flag.svg",
   },
 });
 
