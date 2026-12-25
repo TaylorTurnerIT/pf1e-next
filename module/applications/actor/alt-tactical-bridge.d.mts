@@ -339,3 +339,24 @@ export function extractActorCombatUmrHooks(
   targetProfile: unknown,
   isCharging?: boolean,
 ): Record<string, unknown> | null;
+
+export function getAvailableClassActionsForActor(actor: unknown): Array<{
+  kind: string;
+  label: string;
+  category: string;
+}>;
+
+export function evaluateActorClassAction(
+  actor: unknown,
+  actionKind: string,
+  params?: Record<string, unknown>,
+): Record<string, unknown> | null;
+
+export function getAvailableBasicActionsForActor(actor: unknown): Array<{
+  kind: string;
+  label: string;
+  category: string;
+  actionCost: string;
+  rangeFt: number;
+  area: boolean;
+}>;
