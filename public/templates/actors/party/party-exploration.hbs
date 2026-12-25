@@ -1,0 +1,218 @@
+<div class="pf1n-party-exploration">
+  <section class="pf1n-party-card">
+    <header class="pf1n-party-card__head">
+      <h3>{{localize "PF1.Party.OverlandTravel"}}</h3>
+      <span class="pf1n-party-card__summary">
+        {{localize "PF1.Party.SlowestSpeed" speed=partyView.travel.slowestSpeedFt}}
+      </span>
+    </header>
+    <div class="pf1n-travel-grid">
+      <label class="pf1n-travel-field">
+        <span>{{localize "PF1.Party.Terrain"}}</span>
+        <select name="system.details.travelTerrain" {{#unless editable}}disabled{{/unless}}>
+          {{#each partyView.terrains}}
+          <option value="{{id}}" {{#if (eq id @root.partyView.travel.terrainId)}}selected{{/if}}>{{label}}</option>
+          {{/each}}
+        </select>
+      </label>
+      <label class="pf1n-travel-field">
+        <span>{{localize "PF1.Party.Pace"}}</span>
+        <select name="system.details.travelPace" {{#unless editable}}disabled{{/unless}}>
+          {{#each partyView.paces}}
+          <option value="{{id}}" {{#if (eq id @root.partyView.travel.paceId)}}selected{{/if}}>{{label}}</option>
+          {{/each}}
+        </select>
+      </label>
+      <div class="pf1n-travel-metric">
+        <span class="pf1n-travel-metric__k">{{localize "PF1.Party.HourlyPace"}}</span>
+        <span class="pf1n-travel-metric__v">
+          {{#if isMetricDist}}{{partyView.travel.kmPerHour}} km/h{{else}}{{partyView.travel.milesPerHour}} mph{{/if}}
+        </span>
+      </div>
+      <div class="pf1n-travel-metric">
+        <span class="pf1n-travel-metric__k">{{localize "PF1.Party.DailyDistance"}}</span>
+        <span class="pf1n-travel-metric__v">
+          {{#if isMetricDist}}{{partyView.travel.kmPerDay}} km/day{{else}}{{partyView.travel.milesPerDay}} mi/day{{/if}}
+        </span>
+      </div>
+    </div>
+    {{#if partyView.travel.note}}
+    <p class="pf1n-travel-note">{{partyView.travel.note}}</p>
+    {{/if}}
+  </section>
+
+  {{#if partyView.hasMembers}}
+  <section class="pf1n-party-card">
+    <header class="pf1n-party-card__head">
+      <h3>{{localize "PF1.Party.MarchingOrderAndRoles"}}</h3>
+    </header>
+    <ol class="pf1n-marching-list plain">
+      {{#each partyView.members as |member|}}
+      <li class="pf1n-marching-row" data-member-uuid="{{member.uuid}}">
+        <span class="pf1n-marching-row__pos">#{{member.marchingOrder}}</span>
+        {{#if member.img}}
+        <img class="pf1n-marching-row__img" src="{{member.img}}" alt="{{member.name}}" loading="lazy">
+        {{/if}}
+        <a class="pf1n-marching-row__name ellipsis"
+           data-action="openMemberSheet"
+           data-member-uuid="{{member.uuid}}">{{member.name}}</a>
+        <select class="pf1n-marching-row__role"
+                data-party-role-select="true"
+                data-member-uuid="{{member.uuid}}"
+                aria-label="{{localize 'PF1.Party.ExplorationRole'}}"
+                {{#unless @root.editable}}disabled{{/unless}}>
+          {{#each @root.partyView.roles as |roleOpt|}}
+          <option value="{{roleOpt.id}}" {{#if (eq roleOpt.id member.role)}}selected{{/if}}>{{roleOpt.label}}</option>
+          {{/each}}
+        </select>
+        {{#if @root.editable}}
+        <div class="pf1n-marching-row__order-btns">
+          <button type="button"
+                  class="icon-btn"
+                  data-action="moveMemberUp"
+                  data-member-uuid="{{member.uuid}}"
+                  {{#if member.isFirst}}disabled{{/if}}
+                  data-tooltip="{{localize 'PF1.Party.MoveUp'}}"
+                  aria-label="{{localize 'PF1.Party.MoveUp'}}">
+            <i class="fa-solid fa-arrow-up" inert></i>
+          </button>
+          <button type="button"
+                  class="icon-btn"
+                  data-action="moveMemberDown"
+                  data-member-uuid="{{member.uuid}}"
+                  {{#if member.isLast}}disabled{{/if}}
+                  data-tooltip="{{localize 'PF1.Party.MoveDown'}}"
+                  aria-label="{{localize 'PF1.Party.MoveDown'}}">
+            <i class="fa-solid fa-arrow-down" inert></i>
+          </button>
+        </div>
+        {{/if}}
+      </li>
+      {{/each}}
+    </ol>
+  </section>
+
+  <section class="pf1n-party-card">
+    <header class="pf1n-party-card__head">
+      <h3>{{localize "PF1.Party.ScoutingSkills"}}</h3>
+    </header>
+    <div class="pf1n-skills-table-wrap">
+      <table class="pf1n-skills-table">
+        <thead>
+          <tr>
+            <th>{{localize "PF1.Skill"}}</th>
+            {{#each partyView.members}}
+            <th class="pf1n-skills-table__member">{{name}}</th>
+            {{/each}}
+            <th class="pf1n-skills-table__best">{{localize "PF1.Party.Best"}}</th>
+            {{#if partyView.viewerIsGm}}
+            <th class="pf1n-skills-table__group">{{localize "PF1.Party.GroupRollShort"}}</th>
+            {{/if}}
+          </tr>
+        </thead>
+        <tbody>
+          {{#each partyView.scoutingSkills as |row|}}
+          <tr>
+            <th scope="row" class="pf1n-skills-table__label">
+              <span>{{row.label}}</span>
+              {{#if row.trainedOnly}}
+              <span class="pf1n-trained-marker" data-tooltip="{{localize 'PF1.Party.TrainedOnlyTooltip'}}">*</span>
+              {{/if}}
+            </th>
+            {{#each row.cells as |cell|}}
+            <td class="pf1n-skills-table__cell {{#if cell.isBest}}is-best{{/if}} {{#unless cell.canRoll}}is-untrained{{/unless}}">
+              {{#if cell.canRoll}}
+              <button type="button"
+                      class="pf1n-skill-roll-btn"
+                      data-action="rollMemberSkill"
+                      data-member-uuid="{{cell.memberUuid}}"
+                      data-skill-key="{{row.key}}"
+                      data-tooltip="{{cell.memberName}}: {{row.label}} ({{cell.formatted}})">
+                {{cell.formatted}}
+              </button>
+              {{else}}
+              <span class="pf1n-skill-untrained" data-tooltip="{{localize 'PF1.Party.Untrained'}}">—</span>
+              {{/if}}
+            </td>
+            {{/each}}
+            <td class="pf1n-skills-table__best">{{row.bestFormatted}}</td>
+            {{#if @root.partyView.viewerIsGm}}
+            <td class="pf1n-skills-table__group">
+              <button type="button"
+                      class="icon-btn"
+                      data-action="rollGroupSkill"
+                      data-skill-key="{{row.key}}"
+                      data-skill-label="{{row.label}}"
+                      data-tooltip="{{localize 'PF1.Party.SecretGroupCheck'}}: {{row.label}}"
+                      aria-label="{{localize 'PF1.Party.SecretGroupCheck'}}: {{row.label}}">
+                <i class="fa-solid fa-dice-d20" inert></i>
+              </button>
+            </td>
+            {{/if}}
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="pf1n-party-disclosure">
+    <summary>{{localize "PF1.Party.KnowledgeSkills"}}</summary>
+    <div class="pf1n-skills-table-wrap">
+      <table class="pf1n-skills-table">
+        <thead>
+          <tr>
+            <th>{{localize "PF1.Skill"}}</th>
+            {{#each partyView.members}}
+            <th class="pf1n-skills-table__member">{{name}}</th>
+            {{/each}}
+            <th class="pf1n-skills-table__best">{{localize "PF1.Party.Best"}}</th>
+            {{#if partyView.viewerIsGm}}
+            <th class="pf1n-skills-table__group">{{localize "PF1.Party.GroupRollShort"}}</th>
+            {{/if}}
+          </tr>
+        </thead>
+        <tbody>
+          {{#each partyView.knowledgeSkills as |row|}}
+          <tr>
+            <th scope="row" class="pf1n-skills-table__label">{{row.shortLabel}}</th>
+            {{#each row.cells as |cell|}}
+            <td class="pf1n-skills-table__cell {{#if cell.isBest}}is-best{{/if}} {{#unless cell.canRoll}}is-untrained{{/unless}}">
+              {{#if cell.canRoll}}
+              <button type="button"
+                      class="pf1n-skill-roll-btn"
+                      data-action="rollMemberSkill"
+                      data-member-uuid="{{cell.memberUuid}}"
+                      data-skill-key="{{row.key}}"
+                      data-tooltip="{{cell.memberName}}: {{row.label}} ({{cell.formatted}})">
+                {{cell.formatted}}
+              </button>
+              {{else}}
+              <span class="pf1n-skill-untrained" data-tooltip="{{localize 'PF1.Party.Untrained'}}">—</span>
+              {{/if}}
+            </td>
+            {{/each}}
+            <td class="pf1n-skills-table__best">{{row.bestFormatted}}</td>
+            {{#if @root.partyView.viewerIsGm}}
+            <td class="pf1n-skills-table__group">
+              <button type="button"
+                      class="icon-btn"
+                      data-action="rollGroupSkill"
+                      data-skill-key="{{row.key}}"
+                      data-skill-label="{{row.label}}"
+                      data-tooltip="{{localize 'PF1.Party.SecretGroupCheck'}}: {{row.label}}"
+                      aria-label="{{localize 'PF1.Party.SecretGroupCheck'}}: {{row.label}}">
+                <i class="fa-solid fa-dice-d20" inert></i>
+              </button>
+            </td>
+            {{/if}}
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </details>
+  {{else}}
+  <p class="pf1n-party-empty-hint">{{localize "PF1.Party.EmptyExploration"}}</p>
+  {{/if}}
+</div>

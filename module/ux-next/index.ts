@@ -45,6 +45,7 @@ export * from "./apps/metamagic-drawer";
 export * from "./apps/build-inspector";
 export * from "./apps/party-monitor";
 export * from "./apps/knowledge-check";
+export * from "./party/party-sheet-engine";
 export * from "./apps/character-builder";
 export * from "./apps/subsystems-hub";
 export * from "./apps/content-resolver";

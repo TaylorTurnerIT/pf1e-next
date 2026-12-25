@@ -98,6 +98,18 @@ export function registerSystemSettings() {
   });
 
   /**
+   * Active party actor ID (`"__unset__"` before initial setup, `""` if none active).
+   */
+  game.settings.register(PF1CONST.SYSTEM_ID, "activeParty", {
+    scope: "world",
+    type: new fields.StringField({ initial: "__unset__", blank: true }),
+    config: false,
+    onChange: () => {
+      ui.actors?.render({ parts: ["directory"] });
+    },
+  });
+
+  /**
    * Track when the last changelog was shown
    */
   game.settings.register(PF1CONST.SYSTEM_ID, "changelogVersion", {

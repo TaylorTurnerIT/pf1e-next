@@ -542,11 +542,25 @@ function actorHasNonGmOwner(actor, runtime) {
 
 /**
  * Collects live party PCs from `game.actors` (strictly GM-only; returns `[]` for players).
+ * Prefers the active `party` actor's members when populated, falling back to player-owned PCs.
  */
 export function collectPartyMembers(runtime = globalThis) {
   if (!isCurrentUserGm(runtime)) return [];
   const seen = new Set();
   const members = [];
+
+  const activeParty = runtime?.game?.actors?.party ?? null;
+  if (activeParty?.type === "party") {
+    const partyMembers = activeParty.system?.resolvedMembers ?? [];
+    for (const actor of iterateCollection(partyMembers)) {
+      if (!actor || actor.type === "party") continue;
+      const id = String(actor.id ?? actor.uuid ?? actor.name ?? "");
+      if (!id || seen.has(id)) continue;
+      seen.add(id);
+      members.push(actorToPartyMemberInput(actor));
+    }
+    if (members.length > 0) return members;
+  }
 
   for (const actor of iterateCollection(runtime?.game?.actors)) {
     if (!actor || actor.type !== "character") continue;
