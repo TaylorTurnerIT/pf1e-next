@@ -346,13 +346,129 @@ export class AltInspectorAppPF extends HandlebarsApplicationMixin(ApplicationV2)
       = Number(sys.attributes?.bab?.total ?? 0)
         + Math.max(Number(sys.abilities?.str?.mod ?? 0), Number(sys.abilities?.dex?.mod ?? 0));
     const attackBonus = Number.isFinite(bestAttackBonus) ? bestAttackBonus : fallbackAttack;
-    const actorClasses = Array.from(actor?.items ?? [])
+    const actorLevel = Math.max(1, Math.min(20, Math.round(Number(sys.details?.level?.value ?? 1) || 1)));
+    const actorItems = Array.from(actor?.items ?? []);
+    const activeItems = actorItems.filter((i) => i && i.system?.disabled !== true);
+    const actorClasses = actorItems
       .filter((i) => i?.type === "class")
       .map((c) => String(c.system?.tag ?? c.name ?? "").toLowerCase());
+    const hasVivisectionist = activeItems.some((i) => /\bvivisectionist\b/i.test(String(i.name ?? "")));
+    const hasBombFeature = !hasVivisectionist && activeItems.some((i) =>
+      (i.type === "feat" || i.type === "attack" || i.type === "weapon")
+      && /\bbombs?\b/i.test(String(i.name ?? "")),
+    );
+    const hasNonTouchPrimaryWeapon = Boolean(
+      bestStrike
+      && bestStrike.sourceType !== "unarmed"
+      && bestStrike.isTouch !== true
+      && !/\bbomb\b/i.test(String(bestStrike.name ?? "")),
+    );
+    const isAlchemistBomber = actorClasses.includes("alchemist")
+      && hasBombFeature
+      && !hasNonTouchPrimaryWeapon;
     const isTouchAttacker = Boolean(
       bestStrike?.isTouch
-      || actorClasses.some((c) => c === "gunslinger" || c === "alchemist" || c === "kineticist"),
+      || actorClasses.some((c) => c === "gunslinger" || c === "kineticist")
+      || isAlchemistBomber,
     );
+
+    // Compute live Expected Damage Value (EDV) against empirical CR Bestiary median AC / Touch AC
+    const medianAcByCr = [14, 15, 15, 17, 18, 19, 20, 21, 23, 24, 25, 26, 28, 29, 30, 31, 32, 33, 34, 36];
+    const medianTouchAcByCr = [12, 12, 12, 12, 12, 12, 13, 12, 13, 13, 13, 13, 12, 14, 13, 13, 14, 13, 14, 14];
+    const targetAc = isTouchAttacker
+      ? (medianTouchAcByCr[actorLevel - 1] ?? 13)
+      : (medianAcByCr[actorLevel - 1] ?? 20);
+    const avgDiceFormula = (formula) => {
+      const cleaned = String(formula ?? "").replaceAll(/\s+/g, "");
+      let sum = 0;
+      const re = /([+-]?)(?:(\d*)d(\d+)|(\d+(?:\.\d+)?))/gi;
+      let m;
+      while ((m = re.exec(cleaned)) !== null) {
+        if (!m[0]) break;
+        const sign = m[1] === "-" ? -1 : 1;
+        if (m[3]) {
+          const cnt = m[2] ? Number(m[2]) : 1;
+          const sides = Number(m[3]);
+          if (Number.isFinite(cnt) && Number.isFinite(sides) && sides > 0) {
+            sum += sign * cnt * ((sides + 1) / 2);
+          }
+        }
+        else if (m[4]) {
+          sum += sign * Number(m[4]);
+        }
+      }
+      return sum;
+    };
+    let computedEdv = null;
+    if (bestStrike && Array.isArray(bestStrike.attacks) && bestStrike.attacks.length > 0) {
+      let baseAvg = 0;
+      let extraNonCritAvg = 0;
+      for (const part of bestStrike.damageParts ?? []) {
+        const val = avgDiceFormula(part.formula);
+        if (part.isPrecision || part.category === "precision" || part.category === "elemental") {
+          extraNonCritAvg += val;
+        }
+        else {
+          baseAvg += val;
+        }
+      }
+      if (baseAvg <= 0 && bestStrike.damageSummary) {
+        baseAvg = Math.max(1, avgDiceFormula(bestStrike.damageSummary));
+      }
+      const critThreatMin = Math.max(15, Math.min(20, Number(bestStrike.critThreatMin ?? 20) || 20));
+      const critMult = Math.max(2, Number(bestStrike.critMultiplier ?? 2) || 2);
+      const confirmBonus = Number(bestStrike.critConfirmBonus ?? 0) || 0;
+      const threatProb = (21 - critThreatMin) / 20;
+      let totalEdv = 0;
+      for (const chip of bestStrike.attacks) {
+        const atk = Number(chip?.bonus ?? attackBonus);
+        const hitFaces = Math.max(1, Math.min(19, 21 - Math.round(targetAc - atk)));
+        const hitProb = hitFaces / 20;
+        const confirmFaces = Math.max(1, Math.min(19, 21 - Math.round(targetAc - (atk + confirmBonus))));
+        const confirmProb = confirmFaces / 20;
+        const critProb = Math.min(hitProb, threatProb) * confirmProb;
+        totalEdv += hitProb * (baseAvg + extraNonCritAvg) + critProb * (critMult - 1) * baseAvg;
+      }
+      computedEdv = Math.round(totalEdv * 10) / 10;
+    }
+
+    // Extract active concealment / Mirror Image / Displacement miss chance percentage
+    let missChancePct = Number(actor?.getFlag?.("pf1-next", "missChancePct") ?? 0) || 0;
+    const activeSources = [
+      ...activeItems.filter((i) => i.type === "buff" && i.system?.active !== false),
+      ...Array.from(actor?.effects ?? []).filter((e) => e && e.disabled !== true),
+    ];
+    for (const src of activeSources) {
+      const label = String(src?.name ?? src?.label ?? "").toLowerCase();
+      if (/\b(?:displacement|blink|greater\s+invisibility|invisibility)\b/.test(label)) {
+        missChancePct = Math.max(missChancePct, 50);
+      }
+      else if (/\b(?:blur|mirror\s+image|entropic\s+shield)\b/.test(label)) {
+        missChancePct = Math.max(missChancePct, 20);
+      }
+    }
+
+    // Estimate sustainable peak combat rounds/day from limited combat resource pools (Rage/Performance/Bombs)
+    let sustainablePeakRoundsPerDay;
+    const flaggedPeak = Number(actor?.getFlag?.("pf1-next", "sustainablePeakRoundsPerDay"));
+    if (Number.isFinite(flaggedPeak) && flaggedPeak >= 0) {
+      sustainablePeakRoundsPerDay = Math.trunc(flaggedPeak);
+    }
+    else {
+      const peakPoolItems = activeItems.filter((i) =>
+        /\b(?:rage|bloodrage|bardic\s+performance|bombs?|smite\s+evil|judgment|bane|arcane\s+pool)\b/i.test(String(i.name ?? ""))
+        && Number(i.system?.uses?.max ?? 0) > 0,
+      );
+      if (peakPoolItems.length > 0) {
+        const poolCaps = peakPoolItems.map((i) => {
+          const maxUses = Math.max(0, Math.trunc(Number(i.system?.uses?.max ?? 0)));
+          const nameLower = String(i.name ?? "").toLowerCase();
+          // Per-combat / 1-minute pools (Smite, Judgment, Arcane Pool) sustain ~4 rounds per use
+          return /\b(?:smite|judgment|arcane\s+pool)\b/.test(nameLower) ? maxUses * 4 : maxUses;
+        });
+        sustainablePeakRoundsPerDay = Math.max(...poolCaps);
+      }
+    }
 
     const peakSpellDc = computeBestPeakSpellDc(actor);
 
@@ -361,20 +477,20 @@ export class AltInspectorAppPF extends HandlebarsApplicationMixin(ApplicationV2)
     return {
       ...prepareBuildInspectorContext({
         name: String(actor?.name ?? "Character"),
-        level: Math.max(1, Number(sys.details?.level?.value ?? 1)),
+        level: actorLevel,
         preparedActor,
         bonusLedger,
         ...(isTouchAttacker ? { isTouchAttacker: true } : {}),
+        ...(missChancePct > 0 ? { missChancePct } : {}),
+        ...(sustainablePeakRoundsPerDay === undefined ? {} : { sustainablePeakRoundsPerDay }),
         stats: {
           ac: Number(sys.attributes?.ac?.normal?.total ?? 10),
           touch_ac: Number(sys.attributes?.ac?.touch?.total ?? 10),
-          flat_footed_ac: Number(sys.attributes?.ac?.flatFooted?.total ?? 10),
           fort: Number(sys.attributes?.savingThrows?.fort?.total ?? 0),
           ref: Number(sys.attributes?.savingThrows?.ref?.total ?? 0),
           will: Number(sys.attributes?.savingThrows?.will?.total ?? 0),
           attack_bonus: attackBonus,
-          cmb: Number(sys.attributes?.cmb?.total ?? 0),
-          cmd: Number(sys.attributes?.cmd?.total ?? 10),
+          ...(computedEdv === null ? {} : { edv: computedEdv }),
           initiative: Number(sys.attributes?.init?.total ?? 0),
           hp: Number(sys.attributes?.hp?.max ?? 10),
           ...(peakSpellDc === null ? {} : { spell_dc: peakSpellDc }),

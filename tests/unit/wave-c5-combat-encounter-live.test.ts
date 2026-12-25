@@ -493,7 +493,14 @@ describe("Wave C5 — Expanded Templates & UMR Threat Diagnostics (encounter-tun
     const snapshot = structuredClone(base);
 
     // Giant template (Bestiary p. 295: +3 NA, -1 size, -1 Dex -> AC +1, touch -2, flat-footed +2)
-    const [giant] = applyEncounterTweak([base], makeTemplateTweak("Giant"));
+    // Giant (+4 Str, +4 Con) raises Str/Con-based DCs by +2, NOT Will/Fear DCs!
+    const giantBase = makeBaseMonster({
+      specialAbilities: [
+        { name: "Roar", save: "will", dc: 15, kind: "fear", avgDamage: 10 },
+        { name: "Poison Spit", save: "fort", dc: 15, kind: "debuff", abilityKey: "con" },
+      ],
+    });
+    const [giant] = applyEncounterTweak([giantBase], makeTemplateTweak("Giant"));
     expect(giant!.name).toBe("Giant Ogre");
     expect(giant!.cr).toBe(7);
     expect(giant!.hp).toBe(75);
@@ -503,7 +510,8 @@ describe("Wave C5 — Expanded Templates & UMR Threat Diagnostics (encounter-tun
     expect(giant!.attackBonus).toBe(12);
     expect(giant!.damagePerHit).toBe(14);
     expect(giant!.saves).toEqual({ fort: 10, ref: 3, will: 4 });
-    expect(giant!.specialAbilities![0]!.dc).toBe(17);
+    expect(giant!.specialAbilities![0]!.dc).toBe(15);
+    expect(giant!.specialAbilities![1]!.dc).toBe(17);
 
     // Celestial template (CR 6 -> CR 7, DR 5/evil, ER acid/cold/electricity 10, SR 12)
     const [celestial] = applyEncounterTweak([base], makeTemplateTweak("Celestial"));

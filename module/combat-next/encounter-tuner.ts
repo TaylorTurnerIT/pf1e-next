@@ -23,7 +23,13 @@ import {
   type BenchpressingRole,
 } from "../engine/benchpressing-advisor";
 import { computeEffectiveBypassTraits, normalizeDamageTrait } from "../engine/resistance-dr";
-import { DEFAULT_PROVENANCE, type SaveKey } from "../engine/types";
+import { DEFAULT_PROVENANCE, type AbilityKey, type SaveKey, type SizeKey } from "../engine/types";
+import {
+  evaluateTemplateApplication,
+  normalizeTemplateId,
+  type TemplateAbilityScores,
+  type TemplateCreatureType,
+} from "../rules/monster-templates-engine";
 
 /* -------------------------------------------------------------------------- */
 /*  Canonical Constants & PF1e CRB Tables                                     */
@@ -209,6 +215,8 @@ export interface EncounterSpecialAbility {
   readonly save: SaveKey;
   readonly dc: number;
   readonly kind?: SpecialAbilityKind;
+  /** Optional ability key driving this DC (used by Giant/Young templates, which only shift Str/Con DCs). */
+  readonly abilityKey?: AbilityKey;
   readonly avgDamage?: number;
   readonly damageType?: string;
   /** Number of PCs targeted per use, or "all" for auras/wide AoEs. */
@@ -229,6 +237,14 @@ export interface EncounterMonsterProfile {
   readonly id: string;
   readonly name: string;
   readonly cr: number;
+  /** Optional Hit Dice (Bestiary templates like Celestial/Fiendish key CR/DR/ER off HD, not CR). */
+  readonly hd?: number;
+  /** Optional PF1e creature size (used when applying size-changing templates like Young/Giant). */
+  readonly size?: SizeKey;
+  /** Optional creature type (used by `monster-templates-engine.ts` compatibility guards). */
+  readonly creatureType?: TemplateCreatureType;
+  /** Optional base ability scores for template rebuild delegation. */
+  readonly abilities?: Readonly<Partial<TemplateAbilityScores>>;
   /** Multiplicity for identical foes (defaults to 1). */
   readonly count?: number;
   readonly hp: number;
@@ -244,6 +260,8 @@ export interface EncounterMonsterProfile {
   /** Optional explicit full-attack DPR vs average PC AC. */
   readonly dpr?: number;
   readonly isTouchAttack?: boolean;
+  /** True when the monster's primary attack is ranged (Giant -2 ranged, Young +3 ranged). */
+  readonly isRanged?: boolean;
   readonly initiative?: number;
   readonly specialAbilities?: readonly EncounterSpecialAbility[];
   readonly dr?: readonly EncounterMonsterDR[];
@@ -507,7 +525,8 @@ export function xpToEncounterCr(totalXp: number): number {
 }
 
 /**
- * Computes PF1e Effective APL (CRB p. 397: -1 for <=3 PCs, +1 for >=6 PCs).
+ * Computes PF1e Effective APL (CRB p. 397: average level rounded to the nearest whole
+ * number, then -1 for <=3 PCs or +1 for >=6 PCs). Preserves `averageLevel` as a 1-decimal float.
  */
 export function computeEffectiveApl(party: readonly PartyMemberProfile[]): {
   readonly averageLevel: number;
@@ -520,7 +539,7 @@ export function computeEffectiveApl(party: readonly PartyMemberProfile[]): {
   const sizeAdj = party.length <= 3 ? -1 : party.length >= 6 ? 1 : 0;
   return {
     averageLevel: round1(avg),
-    effectiveApl: round1(Math.max(1, avg + sizeAdj)),
+    effectiveApl: Math.max(1, Math.round(avg) + sizeAdj),
   };
 }
 
@@ -1610,8 +1629,35 @@ function mergeTemplateImmunities(
   return out;
 }
 
+function isStrOrConBasedSpecialAbility(ab: EncounterSpecialAbility): boolean {
+  if (ab.abilityKey === "str" || ab.abilityKey === "con") return true;
+  if (ab.abilityKey === "dex" || ab.abilityKey === "int" || ab.abilityKey === "wis" || ab.abilityKey === "cha") {
+    return false;
+  }
+  const kind = inferSpecialAbilityKind(ab);
+  if (kind === "fear") return false;
+  if (ab.save === "will") return false;
+  if (ab.save === "fort") return true;
+  // Reflex breath weapons / trample / physical AoEs are typically Con/Str-based; exclude obvious spells.
+  return /\b(?:breath|trample|stomp|crush|poison|venom|acid|spit|gore|constrict|swallow|disease|stench)\b/i.test(
+    ab.name,
+  );
+}
+
+function expandUndeadImmunities(immunities: readonly string[]): string[] {
+  const out = [...immunities];
+  if (out.some((i) => i.toLowerCase() === "undead-traits")) {
+    for (const trait of ["mind-affecting", "bleed", "poison", "paralysis", "death"]) {
+      if (!out.includes(trait)) out.push(trait);
+    }
+  }
+  return out;
+}
+
 /**
  * Applies a concrete `EncounterTweakSpec` non-destructively to an encounter's monster roster.
+ * Creature template math delegates directly to `monster-templates-engine.ts` (`evaluateTemplateApplication`)
+ * so CR/HD/DR/ER/SR, size, AC, attack, save, and Str/Con DC deltas match Bestiary RAW.
  */
 export function applyEncounterTweak(
   monsters: readonly EncounterMonsterProfile[],
@@ -1656,81 +1702,99 @@ export function applyEncounterTweak(
     result = result.filter((m) => (m.count ?? 1) > 0);
   }
 
-  // 2. Apply stat/template/DC adjustments
+  // 2. Apply stat/template/DC adjustments (delegating templates to monster-templates-engine.ts)
   result = result.map((m) => {
     const tpl = tweak.templateName;
-    const isPlanarHigh = m.cr >= 11;
-    const isPlanarMid = m.cr >= 5;
-    const planarCrDelta = isPlanarMid ? 1 : 0;
-    const planarDrVal = isPlanarHigh ? 10 : isPlanarMid ? 5 : 0;
-    const planarErVal = isPlanarHigh ? 15 : isPlanarMid ? 10 : 5;
+    const canonicalTplId = tpl ? normalizeTemplateId(tpl) : null;
+    const baseHd = m.hd !== undefined && Number.isFinite(m.hd) && m.hd > 0
+      ? Math.max(1, Math.trunc(m.hd))
+      : Math.max(1, Math.round(m.cr));
+    const tplEval = canonicalTplId
+      ? evaluateTemplateApplication({
+          baseCr: m.cr,
+          baseHd,
+          baseSize: m.size ?? "med",
+          baseCreatureType: m.creatureType ?? "humanoid",
+          baseAbilities: m.abilities ?? {},
+          templateIds: [canonicalTplId],
+        })
+      : null;
+    const validTpl = tplEval && tplEval.ok ? tplEval : null;
 
-    const acDelta = tweak.acDelta ?? (
-      tpl === "Advanced" ? 2
-        : tpl === "Young" ? -2
-          : tpl === "Giant" ? 1
-            : tpl === "Skeleton" ? 2
-              : 0
-    );
-    const touchAcDelta = tpl === "Giant" ? -2 : Math.trunc(acDelta / 2);
-    const flatFootedAcDelta = tpl === "Giant" ? 2 : acDelta;
+    // Derive exact Bestiary Quick/Rebuild deltas from monster-templates-engine.ts output
+    const sizeAcAtkDelta = validTpl ? -validTpl.sizeStepDelta : 0;
+    const strModDelta = validTpl ? Math.trunc(validTpl.abilityDeltas.str / 2) : 0;
+    const dexModDelta = validTpl ? Math.trunc(validTpl.abilityDeltas.dex / 2) : 0;
+    const conModDelta = validTpl && validTpl.abilityScores.con !== null
+      ? Math.trunc(validTpl.abilityDeltas.con / 2)
+      : 0;
+    const wisModDelta = validTpl ? Math.trunc(validTpl.abilityDeltas.wis / 2) : 0;
+    const naDelta = validTpl ? validTpl.naturalArmorDelta : 0;
+
+    // Bestiary Quick Rules AC deltas:
+    // - Advanced: +2 NA + +2 Dex = +4 AC (Touch +2, FF +2)
+    // - Young: -2 NA + +2 Dex + +1 size = +1 AC (Touch +3, FF -1)
+    // - Giant: +3 NA - 1 Dex - 1 size = +1 AC (Touch -2, FF +2)
+    // - Skeleton: +1 Dex + +1 undead NA = +2 AC
+    const computedAcDelta = validTpl
+      ? (canonicalTplId === "skeleton"
+        ? 2
+        : naDelta + dexModDelta + sizeAcAtkDelta)
+      : 0;
+    const computedTouchAcDelta = validTpl
+      ? dexModDelta + sizeAcAtkDelta
+      : 0;
+    const computedFfAcDelta = validTpl
+      ? (canonicalTplId === "skeleton"
+        ? 1
+        : naDelta + sizeAcAtkDelta)
+      : 0;
+
+    const acDelta = tweak.acDelta ?? computedAcDelta;
+    const touchAcDelta = tweak.acDelta !== undefined
+      ? Math.trunc(tweak.acDelta / 2)
+      : computedTouchAcDelta;
+    const flatFootedAcDelta = tweak.acDelta !== undefined
+      ? tweak.acDelta
+      : computedFfAcDelta;
+
     const hpMult = tweak.hpMultiplier ?? (
-      tpl === "Advanced" ? 1.25
-        : tpl === "Young" ? 0.75
-          : tpl === "Giant" ? 1.25
-            : tpl === "Skeleton" ? 0.75
-              : 1
+      canonicalTplId === "advanced" || canonicalTplId === "giant" ? 1.25
+        : canonicalTplId === "young" || canonicalTplId === "skeleton" ? 0.75
+          : 1
     );
-    const atkDelta = tweak.attackDelta ?? (
-      tpl === "Advanced" ? 2
-        : tpl === "Young" ? -2
-          : tpl === "Giant" ? 1
-            : 0
-    );
-    const dmgDelta = tweak.damageDelta ?? (
-      tpl === "Advanced" ? 2
-        : tpl === "Young" ? -3
-          : tpl === "Giant" ? 2
-            : 0
-    );
-    const fortDelta = tweak.saveDelta ?? (
-      tpl === "Advanced" ? 2
-        : tpl === "Young" ? -2
-          : tpl === "Giant" ? 2
-            : tpl === "Skeleton" ? -2
-              : tpl === "Zombie" ? -1
-                : 0
-    );
-    const refDelta = tweak.saveDelta !== undefined
-      ? (tpl === "Young" ? 0 : tweak.saveDelta)
-      : (
-        tpl === "Advanced" ? 2
-          : tpl === "Young" ? 0
-            : tpl === "Giant" ? -1
-              : tpl === "Skeleton" ? 1
-                : tpl === "Zombie" ? -1
-                  : 0
-      );
-    const willDelta = tweak.saveDelta ?? (
-      tpl === "Advanced" ? 2
-        : tpl === "Young" ? -2
-          : tpl === "Skeleton" || tpl === "Zombie" ? 2
-            : 0
-    );
-    const crDelta = tweak.crDelta ?? (
-      tpl === "Advanced" ? 1
-        : tpl === "Young" ? -1
-          : tpl === "Giant" ? 1
-            : tpl === "Celestial" || tpl === "Fiendish" ? planarCrDelta
-              : tpl === "Skeleton" || tpl === "Zombie" ? (m.cr > 1 ? -1 : 0)
-                : 0
-    );
-    const defaultTemplateDcShift =
-      tpl === "Advanced" || tpl === "Giant" ? 2
-        : tpl === "Young" ? -2
-          : 0;
 
-    const updatedCr = Math.max(0.25, round1(m.cr + crDelta));
+    const computedAtkDelta = validTpl
+      ? (m.isRanged ? dexModDelta + sizeAcAtkDelta : strModDelta + sizeAcAtkDelta)
+      : 0;
+    const atkDelta = tweak.attackDelta ?? computedAtkDelta;
+
+    const computedDmgDelta = validTpl
+      ? (m.isRanged ? 0 : strModDelta)
+      : 0;
+    const dmgDelta = tweak.damageDelta ?? computedDmgDelta;
+
+    const computedFortDelta = validTpl
+      ? (canonicalTplId === "skeleton" ? -2 : canonicalTplId === "zombie" ? -1 : conModDelta)
+      : 0;
+    const computedRefDelta = validTpl
+      ? (canonicalTplId === "skeleton" ? 1 : canonicalTplId === "zombie" ? -1 : dexModDelta)
+      : 0;
+    const computedWillDelta = validTpl
+      ? (canonicalTplId === "skeleton" || canonicalTplId === "zombie" ? 2 : wisModDelta)
+      : 0;
+
+    const fortDelta = tweak.saveDelta ?? computedFortDelta;
+    const refDelta = tweak.saveDelta ?? computedRefDelta;
+    const willDelta = tweak.saveDelta ?? computedWillDelta;
+
+    const updatedCr = tweak.crDelta !== undefined
+      ? Math.max(0.25, round1(m.cr + tweak.crDelta))
+      : validTpl
+        ? (canonicalTplId === "skeleton" || canonicalTplId === "zombie"
+          ? Math.max(0.25, round1(m.cr + (m.cr > 1 ? -1 : 0)))
+          : Math.max(0.25, round1(validTpl.newCr)))
+        : m.cr;
 
     let updatedDr = m.dr;
     let updatedEr = m.energyResistances;
@@ -1739,46 +1803,36 @@ export function applyEncounterTweak(
     let updatedAttacksPerRound = m.attacksPerRound;
     let updatedInitiative = m.initiative;
 
-    if (tpl === "Celestial") {
-      if (planarDrVal > 0) {
-        updatedDr = mergeTemplateDr(updatedDr, { value: planarDrVal, bypass: "evil" });
+    if (validTpl) {
+      for (const drEntry of validTpl.dr) {
+        if (drEntry.value > 0) {
+          const bypassStr = drEntry.bypassTraits.length > 0
+            ? drEntry.bypassTraits.join(drEntry.bypassLogic === "and" ? " and " : " or ")
+            : "-";
+          updatedDr = mergeTemplateDr(updatedDr, {
+            value: drEntry.value,
+            bypass: bypassStr,
+          });
+        }
       }
-      updatedEr = mergeTemplateEnergyResistances(updatedEr, {
-        acid: planarErVal,
-        cold: planarErVal,
-        electricity: planarErVal,
-      });
-      updatedSr = Math.max(m.sr ?? 0, Math.round(updatedCr + 5));
-    } else if (tpl === "Fiendish") {
-      if (planarDrVal > 0) {
-        updatedDr = mergeTemplateDr(updatedDr, { value: planarDrVal, bypass: "good" });
+      if (Object.keys(validTpl.energyResistance).length > 0) {
+        updatedEr = mergeTemplateEnergyResistances(updatedEr, validTpl.energyResistance);
       }
-      updatedEr = mergeTemplateEnergyResistances(updatedEr, {
-        cold: planarErVal,
-        fire: planarErVal,
-      });
-      updatedSr = Math.max(m.sr ?? 0, Math.round(updatedCr + 5));
-    } else if (tpl === "Skeleton") {
-      updatedDr = mergeTemplateDr(updatedDr, { value: 5, bypass: "bludgeoning" });
-      updatedImmunities = mergeTemplateImmunities(updatedImmunities, [
-        "cold",
-        "mind-affecting",
-        "bleed",
-        "poison",
-        "paralysis",
-        "death",
-      ]);
-    } else if (tpl === "Zombie") {
-      updatedDr = mergeTemplateDr(updatedDr, { value: 5, bypass: "slashing" });
-      updatedImmunities = mergeTemplateImmunities(updatedImmunities, [
-        "mind-affecting",
-        "bleed",
-        "poison",
-        "paralysis",
-        "death",
-      ]);
-      updatedAttacksPerRound = 1;
-      updatedInitiative = (m.initiative ?? 0) - 1;
+      if (validTpl.spellResistance !== null && validTpl.spellResistance > 0) {
+        updatedSr = Math.max(m.sr ?? 0, validTpl.spellResistance);
+      }
+      if (validTpl.immunities.length > 0) {
+        updatedImmunities = mergeTemplateImmunities(
+          updatedImmunities,
+          expandUndeadImmunities(validTpl.immunities),
+        );
+      }
+      if (canonicalTplId === "zombie") {
+        updatedAttacksPerRound = 1;
+        updatedInitiative = (m.initiative ?? 0) - 1;
+      } else if (dexModDelta !== 0 && updatedInitiative !== undefined) {
+        updatedInitiative = updatedInitiative + dexModDelta;
+      }
     }
 
     const updatedSpecials = m.specialAbilities?.map((ab) => {
@@ -1786,12 +1840,24 @@ export function applyEncounterTweak(
         return ab;
       }
       const isTargeted = !tweak.targetAbilityName || ab.name === tweak.targetAbilityName;
+      let templateDcShift = 0;
+      if (validTpl) {
+        if (canonicalTplId === "advanced") {
+          templateDcShift = 2; // +4 to all 6 abilities -> +2 to all special DCs
+        } else if (canonicalTplId === "giant") {
+          // Bestiary p. 295: Giant (+4 Str, +4 Con) only raises Str/Con-based DCs, not Cha/Wis/Int.
+          templateDcShift = isStrOrConBasedSpecialAbility(ab) ? 2 : 0;
+        } else if (canonicalTplId === "young") {
+          // Bestiary p. 295: Young (-4 Str, -4 Con) only lowers Str/Con-based DCs.
+          templateDcShift = isStrOrConBasedSpecialAbility(ab) ? -2 : 0;
+        }
+      }
       const dcShift = isTargeted
-        ? (tweak.dcDelta ?? defaultTemplateDcShift)
-        : defaultTemplateDcShift;
-      const avgDmgMult = tpl === "Young"
+        ? (tweak.dcDelta ?? templateDcShift)
+        : templateDcShift;
+      const avgDmgMult = canonicalTplId === "young"
         ? 0.85
-        : tpl === "Advanced" || tpl === "Giant"
+        : canonicalTplId === "advanced" || canonicalTplId === "giant"
           ? 1.15
           : 1.0;
       return {
@@ -1811,6 +1877,7 @@ export function applyEncounterTweak(
       ...m,
       name: updatedName,
       cr: updatedCr,
+      ...(validTpl && m.size !== undefined ? { size: validTpl.newSize } : {}),
       hp: Math.max(4, Math.round(m.hp * hpMult)),
       ac: Math.max(8, Math.round(m.ac + acDelta)),
       ...(m.touchAc !== undefined ? { touchAc: Math.max(6, Math.round(m.touchAc + touchAcDelta)) } : {}),
@@ -1873,15 +1940,8 @@ function buildCandidateTweaks(
         label: "Apply Advanced template",
         direction: "escalate",
         complexityCost: 1.3,
-        description: "Apply the PF1e Advanced simple template (+2 AC, attack, damage, saves, DCs, +25% HP, +1 CR).",
+        description: "Apply the PF1e Advanced simple template (+4 AC, +2 attack/damage/saves/DCs, +25% HP, +1 CR).",
         templateName: "Advanced",
-        acDelta: 2,
-        hpMultiplier: 1.25,
-        attackDelta: 2,
-        damageDelta: 2,
-        saveDelta: 2,
-        dcDelta: 2,
-        crDelta: 1,
       },
       {
         id: "add-2-minions",
@@ -1900,13 +1960,6 @@ function buildCandidateTweaks(
         complexityCost: 2.2,
         description: "Apply the Advanced template to lead foes and add 2 skirmisher minions.",
         templateName: "Advanced",
-        acDelta: 2,
-        hpMultiplier: 1.25,
-        attackDelta: 2,
-        damageDelta: 2,
-        saveDelta: 2,
-        dcDelta: 2,
-        crDelta: 1,
         minionCountDelta: 2,
       },
       {
@@ -1977,15 +2030,8 @@ function buildCandidateTweaks(
     label: "Apply Young template",
     direction: "dial_back",
     complexityCost: 1.4,
-    description: "Apply the PF1e Young simple template (-2 attack, damage, AC, Fort, DCs, -25% HP, -1 CR).",
+    description: "Apply the PF1e Young simple template (+1 AC, +2 Ref, -2 Fort, -1 melee attack, -2 melee dmg, -25% HP, -1 CR).",
     templateName: "Young",
-    acDelta: -2,
-    hpMultiplier: 0.75,
-    attackDelta: -2,
-    damageDelta: -3,
-    saveDelta: -2,
-    dcDelta: -2,
-    crDelta: -1,
   });
 
   if (topWeakSave) {
@@ -1996,16 +2042,10 @@ function buildCandidateTweaks(
       label: `Swap ${topWeakSave.abilityName} DC ${topWeakSave.dc} -> ${newDc} + apply Young template`,
       direction: "dial_back",
       complexityCost: 1.9,
-      description: `Lower ${topWeakSave.abilityName} DC to ${newDc} and apply the Young template (-25% HP, -2 AC/attack).`,
+      description: `Lower ${topWeakSave.abilityName} DC to ${newDc} and apply the Young template (-25% HP, -1 CR).`,
       templateName: "Young",
       targetAbilityName: topWeakSave.abilityName,
-      acDelta: -2,
-      hpMultiplier: 0.75,
-      attackDelta: -2,
-      damageDelta: -3,
-      saveDelta: -2,
       dcDelta: newDc - topWeakSave.dc,
-      crDelta: -1,
     });
   }
 

@@ -6,7 +6,7 @@
  * Provenance: `original_book_verified: false` on all generated profiles/metadata.
  */
 
-import type { SizeKey } from "../engine/types";
+import type { AbilityKey, SizeKey } from "../engine/types";
 
 export const ORIGINAL_BOOK_VERIFIED = false as const;
 
@@ -225,6 +225,214 @@ export function evaluateMythicSurge(
   };
 }
 
+export const MYTHIC_ABILITY_INCREASE_TIERS = [2, 4, 6, 8, 10] as const;
+
+export interface HardToKillInput {
+  readonly conScore: number;
+  readonly currentHp: number;
+  readonly mythicTier: number;
+  readonly hasHardToKill?: boolean;
+}
+
+export interface HardToKillResult {
+  readonly active: boolean;
+  readonly autoStabilizes: boolean;
+  readonly deathThresholdHp: number;
+  readonly isDead: boolean;
+  readonly original_book_verified: false;
+}
+
+/**
+ * Compute PF1e death threshold HP (CRB p. 189: `-Con`; Mythic Adventures p. 11 Hard to Kill: `-2 * Con`).
+ * Exported as a pure-TS helper for `turn-start-strip.ts` and `hp-state-machine.ts`.
+ */
+export function getDeathThresholdHp(
+  conScore: number,
+  mythicTier = 0,
+  options: { readonly hasHardToKill?: boolean } = {},
+): number {
+  const safeCon = Number.isFinite(conScore) ? Math.max(0, Math.trunc(conScore)) : 10;
+  if (safeCon <= 0) return 0;
+  const safeTier = Number.isFinite(mythicTier) ? Math.max(0, Math.trunc(mythicTier)) : 0;
+  const hardToKill = options.hasHardToKill === true || safeTier >= 1;
+  return hardToKill ? -2 * safeCon : -safeCon;
+}
+
+/**
+ * Evaluate Mythic Tier 1 Hard to Kill (MA p. 11, Tier4Systems.lean:302-313):
+ * automatically stabilizes below 0 HP and does not die until `-2 * Con`.
+ */
+export function evaluateHardToKill(input: HardToKillInput): HardToKillResult {
+  const safeTier = Number.isFinite(input.mythicTier) ? Math.max(0, Math.trunc(input.mythicTier)) : 0;
+  const active = input.hasHardToKill === true || safeTier >= 1;
+  const deathThresholdHp = getDeathThresholdHp(input.conScore, safeTier, {
+    hasHardToKill: input.hasHardToKill,
+  });
+  const currentHp = Number.isFinite(input.currentHp) ? Math.trunc(input.currentHp) : 0;
+  const isDead = currentHp <= deathThresholdHp;
+  return {
+    active,
+    autoStabilizes: active && currentHp < 0 && !isDead,
+    deathThresholdHp,
+    isDead,
+    original_book_verified: ORIGINAL_BOOK_VERIFIED,
+  };
+}
+
+export interface AmazingInitiativeInput {
+  readonly mythicTier: number;
+  readonly mythicPowerRemaining: number;
+  readonly spendForExtraStandardAction?: boolean;
+  readonly intendedActionIsSpell?: boolean;
+}
+
+export interface AmazingInitiativeResult {
+  readonly unlocked: boolean;
+  readonly initiativeBonus: number;
+  readonly extraStandardActionGranted: boolean;
+  readonly mythicPowerSpent: number;
+  readonly mythicPowerRemainingAfter: number;
+  readonly blockedReason: string | null;
+  readonly original_book_verified: false;
+}
+
+/**
+ * Evaluate Mythic Tier 2 Amazing Initiative (MA p. 12, Tier4Systems.lean:273-294):
+ * grants `+tier` bonus to Initiative and allows spending 1 Mythic Power as a free action
+ * for 1 additional standard action (strictly forbidding spellcasting).
+ */
+export function evaluateAmazingInitiative(
+  input: AmazingInitiativeInput,
+): AmazingInitiativeResult {
+  const tier = Number.isFinite(input.mythicTier) ? Math.max(0, Math.trunc(input.mythicTier)) : 0;
+  const pool = Number.isFinite(input.mythicPowerRemaining)
+    ? Math.max(0, Math.trunc(input.mythicPowerRemaining))
+    : 0;
+  const unlocked = tier >= 2;
+  const initiativeBonus = unlocked ? tier : 0;
+
+  if (!input.spendForExtraStandardAction) {
+    return {
+      unlocked,
+      initiativeBonus,
+      extraStandardActionGranted: false,
+      mythicPowerSpent: 0,
+      mythicPowerRemainingAfter: pool,
+      blockedReason: null,
+      original_book_verified: ORIGINAL_BOOK_VERIFIED,
+    };
+  }
+
+  if (!unlocked) {
+    return {
+      unlocked: false,
+      initiativeBonus: 0,
+      extraStandardActionGranted: false,
+      mythicPowerSpent: 0,
+      mythicPowerRemainingAfter: pool,
+      blockedReason: "amazing_initiative_requires_tier_2",
+      original_book_verified: ORIGINAL_BOOK_VERIFIED,
+    };
+  }
+  if (input.intendedActionIsSpell) {
+    return {
+      unlocked: true,
+      initiativeBonus,
+      extraStandardActionGranted: false,
+      mythicPowerSpent: 0,
+      mythicPowerRemainingAfter: pool,
+      blockedReason: "amazing_initiative_forbids_spellcasting",
+      original_book_verified: ORIGINAL_BOOK_VERIFIED,
+    };
+  }
+  if (pool < 1) {
+    return {
+      unlocked: true,
+      initiativeBonus,
+      extraStandardActionGranted: false,
+      mythicPowerSpent: 0,
+      mythicPowerRemainingAfter: pool,
+      blockedReason: "insufficient_mythic_power",
+      original_book_verified: ORIGINAL_BOOK_VERIFIED,
+    };
+  }
+  return {
+    unlocked: true,
+    initiativeBonus,
+    extraStandardActionGranted: true,
+    mythicPowerSpent: 1,
+    mythicPowerRemainingAfter: pool - 1,
+    blockedReason: null,
+    original_book_verified: ORIGINAL_BOOK_VERIFIED,
+  };
+}
+
+export interface MythicPipelineModifiersInput {
+  readonly path: string;
+  readonly tier: number;
+  /** Chosen ability scores for Tier 2/4/6/8/10 `+2` ability increases (up to `floor(tier / 2)` picks). */
+  readonly abilityPicks?: readonly AbilityKey[];
+}
+
+export interface MythicPipelineModifiers {
+  readonly ok: true;
+  readonly path: MythicPathSlug;
+  readonly tier: number;
+  readonly bonusHp: number;
+  readonly initiativeBonus: number;
+  readonly abilityIncreaseCount: number;
+  readonly abilityBonuses: Readonly<Record<AbilityKey, number>>;
+  readonly deathThresholdMultiplier: 1 | 2;
+  readonly original_book_verified: false;
+}
+
+/**
+ * Pure-TS Mythic bonus HP, Amazing Initiative `+tier` bonus, Hard to Kill multiplier,
+ * and Tier 2/4/6/8/10 `+2` ability score increases helper for pipeline consumption.
+ */
+export function computeMythicPipelineModifiers(
+  input: MythicPipelineModifiersInput,
+): MythicPipelineModifiers | EngineError {
+  const profile = computeMythicProfile({ path: input.path, tier: input.tier });
+  if (!profile.ok) return profile;
+
+  const abilityIncreaseCount = Math.floor(profile.tier / 2);
+  const picks = input.abilityPicks ?? [];
+  if (picks.length > abilityIncreaseCount) {
+    return {
+      ok: false,
+      reason: `Mythic Tier ${profile.tier} grants at most ${abilityIncreaseCount} ability increase(s), got ${picks.length}`,
+    };
+  }
+
+  const abilityBonuses: Record<AbilityKey, number> = {
+    str: 0,
+    dex: 0,
+    con: 0,
+    int: 0,
+    wis: 0,
+    cha: 0,
+  };
+  for (const key of picks) {
+    if (!(key in abilityBonuses)) {
+      return { ok: false, reason: `Unknown ability key for mythic increase: ${String(key)}` };
+    }
+    abilityBonuses[key] += 2;
+  }
+
+  return {
+    ok: true,
+    path: profile.path,
+    tier: profile.tier,
+    bonusHp: profile.bonusHp,
+    initiativeBonus: profile.tier >= 2 ? profile.tier : 0,
+    abilityIncreaseCount,
+    abilityBonuses,
+    deathThresholdMultiplier: profile.tier >= 1 ? 2 : 1,
+    original_book_verified: ORIGINAL_BOOK_VERIFIED,
+  };
+}
+
 // ---------------------------------------------------------------------------
 // 2. Technology Guide Engine (PZO9272)
 // ---------------------------------------------------------------------------
@@ -313,6 +521,10 @@ export interface TechChargeUsageInput {
   readonly chargesRemaining: number;
   readonly cost: number;
   readonly isTimeworn: boolean;
+  /** Optional persistent jammed state from a prior timeworn glitch. */
+  readonly jammed?: boolean;
+  /** Optional persistent destroyed state from a prior timeworn explode glitch. */
+  readonly destroyed?: boolean;
   /** Optional d20 check roll (natural 1 triggers the 5% timeworn glitch). */
   readonly glitchRoll?: number;
   /** Optional d100 outcome roll (1..100) when a timeworn glitch triggers. */
@@ -332,17 +544,32 @@ export interface TechChargeUsageResult {
   readonly glitchTriggered: boolean;
   readonly glitchOutcome: TimewornGlitchOutcome | null;
   readonly glitchDetails: TimewornGlitchResult | null;
+  readonly jammed: boolean;
+  readonly destroyed: boolean;
   readonly activatesItem: boolean;
   readonly original_book_verified: false;
 }
 
 /**
  * Evaluate technological charge expenditure with strict conservation and
- * timeworn glitch handling. Fails closed on invalid inputs or insufficient charges.
+ * timeworn glitch handling. Fails closed on invalid inputs, jammed/destroyed devices,
+ * or insufficient charges.
  */
 export function evaluateTechChargeUsage(
   input: TechChargeUsageInput,
 ): TechChargeUsageResult | EngineError {
+  if (input.destroyed === true) {
+    return {
+      ok: false,
+      reason: "Timeworn device is destroyed and cannot be activated",
+    };
+  }
+  if (input.jammed === true) {
+    return {
+      ok: false,
+      reason: "Timeworn device is jammed and must be cleared before activation",
+    };
+  }
   if (!Number.isInteger(input.capacity) || input.capacity < 0) {
     return { ok: false, reason: `Capacity must be a non-negative integer, got ${String(input.capacity)}` };
   }
@@ -407,6 +634,8 @@ export function evaluateTechChargeUsage(
     glitchTriggered,
     glitchOutcome: glitchDetails?.outcome ?? null,
     glitchDetails,
+    jammed: Boolean(glitchDetails?.jammed),
+    destroyed: Boolean(glitchDetails?.destroyed),
     activatesItem: glitchDetails ? glitchDetails.activatesItem : true,
     original_book_verified: ORIGINAL_BOOK_VERIFIED,
   };
@@ -422,68 +651,123 @@ export interface CybertechImplantInput {
 export interface CybertechImplantationResult {
   readonly ok: boolean;
   readonly intScore: number;
+  readonly conScore: number | null;
   readonly maxImplantationPoints: number;
   readonly usedImplantationPoints: number;
   readonly remainingImplantationPoints: number;
   readonly overCapacity: boolean;
+  readonly slotConflicts: readonly string[];
   readonly implantCount: number;
   readonly reason: string | null;
   readonly original_book_verified: false;
 }
 
+function normalizeCybertechSlot(slot: string | null | undefined): string | null {
+  if (typeof slot !== "string") return null;
+  const cleaned = slot.trim().toLowerCase();
+  if (!cleaned || cleaned === "none" || cleaned === "slotless") return null;
+  return cleaned;
+}
+
 /**
  * Enforce Technology Guide p. 36 cybertech implantation limit:
- * total implantation points MUST be `<= Int score` (fail-closed over-capacity).
+ * total implantation points MUST be `<= max(Con score, Int score)` (falls back to `intScore`
+ * when `conScore` is omitted) and no two implants may occupy the same body slot.
  */
 export function computeCybertechImplantationLoad(
   intScore: number,
   implants: readonly CybertechImplantInput[],
+  conScore?: number,
 ): CybertechImplantationResult {
   if (!Number.isInteger(intScore) || intScore < 0) {
     return {
       ok: false,
       intScore,
+      conScore: conScore ?? null,
       maxImplantationPoints: 0,
       usedImplantationPoints: 0,
       remainingImplantationPoints: 0,
       overCapacity: true,
+      slotConflicts: [],
       implantCount: implants.length,
       reason: `Intelligence score must be a non-negative integer, got ${String(intScore)}`,
       original_book_verified: ORIGINAL_BOOK_VERIFIED,
     };
   }
+  if (conScore !== undefined && (!Number.isInteger(conScore) || conScore < 0)) {
+    return {
+      ok: false,
+      intScore,
+      conScore,
+      maxImplantationPoints: 0,
+      usedImplantationPoints: 0,
+      remainingImplantationPoints: 0,
+      overCapacity: true,
+      slotConflicts: [],
+      implantCount: implants.length,
+      reason: `Constitution score must be a non-negative integer, got ${String(conScore)}`,
+      original_book_verified: ORIGINAL_BOOK_VERIFIED,
+    };
+  }
 
+  const maxCap = conScore !== undefined ? Math.max(intScore, conScore) : intScore;
+  const seenSlots = new Map<string, string>();
+  const conflictSet = new Set<string>();
   let used = 0;
+
   for (const imp of implants) {
     if (!Number.isInteger(imp.implantPoints) || imp.implantPoints < 0) {
       return {
         ok: false,
         intScore,
-        maxImplantationPoints: intScore,
+        conScore: conScore ?? null,
+        maxImplantationPoints: maxCap,
         usedImplantationPoints: used,
-        remainingImplantationPoints: intScore - used,
+        remainingImplantationPoints: maxCap - used,
         overCapacity: true,
+        slotConflicts: Array.from(conflictSet),
         implantCount: implants.length,
         reason: `Implant "${imp.name}" has invalid implantPoints: ${String(imp.implantPoints)}`,
         original_book_verified: ORIGINAL_BOOK_VERIFIED,
       };
     }
     used += imp.implantPoints;
+    const slotKey = normalizeCybertechSlot(imp.slot);
+    if (slotKey) {
+      if (seenSlots.has(slotKey)) {
+        conflictSet.add(slotKey);
+      } else {
+        seenSlots.set(slotKey, imp.name);
+      }
+    }
   }
 
-  const remaining = intScore - used;
-  const overCapacity = used > intScore;
+  const slotConflicts = Array.from(conflictSet);
+  const remaining = maxCap - used;
+  const overCapacity = used > maxCap;
+  const reasons: string[] = [];
+  if (overCapacity) {
+    reasons.push(
+      conScore !== undefined
+        ? `Cybertech implantation load (${used}) exceeds max(Con ${conScore}, Int ${intScore}) capacity (${maxCap})`
+        : `Cybertech implantation load (${used}) exceeds Intelligence capacity (${maxCap})`,
+    );
+  }
+  if (slotConflicts.length > 0) {
+    reasons.push(`Duplicate cybertech body slot conflict: ${slotConflicts.join(", ")}`);
+  }
+
   return {
-    ok: !overCapacity,
+    ok: !overCapacity && slotConflicts.length === 0,
     intScore,
-    maxImplantationPoints: intScore,
+    conScore: conScore ?? null,
+    maxImplantationPoints: maxCap,
     usedImplantationPoints: used,
     remainingImplantationPoints: remaining,
     overCapacity,
+    slotConflicts,
     implantCount: implants.length,
-    reason: overCapacity
-      ? `Cybertech implantation load (${used}) exceeds Intelligence capacity (${intScore})`
-      : null,
+    reason: reasons.length > 0 ? reasons.join("; ") : null,
     original_book_verified: ORIGINAL_BOOK_VERIFIED,
   };
 }
@@ -825,21 +1109,248 @@ export interface RolledLootOutcome {
   readonly tableName: string;
   readonly rolledValue: number;
   readonly result: RollTableResultEntry;
+  readonly matchedResults: readonly RollTableResultEntry[];
+  readonly companionResults: readonly RollTableResultEntry[];
   readonly subTableOutcome: RolledLootOutcome | null;
+  readonly companionOutcomes: readonly RolledLootOutcome[];
   readonly chain: readonly string[];
   readonly original_book_verified: false;
 }
 
 const DEFAULT_MAX_TABLE_DEPTH = 16;
 
+function hashStringToUint32(input: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < input.length; i += 1) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function isRollTableResultRef(entry: RollTableResultEntry): boolean {
+  return Boolean(entry.documentUuid && entry.documentUuid.includes(".RollTable."));
+}
+
+/**
+ * Generates a live random 31-bit positive integer seed for GM loot rolls,
+ * avoiding sequential `1, 2, 3...` repetition and avoiding colliding with `previousSeed`.
+ */
+export function createLiveLootSeed(
+  previousSeed?: number | null,
+  rng: () => number = Math.random,
+): number {
+  const sample = () => {
+    const u = Math.max(0, Math.min(0.999999999999, rng()));
+    return 1 + Math.floor(u * 0x7ffffffe);
+  };
+  let next = sample();
+  if (previousSeed !== null && previousSeed !== undefined && next === previousSeed) {
+    next = (next % 0x7ffffffe) + 1;
+  }
+  return next;
+}
+
+interface NormalizedTableInfo {
+  readonly table: RollTableEntry;
+  readonly rangeShiftOffset: number;
+  readonly originalMinRange: number;
+  readonly originalMaxRange: number;
+}
+
+function normalizeTableWithMeta(table: RollTableEntry): NormalizedTableInfo {
+  if (table.results.length === 0) {
+    return {
+      table,
+      rangeShiftOffset: 0,
+      originalMinRange: 0,
+      originalMaxRange: 0,
+    };
+  }
+
+  let minR = Infinity;
+  let maxR = -Infinity;
+  for (const r of table.results) {
+    if (r.range[0] < minR) minR = r.range[0];
+    if (r.range[1] > maxR) maxR = r.range[1];
+  }
+
+  const parsed = parseRollFormula(table.formula);
+  const rollMin = parsed ? parsed.count + parsed.modifier : 1;
+  const rollMax = parsed ? parsed.count * parsed.sides + parsed.modifier : maxR;
+
+  // Case 1: Collapsed [1,1] rows on a multi-outcome die formula (e.g. Cursed Intermittent Functioning 1d3).
+  if (minR === 1 && maxR === 1 && parsed && parsed.count === 1 && parsed.sides > 1 && table.results.length > 1) {
+    const normalizedResults: RollTableResultEntry[] = [];
+    let bucket = 0;
+    for (let i = 0; i < table.results.length; i += 1) {
+      const row = table.results[i]!;
+      const label = (row.name ?? "").trim();
+      const isChooseHeader = /^choose\s+one\s*:?$/i.test(label) && !row.text && !row.documentUuid;
+      if (isChooseHeader) continue;
+
+      bucket += 1;
+      const currentBucket = bucket;
+      normalizedResults.push({ ...row, range: [currentBucket, currentBucket] });
+      // Pair a "Dependent on:" style prompt row with its immediately following RollTable companion.
+      const nextRow = table.results[i + 1];
+      if (label.endsWith(":") && nextRow && isRollTableResultRef(nextRow)) {
+        normalizedResults.push({ ...nextRow, range: [currentBucket, currentBucket] });
+        i += 1;
+      }
+    }
+    const finalSides = Math.max(1, bucket);
+    return {
+      table: {
+        ...table,
+        formula: `1d${finalSides}`,
+        results: normalizedResults,
+      },
+      rangeShiftOffset: 0,
+      originalMinRange: minR,
+      originalMaxRange: maxR,
+    };
+  }
+
+  // Case 2: Shifted range tables (e.g. Uncommon Potions [102, 201] with 1d201 -> [1, 100] with 1d100).
+  if (minR > 1 && parsed && rollMin < minR) {
+    const offset = minR - 1;
+    const shiftedMax = maxR - offset;
+    const shiftedResults = table.results.map((r) => ({
+      ...r,
+      range: [r.range[0] - offset, r.range[1] - offset] as readonly [number, number],
+    }));
+    return {
+      table: {
+        ...table,
+        formula: `1d${shiftedMax}`,
+        results: shiftedResults,
+      },
+      rangeShiftOffset: offset,
+      originalMinRange: minR,
+      originalMaxRange: maxR,
+    };
+  }
+
+  // Case 3: Oversized die formula on [1, N] tables (e.g. Common Potions/Scrolls [1, 100] with 1d201/1d203 -> 1d100).
+  if (minR === 1 && parsed && rollMax > maxR) {
+    return {
+      table: {
+        ...table,
+        formula: `1d${maxR}`,
+      },
+      rangeShiftOffset: 0,
+      originalMinRange: minR,
+      originalMaxRange: maxR,
+    };
+  }
+
+  return {
+    table,
+    rangeShiftOffset: 0,
+    originalMinRange: minR,
+    originalMaxRange: maxR,
+  };
+}
+
+/**
+ * Normalize broken/shifted Ultimate Equipment RollTable dice formulas and ranges
+ * (e.g. split Common/Uncommon `1d201`/`1d203` tables and collapsed `1d3` rows)
+ * so every roll in `1..sides` maps cleanly without `Unmatched Roll` gaps.
+ */
+export function normalizeUltimateEquipmentTable(table: RollTableEntry): RollTableEntry {
+  return normalizeTableWithMeta(table).table;
+}
+
+function selectPrimaryAndCompanions(
+  matches: readonly RollTableResultEntry[],
+): {
+  readonly primary: RollTableResultEntry;
+  readonly companions: readonly RollTableResultEntry[];
+} {
+  if (matches.length === 1) {
+    return { primary: matches[0]!, companions: [] };
+  }
+  const indexed = matches.map((entry, index) => ({
+    entry,
+    index,
+    span: entry.range[1] - entry.range[0],
+    isRollTable: isRollTableResultRef(entry) ? 1 : 0,
+  }));
+  indexed.sort((a, b) => {
+    if (a.span !== b.span) return a.span - b.span;
+    if (a.isRollTable !== b.isRollTable) return a.isRollTable - b.isRollTable;
+    return a.index - b.index;
+  });
+  const primary = indexed[0]!.entry;
+  const companions = matches.filter((entry) => entry !== primary);
+  return { primary, companions };
+}
+
+function resolveNestedRollTable(
+  entry: RollTableResultEntry,
+  parentTableId: string,
+  parentRoll: number,
+  options: RollTableOptions,
+  nextVisited: Set<string>,
+  subRollCursor: { index: number },
+  depth: number,
+  branchIndex: number,
+): RolledLootOutcome | EngineError | null {
+  if (!options.tableLookup || !isRollTableResultRef(entry)) {
+    return null;
+  }
+  const subTableRaw =
+    options.tableLookup(entry.documentUuid!) ??
+    (entry.documentId ? options.tableLookup(entry.documentId) : undefined);
+  if (!subTableRaw) {
+    return null;
+  }
+  if (nextVisited.has(subTableRaw.id)) {
+    return {
+      ok: false,
+      reason: `RollTable cycle detected resolving sub-table "${subTableRaw.name}" (${subTableRaw.id})`,
+    };
+  }
+  const subTable = normalizeUltimateEquipmentTable(subTableRaw);
+  let nextRoll: number | null = null;
+  if (options.subTableRolls && subRollCursor.index < options.subTableRolls.length) {
+    nextRoll = options.subTableRolls[subRollCursor.index] ?? null;
+    subRollCursor.index += 1;
+  } else {
+    // Use caller RNG when supplied; otherwise derive a deterministic fallback RNG so
+    // explicit `rolledValue` calls without `rng` still resolve nested sub-tables cleanly.
+    const effectiveRng =
+      options.rng ??
+      createSeededRng(
+        hashStringToUint32(`${parentTableId}:${subTable.id}:${parentRoll}:${depth}:${branchIndex}`),
+      );
+    nextRoll = rollFormulaDeterministic(subTable.formula, effectiveRng);
+  }
+  if (nextRoll === null) {
+    return null;
+  }
+  return rollTableInternal(
+    subTable,
+    nextRoll,
+    options,
+    nextVisited,
+    subRollCursor,
+    depth + 1,
+  );
+}
+
 function rollTableInternal(
-  table: RollTableEntry,
+  rawTable: RollTableEntry,
   rolledValue: number,
   options: RollTableOptions,
   visited: Set<string>,
   subRollCursor: { index: number },
   depth: number,
 ): RolledLootOutcome | EngineError {
+  const meta = normalizeTableWithMeta(rawTable);
+  const table = meta.table;
+
   if (!Number.isInteger(rolledValue)) {
     return {
       ok: false,
@@ -859,63 +1370,84 @@ function rollTableInternal(
     };
   }
 
-  const matched = table.results.find(
-    (entry) => rolledValue >= entry.range[0] && rolledValue <= entry.range[1],
+  let effectiveRoll = rolledValue;
+  if (
+    meta.rangeShiftOffset > 0 &&
+    rolledValue >= meta.originalMinRange &&
+    rolledValue <= meta.originalMaxRange
+  ) {
+    effectiveRoll = rolledValue - meta.rangeShiftOffset;
+  }
+
+  const matchedResults = table.results.filter(
+    (entry) => effectiveRoll >= entry.range[0] && effectiveRoll <= entry.range[1],
   );
-  if (!matched) {
+  if (matchedResults.length === 0) {
     return {
       ok: false,
       reason: `No matching result for roll ${rolledValue} in table "${table.name}" (${table.id})`,
     };
   }
 
-  let subTableOutcome: RolledLootOutcome | null = null;
+  const { primary, companions } = selectPrimaryAndCompanions(matchedResults);
   const nextVisited = new Set(visited);
   nextVisited.add(table.id);
 
-  if (options.tableLookup && matched.documentUuid && matched.documentUuid.includes(".RollTable.")) {
-    const subTable =
-      options.tableLookup(matched.documentUuid) ??
-      (matched.documentId ? options.tableLookup(matched.documentId) : undefined);
-    if (subTable) {
-      if (nextVisited.has(subTable.id)) {
-        return {
-          ok: false,
-          reason: `RollTable cycle detected resolving sub-table "${subTable.name}" (${subTable.id})`,
-        };
-      }
-      let nextRoll: number | null = null;
-      if (options.subTableRolls && subRollCursor.index < options.subTableRolls.length) {
-        nextRoll = options.subTableRolls[subRollCursor.index] ?? null;
-        subRollCursor.index += 1;
-      } else if (options.rng) {
-        nextRoll = rollFormulaDeterministic(subTable.formula, options.rng);
-      }
-      if (nextRoll !== null) {
-        const subResult = rollTableInternal(
-          subTable,
-          nextRoll,
-          options,
-          nextVisited,
-          subRollCursor,
-          depth + 1,
-        );
-        if (!subResult.ok) {
-          return subResult;
-        }
-        subTableOutcome = subResult;
-      }
+  let subTableOutcome: RolledLootOutcome | null = null;
+  const primaryNested = resolveNestedRollTable(
+    primary,
+    table.id,
+    effectiveRoll,
+    options,
+    nextVisited,
+    subRollCursor,
+    depth,
+    0,
+  );
+  if (primaryNested !== null) {
+    if (!primaryNested.ok) return primaryNested;
+    subTableOutcome = primaryNested;
+  }
+
+  const companionOutcomes: RolledLootOutcome[] = [];
+  for (let i = 0; i < companions.length; i += 1) {
+    const comp = companions[i]!;
+    const compNested = resolveNestedRollTable(
+      comp,
+      table.id,
+      effectiveRoll,
+      options,
+      nextVisited,
+      subRollCursor,
+      depth,
+      i + 1,
+    );
+    if (compNested !== null) {
+      if (!compNested.ok) return compNested;
+      companionOutcomes.push(compNested);
     }
   }
 
-  const chain = subTableOutcome ? [table.id, ...subTableOutcome.chain] : [table.id];
+  const chain: string[] = [table.id];
+  if (subTableOutcome) {
+    for (const id of subTableOutcome.chain) chain.push(id);
+  }
+  for (const compOut of companionOutcomes) {
+    for (const id of compOut.chain) {
+      if (!chain.includes(id)) chain.push(id);
+    }
+  }
+
   return {
     ok: true,
     tableId: table.id,
     tableName: table.name,
-    rolledValue,
-    result: matched,
+    rolledValue: effectiveRoll,
+    result: primary,
+    matchedResults,
+    companionResults: companions,
     subTableOutcome,
+    companionOutcomes,
     chain,
     original_book_verified: ORIGINAL_BOOK_VERIFIED,
   };
@@ -923,7 +1455,8 @@ function rollTableInternal(
 
 /**
  * Resolve an Ultimate Equipment RollTable deterministically for an exact `rolledValue`.
- * Supports nested sub-table resolution with strict cycle protection.
+ * Supports multi-match companion rows (`.filter()`) and nested sub-table resolution with
+ * strict cycle protection.
  */
 export function rollUltimateEquipmentTable(
   table: RollTableEntry,
@@ -941,10 +1474,11 @@ export function rollUltimateEquipmentTableSeeded(
   seed: number,
   options: Omit<RollTableOptions, "rng"> = {},
 ): RolledLootOutcome | EngineError {
+  const normalized = normalizeUltimateEquipmentTable(table);
   const rng = createSeededRng(seed);
-  const rolledValue = rollFormulaDeterministic(table.formula, rng);
+  const rolledValue = rollFormulaDeterministic(normalized.formula, rng);
   if (rolledValue === null) {
-    return { ok: false, reason: `Unsupported table roll formula: ${table.formula}` };
+    return { ok: false, reason: `Unsupported table roll formula: ${normalized.formula}` };
   }
-  return rollUltimateEquipmentTable(table, rolledValue, { ...options, rng });
+  return rollUltimateEquipmentTable(normalized, rolledValue, { ...options, rng });
 }

@@ -48,7 +48,11 @@ function toFiniteInt(value: number, fallback = 0): number {
 /*  1. Animal Companion EDL & CRB Table 3-8 Progression                       */
 /* -------------------------------------------------------------------------- */
 
-export type AnimalCompanionProgressionKind = "full" | "ranger_minus_3" | "paladin_mount";
+export type AnimalCompanionProgressionKind =
+  | "full"
+  | "ranger_minus_3"
+  | "level_minus_3_min_1"
+  | "paladin_mount";
 
 const ANIMAL_COMPANION_CLASS_PROGRESSION: Readonly<Record<string, AnimalCompanionProgressionKind>> =
   Object.freeze({
@@ -61,9 +65,11 @@ const ANIMAL_COMPANION_CLASS_PROGRESSION: Readonly<Record<string, AnimalCompanio
     wild_child: "full",
     nature_oracle: "full",
     lunar_oracle: "full",
-    sylvan_sorcerer: "full",
+    sylvan_sorcerer: "level_minus_3_min_1",
     beast_rider: "full",
     ranger: "ranger_minus_3",
+    animal_domain: "ranger_minus_3",
+    animal_ally: "ranger_minus_3",
     paladin: "paladin_mount",
   });
 
@@ -79,6 +85,8 @@ export function normalizeAnimalCompanionClass(raw: unknown): string | null {
 export interface CompanionClassLevelEntry {
   readonly classSlug: string;
   readonly level: number;
+  /** True when a feature-gated class (Sorcerer/Magus/Bloodrager/Arcanist) owns the qualifying bloodline/arcana/exploit. */
+  readonly hasFamiliarFeature?: boolean;
 }
 
 export interface AnimalCompanionInput {
@@ -207,6 +215,9 @@ export function computeAnimalCompanionProfile(
       baseEdl += level;
     } else if (kind === "ranger_minus_3") {
       baseEdl += level >= 4 ? level - 3 : 0;
+    } else if (kind === "level_minus_3_min_1") {
+      // UM p. 71 Sylvan Sorcerer: Animal Companion from L1 at Sorcerer level - 3 (minimum 1).
+      baseEdl += Math.max(1, level - 3);
     } else if (kind === "paladin_mount") {
       baseEdl += level >= 5 ? level : 0;
     }
@@ -371,16 +382,37 @@ export function isCompanionBodySlotAllowed(
 /*  2. Familiar Bond & Share Spells (CRB p. 82)                               */
 /* -------------------------------------------------------------------------- */
 
-const FAMILIAR_CLASSES: ReadonlySet<string> = new Set([
+const UNCONDITIONAL_FAMILIAR_CLASSES: ReadonlySet<string> = new Set([
   "wizard",
   "witch",
-  "arcanist",
   "eldritch_guardian",
+  "shaman",
+  "adept",
+]);
+
+/** Classes that only grant a familiar with a specific bloodline, arcana, or exploit. */
+const FEATURE_GATED_FAMILIAR_CLASSES: ReadonlySet<string> = new Set([
+  "arcanist",
   "magus",
   "sorcerer",
-  "shaman",
   "bloodrager",
-  "adept",
+]);
+
+const FAMILIAR_CLASSES: ReadonlySet<string> = new Set([
+  ...UNCONDITIONAL_FAMILIAR_CLASSES,
+  ...FEATURE_GATED_FAMILIAR_CLASSES,
+]);
+
+const FAMILIAR_GRANTING_FEATURE_TOKENS: ReadonlySet<string> = new Set([
+  "familiar",
+  "arcane_bond",
+  "arcane_bloodline",
+  "bloodline_familiar",
+  "familiar_arcana",
+  "familiar_exploit",
+  "familiar_bond",
+  "improved_familiar",
+  "tumor_familiar",
 ]);
 
 export function normalizeFamiliarClass(raw: unknown): string | null {
@@ -389,28 +421,210 @@ export function normalizeFamiliarClass(raw: unknown): string | null {
   return FAMILIAR_CLASSES.has(token) ? token : null;
 }
 
+/** True when a familiar-capable class requires an explicit bloodline/arcana/exploit feature. */
+export function isFeatureGatedFamiliarClass(raw: unknown): boolean {
+  const token = toSnakeToken(raw);
+  if (!token) return false;
+  return FEATURE_GATED_FAMILIAR_CLASSES.has(token);
+}
+
+export const FAMILIAR_SPECIES_SLUGS = [
+  "cat",
+  "raven",
+  "owl",
+  "hawk",
+  "toad",
+  "viper",
+  "bat",
+  "fox",
+  "hare",
+  "greensting_scorpion",
+  "compsognathus",
+  "rat",
+  "weasel",
+  "monkey",
+] as const;
+
+export type FamiliarSpeciesSlug = (typeof FAMILIAR_SPECIES_SLUGS)[number];
+
+export interface FamiliarSpeciesStats {
+  readonly slug: FamiliarSpeciesSlug;
+  readonly name: string;
+  readonly baseBab: number;
+  readonly baseSaves: {
+    readonly fort: number;
+    readonly ref: number;
+    readonly will: number;
+  };
+  readonly baseSkillRanksBySkill: Readonly<Record<string, number>>;
+  readonly masterBonusLabel: string;
+}
+
+/** Bestiary / CRB p. 82 familiar species base stats (`original_book_verified: false`). */
+export const FAMILIAR_SPECIES_STATS: Readonly<Record<FamiliarSpeciesSlug, FamiliarSpeciesStats>> =
+  Object.freeze({
+    cat: {
+      slug: "cat",
+      name: "Cat",
+      baseBab: 0,
+      baseSaves: { fort: 2, ref: 2, will: 0 },
+      baseSkillRanksBySkill: { clm: 1, ste: 1 },
+      masterBonusLabel: "+3 Stealth",
+    },
+    raven: {
+      slug: "raven",
+      name: "Raven",
+      baseBab: 0,
+      baseSaves: { fort: 2, ref: 2, will: 0 },
+      baseSkillRanksBySkill: { fly: 1, per: 1 },
+      masterBonusLabel: "+3 Appraise",
+    },
+    owl: {
+      slug: "owl",
+      name: "Owl",
+      baseBab: 0,
+      baseSaves: { fort: 2, ref: 2, will: 0 },
+      baseSkillRanksBySkill: { fly: 1, per: 1, ste: 1 },
+      masterBonusLabel: "+3 Perception in dim light",
+    },
+    hawk: {
+      slug: "hawk",
+      name: "Hawk",
+      baseBab: 0,
+      baseSaves: { fort: 2, ref: 2, will: 0 },
+      baseSkillRanksBySkill: { fly: 1, per: 1 },
+      masterBonusLabel: "+3 Perception in bright light",
+    },
+    toad: {
+      slug: "toad",
+      name: "Toad",
+      baseBab: 0,
+      baseSaves: { fort: 2, ref: 2, will: 0 },
+      baseSkillRanksBySkill: { per: 1, ste: 1 },
+      masterBonusLabel: "+3 Hit Points",
+    },
+    viper: {
+      slug: "viper",
+      name: "Viper",
+      baseBab: 0,
+      baseSaves: { fort: 2, ref: 2, will: 0 },
+      baseSkillRanksBySkill: { clm: 1, per: 1, ste: 1, swm: 1 },
+      masterBonusLabel: "+3 Bluff",
+    },
+    bat: {
+      slug: "bat",
+      name: "Bat",
+      baseBab: 0,
+      baseSaves: { fort: 2, ref: 2, will: 0 },
+      baseSkillRanksBySkill: { fly: 1, per: 1 },
+      masterBonusLabel: "+3 Fly",
+    },
+    fox: {
+      slug: "fox",
+      name: "Fox",
+      baseBab: 0,
+      baseSaves: { fort: 2, ref: 2, will: 0 },
+      baseSkillRanksBySkill: { acr: 1, per: 1, ste: 1 },
+      masterBonusLabel: "+2 Reflex saves",
+    },
+    hare: {
+      slug: "hare",
+      name: "Hare",
+      baseBab: 0,
+      baseSaves: { fort: 2, ref: 2, will: 0 },
+      baseSkillRanksBySkill: { acr: 1, per: 1, ste: 1 },
+      masterBonusLabel: "+4 Initiative",
+    },
+    greensting_scorpion: {
+      slug: "greensting_scorpion",
+      name: "Greensting Scorpion",
+      baseBab: 0,
+      baseSaves: { fort: 2, ref: 0, will: 0 },
+      baseSkillRanksBySkill: { clm: 1, per: 1, ste: 1 },
+      masterBonusLabel: "+4 Initiative",
+    },
+    compsognathus: {
+      slug: "compsognathus",
+      name: "Compsognathus",
+      baseBab: 0,
+      baseSaves: { fort: 2, ref: 2, will: 0 },
+      baseSkillRanksBySkill: { per: 1, swm: 1 },
+      masterBonusLabel: "+4 Initiative",
+    },
+    rat: {
+      slug: "rat",
+      name: "Rat",
+      baseBab: 0,
+      baseSaves: { fort: 2, ref: 2, will: 0 },
+      baseSkillRanksBySkill: { clm: 1, ste: 1, swm: 1 },
+      masterBonusLabel: "+2 Fortitude saves",
+    },
+    weasel: {
+      slug: "weasel",
+      name: "Weasel",
+      baseBab: 0,
+      baseSaves: { fort: 2, ref: 2, will: 0 },
+      baseSkillRanksBySkill: { acr: 1, clm: 1, ste: 1 },
+      masterBonusLabel: "+2 Reflex saves",
+    },
+    monkey: {
+      slug: "monkey",
+      name: "Monkey",
+      baseBab: 0,
+      baseSaves: { fort: 2, ref: 2, will: 0 },
+      baseSkillRanksBySkill: { acr: 1, clm: 1, per: 1 },
+      masterBonusLabel: "+3 Acrobatics",
+    },
+  });
+
+export function normalizeFamiliarSpecies(raw: unknown): FamiliarSpeciesSlug | null {
+  const token = toSnakeToken(raw);
+  if (!token) return null;
+  return Object.prototype.hasOwnProperty.call(FAMILIAR_SPECIES_STATS, token)
+    ? (token as FamiliarSpeciesSlug)
+    : null;
+}
+
 export interface FamiliarInput {
   readonly masterClassLevels: readonly CompanionClassLevelEntry[];
   readonly masterMaxHp: number;
   readonly masterBab: number;
+  /** Master BASE saves (CRB p. 82: familiars share base saves only, never Cloak/ability mods). */
+  readonly masterBaseSaves?: {
+    readonly fort: number;
+    readonly ref: number;
+    readonly will: number;
+  };
+  /** Legacy alias for `masterBaseSaves` (kept for backward compatibility; must pass BASE saves). */
   readonly masterSaves: {
     readonly fort: number;
     readonly ref: number;
     readonly will: number;
   };
-  readonly baseFamiliarBab: number;
-  readonly baseFamiliarSaves: {
+  /** Optional Bestiary familiar species slug (supplies real species base BAB, saves, and skill ranks). */
+  readonly species?: string | null;
+  readonly baseFamiliarBab?: number;
+  readonly baseFamiliarSaves?: {
     readonly fort: number;
     readonly ref: number;
     readonly will: number;
   };
+  /** Optional per-skill ranks for the familiar itself (e.g. `{ per: 1, ste: 1 }`). */
+  readonly familiarOwnSkillRanksBySkill?: Readonly<Record<string, number>>;
+  /** Optional per-skill ranks for the master (e.g. `{ per: 8, ste: 2 }`). */
+  readonly masterSkillRanksBySkill?: Readonly<Record<string, number>>;
   readonly familiarOwnSkillRanks?: number;
   readonly masterSkillRanks?: number;
+  /** Feature/bloodline/arcana/exploit names owned by the master (gates Sorcerer/Magus/Bloodrager/Arcanist). */
+  readonly grantedFeatureTokens?: readonly string[];
   readonly withinArmsReach?: boolean;
 }
 
 export interface FamiliarProfile {
   readonly hasFamiliar: boolean;
+  readonly species: FamiliarSpeciesSlug | null;
+  readonly speciesName: string | null;
+  readonly masterBonusLabel: string | null;
   readonly effectiveMasterLevel: number;
   readonly maxHp: number;
   readonly baseAttackBonus: number;
@@ -420,6 +634,7 @@ export interface FamiliarProfile {
     readonly will: number;
   };
   readonly effectiveSkillRanks: number;
+  readonly effectiveSkillRanksBySkill: Readonly<Record<string, number>>;
   readonly naturalArmorBonus: number;
   readonly intelligence: number;
   readonly spellResistance: number;
@@ -436,17 +651,53 @@ export interface FamiliarProfile {
   readonly original_book_verified: false;
 }
 
+function hasQualifyingFamiliarFeature(
+  classSlug: string,
+  entry: CompanionClassLevelEntry,
+  grantedTokens: readonly string[],
+): boolean {
+  if (entry.hasFamiliarFeature === true) return true;
+  const normalized = grantedTokens
+    .map((t) => toSnakeToken(t))
+    .filter((t): t is string => t !== null);
+  for (const tok of normalized) {
+    if (FAMILIAR_GRANTING_FEATURE_TOKENS.has(tok)) return true;
+    if (classSlug === "sorcerer" && (tok.includes("arcane_bloodline") || tok.includes("bloodline_familiar") || tok === "familiar")) {
+      return true;
+    }
+    if (classSlug === "magus" && (tok.includes("familiar_arcana") || tok.includes("familiar"))) {
+      return true;
+    }
+    if (classSlug === "bloodrager" && (tok.includes("bloodline_familiar") || tok.includes("familiar"))) {
+      return true;
+    }
+    if (classSlug === "arcanist" && (tok.includes("familiar_exploit") || tok.includes("familiar"))) {
+      return true;
+    }
+  }
+  return false;
+}
+
 /**
  * Compute Familiar Bond stats per CRB p. 82 and `MultiBody.lean` (`familiarMaxHp`,
  * `familiarEffectiveSkillRanks`):
  * - HP = `max(1, floor(masterMaxHp / 2))`.
- * - BAB / Fort / Ref / Will / Skill ranks = `max(base, master)` (never summing).
+ * - BAB / BASE Fort / BASE Ref / BASE Will = `max(familiarBase, masterBase)` (never master total/item mods).
+ * - Per-skill ranks = `max(familiarOwnRanks[skill], masterRanks[skill])` per skill (never master combined total).
+ * - Sorcerer, Magus, Bloodrager, and Arcanist require qualifying bloodline/arcana/exploit ownership.
  * - Natural armor `+1..+10`, Int `6..15`, Speak with Master (L5), SR `masterLevel + 5` (L11).
  * - Alertness applies strictly while within arm's reach.
  */
 export function computeFamiliarProfile(input: FamiliarInput): FamiliarProfile {
   const unrecognizedClasses: string[] = [];
   const warnings: string[] = [];
+  const grantedTokens = input.grantedFeatureTokens ?? [];
+
+  const speciesSlug = normalizeFamiliarSpecies(input.species);
+  const speciesStats = speciesSlug ? FAMILIAR_SPECIES_STATS[speciesSlug] : null;
+  const baseBab = toFiniteInt(input.baseFamiliarBab ?? speciesStats?.baseBab ?? 0, 0);
+  const baseSaves = input.baseFamiliarSaves ?? speciesStats?.baseSaves ?? { fort: 2, ref: 2, will: 0 };
+  const masterBaseSaves = input.masterBaseSaves ?? input.masterSaves;
 
   let effLvl = 0;
   for (const entry of input.masterClassLevels) {
@@ -464,6 +715,12 @@ export function computeFamiliarProfile(input: FamiliarInput): FamiliarProfile {
     if (canonical === "adept" && level < 2) {
       continue;
     }
+    if (FEATURE_GATED_FAMILIAR_CLASSES.has(canonical)) {
+      if (!hasQualifyingFamiliarFeature(canonical, entry, grantedTokens)) {
+        warnings.push(`familiar_class_requires_feature:${canonical}`);
+        continue;
+      }
+    }
     effLvl += level;
   }
 
@@ -471,18 +728,35 @@ export function computeFamiliarProfile(input: FamiliarInput): FamiliarProfile {
   const masterHp = Math.max(0, toFiniteInt(input.masterMaxHp, 0));
   const maxHp = Math.max(1, Math.floor(masterHp / 2));
 
+  const ownSkillMap: Record<string, number> = {
+    ...(speciesStats?.baseSkillRanksBySkill ?? {}),
+    ...(input.familiarOwnSkillRanksBySkill ?? {}),
+  };
+  const masterSkillMap: Readonly<Record<string, number>> = input.masterSkillRanksBySkill ?? {};
+
   if (effLvl < 1) {
+    const ownOnly: Record<string, number> = {};
+    let maxOwn = Math.max(0, toFiniteInt(input.familiarOwnSkillRanks ?? 0, 0));
+    for (const [skillKey, rawVal] of Object.entries(ownSkillMap)) {
+      const val = Math.max(0, toFiniteInt(rawVal, 0));
+      ownOnly[skillKey] = val;
+      if (val > maxOwn) maxOwn = val;
+    }
     return {
       hasFamiliar: false,
+      species: speciesSlug,
+      speciesName: speciesStats?.name ?? null,
+      masterBonusLabel: speciesStats?.masterBonusLabel ?? null,
       effectiveMasterLevel: 0,
       maxHp: 0,
-      baseAttackBonus: toFiniteInt(input.baseFamiliarBab, 0),
+      baseAttackBonus: baseBab,
       saves: {
-        fort: toFiniteInt(input.baseFamiliarSaves.fort, 0),
-        ref: toFiniteInt(input.baseFamiliarSaves.ref, 0),
-        will: toFiniteInt(input.baseFamiliarSaves.will, 0),
+        fort: toFiniteInt(baseSaves.fort, 0),
+        ref: toFiniteInt(baseSaves.ref, 0),
+        will: toFiniteInt(baseSaves.will, 0),
       },
-      effectiveSkillRanks: Math.max(0, toFiniteInt(input.familiarOwnSkillRanks ?? 0, 0)),
+      effectiveSkillRanks: maxOwn,
+      effectiveSkillRanksBySkill: ownOnly,
       naturalArmorBonus: 0,
       intelligence: 2,
       spellResistance: 0,
@@ -501,29 +775,39 @@ export function computeFamiliarProfile(input: FamiliarInput): FamiliarProfile {
   }
 
   const tier = Math.floor((effLvl + 1) / 2); // 1 at L1-2 .. 10 at L19-20
-  const ownRanks = Math.max(0, toFiniteInt(input.familiarOwnSkillRanks ?? 0, 0));
-  const masterRanks = Math.max(0, toFiniteInt(input.masterSkillRanks ?? 0, 0));
+  const effectiveSkillRanksBySkill: Record<string, number> = {};
+  const allSkillKeys = new Set([...Object.keys(ownSkillMap), ...Object.keys(masterSkillMap)]);
+  let maxPerSkill = 0;
+  for (const skillKey of allSkillKeys) {
+    const own = Math.max(0, toFiniteInt(ownSkillMap[skillKey] ?? 0, 0));
+    const master = Math.max(0, toFiniteInt(masterSkillMap[skillKey] ?? 0, 0));
+    const best = Math.max(own, master);
+    effectiveSkillRanksBySkill[skillKey] = best;
+    if (best > maxPerSkill) maxPerSkill = best;
+  }
+  const hasPerSkillInput =
+    input.masterSkillRanksBySkill !== undefined || input.familiarOwnSkillRanksBySkill !== undefined;
+  const ownScalar = Math.max(0, toFiniteInt(input.familiarOwnSkillRanks ?? 0, 0));
+  const masterScalar = Math.max(0, toFiniteInt(input.masterSkillRanks ?? 0, 0));
+  const effectiveSkillRanks = hasPerSkillInput
+    ? maxPerSkill
+    : Math.max(ownScalar, masterScalar, maxPerSkill);
 
   return {
     hasFamiliar: true,
+    species: speciesSlug,
+    speciesName: speciesStats?.name ?? null,
+    masterBonusLabel: speciesStats?.masterBonusLabel ?? null,
     effectiveMasterLevel: effLvl,
     maxHp,
-    baseAttackBonus: Math.max(toFiniteInt(input.baseFamiliarBab, 0), toFiniteInt(input.masterBab, 0)),
+    baseAttackBonus: Math.max(baseBab, toFiniteInt(input.masterBab, 0)),
     saves: {
-      fort: Math.max(
-        toFiniteInt(input.baseFamiliarSaves.fort, 0),
-        toFiniteInt(input.masterSaves.fort, 0),
-      ),
-      ref: Math.max(
-        toFiniteInt(input.baseFamiliarSaves.ref, 0),
-        toFiniteInt(input.masterSaves.ref, 0),
-      ),
-      will: Math.max(
-        toFiniteInt(input.baseFamiliarSaves.will, 0),
-        toFiniteInt(input.masterSaves.will, 0),
-      ),
+      fort: Math.max(toFiniteInt(baseSaves.fort, 0), toFiniteInt(masterBaseSaves.fort, 0)),
+      ref: Math.max(toFiniteInt(baseSaves.ref, 0), toFiniteInt(masterBaseSaves.ref, 0)),
+      will: Math.max(toFiniteInt(baseSaves.will, 0), toFiniteInt(masterBaseSaves.will, 0)),
     },
-    effectiveSkillRanks: Math.max(ownRanks, masterRanks),
+    effectiveSkillRanks,
+    effectiveSkillRanksBySkill,
     naturalArmorBonus: tier,
     intelligence: 5 + tier,
     spellResistance: effLvl >= 11 ? effLvl + 5 : 0,
@@ -632,6 +916,357 @@ export function getEidolonMaxNaturalAttacks(effectiveSummonerLevel: number): num
   return 7;
 }
 
+export const EIDOLON_BASE_FORMS = [
+  "biped",
+  "quadruped",
+  "serpentine",
+  "aquatic",
+  "tauric",
+] as const;
+
+export type EidolonBaseForm = (typeof EIDOLON_BASE_FORMS)[number];
+
+const EIDOLON_BASE_FORM_ABILITIES: Readonly<Record<EidolonBaseForm, AbilityBlock>> = Object.freeze({
+  biped: { str: 16, dex: 12, con: 13, int: 7, wis: 10, cha: 11 },
+  quadruped: { str: 14, dex: 14, con: 13, int: 7, wis: 10, cha: 11 },
+  serpentine: { str: 12, dex: 16, con: 13, int: 7, wis: 10, cha: 11 },
+  aquatic: { str: 16, dex: 12, con: 13, int: 7, wis: 10, cha: 11 },
+  tauric: { str: 14, dex: 14, con: 13, int: 7, wis: 10, cha: 11 },
+});
+
+const EIDOLON_GOOD_SAVES_BY_FORM: Readonly<
+  Record<EidolonBaseForm, { readonly fort: boolean; readonly ref: boolean; readonly will: boolean }>
+> = Object.freeze({
+  biped: { fort: true, ref: false, will: true },
+  quadruped: { fort: true, ref: true, will: false },
+  serpentine: { fort: false, ref: true, will: true },
+  aquatic: { fort: true, ref: true, will: false },
+  tauric: { fort: true, ref: true, will: false },
+});
+
+/** Exact APG Table 2-9 / Unchained Table 1-6 Eidolon Hit Dice (`lvl - floor(lvl / 4)` for 1..20). */
+export function getEidolonHitDice(effectiveSummonerLevel: number): number {
+  const lvl = toFiniteInt(effectiveSummonerLevel, 0);
+  if (lvl < 1) return 0;
+  const clamped = Math.min(20, lvl);
+  return clamped - Math.floor(clamped / 4);
+}
+
+/** APG Table 2-9 / Unchained Table 1-6 Armor Bonus (`+0` at L1..2, `+2` every 2 levels up to `+16` at L20). */
+export function getEidolonArmorBonus(effectiveSummonerLevel: number): number {
+  const lvl = toFiniteInt(effectiveSummonerLevel, 0);
+  if (lvl < 2) return 0;
+  const clamped = Math.min(20, lvl);
+  // APG Table 2-9: L1:0, L2:0, L3:2, L4:2, L5:4, L6:4, L7:6, L8:6, L9:6, L10:8, L11:8, L12:10, L13:10, L14:12, L15:12, L16:12, L17:14, L18:14, L19:16, L20:16
+  const hd = getEidolonHitDice(clamped);
+  return Math.max(0, 2 * Math.floor((hd + 1) / 2) - (hd === 1 ? 2 : 0));
+}
+
+/** APG Table 2-9 / Unchained Table 1-6 Str/Dex bonus (`+1` at L2, +1 every 2 levels up to +8 at L20). */
+export function getEidolonStrDexBonus(effectiveSummonerLevel: number): number {
+  const lvl = toFiniteInt(effectiveSummonerLevel, 0);
+  if (lvl < 2) return 0;
+  const clamped = Math.min(20, lvl);
+  return Math.floor(getEidolonHitDice(clamped) / 2);
+}
+
+/**
+ * Derive level-appropriate Eidolon base ability scores and average d10 Outsider HP
+ * from effective Summoner level and base form (replaces hardcoded static placeholders).
+ */
+export function deriveEidolonBaseStats(
+  effectiveSummonerLevel: number,
+  baseForm: EidolonBaseForm = "biped",
+  hasLargeEvolution = false,
+  hasHugeEvolution = false,
+): {
+  readonly hitDice: number;
+  readonly baseAttackBonus: number;
+  readonly baseSaves: { readonly fort: number; readonly ref: number; readonly will: number };
+  readonly armorBonus: number;
+  readonly strDexBonus: number;
+  readonly abilities: AbilityBlock;
+  readonly averageMaxHp: number;
+} {
+  const lvl = Math.max(0, Math.min(20, toFiniteInt(effectiveSummonerLevel, 0)));
+  const hd = getEidolonHitDice(lvl);
+  const strDexBonus = getEidolonStrDexBonus(lvl);
+  const base = EIDOLON_BASE_FORM_ABILITIES[baseForm] ?? EIDOLON_BASE_FORM_ABILITIES.biped;
+  const goodSaves = EIDOLON_GOOD_SAVES_BY_FORM[baseForm] ?? EIDOLON_GOOD_SAVES_BY_FORM.biped;
+
+  const sizeStr = (hasLargeEvolution ? 8 : 0) + (hasHugeEvolution ? 8 : 0);
+  const sizeDex = (hasLargeEvolution ? -2 : 0) + (hasHugeEvolution ? -2 : 0);
+  const sizeCon = (hasLargeEvolution ? 4 : 0) + (hasHugeEvolution ? 4 : 0);
+
+  const abilities: AbilityBlock = {
+    str: base.str + strDexBonus + sizeStr,
+    dex: Math.max(1, base.dex + strDexBonus + sizeDex),
+    con: base.con + sizeCon,
+    int: base.int,
+    wis: base.wis,
+    cha: base.cha,
+  };
+  const conMod = Math.floor((abilities.con - 10) / 2);
+  // First HD full d10 (10), subsequent HD average 5.5 rounded up/down -> 10 + (hd - 1) * 5.5
+  const averageMaxHp = hd <= 0
+    ? 0
+    : Math.max(hd, Math.floor(10 + Math.max(0, hd - 1) * 5.5 + hd * conMod));
+
+  const good = hd <= 0 ? 0 : 2 + Math.floor(hd / 2);
+  const poor = hd <= 0 ? 0 : Math.floor(hd / 3);
+  return {
+    hitDice: hd,
+    baseAttackBonus: hd,
+    baseSaves: {
+      fort: goodSaves.fort ? good : poor,
+      ref: goodSaves.ref ? good : poor,
+      will: goodSaves.will ? good : poor,
+    },
+    armorBonus: getEidolonArmorBonus(lvl),
+    strDexBonus,
+    abilities,
+    averageMaxHp,
+  };
+}
+
+export interface EidolonProfileInput {
+  readonly summonerLevel: number;
+  readonly isUnchained?: boolean;
+  readonly isMasterSummoner?: boolean;
+  readonly baseForm?: EidolonBaseForm;
+  readonly summonerCurrentHp?: number;
+  readonly summonerUnconscious?: boolean;
+  readonly eidolonActive?: boolean;
+  readonly activeSlaSummons?: number;
+  readonly naturalAttackCount?: number;
+  readonly evolutionPointsSpent?: number;
+  readonly hasLargeEvolution?: boolean;
+  readonly hasHugeEvolution?: boolean;
+  readonly hasPounceEvolution?: boolean;
+  readonly summonerEquippedSlots?: readonly string[];
+  readonly eidolonEquippedSlots?: readonly string[];
+  readonly targetHasProtectionFromEvil?: boolean;
+  readonly beatSpellResistance?: boolean;
+  readonly lifeLinkTransferHp?: number;
+}
+
+export interface EidolonProfile {
+  readonly hasEidolon: boolean;
+  readonly summonerLevel: number;
+  readonly effectiveEidolonLevel: number;
+  readonly isUnchained: boolean;
+  readonly isMasterSummoner: boolean;
+  readonly baseForm: EidolonBaseForm;
+  readonly hitDice: number;
+  readonly baseAttackBonus: number;
+  readonly baseSaves: { readonly fort: number; readonly ref: number; readonly will: number };
+  readonly armorBonus: number;
+  readonly strDexBonus: number;
+  readonly evolutionPoolMax: number;
+  readonly evolutionPointsSpent: number;
+  readonly sizeEvolutionCost: number;
+  readonly maxNaturalAttacks: number;
+  readonly abilities: AbilityBlock;
+  readonly averageMaxHp: number;
+  readonly eidolonActive: boolean;
+  readonly banishedBySummonerKo: boolean;
+  readonly concurrencyLegal: boolean;
+  readonly maxConcurrentSlaWhileEidolonActive: number;
+  readonly sharedSlotConflicts: readonly string[];
+  readonly canAttackThroughProtectionFromEvil: boolean;
+  readonly lifeLinkAvailable: boolean;
+  readonly lifeLinkMaxSafeTransfer: number;
+  readonly legal: boolean;
+  readonly violations: readonly string[];
+  readonly original_book_verified: false;
+}
+
+/**
+ * Evaluate Standard, Unchained, and Master Summoner Eidolon progression & rules with exact
+ * parity against `MultiBody.lean` and `Tier3Systems.lean`:
+ * - Master Summoner uses Lesser Eidolon (`max(1, floor(lvl/2))`) and allows at most 1 SLA while active.
+ * - Standard Summoner Eidolon and Summon Monster SLA are strictly mutually exclusive.
+ * - Shared magic item slots between Summoner and Eidolon (max 2 rings, max 1 per other slot).
+ * - Immediate Eidolon banishment on Summoner KO (`summonerCurrentHp <= 0 || summonerUnconscious`).
+ * - Large (L8+, 4 EP) and Huge (L13+ and Large, +6 EP) size evolution gates.
+ * - Pounce requires Quadruped base form for APG Eidolon (unrestricted for Unchained).
+ * - Protection from Evil does NOT hedge Eidolons (called, not summoned; PZO1131 p. 25).
+ * - Life Link (APG p. 55) HP transfer availability.
+ */
+export function evaluateEidolonProfile(input: EidolonProfileInput): EidolonProfile {
+  const summonerLevel = Math.max(0, Math.min(20, toFiniteInt(input.summonerLevel, 0)));
+  const isUnchained = Boolean(input.isUnchained);
+  const isMasterSummoner = Boolean(input.isMasterSummoner);
+  const baseForm: EidolonBaseForm = input.baseForm ?? "biped";
+
+  if (summonerLevel < 1) {
+    return {
+      hasEidolon: false,
+      summonerLevel: 0,
+      effectiveEidolonLevel: 0,
+      isUnchained,
+      isMasterSummoner,
+      baseForm,
+      hitDice: 0,
+      baseAttackBonus: 0,
+      baseSaves: { fort: 0, ref: 0, will: 0 },
+      armorBonus: 0,
+      strDexBonus: 0,
+      evolutionPoolMax: 0,
+      evolutionPointsSpent: 0,
+      sizeEvolutionCost: 0,
+      maxNaturalAttacks: 0,
+      abilities: EIDOLON_BASE_FORM_ABILITIES[baseForm],
+      averageMaxHp: 0,
+      eidolonActive: false,
+      banishedBySummonerKo: false,
+      concurrencyLegal: true,
+      maxConcurrentSlaWhileEidolonActive: 0,
+      sharedSlotConflicts: [],
+      canAttackThroughProtectionFromEvil: true,
+      lifeLinkAvailable: false,
+      lifeLinkMaxSafeTransfer: 0,
+      legal: true,
+      violations: [],
+      original_book_verified: false,
+    };
+  }
+
+  const effectiveEidolonLevel = isMasterSummoner
+    ? Math.max(1, Math.floor(summonerLevel / 2))
+    : summonerLevel;
+  const evolutionPoolMax = getEidolonEvolutionPool(effectiveEidolonLevel, isUnchained);
+  const maxNaturalAttacks = getEidolonMaxNaturalAttacks(effectiveEidolonLevel);
+
+  const hasLarge = Boolean(input.hasLargeEvolution);
+  const hasHuge = Boolean(input.hasHugeEvolution);
+  const sizeEvolutionCost = (hasLarge ? 4 : 0) + (hasHuge ? 6 : 0);
+  const evolutionPointsSpent = Math.max(
+    sizeEvolutionCost,
+    toFiniteInt(input.evolutionPointsSpent ?? sizeEvolutionCost, sizeEvolutionCost),
+  );
+  const naturalAttackCount = Math.max(0, toFiniteInt(input.naturalAttackCount ?? 2, 2));
+
+  const violations: string[] = [];
+  if (evolutionPointsSpent > evolutionPoolMax) {
+    violations.push(`eidolon_evolution_pool_exceeded:${evolutionPointsSpent}>${evolutionPoolMax}`);
+  }
+  if (naturalAttackCount > maxNaturalAttacks) {
+    violations.push(`eidolon_natural_attacks_exceed_cap:${naturalAttackCount}>${maxNaturalAttacks}`);
+  }
+  if (hasLarge && effectiveEidolonLevel < 8) {
+    violations.push(`eidolon_large_requires_level_8:${effectiveEidolonLevel}<8`);
+  }
+  if (hasHuge && (!hasLarge || effectiveEidolonLevel < 13)) {
+    violations.push(
+      !hasLarge
+        ? "eidolon_huge_requires_large_evolution"
+        : `eidolon_huge_requires_level_13:${effectiveEidolonLevel}<13`,
+    );
+  }
+  if (input.hasPounceEvolution && !isUnchained && baseForm !== "quadruped") {
+    violations.push(`eidolon_pounce_requires_quadruped_form:${baseForm}`);
+  }
+
+  // Summoner KO immediate banishment (APG p. 54 / multibody_power_engine.py:337-341)
+  const summonerHp = input.summonerCurrentHp !== undefined ? toFiniteInt(input.summonerCurrentHp, 1) : 1;
+  const banishedBySummonerKo = Boolean(input.summonerUnconscious) || summonerHp <= 0;
+  const requestedActive = input.eidolonActive ?? true;
+  const eidolonActive = requestedActive && !banishedBySummonerKo;
+  if (requestedActive && banishedBySummonerKo) {
+    violations.push("eidolon_banished_by_summoner_ko");
+  }
+
+  // Summon Monster SLA mutual exclusion / Master Summoner L/2 + 1 SLA cap (MultiBody.lean:40-46)
+  const activeSla = Math.max(0, toFiniteInt(input.activeSlaSummons ?? 0, 0));
+  const maxConcurrentSlaWhileEidolonActive = isMasterSummoner ? 1 : 0;
+  const concurrencyLegal = !eidolonActive || activeSla <= maxConcurrentSlaWhileEidolonActive;
+  if (!concurrencyLegal) {
+    violations.push(
+      isMasterSummoner
+        ? `master_summoner_sla_cap_exceeded:${activeSla}>1`
+        : `standard_summoner_eidolon_and_sla_mutually_exclusive:${activeSla}>0`,
+    );
+  }
+
+  // Shared magic item slot check (MultiBody.lean:34-36)
+  const slotCounts = new Map<string, number>();
+  for (const raw of [...(input.summonerEquippedSlots ?? []), ...(input.eidolonEquippedSlots ?? [])]) {
+    const slot = normalizeBodySlot(raw);
+    if (!slot) continue;
+    slotCounts.set(slot, (slotCounts.get(slot) ?? 0) + 1);
+  }
+  const sharedSlotConflicts: string[] = [];
+  for (const [slot, count] of slotCounts.entries()) {
+    const cap = slot === "ring" ? 2 : 1;
+    if (count > cap) {
+      sharedSlotConflicts.push(slot);
+      violations.push(`summoner_eidolon_shared_slot_conflict:${slot}:${count}>${cap}`);
+    }
+  }
+
+  const derived = deriveEidolonBaseStats(effectiveEidolonLevel, baseForm, hasLarge, hasHuge);
+  const lifeLinkAvailable = summonerLevel >= 1 && !banishedBySummonerKo;
+  const lifeLinkMaxSafeTransfer = Math.max(0, summonerHp - 1);
+  if (input.lifeLinkTransferHp !== undefined) {
+    const transfer = toFiniteInt(input.lifeLinkTransferHp, 0);
+    if (transfer < 0) {
+      violations.push(`negative_life_link_transfer:${transfer}`);
+    } else if (transfer > lifeLinkMaxSafeTransfer) {
+      violations.push(`life_link_would_ko_summoner:${transfer}>${lifeLinkMaxSafeTransfer}`);
+    }
+  }
+
+  return {
+    hasEidolon: true,
+    summonerLevel,
+    effectiveEidolonLevel,
+    isUnchained,
+    isMasterSummoner,
+    baseForm,
+    hitDice: derived.hitDice,
+    baseAttackBonus: derived.baseAttackBonus,
+    baseSaves: derived.baseSaves,
+    armorBonus: derived.armorBonus,
+    strDexBonus: derived.strDexBonus,
+    evolutionPoolMax,
+    evolutionPointsSpent,
+    sizeEvolutionCost,
+    maxNaturalAttacks,
+    abilities: derived.abilities,
+    averageMaxHp: derived.averageMaxHp,
+    eidolonActive,
+    banishedBySummonerKo,
+    concurrencyLegal,
+    maxConcurrentSlaWhileEidolonActive,
+    sharedSlotConflicts,
+    // PZO1131 p. 25 & MultiBody.lean:111-116: Protection from Evil does not hedge Eidolons.
+    canAttackThroughProtectionFromEvil: true,
+    lifeLinkAvailable,
+    lifeLinkMaxSafeTransfer,
+    legal: violations.length === 0,
+    violations,
+    original_book_verified: false,
+  };
+}
+
+/**
+ * Check whether an Eidolon or summoned creature can melee-attack a target warded by
+ * `Protection from Evil` (`MultiBody.lean:111-116`). Eidolons are called, not summoned,
+ * so they bypass the hedge even without beating SR.
+ */
+export function canEidolonOrSummonAttackWardedTarget(params: {
+  readonly isEidolon: boolean;
+  readonly targetHasProtectionFromEvil: boolean;
+  readonly beatSpellResistance?: boolean;
+  readonly isEvilSummon?: boolean;
+}): boolean {
+  if (!params.targetHasProtectionFromEvil) return true;
+  if (params.isEidolon) return true;
+  if (params.isEvilSummon === false) return true;
+  return Boolean(params.beatSpellResistance);
+}
+
 export interface AbilityBlock {
   readonly str: number;
   readonly dex: number;
@@ -646,6 +1281,11 @@ export interface SynthesistFusedInput {
   readonly eidolonAbilities: AbilityBlock;
   readonly summonerMaxHp: number;
   readonly eidolonMaxHp: number;
+  /** Optional Summoner base BAB and Eidolon BAB (UM p. 80: Synthesist uses Eidolon BAB while fused). */
+  readonly summonerBab?: number;
+  readonly eidolonBab?: number;
+  /** Optional Summoner base saves (UM p. 80: fused uses Summoner base saves + Eidolon Con/Dex, PC Wis). */
+  readonly summonerBaseSaves?: { readonly fort: number; readonly ref: number; readonly will: number };
   readonly claimedPermanentHp?: number;
   readonly claimedTempHp?: number;
   readonly wearsPhysicalArmorWhileFused: boolean;
@@ -660,6 +1300,8 @@ export interface SynthesistFusedState {
   readonly legal: boolean;
   readonly violations: readonly string[];
   readonly fusedAbilities: AbilityBlock;
+  readonly fusedBab: number | null;
+  readonly fusedSaves: { readonly fort: number; readonly ref: number; readonly will: number } | null;
   readonly permanentHpPool: number;
   readonly tempHpPool: number;
   readonly effectiveArmorAcBonus: number;
@@ -763,10 +1405,22 @@ export function evaluateSynthesistFusedState(
     tempHpHealingReason = null;
   }
 
+  // UM p. 80: While fused, Synthesist uses the Eidolon's BAB and recomputes Fort/Ref from Eidolon Con/Dex + PC base saves.
+  const fusedBab = input.eidolonBab !== undefined ? Math.max(0, toFiniteInt(input.eidolonBab, 0)) : null;
+  const fusedSaves = input.summonerBaseSaves
+    ? {
+        fort: toFiniteInt(input.summonerBaseSaves.fort, 0) + Math.floor((fusedAbilities.con - 10) / 2),
+        ref: toFiniteInt(input.summonerBaseSaves.ref, 0) + Math.floor((fusedAbilities.dex - 10) / 2),
+        will: toFiniteInt(input.summonerBaseSaves.will, 0) + Math.floor((fusedAbilities.wis - 10) / 2),
+      }
+    : null;
+
   return {
     legal: violations.length === 0,
     violations,
     fusedAbilities,
+    fusedBab,
+    fusedSaves,
     permanentHpPool,
     tempHpPool,
     effectiveArmorAcBonus,

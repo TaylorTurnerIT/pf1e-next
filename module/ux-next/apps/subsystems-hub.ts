@@ -25,15 +25,24 @@ import {
   type PaginationSlice,
 } from "../formatters";
 import {
+  FAMILIAR_SPECIES_SLUGS,
+  FAMILIAR_SPECIES_STATS,
   computeAnimalCompanionProfile,
   computeFamiliarProfile,
+  deriveEidolonBaseStats,
+  evaluateEidolonProfile,
   evaluateLeadership,
   evaluateSynthesistFusedState,
+  isFeatureGatedFamiliarClass,
   normalizeAnimalCompanionClass,
   normalizeFamiliarClass,
+  normalizeFamiliarSpecies,
   type AbilityBlock,
   type AnimalCompanionProfile,
+  type EidolonBaseForm,
+  type EidolonProfile,
   type FamiliarProfile,
+  type FamiliarSpeciesSlug,
   type LeadershipEvaluation,
   type SynthesistFusedState,
 } from "../../rules/multibody-companion-engine";
@@ -63,14 +72,20 @@ import {
   MYTHIC_PATH_SLUGS,
   computeCybertechImplantationLoad,
   computeMythicProfile,
+  createLiveLootSeed,
+  evaluateAmazingInitiative,
+  evaluateHardToKill,
   evaluateMythicSurge,
   evaluateTechChargeUsage,
   normalizeMythicPath,
+  normalizeUltimateEquipmentTable,
   rollUltimateEquipmentTable,
   rollUltimateEquipmentTableSeeded,
   spendMythicPower,
+  type AmazingInitiativeResult,
   type CybertechImplantInput,
   type CybertechImplantationResult,
+  type HardToKillResult,
   type MythicPathSlug,
   type MythicProfile,
   type MythicSurgeDie,
@@ -162,6 +177,8 @@ export interface SubsystemItemEntry {
   readonly equipped?: boolean;
   readonly isTech?: boolean;
   readonly isTimeworn?: boolean;
+  readonly jammed?: boolean;
+  readonly destroyed?: boolean;
   readonly implantPoints?: number;
   readonly capacity?: number;
   readonly chargesRemaining?: number;
@@ -187,7 +204,15 @@ export interface SubsystemsHubActorSnapshot {
     readonly ref: number;
     readonly will: number;
   };
+  /** Master BASE saves (CRB p. 82: familiars inherit base saves only, never Cloak/ability mods). */
+  readonly baseSaves?: {
+    readonly fort: number;
+    readonly ref: number;
+    readonly will: number;
+  };
   readonly skillRanks?: number;
+  /** Per-skill ranks keyed by PF1 skill code (CRB p. 82: familiars compare per-skill ranks, not combined total). */
+  readonly skillRanksBySkill?: Readonly<Record<string, number>>;
   readonly classes: readonly SubsystemClassEntry[];
   readonly feats: readonly string[];
   readonly items: readonly SubsystemItemEntry[];
@@ -204,10 +229,18 @@ export interface CompanionsHubState {
   readonly hasBoonCompanionOverride: boolean | null;
   readonly companionInt: number;
   readonly linkedCompanionUuid: string | null;
+  readonly familiarSpecies: FamiliarSpeciesSlug;
   readonly familiarWithinArmsReach: boolean;
+  readonly eidolonBaseForm: EidolonBaseForm;
+  readonly eidolonActive: boolean;
+  readonly eidolonActiveSlaSummons: number;
+  readonly eidolonNaturalAttacks: number;
+  readonly eidolonEvolutionSpent: number;
+  readonly eidolonHasLarge: boolean;
+  readonly eidolonHasHuge: boolean;
   readonly synthesistFused: boolean;
-  readonly eidolonAbilities: AbilityBlock;
-  readonly eidolonMaxHp: number;
+  readonly eidolonAbilities: AbilityBlock | null;
+  readonly eidolonMaxHp: number | null;
   readonly synthesistArmorAttempt: boolean;
   readonly synthesistHealAttempt: SynthesistHealAttemptKind;
   readonly leadershipModifiers: number;
@@ -240,6 +273,17 @@ export interface OccultHubState {
   readonly mediumAfterTabooBanishment?: boolean;
 }
 
+export interface TechDeviceState {
+  readonly id: string;
+  readonly name: string;
+  readonly capacity: number;
+  readonly chargesRemaining: number;
+  readonly chargeCost: number;
+  readonly isTimeworn: boolean;
+  readonly jammed: boolean;
+  readonly destroyed: boolean;
+}
+
 export interface MythicTechHubState {
   readonly mythicPath: MythicPathSlug | null;
   readonly mythicTier: number;
@@ -249,11 +293,15 @@ export interface MythicTechHubState {
     readonly die: MythicSurgeDie;
     readonly rolledValue: number;
   } | null;
+  readonly techDevices: readonly TechDeviceState[];
+  readonly selectedTechDeviceId: string | null;
   readonly techItemName: string;
   readonly techCapacity: number;
   readonly techChargesRemaining: number;
   readonly techChargeCost: number;
   readonly techIsTimeworn: boolean;
+  readonly techJammed: boolean;
+  readonly techDestroyed: boolean;
   readonly lastTechUsage: TechChargeUsageResult | null;
   readonly cybertechImplants: readonly CybertechImplantInput[];
 }
@@ -293,7 +341,15 @@ export type SubsystemsHubAction =
     readonly hasBoonCompanionOverride?: boolean | null;
     readonly companionInt?: number;
     readonly linkedCompanionUuid?: string | null;
+    readonly familiarSpecies?: string;
     readonly familiarWithinArmsReach?: boolean;
+    readonly eidolonBaseForm?: EidolonBaseForm;
+    readonly eidolonActive?: boolean;
+    readonly eidolonActiveSlaSummons?: number;
+    readonly eidolonNaturalAttacks?: number;
+    readonly eidolonEvolutionSpent?: number;
+    readonly eidolonHasLarge?: boolean;
+    readonly eidolonHasHuge?: boolean;
     readonly leadershipModifiers?: number;
     readonly claimedCohortLevel?: number | null;
   }
@@ -356,6 +412,10 @@ export type SubsystemsHubAction =
   }
   | { readonly type: "mythicSpendPower"; readonly cost?: number }
   | {
+    readonly type: "mythicAmazingInitiative";
+    readonly intendedActionIsSpell?: boolean;
+  }
+  | {
     readonly type: "mythicRollSurge";
     readonly rolledValue?: number;
     readonly rng?: () => number;
@@ -363,10 +423,14 @@ export type SubsystemsHubAction =
   | { readonly type: "mythicRestPool" }
   | {
     readonly type: "techUseCharge";
+    readonly deviceId?: string;
+    readonly selectOnly?: boolean;
+    readonly clearJam?: boolean;
     readonly cost?: number;
     readonly isTimeworn?: boolean;
     readonly glitchRoll?: number;
     readonly glitchOutcomeRoll?: number;
+    readonly rng?: () => number;
     readonly resetCharges?: boolean;
     readonly capacity?: number;
     readonly chargesRemaining?: number;
@@ -391,6 +455,7 @@ export type SubsystemsHubAction =
     readonly tableId?: string;
     readonly seed?: number;
     readonly rolledValue?: number;
+    readonly rng?: () => number;
   };
 
 export interface SubsystemsHubDispatchResult {
@@ -492,6 +557,123 @@ function getActorCybertechImplants(
   return out;
 }
 
+function getActorTechDevices(actor: SubsystemsHubActorSnapshot): readonly TechDeviceState[] {
+  const devices: TechDeviceState[] = [];
+  for (const item of getActorTechItems(actor)) {
+    const cap = typeof item.capacity === "number" && item.capacity > 0 ? Math.trunc(item.capacity) : 0;
+    const isChargeDevice = cap > 0 || item.isTech === true || item.isTimeworn === true;
+    const isPureImplant = typeof item.implantPoints === "number" && item.implantPoints > 0 && cap === 0 && !item.isTimeworn;
+    if (!isChargeDevice || isPureImplant) continue;
+    const rem = typeof item.chargesRemaining === "number"
+      ? Math.max(0, Math.min(cap > 0 ? cap : Math.trunc(item.chargesRemaining), Math.trunc(item.chargesRemaining)))
+      : cap;
+    devices.push({
+      id: item.id,
+      name: item.name,
+      capacity: cap,
+      chargesRemaining: rem,
+      chargeCost: 1,
+      isTimeworn: Boolean(item.isTimeworn),
+      jammed: Boolean(item.jammed),
+      destroyed: Boolean(item.destroyed),
+    });
+  }
+  return devices;
+}
+
+function resolveAnimalCompanionEntries(
+  actor: SubsystemsHubActorSnapshot,
+): { readonly classSlug: string; readonly level: number }[] {
+  const entries: { readonly classSlug: string; readonly level: number }[] = [];
+  const seenSlugs = new Set<string>();
+
+  for (const cls of actor.classes) {
+    if (cls.level <= 0) continue;
+    const slug = normalizeAnimalCompanionClass(cls.slug) ?? normalizeAnimalCompanionClass(cls.name);
+    if (slug) {
+      entries.push({ classSlug: slug, level: cls.level });
+      seenSlugs.add(slug);
+    }
+  }
+
+  // Detect archetype-, bloodline-, mystery-, domain-, and feat-granted animal companions
+  const inquisitorLvl = findClassLevel(actor, /\binquisitor\b/i);
+  if (inquisitorLvl > 0 && !seenSlugs.has("sacred_huntsmaster") && hasFeatMatching(actor, /\bsacred\s+huntsmaster\b/i)) {
+    entries.push({ classSlug: "sacred_huntsmaster", level: inquisitorLvl });
+    seenSlugs.add("sacred_huntsmaster");
+  }
+  const barbarianLvl = findClassLevel(actor, /\bbarbarian\b/i);
+  if (barbarianLvl > 0 && !seenSlugs.has("mad_dog") && hasFeatMatching(actor, /\bmad\s+dog\b/i)) {
+    entries.push({ classSlug: "mad_dog", level: barbarianLvl });
+    seenSlugs.add("mad_dog");
+  }
+  const brawlerLvl = findClassLevel(actor, /\bbrawler\b/i);
+  if (brawlerLvl > 0 && !seenSlugs.has("wild_child") && hasFeatMatching(actor, /\bwild\s+child\b/i)) {
+    entries.push({ classSlug: "wild_child", level: brawlerLvl });
+    seenSlugs.add("wild_child");
+  }
+  const sorcererLvl = findClassLevel(actor, /\bsorcerer\b/i);
+  if (sorcererLvl > 0 && !seenSlugs.has("sylvan_sorcerer") && hasFeatMatching(actor, /\bsylvan\b/i)) {
+    entries.push({ classSlug: "sylvan_sorcerer", level: sorcererLvl });
+    seenSlugs.add("sylvan_sorcerer");
+  }
+  const oracleLvl = findClassLevel(actor, /\boracle\b/i);
+  if (
+    oracleLvl > 0
+    && !seenSlugs.has("nature_oracle")
+    && !seenSlugs.has("lunar_oracle")
+    && hasFeatMatching(actor, /\b(?:bonded\s+mount|primal\s+companion|nature\s+oracle|lunar\s+oracle)\b/i)
+  ) {
+    entries.push({ classSlug: "nature_oracle", level: oracleLvl });
+    seenSlugs.add("nature_oracle");
+  }
+  const clericLvl = findClassLevel(actor, /\bcleric\b/i);
+  if (clericLvl > 0 && !seenSlugs.has("animal_domain") && hasFeatMatching(actor, /\banimal\s+domain\b/i)) {
+    entries.push({ classSlug: "animal_domain", level: clericLvl });
+    seenSlugs.add("animal_domain");
+  }
+  if (!seenSlugs.has("animal_ally") && hasFeatMatching(actor, /\banimal\s+ally\b/i)) {
+    entries.push({ classSlug: "animal_ally", level: actor.totalCharacterLevel });
+    seenSlugs.add("animal_ally");
+  }
+
+  return entries;
+}
+
+function resolveSummonerInfo(actor: SubsystemsHubActorSnapshot): {
+  readonly summonerLevel: number;
+  readonly isUnchained: boolean;
+  readonly isMasterSummoner: boolean;
+  readonly isSynthesist: boolean;
+} {
+  let summonerLevel = 0;
+  let isUnchained = false;
+  let isMasterSummoner = hasFeatMatching(actor, /\bmaster\s+summoner\b/i);
+  let isSynthesist = hasFeatMatching(actor, /\bsynthesist\b/i);
+
+  for (const cls of actor.classes) {
+    const hay = `${cls.slug} ${cls.name}`;
+    if (/\b(?:summoner|synthesist)\b/i.test(hay) && cls.level > 0) {
+      summonerLevel += Math.trunc(cls.level);
+      if (/\bunchained\b/i.test(hay)) isUnchained = true;
+      if (/\bmaster\s+summoner\b/i.test(hay)) isMasterSummoner = true;
+      if (/\bsynthesist\b/i.test(hay)) isSynthesist = true;
+    }
+  }
+  return { summonerLevel, isUnchained, isMasterSummoner, isSynthesist };
+}
+
+function resolveFamiliarClassEntries(
+  actor: SubsystemsHubActorSnapshot,
+): { readonly classSlug: string; readonly level: number }[] {
+  return actor.classes
+    .map((c) => {
+      const slug = normalizeFamiliarClass(c.slug) ?? normalizeFamiliarClass(c.name);
+      return slug ? { classSlug: slug, level: c.level } : null;
+    })
+    .filter((x): x is { classSlug: string; level: number } => x !== null);
+}
+
 /* -------------------------------------------------------------------------- */
 /*  Progressive Disclosure Detection                                          */
 /* -------------------------------------------------------------------------- */
@@ -507,21 +689,26 @@ export function detectRecommendedSubsystemTabs(
   const viewerIsGm = options.viewerIsGm === true;
   const recommended: SubsystemTabId[] = [];
 
-  const hasCompanionClass = actor.classes.some((cls) => {
-    if (cls.level <= 0) return false;
-    return (
-      normalizeAnimalCompanionClass(cls.slug) !== null
-      || normalizeAnimalCompanionClass(cls.name) !== null
-      || normalizeFamiliarClass(cls.slug) !== null
-      || normalizeFamiliarClass(cls.name) !== null
-      || /\b(summoner|synthesist|spiritualist)\b/i.test(`${cls.slug} ${cls.name}`)
-    );
+  const companionEntries = resolveAnimalCompanionEntries(actor);
+  const familiarEntries = resolveFamiliarClassEntries(actor);
+  const hasQualifyingFamiliar = familiarEntries.some((entry) => {
+    if (entry.level <= 0) return false;
+    if (!isFeatureGatedFamiliarClass(entry.classSlug)) return true;
+    return computeFamiliarProfile({
+      masterClassLevels: [entry],
+      masterMaxHp: actor.maxHp,
+      masterBab: actor.bab,
+      masterSaves: actor.baseSaves ?? actor.saves,
+      grantedFeatureTokens: actor.feats,
+    }).hasFamiliar;
   });
+  const hasSummoner = resolveSummonerInfo(actor).summonerLevel > 0
+    || actor.classes.some((cls) => cls.level > 0 && /\bspiritualist\b/i.test(`${cls.slug} ${cls.name}`));
   const hasCompanionFeat = hasFeatMatching(
     actor,
     /\b(boon\s+companion|leadership|improved\s+familiar|animal\s+ally|animal\s+companion|eidolon|synthesist)\b/i,
   );
-  if (hasCompanionClass || hasCompanionFeat) {
+  if (companionEntries.length > 0 || hasQualifyingFamiliar || hasSummoner || hasCompanionFeat) {
     recommended.push("companions");
   }
 
@@ -581,10 +768,6 @@ export function sanitizeSubsystemsHubStateForFlag(state: SubsystemsHubState): Su
 /*  State Initialization & Safe Normalization                                 */
 /* -------------------------------------------------------------------------- */
 
-function defaultAbilities(): AbilityBlock {
-  return { str: 16, dex: 12, con: 14, int: 7, wis: 10, cha: 11 };
-}
-
 /**
  * Build a clean initial `SubsystemsHubState` derived from an actor snapshot
  * and optional previously saved flag data.
@@ -595,10 +778,7 @@ export function createSubsystemsHubState(
 ): SubsystemsHubState {
   const viewerIsGm = options.viewerIsGm === true;
   const recommended = detectRecommendedSubsystemTabs(actor, { viewerIsGm });
-  const techItems = getActorTechItems(actor);
-  const firstChargeItem = techItems.find(
-    (item) => typeof item.capacity === "number" && item.capacity > 0,
-  );
+  const actorDevices = getActorTechDevices(actor);
   const actorImplants = getActorCybertechImplants(actor);
 
   const inferredPath = actor.mythicPath
@@ -670,6 +850,40 @@ export function createSubsystemsHubState(
       }
     : createEmptyLootState();
 
+  // Merge saved multi-device states with live actor tech items so each device retains its own charges/jam/destroyed state
+  const savedDevices = Array.isArray(saved?.mythicTech?.techDevices) ? saved.mythicTech.techDevices : [];
+  const savedDeviceMap = new Map(savedDevices.map((d) => [d.id, d]));
+  const mergedDevices: TechDeviceState[] = actorDevices.map((live) => {
+    const prev = savedDeviceMap.get(live.id);
+    if (!prev) return live;
+    return {
+      ...live,
+      chargesRemaining: Math.min(live.capacity, Math.max(0, toFiniteInt(prev.chargesRemaining, live.chargesRemaining))),
+      chargeCost: Math.max(1, toFiniteInt(prev.chargeCost, 1)),
+      jammed: Boolean(prev.jammed || live.jammed),
+      destroyed: Boolean(prev.destroyed || live.destroyed),
+    };
+  });
+  for (const prev of savedDevices) {
+    if (!mergedDevices.some((d) => d.id === prev.id) && prev.name) {
+      mergedDevices.push(prev);
+    }
+  }
+  const activeDevice =
+    mergedDevices.find((d) => d.id === saved?.mythicTech?.selectedTechDeviceId)
+    ?? mergedDevices[0]
+    ?? null;
+
+  const savedSpecies = normalizeFamiliarSpecies(saved?.companions?.familiarSpecies) ?? "raven";
+  const rawBaseForm = saved?.companions?.eidolonBaseForm;
+  const eidolonBaseForm: EidolonBaseForm =
+    rawBaseForm === "quadruped"
+    || rawBaseForm === "serpentine"
+    || rawBaseForm === "aquatic"
+    || rawBaseForm === "tauric"
+      ? rawBaseForm
+      : "biped";
+
   return {
     activeTab: baseActiveTab,
     showAllTabs: Boolean(saved?.showAllTabs),
@@ -684,10 +898,20 @@ export function createSubsystemsHubState(
         && saved.companions.linkedCompanionUuid.trim().length > 0
           ? saved.companions.linkedCompanionUuid.trim()
           : null,
+      familiarSpecies: savedSpecies,
       familiarWithinArmsReach: saved?.companions?.familiarWithinArmsReach ?? true,
+      eidolonBaseForm,
+      eidolonActive: saved?.companions?.eidolonActive ?? true,
+      eidolonActiveSlaSummons: Math.max(0, toFiniteInt(saved?.companions?.eidolonActiveSlaSummons ?? 0, 0)),
+      eidolonNaturalAttacks: Math.max(0, toFiniteInt(saved?.companions?.eidolonNaturalAttacks ?? 2, 2)),
+      eidolonEvolutionSpent: Math.max(0, toFiniteInt(saved?.companions?.eidolonEvolutionSpent ?? 0, 0)),
+      eidolonHasLarge: Boolean(saved?.companions?.eidolonHasLarge),
+      eidolonHasHuge: Boolean(saved?.companions?.eidolonHasHuge),
       synthesistFused: Boolean(saved?.companions?.synthesistFused),
-      eidolonAbilities: saved?.companions?.eidolonAbilities ?? defaultAbilities(),
-      eidolonMaxHp: Math.max(0, toFiniteInt(saved?.companions?.eidolonMaxHp ?? Math.max(11, actor.totalCharacterLevel * 8), 11)),
+      eidolonAbilities: saved?.companions?.eidolonAbilities ?? null,
+      eidolonMaxHp: typeof saved?.companions?.eidolonMaxHp === "number"
+        ? Math.max(0, toFiniteInt(saved.companions.eidolonMaxHp, 0))
+        : null,
       synthesistArmorAttempt: Boolean(saved?.companions?.synthesistArmorAttempt),
       synthesistHealAttempt,
       leadershipModifiers: toFiniteInt(saved?.companions?.leadershipModifiers ?? 0, 0),
@@ -731,27 +955,15 @@ export function createSubsystemsHubState(
       mythicTier: savedTier,
       mythicPowerSpent: Math.max(0, toFiniteInt(saved?.mythicTech?.mythicPowerSpent ?? 0, 0)),
       lastSurgeRoll: saved?.mythicTech?.lastSurgeRoll ?? null,
-      techItemName:
-        saved?.mythicTech?.techItemName
-        ?? firstChargeItem?.name
-        ?? techItems[0]?.name
-        ?? "",
-      techCapacity: Math.max(
-        0,
-        toFiniteInt(saved?.mythicTech?.techCapacity ?? firstChargeItem?.capacity ?? 0, 0),
-      ),
-      techChargesRemaining: Math.max(
-        0,
-        toFiniteInt(
-          saved?.mythicTech?.techChargesRemaining
-          ?? firstChargeItem?.chargesRemaining
-          ?? firstChargeItem?.capacity
-          ?? 0,
-          0,
-        ),
-      ),
-      techChargeCost: Math.max(1, toFiniteInt(saved?.mythicTech?.techChargeCost ?? 1, 1)),
-      techIsTimeworn: saved?.mythicTech?.techIsTimeworn ?? Boolean(firstChargeItem?.isTimeworn),
+      techDevices: mergedDevices,
+      selectedTechDeviceId: activeDevice?.id ?? null,
+      techItemName: activeDevice?.name ?? saved?.mythicTech?.techItemName ?? "",
+      techCapacity: activeDevice?.capacity ?? Math.max(0, toFiniteInt(saved?.mythicTech?.techCapacity ?? 0, 0)),
+      techChargesRemaining: activeDevice?.chargesRemaining ?? Math.max(0, toFiniteInt(saved?.mythicTech?.techChargesRemaining ?? 0, 0)),
+      techChargeCost: activeDevice?.chargeCost ?? Math.max(1, toFiniteInt(saved?.mythicTech?.techChargeCost ?? 1, 1)),
+      techIsTimeworn: activeDevice?.isTimeworn ?? Boolean(saved?.mythicTech?.techIsTimeworn),
+      techJammed: activeDevice?.jammed ?? Boolean(saved?.mythicTech?.techJammed),
+      techDestroyed: activeDevice?.destroyed ?? Boolean(saved?.mythicTech?.techDestroyed),
       lastTechUsage: saved?.mythicTech?.lastTechUsage ?? null,
       cybertechImplants: savedImplants,
     },
@@ -842,6 +1054,10 @@ export function dispatchSubsystemsHubAction(
     }
 
     case "updateCompanionConfig": {
+      const hasBoonFeat = hasFeatMatching(actor, /\bboon\s+companion\b/i);
+      if (action.hasBoonCompanionOverride === true && !hasBoonFeat) {
+        return fail(state, "boon_companion_requires_feat");
+      }
       const nextInt =
         action.companionInt !== undefined
           ? Math.max(0, toFiniteInt(action.companionInt, state.companions.companionInt))
@@ -855,19 +1071,48 @@ export function dispatchSubsystemsHubAction(
           : state.companions.linkedCompanionUuid;
       const nextBoon =
         action.hasBoonCompanionOverride !== undefined
-          ? action.hasBoonCompanionOverride
+          ? (hasBoonFeat ? action.hasBoonCompanionOverride : false)
           : state.companions.hasBoonCompanionOverride;
+      const nextSpecies =
+        action.familiarSpecies !== undefined
+          ? (normalizeFamiliarSpecies(action.familiarSpecies) ?? state.companions.familiarSpecies)
+          : state.companions.familiarSpecies;
       const nextReach =
         action.familiarWithinArmsReach !== undefined
           ? Boolean(action.familiarWithinArmsReach)
           : state.companions.familiarWithinArmsReach;
+      const nextBaseForm = action.eidolonBaseForm ?? state.companions.eidolonBaseForm;
+      const nextEidolonActive =
+        action.eidolonActive !== undefined
+          ? Boolean(action.eidolonActive)
+          : state.companions.eidolonActive;
+      const nextSlaCount =
+        action.eidolonActiveSlaSummons !== undefined
+          ? Math.max(0, toFiniteInt(action.eidolonActiveSlaSummons, state.companions.eidolonActiveSlaSummons))
+          : state.companions.eidolonActiveSlaSummons;
+      const nextNatAtk =
+        action.eidolonNaturalAttacks !== undefined
+          ? Math.max(0, toFiniteInt(action.eidolonNaturalAttacks, state.companions.eidolonNaturalAttacks))
+          : state.companions.eidolonNaturalAttacks;
+      const nextEvoSpent =
+        action.eidolonEvolutionSpent !== undefined
+          ? Math.max(0, toFiniteInt(action.eidolonEvolutionSpent, state.companions.eidolonEvolutionSpent))
+          : state.companions.eidolonEvolutionSpent;
+      const nextLarge =
+        action.eidolonHasLarge !== undefined
+          ? Boolean(action.eidolonHasLarge)
+          : state.companions.eidolonHasLarge;
+      const nextHuge =
+        action.eidolonHasHuge !== undefined
+          ? Boolean(action.eidolonHasHuge)
+          : state.companions.eidolonHasHuge;
       const nextMods =
         action.leadershipModifiers !== undefined
           ? toFiniteInt(action.leadershipModifiers, state.companions.leadershipModifiers)
           : state.companions.leadershipModifiers;
       const nextCohort =
         action.claimedCohortLevel !== undefined
-          ? (action.claimedCohortLevel === null ? null : toFiniteInt(action.claimedCohortLevel, 0))
+          ? (action.claimedCohortLevel === null ? null : Math.max(0, toFiniteInt(action.claimedCohortLevel, 0)))
           : state.companions.claimedCohortLevel;
 
       return succeed({
@@ -877,7 +1122,15 @@ export function dispatchSubsystemsHubAction(
           hasBoonCompanionOverride: nextBoon,
           companionInt: nextInt,
           linkedCompanionUuid: nextUuid,
+          familiarSpecies: nextSpecies,
           familiarWithinArmsReach: nextReach,
+          eidolonBaseForm: nextBaseForm,
+          eidolonActive: nextEidolonActive,
+          eidolonActiveSlaSummons: nextSlaCount,
+          eidolonNaturalAttacks: nextNatAtk,
+          eidolonEvolutionSpent: nextEvoSpent,
+          eidolonHasLarge: nextLarge,
+          eidolonHasHuge: nextHuge,
           leadershipModifiers: nextMods,
           claimedCohortLevel: nextCohort,
         },
@@ -885,6 +1138,16 @@ export function dispatchSubsystemsHubAction(
     }
 
     case "toggleSynthesistFused": {
+      const summonerInfo = resolveSummonerInfo(actor);
+      const effLvl = summonerInfo.summonerLevel > 0
+        ? (summonerInfo.isMasterSummoner ? Math.max(1, Math.floor(summonerInfo.summonerLevel / 2)) : summonerInfo.summonerLevel)
+        : Math.max(1, actor.totalCharacterLevel);
+      const derivedEidolon = deriveEidolonBaseStats(
+        effLvl,
+        state.companions.eidolonBaseForm,
+        state.companions.eidolonHasLarge,
+        state.companions.eidolonHasHuge,
+      );
       const nextFused =
         typeof action.fused === "boolean" ? action.fused : !state.companions.synthesistFused;
       const nextArmorAttempt =
@@ -897,11 +1160,15 @@ export function dispatchSubsystemsHubAction(
           : state.companions.synthesistHealAttempt;
       const nextEidolonHp =
         action.eidolonMaxHp !== undefined
-          ? Math.max(0, toFiniteInt(action.eidolonMaxHp, state.companions.eidolonMaxHp))
+          ? Math.max(0, toFiniteInt(action.eidolonMaxHp, derivedEidolon.averageMaxHp))
           : state.companions.eidolonMaxHp;
+      const baseAbilities = state.companions.eidolonAbilities ?? derivedEidolon.abilities;
       const nextEidolonAbilities = action.eidolonAbilities
-        ? { ...state.companions.eidolonAbilities, ...action.eidolonAbilities }
+        ? { ...baseAbilities, ...action.eidolonAbilities }
         : state.companions.eidolonAbilities;
+
+      const resolvedAbilities = nextEidolonAbilities ?? derivedEidolon.abilities;
+      const resolvedMaxHp = nextEidolonHp ?? derivedEidolon.averageMaxHp;
 
       const nextState: SubsystemsHubState = {
         ...state,
@@ -918,9 +1185,12 @@ export function dispatchSubsystemsHubAction(
       const synthResult = nextFused
         ? evaluateSynthesistFusedState({
             summonerAbilities: actor.abilities,
-            eidolonAbilities: nextEidolonAbilities,
+            eidolonAbilities: resolvedAbilities,
             summonerMaxHp: actor.maxHp,
-            eidolonMaxHp: nextEidolonHp,
+            eidolonMaxHp: resolvedMaxHp,
+            summonerBab: actor.bab,
+            eidolonBab: derivedEidolon.baseAttackBonus,
+            summonerBaseSaves: actor.baseSaves ?? actor.saves,
             wearsPhysicalArmorWhileFused: nextArmorAttempt || Boolean(actor.wearsPhysicalArmor),
             claimedArmorAcBonus: actor.armorAcBonus ?? 0,
             healingAttemptKind: nextHeal,
@@ -929,7 +1199,7 @@ export function dispatchSubsystemsHubAction(
 
       return succeed(
         nextState,
-        nextFused ? "Synthesist fused state active (temp HP pool & single action pool)." : "Synthesist unfused.",
+        nextFused ? "Synthesist fused state active (Eidolon physical/BAB, temp HP pool & single action pool)." : "Synthesist unfused.",
         synthResult,
       );
     }
@@ -1343,6 +1613,39 @@ export function dispatchSubsystemsHubAction(
       );
     }
 
+    case "mythicAmazingInitiative": {
+      const path = state.mythicTech.mythicPath;
+      const tier = state.mythicTech.mythicTier;
+      if (!path || tier < 1) {
+        return fail(state, "mythic_profile_not_configured");
+      }
+      const profile = computeMythicProfile({ path, tier });
+      if (!profile.ok) return fail(state, profile.reason);
+
+      const currentPool = Math.max(0, profile.mythicPowerMax - state.mythicTech.mythicPowerSpent);
+      const ai = evaluateAmazingInitiative({
+        mythicTier: tier,
+        mythicPowerRemaining: currentPool,
+        spendForExtraStandardAction: true,
+        intendedActionIsSpell: Boolean(action.intendedActionIsSpell),
+      });
+      if (!ai.extraStandardActionGranted) {
+        return fail(state, ai.blockedReason ?? "amazing_initiative_blocked");
+      }
+
+      return succeed(
+        {
+          ...state,
+          mythicTech: {
+            ...state.mythicTech,
+            mythicPowerSpent: profile.mythicPowerMax - ai.mythicPowerRemainingAfter,
+          },
+        },
+        `Amazing Initiative: extra standard action (no spellcasting; ${ai.mythicPowerRemainingAfter}/${profile.mythicPowerMax} power left).`,
+        ai,
+      );
+    }
+
     case "mythicRollSurge": {
       const path = state.mythicTech.mythicPath;
       const tier = state.mythicTech.mythicTier;
@@ -1399,13 +1702,70 @@ export function dispatchSubsystemsHubAction(
     }
 
     case "techUseCharge": {
-      const itemName = action.itemName ?? state.mythicTech.techItemName;
+      const targetDeviceId = action.deviceId ?? state.mythicTech.selectedTechDeviceId ?? state.mythicTech.techDevices[0]?.id ?? null;
+      const existingDevice = targetDeviceId
+        ? state.mythicTech.techDevices.find((d) => d.id === targetDeviceId) ?? null
+        : null;
+
+      if (action.selectOnly && existingDevice) {
+        return succeed(
+          {
+            ...state,
+            mythicTech: {
+              ...state.mythicTech,
+              selectedTechDeviceId: existingDevice.id,
+              techItemName: existingDevice.name,
+              techCapacity: existingDevice.capacity,
+              techChargesRemaining: existingDevice.chargesRemaining,
+              techChargeCost: existingDevice.chargeCost,
+              techIsTimeworn: existingDevice.isTimeworn,
+              techJammed: existingDevice.jammed,
+              techDestroyed: existingDevice.destroyed,
+            },
+          },
+          `Selected device: ${existingDevice.name}.`,
+          existingDevice,
+        );
+      }
+
+      const itemName = action.itemName ?? existingDevice?.name ?? state.mythicTech.techItemName;
       const capacity =
         action.capacity !== undefined
-          ? toFiniteInt(action.capacity, state.mythicTech.techCapacity)
-          : state.mythicTech.techCapacity;
+          ? toFiniteInt(action.capacity, existingDevice?.capacity ?? state.mythicTech.techCapacity)
+          : (existingDevice?.capacity ?? state.mythicTech.techCapacity);
       const isTimeworn =
-        action.isTimeworn !== undefined ? Boolean(action.isTimeworn) : state.mythicTech.techIsTimeworn;
+        action.isTimeworn !== undefined
+          ? Boolean(action.isTimeworn)
+          : (existingDevice?.isTimeworn ?? state.mythicTech.techIsTimeworn);
+      const currentJammed = existingDevice ? existingDevice.jammed : state.mythicTech.techJammed;
+      const currentDestroyed = existingDevice ? existingDevice.destroyed : state.mythicTech.techDestroyed;
+
+      const updateDeviceList = (updated: TechDeviceState | null): readonly TechDeviceState[] => {
+        if (!updated) return state.mythicTech.techDevices;
+        const idx = state.mythicTech.techDevices.findIndex((d) => d.id === updated.id);
+        if (idx >= 0) {
+          return state.mythicTech.techDevices.map((d, i) => (i === idx ? updated : d));
+        }
+        return [...state.mythicTech.techDevices, updated];
+      };
+
+      if (action.clearJam) {
+        if (currentDestroyed) {
+          return fail(state, "timeworn_device_destroyed_cannot_clear");
+        }
+        const clearedDevice = existingDevice ? { ...existingDevice, jammed: false } : null;
+        return succeed(
+          {
+            ...state,
+            mythicTech: {
+              ...state.mythicTech,
+              techDevices: updateDeviceList(clearedDevice),
+              techJammed: false,
+            },
+          },
+          `Cleared jam on ${itemName || "device"}.`,
+        );
+      }
 
       if (action.resetCharges) {
         if (isTimeworn) {
@@ -1414,39 +1774,76 @@ export function dispatchSubsystemsHubAction(
         if (capacity < 0) {
           return fail(state, `invalid_tech_capacity:${capacity}`);
         }
+        const rechargedDevice = existingDevice
+          ? { ...existingDevice, capacity, chargesRemaining: capacity, isTimeworn: false, jammed: false }
+          : null;
         return succeed(
           {
             ...state,
             mythicTech: {
               ...state.mythicTech,
+              techDevices: updateDeviceList(rechargedDevice),
+              selectedTechDeviceId: rechargedDevice?.id ?? state.mythicTech.selectedTechDeviceId,
               techItemName: itemName,
               techCapacity: capacity,
               techChargesRemaining: capacity,
               techIsTimeworn: false,
+              techJammed: false,
             },
           },
           `Recharged ${itemName} to ${capacity}/${capacity}.`,
+          { deviceId: rechargedDevice?.id ?? targetDeviceId, chargesRemaining: capacity, jammed: false, destroyed: currentDestroyed },
         );
       }
 
       const chargesRemaining =
         action.chargesRemaining !== undefined
-          ? toFiniteInt(action.chargesRemaining, state.mythicTech.techChargesRemaining)
-          : state.mythicTech.techChargesRemaining;
+          ? toFiniteInt(action.chargesRemaining, existingDevice?.chargesRemaining ?? state.mythicTech.techChargesRemaining)
+          : (existingDevice?.chargesRemaining ?? state.mythicTech.techChargesRemaining);
       const cost =
         action.cost !== undefined
-          ? toFiniteInt(action.cost, state.mythicTech.techChargeCost)
-          : state.mythicTech.techChargeCost;
+          ? toFiniteInt(action.cost, existingDevice?.chargeCost ?? state.mythicTech.techChargeCost)
+          : (existingDevice?.chargeCost ?? state.mythicTech.techChargeCost);
+
+      // Live Timeworn d20 glitch roll (natural 1 triggers 5% glitch + d100 outcome roll)
+      const rng = action.rng ?? Math.random;
+      const effectiveGlitchRoll = isTimeworn
+        ? (action.glitchRoll !== undefined
+            ? action.glitchRoll
+            : Math.floor(Math.max(0, Math.min(0.999999999999, rng())) * 20) + 1)
+        : action.glitchRoll;
+      const effectiveOutcomeRoll = isTimeworn && effectiveGlitchRoll === 1
+        ? (action.glitchOutcomeRoll !== undefined
+            ? action.glitchOutcomeRoll
+            : Math.floor(Math.max(0, Math.min(0.999999999999, rng())) * 100) + 1)
+        : action.glitchOutcomeRoll;
 
       const usage = evaluateTechChargeUsage({
         capacity,
         chargesRemaining,
         cost,
         isTimeworn,
-        ...(action.glitchRoll !== undefined ? { glitchRoll: action.glitchRoll } : {}),
-        ...(action.glitchOutcomeRoll !== undefined ? { glitchOutcomeRoll: action.glitchOutcomeRoll } : {}),
+        jammed: currentJammed,
+        destroyed: currentDestroyed,
+        ...(effectiveGlitchRoll !== undefined ? { glitchRoll: effectiveGlitchRoll } : {}),
+        ...(effectiveOutcomeRoll !== undefined ? { glitchOutcomeRoll: effectiveOutcomeRoll } : {}),
       });
       if (!usage.ok) return fail(state, usage.reason);
+
+      const nextJammed = currentJammed || usage.jammed;
+      const nextDestroyed = currentDestroyed || usage.destroyed;
+      const updatedDevice: TechDeviceState | null = existingDevice
+        ? {
+            ...existingDevice,
+            name: itemName,
+            capacity: usage.capacity,
+            chargesRemaining: usage.chargesRemaining,
+            chargeCost: cost,
+            isTimeworn: usage.isTimeworn,
+            jammed: nextJammed,
+            destroyed: nextDestroyed,
+          }
+        : null;
 
       const notice = usage.glitchTriggered
         ? `TIMEWORN GLITCH (${usage.glitchOutcome}): ${usage.chargesRemaining}/${usage.capacity} charges left.`
@@ -1457,21 +1854,32 @@ export function dispatchSubsystemsHubAction(
           ...state,
           mythicTech: {
             ...state.mythicTech,
+            techDevices: updateDeviceList(updatedDevice),
+            selectedTechDeviceId: updatedDevice?.id ?? state.mythicTech.selectedTechDeviceId,
             techItemName: itemName,
             techCapacity: usage.capacity,
             techChargesRemaining: usage.chargesRemaining,
             techChargeCost: cost,
             techIsTimeworn: usage.isTimeworn,
+            techJammed: nextJammed,
+            techDestroyed: nextDestroyed,
             lastTechUsage: usage,
           },
         },
         notice,
-        usage,
+        {
+          ...usage,
+          deviceId: updatedDevice?.id ?? targetDeviceId,
+        },
       );
     }
 
     case "techUpdateImplants": {
-      const load = computeCybertechImplantationLoad(actor.abilities.int, action.implants);
+      const load = computeCybertechImplantationLoad(
+        actor.abilities.int,
+        action.implants,
+        actor.abilities.con,
+      );
       if (!load.ok) {
         return fail(state, load.reason ?? "cybertech_over_capacity");
       }
@@ -1550,7 +1958,7 @@ export function dispatchSubsystemsHubAction(
       const hasExplicitSeed = action.seed !== undefined;
       const seed = hasExplicitSeed
         ? toFiniteInt(action.seed, 1)
-        : (state.loot.lastSeed ?? 0) + 1;
+        : createLiveLootSeed(state.loot.lastSeed, action.rng);
       const outcome =
         action.rolledValue !== undefined
           ? rollUltimateEquipmentTable(table, toFiniteInt(action.rolledValue, 1), {
@@ -1562,8 +1970,7 @@ export function dispatchSubsystemsHubAction(
         return fail(state, outcome.reason);
       }
 
-      const leaf = getLeafLootOutcome(outcome);
-      const label = leaf.result.name || leaf.result.text || `Roll ${leaf.rolledValue}`;
+      const label = formatLootOutcomeLabel(outcome);
       return succeed(
         {
           ...state,
@@ -1590,6 +1997,23 @@ function getLeafLootOutcome(outcome: RolledLootOutcome): RolledLootOutcome {
     cursor = cursor.subTableOutcome;
   }
   return cursor;
+}
+
+function formatLootOutcomeLabel(outcome: RolledLootOutcome | null): string {
+  if (!outcome) return "";
+  const leaf = getLeafLootOutcome(outcome);
+  const rawMain = leaf.result.name || leaf.result.text || `Roll ${leaf.rolledValue}`;
+  const mainLabel = stripFoundryDocIds(rawMain) || rawMain;
+  const companionNotes: string[] = [];
+  for (const comp of outcome.companionOutcomes ?? []) {
+    const compLeaf = getLeafLootOutcome(comp);
+    const rawComp = compLeaf.result.name || compLeaf.result.text || "";
+    const cleanComp = stripFoundryDocIds(rawComp) || rawComp;
+    if (cleanComp && !/^no\s+indication\s+of\s+special\s+quality$/i.test(cleanComp.trim())) {
+      companionNotes.push(cleanComp);
+    }
+  }
+  return companionNotes.length > 0 ? `${mainLabel} [${companionNotes.join("; ")}]` : mainLabel;
 }
 
 function formatLootOutcomeChain(
@@ -1653,12 +2077,27 @@ export interface SubsystemsHubContext {
     readonly animalCompanion: AnimalCompanionProfile;
     readonly hasBoonCompanion: boolean;
     readonly hasBoonCompanionFeat: boolean;
+    readonly boonCompanionDisabledReason: string;
     readonly companionInt: number;
     readonly linkedCompanionUuid: string | null;
     readonly linkedActors: readonly (LinkedActorOption & { readonly isSelected: boolean })[];
     readonly hasLinkedActors: boolean;
     readonly familiar: FamiliarProfile;
+    readonly familiarSpecies: FamiliarSpeciesSlug;
+    readonly familiarSpeciesOptions: readonly {
+      readonly slug: FamiliarSpeciesSlug;
+      readonly name: string;
+      readonly isSelected: boolean;
+    }[];
     readonly familiarWithinArmsReach: boolean;
+    readonly eidolon: EidolonProfile;
+    readonly hasEidolon: boolean;
+    readonly hasEidolonViolations: boolean;
+    readonly eidolonBaseFormOptions: readonly {
+      readonly value: EidolonBaseForm;
+      readonly label: string;
+      readonly isSelected: boolean;
+    }[];
     readonly synthesistFused: boolean;
     readonly synthesistState: SynthesistFusedState | null;
     readonly hasSynthesistViolations: boolean;
@@ -1667,6 +2106,12 @@ export interface SubsystemsHubContext {
     readonly eidolonMaxHp: number;
     readonly leadership: LeadershipEvaluation;
     readonly leadershipModifiers: number;
+    readonly leadershipModifierDecValue: number;
+    readonly leadershipModifierIncValue: number;
+    readonly claimedCohortLevel: number;
+    readonly claimedCohortDecValue: number;
+    readonly claimedCohortIncValue: number;
+    readonly hasLeadershipViolations: boolean;
     readonly followerSummary: readonly { readonly tier: number; readonly count: number }[];
   } | null;
   readonly occult: {
@@ -1745,32 +2190,47 @@ export interface SubsystemsHubContext {
     readonly hasMythic: boolean;
     readonly mythicPath: MythicPathSlug | null;
     readonly mythicTier: number;
+    readonly mythicTierDecValue: number;
+    readonly mythicTierIncValue: number;
     readonly mythicPaths: readonly {
       readonly slug: MythicPathSlug;
       readonly name: string;
       readonly isSelected: boolean;
     }[];
     readonly mythicProfile: MythicProfile | null;
+    readonly hardToKill: HardToKillResult;
+    readonly amazingInitiative: AmazingInitiativeResult;
+    readonly canUseAmazingInitiative: boolean;
+    readonly amazingInitiativeDisabledReason: string;
     readonly mythicPowerSpent: number;
     readonly mythicPowerRemaining: number;
     readonly canSpendMythicPower: boolean;
     readonly spendMythicPowerDisabledReason: string;
+    readonly canRollMythicSurge: boolean;
+    readonly rollMythicSurgeDisabledReason: string;
     readonly canRestMythicPool: boolean;
     readonly restMythicPoolDisabledReason: string;
     readonly lastSurgeRoll: MythicSurgeEvaluation | null;
     readonly hasLastSurgeRoll: boolean;
     readonly hasTechItem: boolean;
+    readonly techDevices: readonly (TechDeviceState & { readonly isSelected: boolean })[];
+    readonly hasMultipleTechDevices: boolean;
+    readonly selectedTechDeviceId: string | null;
     readonly techItemName: string;
     readonly techCapacity: number;
     readonly techChargesRemaining: number;
     readonly techChargeCost: number;
     readonly techIsTimeworn: boolean;
+    readonly techJammed: boolean;
+    readonly techDestroyed: boolean;
     readonly techCanRecharge: boolean;
     readonly canUseTechCharge: boolean;
     readonly useTechChargeDisabledReason: string;
+    readonly canClearTechJam: boolean;
     readonly lastTechUsage: TechChargeUsageResult | null;
     readonly hasLastTechUsage: boolean;
     readonly cybertechLoad: CybertechImplantationResult;
+    readonly hasCybertechIssues: boolean;
     readonly cybertechImplants: readonly CybertechImplantInput[];
     readonly hasCybertechImplants: boolean;
   } | null;
@@ -1882,15 +2342,12 @@ export function prepareSubsystemsHubContext(
   // 1. Companions view-model
   const hasBoonFeat = hasFeatMatching(actor, /\bboon\s+companion\b/i);
   const hasBoonCompanion =
-    state.companions.hasBoonCompanionOverride !== null
+    hasBoonFeat
+    && (state.companions.hasBoonCompanionOverride !== null
       ? state.companions.hasBoonCompanionOverride
-      : hasBoonFeat;
-  const companionClassEntries = actor.classes
-    .map((c) => {
-      const slug = normalizeAnimalCompanionClass(c.slug) ?? normalizeAnimalCompanionClass(c.name);
-      return slug ? { classSlug: slug, level: c.level } : null;
-    })
-    .filter((x): x is { classSlug: string; level: number } => x !== null);
+      : true);
+  const boonCompanionDisabledReason = hasBoonFeat ? "" : "Requires the Boon Companion feat.";
+  const companionClassEntries = resolveAnimalCompanionEntries(actor);
   const animalCompanion = computeAnimalCompanionProfile({
     classLevels: companionClassEntries,
     totalCharacterLevel: actor.totalCharacterLevel,
@@ -1898,30 +2355,56 @@ export function prepareSubsystemsHubContext(
     companionInt: state.companions.companionInt,
   });
 
-  const familiarClassEntries = actor.classes
-    .map((c) => {
-      const slug = normalizeFamiliarClass(c.slug) ?? normalizeFamiliarClass(c.name);
-      return slug ? { classSlug: slug, level: c.level } : null;
-    })
-    .filter((x): x is { classSlug: string; level: number } => x !== null);
+  const familiarClassEntries = resolveFamiliarClassEntries(actor);
+  const familiarSpecies = state.companions.familiarSpecies;
+  const masterBaseSaves = actor.baseSaves ?? actor.saves;
   const familiar = computeFamiliarProfile({
     masterClassLevels: familiarClassEntries,
     masterMaxHp: actor.maxHp,
     masterBab: actor.bab,
-    masterSaves: actor.saves,
-    baseFamiliarBab: 0,
-    baseFamiliarSaves: { fort: 2, ref: 2, will: 0 },
-    familiarOwnSkillRanks: 1,
-    masterSkillRanks: actor.skillRanks ?? 0,
+    masterBaseSaves,
+    masterSaves: masterBaseSaves,
+    species: familiarSpecies,
+    ...(actor.skillRanksBySkill !== undefined
+      ? { masterSkillRanksBySkill: actor.skillRanksBySkill }
+      : { masterSkillRanks: actor.skillRanks ?? 0 }),
+    grantedFeatureTokens: actor.feats,
     withinArmsReach: state.companions.familiarWithinArmsReach,
   });
+
+  const summonerInfo = resolveSummonerInfo(actor);
+  const eidolon = evaluateEidolonProfile({
+    summonerLevel: summonerInfo.summonerLevel,
+    isUnchained: summonerInfo.isUnchained,
+    isMasterSummoner: summonerInfo.isMasterSummoner,
+    baseForm: state.companions.eidolonBaseForm,
+    summonerCurrentHp: actor.currentHp,
+    eidolonActive: state.companions.eidolonActive,
+    activeSlaSummons: state.companions.eidolonActiveSlaSummons,
+    naturalAttackCount: state.companions.eidolonNaturalAttacks,
+    evolutionPointsSpent: state.companions.eidolonEvolutionSpent,
+    hasLargeEvolution: state.companions.eidolonHasLarge,
+    hasHugeEvolution: state.companions.eidolonHasHuge,
+  });
+
+  const derivedSynthesistEidolon = deriveEidolonBaseStats(
+    eidolon.hasEidolon ? eidolon.effectiveEidolonLevel : Math.max(1, actor.totalCharacterLevel),
+    state.companions.eidolonBaseForm,
+    state.companions.eidolonHasLarge,
+    state.companions.eidolonHasHuge,
+  );
+  const effectiveEidolonAbilities = state.companions.eidolonAbilities ?? derivedSynthesistEidolon.abilities;
+  const effectiveEidolonMaxHp = state.companions.eidolonMaxHp ?? derivedSynthesistEidolon.averageMaxHp;
 
   const synthesistState = state.companions.synthesistFused
     ? evaluateSynthesistFusedState({
         summonerAbilities: actor.abilities,
-        eidolonAbilities: state.companions.eidolonAbilities,
+        eidolonAbilities: effectiveEidolonAbilities,
         summonerMaxHp: actor.maxHp,
-        eidolonMaxHp: state.companions.eidolonMaxHp,
+        eidolonMaxHp: effectiveEidolonMaxHp,
+        summonerBab: actor.bab,
+        eidolonBab: derivedSynthesistEidolon.baseAttackBonus,
+        summonerBaseSaves: masterBaseSaves,
         wearsPhysicalArmorWhileFused:
           state.companions.synthesistArmorAttempt || Boolean(actor.wearsPhysicalArmor),
         claimedArmorAcBonus: actor.armorAcBonus ?? 0,
@@ -2121,6 +2604,12 @@ export function prepareSubsystemsHubContext(
     : mythicPowerRemaining <= 0
       ? "No Mythic Power remaining."
       : "";
+  const canRollMythicSurge = hasMythic && mythicPowerRemaining > 0;
+  const rollMythicSurgeDisabledReason = !hasMythic
+    ? "No Mythic path configured."
+    : mythicPowerRemaining <= 0
+      ? "Requires 1 Mythic Power for Surge."
+      : "";
   const canRestMythicPool = hasMythic && state.mythicTech.mythicPowerSpent > 0;
   const restMythicPoolDisabledReason = !hasMythic
     ? "No Mythic path configured."
@@ -2128,14 +2617,48 @@ export function prepareSubsystemsHubContext(
       ? "Mythic Power is already full."
       : "";
 
+  const hardToKill = evaluateHardToKill({
+    conScore: actor.abilities.con,
+    currentHp: actor.currentHp,
+    mythicTier: hasMythic ? mythicProfile.tier : 0,
+  });
+  const amazingInitiative = evaluateAmazingInitiative({
+    mythicTier: hasMythic ? mythicProfile.tier : 0,
+    mythicPowerRemaining,
+  });
+  const canUseAmazingInitiative = hasMythic && amazingInitiative.unlocked && mythicPowerRemaining > 0;
+  const amazingInitiativeDisabledReason = !hasMythic
+    ? "No Mythic path configured."
+    : !amazingInitiative.unlocked
+      ? "Unlocks at Mythic Tier 2."
+      : mythicPowerRemaining <= 0
+        ? "Requires 1 Mythic Power."
+        : "";
+
   const actorTechItems = getActorTechItems(actor);
-  const hasTechItem = state.mythicTech.techItemName.trim().length > 0 || actorTechItems.length > 0;
-  const canUseTechCharge = hasTechItem && state.mythicTech.techChargesRemaining > 0;
+  const techDevices = state.mythicTech.techDevices.map((d) => ({
+    ...d,
+    isSelected: d.id === state.mythicTech.selectedTechDeviceId,
+  }));
+  const hasTechItem = state.mythicTech.techItemName.trim().length > 0
+    || techDevices.length > 0
+    || actorTechItems.length > 0;
+  const techJammed = state.mythicTech.techJammed;
+  const techDestroyed = state.mythicTech.techDestroyed;
+  const canUseTechCharge = hasTechItem
+    && !techJammed
+    && !techDestroyed
+    && state.mythicTech.techChargesRemaining > 0;
   const useTechChargeDisabledReason = !hasTechItem
     ? "No technology device equipped on this character."
-    : state.mythicTech.techChargesRemaining <= 0
-      ? "No charges remaining."
-      : "";
+    : techDestroyed
+      ? "Device is destroyed (timeworn explosion)."
+      : techJammed
+        ? "Device is jammed — clear jam before firing."
+        : state.mythicTech.techChargesRemaining <= 0
+          ? "No charges remaining."
+          : "";
+  const canClearTechJam = hasTechItem && techJammed && !techDestroyed;
 
   const lastSurgeEvalRaw = state.mythicTech.lastSurgeRoll
     ? evaluateMythicSurge(
@@ -2148,7 +2671,9 @@ export function prepareSubsystemsHubContext(
   const cybertechLoad = computeCybertechImplantationLoad(
     actor.abilities.int,
     state.mythicTech.cybertechImplants,
+    actor.abilities.con,
   );
+  const hasCybertechIssues = !cybertechLoad.ok;
 
   // 4. GM-Only UE Loot view-model (strictly null for non-GM!)
   let loot: SubsystemsHubContext["loot"] = null;
@@ -2165,20 +2690,19 @@ export function prepareSubsystemsHubContext(
       : allTables;
     const selectedId =
       state.loot.selectedTableId ?? filtered[0]?.id ?? allTables[0]?.id ?? null;
-    const mappedTables = filtered.map((t) => ({
-      id: t.id,
-      name: stripFoundryDocIds(t.name) || t.name,
-      formula: t.formula,
-      resultCount: t.results.length,
-      isSelected: t.id === selectedId,
-    }));
+    const mappedTables = filtered.map((t) => {
+      const normalized = normalizeUltimateEquipmentTable(t);
+      return {
+        id: normalized.id,
+        name: stripFoundryDocIds(normalized.name) || normalized.name,
+        formula: normalized.formula,
+        resultCount: normalized.results.length,
+        isSelected: normalized.id === selectedId,
+      };
+    });
     const pagedTables = paginateItems(mappedTables, state.loot.page ?? 1, UE_TABLE_PAGE_SIZE, "tables");
     const isTruncated = pagedTables.showPager;
     const lastOutcome = state.loot.lastOutcome;
-    const leaf = lastOutcome ? getLeafLootOutcome(lastOutcome) : null;
-    const rawOutcomeLabel = leaf
-      ? leaf.result.name || leaf.result.text || `Roll ${leaf.rolledValue}`
-      : "";
     loot = {
       totalTableCount: allTables.length,
       filteredTableCount: filtered.length,
@@ -2198,7 +2722,7 @@ export function prepareSubsystemsHubContext(
       hasTables: filtered.length > 0,
       lastOutcome,
       hasLastOutcome: Boolean(lastOutcome),
-      lastOutcomeLabel: stripFoundryDocIds(rawOutcomeLabel) || rawOutcomeLabel,
+      lastOutcomeLabel: formatLootOutcomeLabel(lastOutcome),
       lastOutcomeChain: formatLootOutcomeChain(lastOutcome, allTables, options.tableLookup),
     };
   }
@@ -2232,20 +2756,41 @@ export function prepareSubsystemsHubContext(
       animalCompanion,
       hasBoonCompanion,
       hasBoonCompanionFeat: hasBoonFeat,
+      boonCompanionDisabledReason,
       companionInt: state.companions.companionInt,
       linkedCompanionUuid: state.companions.linkedCompanionUuid,
       linkedActors,
       hasLinkedActors: linkedActors.length > 0,
       familiar,
+      familiarSpecies,
+      familiarSpeciesOptions: FAMILIAR_SPECIES_SLUGS.map((slug) => ({
+        slug,
+        name: FAMILIAR_SPECIES_STATS[slug].name,
+        isSelected: slug === familiarSpecies,
+      })),
       familiarWithinArmsReach: state.companions.familiarWithinArmsReach,
+      eidolon,
+      hasEidolon: eidolon.hasEidolon,
+      hasEidolonViolations: eidolon.violations.length > 0,
+      eidolonBaseFormOptions: (["biped", "quadruped", "serpentine", "aquatic", "tauric"] as const).map((form) => ({
+        value: form,
+        label: form[0]!.toUpperCase() + form.slice(1),
+        isSelected: form === state.companions.eidolonBaseForm,
+      })),
       synthesistFused: state.companions.synthesistFused,
       synthesistState,
       hasSynthesistViolations: Boolean(synthesistState && synthesistState.violations.length > 0),
       synthesistArmorAttempt: state.companions.synthesistArmorAttempt,
       synthesistHealAttempt: state.companions.synthesistHealAttempt,
-      eidolonMaxHp: state.companions.eidolonMaxHp,
+      eidolonMaxHp: effectiveEidolonMaxHp,
       leadership,
       leadershipModifiers: state.companions.leadershipModifiers,
+      leadershipModifierDecValue: state.companions.leadershipModifiers - 1,
+      leadershipModifierIncValue: state.companions.leadershipModifiers + 1,
+      claimedCohortLevel: state.companions.claimedCohortLevel ?? leadership.maxCohortLevel,
+      claimedCohortDecValue: Math.max(0, (state.companions.claimedCohortLevel ?? leadership.maxCohortLevel) - 1),
+      claimedCohortIncValue: Math.min(20, (state.companions.claimedCohortLevel ?? leadership.maxCohortLevel) + 1),
+      hasLeadershipViolations: leadership.violations.length > 0,
       followerSummary: leadership.maxFollowersByLevel.map((count, idx) => ({
         tier: idx + 1,
         count,
@@ -2314,32 +2859,47 @@ export function prepareSubsystemsHubContext(
       hasMythic,
       mythicPath: state.mythicTech.mythicPath,
       mythicTier: state.mythicTech.mythicTier,
+      mythicTierDecValue: Math.max(0, state.mythicTech.mythicTier - 1),
+      mythicTierIncValue: Math.min(10, state.mythicTech.mythicTier + 1),
       mythicPaths: MYTHIC_PATH_SLUGS.map((slug) => ({
         slug,
         name: MYTHIC_PATH_METADATA[slug].name,
         isSelected: slug === state.mythicTech.mythicPath,
       })),
       mythicProfile,
+      hardToKill,
+      amazingInitiative,
+      canUseAmazingInitiative,
+      amazingInitiativeDisabledReason,
       mythicPowerSpent: state.mythicTech.mythicPowerSpent,
       mythicPowerRemaining,
       canSpendMythicPower,
       spendMythicPowerDisabledReason,
+      canRollMythicSurge,
+      rollMythicSurgeDisabledReason,
       canRestMythicPool,
       restMythicPoolDisabledReason,
       lastSurgeRoll,
       hasLastSurgeRoll: Boolean(lastSurgeRoll),
       hasTechItem,
+      techDevices,
+      hasMultipleTechDevices: techDevices.length > 1,
+      selectedTechDeviceId: state.mythicTech.selectedTechDeviceId,
       techItemName: state.mythicTech.techItemName,
       techCapacity: state.mythicTech.techCapacity,
       techChargesRemaining: state.mythicTech.techChargesRemaining,
       techChargeCost: state.mythicTech.techChargeCost,
       techIsTimeworn: state.mythicTech.techIsTimeworn,
+      techJammed,
+      techDestroyed,
       techCanRecharge: !state.mythicTech.techIsTimeworn,
       canUseTechCharge,
       useTechChargeDisabledReason,
+      canClearTechJam,
       lastTechUsage: state.mythicTech.lastTechUsage,
       hasLastTechUsage: Boolean(state.mythicTech.lastTechUsage),
       cybertechLoad,
+      hasCybertechIssues,
       cybertechImplants: state.mythicTech.cybertechImplants,
       hasCybertechImplants: state.mythicTech.cybertechImplants.length > 0,
     },

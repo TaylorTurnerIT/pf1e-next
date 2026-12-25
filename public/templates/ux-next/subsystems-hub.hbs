@@ -86,6 +86,7 @@
                 class="pf1n-btn pf1-subsystems-btn"
                 data-action="updateCompanionConfig"
                 data-boon-companion="{{#if hasBoonCompanion}}false{{else}}true{{/if}}"
+                {{#unless hasBoonCompanionFeat}}disabled data-tooltip="{{boonCompanionDisabledReason}}"{{/unless}}
               >
                 {{#if hasBoonCompanion}}Disable Boon Companion{{else}}Enable Boon Companion{{/if}}
               </button>
@@ -110,10 +111,21 @@
             <dl class="pf1n-kv pf1-subsystems-kv">
               <div><dt>Master Level</dt><dd>{{familiar.effectiveMasterLevel}}</dd></div>
               <div><dt>HP / Int / NA</dt><dd>{{familiar.maxHp}} / {{familiar.intelligence}} / +{{familiar.naturalArmorBonus}}</dd></div>
+              <div><dt>Base Saves (F/R/W)</dt><dd>+{{familiar.saves.fort}} / +{{familiar.saves.ref}} / +{{familiar.saves.will}}</dd></div>
               <div><dt>Share Spells</dt><dd>{{#if familiar.shareSpells}}Yes{{else}}No{{/if}}</dd></div>
               <div><dt>Alertness</dt><dd>{{#if familiar.alertnessActive}}Active{{else}}Out of reach{{/if}}</dd></div>
               <div><dt>Spell Resistance</dt><dd>{{familiar.spellResistance}}</dd></div>
             </dl>
+            <label class="pf1-subsystems-field">
+              <span>Familiar Species{{#if familiar.masterBonusLabel}} ({{familiar.masterBonusLabel}}){{/if}}</span>
+              <span class="pf1n-select-wrap">
+                <select data-role="familiar-species-select" aria-label="Familiar Species">
+                  {{#each familiarSpeciesOptions}}
+                    <option value="{{slug}}" {{#if isSelected}}selected{{/if}}>{{name}}</option>
+                  {{/each}}
+                </select>
+              </span>
+            </label>
             <div class="pf1n-action-row pf1-subsystems-actions">
               <button
                 type="button"
@@ -127,9 +139,38 @@
           </article>
 
           <article class="pf1n-card pf1-subsystems-card">
-            <h3 class="pf1n-card-title"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Synthesist Fused State (UM p. 80)</h3>
+            <h3 class="pf1n-card-title"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Eidolon &amp; Synthesist (APG / UM)</h3>
+            {{#if hasEidolon}}
+              {{#with eidolon}}
+                <dl class="pf1n-kv pf1-subsystems-kv">
+                  <div><dt>Effective Level</dt><dd>{{effectiveEidolonLevel}}{{#if isMasterSummoner}} (Master Summoner){{/if}}</dd></div>
+                  <div><dt>HD / BAB</dt><dd>{{hitDice}} HD / +{{baseAttackBonus}}</dd></div>
+                  <div><dt>Evolution Pool</dt><dd>{{evolutionPointsSpent}} / {{evolutionPoolMax}}</dd></div>
+                  <div><dt>Max Natural Attacks</dt><dd>{{maxNaturalAttacks}}</dd></div>
+                  <div><dt>Eidolon Status</dt><dd>{{#if banishedBySummonerKo}}Banished (KO){{else}}{{#if eidolonActive}}Active{{else}}Dismissed{{/if}}{{/if}}</dd></div>
+                  <div><dt>Concurrent SLA Cap</dt><dd>{{maxConcurrentSlaWhileEidolonActive}}</dd></div>
+                </dl>
+              {{/with}}
+              {{#if hasEidolonViolations}}
+                <ul class="pf1-subsystems-warnings" role="alert">
+                  {{#each eidolon.violations}}
+                    <li>{{this}}</li>
+                  {{/each}}
+                </ul>
+              {{/if}}
+            {{/if}}
+            <label class="pf1-subsystems-field">
+              <span>Eidolon Base Form</span>
+              <span class="pf1n-select-wrap">
+                <select data-role="eidolon-base-form-select" aria-label="Eidolon Base Form">
+                  {{#each eidolonBaseFormOptions}}
+                    <option value="{{value}}" {{#if isSelected}}selected{{/if}}>{{label}}</option>
+                  {{/each}}
+                </select>
+              </span>
+            </label>
             <p class="pf1-subsystems-muted">
-              Status: <strong>{{#if synthesistFused}}Fused{{else}}Unfused{{/if}}</strong>
+              Synthesist: <strong>{{#if synthesistFused}}Fused{{else}}Unfused{{/if}}</strong>
             </p>
             {{#with synthesistState}}
               <dl class="pf1n-kv pf1-subsystems-kv">
@@ -156,6 +197,16 @@
               >
                 {{#if synthesistFused}}Unfuse Eidolon{{else}}Fuse Eidolon{{/if}}
               </button>
+              {{#if hasEidolon}}
+                <button
+                  type="button"
+                  class="pf1n-btn pf1-subsystems-btn"
+                  data-action="updateCompanionConfig"
+                  data-eidolon-active="{{#if eidolon.eidolonActive}}false{{else}}true{{/if}}"
+                >
+                  {{#if eidolon.eidolonActive}}Dismiss Eidolon{{else}}Summon Eidolon{{/if}}
+                </button>
+              {{/if}}
             </div>
           </article>
 
@@ -165,7 +216,53 @@
               <div><dt>Eligible</dt><dd>{{#if leadership.eligible}}Yes{{else}}No (L7+ &amp; Feat){{/if}}</dd></div>
               <div><dt>Derived Score</dt><dd>{{leadership.derivedScore}}</dd></div>
               <div><dt>Max Cohort Level</dt><dd>{{leadership.maxCohortLevel}}</dd></div>
+              <div><dt>Modifiers / Cohort</dt><dd>{{leadershipModifiers}} / L{{claimedCohortLevel}}</dd></div>
             </dl>
+            <div class="pf1n-action-row pf1-subsystems-actions">
+              <button
+                type="button"
+                class="pf1n-btn pf1n-btn--sm pf1-subsystems-btn"
+                data-action="updateCompanionConfig"
+                data-leadership-modifiers="{{leadershipModifierDecValue}}"
+                aria-label="Decrease Leadership modifier"
+              >
+                Mod -1
+              </button>
+              <button
+                type="button"
+                class="pf1n-btn pf1n-btn--sm pf1-subsystems-btn"
+                data-action="updateCompanionConfig"
+                data-leadership-modifiers="{{leadershipModifierIncValue}}"
+                aria-label="Increase Leadership modifier"
+              >
+                Mod +1
+              </button>
+              <button
+                type="button"
+                class="pf1n-btn pf1n-btn--sm pf1-subsystems-btn"
+                data-action="updateCompanionConfig"
+                data-claimed-cohort-level="{{claimedCohortDecValue}}"
+                aria-label="Decrease claimed cohort level"
+              >
+                Cohort -1
+              </button>
+              <button
+                type="button"
+                class="pf1n-btn pf1n-btn--sm pf1-subsystems-btn"
+                data-action="updateCompanionConfig"
+                data-claimed-cohort-level="{{claimedCohortIncValue}}"
+                aria-label="Increase claimed cohort level"
+              >
+                Cohort +1
+              </button>
+            </div>
+            {{#if hasLeadershipViolations}}
+              <ul class="pf1-subsystems-warnings" role="alert">
+                {{#each leadership.violations}}
+                  <li>{{this}}</li>
+                {{/each}}
+              </ul>
+            {{/if}}
             <ul class="pf1-subsystems-chip-list">
               {{#each followerSummary}}
                 <li class="pf1n-tag pf1n-tag--neutral">L{{tier}}: {{count}}</li>
@@ -379,6 +476,17 @@
         <div class="pf1n-grid-2 pf1n-grid-2--fill-odd pf1-subsystems-grid" role="tabpanel" aria-label="Mythic and Technology">
           <article class="pf1n-card pf1-subsystems-card">
             <h3 class="pf1n-card-title"><i class="fa-solid fa-star" aria-hidden="true"></i> Mythic Path &amp; Power</h3>
+            <label class="pf1-subsystems-field">
+              <span>Mythic Path</span>
+              <span class="pf1n-select-wrap">
+                <select data-role="mythic-path-select" aria-label="Mythic Path">
+                  <option value="">None</option>
+                  {{#each mythicPaths}}
+                    <option value="{{slug}}" {{#if isSelected}}selected{{/if}}>{{name}}</option>
+                  {{/each}}
+                </select>
+              </span>
+            </label>
             {{#if hasMythic}}
               {{#with mythicProfile}}
                 <dl class="pf1n-kv pf1-subsystems-kv">
@@ -388,6 +496,10 @@
                   <div><dt>Max Power</dt><dd>{{mythicPowerMax}}</dd></div>
                 </dl>
               {{/with}}
+              <dl class="pf1n-kv pf1-subsystems-kv">
+                <div><dt>Hard to Kill Death</dt><dd>{{hardToKill.deathThresholdHp}} HP</dd></div>
+                <div><dt>Amazing Init</dt><dd>+{{amazingInitiative.initiativeBonus}} Init</dd></div>
+              </dl>
               <p class="pf1-subsystems-muted">Remaining Mythic Power: <strong>{{mythicPowerRemaining}}</strong></p>
               {{#if hasLastSurgeRoll}}
                 <p class="pf1-subsystems-muted">Last Surge ({{lastSurgeRoll.surgeDie}}): +{{lastSurgeRoll.bonus}}</p>
@@ -396,6 +508,40 @@
               <div class="pf1n-empty-state" role="status">No mythic path configured on this character.</div>
             {{/if}}
             <div class="pf1n-action-row pf1-subsystems-actions">
+              <button
+                type="button"
+                class="pf1n-btn pf1n-btn--sm pf1-subsystems-btn"
+                data-action="mythicConfigure"
+                data-tier="{{mythicTierDecValue}}"
+                aria-label="Decrease Mythic Tier"
+              >
+                Tier -1
+              </button>
+              <button
+                type="button"
+                class="pf1n-btn pf1n-btn--sm pf1-subsystems-btn"
+                data-action="mythicConfigure"
+                data-tier="{{mythicTierIncValue}}"
+                aria-label="Increase Mythic Tier"
+              >
+                Tier +1
+              </button>
+              <button
+                type="button"
+                class="pf1n-btn pf1-subsystems-btn"
+                data-action="mythicRollSurge"
+                {{#unless canRollMythicSurge}}disabled data-tooltip="{{rollMythicSurgeDisabledReason}}"{{/unless}}
+              >
+                Roll Surge
+              </button>
+              <button
+                type="button"
+                class="pf1n-btn pf1-subsystems-btn"
+                data-action="mythicAmazingInitiative"
+                {{#unless canUseAmazingInitiative}}disabled data-tooltip="{{amazingInitiativeDisabledReason}}"{{/unless}}
+              >
+                Amazing Init (+1 Std)
+              </button>
               <button
                 type="button"
                 class="pf1n-btn pf1-subsystems-btn"
@@ -419,10 +565,23 @@
           <article class="pf1n-card pf1-subsystems-card">
             <h3 class="pf1n-card-title"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Technology Charges &amp; Timeworn</h3>
             {{#if hasTechItem}}
+              {{#if hasMultipleTechDevices}}
+                <label class="pf1-subsystems-field">
+                  <span>Active Tech Device</span>
+                  <span class="pf1n-select-wrap">
+                    <select data-role="tech-device-select" aria-label="Active Tech Device">
+                      {{#each techDevices}}
+                        <option value="{{id}}" {{#if isSelected}}selected{{/if}}>{{name}} ({{chargesRemaining}}/{{capacity}})</option>
+                      {{/each}}
+                    </select>
+                  </span>
+                </label>
+              {{/if}}
               <dl class="pf1n-kv pf1-subsystems-kv">
                 <div><dt>Device</dt><dd>{{techItemName}}</dd></div>
                 <div><dt>Charges</dt><dd>{{techChargesRemaining}} / {{techCapacity}}</dd></div>
-                <div><dt>Timeworn</dt><dd>{{#if techIsTimeworn}}Yes (No Recharge){{else}}No{{/if}}</dd></div>
+                <div><dt>Timeworn</dt><dd>{{#if techIsTimeworn}}Yes (5% Glitch / No Recharge){{else}}No{{/if}}</dd></div>
+                <div><dt>Condition</dt><dd>{{#if techDestroyed}}Destroyed{{else}}{{#if techJammed}}Jammed{{else}}Operational{{/if}}{{/if}}</dd></div>
               </dl>
               {{#if hasLastTechUsage}}
                 <p class="pf1-subsystems-muted">
@@ -438,21 +597,33 @@
                 class="pf1n-btn pf1-subsystems-btn"
                 data-action="techUseCharge"
                 data-cost="1"
+                data-device-id="{{selectedTechDeviceId}}"
                 {{#unless canUseTechCharge}}disabled data-tooltip="{{useTechChargeDisabledReason}}"{{/unless}}
               >
                 Use 1 Charge
               </button>
+              {{#if canClearTechJam}}
+                <button
+                  type="button"
+                  class="pf1n-btn pf1-subsystems-btn"
+                  data-action="techUseCharge"
+                  data-device-id="{{selectedTechDeviceId}}"
+                  data-clear-jam="true"
+                >
+                  Clear Jam
+                </button>
+              {{/if}}
             </div>
           </article>
 
           <article class="pf1n-card pf1-subsystems-card">
             <h3 class="pf1n-card-title"><i class="fa-solid fa-microchip" aria-hidden="true"></i> Cybertech Implantation Load</h3>
             <dl class="pf1n-kv pf1-subsystems-kv">
-              <div><dt>Used / Int Cap</dt><dd>{{cybertechLoad.usedImplantationPoints}} / {{cybertechLoad.maxImplantationPoints}}</dd></div>
+              <div><dt>Used / Max(Con, Int)</dt><dd>{{cybertechLoad.usedImplantationPoints}} / {{cybertechLoad.maxImplantationPoints}}</dd></div>
               <div><dt>Remaining</dt><dd>{{cybertechLoad.remainingImplantationPoints}}</dd></div>
               <div><dt>Over Capacity</dt><dd>{{#if cybertechLoad.overCapacity}}Yes{{else}}No{{/if}}</dd></div>
             </dl>
-            {{#if cybertechLoad.overCapacity}}
+            {{#if hasCybertechIssues}}
               <p class="pf1n-banner pf1n-banner--danger" role="alert">{{cybertechLoad.reason}}</p>
             {{/if}}
           </article>

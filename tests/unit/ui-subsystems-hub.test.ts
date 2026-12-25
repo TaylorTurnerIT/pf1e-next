@@ -299,13 +299,30 @@ describe("Wave UI-1B: Pure-TS Subsystems Hub Controller & View-Model", () => {
   });
 
   it("evaluates Animal Companion, Familiar, Synthesist fused rules, and Leadership", () => {
-    const ranger = makeActorSnapshot({
+    const rangerNoBoon = makeActorSnapshot({
       totalCharacterLevel: 7,
       classes: [
         { slug: "ranger", name: "Ranger", level: 7 },
         { slug: "wizard", name: "Wizard", level: 5 },
       ],
       feats: ["Leadership"],
+      abilities: { str: 10, dex: 14, con: 12, int: 16, wis: 12, cha: 14 },
+    });
+    const deniedBoon = dispatchSubsystemsHubAction(
+      createSubsystemsHubState(rangerNoBoon, { viewerIsGm: false }),
+      { type: "updateCompanionConfig", hasBoonCompanionOverride: true },
+      rangerNoBoon,
+    );
+    expect(deniedBoon.ok).toBe(false);
+    expect(deniedBoon.error).toBe("boon_companion_requires_feat");
+
+    const ranger = makeActorSnapshot({
+      totalCharacterLevel: 7,
+      classes: [
+        { slug: "ranger", name: "Ranger", level: 7 },
+        { slug: "wizard", name: "Wizard", level: 5 },
+      ],
+      feats: ["Leadership", "Boon Companion"],
       abilities: { str: 10, dex: 14, con: 12, int: 16, wis: 12, cha: 14 },
     });
     let state = createSubsystemsHubState(ranger, { viewerIsGm: false });
@@ -566,20 +583,33 @@ describe("Wave UI-1B: Pure-TS Subsystems Hub Controller & View-Model", () => {
     expect(recharge.ok).toBe(false);
     expect(recharge.error).toBe("timeworn_item_cannot_recharge");
 
-    // Cybertech Int score 10 cap rejects 11 implant points
-    const cyberOver = dispatchSubsystemsHubAction(
+    // Cybertech TG p. 36 cap is max(Con 14, Int 10) = 14: 11 pts legal, 15 pts rejected
+    const cyberLegal = dispatchSubsystemsHubAction(
       tech.state,
       {
         type: "techUpdateImplants",
         implants: [
-          { name: "Cyberarm", implantPoints: 6 },
-          { name: "Skillslot", implantPoints: 5 },
+          { name: "Cyberarm", implantPoints: 6, slot: "arm" },
+          { name: "Skillslot", implantPoints: 5, slot: "brain" },
+        ],
+      },
+      hero,
+    );
+    expect(cyberLegal.ok).toBe(true);
+
+    const cyberOver = dispatchSubsystemsHubAction(
+      cyberLegal.state,
+      {
+        type: "techUpdateImplants",
+        implants: [
+          { name: "Cyberarm", implantPoints: 8, slot: "arm" },
+          { name: "Skillslot", implantPoints: 7, slot: "brain" },
         ],
       },
       hero,
     );
     expect(cyberOver.ok).toBe(false);
-    expect(cyberOver.error).toMatch(/exceeds Intelligence capacity/);
+    expect(cyberOver.error).toMatch(/exceeds max\(Con 14, Int 10\) capacity \(14\)/);
   });
 
   it("gates the 269 compiled UE Loot tables strictly to GM users (non-GM rejected)", async () => {
@@ -642,7 +672,7 @@ describe("Wave UI-1B: Pure-TS Subsystems Hub Controller & View-Model", () => {
     expect(sanitized.loot.lastOutcome).toBeNull();
     expect(sanitized.loot.selectedTableId).toBeNull();
 
-    // Unseeded consecutive clicks advance lastSeed (1 -> 2) instead of repeating seed 1 forever
+    // Unseeded consecutive live GM clicks use real random seeds (distinct positive ints, not sequential 1 -> 2)
     const unseeded1 = dispatchSubsystemsHubAction(
       gmState,
       { type: "rollUeLootTable", tableId: ueTables[0]!.id },
@@ -654,7 +684,7 @@ describe("Wave UI-1B: Pure-TS Subsystems Hub Controller & View-Model", () => {
       },
     );
     expect(unseeded1.ok).toBe(true);
-    expect(unseeded1.state.loot.lastSeed).toBe(1);
+    expect(unseeded1.state.loot.lastSeed).toBeGreaterThan(0);
     const unseeded2 = dispatchSubsystemsHubAction(
       unseeded1.state,
       { type: "rollUeLootTable", tableId: ueTables[0]!.id },
@@ -666,7 +696,8 @@ describe("Wave UI-1B: Pure-TS Subsystems Hub Controller & View-Model", () => {
       },
     );
     expect(unseeded2.ok).toBe(true);
-    expect(unseeded2.state.loot.lastSeed).toBe(2);
+    expect(unseeded2.state.loot.lastSeed).toBeGreaterThan(0);
+    expect(unseeded2.state.loot.lastSeed).not.toBe(unseeded1.state.loot.lastSeed);
   });
 });
 

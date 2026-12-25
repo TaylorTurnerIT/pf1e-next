@@ -20,6 +20,10 @@ import {
 } from "../../combat-next/encounter-tuner.ts";
 import { extractActorDefenses } from "../../combat-next/target-defense-adapter.ts";
 import {
+  d20HitProbEnemy,
+  getEmpiricalCRBenchmark,
+} from "../../engine/benchpressing-advisor.ts";
+import {
   PARTY_MONITOR_APP_CONFIG,
   PARTY_MONITOR_TEMPLATE,
   createPartyMonitorActionHandlers,
@@ -201,34 +205,164 @@ function hasNamedFeature(actor, pattern) {
   return iterateCollection(actor?.items).some((item) => pattern.test(String(item?.name ?? "")));
 }
 
+function estimateFormulaAverage(rawFormula, actor) {
+  if (typeof rawFormula === "number" && Number.isFinite(rawFormula)) return rawFormula;
+  const text = String(rawFormula ?? "").trim();
+  if (!text) return null;
+
+  const sys = actor?.system ?? {};
+  const resolved = text
+    .replaceAll(/@abilities\.([a-z]{3})\.mod/gi, (_m, k) => String(toFiniteNumber(sys.abilities?.[k.toLowerCase()]?.mod, 0)))
+    .replaceAll(/@attributes\.bab\.total/gi, String(toFiniteNumber(sys.attributes?.bab?.total, 0)))
+    .replaceAll(/@details\.level\.value/gi, String(getActorLevel(actor)))
+    .replaceAll(/\s+/g, "");
+
+  let total = 0;
+  let matchedAny = false;
+  const termRegex = /([+-]?)(?:(\d*)d(\d+)|(\d+(?:\.\d+)?))/gi;
+  let match;
+  while ((match = termRegex.exec(resolved)) !== null) {
+    if (!match[0]) break;
+    matchedAny = true;
+    const sign = match[1] === "-" ? -1 : 1;
+    if (match[3]) {
+      const count = match[2] ? Number(match[2]) : 1;
+      const sides = Number(match[3]);
+      if (Number.isFinite(count) && Number.isFinite(sides) && sides > 0) {
+        total += sign * count * ((sides + 1) / 2);
+      }
+    }
+    else if (match[4]) {
+      const flat = Number(match[4]);
+      if (Number.isFinite(flat)) total += sign * flat;
+    }
+  }
+  return matchedAny ? total : null;
+}
+
+function estimateItemAverageDamage(item, actor) {
+  const explicitAvg = parseOptionalFiniteNumber(item?.system?.avgDamage)
+    ?? parseOptionalFiniteNumber(item?.system?.damage?.avg);
+  if (explicitAvg !== null && explicitAvg > 0) return explicitAvg;
+
+  const sys = actor?.system ?? {};
+  const strMod = toFiniteNumber(sys.abilities?.str?.mod, 0);
+  const parts = item?.system?.actions?.[0]?.damage?.parts
+    ?? item?.system?.damage?.parts
+    ?? [];
+
+  let sum = 0;
+  let hasParts = false;
+  for (const part of iterateCollection(parts)) {
+    const formula = Array.isArray(part) ? part[0] : (part?.formula ?? part);
+    const avg = estimateFormulaAverage(formula, actor);
+    if (avg !== null) {
+      sum += avg;
+      hasParts = true;
+    }
+  }
+
+  const enh = toFiniteNumber(item?.system?.enh ?? item?.system?.actions?.[0]?.enh?.value, 0);
+  const actionAbility = item?.system?.actions?.[0]?.ability?.damage;
+  const abilityMult = toFiniteNumber(item?.system?.actions?.[0]?.ability?.damageMult, 1);
+  if (hasParts) {
+    const hasStrRef = iterateCollection(parts).some((p) => {
+      const f = Array.isArray(p) ? String(p[0] ?? "") : String(p?.formula ?? p ?? "");
+      return /@abilities\./i.test(f);
+    });
+    const abilityMod = actionAbility
+      ? toFiniteNumber(sys.abilities?.[String(actionAbility).toLowerCase()]?.mod, 0)
+      : (item?.system?.weaponSubtype === "ranged" ? 0 : strMod);
+    const addMod = hasStrRef ? 0 : Math.floor(abilityMod * abilityMult);
+    return Math.max(1, sum + addMod + enh);
+  }
+
+  // Fallback for minimalist weapon mocks lacking `damage.parts`
+  const nameLower = String(item?.name ?? "").toLowerCase();
+  let baseDieAvg = 4.5;
+  if (/\b(?:greatsword|greataxe|falchion|earth\s*breaker|scythe)\b/.test(nameLower)) {
+    baseDieAvg = 7;
+  }
+  else if (/\b(?:longsword|battleaxe|warhammer|rapier|scimitar|longbow|heavy\s*crossbow|flail)\b/.test(nameLower)) {
+    baseDieAvg = 4.5;
+  }
+  else if (/\b(?:shortsword|shortbow|mace|spear|handaxe|kukri)\b/.test(nameLower)) {
+    baseDieAvg = 3.5;
+  }
+  else if (/\b(?:dagger|sling|dart|club|quarterstaff)\b/.test(nameLower)) {
+    baseDieAvg = 2.5;
+  }
+  const isTwoHanded = item?.system?.held === "2h" || /\b(?:greatsword|greataxe|falchion|glaive|halberd|bardiche|earth\s*breaker|scythe)\b/.test(nameLower);
+  const isRanged = item?.system?.weaponSubtype === "ranged" || /\b(?:bow|crossbow|sling|pistol|musket|rifle)\b/.test(nameLower);
+  const dmgStat = isRanged ? 0 : (isTwoHanded ? Math.floor(strMod * 1.5) : strMod);
+  return Math.max(1, baseDieAvg + dmgStat + enh);
+}
+
 function getBestActorAttackStats(actor, fallbackLevel) {
   const sys = actor?.system ?? {};
   const bab = toFiniteNumber(sys.attributes?.bab?.total, Math.floor(fallbackLevel * 0.75));
   const strMod = toFiniteNumber(sys.abilities?.str?.mod, 0);
   const dexMod = toFiniteNumber(sys.abilities?.dex?.mod, 0);
   const fallbackBonus = Math.trunc(bab + Math.max(strMod, dexMod));
+  const targetBench = getEmpiricalCRBenchmark(Math.max(1, fallbackLevel)).bestiaryMedians;
 
-  let bestBonus = null;
-  let bestIteratives = null;
-  let bestDamage = null;
   const attackItems = [
     ...getActorItemsByType(actor, "attack"),
     ...getActorItemsByType(actor, "weapon"),
   ];
+
+  let bestBonus = null;
+  let bestIteratives = null;
+  let bestDamage = null;
+  let bestDpr = null;
+  let bestIsTouch = false;
+
   for (const item of attackItems) {
+    if (item?.system?.equipped === false && item?.type === "weapon") continue;
     const explicitTotal = parseOptionalFiniteNumber(item?.system?.attack?.total)
       ?? parseOptionalFiniteNumber(item?.system?.attackBonus);
     const actionDelta = parseOptionalFiniteNumber(item?.system?.actions?.[0]?.attackBonus);
-    const bonusNum = explicitTotal ?? (actionDelta === null ? null : fallbackBonus + actionDelta);
-    if (bonusNum !== null && (bestBonus === null || bonusNum > bestBonus)) {
+    const enh = toFiniteNumber(item?.system?.enh, 0);
+    const isRanged = item?.system?.weaponSubtype === "ranged"
+      || /\b(?:bow|crossbow|pistol|musket|rifle|ray|bomb)\b/i.test(String(item?.name ?? ""));
+    const isTouch = Boolean(
+      item?.system?.actions?.[0]?.touch
+      || item?.system?.touch
+      || /\b(?:touch|firearm|pistol|musket|rifle|bomb|ray)\b/i.test(String(item?.name ?? "")),
+    );
+    const actionAtkAbl = item?.system?.actions?.[0]?.ability?.attack;
+    const statBonus = actionAtkAbl
+      ? toFiniteNumber(sys.abilities?.[String(actionAtkAbl).toLowerCase()]?.mod, 0)
+      : (isRanged ? dexMod : Math.max(strMod, dexMod));
+    const bonusNum = explicitTotal
+      ?? (actionDelta === null ? Math.trunc(bab + statBonus + enh) : fallbackBonus + actionDelta);
+
+    const rawIter = item?.system?.iteratives;
+    const iteratives = Array.isArray(rawIter) && rawIter.length > 0
+      ? rawIter.map((v) => Math.trunc(toFiniteNumber(v, bonusNum)))
+      : Array.from(
+          { length: Math.max(1, 1 + Math.floor(Math.max(0, bab - 1) / 5)) },
+          (_v, idx) => Math.trunc(bonusNum - idx * 5),
+        );
+
+    const avgDmg = estimateItemAverageDamage(item, actor);
+    const critMult = Math.max(2, toFiniteNumber(item?.system?.actions?.[0]?.ability?.critMult, 2));
+    const critRange = Math.max(1, Math.min(6, 21 - toFiniteNumber(item?.system?.actions?.[0]?.ability?.critRange, 20)));
+    const targetAc = isTouch ? targetBench.touchAc : targetBench.ac;
+
+    let itemDpr = 0;
+    for (const atk of iteratives) {
+      const hitP = d20HitProbEnemy(atk, targetAc);
+      const critP = Math.min(hitP, critRange / 20) * hitP;
+      itemDpr += (hitP + critP * (critMult - 1)) * avgDmg;
+    }
+
+    if (bestDpr === null || itemDpr > bestDpr || (itemDpr === bestDpr && (bestBonus === null || bonusNum > bestBonus))) {
+      bestDpr = itemDpr;
       bestBonus = Math.trunc(bonusNum);
-      const rawDmg = parseOptionalFiniteNumber(item?.system?.avgDamage)
-        ?? parseOptionalFiniteNumber(item?.system?.damage?.avg);
-      if (rawDmg !== null && rawDmg > 0) bestDamage = rawDmg;
-      const rawIter = item?.system?.iteratives;
-      if (Array.isArray(rawIter) && rawIter.length > 0) {
-        bestIteratives = rawIter.map((v) => Math.trunc(toFiniteNumber(v, bestBonus)));
-      }
+      bestIteratives = Array.isArray(rawIter) && rawIter.length > 0 ? iteratives : null;
+      bestDamage = Math.round(avgDmg * 10) / 10;
+      bestIsTouch = isTouch;
     }
   }
 
@@ -236,39 +370,84 @@ function getBestActorAttackStats(actor, fallbackLevel) {
   const attacksPerRound = bestIteratives?.length
     ?? Math.max(1, 1 + Math.floor(Math.max(0, bab - 1) / 5));
 
+  // If the actor has no weapons/attacks (e.g., pure Wizard), compute real unarmed/cantrip baseline instead of level*4.
+  let computedDpr = bestDpr;
+  if (computedDpr === null) {
+    const unarmedAvg = Math.max(1, 2 + strMod);
+    const hitP = d20HitProbEnemy(Math.trunc(bab + strMod), targetBench.ac);
+    computedDpr = hitP * unarmedAvg;
+  }
+
   return {
     attackBonus,
     attacksPerRound,
     iteratives: bestIteratives,
     damagePerHit: bestDamage,
+    expectedDpr: Math.max(1, Math.round(computedDpr * 10) / 10),
+    isTouch: bestIsTouch,
   };
 }
 
 function getBestActorSpellcasting(actor, level) {
   const sys = actor?.system ?? {};
-  const spellbooks = sys.attributes?.spells?.spellbooks;
   let primarySpellDc = null;
   let casterLevel = 0;
 
-  if (spellbooks && typeof spellbooks === "object") {
-    for (const book of Object.values(spellbooks)) {
-      if (!book || typeof book !== "object" || book.inUse === false) continue;
-      const abilityKey = String(book.ability ?? "int");
-      const abilityMod = toFiniteNumber(sys.abilities?.[abilityKey]?.mod, 0);
-      const cl = toFiniteNumber(book.cl?.total ?? book.cl?.base, level);
-      let maxSpellLvl = 0;
-      const spellsTable = book.spells ?? {};
+  const allSpells = getActorItemsByType(actor, "spell");
+  const evaluateBook = (abilityKey, clVal, spellsTable, profileIds = []) => {
+    const abilityMod = toFiniteNumber(sys.abilities?.[String(abilityKey ?? "int").toLowerCase()]?.mod, 0);
+    let maxSpellLvl = 0;
+    if (spellsTable && typeof spellsTable === "object") {
       for (let lvl = 1; lvl <= 9; lvl += 1) {
         const entry = spellsTable[`spell${lvl}`] ?? spellsTable[String(lvl)];
-        if (toFiniteNumber(entry?.max ?? entry?.base, 0) > 0) maxSpellLvl = lvl;
+        const slotMax = toFiniteNumber(
+          entry?.max ?? entry?.slots?.max ?? entry?.casts?.max ?? entry?.base,
+          0,
+        );
+        if (slotMax > 0) maxSpellLvl = lvl;
       }
-      if (maxSpellLvl > 0) {
-        const dc = 10 + maxSpellLvl + Math.trunc(abilityMod);
-        if (primarySpellDc === null || dc > primarySpellDc) {
-          primarySpellDc = dc;
-          casterLevel = Math.max(1, Math.trunc(cl));
+    }
+    if (profileIds.length > 0) {
+      for (const sp of allSpells) {
+        const sb = String(sp?.system?.profile ?? sp?.system?.spellbook ?? "");
+        if (!sb || profileIds.includes(sb)) {
+          const spLvl = toFiniteNumber(sp?.system?.level, 0);
+          if (spLvl > maxSpellLvl) maxSpellLvl = spLvl;
         }
       }
+    }
+    if (maxSpellLvl > 0) {
+      const dc = 10 + Math.trunc(maxSpellLvl) + Math.trunc(abilityMod);
+      if (primarySpellDc === null || dc > primarySpellDc) {
+        primarySpellDc = dc;
+        casterLevel = Math.max(1, Math.trunc(clVal));
+      }
+    }
+  };
+
+  // Foundry v14 / PF1 v12+ itemTypes.spellcasting profiles
+  const spellcastingItems = getActorItemsByType(actor, "spellcasting");
+  const seenProfileKeys = new Set();
+  for (const prof of spellcastingItems) {
+    if (!prof || prof.system?.disabled === true) continue;
+    const identifier = String(prof.system?.identifier ?? prof.system?.tag ?? prof.id ?? "");
+    if (identifier) seenProfileKeys.add(identifier);
+    if (prof.id) seenProfileKeys.add(String(prof.id));
+    const cl = toFiniteNumber(prof.system?.cl?.total ?? prof.system?.cl?.base ?? prof.system?.level, level);
+    const table = (prof.system?.levels && typeof prof.system.levels === "object")
+      ? prof.system.levels
+      : (prof.system?.spells ?? {});
+    evaluateBook(prof.system?.ability ?? "int", cl, table, [identifier, String(prof.id ?? "")].filter(Boolean));
+  }
+
+  // Legacy PF1 actor.system.attributes.spells.spellbooks fallback
+  const spellbooks = sys.attributes?.spells?.spellbooks;
+  if (spellbooks && typeof spellbooks === "object") {
+    for (const [key, book] of Object.entries(spellbooks)) {
+      if (!book || typeof book !== "object" || book.inUse === false) continue;
+      if (seenProfileKeys.has(key)) continue;
+      const cl = toFiniteNumber(book.cl?.total ?? book.cl?.base, level);
+      evaluateBook(book.ability ?? "int", cl, book.spells ?? {}, [key]);
     }
   }
 
@@ -335,7 +514,7 @@ export function actorToPartyMemberInput(actor) {
     initiative,
     attackBonus: attackStats.attackBonus,
     attacksPerRound: attackStats.attacksPerRound,
-    dpr: Math.max(6, Math.round(level * 4 + Math.max(0, attackStats.attacksPerRound - 1) * 3)),
+    dpr: attackStats.expectedDpr,
     ...(casting.primarySpellDc === null ? {} : { primarySpellDc: casting.primarySpellDc, casterLevel: casting.casterLevel }),
     ...(immunities.length > 0 ? { immunities } : {}),
     evasion: hasNamedFeature(actor, /\bevasion\b/i),
@@ -390,6 +569,100 @@ function resolveTokenActor(tokenOrDoc, runtime) {
   return iterateCollection(actors).find((a) => a?.id === actorId) ?? null;
 }
 
+function normalizeSaveKey(raw) {
+  const s = String(raw ?? "").trim().toLowerCase();
+  if (s === "fort" || s === "fortitude") return "fort";
+  if (s === "ref" || s === "reflex") return "ref";
+  if (s === "will" || s === "willpower") return "will";
+  return null;
+}
+
+function extractMonsterSpecialAbilities(actor, cr, hd) {
+  const sys = actor?.system ?? {};
+  const out = [];
+  const seenNames = new Set();
+
+  const items = [
+    ...getActorItemsByType(actor, "feat"),
+    ...getActorItemsByType(actor, "attack"),
+    ...getActorItemsByType(actor, "spell"),
+  ];
+  for (const item of items) {
+    if (!item || item.system?.disabled === true) continue;
+    const name = String(item.name ?? "").trim();
+    if (!name) continue;
+    const actions = iterateCollection(item.system?.actions);
+    const primaryAction = actions[0] ?? null;
+
+    let saveKey = normalizeSaveKey(primaryAction?.save?.type ?? item.system?.save?.type);
+    let dc = parseOptionalFiniteNumber(primaryAction?.save?.dc ?? item.system?.save?.dc);
+    const saveDesc = String(primaryAction?.save?.description ?? item.system?.save?.description ?? "");
+    const rawDesc = String(item.system?.description?.value ?? "");
+
+    if (dc === null && primaryAction?.save?.dc !== undefined && typeof primaryAction.save.dc === "string") {
+      const evaluated = estimateFormulaAverage(primaryAction.save.dc, actor);
+      if (evaluated !== null && evaluated >= 10) dc = Math.round(evaluated);
+    }
+    if ((!saveKey || dc === null) && (saveDesc || rawDesc)) {
+      const combined = `${saveDesc} ${rawDesc}`;
+      const m1 = /\bDC\s*(\d+)\s+(Fort(?:itude)?|Ref(?:lex)?|Will)\b/i.exec(combined);
+      const m2 = /\b(Fort(?:itude)?|Ref(?:lex)?|Will)\s+DC\s*(\d+)\b/i.exec(combined);
+      if (m1) {
+        saveKey ??= normalizeSaveKey(m1[2]);
+        dc ??= Number(m1[1]);
+      }
+      else if (m2) {
+        saveKey ??= normalizeSaveKey(m2[1]);
+        dc ??= Number(m2[2]);
+      }
+    }
+
+    // Standard PF1e racial/monster DC fallback for explicit Frightful Presence / Breath Weapon without numeric DC
+    if (!saveKey && /\bfrightful\s+presence\b/i.test(name)) {
+      saveKey = "will";
+      dc ??= 10 + Math.floor(Math.max(1, hd) / 2) + toFiniteNumber(sys.abilities?.cha?.mod, 0);
+    }
+    else if (!saveKey && /\bbreath\s+weapon\b/i.test(name)) {
+      saveKey = "ref";
+      dc ??= 10 + Math.floor(Math.max(1, hd) / 2) + toFiniteNumber(sys.abilities?.con?.mod, 0);
+    }
+
+    if (!saveKey || dc === null || dc < 10) continue;
+    const dedupeKey = `${name.toLowerCase()}|${saveKey}`;
+    if (seenNames.has(dedupeKey)) continue;
+    seenNames.add(dedupeKey);
+
+    let avgDamage;
+    const dmgParts = primaryAction?.damage?.parts ?? item.system?.damage?.parts ?? [];
+    let dmgSum = 0;
+    let hasDmg = false;
+    for (const part of iterateCollection(dmgParts)) {
+      const f = Array.isArray(part) ? part[0] : (part?.formula ?? part);
+      const val = estimateFormulaAverage(f, actor);
+      if (val !== null && val > 0) {
+        dmgSum += val;
+        hasDmg = true;
+      }
+    }
+    if (hasDmg) avgDamage = Math.round(dmgSum);
+
+    const isAoe = Boolean(
+      primaryAction?.measureTemplate?.type
+      || /\b(?:aura|cone|line|burst|spread|emanation|radius|frightful\s+presence|breath\s+weapon)\b/i.test(`${name} ${saveDesc}`),
+    );
+    const entry = {
+      name,
+      save: saveKey,
+      dc: Math.round(dc),
+      ...(avgDamage === undefined ? {} : { avgDamage }),
+      ...(isAoe ? { targetsCount: "all" } : {}),
+      ...(cr >= 1 && item.type === "spell" ? { usesPerEncounter: 1 } : {}),
+    };
+    out.push(entry);
+  }
+  return out;
+}
+
 /**
  * Converts a live hostile Foundry token + actor into an `EncounterMonsterProfile`.
  */
@@ -398,6 +671,9 @@ export function tokenToEncounterMonsterProfile(tokenOrDoc, actor) {
   const level = getActorLevel(actor);
   const rawCr = Number(sys.details?.cr?.total ?? sys.details?.cr?.base ?? sys.details?.cr);
   const cr = Number.isFinite(rawCr) && rawCr > 0 ? rawCr : Math.max(0.25, level - 1);
+  const rawHd = parseOptionalFiniteNumber(sys.attributes?.hd?.total)
+    ?? parseOptionalFiniteNumber(sys.details?.hd?.total);
+  const hd = rawHd !== null && rawHd > 0 ? Math.trunc(rawHd) : Math.max(1, level);
 
   const hpVal = toFiniteNumber(sys.attributes?.hp?.value, 0);
   const hpMax = toFiniteNumber(sys.attributes?.hp?.max, 0);
@@ -417,11 +693,19 @@ export function tokenToEncounterMonsterProfile(tokenOrDoc, actor) {
     if (er.amount > 0 && er.type) energyResistances[er.type] = er.amount;
   }
   const immunities = [...defenses.energyImmunity, ...defenses.conditionImmunity];
+  const specialAbilities = extractMonsterSpecialAbilities(actor, cr, hd);
+  const activeItems = iterateCollection(actor?.items).filter((i) => i && i.system?.disabled !== true);
+  const hasEnergyDrain = activeItems.some((i) => /\benergy\s+drain\b/i.test(String(i.name ?? "")));
+  const hasFrightfulPresence = activeItems.some((i) => /\bfrightful\s+presence\b/i.test(String(i.name ?? "")));
+  const rawSize = typeof sys.traits?.size === "object" ? sys.traits?.size?.base : sys.traits?.size;
 
   return {
     id: String(tokenOrDoc?.id ?? actor?.id ?? actor?.name ?? "foe"),
     name: String(actor?.name ?? tokenOrDoc?.name ?? "Unknown Foe"),
     cr,
+    hd,
+    ...(rawSize && typeof rawSize === "string" ? { size: rawSize } : {}),
+    ...(defenses.creatureTypes.length > 0 ? { creatureType: defenses.creatureTypes[0] } : {}),
     count: 1,
     hp,
     ac,
@@ -436,11 +720,17 @@ export function tokenToEncounterMonsterProfile(tokenOrDoc, actor) {
     ...(attackStats.iteratives ? { iteratives: attackStats.iteratives } : { attacksPerRound: attackStats.attacksPerRound }),
     ...(attackStats.damagePerHit === null ? {} : { damagePerHit: attackStats.damagePerHit }),
     initiative: Math.round(toFiniteNumber(sys.attributes?.init?.total, Math.floor(cr / 2))),
+    ...(specialAbilities.length > 0 ? { specialAbilities } : {}),
     ...(dr.length > 0 ? { dr } : {}),
     ...(defenses.sr > 0 ? { sr: defenses.sr } : {}),
     ...(Object.keys(energyResistances).length > 0 ? { energyResistances } : {}),
     ...(immunities.length > 0 ? { immunities } : {}),
     ...(defenses.energyVulnerability.length > 0 ? { vulnerabilities: defenses.energyVulnerability } : {}),
+    ...(defenses.regeneration ? { hasRegeneration: defenses.regeneration } : {}),
+    ...(defenses.swarmSize ? { swarmSize: defenses.swarmSize } : {}),
+    ...(defenses.incorporeal ? { isIncorporeal: true } : {}),
+    ...(hasEnergyDrain ? { hasEnergyDrain: true } : {}),
+    ...(hasFrightfulPresence ? { hasFrightfulPresence: true } : {}),
     isBoss: Boolean(tokenOrDoc?.isBoss || actor?.getFlag?.("pf1-next", "isBoss")),
   };
 }

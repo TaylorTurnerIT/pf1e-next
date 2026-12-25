@@ -455,11 +455,15 @@ export function d20HitProbEnemy(enemyAtk: number, pcAc: number): number {
   return round3(hitFaces / 20.0);
 }
 
+export type SpellDcTargetSave = "fort" | "ref" | "will";
+
 export interface CharacterBenchpressingInput {
   readonly name: string;
   readonly level: number;
   readonly role: BenchpressingRole;
   readonly stats: Readonly<Partial<Record<BenchpressingMetric, number | null>>>;
+  /** Target save band for `spell_dc` grading (`"fort" | "ref" | "will"`; defaults to `"will"`). */
+  readonly spellDcTargetSave?: SpellDcTargetSave;
   /** Active concealment / Mirror Image / Displacement miss chance percentage (0..100). */
   readonly missChancePct?: number;
   /** True for Alchemist Bombers, Kineticists, Ray Casters targeting Monster Touch AC. */
@@ -575,8 +579,19 @@ export function evaluateCharacterBenchpressing(
       bestiaryMedian = med.touchAc;
       note = note ? `${note}; touch attack curve` : "graded against empirical Monster Touch AC";
     } else if (metric === "spell_dc") {
-      band = targets.spell_dc_vs_will;
-      bestiaryMedian = med.will;
+      const targetSave: SpellDcTargetSave = input.spellDcTargetSave ?? "will";
+      if (targetSave === "fort") {
+        band = targets.spell_dc_vs_fort;
+        bestiaryMedian = med.fort;
+        note = note ? `${note}; vs Fortitude` : "graded against empirical Monster Fortitude saves";
+      } else if (targetSave === "ref") {
+        band = targets.spell_dc_vs_ref;
+        bestiaryMedian = med.ref;
+        note = note ? `${note}; vs Reflex` : "graded against empirical Monster Reflex saves";
+      } else {
+        band = targets.spell_dc_vs_will;
+        bestiaryMedian = med.will;
+      }
     } else {
       band = targets[metric];
       if (metric === "attack_bonus") bestiaryMedian = med.ac;

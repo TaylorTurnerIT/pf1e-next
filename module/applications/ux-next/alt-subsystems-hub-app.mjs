@@ -255,8 +255,8 @@ export function extractSubsystemsHubActorSnapshot(actor, runtime = globalThis) {
       classes.push({ slug: tag, name, level });
       classLevelSum += level;
     }
-    else if (type === "feat") {
-      if (name) feats.push(name);
+    else if (type === "feat" || type === "classFeature" || type === "archetype") {
+      if (name && item.system?.disabled !== true) feats.push(name);
     }
     else {
       const subType = String(item.system?.subType ?? "").toLowerCase();
@@ -274,6 +274,8 @@ export function extractSubsystemsHubActorSnapshot(actor, runtime = globalThis) {
         equipped,
         isTech: Boolean(pf1NextFlags?.isTech || item.system?.isTech),
         isTimeworn: Boolean(pf1NextFlags?.isTimeworn || item.system?.isTimeworn || /\btimeworn\b/i.test(name)),
+        jammed: Boolean(pf1NextFlags?.jammed || item.system?.jammed),
+        destroyed: Boolean(pf1NextFlags?.destroyed || item.system?.destroyed),
         ...(typeof (pf1NextFlags?.implantPoints ?? item.system?.implantPoints) === "number"
           ? { implantPoints: Number(pf1NextFlags?.implantPoints ?? item.system?.implantPoints) }
           : {}),
@@ -343,6 +345,46 @@ export function extractSubsystemsHubActorSnapshot(actor, runtime = globalThis) {
   );
   const mythicData = readFlag(actor, SUBSYSTEMS_HUB_FLAG_SCOPE, "mythic") ?? null;
 
+  const conScore = toFiniteNumber(sys.abilities?.con?.total ?? sys.abilities?.con?.value, 10);
+  const dexScore = toFiniteNumber(sys.abilities?.dex?.total ?? sys.abilities?.dex?.value, 10);
+  const wisScore = toFiniteNumber(sys.abilities?.wis?.total ?? sys.abilities?.wis?.value, 10);
+  const conMod = Math.floor((conScore - 10) / 2);
+  const dexMod = Math.floor((dexScore - 10) / 2);
+  const wisMod = Math.floor((wisScore - 10) / 2);
+
+  const fortTotal = Math.trunc(toFiniteNumber(sys.attributes?.savingThrows?.fort?.total, 0));
+  const refTotal = Math.trunc(toFiniteNumber(sys.attributes?.savingThrows?.ref?.total, 0));
+  const willTotal = Math.trunc(toFiniteNumber(sys.attributes?.savingThrows?.will?.total, 0));
+
+  const fortBaseRaw = sys.attributes?.savingThrows?.fort?.base;
+  const refBaseRaw = sys.attributes?.savingThrows?.ref?.base;
+  const willBaseRaw = sys.attributes?.savingThrows?.will?.base;
+  const baseSaves = {
+    fort: fortBaseRaw !== undefined && fortBaseRaw !== null
+      ? Math.trunc(toFiniteNumber(fortBaseRaw, 0))
+      : Math.max(0, fortTotal - conMod),
+    ref: refBaseRaw !== undefined && refBaseRaw !== null
+      ? Math.trunc(toFiniteNumber(refBaseRaw, 0))
+      : Math.max(0, refTotal - dexMod),
+    will: willBaseRaw !== undefined && willBaseRaw !== null
+      ? Math.trunc(toFiniteNumber(willBaseRaw, 0))
+      : Math.max(0, willTotal - wisMod),
+  };
+
+  let skillRanksBySkill;
+  if (sys.skills && typeof sys.skills === "object") {
+    const map = {};
+    let hasAnySkill = false;
+    for (const [skillKey, sk] of Object.entries(sys.skills)) {
+      if (!sk || typeof sk !== "object") continue;
+      if (sk.rank !== undefined && sk.rank !== null) {
+        map[skillKey] = Math.max(0, Math.trunc(toFiniteNumber(sk.rank, 0)));
+        hasAnySkill = true;
+      }
+    }
+    if (hasAnySkill) skillRanksBySkill = map;
+  }
+
   return {
     actorId: String(actor?.id ?? actor?._id ?? actor?.uuid ?? "actor"),
     actorName: String(actor?.name ?? "Character"),
@@ -353,18 +395,20 @@ export function extractSubsystemsHubActorSnapshot(actor, runtime = globalThis) {
     bab: Math.trunc(toFiniteNumber(sys.attributes?.bab?.total, 0)),
     abilities: {
       str: toFiniteNumber(sys.abilities?.str?.total ?? sys.abilities?.str?.value, 10),
-      dex: toFiniteNumber(sys.abilities?.dex?.total ?? sys.abilities?.dex?.value, 10),
-      con: toFiniteNumber(sys.abilities?.con?.total ?? sys.abilities?.con?.value, 10),
+      dex: dexScore,
+      con: conScore,
       int: toFiniteNumber(sys.abilities?.int?.total ?? sys.abilities?.int?.value, 10),
-      wis: toFiniteNumber(sys.abilities?.wis?.total ?? sys.abilities?.wis?.value, 10),
+      wis: wisScore,
       cha: toFiniteNumber(sys.abilities?.cha?.total ?? sys.abilities?.cha?.value, 10),
     },
     saves: {
-      fort: Math.trunc(toFiniteNumber(sys.attributes?.savingThrows?.fort?.total, 0)),
-      ref: Math.trunc(toFiniteNumber(sys.attributes?.savingThrows?.ref?.total, 0)),
-      will: Math.trunc(toFiniteNumber(sys.attributes?.savingThrows?.will?.total, 0)),
+      fort: fortTotal,
+      ref: refTotal,
+      will: willTotal,
     },
+    baseSaves,
     skillRanks: Math.max(0, Math.trunc(toFiniteNumber(sys.details?.skillRanks?.value, 0))),
+    ...(skillRanksBySkill ? { skillRanksBySkill } : {}),
     classes,
     feats,
     items: itemEntries,
@@ -456,7 +500,17 @@ function getLeafLootOutcome(outcome) {
 export function formatUeLootRollChatHtml(outcome) {
   const leaf = getLeafLootOutcome(outcome);
   const rawLabel = leaf?.result?.name || leaf?.result?.text || `Roll ${leaf?.rolledValue ?? ""}`;
-  const label = stripFoundryDocIds(rawLabel) || rawLabel;
+  const mainLabel = stripFoundryDocIds(rawLabel) || rawLabel;
+  const companionNotes = [];
+  for (const comp of outcome?.companionOutcomes ?? []) {
+    const compLeaf = getLeafLootOutcome(comp);
+    const rawComp = compLeaf?.result?.name || compLeaf?.result?.text || "";
+    const cleanComp = stripFoundryDocIds(rawComp) || rawComp;
+    if (cleanComp && !/^no\s+indication\s+of\s+special\s+quality$/i.test(cleanComp.trim())) {
+      companionNotes.push(cleanComp);
+    }
+  }
+  const label = companionNotes.length > 0 ? `${mainLabel} [${companionNotes.join("; ")}]` : mainLabel;
   const tableName = stripFoundryDocIds(outcome?.tableName ?? "Ultimate Equipment") || "Ultimate Equipment";
 
   const chainNames = [];
@@ -591,7 +645,10 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
       occultistAdjustFocus: AltSubsystemsHubAppPF.#onAction,
       mesmeristTriggerStare: AltSubsystemsHubAppPF.#onAction,
       mediumAdjustInfluence: AltSubsystemsHubAppPF.#onAction,
+      mythicConfigure: AltSubsystemsHubAppPF.#onAction,
       mythicSpendPower: AltSubsystemsHubAppPF.#onAction,
+      mythicRollSurge: AltSubsystemsHubAppPF.#onAction,
+      mythicAmazingInitiative: AltSubsystemsHubAppPF.#onAction,
       mythicRestPool: AltSubsystemsHubAppPF.#onAction,
       techUseCharge: AltSubsystemsHubAppPF.#onAction,
       rollUeLootTable: AltSubsystemsHubAppPF.#onAction,
@@ -728,10 +785,20 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
         if (ds.linkedCompanionUuid !== undefined) {
           patch.linkedCompanionUuid = ds.linkedCompanionUuid || null;
         }
+        if (ds.familiarSpecies !== undefined) {
+          patch.familiarSpecies = String(ds.familiarSpecies);
+        }
         const withinReach = parseOptionalBool(ds.withinArmsReach);
         if (withinReach !== undefined) patch.familiarWithinArmsReach = withinReach;
+        if (ds.eidolonBaseForm !== undefined) {
+          patch.eidolonBaseForm = String(ds.eidolonBaseForm);
+        }
+        const eidolonActive = parseOptionalBool(ds.eidolonActive);
+        if (eidolonActive !== undefined) patch.eidolonActive = eidolonActive;
         const leadershipMods = parseOptionalInt(ds.leadershipModifiers);
         if (leadershipMods !== undefined) patch.leadershipModifiers = leadershipMods;
+        const claimedCohort = parseOptionalInt(ds.claimedCohortLevel);
+        if (claimedCohort !== undefined) patch.claimedCohortLevel = claimedCohort;
         return { type: "updateCompanionConfig", ...patch };
       }
       case "toggleSynthesistFused": {
@@ -808,16 +875,40 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
         if (afterTabooBanishment !== undefined) patch.afterTabooBanishment = afterTabooBanishment;
         return { type: "mediumAdjustInfluence", ...patch };
       }
+      case "mythicConfigure": {
+        const patch = {};
+        if (ds.path !== undefined) patch.path = ds.path || null;
+        const tier = parseOptionalInt(ds.tier);
+        if (tier !== undefined) patch.tier = tier;
+        return { type: "mythicConfigure", ...patch };
+      }
       case "mythicSpendPower": {
         const cost = parseOptionalInt(ds.cost);
         return cost === undefined
           ? { type: "mythicSpendPower" }
           : { type: "mythicSpendPower", cost };
       }
+      case "mythicRollSurge": {
+        const rolledValue = parseOptionalInt(ds.rolledValue);
+        return rolledValue === undefined
+          ? { type: "mythicRollSurge" }
+          : { type: "mythicRollSurge", rolledValue };
+      }
+      case "mythicAmazingInitiative": {
+        const isSpell = parseOptionalBool(ds.intendedActionIsSpell);
+        return isSpell === undefined
+          ? { type: "mythicAmazingInitiative" }
+          : { type: "mythicAmazingInitiative", intendedActionIsSpell: isSpell };
+      }
       case "mythicRestPool":
         return { type: "mythicRestPool" };
       case "techUseCharge": {
         const patch = {};
+        if (ds.deviceId) patch.deviceId = ds.deviceId;
+        const selectOnly = parseOptionalBool(ds.selectOnly);
+        if (selectOnly !== undefined) patch.selectOnly = selectOnly;
+        const clearJam = parseOptionalBool(ds.clearJam);
+        if (clearJam !== undefined) patch.clearJam = clearJam;
         const cost = parseOptionalInt(ds.cost);
         if (cost !== undefined) patch.cost = cost;
         const isTimeworn = parseOptionalBool(ds.isTimeworn);
@@ -914,6 +1005,11 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
       await this.#persistFlagState(this.#state);
     }
 
+    // Write back spent tech charges and jammed/destroyed state to the Foundry item's `system.uses.value`
+    if (result.ok && action.type === "techUseCharge" && !action.selectOnly) {
+      await this.#persistTechItemChargeWriteback(action, result);
+    }
+
     if (result.ok && action.type === "rollUeLootTable" && result.result?.ok) {
       await postUeLootRollWhisper(result.result, { runtime: this.#runtime });
     }
@@ -923,6 +1019,61 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
 
     await this.render({ force: true });
     return result;
+  }
+
+  async #persistTechItemChargeWriteback(action, dispatchResult) {
+    if (!this.#actor || !isActorOwnerOrGm(this.#actor, this.#runtime)) return;
+    const targetId = dispatchResult?.result?.deviceId
+      ?? action.deviceId
+      ?? this.#state?.mythicTech?.selectedTechDeviceId
+      ?? null;
+    const targetName = this.#state?.mythicTech?.techItemName ?? "";
+    const items = iterateCollection(this.#actor.items);
+    const matchedItem = items.find(
+      (item) => (targetId && String(item?.id ?? item?._id ?? "") === String(targetId))
+        || (!targetId && targetName && String(item?.name ?? "") === targetName),
+    );
+    if (!matchedItem) return;
+
+    const nextCharges = this.#state?.mythicTech?.techChargesRemaining;
+    if (typeof nextCharges !== "number" || !Number.isFinite(nextCharges)) return;
+    const nextJammed = Boolean(this.#state?.mythicTech?.techJammed);
+    const nextDestroyed = Boolean(this.#state?.mythicTech?.techDestroyed);
+
+    const existingTechFlags = readFlag(matchedItem, SUBSYSTEMS_HUB_FLAG_SCOPE, "tech") ?? {};
+    const updatePayload = {
+      "system.uses.value": nextCharges,
+      [`flags.${SUBSYSTEMS_HUB_FLAG_SCOPE}.tech`]: {
+        ...existingTechFlags,
+        chargesRemaining: nextCharges,
+        jammed: nextJammed,
+        destroyed: nextDestroyed,
+      },
+    };
+    const lockKey = getActorLockKey(this.#actor);
+    const run = async () => {
+      activeMutationActors.add(this.#actor);
+      try {
+        if (typeof matchedItem.update === "function") {
+          await matchedItem.update(updatePayload);
+        }
+        else if (matchedItem.id && typeof this.#actor.updateEmbeddedDocuments === "function") {
+          await this.#actor.updateEmbeddedDocuments("Item", [{ _id: matchedItem.id, ...updatePayload }]);
+        }
+        else if (matchedItem.system?.uses && typeof matchedItem.system.uses === "object") {
+          matchedItem.system.uses.value = nextCharges;
+        }
+      }
+      finally {
+        activeMutationActors.delete(this.#actor);
+      }
+    };
+    if (lockKey) {
+      await withActorLock(lockKey, run);
+    }
+    else {
+      await run();
+    }
   }
 
   async render(options = {}, _options = {}) {
@@ -975,6 +1126,45 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
       companionSelect.addEventListener("change", (ev) => {
         const uuid = String(ev?.target?.value ?? "") || null;
         this.dispatchAction({ type: "updateCompanionConfig", linkedCompanionUuid: uuid });
+      }, { signal });
+    }
+
+    const familiarSpeciesSelect = this.element?.querySelector?.('[data-role="familiar-species-select"]');
+    if (familiarSpeciesSelect && typeof familiarSpeciesSelect.addEventListener === "function") {
+      familiarSpeciesSelect.addEventListener("change", (ev) => {
+        const familiarSpecies = String(ev?.target?.value ?? "raven");
+        this.dispatchAction({ type: "updateCompanionConfig", familiarSpecies });
+      }, { signal });
+    }
+
+    const eidolonFormSelect = this.element?.querySelector?.('[data-role="eidolon-base-form-select"]');
+    if (eidolonFormSelect && typeof eidolonFormSelect.addEventListener === "function") {
+      eidolonFormSelect.addEventListener("change", (ev) => {
+        const eidolonBaseForm = String(ev?.target?.value ?? "biped");
+        this.dispatchAction({ type: "updateCompanionConfig", eidolonBaseForm });
+      }, { signal });
+    }
+
+    const mythicPathSelect = this.element?.querySelector?.('[data-role="mythic-path-select"]');
+    if (mythicPathSelect && typeof mythicPathSelect.addEventListener === "function") {
+      mythicPathSelect.addEventListener("change", (ev) => {
+        const path = String(ev?.target?.value ?? "") || null;
+        const tier = path && (this.#state?.mythicTech?.mythicTier ?? 0) < 1 ? 1 : undefined;
+        this.dispatchAction({
+          type: "mythicConfigure",
+          path,
+          ...(tier === undefined ? {} : { tier }),
+        });
+      }, { signal });
+    }
+
+    const techDeviceSelect = this.element?.querySelector?.('[data-role="tech-device-select"]');
+    if (techDeviceSelect && typeof techDeviceSelect.addEventListener === "function") {
+      techDeviceSelect.addEventListener("change", (ev) => {
+        const deviceId = String(ev?.target?.value ?? "");
+        if (deviceId) {
+          this.dispatchAction({ type: "techUseCharge", deviceId, selectOnly: true });
+        }
       }, { signal });
     }
 
