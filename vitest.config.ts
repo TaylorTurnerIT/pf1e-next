@@ -20,6 +20,8 @@ export default defineConfig({
     ],
     globals: false,
     passWithNoTests: false,
+    testTimeout: process.env.CI ? 30_000 : 10_000,
+    hookTimeout: process.env.CI ? 60_000 : 15_000,
     reporters: ["default"],
   },
 });
