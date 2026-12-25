@@ -78,7 +78,10 @@ export type IncapacitatingCondition =
   | "petrified"
   | "cowering"
   | "dazed"
-  | "nauseated";
+  | "nauseated"
+  | "blinded"
+  | "blind"
+  | "pinned";
 
 const NON_THREATENING_CONDITIONS: ReadonlySet<string> = new Set<string>([
   "dead",
@@ -92,6 +95,9 @@ const NON_THREATENING_CONDITIONS: ReadonlySet<string> = new Set<string>([
   "nauseated",
   "dying",
   "asleep",
+  "blinded",
+  "blind",
+  "pinned",
 ]);
 
 /**
@@ -732,9 +738,11 @@ export function computeReachRing(
       maxReachFt = Math.max(0, effectiveNatural + lungeBonus);
     }
 
-    if (token.minReachFt !== undefined) {
+    if (hasAdjacentBypass) {
+      deadZoneMaxFt = 0;
+    } else if (token.minReachFt !== undefined) {
       deadZoneMaxFt = Math.max(0, Math.min(token.minReachFt, maxReachFt));
-    } else if (isReachWeapon && maxReachFt > 0 && !hasAdjacentBypass) {
+    } else if (isReachWeapon && maxReachFt > 0) {
       // CRB p. 142: Medium reach weapon has 5-ft dead zone; Large Tall reach weapon has 10-ft dead zone.
       deadZoneMaxFt = baseNaturalReachFt;
     } else {
@@ -1221,7 +1229,12 @@ export function evaluateFlanking(
 
     // Ally threatens off-turn (Lunge does not apply to ally's off-turn threat).
     const allyRing = computeReachRing(ally, { offTurnOnly: true, gridSizePx });
-    if (ally.rangedOnly && !allyRing.snapShotApplied && allyRing.adjacentThreatBypassSources.length === 0) {
+    if (
+      ally.rangedOnly
+      && !allyRing.snapShotApplied
+      && allyRing.adjacentThreatBypassSources.length === 0
+      && ally.threatensAdjacent !== true
+    ) {
       rejectedAllies.push({ allyId: ally.id, reason: "ranged-only" });
       continue;
     }
@@ -2614,7 +2627,10 @@ export function previewMovementAoOs(
       totalEnemiesAvoidedCount += 1;
       const extraOpponentPenalty = Math.max(0, (totalEnemiesAvoidedCount - 1) * 2);
       const fullSpeedPenalty = options.acrobaticsFullSpeed ? 10 : 0;
-      const throughEnemySpace = entersEnemySpace || leavesEnemySpace;
+      const pathEntersEnemySpace = expandedPath.some((sq, idx) =>
+        idx >= stepIndex && footprintsOverlap(getTokenFootprint({ ...mover, x: sq.x, y: sq.y }), enemyFootprint),
+      );
+      const throughEnemySpace = entersEnemySpace || leavesEnemySpace || pathEntersEnemySpace;
       const baseCmd = enemy.cmd ?? 10;
       const spaceModifier = throughEnemySpace ? 5 : 0;
       const acrobaticsDc = baseCmd + spaceModifier + extraOpponentPenalty + fullSpeedPenalty;
