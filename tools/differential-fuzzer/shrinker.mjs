@@ -65,6 +65,7 @@ export function measureCaseComplexity(record) {
     "initialItems",
     "initialBuffs",
     "steps",
+    "activeConditions",
   ];
   for (const key of listFields) {
     if (Array.isArray(inp[key])) score += inp[key].length;
@@ -373,6 +374,19 @@ function getShrinkableSlots(record, options = {}) {
           });
         }
       }
+      break;
+    case "concentration_psychic":
+      if (allowBroad) {
+        pushArraySlot("activeConditions");
+      }
+      break;
+    case "crit_and_immune":
+      if (allowBroad) {
+        pushArraySlot("weaponMaterials");
+      }
+      break;
+    case "polymorph_size_ladder":
+    case "kineticist_burn_overflow":
       break;
   // No default
   }

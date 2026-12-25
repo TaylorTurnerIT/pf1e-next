@@ -1591,6 +1591,7 @@ def scan_yaml_pack(pack_dir: Path, namespace: str, pack_id: str) -> List[Dict[st
             continue
         doc_type = extract_top_scalar(txt, "type")
         sub_type = extract_yaml_scalar(txt, "subType")
+        trait_type = extract_yaml_scalar(txt, "traitType")
         summary, desc_plain = extract_description_plain(txt)
         changes = extract_changes_list(txt)
         change_flags = extract_change_flags(txt)
@@ -1712,6 +1713,7 @@ def scan_yaml_pack(pack_dir: Path, namespace: str, pack_id: str) -> List[Dict[st
             "slug": slugify(name),
             "type": doc_type,
             "subType": sub_type,
+            "traitType": trait_type,
             "tags": tags,
             "summary": summary,
             "desc": desc_plain,
@@ -5214,12 +5216,39 @@ def compile_traits_pack(
     content_traits: List[Dict[str, Any]],
     content_racial_traits: List[Dict[str, Any]],
 ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
-    ir_traits_by_norm: Dict[str, Dict[str, Any]] = {}
+    ir_traits_by_norm: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
     for line in (ir_dir / "traits.jsonl").read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         rec = json.loads(line)
-        ir_traits_by_norm[norm_name(rec["name"])] = rec
+        ir_traits_by_norm[norm_name(rec["name"])].append(rec)
+
+    def match_ir_trait(doc: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        candidates = ir_traits_by_norm.get(doc["normName"], [])
+        if not candidates:
+            return None
+        if len(candidates) == 1:
+            return candidates[0]
+        doc_cat = str(doc.get("traitType") or "").strip().lower()
+        doc_nm = str(doc.get("name") or "").strip().lower()
+        if doc_cat:
+            exact_both = [
+                c for c in candidates
+                if str(c.get("trait_category") or "").strip().lower() == doc_cat
+                and str(c.get("name") or "").strip().lower() == doc_nm
+            ]
+            if exact_both:
+                return exact_both[0]
+            by_cat = [
+                c for c in candidates
+                if str(c.get("trait_category") or "").strip().lower() == doc_cat
+            ]
+            if by_cat:
+                return by_cat[0]
+        by_name = [c for c in candidates if str(c.get("name") or "").strip().lower() == doc_nm]
+        if by_name:
+            return by_name[0]
+        return candidates[0]
 
     ir_racial_by_norm: Dict[str, Dict[str, Any]] = {}
     for line in (ir_dir / "alternate_racial_traits.jsonl").read_text(encoding="utf-8").splitlines():
@@ -5269,12 +5298,13 @@ def compile_traits_pack(
         ],
     }
 
-    seen_trait_norms: Set[str] = set()
+    seen_ir_trait_ids: Set[str] = set()
     for doc in content_traits:
         nm = doc["name"]
         nn = doc["normName"]
-        seen_trait_norms.add(nn)
-        ir_t = ir_traits_by_norm.get(nn)
+        ir_t = match_ir_trait(doc)
+        if ir_t and ir_t.get("id"):
+            seen_ir_trait_ids.add(str(ir_t["id"]))
         tid = (ir_t or {}).get("id") or f"trait:{doc['slug']}"
         rules: List[Dict[str, Any]] = []
         seen_sig: Set[str] = set()
@@ -5323,40 +5353,41 @@ def compile_traits_pack(
             "traitId": tid,
             "name": nm,
             "uuid": doc["uuid"],
-            "category": (ir_t or {}).get("trait_category") or doc.get("subType") or "general",
+            "category": (ir_t or {}).get("trait_category") or doc.get("traitType") or doc.get("subType") or "general",
             "rules": rules,
         })
 
     # Also include ALL remaining structured IR traits not matched by pf-traits YAML name
-    for nn, ir_t in sorted(ir_traits_by_norm.items()):
-        if nn in seen_trait_norms:
-            continue
-        tid = ir_t["id"]
-        nm = ir_t["name"]
-        rules = []
-        if nn in curated_traits:
-            rules.extend(curated_traits[nn])
-        if ir_t.get("bonuses"):
-            rules.extend(compile_ir_bonuses(ir_t["bonuses"], nm, tid))
-        if not rules and ir_t.get("mechanics"):
-            rules.extend(
-                compile_prose_rules(
-                    name=nm,
-                    source_tag=tid,
-                    desc=str(ir_t["mechanics"]),
-                    is_trait=True,
-                    default_bonus_type="trait",
+    for nn, ir_list in sorted(ir_traits_by_norm.items()):
+        for ir_t in ir_list:
+            tid = ir_t["id"]
+            if tid in seen_ir_trait_ids:
+                continue
+            nm = ir_t["name"]
+            rules = []
+            if nn in curated_traits:
+                rules.extend(curated_traits[nn])
+            if ir_t.get("bonuses"):
+                rules.extend(compile_ir_bonuses(ir_t["bonuses"], nm, tid))
+            if not rules and ir_t.get("mechanics"):
+                rules.extend(
+                    compile_prose_rules(
+                        name=nm,
+                        source_tag=tid,
+                        desc=str(ir_t["mechanics"]),
+                        is_trait=True,
+                        default_bonus_type="trait",
+                    )
                 )
-            )
-        valid_rules = [r for r in rules if not validate_rule_element_py(r)]
-        for r in valid_rules:
-            rule_counts[r["key"]] += 1
-        compiled_traits.append({
-            "traitId": tid,
-            "name": nm,
-            "category": ir_t.get("trait_category") or "general",
-            "rules": valid_rules,
-        })
+            valid_rules = [r for r in rules if not validate_rule_element_py(r)]
+            for r in valid_rules:
+                rule_counts[r["key"]] += 1
+            compiled_traits.append({
+                "traitId": tid,
+                "name": nm,
+                "category": ir_t.get("trait_category") or "general",
+                "rules": valid_rules,
+            })
 
     # Alternate Racial Traits (emit ALL content + IR ARTs, keeping rules: [] when prose-only)
     seen_racial_norms: Set[str] = set()

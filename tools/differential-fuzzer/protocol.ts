@@ -37,6 +37,26 @@ export const ORACLE_FAMILIES = [
 
 export type OracleFamily = (typeof ORACLE_FAMILIES)[number];
 
+/**
+ * Wave-18 opt-in extended RAW oracle families (kept separate from `ORACLE_FAMILIES`
+ * so default 4-family streaming and Track B parity constants stay 100% backward-compatible).
+ */
+export const EXTENDED_ORACLE_FAMILIES = [
+  "concentration_psychic",
+  "crit_and_immune",
+  "polymorph_size_ladder",
+  "kineticist_burn_overflow",
+] as const;
+
+export type ExtendedOracleFamily = (typeof EXTENDED_ORACLE_FAMILIES)[number];
+
+export const SUPPORTED_ORACLE_FAMILIES = [
+  ...ORACLE_FAMILIES,
+  ...EXTENDED_ORACLE_FAMILIES,
+] as const;
+
+export type SupportedOracleFamily = (typeof SUPPORTED_ORACLE_FAMILIES)[number];
+
 export type RulesetId = "paizo_1pp" | "eitr_2021";
 
 export type AbilityKey = "str" | "dex" | "con" | "int" | "wis" | "cha";
@@ -60,7 +80,7 @@ export interface OracleRecordBase {
   readonly schemaVersion: typeof ORACLE_SCHEMA_VERSION;
   readonly seed: number;
   readonly caseId: string;
-  readonly family: OracleFamily;
+  readonly family: SupportedOracleFamily;
   readonly subfamily: string;
   readonly profiles: readonly CapabilityProfile[];
   readonly original_book_verified: false;
@@ -348,6 +368,7 @@ export interface CombatMissMirrorInput {
   readonly attackerTrueSeeing: boolean;
   readonly attackerBlindsight: boolean;
   readonly targetHidden: boolean;
+  readonly targetInvisible?: boolean;
   readonly attackerSeeInvisibility: boolean;
 }
 
@@ -597,11 +618,216 @@ export interface StatefulMutationOracleRecord extends OracleRecordBase {
   readonly expected: StatefulMutationExpected;
 }
 
+/* -------------------------------------------------------------------------- */
+/*  Wave-18 Extended Family 5: concentration_psychic                          */
+/* -------------------------------------------------------------------------- */
+
+export type ConcentrationTriggerWire =
+  | "cast_defensively"
+  | "injury"
+  | "continuous_damage"
+  | "grappled"
+  | "violent_motion"
+  | "distracting_spell";
+
+export interface ConcentrationPsychicInput {
+  readonly tradition: "psychic" | "arcane";
+  readonly trigger: ConcentrationTriggerWire;
+  readonly spellLevel: number;
+  readonly casterLevel: number;
+  readonly castingStatMod: number;
+  readonly extraConcentrationBonus: number;
+  readonly damageTaken: number;
+  readonly grapplerCmb: number;
+  readonly distractingSpellSaveDc: number;
+  readonly hasThoughtComponent: boolean;
+  readonly hasEmotionComponent: boolean;
+  readonly centered: boolean;
+  readonly hasLogicalSpell: boolean;
+  readonly hasIntuitiveSpell: boolean;
+  readonly hasEmotionImmunity: boolean;
+  readonly inSilence: boolean;
+  readonly armorAsfPct: number;
+  readonly activeConditions: readonly string[];
+  readonly d20Roll: number;
+}
+
+export interface ConcentrationPsychicExpected {
+  readonly canCast: boolean;
+  readonly blockedReason: string | null;
+  readonly ignoresAsf: boolean;
+  readonly ignoresSilence: boolean;
+  readonly effectiveAsfPct: number;
+  readonly baseConcentrationDc: number;
+  readonly thoughtDcPenalty: number;
+  readonly concentrationCheckNeeded: boolean;
+  readonly concentrationDc: number;
+  readonly concentrationBonus: number;
+  readonly concentrationPassed: boolean;
+  readonly concentrationPassProb: number;
+  readonly overallCastSuccessProb: number;
+  readonly original_book_verified: false;
+}
+
+export interface ConcentrationPsychicOracleRecord extends OracleRecordBase {
+  readonly family: "concentration_psychic";
+  readonly input: ConcentrationPsychicInput;
+  readonly expected: ConcentrationPsychicExpected;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Wave-18 Extended Family 6: crit_and_immune                                */
+/* -------------------------------------------------------------------------- */
+
+export interface CritAndImmuneInput {
+  readonly targetKind:
+    | "humanoid"
+    | "elemental"
+    | "ooze"
+    | "swarm"
+    | "incorporeal_no_gt"
+    | "incorporeal_gt";
+  readonly targetType: "humanoid" | "elemental" | "ooze";
+  readonly targetIsSwarm: boolean;
+  readonly targetIsIncorporeal: boolean;
+  readonly weaponMaterials: readonly string[];
+  readonly attackBonus: number;
+  readonly targetAc: number;
+  readonly critRangeMin: number;
+  readonly critMult: number;
+  readonly hasCriticalFocus: boolean;
+  readonly confirmMiscBonus: number;
+  readonly attackD20: number;
+  readonly confirmD20: number;
+  readonly weaponDiceRoll: number;
+  readonly staticBonus: number;
+  readonly bonusDiceDamage: number;
+  readonly precisionDamage: number;
+  readonly vitalStrikeMult: number;
+}
+
+export interface CritAndImmuneExpected {
+  readonly hits: boolean;
+  readonly isNat1AutoMiss: boolean;
+  readonly isNat20AutoHit: boolean;
+  readonly threatensCrit: boolean;
+  readonly targetCritImmune: boolean;
+  readonly confirmBonus: number;
+  readonly confirmedCrit: boolean;
+  readonly vitalStrikeExtraDamage: number;
+  readonly nonPrecisionDamage: number;
+  readonly precisionDamage: number;
+  readonly totalDamage: number;
+  readonly original_book_verified: false;
+}
+
+export interface CritAndImmuneOracleRecord extends OracleRecordBase {
+  readonly family: "crit_and_immune";
+  readonly input: CritAndImmuneInput;
+  readonly expected: CritAndImmuneExpected;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Wave-18 Extended Family 7: polymorph_size_ladder                          */
+/* -------------------------------------------------------------------------- */
+
+export interface PolymorphSizeLadderInput {
+  readonly baseDie: string;
+  readonly baseSize: string;
+  readonly formId: string;
+  readonly polymorphActive: boolean;
+  readonly formTargetSize: string;
+  readonly formNaturalArmor: number;
+  readonly enlargePersonActive: boolean;
+  readonly strongJawActive: boolean;
+  readonly leadBladesActive: boolean;
+  readonly racialNaturalArmor: number;
+  readonly amuletNaturalArmorEnhancement: number;
+  readonly armorBonus: number;
+  readonly shieldBonus: number;
+  readonly ringDeflection: number;
+}
+
+export interface PolymorphSizeLadderExpected {
+  readonly enlargePersonSuppressedByPolymorph: boolean;
+  readonly actualSizeSteps: number;
+  readonly effectiveSizeSteps: number;
+  readonly totalSizeSteps: number;
+  readonly effectiveSize: string;
+  readonly scaledDieFromBase: string;
+  readonly strongJawOnlyDie: string;
+  readonly prePolymorphAdjustment: Readonly<{ str: number; dex: number; con: number }>;
+  readonly isCaveDruidOozeZeroNa: boolean;
+  readonly baseNaturalArmorNonStacking: number;
+  readonly activeNaturalArmor: number;
+  readonly activeArmorBonus: number;
+  readonly activeShieldBonus: number;
+  readonly effectiveAc: number;
+  readonly touchAc: number;
+  readonly original_book_verified: false;
+}
+
+export interface PolymorphSizeLadderOracleRecord extends OracleRecordBase {
+  readonly family: "polymorph_size_ladder";
+  readonly input: PolymorphSizeLadderInput;
+  readonly expected: PolymorphSizeLadderExpected;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Wave-18 Extended Family 8: kineticist_burn_overflow                       */
+/* -------------------------------------------------------------------------- */
+
+export interface KineticistBurnOverflowInput {
+  readonly kineticistLevel: number;
+  readonly characterLevel: number;
+  readonly conMod: number;
+  readonly dexMod: number;
+  readonly currentBurn: number;
+  readonly isComposite: boolean;
+  readonly blastKind: "physical" | "energy";
+  readonly rawInfusionBurn: number;
+  readonly rawMetakinesisBurn: number;
+  readonly gatherMode: "none" | "move" | "full_round" | "full_plus_move";
+  readonly freeHands: number;
+  readonly usedMoveActionThisTurn: boolean;
+  readonly internalBufferSpent: number;
+  readonly immuneNonlethal: boolean;
+}
+
+export interface KineticistBurnOverflowExpected {
+  readonly canUseBlast: boolean;
+  readonly blockedReason: string | null;
+  readonly maxBurnPerRound: number;
+  readonly dailyBurnCap: number;
+  readonly infusionSpecialization: number;
+  readonly internalBufferCap: number;
+  readonly gatherPowerReduction: number;
+  readonly netBurn: number;
+  readonly totalBurnAfter: number;
+  readonly unhealableNonlethalDamage: number;
+  readonly overflowAttackBonus: number;
+  readonly overflowDamageBonus: number;
+  readonly overflowStatBonusesBefore: readonly number[];
+  readonly overflowStatBonusesAfter: readonly number[];
+  readonly overflowFortificationChancePct: number;
+  readonly original_book_verified: false;
+}
+
+export interface KineticistBurnOverflowOracleRecord extends OracleRecordBase {
+  readonly family: "kineticist_burn_overflow";
+  readonly input: KineticistBurnOverflowInput;
+  readonly expected: KineticistBurnOverflowExpected;
+}
+
 export type OracleRecord =
   | LegalityOracleRecord
   | DerivedSheetOracleRecord
   | CombatSpellOracleRecord
-  | StatefulMutationOracleRecord;
+  | StatefulMutationOracleRecord
+  | ConcentrationPsychicOracleRecord
+  | CritAndImmuneOracleRecord
+  | PolymorphSizeLadderOracleRecord
+  | KineticistBurnOverflowOracleRecord;
 
 export function isLegalityRecord(record: OracleRecord): record is LegalityOracleRecord {
   return record.family === "legality";
@@ -617,4 +843,26 @@ export function isCombatSpellRecord(record: OracleRecord): record is CombatSpell
 
 export function isStatefulMutationRecord(record: OracleRecord): record is StatefulMutationOracleRecord {
   return record.family === "stateful_mutation";
+}
+
+export function isConcentrationPsychicRecord(
+  record: OracleRecord,
+): record is ConcentrationPsychicOracleRecord {
+  return record.family === "concentration_psychic";
+}
+
+export function isCritAndImmuneRecord(record: OracleRecord): record is CritAndImmuneOracleRecord {
+  return record.family === "crit_and_immune";
+}
+
+export function isPolymorphSizeLadderRecord(
+  record: OracleRecord,
+): record is PolymorphSizeLadderOracleRecord {
+  return record.family === "polymorph_size_ladder";
+}
+
+export function isKineticistBurnOverflowRecord(
+  record: OracleRecord,
+): record is KineticistBurnOverflowOracleRecord {
+  return record.family === "kineticist_burn_overflow";
 }

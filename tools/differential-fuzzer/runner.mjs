@@ -24,6 +24,7 @@ import {
 export const DEFAULT_TRACK_B_DIR = "/Users/taylor/.t3/scratch/2026-12-05-i-ve-got-two-zip-87f2a769";
 export const DEFAULT_PYTHON_BIN = path.join(DEFAULT_TRACK_B_DIR, ".venv/bin/python");
 export const DEFAULT_FAMILIES = "legality,derived_sheet,combat_spell,stateful_mutation";
+export const EXTENDED_FAMILIES = "concentration_psychic,crit_and_immune,polymorph_size_ladder,kineticist_burn_overflow";
 
 /**
  * Deterministic 32-bit FNV-1a hash for reproducible Foundry sampling.
@@ -67,6 +68,13 @@ export async function runDifferentialCampaign(options = {}) {
   const minutes = options.minutes !== undefined && options.minutes !== null ? Number(options.minutes) : null;
   const workers = Math.max(1, Math.floor(Number(options.workers ?? 4)));
   const families = String(options.families ?? DEFAULT_FAMILIES);
+  const includeExtended = Boolean(options.includeExtended);
+  const resolvedFamilies = families.split(",").map((s) => s.trim()).filter(Boolean);
+  if (includeExtended) {
+    for (const ef of EXTENDED_FAMILIES.split(",")) {
+      if (!resolvedFamilies.includes(ef)) resolvedFamilies.push(ef);
+    }
+  }
   const profiles = String(options.profiles ?? "");
   const foundrySampleRate = Math.max(0, Math.min(1, Number(options.foundrySampleRate ?? 0.15)));
   const maxShrink = Math.max(0, Math.floor(Number(options.maxShrink ?? 40)));
@@ -256,6 +264,9 @@ export async function runDifferentialCampaign(options = {}) {
       "--families",
       families,
     ];
+    if (includeExtended) {
+      args.push("--include-extended");
+    }
     if (minutes !== null && minutes > 0) {
       args.push("--minutes", String(minutes));
     }
@@ -533,7 +544,8 @@ export async function runDifferentialCampaign(options = {}) {
       requestedCount: count,
       minutes,
       workers,
-      families: families.split(",").map((s) => s.trim()).filter(Boolean),
+      families: resolvedFamilies,
+      includeExtended,
       profiles: profiles ? profiles.split(",").map((s) => s.trim()).filter(Boolean) : [],
       foundrySampleRate,
       maxShrink,

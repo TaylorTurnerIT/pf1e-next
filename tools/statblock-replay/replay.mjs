@@ -471,6 +471,24 @@ async function buildPackLookupIndexes() {
   for (const e of featPackIndex) {
     featPackByKey.set(normalizeLookupKey(e.name), e);
   }
+  const featDocCache = new Map();
+  const loadFeatDoc = async (featName) => {
+    const key = normalizeLookupKey(featName);
+    if (!featDocCache.has(key)) {
+      const entry = featPackByKey.get(key);
+      if (entry) {
+        const doc = await featPack.getDocument(entry._id);
+        const obj = doc.toObject();
+        delete obj._id;
+        featDocCache.set(key, obj);
+      }
+      else {
+        featDocCache.set(key, null);
+      }
+    }
+    const cached = featDocCache.get(key);
+    return cached ? structuredClone(cached) : null;
+  };
 
   const racePack = game.packs.get("pf1-next.races");
   const racePackIndex = await racePack.getIndex({ fields: ["name"] });
@@ -531,6 +549,7 @@ async function buildPackLookupIndexes() {
 
   return {
     loadClassDoc,
+    loadFeatDoc,
     classIndex,
     featByKey,
     featPackByKey,
@@ -731,8 +750,12 @@ async function buildActorEmbeddedItems(build, indexes, includeExpectedSaveBuffs 
   }
 
   for (const fRow of build.feats_by_level ?? []) {
-    embeddedItems.push({
-      name: String(fRow.feat),
+    const featName = String(fRow.feat);
+    const hydrated = includeExpectedSaveBuffs && indexes.loadFeatDoc
+      ? await indexes.loadFeatDoc(featName)
+      : null;
+    embeddedItems.push(hydrated ?? {
+      name: featName,
       type: "feat",
       system: { subType: "feat" },
     });

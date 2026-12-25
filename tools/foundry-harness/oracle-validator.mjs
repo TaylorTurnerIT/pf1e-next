@@ -117,6 +117,33 @@ export async function runOracleValidationOnSession(gm, oracle) {
       return cloned;
     };
 
+    const featsPack = game.packs.get("pf1-next.feats");
+    const featIndex = featsPack ? await featsPack.getIndex({ fields: ["name"] }) : [];
+    const featByLower = new Map(featIndex.map((e) => [String(e.name ?? "").toLowerCase(), e]));
+    const featDocCache = new Map();
+    const loadFeatObject = async (featName) => {
+      const key = String(featName ?? "").trim().toLowerCase();
+      if (!featDocCache.has(key)) {
+        const entry = featByLower.get(key);
+        if (entry && featsPack) {
+          const doc = await featsPack.getDocument(entry._id);
+          const baseObj = doc.toObject();
+          delete baseObj._id;
+          featDocCache.set(key, baseObj);
+        }
+        else {
+          featDocCache.set(key, null);
+        }
+      }
+      const cached = featDocCache.get(key);
+      if (cached) return foundry.utils.deepClone(cached);
+      return {
+        name: featName,
+        type: "feat",
+        system: { subType: "feat" },
+      };
+    };
+
     // ------------------------------------------------------------------
     // PART 1: Validate all 10 Z3 + Lean 4 verified builds inside live Foundry
     // ------------------------------------------------------------------
@@ -252,13 +279,9 @@ export async function runOracleValidationOnSession(gm, oracle) {
         });
       }
 
-      // Feats from build entry
+      // Feats from build entry (hydrate from real pf1-next.feats compendium when available)
       for (const fRow of build.feats_by_level ?? []) {
-        embeddedItems.push({
-          name: String(fRow.feat),
-          type: "feat",
-          system: { subType: "feat" },
-        });
+        embeddedItems.push(await loadFeatObject(String(fRow.feat)));
       }
 
       // Traits

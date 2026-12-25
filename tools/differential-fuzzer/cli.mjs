@@ -45,6 +45,7 @@ function parseArgs(argv) {
     minutes: null,
     workers: 4,
     families: DEFAULT_FAMILIES,
+    includeExtended: false,
     profiles: "",
     foundrySampleRate: 0.15,
     maxShrink: 40,
@@ -79,6 +80,9 @@ function parseArgs(argv) {
       case "--families":
         opts.families = next();
         break;
+      case "--include-extended":
+        opts.includeExtended = true;
+        break;
       case "--profiles":
         opts.profiles = next();
         break;
@@ -109,6 +113,7 @@ function parseArgs(argv) {
           "  --minutes <float>             Time-boxed campaign duration (overrides --count)",
           "  --workers <int>               Persistent Python oracle workers (default: 4)",
           "  --families <csv>              Comma-separated oracle families",
+          "  --include-extended            Append Wave-18 extended RAW oracle families",
           "  --profiles <csv>              Optional capability profile filter",
           "  --foundry-sample-rate <0..1>  Fraction sampled in real Headless Foundry (default: 0.15)",
           "  --max-shrink <int>            Max delta-debugging shrink iterations per bug (default: 40)",

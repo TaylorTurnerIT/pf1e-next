@@ -57,9 +57,10 @@ const ALIGN_MAP = {
  *
  * @param {object} build - Build specification from `proof-oracle.json`.
  * @param {(classKey: string, lvl: number) => Promise<object>} loadClassObject - Cached class loader.
+ * @param {(featName: string) => Promise<object>} [loadFeatObject] - Optional cached feat loader.
  * @returns {Promise<object[]>} Embedded Item creation objects.
  */
-async function buildOracleEmbeddedItems(build, loadClassObject) {
+async function buildOracleEmbeddedItems(build, loadClassObject, loadFeatObject = null) {
   const embeddedItems = [];
   for (const [clsKey, clsLvl] of Object.entries(build.class_levels)) {
     embeddedItems.push(await loadClassObject(clsKey, Number(clsLvl)));
@@ -186,11 +187,17 @@ async function buildOracleEmbeddedItems(build, loadClassObject) {
   }
 
   for (const fRow of build.feats_by_level ?? []) {
-    embeddedItems.push({
-      name: String(fRow.feat),
-      type: "feat",
-      system: { subType: "feat" },
-    });
+    const featName = String(fRow.feat);
+    if (loadFeatObject) {
+      embeddedItems.push(await loadFeatObject(featName));
+    }
+    else {
+      embeddedItems.push({
+        name: featName,
+        type: "feat",
+        system: { subType: "feat" },
+      });
+    }
   }
 
   for (const tr of build.traits ?? []) {
@@ -234,6 +241,54 @@ async function createClassLoader() {
     const cloned = foundry.utils.deepClone(baseObj);
     cloned.system.level = lvl;
     return cloned;
+  };
+}
+
+/**
+ * Create a cached feat loader backed by the real headless `pf1-next.feats` compendium
+ * so feats with save/stat changes (e.g. Iron Will, Great Fortitude, Lightning Reflexes)
+ * apply their authentic compiled Foundry changes.
+ *
+ * @returns {Promise<(featName: string) => Promise<object>>} Loader function.
+ */
+async function createFeatLoader() {
+  const { game, foundry } = globalThis;
+  const featsPack = game.packs.get("pf1-next.feats");
+  if (!featsPack) {
+    return async (featName) => ({
+      name: featName,
+      type: "feat",
+      system: { subType: "feat" },
+    });
+  }
+  const featIndex = await featsPack.getIndex({ fields: ["name"] });
+  const featByLower = new Map();
+  for (const entry of featIndex) {
+    featByLower.set(String(entry.name ?? "").toLowerCase(), entry);
+  }
+  const featDocCache = new Map();
+
+  return async (featName) => {
+    const key = String(featName ?? "").trim().toLowerCase();
+    if (!featDocCache.has(key)) {
+      const entry = featByLower.get(key);
+      if (entry) {
+        const doc = await featsPack.getDocument(entry._id);
+        const baseObj = doc.toObject();
+        delete baseObj._id;
+        featDocCache.set(key, baseObj);
+      }
+      else {
+        featDocCache.set(key, null);
+      }
+    }
+    const cached = featDocCache.get(key);
+    if (cached) return foundry.utils.deepClone(cached);
+    return {
+      name: featName,
+      type: "feat",
+      system: { subType: "feat" },
+    };
   };
 }
 
@@ -285,6 +340,7 @@ export async function runHeadlessOracleParity(options = {}) {
   assertEq("live_compiled_index.racesCatalogCount", indexStats.racesCatalogCount, 80, failures);
 
   const loadClassObject = await createClassLoader();
+  const loadFeatObject = await createFeatLoader();
 
   // Real Foundry class identity & CRUD lifecycle checks
   const identityFailures = [];
@@ -360,7 +416,7 @@ export async function runHeadlessOracleParity(options = {}) {
   for (const build of oracleData.builds) {
     const buildFailures = [];
     await game.settings.set(game.system?.id ?? "pf1-next", "rulesetVariant", build.foundry_ruleset);
-    const embeddedItems = await buildOracleEmbeddedItems(build, loadClassObject);
+    const embeddedItems = await buildOracleEmbeddedItems(build, loadClassObject, loadFeatObject);
     const preGear = build.expected.pre_gear_abilities;
 
     const actor = await Actor.create({
@@ -717,7 +773,7 @@ export async function runHeadlessOracleParity(options = {}) {
     const count = options.benchmarkCount ?? 200;
     const templates = [];
     for (const build of oracleData.builds) {
-      const items = await buildOracleEmbeddedItems(build, loadClassObject);
+      const items = await buildOracleEmbeddedItems(build, loadClassObject, loadFeatObject);
       // Add an active buff item so change evaluation + buff aggregation run on every actor.
       items.push({
         name: "Bench Haste",

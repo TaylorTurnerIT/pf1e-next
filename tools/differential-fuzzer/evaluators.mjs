@@ -360,21 +360,24 @@ export function evaluateLegality(record, pf1eNext) {
     ? index.getAllCompiledTraits()
     : [];
   const normTraitKey = (raw) => String(raw ?? "").trim().toLowerCase().replaceAll(/\s+/g, " ");
+  const slugTraitKey = (raw) => `trait:${String(raw ?? "").trim().toLowerCase().replaceAll(/[^a-z0-9]+/g, "_").replaceAll(/^_+|_+$/g, "")}`;
   const findCharacterTrait = (rawNameOrId) => {
     const low = String(rawNameOrId ?? "").trim().toLowerCase();
     if (!low) return null;
     const norm = normTraitKey(rawNameOrId);
+    const slugId = slugTraitKey(rawNameOrId);
     if (allCharacterTraits.length > 0) {
       return (
         allCharacterTraits.find(
           (t) => String(t.traitId ?? "").toLowerCase() === low
+            || String(t.traitId ?? "").toLowerCase() === slugId
             || (t.uuid && String(t.uuid).toLowerCase() === low),
         )
         ?? allCharacterTraits.find((t) => normTraitKey(t.name) === norm)
         ?? null
       );
     }
-    const fallback = index.getCompiledTraitEntry?.(rawNameOrId);
+    const fallback = index.getCompiledTraitEntry?.(rawNameOrId) ?? index.getCompiledTraitEntry?.(slugId);
     return fallback && "category" in fallback && !("raceSlug" in fallback) ? fallback : null;
   };
   const resolvedTraits = [];
@@ -1349,8 +1352,8 @@ export function evaluateCombatSpell(record, pf1eNext) {
         missMargin: inp.targetAc - inp.attackRollTotal,
         attackerHasTrueSeeing: inp.attackerTrueSeeing,
         attackerHasBlindsight: inp.attackerBlindsight,
-        targetInvisible: Boolean(inp.targetHidden),
-        targetHidden: Boolean(inp.targetHidden),
+        targetInvisible: Boolean(inp.targetInvisible ?? false),
+        targetHidden: Boolean(inp.targetHidden ?? false),
         attackerSeesInvisible: Boolean(inp.attackerSeeInvisibility),
         rng: combat.createSequenceRng([1]),
       });
@@ -2005,6 +2008,819 @@ export function evaluateStatefulMutation(record, pf1eNext) {
   return finalizeVerdict({ mismatches });
 }
 
+const WIRE_TRIGGER_TO_CONC_SITUATION = Object.freeze({
+  cast_defensively: "defensive",
+  injury: "injury",
+  continuous_damage: "continuous-damage",
+  grappled: "grappled",
+  violent_motion: "violent",
+  distracting_spell: "distracting-spell",
+});
+
+const WIRE_POLY_FORM_TO_CATALOG = Object.freeze({
+  beast_shape_2_large: "beast-shape-2-tiger",
+  beast_shape_3_huge: "beast-shape-3-behemoth-hippo",
+  cave_druid_ooze_carnivorous_crystal: "cave-druid-ooze-carnivorous-crystal",
+  cave_druid_ooze_gelatinous_cube: "cave-druid-ooze-gelatinous-cube",
+});
+
+/**
+ * Evaluate a Wave-18 `concentration_psychic` record against `spell-resolver.ts`
+ * (`computeConcentrationDC`, `resolveConcentrationCheck`) and `occult-subsystems-engine.ts`
+ * (`evaluatePsychicCast`).
+ *
+ * @param {object} record - Concentration/Psychic oracle record.
+ * @param {object} pf1eNext - Loaded `pf1eNext` namespace.
+ * @returns {object} Evaluation outcome.
+ */
+export function evaluateConcentrationPsychic(record, pf1eNext) {
+  const inp = record.input;
+  const exp = record.expected;
+  const combat = pf1eNext.combat;
+  const rules = pf1eNext.rules;
+  const mismatches = [];
+
+  const situation = WIRE_TRIGGER_TO_CONC_SITUATION[inp.trigger];
+  if (!situation) {
+    return finalizeVerdict({
+      gaps: [{
+        kind: "unknown_concentration_trigger",
+        detail: `No ConcentrationSituation mapping for trigger "${inp.trigger}".`,
+      }],
+    });
+  }
+
+  const baseDcRes = combat.computeConcentrationDC({
+    situation,
+    spellLevel: inp.spellLevel,
+    damageTaken: inp.damageTaken,
+    enemyCmb: inp.grapplerCmb,
+    distractingSpellDc: inp.distractingSpellSaveDc,
+    hasThoughtComponent: false,
+    centeredSelf: false,
+  });
+  if (baseDcRes.dc !== exp.baseConcentrationDc) {
+    mismatches.push({
+      field: "baseConcentrationDc",
+      expected: exp.baseConcentrationDc,
+      actual: baseDcRes.dc,
+      triggeringRuleOrItem: `conc_${inp.trigger}`,
+      detail: `Base concentration DC mismatch for ${inp.trigger} (SL=${inp.spellLevel}).`,
+    });
+  }
+
+  if (inp.tradition === "psychic") {
+    const psyRes = rules.evaluatePsychicCast({
+      spellLevel: inp.spellLevel,
+      casterLevel: inp.casterLevel,
+      castingStatMod: inp.castingStatMod,
+      centered: Boolean(inp.centered),
+      hasThoughtComponent: Boolean(inp.hasThoughtComponent),
+      hasEmotionComponent: Boolean(inp.hasEmotionComponent),
+      hasLogicalSpell: Boolean(inp.hasLogicalSpell),
+      hasIntuitiveSpell: Boolean(inp.hasIntuitiveSpell),
+      hasEmotionImmunity: Boolean(inp.hasEmotionImmunity),
+      activeConditions: inp.activeConditions ?? [],
+      castDefensively: inp.trigger === "cast_defensively",
+      grappled: inp.trigger === "grappled",
+      grapplerCmd: inp.grapplerCmb,
+      disruptionDcOverride: baseDcRes.dc,
+      extraConcentrationBonus: inp.extraConcentrationBonus,
+      inSilence: Boolean(inp.inSilence),
+      armorAsfPct: Number(inp.armorAsfPct ?? 0),
+    });
+
+    const concCheck = combat.resolveConcentrationCheck({
+      situation,
+      spellLevel: inp.spellLevel,
+      damageTaken: inp.damageTaken,
+      enemyCmb: inp.grapplerCmb,
+      distractingSpellDc: inp.distractingSpellSaveDc,
+      hasThoughtComponent: Boolean(inp.hasThoughtComponent) && !inp.hasIntuitiveSpell,
+      centeredSelf: Boolean(inp.centered),
+      casterLevel: inp.casterLevel,
+      castingAbilityMod: inp.castingStatMod,
+      bonus: inp.extraConcentrationBonus,
+      preRolled: inp.d20Roll,
+    });
+
+    const actualPassed = Boolean(psyRes.canCast && (!psyRes.concentrationCheckNeeded || concCheck.passed));
+    const actualOverallProb = psyRes.canCast
+      ? Math.round(psyRes.concentrationPassProb * (1 - psyRes.effectiveAsfPct / 100) * 1_000_000) / 1_000_000
+      : 0;
+
+    const checks = [
+      ["canCast", psyRes.canCast, exp.canCast],
+      ["ignoresAsf", psyRes.ignoresAsf, exp.ignoresAsf],
+      ["ignoresSilence", psyRes.ignoresSilence, exp.ignoresSilence],
+      ["effectiveAsfPct", psyRes.effectiveAsfPct, exp.effectiveAsfPct],
+      ["thoughtDcPenalty", psyRes.thoughtDcPenalty, exp.thoughtDcPenalty],
+      ["concentrationCheckNeeded", psyRes.concentrationCheckNeeded, exp.concentrationCheckNeeded],
+      ["concentrationDc", psyRes.concentrationDc, exp.concentrationDc],
+      ["concentrationBonus", psyRes.concentrationBonus, exp.concentrationBonus],
+      ["concentrationPassed", actualPassed, exp.concentrationPassed],
+    ];
+    for (const [field, actual, expected] of checks) {
+      if (actual !== expected) {
+        mismatches.push({
+          field,
+          expected,
+          actual,
+          triggeringRuleOrItem: `psychic_${inp.trigger}_log${Number(Boolean(inp.hasLogicalSpell))}_int${Number(Boolean(inp.hasIntuitiveSpell))}`,
+          detail: `Psychic ${field} mismatch (conds=${JSON.stringify(inp.activeConditions)}, logical=${inp.hasLogicalSpell}, intuitive=${inp.hasIntuitiveSpell}, centered=${inp.centered}).`,
+        });
+      }
+    }
+    if (psyRes.canCast && concCheck.dc !== exp.concentrationDc) {
+      mismatches.push({
+        field: "resolveConcentrationCheck.dc",
+        expected: exp.concentrationDc,
+        actual: concCheck.dc,
+        triggeringRuleOrItem: `psychic_spell_resolver_${inp.trigger}`,
+        detail: `spell-resolver resolveConcentrationCheck DC mismatch (oracle=${exp.concentrationDc}, actual=${concCheck.dc}).`,
+      });
+    }
+    if (!closeEq(psyRes.concentrationPassProb, exp.concentrationPassProb, 1e-5)) {
+      mismatches.push({
+        field: "concentrationPassProb",
+        expected: exp.concentrationPassProb,
+        actual: psyRes.concentrationPassProb,
+        triggeringRuleOrItem: `psychic_prob_${inp.trigger}`,
+        detail: "Psychic concentrationPassProb mismatch.",
+      });
+    }
+    if (!closeEq(actualOverallProb, exp.overallCastSuccessProb, 1e-5)) {
+      mismatches.push({
+        field: "overallCastSuccessProb",
+        expected: exp.overallCastSuccessProb,
+        actual: actualOverallProb,
+        triggeringRuleOrItem: `psychic_overall_prob_${inp.trigger}`,
+        detail: "Psychic overallCastSuccessProb mismatch.",
+      });
+    }
+  }
+  else {
+    // Arcane tradition: Silence blocks verbal component; ASF applies; Thought +10 never applies.
+    const canCast = !inp.inSilence;
+    const effectiveAsfPct = Math.max(0, Math.min(100, Number(inp.armorAsfPct ?? 0)));
+    const concCheck = combat.resolveConcentrationCheck({
+      situation,
+      spellLevel: inp.spellLevel,
+      damageTaken: inp.damageTaken,
+      enemyCmb: inp.grapplerCmb,
+      distractingSpellDc: inp.distractingSpellSaveDc,
+      hasThoughtComponent: false,
+      centeredSelf: false,
+      casterLevel: inp.casterLevel,
+      castingAbilityMod: inp.castingStatMod,
+      bonus: inp.extraConcentrationBonus,
+      preRolled: inp.d20Roll,
+    });
+    const concBonus = concCheck.casterLevel + concCheck.castingAbilityMod + concCheck.bonus;
+    const concNeeded = canCast;
+    const concDc = canCast ? concCheck.dc : 0;
+    const concPassed = Boolean(canCast && concCheck.passed);
+    const concPassProb = canCast
+      ? Math.round(Math.max(0, Math.min(1, (21 + concBonus - concDc) / 20)) * 1_000_000) / 1_000_000
+      : 0;
+    const overallProb = canCast
+      ? Math.round(concPassProb * (1 - effectiveAsfPct / 100) * 1_000_000) / 1_000_000
+      : 0;
+
+    const checks = [
+      ["canCast", canCast, exp.canCast],
+      ["ignoresAsf", false, exp.ignoresAsf],
+      ["ignoresSilence", false, exp.ignoresSilence],
+      ["effectiveAsfPct", effectiveAsfPct, exp.effectiveAsfPct],
+      ["thoughtDcPenalty", 0, exp.thoughtDcPenalty],
+      ["concentrationCheckNeeded", concNeeded, exp.concentrationCheckNeeded],
+      ["concentrationDc", concDc, exp.concentrationDc],
+      ["concentrationBonus", concBonus, exp.concentrationBonus],
+      ["concentrationPassed", concPassed, exp.concentrationPassed],
+    ];
+    for (const [field, actual, expected] of checks) {
+      if (actual !== expected) {
+        mismatches.push({
+          field,
+          expected,
+          actual,
+          triggeringRuleOrItem: `arcane_${inp.trigger}_sil${Number(Boolean(inp.inSilence))}`,
+          detail: `Arcane ${field} mismatch (inSilence=${inp.inSilence}, asf=${inp.armorAsfPct}).`,
+        });
+      }
+    }
+    if (!closeEq(concPassProb, exp.concentrationPassProb, 1e-5)) {
+      mismatches.push({
+        field: "concentrationPassProb",
+        expected: exp.concentrationPassProb,
+        actual: concPassProb,
+        triggeringRuleOrItem: `arcane_prob_${inp.trigger}`,
+        detail: "Arcane concentrationPassProb mismatch.",
+      });
+    }
+    if (!closeEq(overallProb, exp.overallCastSuccessProb, 1e-5)) {
+      mismatches.push({
+        field: "overallCastSuccessProb",
+        expected: exp.overallCastSuccessProb,
+        actual: overallProb,
+        triggeringRuleOrItem: `arcane_overall_prob_${inp.trigger}`,
+        detail: "Arcane overallCastSuccessProb mismatch.",
+      });
+    }
+  }
+
+  return finalizeVerdict({ mismatches });
+}
+
+/**
+ * Evaluate a Wave-18 `crit_and_immune` record against `critical-spec.ts`,
+ * `target-defense-adapter.ts`, `action-resolver.ts`, `damage-pipeline.ts`,
+ * and `resistance-dr.ts`.
+ *
+ * @param {object} record - Crit & immunity oracle record.
+ * @param {object} pf1eNext - Loaded `pf1eNext` namespace.
+ * @returns {object} Evaluation outcome.
+ */
+export function evaluateCritAndImmune(record, pf1eNext) {
+  const inp = record.input;
+  const exp = record.expected;
+  const combat = pf1eNext.combat;
+  const rules = pf1eNext.rules;
+  const engine = pf1eNext.engine;
+  const mismatches = [];
+
+  // 1. CriticalSpec confirmation bonus evaluation (Critical Focus +4 + misc)
+  const critRules = [];
+  if (inp.hasCriticalFocus) {
+    critRules.push({
+      key: "CriticalSpec",
+      id: "crit_focus",
+      selector: "weapon-attack",
+      confirmBonus: 4,
+      label: "Critical Focus",
+      sourceTag: "feat:critical_focus",
+    });
+  }
+  if (inp.confirmMiscBonus !== 0) {
+    critRules.push({
+      key: "CriticalSpec",
+      id: "crit_misc",
+      selector: "weapon-attack",
+      confirmBonus: inp.confirmMiscBonus,
+      label: "Confirm Misc",
+      sourceTag: "misc:confirm",
+    });
+  }
+  const critSpec = rules.evaluateCriticalSpec(
+    critRules,
+    inp.critRangeMin,
+    inp.critMult,
+    { options: new Set(), values: new Map() },
+    {},
+    { selectorFilter: "weapon-attack" },
+  );
+  const actualConfirmBonus = inp.attackBonus + critSpec.confirmBonus;
+  if (actualConfirmBonus !== exp.confirmBonus) {
+    mismatches.push({
+      field: "confirmBonus",
+      expected: exp.confirmBonus,
+      actual: actualConfirmBonus,
+      triggeringRuleOrItem: `critical_focus_${Boolean(inp.hasCriticalFocus)}`,
+      detail: `Confirm bonus mismatch (atk=${inp.attackBonus}, critSpec=${critSpec.confirmBonus}, oracle=${exp.confirmBonus}).`,
+    });
+  }
+
+  // 2. Target defenses extracted from real `target-defense-adapter.ts`
+  const subtypes = [];
+  if (inp.targetIsIncorporeal) subtypes.push("incorporeal");
+  if (inp.targetIsSwarm) subtypes.push("swarm");
+  const extracted = combat.extractActorDefenses({
+    system: {
+      traits: {
+        creatureTypes: [inp.targetType],
+        creatureSubtypes: subtypes,
+      },
+    },
+  });
+
+  const normalizedTraits = (inp.weaponMaterials ?? []).map(normalizeWireTrait);
+  const hasGhostTouch = normalizedTraits.includes("ghostTouch");
+  const actualCritImmune = Boolean(
+    extracted.immuneCritical
+    || inp.targetIsSwarm
+    || (extracted.incorporeal && !hasGhostTouch),
+  );
+  if (actualCritImmune !== exp.targetCritImmune) {
+    mismatches.push({
+      field: "targetCritImmune",
+      expected: exp.targetCritImmune,
+      actual: actualCritImmune,
+      triggeringRuleOrItem: `crit_immune_${inp.targetKind}`,
+      detail: `Crit immunity mismatch for ${inp.targetKind} (traits=${JSON.stringify(normalizedTraits)}).`,
+    });
+  }
+
+  // 3. Full attack/crit resolution through `combat.resolveAction` with exact recorded d20 rolls
+  const vitalStrikeExtra = inp.vitalStrikeMult > 1
+    ? inp.weaponDiceRoll * (inp.vitalStrikeMult - 1)
+    : 0;
+  const damageInstances = [
+    {
+      id: "weapon-base",
+      label: "Weapon Base",
+      damageType: "slashing",
+      category: "weapon-base",
+      fixedAmount: inp.weaponDiceRoll + inp.staticBonus,
+      multiplyOnCrit: true,
+    },
+  ];
+  if (inp.bonusDiceDamage > 0) {
+    damageInstances.push({
+      id: "bonus-dice",
+      label: "Bonus Dice",
+      damageType: "fire",
+      category: "elemental",
+      fixedAmount: inp.bonusDiceDamage,
+      multiplyOnCrit: false,
+    });
+  }
+  if (vitalStrikeExtra > 0) {
+    damageInstances.push({
+      id: "vital-strike",
+      label: "Vital Strike",
+      damageType: "slashing",
+      category: "vital-strike",
+      fixedAmount: vitalStrikeExtra,
+      multiplyOnCrit: false,
+    });
+  }
+  if (inp.precisionDamage > 0) {
+    damageInstances.push({
+      id: "precision",
+      label: "Precision",
+      damageType: "slashing",
+      category: "precision",
+      fixedAmount: inp.precisionDamage,
+      multiplyOnCrit: false,
+    });
+  }
+
+  const actionRes = combat.resolveAction({
+    actionName: "Oracle Crit Probe",
+    attackKind: "melee",
+    baseAttackBonus: inp.attackBonus,
+    critThreatMin: critSpec.effectiveThreatMin,
+    critMultiplier: critSpec.effectiveMultiplier,
+    critConfirmBonus: critSpec.confirmBonus,
+    traits: normalizedTraits,
+    isMagical: normalizedTraits.includes("magic"),
+    damageInstances,
+    attacks: [{ label: "Attack 1", iterativePenalty: 0 }],
+    recordedAttacks: [{ d20: inp.attackD20, critConfirmD20: inp.confirmD20 }],
+    target: {
+      id: "tgt",
+      name: inp.targetKind,
+      ac: inp.targetAc,
+      touchAc: inp.targetAc,
+      flatFootedAc: inp.targetAc,
+      cmd: inp.targetAc,
+      defense: {
+        immuneCritical: extracted.immuneCritical,
+        immunePrecision: extracted.immunePrecision || (extracted.incorporeal && !hasGhostTouch),
+        ...(inp.targetIsSwarm ? { swarmSize: "fine" } : {}),
+        ...(extracted.incorporeal ? { incorporeal: true } : {}),
+      },
+    },
+  });
+
+  const step = actionRes.attacks[0];
+  const actualHits = step.hitStatus === "hit" || step.hitStatus === "critical-hit";
+  const actualThreatens = Boolean(step.critConfirm?.threatened);
+  const actualConfirmed = Boolean(step.critConfirm?.confirmed);
+
+  const hitChecks = [
+    ["hits", actualHits, exp.hits],
+    ["isNat1AutoMiss", step.isNaturalOne, exp.isNat1AutoMiss],
+    ["isNat20AutoHit", step.isNaturalTwenty, exp.isNat20AutoHit],
+    ["threatensCrit", actualThreatens, exp.threatensCrit],
+    ["confirmedCrit", actualConfirmed, exp.confirmedCrit],
+  ];
+  for (const [field, actual, expected] of hitChecks) {
+    if (actual !== expected) {
+      mismatches.push({
+        field,
+        expected,
+        actual,
+        triggeringRuleOrItem: `${inp.targetKind}_d20_${inp.attackD20}_c${inp.confirmD20}`,
+        detail: `Crit/Hit ${field} mismatch (atkD20=${inp.attackD20}, confD20=${inp.confirmD20}, bonus=${inp.attackBonus}, ac=${inp.targetAc}, kind=${inp.targetKind}).`,
+      });
+    }
+  }
+
+  // 4. Verify damage breakdown (pre-DR/swarm/incorporeal halving, enforcing precision immunity + non-multiplying Vital Strike & bonus dice)
+  let actualVsExtra = 0;
+  let actualNonPrec = 0;
+  let actualPrec = 0;
+  if (actualHits) {
+    actualVsExtra = vitalStrikeExtra;
+    const dmgRes = combat.resolveDamagePipeline({
+      instances: damageInstances,
+      isCritical: actualConfirmed,
+      critMultiplier: critSpec.effectiveMultiplier,
+      traits: normalizedTraits,
+      isMagical: normalizedTraits.includes("magic"),
+      isWeaponAttack: true,
+      targetDefense: {
+        immunePrecision: extracted.immunePrecision || (extracted.incorporeal && !hasGhostTouch),
+        immuneCritical: actualCritImmune,
+      },
+    });
+    // Also cross-check precision stripping directly via `engine.resolveDamage`
+    const precCheck = engine.resolveDamage(
+      {
+        parts: dmgRes.auditLines.map((ln) => ({
+          label: ln.label,
+          amount: ln.rawAmount,
+          damageType: ln.damageType,
+          isPrecision: ln.isPrecision,
+        })),
+        traits: normalizedTraits,
+        isMagical: normalizedTraits.includes("magic"),
+        isWeaponAttack: true,
+      },
+      {
+        immunePrecision: extracted.immunePrecision || (extracted.incorporeal && !hasGhostTouch),
+      },
+    );
+    for (const ln of dmgRes.auditLines) {
+      if (ln.isPrecision) actualPrec += ln.finalAmount;
+      else actualNonPrec += ln.finalAmount;
+    }
+    if (precCheck.finalHpDamage !== actualNonPrec + actualPrec) {
+      mismatches.push({
+        field: "resistanceDrParity",
+        expected: precCheck.finalHpDamage,
+        actual: actualNonPrec + actualPrec,
+        triggeringRuleOrItem: `resistance_dr_${inp.targetKind}`,
+        detail: "DamagePipeline vs ResistanceDRResolver total mismatch.",
+      });
+    }
+  }
+
+  const dmgChecks = [
+    ["vitalStrikeExtraDamage", actualVsExtra, exp.vitalStrikeExtraDamage],
+    ["nonPrecisionDamage", actualNonPrec, exp.nonPrecisionDamage],
+    ["precisionDamage", actualPrec, exp.precisionDamage],
+    ["totalDamage", actualNonPrec + actualPrec, exp.totalDamage],
+  ];
+  for (const [field, actual, expected] of dmgChecks) {
+    if (actual !== expected) {
+      mismatches.push({
+        field,
+        expected,
+        actual,
+        triggeringRuleOrItem: `crit_dmg_${inp.targetKind}_vs${inp.vitalStrikeMult}_x${inp.critMult}`,
+        detail: `Crit/VitalStrike ${field} mismatch (confirmed=${actualConfirmed}, mult=${inp.critMult}, vs=${inp.vitalStrikeMult}, base=${inp.weaponDiceRoll}+${inp.staticBonus}, bonus=${inp.bonusDiceDamage}, prec=${inp.precisionDamage}).`,
+      });
+    }
+  }
+
+  return finalizeVerdict({ mismatches });
+}
+
+/**
+ * Evaluate a Wave-18 `polymorph_size_ladder` record against `damage-dice.ts:scaleDamageDieBySize`,
+ * `polymorph-engine.ts` (`evaluatePolymorphState`, `filterBonusEntriesForPolymorph`,
+ * `getPrePolymorphSizeAdjustment`), `BonusLedger`, and `polymorph-manager.ts` (`POLYMORPH_FORM_CATALOG`).
+ *
+ * @param {object} record - Polymorph & size ladder oracle record.
+ * @param {object} pf1eNext - Loaded `pf1eNext` namespace.
+ * @returns {object} Evaluation outcome.
+ */
+export function evaluatePolymorphSizeLadder(record, pf1eNext) {
+  const rules = pf1eNext.rules;
+  if (typeof rules.scaleDamageDieBySize !== "function") {
+    return finalizeVerdict({
+      gaps: [{
+        kind: "missing_scaleDamageDieBySize",
+        detail: "pf1eNext.rules.scaleDamageDieBySize is not exported.",
+      }],
+    });
+  }
+
+  const inp = record.input;
+  const exp = record.expected;
+  const engine = pf1eNext.engine;
+  const combat = pf1eNext.combat;
+  const mismatches = [];
+
+  const baseSizeKey = WIRE_SIZE_TO_PIPELINE[inp.baseSize] ?? "med";
+  const formTargetSizeKey = WIRE_SIZE_TO_PIPELINE[inp.formTargetSize] ?? baseSizeKey;
+  const expectedEffSizeKey = WIRE_SIZE_TO_PIPELINE[exp.effectiveSize] ?? "med";
+
+  const forms = [];
+  if (inp.polymorphActive) {
+    forms.push({
+      key: "PolymorphForm",
+      id: `poly:${inp.formId}`,
+      sourceTag: `polymorph:${inp.formId}`,
+      subschoolTag: inp.formId.startsWith("cave_druid_ooze") ? "wild-shape" : "beast-shape",
+      formName: inp.formId,
+      targetSize: formTargetSizeKey,
+      abilityBonuses: {},
+      naturalArmorBonus: inp.formNaturalArmor,
+      meldGearPolicy: "meld-all-non-constant",
+      respectsWildArmorEnchant: false,
+      suppressNonPolymorphSizeSpells: true,
+    });
+  }
+
+  const sizeEffects = [];
+  if (inp.enlargePersonActive) {
+    sizeEffects.push({
+      id: "spell:enlarge-person",
+      name: "Enlarge Person",
+      sourceTag: "spell:enlarge_person",
+      kind: "actual",
+      sizeStepDelta: 1,
+      isPolymorphSource: false,
+    });
+  }
+  if (inp.strongJawActive) {
+    sizeEffects.push({
+      id: "spell:strong-jaw",
+      name: "Strong Jaw",
+      sourceTag: "spell:strong_jaw",
+      kind: "effective",
+      sizeStepDelta: 2,
+      isPolymorphSource: false,
+    });
+  }
+  else if (inp.leadBladesActive) {
+    sizeEffects.push({
+      id: "spell:lead-blades",
+      name: "Lead Blades",
+      sourceTag: "spell:lead_blades",
+      kind: "effective",
+      sizeStepDelta: 1,
+      isPolymorphSource: false,
+    });
+  }
+
+  const gear = [];
+  const entries = [];
+  if (inp.armorBonus > 0) {
+    gear.push({
+      id: "gear:armor",
+      name: "Physical Armor",
+      slot: "armor",
+      activationMode: "constant",
+      armorBonus: inp.armorBonus,
+    });
+    entries.push({
+      id: "gear:armor",
+      target: "ac",
+      value: inp.armorBonus,
+      bonusType: "armor",
+      sourceTag: "item:gear:armor",
+      sourceLabel: "Physical Armor",
+    });
+  }
+  if (inp.shieldBonus > 0) {
+    gear.push({
+      id: "gear:shield",
+      name: "Physical Shield",
+      slot: "shield",
+      activationMode: "constant",
+      armorBonus: inp.shieldBonus,
+    });
+    entries.push({
+      id: "gear:shield",
+      target: "ac",
+      value: inp.shieldBonus,
+      bonusType: "shield",
+      sourceTag: "item:gear:shield",
+      sourceLabel: "Physical Shield",
+    });
+  }
+  if (inp.ringDeflection > 0) {
+    gear.push({
+      id: "gear:ring",
+      name: "Ring of Protection",
+      slot: "ring",
+      activationMode: "constant",
+    });
+    entries.push({
+      id: "gear:ring",
+      target: "ac",
+      value: inp.ringDeflection,
+      bonusType: "deflection",
+      sourceTag: "item:gear:ring",
+      sourceLabel: "Ring of Protection",
+    });
+  }
+  if (inp.amuletNaturalArmorEnhancement > 0) {
+    gear.push({
+      id: "gear:amulet",
+      name: "Amulet of Natural Armor",
+      slot: "neck",
+      activationMode: "constant",
+    });
+    entries.push({
+      id: "gear:amulet",
+      target: "ac",
+      value: inp.amuletNaturalArmorEnhancement,
+      bonusType: "naturalArmorEnhancement",
+      sourceTag: "item:gear:amulet",
+      sourceLabel: "Amulet of Natural Armor",
+    });
+  }
+  if (inp.racialNaturalArmor > 0) {
+    entries.push({
+      target: "ac",
+      value: inp.racialNaturalArmor,
+      bonusType: "naturalArmor",
+      sourceTag: "race:natural_armor",
+      sourceLabel: "Racial Natural Armor",
+    });
+  }
+  if (inp.formNaturalArmor > 0) {
+    entries.push({
+      target: "ac",
+      value: inp.formNaturalArmor,
+      bonusType: "naturalArmor",
+      sourceTag: `polymorph:${inp.formId}`,
+      sourceLabel: "Form Natural Armor",
+    });
+  }
+
+  const polyEval = engine.evaluatePolymorphState({
+    baseSize: baseSizeKey,
+    forms,
+    gear,
+    sizeEffects,
+  });
+  const filtered = engine.filterBonusEntriesForPolymorph(entries, polyEval);
+  const acLedger = new engine.BonusLedger(filtered.activeEntries);
+  const sizeAcMod = combat.PF1_SIZE_MODIFIERS[polyEval.effectiveSize]?.acAndAttack ?? 0;
+
+  // Check Cave Druid ooze 0 NA in real `POLYMORPH_FORM_CATALOG`
+  const catalogId = WIRE_POLY_FORM_TO_CATALOG[inp.formId];
+  const catalogEntry = catalogId ? combat.POLYMORPH_FORM_CATALOG?.[catalogId] : null;
+  const actualIsCaveOozeZeroNa = Boolean(
+    inp.formId.startsWith("cave_druid_ooze")
+    && catalogEntry
+    && catalogEntry.rule.naturalArmorBonus === 0,
+  );
+
+  const actualEnlargeSuppressed = polyEval.suppressedSizeEffectIds.has("spell:enlarge-person");
+  const actualSteps = polyEval.effectiveActualSizeSteps;
+  const effectiveSteps = polyEval.effectiveWeaponSizeSteps;
+  const totalSteps = actualSteps + effectiveSteps;
+
+  const actualScaledFromBase = rules.scaleDamageDieBySize(
+    inp.baseDie,
+    baseSizeKey,
+    totalSteps,
+    { isStrongJaw: Boolean(inp.strongJawActive) && actualSteps === 0 },
+  );
+  const actualStrongJawOnly = rules.scaleDamageDieBySize(
+    inp.baseDie,
+    inp.polymorphActive ? formTargetSizeKey : baseSizeKey,
+    inp.strongJawActive ? 2 : 0,
+    { isStrongJaw: Boolean(inp.strongJawActive) },
+  );
+
+  const preAdj = polyEval.prePolymorphAbilityAdjustment;
+  const activeAcRes = acLedger.resolve("ac");
+  const activeArmorBonus = activeAcRes.byType.armor ?? 0;
+  const activeShieldBonus = activeAcRes.byType.shield ?? 0;
+  const baseNaturalArmorNonStacking = activeAcRes.byType.naturalArmor ?? 0;
+  const activeNaturalArmor = baseNaturalArmorNonStacking + (activeAcRes.byType.naturalArmorEnhancement ?? 0);
+  const activeDeflection = activeAcRes.byType.deflection ?? 0;
+  const effectiveAc = 10 + activeAcRes.total + sizeAcMod;
+  const touchAc = 10 + activeDeflection + sizeAcMod;
+
+  const checks = [
+    ["enlargePersonSuppressedByPolymorph", actualEnlargeSuppressed, exp.enlargePersonSuppressedByPolymorph],
+    ["actualSizeSteps", actualSteps, exp.actualSizeSteps],
+    ["effectiveSizeSteps", effectiveSteps, exp.effectiveSizeSteps],
+    ["totalSizeSteps", totalSteps, exp.totalSizeSteps],
+    ["effectiveSize", polyEval.effectiveSize, expectedEffSizeKey],
+    ["scaledDieFromBase", actualScaledFromBase, exp.scaledDieFromBase],
+    ["strongJawOnlyDie", actualStrongJawOnly, exp.strongJawOnlyDie],
+    ["prePolymorphAdjustment.str", preAdj.str, exp.prePolymorphAdjustment.str],
+    ["prePolymorphAdjustment.dex", preAdj.dex, exp.prePolymorphAdjustment.dex],
+    ["prePolymorphAdjustment.con", preAdj.con, exp.prePolymorphAdjustment.con],
+    ["isCaveDruidOozeZeroNa", actualIsCaveOozeZeroNa, exp.isCaveDruidOozeZeroNa],
+    ["baseNaturalArmorNonStacking", baseNaturalArmorNonStacking, exp.baseNaturalArmorNonStacking],
+    ["activeNaturalArmor", activeNaturalArmor, exp.activeNaturalArmor],
+    ["activeArmorBonus", activeArmorBonus, exp.activeArmorBonus],
+    ["activeShieldBonus", activeShieldBonus, exp.activeShieldBonus],
+    ["effectiveAc", effectiveAc, exp.effectiveAc],
+    ["touchAc", touchAc, exp.touchAc],
+  ];
+  for (const [field, actual, expected] of checks) {
+    if (actual !== expected) {
+      mismatches.push({
+        field,
+        expected,
+        actual,
+        triggeringRuleOrItem: `${inp.formId}_${inp.baseSize}_${inp.baseDie}`,
+        detail: `Polymorph/Size ${field} mismatch (baseDie=${inp.baseDie}, baseSize=${inp.baseSize}, form=${inp.formId}, enlarge=${inp.enlargePersonActive}, strongJaw=${inp.strongJawActive}).`,
+      });
+    }
+  }
+
+  return finalizeVerdict({ mismatches });
+}
+
+/**
+ * Evaluate a Wave-18 `kineticist_burn_overflow` record against `occult-subsystems-engine.ts`
+ * (`evaluateKineticistBlast`, `kineticistElementalOverflow`, `kineticistMaxBurnPerRound`,
+ * `kineticistDailyBurnCap`, `kineticistInfusionSpecialization`, `kineticistInternalBufferCap`).
+ *
+ * @param {object} record - Kineticist burn & overflow oracle record.
+ * @param {object} pf1eNext - Loaded `pf1eNext` namespace.
+ * @returns {object} Evaluation outcome.
+ */
+export function evaluateKineticistBurnOverflow(record, pf1eNext) {
+  const inp = record.input;
+  const exp = record.expected;
+  const rules = pf1eNext.rules;
+  const mismatches = [];
+
+  // Match Python `resolve_kinetic_blast` fallback max HP estimate (`8 + 4.5*(L-1) + L*conMod + L*ovConMod`)
+  const ovBefore = rules.kineticistElementalOverflow(inp.kineticistLevel, inp.currentBurn);
+  const effCharLvl = inp.characterLevel;
+  const probeRes = rules.evaluateKineticistBlast({
+    kineticistLevel: inp.kineticistLevel,
+    characterLevel: effCharLvl,
+    conMod: inp.conMod,
+    currentHp: 1_000_000,
+    currentBurn: inp.currentBurn,
+    rawInfusionBurn: inp.rawInfusionBurn,
+    rawMetakinesisBurn: inp.rawMetakinesisBurn,
+    isComposite: inp.isComposite,
+    gatherMode: inp.gatherMode,
+    bothHandsFree: inp.freeHands >= 2,
+    usedMoveActionThisTurn: inp.usedMoveActionThisTurn,
+    internalBufferSpent: inp.internalBufferSpent,
+    immuneNonlethal: inp.immuneNonlethal,
+  });
+  const ovPrimary = probeRes.elementalOverflow.statBonuses[0] ?? 0;
+  const ovConMod = Math.floor(ovPrimary / 2);
+  const estMaxHp = Math.floor(
+    8 + 4.5 * Math.max(0, effCharLvl - 1) + effCharLvl * (inp.conMod + ovConMod),
+  );
+  const res = rules.evaluateKineticistBlast({
+    kineticistLevel: inp.kineticistLevel,
+    characterLevel: effCharLvl,
+    conMod: inp.conMod,
+    currentHp: Math.max(0, estMaxHp),
+    currentBurn: inp.currentBurn,
+    rawInfusionBurn: inp.rawInfusionBurn,
+    rawMetakinesisBurn: inp.rawMetakinesisBurn,
+    isComposite: inp.isComposite,
+    gatherMode: inp.gatherMode,
+    bothHandsFree: inp.freeHands >= 2,
+    usedMoveActionThisTurn: inp.usedMoveActionThisTurn,
+    internalBufferSpent: inp.internalBufferSpent,
+    immuneNonlethal: inp.immuneNonlethal,
+  });
+  const ovAfter = rules.kineticistElementalOverflow(inp.kineticistLevel, res.totalBurnAfter);
+
+  const checks = [
+    ["canUseBlast", res.canUseBlast, exp.canUseBlast],
+    ["maxBurnPerRound", res.maxBurnPerRound, exp.maxBurnPerRound],
+    ["dailyBurnCap", res.dailyBurnCap, exp.dailyBurnCap],
+    ["infusionSpecialization", res.infusionSpecializationReduction, exp.infusionSpecialization],
+    ["internalBufferCap", res.internalBufferCap, exp.internalBufferCap],
+    ["gatherPowerReduction", res.gatherPowerReduction, exp.gatherPowerReduction],
+    ["netBurn", res.netBurn, exp.netBurn],
+    ["totalBurnAfter", res.totalBurnAfter, exp.totalBurnAfter],
+    ["unhealableNonlethalDamage", res.nonlethalDamage, exp.unhealableNonlethalDamage],
+    ["overflowAttackBonus", res.elementalOverflow.attackBonus, exp.overflowAttackBonus],
+    ["overflowDamageBonus", res.elementalOverflow.damageBonus, exp.overflowDamageBonus],
+    ["overflowFortificationChancePct", res.overflowFortificationChancePct, exp.overflowFortificationChancePct],
+    ["overflowStatBonusesBefore", JSON.stringify(ovBefore.statBonuses), JSON.stringify(exp.overflowStatBonusesBefore)],
+    ["overflowStatBonusesAfter", JSON.stringify(ovAfter.statBonuses), JSON.stringify(exp.overflowStatBonusesAfter)],
+  ];
+  for (const [field, actual, expected] of checks) {
+    if (actual !== expected) {
+      mismatches.push({
+        field,
+        expected,
+        actual,
+        triggeringRuleOrItem: `kineticist_l${inp.kineticistLevel}_buf${inp.internalBufferSpent}_imm${Number(Boolean(inp.immuneNonlethal))}`,
+        detail: `Kineticist ${field} mismatch (lvl=${inp.kineticistLevel}, charLvl=${effCharLvl}, con=${inp.conMod}, burn=${inp.currentBurn}, gather=${inp.gatherMode}, buf=${inp.internalBufferSpent}, immNl=${inp.immuneNonlethal}, blocked=${res.blockedReason}, oracleBlocked=${exp.blockedReason}).`,
+      });
+    }
+  }
+
+  return finalizeVerdict({ mismatches });
+}
+
 /**
  * Tier 1 entry point: evaluate any oracle NDJSON record against real `pf1e-next` engines.
  *
@@ -2022,6 +2838,14 @@ export function evaluateCasePureTs(record, pf1eNext) {
       return evaluateCombatSpell(record, pf1eNext);
     case "stateful_mutation":
       return evaluateStatefulMutation(record, pf1eNext);
+    case "concentration_psychic":
+      return evaluateConcentrationPsychic(record, pf1eNext);
+    case "crit_and_immune":
+      return evaluateCritAndImmune(record, pf1eNext);
+    case "polymorph_size_ladder":
+      return evaluatePolymorphSizeLadder(record, pf1eNext);
+    case "kineticist_burn_overflow":
+      return evaluateKineticistBurnOverflow(record, pf1eNext);
     default:
       return finalizeVerdict({
         gaps: [{

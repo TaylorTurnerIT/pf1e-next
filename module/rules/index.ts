@@ -71,6 +71,7 @@ import {
   PF1_DAMAGE_DIE_LADDER,
   evaluateDamageDice,
   isDamageDiceRule,
+  scaleDamageDieBySize,
   stepDamageDie,
   validateDamageDice,
 } from "./elements/damage-dice";
@@ -287,6 +288,7 @@ export {
   PF1_DAMAGE_DIE_LADDER,
   validateDamageDice,
   isDamageDiceRule,
+  scaleDamageDieBySize,
   stepDamageDie,
   evaluateDamageDice,
   // 8. CriticalSpec
