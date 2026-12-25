@@ -10,8 +10,10 @@
 
 import { spawn } from "node:child_process";
 import fs from "node:fs";
+import { registerHooks } from "node:module";
 import path from "node:path";
 import readline from "node:readline";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { evaluateCasePureTs } from "./evaluators.mjs";
 import { createFoundryEvaluator } from "./foundry-evaluator.mjs";
 import {
@@ -25,6 +27,75 @@ export const DEFAULT_TRACK_B_DIR = "/Users/taylor/.t3/scratch/2026-12-05-i-ve-go
 export const DEFAULT_PYTHON_BIN = path.join(DEFAULT_TRACK_B_DIR, ".venv/bin/python");
 export const DEFAULT_FAMILIES = "legality,derived_sheet,combat_spell,stateful_mutation";
 export const EXTENDED_FAMILIES = "concentration_psychic,crit_and_immune,polymorph_size_ladder,kineticist_burn_overflow";
+export const OVERLAP_FAMILIES = [
+  "overlap_stacking_stat_replace",
+  "overlap_polymorph_size_martial",
+  "overlap_lockout_action_economy",
+  "overlap_full_attack_precision_dr",
+  "overlap_hp_regen_burn_death",
+  "overlap_conditions_auras_illusions",
+  "overlap_multiclass_companions",
+  "overlap_all54_class_signatures",
+].join(",");
+
+let _tsOverlapHookRegistered = false;
+let _overlapExtraModulesPromise = null;
+
+/**
+ * Load pure-TS combat-next modules that are not re-exported by `module/combat-next/index.ts`
+ * (`hp-adjustment.ts`, `hp-state-machine.ts`, `class-actions-engine.ts`) inside plain Node 24
+ * so Wave C overlap evaluators always execute the real `pf1e-next` TypeScript engines.
+ *
+ * @returns {Promise<{ hpAdjustment: object, hpStateMachine: object, classActions: object }>} Loaded namespaces.
+ */
+async function loadOverlapCombatNextModules() {
+  if (_overlapExtraModulesPromise) return _overlapExtraModulesPromise;
+  _overlapExtraModulesPromise = (async () => {
+    if (!_tsOverlapHookRegistered) {
+      const tsMod = await import("typescript");
+      const ts = tsMod.default ?? tsMod;
+      registerHooks({
+        resolve(specifier, context, nextResolve) {
+          if (
+            (specifier.startsWith("./") || specifier.startsWith("../"))
+            && context.parentURL?.startsWith("file://")
+            && !/\.[a-z]+$/i.test(specifier)
+          ) {
+            const baseDir = path.dirname(fileURLToPath(context.parentURL));
+            const tsCandidate = path.resolve(baseDir, `${specifier}.ts`);
+            if (fs.existsSync(tsCandidate)) {
+              return { url: pathToFileURL(tsCandidate).href, shortCircuit: true };
+            }
+            const idxCandidate = path.resolve(baseDir, specifier, "index.ts");
+            if (fs.existsSync(idxCandidate)) {
+              return { url: pathToFileURL(idxCandidate).href, shortCircuit: true };
+            }
+          }
+          return nextResolve(specifier, context);
+        },
+        load(url, context, nextLoad) {
+          if (url.startsWith("file://") && url.endsWith(".ts")) {
+            const source = fs.readFileSync(fileURLToPath(url), "utf8");
+            const out = ts.transpileModule(source, {
+              compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+            });
+            return { format: "module", source: out.outputText, shortCircuit: true };
+          }
+          return nextLoad(url, context);
+        },
+      });
+      _tsOverlapHookRegistered = true;
+    }
+    const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+    const [hpAdjustment, hpStateMachine, classActions] = await Promise.all([
+      import(pathToFileURL(path.join(repoRoot, "module/combat-next/hp-adjustment.ts")).href),
+      import(pathToFileURL(path.join(repoRoot, "module/combat-next/hp-state-machine.ts")).href),
+      import(pathToFileURL(path.join(repoRoot, "module/combat-next/class-actions-engine.ts")).href),
+    ]);
+    return { hpAdjustment, hpStateMachine, classActions };
+  })();
+  return _overlapExtraModulesPromise;
+}
 
 /**
  * Deterministic 32-bit FNV-1a hash for reproducible Foundry sampling.
@@ -67,12 +138,24 @@ export async function runDifferentialCampaign(options = {}) {
   const count = Number(options.count ?? 2_000);
   const minutes = options.minutes !== undefined && options.minutes !== null ? Number(options.minutes) : null;
   const workers = Math.max(1, Math.floor(Number(options.workers ?? 4)));
-  const families = String(options.families ?? DEFAULT_FAMILIES);
   const includeExtended = Boolean(options.includeExtended);
+  const overlap = Boolean(options.overlap);
+  const hasExplicitFamilies
+    = options.families !== undefined
+      && options.families !== null
+      && String(options.families).trim() !== "";
+  const families = hasExplicitFamilies
+    ? String(options.families)
+    : (overlap && !includeExtended ? OVERLAP_FAMILIES : DEFAULT_FAMILIES);
   const resolvedFamilies = families.split(",").map((s) => s.trim()).filter(Boolean);
   if (includeExtended) {
     for (const ef of EXTENDED_FAMILIES.split(",")) {
       if (!resolvedFamilies.includes(ef)) resolvedFamilies.push(ef);
+    }
+  }
+  if (overlap) {
+    for (const ofam of OVERLAP_FAMILIES.split(",")) {
+      if (!resolvedFamilies.includes(ofam)) resolvedFamilies.push(ofam);
     }
   }
   const profiles = String(options.profiles ?? "");
@@ -98,7 +181,17 @@ export async function runDifferentialCampaign(options = {}) {
   const foundryEval = await createFoundryEvaluator({
     preloadPacks: ["classes"],
   });
-  const pf1eNext = foundryEval.pf1eNext;
+  const needsOverlapModules = overlap || resolvedFamilies.some((f) => f.startsWith("overlap_"));
+  let pf1eNext = foundryEval.pf1eNext;
+  if (needsOverlapModules) {
+    const extraMods = await loadOverlapCombatNextModules();
+    pf1eNext = {
+      ...foundryEval.pf1eNext,
+      hpAdjustment: extraMods.hpAdjustment,
+      hpStateMachine: extraMods.hpStateMachine,
+      classActions: extraMods.classActions,
+    };
+  }
 
   const stats = {
     totalCases: 0,
@@ -262,10 +355,13 @@ export async function runDifferentialCampaign(options = {}) {
       "--count",
       String(wc),
       "--families",
-      families,
+      resolvedFamilies.join(","),
     ];
     if (includeExtended) {
       args.push("--include-extended");
+    }
+    if (overlap) {
+      args.push("--overlap");
     }
     if (minutes !== null && minutes > 0) {
       args.push("--minutes", String(minutes));
@@ -546,6 +642,7 @@ export async function runDifferentialCampaign(options = {}) {
       workers,
       families: resolvedFamilies,
       includeExtended,
+      overlap,
       profiles: profiles ? profiles.split(",").map((s) => s.trim()).filter(Boolean) : [],
       foundrySampleRate,
       maxShrink,

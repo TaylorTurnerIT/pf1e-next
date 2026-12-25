@@ -1,0 +1,18 @@
+<div class="pf1n-party-shell flexcol">
+  <header class="sheet-header pf1n-party-header-slot" data-application-part="header"></header>
+
+  <nav class="sheet-navigation tabs pf1n-party-nav" data-group="primary">
+    {{#each tabs.primary}}
+    <a class="item {{cssClass}}" data-action="tab" data-group="primary" data-tab="{{id}}">
+      {{localize label}}
+    </a>
+    {{/each}}
+  </nav>
+
+  <section class="primary-body pf1n-party-body">
+    <section class="tab overview {{tabs.primary.overview.cssClass}}" data-group="primary" data-tab="overview" data-application-part="overview"></section>
+    <section class="tab inventory {{tabs.primary.inventory.cssClass}}" data-group="primary" data-tab="inventory" data-application-part="inventory"></section>
+    <section class="tab exploration {{tabs.primary.exploration.cssClass}}" data-group="primary" data-tab="exploration" data-application-part="exploration"></section>
+    <section class="tab notes {{tabs.primary.notes.cssClass}}" data-group="primary" data-tab="notes" data-application-part="notes"></section>
+  </section>
+</div>

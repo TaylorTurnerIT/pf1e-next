@@ -28,6 +28,7 @@ const templatePaths = /** @type {const} */ ([
 
   // Sidebar
   "systems/pf1-next/templates/internal/compendium-directory.hbs",
+  "systems/pf1-next/templates/sidebar/actor-directory.hbs",
 
   // PF1e-Next shared partials
   "systems/pf1-next/templates/ux-next/parts/benchpressing-matrix.hbs",

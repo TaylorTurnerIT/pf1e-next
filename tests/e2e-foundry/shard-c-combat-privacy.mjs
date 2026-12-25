@@ -367,18 +367,18 @@ export async function runShardC(port = 30103) {
           items: [fDocParity],
         });
         const parityStartHp = parityNpc.system.attributes.hp.value;
-        // 20 fire vs ER 10 + Fire Vulnerability -> (20 - 10) * 1.5 = 15 HP damage
+        // Bestiary p. 305 RAW: Vulnerability (+50%) applies BEFORE Energy Resistance: floor(20 * 1.5) = 30, minus ER 10 = 20 HP damage
         await parityNpc.applyDamage(20, {
           damageInstances: [{ amount: 20, damageType: "fire", hitGroup: 0 }],
         });
-        eq("parity.er_before_vuln_hp", parityNpc.system.attributes.hp.value, parityStartHp - 15);
+        eq("parity.vuln_before_er_hp", parityNpc.system.attributes.hp.value, parityStartHp - 20);
 
         // Half damage (ratio 0.5) on 16 mundane slashing vs DR 5/magic -> floor(16*0.5)=8, minus DR 5 = 3 HP!
         await parityNpc.applyDamage(16, {
           ratio: 0.5,
           damageInstances: [{ amount: 16, damageType: "slashing", enhancementBonus: 0, isMagical: false, hitGroup: 0 }],
         });
-        eq("parity.half_before_dr_hp", parityNpc.system.attributes.hp.value, parityStartHp - 18);
+        eq("parity.half_before_dr_hp", parityNpc.system.attributes.hp.value, parityStartHp - 23);
 
         // ------------------------------------------------------------------
         // Rule Element Condition Immunity + PF1 v14 Seconds Duration

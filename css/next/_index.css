@@ -12,7 +12,9 @@
 @import "gm-cockpit.css" layer(pf1n.surfaces);
 @import "builder.css" layer(pf1n.surfaces);
 @import "party-monitor.css" layer(pf1n.surfaces);
+@import "party-sheet.css" layer(pf1n.surfaces);
 @import "migration-workbench.css" layer(pf1n.surfaces);
 @import "resource-history.css" layer(pf1n.surfaces);
 @import "polymorph-manager.css" layer(pf1n.surfaces);
 @import "subsystems-hub.css" layer(pf1n.surfaces);
+@import "knowledge-check.css" layer(pf1n.surfaces);

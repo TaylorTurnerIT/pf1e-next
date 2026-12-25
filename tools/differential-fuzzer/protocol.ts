@@ -50,9 +50,28 @@ export const EXTENDED_ORACLE_FAMILIES = [
 
 export type ExtendedOracleFamily = (typeof EXTENDED_ORACLE_FAMILIES)[number];
 
+/**
+ * Wave C combinatorial multi-ability overlap oracle families (kept separate from
+ * `ORACLE_FAMILIES` and `EXTENDED_ORACLE_FAMILIES` so all prior 4-family and 8-family
+ * workflows remain 100% backward-compatible).
+ */
+export const OVERLAP_ORACLE_FAMILIES = [
+  "overlap_stacking_stat_replace",
+  "overlap_polymorph_size_martial",
+  "overlap_lockout_action_economy",
+  "overlap_full_attack_precision_dr",
+  "overlap_hp_regen_burn_death",
+  "overlap_conditions_auras_illusions",
+  "overlap_multiclass_companions",
+  "overlap_all54_class_signatures",
+] as const;
+
+export type OverlapOracleFamily = (typeof OVERLAP_ORACLE_FAMILIES)[number];
+
 export const SUPPORTED_ORACLE_FAMILIES = [
   ...ORACLE_FAMILIES,
   ...EXTENDED_ORACLE_FAMILIES,
+  ...OVERLAP_ORACLE_FAMILIES,
 ] as const;
 
 export type SupportedOracleFamily = (typeof SUPPORTED_ORACLE_FAMILIES)[number];
@@ -819,6 +838,350 @@ export interface KineticistBurnOverflowOracleRecord extends OracleRecordBase {
   readonly expected: KineticistBurnOverflowExpected;
 }
 
+/* -------------------------------------------------------------------------- */
+/*  Wave C Overlap Family 9: overlap_stacking_stat_replace                    */
+/* -------------------------------------------------------------------------- */
+
+export interface OverlapStackingModifierInput {
+  readonly target: "ac" | "cmd" | "attack" | "fort" | "ref" | "will";
+  readonly value: number;
+  readonly bonusType: string;
+  readonly source: string;
+  readonly abilitySource?: AbilityKey | null;
+}
+
+export interface OverlapStackingStatReplaceInput {
+  readonly baseAbilities: AbilityScoreMap;
+  readonly drain: Readonly<Partial<AbilityScoreMap>>;
+  readonly penalty: Readonly<Partial<AbilityScoreMap>>;
+  readonly paralyzed: boolean;
+  readonly baseBab: number;
+  readonly size: "Small" | "Medium" | "Large";
+  readonly armorBonus: number;
+  readonly armorMaxDex: number | null;
+  readonly shieldBonus: number;
+  readonly dexDenied: boolean;
+  readonly modifiers: readonly OverlapStackingModifierInput[];
+}
+
+export interface OverlapStackingStatReplaceExpected {
+  readonly effectiveAbilities: AbilityScoreMap;
+  readonly abilityMods: AbilityScoreMap;
+  readonly effectiveDexToAc: number;
+  readonly ac: number;
+  readonly touchAc: number;
+  readonly flatFootedAc: number;
+  readonly cmd: number;
+  readonly flatFootedCmd: number;
+  readonly original_book_verified: false;
+}
+
+export interface OverlapStackingStatReplaceOracleRecord extends OracleRecordBase {
+  readonly family: "overlap_stacking_stat_replace";
+  readonly input: OverlapStackingStatReplaceInput;
+  readonly expected: OverlapStackingStatReplaceExpected;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Wave C Overlap Family 10: overlap_polymorph_size_martial                  */
+/* -------------------------------------------------------------------------- */
+
+export interface OverlapPolymorphSizeMartialInput {
+  readonly baseSize: "Small" | "Medium" | "Large";
+  readonly targetSize: "Small" | "Medium" | "Large" | "Huge";
+  readonly spell:
+    | "beast_shape_2"
+    | "elemental_body_2"
+    | "dragon_form_1"
+    | "fey_form_2"
+    | "undead_anatomy_2";
+  readonly baseNaturalArmor: number;
+  readonly formNaturalArmor: number;
+  readonly armorBonus: number;
+  readonly armorHasWild: boolean;
+  readonly armorMaxDex: number | null;
+  readonly weaponBaseDice: string;
+  readonly weaponBaseSize: "Small" | "Medium" | "Large";
+  readonly enlargeActive: boolean;
+  readonly leadBladesActive: boolean;
+  readonly strongJawActive: boolean;
+  readonly isNaturalWeapon: boolean;
+}
+
+export interface OverlapPolymorphSizeMartialExpected {
+  readonly effectiveArmorBonus: number;
+  readonly effectiveMaxDex: number | null;
+  readonly effectiveNaturalArmor: number;
+  readonly effectiveSize: string;
+  readonly effectiveWeaponDice: string;
+  readonly sizeChangesCount: number;
+  readonly original_book_verified: false;
+}
+
+export interface OverlapPolymorphSizeMartialOracleRecord extends OracleRecordBase {
+  readonly family: "overlap_polymorph_size_martial";
+  readonly input: OverlapPolymorphSizeMartialInput;
+  readonly expected: OverlapPolymorphSizeMartialExpected;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Wave C Overlap Family 11: overlap_lockout_action_economy                  */
+/* -------------------------------------------------------------------------- */
+
+export interface OverlapLockoutActionEconomyInput {
+  readonly classLevels: Readonly<Record<string, number>>;
+  readonly bab: number;
+  readonly flurryActive: boolean;
+  readonly feralCombatTraining: boolean;
+  readonly usingNaturalWeapon: boolean;
+  readonly twfOffhandRequested: boolean;
+  readonly secondaryNaturalsRequested: boolean;
+  readonly wearingShield: boolean;
+  readonly hasteActive: boolean;
+  readonly inRage: boolean;
+  readonly inAntimagicField: boolean;
+  readonly isPolymorphed: boolean;
+  readonly hasNaturalSpell: boolean;
+  readonly spellLevel: number;
+  readonly isSpontaneous: boolean;
+  readonly metamagicAdjustments: readonly number[];
+  readonly reducerTotal: number;
+  readonly isHeighten: boolean;
+  readonly heightenTargetLevel: number | null;
+  readonly spellPerfectionActive: boolean;
+  readonly spellPerfectionFreeAdj: number;
+  readonly quickenApplied: boolean;
+  readonly swiftActionAlreadyUsed: boolean;
+}
+
+export interface OverlapLockoutActionEconomyExpected {
+  readonly flurryLegal: boolean;
+  readonly flurryUsesCount: number;
+  readonly twfAllowed: boolean;
+  readonly secondaryNaturalsAllowed: boolean;
+  readonly canCastSpell: boolean;
+  readonly effectiveSpellLevel: number;
+  readonly spellLegalUnder9thCap: boolean;
+  readonly castAction: "swift" | "standard" | "full-round" | "blocked";
+  readonly original_book_verified: false;
+}
+
+export interface OverlapLockoutActionEconomyOracleRecord extends OracleRecordBase {
+  readonly family: "overlap_lockout_action_economy";
+  readonly input: OverlapLockoutActionEconomyInput;
+  readonly expected: OverlapLockoutActionEconomyExpected;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Wave C Overlap Family 12: overlap_full_attack_precision_dr                */
+/* -------------------------------------------------------------------------- */
+
+export interface OverlapFullAttackPrecisionDrInput {
+  readonly attackBonus: number;
+  readonly bab: number;
+  readonly powerAttackActive: boolean;
+  readonly weaponTwoHanded: boolean;
+  readonly weaponOffHand: boolean;
+  readonly weaponBaseEnh: number;
+  readonly baneMatching: boolean;
+  readonly arcaneOrSacredEnhAdd: number;
+  readonly formulaIncludesEnh: boolean;
+  readonly isCharging: boolean;
+  readonly spiritedCharge: boolean;
+  readonly isVitalStrike: boolean;
+  readonly isFullAttack: boolean;
+  readonly rayCount: number;
+  readonly sneakAttackDice: number;
+  readonly targetImmuneCritical: boolean;
+  readonly targetImmunePrecision: boolean;
+  readonly targetVulnerabilityFire: boolean;
+  readonly targetFireResistance: number;
+  readonly rawFireDamage: number;
+  readonly rawWeaponDamage: number;
+  readonly weaponMaterials: readonly string[];
+  readonly targetDrValue: number;
+  readonly targetDrBypass: string;
+  readonly targetDrOperator: "or" | "and";
+  readonly targetHardness: number;
+}
+
+export interface OverlapFullAttackPrecisionDrExpected {
+  readonly effectiveEnhancement: number;
+  readonly weaponEnhBypassTier: number;
+  readonly powerAttackAttackPenalty: number;
+  readonly powerAttackDamageBonus: number;
+  readonly effectiveCritMultiplier: number;
+  readonly precisionAppliedOnHit: boolean;
+  readonly maxPrecisionRays: number;
+  readonly vitalStrikeApplied: boolean;
+  readonly fireDamageAfterVulnAndEr: number;
+  readonly weaponDamageAfterDrOrHardness: number;
+  readonly original_book_verified: false;
+}
+
+export interface OverlapFullAttackPrecisionDrOracleRecord extends OracleRecordBase {
+  readonly family: "overlap_full_attack_precision_dr";
+  readonly input: OverlapFullAttackPrecisionDrInput;
+  readonly expected: OverlapFullAttackPrecisionDrExpected;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Wave C Overlap Family 13: overlap_hp_regen_burn_death                     */
+/* -------------------------------------------------------------------------- */
+
+export interface OverlapTempHpPoolInput {
+  readonly source: string;
+  readonly amount: number;
+  readonly priority: "rage_first" | "eidolon" | "standard";
+}
+
+export interface OverlapHpRegenBurnDeathInput {
+  readonly maxHp: number;
+  readonly currentHp: number;
+  readonly conScore: number;
+  readonly nonlethal: number;
+  readonly characterLevel: number;
+  readonly burnPoints: number;
+  readonly tempPools: readonly OverlapTempHpPoolInput[];
+  readonly incomingDamage: number;
+  readonly incomingHealing: number;
+  readonly healingIsMundaneEx: boolean;
+  readonly hasBleed: boolean;
+  readonly hasHardToKill: boolean;
+  readonly hasDiehard: boolean;
+  readonly hasFerocity: boolean;
+  readonly hasOrcFerocity: boolean;
+  readonly orcFerocityUsedToday: boolean;
+}
+
+export interface OverlapHpRegenBurnDeathExpected {
+  readonly deathThreshold: number;
+  readonly tempHpAfterDamage: number;
+  readonly synthesistBanished: boolean;
+  readonly hpAfterCycle: number;
+  readonly nonlethalAfterCycle: number;
+  readonly bleedCleared: boolean;
+  readonly condition: "conscious" | "staggered" | "disabled" | "unconscious" | "dying" | "dead";
+  readonly burnFloorEnforced: boolean;
+  readonly original_book_verified: false;
+}
+
+export interface OverlapHpRegenBurnDeathOracleRecord extends OracleRecordBase {
+  readonly family: "overlap_hp_regen_burn_death";
+  readonly input: OverlapHpRegenBurnDeathInput;
+  readonly expected: OverlapHpRegenBurnDeathExpected;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Wave C Overlap Family 14: overlap_conditions_auras_illusions              */
+/* -------------------------------------------------------------------------- */
+
+export interface OverlapConditionsAurasIllusionsInput {
+  readonly targetCreatureType: "humanoid" | "undead" | "construct" | "ooze" | "plant" | "vermin";
+  readonly hasAuraOfCowardice: boolean;
+  readonly hasPsychicInception: boolean;
+  readonly existingFearStage: 0 | 1 | 2 | 3;
+  readonly dirgeOfDoomActive: boolean;
+  readonly escalatingShakenApplied: boolean;
+  readonly orderDirgeFirst: boolean;
+  readonly attackerHasTrueSeeing: boolean;
+  readonly attackerHasSeeInvisibility: boolean;
+  readonly attackerHasLifesense: boolean;
+  readonly hasLineOfEffect: boolean;
+  readonly inDeeperDarkness: boolean;
+  readonly inFogCloud: boolean;
+  readonly defenderMirrorImages: number;
+  readonly defenderBlinking: boolean;
+}
+
+export interface OverlapConditionsAurasIllusionsExpected {
+  readonly targetImmuneToFear: boolean;
+  readonly targetImmuneToMindAffecting: boolean;
+  readonly finalFearStage: 0 | 1 | 2 | 3;
+  readonly trueSeeingPiercesDarkness: boolean;
+  readonly lifesenseDetectsTarget: boolean;
+  readonly mirrorImageApplies: boolean;
+  readonly missChancePct: number;
+  readonly original_book_verified: false;
+}
+
+export interface OverlapConditionsAurasIllusionsOracleRecord extends OracleRecordBase {
+  readonly family: "overlap_conditions_auras_illusions";
+  readonly input: OverlapConditionsAurasIllusionsInput;
+  readonly expected: OverlapConditionsAurasIllusionsExpected;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Wave C Overlap Family 15: overlap_multiclass_companions                   */
+/* -------------------------------------------------------------------------- */
+
+export interface OverlapMulticlassCompanionsInput {
+  readonly classLevels: Readonly<Record<string, number>>;
+  readonly hasBoonCompanion: boolean;
+  readonly isSylvanSorcerer: boolean;
+  readonly isMasterSummoner: boolean;
+  readonly isSynthesist: boolean;
+  readonly eidolonSize: "Medium" | "Large" | "Huge";
+  readonly isUnchainedSummoner: boolean;
+  readonly eidolonBab: number;
+  readonly otherClassesBab: number;
+  readonly hasFamiliar: boolean;
+  readonly hasWizardBondedObject: boolean;
+  readonly warpriestBonusFeatLevel: number;
+  readonly isWarpriestBonusSlot: boolean;
+  readonly fighterLevelReq: number;
+  readonly prestigeName: "none" | "eldritch_knight" | "arcane_trickster" | "dragon_disciple" | "mystic_theurge";
+  readonly prestigeLevels: number;
+  readonly baseCasterLevel: number;
+}
+
+export interface OverlapMulticlassCompanionsExpected {
+  readonly animalCompanionEdl: number;
+  readonly familiarMasterLevel: number;
+  readonly familiarLegalWithBondedObject: boolean;
+  readonly eidolonLargeStrBonus: number;
+  readonly synthesistEffectiveBab: number;
+  readonly sneakAttackDice: number;
+  readonly warpriestMeetsFighterReq: boolean;
+  readonly prestigeAdvancedCl: number;
+  readonly original_book_verified: false;
+}
+
+export interface OverlapMulticlassCompanionsOracleRecord extends OracleRecordBase {
+  readonly family: "overlap_multiclass_companions";
+  readonly input: OverlapMulticlassCompanionsInput;
+  readonly expected: OverlapMulticlassCompanionsExpected;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Wave C Overlap Family 16: overlap_all54_class_signatures                  */
+/* -------------------------------------------------------------------------- */
+
+export interface OverlapAll54ClassSignaturesInput {
+  readonly classTag: string;
+  readonly level: number;
+  readonly abilityMod: number;
+  readonly weaponSize: "Small" | "Medium" | "Large";
+  readonly subtypeOption: string | null;
+  readonly targetAlreadyHexed24h: boolean;
+  readonly isOppositionSchool: boolean;
+}
+
+export interface OverlapAll54ClassSignaturesExpected {
+  readonly canonicalTag: string;
+  readonly bab: number;
+  readonly primaryMetricName: string;
+  readonly primaryMetricValue: number;
+  readonly secondaryFlag: boolean;
+  readonly original_book_verified: false;
+}
+
+export interface OverlapAll54ClassSignaturesOracleRecord extends OracleRecordBase {
+  readonly family: "overlap_all54_class_signatures";
+  readonly input: OverlapAll54ClassSignaturesInput;
+  readonly expected: OverlapAll54ClassSignaturesExpected;
+}
+
 export type OracleRecord =
   | LegalityOracleRecord
   | DerivedSheetOracleRecord
@@ -827,7 +1190,15 @@ export type OracleRecord =
   | ConcentrationPsychicOracleRecord
   | CritAndImmuneOracleRecord
   | PolymorphSizeLadderOracleRecord
-  | KineticistBurnOverflowOracleRecord;
+  | KineticistBurnOverflowOracleRecord
+  | OverlapStackingStatReplaceOracleRecord
+  | OverlapPolymorphSizeMartialOracleRecord
+  | OverlapLockoutActionEconomyOracleRecord
+  | OverlapFullAttackPrecisionDrOracleRecord
+  | OverlapHpRegenBurnDeathOracleRecord
+  | OverlapConditionsAurasIllusionsOracleRecord
+  | OverlapMulticlassCompanionsOracleRecord
+  | OverlapAll54ClassSignaturesOracleRecord;
 
 export function isLegalityRecord(record: OracleRecord): record is LegalityOracleRecord {
   return record.family === "legality";
@@ -865,4 +1236,52 @@ export function isKineticistBurnOverflowRecord(
   record: OracleRecord,
 ): record is KineticistBurnOverflowOracleRecord {
   return record.family === "kineticist_burn_overflow";
+}
+
+export function isOverlapStackingStatReplaceRecord(
+  record: OracleRecord,
+): record is OverlapStackingStatReplaceOracleRecord {
+  return record.family === "overlap_stacking_stat_replace";
+}
+
+export function isOverlapPolymorphSizeMartialRecord(
+  record: OracleRecord,
+): record is OverlapPolymorphSizeMartialOracleRecord {
+  return record.family === "overlap_polymorph_size_martial";
+}
+
+export function isOverlapLockoutActionEconomyRecord(
+  record: OracleRecord,
+): record is OverlapLockoutActionEconomyOracleRecord {
+  return record.family === "overlap_lockout_action_economy";
+}
+
+export function isOverlapFullAttackPrecisionDrRecord(
+  record: OracleRecord,
+): record is OverlapFullAttackPrecisionDrOracleRecord {
+  return record.family === "overlap_full_attack_precision_dr";
+}
+
+export function isOverlapHpRegenBurnDeathRecord(
+  record: OracleRecord,
+): record is OverlapHpRegenBurnDeathOracleRecord {
+  return record.family === "overlap_hp_regen_burn_death";
+}
+
+export function isOverlapConditionsAurasIllusionsRecord(
+  record: OracleRecord,
+): record is OverlapConditionsAurasIllusionsOracleRecord {
+  return record.family === "overlap_conditions_auras_illusions";
+}
+
+export function isOverlapMulticlassCompanionsRecord(
+  record: OracleRecord,
+): record is OverlapMulticlassCompanionsOracleRecord {
+  return record.family === "overlap_multiclass_companions";
+}
+
+export function isOverlapAll54ClassSignaturesRecord(
+  record: OracleRecord,
+): record is OverlapAll54ClassSignaturesOracleRecord {
+  return record.family === "overlap_all54_class_signatures";
 }

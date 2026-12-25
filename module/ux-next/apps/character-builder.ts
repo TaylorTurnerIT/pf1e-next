@@ -3031,6 +3031,11 @@ export interface BuilderFeedbackMessage {
   readonly reasons: readonly string[];
 }
 
+export interface PrestigeSpecialConfirmations {
+  readonly completedAssassinKill?: boolean;
+  readonly passedHellknightTest?: boolean;
+}
+
 export interface CharacterBuilderState {
   readonly id: string;
   readonly name: string;
@@ -3047,6 +3052,7 @@ export interface CharacterBuilderState {
   readonly drawbackCount?: number;
   readonly prestigeClassLevels?: Readonly<Record<string, number>>;
   readonly prestigeCastingTargets?: Readonly<Record<string, string>>;
+  readonly prestigeSpecialConfirmations?: PrestigeSpecialConfirmations;
   readonly favoredPrestigeClassId?: string | null;
   readonly prestigiousSpellcasterCount?: number;
   readonly vigilanteSpecialization?: VigilanteSpecialization;
@@ -3090,6 +3096,7 @@ export interface CreateCharacterBuilderStateInput {
   readonly drawbackCount?: number;
   readonly prestigeClassLevels?: Readonly<Record<string, number>>;
   readonly prestigeCastingTargets?: Readonly<Record<string, string>>;
+  readonly prestigeSpecialConfirmations?: PrestigeSpecialConfirmations;
   readonly favoredPrestigeClassId?: string | null;
   readonly prestigiousSpellcasterCount?: number;
   readonly vigilanteSpecialization?: VigilanteSpecialization;
@@ -6387,6 +6394,18 @@ export function createCharacterBuilderState(
         : 0,
     prestigeClassLevels: sanitizePrestigeClassLevels(input.prestigeClassLevels),
     prestigeCastingTargets: sanitizePrestigeCastingTargets(input.prestigeCastingTargets),
+    ...(input.prestigeSpecialConfirmations
+      ? {
+          prestigeSpecialConfirmations: {
+            ...(input.prestigeSpecialConfirmations.completedAssassinKill !== undefined
+              ? { completedAssassinKill: Boolean(input.prestigeSpecialConfirmations.completedAssassinKill) }
+              : {}),
+            ...(input.prestigeSpecialConfirmations.passedHellknightTest !== undefined
+              ? { passedHellknightTest: Boolean(input.prestigeSpecialConfirmations.passedHellknightTest) }
+              : {}),
+          },
+        }
+      : {}),
     favoredPrestigeClassId:
       typeof input.favoredPrestigeClassId === "string"
         ? normalizePrestigeClassId(input.favoredPrestigeClassId)
@@ -6648,6 +6667,24 @@ export function setPrestigeCastingTarget(
   return {
     ...state,
     prestigeCastingTargets: nextTargets,
+  };
+}
+
+export function setPrestigeSpecialConfirmations(
+  state: CharacterBuilderState,
+  confirmations: PrestigeSpecialConfirmations,
+): CharacterBuilderState {
+  return {
+    ...state,
+    prestigeSpecialConfirmations: {
+      ...(state.prestigeSpecialConfirmations ?? {}),
+      ...(confirmations.completedAssassinKill !== undefined
+        ? { completedAssassinKill: Boolean(confirmations.completedAssassinKill) }
+        : {}),
+      ...(confirmations.passedHellknightTest !== undefined
+        ? { passedHellknightTest: Boolean(confirmations.passedHellknightTest) }
+        : {}),
+    },
   };
 }
 
@@ -8246,16 +8283,56 @@ export function prepareCharacterBuilderContext(
       candidateFeatTokens.add("weapon_focus_bow");
     }
   }
+  const candidateKnownSpells = new Set<string>();
+  for (const spId of state.selectedSpellIds) {
+    const cleaned = spId.trim().replace(/^spell:/i, "");
+    if (cleaned) candidateKnownSpells.add(cleaned);
+    const compiledSpell = index.getCompiledSpellEffectLink?.(spId);
+    if (compiledSpell?.name) candidateKnownSpells.add(compiledSpell.name);
+  }
+  const arcaneMageHandClasses = new Set([
+    "wizard",
+    "sorcerer",
+    "bard",
+    "arcanist",
+    "magus",
+    "summoner",
+    "unchained_summoner",
+    "skald",
+  ]);
+  const hasArcaneMageHandCaster = derived.baseCastingClasses.some(
+    (cc) =>
+      cc.tradition === "arcane"
+      && cc.baseLevels > 0
+      && arcaneMageHandClasses.has(normalizeClassTag(cc.classSlug)),
+  );
+  if (hasArcaneMageHandCaster) {
+    candidateKnownSpells.add("mage_hand");
+    candidateKnownSpells.add("detect_magic");
+    candidateKnownSpells.add("read_magic");
+  }
+  const completedAssassinKill =
+    state.prestigeSpecialConfirmations?.completedAssassinKill !== undefined
+      ? Boolean(state.prestigeSpecialConfirmations.completedAssassinKill)
+      : (prestigeClassLevels.assassin ?? 0) > 0;
+  const passedHellknightTest =
+    state.prestigeSpecialConfirmations?.passedHellknightTest !== undefined
+      ? Boolean(state.prestigeSpecialConfirmations.passedHellknightTest)
+      : (prestigeClassLevels.hellknight ?? 0) > 0;
+
   const candidateSnapshot = {
     bab: derived.baseBab,
     alignment: state.alignment,
     skillRanks: state.skillRanks,
     feats: [...candidateFeatTokens],
+    knownSpells: [...candidateKnownSpells],
     sneakAttackDice: derived.baseSneakAttackDice,
     castingClasses: derived.baseCastingClasses,
     rulesetVariant: state.rulesetVariant,
     ...(state.raceId ? { race: state.raceId } : {}),
     classLevels: state.classLevels,
+    completedAssassinKill,
+    passedHellknightTest,
   };
 
   const prestigeResultsById: Record<string, PrestigeProgressionResult> = {};

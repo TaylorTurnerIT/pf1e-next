@@ -21,6 +21,21 @@ import {
 import type { SpellCastResolution } from "../combat-next/spell-resolver";
 import { extractActorDefenses } from "../combat-next/target-defense-adapter";
 import {
+  adviseLiveEncounterStrategy,
+  adviseLiveNpcAoo,
+  adviseLiveNpcTurn,
+  clearCachedBeliefBoards,
+  observeChatMessageForBeliefs,
+  type GmTacticalAdviceView,
+  type TacticalRuntimeLike,
+} from "./apps/gm-tactical-advisor";
+import {
+  getSharedGmTacticalPreviewController,
+  type GmTacticalPreviewController,
+  type GmTacticalPreviewRuntimeLike,
+} from "./canvas/gm-tactical-preview-controller";
+import type { BeliefBoardMode, TacticalCanvasPreview, TacticalOverrideMode } from "../combat-next/tactical-ai/index";
+import {
   NPC_COMPACT_TEMPLATE,
   createNpcCompactActionHandlers,
   prepareNpcCompactContext,
@@ -178,6 +193,7 @@ import {
 import {
   MOVEMENT_AOO_CARD_TEMPLATE,
   buildMovementAooCardViewModel,
+  cloneMutableMovementAooFlagPayload,
   computeMovementAcrobaticsDc,
   debitMovementAooReaction,
   dismissMovementAooCard,
@@ -1312,20 +1328,22 @@ export async function handleMovementAooCardAction(
   const gmPrivacyMode = pf1Flags?.gmPrivacyMode !== false;
 
   const persistCardUpdate = async (nextState: MovementAooCardState): Promise<void> => {
-    const flagState = sanitizeMovementCardStateForPublic(nextState, gmPrivacyMode);
+    const flagState = cloneMutableMovementAooFlagPayload(
+      sanitizeMovementCardStateForPublic(nextState, gmPrivacyMode),
+    );
     const viewer: "player" | "gm" = nextState.isAmbushWhisper ? "gm" : "player";
     const nextHtml = await renderMovementCardHtml(nextState, viewer, gmPrivacyMode, runtime);
     if (message) {
       if (message.flags?.["pf1-next"]) {
-        message.flags["pf1-next"].movementAoo = flagState;
+        message.flags["pf1-next"].movementAoo = cloneMutableMovementAooFlagPayload(flagState);
       }
       if (typeof message.update === "function") {
         await message.update({
           content: nextHtml,
-          "flags.pf1-next.movementAoo": flagState,
+          "flags.pf1-next.movementAoo": cloneMutableMovementAooFlagPayload(flagState),
         });
       } else if (typeof message.setFlag === "function") {
-        await message.setFlag("pf1-next", "movementAoo", flagState);
+        await message.setFlag("pf1-next", "movementAoo", cloneMutableMovementAooFlagPayload(flagState));
       }
     }
   };
@@ -2138,6 +2156,30 @@ function createCompactNpcSheetClass(runtime: FoundryRuntimeAdapter): unknown | n
         const hooks = (globalThis as { Hooks?: { callAll?: (h: string, ...a: unknown[]) => void } }).Hooks;
         hooks?.callAll?.("pf1NextInspectStat", actor, target);
       },
+      onSetTacticalOverride: async ({ mode }) => {
+        const s = sheet as {
+          _tacticalOverrideMode?: TacticalOverrideMode;
+          render?: (opts?: { force?: boolean }) => Promise<unknown>;
+        };
+        if (mode === "normal" || mode === "reckless" || mode === "cautious" || mode === "retreat" || mode.startsWith("focus:")) {
+          s._tacticalOverrideMode = mode as TacticalOverrideMode;
+          await s.render?.({ force: true });
+        }
+      },
+      onSetTacticalBeliefMode: async ({ mode }) => {
+        const s = sheet as {
+          _tacticalBeliefMode?: BeliefBoardMode;
+          render?: (opts?: { force?: boolean }) => Promise<unknown>;
+        };
+        if (mode === "realistic" || mode === "blind" || mode === "omniscient") {
+          s._tacticalBeliefMode = mode;
+          await s.render?.({ force: true });
+        }
+      },
+      onRefreshTacticalAdvice: async () => {
+        const s = sheet as { render?: (opts?: { force?: boolean }) => Promise<unknown> };
+        await s.render?.({ force: true });
+      },
     };
   };
 
@@ -2191,8 +2233,22 @@ function createCompactNpcSheetClass(runtime: FoundryRuntimeAdapter): unknown | n
         "use-special-ability": function (this: NPCCompactSheetPF, event: { shiftKey?: boolean }, target: { dataset?: Record<string, string | undefined> }) {
           return dispatchNpcAction(this, "use-special-ability", event, target);
         },
+        "set-npc-tactical-override": function (this: NPCCompactSheetPF, event: { shiftKey?: boolean }, target: { dataset?: Record<string, string | undefined> }) {
+          return dispatchNpcAction(this, "set-npc-tactical-override", event, target);
+        },
+        "set-npc-tactical-belief": function (this: NPCCompactSheetPF, event: { shiftKey?: boolean }, target: { dataset?: Record<string, string | undefined> }) {
+          return dispatchNpcAction(this, "set-npc-tactical-belief", event, target);
+        },
+        "refresh-npc-tactical-advice": function (this: NPCCompactSheetPF, event: { shiftKey?: boolean }, target: { dataset?: Record<string, string | undefined> }) {
+          return dispatchNpcAction(this, "refresh-npc-tactical-advice", event, target);
+        },
       },
     };
+
+    _tacticalOverrideMode: TacticalOverrideMode = "normal";
+    _tacticalBeliefMode: BeliefBoardMode = "realistic";
+    _lastTacticalAdvice: GmTacticalAdviceView | null = null;
+    _previewController: GmTacticalPreviewController | null = null;
 
     static PARTS = {
       body: {
@@ -2200,8 +2256,62 @@ function createCompactNpcSheetClass(runtime: FoundryRuntimeAdapter): unknown | n
       },
     };
 
+    #getPreviewController(): GmTacticalPreviewController {
+      if (!this._previewController) {
+        this._previewController = getSharedGmTacticalPreviewController(
+          globalThis as unknown as GmTacticalPreviewRuntimeLike,
+        );
+      }
+      return this._previewController;
+    }
+
     _onRender(): void {
       hydrateDataBarPcts(this.element);
+      const root = this.element as unknown as {
+        querySelector?: (sel: string) => { addEventListener?: (ev: string, cb: () => void) => void } | null;
+        querySelectorAll?: (sel: string) => Iterable<{
+          dataset?: Record<string, string | undefined>;
+          addEventListener?: (ev: string, cb: () => void) => void;
+        }>;
+      } | null;
+      const advice = this._lastTacticalAdvice;
+      if (!root || !advice || !advice.hasCandidates) return;
+
+      const controller = this.#getPreviewController();
+      const bindPreviewTrigger = (
+        el: { addEventListener?: (ev: string, cb: () => void) => void } | null,
+        idx: number,
+      ): void => {
+        if (!el || typeof el.addEventListener !== "function") return;
+        const cand = advice.candidates[idx];
+        if (!cand?.preview) return;
+        const show = () => {
+          controller.showPreview(cand.preview, { label: cand.actionKind.replaceAll("_", " ") });
+        };
+        const hide = () => {
+          controller.clearPreview();
+        };
+        el.addEventListener("mouseenter", show);
+        el.addEventListener("focusin", show);
+        el.addEventListener("mouseleave", hide);
+        el.addEventListener("focusout", hide);
+      };
+
+      bindPreviewTrigger(root.querySelector?.(".pf1-npc-advisor-rec") ?? null, 0);
+      for (const item of Array.from(root.querySelectorAll?.(".pf1-npc-advisor-cand[data-candidate-index]") ?? [])) {
+        const idx = Number(item.dataset?.candidateIndex ?? "0");
+        if (Number.isInteger(idx) && idx >= 0) bindPreviewTrigger(item, idx);
+      }
+      const advisorBox = root.querySelector?.(".pf1-npc-advisor");
+      advisorBox?.addEventListener?.("mouseleave", () => controller.clearPreview());
+    }
+
+    async close(options?: Record<string, unknown>): Promise<unknown> {
+      this._previewController?.clearPreview();
+      const baseProto = Object.getPrototypeOf(NPCCompactSheetPF.prototype) as {
+        close?: (opts?: Record<string, unknown>) => Promise<unknown>;
+      } | null;
+      return baseProto?.close?.call(this, options);
     }
 
     async _prepareContext(): Promise<Record<string, unknown>> {
@@ -2459,7 +2569,14 @@ function createCompactNpcSheetClass(runtime: FoundryRuntimeAdapter): unknown | n
         ...(languages.length > 0 ? { languages } : {}),
         ...(bio ? { bio } : {}),
       };
-      return prepareNpcCompactContext({ actor: adapted }) as unknown as Record<string, unknown>;
+      const liveRuntime = globalThis as unknown as TacticalRuntimeLike;
+      const tacticalAdvice = adviseLiveNpcTurn(liveRuntime, {
+        actorId: adapted.id,
+        overrideMode: this._tacticalOverrideMode,
+        beliefMode: this._tacticalBeliefMode,
+      });
+      this._lastTacticalAdvice = tacticalAdvice;
+      return prepareNpcCompactContext({ actor: adapted, tacticalAdvice }) as unknown as Record<string, unknown>;
     }
   };
 }
@@ -2644,6 +2761,7 @@ export function registerPF1NextRuntime(
       deferAfterLocks(() => {
         void captureGmAttackSnapshotOnCreate(message, runtime);
         void captureGmSpellSnapshotOnCreate(message, runtime);
+        observeChatMessageForBeliefs(message, runtime as unknown as TacticalRuntimeLike);
       });
     });
 
@@ -4007,10 +4125,17 @@ export function registerPF1NextRuntime(
         regenerationSuppressedReason: supObj?.suppressedBy ? `Suppressed (${supObj.suppressedBy})` : null,
         concentrationEffects: concentrationList,
         resolvedKinds: initialResolvedForStrip,
+        flags: activeActor.flags,
+        _pf1NextLastTurnTickUndo: (activeActor as { _pf1NextLastTurnTickUndo?: TurnStartActorInput["_pf1NextLastTurnTickUndo"] })._pf1NextLastTurnTickUndo ?? null,
+        currentRound: roundForStrip,
+        currentTurn: Number(comb?.turn ?? 0),
       };
       const ctx = buildTurnStartStripContext(stripInput, { isGM });
       if (ctx.shouldDisplay && doc?.body?.insertAdjacentHTML) {
         const promptById = new Map(ctx.prompts.map((p) => [p.id, p]));
+        const undoTickHtml = ctx.hasTurnTickUndo && ctx.turnTickUndo
+          ? `<button type="button" class="pf1-next-turn-strip__btn pf1-next-card__undo-btn" data-action="undoTurnTick" data-actor-uuid="${escapeHtml(ctx.turnTickUndo.actorUuid)}" aria-label="Undo turn tick" data-tooltip="Undo last turn tick"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>`
+          : "";
         const btns = ctx.prompts
           .map((p) => {
             const resolvedKey = p.kind === "concentration" ? `concentration:${p.effectId ?? p.id}` : p.kind;
@@ -4021,7 +4146,7 @@ export function registerPF1NextRuntime(
               ? `<button type="button" class="pf1-next-turn-strip__btn is-${escapeHtml(p.tone)}" data-prompt-id="${escapeHtml(p.id)}" data-prompt-kind="${escapeHtml(p.kind)}" data-resolved-key="${escapeHtml(resolvedKey)}">${escapeHtml(p.label)}${detailHtml}</button>`
               : `<span class="pf1-next-turn-strip__note is-${escapeHtml(p.tone)}">${escapeHtml(p.label)}${detailHtml}</span>`;
           })
-          .join("");
+          .join("") + undoTickHtml;
         doc.body.insertAdjacentHTML(
           "beforeend",
           `<aside class="pf1-next-turn-strip" data-actor-id="${escapeHtml(ctx.actorId)}" data-combat-id="${escapeHtml(combatIdForStrip ?? "")}" data-round="${escapeHtml(String(roundForStrip))}" data-turn-token="${escapeHtml(turnTokenForStrip)}"><span class="pf1-next-turn-strip__actor">${escapeHtml(ctx.actorName)}</span><div class="pf1-next-turn-strip__actions">${btns}</div><button type="button" class="pf1-next-turn-strip__dismiss" aria-label="Dismiss">&times;</button></aside>`,
@@ -4305,8 +4430,9 @@ export function registerPF1NextRuntime(
       }
     });
 
-    // Clear ephemeral Turn-Start Action Strip whenever combat ends/is deleted
+    // Clear ephemeral Turn-Start Action Strip and cached combat beliefs whenever combat ends/is deleted
     runtime.Hooks.on("deleteCombat", () => {
+      clearCachedBeliefBoards();
       const doc = (g as { document?: { querySelector?: (sel: string) => { remove?: () => void } | null } }).document;
       doc?.querySelector?.(".pf1-next-turn-strip")?.remove?.();
     });
@@ -4431,6 +4557,37 @@ export function registerPF1NextRuntime(
         }
       }
     });
+  }
+
+  const sharedPreviewController = getSharedGmTacticalPreviewController(
+    runtime as unknown as GmTacticalPreviewRuntimeLike,
+  );
+  if (typeof runtime.Hooks?.on === "function") {
+    runtime.Hooks.on("canvasTearDown", () => {
+      sharedPreviewController.teardown();
+    });
+  }
+
+  const gameRecord = runtime.game as Record<string, unknown> | undefined;
+  if (gameRecord && typeof gameRecord === "object") {
+    const existingApi = (gameRecord.pf1Next && typeof gameRecord.pf1Next === "object"
+      ? (gameRecord.pf1Next as Record<string, unknown>)
+      : {});
+    gameRecord.pf1Next = {
+      ...existingApi,
+      tacticalAi: {
+        adviseTurn: (opts?: { actorId?: string; tokenId?: string; overrideMode?: TacticalOverrideMode; beliefMode?: BeliefBoardMode }) =>
+          adviseLiveNpcTurn(runtime as unknown as TacticalRuntimeLike, opts),
+        adviseEncounterStrategy: (opts?: { beliefMode?: BeliefBoardMode }) =>
+          adviseLiveEncounterStrategy(runtime as unknown as TacticalRuntimeLike, opts),
+        adviseAoo: (reactorTokenId: string, provokerTokenId: string, beliefMode?: BeliefBoardMode) =>
+          adviseLiveNpcAoo(runtime as unknown as TacticalRuntimeLike, reactorTokenId, provokerTokenId, beliefMode),
+        previewCandidate: (preview: TacticalCanvasPreview | null, opts?: { label?: string; footprintSq?: number }) =>
+          sharedPreviewController.showPreview(preview, opts),
+        clearPreview: () => sharedPreviewController.clearPreview(),
+        clearBeliefs: () => clearCachedBeliefBoards(),
+      },
+    };
   }
 
   return {

@@ -3666,8 +3666,9 @@
   background: var(--pf1alt-buttonbg-active);
 }
 
-/* Zero-specificity base defaults so embedded components (.pf1alt-atk-*, .pf1-next-*, .pf1b-*) keep full styling authority */
-:where(.pf1alt.sheet, .pf1alt.app) :where(span, .attribute-value) {
+/* Zero-specificity base default for legacy attribute values; never target bare `span`,
+ * which breaks CSS `color` inheritance inside embedded buttons, chips, and tags. */
+:where(.pf1alt.sheet, .pf1alt.app) :where(.attribute-value) {
   color: var(--pf1alt-font-color);
 }
 
@@ -8165,6 +8166,42 @@
   font-variant-numeric: tabular-nums;
 }
 
+.pf1-next-combined-routine-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--pf1n-space-1);
+  min-width: 0;
+}
+
+.pf1-next-combined-routine-btn {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 0.125rem var(--pf1n-space-2);
+  max-width: 100%;
+  text-align: left;
+  white-space: normal;
+}
+
+.pf1-next-combined-routine-label {
+  color: inherit;
+  font-weight: 700;
+}
+
+.pf1-next-combined-routine-preview {
+  color: inherit;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.pf1-next-combined-routine-secondary {
+  max-width: 100%;
+  text-align: left;
+  white-space: normal;
+}
+
 .pf1-next-strikes-list {
   list-style: none;
   margin: 0;
@@ -8197,7 +8234,7 @@
   min-width: 0;
 }
 
-/* Consistent framed media slot on EVERY strike row (including Unarmed Strike) */
+/* Consistent framed media slot on EVERY strike row, with a fallback frame if an icon is absent */
 .pf1-next-strike-icon {
   box-sizing: border-box;
   flex: 0 0 2rem;
@@ -8295,18 +8332,18 @@
   font-weight: 700;
 }
 
-.pf1-next-chip:first-child:not(.pf1-next-chip--full),
-.pf1-next-chip:first-child:not(.pf1-next-chip--full) .pf1-next-chip-bonus {
+.pf1-next-chip:first-child:not(.pf1-next-chip--full):not(:disabled),
+.pf1-next-chip:first-child:not(.pf1-next-chip--full):not(:disabled) .pf1-next-chip-bonus {
   color: var(--pf1n-anchor-accent);
 }
 
-.pf1-next-chip:first-child:not(.pf1-next-chip--full) {
+.pf1-next-chip:first-child:not(.pf1-next-chip--full):not(:disabled) {
   background: var(--pf1n-anchor-bg);
   border-color: var(--pf1n-anchor-border);
   font-weight: 800;
 }
 
-.pf1-next-chip:first-child:not(.pf1-next-chip--full) .pf1-next-chip-suffix {
+.pf1-next-chip:first-child:not(.pf1-next-chip--full):not(:disabled) .pf1-next-chip-suffix {
   color: var(--pf1n-anchor-ink-muted);
 }
 
@@ -8324,6 +8361,10 @@
   padding-inline: var(--pf1n-space-2);
 }
 
+.pf1-next-chip--full :is(span, i) {
+  color: inherit;
+}
+
 .pf1-next-chip:disabled,
 .pf1-next-damage-btn:disabled,
 .pf1-next-grip-btn:disabled,
@@ -8334,6 +8375,10 @@
   border-style: dashed;
   color: var(--pf1n-disabled-ink);
   cursor: not-allowed;
+}
+
+.pf1-next-chip:disabled :is(span, i) {
+  color: inherit;
 }
 
 .pf1-next-damage-btn {

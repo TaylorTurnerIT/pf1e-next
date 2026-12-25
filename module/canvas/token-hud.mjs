@@ -23,6 +23,7 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
       hudQuickStrike: { handler: this._onHudQuickStrike, buttons: [0, 2] },
       hudTarget: { handler: this._onHudTarget, buttons: [0] },
       hudHeal: { handler: this._onHudHeal, buttons: [0] },
+      hudIdentify: { handler: this._onHudIdentify, buttons: [0] },
       hudOverflow: { handler: this._onHudOverflow, buttons: [0] },
     },
   };
@@ -191,6 +192,8 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
             ? computeTokenDistFt(token, primaryTarget)
             : null,
           isAlreadyTargeted: userTargets.some((t) => t.id === token.id),
+          canIdentify: true,
+          canIdentifyFriendly: isGM,
           maxVisible: 5,
         })
       : null;
@@ -266,6 +269,19 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
     if (!item) return;
     // Confirm-first: open standard item use flow, never silently spend charges/consumables
     return item.use?.({ event, token: this.document });
+  }
+
+  /** @this {TokenHUDPF} */
+  static async _onHudIdentify(_event, target) {
+    const token = this.object;
+    const sourceActorId = target?.dataset?.sourceActorId;
+    const uiApi = globalThis.pf1?.applications?.knowledgeCheckUI;
+    if (!uiApi || typeof uiApi.open !== "function") return;
+    return uiApi.open({
+      target: token,
+      mode: "identify-creature",
+      selectedActorIds: sourceActorId ? [sourceActorId] : [],
+    });
   }
 
   /** @this {TokenHUDPF} */

@@ -86,6 +86,271 @@ const TURN_STRIP_DELEGATION_SELECTORS = [
   ".pf1-next-turn-strip__dismiss",
 ];
 
+const BROAD_INLINE_COLOR_TAGS = new Set(["span", "strong", "em", "b", "small", "code", "*"]);
+
+const BROAD_CONTAINER_TOKENS = new Set([
+  ":root",
+  "html",
+  "body",
+  ".theme-dark",
+  ".theme-light",
+  ".theme-default",
+  ".pf1",
+  ".pf1alt",
+  ".pf1n-app",
+  ".sheet",
+  ".app",
+  ".actor",
+  ".npc",
+  ".character",
+  ".window-content",
+  "&",
+]);
+
+/**
+ * Split a CSS selector list by top-level commas (outside parentheses/brackets).
+ *
+ * @param {string} selectorText
+ * @returns {string[]}
+ */
+function splitTopLevelCommas(selectorText) {
+  const parts = [];
+  let depthParen = 0;
+  let depthBracket = 0;
+  let start = 0;
+  for (let i = 0; i < selectorText.length; i += 1) {
+    const ch = selectorText[i];
+    switch (ch) {
+      case "(":
+        depthParen += 1;
+        break;
+      case ")":
+        depthParen = Math.max(0, depthParen - 1);
+        break;
+      case "[":
+        depthBracket += 1;
+        break;
+      case "]":
+        depthBracket = Math.max(0, depthBracket - 1);
+        break;
+      default: if (ch === "," && depthParen === 0 && depthBracket === 0) {
+        const part = selectorText.slice(start, i).trim();
+        if (part) parts.push(part);
+        start = i + 1;
+      }
+    }
+  }
+  const tail = selectorText.slice(start).trim();
+  if (tail) parts.push(tail);
+  return parts;
+}
+
+/**
+ * Split a single selector into top-level compound segments separated by combinators.
+ *
+ * @param {string} selector
+ * @returns {string[]}
+ */
+function splitCompoundSegments(selector) {
+  const segments = [];
+  let depthParen = 0;
+  let depthBracket = 0;
+  let buf = "";
+  const flush = () => {
+    const trimmed = buf.trim();
+    if (trimmed) segments.push(trimmed);
+    buf = "";
+  };
+  for (let i = 0; i < selector.length; i += 1) {
+    const ch = selector[i];
+    switch (ch) {
+      case "(":
+        depthParen += 1;
+        buf += ch;
+
+        break;
+      case ")":
+        depthParen = Math.max(0, depthParen - 1);
+        buf += ch;
+
+        break;
+      case "[":
+        depthBracket += 1;
+        buf += ch;
+
+        break;
+      case "]":
+        depthBracket = Math.max(0, depthBracket - 1);
+        buf += ch;
+
+        break;
+      default: if (depthParen === 0 && depthBracket === 0 && /[\s>+~]/.test(ch)) {
+        flush();
+      }
+      else {
+        buf += ch;
+      }
+    }
+  }
+  flush();
+  return segments;
+}
+
+/**
+ * Check whether a terminal compound selector targets a bare unqualified inline tag (or `*`),
+ * including inside `:where(...)` or `:is(...)`.
+ *
+ * @param {string} compound
+ * @returns {boolean}
+ */
+function targetsBareInlineTag(compound) {
+  const normalized = compound.trim().toLowerCase();
+  if (BROAD_INLINE_COLOR_TAGS.has(normalized)) return true;
+  const wrapped = normalized.match(/^:(?:where|is)\(([\s\S]+)\)$/);
+  if (!wrapped) return false;
+  return splitTopLevelCommas(wrapped[1]).some((branch) => {
+    const segs = splitCompoundSegments(branch);
+    return segs.length > 0 && targetsBareInlineTag(segs.at(-1));
+  });
+}
+
+/**
+ * Check whether a compound segment consists solely of top-level sheet/app/theme container selectors.
+ *
+ * @param {string} segment
+ * @returns {boolean}
+ */
+function isBroadContainerSegment(segment) {
+  const trimmed = segment.trim();
+  if (!trimmed) return true;
+  // Unwrap :where(...), :is(...), :not(...)
+  const stripped = trimmed.replaceAll(/:(?:where|is|not)\(([^()]*)\)/gi, (_, inner) => ` ${inner.replaceAll(",", " ")} `);
+  const tokens = stripped.match(/(?::root|\.[a-zA-Z0-9_-]+|#[a-zA-Z0-9_-]+|\[[^\]]+\]|[a-zA-Z][a-zA-Z0-9_-]*|&)/g) ?? [];
+  if (tokens.length === 0) return false;
+  return tokens.every((tok) => BROAD_CONTAINER_TOKENS.has(tok.toLowerCase()));
+}
+
+/**
+ * Walk all CSS rules (supporting nested CSS blocks and @-rule wrappers) and report
+ * container-wide bare inline `color:` overrides that break CSS color inheritance.
+ *
+ * @param {string} css
+ * @returns {Array<{ selector: string, colorValue: string, index: number }>}
+ */
+function findInlineColorHijacks(css) {
+  const hits = [];
+  /** @type {Array<{ isAtRule: boolean, selectors: string[] }>} */
+  const stack = [];
+  let i = 0;
+  const len = css.length;
+  let tokenStart = 0;
+
+  while (i < len) {
+    const ch = css[i];
+    if (ch === "{") {
+      const header = css.slice(tokenStart, i).trim();
+      const isAtRule = header.startsWith("@");
+      const selectors = isAtRule ? [] : splitTopLevelCommas(header);
+      stack.push({ isAtRule, selectors });
+      i += 1;
+      tokenStart = i;
+      continue;
+    }
+    if (ch === "}") {
+      const declSlice = css.slice(tokenStart, i);
+      const top = stack.pop();
+      if (top && !top.isAtRule && declSlice) {
+        for (const colorMatch of declSlice.matchAll(/(?:^|[;\s])color\s*:\s*([^;}{]+)/gi)) {
+          const rawVal = colorMatch[1].trim();
+          const lowerVal = rawVal.toLowerCase().replace(/\s*!important\s*$/, "");
+          if (lowerVal === "inherit" || lowerVal === "currentcolor") continue;
+
+          const ancestorSelectors = stack
+            .filter((frame) => !frame.isAtRule && frame.selectors.length > 0)
+            .map((frame) => frame.selectors);
+          const ancestorAllBroad = ancestorSelectors.every((sels) =>
+            sels.some((sel) => splitCompoundSegments(sel).every((seg) => isBroadContainerSegment(seg))),
+          );
+
+          for (const sel of top.selectors) {
+            const segments = splitCompoundSegments(sel);
+            if (segments.length === 0) continue;
+            const last = segments.at(-1);
+            if (!targetsBareInlineTag(last)) continue;
+            const prefix = segments.slice(0, -1);
+            const prefixBroad = prefix.every((seg) => isBroadContainerSegment(seg));
+            if (ancestorAllBroad && prefixBroad) {
+              const fullSel = [
+                ...ancestorSelectors.map((s) => s.join(", ")),
+                sel,
+              ].join(" ");
+              hits.push({
+                selector: fullSel.trim(),
+                colorValue: rawVal,
+                index: tokenStart + (colorMatch.index ?? 0),
+              });
+              break;
+            }
+          }
+        }
+      }
+      i += 1;
+      tokenStart = i;
+      continue;
+    }
+    if (ch === ";" && stack.length > 0) {
+      // Advance past declarations so nested rule headers don't include prior declarations
+      const nextOpen = css.indexOf("{", i + 1);
+      const nextClose = css.indexOf("}", i + 1);
+      if (nextOpen !== -1 && (nextClose === -1 || nextOpen < nextClose)) {
+        // Check if current statement before `;` is a color declaration on the enclosing rule
+        const stmt = css.slice(tokenStart, i);
+        const top = stack.at(-1);
+        if (top && !top.isAtRule) {
+          for (const colorMatch of stmt.matchAll(/(?:^|[;\s])color\s*:\s*([^;}{]+)/gi)) {
+            const rawVal = colorMatch[1].trim();
+            const lowerVal = rawVal.toLowerCase().replace(/\s*!important\s*$/, "");
+            if (lowerVal === "inherit" || lowerVal === "currentcolor") continue;
+
+            const ancestorSelectors = stack
+              .slice(0, -1)
+              .filter((frame) => !frame.isAtRule && frame.selectors.length > 0)
+              .map((frame) => frame.selectors);
+            const ancestorAllBroad = ancestorSelectors.every((sels) =>
+              sels.some((sel) => splitCompoundSegments(sel).every((seg) => isBroadContainerSegment(seg))),
+            );
+
+            for (const sel of top.selectors) {
+              const segments = splitCompoundSegments(sel);
+              if (segments.length === 0) continue;
+              const last = segments.at(-1);
+              if (!targetsBareInlineTag(last)) continue;
+              const prefix = segments.slice(0, -1);
+              const prefixBroad = prefix.every((seg) => isBroadContainerSegment(seg));
+              if (ancestorAllBroad && prefixBroad) {
+                const fullSel = [
+                  ...ancestorSelectors.map((s) => s.join(", ")),
+                  sel,
+                ].join(" ");
+                hits.push({
+                  selector: fullSel.trim(),
+                  colorValue: rawVal,
+                  index: tokenStart + (colorMatch.index ?? 0),
+                });
+                break;
+              }
+            }
+          }
+        }
+        tokenStart = i + 1;
+      }
+    }
+    i += 1;
+  }
+
+  return hits;
+}
+
 /**
  * Strip CSS block comments without altering newlines for line reporting.
  *
@@ -542,6 +807,16 @@ export function runDesignIdiomChecks(rootDir = process.cwd()) {
           );
         }
       }
+    }
+
+    // Rule 6b: Zero container-wide bare inline `color:` overrides (breaks inheritance inside buttons/chips/tags)
+    for (const hit of findInlineColorHijacks(css)) {
+      addViolation(
+        "inline-color-hijack",
+        rel,
+        lineOf(css, hit.index),
+        `Broad bare-inline color override "${hit.selector} { color: ${hit.colorValue} }" breaks CSS color inheritance for nested buttons/chips/tags`,
+      );
     }
   }
 

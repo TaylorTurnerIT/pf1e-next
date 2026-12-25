@@ -39,6 +39,16 @@
             {{label}}
           </button>
         {{/each}}
+        {{#if showKnowledgeButton}}
+          <button
+            type="button"
+            class="pf1n-btn pf1n-btn--sm pf1-pm-roll-btn"
+            data-action="open-knowledge-check"
+            aria-label="Open Knowledge Check and Creature Identification"
+          >
+            Knowledge
+          </button>
+        {{/if}}
       </div>
     {{/if}}
   </header>
@@ -194,32 +204,46 @@
             </div>
           </div>
 
-          {{#if encounterTuner.hasTweakSuggestions}}
+          {{#if hasTunerSubTabs}}
             <nav class="pf1n-subtabs" role="tablist" aria-label="Encounter Balance Details">
               <button
                 type="button"
                 role="tab"
-                class="pf1n-subtab{{#unless isTunerTweaksSubTab}} is-active{{/unless}}"
+                class="pf1n-subtab{{#if isTunerOverviewSubTab}} is-active{{/if}}"
                 data-action="switch-tuner-subtab"
                 data-subtab="overview"
-                aria-selected="{{#unless isTunerTweaksSubTab}}true{{else}}false{{/unless}}"
+                aria-selected="{{#if isTunerOverviewSubTab}}true{{else}}false{{/if}}"
               >
                 Risks &amp; Spotlight
               </button>
-              <button
-                type="button"
-                role="tab"
-                class="pf1n-subtab{{#if isTunerTweaksSubTab}} is-active{{/if}}"
-                data-action="switch-tuner-subtab"
-                data-subtab="tweaks"
-                aria-selected="{{#if isTunerTweaksSubTab}}true{{else}}false{{/if}}"
-              >
-                Monster Tweaks ({{encounterTuner.tweakSuggestions.length}})
-              </button>
+              {{#if encounterTuner.hasTweakSuggestions}}
+                <button
+                  type="button"
+                  role="tab"
+                  class="pf1n-subtab{{#if isTunerTweaksSubTab}} is-active{{/if}}"
+                  data-action="switch-tuner-subtab"
+                  data-subtab="tweaks"
+                  aria-selected="{{#if isTunerTweaksSubTab}}true{{else}}false{{/if}}"
+                >
+                  Monster Tweaks ({{encounterTuner.tweakSuggestions.length}})
+                </button>
+              {{/if}}
+              {{#if encounterTuner.hasStrategyBrief}}
+                <button
+                  type="button"
+                  role="tab"
+                  class="pf1n-subtab{{#if isTunerStrategySubTab}} is-active{{/if}}"
+                  data-action="switch-tuner-subtab"
+                  data-subtab="strategy"
+                  aria-selected="{{#if isTunerStrategySubTab}}true{{else}}false{{/if}}"
+                >
+                  GM Strategy
+                </button>
+              {{/if}}
             </nav>
           {{/if}}
 
-          {{#unless isTunerTweaksSubTab}}
+          {{#if isTunerOverviewSubTab}}
             <div class="pf1n-grid-2 pf1n-grid-2--fill-odd pf1-pm-tuner-grid">
               {{#if encounterTuner.hasWeakSaveVulnerabilities}}
                 <div class="pf1n-card pf1-pm-tuner-block">
@@ -272,7 +296,36 @@
                 </div>
               {{/if}}
             </div>
-          {{/unless}}
+          {{/if}}
+
+          {{#if isTunerStrategySubTab}}
+            {{#if encounterTuner.hasStrategyBrief}}
+              <div class="pf1n-grid-2 pf1n-grid-2--fill-odd pf1-pm-tuner-grid">
+                <div class="pf1n-card pf1-pm-tuner-block">
+                  <h3 class="pf1n-card-title pf1-pm-block-heading">Squad Doctrine &amp; Round-1 Openers</h3>
+                  <p class="pf1-pm-strategy-doctrine">{{encounterTuner.strategyBrief.squadDoctrine}}</p>
+                  <ol class="pf1-pm-strategy-list" role="list">
+                    {{#each encounterTuner.strategyBrief.openingSequence}}
+                      <li>{{this}}</li>
+                    {{/each}}
+                  </ol>
+                </div>
+
+                <div class="pf1n-card pf1-pm-tuner-block">
+                  <h3 class="pf1n-card-title pf1-pm-block-heading">Visible Target Cues &amp; Synergy</h3>
+                  <ul class="pf1-pm-tips-list" role="list">
+                    {{#each encounterTuner.strategyBrief.targetPriorities}}
+                      <li>{{this}}</li>
+                    {{/each}}
+                    {{#each encounterTuner.strategyBrief.synergyNotes}}
+                      <li>{{this}}</li>
+                    {{/each}}
+                  </ul>
+                  <p class="pf1-pm-strategy-morale">{{encounterTuner.strategyBrief.moraleSummary}}</p>
+                </div>
+              </div>
+            {{/if}}
+          {{/if}}
 
           {{#if isTunerTweaksSubTab}}
             {{#if encounterTuner.hasTweakSuggestions}}

@@ -1607,7 +1607,7 @@ async function main() {
       });
       await ally.update({ "system.attributes.hp.offset": -13 });
 
-      const [pcTok, allyTok, npcTok] = await canvas.scene.createEmbeddedDocuments("Token", [
+      const createdTokens = await canvas.scene.createEmbeddedDocuments("Token", [
         {
           name: "Valerius Voss",
           actorId: pc.id,
@@ -1633,6 +1633,9 @@ async function main() {
           displayName: CONST.TOKEN_DISPLAY_MODES.OWNER,
         },
       ]);
+      const pcTok = createdTokens.find((t) => t.actorId === pc.id) ?? createdTokens[0];
+      const allyTok = createdTokens.find((t) => t.actorId === ally.id) ?? createdTokens[1];
+      const npcTok = createdTokens.find((t) => t.actorId === npc.id) ?? createdTokens[2];
 
       const rhUi = pf1.applications.resourceHistoryUI;
       if (rhUi?.isRegistered) {
@@ -2041,6 +2044,20 @@ async function main() {
       checkNoVerticalScroll: true,
       requiredSelectors: [polySel],
     });
+
+    // Scene 15b: AltCharacterSheetPF Summary (Dark) while polymorphed — audits Combined Full Natural Attack routine contrast & wrapping
+    const polySheetSel = await openPcSheet("summary", "dark");
+    await record("15b-alt-sheet-natural-routine-dark", polySheetSel, "15b-alt-sheet-natural-routine-dark.png", {
+      theme: "dark",
+      requiredSelectors: [
+        polySheetSel,
+        `${polySheetSel} .pf1-next-combined-routine-bar`,
+        `${polySheetSel} .pf1-next-combined-routine-btn`,
+        `${polySheetSel} .pf1-next-combined-routine-label`,
+        `${polySheetSel} .pf1-next-combined-routine-preview`,
+      ],
+    });
+
     await gm.eval(async ({ pcId }) => {
       const app = foundry?.applications?.instances?.get?.(`pf1-next-polymorph-manager-${pcId}`);
       if (app?.revertCurrentForm) await app.revertCurrentForm().catch(() => {});
@@ -2155,7 +2172,7 @@ async function main() {
       const pc = game.actors.get(pcId);
       // Seed bleed + active concentration so Turn-Start Strip is guaranteed rich & live
       await pc.setFlag("pf1-next", "bleedAmount", 2);
-      await pc.setFlag("pf1-next", "concentration", { active: true, spellName: "Haste", id: "haste-conc" });
+      await pc.setFlag("pf1-next", "concentration", { active: true, spellName: "Detect Magic", id: "detect-magic-conc" });
       await pc.update({ "system.attributes.conditions.bleed": true });
 
       const combat = await Combat.create({ scene: canvas.scene.id, active: true });
@@ -2414,7 +2431,7 @@ async function main() {
     s.diffFailureTotal = report.diffs.filter((d) => !d.passed).length;
     s.runtimeErrorTotal = report.consoleErrors.length + report.pageErrors.length;
     s.passed = (
-      s.scenesCaptured >= 27
+      s.scenesCaptured >= 28
       && s.surfacesFailed === 0
       && s.aaFailureCount === 0
       && s.horizontalOverflowTotal === 0

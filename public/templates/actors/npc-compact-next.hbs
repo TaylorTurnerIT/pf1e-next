@@ -337,6 +337,72 @@
     <details class="pf1-npc-disclosure" data-section="tactics-stats">
       <summary class="pf1-npc-disclosure-summary">Tactics &amp; Statistics</summary>
       <div class="pf1-npc-disclosure-body">
+        {{#if hasTacticalAdvice}}
+          <section class="pf1-npc-advisor" aria-label="GM Tactical Advisor" data-gm-only="true">
+            <div class="pf1-npc-advisor-head">
+              <div class="pf1-npc-advisor-title-group">
+                <span class="pf1-npc-advisor-role">{{tacticalAdvice.role}}</span>
+                <span class="pf1-npc-advisor-doctrine">{{tacticalAdvice.doctrine}}</span>
+              </div>
+              <button
+                type="button"
+                class="pf1-npc-ability-btn"
+                data-action="refresh-npc-tactical-advice"
+                aria-label="Refresh tactical suggestion"
+              >
+                Refresh
+              </button>
+            </div>
+
+            <p class="pf1-npc-advisor-rec">
+              <strong>Suggested Move:</strong> {{tacticalAdvice.recommendedAction}}
+            </p>
+
+            <div class="pf1-npc-advisor-controls">
+              <div class="pf1-npc-advisor-pills" role="group" aria-label="Tactical Stance">
+                <button type="button" class="pf1-npc-chip{{#if tacticalAdvice.isNormalOverride}} is-active{{/if}}" data-action="set-npc-tactical-override" data-mode="normal">Normal</button>
+                <button type="button" class="pf1-npc-chip{{#if tacticalAdvice.isRecklessOverride}} is-active{{/if}}" data-action="set-npc-tactical-override" data-mode="reckless">Reckless</button>
+                <button type="button" class="pf1-npc-chip{{#if tacticalAdvice.isCautiousOverride}} is-active{{/if}}" data-action="set-npc-tactical-override" data-mode="cautious">Cautious</button>
+                <button type="button" class="pf1-npc-chip{{#if tacticalAdvice.isRetreatOverride}} is-active{{/if}}" data-action="set-npc-tactical-override" data-mode="retreat">Retreat</button>
+              </div>
+              <div class="pf1-npc-advisor-pills" role="group" aria-label="Enemy Knowledge Mode">
+                <button type="button" class="pf1-npc-chip{{#if tacticalAdvice.isRealisticBelief}} is-active{{/if}}" data-action="set-npc-tactical-belief" data-mode="realistic">Fair</button>
+                <button type="button" class="pf1-npc-chip{{#if tacticalAdvice.isBlindBelief}} is-active{{/if}}" data-action="set-npc-tactical-belief" data-mode="blind">Blind</button>
+                <button type="button" class="pf1-npc-chip{{#if tacticalAdvice.isOmniscientBelief}} is-active{{/if}}" data-action="set-npc-tactical-belief" data-mode="omniscient">Full</button>
+              </div>
+            </div>
+
+            {{#if tacticalAdvice.hasUnmodeledAbilities}}
+              <p class="pf1-npc-advisor-note">
+                Unmodeled abilities available: {{#each tacticalAdvice.unmodeledAbilities}}{{#if @index}}, {{/if}}{{this}}{{/each}}
+              </p>
+            {{/if}}
+
+            {{#if tacticalAdvice.hasCandidates}}
+              <details class="pf1-npc-advisor-details">
+                <summary class="pf1-npc-advisor-summary">Top Options &amp; Enemy Beliefs</summary>
+                <ol class="pf1-npc-advisor-cands" role="list">
+                  {{#each tacticalAdvice.candidates}}
+                    <li class="pf1-npc-advisor-cand" data-candidate-index="{{index}}">
+                      <div class="pf1-npc-advisor-cand-main">{{actionDesc}}</div>
+                      <div class="pf1-npc-advisor-cand-meta">
+                        Score {{totalScore}} · Impact {{hpSwing}} · Threat -{{threatCost}} · Squad +{{coordBonus}}
+                      </div>
+                    </li>
+                  {{/each}}
+                </ol>
+                {{#if tacticalAdvice.hasBeliefs}}
+                  <dl class="pf1-npc-dl pf1-npc-advisor-beliefs">
+                    {{#each tacticalAdvice.beliefs}}
+                      <div class="pf1-npc-dl-row"><dt>{{targetName}}</dt><dd>{{summary}}</dd></div>
+                    {{/each}}
+                  </dl>
+                {{/if}}
+              </details>
+            {{/if}}
+          </section>
+        {{/if}}
+
         {{#if tactics.hasAny}}
           <dl class="pf1-npc-dl">
             {{#if tactics.beforeCombat}}

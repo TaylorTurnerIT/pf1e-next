@@ -1964,24 +1964,33 @@ export function isConditionOrTraitImmune(
   if (resolved) {
     return hasImmunityToCondition(resolved, { ...options, immunities }, rawLower);
   }
-  const combined = new Set<string>();
+  const explicitImmSet = new Set<string>();
   for (const s of immunities ?? []) {
     const clean = String(s ?? "").trim().toLowerCase();
-    if (clean) combined.add(clean);
+    if (clean) explicitImmSet.add(clean);
   }
+  const creatureImmSet = new Set<string>();
   if (options.creatureTypes) {
     for (const s of getCreatureTypeImmunities(options.creatureTypes, {
       ...(options.isMindless !== undefined ? { isMindless: options.isMindless } : {}),
     })) {
-      combined.add(s);
+      creatureImmSet.add(s);
     }
   }
-  if (combined.size === 0) return false;
+  const combined = new Set<string>([...explicitImmSet, ...creatureImmSet]);
+  const strippedSet = new Set<string>();
   if (options.strippedImmunities) {
     for (const st of options.strippedImmunities) {
-      combined.delete(String(st).trim().toLowerCase());
+      const clean = String(st).trim().toLowerCase();
+      if (clean) {
+        strippedSet.add(clean);
+        combined.delete(clean);
+        explicitImmSet.delete(clean);
+        creatureImmSet.delete(clean);
+      }
     }
   }
+  const fearSuppressed = Boolean(options.fearImmunitySuppressed) || strippedSet.has("fear");
   const psychicInception = evaluatePsychicInceptionBypass(options);
   if (rawLower === "mind-affecting" || rawLower === "mindaffecting" || rawLower === "mind affecting") {
     if (psychicInception.bypassesMindAffecting) return false;
@@ -1990,10 +1999,14 @@ export function isConditionOrTraitImmune(
   if (rawLower === "fear") {
     const hasMa = combined.has("mind-affecting") || combined.has("mindaffecting") || combined.has("mind affecting");
     if (hasMa && !psychicInception.bypassesMindAffecting) return true;
-    if (options.fearImmunitySuppressed) return false;
+    if (fearSuppressed) return false;
     if (options.hasPaladinAuraOfCourage) return true;
+    if (psychicInception.bypassesMindAffecting && hasMa) {
+      return explicitImmSet.has("fear");
+    }
     return combined.has("fear");
   }
+  if (combined.size === 0) return false;
   return combined.has(rawLower);
 }
 

@@ -10,7 +10,6 @@
 
 import { createFoundryEvaluator } from "./foundry-evaluator.mjs";
 import {
-  DEFAULT_FAMILIES,
   DEFAULT_PYTHON_BIN,
   DEFAULT_TRACK_B_DIR,
   runDifferentialCampaign,
@@ -44,8 +43,9 @@ function parseArgs(argv) {
     count: 2_000,
     minutes: null,
     workers: 4,
-    families: DEFAULT_FAMILIES,
+    families: undefined,
     includeExtended: false,
+    overlap: false,
     profiles: "",
     foundrySampleRate: 0.15,
     maxShrink: 40,
@@ -83,6 +83,9 @@ function parseArgs(argv) {
       case "--include-extended":
         opts.includeExtended = true;
         break;
+      case "--overlap":
+        opts.overlap = true;
+        break;
       case "--profiles":
         opts.profiles = next();
         break;
@@ -114,6 +117,7 @@ function parseArgs(argv) {
           "  --workers <int>               Persistent Python oracle workers (default: 4)",
           "  --families <csv>              Comma-separated oracle families",
           "  --include-extended            Append Wave-18 extended RAW oracle families",
+          "  --overlap                     Run Wave C combinatorial multi-ability overlap families",
           "  --profiles <csv>              Optional capability profile filter",
           "  --foundry-sample-rate <0..1>  Fraction sampled in real Headless Foundry (default: 0.15)",
           "  --max-shrink <int>            Max delta-debugging shrink iterations per bug (default: 40)",

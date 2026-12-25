@@ -31,7 +31,9 @@ import {
   runSecretGroupRoll,
   toEncounterPartyProfiles,
 } from "../../ux-next/apps/party-monitor.ts";
+import { adviseLiveEncounterStrategy } from "../../ux-next/apps/gm-tactical-advisor.ts";
 import { ALT_SHEET_DEFAULT_THEME } from "../actor/alt-helpers.mjs";
+import { openKnowledgeCheck } from "./alt-knowledge-check-app.mjs";
 
 const EDGE_TAB_ID = "pf1-pm-edge-tab";
 const SCENE_TOOL_NAME = "partyMonitor";
@@ -541,11 +543,25 @@ function actorHasNonGmOwner(actor, runtime) {
 
 /**
  * Collects live party PCs from `game.actors` (strictly GM-only; returns `[]` for players).
+ * Prefers the active `party` actor's members when populated, falling back to player-owned PCs.
  */
 export function collectPartyMembers(runtime = globalThis) {
   if (!isCurrentUserGm(runtime)) return [];
   const seen = new Set();
   const members = [];
+
+  const activeParty = runtime?.game?.actors?.party ?? null;
+  if (activeParty?.type === "party") {
+    const partyMembers = activeParty.system?.resolvedMembers ?? [];
+    for (const actor of iterateCollection(partyMembers)) {
+      if (!actor || actor.type === "party") continue;
+      const id = String(actor.id ?? actor.uuid ?? actor.name ?? "");
+      if (!id || seen.has(id)) continue;
+      seen.add(id);
+      members.push(actorToPartyMemberInput(actor));
+    }
+    if (members.length > 0) return members;
+  }
 
   for (const actor of iterateCollection(runtime?.game?.actors)) {
     if (!actor || actor.type !== "character") continue;
@@ -898,6 +914,7 @@ export class AltPartyMonitorAppPF extends BaseApplication {
       onSwitchTab: ({ tab }) => this.switchTab(tab),
       onSecretGroupRoll: ({ rollKey }) => this.triggerSecretGroupRoll(rollKey),
       onClearGroupRoll: () => this.clearGroupRoll(),
+      onOpenKnowledgeCheck: () => this.openKnowledgeCheckDialog(),
       onRunEncounterCheck: () => this.refreshEncounterCheck(),
       onApplyEncounterTweak: ({ tweakId }) => this.applyTweakById(tweakId),
       onOpenActor: ({ actorId }) => this.openActorSheet(actorId),
@@ -925,6 +942,7 @@ export class AltPartyMonitorAppPF extends BaseApplication {
       "switch-tuner-subtab": AltPartyMonitorAppPF.#onAction,
       "secret-group-roll": AltPartyMonitorAppPF.#onAction,
       "clear-group-roll": AltPartyMonitorAppPF.#onAction,
+      "open-knowledge-check": AltPartyMonitorAppPF.#onAction,
       "run-encounter-check": AltPartyMonitorAppPF.#onAction,
       "apply-encounter-tweak": AltPartyMonitorAppPF.#onAction,
       "open-party-actor": AltPartyMonitorAppPF.#onAction,
@@ -943,7 +961,7 @@ export class AltPartyMonitorAppPF extends BaseApplication {
     if (!actionName) return;
     if (actionName === "switch-tuner-subtab") {
       const subtab = target?.dataset?.subtab;
-      if (subtab === "overview" || subtab === "tweaks") {
+      if (subtab === "overview" || subtab === "tweaks" || subtab === "strategy") {
         this.#tunerSubTab = subtab;
         await this.render({ force: true });
       }
@@ -962,7 +980,7 @@ export class AltPartyMonitorAppPF extends BaseApplication {
     if (!isCurrentUserGm(this.#runtime)) return;
     if (actionName === "switch-tuner-subtab") {
       const subtab = target?.dataset?.subtab;
-      if (subtab === "overview" || subtab === "tweaks") {
+      if (subtab === "overview" || subtab === "tweaks" || subtab === "strategy") {
         this.#tunerSubTab = subtab;
         await this.render({ force: true });
       }
@@ -1035,6 +1053,10 @@ export class AltPartyMonitorAppPF extends BaseApplication {
       this.#encounterReport = report;
     }
 
+    const strategyBrief = this.#activeTab === "tuner" && monsters.length > 0
+      ? adviseLiveEncounterStrategy(this.#runtime, { beliefMode: "blind" })
+      : null;
+
     const ctx = preparePartyMonitorContext({
       members,
       viewerIsGm: true,
@@ -1043,14 +1065,24 @@ export class AltPartyMonitorAppPF extends BaseApplication {
       encounterName,
       encounterMonsters: monsters,
       encounterReport: report,
+      encounterStrategyBrief: strategyBrief,
     });
     const hasTweaks = Boolean(ctx.encounterTuner?.hasTweakSuggestions);
-    const activeTunerSubTab = this.#tunerSubTab === "tweaks" && hasTweaks ? "tweaks" : "overview";
+    const hasStrategy = Boolean(ctx.encounterTuner?.hasStrategyBrief);
+    let activeTunerSubTab = "overview";
+    if (this.#tunerSubTab === "tweaks" && hasTweaks) {
+      activeTunerSubTab = "tweaks";
+    }
+    else if (this.#tunerSubTab === "strategy" && hasStrategy) {
+      activeTunerSubTab = "strategy";
+    }
     return {
       ...ctx,
       tunerSubTab: activeTunerSubTab,
       isTunerOverviewSubTab: activeTunerSubTab === "overview",
       isTunerTweaksSubTab: activeTunerSubTab === "tweaks",
+      isTunerStrategySubTab: activeTunerSubTab === "strategy",
+      hasTunerSubTabs: hasTweaks || hasStrategy,
     };
   }
 
@@ -1079,6 +1111,17 @@ export class AltPartyMonitorAppPF extends BaseApplication {
     if (!isCurrentUserGm(this.#runtime)) return;
     this.#lastGroupRoll = null;
     await this.render({ force: true });
+  }
+
+  async openKnowledgeCheckDialog() {
+    if (!isCurrentUserGm(this.#runtime)) return null;
+    const targets = Array.from(this.#runtime?.game?.user?.targets ?? []);
+    const target = targets[0] ?? null;
+    return openKnowledgeCheck({
+      runtime: this.#runtime,
+      target,
+      rollAllParty: true,
+    });
   }
 
   async refreshEncounterCheck() {
