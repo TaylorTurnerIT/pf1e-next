@@ -136,7 +136,7 @@
         <div class="pf1-poly-preview-head">
           <div>
             <h3 class="pf1-poly-preview-title">{{preview.name}}</h3>
-            <p class="pf1-poly-preview-sub">{{preview.familyLabel}} &middot; {{preview.citationLabel}}</p>
+            <p class="pf1-poly-preview-sub">{{preview.familyLabel}}</p>
           </div>
           <button
             type="button"
@@ -151,7 +151,7 @@
 
         {{#if preview.replacesActiveForm}}
           <div class="pf1n-banner pf1n-banner--info" role="status">
-            Single-Polymorph Law (CRB p. 211): Applying replaces <strong>{{preview.activeFormName}}</strong> while preserving your original base form snapshot.
+            Applying replaces <strong>{{preview.activeFormName}}</strong> and preserves your base form snapshot.
           </div>
         {{/if}}
 
@@ -159,7 +159,7 @@
           <ul class="pf1-poly-warnings" role="alert" aria-label="RAW Size Stacking Warnings">
             {{#each preview.suppressionWarnings}}
               <li class="pf1n-banner pf1n-banner--warn" data-warning-code="{{code}}">
-                <span><strong>Size-Stacking Suppressed ({{citation}}):</strong> {{message}}</span>
+                <span><strong>Size Effect Suppressed:</strong> {{message}}</span>
               </li>
             {{/each}}
           </ul>
@@ -271,7 +271,7 @@
             {{/if}}
 
             <div class="pf1n-card pf1-poly-card pf1-poly-card-wide">
-              <h4 class="pf1n-card-title">Gear Melding (CRB p. 212)</h4>
+              <h4 class="pf1n-card-title">Gear Melding</h4>
               <p class="pf1-poly-muted">
                 Policy: <strong>{{preview.gearSummary.meldPolicy}}</strong>
                 &middot; Melded: {{preview.gearSummary.meldedCount}}

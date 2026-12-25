@@ -4,7 +4,6 @@
   <header class="pf1n-app-header pf1-subsystems-header">
     <div class="pf1-subsystems-title-group">
       <h2 class="pf1-subsystems-title">{{actorName}}</h2>
-      <span class="pf1-subsystems-subtitle"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Subsystems Hub</span>
     </div>
     <div class="pf1n-segmented" role="group" aria-label="Tab visibility filter">
       <button
@@ -64,7 +63,7 @@
       {{#with companions}}
         <div class="pf1n-grid-2 pf1n-grid-2--fill-odd pf1-subsystems-grid" role="tabpanel" aria-label="Multi-Body Companions">
           <article class="pf1n-card pf1-subsystems-card">
-            <h3 class="pf1n-card-title"><i class="fa-solid fa-paw" aria-hidden="true"></i> Animal Companion (CRB Table 3-8)</h3>
+            <h3 class="pf1n-card-title"><i class="fa-solid fa-paw" aria-hidden="true"></i> Animal Companion</h3>
             <dl class="pf1n-kv pf1-subsystems-kv">
               <div><dt>Effective Druid Level</dt><dd>{{animalCompanion.effectiveDruidLevel}}</dd></div>
               <div><dt>Boon Companion Bonus</dt><dd>+{{animalCompanion.boonCompanionBonus}}</dd></div>
@@ -107,7 +106,7 @@
           </article>
 
           <article class="pf1n-card pf1-subsystems-card">
-            <h3 class="pf1n-card-title"><i class="fa-solid fa-crow" aria-hidden="true"></i> Familiar Bond (CRB p. 82)</h3>
+            <h3 class="pf1n-card-title"><i class="fa-solid fa-crow" aria-hidden="true"></i> Familiar Bond</h3>
             <dl class="pf1n-kv pf1-subsystems-kv">
               <div><dt>Master Level</dt><dd>{{familiar.effectiveMasterLevel}}</dd></div>
               <div><dt>HP / Int / NA</dt><dd>{{familiar.maxHp}} / {{familiar.intelligence}} / +{{familiar.naturalArmorBonus}}</dd></div>
@@ -139,7 +138,7 @@
           </article>
 
           <article class="pf1n-card pf1-subsystems-card">
-            <h3 class="pf1n-card-title"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Eidolon &amp; Synthesist (APG / UM)</h3>
+            <h3 class="pf1n-card-title"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Eidolon &amp; Synthesist</h3>
             {{#if hasEidolon}}
               {{#with eidolon}}
                 <dl class="pf1n-kv pf1-subsystems-kv">
@@ -211,7 +210,7 @@
           </article>
 
           <article class="pf1n-card pf1-subsystems-card">
-            <h3 class="pf1n-card-title"><i class="fa-solid fa-users" aria-hidden="true"></i> Leadership (CRB p. 129)</h3>
+            <h3 class="pf1n-card-title"><i class="fa-solid fa-users" aria-hidden="true"></i> Leadership</h3>
             <dl class="pf1n-kv pf1-subsystems-kv">
               <div><dt>Eligible</dt><dd>{{#if leadership.eligible}}Yes{{else}}No (L7+ &amp; Feat){{/if}}</dd></div>
               <div><dt>Derived Score</dt><dd>{{leadership.derivedScore}}</dd></div>
@@ -648,7 +647,7 @@
               class="pf1n-catalog-picker-search pf1-subsystems-search"
               data-role="ue-loot-search"
               value="{{searchQuery}}"
-              placeholder="Filter compiled UE tables..."
+              placeholder="Filter loot tables..."
               aria-label="Filter Ultimate Equipment tables"
             />
             {{#if hasLastOutcome}}
@@ -708,10 +707,6 @@
       {{/if}}
     {{/if}}
   </div>
-
-  <footer class="pf1n-app-footer pf1-subsystems-footer">
-    <span class="pf1-subsystems-muted">Compiled reference data — verify against official Paizo sourcebooks.</span>
-  </footer>
 </section>
 {{else}}
 <section class="pf1n-banner pf1n-banner--danger pf1-subsystems-unauthorized" role="alert">

@@ -1145,7 +1145,7 @@
   padding: var(--pf1n-space-2) var(--pf1n-space-4);
 }
 
-.pf1-next-character-builder .pf1b-provenance {
+.pf1-next-character-builder .pf1b-footer-hint {
   flex: 1 1 14rem;
   min-width: 0;
   margin: 0;
@@ -1158,6 +1158,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--pf1n-space-2);
+  margin-left: auto;
 }
 
 /* Pointer Hover, Active & Focus States */

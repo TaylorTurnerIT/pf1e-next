@@ -678,6 +678,8 @@ describe("AltMigrationWorkbenchAppPF — GM-Only Legacy pf1 Migration Workbench"
     expect(hbs).toContain('data-original-book-verified="false"');
     expect(hbs).not.toContain("legacyBackup Verified");
     expect(hbs).not.toContain("original_book_verified: false");
+    expect(hbs).not.toContain("Unverified Source");
+    expect(hbs).not.toContain("physical or official Paizo sourcebooks");
     expect(hbs).not.toMatch(/\btitle="/);
     expect(hbs).not.toMatch(/\bstyle\s*=/i);
     expect(hbs).not.toContain("{{{");

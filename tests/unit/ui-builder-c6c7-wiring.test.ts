@@ -325,7 +325,7 @@ describe("Wave UI-1A — Live Character Builder UI Wiring (ARTs, Traits, Fractio
       'data-section="fractional-multiclass"',
       'data-section="prestige-classes"',
       'data-section="summary-option-chips"',
-      "Fractional Multiclass (PU p. 96)",
+      "Fractional Multiclass:",
       "Favored Prestige Class",
       "Prestigious Spellcaster",
       "{{characterTraitBudgetLabel}}",

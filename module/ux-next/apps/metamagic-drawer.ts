@@ -1067,7 +1067,7 @@ export function applyMetamagicRod(
     const violation: MetamagicViolation = res.violations.find((v) => v.code === "UNBACKED_ROD") ?? {
       code: "UNBACKED_ROD",
       axiomId: "A_METAMAGIC_04",
-      message: `Metamagic Rod "${rodId}" is not owned (CRB p. 536 / A_METAMAGIC_04).`,
+      message: `Metamagic Rod "${rodId}" is not owned.`,
     };
     return Object.freeze({
       accepted: false,
@@ -1099,7 +1099,7 @@ export function applyMetamagicRod(
     const violation: MetamagicViolation = Object.freeze({
       code: "MULTIPLE_RODS_FORBIDDEN",
       axiomId: "A_METAMAGIC_04",
-      message: `Cannot apply "${rod.name}" while "${activeRod?.name ?? currentOverlay.activeRodId}" is already active on "${spell.name}" (CRB p. 536: max 1 rod per spell).`,
+      message: `Cannot apply "${rod.name}" while "${activeRod?.name ?? currentOverlay.activeRodId}" is already active on "${spell.name}" (max 1 rod per spell).`,
     });
     const baseResolution = resolveOverlayForSpell(state, spell, currentOverlay);
     return Object.freeze({
@@ -1280,14 +1280,14 @@ export function recallSpellWithPearlOfPower(
   if (item.kind === "pearl-of-power" && state.casterType !== "prepared") {
     return fail(
       "RECALL_CASTER_TYPE_MISMATCH",
-      `${item.name} requires a prepared spellcaster (CRB p. 524). Use a Runestone of Power for spontaneous slots.`,
+      `${item.name} requires a prepared spellcaster. Use a Runestone of Power for spontaneous slots.`,
     );
   }
 
   if (item.kind === "runestone-of-power" && state.casterType !== "spontaneous") {
     return fail(
       "RECALL_CASTER_TYPE_MISMATCH",
-      `${item.name} requires a spontaneous spellcaster (ACG p. 224). Use a Pearl of Power for prepared spells.`,
+      `${item.name} requires a spontaneous spellcaster. Use a Pearl of Power for prepared spells.`,
     );
   }
 

@@ -1622,9 +1622,6 @@ const SCREEN_METAMAGIC_INSPECTOR = `
         <p class="pf1-next-exempt-note">Exempt for Melee Martial: Spell Save DC.</p>
       </section>
     </div>
-    <footer class="pf1-next-inspector-footer">
-      <p class="pf1-next-provenance">Calibrated against 3,658 printed Bestiary creatures · original_book_verified: false</p>
-    </footer>
   </section>
 </div>
 `;
@@ -1840,7 +1837,6 @@ const SCREEN_BUILDER_ARCHETYPES = `
   </main>
 
   <footer class="pf1b-footer">
-    <p class="pf1b-provenance">Compiled from PF1e-Next Rule Index · original_book_verified: false</p>
     <div class="pf1b-footer-actions">
       <button type="button" class="pf1b-btn pf1b-btn--subtle">Back</button>
       <button type="button" class="pf1b-btn pf1b-btn--primary">Next</button>
@@ -2020,7 +2016,6 @@ const SCREEN_BUILDER_FEATS_ADVISOR = `
   </main>
 
   <footer class="pf1b-footer">
-    <p class="pf1b-provenance">Calibrated against 3,658 Bestiary creatures · original_book_verified: false</p>
     <div class="pf1b-footer-actions">
       <button type="button" class="pf1b-btn pf1b-btn--subtle">Back</button>
       <button type="button" class="pf1b-btn pf1b-btn--primary">Next</button>

@@ -289,7 +289,7 @@
       <div class="pf1b-col" data-section="character-traits">
         <div class="pf1b-trait-controls">
           <div class="pf1b-inline-group">
-            <h3 class="pf1b-section-heading">Character Traits (APG)</h3>
+            <h3 class="pf1b-section-heading">Character Traits</h3>
             <span class="pf1n-tag{{#if hasCharacterTraitConflict}} pf1n-tag--danger{{else}} pf1n-tag--neutral{{/if}}">
               Traits: {{characterTraitBudgetLabel}}
             </span>
@@ -481,7 +481,7 @@
               data-action="toggleFractionalBaseBonuses"
               aria-pressed="{{#if useFractionalBaseBonuses}}true{{else}}false{{/if}}"
             >
-              Fractional Multiclass (PU p. 96): {{#if useFractionalBaseBonuses}}ON{{else}}OFF{{/if}}
+              Fractional Multiclass: {{#if useFractionalBaseBonuses}}ON{{else}}OFF{{/if}}
             </button>
             <span class="pf1b-muted">
               BAB {{fractionalBaseSummary.fractionalBab}} (std {{fractionalBaseSummary.standardBab}}) ·
@@ -532,7 +532,7 @@
           {{#if archetypeDiff.hasConflicts}}
           <section class="pf1n-banner pf1n-banner--danger pf1b-conflict-blocker" role="alert" data-section="archetype-conflict-blocker">
             <div class="pf1b-banner-body">
-              <h4 class="pf1b-conflict-heading">Archetype Conflict Blocked (A_ARCH_01–A_ARCH_03)</h4>
+              <h4 class="pf1b-conflict-heading">Archetype Conflict</h4>
               <ul class="pf1b-conflict-list" role="list">
                 {{#each archetypeDiff.conflicts}}
                 <li class="pf1b-conflict-item" data-feature="{{featureTag}}">{{message}}</li>
@@ -605,7 +605,7 @@
             </div>
             {{/if}}
             {{else}}
-            <p class="pf1b-empty">No compiled archetypes for {{archetypeDiff.baseClassName}} yet.</p>
+            <p class="pf1b-empty">No archetypes available for {{archetypeDiff.baseClassName}}.</p>
             {{/if}}
           </div>
           {{/if}}
@@ -1397,7 +1397,7 @@
       <div class="pf1b-summary-meta-row">
         <div class="pf1b-summary-chips" data-section="summary-option-chips">
           <span class="pf1n-tag pf1n-tag--neutral pf1b-chip">
-            {{#if useFractionalBaseBonuses}}Fractional BAB/Saves (PU p. 96){{else}}Standard Multiclass BAB/Saves{{/if}}
+            {{#if useFractionalBaseBonuses}}Fractional BAB/Saves{{else}}Standard Multiclass BAB/Saves{{/if}}
           </span>
           {{#each selectedArtOptions}}
           <span class="pf1n-tag pf1n-tag--accent pf1b-chip" data-trait-id="{{traitId}}">ART: {{name}}</span>
@@ -1651,7 +1651,9 @@
   </main>
 
   <footer class="pf1n-app-footer pf1b-footer">
-    <p class="pf1b-provenance">{{#if finalizeHint}}{{finalizeHint}}{{else}}Calibrated against 3,658 Bestiary creatures.{{/if}}</p>
+    {{#if finalizeHint}}
+    <p class="pf1b-footer-hint">{{finalizeHint}}</p>
+    {{/if}}
     <div class="pf1b-footer-actions">
       {{#if hasArchetypeUndo}}
       <button

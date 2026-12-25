@@ -667,20 +667,20 @@ function buildStackingAuditIssues(
         break;
       case "same-ability-untyped":
         category = "faq-double-ability";
-        tag = "Trap_118 · Paizo FAQ";
+        tag = "Double Ability Mod";
         errataCode = "Trap_118";
-        summary = `${sample.sourceLabel} (${shadowedValueLabel}) blocked by ${sample.shadowedByLabel} (${winnerValueLabel}) — Paizo June 2013 FAQ forbids adding the same ability modifier twice as untyped.`;
+        summary = `${sample.sourceLabel} (${shadowedValueLabel}) blocked by ${sample.shadowedByLabel} (${winnerValueLabel}) — the same ability modifier cannot be added twice as an untyped bonus.`;
         break;
       case "same-source":
         category = "same-source-stack";
-        tag = "Trap_135 · Same Source";
+        tag = "Same Source";
         errataCode = "Trap_135";
-        summary = `${sample.sourceLabel} (${shadowedValueLabel}) does not stack with ${sample.shadowedByLabel} (${winnerValueLabel}) — same source (CRB p. 208).`;
+        summary = `${sample.sourceLabel} (${shadowedValueLabel}) does not stack with ${sample.shadowedByLabel} (${winnerValueLabel}) — bonuses from the same source do not stack.`;
         break;
       case "inherent-cap":
         category = "inherent-cap";
         tag = "Inherent +5 Cap";
-        summary = `${sample.sourceLabel} loses ${shadowedValueLabel} — inherent bonuses to an ability score cap at +5 (CRB p. 15).`;
+        summary = `${sample.sourceLabel} loses ${shadowedValueLabel} — inherent bonuses to an ability score cap at +5.`;
         break;
     }
 

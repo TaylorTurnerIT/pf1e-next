@@ -72,8 +72,8 @@ const WORLD_SWAP_CHECKLIST = Object.freeze([
   }),
   Object.freeze({
     step: 5,
-    title: "Review modules and provenance",
-    detail: "Disable incompatible pf1-only modules (such as pf-content). Use JSON Drop-In Import for selective exports or Rollback to revert any imported snapshot. All migrated entries remain marked as unverified against physical sourcebooks.",
+    title: "Review modules",
+    detail: "Disable incompatible pf1-only modules (such as pf-content). Use JSON Drop-In Import for selective exports or Rollback to revert any imported snapshot.",
   }),
 ]);
 

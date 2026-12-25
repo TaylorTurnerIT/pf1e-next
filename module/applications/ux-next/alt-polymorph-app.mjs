@@ -1232,7 +1232,7 @@ function buildPolymorphBuffItemData(preview) {
       active: true,
       changes,
       description: {
-        value: `<p>Managed by PF1e-Next Polymorph Manager (${preview.citationLabel}). Revert Form restores original size, token, gear, and suppressed size effects.</p>`,
+        value: "<p>Managed by Polymorph Manager. Revert Form restores original size, token, gear, and suppressed size effects.</p>",
       },
     },
     flags: {

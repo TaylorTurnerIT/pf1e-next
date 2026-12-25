@@ -786,6 +786,8 @@ describe("Wave UI-1B: Foundry ApplicationV2 Bridge, Privacy, Registration & Temp
     expect(hbs).toContain("{{#if viewerIsGm}}");
     expect(hbs).toContain('data-original-book-verified="false"');
     expect(hbs).not.toMatch(/>[^<]*original_book_verified[^<]*</);
+    expect(hbs).not.toContain("Compiled reference data");
+    expect(hbs).not.toContain("verify against official Paizo sourcebooks");
     expect(hbs).not.toMatch(/\bstyle\s*=/i);
     expect(hbs).not.toMatch(/\btitle\s*=/i);
     expect(SUBSYSTEMS_HUB_APP_CONFIG.classes).toContain("pf1n-app");

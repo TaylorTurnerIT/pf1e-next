@@ -925,11 +925,13 @@ describe("Phase 3-2: Opt-In Role-Aware Build Inspector", () => {
 
     const trap118 = ctx.stackingIssues.find((i) => i.category === "faq-double-ability");
     expect(trap118?.errataCode).toBe("Trap_118");
-    expect(trap118?.tag).toContain("Trap_118");
+    expect(trap118?.tag).toBe("Double Ability Mod");
+    expect(trap118?.tag).not.toContain("Trap_118");
 
     const trap135 = ctx.stackingIssues.find((i) => i.category === "same-source-stack");
     expect(trap135?.errataCode).toBe("Trap_135");
-    expect(trap135?.tag).toContain("Trap_135");
+    expect(trap135?.tag).toBe("Same Source");
+    expect(trap135?.tag).not.toContain("Trap_135");
 
     // Verify action handler wiring
     const events: string[] = [];
@@ -1005,6 +1007,8 @@ describe("Phase 3-2: Opt-In Role-Aware Build Inspector", () => {
     expect(inspectorHbs).toContain('data-section="defense-imbalance"');
     expect(inspectorHbs).toContain('data-section="stacking-audit"');
     expect(inspectorHbs).toContain('data-section="table-bands"');
+    expect(inspectorHbs).not.toContain("Calibrated against 3,658");
+    expect(inspectorHbs).not.toContain("Standard-30");
 
     // Unified root-token CSS assigned to layer(pf1n.surfaces) via _index.css (no nested @layer)
     const cssIndex = fs.readFileSync(path.join(root, "css/next/_index.css"), "utf8");

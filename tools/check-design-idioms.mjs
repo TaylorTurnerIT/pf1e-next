@@ -45,6 +45,15 @@ const RAW_DEV_TEXT_LEAKS = [
   "legacyBackup",
   "CHARACTER FLAG",
   "Timeworn Battery",
+  "Compiled reference data",
+  "verify against official Paizo sourcebooks",
+  "Unverified Source",
+  "Calibrated against 3,658",
+  "Standard-30",
+  "A_ARCH_",
+  "A_METAMAGIC_",
+  "Trap_118",
+  "Trap_135",
 ];
 
 /**

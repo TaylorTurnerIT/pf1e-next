@@ -206,16 +206,6 @@
   font-weight: 700;
 }
 
-.pf1-next-build-inspector .pf1-next-inspector-footer {
-  justify-content: flex-start;
-}
-
-.pf1-next-build-inspector .pf1-next-provenance {
-  margin: 0;
-  color: var(--pf1n-ink-muted);
-  font-size: var(--pf1n-fs-xs);
-}
-
 /* ------------------------------------------------------------------------ */
 /*  Spellbook Metamagic Drawer                                              */
 /* ------------------------------------------------------------------------ */

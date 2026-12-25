@@ -1173,10 +1173,8 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
       featSpotlight,
       canFinalize: Boolean(ctx.canFinalize && isOwner && !this.#finalizing),
       finalizeLabel: this.actor ? "Save Build Plan" : "Create Character",
-      finalizeHint: this.actor
-        ? (isOwner
-            ? "Commits identity, base abilities, race, classes, feats, ChoiceSets, skill ranks, spells, and archetypes with rollback safety."
-            : "Read-only preview (only the GM or owner can save changes to this character).")
+      finalizeHint: this.actor && !isOwner
+        ? "Read-only preview (only the GM or owner can save changes to this character)."
         : "",
     };
   }
@@ -1713,7 +1711,7 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
         if (changedSummary.length > 0 && typeof foundry?.applications?.api?.DialogV2?.confirm === "function") {
           const confirmed = await foundry.applications.api.DialogV2.confirm({
             window: { title: "Save Build Plan" },
-            content: `<p>Update <strong>${escapeHtmlBasic(this.actor.name)}</strong> with these changes and save the build plan?</p><p>${changedSummary.join(" &middot; ")}</p><p><em>Commits race, classes, feats, ChoiceSets, skill ranks, spells, and archetypes with automatic rollback safety.</em></p>`,
+            content: `<p>Update <strong>${escapeHtmlBasic(this.actor.name)}</strong> with these changes and save the build plan?</p><p>${changedSummary.join(" &middot; ")}</p><p><em>Previous sheet state is backed up for rollback.</em></p>`,
           });
           if (!confirmed) return;
         }
@@ -1806,7 +1804,7 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
           );
         }
         if (this.#state.useFractionalBaseBonuses) {
-          details.push("fractional BAB/saves enabled (PU p. 96)");
+          details.push("fractional BAB/saves enabled");
         }
         const prestigeCount = Object.values(this.#state.prestigeClassLevels ?? {}).filter((v) => Number(v) > 0).length;
         if (prestigeCount > 0) {

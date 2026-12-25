@@ -94,17 +94,6 @@
   overflow-wrap: anywhere;
 }
 
-.pf1-subsystems-subtitle {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--pf1n-space-1);
-  font-size: var(--pf1n-fs-xs);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--pf1n-ink-muted);
-}
-
 .pf1-subsystems-tabs {
   flex: 0 0 auto;
   min-width: 0;
@@ -338,13 +327,6 @@
 
 .pf1-subsystems-unauthorized {
   margin: var(--pf1n-space-4);
-}
-
-.pf1-subsystems-footer {
-  justify-content: flex-start;
-  padding: var(--pf1n-space-1) var(--pf1n-space-4);
-  font-size: var(--pf1n-fs-xs);
-  color: var(--pf1n-ink-muted);
 }
 
 .pf1-next-subsystems-hub-window .pf1-subsystems-btn:focus-visible,
