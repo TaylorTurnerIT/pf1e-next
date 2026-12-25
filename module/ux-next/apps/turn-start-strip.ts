@@ -45,6 +45,22 @@ export interface TurnStartPrompt {
   readonly actionable: boolean;
 }
 
+export interface TurnStartTickUndoSnapshot {
+  readonly actorUuid: string;
+  readonly label?: string;
+  readonly round?: number;
+  readonly turn?: number;
+  readonly undone?: boolean;
+  readonly hpBefore?: {
+    readonly value: number;
+    readonly temp: number;
+    readonly nonlethal: number;
+  };
+  readonly itemUsesBefore?: Readonly<Record<string, number>>;
+  readonly removedConditionIds?: readonly string[];
+  readonly addedConditionIds?: readonly string[];
+}
+
 export interface TurnStartActorInput {
   readonly id: string;
   readonly name: string;
@@ -78,6 +94,15 @@ export interface TurnStartActorInput {
   readonly activeResourceModes?: readonly string[];
   /** Current remaining units keyed by canonical `poolTag` (`rage`, `bloodrage`, `bardic-performance`, `inquisitor-bane`). */
   readonly resourcePools?: Readonly<Record<string, number>>;
+  /** Latest automatic turn-start tick snapshot when a tick fired on this turn (hidden when null or already undone). */
+  readonly lastTurnTickUndo?: TurnStartTickUndoSnapshot | null;
+  /** Optional Foundry actor flags fallback (`actor.flags?.["pf1-next"]?.lastTurnTickUndo`). */
+  readonly flags?: Readonly<Record<string, Readonly<Record<string, unknown>> | undefined>>;
+  /** Optional transient runtime property fallback (`actor._pf1NextLastTurnTickUndo`). */
+  readonly _pf1NextLastTurnTickUndo?: TurnStartTickUndoSnapshot | null;
+  /** Optional active combat round/turn used to suppress stale prior-turn tick undo snapshots. */
+  readonly currentRound?: number | null;
+  readonly currentTurn?: number | null;
 }
 
 export interface TurnStartStripContext {
@@ -88,6 +113,48 @@ export interface TurnStartStripContext {
   readonly deathThresholdHp?: number;
   readonly hardToKillActive?: boolean;
   readonly stanceTickResult?: TurnStartModeTickResult | null;
+  readonly hasTurnTickUndo?: boolean;
+  readonly turnTickUndo?: TurnStartTickUndoSnapshot | null;
+}
+
+function resolveActiveTurnTickUndo(actor: TurnStartActorInput): TurnStartTickUndoSnapshot | null {
+  const fromFlag = actor.flags?.["pf1-next"]?.lastTurnTickUndo;
+  const raw = actor.lastTurnTickUndo
+    ?? (fromFlag && typeof fromFlag === "object" ? (fromFlag as TurnStartTickUndoSnapshot) : null)
+    ?? actor._pf1NextLastTurnTickUndo
+    ?? null;
+  if (!raw || typeof raw !== "object") return null;
+  if (raw.undone === true) return null;
+  const actorUuid = typeof raw.actorUuid === "string" ? raw.actorUuid.trim() : "";
+  if (!actorUuid) return null;
+
+  if (
+    typeof actor.currentRound === "number"
+    && Number.isFinite(actor.currentRound)
+    && typeof raw.round === "number"
+    && Number.isFinite(raw.round)
+    && raw.round !== actor.currentRound
+  ) {
+    return null;
+  }
+  if (
+    typeof actor.currentTurn === "number"
+    && Number.isFinite(actor.currentTurn)
+    && typeof raw.turn === "number"
+    && Number.isFinite(raw.turn)
+    && raw.turn !== actor.currentTurn
+  ) {
+    return null;
+  }
+
+  return {
+    ...raw,
+    actorUuid,
+    label: typeof raw.label === "string" && raw.label.trim().length > 0
+      ? raw.label.trim()
+      : "Undo last turn tick",
+    undone: false,
+  };
 }
 
 function hasStatus(statuses: ReadonlySet<string> | readonly string[] | undefined, key: string): boolean {
@@ -104,14 +171,31 @@ export function buildTurnStartStripContext(
   options: { readonly isGM?: boolean } = {},
 ): TurnStartStripContext {
   if (!actor) {
-    return { shouldDisplay: false, actorId: "", actorName: "", prompts: [] };
+    return {
+      shouldDisplay: false,
+      actorId: "",
+      actorName: "",
+      prompts: [],
+      hasTurnTickUndo: false,
+      turnTickUndo: null,
+    };
   }
 
   // Privacy & ownership gate: NPCs never show periodic ticks to players
   const viewerAuthorized = actor.hasPlayerOwner ? Boolean(actor.isOwner || options.isGM) : Boolean(options.isGM);
   if (!viewerAuthorized) {
-    return { shouldDisplay: false, actorId: actor.id, actorName: actor.name, prompts: [] };
+    return {
+      shouldDisplay: false,
+      actorId: actor.id,
+      actorName: actor.name,
+      prompts: [],
+      hasTurnTickUndo: false,
+      turnTickUndo: null,
+    };
   }
+
+  const turnTickUndo = resolveActiveTurnTickUndo(actor);
+  const hasTurnTickUndo = turnTickUndo !== null;
 
   const isResolved = (kind: string): boolean => hasStatus(actor.resolvedKinds, kind);
   const lifeState: HpActorLifeState = {
@@ -143,13 +227,15 @@ export function buildTurnStartStripContext(
     : deathEval.isDead;
   if (effectiveIsDead) {
     return {
-      shouldDisplay: false,
+      shouldDisplay: hasTurnTickUndo,
       actorId: actor.id,
       actorName: actor.name,
       prompts: [],
       deathThresholdHp: effectiveDeathThreshold,
       hardToKillActive,
       stanceTickResult: null,
+      hasTurnTickUndo,
+      turnTickUndo,
     };
   }
   const hasActiveRegen = deathEval.hasActiveRegeneration;
@@ -282,13 +368,15 @@ export function buildTurnStartStripContext(
   }
 
   return {
-    shouldDisplay: prompts.length > 0,
+    shouldDisplay: prompts.length > 0 || hasTurnTickUndo,
     actorId: actor.id,
     actorName: actor.name,
     prompts,
     deathThresholdHp: effectiveDeathThreshold,
     hardToKillActive,
     stanceTickResult,
+    hasTurnTickUndo,
+    turnTickUndo,
   };
 }
 

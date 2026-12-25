@@ -28,9 +28,12 @@
         </button>
       {{/if}}
       {{#if actions.damage}}
-        <button type="button" class="pf1-next-action-btn" data-action="pf1-next-apply-damage" data-total="{{actions.damage.totalRaw}}" data-pre-mitigated="false">
-          {{actions.damage.label}}
-        </button>
+        <span class="pf1-next-card__action-group">
+          <button type="button" class="pf1-next-action-btn" data-action="pf1-next-apply-damage" data-total="{{actions.damage.totalRaw}}" data-pre-mitigated="false">
+            {{actions.damage.label}}
+          </button>
+          <span class="pf1-next-card__undo-slot" data-undo-slot="damage"></span>
+        </span>
       {{/if}}
       {{#if actions.rollNpcSaves}}
         <button type="button" class="pf1-next-action-btn" data-action="pf1-next-roll-npc-saves">
@@ -38,14 +41,20 @@
         </button>
       {{/if}}
       {{#if actions.applyAll}}
-        <button type="button" class="pf1-next-action-btn pf1-next-action-btn--primary" data-action="pf1-next-apply-all-damage" data-total="{{actions.applyAll.totalDamage}}">
-          {{actions.applyAll.label}}
-        </button>
+        <span class="pf1-next-card__action-group">
+          <button type="button" class="pf1-next-action-btn pf1-next-action-btn--primary" data-action="pf1-next-apply-all-damage" data-total="{{actions.applyAll.totalDamage}}">
+            {{actions.applyAll.label}}
+          </button>
+          <span class="pf1-next-card__undo-slot" data-undo-slot="spell-all"></span>
+        </span>
       {{/if}}
       {{#if actions.effect}}
-        <button type="button" class="pf1-next-action-btn" data-action="pf1-next-apply-effect" data-uuid="{{actions.effect.uuid}}">
-          {{actions.effect.label}}
-        </button>
+        <span class="pf1-next-card__action-group">
+          <button type="button" class="pf1-next-action-btn" data-action="pf1-next-apply-effect" data-uuid="{{actions.effect.uuid}}">
+            {{actions.effect.label}}
+          </button>
+          <span class="pf1-next-card__undo-slot" data-undo-slot="effect"></span>
+        </span>
       {{/if}}
       {{#if actions.template}}
         <button type="button" class="pf1-next-action-btn" data-action="pf1-next-template" data-template-type="{{actions.template.type}}" data-distance="{{actions.template.distance}}">
@@ -83,14 +92,18 @@
                   ½
                 </button>
               {{/if}}
+              <span class="pf1-next-card__undo-slot" data-undo-slot="target-{{target.targetId}}"></span>
             </span>
           </div>
           {{#if target.conditionActions.length}}
             <div class="target-conditions">
               {{#each target.conditionActions as |cond|}}
-                <button type="button" class="pf1-next-card__btn pf1-next-card__btn--condition" data-action="applyConditionNext" data-condition-id="{{cond.conditionId}}" data-target-id="{{cond.targetId}}"{{#if cond.targetUuid}} data-target-uuid="{{cond.targetUuid}}"{{/if}}{{#if cond.duration}} data-duration="{{cond.duration}}"{{/if}}>
-                  Apply {{cond.label}}
-                </button>
+                <span class="pf1-next-card__condition-entry">
+                  <button type="button" class="pf1-next-card__btn pf1-next-card__btn--condition" data-action="applyConditionNext" data-condition-id="{{cond.conditionId}}" data-target-id="{{cond.targetId}}"{{#if cond.targetUuid}} data-target-uuid="{{cond.targetUuid}}"{{/if}}{{#if cond.duration}} data-duration="{{cond.duration}}"{{/if}}>
+                    Apply {{cond.label}}
+                  </button>
+                  <span class="pf1-next-card__undo-slot" data-undo-slot="condition-{{cond.targetId}}-{{cond.conditionId}}"></span>
+                </span>
               {{/each}}
             </div>
           {{/if}}

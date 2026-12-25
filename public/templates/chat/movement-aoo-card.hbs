@@ -1,0 +1,93 @@
+{{!--
+  PF1e-Next Movement AoO & Acrobatics Tumble Chat Card
+  Strict Privacy & Zero Clutter:
+  - Public card shows visible provoking foes without exposing enemy CMD to non-GM players.
+  - Exact DCs appear ONLY when `showExactDc` is true (GM view or GM Privacy disabled).
+  - Hidden/invisible provoking foes are posted separately as a GM-whispered ambush card.
+--}}
+<article
+  class="pf1-next-card pf1-next-movement-card"
+  data-mover-id="{{moverTokenId}}"
+  {{#if moverTokenUuid}}data-mover-uuid="{{moverTokenUuid}}"{{/if}}
+  data-ambush="{{#if isAmbushWhisper}}true{{else}}false{{/if}}"
+  data-dismissed="{{#if dismissed}}true{{else}}false{{/if}}"
+>
+  <header class="pf1-next-card__header">
+    <div class="pf1-next-card__title-group">
+      <h3 class="pf1-next-card__title">{{cardTitle}}</h3>
+      <p class="pf1-next-card__subtitle">
+        <span>{{moverName}}</span>
+        <span class="pf1-next-card__sep" aria-hidden="true">·</span>
+        <span>{{totalDistanceFt}} ft.</span>
+        <span class="pf1-next-card__sep" aria-hidden="true">·</span>
+        <span>{{modeLabel}}</span>
+      </p>
+      {{#if acrobaticsSummary}}
+        <p class="pf1-next-card__subtitle">{{acrobaticsSummary}}</p>
+      {{/if}}
+    </div>
+  </header>
+
+  {{#if (or canRollAcrobatics (not dismissed))}}
+    <div class="pf1-next-movement-card__controls">
+      {{#if canRollAcrobatics}}
+        <button
+          type="button"
+          class="pf1-next-card__btn pf1-next-card__btn--apply"
+          data-action="rollMovementAcrobatics"
+          data-mover-id="{{moverTokenId}}"
+          {{#if moverTokenUuid}}data-mover-uuid="{{moverTokenUuid}}"{{/if}}
+          aria-label="Roll Acrobatics to tumble"
+          data-tooltip="Roll Acrobatics (Tumble)"
+        >Roll Acrobatics (Tumble)</button>
+      {{/if}}
+      {{#unless dismissed}}
+        <button
+          type="button"
+          class="pf1-next-card__btn pf1-next-card__btn--subtle"
+          data-action="dismissMovementAoo"
+          aria-label="Dismiss movement prompt"
+          data-tooltip="Dismiss movement prompt"
+        >Dismiss</button>
+      {{/unless}}
+    </div>
+  {{/if}}
+
+  <ul class="pf1-next-card__outcomes pf1-next-movement-card__list" aria-label="Threatening combatants">
+    {{#each threats}}
+      <li
+        class="pf1-next-card__row pf1-next-movement-card__row"
+        data-enemy-id="{{this.enemyId}}"
+        data-status="{{this.status}}"
+      >
+        <div class="pf1-next-card__row-main">
+          <span class="pf1-next-card__attack-label">{{this.enemyName}}</span>
+          <span class="pf1-next-card__actions">
+            {{#if this.throughEnemySpace}}
+              <span class="pf1-next-card__tag">Through Space</span>
+            {{/if}}
+            {{#if ../showExactDc}}
+              {{#if this.dcLabel}}
+                <span class="pf1-next-card__tag">{{this.dcLabel}}</span>
+              {{/if}}
+            {{/if}}
+            <span class="pf1-next-card__badge pf1-next-movement-card__badge--{{this.statusClass}}">{{this.statusLabel}}</span>
+            {{#if this.canRollAoo}}
+              <button
+                type="button"
+                class="pf1-next-card__btn {{#if this.noAoosRemaining}}pf1-next-card__btn--subtle{{else}}pf1-next-card__btn--apply{{/if}}"
+                data-action="rollMovementAoo"
+                data-enemy-id="{{this.enemyId}}"
+                {{#if this.enemyUuid}}data-enemy-uuid="{{this.enemyUuid}}"{{/if}}
+                data-mover-id="{{../moverTokenId}}"
+                {{#if ../moverTokenUuid}}data-mover-uuid="{{../moverTokenUuid}}"{{/if}}
+                aria-label="Roll Attack of Opportunity for {{this.enemyName}}"
+                data-tooltip="{{#if this.noAoosRemaining}}0 AoOs remaining this round{{else}}Roll AoO ({{this.aoosRemaining}}/{{this.aoosMax}} remaining){{/if}}"
+              >Roll AoO ({{this.aoosRemaining}}/{{this.aoosMax}})</button>
+            {{/if}}
+          </span>
+        </div>
+      </li>
+    {{/each}}
+  </ul>
+</article>

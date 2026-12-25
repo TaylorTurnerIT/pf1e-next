@@ -42,6 +42,7 @@ import {
   withCardLock,
   withOrderedLocks,
 } from "./actor-lock";
+import type { ActorHealthSnapshot } from "./chat/apply-history";
 import {
   evaluateCardAutomationEligibility,
   getLocalGmSessionId,
@@ -1551,11 +1552,58 @@ function resolveActorInlineCheckMod(
   return -energyDrainPenalty;
 }
 
+export interface SpellUndoHealthEntry {
+  readonly actorUuid: string;
+  readonly before: ActorHealthSnapshot;
+  readonly after: ActorHealthSnapshot;
+}
+
+export interface SpellCreatedEffectRef {
+  readonly actorUuid: string;
+  readonly actor: unknown;
+  readonly itemIds: readonly string[];
+  readonly effectName: string;
+}
+
+export interface SpellActionOutcome extends ChatActionOutcome {
+  readonly undoEntries?: readonly SpellUndoHealthEntry[];
+  readonly undoActorsByUuid?: ReadonlyMap<string, unknown>;
+  readonly appliedPublicButtonKeys?: readonly string[];
+  readonly appliedPrivateButtonKeys?: readonly string[];
+  readonly hiddenActorUuids?: ReadonlySet<string>;
+  readonly createdEffectRefs?: readonly SpellCreatedEffectRef[];
+}
+
+function captureSpellActorHealthSnapshot(actor: unknown): ActorHealthSnapshot {
+  const rec = actor as {
+    id?: string;
+    uuid?: string;
+    system?: {
+      attributes?: {
+        hp?: { value?: number; temp?: number; nonlethal?: number };
+        vigor?: { value?: number; temp?: number };
+        wounds?: { value?: number };
+      };
+    };
+  } | null;
+  const attrs = rec?.system?.attributes ?? {};
+  const hp = attrs.hp ?? {};
+  return {
+    actorUuid: String(rec?.uuid ?? rec?.id ?? "unknown"),
+    hp: Number(hp.value ?? 0),
+    temp: Number(hp.temp ?? 0),
+    nonlethal: Number(hp.nonlethal ?? 0),
+    ...(typeof attrs.vigor?.value === "number" ? { vigor: attrs.vigor.value } : {}),
+    ...(typeof attrs.vigor?.temp === "number" ? { tempVigor: attrs.vigor.temp } : {}),
+    ...(typeof attrs.wounds?.value === "number" ? { wounds: attrs.wounds.value } : {}),
+  };
+}
+
 export async function handlePF1NextSpellOrEnricherAction(
   payload: ChatActionPayload & { readonly width?: number | null },
   message: MessageLikeRecord | null,
   runtime: FoundryRuntimeAdapter,
-): Promise<ChatActionOutcome> {
+): Promise<SpellActionOutcome> {
   const notify = runtime.ui?.notifications ?? (globalThis as { ui?: FoundryRuntimeAdapter["ui"] }).ui?.notifications;
   const msgFlags = message?.flags?.["pf1-next"];
   const msgId = typeof message?.id === "string" && message.id.length > 0 ? message.id : null;
@@ -1837,6 +1885,11 @@ export async function handlePF1NextSpellOrEnricherAction(
         const privateAppliedMap = readPrivateAppliedButtons(msgId, runtime);
         const newlyAppliedPublicKeys: Record<string, boolean> = {};
         const newlyAppliedPrivateKeys: Record<string, boolean> = {};
+        const undoBeforeByUuid = new Map<string, ActorHealthSnapshot>();
+        const undoAfterByUuid = new Map<string, ActorHealthSnapshot>();
+        const undoActorsByUuid = new Map<string, unknown>();
+        const collectedOpIds: string[] = [];
+        const hiddenActorUuids = new Set<string>();
         let totalAppliedTargets = 0;
         let skippedHiddenCount = 0;
         let pendingSaveCount = 0;
@@ -1886,6 +1939,13 @@ export async function handlePF1NextSpellOrEnricherAction(
           const foundTok = resolveTokenByRef(outcome.targetId, outcome.targetUuid, runtime);
           const actorRec = foundTok?.actor as { uuid?: string; id?: string } | undefined;
           const targetStorageKey = String(actorRec?.uuid ?? actorRec?.id ?? outcome.targetUuid ?? outcome.targetId);
+          if (actorRec && !undoBeforeByUuid.has(targetStorageKey)) {
+            undoBeforeByUuid.set(targetStorageKey, captureSpellActorHealthSnapshot(actorRec));
+            undoActorsByUuid.set(targetStorageKey, actorRec);
+          }
+          if (isHiddenOrSecret) {
+            hiddenActorUuids.add(targetStorageKey);
+          }
           const opId = msgId
             ? buildCanonicalOpId({
                 messageId: msgId,
@@ -1929,6 +1989,12 @@ export async function handlePF1NextSpellOrEnricherAction(
           );
           if (res.applied || (res.mitigatedZeroCount ?? 0) > 0) {
             totalAppliedTargets += 1;
+            if (Array.isArray(res.appliedOpIds)) {
+              collectedOpIds.push(...res.appliedOpIds);
+            }
+            if (actorRec) {
+              undoAfterByUuid.set(targetStorageKey, captureSpellActorHealthSnapshot(actorRec));
+            }
             if (isHiddenOrSecret) {
               newlyAppliedPrivateKeys[rowKey] = true;
             } else {
@@ -1954,7 +2020,26 @@ export async function handlePF1NextSpellOrEnricherAction(
             // Non-fatal
           }
         }
-        return { missing: false, totalAppliedTargets, skippedHiddenCount, pendingSaveCount, pendingSrCount };
+        const undoEntries: SpellUndoHealthEntry[] = [];
+        for (const [uuid, afterSnap] of undoAfterByUuid) {
+          const beforeSnap = undoBeforeByUuid.get(uuid);
+          if (beforeSnap) {
+            undoEntries.push({ actorUuid: uuid, before: beforeSnap, after: afterSnap });
+          }
+        }
+        return {
+          missing: false,
+          totalAppliedTargets,
+          skippedHiddenCount,
+          pendingSaveCount,
+          pendingSrCount,
+          undoEntries,
+          undoActorsByUuid,
+          collectedOpIds,
+          appliedPublicButtonKeys: Object.keys(newlyAppliedPublicKeys),
+          appliedPrivateButtonKeys: Object.keys(newlyAppliedPrivateKeys),
+          hiddenActorUuids,
+        };
       }),
     );
 
@@ -1984,6 +2069,20 @@ export async function handlePF1NextSpellOrEnricherAction(
       pendingSaveCount: batchResult.pendingSaveCount,
       pendingSrCount: batchResult.pendingSrCount,
       fullyApplied,
+      ...(batchResult.collectedOpIds?.length ? { appliedOpIds: batchResult.collectedOpIds } : {}),
+      ...(batchResult.undoEntries?.length ? { undoEntries: batchResult.undoEntries } : {}),
+      ...(batchResult.undoActorsByUuid && batchResult.undoActorsByUuid.size > 0
+        ? { undoActorsByUuid: batchResult.undoActorsByUuid }
+        : {}),
+      ...(batchResult.appliedPublicButtonKeys?.length
+        ? { appliedPublicButtonKeys: batchResult.appliedPublicButtonKeys }
+        : {}),
+      ...(batchResult.appliedPrivateButtonKeys?.length
+        ? { appliedPrivateButtonKeys: batchResult.appliedPrivateButtonKeys }
+        : {}),
+      ...(batchResult.hiddenActorUuids && batchResult.hiddenActorUuids.size > 0
+        ? { hiddenActorUuids: batchResult.hiddenActorUuids }
+        : {}),
     };
   }
 
@@ -2106,6 +2205,21 @@ export async function handlePF1NextSpellOrEnricherAction(
     }
     const durationSeconds = parseEffectDurationSeconds(payload.duration);
     const effectName = String(sourceDoc.name ?? uuid.split(".").pop() ?? "Effect");
+    const readActorItemIds = (a: unknown): Set<string> => {
+      const ids = new Set<string>();
+      const items = (a as { items?: Iterable<{ id?: string; _id?: string }> } | null)?.items;
+      if (items) {
+        for (const it of items) {
+          const id = String(it?.id ?? it?._id ?? "");
+          if (id) ids.add(id);
+        }
+      }
+      return ids;
+    };
+    const beforeIdsByActor = new Map<object, Set<string>>();
+    for (const target of owned) {
+      beforeIdsByActor.set(target as object, readActorItemIds(target));
+    }
     const res = await applyToAllTargets(owned, {
       uuid,
       name: effectName,
@@ -2116,12 +2230,32 @@ export async function handlePF1NextSpellOrEnricherAction(
         ? { system: sourceDoc.system as Record<string, unknown> }
         : {}),
     });
+    const createdEffectRefs: SpellCreatedEffectRef[] = [];
+    for (const target of owned) {
+      const beforeIds = beforeIdsByActor.get(target as object) ?? new Set<string>();
+      const afterIds = readActorItemIds(target);
+      const newlyCreated: string[] = [];
+      for (const id of afterIds) {
+        if (!beforeIds.has(id)) newlyCreated.push(id);
+      }
+      const actorRec = target as { uuid?: string; id?: string };
+      createdEffectRefs.push({
+        actorUuid: String(actorRec.uuid ?? actorRec.id ?? "unknown"),
+        actor: target,
+        itemIds: newlyCreated,
+        effectName,
+      });
+    }
     if (res.appliedCount > 0) {
       notify?.info?.(`Applied ${effectName} to ${res.appliedCount} target(s).`);
     } else {
       notify?.warn?.(`Could not apply ${effectName} to any target.`);
     }
-    return { applied: res.appliedCount > 0, count: res.appliedCount };
+    return {
+      applied: res.appliedCount > 0,
+      count: res.appliedCount,
+      ...(res.appliedCount > 0 && createdEffectRefs.length > 0 ? { createdEffectRefs } : {}),
+    };
   }
 
   // 6. Re-place AoE Template / Inline `@Template[type:burst|distance:20|width:10]`

@@ -4,6 +4,7 @@
   <header class="pf1n-app-header pf1-subsystems-header">
     <div class="pf1-subsystems-title-group">
       <h2 class="pf1-subsystems-title">{{actorName}}</h2>
+      <span class="pf1-subsystems-subtitle"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Subsystems Hub</span>
     </div>
     <div class="pf1n-segmented" role="group" aria-label="Tab visibility filter">
       <button
@@ -63,7 +64,7 @@
       {{#with companions}}
         <div class="pf1n-grid-2 pf1n-grid-2--fill-odd pf1-subsystems-grid" role="tabpanel" aria-label="Multi-Body Companions">
           <article class="pf1n-card pf1-subsystems-card">
-            <h3 class="pf1n-card-title"><i class="fa-solid fa-paw" aria-hidden="true"></i> Animal Companion</h3>
+            <h3 class="pf1n-card-title"><i class="fa-solid fa-paw" aria-hidden="true"></i> Animal Companion (CRB Table 3-8)</h3>
             <dl class="pf1n-kv pf1-subsystems-kv">
               <div><dt>Effective Druid Level</dt><dd>{{animalCompanion.effectiveDruidLevel}}</dd></div>
               <div><dt>Boon Companion Bonus</dt><dd>+{{animalCompanion.boonCompanionBonus}}</dd></div>
@@ -106,7 +107,7 @@
           </article>
 
           <article class="pf1n-card pf1-subsystems-card">
-            <h3 class="pf1n-card-title"><i class="fa-solid fa-crow" aria-hidden="true"></i> Familiar Bond</h3>
+            <h3 class="pf1n-card-title"><i class="fa-solid fa-crow" aria-hidden="true"></i> Familiar Bond (CRB p. 82)</h3>
             <dl class="pf1n-kv pf1-subsystems-kv">
               <div><dt>Master Level</dt><dd>{{familiar.effectiveMasterLevel}}</dd></div>
               <div><dt>HP / Int / NA</dt><dd>{{familiar.maxHp}} / {{familiar.intelligence}} / +{{familiar.naturalArmorBonus}}</dd></div>
@@ -138,7 +139,7 @@
           </article>
 
           <article class="pf1n-card pf1-subsystems-card">
-            <h3 class="pf1n-card-title"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Eidolon &amp; Synthesist</h3>
+            <h3 class="pf1n-card-title"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Eidolon &amp; Synthesist (APG / UM)</h3>
             {{#if hasEidolon}}
               {{#with eidolon}}
                 <dl class="pf1n-kv pf1-subsystems-kv">
@@ -210,7 +211,7 @@
           </article>
 
           <article class="pf1n-card pf1-subsystems-card">
-            <h3 class="pf1n-card-title"><i class="fa-solid fa-users" aria-hidden="true"></i> Leadership</h3>
+            <h3 class="pf1n-card-title"><i class="fa-solid fa-users" aria-hidden="true"></i> Leadership (CRB p. 129)</h3>
             <dl class="pf1n-kv pf1-subsystems-kv">
               <div><dt>Eligible</dt><dd>{{#if leadership.eligible}}Yes{{else}}No (L7+ &amp; Feat){{/if}}</dd></div>
               <div><dt>Derived Score</dt><dd>{{leadership.derivedScore}}</dd></div>
@@ -268,6 +269,52 @@
               {{/each}}
             </ul>
           </article>
+
+          {{#if showPhantomCard}}
+            <article class="pf1n-card pf1-subsystems-card">
+              <h3 class="pf1n-card-title"><i class="fa-solid fa-ghost" aria-hidden="true"></i> Spiritualist Phantom (OA pp. 72&ndash;76)</h3>
+              <dl class="pf1n-kv pf1-subsystems-kv">
+                <div><dt>HD / BAB</dt><dd>{{phantom.hitDice}} HD / +{{phantom.baseAttackBonus}}</dd></div>
+                <div><dt>Saves (F/R/W)</dt><dd>+{{phantom.baseSaves.fort}} / +{{phantom.baseSaves.ref}} / +{{phantom.baseSaves.will}}</dd></div>
+                <div><dt>Defense</dt><dd>{{#if phantom.isIncorporeal}}Incorporeal (+{{phantom.deflectionAcBonus}} Defl){{else}}NA +{{phantom.naturalArmorBonus}}{{#if phantom.drSlashing}} &middot; DR {{phantom.drSlashing}}/slash{{/if}}{{/if}}</dd></div>
+                <div><dt>Slam / Tether</dt><dd>{{phantom.slamDamageDie}} / {{phantom.ethericTetherMaxRangeFeet}} ft.</dd></div>
+                <div><dt>Shared Consciousness</dt><dd>{{#if phantom.sharedConsciousnessActive}}Active (+{{phantom.sharedConsciousnessWillBonus}} Will vs mind){{else}}Inactive{{/if}}</dd></div>
+              </dl>
+              <label class="pf1-subsystems-field">
+                <span>Emotional Focus</span>
+                <span class="pf1n-select-wrap">
+                  <select data-role="phantom-focus-select" aria-label="Phantom Emotional Focus">
+                    {{#each phantomEmotionalFocusOptions}}
+                      <option value="{{value}}" {{#if isSelected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                </span>
+              </label>
+              <label class="pf1-subsystems-field">
+                <span>Manifestation</span>
+                <span class="pf1n-select-wrap">
+                  <select data-role="phantom-manifestation-select" aria-label="Phantom Manifestation Mode">
+                    {{#each phantomManifestationOptions}}
+                      <option value="{{value}}" {{#if isSelected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                </span>
+              </label>
+            </article>
+          {{/if}}
+
+          {{#if showShadowCompanionCard}}
+            <article class="pf1n-card pf1-subsystems-card">
+              <h3 class="pf1n-card-title"><i class="fa-solid fa-moon" aria-hidden="true"></i> Shadowdancer Shadow Companion (CRB p. 385)</h3>
+              <dl class="pf1n-kv pf1-subsystems-kv">
+                <div><dt>Status</dt><dd>{{#if hasShadowCompanion}}Active (SD L{{shadowdancerLevel}}){{else}}Unlocks at SD L3{{/if}}</dd></div>
+                <div><dt>Master HD / Shadow HP</dt><dd>{{shadowMasterHd}} HD / {{shadowCompanion.maxHp}} HP (1/2 master)</dd></div>
+                <div><dt>BAB / Saves (F/R/W)</dt><dd>+{{shadowCompanion.baseAttackBonus}} / +{{shadowCompanion.saves.fort}} / +{{shadowCompanion.saves.ref}} / +{{shadowCompanion.saves.will}}</dd></div>
+                <div><dt>Touch Attack</dt><dd>{{shadowCompanion.strengthDamageDie}} Str damage (Incorporeal Undead)</dd></div>
+                <div><dt>Create Spawn</dt><dd>No (cannot create spawn)</dd></div>
+              </dl>
+            </article>
+          {{/if}}
         </div>
       {{/with}}
     {{/if}}
@@ -280,6 +327,7 @@
             <dl class="pf1n-kv pf1-subsystems-kv">
               <div><dt>Current Burn</dt><dd>{{kineticistCurrentBurn}} / {{kineticistBlast.dailyBurnCap}}</dd></div>
               <div><dt>Max Burn / Round</dt><dd>{{kineticistBlast.maxBurnPerRound}}</dd></div>
+              <div><dt>Internal Buffer</dt><dd>{{kineticistInternalBufferRemaining}} / {{kineticistInternalBufferCap}}</dd></div>
               <div><dt>Supercharge (L11+)</dt><dd>{{#if kineticistBlast.superchargeActive}}Active{{else}}Inactive{{/if}}</dd></div>
               <div><dt>Overflow Fortification</dt><dd>{{kineticistBlast.overflowFortificationChancePct}}%</dd></div>
               <div><dt>Nonlethal Damage</dt><dd>{{kineticistBlast.nonlethalDamage}}</dd></div>
@@ -322,15 +370,26 @@
               <div><dt>Thought DC Penalty</dt><dd>+{{psychicCast.thoughtDcPenalty}}</dd></div>
               <div><dt>Concentration DC</dt><dd>{{psychicCast.concentrationDc}}</dd></div>
               <div><dt>Phrenic Remaining</dt><dd>{{psychicCast.phrenicRemainingAfter}} / {{psychicCast.maxPhrenicPool}}</dd></div>
-              <div><dt>Logical / Intuitive</dt><dd>{{#if psychicHasLogicalSpell}}Logical{{else}}Emotion{{/if}} / {{#if psychicHasIntuitiveSpell}}Intuitive{{else}}Thought{{/if}}</dd></div>
+              <div><dt>Centered / Logical / Intuitive</dt><dd>{{#if psychicCentered}}Centered{{else}}Uncentered{{/if}} / {{#if psychicHasLogicalSpell}}Logical{{else}}Emotion{{/if}} / {{#if psychicHasIntuitiveSpell}}Intuitive{{else}}Thought{{/if}}</dd></div>
               <div><dt>Status</dt><dd>{{#if psychicCast.canCast}}Can Cast{{else}}Blocked{{/if}}</dd></div>
             </dl>
+            <label class="pf1-subsystems-field">
+              <span>Phrenic Amplification</span>
+              <span class="pf1n-select-wrap">
+                <select data-role="psychic-amplification-select" aria-label="Phrenic Amplification">
+                  {{#each psychicAmplificationOptions}}
+                    <option value="{{id}}" {{#if isSelected}}selected{{/if}} {{#if locked}}disabled{{/if}}>{{label}}</option>
+                  {{/each}}
+                </select>
+              </span>
+            </label>
             <div class="pf1n-action-row pf1-subsystems-actions">
               <button
                 type="button"
                 class="pf1n-btn pf1-subsystems-btn"
                 data-action="psychicSpendPhrenic"
                 data-points="1"
+                data-amplification="{{psychicSelectedAmplification}}"
                 {{#unless canSpendPhrenic}}disabled data-tooltip="{{spendPhrenicDisabledReason}}"{{/unless}}
               >
                 Spend 1 Phrenic
@@ -342,6 +401,15 @@
                 {{#unless canRestPhrenic}}disabled data-tooltip="{{restPhrenicDisabledReason}}"{{/unless}}
               >
                 Rest Phrenic
+              </button>
+              <button
+                type="button"
+                class="pf1n-btn pf1-subsystems-btn"
+                data-action="psychicSpendPhrenic"
+                data-points="0"
+                data-centered="{{#if psychicCentered}}false{{else}}true{{/if}}"
+              >
+                {{#if psychicCentered}}Uncenter{{else}}Center{{/if}}
               </button>
               <button
                 type="button"
@@ -369,9 +437,19 @@
             <dl class="pf1n-kv pf1-subsystems-kv">
               <div><dt>Hypnotic Will Penalty</dt><dd>{{mesmeristStare.willSavePenalty}}</dd></div>
               <div><dt>Painful Stare</dt><dd>{{#if mesmeristAlreadyTriggeredThisRound}}Used This Round{{else}}Ready (+{{mesmeristStare.flatBonusDamage}}){{/if}}</dd></div>
-              <div><dt>Medium Spirit</dt><dd>{{mediumSpiritLabel}} ({{mediumResult.influenceAfter}}/5)</dd></div>
-              <div><dt>Spirit Penalty / Lock</dt><dd>{{mediumResult.spiritPenalty}}{{#if mediumResult.npcTakeoverLocked}} (NPC Takeover){{/if}}</dd></div>
+              <div><dt>Medium Spirit</dt><dd>{{mediumSpiritLabel}} ({{mediumResult.influenceAfter}}/5){{#if mediumResult.npcTakeoverLocked}} <span class="pf1n-tag pf1n-tag--danger">NPC Lock</span>{{/if}}</dd></div>
+              <div><dt>Spirit Bonus / Surge</dt><dd>+{{mediumResult.spiritBonus}} / {{mediumSpiritSurgeDie}} ({{mediumSpiritSurgesUsed}} used){{#if mediumResult.spiritPenaltyActive}} &middot; {{mediumResult.spiritPenalty}} pen{{/if}}</dd></div>
             </dl>
+            <label class="pf1-subsystems-field">
+              <span>Medium Spirit</span>
+              <span class="pf1n-select-wrap">
+                <select data-role="medium-spirit-select" aria-label="Medium Spirit">
+                  {{#each mediumSpirits}}
+                    <option value="{{value}}" {{#if isSelected}}selected{{/if}}>{{label}}</option>
+                  {{/each}}
+                </select>
+              </span>
+            </label>
             <label class="pf1-subsystems-field">
               <span>Painful Stare Trigger</span>
               <span class="pf1n-select-wrap">
@@ -400,6 +478,15 @@
                 {{#unless canResetStareRound}}disabled data-tooltip="{{resetStareRoundDisabledReason}}"{{/unless}}
               >
                 Reset Round
+              </button>
+              <button
+                type="button"
+                class="pf1n-btn pf1-subsystems-btn"
+                data-action="mediumSpiritSurge"
+                data-spirit="{{mediumSpirit}}"
+                {{#unless canTriggerSpiritSurge}}disabled data-tooltip="{{triggerSpiritSurgeDisabledReason}}"{{/unless}}
+              >
+                Spirit Surge ({{mediumSpiritSurgeDie}})
               </button>
               <button
                 type="button"

@@ -44,6 +44,7 @@ import {
   normalizeHistoryState,
   planJumpToEntry,
   planRedoStep,
+  planUndoHistoryEntry,
   planUndoStep,
   recordResourceChange,
   shouldIgnoreHistoryShortcutTarget,
@@ -780,6 +781,177 @@ export async function jumpActorResourceHistory(actor, targetEntryId, options = {
 }
 
 /**
+ * Undoes a specific resource history entry by ID (per-row icon-only Undo button):
+ * refunds the accidental spell slot, Smite/Ki/Bomb/item use, or HP delta,
+ * marks the entry `undone: true` (blocking double-undo), appends a refund audit entry,
+ * and re-renders the open Resource History drawer cleanly.
+ *
+ * @param {object} actor
+ * @param {string} entryId
+ * @param {object} [options={}]
+ * @returns {Promise<object>}
+ */
+export async function undoResourceHistoryEntry(actor, entryId, options = {}) {
+  const runtime = options.runtime ?? globalThis;
+  const access = checkActorAccess(actor, runtime);
+  if (!access.allowed) {
+    return {
+      ok: false,
+      denied: true,
+      reason: access.reason,
+      isNpc: access.isNpc,
+      plan: null,
+      state: null,
+      warningMessage: null,
+    };
+  }
+
+  const result = await withActorLock(getActorLockKey(actor), async () => {
+    const actorUuid = getActorUuid(actor);
+    const currentState = readStateUnlocked(actor, runtime, options.npcStore) ?? createEmptyHistoryState(actorUuid);
+    const currentValues = options.currentValues ?? buildCurrentSnapshotForState(actor, currentState);
+    const user = runtime?.game?.user;
+
+    const plan = planUndoHistoryEntry(currentState, entryId, currentValues, {
+      strategy: options.strategy,
+      maxEntries: options.maxEntries ?? RESOURCE_HISTORY_LIMIT,
+      userId: typeof user?.id === "string" ? user.id : null,
+      userName: typeof user?.name === "string" ? user.name : null,
+    });
+
+    if (!plan.ok) {
+      return {
+        ok: false,
+        denied: false,
+        reason: plan.reason,
+        isNpc: access.isNpc,
+        plan,
+        state: currentState,
+        warningMessage: plan.warningMessage,
+      };
+    }
+
+    if (options.applyPatches !== false) {
+      await applyPlannedResourcePatches(actor, plan.patches);
+    }
+    await writeStateUnlocked(actor, plan.nextState, runtime, options.npcStore);
+
+    if (plan.warningMessage) {
+      runtime?.ui?.notifications?.warn?.(plan.warningMessage);
+    }
+
+    return {
+      ok: true,
+      denied: false,
+      reason: null,
+      isNpc: access.isNpc,
+      plan,
+      state: plan.nextState,
+      warningMessage: plan.warningMessage,
+    };
+  });
+
+  if (result.ok) {
+    const app = getSingletonAppsByActor(runtime).get(getActorUuid(actor));
+    if (app?.rendered && typeof app.render === "function") {
+      await app.render({ force: true });
+    }
+  }
+
+  return result;
+}
+
+/**
+ * Reverts the latest automatic turn-start tick snapshot on `actor`
+ * (Bleed, Fast Healing, Regeneration, or per-round stance pool spend)
+ * and marks the snapshot `undone: true` so it cannot double-undo.
+ *
+ * @param {object} actor
+ * @param {object | null} [snapshot=null]
+ * @param {object} [options={}]
+ * @returns {Promise<object>}
+ */
+export async function undoTurnTick(actor, snapshot = null, options = {}) {
+  const runtime = options.runtime ?? globalThis;
+  const access = checkActorAccess(actor, runtime);
+  if (!access.allowed) {
+    return { ok: false, denied: true, reason: access.reason };
+  }
+
+  return withActorLock(getActorLockKey(actor), async () => {
+    const snap = snapshot
+      ?? (typeof actor?.getFlag === "function"
+        ? actor.getFlag(RESOURCE_HISTORY_FLAG_SCOPE, "lastTurnTickUndo")
+        : actor?.flags?.[RESOURCE_HISTORY_FLAG_SCOPE]?.lastTurnTickUndo)
+      ?? actor?._pf1NextLastTurnTickUndo
+      ?? null;
+
+    if (!snap || typeof snap !== "object") {
+      return { ok: false, denied: false, reason: "missing-snapshot" };
+    }
+    if (snap.undone === true) {
+      return { ok: false, denied: false, reason: "already-undone" };
+    }
+
+    const actorUpdate = {};
+    if (snap.hpBefore && typeof snap.hpBefore === "object") {
+      if (Number.isFinite(Number(snap.hpBefore.value))) {
+        actorUpdate["system.attributes.hp.value"] = Number(snap.hpBefore.value);
+      }
+      if (Number.isFinite(Number(snap.hpBefore.temp))) {
+        actorUpdate["system.attributes.hp.temp"] = Number(snap.hpBefore.temp);
+      }
+      if (Number.isFinite(Number(snap.hpBefore.nonlethal))) {
+        actorUpdate["system.attributes.hp.nonlethal"] = Number(snap.hpBefore.nonlethal);
+      }
+    }
+
+    const updateOptions = { [HISTORY_REPLAY_UPDATE_OPTION]: true };
+    const markedSnap = { ...snap, undone: true };
+    if (actor?.flags?.[RESOURCE_HISTORY_FLAG_SCOPE]?.lastTurnTickUndo) {
+      actorUpdate[`flags.${RESOURCE_HISTORY_FLAG_SCOPE}.lastTurnTickUndo`] = markedSnap;
+    }
+
+    if (Object.keys(actorUpdate).length > 0 && typeof actor?.update === "function") {
+      await actor.update(actorUpdate, updateOptions);
+    }
+
+    if (snap.itemUsesBefore && typeof snap.itemUsesBefore === "object") {
+      for (const [itemId, val] of Object.entries(snap.itemUsesBefore)) {
+        if (!isSafeHistoryPathSegment(itemId) || !Number.isFinite(Number(val))) continue;
+        const item = getActorItemById(actor, itemId);
+        if (item && typeof item.update === "function") {
+          await item.update({ "system.uses.value": Number(val) }, updateOptions);
+        }
+      }
+    }
+
+    if (Array.isArray(snap.removedConditionIds)) {
+      for (const condId of snap.removedConditionIds) {
+        if (!isSafeHistoryPathSegment(condId)) continue;
+        if (typeof actor?.toggleStatusEffect === "function") {
+          await actor.toggleStatusEffect(condId, { active: true, [HISTORY_REPLAY_UPDATE_OPTION]: true });
+        }
+      }
+    }
+    if (Array.isArray(snap.addedConditionIds)) {
+      for (const condId of snap.addedConditionIds) {
+        if (!isSafeHistoryPathSegment(condId)) continue;
+        if (typeof actor?.toggleStatusEffect === "function") {
+          await actor.toggleStatusEffect(condId, { active: false, [HISTORY_REPLAY_UPDATE_OPTION]: true });
+        }
+      }
+    }
+
+    if (actor && typeof actor === "object" && "_pf1NextLastTurnTickUndo" in actor) {
+      actor._pf1NextLastTurnTickUndo = markedSnap;
+    }
+
+    return { ok: true, denied: false, reason: null, snapshot: markedSnap };
+  });
+}
+
+/**
  * Clears all stored undo/redo history entries for `actor`.
  */
 export async function clearActorResourceHistory(actor, options = {}) {
@@ -855,6 +1027,7 @@ export class AltResourceHistoryAppPF extends BaseApplication {
       "history-undo": AltResourceHistoryAppPF.#onAction,
       "history-redo": AltResourceHistoryAppPF.#onAction,
       "history-jump": AltResourceHistoryAppPF.#onAction,
+      "undo-resource-entry": AltResourceHistoryAppPF.#onAction,
       "history-clear": AltResourceHistoryAppPF.#onAction,
       "history-dismiss-warning": AltResourceHistoryAppPF.#onAction,
       "history-switch-tab": AltResourceHistoryAppPF.#onAction,
@@ -967,6 +1140,19 @@ export class AltResourceHistoryAppPF extends BaseApplication {
         if (!entryId) return { ok: false, reason: "missing-entry-id" };
         const res = await jumpActorResourceHistory(this.#actor, entryId, sharedOpts);
         this.#lastWarning = res.warningMessage ?? null;
+        await this.render({ force: true });
+        return res;
+      }
+      case "undo-resource-entry": {
+        const entryId = target?.dataset?.entryId;
+        if (!entryId) return { ok: false, reason: "missing-entry-id" };
+        const res = await undoResourceHistoryEntry(this.#actor, entryId, sharedOpts);
+        this.#lastWarning = res.warningMessage ?? null;
+        await this.render({ force: true });
+        return res;
+      }
+      case "undoTurnTick": {
+        const res = await undoTurnTick(this.#actor, null, sharedOpts);
         await this.render({ force: true });
         return res;
       }

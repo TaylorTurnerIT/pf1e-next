@@ -712,7 +712,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
         levelData.offset = castsOffset;
 
         levelData.casts.max += (levelData.slots.ability || 0) + castsModAllLevels + castsOffset;
-        if (isPrepared) levelData.casts.max += domainSlots; // Prepared and Hybrid get domains as extra casts
+        if (isPrepared && level > 0) levelData.casts.max += domainSlots; // Prepared and Hybrid get domains as extra casts
       }
       // All other cases
       else {
@@ -750,13 +750,19 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
           levelData.known.domain = 0;
       }
 
-      if (isPrepared)
-        levelData.max += levelData.preparation.max;
-      else
+      // Pure prepared spellbooks use preparation.max as their daily slot ceiling.
+      // Spontaneous and hybrid (Arcanist, ACG p. 9) spellbooks have two independent limits:
+      // preparation.max (distinct spells prepared/known) vs casts.max (daily cast slots).
+      if (isSpontaneous)
         levelData.max += levelData.casts.max;
+      else
+        levelData.max += levelData.preparation.max;
 
       levelData.slots.max = levelData.max;
       levelData.slots.total = levelData.max;
+      if (Number.isFinite(levelData.value)) {
+        levelData.casts.unused = levelData.value;
+      }
 
       // NaN everything if level is invalid
       if (Number.isNaN(levelData.max)) {

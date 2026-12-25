@@ -14,6 +14,7 @@
  */
 
 import { SYSTEM_ID, SYSTEM_PATH } from "../../const.mjs";
+import { normalizeClassTag } from "../../engine/class-tags.ts";
 import {
   ALT_SHEET_DEFAULT_THEME,
   ALT_SHEET_FLAG_KEY,
@@ -44,7 +45,11 @@ import {
   isGmUser,
 } from "../../ux-next/history/resource-history-engine.ts";
 import { AltSettingsEditorPF } from "./alt-settings.mjs";
-import { executeSpellCast } from "./alt-spell-bridge.mjs";
+import {
+  checkWizardOppositionPreparationCost,
+  evaluateActorSpellClassAction,
+  executeSpellCast,
+} from "./alt-spell-bridge.mjs";
 import { computeBuffDurationBadge } from "../../combat-next/foundry-clock-bridge.mjs";
 import {
   ACTIVE_STANCES_FLAG_KEY,
@@ -54,12 +59,14 @@ import {
   STRIKE_GRIP_FLAG_KEY,
   buildDefaultAttackFormState,
   buildPipelineBundleFromActor,
+  evaluateActorClassAction,
   evaluateLiveTacticalSituation,
   executeCombinedRoutineRoll,
   executeStrikeAttackRoll,
   executeStrikeDamageRoll,
   extractAmmoStackMeta,
   findActorCompatibleAmmo,
+  getAvailableClassActionsForActor,
   getTrackedLoadedAmmo,
   getTrackedLoadedAmmoMeta,
   hasTrackedMagazine,
@@ -180,6 +187,7 @@ export const AltSheetMixin = (BaseClass) =>
         toggleRollOption: AltActorSheetBase.#onToggleStance,
         "toggle-roll-option": AltActorSheetBase.#onToggleStance,
         toggleStance: AltActorSheetBase.#onToggleStance,
+        useClassAction: AltActorSheetBase.#onUseClassAction,
         advanceBuffClock: AltActorSheetBase.#onAdvanceBuffClock,
         openMetamagic: AltActorSheetBase.#onOpenMetamagic,
         useItem: AltActorSheetBase.#onUseAltItem,
@@ -541,12 +549,15 @@ export const AltSheetMixin = (BaseClass) =>
       const rawPinnedSkills = actor?.getFlag?.(ALT_SHEET_FLAG_SCOPE, PINNED_SKILLS_FLAG_KEY)
         ?? actor?.flags?.[ALT_SHEET_FLAG_SCOPE]?.[PINNED_SKILLS_FLAG_KEY];
       const pinnedSkills = Array.isArray(rawPinnedSkills) ? rawPinnedSkills : [];
+      const classActions = getAvailableClassActionsForActor(actor);
 
       return {
         rulesetVariant,
         stanceDock,
         showStanceDock,
         strikes,
+        classActions,
+        hasClassActions: classActions.length > 0,
         activeBuffCount,
         isGM,
         showResourceHistoryControls,
@@ -1863,13 +1874,22 @@ export const AltSheetMixin = (BaseClass) =>
         for (const cls of classes) {
           const lvl = Number(cls?.system?.level ?? 0) || 0;
           totalClassLevels += lvl;
-          const nm = String(cls?.name ?? "").toLowerCase();
-          if (nm.includes("barbarian")) {
-            barbLvl += lvl;
-            if (nm.includes("unchained")) isUnchained = true;
-          }
-          if (nm.includes("bloodrager")) {
-            bloodragerLvl += lvl;
+          const normTag = normalizeClassTag(String(cls?.system?.tag || cls?.name || ""));
+          switch (normTag) {
+            case "unchained_barbarian":
+              barbLvl += lvl;
+              isUnchained = true;
+
+              break;
+            case "barbarian":
+              barbLvl += lvl;
+
+              break;
+            case "bloodrager":
+              bloodragerLvl += lvl;
+
+              break;
+          // No default
           }
         }
         const isBloodrageMode = toggleId === "self:mode:bloodrage" || (bloodragerLvl > 0 && barbLvl <= 0);
@@ -1927,8 +1947,15 @@ export const AltSheetMixin = (BaseClass) =>
           ]);
         }
 
-        // Track bound target UUID in `flags["pf1-next"].stanceTargets` for target-bound modes (Smite Evil, Challenge, Studied Target)
-        const targetBoundStances = new Set(["self:mode:smite-evil", "self:mode:challenge", "self:mode:studied-target"]);
+        // Track bound target UUID in `flags["pf1-next"].stanceTargets` for target-bound modes
+        const targetBoundStances = new Set([
+          "self:mode:smite-evil",
+          "self:mode:smite-good",
+          "self:mode:challenge",
+          "self:mode:studied-target",
+          "self:mode:studied-combat",
+          "self:mode:quarry",
+        ]);
         if (targetBoundStances.has(toggleId) && typeof this.actor.setFlag === "function") {
           const prevTargets = {
             ...(this.actor.getFlag?.(ALT_SHEET_FLAG_SCOPE, "stanceTargets")
@@ -2013,6 +2040,41 @@ export const AltSheetMixin = (BaseClass) =>
         console.error("pf1-next | Failed to persist combat stance:", err);
         ui.notifications?.warn?.(`Could not toggle ${label}: ${err?.message ?? "unexpected error"}`);
       }
+    }
+
+    static async #onUseClassAction(_event, target) {
+      if (this.actor?.isOwner === false) {
+        ui.notifications?.warn?.("Only the GM or owner can use class actions for this actor.");
+        return null;
+      }
+      const actionKind = target?.dataset?.classAction || target?.dataset?.actionKind;
+      if (!actionKind) return null;
+      const firstTarget = typeof game === "undefined" ? null : Array.from(game.user?.targets ?? [])[0] ?? null;
+      const params = {
+        ...target?.dataset,
+        ...(firstTarget ? { targetId: String(firstTarget.id ?? firstTarget.document?.id ?? "") } : {}),
+        worldTimeSeconds: Number(typeof game === "undefined" ? Date.now() / 1_000 : game.time?.worldTime ?? (Date.now() / 1_000)),
+      };
+      const spellKinds = new Set(["spontaneous-conversion", "wizard-opposition", "fervor-swift-spell"]);
+      const result = spellKinds.has(actionKind)
+        ? evaluateActorSpellClassAction(this.actor, actionKind, params)
+        : evaluateActorClassAction(this.actor, actionKind, params);
+      if (!result) return null;
+
+      if (actionKind === "witch-hex" && result.allowed && result.locksOutTargetFor24Hours && params.targetId && typeof this.actor.setFlag === "function") {
+        const prevLocks = {
+          ...(this.actor.getFlag?.(ALT_SHEET_FLAG_SCOPE, "witchHexLockouts")
+            ?? this.actor.flags?.[ALT_SHEET_FLAG_SCOPE]?.witchHexLockouts),
+        };
+        const hexKey = `${String(params.hexId ?? "hex").trim().toLowerCase()}:${params.targetId}`;
+        prevLocks[hexKey] = params.worldTimeSeconds + 86_400;
+        await this.actor.setFlag(ALT_SHEET_FLAG_SCOPE, "witchHexLockouts", prevLocks);
+      }
+
+      if (result.allowed === false && result.reason) {
+        ui.notifications?.warn?.(`${actionKind}: blocked (${result.reason}).`);
+      }
+      return result;
     }
 
     static async #onSelectRollSuboption(_event, target) {
@@ -2187,7 +2249,9 @@ export const AltSheetMixin = (BaseClass) =>
             name: String(i.name ?? ""),
             charges: Number(i.system?.uses?.value ?? 0),
           }));
-          const magusClassItem = actorItemsArr.find((i) => i.type === "class" && /magus/i.test(String(i.system?.tag ?? i.name ?? "")));
+          const magusClassItem = actorItemsArr.find(
+            (i) => i.type === "class" && normalizeClassTag(String(i.system?.tag || i.name || "")) === "magus",
+          );
           const magusLevel = Number(magusClassItem?.system?.level ?? 0) || 0;
           const arcanePoolItem = actorItemsArr.find((i) => i.type !== "spell" && /\barcane\s+pool\b/i.test(String(i.name ?? "")));
           const recallMatch = findMatchingSpellRecallSource({
@@ -2425,6 +2489,12 @@ export const AltSheetMixin = (BaseClass) =>
         return;
       }
       if (plan.appliedDelta === 0) return;
+      if (plan.appliedDelta > 0) {
+        const oppCheck = checkWizardOppositionPreparationCost(this.actor, item, Math.max(2, plan.appliedDelta));
+        if (oppCheck.isOppositionSchool && oppCheck.slotCost === 2) {
+          ui.notifications?.info?.(`${item.name ?? "Spell"} is from an Opposition School (requires 2 slots per preparation).`);
+        }
+      }
       try {
         await this.actor.updateEmbeddedDocuments("Item", [plan.patch]);
         await this.#recordSheetResourceChange({
@@ -2459,6 +2529,12 @@ export const AltSheetMixin = (BaseClass) =>
         return;
       }
       if (plan.appliedDelta === 0) return;
+      if (plan.appliedDelta > 0) {
+        const oppCheck = checkWizardOppositionPreparationCost(this.actor, item, Math.max(2, plan.appliedDelta));
+        if (oppCheck.isOppositionSchool && oppCheck.slotCost === 2) {
+          ui.notifications?.info?.(`${item.name ?? "Spell"} is from an Opposition School (requires 2 slots per preparation).`);
+        }
+      }
       try {
         await this.actor.updateEmbeddedDocuments("Item", [plan.patch]);
         const spellbook = String(item.system?.profile || item.system?.spellbook || "primary");

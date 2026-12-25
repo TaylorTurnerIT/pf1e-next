@@ -25,10 +25,13 @@ import {
   findBestOneStepFlankSquare,
   getTokenCenter,
   getTokenFootprint,
+  getTokenOccupiedSquares,
   measureFootprintToSquareFt,
   measureTokenDistanceFt,
+  previewMovementAoOs,
   type CreatureStature,
   type GridCoord,
+  type MovementActionMode,
   type TacticalAttackKind,
   type TokenDisposition,
   type WeaponReachProfile,
@@ -40,6 +43,17 @@ import {
   type DragEnemyCandidate,
   type DragMovementPlan,
 } from "./drag-movement-planner";
+import {
+  MOVEMENT_AOO_CARD_TEMPLATE,
+  MovementAooDeduper,
+  buildMovementAooCardViewModel,
+  buildMovementResolutionPayloads,
+  isEnemyHiddenOrAmbush,
+  renderMovementAooCardFallbackHtml,
+  sanitizeMovementCardStateForPublic,
+  type MovementAooCardState,
+  type MovementThreatInput,
+} from "../chat/movement-aoo-card";
 import { SceneWallCache, type FoundryWallDocLike } from "./scene-wall-adapter";
 import { getVisibleHoverAurasForToken } from "./foundry-aura-bridge.mjs";
 
@@ -171,10 +185,25 @@ export interface TacticalOverlayRuntimeLike {
     on(event: string, fn: (...args: unknown[]) => void): number;
     off?(event: string, fnOrId: unknown): void;
   };
+  readonly ChatMessage?: {
+    create?(data: Record<string, unknown>): Promise<unknown>;
+    getWhisperRecipients?(name: string): readonly unknown[];
+  };
+  readonly foundry?: {
+    readonly applications?: {
+      readonly handlebars?: {
+        renderTemplate?(path: string, data: Record<string, unknown>): Promise<string>;
+      };
+    };
+  };
   readonly game?: {
     readonly user?: {
+      readonly id?: string;
       readonly isGM?: boolean;
       readonly targets?: ReadonlySet<CanvasTokenLike> | Iterable<CanvasTokenLike>;
+    };
+    readonly users?: Iterable<{ readonly id?: string; readonly isGM?: boolean }> & {
+      filter?(fn: (u: { readonly id?: string; readonly isGM?: boolean }) => boolean): readonly { readonly id?: string; readonly isGM?: boolean }[];
     };
     readonly combat?: {
       readonly started?: boolean;
@@ -222,11 +251,22 @@ export interface ArmedChargeFlag {
   readonly armedAtTurn: number;
 }
 
+export interface MovementCommitEvent {
+  readonly mover: CanvasTokenLike;
+  readonly plan: DragMovementPlan;
+  readonly publicCard: MovementAooCardState | null;
+  readonly gmAmbushCard: MovementAooCardState | null;
+}
+
 export interface TacticalOverlayControllerOptions {
   readonly hoverDwellMs?: number;
   readonly pixiFactory?: PixiFactoryLike;
   readonly setTimeoutFn?: (fn: () => void, ms: number) => ReturnType<typeof setTimeout>;
   readonly clearTimeoutFn?: (handle: ReturnType<typeof setTimeout>) => void;
+  readonly onMovementCommitted?: (event: MovementCommitEvent) => void | Promise<void>;
+  readonly dedupeWindowMs?: number;
+  readonly nowFn?: () => number;
+  readonly emitChatCards?: boolean;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -690,6 +730,10 @@ export class TacticalOverlayController {
   readonly #setTimeoutFn: (fn: () => void, ms: number) => ReturnType<typeof setTimeout>;
   readonly #clearTimeoutFn: (handle: ReturnType<typeof setTimeout>) => void;
   readonly #wallCache = new SceneWallCache();
+  readonly #movementDeduper: MovementAooDeduper;
+  readonly #onMovementCommitted: ((event: MovementCommitEvent) => void | Promise<void>) | null;
+  readonly #nowFn: () => number;
+  readonly #emitChatCards: boolean;
 
   #container: PixiContainerLike | null = null;
   #gfx: PixiGraphicsLike | null = null;
@@ -721,6 +765,10 @@ export class TacticalOverlayController {
     this.#pixiFactoryOverride = options.pixiFactory ?? null;
     this.#setTimeoutFn = options.setTimeoutFn ?? ((fn, ms) => setTimeout(fn, ms));
     this.#clearTimeoutFn = options.clearTimeoutFn ?? ((h) => clearTimeout(h));
+    this.#movementDeduper = new MovementAooDeduper(options.dedupeWindowMs);
+    this.#onMovementCommitted = options.onMovementCommitted ?? null;
+    this.#nowFn = options.nowFn ?? (() => Date.now());
+    this.#emitChatCards = options.emitChatCards !== false;
   }
 
   /* --- Introspection getters for tests & TokenRulerPF --- */
@@ -1390,16 +1438,137 @@ export class TacticalOverlayController {
     this.#drawCount += 1;
   }
 
+  #isWorldGmPrivacyEnabled(): boolean {
+    try {
+      const settings = this.#runtime.game?.settings;
+      if (!settings) return true;
+      const showVal = settings.get("pf1-next", "showNpcDcAndAc");
+      if (showVal === "always") return false;
+      if (showVal === "gm-only") return true;
+      const legacyObscure = settings.get("pf1-next", "obscureSaveDCs");
+      if (typeof legacyObscure === "boolean") return legacyObscure;
+    } catch {
+      // Fail closed to GM Privacy Mode enabled
+    }
+    return true;
+  }
+
+  #readTokenAoOsUsedThisRound(token: CanvasTokenLike): number {
+    const combat = this.#runtime.game?.combat;
+    const curRound = Number(combat?.round ?? 0);
+    const rawFlag = (token.document?.flags?.["pf1-next"]?.aooReactionState
+      ?? token.actor?.flags?.["pf1-next"]?.aooReactionState) as
+      | { readonly round?: number; readonly used?: number }
+      | undefined;
+    if (!rawFlag || typeof rawFlag !== "object") return 0;
+    if (combat?.started && Number.isFinite(Number(rawFlag.round)) && Number(rawFlag.round) !== curRound) {
+      return 0;
+    }
+    return Math.max(0, Math.floor(Number(rawFlag.used ?? 0) || 0));
+  }
+
+  #resolveGmWhisperRecipients(): string[] {
+    const ChatMsg = this.#runtime.ChatMessage
+      ?? (globalThis as { ChatMessage?: TacticalOverlayRuntimeLike["ChatMessage"] }).ChatMessage;
+    if (typeof ChatMsg?.getWhisperRecipients === "function") {
+      try {
+        const recs = ChatMsg.getWhisperRecipients("GM");
+        const ids = Array.from(recs ?? [])
+          .map((u) => (typeof u === "string" ? u : String((u as { id?: string } | null)?.id ?? "")))
+          .filter(Boolean);
+        if (ids.length > 0) return ids;
+      } catch {
+        // Fall through to game.users lookup
+      }
+    }
+    const users = this.#runtime.game?.users;
+    if (users) {
+      const gmIds: string[] = [];
+      for (const u of users) {
+        if (u?.isGM && u.id) gmIds.push(u.id);
+      }
+      if (gmIds.length > 0) return gmIds;
+    }
+    return [];
+  }
+
+  async #emitMovementChatCards(
+    publicCard: MovementAooCardState | null,
+    gmAmbushCard: MovementAooCardState | null,
+  ): Promise<void> {
+    if (!this.#emitChatCards) return;
+    const ChatMsg = this.#runtime.ChatMessage
+      ?? (globalThis as { ChatMessage?: TacticalOverlayRuntimeLike["ChatMessage"] }).ChatMessage;
+    if (!ChatMsg || typeof ChatMsg.create !== "function") return;
+
+    const renderTpl =
+      this.#runtime.foundry?.applications?.handlebars?.renderTemplate
+      ?? (globalThis as { renderTemplate?: (p: string, d: Record<string, unknown>) => Promise<string> }).renderTemplate;
+    const gmPrivacyMode = this.#isWorldGmPrivacyEnabled();
+
+    const renderCardHtml = async (
+      card: MovementAooCardState,
+      viewer: "player" | "gm",
+    ): Promise<string> => {
+      const vm = buildMovementAooCardViewModel(card, { viewer, gmPrivacyMode });
+      if (typeof renderTpl === "function") {
+        try {
+          return await renderTpl(MOVEMENT_AOO_CARD_TEMPLATE, vm as unknown as Record<string, unknown>);
+        } catch {
+          // Fall back to escaped HTML builder
+        }
+      }
+      return renderMovementAooCardFallbackHtml(vm);
+    };
+
+    if (publicCard) {
+      // Public chat message HTML is ALWAYS player-safe (GM clients hydrate exact DCs dynamically without leaking CMD!)
+      const publicContent = await renderCardHtml(publicCard, "player");
+      const publicFlagState = sanitizeMovementCardStateForPublic(publicCard, gmPrivacyMode);
+      await ChatMsg.create({
+        content: publicContent,
+        flags: {
+          "pf1-next": {
+            type: "movement-aoo",
+            gmPrivacyMode,
+            movementAoo: publicFlagState,
+          },
+        },
+      });
+    }
+
+    if (gmAmbushCard) {
+      const gmWhisperIds = this.#resolveGmWhisperRecipients();
+      const ambushContent = await renderCardHtml(gmAmbushCard, "gm");
+      await ChatMsg.create({
+        content: ambushContent,
+        whisper: gmWhisperIds,
+        flags: {
+          "pf1-next": {
+            type: "movement-aoo-ambush",
+            gmPrivacyMode: true,
+            movementAoo: gmAmbushCard,
+          },
+        },
+      });
+    }
+  }
+
   /**
-   * Called on token drop commit: arms Charge flag if applicable, returns any pending Acrobatics plan,
-   * and immediately clears all drag graphics.
+   * Called on token drop commit: arms Charge flag if applicable, emits ONE deduplicated
+   * Movement AoO / Acrobatics Tumble chat card (plus a separate GM-whispered ambush card
+   * for any hidden/invisible/SECRET provoking foes), and clears all drag graphics.
    */
   async commitDragAndClear(): Promise<{
     readonly armedCharge: ArmedChargeFlag | null;
     readonly acrobaticsPlan: DragMovementPlan | null;
+    readonly emittedPublicCard: MovementAooCardState | null;
+    readonly emittedAmbushCard: MovementAooCardState | null;
   }> {
     const plan = this.#lastDragPlan;
     const mover = this.#dragMover;
+    const gridSizePx = this.#getGridSizePx();
+    const difficultTerrain = mover ? this.#detectPathDifficultTerrain(mover, gridSizePx) : false;
     this.cancelDrag();
 
     let armedCharge: ArmedChargeFlag | null = null;
@@ -1417,8 +1586,134 @@ export class TacticalOverlayController {
       }
     }
 
+    let emittedPublicCard: MovementAooCardState | null = null;
+    let emittedAmbushCard: MovementAooCardState | null = null;
+
+    if (plan && mover) {
+      const moverAdapted = adaptCanvasTokenToTactical(mover, gridSizePx);
+      const placeables = this.#runtime.canvas?.tokens?.placeables ?? [];
+      const tokenById = new Map<string, CanvasTokenLike>();
+      const adaptedById = new Map<string, DragEnemyCandidate>();
+      const hiddenCandidates: DragEnemyCandidate[] = [];
+      const allCreatures: DragEnemyCandidate[] = [moverAdapted];
+
+      for (const tok of placeables) {
+        const tid = String(tok.id ?? tok.document?.id ?? "");
+        if (!tid || tid === moverAdapted.id) continue;
+        const adapted = adaptCanvasTokenToTactical(tok, gridSizePx);
+        tokenById.set(tid, tok);
+        adaptedById.set(tid, adapted);
+        allCreatures.push(adapted);
+        if (moverAdapted.levelId && adapted.levelId && adapted.levelId !== moverAdapted.levelId) {
+          continue;
+        }
+        const isHostileEnemy = adapted.disposition !== moverAdapted.disposition && adapted.disposition !== "neutral";
+        const isSecretAmbush = adapted.rawDisposition === -2;
+        if ((isHostileEnemy || isSecretAmbush) && isEnemyHiddenOrAmbush(adapted)) {
+          hiddenCandidates.push(adapted);
+        }
+      }
+
+      const visibleThreatInputs: MovementThreatInput[] = [];
+      const seenVisible = new Set<string>();
+      for (const vec of plan.provokingVectors) {
+        if (seenVisible.has(vec.enemyId)) continue;
+        seenVisible.add(vec.enemyId);
+        const adapted = adaptedById.get(vec.enemyId);
+        const rawTok = tokenById.get(vec.enemyId);
+        if (!adapted) continue;
+        visibleThreatInputs.push({
+          enemy: {
+            ...adapted,
+            documentUuid: rawTok?.document?.uuid ?? null,
+            actorUuid: rawTok?.actor?.uuid ?? null,
+            aoosUsedThisRound: rawTok ? this.#readTokenAoOsUsedThisRound(rawTok) : 0,
+          },
+          stepIndex: vec.stepIndex,
+          throughEnemySpace: vec.throughEnemySpace,
+        });
+      }
+
+      const hiddenThreatInputs: MovementThreatInput[] = [];
+      if (hiddenCandidates.length > 0 && plan.expandedPath.length > 1) {
+        const movementMode: MovementActionMode = plan.mode === "five-foot-step"
+          ? "five-foot-step"
+          : (plan.mode === "withdraw" ? "withdraw" : "normal");
+        const walls = this.#getSceneWalls(moverAdapted.levelId);
+        const hiddenPreview = previewMovementAoOs(moverAdapted, plan.expandedPath, hiddenCandidates, {
+          movementMode,
+          difficultTerrain,
+          acrobaticsFullSpeed: plan.mode === "acrobatics-full",
+          walls,
+          creatures: allCreatures,
+          gridSizePx,
+        });
+        const seenHidden = new Set<string>();
+        for (const prov of hiddenPreview.provocations) {
+          for (const det of prov.enemies) {
+            if (seenHidden.has(det.enemyId)) continue;
+            seenHidden.add(det.enemyId);
+            const adapted = adaptedById.get(det.enemyId);
+            const rawTok = tokenById.get(det.enemyId);
+            if (!adapted) continue;
+            const foeSquares = getTokenOccupiedSquares(adapted);
+            const overlapsSpace = det.throughEnemySpace || plan.expandedPath.some((sq) => {
+              const moverSquares = getTokenOccupiedSquares({ ...moverAdapted, x: sq.x, y: sq.y });
+              return moverSquares.some((ms) => foeSquares.some((fs) => fs.x === ms.x && fs.y === ms.y));
+            });
+            hiddenThreatInputs.push({
+              enemy: {
+                ...adapted,
+                documentUuid: rawTok?.document?.uuid ?? null,
+                actorUuid: rawTok?.actor?.uuid ?? null,
+                aoosUsedThisRound: rawTok ? this.#readTokenAoOsUsedThisRound(rawTok) : 0,
+              },
+              stepIndex: prov.stepIndex,
+              throughEnemySpace: overlapsSpace,
+            });
+          }
+        }
+      }
+
+      const shouldPrompt =
+        plan.provokingVectors.length > 0
+        || plan.acrobaticsRollRequired
+        || hiddenThreatInputs.length > 0;
+      const moverId = moverAdapted.id || String(mover.id ?? mover.document?.id ?? "");
+      if (shouldPrompt && this.#movementDeduper.shouldEmit(moverId, plan.pathHash, this.#nowFn())) {
+        const built = buildMovementResolutionPayloads({
+          mover: {
+            id: moverId,
+            name: moverAdapted.name ?? String(mover.name ?? "Token"),
+            documentUuid: mover.document?.uuid ?? null,
+            actorUuid: mover.actor?.uuid ?? null,
+          },
+          plan,
+          visibleThreats: visibleThreatInputs,
+          hiddenThreats: hiddenThreatInputs,
+          difficultTerrain,
+        });
+        emittedPublicCard = built.publicCard;
+        emittedAmbushCard = built.gmAmbushCard;
+
+        if (this.#onMovementCommitted) {
+          try {
+            await this.#onMovementCommitted({
+              mover,
+              plan,
+              publicCard: emittedPublicCard,
+              gmAmbushCard: emittedAmbushCard,
+            });
+          } catch {
+            // Do not block chat card emission or cleanup on listener errors
+          }
+        }
+        await this.#emitMovementChatCards(emittedPublicCard, emittedAmbushCard);
+      }
+    }
+
     const acrobaticsPlan = plan?.acrobaticsRollRequired ? plan : null;
-    return { armedCharge, acrobaticsPlan };
+    return { armedCharge, acrobaticsPlan, emittedPublicCard, emittedAmbushCard };
   }
 
   cancelDrag(): void {

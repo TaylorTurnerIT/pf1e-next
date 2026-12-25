@@ -176,6 +176,7 @@
                 aria-label="Apply half damage"
               >½</button>
               {{/if}}
+              <span class="pf1-next-card__undo-slot" data-undo-slot="clustered"></span>
             </div>
           {{/if}}
         </div>
@@ -204,17 +205,20 @@
   {{#if conditions.length}}
     <section class="pf1-next-card__conditions" aria-label="On-hit conditions">
       {{#each conditions}}
-        <button
-          type="button"
-          class="pf1-next-card__btn pf1-next-card__btn--condition"
-          data-action="applyConditionNext"
-          data-condition-id="{{this.conditionId}}"
-          data-target-id="{{../targetTokenId}}"
-          data-target-uuid="{{../targetTokenUuid}}"
-          {{#if this.duration}}data-duration="{{this.duration}}"{{/if}}
-        >
-          Apply {{this.label}}{{#if this.saveLabel}} ({{this.saveLabel}}, manual save){{/if}}
-        </button>
+        <span class="pf1-next-card__condition-entry">
+          <button
+            type="button"
+            class="pf1-next-card__btn pf1-next-card__btn--condition"
+            data-action="applyConditionNext"
+            data-condition-id="{{this.conditionId}}"
+            data-target-id="{{../targetTokenId}}"
+            data-target-uuid="{{../targetTokenUuid}}"
+            {{#if this.duration}}data-duration="{{this.duration}}"{{/if}}
+          >
+            Apply {{this.label}}{{#if this.saveLabel}} ({{this.saveLabel}}, manual save){{/if}}
+          </button>
+          <span class="pf1-next-card__undo-slot" data-undo-slot="condition-{{this.conditionId}}"></span>
+        </span>
       {{/each}}
     </section>
   {{/if}}

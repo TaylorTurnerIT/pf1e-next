@@ -22,6 +22,7 @@ import type {
   RulesetScope,
   RulesetVariant,
 } from "../../engine/types";
+import { normalizeClassTag } from "../../engine/class-tags";
 import { evaluatePredicates, matchesRulesetScope } from "../../rules/formula";
 import type { EvaluatedRollOption } from "../../rules/elements/roll-option";
 import {
@@ -336,7 +337,14 @@ const CANONICAL_OWNED_TOGGLES: readonly CanonicalToggleDescriptor[] = Object.fre
     domain: "melee-attack",
     actionCost: "free",
     rulesetScope: "always",
-    matchKeys: ["flurry_of_blows", "self:mode:flurry-of-blows"],
+    matchKeys: [
+      "flurry_of_blows",
+      "brawler_s_flurry",
+      "brawlers_flurry",
+      "self:mode:flurry-of-blows",
+      "self:mode:brawler-s-flurry",
+      "self:ability:brawler-s-flurry",
+    ],
     featureTag: "flurry_of_blows",
     mutuallyExclusiveWith: ["self:mode:twf"],
   },
@@ -439,7 +447,7 @@ const CANONICAL_OWNED_TOGGLES: readonly CanonicalToggleDescriptor[] = Object.fre
     rulesetScope: "always",
     matchKeys: ["inspire_courage", "bardic_performance_inspire_courage", "self:mode:inspire-courage"],
     featureTag: "inspire_courage",
-    mutuallyExclusiveWith: ["self:mode:inspire-competence", "self:mode:dirge-of-doom"],
+    mutuallyExclusiveWith: ["self:mode:inspire-competence", "self:mode:dirge-of-doom", "self:mode:inspired-rage"],
   },
   {
     option: "self:mode:inspire-competence",
@@ -451,7 +459,7 @@ const CANONICAL_OWNED_TOGGLES: readonly CanonicalToggleDescriptor[] = Object.fre
     rulesetScope: "always",
     matchKeys: ["inspire_competence", "bardic_performance_inspire_competence", "self:mode:inspire-competence"],
     featureTag: "inspire_competence",
-    mutuallyExclusiveWith: ["self:mode:inspire-courage", "self:mode:dirge-of-doom"],
+    mutuallyExclusiveWith: ["self:mode:inspire-courage", "self:mode:dirge-of-doom", "self:mode:inspired-rage"],
   },
   {
     option: "self:mode:dirge-of-doom",
@@ -463,7 +471,63 @@ const CANONICAL_OWNED_TOGGLES: readonly CanonicalToggleDescriptor[] = Object.fre
     rulesetScope: "always",
     matchKeys: ["dirge_of_doom", "bardic_performance_dirge_of_doom", "self:mode:dirge-of-doom"],
     featureTag: "dirge_of_doom",
-    mutuallyExclusiveWith: ["self:mode:inspire-courage", "self:mode:inspire-competence"],
+    mutuallyExclusiveWith: ["self:mode:inspire-courage", "self:mode:inspire-competence", "self:mode:inspired-rage"],
+  },
+  {
+    option: "self:mode:inspired-rage",
+    label: "Inspired Rage",
+    group: "class-modes",
+    category: "class-mode",
+    domain: "all",
+    actionCost: "standard",
+    rulesetScope: "always",
+    matchKeys: ["inspired_rage", "raging_song", "class_feature:skald:inspired_rage", "self:mode:inspired-rage"],
+    featureTag: "inspired_rage",
+    mutuallyExclusiveWith: ["self:mode:inspire-courage", "self:mode:inspire-competence", "self:mode:dirge-of-doom"],
+  },
+  {
+    option: "self:mode:sacred-weapon",
+    label: "Sacred Weapon",
+    group: "class-modes",
+    category: "class-mode",
+    domain: "attack",
+    actionCost: "swift",
+    rulesetScope: "always",
+    matchKeys: ["sacred_weapon", "class_feature:warpriest:sacred_weapon", "self:mode:sacred-weapon"],
+    featureTag: "sacred_weapon",
+  },
+  {
+    option: "self:mode:favored-enemy",
+    label: "Favored Enemy",
+    group: "class-modes",
+    category: "class-mode",
+    domain: "all",
+    actionCost: "passive",
+    rulesetScope: "always",
+    matchKeys: ["favored_enemy", "class_feature:ranger:favored_enemy", "self:mode:favored-enemy"],
+    featureTag: "favored_enemy",
+  },
+  {
+    option: "self:mode:quarry",
+    label: "Quarry",
+    group: "class-modes",
+    category: "class-mode",
+    domain: "attack",
+    actionCost: "standard",
+    rulesetScope: "always",
+    matchKeys: ["quarry", "improved_quarry", "class_feature:ranger:quarry", "class_feature:slayer:quarry", "self:mode:quarry"],
+    featureTag: "quarry",
+  },
+  {
+    option: "self:mode:debilitating-injury",
+    label: "Debilitating Injury",
+    group: "class-modes",
+    category: "class-mode",
+    domain: "attack",
+    actionCost: "free",
+    rulesetScope: "always",
+    matchKeys: ["debilitating_injury", "class_feature:unchained_rogue:debilitating_injury", "self:mode:debilitating-injury"],
+    featureTag: "debilitating_injury",
   },
   {
     option: "self:mode:spellstrike",
@@ -749,13 +813,30 @@ function getReplacedFeatureTags(stage1: PipelineStage1State): ReadonlySet<string
   return replaced;
 }
 
+function getNormalizedStage1ClassLevel(
+  stage1: PipelineStage1State,
+  context: RollContext,
+  canonicalClassTag: string,
+): number {
+  const target = normalizeClassTag(canonicalClassTag);
+  let total = 0;
+  for (const [clsTag, lvl] of Object.entries(stage1._inputSnapshot.classes)) {
+    if (normalizeClassTag(clsTag) === target) {
+      total += Math.max(0, Math.floor(Number(lvl) || 0));
+    }
+  }
+  if (total > 0) return total;
+  const fromCtx = Number(context.values.get(`class:${target}:level`) ?? 0);
+  return Number.isFinite(fromCtx) && fromCtx > 0 ? Math.floor(fromCtx) : 0;
+}
+
 function isMartialChassisForEitr(
   stage1: PipelineStage1State,
   ownedItems: readonly OwnedStanceItem[],
 ): boolean {
   const classes = stage1._inputSnapshot.classes;
   for (const [clsTag, lvl] of Object.entries(classes)) {
-    if (lvl > 0 && MARTIAL_CHASSIS_CLASSES.has(normalizeLookupKey(clsTag))) {
+    if (lvl > 0 && MARTIAL_CHASSIS_CLASSES.has(normalizeClassTag(clsTag))) {
       return true;
     }
   }
@@ -1334,7 +1415,7 @@ export function buildCharacterScopedToggles(
   }
 
   // 2D. Populate Inquisitor Judgment all-9 suboptions & level-scaled multi-select cap (1/2/3).
-  const inqLvl = Number(context.values.get("class:inquisitor:level") ?? 0) || 0;
+  const inqLvl = getNormalizedStage1ClassLevel(stage1, context, "inquisitor");
   const judgmentCandidate = byOption.get("self:mode:judgment");
   if (judgmentCandidate && judgmentCandidate.suboptions.length === 0) {
     const rawJudgSub = typeof options.activeToggles?.["self:mode:judgment"] === "string"
@@ -1361,9 +1442,8 @@ export function buildCharacterScopedToggles(
     }));
   }
 
-  // 2E. Scale Bardic Performance start action cost by Bard level (Standard L1-6 / Move L7-12 / Swift L13+; CRB p. 36)
-  // and gate Dirge of Doom to Bard L8+.
-  const bardLvl = Number(context.values.get("class:bard:level") ?? 0) || 0;
+  // 2E. Scale Bardic Performance / Skald Raging Song action costs & gate level-locked stances cleanly.
+  const bardLvl = getNormalizedStage1ClassLevel(stage1, context, "bard");
   if (bardLvl > 0) {
     const perfAction = getBardicPerformanceActionCost(bardLvl);
     for (const perfOpt of ["self:mode:inspire-courage", "self:mode:inspire-competence", "self:mode:dirge-of-doom"] as const) {
@@ -1378,6 +1458,47 @@ export function buildCharacterScopedToggles(
         continue;
       }
       cand.actionCost = perfAction;
+    }
+  }
+  const skaldLvl = getNormalizedStage1ClassLevel(stage1, context, "skald");
+  const inspiredRageCand = byOption.get("self:mode:inspired-rage");
+  if (inspiredRageCand && skaldLvl > 0) {
+    inspiredRageCand.actionCost = getBardicPerformanceActionCost(skaldLvl);
+  }
+  // Gate Brawler's Flurry to Brawler L2+ when no Monk levels are present (ACG p. 24).
+  const brawlerLvl = getNormalizedStage1ClassLevel(stage1, context, "brawler");
+  const monkLvl = getNormalizedStage1ClassLevel(stage1, context, "monk")
+    + getNormalizedStage1ClassLevel(stage1, context, "unchained_monk");
+  const flurryCand = byOption.get("self:mode:flurry-of-blows");
+  if (flurryCand && brawlerLvl > 0 && monkLvl === 0) {
+    if (brawlerLvl < 2) {
+      byOption.delete("self:mode:flurry-of-blows");
+    } else {
+      flurryCand.label = "Brawler's Flurry";
+    }
+  }
+  // Gate Investigator Studied Combat to L4+ when class level is known (ACG p. 31).
+  const invLvl = getNormalizedStage1ClassLevel(stage1, context, "investigator");
+  if (invLvl > 0 && invLvl < 4) {
+    byOption.delete("self:mode:studied-combat");
+  }
+  // Populate Unchained Rogue Debilitating Injury modes (PU p. 21; L4+ unlock).
+  const ucRogueLvl = getNormalizedStage1ClassLevel(stage1, context, "unchained_rogue");
+  const debilCand = byOption.get("self:mode:debilitating-injury");
+  if (debilCand) {
+    if (ucRogueLvl > 0 && ucRogueLvl < 4) {
+      byOption.delete("self:mode:debilitating-injury");
+    } else if (debilCand.suboptions.length === 0) {
+      const rawDebil = typeof options.activeToggles?.["self:mode:debilitating-injury"] === "string"
+        ? options.activeToggles["self:mode:debilitating-injury"].trim().toLowerCase()
+        : "bewildered";
+      const selectedDebil = rawDebil === "disoriented" || rawDebil === "hampered" ? rawDebil : "bewildered";
+      debilCand.selectedSuboption = selectedDebil;
+      debilCand.suboptions = [
+        { value: "bewildered", label: "Bewildered (-AC)", selected: selectedDebil === "bewildered" },
+        { value: "disoriented", label: "Disoriented (-Attack)", selected: selectedDebil === "disoriented" },
+        { value: "hampered", label: "Hampered (Half Speed / No 5-ft)", selected: selectedDebil === "hampered" },
+      ];
     }
   }
 
@@ -1906,7 +2027,7 @@ export function detectActorRageImmunities(actor: unknown): RageImmunityProfile {
     const name = String(item?.name ?? "").trim().toLowerCase();
     if (item?.type === "class") {
       const lvl = Number(item.system?.level ?? 0) || 0;
-      if (name === "oracle" || String(item.system?.tag ?? "").toLowerCase() === "oracle") {
+      if (normalizeClassTag(String(item.system?.tag ?? item.name ?? "")) === "oracle") {
         oracleLevel += lvl;
       }
       if (!rec.system?.details?.level?.value) totalLevel += lvl;

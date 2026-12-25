@@ -154,27 +154,41 @@
             <section class="pf1-rh-section" aria-label="Undo Stack">
               <h3 class="pf1-rh-section-heading">Applied (Undo) &middot; {{undoCount}}</h3>
               <ol class="pf1-rh-list" role="list">
-                {{#each pagedUndo.items}}
-                  <li class="pf1-rh-row is-undo{{#if isTop}} is-top{{/if}}" data-entry-id="{{id}}">
-                    <div class="pf1-rh-row-main">
-                      <span class="pf1-rh-row-label">{{label}}</span>
-                      <span class="pf1-rh-row-delta{{#if isNegativeDelta}} is-danger{{/if}}{{#if isPositiveDelta}} is-ok{{/if}}">{{deltaSummary}}</span>
+                {{#each pagedUndo.items as |entry|}}
+                  <li class="pf1-rh-row is-undo{{#if entry.isTop}} is-top{{/if}}{{#if entry.undone}} is-undone{{/if}}" data-entry-id="{{entry.id}}">
+                    <div class="pf1-rh-row-content">
+                      <div class="pf1-rh-row-main">
+                        <span class="pf1-rh-row-label">{{entry.label}}</span>
+                        <span class="pf1-rh-row-delta{{#if entry.isNegativeDelta}} is-danger{{/if}}{{#if entry.isPositiveDelta}} is-ok{{/if}}">{{entry.deltaSummary}}</span>
+                      </div>
+                      <div class="pf1-rh-row-foot">
+                        <span class="pf1-rh-row-meta">
+                          {{#if entry.hasCombatInfo}}{{entry.combatLabel}} &middot; {{/if}}{{entry.userLabel}}{{#if entry.timeLabel}} &middot; {{entry.timeLabel}}{{/if}}{{#if entry.undone}} &middot; Undone{{/if}}
+                        </span>
+                        {{#if entry.showJumpButton}}
+                          <button
+                            type="button"
+                            class="pf1n-btn pf1n-btn--sm pf1-rh-jump-btn"
+                            data-action="history-jump"
+                            data-entry-id="{{entry.id}}"
+                          >
+                            Undo to here
+                          </button>
+                        {{/if}}
+                      </div>
                     </div>
-                    <div class="pf1-rh-row-foot">
-                      <span class="pf1-rh-row-meta">
-                        {{#if hasCombatInfo}}{{combatLabel}} &middot; {{/if}}{{userLabel}}{{#if timeLabel}} &middot; {{timeLabel}}{{/if}}
-                      </span>
-                      {{#if showJumpButton}}
-                        <button
-                          type="button"
-                          class="pf1n-btn pf1n-btn--sm pf1-rh-jump-btn"
-                          data-action="history-jump"
-                          data-entry-id="{{id}}"
-                        >
-                          Undo to here
-                        </button>
-                      {{/if}}
-                    </div>
+                    {{#if entry.canUndo}}
+                      <button
+                        type="button"
+                        class="pf1n-btn pf1n-btn--sm pf1-rh-row-undo-btn"
+                        data-action="undo-resource-entry"
+                        data-entry-id="{{entry.id}}"
+                        aria-label="Undo {{entry.label}}"
+                        data-tooltip="Undo {{entry.label}}"
+                      >
+                        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                      </button>
+                    {{/if}}
                   </li>
                 {{/each}}
               </ol>

@@ -19,6 +19,14 @@
  */
 
 import * as PF1CONST from "../../const.mjs";
+import { normalizeClassTag } from "../../engine/class-tags.ts";
+import {
+  evaluateSpellWeaponDelivery,
+  evaluateSpontaneousConversion,
+  evaluateWarpriestFervor,
+  evaluateWitchHex,
+  evaluateWizardOppositionSlotCost,
+} from "../../combat-next/class-actions-engine.ts";
 import {
   encodeElevationBound,
   evaluateReplayGeometryContainsToken,
@@ -3862,4 +3870,156 @@ export async function executeSpellCast({
     rodDebited: resourceTx.rodDebited,
     rodRemainingUses: resourceTx.rodRemainingUses,
   };
+}
+
+function getSpellActorClassLevels(actor) {
+  const map = {};
+  for (const item of Array.from(actor?.items ?? [])) {
+    if (item?.type !== "class") continue;
+    const tag = normalizeClassTag(String(item.system?.tag || item.name || item.id));
+    if (!tag) continue;
+    map[tag] = (map[tag] ?? 0) + Math.max(0, Math.floor(Number(item.system?.level ?? 1) || 0));
+  }
+  return map;
+}
+
+/**
+ * Evaluate Wizard Opposition School preparation slot cost (CRB p. 79) for an actor & spell.
+ * Returns `{ isOppositionSchool, slotCost: 1 | 2, allowed, remainingSlotsAfter, reason }`.
+ *
+ * @param actor
+ * @param spell
+ * @param availableSlotsAtLevel
+ */
+export function checkWizardOppositionPreparationCost(actor, spell, availableSlotsAtLevel = 1) {
+  const classes = getSpellActorClassLevels(actor);
+  const wizardLvl = classes.wizard ?? 0;
+  const spellSchool = String(spell?.system?.school ?? "").trim().toLowerCase();
+  const rawOpp = actor?.flags?.["pf1-next"]?.oppositionSchools
+    ?? actor?.system?.attributes?.spells?.spellbooks?.primary?.oppositionSchools
+    ?? [];
+  const oppList = Array.isArray(rawOpp)
+    ? rawOpp.map(String)
+    : (rawOpp instanceof Set ? Array.from(rawOpp, String) : []);
+  if (oppList.length === 0) {
+    for (const item of Array.from(actor?.items ?? [])) {
+      if (item?.system?.disabled) continue;
+      const m = /opposition\s+school\s*\(([^)]+)\)/i.exec(String(item?.name ?? ""));
+      if (m?.[1]) {
+        for (const s of m[1].split(/[,/]/)) {
+          const clean = s.trim().toLowerCase();
+          if (clean) oppList.push(clean);
+        }
+      }
+    }
+  }
+  const isUniversalist = wizardLvl <= 0
+    || oppList.length === 0
+    || Array.from(actor?.items ?? []).some((i) => !i?.system?.disabled && /\buniversalist\b/i.test(String(i?.name ?? "")));
+  return evaluateWizardOppositionSlotCost({
+    spellSchool,
+    oppositionSchools: oppList,
+    isUniversalist,
+    availableSlotsAtLevel,
+  });
+}
+
+/**
+ * Generalized spellcasting class-action evaluator dispatcher (Wave B):
+ * Supports `spontaneous-conversion` (Cleric/Druid), `wizard-opposition`, `fervor-swift-spell`
+ * (Warpriest), `spellstrike` (Magus), and `witch-hex` (Witch DC + 24h lockout + Cackle).
+ *
+ * @param actor
+ * @param actionKind
+ * @param params
+ */
+export function evaluateActorSpellClassAction(actor, actionKind, params = {}) {
+  const classes = getSpellActorClassLevels(actor);
+  const sys = actor?.system ?? {};
+  const kind = String(actionKind ?? "").trim().toLowerCase();
+
+  if (kind === "spontaneous-conversion") {
+    let classTag;
+    if (params.classTag) {
+      classTag = normalizeClassTag(String(params.classTag));
+    }
+    else if (classes.cleric > 0) {
+      classTag = "cleric";
+    }
+    else if (classes.druid > 0) {
+      classTag = "druid";
+    }
+    else {
+      classTag = Object.keys(classes)[0] ?? "";
+    }
+    return evaluateSpontaneousConversion({
+      classTag,
+      preparedSlotLevel: Number(params.preparedSlotLevel ?? params.spellLevel ?? 1),
+      ...(params.targetSpellLevel === undefined ? {} : { targetSpellLevel: Number(params.targetSpellLevel) }),
+      isDomainSlot: Boolean(params.isDomainSlot),
+      clericPolarity: params.clericPolarity ?? "positive",
+      ...(params.requestedFamily ? { requestedFamily: params.requestedFamily } : {}),
+    });
+  }
+
+  if (kind === "wizard-opposition") {
+    return checkWizardOppositionPreparationCost(
+      actor,
+      params.spell ?? { system: { school: params.spellSchool ?? "" } },
+      Number(params.availableSlotsAtLevel ?? 1),
+    );
+  }
+
+  if (kind === "fervor-swift-spell" || kind === "fervor") {
+    return evaluateWarpriestFervor({
+      warpriestLevel: Number(params.warpriestLevel ?? classes.warpriest ?? 0),
+      wisMod: Number(params.wisMod ?? sys.abilities?.wis?.mod ?? 0),
+      mode: params.mode ?? "swift-self-spell",
+      targetIsSelf: params.targetIsSelf !== false,
+      spellTargetsSelfOnly: params.spellTargetsSelfOnly !== false,
+      spellCastingTimeExceedsOneRound: Boolean(params.spellCastingTimeExceedsOneRound),
+    });
+  }
+
+  if (kind === "spellstrike") {
+    return evaluateSpellWeaponDelivery({
+      spellName: String(params.spellName ?? "Shocking Grasp"),
+      isMeleeTouchSpell: params.isMeleeTouchSpell !== false,
+      isRangedTouchSpell: Boolean(params.isRangedTouchSpell),
+      allowRangedSpellstrike: Boolean(params.allowRangedSpellstrike),
+      weaponCritThreatMin: Number(params.weaponCritThreatMin ?? 20),
+      weaponCritMultiplier: Number(params.weaponCritMultiplier ?? 2),
+      spellCombatActive: Boolean(params.spellCombatActive),
+      spellDamageFormula: String(params.spellDamageFormula ?? "1d6"),
+      spellDamageType: String(params.spellDamageType ?? "electricity"),
+      weaponDamageFormula: String(params.weaponDamageFormula ?? "1d8"),
+      weaponDamageType: String(params.weaponDamageType ?? "slashing"),
+    });
+  }
+
+  if (kind === "witch-hex") {
+    const witchLvl = Number(params.witchLevel ?? classes.witch ?? 1);
+    const hexId = String(params.hexId ?? "slumber").trim().toLowerCase();
+    const lockouts = actor?.flags?.["pf1-next"]?.witchHexLockouts ?? {};
+    const targetKey = params.targetId ? `${hexId}:${params.targetId}` : null;
+    const nowSec = Number(params.worldTimeSeconds ?? Date.now() / 1_000);
+    const lockedUntil = targetKey ? Number(lockouts[targetKey] ?? 0) : 0;
+    const lockedOut24h = Boolean(
+      params.targetAlreadyTargetedWithin24h
+      || (Number.isFinite(lockedUntil) && lockedUntil > nowSec),
+    );
+    return evaluateWitchHex({
+      witchLevel: witchLvl,
+      intMod: Number(params.intMod ?? sys.abilities?.int?.mod ?? 0),
+      hexId,
+      tier: params.tier ?? "base",
+      bonusDc: Number(params.bonusDc ?? 0),
+      targetAlreadyTargetedWithin24h: lockedOut24h,
+      exemptFrom24hLockout: Boolean(params.exemptFrom24hLockout),
+      ...(params.currentDurationRounds === undefined ? {} : { currentDurationRounds: Number(params.currentDurationRounds) }),
+      cackleUsedThisRound: Boolean(params.cackleUsedThisRound),
+    });
+  }
+
+  return null;
 }

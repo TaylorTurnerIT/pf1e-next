@@ -173,7 +173,19 @@ import {
   handleSpellSrSocketMessage,
   hydrateNextCardForViewer,
   requestPrePublicationSpellCapture,
+  type SpellCreatedEffectRef,
 } from "./spell-card-controller";
+import {
+  MOVEMENT_AOO_CARD_TEMPLATE,
+  buildMovementAooCardViewModel,
+  computeMovementAcrobaticsDc,
+  debitMovementAooReaction,
+  dismissMovementAooCard,
+  renderMovementAooCardFallbackHtml,
+  resolveMovementAcrobaticsRoll,
+  sanitizeMovementCardStateForPublic,
+  type MovementAooCardState,
+} from "./chat/movement-aoo-card";
 
 export {
   ATTACK_NEXT_CARD_TEMPLATE,
@@ -181,6 +193,7 @@ export {
   MAX_APPLIED_OPS,
   MAX_PRIVATE_GM_SNAPSHOTS,
   MAX_PRIVATE_GM_STORE_BYTES,
+  MOVEMENT_AOO_CARD_TEMPLATE,
   PF1_NEXT_TEMPLATE_PATHS,
   SPELL_NEXT_CARD_TEMPLATE,
   acquireGmWriterLease,
@@ -504,6 +517,31 @@ function readActorHealthSnapshot(actor: SnapshotCapableActor): ActorHealthSnapsh
   };
 }
 
+interface UndoDomButtonLike {
+  type: string;
+  className: string;
+  textContent: string;
+  innerHTML?: string;
+  disabled: boolean;
+  setAttribute?(name: string, value: string): void;
+  addEventListener: (ev: string, fn: (e: { preventDefault?: () => void }) => void) => void;
+  remove?: () => void;
+}
+
+function createCompactIconUndoButton(
+  doc: { createElement?: (tag: string) => UndoDomButtonLike },
+  tooltipLabel: string,
+): UndoDomButtonLike | null {
+  if (typeof doc?.createElement !== "function") return null;
+  const undoBtn = doc.createElement("button");
+  undoBtn.type = "button";
+  undoBtn.className = "pf1-next-card__btn pf1-next-card__undo-btn";
+  undoBtn.setAttribute?.("aria-label", tooltipLabel);
+  undoBtn.setAttribute?.("data-tooltip", tooltipLabel);
+  undoBtn.innerHTML = '<i class="fa-solid fa-rotate-left" aria-hidden="true"></i>';
+  return undoBtn;
+}
+
 function mountInlineUndoButton(
   root: unknown,
   slotKey: string,
@@ -511,6 +549,7 @@ function mountInlineUndoButton(
   actorsByUuid: ReadonlyMap<string, SnapshotCapableActor>,
   runtime: FoundryRuntimeAdapter,
   options: {
+    readonly tooltipLabel?: string;
     readonly isHiddenTarget?: boolean;
     readonly hiddenActorUuids?: ReadonlySet<string>;
     readonly buttonsToReset?: readonly unknown[];
@@ -530,22 +569,13 @@ function mountInlineUndoButton(
     appendChild?: (node: unknown) => void;
   } | null;
   const doc = (globalThis as {
-    document?: { createElement?: (tag: string) => {
-      type: string;
-      className: string;
-      textContent: string;
-      disabled: boolean;
-      addEventListener: (ev: string, fn: (e: { preventDefault?: () => void }) => void) => void;
-      remove?: () => void;
-    } };
+    document?: { createElement?: (tag: string) => UndoDomButtonLike };
   }).document;
   if (!slot || !doc?.createElement || record.entries.length === 0) return;
 
   slot.innerHTML = "";
-  const undoBtn = doc.createElement("button");
-  undoBtn.type = "button";
-  undoBtn.className = "pf1-next-card__btn pf1-next-card__undo-btn";
-  undoBtn.textContent = "Undo";
+  const undoBtn = createCompactIconUndoButton(doc, options.tooltipLabel ?? "Undo applied damage");
+  if (!undoBtn) return;
   undoBtn.addEventListener("click", (ev) => {
     ev.preventDefault?.();
     undoBtn.disabled = true;
@@ -687,6 +717,794 @@ function mountInlineUndoButton(
     })();
   });
   slot.appendChild?.(undoBtn);
+}
+
+interface ConditionCapableActor {
+  readonly id?: string;
+  readonly uuid?: string;
+  readonly name?: string;
+  readonly isOwner?: boolean;
+  readonly statuses?: ReadonlySet<string> | readonly string[];
+  setCondition?(id: string, active: boolean): Promise<unknown>;
+  setConditions?(map: Record<string, boolean>): Promise<unknown>;
+  toggleStatusEffect?(id: string, opts?: Record<string, unknown>): Promise<unknown>;
+}
+
+function actorHasConditionStatus(actor: ConditionCapableActor, conditionId: string): boolean {
+  const norm = conditionId.trim().toLowerCase();
+  if (actor.statuses instanceof Set) {
+    for (const s of actor.statuses) {
+      if (String(s).trim().toLowerCase() === norm) return true;
+    }
+  } else if (Array.isArray(actor.statuses)) {
+    return actor.statuses.some((s) => String(s).trim().toLowerCase() === norm);
+  }
+  return false;
+}
+
+async function applyActorConditionState(
+  actor: ConditionCapableActor,
+  conditionId: string,
+  active: boolean,
+): Promise<void> {
+  if (typeof actor.setConditions === "function") {
+    await actor.setConditions({ [conditionId]: active });
+  } else if (typeof actor.setCondition === "function") {
+    await actor.setCondition(conditionId, active);
+  } else if (typeof actor.toggleStatusEffect === "function") {
+    await actor.toggleStatusEffect(conditionId, { active });
+  }
+}
+
+function mountInlineConditionUndoButton(
+  root: unknown,
+  slotKeys: readonly string[],
+  conditionId: string,
+  newlyAffectedActors: readonly ConditionCapableActor[],
+  runtime: FoundryRuntimeAdapter,
+  options: {
+    readonly buttonsToReset?: readonly unknown[];
+    readonly publicButtonKeysToClear?: readonly string[];
+    readonly privateButtonKeysToClear?: readonly string[];
+    readonly messageId?: string | null;
+    readonly message?: {
+      readonly id?: string;
+      readonly flags?: Record<string, Record<string, unknown> | undefined>;
+      update?(data: Record<string, unknown>): Promise<unknown>;
+      setFlag?(scope: string, key: string, value: unknown): Promise<unknown>;
+    } | null;
+  } = {},
+): void {
+  const rootEl = root as { querySelector?: (sel: string) => unknown } | null;
+  let slot: { innerHTML?: string; appendChild?: (node: unknown) => void } | null = null;
+  for (const key of slotKeys) {
+    const found = rootEl?.querySelector?.(`[data-undo-slot="${key}"]`) as {
+      innerHTML?: string;
+      appendChild?: (node: unknown) => void;
+    } | null;
+    if (found) {
+      slot = found;
+      break;
+    }
+  }
+  const doc = (globalThis as {
+    document?: { createElement?: (tag: string) => UndoDomButtonLike };
+  }).document;
+  if (!slot || !doc?.createElement || newlyAffectedActors.length === 0) return;
+
+  slot.innerHTML = "";
+  const undoBtn = createCompactIconUndoButton(doc, `Undo ${conditionId}`);
+  if (!undoBtn) return;
+  undoBtn.addEventListener("click", (ev) => {
+    ev.preventDefault?.();
+    undoBtn.disabled = true;
+    void (async () => {
+      try {
+        await withOrderedLocks({ actorKeys: newlyAffectedActors.map((a) => getActorLockKey(a)) }, async () => {
+          for (const actor of newlyAffectedActors) {
+            await applyActorConditionState(actor, conditionId, false);
+          }
+        });
+        const publicKeys = Array.from(new Set(options.publicButtonKeysToClear ?? []));
+        if (publicKeys.length > 0 && options.message) {
+          try {
+            const prevMap = { ...((options.message.flags?.["pf1-next"]?.appliedButtons ?? {}) as Record<string, boolean>) };
+            for (const rawKey of publicKeys) {
+              delete prevMap[rawKey];
+              if (rawKey.includes(".")) delete prevMap[encodeFoundryFlagKey(rawKey)];
+            }
+            if (typeof options.message.update === "function") {
+              const patch = buildFoundryFlagMapReplacePatch("flags.pf1-next.appliedButtons", prevMap, publicKeys);
+              if (Object.keys(patch).length > 0) await options.message.update(patch);
+            } else if (typeof options.message.setFlag === "function") {
+              await options.message.setFlag("pf1-next", "appliedButtons", prevMap);
+            }
+          } catch {
+            // Non-fatal
+          }
+        }
+        const privateKeys = Array.from(new Set(options.privateButtonKeysToClear ?? []));
+        if (privateKeys.length > 0 && options.messageId) {
+          await removePrivateAppliedButtons(options.messageId, privateKeys, runtime);
+        }
+        for (const rawB of options.buttonsToReset ?? []) {
+          if (rawB && typeof rawB === "object") {
+            unmarkChatButtonApplied(rawB as Parameters<typeof unmarkChatButtonApplied>[0]);
+          }
+        }
+        undoBtn.remove?.();
+        runtime.ui?.notifications?.info?.(`Reverted ${conditionId} condition.`);
+      } catch (err) {
+        undoBtn.disabled = false;
+        const msg = err instanceof Error ? err.message : "unexpected error";
+        runtime.ui?.notifications?.warn?.(`Could not undo ${conditionId}: ${msg}`);
+      }
+    })();
+  });
+  slot.appendChild?.(undoBtn);
+}
+
+function mountInlineEffectUndoButton(
+  root: unknown,
+  slotKey: string,
+  createdEffectRefs: readonly SpellCreatedEffectRef[],
+  runtime: FoundryRuntimeAdapter,
+  options: { readonly buttonsToReset?: readonly unknown[] } = {},
+): void {
+  const rootEl = root as { querySelector?: (sel: string) => unknown } | null;
+  const slot = rootEl?.querySelector?.(`[data-undo-slot="${slotKey}"]`) as {
+    innerHTML?: string;
+    appendChild?: (node: unknown) => void;
+  } | null;
+  const doc = (globalThis as {
+    document?: { createElement?: (tag: string) => UndoDomButtonLike };
+  }).document;
+  const validRefs = createdEffectRefs.filter((r) => r.itemIds.length > 0);
+  if (!slot || !doc?.createElement || validRefs.length === 0) return;
+
+  const effectName = validRefs[0]?.effectName ?? "effect";
+  slot.innerHTML = "";
+  const undoBtn = createCompactIconUndoButton(doc, `Undo ${effectName}`);
+  if (!undoBtn) return;
+  undoBtn.addEventListener("click", (ev) => {
+    ev.preventDefault?.();
+    undoBtn.disabled = true;
+    void (async () => {
+      try {
+        await withOrderedLocks({ actorKeys: validRefs.map((r) => getActorLockKey(r.actor)) }, async () => {
+          for (const ref of validRefs) {
+            const actorRec = ref.actor as {
+              deleteEmbeddedDocuments?: (type: string, ids: readonly string[]) => Promise<unknown>;
+            } | null;
+            if (typeof actorRec?.deleteEmbeddedDocuments === "function") {
+              await actorRec.deleteEmbeddedDocuments("Item", [...ref.itemIds]);
+            }
+          }
+        });
+        for (const rawB of options.buttonsToReset ?? []) {
+          if (rawB && typeof rawB === "object") {
+            unmarkChatButtonApplied(rawB as Parameters<typeof unmarkChatButtonApplied>[0]);
+          }
+        }
+        undoBtn.remove?.();
+        runtime.ui?.notifications?.info?.(`Reverted applied ${effectName}.`);
+      } catch (err) {
+        undoBtn.disabled = false;
+        const msg = err instanceof Error ? err.message : "unexpected error";
+        runtime.ui?.notifications?.warn?.(`Could not undo ${effectName}: ${msg}`);
+      }
+    })();
+  });
+  slot.appendChild?.(undoBtn);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Standardized Chat-Card Undo Handlers (Smart Rest & Turn Tick, Wave B)     */
+/* -------------------------------------------------------------------------- */
+
+export interface SmartRestUndoSnapshot {
+  readonly actorUuid: string;
+  readonly appliedAt?: number;
+  undone?: boolean;
+  readonly hp: {
+    readonly value: number;
+    readonly temp: number;
+    readonly nonlethal: number;
+  };
+  readonly abilities?: Readonly<Record<string, { readonly damage?: number; readonly drain?: number }>>;
+  readonly spellbooks?: Readonly<
+    Record<
+      string,
+      Readonly<Record<string, { readonly value?: number; readonly prepared?: Readonly<Record<string, number>> }>>
+    >
+  >;
+  readonly itemUses?: Readonly<Record<string, number>>;
+  readonly subsystemsHub?: Record<string, unknown> | null;
+}
+
+export interface TurnTickUndoSnapshot {
+  readonly actorUuid: string;
+  readonly round?: number;
+  readonly turn?: number;
+  undone?: boolean;
+  readonly hpBefore: {
+    readonly value: number;
+    readonly temp: number;
+    readonly nonlethal: number;
+  };
+  readonly itemUsesBefore?: Readonly<Record<string, number>>;
+  readonly removedConditionIds?: readonly string[];
+  readonly addedConditionIds?: readonly string[];
+}
+
+async function resolveActorFromUuidOrId(
+  actorUuid: string | null | undefined,
+  runtime: FoundryRuntimeAdapter,
+): Promise<Record<string, unknown> | null> {
+  if (!actorUuid) return null;
+  const trimmed = actorUuid.trim();
+  if (!trimmed) return null;
+
+  const lookupAsync = runtime.fromUuid ?? (globalThis as { fromUuid?: (u: string) => Promise<unknown> }).fromUuid;
+  if (typeof lookupAsync === "function") {
+    try {
+      const resolved = await lookupAsync(trimmed);
+      if (resolved && typeof resolved === "object") {
+        const rec = resolved as { actor?: Record<string, unknown> } & Record<string, unknown>;
+        return rec.actor ?? rec;
+      }
+    } catch {
+      // Fall through to sync lookups
+    }
+  }
+  const lookupSync = runtime.fromUuidSync ?? (globalThis as { fromUuidSync?: (u: string) => unknown }).fromUuidSync;
+  if (typeof lookupSync === "function") {
+    const resolved = lookupSync(trimmed);
+    if (resolved && typeof resolved === "object") {
+      const rec = resolved as { actor?: Record<string, unknown> } & Record<string, unknown>;
+      return rec.actor ?? rec;
+    }
+  }
+  const cleanId = trimmed.startsWith("Actor.") ? trimmed.slice(6) : trimmed;
+  const gameActors = (runtime.game as { actors?: { get?: (id: string) => unknown } } | undefined)?.actors;
+  const fromActors = gameActors?.get?.(cleanId);
+  if (fromActors && typeof fromActors === "object") {
+    return fromActors as Record<string, unknown>;
+  }
+  for (const tok of runtime.canvas?.tokens?.placeables ?? []) {
+    const a = tok?.actor as { id?: string; uuid?: string } | undefined;
+    if (a && (a.uuid === trimmed || a.id === cleanId)) {
+      return a as unknown as Record<string, unknown>;
+    }
+  }
+  return null;
+}
+
+export async function handleUndoSmartRestAction(
+  message: MessageLikeRecord | null,
+  runtime: FoundryRuntimeAdapter,
+  btn?: { disabled?: boolean } | null,
+): Promise<{ readonly undone: boolean; readonly reason?: string }> {
+  const notify = runtime.ui?.notifications;
+  const pf1Flags = message?.flags?.["pf1-next"];
+  const snapshot = pf1Flags?.smartRestUndoSnapshot as SmartRestUndoSnapshot | undefined;
+  if (!snapshot || typeof snapshot !== "object" || !snapshot.actorUuid) {
+    notify?.warn?.("Rest undo snapshot is unavailable on this message.");
+    return { undone: false, reason: "missing-snapshot" };
+  }
+  if (snapshot.undone === true) {
+    if (btn) btn.disabled = true;
+    notify?.info?.("This rest has already been undone.");
+    return { undone: false, reason: "already-undone" };
+  }
+  const actor = await resolveActorFromUuidOrId(snapshot.actorUuid, runtime);
+  if (!actor) {
+    notify?.warn?.("Could not find the rested actor to undo rest.");
+    return { undone: false, reason: "actor-not-found" };
+  }
+  const isGM = Boolean(runtime.game?.user?.isGM);
+  if (!isGM && actor.isOwner !== true) {
+    notify?.warn?.("Only the GM or owner can undo a rest for this actor.");
+    return { undone: false, reason: "unauthorized" };
+  }
+
+  const actorTyped = actor as {
+    id?: string;
+    name?: string;
+    items?: Iterable<{ id?: string; _id?: string; type?: string; system?: Record<string, unknown> }> & {
+      get?: (id: string) => { id?: string; update?: (d: Record<string, unknown>) => Promise<unknown> } | undefined;
+    };
+    update?: (data: Record<string, unknown>) => Promise<unknown>;
+    updateEmbeddedDocuments?: (type: string, updates: Record<string, unknown>[]) => Promise<unknown>;
+  };
+
+  await withActorLock(getActorLockKey(actor), async () => {
+    const patch: Record<string, unknown> = {
+      "system.attributes.hp.value": Number(snapshot.hp.value ?? 0),
+      "system.attributes.hp.temp": Number(snapshot.hp.temp ?? 0),
+      "system.attributes.hp.nonlethal": Number(snapshot.hp.nonlethal ?? 0),
+    };
+    if (snapshot.abilities && typeof snapshot.abilities === "object") {
+      for (const [abl, vals] of Object.entries(snapshot.abilities)) {
+        if (!vals || typeof vals !== "object") continue;
+        if (typeof vals.damage === "number" && Number.isFinite(vals.damage)) {
+          patch[`system.abilities.${abl}.damage`] = vals.damage;
+        }
+        if (typeof vals.drain === "number" && Number.isFinite(vals.drain)) {
+          patch[`system.abilities.${abl}.drain`] = vals.drain;
+        }
+      }
+    }
+    if (snapshot.subsystemsHub !== undefined) {
+      patch["flags.pf1-next.subsystemsHub"] = snapshot.subsystemsHub;
+    }
+
+    const itemUpdateMap = new Map<string, Record<string, unknown>>();
+    const queueItemPatch = (itemId: string, field: string, value: unknown): void => {
+      const existing = itemUpdateMap.get(itemId) ?? { _id: itemId };
+      existing[field] = value;
+      itemUpdateMap.set(itemId, existing);
+    };
+
+    if (snapshot.itemUses && typeof snapshot.itemUses === "object") {
+      for (const [itemId, usesVal] of Object.entries(snapshot.itemUses)) {
+        if (typeof usesVal === "number" && Number.isFinite(usesVal)) {
+          queueItemPatch(itemId, "system.uses.value", usesVal);
+        }
+      }
+    }
+
+    const actorItems = actorTyped.items ? Array.from(actorTyped.items) : [];
+    if (snapshot.spellbooks && typeof snapshot.spellbooks === "object") {
+      for (const [bookKey, levelsObj] of Object.entries(snapshot.spellbooks)) {
+        if (!levelsObj || typeof levelsObj !== "object") continue;
+        const matchingProfile = actorItems.find((it) =>
+          (it.type === "spellcasting" || it.type === "spellbook")
+          && (it.id === bookKey || it._id === bookKey || it.system?.identifier === bookKey || it.system?.tag === bookKey),
+        );
+        for (const [lvlKey, lvlRec] of Object.entries(levelsObj)) {
+          if (!lvlRec || typeof lvlRec !== "object") continue;
+          const cleanLvl = lvlKey.replace(/^spell/i, "");
+          if (typeof lvlRec.value === "number" && Number.isFinite(lvlRec.value)) {
+            if (matchingProfile?.id || matchingProfile?._id) {
+              queueItemPatch(String(matchingProfile.id ?? matchingProfile._id), `system.levels.${cleanLvl}.value`, lvlRec.value);
+            } else {
+              const legacyKey = /^spell\d$/.test(lvlKey) ? lvlKey : `spell${cleanLvl}`;
+              patch[`system.attributes.spells.spellbooks.${bookKey}.spells.${legacyKey}.value`] = lvlRec.value;
+            }
+          }
+          if (lvlRec.prepared && typeof lvlRec.prepared === "object") {
+            for (const [spellId, prepVal] of Object.entries(lvlRec.prepared)) {
+              if (typeof prepVal === "number" && Number.isFinite(prepVal)) {
+                queueItemPatch(spellId, "system.preparation.value", prepVal);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    if (typeof actorTyped.update === "function") {
+      await actorTyped.update(patch);
+    }
+    const itemUpdates = Array.from(itemUpdateMap.values());
+    if (itemUpdates.length > 0) {
+      if (typeof actorTyped.updateEmbeddedDocuments === "function") {
+        await actorTyped.updateEmbeddedDocuments("Item", itemUpdates);
+      } else {
+        for (const upd of itemUpdates) {
+          const itemId = String(upd._id ?? "");
+          const it = actorTyped.items?.get?.(itemId);
+          if (typeof it?.update === "function") {
+            const restPatch = { ...upd };
+            delete restPatch._id;
+            await it.update(restPatch);
+          }
+        }
+      }
+    }
+  });
+
+  snapshot.undone = true;
+  if (message) {
+    try {
+      if (typeof message.update === "function") {
+        await message.update({ "flags.pf1-next.smartRestUndoSnapshot.undone": true });
+      } else if (typeof message.setFlag === "function") {
+        await message.setFlag("pf1-next", "smartRestUndoSnapshot", { ...snapshot, undone: true });
+      }
+    } catch {
+      // Non-fatal
+    }
+  }
+  if (btn) btn.disabled = true;
+  notify?.info?.(`Reverted rest for ${actorTyped.name ?? "actor"}.`);
+  return { undone: true };
+}
+
+export async function handleUndoTurnTickAction(
+  message: MessageLikeRecord | null,
+  dataset: Record<string, string | undefined> | undefined,
+  runtime: FoundryRuntimeAdapter,
+  btn?: { disabled?: boolean } | null,
+): Promise<{ readonly undone: boolean; readonly reason?: string }> {
+  const notify = runtime.ui?.notifications;
+  const pf1Flags = message?.flags?.["pf1-next"];
+  let snapshot = pf1Flags?.turnTickUndoSnapshot as TurnTickUndoSnapshot | undefined;
+  let sourceActorForFlag: Record<string, unknown> | null = null;
+
+  if (!snapshot && dataset?.actorUuid) {
+    sourceActorForFlag = await resolveActorFromUuidOrId(dataset.actorUuid, runtime);
+    const aFlags = (sourceActorForFlag as { flags?: Record<string, Record<string, unknown> | undefined>; _pf1NextLastTurnTickUndo?: TurnTickUndoSnapshot } | null);
+    snapshot = (aFlags?.flags?.["pf1-next"]?.lastTurnTickUndo as TurnTickUndoSnapshot | undefined)
+      ?? aFlags?._pf1NextLastTurnTickUndo;
+  }
+
+  if (!snapshot || typeof snapshot !== "object" || !snapshot.actorUuid) {
+    notify?.warn?.("Turn tick undo snapshot is unavailable.");
+    return { undone: false, reason: "missing-snapshot" };
+  }
+  if (snapshot.undone === true) {
+    if (btn) btn.disabled = true;
+    notify?.info?.("This turn tick has already been undone.");
+    return { undone: false, reason: "already-undone" };
+  }
+
+  const actor = sourceActorForFlag ?? await resolveActorFromUuidOrId(snapshot.actorUuid, runtime);
+  if (!actor) {
+    notify?.warn?.("Could not find the actor to undo this turn tick.");
+    return { undone: false, reason: "actor-not-found" };
+  }
+  const isGM = Boolean(runtime.game?.user?.isGM);
+  if (!isGM && actor.isOwner !== true) {
+    notify?.warn?.("Only the GM or owner can undo a turn tick for this actor.");
+    return { undone: false, reason: "unauthorized" };
+  }
+
+  const actorTyped = actor as ConditionCapableActor & {
+    items?: { get?: (id: string) => { update?: (d: Record<string, unknown>) => Promise<unknown> } | undefined };
+    update?: (data: Record<string, unknown>) => Promise<unknown>;
+    updateEmbeddedDocuments?: (type: string, updates: Record<string, unknown>[]) => Promise<unknown>;
+  };
+
+  await withActorLock(getActorLockKey(actor), async () => {
+    const patch: Record<string, unknown> = {
+      "system.attributes.hp.value": Number(snapshot.hpBefore.value ?? 0),
+      "system.attributes.hp.temp": Number(snapshot.hpBefore.temp ?? 0),
+      "system.attributes.hp.nonlethal": Number(snapshot.hpBefore.nonlethal ?? 0),
+    };
+    if (typeof actorTyped.update === "function") {
+      await actorTyped.update(patch);
+    }
+    if (snapshot.itemUsesBefore && typeof snapshot.itemUsesBefore === "object") {
+      const updates = Object.entries(snapshot.itemUsesBefore)
+        .filter(([, v]) => typeof v === "number" && Number.isFinite(v))
+        .map(([itemId, val]) => ({ _id: itemId, "system.uses.value": val }));
+      if (updates.length > 0) {
+        if (typeof actorTyped.updateEmbeddedDocuments === "function") {
+          await actorTyped.updateEmbeddedDocuments("Item", updates);
+        } else {
+          for (const upd of updates) {
+            const it = actorTyped.items?.get?.(String(upd._id));
+            if (typeof it?.update === "function") {
+              await it.update({ "system.uses.value": upd["system.uses.value"] });
+            }
+          }
+        }
+      }
+    }
+    for (const condId of snapshot.addedConditionIds ?? []) {
+      if (condId) await applyActorConditionState(actorTyped, condId, false);
+    }
+    for (const condId of snapshot.removedConditionIds ?? []) {
+      if (condId) await applyActorConditionState(actorTyped, condId, true);
+    }
+  });
+
+  snapshot.undone = true;
+  if (message) {
+    try {
+      if (typeof message.update === "function") {
+        await message.update({ "flags.pf1-next.turnTickUndoSnapshot.undone": true });
+      } else if (typeof message.setFlag === "function") {
+        await message.setFlag("pf1-next", "turnTickUndoSnapshot", { ...snapshot, undone: true });
+      }
+    } catch {
+      // Non-fatal
+    }
+  }
+  const actorWithTickFlag = actor as {
+    flags?: Record<string, Record<string, unknown> | undefined>;
+    _pf1NextLastTurnTickUndo?: TurnTickUndoSnapshot;
+    setFlag?: (scope: string, key: string, value: unknown) => Promise<unknown>;
+  };
+  if (actorWithTickFlag._pf1NextLastTurnTickUndo) {
+    actorWithTickFlag._pf1NextLastTurnTickUndo = { ...actorWithTickFlag._pf1NextLastTurnTickUndo, undone: true };
+  }
+  if (actorWithTickFlag.flags?.["pf1-next"]?.lastTurnTickUndo && typeof actorWithTickFlag.setFlag === "function") {
+    try {
+      await actorWithTickFlag.setFlag("pf1-next", "lastTurnTickUndo", { ...snapshot, undone: true });
+    } catch {
+      // Non-fatal
+    }
+  }
+  if (btn) btn.disabled = true;
+  notify?.info?.(`Reverted turn tick for ${actorTyped.name ?? "actor"}.`);
+  return { undone: true };
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Movement AoO & Acrobatics Tumble Chat Card Interactive Actions (Wave B)   */
+/* -------------------------------------------------------------------------- */
+
+async function renderMovementCardHtml(
+  state: MovementAooCardState,
+  viewer: "player" | "gm",
+  gmPrivacyMode: boolean,
+  runtime: FoundryRuntimeAdapter,
+): Promise<string> {
+  const vm = buildMovementAooCardViewModel(state, { viewer, gmPrivacyMode });
+  const renderTpl =
+    runtime.foundry?.applications?.handlebars?.renderTemplate
+    ?? (globalThis as { renderTemplate?: (p: string, d: Record<string, unknown>) => Promise<string> }).renderTemplate;
+  if (typeof renderTpl === "function") {
+    try {
+      return await renderTpl(MOVEMENT_AOO_CARD_TEMPLATE, vm as unknown as Record<string, unknown>);
+    } catch {
+      // Fall back below
+    }
+  }
+  return renderMovementAooCardFallbackHtml(vm);
+}
+
+function resolveMovementLiveDcOverrides(
+  state: MovementAooCardState,
+  runtime: FoundryRuntimeAdapter,
+): Record<string, number> {
+  const overrides: Record<string, number> = {};
+  const placeables = runtime.canvas?.tokens?.placeables ?? [];
+  const tokenById = new Map<string, { actor?: { system?: { attributes?: { cmd?: { total?: number } } } } }>();
+  for (const tok of placeables) {
+    const tid = String((tok as { id?: string; document?: { id?: string } }).id ?? (tok as { document?: { id?: string } }).document?.id ?? "");
+    if (tid) tokenById.set(tid, tok as { actor?: { system?: { attributes?: { cmd?: { total?: number } } } } });
+  }
+  state.threats.forEach((threat, idx) => {
+    const liveTok = tokenById.get(threat.enemyId);
+    const liveCmd = Number(liveTok?.actor?.system?.attributes?.cmd?.total);
+    if (Number.isFinite(liveCmd)) {
+      overrides[threat.enemyId] = computeMovementAcrobaticsDc({
+        cmd: liveCmd,
+        throughEnemySpace: threat.throughEnemySpace,
+        additionalOpponents: idx,
+        fullSpeed: state.acrobaticsFullSpeed,
+        difficultTerrain: state.difficultTerrain,
+      });
+    } else if (typeof threat.authoritativeDc === "number") {
+      overrides[threat.enemyId] = threat.authoritativeDc;
+    }
+  });
+  return overrides;
+}
+
+export async function handleMovementAooCardAction(
+  action: "rollMovementAcrobatics" | "rollMovementAoo" | "dismissMovementAoo",
+  dataset: Record<string, string | undefined>,
+  message: MessageLikeRecord | null,
+  runtime: FoundryRuntimeAdapter & {
+    readonly executeMovementAooStrike?: (params: {
+      readonly attackerToken: unknown;
+      readonly attackerActor: unknown;
+      readonly moverToken: unknown;
+      readonly moverActor: unknown;
+    }) => Promise<unknown>;
+  },
+): Promise<{ readonly handled: boolean; readonly state?: MovementAooCardState; readonly reason?: string }> {
+  const notify = runtime.ui?.notifications;
+  const pf1Flags = message?.flags?.["pf1-next"];
+  const rawState = pf1Flags?.movementAoo as MovementAooCardState | undefined;
+  if (!rawState || typeof rawState !== "object" || !Array.isArray(rawState.threats)) {
+    notify?.warn?.("Movement AoO state is unavailable on this message.");
+    return { handled: false, reason: "missing-state" };
+  }
+  const isGM = Boolean(runtime.game?.user?.isGM);
+  const gmPrivacyMode = pf1Flags?.gmPrivacyMode !== false;
+
+  const persistCardUpdate = async (nextState: MovementAooCardState): Promise<void> => {
+    const flagState = sanitizeMovementCardStateForPublic(nextState, gmPrivacyMode);
+    const viewer: "player" | "gm" = nextState.isAmbushWhisper ? "gm" : "player";
+    const nextHtml = await renderMovementCardHtml(nextState, viewer, gmPrivacyMode, runtime);
+    if (message) {
+      if (message.flags?.["pf1-next"]) {
+        message.flags["pf1-next"].movementAoo = flagState;
+      }
+      if (typeof message.update === "function") {
+        await message.update({
+          content: nextHtml,
+          "flags.pf1-next.movementAoo": flagState,
+        });
+      } else if (typeof message.setFlag === "function") {
+        await message.setFlag("pf1-next", "movementAoo", flagState);
+      }
+    }
+  };
+
+  if (action === "dismissMovementAoo") {
+    const moverActor = await resolveActorFromUuidOrId(rawState.moverActorUuid ?? rawState.moverTokenUuid, runtime);
+    if (!isGM && moverActor && moverActor.isOwner !== true) {
+      notify?.warn?.("Only the GM or mover's owner can dismiss this movement prompt.");
+      return { handled: false, reason: "unauthorized" };
+    }
+    const nextState = dismissMovementAooCard(rawState);
+    await persistCardUpdate(nextState);
+    notify?.info?.(`Dismissed movement AoO prompt for ${rawState.moverName}.`);
+    return { handled: true, state: nextState };
+  }
+
+  if (action === "rollMovementAcrobatics") {
+    const moverToken = runtime.canvas?.tokens?.get?.(dataset.moverId ?? rawState.moverTokenId)
+      ?? (runtime.canvas?.tokens?.placeables ?? []).find(
+        (t) => String((t as { id?: string }).id ?? "") === (dataset.moverId ?? rawState.moverTokenId),
+      )
+      ?? null;
+    const moverActor = ((moverToken as { actor?: Record<string, unknown> } | null)?.actor
+      ?? await resolveActorFromUuidOrId(rawState.moverActorUuid ?? dataset.moverUuid ?? rawState.moverTokenUuid, runtime)) as {
+      name?: string;
+      isOwner?: boolean;
+      rollSkill?: (skillId: string, opts?: Record<string, unknown>) => Promise<unknown>;
+      system?: {
+        skills?: { acr?: { mod?: number }; acrobatics?: { mod?: number } };
+        abilities?: { dex?: { mod?: number } };
+      };
+    } | null;
+
+    if (!moverActor) {
+      notify?.warn?.("Could not find the moving actor to roll Acrobatics.");
+      return { handled: false, reason: "mover-not-found" };
+    }
+    if (!isGM && moverActor.isOwner !== true) {
+      notify?.warn?.(`Only the GM or owner can roll Acrobatics for ${rawState.moverName}.`);
+      return { handled: false, reason: "unauthorized" };
+    }
+
+    let rollTotal: number | null = null;
+    if (typeof moverActor.rollSkill === "function") {
+      const skillRes = await moverActor.rollSkill("acr", { skipDialog: true });
+      if (skillRes === null || skillRes === undefined) {
+        return { handled: false, reason: "roll-cancelled" };
+      }
+      if (typeof skillRes === "number" && Number.isFinite(skillRes)) {
+        rollTotal = Math.trunc(skillRes);
+      } else if (typeof skillRes === "object") {
+        const rec = skillRes as { total?: number; roll?: { total?: number }; rolls?: Array<{ total?: number }> };
+        const extracted = Number(rec.roll?.total ?? rec.total ?? rec.rolls?.[0]?.total);
+        if (Number.isFinite(extracted)) rollTotal = Math.trunc(extracted);
+      }
+    }
+    if (rollTotal === null) {
+      const acrMod = Math.trunc(
+        Number(
+          moverActor.system?.skills?.acr?.mod
+          ?? moverActor.system?.skills?.acrobatics?.mod
+          ?? moverActor.system?.abilities?.dex?.mod
+          ?? 0,
+        ) || 0,
+      );
+      const RollCtor = runtime.Roll ?? (globalThis as { Roll?: FoundryRuntimeAdapter["Roll"] }).Roll;
+      if (typeof RollCtor === "function") {
+        const r = new RollCtor(`1d20 + ${acrMod}`);
+        await r.evaluate();
+        rollTotal = Math.trunc(Number(r.total ?? 10 + acrMod));
+      } else {
+        rollTotal = Math.floor(Math.random() * 20) + 1 + acrMod;
+      }
+    }
+
+    const liveDcOverrides = resolveMovementLiveDcOverrides(rawState, runtime);
+    const resolved = resolveMovementAcrobaticsRoll(rawState, rollTotal, liveDcOverrides);
+    await persistCardUpdate(resolved.nextState);
+    const avoidedCount = resolved.avoidedEnemyIds.length;
+    const provokedCount = resolved.provokedEnemyIds.length;
+    notify?.info?.(
+      `${rawState.moverName} Acrobatics (${rollTotal}): avoided ${avoidedCount} foe(s), provoked ${provokedCount} foe(s).`,
+    );
+    return { handled: true, state: resolved.nextState };
+  }
+
+  // action === "rollMovementAoo"
+  const enemyId = dataset.enemyId ?? "";
+  if (!enemyId) {
+    return { handled: false, reason: "missing-enemy-id" };
+  }
+  const enemyToken = runtime.canvas?.tokens?.get?.(enemyId)
+    ?? (runtime.canvas?.tokens?.placeables ?? []).find((t) => String((t as { id?: string }).id ?? "") === enemyId)
+    ?? null;
+  const threatEntry = rawState.threats.find((t) => t.enemyId === enemyId);
+  const enemyActor = ((enemyToken as { actor?: Record<string, unknown> } | null)?.actor
+    ?? await resolveActorFromUuidOrId(threatEntry?.enemyActorUuid ?? dataset.enemyUuid ?? threatEntry?.enemyUuid, runtime)) as {
+    id?: string;
+    name?: string;
+    isOwner?: boolean;
+    flags?: Record<string, Record<string, unknown> | undefined>;
+    setFlag?: (scope: string, key: string, value: unknown) => Promise<unknown>;
+  } | null;
+
+  if (!isGM && enemyActor && enemyActor.isOwner !== true) {
+    notify?.warn?.("Only the GM or enemy owner can roll this Attack of Opportunity.");
+    return { handled: false, reason: "unauthorized" };
+  }
+
+  const debit = debitMovementAooReaction(rawState, enemyId);
+  if (!debit.allowed) {
+    notify?.warn?.(debit.warning ?? "Cannot roll Attack of Opportunity.");
+    return { handled: false, reason: "aoo-blocked", state: rawState };
+  }
+
+  // Persist debited round reaction counter on enemy token/actor
+  const curRound = Number((runtime.game as { combat?: { round?: number } } | undefined)?.combat?.round ?? 0);
+  const usedAfter = Math.max(0, (threatEntry?.aoosMax ?? 1) - debit.remainingAfter);
+  const tokDoc = (enemyToken as { document?: { setFlag?: (s: string, k: string, v: unknown) => Promise<unknown> } } | null)?.document;
+  try {
+    if (typeof tokDoc?.setFlag === "function") {
+      await tokDoc.setFlag("pf1-next", "aooReactionState", { round: curRound, used: usedAfter });
+    } else if (typeof enemyActor?.setFlag === "function") {
+      await enemyActor.setFlag("pf1-next", "aooReactionState", { round: curRound, used: usedAfter });
+    }
+  } catch {
+    // Non-fatal in minimal mocks
+  }
+
+  const moverToken = runtime.canvas?.tokens?.get?.(dataset.moverId ?? rawState.moverTokenId)
+    ?? (runtime.canvas?.tokens?.placeables ?? []).find(
+      (t) => String((t as { id?: string }).id ?? "") === (dataset.moverId ?? rawState.moverTokenId),
+    )
+    ?? null;
+  const moverActor = (moverToken as { actor?: unknown } | null)?.actor
+    ?? await resolveActorFromUuidOrId(rawState.moverActorUuid ?? rawState.moverTokenUuid, runtime);
+
+  if (typeof runtime.executeMovementAooStrike === "function") {
+    await runtime.executeMovementAooStrike({
+      attackerToken: enemyToken,
+      attackerActor: enemyActor,
+      moverToken,
+      moverActor,
+    });
+  } else if (enemyActor) {
+    try {
+      const bridge = await import("../applications/actor/alt-tactical-bridge.mjs");
+      const bundle = bridge.buildPipelineBundleFromActor(enemyActor);
+      const meleeStrike =
+        bundle.unifiedStrikes.find((s: { category?: string }) => s.category === "melee")
+        ?? bundle.unifiedStrikes.find((s: { category?: string }) => s.category === "natural")
+        ?? bundle.unifiedStrikes[0]
+        ?? null;
+      if (meleeStrike) {
+        const evaluatedTactical = bridge.evaluateLiveTacticalSituation({
+          actor: enemyActor,
+          strike: meleeStrike,
+          canvasObj: runtime.canvas ?? undefined,
+          userObj: moverToken
+            ? { targets: new Set([moverToken]) }
+            : (runtime.game?.user as { targets?: Iterable<unknown> } | undefined),
+        });
+        await bridge.executeStrikeAttackRoll({
+          actor: enemyActor,
+          strike: meleeStrike,
+          mode: "single",
+          attackIndex: 0,
+          tactical: evaluatedTactical,
+          isGM,
+        });
+      }
+    } catch {
+      // Headless fallback if bridge dependencies are mocked
+    }
+  }
+
+  await persistCardUpdate(debit.nextState);
+  notify?.info?.(
+    `${threatEntry?.enemyName ?? "Enemy"} rolled an Attack of Opportunity against ${rawState.moverName} (${debit.remainingAfter} AoO remaining).`,
+  );
+  return { handled: true, state: debit.nextState };
 }
 
 const NEXT_ENRICHER_PATTERN = /@(Check|Damage|Effect|Template)\[((?:[^[\]]|\[[^[\]]*\])+)\](?:\{([^}]*)\})?/g;
@@ -1696,6 +2514,7 @@ export function registerPF1NextRuntime(
   const loadTemplates = runtime.foundry?.applications?.handlebars?.loadTemplates;
   if (typeof loadTemplates === "function") {
     void loadTemplates(PF1_NEXT_TEMPLATE_PATHS);
+    void loadTemplates([MOVEMENT_AOO_CARD_TEMPLATE]);
   }
 
   // 2. Register PF1e-Next inline enrichers alongside upstream enrichers
@@ -1807,7 +2626,22 @@ export function registerPF1NextRuntime(
 
       if (typeof root.addEventListener !== "function") return;
 
-      // Hydrate strike & spell cards dynamically for GM clients, prune unauthorized buttons, restore durable Applied ✓ state, & show pending hidden-write reconciliation strip if stranded
+      // Hydrate strike, spell & movement AoO cards dynamically for GM clients, prune unauthorized buttons, restore durable Applied ✓ state, & show pending hidden-write reconciliation strip if stranded
+      if (rawFlags?.type === "movement-aoo" && runtime.game?.user?.isGM && rawFlags.movementAoo) {
+        const moveState = rawFlags.movementAoo as MovementAooCardState;
+        const liveDcs = resolveMovementLiveDcOverrides(moveState, runtime);
+        const enrichedState: MovementAooCardState = {
+          ...moveState,
+          threats: moveState.threats.map((t) => ({
+            ...t,
+            authoritativeDc: liveDcs[t.enemyId] ?? t.authoritativeDc,
+          })),
+        };
+        void renderMovementCardHtml(enrichedState, "gm", rawFlags.gmPrivacyMode !== false, runtime).then((gmHtml) => {
+          const cardEl = (root as { querySelector?: (sel: string) => { outerHTML: string } | null })?.querySelector?.(".pf1-next-movement-card");
+          if (cardEl) cardEl.outerHTML = gmHtml;
+        });
+      }
       void hydrateNextCardForViewer(message, root, runtime).then(() => {
         restoreAppliedChatButtons(root, message, runtime);
         renderPendingHiddenReconciliationStrip(root, message, runtime);
@@ -1846,6 +2680,52 @@ export function registerPF1NextRuntime(
         } | null;
         const btn = target?.closest?.("[data-action]");
         if (!btn?.dataset || btn.dataset.pf1Busy === "true" || btn.disabled) return;
+
+        // Movement AoO & Acrobatics Tumble card buttons (Wave B)
+        if (
+          btn.dataset.action === "rollMovementAcrobatics"
+          || btn.dataset.action === "rollMovementAoo"
+          || btn.dataset.action === "dismissMovementAoo"
+        ) {
+          event.preventDefault();
+          const moveAction = btn.dataset.action;
+          btn.dataset.pf1Busy = "true";
+          btn.disabled = true;
+          void handleMovementAooCardAction(
+            moveAction,
+            btn.dataset,
+            message as MessageLikeRecord | null,
+            runtime,
+          ).catch((err) => {
+            const msg = err instanceof Error ? err.message : "unexpected error";
+            runtime.ui?.notifications?.error?.(`Movement AoO action failed: ${msg}`);
+          }).finally(() => {
+            if (btn.dataset) delete btn.dataset.pf1Busy;
+            btn.disabled = false;
+          });
+          return;
+        }
+
+        // Standardized Smart Rest & Turn-Tick Chat Card Undo buttons (Wave B)
+        if (btn.dataset.action === "undoSmartRest" || btn.dataset.action === "undoTurnTick") {
+          event.preventDefault();
+          const undoKind = btn.dataset.action;
+          btn.dataset.pf1Busy = "true";
+          btn.disabled = true;
+          const runUndo = undoKind === "undoSmartRest"
+            ? handleUndoSmartRestAction(message as MessageLikeRecord | null, runtime, btn)
+            : handleUndoTurnTickAction(message as MessageLikeRecord | null, btn.dataset, runtime, btn);
+          void runUndo.then((res) => {
+            if (!res.undone) btn.disabled = false;
+          }).catch((err) => {
+            btn.disabled = false;
+            const msg = err instanceof Error ? err.message : "unexpected error";
+            runtime.ui?.notifications?.error?.(`Undo failed: ${msg}`);
+          }).finally(() => {
+            if (btn.dataset) delete btn.dataset.pf1Busy;
+          });
+          return;
+        }
 
         // GM-only reconciliation buttons for stranded `"pending"` hidden-target receipts (Wave 5 follow-up)
         if (btn.dataset.action === "pf1-next-reconcile-hidden") {
@@ -1904,20 +2784,51 @@ export function registerPF1NextRuntime(
           const runSpellAction = async (): Promise<void> => {
             try {
               const res = await handlePF1NextSpellOrEnricherAction(spellPayload, msgObj, runtime);
-              if (
-                basePayload.action === "pf1-next-apply-all-damage"
-                && res.applied
-                && res.fullyApplied !== false
-              ) {
-                markChatButtonApplied(btn);
-                if (msgObj && typeof msgObj.setFlag === "function") {
-                  try {
-                    const existingMap = (msgObj.flags?.["pf1-next"]?.appliedButtons ?? {}) as Record<string, boolean>;
-                    await msgObj.setFlag("pf1-next", "appliedButtons", { ...existingMap, [btnKey]: true });
-                  } catch {
-                    // Non-fatal
+              if (basePayload.action === "pf1-next-apply-all-damage" && res.applied) {
+                if (res.fullyApplied !== false) {
+                  markChatButtonApplied(btn);
+                  if (msgObj && typeof msgObj.setFlag === "function") {
+                    try {
+                      const existingMap = (msgObj.flags?.["pf1-next"]?.appliedButtons ?? {}) as Record<string, boolean>;
+                      await msgObj.setFlag("pf1-next", "appliedButtons", { ...existingMap, [btnKey]: true });
+                    } catch {
+                      // Non-fatal
+                    }
                   }
                 }
+                if (res.undoEntries && res.undoEntries.length > 0 && res.undoActorsByUuid) {
+                  mountInlineUndoButton(
+                    root,
+                    "spell-all",
+                    {
+                      buttonKey: btnKey,
+                      appliedAt: Date.now(),
+                      messageId: typeof msgObj?.id === "string" ? msgObj.id : null,
+                      appliedOpIds: res.appliedOpIds ?? [],
+                      entries: res.undoEntries,
+                    },
+                    res.undoActorsByUuid as ReadonlyMap<string, SnapshotCapableActor>,
+                    runtime,
+                    {
+                      tooltipLabel: "Undo applied spell damage",
+                      hiddenActorUuids: res.hiddenActorUuids,
+                      buttonsToReset: [btn],
+                      publicButtonKeysToClear: [btnKey, ...(res.appliedPublicButtonKeys ?? [])],
+                      privateButtonKeysToClear: res.appliedPrivateButtonKeys ?? [],
+                      message: msgObj as never,
+                    },
+                  );
+                }
+              }
+              if (
+                (basePayload.action === "pf1-next-apply-effect" || basePayload.action === "pf1-next-effect")
+                && res.applied
+                && res.createdEffectRefs
+                && res.createdEffectRefs.length > 0
+              ) {
+                mountInlineEffectUndoButton(root, "effect", res.createdEffectRefs, runtime, {
+                  buttonsToReset: [btn],
+                });
               }
             } catch (err) {
               const notifyObj = runtime.ui?.notifications ?? (globalThis as { ui?: FoundryRuntimeAdapter["ui"] }).ui?.notifications;
@@ -2641,6 +3552,15 @@ export function registerPF1NextRuntime(
               const beforeSnaps = new Map<string, ActorHealthSnapshot>();
               const afterSnaps = new Map<string, ActorHealthSnapshot>();
               const actorsByUuid = new Map<string, SnapshotCapableActor>();
+              const preConditionAbsentActors: ConditionCapableActor[] = [];
+              if (effectivePayload.action === "applyConditionNext" && effectivePayload.conditionId) {
+                for (const a of preTargets) {
+                  const condActor = a as unknown as ConditionCapableActor;
+                  if (!actorHasConditionStatus(condActor, effectivePayload.conditionId)) {
+                    preConditionAbsentActors.push(condActor);
+                  }
+                }
+              }
               let res: ChatActionOutcome;
               if (isDamageAction && preTargets.length > 0) {
                 // Capture BEFORE + execute write + capture AFTER strictly INSIDE the exact same actor locks (threading `parent: cardLockCtx`)!
@@ -2680,7 +3600,14 @@ export function registerPF1NextRuntime(
                     // Non-author players without message-update rights still retain DOM session protection
                   }
                 }
-                if (isDamageAction && (res.applied || (res.mitigatedZeroCount ?? 0) > 0) && actorsByUuid.size > 0 && effectivePayload.attackIndex !== null) {
+                if (isDamageAction && (res.applied || (res.mitigatedZeroCount ?? 0) > 0) && actorsByUuid.size > 0) {
+                  const undoSlotKey = btn.dataset?.clustered === "true"
+                    ? "clustered"
+                    : (effectivePayload.attackIndex !== null
+                        ? String(effectivePayload.attackIndex)
+                        : (effectivePayload.action === "pf1-next-apply-target-damage" && effectivePayload.targetId
+                            ? `target-${effectivePayload.targetId}`
+                            : "damage"));
                   const entries = Array.from(actorsByUuid.entries()).map(([uuid, a]) => ({
                     actorUuid: uuid,
                     before: beforeSnaps.get(uuid)!,
@@ -2688,7 +3615,7 @@ export function registerPF1NextRuntime(
                   }));
                   mountInlineUndoButton(
                     root,
-                    String(effectivePayload.attackIndex),
+                    undoSlotKey,
                     {
                       buttonKey: btnKey,
                       appliedAt: Date.now(),
@@ -2699,11 +3626,38 @@ export function registerPF1NextRuntime(
                     actorsByUuid,
                     runtime,
                     {
+                      tooltipLabel: "Undo applied damage",
                       isHiddenTarget: allHiddenRow,
                       hiddenActorUuids: hiddenActorUuidsRow,
                       buttonsToReset: [btn],
                       publicButtonKeysToClear: storePrivately ? [] : [btnKey],
                       privateButtonKeysToClear: storePrivately ? [btnKey] : [],
+                      message: msgObj as never,
+                    },
+                  );
+                } else if (
+                  effectivePayload.action === "applyConditionNext"
+                  && effectivePayload.conditionId
+                  && res.applied
+                  && preConditionAbsentActors.length > 0
+                ) {
+                  const condSlots = [
+                    ...(effectivePayload.targetId
+                      ? [`condition-${effectivePayload.targetId}-${effectivePayload.conditionId}`]
+                      : []),
+                    `condition-${effectivePayload.conditionId}`,
+                  ];
+                  mountInlineConditionUndoButton(
+                    root,
+                    condSlots,
+                    effectivePayload.conditionId,
+                    preConditionAbsentActors,
+                    runtime,
+                    {
+                      buttonsToReset: [btn],
+                      publicButtonKeysToClear: storePrivately ? [] : [btnKey],
+                      privateButtonKeysToClear: storePrivately ? [btnKey] : [],
+                      messageId: clickedMsgId,
                       message: msgObj as never,
                     },
                   );
@@ -3039,6 +3993,30 @@ export function registerPF1NextRuntime(
           if (targetEl.closest(".pf1-next-turn-strip__dismiss")) {
             ev.preventDefault?.();
             stripEl.remove?.();
+            return;
+          }
+          const turnTickUndoBtn = targetEl.closest('[data-action="undoTurnTick"]');
+          if (turnTickUndoBtn && !turnTickUndoBtn.disabled) {
+            ev.preventDefault?.();
+            turnTickUndoBtn.disabled = true;
+            void handleUndoTurnTickAction(
+              null,
+              {
+                actorUuid: turnTickUndoBtn.dataset?.actorUuid
+                  ?? (activeActor as { uuid?: string }).uuid
+                  ?? (activeActor.id ? `Actor.${activeActor.id}` : undefined),
+              },
+              runtime,
+              turnTickUndoBtn,
+            ).then((res) => {
+              if (res.undone) {
+                turnTickUndoBtn.remove?.();
+              } else {
+                turnTickUndoBtn.disabled = false;
+              }
+            }).catch(() => {
+              turnTickUndoBtn.disabled = false;
+            });
             return;
           }
           const actionBtn = targetEl.closest(".pf1-next-turn-strip__btn");

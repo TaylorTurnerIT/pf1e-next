@@ -7,6 +7,9 @@ import {
   resolveConditionId,
 } from "@root/combat-next/conditions-next.ts";
 import {
+  drainTempHpByPriority,
+} from "@root/combat-next/hp-adjustment.ts";
+import {
   evaluateHpStateTransition,
   evaluateNonlethalThresholdWithTemp,
   extractActorLifeState,
@@ -37,6 +40,79 @@ import {
  * token-scoped Antimagic Field legacy `system.changes` suppression. */
 
 const STANDARD_FRACTIONAL_CLASS_TYPES = new Set(["base", "prestige", "npc", "racial"]);
+
+/**
+ * Resolve effective Mythic Tier across `details.mythicTier`, `flags["pf1-next"]`,
+ * `subsystemsHub.mythicTech.mythicTier`, and embedded Mythic Path classes.
+ *
+ * @param {object} actor
+ * @param {object} baseLifeState
+ * @returns {number}
+ */
+function resolveActorMythicTier(actor, baseLifeState) {
+  let tier = Math.max(0, Math.floor(Number(baseLifeState?.mythicTier ?? 0) || 0));
+  const hubTier = Number(actor?.flags?.["pf1-next"]?.subsystemsHub?.mythicTech?.mythicTier ?? 0);
+  if (Number.isFinite(hubTier) && hubTier > tier) tier = Math.floor(hubTier);
+  const classes = actor?.classes;
+  if (classes && typeof classes === "object") {
+    let classMythicSum = 0;
+    for (const cls of Object.values(classes)) {
+      if (cls?.isMythic && Number.isFinite(Number(cls.mythicTier ?? cls.level))) {
+        classMythicSum += Math.max(0, Math.floor(Number(cls.mythicTier ?? cls.level)));
+      }
+    }
+    if (classMythicSum > tier) tier = classMythicSum;
+  }
+  return tier;
+}
+
+/**
+ * Resolve Kineticist Burn unhealable nonlethal floor (`burnPoints * characterLevel`, OA p. 10)
+ * from options, actor flags, or `flags["pf1-next"].subsystemsHub`.
+ *
+ * @param {object} actor
+ * @param {object} [options]
+ * @returns {{ burnPoints: number, characterLevel: number, burnNonlethalFloor: number }}
+ */
+function resolveActorBurnState(actor, options = {}) {
+  const nextFlags = actor?.flags?.["pf1-next"] ?? {};
+  const hub = nextFlags.subsystemsHub ?? {};
+  const explicitFloorRaw = options.burnNonlethalFloor ?? nextFlags.burnNonlethalFloor;
+  const explicitFloor = Number.isFinite(Number(explicitFloorRaw))
+    ? Math.max(0, Math.floor(Number(explicitFloorRaw)))
+    : 0;
+
+  const rawBurnPoints = options.burnPoints
+    ?? nextFlags.burnPoints
+    ?? hub.kineticist?.burn
+    ?? hub.kineticist?.currentBurn
+    ?? hub.occult?.kineticistCurrentBurn
+    ?? nextFlags.kineticist?.burn
+    ?? 0;
+  const burnPoints = Number.isFinite(Number(rawBurnPoints))
+    ? Math.max(0, Math.floor(Number(rawBurnPoints)))
+    : 0;
+
+  let charLevel = Number(
+    options.characterLevel
+    ?? actor?.system?.details?.level?.value
+    ?? actor?.system?.attributes?.hd?.total
+    ?? 0,
+  );
+  if (!Number.isFinite(charLevel) || charLevel <= 0) {
+    const classes = actor?.classes;
+    if (classes && typeof classes === "object") {
+      charLevel = Object.values(classes).reduce((sum, cls) => {
+        if (!cls || cls.isMythic) return sum;
+        const lv = Number(cls.level ?? cls.hitDice ?? 0);
+        return sum + (Number.isFinite(lv) && lv > 0 ? Math.floor(lv) : 0);
+      }, 0);
+    }
+  }
+  const characterLevel = Math.max(1, Number.isFinite(charLevel) && charLevel > 0 ? Math.floor(charLevel) : 1);
+  const burnNonlethalFloor = Math.max(explicitFloor, burnPoints > 0 ? burnPoints * characterLevel : 0);
+  return { burnPoints, characterLevel, burnNonlethalFloor };
+}
 
 /**
  * Compute exact integer-sixth fractional base save total (Pathfinder Unchained p. 96),
@@ -3581,9 +3657,19 @@ export class ActorPF extends foundry.documents.Actor {
       }
 
       totalTempConsumed = dt;
-      const nextNonlethal = nld === 0 ? (hp.nonlethal || 0) : Math.max(0, (hp.nonlethal || 0) + nld);
+      const prevNonlethal = Math.max(0, Number(hp.nonlethal ?? 0) || 0);
+      const burnState = resolveActorBurnState(this, options);
+      options.burnNonlethalFloor = burnState.burnNonlethalFloor;
+      if (callerOptions) callerOptions.burnNonlethalFloor = burnState.burnNonlethalFloor;
+      // OA p. 10: Kineticist Burn nonlethal (`burnPoints * characterLevel`) cannot be healed until 8h rest.
+      const nonlethalFloor = (isHealing && nld < 0 && options.ignoreBurnFloor !== true)
+        ? Math.min(prevNonlethal, burnState.burnNonlethalFloor)
+        : 0;
+      const nextNonlethal = nld === 0
+        ? prevNonlethal
+        : Math.max(nonlethalFloor, prevNonlethal + nld);
       const nextTemp = Math.max(0, tmp - dt);
-      if (nld !== 0) updateData["system.attributes.hp.nonlethal"] = nextNonlethal;
+      if (nld !== 0 && nextNonlethal !== prevNonlethal) updateData["system.attributes.hp.nonlethal"] = nextNonlethal;
       if (dt !== 0) updateData["system.attributes.hp.temp"] = nextTemp;
       const newHp = Math.min(hp.value - lethalIncoming, hp.max);
       if (newHp !== hp.value) updateData["system.attributes.hp.value"] = newHp;
@@ -3619,27 +3705,41 @@ export class ActorPF extends foundry.documents.Actor {
       }
     }
 
-    // Reconcile per-source Temp HP tracker when Temp HP is absorbed by damage
-    if (totalTempConsumed > 0 && this.flags?.["pf1-next"]?.tempHpSources && typeof this.flags["pf1-next"].tempHpSources === "object") {
-      if (finalTempAfter <= 0) {
+    // Reconcile per-source Temp HP tracker in PF1e RAW priority order (`rage_first` -> `eidolon` -> `standard`, PU p. 10 / UM p. 80)
+    // and flag Synthesist Eidolon banishment when an eidolon Temp HP shell drops from > 0 to 0.
+    let tempHpDrainResult = null;
+    const rawTempSources = this.flags?.["pf1-next"]?.tempHpSources;
+    const explicitTempPriorities = options.tempHpSourcePriorities ?? this.flags?.["pf1-next"]?.tempHpSourcePriorities;
+    if (totalTempConsumed > 0 && rawTempSources && typeof rawTempSources === "object") {
+      tempHpDrainResult = drainTempHpByPriority(rawTempSources, totalTempConsumed, explicitTempPriorities);
+      options.tempConsumedBySource = tempHpDrainResult.consumedBySource;
+      options.tempHpSourcesAfter = tempHpDrainResult.remainingSources;
+      options.synthesistBanished = tempHpDrainResult.synthesistBanished;
+      if (callerOptions) {
+        callerOptions.tempConsumedBySource = tempHpDrainResult.consumedBySource;
+        callerOptions.tempHpSourcesAfter = tempHpDrainResult.remainingSources;
+        callerOptions.synthesistBanished = tempHpDrainResult.synthesistBanished;
+      }
+
+      const remainingKeys = Object.keys(tempHpDrainResult.remainingSources);
+      if (finalTempAfter <= 0 || remainingKeys.length === 0) {
         updateData["flags.pf1-next.-=tempHpSources"] = null;
       }
       else {
-        const nextSources = {};
-        let drain = totalTempConsumed;
-        for (const [k, rawAmt] of Object.entries(this.flags["pf1-next"].tempHpSources)) {
-          const amt = Math.max(0, Math.floor(Number(rawAmt) || 0));
-          if (amt <= 0) continue;
-          if (drain > 0) {
-            const take = Math.min(amt, drain);
-            drain -= take;
-            if (amt > take) nextSources[k] = amt - take;
-          }
-          else {
-            nextSources[k] = amt;
-          }
+        const staleTempKeys = Object.keys(rawTempSources).filter((k) => !(k in tempHpDrainResult.remainingSources));
+        applyPoolMapToPatch(
+          updateData,
+          "flags.pf1-next.tempHpSources",
+          { ...tempHpDrainResult.remainingSources },
+          staleTempKeys,
+        );
+      }
+
+      if (tempHpDrainResult.synthesistBanished) {
+        updateData["flags.pf1-next.synthesistBanished"] = true;
+        if (this.flags?.["pf1-next"]?.synthesistFused === true) {
+          updateData["flags.pf1-next.synthesistFused"] = false;
         }
-        updateData["flags.pf1-next.tempHpSources"] = nextSources;
       }
     }
 
@@ -3811,9 +3911,18 @@ export class ActorPF extends foundry.documents.Actor {
           massiveDamageEnabled = false;
         }
       }
-      const effectiveLifeState = regenSuppressedThisHit
-        ? { ...actorLifeState, regenerationSuppressed: true }
-        : actorLifeState;
+      const resolvedMythicTier = options.mythicTier === undefined
+        ? resolveActorMythicTier(this, actorLifeState)
+        : Math.max(0, Math.floor(Number(options.mythicTier) || 0));
+      const resolvedHasHardToKill = options.hasHardToKill === undefined
+        ? Boolean(actorLifeState.hasHardToKill || resolvedMythicTier >= 1)
+        : Boolean(options.hasHardToKill);
+      const effectiveLifeState = {
+        ...actorLifeState,
+        mythicTier: resolvedMythicTier,
+        hasHardToKill: resolvedHasHardToKill,
+        ...(regenSuppressedThisHit ? { regenerationSuppressed: true } : {}),
+      };
       const lethalHealed = isHealing && !asNonlethal ? Math.max(0, finalHpAfter - beforeHpSnapshot.hp) : 0;
       const lethalDamaged = isHealing ? 0 : Math.max(0, beforeHpSnapshot.hp - finalHpAfter);
       hpTransition = evaluateHpStateTransition(
@@ -3831,8 +3940,25 @@ export class ActorPF extends foundry.documents.Actor {
           isHealing,
           lethalHealingAmount: lethalHealed,
           lethalDamageApplied: lethalDamaged,
+          mythicTier: resolvedMythicTier,
+          hasHardToKill: resolvedHasHardToKill,
+          ...(options.hasDiehard === undefined ? {} : { hasDiehard: Boolean(options.hasDiehard) }),
+          ...(options.hasFerocity === undefined ? {} : { hasFerocity: Boolean(options.hasFerocity) }),
+          ...(options.hasOrcFerocity === undefined ? {} : { hasOrcFerocity: Boolean(options.hasOrcFerocity) }),
+          ...(options.orcFerocityUsedToday === undefined ? {} : { orcFerocityUsedToday: Boolean(options.orcFerocityUsedToday) }),
+          ...(options.orcFerocityActiveThisRound === undefined ? {} : { orcFerocityActiveThisRound: Boolean(options.orcFerocityActiveThisRound) }),
         },
       );
+      if (hpTransition.orcFerocityTriggered) {
+        updateData["flags.pf1-next.orcFerocityUsedToday"] = true;
+        updateData["flags.pf1-next.orcFerocityActiveThisRound"] = true;
+      }
+      else if (
+        (hpTransition.isDead || finalHpAfter >= 0)
+        && this.flags?.["pf1-next"]?.orcFerocityActiveThisRound === true
+      ) {
+        updateData["flags.pf1-next.orcFerocityActiveThisRound"] = false;
+      }
       options.hpTransition = hpTransition;
       if (callerOptions) callerOptions.hpTransition = hpTransition;
       if (hpTransition.massiveDamageTriggered) {
@@ -3849,6 +3975,15 @@ export class ActorPF extends foundry.documents.Actor {
     // If a preUpdateActor hook cancelled a non-empty HP update, do not run follow-up condition transitions.
     if (Object.keys(updateData).length > 0 && (updated === undefined || updated === null || updated === false)) {
       return updated;
+    }
+
+    if (tempHpDrainResult?.synthesistBanished) {
+      if (typeof options.onSynthesistBanish === "function") {
+        await options.onSynthesistBanish(this, tempHpDrainResult);
+      }
+      if (typeof Hooks !== "undefined" && typeof Hooks.callAll === "function") {
+        Hooks.callAll("pf1Next.synthesistBanished", this, tempHpDrainResult);
+      }
     }
 
     // Master Spec v2.5 L2.5 + Wave 3B: stop Bleed on magical HP healing & commit HP/Death/Nonlethal transitions

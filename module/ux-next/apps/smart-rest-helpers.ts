@@ -29,6 +29,7 @@ import { resolveSimpleBuffFormulaValue } from "../../combat-next/foundry-clock-b
 export const REST_8H_DURATION_SECONDS = REST_8H_SECONDS;
 export const PF1_NEXT_FLAG_SCOPE = "pf1-next" as const;
 export const LAST_PREPARED_SPELLS_FLAG = "lastPreparedSpells" as const;
+export const SUBSYSTEMS_HUB_REST_FLAG = "subsystemsHub" as const;
 
 const UNSAFE_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 const NON_RECOVERABLE_CONSUMABLE_TYPES = new Set(["wand", "scroll", "staff", "potion"]);
@@ -120,6 +121,18 @@ export interface SmartRestSummary {
   readonly originalBookVerified: false;
 }
 
+export interface SubsystemsHubRestResetPlan {
+  readonly hasAnyReset: boolean;
+  readonly resetKineticist: boolean;
+  readonly kineticistBurnCleared: number;
+  readonly kineticistInternalBufferRestored: number;
+  readonly resetMedium: boolean;
+  readonly mediumInfluenceBefore: number;
+  readonly resetPsychic: boolean;
+  readonly psychicPhrenicRestored: number;
+  readonly flagPatch: Readonly<Record<string, unknown>>;
+}
+
 export interface RawRestRecoveryPlan {
   readonly hours: number;
   readonly isFullRest: boolean;
@@ -140,6 +153,7 @@ export interface RawRestRecoveryPlan {
   readonly abilityDamageHealed: number;
   readonly extraBedRestHp: number;
   readonly extraBedRestAbilityDamage: number;
+  readonly subsystemsHubReset: SubsystemsHubRestResetPlan;
 }
 
 export interface PreparedSpellEntry {
@@ -434,6 +448,9 @@ export function detectKineticistBurn(actorSnapshot: ActorSnapshotLike | null | u
   const hd = getActorHitDice(actorSnapshot);
   const sys = asRecord(actorSnapshot?.system);
   const nextFlags = asRecord(actorSnapshot?.flags?.[PF1_NEXT_FLAG_SCOPE]);
+  const hubFlags = asRecord(nextFlags?.[SUBSYSTEMS_HUB_REST_FLAG]);
+  const hubKinFlags = asRecord(hubFlags?.kineticist);
+  const hubOccultFlags = asRecord(hubFlags?.occult);
   const kinFlags = asRecord(nextFlags?.kineticist);
   const resources = asRecord(sys?.resources);
   const burnRes = asRecord(resources?.burn);
@@ -444,7 +461,9 @@ export function detectKineticistBurn(actorSnapshot: ActorSnapshotLike | null | u
     0,
     Math.floor(
       asFiniteNumber(
-        kinFlags?.burn
+        hubKinFlags?.burn
+        ?? hubOccultFlags?.kineticistCurrentBurn
+        ?? kinFlags?.burn
         ?? nextFlags?.burn
         ?? burnRes?.value
         ?? burnAttr?.value,
@@ -470,6 +489,125 @@ export function detectKineticistBurn(actorSnapshot: ActorSnapshotLike | null | u
     burnPoints,
     burnNonlethal: burnPoints * hd,
     hd,
+  };
+}
+
+/**
+ * Builds the exact dot-path actor update patch to reset Subsystems Hub daily
+ * occult resources on a full (`>= 8h`) Smart Rest:
+ * - Kineticist: clears Burn (`0`), clears nonlethal floor (`0`), restores daily internal buffer (`internalBufferSpent = 0`).
+ * - Medium: resets Spirit Influence (`0`), NPC takeover lock (`false`), spirit penalty (`0`), and Spirit Surges (`0`).
+ * - Psychic: restores Phrenic Pool (`phrenicPriorSpent = 0`, `phrenicPoolRemaining = phrenicPoolMax`).
+ * Short rests (`< 8h`) NEVER reset any of these pools (returns an empty patch).
+ */
+export function buildSubsystemsHubRestPatch(
+  actorSnapshot: ActorSnapshotLike | null | undefined,
+  options: {
+    readonly hours?: number;
+    readonly restoreDailyUses?: boolean;
+    readonly clearKineticistBurn?: boolean;
+  } = {},
+): SubsystemsHubRestResetPlan {
+  const hours = Math.max(0, Math.floor(asFiniteNumber(options.hours) ?? 8));
+  const isFullRest = hours >= 8;
+  const empty: SubsystemsHubRestResetPlan = {
+    hasAnyReset: false,
+    resetKineticist: false,
+    kineticistBurnCleared: 0,
+    kineticistInternalBufferRestored: 0,
+    resetMedium: false,
+    mediumInfluenceBefore: 0,
+    resetPsychic: false,
+    psychicPhrenicRestored: 0,
+    flagPatch: {},
+  };
+  if (!isFullRest) return empty;
+
+  const nextFlags = asRecord(actorSnapshot?.flags?.[PF1_NEXT_FLAG_SCOPE]);
+  const hubFlags = asRecord(nextFlags?.[SUBSYSTEMS_HUB_REST_FLAG]);
+  if (!hubFlags) return empty;
+
+  const hubKin = asRecord(hubFlags.kineticist);
+  const hubMed = asRecord(hubFlags.medium);
+  const hubPsy = asRecord(hubFlags.psychic);
+  const hubOcc = asRecord(hubFlags.occult);
+  const prefix = `flags.${PF1_NEXT_FLAG_SCOPE}.${SUBSYSTEMS_HUB_REST_FLAG}`;
+  const flagPatch: Record<string, unknown> = {};
+
+  const burnBefore = Math.max(
+    0,
+    Math.floor(asFiniteNumber(hubKin?.burn ?? hubOcc?.kineticistCurrentBurn) ?? 0),
+  );
+  const bufferSpentBefore = Math.max(
+    0,
+    Math.floor(asFiniteNumber(hubKin?.internalBufferSpent ?? hubOcc?.kineticistInternalBufferSpent) ?? 0),
+  );
+  const shouldResetKin =
+    (options.clearKineticistBurn === true || options.restoreDailyUses !== false)
+    && (burnBefore > 0 || bufferSpentBefore > 0);
+  if (shouldResetKin) {
+    if (hubKin) {
+      flagPatch[`${prefix}.kineticist.burn`] = 0;
+      flagPatch[`${prefix}.kineticist.internalBufferSpent`] = 0;
+      flagPatch[`${prefix}.kineticist.nonlethalFloor`] = 0;
+    }
+    if (hubOcc) {
+      flagPatch[`${prefix}.occult.kineticistCurrentBurn`] = 0;
+      flagPatch[`${prefix}.occult.kineticistInternalBufferSpent`] = 0;
+    }
+  }
+
+  const influenceBefore = Math.max(
+    0,
+    Math.floor(asFiniteNumber(hubMed?.influence ?? hubOcc?.mediumCurrentInfluence) ?? 0),
+  );
+  const surgesBefore = Math.max(
+    0,
+    Math.floor(asFiniteNumber(hubMed?.spiritSurgesUsed ?? hubOcc?.mediumSpiritSurgesUsed) ?? 0),
+  );
+  const shouldResetMed =
+    options.restoreDailyUses !== false && (influenceBefore > 0 || surgesBefore > 0 || hubMed?.npcTakeoverLocked === true);
+  if (shouldResetMed) {
+    if (hubMed) {
+      flagPatch[`${prefix}.medium.influence`] = 0;
+      flagPatch[`${prefix}.medium.spiritPenalty`] = 0;
+      flagPatch[`${prefix}.medium.npcTakeoverLocked`] = false;
+      flagPatch[`${prefix}.medium.spiritSurgesUsed`] = 0;
+    }
+    if (hubOcc) {
+      flagPatch[`${prefix}.occult.mediumCurrentInfluence`] = 0;
+      flagPatch[`${prefix}.occult.mediumSpiritSurgesUsed`] = 0;
+    }
+  }
+
+  const phrenicSpentBefore = Math.max(
+    0,
+    Math.floor(asFiniteNumber(hubPsy?.phrenicPriorSpent ?? hubOcc?.psychicPriorPhrenicSpent) ?? 0),
+  );
+  const shouldResetPsy = options.restoreDailyUses !== false && phrenicSpentBefore > 0;
+  if (shouldResetPsy) {
+    if (hubPsy) {
+      flagPatch[`${prefix}.psychic.phrenicPriorSpent`] = 0;
+      const poolMax = asFiniteNumber(hubPsy.phrenicPoolMax);
+      if (poolMax !== null && poolMax >= 0) {
+        flagPatch[`${prefix}.psychic.phrenicPoolRemaining`] = Math.floor(poolMax);
+      }
+    }
+    if (hubOcc) {
+      flagPatch[`${prefix}.occult.psychicPriorPhrenicSpent`] = 0;
+    }
+  }
+
+  return {
+    hasAnyReset: Object.keys(flagPatch).length > 0,
+    resetKineticist: shouldResetKin,
+    kineticistBurnCleared: shouldResetKin ? burnBefore : 0,
+    kineticistInternalBufferRestored: shouldResetKin ? bufferSpentBefore : 0,
+    resetMedium: shouldResetMed,
+    mediumInfluenceBefore: influenceBefore,
+    resetPsychic: shouldResetPsy,
+    psychicPhrenicRestored: shouldResetPsy ? phrenicSpentBefore : 0,
+    flagPatch,
   };
 }
 
@@ -558,6 +696,11 @@ export function computeRawRestRecoveryPlan(
   }
 
   const nextNonlethalHp = Math.max(0, nonlethalHp - ordinaryNonlethalHealed - burnNonlethalCleared);
+  const subsystemsHubReset = buildSubsystemsHubRestPatch(actorSnapshot, {
+    hours,
+    restoreDailyUses: effectiveRestoreDailyUses,
+    clearKineticistBurn,
+  });
 
   return {
     hours,
@@ -579,6 +722,7 @@ export function computeRawRestRecoveryPlan(
     abilityDamageHealed,
     extraBedRestHp,
     extraBedRestAbilityDamage,
+    subsystemsHubReset,
   };
 }
 
@@ -1325,9 +1469,17 @@ export function buildSmartRestSummary(
   expiringBuffs.sort((a, b) => a.remainingSeconds - b.remainingSeconds || a.name.localeCompare(b.name));
 
   const totalExpendedSpells = expendedSpellSlots.reduce((sum, entry) => sum + entry.expended, 0);
+  const hubResetPreview = buildSubsystemsHubRestPatch(actorSnapshot, {
+    hours: Math.max(8, hours),
+    restoreDailyUses: true,
+    clearKineticistBurn: true,
+  });
   const hasMissingHp = missingHp > 0 || nonlethalHp > 0;
   const hasDirtyHealth = hasMissingHp || abilityDamageKeys.length > 0;
-  const hasDirtyDailyUses = totalExpendedSpells > 0 || depletedDailyItems.length > 0;
+  const hasDirtyDailyUses =
+    totalExpendedSpells > 0
+    || depletedDailyItems.length > 0
+    || hubResetPreview.hasAnyReset;
 
   const nonRecoverableNotes: string[] = [];
   if (nonLiving) {

@@ -1,7 +1,72 @@
 import * as PF1CONST from "../../const.mjs";
 import { BaseItemModel } from "./abstract/base-item-model.mjs";
+import { getVigilanteBabRate } from "@root/rules/prestige-and-fractional.ts";
 
 import { RollPF } from "@dice/roll.mjs";
+
+/**
+ * Resolve Vigilante specialization (`"avenger"` -> full BAB, `"stalker"` -> 3/4 BAB, UI p. 11)
+ * from the Vigilante class item or owning actor flags/features.
+ * Returns `null` for non-Vigilante classes or when no specialization is declared.
+ *
+ * @param {object} classModel
+ * @param {object | null | undefined} [actor]
+ * @returns {"avenger" | "stalker" | null}
+ */
+export function resolveVigilanteSpecialization(classModel, actor = classModel?.parent?.actor) {
+  const tag = String(classModel?.tag ?? "").trim().toLowerCase();
+  const className = String(classModel?.parent?.name ?? "").trim().toLowerCase();
+  if (tag !== "vigilante" && className !== "vigilante") return null;
+
+  const normalizeSpec = (raw) => {
+    if (typeof raw !== "string") return null;
+    const norm = raw.trim().toLowerCase();
+    if (norm === "avenger") return "avenger";
+    if (norm === "stalker") return "stalker";
+    return null;
+  };
+
+  const candidates = [
+    classModel?.specialization,
+    classModel?.parent?.flags?.["pf1-next"]?.vigilanteSpecialization,
+    classModel?.parent?.flags?.["pf1-next"]?.specialization,
+    actor?.flags?.["pf1-next"]?.vigilanteSpecialization,
+    actor?.flags?.["pf1-next"]?.classSpecializations?.vigilante,
+    actor?.flags?.["pf1-next"]?.subsystemsHub?.vigilanteSpecialization,
+  ];
+  for (const cand of candidates) {
+    const matched = normalizeSpec(cand);
+    if (matched) return matched;
+  }
+
+  if (classModel?.flags?.boolean?.avenger) return "avenger";
+  if (classModel?.flags?.boolean?.stalker) return "stalker";
+
+  const items = actor?.items;
+  if (items && typeof items[Symbol.iterator] === "function") {
+    for (const item of items) {
+      if (!item || item.type !== "feat" || item.system?.disabled) continue;
+      const itemTag = String(item.system?.tag ?? "").trim().toLowerCase();
+      if (itemTag === "avenger" || itemTag === "vigilante-avenger" || itemTag === "vigilante_avenger") {
+        return "avenger";
+      }
+      if (itemTag === "stalker" || itemTag === "vigilante-stalker" || itemTag === "vigilante_stalker") {
+        return "stalker";
+      }
+      const nm = String(item.name ?? "").trim();
+      if (/^(?:vigilante\s+specialization\s*[:(\-–—]\s*)?avenger\b/i.test(nm)
+        || /\bvigilante\b.*\bavenger\b|\bavenger\b.*\bspecialization\b/i.test(nm)) {
+        return "avenger";
+      }
+      if (/^(?:vigilante\s+specialization\s*[:(\-–—]\s*)?stalker\b/i.test(nm)
+        || /\bvigilante\b.*\bstalker\b|\bstalker\b.*\bspecialization\b/i.test(nm)) {
+        return "stalker";
+      }
+    }
+  }
+
+  return null;
+}
 
 /**
  * Class-like item data model
@@ -47,6 +112,7 @@ export class ClassModel extends BaseItemModel {
       hp: new fields.NumberField({ integer: true, min: 0, required: false, nullable: false }), // Total hit points, unneeded with auto hit points
       bab: new fields.StringField({ initial: "low" }),
       babFormula: new FormulaField(),
+      specialization: new fields.StringField({ ...optionalString }),
       skillsPerLevel: new fields.NumberField({ integer: true, initial: 0, min: 0, nullable: false }),
       savingThrows: new fields.SchemaField({
         // TODO: Support additional homebrew saving throws?
@@ -210,6 +276,7 @@ export class ClassModel extends BaseItemModel {
 
     if (!(source.babFormula?.length > 0)) delete source.babFormula;
     if (source.bab !== "custom") delete source.babFormula;
+    if (!source.specialization) delete source.specialization;
     if (!(source.customHD?.length > 0)) delete source.customHD;
 
     // FCB
@@ -351,15 +418,20 @@ export class ClassModel extends BaseItemModel {
       }
     }
 
-    // Prepare BAB
+    // Prepare BAB (UI p. 11: Vigilante Avenger specialization overrides BAB to "high"; Stalker keeps "med")
     const babFormulas = useFractional ? pf1.config.classFractionalBABFormulas : pf1.config.classBABFormulas;
+    const vigilanteSpec = resolveVigilanteSpecialization(this, this.parent?.actor);
+    const effectiveBab = this.bab !== "custom" && vigilanteSpec
+      ? getVigilanteBabRate(vigilanteSpec)
+      : this.bab;
+    this.effectiveBab = effectiveBab;
 
     let formula;
-    if (this.bab === "custom") {
+    if (effectiveBab === "custom") {
       formula = this.babFormula;
     }
     else if (this.hitDice > 0) {
-      formula = babFormulas[this.bab];
+      formula = babFormulas[effectiveBab];
     }
     else {
       formula = "0";
@@ -439,7 +511,7 @@ export class ClassModel extends BaseItemModel {
       hd: this.hd,
       hitDice: this.hitDice,
       mythicTier: this.mythicTier,
-      bab: this.bab,
+      bab: this.effectiveBab ?? this.bab,
       hp: classHpConfig.auto,
       type: this.subType,
       isBase: isBaseClass,
@@ -467,7 +539,7 @@ export class ClassModel extends BaseItemModel {
 
     labels.subType = pf1.config.classTypes[this.subType];
 
-    labels.bab = pf1.config.classBAB[this.bab];
+    labels.bab = pf1.config.classBAB[this.effectiveBab ?? this.bab];
     labels.saves = {
       fort: pf1.config.classSavingThrows[this.savingThrows.fort.value],
       ref: pf1.config.classSavingThrows[this.savingThrows.ref.value],

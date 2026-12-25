@@ -14,10 +14,12 @@
  */
 
 import { BonusLedger } from "../../engine/bonus-ledger.ts";
+import { normalizeClassTag } from "../../engine/class-tags.ts";
 import { DEFAULT_TOKEN_SPATIAL_REGISTRY } from "../../combat-next/aura-manager.ts";
 import {
   DEFAULT_ACTOR_PREPARATION_PIPELINE,
   extractPipelineItemMetadata,
+  scaleDamageDieBySize,
   stepDamageDie,
 } from "../../rules/index.ts";
 import {
@@ -49,13 +51,32 @@ import {
 import {
   ALL_INQUISITOR_JUDGMENTS,
   ARCANE_POOL_WEAPON_PROPERTIES,
+  evaluateAlchemistBomb,
   evaluateAlchemistMutagen,
   evaluateBardicPerformance,
+  evaluateChallenge,
+  evaluateChannelEnergy,
+  evaluateDebilitatingInjury,
+  evaluateFighterArmorTraining,
   evaluateFighterWeaponTraining,
+  evaluateInquisitorBane,
   evaluateInquisitorJudgments,
+  evaluateLayOnHands,
+  evaluateMonkKiPool,
+  evaluatePrecisionRiderDice,
   evaluateResourcePoolTransaction,
+  evaluateSkaldInspiredRage,
   evaluateSmiteEvil,
+  evaluateSmiteGood,
+  evaluateSpellWeaponDelivery,
+  evaluateStunningFist,
+  evaluateTargetedScalingStance,
+  evaluateVersatilePerformance,
+  evaluateWarpriestFervor,
+  evaluateWarpriestSacredWeapon,
+  evaluateWeaponClassDamageStat,
   evaluateWeaponEnhancementBudget,
+  evaluateWitchHex,
   getCanonicalStanceResourceTransaction,
   resolveRageProfile,
 } from "../../combat-next/class-actions-engine.ts";
@@ -128,23 +149,26 @@ const INCAPACITATING_STATUS_KEYS = new Set([
 ]);
 
 const MUTUALLY_EXCLUSIVE_STANCES = Object.freeze({
-  "self:mode:rage": ["self:mode:combat-expertise", "self:mode:defensive-stance"],
-  "self:mode:bloodrage": ["self:mode:combat-expertise", "self:mode:defensive-stance"],
+  "self:mode:rage": ["self:mode:combat-expertise", "self:mode:defensive-stance", "self:mode:bloodrage"],
+  "self:mode:bloodrage": ["self:mode:combat-expertise", "self:mode:defensive-stance", "self:mode:rage"],
   "self:mode:combat-expertise": ["self:mode:rage", "self:mode:bloodrage"],
   "self:mode:defensive-stance": ["self:mode:rage", "self:mode:bloodrage"],
   "self:mode:fighting-defensively": ["self:mode:total-defense"],
   "self:mode:total-defense": ["self:mode:fighting-defensively"],
-  "self:mode:twf": ["self:mode:flurry-of-blows"],
-  "self:mode:two-weapon-fighting": ["self:mode:flurry-of-blows"],
+  "self:mode:twf": ["self:mode:flurry-of-blows", "self:mode:brawler-s-flurry"],
+  "self:mode:two-weapon-fighting": ["self:mode:flurry-of-blows", "self:mode:brawler-s-flurry"],
   "self:mode:flurry-of-blows": ["self:mode:twf", "self:mode:two-weapon-fighting"],
-  "self:mode:inspire-courage": ["self:mode:inspire-competence", "self:mode:dirge-of-doom"],
-  "self:mode:inspire-competence": ["self:mode:inspire-courage", "self:mode:dirge-of-doom"],
-  "self:mode:dirge-of-doom": ["self:mode:inspire-courage", "self:mode:inspire-competence"],
+  "self:mode:brawler-s-flurry": ["self:mode:twf", "self:mode:two-weapon-fighting"],
+  "self:mode:inspire-courage": ["self:mode:inspire-competence", "self:mode:dirge-of-doom", "self:mode:inspired-rage"],
+  "self:mode:inspire-competence": ["self:mode:inspire-courage", "self:mode:dirge-of-doom", "self:mode:inspired-rage"],
+  "self:mode:dirge-of-doom": ["self:mode:inspire-courage", "self:mode:inspire-competence", "self:mode:inspired-rage"],
+  "self:mode:inspired-rage": ["self:mode:inspire-courage", "self:mode:inspire-competence", "self:mode:dirge-of-doom"],
 });
 
 const POOL_TAG_ITEM_PATTERNS = Object.freeze({
   rage: /\brage\b/i,
   bloodrage: /\bbloodrage\b/i,
+  "raging-song": /\braging\s+song\b|\binspired\s+rage\b/i,
   "smite-evil": /\bsmite\s+evil\b/i,
   "smite-good": /\bsmite\s+good\b/i,
   "bardic-performance": /\bbardic\s+performance\b|\binspire\s+courage\b/i,
@@ -153,7 +177,47 @@ const POOL_TAG_ITEM_PATTERNS = Object.freeze({
   "cavalier-challenge": /\bchallenge\b/i,
   "arcane-pool": /\barcane\s+pool\b/i,
   mutagen: /\bmutagen\b/i,
+  "ki-pool": /\bki\s+pool\b/i,
 });
+
+function getNormalizedClassLevel(classes, canonicalTag) {
+  if (!classes || typeof classes !== "object") return 0;
+  const target = normalizeClassTag(canonicalTag);
+  let total = 0;
+  for (const [rawKey, rawLvl] of Object.entries(classes)) {
+    if (normalizeClassTag(rawKey) === target) {
+      total += Math.max(0, Math.floor(Number(rawLvl) || 0));
+    }
+  }
+  return total;
+}
+
+function buildNormalizedClassesMapFromActor(actor) {
+  const classes = {};
+  for (const item of Array.from(actor?.items ?? [])) {
+    if (item?.type !== "class") continue;
+    const tag = normalizeClassTag(String(item.system?.tag || item.name || item.id));
+    if (!tag) continue;
+    classes[tag] = (classes[tag] ?? 0) + Math.max(0, Math.floor(Number(item.system?.level ?? 1) || 0));
+  }
+  return classes;
+}
+
+function readActorKiPoolRemaining(items, actor) {
+  const explicitFlag = Number(actor?.flags?.["pf1-next"]?.kiPoolRemaining);
+  if (Number.isFinite(explicitFlag) && explicitFlag >= 0) return Math.floor(explicitFlag);
+  for (const item of items) {
+    if (!item || item.type === "spell" || item.type === "weapon" || item.system?.disabled) continue;
+    const name = String(item.name ?? "");
+    const tag = String(item.system?.tag ?? "");
+    if (!/\bki\s+pool\b/i.test(name) && normalizeClassTag(tag) !== "ki_pool") continue;
+    const val = Number(item.system?.uses?.value);
+    if (Number.isFinite(val) && val >= 0) return Math.floor(val);
+    const max = Number(item.system?.uses?.max);
+    if (Number.isFinite(max) && max >= 0) return Math.floor(max);
+  }
+  return;
+}
 
 /**
  * Locate the actor's tracked resource pool item (`system.uses.max > 0` or numeric `system.uses.value`)
@@ -1176,7 +1240,7 @@ export function synthesizeActorStanceRules(items, activeStances, classes = {}, s
   // Smite Evil (Paladin, CRB p. 60): max(0, Cha) atk, +PaladinLevel dmg (2x first hit vs evil outsider/dragon/undead),
   // target-scoped deflection AC, and full DR bypass (`attack-bypass-dr-all`).
   if (items.some((i) => /smite\s+evil/i.test(String(i.name ?? ""))) && hasOption("self:mode:smite-evil") && !hasCustomRuleFor("self:mode:smite-evil")) {
-    const paladinLevel = Math.max(1, Number(classes.paladin ?? 1));
+    const paladinLevel = Math.max(1, getNormalizedClassLevel(classes, "paladin") || 1);
     rules.push(
       { key: "FlatModifier", selector: "attack", value: "max(0, @abilities.cha.mod)", bonusType: "untyped", sourceTag: "class:paladin:smite-evil:atk", label: "Smite Evil", abilitySource: "cha", abilityDerivation: "untypedAbilityMod", predicate: ["self:mode:smite-evil"] },
       { key: "FlatModifier", selector: "damage", value: paladinLevel, bonusType: "untyped", sourceTag: "class:paladin:smite-evil:dmg", label: "Smite Evil", predicate: ["self:mode:smite-evil"] },
@@ -1198,6 +1262,37 @@ export function synthesizeActorStanceRules(items, activeStances, classes = {}, s
     );
   }
 
+  // Smite Good (Antipaladin, APG p. 119)
+  if (items.some((i) => /smite\s+good/i.test(String(i.name ?? ""))) && hasOption("self:mode:smite-good") && !hasCustomRuleFor("self:mode:smite-good")) {
+    const antiLvl = Math.max(1, getNormalizedClassLevel(classes, "antipaladin") || 1);
+    const chaMod = Math.trunc(Number(actor?.system?.abilities?.cha?.mod ?? 0) || 0);
+    const sg = evaluateSmiteGood({
+      antipaladinLevel: antiLvl,
+      chaMod,
+      targetIsGood: true,
+      isFirstHit: false,
+    });
+    rules.push(
+      { key: "FlatModifier", selector: "attack", value: "max(0, @abilities.cha.mod)", bonusType: "untyped", sourceTag: "class:antipaladin:smite-good:atk", label: "Smite Good", abilitySource: "cha", abilityDerivation: "untypedAbilityMod", predicate: ["self:mode:smite-good"] },
+      { key: "FlatModifier", selector: "damage", value: sg.damageBonus, bonusType: "untyped", sourceTag: "class:antipaladin:smite-good:dmg", label: "Smite Good", predicate: ["self:mode:smite-good"] },
+      {
+        key: "FlatModifier",
+        selector: "damage",
+        value: antiLvl * 2,
+        bonusType: "untyped",
+        sourceTag: "class:antipaladin:smite-good:dmg",
+        label: "Smite Good (First Hit 2x vs Good Outsider/Dragon/Cleric/Paladin)",
+        predicate: [
+          "self:mode:smite-good",
+          "attack:first-hit",
+          { or: ["target:type:outsider", "target:type:dragon", "target:class:cleric", "target:class:paladin"] },
+        ],
+      },
+      { key: "FlatModifier", selector: "ac", value: "max(0, @abilities.cha.mod)", bonusType: "deflection", sourceTag: "class:antipaladin:smite-good:ac", label: "Smite Good (vs Smited Target)", abilitySource: "cha", abilityDerivation: "typedFromAbility", predicate: ["self:mode:smite-good", "target:smited-by-self", "target:alignment:good"] },
+      { key: "FlatModifier", selector: "attack-bypass-dr-all", value: 1, bonusType: "untyped", sourceTag: "class:antipaladin:smite-good:dr-bypass", label: "Smite Good (Bypass All DR)", predicate: ["self:mode:smite-good"] },
+    );
+  }
+
   // Rage / Bloodrage (CRB p. 32 vs Unchained p. 10 vs ACG p. 16)
   const hasRage = items.some((i) => /\brage\b/i.test(String(i.name ?? "")) && i.type !== "spell");
   const hasBloodrage = items.some((i) => /bloodrage/i.test(String(i.name ?? "")) && i.type !== "spell");
@@ -1206,13 +1301,16 @@ export function synthesizeActorStanceRules(items, activeStances, classes = {}, s
     const isBloodrage = hasOption("self:mode:bloodrage");
     const modeOpt = isBloodrage ? "self:mode:bloodrage" : "self:mode:rage";
     const label = isBloodrage ? "Bloodrage" : "Rage";
+    const ucBarbLvl = getNormalizedClassLevel(classes, "unchained_barbarian");
+    const coreBarbLvl = getNormalizedClassLevel(classes, "barbarian");
+    const bloodragerLvl = getNormalizedClassLevel(classes, "bloodrager");
     const isUnchainedBarb = !isBloodrage && (
-      Number(classes["unchained-barbarian"] ?? classes.unchained_barbarian ?? classes.barbarian_unchained ?? 0) > 0
-      || items.some((i) => i.type === "class" && /unchained/i.test(String(i.name ?? "")) && /barbarian/i.test(String(i.name ?? "")))
+      ucBarbLvl > 0
+      || items.some((i) => i.type === "class" && normalizeClassTag(String(i.system?.tag || i.name || "")) === "unchained_barbarian")
     );
     const rageClsLvl = isBloodrage
-      ? Math.max(1, Number(classes.bloodrager ?? 1))
-      : Math.max(1, Number(classes["unchained-barbarian"] ?? classes.unchained_barbarian ?? classes.barbarian_unchained ?? classes.barbarian ?? 1));
+      ? Math.max(1, bloodragerLvl || 1)
+      : Math.max(1, ucBarbLvl || coreBarbLvl || 1);
     const totalHd = Math.max(rageClsLvl, Number(actor?.system?.attributes?.hd?.total ?? rageClsLvl) || rageClsLvl);
     const rageProf = resolveRageProfile({
       isUnchainedBarbarian: isUnchainedBarb,
@@ -1251,25 +1349,217 @@ export function synthesizeActorStanceRules(items, activeStances, classes = {}, s
     );
   }
 
-  // Studied Target (Slayer)
+  // Studied Target (Slayer, ACG p. 53)
   if (items.some((i) => /studied\s+target/i.test(String(i.name ?? ""))) && hasOption("self:mode:studied-target") && !hasCustomRuleFor("self:mode:studied-target")) {
-    const slayerLvl = Math.max(1, Number(classes.slayer ?? 1));
-    const bonus = Math.min(5, 1 + Math.floor(slayerLvl / 5));
-    rules.push(
-      { key: "FlatModifier", selector: "attack", value: bonus, bonusType: "untyped", sourceTag: "class:slayer:studied-target:atk", label: "Studied Target", predicate: ["self:mode:studied-target"] },
-      { key: "FlatModifier", selector: "damage", value: bonus, bonusType: "untyped", sourceTag: "class:slayer:studied-target:dmg", label: "Studied Target", predicate: ["self:mode:studied-target"] },
-    );
+    const slayerLvl = Math.max(1, getNormalizedClassLevel(classes, "slayer") || 1);
+    const st = evaluateTargetedScalingStance({ kind: "studied-target", classLevel: slayerLvl, targetIsDesignated: true });
+    if (st.active) {
+      rules.push(
+        { key: "FlatModifier", selector: "attack", value: st.attackBonus, bonusType: st.bonusType, sourceTag: "class:slayer:studied-target:atk", label: "Studied Target", predicate: ["self:mode:studied-target"] },
+        { key: "FlatModifier", selector: "damage", value: st.damageBonus, bonusType: st.bonusType, sourceTag: "class:slayer:studied-target:dmg", label: "Studied Target", predicate: ["self:mode:studied-target"] },
+      );
+    }
   }
 
-  // Inspire Courage (Bard, CRB p. 37: +1/+2/+3/+4 competence atk & dmg AND morale saves vs charm & fear)
+  // Studied Combat (Investigator L4+, ACG p. 31: +floor(L/2) insight melee atk & dmg)
+  if (items.some((i) => /studied\s+combat/i.test(String(i.name ?? ""))) && hasOption("self:mode:studied-combat") && !hasCustomRuleFor("self:mode:studied-combat")) {
+    const invLvl = Math.max(1, getNormalizedClassLevel(classes, "investigator") || 4);
+    const intMod = Math.trunc(Number(actor?.system?.abilities?.int?.mod ?? 1) || 1);
+    const sc = evaluateTargetedScalingStance({ kind: "studied-combat", classLevel: invLvl, intMod, targetIsDesignated: true });
+    if (sc.active && sc.attackBonus > 0) {
+      rules.push(
+        { key: "FlatModifier", selector: "melee-attack", value: sc.attackBonus, bonusType: sc.bonusType, sourceTag: "class:investigator:studied-combat:atk", label: "Studied Combat", predicate: ["self:mode:studied-combat"] },
+        { key: "FlatModifier", selector: "melee-damage", value: sc.damageBonus, bonusType: sc.bonusType, sourceTag: "class:investigator:studied-combat:dmg", label: "Studied Combat", predicate: ["self:mode:studied-combat"] },
+      );
+    }
+  }
+
+  // Favored Enemy (Ranger, CRB p. 64)
+  if (items.some((i) => /favored\s+enemy/i.test(String(i.name ?? ""))) && hasOption("self:mode:favored-enemy") && !hasCustomRuleFor("self:mode:favored-enemy")) {
+    const rangerLvl = Math.max(1, getNormalizedClassLevel(classes, "ranger") || 1);
+    const feItems = items.filter((i) => !i.system?.disabled && /favored\s+enemy/i.test(String(i.name ?? "")));
+    const parsedFe = [];
+    for (const feItem of feItems) {
+      const m = /\(([^,)]+?)(?:,\s*\+?(\d+))?\)/.exec(String(feItem.name ?? ""));
+      const feType = String(feItem.flags?.["pf1-next"]?.favoredEnemyType ?? m?.[1] ?? "humanoid").trim().toLowerCase();
+      const feBonus = Number(feItem.flags?.["pf1-next"]?.favoredEnemyBonus ?? m?.[2] ?? (2 + 2 * Math.floor(rangerLvl / 5)));
+      if (feType) parsedFe.push({ type: feType, bonus: Number.isFinite(feBonus) && feBonus > 0 ? feBonus : 2 });
+    }
+    const feRes = evaluateTargetedScalingStance({
+      kind: "favored-enemy",
+      classLevel: rangerLvl,
+      favoredEnemies: parsedFe.length > 0 ? parsedFe : [{ type: "favored", bonus: 2 + 2 * Math.floor(rangerLvl / 5) }],
+      targetIsDesignated: true,
+    });
+    if (feRes.active && feRes.attackBonus > 0) {
+      rules.push(
+        { key: "FlatModifier", selector: "attack", value: feRes.attackBonus, bonusType: feRes.bonusType, sourceTag: "class:ranger:favored-enemy:atk", label: "Favored Enemy", predicate: ["self:mode:favored-enemy"] },
+        { key: "FlatModifier", selector: "damage", value: feRes.damageBonus, bonusType: feRes.bonusType, sourceTag: "class:ranger:favored-enemy:dmg", label: "Favored Enemy", predicate: ["self:mode:favored-enemy"] },
+      );
+    }
+  }
+
+  // Quarry / Improved Quarry (Ranger L11+ / Slayer L14+, CRB p. 66 / ACG p. 55)
+  if (items.some((i) => /\bquarry\b/i.test(String(i.name ?? "")) && i.type !== "spell") && hasOption("self:mode:quarry") && !hasCustomRuleFor("self:mode:quarry")) {
+    const rangerLvl = getNormalizedClassLevel(classes, "ranger");
+    const slayerLvl = getNormalizedClassLevel(classes, "slayer");
+    const useSlayer = slayerLvl >= 14 && rangerLvl < 11;
+    const quarryRes = evaluateTargetedScalingStance({
+      kind: "quarry",
+      classTag: useSlayer ? "slayer" : "ranger",
+      classLevel: useSlayer ? slayerLvl : (rangerLvl || 11),
+      improvedQuarry: items.some((i) => /\bimproved\s+quarry\b/i.test(String(i.name ?? ""))),
+      targetIsDesignated: true,
+    });
+    if (quarryRes.active && quarryRes.attackBonus > 0) {
+      rules.push(
+        { key: "FlatModifier", selector: "attack", value: quarryRes.attackBonus, bonusType: quarryRes.bonusType, sourceTag: "class:quarry:atk", label: "Quarry", predicate: ["self:mode:quarry"] },
+        { key: "CriticalSpec", selector: "attack", autoConfirm: true, sourceTag: "class:quarry:crit-confirm", label: "Quarry (Auto-Confirm Crit)", predicate: ["self:mode:quarry"] },
+      );
+    }
+  }
+
+  // Sneak Attack (Rogue / Unchained Rogue / Ninja / Slayer / Vivisectionist / Arcane Trickster / Assassin)
+  if (items.some((i) => /sneak\s+attack/i.test(String(i.name ?? "")) && i.type !== "spell") && hasOption("self:mode:sneak-attack") && !hasCustomRuleFor("self:mode:sneak-attack")) {
+    const fullSaLvl
+      = getNormalizedClassLevel(classes, "rogue")
+        + getNormalizedClassLevel(classes, "unchained_rogue")
+        + getNormalizedClassLevel(classes, "ninja")
+        + getNormalizedClassLevel(classes, "arcane_trickster")
+        + getNormalizedClassLevel(classes, "assassin");
+    const slayerSaLvl = getNormalizedClassLevel(classes, "slayer");
+    const computedDice = Math.ceil(fullSaLvl / 2) + Math.floor(slayerSaLvl / 3);
+    const saRes = evaluatePrecisionRiderDice({
+      kind: "sneak-attack",
+      classLevel: Math.max(1, fullSaLvl || slayerSaLvl || 1),
+      diceCountOverride: computedDice > 0 ? computedDice : 1,
+      targetDeniedDexOrFlanked: true,
+    });
+    if (saRes.active && saRes.diceCount > 0) {
+      rules.push({
+        key: "DamageDice",
+        selector: ["damage", "melee-damage", "ranged-damage"],
+        diceNumber: saRes.diceCount,
+        dieSize: "d6",
+        damageType: "precision",
+        category: "precision",
+        multiplyOnCrit: false,
+        sourceTag: "class:sneak-attack:dice",
+        label: "Sneak Attack",
+        predicate: ["self:mode:sneak-attack"],
+      });
+    }
+  }
+
+  // Debilitating Injury (Unchained Rogue L4+, PU p. 21)
+  if (items.some((i) => /debilitating\s+injury/i.test(String(i.name ?? ""))) && hasOption("self:mode:debilitating-injury") && !hasCustomRuleFor("self:mode:debilitating-injury")) {
+    const ucRogueLvl = Math.max(4, getNormalizedClassLevel(classes, "unchained_rogue") || 4);
+    const rawMode = String(stanceSuboptions?.["self:mode:debilitating-injury"] ?? "bewildered").toLowerCase();
+    const modes = rawMode.split(",").map((m) => m.trim()).filter((m) => m === "bewildered" || m === "disoriented" || m === "hampered");
+    const debil = evaluateDebilitatingInjury({
+      unchainedRogueLevel: ucRogueLvl,
+      modes: modes.length > 0 ? modes : ["bewildered"],
+    });
+    if (debil.unlocked && debil.activeModes.length > 0) {
+      if (debil.acPenaltyVsRogue < 0) {
+        rules.push({ key: "FlatModifier", selector: "target-ac", value: debil.acPenaltyVsRogue, bonusType: "penalty", sourceTag: "class:unchained-rogue:debilitating-injury:bewildered", label: "Debilitating Injury (Bewildered)", predicate: ["self:mode:debilitating-injury"] });
+      }
+      if (debil.attackPenaltyVsRogue < 0) {
+        rules.push({ key: "FlatModifier", selector: "target-attack", value: debil.attackPenaltyVsRogue, bonusType: "penalty", sourceTag: "class:unchained-rogue:debilitating-injury:disoriented", label: "Debilitating Injury (Disoriented)", predicate: ["self:mode:debilitating-injury"] });
+      }
+    }
+  }
+
+  // Spellstrike (Magus, UM p. 10: deliver melee touch spell with weapon threat range & strict x2 spell crit cap)
+  if (items.some((i) => /spellstrike/i.test(String(i.name ?? "")) && i.type !== "spell") && hasOption("self:mode:spellstrike") && !hasCustomRuleFor("self:mode:spellstrike")) {
+    const spellCombatOn = hasOption("self:mode:spell-combat");
+    const delivery = evaluateSpellWeaponDelivery({
+      spellName: String(stanceSuboptions?.["self:mode:spellstrike"] ?? "Shocking Grasp"),
+      isMeleeTouchSpell: true,
+      weaponCritThreatMin: 18,
+      weaponCritMultiplier: 2,
+      spellCombatActive: spellCombatOn,
+      spellDamageFormula: "1d6",
+      spellDamageType: "electricity",
+      weaponDamageFormula: "1d6",
+      weaponDamageType: "slashing",
+    });
+    if (delivery.allowed) {
+      rules.push({
+        key: "FlatModifier",
+        selector: "spellstrike-active",
+        value: delivery.spellCritMultiplier,
+        bonusType: "untyped",
+        sourceTag: "class:magus:spellstrike:mode",
+        label: "Spellstrike (x2 Spell Crit Cap)",
+        predicate: ["self:mode:spellstrike"],
+      });
+    }
+  }
+
+  // Inspire Courage / Inspire Competence / Dirge of Doom (Bard, CRB pp. 36-38)
+  const bardLvl = Math.max(1, getNormalizedClassLevel(classes, "bard") || 1);
   if (items.some((i) => /inspire\s+courage/i.test(String(i.name ?? ""))) && hasOption("self:mode:inspire-courage") && !hasCustomRuleFor("self:mode:inspire-courage")) {
-    const bardLvl = Math.max(1, Number(classes.bard ?? 1));
     const perf = evaluateBardicPerformance({ mode: "inspire-courage", bardLevel: bardLvl });
     rules.push(
       { key: "FlatModifier", selector: "attack", value: perf.attackBonus, bonusType: "competence", sourceTag: "class:bard:inspire-courage:atk", label: "Inspire Courage", predicate: ["self:mode:inspire-courage"] },
       { key: "FlatModifier", selector: "damage", value: perf.damageBonus, bonusType: "competence", sourceTag: "class:bard:inspire-courage:dmg", label: "Inspire Courage", predicate: ["self:mode:inspire-courage"] },
       { key: "FlatModifier", selector: "all-saves", value: perf.saveVsCharmFearBonus, bonusType: "morale", sourceTag: "class:bard:inspire-courage:saves", label: "Inspire Courage (vs Charm/Fear)", predicate: ["self:mode:inspire-courage", { or: ["source:charm", "source:fear"] }] },
     );
+  }
+  if (items.some((i) => /inspire\s+competence/i.test(String(i.name ?? ""))) && hasOption("self:mode:inspire-competence") && !hasCustomRuleFor("self:mode:inspire-competence")) {
+    const perf = evaluateBardicPerformance({ mode: "inspire-competence", bardLevel: bardLvl });
+    if (perf.unlocked && perf.skillCompetenceBonus > 0) {
+      rules.push({
+        key: "FlatModifier",
+        selector: "ally-skill-aura",
+        value: perf.skillCompetenceBonus,
+        bonusType: "competence",
+        sourceTag: "class:bard:inspire-competence:skill",
+        label: "Inspire Competence (Allies within 30 ft.)",
+        predicate: ["self:mode:inspire-competence"],
+      });
+    }
+  }
+  if (items.some((i) => /dirge\s+of\s+doom/i.test(String(i.name ?? ""))) && hasOption("self:mode:dirge-of-doom") && !hasCustomRuleFor("self:mode:dirge-of-doom")) {
+    const perf = evaluateBardicPerformance({ mode: "dirge-of-doom", bardLevel: bardLvl });
+    if (perf.unlocked && perf.appliesShakenNoEscalation) {
+      rules.push({
+        key: "FlatModifier",
+        selector: "dirge-of-doom-shaken-aura",
+        value: 1,
+        bonusType: "untyped",
+        sourceTag: "class:bard:dirge-of-doom:aura",
+        label: "Dirge of Doom (Shaken 30 ft., Non-Escalating)",
+        predicate: ["self:mode:dirge-of-doom"],
+      });
+    }
+  }
+
+  // Skald Inspired Rage (ACG p. 49)
+  if (items.some((i) => /inspired\s+rage|raging\s+song/i.test(String(i.name ?? "")) && i.type !== "spell") && hasOption("self:mode:inspired-rage") && !hasCustomRuleFor("self:mode:inspired-rage")) {
+    const skaldLvl = Math.max(1, getNormalizedClassLevel(classes, "skald") || 1);
+    const ir = evaluateSkaldInspiredRage({ skaldLevel: skaldLvl, allyAccepted: true, isSkaldSelf: true });
+    if (ir.active) {
+      rules.push(
+        { key: "FlatModifier", selector: "str", value: ir.strBonus, bonusType: "morale", sourceTag: "class:skald:inspired-rage:str", label: "Inspired Rage", predicate: ["self:mode:inspired-rage"] },
+        { key: "FlatModifier", selector: "con", value: ir.conBonus, bonusType: "morale", sourceTag: "class:skald:inspired-rage:con", label: "Inspired Rage", predicate: ["self:mode:inspired-rage"] },
+        { key: "FlatModifier", selector: "will", value: ir.willSaveBonus, bonusType: "morale", sourceTag: "class:skald:inspired-rage:will", label: "Inspired Rage", predicate: ["self:mode:inspired-rage"] },
+        { key: "FlatModifier", selector: "ac", value: ir.acPenalty, bonusType: "penalty", sourceTag: "class:skald:inspired-rage:ac", label: "Inspired Rage", predicate: ["self:mode:inspired-rage"] },
+      );
+    }
+  }
+
+  // Warpriest Sacred Weapon (ACG p. 60)
+  if (items.some((i) => /sacred\s+weapon/i.test(String(i.name ?? "")) && i.type !== "spell") && hasOption("self:mode:sacred-weapon") && !hasCustomRuleFor("self:mode:sacred-weapon")) {
+    const wpLvl = Math.max(1, getNormalizedClassLevel(classes, "warpriest") || 1);
+    const sw = evaluateWarpriestSacredWeapon({ warpriestLevel: wpLvl, baseWeaponEnh: 0 });
+    if (sw.enhancementUnlocked && sw.budgetResolution.addedNumericEnh > 0) {
+      rules.push(
+        { key: "FlatModifier", selector: "attack", value: sw.budgetResolution.addedNumericEnh, bonusType: "enhancement", sourceTag: "class:warpriest:sacred-weapon:atk", label: "Sacred Weapon", predicate: ["self:mode:sacred-weapon"] },
+        { key: "FlatModifier", selector: "damage", value: sw.budgetResolution.addedNumericEnh, bonusType: "enhancement", sourceTag: "class:warpriest:sacred-weapon:dmg", label: "Sacred Weapon", predicate: ["self:mode:sacred-weapon"] },
+      );
+    }
   }
 
   // Inquisitor Judgment (APG pp. 38-40: all 9 Judgments, Evil=profane vs sacred, Second L8 / Third L16 multi-select!)
@@ -1331,25 +1621,51 @@ export function synthesizeActorStanceRules(items, activeStances, classes = {}, s
     && !hasCustomRuleFor("self:mode:inquisitor-bane")
     && !hasCustomRuleFor("self:mode:bane")
   ) {
-    const inqLvl = Math.max(1, Number(classes.inquisitor ?? 1));
-    const baneDiceCount = inqLvl >= 12 ? 4 : 2;
+    const inqLvl = Math.max(1, getNormalizedClassLevel(classes, "inquisitor") || 1);
     const chosenBaneType = typeof stanceSuboptions?.[baneOption] === "string"
       ? stanceSuboptions[baneOption].trim().toLowerCase()
       : "";
+    const activeWep = items.find((i) => i.type === "weapon" && i.system?.equipped !== false && !i.system?.disabled);
+    const wepHasMatchingBane = Boolean(
+      activeWep
+      && /\bbane\b/i.test(String(activeWep.name ?? ""))
+      && (!chosenBaneType || String(activeWep.name ?? "").toLowerCase().includes(chosenBaneType)),
+    );
+    const baneEval = evaluateInquisitorBane({
+      inquisitorLevel: inqLvl,
+      baseWeaponEnh: Number(activeWep?.system?.enh ?? 0) || 0,
+      selectedBaneType: chosenBaneType || null,
+      weaponAlreadyHasMatchingBane: wepHasMatchingBane,
+    });
     const banePred = chosenBaneType
       ? [baneOption, { or: [`target:type:${chosenBaneType}`, `target:subtype:${chosenBaneType}`, { not: "target:has-type" }] }]
       : [baneOption];
-    rules.push(
-      { key: "FlatModifier", selector: "weapon-effective-enh-bane", value: 2, bonusType: "untyped", sourceTag: "class:inquisitor:bane:enh", label: "Bane (+2 Effective Enhancement)", predicate: banePred },
-      { key: "DamageDice", selector: ["damage", "melee-damage", "ranged-damage"], diceNumber: baneDiceCount, dieSize: "d6", damageType: "untyped", category: "weapon-base", multiplyOnCrit: false, sourceTag: "class:inquisitor:bane:dice", label: "Bane", predicate: banePred },
-    );
+    if (baneEval.addedEnhancementBonus > 0) {
+      rules.push(
+        { key: "FlatModifier", selector: "weapon-effective-enh-bane", value: baneEval.addedEnhancementBonus, bonusType: "untyped", sourceTag: "class:inquisitor:bane:enh", label: "Bane (+2 Effective Enhancement)", predicate: banePred },
+      );
+    }
+    if (baneEval.bonusDiceCount > 0) {
+      rules.push(
+        { key: "DamageDice", selector: ["damage", "melee-damage", "ranged-damage"], diceNumber: baneEval.bonusDiceCount, dieSize: "d6", damageType: "untyped", category: "weapon-base", multiplyOnCrit: false, sourceTag: "class:inquisitor:bane:dice", label: "Bane", predicate: banePred },
+      );
+    }
   }
 
-  // Challenge (Cavalier/Samurai: +level damage, -2 AC vs non-target)
+  // Challenge (Cavalier/Samurai, APG p. 32 / UC p. 19: +level melee damage, -2 AC vs non-challenged foes!)
   if (items.some((i) => /\bchallenge\b/i.test(String(i.name ?? ""))) && hasOption("self:mode:challenge") && !hasCustomRuleFor("self:mode:challenge")) {
-    const cavLvl = Math.max(1, Number(classes.cavalier ?? classes.samurai ?? 1));
+    const samuraiLvl = getNormalizedClassLevel(classes, "samurai");
+    const cavalierLvl = getNormalizedClassLevel(classes, "cavalier");
+    const isSamurai = samuraiLvl > 0 && cavalierLvl === 0;
+    const chalRes = evaluateChallenge({
+      classTag: isSamurai ? "samurai" : "cavalier",
+      classLevel: Math.max(1, isSamurai ? samuraiLvl : (cavalierLvl || 1)),
+      isTargetChallenged: true,
+      attackerIsChallengedTarget: false,
+    });
     rules.push(
-      { key: "FlatModifier", selector: "melee-damage", value: cavLvl, bonusType: "untyped", sourceTag: "class:cavalier:challenge:dmg", label: "Challenge", predicate: ["self:mode:challenge"] },
+      { key: "FlatModifier", selector: "melee-damage", value: chalRes.meleeDamageBonus, bonusType: "untyped", sourceTag: "class:cavalier:challenge:dmg", label: "Challenge", predicate: ["self:mode:challenge"] },
+      { key: "FlatModifier", selector: "ac", value: chalRes.acPenaltyVsNonChallenged, bonusType: "penalty", sourceTag: "class:cavalier:challenge:ac", label: "Challenge (-2 AC vs Non-Challenged)", predicate: ["self:mode:challenge", { not: "attacker:is-challenged-target" }] },
     );
   }
 
@@ -1465,7 +1781,7 @@ export function synthesizeActorStanceRules(items, activeStances, classes = {}, s
   }
 
   // Fighter Weapon Training (CRB p. 56 + Gloves of Dueling +2, UE p. 242)
-  const fighterLvl = Number(classes.fighter ?? 0);
+  const fighterLvl = getNormalizedClassLevel(classes, "fighter");
   const wtItems = items.filter((i) => !i.system?.disabled && /\bweapon\s+training\b/i.test(String(i.name ?? "")) && i.type !== "spell");
   if (fighterLvl >= 5 && wtItems.length > 0 && !hasCustomRuleFor("class:fighter:weapon-training")) {
     const hasGloves = items.some((i) => !i.system?.disabled && i.system?.equipped !== false && /\bgloves\s+of\s+dueling\b/i.test(String(i.name ?? "")));
@@ -1497,6 +1813,80 @@ export function synthesizeActorStanceRules(items, activeStances, classes = {}, s
             predicate: [`weapon:group:${grp}`],
           });
         }
+      }
+    }
+  }
+
+  // Fighter Armor Training (CRB p. 55: ACP reduction + Max Dex increase)
+  const hasArmorTraining = items.some((i) => !i.system?.disabled && /\barmor\s+training\b/i.test(String(i.name ?? "")) && i.type !== "spell");
+  if (fighterLvl >= 3 && hasArmorTraining && !hasCustomRuleFor("class:fighter:armor-training")) {
+    const wornArmor = items.find((i) => i.type === "equipment" && i.system?.equipped !== false && !i.system?.disabled && String(i.system?.subType ?? "").toLowerCase() === "armor");
+    if (wornArmor) {
+      const armorCatRaw = String(wornArmor.system?.equipmentSubtype ?? wornArmor.system?.armor?.type ?? "medium").toLowerCase();
+      const armorCategory = armorCatRaw.includes("heavy") ? "heavy" : (armorCatRaw.includes("light") ? "light" : "medium");
+      const atRes = evaluateFighterArmorTraining({
+        fighterLevel: fighterLvl,
+        armorCategory,
+        baseAcp: Number(wornArmor.system?.armor?.acp ?? 0) || 0,
+        baseMaxDex: wornArmor.system?.armor?.dex ?? null,
+        baseSpeedFt: Number(actor?.system?.movement?.land?.base ?? actor?.system?.attributes?.speed?.land?.base ?? 30) || 30,
+      });
+      if (atRes.acpReduction > 0) {
+        rules.push({
+          key: "FlatModifier",
+          selector: "acp-reduction",
+          value: atRes.acpReduction,
+          bonusType: "untyped",
+          sourceTag: "class:fighter:armor-training:acp",
+          label: `Armor Training ${atRes.tier}`,
+        });
+      }
+      if (atRes.maxDexIncrease > 0) {
+        rules.push({
+          key: "FlatModifier",
+          selector: "max-dex-bonus",
+          value: atRes.maxDexIncrease,
+          bonusType: "untyped",
+          sourceTag: "class:fighter:armor-training:max-dex",
+          label: `Armor Training ${atRes.tier}`,
+        });
+      }
+    }
+  }
+
+  // Gunslinger Gun Training (UC p. 11: +Dex mod to trained firearm damage at L5+)
+  const gunslingerLvl = getNormalizedClassLevel(classes, "gunslinger");
+  const gunTrainingItems = items.filter((i) => !i.system?.disabled && /\bgun\s+training\b/i.test(String(i.name ?? "")) && i.type !== "spell");
+  if (gunslingerLvl >= 5 && gunTrainingItems.length > 0 && !hasCustomRuleFor("class:gunslinger:gun-training")) {
+    const dexMod = Math.trunc(Number(actor?.system?.abilities?.dex?.mod ?? 0) || 0);
+    const trainedFirearms = [];
+    for (const gti of gunTrainingItems) {
+      const m = /\(([^)]+)\)/.exec(String(gti.name ?? ""));
+      const chosen = String(gti.flags?.["pf1-next"]?.trainedWeapon ?? m?.[1] ?? "").trim().toLowerCase();
+      if (chosen && !trainedFirearms.includes(chosen)) trainedFirearms.push(chosen);
+    }
+    for (const firearmName of trainedFirearms) {
+      const gtRes = evaluateWeaponClassDamageStat({
+        classTag: "gunslinger",
+        classLevel: gunslingerLvl,
+        dexMod,
+        weaponName: firearmName,
+        trainedWeapons: trainedFirearms,
+        grip: "ranged-firearm",
+        isFirearm: true,
+      });
+      if (gtRes.applies && gtRes.damageBonus !== 0) {
+        rules.push({
+          key: "FlatModifier",
+          selector: "ranged-damage",
+          value: gtRes.damageBonus,
+          bonusType: "untyped",
+          sourceTag: `class:gunslinger:gun-training:${firearmName}`,
+          label: `Gun Training (${firearmName})`,
+          abilitySource: "dex",
+          abilityDerivation: "untypedAbilityMod",
+          predicate: [`weapon:base:${firearmName}`],
+        });
       }
     }
   }
@@ -1897,9 +2287,12 @@ export function buildPipelineBundleFromActor(
   const equippedArmors = [];
 
   for (const item of items) {
-    const tag = String(item.system?.tag || item.name || item.id).toLowerCase().replaceAll(/[^a-z0-9]+/g, "-");
-    if (item.type === "class") {
-      classes[tag] = Number(item.system?.level ?? 1);
+    const rawKey = String(item.system?.tag || item.name || item.id);
+    const tag = item.type === "class"
+      ? normalizeClassTag(rawKey)
+      : rawKey.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-");
+    if (item.type === "class" && tag) {
+      classes[tag] = (classes[tag] ?? 0) + Number(item.system?.level ?? 1);
     }
 
     const extracted = extractPipelineItemMetadata(item, actor);
@@ -2057,6 +2450,10 @@ export function buildPipelineBundleFromActor(
 
   const passiveFeatOptions = collectPassiveFeatOptions(items);
   const combinedOptions = new Set([...activeStances, ...passiveFeatOptions]);
+  // Bridge Brawler's Flurry aliases into canonical flurry option
+  if (combinedOptions.has("self:mode:brawler-s-flurry") || combinedOptions.has("self:ability:brawler-s-flurry")) {
+    combinedOptions.add("self:mode:flurry-of-blows");
+  }
 
   const rollOptionToggles = {};
   for (const key of activeStances) {
@@ -2066,6 +2463,11 @@ export function buildPipelineBundleFromActor(
   const rulesetVariant = resolveActiveRulesetVariant();
   const baseSize = normalizeSizeKey(sys.traits?.size);
   const stature = sys.traits?.stature === "long" ? "long" : "tall";
+  const kiPoolRemaining = readActorKiPoolRemaining(items, actor);
+  const baseRollValues = new Map();
+  if (kiPoolRemaining !== undefined) {
+    baseRollValues.set("pool:ki:remaining", kiPoolRemaining);
+  }
 
   const pipelineInput = {
     actorId: String(actor?.id ?? "actor"),
@@ -2073,6 +2475,7 @@ export function buildPipelineBundleFromActor(
     rules,
     baseRollContext: {
       options: combinedOptions,
+      ...(baseRollValues.size > 0 ? { values: baseRollValues } : {}),
     },
     items: pipelineItems,
     baseAbilities: {
@@ -2129,10 +2532,10 @@ export function buildPipelineBundleFromActor(
     gripOverrides,
   };
 
-  // Monk / Unchained Monk / Brawler unarmed strike die scaling (CRB p. 57, ACG p. 25)
-  const monkBrawlerLevel = Number(classes.monk ?? 0)
-    + Number(classes["unchained-monk"] ?? classes.unchained_monk ?? 0)
-    + Number(classes.brawler ?? 0);
+  // Monk / Unchained Monk / Brawler unarmed strike die scaling (CRB p. 57, ACG p. 25, Paizo May 2015 Size FAQ)
+  const monkBrawlerLevel = getNormalizedClassLevel(classes, "monk")
+    + getNormalizedClassLevel(classes, "unchained_monk")
+    + getNormalizedClassLevel(classes, "brawler");
   let unarmedDamageDie;
   if (monkBrawlerLevel >= 1) {
     let medDie = "1d6";
@@ -2142,7 +2545,7 @@ export function buildPipelineBundleFromActor(
     else if (monkBrawlerLevel >= 8) medDie = "1d10";
     else if (monkBrawlerLevel >= 4) medDie = "1d8";
     const sizeIdxDelta = SIZE_ORDER.indexOf(baseSize) - SIZE_ORDER.indexOf("med");
-    unarmedDamageDie = sizeIdxDelta === 0 ? medDie : stepDamageDie(medDie, sizeIdxDelta * 2);
+    unarmedDamageDie = sizeIdxDelta === 0 ? medDie : scaleDamageDieBySize(medDie, "med", sizeIdxDelta);
   }
 
   // Auto-surface Combat Maneuver chips for specialized maneuver feats (Improved/Greater Trip, Overrun, Sunder, Grapple, etc.)
@@ -2174,10 +2577,10 @@ export function buildPipelineBundleFromActor(
   const attackerAlignmentSubtypes = extractActorAlignmentSubtypes(actor);
   const hasEquippedShield = strikeItems.some((it) => it.type === "equipment" && it.subType === "shield" && it.equipped !== false);
   const wearingArmorOrShield = equippedArmors.some((a) => a.equipped !== false) || hasEquippedShield;
-  const wearingMediumOrHeavyArmorOrShield = hasEquippedShield || items.some((it) => {
+  // ACG p. 24: Brawler's Flurry allows light armor AND shields — ONLY medium or heavy armor blocks it!
+  const wearingMediumOrHeavyArmorOrShield = items.some((it) => {
     if (it.type !== "equipment" || it.system?.equipped === false || it.system?.disabled) return false;
     const sub = String(it.system?.subType ?? "").toLowerCase();
-    if (sub === "shield") return true;
     if (sub === "armor") {
       const armorCat = String(it.system?.equipmentSubtype ?? it.system?.armor?.type ?? "").toLowerCase();
       if (armorCat.includes("medium") || armorCat.includes("heavy")) return true;
@@ -2195,6 +2598,7 @@ export function buildPipelineBundleFromActor(
     bluffTotal: Number.isFinite(bluffTotal) ? Math.floor(bluffTotal) : 0,
     wearingArmorOrShield,
     wearingMediumOrHeavyArmorOrShield,
+    ...(kiPoolRemaining === undefined ? {} : { kiPoolRemaining }),
     ...(attackerAlignmentSubtypes.length > 0 ? { attackerAlignmentSubtypes } : {}),
     weaponChoices,
     ...(unarmedDamageDie ? { unarmedDamageDie } : {}),
@@ -5769,6 +6173,433 @@ export async function executeCombinedRoutineRoll({
   }
 
   return { resolution, cardContext, persistedCardContext, preview, rolls, chatMessage };
+}
+
+/**
+ * Progressive-disclosure discovery of Wave-12 / Wave-A class actions relevant ONLY to this actor
+ * (a Fighter never sees Channel Energy or Witch Hex; a Wizard never sees Stunning Fist or Smite Good).
+ * Uses canonical `normalizeClassTag()` so all 4 Unchained camelCase classes match reliably.
+ *
+ * @param actor
+ */
+export function getAvailableClassActionsForActor(actor) {
+  if (!actor) return [];
+  const classes = buildNormalizedClassesMapFromActor(actor);
+  const items = Array.from(actor.items ?? []).filter((i) => i && !i.system?.disabled);
+  const hasFeature = (re) => items.some((i) => i.type !== "spell" && re.test(String(i.name ?? "")));
+  const actions = [];
+  const add = (kind, label, category) => {
+    if (!actions.some((a) => a.kind === kind)) {
+      actions.push({ kind, label, category });
+    }
+  };
+
+  const clericLvl = classes.cleric ?? 0;
+  const paladinLvl = classes.paladin ?? 0;
+  const antipaladinLvl = classes.antipaladin ?? 0;
+  const alchemistLvl = classes.alchemist ?? 0;
+  const monkLvl = classes.monk ?? 0;
+  const ucMonkLvl = classes.unchained_monk ?? 0;
+  const fighterLvl = classes.fighter ?? 0;
+  const inquisitorLvl = classes.inquisitor ?? 0;
+  const magusLvl = classes.magus ?? 0;
+  const warpriestLvl = classes.warpriest ?? 0;
+  const skaldLvl = classes.skald ?? 0;
+  const witchLvl = classes.witch ?? 0;
+  const ucRogueLvl = classes.unchained_rogue ?? 0;
+  const bardLvl = classes.bard ?? 0;
+  const gunslingerLvl = classes.gunslinger ?? 0;
+  const rangerLvl = classes.ranger ?? 0;
+  const slayerLvl = classes.slayer ?? 0;
+  const investigatorLvl = classes.investigator ?? 0;
+  const cavalierLvl = classes.cavalier ?? 0;
+  const samuraiLvl = classes.samurai ?? 0;
+
+  if (clericLvl >= 1 || paladinLvl >= 4 || warpriestLvl >= 4 || hasFeature(/\bchannel\s+energy\b/i)) {
+    add("channel-energy", "Channel Energy", "energy-burst");
+  }
+  if (paladinLvl >= 2 || hasFeature(/\blay\s+on\s+hands\b/i)) {
+    add("lay-on-hands", "Lay on Hands", "energy-burst");
+  }
+  if (alchemistLvl >= 1 || hasFeature(/\bbomb\b/i)) {
+    add("alchemist-bomb", "Alchemist Bomb", "energy-burst");
+  }
+  if (ucMonkLvl >= 3 || monkLvl >= 4 || hasFeature(/\bki\s+pool\b/i)) {
+    add("ki-pool", "Ki Pool", "resource-pool");
+  }
+  if (ucMonkLvl >= 1 || monkLvl >= 1 || hasFeature(/\bstunning\s+fist\b/i)) {
+    add("stunning-fist", "Stunning Fist", "combat-rider");
+  }
+  if (fighterLvl >= 3 && hasFeature(/\barmor\s+training\b/i)) {
+    add("armor-training", "Armor Training", "passive");
+  }
+  if (inquisitorLvl >= 5 || hasFeature(/\binquisitor\s+bane\b/i)) {
+    add("inquisitor-bane", "Inquisitor Bane", "weapon-budget");
+  }
+  if (magusLvl >= 2 || hasFeature(/\bspellstrike\b/i)) {
+    add("spellstrike", "Spellstrike", "spell-delivery");
+  }
+  if (warpriestLvl >= 1 || hasFeature(/\bsacred\s+weapon\b/i)) {
+    add("sacred-weapon", "Sacred Weapon", "weapon-budget");
+  }
+  if (warpriestLvl >= 2 || hasFeature(/\bfervor\b/i)) {
+    add("fervor", "Fervor", "energy-burst");
+  }
+  if (skaldLvl >= 1 || hasFeature(/\binspired\s+rage\b|\braging\s+song\b/i)) {
+    add("inspired-rage", "Inspired Rage", "class-mode");
+  }
+  if (witchLvl >= 1 || hasFeature(/\bhex\b/i)) {
+    add("witch-hex", "Witch Hex", "hex");
+  }
+  if (ucRogueLvl >= 4 || hasFeature(/\bdebilitating\s+injury\b/i)) {
+    add("debilitating-injury", "Debilitating Injury", "combat-rider");
+  }
+  if (bardLvl >= 2 || hasFeature(/\bversatile\s+performance\b/i)) {
+    add("versatile-performance", "Versatile Performance", "skill");
+  }
+  if (ucRogueLvl >= 3 || hasFeature(/\bfinesse\s+training\b/i)) {
+    add("finesse-training", "Finesse Training", "passive");
+  }
+  if (gunslingerLvl >= 5 || hasFeature(/\bgun\s+training\b/i)) {
+    add("gun-training", "Gun Training", "passive");
+  }
+  if (rangerLvl >= 1 || hasFeature(/\bfavored\s+enemy\b/i)) {
+    add("favored-enemy", "Favored Enemy", "targeted-stance");
+  }
+  if (slayerLvl >= 1 || hasFeature(/\bstudied\s+target\b/i)) {
+    add("studied-target", "Studied Target", "targeted-stance");
+  }
+  if (investigatorLvl >= 4 || hasFeature(/\bstudied\s+combat\b/i)) {
+    add("studied-combat", "Studied Combat", "targeted-stance");
+  }
+  if (rangerLvl >= 11 || slayerLvl >= 14 || hasFeature(/\bquarry\b/i)) {
+    add("quarry", "Quarry", "targeted-stance");
+  }
+  if (cavalierLvl >= 1 || samuraiLvl >= 1 || hasFeature(/\bchallenge\b/i)) {
+    add("challenge", "Challenge", "targeted-stance");
+  }
+  if (antipaladinLvl >= 1 || hasFeature(/\bsmite\s+good\b/i)) {
+    add("smite-good", "Smite Good", "targeted-stance");
+  }
+  if (bardLvl >= 3 && hasFeature(/\binspire\s+competence\b/i)) {
+    add("inspire-competence", "Inspire Competence", "class-mode");
+  }
+  if (bardLvl >= 8 && hasFeature(/\bdirge\s+of\s+doom\b/i)) {
+    add("dirge-of-doom", "Dirge of Doom", "class-mode");
+  }
+
+  return actions;
+}
+
+/**
+ * Generalized Wave-12 / Wave-A class-action evaluator dispatcher for live actors.
+ * Routes all 20+ canonical class actions directly to `class-actions-engine.ts` evaluators
+ * using canonical `normalizeClassTag()`.
+ *
+ * @param actor
+ * @param actionKind
+ * @param params
+ */
+export function evaluateActorClassAction(actor, actionKind, params = {}) {
+  if (!actor) return null;
+  const classes = buildNormalizedClassesMapFromActor(actor);
+  const items = Array.from(actor.items ?? []).filter((i) => i && !i.system?.disabled);
+  const sys = actor.system ?? {};
+  const ablMod = (k) => Math.trunc(Number(sys.abilities?.[k]?.mod ?? 0) || 0);
+  const kind = String(actionKind ?? "").trim().toLowerCase();
+
+  switch (kind) {
+    case "channel-energy":
+      return evaluateChannelEnergy({
+        clericLevel: Number(params.clericLevel ?? (classes.cleric || classes.paladin || classes.warpriest || 1)),
+        chaMod: Number(params.chaMod ?? ablMod("cha")),
+        choice: params.choice ?? "positive-heal-living",
+        rolledAmount: Number(params.rolledAmount ?? 0),
+        hasSelectiveChanneling: params.hasSelectiveChanneling ?? items.some((i) => /\bselective\s+channeling\b/i.test(String(i.name ?? ""))),
+        excludedTargetIds: params.excludedTargetIds ?? [],
+        targets: params.targets ?? [],
+      });
+
+    case "lay-on-hands":
+      return evaluateLayOnHands({
+        paladinLevel: Number(params.paladinLevel ?? classes.paladin ?? 0),
+        chaMod: Number(params.chaMod ?? ablMod("cha")),
+        targetIsSelf: params.targetIsSelf !== false,
+        targetIsUndead: Boolean(params.targetIsUndead),
+        ownedMercies: params.ownedMercies ?? items
+          .filter((i) => /\bmercy\b/i.test(String(i.name ?? "")))
+          .map((i) => {
+            const m = /\(([^)]+)\)/.exec(String(i.name ?? ""));
+            return (m?.[1] ?? String(i.name ?? "")).trim().toLowerCase();
+          }),
+        targetActiveConditions: params.targetActiveConditions ?? [],
+      });
+
+    case "alchemist-bomb":
+      return evaluateAlchemistBomb({
+        alchemistLevel: Number(params.alchemistLevel ?? classes.alchemist ?? 1),
+        intMod: Number(params.intMod ?? ablMod("int")),
+        hasPreciseBombs: params.hasPreciseBombs ?? items.some((i) => /\bprecise\s+bombs?\b/i.test(String(i.name ?? ""))),
+        hasFastBombs: params.hasFastBombs ?? items.some((i) => /\bfast\s+bombs?\b/i.test(String(i.name ?? ""))),
+        hasThrowAnything: params.hasThrowAnything ?? true,
+        requestedFullAttack: Boolean(params.requestedFullAttack),
+        excludedTargetIds: params.excludedTargetIds ?? [],
+      });
+
+    case "ki-pool": {
+      const ucMonkLvl = classes.unchained_monk ?? 0;
+      const monkLvl = classes.monk ?? 0;
+      const isUnchained = params.isUnchained ?? (ucMonkLvl > 0 && monkLvl === 0);
+      const liveKi = readActorKiPoolRemaining(items, actor);
+      return evaluateMonkKiPool({
+        monkLevel: Number(params.monkLevel ?? (isUnchained ? ucMonkLvl : (monkLvl || ucMonkLvl))),
+        abilityMod: Number(params.abilityMod ?? ablMod("wis")),
+        currentKi: Number(params.currentKi ?? liveKi ?? 0),
+        isUnchained,
+        ...(params.classTag ? { classTag: params.classTag } : {}),
+      });
+    }
+
+    case "stunning-fist": {
+      const monkLvl = (classes.unchained_monk ?? 0) + (classes.monk ?? 0);
+      const totalLevel = Number(params.totalCharacterLevel ?? sys.details?.level?.value ?? Math.max(1, monkLvl));
+      return evaluateStunningFist({
+        monkLevel: Number(params.monkLevel ?? monkLvl),
+        totalCharacterLevel: totalLevel,
+        wisMod: Number(params.wisMod ?? ablMod("wis")),
+        usesRemaining: Number(params.usesRemaining ?? 1),
+        usedThisRound: Boolean(params.usedThisRound),
+        targetCreatureTypes: params.targetCreatureTypes ?? [],
+        targetImmuneToCrits: Boolean(params.targetImmuneToCrits),
+        targetIncorporeal: Boolean(params.targetIncorporeal),
+      });
+    }
+
+    case "armor-training":
+      return evaluateFighterArmorTraining({
+        fighterLevel: Number(params.fighterLevel ?? classes.fighter ?? 0),
+        armorCategory: params.armorCategory ?? "medium",
+        baseAcp: Number(params.baseAcp ?? -4),
+        baseMaxDex: params.baseMaxDex === undefined ? 3 : params.baseMaxDex,
+        baseSpeedFt: Number(params.baseSpeedFt ?? sys.movement?.land?.base ?? 30),
+        replacedByArchetype: Boolean(params.replacedByArchetype),
+      });
+
+    case "inquisitor-bane":
+      return evaluateInquisitorBane({
+        inquisitorLevel: Number(params.inquisitorLevel ?? classes.inquisitor ?? 1),
+        baseWeaponEnh: Number(params.baseWeaponEnh ?? 0),
+        selectedBaneType: params.selectedBaneType ?? null,
+        targetCreatureTypes: params.targetCreatureTypes ?? [],
+        targetCreatureSubtypes: params.targetCreatureSubtypes ?? [],
+        weaponAlreadyHasMatchingBane: Boolean(params.weaponAlreadyHasMatchingBane),
+      });
+
+    case "spellstrike":
+      return evaluateSpellWeaponDelivery({
+        spellName: String(params.spellName ?? "Shocking Grasp"),
+        isMeleeTouchSpell: params.isMeleeTouchSpell !== false,
+        isRangedTouchSpell: Boolean(params.isRangedTouchSpell),
+        allowRangedSpellstrike: Boolean(params.allowRangedSpellstrike),
+        weaponCritThreatMin: Number(params.weaponCritThreatMin ?? 20),
+        weaponCritMultiplier: Number(params.weaponCritMultiplier ?? 2),
+        spellCombatActive: Boolean(params.spellCombatActive),
+        spellDamageFormula: String(params.spellDamageFormula ?? "1d6"),
+        spellDamageType: String(params.spellDamageType ?? "electricity"),
+        weaponDamageFormula: String(params.weaponDamageFormula ?? "1d8"),
+        weaponDamageType: String(params.weaponDamageType ?? "slashing"),
+      });
+
+    case "sacred-weapon":
+      return evaluateWarpriestSacredWeapon({
+        warpriestLevel: Number(params.warpriestLevel ?? classes.warpriest ?? 1),
+        size: params.size ?? "med",
+        baseWeaponEnh: Number(params.baseWeaponEnh ?? 0),
+        baseSpecialEquivalent: Number(params.baseSpecialEquivalent ?? 0),
+        ...(params.allocatedNumericEnh === undefined ? {} : { allocatedNumericEnh: Number(params.allocatedNumericEnh) }),
+        ...(params.selectedProperties ? { selectedProperties: params.selectedProperties } : {}),
+      });
+
+    case "fervor":
+      return evaluateWarpriestFervor({
+        warpriestLevel: Number(params.warpriestLevel ?? classes.warpriest ?? 0),
+        wisMod: Number(params.wisMod ?? ablMod("wis")),
+        mode: params.mode ?? "heal",
+        targetIsSelf: params.targetIsSelf !== false,
+        spellTargetsSelfOnly: params.spellTargetsSelfOnly !== false,
+        spellCastingTimeExceedsOneRound: Boolean(params.spellCastingTimeExceedsOneRound),
+      });
+
+    case "inspired-rage":
+      return evaluateSkaldInspiredRage({
+        skaldLevel: Number(params.skaldLevel ?? classes.skald ?? 1),
+        allyAccepted: params.allyAccepted !== false,
+        isSkaldSelf: Boolean(params.isSkaldSelf),
+        ...(params.allyOwnRageClassTag ? { allyOwnRageClassTag: params.allyOwnRageClassTag } : {}),
+        ...(params.allyOwnRageLevel === undefined ? {} : { allyOwnRageLevel: Number(params.allyOwnRageLevel) }),
+        allyUseOwnRageValues: params.allyUseOwnRageValues,
+        allyHasMomentOfClarity: Boolean(params.allyHasMomentOfClarity),
+      });
+
+    case "witch-hex": {
+      const hexId = String(params.hexId ?? "slumber").trim().toLowerCase();
+      const lockouts = actor.flags?.["pf1-next"]?.witchHexLockouts ?? {};
+      const nowSec = Number(params.worldTimeSeconds ?? Date.now() / 1_000);
+      const lockedUntil = params.targetId ? Number(lockouts[`${hexId}:${params.targetId}`] ?? 0) : 0;
+      const locked24h = Boolean(params.targetAlreadyTargetedWithin24h || (Number.isFinite(lockedUntil) && lockedUntil > nowSec));
+      return evaluateWitchHex({
+        witchLevel: Number(params.witchLevel ?? classes.witch ?? 1),
+        intMod: Number(params.intMod ?? ablMod("int")),
+        hexId,
+        tier: params.tier ?? "base",
+        bonusDc: Number(params.bonusDc ?? 0),
+        targetAlreadyTargetedWithin24h: locked24h,
+        exemptFrom24hLockout: Boolean(params.exemptFrom24hLockout),
+        ...(params.currentDurationRounds === undefined ? {} : { currentDurationRounds: Number(params.currentDurationRounds) }),
+        cackleUsedThisRound: Boolean(params.cackleUsedThisRound),
+      });
+    }
+
+    case "debilitating-injury":
+      return evaluateDebilitatingInjury({
+        unchainedRogueLevel: Number(params.unchainedRogueLevel ?? classes.unchained_rogue ?? 0),
+        modes: Array.isArray(params.modes) ? params.modes : [params.mode ?? "bewildered"],
+      });
+
+    case "versatile-performance":
+      return evaluateVersatilePerformance({
+        bardLevel: Number(params.bardLevel ?? classes.bard ?? 0),
+        selectedCategories: params.selectedCategories ?? [],
+        performTotals: params.performTotals ?? {},
+        targetSkill: String(params.targetSkill ?? "bluff"),
+        baseSkillTotal: Number(params.baseSkillTotal ?? 0),
+      });
+
+    case "finesse-training":
+      return evaluateWeaponClassDamageStat({
+        classTag: "unchained_rogue",
+        classLevel: Number(params.classLevel ?? classes.unchained_rogue ?? 0),
+        dexMod: Number(params.dexMod ?? ablMod("dex")),
+        strMod: Number(params.strMod ?? ablMod("str")),
+        weaponName: String(params.weaponName ?? "rapier"),
+        trainedWeapons: params.trainedWeapons ?? [],
+        grip: params.grip ?? "1h",
+        isFinesseable: params.isFinesseable !== false,
+        hasDoubleSlice: Boolean(params.hasDoubleSlice),
+      });
+
+    case "gun-training":
+      return evaluateWeaponClassDamageStat({
+        classTag: "gunslinger",
+        classLevel: Number(params.classLevel ?? classes.gunslinger ?? 0),
+        dexMod: Number(params.dexMod ?? ablMod("dex")),
+        strMod: Number(params.strMod ?? ablMod("str")),
+        weaponName: String(params.weaponName ?? "pistol"),
+        trainedWeapons: params.trainedWeapons ?? [],
+        grip: "ranged-firearm",
+        isFirearm: true,
+      });
+
+    case "favored-enemy":
+      return evaluateTargetedScalingStance({
+        kind: "favored-enemy",
+        classLevel: Number(params.classLevel ?? classes.ranger ?? 0),
+        favoredEnemies: params.favoredEnemies ?? [],
+        targetCreatureTypes: params.targetCreatureTypes ?? [],
+        targetCreatureSubtypes: params.targetCreatureSubtypes ?? [],
+        targetIsDesignated: params.targetIsDesignated !== false,
+      });
+
+    case "studied-target":
+      return evaluateTargetedScalingStance({
+        kind: "studied-target",
+        classLevel: Number(params.classLevel ?? classes.slayer ?? 0),
+        targetIsDesignated: params.targetIsDesignated !== false,
+      });
+
+    case "studied-combat":
+      return evaluateTargetedScalingStance({
+        kind: "studied-combat",
+        classLevel: Number(params.classLevel ?? classes.investigator ?? 0),
+        intMod: Number(params.intMod ?? ablMod("int")),
+        hasQuickStudy: Boolean(params.hasQuickStudy),
+        targetIsDesignated: params.targetIsDesignated !== false,
+      });
+
+    case "quarry": {
+      const slayerLvl = classes.slayer ?? 0;
+      const rangerLvl = classes.ranger ?? 0;
+      const classTag = params.classTag
+        ? normalizeClassTag(String(params.classTag))
+        : (slayerLvl >= 14 && rangerLvl < 11 ? "slayer" : "ranger");
+      return evaluateTargetedScalingStance({
+        kind: "quarry",
+        classTag,
+        classLevel: Number(params.classLevel ?? (classTag === "slayer" ? slayerLvl : rangerLvl)),
+        improvedQuarry: Boolean(params.improvedQuarry),
+        targetIsDesignated: params.targetIsDesignated !== false,
+      });
+    }
+
+    case "challenge": {
+      const samuraiLvl = classes.samurai ?? 0;
+      const cavalierLvl = classes.cavalier ?? 0;
+      const classTag = params.classTag
+        ? normalizeClassTag(String(params.classTag))
+        : (samuraiLvl > 0 && cavalierLvl === 0 ? "samurai" : "cavalier");
+      return evaluateChallenge({
+        classTag,
+        classLevel: Number(params.classLevel ?? (classTag === "samurai" ? samuraiLvl : cavalierLvl) ?? 1),
+        isTargetChallenged: params.isTargetChallenged !== false,
+        attackerIsChallengedTarget: Boolean(params.attackerIsChallengedTarget),
+        ...(params.resolveMode ? { resolveMode: params.resolveMode } : {}),
+        ...(params.resolveUsesRemaining === undefined ? {} : { resolveUsesRemaining: Number(params.resolveUsesRemaining) }),
+      });
+    }
+
+    case "sneak-attack": {
+      const fullSa = (classes.rogue ?? 0) + (classes.unchained_rogue ?? 0) + (classes.ninja ?? 0) + (classes.arcane_trickster ?? 0) + (classes.assassin ?? 0);
+      const slayerSa = classes.slayer ?? 0;
+      return evaluatePrecisionRiderDice({
+        kind: "sneak-attack",
+        classLevel: Number(params.classLevel ?? (fullSa || slayerSa || 1)),
+        ...(params.classTag ? { classTag: params.classTag } : {}),
+        ...(params.diceCountOverride === undefined ? {} : { diceCountOverride: Number(params.diceCountOverride) }),
+        targetDeniedDexOrFlanked: params.targetDeniedDexOrFlanked !== false,
+        targetImmuneToPrecision: Boolean(params.targetImmuneToPrecision),
+        targetHasConcealment: Boolean(params.targetHasConcealment),
+        ignoresConcealment: Boolean(params.ignoresConcealment),
+      });
+    }
+
+    case "smite-good":
+      return evaluateSmiteGood({
+        antipaladinLevel: Number(params.antipaladinLevel ?? classes.antipaladin ?? 1),
+        chaMod: Number(params.chaMod ?? ablMod("cha")),
+        targetIsGood: params.targetIsGood ?? true,
+        targetCreatureTypes: params.targetCreatureTypes ?? [],
+        targetHasClericOrPaladinLevels: Boolean(params.targetHasClericOrPaladinLevels),
+        isFirstHit: Boolean(params.isFirstHit),
+        isSmitedTarget: params.isSmitedTarget !== false,
+        gmPrivacyMode: Boolean(params.gmPrivacyMode),
+        ...(params.targetName ? { targetName: String(params.targetName) } : {}),
+      });
+
+    case "inspire-competence":
+      return evaluateBardicPerformance({
+        mode: "inspire-competence",
+        bardLevel: Number(params.bardLevel ?? classes.bard ?? 1),
+      });
+
+    case "dirge-of-doom":
+      return evaluateBardicPerformance({
+        mode: "dirge-of-doom",
+        bardLevel: Number(params.bardLevel ?? classes.bard ?? 1),
+      });
+
+    default:
+      return null;
+  }
 }
 
 // Re-export deterministic sequence helper for tests

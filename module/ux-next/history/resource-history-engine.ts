@@ -71,6 +71,9 @@ export type ResourceCategory = (typeof ALLOWED_RESOURCE_CATEGORIES)[number];
 export type ResourcePrimitiveValue = number | boolean | null;
 export type ResourceDirection = "undo" | "redo";
 export type SpellSlotField = "value" | "max" | "prepared";
+export type ResourceUndoKind = "hp" | "item-use" | "spell-slot" | "pool";
+
+const ALLOWED_UNDO_KINDS = new Set<string>(["hp", "item-use", "spell-slot", "pool"]);
 
 const ALLOWED_CATEGORY_SET = new Set<string>(ALLOWED_RESOURCE_CATEGORIES);
 
@@ -159,6 +162,15 @@ export interface ResourceHistoryEntry {
   readonly turn: number | null;
   readonly source: string;
   readonly changes: readonly ResourceChangePatch[];
+  /** Optional per-row reversible metadata (backwards-compatible). */
+  readonly undoable?: boolean;
+  readonly undone?: boolean;
+  readonly undoKind?: ResourceUndoKind;
+  readonly itemId?: string;
+  readonly spellbookKey?: string;
+  readonly spellLevel?: string;
+  readonly delta?: number;
+  readonly previousValue?: number;
 }
 
 export interface ResourceHistoryEntryInput {
@@ -171,7 +183,16 @@ export interface ResourceHistoryEntryInput {
   readonly round?: number | null;
   readonly turn?: number | null;
   readonly source?: string;
-  readonly changes: readonly ResourceChangePatch[];
+  readonly changes?: readonly ResourceChangePatch[];
+  /** Optional per-row reversible metadata (backwards-compatible). */
+  readonly undoable?: boolean;
+  readonly undone?: boolean;
+  readonly undoKind?: ResourceUndoKind;
+  readonly itemId?: string;
+  readonly spellbookKey?: string;
+  readonly spellLevel?: string;
+  readonly delta?: number;
+  readonly previousValue?: number;
 }
 
 export interface ResourceHistoryState {
@@ -229,6 +250,18 @@ export interface ResourceHistoryJumpPlan {
   readonly warningMessage: string | null;
 }
 
+export interface ResourceHistoryEntryUndoPlan {
+  readonly ok: boolean;
+  readonly reason: "not-found" | "already-undone" | "not-undoable" | null;
+  readonly entry: ResourceHistoryEntry | null;
+  readonly refundEntry: ResourceHistoryEntry | null;
+  readonly nextState: ResourceHistoryState;
+  readonly drift: ResourceDriftReport;
+  readonly patches: readonly PlannedResourcePatch[];
+  readonly summary: string;
+  readonly warningMessage: string | null;
+}
+
 export interface ResourceHistoryRowView {
   readonly id: string;
   readonly stack: "undo" | "redo";
@@ -236,6 +269,9 @@ export interface ResourceHistoryRowView {
   readonly isRedo: boolean;
   readonly isTop: boolean;
   readonly showJumpButton: boolean;
+  readonly canUndo: boolean;
+  readonly undone: boolean;
+  readonly undoKind?: ResourceUndoKind;
   readonly label: string;
   readonly deltaSummary: string;
   readonly deltaTone: "danger" | "ok" | "neutral";
@@ -446,6 +482,86 @@ function sanitizeChangePatch(raw: unknown): ResourceChangePatch | null {
   };
 }
 
+function parseSpellLevelIndex(raw: unknown): number | undefined {
+  if (typeof raw === "number" && Number.isFinite(raw)) {
+    const n = Math.trunc(raw);
+    return n >= 0 && n <= 9 ? n : undefined;
+  }
+  if (typeof raw === "string") {
+    const match = raw.trim().match(/^(?:spell)?([0-9])$/i);
+    if (match) return Number(match[1]);
+  }
+  return undefined;
+}
+
+function synthesizeChangeFromUndoMetadata(rec: Record<string, unknown>): ResourceChangePatch | null {
+  const undoKind = typeof rec.undoKind === "string" && ALLOWED_UNDO_KINDS.has(rec.undoKind)
+    ? (rec.undoKind as ResourceUndoKind)
+    : undefined;
+  if (!undoKind) return null;
+
+  const delta = typeof rec.delta === "number" && Number.isFinite(rec.delta) ? rec.delta : undefined;
+  const previousValue = typeof rec.previousValue === "number" && Number.isFinite(rec.previousValue)
+    ? rec.previousValue
+    : undefined;
+  if (delta === undefined || delta === 0 || previousValue === undefined) return null;
+
+  const afterValue = previousValue + delta;
+  const label = sanitizeHistoryText(rec.label, MAX_FIELD_LABEL_LENGTH) || undefined;
+
+  switch (undoKind) {
+    case "hp":
+      return sanitizeChangePatch({
+        category: "hp",
+        key: "hp.value",
+        label: label ?? "HP",
+        before: previousValue,
+        after: afterValue,
+      });
+    case "item-use": {
+      const itemId = sanitizeSafeSegment(rec.itemId);
+      if (!itemId) return null;
+      return sanitizeChangePatch({
+        category: "itemUses",
+        key: `item:${itemId}:uses`,
+        label,
+        itemId,
+        before: previousValue,
+        after: afterValue,
+      });
+    }
+    case "spell-slot": {
+      const spellbook = sanitizeSafeSegment(rec.spellbookKey);
+      const spellLevel = parseSpellLevelIndex(rec.spellLevel);
+      if (!spellbook || spellLevel === undefined) return null;
+      return sanitizeChangePatch({
+        category: "spellSlot",
+        key: `spell:${spellbook}:spell${spellLevel}`,
+        label,
+        spellbook,
+        spellLevel,
+        slotField: "value",
+        before: previousValue,
+        after: afterValue,
+      });
+    }
+    case "pool": {
+      const itemId = sanitizeSafeSegment(rec.itemId);
+      if (itemId) {
+        return sanitizeChangePatch({
+          category: "itemUses",
+          key: `item:${itemId}:uses`,
+          label,
+          itemId,
+          before: previousValue,
+          after: afterValue,
+        });
+      }
+      return null;
+    }
+  }
+}
+
 /**
  * Validates and minimizes a single history entry, discarding invalid categories,
  * no-op changes, and any non-primitive bloat (descriptions, embedded HTML, extra fields).
@@ -462,6 +578,10 @@ export function minimizeHistoryEntry(
     const cleaned = sanitizeChangePatch(rawChange);
     if (cleaned) changes.push(cleaned);
   }
+  if (changes.length === 0) {
+    const synthesized = synthesizeChangeFromUndoMetadata(rec);
+    if (synthesized) changes.push(synthesized);
+  }
   if (changes.length === 0) return null;
 
   const actorUuid = sanitizeHistoryText(rec.actorUuid, MAX_ID_LENGTH) || "unknown";
@@ -477,6 +597,25 @@ export function minimizeHistoryEntry(
   const turn = toOptionalFiniteInt(rec.turn);
   const source = sanitizeHistoryText(rec.source, MAX_SOURCE_LENGTH) || "sheet";
 
+  const undoable = typeof rec.undoable === "boolean" ? rec.undoable : undefined;
+  const undone = typeof rec.undone === "boolean" ? rec.undone : undefined;
+  const undoKind = typeof rec.undoKind === "string" && ALLOWED_UNDO_KINDS.has(rec.undoKind)
+    ? (rec.undoKind as ResourceUndoKind)
+    : undefined;
+  const itemId = sanitizeSafeSegment(rec.itemId);
+  const spellbookKey = sanitizeSafeSegment(rec.spellbookKey);
+  const spellLevelStr = sanitizeSafeSegment(
+    typeof rec.spellLevel === "number" && Number.isFinite(rec.spellLevel)
+      ? String(Math.trunc(rec.spellLevel))
+      : rec.spellLevel,
+  );
+  const delta = typeof rec.delta === "number" && Number.isFinite(rec.delta)
+    ? (Object.is(rec.delta, -0) ? 0 : rec.delta)
+    : undefined;
+  const previousValue = typeof rec.previousValue === "number" && Number.isFinite(rec.previousValue)
+    ? (Object.is(rec.previousValue, -0) ? 0 : rec.previousValue)
+    : undefined;
+
   return {
     id,
     timestamp,
@@ -488,6 +627,14 @@ export function minimizeHistoryEntry(
     turn,
     source,
     changes,
+    ...(undoable !== undefined ? { undoable } : {}),
+    ...(undone !== undefined ? { undone } : {}),
+    ...(undoKind !== undefined ? { undoKind } : {}),
+    ...(itemId !== undefined ? { itemId } : {}),
+    ...(spellbookKey !== undefined ? { spellbookKey } : {}),
+    ...(spellLevelStr !== undefined ? { spellLevel: spellLevelStr } : {}),
+    ...(delta !== undefined ? { delta } : {}),
+    ...(previousValue !== undefined ? { previousValue } : {}),
   };
 }
 
@@ -1029,6 +1176,139 @@ export function planJumpToEntry(
 }
 
 /**
+ * Pure helper for per-row Resource History Undo:
+ * - Finds `entryId` inside `state.undoStack`.
+ * - Blocks double-undo when `entry.undone === true` or `entry.undoable === false`.
+ * - Computes refund patches (delta strategy by default so intervening edits stay intact).
+ * - Marks the original entry `undone: true` and appends a concise non-undoable refund audit entry.
+ */
+export function planUndoHistoryEntry(
+  state: ResourceHistoryState,
+  entryId: string,
+  currentValues: ResourceSnapshotMap,
+  options: {
+    readonly strategy?: "delta" | "exact";
+    readonly maxEntries?: number;
+    readonly timestamp?: number;
+    readonly userId?: string | null;
+    readonly userName?: string | null;
+  } = {},
+): ResourceHistoryEntryUndoPlan {
+  const limit = Math.max(1, Math.trunc(options.maxEntries ?? RESOURCE_HISTORY_LIMIT));
+  const normalized = normalizeHistoryState(state, state.actorUuid, limit);
+  const targetIdx = normalized.undoStack.findIndex((e) => e.id === entryId);
+
+  if (targetIdx === -1) {
+    return {
+      ok: false,
+      reason: "not-found",
+      entry: null,
+      refundEntry: null,
+      nextState: normalized,
+      drift: { hasDrift: false, driftedKeys: [], warnings: [] },
+      patches: [],
+      summary: "History entry not found.",
+      warningMessage: "History entry not found.",
+    };
+  }
+
+  const target = normalized.undoStack[targetIdx]!;
+  if (target.undone === true) {
+    return {
+      ok: false,
+      reason: "already-undone",
+      entry: target,
+      refundEntry: null,
+      nextState: normalized,
+      drift: { hasDrift: false, driftedKeys: [], warnings: [] },
+      patches: [],
+      summary: `Already undone: ${target.label}`,
+      warningMessage: null,
+    };
+  }
+
+  if (target.undoable === false) {
+    return {
+      ok: false,
+      reason: "not-undoable",
+      entry: target,
+      refundEntry: null,
+      nextState: normalized,
+      drift: { hasDrift: false, driftedKeys: [], warnings: [] },
+      patches: [],
+      summary: `Cannot undo: ${target.label}`,
+      warningMessage: null,
+    };
+  }
+
+  const drift = detectResourceDrift(target, currentValues, "undo");
+  const strategy = options.strategy ?? "delta";
+  const patches = buildPatchesForEntry(target, currentValues, "undo", strategy);
+
+  const markedTarget: ResourceHistoryEntry = {
+    ...target,
+    undone: true,
+  };
+
+  const refundChanges: ResourceChangePatch[] = [];
+  for (const patch of patches) {
+    if (patch.skippedVanishedPool) continue;
+    const fromVal = patch.previousCurrent !== undefined ? patch.previousCurrent : patch.change.after;
+    const toVal = patch.targetValue;
+    if (fromVal === toVal) continue;
+    refundChanges.push({
+      ...patch.change,
+      before: fromVal,
+      after: toVal,
+    });
+  }
+
+  const refundEntry = refundChanges.length > 0
+    ? minimizeHistoryEntry({
+        timestamp: options.timestamp ?? Date.now(),
+        label: `Refunded: ${target.label}`,
+        actorUuid: normalized.actorUuid,
+        userId: options.userId ?? target.userId,
+        userName: options.userName ?? target.userName,
+        round: target.round,
+        turn: target.turn,
+        source: "undo-refund",
+        undoable: false,
+        changes: refundChanges,
+      })
+    : null;
+
+  const updatedUndoStack = normalized.undoStack.map((item, idx) =>
+    idx === targetIdx ? markedTarget : item,
+  );
+  if (refundEntry) {
+    updatedUndoStack.push(refundEntry);
+  }
+  const boundedUndo = updatedUndoStack.length > limit
+    ? updatedUndoStack.slice(updatedUndoStack.length - limit)
+    : updatedUndoStack;
+
+  const nextState: ResourceHistoryState = {
+    version: RESOURCE_HISTORY_VERSION,
+    actorUuid: normalized.actorUuid,
+    undoStack: boundedUndo,
+    redoStack: [],
+  };
+
+  return {
+    ok: true,
+    reason: null,
+    entry: markedTarget,
+    refundEntry,
+    nextState,
+    drift,
+    patches,
+    summary: `Refunded: ${target.label}`,
+    warningMessage: formatDriftWarning(drift, "undo"),
+  };
+}
+
+/**
  * Checks whether a DOM-like event target is an editable field where native text undo must win.
  */
 export function shouldIgnoreHistoryShortcutTarget(target: EventTargetLike | null | undefined): boolean {
@@ -1137,6 +1417,13 @@ function classifyEntryDeltaTone(entry: ResourceHistoryEntry): "danger" | "ok" | 
   return "neutral";
 }
 
+function isEntryRowUndoable(entry: ResourceHistoryEntry, stack: "undo" | "redo"): boolean {
+  if (stack !== "undo") return false;
+  if (entry.undone === true) return false;
+  if (entry.undoable === false) return false;
+  return entry.changes.length > 0 || entry.undoKind !== undefined;
+}
+
 function toRowView(
   entry: ResourceHistoryEntry,
   stack: "undo" | "redo",
@@ -1147,6 +1434,7 @@ function toRowView(
     ? (entry.turn !== null ? `R${entry.round} · T${entry.turn}` : `R${entry.round}`)
     : "";
   const deltaTone = classifyEntryDeltaTone(entry);
+  const canUndo = isEntryRowUndoable(entry, stack);
   return {
     id: entry.id,
     stack,
@@ -1154,6 +1442,9 @@ function toRowView(
     isRedo: stack === "redo",
     isTop,
     showJumpButton: !isTop,
+    canUndo,
+    undone: entry.undone === true,
+    ...(entry.undoKind ? { undoKind: entry.undoKind } : {}),
     label: entry.label,
     deltaSummary: summarizeEntryDeltas(entry),
     deltaTone,

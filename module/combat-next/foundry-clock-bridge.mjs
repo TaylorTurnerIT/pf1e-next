@@ -26,10 +26,15 @@ import {
 import { mergeBleedAmounts } from "./conditions-next.ts";
 import {
   computeStabilizeCheckParams,
+  evaluateHpStateTransition,
   extractActorLifeState,
   isActorDeadOrDestroyed,
 } from "./hp-state-machine.ts";
-import { evaluateTurnStartUmrTicks } from "./universal-monster-rules.ts";
+import {
+  evaluateFastHealingTick,
+  evaluateRegenerationTick,
+  evaluateTurnStartUmrTicks,
+} from "./universal-monster-rules.ts";
 import {
   evaluateTurnStartModeTicks,
   getCanonicalStanceResourceTransaction,
@@ -39,6 +44,68 @@ import { getActorLockKey, withActorLock } from "../ux-next/actor-lock.ts";
 const defaultGame = () => (typeof game === "undefined" ? undefined : game);
 const defaultCanvas = () => (typeof canvas === "undefined" ? undefined : canvas);
 const defaultChatMessage = () => (typeof ChatMessage === "undefined" ? undefined : ChatMessage);
+
+const TURN_TICK_UNDO_BUTTON_HTML = "<button type=\"button\" class=\"pf1-next-card__btn pf1-next-card__undo-btn\" data-action=\"undoTurnTick\" aria-label=\"Undo turn tick\" data-tooltip=\"Undo turn tick\"><i class=\"fa-solid fa-rotate-left\" aria-hidden=\"true\"></i></button>";
+
+function resolveActorLifeStateWithMythic(actor) {
+  const base = extractActorLifeState(actor);
+  let mythicTier = Math.max(0, Math.floor(Number(base.mythicTier ?? 0) || 0));
+  const hubTier = Number(actor?.flags?.["pf1-next"]?.subsystemsHub?.mythicTech?.mythicTier ?? 0);
+  if (Number.isFinite(hubTier) && hubTier > mythicTier) mythicTier = Math.floor(hubTier);
+  const classes = actor?.classes;
+  if (classes && typeof classes === "object") {
+    let classMythicSum = 0;
+    for (const cls of Object.values(classes)) {
+      if (cls?.isMythic && Number.isFinite(Number(cls.mythicTier ?? cls.level))) {
+        classMythicSum += Math.max(0, Math.floor(Number(cls.mythicTier ?? cls.level)));
+      }
+    }
+    if (classMythicSum > mythicTier) mythicTier = classMythicSum;
+  }
+  const hasHardToKill = Boolean(base.hasHardToKill || mythicTier >= 1);
+  if (mythicTier === (base.mythicTier ?? 0) && hasHardToKill === Boolean(base.hasHardToKill)) {
+    return base;
+  }
+  return Object.freeze({ ...base, mythicTier, hasHardToKill });
+}
+
+function resolveActorBurnState(actor) {
+  const nextFlags = actor?.flags?.["pf1-next"] ?? {};
+  const hub = nextFlags.subsystemsHub ?? {};
+  const explicitFloorRaw = nextFlags.burnNonlethalFloor;
+  const explicitFloor = Number.isFinite(Number(explicitFloorRaw))
+    ? Math.max(0, Math.floor(Number(explicitFloorRaw)))
+    : 0;
+
+  const rawBurnPoints = nextFlags.burnPoints
+    ?? hub.kineticist?.burn
+    ?? hub.kineticist?.currentBurn
+    ?? hub.occult?.kineticistCurrentBurn
+    ?? nextFlags.kineticist?.burn
+    ?? 0;
+  const burnPoints = Number.isFinite(Number(rawBurnPoints))
+    ? Math.max(0, Math.floor(Number(rawBurnPoints)))
+    : 0;
+
+  let charLevel = Number(
+    actor?.system?.details?.level?.value
+    ?? actor?.system?.attributes?.hd?.total
+    ?? 0,
+  );
+  if (!Number.isFinite(charLevel) || charLevel <= 0) {
+    const classes = actor?.classes;
+    if (classes && typeof classes === "object") {
+      charLevel = Object.values(classes).reduce((sum, cls) => {
+        if (!cls || cls.isMythic) return sum;
+        const lv = Number(cls.level ?? cls.hitDice ?? 0);
+        return sum + (Number.isFinite(lv) && lv > 0 ? Math.floor(lv) : 0);
+      }, 0);
+    }
+  }
+  const characterLevel = Math.max(1, Number.isFinite(charLevel) && charLevel > 0 ? Math.floor(charLevel) : 1);
+  const burnNonlethalFloor = Math.max(explicitFloor, burnPoints > 0 ? burnPoints * characterLevel : 0);
+  return { burnPoints, characterLevel, burnNonlethalFloor };
+}
 
 function collectApplicableEffects(actor) {
   if (!actor) return [];
@@ -1007,7 +1074,14 @@ export async function processActorCombatTurnStart(actor, {
           const nextHp = Math.min(liveMax, liveHp + healMag);
           if (nextHp !== liveHp) hpPatch["system.attributes.hp.value"] = nextHp;
           if (applyOpts?.dualHeal && liveNonlethal > 0) {
-            hpPatch["system.attributes.hp.nonlethal"] = Math.max(0, liveNonlethal - healMag);
+            const explicitFloor = Number.isFinite(Number(applyOpts?.burnNonlethalFloor))
+              ? Math.max(0, Math.floor(Number(applyOpts.burnNonlethalFloor)))
+              : resolveActorBurnState(actor).burnNonlethalFloor;
+            const unhealableFloor = Math.min(liveNonlethal, explicitFloor);
+            const nextNonlethal = Math.max(unhealableFloor, liveNonlethal - healMag);
+            if (nextNonlethal !== liveNonlethal) {
+              hpPatch["system.attributes.hp.nonlethal"] = nextNonlethal;
+            }
           }
         }
         else {
@@ -1024,14 +1098,14 @@ export async function processActorCombatTurnStart(actor, {
   const hpObj = actor.system?.attributes?.hp ?? {};
   let currentHp = Number(hpObj.value ?? 0);
   const maxHp = Number(hpObj.max ?? currentHp);
-  const lifeState = extractActorLifeState(actor);
+  const lifeState = resolveActorLifeStateWithMythic(actor);
   const deathEval = isActorDeadOrDestroyed(currentHp, lifeState);
   const statuses = actor.statuses instanceof Set ? actor.statuses : new Set();
 
-  // CRITICAL RAW GUARD (CRB pp. 189–191, Bestiary 1 pp. 303, 307, 316):
+  // CRITICAL RAW GUARD (CRB pp. 189–191, Bestiary 1 pp. 303, 307, 316, MA p. 11):
   // If dead/destroyed (including Undead/Construct at <= 0 HP, Con === 0, energyDrain >= HD,
-  // OR suppressed Regeneration at <= -Con), mark `dead`, NEVER clear `regenSuppressed` to revive,
-  // and skip Regeneration, Fast Healing, Bleed, Burning, Stabilize, and Confused ticks!
+  // OR suppressed Regeneration at <= -Con / -2*Con with Mythic Hard to Kill), mark `dead`,
+  // NEVER clear `regenSuppressed` to revive, and skip Regeneration, Fast Healing, Bleed, Burning, Stabilize, and Confused ticks!
   if (deathEval.isDead) {
     if (!statuses.has("dead")) {
       if (typeof actor.setConditions === "function") {
@@ -1049,6 +1123,17 @@ export async function processActorCombatTurnStart(actor, {
     }
     return { events };
   }
+
+  const hpBefore = {
+    value: currentHp,
+    temp: Math.max(0, Number(hpObj.temp ?? 0) || 0),
+    nonlethal: Math.max(0, Number(hpObj.nonlethal ?? 0) || 0),
+  };
+  const statusesBefore = new Set(statuses);
+  const itemUsesBefore = {};
+  let anyTickMutated = false;
+  const burnState = resolveActorBurnState(actor);
+  const effectiveConThreshold = Math.max(0, Math.abs(deathEval.deathThreshold));
 
   const autoApply = Boolean(gameObj?.settings?.get?.(PF1CONST.SYSTEM_ID, "autoApplyDamage"));
   const actorUuid = actor.uuid ?? "";
@@ -1117,35 +1202,78 @@ export async function processActorCombatTurnStart(actor, {
     else {
       hasActiveRegen = true;
       const currentNonlethal = Math.max(0, Number(actor.system?.attributes?.hp?.nonlethal ?? 0) || 0);
-      if (currentHp < maxHp || currentNonlethal > 0) {
-        const applied = await applyClaimedTurnStartHpDelta("regeneration", -regenAmount, { dualHeal: true });
+      const regenTick = evaluateRegenerationTick({
+        currentHp,
+        maxHp,
+        conScore: effectiveConThreshold,
+        regenerationAmount: regenAmount,
+        suppressedBy: [],
+        nonlethal: currentNonlethal,
+        burnPoints: burnState.burnPoints,
+        characterLevel: burnState.characterLevel,
+        burnNonlethalFloor: burnState.burnNonlethalFloor,
+      });
+      if (regenTick.amountHealed > 0 || regenTick.nonlethalHealed > 0) {
+        // Bestiary p. 303 & CRB p. 565: Regeneration is Extraordinary (Ex) — pass mundaneHealing: true so bleed is NEVER cleared!
+        const applied = await applyClaimedTurnStartHpDelta("regeneration", -regenAmount, {
+          dualHeal: true,
+          mundaneHealing: true,
+          burnNonlethalFloor: regenTick.burnNonlethalFloor,
+        });
         if (applied) {
-          const lethalHealed = Math.min(regenAmount, Math.max(0, maxHp - currentHp));
-          const nonlethalHealed = Math.min(regenAmount, currentNonlethal);
-          currentHp = Number(actor.system?.attributes?.hp?.value ?? Math.min(maxHp, currentHp + lethalHealed));
-          const reportedHeal = Math.max(lethalHealed, nonlethalHealed);
-          events.push({ kind: "regeneration-tick", actorId: actor.id, amountHealed: reportedHeal });
+          anyTickMutated = true;
+          currentHp = Number(actor.system?.attributes?.hp?.value ?? regenTick.hpAfter);
+          const reportedHeal = Math.max(regenTick.amountHealed, regenTick.nonlethalHealed);
+          events.push({
+            kind: "regeneration-tick",
+            actorId: actor.id,
+            amountHealed: reportedHeal,
+            nonlethalHealed: regenTick.nonlethalHealed,
+            mundaneHealing: true,
+          });
           lines.push(`Regeneration heals +${reportedHeal} HP.`);
         }
       }
     }
   }
 
-  // 3. Fast Healing (Bestiary 1 p. 300, CRB p. 191: while alive, triggers for missing lethal HP OR active nonlethal;
-  // passes full fastHealing with dualHeal: true so nonlethal is never clamped to missing lethal HP!)
+  // 3. Fast Healing (Bestiary 1 p. 300, CRB p. 191, CRB p. 565: Extraordinary (Ex) ability — pass mundaneHealing: true
+  // so bleed is NEVER cleared; triggers for missing lethal HP OR healable nonlethal above Kineticist Burn floor)
   const fastHealing = parseLeadingPositiveInt(
     actor.flags?.["pf1-next"]?.fastHealing ?? actor.system?.traits?.fastHealing,
   );
   const currentNonlethalAfterRegen = Math.max(0, Number(actor.system?.attributes?.hp?.nonlethal ?? 0) || 0);
-  if (fastHealing > 0 && !deathEval.isDead && !statuses.has("dead") && (currentHp < maxHp || currentNonlethalAfterRegen > 0)) {
-    const applied = await applyClaimedTurnStartHpDelta("fast-healing", -fastHealing, { dualHeal: true });
-    if (applied) {
-      const lethalHealed = Math.min(fastHealing, Math.max(0, maxHp - currentHp));
-      const nonlethalHealed = Math.min(fastHealing, currentNonlethalAfterRegen);
-      currentHp = Number(actor.system?.attributes?.hp?.value ?? Math.min(maxHp, currentHp + lethalHealed));
-      const reportedHeal = Math.max(lethalHealed, nonlethalHealed);
-      events.push({ kind: "fast-healing-tick", actorId: actor.id, amountHealed: reportedHeal });
-      lines.push(`Fast Healing restores +${reportedHeal} HP.`);
+  if (fastHealing > 0 && !deathEval.isDead && !statuses.has("dead")) {
+    const fhTick = evaluateFastHealingTick({
+      currentHp,
+      maxHp,
+      conScore: effectiveConThreshold,
+      fastHealingAmount: fastHealing,
+      isDead: deathEval.isDead,
+      nonlethal: currentNonlethalAfterRegen,
+      burnPoints: burnState.burnPoints,
+      characterLevel: burnState.characterLevel,
+      burnNonlethalFloor: burnState.burnNonlethalFloor,
+    });
+    if (!fhTick.stoppedBecauseDead && (fhTick.amountHealed > 0 || fhTick.nonlethalHealed > 0)) {
+      const applied = await applyClaimedTurnStartHpDelta("fast-healing", -fastHealing, {
+        dualHeal: true,
+        mundaneHealing: true,
+        burnNonlethalFloor: fhTick.burnNonlethalFloor,
+      });
+      if (applied) {
+        anyTickMutated = true;
+        currentHp = Number(actor.system?.attributes?.hp?.value ?? fhTick.hpAfter);
+        const reportedHeal = Math.max(fhTick.amountHealed, fhTick.nonlethalHealed);
+        events.push({
+          kind: "fast-healing-tick",
+          actorId: actor.id,
+          amountHealed: reportedHeal,
+          nonlethalHealed: fhTick.nonlethalHealed,
+          mundaneHealing: true,
+        });
+        lines.push(`Fast Healing restores +${reportedHeal} HP.`);
+      }
     }
   }
 
@@ -1162,6 +1290,7 @@ export async function processActorCombatTurnStart(actor, {
         rolledBleed = await evaluateBleedFormulaRoll(bleedSpec.formula);
         const applied = await applyClaimedTurnStartHpDelta("bleed", rolledBleed, { resolveDefenses: false });
         if (applied) {
+          anyTickMutated = true;
           lines.push(`Bleed (${escapeTickHtml(bleedSpec.formula)}) deals ${rolledBleed} damage.`);
         }
       }
@@ -1186,6 +1315,7 @@ export async function processActorCombatTurnStart(actor, {
       if (autoApply && typeof actor.applyDamage === "function") {
         const applied = await applyClaimedTurnStartHpDelta("bleed", bleedAmount, { resolveDefenses: false });
         if (applied) {
+          anyTickMutated = true;
           lines.push(`Bleed deals ${bleedAmount} damage.`);
         }
       }
@@ -1216,13 +1346,31 @@ export async function processActorCombatTurnStart(actor, {
     );
   }
 
-  // 6. Dying stabilization (CRB pp. 190, 562: DC 10 Con check with negative HP + negative level penalties;
-  // skipped for Undead/Constructs, dead/destroyed actors, or while Regeneration is active)
+  // 6. Dying stabilization (CRB pp. 190, 562; MA p. 11 Hard to Kill; CRB p. 122 Diehard; Bestiary p. 300 Ferocity; ARG p. 136 Orc Ferocity)
+  // Skipped for Undead/Constructs, dead/destroyed actors, active Regeneration, Hard to Kill, Diehard, or active Orc Ferocity round.
+  const liveHpNow = Number(actor.system?.attributes?.hp?.value ?? currentHp);
   const stabParams = computeStabilizeCheckParams(actor);
-  if (!hasActiveRegen && stabParams.eligible) {
+  if (!hasActiveRegen && !statuses.has("dead") && liveHpNow < 0 && (lifeState.hasDiehard || lifeState.hasHardToKill)) {
+    if (lifeState.hasDiehard && (!statuses.has("stable") || statuses.has("dying") || !statuses.has("disabled"))) {
+      if (typeof actor.setConditions === "function") {
+        await actor.setConditions({ stable: true, disabled: true, staggered: true, dying: false, unconscious: false });
+        anyTickMutated = true;
+      }
+      events.push({ kind: "diehard-auto-stabilized", actorId: actor.id });
+    }
+    else if (lifeState.hasHardToKill && (!statuses.has("stable") || statuses.has("dying"))) {
+      if (typeof actor.setConditions === "function") {
+        await actor.setConditions({ stable: true, dying: false });
+        anyTickMutated = true;
+      }
+      events.push({ kind: "hard-to-kill-auto-stabilized", actorId: actor.id });
+    }
+  }
+  else if (!hasActiveRegen && !lifeState.orcFerocityActiveThisRound && stabParams.eligible) {
     const dc = stabParams.dc;
     const drainNote = stabParams.energyDrainPenalty > 0 ? `, -${stabParams.energyDrainPenalty} negative level(s)` : "";
-    lines.push(`Dying: DC 10 Constitution check (penalty -${stabParams.negHpPenalty}${drainNote}, effective DC ${dc}) to stabilize.`);
+    const ferocityNote = lifeState.hasFerocity ? " (Ferocity: conscious and staggered while dying)" : "";
+    lines.push(`Dying: DC 10 Constitution check (penalty -${stabParams.negHpPenalty}${drainNote}, effective DC ${dc}) to stabilize.${ferocityNote}`);
     actionsHtml.push(
       `<button type="button" class="pf1-next-action-btn" data-action="pf1-next-check" ${targetRefAttr} data-check-type="con" data-check-action="stabilize" data-dc="${dc}">Stabilize (DC ${dc})</button>`,
     );
@@ -1320,6 +1468,10 @@ export async function processActorCombatTurnStart(actor, {
       for (const entry of modeTick.entries) {
         const poolDoc = poolItemsByTag.get(entry.poolTag);
         if (poolDoc && entry.debited > 0) {
+          if (poolDoc.id && !(poolDoc.id in itemUsesBefore)) {
+            itemUsesBefore[poolDoc.id] = Number(poolDoc.system?.uses?.value ?? 0);
+          }
+          anyTickMutated = true;
           itemUpdates.push({ _id: poolDoc.id, "system.uses.value": entry.remainingAfter });
         }
         events.push({
@@ -1370,6 +1522,39 @@ export async function processActorCombatTurnStart(actor, {
     }
   }
 
+  // Capture Turn-Tick Undo Snapshot whenever a turn-start tick mutated HP, nonlethal, conditions, or stance round pools.
+  const statusesAfter = actor.statuses instanceof Set ? actor.statuses : new Set();
+  const removedConditionIds = Array.from(statusesBefore).filter((s) => !statusesAfter.has(s));
+  const addedConditionIds = Array.from(statusesAfter).filter((s) => !statusesBefore.has(s));
+  const hasConditionDiff = removedConditionIds.length > 0 || addedConditionIds.length > 0;
+  const hasItemUseDiff = Object.keys(itemUsesBefore).length > 0;
+  const hpAfterObj = actor.system?.attributes?.hp ?? {};
+  const hasHpDiff = Number(hpAfterObj.value ?? currentHp) !== hpBefore.value
+    || Math.max(0, Number(hpAfterObj.temp ?? 0) || 0) !== hpBefore.temp
+    || Math.max(0, Number(hpAfterObj.nonlethal ?? 0) || 0) !== hpBefore.nonlethal;
+
+  const didMutateActor = anyTickMutated || hasHpDiff || hasItemUseDiff || hasConditionDiff;
+  let turnTickUndoSnapshot = null;
+  if (didMutateActor) {
+    turnTickUndoSnapshot = {
+      actorUuid,
+      ...(resolvedRound === null ? {} : { round: resolvedRound }),
+      ...(typeof combat?.turn === "number" ? { turn: combat.turn } : {}),
+      undone: false,
+      label: lines[0] ?? "Turn tick",
+      hpBefore,
+      ...(hasItemUseDiff ? { itemUsesBefore } : {}),
+      ...(removedConditionIds.length > 0 ? { removedConditionIds } : {}),
+      ...(addedConditionIds.length > 0 ? { addedConditionIds } : {}),
+    };
+    try {
+      actor._pf1NextLastTurnTickUndo = turnTickUndoSnapshot;
+    }
+    catch {
+      // Non-fatal on frozen mock actors
+    }
+  }
+
   // Post ONE compact quiet turn-tick card only when there is an actionable turn-start event.
   // Wave 16 #9 Privacy Hardening: gate on `!actor.hasPlayerOwner || isHidden` (NOT just `actor.type === "npc"`),
   // and FAIL CLOSED when a private actor has zero GM whisper recipients (never leak villain ticks publicly!).
@@ -1383,11 +1568,14 @@ export async function processActorCombatTurnStart(actor, {
       ? ChatMessageClass.getWhisperRecipients("GM").map((u) => (typeof u === "string" ? u : u?.id)).filter(Boolean)
       : [];
     if (!isPrivate || gmIds.length > 0) {
+      const cardActions = turnTickUndoSnapshot
+        ? [...actionsHtml, TURN_TICK_UNDO_BUTTON_HTML]
+        : actionsHtml;
       const content = [
         `<div class="pf1-next-card pf1-next-turn-tick">`,
         `<header class="card-header"><div class="spell-heading"><h3 class="spell-name">${escapeTickHtml(actor.name ?? "Combatant")} — Turn Start</h3></div></header>`,
         `<ul class="detail-lines">${lines.map((l) => `<li>${l}</li>`).join("")}</ul>`,
-        actionsHtml.length > 0 ? `<div class="card-actions">${actionsHtml.join("")}</div>` : "",
+        cardActions.length > 0 ? `<div class="card-actions">${cardActions.join("")}</div>` : "",
         "</div>",
       ].join("");
       try {
@@ -1395,7 +1583,13 @@ export async function processActorCombatTurnStart(actor, {
           content,
           sound: null,
           ...(isPrivate ? { whisper: gmIds } : {}),
-          flags: { "pf1-next": { type: "turn-tick", actorUuid } },
+          flags: {
+            "pf1-next": {
+              type: "turn-tick",
+              actorUuid,
+              ...(turnTickUndoSnapshot ? { turnTickUndoSnapshot } : {}),
+            },
+          },
         });
       }
       catch {
@@ -1496,6 +1690,38 @@ export async function processActorCombatTurnEnd(actor, {
           : { "flags.pf1-next.-=regenSuppressed": null },
       );
       events.push({ kind: "regeneration-suppression-ended", actorId: actor.id });
+    }
+
+    // ARG p. 136: Orc Ferocity ends after 1 round at turn end; if still below 0 HP, fall unconscious and begin dying.
+    if (actor.flags?.["pf1-next"]?.orcFerocityActiveThisRound === true) {
+      if (typeof actor.update === "function") {
+        await actor.update({ "flags.pf1-next.orcFerocityActiveThisRound": false });
+      }
+      const hpObjEnd = actor.system?.attributes?.hp ?? {};
+      const endHp = Number(hpObjEnd.value ?? 0);
+      if (endHp < 0 && typeof actor.setConditions === "function") {
+        const endLifeState = resolveActorLifeStateWithMythic(actor);
+        const endTransition = evaluateHpStateTransition(
+          {
+            hp: endHp,
+            maxHp: Number(hpObjEnd.max ?? 0),
+            tempHp: Math.max(0, Number(hpObjEnd.temp ?? 0) || 0),
+            nonlethal: Math.max(0, Number(hpObjEnd.nonlethal ?? 0) || 0),
+          },
+          {
+            hp: endHp,
+            maxHp: Number(hpObjEnd.max ?? 0),
+            tempHp: Math.max(0, Number(hpObjEnd.temp ?? 0) || 0),
+            nonlethal: Math.max(0, Number(hpObjEnd.nonlethal ?? 0) || 0),
+          },
+          { ...endLifeState, orcFerocityUsedToday: true, orcFerocityActiveThisRound: false },
+          { orcFerocityUsedToday: true, orcFerocityActiveThisRound: false },
+        );
+        if (Object.keys(endTransition.conditionPatch).length > 0) {
+          await actor.setConditions(endTransition.conditionPatch);
+        }
+      }
+      events.push({ kind: "orc-ferocity-ended", actorId: actor.id });
     }
   }
 

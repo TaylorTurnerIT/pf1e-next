@@ -30,6 +30,8 @@ import {
   SUBSYSTEMS_HUB_FLAG_KEY,
   SUBSYSTEMS_HUB_FLAG_SCOPE,
   SUBSYSTEMS_HUB_TEMPLATE,
+  buildSubsystemsHubFlagPayload,
+  computeKineticistNonlethalFloorUpdate,
   createSubsystemsHubState,
   dispatchSubsystemsHubAction,
   prepareSubsystemsHubContext,
@@ -645,6 +647,7 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
       occultistAdjustFocus: AltSubsystemsHubAppPF.#onAction,
       mesmeristTriggerStare: AltSubsystemsHubAppPF.#onAction,
       mediumAdjustInfluence: AltSubsystemsHubAppPF.#onAction,
+      mediumSpiritSurge: AltSubsystemsHubAppPF.#onAction,
       mythicConfigure: AltSubsystemsHubAppPF.#onAction,
       mythicSpendPower: AltSubsystemsHubAppPF.#onAction,
       mythicRollSurge: AltSubsystemsHubAppPF.#onAction,
@@ -743,14 +746,52 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
     });
   }
 
-  async #persistFlagState(nextState) {
+  async #persistFlagState(nextState, snapshot = null) {
     if (!this.#actor || !isActorOwnerOrGm(this.#actor, this.#runtime)) return;
-    const sanitized = sanitizeStateForActorFlag(nextState);
+    const snap = snapshot ?? extractSubsystemsHubActorSnapshot(this.#actor, this.#runtime);
+    const sanitized = buildSubsystemsHubFlagPayload(nextState, snap);
     const lockKey = getActorLockKey(this.#actor);
     const run = async () => {
       activeMutationActors.add(this.#actor);
       try {
         await writeFlag(this.#actor, SUBSYSTEMS_HUB_FLAG_SCOPE, SUBSYSTEMS_HUB_FLAG_KEY, sanitized);
+      }
+      finally {
+        activeMutationActors.delete(this.#actor);
+      }
+    };
+    if (lockKey) {
+      await withActorLock(lockKey, run);
+    }
+    else {
+      await run();
+    }
+  }
+
+  async #syncKineticistNonlethalFloor(prevBurn, nextBurn, snapshot) {
+    if (!this.#actor || !isActorOwnerOrGm(this.#actor, this.#runtime)) return;
+    const curNonlethal = Math.max(
+      0,
+      Math.trunc(toFiniteNumber(this.#actor.system?.attributes?.hp?.nonlethal, 0)),
+    );
+    const nextNonlethal = computeKineticistNonlethalFloorUpdate(
+      curNonlethal,
+      nextBurn,
+      snapshot?.totalCharacterLevel ?? 1,
+      prevBurn,
+    );
+    if (nextNonlethal === curNonlethal) return;
+
+    const lockKey = getActorLockKey(this.#actor);
+    const run = async () => {
+      activeMutationActors.add(this.#actor);
+      try {
+        if (typeof this.#actor.update === "function") {
+          await this.#actor.update({ "system.attributes.hp.nonlethal": nextNonlethal });
+        }
+        else if (this.#actor.system?.attributes?.hp && typeof this.#actor.system.attributes.hp === "object") {
+          this.#actor.system.attributes.hp.nonlethal = nextNonlethal;
+        }
       }
       finally {
         activeMutationActors.delete(this.#actor);
@@ -799,6 +840,12 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
         if (leadershipMods !== undefined) patch.leadershipModifiers = leadershipMods;
         const claimedCohort = parseOptionalInt(ds.claimedCohortLevel);
         if (claimedCohort !== undefined) patch.claimedCohortLevel = claimedCohort;
+        if (ds.phantomEmotionalFocus !== undefined) {
+          patch.phantomEmotionalFocus = String(ds.phantomEmotionalFocus);
+        }
+        if (ds.phantomManifestation !== undefined) {
+          patch.phantomManifestation = String(ds.phantomManifestation);
+        }
         return { type: "updateCompanionConfig", ...patch };
       }
       case "toggleSynthesistFused": {
@@ -841,6 +888,9 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
         if (logical !== undefined) patch.hasLogicalSpell = logical;
         const intuitive = parseOptionalBool(ds.hasIntuitiveSpell);
         if (intuitive !== undefined) patch.hasIntuitiveSpell = intuitive;
+        if (ds.amplification) patch.amplification = ds.amplification;
+        const apply = parseOptionalBool(ds.apply);
+        if (apply !== undefined) patch.apply = apply;
         return { type: "psychicSpendPhrenic", ...patch };
       }
       case "psychicRestPhrenic":
@@ -869,11 +919,22 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
         if (ds.spirit) patch.spirit = ds.spirit;
         const delta = parseOptionalInt(ds.delta);
         if (delta !== undefined) patch.delta = delta;
+        const influence = parseOptionalInt(ds.influence);
+        if (influence !== undefined) patch.influence = influence;
         const reset = parseOptionalBool(ds.reset);
         if (reset !== undefined) patch.reset = reset;
+        const spiritSurge = parseOptionalBool(ds.spiritSurge);
+        if (spiritSurge !== undefined) patch.spiritSurge = spiritSurge;
+        const apply = parseOptionalBool(ds.apply);
+        if (apply !== undefined) patch.apply = apply;
         const afterTabooBanishment = parseOptionalBool(ds.afterTabooBanishment);
         if (afterTabooBanishment !== undefined) patch.afterTabooBanishment = afterTabooBanishment;
         return { type: "mediumAdjustInfluence", ...patch };
+      }
+      case "mediumSpiritSurge": {
+        const patch = {};
+        if (ds.spirit) patch.spirit = ds.spirit;
+        return { type: "mediumSpiritSurge", ...patch };
       }
       case "mythicConfigure": {
         const patch = {};
@@ -986,6 +1047,7 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
     if (!this.#state) {
       this.#state = this.#loadInitialState();
     }
+    const prevBurn = this.#state?.occult?.kineticistCurrentBurn ?? 0;
     const snapshot = extractSubsystemsHubActorSnapshot(this.#actor, this.#runtime);
     const result = dispatchSubsystemsHubAction(this.#state, action, snapshot, {
       viewerIsGm,
@@ -1002,7 +1064,16 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
       || action.type === "lootSetPage"
       || (action.type === "switchSubsystemTab" && action.tab === "loot");
     if (result.ok && !isGmLootOnlyAction) {
-      await this.#persistFlagState(this.#state);
+      await this.#persistFlagState(this.#state, snapshot);
+    }
+
+    // Live Kineticist Burn -> nonlethal damage floor writeback (`burn * characterLevel`, never lowers higher NL)
+    if (
+      result.ok
+      && ((action.type === "kineticistAcceptBurn" && action.apply !== false) || action.type === "kineticistResetBurn")
+    ) {
+      const nextBurn = this.#state?.occult?.kineticistCurrentBurn ?? 0;
+      await this.#syncKineticistNonlethalFloor(prevBurn, nextBurn, snapshot);
     }
 
     // Write back spent tech charges and jammed/destroyed state to the Foundry item's `system.uses.value`
@@ -1182,6 +1253,38 @@ export class AltSubsystemsHubAppPF extends BaseApplication {
         const val = String(ev?.target?.value ?? "mesmerist");
         const triggerSource = val === "ally" ? "ally" : "mesmerist";
         this.dispatchAction({ type: "mesmeristTriggerStare", triggerSource, apply: false });
+      }, { signal });
+    }
+
+    const mediumSpiritSelect = this.element?.querySelector?.('[data-role="medium-spirit-select"]');
+    if (mediumSpiritSelect && typeof mediumSpiritSelect.addEventListener === "function") {
+      mediumSpiritSelect.addEventListener("change", (ev) => {
+        const spirit = String(ev?.target?.value ?? "champion");
+        this.dispatchAction({ type: "mediumAdjustInfluence", spirit, apply: false });
+      }, { signal });
+    }
+
+    const psychicAmpSelect = this.element?.querySelector?.('[data-role="psychic-amplification-select"]');
+    if (psychicAmpSelect && typeof psychicAmpSelect.addEventListener === "function") {
+      psychicAmpSelect.addEventListener("change", (ev) => {
+        const amplification = String(ev?.target?.value ?? "focused_force");
+        this.dispatchAction({ type: "psychicSpendPhrenic", amplification, points: 0, apply: false });
+      }, { signal });
+    }
+
+    const phantomFocusSelect = this.element?.querySelector?.('[data-role="phantom-focus-select"]');
+    if (phantomFocusSelect && typeof phantomFocusSelect.addEventListener === "function") {
+      phantomFocusSelect.addEventListener("change", (ev) => {
+        const phantomEmotionalFocus = String(ev?.target?.value ?? "anger");
+        this.dispatchAction({ type: "updateCompanionConfig", phantomEmotionalFocus });
+      }, { signal });
+    }
+
+    const phantomManifestSelect = this.element?.querySelector?.('[data-role="phantom-manifestation-select"]');
+    if (phantomManifestSelect && typeof phantomManifestSelect.addEventListener === "function") {
+      phantomManifestSelect.addEventListener("change", (ev) => {
+        const phantomManifestation = String(ev?.target?.value ?? "ectoplasmic");
+        this.dispatchAction({ type: "updateCompanionConfig", phantomManifestation });
       }, { signal });
     }
 

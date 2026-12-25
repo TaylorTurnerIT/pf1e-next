@@ -537,7 +537,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       if (!overrideOpSet) continue;
       if (!t) continue;
 
-      const current = overrideOpSet[this.type];
+      const current = (overrideOpSet[this.type] ??= { value: null });
       const isSaveTotalPath = /^system\.attributes\.savingThrows\.(fort|ref|will)\.total$/.test(t);
 
       switch (operator) {
@@ -614,7 +614,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
           overrideTarget._appliedOps.push(op);
 
-          if (pf1.config.stackingBonusTypes.has(this.type)) {
+          if (pf1.config.stackingBonusTypes.has(this.type) || this.type === "penalty") {
             current.value ??= 0;
             current.value += diff;
           }

@@ -78,7 +78,29 @@
 
             <div class="item-detail spell-uses is-num">
               {{#unless ../spellPoints.enabled}}
-                {{#if section.usesSlots}}
+                {{#if (or ../hybrid (eq ../type "hybrid"))}}
+                  <span class="pf1alt-hybrid-counters">
+                    <span class="pf1alt-hybrid-prepared" data-hybrid-counter="prepared" aria-label="Prepared spells" data-tooltip="Prepared spells at this level">
+                      Prep
+                      <span class="spell-input-readonly">{{#if section.preparation}}{{section.preparation.value}}{{else}}0{{/if}}</span>
+                      <span class="sep">/</span>
+                      <span class="spell-input-readonly">{{#if section.preparation}}{{section.preparation.max}}{{else}}0{{/if}}</span>
+                    </span>
+                    <span class="pf1alt-hybrid-casts" data-hybrid-counter="casts" aria-label="Daily casts remaining" data-tooltip="Daily casts remaining">
+                      {{#unless section.unlimitedCasts}}
+                        Casts
+                        <span class="text-box" data-dtype="Number" data-for="item.{{../itemId}}" data-path="system.levels.{{section.level}}.value">{{section.uses}}</span>
+                        <span class="sep">/</span>
+                        <span class="base-slots {{#if section.editSlots}}text-box{{else}}spell-input-readonly{{/if}}"
+                          data-dtype="Number" data-for="item.{{../itemId}}" data-path="system.levels.{{section.level}}.base">
+                          {{#if (and section.casts (ne section.casts.max null) (gte section.casts.max 0))}}{{numberFormatAlt section.casts.max}}{{else if (and (ne section.slots.total null) (gte section.slots.total 0))}}{{numberFormatAlt section.slots.total}}{{else}}0{{/if}}
+                        </span>
+                      {{else}}
+                        At Will
+                      {{/unless}}
+                    </span>
+                  </span>
+                {{else if section.usesSlots}}
                   {{#unless section.unlimitedCasts}}
                     <span class="{{#if ../spontaneous}}text-box{{else}}spell-input-readonly{{/if}}" data-dtype="Number"
                       {{#if ../spontaneous}}data-for="item.{{../itemId}}" data-path="system.levels.{{section.level}}.value"{{/if}}>{{section.uses}}</span>
@@ -120,6 +142,10 @@
               <div class="item-detail spell-uses is-num">
                 {{#if item.atWill}}
                   {{localize "PF1.SpellPrepAtWill"}}
+                {{else if (or ../../hybrid (eq ../../type "hybrid"))}}
+                  <a class="item-control item-toggle-prepared {{#if item.system.preparation.max}}enabled{{/if}}{{#unless @root.editable}} disabled{{/unless}}" {{#if @root.editable}}data-action="togglePrepared" role="button" tabindex="0" aria-label="Toggle Prepared {{item.name}}" data-tooltip="Toggle prepared for daily casting"{{else}}aria-disabled="true"{{/if}}>
+                    <i class="fa-solid fa-circle-check"></i>
+                  </a>
                 {{else if (or ../../spontaneous ../unlimitedCasts)}}
                   <a class="item-control item-toggle-prepared {{#if item.system.preparation.max}}enabled{{/if}}{{#unless @root.edit}} disabled{{/unless}}" {{#if @root.edit}}data-action="togglePrepared" role="button" tabindex="0" aria-label="Toggle Prepared"{{else}}aria-disabled="true"{{/if}}>
                     <i class="fa-solid fa-circle-check"></i>

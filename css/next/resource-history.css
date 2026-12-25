@@ -148,6 +148,61 @@
   text-align: left;
 }
 
+.pf1-rh-row.is-undo {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--pf1n-space-2);
+}
+
+.pf1-rh-row-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf1n-space-1);
+}
+
+.pf1-rh-row.is-undone {
+  border-left-color: var(--pf1n-border-strong);
+  background: var(--pf1n-bg-subtle);
+}
+
+.pf1-rh-row.is-undone .pf1-rh-row-label {
+  color: var(--pf1n-ink-muted);
+  text-decoration: line-through;
+}
+
+.pf1-rh-row-undo-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  min-width: 1.75rem;
+  min-height: 1.75rem;
+  padding: 0;
+  border: 1px solid var(--pf1n-border-control);
+  border-radius: var(--pf1n-radius-sm);
+  background: var(--pf1n-bg-surface);
+  color: var(--pf1n-ink);
+  font-size: var(--pf1n-fs-xs);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--pf1n-transition-fast),
+    border-color var(--pf1n-transition-fast),
+    color var(--pf1n-transition-fast);
+}
+
+.pf1-rh-row-undo-btn:disabled {
+  border-color: var(--pf1n-disabled-border);
+  border-style: dashed;
+  background: var(--pf1n-disabled-bg);
+  color: var(--pf1n-disabled-ink);
+  cursor: not-allowed;
+}
+
 .pf1-rh-row.is-redo {
   border-left-color: var(--pf1n-border-strong);
   background: var(--pf1n-bg-subtle);
@@ -228,10 +283,17 @@
   .pf1-rh-row:hover {
     border-color: var(--pf1n-accent-border);
   }
+
+  .pf1-rh-row-undo-btn:hover:not(:disabled) {
+    border-color: var(--pf1n-accent);
+    background: var(--pf1n-accent-surface);
+    color: var(--pf1n-accent);
+  }
 }
 
 .pf1-next-resource-history-window .pf1-rh-btn:focus-visible,
 .pf1-next-resource-history-window .pf1-rh-jump-btn:focus-visible,
+.pf1-next-resource-history-window .pf1-rh-row-undo-btn:focus-visible,
 .pf1-next-resource-history-window .pf1-rh-dismiss-btn:focus-visible {
   outline: 2px solid var(--pf1n-accent);
   outline-offset: 2px;
@@ -240,6 +302,7 @@
 @media (prefers-reduced-motion: reduce) {
   .pf1-next-resource-history-window .pf1-rh-btn,
   .pf1-next-resource-history-window .pf1-rh-jump-btn,
+  .pf1-next-resource-history-window .pf1-rh-row-undo-btn,
   .pf1-rh-row {
     animation: none;
     transition: none;

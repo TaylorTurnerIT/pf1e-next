@@ -8834,14 +8834,84 @@
   flex: 1 1 auto;
 }
 
+.pf1-next-card__undo-slot {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
 .pf1-next-card__undo-slot:empty {
   display: none;
 }
 
+.pf1-next-card__action-group,
+.pf1-next-card__condition-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pf1n-space-1);
+}
+
 .pf1-next-card__undo-btn {
-  padding: 0.125rem var(--pf1n-space-2);
+  width: 1.625rem;
+  min-width: 1.625rem;
+  height: 1.625rem;
+  min-height: 1.625rem;
+  padding: 0;
+  border: 1px solid var(--pf1n-border-control);
+  border-radius: var(--pf1n-radius-sm);
+  background: var(--pf1n-bg-elevated);
+  color: var(--pf1n-ink);
   font-size: var(--pf1n-fs-xs);
-  border-color: var(--pf1n-border-control);
+}
+
+.pf1-next-movement-card__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pf1n-space-1);
+}
+
+.pf1-next-movement-card__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pf1-next-card__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem var(--pf1n-space-1);
+  border: 1px solid var(--pf1n-border-subtle);
+  border-radius: var(--pf1n-radius-xs);
+  background: var(--pf1n-meta-surface);
+  color: var(--pf1n-meta-ink);
+  font-size: var(--pf1n-fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pf1-next-movement-card__badge--avoided {
+  border-color: var(--pf1n-status-ok);
+  background: var(--pf1n-status-ok-surface);
+  color: var(--pf1n-status-ok);
+}
+
+.pf1-next-movement-card__badge--provoked {
+  border-color: var(--pf1n-status-danger);
+  background: var(--pf1n-status-danger-surface);
+  color: var(--pf1n-status-danger);
+}
+
+.pf1-next-movement-card__badge--rolled {
+  border-color: var(--pf1n-accent-border);
+  background: var(--pf1n-accent-surface);
+  color: var(--pf1n-accent);
+}
+
+.pf1-next-movement-card__badge--pending,
+.pf1-next-movement-card__badge--dismissed {
+  border-color: var(--pf1n-border-subtle);
+  background: var(--pf1n-bg-subtle);
   color: var(--pf1n-ink-muted);
 }
 
@@ -9111,8 +9181,9 @@
     border-color: var(--pf1n-accent-border);
   }
 
-  .pf1-next-card__undo-btn:hover {
-    color: var(--pf1n-ink);
+  .pf1-next-card__undo-btn:not(:disabled):hover {
+    color: var(--pf1n-accent);
+    border-color: var(--pf1n-accent-border);
     background: var(--pf1n-bg-hover);
   }
 }

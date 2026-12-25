@@ -20,6 +20,16 @@
     </span>
     {{/if}}
     {{/each}}
+    {{#if hasTurnTickUndo}}
+    <button type="button"
+      class="pf1-next-turn-strip__btn pf1-next-card__undo-btn"
+      data-action="undoTurnTick"
+      data-actor-uuid="{{turnTickUndo.actorUuid}}"
+      aria-label="Undo turn tick"
+      data-tooltip="Undo last turn tick">
+      <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+    </button>
+    {{/if}}
   </div>
   <button type="button" class="pf1-next-turn-strip__dismiss" data-action="dismissTurnStrip" aria-label="Dismiss">&times;</button>
 </aside>

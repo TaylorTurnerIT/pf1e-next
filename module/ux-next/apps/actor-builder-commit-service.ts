@@ -35,7 +35,8 @@ import {
   type PF1RuleElementSource,
   type RulesetVariant,
 } from "../../engine/types";
-import { normalizeClassTag, normalizeFeatId } from "../../engine/prerequisite-dag";
+import { normalizeClassTag } from "../../engine/class-tags";
+import { normalizeFeatId } from "../../engine/prerequisite-dag";
 import {
   getDefaultCompiledRuleIndex,
   type CompiledRuleIndex,
@@ -70,7 +71,14 @@ import { resolveBuilderContentItem } from "./content-resolver";
 /*  Public Types & Pluggable Content Resolver Contract                        */
 /* -------------------------------------------------------------------------- */
 
-export type BuilderContentItemKind = "race" | "class" | "feat" | "spell" | "racial-trait" | "trait";
+export type BuilderContentItemKind =
+  | "race"
+  | "class"
+  | "class-ability"
+  | "feat"
+  | "spell"
+  | "racial-trait"
+  | "trait";
 
 export interface BuilderItemResolutionRequest {
   readonly kind: BuilderContentItemKind;
@@ -89,6 +97,8 @@ export interface BuilderItemResolutionRequest {
   readonly classDef?: BuilderClassDefinition;
   readonly prestigeDef?: PrestigeClassSpec;
   readonly isPrestige?: boolean;
+  readonly prestigeClassTag?: string;
+  readonly prestigeClassName?: string;
   readonly featSpec?: FinalizedFeatSpec;
   readonly spellSpec?: FinalizedSpellSpec;
   readonly traitKind?: "alternate_racial_trait" | "character_trait";
@@ -111,6 +121,12 @@ export interface BuilderItemPriorState {
   readonly patch: Readonly<Record<string, unknown>>;
 }
 
+export interface BuilderActorFieldPriorState {
+  readonly path: string;
+  readonly hadPrevious: boolean;
+  readonly value: unknown;
+}
+
 export interface BuilderCommitBackupSnapshot {
   readonly snapshotId: string;
   readonly timestamp: number;
@@ -118,6 +134,7 @@ export interface BuilderCommitBackupSnapshot {
   readonly previousAlignment: string;
   readonly previousBaseAbilities: Readonly<Record<AbilityKey, number>>;
   readonly previousSkillRanks: readonly BuilderSkillRankPriorState[];
+  readonly previousSpellbookFields?: readonly BuilderActorFieldPriorState[];
   readonly hadPreviousChoices: boolean;
   readonly previousChoices: Readonly<Record<string, string>> | null;
   readonly hadPreviousBuildPlan: boolean;
@@ -137,6 +154,8 @@ export interface BuilderCommitPlanSummary {
   readonly raceReplaced: number;
   readonly classesCreated: number;
   readonly classesUpdated: number;
+  readonly classAbilitiesCreated?: number;
+  readonly spellbooksAdvanced?: number;
   readonly featsCreated: number;
   readonly featsSkipped: number;
   readonly traitsCreated?: number;
@@ -158,6 +177,9 @@ export interface BuilderCommitPlan {
   readonly baseAbilities: Readonly<Record<AbilityKey, number>>;
   readonly skillUpdates: Readonly<Record<string, number>>;
   readonly skillPriorStates: readonly BuilderSkillRankPriorState[];
+  readonly prestigeSpellbookAdvancements: Readonly<Record<string, number>>;
+  readonly spellbookUpdates: Readonly<Record<string, unknown>>;
+  readonly spellbookPriorStates: readonly BuilderActorFieldPriorState[];
   readonly mergedChoices: Readonly<Record<string, string>>;
   readonly hasChoiceUpdates: boolean;
   readonly primarySpellbook: string;
@@ -350,6 +372,176 @@ function findMatchingEmbeddedSkillItem(
 const RACE_BY_ID = new Map<string, BuilderRaceDefinition>(BUILDER_RACES.map((r) => [r.id.toLowerCase(), r]));
 const CLASS_BY_TAG = new Map<string, BuilderClassDefinition>(BUILDER_CLASSES.map((c) => [normalizeClassTag(c.tag), c]));
 
+/**
+ * Canonical Wave A `packs/classes/*.yaml` UUIDs for all 4 Unchained classes and
+ * all 10 Prestige Classes so commit resolution resolves directly to native packs.
+ */
+export const WAVE_A_CLASS_PACK_UUIDS: Readonly<Record<string, string>> = Object.freeze({
+  unchained_barbarian: "Compendium.pf1-next.classes.Item.W3EjUgYLJ1D9qDKw",
+  unchained_monk: "Compendium.pf1-next.classes.Item.5mQIOIw4hDhlREPo",
+  unchained_rogue: "Compendium.pf1-next.classes.Item.5tsZI6zk29yX1ckA",
+  unchained_summoner: "Compendium.pf1-next.classes.Item.5iDrtRQMuIhLymUA",
+  arcane_trickster: "Compendium.pf1-next.classes.Item.asv6Vef4UdFv9CK7",
+  assassin: "Compendium.pf1-next.classes.Item.BN0iSbsSYBKpFcV1",
+  dragon_disciple: "Compendium.pf1-next.classes.Item.z7pIxYW43EaQPzq8",
+  duelist: "Compendium.pf1-next.classes.Item.pwp6SiRU8fuwFDlr",
+  eldritch_knight: "Compendium.pf1-next.classes.Item.ReubY7PMB2jKGtLf",
+  hellknight: "Compendium.pf1-next.classes.Item.Q5JojcejoJ7d1E86",
+  horizon_walker: "Compendium.pf1-next.classes.Item.qqWGtgvUFnh9KXxU",
+  mystic_theurge: "Compendium.pf1-next.classes.Item.kreXVm0yMgxCAILy",
+  shadowdancer: "Compendium.pf1-next.classes.Item.pypfeOqCgVBOejZX",
+  stalwart_defender: "Compendium.pf1-next.classes.Item.v4ts0K4OiHsH4TYj",
+});
+
+export interface PrestigePackAbilitySpec {
+  readonly level: number;
+  readonly uuid: string;
+  readonly name: string;
+  readonly tag: string;
+}
+
+/**
+ * Exact Wave A `packs/class-abilities/*.yaml` supplements linked by each of the
+ * 10 Prestige Classes (`packs/classes/*.yaml` `links.supplements`).
+ */
+export const PRESTIGE_CLASS_ABILITIES_MANIFEST: Readonly<Record<string, readonly PrestigePackAbilitySpec[]>> =
+  Object.freeze({
+    arcane_trickster: Object.freeze([
+      { level: 1, uuid: "Compendium.pf1-next.class-abilities.Item.gqH9ftrFYn07DiFC", name: "Ranged Legerdemain", tag: "rangedLegerdemain" },
+      { level: 2, uuid: "Compendium.pf1-next.class-abilities.Item.sWvG2ksgBWOOK8zb", name: "Sneak Attack (AT)", tag: "sneakAttackAt" },
+      { level: 3, uuid: "Compendium.pf1-next.class-abilities.Item.UOaryGjvHueaXbQY", name: "Impromptu Sneak Attack", tag: "impromptuSneakAttack" },
+      { level: 5, uuid: "Compendium.pf1-next.class-abilities.Item.iXYUJqBkebbocVqn", name: "Tricky Spells", tag: "trickySpells" },
+      { level: 10, uuid: "Compendium.pf1-next.class-abilities.Item.r25Fa3dUO5iOWaci", name: "Surprise Spells", tag: "surpriseSpells" },
+    ]),
+    assassin: Object.freeze([
+      { level: 1, uuid: "Compendium.pf1-next.class-abilities.Item.4vfFKmQqnMgN4MxG", name: "Death Attack", tag: "deathAttack" },
+      { level: 1, uuid: "Compendium.pf1-next.class-abilities.Item.A54sLfcyoR5HGNbP", name: "Poison Use", tag: "poisonUse" },
+      { level: 1, uuid: "Compendium.pf1-next.class-abilities.Item.xY12ZvXpPPzfHTzM", name: "Sneak Attack (ASN)", tag: "sneakAttackAsn" },
+      { level: 2, uuid: "Compendium.pf1-next.class-abilities.Item.7WaQxnVaaoL4AGr8", name: "Uncanny Dodge", tag: "uncannyDodge" },
+      { level: 2, uuid: "Compendium.pf1-next.class-abilities.Item.H234FwVkpLGSbiiu", name: "Save Bonus against Poison", tag: "saveBonusAgainstPoisonAsn" },
+      { level: 5, uuid: "Compendium.pf1-next.class-abilities.Item.ZfnHhhTFQVo0Lj4P", name: "Improved Uncanny Dodge", tag: "improvedUncannyDodge" },
+      { level: 8, uuid: "Compendium.pf1-next.class-abilities.Item.x5saFjs2SuFBLFZe", name: "Hide in Plain Sight (ASN)", tag: "hideInPlainSightAsn" },
+      { level: 10, uuid: "Compendium.pf1-next.class-abilities.Item.b3WjuG7uB3iv1YJ8", name: "Angel of Death", tag: "angelOfDeath" },
+    ]),
+    dragon_disciple: Object.freeze([
+      { level: 1, uuid: "Compendium.pf1-next.class-abilities.Item.GxjgVZuQlQCkXh3L", name: "Blood of Dragons", tag: "bloodOfDragons" },
+      { level: 1, uuid: "Compendium.pf1-next.class-abilities.Item.okjQ77jSa3ZCywD5", name: "Natural Armor Increase", tag: "naturalArmorIncreaseDd" },
+      { level: 2, uuid: "Compendium.pf1-next.class-abilities.Item.MnM4XxtBoVRlkLNw", name: "Ability Boost (DD)", tag: "abilityBoostDd" },
+      { level: 2, uuid: "Compendium.pf1-next.class-abilities.Item.TCZ54c5RIOXPCNaw", name: "Dragon Bite", tag: "dragonBiteDd" },
+      { level: 3, uuid: "Compendium.pf1-next.class-abilities.Item.3NoSpB82LTmE5aTu", name: "Breath Weapon (DD)", tag: "breathWeaponDd" },
+      { level: 5, uuid: "Compendium.pf1-next.class-abilities.Item.VlNI5yLtcwzciTYx", name: "Blindsense (DD)", tag: "blindsenseDd" },
+      { level: 7, uuid: "Compendium.pf1-next.class-abilities.Item.WAWmAfco2jBbkKr0", name: "Dragon Form (DD)", tag: "dragonFormDd" },
+    ]),
+    duelist: Object.freeze([
+      { level: 1, uuid: "Compendium.pf1-next.class-abilities.Item.pfDyCIrkgu01QUBl", name: "Precise Strike (DUE)", tag: "preciseStrikeDue" },
+      { level: 1, uuid: "Compendium.pf1-next.class-abilities.Item.slkhahdUVIOO2T69", name: "Canny Defense", tag: "cannyDefense" },
+      { level: 2, uuid: "Compendium.pf1-next.class-abilities.Item.aEHy8xQ3embz6YTc", name: "Improved Reaction", tag: "improvedReaction" },
+      { level: 2, uuid: "Compendium.pf1-next.class-abilities.Item.n76xySnThiCe1Bx3", name: "Parry (DUE)", tag: "parryDue" },
+      { level: 3, uuid: "Compendium.pf1-next.class-abilities.Item.bf0IpkTRQLLAUuoK", name: "Enhanced Mobility", tag: "enhancedMobility" },
+      { level: 5, uuid: "Compendium.pf1-next.class-abilities.Item.duNhQQIdQ32QiAWU", name: "Riposte (DUE)", tag: "riposteDue" },
+      { level: 7, uuid: "Compendium.pf1-next.class-abilities.Item.dMbujkLYK3vWC4pB", name: "Elaborate Defense", tag: "elaborateDefense" },
+    ]),
+    eldritch_knight: Object.freeze([
+      { level: 1, uuid: "Compendium.pf1-next.class-abilities.Item.3SZqCUNrp2HWHuhz", name: "Bonus Combat Feat (EK)", tag: "bonusCombatFeatEk" },
+      { level: 1, uuid: "Compendium.pf1-next.class-abilities.Item.DIjGGbp14Z9JVRRC", name: "Diverse Training", tag: "diverseTraining" },
+      { level: 10, uuid: "Compendium.pf1-next.class-abilities.Item.jt8On30RNz0Cd0Ci", name: "Spell Critical", tag: "spellCritical" },
+    ]),
+    hellknight: Object.freeze([
+      { level: 1, uuid: "Compendium.pf1-next.class-abilities.Item.6QYWxa2kGlRlRg5X", name: "Detect Chaos", tag: "detectChaosHk" },
+      { level: 1, uuid: "Compendium.pf1-next.class-abilities.Item.9Us43XsCkSCnUIM7", name: "Aura of Law", tag: "auraOfLawHk" },
+      { level: 1, uuid: "Compendium.pf1-next.class-abilities.Item.kxAi5fSWizpfE4vY", name: "Smite Chaos", tag: "smiteChaos" },
+      { level: 2, uuid: "Compendium.pf1-next.class-abilities.Item.4hETcedcf0hpm7oC", name: "Discern Lies (Iron Knight)", tag: "discernLiesHk" },
+      { level: 2, uuid: "Compendium.pf1-next.class-abilities.Item.pUO9Nn5TiAThJP5g", name: "Iron Knight Armor", tag: "ironKnightArmor" },
+      { level: 3, uuid: "Compendium.pf1-next.class-abilities.Item.PFv0rXXqybhqKYYo", name: "Force of Will (Iron Knight)", tag: "forceOfWillHk" },
+      { level: 3, uuid: "Compendium.pf1-next.class-abilities.Item.tV96T9shWgXEmYdi", name: "Order Disciplines", tag: "orderDisciplines" },
+      { level: 9, uuid: "Compendium.pf1-next.class-abilities.Item.emhVRywZKJhIDGib", name: "Infernal Armor", tag: "infernalArmor" },
+    ]),
+    horizon_walker: Object.freeze([
+      { level: 1, uuid: "Compendium.pf1-next.class-abilities.Item.l0fOhTxi2Rme5T7Z", name: "Favored Terrain (HW)", tag: "favoredTerrainHw" },
+      { level: 3, uuid: "Compendium.pf1-next.class-abilities.Item.usCjK4ug98hBUFHZ", name: "Terrain Mastery (HW)", tag: "terrainMasteryHw" },
+      { level: 3, uuid: "Compendium.pf1-next.class-abilities.Item.zxKQETM0tALg77LB", name: "Terrain Dominance", tag: "terrainDominance" },
+      { level: 10, uuid: "Compendium.pf1-next.class-abilities.Item.SvyznZk8H87KDa3L", name: "Master of All Lands", tag: "masterOfAllLands" },
+    ]),
+    mystic_theurge: Object.freeze([
+      { level: 1, uuid: "Compendium.pf1-next.class-abilities.Item.56KbC0l1vRlrtkem", name: "Combined Spells", tag: "combinedSpells" },
+      { level: 10, uuid: "Compendium.pf1-next.class-abilities.Item.TBEYCyLcTR5oJITs", name: "Spell Synthesis", tag: "spellSynthesis" },
+    ]),
+    shadowdancer: Object.freeze([
+      { level: 1, uuid: "Compendium.pf1-next.class-abilities.Item.vfHfbU8054xqvz4K", name: "Hide in Plain Sight (SD)", tag: "hideInPlainSightSd" },
+      { level: 2, uuid: "Compendium.pf1-next.class-abilities.Item.7WaQxnVaaoL4AGr8", name: "Uncanny Dodge", tag: "uncannyDodge" },
+      { level: 2, uuid: "Compendium.pf1-next.class-abilities.Item.KQYCRLEdD4bGA5ak", name: "Evasion", tag: "evasion" },
+      { level: 2, uuid: "Compendium.pf1-next.class-abilities.Item.p9koG7J03jg4WmyX", name: "Darkvision (SD)", tag: "darkvisionSd" },
+      { level: 3, uuid: "Compendium.pf1-next.class-abilities.Item.ajANy4UICi3LcRpM", name: "Summon Shadow", tag: "summonShadow" },
+      { level: 4, uuid: "Compendium.pf1-next.class-abilities.Item.hDrsGBv7qSuDf93e", name: "Shadow Jump", tag: "shadowJump" },
+      { level: 5, uuid: "Compendium.pf1-next.class-abilities.Item.ZfnHhhTFQVo0Lj4P", name: "Improved Uncanny Dodge", tag: "improvedUncannyDodge" },
+      { level: 7, uuid: "Compendium.pf1-next.class-abilities.Item.yPccV66H2s3uM0wA", name: "Slippery Mind", tag: "slipperyMind" },
+    ]),
+    stalwart_defender: Object.freeze([
+      { level: 1, uuid: "Compendium.pf1-next.class-abilities.Item.RS93O0xYUXMKsznd", name: "AC Bonus (SDEF)", tag: "acBonusSdef" },
+      { level: 1, uuid: "Compendium.pf1-next.class-abilities.Item.XUrjZ0gSC9gUxOIM", name: "Defensive Stance", tag: "defensiveStance" },
+      { level: 2, uuid: "Compendium.pf1-next.class-abilities.Item.f1DlE5AV9dIdSZCu", name: "Defensive Powers", tag: "defensivePowers" },
+      { level: 3, uuid: "Compendium.pf1-next.class-abilities.Item.7WaQxnVaaoL4AGr8", name: "Uncanny Dodge", tag: "uncannyDodge" },
+      { level: 5, uuid: "Compendium.pf1-next.class-abilities.Item.6p6aRXir6fLHxtau", name: "Damage Reduction (SDEF)", tag: "damageReductionSdef" },
+      { level: 7, uuid: "Compendium.pf1-next.class-abilities.Item.ZfnHhhTFQVo0Lj4P", name: "Improved Uncanny Dodge", tag: "improvedUncannyDodge" },
+      { level: 8, uuid: "Compendium.pf1-next.class-abilities.Item.dS7M0CmG9odBM5ZD", name: "Mobile Defense", tag: "mobileDefense" },
+    ]),
+  });
+
+/**
+ * Computes exact RAW Prestige Class spellcasting advancement levels per bound base class
+ * (including dual arcane+divine binding for Mystic Theurge and Prestigious Spellcaster recovery).
+ */
+export function computePrestigeSpellbookAdvancements(
+  builderState: CharacterBuilderState,
+): Readonly<Record<string, number>> {
+  const totals: Record<string, number> = {};
+  const prestigeLevels = builderState.prestigeClassLevels ?? {};
+  const targets = builderState.prestigeCastingTargets ?? {};
+  const favoredId = builderState.favoredPrestigeClassId
+    ? normalizePrestigeClassId(builderState.favoredPrestigeClassId)
+    : null;
+  const ownedFeatIds = new Set(
+    (builderState.selectedFeats ?? []).map((f) => normalizeFeatId(f.featId)),
+  );
+  const canRecoverDeadLevels =
+    ownedFeatIds.has("feat:favored_prestige_class")
+    && ownedFeatIds.has("feat:prestigious_spellcaster");
+  const psCount = canRecoverDeadLevels
+    ? Math.max(0, Math.floor(Number(builderState.prestigiousSpellcasterCount ?? 0)))
+    : 0;
+
+  for (const [rawId, rawLvl] of Object.entries(prestigeLevels)) {
+    const pId = normalizePrestigeClassId(rawId);
+    const takenLevel = Math.floor(Number(rawLvl));
+    if (!pId || !Number.isFinite(takenLevel) || takenLevel <= 0) continue;
+    const spec = PRESTIGE_CLASS_CATALOG[pId];
+    if (!spec || spec.castingMode === "none") continue;
+
+    const clampedLvl = Math.min(spec.maxLevels, takenLevel);
+    const baseAdv = spec.castingAdvancementLevels.filter((lv) => lv <= clampedLvl).length;
+    const deadTaken = spec.deadLevels.filter((lv) => lv <= clampedLvl).length;
+    const recovered = favoredId === pId ? Math.min(psCount, deadTaken) : 0;
+    const totalAdv = baseAdv + recovered;
+    if (totalAdv <= 0) continue;
+
+    const rawTarget = String(targets[pId] ?? targets[rawId] ?? "").trim();
+    const targetTags = rawTarget
+      .split(",")
+      .map((s) => normalizeClassTag(s))
+      .filter((s) => s.length > 0);
+    const uniqueTargets = [...new Set(targetTags)];
+    if (spec.castingMode === "dual_arcane_divine") {
+      for (const t of uniqueTargets.slice(0, 2)) {
+        totals[t] = (totals[t] ?? 0) + totalAdv;
+      }
+    } else if (uniqueTargets.length >= 1) {
+      const t = uniqueTargets[0]!;
+      totals[t] = (totals[t] ?? 0) + totalAdv;
+    }
+  }
+  return totals;
+}
+
 const BUILDER_COMMIT_QUEUES = new Map<string, Promise<unknown>>();
 
 function withBuilderCommitLock<T>(actorKey: string, task: () => Promise<T>): Promise<T> {
@@ -437,17 +629,7 @@ function normalizeNameKey(raw: string): string {
 }
 
 function canonicalClassTag(raw: string): string {
-  const spaced = String(raw ?? "")
-    .replace(/^class:/i, "")
-    .replaceAll(/([a-z0-9])([A-Z])/g, "$1_$2")
-    .trim();
-  const norm = normalizeClassTag(spaced);
-  const compact = norm.replaceAll(/[-_\s]+/g, "_");
-  if (compact === "monk_unchained" || compact === "unchained_monk") return "unchained-monk";
-  if (compact === "barbarian_unchained" || compact === "unchained_barbarian") return "unchained-barbarian";
-  if (compact === "rogue_unchained" || compact === "unchained_rogue") return "unchained-rogue";
-  if (compact === "summoner_unchained" || compact === "unchained_summoner") return "unchained-summoner";
-  return norm;
+  return normalizeClassTag(String(raw ?? ""));
 }
 
 function getPf1SkillPath(rawKey: string): string | null {
@@ -536,6 +718,7 @@ function buildDefaultBuildPlan(state: CharacterBuilderState, finalized: Finalize
     prestigeCastingTargets: sanitizeValue(state.prestigeCastingTargets ?? {}) as Record<string, string>,
     favoredPrestigeClassId: state.favoredPrestigeClassId ?? null,
     prestigiousSpellcasterCount: state.prestigiousSpellcasterCount ?? 0,
+    vigilanteSpecialization: state.vigilanteSpecialization ?? "stalker",
     startingClassTag: state.startingClassTag ?? state.primaryClassTag,
     favoredClassTag: state.favoredClassTag ?? null,
     favoredClassBonus: state.favoredClassBonus ?? "none",
@@ -562,6 +745,8 @@ function emptySummary(): BuilderCommitOutcome["summary"] {
     raceReplaced: 0,
     classesCreated: 0,
     classesUpdated: 0,
+    classAbilitiesCreated: 0,
+    spellbooksAdvanced: 0,
     featsCreated: 0,
     featsSkipped: 0,
     traitsCreated: 0,
@@ -752,6 +937,12 @@ function buildBasePf1NextFlags(req: BuilderItemResolutionRequest): Record<string
   if (req.kind === "class" && req.tag) {
     base.classTag = req.tag;
     if (req.isPrestige) base.isPrestige = true;
+  } else if (req.kind === "class-ability") {
+    if (req.prestigeClassTag) base.prestigeClassTag = req.prestigeClassTag;
+    if (req.level !== undefined) base.unlockedAtLevel = req.level;
+    if (req.rules && req.rules.length > 0) {
+      base.rules = sanitizeValue(req.rules);
+    }
   } else if (req.kind === "feat" && req.featSpec) {
     base.pickId = req.featSpec.pickId;
     if (req.choiceValue) base.choiceValue = req.choiceValue;
@@ -848,6 +1039,19 @@ function buildDefaultItemPayload(req: BuilderItemResolutionRequest): Record<stri
     };
   }
 
+  if (req.kind === "class-ability") {
+    return {
+      name: req.name,
+      type: "feat",
+      system: {
+        subType: "classFeat",
+        tag: req.tag ?? req.id,
+        ...(req.prestigeClassName ? { associations: { classes: [req.prestigeClassName] } } : {}),
+      },
+      flags: { "pf1-next": pf1NextFlags },
+    };
+  }
+
   if (req.kind === "feat") {
     return {
       name: req.featSpec?.adjustedName ?? req.name,
@@ -916,7 +1120,10 @@ function finalizeItemPayload(
 
   // Preserve essential live values (level on class, profile/school/prep on spell, adjusted name on feat, racial mods on race)
   if (!sanitized.type) {
-    sanitized.type = req.kind === "racial-trait" || req.kind === "trait" ? "feat" : req.kind;
+    sanitized.type =
+      req.kind === "racial-trait" || req.kind === "trait" || req.kind === "class-ability"
+        ? "feat"
+        : req.kind;
   }
   if (!sanitized.name) sanitized.name = req.featSpec?.adjustedName ?? req.name;
   const sys = isPlainObject(sanitized.system) ? { ...sanitized.system } : {};
@@ -927,6 +1134,10 @@ function finalizeItemPayload(
     if (req.isPrestige || req.prestigeDef) {
       sys.subType = "prestige";
     }
+    if (!sys.tag && req.tag) sys.tag = req.tag;
+  } else if (req.kind === "class-ability") {
+    sanitized.type = "feat";
+    if (!sys.subType) sys.subType = "classFeat";
     if (!sys.tag && req.tag) sys.tag = req.tag;
   } else if (req.kind === "spell") {
     const sb = req.spellbook ?? "primary";
@@ -1024,9 +1235,10 @@ async function resolvePayloadForRequest(
 
   // Tier 1 -> Tier 2 -> Tier 3 resolution (supports pf-content fallback with validated system.rules)
   try {
+    const resolverKind = req.kind === "class-ability" ? "feat" : req.kind;
     const resolved = await resolveBuilderContentItem(
       {
-        kind: req.kind,
+        kind: resolverKind,
         id: req.id,
         ...(req.tag ? { slug: req.tag } : {}),
         name: req.name,
@@ -1040,8 +1252,8 @@ async function resolvePayloadForRequest(
       },
       index ? { compiledIndex: index } : {},
     );
-    if (resolved.syntheticFallback && (req.kind === "class" || req.kind === "race")) {
-      // Preserve exact classDef/raceDef HD/BAB/saves/skillsPerLevel/size on Tier-3 fallback
+    if (resolved.syntheticFallback && (req.kind === "class" || req.kind === "race" || req.kind === "class-ability")) {
+      // Preserve exact classDef/raceDef/class-ability schema on Tier-3 fallback
       return buildDefaultItemPayload(req);
     }
     return finalizeItemPayload(resolved.itemData as Record<string, unknown>, req);
@@ -1107,6 +1319,8 @@ export function planBuilderActorCommit(
   let raceReplaced = 0;
   let classesCreated = 0;
   let classesUpdated = 0;
+  let classAbilitiesCreated = 0;
+  let spellbooksAdvanced = 0;
   let featsCreated = 0;
   let featsSkipped = 0;
   let traitsCreated = 0;
@@ -1219,11 +1433,13 @@ export function planBuilderActorCommit(
         }
       }
     } else {
+      const packUuid = WAVE_A_CLASS_PACK_UUIDS[normTag];
       itemsToCreateRequests.push({
         kind: "class",
         id: normTag,
         name: className,
         tag: normTag,
+        ...(packUuid ? { uuid: packUuid } : {}),
         level: targetLevel,
         rulesetVariant,
         ...(classDef ? { classDef } : {}),
@@ -1238,7 +1454,9 @@ export function planBuilderActorCommit(
     }
   }
 
-  // 3b. Prestige Classes (`subType: "prestige"`)
+  // 3b. Prestige Classes (`subType: "prestige"`) + Wave A `packs/class-abilities/*.yaml` features
+  const matchedPrestigeAbilityIds = new Set<string>();
+  const seenPrestigeAbilityKeys = new Set<string>();
   const rawPrestigeEntries = Object.entries(builderState.prestigeClassLevels ?? {});
   for (const [rawPrestigeId, rawLvl] of rawPrestigeEntries) {
     if (!isSafeKey(rawPrestigeId)) continue;
@@ -1278,11 +1496,13 @@ export function planBuilderActorCommit(
         }
       }
     } else {
+      const prestigePackUuid = WAVE_A_CLASS_PACK_UUIDS[pId];
       itemsToCreateRequests.push({
         kind: "class",
         id: pId,
         name: prestigeDef.name,
         tag: pId,
+        ...(prestigePackUuid ? { uuid: prestigePackUuid } : {}),
         level: targetLevel,
         rulesetVariant,
         prestigeDef,
@@ -1294,6 +1514,169 @@ export function planBuilderActorCommit(
         name: prestigeDef.name,
         type: "class",
         system: { tag: pId, subType: "prestige", level: targetLevel },
+      });
+    }
+
+    // Resolve & materialize unlocked Wave A `packs/class-abilities/*.yaml` features for this Prestige Class
+    const packAbilities = PRESTIGE_CLASS_ABILITIES_MANIFEST[pId] ?? [];
+    for (const ability of packAbilities) {
+      if (ability.level > targetLevel) continue;
+      const compiledAbilityId = `class_ability:${pId}:${ability.tag}`;
+      const existingAbility = existingItems.find((item) => {
+        if (item.type !== "feat") return false;
+        const fl = extractItemPf1NextFlags(item);
+        if (typeof fl.sourceUuid === "string" && fl.sourceUuid === ability.uuid) return true;
+        if (typeof fl.compiledId === "string" && fl.compiledId === compiledAbilityId) return true;
+        const itemTag = typeof item.system?.tag === "string" ? item.system.tag.trim().toLowerCase() : "";
+        if (itemTag && itemTag === ability.tag.toLowerCase()) return true;
+        return normalizeNameKey(item.name) === normalizeNameKey(ability.name);
+      });
+      if (existingAbility) {
+        matchedPrestigeAbilityIds.add(existingAbility.id);
+        continue;
+      }
+      if (seenPrestigeAbilityKeys.has(ability.uuid)) continue;
+      seenPrestigeAbilityKeys.add(ability.uuid);
+      itemsToCreateRequests.push({
+        kind: "class-ability",
+        id: compiledAbilityId,
+        name: ability.name,
+        tag: ability.tag,
+        uuid: ability.uuid,
+        level: ability.level,
+        rulesetVariant,
+        prestigeClassTag: pId,
+        prestigeClassName: prestigeDef.name,
+      });
+      classAbilitiesCreated += 1;
+    }
+  }
+
+  // 3c. Prestige Class Spellcasting Advancement onto bound base class spellbook(s)
+  // (`system.classOffset` + `system.cl.formula`, supporting dual advancement for Mystic Theurge)
+  const prestigeSpellbookAdvancements = computePrestigeSpellbookAdvancements(builderState);
+  const spellbookUpdates: Record<string, unknown> = {};
+  const spellbookPriorStates: BuilderActorFieldPriorState[] = [];
+  const embeddedSpellcastingItems = existingItems.filter((i) => i.type === "spellcasting");
+  const matchedSpellcastingItemIds = new Set<string>();
+  const legacySpellbooksObj = isPlainObject(actor.system?.attributes?.spells?.spellbooks)
+    ? (actor.system!.attributes!.spells!.spellbooks as Record<string, Record<string, unknown> | undefined>)
+    : {};
+  const claimedLegacyBookKeys = new Set<string>();
+  const legacyBookSlotOrder = ["primary", "secondary", "tertiary", "spelllike"];
+
+  const recordLegacyFieldUpdate = (dotPath: string, nextValue: unknown): void => {
+    const curVal = getNestedValue(actor, dotPath);
+    const hadPrevious = curVal !== undefined;
+    if (hadPrevious && curVal === nextValue) return;
+    spellbookUpdates[dotPath] = nextValue;
+    spellbookPriorStates.push({
+      path: dotPath,
+      hadPrevious,
+      value: hadPrevious ? cloneRecord({ v: curVal }).v : undefined,
+    });
+  };
+
+  for (const [targetClassTag, advLevels] of Object.entries(prestigeSpellbookAdvancements)) {
+    if (!Number.isFinite(advLevels) || advLevels <= 0) continue;
+    const formulaStr = String(advLevels);
+
+    // Prefer live Foundry v14 embedded `type: "spellcasting"` profile items
+    const matchedProfile = embeddedSpellcastingItems.find((sc) => {
+      if (matchedSpellcastingItemIds.has(sc.id)) return false;
+      const scSys = (sc.system ?? {}) as Record<string, unknown>;
+      const scClass = typeof scSys.class === "string" ? normalizeClassTag(scSys.class) : "";
+      const scIdent = typeof scSys.identifier === "string" ? normalizeClassTag(scSys.identifier) : "";
+      const scName = normalizeClassTag(sc.name);
+      return scClass === targetClassTag || scIdent === targetClassTag || scName === targetClassTag;
+    });
+
+    if (matchedProfile) {
+      matchedSpellcastingItemIds.add(matchedProfile.id);
+      const scSys = (matchedProfile.system ?? {}) as Record<string, unknown>;
+      const scCl = isPlainObject(scSys.cl) ? (scSys.cl as Record<string, unknown>) : {};
+      const prevClassOffset = scSys.classOffset;
+      const prevClFormula = scCl.formula;
+      const prevFlagOffset = extractItemPf1NextFlags(matchedProfile).prestigeClassOffset;
+      if (String(prevClassOffset ?? "") !== formulaStr || String(prevClFormula ?? "") !== formulaStr || prevFlagOffset !== advLevels) {
+        itemUpdates.push({
+          _id: matchedProfile.id,
+          "system.classOffset": formulaStr,
+          "system.cl.formula": formulaStr,
+          "flags.pf1-next.prestigeClassOffset": advLevels,
+        });
+        updatedItemPriorStates.push({
+          id: matchedProfile.id,
+          itemType: "spellcasting",
+          patch: {
+            ...(prevClassOffset !== undefined ? { "system.classOffset": prevClassOffset } : { "system.-=classOffset": null }),
+            ...(prevClFormula !== undefined ? { "system.cl.formula": prevClFormula } : { "system.cl.-=formula": null }),
+            ...(prevFlagOffset !== undefined
+              ? { "flags.pf1-next.prestigeClassOffset": prevFlagOffset }
+              : { "flags.pf1-next.-=prestigeClassOffset": null }),
+          },
+        });
+      }
+      spellbooksAdvanced += 1;
+      continue;
+    }
+
+    // Fallback: legacy/normalized `actor.system.attributes.spells.spellbooks.<bookKey>`
+    let targetBookKey: string | null = null;
+    for (const [bk, rawBook] of Object.entries(legacySpellbooksObj)) {
+      if (!isSafeKey(bk) || claimedLegacyBookKeys.has(bk) || !isPlainObject(rawBook)) continue;
+      const bookClass = typeof rawBook.class === "string" ? normalizeClassTag(rawBook.class) : "";
+      if (bookClass === targetClassTag) {
+        targetBookKey = bk;
+        break;
+      }
+    }
+    if (!targetBookKey) {
+      for (const candidateKey of legacyBookSlotOrder) {
+        if (claimedLegacyBookKeys.has(candidateKey)) continue;
+        const candidateBook = legacySpellbooksObj[candidateKey];
+        const candidateClass = isPlainObject(candidateBook) && typeof candidateBook.class === "string"
+          ? normalizeClassTag(candidateBook.class)
+          : "";
+        if (!candidateClass || candidateClass === targetClassTag) {
+          targetBookKey = candidateKey;
+          break;
+        }
+      }
+    }
+    if (!targetBookKey) targetBookKey = "primary";
+    claimedLegacyBookKeys.add(targetBookKey);
+
+    const basePath = `system.attributes.spells.spellbooks.${targetBookKey}`;
+    recordLegacyFieldUpdate(`${basePath}.inUse`, true);
+    recordLegacyFieldUpdate(`${basePath}.class`, targetClassTag);
+    recordLegacyFieldUpdate(`${basePath}.classOffset`, formulaStr);
+    recordLegacyFieldUpdate(`${basePath}.cl.formula`, formulaStr);
+    recordLegacyFieldUpdate(`flags.pf1-next.prestigeSpellbookOffsets.${targetBookKey}`, advLevels);
+    spellbooksAdvanced += 1;
+  }
+
+  // Clear previously committed prestige offsets on embedded spellcasting profiles if PrC was removed
+  for (const sc of embeddedSpellcastingItems) {
+    if (matchedSpellcastingItemIds.has(sc.id)) continue;
+    const prevFlagOffset = extractItemPf1NextFlags(sc).prestigeClassOffset;
+    if (typeof prevFlagOffset === "number" && prevFlagOffset > 0) {
+      const scSys = (sc.system ?? {}) as Record<string, unknown>;
+      const scCl = isPlainObject(scSys.cl) ? (scSys.cl as Record<string, unknown>) : {};
+      itemUpdates.push({
+        _id: sc.id,
+        "system.classOffset": "",
+        "system.cl.formula": "",
+        "flags.pf1-next.prestigeClassOffset": 0,
+      });
+      updatedItemPriorStates.push({
+        id: sc.id,
+        itemType: "spellcasting",
+        patch: {
+          "system.classOffset": scSys.classOffset ?? "",
+          "system.cl.formula": scCl.formula ?? "",
+          "flags.pf1-next.prestigeClassOffset": prevFlagOffset,
+        },
       });
     }
   }
@@ -1478,12 +1861,16 @@ export function planBuilderActorCommit(
     traitsCreated += 1;
   }
 
-  // Delete builder-managed feats/ARTs/traits that were removed on re-commit (never touch manual/archetype items!)
+  // Delete builder-managed feats/ARTs/traits/prestige abilities that were removed on re-commit (never touch manual/archetype items!)
   for (const item of existingItems) {
     if (item.type !== "feat") continue;
     const fl = extractItemPf1NextFlags(item);
     if (fl.builderManaged !== true) continue;
     if (fl.archetypeManaged === true) continue;
+    if (typeof fl.prestigeClassTag === "string" && fl.prestigeClassTag.length > 0) {
+      if (!matchedPrestigeAbilityIds.has(item.id)) itemIdsToDelete.push(item.id);
+      continue;
+    }
     const isTraitItem = fl.traitKind === "alternate_racial_trait" || fl.traitKind === "character_trait";
     if (isTraitItem) {
       if (!matchedTraitItemIds.has(item.id)) itemIdsToDelete.push(item.id);
@@ -1652,6 +2039,9 @@ export function planBuilderActorCommit(
     baseAbilities,
     skillUpdates,
     skillPriorStates,
+    prestigeSpellbookAdvancements,
+    spellbookUpdates,
+    spellbookPriorStates,
     mergedChoices,
     hasChoiceUpdates,
     primarySpellbook,
@@ -1666,6 +2056,8 @@ export function planBuilderActorCommit(
       raceReplaced,
       classesCreated,
       classesUpdated,
+      classAbilitiesCreated,
+      spellbooksAdvanced,
       featsCreated,
       featsSkipped,
       traitsCreated,
@@ -1727,6 +2119,18 @@ function buildActorRestorePatch(
       if (lastDot > 0) {
         const parent = sk.path.slice(0, lastDot);
         const leaf = sk.path.slice(lastDot + 1);
+        patch[`${parent}.-=${leaf}`] = null;
+      }
+    }
+  }
+  for (const sb of backup.previousSpellbookFields ?? []) {
+    if (sb.hadPrevious && sb.value !== undefined) {
+      patch[sb.path] = cloneRecord({ v: sb.value }).v;
+    } else {
+      const lastDot = sb.path.lastIndexOf(".");
+      if (lastDot > 0) {
+        const parent = sb.path.slice(0, lastDot);
+        const leaf = sb.path.slice(lastDot + 1);
         patch[`${parent}.-=${leaf}`] = null;
       }
     }
@@ -1933,6 +2337,7 @@ export async function applyBuilderCommitToLiveActor(
       previousAlignment: String(sys.details?.alignment ?? "tn").toLowerCase(),
       previousBaseAbilities,
       previousSkillRanks: plan.skillPriorStates,
+      previousSpellbookFields: plan.spellbookPriorStates,
       hadPreviousChoices: prevChoicesInfo.hadPrevious,
       previousChoices: prevChoicesInfo.hadPrevious ? { ...prevChoicesInfo.choices } : null,
       hadPreviousBuildPlan: isPlainObject(rawPrevPlan),
@@ -2007,6 +2412,10 @@ export async function applyBuilderCommitToLiveActor(
           // Per-skill flattened rank updates (preserves subskills/custom skills)
           for (const [skillPath, rank] of Object.entries(plan.skillUpdates)) {
             updateData[skillPath] = rank;
+          }
+          // Prestige Class spellcasting advancement onto bound spellbook(s)
+          for (const [sbPath, sbVal] of Object.entries(plan.spellbookUpdates)) {
+            updateData[sbPath] = sbVal;
           }
           // ChoiceSets persisted strictly under flags["pf1-next"].choices (NEVER flags.pf1.choices!)
           if (plan.hasChoiceUpdates) {
