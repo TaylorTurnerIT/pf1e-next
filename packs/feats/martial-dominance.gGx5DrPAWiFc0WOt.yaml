@@ -18,7 +18,7 @@ system:
   changes:
     r62xJKCs:
       _id: r62xJKCs
-      formula: max(@attributes.bab.total - @skill.intimidate.rank, 0)
+      formula: max(@attributes.bab.total - @skills.int.rank, 0)
       target: skill.intimidate
       type: untyped
   contextNotes:

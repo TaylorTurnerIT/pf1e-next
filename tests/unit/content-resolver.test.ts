@@ -195,7 +195,7 @@ describe("content-resolver 3-tier pipeline", () => {
       docs: [
         {
           _id: "HL6FH76UoieVqP1H",
-          name: "A Sure Thing (Silver Crusade)",
+          name: "A Sure Thing (Silver Order)",
           type: "feat",
           system: {
             subType: "trait",
@@ -209,7 +209,7 @@ describe("content-resolver 3-tier pipeline", () => {
     const resolvedTier2 = await resolveBuilderContentItem(
       {
         kind: "trait",
-        name: "A Sure Thing (Silver Crusade)",
+        name: "A Sure Thing (Silver Order)",
       },
       {
         compiledIndex: fullIndex,
@@ -231,7 +231,7 @@ describe("content-resolver 3-tier pipeline", () => {
     const strictResult = await resolveBuilderContentItem(
       {
         kind: "trait",
-        name: "A Sure Thing (Silver Crusade)",
+        name: "A Sure Thing (Silver Order)",
       },
       {
         compiledIndex: fullIndex,
@@ -672,7 +672,7 @@ describe("planActorItemMaterialization deduplication", () => {
 });
 
 describe("auditCompendiumAvailability diagnostics", () => {
-  it("reports all 10,248 missing pf-content bindings when runtime packs are empty", () => {
+  it("reports all missing pf-content bindings when runtime packs are empty", () => {
     const audit = auditCompendiumAvailability([], fullIndex);
 
     expect(audit.pfContentActive).toBe(false);
@@ -680,9 +680,9 @@ describe("auditCompendiumAvailability diagnostics", () => {
     expect(audit.nativeCount).toBe(0);
     expect(audit.companionCount).toBe(0);
     expect(audit.syntheticCount).toBe(audit.totalBindings);
-    expect(audit.missingPfContentBindings).toBe(10248);
+    expect(audit.missingPfContentBindings).toBe(10060);
     expect(audit.original_book_verified).toBe(false);
-    expect(audit.summary).toContain("10248 missing pf-content bindings");
+    expect(audit.summary).toContain("10060 missing pf-content bindings");
   });
 
   it("classifies native packs accurately without cross-category name leakage", () => {

@@ -9,6 +9,7 @@ import * as yaml from "js-yaml";
 import * as fvtt from "@foundryvtt/foundryvtt-cli";
 import { execFile } from "node:child_process";
 
+import { rewriteCanonicalUuidsInValue } from "./uuid-rewriter.mjs";
 import * as utils from "./utils.mjs";
 import { getDefaultData, KEEP, DELETE } from "./pack-default-data.mjs";
 import { ViteLoggerPF } from "./vite-logger.mjs";
@@ -924,24 +925,29 @@ async function compilePacks(packs = null, { live = false, verbose = false } = {}
 
   const dirEntries = await fsp.readdir(DEST);
 
-  // Test for running foundry if already built before
-  if (dirEntries.length) {
-    const testPath = path.join("dist", "packs", dirEntries[0]);
-    if (isWriteLocked(testPath)) return;
-  }
-
-  await Promise.all(dirEntries.map(async (f) => fsp.rm(resolvePublic(f), { recursive: true })));
-
+  const manifestPackNames = new Set((manifest.packs ?? []).map((p) => p.name));
   const sourceDirEntries = await fsp.readdir(resolveSource(), { withFileTypes: true });
-  const dirs = sourceDirEntries.filter((f) => f.isDirectory());
+  const dirs = sourceDirEntries.filter((f) => f.isDirectory() && manifestPackNames.has(f.name));
   const knownPacks = dirs.map((d) => d.name);
 
-  if (packs?.length) {
+  const isSubsetCompile = Boolean(packs?.length);
+  if (isSubsetCompile) {
     packs = packs.filter((p) => knownPacks.includes(p));
   }
   else {
     packs = knownPacks;
   }
+
+  // Test for running foundry if already built before (check only packs being touched)
+  const existingToRemove = isSubsetCompile
+    ? dirEntries.filter((f) => packs.includes(f))
+    : dirEntries;
+  if (existingToRemove.length) {
+    const testPath = path.join("dist", "packs", existingToRemove[0]);
+    if (isWriteLocked(testPath)) return;
+  }
+
+  await Promise.all(existingToRemove.map(async (f) => fsp.rm(resolvePublic(f), { recursive: true })));
 
   const tasks = new Listr(
     packs.map((pack) => {
@@ -955,26 +961,9 @@ async function compilePacks(packs = null, { live = false, verbose = false } = {}
           else
             task.title = `Compiling ${pc.dim(dn + "/")}${pc.cyan(pack)}...`;
 
-          const rewriteSystemIds = (value) => {
-            if (typeof value === "string") {
-              if (!value.includes("pf1")) return value;
-              return value
-                .replaceAll("systems/pf1/", `systems/${manifest.id}/`)
-                .replaceAll("Compendium.pf1.", `Compendium.${manifest.id}.`);
-            }
-            if (Array.isArray(value)) {
-              for (let i = 0; i < value.length; i++) value[i] = rewriteSystemIds(value[i]);
-              return value;
-            }
-            if (value && typeof value === "object") {
-              for (const key of Object.keys(value)) value[key] = rewriteSystemIds(value[key]);
-            }
-            return value;
-          };
-
           const processFile = (entry, context) => {
             entries += 1;
-            rewriteSystemIds(entry);
+            rewriteCanonicalUuidsInValue(entry, manifest.id);
             if (verbose) {
               task.title = `Compiling ${pc.dim(dn + "/")}${pc.cyan(pack)} ` + pc.dim(`(${pc.greenBright(entries)} entries): ${pc.cyan(entry.name)}`);
             }

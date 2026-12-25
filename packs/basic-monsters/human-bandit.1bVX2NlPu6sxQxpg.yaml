@@ -81,10 +81,10 @@ items:
         land: 30
       tags:
         - Core
-        - Western (Arcadia)
-        - Eastern (Casmaron)
-        - Northern (Crown of the World)
-        - Southern (Garund)
+        - Western (Western Continent)
+        - Eastern (Central Continent)
+        - Northern (Polar Wastes)
+        - Southern (Southern Continent)
     type: race
   - _id: FqNrXqpzNsMghiqZ
     _key: '!actors.items!1bVX2NlPu6sxQxpg.FqNrXqpzNsMghiqZ'

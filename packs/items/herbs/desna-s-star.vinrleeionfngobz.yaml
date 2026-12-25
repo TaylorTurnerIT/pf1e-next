@@ -5,7 +5,7 @@ _stats:
   createdTime: 1789625310570
 folder: SDLHhoyZMe2nnMQ3
 img: icons/commodities/flowers/lily-grey-orange.webp
-name: Desna's Star
+name: Starfarer's Star
 system:
   actions:
     JWQHir0zu0izrNbA:
@@ -19,12 +19,12 @@ system:
   description:
     unidentified: >-
       <p><strong>Gather</strong> DC 13</p><p><strong>Terrain</strong> temperate
-      or warm deserts</p><p>Clerics of Desna claim that the Great Dreamer
+      or warm deserts</p><p>Clerics of Starfarer claim that the Great Dreamer
       planted the first seed of this flower with her own hand. When the orange
-      petals are cured and left to steep in hot water, the leaves of Desna’s
+      petals are cured and left to steep in hot water, the leaves of Starfarer’s
       star make a mild, aromatic tea that facilitates restful sleep. When taken
       before sleeping, this tea grants the drinker the benefits of a full 8
-      hours of uninterrupted sleep in only 6 hours. One dose of Desna’s star
+      hours of uninterrupted sleep in only 6 hours. One dose of Starfarer’s star
       makes enough tea to serve six.</p>
   equipped: false
   hp:

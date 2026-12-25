@@ -7,7 +7,7 @@ displayRoll: true
 folder: lpuUPoMDi287hucH
 formula: 1d10
 img: icons/consumables/potions/bottle-metal-yellow-gray.webp
-name: Numerian Fluids Exceptional Side Effect
+name: Starmetal-Waste Fluids Exceptional Side Effect
 replacement: true
 results:
   - _id: SOAk5xkKlAbov6Wc
@@ -104,9 +104,9 @@ results:
       coreVersion: '13.346'
     description: >-
       Fluid Generation: The drinker’s body naturally creates its own
-      approximation of Numerian fluids, which he can, as a standard action once
+      approximation of Starmetal-Waste fluids, which he can, as a standard action once
       a day, redirect into his system to gain the effects of drinking 1 dose of
-      Numerian fluids. Treat the addiction, effects, and side effects of this
+      Starmetal-Waste fluids. Treat the addiction, effects, and side effects of this
       dose as normal, save that it cannot provide an additional exceptional
       effect (reroll results of 100).
     img: icons/svg/d20-black.svg

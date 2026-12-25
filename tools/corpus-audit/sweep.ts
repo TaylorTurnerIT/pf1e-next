@@ -472,6 +472,8 @@ function isNumericRollDataPath(atPath: string): "ok" | "non-numeric" | "unresolv
   if (/^(attributes\.speed|movement)\.(land|fly|swim|climb|burrow)\.(base|total)$/.test(atPath)) return "ok";
   if (/^abilities\.(str|dex|con|int|wis|cha)\.(mod|total)$/.test(atPath)) return "ok";
   if (/^classes\.[a-zA-Z0-9_-]+\.level$/.test(atPath)) return "ok";
+  if (/^skills\.[a-zA-Z0-9_]+(?:\.subSkills\.[a-zA-Z0-9_]+)?\.rank$/.test(atPath)) return "ok";
+  if (atPath === "armor.type") return "ok";
   return "unresolved";
 }
 
@@ -931,6 +933,66 @@ function buildCanonicalSnapshot(state: PreparedActorState): string {
       suppressedRollOptions: d.diagnostics.suppressedRollOptions.length,
       blockedAbilityCycleCount: d.diagnostics.blockedAbilityCycleCount,
     },
+  });
+}
+
+function buildMechanicalSnapshot(prepared: PreparedActorState): string {
+  const s1 = prepared.stage1;
+  const s2 = prepared.stage2;
+  const s3 = prepared.stage3;
+  const d = prepared.stage4.derived;
+  const sortedTotals = [...s3.totals.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  const sortedReps = [...s3.statReplacements.entries()]
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([k, v]) => [k, v.effectiveAbility, v.effectiveMod, v.sourceTag]);
+  const ledgerEntries = s3.ledger.entries.map((e) => [e.target, e.value, e.bonusType, e.sourceTag]);
+
+  const serializedDefenses = {
+    dr: d.defenses.dr,
+    energyResistance: [...d.defenses.energyResistance.entries()].sort((a, b) => a[0].localeCompare(b[0])),
+    energyResistancePools: d.defenses.energyResistancePools ?? [],
+    hardness: d.defenses.hardness,
+    damageImmunities: [...d.defenses.damageImmunities].sort(),
+    conditionImmunities: [...d.defenses.conditionImmunities].sort(),
+    vulnerabilities: [...d.defenses.vulnerabilities].sort(),
+    immunePrecision: d.defenses.immunePrecision ?? false,
+    immuneCritical: d.defenses.immuneCritical ?? false,
+    incorporeal: d.defenses.incorporeal ?? false,
+    isObject: d.defenses.isObject ?? false,
+    saveFeatures: d.defenses.saveFeatures ?? null,
+  };
+
+  return JSON.stringify({
+    size: s2.size,
+    abilityTotals: s2.abilityTotals,
+    abilityMods: s2.abilityMods,
+    ac: d.ac,
+    cmd: d.cmd,
+    cmb: d.cmb,
+    saves: d.saves,
+    init: d.init,
+    reach: d.reach,
+    attack: d.attack,
+    damage: d.damage,
+    hp: d.hp,
+    sr: d.sr,
+    bonusFeats: d.bonusFeats,
+    bonusSkillRanks: d.bonusSkillRanks,
+    spellcasting: d.spellcasting,
+    speed: d.speed,
+    senses: d.senses,
+    abilityChecks: d.abilityChecks,
+    totals: sortedTotals,
+    ledgerEntries,
+    statReplacements: sortedReps,
+    defenses: serializedDefenses,
+    auras: d.auras.map((a) => [a.slug, a.radiusFt, a.affects, a.suppressesMagic]),
+    damageDice: d.damageDice,
+    criticalSpec: d.criticalSpec,
+    metamagic: d.metamagic,
+    grantedItems: d.grantedItems.map((g) => [g.uuid, g.skippedReason]),
+    activeClassFeatures: s1.activeClassFeatures.map((f) => [f.featureTag, f.minLevel, f.activeLevels, f.addedByArchetype ?? null]),
+    suppressedAntimagicCount: s1.suppressedAntimagicCount,
   });
 }
 
@@ -1491,7 +1553,8 @@ export async function runCorpusMetamorphicSweep(
   let otherRuleSelectorsChecked = 0;
   let otherDeadSelectors = 0;
   const entryActivationCounts: Record<string, number> = {
-    PRODUCED_EFFECT: 0,
+    PRODUCED_MECHANICAL_DELTA: 0,
+    METADATA_ROLL_OPTION_ONLY: 0,
     SILENT_NOOP_WHEN_ACTIVE: 0,
     EXPECTED_CONTEXTUAL_GATED: 0,
     NON_PIPELINE_METADATA_RULE: 0,
@@ -1889,11 +1952,18 @@ export async function runCorpusMetamorphicSweep(
       }
 
       // Law 2: Silent No-Op vs Expected Contextual Gated vs Active Effect
+      // Separate genuine mechanical deltas from metadata-only RollOption stubs (#56.W14.5)
       if (onlySpellEffectLinks) {
         // SpellEffectLinks are Stage-5 roll-time descriptors
         entryActivationCounts.NON_PIPELINE_METADATA_RULE! += 1;
       } else if (baseSnap !== mountedSnap) {
-        entryActivationCounts.PRODUCED_EFFECT! += 1;
+        const baseMech = buildMechanicalSnapshot(basePrepared);
+        const mountedMech = buildMechanicalSnapshot(mountedPrepared);
+        if (baseMech !== mountedMech) {
+          entryActivationCounts.PRODUCED_MECHANICAL_DELTA! += 1;
+        } else {
+          entryActivationCounts.METADATA_ROLL_OPTION_ONLY! += 1;
+        }
       } else {
         // Also check RollOption OFF vs ON just in case toggling on was empty
         const offMounted = pipeline.prepare(
@@ -1943,8 +2013,10 @@ export async function runCorpusMetamorphicSweep(
           (r) => r.rulesetScope !== undefined && r.rulesetScope !== "always" && r.rulesetScope !== variant,
         );
 
-        if (buildCanonicalSnapshot(offMounted) !== buildCanonicalSnapshot(offBase) || hasStage5Active) {
-          entryActivationCounts.PRODUCED_EFFECT! += 1;
+        if (buildMechanicalSnapshot(offMounted) !== buildMechanicalSnapshot(offBase) || hasStage5Active) {
+          entryActivationCounts.PRODUCED_MECHANICAL_DELTA! += 1;
+        } else if (buildCanonicalSnapshot(offMounted) !== buildCanonicalSnapshot(offBase)) {
+          entryActivationCounts.METADATA_ROLL_OPTION_ONLY! += 1;
         } else if (
           hasOnlyActionTriggers
           || hasOnlyNonTriggerContextual

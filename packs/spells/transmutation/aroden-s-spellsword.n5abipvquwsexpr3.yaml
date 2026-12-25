@@ -5,7 +5,7 @@ _stats:
   createdTime: 1789624817154
 folder: EmIafjKl7hvbinLh
 img: icons/magic/defensive/armor-stone-skin.webp
-name: Aroden's Spellsword
+name: Fallen Patron's Spellsword
 system:
   actions:
     v5ogdwhl4w81loyl:
@@ -53,7 +53,7 @@ system:
       rod or staff is ejected from the weapon. If you have a free hand, you can
       catch the rod or staff as a free action; otherwise, it drops to the
       ground.  If the merged weapon is broken or destroyed during the duration
-      of Aroden's spellsword, the merged rod or staff is similarly broken or
+      of Fallen Patron's spellsword, the merged rod or staff is similarly broken or
       destroyed.</p>
   learnedAt:
     class:

@@ -34,6 +34,13 @@ from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from pf1_next_hygiene import (  # noqa: E402
+    rewrite_canonical_uuids,
+    sanitize_ogl_pi_tree,
+)
 
 DEFAULT_CLASS_ABILITIES_DIR = REPO_ROOT / "packs" / "class-abilities"
 DEFAULT_FEATS_DIR = REPO_ROOT / "packs" / "feats"
@@ -852,7 +859,31 @@ STAT_REPLACEMENT_CHANGE_TARGETS: Dict[str, str] = {
 }
 
 
-def try_lift_stat_replacement_change(
+SKILLS_BY_GOVERNING_ABILITY: Dict[str, Tuple[str, ...]] = {
+    "str": ("skill:climb", "skill:swim"),
+    "dex": ("skill:acrobatics", "skill:disableDevice", "skill:escapeArtist", "skill:fly", "skill:ride", "skill:sleightOfHand", "skill:stealth"),
+    "int": (
+        "skill:appraise",
+        "skill:craft",
+        "skill:knowledge.arcana",
+        "skill:knowledge.dungeoneering",
+        "skill:knowledge.engineering",
+        "skill:knowledge.geography",
+        "skill:knowledge.history",
+        "skill:knowledge.local",
+        "skill:knowledge.nature",
+        "skill:knowledge.nobility",
+        "skill:knowledge.planes",
+        "skill:knowledge.religion",
+        "skill:linguistics",
+        "skill:spellcraft",
+    ),
+    "wis": ("skill:heal", "skill:perception", "skill:profession", "skill:senseMotive", "skill:survival"),
+    "cha": ("skill:bluff", "skill:diplomacy", "skill:disguise", "skill:handleAnimal", "skill:intimidate", "skill:perform", "skill:useMagicDevice"),
+}
+
+
+def try_lift_stat_replacement_changes(
     ability_id: str,
     name: str,
     slug: str,
@@ -860,38 +891,60 @@ def try_lift_stat_replacement_change(
     raw_formula: str,
     citation: Dict[str, Any],
     rule_idx: int,
-) -> Optional[Dict[str, Any]]:
-    """Generalized lifting: `@abilities.<with>.mod - @abilities.<rep>.mod` -> StatReplacement."""
-    sr_target = STAT_REPLACEMENT_CHANGE_TARGETS.get(raw_target.lower().strip())
-    if not sr_target:
-        return None
+) -> List[Dict[str, Any]]:
+    """Generalized lifting: `@abilities.<with>.mod - @abilities.<rep>.mod` -> StatReplacement rule(s)."""
+    sr_targets: List[str] = []
+    static_tgt = STAT_REPLACEMENT_CHANGE_TARGETS.get(raw_target.lower().strip())
+    if static_tgt:
+        sr_targets = [static_tgt]
+    else:
+        mapped = map_change_target(raw_target)
+        if mapped and mapped.startswith("skill:ability:"):
+            ab_key = mapped.split(":")[-1]
+            sr_targets = list(SKILLS_BY_GOVERNING_ABILITY.get(ab_key, ()))
+        elif mapped and mapped.startswith("skill:"):
+            sr_targets = [mapped]
+    if not sr_targets:
+        return []
     f = raw_formula.strip().strip("'").strip('"')
+    while f.startswith("(") and f.endswith(")"):
+        f = f[1:-1].strip()
     m = re.match(
         r"^@abilities\.(str|dex|con|int|wis|cha)\.mod\s*-\s*@abilities\.(str|dex|con|int|wis|cha)\.mod$",
         f,
     )
-    if not m:
-        return None
-    with_ab, rep_ab = m.group(1), m.group(2)
+    if m:
+        with_ab, rep_ab = m.group(1), m.group(2)
+    else:
+        m_rev = re.match(
+            r"^-\s*@abilities\.(str|dex|con|int|wis|cha)\.mod\s*\+\s*@abilities\.(str|dex|con|int|wis|cha)\.mod$",
+            f,
+        )
+        if not m_rev:
+            return []
+        rep_ab, with_ab = m_rev.group(1), m_rev.group(2)
     if with_ab == rep_ab:
-        return None
-    rule: Dict[str, Any] = {
-        "key": "StatReplacement",
-        "id": f"{ability_id}-sr-{rule_idx}",
-        "label": f"{name} ({with_ab.title()} replaces {rep_ab.title()} on {sr_target})",
-        "sourceTag": f"class-feature:{slug}:{sr_target}",
-        "target": sr_target,
-        "replacesAbility": rep_ab,
-        "withAbility": with_ab,
-        "mode": "replace",
-        "citation": citation,
-    }
-    if sr_target == "ac:dex":
-        rule["respectsArmorMaxDex"] = True
-        rule["denyWhenFlatFooted"] = True
-    elif sr_target == "cmd:dex":
-        rule["denyWhenFlatFooted"] = True
-    return rule
+        return []
+    out: List[Dict[str, Any]] = []
+    for offset, sr_target in enumerate(sr_targets):
+        rule: Dict[str, Any] = {
+            "key": "StatReplacement",
+            "id": f"{ability_id}-sr-{rule_idx + offset}",
+            "label": f"{name} ({with_ab.title()} replaces {rep_ab.title()} on {sr_target})",
+            "sourceTag": f"class-feature:{slug}:{sr_target}",
+            "target": sr_target,
+            "replacesAbility": rep_ab,
+            "withAbility": with_ab,
+            "mode": "replace",
+            "citation": citation,
+        }
+        if sr_target == "ac:dex":
+            rule["respectsArmorMaxDex"] = True
+            rule["denyWhenFlatFooted"] = True
+        elif sr_target == "cmd:dex":
+            rule["denyWhenFlatFooted"] = True
+        out.append(rule)
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -951,14 +1004,70 @@ MODE_PREDICATE_MAP: List[Tuple[str, Any]] = [
 ]
 
 SOURCE_PREDICATE_MAP: List[Tuple[str, str]] = [
-    (r"\b(?:made\s+)?against\s+(?:fear|fright|shaken|panicked)\b", "source:fear"),
-    (r"\b(?:made\s+)?against\s+charm(?:\s+effects?)?\b", "source:charm"),
-    (r"\b(?:made\s+)?against\s+compulsion(?:\s+effects?)?\b", "source:compulsion"),
-    (r"\b(?:made\s+)?against\s+poison(?:\s+effects?)?\b", "source:poison"),
-    (r"\b(?:made\s+)?against\s+disease(?:\s+effects?)?\b", "source:disease"),
-    (r"\b(?:made\s+)?against\s+mind-affecting\b", "source:mind-affecting"),
-    (r"\b(?:made\s+)?against\s+spells?(?:\s+and\s+spell-like\s+abilities)?\b", "source:spell"),
+    (r"\b(?:made\s+)?(?:against|vs\.?|versus|to\s+resist)\s+(?:fear|fright|shaken|panicked)\b", "source:fear"),
+    (r"\b(?:made\s+)?(?:against|vs\.?|versus|to\s+resist)\s+(?:the\s+)?charm(?:\s+effects?)?\b", "source:charm"),
+    (r"\b(?:made\s+)?(?:against|vs\.?|versus|to\s+resist)\s+(?:the\s+)?compulsion(?:\s+effects?)?\b", "source:compulsion"),
+    (r"\b(?:made\s+)?(?:against|vs\.?|versus|to\s+resist)\s+(?:the\s+)?enchantment(?:\s+spells?|\s+effects?)?\b", "source:enchantment"),
+    (r"\b(?:made\s+)?(?:against|vs\.?|versus|to\s+resist)\s+(?:the\s+)?illusion(?:\s+spells?|\s+effects?)?\b", "source:illusion"),
+    (r"\b(?:made\s+)?(?:against|vs\.?|versus|to\s+resist)\s+(?:the\s+)?poison(?:\s+effects?)?\b", "source:poison"),
+    (r"\b(?:made\s+)?(?:against|vs\.?|versus|to\s+resist)\s+(?:the\s+)?disease(?:\s+effects?)?\b", "source:disease"),
+    (r"\b(?:made\s+)?(?:against|vs\.?|versus|to\s+resist)\s+(?:the\s+)?mind-affecting\b", "source:mind-affecting"),
+    (r"\b(?:made\s+)?(?:against|vs\.?|versus|to\s+resist)\s+(?:the\s+)?(?:spell-like\s+and\s+supernatural\s+abilities\s+of\s+fey|fey)\b", "source:fey"),
+    (r"\b(?:made\s+)?(?:against|vs\.?|versus|to\s+resist)\s+(?:attacks?\s+made\s+(?:or\s+effects?\s+created\s+)?by\s+)?evil\s+creatures?\b", "target:alignment:evil"),
+    (r"\b(?:made\s+)?(?:against|vs\.?|versus|to\s+resist)\s+(?:attacks?\s+made\s+(?:or\s+effects?\s+created\s+)?by\s+)?good\s+creatures?\b", "target:alignment:good"),
+    (r"\b(?:made\s+)?(?:against|vs\.?|versus|to\s+resist)\s+(?:attacks?\s+made\s+(?:or\s+effects?\s+created\s+)?by\s+)?chaotic\s+creatures?\b", "target:alignment:chaotic"),
+    (r"\b(?:made\s+)?(?:against|vs\.?|versus|to\s+resist)\s+(?:attacks?\s+made\s+(?:or\s+effects?\s+created\s+)?by\s+)?lawful\s+creatures?\b", "target:alignment:lawful"),
+    (r"\b(?:made\s+)?(?:against|vs\.?|versus|to\s+resist)\s+(?:the\s+)?spells?(?:\s+and\s+spell-like\s+abilities)?\b", "source:spell"),
+    (r"\b(?:made\s+)?(?:against|vs\.?|versus|to\s+resist)\s+(?:the\s+)?traps?\b", "source:trap"),
+    (r"\b(?:made\s+)?(?:against|vs\.?|versus|to\s+resist)\s+(?:the\s+)?curses?\b", "source:curse"),
+    (r"\b(?:made\s+)?(?:against|vs\.?|versus|to\s+resist)\s+(?:the\s+)?death(?:\s+effects?)?\b", "source:death"),
+    (r"\b(?:made\s+)?(?:against|vs\.?|versus|to\s+resist)\s+(?:the\s+)?paralysis\b", "source:paralysis"),
+    (r"\b(?:made\s+)?(?:against|vs\.?|versus|to\s+resist)\s+(?:the\s+)?petrification\b", "source:petrification"),
+    (r"\b(?:made\s+)?(?:against|vs\.?|versus|to\s+resist)\s+(?:the\s+)?sleep(?:\s+effects?)?\b", "source:sleep"),
+    (r"\b(?:made\s+)?(?:against|vs\.?|versus|to\s+resist)\s+(?:the\s+)?negative\s+energy\b", "source:negative-energy"),
+    (r"\b(?:made\s+)?(?:against|vs\.?|versus|to\s+resist)\s+(?:the\s+)?energy\s+drain\b", "source:energy-drain"),
+    (r"\b(?:made\s+)?(?:against|vs\.?|versus|to\s+resist)\s+(?:the\s+)?(?:fire|cold|acid|electricity|sonic)\b", "source:energy"),
 ]
+
+SITUATIONAL_QUALIFIER_RE = re.compile(
+    r"\b(?:against|vs\.?|versus|to\s+resist|when|while)\b",
+    re.I,
+)
+
+LEADING_UNLOCK_LEVEL_RE = re.compile(
+    r"^(?:(?:starting|beginning)\s+at|at|upon\s+reaching)\s+(\d+)(?:st|nd|rd|th)\s+level\b",
+    re.I,
+)
+
+
+def extract_leading_unlock_level(text: str) -> Optional[int]:
+    """Extract an explicit leading `'At Nth level'` / `'Starting at Nth level'` unlock gate."""
+    if not text:
+        return None
+    m = LEADING_UNLOCK_LEVEL_RE.match(text.strip())
+    if not m:
+        return None
+    lvl = int(m.group(1))
+    return lvl if 2 <= lvl <= 20 else None
+
+
+def make_level_predicate(level: Optional[int], primary_class_slug: str) -> Optional[Dict[str, Any]]:
+    if level is None or level <= 1:
+        return None
+    field = f"class:{primary_class_slug}:level" if primary_class_slug else "actor:level"
+    return {"gte": [field, level]}
+
+
+def rule_has_level_gate(rule: Dict[str, Any]) -> bool:
+    val = rule.get("value")
+    if isinstance(val, dict) and isinstance(val.get("field"), str) and (":level" in val["field"] or ".level" in val["field"]):
+        return True
+    for pred in rule.get("predicate") or []:
+        if isinstance(pred, dict):
+            for op, payload in pred.items():
+                if op in ("gte", "gt", "eq") and isinstance(payload, list) and len(payload) == 2 and isinstance(payload[0], str) and (":level" in payload[0] or payload[0] == "actor:level"):
+                    return True
+    return False
 
 SAVE_SELECTORS: Set[str] = {"all-saves", "fort", "ref", "will"}
 
@@ -1008,6 +1117,8 @@ def extract_prose_rules(
     existing_keys_and_targets: Set[str],
     toggle_option: Optional[str] = None,
     has_instant_action: bool = False,
+    primary_class_slug: str = "",
+    ability_unlock_level: Optional[int] = None,
 ) -> List[Dict[str, Any]]:
     rules: List[Dict[str, Any]] = []
     if not desc:
@@ -1051,12 +1162,13 @@ def extract_prose_rules(
             reverse=True,
         )
     )
+    # Non-greedy target capture terminated strictly BEFORE situational qualifiers (`against`, `vs.`, `to resist`, `when`, `while`)
     typed_bonus_re = re.compile(
-        rf"\+(\d+)\s+({bonus_types_rx})\s+bonus\s+(?:on|to)\s+([a-zA-Z][a-zA-Z\s()]{{1,38}})",
+        rf"\+(\d+)\s+({bonus_types_rx})\s+bonus\s+(?:on|to)\s+([a-zA-Z][a-zA-Z\s()]{{1,38}}?)(?=\s+(?:against|vs\.?|versus|to\s+resist|when|while|if|unless|for|on\s+checks)\b|[.,;)\n]|$)",
         re.I,
     )
     untyped_bonus_re = re.compile(
-        r"\b(?:gains?|receives?|has|adds?)\s+(?:a\s+|an\s+)?\+(\d+)\s+bonus\s+(?:on|to)\s+([a-zA-Z][a-zA-Z\s()]{1,38})",
+        r"\b(?:gains?|receives?|has|adds?)\s+(?:a\s+|an\s+)?\+(\d+)\s+bonus\s+(?:on|to)\s+([a-zA-Z][a-zA-Z\s()]{1,38}?)(?=\s+(?:against|vs\.?|versus|to\s+resist|when|while|if|unless|for|on\s+checks)\b|[.,;)\n]|$)",
         re.I,
     )
     dr_re = re.compile(
@@ -1104,17 +1216,32 @@ def extract_prose_rules(
                 neg_subj = True
 
         mode_preds = detect_mode_predicates(st)
-        base_preds = _dedupe_preds(([toggle_option] if toggle_option else []) + mode_preds)
+        sent_lvl = extract_leading_unlock_level(st)
+        eff_lvl = sent_lvl if sent_lvl is not None else ability_unlock_level
+        lvl_pred = make_level_predicate(eff_lvl, primary_class_slug)
+        base_preds = _dedupe_preds(
+            ([lvl_pred] if lvl_pred else [])
+            + ([toggle_option] if toggle_option else [])
+            + mode_preds
+        )
         has_situational_cond = bool(CONDITIONAL_SITUATIONAL_BONUS_RE.search(st)) and not mode_preds
 
         def _clause_save_preds(match_obj: re.Match[str], selector: str) -> Optional[List[Any]]:
-            """Scope `source:*` predicates strictly to save selectors whose immediate clause names that condition."""
-            after_raw = st[match_obj.end() : match_obj.end() + 70]
-            # Restrict to immediate clause (stop at comma/semicolon/and/or)
-            clause = re.split(r"[,;]|\s+(?:and|or)\s+", after_raw, maxsplit=1)[0]
-            src_preds = detect_clause_source_predicates(clause) if selector in SAVE_SELECTORS else []
-            # If this clause has an unmapped "against ..." phrase on a save/attack/etc., refuse unconditional emission
-            if re.search(r"\bagainst\s+", clause, re.I) and not src_preds:
+            """Inspect full clause from match start so situational qualifiers never leak unconditionally."""
+            full_slice = st[match_obj.start() : match_obj.end() + 140]
+            # Stop at sentence/clause boundary after match end
+            rel_end = match_obj.end() - match_obj.start()
+            tail = full_slice[rel_end:]
+            tail_clause = re.split(r"[.;,]", tail, maxsplit=1)[0]
+            full_clause = full_slice[:rel_end] + tail_clause
+            has_qual = bool(SITUATIONAL_QUALIFIER_RE.search(full_clause))
+            src_preds = detect_clause_source_predicates(full_clause) if (selector in SAVE_SELECTORS or selector == "ac") else []
+            if has_qual:
+                if src_preds:
+                    return _dedupe_preds(base_preds + src_preds)
+                # Mode predicates (e.g. "while raging") are already captured in mode_preds
+                if mode_preds and not re.search(r"\b(?:against|vs\.?|versus|to\s+resist)\b", full_clause, re.I):
+                    return base_preds
                 return None
             return _dedupe_preds(base_preds + src_preds)
 
@@ -1767,6 +1894,12 @@ def compile_class_abilities(
         # - Top-level docs: structured changes + conservative prose extractors + activation RollOption
         # - Subfolder docs: STRICT structured YAML lifting ONLY (changes + verified supplement GrantItems + activation RollOption)
         primary_class_slug = normalize_class_slug(classes[0]) if classes else ""
+        desc = extract_description_plain(txt)
+        ability_unlock_level = extract_leading_unlock_level(desc)
+        ability_lvl_pred = make_level_predicate(ability_unlock_level, primary_class_slug)
+        first_sentence = SENTENCE_SPLIT_RE.split(desc)[0].strip() if desc else ""
+        # Detect opening-sentence alignment-gated protection (e.g. Angelic Protection: "against attacks made or effects created by evil creatures")
+        opening_source_preds = detect_clause_source_predicates(first_sentence) if first_sentence and re.search(r"\bagainst\s+attacks?\s+made\b", first_sentence, re.I) else []
         changes = extract_changes(txt)
         actions = extract_actions_meta(txt)
         uses = extract_uses_meta(txt)
@@ -1779,7 +1912,7 @@ def compile_class_abilities(
             raw_tgt = ch["target"]
             if raw_tgt.lower() == "bonusfeats":
                 continue
-            sr_rule = try_lift_stat_replacement_change(
+            sr_rules = try_lift_stat_replacement_changes(
                 ability_id=item_id,
                 name=name,
                 slug=slug,
@@ -1788,11 +1921,15 @@ def compile_class_abilities(
                 citation=citation,
                 rule_idx=len(rules),
             )
-            if sr_rule is not None:
+            if sr_rules:
                 sel_check = map_change_target(raw_tgt)
                 if sel_check:
                     covered_targets.add(sel_check)
-                rules.append(sr_rule)
+                for sr_rule in sr_rules:
+                    if ability_lvl_pred and not rule_has_level_gate(sr_rule):
+                        sr_rule["predicate"] = _dedupe_preds([ability_lvl_pred] + list(sr_rule.get("predicate") or []))
+                    covered_targets.add(sr_rule["target"])
+                    rules.append(sr_rule)
                 continue
             sel = map_change_target(raw_tgt)
             if not sel:
@@ -1817,6 +1954,13 @@ def compile_class_abilities(
                 "citation": citation,
             }
             fm_rule.update(infer_ability_source_metadata(val, bt))
+            ch_preds: List[Any] = []
+            if ability_lvl_pred and not rule_has_level_gate(fm_rule):
+                ch_preds.append(ability_lvl_pred)
+            if opening_source_preds and sel in ("ac", "all-saves", "fort", "ref", "will"):
+                ch_preds.extend(opening_source_preds)
+            if ch_preds:
+                fm_rule["predicate"] = _dedupe_preds(ch_preds)
             rules.append(fm_rule)
 
         had_structured_changes = len(rules) > 0
@@ -1859,7 +2003,6 @@ def compile_class_abilities(
                 rules.append(g_rule)
         else:
             # Layer B (top-level only): high-precision prose extraction (gated by toggle_option if activatable)
-            desc = extract_description_plain(txt)
             prose_rules = extract_prose_rules(
                 ability_id=item_id,
                 name=name,
@@ -1870,6 +2013,8 @@ def compile_class_abilities(
                 existing_keys_and_targets=covered_targets,
                 toggle_option=toggle_option,
                 has_instant_action=has_instant_action,
+                primary_class_slug=primary_class_slug,
+                ability_unlock_level=ability_unlock_level,
             )
             rules.extend(prose_rules)
 
@@ -1947,6 +2092,7 @@ def compile_class_abilities(
         "classAbilities": entries,
     }
 
+    payload = sanitize_ogl_pi_tree(payload)
     serialized = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
     if "Compendium.pf1." in serialized:
         raise ValueError("Dangling legacy Compendium.pf1. UUID detected in compiled output!")

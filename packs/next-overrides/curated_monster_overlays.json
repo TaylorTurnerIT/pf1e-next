@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "description": "Curated PF1e-Next Rule Element overlays for iconic monster templates and Universal Monster Rules (UMRs) / template abilities. Every _id is verified directly against packs/monster-templates/, packs/monster-abilities/, or packs/template-abilities/. Zero speculative prose scraping, zero legacy Compendium.pf1. UUIDs, zero dead predicates.",
+  "description": "Curated PF1e-Next Rule Element overlays for iconic monster templates and Universal Monster Rules (UMRs) / template abilities. Every _id is verified directly against packs/monster-templates/, packs/monster-abilities/, or packs/template-abilities/. Zero speculative prose scraping, zero legacy pf1 compendium UUIDs, zero dead predicates.",
   "original_book_verified": false,
   "templates": {
     "0EZPEkeiIiU2ZkBh": {

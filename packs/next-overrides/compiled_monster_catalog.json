@@ -9055,14 +9055,14 @@
       "id": "wVpQnwScicfnKl1l",
       "inherited": false,
       "itemType": "feat",
-      "name": "Osirion Mummy",
+      "name": "Desert Kingdom Mummy",
       "original_book_verified": false,
       "pack": "monster-templates",
       "simple": false,
       "structuredChangesCount": 4,
       "subType": "template",
       "summons": false,
-      "tag": "osirion_mummy",
+      "tag": "desert_kingdom_mummy",
       "uuid": "Compendium.pf1-next.monster-templates.Item.wVpQnwScicfnKl1l"
     },
     {
@@ -9244,14 +9244,14 @@
       "id": "zAm6hRD11BS0r7xl",
       "inherited": false,
       "itemType": "feat",
-      "name": "Mana Wastes Mutant",
+      "name": "Arcane Wastes Mutant",
       "original_book_verified": false,
       "pack": "monster-templates",
       "simple": false,
       "structuredChangesCount": 4,
       "subType": "template",
       "summons": false,
-      "tag": "mana_wastes_mutant",
+      "tag": "arcane_wastes_mutant",
       "uuid": "Compendium.pf1-next.monster-templates.Item.zAm6hRD11BS0r7xl"
     },
     {

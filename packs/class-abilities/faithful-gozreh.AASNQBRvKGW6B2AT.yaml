@@ -4,7 +4,7 @@ _stats:
   coreVersion: '14.370'
   createdTime: 1789626104252
 img: icons/weapons/polearms/trident-ice-blue.webp
-name: Faithful (Gozreh)
+name: Faithful (Tempest Patron)
 system:
   associations:
     classes:

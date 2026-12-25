@@ -13,9 +13,9 @@ system:
       - Warpriest
   description:
     value: >-
-      <p><strong>Deities</strong>: Abadar, Asmodeus, Erastil, Iomedae, Irori,
-      Torag,
-      Zon-Kuthon.</p><p>@Embed[Compendium.pf1.class-abilities.Item.OU9jgqgXaWHKTExe
+      <p><strong>Deities</strong>: Vaultkeeper, Archfiend, Hearthwarden, Valor Patron, Perfection Master,
+      Forgefather,
+      Shadowlord.</p><p>@Embed[Compendium.pf1.class-abilities.Item.OU9jgqgXaWHKTExe
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.Jw2juts6rHcKQqpn
       inline=true]</p>
   links:

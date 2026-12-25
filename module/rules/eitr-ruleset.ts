@@ -939,6 +939,20 @@ export function upgradeChoiceSetForRuleset(
       },
     };
   }
+  if (
+    variant === "paizo_1pp"
+    && rule.eitrGroupUpgrade === true
+    && !Array.isArray(rule.choices)
+    && rule.choices.query === "weapon-groups"
+  ) {
+    return {
+      ...rule,
+      choices: {
+        ...rule.choices,
+        query: "weapons",
+      },
+    };
+  }
   return rule;
 }
 

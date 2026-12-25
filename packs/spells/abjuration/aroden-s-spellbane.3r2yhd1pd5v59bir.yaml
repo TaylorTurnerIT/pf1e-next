@@ -5,7 +5,7 @@ _stats:
   createdTime: 1789624816748
 folder: 4NHp2XrrZ02oHYog
 img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
-name: Aroden's Spellbane
+name: Fallen Patron's Spellbane
 system:
   actions:
     qq8ywewr3iaccnpx:
@@ -40,10 +40,10 @@ system:
     summary: Create an area to completely block out spells of your choosing.
     value: >-
       <p>One of many spells originally created by the Last Azlanti before he
-      became a god, Aroden's <em>spellbane</em> creates an area within which
+      became a god, Fallen Patron's <em>spellbane</em> creates an area within which
       spells selected by you simply do not function.</p><p>Select one spell per
       five caster levels at the time of casting.</p><p>The spells selected
-      cannot be changed after the spell is cast. Aroden's <em>spellbane</em>
+      cannot be changed after the spell is cast. Fallen Patron's <em>spellbane</em>
       otherwise functions like
       @UUID[Compendium.pf1.spells.Item.niqxt53lhxrjfaty]{antimagic field},
       except its emanation only prevents the functioning of the selected spells.
@@ -54,14 +54,14 @@ system:
       in effect, that spell is affected as if by <em>antimagic field</em>. If
       the spell affects a summoned creature that has spell resistance, you must
       make a caster level check against the creature's spell resistance to make
-      it wink out.</p><p>Aroden's <em>spellbane</em> can even negate an
-      <em>antimagic field</em>, another Aroden's <em>spellbane</em>, or any
+      it wink out.</p><p>Fallen Patron's <em>spellbane</em> can even negate an
+      <em>antimagic field</em>, another Fallen Patron's <em>spellbane</em>, or any
       spell that specifies immunity to <em>antimagic field</em> (such as
       <em>Wall of Force</em>, <em>prismatic sphere</em>, and <em>prismatic</em>
       wall). Multiple <em>spellbane</em> effects can overlap.</p><p>Their
       effects stack, preventing the functioning of every spell targeted by any
       of the multiple <em>spellbane</em> emanations. Spell effects created by
-      artifacts or deities cannot be suppressed by Aroden's
+      artifacts or deities cannot be suppressed by Fallen Patron's
       <em>spellbane</em>.</p>
   learnedAt:
     class:

@@ -5,7 +5,7 @@ _stats:
   createdTime: 1789626080334
 folder: LQyo9lDGQU29eyig
 img: systems/pf1/icons/items/armor/hellknight-leather.PNG
-name: Hellknight Leather
+name: Iron Knight Leather
 system:
   armor:
     acp: 1
@@ -19,10 +19,10 @@ system:
   description:
     unidentified: >-
       <p>There are instances where wearing full plate armor can jeopardize a
-      Hellknight’s life. Primarily worn by Hellknight sailors, this studded
+      Iron Knight’s life. Primarily worn by Iron Knight sailors, this studded
       leather armor includes heavy gloves and a helm of sculpted leather
       designed to look like a skull— either a human’s or that of some aquatic
-      creature. Hellknight leather’s statistics are identical to those of
+      creature. Iron Knight leather’s statistics are identical to those of
       studded leather, except it costs 5 gp more and weighs 5 pounds more.</p>
   equipmentSubtype: lightArmor
   equipped: false

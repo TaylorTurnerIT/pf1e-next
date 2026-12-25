@@ -151,6 +151,9 @@ describe("tools/release.mjs helpers", () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pf1-next-dist-test-"));
     try {
       fs.mkdirSync(path.join(tmp, "packs"), { recursive: true });
+      fs.mkdirSync(path.join(tmp, "next-overrides"), { recursive: true });
+      fs.writeFileSync(path.join(tmp, "next-overrides/manifest.json"), JSON.stringify({ schemaVersion: "1.0.0", files: {} }));
+      fs.writeFileSync(path.join(tmp, "CREDITS.md"), "Credits");
       fs.writeFileSync(path.join(tmp, "LICENSE.txt"), "GPL");
       fs.writeFileSync(path.join(tmp, "OGL.txt"), "OGL");
       fs.writeFileSync(
@@ -166,6 +169,13 @@ describe("tools/release.mjs helpers", () => {
         manifest: { id: "pf1-next", version: "0.1.0-alpha.1" },
       });
       await expect(assertProductionDist(tmp, "0.2.0")).rejects.toThrow(/does not match expected version/);
+
+      // Wave 14 (#56.W14.10): reject missing CREDITS.md or next-overrides/manifest.json
+      fs.unlinkSync(path.join(tmp, "CREDITS.md"));
+      await expect(assertProductionDist(tmp, "0.1.0-alpha.1")).rejects.toThrow(/CREDITS\.md/);
+      fs.writeFileSync(path.join(tmp, "CREDITS.md"), "Credits");
+      fs.unlinkSync(path.join(tmp, "next-overrides/manifest.json"));
+      await expect(assertProductionDist(tmp, "0.1.0-alpha.1")).rejects.toThrow(/next-overrides\/manifest\.json/);
     }
     finally {
       fs.rmSync(tmp, { recursive: true, force: true });
@@ -178,6 +188,9 @@ describe("tools/release.mjs helpers", () => {
       const distDir = path.join(tmp, "dist");
       const outDir = path.join(tmp, "release");
       fs.mkdirSync(path.join(distDir, "packs"), { recursive: true });
+      fs.mkdirSync(path.join(distDir, "next-overrides"), { recursive: true });
+      fs.writeFileSync(path.join(distDir, "next-overrides/manifest.json"), JSON.stringify({ schemaVersion: "1.0.0", files: {} }));
+      fs.writeFileSync(path.join(distDir, "CREDITS.md"), "Credits");
       fs.writeFileSync(path.join(distDir, "LICENSE.txt"), "GPL");
       fs.writeFileSync(path.join(distDir, "OGL.txt"), "OGL");
       fs.writeFileSync(path.join(distDir, "pf1.mjs"), "export const ready = true;");

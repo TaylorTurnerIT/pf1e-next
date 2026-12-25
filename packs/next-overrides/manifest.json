@@ -8,13 +8,13 @@
     "featPrereqNodes": 2938,
     "featPrereqBase1ppNodes": 2928,
     "featPrereqEitrNewNodes": 10,
-    "spellEffectLinks": 2600,
-    "itemFeatBuffEntries": 4747,
+    "spellEffectLinks": 2589,
+    "itemFeatBuffEntries": 4551,
     "traitEntries": 1988,
     "racialTraitEntries": 1642,
     "archetypes": 183,
-    "classAbilities": 2478,
-    "classAbilitiesCount": 2478,
+    "classAbilities": 2452,
+    "classAbilitiesCount": 2452,
     "classAbilitySubfolderCount": 474,
     "classAbilityCuratedApplied": 205,
     "equipmentCatalogEntries": 2260,
@@ -22,7 +22,7 @@
     "curatedConsumables": 59,
     "curatedConsumableRules": 106,
     "curatedSpellBuffs": 126,
-    "curatedSpellBuffRules": 284,
+    "curatedSpellBuffRules": 288,
     "monsterCatalogEntries": 430,
     "curatedMonsterTemplates": 44,
     "curatedMonsterAbilities": 64,
@@ -38,69 +38,69 @@
     "racialHdCount": 13,
     "ultimateEquipmentTablesCount": 269,
     "ultimateEquipmentResultsCount": 3851,
-    "companionsRhdUeRules": 2,
+    "companionsRhdUeRules": 3,
     "eitrFeatsCovered": 187,
-    "totalValidatedRuleElements": 20079,
+    "totalValidatedRuleElements": 18913,
     "invalidRuleElements": 0,
     "danglingLegacyPf1Uuids": 0,
     "curatedOverridesApplied": 330
   },
   "files": {
     "compiled_archetype_rules.json": {
-      "bytes": 197526,
-      "sha256": "43f44e709f75268666f2ac26d5700dc4b3f06008752f2fcbddc87227bb54c725"
+      "bytes": 197534,
+      "sha256": "9994f47da07ac25e2b42ec198c0eeda8e8dba63e3c212a7375c5d347063a0499"
     },
     "compiled_class_abilities.json": {
-      "bytes": 2826132,
-      "sha256": "ad1d9756f8748bbb6a52511faf38e7c39823ecdb71619001335735ef7871cb32"
+      "bytes": 2842267,
+      "sha256": "db6027947c7c4287b46f93bc9cd50e53cc39404e2d54ad179749e0b386d0fbe0"
     },
     "compiled_companions_rhd_ue.json": {
-      "bytes": 1524480,
-      "sha256": "98f587ede18b7f00179f9ffa3cc49a583ada0dd8f423a226c5bebfe1d776ac12"
+      "bytes": 1524957,
+      "sha256": "a9dd81f99fce94ebfcf90f62695b3a786fb57a6e0eb6c8306276cee7e936ed69"
     },
     "compiled_equipment_catalog.json": {
-      "bytes": 2093668,
-      "sha256": "358395520b5a65e2009eb8bbcb163f50d7ca2c1b05c1adaa2bf059fb671bdfd7"
+      "bytes": 2093746,
+      "sha256": "b84f7b5862f63b24325e7f44cd41491ef421281306404ba282fc2196647a393e"
     },
     "compiled_feats_prereqs.json": {
-      "bytes": 922899,
-      "sha256": "7f0d74ec994e5b8e0dbf742b3d980ca82721fd8377530d715b8ad2f0ae244e00"
+      "bytes": 924120,
+      "sha256": "37f9a3efaa2523d0230bbce2138bfaecc0eb0c2c34235742cf8c0d0b09cec88d"
     },
     "compiled_item_rules.json": {
-      "bytes": 2435865,
-      "sha256": "80029da9c5a2bd8b6955f566cfbf10ec6d539805d9d3cd8eb432b1de307b5f25"
+      "bytes": 2314106,
+      "sha256": "92f5aca7cfdd3148f4b67761ec9aa63481ed423b57ae6f6857d4bd56b7585d7c"
     },
     "compiled_monster_catalog.json": {
-      "bytes": 392483,
-      "sha256": "be7589ff787cd008635c80c92d8c50198a3fb76bb382d1921c1176c5a2f511a7"
+      "bytes": 392501,
+      "sha256": "440644c39afcacf676493379c1d1e64aec280f749588d50950fe20156c50a4a2"
     },
     "compiled_mythic_tech.json": {
-      "bytes": 305252,
-      "sha256": "15b0b3f77e29b2b5c523a55103fb269ea758bea35dbb19c6ce285fd08cc85126"
+      "bytes": 305066,
+      "sha256": "baa6eb40449aeaae99d78a0f270698468e5683d3426cf7262dafb08aeb7d14b5"
     },
     "compiled_races_catalog.json": {
-      "bytes": 94418,
-      "sha256": "8bfa17cdb3fc2fa36cf0a39a7433075abc38bfa0c5c8b3188d135048d0bf14a8"
+      "bytes": 94648,
+      "sha256": "b40c5e34af21a6f089e4a0f6e00df93581333ba3a37a0ac861f3c710ddfe967f"
     },
     "compiled_spell_effect_links.json": {
-      "bytes": 1767817,
-      "sha256": "7c29ddb2ff53e8f8c19acb4b38bc1c9b780697734e2e24365b8983acc9b8778e"
+      "bytes": 1750806,
+      "sha256": "e2c3d8106d391f075568c0551bcb8f80c7ccb9d28d1bb9572bd848bda88d1cb0"
     },
     "compiled_trait_rules.json": {
-      "bytes": 1472904,
-      "sha256": "856a06131bb2cfb64f44f60ad3bacd954238027c512dc4629c6a312ccea4e67d"
+      "bytes": 1396728,
+      "sha256": "f1ab1d2572e76afac313f41b31949f822919b55a06cfecdfc0f6d461c6c9a5de"
     },
     "curated_consumables.json": {
-      "bytes": 77779,
-      "sha256": "5dd9314780ce6a9fc0dd7313de6fe28309c3cd72e8da649dbb2de9300a44dd45"
+      "bytes": 77761,
+      "sha256": "ac131cd1067c90ea68eee7d0d5b7bceab1bfdae1f9fdf34cc3e661f99decabea"
     },
     "curated_spell_buffs.json": {
-      "bytes": 201682,
-      "sha256": "3477d224383232eaaa6f49d6d1efb260554e844a25ac741371e798807db35ed1"
+      "bytes": 203974,
+      "sha256": "5c32b7e7b2ff28bc41c8131fdf3289bf73bc4ac333584dc731be14cb16438b2c"
     },
     "eitr_2021_overrides.json": {
-      "bytes": 41307,
-      "sha256": "02296490fde506a9828f59b694e6bb9a95a02e0be15be942d4325a4828921e8d"
+      "bytes": 41739,
+      "sha256": "f4f0b09d46b244f8af4ae875af8174808af8c0e6c9ec372e348aefc3f60142e1"
     }
   }
 }

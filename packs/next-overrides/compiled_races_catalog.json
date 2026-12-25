@@ -74,9 +74,9 @@
       },
       "structuredChangesCount": 5,
       "tags": [
-        "Eastern (Tian Xia)",
+        "Eastern (Far East)",
         "Planetouched",
-        "Southern (Garund)",
+        "Southern (Southern Continent)",
         "Uncommon"
       ],
       "uuid": "Compendium.pf1-next.races.Item.FHY3oIk5zSOFncJH",
@@ -299,8 +299,8 @@
       },
       "structuredChangesCount": 4,
       "tags": [
-        "Azlant",
-        "Rare"
+        "Rare",
+        "Sunken Empire"
       ],
       "uuid": "Compendium.pf1-next.races.Item.E6bHjOMkRatMQwbR",
       "weaponProficiencies": [
@@ -512,7 +512,7 @@
       "structuredChangesCount": 6,
       "tags": [
         "Rare",
-        "Southern (Garund)"
+        "Southern (Southern Continent)"
       ],
       "uuid": "Compendium.pf1-next.races.Item.VE4d35yiptv2eyxm",
       "weaponProficiencies": []
@@ -992,7 +992,7 @@
       "structuredChangesCount": 4,
       "tags": [
         "Core",
-        "Northern (Crown of the World)"
+        "Northern (Polar Wastes)"
       ],
       "uuid": "Compendium.pf1-next.races.Item.nEltI9y37rKJTeWo",
       "weaponProficiencies": [
@@ -1051,8 +1051,8 @@
       "structuredChangesCount": 4,
       "tags": [
         "Core",
-        "Northern (Crown of the World)",
-        "Southern (Garund)"
+        "Northern (Polar Wastes)",
+        "Southern (Southern Continent)"
       ],
       "uuid": "Compendium.pf1-next.races.Item.NgIhxRI0axrf3fcO",
       "weaponProficiencies": [
@@ -1355,8 +1355,8 @@
       },
       "structuredChangesCount": 3,
       "tags": [
-        "Azlant",
-        "Rare"
+        "Rare",
+        "Sunken Empire"
       ],
       "uuid": "Compendium.pf1-next.races.Item.Gy4jOckBEwMjByga",
       "weaponProficiencies": []
@@ -1524,7 +1524,9 @@
       ],
       "conditionImmunities": [],
       "creatureSubtypes": [],
-      "creatureTypes": [],
+      "creatureTypes": [
+        "monstrousHumanoid"
+      ],
       "damageImmunities": [],
       "energyResistances": [],
       "folder": "other",
@@ -1663,7 +1665,7 @@
       "structuredChangesCount": 4,
       "tags": [
         "Rare",
-        "Southern (Garund)"
+        "Southern (Southern Continent)"
       ],
       "uuid": "Compendium.pf1-next.races.Item.MSLlV9YnompTd6xp",
       "weaponProficiencies": []
@@ -1813,7 +1815,7 @@
       "structuredChangesCount": 7,
       "tags": [
         "Core",
-        "Western (Arcadia)"
+        "Western (Western Continent)"
       ],
       "uuid": "Compendium.pf1-next.races.Item.Hf31mrYb3uucNyLO",
       "weaponProficiencies": []
@@ -1862,7 +1864,7 @@
       },
       "structuredChangesCount": 4,
       "tags": [
-        "Eastern (Tian Xia)",
+        "Eastern (Far East)",
         "Rare"
       ],
       "uuid": "Compendium.pf1-next.races.Item.19JcztRuEWbrOqQW",
@@ -1909,10 +1911,10 @@
       "structuredChangesCount": 2,
       "tags": [
         "Core",
-        "Eastern (Casmaron)",
-        "Northern (Crown of the World)",
-        "Southern (Garund)",
-        "Western (Arcadia)"
+        "Eastern (Central Continent)",
+        "Northern (Polar Wastes)",
+        "Southern (Southern Continent)",
+        "Western (Western Continent)"
       ],
       "uuid": "Compendium.pf1-next.races.Item.e6IaBxKgMxy1yKlr",
       "weaponProficiencies": []
@@ -1969,7 +1971,7 @@
       },
       "structuredChangesCount": 4,
       "tags": [
-        "Eastern (Casmaron)",
+        "Eastern (Central Continent)",
         "Geniekin",
         "Planetouched",
         "Uncommon"
@@ -2078,7 +2080,7 @@
       },
       "structuredChangesCount": 4,
       "tags": [
-        "Eastern (Tian Xia)",
+        "Eastern (Far East)",
         "Rare"
       ],
       "uuid": "Compendium.pf1-next.races.Item.GAoJIy6ycj3OovQT",
@@ -2441,8 +2443,8 @@
       },
       "structuredChangesCount": 4,
       "tags": [
-        "Azlant",
-        "Rare"
+        "Rare",
+        "Sunken Empire"
       ],
       "uuid": "Compendium.pf1-next.races.Item.3lV30qfiQaWKB0sp",
       "weaponProficiencies": []
@@ -2599,7 +2601,7 @@
       },
       "structuredChangesCount": 5,
       "tags": [
-        "Eastern (Tian Xia)",
+        "Eastern (Far East)",
         "Rare"
       ],
       "uuid": "Compendium.pf1-next.races.Item.ZVzH0qb1Tqety6fU",
@@ -2874,7 +2876,7 @@
       },
       "structuredChangesCount": 4,
       "tags": [
-        "Eastern (Casmaron)",
+        "Eastern (Central Continent)",
         "Geniekin",
         "Planetouched",
         "Uncommon"
@@ -3232,7 +3234,7 @@
       },
       "structuredChangesCount": 3,
       "tags": [
-        "Eastern (Tian Xia)",
+        "Eastern (Far East)",
         "Rare"
       ],
       "uuid": "Compendium.pf1-next.races.Item.aQ8RQYKVd2hqI4jh",
@@ -3344,7 +3346,7 @@
       "structuredChangesCount": 3,
       "tags": [
         "Rare",
-        "Western (Arcadia)"
+        "Western (Western Continent)"
       ],
       "uuid": "Compendium.pf1-next.races.Item.apWl6JIJ8U8p0azq",
       "weaponProficiencies": []
@@ -3398,7 +3400,7 @@
       "structuredChangesCount": 3,
       "tags": [
         "Rare",
-        "Western (Arcadia)"
+        "Western (Western Continent)"
       ],
       "uuid": "Compendium.pf1-next.races.Item.MF8vCjLIGTmJl3Mo",
       "weaponProficiencies": []
@@ -3474,7 +3476,7 @@
       },
       "structuredChangesCount": 5,
       "tags": [
-        "Eastern (Casmaron)",
+        "Eastern (Central Continent)",
         "Geniekin",
         "Planetouched"
       ],
@@ -3586,7 +3588,7 @@
       },
       "structuredChangesCount": 4,
       "tags": [
-        "Eastern (Casmaron)",
+        "Eastern (Central Continent)",
         "Geniekin",
         "Planetouched",
         "Uncommon"
@@ -3643,7 +3645,7 @@
       "structuredChangesCount": 3,
       "tags": [
         "Bestiary",
-        "Western (Arcadia)"
+        "Western (Western Continent)"
       ],
       "uuid": "Compendium.pf1-next.races.Item.ryBQiQNP6ZrkwZCy",
       "weaponProficiencies": []
@@ -3695,7 +3697,7 @@
       },
       "structuredChangesCount": 6,
       "tags": [
-        "Eastern (Tian Xia)",
+        "Eastern (Far East)",
         "Rare"
       ],
       "uuid": "Compendium.pf1-next.races.Item.yAS41rHv0WzDmuRm",
@@ -3982,7 +3984,7 @@
       },
       "structuredChangesCount": 4,
       "tags": [
-        "Eastern (Casmaron)",
+        "Eastern (Central Continent)",
         "Geniekin",
         "Planetouched",
         "Uncommon"
@@ -4038,7 +4040,7 @@
       },
       "structuredChangesCount": 5,
       "tags": [
-        "Eastern (Casmaron)",
+        "Eastern (Central Continent)",
         "Rare"
       ],
       "uuid": "Compendium.pf1-next.races.Item.VkQBqlEG8GPmNnzI",
@@ -4141,7 +4143,7 @@
       },
       "structuredChangesCount": 6,
       "tags": [
-        "Eastern (Casmaron)",
+        "Eastern (Central Continent)",
         "Rare"
       ],
       "uuid": "Compendium.pf1-next.races.Item.Yder5QR51sDl5X0n",
@@ -4196,7 +4198,7 @@
       },
       "structuredChangesCount": 6,
       "tags": [
-        "Eastern (Tian Xia)",
+        "Eastern (Far East)",
         "Rare"
       ],
       "uuid": "Compendium.pf1-next.races.Item.Vaf5bV3wpk24pVt2",
@@ -4247,7 +4249,7 @@
       "structuredChangesCount": 4,
       "tags": [
         "Rare",
-        "Western (Arcadia)"
+        "Western (Western Continent)"
       ],
       "uuid": "Compendium.pf1-next.races.Item.PsRZOF49ZKtorZbs",
       "weaponProficiencies": []

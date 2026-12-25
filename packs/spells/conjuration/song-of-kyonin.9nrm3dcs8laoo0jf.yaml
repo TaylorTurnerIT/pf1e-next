@@ -5,7 +5,7 @@ _stats:
   createdTime: 1789624816861
 folder: Ix6Dc5gXEobiIHKD
 img: icons/magic/control/silhouette-hold-beam-blue.webp
-name: Song of Kyonin
+name: Song of Elven Forest Realm
 system:
   actions:
     j2wgfhy861eyv0xy:
@@ -34,10 +34,10 @@ system:
   description:
     summary: Enhance your bardic performance to grant fast healing to three creatures.
     value: >-
-      <p>Certain elven bards of Kyonin are known for the restorative power of
+      <p>Certain elven bards of Elven Forest Realm are known for the restorative power of
       their performances-mostly as a result of this spell. You must have a
       bardic performance in effect to cast this spell (although this spell is
-      called <i>song of Kyonin</i>, the bardic performance need not be singing).
+      called <i>song of Elven Forest Realm</i>, the bardic performance need not be singing).
       As long as that performance continues, up to 3 creatures affected by the
       performance gain fast healing 2. When this bardic performance ends or you
       change to a different bardic performance, the fast healing granted by this

@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "original_book_verified": false,
-  "durationMs": 4644,
-  "packsDir": "/Users/taylor/Projects/pf1e-next/packs/next-overrides",
+  "durationMs": 14910,
+  "packsDir": "/Users/taylor/.t3/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32/antigravity-acp/worktrees/a00bba3b-d9f6-4457-af07-768636bc8f19/swarm-w14-fix-packs-compilers-6aeab3ff-pf1e-next/packs/next-overrides",
   "totalPacksLoaded": 15,
   "packsLoaded": [
     "compiled_feats_prereqs.json",
@@ -30,20 +30,20 @@
     },
     {
       "filename": "compiled_spell_effect_links.json",
-      "mountedEntries": 2600,
-      "totalRules": 5336,
+      "mountedEntries": 2589,
+      "totalRules": 5234,
       "metadataRecords": 0
     },
     {
       "filename": "compiled_item_rules.json",
-      "mountedEntries": 4747,
-      "totalRules": 7002,
+      "mountedEntries": 4551,
+      "totalRules": 6459,
       "metadataRecords": 0
     },
     {
       "filename": "compiled_trait_rules.json",
-      "mountedEntries": 2696,
-      "totalRules": 3504,
+      "mountedEntries": 3630,
+      "totalRules": 3005,
       "metadataRecords": 0
     },
     {
@@ -54,8 +54,8 @@
     },
     {
       "filename": "compiled_class_abilities.json",
-      "mountedEntries": 2478,
-      "totalRules": 3224,
+      "mountedEntries": 2452,
+      "totalRules": 3196,
       "metadataRecords": 0
     },
     {
@@ -73,7 +73,7 @@
     {
       "filename": "curated_spell_buffs.json",
       "mountedEntries": 126,
-      "totalRules": 284,
+      "totalRules": 288,
       "metadataRecords": 0
     },
     {
@@ -96,14 +96,14 @@
     },
     {
       "filename": "compiled_companions_rhd_ue.json",
-      "mountedEntries": 2,
-      "totalRules": 2,
-      "metadataRecords": 290
+      "mountedEntries": 3,
+      "totalRules": 3,
+      "metadataRecords": 289
     },
     {
       "filename": "eitr_2021_overrides.json",
       "mountedEntries": 16,
-      "totalRules": 22,
+      "totalRules": 23,
       "metadataRecords": 0
     },
     {
@@ -114,34 +114,34 @@
     }
   ],
   "counts": {
-    "manifestTotalValidatedRuleElements": 20079,
+    "manifestTotalValidatedRuleElements": 18913,
     "manifestInvalidRuleElements": 0,
     "manifestDanglingLegacyPf1Uuids": 0,
-    "loadedRuleElements": 20079,
-    "nestedRulesAudited": 2750,
-    "mountedEntries": 13119,
-    "metadataOnlyRecords": 6238,
+    "loadedRuleElements": 18913,
+    "nestedRulesAudited": 2659,
+    "mountedEntries": 13821,
+    "metadataOnlyRecords": 6237,
     "ruleKeyCounts": {
       "ActionTrigger": 47,
       "ArchetypeReplace": 183,
       "Aura": 127,
       "ChoiceSet": 104,
-      "CriticalSpec": 31,
+      "CriticalSpec": 32,
       "DamageDice": 162,
-      "FlatModifier": 7624,
+      "FlatModifier": 6550,
       "GrantItem": 681,
       "MetamagicModifier": 109,
       "PolymorphForm": 124,
       "ResistanceDR": 861,
-      "RollOption": 7396,
-      "SpellEffectLink": 2600,
-      "StatReplacement": 30
+      "RollOption": 7274,
+      "SpellEffectLink": 2589,
+      "StatReplacement": 70
     },
-    "totalPipelineRuns": 82775
+    "totalPipelineRuns": 89639
   },
   "law1FormulaAndRuntime": {
-    "entriesChecked": 13119,
-    "formulaStringsChecked": 457,
+    "entriesChecked": 13821,
+    "formulaStringsChecked": 443,
     "abilityScoresTested": [
       8,
       10,
@@ -165,59 +165,13 @@
     "nonFiniteValues": 0,
     "formulaSyntaxErrors": 0,
     "unsupportedFunctionErrors": 0,
-    "unresolvedAtRefCount": 4,
-    "unresolvedAtRefUnique": [
-      "bow_enhancement",
-      "protection_judgment_ac_bonus",
-      "rounds_stationary",
-      "skill.intimidate.rank"
-    ],
+    "unresolvedAtRefCount": 0,
+    "unresolvedAtRefUnique": [],
     "nonNumericAtRefCount": 0,
-    "findings": [
-      {
-        "law": 1,
-        "category": "UNRESOLVED_AT_REF",
-        "pack": "compiled_item_rules.json",
-        "entryId": "item:earth_root_boots",
-        "name": "Earth Root Boots",
-        "ruleKey": "FlatModifier",
-        "selector": "cmd",
-        "detail": "value \"min(10, @rounds_stationary)\" references path(s) absent from pipeline rollData: rounds_stationary"
-      },
-      {
-        "law": 1,
-        "category": "UNRESOLVED_AT_REF",
-        "pack": "compiled_item_rules.json",
-        "entryId": "item:inquisitor_s_bastion_vambraces",
-        "name": "Inquisitor's Bastion Vambraces",
-        "ruleKey": "FlatModifier",
-        "selector": "cmd",
-        "detail": "value \"@protection_judgment_ac_bonus\" references path(s) absent from pipeline rollData: protection_judgment_ac_bonus"
-      },
-      {
-        "law": 1,
-        "category": "UNRESOLVED_AT_REF",
-        "pack": "compiled_item_rules.json",
-        "entryId": "item:tuned_bowstring",
-        "name": "Tuned Bowstring",
-        "ruleKey": "FlatModifier",
-        "selector": "all-skills",
-        "detail": "value \"@bow_enhancement\" references path(s) absent from pipeline rollData: bow_enhancement"
-      },
-      {
-        "law": 1,
-        "category": "UNRESOLVED_AT_REF",
-        "pack": "compiled_item_rules.json",
-        "entryId": "feat:martial_dominance",
-        "name": "Martial Dominance",
-        "ruleKey": "FlatModifier",
-        "selector": "skill:intimidate",
-        "detail": "value \"max(@attributes.bab.total - @skill.intimidate.rank, 0)\" references path(s) absent from pipeline rollData: skill.intimidate.rank"
-      }
-    ]
+    "findings": []
   },
   "law2SelectorsAndNoOps": {
-    "flatModifierSelectorInstances": 9358,
+    "flatModifierSelectorInstances": 7939,
     "uniqueFlatModifierSelectors": 150,
     "selectorClassificationCounts": {
       "PIPELINE_STAGE4_CONSUMED": 109,
@@ -225,17 +179,18 @@
       "UNREGISTERED_OR_DEAD_SELECTOR": 31
     },
     "selectorInstanceClassificationCounts": {
-      "PIPELINE_STAGE4_CONSUMED": 9194,
-      "DOWNSTREAM_RESOLVER_CONSUMED": 91,
-      "UNREGISTERED_OR_DEAD_SELECTOR": 73
+      "PIPELINE_STAGE4_CONSUMED": 7781,
+      "DOWNSTREAM_RESOLVER_CONSUMED": 86,
+      "UNREGISTERED_OR_DEAD_SELECTOR": 72
     },
-    "otherRuleSelectorsChecked": 223,
+    "otherRuleSelectorsChecked": 264,
     "otherDeadSelectors": 0,
     "entryActivationCounts": {
-      "PRODUCED_EFFECT": 12103,
-      "SILENT_NOOP_WHEN_ACTIVE": 9,
-      "EXPECTED_CONTEXTUAL_GATED": 451,
-      "NON_PIPELINE_METADATA_RULE": 556
+      "PRODUCED_MECHANICAL_DELTA": 5482,
+      "METADATA_ROLL_OPTION_ONLY": 5922,
+      "SILENT_NOOP_WHEN_ACTIVE": 1,
+      "EXPECTED_CONTEXTUAL_GATED": 1841,
+      "NON_PIPELINE_METADATA_RULE": 575
     },
     "deadSelectorsTop25": [
       {
@@ -312,16 +267,6 @@
         "law": 2,
         "category": "UNREGISTERED_OR_DEAD_SELECTOR",
         "pack": "compiled_class_abilities.json",
-        "entryId": "20BVDykhKwxC2eca",
-        "name": "Benefit of Wisdom",
-        "ruleKey": "FlatModifier",
-        "selector": "skill:ability:int",
-        "detail": "4 instance(s). Non-canonical skill selector (not in CANONICAL_SKILLS; never projected by all-skills)."
-      },
-      {
-        "law": 2,
-        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "pack": "compiled_class_abilities.json",
         "entryId": "Po86Ft2nHRNpNogi",
         "name": "Piercing",
         "ruleKey": "FlatModifier",
@@ -357,6 +302,26 @@
         "ruleKey": "FlatModifier",
         "selector": "sense:lifesense",
         "detail": "2 instance(s). Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
+      },
+      {
+        "law": 2,
+        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
+        "pack": "compiled_item_rules.json",
+        "entryId": "buff:true_seeing",
+        "name": "True Seeing",
+        "ruleKey": "FlatModifier",
+        "selector": "sense:true-seeing",
+        "detail": "2 instance(s). Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
+      },
+      {
+        "law": 2,
+        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
+        "pack": "compiled_class_abilities.json",
+        "entryId": "4O9Xj4DdzpPmwYB9",
+        "name": "Shattered Psyche Curse",
+        "ruleKey": "FlatModifier",
+        "selector": "skill:ability:int",
+        "detail": "2 instance(s). Non-canonical skill selector (not in CANONICAL_SKILLS; never projected by all-skills)."
       },
       {
         "law": 2,
@@ -477,107 +442,17 @@
         "ruleKey": "FlatModifier",
         "selector": "rage-duration-rounds",
         "detail": "1 instance(s). No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
-      },
-      {
-        "law": 2,
-        "category": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "pack": "compiled_item_rules.json",
-        "entryId": "buff:true_seeing",
-        "name": "True Seeing",
-        "ruleKey": "FlatModifier",
-        "selector": "sense:true-seeing",
-        "detail": "1 instance(s). Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
       }
     ],
     "silentNoOpsTop25": [
       {
         "law": 2,
         "category": "SILENT_NOOP_WHEN_ACTIVE",
-        "pack": "compiled_class_abilities.json",
-        "entryId": "20BVDykhKwxC2eca",
-        "name": "Benefit of Wisdom",
-        "ruleKey": "FlatModifier",
-        "selector": "skill:ability:int",
-        "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
-      },
-      {
-        "law": 2,
-        "category": "SILENT_NOOP_WHEN_ACTIVE",
-        "pack": "compiled_class_abilities.json",
-        "entryId": "FvcDu5fIjym65YS8",
-        "name": "Wisdom of the Ages",
-        "ruleKey": "FlatModifier",
-        "selector": "skill:ability:int",
-        "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
-      },
-      {
-        "law": 2,
-        "category": "SILENT_NOOP_WHEN_ACTIVE",
-        "pack": "compiled_class_abilities.json",
-        "entryId": "HGkzeHj4l5WGcaPV",
-        "name": "Charm of Wisdom",
-        "ruleKey": "FlatModifier,FlatModifier,FlatModifier",
-        "selector": "skill:bluff",
-        "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
-      },
-      {
-        "law": 2,
-        "category": "SILENT_NOOP_WHEN_ACTIVE",
-        "pack": "compiled_class_abilities.json",
-        "entryId": "OVgKFw1tfetZhvM7",
-        "name": "Inspired Rhetoric",
-        "ruleKey": "FlatModifier,FlatModifier,FlatModifier",
-        "selector": "skill:diplomacy",
-        "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
-      },
-      {
-        "law": 2,
-        "category": "SILENT_NOOP_WHEN_ACTIVE",
-        "pack": "compiled_class_abilities.json",
-        "entryId": "e9uWh9dJrrmQ2VPP",
-        "name": "Righteous Infiltration",
-        "ruleKey": "FlatModifier,FlatModifier",
-        "selector": "skill:intimidate",
-        "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
-      },
-      {
-        "law": 2,
-        "category": "SILENT_NOOP_WHEN_ACTIVE",
-        "pack": "compiled_class_abilities.json",
-        "entryId": "kYVyZ854gTAuNt21",
-        "name": "Whispered Glimpses",
-        "ruleKey": "FlatModifier,FlatModifier",
-        "selector": "skill:perception",
-        "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
-      },
-      {
-        "law": 2,
-        "category": "SILENT_NOOP_WHEN_ACTIVE",
         "pack": "compiled_item_rules.json",
         "entryId": "buff:blood_rage_spell",
         "name": "Blood Rage (Spell)",
-        "ruleKey": "FlatModifier",
+        "ruleKey": "FlatModifier,FlatModifier",
         "selector": "ac",
-        "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
-      },
-      {
-        "law": 2,
-        "category": "SILENT_NOOP_WHEN_ACTIVE",
-        "pack": "compiled_trait_rules.json",
-        "entryId": "trait:defender_of_the_society_fighter_pathfinder_society",
-        "name": "Defender of the Society (Fighter, Pathfinder Society)",
-        "ruleKey": "FlatModifier",
-        "selector": "ac",
-        "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
-      },
-      {
-        "law": 2,
-        "category": "SILENT_NOOP_WHEN_ACTIVE",
-        "pack": "compiled_trait_rules.json",
-        "entryId": "trait:pragmatic_activator",
-        "name": "Pragmatic Activator",
-        "ruleKey": "FlatModifier",
-        "selector": "skill:useMagicDevice",
         "detail": "Mounted unconditionally at L12 with ChoiceSets populated and zero predicates, yet Stage 1-5 produced zero delta."
       }
     ],
@@ -646,15 +521,6 @@
         "note": "Non-canonical skill selector (not in CANONICAL_SKILLS; never projected by all-skills)."
       },
       {
-        "selector": "skill:ability:int",
-        "count": 4,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_class_abilities.json",
-        "sampleEntryId": "20BVDykhKwxC2eca",
-        "sampleName": "Benefit of Wisdom",
-        "note": "Non-canonical skill selector (not in CANONICAL_SKILLS; never projected by all-skills)."
-      },
-      {
         "selector": "spell-penetration",
         "count": 4,
         "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
@@ -689,6 +555,24 @@
         "sampleEntryId": "cqNz3JulUhveVipu",
         "sampleName": "Lifesense (4 pts)",
         "note": "Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
+      },
+      {
+        "selector": "sense:true-seeing",
+        "count": 2,
+        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
+        "samplePack": "compiled_item_rules.json",
+        "sampleEntryId": "buff:true_seeing",
+        "sampleName": "True Seeing",
+        "note": "Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
+      },
+      {
+        "selector": "skill:ability:int",
+        "count": 2,
+        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
+        "samplePack": "compiled_class_abilities.json",
+        "sampleEntryId": "4O9Xj4DdzpPmwYB9",
+        "sampleName": "Shattered Psyche Curse",
+        "note": "Non-canonical skill selector (not in CANONICAL_SKILLS; never projected by all-skills)."
       },
       {
         "selector": "skill:ability:str",
@@ -799,15 +683,6 @@
         "note": "No consumer in pipeline.ts Stages 2-5 or module/combat-next/ reads this selector key."
       },
       {
-        "selector": "sense:true-seeing",
-        "count": 1,
-        "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
-        "samplePack": "compiled_item_rules.json",
-        "sampleEntryId": "buff:true_seeing",
-        "sampleName": "True Seeing",
-        "note": "Movement/sense selector stored in stage3.totals only; never consumed by Stage 4 derived totals or combat-next resolvers."
-      },
-      {
         "selector": "skill:ability:wis",
         "count": 1,
         "classification": "UNREGISTERED_OR_DEAD_SELECTOR",
@@ -864,17 +739,17 @@
     ]
   },
   "law3Reversibility": {
-    "entriesChecked": 13119,
-    "entriesPassed": 13119,
+    "entriesChecked": 13821,
+    "entriesPassed": 13821,
     "entriesFailed": 0,
-    "stage5NonMutationChecked": 13119,
-    "stage5NonMutationPassed": 13119,
+    "stage5NonMutationChecked": 13821,
+    "stage5NonMutationPassed": 13821,
     "stage5NonMutationFailed": 0,
     "baseContextUnmutated": true,
     "findings": []
   },
   "law4AmfAndAbilityType": {
-    "entriesWithDeclaredAbilityType": 4757,
+    "entriesWithDeclaredAbilityType": 4702,
     "monsterCatalogMetadataCount": 430,
     "monsterCatalogAbilityTypes": {
       "ex": 103,
@@ -883,18 +758,18 @@
       "su": 95
     },
     "mountedAbilityTypeCounts": {
-      "ex": 513,
-      "null": 425,
-      "sp": 393,
-      "spell": 2170,
-      "su": 1256
+      "ex": 499,
+      "null": 421,
+      "sp": 392,
+      "spell": 2140,
+      "su": 1250
     },
-    "suSpSpellEntriesChecked": 3819,
-    "suSpSpellRulesSuppressed": 6978,
+    "suSpSpellEntriesChecked": 3782,
+    "suSpSpellRulesSuppressed": 6857,
     "suSpSpellLeaks": 0,
-    "exEntriesChecked": 513,
+    "exEntriesChecked": 499,
     "exRulesOverSuppressed": 0,
-    "nullEntriesChecked": 425,
+    "nullEntriesChecked": 421,
     "nullEntriesWithRulesSuppressed": 0,
     "exemptOrStructuralPreserved": 2,
     "findings": []

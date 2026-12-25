@@ -5,7 +5,7 @@
   "irTotalRecords": 20484,
   "original_book_verified": false,
   "validationGate": {
-    "totalRuleElementsValidated": 20079,
+    "totalRuleElementsValidated": 18913,
     "invalidRuleElements": 0,
     "danglingLegacyPf1Uuids": 0,
     "ruleElementCountsByKey": {
@@ -13,16 +13,16 @@
       "ArchetypeReplace": 183,
       "Aura": 127,
       "ChoiceSet": 104,
-      "CriticalSpec": 31,
+      "CriticalSpec": 32,
       "DamageDice": 162,
-      "FlatModifier": 7624,
+      "FlatModifier": 6550,
       "GrantItem": 681,
       "MetamagicModifier": 109,
       "PolymorphForm": 124,
       "ResistanceDR": 861,
-      "RollOption": 7396,
-      "SpellEffectLink": 2600,
-      "StatReplacement": 30
+      "RollOption": 7274,
+      "SpellEffectLink": 2589,
+      "StatReplacement": 70
     }
   },
   "semanticParityGate": {
@@ -82,21 +82,21 @@
       "baselineCoreBuffs": 185,
       "baselineCoveragePct": 6.11,
       "applicableSpells": 2780,
-      "compiledSpellLinks": 2600,
-      "applicableCoveragePct": 93.53,
-      "allCoreSpellsCoveragePct": 85.87,
+      "compiledSpellLinks": 2589,
+      "applicableCoveragePct": 93.13,
+      "allCoreSpellsCoveragePct": 85.5,
       "skippedInstantaneousNonEffect": 248,
       "byLinkKind": {
-        "buff-defense": 428,
+        "buff-defense": 412,
         "content-buff-inline": 114,
         "core-buff-uuid": 70,
-        "curated-spell-overlay": 13,
-        "debuff-condition": 1352,
+        "curated-spell-overlay": 14,
+        "debuff-condition": 1346,
         "figment-illusion": 206,
         "polymorph": 104,
         "shadow-magic": 5,
-        "structured-area-save": 42,
-        "structured-descriptor": 110,
+        "structured-area-save": 46,
+        "structured-descriptor": 116,
         "structured-subschool": 156
       },
       "validationErrors": 0
@@ -106,17 +106,17 @@
       "baselineStructuredChanges": 536,
       "baselineStructuredChangesPct": 7.5,
       "primaryProseOnlyBacklog": 6192,
-      "primaryProseOnlyAutomated": 3868,
-      "primaryProseOnlyAutomationPct": 62.47,
-      "overallAutomatedDocs": 4711,
-      "overallAutomationPct": 65.88,
+      "primaryProseOnlyAutomated": 3683,
+      "primaryProseOnlyAutomationPct": 59.48,
+      "overallAutomatedDocs": 4515,
+      "overallAutomationPct": 63.14,
       "perPack": {
         "pf1-core/magic-items": {
           "totalDocs": 220,
           "baselineStructuredChanges": 85,
           "baselineProseOnly": 49,
-          "automatedTotal": 181,
-          "automatedTotalPct": 82.27,
+          "automatedTotal": 180,
+          "automatedTotalPct": 81.82,
           "proseOnlyAutomated": 24,
           "proseOnlyAutomationPct": 48.98
         },
@@ -124,35 +124,35 @@
           "totalDocs": 2851,
           "baselineStructuredChanges": 92,
           "baselineProseOnly": 2646,
-          "automatedTotal": 1957,
-          "automatedTotalPct": 68.64,
-          "proseOnlyAutomated": 1775,
-          "proseOnlyAutomationPct": 67.08
+          "automatedTotal": 1899,
+          "automatedTotalPct": 66.61,
+          "proseOnlyAutomated": 1719,
+          "proseOnlyAutomationPct": 64.97
         },
         "pf1-core/feats": {
           "totalDocs": 390,
           "baselineStructuredChanges": 46,
           "baselineProseOnly": 255,
-          "automatedTotal": 236,
-          "automatedTotalPct": 60.51,
-          "proseOnlyAutomated": 121,
-          "proseOnlyAutomationPct": 47.45
+          "automatedTotal": 230,
+          "automatedTotalPct": 58.97,
+          "proseOnlyAutomated": 115,
+          "proseOnlyAutomationPct": 45.1
         },
         "pf1-content/pf-feats": {
           "totalDocs": 3251,
           "baselineStructuredChanges": 40,
           "baselineProseOnly": 3203,
-          "automatedTotal": 1976,
-          "automatedTotalPct": 60.78,
-          "proseOnlyAutomated": 1931,
-          "proseOnlyAutomationPct": 60.29
+          "automatedTotal": 1853,
+          "automatedTotalPct": 57.0,
+          "proseOnlyAutomated": 1808,
+          "proseOnlyAutomationPct": 56.45
         },
         "pf1-core/buffs": {
           "totalDocs": 185,
           "baselineStructuredChanges": 131,
           "baselineProseOnly": 30,
-          "automatedTotal": 152,
-          "automatedTotalPct": 82.16,
+          "automatedTotal": 151,
+          "automatedTotalPct": 81.62,
           "proseOnlyAutomated": 16,
           "proseOnlyAutomationPct": 53.33
         },
@@ -160,8 +160,8 @@
           "totalDocs": 254,
           "baselineStructuredChanges": 142,
           "baselineProseOnly": 9,
-          "automatedTotal": 209,
-          "automatedTotalPct": 82.28,
+          "automatedTotal": 202,
+          "automatedTotalPct": 79.53,
           "proseOnlyAutomated": 1,
           "proseOnlyAutomationPct": 11.11
         }
@@ -171,10 +171,10 @@
         "ChoiceSet": 68,
         "CriticalSpec": 12,
         "DamageDice": 63,
-        "FlatModifier": 3228,
+        "FlatModifier": 2760,
         "MetamagicModifier": 91,
         "ResistanceDR": 344,
-        "RollOption": 3079,
+        "RollOption": 2995,
         "StatReplacement": 8
       },
       "validationErrors": 0
@@ -192,11 +192,11 @@
         "ChoiceSet": 7,
         "CriticalSpec": 14,
         "DamageDice": 2,
-        "FlatModifier": 2613,
+        "FlatModifier": 2148,
         "MetamagicModifier": 2,
         "ResistanceDR": 102,
-        "RollOption": 697,
-        "StatReplacement": 4
+        "RollOption": 661,
+        "StatReplacement": 6
       },
       "validationErrors": 0
     },
@@ -214,28 +214,28 @@
       "subfolderFolderDocsSkipped": 30,
       "subfolderScanned": 685,
       "subfolderCount": 474,
-      "compiledCount": 2478,
-      "classAbilitiesCount": 2478,
+      "compiledCount": 2452,
+      "classAbilitiesCount": 2452,
       "classAbilitySubfolderCount": 474,
       "curatedApplied": 205,
-      "wasProseOnlyCount": 351,
-      "totalRuleElements": 3224,
+      "wasProseOnlyCount": 314,
+      "totalRuleElements": 3196,
       "ruleTypeCounts": {
         "ActionTrigger": 15,
         "Aura": 36,
         "ChoiceSet": 8,
         "DamageDice": 27,
-        "FlatModifier": 452,
+        "FlatModifier": 386,
         "GrantItem": 681,
         "ResistanceDR": 157,
         "RollOption": 1840,
-        "StatReplacement": 8
+        "StatReplacement": 46
       },
       "byAbilityType": {
-        "ex": 483,
-        "null": 370,
-        "sp": 393,
-        "su": 1232
+        "ex": 468,
+        "null": 366,
+        "sp": 392,
+        "su": 1226
       },
       "validationErrors": 0
     },
@@ -261,7 +261,7 @@
     },
     "curatedSpellBuffs": {
       "curatedSpellBuffs": 126,
-      "curatedSpellBuffRules": 284,
+      "curatedSpellBuffRules": 288,
       "validationErrors": 0
     },
     "monsterCatalog": {
@@ -329,12 +329,12 @@
       "legacyUuidCount": 0,
       "racialHdCount": 13,
       "racialHdFoldersSkipped": 0,
-      "totalRulesCount": 2,
+      "totalRulesCount": 3,
       "ultimateEquipmentDocumentResultsCount": 398,
       "ultimateEquipmentFoldersSkipped": 0,
       "ultimateEquipmentResultsCount": 3851,
       "ultimateEquipmentTablesCount": 269,
-      "companionsRhdUeRules": 2,
+      "companionsRhdUeRules": 3,
       "validationErrors": 0
     },
     "eitr2021": {
@@ -350,20 +350,20 @@
     }
   },
   "outputFileSizesBytes": {
-    "compiled_archetype_rules.json": 197526,
-    "compiled_class_abilities.json": 2826132,
-    "compiled_companions_rhd_ue.json": 1524480,
-    "compiled_equipment_catalog.json": 2093668,
-    "compiled_feats_prereqs.json": 922899,
-    "compiled_item_rules.json": 2435865,
-    "compiled_monster_catalog.json": 392483,
-    "compiled_mythic_tech.json": 305252,
-    "compiled_races_catalog.json": 94418,
-    "compiled_spell_effect_links.json": 1767817,
-    "compiled_trait_rules.json": 1472904,
-    "curated_consumables.json": 77779,
-    "curated_spell_buffs.json": 201682,
-    "eitr_2021_overrides.json": 41307,
+    "compiled_archetype_rules.json": 197534,
+    "compiled_class_abilities.json": 2842267,
+    "compiled_companions_rhd_ue.json": 1524957,
+    "compiled_equipment_catalog.json": 2093746,
+    "compiled_feats_prereqs.json": 924120,
+    "compiled_item_rules.json": 2314106,
+    "compiled_monster_catalog.json": 392501,
+    "compiled_mythic_tech.json": 305066,
+    "compiled_races_catalog.json": 94648,
+    "compiled_spell_effect_links.json": 1750806,
+    "compiled_trait_rules.json": 1396728,
+    "curated_consumables.json": 77761,
+    "curated_spell_buffs.json": 203974,
+    "eitr_2021_overrides.json": 41739,
     "manifest.json": 3584
   }
 }

@@ -228,13 +228,18 @@ function makeBaseInput(level: number, classes: Readonly<Record<string, number>>)
   };
 }
 
-function extractOwnToggleMap(rules: readonly PF1RuleElementSource[]): Record<string, boolean> {
-  const toggles: Record<string, boolean> = {};
+function extractOwnToggleMap(rules: readonly PF1RuleElementSource[]): Record<string, boolean | string> {
+  const toggles: Record<string, boolean | string> = {};
   for (const r of rules) {
     if (r.key === "RollOption") {
-      const opt = (r as { option?: unknown }).option;
-      if (typeof opt === "string" && opt.length > 0) {
-        toggles[opt] = true;
+      const ro = r as { option?: unknown; suboptions?: ReadonlyArray<{ value?: unknown }> };
+      if (typeof ro.option === "string" && ro.option.length > 0) {
+        if (Array.isArray(ro.suboptions) && ro.suboptions.length > 0 && typeof ro.suboptions[0]?.value === "string" && ro.suboptions[0].value.length > 0) {
+          toggles[ro.option] = ro.suboptions[0].value;
+        }
+        else {
+          toggles[ro.option] = true;
+        }
       }
     }
   }

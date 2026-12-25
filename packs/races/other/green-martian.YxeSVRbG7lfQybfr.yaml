@@ -25,6 +25,8 @@ system:
       type: racial
   classSkills:
     - survival
+  creatureTypes:
+    - monstrousHumanoid
   contextNotes:
     yCvz9Ybf42EW361b:
       target: allSavingThrows

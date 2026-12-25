@@ -564,12 +564,12 @@ describe("Wave C4 (Part 2) — Curated Spells & Buffs Overlay + Structured Spell
 
     expect(manifest.files[COMPILED_PACK_FILENAMES.curatedSpellBuffs]?.bytes).toBeGreaterThan(0);
     expect(manifest.counts.curatedSpellBuffs).toBe(126);
-    expect(manifest.counts.curatedSpellBuffRules).toBe(284);
+    expect(manifest.counts.curatedSpellBuffRules).toBe(288);
     expect(manifest.counts.totalValidatedRuleElements).toBe(
       report.validationGate.totalRuleElementsValidated,
     );
     expect(report.domains.curatedSpellBuffs.curatedSpellBuffs).toBe(126);
-    expect(report.domains.curatedSpellBuffs.curatedSpellBuffRules).toBe(284);
+    expect(report.domains.curatedSpellBuffs.curatedSpellBuffRules).toBe(288);
 
     expect(index.getStats().curatedSpellBuffCount).toBe(126);
     expect(index.getAllCuratedSpellBuffs()).toHaveLength(126);

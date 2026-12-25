@@ -5,7 +5,7 @@ _stats:
   createdTime: 1789626081231
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/bolas.png
-name: Shoanti Bolas
+name: Plateau-Warrior Bolas
 system:
   actions:
     12chvt3ipiua6tbo:
@@ -36,7 +36,7 @@ system:
         value: '10'
       sort: 0
   baseTypes:
-    - Shoanti Bolas
+    - Plateau-Warrior Bolas
   description:
     unidentified: >-
       <p>This spiked bolas functions as a standard bolas, but deals lethal

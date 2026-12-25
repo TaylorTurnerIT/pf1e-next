@@ -3,7 +3,7 @@ _key: '!tables!HMFEavTWWIUHvXfB'
 _stats:
   coreVersion: '14.370'
   createdTime: 1789626883721
-description: <p><strong>Source</strong> Inner Sea Magic pg. 13</p>
+description: <p><strong>Source</strong> Inland Sea Magic pg. 13</p>
 displayRoll: true
 formula: d100
 img: icons/magic/earth/explosion-lava-stone-green.webp
@@ -51,8 +51,8 @@ results:
       coreVersion: '13.346'
     description: >-
       Strange music fills the air for CR minutes. Possible choices include the
-      following (roll 1d4): Ulfen battle chants, Chelish opera arias, Desnan
-      prayers, or Vudrani monastic chants. The music instills in those who hear
+      following (roll 1d4): Northlander battle chants, Chelish opera arias, Desnan
+      prayers, or Eastern-Subcontinental monastic chants. The music instills in those who hear
       it a strong urge to sing or dance along. A creature who does so gains a +2
       morale bonus on attack rolls and saving throws for the duration of the
       music.

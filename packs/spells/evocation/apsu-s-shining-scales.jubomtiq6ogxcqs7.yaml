@@ -5,7 +5,7 @@ _stats:
   createdTime: 1789624817089
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
-name: Apsu's Shining Scales
+name: Wayfarer Dragon's Shining Scales
 system:
   actions:
     bnagq67m2rqddvsp:
@@ -44,14 +44,14 @@ system:
       reduction as if they were good and silver weapons.  Whenever you attack
       with a breath weapon (including effects that are similar to a dragon's
       breath weapon, such as an <i>elixir of dragon breath</i> or the
-      <i>dragon's breath</i> spell), you can discharge the Apsu's shining scales
+      <i>dragon's breath</i> spell), you can discharge the Wayfarer Dragon's shining scales
       spell as a swift action in order to infuse your breath with silver light,
       causing any evil creature caught within the area of the breath to take a
       -4 penalty on its Reflex save and to lose the benefits of the evasion
       ability against that breath weapon attack. Evil creatures with improved
       evasion are instead treated as if they had only evasion when attempting to
       save against this breath weapon attack.  Clerics, inquisitors, oracles,
-      paladins, and warpriests who worship Apsu add Apsu's shining scales to
+      paladins, and warpriests who worship Wayfarer Dragon add Wayfarer Dragon's shining scales to
       their class spell lists as a 3rd-level spell.</p>
   descriptors:
     - draconic

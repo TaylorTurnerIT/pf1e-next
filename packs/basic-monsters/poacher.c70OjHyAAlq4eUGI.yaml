@@ -71,10 +71,10 @@ items:
         land: 30
       tags:
         - Core
-        - Western (Arcadia)
-        - Eastern (Casmaron)
-        - Northern (Crown of the World)
-        - Southern (Garund)
+        - Western (Western Continent)
+        - Eastern (Central Continent)
+        - Northern (Polar Wastes)
+        - Southern (Southern Continent)
     type: race
   - _id: WtrJ9GzvaIipQIbo
     _key: '!actors.items!c70OjHyAAlq4eUGI.WtrJ9GzvaIipQIbo'
@@ -393,23 +393,23 @@ items:
           ranger selects a combat style, it cannot be
           changed.</p><hr><table><thead><tr><th>Ranger Combat
           Styles</th></tr></thead><tbody><tr><td>@UUID[Compendium.pf1.class-abilities.Item.KKGYpoGUDT4wkglu]{Archery}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.QQctIGRdc3WWFNzO]{Crossbow}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.1c9VhZMYbVPI3ZL0]{Deceptive}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.oqhuuEVURDTmnSKT]{Elemental}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.3opJwTnrQqWhZei2]{Faithful
-          (Achaekek)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.8KUK4IBrWEB5qKxZ]{Faithful
-          (Besmara)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.5Er8rGJqabGahzT7]{Faithful
-          (Calistria)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.ur1lGdXcdfqZk6KJ]{Faithful
+          (Mantis Lord)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.8KUK4IBrWEB5qKxZ]{Faithful
+          (Pirate Queen)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.5Er8rGJqabGahzT7]{Faithful
+          (Wasp Patron)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.ur1lGdXcdfqZk6KJ]{Faithful
           (Cayden
           Cailean)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.hgaghi0o0dFOZ0hU]{Faithful
-          (Desna)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.fK2lwuml78tBIsOD]{Faithful
-          (Erastil)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.qoN8RxObge67Uebz]{Faithful
-          (Gorum)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.AASNQBRvKGW6B2AT]{Faithful
-          (Gozreh)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.axj2Dt51A9XNBgDQ]{Faithful
-          (Iomedae)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.9ws1dCErgU0CQWeE]{Faithful
-          (Irori)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.fPJ6OTQ2WYnFsJKv]{Faithful
-          (Kurgess)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.3ZIJzQ9iJytBB4OH]{Faithful
-          (Lamashtu)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.x7qMMwUXXgs3Q4Z4]{Faithful
-          (Norgorber)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.QjsIOtFzlmpN5B2I]{Faithful
-          (Sarenrae)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.xZ2hoxGiSxIXEQfH]{Faithful
-          (Torag)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.FXOlH8w7IoAsuupZ]{Faithful
-          (Zon-Kuthon)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.x0a5dipMkUCt00I3]{Menacing}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.rQUbN2O8K95Kf2rh]{Mounted
+          (Starfarer)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.fK2lwuml78tBIsOD]{Faithful
+          (Hearthwarden)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.qoN8RxObge67Uebz]{Faithful
+          (Iron Lord)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.AASNQBRvKGW6B2AT]{Faithful
+          (Tempest Patron)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.axj2Dt51A9XNBgDQ]{Faithful
+          (Valor Patron)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.9ws1dCErgU0CQWeE]{Faithful
+          (Perfection Master)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.fPJ6OTQ2WYnFsJKv]{Faithful
+          (Strongman Patron)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.3ZIJzQ9iJytBB4OH]{Faithful
+          (Monster Mother)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.x7qMMwUXXgs3Q4Z4]{Faithful
+          (Veiled Reaper)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.QjsIOtFzlmpN5B2I]{Faithful
+          (Dawnflower)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.xZ2hoxGiSxIXEQfH]{Faithful
+          (Forgefather)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.FXOlH8w7IoAsuupZ]{Faithful
+          (Shadowlord)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.x0a5dipMkUCt00I3]{Menacing}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.rQUbN2O8K95Kf2rh]{Mounted
           Combat}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.WT8Rq0lkraESMpHd]{Natural
           Weapon}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.yERYIr4g2BcBhYdg]{Thrown
           Weapon}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.zyPZcOy3Y1CPGMbi]{Two-Handed

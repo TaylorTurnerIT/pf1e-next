@@ -6,6 +6,9 @@ import fs from "node:fs";
 import * as yaml from "js-yaml";
 import { Listr, ListrErrorTypes } from "listr2";
 
+const manifest = JSON.parse(fs.readFileSync("public/system.json", { encoding: "utf8" }));
+const MANIFEST_PACK_NAMES = new Set((manifest.packs ?? []).map((p) => p.name));
+
 function scan(folder, recursive) {
   return fs.readdirSync(folder, { withFileTypes: true, recursive });
 }
@@ -51,12 +54,13 @@ async function scanPack(pack) {
    * @param parent
    */
   async function analyzeFile(dirent) {
-    if (!dirent.isFile()) return;
+    if (!dirent.isFile() || !dirent.name.endsWith(".yaml")) return;
 
     const entryPath = `${dirent.parentPath}/${dirent.name}`.replaceAll("\\", "/");
 
     const contents = await fs.promises.readFile(entryPath, { encoding: "utf8" });
     const yamlData = yaml.load(contents);
+    if (!yamlData || typeof yamlData !== "object" || typeof yamlData._key !== "string") return;
     const { _id: id, name, folder, _key } = yamlData;
 
     const [_, collection] = _key.split("!");
@@ -89,7 +93,7 @@ async function scanPack(pack) {
 
 new Listr(
   scan("packs", false)
-    .filter((pack) => pack.isDirectory())
+    .filter((pack) => pack.isDirectory() && MANIFEST_PACK_NAMES.has(pack.name))
     .map((pack) => {
       return {
         task: async (_context, task) => {

@@ -4,7 +4,7 @@ _stats:
   coreVersion: '14.370'
   createdTime: 1789626104177
 img: icons/weapons/misc/whip-red-yellow.webp
-name: Faithful (Calistria)
+name: Faithful (Wasp Patron)
 system:
   associations:
     classes:

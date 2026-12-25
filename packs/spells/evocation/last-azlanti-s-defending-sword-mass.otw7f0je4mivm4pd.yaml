@@ -29,10 +29,10 @@ system:
     somatic: true
     verbal: true
   description:
-    summary: As Aroden’s defending sword, but with multiple swords
+    summary: As Fallen Patron’s defending sword, but with multiple swords
     value: >-
       <p>This spell functions as
-      @UUID[Compendium.pf1.spells.Item.naoflbqrlwzbupuv]{Aroden's defending
+      @UUID[Compendium.pf1.spells.Item.naoflbqrlwzbupuv]{Fallen Patron's defending
       sword}, except you can create one sword per 5 caster levels, each of which
       must defend a different creature within range.</p>
   descriptors:

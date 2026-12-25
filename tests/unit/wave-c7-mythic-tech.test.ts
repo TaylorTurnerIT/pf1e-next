@@ -159,7 +159,14 @@ describe("Wave C7-A1: compiled_companions_rhd_ue.json integrity", () => {
     );
     expect(srFeat.rawChanges).toHaveLength(1);
     expect(srFeat.rawChanges[0].operator).toBe("set");
-    expect(srFeat.rules).toHaveLength(0);
+    expect(srFeat.rules).toHaveLength(1);
+    expect(srFeat.rules[0]).toMatchObject({
+      key: "FlatModifier",
+      selector: "sr",
+      bonusType: "untyped",
+      value: "5 + @classes.familiar.level",
+      citation: { page: 83, originalBookVerified: false },
+    });
 
     const familiar = ueCatalog.companionFeatures.find(
       (f: { name: string }) => f.name === "Familiar",

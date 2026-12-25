@@ -523,7 +523,7 @@
           "placement": "sheet-actions",
           "actionCost": "standard",
           "resourceCost": { "poolTag": "qty:medicinal-tonic", "amount": 1, "per": "use" },
-          "citation": { "book": "Pathfinder RPG Halflings of Golarion", "page": 20, "originalBookVerified": false }
+          "citation": { "book": "Pathfinder Companion (PZO9415)", "page": 20, "originalBookVerified": false }
         },
         {
           "key": "FlatModifier",
@@ -534,7 +534,7 @@
           "value": 2,
           "bonusType": "alchemical",
           "predicate": ["self:item-active:medicinal-tonic"],
-          "citation": { "book": "Pathfinder RPG Halflings of Golarion", "page": 20, "originalBookVerified": false }
+          "citation": { "book": "Pathfinder Companion (PZO9415)", "page": 20, "originalBookVerified": false }
         },
         {
           "key": "FlatModifier",
@@ -545,7 +545,7 @@
           "value": -4,
           "bonusType": "penalty",
           "predicate": ["self:item-active:medicinal-tonic"],
-          "citation": { "book": "Pathfinder RPG Halflings of Golarion", "page": 20, "originalBookVerified": false }
+          "citation": { "book": "Pathfinder Companion (PZO9415)", "page": 20, "originalBookVerified": false }
         }
       ]
     },

@@ -27,7 +27,7 @@ system:
   description:
     value: >-
       <p>At 2nd level, when the cavalier deals damage to an opponent with his <a
-      href="https://aonprd.com/HellknightOrders.aspx">Hellknight order’s favored
+      href="https://aonprd.com/HellknightOrders.aspx">Iron Knight order’s favored
       weapon</a>, as a swift action he learns whether that creature’s alignment
       is chaotic, as if he had cast
       @UUID[Compendium.pf1.spells.17eskras8cjynj10]{Detect Chaos} and studied

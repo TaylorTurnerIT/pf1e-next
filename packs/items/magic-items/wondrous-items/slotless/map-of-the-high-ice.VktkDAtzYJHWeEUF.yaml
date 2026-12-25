@@ -15,7 +15,7 @@ system:
       target: skill.survival
       text: >-
         +[[2]] competence to avoid getting lost and to avoid hazards in the
-        Crown of the World
+        Polar Wastes
   creation:
     cost:
       unit: gp
@@ -26,12 +26,12 @@ system:
   description:
     instructions: <p>Add bonus to your caravan manually.</p>
     unidentified: >-
-      <p>This vellum map depicts the Crown of the World, and delineates a path
+      <p>This vellum map depicts the Polar Wastes, and delineates a path
       across the High Ice.</p>
     value: >-
       <p>Studying the map provides a +2 competence bonus on Survival checks to
       avoid getting lost and to avoid hazards in the High Ice region of the
-      Crown of the World, as well as a +5 bonus on caravan Security checks while
+      Polar Wastes, as well as a +5 bonus on caravan Security checks while
       on the High Ice (with the exception of checks made to avoid the effects of
       altitude, extreme cold, or severe weather).</p>
   equipmentSubtype: lightArmor

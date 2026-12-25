@@ -8,11 +8,11 @@ name: Caydenbrew
 system:
   description:
     unidentified: >-
-      <p>This ale is the standard beer drunk in Absalom. The recipe was said to
-      be the last beer <em>Cayden Cailean</em> had before he undertook the Test
+      <p>This ale is the standard beer drunk in Starstone Metropolis. The recipe was said to
+      be the last beer <em>Luckbringer</em> had before he undertook the Test
       of the Starstone. The hops for this beer were originally grown on the Isle
-      of Kortos, but the massive brewery now imports from Andoran and
-      Taldor.</p>
+      of Kortos, but the massive brewery now imports from Free Republic and
+      Old Empire.</p>
   equipped: false
   hp:
     base: 10

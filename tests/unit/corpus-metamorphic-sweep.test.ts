@@ -32,10 +32,10 @@ describe("Corpus-Wide Mount, No-Op, Reversibility & AMF Metamorphic Sweep", () =
     });
 
     expect(report.totalPacksLoaded).toBe(15);
-    expect(report.counts.mountedEntries).toBe(14053);
-    expect(report.counts.manifestTotalValidatedRuleElements).toBe(20079);
+    expect(report.counts.mountedEntries).toBe(13821);
+    expect(report.counts.manifestTotalValidatedRuleElements).toBe(18913);
     expect(report.counts.loadedRuleElements).toBe(report.counts.manifestTotalValidatedRuleElements);
-    expect(report.counts.nestedRulesAudited).toBe(2750);
+    expect(report.counts.nestedRulesAudited).toBe(2659);
     expect(report.counts.totalPipelineRuns).toBeGreaterThan(80000);
     expect(report.durationMs).toBeLessThan(30000);
     expect(fs.existsSync(OUTPUT_REPORT_PATH)).toBe(true);
@@ -48,40 +48,36 @@ describe("Corpus-Wide Mount, No-Op, Reversibility & AMF Metamorphic Sweep", () =
     expect(parsedOnDisk.counts.loadedRuleElements).toBe(report.counts.loadedRuleElements);
   }, 60000);
 
-  it("Law 1: enforces zero runtime crashes, zero NaN/Infinity values, zero unsupported functions, and tracks real formula defects", () => {
-    expect(report.law1FormulaAndRuntime.formulaStringsChecked).toBe(457);
+  it("Law 1: enforces zero runtime crashes, zero NaN/Infinity values, zero unsupported functions, and zero unresolved @refs", () => {
+    expect(report.law1FormulaAndRuntime.formulaStringsChecked).toBe(443);
     expect(report.law1FormulaAndRuntime.runtimeErrors).toBe(0);
     expect(report.law1FormulaAndRuntime.nonFiniteValues).toBe(0);
     expect(report.law1FormulaAndRuntime.unsupportedFunctionErrors).toBe(0);
-    // P1 formula/rollData fixes reduced syntax errors 2 -> 0, non-numeric @size 1 -> 0,
-    // and unresolved @ refs 190 (32 unique) -> 4 (4 actor-external/missing unique vars).
+    // Wave 14: fixed Martial Dominance (@skills.int.rank), companion SR (@classes.familiar.level),
+    // and rejected 3 actor-external unresolvable @refs at compile time (4 -> 0).
     expect(report.law1FormulaAndRuntime.formulaSyntaxErrors).toBe(0);
     expect(report.law1FormulaAndRuntime.nonNumericAtRefCount).toBe(0);
-    expect(report.law1FormulaAndRuntime.unresolvedAtRefCount).toBe(4);
-    expect(report.law1FormulaAndRuntime.unresolvedAtRefUnique).toEqual([
-      "bow_enhancement",
-      "protection_judgment_ac_bonus",
-      "rounds_stationary",
-      "skill.intimidate.rank",
-    ]);
+    expect(report.law1FormulaAndRuntime.unresolvedAtRefCount).toBe(0);
+    expect(report.law1FormulaAndRuntime.unresolvedAtRefUnique).toEqual([]);
   });
 
-  it("Law 2: records exact dead-selector, silent-no-op, and contextual-gated classifications without hiding findings", () => {
+  it("Law 2: records exact dead-selector, silent-no-op, mechanical-delta vs roll-option-only, and contextual-gated classifications", () => {
     expect(report.law2SelectorsAndNoOps.uniqueFlatModifierSelectors).toBe(150);
-    expect(report.law2SelectorsAndNoOps.flatModifierSelectorInstances).toBe(9358);
+    expect(report.law2SelectorsAndNoOps.flatModifierSelectorInstances).toBe(7939);
     expect(report.law2SelectorsAndNoOps.allDeadSelectorBuckets.length).toBe(31);
-    expect(report.law2SelectorsAndNoOps.selectorInstanceClassificationCounts.UNREGISTERED_OR_DEAD_SELECTOR).toBe(73);
-    expect(report.law2SelectorsAndNoOps.otherRuleSelectorsChecked).toBe(223);
+    expect(report.law2SelectorsAndNoOps.selectorInstanceClassificationCounts.UNREGISTERED_OR_DEAD_SELECTOR).toBe(72);
+    expect(report.law2SelectorsAndNoOps.otherRuleSelectorsChecked).toBe(264);
     expect(report.law2SelectorsAndNoOps.otherDeadSelectors).toBe(0);
     expect(report.law2SelectorsAndNoOps.deadSelectorsTop25.length).toBe(25);
-    expect(report.law2SelectorsAndNoOps.silentNoOpsTop25.length).toBe(9);
-    // Wave 2A: consuming skill:<id>/hp:con StatReplacements & all-checks/hp:max selectors
-    // elevated 2 previously contextual-gated entries into active Stage 4 effects (12103 -> 12105).
-    expect(report.law2SelectorsAndNoOps.entryActivationCounts.PRODUCED_EFFECT).toBe(12105);
-    expect(report.law2SelectorsAndNoOps.entryActivationCounts.NON_PIPELINE_METADATA_RULE).toBe(556);
-    expect(report.law2SelectorsAndNoOps.entryActivationCounts.SILENT_NOOP_WHEN_ACTIVE).toBe(9);
+    expect(report.law2SelectorsAndNoOps.silentNoOpsTop25.length).toBe(1);
+    // Wave 14 (#56.W14.5): cleanly separates genuine mechanical deltas from metadata-only RollOption stubs.
+    expect(report.law2SelectorsAndNoOps.entryActivationCounts.PRODUCED_MECHANICAL_DELTA).toBe(5482);
+    expect(report.law2SelectorsAndNoOps.entryActivationCounts.METADATA_ROLL_OPTION_ONLY).toBe(5922);
+    expect(report.law2SelectorsAndNoOps.entryActivationCounts.NON_PIPELINE_METADATA_RULE).toBe(575);
+    expect(report.law2SelectorsAndNoOps.entryActivationCounts.SILENT_NOOP_WHEN_ACTIVE).toBe(1);
     const totalClassified =
-      (report.law2SelectorsAndNoOps.entryActivationCounts.PRODUCED_EFFECT ?? 0)
+      (report.law2SelectorsAndNoOps.entryActivationCounts.PRODUCED_MECHANICAL_DELTA ?? 0)
+      + (report.law2SelectorsAndNoOps.entryActivationCounts.METADATA_ROLL_OPTION_ONLY ?? 0)
       + (report.law2SelectorsAndNoOps.entryActivationCounts.SILENT_NOOP_WHEN_ACTIVE ?? 0)
       + (report.law2SelectorsAndNoOps.entryActivationCounts.EXPECTED_CONTEXTUAL_GATED ?? 0)
       + (report.law2SelectorsAndNoOps.entryActivationCounts.NON_PIPELINE_METADATA_RULE ?? 0);
@@ -99,12 +95,12 @@ describe("Corpus-Wide Mount, No-Op, Reversibility & AMF Metamorphic Sweep", () =
 
   it("Law 4: checks AMF suppression across all abilityType-declared entries (Su/Sp/spell vs Ex vs null)", () => {
     expect(report.law4AmfAndAbilityType.monsterCatalogMetadataCount).toBe(430);
-    expect(report.law4AmfAndAbilityType.entriesWithDeclaredAbilityType).toBe(4757);
-    expect(report.law4AmfAndAbilityType.suSpSpellEntriesChecked).toBe(3819);
-    expect(report.law4AmfAndAbilityType.suSpSpellRulesSuppressed).toBe(6978);
+    expect(report.law4AmfAndAbilityType.entriesWithDeclaredAbilityType).toBe(4702);
+    expect(report.law4AmfAndAbilityType.suSpSpellEntriesChecked).toBe(3782);
+    expect(report.law4AmfAndAbilityType.suSpSpellRulesSuppressed).toBe(6857);
     expect(report.law4AmfAndAbilityType.exemptOrStructuralPreserved).toBe(2);
-    expect(report.law4AmfAndAbilityType.exEntriesChecked).toBe(513);
-    expect(report.law4AmfAndAbilityType.nullEntriesChecked).toBe(425);
+    expect(report.law4AmfAndAbilityType.exEntriesChecked).toBe(499);
+    expect(report.law4AmfAndAbilityType.nullEntriesChecked).toBe(421);
     expect(report.law4AmfAndAbilityType.suSpSpellLeaks).toBe(0);
     expect(report.law4AmfAndAbilityType.exRulesOverSuppressed).toBe(0);
     expect(report.law4AmfAndAbilityType.nullEntriesWithRulesSuppressed).toBe(0);

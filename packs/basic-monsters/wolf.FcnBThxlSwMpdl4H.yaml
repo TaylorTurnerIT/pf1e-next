@@ -107,7 +107,7 @@ items:
       changes:
         vIGW8638:
           _id: vIGW8638
-          formula: 3 + if(lt(@skills.per.rank, 10), 3)
+          formula: 3 + if(gte(@skills.per.rank, 10), 3)
           target: skill.perception
           type: untyped
       description:

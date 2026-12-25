@@ -14,11 +14,16 @@ import argparse
 import json
 import re
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from pf1_next_hygiene import rewrite_canonical_uuids, sanitize_ogl_pi_tree  # noqa: E402
 
 DEFAULT_RACES_DIR = REPO_ROOT / "packs" / "races"
 DEFAULT_OUT_PATH = REPO_ROOT / "packs" / "next-overrides" / "compiled_races_catalog.json"
@@ -47,9 +52,7 @@ def normalize_race_slug(name: str) -> str:
 def rewrite_legacy_uuid(raw: Optional[str]) -> Optional[str]:
     if not isinstance(raw, str):
         return None
-    if raw.startswith("Compendium.pf1."):
-        return "Compendium.pf1-next." + raw[len("Compendium.pf1."):]
-    return raw
+    return rewrite_canonical_uuids(raw)
 
 
 def load_race_yamls_via_js_yaml(races_dir: Path) -> Tuple[List[Dict[str, Any]], int]:
@@ -350,6 +353,7 @@ def compile_catalog(races_dir: Path) -> Dict[str, Any]:
         "races": races,
         "schemaVersion": "1.0.0",
     }
+    catalog = sanitize_ogl_pi_tree(catalog)
     catalog["counts"] = lint_catalog(catalog, folder_docs_skipped)
     return catalog
 

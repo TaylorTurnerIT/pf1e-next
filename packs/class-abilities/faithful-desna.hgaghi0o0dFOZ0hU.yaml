@@ -4,7 +4,7 @@ _stats:
   coreVersion: '14.370'
   createdTime: 1789626104767
 img: icons/magic/light/projectile-flare-blue.webp
-name: Faithful (Desna)
+name: Faithful (Starfarer)
 system:
   associations:
     classes:

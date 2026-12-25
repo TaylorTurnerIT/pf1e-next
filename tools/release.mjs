@@ -433,7 +433,7 @@ export async function assertProductionDist(distDir = "dist", expectedVersion) {
     }
   }
 
-  for (const required of ["packs", "LICENSE.txt", "OGL.txt"]) {
+  for (const required of ["packs", "next-overrides/manifest.json", "CREDITS.md", "LICENSE.txt", "OGL.txt"]) {
     const reqPath = path.join(distDir, required);
     if (!fsSync.existsSync(reqPath)) {
       throw new Error(`Missing required release artifact "${reqPath}". Run "npm run build:ci" first.`);

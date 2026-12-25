@@ -34,10 +34,10 @@ system:
     somatic: true
     verbal: true
   description:
-    summary: As sepia snake sigil, except using the Thassilonian schools of magic.
+    summary: As sepia snake sigil, except using the Ancient Runic schools of magic.
     value: >-
       <p>There are seven variants of this spell, one for each of the
-      Thassilonian schools of magic. Each functions like
+      Ancient Runic schools of magic. Each functions like
       @UUID[Compendium.pf1.spells.Item.p8dbns0wei8eayas]{sepia snake sigil} (and
       counts as that spell for the purpose of combining other spells that hide
       or garble text), except instead of trapping the subject, the triggered

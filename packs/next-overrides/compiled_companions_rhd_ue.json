@@ -179,7 +179,22 @@
           "type": "untyped"
         }
       ],
-      "rules": [],
+      "rules": [
+        {
+          "bonusType": "untyped",
+          "citation": {
+            "book": "Core Rulebook (PZO1110)",
+            "originalBookVerified": false,
+            "page": 83
+          },
+          "id": "companion:spell_resistance:7GpBCMFX",
+          "key": "FlatModifier",
+          "label": "Spell Resistance",
+          "selector": "sr",
+          "sourceTag": "companion:spell_resistance",
+          "value": "5 + @classes.familiar.level"
+        }
+      ],
       "sources": [
         {
           "id": "PZO1110",
@@ -220,7 +235,7 @@
           "citation": {
             "book": "Core Rulebook (PZO1110)",
             "originalBookVerified": false,
-            "pages": "83"
+            "page": 83
           },
           "id": "companion:familiar:nw0v2aFf",
           "key": "FlatModifier",
@@ -250,7 +265,7 @@
     "legacyUuidCount": 0,
     "racialHdCount": 13,
     "racialHdFoldersSkipped": 0,
-    "totalRulesCount": 2,
+    "totalRulesCount": 3,
     "ultimateEquipmentDocumentResultsCount": 398,
     "ultimateEquipmentFoldersSkipped": 0,
     "ultimateEquipmentResultsCount": 3851,
@@ -35315,7 +35330,7 @@
           "documentId": null,
           "documentUuid": null,
           "id": "elUneSHxGZDqleGt",
-          "name": "Dimensional Shackles",
+          "name": "Dimensional Pirate Isles",
           "range": [
             1,
             30
@@ -40189,7 +40204,7 @@
           "documentId": null,
           "documentUuid": null,
           "id": "gyKxzRBhysNlnu1h",
-          "name": "Shackles of Durance Vile",
+          "name": "Pirate Isles of Durance Vile",
           "range": [
             100,
             100
@@ -43265,7 +43280,7 @@
           "documentId": null,
           "documentUuid": null,
           "id": "7lrqNdcIj0MAcJlT",
-          "name": "Shackles of Compliance",
+          "name": "Pirate Isles of Compliance",
           "range": [
             97,
             100

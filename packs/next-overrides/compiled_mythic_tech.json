@@ -43,7 +43,7 @@
           "citation": {
             "book": "Mythic Adventures (PZO1126)",
             "originalBookVerified": false,
-            "pages": "14"
+            "page": 14
           },
           "id": "mythic_path:archmage:bonus_hp",
           "key": "FlatModifier",
@@ -87,7 +87,7 @@
           "citation": {
             "book": "Mythic Adventures (PZO1126)",
             "originalBookVerified": false,
-            "pages": "20"
+            "page": 20
           },
           "id": "mythic_path:champion:bonus_hp",
           "key": "FlatModifier",
@@ -129,7 +129,7 @@
           "citation": {
             "book": "Mythic Adventures (PZO1126)",
             "originalBookVerified": false,
-            "pages": "26"
+            "page": 26
           },
           "id": "mythic_path:guardian:bonus_hp",
           "key": "FlatModifier",
@@ -171,7 +171,7 @@
           "citation": {
             "book": "Mythic Adventures (PZO1126)",
             "originalBookVerified": false,
-            "pages": "32"
+            "page": 32
           },
           "id": "mythic_path:hierophant:bonus_hp",
           "key": "FlatModifier",
@@ -213,7 +213,7 @@
           "citation": {
             "book": "Mythic Adventures (PZO1126)",
             "originalBookVerified": false,
-            "pages": "38"
+            "page": 38
           },
           "id": "mythic_path:marshal:bonus_hp",
           "key": "FlatModifier",
@@ -255,7 +255,7 @@
           "citation": {
             "book": "Mythic Adventures (PZO1126)",
             "originalBookVerified": false,
-            "pages": "44"
+            "page": 44
           },
           "id": "mythic_path:trickster:bonus_hp",
           "key": "FlatModifier",
@@ -1366,7 +1366,7 @@
           "citation": {
             "book": "Technology Guide (PZO9090)",
             "originalBookVerified": false,
-            "pages": "60"
+            "page": 60
           },
           "id": "tech:arms_of_the_iron_god:QAAJAurK",
           "key": "FlatModifier",
@@ -1380,7 +1380,7 @@
           "citation": {
             "book": "Technology Guide (PZO9090)",
             "originalBookVerified": false,
-            "pages": "60"
+            "page": 60
           },
           "id": "tech:arms_of_the_iron_god:cSF0l31i",
           "key": "FlatModifier",
@@ -1394,7 +1394,7 @@
           "citation": {
             "book": "Technology Guide (PZO9090)",
             "originalBookVerified": false,
-            "pages": "60"
+            "page": 60
           },
           "id": "tech:arms_of_the_iron_god:gNRu5rgf",
           "key": "FlatModifier",
@@ -1633,7 +1633,7 @@
           "citation": {
             "book": "Technology Guide (PZO9086)",
             "originalBookVerified": false,
-            "pages": "62"
+            "page": 62
           },
           "id": "tech:memory_facet_aggression:Kw5ulT4o",
           "key": "FlatModifier",
@@ -1647,7 +1647,7 @@
           "citation": {
             "book": "Technology Guide (PZO9086)",
             "originalBookVerified": false,
-            "pages": "62"
+            "page": 62
           },
           "id": "tech:memory_facet_aggression:ul8oaQuD",
           "key": "FlatModifier",
@@ -1661,7 +1661,7 @@
           "citation": {
             "book": "Technology Guide (PZO9086)",
             "originalBookVerified": false,
-            "pages": "62"
+            "page": 62
           },
           "id": "tech:memory_facet_aggression:vNuAjVAq",
           "key": "FlatModifier",
@@ -1735,7 +1735,7 @@
           "citation": {
             "book": "Technology Guide (PZO9088)",
             "originalBookVerified": false,
-            "pages": "62"
+            "page": 62
           },
           "id": "tech:memory_facet_compassion:Mt4xrmYm",
           "key": "FlatModifier",
@@ -1749,7 +1749,7 @@
           "citation": {
             "book": "Technology Guide (PZO9088)",
             "originalBookVerified": false,
-            "pages": "62"
+            "page": 62
           },
           "id": "tech:memory_facet_compassion:WyCsq2Se",
           "key": "FlatModifier",
@@ -1763,7 +1763,7 @@
           "citation": {
             "book": "Technology Guide (PZO9088)",
             "originalBookVerified": false,
-            "pages": "62"
+            "page": 62
           },
           "id": "tech:memory_facet_compassion:h4uPVXjN",
           "key": "FlatModifier",
@@ -1836,7 +1836,7 @@
           "citation": {
             "book": "Technology Guide (PZO9090)",
             "originalBookVerified": false,
-            "pages": "61"
+            "page": 61
           },
           "id": "tech:memory_facet_creativity:LEWEVTTh",
           "key": "FlatModifier",
@@ -1850,7 +1850,7 @@
           "citation": {
             "book": "Technology Guide (PZO9090)",
             "originalBookVerified": false,
-            "pages": "61"
+            "page": 61
           },
           "id": "tech:memory_facet_creativity:McoHTfEe",
           "key": "FlatModifier",
@@ -1919,7 +1919,7 @@
           "citation": {
             "book": "Technology Guide (PZO9090)",
             "originalBookVerified": false,
-            "pages": "61"
+            "page": 61
           },
           "id": "tech:memory_facet_cruelty:wqGt5dL4",
           "key": "FlatModifier",
@@ -1979,7 +1979,7 @@
           "citation": {
             "book": "Technology Guide (PZO9089)",
             "originalBookVerified": false,
-            "pages": "63"
+            "page": 63
           },
           "id": "tech:memory_facet_discipline:XUbGtFhd",
           "key": "FlatModifier",
@@ -2062,7 +2062,7 @@
           "citation": {
             "book": "Technology Guide (PZO9086)",
             "originalBookVerified": false,
-            "pages": "62"
+            "page": 62
           },
           "id": "tech:memory_facet_ego:KscQJk78",
           "key": "FlatModifier",
@@ -2076,7 +2076,7 @@
           "citation": {
             "book": "Technology Guide (PZO9086)",
             "originalBookVerified": false,
-            "pages": "62"
+            "page": 62
           },
           "id": "tech:memory_facet_ego:aNfIRB3V",
           "key": "FlatModifier",
@@ -2090,7 +2090,7 @@
           "citation": {
             "book": "Technology Guide (PZO9086)",
             "originalBookVerified": false,
-            "pages": "62"
+            "page": 62
           },
           "id": "tech:memory_facet_ego:w7al9QKC",
           "key": "FlatModifier",
@@ -2150,7 +2150,7 @@
           "citation": {
             "book": "Technology Guide (PZO9089)",
             "originalBookVerified": false,
-            "pages": "63"
+            "page": 63
           },
           "id": "tech:memory_facet_entropy:gkb5vpda",
           "key": "FlatModifier",
@@ -2230,7 +2230,7 @@
           "citation": {
             "book": "Technology Guide (PZO9089)",
             "originalBookVerified": false,
-            "pages": "63"
+            "page": 63
           },
           "id": "tech:memory_facet_guile:2azxAMk7",
           "key": "FlatModifier",
@@ -2244,7 +2244,7 @@
           "citation": {
             "book": "Technology Guide (PZO9089)",
             "originalBookVerified": false,
-            "pages": "63"
+            "page": 63
           },
           "id": "tech:memory_facet_guile:iVeXBDIp",
           "key": "FlatModifier",
@@ -2320,7 +2320,7 @@
           "citation": {
             "book": "Technology Guide (PZO9088)",
             "originalBookVerified": false,
-            "pages": "62"
+            "page": 62
           },
           "id": "tech:memory_facet_ingenuity:0NBMr3RL",
           "key": "FlatModifier",
@@ -2334,7 +2334,7 @@
           "citation": {
             "book": "Technology Guide (PZO9088)",
             "originalBookVerified": false,
-            "pages": "62"
+            "page": 62
           },
           "id": "tech:memory_facet_ingenuity:oIbAWbb8",
           "key": "FlatModifier",
@@ -2426,7 +2426,7 @@
           "citation": {
             "book": "Technology Guide (PZO9086)",
             "originalBookVerified": false,
-            "pages": "62"
+            "page": 62
           },
           "id": "tech:memory_facet_inhibitor:2Fd9ik5U",
           "key": "FlatModifier",
@@ -2440,7 +2440,7 @@
           "citation": {
             "book": "Technology Guide (PZO9086)",
             "originalBookVerified": false,
-            "pages": "62"
+            "page": 62
           },
           "id": "tech:memory_facet_inhibitor:7VeBISj8",
           "key": "FlatModifier",
@@ -2454,7 +2454,7 @@
           "citation": {
             "book": "Technology Guide (PZO9086)",
             "originalBookVerified": false,
-            "pages": "62"
+            "page": 62
           },
           "id": "tech:memory_facet_inhibitor:VGUeInYx",
           "key": "FlatModifier",
@@ -2468,7 +2468,7 @@
           "citation": {
             "book": "Technology Guide (PZO9086)",
             "originalBookVerified": false,
-            "pages": "62"
+            "page": 62
           },
           "id": "tech:memory_facet_inhibitor:aHxVWzpT",
           "key": "FlatModifier",
@@ -2482,7 +2482,7 @@
           "citation": {
             "book": "Technology Guide (PZO9086)",
             "originalBookVerified": false,
-            "pages": "62"
+            "page": 62
           },
           "id": "tech:memory_facet_inhibitor:qY1CcUZU",
           "key": "FlatModifier",
@@ -2555,7 +2555,7 @@
           "citation": {
             "book": "Technology Guide (PZO9090)",
             "originalBookVerified": false,
-            "pages": "61"
+            "page": 61
           },
           "id": "tech:memory_facet_instinct:Xd1M8576",
           "key": "FlatModifier",
@@ -2569,7 +2569,7 @@
           "citation": {
             "book": "Technology Guide (PZO9090)",
             "originalBookVerified": false,
-            "pages": "61"
+            "page": 61
           },
           "id": "tech:memory_facet_instinct:pbFHKHb3",
           "key": "FlatModifier",
@@ -2652,7 +2652,7 @@
           "citation": {
             "book": "Technology Guide (PZO9090)",
             "originalBookVerified": false,
-            "pages": "61"
+            "page": 61
           },
           "id": "tech:memory_facet_intuition:1YvRzUrH",
           "key": "FlatModifier",
@@ -2666,7 +2666,7 @@
           "citation": {
             "book": "Technology Guide (PZO9090)",
             "originalBookVerified": false,
-            "pages": "61"
+            "page": 61
           },
           "id": "tech:memory_facet_intuition:MA30V3wh",
           "key": "FlatModifier",
@@ -2680,7 +2680,7 @@
           "citation": {
             "book": "Technology Guide (PZO9090)",
             "originalBookVerified": false,
-            "pages": "61"
+            "page": 61
           },
           "id": "tech:memory_facet_intuition:usRl9iz9",
           "key": "FlatModifier",
@@ -2753,7 +2753,7 @@
           "citation": {
             "book": "Technology Guide (PZO9090)",
             "originalBookVerified": false,
-            "pages": "61"
+            "page": 61
           },
           "id": "tech:memory_facet_logic:IKqITmVc",
           "key": "FlatModifier",
@@ -2767,7 +2767,7 @@
           "citation": {
             "book": "Technology Guide (PZO9090)",
             "originalBookVerified": false,
-            "pages": "61"
+            "page": 61
           },
           "id": "tech:memory_facet_logic:xtk83X0W",
           "key": "FlatModifier",
@@ -2827,7 +2827,7 @@
           "citation": {
             "book": "Technology Guide (PZO9090)",
             "originalBookVerified": false,
-            "pages": "61"
+            "page": 61
           },
           "id": "tech:memory_facet_psyche:iYJh8Ylf",
           "key": "FlatModifier",
@@ -3214,7 +3214,7 @@
           "citation": {
             "book": "Technology Guide (PZO9272)",
             "originalBookVerified": false,
-            "pages": "36"
+            "page": 36
           },
           "id": "tech:cyberfiber_muscles_mark_i:u8PXiclA",
           "key": "FlatModifier",
@@ -3274,7 +3274,7 @@
           "citation": {
             "book": "Technology Guide (PZO9272)",
             "originalBookVerified": false,
-            "pages": "36"
+            "page": 36
           },
           "id": "tech:cyberfiber_muscles_mark_ii:xrQokSMx",
           "key": "FlatModifier",
@@ -3334,7 +3334,7 @@
           "citation": {
             "book": "Technology Guide (PZO9272)",
             "originalBookVerified": false,
-            "pages": "36"
+            "page": 36
           },
           "id": "tech:cyberfiber_muscles_mark_iii:8MemG4ut",
           "key": "FlatModifier",
@@ -3401,7 +3401,7 @@
           "citation": {
             "book": "Technology Guide (PZO9272)",
             "originalBookVerified": false,
-            "pages": "36"
+            "page": 36
           },
           "id": "tech:cybernetic_arm:OKzRQJ0k",
           "key": "FlatModifier",
@@ -3415,7 +3415,7 @@
           "citation": {
             "book": "Technology Guide (PZO9272)",
             "originalBookVerified": false,
-            "pages": "36"
+            "page": 36
           },
           "id": "tech:cybernetic_arm:PsVsHMAz",
           "key": "FlatModifier",
@@ -3475,7 +3475,7 @@
           "citation": {
             "book": "Technology Guide (PZO9272)",
             "originalBookVerified": false,
-            "pages": "37"
+            "page": 37
           },
           "id": "tech:cybernetic_ear:4zZ50jho",
           "key": "FlatModifier",
@@ -3535,7 +3535,7 @@
           "citation": {
             "book": "Technology Guide (PZO9272)",
             "originalBookVerified": false,
-            "pages": "37"
+            "page": 37
           },
           "id": "tech:cybernetic_eye:aj4V5bPE",
           "key": "FlatModifier",
@@ -3602,7 +3602,7 @@
           "citation": {
             "book": "Technology Guide (PZO9272)",
             "originalBookVerified": false,
-            "pages": "37"
+            "page": 37
           },
           "id": "tech:cybernetic_leg:qqC3yJJV",
           "key": "FlatModifier",
@@ -3616,7 +3616,7 @@
           "citation": {
             "book": "Technology Guide (PZO9272)",
             "originalBookVerified": false,
-            "pages": "37"
+            "page": 37
           },
           "id": "tech:cybernetic_leg:vlnBzuY3",
           "key": "FlatModifier",
@@ -3676,7 +3676,7 @@
           "citation": {
             "book": "Technology Guide (PZO9272)",
             "originalBookVerified": false,
-            "pages": "37"
+            "page": 37
           },
           "id": "tech:dermal_plating_mark_i:UwJXzZaM",
           "key": "FlatModifier",
@@ -3736,7 +3736,7 @@
           "citation": {
             "book": "Technology Guide (PZO9272)",
             "originalBookVerified": false,
-            "pages": "37"
+            "page": 37
           },
           "id": "tech:dermal_plating_mark_ii:p0cm80Jk",
           "key": "FlatModifier",
@@ -3796,7 +3796,7 @@
           "citation": {
             "book": "Technology Guide (PZO9272)",
             "originalBookVerified": false,
-            "pages": "37"
+            "page": 37
           },
           "id": "tech:dermal_plating_mark_iii:3aOtbrcJ",
           "key": "FlatModifier",
@@ -3856,7 +3856,7 @@
           "citation": {
             "book": "Technology Guide (PZO9272)",
             "originalBookVerified": false,
-            "pages": "37"
+            "page": 37
           },
           "id": "tech:dermal_plating_mark_iv:S1NRAwKS",
           "key": "FlatModifier",
@@ -3916,7 +3916,7 @@
           "citation": {
             "book": "Technology Guide (PZO9272)",
             "originalBookVerified": false,
-            "pages": "37"
+            "page": 37
           },
           "id": "tech:dermal_plating_mark_v:nVSMP3Vf",
           "key": "FlatModifier",
@@ -4165,7 +4165,7 @@
           "citation": {
             "book": "Technology Guide (PZO9272)",
             "originalBookVerified": false,
-            "pages": "38"
+            "page": 38
           },
           "id": "tech:thoracic_nanite_chamber_mark_i:zhfp0Yrj",
           "key": "FlatModifier",
@@ -4225,7 +4225,7 @@
           "citation": {
             "book": "Technology Guide (PZO9272)",
             "originalBookVerified": false,
-            "pages": "38"
+            "page": 38
           },
           "id": "tech:thoracic_nanite_chamber_mark_ii:r8jMjW4W",
           "key": "FlatModifier",
@@ -4285,7 +4285,7 @@
           "citation": {
             "book": "Technology Guide (PZO9272)",
             "originalBookVerified": false,
-            "pages": "38"
+            "page": 38
           },
           "id": "tech:thoracic_nanite_chamber_mark_iii:Qif9NHYo",
           "key": "FlatModifier",
@@ -4345,7 +4345,7 @@
           "citation": {
             "book": "Technology Guide (PZO9272)",
             "originalBookVerified": false,
-            "pages": "38"
+            "page": 38
           },
           "id": "tech:wirejack_tendons_mark_i:nNUtuFfm",
           "key": "FlatModifier",
@@ -4405,7 +4405,7 @@
           "citation": {
             "book": "Technology Guide (PZO9272)",
             "originalBookVerified": false,
-            "pages": "38"
+            "page": 38
           },
           "id": "tech:wirejack_tendons_mark_ii:6vflng9L",
           "key": "FlatModifier",
@@ -4465,7 +4465,7 @@
           "citation": {
             "book": "Technology Guide (PZO9272)",
             "originalBookVerified": false,
-            "pages": "38"
+            "page": 38
           },
           "id": "tech:wirejack_tendons_mark_iii:Mjra49Zr",
           "key": "FlatModifier",
@@ -7703,7 +7703,7 @@
           "citation": {
             "book": "Technology Guide (PZO9272)",
             "originalBookVerified": false,
-            "pages": "53"
+            "page": 53
           },
           "id": "tech:veemod_black:FYt5PG1q",
           "key": "FlatModifier",
@@ -8022,7 +8022,7 @@
           "citation": {
             "book": "Technology Guide (PZO9272)",
             "originalBookVerified": false,
-            "pages": "53"
+            "page": 53
           },
           "id": "tech:veemod_white:CYYSDnZT",
           "key": "FlatModifier",

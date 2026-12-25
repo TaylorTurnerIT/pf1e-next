@@ -17,7 +17,7 @@ system:
           type: action
       duration:
         units: inst
-      effect: one Spawn of Rovagug
+      effect: one Spawn of World Eater
       name: Use
       range:
         units: medium
@@ -28,11 +28,11 @@ system:
     somatic: true
     verbal: true
   description:
-    summary: Call the Spawn of Rovagug.
+    summary: Call the Spawn of World Eater.
     value: >-
       <p>Having attained the highest and most profane form of magical
       achievement in the Great Destroyer's service, you are able to call forth
-      his most dreaded creations: the Spawn of Rovagug.</p><p>Casting this spell
+      his most dreaded creations: the Spawn of World Eater.</p><p>Casting this spell
       requires a week-long ritual involving the sacrifice of one or more
       sentient humanoid creatures that between them possess a total of at least
       15 Hit Dice. You may not eat, sleep, or cast any other spells for the
@@ -48,7 +48,7 @@ system:
       attack or move during this round must succeed at a DC 15 Reflex save at
       the beginning of its turn or fall prone.</p><p>At the beginning of your
       next turn, a massive fissure full of dark fire and shrieking cries appears
-      at a point you designate within the spell's range, and a Spawn of Rovagug
+      at a point you designate within the spell's range, and a Spawn of World Eater
       emerges.</p><p>This creature takes the form of a thunder behemoth
       (<i>Pathfinder RPG Bestiary 3</i> pg. 39) with the advanced and entropic
       simple templates. Unlike with <i>summon monster</i> or similar spells, the
@@ -56,10 +56,10 @@ system:
       immediately heads in a random direction or toward an obvious target such
       as a population center, destroying anything in its path, yourself and your
       allies included.</p><p>Any creature may attempt to control the called
-      Spawn of Rovagug via spells like <i>dominate monster</i> or
+      Spawn of World Eater via spells like <i>dominate monster</i> or
       <i>binding</i>.</p><p>However, if such an attempt fails, it draws the
       spawn's attention, and the monster immediately tries to destroy the
-      creature that attempted to control it.</p><p>Because the Spawn of Rovagug
+      creature that attempted to control it.</p><p>Because the Spawn of World Eater
       are all magical beasts native to the Material Plane, spells such as
       <i>banishment</i> or <i>dismissal</i> have no effect on the called
       spawn.</p>

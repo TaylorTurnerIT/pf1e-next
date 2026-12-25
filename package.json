@@ -69,6 +69,7 @@
     "build:docs": "typedoc",
     "lint": "eslint --quiet",
     "lint:design": "node tools/check-design-idioms.mjs",
+    "lint:packs": "node tools/check-ogl-pi-and-uuids.mjs",
     "lint:fix": "eslint --quiet --fix",
     "lint:ci": "dprint check && eslint --quiet",
     "qa:folders": "node ./tools/validation/folders.mjs",

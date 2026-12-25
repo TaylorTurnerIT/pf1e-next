@@ -5,7 +5,7 @@ _stats:
   createdTime: 1789624817398
 folder: Ix6Dc5gXEobiIHKD
 img: icons/magic/control/silhouette-hold-beam-blue.webp
-name: Waters of Lamashtu
+name: Waters of Monster Mother
 system:
   actions:
     c35l4w9eonve3ct8:
@@ -18,7 +18,7 @@ system:
           type: action
       duration:
         units: inst
-      effect: up to 1 flask of the Waters of Lamashtu per 2 levels
+      effect: up to 1 flask of the Waters of Monster Mother per 2 levels
       name: Use
       range:
         units: close
@@ -34,10 +34,10 @@ system:
     summary: Create a poison which looks like clean and pure water.
     value: >-
       <p>This spell generates what appears to be clear, pure water, but it is in
-      fact a foul secretion known as the <i>Waters of Lamashtu</i>. The liquid
+      fact a foul secretion known as the <i>Waters of Monster Mother</i>. The liquid
       functions in all the same ways as unholy water (see <i>curse</i> water).
       In addition, any creature that is anointed with or drinks this fluid must
-      attempt a Fortitude save (drinking the <i>Waters of Lamashtu</i> is
+      attempt a Fortitude save (drinking the <i>Waters of Monster Mother</i> is
       particularly effective-a creature that drinks the liquid takes a -4
       penalty on its save to resist its effects). Success causes the creature to
       become violently ill, vomit up the fluid, and become sickened for 1d4
@@ -46,10 +46,10 @@ system:
       deforms its body (dealing 1d6 points of Dexterity damage). The subject's
       Dexterity and Intelligence cannot drop below 1 as a result of this effect.
       Casting this spell creates approximately 2 ounces of the <i>Waters of
-      Lamashtu</i>-enough for one dose or, if bottled, one use as a thrown
+      Monster Mother</i>-enough for one dose or, if bottled, one use as a thrown
       weapon.  The fluid can be created and stored indefinitely, though it
       cannot be created inside a creature. Extensive exposure to the <i>Waters
-      of Lamashtu</i> (such as drinking nothing else for months at a time) can
+      of Monster Mother</i> (such as drinking nothing else for months at a time) can
       have other long-term effects on the target, including the development of
       monstrous deformities or even total transformation into a beast, depending
       on the GM's discretion (these mutations are rarely, if ever, beneficial to

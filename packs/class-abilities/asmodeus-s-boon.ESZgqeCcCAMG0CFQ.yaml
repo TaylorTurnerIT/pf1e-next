@@ -4,7 +4,7 @@ _stats:
   coreVersion: '14.370'
   createdTime: 1789626104317
 img: systems/pf1/icons/spells/light-royal-1.jpg
-name: Asmodeus's Boon
+name: Archfiend's Boon
 system:
   abilityType: sp
   associations:

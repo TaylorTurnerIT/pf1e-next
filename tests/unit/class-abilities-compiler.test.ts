@@ -807,7 +807,7 @@ describe("Class Abilities Compiler (Wave C1)", () => {
     expect(pack.subfolderCount ?? 0).toBeGreaterThanOrEqual(400);
     expect(pack.compiledCount).toBeGreaterThanOrEqual(2200);
     expect(pack.curatedApplied).toBeGreaterThanOrEqual(110);
-    expect(pack.wasProseOnlyCount).toBe(351);
+    expect(pack.wasProseOnlyCount).toBe(314);
     expect(pack.invalidRuleElements).toBe(0);
     expect(pack.danglingLegacyPf1Uuids).toBe(0);
   });

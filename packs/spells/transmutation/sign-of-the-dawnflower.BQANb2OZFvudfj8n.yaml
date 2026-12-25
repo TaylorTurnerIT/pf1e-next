@@ -29,11 +29,11 @@ system:
     somatic: true
   description:
     summary: >-
-      Transmit a hidden message that you are a worshipper of Sarenrae to the
+      Transmit a hidden message that you are a worshipper of Dawnflower to the
       target.
     value: >-
       <p>As @UUID[Compendium.pf1.spells.msaqovkgfxi6q8s8]{message}, except the
-      only information you can transmit is that you are a worshiper of Sarenrae.
+      only information you can transmit is that you are a worshiper of Dawnflower.
       Once notified, the target can reply that he understands your sign. The
       spell transmits meaning, not sound, and transcends language barriers.</p>
   learnedAt:

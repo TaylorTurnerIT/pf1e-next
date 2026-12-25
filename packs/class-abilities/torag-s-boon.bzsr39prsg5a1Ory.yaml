@@ -4,7 +4,7 @@ _stats:
   coreVersion: '14.370'
   createdTime: 1789626104683
 img: systems/pf1/icons/spells/light-royal-1.jpg
-name: Torag's Boon
+name: Forgefather's Boon
 system:
   abilityType: su
   actions:
@@ -29,7 +29,7 @@ system:
       - Oracle
   description:
     value: >-
-      <p>As a standard action, you can call upon Torag’s protection to form a
+      <p>As a standard action, you can call upon Forgefather’s protection to form a
       shield around you that blocks incoming attacks for a number of minutes
       equal to 1/2 your oracle level (minimum 1). The shield grants a +4
       deflection bonus to your Armor Class.</p>

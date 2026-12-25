@@ -29,7 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
-    summary: Summon a bearded devil to preform a Hellknight initiation
+    summary: Summon a bearded devil to preform a Iron Knight initiation
     value: >-
       <p>This spell summons a bearded devil, causing it to appear where you
       designate. The area within a 50-foot radius of where the devil appears is
@@ -50,7 +50,7 @@ system:
       leaves the testing ground, or it takes damage from any source other than
       its challenger. Upon any of these occurrences, the devil vanishes.
       Conjuring a devil is typically an evil act. If cast for any purpose
-      besides the administering of a Hellknight test, this spell has the evil
+      besides the administering of a Iron Knight test, this spell has the evil
       descriptor.</p>
   descriptors:
     - lawful

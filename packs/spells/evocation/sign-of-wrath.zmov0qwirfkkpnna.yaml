@@ -57,7 +57,7 @@ system:
       wizard: 6
   level: 6
   materials:
-    focus: a gem worth 1,000 gp inscribed with the Thassilonian symbol of wrath
+    focus: a gem worth 1,000 gp inscribed with the Ancient Runic symbol of wrath
   school: evo
   sources:
     - id: PZO1002

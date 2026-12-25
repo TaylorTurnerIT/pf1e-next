@@ -35,6 +35,11 @@ from compile_pf1_next_packs import (  # noqa: E402
     sanitize_formula,
     validate_rule_element_py,
 )
+from pf1_next_hygiene import (  # noqa: E402
+    parse_citation_page,
+    rewrite_canonical_uuids,
+    sanitize_ogl_pi_tree,
+)
 
 DEFAULT_PACKS_DIR = REPO_ROOT / "packs"
 DEFAULT_OUT_PATH = DEFAULT_PACKS_DIR / "next-overrides" / "compiled_mythic_tech.json"
@@ -88,10 +93,8 @@ def slugify(text: str) -> str:
 
 
 def rewrite_legacy_refs(value: str) -> str:
-    """Rewrite all legacy PF1 compendium references to `pf1-next`."""
-    out = COMPENDIUM_PF1_RE.sub("Compendium.pf1-next.", value)
-    out = AT_COMPENDIUM_PF1_RE.sub("@Compendium[pf1-next.", out)
-    return out
+    """Rewrite all legacy PF1 compendium references and pack renames to `pf1-next`."""
+    return rewrite_canonical_uuids(value)
 
 
 def parse_number(val: Any) -> Optional[Any]:
@@ -251,8 +254,9 @@ def extract_changes(
             "book": citation_book,
             "originalBookVerified": False,
         }
-        if citation_pages:
-            citation["pages"] = citation_pages
+        page_num = parse_citation_page(citation_pages)
+        if page_num is not None:
+            citation["page"] = page_num
         rule: Dict[str, Any] = {
             "bonusType": bonus_type,
             "citation": citation,
@@ -304,13 +308,16 @@ def extract_mythic_path_record(entry: Dict[str, Any]) -> Dict[str, Any]:
         citation_pages=pages,
     )
 
+    hp_citation: Dict[str, Any] = {
+        "book": f"Mythic Adventures ({book})",
+        "originalBookVerified": False,
+    }
+    hp_page = parse_citation_page(pages)
+    if hp_page is not None:
+        hp_citation["page"] = hp_page
     hp_rule: Dict[str, Any] = {
         "bonusType": "untyped",
-        "citation": {
-            "book": f"Mythic Adventures ({book})",
-            "originalBookVerified": False,
-            "pages": str(pages),
-        },
+        "citation": hp_citation,
         "id": f"{source_prefix}:bonus_hp",
         "key": "FlatModifier",
         "label": f"{name} Bonus HP per Tier",
@@ -593,6 +600,7 @@ def compile_catalog(packs_dir: Path) -> Dict[str, Any]:
         "schemaVersion": "1.0.0",
         "technologyItems": tech_items,
     }
+    catalog = sanitize_ogl_pi_tree(catalog)
     catalog["counts"] = lint_catalog(
         catalog,
         int(mythic_payload["folderDocsSkipped"]),

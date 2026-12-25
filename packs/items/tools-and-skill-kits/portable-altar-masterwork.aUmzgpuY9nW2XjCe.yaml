@@ -21,7 +21,7 @@ system:
       sort: 0
   description:
     unidentified: >-
-      <p>Consecrated to one of Golarion’s many deities, this intricately etched
+      <p>Consecrated to one of the Material World’s many deities, this intricately etched
       case contains numerous candles, stands, scented herbs, dishes, silks,
       small cups, containers, and similar ceremonial tools all bearing colors
       and iconography sacred to the associated deity. The sturdy container
@@ -52,26 +52,26 @@ system:
       it can still be employed as a normal
       @UUID[Compendium.pf1.items.uhbuqzuyjthjlfrh]{portable
       altar}.</p><table><thead><tr><th>Deity</th><th>Favored Craft</th><th>Aided
-      Skill</th></tr></thead><tbody><tr><td>Abadar</td><td>Craft
-      (jewelry)</td><td>Appraise</td></tr><tr><td>Asmodeus</td><td>Craft
-      (calligraphy)</td><td>Diplomacy</td></tr><tr><td>Calistria</td><td>Craft
+      Skill</th></tr></thead><tbody><tr><td>Vaultkeeper</td><td>Craft
+      (jewelry)</td><td>Appraise</td></tr><tr><td>Archfiend</td><td>Craft
+      (calligraphy)</td><td>Diplomacy</td></tr><tr><td>Wasp Patron</td><td>Craft
       (traps)</td><td>Bluff</td></tr><tr><td>Cayden   Cailean</td><td>Craft
-      (leather)</td><td>Ride</td></tr><tr><td>Desna</td><td>Craft
-      (clothing)</td><td>Perception</td></tr><tr><td>Erastil</td><td>Craft
-      (bows)</td><td>Survival</td></tr><tr><td>Gorum</td><td>Craft
-      (armor)</td><td>Intimidate</td></tr><tr><td>Gozreh</td><td>Craft
-      (ships)</td><td>Handle Animal</td></tr><tr><td>Iomedae</td><td>Craft
-      (armor)</td><td>Diplomacy</td></tr><tr><td>Irori</td><td>Craft
-      (books)</td><td>Acrobatics</td></tr><tr><td>Lamashtu</td><td>Craft
-      (traps)</td><td>Intimidate</td></tr><tr><td>Nethys</td><td>Craft
-      (books)</td><td>Spellcraft</td></tr><tr><td>Norgorber</td><td>Craft
-      (alchemy)</td><td>Stealth</td></tr><tr><td>Pharasma</td><td>Craft
-      (pottery)</td><td>Perception</td></tr><tr><td>Rovagug</td><td>Craft
-      (weapons)</td><td>Intimidate</td></tr><tr><td>Sarenrae</td><td>Craft
-      (weapons)</td><td>Heal</td></tr><tr><td>Shelyn</td><td>Craft (any
-      art)</td><td>Perform (any)</td></tr><tr><td>Torag</td><td>Craft
-      (stonemasonry)</td><td>Climb</td></tr><tr><td>Urgathoa</td><td>Craft
-      (alchemy)</td><td>Disguise</td></tr><tr><td>Zon-Kuthon</td><td>Craft
+      (leather)</td><td>Ride</td></tr><tr><td>Starfarer</td><td>Craft
+      (clothing)</td><td>Perception</td></tr><tr><td>Hearthwarden</td><td>Craft
+      (bows)</td><td>Survival</td></tr><tr><td>Iron Lord</td><td>Craft
+      (armor)</td><td>Intimidate</td></tr><tr><td>Tempest Patron</td><td>Craft
+      (ships)</td><td>Handle Animal</td></tr><tr><td>Valor Patron</td><td>Craft
+      (armor)</td><td>Diplomacy</td></tr><tr><td>Perfection Master</td><td>Craft
+      (books)</td><td>Acrobatics</td></tr><tr><td>Monster Mother</td><td>Craft
+      (traps)</td><td>Intimidate</td></tr><tr><td>Arcane Eye</td><td>Craft
+      (books)</td><td>Spellcraft</td></tr><tr><td>Veiled Reaper</td><td>Craft
+      (alchemy)</td><td>Stealth</td></tr><tr><td>Fate Judge</td><td>Craft
+      (pottery)</td><td>Perception</td></tr><tr><td>World Eater</td><td>Craft
+      (weapons)</td><td>Intimidate</td></tr><tr><td>Dawnflower</td><td>Craft
+      (weapons)</td><td>Heal</td></tr><tr><td>Songbird Patron</td><td>Craft (any
+      art)</td><td>Perform (any)</td></tr><tr><td>Forgefather</td><td>Craft
+      (stonemasonry)</td><td>Climb</td></tr><tr><td>Pallid Queen</td><td>Craft
+      (alchemy)</td><td>Disguise</td></tr><tr><td>Shadowlord</td><td>Craft
       (locks)</td><td>Stealth</td></tr></tbody></table>
   equipped: false
   hp:

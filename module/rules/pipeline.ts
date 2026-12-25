@@ -1980,6 +1980,91 @@ export function createActorPreparationPipeline(
         };
       }
 
+      const respectsWild = stage2.activePolymorph?.respectsWildArmorEnchant ?? true;
+      const bestArmor = selectBestArmorByKind(baseline.equippedArmors, stage2.meldedItemIds, respectsWild, "armor");
+      const bestShield = selectBestArmorByKind(baseline.equippedArmors, stage2.meldedItemIds, respectsWild, "shield");
+
+      // Expose Stage-3 rollData.skills.<sk>.rank (plus subSkills) and rollData.armor.type
+      // so all 38 Skill Focus (*) BracketedValues, Martial Dominance, and Defender of the Society evaluate cleanly.
+      const SKILL_CODE_ALIASES: Readonly<Record<string, string>> = {
+        acrobatics: "acr", appraise: "apr", artistry: "art", bluff: "blf", climb: "clm",
+        craft: "crf", diplomacy: "dip", disabledevice: "dev", disguise: "dis",
+        escapeartist: "esc", fly: "fly", handleanimal: "han", heal: "hea", intimidate: "int",
+        "knowledge.arcana": "kar", "knowledge.dungeoneering": "kdu", "knowledge.engineering": "ken",
+        "knowledge.geography": "kge", "knowledge.history": "khi", "knowledge.local": "klo",
+        "knowledge.nature": "kna", "knowledge.nobility": "kno", "knowledge.planes": "kpl",
+        "knowledge.religion": "kre", knowledge: "kno", linguistics: "lin", lore: "lor",
+        perception: "per", perform: "prf", profession: "pro", ride: "rid",
+        sensemotive: "sen", sleightofhand: "slt", spellcraft: "spl", stealth: "ste",
+        survival: "sur", swim: "swm", usemagicdevice: "umd",
+      };
+      const skillsRollData: Record<string, { rank: number; subSkills?: Record<string, { rank: number }> }> = {};
+      const setSkillRankNode = (rawKey: string, rankVal: number, subKey?: string): void => {
+        const key = rawKey.trim();
+        if (!key) return;
+        const alias = SKILL_CODE_ALIASES[key.toLowerCase()];
+        const targets = alias && alias !== key ? [key, alias] : [key];
+        for (const t of targets) {
+          const existing = skillsRollData[t] ?? { rank: 0 };
+          if (subKey) {
+            existing.subSkills = existing.subSkills ?? {};
+            existing.subSkills[subKey] = { rank: rankVal };
+            existing.rank = Math.max(existing.rank, rankVal);
+          } else {
+            existing.rank = rankVal;
+          }
+          skillsRollData[t] = existing;
+        }
+      };
+      for (const sk of baseline.knownSkills) {
+        setSkillRankNode(sk, 0);
+      }
+      for (const [valKey, valRaw] of stage3Values.entries()) {
+        if (typeof valRaw !== "number" || !Number.isFinite(valRaw)) continue;
+        if (valKey.startsWith("skills.") && valKey.endsWith(".rank")) {
+          const inner = valKey.slice("skills.".length, -".rank".length);
+          const parts = inner.split(".");
+          if (parts.length === 1) {
+            setSkillRankNode(parts[0]!, valRaw);
+          } else if (parts.length === 3 && (parts[1] === "subSkills" || parts[1] === "subskills")) {
+            setSkillRankNode(parts[0]!, valRaw, parts[2]!);
+          }
+        } else if (valKey.startsWith("skill:") && valKey.endsWith(":rank")) {
+          const inner = valKey.slice("skill:".length, -":rank".length);
+          setSkillRankNode(inner, valRaw);
+        }
+      }
+
+      let armorTypeNum = 0;
+      const explicitArmorType = stage3Values.get("armor.type") ?? stage3Values.get("armor:type");
+      if (typeof explicitArmorType === "number" && Number.isFinite(explicitArmorType)) {
+        armorTypeNum = explicitArmorType;
+      } else if (stage2.activeOptions.has("self:armor:heavy") || stage2.activeOptions.has("armor:heavy")) {
+        armorTypeNum = 3;
+      } else if (stage2.activeOptions.has("self:armor:medium") || stage2.activeOptions.has("armor:medium")) {
+        armorTypeNum = 2;
+      } else if (stage2.activeOptions.has("self:armor:light") || stage2.activeOptions.has("armor:light")) {
+        armorTypeNum = 1;
+      } else if (bestArmor) {
+        const armorItem = bestArmor.item as ActorEquipmentArmorInput & { armorType?: string | number };
+        const rawAt = armorItem.armorType;
+        if (typeof rawAt === "number" && Number.isFinite(rawAt)) {
+          armorTypeNum = rawAt;
+        } else if (rawAt === "heavy") {
+          armorTypeNum = 3;
+        } else if (rawAt === "medium") {
+          armorTypeNum = 2;
+        } else if (rawAt === "light") {
+          armorTypeNum = 1;
+        } else if (bestArmor.base >= 7 || (bestArmor.item.maxDex !== undefined && bestArmor.item.maxDex !== null && bestArmor.item.maxDex <= 1)) {
+          armorTypeNum = 3;
+        } else if (bestArmor.base >= 5 || (bestArmor.item.maxDex !== undefined && bestArmor.item.maxDex !== null && bestArmor.item.maxDex <= 4)) {
+          armorTypeNum = 2;
+        } else if (bestArmor.base >= 1) {
+          armorTypeNum = 1;
+        }
+      }
+
       const stage3SpeedNodes = buildSpeedRollDataNodes(baseline.baseSpeeds);
       const rollData: FormulaRollData = Object.freeze({
         abilities: Object.freeze(abilitiesRollData),
@@ -1998,6 +2083,8 @@ export function createActorPreparationPipeline(
             Object.entries(baseline.classes).map(([k, lvl]) => [k, Object.freeze({ level: lvl })]),
           ),
         ),
+        skills: Object.freeze(skillsRollData),
+        armor: Object.freeze({ type: armorTypeNum }),
         item: Object.freeze({
           level: baseline.level,
           unlevel: baseline.level,
@@ -2021,9 +2108,6 @@ export function createActorPreparationPipeline(
       const unconditionalLedger = createLedger(ledgerOpts);
 
       // 3A. Equipped Armor & Shield (RE-025: single highest-total suit per slot, never max(base)+max(enh))
-      const respectsWild = stage2.activePolymorph?.respectsWildArmorEnchant ?? true;
-      const bestArmor = selectBestArmorByKind(baseline.equippedArmors, stage2.meldedItemIds, respectsWild, "armor");
-      const bestShield = selectBestArmorByKind(baseline.equippedArmors, stage2.meldedItemIds, respectsWild, "shield");
 
       if (bestArmor) {
         if (bestArmor.base > 0) {

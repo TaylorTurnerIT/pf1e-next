@@ -88,6 +88,11 @@
       "name": "Macros",
       "packs": ["macros"],
       "color": "#60757B"
+    },
+    {
+      "name": "Rules",
+      "packs": ["rules"],
+      "color": "#4A607A"
     }
   ],
   "packs": [
@@ -96,7 +101,7 @@
       "label": "PF1.PACKS.monsters",
       "type": "Actor",
       "ownership": {
-        "PLAYER": "OBSERVER"
+        "PLAYER": "NONE"
       }
     },
     {
@@ -269,7 +274,7 @@
     },
     {
       "name": "skills-core",
-      "label": "Core Skills",
+      "label": "PF1.PACKS.skills-core",
       "type": "Item",
       "ownership": {
         "PLAYER": "OBSERVER"
@@ -277,7 +282,7 @@
     },
     {
       "name": "skills-background",
-      "label": "Background Skills",
+      "label": "PF1.PACKS.skills-background",
       "type": "Item",
       "ownership": {
         "PLAYER": "OBSERVER"
@@ -285,7 +290,7 @@
     },
     {
       "name": "skills-consolidated",
-      "label": "Consolidated Skills",
+      "label": "PF1.PACKS.skills-consolidated",
       "type": "Item",
       "ownership": {
         "PLAYER": "OBSERVER"

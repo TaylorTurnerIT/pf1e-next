@@ -5,7 +5,7 @@ _stats:
   createdTime: 1789624817211
 folder: EmIafjKl7hvbinLh
 img: icons/magic/defensive/armor-stone-skin.webp
-name: Aldori Alacrity
+name: Dueling Master Alacrity
 system:
   actions:
     97kci17z14gpsi93:
@@ -34,7 +34,7 @@ system:
       <p>This spell's energy quickens your steps, allowing fancy footwork. You
       gain a +10-foot enhancement bonus to your speed and a +1 dodge bonus to
       your AC. These bonuses do not stack with those granted by <i>haste</i> or
-      similar effects. While under the effects of <i>Aldori alacrity</i>, you
+      similar effects. While under the effects of <i>Dueling Master alacrity</i>, you
       can take 5-foot steps in difficult terrain.</p>
   learnedAt:
     class:

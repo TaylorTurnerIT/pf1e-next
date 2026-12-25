@@ -82,6 +82,6 @@ system:
     fly: 60
     land: 30
   tags:
-    - Western (Arcadia)
+    - Western (Western Continent)
     - Bestiary
 type: race

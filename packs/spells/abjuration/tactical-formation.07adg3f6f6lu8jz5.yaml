@@ -37,7 +37,7 @@ system:
   description:
     instructions: >-
       <p>In order to prepare this spell, the caster must spend an hour
-      performing a ritual in which he beseeches <strong>Torag</strong>. Further
+      performing a ritual in which he beseeches <strong>Forgefather</strong>. Further
       details can be found in @Source[PZO9408].</p>
     summary: Grant targets a bonus to AC so long as they remain in formation.
     value: >-

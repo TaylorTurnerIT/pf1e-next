@@ -32,7 +32,7 @@ system:
   description:
     summary: Restores a petitioner to its mortal life
     value: >-
-      <p>This powerful, elaborate, and risky spell undoes Pharasma's judgment,
+      <p>This powerful, elaborate, and risky spell undoes Fate Judge's judgment,
       returning a willing petitioner to its mortal life. This spell must be cast
       on the plane to which the petitioner was sent, and the petitioner must be
       present for the entire casting. In addition, the caster must provide a
@@ -43,7 +43,7 @@ system:
       spell's casting, the petitioner returns to the mortal form it had as a
       young adult, with all of its memories and class levels (or equivalent
       statistics) intact.  The casting of <i>judgment undone</i> is not without
-      risk. The servants of Pharasma vigilantly watch for perversions of the
+      risk. The servants of Fate Judge vigilantly watch for perversions of the
       order of fate and death, though it can take time for them to pinpoint
       disruptions when they occur. After 1d6+5 minutes from the beginning of
       this spell's 10-minute casting time, an olethrosB6 appears within 50 feet
@@ -62,7 +62,7 @@ system:
       window elapses, the spell fails.  It is possible to cast <i>judgment
       undone</i> without incurring the wrath of a psychopomp, but doing so
       requires the caster to first visit the Boneyard and seek out a powerful
-      agent of Pharasma to gain permission to restore the petitioner to its
+      agent of Fate Judge to gain permission to restore the petitioner to its
       mortal life. The details and difficulty of this task are subject to the
       GM's discretion, but at the very least should involve a significant
       expenditure of time and resources. The granting of permission to cast
@@ -71,9 +71,9 @@ system:
       in fulfilling this quest, it's not unheard of for the psychopomp to not
       only grant permission for the spell's casting, but to also provide the
       diamonds needed for the spell's material component, information about the
-      required focus, or even both. Worshipers of Pharasma who cast this spell
+      required focus, or even both. Worshipers of Fate Judge who cast this spell
       without securing permission in this manner are considered to have grossly
-      violated Pharasma's code of conduct.</p>
+      violated Fate Judge's code of conduct.</p>
   learnedAt:
     class:
       cleric: 9

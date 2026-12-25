@@ -129,14 +129,31 @@ export function normalizeLookupKey(raw) {
  * @returns {string} Normalized base item name.
  */
 export function extractBaseItemName(rawName) {
-  return normalizeLookupKey(
-    String(rawName ?? "")
+  let text = String(rawName ?? "").trim();
+  // Normalize comma-inverted names ("Dusty Rose Prism Ioun Stone, cracked" -> "cracked Dusty Rose Prism Ioun Stone")
+  const commaMatch = /^([^,]+),\s*(cracked|flawed|lesser|greater|minor|major|normal)\s*$/i.exec(text);
+  if (commaMatch) {
+    text = `${commaMatch[2]} ${commaMatch[1]}`;
+  }
+  // Normalize "Lesser/Greater Metamagic Rod of X" -> "Lesser/Greater X Metamagic Rod"
+  text = text.replace(/^(lesser|greater)\s+metamagic\s+rod\s+of\s+(.+)$/i, "$1 $2 metamagic rod");
+  const stripped = normalizeLookupKey(
+    text
       .replace(/^\d+x\s+/i, "")
       .replaceAll(/\([^)]*\)/g, " ")
       .replaceAll(/(?:^|\s)\+\d+(?=\s|$)/g, " ")
-      .replaceAll(/\b(?:masterwork|mwk|mithral|adamantine|cold iron|silver|darkwood|alchemical silver|composite)\b/gi, " ")
+      .replaceAll(
+        /\b(?:masterwork|mwk|mithral|adamantine|cold iron|silver|darkwood|dragonhide|alchemical silver|composite|adaptive|furious|keen|wild|ghost touch|seeking|spell storing|flaming|frost|shock|holy|unholy|anarchic|axiomatic|bane|corrosive|vicious|courageous|menacing|defending)\b/gi,
+        " ",
+      )
       .replaceAll("#", " "),
   );
+  const ALIASES = {
+    "short sword": "shortsword",
+    "heavy shield": "heavy wooden shield",
+    "light shield": "light wooden shield",
+  };
+  return ALIASES[stripped] ?? stripped;
 }
 
 /**
@@ -1223,8 +1240,30 @@ async function replayCorpus2Standard30(trackBDir, indexes, tracker) {
           classLevelsAtLvl[ck.replace(/^class:/, "")] = Math.max(1, Math.round(Number(cl) * ratio));
         }
         const abilitiesAtLvl = {};
+        let gearScale = 0;
+        if (lvl >= 12) gearScale = 1;
+        else if (lvl >= 8) gearScale = 0.67;
+        else if (lvl >= 5) gearScale = 0.34;
         for (const ab of ["str", "dex", "con", "int", "wis", "cha"]) {
-          abilitiesAtLvl[ab] = preGear[ab] + (gearAbilityBonuses[ab] ?? 0);
+          const rawBonus = gearAbilityBonuses[ab] ?? 0;
+          const scaledGear = rawBonus > 0 ? Math.min(rawBonus, Math.floor((rawBonus * gearScale) / 2) * 2) : 0;
+          abilitiesAtLvl[ab] = preGear[ab] + scaledGear;
+        }
+        const maxSpellLevelByTradition = {};
+        const ARCANE_FULL = new Set(["wizard", "sorcerer", "arcanist", "witch"]);
+        const DIVINE_FULL = new Set(["cleric", "druid", "oracle", "shaman"]);
+        const PSYCHIC_FULL = new Set(["psychic"]);
+        const ARCANE_6 = new Set(["bard", "magus", "summoner", "unchained_summoner", "skald", "bloodrager"]);
+        const DIVINE_6 = new Set(["inquisitor", "warpriest", "hunter", "paladin", "ranger", "antipaladin"]);
+        const PSYCHIC_6 = new Set(["mesmerist", "occultist", "spiritualist"]);
+        for (const [ck, cLvl] of Object.entries(classLevelsAtLvl)) {
+          const key = ck.toLowerCase();
+          if (ARCANE_FULL.has(key)) maxSpellLevelByTradition.arcane = Math.max(maxSpellLevelByTradition.arcane ?? 0, Math.min(9, Math.ceil(cLvl / 2)));
+          else if (ARCANE_6.has(key)) maxSpellLevelByTradition.arcane = Math.max(maxSpellLevelByTradition.arcane ?? 0, Math.min(6, Math.ceil(cLvl / 3)));
+          if (DIVINE_FULL.has(key)) maxSpellLevelByTradition.divine = Math.max(maxSpellLevelByTradition.divine ?? 0, Math.min(9, Math.ceil(cLvl / 2)));
+          else if (DIVINE_6.has(key)) maxSpellLevelByTradition.divine = Math.max(maxSpellLevelByTradition.divine ?? 0, Math.min(6, Math.ceil(cLvl / 3)));
+          if (PSYCHIC_FULL.has(key)) maxSpellLevelByTradition.psychic = Math.max(maxSpellLevelByTradition.psychic ?? 0, Math.min(9, Math.ceil(cLvl / 2)));
+          else if (PSYCHIC_6.has(key)) maxSpellLevelByTradition.psychic = Math.max(maxSpellLevelByTradition.psychic ?? 0, Math.min(6, Math.ceil(cLvl / 3)));
         }
         const ownedFeatChoices = {};
         for (const fc of featChoicesByLevel) {
@@ -1245,7 +1284,7 @@ async function replayCorpus2Standard30(trackBDir, indexes, tracker) {
           ownedFeatChoices,
           extraClassFeatures,
           alignment: dagAlignment,
-          maxSpellLevelByTradition: {},
+          maxSpellLevelByTradition,
           skillRanks: build.skill_ranks ?? {},
         };
       });
@@ -1466,6 +1505,14 @@ async function replayCorpus3aBasicMonsters(tracker) {
     const anySpeedPositive = Object.values(speed).some((s) => Number(s?.total ?? 0) > 0);
     if (!anySpeedPositive) {
       mismatches.push("zero_all_speeds");
+    }
+    // Tightened RAW stat assertion for Wolf (Bestiary 1 p. 278 / CRB p. 134):
+    // 2 HD Animal with 1 rank in Perception + Wis(+1) + Class Skill(+3) + Skill Focus(+3, NOT +6) = +8.
+    if (String(rawDoc.name) === "Wolf") {
+      const perMod = actor.system.skills?.per?.mod;
+      if (typeof perMod === "number" && perMod !== 8) {
+        mismatches.push(`wolf_perception_raw_mismatch:expected=8,got=${perMod}`);
+      }
     }
 
     for (const m of mismatches) {

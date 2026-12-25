@@ -1581,6 +1581,23 @@
             "page": 301,
             "originalBookVerified": false
           }
+        },
+        {
+          "key": "CriticalSpec",
+          "id": "spell-buff-keen-edge-crit",
+          "label": "Keen Edge (Double Critical Threat Range)",
+          "sourceTag": "spell:keen-edge",
+          "selector": "weapon-attack",
+          "threatRangeMultiplier": 2,
+          "threatExpansionSource": "keen",
+          "predicate": [
+            "self:spell-active:keen-edge"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 301,
+            "originalBookVerified": false
+          }
         }
       ]
     },
@@ -2245,6 +2262,41 @@
             "page": 300,
             "originalBookVerified": false
           }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "spell-buff-invisibility-stealth",
+          "label": "Invisibility (+20 Stealth while moving)",
+          "sourceTag": "spell:invisibility",
+          "selector": "skill:stealth",
+          "value": 20,
+          "bonusType": "untyped",
+          "predicate": [
+            "self:concealment:invisibility"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 300,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "spell-buff-invisibility-attack",
+          "label": "Invisibility (+2 attack vs sighted target)",
+          "sourceTag": "spell:invisibility",
+          "selector": "attack",
+          "value": 2,
+          "bonusType": "untyped",
+          "predicate": [
+            "self:concealment:invisibility",
+            "target:blind-to-attacker"
+          ],
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 300,
+            "originalBookVerified": false
+          }
         }
       ]
     },
@@ -2621,6 +2673,23 @@
           "toggleable": true,
           "defaultValue": false,
           "placement": "sheet-actions",
+          "citation": {
+            "book": "Pathfinder RPG Core Rulebook",
+            "page": 361,
+            "originalBookVerified": false
+          }
+        },
+        {
+          "key": "FlatModifier",
+          "id": "spell-buff-true-seeing-range",
+          "label": "True Seeing (120 ft.)",
+          "sourceTag": "spell:true-seeing",
+          "selector": "sense:true-seeing",
+          "value": 120,
+          "bonusType": "untyped",
+          "predicate": [
+            "self:sense:true-seeing"
+          ],
           "citation": {
             "book": "Pathfinder RPG Core Rulebook",
             "page": 361,
@@ -4710,7 +4779,7 @@
           "defaultValue": false,
           "placement": "combat-dock",
           "citation": {
-            "book": "Orcs of Golarion",
+            "book": "Pathfinder Companion (PZO9414)",
             "originalBookVerified": false
           }
         },
@@ -4726,7 +4795,7 @@
             "self:spell-active:blood-rage"
           ],
           "citation": {
-            "book": "Orcs of Golarion",
+            "book": "Pathfinder Companion (PZO9414)",
             "originalBookVerified": false
           }
         },
@@ -4742,7 +4811,7 @@
             "self:spell-active:blood-rage"
           ],
           "citation": {
-            "book": "Orcs of Golarion",
+            "book": "Pathfinder Companion (PZO9414)",
             "originalBookVerified": false
           }
         }
@@ -6198,7 +6267,7 @@
           "defaultValue": false,
           "placement": "combat-dock",
           "citation": {
-            "book": "Inner Sea Gods",
+            "book": "Pathfinder Campaign Setting (PZO9267)",
             "originalBookVerified": false,
             "page": 236
           }
@@ -6215,7 +6284,7 @@
             "self:spell-active:ironskin"
           ],
           "citation": {
-            "book": "Inner Sea Gods",
+            "book": "Pathfinder Campaign Setting (PZO9267)",
             "originalBookVerified": false,
             "page": 236
           }

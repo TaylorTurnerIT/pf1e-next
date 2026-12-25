@@ -5,7 +5,7 @@ _stats:
   createdTime: 1789624817162
 folder: EmIafjKl7hvbinLh
 img: icons/magic/defensive/armor-stone-skin.webp
-name: Baphomet's Blessing
+name: Labyrinth Lord's Blessing
 system:
   actions:
     y0mx3g6dtl8sw799:
@@ -50,9 +50,9 @@ system:
       head slot meld into its body. Affected items that grant passive bonuses
       continue to do so, though items that require activation become
       nonfunctional for the duration of the spell.</p><p>If the target fails to
-      resist Baphomet's blessing, it also becomes immune to polymorph spells
+      resist Labyrinth Lord's blessing, it also becomes immune to polymorph spells
       (except for this one) for the duration of the spell's effect. Undead,
-      incorporeal, or gaseous creatures are immune to Baphomet's blessing.</p>
+      incorporeal, or gaseous creatures are immune to Labyrinth Lord's blessing.</p>
   learnedAt:
     class:
       arcanist: 4

@@ -32,10 +32,10 @@ system:
     somatic: true
     verbal: true
   description:
-    summary: Call forth spectral Hellknights to trample targets in your path
+    summary: Call forth spectral Iron Knights to trample targets in your path
     value: >-
       <p>By performing part of the Chelish opera <i>Victory of the
-      Hellknights</i>, you call forth spectral illusions of mounted Hellknights
+      Iron Knights</i>, you call forth spectral illusions of mounted Iron Knights
       to trample your foes under the hooves of their glorious steeds. The
       shadowy knights appear in an adjacent 10-foot square and ride forward in
       the direction you indicate, dealing 1d6 points of damage per caster level
@@ -50,7 +50,7 @@ system:
   level: 6
   materials:
     focus: >-
-      a medal from a dead Hellknight or a copy of a Chelish opera script, either
+      a medal from a dead Iron Knight or a copy of a Chelish opera script, either
       worth at least 100 gp
   school: ill
   sources:

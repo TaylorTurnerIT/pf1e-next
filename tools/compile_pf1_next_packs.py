@@ -43,6 +43,15 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from pf1_next_hygiene import (  # noqa: E402
+    find_invalid_roll_data_refs,
+    normalize_roll_data_refs,
+    rewrite_canonical_uuids,
+    sanitize_ogl_pi_tree,
+)
 
 DEFAULT_IR_DIR = Path(
     "/Users/taylor/.t3/scratch/2026-12-05-i-ve-got-two-zip-87f2a769/dataset/pf1_ir_v1"
@@ -915,7 +924,7 @@ def extract_yaml_list_strings(txt: str, indent_key: str) -> List[str]:
 
 
 def extract_changes_list(txt: str) -> List[Dict[str, str]]:
-    """Extract Foundry `system.changes` entries `{formula, target, type}`."""
+    """Extract Foundry `system.changes` entries `{formula, target, type}` including YAML block scalars."""
     m = re.search(r"(?m)^  changes:\n", txt)
     if not m:
         return []
@@ -927,12 +936,26 @@ def extract_changes_list(txt: str) -> List[Dict[str, str]]:
     for ch in chunks:
         if "formula:" not in ch or "target:" not in ch:
             continue
-        f_m = re.search(r"formula:\s*([^\n]+)", ch)
+        f_m = re.search(r"(?m)^([ \t]*)formula:[ \t]*(.*)$", ch)
         t_m = re.search(r"target:\s*([^\n]+)", ch)
         ty_m = re.search(r"type:\s*([^\n]+)", ch)
         op_m = re.search(r"operator:\s*([^\n]+)", ch)
         if f_m and t_m:
-            formula = f_m.group(1).strip().strip("'").strip('"')
+            raw_first = f_m.group(2).strip()
+            if raw_first in (">-", "|", ">", "|-", ">+", "|+"):
+                f_indent = len(f_m.group(1))
+                after = ch[f_m.end() + 1 :]
+                flines: List[str] = []
+                for ln in after.splitlines():
+                    if not ln.strip():
+                        continue
+                    cur_indent = len(ln) - len(ln.lstrip(" "))
+                    if cur_indent <= f_indent:
+                        break
+                    flines.append(ln.strip())
+                formula = " ".join(flines).strip().strip("'").strip('"')
+            else:
+                formula = raw_first.strip("'").strip('"')
             target = t_m.group(1).strip().strip("'").strip('"')
             btype = ty_m.group(1).strip().strip("'").strip('"') if ty_m else "untyped"
             op = op_m.group(1).strip().strip("'").strip('"') if op_m else "add"
@@ -1102,7 +1125,12 @@ def sanitize_formula(raw: str) -> Optional[Any]:
     formula string, or BracketedValue compatible with `module/rules/formula.ts`.
     """
     if isinstance(raw, dict) and "field" in raw and "brackets" in raw:
-        return raw
+        norm_bv = dict(raw)
+        if isinstance(norm_bv.get("field"), str):
+            norm_bv["field"] = norm_bv["field"].replace(".subskills.", ".subSkills.")
+        if find_invalid_roll_data_refs(norm_bv):
+            return None
+        return norm_bv
     if isinstance(raw, (int, float)):
         if math.isfinite(raw):
             return int(raw) if float(raw).is_integer() else raw
@@ -1112,6 +1140,7 @@ def sanitize_formula(raw: str) -> Optional[Any]:
         return None
     # Strip inline roll brackets [[...]]
     s = re.sub(r"\[\[([^\]]+)\]\]", r"(\1)", s)
+    s = normalize_roll_data_refs(s)
     # Strip leading '+'
     if s.startswith("+"):
         s = s[1:].strip()
@@ -1125,6 +1154,10 @@ def sanitize_formula(raw: str) -> Optional[Any]:
     # Convert Foundry ifelse/if level ladders into BracketedValue
     bv = parse_foundry_conditional_formula(s)
     if bv is not None:
+        if isinstance(bv.get("field"), str):
+            bv["field"] = bv["field"].replace(".subskills.", ".subSkills.")
+        if find_invalid_roll_data_refs(bv):
+            return None
         return bv
     s = s.replace("Math.floor", "floor").replace("Math.ceil", "ceil").replace("Math.min", "min").replace("Math.max", "max")
     s = re.sub(r"\s+", " ", s).strip()
@@ -1132,6 +1165,8 @@ def sanitize_formula(raw: str) -> Optional[Any]:
     if re.search(r"\b\d+d\d+\b", s, re.IGNORECASE):
         return None
     if is_valid_formula_string(s):
+        if find_invalid_roll_data_refs(s):
+            return None
         return s
     m_lead = re.match(r"^(-?\d+)\b", s)
     if m_lead and "?" not in s and ":" not in s:
@@ -1860,10 +1895,10 @@ CONDITIONAL_PREDICATE_PATTERNS: Tuple[Tuple[re.Pattern[str], Any], ...] = (
     (re.compile(r"\bagainst\s+traps?\b", re.I), "source:trap"),
     (re.compile(r"\bagainst\s+attacks?\s+of\s+opportunity\b", re.I), "action:aoo"),
     (re.compile(r"\bagainst\s+undead\b", re.I), "target:type:undead"),
-    (re.compile(r"\bagainst\s+evil\b", re.I), "target:alignment:evil"),
-    (re.compile(r"\bagainst\s+good\b", re.I), "target:alignment:good"),
-    (re.compile(r"\bagainst\s+chaotic\b", re.I), "target:alignment:chaotic"),
-    (re.compile(r"\bagainst\s+lawful\b", re.I), "target:alignment:lawful"),
+    (re.compile(r"\bagainst\s+(?:an?\s+)?evil(?:-aligned)?\b", re.I), "target:alignment:evil"),
+    (re.compile(r"\bagainst\s+(?:an?\s+)?good(?:-aligned)?\b", re.I), "target:alignment:good"),
+    (re.compile(r"\bagainst\s+(?:an?\s+)?chaotic(?:-aligned)?\b", re.I), "target:alignment:chaotic"),
+    (re.compile(r"\bagainst\s+(?:an?\s+)?lawful(?:-aligned)?\b", re.I), "target:alignment:lawful"),
     (re.compile(r"\bagainst\s+(?:giants?|dragons?|outsiders?|aberrations?|fey|constructs?|vermin|animals?|plants?|oozes?|demons?|devils?)\b", re.I), "target:creature-type-matched"),
     (re.compile(r"\bwhile\s+flanking\b|\bwhen\s+flanking\b", re.I), "attack:flanking"),
     (re.compile(r"\bon\s+a\s+charge\b|\bwhile\s+charging\b|\bwhen\s+charging\b", re.I), "attack:charge"),
@@ -2149,6 +2184,10 @@ def compile_prose_rules(
                 bt = "naturalArmorEnhancement"
             val = amt
         preds = extract_predicates_from_phrase(tgt_phrase)
+        # Reject unmapped situational bonuses (`against ...`, `vs. ...`, `to resist ...`, `when ...`, `while ...`)
+        # so items/buffs like Veemod (Brown) never leak permanent unconditional save/AC bonuses.
+        if not preds and re.search(r"\b(?:against|vs\.?|versus|to\s+resist|when|while)\b", tgt_phrase, re.I):
+            continue
         sel: Any = selectors[0] if len(selectors) == 1 else selectors
         add_rule(make_flat_modifier(sel, val, bt, name, source_tag, predicate=preds or None))
         if len(rules) >= 6:
@@ -2482,33 +2521,71 @@ def compile_prose_rules(
         if 5 <= ft <= 240:
             add_rule(make_flat_modifier(f"sense:{s_kind}", ft, "untyped", name, source_tag))
 
-    m_sb = RE_SENSE_BOOL.search(full_text)
-    if m_sb:
-        s_tag = kebabify(m_sb.group(1))
-        add_rule({
-            "key": "RollOption",
-            "domain": "all",
-            "option": f"self:sense:{s_tag}",
-            "toggleable": False,
-            "defaultValue": True,
-            "placement": "hidden",
-            "label": name,
-            "sourceTag": source_tag,
-        })
+    # Require explicit self-grant verbs and reject negation/counter clauses on boolean senses & concealment
+    RE_SELF_GRANT_VERB = re.compile(
+        r"\b(?:grants?|gains?|gives?|has|have|possesses?|bestows?|provides?|receives?|confers?|"
+        r"treat(?:s|ed)?\s+as\s+having|gains?\s+the\s+benefits?\s+of|you\s+benefit\s+from|"
+        r"subject\s+(?:gains?|has|receives?|benefits?\s+from)|"
+        r"target\s+(?:gains?|has|receives?|benefits?\s+from)|wearer\s+(?:gains?|has|receives?)|"
+        r"you\s+(?:gain|have|receive)|appears?\s+blurred|subject\s+appears?\s+to\s+be|creature\s+benefits?\s+from)\b",
+        re.I,
+    )
+    RE_SENSE_COUNTER_NEG = re.compile(
+        r"\b(?:does\s+not\s+counteract|doesn't\s+counteract|cannot\s+counteract|not\s+counteract|"
+        r"reveals?|ignores?|negates?|foils?|pierces?|defeats?|overcomes?|penetrates?|"
+        r"without\s+leaving|cannot\s+be\s+tracked|tracked\s+by\s+scent|detect(?:ed|ing|s)?\s+(?:you|them|the\s+subject|creatures?)?\s*by\s+scent|"
+        r"by\s+scent|through\s+scent|using\s+scent|cannot\s+sense|cannot\s+detect|cannot\s+smell|"
+        r"against\s+creatures?\s+with|defeated\s+by|bypassed\s+by|countered\s+by|nullified\s+by)\b",
+        re.I,
+    )
+    RE_CONCEAL_COUNTER_NEG = re.compile(
+        r"\b(?:ignores?|negates?|foils?|pierces?|defeats?|overcomes?|penetrates?|reveals?|"
+        r"reduces?\s+(?:the\s+)?(?:concealment|miss\s+chance)|reroll\s+.*miss\s+chance|"
+        r"does\s+not\s+grant|doesn't\s+grant|no\s+longer\s+(?:has|grants?)|still\s+has\s+total\s+concealment|"
+        r"against\s+(?:a\s+target\s+with\s+)?(?:total\s+)?concealment|blindsense\s+does\s+not|"
+        r"against\s+a\s+creature\s+with\s+blindsense|any\s+opponent\b|opponents?\s+(?:that|who)\s+cannot|"
+        r"cannot\s+pinpoint|suffer\s+a\s+50%\s+miss\s+chance|still\s+suffer|miss\s+chance\s+due\s+to\s+concealment|"
+        r"negating\s+concealment|denies?\s+concealment|ignores?\s+the\s+miss\s+chance)\b",
+        re.I,
+    )
+    for sent in re.split(r"(?<=[.!?])\s+", full_text):
+        s_clean = sent.strip()
+        if not s_clean:
+            continue
+        m_sb = RE_SENSE_BOOL.search(s_clean)
+        if m_sb and RE_SELF_GRANT_VERB.search(s_clean) and not RE_SENSE_COUNTER_NEG.search(s_clean):
+            # Ensure the matched sense itself is not the grammatical subject of a negation/counter sentence
+            s_tag = kebabify(m_sb.group(1))
+            add_rule({
+                "key": "RollOption",
+                "domain": "all",
+                "option": f"self:sense:{s_tag}",
+                "toggleable": False,
+                "defaultValue": True,
+                "placement": "hidden",
+                "label": name,
+                "sourceTag": source_tag,
+            })
+            break
 
-    m_conc = RE_CONCEALMENT.search(full_text)
-    if m_conc:
-        pct = "50" if (m_conc.group(1) or m_conc.group(2) == "50") else "20"
-        add_rule({
-            "key": "RollOption",
-            "domain": "ac",
-            "option": f"self:concealment:{pct}",
-            "toggleable": False,
-            "defaultValue": True,
-            "placement": "hidden",
-            "label": name,
-            "sourceTag": source_tag,
-        })
+    for sent in re.split(r"(?<=[.!?])\s+", full_text):
+        s_clean = sent.strip()
+        if not s_clean:
+            continue
+        m_conc = RE_CONCEALMENT.search(s_clean)
+        if m_conc and RE_SELF_GRANT_VERB.search(s_clean) and not RE_CONCEAL_COUNTER_NEG.search(s_clean):
+            pct = "50" if (m_conc.group(1) or m_conc.group(2) == "50") else "20"
+            add_rule({
+                "key": "RollOption",
+                "domain": "ac",
+                "option": f"self:concealment:{pct}",
+                "toggleable": False,
+                "defaultValue": True,
+                "placement": "hidden",
+                "label": name,
+                "sourceTag": source_tag,
+            })
+            break
 
     if not is_feat and not is_item and not is_trait and RE_COMBAT_WARD_EFFECT.search(full_text):
         add_rule({
@@ -4327,6 +4404,61 @@ def extract_spell_conditions(text: str) -> List[str]:
     return sorted(set(found))
 
 
+def _try_lift_foundry_stat_replacement(
+    sel: str,
+    formula_raw: str,
+    name: str,
+    source_tag: str,
+) -> Optional[Dict[str, Any]]:
+    """Lift `@abilities.<with>.mod - @abilities.<rep>.mod` or `(-@abilities.<rep>.mod + @abilities.<with>.mod)` into StatReplacement."""
+    sr_target_map = {
+        "ac": "ac:dex",
+        "cmd": "cmd:dex",
+        "init": "init",
+        "cmb": "cmb",
+        "fort": "save:fort",
+        "ref": "save:ref",
+        "will": "save:will",
+    }
+    sr_target = sr_target_map.get(sel) or (sel if sel.startswith("skill:") else None)
+    if not sr_target:
+        return None
+    f = str(formula_raw).strip().strip("'").strip('"')
+    while f.startswith("(") and f.endswith(")"):
+        f = f[1:-1].strip()
+    m1 = re.match(
+        r"^@abilities\.(str|dex|con|int|wis|cha)\.mod\s*-\s*@abilities\.(str|dex|con|int|wis|cha)\.mod$",
+        f,
+    )
+    if m1:
+        with_ab, rep_ab = m1.group(1), m1.group(2)
+    else:
+        m2 = re.match(
+            r"^-\s*@abilities\.(str|dex|con|int|wis|cha)\.mod\s*\+\s*@abilities\.(str|dex|con|int|wis|cha)\.mod$",
+            f,
+        )
+        if not m2:
+            return None
+        rep_ab, with_ab = m2.group(1), m2.group(2)
+    if with_ab == rep_ab:
+        return None
+    rule: Dict[str, Any] = {
+        "key": "StatReplacement",
+        "target": sr_target,
+        "replacesAbility": rep_ab,
+        "withAbility": with_ab,
+        "mode": "replace",
+        "label": name,
+        "sourceTag": source_tag,
+    }
+    if sr_target == "ac:dex":
+        rule["respectsArmorMaxDex"] = True
+        rule["denyWhenFlatFooted"] = True
+    elif sr_target == "cmd:dex":
+        rule["denyWhenFlatFooted"] = True
+    return rule
+
+
 def transpile_foundry_doc_changes(doc: Dict[str, Any], source_tag: str) -> List[Dict[str, Any]]:
     """Transpile a Foundry YAML doc's structured `changes` and `changeFlags` into REs."""
     rules: List[Dict[str, Any]] = []
@@ -4335,6 +4467,10 @@ def transpile_foundry_doc_changes(doc: Dict[str, Any], source_tag: str) -> List[
         raw_tgt = ch["target"]
         sel = normalize_legacy_target(raw_tgt)
         if not sel:
+            continue
+        sr = _try_lift_foundry_stat_replacement(sel, ch["formula"], name, source_tag)
+        if sr and not validate_rule_element_py(sr):
+            rules.append(sr)
             continue
         bt = normalize_bonus_type(ch.get("type", "untyped"), raw_tgt)
         r = make_flat_modifier(sel, ch["formula"], bt, name, source_tag)
@@ -5544,10 +5680,20 @@ def compile_eitr_manifest(eitr_raw: Dict[str, Any]) -> Tuple[Dict[str, Any], Dic
             {
                 "key": "FlatModifier",
                 "selector": "damage",
+                "value": "1 + floor(@attributes.bab.total / 4)",
+                "bonusType": "untyped",
+                "rulesetScope": "eitr_2021",
+                "predicate": ["self:mode:risky-strike", {"or": ["item:off-hand", "item:natural-secondary"]}],
+                "label": "Risky Strike (Off-Hand / Secondary)",
+                "sourceTag": "eitr_2021:risky_strike",
+            },
+            {
+                "key": "FlatModifier",
+                "selector": "damage",
                 "value": "(1 + floor(@attributes.bab.total / 4)) * 2",
                 "bonusType": "untyped",
                 "rulesetScope": "eitr_2021",
-                "predicate": ["self:mode:risky-strike", {"not": "item:held:2h"}],
+                "predicate": ["self:mode:risky-strike", {"nor": ["item:held:2h", "item:off-hand", "item:natural-secondary"]}],
                 "label": "Risky Strike",
                 "sourceTag": "eitr_2021:risky_strike",
             },
@@ -5645,7 +5791,7 @@ def compile_eitr_manifest(eitr_raw: Dict[str, Any]) -> Tuple[Dict[str, Any], Dic
                 "key": "ChoiceSet",
                 "flag": "weaponGroup",
                 "prompt": f"Choose a Fighter Weapon Group for {g['name']}",
-                "choices": {"query": "weapons"},
+                "choices": {"query": "weapon-groups"},
                 "adjustName": True,
                 "rollOptionPrefix": f"self:eitr-group:{kebabify(g['name'])}",
                 "eitrGroupUpgrade": True,
@@ -6639,6 +6785,16 @@ def compile_all(
         for alt in ((arch.get("rule") or {}).get("alters") or [])
         if alt.get("delayToLevel") is not None
     )
+
+    # ------------------------------------------------------------------
+    # Stage 2.9: OGL v1.0a Product Identity Sanitization (preserving slugs/IDs)
+    # ------------------------------------------------------------------
+    feats_pack = sanitize_ogl_pi_tree(feats_pack)
+    spells_pack = sanitize_ogl_pi_tree(spells_pack)
+    items_pack = sanitize_ogl_pi_tree(items_pack)
+    traits_pack = sanitize_ogl_pi_tree(traits_pack)
+    archetypes_pack = sanitize_ogl_pi_tree(archetypes_pack)
+    eitr_pack = sanitize_ogl_pi_tree(eitr_pack)
 
     # ------------------------------------------------------------------
     # Stage 3: Strict Schema, Formula & UUID Validation Gate

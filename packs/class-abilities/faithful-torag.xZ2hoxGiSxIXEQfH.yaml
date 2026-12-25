@@ -4,7 +4,7 @@ _stats:
   coreVersion: '14.370'
   createdTime: 1789626105014
 img: icons/commodities/treasure/statue-bust-stone-grey.webp
-name: Faithful (Torag)
+name: Faithful (Forgefather)
 system:
   associations:
     classes:

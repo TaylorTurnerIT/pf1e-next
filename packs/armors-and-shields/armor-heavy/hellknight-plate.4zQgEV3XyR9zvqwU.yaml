@@ -5,7 +5,7 @@ _stats:
   createdTime: 1789626080328
 folder: cTxChlqZ2nSmuKP5
 img: systems/pf1/icons/items/armor/hellknight-plate.png
-name: Hellknight Plate
+name: Iron Knight Plate
 system:
   armor:
     acp: 5
@@ -20,8 +20,8 @@ system:
     unidentified: >-
       <p>These distinctive suits of armor are a special type of masterwork full
       plate that grant additional effects when worn by a character with levels
-      in the Hellknight prestige class. Apart from its distinctive look (each
-      order of Hellknights has its own style of armor), a suit of Hellknight
+      in the Iron Knight prestige class. Apart from its distinctive look (each
+      order of Iron Knights has its own style of armor), a suit of Iron Knight
       plate functions the same as a suit of masterwork full plate.</p>
   equipmentSubtype: heavyArmor
   equipped: false

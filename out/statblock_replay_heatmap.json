@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAtUtc": "2026-12-25T04:48:44.844Z",
+  "generatedAtUtc": "2026-12-25T07:40:26.962Z",
   "original_book_verified": false,
   "headlessRuntime": {
     "booted": true,
@@ -8,15 +8,15 @@
     "foundryAppDir": "/Applications/Foundry Virtual Tabletop.app/Contents/Resources/app",
     "systemId": "pf1-next",
     "systemVersion": "0.1.0-alpha.1",
-    "bootMs": 1300.84,
+    "bootMs": 1544.46,
     "ruleIndex": {
       "featPrereqCount": 2938,
-      "spellEffectLinkCount": 2600,
-      "itemRuleEntryCount": 4747,
-      "traitEntryCount": 1584,
-      "racialTraitEntryCount": 1112,
+      "spellEffectLinkCount": 2589,
+      "itemRuleEntryCount": 4551,
+      "traitEntryCount": 1988,
+      "racialTraitEntryCount": 1642,
       "archetypeCount": 183,
-      "classAbilityCount": 2478,
+      "classAbilityCount": 2452,
       "equipmentCatalogCount": 2260,
       "curatedConsumableCount": 59,
       "curatedSpellBuffCount": 126,
@@ -69,20 +69,20 @@
     "feats": 2938,
     "archetypes": 183,
     "races": 80,
-    "traits": 1584,
+    "traits": 1988,
     "itemPackEntries": 1927,
-    "compiledEquipEntries": 3511
+    "compiledEquipEntries": 3453
   },
-  "elapsedMs": 8338,
+  "elapsedMs": 11138,
   "summary": {
     "corpus1Inventory10": "10/10",
     "corpus2Standard30Core": "30/30",
-    "corpus2Standard30DagLegal": "30/30",
+    "corpus2Standard30DagLegal": "29/30",
     "corpus3aBasicMonsters": "15/15",
     "corpus3bBestiary60": "60/60",
-    "totalUniqueGaps": 33,
+    "totalUniqueGaps": 26,
     "gapCountsByKind": {
-      "MISSING_ITEM": 34,
+      "MISSING_ITEM": 20,
       "MISSING_FEAT_PACK_DOC": 24
     }
   },
@@ -158,7 +158,7 @@
     "total": 30,
     "coreStatsMatched": 30,
     "coreStatsFailed": 0,
-    "dagLegalBuilds": 30,
+    "dagLegalBuilds": 29,
     "contentMaterialization": {
       "buildsOk": 30,
       "buildsTotal": 30,
@@ -182,8 +182,8 @@
     "items": {
       "total": 299,
       "exactInPack": 179,
-      "baseOrExactInPack": 227,
-      "inCompiledEquip": 262
+      "baseOrExactInPack": 241,
+      "inCompiledEquip": 274
     },
     "builds": [
       {
@@ -248,8 +248,10 @@
             "delta": -2
           }
         },
-        "dagValid": true,
-        "dagFailures": [],
+        "dagValid": false,
+        "dagFailures": [
+          "feat:steel_soul: Requires race dwarf (has \"unspecified\")"
+        ],
         "contentMaterializedOk": true,
         "materializationErrors": [],
         "missingFeats": [],
@@ -286,9 +288,7 @@
         "contentMaterializedOk": true,
         "materializationErrors": [],
         "missingFeats": [],
-        "missingItems": [
-          "+2 Furious Falchion"
-        ]
+        "missingItems": []
       },
       {
         "buildId": "std_05_paladin_2h_smiter",
@@ -367,9 +367,7 @@
         "contentMaterializedOk": true,
         "materializationErrors": [],
         "missingFeats": [],
-        "missingItems": [
-          "+3 Adaptive Composite Longbow"
-        ]
+        "missingItems": []
       },
       {
         "buildId": "std_08_ranger_pure_archer",
@@ -392,9 +390,7 @@
         "contentMaterializedOk": true,
         "materializationErrors": [],
         "missingFeats": [],
-        "missingItems": [
-          "+3 Adaptive Composite Longbow"
-        ]
+        "missingItems": []
       },
       {
         "buildId": "std_09_slayer_twf_kukri",
@@ -450,10 +446,7 @@
         "contentMaterializedOk": true,
         "materializationErrors": [],
         "missingFeats": [],
-        "missingItems": [
-          "+3 Short Sword",
-          "+2 Short Sword"
-        ]
+        "missingItems": []
       },
       {
         "buildId": "std_11_umonk_flying_kick_striker",
@@ -541,9 +534,7 @@
         "contentMaterializedOk": true,
         "materializationErrors": [],
         "missingFeats": [],
-        "missingItems": [
-          "+3 Adaptive Composite Longbow"
-        ]
+        "missingItems": []
       },
       {
         "buildId": "std_15_alchemist_standard_bomber",
@@ -656,8 +647,7 @@
         "materializationErrors": [],
         "missingFeats": [],
         "missingItems": [
-          "Pearl of Power (1st)",
-          "Cracked Dusty Rose Prism Ioun Stone"
+          "Pearl of Power (1st)"
         ]
       },
       {
@@ -715,9 +705,7 @@
         "contentMaterializedOk": true,
         "materializationErrors": [],
         "missingFeats": [],
-        "missingItems": [
-          "Cracked Dusty Rose Prism Ioun Stone"
-        ]
+        "missingItems": []
       },
       {
         "buildId": "std_23_usummoner_biped_eidolon",
@@ -735,8 +723,7 @@
         "materializationErrors": [],
         "missingFeats": [],
         "missingItems": [
-          "Runestone of Power (3rd)",
-          "Cracked Dusty Rose Prism Ioun Stone"
+          "Runestone of Power (3rd)"
         ]
       },
       {
@@ -760,9 +747,7 @@
         "contentMaterializedOk": true,
         "materializationErrors": [],
         "missingFeats": [],
-        "missingItems": [
-          "Cracked Dusty Rose Prism Ioun Stone"
-        ]
+        "missingItems": []
       },
       {
         "buildId": "std_25_cleric_reach_buffer",
@@ -799,7 +784,6 @@
         "materializationErrors": [],
         "missingFeats": [],
         "missingItems": [
-          "+3 Heavy Darkwood Shield",
           "Pearl of Power (3rd level)",
           "Lesser Metamagic Rod of Extend"
         ]
@@ -826,7 +810,6 @@
         "materializationErrors": [],
         "missingFeats": [],
         "missingItems": [
-          "+1 Wild Dragonhide Breastplate",
           "Pearl of Power (2nd level)",
           "Lesser Metamagic Rod of Extend"
         ]
@@ -847,7 +830,6 @@
         "materializationErrors": [],
         "missingFeats": [],
         "missingItems": [
-          "+2 Heavy Darkwood Shield",
           "Lesser Metamagic Rod of Extend"
         ]
       },
@@ -885,9 +867,7 @@
         "contentMaterializedOk": true,
         "materializationErrors": [],
         "missingFeats": [],
-        "missingItems": [
-          "+2 Keen Adamantine Falchion"
-        ]
+        "missingItems": []
       }
     ]
   },
@@ -1130,7 +1110,7 @@
         "defenses": {
           "drCount": 0,
           "erCount": 0,
-          "diCount": 1,
+          "diCount": 2,
           "ciCount": 13,
           "incorporeal": false,
           "swarmSize": null
@@ -1210,7 +1190,7 @@
         "defenses": {
           "drCount": 1,
           "erCount": 0,
-          "diCount": 2,
+          "diCount": 3,
           "ciCount": 11,
           "incorporeal": false,
           "swarmSize": null
@@ -1250,7 +1230,7 @@
         "defenses": {
           "drCount": 1,
           "erCount": 0,
-          "diCount": 1,
+          "diCount": 2,
           "ciCount": 11,
           "incorporeal": false,
           "swarmSize": null
@@ -1358,7 +1338,7 @@
           "will": 1
         },
         "bab": 1,
-        "cmb": -5,
+        "cmb": 3,
         "cmd": 9,
         "speeds": {
           "land": 10,
@@ -1439,7 +1419,7 @@
           "will": 3
         },
         "bab": 5,
-        "cmb": -4,
+        "cmb": 2,
         "cmd": 7,
         "speeds": {
           "land": 5,
@@ -2855,7 +2835,7 @@
     "topGaps": [
       {
         "kind": "MISSING_ITEM",
-        "key": "lesser metamagic rod of extend",
+        "key": "lesser extend metamagic rod",
         "label": "Missing item: Lesser Metamagic Rod of Extend",
         "severity": 2.5,
         "hitCount": 9,
@@ -2936,90 +2916,6 @@
       },
       {
         "kind": "MISSING_ITEM",
-        "key": "cracked dusty rose prism ioun stone",
-        "label": "Missing item: Cracked Dusty Rose Prism Ioun Stone",
-        "severity": 2.5,
-        "hitCount": 4,
-        "weightedScore": 10,
-        "corpora": [
-          "corpus2_standard30"
-        ],
-        "examples": [
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_19_wizard_conjurer_controller",
-            "detail": "slot=slotless"
-          },
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_22_arcanist_quick_study",
-            "detail": "slot=slotless"
-          },
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_23_usummoner_biped_eidolon",
-            "detail": "slot=slotless"
-          },
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_24_kineticist_earth_blaster",
-            "detail": "slot=slotless"
-          }
-        ]
-      },
-      {
-        "kind": "MISSING_ITEM",
-        "key": "adaptive longbow",
-        "label": "Missing item: +3 Adaptive Composite Longbow",
-        "severity": 2.5,
-        "hitCount": 3,
-        "weightedScore": 7.5,
-        "corpora": [
-          "corpus2_standard30"
-        ],
-        "examples": [
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_07_ranger_switch_hitter",
-            "detail": "slot=weapon"
-          },
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_08_ranger_pure_archer",
-            "detail": "slot=weapon"
-          },
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_14_inquisitor_archer_bane",
-            "detail": "slot=weapon"
-          }
-        ]
-      },
-      {
-        "kind": "MISSING_ITEM",
-        "key": "heavy shield",
-        "label": "Missing item: +3 Heavy Darkwood Shield",
-        "severity": 2.5,
-        "hitCount": 2,
-        "weightedScore": 5,
-        "corpora": [
-          "corpus2_standard30"
-        ],
-        "examples": [
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_26_cleric_caster_channeler",
-            "detail": "slot=shield"
-          },
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_28_oracle_life_healer",
-            "detail": "slot=shield"
-          }
-        ]
-      },
-      {
-        "kind": "MISSING_ITEM",
         "key": "runestone of power",
         "label": "Missing item: Runestone of Power (2nd)",
         "severity": 2.5,
@@ -3038,29 +2934,6 @@
             "corpus": "corpus2_standard30",
             "entityId": "std_23_usummoner_biped_eidolon",
             "detail": "slot=slotless"
-          }
-        ]
-      },
-      {
-        "kind": "MISSING_ITEM",
-        "key": "short sword",
-        "label": "Missing item: +3 Short Sword",
-        "severity": 2.5,
-        "hitCount": 2,
-        "weightedScore": 5,
-        "corpora": [
-          "corpus2_standard30"
-        ],
-        "examples": [
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_10_urogue_twf_finesse",
-            "detail": "slot=weapon"
-          },
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_10_urogue_twf_finesse",
-            "detail": "slot=weapon"
           }
         ]
       },
@@ -3199,42 +3072,6 @@
       },
       {
         "kind": "MISSING_ITEM",
-        "key": "furious falchion",
-        "label": "Missing item: +2 Furious Falchion",
-        "severity": 2.5,
-        "hitCount": 1,
-        "weightedScore": 2.5,
-        "corpora": [
-          "corpus2_standard30"
-        ],
-        "examples": [
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_04_barbarian_invulnerable_rager",
-            "detail": "slot=weapon"
-          }
-        ]
-      },
-      {
-        "kind": "MISSING_ITEM",
-        "key": "keen falchion",
-        "label": "Missing item: +2 Keen Adamantine Falchion",
-        "severity": 2.5,
-        "hitCount": 1,
-        "weightedScore": 2.5,
-        "corpora": [
-          "corpus2_standard30"
-        ],
-        "examples": [
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_30_hunter_pack_flanker",
-            "detail": "slot=weapon"
-          }
-        ]
-      },
-      {
-        "kind": "MISSING_ITEM",
         "key": "page of spell knowledge",
         "label": "Missing item: Page of Spell Knowledge (1st)",
         "severity": 2.5,
@@ -3284,24 +3121,6 @@
             "corpus": "corpus2_standard30",
             "entityId": "std_13_magus_shocking_scimitar",
             "detail": "slot=slotless"
-          }
-        ]
-      },
-      {
-        "kind": "MISSING_ITEM",
-        "key": "wild dragonhide breastplate",
-        "label": "Missing item: +1 Wild Dragonhide Breastplate",
-        "severity": 2.5,
-        "hitCount": 1,
-        "weightedScore": 2.5,
-        "corpora": [
-          "corpus2_standard30"
-        ],
-        "examples": [
-          {
-            "corpus": "corpus2_standard30",
-            "entityId": "std_27_druid_wildshape_companion",
-            "detail": "slot=armor"
           }
         ]
       },
@@ -3558,9 +3377,9 @@
         ]
       }
     ],
-    "allGapCount": 33,
+    "allGapCount": 26,
     "byKind": {
-      "MISSING_ITEM": 34,
+      "MISSING_ITEM": 20,
       "MISSING_FEAT_PACK_DOC": 24
     }
   },
@@ -3571,7 +3390,6 @@
     "accursed hex": 2,
     "acid": 1,
     "acrobatics": 11,
-    "adaptive longbow": 3,
     "alchemist": 8,
     "alchemists fire": 2,
     "alchemy": 2,
@@ -3589,7 +3407,7 @@
     "attach": 1,
     "augment summoning": 2,
     "aura": 1,
-    "bane baldric": 1,
+    "baldric": 1,
     "barbarian": 1,
     "bard": 1,
     "bardiche": 3,
@@ -3614,10 +3432,9 @@
     "boro bead 1": 3,
     "boro bead 2": 3,
     "boro bead x2": 1,
-    "bracers of archery lesser": 1,
     "bracers of armor": 2,
     "brawler": 1,
-    "breastplate": 10,
+    "breastplate": 11,
     "bred for war": 1,
     "brew potion": 2,
     "brooch of shielding": 1,
@@ -3706,7 +3523,7 @@
     "extra hex": 1,
     "extra panache": 1,
     "eyes of the eagle": 5,
-    "falchion": 3,
+    "falchion": 5,
     "fates favored": 4,
     "favored enemy animals 2": 1,
     "favored terrain forest": 1,
@@ -3720,7 +3537,6 @@
     "formula alembic": 3,
     "formula book": 1,
     "full plate": 6,
-    "furious falchion": 1,
     "furious focus": 8,
     "gauntlets of the skilled maneuver": 1,
     "geography": 11,
@@ -3756,9 +3572,8 @@
     "healers kit": 1,
     "healing domain": 1,
     "heavy crossbow": 1,
-    "heavy shield": 2,
     "heavy steel shield": 1,
-    "heavy wooden shield": 1,
+    "heavy wooden shield": 3,
     "hedge magician": 3,
     "history": 11,
     "holy symbol silver": 1,
@@ -3782,15 +3597,15 @@
     "iron will": 17,
     "javelin": 2,
     "jingasa of the fortunate soldier": 1,
-    "keen falchion": 1,
     "kineticist": 1,
-    "kineticists diadem lesser": 1,
     "knowledge": 11,
     "kukri": 2,
     "lance": 1,
     "law domain": 1,
     "leather armor": 2,
-    "lesser metamagic rod of extend": 10,
+    "lesser bracers of archery": 1,
+    "lesser extend metamagic rod": 10,
+    "lesser kineticists diadem": 1,
     "light": 1,
     "light crossbow": 4,
     "light sensitivity": 1,
@@ -3799,7 +3614,7 @@
     "lingering performance": 1,
     "linguistics": 11,
     "local": 11,
-    "longbow": 2,
+    "longbow": 5,
     "longspear": 1,
     "longsword": 1,
     "lore": 11,
@@ -3933,10 +3748,9 @@
     "shield focus": 1,
     "shield proficiency": 1,
     "shocking grasp": 1,
-    "short sword": 2,
     "shortbow": 3,
     "shortspear": 2,
-    "shortsword": 2,
+    "shortsword": 4,
     "sipping jacket": 3,
     "skill focus perception": 1,
     "skilled": 1,
@@ -4008,7 +3822,6 @@
     "weapon focus kinetic blast": 1,
     "weapon focus polearms": 1,
     "weapon specialization": 6,
-    "wild dragonhide breastplate": 1,
     "wild empathy": 1,
     "winged boots": 3,
     "witch": 1,

@@ -11,7 +11,18 @@ import fs from "node:fs";
 import path from "node:path";
 import * as yaml from "js-yaml";
 import { getProperty } from "./utils.mjs";
-import * as cspell from "cspell-lib";
+
+let cspell;
+try {
+  cspell = await import("cspell-lib");
+}
+catch {
+  console.error(
+    `${pc.red("Missing optional dependency")} ${pc.cyan("cspell-lib")}. Install it with: ${pc.bold("npm install -D cspell-lib")}`,
+  );
+  // eslint-disable-next-line unicorn/no-process-exit
+  process.exit(1);
+}
 
 const UNKNOWN_WORDS_FILE = "unknown-words.txt";
 

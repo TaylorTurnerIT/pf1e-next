@@ -1448,7 +1448,7 @@
     },
     {
       "archetypeId": "archetype:wizard:thassilonian-specialist",
-      "name": "Thassilonian Specialist",
+      "name": "Ancient Runic Specialist",
       "baseClass": "Wizard",
       "baseClassTag": "wizard",
       "sourceBook": "Inner Sea Magic",
@@ -2644,7 +2644,7 @@
     },
     {
       "archetypeId": "archetype:sorcerer:razmiran-priest",
-      "name": "Razmiran Priest",
+      "name": "Masked Theocracy Priest",
       "baseClass": "Sorcerer",
       "baseClassTag": "sorcerer",
       "sourceBook": "Inner Sea Magic",

@@ -5,7 +5,7 @@ _stats:
   createdTime: 1789626080327
 folder: cTxChlqZ2nSmuKP5
 img: systems/pf1/icons/items/armor/hellknight-half-plate.png
-name: Hellknight Half-Plate
+name: Iron Knight Half-Plate
 system:
   armor:
     acp: 7
@@ -18,12 +18,12 @@ system:
     - Half-Plate
   description:
     unidentified: >-
-      <p>The armor worn by a Hellknight signifer is a vestment of armored
+      <p>The armor worn by a Iron Knight signifer is a vestment of armored
       plates, chain, and dark fabric. It functions as half-plate, but it can be
       donned and removed as though it were medium armor. Any spellcaster who
-      wears this armor is treated as if he were wearing Hellknight plate for the
+      wears this armor is treated as if he were wearing Iron Knight plate for the
       purposes of any feats and effects that require one to be wearing
-      Hellknight plate. This armor includes a signifer mask, though signifer
+      Iron Knight plate. This armor includes a signifer mask, though signifer
       masks can be purchased separately.</p>
   equipmentSubtype: heavyArmor
   equipped: false

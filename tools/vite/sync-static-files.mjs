@@ -75,11 +75,15 @@ export default function syncStaticFiles() {
       }
 
       const overridesDir = "packs/next-overrides";
-      if (fs.existsSync(overridesDir)) {
-        for (const entry of await fs.promises.readdir(overridesDir)) {
-          if (!entry.endsWith(".json")) continue;
+      const manifestPath = path.join(overridesDir, "manifest.json");
+      if (fs.existsSync(manifestPath)) {
+        const manifestData = JSON.parse(await fs.promises.readFile(manifestPath, "utf8"));
+        const runtimeFiles = new Set(["manifest.json", ...Object.keys(manifestData.files ?? {})]);
+        for (const entry of runtimeFiles) {
+          const srcPath = path.join(overridesDir, entry);
+          if (!fs.existsSync(srcPath)) continue;
           await copyFile(
-            path.join(overridesDir, entry),
+            srcPath,
             path.join("next-overrides", entry),
             { logger, outDir: config.build.outDir, verbosity: 0 },
           );

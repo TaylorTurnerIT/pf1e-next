@@ -5,7 +5,7 @@ _stats:
   createdTime: 1789624817090
 folder: 9hBqwSiT8GIHl0Ht
 img: icons/magic/death/undead-skeleton-worn-blue.webp
-name: Urgathoa's Beacon
+name: Pallid Queen's Beacon
 system:
   actions:
     0myasvu3ilifzjve:
@@ -35,7 +35,7 @@ system:
   description:
     summary: Cause creatures to attract the attention of undead
     value: >-
-      <p>You shroud an area in Urgathoa's unclean influence, rendering those who
+      <p>You shroud an area in Pallid Queen's unclean influence, rendering those who
       pass through it and fail their Will saving throws more enticing to
       ravenous undead. When an affected creature comes within 60 feet of an
       undead creature, the spell immediately draws the undead creature's

@@ -13,9 +13,9 @@ system:
       - Warpriest
   description:
     value: >-
-      <p><strong>Deities</strong>: Cayden Cailean, Desna, Erastil, Iomedae,
-      Sarenrae, Shelyn,
-      Torag.</p><p>@Embed[Compendium.pf1.class-abilities.Item.PYv0nyBGerBigiGL
+      <p><strong>Deities</strong>: Luckbringer, Starfarer, Hearthwarden, Valor Patron,
+      Dawnflower, Songbird Patron,
+      Forgefather.</p><p>@Embed[Compendium.pf1.class-abilities.Item.PYv0nyBGerBigiGL
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.8msuK0gdOUVJvD4X
       inline=true]</p>
   links:

@@ -9,10 +9,10 @@
   "subfolderFolderDocsSkipped": 30,
   "subfolderScanned": 685,
   "subfolderCount": 474,
-  "compiledCount": 2478,
+  "compiledCount": 2452,
   "curatedApplied": 205,
-  "wasProseOnlyCount": 351,
-  "totalRuleElements": 3224,
+  "wasProseOnlyCount": 314,
+  "totalRuleElements": 3196,
   "invalidRuleElements": 0,
   "danglingLegacyPf1Uuids": 0,
   "ruleTypeCounts": {
@@ -20,17 +20,17 @@
     "Aura": 36,
     "ChoiceSet": 8,
     "DamageDice": 27,
-    "FlatModifier": 452,
+    "FlatModifier": 386,
     "GrantItem": 681,
     "ResistanceDR": 157,
     "RollOption": 1840,
-    "StatReplacement": 8
+    "StatReplacement": 46
   },
   "byAbilityType": {
-    "ex": 483,
-    "null": 370,
-    "sp": 393,
-    "su": 1232
+    "ex": 468,
+    "null": 366,
+    "sp": 392,
+    "su": 1226
   },
   "classAbilities": [
     {
@@ -144,7 +144,7 @@
       ],
       "uuid": "Compendium.pf1-next.class-abilities.042BafLhw5SsMsg6",
       "source": "compiled",
-      "wasProseOnly": true,
+      "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
@@ -163,23 +163,6 @@
             "originalBookVerified": false,
             "page": 9
           }
-        },
-        {
-          "key": "FlatModifier",
-          "id": "042BafLhw5SsMsg6-fm-0",
-          "label": "Accurate Stance (UC) (+1 competence)",
-          "sourceTag": "class-feature:accurate_stance_unchained:melee-attack",
-          "selector": "melee-attack",
-          "value": 1,
-          "bonusType": "competence",
-          "citation": {
-            "book": "Paizo PZO1131",
-            "originalBookVerified": false,
-            "page": 9
-          },
-          "predicate": [
-            "self:ability:accurate-stance-unchained"
-          ]
         }
       ]
     },
@@ -586,7 +569,10 @@
             "book": "Paizo PZO1132",
             "originalBookVerified": false,
             "page": 79
-          }
+          },
+          "predicate": [
+            "source:enchantment"
+          ]
         }
       ]
     },
@@ -970,7 +956,15 @@
             "book": "Paizo PZO9297",
             "originalBookVerified": false,
             "page": 14
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                15
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1203,7 +1197,17 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 51
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:druid:level",
+                4
+              ]
+            },
+            "source:fey",
+            "source:spell"
+          ]
         }
       ]
     },
@@ -2592,7 +2596,16 @@
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
             "page": 34
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:cavalier:level",
+                14
+              ]
+            },
+            "source:charm"
+          ]
         }
       ]
     },
@@ -2715,6 +2728,12 @@
             "page": 147
           },
           "predicate": [
+            {
+              "gte": [
+                "class:wizard:level",
+                8
+              ]
+            },
             "self:ability:bedeviling-aura"
           ]
         }
@@ -2817,35 +2836,6 @@
             "book": "Paizo PZO1129",
             "originalBookVerified": false,
             "page": 12
-          }
-        }
-      ]
-    },
-    {
-      "id": "1eVkW2tKcq78D5GG",
-      "name": "Naga Thoughts",
-      "tag": "naga_thoughts",
-      "abilityType": "sp",
-      "classes": [
-        "Bloodrager"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.1eVkW2tKcq78D5GG",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "1eVkW2tKcq78D5GG-fm-0",
-          "label": "Naga Thoughts (+2)",
-          "sourceTag": "class-feature:naga_thoughts:all-saves",
-          "selector": "all-saves",
-          "value": 2,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO9473",
-            "originalBookVerified": false,
-            "page": 16
           }
         }
       ]
@@ -2982,6 +2972,14 @@
           "conditionOrTraitImmunities": [
             "critical hits",
             "sneak attack"
+          ],
+          "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                20
+              ]
+            }
           ]
         }
       ]
@@ -3462,13 +3460,209 @@
       "original_book_verified": false,
       "rules": [
         {
-          "key": "FlatModifier",
-          "id": "20BVDykhKwxC2eca-ch-0",
-          "label": "Benefit of Wisdom (skill:ability:int)",
-          "sourceTag": "class-feature:benefit_of_wisdom:skill:ability:int",
-          "selector": "skill:ability:int",
-          "value": "@abilities.wis.mod - @abilities.int.mod",
-          "bonusType": "untyped",
+          "key": "StatReplacement",
+          "id": "20BVDykhKwxC2eca-sr-0",
+          "label": "Benefit of Wisdom (Wis replaces Int on skill:appraise)",
+          "sourceTag": "class-feature:benefit_of_wisdom:skill:appraise",
+          "target": "skill:appraise",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
+          "citation": {
+            "book": "Paizo PZO1129",
+            "originalBookVerified": false,
+            "page": 43
+          }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "20BVDykhKwxC2eca-sr-1",
+          "label": "Benefit of Wisdom (Wis replaces Int on skill:craft)",
+          "sourceTag": "class-feature:benefit_of_wisdom:skill:craft",
+          "target": "skill:craft",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
+          "citation": {
+            "book": "Paizo PZO1129",
+            "originalBookVerified": false,
+            "page": 43
+          }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "20BVDykhKwxC2eca-sr-2",
+          "label": "Benefit of Wisdom (Wis replaces Int on skill:knowledge.arcana)",
+          "sourceTag": "class-feature:benefit_of_wisdom:skill:knowledge.arcana",
+          "target": "skill:knowledge.arcana",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
+          "citation": {
+            "book": "Paizo PZO1129",
+            "originalBookVerified": false,
+            "page": 43
+          }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "20BVDykhKwxC2eca-sr-3",
+          "label": "Benefit of Wisdom (Wis replaces Int on skill:knowledge.dungeoneering)",
+          "sourceTag": "class-feature:benefit_of_wisdom:skill:knowledge.dungeoneering",
+          "target": "skill:knowledge.dungeoneering",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
+          "citation": {
+            "book": "Paizo PZO1129",
+            "originalBookVerified": false,
+            "page": 43
+          }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "20BVDykhKwxC2eca-sr-4",
+          "label": "Benefit of Wisdom (Wis replaces Int on skill:knowledge.engineering)",
+          "sourceTag": "class-feature:benefit_of_wisdom:skill:knowledge.engineering",
+          "target": "skill:knowledge.engineering",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
+          "citation": {
+            "book": "Paizo PZO1129",
+            "originalBookVerified": false,
+            "page": 43
+          }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "20BVDykhKwxC2eca-sr-5",
+          "label": "Benefit of Wisdom (Wis replaces Int on skill:knowledge.geography)",
+          "sourceTag": "class-feature:benefit_of_wisdom:skill:knowledge.geography",
+          "target": "skill:knowledge.geography",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
+          "citation": {
+            "book": "Paizo PZO1129",
+            "originalBookVerified": false,
+            "page": 43
+          }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "20BVDykhKwxC2eca-sr-6",
+          "label": "Benefit of Wisdom (Wis replaces Int on skill:knowledge.history)",
+          "sourceTag": "class-feature:benefit_of_wisdom:skill:knowledge.history",
+          "target": "skill:knowledge.history",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
+          "citation": {
+            "book": "Paizo PZO1129",
+            "originalBookVerified": false,
+            "page": 43
+          }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "20BVDykhKwxC2eca-sr-7",
+          "label": "Benefit of Wisdom (Wis replaces Int on skill:knowledge.local)",
+          "sourceTag": "class-feature:benefit_of_wisdom:skill:knowledge.local",
+          "target": "skill:knowledge.local",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
+          "citation": {
+            "book": "Paizo PZO1129",
+            "originalBookVerified": false,
+            "page": 43
+          }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "20BVDykhKwxC2eca-sr-8",
+          "label": "Benefit of Wisdom (Wis replaces Int on skill:knowledge.nature)",
+          "sourceTag": "class-feature:benefit_of_wisdom:skill:knowledge.nature",
+          "target": "skill:knowledge.nature",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
+          "citation": {
+            "book": "Paizo PZO1129",
+            "originalBookVerified": false,
+            "page": 43
+          }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "20BVDykhKwxC2eca-sr-9",
+          "label": "Benefit of Wisdom (Wis replaces Int on skill:knowledge.nobility)",
+          "sourceTag": "class-feature:benefit_of_wisdom:skill:knowledge.nobility",
+          "target": "skill:knowledge.nobility",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
+          "citation": {
+            "book": "Paizo PZO1129",
+            "originalBookVerified": false,
+            "page": 43
+          }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "20BVDykhKwxC2eca-sr-10",
+          "label": "Benefit of Wisdom (Wis replaces Int on skill:knowledge.planes)",
+          "sourceTag": "class-feature:benefit_of_wisdom:skill:knowledge.planes",
+          "target": "skill:knowledge.planes",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
+          "citation": {
+            "book": "Paizo PZO1129",
+            "originalBookVerified": false,
+            "page": 43
+          }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "20BVDykhKwxC2eca-sr-11",
+          "label": "Benefit of Wisdom (Wis replaces Int on skill:knowledge.religion)",
+          "sourceTag": "class-feature:benefit_of_wisdom:skill:knowledge.religion",
+          "target": "skill:knowledge.religion",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
+          "citation": {
+            "book": "Paizo PZO1129",
+            "originalBookVerified": false,
+            "page": 43
+          }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "20BVDykhKwxC2eca-sr-12",
+          "label": "Benefit of Wisdom (Wis replaces Int on skill:linguistics)",
+          "sourceTag": "class-feature:benefit_of_wisdom:skill:linguistics",
+          "target": "skill:linguistics",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
+          "citation": {
+            "book": "Paizo PZO1129",
+            "originalBookVerified": false,
+            "page": 43
+          }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "20BVDykhKwxC2eca-sr-13",
+          "label": "Benefit of Wisdom (Wis replaces Int on skill:spellcraft)",
+          "sourceTag": "class-feature:benefit_of_wisdom:skill:spellcraft",
+          "target": "skill:spellcraft",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
           "citation": {
             "book": "Paizo PZO1129",
             "originalBookVerified": false,
@@ -3879,7 +4073,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 77
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                3
+              ]
+            }
+          ]
         },
         {
           "key": "ResistanceDR",
@@ -3895,7 +4097,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 77
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                3
+              ]
+            }
+          ]
         }
       ]
     },
@@ -5033,7 +5243,15 @@
             "book": "Paizo PZO9480",
             "originalBookVerified": false,
             "page": 11
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                20
+              ]
+            }
+          ]
         },
         {
           "key": "RollOption",
@@ -5115,7 +5333,16 @@
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
             "page": 31
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:alchemist:level",
+                2
+              ]
+            },
+            "source:poison"
+          ]
         }
       ]
     },
@@ -5632,6 +5859,14 @@
           "conditionOrTraitImmunities": [
             "poison",
             "disease"
+          ],
+          "predicate": [
+            {
+              "gte": [
+                "class:shaman:level",
+                20
+              ]
+            }
           ]
         }
       ]
@@ -5962,20 +6197,6 @@
             "originalBookVerified": false,
             "page": 55
           }
-        },
-        {
-          "key": "FlatModifier",
-          "id": "3MKN05JEqEYrNx7Q-fm-0",
-          "label": "Dance of the Blades (+1)",
-          "sourceTag": "class-feature:dance_of_the_blades:attack",
-          "selector": "attack",
-          "value": 1,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO1117",
-            "originalBookVerified": false,
-            "page": 55
-          }
         }
       ]
     },
@@ -6169,7 +6390,15 @@
             "book": "Paizo PZO1130",
             "originalBookVerified": false,
             "page": 80
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                3
+              ]
+            }
+          ]
         },
         {
           "key": "ResistanceDR",
@@ -6185,7 +6414,15 @@
             "book": "Paizo PZO1130",
             "originalBookVerified": false,
             "page": 80
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                3
+              ]
+            }
+          ]
         }
       ]
     },
@@ -7867,7 +8104,10 @@
             "book": "Paizo PZO9088",
             "originalBookVerified": false,
             "page": 57
-          }
+          },
+          "predicate": [
+            "source:mind-affecting"
+          ]
         }
       ]
     },
@@ -7960,7 +8200,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 75
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -8453,6 +8701,12 @@
             "page": 55
           },
           "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                20
+              ]
+            },
             "self:ability:dark-tapestry-final-revelation"
           ]
         }
@@ -8855,7 +9109,15 @@
             "book": "Paizo PZO9441",
             "originalBookVerified": false,
             "page": 23
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                3
+              ]
+            }
+          ]
         }
       ]
     },
@@ -9480,39 +9742,15 @@
             "page": 41
           },
           "abilitySource": "wis",
-          "abilityDerivation": "untypedAbilityMod"
-        }
-      ]
-    },
-    {
-      "id": "58JR74Tzt6zxEJmE",
-      "name": "Camouflage (Talent)",
-      "tag": "camouflage_talent",
-      "abilityType": "ex",
-      "classes": [
-        "Rogue",
-        "Slayer",
-        "Investigator",
-        "Ninja"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.58JR74Tzt6zxEJmE",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "58JR74Tzt6zxEJmE-fm-0",
-          "label": "Camouflage (Talent) (+4)",
-          "sourceTag": "class-feature:camouflage_talent:skill:stealth",
-          "selector": "skill:stealth",
-          "value": 4,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO1129",
-            "originalBookVerified": false,
-            "page": 33
-          }
+          "abilityDerivation": "untypedAbilityMod",
+          "predicate": [
+            {
+              "gte": [
+                "class:shaman:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -10506,7 +10744,10 @@
             "book": "Paizo PZO9495",
             "originalBookVerified": false,
             "page": 22
-          }
+          },
+          "predicate": [
+            "source:mind-affecting"
+          ]
         }
       ]
     },
@@ -10657,7 +10898,15 @@
             "book": "Paizo PZO9448",
             "originalBookVerified": false,
             "page": 19
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -12611,6 +12860,12 @@
             "page": 81
           },
           "predicate": [
+            {
+              "gte": [
+                "class:wizard:level",
+                8
+              ]
+            },
             "self:ability:aura-of-despair"
           ]
         }
@@ -12975,6 +13230,12 @@
             "page": 93
           },
           "predicate": [
+            {
+              "gte": [
+                "class:cleric:level",
+                8
+              ]
+            },
             "self:ability:aura-of-forgetfulness"
           ]
         }
@@ -13389,6 +13650,12 @@
             "page": 47
           },
           "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                13
+              ]
+            },
             "self:ability:coat-of-many-stars"
           ]
         }
@@ -13480,6 +13747,12 @@
             "page": 97
           },
           "predicate": [
+            {
+              "gte": [
+                "class:cleric:level",
+                8
+              ]
+            },
             "self:ability:aura-of-repitition"
           ]
         }
@@ -13645,7 +13918,15 @@
             "page": 42
           },
           "abilitySource": "cha",
-          "abilityDerivation": "untypedAbilityMod"
+          "abilityDerivation": "untypedAbilityMod",
+          "predicate": [
+            {
+              "gte": [
+                "class:mesmerist:level",
+                2
+              ]
+            }
+          ]
         }
       ]
     },
@@ -13856,7 +14137,15 @@
             "book": "Paizo PZO9495",
             "originalBookVerified": false,
             "page": 16
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                16
+              ]
+            }
+          ]
         }
       ]
     },
@@ -13917,7 +14206,15 @@
             "book": "Paizo PZO1140",
             "originalBookVerified": false,
             "page": 30
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:shifter:level",
+                8
+              ]
+            }
+          ]
         }
       ]
     },
@@ -13983,7 +14280,10 @@
             "book": "Paizo PZO9423",
             "originalBookVerified": false,
             "page": 27
-          }
+          },
+          "predicate": [
+            "source:enchantment"
+          ]
         }
       ]
     },
@@ -14076,7 +14376,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 76
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                15
+              ]
+            }
+          ]
         }
       ]
     },
@@ -14336,7 +14644,15 @@
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
             "page": 136
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                9
+              ]
+            }
+          ]
         },
         {
           "key": "FlatModifier",
@@ -14350,7 +14666,15 @@
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
             "page": 136
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                3
+              ]
+            }
+          ]
         }
       ]
     },
@@ -14611,7 +14935,16 @@
             "book": "Paizo PZO9484",
             "originalBookVerified": false,
             "page": 19
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                4
+              ]
+            },
+            "source:fear"
+          ]
         },
         {
           "key": "ResistanceDR",
@@ -14627,7 +14960,15 @@
             "book": "Paizo PZO9484",
             "originalBookVerified": false,
             "page": 19
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                4
+              ]
+            }
+          ]
         }
       ]
     },
@@ -14723,7 +15064,15 @@
             "book": "Paizo PZO1129",
             "originalBookVerified": false,
             "page": 45
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:shaman:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -14822,7 +15171,10 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 59
-          }
+          },
+          "predicate": [
+            "source:enchantment"
+          ]
         }
       ]
     },
@@ -15713,7 +16065,15 @@
             "book": "Paizo PZO9495",
             "originalBookVerified": false,
             "page": 24
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                9
+              ]
+            }
+          ]
         }
       ]
     },
@@ -16406,6 +16766,12 @@
             "page": 19
           },
           "predicate": [
+            {
+              "gte": [
+                "class:cleric:level",
+                8
+              ]
+            },
             "self:ability:aura-of-bedlam"
           ]
         }
@@ -16534,6 +16900,12 @@
             "page": 44
           },
           "predicate": [
+            {
+              "gte": [
+                "class:cavalier:level",
+                8
+              ]
+            },
             "self:ability:cut-the-corruption"
           ]
         }
@@ -16694,20 +17066,6 @@
           "option": "self:sense:low-light-vision",
           "toggleable": false,
           "defaultValue": true,
-          "citation": {
-            "book": "Paizo PZO9495",
-            "originalBookVerified": false,
-            "page": 19
-          }
-        },
-        {
-          "key": "FlatModifier",
-          "id": "9cykklXANtnMjnOk-fm-1",
-          "label": "Owl's Sight (+2 competence)",
-          "sourceTag": "class-feature:owl_s_sight:skill:sleightOfHand",
-          "selector": "skill:sleightOfHand",
-          "value": 2,
-          "bonusType": "competence",
           "citation": {
             "book": "Paizo PZO9495",
             "originalBookVerified": false,
@@ -16939,6 +17297,12 @@
             "page": 96
           },
           "predicate": [
+            {
+              "gte": [
+                "class:cleric:level",
+                6
+              ]
+            },
             "self:ability:gale-aura"
           ]
         }
@@ -16970,6 +17334,14 @@
           },
           "conditionOrTraitImmunities": [
             "sneak attack"
+          ],
+          "predicate": [
+            {
+              "gte": [
+                "class:unchained_rogue:level",
+                20
+              ]
+            }
           ]
         }
       ]
@@ -17299,6 +17671,12 @@
             "page": 19
           },
           "predicate": [
+            {
+              "gte": [
+                "class:cleric:level",
+                8
+              ]
+            },
             "self:ability:hateful-aura"
           ]
         }
@@ -17608,6 +17986,12 @@
             "page": 92
           },
           "predicate": [
+            {
+              "gte": [
+                "class:cleric:level",
+                8
+              ]
+            },
             "self:ability:body-of-ice"
           ]
         }
@@ -18272,6 +18656,14 @@
           },
           "conditionOrTraitImmunities": [
             "fear"
+          ],
+          "predicate": [
+            {
+              "gte": [
+                "class:inquisitor:level",
+                8
+              ]
+            }
           ]
         }
       ]
@@ -18437,7 +18829,15 @@
             "book": "Paizo PZO1130",
             "originalBookVerified": false,
             "page": 80
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                15
+              ]
+            }
+          ]
         }
       ]
     },
@@ -18470,7 +18870,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 43
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:cleric:level",
+                6
+              ]
+            }
+          ]
         }
       ]
     },
@@ -18582,6 +18990,12 @@
             "page": 45
           },
           "predicate": [
+            {
+              "gte": [
+                "class:cleric:level",
+                8
+              ]
+            },
             "self:ability:aura-of-madness"
           ]
         }
@@ -19048,7 +19462,15 @@
             "book": "Paizo PZO92102",
             "originalBookVerified": false,
             "page": 51
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -19304,7 +19726,15 @@
             "book": "Paizo PZO1118",
             "originalBookVerified": false,
             "page": 12
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:gunslinger:level",
+                2
+              ]
+            }
+          ]
         }
       ]
     },
@@ -20175,35 +20605,6 @@
       ]
     },
     {
-      "id": "C0kN2Ob5gw8pFfcr",
-      "name": "Witch Hunter (UC)",
-      "tag": "witch_hunter_unchained",
-      "abilityType": "ex",
-      "classes": [
-        "Barbarian (Unchained)"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.C0kN2Ob5gw8pFfcr",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "C0kN2Ob5gw8pFfcr-fm-0",
-          "label": "Witch Hunter (UC) (+1)",
-          "sourceTag": "class-feature:witch_hunter_unchained:damage",
-          "selector": "damage",
-          "value": 1,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO1131",
-            "originalBookVerified": false,
-            "page": 13
-          }
-        }
-      ]
-    },
-    {
       "id": "C2DvBVzMotvjAP3S",
       "name": "Demon Subdomain (Chaos Domain)",
       "tag": "demon_subdomain_chaos_domain",
@@ -20592,6 +20993,12 @@
             "page": 75
           },
           "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                11
+              ]
+            },
             "self:ability:draconic-claws"
           ]
         }
@@ -20713,7 +21120,15 @@
             "page": 14
           },
           "abilitySource": "cha",
-          "abilityDerivation": "typedFromAbility"
+          "abilityDerivation": "typedFromAbility",
+          "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                20
+              ]
+            }
+          ]
         },
         {
           "key": "FlatModifier",
@@ -20729,7 +21144,15 @@
             "page": 14
           },
           "abilitySource": "cha",
-          "abilityDerivation": "typedFromAbility"
+          "abilityDerivation": "typedFromAbility",
+          "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                20
+              ]
+            }
+          ]
         },
         {
           "key": "FlatModifier",
@@ -20745,7 +21168,15 @@
             "page": 14
           },
           "abilitySource": "cha",
-          "abilityDerivation": "typedFromAbility"
+          "abilityDerivation": "typedFromAbility",
+          "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -20883,20 +21314,6 @@
       "wasProseOnly": true,
       "original_book_verified": false,
       "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "CMg3XT5BWssK6tcp-fm-0",
-          "label": "Third Eye (+1 insight)",
-          "sourceTag": "class-feature:third_eye:skill:perception",
-          "selector": "skill:perception",
-          "value": 1,
-          "bonusType": "insight",
-          "citation": {
-            "book": "Paizo PZO1132",
-            "originalBookVerified": false,
-            "page": 52
-          }
-        },
         {
           "key": "FlatModifier",
           "id": "CMg3XT5BWssK6tcp-sense-darkvision",
@@ -21161,7 +21578,7 @@
           "value": "max(1, floor(@classes.cleric.level / 2))",
           "bonusType": "racial",
           "citation": {
-            "book": "Pathfinder RPG Inner Sea Gods",
+            "book": "Pathfinder RPG Inland Sea Gods",
             "originalBookVerified": false
           }
         },
@@ -21176,7 +21593,7 @@
           "defaultValue": false,
           "placement": "combat-dock",
           "citation": {
-            "book": "Pathfinder RPG Inner Sea Gods",
+            "book": "Pathfinder RPG Inland Sea Gods",
             "originalBookVerified": false
           }
         },
@@ -21192,7 +21609,7 @@
             "self:condition:surprise-round"
           ],
           "citation": {
-            "book": "Pathfinder RPG Inner Sea Gods",
+            "book": "Pathfinder RPG Inland Sea Gods",
             "originalBookVerified": false
           }
         }
@@ -21339,6 +21756,12 @@
             "page": 16
           },
           "predicate": [
+            {
+              "gte": [
+                "class:unchained_monk:level",
+                19
+              ]
+            },
             "self:ability:diamond-resilience-unchained"
           ]
         }
@@ -21451,6 +21874,12 @@
             "page": 17
           },
           "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                20
+              ]
+            },
             "self:mode:bloodrage"
           ]
         }
@@ -21694,7 +22123,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 76
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                15
+              ]
+            }
+          ]
         }
       ]
     },
@@ -22015,34 +22452,6 @@
       ]
     },
     {
-      "id": "D1zN0hcRqezZraPN",
-      "name": "Sure Soul",
-      "tag": "sure_soul",
-      "abilityType": "su",
-      "classes": [
-        "Oracle"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.D1zN0hcRqezZraPN",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "D1zN0hcRqezZraPN-fm-0",
-          "label": "Sure Soul (+2 insight)",
-          "sourceTag": "class-feature:sure_soul:all-saves",
-          "selector": "all-saves",
-          "value": 2,
-          "bonusType": "insight",
-          "citation": {
-            "book": "pf1-core class-abilities",
-            "originalBookVerified": false
-          }
-        }
-      ]
-    },
-    {
       "id": "D4DzcLyRQABhgIKt",
       "name": "Suffering Knowledge",
       "tag": "suffering_knowledge",
@@ -22342,6 +22751,14 @@
           },
           "conditionOrTraitImmunities": [
             "death"
+          ],
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
           ]
         }
       ]
@@ -22627,6 +23044,14 @@
           },
           "conditionOrTraitImmunities": [
             "nauseated"
+          ],
+          "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                15
+              ]
+            }
           ]
         }
       ]
@@ -23548,7 +23973,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 74
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                3
+              ]
+            }
+          ]
         },
         {
           "key": "ResistanceDR",
@@ -23564,7 +23997,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 74
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                3
+              ]
+            }
+          ]
         }
       ]
     },
@@ -23880,7 +24321,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 59
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:monk:level",
+                3
+              ]
+            }
+          ]
         }
       ]
     },
@@ -24351,35 +24800,6 @@
       ]
     },
     {
-      "id": "Eboy2yXB9P13RkDM",
-      "name": "First-World Illusion Catcher",
-      "tag": "first_world_illusion_catcher",
-      "abilityType": "su",
-      "classes": [
-        "Arcanist"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.Eboy2yXB9P13RkDM",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "Eboy2yXB9P13RkDM-fm-0",
-          "label": "First-World Illusion Catcher (+2)",
-          "sourceTag": "class-feature:first_world_illusion_catcher:all-saves",
-          "selector": "all-saves",
-          "value": 2,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO9451",
-            "originalBookVerified": false,
-            "page": 7
-          }
-        }
-      ]
-    },
-    {
       "id": "EclIoodZh17RhZul",
       "name": "Foresight Subschool",
       "tag": "foresightSubschool",
@@ -24521,7 +24941,7 @@
           "defaultValue": false,
           "placement": "combat-dock",
           "citation": {
-            "book": "Pathfinder RPG Inner Sea Gods",
+            "book": "Pathfinder RPG Inland Sea Gods",
             "originalBookVerified": false
           }
         },
@@ -24543,7 +24963,7 @@
             }
           ],
           "citation": {
-            "book": "Pathfinder RPG Inner Sea Gods",
+            "book": "Pathfinder RPG Inland Sea Gods",
             "originalBookVerified": false
           }
         },
@@ -24565,7 +24985,7 @@
             }
           ],
           "citation": {
-            "book": "Pathfinder RPG Inner Sea Gods",
+            "book": "Pathfinder RPG Inland Sea Gods",
             "originalBookVerified": false
           }
         }
@@ -25180,7 +25600,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 72
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         },
         {
           "key": "ResistanceDR",
@@ -25196,6 +25624,14 @@
           "conditionOrTraitImmunities": [
             "critical hits",
             "sneak attack"
+          ],
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
           ]
         },
         {
@@ -25213,7 +25649,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 72
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -25303,6 +25747,12 @@
             "page": 45
           },
           "predicate": [
+            {
+              "gte": [
+                "class:cleric:level",
+                8
+              ]
+            },
             "self:ability:freedom-s-call"
           ]
         }
@@ -25869,7 +26319,15 @@
             "book": "Paizo PZO1132",
             "originalBookVerified": false,
             "page": 13
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:kineticist:level",
+                7
+              ]
+            }
+          ]
         }
       ]
     },
@@ -25900,7 +26358,15 @@
             "page": 40
           },
           "abilitySource": "wis",
-          "abilityDerivation": "untypedAbilityMod"
+          "abilityDerivation": "untypedAbilityMod",
+          "predicate": [
+            {
+              "gte": [
+                "class:inquisitor:level",
+                2
+              ]
+            }
+          ]
         }
       ]
     },
@@ -25957,7 +26423,16 @@
             "book": "Paizo PZO9297",
             "originalBookVerified": false,
             "page": 14
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                5
+              ]
+            },
+            "source:charm"
+          ]
         }
       ]
     },
@@ -25986,7 +26461,15 @@
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
             "page": 140
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                3
+              ]
+            }
+          ]
         }
       ]
     },
@@ -26092,39 +26575,6 @@
       ]
     },
     {
-      "id": "FuuRlpXOObV5iX7M",
-      "name": "Armor Ripper",
-      "tag": "armor_ripper",
-      "abilityType": null,
-      "classes": [
-        "Barbarian",
-        "Skald"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.FuuRlpXOObV5iX7M",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "FuuRlpXOObV5iX7M-fm-0",
-          "label": "Armor Ripper (+2)",
-          "sourceTag": "class-feature:armor_ripper:cmb",
-          "selector": "cmb",
-          "value": 2,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO9439",
-            "originalBookVerified": false,
-            "page": 13
-          },
-          "predicate": [
-            "self:mode:rage"
-          ]
-        }
-      ]
-    },
-    {
       "id": "FvAzMGg9ENXzZl08",
       "name": "Pillar",
       "tag": "pillar",
@@ -26170,13 +26620,209 @@
       "original_book_verified": false,
       "rules": [
         {
-          "key": "FlatModifier",
-          "id": "FvcDu5fIjym65YS8-ch-0",
-          "label": "Wisdom of the Ages (skill:ability:int)",
-          "sourceTag": "class-feature:wisdom_of_the_ages:skill:ability:int",
-          "selector": "skill:ability:int",
-          "value": "@abilities.wis.mod - @abilities.int.mod",
-          "bonusType": "untyped",
+          "key": "StatReplacement",
+          "id": "FvcDu5fIjym65YS8-sr-0",
+          "label": "Wisdom of the Ages (Wis replaces Int on skill:appraise)",
+          "sourceTag": "class-feature:wisdom_of_the_ages:skill:appraise",
+          "target": "skill:appraise",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
+          "citation": {
+            "book": "Paizo PZO9457",
+            "originalBookVerified": false,
+            "page": 19
+          }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "FvcDu5fIjym65YS8-sr-1",
+          "label": "Wisdom of the Ages (Wis replaces Int on skill:craft)",
+          "sourceTag": "class-feature:wisdom_of_the_ages:skill:craft",
+          "target": "skill:craft",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
+          "citation": {
+            "book": "Paizo PZO9457",
+            "originalBookVerified": false,
+            "page": 19
+          }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "FvcDu5fIjym65YS8-sr-2",
+          "label": "Wisdom of the Ages (Wis replaces Int on skill:knowledge.arcana)",
+          "sourceTag": "class-feature:wisdom_of_the_ages:skill:knowledge.arcana",
+          "target": "skill:knowledge.arcana",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
+          "citation": {
+            "book": "Paizo PZO9457",
+            "originalBookVerified": false,
+            "page": 19
+          }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "FvcDu5fIjym65YS8-sr-3",
+          "label": "Wisdom of the Ages (Wis replaces Int on skill:knowledge.dungeoneering)",
+          "sourceTag": "class-feature:wisdom_of_the_ages:skill:knowledge.dungeoneering",
+          "target": "skill:knowledge.dungeoneering",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
+          "citation": {
+            "book": "Paizo PZO9457",
+            "originalBookVerified": false,
+            "page": 19
+          }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "FvcDu5fIjym65YS8-sr-4",
+          "label": "Wisdom of the Ages (Wis replaces Int on skill:knowledge.engineering)",
+          "sourceTag": "class-feature:wisdom_of_the_ages:skill:knowledge.engineering",
+          "target": "skill:knowledge.engineering",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
+          "citation": {
+            "book": "Paizo PZO9457",
+            "originalBookVerified": false,
+            "page": 19
+          }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "FvcDu5fIjym65YS8-sr-5",
+          "label": "Wisdom of the Ages (Wis replaces Int on skill:knowledge.geography)",
+          "sourceTag": "class-feature:wisdom_of_the_ages:skill:knowledge.geography",
+          "target": "skill:knowledge.geography",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
+          "citation": {
+            "book": "Paizo PZO9457",
+            "originalBookVerified": false,
+            "page": 19
+          }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "FvcDu5fIjym65YS8-sr-6",
+          "label": "Wisdom of the Ages (Wis replaces Int on skill:knowledge.history)",
+          "sourceTag": "class-feature:wisdom_of_the_ages:skill:knowledge.history",
+          "target": "skill:knowledge.history",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
+          "citation": {
+            "book": "Paizo PZO9457",
+            "originalBookVerified": false,
+            "page": 19
+          }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "FvcDu5fIjym65YS8-sr-7",
+          "label": "Wisdom of the Ages (Wis replaces Int on skill:knowledge.local)",
+          "sourceTag": "class-feature:wisdom_of_the_ages:skill:knowledge.local",
+          "target": "skill:knowledge.local",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
+          "citation": {
+            "book": "Paizo PZO9457",
+            "originalBookVerified": false,
+            "page": 19
+          }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "FvcDu5fIjym65YS8-sr-8",
+          "label": "Wisdom of the Ages (Wis replaces Int on skill:knowledge.nature)",
+          "sourceTag": "class-feature:wisdom_of_the_ages:skill:knowledge.nature",
+          "target": "skill:knowledge.nature",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
+          "citation": {
+            "book": "Paizo PZO9457",
+            "originalBookVerified": false,
+            "page": 19
+          }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "FvcDu5fIjym65YS8-sr-9",
+          "label": "Wisdom of the Ages (Wis replaces Int on skill:knowledge.nobility)",
+          "sourceTag": "class-feature:wisdom_of_the_ages:skill:knowledge.nobility",
+          "target": "skill:knowledge.nobility",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
+          "citation": {
+            "book": "Paizo PZO9457",
+            "originalBookVerified": false,
+            "page": 19
+          }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "FvcDu5fIjym65YS8-sr-10",
+          "label": "Wisdom of the Ages (Wis replaces Int on skill:knowledge.planes)",
+          "sourceTag": "class-feature:wisdom_of_the_ages:skill:knowledge.planes",
+          "target": "skill:knowledge.planes",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
+          "citation": {
+            "book": "Paizo PZO9457",
+            "originalBookVerified": false,
+            "page": 19
+          }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "FvcDu5fIjym65YS8-sr-11",
+          "label": "Wisdom of the Ages (Wis replaces Int on skill:knowledge.religion)",
+          "sourceTag": "class-feature:wisdom_of_the_ages:skill:knowledge.religion",
+          "target": "skill:knowledge.religion",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
+          "citation": {
+            "book": "Paizo PZO9457",
+            "originalBookVerified": false,
+            "page": 19
+          }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "FvcDu5fIjym65YS8-sr-12",
+          "label": "Wisdom of the Ages (Wis replaces Int on skill:linguistics)",
+          "sourceTag": "class-feature:wisdom_of_the_ages:skill:linguistics",
+          "target": "skill:linguistics",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
+          "citation": {
+            "book": "Paizo PZO9457",
+            "originalBookVerified": false,
+            "page": 19
+          }
+        },
+        {
+          "key": "StatReplacement",
+          "id": "FvcDu5fIjym65YS8-sr-13",
+          "label": "Wisdom of the Ages (Wis replaces Int on skill:spellcraft)",
+          "sourceTag": "class-feature:wisdom_of_the_ages:skill:spellcraft",
+          "target": "skill:spellcraft",
+          "replacesAbility": "int",
+          "withAbility": "wis",
+          "mode": "replace",
           "citation": {
             "book": "Paizo PZO9457",
             "originalBookVerified": false,
@@ -26632,7 +27278,7 @@
       ],
       "uuid": "Compendium.pf1-next.class-abilities.GJfDLPTOLUpl3ke9",
       "source": "compiled",
-      "wasProseOnly": true,
+      "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
@@ -26656,23 +27302,6 @@
             "amount": 1,
             "per": "use"
           }
-        },
-        {
-          "key": "FlatModifier",
-          "id": "GJfDLPTOLUpl3ke9-fm-0",
-          "label": "Path of the Snake (+10)",
-          "sourceTag": "class-feature:pathOfTheSnake:skill:stealth",
-          "selector": "skill:stealth",
-          "value": 10,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO9436",
-            "originalBookVerified": false,
-            "page": 14
-          },
-          "predicate": [
-            "self:ability:path-of-the-snake"
-          ]
         }
       ]
     },
@@ -27414,8 +28043,8 @@
     },
     {
       "id": "GjICbiRbXqc1Ol5b",
-      "name": "Nidalese Shadow Veil",
-      "tag": "nidalese_shadow_veil",
+      "name": "Shadowland Shadow Veil",
+      "tag": "shadowland_shadow_veil",
       "abilityType": "su",
       "classes": [
         "Arcanist"
@@ -27428,10 +28057,10 @@
         {
           "key": "RollOption",
           "id": "GjICbiRbXqc1Ol5b-toggle",
-          "label": "Nidalese Shadow Veil",
-          "sourceTag": "class-feature:nidalese_shadow_veil",
+          "label": "Shadowland Shadow Veil",
+          "sourceTag": "class-feature:shadowland_shadow_veil",
           "domain": "all",
-          "option": "self:ability:nidalese-shadow-veil",
+          "option": "self:ability:shadowland-shadow-veil",
           "toggleable": true,
           "defaultValue": false,
           "placement": "sheet-actions",
@@ -27974,40 +28603,6 @@
       ]
     },
     {
-      "id": "H6EzIAhIf21W5ILT",
-      "name": "World Serpent Totem",
-      "tag": "world_serpent_totem",
-      "abilityType": "su",
-      "classes": [
-        "Barbarian",
-        "Barbarian (Unchained)",
-        "Skald"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.H6EzIAhIf21W5ILT",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "H6EzIAhIf21W5ILT-fm-0",
-          "label": "World Serpent Totem (+1 insight)",
-          "sourceTag": "class-feature:world_serpent_totem:ac",
-          "selector": "ac",
-          "value": 1,
-          "bonusType": "insight",
-          "citation": {
-            "book": "Paizo PZO1118",
-            "originalBookVerified": false,
-            "page": 28
-          },
-          "predicate": [
-            "self:mode:rage"
-          ]
-        }
-      ]
-    },
-    {
       "id": "H9Rq9os7iM27l8Gt",
       "name": "Nimble (SWA)",
       "tag": "nimbleSwa",
@@ -28102,7 +28697,15 @@
             "book": "Paizo PZO1117",
             "originalBookVerified": false,
             "page": 66
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         },
         {
           "key": "ResistanceDR",
@@ -28121,7 +28724,15 @@
             "book": "Paizo PZO1117",
             "originalBookVerified": false,
             "page": 66
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -28200,13 +28811,14 @@
       "original_book_verified": false,
       "rules": [
         {
-          "key": "FlatModifier",
-          "id": "HGkzeHj4l5WGcaPV-ch-0",
-          "label": "Charm of Wisdom (skill:bluff)",
+          "key": "StatReplacement",
+          "id": "HGkzeHj4l5WGcaPV-sr-0",
+          "label": "Charm of Wisdom (Wis replaces Cha on skill:bluff)",
           "sourceTag": "class-feature:charm_of_wisdom:skill:bluff",
-          "selector": "skill:bluff",
-          "value": "@abilities.wis.mod - @abilities.cha.mod",
-          "bonusType": "untyped",
+          "target": "skill:bluff",
+          "replacesAbility": "cha",
+          "withAbility": "wis",
+          "mode": "replace",
           "citation": {
             "book": "Paizo PZO1117",
             "originalBookVerified": false,
@@ -28214,13 +28826,14 @@
           }
         },
         {
-          "key": "FlatModifier",
-          "id": "HGkzeHj4l5WGcaPV-ch-1",
-          "label": "Charm of Wisdom (skill:intimidate)",
+          "key": "StatReplacement",
+          "id": "HGkzeHj4l5WGcaPV-sr-1",
+          "label": "Charm of Wisdom (Wis replaces Cha on skill:intimidate)",
           "sourceTag": "class-feature:charm_of_wisdom:skill:intimidate",
-          "selector": "skill:intimidate",
-          "value": "@abilities.wis.mod - @abilities.cha.mod",
-          "bonusType": "untyped",
+          "target": "skill:intimidate",
+          "replacesAbility": "cha",
+          "withAbility": "wis",
+          "mode": "replace",
           "citation": {
             "book": "Paizo PZO1117",
             "originalBookVerified": false,
@@ -28228,13 +28841,14 @@
           }
         },
         {
-          "key": "FlatModifier",
-          "id": "HGkzeHj4l5WGcaPV-ch-2",
-          "label": "Charm of Wisdom (skill:diplomacy)",
+          "key": "StatReplacement",
+          "id": "HGkzeHj4l5WGcaPV-sr-2",
+          "label": "Charm of Wisdom (Wis replaces Cha on skill:diplomacy)",
           "sourceTag": "class-feature:charm_of_wisdom:skill:diplomacy",
-          "selector": "skill:diplomacy",
-          "value": "@abilities.wis.mod - @abilities.cha.mod",
-          "bonusType": "untyped",
+          "target": "skill:diplomacy",
+          "replacesAbility": "cha",
+          "withAbility": "wis",
+          "mode": "replace",
           "citation": {
             "book": "Paizo PZO1117",
             "originalBookVerified": false,
@@ -28268,7 +28882,16 @@
             "book": "Paizo PZO1129",
             "originalBookVerified": false,
             "page": 19
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                16
+              ]
+            },
+            "target:alignment:evil"
+          ]
         },
         {
           "key": "FlatModifier",
@@ -28282,7 +28905,16 @@
             "book": "Paizo PZO1129",
             "originalBookVerified": false,
             "page": 19
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                16
+              ]
+            },
+            "target:alignment:evil"
+          ]
         }
       ]
     },
@@ -28313,6 +28945,14 @@
           "conditionOrTraitImmunities": [
             "poison",
             "paralysis"
+          ],
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
           ]
         }
       ]
@@ -28603,36 +29243,16 @@
             "book": "Paizo PZO1129",
             "originalBookVerified": false,
             "page": 21
-          }
-        }
-      ]
-    },
-    {
-      "id": "HOt0VDcWtX7l3oNg",
-      "name": "Crocodile Aspect",
-      "tag": "crocodile_aspect",
-      "abilityType": null,
-      "classes": [
-        "Shifter"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.HOt0VDcWtX7l3oNg",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "HOt0VDcWtX7l3oNg-fm-0",
-          "label": "Crocodile Aspect (+2 competence)",
-          "sourceTag": "class-feature:crocodile_aspect:skill:swim",
-          "selector": "skill:swim",
-          "value": 2,
-          "bonusType": "competence",
-          "citation": {
-            "book": "Paizo PZO9494",
-            "originalBookVerified": false,
-            "page": 4
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                8
+              ]
+            },
+            "source:enchantment"
+          ]
         }
       ]
     },
@@ -28855,6 +29475,12 @@
             "sneak attack"
           ],
           "predicate": [
+            {
+              "gte": [
+                "class:gunslinger:level",
+                7
+              ]
+            },
             "self:ability:targeting"
           ]
         }
@@ -29301,7 +29927,15 @@
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
             "page": 137
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                9
+              ]
+            }
+          ]
         }
       ]
     },
@@ -29535,7 +30169,15 @@
             "book": "Paizo PZO9483",
             "originalBookVerified": false,
             "page": 6
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                4
+              ]
+            }
+          ]
         },
         {
           "key": "ResistanceDR",
@@ -29551,7 +30193,15 @@
             "book": "Paizo PZO9483",
             "originalBookVerified": false,
             "page": 6
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                4
+              ]
+            }
+          ]
         }
       ]
     },
@@ -30856,7 +31506,15 @@
             "page": 120
           },
           "abilitySource": "cha",
-          "abilityDerivation": "untypedAbilityMod"
+          "abilityDerivation": "untypedAbilityMod",
+          "predicate": [
+            {
+              "gte": [
+                "class:antipaladin:level",
+                2
+              ]
+            }
+          ]
         }
       ]
     },
@@ -31006,8 +31664,8 @@
     },
     {
       "id": "JIKjq2YVaRlI4svE",
-      "name": "Icy Shackles",
-      "tag": "icy_shackles",
+      "name": "Icy Pirate Isles",
+      "tag": "icy_pirate_isles",
       "abilityType": "su",
       "classes": [
         "Wizard"
@@ -31020,10 +31678,10 @@
         {
           "key": "RollOption",
           "id": "JIKjq2YVaRlI4svE-toggle",
-          "label": "Icy Shackles",
-          "sourceTag": "class-feature:icy_shackles",
+          "label": "Icy Pirate Isles",
+          "sourceTag": "class-feature:icy_pirate_isles",
           "domain": "all",
-          "option": "self:ability:icy-shackles",
+          "option": "self:ability:icy-pirate-isles",
           "toggleable": true,
           "defaultValue": false,
           "placement": "sheet-actions",
@@ -31034,7 +31692,7 @@
             "page": 21
           },
           "resourceCost": {
-            "poolTag": "icy-shackles",
+            "poolTag": "icy-pirate-isles",
             "amount": 1,
             "per": "use"
           }
@@ -31423,7 +32081,15 @@
             "page": 43
           },
           "abilitySource": "wis",
-          "abilityDerivation": "untypedAbilityMod"
+          "abilityDerivation": "untypedAbilityMod",
+          "predicate": [
+            {
+              "gte": [
+                "class:inquisitor:level",
+                8
+              ]
+            }
+          ]
         }
       ]
     },
@@ -32284,7 +32950,15 @@
             "book": "Paizo PZO9297",
             "originalBookVerified": false,
             "page": 15
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                15
+              ]
+            }
+          ]
         }
       ]
     },
@@ -32723,7 +33397,15 @@
             "book": "Paizo PZO9451",
             "originalBookVerified": false,
             "page": 9
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -32756,7 +33438,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 48
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:cleric:level",
+                6
+              ]
+            }
+          ]
         }
       ]
     },
@@ -32962,6 +33652,12 @@
             "page": 47
           },
           "predicate": [
+            {
+              "gte": [
+                "class:cleric:level",
+                8
+              ]
+            },
             "self:ability:ward-against-death"
           ]
         }
@@ -33234,7 +33930,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 74
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         },
         {
           "key": "ResistanceDR",
@@ -33250,7 +33954,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 74
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -33505,37 +34217,14 @@
             "page": 44
           },
           "predicate": [
+            {
+              "gte": [
+                "class:cleric:level",
+                8
+              ]
+            },
             "self:ability:divine-presence"
           ]
-        }
-      ]
-    },
-    {
-      "id": "Ka1ieLSBlBksWT6s",
-      "name": "Toxin Training",
-      "tag": "toxin_training",
-      "abilityType": "ex",
-      "classes": [
-        "Slayer"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.Ka1ieLSBlBksWT6s",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "Ka1ieLSBlBksWT6s-fm-0",
-          "label": "Toxin Training (+4)",
-          "sourceTag": "class-feature:toxin_training:all-saves",
-          "selector": "all-saves",
-          "value": 4,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO1140",
-            "originalBookVerified": false,
-            "page": 86
-          }
         }
       ]
     },
@@ -33682,36 +34371,6 @@
             "book": "Paizo PZO9493",
             "originalBookVerified": false,
             "page": 20
-          }
-        }
-      ]
-    },
-    {
-      "id": "KfzpLWU08J4ax3MY",
-      "name": "Savage Hurl",
-      "tag": "savage_hurl",
-      "abilityType": "ex",
-      "classes": [
-        "Barbarian",
-        "Skald"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.KfzpLWU08J4ax3MY",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "KfzpLWU08J4ax3MY-fm-0",
-          "label": "Savage Hurl (+1)",
-          "sourceTag": "class-feature:savage_hurl:ranged-attack",
-          "selector": "ranged-attack",
-          "value": 1,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO1136",
-            "originalBookVerified": false,
-            "page": 176
           }
         }
       ]
@@ -33914,6 +34573,14 @@
           },
           "conditionOrTraitImmunities": [
             "sneak attack"
+          ],
+          "predicate": [
+            {
+              "gte": [
+                "class:rogue:level",
+                20
+              ]
+            }
           ]
         }
       ]
@@ -34553,49 +35220,6 @@
       ]
     },
     {
-      "id": "LRJHEM4lrlOVWt7V",
-      "name": "Everyman",
-      "tag": "everyman",
-      "abilityType": "ex",
-      "classes": [
-        "Vigilante"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.LRJHEM4lrlOVWt7V",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "LRJHEM4lrlOVWt7V-fm-0",
-          "label": "Everyman (+20 circumstance)",
-          "sourceTag": "class-feature:everyman:skill:disguise",
-          "selector": "skill:disguise",
-          "value": 20,
-          "bonusType": "circumstance",
-          "citation": {
-            "book": "Paizo PZO1134",
-            "originalBookVerified": false,
-            "page": 11
-          }
-        },
-        {
-          "key": "FlatModifier",
-          "id": "LRJHEM4lrlOVWt7V-fm-1",
-          "label": "Everyman (+10 circumstance)",
-          "sourceTag": "class-feature:everyman:skill:bluff",
-          "selector": "skill:bluff",
-          "value": 10,
-          "bonusType": "circumstance",
-          "citation": {
-            "book": "Paizo PZO1134",
-            "originalBookVerified": false,
-            "page": 11
-          }
-        }
-      ]
-    },
-    {
       "id": "LRLJxn1m010D5FQv",
       "name": "Wards of the City",
       "tag": "wards_of_the_city",
@@ -34715,7 +35339,15 @@
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
             "page": 136
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         },
         {
           "key": "ResistanceDR",
@@ -34734,7 +35366,15 @@
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
             "page": 136
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         },
         {
           "key": "ResistanceDR",
@@ -34750,7 +35390,15 @@
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
             "page": 136
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         },
         {
           "key": "FlatModifier",
@@ -34764,7 +35412,15 @@
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
             "page": 136
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -35196,35 +35852,6 @@
       ]
     },
     {
-      "id": "LiN1uheJwnJNcSlM",
-      "name": "Many Guises",
-      "tag": "many_guises",
-      "abilityType": "ex",
-      "classes": [
-        "Vigilante"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.LiN1uheJwnJNcSlM",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "LiN1uheJwnJNcSlM-fm-0",
-          "label": "Many Guises (+20 circumstance)",
-          "sourceTag": "class-feature:many_guises:skill:disguise",
-          "selector": "skill:disguise",
-          "value": 20,
-          "bonusType": "circumstance",
-          "citation": {
-            "book": "Paizo PZO1134",
-            "originalBookVerified": false,
-            "page": 12
-          }
-        }
-      ]
-    },
-    {
       "id": "LkbGAZaa2KDrnS89",
       "name": "Aura of Depravity",
       "tag": "aura_of_depravity",
@@ -35254,7 +35881,15 @@
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
             "page": 121
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:antipaladin:level",
+                17
+              ]
+            }
+          ]
         }
       ]
     },
@@ -35320,7 +35955,15 @@
             "book": "Paizo PZO1132",
             "originalBookVerified": false,
             "page": 65
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:psychic:level",
+                5
+              ]
+            }
+          ]
         }
       ]
     },
@@ -35349,7 +35992,15 @@
             "book": "Paizo PZO1117",
             "originalBookVerified": false,
             "page": 57
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                20
+              ]
+            }
+          ]
         },
         {
           "key": "ResistanceDR",
@@ -35366,7 +36017,15 @@
             "book": "Paizo PZO1117",
             "originalBookVerified": false,
             "page": 57
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -35422,6 +36081,12 @@
             "page": 146
           },
           "predicate": [
+            {
+              "gte": [
+                "class:wizard:level",
+                8
+              ]
+            },
             "self:ability:shape-emotions"
           ]
         }
@@ -35479,6 +36144,12 @@
             "page": 91
           },
           "predicate": [
+            {
+              "gte": [
+                "class:cleric:level",
+                8
+              ]
+            },
             "self:ability:aura-of-heroism"
           ]
         }
@@ -35587,7 +36258,16 @@
             "book": "Paizo PZO9297",
             "originalBookVerified": false,
             "page": 14
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                5
+              ]
+            },
+            "source:fear"
+          ]
         }
       ]
     },
@@ -36310,40 +36990,6 @@
             "originalBookVerified": false,
             "page": 51
           }
-        }
-      ]
-    },
-    {
-      "id": "MXn4M314ayumZbVW",
-      "name": "Staggering Drunk",
-      "tag": "staggering_drunk",
-      "abilityType": "ex",
-      "classes": [
-        "Barbarian",
-        "Barbarian (Unchained)",
-        "Skald"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.MXn4M314ayumZbVW",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "MXn4M314ayumZbVW-fm-0",
-          "label": "Staggering Drunk (+1 dodge)",
-          "sourceTag": "class-feature:staggering_drunk:ac",
-          "selector": "ac",
-          "value": 1,
-          "bonusType": "dodge",
-          "citation": {
-            "book": "Paizo PZO1115",
-            "originalBookVerified": false,
-            "page": 77
-          },
-          "predicate": [
-            "self:mode:rage"
-          ]
         }
       ]
     },
@@ -37546,7 +38192,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 76
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -37718,7 +38372,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 60
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:monk:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -37948,7 +38610,15 @@
             "book": "Paizo PZO9480",
             "originalBookVerified": false,
             "page": 21
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         },
         {
           "key": "ResistanceDR",
@@ -37965,7 +38635,15 @@
             "book": "Paizo PZO9480",
             "originalBookVerified": false,
             "page": 21
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -39083,6 +39761,13 @@
             "page": 10
           },
           "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                3
+              ]
+            },
+            "source:charm",
             "source:spell"
           ]
         }
@@ -39154,13 +39839,14 @@
       "original_book_verified": false,
       "rules": [
         {
-          "key": "FlatModifier",
-          "id": "OVgKFw1tfetZhvM7-ch-0",
-          "label": "Inspired Rhetoric (skill:diplomacy)",
+          "key": "StatReplacement",
+          "id": "OVgKFw1tfetZhvM7-sr-0",
+          "label": "Inspired Rhetoric (Wis replaces Cha on skill:diplomacy)",
           "sourceTag": "class-feature:inspired_rhetoric:skill:diplomacy",
-          "selector": "skill:diplomacy",
-          "value": "@abilities.wis.mod - @abilities.cha.mod",
-          "bonusType": "untyped",
+          "target": "skill:diplomacy",
+          "replacesAbility": "cha",
+          "withAbility": "wis",
+          "mode": "replace",
           "citation": {
             "book": "Paizo PZO9436",
             "originalBookVerified": false,
@@ -39168,13 +39854,14 @@
           }
         },
         {
-          "key": "FlatModifier",
-          "id": "OVgKFw1tfetZhvM7-ch-1",
-          "label": "Inspired Rhetoric (skill:intimidate)",
+          "key": "StatReplacement",
+          "id": "OVgKFw1tfetZhvM7-sr-1",
+          "label": "Inspired Rhetoric (Wis replaces Cha on skill:intimidate)",
           "sourceTag": "class-feature:inspired_rhetoric:skill:intimidate",
-          "selector": "skill:intimidate",
-          "value": "@abilities.wis.mod - @abilities.cha.mod",
-          "bonusType": "untyped",
+          "target": "skill:intimidate",
+          "replacesAbility": "cha",
+          "withAbility": "wis",
+          "mode": "replace",
           "citation": {
             "book": "Paizo PZO9436",
             "originalBookVerified": false,
@@ -39182,13 +39869,14 @@
           }
         },
         {
-          "key": "FlatModifier",
-          "id": "OVgKFw1tfetZhvM7-ch-2",
-          "label": "Inspired Rhetoric (skill:perform)",
+          "key": "StatReplacement",
+          "id": "OVgKFw1tfetZhvM7-sr-2",
+          "label": "Inspired Rhetoric (Wis replaces Cha on skill:perform)",
           "sourceTag": "class-feature:inspired_rhetoric:skill:perform",
-          "selector": "skill:perform",
-          "value": "@abilities.wis.mod - @abilities.cha.mod",
-          "bonusType": "untyped",
+          "target": "skill:perform",
+          "replacesAbility": "cha",
+          "withAbility": "wis",
+          "mode": "replace",
           "citation": {
             "book": "Paizo PZO9436",
             "originalBookVerified": false,
@@ -39460,36 +40148,6 @@
       ]
     },
     {
-      "id": "Om9NsDRbyJkEwlFt",
-      "name": "Fierce Fortitude",
-      "tag": "fierce_fortitude",
-      "abilityType": "ex",
-      "classes": [
-        "Barbarian",
-        "Skald"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.Om9NsDRbyJkEwlFt",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "Om9NsDRbyJkEwlFt-fm-0",
-          "label": "Fierce Fortitude (+4)",
-          "sourceTag": "class-feature:fierce_fortitude:all-saves",
-          "selector": "all-saves",
-          "value": 4,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO1129",
-            "originalBookVerified": false,
-            "page": 114
-          }
-        }
-      ]
-    },
-    {
       "id": "OndzcdUxHba76MZH",
       "name": "Heart of Carnage",
       "tag": "heart_of_carnage",
@@ -39679,6 +40337,12 @@
             "page": 42
           },
           "predicate": [
+            {
+              "gte": [
+                "class:inquisitor:level",
+                4
+              ]
+            },
             "self:ability:aura-of-enlightenment"
           ]
         }
@@ -40291,35 +40955,6 @@
             "poolTag": "call-ancestor",
             "amount": 1,
             "per": "use"
-          }
-        }
-      ]
-    },
-    {
-      "id": "PMlxaLUmBBuxFVmA",
-      "name": "Frog Aspect",
-      "tag": "frog_aspect",
-      "abilityType": null,
-      "classes": [
-        "Shifter"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.PMlxaLUmBBuxFVmA",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "PMlxaLUmBBuxFVmA-fm-0",
-          "label": "Frog Aspect (+4 competence)",
-          "sourceTag": "class-feature:frog_aspect:skill:acrobatics",
-          "selector": "skill:acrobatics",
-          "value": 4,
-          "bonusType": "competence",
-          "citation": {
-            "book": "Paizo PZO1140",
-            "originalBookVerified": false,
-            "page": 29
           }
         }
       ]
@@ -40983,7 +41618,15 @@
             "book": "Paizo PZO1140",
             "originalBookVerified": false,
             "page": 94
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:shaman:level",
+                20
+              ]
+            }
+          ]
         },
         {
           "key": "ResistanceDR",
@@ -41000,7 +41643,15 @@
             "book": "Paizo PZO1140",
             "originalBookVerified": false,
             "page": 94
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:shaman:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -41362,7 +42013,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 73
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                3
+              ]
+            }
+          ]
         }
       ]
     },
@@ -41517,7 +42176,16 @@
             "book": "Paizo PZO9413",
             "originalBookVerified": false,
             "page": 14
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                3
+              ]
+            },
+            "source:fear"
+          ]
         }
       ]
     },
@@ -41687,35 +42355,6 @@
       ]
     },
     {
-      "id": "QGv2YjclwgkruFE6",
-      "name": "Cavalier's Charge",
-      "tag": "cavalier_s_charge",
-      "abilityType": "ex",
-      "classes": [
-        "Cavalier"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.QGv2YjclwgkruFE6",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "QGv2YjclwgkruFE6-fm-0",
-          "label": "Cavalier's Charge (+4)",
-          "sourceTag": "class-feature:cavalier_s_charge:melee-attack",
-          "selector": "melee-attack",
-          "value": 4,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO1115",
-            "originalBookVerified": false,
-            "page": 33
-          }
-        }
-      ]
-    },
-    {
       "id": "QHTHGbNTrJMY5iOE",
       "name": "Minor Magic (ROG)",
       "tag": "minorMagic",
@@ -41843,6 +42482,14 @@
           },
           "energyTypes": [
             "fire"
+          ],
+          "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                20
+              ]
+            }
           ]
         },
         {
@@ -41862,7 +42509,15 @@
             "book": "Paizo PZO9483",
             "originalBookVerified": false,
             "page": 6
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -41957,20 +42612,6 @@
           "sourceTag": "class-feature:wood_bond:melee-attack",
           "selector": "melee-attack",
           "value": "1 + floor(@classes.oracle.level / 5)",
-          "bonusType": "competence",
-          "citation": {
-            "book": "Paizo PZO1117",
-            "originalBookVerified": false,
-            "page": 57
-          }
-        },
-        {
-          "key": "FlatModifier",
-          "id": "QTEheqVjpwGdGN3v-fm-0",
-          "label": "Wood Bond (+1 competence)",
-          "sourceTag": "class-feature:wood_bond:attack",
-          "selector": "attack",
-          "value": 1,
           "bonusType": "competence",
           "citation": {
             "book": "Paizo PZO1117",
@@ -42232,38 +42873,14 @@
             "page": 9
           },
           "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                11
+              ]
+            },
             "self:ability:talons-of-the-dragon"
           ]
-        }
-      ]
-    },
-    {
-      "id": "QkHDkpopJ7P8g14c",
-      "name": "Guarded Mind",
-      "tag": "guarded_mind",
-      "abilityType": "ex",
-      "classes": [
-        "Cleric",
-        "Inquisitor"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.QkHDkpopJ7P8g14c",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "QkHDkpopJ7P8g14c-fm-0",
-          "label": "Guarded Mind (+2 insight)",
-          "sourceTag": "class-feature:guarded_mind:all-saves",
-          "selector": "all-saves",
-          "value": 2,
-          "bonusType": "insight",
-          "citation": {
-            "book": "Paizo PZO1139",
-            "originalBookVerified": false,
-            "page": 182
-          }
         }
       ]
     },
@@ -42292,7 +42909,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 72
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                15
+              ]
+            }
+          ]
         }
       ]
     },
@@ -42326,7 +42951,15 @@
             "book": "Paizo PZO1117",
             "originalBookVerified": false,
             "page": 69
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -42724,7 +43357,16 @@
             "book": "Paizo PZO1118",
             "originalBookVerified": false,
             "page": 20
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:samurai:level",
+                5
+              ]
+            },
+            "source:fear"
+          ]
         },
         {
           "key": "FlatModifier",
@@ -42738,7 +43380,15 @@
             "book": "Paizo PZO1118",
             "originalBookVerified": false,
             "page": 20
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:samurai:level",
+                5
+              ]
+            }
+          ]
         }
       ]
     },
@@ -43374,7 +44024,15 @@
             "book": "Paizo PZO1121",
             "originalBookVerified": false,
             "page": 134
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -43477,7 +44135,15 @@
             "page": 53
           },
           "abilitySource": "cha",
-          "abilityDerivation": "untypedAbilityMod"
+          "abilityDerivation": "untypedAbilityMod",
+          "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -43601,6 +44267,12 @@
             "page": 29
           },
           "predicate": [
+            {
+              "gte": [
+                "class:wizard:level",
+                8
+              ]
+            },
             "self:ability:aura-of-prescience"
           ]
         }
@@ -43640,39 +44312,6 @@
             "amount": 1,
             "per": "use"
           }
-        }
-      ]
-    },
-    {
-      "id": "RPnpdNvWX4MoEzTF",
-      "name": "Autumn Rage",
-      "tag": "autumn_rage",
-      "abilityType": "su",
-      "classes": [
-        "Barbarian",
-        "Skald"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.RPnpdNvWX4MoEzTF",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "RPnpdNvWX4MoEzTF-fm-0",
-          "label": "Autumn Rage (+2)",
-          "sourceTag": "class-feature:autumn_rage:cmb",
-          "selector": "cmb",
-          "value": 2,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO1140",
-            "originalBookVerified": false,
-            "page": 36
-          },
-          "predicate": [
-            "self:mode:rage"
-          ]
         }
       ]
     },
@@ -43765,7 +44404,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 76
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                15
+              ]
+            }
+          ]
         }
       ]
     },
@@ -43794,7 +44441,16 @@
             "book": "Paizo PZO1132",
             "originalBookVerified": false,
             "page": 75
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:spiritualist:level",
+                4
+              ]
+            },
+            "source:mind-affecting"
+          ]
         }
       ]
     },
@@ -44315,66 +44971,15 @@
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
             "page": 141
-          }
-        }
-      ]
-    },
-    {
-      "id": "Rlh5pqtywNXMgWIw",
-      "name": "Innocuous Servant",
-      "tag": "innocuous_servant",
-      "abilityType": "ex",
-      "classes": [
-        "Rogue",
-        "Rogue (Unchained)",
-        "Ninja"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.Rlh5pqtywNXMgWIw",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "Rlh5pqtywNXMgWIw-fm-0",
-          "label": "Innocuous Servant (+2)",
-          "sourceTag": "class-feature:innocuous_servant:skill:disguise",
-          "selector": "skill:disguise",
-          "value": 2,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO9292",
-            "originalBookVerified": false,
-            "page": 32
-          }
-        },
-        {
-          "key": "FlatModifier",
-          "id": "Rlh5pqtywNXMgWIw-fm-1",
-          "label": "Innocuous Servant (+2)",
-          "sourceTag": "class-feature:innocuous_servant:skill:bluff",
-          "selector": "skill:bluff",
-          "value": 2,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO9292",
-            "originalBookVerified": false,
-            "page": 32
-          }
-        },
-        {
-          "key": "FlatModifier",
-          "id": "Rlh5pqtywNXMgWIw-fm-2",
-          "label": "Innocuous Servant (+2)",
-          "sourceTag": "class-feature:innocuous_servant:skill:diplomacy",
-          "selector": "skill:diplomacy",
-          "value": 2,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO9292",
-            "originalBookVerified": false,
-            "page": 32
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -44779,7 +45384,10 @@
             "book": "Paizo PZO9297",
             "originalBookVerified": false,
             "page": 14
-          }
+          },
+          "predicate": [
+            "source:curse"
+          ]
         }
       ]
     },
@@ -44810,6 +45418,14 @@
           "conditionOrTraitImmunities": [
             "sickened",
             "nauseated"
+          ],
+          "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                8
+              ]
+            }
           ]
         }
       ]
@@ -45396,6 +46012,12 @@
             "originalBookVerified": false
           },
           "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                13
+              ]
+            },
             "self:ability:ice-armor"
           ]
         }
@@ -45659,7 +46281,15 @@
             "page": 19
           },
           "abilitySource": "cha",
-          "abilityDerivation": "untypedAbilityMod"
+          "abilityDerivation": "untypedAbilityMod",
+          "predicate": [
+            {
+              "gte": [
+                "class:shaman:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -45694,7 +46324,15 @@
             "book": "Paizo PZO9423",
             "originalBookVerified": false,
             "page": 29
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         },
         {
           "key": "ResistanceDR",
@@ -45710,7 +46348,15 @@
             "book": "Paizo PZO9423",
             "originalBookVerified": false,
             "page": 29
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -46329,7 +46975,15 @@
             "book": "Paizo PZO9466",
             "originalBookVerified": false,
             "page": 16
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                8
+              ]
+            }
+          ]
         },
         {
           "key": "ResistanceDR",
@@ -46344,6 +46998,14 @@
           },
           "energyTypes": [
             "cold"
+          ],
+          "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                18
+              ]
+            }
           ]
         }
       ]
@@ -46358,7 +47020,7 @@
       ],
       "uuid": "Compendium.pf1-next.class-abilities.TD6EFqyMPl3zYo5W",
       "source": "compiled",
-      "wasProseOnly": true,
+      "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
@@ -46377,40 +47039,6 @@
             "originalBookVerified": false,
             "page": 15
           }
-        },
-        {
-          "key": "FlatModifier",
-          "id": "TD6EFqyMPl3zYo5W-fm-0",
-          "label": "Delicious Fright (+1 morale)",
-          "sourceTag": "class-feature:delicious_fright:attack",
-          "selector": "attack",
-          "value": 1,
-          "bonusType": "morale",
-          "citation": {
-            "book": "Paizo PZO9439",
-            "originalBookVerified": false,
-            "page": 15
-          },
-          "predicate": [
-            "self:ability:delicious-fright"
-          ]
-        },
-        {
-          "key": "FlatModifier",
-          "id": "TD6EFqyMPl3zYo5W-fm-1",
-          "label": "Delicious Fright (+1 morale)",
-          "sourceTag": "class-feature:delicious_fright:all-saves",
-          "selector": "all-saves",
-          "value": 1,
-          "bonusType": "morale",
-          "citation": {
-            "book": "Paizo PZO9439",
-            "originalBookVerified": false,
-            "page": 15
-          },
-          "predicate": [
-            "self:ability:delicious-fright"
-          ]
         }
       ]
     },
@@ -47066,7 +47694,7 @@
       ],
       "uuid": "Compendium.pf1-next.class-abilities.Tj8sbgY7LH2iB2sO",
       "source": "compiled",
-      "wasProseOnly": true,
+      "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
@@ -47085,23 +47713,6 @@
             "originalBookVerified": false,
             "page": 37
           }
-        },
-        {
-          "key": "FlatModifier",
-          "id": "Tj8sbgY7LH2iB2sO-fm-0",
-          "label": "Ameliorating (+4 circumstance)",
-          "sourceTag": "class-feature:ameliorating:all-saves",
-          "selector": "all-saves",
-          "value": 4,
-          "bonusType": "circumstance",
-          "citation": {
-            "book": "Paizo PZO1129",
-            "originalBookVerified": false,
-            "page": 37
-          },
-          "predicate": [
-            "self:ability:ameliorating"
-          ]
         }
       ]
     },
@@ -47688,35 +48299,6 @@
       ]
     },
     {
-      "id": "U4hvSgDBPemQLDRh",
-      "name": "Sure Footing",
-      "tag": "sure_footing",
-      "abilityType": "ex",
-      "classes": [
-        "Slayer"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.U4hvSgDBPemQLDRh",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "U4hvSgDBPemQLDRh-fm-0",
-          "label": "Sure Footing (+5)",
-          "sourceTag": "class-feature:sure_footing:skill:acrobatics",
-          "selector": "skill:acrobatics",
-          "value": 5,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO1140",
-            "originalBookVerified": false,
-            "page": 86
-          }
-        }
-      ]
-    },
-    {
       "id": "U4o5YunSfhiWoZi8",
       "name": "Evil Eye",
       "tag": "evil_eye",
@@ -47837,6 +48419,12 @@
             "page": 18
           },
           "predicate": [
+            {
+              "gte": [
+                "class:cavalier:level",
+                15
+              ]
+            },
             "self:ability:inspiring-flex"
           ]
         }
@@ -47937,7 +48525,7 @@
       ],
       "uuid": "Compendium.pf1-next.class-abilities.UBFk7gbXwA2B62ZD",
       "source": "compiled",
-      "wasProseOnly": true,
+      "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
@@ -47956,23 +48544,6 @@
             "originalBookVerified": false,
             "page": 21
           }
-        },
-        {
-          "key": "FlatModifier",
-          "id": "UBFk7gbXwA2B62ZD-fm-0",
-          "label": "Camouflage (UC) (+4)",
-          "sourceTag": "class-feature:camouflage_unchained:skill:stealth",
-          "selector": "skill:stealth",
-          "value": 4,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO1131",
-            "originalBookVerified": false,
-            "page": 21
-          },
-          "predicate": [
-            "self:ability:camouflage-unchained"
-          ]
         }
       ]
     },
@@ -48174,6 +48745,12 @@
             "page": 31
           },
           "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                13
+              ]
+            },
             "self:ability:demonhide"
           ]
         }
@@ -48849,6 +49426,12 @@
             "page": 144
           },
           "predicate": [
+            {
+              "gte": [
+                "class:wizard:level",
+                8
+              ]
+            },
             "self:ability:elemental-manipulation"
           ]
         }
@@ -49164,6 +49747,14 @@
           },
           "conditionOrTraitImmunities": [
             "charm"
+          ],
+          "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                10
+              ]
+            }
           ]
         }
       ]
@@ -49184,20 +49775,6 @@
         {
           "key": "FlatModifier",
           "id": "V01ci3HBfeb29OBN-fm-0",
-          "label": "Scorpion Aspect (+2 competence)",
-          "sourceTag": "class-feature:scorpion_aspect:skill:stealth",
-          "selector": "skill:stealth",
-          "value": 2,
-          "bonusType": "competence",
-          "citation": {
-            "book": "Paizo PZO9494",
-            "originalBookVerified": false,
-            "page": 5
-          }
-        },
-        {
-          "key": "FlatModifier",
-          "id": "V01ci3HBfeb29OBN-fm-1",
           "label": "Scorpion Aspect (+4 racial)",
           "sourceTag": "class-feature:scorpion_aspect:skill:climb",
           "selector": "skill:climb",
@@ -49207,7 +49784,15 @@
             "book": "Paizo PZO9494",
             "originalBookVerified": false,
             "page": 5
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:shifter:level",
+                8
+              ]
+            }
+          ]
         }
       ]
     },
@@ -49244,23 +49829,6 @@
         {
           "key": "FlatModifier",
           "id": "V11dIPJk1AMCh7Gr-fm-0",
-          "label": "Increased Defense (+1 sacred)",
-          "sourceTag": "class-feature:increased_defense:all-saves",
-          "selector": "all-saves",
-          "value": 1,
-          "bonusType": "sacred",
-          "citation": {
-            "book": "Paizo PZO1129",
-            "originalBookVerified": false,
-            "page": 67
-          },
-          "predicate": [
-            "self:ability:increased-defense"
-          ]
-        },
-        {
-          "key": "FlatModifier",
-          "id": "V11dIPJk1AMCh7Gr-fm-1",
           "label": "Increased Defense (+1 sacred)",
           "sourceTag": "class-feature:increased_defense:ac",
           "selector": "ac",
@@ -49641,7 +50209,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 44
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:cleric:level",
+                6
+              ]
+            }
+          ]
         }
       ]
     },
@@ -49895,7 +50471,16 @@
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
             "page": 141
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                3
+              ]
+            },
+            "source:poison"
+          ]
         }
       ]
     },
@@ -50302,6 +50887,12 @@
             "page": 21
           },
           "predicate": [
+            {
+              "gte": [
+                "class:cleric:level",
+                8
+              ]
+            },
             "self:ability:aura-of-sanctification"
           ]
         }
@@ -50718,7 +51309,15 @@
             "book": "Paizo PZO1129",
             "originalBookVerified": false,
             "page": 80
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:spiritualist:level",
+                15
+              ]
+            }
+          ]
         }
       ]
     },
@@ -51716,6 +52315,12 @@
             "page": 24
           },
           "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                3
+              ]
+            },
             "self:ability:immolation"
           ]
         }
@@ -52519,7 +53124,15 @@
             "book": "Paizo PZO9423",
             "originalBookVerified": false,
             "page": 26
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                5
+              ]
+            }
+          ]
         }
       ]
     },
@@ -52674,7 +53287,15 @@
             "book": "Paizo PZO9413",
             "originalBookVerified": false,
             "page": 14
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -52941,7 +53562,7 @@
     },
     {
       "id": "XJkWVYULYvSUAgLw",
-      "name": "Irori's Boon",
+      "name": "Perfection Master's Boon",
       "tag": "irorisBoon",
       "abilityType": "su",
       "classes": [
@@ -52955,10 +53576,10 @@
         {
           "key": "RollOption",
           "id": "XJkWVYULYvSUAgLw-toggle",
-          "label": "Irori's Boon",
+          "label": "Perfection Master's Boon",
           "sourceTag": "class-feature:irorisBoon",
           "domain": "all",
-          "option": "self:ability:irori-s-boon",
+          "option": "self:ability:perfection-master-s-boon",
           "toggleable": true,
           "defaultValue": false,
           "placement": "combat-dock",
@@ -52969,7 +53590,7 @@
             "page": 26
           },
           "resourceCost": {
-            "poolTag": "irori-s-boon",
+            "poolTag": "perfection-master-s-boon",
             "amount": 1,
             "per": "use"
           }
@@ -53604,7 +54225,15 @@
             "book": "Paizo PZO1129",
             "originalBookVerified": false,
             "page": 47
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:shaman:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -54222,22 +54851,8 @@
       "original_book_verified": false,
       "rules": [
         {
-          "key": "FlatModifier",
-          "id": "YD5MoXFW4C3XJWT8-fm-0",
-          "label": "Lycanthropy Curse (+4)",
-          "sourceTag": "class-feature:lycanthropy_curse:skill:handleAnimal",
-          "selector": "skill:handleAnimal",
-          "value": 4,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO9297",
-            "originalBookVerified": false,
-            "page": 14
-          }
-        },
-        {
           "key": "ResistanceDR",
-          "id": "YD5MoXFW4C3XJWT8-dr-1",
+          "id": "YD5MoXFW4C3XJWT8-dr-0",
           "label": "Lycanthropy Curse (DR 5/alchemicalSilver)",
           "sourceTag": "class-feature:lycanthropy_curse:dr",
           "kind": "dr",
@@ -54252,11 +54867,19 @@
             "book": "Paizo PZO9297",
             "originalBookVerified": false,
             "page": 14
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                15
+              ]
+            }
+          ]
         },
         {
           "key": "ResistanceDR",
-          "id": "YD5MoXFW4C3XJWT8-dr-2",
+          "id": "YD5MoXFW4C3XJWT8-dr-1",
           "label": "Lycanthropy Curse (DR 15/alchemicalSilver)",
           "sourceTag": "class-feature:lycanthropy_curse:dr",
           "kind": "dr",
@@ -54271,7 +54894,15 @@
             "book": "Paizo PZO9297",
             "originalBookVerified": false,
             "page": 14
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                15
+              ]
+            }
+          ]
         }
       ]
     },
@@ -54380,7 +55011,15 @@
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
             "page": 137
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         },
         {
           "key": "ResistanceDR",
@@ -54395,6 +55034,14 @@
           },
           "conditionOrTraitImmunities": [
             "petrification"
+          ],
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
           ]
         }
       ]
@@ -55209,6 +55856,12 @@
             "page": 63
           },
           "predicate": [
+            {
+              "gte": [
+                "class:warpriest:level",
+                20
+              ]
+            },
             "self:ability:aspect-of-war"
           ]
         }
@@ -55908,7 +56561,15 @@
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
             "page": 37
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:cavalier:level",
+                2
+              ]
+            }
+          ]
         }
       ]
     },
@@ -56011,7 +56672,15 @@
             "book": "Paizo PZO1129",
             "originalBookVerified": false,
             "page": 24
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:brawler:level",
+                4
+              ]
+            }
+          ]
         }
       ]
     },
@@ -56101,7 +56770,16 @@
             "book": "Paizo PZO1117",
             "originalBookVerified": false,
             "page": 66
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                3
+              ]
+            },
+            "source:charm"
+          ]
         }
       ]
     },
@@ -56387,7 +57065,15 @@
           "citation": {
             "book": "pf1-core class-abilities",
             "originalBookVerified": false
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "actor:level",
+                3
+              ]
+            }
+          ]
         }
       ]
     },
@@ -56589,7 +57275,8 @@
             "page": 46
           },
           "predicate": [
-            "self:mode:rage"
+            "self:mode:rage",
+            "source:energy"
           ]
         }
       ]
@@ -57689,6 +58376,14 @@
           "conditionOrTraitImmunities": [
             "fatigue",
             "exhaustion"
+          ],
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
           ]
         }
       ]
@@ -57923,7 +58618,15 @@
             "book": "Paizo PZO92102",
             "originalBookVerified": false,
             "page": 53
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:cavalier:level",
+                15
+              ]
+            }
+          ]
         }
       ]
     },
@@ -58580,6 +59283,12 @@
             "page": 67
           },
           "predicate": [
+            {
+              "gte": [
+                "class:warpriest:level",
+                10
+              ]
+            },
             "self:ability:aura-of-protection-blessing"
           ]
         }
@@ -58791,7 +59500,15 @@
             "book": "Paizo PZO9494",
             "originalBookVerified": false,
             "page": 5
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:shifter:level",
+                8
+              ]
+            }
+          ]
         }
       ]
     },
@@ -58931,6 +59648,12 @@
             "page": 17
           },
           "predicate": [
+            {
+              "gte": [
+                "class:shaman:level",
+                20
+              ]
+            },
             "self:ability:dark-tapestry-spirit-manifestation"
           ]
         }
@@ -59814,7 +60537,7 @@
     },
     {
       "id": "bzsr39prsg5a1Ory",
-      "name": "Torag's Boon",
+      "name": "Forgefather's Boon",
       "tag": "torags_boon",
       "abilityType": "su",
       "classes": [
@@ -59828,7 +60551,7 @@
         {
           "key": "RollOption",
           "id": "torags-boon-toggle",
-          "label": "Torag's Boon (Deflection Shield)",
+          "label": "Forgefather's Boon (Deflection Shield)",
           "sourceTag": "class-feature:torags-boon",
           "domain": "defense",
           "option": "self:ability:torag-s-boon",
@@ -59837,14 +60560,14 @@
           "placement": "combat-dock",
           "actionCost": "standard",
           "citation": {
-            "book": "Pathfinder RPG Inner Sea Gods",
+            "book": "Pathfinder RPG Inland Sea Gods",
             "originalBookVerified": false
           }
         },
         {
           "key": "FlatModifier",
           "id": "torags-boon-deflection-ac",
-          "label": "Torag's Boon (Deflection AC)",
+          "label": "Forgefather's Boon (Deflection AC)",
           "sourceTag": "class-feature:torags-boon:ac",
           "selector": "ac",
           "value": "min(7, 4 + max(0, floor((@classes.oracle.level - 3) / 4)))",
@@ -59853,14 +60576,14 @@
             "self:ability:torag-s-boon"
           ],
           "citation": {
-            "book": "Pathfinder RPG Inner Sea Gods",
+            "book": "Pathfinder RPG Inland Sea Gods",
             "originalBookVerified": false
           }
         },
         {
           "key": "ResistanceDR",
           "id": "torags-boon-dr-chaos",
-          "label": "Torag's Boon (DR 2/chaos, L19+)",
+          "label": "Forgefather's Boon (DR 2/chaos, L19+)",
           "sourceTag": "class-feature:torags-boon:dr",
           "kind": "dr",
           "value": 2,
@@ -59880,7 +60603,7 @@
             }
           ],
           "citation": {
-            "book": "Pathfinder RPG Inner Sea Gods",
+            "book": "Pathfinder RPG Inland Sea Gods",
             "originalBookVerified": false
           }
         }
@@ -60607,7 +61330,15 @@
             "book": "Paizo PZO9494",
             "originalBookVerified": false,
             "page": 31
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                15
+              ]
+            }
+          ]
         }
       ]
     },
@@ -62140,7 +62871,15 @@
             "book": "Paizo PZO1129",
             "originalBookVerified": false,
             "page": 59
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:swashbuckler:level",
+                5
+              ]
+            }
+          ]
         },
         {
           "key": "FlatModifier",
@@ -62154,7 +62893,15 @@
             "book": "Paizo PZO1129",
             "originalBookVerified": false,
             "page": 59
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:swashbuckler:level",
+                5
+              ]
+            }
+          ]
         }
       ]
     },
@@ -62508,6 +63255,12 @@
             "page": 57
           },
           "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                13
+              ]
+            },
             "self:ability:wood-armor"
           ]
         }
@@ -62575,7 +63328,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 77
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                3
+              ]
+            }
+          ]
         }
       ]
     },
@@ -62819,7 +63580,15 @@
             "book": "Paizo PZO9295",
             "originalBookVerified": false,
             "page": 8
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:barbarian:level",
+                12
+              ]
+            }
+          ]
         }
       ]
     },
@@ -62851,22 +63620,8 @@
           }
         },
         {
-          "key": "FlatModifier",
-          "id": "dygVonv29vaosOm0-fm-0",
-          "label": "Infested Curse (+2)",
-          "sourceTag": "class-feature:infested_curse:fort",
-          "selector": "fort",
-          "value": 2,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO1130",
-            "originalBookVerified": false,
-            "page": 104
-          }
-        },
-        {
           "key": "ResistanceDR",
-          "id": "dygVonv29vaosOm0-dr-1",
+          "id": "dygVonv29vaosOm0-dr-0",
           "label": "Infested Curse (DR 10/-)",
           "sourceTag": "class-feature:infested_curse:dr",
           "kind": "dr",
@@ -62879,7 +63634,15 @@
             "book": "Paizo PZO1130",
             "originalBookVerified": false,
             "page": 104
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                7
+              ]
+            }
+          ]
         }
       ]
     },
@@ -63148,13 +63911,14 @@
       "original_book_verified": false,
       "rules": [
         {
-          "key": "FlatModifier",
-          "id": "e9uWh9dJrrmQ2VPP-ch-0",
-          "label": "Righteous Infiltration (skill:intimidate)",
+          "key": "StatReplacement",
+          "id": "e9uWh9dJrrmQ2VPP-sr-0",
+          "label": "Righteous Infiltration (Wis replaces Cha on skill:intimidate)",
           "sourceTag": "class-feature:righteous_infiltration:skill:intimidate",
-          "selector": "skill:intimidate",
-          "value": "@abilities.wis.mod - @abilities.cha.mod",
-          "bonusType": "untyped",
+          "target": "skill:intimidate",
+          "replacesAbility": "cha",
+          "withAbility": "wis",
+          "mode": "replace",
           "citation": {
             "book": "Paizo PZO1117",
             "originalBookVerified": false,
@@ -63162,13 +63926,14 @@
           }
         },
         {
-          "key": "FlatModifier",
-          "id": "e9uWh9dJrrmQ2VPP-ch-1",
-          "label": "Righteous Infiltration (skill:bluff)",
+          "key": "StatReplacement",
+          "id": "e9uWh9dJrrmQ2VPP-sr-1",
+          "label": "Righteous Infiltration (Wis replaces Cha on skill:bluff)",
           "sourceTag": "class-feature:righteous_infiltration:skill:bluff",
-          "selector": "skill:bluff",
-          "value": "@abilities.wis.mod - @abilities.cha.mod",
-          "bonusType": "untyped",
+          "target": "skill:bluff",
+          "replacesAbility": "cha",
+          "withAbility": "wis",
+          "mode": "replace",
           "citation": {
             "book": "Paizo PZO1117",
             "originalBookVerified": false,
@@ -63202,7 +63967,16 @@
             "book": "Paizo PZO1132",
             "originalBookVerified": false,
             "page": 125
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                3
+              ]
+            },
+            "source:mind-affecting"
+          ]
         }
       ]
     },
@@ -63380,6 +64154,12 @@
             "page": 82
           },
           "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                8
+              ]
+            },
             "self:mode:bloodrage"
           ]
         }
@@ -63548,7 +64328,15 @@
             "book": "Paizo PZO1136",
             "originalBookVerified": false,
             "page": 104
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -64029,7 +64817,15 @@
             "book": "Paizo PZO9487",
             "originalBookVerified": false,
             "page": 7
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                15
+              ]
+            }
+          ]
         }
       ]
     },
@@ -64537,7 +65333,16 @@
             "book": "Paizo PZO1118",
             "originalBookVerified": false,
             "page": 20
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:samurai:level",
+                14
+              ]
+            },
+            "source:charm"
+          ]
         }
       ]
     },
@@ -64838,57 +65643,6 @@
           "toggleable": false,
           "defaultValue": true,
           "placement": "hidden"
-        }
-      ]
-    },
-    {
-      "id": "fElHWtNuE3RyqJTJ",
-      "name": "Chaos Totem, Lesser",
-      "tag": "chaos_totem_lesser",
-      "abilityType": "su",
-      "classes": [
-        "Barbarian",
-        "Barbarian (Unchained)",
-        "Skald"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.fElHWtNuE3RyqJTJ",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "fElHWtNuE3RyqJTJ-fm-0",
-          "label": "Chaos Totem, Lesser (+1 deflection)",
-          "sourceTag": "class-feature:chaos_totem_lesser:ac",
-          "selector": "ac",
-          "value": 1,
-          "bonusType": "deflection",
-          "citation": {
-            "book": "Paizo PZO1115",
-            "originalBookVerified": false,
-            "page": 74
-          },
-          "predicate": [
-            "self:mode:rage"
-          ]
-        },
-        {
-          "key": "FlatModifier",
-          "id": "fElHWtNuE3RyqJTJ-fm-1",
-          "label": "Chaos Totem, Lesser (+1 resistance)",
-          "sourceTag": "class-feature:chaos_totem_lesser:all-saves",
-          "selector": "all-saves",
-          "value": 1,
-          "bonusType": "resistance",
-          "citation": {
-            "book": "Paizo PZO1115",
-            "originalBookVerified": false,
-            "page": 74
-          },
-          "predicate": [
-            "self:mode:rage"
-          ]
         }
       ]
     },
@@ -65241,7 +65995,15 @@
             "book": "Paizo PZO1132",
             "originalBookVerified": false,
             "page": 116
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:cavalier:level",
+                2
+              ]
+            }
+          ]
         }
       ]
     },
@@ -65920,7 +66682,15 @@
             "book": "Paizo PZO9095",
             "originalBookVerified": false,
             "page": 73
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                20
+              ]
+            }
+          ]
         },
         {
           "key": "DamageDice",
@@ -65937,7 +66707,15 @@
             "book": "Paizo PZO9095",
             "originalBookVerified": false,
             "page": 73
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -66222,7 +67000,15 @@
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
             "page": 141
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         },
         {
           "key": "FlatModifier",
@@ -66236,7 +67022,15 @@
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
             "page": 141
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -67217,7 +68011,8 @@
             "page": 33
           },
           "predicate": [
-            "self:ability:instant-plan"
+            "self:ability:instant-plan",
+            "source:fear"
           ]
         }
       ]
@@ -67807,7 +68602,15 @@
             "book": "Paizo PZO1129",
             "originalBookVerified": false,
             "page": 19
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                4
+              ]
+            }
+          ]
         },
         {
           "key": "FlatModifier",
@@ -67821,7 +68624,15 @@
             "book": "Paizo PZO1129",
             "originalBookVerified": false,
             "page": 19
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                4
+              ]
+            }
+          ]
         }
       ]
     },
@@ -67956,7 +68767,15 @@
             "book": "Paizo PZO1131",
             "originalBookVerified": false,
             "page": 19
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:unchained_monk:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -68022,7 +68841,10 @@
             "book": "Paizo PZO9421",
             "originalBookVerified": false,
             "page": 29
-          }
+          },
+          "predicate": [
+            "source:spell"
+          ]
         }
       ]
     },
@@ -68302,7 +69124,7 @@
         {
           "key": "GrantItem",
           "id": "hydwj0irhLCGREF9-lnk-1",
-          "label": "Ice Elemental Subschool (Icy Shackles)",
+          "label": "Ice Elemental Subschool (Icy Pirate Isles)",
           "sourceTag": "class-feature:ice_elemental_subschool:grant:JIKjq2YVaRlI4svE",
           "uuid": "Compendium.pf1-next.class-abilities.JIKjq2YVaRlI4svE",
           "minLevel": 8,
@@ -68610,6 +69432,12 @@
             "page": 36
           },
           "predicate": [
+            {
+              "gte": [
+                "class:cavalier:level",
+                2
+              ]
+            },
             "self:ability:lion-s-call"
           ]
         }
@@ -70220,6 +71048,12 @@
             "page": 86
           },
           "predicate": [
+            {
+              "gte": [
+                "class:cleric:level",
+                8
+              ]
+            },
             "self:ability:aura-of-menace"
           ]
         }
@@ -70461,7 +71295,15 @@
             "book": "Paizo PZO9413",
             "originalBookVerified": false,
             "page": 14
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                9
+              ]
+            }
+          ]
         }
       ]
     },
@@ -71466,7 +72308,15 @@
             "book": "Paizo PZO9423",
             "originalBookVerified": false,
             "page": 29
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                3
+              ]
+            }
+          ]
         }
       ]
     },
@@ -71555,7 +72405,7 @@
       ],
       "uuid": "Compendium.pf1-next.class-abilities.k3DBzmRSzywR0sbm",
       "source": "compiled",
-      "wasProseOnly": true,
+      "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
@@ -71574,23 +72424,6 @@
             "originalBookVerified": false,
             "page": 24
           }
-        },
-        {
-          "key": "FlatModifier",
-          "id": "k3DBzmRSzywR0sbm-fm-0",
-          "label": "Temporary Alliance (+1 competence)",
-          "sourceTag": "class-feature:temporary_alliance:attack",
-          "selector": "attack",
-          "value": 1,
-          "bonusType": "competence",
-          "citation": {
-            "book": "Paizo PZO9482",
-            "originalBookVerified": false,
-            "page": 24
-          },
-          "predicate": [
-            "self:ability:temporary-alliance"
-          ]
         }
       ]
     },
@@ -71799,6 +72632,12 @@
             "page": 46
           },
           "predicate": [
+            {
+              "gte": [
+                "class:cleric:level",
+                8
+              ]
+            },
             "self:ability:aura-of-protection-domain-power"
           ]
         }
@@ -72173,13 +73012,14 @@
       "original_book_verified": false,
       "rules": [
         {
-          "key": "FlatModifier",
-          "id": "kYVyZ854gTAuNt21-ch-0",
-          "label": "Whispered Glimpses (skill:perception)",
+          "key": "StatReplacement",
+          "id": "kYVyZ854gTAuNt21-sr-0",
+          "label": "Whispered Glimpses (Cha replaces Wis on skill:perception)",
           "sourceTag": "class-feature:whispered_glimpses:skill:perception",
-          "selector": "skill:perception",
-          "value": "@abilities.cha.mod - @abilities.wis.mod",
-          "bonusType": "untyped",
+          "target": "skill:perception",
+          "replacesAbility": "wis",
+          "withAbility": "cha",
+          "mode": "replace",
           "citation": {
             "book": "Paizo PZO1134",
             "originalBookVerified": false,
@@ -72187,13 +73027,14 @@
           }
         },
         {
-          "key": "FlatModifier",
-          "id": "kYVyZ854gTAuNt21-ch-1",
-          "label": "Whispered Glimpses (skill:senseMotive)",
+          "key": "StatReplacement",
+          "id": "kYVyZ854gTAuNt21-sr-1",
+          "label": "Whispered Glimpses (Cha replaces Wis on skill:senseMotive)",
           "sourceTag": "class-feature:whispered_glimpses:skill:senseMotive",
-          "selector": "skill:senseMotive",
-          "value": "@abilities.cha.mod - @abilities.wis.mod",
-          "bonusType": "untyped",
+          "target": "skill:senseMotive",
+          "replacesAbility": "wis",
+          "withAbility": "cha",
+          "mode": "replace",
           "citation": {
             "book": "Paizo PZO1134",
             "originalBookVerified": false,
@@ -72430,7 +73271,15 @@
             "book": "Paizo PZO9483",
             "originalBookVerified": false,
             "page": 6
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -72526,7 +73375,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 77
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         },
         {
           "key": "FlatModifier",
@@ -72540,7 +73397,16 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 77
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            },
+            "source:spell"
+          ]
         }
       ]
     },
@@ -72691,7 +73557,15 @@
             "book": "Paizo PZO1132",
             "originalBookVerified": false,
             "page": 124
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -74319,7 +75193,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 75
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                15
+              ]
+            }
+          ]
         }
       ]
     },
@@ -74762,7 +75644,15 @@
             "book": "Paizo PZO1132",
             "originalBookVerified": false,
             "page": 48
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:occultist:level",
+                2
+              ]
+            }
+          ]
         }
       ]
     },
@@ -75317,7 +76207,15 @@
             "book": "Paizo PZO1129",
             "originalBookVerified": false,
             "page": 18
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                12
+              ]
+            }
+          ]
         }
       ]
     },
@@ -75519,7 +76417,7 @@
     },
     {
       "id": "muOUTOChMC2kMita",
-      "name": "Iomedae's Boon",
+      "name": "Valor Patron's Boon",
       "tag": "iomedaesBoon",
       "abilityType": "su",
       "classes": [
@@ -75533,10 +76431,10 @@
         {
           "key": "RollOption",
           "id": "muOUTOChMC2kMita-toggle",
-          "label": "Iomedae's Boon",
+          "label": "Valor Patron's Boon",
           "sourceTag": "class-feature:iomedaesBoon",
           "domain": "all",
-          "option": "self:ability:iomedae-s-boon",
+          "option": "self:ability:valor-patron-s-boon",
           "toggleable": true,
           "defaultValue": false,
           "placement": "sheet-actions",
@@ -75547,7 +76445,7 @@
             "page": 26
           },
           "resourceCost": {
-            "poolTag": "iomedae-s-boon",
+            "poolTag": "valor-patron-s-boon",
             "amount": 1,
             "per": "use"
           }
@@ -75555,7 +76453,7 @@
         {
           "key": "FlatModifier",
           "id": "muOUTOChMC2kMita-fm-0",
-          "label": "Iomedae's Boon (+1 morale)",
+          "label": "Valor Patron's Boon (+1 morale)",
           "sourceTag": "class-feature:iomedaesBoon:attack",
           "selector": "attack",
           "value": 1,
@@ -75566,7 +76464,7 @@
             "page": 26
           },
           "predicate": [
-            "self:ability:iomedae-s-boon"
+            "self:ability:valor-patron-s-boon"
           ]
         }
       ]
@@ -75898,7 +76796,15 @@
             "book": "Paizo PZO90144",
             "originalBookVerified": false,
             "page": 82
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                4
+              ]
+            }
+          ]
         }
       ]
     },
@@ -76019,6 +76925,12 @@
             "page": 144
           },
           "predicate": [
+            {
+              "gte": [
+                "class:wizard:level",
+                8
+              ]
+            },
             "self:ability:aura-of-banishment"
           ]
         }
@@ -76071,6 +76983,12 @@
             "page": 66
           },
           "predicate": [
+            {
+              "gte": [
+                "class:warpriest:level",
+                10
+              ]
+            },
             "self:ability:freedom-s-shout"
           ]
         }
@@ -76408,7 +77326,15 @@
             "book": "Paizo PZO9494",
             "originalBookVerified": false,
             "page": 4
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:shifter:level",
+                8
+              ]
+            }
+          ]
         }
       ]
     },
@@ -76501,7 +77427,16 @@
             "book": "Paizo PZO1132",
             "originalBookVerified": false,
             "page": 76
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:spiritualist:level",
+                12
+              ]
+            },
+            "source:mind-affecting"
+          ]
         }
       ]
     },
@@ -76532,7 +77467,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 73
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -76563,7 +77506,15 @@
             "book": "Paizo PZO9299",
             "originalBookVerified": false,
             "page": 19
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                3
+              ]
+            }
+          ]
         }
       ]
     },
@@ -77538,7 +78489,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 77
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                15
+              ]
+            }
+          ]
         }
       ]
     },
@@ -77742,37 +78701,6 @@
             "poolTag": "night-terror",
             "amount": 1,
             "per": "use"
-          }
-        }
-      ]
-    },
-    {
-      "id": "oBzk7UCLDx5xMrpv",
-      "name": "Chaos Totem",
-      "tag": "chaos_totem",
-      "abilityType": "su",
-      "classes": [
-        "Barbarian",
-        "Barbarian (Unchained)",
-        "Skald"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.oBzk7UCLDx5xMrpv",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "oBzk7UCLDx5xMrpv-fm-0",
-          "label": "Chaos Totem (+4)",
-          "sourceTag": "class-feature:chaos_totem:skill:escapeArtist",
-          "selector": "skill:escapeArtist",
-          "value": 4,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO1115",
-            "originalBookVerified": false,
-            "page": 74
           }
         }
       ]
@@ -78294,7 +79222,15 @@
             "book": "Paizo PZO9268",
             "originalBookVerified": false,
             "page": 30
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:cavalier:level",
+                8
+              ]
+            }
+          ]
         }
       ]
     },
@@ -78500,7 +79436,15 @@
             "book": "Paizo PZO1140",
             "originalBookVerified": false,
             "page": 29
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:shifter:level",
+                8
+              ]
+            }
+          ]
         },
         {
           "key": "FlatModifier",
@@ -78514,7 +79458,15 @@
             "book": "Paizo PZO1140",
             "originalBookVerified": false,
             "page": 29
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:shifter:level",
+                15
+              ]
+            }
+          ]
         }
       ]
     },
@@ -78625,20 +79577,6 @@
       "wasProseOnly": true,
       "original_book_verified": false,
       "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "p2rH72Rek1VmtJ4X-fm-0",
-          "label": "Sun Totem, Lesser (+2)",
-          "sourceTag": "class-feature:sun_totem_lesser:fort",
-          "selector": "fort",
-          "value": 2,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO9299",
-            "originalBookVerified": false,
-            "page": 29
-          }
-        },
         {
           "key": "ResistanceDR",
           "id": "p2rH72Rek1VmtJ4X-er-fire",
@@ -78873,7 +79811,7 @@
       ],
       "uuid": "Compendium.pf1-next.class-abilities.p91FNlCI9im6Nbk0",
       "source": "compiled",
-      "wasProseOnly": true,
+      "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
@@ -78892,23 +79830,6 @@
             "originalBookVerified": false,
             "page": 17
           }
-        },
-        {
-          "key": "FlatModifier",
-          "id": "p91FNlCI9im6Nbk0-fm-0",
-          "label": "Major Ameliorating (+4 circumstance)",
-          "sourceTag": "class-feature:major_ameliorating:all-saves",
-          "selector": "all-saves",
-          "value": 4,
-          "bonusType": "circumstance",
-          "citation": {
-            "book": "Paizo PZO9475",
-            "originalBookVerified": false,
-            "page": 17
-          },
-          "predicate": [
-            "self:ability:major-ameliorating"
-          ]
         }
       ]
     },
@@ -79473,7 +80394,15 @@
             "book": "Paizo PZO9495",
             "originalBookVerified": false,
             "page": 22
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:shifter:level",
+                15
+              ]
+            }
+          ]
         }
       ]
     },
@@ -79628,35 +80557,6 @@
       ]
     },
     {
-      "id": "pUEihPkSss2Jxgdr",
-      "name": "Accustomed to Awfulness",
-      "tag": "accustomed_to_awfulness",
-      "abilityType": "ex",
-      "classes": [
-        "Sorcerer"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.pUEihPkSss2Jxgdr",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "pUEihPkSss2Jxgdr-fm-0",
-          "label": "Accustomed to Awfulness (+4)",
-          "sourceTag": "class-feature:accustomed_to_awfulness:all-saves",
-          "selector": "all-saves",
-          "value": 4,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO9029",
-            "originalBookVerified": false,
-            "page": 29
-          }
-        }
-      ]
-    },
-    {
       "id": "pVJhodGnj550G0Hq",
       "name": "Resilience of the Faithful",
       "tag": "resilience_of_the_faithful",
@@ -79681,7 +80581,15 @@
             "book": "Paizo PZO1132",
             "originalBookVerified": false,
             "page": 66
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:psychic:level",
+                5
+              ]
+            }
+          ]
         }
       ]
     },
@@ -79816,7 +80724,7 @@
     },
     {
       "id": "pdQNisffDmQqAvsK",
-      "name": "Abadar's Boon",
+      "name": "Vaultkeeper's Boon",
       "tag": "abadarsBoon",
       "abilityType": "sp",
       "classes": [
@@ -79830,10 +80738,10 @@
         {
           "key": "RollOption",
           "id": "pdQNisffDmQqAvsK-toggle",
-          "label": "Abadar's Boon",
+          "label": "Vaultkeeper's Boon",
           "sourceTag": "class-feature:abadarsBoon",
           "domain": "all",
-          "option": "self:ability:abadar-s-boon",
+          "option": "self:ability:vaultkeeper-s-boon",
           "toggleable": true,
           "defaultValue": false,
           "placement": "sheet-actions",
@@ -79844,7 +80752,7 @@
             "page": 26
           },
           "resourceCost": {
-            "poolTag": "abadar-s-boon",
+            "poolTag": "vaultkeeper-s-boon",
             "amount": 1,
             "per": "use"
           }
@@ -80233,7 +81141,16 @@
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
             "page": 34
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:cavalier:level",
+                5
+              ]
+            },
+            "source:fear"
+          ]
         },
         {
           "key": "FlatModifier",
@@ -80247,7 +81164,15 @@
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
             "page": 34
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:cavalier:level",
+                5
+              ]
+            }
+          ]
         }
       ]
     },
@@ -80344,7 +81269,10 @@
             "book": "Paizo PZO1118",
             "originalBookVerified": false,
             "page": 28
-          }
+          },
+          "predicate": [
+            "source:spell"
+          ]
         }
       ]
     },
@@ -80492,7 +81420,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 76
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                15
+              ]
+            }
+          ]
         }
       ]
     },
@@ -81301,22 +82237,8 @@
       "original_book_verified": false,
       "rules": [
         {
-          "key": "FlatModifier",
-          "id": "qUWo066mTnHHg1Zy-fm-0",
-          "label": "Serpent in the Sun (+2)",
-          "sourceTag": "class-feature:serpent_in_the_sun:all-saves",
-          "selector": "all-saves",
-          "value": 2,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO9446",
-            "originalBookVerified": false,
-            "page": 27
-          }
-        },
-        {
           "key": "ResistanceDR",
-          "id": "qUWo066mTnHHg1Zy-imm-1",
+          "id": "qUWo066mTnHHg1Zy-imm-0",
           "label": "Serpent in the Sun (Immunity)",
           "sourceTag": "class-feature:serpent_in_the_sun:immunity",
           "kind": "immunity",
@@ -81328,6 +82250,14 @@
           "conditionOrTraitImmunities": [
             "poison",
             "fatigue"
+          ],
+          "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                15
+              ]
+            }
           ]
         }
       ]
@@ -81374,7 +82304,7 @@
       ],
       "uuid": "Compendium.pf1-next.class-abilities.qXbFw1qEdelMGNH4",
       "source": "compiled",
-      "wasProseOnly": true,
+      "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
@@ -81393,23 +82323,6 @@
             "originalBookVerified": false,
             "page": 10
           }
-        },
-        {
-          "key": "FlatModifier",
-          "id": "qXbFw1qEdelMGNH4-fm-0",
-          "label": "Gunslinger's Dodge (+4)",
-          "sourceTag": "class-feature:gunslinger_s_dodge:ac",
-          "selector": "ac",
-          "value": 4,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO1118",
-            "originalBookVerified": false,
-            "page": 10
-          },
-          "predicate": [
-            "self:ability:gunslinger-s-dodge"
-          ]
         }
       ]
     },
@@ -81973,6 +82886,12 @@
             "page": 43
           },
           "predicate": [
+            {
+              "gte": [
+                "class:cleric:level",
+                8
+              ]
+            },
             "self:ability:destructive-aura"
           ]
         }
@@ -82314,37 +83233,14 @@
             "page": 141
           },
           "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                15
+              ]
+            },
             "self:ability:rooting"
           ]
-        }
-      ]
-    },
-    {
-      "id": "rAHrEiwHUvCTVWzu",
-      "name": "Wolf Aspect",
-      "tag": "wolf_aspect",
-      "abilityType": null,
-      "classes": [
-        "Shifter"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.rAHrEiwHUvCTVWzu",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "rAHrEiwHUvCTVWzu-fm-0",
-          "label": "Wolf Aspect (+4 racial)",
-          "sourceTag": "class-feature:wolf_aspect:skill:survival",
-          "selector": "skill:survival",
-          "value": 4,
-          "bonusType": "racial",
-          "citation": {
-            "book": "Paizo PZO1140",
-            "originalBookVerified": false,
-            "page": 31
-          }
         }
       ]
     },
@@ -84020,6 +84916,12 @@
             "confusion"
           ],
           "predicate": [
+            {
+              "gte": [
+                "class:psychic:level",
+                13
+              ]
+            },
             "self:ability:purge-disquiet"
           ]
         }
@@ -84591,6 +85493,12 @@
             "page": 46
           },
           "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                13
+              ]
+            },
             "self:ability:armor-of-bones"
           ]
         }
@@ -85174,7 +86082,15 @@
             "book": "Paizo PZO1130",
             "originalBookVerified": false,
             "page": 80
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -85269,7 +86185,15 @@
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
             "page": 141
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                3
+              ]
+            }
+          ]
         },
         {
           "key": "ResistanceDR",
@@ -85285,7 +86209,15 @@
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
             "page": 141
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                3
+              ]
+            }
+          ]
         },
         {
           "key": "FlatModifier",
@@ -85299,7 +86231,15 @@
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
             "page": 141
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                9
+              ]
+            }
+          ]
         }
       ]
     },
@@ -85331,7 +86271,15 @@
             "book": "Paizo PZO1129",
             "originalBookVerified": false,
             "page": 20
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                12
+              ]
+            }
+          ]
         }
       ]
     },
@@ -85571,6 +86519,12 @@
             "panicked"
           ],
           "predicate": [
+            {
+              "gte": [
+                "class:samurai:level",
+                11
+              ]
+            },
             "self:ability:honorable-stand"
           ]
         }
@@ -86299,7 +87253,15 @@
             "book": "Paizo PZO1140",
             "originalBookVerified": false,
             "page": 30
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:shifter:level",
+                8
+              ]
+            }
+          ]
         }
       ]
     },
@@ -86492,7 +87454,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 41
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:cleric:level",
+                6
+              ]
+            }
+          ]
         }
       ]
     },
@@ -86827,7 +87797,8 @@
             "page": 26
           },
           "predicate": [
-            "self:mode:rage"
+            "self:mode:rage",
+            "source:fear"
           ]
         }
       ]
@@ -87096,7 +88067,15 @@
             "book": "Paizo PZO1129",
             "originalBookVerified": false,
             "page": 40
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:shaman:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -87476,7 +88455,15 @@
             "book": "Paizo PZO1129",
             "originalBookVerified": false,
             "page": 21
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                4
+              ]
+            }
+          ]
         }
       ]
     },
@@ -87687,7 +88674,7 @@
       ],
       "uuid": "Compendium.pf1-next.class-abilities.uJ4WSKQo1W8GZ9vr",
       "source": "compiled",
-      "wasProseOnly": true,
+      "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
@@ -87706,23 +88693,6 @@
             "originalBookVerified": false,
             "page": 11
           }
-        },
-        {
-          "key": "FlatModifier",
-          "id": "uJ4WSKQo1W8GZ9vr-fm-0",
-          "label": "Powerful Stance (UC) (+1)",
-          "sourceTag": "class-feature:powerful_stance_unchained:melee-damage",
-          "selector": "melee-damage",
-          "value": 1,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO1131",
-            "originalBookVerified": false,
-            "page": 11
-          },
-          "predicate": [
-            "self:ability:powerful-stance-unchained"
-          ]
         }
       ]
     },
@@ -87858,7 +88828,10 @@
             "book": "Paizo PZO9431",
             "originalBookVerified": false,
             "page": 22
-          }
+          },
+          "predicate": [
+            "source:spell"
+          ]
         }
       ]
     },
@@ -89170,7 +90143,15 @@
             "book": "Paizo PZO9441",
             "originalBookVerified": false,
             "page": 23
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         },
         {
           "key": "ResistanceDR",
@@ -89186,7 +90167,15 @@
             "book": "Paizo PZO9441",
             "originalBookVerified": false,
             "page": 23
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         },
         {
           "key": "ResistanceDR",
@@ -89202,7 +90191,15 @@
             "book": "Paizo PZO9441",
             "originalBookVerified": false,
             "page": 23
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -89595,6 +90592,14 @@
           },
           "conditionOrTraitImmunities": [
             "confusion"
+          ],
+          "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                10
+              ]
+            }
           ]
         }
       ]
@@ -89875,7 +90880,15 @@
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
             "page": 138
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                3
+              ]
+            }
+          ]
         }
       ]
     },
@@ -90228,7 +91241,8 @@
             "page": 10
           },
           "predicate": [
-            "self:mode:rage"
+            "self:mode:rage",
+            "source:spell"
           ]
         }
       ]
@@ -90345,7 +91359,7 @@
       ],
       "uuid": "Compendium.pf1-next.class-abilities.wJSDBMyTG9uOoDs0",
       "source": "compiled",
-      "wasProseOnly": true,
+      "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
@@ -90364,23 +91378,6 @@
             "originalBookVerified": false,
             "page": 146
           }
-        },
-        {
-          "key": "FlatModifier",
-          "id": "wJSDBMyTG9uOoDs0-fm-0",
-          "label": "Chronicler's Insight (+1 insight)",
-          "sourceTag": "class-feature:chronicler_s_insight:all-saves",
-          "selector": "all-saves",
-          "value": 1,
-          "bonusType": "insight",
-          "citation": {
-            "book": "Paizo PZO1138",
-            "originalBookVerified": false,
-            "page": 146
-          },
-          "predicate": [
-            "self:ability:chronicler-s-insight"
-          ]
         }
       ]
     },
@@ -90499,6 +91496,12 @@
             "critical hits"
           ],
           "predicate": [
+            {
+              "gte": [
+                "class:gunslinger:level",
+                19
+              ]
+            },
             "self:ability:stunning-shot"
           ]
         }
@@ -90885,6 +91888,12 @@
             "page": 88
           },
           "predicate": [
+            {
+              "gte": [
+                "class:cleric:level",
+                8
+              ]
+            },
             "self:ability:aura-of-decay"
           ]
         }
@@ -90980,36 +91989,6 @@
             "poolTag": "saving-grace",
             "amount": 1,
             "per": "round"
-          }
-        }
-      ]
-    },
-    {
-      "id": "wew6ophJrcab24m6",
-      "name": "Well-Versed",
-      "tag": "well_versed",
-      "abilityType": "ex",
-      "classes": [
-        "Bard",
-        "Skald"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.wew6ophJrcab24m6",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "wew6ophJrcab24m6-fm-0",
-          "label": "Well-Versed (+4)",
-          "sourceTag": "class-feature:well_versed:all-saves",
-          "selector": "all-saves",
-          "value": 4,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO1110",
-            "originalBookVerified": false,
-            "page": 38
           }
         }
       ]
@@ -91326,7 +92305,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 75
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                4
+              ]
+            }
+          ]
         }
       ]
     },
@@ -91432,7 +92419,15 @@
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
             "page": 77
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -91797,23 +92792,6 @@
         {
           "key": "FlatModifier",
           "id": "xD8I6VFbwDzMRTy8-fm-0",
-          "label": "Protective Aura (+2 deflection)",
-          "sourceTag": "class-feature:protectiveAura:ac",
-          "selector": "ac",
-          "value": 2,
-          "bonusType": "deflection",
-          "citation": {
-            "book": "Paizo PZO1115",
-            "originalBookVerified": false,
-            "page": 86
-          },
-          "predicate": [
-            "self:ability:protective-aura"
-          ]
-        },
-        {
-          "key": "FlatModifier",
-          "id": "xD8I6VFbwDzMRTy8-fm-1",
           "label": "Protective Aura (+2 resistance)",
           "sourceTag": "class-feature:protectiveAura:all-saves",
           "selector": "all-saves",
@@ -91825,6 +92803,12 @@
             "page": 86
           },
           "predicate": [
+            {
+              "gte": [
+                "class:cleric:level",
+                8
+              ]
+            },
             "self:ability:protective-aura"
           ]
         }
@@ -92667,7 +93651,7 @@
       ],
       "uuid": "Compendium.pf1-next.class-abilities.xcttF7UUhJnmwRu7",
       "source": "compiled",
-      "wasProseOnly": true,
+      "wasProseOnly": false,
       "original_book_verified": false,
       "rules": [
         {
@@ -92686,23 +93670,6 @@
             "originalBookVerified": false,
             "page": 34
           }
-        },
-        {
-          "key": "FlatModifier",
-          "id": "xcttF7UUhJnmwRu7-fm-0",
-          "label": "Braggart (+2 morale)",
-          "sourceTag": "class-feature:braggart:melee-attack",
-          "selector": "melee-attack",
-          "value": 2,
-          "bonusType": "morale",
-          "citation": {
-            "book": "Paizo PZO1118",
-            "originalBookVerified": false,
-            "page": 34
-          },
-          "predicate": [
-            "self:ability:braggart"
-          ]
         }
       ]
     },
@@ -93306,24 +94273,8 @@
             "page": 65
           },
           "predicate": [
-            "self:ability:from-the-grave"
-          ]
-        },
-        {
-          "key": "FlatModifier",
-          "id": "y41LnSjkiIqKFhMX-fm-1",
-          "label": "From the Grave (+4)",
-          "sourceTag": "class-feature:from_the_grave:skill:disguise",
-          "selector": "skill:disguise",
-          "value": 4,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO1129",
-            "originalBookVerified": false,
-            "page": 65
-          },
-          "predicate": [
-            "self:ability:from-the-grave"
+            "self:ability:from-the-grave",
+            "source:disease"
           ]
         }
       ]
@@ -93487,6 +94438,14 @@
           },
           "conditionOrTraitImmunities": [
             "death"
+          ],
+          "predicate": [
+            {
+              "gte": [
+                "class:oracle:level",
+                15
+              ]
+            }
           ]
         }
       ]
@@ -95838,6 +96797,14 @@
           },
           "conditionOrTraitImmunities": [
             "disease"
+          ],
+          "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                4
+              ]
+            }
           ]
         },
         {
@@ -95853,6 +96820,14 @@
           },
           "conditionOrTraitImmunities": [
             "poison"
+          ],
+          "predicate": [
+            {
+              "gte": [
+                "class:bloodrager:level",
+                8
+              ]
+            }
           ]
         }
       ]
@@ -95916,7 +96891,15 @@
             "book": "Paizo PZO1129",
             "originalBookVerified": false,
             "page": 45
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:shaman:level",
+                20
+              ]
+            }
+          ]
         }
       ]
     },
@@ -96452,7 +97435,15 @@
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
             "page": 136
-          }
+          },
+          "predicate": [
+            {
+              "gte": [
+                "class:sorcerer:level",
+                9
+              ]
+            }
+          ]
         }
       ]
     },
@@ -96517,7 +97508,8 @@
             "page": 67
           },
           "predicate": [
-            "self:mode:rage"
+            "self:mode:rage",
+            "source:death"
           ]
         }
       ]
@@ -96948,6 +97940,12 @@
             "page": 16
           },
           "predicate": [
+            {
+              "gte": [
+                "class:cleric:level",
+                6
+              ]
+            },
             "self:ability:void-form"
           ]
         }
@@ -97056,36 +98054,6 @@
             "poolTag": "taboo-domain-power",
             "amount": 1,
             "per": "use"
-          }
-        }
-      ]
-    },
-    {
-      "id": "zyyB1AU3s5PAuBPU",
-      "name": "Prepared for the Journey",
-      "tag": "prepared_for_the_journey",
-      "abilityType": "ex",
-      "classes": [
-        "Cavalier",
-        "Samurai"
-      ],
-      "uuid": "Compendium.pf1-next.class-abilities.zyyB1AU3s5PAuBPU",
-      "source": "compiled",
-      "wasProseOnly": true,
-      "original_book_verified": false,
-      "rules": [
-        {
-          "key": "FlatModifier",
-          "id": "zyyB1AU3s5PAuBPU-fm-0",
-          "label": "Prepared for the Journey (+2)",
-          "sourceTag": "class-feature:prepared_for_the_journey:init",
-          "selector": "init",
-          "value": 2,
-          "bonusType": "untyped",
-          "citation": {
-            "book": "Paizo PZO9268",
-            "originalBookVerified": false,
-            "page": 30
           }
         }
       ]

@@ -22,11 +22,16 @@ import argparse
 import json
 import re
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from pf1_next_hygiene import sanitize_ogl_pi_tree  # noqa: E402
 
 DEFAULT_PACKS_DIR = REPO_ROOT / "packs"
 DEFAULT_OVERLAYS_PATH = DEFAULT_PACKS_DIR / "next-overrides" / "curated_monster_overlays.json"
@@ -395,6 +400,7 @@ def compile_catalog(packs_dir: Path, overlays_path: Path) -> Dict[str, Any]:
         },
     }
 
+    catalog = sanitize_ogl_pi_tree(catalog)
     catalog["counts"] = lint_catalog(catalog)
     return catalog
 

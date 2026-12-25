@@ -4,7 +4,7 @@ _stats:
   coreVersion: '14.370'
   createdTime: 1789626104669
 img: icons/skills/melee/strike-sword-slashing-red.webp
-name: Faithful (Iomedae)
+name: Faithful (Valor Patron)
 system:
   associations:
     classes:

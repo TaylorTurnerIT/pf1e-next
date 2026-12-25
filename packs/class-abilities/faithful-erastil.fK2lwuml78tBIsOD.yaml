@@ -4,7 +4,7 @@ _stats:
   coreVersion: '14.370'
   createdTime: 1789626104735
 img: icons/weapons/bows/shortbow-leaves-green.webp
-name: Faithful (Erastil)
+name: Faithful (Hearthwarden)
 system:
   associations:
     classes:
