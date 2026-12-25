@@ -10,8 +10,8 @@
     "featPrereqEitrNewNodes": 10,
     "spellEffectLinks": 2600,
     "itemFeatBuffEntries": 4747,
-    "traitEntries": 1584,
-    "racialTraitEntries": 1112,
+    "traitEntries": 1988,
+    "racialTraitEntries": 1642,
     "archetypes": 183,
     "classAbilities": 2478,
     "classAbilitiesCount": 2478,
@@ -63,8 +63,8 @@
       "sha256": "358395520b5a65e2009eb8bbcb163f50d7ca2c1b05c1adaa2bf059fb671bdfd7"
     },
     "compiled_feats_prereqs.json": {
-      "bytes": 902305,
-      "sha256": "2440c35c9555eb5aea61d52b3a8d4fa383517f017cab1aa619f962bc38fa84e2"
+      "bytes": 922899,
+      "sha256": "7f0d74ec994e5b8e0dbf742b3d980ca82721fd8377530d715b8ad2f0ae244e00"
     },
     "compiled_item_rules.json": {
       "bytes": 2435865,
@@ -87,8 +87,8 @@
       "sha256": "7c29ddb2ff53e8f8c19acb4b38bc1c9b780697734e2e24365b8983acc9b8778e"
     },
     "compiled_trait_rules.json": {
-      "bytes": 1268789,
-      "sha256": "6db3b9247d0b1c23fdeb123295a1c1b74b26955b1818af97885433ec7fd88f33"
+      "bytes": 1472904,
+      "sha256": "856a06131bb2cfb64f44f60ad3bacd954238027c512dc4629c6a312ccea4e67d"
     },
     "curated_consumables.json": {
       "bytes": 77779,
@@ -99,8 +99,8 @@
       "sha256": "3477d224383232eaaa6f49d6d1efb260554e844a25ac741371e798807db35ed1"
     },
     "eitr_2021_overrides.json": {
-      "bytes": 41182,
-      "sha256": "52d97894bc5ae68e5ad7b0fdc8f10f047bcf82d55fbe7b67f57218a165f03e96"
+      "bytes": 41307,
+      "sha256": "02296490fde506a9828f59b694e6bb9a95a02e0be15be942d4325a4828921e8d"
     }
   }
 }

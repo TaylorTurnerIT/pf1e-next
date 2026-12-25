@@ -23,6 +23,9 @@
  * Provenance: `original_book_verified: false`.
  */
 
+import { EITR_FEAT_ALIASES, isEitrUniversalPrereqSatisfied } from "../engine/prerequisite-dag";
+import type { RulesetVariant } from "../engine/types";
+
 /* -------------------------------------------------------------------------- */
 /*  Shared Helpers & Canonical Normalizers                                    */
 /* -------------------------------------------------------------------------- */
@@ -58,6 +61,8 @@ export interface ClassProgressionEntry {
   readonly fortRate: SaveProgressionRate;
   readonly refRate: SaveProgressionRate;
   readonly willRate: SaveProgressionRate;
+  /** True for PF1e Prestige Classes (CRB p. 375 save progression: good = floor((lvl+1)/2), poor = floor((lvl+1)/3)). */
+  readonly isPrestige?: boolean;
 }
 
 export interface RationalValue {
@@ -118,8 +123,16 @@ function standardBabForClass(rate: BabProgressionRate, level: number): number {
   return Math.floor((babQuarterNumerator(rate) * level) / 4);
 }
 
-function standardSaveForClass(rate: SaveProgressionRate, level: number): number {
+function standardSaveForClass(
+  rate: SaveProgressionRate,
+  level: number,
+  isPrestige = false,
+): number {
   if (level <= 0) return 0;
+  if (isPrestige) {
+    // CRB p. 375 Table 11-1 Prestige Class Base Save Bonuses
+    return rate === "good" ? Math.floor((level + 1) / 2) : Math.floor((level + 1) / 3);
+  }
   return rate === "good" ? 2 + Math.floor(level / 2) : Math.floor(level / 3);
 }
 
@@ -162,9 +175,10 @@ export function computeFractionalBaseBonuses(
     refNum6 += saveSixthNumerator(entry.refRate) * lvl;
     willNum6 += saveSixthNumerator(entry.willRate) * lvl;
 
-    stdFort += standardSaveForClass(entry.fortRate, lvl);
-    stdRef += standardSaveForClass(entry.refRate, lvl);
-    stdWill += standardSaveForClass(entry.willRate, lvl);
+    const isPrestige = Boolean(entry.isPrestige);
+    stdFort += standardSaveForClass(entry.fortRate, lvl, isPrestige);
+    stdRef += standardSaveForClass(entry.refRate, lvl, isPrestige);
+    stdWill += standardSaveForClass(entry.willRate, lvl, isPrestige);
 
     if (entry.fortRate === "good") fortGoodClasses += 1;
     if (entry.refRate === "good") refGoodClasses += 1;
@@ -232,6 +246,20 @@ export interface PrestigeEntryPrereqs {
   readonly minAnySpellLevel?: number;
   readonly requiresSpontaneousArcane?: boolean;
   readonly minSneakAttackDice?: number;
+  /** CRB p. 381 Eldritch Knight: proficiency with ALL martial weapons (not a single-weapon feat). */
+  readonly requiresAllMartialWeapons?: boolean;
+  /** CRB p. 376 Arcane Trickster: specific required spell(s) such as Mage Hand. */
+  readonly requiredSpells?: readonly string[];
+  /** CRB p. 374 Arcane Archer: allowed races (Elf or Half-Elf). */
+  readonly allowedRaces?: readonly string[];
+  /** CRB p. 374 Arcane Archer: Weapon Focus with any bow (or EitR Bows weapon group). */
+  readonly requiresWeaponFocusBow?: boolean;
+  /** CRB p. 383 Loremaster: minimum metamagic/item-creation feats (3). */
+  readonly minMetamagicOrItemCreationFeats?: number;
+  /** CRB p. 383 Loremaster: Skill Focus (Knowledge). */
+  readonly requiresSkillFocusKnowledge?: boolean;
+  /** CRB p. 383 Loremaster: ability to cast 7 different divination spells (one >= 3rd level). */
+  readonly minDivinationSpells?: number;
 }
 
 export interface PrestigeClassSpec {
@@ -244,6 +272,8 @@ export interface PrestigeClassSpec {
   readonly refRate: SaveProgressionRate;
   readonly willRate: SaveProgressionRate;
   readonly castingMode: PrestigeCastingMode;
+  /** ISG p. 198 Evangelist: Aligned Class may be a non-casting martial class. */
+  readonly allowNonCastingAlignedClass?: boolean;
   /** Prestige class levels (1..10) that grant `+1 level of existing spellcasting class`. */
   readonly castingAdvancementLevels: readonly number[];
   /** Prestige class levels (1..10) that do NOT advance spellcasting (used by Prestigious Spellcaster). */
@@ -263,6 +293,7 @@ function makePrestige(
   castingMode: PrestigeCastingMode,
   castingAdvancementLevels: readonly number[],
   prereqs: PrestigeEntryPrereqs,
+  extras: { readonly allowNonCastingAlignedClass?: boolean } = {},
 ): PrestigeClassSpec {
   const advSet = new Set(castingAdvancementLevels);
   const deadLevels: number[] = [];
@@ -281,6 +312,7 @@ function makePrestige(
     refRate,
     willRate,
     castingMode,
+    ...(extras.allowNonCastingAlignedClass ? { allowNonCastingAlignedClass: true } : {}),
     castingAdvancementLevels: Object.freeze([...castingAdvancementLevels]),
     deadLevels: Object.freeze(deadLevels),
     prereqs,
@@ -304,7 +336,7 @@ export const PRESTIGE_CLASS_CATALOG: Readonly<Record<string, PrestigeClassSpec>>
     "arcane",
     SKIP_1,
     {
-      requiredFeats: ["martial_weapon_proficiency"],
+      requiresAllMartialWeapons: true,
       minArcaneSpellLevel: 3,
     },
   ),
@@ -323,6 +355,7 @@ export const PRESTIGE_CLASS_CATALOG: Readonly<Record<string, PrestigeClassSpec>>
       skillRanks: { disable_device: 4, escape_artist: 4, knowledge_arcana: 4 },
       minArcaneSpellLevel: 2,
       minSneakAttackDice: 2,
+      requiredSpells: ["mage_hand"],
     },
   ),
   mystic_theurge: makePrestige(
@@ -368,7 +401,7 @@ export const PRESTIGE_CLASS_CATALOG: Readonly<Record<string, PrestigeClassSpec>>
     "none",
     [],
     {
-      skillRanks: { acrobatics: 5, perform_dance: 2, stealth: 5 },
+      skillRanks: { perform_dance: 2, stealth: 5 },
       requiredFeats: ["combat_reflexes", "dodge", "mobility"],
     },
   ),
@@ -416,6 +449,9 @@ export const PRESTIGE_CLASS_CATALOG: Readonly<Record<string, PrestigeClassSpec>>
     {
       skillRanks: { knowledge_any_1: 7, knowledge_any_2: 7 },
       minAnySpellLevel: 3,
+      minMetamagicOrItemCreationFeats: 3,
+      requiresSkillFocusKnowledge: true,
+      minDivinationSpells: 7,
     },
   ),
   arcane_archer: makePrestige(
@@ -430,7 +466,9 @@ export const PRESTIGE_CLASS_CATALOG: Readonly<Record<string, PrestigeClassSpec>>
     SKIP_1_5_9,
     {
       minBab: 6,
-      requiredFeats: ["point_blank_shot", "precise_shot", "weapon_focus_bow"],
+      allowedRaces: ["elf", "half_elf"],
+      requiredFeats: ["point_blank_shot", "precise_shot"],
+      requiresWeaponFocusBow: true,
       minArcaneSpellLevel: 1,
     },
   ),
@@ -445,6 +483,7 @@ export const PRESTIGE_CLASS_CATALOG: Readonly<Record<string, PrestigeClassSpec>>
     "none",
     [],
     {
+      alignmentConstraint: "lawful",
       minBab: 7,
       requiredFeats: ["dodge", "endurance", "toughness"],
     },
@@ -477,7 +516,7 @@ export const PRESTIGE_CLASS_CATALOG: Readonly<Record<string, PrestigeClassSpec>>
     "none",
     [],
     {
-      skillRanks: { linguistics: 5, perform_oratory: 5, profession_scribe: 5 },
+      skillRanks: { linguistics: 3, perform_oratory: 5, profession_scribe: 5 },
     },
   ),
   evangelist: makePrestige(
@@ -493,6 +532,7 @@ export const PRESTIGE_CLASS_CATALOG: Readonly<Record<string, PrestigeClassSpec>>
     {
       requiredFeats: ["deific_obedience"],
     },
+    { allowNonCastingAlignedClass: true },
   ),
   horizon_walker: makePrestige(
     "horizon_walker",
@@ -532,6 +572,8 @@ export interface CastingClassDescriptor {
   readonly baseLevels: number;
   readonly maxSpellLevel: number;
   readonly isSpontaneous?: boolean;
+  /** Paizo 2015 FAQ: Spell-Like Abilities (SLAs) do NOT qualify for prestige entry or casting advancement. */
+  readonly isSpellLikeAbility?: boolean;
 }
 
 export interface PrestigeCandidateSnapshot {
@@ -541,6 +583,67 @@ export interface PrestigeCandidateSnapshot {
   readonly feats: readonly string[];
   readonly sneakAttackDice?: number;
   readonly castingClasses: readonly CastingClassDescriptor[];
+  /** Active ruleset variant (expands EitR 2021 aliases like Dodge->Mobility & universal Weapon Finesse). */
+  readonly rulesetVariant?: RulesetVariant;
+  /** Optional race slug/name (required for race-gated prestige classes like Arcane Archer). */
+  readonly race?: string;
+  /** Optional explicit all-martial proficiency flag (CRB p. 381 Eldritch Knight). */
+  readonly hasAllMartialWeaponProficiency?: boolean;
+  /** Optional class levels map (used to infer all-martial proficiency and Evangelist non-casting Aligned Class). */
+  readonly classLevels?: Readonly<Record<string, number>>;
+  /** Optional known/castable spell names (e.g. ["mage hand"] for Arcane Trickster). */
+  readonly knownSpells?: readonly string[];
+  /** Optional explicit Weapon Focus choices (e.g. ["longbow"] or ["bows"] for Arcane Archer). */
+  readonly weaponFocusChoices?: readonly string[];
+  /** Optional explicit count of metamagic + item-creation feats (Loremaster requires 3). */
+  readonly metamagicOrItemCreationFeatCount?: number;
+  /** Optional explicit count of known/castable divination spells (Loremaster requires 7). */
+  readonly divinationSpellCount?: number;
+  /** Optional Evangelist aligned class slug (may be a non-casting martial class per ISG p. 198). */
+  readonly alignedClassSlug?: string;
+}
+
+const ALL_MARTIAL_PROF_CLASSES: ReadonlySet<string> = new Set([
+  "fighter",
+  "barbarian",
+  "unchained_barbarian",
+  "paladin",
+  "antipaladin",
+  "ranger",
+  "cavalier",
+  "samurai",
+  "gunslinger",
+  "swashbuckler",
+  "slayer",
+  "bloodrager",
+  "magus",
+  "hunter",
+  "skald",
+  "warpriest",
+  "hellknight",
+  "duelist",
+  "stalwart_defender",
+]);
+
+const KNOWN_METAMAGIC_OR_ITEM_CREATION_FEATS: ReadonlySet<string> = new Set([
+  // Metamagic feats
+  "bouncing_spell", "dazing_spell", "disruptive_spell", "echoing_spell", "ectoplasmic_spell",
+  "elemental_spell", "empower_spell", "enlarge_spell", "extend_spell", "fleeting_spell",
+  "heighten_spell", "intensified_spell", "lingering_spell", "logical_spell", "maximize_spell",
+  "merciful_spell", "persistent_spell", "piercing_spell", "quicken_spell", "reach_spell",
+  "rime_spell", "rimed_spell", "selective_spell", "sickening_spell", "silent_spell",
+  "solid_shadows", "still_spell", "tenebrous_spell", "thanatopic_spell", "threnodic_spell",
+  "toppling_spell", "umbral_spell", "widen_spell",
+  // Item Creation feats
+  "brew_potion", "craft_construct", "craft_magic_arms_and_armor", "craft_ooze", "craft_poppet",
+  "craft_rod", "craft_shadow_piercing", "craft_staff", "craft_wand", "craft_wondrous_item",
+  "forge_ring", "inscribe_magical_tattoo", "scribe_scroll",
+]);
+
+function isSpontaneousArcaneCaster(desc: CastingClassDescriptor): boolean {
+  if (desc.tradition !== "arcane" || desc.isSpellLikeAbility) return false;
+  const slug = toSnakeToken(desc.classSlug);
+  return Boolean(desc.isSpontaneous) || slug === "arcanist";
 }
 
 export interface PrestigeAdvancementBinding {
@@ -674,14 +777,130 @@ export function evaluatePrestigeClassProgression(
     entryIssues.push(`alignment_fails:${cand.alignment}:${prereqs.alignmentConstraint}`);
   }
 
-  const featSet = new Set<string>();
+  const rawFeatSet = new Set<string>();
   for (const f of cand.feats) {
-    const t = toSnakeToken(f);
-    if (t) featSet.add(t);
+    const t = toSnakeToken(f.replace(/^feat:/i, ""));
+    if (t) rawFeatSet.add(t);
   }
+
+  // Effective feat set for entry prerequisites: expand EitR 2021 aliases when eitr_2021 is active
+  const featSet = new Set<string>(rawFeatSet);
+  const effectiveVariant: RulesetVariant = cand.rulesetVariant ?? "paizo_1pp";
+  if (effectiveVariant === "eitr_2021") {
+    for (const fTok of [...rawFeatSet]) {
+      const aliases = EITR_FEAT_ALIASES[`feat:${fTok}`];
+      if (aliases) {
+        for (const a of aliases) {
+          featSet.add(a.replace(/^feat:/, ""));
+        }
+      }
+    }
+  }
+
+  const candBab = toFiniteInt(cand.bab, 0);
   for (const reqFeat of prereqs.requiredFeats ?? []) {
-    if (!featSet.has(reqFeat)) {
-      entryIssues.push(`missing_feat:${reqFeat}`);
+    if (featSet.has(reqFeat)) continue;
+    if (
+      effectiveVariant === "eitr_2021" &&
+      isEitrUniversalPrereqSatisfied(candBab, `feat:${reqFeat}`)
+    ) {
+      continue;
+    }
+    entryIssues.push(`missing_feat:${reqFeat}`);
+  }
+
+  // CRB p. 381 Eldritch Knight: proficiency with ALL martial weapons (not a single-weapon MWP feat!)
+  if (prereqs.requiresAllMartialWeapons) {
+    let hasAllMartial = false;
+    if (cand.hasAllMartialWeaponProficiency === true) {
+      hasAllMartial = true;
+    } else if (cand.hasAllMartialWeaponProficiency === false) {
+      hasAllMartial = false;
+    } else {
+      const hasMartialClass = Object.entries(cand.classLevels ?? {}).some(
+        ([cls, lvl]) => lvl > 0 && ALL_MARTIAL_PROF_CLASSES.has(toSnakeToken(cls) ?? ""),
+      );
+      if (hasMartialClass) {
+        hasAllMartial = true;
+      } else if (!cand.classLevels && rawFeatSet.has("martial_weapon_proficiency")) {
+        // Legacy backward-compatible token when classLevels and hasAllMartialWeaponProficiency are omitted
+        hasAllMartial = true;
+      }
+    }
+    if (!hasAllMartial) {
+      entryIssues.push("missing_all_martial_weapon_proficiency");
+    }
+  }
+
+  // CRB p. 374 Arcane Archer: Elf or Half-Elf race + Weapon Focus (any bow / EitR Bows group)
+  if (prereqs.allowedRaces && prereqs.allowedRaces.length > 0) {
+    const raceTok = toSnakeToken(cand.race);
+    if (!raceTok || !prereqs.allowedRaces.includes(raceTok)) {
+      entryIssues.push(`race_fails:${cand.race ?? "unspecified"}:${prereqs.allowedRaces.join("|")}`);
+    }
+  }
+  if (prereqs.requiresWeaponFocusBow) {
+    const hasWfBowFeat = [...rawFeatSet].some(
+      (f) =>
+        f === "weapon_focus_bow" ||
+        f === "weapon_focus_bows" ||
+        f === "weapon_focus_longbow" ||
+        f === "weapon_focus_shortbow" ||
+        f === "weapon_focus_composite_longbow" ||
+        f === "weapon_focus_composite_shortbow",
+    );
+    const hasWfBowChoice =
+      rawFeatSet.has("weapon_focus") &&
+      (cand.weaponFocusChoices ?? []).some((ch) => {
+        const tok = toSnakeToken(ch) ?? "";
+        return tok === "bow" || tok === "bows" || tok.includes("longbow") || tok.includes("shortbow");
+      });
+    if (!hasWfBowFeat && !hasWfBowChoice) {
+      entryIssues.push("missing_feat:weapon_focus_bow");
+    }
+  }
+
+  // CRB p. 376 Arcane Trickster: required named spells (e.g. Mage Hand)
+  if (prereqs.requiredSpells && prereqs.requiredSpells.length > 0) {
+    const knownSet = new Set<string>();
+    for (const sp of cand.knownSpells ?? []) {
+      const tok = toSnakeToken(sp);
+      if (tok) knownSet.add(tok);
+    }
+    for (const reqSp of prereqs.requiredSpells) {
+      if (!knownSet.has(reqSp)) {
+        entryIssues.push(`missing_spell:${reqSp}`);
+      }
+    }
+  }
+
+  // CRB p. 383 Loremaster: 3 metamagic/item-creation feats, Skill Focus (Knowledge), 7 divination spells
+  if (prereqs.minMetamagicOrItemCreationFeats !== undefined) {
+    const inferredCount = [...rawFeatSet].filter((f) =>
+      KNOWN_METAMAGIC_OR_ITEM_CREATION_FEATS.has(f),
+    ).length;
+    const actualCount =
+      cand.metamagicOrItemCreationFeatCount !== undefined
+        ? Math.max(inferredCount, toFiniteInt(cand.metamagicOrItemCreationFeatCount, 0))
+        : inferredCount;
+    if (actualCount < prereqs.minMetamagicOrItemCreationFeats) {
+      entryIssues.push(
+        `metamagic_or_item_creation_feats_below_min:${actualCount}<${prereqs.minMetamagicOrItemCreationFeats}`,
+      );
+    }
+  }
+  if (prereqs.requiresSkillFocusKnowledge) {
+    const hasSfKnow = [...rawFeatSet].some(
+      (f) => f === "skill_focus" || f.startsWith("skill_focus_knowledge"),
+    );
+    if (!hasSfKnow) {
+      entryIssues.push("missing_feat:skill_focus_knowledge");
+    }
+  }
+  if (prereqs.minDivinationSpells !== undefined) {
+    const divCount = toFiniteInt(cand.divinationSpellCount ?? 0, 0);
+    if (divCount < prereqs.minDivinationSpells) {
+      entryIssues.push(`divination_spells_below_min:${divCount}<${prereqs.minDivinationSpells}`);
     }
   }
 
@@ -703,18 +922,21 @@ export function evaluatePrestigeClassProgression(
     }
   }
 
-  const maxArcane = cand.castingClasses
+  // Paizo 2015 FAQ: Exclude Spell-Like Abilities (SLAs) from all spellcasting prerequisites!
+  const trueCastingClasses = cand.castingClasses.filter((c) => !c.isSpellLikeAbility);
+
+  const maxArcane = trueCastingClasses
     .filter((c) => c.tradition === "arcane")
     .reduce((m, c) => Math.max(m, toFiniteInt(c.maxSpellLevel, 0)), 0);
-  const maxDivine = cand.castingClasses
+  const maxDivine = trueCastingClasses
     .filter((c) => c.tradition === "divine")
     .reduce((m, c) => Math.max(m, toFiniteInt(c.maxSpellLevel, 0)), 0);
-  const maxAny = cand.castingClasses.reduce(
+  const maxAny = trueCastingClasses.reduce(
     (m, c) => Math.max(m, toFiniteInt(c.maxSpellLevel, 0)),
     0,
   );
-  const hasSpontArcane = cand.castingClasses.some(
-    (c) => c.tradition === "arcane" && Boolean(c.isSpontaneous) && toFiniteInt(c.maxSpellLevel, 0) >= 1,
+  const hasSpontArcane = trueCastingClasses.some(
+    (c) => isSpontaneousArcaneCaster(c) && toFiniteInt(c.maxSpellLevel, 0) >= 1,
   );
 
   if (prereqs.minArcaneSpellLevel !== undefined && maxArcane < prereqs.minArcaneSpellLevel) {
@@ -745,6 +967,17 @@ export function evaluatePrestigeClassProgression(
     if (slug) castingBySlug.set(slug, c);
   }
 
+  const ownedClassSlugs = new Set<string>();
+  for (const [rawCls, lvl] of Object.entries(cand.classLevels ?? {})) {
+    if (!(lvl > 0)) continue;
+    const s = toSnakeToken(rawCls);
+    if (s) ownedClassSlugs.add(s);
+  }
+  if (cand.alignedClassSlug) {
+    const s = toSnakeToken(cand.alignedClassSlug);
+    if (s) ownedClassSlugs.add(s);
+  }
+
   const normalizedTargets: string[] = [];
   for (const rawTarget of input.advancement.boundTargetClasses) {
     const slug = toSnakeToken(rawTarget);
@@ -759,6 +992,8 @@ export function evaluatePrestigeClassProgression(
   if (uniqueTargets.size !== normalizedTargets.length) {
     bindingIssues.push("duplicate_bound_target_class");
   }
+
+  let advancingNonCastingAlignedClass = false;
 
   if (spec.castingMode === "none") {
     if (normalizedTargets.length > 0) {
@@ -778,6 +1013,14 @@ export function evaluatePrestigeClassProgression(
           bindingIssues.push(`bound_target_not_owned_casting_class:${slug}`);
           continue;
         }
+        if (desc.isSpellLikeAbility) {
+          bindingIssues.push(`bound_target_sla_cannot_advance:${slug}`);
+          continue;
+        }
+        if (toFiniteInt(desc.maxSpellLevel, 0) < 1) {
+          bindingIssues.push(`bound_target_cannot_cast_spells:${slug}`);
+          continue;
+        }
         if (desc.tradition === "arcane") arcCount += 1;
         else if (desc.tradition === "divine") divCount += 1;
         else bindingIssues.push(`dual_prestige_rejects_tradition:${slug}:${desc.tradition}`);
@@ -787,7 +1030,16 @@ export function evaluatePrestigeClassProgression(
       }
     }
   } else {
-    if (normalizedTargets.length !== 1) {
+    // Evangelist (ISG p. 198): Aligned Class may be a non-casting martial class
+    if (
+      spec.allowNonCastingAlignedClass &&
+      ((normalizedTargets.length === 0 && trueCastingClasses.length === 0) ||
+        (normalizedTargets.length === 1 &&
+          !castingBySlug.has(normalizedTargets[0]!) &&
+          (ownedClassSlugs.size === 0 || ownedClassSlugs.has(normalizedTargets[0]!))))
+    ) {
+      advancingNonCastingAlignedClass = true;
+    } else if (normalizedTargets.length !== 1) {
       bindingIssues.push(
         `single_target_prestige_requires_exactly_1_class:got_${normalizedTargets.length}`,
       );
@@ -796,8 +1048,14 @@ export function evaluatePrestigeClassProgression(
       const desc = castingBySlug.get(target);
       if (!desc) {
         bindingIssues.push(`bound_target_not_owned_casting_class:${target}`);
+      } else if (desc.isSpellLikeAbility) {
+        bindingIssues.push(`bound_target_sla_cannot_advance:${target}`);
+      } else if (toFiniteInt(desc.maxSpellLevel, 0) < 1) {
+        bindingIssues.push(`bound_target_cannot_cast_spells:${target}`);
       } else if (spec.castingMode === "arcane" && desc.tradition !== "arcane") {
         bindingIssues.push(`prestige_requires_arcane_target:${target}:${desc.tradition}`);
+      } else if (spec.prereqs.requiresSpontaneousArcane && !isSpontaneousArcaneCaster(desc)) {
+        bindingIssues.push(`prestige_requires_spontaneous_arcane_target:${target}`);
       } else if (spec.castingMode === "divine" && desc.tradition !== "divine") {
         bindingIssues.push(`prestige_requires_divine_target:${target}:${desc.tradition}`);
       }
@@ -810,7 +1068,7 @@ export function evaluatePrestigeClassProgression(
   let baseAdvancementLevels = 0;
   const deadLevelsTaken: number[] = [];
 
-  if (spec.castingMode !== "none") {
+  if (spec.castingMode !== "none" && !advancingNonCastingAlignedClass) {
     for (let lvl = 1; lvl <= clampedLvl; lvl++) {
       if (advLevelsSet.has(lvl)) {
         baseAdvancementLevels += 1;
@@ -830,8 +1088,12 @@ export function evaluatePrestigeClassProgression(
   if (psCount < 0) {
     bindingIssues.push(`negative_prestigious_spellcaster_count:${psCount}`);
   } else if (psCount > 0) {
-    if (spec.castingMode === "none") {
+    if (spec.castingMode === "none" || advancingNonCastingAlignedClass) {
       bindingIssues.push(`prestigious_spellcaster_invalid_for_non_caster:${prestigeId}`);
+    } else if (!rawFeatSet.has("favored_prestige_class")) {
+      bindingIssues.push("prestigious_spellcaster_requires_feat:favored_prestige_class");
+    } else if (!rawFeatSet.has("prestigious_spellcaster")) {
+      bindingIssues.push("prestigious_spellcaster_requires_feat:prestigious_spellcaster");
     } else if (!favoredId || favoredId !== prestigeId) {
       bindingIssues.push(
         `prestigious_spellcaster_requires_matching_favored_prestige_class:${input.favoredPrestigeClass ?? "none"}!=${prestigeId}`,
@@ -847,7 +1109,7 @@ export function evaluatePrestigeClassProgression(
 
   const totalAdvancementLevels = baseAdvancementLevels + deadLevelsRecovered;
   const advancementsByTargetClass: Record<string, number> = {};
-  if (spec.castingMode !== "none" && bindingIssues.length === 0) {
+  if (spec.castingMode !== "none" && !advancingNonCastingAlignedClass && bindingIssues.length === 0) {
     for (const slug of normalizedTargets) {
       advancementsByTargetClass[slug] = totalAdvancementLevels;
     }

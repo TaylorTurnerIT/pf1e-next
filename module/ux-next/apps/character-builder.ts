@@ -4065,6 +4065,7 @@ function computeDerivedMechanics(
     archetypes: archInfo.allActiveArchetypes.map((a) => a.rule),
     archetypeIds: archInfo.allActiveArchetypes.map((a) => a.archetypeId),
     maxSpellLevelByTradition,
+    ...(state.raceId ? { race: state.raceId } : {}),
   };
 
   const resolvedFeatures = resolveClassFeaturesWithArchetypes(
@@ -4206,6 +4207,25 @@ function formatMissingClausePlainEnglish(
 
       return `Requires ${featureLabel} class feature`;
     }
+    case "not-class-feature": {
+      const norm = normalizeFeatureTag(clause.featureTag);
+      const shortName = norm.includes(":") ? norm.split(":").pop()! : norm;
+      return `Forbids ${humanizeSlug(shortName)} class feature`;
+    }
+    case "caster-level":
+      return `Requires Caster level ${clause.min}`;
+    case "spell-access":
+      return `Requires ability to cast ${clause.spellName}`;
+    case "race":
+      return `Requires race: ${clause.races.map(humanizeSlug).join(" or ")}`;
+    case "base-save": {
+      const label = clause.save === "fort" ? "Fortitude" : clause.save === "ref" ? "Reflex" : "Will";
+      return `Requires Base ${label} save +${clause.min}`;
+    }
+    case "feature-dice":
+      return `Requires ${humanizeSlug(clause.feature)} ${clause.minDice}d6`;
+    case "feat-type-count":
+      return `Requires ${clause.minCount} ${clause.featType} ${clause.minCount === 1 ? "feat" : "feats"}`;
     case "proficiency":
       return `Requires ${humanizeSlug(clause.proficiency)} proficiency`;
     case "alignment": {
@@ -6589,6 +6609,9 @@ export function prepareCharacterBuilderContext(
     feats: [...candidateFeatTokens],
     sneakAttackDice: derived.baseSneakAttackDice,
     castingClasses: derived.baseCastingClasses,
+    rulesetVariant: state.rulesetVariant,
+    ...(state.raceId ? { race: state.raceId } : {}),
+    classLevels: state.classLevels,
   };
 
   const prestigeResultsById: Record<string, PrestigeProgressionResult> = {};

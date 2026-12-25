@@ -369,6 +369,7 @@ export interface GrantItemRule extends PF1RuleElementBase {
 export interface ArchetypeReplaceRule extends PF1RuleElementBase {
   key: "ArchetypeReplace";
   baseClassTag: string;
+  unchainedMonkCompatible?: boolean;
   replaces: Array<{
     featureTag: string;
     atLevels?: number[];
@@ -383,6 +384,14 @@ export interface ArchetypeReplaceRule extends PF1RuleElementBase {
     uuid: string;
     featureTag: string;
     level: number;
+  }>;
+  optionalSwaps?: Array<{
+    featureTag: string;
+    atLevels?: number[];
+    replacementFeatureTag: string;
+    uuid?: string;
+    level?: number;
+    chosen?: boolean;
   }>;
   overrides?: {
     hd?: number;

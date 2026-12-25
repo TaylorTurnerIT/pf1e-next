@@ -32,7 +32,7 @@ describe("Corpus-Wide Mount, No-Op, Reversibility & AMF Metamorphic Sweep", () =
     });
 
     expect(report.totalPacksLoaded).toBe(15);
-    expect(report.counts.mountedEntries).toBe(13119);
+    expect(report.counts.mountedEntries).toBe(14053);
     expect(report.counts.manifestTotalValidatedRuleElements).toBe(20079);
     expect(report.counts.loadedRuleElements).toBe(report.counts.manifestTotalValidatedRuleElements);
     expect(report.counts.nestedRulesAudited).toBe(2750);

@@ -17,6 +17,7 @@
 
 import {
   EITR_REMOVED_FEAT_IDS,
+  checkFeatPrerequisites,
   computeAutoGrantedProficienciesAndFeats,
   hasCanonicalProficiency,
   isEitrUniversalPrereqSatisfied,
@@ -606,6 +607,25 @@ function evaluateClauseFast(clause: PrerequisiteClause, ctx: PreparedPrereqConte
       const colonIdx = norm.lastIndexOf(":");
       return colonIdx >= 0 && ctx.activeFeatures.has(norm.slice(colonIdx + 1));
     }
+    case "not-class-feature": {
+      const raw = clause.featureTag;
+      if (ctx.activeFeatures.has(raw)) return false;
+      const norm = normalizeFeatureTag(raw);
+      if (ctx.activeFeatures.has(norm)) return false;
+      const colonIdx = norm.lastIndexOf(":");
+      return !(colonIdx >= 0 && ctx.activeFeatures.has(norm.slice(colonIdx + 1)));
+    }
+    case "caster-level":
+      return ctx.casterLevel >= clause.min;
+    case "spell-access":
+    case "race":
+    case "base-save":
+    case "feature-dice":
+    case "feat-type-count":
+      return checkFeatPrerequisites(
+        { id: "feat:_spotlight_clause", name: "_spotlight_clause", prerequisites: [clause] },
+        ctx.actorState,
+      ).legal;
     case "proficiency":
       return hasCanonicalProficiency(clause.proficiency, ctx.actorState, ctx.proficiencies, ctx.ownedFeats);
     case "alignment":
@@ -702,6 +722,20 @@ function formatClauseReason(
     }
     case "class-feature":
       return formatSlugLabel(clause.featureTag);
+    case "not-class-feature":
+      return `No ${formatSlugLabel(clause.featureTag)}`;
+    case "caster-level":
+      return `CL ${clause.min}`;
+    case "spell-access":
+      return `Cast ${clause.spellName}`;
+    case "race":
+      return clause.races.map(formatSlugLabel).join(" / ");
+    case "base-save":
+      return `Base ${clause.save.toUpperCase()} +${clause.min}`;
+    case "feature-dice":
+      return `${formatSlugLabel(clause.feature)} ${clause.minDice}d6`;
+    case "feat-type-count":
+      return `${clause.minCount} ${clause.featType} feat(s)`;
     case "proficiency":
       return PROFICIENCY_LABELS[clause.proficiency] ?? formatSlugLabel(clause.proficiency);
     case "alignment":

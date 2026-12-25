@@ -1009,9 +1009,9 @@ describe("Phase 2-2: EitR 2021 Ruleset Engine (14/14 Parity & Strict 1PP Isolati
 
   it("EitR Check 13: Strict paizo_1pp isolation (ZERO EitR rules fire under paizo_1pp; EitR-exclusive feats blocked in 1PP; 19 removed 1PP feats blocked in EitR)", () => {
     expect(EITR_REMOVED_FEAT_IDS).toHaveLength(19);
-    expect(EITR_EXCLUSIVE_FEAT_IDS).toHaveLength(10);
+    expect(EITR_EXCLUSIVE_FEAT_IDS).toHaveLength(11);
 
-    // 1PP rejects all 10 EitR-exclusive feats (EitR_Trap_01!)
+    // 1PP rejects all 11 EitR-exclusive feats (including Agile Combatant, EitR_Trap_01!)
     for (const eitrOnlyId of EITR_EXCLUSIVE_FEAT_IDS) {
       const res = checkEitrFeatLegality(eitrOnlyId, basePrereqState({ rulesetVariant: "paizo_1pp" }));
       expect(res.legal, `1PP must reject EitR-only feat ${eitrOnlyId}`).toBe(false);

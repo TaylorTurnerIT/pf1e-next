@@ -733,6 +733,7 @@ export function toFeatDefinition(node: CompiledFeatPrereqNode): FeatDefinition {
   return {
     id: node.featId,
     name: node.name,
+    types: node.types,
     prerequisites: node.prerequisites,
     ...(node.eitrPrerequisites !== undefined
       ? { eitrPrerequisites: node.eitrPrerequisites }
@@ -745,6 +746,9 @@ export function toFeatDefinition(node: CompiledFeatPrereqNode): FeatDefinition {
       : {}),
     ...(node.requiresDistinctChoice !== undefined
       ? { requiresDistinctChoice: node.requiresDistinctChoice }
+      : {}),
+    ...(node.casterLevelMin !== undefined
+      ? { casterLevelMin: node.casterLevelMin }
       : {}),
   };
 }

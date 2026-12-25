@@ -85,11 +85,15 @@ export const EITR_FEAT_ALIASES: Readonly<Record<string, readonly string[]>> = Ob
     "feat:improved_disarm",
     "feat:improved_trip",
     "feat:improved_feint",
+    "feat:improved_dirty_trick",
+    "feat:improved_reposition",
+    "feat:improved_steal",
     "feat:combat_expertise",
   ],
   "feat:powerful_maneuvers": [
     "feat:powerful_maneuvers",
     "feat:improved_bull_rush",
+    "feat:improved_drag",
     "feat:improved_overrun",
     "feat:improved_sunder",
     "feat:power_attack",
@@ -402,6 +406,10 @@ function hasSpecificWeaponProficiency(
 ): boolean {
   const slug = normalizeWeaponSlug(rawSlug);
   if (!slug || slug === "selected") return false;
+  // CRB p. 142: All characters are proficient with unarmed strikes.
+  if (slug === "unarmed_strike" || slug === "unarmed") {
+    return true;
+  }
   if (profs.has(`weapon:${slug}` as ProficiencyRequirementCode) || profs.has("weapon:all" as ProficiencyRequirementCode)) {
     return true;
   }
@@ -674,6 +682,7 @@ const SIMPLE_WEAPON_CLASSES: ReadonlySet<string> = new Set([
   ...MARTIAL_ALL_CLASSES,
   "alchemist",
   "arcanist",
+  "assassin",
   "bard",
   "brawler",
   "cleric",
@@ -682,14 +691,17 @@ const SIMPLE_WEAPON_CLASSES: ReadonlySet<string> = new Set([
   "kineticist",
   "medium",
   "mesmerist",
+  "ninja",
   "occultist",
   "oracle",
   "psychic",
+  "rogue",
   "shaman",
   "shifter",
   "sorcerer",
   "spiritualist",
   "summoner",
+  "unchained_rogue",
   "unchained_summoner",
   "vigilante",
   "witch",
@@ -701,6 +713,19 @@ const UNCHAINED_CLASS_EQUIVALENCES: Readonly<Record<string, string>> = Object.fr
   unchained_monk: "monk",
   unchained_rogue: "rogue",
   unchained_summoner: "summoner",
+});
+
+const BASE_TO_UNCHAINED_CLASS: Readonly<Record<string, string>> = Object.freeze({
+  barbarian: "unchained_barbarian",
+  monk: "unchained_monk",
+  rogue: "unchained_rogue",
+  summoner: "unchained_summoner",
+});
+
+/** Additional alternate-class equivalences for feat prerequisites (UC p. 13: Ninja -> Rogue). */
+const PREREQ_CLASS_EQUIVALENCES: Readonly<Record<string, string>> = Object.freeze({
+  ...UNCHAINED_CLASS_EQUIVALENCES,
+  ninja: "rogue",
 });
 
 /**
@@ -798,65 +823,186 @@ export function isVitalStrikeLegal(
  * Parses PF1e alignment prerequisite strings into the exact set of legal alignments.
  * Mirrors pf1_sys/z3_legality_prover.py `parse_alignment_req`.
  */
+const ALIGN_ATOMIC_TOKENS: readonly (readonly [string, readonly PF1Alignment[]])[] = Object.freeze([
+  ["lawful good", ["LG"]],
+  ["neutral good", ["NG"]],
+  ["chaotic good", ["CG"]],
+  ["lawful neutral", ["LN"]],
+  ["true neutral", ["N"]],
+  ["chaotic neutral", ["CN"]],
+  ["lawful evil", ["LE"]],
+  ["neutral evil", ["NE"]],
+  ["chaotic evil", ["CE"]],
+  ["any non-neutral", ["LG", "CG", "LE", "CE"]],
+  ["any nonneutral", ["LG", "CG", "LE", "CE"]],
+  ["non-neutral", ["LG", "CG", "LE", "CE"]],
+  ["nonneutral", ["LG", "CG", "LE", "CE"]],
+  ["any non-lawful", ["NG", "CG", "N", "CN", "NE", "CE"]],
+  ["any nonlawful", ["NG", "CG", "N", "CN", "NE", "CE"]],
+  ["non-lawful", ["NG", "CG", "N", "CN", "NE", "CE"]],
+  ["nonlawful", ["NG", "CG", "N", "CN", "NE", "CE"]],
+  ["any non-chaotic", ["LG", "NG", "LN", "N", "LE", "NE"]],
+  ["any nonchaotic", ["LG", "NG", "LN", "N", "LE", "NE"]],
+  ["non-chaotic", ["LG", "NG", "LN", "N", "LE", "NE"]],
+  ["nonchaotic", ["LG", "NG", "LN", "N", "LE", "NE"]],
+  ["any non-good", ["LN", "N", "CN", "LE", "NE", "CE"]],
+  ["any nongood", ["LN", "N", "CN", "LE", "NE", "CE"]],
+  ["non-good", ["LN", "N", "CN", "LE", "NE", "CE"]],
+  ["nongood", ["LN", "N", "CN", "LE", "NE", "CE"]],
+  ["any non-evil", ["LG", "NG", "CG", "LN", "N", "CN"]],
+  ["any nonevil", ["LG", "NG", "CG", "LN", "N", "CN"]],
+  ["non-evil", ["LG", "NG", "CG", "LN", "N", "CN"]],
+  ["nonevil", ["LG", "NG", "CG", "LN", "N", "CN"]],
+  ["any lawful", ["LG", "LN", "LE"]],
+  ["any chaotic", ["CG", "CN", "CE"]],
+  ["any good", ["LG", "NG", "CG"]],
+  ["any evil", ["LE", "NE", "CE"]],
+  ["any_evil", ["LE", "NE", "CE"]],
+  ["any neutral", ["NG", "LN", "N", "CN", "NE"]],
+  ["lawful", ["LG", "LN", "LE"]],
+  ["chaotic", ["CG", "CN", "CE"]],
+  ["good", ["LG", "NG", "CG"]],
+  ["evil", ["LE", "NE", "CE"]],
+  ["neutral", ["NG", "LN", "N", "CN", "NE"]],
+  ["lg", ["LG"]],
+  ["ng", ["NG"]],
+  ["cg", ["CG"]],
+  ["ln", ["LN"]],
+  ["tn", ["N"]],
+  ["cn", ["CN"]],
+  ["le", ["LE"]],
+  ["ne", ["NE"]],
+  ["ce", ["CE"]],
+  ["n", ["N"]],
+]);
+
+function escapeRegExp(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function parseSingleAlignmentTerm(term: string, inOrList: boolean): Set<PF1Alignment> | null {
+  const cleaned = term
+    .trim()
+    .toLowerCase()
+    .replace(/\b(?:alignment|only|must|be|have|an|a|the)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .replace(/^[.,;:\s]+|[.,;:\s]+$/g, "");
+  if (!cleaned) return null;
+  if (cleaned === "any" || cleaned === "none" || cleaned === "no restriction") {
+    return new Set(PF1_ALIGNMENTS);
+  }
+  if (inOrList && cleaned === "neutral") {
+    return new Set<PF1Alignment>(["N"]);
+  }
+
+  const matchedSets: Set<PF1Alignment>[] = [];
+  let masked = cleaned;
+  for (const [tok, aset] of ALIGN_ATOMIC_TOKENS) {
+    const pat = new RegExp(`(?<![a-z0-9_])${escapeRegExp(tok)}(?![a-z0-9_])`, "g");
+    if (pat.test(masked)) {
+      matchedSets.push(new Set(aset));
+      masked = masked.replace(pat, " ");
+    }
+  }
+  if (matchedSets.length === 0) return null;
+  const leftover = masked.replace(/[^a-z0-9]+/g, "").trim();
+  if (leftover.length > 0) return null;
+
+  const acc = new Set<PF1Alignment>(PF1_ALIGNMENTS);
+  for (const ms of matchedSets) {
+    for (const a of [...acc]) {
+      if (!ms.has(a)) acc.delete(a);
+    }
+  }
+  return acc;
+}
+
 export function parseAlignmentRequirement(raw: string | undefined | null): Set<PF1Alignment> {
-  if (!raw) {
+  if (raw === undefined || raw === null) {
     return new Set(PF1_ALIGNMENTS);
   }
-  const t = raw.trim().toLowerCase();
-  if (!t || t === "none" || t === "any" || t === "no restriction" || t === "any alignment") {
+  const trimmed = raw.trim().toLowerCase();
+  if (
+    !trimmed ||
+    trimmed === "none" ||
+    trimmed === "any" ||
+    trimmed === "no restriction" ||
+    trimmed === "any alignment" ||
+    trimmed.startsWith("any (")
+  ) {
     return new Set(PF1_ALIGNMENTS);
   }
-  const exactMap: Readonly<Record<string, PF1Alignment>> = {
-    lg: "LG",
-    "lawful good": "LG",
-    ng: "NG",
-    "neutral good": "NG",
-    cg: "CG",
-    "chaotic good": "CG",
-    ln: "LN",
-    "lawful neutral": "LN",
-    n: "N",
-    "true neutral": "N",
-    cn: "CN",
-    "chaotic neutral": "CN",
-    le: "LE",
-    "lawful evil": "LE",
-    ne: "NE",
-    "neutral evil": "NE",
-    ce: "CE",
-    "chaotic evil": "CE",
-  };
-  const exact = exactMap[t];
-  if (exact) {
-    return new Set([exact]);
+
+  const stripped = trimmed
+    .replace(/\balignment\b.*$/, "")
+    .replace(/\s+/g, " ")
+    .replace(/^[.,;:\s]+|[.,;:\s]+$/g, "");
+  if (
+    !stripped ||
+    stripped === "none" ||
+    stripped === "any" ||
+    stripped === "no restriction" ||
+    stripped.startsWith("any (")
+  ) {
+    return new Set(PF1_ALIGNMENTS);
   }
-  if (t.includes("lawful good") && t.includes("only")) return new Set(["LG"]);
-  if (t.includes("chaotic evil") && t.includes("only")) return new Set(["CE"]);
-  if (t.includes("non-neutral") || t.includes("nonneutral")) {
-    return new Set(["LG", "CG", "LE", "CE"]);
+
+  const hasOr = /\bor\b/.test(stripped);
+  let orBranches: string[];
+  if (hasOr) {
+    const rawOrParts = stripped
+      .split(/(?:,\s*|\s+)or\s+/)
+      .map((p) => p.replace(/^[\s,;]+|[\s,;]+$/g, ""))
+      .filter((p) => p.length > 0);
+    orBranches = [];
+    for (const part of rawOrParts) {
+      if (part.includes(",") && !/\bnon-?/.test(part)) {
+        for (const sub of part.split(",")) {
+          const s = sub.trim();
+          if (s.length > 0) orBranches.push(s);
+        }
+      } else {
+        orBranches.push(part);
+      }
+    }
+  } else {
+    orBranches = [stripped];
   }
-  if (t.includes("non-lawful") || t.includes("nonlawful")) {
-    return new Set(["NG", "CG", "N", "CN", "NE", "CE"]);
+
+  const unionAllowed = new Set<PF1Alignment>();
+  let anyParsed = false;
+
+  for (const branch of orBranches) {
+    const conjParts = branch
+      .split(/\s*,\s*|\s+and\s+/)
+      .map((p) => p.trim())
+      .filter((p) => p.length > 0);
+    if (conjParts.length === 0) continue;
+
+    let branchSet: Set<PF1Alignment> | null = null;
+    let branchOk = true;
+    for (const cp of conjParts) {
+      const parsed = parseSingleAlignmentTerm(cp, hasOr && orBranches.length > 1);
+      if (parsed === null) {
+        branchOk = false;
+        break;
+      }
+      if (branchSet === null) {
+        branchSet = parsed;
+      } else {
+        for (const a of [...branchSet]) {
+          if (!parsed.has(a)) branchSet.delete(a);
+        }
+      }
+    }
+    if (branchOk && branchSet !== null) {
+      anyParsed = true;
+      for (const a of branchSet) unionAllowed.add(a);
+    }
   }
-  if (t.includes("non-good") || t.includes("nongood")) {
-    return new Set(["LN", "N", "CN", "LE", "NE", "CE"]);
-  }
-  if (t.includes("non-evil") || t.includes("nonevil")) {
-    return new Set(["LG", "NG", "CG", "LN", "N", "CN"]);
-  }
-  if (t.includes("non-chaotic") || t.includes("nonchaotic")) {
-    return new Set(["LG", "NG", "LN", "N", "LE", "NE"]);
-  }
-  if (t === "lawful" || t.includes("any lawful")) return new Set(["LG", "LN", "LE"]);
-  if (t === "chaotic" || t.includes("any chaotic")) return new Set(["CG", "CN", "CE"]);
-  if (t === "good" || t.includes("any good")) return new Set(["LG", "NG", "CG"]);
-  if (t === "evil" || t.includes("any evil") || t.includes("any_evil")) {
-    return new Set(["LE", "NE", "CE"]);
-  }
-  if (t === "neutral" || t.includes("any neutral")) {
-    return new Set(["NG", "LN", "N", "CN", "NE"]);
-  }
-  return new Set(PF1_ALIGNMENTS);
+
+  // Fail closed on unparsed alignment clauses
+  return anyParsed ? unionAllowed : new Set<PF1Alignment>();
 }
 
 export interface BaseClassFeatureUnlock {
@@ -973,13 +1119,17 @@ export const BASE_CLASS_FEATURE_UNLOCKS: Readonly<Record<string, readonly BaseCl
       u("unchained_monk", "fast_movement", 3),
       u("unchained_monk", "ki_pool", 3),
       u("unchained_monk", "ki_strike", 3),
+      u("unchained_monk", "slow_fall", 4),
       u("unchained_monk", "still_mind", 4),
       u("unchained_monk", "purity_of_body", 5),
       u("unchained_monk", "style_strike", 5),
+      u("unchained_monk", "abundant_step", 8),
       u("unchained_monk", "improved_evasion", 9),
+      u("unchained_monk", "quivering_palm", 16),
     ]),
     paladin: Object.freeze([
       u("paladin", "aura_of_good", 1),
+      u("paladin", "aura", 1),
       u("paladin", "detect_evil", 1),
       u("paladin", "smite_evil", 1),
       u("paladin", "divine_grace", 2),
@@ -988,9 +1138,25 @@ export const BASE_CLASS_FEATURE_UNLOCKS: Readonly<Record<string, readonly BaseCl
       u("paladin", "divine_health", 3),
       u("paladin", "mercy", 3),
       u("paladin", "channel_energy", 4),
+      u("paladin", "channel_positive_energy", 4),
       u("paladin", "divine_bond", 5),
       u("paladin", "aura_of_resolve", 8),
       u("paladin", "aura_of_justice", 11),
+    ]),
+    antipaladin: Object.freeze([
+      u("antipaladin", "aura_of_evil", 1),
+      u("antipaladin", "aura", 1),
+      u("antipaladin", "detect_good", 1),
+      u("antipaladin", "smite_good", 1),
+      u("antipaladin", "touch_of_corruption", 2),
+      u("antipaladin", "unholy_resilience", 2),
+      u("antipaladin", "aura_of_cowardice", 3),
+      u("antipaladin", "cruelty", 3),
+      u("antipaladin", "plague_bringer", 3),
+      u("antipaladin", "poison_use", 3),
+      u("antipaladin", "channel_energy", 4),
+      u("antipaladin", "channel_negative_energy", 4),
+      u("antipaladin", "fiendish_boon", 5),
     ]),
     ranger: Object.freeze([
       u("ranger", "favored_enemy", 1),
@@ -1060,8 +1226,41 @@ export const BASE_CLASS_FEATURE_UNLOCKS: Readonly<Record<string, readonly BaseCl
       u("cavalier", "order", 1),
       u("cavalier", "tactician", 1),
       u("cavalier", "cavaliers_charge", 3),
+      u("cavalier", "expert_trainer", 4),
       u("cavalier", "banner", 5),
       u("cavalier", "demanding_challenge", 12),
+    ]),
+    samurai: Object.freeze([
+      u("samurai", "challenge", 1),
+      u("samurai", "mount", 1),
+      u("samurai", "order", 1),
+      u("samurai", "resolve", 1),
+      u("samurai", "weapon_expertise", 3),
+      u("samurai", "mounted_archer", 4),
+      u("samurai", "banner", 5),
+    ]),
+    ninja: Object.freeze([
+      u("ninja", "poison_use", 1),
+      u("ninja", "sneak_attack", 1),
+      u("ninja", "evasion", 2),
+      u("ninja", "ki_pool", 2),
+      u("ninja", "ninja_tricks", 2),
+      u("ninja", "no_trace", 3),
+      u("ninja", "uncanny_dodge", 4),
+      u("ninja", "light_steps", 6),
+      u("ninja", "improved_uncanny_dodge", 8),
+      u("ninja", "master_tricks", 10),
+    ]),
+    shifter: Object.freeze([
+      u("shifter", "shifter_aspect", 1),
+      u("shifter", "shifter_claws", 1),
+      u("shifter", "wild_empathy", 1),
+      u("shifter", "defensive_instinct", 2),
+      u("shifter", "track", 2),
+      u("shifter", "woodland_stride", 3),
+      u("shifter", "wild_shape", 4),
+      u("shifter", "shifters_fury", 6),
+      u("shifter", "chimeric_aspect", 9),
     ]),
     gunslinger: Object.freeze([
       u("gunslinger", "deeds", 1),
@@ -1145,6 +1344,7 @@ export const BASE_CLASS_FEATURE_UNLOCKS: Readonly<Record<string, readonly BaseCl
       u("bloodrager", "fast_movement", 1),
       u("bloodrager", "uncanny_dodge", 2),
       u("bloodrager", "blood_sanctuary", 3),
+      u("bloodrager", "blood_casting", 4),
       u("bloodrager", "improved_uncanny_dodge", 5),
       u("bloodrager", "damage_reduction", 7),
       u("bloodrager", "greater_bloodrage", 11),
@@ -1178,6 +1378,7 @@ export const BASE_CLASS_FEATURE_UNLOCKS: Readonly<Record<string, readonly BaseCl
       u("investigator", "trapfinding", 1),
       u("investigator", "poison_lore", 2),
       u("investigator", "poison_resistance", 2),
+      u("investigator", "poison_use", 2),
       u("investigator", "investigator_talent", 3),
       u("investigator", "keen_recollection", 3),
       u("investigator", "trap_sense", 3),
@@ -1211,6 +1412,7 @@ export const BASE_CLASS_FEATURE_UNLOCKS: Readonly<Record<string, readonly BaseCl
       u("slayer", "sneak_attack", 3),
       u("slayer", "stalker", 7),
       u("slayer", "advanced_talents", 10),
+      u("slayer", "evasion", 10),
       u("slayer", "swift_tracker", 11),
       u("slayer", "quarry", 14),
     ]),
@@ -1304,16 +1506,118 @@ export const BASE_CLASS_FEATURE_UNLOCKS: Readonly<Record<string, readonly BaseCl
       u("vigilante", "startling_appearance", 5),
       u("vigilante", "frightening_appearance", 11),
     ]),
+    // Core & iconic PF1e Prestige Class feature unlocks
+    assassin: Object.freeze([
+      u("assassin", "death_attack", 1),
+      u("assassin", "poison_use", 1),
+      u("assassin", "sneak_attack", 1),
+      u("assassin", "uncanny_dodge", 2),
+      u("assassin", "improved_uncanny_dodge", 5),
+      u("assassin", "hide_in_plain_sight", 8),
+    ]),
+    arcane_trickster: Object.freeze([
+      u("arcane_trickster", "ranged_legerdemain", 1),
+      u("arcane_trickster", "sneak_attack", 2),
+    ]),
+    eldritch_knight: Object.freeze([
+      u("eldritch_knight", "diverse_training", 1),
+    ]),
+    duelist: Object.freeze([
+      u("duelist", "canny_defense", 1),
+      u("duelist", "precise_strike", 1),
+      u("duelist", "parry", 2),
+    ]),
+    shadowdancer: Object.freeze([
+      u("shadowdancer", "hide_in_plain_sight", 1),
+      u("shadowdancer", "evasion", 2),
+      u("shadowdancer", "darkvision", 2),
+      u("shadowdancer", "uncanny_dodge", 2),
+      u("shadowdancer", "shadow_illusion", 3),
+      u("shadowdancer", "summon_shadow", 3),
+      u("shadowdancer", "shadow_jump", 4),
+      u("shadowdancer", "improved_uncanny_dodge", 5),
+      u("shadowdancer", "improved_evasion", 10),
+    ]),
+    dragon_disciple: Object.freeze([
+      u("dragon_disciple", "blood_of_dragons", 1),
+      u("dragon_disciple", "dragon_bite", 2),
+      u("dragon_disciple", "breath_weapon", 3),
+    ]),
+    stalwart_defender: Object.freeze([
+      u("stalwart_defender", "ac_bonus", 1),
+      u("stalwart_defender", "defensive_stance", 1),
+      u("stalwart_defender", "uncanny_dodge", 3),
+      u("stalwart_defender", "improved_uncanny_dodge", 7),
+    ]),
+    hellknight: Object.freeze([
+      u("hellknight", "aura_of_law", 1),
+      u("hellknight", "detect_chaos", 1),
+      u("hellknight", "smite_chaos", 1),
+      u("hellknight", "armor_training", 2),
+    ]),
+    horizon_walker: Object.freeze([
+      u("horizon_walker", "favored_terrain", 1),
+    ]),
   });
+
+/**
+ * RAW cross-class feature equivalences & canonical singular/plural aliases
+ * (synced with pf1_sys/z3_legality_prover.py GENERALIZED_CLASS_FEATURES).
+ */
+const CLASS_FEATURE_EQUIVALENCE_ALIASES: Readonly<Record<string, readonly string[]>> = Object.freeze({
+  brawlers_flurry: ["flurry_of_blows"],
+  raging_song: ["bardic_performance", "rage"],
+  bloodrage: ["rage"],
+  panache: ["grit"],
+  grit: ["panache"],
+  danger_sense: ["trap_sense"],
+  mount: ["animal_companion"],
+  spirit_animal: ["familiar"],
+  witchs_familiar: ["familiar"],
+  rogue_talent: ["rogue_talents"],
+  rogue_talents: ["rogue_talent"],
+  discovery: ["discoveries"],
+  discoveries: ["discovery"],
+  hex: ["hexes"],
+  hexes: ["hex"],
+  bomb: ["bombs"],
+  bombs: ["bomb"],
+  domain: ["domains"],
+  domains: ["domain"],
+  blessing: ["blessings"],
+  blessings: ["blessing"],
+  slayer_talent: ["slayer_talents"],
+  slayer_talents: ["slayer_talent"],
+  investigator_talent: ["investigator_talents"],
+  investigator_talents: ["investigator_talent"],
+  ninja_trick: ["ninja_tricks"],
+  ninja_tricks: ["ninja_trick"],
+  rage_power: ["rage_powers"],
+  rage_powers: ["rage_power"],
+  mesmerist_trick: ["mesmerist_tricks"],
+  mesmerist_tricks: ["mesmerist_trick"],
+  oracle_curse: ["oracles_curse"],
+  oracles_curse: ["oracle_curse"],
+  channel_positive_energy: ["channel_energy"],
+  channel_negative_energy: ["channel_energy"],
+});
+
+export interface ClassFeatureBuildOptions {
+  readonly druidNatureBondChoice?: "animal_companion" | "domain";
+  readonly rangerHuntersBondChoice?: "animal_companion" | "companions";
+}
 
 /**
  * Merges caller-supplied base class feature unlocks with canonical `BASE_CLASS_FEATURE_UNLOCKS`
  * for every class present in `classLevels`. Caller entries take precedence on duplicate
  * `(classTag, shortFeatureName)` pairs so tests and custom overlays remain authoritative.
+ * Gates optional Druid/Ranger `animal_companion` on bond choice flags (defaulting safely to
+ * `"animal_companion"` when unspecified for backward compatibility).
  */
 function mergeBaseClassFeatures(
   classLevels: Readonly<Record<string, number>>,
   callerFeatures: readonly BaseClassFeatureUnlock[] = [],
+  options: ClassFeatureBuildOptions = {},
 ): BaseClassFeatureUnlock[] {
   const merged: BaseClassFeatureUnlock[] = [];
   const seen = new Set<string>();
@@ -1338,10 +1642,33 @@ function mergeBaseClassFeatures(
     const canonical = BASE_CLASS_FEATURE_UNLOCKS[normCls];
     if (!canonical) continue;
     for (const bf of canonical) {
+      const bfShort = normalizeFeatureTag(bf.featureTag).split(":").pop()!;
+      if (
+        normCls === "druid" &&
+        bfShort === "animal_companion" &&
+        options.druidNatureBondChoice === "domain"
+      ) {
+        continue;
+      }
+      if (
+        normCls === "ranger" &&
+        bfShort === "animal_companion" &&
+        options.rangerHuntersBondChoice === "companions"
+      ) {
+        continue;
+      }
       const key = keyOf(bf);
       if (!seen.has(key)) {
         seen.add(key);
         merged.push(bf);
+      }
+    }
+    if (normCls === "druid" && options.druidNatureBondChoice === "domain") {
+      const domainUnlock = u("druid", "domains", 1);
+      const key = keyOf(domainUnlock);
+      if (!seen.has(key)) {
+        seen.add(key);
+        merged.push(domainUnlock);
       }
     }
   }
@@ -1357,10 +1684,11 @@ export function computeClassFeaturesForBuild(
   classLevels: Readonly<Record<string, number>>,
   activeArchetypes: readonly ArchetypeReplaceRule[] = [],
   callerBaseFeatures: readonly BaseClassFeatureUnlock[] = [],
+  options: ClassFeatureBuildOptions = {},
 ): ResolvedClassFeaturesResult {
   return resolveClassFeaturesWithArchetypes(
     classLevels,
-    mergeBaseClassFeatures(classLevels, callerBaseFeatures),
+    mergeBaseClassFeatures(classLevels, callerBaseFeatures, options),
     activeArchetypes,
   );
 }
@@ -1379,10 +1707,17 @@ export interface ResolvedClassFeaturesResult {
   readonly conflicts: readonly ArchetypeConflict[];
 }
 
+function shortFeatureSlug(raw: string): string {
+  const norm = normalizeFeatureTag(raw);
+  const idx = norm.lastIndexOf(":");
+  return idx >= 0 ? norm.slice(idx + 1) : norm;
+}
+
 /**
  * Resolves active class features after applying all active ArchetypeReplace rules,
  * propagating replacements, level delays (e.g., Cave Druid delaying Wild Shape L4 -> L6),
- * added features, and detecting overlapping archetype conflicts (A_ARCH_01..03).
+ * Unchained class bridging, orphan archetype checks, optionalSwaps, added features,
+ * and detecting overlapping archetype conflicts (A_ARCH_01..03).
  */
 export function resolveClassFeaturesWithArchetypes(
   classLevels: Readonly<Record<string, number>>,
@@ -1395,8 +1730,9 @@ export function resolveClassFeaturesWithArchetypes(
     normLevels.set(ck, (normLevels.get(ck) ?? 0) + v);
   }
 
-  // Track which archetypes touch each (baseClassTag, featureTag) to detect illegal stacking.
+  // Track which archetypes touch each (effectiveClass, shortFeatureSlug) to detect illegal stacking.
   const touches = new Map<string, { baseClassTag: string; featureTag: string; ids: string[] }>();
+  const explicitConflicts: ArchetypeConflict[] = [];
   const fullReplacements = new Map<string, Set<string>>();
   const partialReplacements = new Map<string, Set<number>>();
   const delays = new Map<string, number>();
@@ -1407,62 +1743,127 @@ export function resolveClassFeaturesWithArchetypes(
     if (!arch || arch.ignored) continue;
     const baseCls = normalizeClassTag(arch.baseClassTag);
     const archId = arch.id ?? arch.sourceTag ?? arch.label ?? `archetype_${i}`;
+    const unchainedCls = BASE_TO_UNCHAINED_CLASS[baseCls];
+    const hasBase = (normLevels.get(baseCls) ?? 0) > 0;
+    const hasUnchained = unchainedCls !== undefined && (normLevels.get(unchainedCls) ?? 0) > 0;
 
-    const recordTouch = (featNorm: string) => {
-      const k = `${baseCls}|${featNorm}`;
-      const existing = touches.get(k);
-      if (existing) {
-        if (!existing.ids.includes(archId)) {
-          existing.ids.push(archId);
-        }
-      } else {
-        touches.set(k, { baseClassTag: baseCls, featureTag: featNorm, ids: [archId] });
-      }
-    };
-
-    for (const rep of arch.replaces) {
-      const fNorm = normalizeFeatureTag(rep.featureTag);
-      recordTouch(fNorm);
-      if (!rep.atLevels || rep.atLevels.length === 0) {
-        let set = fullReplacements.get(baseCls);
-        if (!set) {
-          set = new Set<string>();
-          fullReplacements.set(baseCls, set);
-        }
-        set.add(fNorm);
-      } else {
-        const pk = `${baseCls}|${fNorm}`;
-        let lvlSet = partialReplacements.get(pk);
-        if (!lvlSet) {
-          lvlSet = new Set<number>();
-          partialReplacements.set(pk, lvlSet);
-        }
-        for (const lv of rep.atLevels) {
-          lvlSet.add(lv);
-        }
-      }
-    }
-
-    for (const alt of arch.alters) {
-      const fNorm = normalizeFeatureTag(alt.featureTag);
-      recordTouch(fNorm);
-      if (alt.delayToLevel !== undefined) {
-        const dk = `${baseCls}|${fNorm}`;
-        const prev = delays.get(dk);
-        delays.set(dk, prev === undefined ? alt.delayToLevel : Math.max(prev, alt.delayToLevel));
-      }
-    }
-
-    for (const add of arch.adds) {
-      addedFeatures.push({
-        baseClassTag: baseCls,
-        featureTag: normalizeFeatureTag(add.featureTag),
-        level: add.level,
+    // A_ARCH_03: Monk archetypes marked unchainedMonkCompatible === false cannot apply to Unchained Monk
+    if (baseCls === "monk" && hasUnchained && !hasBase && arch.unchainedMonkCompatible === false) {
+      explicitConflicts.push({
+        baseClassTag: "unchained_monk",
+        featureTag: "class_chassis:unchained_monk",
+        archetypeIds: [archId],
       });
+      continue;
+    }
+
+    // Resolve target class(es) owned by actor (bridging base archetype -> Unchained counterpart)
+    const targetClasses: string[] = [];
+    if (hasBase) targetClasses.push(baseCls);
+    if (hasUnchained && unchainedCls) targetClasses.push(unchainedCls);
+
+    // Flag orphan archetypes (0 levels in base class and its Unchained counterpart)
+    if (targetClasses.length === 0) {
+      explicitConflicts.push({
+        baseClassTag: baseCls,
+        featureTag: "__orphan_archetype__",
+        archetypeIds: [archId],
+      });
+      continue;
+    }
+
+    for (const effCls of targetClasses) {
+      const recordTouch = (rawFeatNorm: string) => {
+        const slug = shortFeatureSlug(rawFeatNorm);
+        const k = `${effCls}|${slug}`;
+        const existing = touches.get(k);
+        if (existing) {
+          if (!existing.ids.includes(archId)) {
+            existing.ids.push(archId);
+          }
+        } else {
+          touches.set(k, { baseClassTag: effCls, featureTag: rawFeatNorm, ids: [archId] });
+        }
+      };
+
+      for (const rep of arch.replaces) {
+        const fNorm = normalizeFeatureTag(rep.featureTag);
+        const fSlug = shortFeatureSlug(fNorm);
+        recordTouch(fNorm);
+        if (!rep.atLevels || rep.atLevels.length === 0) {
+          let set = fullReplacements.get(effCls);
+          if (!set) {
+            set = new Set<string>();
+            fullReplacements.set(effCls, set);
+          }
+          set.add(fNorm);
+          set.add(fSlug);
+        } else {
+          const pk = `${effCls}|${fSlug}`;
+          let lvlSet = partialReplacements.get(pk);
+          if (!lvlSet) {
+            lvlSet = new Set<number>();
+            partialReplacements.set(pk, lvlSet);
+          }
+          for (const lv of rep.atLevels) {
+            lvlSet.add(lv);
+          }
+        }
+      }
+
+      for (const swap of arch.optionalSwaps ?? []) {
+        if (swap.chosen === false) continue;
+        const fNorm = normalizeFeatureTag(swap.featureTag);
+        const fSlug = shortFeatureSlug(fNorm);
+        recordTouch(fNorm);
+        if (!swap.atLevels || swap.atLevels.length === 0) {
+          let set = fullReplacements.get(effCls);
+          if (!set) {
+            set = new Set<string>();
+            fullReplacements.set(effCls, set);
+          }
+          set.add(fNorm);
+          set.add(fSlug);
+        } else {
+          const pk = `${effCls}|${fSlug}`;
+          let lvlSet = partialReplacements.get(pk);
+          if (!lvlSet) {
+            lvlSet = new Set<number>();
+            partialReplacements.set(pk, lvlSet);
+          }
+          for (const lv of swap.atLevels) {
+            lvlSet.add(lv);
+          }
+        }
+        addedFeatures.push({
+          baseClassTag: effCls,
+          featureTag: normalizeFeatureTag(swap.replacementFeatureTag),
+          level: swap.level ?? swap.atLevels?.[0] ?? 1,
+        });
+      }
+
+      for (const alt of arch.alters) {
+        const fNorm = normalizeFeatureTag(alt.featureTag);
+        const fSlug = shortFeatureSlug(fNorm);
+        recordTouch(fNorm);
+        if (alt.delayToLevel !== undefined) {
+          const dk = `${effCls}|${fSlug}`;
+          const prev = delays.get(dk);
+          delays.set(dk, prev === undefined ? alt.delayToLevel : Math.max(prev, alt.delayToLevel));
+        }
+      }
+
+      for (const add of arch.adds) {
+        addedFeatures.push({
+          baseClassTag: effCls,
+          featureTag: normalizeFeatureTag(add.featureTag),
+          level: add.level,
+        });
+      }
     }
   }
 
-  const conflicts: ArchetypeConflict[] = [];
+  const conflicts: ArchetypeConflict[] = [...explicitConflicts];
   for (const touch of touches.values()) {
     if (touch.ids.length > 1) {
       conflicts.push({
@@ -1479,16 +1880,21 @@ export function resolveClassFeaturesWithArchetypes(
   const delayedFeatures = new Map<string, { readonly fromLevel: number; readonly toLevel: number }>();
 
   const registerActive = (fTag: string, unlockLevel: number) => {
-    activeFeatures.add(fTag);
-    const shortName = fTag.includes(":") ? fTag.split(":").pop()! : fTag;
-    activeFeatures.add(shortName);
-    const prev = featureUnlockLevels.get(fTag);
-    if (prev === undefined || unlockLevel < prev) {
-      featureUnlockLevels.set(fTag, unlockLevel);
-    }
-    const prevShort = featureUnlockLevels.get(shortName);
-    if (prevShort === undefined || unlockLevel < prevShort) {
-      featureUnlockLevels.set(shortName, unlockLevel);
+    const addTag = (tag: string) => {
+      activeFeatures.add(tag);
+      const prev = featureUnlockLevels.get(tag);
+      if (prev === undefined || unlockLevel < prev) {
+        featureUnlockLevels.set(tag, unlockLevel);
+      }
+    };
+    addTag(fTag);
+    const shortName = shortFeatureSlug(fTag);
+    addTag(shortName);
+    const aliases = CLASS_FEATURE_EQUIVALENCE_ALIASES[shortName];
+    if (aliases) {
+      for (const alias of aliases) {
+        addTag(alias);
+      }
     }
   };
 
@@ -1498,7 +1904,7 @@ export function resolveClassFeaturesWithArchetypes(
     if (earnedLvl <= 0) continue;
 
     const fNorm = normalizeFeatureTag(bf.featureTag);
-    const shortName = fNorm.includes(":") ? fNorm.split(":").pop()! : fNorm;
+    const shortName = shortFeatureSlug(fNorm);
     const classFullRepl = fullReplacements.get(cls);
 
     if (classFullRepl && (classFullRepl.has(fNorm) || classFullRepl.has(shortName))) {
@@ -1506,16 +1912,13 @@ export function resolveClassFeaturesWithArchetypes(
       continue;
     }
 
-    const partialSet =
-      partialReplacements.get(`${cls}|${fNorm}`) ??
-      partialReplacements.get(`${cls}|${shortName}`);
+    const partialSet = partialReplacements.get(`${cls}|${shortName}`);
     if (partialSet && partialSet.has(bf.unlockLevel)) {
       replacedFeatures.add(fNorm);
       continue;
     }
 
-    const delayedTo =
-      delays.get(`${cls}|${fNorm}`) ?? delays.get(`${cls}|${shortName}`);
+    const delayedTo = delays.get(`${cls}|${shortName}`);
     const effUnlock = delayedTo !== undefined ? Math.max(bf.unlockLevel, delayedTo) : bf.unlockLevel;
     if (delayedTo !== undefined && effUnlock > bf.unlockLevel) {
       delayedFeatures.set(fNorm, { fromLevel: bf.unlockLevel, toLevel: effUnlock });
@@ -1545,12 +1948,15 @@ export function resolveClassFeaturesWithArchetypes(
 /**
  * Computes auto-granted class proficiencies and auto-granted class feats
  * (Shield, Tower Shield, Light/Medium/Heavy Armor, Simple/Martial Weapons,
- * Weapon Finesse for Unchained Rogue / Swashbuckler, IUS for Monk / Brawler),
+ * Weapon Finesse / EitR Deft Maneuvers for Unchained Rogue, IUS / EitR Unarmed Combatant
+ * for Monk / Brawler, plus Ranger Endurance, Monk Stunning Fist, Wizard Scribe Scroll,
+ * Sorcerer Eschew Materials, Alchemist Brew Potion / Throw Anything),
  * accounting for archetype proficiency removals (Kensai, Ecclesitheurge, Lore Warden).
  */
 export function computeAutoGrantedProficienciesAndFeats(
   classLevels: Readonly<Record<string, number>>,
   archetypeIds: readonly string[] = [],
+  rulesetVariant: RulesetVariant = "paizo_1pp",
 ): {
   readonly proficiencies: ReadonlySet<ProficiencyKind>;
   readonly autoFeats: ReadonlySet<string>;
@@ -1615,13 +2021,43 @@ export function computeAutoGrantedProficienciesAndFeats(
 
     if (cls === "swashbuckler") {
       profs.add("buckler");
-      autoFeats.add("feat:weapon_finesse");
+      if (rulesetVariant !== "eitr_2021") {
+        autoFeats.add("feat:weapon_finesse");
+      }
     }
     if (cls === "unchained_rogue") {
-      autoFeats.add("feat:weapon_finesse");
+      if (rulesetVariant === "eitr_2021") {
+        autoFeats.add("feat:deft_maneuvers");
+      } else {
+        autoFeats.add("feat:weapon_finesse");
+      }
     }
     if (cls === "monk" || cls === "unchained_monk" || cls === "brawler") {
-      autoFeats.add("feat:improved_unarmed_strike");
+      if (rulesetVariant === "eitr_2021") {
+        autoFeats.add("feat:unarmed_combatant");
+      } else {
+        autoFeats.add("feat:improved_unarmed_strike");
+      }
+    }
+    if (cls === "monk" || cls === "unchained_monk") {
+      autoFeats.add("feat:stunning_fist");
+    }
+    if (cls === "ranger" && lvl >= 3) {
+      autoFeats.add("feat:endurance");
+    }
+    if (cls === "wizard") {
+      autoFeats.add("feat:scribe_scroll");
+    }
+    if (cls === "sorcerer") {
+      autoFeats.add("feat:eschew_materials");
+    }
+    if (cls === "alchemist") {
+      autoFeats.add("feat:brew_potion");
+      if (rulesetVariant === "eitr_2021") {
+        autoFeats.add("feat:catch_off_guard");
+      } else {
+        autoFeats.add("feat:throw_anything");
+      }
     }
   }
 
@@ -1636,6 +2072,13 @@ export type PrerequisiteClause =
   | { readonly kind: "character-level"; readonly minLevel: number }
   | { readonly kind: "feat"; readonly featId: string }
   | { readonly kind: "class-feature"; readonly featureTag: string }
+  | { readonly kind: "not-class-feature"; readonly featureTag: string }
+  | { readonly kind: "caster-level"; readonly min: number }
+  | { readonly kind: "spell-access"; readonly spellName: string }
+  | { readonly kind: "race"; readonly races: readonly string[] }
+  | { readonly kind: "base-save"; readonly save: "fort" | "ref" | "will"; readonly min: number }
+  | { readonly kind: "feature-dice"; readonly feature: string; readonly minDice: number }
+  | { readonly kind: "feat-type-count"; readonly featType: string; readonly minCount: number }
   | { readonly kind: "proficiency"; readonly proficiency: ProficiencyRequirementCode }
   | { readonly kind: "alignment"; readonly requirement: string }
   | {
@@ -1649,6 +2092,8 @@ export type PrerequisiteClause =
 export interface FeatDefinition {
   readonly id: string;
   readonly name: string;
+  readonly types?: readonly string[];
+  readonly isCombatFeat?: boolean;
   readonly prerequisites: readonly PrerequisiteClause[];
   /** Optional EitR 2021 alternate prerequisites replacing 1PP prerequisites when EitR is active. */
   readonly eitrPrerequisites?: readonly PrerequisiteClause[];
@@ -1658,6 +2103,8 @@ export interface FeatDefinition {
   readonly repeatable?: boolean;
   /** True when repeated picks must select distinct choice values (e.g. Weapon Focus). */
   readonly requiresDistinctChoice?: boolean;
+  /** Optional minimum caster level prerequisite (CRB p. 113; excludes Alchemist extracts). */
+  readonly casterLevelMin?: number;
 }
 
 export interface ActorPrerequisiteState {
@@ -1693,6 +2140,30 @@ export interface ActorPrerequisiteState {
     readonly divine?: number;
     readonly psychic?: number;
   }>;
+  /** Optional effective true caster level override (excludes Alchemist extracts). */
+  readonly casterLevel?: number;
+  /** Optional list of specific castable spell names (e.g. ["dimension door", "dispel magic"]). */
+  readonly castableSpells?: readonly string[];
+  /** Optional actor race slug or name (e.g. "elf", "half-elf", "dwarf"). */
+  readonly race?: string;
+  /** Optional explicit base saving throws (fort/ref/will); derived from classLevels when omitted. */
+  readonly baseSaves?: Readonly<{
+    readonly fort?: number;
+    readonly ref?: number;
+    readonly will?: number;
+  }>;
+  /** Optional explicit feature dice overrides (e.g. `{ sneak_attack: 5, channel_energy: 6 }`). */
+  readonly featureDice?: Readonly<Record<string, number>>;
+  /** Optional feat type counts (e.g. `{ critical: 2, "item creation": 1 }`). */
+  readonly featTypeCounts?: Readonly<Record<string, number>>;
+  /** Optional map of owned feat ID -> feat types for counting feat-type-count prerequisites. */
+  readonly ownedFeatTypes?: Readonly<Record<string, readonly string[]>>;
+  /** Druid Nature Bond selection; defaults to `"animal_companion"` when unspecified for backward compat. */
+  readonly druidNatureBondChoice?: "animal_companion" | "domain";
+  /** Ranger Hunter's Bond selection; defaults to `"animal_companion"` when unspecified for backward compat. */
+  readonly rangerHuntersBondChoice?: "animal_companion" | "companions";
+  /** Optional explicit channel polarity for Neutral Cleric/Warpriest. */
+  readonly channelEnergyPolarity?: "positive" | "negative";
 }
 
 export interface PrerequisiteCheckResult {
@@ -1711,17 +2182,21 @@ export interface PrerequisiteCheckResult {
  * - `brawler` (Martial Training, ACG p. 23): full level
  * - `swashbuckler` (Swashbuckler Finesse, ACG p. 56): full level
  * - `warpriest` (Bonus Feats / Fighter Training, ACG p. 60): full level
- * - `magus` (Fighter Training, UM p. 11): floor(magusLevel / 2) starting at L10
+ * - `eldritch_knight` (Diverse Training, CRB p. 381): full level
+ * - `magus` (Fighter Training, UM p. 11): floor(magusLevel / 2) starting at L10;
+ *   Kensai Magus (UC p. 55): max(0, magusLevel - 3) starting at L7
  * Non-fighter classes (`cleric`, `wizard`, `rogue`, `cavalier`, `gunslinger`, `samurai`, etc.)
  * strictly contribute `0`.
  */
 export function computeEffectiveFighterLevel(
   classLevels: Readonly<Record<string, number>>,
+  archetypeIds: readonly string[] = [],
 ): number {
   let fighter = 0;
   let brawler = 0;
   let swash = 0;
   let warpriest = 0;
+  let eldritchKnight = 0;
   let magus = 0;
   for (const [rawCls, lvl] of Object.entries(classLevels)) {
     if (!(lvl > 0)) continue;
@@ -1730,10 +2205,17 @@ export function computeEffectiveFighterLevel(
     else if (norm === "brawler") brawler += lvl;
     else if (norm === "swashbuckler") swash += lvl;
     else if (norm === "warpriest") warpriest += lvl;
+    else if (norm === "eldritch_knight") eldritchKnight += lvl;
     else if (norm === "magus") magus += lvl;
   }
-  const magusFighterEq = magus >= 10 ? Math.floor(magus / 2) : 0;
-  return fighter + brawler + swash + warpriest + magusFighterEq;
+  const isKensai = archetypeIds.some((a) => a.trim().toLowerCase().includes("kensai"));
+  const magusFighterEq =
+    isKensai && magus >= 7
+      ? Math.max(0, magus - 3)
+      : magus >= 10
+        ? Math.floor(magus / 2)
+        : 0;
+  return fighter + brawler + swash + warpriest + eldritchKnight + magusFighterEq;
 }
 
 const PARAMETERIZED_FEAT_PREFIXES: readonly string[] = Object.freeze([
@@ -1744,7 +2226,153 @@ const PARAMETERIZED_FEAT_PREFIXES: readonly string[] = Object.freeze([
   "feat:weapon_focus_",
   "feat:spell_focus_",
   "feat:improved_critical_",
+  "feat:exotic_weapon_proficiency_",
+  "feat:martial_weapon_proficiency_",
+  "feat:weapon_proficiency_",
 ]);
+
+const KNOWN_RACE_ALIASES: Readonly<Record<string, readonly string[]>> = Object.freeze({
+  human: ["human", "half-elf", "half-orc"],
+  elf: ["elf", "half-elf"],
+  orc: ["orc", "half-orc"],
+  dwarf: ["dwarf"],
+  halfling: ["halfling"],
+  gnome: ["gnome"],
+  "half-elf": ["half-elf"],
+  "half-orc": ["half-orc"],
+  tiefling: ["tiefling"],
+  aasimar: ["aasimar"],
+  tengu: ["tengu"],
+  goblin: ["goblin"],
+  hobgoblin: ["hobgoblin"],
+  kobold: ["kobold"],
+  catfolk: ["catfolk"],
+  drow: ["drow"],
+  ratfolk: ["ratfolk"],
+  sylph: ["sylph"],
+  undine: ["undine"],
+  ifrit: ["ifrit"],
+  oread: ["oread"],
+  fetchling: ["fetchling"],
+  dhampir: ["dhampir"],
+  kitsune: ["kitsune"],
+  nagaji: ["nagaji"],
+  samsaran: ["samsaran"],
+  strix: ["strix"],
+  suli: ["suli"],
+  vanara: ["vanara"],
+  vishkanya: ["vishkanya"],
+  wayang: ["wayang"],
+  grippli: ["grippli"],
+  changeling: ["changeling"],
+  duergar: ["duergar"],
+  gillman: ["gillman"],
+  merfolk: ["merfolk"],
+  svirfneblin: ["svirfneblin"],
+  android: ["android"],
+  ganzi: ["ganzi"],
+  aphorite: ["aphorite"],
+  duskwalker: ["duskwalker"],
+  lashunta: ["lashunta"],
+  kasatha: ["kasatha"],
+  skinwalker: ["skinwalker"],
+  wyrwood: ["wyrwood"],
+  wyvaran: ["wyvaran"],
+  shabti: ["shabti"],
+});
+
+const FULL_AND_SIX_CASTER_CLASSES: ReadonlySet<string> = new Set([
+  "wizard",
+  "sorcerer",
+  "cleric",
+  "druid",
+  "oracle",
+  "witch",
+  "arcanist",
+  "shaman",
+  "psychic",
+  "bard",
+  "inquisitor",
+  "magus",
+  "summoner",
+  "unchained_summoner",
+  "hunter",
+  "skald",
+  "warpriest",
+  "mesmerist",
+  "occultist",
+  "spiritualist",
+  "medium",
+]);
+
+const FOUR_LEVEL_DELAYED_CL_CLASSES: ReadonlySet<string> = new Set([
+  "paladin",
+  "antipaladin",
+  "ranger",
+]);
+
+const GOOD_FORT_CLASSES: ReadonlySet<string> = new Set([
+  "barbarian", "unchained_barbarian", "fighter", "monk", "unchained_monk", "paladin", "antipaladin",
+  "ranger", "cleric", "druid", "alchemist", "cavalier", "samurai", "gunslinger", "inquisitor",
+  "magus", "bloodrager", "brawler", "hunter", "shaman", "skald", "slayer", "warpriest",
+  "kineticist", "occultist", "shifter", "spiritualist",
+]);
+const GOOD_REF_CLASSES: ReadonlySet<string> = new Set([
+  "bard", "monk", "unchained_monk", "ranger", "rogue", "unchained_rogue", "ninja", "alchemist",
+  "gunslinger", "brawler", "hunter", "investigator", "slayer", "swashbuckler", "kineticist",
+  "mesmerist", "shifter", "vigilante",
+]);
+const GOOD_WILL_CLASSES: ReadonlySet<string> = new Set([
+  "bard", "cleric", "druid", "monk", "paladin", "antipaladin", "sorcerer", "wizard", "inquisitor",
+  "magus", "oracle", "summoner", "unchained_summoner", "witch", "arcanist", "investigator",
+  "shaman", "skald", "warpriest", "medium", "mesmerist", "occultist", "psychic", "spiritualist",
+  "vigilante",
+]);
+
+const WELL_KNOWN_CRITICAL_FEATS: ReadonlySet<string> = new Set([
+  "feat:bleeding_critical",
+  "feat:blinding_critical",
+  "feat:deafening_critical",
+  "feat:exhausting_critical",
+  "feat:sickening_critical",
+  "feat:staggering_critical",
+  "feat:stunning_critical",
+  "feat:tiring_critical",
+  "feat:blistering_critical",
+  "feat:bouncing_critical",
+  "feat:burning_critical",
+  "feat:crippling_critical",
+  "feat:dispelling_critical",
+  "feat:entangling_critical",
+  "feat:flaying_critical",
+  "feat:imperial_critical",
+  "feat:nauseating_critical",
+  "feat:pinpoint_critical",
+]);
+
+const WELL_KNOWN_ITEM_CREATION_FEATS: ReadonlySet<string> = new Set([
+  "feat:brew_potion",
+  "feat:craft_construct",
+  "feat:craft_magic_arms_and_armor",
+  "feat:craft_ooze",
+  "feat:craft_poppet",
+  "feat:craft_rod",
+  "feat:craft_shadow_piercing",
+  "feat:craft_staff",
+  "feat:craft_wand",
+  "feat:craft_wondrous_item",
+  "feat:forge_ring",
+  "feat:inscribe_magical_tattoo",
+  "feat:scribe_scroll",
+]);
+
+function normalizeRaceToken(raw: string): string {
+  return raw
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
 
 function normalizeChoiceSlug(raw: string): string {
   return raw
@@ -1752,6 +2380,159 @@ function normalizeChoiceSlug(raw: string): string {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "_")
     .replace(/^_+|_+$/g, "");
+}
+
+function computeDerivedCasterLevel(state: ActorPrerequisiteState): number {
+  if (state.casterLevel !== undefined && Number.isFinite(state.casterLevel)) {
+    return Math.max(0, Math.trunc(state.casterLevel));
+  }
+  let best = 0;
+  for (const [rawCls, lvl] of Object.entries(state.classLevels)) {
+    if (!(lvl > 0)) continue;
+    const cls = normalizeClassTag(rawCls);
+    // Paizo FAQ 2013: Alchemist/Investigator extracts do NOT grant caster level for spell/crafting prereqs
+    if (cls === "alchemist" || cls === "investigator") continue;
+    if (FULL_AND_SIX_CASTER_CLASSES.has(cls)) {
+      best = Math.max(best, lvl);
+    } else if (cls === "bloodrager" && lvl >= 4) {
+      best = Math.max(best, lvl);
+    } else if (FOUR_LEVEL_DELAYED_CL_CLASSES.has(cls) && lvl >= 4) {
+      best = Math.max(best, lvl - 3);
+    }
+  }
+  return best;
+}
+
+function computeDerivedBaseSave(
+  state: ActorPrerequisiteState,
+  save: "fort" | "ref" | "will",
+): number {
+  const explicit = state.baseSaves?.[save];
+  if (explicit !== undefined && Number.isFinite(explicit)) {
+    return Math.trunc(explicit);
+  }
+  const goodSet =
+    save === "fort" ? GOOD_FORT_CLASSES : save === "ref" ? GOOD_REF_CLASSES : GOOD_WILL_CLASSES;
+  let total = 0;
+  for (const [rawCls, lvl] of Object.entries(state.classLevels)) {
+    if (!(lvl > 0)) continue;
+    const cls = normalizeClassTag(rawCls);
+    if (goodSet.has(cls)) {
+      total += 2 + Math.floor(lvl / 2);
+    } else {
+      total += Math.floor(lvl / 3);
+    }
+  }
+  return total;
+}
+
+function computeDerivedFeatureDice(
+  feature: string,
+  state: ActorPrerequisiteState,
+  activeFeatures: ReadonlySet<string>,
+  ownedFeats: ReadonlySet<string>,
+): number {
+  const fNorm = normalizeFeatureTag(feature);
+  if (state.featureDice) {
+    for (const [k, v] of Object.entries(state.featureDice)) {
+      if (normalizeFeatureTag(k) === fNorm && Number.isFinite(v)) {
+        return Math.max(0, Math.trunc(v));
+      }
+    }
+  }
+
+  if (fNorm === "sneak_attack") {
+    let dice = 0;
+    for (const [rawCls, lvl] of Object.entries(state.classLevels)) {
+      if (!(lvl > 0)) continue;
+      const cls = normalizeClassTag(rawCls);
+      if (cls === "rogue" || cls === "unchained_rogue" || cls === "ninja" || cls === "assassin") {
+        dice += Math.ceil(lvl / 2);
+      } else if (cls === "slayer") {
+        dice += Math.floor(lvl / 3);
+      } else if (cls === "arcane_trickster") {
+        dice += Math.floor(lvl / 2);
+      }
+    }
+    if (dice >= 1 && ownedFeats.has("feat:accomplished_sneak_attacker")) {
+      dice = Math.min(Math.ceil(Math.max(1, state.characterLevel) / 2), dice + 1);
+    }
+    return dice;
+  }
+
+  if (
+    fNorm === "channel_energy" ||
+    fNorm === "channel_positive_energy" ||
+    fNorm === "channel_negative_energy"
+  ) {
+    const reqPol =
+      fNorm === "channel_positive_energy"
+        ? "positive"
+        : fNorm === "channel_negative_energy"
+          ? "negative"
+          : null;
+    if (reqPol === "positive" && !activeFeatures.has("channel_positive_energy")) return 0;
+    if (reqPol === "negative" && !activeFeatures.has("channel_negative_energy")) return 0;
+    if (reqPol === null && !activeFeatures.has("channel_energy")) return 0;
+
+    let best = 0;
+    for (const [rawCls, lvl] of Object.entries(state.classLevels)) {
+      if (!(lvl > 0)) continue;
+      const cls = normalizeClassTag(rawCls);
+      if (cls === "cleric") {
+        best = Math.max(best, Math.ceil(lvl / 2));
+      } else if (cls === "paladin" && lvl >= 4 && reqPol !== "negative") {
+        best = Math.max(best, Math.floor(lvl / 2));
+      } else if (cls === "antipaladin" && lvl >= 4 && reqPol !== "positive") {
+        best = Math.max(best, Math.floor(lvl / 2));
+      } else if (cls === "warpriest" && lvl >= 4) {
+        best = Math.max(best, 1 + Math.floor(Math.max(0, lvl - 2) / 3));
+      }
+    }
+    return best;
+  }
+
+  return 0;
+}
+
+function countOwnedFeatsOfType(
+  featType: string,
+  state: ActorPrerequisiteState,
+  ownedFeats: ReadonlySet<string>,
+): number {
+  const targetType = featType.trim().toLowerCase();
+  if (state.featTypeCounts) {
+    for (const [k, v] of Object.entries(state.featTypeCounts)) {
+      if (k.trim().toLowerCase() === targetType && Number.isFinite(v)) {
+        return Math.max(0, Math.trunc(v));
+      }
+    }
+  }
+  if (state.ownedFeatTypes) {
+    let count = 0;
+    for (const [rawFid, types] of Object.entries(state.ownedFeatTypes)) {
+      if (!ownedFeats.has(normalizeFeatId(rawFid))) continue;
+      if (types.some((t) => t.trim().toLowerCase() === targetType)) {
+        count += 1;
+      }
+    }
+    return count;
+  }
+  if (targetType === "critical") {
+    let count = 0;
+    for (const fid of ownedFeats) {
+      if (WELL_KNOWN_CRITICAL_FEATS.has(fid)) count += 1;
+    }
+    return count;
+  }
+  if (targetType === "item creation") {
+    let count = 0;
+    for (const fid of ownedFeats) {
+      if (WELL_KNOWN_ITEM_CREATION_FEATS.has(fid)) count += 1;
+    }
+    return count;
+  }
+  return 0;
 }
 
 function matchesParameterizedFeatPrereq(
@@ -1768,10 +2549,27 @@ function matchesParameterizedFeatPrereq(
     if (!ownedFeats.has(baseFeatId)) return false;
     const requiredChoice = normalizeChoiceSlug(requestedNormFeatId.slice(prefix.length));
     if (!requiredChoice) return false;
+    const requiredGroupSlug = normalizeWeaponGroupSlug(requiredChoice);
     for (const [rawFeatKey, rawValues] of Object.entries(choices)) {
-      if (normalizeFeatId(rawFeatKey) !== baseFeatId) continue;
-      if (rawValues.some((v) => normalizeChoiceSlug(v) === requiredChoice)) {
-        return true;
+      const normKey = normalizeFeatId(rawFeatKey);
+      const keyMatches =
+        normKey === baseFeatId ||
+        (state.rulesetVariant === "eitr_2021" &&
+          normKey === "feat:weapon_proficiency" &&
+          (baseFeatId === "feat:martial_weapon_proficiency" ||
+            baseFeatId === "feat:exotic_weapon_proficiency"));
+      if (!keyMatches) continue;
+      for (const v of rawValues) {
+        const choiceSlug = normalizeChoiceSlug(v);
+        if (choiceSlug === requiredChoice) return true;
+        if (state.rulesetVariant === "eitr_2021") {
+          const choiceGroup = normalizeWeaponGroupSlug(choiceSlug);
+          if (choiceGroup === requiredGroupSlug) return true;
+          const members = FIGHTER_WEAPON_GROUP_MEMBERS[choiceGroup];
+          if (members && members.includes(requiredChoice)) {
+            return true;
+          }
+        }
       }
     }
     return false;
@@ -1782,16 +2580,17 @@ function matchesParameterizedFeatPrereq(
 function getEffectiveClassLevel(
   state: ActorPrerequisiteState,
   requestedClass: string,
+  archIds: readonly string[] = [],
 ): number {
   const reqNorm = normalizeClassTag(requestedClass);
   let total = 0;
 
   if (reqNorm === "fighter") {
-    total = computeEffectiveFighterLevel(state.classLevels);
+    total = computeEffectiveFighterLevel(state.classLevels, archIds);
   } else {
     for (const [rawCls, lvl] of Object.entries(state.classLevels)) {
       const norm = normalizeClassTag(rawCls);
-      if (norm === reqNorm || UNCHAINED_CLASS_EQUIVALENCES[norm] === reqNorm) {
+      if (norm === reqNorm || PREREQ_CLASS_EQUIVALENCES[norm] === reqNorm) {
         total += lvl;
       }
     }
@@ -1816,12 +2615,15 @@ function getEffectiveClassLevel(
 
 function getSkillRanks(state: ActorPrerequisiteState, skill: string): number {
   const target = skill.trim().toLowerCase();
+  const hasSubtype = target.includes("(");
+  let best = 0;
   for (const [k, v] of Object.entries(state.skillRanks)) {
-    if (k.trim().toLowerCase() === target) {
-      return v;
+    const kl = k.trim().toLowerCase();
+    if (kl === target || (!hasSubtype && kl.startsWith(`${target} (`))) {
+      best = Math.max(best, v);
     }
   }
-  return 0;
+  return best;
 }
 
 function buildOwnedFeatLookup(
@@ -1843,8 +2645,34 @@ function buildOwnedFeatLookup(
   }
   for (const af of autoFeats) {
     owned.add(af);
+    if (state.rulesetVariant === "eitr_2021") {
+      const aliases = EITR_FEAT_ALIASES[af];
+      if (aliases) {
+        for (const alias of aliases) {
+          owned.add(alias);
+        }
+      }
+    }
   }
   return owned;
+}
+
+function addWeaponOrGroupProficiency(
+  rawChoice: string,
+  rulesetVariant: RulesetVariant,
+  profs: Set<ProficiencyRequirementCode>,
+): void {
+  const slug = normalizeWeaponSlug(rawChoice);
+  if (!slug || slug === "selected") return;
+  const groupSlug = normalizeWeaponGroupSlug(slug);
+  if (rulesetVariant === "eitr_2021" && FIGHTER_WEAPON_GROUP_MEMBERS[groupSlug]) {
+    profs.add(`weapon:${groupSlug}` as ProficiencyRequirementCode);
+    for (const member of FIGHTER_WEAPON_GROUP_MEMBERS[groupSlug]!) {
+      profs.add(`weapon:${member}` as ProficiencyRequirementCode);
+    }
+    return;
+  }
+  profs.add(`weapon:${slug}` as ProficiencyRequirementCode);
 }
 
 function evaluateClause(
@@ -1853,6 +2681,7 @@ function evaluateClause(
   ownedFeats: ReadonlySet<string>,
   activeFeatures: ReadonlySet<string>,
   proficiencies: ReadonlySet<ProficiencyRequirementCode>,
+  featContext: { readonly featId: string; readonly featName: string; readonly isCombatFeat: boolean; readonly archIds: readonly string[] },
 ): { readonly ok: boolean; readonly summary: string; readonly detail: string } {
   switch (clause.kind) {
     case "bab": {
@@ -1865,6 +2694,32 @@ function evaluateClause(
     }
     case "ability": {
       const val = state.abilities[clause.ability];
+      // ACG p. 23 Brawler's Cunning: counts as Int 13 for combat feat prerequisites
+      if (
+        clause.ability === "int" &&
+        clause.min <= 13 &&
+        featContext.isCombatFeat &&
+        activeFeatures.has("brawlers_cunning")
+      ) {
+        return {
+          ok: true,
+          summary: `INT ${clause.min}`,
+          detail: `INT ${clause.min} satisfied by Brawler's Cunning (ACG p. 23)`,
+        };
+      }
+      // ACG p. 56 Swashbuckler Finesse: Cha counts as Int for combat feat prerequisites
+      if (
+        clause.ability === "int" &&
+        featContext.isCombatFeat &&
+        activeFeatures.has("swashbuckler_finesse") &&
+        state.abilities.cha >= clause.min
+      ) {
+        return {
+          ok: true,
+          summary: `INT ${clause.min}`,
+          detail: `INT ${clause.min} satisfied by Swashbuckler Finesse (CHA ${state.abilities.cha} >= ${clause.min})`,
+        };
+      }
       const ok = val >= clause.min;
       const abUpper = clause.ability.toUpperCase();
       return {
@@ -1887,7 +2742,7 @@ function evaluateClause(
       };
     }
     case "class-level": {
-      const eff = getEffectiveClassLevel(state, clause.classTag);
+      const eff = getEffectiveClassLevel(state, clause.classTag, featContext.archIds);
       const ok = eff >= clause.minLevel;
       return {
         ok,
@@ -1982,7 +2837,7 @@ function evaluateClause(
     }
     case "class-feature": {
       const norm = normalizeFeatureTag(clause.featureTag);
-      const shortName = norm.includes(":") ? norm.split(":").pop()! : norm;
+      const shortName = shortFeatureSlug(norm);
       const ok = activeFeatures.has(norm) || activeFeatures.has(shortName);
       return {
         ok,
@@ -1990,6 +2845,109 @@ function evaluateClause(
         detail: ok
           ? `Has active class feature ${clause.featureTag}`
           : `Missing active class feature ${clause.featureTag}`,
+      };
+    }
+    case "not-class-feature": {
+      const norm = normalizeFeatureTag(clause.featureTag);
+      const shortName = shortFeatureSlug(norm);
+      const hasForbidden = activeFeatures.has(norm) || activeFeatures.has(shortName);
+      const ok = !hasForbidden;
+      return {
+        ok,
+        summary: `no ${clause.featureTag} class feature`,
+        detail: ok
+          ? `Does not possess forbidden class feature ${clause.featureTag}`
+          : `Forbids levels in a class granting ${clause.featureTag}`,
+      };
+    }
+    case "caster-level": {
+      const effCl = computeDerivedCasterLevel(state);
+      // CRB p. 130 Master Craftsman: 5+ ranks in Craft/Profession count as CL for CWI & CMAA only
+      const fnLower = featContext.featName.trim().toLowerCase();
+      const mcRanks = Math.max(getSkillRanks(state, "craft"), getSkillRanks(state, "profession"));
+      const mcOk =
+        (fnLower === "craft wondrous item" || fnLower === "craft magic arms and armor") &&
+        ownedFeats.has("feat:master_craftsman") &&
+        mcRanks >= Math.max(5, clause.min);
+      const ok = effCl >= clause.min || mcOk;
+      return {
+        ok,
+        summary: `Caster level ${clause.min}`,
+        detail: ok
+          ? mcOk && effCl < clause.min
+            ? `Caster level ${clause.min} satisfied by Master Craftsman (${mcRanks} ranks)`
+            : `Caster level ${effCl} >= ${clause.min}`
+          : `Requires caster level ${clause.min} (has ${effCl})`,
+      };
+    }
+    case "spell-access": {
+      const targetSpell = clause.spellName.trim().toLowerCase();
+      const known = (state.castableSpells ?? []).some((s) => s.trim().toLowerCase() === targetSpell);
+      return {
+        ok: known,
+        summary: `ability to cast ${clause.spellName}`,
+        detail: known
+          ? `Can cast ${clause.spellName}`
+          : `Requires ability to cast ${clause.spellName}`,
+      };
+    }
+    case "race": {
+      const hasRacialHeritage = [...ownedFeats].some(
+        (f) => f === "feat:racial_heritage" || f.startsWith("feat:racial_heritage_"),
+      );
+      const allowed = new Set<string>();
+      for (const r of clause.races) {
+        const rn = normalizeRaceToken(r);
+        allowed.add(rn);
+        const expanded = KNOWN_RACE_ALIASES[rn];
+        if (expanded) {
+          for (const ex of expanded) allowed.add(ex);
+        }
+      }
+      const actorRace = state.race ? normalizeRaceToken(state.race) : "";
+      const ok = (actorRace.length > 0 && allowed.has(actorRace)) || hasRacialHeritage;
+      return {
+        ok,
+        summary: `race (${clause.races.join(" or ")})`,
+        detail: ok
+          ? hasRacialHeritage && !allowed.has(actorRace)
+            ? `Satisfied by Racial Heritage`
+            : `Race "${state.race}" satisfies (${clause.races.join(" or ")})`
+          : `Requires race ${clause.races.join(" or ")} (has "${state.race ?? "unspecified"}")`,
+      };
+    }
+    case "base-save": {
+      const val = computeDerivedBaseSave(state, clause.save);
+      const ok = val >= clause.min;
+      const saveLabel = clause.save === "fort" ? "Fortitude" : clause.save === "ref" ? "Reflex" : "Will";
+      return {
+        ok,
+        summary: `base ${saveLabel} save +${clause.min}`,
+        detail: ok
+          ? `Base ${saveLabel} save +${val} >= +${clause.min}`
+          : `Requires base ${saveLabel} save +${clause.min} (has +${val})`,
+      };
+    }
+    case "feature-dice": {
+      const dice = computeDerivedFeatureDice(clause.feature, state, activeFeatures, ownedFeats);
+      const ok = dice >= clause.minDice;
+      return {
+        ok,
+        summary: `${clause.feature} ${clause.minDice}d6`,
+        detail: ok
+          ? `${clause.feature} ${dice}d6 >= ${clause.minDice}d6`
+          : `Requires ${clause.feature} ${clause.minDice}d6 (has ${dice}d6)`,
+      };
+    }
+    case "feat-type-count": {
+      const count = countOwnedFeatsOfType(clause.featType, state, ownedFeats);
+      const ok = count >= clause.minCount;
+      return {
+        ok,
+        summary: `${clause.minCount} ${clause.featType} feat(s)`,
+        detail: ok
+          ? `Has ${count} ${clause.featType} feat(s) (>= ${clause.minCount})`
+          : `Requires ${clause.minCount} ${clause.featType} feat(s) (has ${count})`,
       };
     }
     case "proficiency": {
@@ -2010,7 +2968,7 @@ function evaluateClause(
         summary: `alignment ${clause.requirement}`,
         detail: ok
           ? `Alignment ${state.alignment} satisfies "${clause.requirement}"`
-          : `Alignment ${state.alignment} violates "${clause.requirement}" (allowed: ${[...allowed].join("/")})`,
+          : `Alignment ${state.alignment} violates "${clause.requirement}" (allowed: ${[...allowed].join("/") || "none"})`,
       };
     }
     case "spell-level": {
@@ -2031,7 +2989,7 @@ function evaluateClause(
     }
     case "any-of": {
       const subResults = clause.clauses.map((c) =>
-        evaluateClause(c, state, ownedFeats, activeFeatures, proficiencies),
+        evaluateClause(c, state, ownedFeats, activeFeatures, proficiencies, featContext),
       );
       const winner = subResults.find((r) => r.ok);
       if (winner) {
@@ -2049,7 +3007,7 @@ function evaluateClause(
     }
     case "all-of": {
       const subResults = clause.clauses.map((c) =>
-        evaluateClause(c, state, ownedFeats, activeFeatures, proficiencies),
+        evaluateClause(c, state, ownedFeats, activeFeatures, proficiencies, featContext),
       );
       const failed = subResults.filter((r) => !r.ok);
       if (failed.length === 0) {
@@ -2088,23 +3046,59 @@ export function checkFeatPrerequisites(
     state.classLevels,
     state.archetypes ?? [],
     state.baseClassFeatures ?? [],
+    {
+      ...(state.druidNatureBondChoice !== undefined ? { druidNatureBondChoice: state.druidNatureBondChoice } : {}),
+      ...(state.rangerHuntersBondChoice !== undefined ? { rangerHuntersBondChoice: state.rangerHuntersBondChoice } : {}),
+    },
   );
 
   const activeFeatures = new Set<string>(featureRes.activeFeatures);
+  // Alignment-scoped Cleric/Warpriest channel_positive_energy / channel_negative_energy
+  const hasClericOrWpChannel =
+    activeFeatures.has("class_feature:cleric:channel_energy") ||
+    activeFeatures.has("class_feature:warpriest:channel_energy");
+  if (hasClericOrWpChannel) {
+    const isGood = state.alignment === "LG" || state.alignment === "NG" || state.alignment === "CG";
+    const isEvil = state.alignment === "LE" || state.alignment === "NE" || state.alignment === "CE";
+    if (isGood) {
+      activeFeatures.add("channel_positive_energy");
+    } else if (isEvil) {
+      activeFeatures.add("channel_negative_energy");
+    } else if (state.channelEnergyPolarity === "positive") {
+      activeFeatures.add("channel_positive_energy");
+    } else if (state.channelEnergyPolarity === "negative") {
+      activeFeatures.add("channel_negative_energy");
+    } else {
+      activeFeatures.add("channel_positive_energy");
+      activeFeatures.add("channel_negative_energy");
+    }
+  }
+
   for (const extra of state.extraClassFeatures ?? []) {
     const nf = normalizeFeatureTag(extra);
     activeFeatures.add(nf);
-    const shortName = nf.includes(":") ? nf.split(":").pop()! : nf;
+    const shortName = shortFeatureSlug(nf);
     activeFeatures.add(shortName);
+    const aliases = CLASS_FEATURE_EQUIVALENCE_ALIASES[shortName];
+    if (aliases) {
+      for (const al of aliases) activeFeatures.add(al);
+    }
   }
 
-  const autoGrant = computeAutoGrantedProficienciesAndFeats(state.classLevels, archIds);
+  const autoGrant = computeAutoGrantedProficienciesAndFeats(
+    state.classLevels,
+    archIds,
+    state.rulesetVariant,
+  );
   const profs = new Set<ProficiencyRequirementCode>(autoGrant.proficiencies);
   for (const ep of state.extraProficiencies ?? []) {
     profs.add(ep);
   }
 
-  // Also lift explicit proficiency feats into the proficiency set.
+  // Lift explicit proficiency feats into the proficiency set.
+  // IMPORTANT: Never grant ALL martial weapons from taking the single-weapon feat
+  // `feat:martial_weapon_proficiency` or EitR `feat:weapon_proficiency` — scope strictly
+  // to chosen weapon(s) or weapon group(s)!
   const ownedFeats = buildOwnedFeatLookup(state, autoGrant.autoFeats);
   if (ownedFeats.has("feat:heavy_armor_proficiency")) {
     profs.add("heavy_armor");
@@ -2126,11 +3120,36 @@ export function checkFeatPrerequisites(
   } else if (ownedFeats.has("feat:shield_proficiency_buckler")) {
     profs.add("buckler");
   }
-  if (ownedFeats.has("feat:martial_weapon_proficiency")) {
-    profs.add("martial_weapons");
-  }
   if (ownedFeats.has("feat:simple_weapon_proficiency")) {
     profs.add("simple_weapons");
+  }
+
+  // Lift weapon-specific / EitR weapon-group proficiency choices from ownedFeatChoices
+  if (state.ownedFeatChoices) {
+    for (const [rawKey, choices] of Object.entries(state.ownedFeatChoices)) {
+      const kNorm = normalizeFeatId(rawKey);
+      if (
+        kNorm === "feat:martial_weapon_proficiency" ||
+        kNorm === "feat:exotic_weapon_proficiency" ||
+        kNorm === "feat:weapon_proficiency"
+      ) {
+        for (const ch of choices) {
+          addWeaponOrGroupProficiency(ch, state.rulesetVariant, profs);
+        }
+      }
+    }
+  }
+  // Lift explicit parameterized proficiency feat IDs (e.g. feat:weapon_proficiency_heavy_blades)
+  for (const fid of ownedFeats) {
+    for (const pfx of [
+      "feat:martial_weapon_proficiency_",
+      "feat:exotic_weapon_proficiency_",
+      "feat:weapon_proficiency_",
+    ]) {
+      if (fid.startsWith(pfx) && fid.length > pfx.length) {
+        addWeaponOrGroupProficiency(fid.slice(pfx.length), state.rulesetVariant, profs);
+      }
+    }
   }
 
   // EitR 2021 blocks taking any of the 19 removed 1PP feats.
@@ -2148,16 +3167,37 @@ export function checkFeatPrerequisites(
     };
   }
 
-  const clauses =
+  const baseClauses =
     state.rulesetVariant === "eitr_2021" && feat.eitrPrerequisites !== undefined
       ? feat.eitrPrerequisites
       : feat.prerequisites;
+
+  const clauses: PrerequisiteClause[] = [...baseClauses];
+  if (
+    feat.casterLevelMin !== undefined &&
+    feat.casterLevelMin > 0 &&
+    !clauses.some((c) => c.kind === "caster-level")
+  ) {
+    clauses.push({ kind: "caster-level", min: feat.casterLevelMin });
+  }
+
+  const isCombatFeat =
+    feat.isCombatFeat === true ||
+    (feat.isCombatFeat !== false &&
+      Boolean(feat.types?.some((t) => t.trim().toLowerCase() === "combat")));
+
+  const featContext = {
+    featId: normId,
+    featName: feat.name,
+    isCombatFeat,
+    archIds,
+  };
 
   const missingPrerequisites: string[] = [];
   const satisfiedBy: string[] = [];
 
   for (const clause of clauses) {
-    const res = evaluateClause(clause, state, ownedFeats, activeFeatures, profs);
+    const res = evaluateClause(clause, state, ownedFeats, activeFeatures, profs, featContext);
     if (res.ok) {
       satisfiedBy.push(res.detail);
     } else {
@@ -2180,6 +3220,14 @@ export interface ScheduledFeatPick {
   readonly feat: FeatDefinition;
   readonly takenLevel: number;
   readonly selectionOrder?: number;
+  readonly choiceValue?: string;
+}
+
+export interface ScheduleValidationOptions {
+  readonly checkFeat?: (
+    feat: FeatDefinition,
+    state: ActorPrerequisiteState,
+  ) => PrerequisiteCheckResult;
 }
 
 export interface ScheduleValidationResult {
@@ -2187,6 +3235,15 @@ export interface ScheduleValidationResult {
   readonly hasCycle: boolean;
   readonly cycleNodes: readonly string[];
   readonly results: readonly PrerequisiteCheckResult[];
+}
+
+function getActivePrerequisiteClauses(
+  feat: FeatDefinition,
+  variant: RulesetVariant,
+): readonly PrerequisiteClause[] {
+  return variant === "eitr_2021" && feat.eitrPrerequisites !== undefined
+    ? feat.eitrPrerequisites
+    : feat.prerequisites;
 }
 
 function extractRequiredFeatIds(clauses: readonly PrerequisiteClause[]): string[] {
@@ -2203,20 +3260,41 @@ function extractRequiredFeatIds(clauses: readonly PrerequisiteClause[]): string[
 
 /**
  * Validates an entire level-by-level feat schedule for DAG acyclicity, chronological
- * prerequisite ordering, archetype conflicts, and ruleset compliance (1PP vs EitR 2021).
+ * prerequisite ordering, `1 <= takenLevel <= 20` bounds, duplicate non-repeatable rejection,
+ * distinct non-empty choice enforcement (`requiresDistinctChoice`), archetype conflicts,
+ * and strict ruleset-scoped edge extraction (1PP vs EitR 2021).
  */
 export function validateFeatSchedule(
   picks: readonly ScheduledFeatPick[],
   stateAtLevel: (level: number, priorFeats: readonly string[]) => ActorPrerequisiteState,
+  options: ScheduleValidationOptions = {},
 ): ScheduleValidationResult {
-  // 1. Check feat dependency graph for cycles (Kahn / DFS).
+  const checkFeatFn = options.checkFeat ?? checkFeatPrerequisites;
+
+  // Determine ruleset variant per pick for strict ruleset-scoped edge extraction
+  const variantForPick = (pick: ScheduledFeatPick): RulesetVariant => {
+    const safeLvl = Number.isInteger(pick.takenLevel)
+      ? Math.max(1, Math.min(20, pick.takenLevel))
+      : 1;
+    return stateAtLevel(safeLvl, []).rulesetVariant;
+  };
+
+  // 1. Check feat dependency graph for cycles (DFS using ruleset-scoped edges ONLY).
   const adj = new Map<string, string[]>();
   const allNodes = new Set<string>();
   for (const pick of picks) {
     const id = normalizeFeatId(pick.feat.id);
     allNodes.add(id);
-    const deps = extractRequiredFeatIds(pick.feat.prerequisites);
-    adj.set(id, deps);
+    const activeClauses = getActivePrerequisiteClauses(pick.feat, variantForPick(pick));
+    const deps = extractRequiredFeatIds(activeClauses);
+    const prev = adj.get(id);
+    if (prev) {
+      for (const d of deps) {
+        if (!prev.includes(d)) prev.push(d);
+      }
+    } else {
+      adj.set(id, deps);
+    }
   }
 
   const visitState = new Map<string, 0 | 1 | 2>();
@@ -2253,10 +3331,8 @@ export function validateFeatSchedule(
 
   // 2. Group picks by takenLevel (strict ascending chronological order).
   // Within the same level:
-  // - If explicit distinct selectionOrder values are given, preserve exact selectionOrder
-  //   so dependent feats cannot precede their prerequisites (`takenLevel < depLevel || (takenLevel === depLevel && selectionOrder < depOrder)`).
-  // - If selectionOrder is omitted or tied, topologically sort same-level picks by feat dependencies
-  //   so valid same-level permutations (e.g., [Cleave@1, Power Attack@1]) are invariant while cycles still fail.
+  // - If explicit distinct selectionOrder values are given, preserve exact selectionOrder.
+  // - Otherwise, topologically sort same-level picks using ONLY active ruleset-scoped dependencies.
   const indexedPicks = picks.map((pick, idx) => ({ pick, idx }));
   const byLevel = new Map<number, Array<{ pick: ScheduledFeatPick; idx: number }>>();
   for (const item of indexedPicks) {
@@ -2280,19 +3356,18 @@ export function validateFeatSchedule(
       continue;
     }
 
-    // Topological sort within the same takenLevel (Kahn's algorithm, tie-broken by selectionOrder then original idx).
+    // Topological sort within the same takenLevel (Kahn's algorithm, ruleset-scoped edges ONLY)
     const sameLevelIds = new Set(group.map((g) => normalizeFeatId(g.pick.feat.id)));
     const inDegree = new Map<number, number>();
     const dependentsByFeatId = new Map<string, number[]>();
 
     for (const item of group) {
       const id = normalizeFeatId(item.pick.feat.id);
-      const rawDeps = extractRequiredFeatIds(item.pick.feat.prerequisites);
-      const eitrDeps = item.pick.feat.eitrPrerequisites
-        ? extractRequiredFeatIds(item.pick.feat.eitrPrerequisites)
-        : [];
+      const activeDeps = extractRequiredFeatIds(
+        getActivePrerequisiteClauses(item.pick.feat, variantForPick(item.pick)),
+      );
       const uniqueSameLevelDeps = new Set(
-        [...rawDeps, ...eitrDeps].filter((d) => d !== id && sameLevelIds.has(d)),
+        activeDeps.filter((d) => d !== id && sameLevelIds.has(d)),
       );
       inDegree.set(item.idx, uniqueSameLevelDeps.size);
       for (const depId of uniqueSameLevelDeps) {
@@ -2342,21 +3417,74 @@ export function validateFeatSchedule(
 
   const priorFeats: string[] = [];
   const results: PrerequisiteCheckResult[] = [];
+  const seenFeatCounts = new Map<string, number>();
+  const seenDistinctChoices = new Map<string, Set<string>>();
 
   for (const pick of ordered) {
+    const normId = normalizeFeatId(pick.feat.id);
+    const prevCount = seenFeatCounts.get(normId) ?? 0;
     const state = stateAtLevel(pick.takenLevel, priorFeats);
-    const baseRes = checkFeatPrerequisites(pick.feat, state);
+    const baseRes = checkFeatFn(pick.feat, state);
+    const extraErrors: string[] = [];
+
+    // 1. Taken level bounds: 1 <= takenLevel <= 20 (FeatSchedule.lean)
+    if (!Number.isInteger(pick.takenLevel) || pick.takenLevel < 1 || pick.takenLevel > 20) {
+      extraErrors.push(
+        `Feat "${pick.feat.name}" takenLevel must be an integer between 1 and 20 (got ${pick.takenLevel}).`,
+      );
+    }
+
+    // 2. firstLevelOnly check
     if (pick.feat.firstLevelOnly && pick.takenLevel > 1) {
-      const msg = `${pick.feat.name} can only be taken at 1st level (taken at level ${pick.takenLevel}).`;
+      extraErrors.push(
+        `${pick.feat.name} can only be taken at 1st level (taken at level ${pick.takenLevel}).`,
+      );
+    }
+
+    // 3. Duplicate non-repeatable feat rejection (CRB p. 112; FeatSchedule.lean noDuplicateNonRepeatable)
+    if (prevCount >= 1 && pick.feat.repeatable !== true) {
+      extraErrors.push(
+        `Duplicate non-repeatable feat "${pick.feat.name}" (${normId}) cannot be taken multiple times.`,
+      );
+    }
+
+    // 4. Distinct non-empty choice enforcement for requiresDistinctChoice feats
+    if (pick.feat.requiresDistinctChoice === true) {
+      const stateFallbackChoice = state.ownedFeatChoices?.[normId]?.[prevCount];
+      const rawChoice = pick.choiceValue !== undefined ? pick.choiceValue : stateFallbackChoice;
+      const normChoice = rawChoice !== undefined ? normalizeChoiceSlug(rawChoice) : "";
+      if (!normChoice) {
+        extraErrors.push(
+          `Feat "${pick.feat.name}" (${normId}) requires a non-empty distinct choice selection.`,
+        );
+      } else {
+        let choiceSet = seenDistinctChoices.get(normId);
+        if (!choiceSet) {
+          choiceSet = new Set<string>();
+          seenDistinctChoices.set(normId, choiceSet);
+        }
+        if (choiceSet.has(normChoice)) {
+          extraErrors.push(
+            `Duplicate choice "${rawChoice}" for feat "${pick.feat.name}" (${normId}); each pick requires a distinct choice.`,
+          );
+        } else {
+          choiceSet.add(normChoice);
+        }
+      }
+    }
+
+    if (extraErrors.length > 0) {
       results.push({
         ...baseRes,
         legal: false,
-        missingPrerequisites: [...baseRes.missingPrerequisites, msg],
+        missingPrerequisites: [...baseRes.missingPrerequisites, ...extraErrors],
       });
     } else {
       results.push(baseRes);
     }
-    priorFeats.push(normalizeFeatId(pick.feat.id));
+
+    seenFeatCounts.set(normId, prevCount + 1);
+    priorFeats.push(normId);
   }
 
   return {

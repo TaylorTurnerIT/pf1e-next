@@ -166,24 +166,24 @@ describe("Wave C6 Part 3 — Compiled Races Catalog", () => {
     expect(android.senses.lowLightVision).toBe(true);
   });
 
-  it("links compiled race slugs cleanly against real compiled_trait_rules.json (516 ARTs, 1584 traits)", () => {
-    expect(traitRules.traits.length).toBe(1584);
+  it("links compiled race slugs cleanly against real compiled_trait_rules.json (642 ARTs, 1988 traits)", () => {
+    expect(traitRules.traits.length).toBe(1988);
     const altCount = traitRules.racialTraits.filter((rt) => rt.isAlternate).length;
-    expect(altCount).toBe(516);
+    expect(altCount).toBe(642);
 
     const summary = getRaceCatalogSummary(racesCatalog.races, traitRules.racialTraits);
     expect(summary.totalRaces).toBe(80);
-    expect(summary.totalRacialTraitEntries).toBe(1112);
-    expect(summary.totalAlternateRacialTraits).toBe(516);
-    expect(summary.matchedTraitRaceSlugs.length).toBe(74);
+    expect(summary.totalRacialTraitEntries).toBe(1642);
+    expect(summary.totalAlternateRacialTraits).toBe(642);
+    expect(summary.matchedTraitRaceSlugs.length).toBe(75);
     expect(summary.racesWithArts).toBeGreaterThanOrEqual(50);
 
     const humanSummary = summary.perRace.find((p) => p.slug === "human");
-    expect(humanSummary?.alternateRacialTraits).toBe(42);
+    expect(humanSummary?.alternateRacialTraits).toBe(47);
     const elfSummary = summary.perRace.find((p) => p.slug === "elf");
-    expect(elfSummary?.alternateRacialTraits).toBe(36);
+    expect(elfSummary?.alternateRacialTraits).toBe(46);
     const dwarfSummary = summary.perRace.find((p) => p.slug === "dwarf");
-    expect(dwarfSummary?.alternateRacialTraits).toBe(36);
+    expect(dwarfSummary?.alternateRacialTraits).toBe(42);
   });
 });
 

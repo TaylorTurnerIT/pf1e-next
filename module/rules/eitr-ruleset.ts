@@ -20,13 +20,14 @@ import {
   isEitrUniversalPrereqSatisfied,
   isVitalStrikeLegal,
   normalizeFeatId,
+  validateFeatSchedule,
   type ActorPrerequisiteState,
   type FeatDefinition,
   type PrerequisiteCheckResult,
-  type PrerequisiteClause,
   type ScheduleValidationResult,
   type ScheduledFeatPick,
 } from "../engine/prerequisite-dag";
+import { getCompiledFeatPrereq, toFeatDefinition } from "./compiled-index";
 import {
   SpecificityTier,
   createRuleCitation,
@@ -134,6 +135,7 @@ export const EITR_EXTENDED_FEAT_ALIASES: Readonly<Record<string, readonly string
  * New/exclusive feats introduced by EitR 2021 that do NOT exist under strict `paizo_1pp`.
  */
 export const EITR_EXCLUSIVE_FEAT_IDS: readonly string[] = Object.freeze([
+  "feat:agile_combatant",
   "feat:deft_maneuvers",
   "feat:greater_hamstring",
   "feat:iron_guard",
@@ -641,6 +643,118 @@ export const EITR_FEAT_CATALOG: Readonly<Record<string, FeatDefinition>> = Objec
       },
     ],
   },
+  "feat:agile_combatant": {
+    id: "feat:agile_combatant",
+    name: "Agile Combatant",
+    types: ["combat"],
+    prerequisites: [],
+    eitrPrerequisites: [],
+  },
+  "feat:agile_maneuvers": {
+    id: "feat:agile_maneuvers",
+    name: "Agile Maneuvers",
+    types: ["combat"],
+    prerequisites: [],
+    eitrPrerequisites: [],
+  },
+  "feat:iron_guard": {
+    id: "feat:iron_guard",
+    name: "Iron Guard",
+    types: ["combat"],
+    prerequisites: [
+      { kind: "bab", min: 6 },
+      { kind: "feat", featId: "feat:shield_focus" },
+      { kind: "proficiency", proficiency: "shield:standard" },
+    ],
+    eitrPrerequisites: [
+      { kind: "bab", min: 6 },
+      { kind: "feat", featId: "feat:shield_focus" },
+      { kind: "proficiency", proficiency: "shield:standard" },
+    ],
+  },
+  "feat:powerful_stride": {
+    id: "feat:powerful_stride",
+    name: "Powerful Stride",
+    types: ["combat"],
+    prerequisites: [
+      { kind: "ability", ability: "str", min: 15 },
+      { kind: "ability", ability: "dex", min: 13 },
+      { kind: "feat", featId: "feat:nimble_moves" },
+    ],
+    eitrPrerequisites: [
+      { kind: "ability", ability: "str", min: 15 },
+      { kind: "ability", ability: "dex", min: 13 },
+      { kind: "feat", featId: "feat:nimble_moves" },
+    ],
+  },
+  "feat:whirling_cleave": {
+    id: "feat:whirling_cleave",
+    name: "Whirling Cleave",
+    types: ["combat"],
+    prerequisites: [
+      { kind: "ability", ability: "str", min: 13 },
+      { kind: "bab", min: 6 },
+      { kind: "feat", featId: "feat:cleave" },
+      { kind: "feat", featId: "feat:great_cleave" },
+    ],
+    eitrPrerequisites: [
+      { kind: "ability", ability: "str", min: 13 },
+      { kind: "bab", min: 6 },
+      { kind: "feat", featId: "feat:cleave" },
+      { kind: "feat", featId: "feat:great_cleave" },
+    ],
+  },
+  "feat:weapon_proficiency": {
+    id: "feat:weapon_proficiency",
+    name: "Weapon Proficiency",
+    types: ["combat"],
+    repeatable: true,
+    requiresDistinctChoice: true,
+    prerequisites: [],
+    eitrPrerequisites: [],
+  },
+  "feat:rapid_reload": {
+    id: "feat:rapid_reload",
+    name: "Rapid Reload",
+    types: ["combat"],
+    prerequisites: [
+      {
+        kind: "any-of",
+        clauses: [
+          { kind: "proficiency", proficiency: "weapon:crossbow" },
+          { kind: "proficiency", proficiency: "weapon:firearm" },
+        ],
+      },
+    ],
+    eitrPrerequisites: [
+      {
+        kind: "any-of",
+        clauses: [
+          { kind: "proficiency", proficiency: "weapon:weapon_from_selected_group_crossbows" },
+          { kind: "proficiency", proficiency: "weapon:weapon_from_selected_group_thrown" },
+        ],
+      },
+    ],
+  },
+  "feat:natural_spell": {
+    id: "feat:natural_spell",
+    name: "Natural Spell",
+    types: ["general"],
+    prerequisites: [
+      { kind: "ability", ability: "wis", min: 13 },
+      { kind: "class-feature", featureTag: "wild_shape" },
+    ],
+    eitrPrerequisites: [
+      { kind: "ability", ability: "wis", min: 13 },
+      {
+        kind: "any-of",
+        clauses: [
+          { kind: "class-feature", featureTag: "change_shape" },
+          { kind: "class-feature", featureTag: "wild_shape" },
+        ],
+      },
+    ],
+  },
 });
 
 /* -------------------------------------------------------------------------- */
@@ -1046,7 +1160,7 @@ export function buildEitrSyntheticRules(
     rules.push(dodgeAooBonus);
   }
 
-  // 7. Consolidated Deft Maneuvers & Powerful Maneuvers (+2 CMB & CMD)
+  // 7. Consolidated Deft Maneuvers & Powerful Maneuvers (+2 CMB & CMD; Feint is move-action, NOT +2 CMB/CMD!)
   if (owned.has("feat:deft_maneuvers")) {
     const deftMod: FlatModifierRule = {
       key: "FlatModifier",
@@ -1061,7 +1175,6 @@ export function buildEitrSyntheticRules(
           or: [
             "maneuver:trip",
             "maneuver:disarm",
-            "maneuver:feint",
             "maneuver:dirty-trick",
             "maneuver:reposition",
             "maneuver:steal",
@@ -1071,7 +1184,21 @@ export function buildEitrSyntheticRules(
       rulesetScope: "eitr_2021",
       citation: CITE_EITR(15),
     };
-    rules.push(deftMod);
+    const deftMoveFeint: RollOptionRule = {
+      key: "RollOption",
+      id: "eitr-deft-maneuvers-move-feint",
+      label: "Deft Maneuvers (Move-Action Feint)",
+      sourceTag: "eitr:deft-maneuvers:move-feint",
+      domain: "maneuver",
+      option: "self:maneuver:feint-move-action",
+      toggleable: false,
+      defaultValue: true,
+      placement: "hidden",
+      actionCost: "move",
+      rulesetScope: "eitr_2021",
+      citation: CITE_EITR(15),
+    };
+    rules.push(deftMod, deftMoveFeint);
   }
 
   if (owned.has("feat:powerful_maneuvers")) {
@@ -1114,6 +1241,37 @@ export function buildEitrSyntheticRules(
       citation: CITE_EITR(30),
     };
     rules.push(grappleMod);
+  }
+
+  // 7b. Greater Maneuver feats (+2 untyped CMB stacking with Deft/Powerful/Unarmed Combatant)
+  const greaterManeuverSpecs: ReadonlyArray<readonly [string, string, string]> = [
+    ["feat:greater_trip", "maneuver:trip", "Greater Trip"],
+    ["feat:greater_disarm", "maneuver:disarm", "Greater Disarm"],
+    ["feat:greater_dirty_trick", "maneuver:dirty-trick", "Greater Dirty Trick"],
+    ["feat:greater_reposition", "maneuver:reposition", "Greater Reposition"],
+    ["feat:greater_steal", "maneuver:steal", "Greater Steal"],
+    ["feat:greater_bull_rush", "maneuver:bull-rush", "Greater Bull Rush"],
+    ["feat:greater_drag", "maneuver:drag", "Greater Drag"],
+    ["feat:greater_overrun", "maneuver:overrun", "Greater Overrun"],
+    ["feat:greater_sunder", "maneuver:sunder", "Greater Sunder"],
+    ["feat:greater_hamstring", "maneuver:hamstring", "Greater Hamstring"],
+    ["feat:greater_grapple", "maneuver:grapple", "Greater Grapple"],
+  ];
+  for (const [featId, maneuverPred, featLabel] of greaterManeuverSpecs) {
+    if (!owned.has(featId)) continue;
+    const greaterMod: FlatModifierRule = {
+      key: "FlatModifier",
+      id: `eitr-${featId.replace(/^feat:/, "").replace(/_/g, "-")}-cmb`,
+      label: `${featLabel} (+2 CMB)`,
+      sourceTag: `eitr:${featId.replace(/^feat:/, "").replace(/_/g, "-")}`,
+      selector: "cmb",
+      value: 2,
+      bonusType: "untyped",
+      predicate: [maneuverPred],
+      rulesetScope: "eitr_2021",
+      citation: CITE_EITR(18),
+    };
+    rules.push(greaterMod);
   }
 
   // 8. Two-Weapon Fighting / Greater Two-Weapon Fighting scaling (ElephantInTheRoom.lean:241, Master Spec v2.5 L3.3)
@@ -1235,7 +1393,7 @@ export function evaluateEitrActorCapabilities(
   const weaponFinesseOk = isEitrFinesseWeapon(actorState.equippedWeapon, "eitr_2021");
   const maneuverNorm = actorState.activeManeuver ? normalizeManeuverSlug(actorState.activeManeuver) : null;
   const weaponUsesDexToCmb = hasAgileCombatant
-    || (weaponFinesseOk && (maneuverNorm === null || EITR_FINESSE_CMB_SET.has(maneuverNorm)));
+    || (weaponFinesseOk && maneuverNorm !== null && EITR_FINESSE_CMB_SET.has(maneuverNorm));
 
   const hasDeft = owned.has("feat:deft_maneuvers");
   const hasPowerful = owned.has("feat:powerful_maneuvers");
@@ -1300,22 +1458,31 @@ export function evaluateEitrActorCapabilities(
 /**
  * Check feat legality with full 1PP vs EitR 2021 isolation:
  * - Blocks all 19 removed 1PP feats under `eitr_2021`.
- * - Blocks all 10 EitR-exclusive feats (e.g. `Savage Charge`, `Deft Maneuvers`, `Powerful Maneuvers`)
+ * - Blocks all 11 EitR-exclusive feats (including `Agile Combatant`, `Savage Charge`, `Deft Maneuvers`, `Powerful Maneuvers`)
  *   under strict `paizo_1pp`.
+ * - Resolves string feat IDs against `EITR_FEAT_CATALOG` and the loaded `CompiledRuleIndex`;
+ *   fails closed on unknown feat IDs (never falls back to `prerequisites: []`).
  * - Expands extended EitR feat aliases (including APG Dirty Trick / Reposition / Steal / Drag).
  */
 export function checkEitrFeatLegality(
   featOrId: string | FeatDefinition,
   state: ActorPrerequisiteState,
 ): PrerequisiteCheckResult {
-  const feat: FeatDefinition = typeof featOrId === "string"
-    ? (EITR_FEAT_CATALOG[normalizeFeatId(featOrId)] ?? {
-      id: normalizeFeatId(featOrId),
-      name: featOrId,
-      prerequisites: [],
-    })
-    : featOrId;
-  const normId = normalizeFeatId(feat.id);
+  let feat: FeatDefinition | undefined;
+  let normId: string;
+  if (typeof featOrId === "string") {
+    normId = normalizeFeatId(featOrId);
+    feat = EITR_FEAT_CATALOG[normId];
+    if (!feat) {
+      const compiledNode = getCompiledFeatPrereq(normId);
+      if (compiledNode) {
+        feat = toFeatDefinition(compiledNode);
+      }
+    }
+  } else {
+    feat = featOrId;
+    normId = normalizeFeatId(featOrId.id);
+  }
 
   // Strict paizo_1pp isolation: reject EitR-exclusive feats!
   if (state.rulesetVariant === "paizo_1pp" && EITR_EXCLUSIVE_SET.has(normId)) {
@@ -1325,7 +1492,37 @@ export function checkEitrFeatLegality(
       rulesetVariant: "paizo_1pp",
       blockedByEitrRemoval: false,
       missingPrerequisites: [
-        `Feat "${feat.name}" (${normId}) is exclusive to optional Elephant in the Room (2021) and illegal under strict Paizo 1PP.`,
+        `Feat "${feat?.name ?? String(featOrId)}" (${normId}) is exclusive to optional Elephant in the Room (2021) and illegal under strict Paizo 1PP.`,
+      ],
+      satisfiedBy: [],
+      archetypeConflicts: [],
+    };
+  }
+
+  // EitR 2021 removed-feat check even if not found in compiled catalog
+  if (state.rulesetVariant === "eitr_2021" && isEitrRemovedFeat(normId)) {
+    return {
+      featId: normId,
+      legal: false,
+      rulesetVariant: "eitr_2021",
+      blockedByEitrRemoval: true,
+      missingPrerequisites: [
+        `Feat "${feat?.name ?? String(featOrId)}" (${normId}) is removed under Elephant in the Room (2021).`,
+      ],
+      satisfiedBy: [],
+      archetypeConflicts: [],
+    };
+  }
+
+  // Fail closed when string feat ID is absent from both EITR_FEAT_CATALOG and CompiledRuleIndex
+  if (!feat) {
+    return {
+      featId: normId,
+      legal: false,
+      rulesetVariant: state.rulesetVariant,
+      blockedByEitrRemoval: false,
+      missingPrerequisites: [
+        `Unknown feat "${String(featOrId)}" (${normId}) not found in EitR or compiled feat catalog.`,
       ],
       satisfiedBy: [],
       archetypeConflicts: [],
@@ -1347,95 +1544,20 @@ export function checkEitrFeatLegality(
   return checkFeatPrerequisites(feat, state);
 }
 
-function extractClauseFeatDeps(clauses: readonly PrerequisiteClause[]): string[] {
-  const deps: string[] = [];
-  for (let i = 0; i < clauses.length; i += 1) {
-    const clause = clauses[i]!;
-    if (clause.kind === "feat") {
-      deps.push(normalizeFeatId(clause.featId));
-    } else if (clause.kind === "all-of" || clause.kind === "any-of") {
-      deps.push(...extractClauseFeatDeps(clause.clauses));
-    }
-  }
-  return deps;
-}
-
 /**
  * Validate a chronological level-by-level feat schedule under `paizo_1pp` or `eitr_2021`,
- * enforcing variant-aware DAG acyclicity, Point-Blank Shot -> Precise Shot ordering flip,
- * removed feat bans, and strict 1PP isolation.
+ * routing directly through hardened `validateFeatSchedule` (enforcing variant-aware DAG
+ * acyclicity, `1 <= takenLevel <= 20`, `firstLevelOnly`, duplicate non-repeatable rejection,
+ * distinct non-empty choice enforcement, Point-Blank Shot -> Precise Shot ordering flip,
+ * removed feat bans, and strict 1PP isolation).
  */
 export function validateEitrFeatSchedule(
   picks: readonly ScheduledFeatPick[],
   stateAtLevel: (level: number, priorFeats: readonly string[]) => ActorPrerequisiteState,
 ): ScheduleValidationResult {
-  const ordered = [...picks].sort((a, b) => {
-    if (a.takenLevel !== b.takenLevel) return a.takenLevel - b.takenLevel;
-    return (a.selectionOrder ?? 0) - (b.selectionOrder ?? 0);
+  return validateFeatSchedule(picks, stateAtLevel, {
+    checkFeat: (feat, st) => checkEitrFeatLegality(feat, st),
   });
-
-  // 1. Evaluate picks chronologically and record active-variant dependency edges
-  const adj = new Map<string, string[]>();
-  const allNodes = new Set<string>();
-  const priorFeats: string[] = [];
-  const results: PrerequisiteCheckResult[] = [];
-
-  for (let i = 0; i < ordered.length; i += 1) {
-    const pick = ordered[i]!;
-    const st = stateAtLevel(pick.takenLevel, priorFeats);
-    const id = normalizeFeatId(pick.feat.id);
-    allNodes.add(id);
-    const activeClauses = st.rulesetVariant === "eitr_2021" && pick.feat.eitrPrerequisites !== undefined
-      ? pick.feat.eitrPrerequisites
-      : pick.feat.prerequisites;
-    adj.set(id, extractClauseFeatDeps(activeClauses));
-
-    const r = checkEitrFeatLegality(pick.feat, st);
-    results.push(r);
-    priorFeats.push(id);
-  }
-
-  // 2. Variant-aware cycle detection (DFS)
-  const visitState = new Map<string, 0 | 1 | 2>();
-  const cycleNodes: string[] = [];
-  let hasCycle = false;
-
-  const dfs = (node: string, stack: string[]) => {
-    visitState.set(node, 1);
-    stack.push(node);
-    const deps = adj.get(node) ?? [];
-    for (let i = 0; i < deps.length; i += 1) {
-      const dep = deps[i]!;
-      if (!allNodes.has(dep)) continue;
-      const st = visitState.get(dep) ?? 0;
-      if (st === 1) {
-        hasCycle = true;
-        const idx = stack.indexOf(dep);
-        if (idx >= 0) {
-          for (const cyc of stack.slice(idx)) {
-            if (!cycleNodes.includes(cyc)) cycleNodes.push(cyc);
-          }
-        }
-      } else if (st === 0) {
-        dfs(dep, stack);
-      }
-    }
-    stack.pop();
-    visitState.set(node, 2);
-  };
-
-  for (const node of allNodes) {
-    if ((visitState.get(node) ?? 0) === 0) {
-      dfs(node, []);
-    }
-  }
-
-  return {
-    legal: !hasCycle && results.every((r) => r.legal),
-    hasCycle,
-    cycleNodes,
-    results,
-  };
 }
 
 export {

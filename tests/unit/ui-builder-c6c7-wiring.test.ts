@@ -148,6 +148,9 @@ describe("Wave UI-1A — Live Character Builder UI Wiring (ARTs, Traits, Fractio
     expect(ekView.totalAdvancementLevels).toBe(1);
 
     // Prestigious Spellcaster recovers EK's dead L1 ONLY when favoredPrestigeClassId === "eldritch_knight"
+    // and the character owns both Favored Prestige Class and Prestigious Spellcaster feats (Paths of the Righteous).
+    legalEk = pickFeat(legalEk, "feat:favored_prestige_class", { index });
+    legalEk = pickFeat(legalEk, "feat:prestigious_spellcaster", { index });
     legalEk = setFavoredPrestigeClass(legalEk, "eldritch_knight");
     legalEk = setPrestigiousSpellcasterCount(legalEk, 1);
     legalCtx = prepareCharacterBuilderContext(legalEk, index);
@@ -479,6 +482,8 @@ describe("Wave UI-1A — Live Character Builder UI Wiring (ARTs, Traits, Fractio
     actions.toggleFractionalBaseBonuses.call(app, {}, { dataset: {} });
     actions.toggleCharacterTrait.call(app, {}, { dataset: { traitId: "trait:reactionary" } });
     actions.setDrawbackCount.call(app, {}, { dataset: { delta: "1" } });
+    actions.pickFeat.call(app, {}, { dataset: { featId: "feat:favored_prestige_class" } });
+    actions.pickFeat.call(app, {}, { dataset: { featId: "feat:prestigious_spellcaster" } });
     actions.setPrestigeClassLevel.call(app, {}, { dataset: { prestigeId: "eldritch_knight", delta: "1" } });
     actions.setPrestigeCastingTarget.call(app, {}, { dataset: { prestigeId: "eldritch_knight", targetClass: "wizard" } });
     actions.setFavoredPrestigeClass.call(app, {}, { dataset: { prestigeId: "eldritch_knight" } });

@@ -48,19 +48,25 @@ describe("Wave C7-A3 — Campaign-2 Differential Fuzz Fixes & Unimplemented Gaps
         "racial_trait:halfling:irrepressible:1amhsw",
       );
 
-      // Passing the bare colliding name "Irrepressible" (absent from traits[], present in racialTraits[]) MUST also fail closed!
+      // Passing a racial-trait-only name ("Adaptable Luck", absent from traits[], present in racialTraits[]) MUST also fail closed!
       let badNameState = ux.createCharacterBuilderState({
-        selectedCharacterTraitIds: ["Irrepressible"],
+        selectedCharacterTraitIds: ["Adaptable Luck"],
       });
       badNameState = ux.selectClass(badNameState, "fighter", 1, { mode: "replace", index: realTraitIndex });
       const badNameCtx = ux.prepareCharacterBuilderContext(badNameState, realTraitIndex);
       expect(badNameCtx.characterTraitValidation.legal).toBe(false);
-      expect(badNameCtx.characterTraitValidation.unknownCategoryTraitIds).toContain("Irrepressible");
+      expect(badNameCtx.characterTraitValidation.unknownCategoryTraitIds).toContain("Adaptable Luck");
     });
 
     it("does not misclassify Irrepressible or Wanderlust as general-category character traits in differential legality eval", () => {
-      // Confirm the real compiled pack has Irrepressible & Wanderlust ONLY under racialTraits
-      expect(realTraitIndex.getAllCompiledTraits().some((t) => t.name === "Irrepressible")).toBe(false);
+      // Wave 4B (#22.6 / #6.12): Irrepressible (faith) & Wanderlust (social) now emit cleanly as character traits
+      // alongside the distinct Halfling racial traits, with exact non-general categories.
+      expect(
+        realTraitIndex.getAllCompiledTraits().some((t) => t.name === "Irrepressible" && t.category === "faith"),
+      ).toBe(true);
+      expect(
+        realTraitIndex.getAllCompiledTraits().some((t) => t.name === "Wanderlust" && t.category === "social"),
+      ).toBe(true);
       expect(realTraitIndex.getAllCompiledRacialTraits().some((t) => t.name === "Irrepressible")).toBe(true);
       expect(realTraitIndex.getAllCompiledRacialTraits().some((t) => t.name === "Wanderlust")).toBe(true);
 

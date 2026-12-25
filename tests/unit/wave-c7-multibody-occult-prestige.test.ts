@@ -782,7 +782,7 @@ describe("prestige-and-fractional: 14-class catalog, single-target binding & Pre
         bab: 3,
         alignment: "CG",
         skillRanks: {},
-        feats: ["martial_weapon_proficiency"],
+        feats: ["martial_weapon_proficiency", "favored_prestige_class", "prestigious_spellcaster"],
         castingClasses: [
           { classSlug: "wizard", tradition: "arcane", baseLevels: 5, maxSpellLevel: 3 },
         ],
@@ -808,7 +808,7 @@ describe("prestige-and-fractional: 14-class catalog, single-target binding & Pre
         bab: 3,
         alignment: "CG",
         skillRanks: {},
-        feats: ["martial_weapon_proficiency"],
+        feats: ["martial_weapon_proficiency", "favored_prestige_class", "prestigious_spellcaster"],
         castingClasses: [
           { classSlug: "wizard", tradition: "arcane", baseLevels: 5, maxSpellLevel: 3 },
         ],
@@ -830,7 +830,7 @@ describe("prestige-and-fractional: 14-class catalog, single-target binding & Pre
         bab: 3,
         alignment: "N",
         skillRanks: { knowledge_arcana: 5 },
-        feats: [],
+        feats: ["favored_prestige_class", "prestigious_spellcaster"],
         castingClasses: [
           { classSlug: "sorcerer", tradition: "arcane", baseLevels: 5, maxSpellLevel: 2, isSpontaneous: true },
         ],

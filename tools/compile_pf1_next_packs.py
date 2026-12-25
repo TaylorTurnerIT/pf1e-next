@@ -477,9 +477,88 @@ RE_GEN_CLS_LVL = re.compile(
 RE_GEN_BAB = re.compile(r"\bbase attack bonus\s+\+(\d+)\b")
 RE_GEN_CLS_FEAT = re.compile(r"([a-z][a-z\s'\-]{1,36}?)\s+class\s+feature\b")
 RE_GEN_CAST_LVL = re.compile(
-    r"\bability to cast\s+(\d+)(?:st|nd|rd|th)-level\s+(?:(arcane|divine|psychic)\s+)?spells?\b"
+    r"\b(?:ability|able)\s+to\s+(?:cast|prepare)\s+(\d+)(?:st|nd|rd|th)-level\s+(?:(arcane|divine|psychic)\s+)?spells?\b"
+)
+RE_GEN_CAST_ANY = re.compile(
+    r"\b(?:(?:ability|able)\s+to\s+(?:cast|prepare)\s+(?:the\s+)?(?:(arcane|divine|psychic)\s+)?spells?\b|(arcane|divine|psychic)\s+spellcaster\b)"
 )
 RE_GEN_ALIGN_CLAUSE = re.compile(r"\balignment\b")
+RE_GLUED_SOURCEBOOK = re.compile(
+    r"(?<=[a-z])(?:ISWG|BotD|ACG|APG|ARG|ISG|CRB|GMG|HoG|CoT|DTT|PPC|UC|UM|OA|UI|UW|PU|MA|UE|HA|MC|VC|PA|AA|B[1-6])\b"
+)
+RE_SHARED_CLS_OR = re.compile(
+    rf"\b({_CLS_LVL_PAT_ALT})\s+or\s+({_CLS_LVL_PAT_ALT})\s+level\s+(\d+)(?:st|nd|rd|th)?\b"
+)
+RE_GEN_BASE_SAVE = re.compile(r"\bbase\s+(fortitude|reflex|will)\s+save\s+\+(\d+)\b")
+RE_GEN_SNEAK_DICE = re.compile(r"\bsneak\s+attack\s+\+?(\d+)d6\b")
+RE_GEN_CHANNEL_DICE = re.compile(r"\bchannel\s+(?:(positive|negative)\s+)?energy\s+(\d+)d6\b")
+RE_GEN_FEAT_TYPE_COUNT = re.compile(
+    r"\b(?:any|at\s+least)\s+(?:(\d+|one|two|three|four|five)\s+)?(critical|item\s+creation|teamwork|style|combat|grit|panache|performance|story|conduit|stare|targeting)\s+feats?\b"
+)
+
+KNOWN_RACE_ALIASES: Dict[str, Set[str]] = {
+    "human": {"human", "half-elf", "half-orc"},
+    "elf": {"elf", "half-elf"},
+    "orc": {"orc", "half-orc"},
+    "dwarf": {"dwarf"},
+    "halfling": {"halfling"},
+    "gnome": {"gnome"},
+    "half-elf": {"half-elf"},
+    "half-orc": {"half-orc"},
+    "tiefling": {"tiefling"},
+    "aasimar": {"aasimar"},
+    "tengu": {"tengu"},
+    "goblin": {"goblin"},
+    "hobgoblin": {"hobgoblin"},
+    "kobold": {"kobold"},
+    "catfolk": {"catfolk"},
+    "drow": {"drow"},
+    "ratfolk": {"ratfolk"},
+    "sylph": {"sylph"},
+    "undine": {"undine"},
+    "ifrit": {"ifrit"},
+    "oread": {"oread"},
+    "fetchling": {"fetchling"},
+    "dhampir": {"dhampir"},
+    "kitsune": {"kitsune"},
+    "nagaji": {"nagaji"},
+    "samsaran": {"samsaran"},
+    "strix": {"strix"},
+    "suli": {"suli"},
+    "vanara": {"vanara"},
+    "vishkanya": {"vishkanya"},
+    "wayang": {"wayang"},
+    "grippli": {"grippli"},
+    "changeling": {"changeling"},
+    "duergar": {"duergar"},
+    "gillman": {"gillman"},
+    "merfolk": {"merfolk"},
+    "svirfneblin": {"svirfneblin"},
+    "android": {"android"},
+    "ganzi": {"ganzi"},
+    "aphorite": {"aphorite"},
+    "duskwalker": {"duskwalker"},
+    "lashunta": {"lashunta"},
+    "kasatha": {"kasatha"},
+    "skinwalker": {"skinwalker"},
+    "wyrwood": {"wyrwood"},
+    "wyvaran": {"wyvaran"},
+    "shabti": {"shabti"},
+}
+
+WORD_NUM_MAP: Dict[str, int] = {
+    "one": 1,
+    "two": 2,
+    "three": 3,
+    "four": 4,
+    "five": 5,
+}
+
+
+def strip_sourcebook_tags(text: str) -> str:
+    """Strip glued sourcebook abbreviations (e.g. `brawler's cunningACG`, `BodyguardAPG`) before lowercasing."""
+    return RE_GLUED_SOURCEBOOK.sub("", text or "")
+
 
 GENERALIZED_CLASS_FEATURE_TAGS: Dict[str, str] = {
     "channel energy": "channel_energy",
@@ -497,6 +576,7 @@ GENERALIZED_CLASS_FEATURE_TAGS: Dict[str, str] = {
     "smite good": "smite_good",
     "bane": "bane",
     "wild shape": "wild_shape",
+    "change shape": "change_shape",
     "wild empathy": "wild_empathy",
     "favored enemy": "favored_enemy",
     "favored terrain": "favored_terrain",
@@ -523,14 +603,18 @@ GENERALIZED_CLASS_FEATURE_TAGS: Dict[str, str] = {
     "arcane pool": "arcane_pool",
     "spell combat": "spell_combat",
     "spellstrike": "spellstrike",
+    "spell recall": "spell_recall",
     "judgment": "judgment",
     "challenge": "challenge",
     "revelation": "revelation",
     "oracle's curse": "oracles_curse",
+    "mystery": "mystery",
     "bloodline": "bloodline",
     "bloodrage": "bloodrage",
+    "blood casting": "blood_casting",
     "inspiration": "inspiration",
     "studied combat": "studied_combat",
+    "keen recollection": "keen_recollection",
     "arcane reservoir": "arcane_reservoir",
     "fervor": "fervor",
     "sacred weapon": "sacred_weapon",
@@ -539,6 +623,23 @@ GENERALIZED_CLASS_FEATURE_TAGS: Dict[str, str] = {
     "blessings": "blessings",
     "raging song": "raging_song",
     "martial flexibility": "martial_flexibility",
+    "brawler's flurry": "brawlers_flurry",
+    "brawler's cunning": "brawlers_cunning",
+    "still mind": "still_mind",
+    "slow fall": "slow_fall",
+    "tactician": "tactician",
+    "expert trainer": "expert_trainer",
+    "animal focus": "animal_focus",
+    "trap sense": "trap_sense",
+    "shared consciousness": "shared_consciousness",
+    "mental focus": "mental_focus",
+    "shield ally": "shield_ally",
+    "aura": "aura",
+    "monster lore": "monster_lore",
+    "stern gaze": "stern_gaze",
+    "quivering palm": "quivering_palm",
+    "woodland stride": "woodland_stride",
+    "cunning initiative": "cunning_initiative",
     "detect alignment": "detect_alignment",
     "detect evil": "detect_evil",
     "abundant step": "abundant_step",
@@ -546,6 +647,9 @@ GENERALIZED_CLASS_FEATURE_TAGS: Dict[str, str] = {
     "trapfinding": "trapfinding",
     "stunning fist": "stunning_fist",
     "rogue talent": "rogue_talents",
+    "ninja trick": "ninja_tricks",
+    "slayer talent": "slayer_talents",
+    "investigator talent": "investigator_talents",
     "rage power": "rage_powers",
     "magus arcana": "magus_arcana",
     "discovery": "discoveries",
@@ -3136,19 +3240,69 @@ def parse_prereq_skills(raw: str) -> List[List[Tuple[str, int]]]:
     return groups
 
 
+def _parse_single_alignment_term_py(term: str, in_or_list: bool = False) -> Optional[Set[str]]:
+    t = re.sub(r"\b(?:alignment|only|must|be|have|an|a|the)\b", " ", term.strip().lower())
+    t = re.sub(r"\s+", " ", t).strip(" .,;:")
+    if not t:
+        return None
+    if t in ("any", "none", "no restriction"):
+        return set(ALIGN_ALL)
+    if in_or_list and t == "neutral":
+        return {"N"}
+    matched_sets: List[Set[str]] = []
+    masked = t
+    for tok, aset in ALIGN_TOKENS:
+        pat = rf"(?<![a-z0-9_]){re.escape(tok)}(?![a-z0-9_])"
+        if re.search(pat, masked):
+            matched_sets.append(set(aset))
+            masked = re.sub(pat, " ", masked)
+    if not matched_sets:
+        return None
+    acc = set(ALIGN_ALL)
+    for ms in matched_sets:
+        acc &= ms
+    return acc
+
+
 def parse_alignment_clause_allowed(clause: str) -> Optional[Set[str]]:
     c = clause.strip().lower()
     if "alignment" not in c:
         return None
-    c = c.split("alignment", 1)[0] + " alignment"
-    allowed: Set[str] = set()
-    masked = c
-    for tok, aset in ALIGN_TOKENS:
-        pat = rf"\b{re.escape(tok)}\b"
-        if re.search(pat, masked):
-            allowed |= aset
-            masked = re.sub(pat, " ", masked)
-    return allowed if allowed else None
+    c = c.split("alignment", 1)[0].strip()
+    c_norm = re.sub(r"\s+", " ", c).strip(" .,;:")
+    if not c_norm or c_norm in ("any", "none", "no restriction"):
+        return set(ALIGN_ALL)
+
+    has_or = bool(re.search(r"\bor\b", c_norm))
+    if has_or:
+        raw_or_parts = [p.strip(" ,;") for p in re.split(r"(?:,\s*|\s+)or\s+", c_norm) if p.strip(" ,;")]
+        or_branches: List[str] = []
+        for part in raw_or_parts:
+            if "," in part and not re.search(r"\bnon-?", part):
+                or_branches.extend([sub.strip() for sub in part.split(",") if sub.strip()])
+            else:
+                or_branches.append(part)
+    else:
+        or_branches = [c_norm]
+
+    union_allowed: Set[str] = set()
+    any_parsed = False
+    for branch in or_branches:
+        conj_parts = [p.strip() for p in re.split(r"\s*,\s*|\s+and\s+", branch) if p.strip()]
+        if not conj_parts:
+            continue
+        branch_set: Optional[Set[str]] = None
+        branch_ok = True
+        for cp in conj_parts:
+            parsed = _parse_single_alignment_term_py(cp, in_or_list=(has_or and len(or_branches) > 1))
+            if parsed is None:
+                branch_ok = False
+                break
+            branch_set = parsed if branch_set is None else (branch_set & parsed)
+        if branch_ok and branch_set is not None:
+            any_parsed = True
+            union_allowed |= branch_set
+    return union_allowed if any_parsed else None
 
 
 def normalize_feat_types(raw_type: str) -> List[str]:
@@ -3246,6 +3400,31 @@ def _parse_proficiency_phrase_group(phrase: str) -> List[Dict[str, Any]]:
     """
     p = re.sub(r"\s+", " ", phrase.strip().lower()).rstrip(".;:")
     if not p:
+        return []
+
+    # EitR 2021 weapon-group proficiency phrase: e.g.
+    # "at least one weapon from selected group (crossbows or thrown)"
+    m_sel_grp = re.fullmatch(
+        r"(?:at least one\s+)?weapon from selected group\s*\(([^)]+)\)",
+        p,
+    )
+    if m_sel_grp:
+        grp_raw = m_sel_grp.group(1).strip()
+        grp_parts = [x.strip() for x in re.split(r",\s*(?:or\s+)?|\s+or\s+", grp_raw) if x.strip()]
+        grp_tokens: List[str] = []
+        for gp in grp_parts:
+            gslug = slugify(gp)
+            if gslug:
+                tok = f"weapon:weapon_from_selected_group_{gslug}"
+                if tok not in grp_tokens:
+                    grp_tokens.append(tok)
+        if len(grp_tokens) > 1:
+            return [{
+                "kind": "any-of",
+                "clauses": [{"kind": "proficiency", "proficiency": t} for t in grp_tokens],
+            }]
+        if len(grp_tokens) == 1:
+            return [{"kind": "proficiency", "proficiency": grp_tokens[0]}]
         return []
 
     # Handle shared trailing noun: "medium or heavy armor" / "light or heavy shields"
@@ -3415,6 +3594,16 @@ def parse_textual_proficiencies(prereq_text: str, prereq_feats: Sequence[str]) -
     return out
 
 
+def _match_known_class_feature_tag(raw_phrase: str) -> Optional[str]:
+    p_clean = re.sub(r"\s+class\s+feature.*$", "", raw_phrase.strip()).strip()
+    p_clean = re.sub(r"^(?:ability|able)\s+to\s+use\s+", "", p_clean).strip()
+    p_clean = re.sub(r"^(?:the|a|an)\s+", "", p_clean).strip()
+    for fk in sorted(GENERALIZED_CLASS_FEATURE_TAGS, key=len, reverse=True):
+        if p_clean == fk or p_clean.endswith(f" {fk}"):
+            return GENERALIZED_CLASS_FEATURE_TAGS[fk]
+    return None
+
+
 def parse_feat_prerequisites(
     name: str,
     bab: int,
@@ -3422,6 +3611,8 @@ def parse_feat_prerequisites(
     prereq_feats: Sequence[str],
     prereq_skills: str,
     prereq_text: str,
+    known_feat_by_norm: Optional[Dict[str, str]] = None,
+    known_spell_norms: Optional[Set[str]] = None,
 ) -> Tuple[List[Dict[str, Any]], Optional[int]]:
     """
     Parse a feat's structured + text prerequisites into `PrerequisiteClause[]`
@@ -3430,6 +3621,8 @@ def parse_feat_prerequisites(
     """
     clauses: List[Dict[str, Any]] = []
     seen: Set[str] = set()
+    feat_lookup = known_feat_by_norm or {}
+    spell_lookup = known_spell_norms or set()
 
     def push(c: Dict[str, Any]) -> None:
         sig = json.dumps(c, sort_keys=True, separators=(",", ":"))
@@ -3443,11 +3636,13 @@ def parse_feat_prerequisites(
         if isinstance(v, (int, float)) and int(v) > 0:
             push({"kind": "ability", "ability": ab_k, "min": int(v)})
 
-    # 2. Prerequisite feats (handling `|` OR groups)
+    # 2. Prerequisite feats (stripping glued sourcebook suffixes & handling `|` OR groups)
+    cleaned_prereq_feats: List[str] = []
     for pf in prereq_feats:
-        raw_pf = str(pf).strip()
+        raw_pf = strip_sourcebook_tags(str(pf)).strip()
         if not raw_pf:
             continue
+        cleaned_prereq_feats.append(raw_pf)
         if "|" in raw_pf:
             alts = [normalize_feat_id(x) for x in raw_pf.split("|") if x.strip()]
             alts = [a for a in alts if a != "feat:"]
@@ -3461,7 +3656,7 @@ def parse_feat_prerequisites(
                 push({"kind": "feat", "featId": fid})
 
     # 3. Prerequisite skills (handling `|` OR groups)
-    for or_group in parse_prereq_skills(prereq_skills):
+    for or_group in parse_prereq_skills(strip_sourcebook_tags(prereq_skills or "")):
         if len(or_group) == 1:
             sk, rk = or_group[0]
             push({"kind": "skill", "skill": sk, "minRanks": rk})
@@ -3471,31 +3666,34 @@ def parse_feat_prerequisites(
                 "clauses": [{"kind": "skill", "skill": sk, "minRanks": rk} for sk, rk in or_group],
             })
 
-    ptxt = (prereq_text or "").lower().strip()
+    clean_prereq_text = strip_sourcebook_tags(prereq_text or "")
+    ptxt = clean_prereq_text.lower().strip()
     fn_l = name.strip().lower()
     has_see_special = "see special" in ptxt
     ptxt_clauses = [c.strip() for c in re.split(r"[,;]+", ptxt.rstrip(".")) if c.strip()]
 
-    # Caster level (returned separately so PrerequisiteClause union stays exact)
+    # Caster level (emitted BOTH as a `{ kind: "caster-level" }` clause AND preserved in `casterLevelMin`)
     caster_level_min: Optional[int] = None
     m_cl = re.search(r"caster level\s+(\d+)", ptxt)
     if m_cl:
         caster_level_min = int(m_cl.group(1))
+        push({"kind": "caster-level", "min": caster_level_min})
 
     # Character level
     m_chl = re.search(r"character level\s+(\d+)", ptxt)
     if m_chl:
         push({"kind": "character-level", "minLevel": int(m_chl.group(1))})
 
-    # Shape 1: Class-level (`<class> level Nth` / `Nth-level <class>`) + disjunctive `or` (with BAB)
+    # Shape 1: Class-level (`<class> level Nth` / `Nth-level <class>`) + shared-suffix & disjunctive `or` (with BAB)
     bab_in_disjunct: Set[int] = set()
     for clause in ptxt_clauses:
-        cls_matches = list(RE_GEN_CLS_LVL.finditer(clause))
+        norm_clause = RE_SHARED_CLS_OR.sub(r"\1 level \3th or \2 level \3th", clause)
+        cls_matches = list(RE_GEN_CLS_LVL.finditer(norm_clause))
         if not cls_matches:
             continue
-        bab_matches = list(RE_GEN_BAB.finditer(clause))
-        has_or = " or " in f" {clause} "
-        n_or_parts = len(clause.split(" or ")) if has_or else 1
+        bab_matches = list(RE_GEN_BAB.finditer(norm_clause))
+        has_or = " or " in f" {norm_clause} "
+        n_or_parts = len(norm_clause.split(" or ")) if has_or else 1
         if has_or and (len(cls_matches) + len(bab_matches)) < n_or_parts:
             continue
         sub_clauses: List[Dict[str, Any]] = []
@@ -3514,7 +3712,7 @@ def parse_feat_prerequisites(
             for sc in sub_clauses:
                 push(sc)
 
-    # Shape 3: Spell-level casting (`ability to cast Nth-level [arcane|divine|psychic] spells`)
+    # Shape 3: Spell-level casting (`ability/able to cast/prepare Nth-level [arcane|divine|psychic] spells`)
     # Excludes Alchemist extracts per Paizo FAQ 2013!
     for clause in ptxt_clauses:
         m_cast = RE_GEN_CAST_LVL.search(clause)
@@ -3538,55 +3736,139 @@ def parse_feat_prerequisites(
         else:
             push(cast_clause)
 
+    # Shape 3b: Non-ordinal spellcasting prerequisites (`ability to cast [arcane|divine|psychic] spells`,
+    # `[arcane|divine|psychic] spellcaster`, and `Psychic Sensitivity or ability to cast psychic spells`).
+    for clause in ptxt_clauses:
+        if RE_GEN_CAST_LVL.search(clause):
+            continue
+        m_cast_any = RE_GEN_CAST_ANY.search(clause)
+        if not m_cast_any:
+            continue
+        if " or " in f" {clause} ":
+            if "spell-like abilit" in clause:
+                continue
+            parts_c = [p.strip() for p in clause.split(" or ") if p.strip()]
+            branch_c: List[Dict[str, Any]] = []
+            all_c_parsed = True
+            for p_c in parts_c:
+                m_pc = RE_GEN_CAST_ANY.search(p_c)
+                if m_pc:
+                    kf_pc = m_pc.group(1) or m_pc.group(2) or "any"
+                    branch_c.append({"kind": "spell-level", "minSpellLevel": 1, "tradition": kf_pc})
+                    continue
+                if p_c.startswith("psychic sensitivity"):
+                    branch_c.append({"kind": "feat", "featId": "feat:psychic_sensitivity"})
+                    continue
+                all_c_parsed = False
+                break
+            if all_c_parsed and branch_c:
+                if len(branch_c) > 1:
+                    push({"kind": "any-of", "clauses": branch_c})
+                else:
+                    push(branch_c[0])
+            continue
+        k_filt_any = m_cast_any.group(1) or m_cast_any.group(2) or "any"
+        push({"kind": "spell-level", "minSpellLevel": 1, "tradition": k_filt_any})
+
     # Unconditional BAB (skip if already captured in a disjunctive `or` like Chokehold!)
     if isinstance(bab, (int, float)) and int(bab) > 0 and int(bab) not in bab_in_disjunct:
         push({"kind": "bab", "min": int(bab)})
 
-    # Shape 2: Class-feature (`<X> class feature`, disjunctive `or` aware)
+    # Shape 2: Class-feature (`<X> class feature`) with negated-CF detection & typed mixed-OR branch parsers
     emitted_ftags: Set[str] = set()
+    _RE_MIXED_SKILL_BRANCH = re.compile(r"^([a-z][a-z\s'\-\(\)]+?)\s+(\d+)\s+ranks?$")
+
+    def _parse_mixed_or_branch(p: str) -> Optional[Dict[str, Any]]:
+        p_s = p.strip()
+        if not p_s:
+            return None
+        # 1. Skill rank branch ("craft (poison) 6 ranks")
+        m_sk = _RE_MIXED_SKILL_BRANCH.match(p_s)
+        if m_sk:
+            sk_raw = m_sk.group(1).strip()
+            # Title-case canonical skill label
+            sk_label = sk_raw.title().replace(" ( ", " (")
+            return {"kind": "skill", "skill": sk_label, "minRanks": int(m_sk.group(2))}
+        # 2. Known class feature ("grit class feature", "brawler's cunning class feature", "poison use class feature")
+        cf_tag = _match_known_class_feature_tag(p_s)
+        if cf_tag is not None:
+            return {"kind": "class-feature", "featureTag": cf_tag}
+        # 3. Alternative feat ("the amateur gunslinger feat", "combat expertise")
+        p_feat = re.sub(r"^(?:the\s+)?", "", p_s).strip()
+        p_feat = re.sub(r"\s+feat$", "", p_feat).strip()
+        if p_feat:
+            f_hit = feat_lookup.get(norm_name(p_feat))
+            if f_hit:
+                return {"kind": "feat", "featId": f_hit}
+        # 4. Alternative named spell ("cast dimension door", "ability to cast dimension door")
+        m_cast_sp = re.search(r"(?:ability to |able to )?cast\s+([a-z][a-z\s'\-]+)$", p_s)
+        if m_cast_sp:
+            sp_nm = m_cast_sp.group(1).strip()
+            if not spell_lookup or norm_name(sp_nm) in spell_lookup:
+                return {"kind": "spell-access", "spellName": sp_nm}
+        # 5. Alternative class level
+        m_clvl = RE_GEN_CLS_LVL.search(p_s)
+        if m_clvl:
+            c_nm = m_clvl.group(1) or m_clvl.group(4)
+            c_rq = int(m_clvl.group(2) or m_clvl.group(3))
+            return {"kind": "class-level", "classTag": normalize_class_tag(c_nm), "minLevel": c_rq}
+        # 6. Alternative BAB
+        m_bab_b = RE_GEN_BAB.search(p_s)
+        if m_bab_b:
+            return {"kind": "bab", "min": int(m_bab_b.group(1))}
+        return None
+
     if not has_see_special:
         for clause in ptxt_clauses:
-            if "class feature" not in clause:
-                continue
-            if " or " in f" {clause} ":
+            has_or = " or " in f" {clause} "
+            if has_or and ("class feature" in clause or "rank" in clause):
                 parts = [p.strip() for p in clause.split(" or ") if p.strip()]
-                matched_tags: List[str] = []
-                for p in parts:
-                    p_clean = re.sub(r"\s+class\s+feature.*$", "", p).strip()
-                    p_clean = re.sub(r"^(?:the|a|an)\s+", "", p_clean).strip()
-                    found_tag: Optional[str] = None
-                    for fk in sorted(GENERALIZED_CLASS_FEATURE_TAGS, key=len, reverse=True):
-                        if p_clean == fk or p_clean.endswith(f" {fk}"):
-                            found_tag = GENERALIZED_CLASS_FEATURE_TAGS[fk]
+                if len(parts) >= 2:
+                    parsed_branches: List[Dict[str, Any]] = []
+                    all_parsed = True
+                    for p in parts:
+                        br = _parse_mixed_or_branch(p)
+                        if br is None:
+                            all_parsed = False
                             break
-                    if not found_tag and p_clean and len(p_clean) <= 32:
-                        found_tag = slugify(p_clean)
-                    if found_tag and found_tag not in matched_tags:
-                        matched_tags.append(found_tag)
-                if len(matched_tags) > 1:
-                    push({"kind": "any-of", "clauses": [{"kind": "class-feature", "featureTag": t} for t in matched_tags]})
-                    emitted_ftags.update(matched_tags)
-                elif len(matched_tags) == 1:
-                    push({"kind": "class-feature", "featureTag": matched_tags[0]})
-                    emitted_ftags.add(matched_tags[0])
-            else:
-                for fm in RE_GEN_CLS_FEAT.finditer(clause):
-                    lbl = re.sub(r"^(?:the|a|an)\s+", "", fm.group(1).strip()).strip()
-                    found_tag = None
-                    for fk in sorted(GENERALIZED_CLASS_FEATURE_TAGS, key=len, reverse=True):
-                        if lbl == fk or lbl.endswith(f" {fk}"):
-                            found_tag = GENERALIZED_CLASS_FEATURE_TAGS[fk]
-                            break
-                    if not found_tag and lbl and len(lbl) <= 32:
-                        found_tag = slugify(lbl)
-                    if found_tag and found_tag not in emitted_ftags:
-                        emitted_ftags.add(found_tag)
+                        parsed_branches.append(br)
+                    if all_parsed and parsed_branches:
+                        for br in parsed_branches:
+                            if br.get("kind") == "class-feature":
+                                emitted_ftags.add(str(br["featureTag"]))
+                        if len(parsed_branches) > 1:
+                            push({"kind": "any-of", "clauses": parsed_branches})
+                        else:
+                            push(parsed_branches[0])
+                        continue
+            if "class feature" not in clause or has_or:
+                continue
+            is_negated_cf = bool(
+                re.search(r"\bno\s+levels\s+in\b|\bcannot\s+have\b|\bwithout\s+(?:the\s+)?", clause)
+            )
+            for fm in RE_GEN_CLS_FEAT.finditer(clause):
+                lbl = re.sub(r"^(?:the|a|an)\s+", "", fm.group(1).strip()).strip()
+                found_tag = _match_known_class_feature_tag(lbl)
+                if (
+                    not found_tag
+                    and lbl
+                    and len(lbl) <= 32
+                    and not re.search(r"\d|\branks?\b|\bcast\b|\bfeat\b|\blevel\b", lbl)
+                ):
+                    found_tag = slugify(lbl)
+                if found_tag and found_tag not in emitted_ftags:
+                    emitted_ftags.add(found_tag)
+                    if is_negated_cf:
+                        push({"kind": "not-class-feature", "featureTag": found_tag})
+                    else:
                         push({"kind": "class-feature", "featureTag": found_tag})
 
     if fn_l in EXPLICIT_FEAT_TO_FEATURE and EXPLICIT_FEAT_TO_FEATURE[fn_l] not in emitted_ftags:
-        ft = EXPLICIT_FEAT_TO_FEATURE[fn_l]
-        emitted_ftags.add(ft)
-        push({"kind": "class-feature", "featureTag": ft})
+        # Skip adding unconditional wild_shape when EitR Natural Spell already parsed "change shape or wild shape"
+        if not (fn_l == "natural spell" and "change_shape" in emitted_ftags):
+            ft = EXPLICIT_FEAT_TO_FEATURE[fn_l]
+            emitted_ftags.add(ft)
+            push({"kind": "class-feature", "featureTag": ft})
 
     # Shape 4: Alignment prerequisites (`<X> alignment`)
     if RE_GEN_ALIGN_CLAUSE.search(ptxt) and not has_see_special and "detect alignment" not in ptxt:
@@ -3601,8 +3883,84 @@ def parse_feat_prerequisites(
                 push({"kind": "alignment", "requirement": seg})
 
     # Shape 5: Generalized weapon / armor / shield proficiency prerequisites
-    for prof_node in parse_textual_proficiencies(prereq_text, prereq_feats):
+    for prof_node in parse_textual_proficiencies(clean_prereq_text, cleaned_prereq_feats):
         push(prof_node)
+
+    # Shape 6 (Wave 4B): Racial prerequisites (`Elf`, `Dwarf`, `dwarf, elf, or gnome`, etc.)
+    if not has_see_special:
+        for clause in ptxt_clauses:
+            c_race = re.sub(r"^(?:member of the\s+)?", "", clause).strip()
+            c_race = re.sub(r"\s+race$", "", c_race).strip()
+            if not c_race:
+                continue
+            if " or " in f" {c_race} ":
+                r_parts = [p.strip(" ,") for p in re.split(r"(?:,\s*|\s+)or\s+", c_race) if p.strip(" ,")]
+                expanded_r: List[str] = []
+                for rp in r_parts:
+                    if "," in rp:
+                        expanded_r.extend([x.strip() for x in rp.split(",") if x.strip()])
+                    else:
+                        expanded_r.append(rp)
+                if expanded_r and all(p in KNOWN_RACE_ALIASES for p in expanded_r):
+                    push({"kind": "race", "races": sorted(set(expanded_r))})
+            elif c_race in KNOWN_RACE_ALIASES:
+                push({"kind": "race", "races": [c_race]})
+
+    # Shape 7 (Wave 4B): Numeric feature dice (`Sneak attack +Xd6`, `Channel energy Xd6`) & unlabelled `ability to channel energy`
+    if not has_see_special:
+        for clause in ptxt_clauses:
+            if " or " in f" {clause} ":
+                continue
+            m_sa_d = RE_GEN_SNEAK_DICE.search(clause)
+            if m_sa_d:
+                push({"kind": "feature-dice", "feature": "sneak_attack", "minDice": int(m_sa_d.group(1))})
+            m_ch_d = RE_GEN_CHANNEL_DICE.search(clause)
+            if m_ch_d:
+                ch_pol = m_ch_d.group(1) or (
+                    "positive" if "positive" in clause else ("negative" if "negative" in clause else None)
+                )
+                ch_feat = (
+                    "channel_positive_energy"
+                    if ch_pol == "positive"
+                    else ("channel_negative_energy" if ch_pol == "negative" else "channel_energy")
+                )
+                push({"kind": "feature-dice", "feature": ch_feat, "minDice": int(m_ch_d.group(2))})
+            elif (
+                ("ability to channel energy" in clause or clause == "channel energy")
+                and "channel_energy" not in emitted_ftags
+            ):
+                emitted_ftags.add("channel_energy")
+                push({"kind": "class-feature", "featureTag": "channel_energy"})
+
+    # Shape 8 (Wave 4B): Base save prerequisites (`base Fortitude/Reflex/Will save +X`)
+    for clause in ptxt_clauses:
+        m_bsv = RE_GEN_BASE_SAVE.search(clause)
+        if m_bsv and " or " not in f" {clause} ":
+            sv_short = {"fortitude": "fort", "reflex": "ref", "will": "will"}[m_bsv.group(1)]
+            push({"kind": "base-save", "save": sv_short, "min": int(m_bsv.group(2))})
+
+    # Shape 9 (Wave 4B): Feat-type count prerequisites (`any two critical feats`, `any item creation feat`)
+    if not has_see_special:
+        for clause in ptxt_clauses:
+            if " or " in f" {clause} ":
+                continue
+            m_ftc = RE_GEN_FEAT_TYPE_COUNT.search(clause)
+            if m_ftc:
+                cnt_raw = (m_ftc.group(1) or "1").strip().lower()
+                cnt = int(cnt_raw) if cnt_raw.isdigit() else WORD_NUM_MAP.get(cnt_raw, 1)
+                ft_norm = re.sub(r"\s+", " ", m_ftc.group(2).strip().lower())
+                push({"kind": "feat-type-count", "featType": ft_norm, "minCount": cnt})
+
+    # Shape 10 (Wave 4B): Named-spell prerequisites (`ability/able to cast <spell>`)
+    if not has_see_special:
+        for clause in ptxt_clauses:
+            if " or " in f" {clause} " or "spell" in clause or "level" in clause or "class feature" in clause:
+                continue
+            m_nsp = re.search(r"\b(?:ability|able)\s+to\s+cast\s+([a-z][a-z\s'\-]+)$", clause)
+            if m_nsp:
+                sp_nm_req = m_nsp.group(1).strip()
+                if spell_lookup and norm_name(sp_nm_req) in spell_lookup:
+                    push({"kind": "spell-access", "spellName": sp_nm_req})
 
     return clauses, caster_level_min
 
@@ -3666,6 +4024,7 @@ def compile_feats_prereqs(
     eitr_raw: Dict[str, Any],
     feat_uuid_by_norm: Dict[str, str],
     feat_desc_by_norm: Optional[Dict[str, str]] = None,
+    known_spell_norms: Optional[Set[str]] = None,
 ) -> Dict[str, Any]:
     removed_ids = {normalize_feat_id(r["feat_id"]) for r in eitr_raw.get("removed_feats", []) if r.get("feat_id")}
     consolidated_map: Dict[str, Dict[str, Any]] = {}
@@ -3691,10 +4050,19 @@ def compile_feats_prereqs(
     shape_counts: Counter[str] = Counter()
 
     dag_path = ir_dir / "feats_dag.jsonl"
-    for line in dag_path.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        rec = json.loads(line)
+    raw_dag_records: List[Dict[str, Any]] = [
+        json.loads(line)
+        for line in dag_path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    known_feat_by_norm: Dict[str, str] = {}
+    for rec in raw_dag_records:
+        fid_r = normalize_feat_id(rec["id"])
+        known_feat_by_norm[norm_name(rec["name"])] = fid_r
+    for nm_rec in new_eitr_feats:
+        known_feat_by_norm[norm_name(nm_rec["name"])] = normalize_feat_id(nm_rec["name"])
+
+    for rec in raw_dag_records:
         fid = normalize_feat_id(rec["id"])
         if fid in seen_ids:
             continue
@@ -3709,6 +4077,8 @@ def compile_feats_prereqs(
             prereq_feats=rec.get("prerequisite_feats") or [],
             prereq_skills=rec.get("prerequisite_skills") or "",
             prereq_text=rec.get("prerequisites_text") or "",
+            known_feat_by_norm=known_feat_by_norm,
+            known_spell_norms=known_spell_norms,
         )
 
         # Count rule shapes for coverage report
@@ -3734,6 +4104,8 @@ def compile_feats_prereqs(
                 prereq_feats=pr.get("prerequisite_feats") or [],
                 prereq_skills="",
                 prereq_text=", ".join(pr.get("other") or []),
+                known_feat_by_norm=known_feat_by_norm,
+                known_spell_norms=known_spell_norms,
             )
         elif fid in altered_map:
             eitr_status = "altered"
@@ -3746,6 +4118,8 @@ def compile_feats_prereqs(
                 prereq_feats=after.get("prerequisite_feats") or [],
                 prereq_skills="",
                 prereq_text=", ".join(after.get("other") or []),
+                known_feat_by_norm=known_feat_by_norm,
+                known_spell_norms=known_spell_norms,
             )
         elif fid in wg_feat_ids:
             eitr_status = "altered"
@@ -3797,6 +4171,8 @@ def compile_feats_prereqs(
             prereq_feats=pr.get("prerequisite_feats") or [],
             prereq_skills="",
             prereq_text=", ".join(pr.get("other") or []),
+            known_feat_by_norm=known_feat_by_norm,
+            known_spell_norms=known_spell_norms,
         )
         status = "consolidated" if "consolidated" in (nm_rec.get("status") or "") else "new"
         entry = {
@@ -4802,18 +5178,20 @@ def compile_traits_pack(
                 if pr["key"] not in existing_keys and pr["key"] != "RollOption":
                     push([pr])
 
-        if rules:
-            for r in rules:
-                rule_counts[r["key"]] += 1
-            compiled_traits.append({
-                "traitId": tid,
-                "name": nm,
-                "uuid": doc["uuid"],
-                "category": (ir_t or {}).get("trait_category") or doc.get("subType") or "general",
-                "rules": rules,
-            })
+        # Wave 4B (#22.6 / #6.12): Always emit canonical traits (including prose-only with rules: [])
+        # so all 404 previously dropped IR traits (Adopted, Clever Wordplay, Criminal, Helpful,
+        # Internal Compass, Irrepressible, Killer, Hard to Kill, etc.) resolve cleanly.
+        for r in rules:
+            rule_counts[r["key"]] += 1
+        compiled_traits.append({
+            "traitId": tid,
+            "name": nm,
+            "uuid": doc["uuid"],
+            "category": (ir_t or {}).get("trait_category") or doc.get("subType") or "general",
+            "rules": rules,
+        })
 
-    # Also include any structured IR traits not matched by pf-traits YAML name
+    # Also include ALL remaining structured IR traits not matched by pf-traits YAML name
     for nn, ir_t in sorted(ir_traits_by_norm.items()):
         if nn in seen_trait_norms:
             continue
@@ -4835,22 +5213,25 @@ def compile_traits_pack(
                 )
             )
         valid_rules = [r for r in rules if not validate_rule_element_py(r)]
-        if valid_rules:
-            for r in valid_rules:
-                rule_counts[r["key"]] += 1
-            compiled_traits.append({
-                "traitId": tid,
-                "name": nm,
-                "category": ir_t.get("trait_category") or "general",
-                "rules": valid_rules,
-            })
+        for r in valid_rules:
+            rule_counts[r["key"]] += 1
+        compiled_traits.append({
+            "traitId": tid,
+            "name": nm,
+            "category": ir_t.get("trait_category") or "general",
+            "rules": valid_rules,
+        })
 
-    # Alternate Racial Traits
+    # Alternate Racial Traits (emit ALL content + IR ARTs, keeping rules: [] when prose-only)
+    seen_racial_norms: Set[str] = set()
+    seen_racial_ids: Set[str] = set()
     for doc in content_racial_traits:
         nm = doc["name"]
         nn = doc["normName"]
+        seen_racial_norms.add(nn)
         ir_rt = ir_racial_by_norm.get(nn)
         rtid = (ir_rt or {}).get("id") or f"racial_trait:{doc['slug']}"
+        seen_racial_ids.add(rtid)
         rules = []
         seen_sig = set()
 
@@ -4885,20 +5266,49 @@ def compile_traits_pack(
                 if pr["key"] not in existing_keys and pr["key"] != "RollOption":
                     push_rt([pr])
 
-        if rules:
-            for r in rules:
-                rule_counts[r["key"]] += 1
-            entry: Dict[str, Any] = {
-                "traitId": rtid,
-                "name": nm,
-                "uuid": doc["uuid"],
-                "race": (ir_rt or {}).get("race") or "",
-                "raceSlug": (ir_rt or {}).get("race_slug") or "",
-                "isAlternate": bool((ir_rt or {}).get("is_alternate", False)),
-                "replacesTraits": list((ir_rt or {}).get("replaces_traits") or []),
-                "rules": rules,
-            }
-            compiled_racial.append(entry)
+        for r in rules:
+            rule_counts[r["key"]] += 1
+        entry: Dict[str, Any] = {
+            "traitId": rtid,
+            "name": nm,
+            "uuid": doc["uuid"],
+            "race": (ir_rt or {}).get("race") or "",
+            "raceSlug": (ir_rt or {}).get("race_slug") or "",
+            "isAlternate": bool((ir_rt or {}).get("is_alternate", False)),
+            "replacesTraits": list((ir_rt or {}).get("replaces_traits") or []),
+            "rules": rules,
+        }
+        compiled_racial.append(entry)
+
+    # Also emit ALL remaining IR Alternate Racial Traits not matched by pf-racial-traits YAML
+    for nn, ir_rt in sorted(ir_racial_by_norm.items()):
+        rtid = ir_rt["id"]
+        if nn in seen_racial_norms or rtid in seen_racial_ids:
+            continue
+        nm = ir_rt["name"]
+        rules = []
+        if ir_rt.get("mechanics"):
+            rules.extend(
+                compile_prose_rules(
+                    name=nm,
+                    source_tag=rtid,
+                    desc=str(ir_rt["mechanics"]),
+                    is_trait=True,
+                    default_bonus_type="racial",
+                )
+            )
+        valid_rules = [r for r in rules if not validate_rule_element_py(r)]
+        for r in valid_rules:
+            rule_counts[r["key"]] += 1
+        compiled_racial.append({
+            "traitId": rtid,
+            "name": nm,
+            "race": ir_rt.get("race") or "",
+            "raceSlug": ir_rt.get("race_slug") or "",
+            "isAlternate": bool(ir_rt.get("is_alternate", True)),
+            "replacesTraits": list(ir_rt.get("replaces_traits") or []),
+            "rules": valid_rules,
+        })
 
     compiled_traits.sort(key=lambda x: (x["traitId"], x.get("uuid", "")))
     compiled_racial.sort(key=lambda x: (x["traitId"], x.get("uuid", "")))
@@ -5614,12 +6024,12 @@ def apply_curated_overrides_file(
         if it["id"] not in first_any_idx:
             first_any_idx[it["id"]] = i
 
-    existing_trait_ids: Set[str] = set()
-    existing_trait_norms: Set[str] = set()
+    existing_trait_by_id: Dict[str, Dict[str, Any]] = {}
+    existing_trait_by_norm: Dict[str, Dict[str, Any]] = {}
     if traits_pack is not None:
         for tr in traits_pack.get("traits", []):
-            existing_trait_ids.add(str(tr.get("traitId") or "").strip().lower())
-            existing_trait_norms.add(norm_name(str(tr.get("name") or "")))
+            existing_trait_by_id[str(tr.get("traitId") or "").strip().lower()] = tr
+            existing_trait_by_norm.setdefault(norm_name(str(tr.get("name") or "")), tr)
 
     for ov in payload.get("ruleOverrides", []):
         if ov.get("original_book_verified") is not False:
@@ -5651,7 +6061,22 @@ def apply_curated_overrides_file(
         if is_trait_override and traits_pack is not None:
             ov_name = str(ov.get("name") or "").strip()
             ov_norm = norm_name(ov_name)
-            if oid.lower() not in existing_trait_ids and ov_norm not in existing_trait_norms:
+            existing_tr = existing_trait_by_id.get(oid.lower()) or existing_trait_by_norm.get(ov_norm)
+            if existing_tr is not None:
+                # Apply curated rules & canonical curated traitId onto an existing trait
+                # (e.g., Fate's Favored previously dropped when prose-only now emitted with rules: [])
+                if not existing_tr.get("rules"):
+                    existing_tr["rules"] = rules
+                    existing_tr["original_book_verified"] = False
+                    if oid.lower() not in existing_trait_by_id:
+                        old_id = str(existing_tr.get("traitId") or "").strip().lower()
+                        if old_id in existing_trait_by_id:
+                            del existing_trait_by_id[old_id]
+                        existing_tr["traitId"] = oid
+                        existing_trait_by_id[oid.lower()] = existing_tr
+                    if ov.get("uuid") and not existing_tr.get("uuid"):
+                        existing_tr["uuid"] = str(ov["uuid"]).strip()
+            else:
                 raw_cat = str(ov.get("category") or "").strip().lower()
                 category = (
                     raw_cat
@@ -5659,16 +6084,17 @@ def apply_curated_overrides_file(
                     or CURATED_TRAIT_CATEGORY_FALLBACK.get(ov_norm, "")
                     or "general"
                 )
-                traits_pack["traits"].append({
+                new_tr = {
                     "traitId": oid,
                     "name": ov_name,
                     "uuid": str(ov["uuid"]).strip(),
                     "category": category,
                     "original_book_verified": False,
                     "rules": rules,
-                })
-                existing_trait_ids.add(oid.lower())
-                existing_trait_norms.add(ov_norm)
+                }
+                traits_pack["traits"].append(new_tr)
+                existing_trait_by_id[oid.lower()] = new_tr
+                existing_trait_by_norm[ov_norm] = new_tr
             applied += 1
             continue
 
@@ -5958,7 +6384,14 @@ def compile_all(
     # ------------------------------------------------------------------
     # Stage 2: Generalized Rule-Shape Lowering
     # ------------------------------------------------------------------
-    feats_pack = compile_feats_prereqs(ir_dir, eitr_raw, feat_uuid_by_norm, feat_desc_by_norm)
+    known_spell_norms: Set[str] = set(ir_spells_by_norm.keys()) | {d["normName"] for d in core_spells}
+    feats_pack = compile_feats_prereqs(
+        ir_dir,
+        eitr_raw,
+        feat_uuid_by_norm,
+        feat_desc_by_norm,
+        known_spell_norms=known_spell_norms,
+    )
     spells_pack, spells_cov = compile_spell_effect_links(
         core_spells,
         core_buffs,
