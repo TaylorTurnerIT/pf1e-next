@@ -824,12 +824,12 @@ export interface DemoralizeChatCardViewModel {
   }[];
 }
 
-function formatSkipBadge(reason: DemoralizeTargetSkipReason): string {
+function formatSkipBadge(reason: DemoralizeTargetSkipReason, isGm: boolean): string {
   switch (reason) {
     case "immune-mind-affecting":
-      return "Immune (Mind-Affecting)";
+      return isGm ? "Immune (Mind-Affecting)" : "No Effect";
     case "immune-fear":
-      return "Immune (Fear)";
+      return isGm ? "Immune (Fear)" : "No Effect";
     case "cannot-see":
       return "Cannot See";
     case "cannot-hear":
@@ -847,6 +847,10 @@ function formatSkipBadge(reason: DemoralizeTargetSkipReason): string {
   }
 }
 
+function isHiddenOrSecretDemoralizeTarget(t: DemoralizeTargetOutcome): boolean {
+  return Boolean(t.hidden || t.disposition === "secret" || (t.disposition as unknown) === -2);
+}
+
 /**
  * Builds a privacy-safe Demoralize / Area Demoralize chat card view model.
  * Hidden / `SECRET` targets and enemy HD/DC details are strictly stripped for player viewers.
@@ -858,7 +862,7 @@ export function buildDemoralizeChatCardViewModel(
   const isGm = options.viewer === "gm";
   const visibleTargets = isGm
     ? result.targets
-    : result.targets.filter((t) => !t.hidden && t.disposition !== "secret");
+    : result.targets.filter((t) => !isHiddenOrSecretDemoralizeTarget(t));
 
   const rows: DemoralizeChatTargetRow[] = visibleTargets.map((t) => {
     const status: DemoralizeChatTargetRow["status"] = t.applied
@@ -873,7 +877,7 @@ export function buildDemoralizeChatCardViewModel(
       ? `${condLabel} (${t.durationRounds} rd)`
       : t.resisted
         ? "Resisted"
-        : formatSkipBadge(t.skippedReason ?? "out-of-range");
+        : formatSkipBadge(t.skippedReason ?? "out-of-range", isGm);
 
     const sizeNote = t.sizeModifier === 0 ? "" : `, size ${t.sizeModifier > 0 ? "+4" : "-4"}`;
     const cowardiceNote = t.fearImmunityBypassedByCowardice ? ", Cowardice bypassed fear immunity" : "";

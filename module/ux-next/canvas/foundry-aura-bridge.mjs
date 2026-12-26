@@ -301,7 +301,7 @@ export function collectTokenAuraSources(tokenLike, actor) {
   if (!tokenId || !actor) return [];
 
   const unconscious = isActorUnconsciousOrDead(actor);
-  const isSecretOrHidden = Boolean(doc?.hidden || Number(doc?.disposition) === -2);
+  const isSecretOrHidden = Boolean(doc?.hidden || mapFoundryDisposition(doc?.disposition) === "secret");
   const sources = [];
   const seenSlugs = new Set();
 
@@ -792,17 +792,45 @@ export function createFoundryAuraLoEPredicate(placeablesById, runtime = {}, plac
   };
 }
 
+function isEmitterHiddenOrSecret(emitter) {
+  return !emitter || Boolean(emitter.hidden) || mapFoundryDisposition(emitter.disposition) === "secret";
+}
+
+const PUBLIC_HIDDEN_RULE_ALLOWED_KEYS = new Set([
+  "key",
+  "selector",
+  "value",
+  "bonusType",
+  "deferred",
+  "domain",
+  "toggleable",
+  "defaultValue",
+  "placement",
+  "priority",
+  "damageType",
+  "mode",
+  "ability",
+  "dieSize",
+  "diceNumber",
+]);
+
 function sanitizeAuraRulesForActor(rules, emitterById, appList) {
   const hiddenRuleRefs = new Set();
+  const visibleRuleRefs = new Set();
+  const hiddenRuleIds = new Set();
   const hiddenRuleMetaByRef = new Map();
   for (const app of appList) {
     const emitter = emitterById.get(app.emitterTokenId);
-    if (emitter?.hidden || emitter?.disposition === "secret") {
-      for (const r of app.rules) {
-        if (r && typeof r === "object") {
-          hiddenRuleRefs.add(r);
-          hiddenRuleMetaByRef.set(r, app.emitterTokenId);
-        }
+    const hidden = isEmitterHiddenOrSecret(emitter);
+    for (const r of app.rules) {
+      if (!r || typeof r !== "object") continue;
+      if (hidden) {
+        hiddenRuleRefs.add(r);
+        hiddenRuleMetaByRef.set(r, app.emitterTokenId);
+        if (r.id) hiddenRuleIds.add(r.id);
+      }
+      else {
+        visibleRuleRefs.add(r);
       }
     }
   }
@@ -810,28 +838,37 @@ function sanitizeAuraRulesForActor(rules, emitterById, appList) {
   const hiddenSourceTagMap = new Map();
   let hiddenSourceGroupIdx = 0;
   return rules.map((rule) => {
-    const cloned = structuredClone(rule);
-    if (hiddenRuleRefs.has(rule)) {
-      hiddenRuleIdx += 1;
-      const emitterKey = hiddenRuleMetaByRef.get(rule) ?? "";
-      const origSource = `${emitterKey}::${String(cloned.sourceTag ?? cloned.id ?? hiddenRuleIdx)}`;
-      let opaqueSource = hiddenSourceTagMap.get(origSource);
-      if (!opaqueSource) {
-        hiddenSourceGroupIdx += 1;
-        opaqueSource = `aura:hidden:${hiddenSourceGroupIdx}`;
-        hiddenSourceTagMap.set(origSource, opaqueSource);
-      }
-      cloned.id = `aura:hidden:${hiddenRuleIdx}`;
-      cloned.label = "Active Aura Effect";
-      cloned.sourceTag = opaqueSource;
-      if (cloned.key === "RollOption" && typeof cloned.option === "string" && cloned.option !== "self:in-antimagic-field") {
-        cloned.option = `self:aura:hidden:${hiddenRuleIdx}`;
-      }
-      if ("citation" in cloned) {
-        delete cloned.citation;
-      }
+    const isHiddenRule = Boolean(
+      (rule && typeof rule === "object" && hiddenRuleRefs.has(rule))
+      || (!visibleRuleRefs.has(rule) && rule?.id && hiddenRuleIds.has(rule.id)),
+    );
+    if (!isHiddenRule) {
+      return structuredClone(rule);
     }
-    return cloned;
+    hiddenRuleIdx += 1;
+    const emitterKey = hiddenRuleMetaByRef.get(rule) ?? "";
+    const origSource = `${emitterKey}::${String(rule?.sourceTag ?? rule?.id ?? `anon-${hiddenRuleIdx}`)}`;
+    let opaqueSource = hiddenSourceTagMap.get(origSource);
+    if (!opaqueSource) {
+      hiddenSourceGroupIdx += 1;
+      opaqueSource = `aura:hidden:${hiddenSourceGroupIdx}`;
+      hiddenSourceTagMap.set(origSource, opaqueSource);
+    }
+    const sanitized = {
+      id: `aura:hidden:${hiddenRuleIdx}`,
+      label: "Active Aura Effect",
+      sourceTag: opaqueSource,
+    };
+    for (const [k, v] of Object.entries(rule)) {
+      if (!PUBLIC_HIDDEN_RULE_ALLOWED_KEYS.has(k)) continue;
+      sanitized[k] = structuredClone(v);
+    }
+    if (rule?.key === "RollOption" || "option" in rule) {
+      sanitized.option = rule?.option === "self:in-antimagic-field"
+        ? "self:in-antimagic-field"
+        : `self:aura:hidden:${hiddenRuleIdx}`;
+    }
+    return sanitized;
   });
 }
 
@@ -845,14 +882,15 @@ function buildPublicTokenSpatialProjection(sceneId, tokenState, emitterById) {
     emitterById,
     tokenState.activeAuras,
   );
-  // Redact hidden / SECRET emitter aura IDs so neither emitter token ID nor source class leaks to players
-  const activeAuraIds = sortStrings(tokenState.activeAuras.map((a) => {
+  // Redact hidden / SECRET emitter aura IDs and deduplicate `"aura:hidden"` so neither
+  // emitter identity, source class, nor exact hidden-emitter count leaks to players.
+  const activeAuraIds = sortStrings(new Set(tokenState.activeAuras.map((a) => {
     const emitter = emitterById.get(a.emitterTokenId);
-    if (emitter && (emitter.hidden || emitter.disposition === "secret")) {
+    if (isEmitterHiddenOrSecret(emitter)) {
       return "aura:hidden";
     }
     return a.auraId;
-  }));
+  })));
   const grantedImmunities = sortStrings(tokenState.grantedImmunities);
   const strippedImmunities = sortStrings(tokenState.strippedImmunities);
   const appliedConditions = sortStrings(tokenState.appliedConditions);
@@ -1089,7 +1127,7 @@ export function getVisibleHoverAurasForToken(tokenLike, runtime = {}) {
   const actor = tokenLike?.actor ?? doc?.actor ?? null;
   if (!doc || !actor) return [];
 
-  const isHiddenOrSecret = Boolean(doc.hidden || Number(doc.disposition) === -2);
+  const isHiddenOrSecret = Boolean(doc.hidden || mapFoundryDisposition(doc.disposition) === "secret");
   if (!isGM && isHiddenOrSecret) return [];
 
   const spatial = buildSpatialTokenFromPlaceable(tokenLike);

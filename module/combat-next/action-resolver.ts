@@ -3228,7 +3228,9 @@ export function buildAttackChatCardContext(
     }
 
     if (atk.splashOutcome) {
-      const saveText = atk.splashOutcome.saveDc ? ` (Ref DC ${atk.splashOutcome.saveDc} half)` : "";
+      const saveText = atk.splashOutcome.saveDc
+        ? (showDefenseDetails ? ` (Ref DC ${atk.splashOutcome.saveDc} half)` : " (Ref Save half)")
+        : "";
       if (atk.splashOutcome.kind === "hit-splash") {
         attackRollLines.push(
           `  Splash (${atk.splashOutcome.radiusFt} ft.): ${atk.splashOutcome.splashDamage} ${atk.splashOutcome.splashDamageType}${saveText}`,
@@ -3393,12 +3395,16 @@ export function buildAttackChatCardContext(
     shadowedLines.length > 0;
 
   const rawTacticalTags = options.tacticalTags ?? [];
-  // Strip ONLY exact target-defense tags (`Target Partial/Cover/Improved ...`, `Cover (...)`, `Concealment ...`) for players
-  // without stripping attacker tags (`Charge +2 (−2 AC manual)`) or target names (`Auto-Target: Cover Spider`)!
+  // Strip ONLY target-defense & GM-note tags (`Target ... Cover/DR/ER/SR/AC/Alignment`, `Soft/Total Cover`,
+  // `Concealment ...`, `GM Note ...`) for players without stripping attacker tags (`Charge +2 (−2 AC manual)`)
+  // or non-defense target names (`Auto-Target: Cover Spider`)!
   const tacticalTags = showDefenseDetails
     ? [...rawTacticalTags]
     : rawTacticalTags.filter(
-        (tag) => !/^(?:Target\s+(?:Partial|Cover|Improved)\b|Cover\s*\(|Concealment(?:\s*\(?\s*\d+%|\s*:|\s+))/i.test(tag),
+        (tag) =>
+          !/^(?:Target\s+(?:Partial|Soft|Total|Improved|Cover|DR|ER|SR|AC|Touch\s+AC|FF\s+AC|CMD|Save|HD|HP|Alignment|Immunity|Vulnerability|Hardness|Fortification)\b|(?:Partial|Soft|Total|Improved)\s+Cover\b|Cover\s*\(|(?:Total\s+)?Concealment(?:\s*\(?\s*\d+%|\s*:|\s+|$)|GM\s+Note\b)/i.test(
+            tag.trim(),
+          ),
       );
   const tacticalBanner = options.tacticalBanner ?? null;
 
