@@ -6985,7 +6985,7 @@ export function evaluateActorClassAction(actor, actionKind, params = {}) {
         levelId: params.levelId ?? null,
         disposition: resolveActorTokenDisposition(actor, params.actorDisposition),
       };
-      const actorSize = String(params.actorSize ?? sys.traits?.size ?? "med");
+      const actorSize = normalizeSizeKey(params.actorSize ?? sys.traits?.size ?? "med");
       const checkTotal = Number(
         params.checkTotal
         ?? (Number(params.d20Roll ?? 10) + Number(sys.skills?.int?.mod ?? 0)),
@@ -7006,6 +7006,11 @@ export function evaluateActorClassAction(actor, actionKind, params = {}) {
           : { frightenThresholdRounds: params.frightenThresholdRounds }),
         mode: kind,
       };
+      const applyDraconicMalice = (targetInput) => (
+        detectedMods.hasDraconicMalice && targetInput && !targetInput.fearImmunitySuppressed
+          ? { ...targetInput, fearImmunitySuppressed: true }
+          : targetInput
+      );
       const isSingleTargetMode
         = kind === "demoralize"
           || kind === "cornugon-smash"
@@ -7013,13 +7018,14 @@ export function evaluateActorClassAction(actor, actionKind, params = {}) {
           || kind === "menacing-swordplay"
           || kind === "intimidating-glare";
       if (isSingleTargetMode && params.target && !Array.isArray(params.candidates)) {
-        return evaluateDemoralizeTarget(actorInput, params.target, {
+        return evaluateDemoralizeTarget(actorInput, applyDraconicMalice(params.target), {
           maxRangeFt: Number(params.radiusFt ?? params.maxRangeFt ?? 30),
           ...(Array.isArray(params.blockers) ? { blockers: params.blockers } : {}),
           ...(typeof params.checkLineOfEffect === "function" ? { checkLineOfEffect: params.checkLineOfEffect } : {}),
         });
       }
-      return evaluateAreaDemoralize(actorInput, Array.isArray(params.candidates) ? params.candidates : [], {
+      const candidates = (Array.isArray(params.candidates) ? params.candidates : []).map(applyDraconicMalice);
+      return evaluateAreaDemoralize(actorInput, candidates, {
         radiusFt: Number(params.radiusFt ?? params.maxRangeFt ?? 30),
         shape: params.shape === "cone" ? "cone" : "emanation",
         affects: params.affects ?? "enemies",

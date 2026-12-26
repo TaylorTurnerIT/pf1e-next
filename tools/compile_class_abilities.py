@@ -1487,17 +1487,41 @@ def extract_prose_rules(
                             affects = "enemies"
                         else:
                             affects = "all"
+                        aura_slug = slugify_kebab(name)
+                        aura_effect: Dict[str, Any] = {
+                            "inlineRules": [
+                                {
+                                    "key": "RollOption",
+                                    "id": f"{ability_id}-aura-effect",
+                                    "label": f"{name} (Aura Effect)",
+                                    "sourceTag": f"{source_tag}:aura-effect",
+                                    "domain": "aura",
+                                    "option": f"self:aura:{aura_slug}",
+                                    "toggleable": False,
+                                    "defaultValue": True,
+                                    "placement": "hidden",
+                                    "citation": citation,
+                                },
+                            ],
+                        }
+                        save_m = re.search(r"\b(fortitude|reflex|will)\s+sav(?:e|ing\s+throw)\b", st, re.I)
+                        if save_m and affects != "self-and-allies":
+                            save_key = {"fortitude": "fort", "reflex": "ref", "will": "will"}[save_m.group(1).lower()]
+                            aura_effect["save"] = {
+                                "type": save_key,
+                                "dc": "10 + floor(@details.level.value / 2)",
+                            }
                         aura_rule: Dict[str, Any] = {
                             "key": "Aura",
                             "id": f"{ability_id}-aura",
                             "label": f"{name} ({rad}-ft. Aura)",
                             "sourceTag": f"{source_tag}:aura",
-                            "slug": slugify_kebab(name),
+                            "slug": aura_slug,
                             "radiusFt": rad,
                             "shape": "emanation",
                             "affects": affects,
                             "requiresLineOfEffect": True,
-                            "effects": [],
+                            "effects": [aura_effect],
                             "citation": citation,
                         }
                         if base_preds:

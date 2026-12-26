@@ -1839,7 +1839,23 @@ export function createDraconicMaliceAura(
     requiresLineOfEffect: true,
     suppressesMagic: false,
     powerType: "spell",
-    effects: [],
+    effects: [
+      {
+        inlineRules: [
+          {
+            key: "RollOption",
+            id: "aura:spell-draconic-malice:strip-fear-immunity",
+            label: "Draconic Malice (Fear Immunity Stripped)",
+            sourceTag: "spell:draconic-malice",
+            domain: "aura",
+            option: "self:aura:draconic-malice:fear-immunity-stripped",
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+          },
+        ],
+      },
+    ],
   };
   return {
     id: rule.id!,
@@ -1847,6 +1863,362 @@ export function createDraconicMaliceAura(
     rule,
     powerType: "spell",
     stripsImmunities: ["fear"],
+  };
+}
+
+export function createPaladinAuraOfFaith(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number } = {},
+): SpatialAuraSource {
+  const radiusFt = options.radiusFt ?? 10;
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:paladin-faith:${emitterTokenId}`,
+    label: "Paladin Aura of Faith (Good-Aligned Weapons)",
+    sourceTag: "class:paladin:aura-of-faith",
+    specificityTier: SpecificityTier.CLASS_FEATURE,
+    slug: "paladin-aura-of-faith",
+    radiusFt,
+    shape: "emanation",
+    affects: "self-and-allies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    powerType: "Su",
+    citation: CRB(63),
+    effects: [
+      {
+        inlineRules: [
+          {
+            key: "RollOption",
+            id: "aura:paladin-faith:good-weapons",
+            label: "Aura of Faith (Weapons Treated as Good-Aligned for DR)",
+            sourceTag: "class:paladin:aura-of-faith",
+            domain: "attack",
+            option: "attack:aligned:good",
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+            citation: CRB(63),
+          },
+        ],
+      },
+    ],
+  };
+  return { id: rule.id!, emitterTokenId, rule, powerType: "Su" };
+}
+
+export function createPaladinAuraOfRighteousness(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number } = {},
+): SpatialAuraSource {
+  const radiusFt = options.radiusFt ?? 10;
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:paladin-righteousness:${emitterTokenId}`,
+    label: "Paladin Aura of Righteousness",
+    sourceTag: "class:paladin:aura-of-righteousness",
+    specificityTier: SpecificityTier.CLASS_FEATURE,
+    slug: "paladin-aura-of-righteousness",
+    radiusFt,
+    shape: "emanation",
+    affects: "self-and-allies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    powerType: "Su",
+    citation: CRB(63),
+    effects: [
+      {
+        predicate: ["self:is-aura-origin"],
+        inlineRules: [
+          {
+            key: "ResistanceDR",
+            id: "aura:paladin-righteousness:self-compulsion-immunity",
+            label: "Aura of Righteousness (Immune to Compulsion)",
+            sourceTag: "class:paladin:aura-of-righteousness",
+            kind: "immunity",
+            conditionOrTraitImmunities: ["compulsion"],
+            citation: CRB(63),
+          },
+        ],
+      },
+      {
+        predicate: [{ not: "self:is-aura-origin" }],
+        inlineRules: [
+          {
+            key: "FlatModifier",
+            id: "aura:paladin-righteousness:ally-save",
+            label: "Aura of Righteousness (+4 Morale vs Compulsion)",
+            sourceTag: "class:paladin:aura-of-righteousness",
+            selector: "all-saves",
+            value: 4,
+            bonusType: "morale",
+            predicate: ["save:against:compulsion"],
+            deferred: true,
+            citation: CRB(63),
+          },
+        ],
+      },
+    ],
+  };
+  return {
+    id: rule.id!,
+    emitterTokenId,
+    rule,
+    powerType: "Su",
+    selfImmunities: ["compulsion"],
+  };
+}
+
+export function createStenchAura(
+  emitterTokenId: string,
+  options: {
+    readonly id?: string;
+    readonly radiusFt?: number;
+    readonly monsterHd?: number;
+    readonly conMod?: number;
+    readonly saveDc?: number;
+    readonly immuneOnSuccessHours?: number;
+    readonly durationFormula?: string;
+  } = {},
+): SpatialAuraSource {
+  const radiusFt = options.radiusFt ?? 30;
+  const dc = options.saveDc !== undefined && Number.isFinite(options.saveDc)
+    ? Math.floor(options.saveDc)
+    : 10 + Math.floor(Math.max(1, options.monsterHd ?? 1) / 2) + Math.floor(options.conMod ?? 0);
+  const immuneHours = options.immuneOnSuccessHours ?? 24;
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:umr-stench:${emitterTokenId}`,
+    label: `Stench (Fort DC ${dc})`,
+    sourceTag: "umr:stench",
+    specificityTier: SpecificityTier.CLASS_FEATURE,
+    slug: "stench",
+    radiusFt,
+    shape: "emanation",
+    affects: "all",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    powerType: "Ex",
+    citation: createRuleCitation("Bestiary", { page: 304 }),
+    effects: [
+      {
+        save: { type: "fort", dc: String(dc), immuneOnSuccessHours: immuneHours },
+        inlineRules: [
+          {
+            key: "RollOption",
+            id: `aura:umr-stench:opt:${emitterTokenId}`,
+            label: "Inside Stench Aura",
+            sourceTag: "umr:stench",
+            domain: "aura",
+            option: "self:aura:stench",
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+            citation: createRuleCitation("Bestiary", { page: 304 }),
+          },
+        ],
+      },
+    ],
+  };
+  return {
+    id: rule.id!,
+    emitterTokenId,
+    rule,
+    powerType: "Ex",
+    appliedConditions: ["sickened"],
+    durationFormula: options.durationFormula ?? "10",
+  };
+}
+
+export function createMentalStaticAura(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number; readonly monsterHd?: number; readonly chaMod?: number; readonly saveDc?: number } = {},
+): SpatialAuraSource {
+  const radiusFt = options.radiusFt ?? 30;
+  const dc = options.saveDc !== undefined && Number.isFinite(options.saveDc)
+    ? Math.floor(options.saveDc)
+    : 10 + Math.floor(Math.max(1, options.monsterHd ?? 1) / 2) + Math.floor(options.chaMod ?? 0);
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:umr-mental-static:${emitterTokenId}`,
+    label: `Mental Static Aura (Concentration DC ${dc})`,
+    sourceTag: "umr:mental-static-aura",
+    specificityTier: SpecificityTier.CLASS_FEATURE,
+    slug: "mental-static-aura",
+    radiusFt,
+    shape: "emanation",
+    affects: "enemies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    powerType: "Su",
+    effects: [
+      {
+        inlineRules: [
+          {
+            key: "RollOption",
+            id: `aura:umr-mental-static:opt:${emitterTokenId}`,
+            label: `Mental Static Aura (Concentration DC ${dc})`,
+            sourceTag: "umr:mental-static-aura",
+            domain: "aura",
+            option: "self:aura:mental-static",
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+          },
+        ],
+      },
+    ],
+  };
+  return { id: rule.id!, emitterTokenId, rule, powerType: "Su" };
+}
+
+export function createGreatDespairAura(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number; readonly monsterHd?: number; readonly chaMod?: number; readonly saveDc?: number } = {},
+): SpatialAuraSource {
+  const radiusFt = options.radiusFt ?? 30;
+  const dc = options.saveDc !== undefined && Number.isFinite(options.saveDc)
+    ? Math.floor(options.saveDc)
+    : 10 + Math.floor(Math.max(1, options.monsterHd ?? 1) / 2) + Math.floor(options.chaMod ?? 0);
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:ta-great-despair:${emitterTokenId}`,
+    label: `Great Despair Aura (Will DC ${dc})`,
+    sourceTag: "ta:great-despair-aura",
+    specificityTier: SpecificityTier.CLASS_FEATURE,
+    slug: "great-despair-aura",
+    radiusFt,
+    shape: "emanation",
+    affects: "enemies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    powerType: "Su",
+    effects: [
+      {
+        save: { type: "will", dc: String(dc), immuneOnSuccessHours: 24 },
+        inlineRules: [
+          {
+            key: "RollOption",
+            id: `aura:ta-great-despair:opt:${emitterTokenId}`,
+            label: "Inside Great Despair Aura",
+            sourceTag: "ta:great-despair-aura",
+            domain: "aura",
+            option: "self:aura:great-despair-aura",
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+          },
+        ],
+      },
+    ],
+  };
+  return {
+    id: rule.id!,
+    emitterTokenId,
+    rule,
+    powerType: "Su",
+    appliedConditions: ["paralyzed", "shaken"],
+    mindAffecting: true,
+    requiresVisual: true,
+    durationFormula: "1d4",
+  };
+}
+
+export function createSacrilegiousAura(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number } = {},
+): SpatialAuraSource {
+  const radiusFt = options.radiusFt ?? 30;
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:ta-sacrilegious:${emitterTokenId}`,
+    label: "Sacrilegious Aura (Doubled Desecrate)",
+    sourceTag: "ta:sacrilegious-aura",
+    specificityTier: SpecificityTier.CLASS_FEATURE,
+    slug: "sacrilegious-aura",
+    radiusFt,
+    shape: "emanation",
+    affects: "all",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    powerType: "Su",
+    effects: [
+      {
+        inlineRules: [
+          {
+            key: "RollOption",
+            id: `aura:ta-sacrilegious:opt:${emitterTokenId}`,
+            label: "Inside Sacrilegious Aura",
+            sourceTag: "ta:sacrilegious-aura",
+            domain: "aura",
+            option: "self:aura:sacrilegious-aura",
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+          },
+          {
+            key: "FlatModifier",
+            id: `aura:ta-sacrilegious:undead:${emitterTokenId}`,
+            label: "Sacrilegious Aura (+2 Profane Undead Attack/Damage/Saves)",
+            sourceTag: "ta:sacrilegious-aura",
+            selector: ["attack", "weapon-damage", "all-saves"],
+            value: 2,
+            bonusType: "profane",
+            predicate: ["self:type:undead"],
+          },
+        ],
+      },
+    ],
+  };
+  return { id: rule.id!, emitterTokenId, rule, powerType: "Su" };
+}
+
+export function createPoisonSporeCloudAura(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number; readonly monsterHd?: number; readonly conMod?: number; readonly saveDc?: number } = {},
+): SpatialAuraSource {
+  const radiusFt = options.radiusFt ?? 15;
+  const dc = options.saveDc !== undefined && Number.isFinite(options.saveDc)
+    ? Math.floor(options.saveDc)
+    : 10 + Math.floor(Math.max(1, options.monsterHd ?? 1) / 2) + Math.floor(options.conMod ?? 0);
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:ta-poison-spore-cloud:${emitterTokenId}`,
+    label: `Poison Spore Cloud (Fort DC ${dc})`,
+    sourceTag: "ta:poison-spore-cloud",
+    specificityTier: SpecificityTier.CLASS_FEATURE,
+    slug: "poison-spore-cloud",
+    radiusFt,
+    shape: "emanation",
+    affects: "all",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    powerType: "Ex",
+    effects: [
+      {
+        save: { type: "fort", dc: String(dc), immuneOnSuccessHours: 0 },
+        inlineRules: [
+          {
+            key: "RollOption",
+            id: `aura:ta-poison-spore-cloud:opt:${emitterTokenId}`,
+            label: "Inside Poison Spore Cloud",
+            sourceTag: "ta:poison-spore-cloud",
+            domain: "aura",
+            option: "self:aura:poison-spore-cloud",
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+          },
+        ],
+      },
+    ],
+  };
+  return {
+    id: rule.id!,
+    emitterTokenId,
+    rule,
+    powerType: "Ex",
+    durationFormula: "10",
   };
 }
 
@@ -2037,6 +2409,10 @@ export type PlacedZonePresetId =
   | "obscuring-mist"
   | "stinking-cloud"
   | "deeper-darkness"
+  | "web"
+  | "black-tentacles"
+  | "entangle"
+  | "cloudkill"
   | "demoralize-zone";
 
 export const PLACED_ZONE_PRESET_IDS: readonly PlacedZonePresetId[] = Object.freeze([
@@ -2048,6 +2424,10 @@ export const PLACED_ZONE_PRESET_IDS: readonly PlacedZonePresetId[] = Object.free
   "obscuring-mist",
   "stinking-cloud",
   "deeper-darkness",
+  "web",
+  "black-tentacles",
+  "entangle",
+  "cloudkill",
   "demoralize-zone",
 ]);
 
@@ -2244,6 +2624,121 @@ export function createPlacedZoneAuraFromPreset(
           },
         ],
       });
+    case "web":
+      return createPlacedCanvasAura({
+        regionId: options.regionId,
+        slug: "web",
+        label: "Web (20-ft. Entangling Spread)",
+        origin: options.origin,
+        radiusFt: options.radiusFt ?? 20,
+        affects: "all",
+        powerType: "spell",
+        active: options.active,
+        appliedConditions: ["entangled"],
+        inlineRules: [
+          {
+            key: "RollOption",
+            id: `placed:web:opt:${options.regionId}`,
+            label: "Inside Web Zone",
+            sourceTag: "spell:web",
+            domain: "aura",
+            option: "self:zone:web-entangled",
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+            citation: CRB(368),
+          },
+        ],
+      });
+    case "black-tentacles":
+      return createPlacedCanvasAura({
+        regionId: options.regionId,
+        slug: "black-tentacles",
+        label: "Black Tentacles (20-ft. Grappling Spread)",
+        origin: options.origin,
+        radiusFt: options.radiusFt ?? 20,
+        affects: "all",
+        powerType: "spell",
+        active: options.active,
+        appliedConditions: ["grappled"],
+        inlineRules: [
+          {
+            key: "RollOption",
+            id: `placed:black-tentacles:opt:${options.regionId}`,
+            label: "Inside Black Tentacles Zone",
+            sourceTag: "spell:black-tentacles",
+            domain: "aura",
+            option: "self:zone:black-tentacles-grapple",
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+            citation: CRB(248),
+          },
+        ],
+      });
+    case "entangle":
+      return createPlacedCanvasAura({
+        regionId: options.regionId,
+        slug: "entangle",
+        label: "Entangle (40-ft. Entangling Spread)",
+        origin: options.origin,
+        radiusFt: options.radiusFt ?? 40,
+        affects: "all",
+        powerType: "spell",
+        active: options.active,
+        appliedConditions: ["entangled"],
+        inlineRules: [
+          {
+            key: "RollOption",
+            id: `placed:entangle:opt:${options.regionId}`,
+            label: "Inside Entangle Zone",
+            sourceTag: "spell:entangle",
+            domain: "aura",
+            option: "self:zone:entangled",
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+            citation: CRB(278),
+          },
+        ],
+      });
+    case "cloudkill":
+      return createPlacedCanvasAura({
+        regionId: options.regionId,
+        slug: "cloudkill",
+        label: "Cloudkill (20-ft. Poisonous Fog)",
+        origin: options.origin,
+        radiusFt: options.radiusFt ?? 20,
+        affects: "all",
+        powerType: "spell",
+        active: options.active,
+        inlineRules: [
+          {
+            key: "RollOption",
+            id: `placed:cloudkill:poison:${options.regionId}`,
+            label: "Inside Cloudkill Zone",
+            sourceTag: "spell:cloudkill",
+            domain: "aura",
+            option: "self:zone:cloudkill-poison",
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+            citation: CRB(256),
+          },
+          {
+            key: "RollOption",
+            id: `placed:cloudkill:concealment:${options.regionId}`,
+            label: "Inside Cloudkill Fog Concealment",
+            sourceTag: "spell:cloudkill",
+            domain: "aura",
+            option: "self:zone:fog-concealment",
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+            citation: CRB(256),
+          },
+        ],
+      });
     case "demoralize-zone":
       return createPlacedCanvasAura({
         regionId: options.regionId,
@@ -2259,6 +2754,19 @@ export function createPlacedZoneAuraFromPreset(
         mindAffecting: true,
         requiresAudible: true,
         requiresVisual: true,
+        inlineRules: [
+          {
+            key: "RollOption",
+            id: `placed:demoralize-zone:opt:${options.regionId}`,
+            label: "Inside Demoralize Zone",
+            sourceTag: "placed-aura:demoralize-zone",
+            domain: "aura",
+            option: "self:zone:demoralize",
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+          },
+        ],
       });
   }
 }
@@ -2568,11 +3076,16 @@ export function evaluateSpatialAuras(
   };
 
   // Pass 1: Identify all tokens covered by an active Antimagic Field (`suppressesMagic === true`)
+  const compareAuraSources = (a: SpatialAuraSource, b: SpatialAuraSource): number =>
+    a.id.localeCompare(b.id)
+    || a.emitterTokenId.localeCompare(b.emitterTokenId)
+    || a.rule.slug.localeCompare(b.rule.slug);
+
   const antimagicTokenIds = new Set<string>();
   const partialAmfTokenIds = new Set<string>();
   const activeAmfFields: Array<{ readonly emitter: SpatialToken; readonly radiusFt: number; readonly amf: SpatialAuraSource }> = [];
-  const amfSources = activeSources.filter((a) => a.rule.suppressesMagic === true);
-  const nonAmfSources = activeSources.filter((a) => a.rule.suppressesMagic !== true);
+  const amfSources = activeSources.filter((a) => a.rule.suppressesMagic === true).sort(compareAuraSources);
+  const nonAmfSources = activeSources.filter((a) => a.rule.suppressesMagic !== true).sort(compareAuraSources);
 
   interface MutableTokenBucket {
     readonly activeAuras: ActiveAuraApplication[];
@@ -2655,7 +3168,10 @@ export function evaluateSpatialAuras(
     const emitterInAmf = antimagicTokenIds.has(emitter.id)
       || (!tokenById.has(emitter.id) && activeAmfFields.some(({ emitter: amfEmitter, radiusFt: amfRadius, amf }) => (
         areTokensOnSameLevel(amfEmitter, emitter)
+        && auraAffectsTarget(amf.rule.affects, amfEmitter, emitter)
         && measurePF1eDistanceFt(amfEmitter, emitter, gridFeetPerSquare) <= amfRadius
+        && (amf.rule.shape !== "cone" || isTargetInsideAuraCone(amfEmitter, emitter, amf.coneAngleDeg ?? 90))
+        && doesAuraFullyEncompassTarget(amfEmitter, emitter, amfRadius, gridFeetPerSquare)
         && hasClearLoE(amfEmitter, emitter, amf).clear
       )));
 
@@ -2831,11 +3347,11 @@ export function evaluateSpatialAuras(
       suppressedAuras: Object.freeze(bucket.suppressedAuras),
       blockedByLineOfEffect: Object.freeze(bucket.blockedByLineOfEffect),
       activeRules: Object.freeze(filteredRules),
-      appliedConditions: Object.freeze(filteredConditions),
-      nonEscalatingConditions: Object.freeze(filteredNonEscalating),
-      grantedImmunities: Object.freeze([...grantedImmunitySet]),
-      strippedImmunities: Object.freeze([...strippedImmunitySet]),
-      effectiveImmunities: Object.freeze([...effectiveImmunitySet]),
+      appliedConditions: Object.freeze([...filteredConditions].sort((a, b) => a.localeCompare(b))),
+      nonEscalatingConditions: Object.freeze([...filteredNonEscalating].sort((a, b) => a.localeCompare(b))),
+      grantedImmunities: Object.freeze([...grantedImmunitySet].sort((a, b) => a.localeCompare(b))),
+      strippedImmunities: Object.freeze([...strippedImmunitySet].sort((a, b) => a.localeCompare(b))),
+      effectiveImmunities: Object.freeze([...effectiveImmunitySet].sort((a, b) => a.localeCompare(b))),
       pendingSaves: Object.freeze(filteredPendingSaves),
       inAntimagicField: antimagicTokenIds.has(token.id),
       partiallyOverlapsAntimagicField: !antimagicTokenIds.has(token.id) && partialAmfTokenIds.has(token.id),
@@ -3015,7 +3531,9 @@ export function areTokenSpatialStatesEquivalent(a: TokenAuraState, b: TokenAuraS
   if (!eqLists(sortCopy(a.strippedImmunities), sortCopy(b.strippedImmunities))) return false;
   if (!eqLists(sortCopy(a.effectiveImmunities), sortCopy(b.effectiveImmunities))) return false;
 
-  return JSON.stringify(a.activeRules) === JSON.stringify(b.activeRules);
+  const serializeRules = (rules: readonly PF1RuleElementSource[]): string[] =>
+    rules.map((r) => JSON.stringify(r)).sort((x, y) => x.localeCompare(y));
+  return eqLists(serializeRules(a.activeRules), serializeRules(b.activeRules));
 }
 
 let authoritativeSpatialWriterReady = false;

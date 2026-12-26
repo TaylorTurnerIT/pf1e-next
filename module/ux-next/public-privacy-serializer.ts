@@ -594,22 +594,23 @@ export function resolveTargetActors(
 ): ResolvedTargetResult {
   const tokenRefsByActor = new WeakMap<object, ResolvedSpatialTokenRef>();
   const hiddenActors = new Set<object>();
+  const isSecretDisposition = (disp: unknown): boolean => disp === -2 || disp === "secret";
   const isTokenHiddenOrSecret = (tok: unknown, actor: unknown): boolean => {
     const rec = tok as {
       hidden?: boolean;
-      disposition?: number;
-      document?: { hidden?: boolean; disposition?: number };
+      disposition?: number | string;
+      document?: { hidden?: boolean; disposition?: number | string };
     } | null | undefined;
     if (
       rec?.document?.hidden === true
-      || rec?.document?.disposition === -2
+      || isSecretDisposition(rec?.document?.disposition)
       || rec?.hidden === true
-      || rec?.disposition === -2
+      || isSecretDisposition(rec?.disposition)
     ) {
       return true;
     }
-    const actorTok = (actor as { token?: { hidden?: boolean; disposition?: number } } | null | undefined)?.token;
-    return actorTok?.hidden === true || actorTok?.disposition === -2;
+    const actorTok = (actor as { token?: { hidden?: boolean; disposition?: number | string } } | null | undefined)?.token;
+    return actorTok?.hidden === true || isSecretDisposition(actorTok?.disposition);
   };
   const registerTokenRef = (tok: unknown, actor: unknown, fallbackUuid?: string | null): void => {
     if (!actor || typeof actor !== "object") return;
@@ -1909,13 +1910,14 @@ export function pruneUnauthorizedChatButtons(
 
   let hiddenCount = 0;
   for (const btn of container.querySelectorAll(
-    '[data-action="applyDamageNext"], [data-action="applyAllHitsNext"], [data-action="applyConditionNext"], [data-action="pf1-next-apply-target-damage"], [data-action="pf1-next-save"], [data-action="pf1-next-apply-all-damage"], [data-action="pf1-next-roll-npc-saves"], [data-action="pf1-next-sr"], [data-action="pf1-next-check"], [data-action="pf1-next-confused"], [data-action="pf1-next-stop-bleed"], [data-action="pf1-next-concentration"], [data-pf1-next-action]',
+    '[data-action="applyDamageNext"], [data-action="applyAllHitsNext"], [data-action="applyConditionNext"], [data-action="pf1-next-apply-target-damage"], [data-action="pf1-next-save"], [data-action="pf1-next-apply-all-damage"], [data-action="pf1-next-roll-npc-saves"], [data-action="pf1-next-sr"], [data-action="pf1-next-check"], [data-action="pf1-next-confused"], [data-action="pf1-next-stop-bleed"], [data-action="pf1-next-concentration"], [data-action="pf1-next-reconcile-hidden"], [data-pf1-next-action]',
   )) {
     const btnAction = btn.dataset?.action?.trim() || btn.dataset?.pf1NextAction?.trim() || "";
     if (
       btnAction === "pf1-next-apply-all-damage"
       || btnAction === "applyAllHitsNext"
       || btnAction === "pf1-next-roll-npc-saves"
+      || btnAction === "pf1-next-reconcile-hidden"
       || (btnAction === "pf1-next-sr" && hideNpcSrForPlayer)
     ) {
       btn.disabled = true;

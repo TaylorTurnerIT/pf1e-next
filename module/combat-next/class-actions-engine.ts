@@ -125,8 +125,8 @@ export function evaluateResourcePoolTransaction(
     : null;
 
   if (input.phase === "cancel") {
-    const refund = Math.max(0, tx.refundOnCancel);
-    const next = cap !== null ? Math.min(cap, current + refund) : current + refund;
+    const refund = Math.max(0, Math.floor(Number(tx.refundOnCancel) || 0));
+    const next = cap !== null ? Math.max(current, Math.min(cap, current + refund)) : current + refund;
     return Object.freeze({
       allowed: true,
       blocked: false,
@@ -139,9 +139,11 @@ export function evaluateResourcePoolTransaction(
     });
   }
 
-  const cost = input.phase === "activate" ? tx.debitOnActivate : tx.tickOnTurnStart;
+  const rawCost = input.phase === "activate" ? tx.debitOnActivate : tx.tickOnTurnStart;
+  const cost = Math.max(0, Math.floor(Number(rawCost) || 0));
+  const minReq = Math.max(0, Math.floor(Number(tx.minimumRemaining) || 0));
   const required = input.phase === "activate"
-    ? Math.max(tx.minimumRemaining, cost)
+    ? Math.max(minReq, cost)
     : cost;
 
   if (required > 0 && current < required) {
@@ -178,6 +180,8 @@ export const CANONICAL_STANCE_RESOURCE_TRANSACTIONS: Readonly<Record<string, Res
   "self:mode:smite-good": normalizeResourcePoolTransaction({ poolTag: "smite-good", amount: 1, per: "use" }),
   "self:mode:inspire-courage": normalizeResourcePoolTransaction({ poolTag: "bardic-performance", amount: 1, per: "round" }),
   "self:mode:inspire-competence": normalizeResourcePoolTransaction({ poolTag: "bardic-performance", amount: 1, per: "round" }),
+  "self:mode:inspire-greatness": normalizeResourcePoolTransaction({ poolTag: "bardic-performance", amount: 1, per: "round" }),
+  "self:mode:inspire-heroics": normalizeResourcePoolTransaction({ poolTag: "bardic-performance", amount: 1, per: "round" }),
   "self:mode:dirge-of-doom": normalizeResourcePoolTransaction({ poolTag: "bardic-performance", amount: 1, per: "round" }),
   "self:mode:inquisitor-bane": normalizeResourcePoolTransaction({ poolTag: "inquisitor-bane", amount: 1, per: "round" }),
   "self:mode:bane": normalizeResourcePoolTransaction({ poolTag: "inquisitor-bane", amount: 1, per: "round" }),
@@ -197,6 +201,8 @@ export const CANONICAL_STANCE_EXCLUSIVITY_GROUPS: Readonly<Record<string, readon
   "bardic-performance": Object.freeze([
     "self:mode:inspire-courage",
     "self:mode:inspire-competence",
+    "self:mode:inspire-greatness",
+    "self:mode:inspire-heroics",
     "self:mode:dirge-of-doom",
     "self:mode:inspired-rage",
   ]),
@@ -275,11 +281,17 @@ export interface TurnStartModeTickResult {
  * `inquisitor-bane`) at turn start. Modes whose pool reaches 0 before the tick expire automatically.
  */
 export function evaluateTurnStartModeTicks(input: TurnStartModeTickInput): TurnStartModeTickResult {
-  const updatedPools: Record<string, number> = { ...input.pools };
+  const updatedPools: Record<string, number> = {};
+  for (const [k, rawVal] of Object.entries(input.pools)) {
+    updatedPools[k] = Math.max(0, Math.floor(Number(rawVal) || 0));
+  }
   const entries: TurnStartModeTickEntry[] = [];
   const expiredModes: string[] = [];
+  const seenModes = new Set<string>();
 
   for (const opt of input.activeModes) {
+    if (seenModes.has(opt)) continue;
+    seenModes.add(opt);
     const tx = input.customTransactions?.[opt] ?? CANONICAL_STANCE_RESOURCE_TRANSACTIONS[opt];
     if (!tx || tx.tickOnTurnStart <= 0) continue;
     const available = updatedPools[tx.poolTag];

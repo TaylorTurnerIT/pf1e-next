@@ -13,7 +13,7 @@ export const NEG_INF_WIRE_SENTINEL = "__PF1_NEG_INF__";
 export const POS_INF_WIRE_SENTINEL = "__PF1_POS_INF__";
 const AOE_RAY_NUDGE = 1e-4;
 
-function nudgeOriginToward(
+export function nudgeOriginToward(
   origin: { readonly x: number; readonly y: number },
   target: { readonly x: number; readonly y: number },
 ): { x: number; y: number } {
@@ -226,7 +226,7 @@ export function encodeElevationBound(val: number | string | null | undefined): n
 }
 
 export function decodeElevationBound(val: unknown): number | null {
-  if (val === null || val === undefined || val === "") return null;
+  if (val === null || val === undefined || (typeof val === "string" && val.trim() === "")) return null;
   if (val === NEG_INF_WIRE_SENTINEL || val === -Infinity || val === "-Infinity") return -Infinity;
   if (val === POS_INF_WIRE_SENTINEL || val === Infinity || val === "Infinity") return Infinity;
   const num = Number(val);
@@ -325,6 +325,7 @@ export function isElevationWithinRegionBounds(
   if (!elevation) return true;
   const bottom = decodeElevationBound(elevation.bottom);
   const top = decodeElevationBound(elevation.top);
+  if (Number.isNaN(tokElev)) return bottom === null && top === null;
   const topInclusive = elevation.topInclusive !== false;
   if (bottom !== null && tokElev < bottom) return false;
   if (top !== null) {
@@ -779,11 +780,19 @@ export function testComposedRegionHorizontal(
 export function computeSpreadReachableCells(input: ComputeSpreadInput): Map<string, SpreadCell> {
   const result = new Map<string, SpreadCell>();
   const gridSizePx = Number(input.gridSizePx);
-  const gridDistanceFt = Number(input.gridDistanceFt ?? 5) || 5;
+  const rawGridDistFt = input.gridDistanceFt === undefined ? 5 : Number(input.gridDistanceFt);
   const radiusFt = Number(input.radiusFt);
-  if (!Number.isFinite(gridSizePx) || gridSizePx <= 0 || !Number.isFinite(radiusFt) || radiusFt < 0) {
+  if (
+    !Number.isFinite(gridSizePx)
+    || gridSizePx <= 0
+    || !Number.isFinite(rawGridDistFt)
+    || rawGridDistFt <= 0
+    || !Number.isFinite(radiusFt)
+    || radiusFt < 0
+  ) {
     return result;
   }
+  const gridDistanceFt = rawGridDistFt;
 
   const originX = Number(input.originPx.x);
   const originY = Number(input.originPx.y);
@@ -946,15 +955,28 @@ export function extractTokenSamplePoints(
   tok: ReplayTokenLike,
   gridPx: number,
 ): Array<{ x: number; y: number }> {
+  const safeGridPx = Number.isFinite(gridPx) && gridPx > 0 ? gridPx : 100;
   const doc = tok.document ?? tok;
-  const wCells = Math.max(1, Math.round(Number(doc.width ?? 1) || 1));
-  const hCells = Math.max(1, Math.round(Number(doc.height ?? 1) || 1));
+  const wCells = Math.max(1, Math.round(Number(doc.width ?? tok.width ?? 1) || 1));
+  const hCells = Math.max(1, Math.round(Number(doc.height ?? tok.height ?? 1) || 1));
+
+  const tokX = typeof doc.x === "number" && Number.isFinite(doc.x)
+    ? doc.x
+    : (typeof tok.x === "number" && Number.isFinite(tok.x) ? tok.x : null);
+  const tokY = typeof doc.y === "number" && Number.isFinite(doc.y)
+    ? doc.y
+    : (typeof tok.y === "number" && Number.isFinite(tok.y) ? tok.y : null);
 
   const explicitCenter = tok.center ?? tok.object?.center;
-  const fallbackCenter = typeof doc.x === "number" && typeof doc.y === "number"
-    ? { x: doc.x + (wCells * gridPx) / 2, y: doc.y + (hCells * gridPx) / 2 }
+  const validExplicitCenter = explicitCenter
+    && typeof explicitCenter.x === "number" && Number.isFinite(explicitCenter.x)
+    && typeof explicitCenter.y === "number" && Number.isFinite(explicitCenter.y)
+    ? explicitCenter
     : null;
-  const center = explicitCenter ?? fallbackCenter;
+  const fallbackCenter = tokX !== null && tokY !== null
+    ? { x: tokX + (wCells * safeGridPx) / 2, y: tokY + (hCells * safeGridPx) / 2 }
+    : null;
+  const center = validExplicitCenter ?? fallbackCenter;
   if (!center) return [];
 
   const points: Array<{ x: number; y: number }> = [{ x: center.x, y: center.y }];
@@ -963,14 +985,18 @@ export function extractTokenSamplePoints(
   if (typeof getCells === "function" && isMultiSquare) {
     const occupied = getCells.call(tok.object ?? tok, { center: true });
     for (const c of occupied) {
-      if (c && typeof c.x === "number" && typeof c.y === "number") points.push(c);
+      if (c && typeof c.x === "number" && Number.isFinite(c.x) && typeof c.y === "number" && Number.isFinite(c.y)) {
+        points.push({ x: c.x, y: c.y });
+      }
     }
-  } else if (typeof doc.x === "number" && typeof doc.y === "number" && isMultiSquare) {
+  } else if (isMultiSquare) {
+    const originX = tokX !== null ? tokX : center.x - (wCells * safeGridPx) / 2;
+    const originY = tokY !== null ? tokY : center.y - (hCells * safeGridPx) / 2;
     for (let cx = 0; cx < wCells; cx += 1) {
       for (let cy = 0; cy < hCells; cy += 1) {
         points.push({
-          x: doc.x + (cx + 0.5) * gridPx,
-          y: doc.y + (cy + 0.5) * gridPx,
+          x: originX + (cx + 0.5) * safeGridPx,
+          y: originY + (cy + 0.5) * safeGridPx,
         });
       }
     }
@@ -1003,12 +1029,13 @@ export function evaluateReplayGeometryContainsToken(
   }
 
   const doc = tok.document ?? tok;
+  const tokLevel = doc.level ?? tok.level;
   const levelsSet = normalizeLevelsSet(geom.levels, geom.levelId, geom.restriction);
-  if (levelsSet.size > 0 && doc.level && !levelsSet.has(doc.level)) {
+  if (levelsSet.size > 0 && tokLevel && !levelsSet.has(tokLevel)) {
     return false;
   }
 
-  const tokElev = Number(doc.elevation ?? 0);
+  const tokElev = Number(doc.elevation ?? tok.elevation ?? 0);
   if (!isElevationWithinRegionBounds(tokElev, geom.elevation)) {
     return false;
   }
@@ -1027,18 +1054,23 @@ export function evaluateReplayGeometryContainsToken(
     ?? runtime.canvas?.grid?.distance
     ?? 5,
   ) || 5;
-  const pxPerFt = typeof geom.pxPerFt === "number" && Number.isFinite(geom.pxPerFt) && geom.pxPerFt > 0
-    ? geom.pxPerFt
-    : (typeof geom.radius === "number" && geom.radius > 0 && distFt
-        ? geom.radius / distFt
-        : (Number(originScene?.dimensions?.distancePixels ?? runtime.canvas?.dimensions?.distancePixels ?? 20) || 20));
-  const gridPx = Number(
+  const explicitGridPx = Number(
     geom.gridSizePx
     ?? originScene?.grid?.size
     ?? originScene?.dimensions?.size
-    ?? runtime.canvas?.grid?.size
-    ?? (gridDistFt * pxPerFt),
-  ) || 100;
+    ?? runtime.canvas?.grid?.size,
+  );
+  const explicitPxPerFt = typeof geom.pxPerFt === "number" && Number.isFinite(geom.pxPerFt) && geom.pxPerFt > 0
+    ? geom.pxPerFt
+    : (typeof geom.radius === "number" && geom.radius > 0 && distFt
+        ? geom.radius / distFt
+        : Number(originScene?.dimensions?.distancePixels ?? runtime.canvas?.dimensions?.distancePixels));
+  const gridPx = Number.isFinite(explicitGridPx) && explicitGridPx > 0
+    ? explicitGridPx
+    : (Number.isFinite(explicitPxPerFt) && explicitPxPerFt > 0 ? gridDistFt * explicitPxPerFt : gridDistFt * 20);
+  const pxPerFt = Number.isFinite(explicitPxPerFt) && explicitPxPerFt > 0
+    ? explicitPxPerFt
+    : (gridPx / gridDistFt);
   const dzPx = (tokElev - originElev) * pxPerFt;
 
   if (distFt !== null && Math.abs(tokElev - originElev) > distFt) {
@@ -1124,8 +1156,19 @@ export function evaluateReplayGeometryContainsToken(
       return false;
     }
     if (checkSpherical3D) {
-      const dx = pt.x - geom.x;
-      const dy = pt.y - geom.y;
+      let dx = pt.x - geom.x;
+      let dy = pt.y - geom.y;
+      const emanBase = shapeType === "emanation" ? (geom.base ?? shapes[0]?.base) : null;
+      if (emanBase && typeof emanBase === "object") {
+        const baseW = Number((emanBase as { width?: number }).width ?? 0);
+        const baseH = Number((emanBase as { height?: number }).height ?? 0);
+        if (baseW > 0 && baseH > 0) {
+          const baseX = Number((emanBase as { x?: number }).x ?? geom.x);
+          const baseY = Number((emanBase as { y?: number }).y ?? geom.y);
+          dx = pt.x - Math.max(baseX, Math.min(pt.x, baseX + baseW));
+          dy = pt.y - Math.max(baseY, Math.min(pt.y, baseY + baseH));
+        }
+      }
       if (dx * dx + dy * dy + dzPx * dzPx > primaryRadiusPx * primaryRadiusPx + 1) {
         return false;
       }
@@ -1171,8 +1214,14 @@ export function evaluateTokensOnSceneForGeometry(
   let precomputedSpread: Map<string, SpreadCell> | null = null;
   if (geom.isSpread === true) {
     const gridDistFt = Number(geom.gridDistanceFt ?? originScene.grid?.distance ?? originScene.dimensions?.distance ?? 5) || 5;
-    const pxPerFt = Number(geom.pxPerFt ?? originScene.dimensions?.distancePixels ?? 20) || 20;
-    const gridPx = Number(geom.gridSizePx ?? originScene.grid?.size ?? originScene.dimensions?.size ?? (gridDistFt * pxPerFt)) || 100;
+    const explicitGridPx = Number(geom.gridSizePx ?? originScene.grid?.size ?? originScene.dimensions?.size);
+    const explicitPxPerFt = Number(geom.pxPerFt ?? originScene.dimensions?.distancePixels);
+    const gridPx = Number.isFinite(explicitGridPx) && explicitGridPx > 0
+      ? explicitGridPx
+      : (Number.isFinite(explicitPxPerFt) && explicitPxPerFt > 0 ? gridDistFt * explicitPxPerFt : gridDistFt * 20);
+    const pxPerFt = Number.isFinite(explicitPxPerFt) && explicitPxPerFt > 0
+      ? explicitPxPerFt
+      : (gridPx / gridDistFt);
     const radiusFt = Number(geom.distanceFt ?? (geom.radius ? geom.radius / pxPerFt : 0));
     const wallTester = buildMoveWallCollisionTester(originScene, runtime);
     if (radiusFt > 0) {
@@ -1190,7 +1239,9 @@ export function evaluateTokensOnSceneForGeometry(
   for (const tok of rawTokens) {
     if (!tok) continue;
     const doc = tok.document ?? tok;
-    if (excludeHidden && (doc.hidden === true || doc.disposition === secretDisp)) {
+    const isHidden = (doc.hidden ?? tok.hidden) === true;
+    const disposition = doc.disposition ?? tok.disposition;
+    if (excludeHidden && (isHidden || disposition === secretDisp)) {
       continue;
     }
     if (evaluateReplayGeometryContainsToken(geom, tok, runtime, { originScene, precomputedSpreadCells: precomputedSpread })) {

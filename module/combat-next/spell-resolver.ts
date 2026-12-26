@@ -3512,7 +3512,7 @@ function buildTargetDetailLines(
         `SR: d20(${outcome.sr.natural}) + ${outcome.sr.casterLevel} CL${spPart} = ${outcome.sr.total} vs SR ${outcome.sr.targetSr} (${outcome.sr.overcome ? "Overcome" : "Resisted"})`,
       );
     }
-  } else if (outcome.sr.status === "lowered") {
+  } else if (outcome.sr.status === "lowered" && !redactNpcMath) {
     lines.push("SR: Lowered voluntarily");
   }
 
@@ -3602,8 +3602,10 @@ export function sanitizePublicSpellResolution(resolution: SpellCastResolution): 
         };
       })()
     : resolution.caster;
+  const isHiddenOrSecret = (entry: { readonly hidden?: boolean; readonly disposition?: unknown }): boolean =>
+    Boolean(entry.hidden || entry.disposition === "secret" || entry.disposition === -2);
   const visibleOutcomes = resolution.outcomes
-    .filter((o) => !o.hidden && o.disposition !== "secret")
+    .filter((o) => !isHiddenOrSecret(o))
     .map((o) => {
       const publicName = o.publicName?.trim();
       if (o.isNpc && publicName && publicName !== o.targetName) {
@@ -3612,7 +3614,7 @@ export function sanitizePublicSpellResolution(resolution: SpellCastResolution): 
       return o;
     });
   const visibleSkipped = resolution.skippedTargets
-    .filter((s) => !s.hidden && s.disposition !== "secret")
+    .filter((s) => !isHiddenOrSecret(s))
     .map((s) => {
       const isNpcTarget = s.isNpc ?? s.disposition !== "friendly";
       const publicName = s.publicName?.trim();
@@ -3640,10 +3642,13 @@ export function buildSpellChatCardViewModel(
 ): SpellChatCardViewModel {
   const viewer = options.viewer ?? "gm";
   const gmPrivacyMode = options.gmPrivacyMode ?? true;
-  const isPlayerWithPrivacy = viewer === "player" && gmPrivacyMode;
+  const isPlayerViewer = viewer === "player";
+  const isPlayerWithPrivacy = isPlayerViewer && gmPrivacyMode;
   const hideSpellDc = isPlayerWithPrivacy && resolution.caster.isNpc;
-  const visibleOutcomes = viewer === "player"
-    ? resolution.outcomes.filter((o) => !o.hidden && o.disposition !== "secret")
+  const isHiddenOutcome = (o: TargetSpellOutcome): boolean =>
+    Boolean(o.hidden || o.disposition === "secret" || (o.disposition as unknown) === -2);
+  const visibleOutcomes = isPlayerViewer
+    ? resolution.outcomes.filter((o) => !isHiddenOutcome(o))
     : resolution.outcomes;
 
   const saveAction = resolution.saveSpec
@@ -3666,8 +3671,10 @@ export function buildSpellChatCardViewModel(
     }
     : null;
 
-  const redactedDamageLabel = hideSpellDc && resolution.rawDamageParts.length > 0
-    ? resolution.rawDamageParts.map((p) => `${Math.max(0, Math.floor(p.amount))} ${p.damageType}`).join(" + ")
+  const redactedDamageLabel = hideSpellDc
+    ? (resolution.rawDamageParts.length > 0
+      ? resolution.rawDamageParts.map((p) => `${Math.max(0, Math.floor(p.amount))} ${p.damageType}`).join(" + ")
+      : null)
     : resolution.damageFormulaLabel;
 
   const damageAction =
@@ -3693,7 +3700,7 @@ export function buildSpellChatCardViewModel(
     }
     : null;
 
-  const concAction = options.concentration
+  const concAction = options.concentration && !hideSpellDc
     ? (() => {
       const dcRes = computeConcentrationDC(options.concentration);
       return {
@@ -3713,12 +3720,15 @@ export function buildSpellChatCardViewModel(
 
   for (const outcome of resolution.outcomes) {
     // Hidden or SECRET disposition tokens are UNCONDITIONALLY omitted from player-facing views (independent of showNpcDcAndAc)!
-    if (viewer === "player" && (outcome.hidden || outcome.disposition === "secret")) {
+    if (isPlayerViewer && isHiddenOutcome(outcome)) {
       continue;
     }
 
     const redactNpcMath = isPlayerWithPrivacy && outcome.isNpc;
-    const displayName = isPlayerWithPrivacy ? (outcome.publicName || outcome.targetName) : outcome.targetName;
+    const trimmedPublicName = outcome.publicName?.trim();
+    const displayName = isPlayerViewer && (isPlayerWithPrivacy || outcome.isNpc)
+      ? (trimmedPublicName || outcome.targetName)
+      : outcome.targetName;
     const isPending =
       outcome.save?.status === "pending"
       || outcome.sr.status === "pending"
@@ -3851,8 +3861,10 @@ export function buildSpellChatCardViewModel(
       damageFormulaLabel: redactedDamageLabel,
     },
     caster: {
-      id: hideSpellDc ? "npc-caster" : resolution.caster.id,
-      name: hideSpellDc ? (resolution.caster.publicName || "Caster") : resolution.caster.name,
+      id: isPlayerViewer && resolution.caster.isNpc ? "npc-caster" : resolution.caster.id,
+      name: isPlayerViewer && resolution.caster.isNpc
+        ? (resolution.caster.publicName?.trim() || "Caster")
+        : resolution.caster.name,
     },
     actions: {
       save: saveAction,

@@ -11472,7 +11472,40 @@
           "shape": "emanation",
           "affects": "self-and-allies",
           "requiresLineOfEffect": false,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "FlatModifier",
+                  "id": "inspire-greatness-aura-attack",
+                  "label": "Inspire Greatness (+2 Competence Attack)",
+                  "sourceTag": "class-feature:inspire-greatness:attack",
+                  "selector": "attack",
+                  "value": 2,
+                  "bonusType": "competence",
+                  "citation": {
+                    "book": "Pathfinder RPG Core Rulebook",
+                    "page": 37,
+                    "originalBookVerified": false
+                  }
+                },
+                {
+                  "key": "FlatModifier",
+                  "id": "inspire-greatness-aura-fort",
+                  "label": "Inspire Greatness (+1 Competence Fortitude)",
+                  "sourceTag": "class-feature:inspire-greatness:fort",
+                  "selector": "fort",
+                  "value": 1,
+                  "bonusType": "competence",
+                  "citation": {
+                    "book": "Pathfinder RPG Core Rulebook",
+                    "page": 37,
+                    "originalBookVerified": false
+                  }
+                }
+              ]
+            }
+          ],
           "predicate": [
             "self:mode:inspire-greatness",
             {
@@ -11618,7 +11651,46 @@
           "shape": "emanation",
           "affects": "self-and-allies",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "FlatModifier",
+                  "id": "banner-aura-fear-saves",
+                  "label": "Banner (+2 Morale vs Fear)",
+                  "sourceTag": "class-feature:banner:fear",
+                  "selector": "all-saves",
+                  "value": 2,
+                  "bonusType": "morale",
+                  "predicate": [
+                    "source:fear"
+                  ],
+                  "citation": {
+                    "book": "Advanced Player's Guide",
+                    "page": 34,
+                    "originalBookVerified": false
+                  }
+                },
+                {
+                  "key": "FlatModifier",
+                  "id": "banner-aura-charge-attack",
+                  "label": "Banner (+1 Morale Charge Attack)",
+                  "sourceTag": "class-feature:banner:charge",
+                  "selector": "attack",
+                  "value": 1,
+                  "bonusType": "morale",
+                  "predicate": [
+                    "attack:charge"
+                  ],
+                  "citation": {
+                    "book": "Advanced Player's Guide",
+                    "page": 34,
+                    "originalBookVerified": false
+                  }
+                }
+              ]
+            }
+          ],
           "predicate": [
             "self:mode:banner",
             {
@@ -11764,7 +11836,46 @@
           "shape": "emanation",
           "affects": "self-and-allies",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "FlatModifier",
+                  "id": "bannerSam-aura-fear-saves",
+                  "label": "Banner (SAM) (+2 Morale vs Fear)",
+                  "sourceTag": "class-feature:bannerSam:fear",
+                  "selector": "all-saves",
+                  "value": 2,
+                  "bonusType": "morale",
+                  "predicate": [
+                    "source:fear"
+                  ],
+                  "citation": {
+                    "book": "Ultimate Combat",
+                    "page": 20,
+                    "originalBookVerified": false
+                  }
+                },
+                {
+                  "key": "FlatModifier",
+                  "id": "bannerSam-aura-charge-attack",
+                  "label": "Banner (SAM) (+1 Morale Charge Attack)",
+                  "sourceTag": "class-feature:bannerSam:charge",
+                  "selector": "attack",
+                  "value": 1,
+                  "bonusType": "morale",
+                  "predicate": [
+                    "attack:charge"
+                  ],
+                  "citation": {
+                    "book": "Ultimate Combat",
+                    "page": 20,
+                    "originalBookVerified": false
+                  }
+                }
+              ]
+            }
+          ],
           "predicate": [
             "self:mode:banner",
             {
@@ -13152,7 +13263,57 @@
           "shape": "emanation",
           "affects": "self-and-allies",
           "requiresLineOfEffect": false,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "FlatModifier",
+                  "id": "inspired-rage-aura-str-con",
+                  "label": "Inspired Rage (+2 Morale Str/Con)",
+                  "sourceTag": "class-feature:skald:inspired-rage:abilities",
+                  "selector": [
+                    "str",
+                    "con"
+                  ],
+                  "value": 2,
+                  "bonusType": "morale",
+                  "citation": {
+                    "book": "Advanced Class Guide",
+                    "page": 50,
+                    "originalBookVerified": false
+                  }
+                },
+                {
+                  "key": "FlatModifier",
+                  "id": "inspired-rage-aura-will",
+                  "label": "Inspired Rage (+1 Morale Will)",
+                  "sourceTag": "class-feature:skald:inspired-rage:will",
+                  "selector": "will",
+                  "value": 1,
+                  "bonusType": "morale",
+                  "citation": {
+                    "book": "Advanced Class Guide",
+                    "page": 50,
+                    "originalBookVerified": false
+                  }
+                },
+                {
+                  "key": "FlatModifier",
+                  "id": "inspired-rage-aura-ac-penalty",
+                  "label": "Inspired Rage (-1 AC Penalty)",
+                  "sourceTag": "class-feature:skald:inspired-rage:ac",
+                  "selector": "ac",
+                  "value": -1,
+                  "bonusType": "penalty",
+                  "citation": {
+                    "book": "Advanced Class Guide",
+                    "page": 50,
+                    "originalBookVerified": false
+                  }
+                }
+              ]
+            }
+          ],
           "predicate": [
             "self:mode:inspired-rage"
           ],

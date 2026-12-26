@@ -3,6 +3,7 @@ import {
   computeSpreadReachableCells,
   extractTokenSamplePoints,
   isElevationWithinRegionBounds,
+  nudgeOriginToward,
   testComposedRegionHorizontal,
 } from "../combat-next/aoe-geometry.ts";
 
@@ -41,11 +42,14 @@ export class RegionDocumentPF extends foundry.documents.RegionDocument {
     const isNonGm = excludeHiddenForPlayers && !globalThis.game?.user?.isGM;
     const secretDisp = globalThis.CONST?.TOKEN_DISPOSITIONS?.SECRET ?? -2;
 
-    const scene = originScene ?? this.parent ?? canvas?.scene ?? null;
-    const isCanvasScene = !scene?.id || !canvas?.scene?.id || scene.id === canvas.scene.id;
+    const liveCanvas = typeof canvas === "undefined" ? undefined : canvas;
+    const liveConfig = typeof CONFIG === "undefined" ? undefined : CONFIG;
+
+    const scene = originScene ?? this.parent ?? liveCanvas?.scene ?? null;
+    const isCanvasScene = !scene?.id || !liveCanvas?.scene?.id || scene.id === liveCanvas.scene.id;
     let rawPlaceables = [];
-    if (isCanvasScene && Array.isArray(canvas?.tokens?.placeables)) {
-      rawPlaceables = canvas.tokens.placeables;
+    if (isCanvasScene && Array.isArray(liveCanvas?.tokens?.placeables)) {
+      rawPlaceables = liveCanvas.tokens.placeables;
     }
     else if (Array.isArray(scene?.tokens?.contents)) {
       rawPlaceables = scene.tokens.contents;
@@ -71,13 +75,14 @@ export class RegionDocumentPF extends foundry.documents.RegionDocument {
     /** @type {pf1.canvas.TokenPF[]} */
     const relevantTokens = rawPlaceables.filter((t) => {
       const doc = t?.document ?? t;
-      if (activeLevels.size > 0 && doc?.level && !activeLevels.has(doc.level)) return false;
+      const tokLevel = doc?.level ?? t?.level;
+      if (activeLevels.size > 0 && tokLevel && !activeLevels.has(tokLevel)) return false;
       if (isNonGm) {
-        if (doc?.hidden === true) return false;
-        if (doc?.disposition === secretDisp) return false;
+        if ((doc?.hidden ?? t?.hidden) === true) return false;
+        if ((doc?.disposition ?? t?.disposition) === secretDisp) return false;
       }
       if (checkElevation) {
-        const tokElev = Number(doc?.elevation ?? 0);
+        const tokElev = Number(doc?.elevation ?? t?.elevation ?? 0);
         if (!isElevationWithinRegionBounds(tokElev, this.elevation)) return false;
         if (hasSphericalRadius && Math.abs(tokElev - originElevationFt) > radiusFt) return false;
       }
@@ -92,25 +97,29 @@ export class RegionDocumentPF extends foundry.documents.RegionDocument {
     const gridDistFt = Number(
       scene?.grid?.distance
       ?? scene?.dimensions?.distance
-      ?? globalThis.canvas?.grid?.distance
+      ?? liveCanvas?.grid?.distance
       ?? 5,
     ) || 5;
-    const pxPerFt = Number(
-      scene?.dimensions?.distancePixels
-      ?? globalThis.canvas?.dimensions?.distancePixels
-      ?? 20,
-    ) || 20;
-    const gridPx = Number(
+    const explicitGridPx = Number(
       scene?.grid?.size
       ?? scene?.dimensions?.size
-      ?? globalThis.canvas?.grid?.size
-      ?? (gridDistFt * pxPerFt),
-    ) || 100;
+      ?? liveCanvas?.grid?.size,
+    );
+    const explicitPxPerFt = Number(
+      scene?.dimensions?.distancePixels
+      ?? liveCanvas?.dimensions?.distancePixels,
+    );
+    const gridPx = Number.isFinite(explicitGridPx) && explicitGridPx > 0
+      ? explicitGridPx
+      : (Number.isFinite(explicitPxPerFt) && explicitPxPerFt > 0 ? gridDistFt * explicitPxPerFt : gridDistFt * 20);
+    const pxPerFt = Number.isFinite(explicitPxPerFt) && explicitPxPerFt > 0
+      ? explicitPxPerFt
+      : (gridPx / gridDistFt);
 
     const wallTester = checkLoE
       ? buildMoveWallCollisionTester(scene ?? undefined, {
-          canvas: typeof canvas === "undefined" ? undefined : canvas,
-          CONFIG: typeof CONFIG === "undefined" ? undefined : CONFIG,
+          canvas: liveCanvas,
+          CONFIG: liveConfig,
         })
       : null;
 
@@ -150,7 +159,7 @@ export class RegionDocumentPF extends foundry.documents.RegionDocument {
 
       for (const t of relevantTokens) {
         const doc = t?.document ?? t;
-        const tokElev = Number(doc?.elevation ?? 0);
+        const tokElev = Number(doc?.elevation ?? t?.elevation ?? 0);
         const dzPx = (tokElev - baseElev) * pxPerFt;
         const samplePts = extractTokenSamplePoints(t, gridPx);
         const inside = samplePts.some((pt) => {
@@ -196,15 +205,25 @@ export class RegionDocumentPF extends foundry.documents.RegionDocument {
       const dx = targetPoint.x - loeOrigin.x;
       const dy = targetPoint.y - loeOrigin.y;
       if (dx * dx + dy * dy < 1e-4) return true;
-      return !wallTester(loeOrigin, targetPoint);
+      const nudgedOrigin = nudgeOriginToward(loeOrigin, targetPoint);
+      return !wallTester(nudgedOrigin, targetPoint);
     };
 
     const primaryType = String(primaryShape?.type ?? "circle").toLowerCase();
+    const isSphericalType = primaryType === "circle"
+      || primaryType === "burst"
+      || primaryType === "ellipse"
+      || primaryType === "emanation"
+      || primaryType === "ring";
+    const isConeType = primaryType === "cone";
     const isSphericalShape = hasSphericalRadius
-      && (primaryType === "circle" || primaryType === "ellipse" || primaryType === "cone" || primaryType === "emanation" || primaryType === "ring")
+      && (isSphericalType || isConeType)
       && typeof primaryShape?.radius === "number" && primaryShape.radius > 0
       && typeof primaryShape?.x === "number" && typeof primaryShape?.y === "number";
     const sphericalPxPerFt = isSphericalShape ? primaryShape.radius / radiusFt : pxPerFt;
+    const coneHalfTan = isConeType && isSphericalShape
+      ? Math.tan(((Math.max(1, Number(primaryShape?.angle ?? 90)) / 2) * Math.PI) / 180)
+      : 0;
     const hasExplicitElevBounds
       = (typeof this.elevation?.top === "number" && Number.isFinite(this.elevation.top))
         || (typeof this.elevation?.bottom === "number" && Number.isFinite(this.elevation.bottom));
@@ -218,20 +237,40 @@ export class RegionDocumentPF extends foundry.documents.RegionDocument {
     // Composed Region polygon tree (Foundry v14 client/documents/region.mjs:303) or ordered hole composition
     const polygonTree = this.polygonTree ?? null;
     const pointInsideComposed3D = (pt, tokElev) => {
-      if (!testComposedRegionHorizontal(shapes, pt, polygonTree, pxPerFt)) return false;
+      if (!testComposedRegionHorizontal(shapes, pt, polygonTree, pxPerFt, gridPx, gridDistFt)) return false;
       if (isHorizontalLine && lineHalfWidthFt !== null) {
         if (Math.abs(tokElev - lineOriginElev) > lineHalfWidthFt + 1e-6) return false;
       }
       if (!isSphericalShape) return true;
-      const dx = pt.x - primaryShape.x;
-      const dy = pt.y - primaryShape.y;
       const dzPx = (tokElev - originElevationFt) * sphericalPxPerFt;
-      return dx * dx + dy * dy + dzPx * dzPx <= primaryShape.radius * primaryShape.radius + 1;
+      if (Math.abs(dzPx) <= 1e-4) return true;
+      let dx = pt.x - primaryShape.x;
+      let dy = pt.y - primaryShape.y;
+      if (primaryType === "emanation" && primaryShape.base && typeof primaryShape.base === "object") {
+        const baseW = Number(primaryShape.base.width ?? 0);
+        const baseH = Number(primaryShape.base.height ?? 0);
+        if (baseW > 0 && baseH > 0) {
+          const baseX = Number(primaryShape.base.x ?? primaryShape.x);
+          const baseY = Number(primaryShape.base.y ?? primaryShape.y);
+          dx = pt.x - Math.max(baseX, Math.min(pt.x, baseX + baseW));
+          dy = pt.y - Math.max(baseY, Math.min(pt.y, baseY + baseH));
+        }
+      }
+      if (dx * dx + dy * dy + dzPx * dzPx > primaryShape.radius * primaryShape.radius + 1) {
+        return false;
+      }
+      if (isConeType) {
+        const horizDist = Math.hypot(dx, dy);
+        if (Math.abs(dzPx) > horizDist * coneHalfTan + 1e-4) {
+          return false;
+        }
+      }
+      return true;
     };
 
     for (const t of relevantTokens) {
       const doc = t?.document ?? t;
-      const tokElev = Number(doc?.elevation ?? 0);
+      const tokElev = Number(doc?.elevation ?? t?.elevation ?? 0);
       const samplePts = extractTokenSamplePoints(t, gridPx);
       if (samplePts.some((pt) => pointInsideComposed3D(pt, tokElev) && hasClearLoE(pt))) {
         tokens.add(t);

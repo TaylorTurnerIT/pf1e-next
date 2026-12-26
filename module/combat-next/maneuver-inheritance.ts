@@ -780,6 +780,7 @@ export function resolveCombatManeuver(
     { label: "BAB", value: Math.floor(input.bab) },
     { label: checkAbility.toUpperCase(), value: primaryAbilityMod },
     ...(Math.floor(input.sizeMod ?? 0) !== 0 ? [{ label: "Size", value: Math.floor(input.sizeMod ?? 0) }] : []),
+    ...(input.generalBonus ? [{ label: "General", value: input.generalBonus }] : []),
     ...inheritance.appliedGeneralBonuses,
     ...inheritance.appliedWeaponBonuses,
   ];

@@ -36,22 +36,30 @@ import {
   createFearAura,
   createFlagbearerAura,
   createFrightfulPresenceAura,
+  createGreatDespairAura,
   createHolyOrUnholyAura,
   createMagicCircleAgainstChaos,
   createMagicCircleAgainstEvil,
   createMagicCircleAgainstGood,
   createMagicCircleAgainstLaw,
+  createMentalStaticAura,
   createPaladinAuraOfCourage,
+  createPaladinAuraOfFaith,
   createPaladinAuraOfJustice,
   createPaladinAuraOfResolve,
+  createPaladinAuraOfRighteousness,
   createPlacedCanvasAura,
   createPlacedZoneAuraFromPreset,
+  createPoisonSporeCloudAura,
   createPrayerAura,
   createProtectiveWardAura,
+  createSacrilegiousAura,
   createSkaldInspiredRage,
+  createStenchAura,
   evaluateSpatialAuras,
 } from "../../combat-next/aura-manager.ts";
 import {
+  DEMORALIZE_ACTION_SPECS,
   buildDemoralizeChatCardViewModel,
   createPlacedAreaEffectRegionData,
   detectActorDemoralizeModifiers,
@@ -72,12 +80,20 @@ const CANONICAL_AURA_SLUG_ALIASES = Object.freeze({
   "bard-dirge-of-doom": "bard-dirge-of-doom",
   "inspired-rage": "skald-inspired-rage",
   "skald-inspired-rage": "skald-inspired-rage",
+  banner: "cavalier-banner",
+  "greater-banner": "cavalier-banner",
   "samurai-banner": "cavalier-banner",
   "cavalier-banner": "cavalier-banner",
+  "feat-flagbearer": "flagbearer",
+  flagbearer: "flagbearer",
   "aura-of-courage": "paladin-aura-of-courage",
   "paladin-aura-of-courage": "paladin-aura-of-courage",
+  "aura-of-faith": "paladin-aura-of-faith",
+  "paladin-aura-of-faith": "paladin-aura-of-faith",
   "aura-of-resolve": "paladin-aura-of-resolve",
   "paladin-aura-of-resolve": "paladin-aura-of-resolve",
+  "aura-of-righteousness": "paladin-aura-of-righteousness",
+  "paladin-aura-of-righteousness": "paladin-aura-of-righteousness",
   "aura-of-justice": "paladin-aura-of-justice",
   "paladin-aura-of-justice": "paladin-aura-of-justice",
   "aura-of-cowardice": "antipaladin-aura-of-cowardice",
@@ -87,7 +103,72 @@ const CANONICAL_AURA_SLUG_ALIASES = Object.freeze({
   "aura-of-protection-domain-power": "aura-of-protection",
   "aura-of-protection-blessing": "aura-of-protection",
   "aura-of-protection": "aura-of-protection",
+  "domain-destructive-aura": "destructive-aura",
+  "destructive-aura": "destructive-aura",
+  "subdomain-deflection-aura": "deflection-aura",
+  "deflection-aura": "deflection-aura",
+  "subdomain-aura-of-heroism": "aura-of-heroism",
+  "aura-of-heroism": "aura-of-heroism",
+  "wizard-protective-ward": "protective-ward",
+  "protective-ward": "protective-ward",
 });
+
+/**
+ * Canonical runtime aura handlers wired in `collectTokenAuraSources()` and
+ * `createPlacedZoneAuraFromPreset()`, exported for automated catalog completeness audits.
+ */
+export const CANONICAL_RUNTIME_AURA_HANDLERS = Object.freeze([
+  Object.freeze({ slug: "antimagic-field", kind: "token-aura", matchPattern: /\bantimagic\s+field\b/i }),
+  Object.freeze({ slug: "magic-circle-against-evil", kind: "token-aura", matchPattern: /\bmagic\s+circle\s+against\s+evil\b/i }),
+  Object.freeze({ slug: "magic-circle-against-good", kind: "token-aura", matchPattern: /\bmagic\s+circle\s+against\s+good\b/i }),
+  Object.freeze({ slug: "magic-circle-against-law", kind: "token-aura", matchPattern: /\bmagic\s+circle\s+against\s+law\b/i }),
+  Object.freeze({ slug: "magic-circle-against-chaos", kind: "token-aura", matchPattern: /\bmagic\s+circle\s+against\s+chaos\b/i }),
+  Object.freeze({ slug: "paladin-aura-of-courage", kind: "token-aura", matchPattern: /\baura\s+of\s+courage\b/i }),
+  Object.freeze({ slug: "paladin-aura-of-faith", kind: "token-aura", matchPattern: /\baura\s+of\s+faith\b/i }),
+  Object.freeze({ slug: "paladin-aura-of-resolve", kind: "token-aura", matchPattern: /\baura\s+of\s+resolve\b/i }),
+  Object.freeze({ slug: "paladin-aura-of-righteousness", kind: "token-aura", matchPattern: /\baura\s+of\s+righteousness\b/i }),
+  Object.freeze({ slug: "paladin-aura-of-justice", kind: "token-aura", matchPattern: /\baura\s+of\s+justice\b/i }),
+  Object.freeze({ slug: "antipaladin-aura-of-cowardice", kind: "token-aura", matchPattern: /\baura\s+of\s+cowardice\b/i }),
+  Object.freeze({ slug: "antipaladin-aura-of-despair", kind: "token-aura", matchPattern: /\baura\s+of\s+despair\b/i }),
+  Object.freeze({ slug: "draconic-malice", kind: "token-aura", matchPattern: /\bdraconic\s+malice\b/i }),
+  Object.freeze({ slug: "holy-aura", kind: "token-aura", matchPattern: /\bholy\s+aura\b/i }),
+  Object.freeze({ slug: "unholy-aura", kind: "token-aura", matchPattern: /\bunholy\s+aura\b/i }),
+  Object.freeze({ slug: "bless", kind: "token-aura", matchPattern: /^bless$/i }),
+  Object.freeze({ slug: "prayer", kind: "token-aura", matchPattern: /^prayer$/i }),
+  Object.freeze({ slug: "aura-of-doom", kind: "token-aura", matchPattern: /\baura\s+of\s+doom\b/i }),
+  Object.freeze({ slug: "destructive-aura", kind: "token-aura", matchPattern: /\bdestructive\s+aura\b/i }),
+  Object.freeze({ slug: "deflection-aura", kind: "token-aura", matchPattern: /\bdeflection\s+aura\b/i }),
+  Object.freeze({ slug: "aura-of-protection", kind: "token-aura", matchPattern: /\baura\s+of\s+protection\b/i }),
+  Object.freeze({ slug: "aura-of-heroism", kind: "token-aura", matchPattern: /\baura\s+of\s+heroism\b/i }),
+  Object.freeze({ slug: "aura-of-menace", kind: "token-aura", matchPattern: /\baura\s+of\s+menace\b/i }),
+  Object.freeze({ slug: "protective-ward", kind: "token-aura", matchPattern: /\bprotective\s+ward\b/i }),
+  Object.freeze({ slug: "flagbearer", kind: "token-aura", matchPattern: /\bflagbearer\b/i }),
+  Object.freeze({ slug: "cavalier-banner", kind: "token-aura", matchPattern: /\b(?:greater\s+)?banner(?:\s*\(sam\))?$/i }),
+  Object.freeze({ slug: "bard-inspire-courage", kind: "token-aura", matchPattern: /\binspire\s+courage\b/i }),
+  Object.freeze({ slug: "bard-inspire-greatness", kind: "token-aura", matchPattern: /\binspire\s+greatness\b/i }),
+  Object.freeze({ slug: "bard-inspire-heroics", kind: "token-aura", matchPattern: /\binspire\s+heroics\b/i }),
+  Object.freeze({ slug: "bard-dirge-of-doom", kind: "token-aura", matchPattern: /\bdirge\s+of\s+doom\b/i }),
+  Object.freeze({ slug: "skald-inspired-rage", kind: "token-aura", matchPattern: /\binspired\s+rage\b|^raging\s+song$/i }),
+  Object.freeze({ slug: "fear-aura", kind: "token-aura", matchPattern: /\bfear\s+aura\b/i }),
+  Object.freeze({ slug: "frightful-presence", kind: "token-aura", matchPattern: /\bfrightful\s+presence\b/i }),
+  Object.freeze({ slug: "stench", kind: "token-aura", matchPattern: /^stench$/i }),
+  Object.freeze({ slug: "mental-static-aura", kind: "token-aura", matchPattern: /\bmental\s+static\s+aura\b/i }),
+  Object.freeze({ slug: "great-despair-aura", kind: "token-aura", matchPattern: /\bgreat\s+despair\s+aura\b/i }),
+  Object.freeze({ slug: "sacrilegious-aura", kind: "token-aura", matchPattern: /\bsacrilegious\s+aura\b/i }),
+  Object.freeze({ slug: "poison-spore-cloud", kind: "token-aura", matchPattern: /\bpoison\s+spore\s+cloud\b/i }),
+  Object.freeze({ slug: "guarded-hearth", kind: "placed-zone", matchPattern: /\bguarded\s+hearth\b/i }),
+  Object.freeze({ slug: "consecrate", kind: "placed-zone", matchPattern: /^consecrate$/i }),
+  Object.freeze({ slug: "desecrate", kind: "placed-zone", matchPattern: /^desecrate$/i }),
+  Object.freeze({ slug: "silence", kind: "placed-zone", matchPattern: /^silence$/i }),
+  Object.freeze({ slug: "fog-cloud", kind: "placed-zone", matchPattern: /^fog\s+cloud$/i }),
+  Object.freeze({ slug: "obscuring-mist", kind: "placed-zone", matchPattern: /^obscuring\s+mist$/i }),
+  Object.freeze({ slug: "stinking-cloud", kind: "placed-zone", matchPattern: /^stinking\s+cloud$/i }),
+  Object.freeze({ slug: "deeper-darkness", kind: "placed-zone", matchPattern: /^deeper\s+darkness$/i }),
+  Object.freeze({ slug: "web", kind: "placed-zone", matchPattern: /^web$/i }),
+  Object.freeze({ slug: "black-tentacles", kind: "placed-zone", matchPattern: /^black\s+tentacles$/i }),
+  Object.freeze({ slug: "entangle", kind: "placed-zone", matchPattern: /^entangle$/i }),
+  Object.freeze({ slug: "cloudkill", kind: "placed-zone", matchPattern: /^cloudkill$/i }),
+]);
 
 function canonicalizeAuraSlug(rawSlug) {
   const norm = String(rawSlug ?? "").trim().toLowerCase();
@@ -107,8 +188,8 @@ function collectActiveActorModeToggles(actor) {
   if (rollOptions && typeof rollOptions === "object") {
     for (const [key, val] of Object.entries(rollOptions)) {
       const normKey = String(key ?? "").trim();
-      if (!normKey) continue;
-      if (val === false) active.delete(normKey);
+      if (!normKey || val === undefined || val === null) continue;
+      if (val === false || val === "" || (Array.isArray(val) && val.length === 0)) active.delete(normKey);
       else if (val) active.add(normKey);
     }
   }
@@ -288,7 +369,7 @@ export function collectTokenAuraSources(tokenLike, actor) {
   if (!tokenId || !actor) return [];
 
   const unconscious = isActorUnconsciousOrDead(actor);
-  const isSecretOrHidden = Boolean(doc?.hidden || Number(doc?.disposition) === -2);
+  const isSecretOrHidden = Boolean(doc?.hidden || mapFoundryDisposition(doc?.disposition) === "secret");
   const sources = [];
   const seenSlugs = new Set();
 
@@ -301,7 +382,7 @@ export function collectTokenAuraSources(tokenLike, actor) {
     const defaultShowToPlayers = !isSecretOrHidden && src.rule.visual?.showToPlayers !== false;
     sources.push({
       ...src,
-      showToPlayers: src.showToPlayers ?? defaultShowToPlayers,
+      showToPlayers: isSecretOrHidden ? false : (src.showToPlayers ?? defaultShowToPlayers),
     });
   };
 
@@ -468,8 +549,14 @@ export function collectTokenAuraSources(tokenLike, actor) {
     else if (name.includes("aura of courage")) {
       pushSource(createPaladinAuraOfCourage(tokenId), true);
     }
+    else if (name.includes("aura of faith")) {
+      pushSource(createPaladinAuraOfFaith(tokenId), true);
+    }
     else if (name.includes("aura of resolve")) {
       pushSource(createPaladinAuraOfResolve(tokenId), true);
+    }
+    else if (name.includes("aura of righteousness")) {
+      pushSource(createPaladinAuraOfRighteousness(tokenId), true);
     }
     else if (name.includes("aura of justice") && explicitlyActive) {
       pushSource(createPaladinAuraOfJustice(tokenId, { paladinChaMod: chaMod, paladinLevel }), true);
@@ -521,6 +608,9 @@ export function collectTokenAuraSources(tokenLike, actor) {
     else if (name.includes("flagbearer") && explicitlyActive) {
       pushSource(createFlagbearerAura(tokenId, { bonus: hasBannerOfAncientKings ? 2 : 1 }), true);
     }
+    else if ((name === "banner" || name.includes("cavalier banner") || name.includes("samurai banner") || name.includes("greater banner")) && explicitlyActive) {
+      pushSource(createCavalierBanner(tokenId, bannerLevel, { greaterBanner: hasGreaterBanner || name.includes("greater banner") }), true);
+    }
     else if (name.includes("inspire greatness") && explicitlyActive) {
       pushSource(createBardicInspireGreatness(tokenId), true);
     }
@@ -545,6 +635,47 @@ export function collectTokenAuraSources(tokenLike, actor) {
       pushSource(createFrightfulPresenceAura(tokenId, {
         monsterHd,
         chaMod,
+        ...(Number.isFinite(explicitDc) && explicitDc > 0 ? { saveDc: explicitDc } : {}),
+      }), true);
+    }
+    else if (name === "stench" && explicitlyActive) {
+      const monsterHd = Number(actor.system?.attributes?.hd?.total ?? actor.system?.details?.level?.value ?? 1);
+      const conMod = Number(actor.system?.abilities?.con?.mod ?? 0);
+      const explicitDc = Number(item.flags?.["pf1-next"]?.saveDc);
+      pushSource(createStenchAura(tokenId, {
+        monsterHd,
+        conMod,
+        ...(Number.isFinite(explicitDc) && explicitDc > 0 ? { saveDc: explicitDc } : {}),
+      }), true);
+    }
+    else if (name.includes("mental static aura") && explicitlyActive) {
+      const monsterHd = Number(actor.system?.attributes?.hd?.total ?? actor.system?.details?.level?.value ?? 1);
+      const explicitDc = Number(item.flags?.["pf1-next"]?.saveDc);
+      pushSource(createMentalStaticAura(tokenId, {
+        monsterHd,
+        chaMod,
+        ...(Number.isFinite(explicitDc) && explicitDc > 0 ? { saveDc: explicitDc } : {}),
+      }), true);
+    }
+    else if (name.includes("great despair aura") && explicitlyActive) {
+      const monsterHd = Number(actor.system?.attributes?.hd?.total ?? actor.system?.details?.level?.value ?? 1);
+      const explicitDc = Number(item.flags?.["pf1-next"]?.saveDc);
+      pushSource(createGreatDespairAura(tokenId, {
+        monsterHd,
+        chaMod,
+        ...(Number.isFinite(explicitDc) && explicitDc > 0 ? { saveDc: explicitDc } : {}),
+      }), true);
+    }
+    else if (name.includes("sacrilegious aura")) {
+      pushSource(createSacrilegiousAura(tokenId), false);
+    }
+    else if (name.includes("poison spore cloud") && explicitlyActive) {
+      const monsterHd = Number(actor.system?.attributes?.hd?.total ?? actor.system?.details?.level?.value ?? 1);
+      const conMod = Number(actor.system?.abilities?.con?.mod ?? 0);
+      const explicitDc = Number(item.flags?.["pf1-next"]?.saveDc);
+      pushSource(createPoisonSporeCloudAura(tokenId, {
+        monsterHd,
+        conMod,
         ...(Number.isFinite(explicitDc) && explicitDc > 0 ? { saveDc: explicitDc } : {}),
       }), true);
     }
@@ -676,7 +807,7 @@ export function collectSceneRegionAuraSources(scene, gridSizePx = 100, gridFeetP
         ...(cfg.requiresVisual === undefined ? {} : { requiresVisual: Boolean(cfg.requiresVisual) }),
         ...(Number.isFinite(Number(cfg.maxTargetHdExclusive)) ? { maxTargetHdExclusive: Number(cfg.maxTargetHdExclusive) } : {}),
         ...(Number.isFinite(Number(cfg.coneAngleDeg)) ? { coneAngleDeg: Number(cfg.coneAngleDeg) } : {}),
-        showToPlayers: cfg.showToPlayers ?? (!hidden && cfg.rule.visual?.showToPlayers !== false),
+        showToPlayers: hidden ? false : (cfg.showToPlayers ?? cfg.rule.visual?.showToPlayers !== false),
       });
     }
     else {
@@ -714,7 +845,7 @@ export function collectSceneRegionAuraSources(scene, gridSizePx = 100, gridFeetP
         ...(cfg.requiresVisual === undefined ? {} : { requiresVisual: Boolean(cfg.requiresVisual) }),
         ...(Number.isFinite(Number(cfg.maxTargetHdExclusive)) ? { maxTargetHdExclusive: Number(cfg.maxTargetHdExclusive) } : {}),
         ...(Number.isFinite(Number(cfg.coneAngleDeg)) ? { coneAngleDeg: Number(cfg.coneAngleDeg) } : {}),
-        showToPlayers: cfg.showToPlayers ?? !hidden,
+        showToPlayers: hidden ? false : (cfg.showToPlayers ?? true),
         ...(cfg.visual ? { visual: cfg.visual } : {}),
         ...(cfg.sourceTag ? { sourceTag: String(cfg.sourceTag) } : {}),
       }));
@@ -776,13 +907,45 @@ export function createFoundryAuraLoEPredicate(placeablesById, runtime = {}, plac
   };
 }
 
+function isEmitterHiddenOrSecret(emitter) {
+  return !emitter || Boolean(emitter.hidden) || mapFoundryDisposition(emitter.disposition) === "secret";
+}
+
+const PUBLIC_HIDDEN_RULE_ALLOWED_KEYS = new Set([
+  "key",
+  "selector",
+  "value",
+  "bonusType",
+  "deferred",
+  "domain",
+  "toggleable",
+  "defaultValue",
+  "placement",
+  "priority",
+  "damageType",
+  "mode",
+  "ability",
+  "dieSize",
+  "diceNumber",
+]);
+
 function sanitizeAuraRulesForActor(rules, emitterById, appList) {
+  const hiddenRuleRefs = new Set();
+  const visibleRuleRefs = new Set();
   const hiddenRuleIds = new Set();
+  const hiddenRuleMetaByRef = new Map();
   for (const app of appList) {
     const emitter = emitterById.get(app.emitterTokenId);
-    if (emitter?.hidden || emitter?.disposition === "secret") {
-      for (const r of app.rules) {
-        if (r?.id) hiddenRuleIds.add(r.id);
+    const hidden = isEmitterHiddenOrSecret(emitter);
+    for (const r of app.rules) {
+      if (!r || typeof r !== "object") continue;
+      if (hidden) {
+        hiddenRuleRefs.add(r);
+        hiddenRuleMetaByRef.set(r, app.emitterTokenId);
+        if (r.id) hiddenRuleIds.add(r.id);
+      }
+      else {
+        visibleRuleRefs.add(r);
       }
     }
   }
@@ -790,21 +953,37 @@ function sanitizeAuraRulesForActor(rules, emitterById, appList) {
   const hiddenSourceTagMap = new Map();
   let hiddenSourceGroupIdx = 0;
   return rules.map((rule) => {
-    const cloned = structuredClone(rule);
-    if (cloned?.id && hiddenRuleIds.has(cloned.id)) {
-      hiddenRuleIdx += 1;
-      const origSource = String(cloned.sourceTag ?? cloned.id);
-      let opaqueSource = hiddenSourceTagMap.get(origSource);
-      if (!opaqueSource) {
-        hiddenSourceGroupIdx += 1;
-        opaqueSource = `aura:hidden:${hiddenSourceGroupIdx}`;
-        hiddenSourceTagMap.set(origSource, opaqueSource);
-      }
-      cloned.id = `aura:hidden:${hiddenRuleIdx}`;
-      cloned.label = "Active Aura Effect";
-      cloned.sourceTag = opaqueSource;
+    const isHiddenRule = Boolean(
+      (rule && typeof rule === "object" && hiddenRuleRefs.has(rule))
+      || (!visibleRuleRefs.has(rule) && rule?.id && hiddenRuleIds.has(rule.id)),
+    );
+    if (!isHiddenRule) {
+      return structuredClone(rule);
     }
-    return cloned;
+    hiddenRuleIdx += 1;
+    const emitterKey = hiddenRuleMetaByRef.get(rule) ?? "";
+    const origSource = `${emitterKey}::${String(rule?.sourceTag ?? rule?.id ?? `anon-${hiddenRuleIdx}`)}`;
+    let opaqueSource = hiddenSourceTagMap.get(origSource);
+    if (!opaqueSource) {
+      hiddenSourceGroupIdx += 1;
+      opaqueSource = `aura:hidden:${hiddenSourceGroupIdx}`;
+      hiddenSourceTagMap.set(origSource, opaqueSource);
+    }
+    const sanitized = {
+      id: `aura:hidden:${hiddenRuleIdx}`,
+      label: "Active Aura Effect",
+      sourceTag: opaqueSource,
+    };
+    for (const [k, v] of Object.entries(rule)) {
+      if (!PUBLIC_HIDDEN_RULE_ALLOWED_KEYS.has(k)) continue;
+      sanitized[k] = structuredClone(v);
+    }
+    if (rule?.key === "RollOption" || "option" in rule) {
+      sanitized.option = rule?.option === "self:in-antimagic-field"
+        ? "self:in-antimagic-field"
+        : `self:aura:hidden:${hiddenRuleIdx}`;
+    }
+    return sanitized;
   });
 }
 
@@ -818,14 +997,15 @@ function buildPublicTokenSpatialProjection(sceneId, tokenState, emitterById) {
     emitterById,
     tokenState.activeAuras,
   );
-  // Redact hidden / SECRET emitter aura IDs so neither emitter token ID nor source class leaks to players
-  const activeAuraIds = sortStrings(tokenState.activeAuras.map((a) => {
+  // Redact hidden / SECRET emitter aura IDs and deduplicate `"aura:hidden"` so neither
+  // emitter identity, source class, nor exact hidden-emitter count leaks to players.
+  const activeAuraIds = sortStrings(new Set(tokenState.activeAuras.map((a) => {
     const emitter = emitterById.get(a.emitterTokenId);
-    if (emitter && (emitter.hidden || emitter.disposition === "secret")) {
+    if (isEmitterHiddenOrSecret(emitter)) {
       return "aura:hidden";
     }
     return a.auraId;
-  }));
+  })));
   const grantedImmunities = sortStrings(tokenState.grantedImmunities);
   const strippedImmunities = sortStrings(tokenState.strippedImmunities);
   const appliedConditions = sortStrings(tokenState.appliedConditions);
@@ -1062,7 +1242,7 @@ export function getVisibleHoverAurasForToken(tokenLike, runtime = {}) {
   const actor = tokenLike?.actor ?? doc?.actor ?? null;
   if (!doc || !actor) return [];
 
-  const isHiddenOrSecret = Boolean(doc.hidden || Number(doc.disposition) === -2);
+  const isHiddenOrSecret = Boolean(doc.hidden || mapFoundryDisposition(doc.disposition) === "secret");
   if (!isGM && isHiddenOrSecret) return [];
 
   const spatial = buildSpatialTokenFromPlaceable(tokenLike);
@@ -1282,7 +1462,50 @@ export function registerCanvasAuraBridge(runtime = {}, options = {}) {
 /*  Live Foundry Placed Area-Effect Regions & Demoralize Execution            */
 /* -------------------------------------------------------------------------- */
 
-function buildDemoralizeTargetFromPlaceable(tokenLike, gridSizePx, sceneId, registry) {
+function isTokenInSilenceZone(tokenState) {
+  if (!tokenState) return false;
+  if (Array.isArray(tokenState.activeAuras) && tokenState.activeAuras.some((a) => String(a?.slug ?? "").toLowerCase() === "silence")) {
+    return true;
+  }
+  if (Array.isArray(tokenState.activeRules) && tokenState.activeRules.some((r) => r?.key === "RollOption" && r?.option === "self:zone:silenced")) {
+    return true;
+  }
+  return false;
+}
+
+const FOUNDRY_SIZE_INDEX_TO_KEY = Object.freeze({
+  0: "fine",
+  1: "dim",
+  2: "tiny",
+  3: "sm",
+  4: "med",
+  5: "lg",
+  6: "huge",
+  7: "grg",
+  8: "col",
+});
+
+function extractSizeKey(rawSize) {
+  if (typeof rawSize === "string") {
+    const trimmed = rawSize.trim();
+    if (trimmed) {
+      const asNum = Number(trimmed);
+      if (Number.isInteger(asNum) && asNum in FOUNDRY_SIZE_INDEX_TO_KEY) {
+        return FOUNDRY_SIZE_INDEX_TO_KEY[asNum];
+      }
+      return trimmed;
+    }
+  }
+  if (typeof rawSize === "number" && Number.isInteger(rawSize) && rawSize in FOUNDRY_SIZE_INDEX_TO_KEY) {
+    return FOUNDRY_SIZE_INDEX_TO_KEY[rawSize];
+  }
+  if (rawSize && typeof rawSize === "object") {
+    return extractSizeKey(rawSize.value ?? rawSize.base ?? "med");
+  }
+  return "med";
+}
+
+function buildDemoralizeTargetFromPlaceable(tokenLike, gridSizePx, sceneId, registry, actorInSilenceZone = false) {
   const doc = tokenLike?.document ?? tokenLike;
   const actor = tokenLike?.actor ?? doc?.actor ?? null;
   const spatial = buildSpatialTokenFromPlaceable(tokenLike, gridSizePx);
@@ -1290,7 +1513,7 @@ function buildDemoralizeTargetFromPlaceable(tokenLike, gridSizePx, sceneId, regi
   const hitDice = Number.isFinite(rawHd) && rawHd >= 0 ? Math.floor(rawHd) : 1;
   const rawWisMod = Number(actor?.system?.abilities?.wis?.mod ?? 0);
   const wisMod = Number.isFinite(rawWisMod) ? Math.trunc(rawWisMod) : 0;
-  const size = String(actor?.system?.traits?.size ?? "med");
+  const size = extractSizeKey(actor?.system?.traits?.size);
 
   const tokenState = typeof registry?.getTokenState === "function"
     ? registry.getTokenState({ sceneId, tokenId: spatial.id })
@@ -1301,8 +1524,27 @@ function buildDemoralizeTargetFromPlaceable(tokenLike, gridSizePx, sceneId, regi
   const fearImmunitySuppressed = Array.isArray(tokenState?.strippedImmunities)
     && tokenState.strippedImmunities.some((s) => String(s).trim().toLowerCase() === "fear");
 
+  const appliedConds = Array.isArray(tokenState?.appliedConditions)
+    ? tokenState.appliedConditions.map((c) => String(c).trim().toLowerCase())
+    : [];
+  const isDeafened = Boolean(
+    spatial.isDeafened
+    || appliedConds.includes("deafened")
+    || isTokenInSilenceZone(tokenState)
+    || actorInSilenceZone,
+  );
+  const isBlinded = Boolean(spatial.isBlinded || appliedConds.includes("blinded"));
+
+  const mergedSpatial = (isDeafened !== Boolean(spatial.isDeafened) || isBlinded !== Boolean(spatial.isBlinded))
+    ? {
+        ...spatial,
+        ...(isDeafened ? { isDeafened: true } : {}),
+        ...(isBlinded ? { isBlinded: true } : {}),
+      }
+    : spatial;
+
   return {
-    token: spatial,
+    token: mergedSpatial,
     hitDice,
     wisMod,
     size,
@@ -1468,7 +1710,7 @@ export async function executeLiveDemoralize(options, runtime = {}) {
         levelId: null,
         disposition: fallbackActorDisposition,
       };
-  const actorSize = String(options?.actorSize ?? actor?.system?.traits?.size ?? "med");
+  const actorSize = extractSizeKey(options?.actorSize ?? actor?.system?.traits?.size);
 
   const allPlaceables = Array.from(canvasRef?.tokens?.placeables ?? []);
   const placeablesById = new Map();
@@ -1570,18 +1812,25 @@ export async function executeLiveDemoralize(options, runtime = {}) {
     mode,
   };
 
+  const actorTokenState = typeof registry?.getTokenState === "function"
+    ? registry.getTokenState({ sceneId, tokenId: spatialActorToken.id })
+    : null;
+  const actorInSilenceZone = isTokenInSilenceZone(actorTokenState);
+
   const candidates = rawTargetTokens
     .filter(Boolean)
     .map((tok) => {
-      const targetInput = buildDemoralizeTargetFromPlaceable(tok, gridSizePx, sceneId, registry);
+      const targetInput = buildDemoralizeTargetFromPlaceable(tok, gridSizePx, sceneId, registry, actorInSilenceZone);
       if (detectedMods?.hasDraconicMalice && !targetInput.fearImmunitySuppressed) {
         return { ...targetInput, fearImmunitySuppressed: true };
       }
       return targetInput;
     });
 
+  const isSingleTargetMode = DEMORALIZE_ACTION_SPECS[mode]?.area === false;
+
   let result;
-  if (mode === "demoralize" && !placedOrigin && Array.isArray(options?.targets)) {
+  if (isSingleTargetMode && !placedOrigin && Array.isArray(options?.targets)) {
     const outcomes = candidates.map((cand) => evaluateDemoralizeTarget(actorInput, cand, {
       maxRangeFt: radiusFt,
       gridFeetPerSquare,
@@ -1592,9 +1841,9 @@ export async function executeLiveDemoralize(options, runtime = {}) {
       ...(checkLineOfEffect ? { checkLineOfEffect } : {}),
     }));
     result = {
-      mode: "demoralize",
-      label: actorInput.label ?? "Demoralize (Intimidate)",
-      sourceId: `action:demoralize:${spatialActorToken.id}`,
+      mode,
+      label: actorInput.label ?? DEMORALIZE_ACTION_SPECS[mode]?.label ?? "Demoralize (Intimidate)",
+      sourceId: `action:${mode}:${spatialActorToken.id}`,
       emitterTokenId: spatialActorToken.id,
       radiusFt,
       shape: "emanation",

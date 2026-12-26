@@ -12,7 +12,7 @@
   "compiledCount": 2511,
   "curatedApplied": 269,
   "wasProseOnlyCount": 304,
-  "totalRuleElements": 3301,
+  "totalRuleElements": 3338,
   "invalidRuleElements": 0,
   "danglingLegacyPf1Uuids": 0,
   "ruleTypeCounts": {
@@ -21,10 +21,10 @@
     "ChoiceSet": 18,
     "CriticalSpec": 1,
     "DamageDice": 32,
-    "FlatModifier": 426,
+    "FlatModifier": 435,
     "GrantItem": 683,
     "ResistanceDR": 158,
-    "RollOption": 1879,
+    "RollOption": 1907,
     "StatReplacement": 46
   },
   "byAbilityType": {
@@ -2177,7 +2177,57 @@
           "shape": "emanation",
           "affects": "self-and-allies",
           "requiresLineOfEffect": false,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "FlatModifier",
+                  "id": "inspired-rage-aura-str-con",
+                  "label": "Inspired Rage (+2 Morale Str/Con)",
+                  "sourceTag": "class-feature:skald:inspired-rage:abilities",
+                  "selector": [
+                    "str",
+                    "con"
+                  ],
+                  "value": 2,
+                  "bonusType": "morale",
+                  "citation": {
+                    "book": "Advanced Class Guide",
+                    "page": 50,
+                    "originalBookVerified": false
+                  }
+                },
+                {
+                  "key": "FlatModifier",
+                  "id": "inspired-rage-aura-will",
+                  "label": "Inspired Rage (+1 Morale Will)",
+                  "sourceTag": "class-feature:skald:inspired-rage:will",
+                  "selector": "will",
+                  "value": 1,
+                  "bonusType": "morale",
+                  "citation": {
+                    "book": "Advanced Class Guide",
+                    "page": 50,
+                    "originalBookVerified": false
+                  }
+                },
+                {
+                  "key": "FlatModifier",
+                  "id": "inspired-rage-aura-ac-penalty",
+                  "label": "Inspired Rage (-1 AC Penalty)",
+                  "sourceTag": "class-feature:skald:inspired-rage:ac",
+                  "selector": "ac",
+                  "value": -1,
+                  "bonusType": "penalty",
+                  "citation": {
+                    "book": "Advanced Class Guide",
+                    "page": 50,
+                    "originalBookVerified": false
+                  }
+                }
+              ]
+            }
+          ],
           "predicate": [
             "self:mode:inspired-rage"
           ],
@@ -2872,7 +2922,28 @@
           "shape": "emanation",
           "affects": "enemies",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "1aP0lmJYDqM5pMHY-aura-effect",
+                  "label": "Bedeviling Aura (Aura Effect)",
+                  "sourceTag": "class-feature:bedevilingAura:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:bedeviling-aura",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Paizo PZO1115",
+                    "originalBookVerified": false,
+                    "page": 147
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
@@ -13451,7 +13522,28 @@
           "shape": "emanation",
           "affects": "all",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "75Y2PY8Uha3o0fHE-aura-effect",
+                  "label": "Aura of Despair (Aura Effect)",
+                  "sourceTag": "class-feature:auraOfDespair:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:aura-of-despair",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Paizo PZO1110",
+                    "originalBookVerified": false,
+                    "page": 81
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
@@ -13821,7 +13913,28 @@
           "shape": "emanation",
           "affects": "all",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "7EC0mC6pUPikLYkg-aura-effect",
+                  "label": "Aura of Forgetfulness (Aura Effect)",
+                  "sourceTag": "class-feature:auraOfForgetfulness:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:aura-of-forgetfulness",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Paizo PZO1115",
+                    "originalBookVerified": false,
+                    "page": 93
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
@@ -14338,7 +14451,28 @@
           "shape": "emanation",
           "affects": "all",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "7ZiUSYUV1zRqgkrf-aura-effect",
+                  "label": "Aura of Repitition (Aura Effect)",
+                  "sourceTag": "class-feature:auraOfRepitition:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:aura-of-repitition",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Paizo PZO1115",
+                    "originalBookVerified": false,
+                    "page": 97
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
@@ -17357,7 +17491,28 @@
           "shape": "emanation",
           "affects": "all",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "9PPcIle33hRL5rEx-aura-effect",
+                  "label": "Aura of Bedlam (Aura Effect)",
+                  "sourceTag": "class-feature:auraOfBedlam:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:aura-of-bedlam",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Paizo PZO9460",
+                    "originalBookVerified": false,
+                    "page": 19
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Paizo PZO9460",
             "originalBookVerified": false,
@@ -17888,7 +18043,28 @@
           "shape": "emanation",
           "affects": "enemies",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "9kzk4UPBCJXDFElH-aura-effect",
+                  "label": "Gale Aura (Aura Effect)",
+                  "sourceTag": "class-feature:galeAura:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:gale-aura",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Paizo PZO1115",
+                    "originalBookVerified": false,
+                    "page": 96
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
@@ -18224,7 +18400,28 @@
           "shape": "emanation",
           "affects": "all",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "9wfFpfkQZxaob2lw-aura-effect",
+                  "label": "Hateful Aura (Aura Effect)",
+                  "sourceTag": "class-feature:hatefulAura:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:hateful-aura",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Paizo PZO9450",
+                    "originalBookVerified": false,
+                    "page": 19
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Paizo PZO9450",
             "originalBookVerified": false,
@@ -19548,7 +19745,28 @@
           "shape": "emanation",
           "affects": "all",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "Aw4xfA8YSYHGiUXV-aura-effect",
+                  "label": "Aura of Madness (Aura Effect)",
+                  "sourceTag": "class-feature:auraOfMadness:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:aura-of-madness",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Paizo PZO1110",
+                    "originalBookVerified": false,
+                    "page": 45
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
@@ -26375,7 +26593,28 @@
           "shape": "emanation",
           "affects": "all",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "F6D6MV5q8BOjiCTU-aura-effect",
+                  "label": "Freedom's Call (Aura Effect)",
+                  "sourceTag": "class-feature:freedomsCall:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:freedom-s-call",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Paizo PZO1110",
+                    "originalBookVerified": false,
+                    "page": 45
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
@@ -34500,7 +34739,28 @@
           "shape": "emanation",
           "affects": "all",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "KF3SgIKeBACJhSZ1-aura-effect",
+                  "label": "Ward Against Death (Aura Effect)",
+                  "sourceTag": "class-feature:wardAgainstDeath:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:ward-against-death",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Paizo PZO1110",
+                    "originalBookVerified": false,
+                    "page": 47
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
@@ -35065,7 +35325,28 @@
           "shape": "emanation",
           "affects": "all",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "KXN1Y4DDcWd8ZraE-aura-effect",
+                  "label": "Divine Presence (Aura Effect)",
+                  "sourceTag": "class-feature:divinePresence:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:divine-presence",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Paizo PZO1110",
+                    "originalBookVerified": false,
+                    "page": 44
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
@@ -36891,7 +37172,28 @@
           "shape": "emanation",
           "affects": "all",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "Lz9i4zNAH50umw3s-aura-effect",
+                  "label": "Shape Emotions (Aura Effect)",
+                  "sourceTag": "class-feature:shapeEmotions:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:shape-emotions",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Paizo PZO1115",
+                    "originalBookVerified": false,
+                    "page": 146
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
@@ -36954,7 +37256,28 @@
           "shape": "emanation",
           "affects": "all",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "Lzhedjmay1oc4ktw-aura-effect",
+                  "label": "Aura of Heroism (Aura Effect)",
+                  "sourceTag": "class-feature:auraOfHeroism:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:aura-of-heroism",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Paizo PZO1115",
+                    "originalBookVerified": false,
+                    "page": 91
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
@@ -41396,7 +41719,28 @@
           "shape": "emanation",
           "affects": "all",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "OtFAdvUxPRkInh8a-aura-effect",
+                  "label": "Aura of Enlightenment (Aura Effect)",
+                  "sourceTag": "class-feature:auraOfEnlightenment:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:aura-of-enlightenment",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Paizo PZO1117",
+                    "originalBookVerified": false,
+                    "page": 42
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Paizo PZO1117",
             "originalBookVerified": false,
@@ -44637,7 +44981,46 @@
           "shape": "emanation",
           "affects": "self-and-allies",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "FlatModifier",
+                  "id": "bannerSam-aura-fear-saves",
+                  "label": "Banner (SAM) (+2 Morale vs Fear)",
+                  "sourceTag": "class-feature:bannerSam:fear",
+                  "selector": "all-saves",
+                  "value": 2,
+                  "bonusType": "morale",
+                  "predicate": [
+                    "source:fear"
+                  ],
+                  "citation": {
+                    "book": "Ultimate Combat",
+                    "page": 20,
+                    "originalBookVerified": false
+                  }
+                },
+                {
+                  "key": "FlatModifier",
+                  "id": "bannerSam-aura-charge-attack",
+                  "label": "Banner (SAM) (+1 Morale Charge Attack)",
+                  "sourceTag": "class-feature:bannerSam:charge",
+                  "selector": "attack",
+                  "value": 1,
+                  "bonusType": "morale",
+                  "predicate": [
+                    "attack:charge"
+                  ],
+                  "citation": {
+                    "book": "Ultimate Combat",
+                    "page": 20,
+                    "originalBookVerified": false
+                  }
+                }
+              ]
+            }
+          ],
           "predicate": [
             "self:mode:banner",
             {
@@ -45524,7 +45907,28 @@
           "shape": "emanation",
           "affects": "all",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "ROJkE2g2kWfhy6TI-aura-effect",
+                  "label": "Aura of Prescience (Aura Effect)",
+                  "sourceTag": "class-feature:aura_of_prescience:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:aura-of-prescience",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Paizo PZO9421",
+                    "originalBookVerified": false,
+                    "page": 29
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Paizo PZO9421",
             "originalBookVerified": false,
@@ -51167,7 +51571,28 @@
           "shape": "emanation",
           "affects": "all",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "Uo6HdLirmPk8haqz-aura-effect",
+                  "label": "Elemental Manipulation (Aura Effect)",
+                  "sourceTag": "class-feature:elementalManipulation:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:elemental-manipulation",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Paizo PZO1115",
+                    "originalBookVerified": false,
+                    "page": 144
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
@@ -52677,7 +53102,28 @@
           "shape": "emanation",
           "affects": "all",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "VdIakOhu1AVdlLf6-aura-effect",
+                  "label": "Aura of Sanctification (Aura Effect)",
+                  "sourceTag": "class-feature:auraOfSanctification:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:aura-of-sanctification",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Paizo PZO9431",
+                    "originalBookVerified": false,
+                    "page": 21
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Paizo PZO9431",
             "originalBookVerified": false,
@@ -55344,7 +55790,40 @@
           "shape": "emanation",
           "affects": "self-and-allies",
           "requiresLineOfEffect": false,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "FlatModifier",
+                  "id": "inspire-greatness-aura-attack",
+                  "label": "Inspire Greatness (+2 Competence Attack)",
+                  "sourceTag": "class-feature:inspire-greatness:attack",
+                  "selector": "attack",
+                  "value": 2,
+                  "bonusType": "competence",
+                  "citation": {
+                    "book": "Pathfinder RPG Core Rulebook",
+                    "page": 37,
+                    "originalBookVerified": false
+                  }
+                },
+                {
+                  "key": "FlatModifier",
+                  "id": "inspire-greatness-aura-fort",
+                  "label": "Inspire Greatness (+1 Competence Fortitude)",
+                  "sourceTag": "class-feature:inspire-greatness:fort",
+                  "selector": "fort",
+                  "value": 1,
+                  "bonusType": "competence",
+                  "citation": {
+                    "book": "Pathfinder RPG Core Rulebook",
+                    "page": 37,
+                    "originalBookVerified": false
+                  }
+                }
+              ]
+            }
+          ],
           "predicate": [
             "self:mode:inspire-greatness",
             {
@@ -61627,7 +62106,28 @@
           "shape": "emanation",
           "affects": "all",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "azFolTaFreo2QCdu-aura-effect",
+                  "label": "Aura of Protection (Blessing) (Aura Effect)",
+                  "sourceTag": "class-feature:aura_of_protection_blessing:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:aura-of-protection-blessing",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Paizo PZO1129",
+                    "originalBookVerified": false,
+                    "page": 67
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Paizo PZO1129",
             "originalBookVerified": false,
@@ -65922,7 +66422,27 @@
           "shape": "emanation",
           "affects": "enemies",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "dupOlHnAX4aY5wpi-aura-effect",
+                  "label": "Aura of Isolation (Aura Effect)",
+                  "sourceTag": "class-feature:auraOfIsolation:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:aura-of-isolation",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "pf1-core class-abilities",
+                    "originalBookVerified": false
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "pf1-core class-abilities",
             "originalBookVerified": false
@@ -66113,7 +66633,28 @@
           "shape": "emanation",
           "affects": "all",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "dyf9F6HrSGElkjit-aura-effect",
+                  "label": "Aryzul's Curse (Aura Effect)",
+                  "sourceTag": "class-feature:aryzul_s_curse:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:aryzul-s-curse",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Paizo PZO9295",
+                    "originalBookVerified": false,
+                    "page": 8
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Paizo PZO9295",
             "originalBookVerified": false,
@@ -66685,7 +67226,28 @@
           "shape": "emanation",
           "affects": "all",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "eHWF0SNuOZYjBzUF-aura-effect",
+                  "label": "Blazing Vitality (Aura Effect)",
+                  "sourceTag": "class-feature:blazing_vitality:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:blazing-vitality",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Paizo PZO90144",
+                    "originalBookVerified": false,
+                    "page": 82
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Paizo PZO90144",
             "originalBookVerified": false,
@@ -73846,7 +74408,28 @@
           "shape": "emanation",
           "affects": "all",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "j8Z4O8Z7otvM8yXE-aura-effect",
+                  "label": "Aura of Menace (Aura Effect)",
+                  "sourceTag": "class-feature:auraOfMenace:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:aura-of-menace",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Paizo PZO1115",
+                    "originalBookVerified": false,
+                    "page": 86
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
@@ -75470,7 +76053,28 @@
           "shape": "emanation",
           "affects": "all",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "kHXw5V06TkymXxF3-aura-effect",
+                  "label": "Aura of Protection (Domain Power) (Aura Effect)",
+                  "sourceTag": "class-feature:auraOfProtection:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:aura-of-protection-domain-power",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Paizo PZO1110",
+                    "originalBookVerified": false,
+                    "page": 46
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
@@ -80172,7 +80776,28 @@
           "shape": "emanation",
           "affects": "all",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "nBCKHaM5edwuFFnk-aura-effect",
+                  "label": "Aura of Banishment (Aura Effect)",
+                  "sourceTag": "class-feature:auraOfBanishment:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:aura-of-banishment",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Paizo PZO1115",
+                    "originalBookVerified": false,
+                    "page": 144
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
@@ -80230,7 +80855,28 @@
           "shape": "emanation",
           "affects": "self-and-allies",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "nBpCfDWgxcTQikDO-aura-effect",
+                  "label": "Freedom's Shout (Aura Effect)",
+                  "sourceTag": "class-feature:freedom_s_shout:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:freedom-s-shout",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Paizo PZO1129",
+                    "originalBookVerified": false,
+                    "page": 66
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Paizo PZO1129",
             "originalBookVerified": false,
@@ -84954,7 +85600,46 @@
           "shape": "emanation",
           "affects": "self-and-allies",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "FlatModifier",
+                  "id": "banner-aura-fear-saves",
+                  "label": "Banner (+2 Morale vs Fear)",
+                  "sourceTag": "class-feature:banner:fear",
+                  "selector": "all-saves",
+                  "value": 2,
+                  "bonusType": "morale",
+                  "predicate": [
+                    "source:fear"
+                  ],
+                  "citation": {
+                    "book": "Advanced Player's Guide",
+                    "page": 34,
+                    "originalBookVerified": false
+                  }
+                },
+                {
+                  "key": "FlatModifier",
+                  "id": "banner-aura-charge-attack",
+                  "label": "Banner (+1 Morale Charge Attack)",
+                  "sourceTag": "class-feature:banner:charge",
+                  "selector": "attack",
+                  "value": 1,
+                  "bonusType": "morale",
+                  "predicate": [
+                    "attack:charge"
+                  ],
+                  "citation": {
+                    "book": "Advanced Player's Guide",
+                    "page": 34,
+                    "originalBookVerified": false
+                  }
+                }
+              ]
+            }
+          ],
           "predicate": [
             "self:mode:banner",
             {
@@ -86675,7 +87360,28 @@
           "shape": "emanation",
           "affects": "all",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "qyqbVqtFmw5QBRbg-aura-effect",
+                  "label": "Destructive Aura (Aura Effect)",
+                  "sourceTag": "class-feature:destructiveAura:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:destructive-aura",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Paizo PZO1110",
+                    "originalBookVerified": false,
+                    "page": 43
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Paizo PZO1110",
             "originalBookVerified": false,
@@ -95968,7 +96674,28 @@
           "shape": "emanation",
           "affects": "all",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "wajEi32qMlGuuzVW-aura-effect",
+                  "label": "Aura of Decay (Aura Effect)",
+                  "sourceTag": "class-feature:auraOfDecay:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:aura-of-decay",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Paizo PZO1115",
+                    "originalBookVerified": false,
+                    "page": 88
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Paizo PZO1115",
             "originalBookVerified": false,
@@ -98737,7 +99464,28 @@
           "shape": "emanation",
           "affects": "all",
           "requiresLineOfEffect": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "yDG7xVuH7oqWS4Mt-aura-effect",
+                  "label": "Deflection Aura (Aura Effect)",
+                  "sourceTag": "class-feature:deflection_aura:aura-effect",
+                  "domain": "aura",
+                  "option": "self:aura:deflection-aura",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Paizo PZO1115",
+                    "originalBookVerified": false,
+                    "page": 89
+                  }
+                }
+              ]
+            }
+          ],
           "citation": {
             "book": "Paizo PZO1115",
             "originalBookVerified": false,

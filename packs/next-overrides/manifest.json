@@ -22,11 +22,11 @@
     "curatedConsumables": 59,
     "curatedConsumableRules": 106,
     "curatedSpellBuffs": 126,
-    "curatedSpellBuffRules": 288,
+    "curatedSpellBuffRules": 295,
     "monsterCatalogEntries": 430,
     "curatedMonsterTemplates": 44,
-    "curatedMonsterAbilities": 64,
-    "curatedMonsterOverlayRules": 268,
+    "curatedMonsterAbilities": 68,
+    "curatedMonsterOverlayRules": 279,
     "racesCatalogCount": 80,
     "coreRacesCount": 7,
     "otherRacesCount": 73,
@@ -40,7 +40,7 @@
     "ultimateEquipmentResultsCount": 3851,
     "companionsRhdUeRules": 3,
     "eitrFeatsCovered": 187,
-    "totalValidatedRuleElements": 19018,
+    "totalValidatedRuleElements": 19153,
     "invalidRuleElements": 0,
     "danglingLegacyPf1Uuids": 0,
     "curatedOverridesApplied": 330
@@ -51,8 +51,8 @@
       "sha256": "9994f47da07ac25e2b42ec198c0eeda8e8dba63e3c212a7375c5d347063a0499"
     },
     "compiled_class_abilities.json": {
-      "bytes": 2960126,
-      "sha256": "80a6a74c573125be0f9c7aee764dff1569193ec082605d74aa3efb1aa18e4d79"
+      "bytes": 2986926,
+      "sha256": "b260710de0010aeacd3354bf2e53b78f4cf7c16d26d6261940d1a88246390c71"
     },
     "compiled_companions_rhd_ue.json": {
       "bytes": 1524957,
@@ -71,8 +71,8 @@
       "sha256": "92f5aca7cfdd3148f4b67761ec9aa63481ed423b57ae6f6857d4bd56b7585d7c"
     },
     "compiled_monster_catalog.json": {
-      "bytes": 392501,
-      "sha256": "440644c39afcacf676493379c1d1e64aec280f749588d50950fe20156c50a4a2"
+      "bytes": 400739,
+      "sha256": "583864f4961c798638479a4679c18791642dbbe85ba9f8554f193be5ce9a1d24"
     },
     "compiled_mythic_tech.json": {
       "bytes": 305066,
@@ -83,8 +83,8 @@
       "sha256": "b40c5e34af21a6f089e4a0f6e00df93581333ba3a37a0ac861f3c710ddfe967f"
     },
     "compiled_spell_effect_links.json": {
-      "bytes": 1750806,
-      "sha256": "e2c3d8106d391f075568c0551bcb8f80c7ccb9d28d1bb9572bd848bda88d1cb0"
+      "bytes": 1771207,
+      "sha256": "28261efbc832d6138460d9438f5ec45524821f1ffe1b505f9284e1849fcfe7d3"
     },
     "compiled_trait_rules.json": {
       "bytes": 1396717,
@@ -95,8 +95,8 @@
       "sha256": "ac131cd1067c90ea68eee7d0d5b7bceab1bfdae1f9fdf34cc3e661f99decabea"
     },
     "curated_spell_buffs.json": {
-      "bytes": 203974,
-      "sha256": "5c32b7e7b2ff28bc41c8131fdf3289bf73bc4ac333584dc731be14cb16438b2c"
+      "bytes": 209464,
+      "sha256": "8ac32c8ded0e6471ad29723303746e2f28d268ff94d853be9bda5bc01573cc25"
     },
     "eitr_2021_overrides.json": {
       "bytes": 41739,
