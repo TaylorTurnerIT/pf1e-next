@@ -2896,10 +2896,10 @@ export class ActorPF extends foundry.documents.Actor {
     }
 
     const effectiveRollOptionToggles = this.flags?.["pf1-next"]?.rollOptions ?? this.flags?.pf1?.rollOptions ?? {};
-    const effectiveStoredChoices = {
-      ...this.flags?.pf1?.choices,
-      ...this.flags?.["pf1-next"]?.choices,
-    };
+    const primaryStoredChoices = this.flags?.["pf1-next"]?.choices ?? this.flags?.pf1?.choices ?? {};
+    const effectiveStoredChoices = this.flags?.pf1?.choices && this.flags?.["pf1-next"]?.choices
+      ? { ...this.flags.pf1.choices, ...primaryStoredChoices }
+      : primaryStoredChoices;
     const effectiveLoseDexToAC = typeof this.getEffectiveLoseDexToAC === "function"
       ? this.getEffectiveLoseDexToAC()
       : Boolean(this.changeFlags?.has?.("loseDexToAC"));

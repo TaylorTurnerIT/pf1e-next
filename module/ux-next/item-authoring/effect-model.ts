@@ -23,8 +23,10 @@ import type {
   PF1RuleElementSource,
   PredicateStatement,
   ResistanceDRRule,
+  RollOptionProhibitions,
   RollOptionRule,
   RuleCitation,
+  RuleModifierScope,
   RulesetScope,
   SaveKey,
   SpecificityTier,
@@ -210,6 +212,9 @@ export interface BonusEffectDraft extends EffectDraftBase {
   readonly selectors: readonly string[];
   readonly bonusType: PF1BonusType;
   readonly value: ValueSpec;
+  readonly scope?: RuleModifierScope;
+  readonly enhancementDelta?: number | null;
+  readonly drBypass?: "all" | readonly string[] | null;
   readonly critical?: boolean | null;
   readonly damageType?: string | null;
   readonly abilitySourceOverride?: AbilityKey | null;
@@ -220,6 +225,7 @@ export interface BonusEffectDraft extends EffectDraftBase {
 export interface DamageDiceEffectDraft extends EffectDraftBase {
   readonly cardKind: "damage-dice";
   readonly selectors: readonly string[];
+  readonly scope?: RuleModifierScope;
   readonly diceCount?: ValueSpec | null;
   readonly dieSize: DamageDiceRule["dieSize"];
   readonly damageType: string;
@@ -264,6 +270,8 @@ export interface ToggleModeEffectDraft extends EffectDraftBase {
   readonly actionCost: NonNullable<RollOptionRule["actionCost"]>;
   readonly resourceCost: RollOptionRule["resourceCost"];
   readonly mutuallyExclusiveWith: readonly string[];
+  readonly exclusiveGroup?: string | null;
+  readonly prohibitions?: Readonly<RollOptionProhibitions> | null;
   readonly suboptions: readonly {
     readonly value: string;
     readonly label: string;
@@ -511,7 +519,8 @@ export function createEmptyEffectDraft(cardKind: EffectCardKind): EffectDraft {
       return {
         ...base,
         cardKind: "damage-dice",
-        selectors: ["item:damage"],
+        selectors: ["damage"],
+        scope: "this-item",
         diceCount: { kind: "fixed", value: 1 },
         dieSize: "d6",
         damageType: "fire",
@@ -590,7 +599,7 @@ export function createEmptyEffectDraft(cardKind: EffectCardKind): EffectDraft {
       return {
         ...base,
         cardKind: "critical-spec",
-        selectors: ["item:attack"],
+        selectors: ["attack"],
         threatExpansionMode: "double",
         threatExpansionSource: "keen",
         confirmBonus: null,

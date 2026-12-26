@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { PF1RuleElementSource } from "../../module/engine/types";
-import { validateRuleElement } from "../../module/rules";
+import { createActorPreparationPipeline, validateRuleElement } from "../../module/rules";
 import {
   ARMOR_SHIELD_ENCHANTMENTS,
   SPECIAL_MATERIALS,
@@ -803,5 +803,82 @@ describe("Magic Item Forge Controller — Single-Source-of-Truth Updates & Rule 
     expect(evalView.budget.craftCostGp).toBe(2257);
     expect(evalView.budget.casterLevel).toBe(8);
     expect(evalView.auraLabel).toBe("Moderate Transmutation");
+  });
+
+  it("emits scope:'this-item' on weapon DamageDice and weapon attack/damage FlatModifier rules, enhancementDelta:2 on bane/furious, and category:'weapon-extra' on bane/vicious/merciful", () => {
+    for (const id of Object.keys(WEAPON_ENCHANTMENTS) as WeaponEnchantmentId[]) {
+      const rules = buildForgeAbilityRules("weapon", id, { bane: "undead" }, { baseEnhancement: 2 });
+      for (const rule of rules) {
+        if (rule.key === "DamageDice") {
+          expect(rule.scope, `weapon:${id} DamageDice must emit scope:'this-item'`).toBe("this-item");
+        }
+        if (rule.key === "FlatModifier") {
+          if (id === "courageous") {
+            // Courageous grants a saving throw bonus while wielding the weapon (actor-scoped)
+            expect(rule.scope).not.toBe("this-item");
+          } else {
+            expect(rule.scope, `weapon:${id} FlatModifier must emit scope:'this-item'`).toBe("this-item");
+          }
+        }
+      }
+    }
+
+    const baneRules = buildForgeAbilityRules("weapon", "bane", { bane: "undead" }, { baseEnhancement: 1 });
+    const baneEnh = baneRules.find((r) => r.key === "FlatModifier");
+    const baneDmg = baneRules.find((r) => r.key === "DamageDice");
+    expect(baneEnh?.key === "FlatModifier" && baneEnh.enhancementDelta).toBe(2);
+    expect(baneEnh?.key === "FlatModifier" && baneEnh.scope).toBe("this-item");
+    expect(baneDmg?.key === "DamageDice" && baneDmg.category).toBe("weapon-extra");
+    expect(baneDmg?.key === "DamageDice" && baneDmg.scope).toBe("this-item");
+
+    const furiousRules = buildForgeAbilityRules("weapon", "furious", {}, { baseEnhancement: 1 });
+    const furiousEnh = furiousRules.find((r) => r.key === "FlatModifier");
+    expect(furiousEnh?.key === "FlatModifier" && furiousEnh.enhancementDelta).toBe(2);
+    expect(furiousEnh?.key === "FlatModifier" && furiousEnh.scope).toBe("this-item");
+
+    const viciousDmg = buildForgeAbilityRules("weapon", "vicious").find((r) => r.key === "DamageDice");
+    expect(viciousDmg?.key === "DamageDice" && viciousDmg.category).toBe("weapon-extra");
+    expect(viciousDmg?.key === "DamageDice" && viciousDmg.scope).toBe("this-item");
+
+    const mercifulDmg = buildForgeAbilityRules("weapon", "merciful").find((r) => r.key === "DamageDice");
+    expect(mercifulDmg?.key === "DamageDice" && mercifulDmg.category).toBe("weapon-extra");
+    expect(mercifulDmg?.key === "DamageDice" && mercifulDmg.scope).toBe("this-item");
+
+    // End-to-end weapon isolation: Forged Bane sword does not bleed onto offhand dagger
+    const pipeline = createActorPreparationPipeline();
+    const prepared = pipeline.prepare({
+      actorId: "actor-forge-scope",
+      rulesetVariant: "paizo_1pp",
+      bab: 5,
+      baseAbilities: { str: 14 },
+      rules: [],
+      baseRollContext: { options: new Set(["target:bane-matched"]), values: new Map() },
+      items: [
+        {
+          id: "wpn-forged-bane",
+          name: "+1 Undead-Bane Longsword",
+          type: "weapon",
+          enabled: true,
+          rules: baneRules,
+        },
+        {
+          id: "wpn-offhand-dagger",
+          name: "Offhand Dagger",
+          type: "weapon",
+          enabled: true,
+          rules: [],
+        },
+      ],
+    });
+    const swordAtk = pipeline.evaluateRollContext(prepared, "melee-attack", ["item:id:wpn-forged-bane"]);
+    expect(swordAtk.domainDelta).toBe(2);
+    const swordDmg = pipeline.evaluateRollContext(prepared, "melee-damage", ["item:id:wpn-forged-bane"]);
+    expect(swordDmg.damageDice.extraDice).toHaveLength(1);
+    expect(swordDmg.damageDice.extraDice[0]?.category).toBe("weapon-extra");
+
+    const daggerAtk = pipeline.evaluateRollContext(prepared, "melee-attack", ["item:id:wpn-offhand-dagger"]);
+    expect(daggerAtk.domainDelta).toBe(0);
+    const daggerDmg = pipeline.evaluateRollContext(prepared, "melee-damage", ["item:id:wpn-offhand-dagger"]);
+    expect(daggerDmg.damageDice.extraDice).toHaveLength(0);
   });
 });

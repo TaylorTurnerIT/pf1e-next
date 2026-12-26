@@ -33,6 +33,7 @@ import {
   type ResistanceDRRule,
   type RollOptionRule,
   type RuleCitation,
+  type RuleModifierScope,
   type RulesetScope,
   type SaveKey,
   type SpellEffectLinkRule,
@@ -40,9 +41,13 @@ import {
 } from "../../engine/types";
 import {
   evaluateNumericValue,
+  validateFormulaSyntax,
   type FormulaRollData,
+  type FormulaSyntaxValidationResult,
 } from "../../rules/formula";
 import { validateRuleElement } from "../../rules/index";
+
+export { validateFormulaSyntax, type FormulaSyntaxValidationResult };
 import type {
   AbilityMultiplier,
   ActivatedPowerEffectDraft,
@@ -78,6 +83,7 @@ import {
   formatBonusTypeLabel,
   formatBypassTraitLabel,
   formatEnergyTypeLabel,
+  formatScopedTargetLabel,
   formatStatReplacementTargetLabel,
   formatTargetLabel,
   getAbilityLabel,
@@ -85,251 +91,42 @@ import {
   getConditionPreset,
   isAbilitySelector,
   predicateRequiresDeferred,
+  resolveCanonicalTargetSelector,
 } from "./target-catalog";
 
 /* -------------------------------------------------------------------------- */
-/*  Strict Formula Syntax Validator & Ability Reference Detector              */
+/*  Ability Reference Detector & Item-Scoped Selector Canonicalizer           */
 /* -------------------------------------------------------------------------- */
 
-const ALLOWED_FORMULA_FUNCTIONS = new Set<string>([
-  "floor",
-  "ceil",
-  "round",
-  "abs",
-  "min",
-  "max",
-  "clamp",
-]);
-
-type FormulaToken =
-  | { readonly kind: "number" }
-  | { readonly kind: "var" }
-  | { readonly kind: "ident"; readonly name: string }
-  | { readonly kind: "op"; readonly op: "+" | "-" | "*" | "/" | "%" }
-  | { readonly kind: "lparen" }
-  | { readonly kind: "rparen" }
-  | { readonly kind: "comma" };
-
-function tokenizeForValidation(formula: string): FormulaToken[] {
-  const tokens: FormulaToken[] = [];
-  const len = formula.length;
-  let i = 0;
-
-  while (i < len) {
-    const ch = formula[i]!;
-    if (ch === " " || ch === "\t" || ch === "\n" || ch === "\r") {
-      i += 1;
-      continue;
-    }
-    if (ch === "(") {
-      tokens.push({ kind: "lparen" });
-      i += 1;
-      continue;
-    }
-    if (ch === ")") {
-      tokens.push({ kind: "rparen" });
-      i += 1;
-      continue;
-    }
-    if (ch === ",") {
-      tokens.push({ kind: "comma" });
-      i += 1;
-      continue;
-    }
-    if (ch === "+" || ch === "-" || ch === "*" || ch === "/" || ch === "%") {
-      tokens.push({ kind: "op", op: ch });
-      i += 1;
-      continue;
-    }
-    if (ch === "@") {
-      const start = i + 1;
-      i += 1;
-      while (i < len && /[a-zA-Z0-9_.:-]/.test(formula[i]!)) {
-        i += 1;
-      }
-      if (i === start) {
-        throw new Error(`Empty variable reference in formula "${formula}"`);
-      }
-      tokens.push({ kind: "var" });
-      continue;
-    }
-    if (
-      (ch >= "0" && ch <= "9")
-      || (ch === "." && i + 1 < len && formula[i + 1]! >= "0" && formula[i + 1]! <= "9")
-    ) {
-      let sawDot = false;
-      const start = i;
-      while (i < len) {
-        const c = formula[i]!;
-        if (c >= "0" && c <= "9") {
-          i += 1;
-        } else if (c === "." && !sawDot) {
-          sawDot = true;
-          i += 1;
-        } else {
-          break;
-        }
-      }
-      const parsed = Number(formula.slice(start, i));
-      if (!Number.isFinite(parsed)) {
-        throw new Error(`Invalid numeric literal in formula "${formula}"`);
-      }
-      tokens.push({ kind: "number" });
-      continue;
-    }
-    if ((ch >= "a" && ch <= "z") || (ch >= "A" && ch <= "Z") || ch === "_") {
-      const start = i;
-      while (i < len && /[a-zA-Z0-9_]/.test(formula[i]!)) {
-        i += 1;
-      }
-      tokens.push({ kind: "ident", name: formula.slice(start, i) });
-      continue;
-    }
-    throw new Error(`Unexpected character "${ch}" in formula`);
-  }
-
-  return tokens;
-}
-
-class StrictFormulaSyntaxParser {
-  private readonly tokens: readonly FormulaToken[];
-  private pos = 0;
-
-  constructor(tokens: readonly FormulaToken[]) {
-    this.tokens = tokens;
-  }
-
-  parse(): void {
-    this.parseAddSub();
-    if (this.pos < this.tokens.length) {
-      throw new Error(`Unexpected trailing token at index ${this.pos}`);
-    }
-  }
-
-  private peek(): FormulaToken | undefined {
-    return this.tokens[this.pos];
-  }
-
-  private consume(): FormulaToken {
-    const tok = this.tokens[this.pos];
-    if (!tok) throw new Error("Unexpected end of formula");
-    this.pos += 1;
-    return tok;
-  }
-
-  private parseAddSub(): void {
-    this.parseMulDiv();
-    while (true) {
-      const tok = this.peek();
-      if (tok && tok.kind === "op" && (tok.op === "+" || tok.op === "-")) {
-        this.consume();
-        this.parseMulDiv();
-      } else {
-        break;
-      }
-    }
-  }
-
-  private parseMulDiv(): void {
-    this.parseUnary();
-    while (true) {
-      const tok = this.peek();
-      if (tok && tok.kind === "op" && (tok.op === "*" || tok.op === "/" || tok.op === "%")) {
-        this.consume();
-        this.parseUnary();
-      } else {
-        break;
-      }
-    }
-  }
-
-  private parseUnary(): void {
-    const tok = this.peek();
-    if (tok && tok.kind === "op" && (tok.op === "+" || tok.op === "-")) {
-      this.consume();
-      this.parseUnary();
-      return;
-    }
-    this.parsePrimary();
-  }
-
-  private parsePrimary(): void {
-    const tok = this.consume();
-    if (tok.kind === "number" || tok.kind === "var") return;
-    if (tok.kind === "lparen") {
-      this.parseAddSub();
-      const close = this.consume();
-      if (close.kind !== "rparen") {
-        throw new Error("Expected closing parenthesis");
-      }
-      return;
-    }
-    if (tok.kind === "ident") {
-      if (this.peek()?.kind === "lparen") {
-        const fnName = tok.name.toLowerCase();
-        if (!ALLOWED_FORMULA_FUNCTIONS.has(fnName)) {
-          throw new Error(`Unsupported function "${tok.name}"`);
-        }
-        this.consume(); // "("
-        let argCount = 0;
-        if (this.peek()?.kind !== "rparen") {
-          while (true) {
-            this.parseAddSub();
-            argCount += 1;
-            if (this.peek()?.kind === "comma") {
-              this.consume();
-            } else {
-              break;
-            }
-          }
-        }
-        const close = this.consume();
-        if (close.kind !== "rparen") {
-          throw new Error(`Expected closing parenthesis for "${tok.name}"`);
-        }
-        if (fnName === "clamp" && argCount !== 3) {
-          throw new Error(`Function "clamp" requires 3 arguments, received ${argCount}`);
-        }
-        if (argCount < 1) {
-          throw new Error(`Function "${tok.name}" requires at least 1 argument`);
-        }
-        return;
-      }
-      return;
-    }
-    throw new Error(`Unexpected token "${tok.kind}"`);
-  }
-}
-
-export interface FormulaSyntaxValidationResult {
-  readonly valid: boolean;
-  readonly error?: string;
-}
+const ABILITY_SET = new Set<string>(ABILITY_KEYS);
 
 /**
- * Strictly validates a PF1e-Next arithmetic formula string without swallowing syntax errors.
+ * Normalizes selector arrays so UI shorthands (`"item:attack"` / `"item:damage"`)
+ * always compile to canonical pipeline selectors (`"attack"` / `"damage"`) with
+ * `scope: "this-item"`.
  */
-export function validateFormulaSyntax(formula: string): FormulaSyntaxValidationResult {
-  const trimmed = formula.trim();
-  if (!trimmed) {
-    return { valid: false, error: "Formula must not be empty" };
-  }
-  try {
-    const tokens = tokenizeForValidation(trimmed);
-    if (tokens.length === 0) {
-      return { valid: false, error: "Formula must not be empty" };
-    }
-    new StrictFormulaSyntaxParser(tokens).parse();
-    return { valid: true };
-  } catch (err) {
-    return {
-      valid: false,
-      error: err instanceof Error ? err.message : "Invalid formula syntax",
-    };
-  }
-}
+function normalizeScopedSelectors(
+  rawSelectors: readonly string[],
+  explicitScope?: RuleModifierScope,
+): { readonly selectors: string[]; readonly scope?: RuleModifierScope } {
+  const selectors: string[] = [];
+  const seen = new Set<string>();
+  let resolvedScope: RuleModifierScope | undefined = explicitScope;
 
-const ABILITY_SET = new Set<string>(ABILITY_KEYS);
+  for (let i = 0; i < rawSelectors.length; i += 1) {
+    const resolved = resolveCanonicalTargetSelector(rawSelectors[i]!, explicitScope);
+    if (!resolved.selector) continue;
+    if (resolved.scope === "this-item") {
+      resolvedScope = "this-item";
+    }
+    if (!seen.has(resolved.selector)) {
+      seen.add(resolved.selector);
+      selectors.push(resolved.selector);
+    }
+  }
+
+  return resolvedScope !== undefined ? { selectors, scope: resolvedScope } : { selectors };
+}
 
 /**
  * Detects `@abilities.<key>.mod` references inside any formula string so the
@@ -1426,7 +1223,10 @@ export function compileEffectDraftToRule(draft: EffectDraft): CompileEffectResul
 
   switch (draft.cardKind) {
     case "bonus": {
-      const cleanedSelectors = draft.selectors.map((s) => s.trim()).filter((s) => s.length > 0);
+      const { selectors: cleanedSelectors, scope: resolvedScope } = normalizeScopedSelectors(
+        draft.selectors,
+        draft.scope,
+      );
       if (cleanedSelectors.length === 0) {
         errors.push("Select at least one target for this modifier");
       }
@@ -1455,9 +1255,18 @@ export function compileEffectDraftToRule(draft: EffectDraft): CompileEffectResul
         }
       }
 
-      const deferred = Boolean(draft.metadata.deferred || cond.requiresDeferred);
+      const deferred = Boolean(
+        draft.metadata.deferred || cond.requiresDeferred || resolvedScope === "this-item",
+      );
       const selectorPayload =
         cleanedSelectors.length === 1 ? cleanedSelectors[0]! : cleanedSelectors;
+
+      const drBypassPayload =
+        draft.drBypass === "all"
+          ? "all"
+          : Array.isArray(draft.drBypass)
+            ? draft.drBypass.map((t) => t.trim()).filter(Boolean)
+            : undefined;
 
       candidate = {
         ...base,
@@ -1472,12 +1281,20 @@ export function compileEffectDraftToRule(draft: EffectDraft): CompileEffectResul
         minFloor: compiledVal.minFloor,
         maxCap: compiledVal.maxCap,
         deferred,
+        ...(resolvedScope !== undefined ? { scope: resolvedScope } : {}),
+        ...(draft.enhancementDelta !== undefined && draft.enhancementDelta !== null
+          ? { enhancementDelta: draft.enhancementDelta }
+          : {}),
+        ...(drBypassPayload !== undefined ? { drBypass: drBypassPayload } : {}),
       };
       break;
     }
 
     case "damage-dice": {
-      const cleanedSelectors = draft.selectors.map((s) => s.trim()).filter((s) => s.length > 0);
+      const { selectors: cleanedSelectors, scope: resolvedScope } = normalizeScopedSelectors(
+        draft.selectors,
+        draft.scope,
+      );
       if (cleanedSelectors.length === 0) {
         errors.push("Select at least one attack scope for extra damage dice");
       }
@@ -1503,6 +1320,7 @@ export function compileEffectDraftToRule(draft: EffectDraft): CompileEffectResul
         multiplyOnCrit: draft.multiplyOnCrit,
         sizeStepDelta: draft.sizeStepDelta ?? null,
         overrideBaseDie: draft.overrideBaseDie ?? null,
+        ...(resolvedScope !== undefined ? { scope: resolvedScope } : {}),
       };
       break;
     }
@@ -1578,6 +1396,12 @@ export function compileEffectDraftToRule(draft: EffectDraft): CompileEffectResul
           : `self:option:${slugifyIdentifier(draft.label, "custom-mode")}`;
       const domain = draft.domain.trim().length > 0 ? draft.domain.trim() : "all";
       const exclusives = draft.mutuallyExclusiveWith.map((e) => e.trim()).filter(Boolean);
+      const trimmedGroup = draft.exclusiveGroup?.trim();
+      const hasProhibitions =
+        draft.prohibitions !== undefined
+        && draft.prohibitions !== null
+        && (draft.prohibitions.blocksSpellcasting !== undefined
+          || draft.prohibitions.blocksConcentration !== undefined);
 
       candidate = {
         ...base,
@@ -1590,6 +1414,19 @@ export function compileEffectDraftToRule(draft: EffectDraft): CompileEffectResul
         actionCost: draft.actionCost,
         resourceCost: draft.resourceCost ?? null,
         ...(exclusives.length > 0 ? { mutuallyExclusiveWith: exclusives } : {}),
+        ...(trimmedGroup && trimmedGroup.length > 0 ? { exclusiveGroup: trimmedGroup } : {}),
+        ...(hasProhibitions
+          ? {
+            prohibitions: {
+              ...(draft.prohibitions!.blocksSpellcasting !== undefined
+                ? { blocksSpellcasting: draft.prohibitions!.blocksSpellcasting }
+                : {}),
+              ...(draft.prohibitions!.blocksConcentration !== undefined
+                ? { blocksConcentration: draft.prohibitions!.blocksConcentration }
+                : {}),
+            },
+          }
+          : {}),
         ...(draft.suboptions.length > 0
           ? {
             suboptions: draft.suboptions.map((sub) => ({
@@ -1663,7 +1500,7 @@ export function compileEffectDraftToRule(draft: EffectDraft): CompileEffectResul
     }
 
     case "critical-spec": {
-      const cleanedSelectors = draft.selectors.map((s) => s.trim()).filter((s) => s.length > 0);
+      const { selectors: cleanedSelectors } = normalizeScopedSelectors(draft.selectors);
       if (cleanedSelectors.length === 0) {
         errors.push("Select at least one weapon or attack scope for critical upgrade");
       }
@@ -1961,6 +1798,9 @@ const FLAT_MODIFIER_KNOWN_KEYS = new Set<string>([
   "maxCap",
   "minFloor",
   "deferred",
+  "scope",
+  "enhancementDelta",
+  "drBypass",
 ]);
 
 const DAMAGE_DICE_KNOWN_KEYS = new Set<string>([
@@ -1972,6 +1812,7 @@ const DAMAGE_DICE_KNOWN_KEYS = new Set<string>([
   "multiplyOnCrit",
   "sizeStepDelta",
   "overrideBaseDie",
+  "scope",
 ]);
 
 const RESISTANCE_DR_KNOWN_KEYS = new Set<string>([
@@ -2001,6 +1842,8 @@ const ROLL_OPTION_KNOWN_KEYS = new Set<string>([
   "placement",
   "suboptions",
   "mutuallyExclusiveWith",
+  "exclusiveGroup",
+  "prohibitions",
   "actionCost",
   "resourceCost",
 ]);
@@ -2098,7 +1941,8 @@ export function decompileRuleToEffectDraft(rule: PF1RuleElementSource): EffectDr
           "Complex bracketed value preserved in raw rule mode",
         );
       }
-      const selectors = Array.isArray(rule.selector) ? [...rule.selector] : [rule.selector];
+      const rawSelectors = Array.isArray(rule.selector) ? [...rule.selector] : [rule.selector];
+      const { selectors, scope } = normalizeScopedSelectors(rawSelectors, rule.scope);
       const draft: BonusEffectDraft = {
         cardKind: "bonus",
         label,
@@ -2108,6 +1952,11 @@ export function decompileRuleToEffectDraft(rule: PF1RuleElementSource): EffectDr
         selectors,
         bonusType: rule.bonusType,
         value: valueSpec,
+        ...(scope !== undefined ? { scope } : {}),
+        ...(rule.enhancementDelta !== undefined ? { enhancementDelta: rule.enhancementDelta } : {}),
+        ...(rule.drBypass !== undefined
+          ? { drBypass: Array.isArray(rule.drBypass) ? [...rule.drBypass] : rule.drBypass }
+          : {}),
         ...(rule.critical !== undefined ? { critical: rule.critical } : {}),
         ...(rule.damageType !== undefined ? { damageType: rule.damageType } : {}),
         ...(rule.abilitySource !== undefined && rule.abilitySource !== null
@@ -2129,7 +1978,8 @@ export function decompileRuleToEffectDraft(rule: PF1RuleElementSource): EffectDr
         }
         diceCount = parsed;
       }
-      const selectors = Array.isArray(rule.selector) ? [...rule.selector] : [rule.selector];
+      const rawSelectors = Array.isArray(rule.selector) ? [...rule.selector] : [rule.selector];
+      const { selectors, scope } = normalizeScopedSelectors(rawSelectors, rule.scope);
       const draft: DamageDiceEffectDraft = {
         cardKind: "damage-dice",
         label,
@@ -2137,6 +1987,7 @@ export function decompileRuleToEffectDraft(rule: PF1RuleElementSource): EffectDr
         conditions,
         metadata: extractOpaqueMetadata(rule, DAMAGE_DICE_KNOWN_KEYS),
         selectors,
+        ...(scope !== undefined ? { scope } : {}),
         diceCount,
         dieSize: rule.dieSize ?? null,
         damageType: rule.damageType,
@@ -2218,6 +2069,8 @@ export function decompileRuleToEffectDraft(rule: PF1RuleElementSource): EffectDr
         actionCost: rule.actionCost ?? "passive",
         resourceCost: rule.resourceCost ?? null,
         mutuallyExclusiveWith: rule.mutuallyExclusiveWith ? [...rule.mutuallyExclusiveWith] : [],
+        ...(rule.exclusiveGroup !== undefined ? { exclusiveGroup: rule.exclusiveGroup } : {}),
+        ...(rule.prohibitions !== undefined ? { prohibitions: { ...rule.prohibitions } } : {}),
         suboptions: rule.suboptions
           ? rule.suboptions.map((sub) => ({
             value: sub.value,
@@ -2268,7 +2121,8 @@ export function decompileRuleToEffectDraft(rule: PF1RuleElementSource): EffectDr
     }
 
     case "CriticalSpec": {
-      const selectors = Array.isArray(rule.selector) ? [...rule.selector] : [rule.selector];
+      const rawSelectors = Array.isArray(rule.selector) ? [...rule.selector] : [rule.selector];
+      const { selectors } = normalizeScopedSelectors(rawSelectors);
       const threatExpansionMode: "none" | "double" | "flat" =
         rule.threatRangeMultiplier === 2
           ? "double"
@@ -2780,10 +2634,16 @@ export function formatEffectPlainEnglish(
         ...(previewContext ? { previewContext } : {}),
       });
       const typeLabel = formatBonusTypeLabel(draft.bonusType);
-      const targets = draft.selectors.map(formatTargetLabel).join(", ") || "Target";
+      const targets = draft.selectors.map((sel) => formatScopedTargetLabel(sel, draft.scope)).join(", ") || "Target";
       const noun = draft.bonusType === "penalty" ? "penalty" : `${typeLabel} bonus`;
+      const bypassNote =
+        draft.drBypass === "all"
+          ? " (bypasses all DR)"
+          : Array.isArray(draft.drBypass) && draft.drBypass.length > 0
+            ? ` (bypasses DR/${draft.drBypass.map(formatBypassTraitLabel).join(", ")})`
+            : "";
       return {
-        sentence: `${val.phrase} ${noun} to ${targets}${condSuffix}`,
+        sentence: `${val.phrase} ${noun} to ${targets}${condSuffix}${bypassNote}`,
         badgeText: val.badge,
         isSymbolic: val.isSymbolic,
         warnings,
@@ -2792,7 +2652,7 @@ export function formatEffectPlainEnglish(
 
     case "damage-dice": {
       const dmgType = resolveChoiceLabelInText(draft.damageType, previewContext?.choices);
-      const scope = draft.selectors.map(formatTargetLabel).join(", ");
+      const scope = draft.selectors.map((sel) => formatScopedTargetLabel(sel, draft.scope)).join(", ");
       if (draft.sizeStepDelta && !draft.diceCount) {
         const steps = draft.sizeStepDelta.steps;
         const dir = steps >= 0 ? `+${steps}` : `${steps}`;

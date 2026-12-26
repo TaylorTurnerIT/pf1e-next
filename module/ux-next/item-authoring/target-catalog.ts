@@ -16,6 +16,7 @@ import {
   type DamageDiceRule,
   type PF1BonusType,
   type PredicateStatement,
+  type RuleModifierScope,
   type StatReplacementRule,
 } from "../../engine/types";
 import { predicateUsesRollTimeNamespace } from "../../rules/formula";
@@ -37,6 +38,8 @@ export type TargetGroupId =
 
 export interface TargetCatalogEntry {
   readonly selector: string;
+  readonly canonicalSelector?: string;
+  readonly defaultScope?: RuleModifierScope;
   readonly label: string;
   readonly shortLabel: string;
   readonly group: TargetGroupId;
@@ -235,11 +238,13 @@ const TARGET_CATALOG_GROUPS_RAW: TargetCatalogGroup[] = [
       },
       {
         selector: "item:attack",
+        canonicalSelector: "attack",
+        defaultScope: "this-item",
         label: "This Weapon's Attack Rolls",
         shortLabel: "This Weapon Atk",
         group: "offense",
         keywords: ["this weapon", "weapon attack", "item attack", "local"],
-        hint: "Applies only to attacks made with this item",
+        hint: "Applies only to attacks made with this item (compiles to selector \"attack\" with scope \"this-item\")",
         itemScoped: true,
       },
       {
@@ -266,11 +271,13 @@ const TARGET_CATALOG_GROUPS_RAW: TargetCatalogGroup[] = [
       },
       {
         selector: "item:damage",
+        canonicalSelector: "damage",
+        defaultScope: "this-item",
         label: "This Weapon's Damage Rolls",
         shortLabel: "This Weapon Dmg",
         group: "offense",
         keywords: ["this weapon", "weapon damage", "item damage", "local"],
-        hint: "Applies only to damage dealt by this item",
+        hint: "Applies only to damage dealt by this item (compiles to selector \"damage\" with scope \"this-item\")",
         itemScoped: true,
       },
       {
@@ -494,6 +501,29 @@ export function searchTargetCatalog(
   });
 }
 
+export const ITEM_SCOPED_SELECTOR_ALIASES: Readonly<Record<string, string>> = Object.freeze({
+  "item:attack": "attack",
+  "item:damage": "damage",
+});
+
+/**
+ * Resolves UI item-scoped selector shorthands (`"item:attack"` / `"item:damage"`) to
+ * canonical pipeline selectors (`"attack"` / `"damage"`) plus `scope: "this-item"`.
+ */
+export function resolveCanonicalTargetSelector(
+  selector: string,
+  explicitScope?: RuleModifierScope,
+): { readonly selector: string; readonly scope?: RuleModifierScope } {
+  const trimmed = selector.trim();
+  const mapped = ITEM_SCOPED_SELECTOR_ALIASES[trimmed];
+  if (mapped) {
+    return { selector: mapped, scope: "this-item" };
+  }
+  return explicitScope !== undefined
+    ? { selector: trimmed, scope: explicitScope }
+    : { selector: trimmed };
+}
+
 export function formatTargetLabel(selector: string): string {
   const trimmed = selector.trim();
   const known = TARGET_BY_SELECTOR.get(trimmed);
@@ -516,6 +546,21 @@ export function formatTargetLabel(selector: string): string {
   return trimmed
     .replaceAll(/[:_-]+/g, " ")
     .replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
+/**
+ * Formats a target selector with optional item-local scope context without
+ * breaking unary `.map(formatTargetLabel)` callers.
+ */
+export function formatScopedTargetLabel(selector: string, scope?: RuleModifierScope): string {
+  const trimmed = selector.trim();
+  if (scope === "this-item") {
+    if (trimmed === "attack") return "This Weapon's Attack Rolls";
+    if (trimmed === "damage") return "This Weapon's Damage Rolls";
+    const known = TARGET_BY_SELECTOR.get(trimmed);
+    if (known) return known.itemScoped ? known.label : `${known.label} (This Item)`;
+  }
+  return formatTargetLabel(trimmed);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -927,12 +972,17 @@ export const COMMON_CONDITIONS: readonly CatalogChoiceOption[] = Object.freeze([
   { value: "stunned", label: "Stunned" },
 ]);
 
-export const DAMAGE_DICE_SELECTORS: readonly CatalogChoiceOption[] = Object.freeze([
-  { value: "item:damage", label: "This Weapon Only" },
-  { value: "damage", label: "All Weapon Attacks" },
-  { value: "melee-damage", label: "Melee Attacks" },
-  { value: "ranged-damage", label: "Ranged Attacks" },
-  { value: "natural-damage", label: "Natural Attacks" },
+export interface DamageDiceSelectorOption extends CatalogChoiceOption {
+  readonly canonicalSelector: string;
+  readonly defaultScope?: RuleModifierScope;
+}
+
+export const DAMAGE_DICE_SELECTORS: readonly DamageDiceSelectorOption[] = Object.freeze([
+  { value: "item:damage", canonicalSelector: "damage", defaultScope: "this-item", label: "This Weapon Only" },
+  { value: "damage", canonicalSelector: "damage", defaultScope: "actor", label: "All Weapon Attacks" },
+  { value: "melee-damage", canonicalSelector: "melee-damage", defaultScope: "actor", label: "Melee Attacks" },
+  { value: "ranged-damage", canonicalSelector: "ranged-damage", defaultScope: "actor", label: "Ranged Attacks" },
+  { value: "natural-damage", canonicalSelector: "natural-damage", defaultScope: "actor", label: "Natural Attacks" },
 ]);
 
 export const DAMAGE_DICE_CATEGORIES: readonly {
@@ -942,10 +992,19 @@ export const DAMAGE_DICE_CATEGORIES: readonly {
 }[] = Object.freeze([
   { value: "elemental", label: "Elemental", defaultMultiplyOnCrit: false },
   { value: "energy", label: "Energy", defaultMultiplyOnCrit: false },
+  { value: "weapon-extra", label: "Weapon Extra (Bane, Vicious)", defaultMultiplyOnCrit: false },
   { value: "precision", label: "Precision", defaultMultiplyOnCrit: false },
   { value: "bleed", label: "Bleed", defaultMultiplyOnCrit: false },
   { value: "vital-strike", label: "Vital Strike", defaultMultiplyOnCrit: false },
   { value: "weapon-base", label: "Weapon Damage", defaultMultiplyOnCrit: true },
+]);
+
+export const RULE_MODIFIER_SCOPES: readonly {
+  readonly value: RuleModifierScope;
+  readonly label: string;
+}[] = Object.freeze([
+  { value: "actor", label: "Character-Wide" },
+  { value: "this-item", label: "This Weapon / Item Only" },
 ]);
 
 export const COMMON_RESOURCE_POOLS: readonly CatalogChoiceOption[] = Object.freeze([

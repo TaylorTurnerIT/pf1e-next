@@ -8,17 +8,20 @@ import {
 } from "../../module/engine/types";
 import {
   RulesBonusLedger,
+  createActorPreparationPipeline,
   evaluateFlatModifier,
   evaluateResistanceDR,
   resolveIncomingDamage,
   validateRuleElement,
 } from "../../module/rules/index";
+import { validateFormulaSyntax as canonicalValidateFormulaSyntax } from "../../module/rules/formula";
 import {
   ABILITY_TYPE_OPTIONS,
   BASE_ARMOR_CHASSIS_OPTIONS,
   BASE_WEAPON_CHASSIS_OPTIONS,
   BONUS_TYPE_CATALOG,
   CONDITION_PRESETS,
+  DAMAGE_DICE_CATEGORIES,
   DR_BYPASS_TRAITS,
   ENERGY_TYPES,
   QUICK_CREATE_CATEGORIES,
@@ -1407,5 +1410,169 @@ describe("PF1e-Next Item & Ability Authoring Core — Adversarial Tabletop Homeb
       expect(summary.badgeText.length).toBeGreaterThan(0);
       expect(summary.sentence).not.toMatch(/FlatModifier|StatReplacement|RollOption|ResistanceDR|DamageDice|CriticalSpec|ActionTrigger|GrantItem|SpellEffectLink|ChoiceSet/);
     }
+  });
+
+  it("Wave 1 Polish: compiles 'This Weapon Only' to canonical selector + scope:'this-item', round-trips Phase 0 primitives, and uses canonical validateFormulaSyntax", () => {
+    // 1. Canonical validateFormulaSyntax reference (no duplicate local parser)
+    expect(validateFormulaSyntax).toBe(canonicalValidateFormulaSyntax);
+
+    // 2. DAMAGE_DICE_CATEGORIES exposes "weapon-extra"
+    expect(DAMAGE_DICE_CATEGORIES.some((c) => c.value === "weapon-extra")).toBe(true);
+
+    // 3. "item:attack" / "item:damage" compile to canonical "attack" / "damage" with scope: "this-item"
+    const baneBonusDraft: BonusEffectDraft = {
+      cardKind: "bonus",
+      label: "Undead Bane Enhancement",
+      ignored: false,
+      conditions: createDefaultConditionSpec({
+        clauses: [{ kind: "preset", presetId: "target-undead" }],
+      }),
+      metadata: {},
+      selectors: ["item:attack", "item:damage"],
+      bonusType: "untyped",
+      value: { kind: "fixed", value: 2 },
+      enhancementDelta: 2,
+      drBypass: ["good", "magic"],
+    };
+    const baneBonusRule = assertRoundTrip(baneBonusDraft);
+    expect(baneBonusRule.key).toBe("FlatModifier");
+    if (baneBonusRule.key === "FlatModifier") {
+      expect(baneBonusRule.selector).toEqual(["attack", "damage"]);
+      expect(baneBonusRule.scope).toBe("this-item");
+      expect(baneBonusRule.deferred).toBe(true);
+      expect(baneBonusRule.enhancementDelta).toBe(2);
+      expect(baneBonusRule.drBypass).toEqual(["good", "magic"]);
+    }
+
+    const smiteAllDraft: BonusEffectDraft = {
+      cardKind: "bonus",
+      label: "Smite DR Bypass",
+      ignored: false,
+      conditions: createDefaultConditionSpec({
+        clauses: [{ kind: "preset", presetId: "marked-smite-evil" }],
+      }),
+      metadata: {},
+      selectors: ["damage"],
+      bonusType: "untyped",
+      value: { kind: "fixed", value: 5 },
+      drBypass: "all",
+    };
+    const smiteAllRule = assertRoundTrip(smiteAllDraft);
+    expect(smiteAllRule.key === "FlatModifier" && smiteAllRule.drBypass).toBe("all");
+
+    const baneDiceDraft: DamageDiceEffectDraft = {
+      cardKind: "damage-dice",
+      label: "Undead Bane Dice",
+      ignored: false,
+      conditions: createDefaultConditionSpec({
+        clauses: [{ kind: "preset", presetId: "target-undead" }],
+      }),
+      metadata: {},
+      selectors: ["item:damage"],
+      diceCount: { kind: "fixed", value: 2 },
+      dieSize: "d6",
+      damageType: "untyped",
+      category: "weapon-extra",
+      multiplyOnCrit: false,
+    };
+    const baneDiceRule = assertRoundTrip(baneDiceDraft);
+    expect(baneDiceRule.key).toBe("DamageDice");
+    if (baneDiceRule.key === "DamageDice") {
+      expect(baneDiceRule.selector).toBe("damage");
+      expect(baneDiceRule.scope).toBe("this-item");
+      expect(baneDiceRule.category).toBe("weapon-extra");
+    }
+
+    // 4. ToggleMode round-trips exclusiveGroup and prohibitions
+    const rageDraft: ToggleModeEffectDraft = {
+      cardKind: "toggle-mode",
+      label: "Barbarian Rage",
+      ignored: false,
+      conditions: createDefaultConditionSpec(),
+      metadata: {},
+      domain: "combat",
+      option: "self:mode:rage",
+      toggleable: true,
+      defaultValue: false,
+      placement: "combat-dock",
+      actionCost: "free",
+      resourceCost: { poolTag: "rage-rounds", amount: 1, per: "round" },
+      mutuallyExclusiveWith: ["self:mode:calm"],
+      exclusiveGroup: "rage-stance",
+      prohibitions: { blocksSpellcasting: true, blocksConcentration: true },
+      suboptions: [],
+    };
+    const rageRule = assertRoundTrip(rageDraft);
+    expect(rageRule.key).toBe("RollOption");
+    if (rageRule.key === "RollOption") {
+      expect(rageRule.exclusiveGroup).toBe("rage-stance");
+      expect(rageRule.prohibitions).toEqual({
+        blocksSpellcasting: true,
+        blocksConcentration: true,
+      });
+    }
+
+    // 5. Starter preset "elemental-damage" compiles to canonical selector:"damage" + scope:"this-item"
+    const flamingPreset = buildQuickCreateItemData({
+      name: "Flaming Sword",
+      categoryId: "weapon",
+      presetId: "elemental-damage",
+    });
+    expect(flamingPreset.rules).toHaveLength(1);
+    const presetRule = flamingPreset.rules[0]!;
+    expect(presetRule.key).toBe("DamageDice");
+    if (presetRule.key === "DamageDice") {
+      expect(presetRule.selector).toBe("damage");
+      expect(presetRule.scope).toBe("this-item");
+    }
+
+    // 6. End-to-end pipeline isolation: compiled "This Weapon Only" rules apply ONLY to that weapon
+    const pipeline = createActorPreparationPipeline();
+    const prepared = pipeline.prepare({
+      actorId: "actor-authoring-scope",
+      rulesetVariant: "paizo_1pp",
+      bab: 6,
+      baseAbilities: { str: 14 },
+      rules: [],
+      baseRollContext: EMPTY_ROLL_CONTEXT,
+      items: [
+        {
+          id: "wpn-bane",
+          name: "Undead Bane Longsword",
+          type: "weapon",
+          enabled: true,
+          rules: [baneBonusRule, baneDiceRule],
+        },
+        {
+          id: "wpn-dagger",
+          name: "Backup Dagger",
+          type: "weapon",
+          enabled: true,
+          rules: [],
+        },
+      ],
+    });
+    const baneAtk = pipeline.evaluateRollContext(prepared, "melee-attack", [
+      "item:id:wpn-bane",
+      "target:type:undead",
+    ]);
+    expect(baneAtk.domainDelta).toBe(2);
+    const baneDmg = pipeline.evaluateRollContext(prepared, "damage", [
+      "item:id:wpn-bane",
+      "target:type:undead",
+    ]);
+    expect(baneDmg.damageDice.extraDice).toHaveLength(1);
+    expect(baneDmg.damageDice.extraDice[0]?.category).toBe("weapon-extra");
+
+    const daggerAtk = pipeline.evaluateRollContext(prepared, "melee-attack", [
+      "item:id:wpn-dagger",
+      "target:type:undead",
+    ]);
+    expect(daggerAtk.domainDelta).toBe(0);
+    const daggerDmg = pipeline.evaluateRollContext(prepared, "damage", [
+      "item:id:wpn-dagger",
+      "target:type:undead",
+    ]);
+    expect(daggerDmg.damageDice.extraDice).toHaveLength(0);
   });
 });

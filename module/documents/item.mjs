@@ -104,8 +104,7 @@ function escapeChoiceHtml(raw) {
 function resolveLifecycleRulesetVariant(explicitVariant) {
   if (explicitVariant === "eitr_2021" || explicitVariant === "paizo_1pp") return explicitVariant;
   try {
-    const val = globalThis.game?.settings?.get?.("pf1-next", "rulesetVariant")
-      ?? globalThis.game?.settings?.get?.("pf1", "rulesetVariant");
+    const val = globalThis.game?.settings?.get?.("pf1-next", "rulesetVariant");
     if (val === "eitr_2021" || val === "paizo_1pp") return val;
   }
   catch {

@@ -29,7 +29,10 @@ import {
   createActorPreparationPipeline,
   interpolateRuleChoices,
 } from "../../module/rules/pipeline";
-import { extractPipelineItemMetadata } from "../../module/rules/pipeline-item-metadata";
+import {
+  extractArmorEnchantmentsAndMaterial,
+  extractPipelineItemMetadata,
+} from "../../module/rules/pipeline-item-metadata";
 import { validateRuleElement } from "../../module/rules/index";
 import { resolveDamagePipeline } from "../../module/combat-next/damage-pipeline";
 
@@ -818,6 +821,101 @@ describe("Item Authoring Phase 0 — Engine & Rules Prerequisites", () => {
       expect(buffMeta.enabled).toBe(true);
       expect(buffMeta.pipelineItem.enabled).toBe(true);
       expect(buffMeta.pipelineItem.rules).toHaveLength(1);
+    });
+
+    it("skips fallback Invulnerability DR and Energy Resistance extraction when explicit forge:* ResistanceDR rules exist", () => {
+      // Steel Full Plate of Invulnerability with explicit forge:* DR rule -> no duplicate fallback DR
+      const forgedSteel = extractArmorEnchantmentsAndMaterial({
+        id: "armor-forged-invuln",
+        name: "+1 Full Plate of Invulnerability",
+        type: "equipment",
+        flags: { "pf1-next": { enchantments: ["invulnerability"] } },
+        system: {
+          subType: "armor",
+          equipmentSubtype: "heavyArmor",
+          armor: { value: 9, enh: 1 },
+          rules: [
+            {
+              key: "ResistanceDR",
+              id: "forge:armor:invulnerability:dr",
+              sourceTag: "forge:armor:invulnerability",
+              kind: "dr",
+              value: 5,
+              bypass: { logic: "or", traits: ["magic"] },
+            },
+          ],
+        },
+      });
+      expect(forgedSteel.dr).toEqual([]);
+      expect(forgedSteel.enchantments).toContain("invulnerability");
+
+      // Adamantine Full Plate of Invulnerability with explicit forge:* DR 5/magic -> preserves Adamantine DR 3/— without duplicating DR 5/magic
+      const forgedAdamantine = extractArmorEnchantmentsAndMaterial({
+        id: "armor-adamantine-invuln",
+        name: "+1 Adamantine Full Plate of Invulnerability",
+        type: "equipment",
+        flags: { "pf1-next": { enchantments: ["invulnerability"], material: "adamantine" } },
+        system: {
+          subType: "armor",
+          equipmentSubtype: "heavyArmor",
+          armor: { value: 9, enh: 1 },
+          rules: [
+            {
+              key: "ResistanceDR",
+              id: "forge:armor:invulnerability:dr",
+              sourceTag: "forge:armor:invulnerability",
+              kind: "dr",
+              value: 5,
+              bypass: { logic: "or", traits: ["magic"] },
+            },
+          ],
+        },
+      });
+      expect(forgedAdamantine.dr).toHaveLength(1);
+      expect(forgedAdamantine.dr[0]?.value).toBe(3);
+      expect(forgedAdamantine.dr[0]?.bypassLogic).toBe("none");
+
+      // Forged Fire Resistance armor with explicit forge:* ER rule -> no duplicate fallback ER
+      const forgedEr = extractArmorEnchantmentsAndMaterial({
+        id: "armor-forged-fire-res",
+        name: "+1 Breastplate of Improved Fire Resistance",
+        type: "equipment",
+        flags: { "pf1-next": { enchantments: ["energyResistanceFireImproved"] } },
+        system: {
+          subType: "armor",
+          equipmentSubtype: "mediumArmor",
+          armor: { value: 6, enh: 1 },
+          rules: [
+            {
+              key: "ResistanceDR",
+              id: "forge:armor:energyResistanceImproved:er",
+              sourceTag: "forge:armor:energyResistanceImproved",
+              kind: "energy-resistance",
+              value: 20,
+              energyTypes: ["fire"],
+            },
+          ],
+        },
+      });
+      expect(forgedEr.energyResistance).toEqual([]);
+      expect(forgedEr.enchantments).toContain("energyResistanceFireImproved");
+
+      // Legacy armor without forge:* ResistanceDR rules still extracts fallback DR & ER cleanly
+      const legacyArmor = extractArmorEnchantmentsAndMaterial({
+        id: "armor-legacy-invuln-fire",
+        name: "+1 Full Plate of Invulnerability and Fire Resistance",
+        type: "equipment",
+        system: {
+          subType: "armor",
+          equipmentSubtype: "heavyArmor",
+          armor: { value: 9, enh: 1 },
+        },
+      });
+      expect(legacyArmor.dr).toHaveLength(1);
+      expect(legacyArmor.dr[0]?.value).toBe(5);
+      expect(legacyArmor.energyResistance).toEqual([
+        { energyType: "fire", value: 10, sourceLabel: "ER 10 (fire)" },
+      ]);
     });
   });
 });
