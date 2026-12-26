@@ -408,7 +408,12 @@ export function evaluateDamageDice(
 
     const selectors = normalizeSelectors(rule.selector);
     const matchedSelectors = options.selectorFilter
-      ? selectors.filter((s) => s === options.selectorFilter || s === "weapon-damage")
+      ? selectors.filter(
+        (s) =>
+          s === options.selectorFilter
+          || s === "weapon-damage"
+          || (s === "damage" && options.selectorFilter !== "kinetic-blast-damage"),
+      )
       : selectors;
     if (matchedSelectors.length === 0) continue;
 

@@ -514,6 +514,37 @@ describe("Item Authoring Phase 0 — Engine & Rules Prerequisites", () => {
       ]);
       expect(daggerDamage.damageDice.extraDice).toHaveLength(0);
     });
+
+    it("matches generic selector: 'damage' with scope: 'this-item' on melee/ranged strike queries but not kinetic-blast-damage", () => {
+      const rule: DamageDiceRule = {
+        key: "DamageDice",
+        selector: "damage",
+        diceNumber: 1,
+        dieSize: "d6",
+        damageType: "fire",
+        category: "elemental",
+        scope: "this-item",
+      };
+
+      const melee = evaluateDamageDice([rule], emptyContext(), {}, { selectorFilter: "melee-damage" });
+      expect(melee.extraDice).toHaveLength(1);
+      expect(melee.extraDice[0]).toMatchObject({
+        formula: "1d6",
+        damageType: "fire",
+        scope: "this-item",
+      });
+
+      const ranged = evaluateDamageDice([rule], emptyContext(), {}, { selectorFilter: "ranged-damage" });
+      expect(ranged.extraDice).toHaveLength(1);
+      expect(ranged.extraDice[0]).toMatchObject({
+        formula: "1d6",
+        damageType: "fire",
+        scope: "this-item",
+      });
+
+      const blast = evaluateDamageDice([rule], emptyContext(), {}, { selectorFilter: "kinetic-blast-damage" });
+      expect(blast.extraDice).toHaveLength(0);
+    });
   });
 
   describe("4. pipeline.ts: per-item {choice:<flag>} interpolation before Stages 2-5", () => {

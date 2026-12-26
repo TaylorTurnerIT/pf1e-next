@@ -1319,6 +1319,12 @@ button.pf1n-auth-sentence {
   font-size: var(--pf1n-fs-xs);
 }
 
+.pf1n-create-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--pf1n-space-2);
+}
+
 /* ------------------------------------------------------------------------ */
 /*  Focus Rings                                                             */
 /* ------------------------------------------------------------------------ */
