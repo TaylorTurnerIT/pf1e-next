@@ -1,0 +1,285 @@
+<section class="tab forge pf1n-forge {{tabs.primary.forge.cssClass}}" data-group="primary" data-tab="forge">
+  {{!-- Live Budget & Price Strip (4 aligned metric tiles; silence when valid) --}}
+  <div class="pf1n-forge-metrics" role="region" aria-label="Enhancement Budget and Pricing">
+    <div class="pf1n-forge-tile is-accent">
+      <span class="pf1n-forge-tile-label">Effective Bonus</span>
+      <span class="pf1n-forge-tile-val">+{{forge.totalEffectiveBonus}} / +{{forge.effectiveBonusCap}}</span>
+      <div
+        class="pf1n-forge-meter"
+        role="progressbar"
+        aria-label="Effective enhancement bonus"
+        aria-valuenow="{{forge.totalEffectiveBonus}}"
+        aria-valuemin="0"
+        aria-valuemax="{{forge.effectiveBonusCap}}"
+        data-meter-pct="{{forge.meterPct}}"
+      >
+        <div class="pf1n-forge-meter-fill{{#if forge.isOverCap}} is-over{{/if}}"></div>
+      </div>
+    </div>
+
+    <div class="pf1n-forge-tile">
+      <span class="pf1n-forge-tile-label">Market Price</span>
+      {{#if forge.priceOverrideLocked}}
+        <input
+          type="number"
+          class="pf1n-forge-tile-val"
+          min="0"
+          step="1"
+          value="{{forge.manualPriceGp}}"
+          data-forge-input="manualPrice"
+          aria-label="Custom market price in gold pieces"
+          {{#unless forge.editable}}disabled{{/unless}}
+        >
+      {{else}}
+        <span class="pf1n-forge-tile-val">{{forge.marketPriceDisplay}}</span>
+      {{/if}}
+      <span class="pf1n-forge-tile-sub">
+        <button
+          type="button"
+          class="pf1n-auth-link-btn"
+          data-action="forgeTogglePriceOverride"
+          aria-pressed="{{#if forge.priceOverrideLocked}}true{{else}}false{{/if}}"
+          {{#unless forge.editable}}disabled{{/unless}}
+        >
+          {{#if forge.priceOverrideLocked}}Custom (Auto: {{forge.autoMarketPriceDisplay}}){{else}}Auto · Override{{/if}}
+        </button>
+      </span>
+    </div>
+
+    <div class="pf1n-forge-tile">
+      <span class="pf1n-forge-tile-label">Craft Cost</span>
+      <span class="pf1n-forge-tile-val">{{forge.craftCostDisplay}}</span>
+      <span class="pf1n-forge-tile-sub">Mundane + ½ magic</span>
+    </div>
+
+    <div class="pf1n-forge-tile">
+      <span class="pf1n-forge-tile-label">Caster Level</span>
+      <span class="pf1n-forge-tile-val">{{forge.clValue}}</span>
+      <span class="pf1n-forge-tile-sub">{{forge.auraSubLabel}}</span>
+    </div>
+  </div>
+
+  {{!-- Silence-when-valid: danger callout renders ONLY on actual violations or warnings --}}
+  {{#if forge.hasErrors}}
+    <div class="pf1n-forge-error" role="alert">
+      {{#each forge.errors}}
+        <p>{{this}}</p>
+      {{/each}}
+    </div>
+  {{/if}}
+
+  {{!-- Special Material & Enhancement Quality Stepper --}}
+  <div class="pf1n-forge-grid-2">
+    <div class="pf1n-auth-field">
+      <label for="{{@root.id}}-forge-material">Special Material</label>
+      <select
+        id="{{@root.id}}-forge-material"
+        data-forge-input="material"
+        {{#unless forge.editable}}disabled{{/unless}}
+      >
+        <option value="" {{#unless forge.selectedMaterialId}}selected{{/unless}}>Default (Standard)</option>
+        {{#each forge.materialGroups}}
+          <optgroup label="{{label}}">
+            {{#each options}}
+              <option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+            {{/each}}
+          </optgroup>
+        {{/each}}
+      </select>
+      {{#if forge.materialImpactSummary}}
+        <p class="pf1n-forge-impact">{{forge.materialImpactSummary}}</p>
+      {{/if}}
+    </div>
+
+    <div class="pf1n-auth-field">
+      <span class="pf1n-forge-tile-label">Enhancement Quality</span>
+      <div class="pf1n-forge-stepper pf1n-auth-segmented" role="group" aria-label="Enhancement Quality">
+        {{#each forge.qualitySteps}}
+          <button
+            type="button"
+            class="pf1n-auth-seg-btn{{#if active}} is-active{{/if}}"
+            data-action="forgeSetQuality"
+            data-quality="{{value}}"
+            aria-pressed="{{#if active}}true{{else}}false{{/if}}"
+            {{#if disabled}}disabled{{/if}}
+          >
+            {{label}}
+          </button>
+        {{/each}}
+      </div>
+      {{#if forge.drBypassHint}}
+        <p class="pf1n-forge-impact">{{forge.drBypassHint}}</p>
+      {{/if}}
+    </div>
+  </div>
+
+  {{!-- Hybrid Special Abilities Picker --}}
+  <div class="pf1n-auth-field">
+    <label for="{{@root.id}}-forge-ability-search">Special Abilities</label>
+
+    {{!-- Selected Abilities Tray --}}
+    <div class="pf1n-forge-tray" aria-label="Active Special Abilities">
+      {{#if forge.hasSelectedAbilities}}
+        {{#each forge.selectedAbilities}}
+          <div class="pf1n-forge-selected-row" data-ability-id="{{id}}">
+            <span class="pf1n-forge-opt-name">{{name}}</span>
+            <span class="pf1n-auth-badge">{{costLabel}}</span>
+            {{#if choiceConfig}}
+              <select
+                class="pf1n-forge-inline-choice"
+                data-forge-input="abilityChoice"
+                data-ability-id="{{id}}"
+                aria-label="{{choiceConfig.label}}"
+                {{#unless @root.forge.editable}}disabled{{/unless}}
+              >
+                {{#each choiceOptions}}
+                  <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                {{/each}}
+              </select>
+            {{/if}}
+            <button
+              type="button"
+              class="pf1n-auth-link-btn"
+              data-action="forgeRemoveAbility"
+              data-ability-id="{{id}}"
+              aria-label="Remove {{name}}"
+              {{#unless @root.forge.editable}}disabled{{/unless}}
+            >
+              ×
+            </button>
+          </div>
+        {{/each}}
+      {{else if forge.showEnhancementPrereqHint}}
+        <p class="pf1n-forge-impact">Requires at least +1 enhancement before adding special abilities.</p>
+      {{/if}}
+    </div>
+
+    {{!-- Inline Searchable Combobox + Anchored Non-Modal Filterable Popover --}}
+    <div class="pf1n-forge-combo">
+      <input
+        id="{{@root.id}}-forge-ability-search"
+        type="search"
+        class="pf1n-forge-combo-input"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded="{{#if forge.picker.open}}true{{else}}false{{/if}}"
+        aria-controls="{{forge.listboxId}}"
+        placeholder="Search or add special ability…"
+        value="{{forge.picker.search}}"
+        data-forge-input="abilitySearch"
+        autocomplete="off"
+        {{#unless forge.editable}}disabled{{/unless}}
+      >
+      <button
+        type="button"
+        class="pf1n-btn pf1n-btn-sm"
+        data-action="forgeTogglePicker"
+        aria-expanded="{{#if forge.picker.open}}true{{else}}false{{/if}}"
+        aria-controls="{{forge.listboxId}}"
+        {{#unless forge.editable}}disabled{{/unless}}
+      >
+        {{#if forge.picker.open}}Hide{{else}}Browse{{/if}}
+      </button>
+
+      <div
+        class="pf1n-forge-popover{{#if forge.picker.open}} is-open{{/if}}"
+        aria-hidden="{{#if forge.picker.open}}false{{else}}true{{/if}}"
+      >
+        <div class="pf1n-forge-popover-head">
+          <div class="pf1n-auth-segmented" role="group" aria-label="Filter special abilities by cost">
+            {{#each forge.picker.costTiers}}
+              <button
+                type="button"
+                class="pf1n-auth-seg-btn{{#if active}} is-active{{/if}}"
+                data-action="forgeSetCostTier"
+                data-cost-tier="{{value}}"
+                aria-pressed="{{#if active}}true{{else}}false{{/if}}"
+              >
+                {{label}}
+              </button>
+            {{/each}}
+          </div>
+          <button
+            type="button"
+            class="pf1n-auth-link-btn"
+            data-action="forgeClosePicker"
+            aria-label="Close special abilities picker"
+          >
+            Close
+          </button>
+        </div>
+
+        <div
+          id="{{forge.listboxId}}"
+          class="pf1n-forge-popover-list"
+          role="listbox"
+          aria-label="Special Abilities"
+        >
+          {{#if forge.picker.hasResults}}
+            {{#if forge.picker.hasSearch}}
+              {{#each forge.picker.items}}
+                <button
+                  type="button"
+                  role="option"
+                  class="pf1n-forge-opt{{#unless selectable}} is-disabled{{/unless}}"
+                  data-action="forgeAddAbility"
+                  data-ability-id="{{id}}"
+                  aria-selected="{{#if selected}}true{{else}}false{{/if}}"
+                  aria-disabled="{{#unless selectable}}true{{else}}false{{/unless}}"
+                  {{#unless selectable}}disabled{{/unless}}
+                >
+                  <span class="pf1n-forge-opt-top">
+                    <span class="pf1n-forge-opt-name">{{name}}</span>
+                    <span class="pf1n-auth-badge">{{costLabel}}</span>
+                    {{#if statusLabel}}
+                      <span class="pf1n-auth-badge">{{statusLabel}}</span>
+                    {{/if}}
+                  </span>
+                  <span class="pf1n-forge-opt-desc">{{summary}}</span>
+                </button>
+              {{/each}}
+            {{else}}
+              {{#each forge.picker.groups}}
+                <div class="pf1n-forge-group-label" role="presentation">{{label}}</div>
+                {{#each items}}
+                  <button
+                    type="button"
+                    role="option"
+                    class="pf1n-forge-opt{{#unless selectable}} is-disabled{{/unless}}"
+                    data-action="forgeAddAbility"
+                    data-ability-id="{{id}}"
+                    aria-selected="{{#if selected}}true{{else}}false{{/if}}"
+                    aria-disabled="{{#unless selectable}}true{{else}}false{{/unless}}"
+                    {{#unless selectable}}disabled{{/unless}}
+                  >
+                    <span class="pf1n-forge-opt-top">
+                      <span class="pf1n-forge-opt-name">{{name}}</span>
+                      <span class="pf1n-auth-badge">{{costLabel}}</span>
+                      {{#if statusLabel}}
+                        <span class="pf1n-auth-badge">{{statusLabel}}</span>
+                      {{/if}}
+                    </span>
+                    <span class="pf1n-forge-opt-desc">{{summary}}</span>
+                  </button>
+                {{/each}}
+              {{/each}}
+            {{/if}}
+          {{else}}
+            <p class="pf1n-forge-impact">No matching special abilities.</p>
+          {{/if}}
+        </div>
+
+        <div class="pf1n-forge-popover-foot">
+          <label>
+            <input
+              type="checkbox"
+              data-forge-input="showIncompatible"
+              {{#if forge.picker.showIncompatible}}checked{{/if}}
+            >
+            Show incompatible{{#if forge.picker.hasHiddenIncompatible}} ({{forge.picker.hiddenIncompatibleCount}}){{/if}}
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

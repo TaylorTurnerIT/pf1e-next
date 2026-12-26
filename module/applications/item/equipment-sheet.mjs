@@ -1,4 +1,24 @@
 import { PhysicalItemSheetPF } from "./abstract/physical-item-sheet.mjs";
+import {
+  FORGE_PART_CONFIG,
+  FORGE_SHEET_ACTIONS,
+  attachForgeTabToConfig,
+  bindForgeDomListeners,
+  handleForgeNamelessChange,
+  prepareForgePartContext,
+} from "./weapon-sheet.mjs";
+
+const FORGE_ELIGIBLE_EQUIPMENT_SUBTYPES = new Set(["armor", "shield"]);
+
+/**
+ * Determine whether an equipment item is eligible to display the Magic Item Forge tab.
+ *
+ * @param {object} item
+ * @returns {boolean}
+ */
+export function isForgeEligibleEquipment(item) {
+  return FORGE_ELIGIBLE_EQUIPMENT_SUBTYPES.has(item?.system?.subType);
+}
 
 /**
  * Sheet for `equipment` type items.
@@ -16,6 +36,9 @@ export class EquipmentSheetPF extends PhysicalItemSheetPF {
   static DEFAULT_OPTIONS = {
     window: {
       icon: "pf-icon pf-battle-gear",
+    },
+    actions: {
+      ...FORGE_SHEET_ACTIONS,
     },
   };
 
@@ -49,7 +72,38 @@ export class EquipmentSheetPF extends PhysicalItemSheetPF {
       ],
       scrollable: [""],
     },
+    forge: { ...FORGE_PART_CONFIG },
   };
+
+  /**
+   * @override
+   * @hidden
+   */
+  _getTabsConfig(group) {
+    const config = super._getTabsConfig(group);
+    if (group === "primary") {
+      if (isForgeEligibleEquipment(this.item)) {
+        attachForgeTabToConfig(this, config);
+      }
+      else {
+        config.tabs = config.tabs.filter((t) => t.id !== "forge");
+      }
+    }
+    return config;
+  }
+
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  _configureRenderParts(options) {
+    const parts = super._configureRenderParts(options);
+    if (!isForgeEligibleEquipment(this.item) || this.item.system.showIdentified === false) {
+      delete parts.forge;
+    }
+    return parts;
+  }
 
   /**
    * @override
@@ -85,10 +139,50 @@ export class EquipmentSheetPF extends PhysicalItemSheetPF {
 
     context.hasSubCategory = system.isArmor;
     context.isArmorOrShield = system.isArmor;
+    context.hasForge = isForgeEligibleEquipment(item);
 
     // Can be held in different ways
     context.variableHands = ["wondrous", "other"].includes(system.subType);
 
     return context;
+  }
+
+  /**
+   * @override
+   * @hidden
+   * @protected
+   * @param {string} partId
+   * @param {object} context
+   * @param {object} options
+   * @returns {Promise<object>}
+   */
+  async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
+    if (partId === "forge" && isForgeEligibleEquipment(this.item)) {
+      prepareForgePartContext(this, context);
+    }
+    return context;
+  }
+
+  /**
+   * @override
+   * @hidden
+   */
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    if (isForgeEligibleEquipment(this.item)) {
+      bindForgeDomListeners(this, this.window?.content ?? this.element);
+    }
+  }
+
+  /**
+   * @override
+   * @hidden
+   */
+  async _onChange(event, target) {
+    if (isForgeEligibleEquipment(this.item) && await handleForgeNamelessChange(this, event, target)) {
+      return true;
+    }
+    return super._onChange(event, target);
   }
 }

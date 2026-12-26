@@ -26,6 +26,7 @@ import {
   isFiniteNumber,
   isNonEmptyString,
   isPF1BonusType,
+  isPositiveInteger,
   normalizeBaseFields,
   normalizeSelectors,
   validateBaseRuleFields,
@@ -37,6 +38,7 @@ import {
 } from "./base";
 
 const ABILITY_DERIVATIONS = new Set<string>(["none", "untypedAbilityMod", "typedFromAbility"]);
+const MODIFIER_SCOPES = new Set<string>(["actor", "this-item"]);
 
 export const SCHEMA_METADATA: RuleElementSchemaMetadata<"FlatModifier"> = Object.freeze({
   key: "FlatModifier",
@@ -108,6 +110,28 @@ export function validateRuleElement(source: unknown): RuleValidationResult<FlatM
     errors.push("deferred must be a boolean");
   }
 
+  if (source.scope !== undefined && (typeof source.scope !== "string" || !MODIFIER_SCOPES.has(source.scope))) {
+    errors.push('scope must be "actor" or "this-item" when provided');
+  }
+
+  if (source.enhancementDelta !== undefined && !isPositiveInteger(source.enhancementDelta)) {
+    errors.push("enhancementDelta must be a positive integer when provided");
+  }
+
+  if (source.drBypass !== undefined) {
+    if (source.drBypass !== "all") {
+      if (!Array.isArray(source.drBypass) || source.drBypass.length === 0) {
+        errors.push('drBypass must be "all" or a non-empty array of non-empty strings when provided');
+      } else {
+        for (let i = 0; i < source.drBypass.length; i += 1) {
+          if (!isNonEmptyString(source.drBypass[i])) {
+            errors.push(`drBypass[${i}] must be a non-empty string`);
+          }
+        }
+      }
+    }
+  }
+
   if (errors.length > 0) {
     return { valid: false, errors };
   }
@@ -133,6 +157,15 @@ export function validateRuleElement(source: unknown): RuleValidationResult<FlatM
       maxCap: raw.maxCap ?? null,
       minFloor: raw.minFloor ?? null,
       deferred: raw.deferred ?? false,
+      ...(raw.scope !== undefined ? { scope: raw.scope } : {}),
+      ...(raw.enhancementDelta !== undefined ? { enhancementDelta: raw.enhancementDelta } : {}),
+      ...(raw.drBypass !== undefined
+        ? {
+          drBypass: Array.isArray(raw.drBypass)
+            ? raw.drBypass.map((t) => t.trim())
+            : raw.drBypass,
+        }
+        : {}),
     },
     SCHEMA_METADATA.specificityTier,
   );
@@ -148,12 +181,16 @@ export function isFlatModifierRule(source: unknown): source is FlatModifierRule 
 
 export function isDeferredFlatModifier(rule: FlatModifierRule): boolean {
   if (rule.deferred === true) return true;
+  if (rule.scope === "this-item") return true;
   return predicateUsesRollTimeNamespace(rule.predicate);
 }
 
 export interface EvaluatedFlatModifier extends LedgerModifierEntry {
   readonly critical: boolean | null;
   readonly damageType: string | null;
+  readonly scope?: "actor" | "this-item";
+  readonly enhancementDelta?: number;
+  readonly drBypass?: "all" | readonly string[];
 }
 
 export function evaluateFlatModifier(
@@ -189,7 +226,7 @@ export function evaluateFlatModifier(
   if (rule.maxCap !== undefined && rule.maxCap !== null && value > rule.maxCap) {
     value = rule.maxCap;
   }
-  if (value === 0) return [];
+  if (value === 0 && rule.drBypass === undefined && rule.enhancementDelta === undefined) return [];
 
   const selectors = normalizeSelectors(rule.selector);
   const sourceTag = rule.sourceTag ?? options.defaultSourceTag ?? rule.id ?? rule.label ?? "flat-modifier";
@@ -215,6 +252,15 @@ export function evaluateFlatModifier(
       abilityDerivation,
       critical: rule.critical ?? null,
       damageType: rule.damageType ?? null,
+      ...(rule.scope !== undefined ? { scope: rule.scope } : {}),
+      ...(rule.enhancementDelta !== undefined ? { enhancementDelta: rule.enhancementDelta } : {}),
+      ...(rule.drBypass !== undefined
+        ? {
+          drBypass: Array.isArray(rule.drBypass)
+            ? Object.freeze([...rule.drBypass])
+            : rule.drBypass,
+        }
+        : {}),
     });
   }
   return resolved;

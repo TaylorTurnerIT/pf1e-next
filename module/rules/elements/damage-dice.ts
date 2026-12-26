@@ -34,12 +34,14 @@ import {
 const DIE_SIZES = new Set<string>(["d2", "d3", "d4", "d6", "d8", "d10", "d12"]);
 const DAMAGE_CATEGORIES = new Set<string>([
   "weapon-base",
+  "weapon-extra",
   "precision",
   "elemental",
   "energy",
   "bleed",
   "vital-strike",
 ]);
+const MODIFIER_SCOPES = new Set<string>(["actor", "this-item"]);
 const SIZE_STEP_KINDS = new Set<string>(["actual", "effective"]);
 const BASE_DIE_REGEX = /^(?:\d+d\d+|d\d+|1)$/;
 
@@ -148,6 +150,9 @@ export function validateRuleElement(source: unknown): RuleValidationResult<Damag
       errors.push('overrideBaseDie must match "<count>d<sides>" (e.g. "2d6") or be null');
     }
   }
+  if (source.scope !== undefined && (typeof source.scope !== "string" || !MODIFIER_SCOPES.has(source.scope))) {
+    errors.push('scope must be "actor" or "this-item" when provided');
+  }
 
   if (errors.length > 0) {
     return { valid: false, errors };
@@ -163,6 +168,7 @@ export function validateRuleElement(source: unknown): RuleValidationResult<Damag
       dieSize: raw.dieSize ?? null,
       sizeStepDelta: raw.sizeStepDelta ?? null,
       overrideBaseDie: raw.overrideBaseDie ? raw.overrideBaseDie.trim() : null,
+      ...(raw.scope !== undefined ? { scope: raw.scope } : {}),
     },
     SCHEMA_METADATA.specificityTier,
   );
@@ -185,6 +191,7 @@ export interface EvaluatedDamageDiePart {
   readonly category: DamageDiceRule["category"];
   readonly multiplyOnCrit: boolean;
   readonly sourceLabel: string;
+  readonly scope?: "actor" | "this-item";
 }
 
 export interface DamageDiceResolution {
@@ -401,7 +408,12 @@ export function evaluateDamageDice(
 
     const selectors = normalizeSelectors(rule.selector);
     const matchedSelectors = options.selectorFilter
-      ? selectors.filter((s) => s === options.selectorFilter || s === "weapon-damage")
+      ? selectors.filter(
+        (s) =>
+          s === options.selectorFilter
+          || s === "weapon-damage"
+          || (s === "damage" && options.selectorFilter !== "kinetic-blast-damage"),
+      )
       : selectors;
     if (matchedSelectors.length === 0) continue;
 
@@ -445,6 +457,7 @@ export function evaluateDamageDice(
             category: rule.category,
             multiplyOnCrit: rule.multiplyOnCrit ?? (rule.category === "weapon-base"),
             sourceLabel: rule.label ?? rule.sourceTag ?? "DamageDice",
+            ...(rule.scope !== undefined ? { scope: rule.scope } : {}),
           });
         }
       }

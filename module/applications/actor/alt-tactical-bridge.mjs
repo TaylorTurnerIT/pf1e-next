@@ -24,7 +24,10 @@ import {
 } from "../../combat-next/demoralize-and-area-effects.ts";
 import {
   DEFAULT_ACTOR_PREPARATION_PIPELINE,
+  evaluateFlatModifier,
   extractPipelineItemMetadata,
+  isDeferredFlatModifier,
+  mergeDeduplicatedItemRules,
   scaleDamageDieBySize,
   stepDamageDie,
 } from "../../rules/index.ts";
@@ -1152,7 +1155,7 @@ function extractFoundryWeaponChoiceFeats(items) {
   for (const item of items) {
     if (item.system?.disabled) continue;
     if (item.type !== "feat") continue;
-    const itemRules = Array.isArray(item.flags?.["pf1-next"]?.rules) ? item.flags["pf1-next"].rules : [];
+    const itemRules = mergeDeduplicatedItemRules(item);
     if (itemRules.length > 0) continue;
     const name = String(item.name ?? "");
     const lower = name.toLowerCase();
@@ -1221,7 +1224,7 @@ export function synthesizeActorStanceRules(items, activeStances, classes = {}, s
 
   const hasCustomRuleFor = (optionKey) =>
     items.some((item) => {
-      const itemRules = Array.isArray(item.flags?.["pf1-next"]?.rules) ? item.flags["pf1-next"].rules : [];
+      const itemRules = mergeDeduplicatedItemRules(item);
       return itemRules.some((r) => r?.option === optionKey || (Array.isArray(r?.predicate) && r.predicate.includes(optionKey)));
     });
 
@@ -1230,7 +1233,7 @@ export function synthesizeActorStanceRules(items, activeStances, classes = {}, s
     (i) => !i.system?.disabled && i.type === "feat" && /\bcritical\s+focus\b/i.test(String(i.name ?? "")),
   );
   const hasCustomCriticalFocus = items.some((item) => {
-    const itemRules = Array.isArray(item.flags?.["pf1-next"]?.rules) ? item.flags["pf1-next"].rules : [];
+    const itemRules = mergeDeduplicatedItemRules(item);
     return itemRules.some((r) => r?.key === "CriticalSpec" && (r?.confirmBonus !== undefined || /critical[- ]?focus/i.test(String(r?.sourceTag ?? r?.label ?? ""))));
   });
   if (hasCriticalFocusFeat && !hasCustomCriticalFocus) {
@@ -1928,6 +1931,20 @@ export function synthesizeActorStanceRules(items, activeStances, classes = {}, s
 export function buildReconciledActorBonusLedger(actor, preparedActor, spatialOptions = {}) {
   const sys = actor?.system ?? {};
   const entries = [];
+  // Track Stage-2/Stage-3 rule-driven entries that are NOT natively baked into raw Foundry `actor.system`
+  // (excluding armor/shield equipment and conditions) so residual reconciliation never emits
+  // synthetic negative penalties that cancel authored `system.rules` or active stances.
+  const stage3RuleEntries = new WeakSet();
+  const isNativeBakedStage3Source = (sourceTag) => {
+    const s = String(sourceTag ?? "");
+    return (
+      s.startsWith("armor:")
+      || s.startsWith("armor-enh:")
+      || s.startsWith("shield:")
+      || s.startsWith("shield-enh:")
+      || s.startsWith("condition:")
+    );
+  };
 
   // 1. Pull ALL Stage-3 PF1e-Next ledger entries (including active predicated stances!)
   const stage3Ledger = preparedActor?.stage3?.ledger;
@@ -1945,7 +1962,7 @@ export function buildReconciledActorBonusLedger(actor, preparedActor, spatialOpt
   const stage3Targets = new Set();
   for (const e of stage3Entries) {
     stage3Targets.add(`${e.target}:${e.sourceTag}`);
-    entries.push({
+    const entry = {
       target: e.target,
       value: e.value,
       bonusType: e.bonusType,
@@ -1953,8 +1970,57 @@ export function buildReconciledActorBonusLedger(actor, preparedActor, spatialOpt
       sourceLabel: e.sourceLabel,
       ...(e.abilitySource === undefined ? {} : { abilitySource: e.abilitySource }),
       ...(e.abilityDerivation === undefined ? {} : { abilityDerivation: e.abilityDerivation }),
-    });
+    };
+    if (!isNativeBakedStage3Source(e.sourceTag)) {
+      stage3RuleEntries.add(entry);
+    }
+    entries.push(entry);
   }
+
+  // 1b. Pull active Stage-2 ability FlatModifier entries (resolved in Stage 2, not Stage 3 ledger)
+  // so authored ability-score rules (e.g. `+4 Enhancement STR` in `item.system.rules`) appear
+  // accurately in Modifier Popovers and Stacking Audits without synthetic penalty cancellation.
+  const ABILITY_TARGETS = new Set(["str", "dex", "con", "int", "wis", "cha"]);
+  const survivingEnvelopes = Array.isArray(preparedActor?.stage2?._survivingEnvelopes)
+    ? preparedActor.stage2._survivingEnvelopes
+    : [];
+  if (survivingEnvelopes.length > 0 && preparedActor?.stage3?._stage3Context && preparedActor?.stage3?._rollData) {
+    const stage3Ctx = preparedActor.stage3._stage3Context;
+    const stage3RollData = preparedActor.stage3._rollData;
+    const rulesetVariant = preparedActor.stage1?.rulesetVariant ?? "paizo_1pp";
+    for (let i = 0; i < survivingEnvelopes.length; i += 1) {
+      const env = survivingEnvelopes[i];
+      if (!env?.rule || env.rule.key !== "FlatModifier") continue;
+      if (isDeferredFlatModifier(env.rule)) continue;
+      const sels = Array.isArray(env.rule.selector) ? env.rule.selector : [env.rule.selector];
+      if (!sels.some((s) => ABILITY_TARGETS.has(String(s ?? "").toLowerCase()))) continue;
+      const evaluated = evaluateFlatModifier(env.rule, stage3Ctx, stage3RollData, {
+        rulesetVariant,
+        defaultSourceTag: env.itemTag ?? `stage2-ability:${i}`,
+        defaultSourceLabel: env.itemName ?? env.rule.label ?? "Rule",
+      });
+      for (const ev of evaluated) {
+        if (!ABILITY_TARGETS.has(ev.target)) continue;
+        const key = `${ev.target}:${ev.sourceTag}`;
+        if (stage3Targets.has(key)) continue;
+        stage3Targets.add(key);
+        const entry = {
+          target: ev.target,
+          value: ev.value,
+          bonusType: ev.bonusType,
+          sourceTag: ev.sourceTag,
+          sourceLabel: ev.sourceLabel,
+          ...(ev.abilitySource === undefined ? {} : { abilitySource: ev.abilitySource }),
+          ...(ev.abilityDerivation === undefined ? {} : { abilityDerivation: ev.abilityDerivation }),
+        };
+        stage3RuleEntries.add(entry);
+        entries.push(entry);
+      }
+    }
+  }
+
+  const projectedDeltas = actor?._pf1eNextProjectedDeltas ?? actor?.pf1eNext?.projectedDeltas ?? null;
+  const projectedAblModDelta = (abl) => Number(projectedDeltas?.abilityMods?.[abl] ?? 0) || 0;
 
   const pushIfMissing = (entry) => {
     if (!Number.isFinite(entry.value) || entry.value === 0) return;
@@ -2106,8 +2172,8 @@ export function buildReconciledActorBonusLedger(actor, preparedActor, spatialOpt
   }
 
   // 2b. Ability scores (str..cha) — in PF1, only `drain` reduces `ability.total`; null abilities (e.g. Undead Con —) are skipped.
-  // Residual deltas are reconciled as non-shadowing `untyped` (never typed `enhancement`) so legal Belt/Headband items
-  // never trigger false-positive Shadowed Bonus alerts!
+  // Residual deltas are reconciled strictly against native (non-Stage-3-rule) entries and pre-projection totals
+  // so authored `system.rules` ability boosts are never cancelled by synthetic penalties.
   for (const ab of ["str", "dex", "con", "int", "wis", "cha"]) {
     const data = sys.abilities?.[ab];
     if (!data || data.total === null || data.value === null) continue;
@@ -2121,8 +2187,11 @@ export function buildReconciledActorBonusLedger(actor, preparedActor, spatialOpt
     if (Number(data.drain ?? 0) > 0) {
       pushIfMissing({ target: ab, value: -Number(data.drain), bonusType: "penalty", sourceTag: `ability:${ab}:drain`, sourceLabel: "Ability Drain" });
     }
-    const accountedAb = new BonusLedger(entries.filter((e) => e.target === ab)).resolve(ab).total;
-    const bonusDelta = totalVal - accountedAb;
+    const projectedAbl = Number(projectedDeltas?.abilities?.[ab] ?? 0) || 0;
+    const nativeTargetAb = totalVal - projectedAbl;
+    const nativeAbEntries = entries.filter((e) => e.target === ab && !stage3RuleEntries.has(e));
+    const accountedAb = new BonusLedger(nativeAbEntries).resolve(ab).total;
+    const bonusDelta = nativeTargetAb - accountedAb;
     if (bonusDelta !== 0) {
       pushIfMissing({
         target: ab,
@@ -2138,14 +2207,17 @@ export function buildReconciledActorBonusLedger(actor, preparedActor, spatialOpt
   const dexMod = Number(sys.abilities?.dex?.mod ?? 0);
   const maxDex = sys.attributes?.maxDexBonus;
   const effectiveDex = typeof maxDex === "number" && Number.isFinite(maxDex) ? Math.min(dexMod, maxDex) : dexMod;
-  pushIfMissing({
+  const nativeDexMod = dexMod - projectedAblModDelta("dex");
+  const nativeEffectiveDex = typeof maxDex === "number" && Number.isFinite(maxDex) ? Math.min(nativeDexMod, maxDex) : nativeDexMod;
+  const dexAcEntry = {
     target: "ac",
     value: effectiveDex,
     bonusType: "untyped",
     abilitySource: "dex",
     sourceTag: "ability:dex:ac",
     sourceLabel: "Dexterity",
-  });
+  };
+  pushIfMissing(dexAcEntry);
 
   let armorBonus = 0;
   let shieldBonus = 0;
@@ -2177,18 +2249,22 @@ export function buildReconciledActorBonusLedger(actor, preparedActor, spatialOpt
     pushIfMissing(acEntry);
   }
 
-  // Resolve current AC subtotal (excluding live PF1e-Next token-scoped aura rules that aren't baked into native `sys.attributes.ac`)
+  // Reconcile native AC remainder strictly against native (non-Stage-3-rule, non-aura) entries
+  // and pre-projection AC total so Stage-3 `system.rules` & active stances are never cancelled
+  // by synthetic negative penalties.
   const activeAuraRuleList = Array.isArray(spatialOptions?.spatialState?.activeRules)
     ? spatialOptions.spatialState.activeRules
     : [];
   const auraSourceTags = new Set(activeAuraRuleList.map((r) => String(r?.sourceTag ?? "")).filter(Boolean));
   const acNormalTotal = Number(sys.attributes?.ac?.normal?.total ?? 10);
-  const nonAuraEntries = auraSourceTags.size > 0
-    ? entries.filter((e) => !auraSourceTags.has(String(e?.sourceTag ?? "")))
-    : entries;
-  const currentAcLedger = new BonusLedger(nonAuraEntries).resolve("ac");
+  const projectedAcDelta = Number(projectedDeltas?.ac?.normal ?? 0) || 0;
+  const nativeAcTarget = acNormalTotal - projectedAcDelta;
+  const nativeAcEntriesForDiff = entries
+    .filter((e) => e.target === "ac" && !stage3RuleEntries.has(e) && !auraSourceTags.has(String(e?.sourceTag ?? "")))
+    .map((e) => (e === dexAcEntry ? { ...e, value: nativeEffectiveDex } : e));
+  const currentAcLedger = new BonusLedger(nativeAcEntriesForDiff).resolve("ac");
   const acAccounted = 10 + currentAcLedger.total;
-  const acRemainder = acNormalTotal - acAccounted;
+  const acRemainder = nativeAcTarget - acAccounted;
   if (acRemainder !== 0) {
     pushIfMissing({
       target: "ac",
@@ -2207,14 +2283,21 @@ export function buildReconciledActorBonusLedger(actor, preparedActor, spatialOpt
     const ablKey = String(saveObj.ability || defaultAblKey).trim().toLowerCase();
     const base = Number(saveObj.base ?? 0);
     const ablMod = Number(sys.abilities?.[ablKey]?.mod ?? 0) || 0;
+    const nativeSaveAblMod = ablMod - projectedAblModDelta(ablKey);
     const total = Number(saveObj.total ?? (base + ablMod));
+    const projectedSave = Number(projectedDeltas?.saves?.[saveKey] ?? 0) || 0;
+    const nativeSaveTarget = total - projectedSave;
     pushIfMissing({ target: saveKey, value: base, bonusType: "untyped", sourceTag: `save:${saveKey}:base`, sourceLabel: "Base Save" });
-    pushIfMissing({ target: saveKey, value: ablMod, bonusType: "untyped", sourceTag: `save:${saveKey}:ability`, sourceLabel: ablKey.toUpperCase() });
+    const saveAblEntry = { target: saveKey, value: ablMod, bonusType: "untyped", sourceTag: `save:${saveKey}:ability`, sourceLabel: ablKey.toUpperCase() };
+    pushIfMissing(saveAblEntry);
     for (const saveEntry of nativeSaveEntries[saveKey]) {
       pushIfMissing(saveEntry);
     }
-    const accountedSave = new BonusLedger(entries.filter((e) => e.target === saveKey)).resolve(saveKey).total;
-    const diff = total - accountedSave;
+    const nativeSaveEntriesForDiff = entries
+      .filter((e) => e.target === saveKey && !stage3RuleEntries.has(e))
+      .map((e) => (e === saveAblEntry ? { ...e, value: nativeSaveAblMod } : e));
+    const accountedSave = new BonusLedger(nativeSaveEntriesForDiff).resolve(saveKey).total;
+    const diff = nativeSaveTarget - accountedSave;
     if (diff !== 0) {
       pushIfMissing({
         target: saveKey,
@@ -2232,12 +2315,18 @@ export function buildReconciledActorBonusLedger(actor, preparedActor, spatialOpt
     pushIfMissing({ target: "bab", value: babTotal, bonusType: "untyped", sourceTag: "actor:bab", sourceLabel: "Class BAB" });
   }
   const initTotal = Number(sys.attributes?.init?.total ?? dexMod);
-  pushIfMissing({ target: "init", value: dexMod, bonusType: "untyped", sourceTag: "init:dex", sourceLabel: "Dexterity" });
+  const projectedInit = Number(projectedDeltas?.init ?? 0) || 0;
+  const nativeInitTarget = initTotal - projectedInit;
+  const initDexEntry = { target: "init", value: dexMod, bonusType: "untyped", sourceTag: "init:dex", sourceLabel: "Dexterity" };
+  pushIfMissing(initDexEntry);
   for (const initEntry of nativeInitEntries) {
     pushIfMissing(initEntry);
   }
-  const accountedInit = new BonusLedger(entries.filter((e) => e.target === "init")).resolve("init").total;
-  const initOther = initTotal - accountedInit;
+  const nativeInitEntriesForDiff = entries
+    .filter((e) => e.target === "init" && !stage3RuleEntries.has(e))
+    .map((e) => (e === initDexEntry ? { ...e, value: nativeDexMod } : e));
+  const accountedInit = new BonusLedger(nativeInitEntriesForDiff).resolve("init").total;
+  const initOther = nativeInitTarget - accountedInit;
   if (initOther !== 0) {
     pushIfMissing({ target: "init", value: initOther, bonusType: initOther > 0 ? "untyped" : "penalty", sourceTag: "init:misc", sourceLabel: "Feats / Traits / Misc" });
   }
@@ -2337,6 +2426,17 @@ export function buildPipelineBundleFromActor(
           subType: String(item.system?.subType ?? ""),
           weaponSubtype: String(item.system?.weaponSubtype ?? item.system?.subType ?? ""),
         },
+      });
+    }
+    else if (enabled && extracted.rules.some((r) => r?.key === "RollOption")) {
+      // Include ANY active owned item carrying a RollOption rule (Wondrous Items `equipment`,
+      // `race`, `implant`, `loot`, `attack`, etc.) so custom toggles surface in the Combat Dock.
+      ownedStanceItems.push({
+        id: String(item.id),
+        name: String(item.name ?? tag),
+        tag,
+        type: String(item.type),
+        enabled: true,
       });
     }
 
@@ -2475,6 +2575,11 @@ export function buildPipelineBundleFromActor(
     baseRollValues.set("pool:ki:remaining", kiPoolRemaining);
   }
 
+  const storedChoices = {
+    ...actor?.flags?.pf1?.choices,
+    ...actor?.flags?.["pf1-next"]?.choices,
+  };
+
   const pipelineInput = {
     actorId: String(actor?.id ?? "actor"),
     rulesetVariant,
@@ -2514,6 +2619,7 @@ export function buildPipelineBundleFromActor(
     ...(effectivePipelineConditions.length > 0 ? { conditions: effectivePipelineConditions } : {}),
     inAntimagicField: Boolean(resolvedSpatialState?.inAntimagicField),
     rollOptionToggles,
+    storedChoices,
   };
 
   const preparedActor = DEFAULT_ACTOR_PREPARATION_PIPELINE.prepare(pipelineInput);

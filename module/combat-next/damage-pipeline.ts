@@ -215,6 +215,7 @@ export function rollDiceFormula(
 
 export type DamageInstanceCategory =
   | "weapon-base"
+  | "weapon-extra"
   | "bonus-flat"
   | "precision"
   | "elemental"

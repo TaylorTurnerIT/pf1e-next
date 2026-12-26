@@ -36,9 +36,11 @@ import {
   type MetamagicModifierRule,
   type PF1RuleElementSource,
   type PolymorphFormRule,
+  type PredicateStatement,
   type ResistanceDRRule,
   type RollContext,
   type RollOptionRule,
+  type RuleModifierScope,
   type RulesetVariant,
   type SaveKey,
   type ShadowedModifierDiagnostic,
@@ -50,6 +52,7 @@ import {
   cloneRollContext,
   evaluateNumericValue,
   evaluatePredicates,
+  interpolateChoiceTemplate,
   matchesRulesetScope,
   type FormulaRollData,
 } from "./formula";
@@ -544,6 +547,8 @@ export interface PipelineStage3State {
     rule: FlatModifierRule;
     sourceTag: string;
     sourceLabel: string;
+    itemId?: string | null;
+    itemTag?: string | null;
     itemLevel?: number;
     itemUsesValue?: number;
   }[];
@@ -1227,6 +1232,342 @@ function isFlatModifierTargetingAbilitiesOnly(rule: FlatModifierRule): boolean {
     return rule.selector.length > 0 && rule.selector.every((s) => ABILITY_TARGET_SET.has(s));
   }
   return ABILITY_TARGET_SET.has(rule.selector);
+}
+
+function interpolateString(
+  value: string,
+  choices: Readonly<Record<string, string>>,
+): string {
+  return value.includes("{") ? interpolateChoiceTemplate(value, choices) : value;
+}
+
+function interpolateStringArray(
+  values: readonly string[],
+  choices: Readonly<Record<string, string>>,
+): string[] {
+  let changed = false;
+  const out: string[] = [];
+  for (let i = 0; i < values.length; i += 1) {
+    const orig = values[i]!;
+    const next = interpolateString(orig, choices);
+    if (next !== orig) changed = true;
+    out.push(next);
+  }
+  return changed ? out : (values as string[]);
+}
+
+function interpolateSelectorChoices(
+  selector: string | string[],
+  choices: Readonly<Record<string, string>>,
+): string | string[] {
+  if (typeof selector === "string") {
+    return interpolateString(selector, choices);
+  }
+  return interpolateStringArray(selector, choices);
+}
+
+function interpolatePredicateStatement(
+  stmt: PredicateStatement,
+  choices: Readonly<Record<string, string>>,
+): PredicateStatement {
+  if (typeof stmt === "string") {
+    return interpolateString(stmt, choices);
+  }
+  if ("and" in stmt) {
+    const next = interpolatePredicateArray(stmt.and, choices);
+    return next === stmt.and ? stmt : { and: next };
+  }
+  if ("or" in stmt) {
+    const next = interpolatePredicateArray(stmt.or, choices);
+    return next === stmt.or ? stmt : { or: next };
+  }
+  if ("nor" in stmt) {
+    const next = interpolatePredicateArray(stmt.nor, choices);
+    return next === stmt.nor ? stmt : { nor: next };
+  }
+  if ("not" in stmt) {
+    const next = interpolatePredicateStatement(stmt.not, choices);
+    return next === stmt.not ? stmt : { not: next };
+  }
+  if ("eq" in stmt) {
+    const [rawKey, rawExpected] = stmt.eq;
+    const nextKey = interpolateString(rawKey, choices);
+    const nextExpected = typeof rawExpected === "string"
+      ? interpolateString(rawExpected, choices)
+      : rawExpected;
+    return nextKey === rawKey && nextExpected === rawExpected ? stmt : { eq: [nextKey, nextExpected] };
+  }
+  if ("gt" in stmt) {
+    const nextKey = interpolateString(stmt.gt[0], choices);
+    return nextKey === stmt.gt[0] ? stmt : { gt: [nextKey, stmt.gt[1]] };
+  }
+  if ("gte" in stmt) {
+    const nextKey = interpolateString(stmt.gte[0], choices);
+    return nextKey === stmt.gte[0] ? stmt : { gte: [nextKey, stmt.gte[1]] };
+  }
+  if ("lt" in stmt) {
+    const nextKey = interpolateString(stmt.lt[0], choices);
+    return nextKey === stmt.lt[0] ? stmt : { lt: [nextKey, stmt.lt[1]] };
+  }
+  if ("lte" in stmt) {
+    const nextKey = interpolateString(stmt.lte[0], choices);
+    return nextKey === stmt.lte[0] ? stmt : { lte: [nextKey, stmt.lte[1]] };
+  }
+  return stmt;
+}
+
+function interpolatePredicateArray(
+  predicates: readonly PredicateStatement[],
+  choices: Readonly<Record<string, string>>,
+): PredicateStatement[] {
+  let changed = false;
+  const out: PredicateStatement[] = [];
+  for (let i = 0; i < predicates.length; i += 1) {
+    const orig = predicates[i]!;
+    const next = interpolatePredicateStatement(orig, choices);
+    if (next !== orig) changed = true;
+    out.push(next);
+  }
+  return changed ? out : (predicates as PredicateStatement[]);
+}
+
+/**
+ * Interpolates `{choice:<flag>}` and `{item|flags.pf1-next.choices.<flag>}` templates across
+ * rule string fields (`FlatModifier.selector`, `DamageDice.damageType`, `ResistanceDR.energyTypes`,
+ * `predicate` strings, etc.) using the owning item's resolved choices.
+ */
+export function interpolateRuleChoices<T extends PF1RuleElementSource>(
+  rule: T,
+  choices: Readonly<Record<string, string>>,
+): T {
+  if (Object.keys(choices).length === 0) return rule;
+
+  let changed = false;
+  const nextLabel = typeof rule.label === "string" ? interpolateString(rule.label, choices) : rule.label;
+  if (nextLabel !== rule.label) changed = true;
+
+  const nextSourceTag = typeof rule.sourceTag === "string" ? interpolateString(rule.sourceTag, choices) : rule.sourceTag;
+  if (nextSourceTag !== rule.sourceTag) changed = true;
+
+  const nextPredicate = rule.predicate ? interpolatePredicateArray(rule.predicate, choices) : rule.predicate;
+  if (nextPredicate !== rule.predicate) changed = true;
+
+  const r: PF1RuleElementSource = rule;
+
+  const patchBase = <R extends PF1RuleElementSource>(base: R, extra: Partial<R>): R => ({
+    ...base,
+    ...(nextLabel !== undefined ? { label: nextLabel } : {}),
+    ...(nextSourceTag !== undefined ? { sourceTag: nextSourceTag } : {}),
+    ...(nextPredicate !== undefined ? { predicate: nextPredicate } : {}),
+    ...extra,
+  });
+
+  switch (r.key) {
+    case "FlatModifier": {
+      const nextSelector = interpolateSelectorChoices(r.selector, choices);
+      const nextDamageType = typeof r.damageType === "string"
+        ? interpolateString(r.damageType, choices)
+        : r.damageType;
+      const nextDrBypass = Array.isArray(r.drBypass)
+        ? interpolateStringArray(r.drBypass, choices)
+        : r.drBypass;
+      if (nextSelector !== r.selector || nextDamageType !== r.damageType || nextDrBypass !== r.drBypass) {
+        changed = true;
+      }
+      return (changed
+        ? patchBase(r, {
+          selector: nextSelector,
+          ...(nextDamageType !== undefined ? { damageType: nextDamageType } : {}),
+          ...(nextDrBypass !== undefined ? { drBypass: nextDrBypass } : {}),
+        })
+        : r) as T;
+    }
+    case "DamageDice": {
+      const nextSelector = interpolateSelectorChoices(r.selector, choices);
+      const nextDamageType = interpolateString(r.damageType, choices);
+      if (nextSelector !== r.selector || nextDamageType !== r.damageType) {
+        changed = true;
+      }
+      return (changed
+        ? patchBase(r, {
+          selector: nextSelector,
+          damageType: nextDamageType,
+        })
+        : r) as T;
+    }
+    case "ResistanceDR": {
+      const nextEnergyTypes = r.energyTypes
+        ? interpolateStringArray(r.energyTypes, choices)
+        : r.energyTypes;
+      const nextImmunities = r.conditionOrTraitImmunities
+        ? interpolateStringArray(r.conditionOrTraitImmunities, choices)
+        : r.conditionOrTraitImmunities;
+      const nextBypassTraits = r.bypass?.traits
+        ? interpolateStringArray(r.bypass.traits, choices)
+        : r.bypass?.traits;
+      const nextBypass = r.bypass && nextBypassTraits !== r.bypass.traits
+        ? { ...r.bypass, traits: nextBypassTraits! }
+        : r.bypass;
+      if (
+        nextEnergyTypes !== r.energyTypes
+        || nextImmunities !== r.conditionOrTraitImmunities
+        || nextBypass !== r.bypass
+      ) {
+        changed = true;
+      }
+      return (changed
+        ? patchBase(r, {
+          ...(nextEnergyTypes !== undefined ? { energyTypes: nextEnergyTypes } : {}),
+          ...(nextImmunities !== undefined ? { conditionOrTraitImmunities: nextImmunities } : {}),
+          ...(nextBypass !== undefined ? { bypass: nextBypass } : {}),
+        })
+        : r) as T;
+    }
+    case "StatReplacement": {
+      const nextTarget = interpolateString(r.target, choices) as StatReplacementRule["target"];
+      if (nextTarget !== r.target) changed = true;
+      return (changed ? patchBase(r, { target: nextTarget }) : r) as T;
+    }
+    case "CriticalSpec": {
+      const nextSelector = interpolateSelectorChoices(r.selector, choices);
+      if (nextSelector !== r.selector) changed = true;
+      return (changed ? patchBase(r, { selector: nextSelector }) : r) as T;
+    }
+    case "RollOption": {
+      const nextDomain = interpolateString(r.domain, choices);
+      const nextOption = interpolateString(r.option, choices);
+      const nextExclusiveGroup = typeof r.exclusiveGroup === "string"
+        ? interpolateString(r.exclusiveGroup, choices)
+        : r.exclusiveGroup;
+      const nextMutuallyExclusive = r.mutuallyExclusiveWith
+        ? interpolateStringArray(r.mutuallyExclusiveWith, choices)
+        : r.mutuallyExclusiveWith;
+      let subChanged = false;
+      const nextSuboptions = r.suboptions?.map((sub) => {
+        const subVal = interpolateString(sub.value, choices);
+        const subLbl = interpolateString(sub.label, choices);
+        const subPred = sub.predicate ? interpolatePredicateArray(sub.predicate, choices) : sub.predicate;
+        if (subVal !== sub.value || subLbl !== sub.label || subPred !== sub.predicate) {
+          subChanged = true;
+          return {
+            ...sub,
+            value: subVal,
+            label: subLbl,
+            ...(subPred !== undefined ? { predicate: subPred } : {}),
+          };
+        }
+        return sub;
+      });
+      if (
+        nextDomain !== r.domain
+        || nextOption !== r.option
+        || nextExclusiveGroup !== r.exclusiveGroup
+        || nextMutuallyExclusive !== r.mutuallyExclusiveWith
+        || subChanged
+      ) {
+        changed = true;
+      }
+      return (changed
+        ? patchBase(r, {
+          domain: nextDomain,
+          option: nextOption,
+          ...(nextExclusiveGroup !== undefined ? { exclusiveGroup: nextExclusiveGroup } : {}),
+          ...(nextMutuallyExclusive !== undefined ? { mutuallyExclusiveWith: nextMutuallyExclusive } : {}),
+          ...(nextSuboptions !== undefined ? { suboptions: nextSuboptions } : {}),
+        })
+        : r) as T;
+    }
+    case "Aura": {
+      let effChanged = false;
+      const nextEffects = r.effects.map((eff) => {
+        const nextPred = eff.predicate ? interpolatePredicateArray(eff.predicate, choices) : eff.predicate;
+        let inlineChanged = false;
+        const nextInline = eff.inlineRules?.map((ir) => {
+          const interp = interpolateRuleChoices(ir, choices);
+          if (interp !== ir) inlineChanged = true;
+          return interp;
+        });
+        if (nextPred !== eff.predicate || inlineChanged) {
+          effChanged = true;
+          return {
+            ...eff,
+            ...(nextPred !== undefined ? { predicate: nextPred } : {}),
+            ...(nextInline !== undefined ? { inlineRules: nextInline } : {}),
+          };
+        }
+        return eff;
+      });
+      if (effChanged) changed = true;
+      return (changed ? patchBase(r, { effects: nextEffects }) : r) as T;
+    }
+    case "SpellEffectLink": {
+      if (r.inlineEffect) {
+        let inlineChanged = false;
+        const nextRules = r.inlineEffect.rules.map((ir) => {
+          const interp = interpolateRuleChoices(ir, choices);
+          if (interp !== ir) inlineChanged = true;
+          return interp;
+        });
+        if (inlineChanged) {
+          changed = true;
+          return patchBase(r, {
+            inlineEffect: { ...r.inlineEffect, rules: nextRules },
+          }) as T;
+        }
+      }
+      return (changed ? patchBase(r, {}) : r) as T;
+    }
+    case "ActionTrigger": {
+      let trigChanged = false;
+      const nextPrecond = r.weaponPreconditions?.damageTypes
+        ? (() => {
+          const nextDts = interpolateStringArray(r.weaponPreconditions.damageTypes, choices);
+          if (nextDts !== r.weaponPreconditions.damageTypes) {
+            trigChanged = true;
+            return { ...r.weaponPreconditions, damageTypes: nextDts };
+          }
+          return r.weaponPreconditions;
+        })()
+        : r.weaponPreconditions;
+      const nextOutcome = r.outcome.kind === "apply-damage"
+        ? (() => {
+          const nextDt = interpolateString(r.outcome.damageType, choices);
+          if (nextDt !== r.outcome.damageType) {
+            trigChanged = true;
+            return { ...r.outcome, damageType: nextDt };
+          }
+          return r.outcome;
+        })()
+        : r.outcome;
+      if (trigChanged) changed = true;
+      return (changed
+        ? patchBase(r, {
+          ...(nextPrecond !== undefined ? { weaponPreconditions: nextPrecond } : {}),
+          outcome: nextOutcome,
+        })
+        : r) as T;
+    }
+    default:
+      return (changed ? patchBase(r, {}) : r) as T;
+  }
+}
+
+function matchesThisItemScope(
+  scope: RuleModifierScope | undefined,
+  itemId: string | null | undefined,
+  itemTag: string | null | undefined,
+  context: RollContext,
+): boolean {
+  if (scope !== "this-item" || !itemId) return true;
+  if (
+    context.options.has(`item:id:${itemId}`)
+    || context.options.has(`weapon:id:${itemId}`)
+    || (itemTag !== null && itemTag !== undefined && context.options.has(`item:tag:${itemTag}`))
+    || context.values.get("item:id") === itemId
+  ) {
+    return true;
+  }
+  return false;
 }
 
 function extractDomainOptionTags(domain: string): string[] {
@@ -2031,6 +2372,17 @@ export function createActorPreparationPipeline(
 
       // 1C. Resolve ChoiceSet rules with STRICT per-item choice scoping (no cross-feat `weapon`/`skill` collisions!)
       const resolvedChoices: EvaluatedChoiceSet[] = [];
+      const resolvedItemChoicesByItemId = new Map<string, Record<string, string>>();
+      const getResolvedItemChoices = (itemId: string): Record<string, string> => {
+        let existing = resolvedItemChoicesByItemId.get(itemId);
+        if (!existing) {
+          existing = { ...baseStoredChoices, ...(itemChoicesByItemId.get(itemId) ?? {}) };
+          resolvedItemChoicesByItemId.set(itemId, existing);
+        }
+        return existing;
+      };
+      const resolvedGlobalChoices: Record<string, string> = { ...mergedChoices };
+
       let emittedChoiceOption = false;
       for (let i = 0; i < envelopes.length; i += 1) {
         const env = envelopes[i]!;
@@ -2047,6 +2399,18 @@ export function createActorPreparationPipeline(
         );
         if (result) {
           resolvedChoices.push(result);
+          if (env.itemId) {
+            const itemMap = getResolvedItemChoices(env.itemId);
+            if (result.selection !== null) {
+              itemMap[result.flag] = result.selection;
+            } else {
+              delete itemMap[result.flag];
+            }
+          } else if (result.selection !== null) {
+            resolvedGlobalChoices[result.flag] = result.selection;
+          } else {
+            delete resolvedGlobalChoices[result.flag];
+          }
           if (result.emittedRollOption) {
             activeOptions.add(result.emittedRollOption);
             emittedChoiceOption = true;
@@ -2054,16 +2418,42 @@ export function createActorPreparationPipeline(
         }
       }
 
-      // 1D. Re-evaluate RollOptions (Pass 2) if ChoiceSet emitted new options that downstream RollOptions depend on
-      if (emittedChoiceOption && rollOptionRules.length > 0) {
-        rollOptionRes = evaluateRollOptions(
-          rollOptionRules,
-          input.rollOptionToggles ?? {},
-          stage1Ctx,
-          input.rulesetVariant,
-        );
-        for (const opt of rollOptionRes.activeOptions) {
-          activeOptions.add(opt);
+      // 1C.5 (Stage 1.5): Per-item `{choice:<flag>}` interpolation across all rule string fields
+      // (`DamageDice.damageType`, `ResistanceDR.energyTypes`, `FlatModifier.selector`, `predicate` strings, etc.)
+      // before Stages 2-5 so every downstream stage receives resolved item choices without cross-item collisions.
+      let interpolatedAnyRollOption = false;
+      for (let i = 0; i < envelopes.length; i += 1) {
+        const env = envelopes[i]!;
+        const scopedChoices = env.itemId
+          ? getResolvedItemChoices(env.itemId)
+          : resolvedGlobalChoices;
+        const interpolatedRule = interpolateRuleChoices(env.rule, scopedChoices);
+        if (interpolatedRule !== env.rule) {
+          envelopes[i] = { ...env, rule: interpolatedRule };
+          if (interpolatedRule.key === "RollOption") {
+            interpolatedAnyRollOption = true;
+          }
+        }
+      }
+
+      // 1D. Re-evaluate RollOptions (Pass 2) if ChoiceSet emitted new options or interpolated RollOption fields
+      if (emittedChoiceOption || interpolatedAnyRollOption) {
+        const updatedRollOptionRules: RollOptionRule[] = [];
+        for (let i = 0; i < envelopes.length; i += 1) {
+          if (envelopes[i]!.rule.key === "RollOption") {
+            updatedRollOptionRules.push(envelopes[i]!.rule as RollOptionRule);
+          }
+        }
+        if (updatedRollOptionRules.length > 0) {
+          rollOptionRes = evaluateRollOptions(
+            updatedRollOptionRules,
+            input.rollOptionToggles ?? {},
+            stage1Ctx,
+            input.rulesetVariant,
+          );
+          for (const opt of rollOptionRes.activeOptions) {
+            activeOptions.add(opt);
+          }
         }
       }
 
@@ -2869,6 +3259,8 @@ export function createActorPreparationPipeline(
         rule: FlatModifierRule;
         sourceTag: string;
         sourceLabel: string;
+        itemId?: string | null;
+        itemTag?: string | null;
         itemLevel?: number;
         itemUsesValue?: number;
       }[] = [];
@@ -2910,6 +3302,8 @@ export function createActorPreparationPipeline(
                 rule: fm,
                 sourceTag,
                 sourceLabel,
+                ...(env.itemId !== null ? { itemId: env.itemId } : {}),
+                ...(env.itemTag !== null ? { itemTag: env.itemTag } : {}),
                 ...(env.itemLevel !== undefined ? { itemLevel: env.itemLevel } : {}),
                 ...(env.itemUsesValue !== undefined ? { itemUsesValue: env.itemUsesValue } : {}),
               });
@@ -2922,6 +3316,7 @@ export function createActorPreparationPipeline(
               });
               for (let m = 0; m < entries.length; m += 1) {
                 const entry = entries[m]!;
+                if (entry.value === 0) continue;
                 const target = canonicalizePipelineSelector(entry.target);
                 // Multi-selector rules (e.g. Rage ["str", "con", "will"]) already had their
                 // ability selectors resolved in Stage 2; skip silently without false cycle count.
@@ -3007,6 +3402,7 @@ export function createActorPreparationPipeline(
         });
         for (let m = 0; m < entries.length; m += 1) {
           const entry = entries[m]!;
+          if (entry.value === 0) continue;
           const target = canonicalizePipelineSelector(entry.target);
           if (ABILITY_TARGET_SET.has(target)) {
             continue;
@@ -3467,8 +3863,12 @@ export function createActorPreparationPipeline(
             bindItemRollDataToAura(rule as AuraRule, env, stage3._rollData, stage3._stage3Context, baseline.level),
           );
         } else if (rule.key === "DamageDice") {
+          const dd = rule as DamageDiceRule;
+          if (!matchesThisItemScope(dd.scope, env.itemId, env.itemTag, stage3._stage3Context)) {
+            continue;
+          }
           damageDiceRules.push(
-            bindItemRollDataToDamageDice(rule as DamageDiceRule, env, stage3._rollData, stage3._stage3Context, baseline.level),
+            bindItemRollDataToDamageDice(dd, env, stage3._rollData, stage3._stage3Context, baseline.level),
           );
         } else if (rule.key === "MetamagicModifier") {
           metamagicRules.push(rule as MetamagicModifierRule);
@@ -3664,6 +4064,9 @@ export function createActorPreparationPipeline(
       // Re-evaluate all predicated and deferred FlatModifier rules against cloned Stage 5 context
       for (let i = 0; i < stage3._predicatedOrDeferredFlatRules.length; i += 1) {
         const item = stage3._predicatedOrDeferredFlatRules[i]!;
+        if (!matchesThisItemScope(item.rule.scope, item.itemId, item.itemTag, clonedContext)) {
+          continue;
+        }
         const itemRollData = resolveItemRollData(
           stage3._rollData,
           stage1._inputSnapshot.level,
@@ -3677,6 +4080,7 @@ export function createActorPreparationPipeline(
         });
         for (let m = 0; m < entries.length; m += 1) {
           const entry = entries[m]!;
+          if (entry.value === 0) continue;
           const target = canonicalizePipelineSelector(entry.target);
           if (ABILITY_TARGET_SET.has(target)) continue;
           if (target !== entry.target) stage5Aliases.add(entry.target);
@@ -3702,11 +4106,16 @@ export function createActorPreparationPipeline(
           case "StatReplacement":
             statRepRules.push(rule as StatReplacementRule);
             break;
-          case "DamageDice":
+          case "DamageDice": {
+            const dd = rule as DamageDiceRule;
+            if (!matchesThisItemScope(dd.scope, env.itemId, env.itemTag, clonedContext)) {
+              break;
+            }
             damageDiceRules.push(
-              bindItemRollDataToDamageDice(rule as DamageDiceRule, env, stage3._rollData, clonedContext, baseline.level),
+              bindItemRollDataToDamageDice(dd, env, stage3._rollData, clonedContext, baseline.level),
             );
             break;
+          }
           case "CriticalSpec":
             critSpecRules.push(
               bindItemRollDataToCriticalSpec(rule as CriticalSpecRule, env, stage3._rollData, clonedContext, baseline.level),

@@ -1,0 +1,1209 @@
+<section class="tab effects pf1n-auth-effects {{tabs.primary.effects.cssClass}}" data-group="primary" data-tab="effects">
+  <div class="pf1n-auth-toolbar">
+    <h3 class="pf1n-auth-section-title">Effects</h3>
+
+    {{#if effectsTab.showAbilityTypePicker}}
+      <label class="pf1n-auth-field">
+        <span>Ability Type</span>
+        <select data-effect-field="item.abilityType" aria-label="Ability Type" {{#unless effectsTab.editable}}disabled{{/unless}}>
+          {{#each effectsTab.abilityTypeOptions}}
+            <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+          {{/each}}
+        </select>
+      </label>
+    {{/if}}
+
+    <button
+      type="button"
+      class="pf1n-btn pf1n-btn-primary pf1n-btn-sm"
+      data-action="toggleEffectPalette"
+      aria-expanded="{{#if effectsTab.paletteOpen}}true{{else}}false{{/if}}"
+      {{#unless effectsTab.editable}}disabled{{/unless}}
+    >
+      + Add Effect
+    </button>
+  </div>
+
+  {{#if effectsTab.isPassiveGated}}
+    <p class="pf1n-auth-sentence">
+      Passive bonuses do not apply while this item is carried or in a spellbook. Add an Activated Power to apply effects when used or cast.
+    </p>
+  {{/if}}
+
+  {{#if effectsTab.paletteOpen}}
+    <div class="pf1n-auth-palette" role="region" aria-label="Add Effect Palette">
+      <div class="pf1n-auth-palette-grid">
+        {{#each effectsTab.paletteCards}}
+          <button
+            type="button"
+            class="pf1n-auth-palette-card {{railClass}}"
+            data-action="addEffectCard"
+            data-card-kind="{{cardKind}}"
+            {{#unless @root.effectsTab.editable}}disabled{{/unless}}
+          >
+            <strong>{{label}}</strong>
+            <span>{{description}}</span>
+          </button>
+        {{/each}}
+      </div>
+    </div>
+  {{/if}}
+
+  <div class="pf1n-auth-list">
+    {{#each effectsTab.rows as |row|}}
+      <article class="pf1n-auth-row {{row.railClass}} {{#if row.isExpanded}}is-expanded{{/if}} {{#if row.ignored}}is-muted{{/if}}" data-effect-index="{{row.index}}">
+        <div class="pf1n-auth-summary">
+          {{#unless row.isFromForge}}
+            <button
+              type="button"
+              class="pf1n-auth-switch"
+              role="switch"
+              aria-checked="{{#if row.enabled}}true{{else}}false{{/if}}"
+              aria-label="Toggle effect active"
+              data-action="toggleEffectMute"
+              data-effect-index="{{row.index}}"
+              {{#unless row.canEdit}}disabled{{/unless}}
+            ></button>
+          {{/unless}}
+
+          {{#if row.isFromForge}}
+            <span class="pf1n-auth-sentence">{{row.sentence}}</span>
+          {{else}}
+            <button
+              type="button"
+              class="pf1n-auth-link-btn pf1n-auth-sentence"
+              data-action="toggleEffectRow"
+              data-effect-index="{{row.index}}"
+              aria-expanded="{{#if row.isExpanded}}true{{else}}false{{/if}}"
+            >
+              {{row.sentence}}
+            </button>
+          {{/if}}
+
+          <div class="pf1n-auth-row-actions">
+            {{#if row.isFromForge}}
+              <span class="pf1n-auth-badge">From Forge</span>
+              {{#if row.canOpenForge}}
+                <button
+                  type="button"
+                  class="pf1n-btn pf1n-btn-sm"
+                  data-action="editInForge"
+                >
+                  Edit in Forge
+                </button>
+              {{/if}}
+            {{/if}}
+
+            {{#if row.badgeText}}
+              <span class="pf1n-auth-badge pf1n-auth-badge-live">{{row.badgeText}}</span>
+            {{/if}}
+
+            {{#if row.hasWarnings}}
+              <span class="pf1n-auth-badge pf1n-auth-badge-warn" data-tooltip="{{row.warnings.[0]}}">Needs Attention</span>
+            {{/if}}
+
+            {{#unless row.isFromForge}}
+              <button
+                type="button"
+                class="pf1n-btn pf1n-btn-sm"
+                data-action="toggleEffectRow"
+                data-effect-index="{{row.index}}"
+                aria-label="{{#if row.isExpanded}}Collapse effect{{else}}Edit effect{{/if}}"
+              >
+                {{#if row.isExpanded}}Close{{else}}Edit{{/if}}
+              </button>
+              <button
+                type="button"
+                class="pf1n-btn pf1n-btn-sm"
+                data-action="duplicateEffect"
+                data-effect-index="{{row.index}}"
+                aria-label="Duplicate effect"
+                {{#unless row.canEdit}}disabled{{/unless}}
+              >
+                Duplicate
+              </button>
+              <button
+                type="button"
+                class="pf1n-btn pf1n-btn-sm"
+                data-action="deleteEffect"
+                data-effect-index="{{row.index}}"
+                aria-label="Delete effect"
+                {{#unless row.canEdit}}disabled{{/unless}}
+              >
+                Delete
+              </button>
+            {{/unless}}
+          </div>
+        </div>
+
+        {{#if row.isExpanded}}
+          <div class="pf1n-auth-editor">
+            {{#if row.hasErrors}}
+              <div class="pf1n-auth-error" role="alert">
+                {{#each row.errors}}
+                  <p>{{this}}</p>
+                {{/each}}
+              </div>
+            {{/if}}
+
+            {{!-- Card 1: Bonus or Penalty --}}
+            {{#if row.isBonus}}
+              <div class="pf1n-auth-grid-2">
+                <label class="pf1n-auth-field">
+                  <span>Applies To</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="selector" {{#unless row.canEdit}}disabled{{/unless}}>
+                    {{#each row.targetGroups}}
+                      <optgroup label="{{label}}">
+                        {{#each entries}}
+                          <option value="{{selector}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                        {{/each}}
+                      </optgroup>
+                    {{/each}}
+                  </select>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>Bonus Type</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="bonusType" {{#unless row.canEdit}}disabled{{/unless}}>
+                    {{#each row.bonusTypeOptions}}
+                      <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+              </div>
+            {{/if}}
+
+            {{!-- Card 2: Extra Damage Dice --}}
+            {{#if row.isDamageDice}}
+              <div class="pf1n-auth-grid-3">
+                <label class="pf1n-auth-field">
+                  <span>Attack Scope</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="selector" {{#unless row.canEdit}}disabled{{/unless}}>
+                    {{#each row.damageSelectorOptions}}
+                      <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>Die Size</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="dieSize" {{#unless row.canEdit}}disabled{{/unless}}>
+                    {{#each row.dieSizeOptions}}
+                      <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>Damage Type</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="damageType" {{#unless row.canEdit}}disabled{{/unless}}>
+                    {{#each row.damageTypeOptions}}
+                      <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+              </div>
+
+              <div class="pf1n-auth-grid-2">
+                <label class="pf1n-auth-field">
+                  <span>Category</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="category" {{#unless row.canEdit}}disabled{{/unless}}>
+                    {{#each row.damageCategoryOptions}}
+                      <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>Multiply on Critical Hit</span>
+                  <input type="checkbox" data-effect-index="{{row.index}}" data-effect-field="multiplyOnCrit" {{#if row.multiplyOnCrit}}checked{{/if}} {{#unless row.canEdit}}disabled{{/unless}}>
+                </label>
+              </div>
+            {{/if}}
+
+            {{!-- Card 3: Resistance, DR, or Immunity --}}
+            {{#if row.isResistanceDr}}
+              <div class="pf1n-auth-segmented" role="group" aria-label="Defense Kind">
+                {{#each row.resistanceKindOptions}}
+                  <button
+                    type="button"
+                    class="pf1n-auth-seg-btn {{#if active}}is-active{{/if}}"
+                    data-action="setResistanceKind"
+                    data-effect-index="{{row.index}}"
+                    data-resistance-kind="{{value}}"
+                    aria-pressed="{{#if active}}true{{else}}false{{/if}}"
+                    {{#unless row.canEdit}}disabled{{/unless}}
+                  >
+                    {{label}}
+                  </button>
+                {{/each}}
+              </div>
+
+              {{#if row.resistanceIsDr}}
+                <div class="pf1n-auth-grid-2">
+                  <label class="pf1n-auth-field">
+                    <span>Bypass Logic</span>
+                    <select data-effect-index="{{row.index}}" data-effect-field="bypassLogic" {{#unless row.canEdit}}disabled{{/unless}}>
+                      <option value="none" {{#if row.bypassLogicNone}}selected{{/if}}>None (DR/—)</option>
+                      <option value="or" {{#if row.bypassLogicOr}}selected{{/if}}>Bypassed by ANY selected (OR)</option>
+                      <option value="and" {{#if row.bypassLogicAnd}}selected{{/if}}>Bypassed by ALL selected (AND)</option>
+                    </select>
+                  </label>
+                </div>
+
+                {{#unless row.bypassLogicNone}}
+                  <div class="pf1n-auth-chips" role="group" aria-label="DR Bypass Traits">
+                    {{#each row.drBypassChips}}
+                      <button
+                        type="button"
+                        class="pf1n-auth-chip"
+                        data-action="toggleEffectChip"
+                        data-effect-index="{{row.index}}"
+                        data-chip-group="bypassTraits"
+                        data-chip-value="{{value}}"
+                        aria-pressed="{{#if pressed}}true{{else}}false{{/if}}"
+                        {{#unless row.canEdit}}disabled{{/unless}}
+                      >
+                        {{label}}
+                      </button>
+                    {{/each}}
+                  </div>
+                {{/unless}}
+              {{/if}}
+
+              {{#if row.resistanceNeedsEnergy}}
+                <div class="pf1n-auth-chips" role="group" aria-label="Energy Types">
+                  {{#each row.energyChips}}
+                    <button
+                      type="button"
+                      class="pf1n-auth-chip"
+                      data-action="toggleEffectChip"
+                      data-effect-index="{{row.index}}"
+                      data-chip-group="energyTypes"
+                      data-chip-value="{{value}}"
+                      aria-pressed="{{#if pressed}}true{{else}}false{{/if}}"
+                      {{#unless row.canEdit}}disabled{{/unless}}
+                    >
+                      {{label}}
+                    </button>
+                  {{/each}}
+                </div>
+              {{/if}}
+
+              {{#if row.resistanceIsImmunity}}
+                <div class="pf1n-auth-chips" role="group" aria-label="Condition or Trait Immunities">
+                  {{#each row.conditionImmunityChips}}
+                    <button
+                      type="button"
+                      class="pf1n-auth-chip"
+                      data-action="toggleEffectChip"
+                      data-effect-index="{{row.index}}"
+                      data-chip-group="conditionOrTraitImmunities"
+                      data-chip-value="{{value}}"
+                      aria-pressed="{{#if pressed}}true{{else}}false{{/if}}"
+                      {{#unless row.canEdit}}disabled{{/unless}}
+                    >
+                      {{label}}
+                    </button>
+                  {{/each}}
+                </div>
+              {{/if}}
+            {{/if}}
+
+            {{!-- Card 4: Swap Ability Score --}}
+            {{#if row.isStatReplacement}}
+              <div class="pf1n-auth-grid-3">
+                <label class="pf1n-auth-field">
+                  <span>Stat to Replace</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="target" {{#unless row.canEdit}}disabled{{/unless}}>
+                    {{#each row.statTargetOptions}}
+                      <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>Use Ability</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="withAbility" {{#unless row.canEdit}}disabled{{/unless}}>
+                    {{#each row.withAbilityOptions}}
+                      <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>Instead Of</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="replacesAbility" {{#unless row.canEdit}}disabled{{/unless}}>
+                    {{#each row.replacesAbilityOptions}}
+                      <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+              </div>
+
+              <div class="pf1n-auth-grid-3">
+                <label class="pf1n-auth-field">
+                  <span>Mode</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="mode" {{#unless row.canEdit}}disabled{{/unless}}>
+                    <option value="replace" {{#if row.statReplaceAlways}}selected{{/if}}>Always replace</option>
+                    <option value="replace-if-higher" {{#if row.statReplaceIfHigher}}selected{{/if}}>Only if higher</option>
+                  </select>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>Respects Armor Max Dex</span>
+                  <input type="checkbox" data-effect-index="{{row.index}}" data-effect-field="respectsArmorMaxDex" {{#if row.respectsArmorMaxDex}}checked{{/if}} {{#unless row.canEdit}}disabled{{/unless}}>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>Lost When Flat-Footed</span>
+                  <input type="checkbox" data-effect-index="{{row.index}}" data-effect-field="denyWhenFlatFooted" {{#if row.denyWhenFlatFooted}}checked{{/if}} {{#unless row.canEdit}}disabled{{/unless}}>
+                </label>
+              </div>
+            {{/if}}
+
+            {{!-- Card 5: Toggleable Mode / Stance --}}
+            {{#if row.isToggleMode}}
+              <div class="pf1n-auth-grid-3">
+                <label class="pf1n-auth-field">
+                  <span>Mode Name</span>
+                  <input type="text" value="{{row.label}}" data-effect-index="{{row.index}}" data-effect-field="label" {{#unless row.canEdit}}disabled{{/unless}}>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>Placement</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="placement" {{#unless row.canEdit}}disabled{{/unless}}>
+                    {{#each row.placementOptions}}
+                      <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>Action Cost</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="actionCost" {{#unless row.canEdit}}disabled{{/unless}}>
+                    {{#each row.toggleActionCostOptions}}
+                      <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+              </div>
+
+              <div class="pf1n-auth-grid-3">
+                <label class="pf1n-auth-field">
+                  <span>Resource Pool</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="resourcePool" {{#unless row.canEdit}}disabled{{/unless}}>
+                    {{#each row.resourcePoolOptions}}
+                      <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>Exclusive Group</span>
+                  <input type="text" value="{{row.exclusiveGroup}}" placeholder="Optional stance group" data-effect-index="{{row.index}}" data-effect-field="exclusiveGroup" {{#unless row.canEdit}}disabled{{/unless}}>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>Blocks Spellcasting</span>
+                  <input type="checkbox" data-effect-index="{{row.index}}" data-effect-field="blocksSpellcasting" {{#if row.blocksSpellcasting}}checked{{/if}} {{#unless row.canEdit}}disabled{{/unless}}>
+                </label>
+              </div>
+            {{/if}}
+
+            {{!-- Card 6: Activated Power / Spell --}}
+            {{#if row.isActivatedPower}}
+              <div class="pf1n-auth-grid-3">
+                <label class="pf1n-auth-field">
+                  <span>Power Name</span>
+                  <input type="text" value="{{row.label}}" data-effect-index="{{row.index}}" data-effect-field="label" {{#unless row.canEdit}}disabled{{/unless}}>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>Action Cost</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="activation.actionCost" {{#unless row.canEdit}}disabled{{/unless}}>
+                    {{#each row.activationActionOptions}}
+                      <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>Target Scope</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="targetScope" {{#unless row.canEdit}}disabled{{/unless}}>
+                    {{#each row.targetScopeOptions}}
+                      <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+              </div>
+
+              <div class="pf1n-auth-grid-3">
+                <label class="pf1n-auth-field">
+                  <span>Uses</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="activation.usesMode" {{#unless row.canEdit}}disabled{{/unless}}>
+                    <option value="per-day" {{#if row.usesModePerDay}}selected{{/if}}>Uses per Day</option>
+                    <option value="charges" {{#if row.usesModeCharges}}selected{{/if}}>Charges</option>
+                    <option value="at-will" {{#if row.usesModeAtWill}}selected{{/if}}>At-Will</option>
+                  </select>
+                </label>
+
+                {{#unless row.usesModeAtWill}}
+                  <label class="pf1n-auth-field">
+                    <span>Max Uses</span>
+                    <input type="number" value="{{row.usesMax}}" min="1" step="1" data-effect-index="{{row.index}}" data-effect-field="activation.usesMax" {{#unless row.canEdit}}disabled{{/unless}}>
+                  </label>
+                {{/unless}}
+
+                <label class="pf1n-auth-field">
+                  <span>Duration</span>
+                  <input type="text" value="{{row.durationFormula}}" data-effect-index="{{row.index}}" data-effect-field="duration.formula" {{#unless row.canEdit}}disabled{{/unless}}>
+                </label>
+              </div>
+
+              <div class="pf1n-auth-grid-2">
+                <label class="pf1n-auth-field">
+                  <span>Duration Units</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="duration.units" {{#unless row.canEdit}}disabled{{/unless}}>
+                    {{#each row.durationUnitOptions}}
+                      <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>Effect Source</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="linkMode" {{#unless row.canEdit}}disabled{{/unless}}>
+                    <option value="inline" {{#if row.isLinkInline}}selected{{/if}}>Inline Effect</option>
+                    <option value="compendium" {{#if row.isLinkCompendium}}selected{{/if}}>Linked Spell / Buff</option>
+                  </select>
+                </label>
+              </div>
+
+              {{#if row.isLinkCompendium}}
+                <label class="pf1n-auth-field">
+                  <span>Compendium or Item UUID</span>
+                  <input type="text" value="{{row.effectUuid}}" placeholder="Compendium.pf1-next.spells.Item..." data-effect-index="{{row.index}}" data-effect-field="effectUuid" {{#unless row.canEdit}}disabled{{/unless}}>
+                </label>
+              {{/if}}
+            {{/if}}
+
+            {{!-- Card 7: Critical Hit Upgrade --}}
+            {{#if row.isCriticalSpec}}
+              <div class="pf1n-auth-grid-3">
+                <label class="pf1n-auth-field">
+                  <span>Threat Range</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="threatExpansionMode" {{#unless row.canEdit}}disabled{{/unless}}>
+                    <option value="none" {{#if row.critThreatNone}}selected{{/if}}>Unchanged</option>
+                    <option value="double" {{#if row.critThreatDouble}}selected{{/if}}>Double (Keen / Improved Critical)</option>
+                    <option value="flat" {{#if row.critThreatFlat}}selected{{/if}}>Expand by +N</option>
+                  </select>
+                </label>
+
+                {{#if row.critThreatFlat}}
+                  <label class="pf1n-auth-field">
+                    <span>Threat Expansion (+N)</span>
+                    <input type="number" value="{{row.flatThreatExpand}}" min="1" step="1" data-effect-index="{{row.index}}" data-effect-field="flatThreatExpand" {{#unless row.canEdit}}disabled{{/unless}}>
+                  </label>
+                {{/if}}
+
+                <label class="pf1n-auth-field">
+                  <span>Multiplier Delta</span>
+                  <input type="number" value="{{row.multiplierDelta}}" step="1" placeholder="0" data-effect-index="{{row.index}}" data-effect-field="multiplierDelta" {{#unless row.canEdit}}disabled{{/unless}}>
+                </label>
+              </div>
+
+              <div class="pf1n-auth-grid-2">
+                <label class="pf1n-auth-field">
+                  <span>On-Crit Condition</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="onCritCondition" {{#unless row.canEdit}}disabled{{/unless}}>
+                    {{#each row.onCritConditionOptions}}
+                      <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+
+                {{#if row.hasOnCritCondition}}
+                  <label class="pf1n-auth-field">
+                    <span>Condition Duration</span>
+                    <input type="text" value="{{row.onCritDuration}}" data-effect-index="{{row.index}}" data-effect-field="onCritDuration" {{#unless row.canEdit}}disabled{{/unless}}>
+                  </label>
+                {{/if}}
+              </div>
+            {{/if}}
+
+            {{!-- Card 8: Aura --}}
+            {{#if row.isAura}}
+              <div class="pf1n-auth-grid-3">
+                <label class="pf1n-auth-field">
+                  <span>Aura Name</span>
+                  <input type="text" value="{{row.label}}" data-effect-index="{{row.index}}" data-effect-field="label" {{#unless row.canEdit}}disabled{{/unless}}>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>Shape</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="shape" {{#unless row.canEdit}}disabled{{/unless}}>
+                    <option value="emanation" {{#if row.auraShapeEmanation}}selected{{/if}}>Emanation</option>
+                    <option value="cone" {{#if row.auraShapeCone}}selected{{/if}}>Cone</option>
+                  </select>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>Affects</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="affects" {{#unless row.canEdit}}disabled{{/unless}}>
+                    {{#each row.auraAffectsOptions}}
+                      <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+              </div>
+
+              <div class="pf1n-auth-grid-3">
+                <label class="pf1n-auth-field">
+                  <span>Power Type</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="powerType" {{#unless row.canEdit}}disabled{{/unless}}>
+                    {{#each row.auraPowerTypeOptions}}
+                      <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>Requires Line of Effect</span>
+                  <input type="checkbox" data-effect-index="{{row.index}}" data-effect-field="requiresLineOfEffect" {{#if row.requiresLineOfEffect}}checked{{/if}} {{#unless row.canEdit}}disabled{{/unless}}>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>Suppresses Magic</span>
+                  <input type="checkbox" data-effect-index="{{row.index}}" data-effect-field="suppressesMagic" {{#if row.suppressesMagic}}checked{{/if}} {{#unless row.canEdit}}disabled{{/unless}}>
+                </label>
+              </div>
+            {{/if}}
+
+            {{!-- Card 9: On-Hit / Reactive Trigger --}}
+            {{#if row.isActionTrigger}}
+              <div class="pf1n-auth-grid-3">
+                <label class="pf1n-auth-field">
+                  <span>Trigger Event</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="event" {{#unless row.canEdit}}disabled{{/unless}}>
+                    {{#each row.triggerEventOptions}}
+                      <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>Reactive Action</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="actionCost" {{#unless row.canEdit}}disabled{{/unless}}>
+                    {{#each row.triggerActionOptions}}
+                      <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>Outcome</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="outcome.kind" {{#unless row.canEdit}}disabled{{/unless}}>
+                    {{#each row.triggerOutcomeOptions}}
+                      <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+              </div>
+
+              {{#if row.triggerOutcomeIsCondition}}
+                <div class="pf1n-auth-grid-2">
+                  <label class="pf1n-auth-field">
+                    <span>Condition</span>
+                    <select data-effect-index="{{row.index}}" data-effect-field="outcome.conditionId" {{#unless row.canEdit}}disabled{{/unless}}>
+                      {{#each row.triggerConditionOptions}}
+                        <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                      {{/each}}
+                    </select>
+                  </label>
+                  <label class="pf1n-auth-field">
+                    <span>Duration</span>
+                    <input type="text" value="{{row.triggerDuration}}" data-effect-index="{{row.index}}" data-effect-field="outcome.duration" {{#unless row.canEdit}}disabled{{/unless}}>
+                  </label>
+                </div>
+              {{/if}}
+
+              {{#if row.triggerOutcomeIsManeuver}}
+                <label class="pf1n-auth-field">
+                  <span>Combat Maneuver</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="outcome.maneuver" {{#unless row.canEdit}}disabled{{/unless}}>
+                    {{#each row.triggerManeuverOptions}}
+                      <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+              {{/if}}
+
+              {{#if row.triggerOutcomeIsDamage}}
+                <div class="pf1n-auth-grid-2">
+                  <label class="pf1n-auth-field">
+                    <span>Damage Formula</span>
+                    <input type="text" value="{{row.triggerDamageFormula}}" data-effect-index="{{row.index}}" data-effect-field="outcome.formula" {{#unless row.canEdit}}disabled{{/unless}}>
+                  </label>
+                  <label class="pf1n-auth-field">
+                    <span>Damage Type</span>
+                    <select data-effect-index="{{row.index}}" data-effect-field="outcome.damageType" {{#unless row.canEdit}}disabled{{/unless}}>
+                      {{#each row.triggerDamageTypeOptions}}
+                        <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                      {{/each}}
+                    </select>
+                  </label>
+                </div>
+              {{/if}}
+
+              {{#if row.triggerOutcomeIsSaveDamage}}
+                <label class="pf1n-auth-field">
+                  <span>Damage Multiplier on Passed Save</span>
+                  <input type="number" value="{{row.triggerSaveMultiplier}}" min="0" max="1" step="0.5" data-effect-index="{{row.index}}" data-effect-field="outcome.onPassMultiplier" {{#unless row.canEdit}}disabled{{/unless}}>
+                </label>
+              {{/if}}
+
+              {{#if row.triggerOutcomeIsReaction}}
+                <div class="pf1n-auth-grid-2">
+                  <label class="pf1n-auth-field">
+                    <span>Reaction Prompt</span>
+                    <input type="text" value="{{row.triggerPromptLabel}}" data-effect-index="{{row.index}}" data-effect-field="outcome.promptLabel" {{#unless row.canEdit}}disabled{{/unless}}>
+                  </label>
+                  <label class="pf1n-auth-field">
+                    <span>On Success</span>
+                    <input type="text" value="{{row.triggerOnSuccess}}" data-effect-index="{{row.index}}" data-effect-field="outcome.onSuccess" {{#unless row.canEdit}}disabled{{/unless}}>
+                  </label>
+                </div>
+              {{/if}}
+            {{/if}}
+
+            {{!-- Card 10: Grant Feat, Spell, or Item --}}
+            {{#if row.isGrantItem}}
+              <div class="pf1n-auth-grid-2">
+                <label class="pf1n-auth-field">
+                  <span>Display Name</span>
+                  <input type="text" value="{{row.label}}" data-effect-index="{{row.index}}" data-effect-field="label" {{#unless row.canEdit}}disabled{{/unless}}>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>Target UUID</span>
+                  <input type="text" value="{{row.grantUuid}}" data-effect-index="{{row.index}}" data-effect-field="uuid" {{#unless row.canEdit}}disabled{{/unless}}>
+                </label>
+              </div>
+
+              <div class="pf1n-auth-grid-3">
+                <label class="pf1n-auth-field">
+                  <span>Min Level</span>
+                  <input type="number" value="{{row.grantMinLevel}}" min="1" step="1" placeholder="Any" data-effect-index="{{row.index}}" data-effect-field="minLevel" {{#unless row.canEdit}}disabled{{/unless}}>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>Max Level</span>
+                  <input type="number" value="{{row.grantMaxLevel}}" min="1" step="1" placeholder="Any" data-effect-index="{{row.index}}" data-effect-field="maxLevel" {{#unless row.canEdit}}disabled{{/unless}}>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>Bonus Feat</span>
+                  <input type="checkbox" data-effect-index="{{row.index}}" data-effect-field="trackAsBonusFeat" {{#if row.trackAsBonusFeat}}checked{{/if}} {{#unless row.canEdit}}disabled{{/unless}}>
+                </label>
+              </div>
+
+              <div class="pf1n-auth-grid-2">
+                <label class="pf1n-auth-field">
+                  <span>When Granted Item Deleted</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="onDeleteActions.grantee" {{#unless row.canEdit}}disabled{{/unless}}>
+                    <option value="detach" {{#if row.granteeDetach}}selected{{/if}}>Detach</option>
+                    <option value="cascade" {{#if row.granteeCascade}}selected{{/if}}>Delete Source Too</option>
+                    <option value="restrict" {{#if row.granteeRestrict}}selected{{/if}}>Prevent Deletion</option>
+                  </select>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>When This Item Deleted</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="onDeleteActions.granter" {{#unless row.canEdit}}disabled{{/unless}}>
+                    <option value="cascade" {{#if row.granterCascade}}selected{{/if}}>Delete Granted Item</option>
+                    <option value="detach" {{#if row.granterDetach}}selected{{/if}}>Keep Granted Item</option>
+                  </select>
+                </label>
+              </div>
+            {{/if}}
+
+            {{!-- Player Choice Prompt (ChoiceSet) --}}
+            {{#if row.isChoicePrompt}}
+              <div class="pf1n-auth-grid-3">
+                <label class="pf1n-auth-field">
+                  <span>Choice Prompt</span>
+                  <input type="text" value="{{row.choicePrompt}}" data-effect-index="{{row.index}}" data-effect-field="prompt" {{#unless row.canEdit}}disabled{{/unless}}>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>Choice Key</span>
+                  <input type="text" value="{{row.choiceFlag}}" data-effect-index="{{row.index}}" data-effect-field="flag" {{#unless row.canEdit}}disabled{{/unless}}>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>Choice List</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="choiceQuery" {{#unless row.canEdit}}disabled{{/unless}}>
+                    {{#each row.choiceQueryOptions}}
+                      <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+              </div>
+
+              <div class="pf1n-auth-grid-3">
+                <label class="pf1n-auth-field">
+                  <span>Adjust Item Name</span>
+                  <input type="checkbox" data-effect-index="{{row.index}}" data-effect-field="adjustName" {{#if row.choiceAdjustName}}checked{{/if}} {{#unless row.canEdit}}disabled{{/unless}}>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>Roll Option Prefix</span>
+                  <input type="text" value="{{row.choiceRollOptionPrefix}}" placeholder="Optional" data-effect-index="{{row.index}}" data-effect-field="rollOptionPrefix" {{#unless row.canEdit}}disabled{{/unless}}>
+                </label>
+
+                <label class="pf1n-auth-field">
+                  <span>EitR Weapon Group Upgrade</span>
+                  <input type="checkbox" data-effect-index="{{row.index}}" data-effect-field="eitrGroupUpgrade" {{#if row.choiceEitrGroupUpgrade}}checked{{/if}} {{#unless row.canEdit}}disabled{{/unless}}>
+                </label>
+              </div>
+            {{/if}}
+
+            {{!-- Raw Rule Fallback --}}
+            {{#if row.isRawRule}}
+              <label class="pf1n-auth-field">
+                <span>Custom Rule Definition (JSON)</span>
+                <textarea class="pf1n-auth-code" rows="8" data-effect-index="{{row.index}}" data-effect-field="rawJson" {{#unless row.canEdit}}disabled{{/unless}}>{{row.rawJsonText}}</textarea>
+              </label>
+            {{/if}}
+
+            {{!-- Structured Value Picker (Bonus, Damage Dice, Resistance Amount, Aura Radius) --}}
+            {{#if (or row.isBonus row.isDamageDice row.resistanceHasAmount row.isAura)}}
+              <div class="pf1n-auth-value-well">
+                <div class="pf1n-auth-value-head">
+                  <div class="pf1n-auth-segmented" role="group" aria-label="Amount Mode">
+                    <button
+                      type="button"
+                      class="pf1n-auth-seg-btn {{#if row.valueView.isFixed}}is-active{{/if}}"
+                      data-action="setEffectValueMode"
+                      data-effect-index="{{row.index}}"
+                      data-value-mode="fixed"
+                      aria-pressed="{{#if row.valueView.isFixed}}true{{else}}false{{/if}}"
+                      {{#unless row.canEdit}}disabled{{/unless}}
+                    >
+                      Fixed Number
+                    </button>
+                    <button
+                      type="button"
+                      class="pf1n-auth-seg-btn {{#if row.valueView.isAbility}}is-active{{/if}}"
+                      data-action="setEffectValueMode"
+                      data-effect-index="{{row.index}}"
+                      data-value-mode="ability"
+                      aria-pressed="{{#if row.valueView.isAbility}}true{{else}}false{{/if}}"
+                      {{#unless row.canEdit}}disabled{{/unless}}
+                    >
+                      Ability Mod
+                    </button>
+                    <button
+                      type="button"
+                      class="pf1n-auth-seg-btn {{#if row.valueView.isLevel}}is-active{{/if}}"
+                      data-action="setEffectValueMode"
+                      data-effect-index="{{row.index}}"
+                      data-value-mode="level"
+                      aria-pressed="{{#if row.valueView.isLevel}}true{{else}}false{{/if}}"
+                      {{#unless row.canEdit}}disabled{{/unless}}
+                    >
+                      Scales with Level
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    class="pf1n-auth-link-btn"
+                    data-action="setEffectValueMode"
+                    data-effect-index="{{row.index}}"
+                    data-value-mode="custom-formula"
+                    {{#unless row.canEdit}}disabled{{/unless}}
+                  >
+                    Use custom formula
+                  </button>
+                </div>
+
+                {{#if row.valueView.isFixed}}
+                  <label class="pf1n-auth-field">
+                    <span>{{#if row.isAura}}Radius (ft){{else if row.isDamageDice}}Number of Dice{{else}}Amount{{/if}}</span>
+                    <input type="number" value="{{row.valueView.fixedValue}}" step="1" data-effect-index="{{row.index}}" data-effect-field="value.fixed" {{#unless row.canEdit}}disabled{{/unless}}>
+                  </label>
+                {{/if}}
+
+                {{#if row.valueView.isAbility}}
+                  <div class="pf1n-auth-grid-3">
+                    <label class="pf1n-auth-field">
+                      <span>Ability</span>
+                      <select data-effect-index="{{row.index}}" data-effect-field="value.ability" {{#unless row.canEdit}}disabled{{/unless}}>
+                        {{#each row.valueView.abilityOptions}}
+                          <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                        {{/each}}
+                      </select>
+                    </label>
+                    <label class="pf1n-auth-field">
+                      <span>Multiplier</span>
+                      <select data-effect-index="{{row.index}}" data-effect-field="value.multiplier" {{#unless row.canEdit}}disabled{{/unless}}>
+                        {{#each row.valueView.multiplierOptions}}
+                          <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                        {{/each}}
+                      </select>
+                    </label>
+                    <label class="pf1n-auth-field">
+                      <span>Min / Max Cap</span>
+                      <input type="number" value="{{row.valueView.maxCap}}" placeholder="No cap" data-effect-index="{{row.index}}" data-effect-field="value.maxCap" {{#unless row.canEdit}}disabled{{/unless}}>
+                    </label>
+                  </div>
+                {{/if}}
+
+                {{#if row.valueView.isLevel}}
+                  <div class="pf1n-auth-grid-2">
+                    <label class="pf1n-auth-field">
+                      <span>Level Source</span>
+                      <select data-effect-index="{{row.index}}" data-effect-field="value.levelSource" {{#unless row.canEdit}}disabled{{/unless}}>
+                        {{#each row.valueView.levelSourceOptions}}
+                          <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                        {{/each}}
+                      </select>
+                    </label>
+
+                    {{#if row.valueView.isNamedClass}}
+                      <label class="pf1n-auth-field">
+                        <span>Class Tag</span>
+                        <input type="text" value="{{row.valueView.classTag}}" placeholder="e.g. paladin" data-effect-index="{{row.index}}" data-effect-field="value.classTag" {{#unless row.canEdit}}disabled{{/unless}}>
+                      </label>
+                    {{/if}}
+                  </div>
+
+                  <div class="pf1n-auth-segmented" role="group" aria-label="Level Scaling Pattern">
+                    <button type="button" class="pf1n-auth-seg-btn {{#if row.valueView.isLevelLinear}}is-active{{/if}}" data-action="setEffectLevelSubMode" data-effect-index="{{row.index}}" data-level-sub-mode="linear" {{#unless row.canEdit}}disabled{{/unless}}>Direct</button>
+                    <button type="button" class="pf1n-auth-seg-btn {{#if row.valueView.isLevelEveryN}}is-active{{/if}}" data-action="setEffectLevelSubMode" data-effect-index="{{row.index}}" data-level-sub-mode="every-n" {{#unless row.canEdit}}disabled{{/unless}}>Every N Levels</button>
+                    <button type="button" class="pf1n-auth-seg-btn {{#if row.valueView.isLevelTable}}is-active{{/if}}" data-action="setEffectLevelSubMode" data-effect-index="{{row.index}}" data-level-sub-mode="table" {{#unless row.canEdit}}disabled{{/unless}}>Level Table</button>
+                  </div>
+
+                  {{#if row.valueView.isLevelLinear}}
+                    <div class="pf1n-auth-grid-2">
+                      <label class="pf1n-auth-field">
+                        <span>Rate</span>
+                        <select data-effect-index="{{row.index}}" data-effect-field="value.levelMultiplier" {{#unless row.canEdit}}disabled{{/unless}}>
+                          {{#each row.valueView.levelLinearMultOptions}}
+                            <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                          {{/each}}
+                        </select>
+                      </label>
+                      <label class="pf1n-auth-field">
+                        <span>Flat Offset</span>
+                        <input type="number" value="{{row.valueView.levelOffset}}" step="1" data-effect-index="{{row.index}}" data-effect-field="value.levelOffset" {{#unless row.canEdit}}disabled{{/unless}}>
+                      </label>
+                    </div>
+                  {{/if}}
+
+                  {{#if row.valueView.isLevelEveryN}}
+                    <div class="pf1n-auth-grid-3">
+                      <label class="pf1n-auth-field">
+                        <span>Starting Value</span>
+                        <input type="number" value="{{row.valueView.baseValue}}" step="1" data-effect-index="{{row.index}}" data-effect-field="value.baseValue" {{#unless row.canEdit}}disabled{{/unless}}>
+                      </label>
+                      <label class="pf1n-auth-field">
+                        <span>Increase By</span>
+                        <input type="number" value="{{row.valueView.stepValue}}" step="1" data-effect-index="{{row.index}}" data-effect-field="value.stepValue" {{#unless row.canEdit}}disabled{{/unless}}>
+                      </label>
+                      <label class="pf1n-auth-field">
+                        <span>Every N Levels</span>
+                        <input type="number" value="{{row.valueView.everyN}}" min="1" step="1" data-effect-index="{{row.index}}" data-effect-field="value.everyN" {{#unless row.canEdit}}disabled{{/unless}}>
+                      </label>
+                    </div>
+                  {{/if}}
+
+                  {{#if row.valueView.isLevelTable}}
+                    <table class="pf1n-auth-table">
+                      <thead>
+                        <tr>
+                          <th>Start Level</th>
+                          <th>End Level</th>
+                          <th>Amount</th>
+                          <th></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {{#each row.valueView.brackets}}
+                          <tr>
+                            <td><input type="number" value="{{start}}" min="1" step="1" data-effect-index="{{row.index}}" data-bracket-index="{{index}}" data-effect-field="value.bracketStart" aria-label="Start Level" {{#unless row.canEdit}}disabled{{/unless}}></td>
+                            <td><input type="number" value="{{end}}" min="1" step="1" placeholder="Max" data-effect-index="{{row.index}}" data-bracket-index="{{index}}" data-effect-field="value.bracketEnd" aria-label="End Level" {{#unless row.canEdit}}disabled{{/unless}}></td>
+                            <td><input type="number" value="{{value}}" step="1" data-effect-index="{{row.index}}" data-bracket-index="{{index}}" data-effect-field="value.bracketValue" aria-label="Amount" {{#unless row.canEdit}}disabled{{/unless}}></td>
+                            <td>
+                              <button type="button" class="pf1n-btn pf1n-btn-sm" data-action="removeEffectBracketRow" data-effect-index="{{row.index}}" data-bracket-index="{{index}}" aria-label="Remove bracket row" {{#unless row.canEdit}}disabled{{/unless}}>Remove</button>
+                            </td>
+                          </tr>
+                        {{/each}}
+                      </tbody>
+                    </table>
+                    <button type="button" class="pf1n-btn pf1n-btn-sm" data-action="addEffectBracketRow" data-effect-index="{{row.index}}" {{#unless row.canEdit}}disabled{{/unless}}>+ Add Level Row</button>
+                  {{/if}}
+                {{/if}}
+
+                {{#if row.valueView.isCustomFormula}}
+                  <label class="pf1n-auth-field">
+                    <span>Custom Formula</span>
+                    <input type="text" class="pf1n-auth-code" value="{{row.valueView.formula}}" data-effect-index="{{row.index}}" data-effect-field="value.formula" {{#unless row.canEdit}}disabled{{/unless}}>
+                  </label>
+                  <div class="pf1n-auth-chips" role="group" aria-label="Insert Formula Variable">
+                    {{#each @root.effectsTab.formulaChips}}
+                      <button
+                        type="button"
+                        class="pf1n-auth-chip"
+                        data-action="insertFormulaToken"
+                        data-effect-index="{{row.index}}"
+                        data-formula-token="{{token}}"
+                        {{#unless row.canEdit}}disabled{{/unless}}
+                      >
+                        {{label}}
+                      </button>
+                    {{/each}}
+                  </div>
+                {{/if}}
+              </div>
+            {{/if}}
+
+            {{!-- Save DC Helper (Activated Power, On-Crit Condition, Trigger Condition) --}}
+            {{#if (or row.isActivatedPower row.hasOnCritCondition row.triggerOutcomeIsCondition)}}
+              <div class="pf1n-auth-value-well">
+                <label class="pf1n-auth-field">
+                  <span>Saving Throw</span>
+                  <input type="checkbox" data-effect-index="{{row.index}}" data-effect-field="save.enabled" {{#if row.saveView.enabled}}checked{{/if}} {{#unless row.canEdit}}disabled{{/unless}}>
+                </label>
+
+                {{#if row.saveView.enabled}}
+                  <div class="pf1n-auth-grid-3">
+                    <label class="pf1n-auth-field">
+                      <span>Save Type</span>
+                      <select data-effect-index="{{row.index}}" data-effect-field="save.type" {{#unless row.canEdit}}disabled{{/unless}}>
+                        {{#each row.saveView.typeOptions}}
+                          <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                        {{/each}}
+                      </select>
+                    </label>
+                    <label class="pf1n-auth-field">
+                      <span>DC Scaling (10 +)</span>
+                      <select data-effect-index="{{row.index}}" data-effect-field="save.scaling" {{#unless row.canEdit}}disabled{{/unless}}>
+                        {{#each row.saveView.scalingOptions}}
+                          <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                        {{/each}}
+                      </select>
+                    </label>
+                    <label class="pf1n-auth-field">
+                      <span>Ability Mod</span>
+                      <select data-effect-index="{{row.index}}" data-effect-field="save.ability" {{#unless row.canEdit}}disabled{{/unless}}>
+                        {{#each row.saveView.abilityOptions}}
+                          <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                        {{/each}}
+                      </select>
+                    </label>
+                  </div>
+
+                  {{#if row.saveView.isHalfClass}}
+                    <label class="pf1n-auth-field">
+                      <span>Class Tag</span>
+                      <input type="text" value="{{row.saveView.classTag}}" placeholder="e.g. paladin" data-effect-index="{{row.index}}" data-effect-field="save.classTag" {{#unless row.canEdit}}disabled{{/unless}}>
+                    </label>
+                  {{/if}}
+                  {{#if row.saveView.isFixedOrSpell}}
+                    <label class="pf1n-auth-field">
+                      <span>Level / Bonus</span>
+                      <input type="number" value="{{row.saveView.fixedBonus}}" step="1" data-effect-index="{{row.index}}" data-effect-field="save.fixedBonus" {{#unless row.canEdit}}disabled{{/unless}}>
+                    </label>
+                  {{/if}}
+                  {{#if row.saveView.isCustom}}
+                    <label class="pf1n-auth-field">
+                      <span>Custom DC Formula</span>
+                      <input type="text" class="pf1n-auth-code" value="{{row.saveView.customFormula}}" data-effect-index="{{row.index}}" data-effect-field="save.customFormula" {{#unless row.canEdit}}disabled{{/unless}}>
+                    </label>
+                  {{/if}}
+                {{/if}}
+              </div>
+            {{/if}}
+
+            {{!-- Canonical Condition Builder --}}
+            {{#unless row.isRawRule}}
+              <div class="pf1n-auth-value-well">
+                <div class="pf1n-auth-value-head">
+                  <span class="pf1n-auth-sentence">
+                    {{#if row.conditions.hasClauses}}Conditions{{else}}Always active{{/if}}
+                  </span>
+                  <button
+                    type="button"
+                    class="pf1n-btn pf1n-btn-sm"
+                    data-action="addEffectCondition"
+                    data-effect-index="{{row.index}}"
+                    {{#unless row.canEdit}}disabled{{/unless}}
+                  >
+                    + Add Condition
+                  </button>
+                </div>
+
+                {{#if row.conditions.showCombinator}}
+                  <label class="pf1n-auth-field">
+                    <span>Combine Conditions</span>
+                    <select data-effect-index="{{row.index}}" data-effect-field="conditions.combinator" {{#unless row.canEdit}}disabled{{/unless}}>
+                      <option value="and" {{#if row.conditions.isAnd}}selected{{/if}}>Match ALL conditions</option>
+                      <option value="or" {{#if row.conditions.isOr}}selected{{/if}}>Match ANY condition</option>
+                    </select>
+                  </label>
+                {{/if}}
+
+                {{#each row.conditions.clauses as |clause|}}
+                  <div class="pf1n-auth-grid-3">
+                    <label class="pf1n-auth-field">
+                      <span>Condition Type</span>
+                      <select data-effect-index="{{row.index}}" data-clause-index="{{clause.clauseIndex}}" data-effect-field="condition.kind" {{#unless row.canEdit}}disabled{{/unless}}>
+                        <option value="preset" {{#if clause.isPreset}}selected{{/if}}>Standard Condition</option>
+                        <option value="item-toggle" {{#if clause.isItemToggle}}selected{{/if}}>Item Mode / Toggle</option>
+                        <option value="target-marked" {{#if clause.isTargetMarked}}selected{{/if}}>Target is Marked</option>
+                        <option value="target-choice" {{#if clause.isTargetChoice}}selected{{/if}}>Target Matches Choice</option>
+                        <option value="save-against" {{#if clause.isSaveAgainst}}selected{{/if}}>Save Against Descriptor</option>
+                      </select>
+                    </label>
+
+                    {{#if clause.isPreset}}
+                      <label class="pf1n-auth-field">
+                        <span>When</span>
+                        <select data-effect-index="{{row.index}}" data-clause-index="{{clause.clauseIndex}}" data-effect-field="condition.presetId" {{#unless row.canEdit}}disabled{{/unless}}>
+                          {{#each clause.presetGroups}}
+                            <optgroup label="{{label}}">
+                              {{#each presets}}
+                                <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                              {{/each}}
+                            </optgroup>
+                          {{/each}}
+                        </select>
+                      </label>
+                    {{/if}}
+
+                    {{#if clause.isItemToggle}}
+                      <label class="pf1n-auth-field">
+                        <span>Toggle Option</span>
+                        <input type="text" value="{{clause.optionSlug}}" data-effect-index="{{row.index}}" data-clause-index="{{clause.clauseIndex}}" data-effect-field="condition.optionSlug" {{#unless row.canEdit}}disabled{{/unless}}>
+                      </label>
+                      <label class="pf1n-auth-field">
+                        <span>State</span>
+                        <select data-effect-index="{{row.index}}" data-clause-index="{{clause.clauseIndex}}" data-effect-field="condition.state" {{#unless row.canEdit}}disabled{{/unless}}>
+                          <option value="on" {{#if clause.isToggleOn}}selected{{/if}}>Is ON</option>
+                          <option value="off" {{#if clause.isToggleOff}}selected{{/if}}>Is OFF</option>
+                        </select>
+                      </label>
+                    {{/if}}
+
+                    {{#if clause.isTargetMarked}}
+                      <label class="pf1n-auth-field">
+                        <span>Mark Key</span>
+                        <input type="text" value="{{clause.markSlug}}" data-effect-index="{{row.index}}" data-clause-index="{{clause.clauseIndex}}" data-effect-field="condition.markSlug" {{#unless row.canEdit}}disabled{{/unless}}>
+                      </label>
+                    {{/if}}
+
+                    {{#if clause.isTargetChoice}}
+                      <label class="pf1n-auth-field">
+                        <span>Choice Key</span>
+                        <input type="text" value="{{clause.choiceFlag}}" data-effect-index="{{row.index}}" data-clause-index="{{clause.clauseIndex}}" data-effect-field="condition.choiceFlag" {{#unless row.canEdit}}disabled{{/unless}}>
+                      </label>
+                    {{/if}}
+
+                    {{#if clause.isSaveAgainst}}
+                      <label class="pf1n-auth-field">
+                        <span>Descriptor</span>
+                        <input type="text" value="{{clause.descriptor}}" data-effect-index="{{row.index}}" data-clause-index="{{clause.clauseIndex}}" data-effect-field="condition.descriptor" {{#unless row.canEdit}}disabled{{/unless}}>
+                      </label>
+                    {{/if}}
+
+                    <button
+                      type="button"
+                      class="pf1n-btn pf1n-btn-sm"
+                      data-action="removeEffectCondition"
+                      data-effect-index="{{row.index}}"
+                      data-clause-index="{{clause.clauseIndex}}"
+                      aria-label="Remove condition"
+                      {{#unless row.canEdit}}disabled{{/unless}}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                {{/each}}
+
+                <label class="pf1n-auth-field">
+                  <span>Ruleset Scope</span>
+                  <select data-effect-index="{{row.index}}" data-effect-field="conditions.rulesetScope" {{#unless row.canEdit}}disabled{{/unless}}>
+                    <option value="always" {{#if row.conditions.rulesetAlways}}selected{{/if}}>Always</option>
+                    <option value="paizo_1pp" {{#if row.conditions.ruleset1pp}}selected{{/if}}>Paizo 1PP only</option>
+                    <option value="eitr_2021" {{#if row.conditions.rulesetEitr}}selected{{/if}}>EitR 2021 only</option>
+                  </select>
+                </label>
+              </div>
+            {{/unless}}
+
+            <div class="pf1n-auth-row-actions">
+              <button
+                type="button"
+                class="pf1n-btn pf1n-btn-primary pf1n-btn-sm"
+                data-action="saveEffect"
+                data-effect-index="{{row.index}}"
+                {{#unless row.canEdit}}disabled{{/unless}}
+              >
+                Save Effect
+              </button>
+              <button
+                type="button"
+                class="pf1n-btn pf1n-btn-sm"
+                data-action="discardEffectDraft"
+                data-effect-index="{{row.index}}"
+              >
+                Cancel
+              </button>
+            </div>
+
+            {{#unless row.isRawRule}}
+              <details class="pf1n-auth-disclosure">
+                <summary>Advanced Rule Preview</summary>
+                <pre class="pf1n-auth-code">{{row.compiledJsonPreview}}</pre>
+              </details>
+            {{/unless}}
+          </div>
+        {{/if}}
+      </article>
+    {{else}}
+      <p class="pf1n-auth-sentence">No effects yet. Click + Add Effect to add bonuses, resistances, stances, or activated powers.</p>
+    {{/each}}
+  </div>
+
+  {{#if effectsTab.hasLegacyChanges}}
+    <details class="pf1n-auth-disclosure">
+      <summary>Legacy Changes ({{effectsTab.legacyChangesCount}})</summary>
+      <p class="pf1n-auth-sentence">
+        Convert older Change entries into guided Effects with a backup snapshot saved on the item.
+      </p>
+      {{#if effectsTab.legacyNotice}}
+        <p class="pf1n-auth-error">{{effectsTab.legacyNotice}}</p>
+      {{/if}}
+      <ul class="pf1n-auth-list">
+        {{#each effectsTab.legacyChanges}}
+          <li class="pf1n-auth-row">
+            <div class="pf1n-auth-summary">
+              <span class="pf1n-auth-sentence">{{formula}} ({{type}}) to {{target}}</span>
+            </div>
+          </li>
+        {{/each}}
+      </ul>
+      <button
+        type="button"
+        class="pf1n-btn pf1n-btn-primary pf1n-btn-sm"
+        data-action="convertLegacyChanges"
+        {{#unless effectsTab.editable}}disabled{{/unless}}
+      >
+        Convert Legacy Changes to Effects
+      </button>
+    </details>
+  {{/if}}
+</section>

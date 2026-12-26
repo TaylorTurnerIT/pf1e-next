@@ -8,6 +8,7 @@
 import {
   SpecificityTier,
   type RollContext,
+  type RollOptionProhibitions,
   type RollOptionRule,
   type RulesetVariant,
 } from "../../engine/types";
@@ -108,6 +109,27 @@ export function validateRuleElement(source: unknown): RuleValidationResult<RollO
       }
     }
   }
+  if (source.exclusiveGroup !== undefined && !isNonEmptyString(source.exclusiveGroup)) {
+    errors.push("exclusiveGroup must be a non-empty string when provided");
+  }
+  if (source.prohibitions !== undefined) {
+    if (!isPlainObject(source.prohibitions)) {
+      errors.push("prohibitions must be an object when provided");
+    } else {
+      if (
+        source.prohibitions.blocksSpellcasting !== undefined
+        && typeof source.prohibitions.blocksSpellcasting !== "boolean"
+      ) {
+        errors.push("prohibitions.blocksSpellcasting must be a boolean when provided");
+      }
+      if (
+        source.prohibitions.blocksConcentration !== undefined
+        && typeof source.prohibitions.blocksConcentration !== "boolean"
+      ) {
+        errors.push("prohibitions.blocksConcentration must be a boolean when provided");
+      }
+    }
+  }
   if (
     source.actionCost !== undefined
     && (typeof source.actionCost !== "string" || !ACTION_COSTS.has(source.actionCost))
@@ -154,6 +176,19 @@ export function validateRuleElement(source: unknown): RuleValidationResult<RollO
       placement: raw.placement ?? (raw.toggleable ? "combat-dock" : "hidden"),
       actionCost: raw.actionCost ?? "passive",
       resourceCost: raw.resourceCost ?? null,
+      ...(raw.exclusiveGroup !== undefined ? { exclusiveGroup: raw.exclusiveGroup.trim() } : {}),
+      ...(raw.prohibitions !== undefined
+        ? {
+          prohibitions: {
+            ...(raw.prohibitions.blocksSpellcasting !== undefined
+              ? { blocksSpellcasting: raw.prohibitions.blocksSpellcasting }
+              : {}),
+            ...(raw.prohibitions.blocksConcentration !== undefined
+              ? { blocksConcentration: raw.prohibitions.blocksConcentration }
+              : {}),
+          },
+        }
+        : {}),
     },
     SCHEMA_METADATA.specificityTier,
   );
@@ -176,6 +211,8 @@ export interface EvaluatedRollOption {
   readonly toggleable: boolean;
   readonly placement: NonNullable<RollOptionRule["placement"]>;
   readonly suppressedBy: string | null;
+  readonly exclusiveGroup?: string;
+  readonly prohibitions?: Readonly<RollOptionProhibitions>;
   readonly resourceTransaction?: ResourcePoolTransaction | null;
 }
 
@@ -206,6 +243,7 @@ export function evaluateRollOptions(
   });
 
   const enabledMap = new Map<string, RollOptionRule>();
+  const enabledByGroup = new Map<string, string>();
 
   for (let i = 0; i < sorted.length; i += 1) {
     const rule = sorted[i]!;
@@ -261,8 +299,22 @@ export function evaluateRollOptions(
       }
     }
 
+    // Enforce exclusiveGroup mutual exclusion across all options sharing the same group key
+    const groupKey = typeof rule.exclusiveGroup === "string" ? rule.exclusiveGroup.trim() : "";
+    if (enabled && groupKey.length > 0) {
+      const existingWinner = enabledByGroup.get(groupKey);
+      if (existingWinner !== undefined && existingWinner !== rule.option) {
+        suppressedBy = existingWinner;
+        enabled = false;
+        suppressedConflicts.push({ option: rule.option, suppressedBy: existingWinner });
+      }
+    }
+
     if (enabled) {
       enabledMap.set(rule.option, rule);
+      if (groupKey.length > 0) {
+        enabledByGroup.set(groupKey, rule.option);
+      }
       activeOptions.add(rule.option);
       for (const sub of selectedSuboptions) {
         activeOptions.add(`${rule.option}:${sub}`);
@@ -282,6 +334,8 @@ export function evaluateRollOptions(
       toggleable: rule.toggleable ?? false,
       placement: rule.placement ?? (rule.toggleable ? "combat-dock" : "hidden"),
       suppressedBy,
+      ...(groupKey.length > 0 ? { exclusiveGroup: groupKey } : {}),
+      ...(rule.prohibitions ? { prohibitions: Object.freeze({ ...rule.prohibitions }) } : {}),
       ...(resourceTransaction ? { resourceTransaction } : {}),
     });
   }
