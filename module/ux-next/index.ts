@@ -78,4 +78,52 @@ export {
 export * from "./canvas/tactical-overlays";
 export * from "./canvas/gm-tactical-preview-controller";
 export * from "./formatters";
+export * as itemAuthoring from "./item-authoring";
+export * from "./item-authoring/effect-model";
+export * from "./item-authoring/rule-compiler";
+export * from "./item-authoring/magic-item-forge";
+export * from "./item-authoring/starter-presets";
+export {
+  PF1_STANDARD_SKILLS,
+  TARGET_CATALOG_GROUPS,
+  TARGET_CATALOG,
+  STAT_REPLACEMENT_TARGETS,
+  BONUS_TYPE_CATALOG,
+  DR_BYPASS_TRAITS,
+  ENERGY_TYPES,
+  COMMON_CONDITIONS,
+  DAMAGE_DICE_SELECTORS,
+  DAMAGE_DICE_CATEGORIES,
+  COMMON_RESOURCE_POOLS,
+  CHOICE_SET_QUERY_CATALOG,
+  BANE_FOE_CHOICES,
+  CONDITION_PRESETS,
+  CONDITION_PRESET_GROUPS,
+  getAbilityLabel,
+  isAbilitySelector,
+  getTargetCatalogEntry,
+  searchTargetCatalog,
+  getStatReplacementTargetDef,
+  formatStatReplacementTargetLabel,
+  getBonusTypeEntry,
+  formatBypassTraitLabel,
+  formatEnergyTypeLabel,
+  getConditionPreset,
+  findConditionPresetByPredicate,
+  buildTogglePredicate,
+  buildTargetMarkedPredicate,
+  buildTargetChoicePredicate,
+  buildSaveAgainstPredicate,
+  predicateRequiresDeferred,
+  formatTargetLabel as formatAuthoringTargetLabel,
+  formatBonusTypeLabel as formatAuthoringBonusTypeLabel,
+  type TargetGroupId,
+  type TargetCatalogEntry,
+  type TargetCatalogGroup,
+  type StatReplacementTargetDef,
+  type BonusTypeCatalogEntry,
+  type CatalogChoiceOption,
+  type ConditionPresetGroupId,
+  type ConditionPresetDef,
+} from "./item-authoring/target-catalog";
 export * from "./foundry-bindings";

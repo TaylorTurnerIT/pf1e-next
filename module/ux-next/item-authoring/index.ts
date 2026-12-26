@@ -8,4 +8,5 @@
 export * from "./target-catalog";
 export * from "./effect-model";
 export * from "./rule-compiler";
+export * from "./magic-item-forge";
 export * from "./starter-presets";
