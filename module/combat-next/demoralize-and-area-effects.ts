@@ -119,6 +119,7 @@ export type DemoralizeActionMode =
   | "enforcer"
   | "menacing-swordplay"
   | "intimidating-glare"
+  | "frightening-appearance"
   | "area-demoralize";
 
 export interface DemoralizeActionSpec {
@@ -230,6 +231,15 @@ export const DEMORALIZE_ACTION_SPECS: Readonly<Record<DemoralizeActionMode, Demo
     triggerSummary: "Move action while raging to demoralize an adjacent foe (CRB p. 33).",
     matchPattern: /\bintimidating\s+glare\b/i,
   }),
+  "frightening-appearance": Object.freeze({
+    mode: "frightening-appearance",
+    label: "Frightening Appearance (Area Demoralize)",
+    actionCost: "free",
+    area: true,
+    radiusFt: 30,
+    triggerSummary: "Vigilante (UI p. 11): when attacking an unaware foe, foes within 30 ft must save or become frightened/shaken.",
+    matchPattern: /\bfrightening\s+appearance\b/i,
+  }),
   "area-demoralize": Object.freeze({
     mode: "area-demoralize",
     label: "Area Demoralize",
@@ -248,12 +258,13 @@ export interface ActorDemoralizeModifiers {
   readonly hasShatterDefenses: boolean;
   readonly hasDraconicMalice: boolean;
   readonly hasBannerOfDoom: boolean;
+  readonly hasCoweringFear: boolean;
 }
 
 /**
  * Inspects an actor's owned feats, class features, and spells to detect PF1e Demoralize
  * modifiers (Soulless Gaze fear escalation, Thug Frightening +1 rd / 4+ rd frighten,
- * Shatter Defenses, Draconic Malice, Banner of Doom).
+ * Shatter Defenses, Draconic Malice, Banner of Doom, Ravener Cowering Fear).
  */
 export function detectActorDemoralizeModifiers(
   items: Iterable<{ readonly name?: string; readonly type?: string; readonly system?: { readonly disabled?: boolean; readonly active?: boolean } } | null | undefined>,
@@ -266,6 +277,7 @@ export function detectActorDemoralizeModifiers(
   let hasShatterDefenses = false;
   let hasDraconicMalice = false;
   let hasBannerOfDoom = false;
+  let hasCoweringFear = false;
 
   for (const item of items) {
     if (!item || item.system?.disabled) continue;
@@ -290,6 +302,7 @@ export function detectActorDemoralizeModifiers(
       hasDraconicMalice = true;
     }
     if (/\bbanner\s+of\s+doom\b/i.test(name)) hasBannerOfDoom = true;
+    if (/\bcowering\s+fear\b/i.test(name)) hasCoweringFear = true;
   }
 
   const nextFlags = (flags?.["pf1-next"] as Record<string, unknown> | undefined) ?? {};
@@ -305,6 +318,7 @@ export function detectActorDemoralizeModifiers(
     hasShatterDefenses,
     hasDraconicMalice,
     hasBannerOfDoom,
+    hasCoweringFear,
   });
 }
 
@@ -332,6 +346,7 @@ export function getDemoralizeActionsForActorItems(
     "enforcer",
     "menacing-swordplay",
     "intimidating-glare",
+    "frightening-appearance",
   ];
   for (const mode of orderedModes) {
     const spec = DEMORALIZE_ACTION_SPECS[mode];

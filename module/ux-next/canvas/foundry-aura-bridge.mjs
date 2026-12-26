@@ -36,19 +36,26 @@ import {
   createFearAura,
   createFlagbearerAura,
   createFrightfulPresenceAura,
+  createGreatDespairAura,
   createHolyOrUnholyAura,
   createMagicCircleAgainstChaos,
   createMagicCircleAgainstEvil,
   createMagicCircleAgainstGood,
   createMagicCircleAgainstLaw,
+  createMentalStaticAura,
   createPaladinAuraOfCourage,
+  createPaladinAuraOfFaith,
   createPaladinAuraOfJustice,
   createPaladinAuraOfResolve,
+  createPaladinAuraOfRighteousness,
   createPlacedCanvasAura,
   createPlacedZoneAuraFromPreset,
+  createPoisonSporeCloudAura,
   createPrayerAura,
   createProtectiveWardAura,
+  createSacrilegiousAura,
   createSkaldInspiredRage,
+  createStenchAura,
   evaluateSpatialAuras,
 } from "../../combat-next/aura-manager.ts";
 import {
@@ -81,8 +88,12 @@ const CANONICAL_AURA_SLUG_ALIASES = Object.freeze({
   flagbearer: "flagbearer",
   "aura-of-courage": "paladin-aura-of-courage",
   "paladin-aura-of-courage": "paladin-aura-of-courage",
+  "aura-of-faith": "paladin-aura-of-faith",
+  "paladin-aura-of-faith": "paladin-aura-of-faith",
   "aura-of-resolve": "paladin-aura-of-resolve",
   "paladin-aura-of-resolve": "paladin-aura-of-resolve",
+  "aura-of-righteousness": "paladin-aura-of-righteousness",
+  "paladin-aura-of-righteousness": "paladin-aura-of-righteousness",
   "aura-of-justice": "paladin-aura-of-justice",
   "paladin-aura-of-justice": "paladin-aura-of-justice",
   "aura-of-cowardice": "antipaladin-aura-of-cowardice",
@@ -101,6 +112,63 @@ const CANONICAL_AURA_SLUG_ALIASES = Object.freeze({
   "wizard-protective-ward": "protective-ward",
   "protective-ward": "protective-ward",
 });
+
+/**
+ * Canonical runtime aura handlers wired in `collectTokenAuraSources()` and
+ * `createPlacedZoneAuraFromPreset()`, exported for automated catalog completeness audits.
+ */
+export const CANONICAL_RUNTIME_AURA_HANDLERS = Object.freeze([
+  Object.freeze({ slug: "antimagic-field", kind: "token-aura", matchPattern: /\bantimagic\s+field\b/i }),
+  Object.freeze({ slug: "magic-circle-against-evil", kind: "token-aura", matchPattern: /\bmagic\s+circle\s+against\s+evil\b/i }),
+  Object.freeze({ slug: "magic-circle-against-good", kind: "token-aura", matchPattern: /\bmagic\s+circle\s+against\s+good\b/i }),
+  Object.freeze({ slug: "magic-circle-against-law", kind: "token-aura", matchPattern: /\bmagic\s+circle\s+against\s+law\b/i }),
+  Object.freeze({ slug: "magic-circle-against-chaos", kind: "token-aura", matchPattern: /\bmagic\s+circle\s+against\s+chaos\b/i }),
+  Object.freeze({ slug: "paladin-aura-of-courage", kind: "token-aura", matchPattern: /\baura\s+of\s+courage\b/i }),
+  Object.freeze({ slug: "paladin-aura-of-faith", kind: "token-aura", matchPattern: /\baura\s+of\s+faith\b/i }),
+  Object.freeze({ slug: "paladin-aura-of-resolve", kind: "token-aura", matchPattern: /\baura\s+of\s+resolve\b/i }),
+  Object.freeze({ slug: "paladin-aura-of-righteousness", kind: "token-aura", matchPattern: /\baura\s+of\s+righteousness\b/i }),
+  Object.freeze({ slug: "paladin-aura-of-justice", kind: "token-aura", matchPattern: /\baura\s+of\s+justice\b/i }),
+  Object.freeze({ slug: "antipaladin-aura-of-cowardice", kind: "token-aura", matchPattern: /\baura\s+of\s+cowardice\b/i }),
+  Object.freeze({ slug: "antipaladin-aura-of-despair", kind: "token-aura", matchPattern: /\baura\s+of\s+despair\b/i }),
+  Object.freeze({ slug: "draconic-malice", kind: "token-aura", matchPattern: /\bdraconic\s+malice\b/i }),
+  Object.freeze({ slug: "holy-aura", kind: "token-aura", matchPattern: /\bholy\s+aura\b/i }),
+  Object.freeze({ slug: "unholy-aura", kind: "token-aura", matchPattern: /\bunholy\s+aura\b/i }),
+  Object.freeze({ slug: "bless", kind: "token-aura", matchPattern: /^bless$/i }),
+  Object.freeze({ slug: "prayer", kind: "token-aura", matchPattern: /^prayer$/i }),
+  Object.freeze({ slug: "aura-of-doom", kind: "token-aura", matchPattern: /\baura\s+of\s+doom\b/i }),
+  Object.freeze({ slug: "destructive-aura", kind: "token-aura", matchPattern: /\bdestructive\s+aura\b/i }),
+  Object.freeze({ slug: "deflection-aura", kind: "token-aura", matchPattern: /\bdeflection\s+aura\b/i }),
+  Object.freeze({ slug: "aura-of-protection", kind: "token-aura", matchPattern: /\baura\s+of\s+protection\b/i }),
+  Object.freeze({ slug: "aura-of-heroism", kind: "token-aura", matchPattern: /\baura\s+of\s+heroism\b/i }),
+  Object.freeze({ slug: "aura-of-menace", kind: "token-aura", matchPattern: /\baura\s+of\s+menace\b/i }),
+  Object.freeze({ slug: "protective-ward", kind: "token-aura", matchPattern: /\bprotective\s+ward\b/i }),
+  Object.freeze({ slug: "flagbearer", kind: "token-aura", matchPattern: /\bflagbearer\b/i }),
+  Object.freeze({ slug: "cavalier-banner", kind: "token-aura", matchPattern: /\b(?:greater\s+)?banner(?:\s*\(sam\))?$/i }),
+  Object.freeze({ slug: "bard-inspire-courage", kind: "token-aura", matchPattern: /\binspire\s+courage\b/i }),
+  Object.freeze({ slug: "bard-inspire-greatness", kind: "token-aura", matchPattern: /\binspire\s+greatness\b/i }),
+  Object.freeze({ slug: "bard-inspire-heroics", kind: "token-aura", matchPattern: /\binspire\s+heroics\b/i }),
+  Object.freeze({ slug: "bard-dirge-of-doom", kind: "token-aura", matchPattern: /\bdirge\s+of\s+doom\b/i }),
+  Object.freeze({ slug: "skald-inspired-rage", kind: "token-aura", matchPattern: /\binspired\s+rage\b|^raging\s+song$/i }),
+  Object.freeze({ slug: "fear-aura", kind: "token-aura", matchPattern: /\bfear\s+aura\b/i }),
+  Object.freeze({ slug: "frightful-presence", kind: "token-aura", matchPattern: /\bfrightful\s+presence\b/i }),
+  Object.freeze({ slug: "stench", kind: "token-aura", matchPattern: /^stench$/i }),
+  Object.freeze({ slug: "mental-static-aura", kind: "token-aura", matchPattern: /\bmental\s+static\s+aura\b/i }),
+  Object.freeze({ slug: "great-despair-aura", kind: "token-aura", matchPattern: /\bgreat\s+despair\s+aura\b/i }),
+  Object.freeze({ slug: "sacrilegious-aura", kind: "token-aura", matchPattern: /\bsacrilegious\s+aura\b/i }),
+  Object.freeze({ slug: "poison-spore-cloud", kind: "token-aura", matchPattern: /\bpoison\s+spore\s+cloud\b/i }),
+  Object.freeze({ slug: "guarded-hearth", kind: "placed-zone", matchPattern: /\bguarded\s+hearth\b/i }),
+  Object.freeze({ slug: "consecrate", kind: "placed-zone", matchPattern: /^consecrate$/i }),
+  Object.freeze({ slug: "desecrate", kind: "placed-zone", matchPattern: /^desecrate$/i }),
+  Object.freeze({ slug: "silence", kind: "placed-zone", matchPattern: /^silence$/i }),
+  Object.freeze({ slug: "fog-cloud", kind: "placed-zone", matchPattern: /^fog\s+cloud$/i }),
+  Object.freeze({ slug: "obscuring-mist", kind: "placed-zone", matchPattern: /^obscuring\s+mist$/i }),
+  Object.freeze({ slug: "stinking-cloud", kind: "placed-zone", matchPattern: /^stinking\s+cloud$/i }),
+  Object.freeze({ slug: "deeper-darkness", kind: "placed-zone", matchPattern: /^deeper\s+darkness$/i }),
+  Object.freeze({ slug: "web", kind: "placed-zone", matchPattern: /^web$/i }),
+  Object.freeze({ slug: "black-tentacles", kind: "placed-zone", matchPattern: /^black\s+tentacles$/i }),
+  Object.freeze({ slug: "entangle", kind: "placed-zone", matchPattern: /^entangle$/i }),
+  Object.freeze({ slug: "cloudkill", kind: "placed-zone", matchPattern: /^cloudkill$/i }),
+]);
 
 function canonicalizeAuraSlug(rawSlug) {
   const norm = String(rawSlug ?? "").trim().toLowerCase();
@@ -481,8 +549,14 @@ export function collectTokenAuraSources(tokenLike, actor) {
     else if (name.includes("aura of courage")) {
       pushSource(createPaladinAuraOfCourage(tokenId), true);
     }
+    else if (name.includes("aura of faith")) {
+      pushSource(createPaladinAuraOfFaith(tokenId), true);
+    }
     else if (name.includes("aura of resolve")) {
       pushSource(createPaladinAuraOfResolve(tokenId), true);
+    }
+    else if (name.includes("aura of righteousness")) {
+      pushSource(createPaladinAuraOfRighteousness(tokenId), true);
     }
     else if (name.includes("aura of justice") && explicitlyActive) {
       pushSource(createPaladinAuraOfJustice(tokenId, { paladinChaMod: chaMod, paladinLevel }), true);
@@ -561,6 +635,47 @@ export function collectTokenAuraSources(tokenLike, actor) {
       pushSource(createFrightfulPresenceAura(tokenId, {
         monsterHd,
         chaMod,
+        ...(Number.isFinite(explicitDc) && explicitDc > 0 ? { saveDc: explicitDc } : {}),
+      }), true);
+    }
+    else if (name === "stench" && explicitlyActive) {
+      const monsterHd = Number(actor.system?.attributes?.hd?.total ?? actor.system?.details?.level?.value ?? 1);
+      const conMod = Number(actor.system?.abilities?.con?.mod ?? 0);
+      const explicitDc = Number(item.flags?.["pf1-next"]?.saveDc);
+      pushSource(createStenchAura(tokenId, {
+        monsterHd,
+        conMod,
+        ...(Number.isFinite(explicitDc) && explicitDc > 0 ? { saveDc: explicitDc } : {}),
+      }), true);
+    }
+    else if (name.includes("mental static aura") && explicitlyActive) {
+      const monsterHd = Number(actor.system?.attributes?.hd?.total ?? actor.system?.details?.level?.value ?? 1);
+      const explicitDc = Number(item.flags?.["pf1-next"]?.saveDc);
+      pushSource(createMentalStaticAura(tokenId, {
+        monsterHd,
+        chaMod,
+        ...(Number.isFinite(explicitDc) && explicitDc > 0 ? { saveDc: explicitDc } : {}),
+      }), true);
+    }
+    else if (name.includes("great despair aura") && explicitlyActive) {
+      const monsterHd = Number(actor.system?.attributes?.hd?.total ?? actor.system?.details?.level?.value ?? 1);
+      const explicitDc = Number(item.flags?.["pf1-next"]?.saveDc);
+      pushSource(createGreatDespairAura(tokenId, {
+        monsterHd,
+        chaMod,
+        ...(Number.isFinite(explicitDc) && explicitDc > 0 ? { saveDc: explicitDc } : {}),
+      }), true);
+    }
+    else if (name.includes("sacrilegious aura")) {
+      pushSource(createSacrilegiousAura(tokenId), false);
+    }
+    else if (name.includes("poison spore cloud") && explicitlyActive) {
+      const monsterHd = Number(actor.system?.attributes?.hd?.total ?? actor.system?.details?.level?.value ?? 1);
+      const conMod = Number(actor.system?.abilities?.con?.mod ?? 0);
+      const explicitDc = Number(item.flags?.["pf1-next"]?.saveDc);
+      pushSource(createPoisonSporeCloudAura(tokenId, {
+        monsterHd,
+        conMod,
         ...(Number.isFinite(explicitDc) && explicitDc > 0 ? { saveDc: explicitDc } : {}),
       }), true);
     }

@@ -3137,7 +3137,28 @@
           "affects": "all",
           "requiresLineOfEffect": true,
           "suppressesMagic": true,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "antimagic-field-aura-effect",
+                  "label": "Inside Antimagic Field (Su/Sp/Spells/Magic Items Suppressed)",
+                  "sourceTag": "spell:antimagic-field",
+                  "domain": "aura",
+                  "option": "self:in-antimagic-field",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Pathfinder RPG Core Rulebook",
+                    "page": 243,
+                    "originalBookVerified": false
+                  }
+                }
+              ]
+            }
+          ],
           "predicate": [
             "self:spell-active:antimagic-field"
           ],
@@ -3214,7 +3235,32 @@
           "affects": "all",
           "requiresLineOfEffect": true,
           "suppressesMagic": false,
-          "effects": [],
+          "effects": [
+            {
+              "save": {
+                "type": "ref",
+                "dc": "10 + 2"
+              },
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "web-aura-effect",
+                  "label": "Inside Web Zone (Difficult Terrain / Entangled on Failed Ref)",
+                  "sourceTag": "spell:web",
+                  "domain": "aura",
+                  "option": "self:zone:web-entangled",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Pathfinder RPG Core Rulebook",
+                    "page": 368,
+                    "originalBookVerified": false
+                  }
+                }
+              ]
+            }
+          ],
           "predicate": [
             "self:spell-active:web"
           ],
@@ -3263,7 +3309,28 @@
           "affects": "all",
           "requiresLineOfEffect": true,
           "suppressesMagic": false,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "black-tentacles-aura-effect",
+                  "label": "Inside Black Tentacles Zone (Grapple CMB CL + 5)",
+                  "sourceTag": "spell:black-tentacles",
+                  "domain": "aura",
+                  "option": "self:zone:black-tentacles-grapple",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Pathfinder RPG Core Rulebook",
+                    "page": 248,
+                    "originalBookVerified": false
+                  }
+                }
+              ]
+            }
+          ],
           "predicate": [
             "self:spell-active:black-tentacles"
           ],
@@ -3312,7 +3379,32 @@
           "affects": "all",
           "requiresLineOfEffect": true,
           "suppressesMagic": false,
-          "effects": [],
+          "effects": [
+            {
+              "save": {
+                "type": "ref",
+                "dc": "10 + 1"
+              },
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "entangle-aura-effect",
+                  "label": "Inside Entangle Zone (Difficult Terrain / Entangled on Failed Ref)",
+                  "sourceTag": "spell:entangle",
+                  "domain": "aura",
+                  "option": "self:zone:entangled",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Pathfinder RPG Core Rulebook",
+                    "page": 278,
+                    "originalBookVerified": false
+                  }
+                }
+              ]
+            }
+          ],
           "predicate": [
             "self:spell-active:entangle"
           ],
@@ -3361,7 +3453,48 @@
           "affects": "all",
           "requiresLineOfEffect": true,
           "suppressesMagic": false,
-          "effects": [],
+          "effects": [
+            {
+              "save": {
+                "type": "fort",
+                "dc": "10 + 5"
+              },
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "cloudkill-aura-poison",
+                  "label": "Inside Cloudkill Zone (1d4 Con Damage / Slay <=3 HD)",
+                  "sourceTag": "spell:cloudkill",
+                  "domain": "aura",
+                  "option": "self:zone:cloudkill-poison",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Pathfinder RPG Core Rulebook",
+                    "page": 256,
+                    "originalBookVerified": false
+                  }
+                },
+                {
+                  "key": "RollOption",
+                  "id": "cloudkill-aura-concealment",
+                  "label": "Inside Cloudkill Fog Concealment",
+                  "sourceTag": "spell:cloudkill",
+                  "domain": "aura",
+                  "option": "self:zone:fog-concealment",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Pathfinder RPG Core Rulebook",
+                    "page": 256,
+                    "originalBookVerified": false
+                  }
+                }
+              ]
+            }
+          ],
           "predicate": [
             "self:spell-active:cloudkill"
           ],
@@ -4097,7 +4230,28 @@
           "affects": "all",
           "requiresLineOfEffect": true,
           "suppressesMagic": false,
-          "effects": [],
+          "effects": [
+            {
+              "inlineRules": [
+                {
+                  "key": "RollOption",
+                  "id": "silence-aura-effect",
+                  "label": "Inside Silence Zone (Blocks Verbal Spells & Sound)",
+                  "sourceTag": "spell:silence",
+                  "domain": "aura",
+                  "option": "self:zone:silenced",
+                  "toggleable": false,
+                  "defaultValue": true,
+                  "placement": "hidden",
+                  "citation": {
+                    "book": "Pathfinder RPG Core Rulebook",
+                    "page": 344,
+                    "originalBookVerified": false
+                  }
+                }
+              ]
+            }
+          ],
           "predicate": [
             "self:spell-active:silence"
           ],

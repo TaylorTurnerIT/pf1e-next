@@ -4684,14 +4684,39 @@ def compile_spell_effect_links(
                     if is_antimagic
                     else ("self-and-allies" if (sp["saveHarmless"] or "harmless" in sp["saveDesc"]) else "enemies")
                 )
+                aura_slug = kebabify(sname)
+                aura_option = "self:in-antimagic-field" if is_antimagic else f"self:aura:{aura_slug}"
+                aura_effect: Dict[str, Any] = {
+                    "inlineRules": [
+                        {
+                            "key": "RollOption",
+                            "domain": "aura",
+                            "option": aura_option,
+                            "toggleable": False,
+                            "defaultValue": True,
+                            "placement": "hidden",
+                            "label": f"{sname} (Suppresses Magic)" if is_antimagic else f"{sname} (Aura Effect)",
+                            "sourceTag": f"{source_tag}:aura-effect",
+                        },
+                    ],
+                }
+                if (
+                    not is_antimagic
+                    and sp["saveType"] in SAVE_KEYS
+                    and not (sp["saveHarmless"] or "harmless" in sp["saveDesc"])
+                ):
+                    aura_effect["save"] = {
+                        "type": sp["saveType"],
+                        "dc": f"10 + {int(sp['level'])}",
+                    }
                 aura_rule: Dict[str, Any] = {
                     "key": "Aura",
-                    "slug": kebabify(sname),
+                    "slug": aura_slug,
                     "radiusFt": rad,
                     "shape": "emanation",
                     "affects": affects,
                     "suppressesMagic": is_antimagic,
-                    "effects": [],
+                    "effects": [aura_effect],
                     "label": sname,
                     "sourceTag": source_tag,
                 }
