@@ -4,7 +4,7 @@ import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 // @ts-expect-error untyped legacy JS factory module
 import { resistances } from "../../module/models/fields/factory/resistance-fields.mjs";
-import { readFoundryPackageMeta } from "../../tools/foundry-headless/boot.mjs";
+import { FOUNDRY_APP_DIR, readFoundryPackageMeta } from "../../tools/foundry-headless/boot.mjs";
 
 const originalGlobals = {
   foundry: (globalThis as Record<string, unknown>).foundry,
@@ -408,9 +408,11 @@ describe("Fix Wave P0/P1 Foundry DataModel, ActorPF _rollData, DR AND, Incorpore
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
 
-    const liveMeta = readFoundryPackageMeta();
-    expect(liveMeta.version).toMatch(/^\d+\.\d+\.\d+/);
-    expect(liveMeta.coreVersion).toBe(`${liveMeta.release.generation}.${liveMeta.release.build}`);
+    if (fs.existsSync(path.join(FOUNDRY_APP_DIR, "package.json"))) {
+      const liveMeta = readFoundryPackageMeta();
+      expect(liveMeta.version).toMatch(/^\d+\.\d+\.\d+/);
+      expect(liveMeta.coreVersion).toBe(`${liveMeta.release.generation}.${liveMeta.release.build}`);
+    }
   });
 
   it("actor.mjs and base-actor-model.mjs cache _rollData as a plain reference (no WeakRef pin)", () => {

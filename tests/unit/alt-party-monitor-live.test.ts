@@ -526,15 +526,25 @@ describe("AltPartyMonitorAppPF — Live Foundry GM Party Monitor", () => {
     expect(css.match(/\bhsla?\s*\(/gi) ?? []).toEqual([]);
     expect(css.match(/--pm-/g) ?? []).toEqual([]);
     expect(css.match(/999px/gi) ?? []).toEqual([]);
-    expect(css).toContain("--pf1-pm-sidebar-offset");
+    expect(css).toContain("--pf1-pm-anchor-left");
+    expect(css).toContain("--pf1-pm-anchor-bottom");
+    expect(css).not.toContain("writing-mode: vertical-rl");
     expect(hexToHsl("#2c606d").h).toBeGreaterThan(68);
   });
 
-  it("offsets the GM edge tab cleanly outside Foundry #sidebar and re-syncs on collapseSidebar", () => {
+  it("anchors the GM party button at bottom-left next to Foundry #players / FPS counter and re-syncs on renderPlayers", () => {
     const { runtime, dom } = createMockRuntime(true);
-    let sidebarRect = { left: 940, width: 340 };
+    let playersActiveRect = { left: 16, right: 216, top: 712, bottom: 784, width: 200, height: 72 };
+    let hotbarRect: { left: number; right: number; top: number; bottom: number; width: number; height: number } | null = {
+      left: 440,
+      right: 840,
+      top: 724,
+      bottom: 784,
+      width: 400,
+      height: 60,
+    };
     const styleProps: Record<string, string> = {};
-    const collapseListeners: Array<() => void> = [];
+    const renderPlayersListeners: Array<() => void> = [];
     const origGetById = dom.document.getElementById;
     const origHooksOn = runtime.Hooks.on;
     const origCreateElement = dom.document.createElement;
@@ -549,23 +559,36 @@ describe("AltPartyMonitorAppPF — Live Foundry GM Party Monitor", () => {
       return el;
     };
     dom.document.getElementById = (id: string) => {
-      if (id === "sidebar") {
-        return { getBoundingClientRect: () => sidebarRect } as unknown as MockElement;
+      if (id === "players-active") {
+        return { getBoundingClientRect: () => playersActiveRect } as unknown as MockElement;
+      }
+      if (id === "hotbar" && hotbarRect) {
+        return { getBoundingClientRect: () => hotbarRect } as unknown as MockElement;
       }
       return origGetById(id);
     };
     (runtime as Record<string, unknown>).innerWidth = 1280;
+    (runtime as Record<string, unknown>).innerHeight = 800;
     runtime.Hooks.on = (name: string, fn?: (...args: unknown[]) => void) => {
-      if (name === "collapseSidebar" && typeof fn === "function") collapseListeners.push(fn);
+      if (name === "renderPlayers" && typeof fn === "function") renderPlayersListeners.push(fn);
       return origHooksOn(name);
     };
 
     const reg = registerPartyMonitorUI(runtime);
-    expect(styleProps["--pf1-pm-sidebar-offset"]).toBe("340px");
+    expect(styleProps["--pf1-pm-anchor-left"]).toBe("224px");
+    expect(styleProps["--pf1-pm-anchor-bottom"]).toBe("16px");
 
-    sidebarRect = { left: 1244, width: 36 };
-    for (const fn of collapseListeners) fn();
-    expect(styleProps["--pf1-pm-sidebar-offset"]).toBe("36px");
+    // Re-syncs when Foundry re-renders #players (e.g. scaled UI or player count change)
+    playersActiveRect = { left: 20, right: 260, top: 690, bottom: 780, width: 240, height: 90 };
+    for (const fn of renderPlayersListeners) fn();
+    expect(styleProps["--pf1-pm-anchor-left"]).toBe("268px");
+    expect(styleProps["--pf1-pm-anchor-bottom"]).toBe("20px");
+
+    // Narrow viewport guard: stacks above #players-active when #hotbar would overlap horizontally
+    hotbarRect = { left: 260, right: 660, top: 720, bottom: 780, width: 400, height: 60 };
+    for (const fn of renderPlayersListeners) fn();
+    expect(styleProps["--pf1-pm-anchor-left"]).toBe("20px");
+    expect(styleProps["--pf1-pm-anchor-bottom"]).toBe("118px");
 
     const outerClasses = AltPartyMonitorAppPF.DEFAULT_OPTIONS.classes;
     expect(outerClasses).toContain("is-shell-managed");

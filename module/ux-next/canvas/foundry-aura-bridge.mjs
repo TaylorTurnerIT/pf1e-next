@@ -19,10 +19,24 @@ import {
   DEFAULT_TOKEN_SPATIAL_REGISTRY,
   createAntimagicField,
   createAntipaladinAuraOfCowardice,
+  createAntipaladinAuraOfDespair,
+  createAuraOfDoom,
+  createAuraOfHeroism,
+  createAuraOfMenace,
+  createAuraOfProtection,
   createBardicDirgeOfDoom,
   createBardicInspireCourage,
+  createBardicInspireGreatness,
+  createBardicInspireHeroics,
+  createBlessAura,
+  createCavalierBanner,
+  createDeflectionAura,
+  createDestructiveAura,
+  createDraconicMaliceAura,
   createFearAura,
+  createFlagbearerAura,
   createFrightfulPresenceAura,
+  createHolyOrUnholyAura,
   createMagicCircleAgainstChaos,
   createMagicCircleAgainstEvil,
   createMagicCircleAgainstGood,
@@ -30,8 +44,97 @@ import {
   createPaladinAuraOfCourage,
   createPaladinAuraOfJustice,
   createPaladinAuraOfResolve,
+  createPlacedCanvasAura,
+  createPlacedZoneAuraFromPreset,
+  createPrayerAura,
+  createProtectiveWardAura,
+  createSkaldInspiredRage,
   evaluateSpatialAuras,
 } from "../../combat-next/aura-manager.ts";
+import {
+  buildDemoralizeChatCardViewModel,
+  createPlacedAreaEffectRegionData,
+  detectActorDemoralizeModifiers,
+  evaluateAreaDemoralize,
+  evaluateDemoralizeTarget,
+} from "../../combat-next/demoralize-and-area-effects.ts";
+
+// Canonical slug equivalence map so Stage 4 `Aura` Rule Elements and built-in canonical
+// emitters never double-stack on the same actor (e.g. `inspire-courage` vs `bard-inspire-courage`).
+const CANONICAL_AURA_SLUG_ALIASES = Object.freeze({
+  "inspire-courage": "bard-inspire-courage",
+  "bard-inspire-courage": "bard-inspire-courage",
+  "inspire-greatness": "bard-inspire-greatness",
+  "bard-inspire-greatness": "bard-inspire-greatness",
+  "inspire-heroics": "bard-inspire-heroics",
+  "bard-inspire-heroics": "bard-inspire-heroics",
+  "dirge-of-doom": "bard-dirge-of-doom",
+  "bard-dirge-of-doom": "bard-dirge-of-doom",
+  "inspired-rage": "skald-inspired-rage",
+  "skald-inspired-rage": "skald-inspired-rage",
+  "samurai-banner": "cavalier-banner",
+  "cavalier-banner": "cavalier-banner",
+  "aura-of-courage": "paladin-aura-of-courage",
+  "paladin-aura-of-courage": "paladin-aura-of-courage",
+  "aura-of-resolve": "paladin-aura-of-resolve",
+  "paladin-aura-of-resolve": "paladin-aura-of-resolve",
+  "aura-of-justice": "paladin-aura-of-justice",
+  "paladin-aura-of-justice": "paladin-aura-of-justice",
+  "aura-of-cowardice": "antipaladin-aura-of-cowardice",
+  "antipaladin-aura-of-cowardice": "antipaladin-aura-of-cowardice",
+  "aura-of-despair": "antipaladin-aura-of-despair",
+  "antipaladin-aura-of-despair": "antipaladin-aura-of-despair",
+  "aura-of-protection-domain-power": "aura-of-protection",
+  "aura-of-protection-blessing": "aura-of-protection",
+  "aura-of-protection": "aura-of-protection",
+});
+
+function canonicalizeAuraSlug(rawSlug) {
+  const norm = String(rawSlug ?? "").trim().toLowerCase();
+  return CANONICAL_AURA_SLUG_ALIASES[norm] ?? norm;
+}
+
+function collectActiveActorModeToggles(actor) {
+  const active = new Set();
+  const activeStances = actor?.flags?.["pf1-next"]?.activeStances;
+  if (Array.isArray(activeStances)) {
+    for (const entry of activeStances) {
+      const key = String(entry ?? "").trim();
+      if (key) active.add(key);
+    }
+  }
+  const rollOptions = actor?.flags?.["pf1-next"]?.rollOptions ?? actor?.flags?.pf1?.rollOptions;
+  if (rollOptions && typeof rollOptions === "object") {
+    for (const [key, val] of Object.entries(rollOptions)) {
+      const normKey = String(key ?? "").trim();
+      if (!normKey) continue;
+      if (val === false) active.delete(normKey);
+      else if (val) active.add(normKey);
+    }
+  }
+  return active;
+}
+
+function resolveInspireCourageBonusForActor(actor, items, bardLevel, explicitItem = null) {
+  const candidateItems = explicitItem
+    ? [explicitItem]
+    : items.filter((i) => i && !i.system?.disabled && /\binspire\s+courage\b/i.test(String(i.name ?? "")));
+  for (const item of candidateItems) {
+    const explicitOverride = Number(item.flags?.["pf1-next"]?.inspireBonus);
+    if (Number.isFinite(explicitOverride) && explicitOverride >= 1) {
+      return Math.floor(explicitOverride);
+    }
+  }
+  const actorOverride = Number(actor?.flags?.["pf1-next"]?.inspireBonus);
+  if (Number.isFinite(actorOverride) && actorOverride >= 1) {
+    return Math.floor(actorOverride);
+  }
+  const rawLevel = Number(explicitItem?.system?.level);
+  const effectiveLvl = Number.isFinite(rawLevel) && rawLevel >= 1
+    ? Math.floor(rawLevel)
+    : Math.max(1, Math.floor(bardLevel));
+  return 1 + Math.floor((effectiveLvl + 1) / 6);
+}
 
 // CRB p. 61: Conscious-only class auras drop when unconscious, dead, asleep, or dying
 // (NOT when merely paralyzed/bound/helpless while conscious!).
@@ -192,7 +295,7 @@ export function collectTokenAuraSources(tokenLike, actor) {
   const pushSource = (src, requiresConscious = true) => {
     if (!src?.rule?.slug) return;
     if (requiresConscious && unconscious) return;
-    const slug = String(src.rule.slug).trim().toLowerCase();
+    const slug = canonicalizeAuraSlug(src.rule.slug);
     if (seenSlugs.has(slug)) return;
     seenSlugs.add(slug);
     const defaultShowToPlayers = !isSecretOrHidden && src.rule.visual?.showToPlayers !== false;
@@ -201,6 +304,98 @@ export function collectTokenAuraSources(tokenLike, actor) {
       showToPlayers: src.showToPlayers ?? defaultShowToPlayers,
     });
   };
+
+  // Pre-compute actor class levels & active Stance Dock / RollOption toggles so toggleable
+  // canonical auras (Inspire Courage, Dirge of Doom, Aura of Justice) emit with full PF1e
+  // sensory, scaling, and non-escalation metadata before generic Stage-4 fallback rules.
+  const items = Array.from(actor.items ?? []);
+  const chaMod = Number(actor.system?.abilities?.cha?.mod ?? 0);
+  const paladinLevel = Number(
+    actor.classes?.paladin?.level
+    ?? items.find((i) => i.type === "class" && /paladin/i.test(String(i.name ?? "")))?.system?.level
+    ?? actor.system?.details?.level?.value
+    ?? 1,
+  );
+  const bardLevel = Number(
+    actor.classes?.bard?.level
+    ?? items.find((i) => i.type === "class" && /\bbard\b/i.test(String(i.name ?? "")))?.system?.level
+    ?? 1,
+  );
+  const skaldLevel = Number(
+    actor.classes?.skald?.level
+    ?? items.find((i) => i.type === "class" && /\bskald\b/i.test(String(i.name ?? "")))?.system?.level
+    ?? 1,
+  );
+  const bannerLevel = Number(
+    actor.classes?.cavalier?.level
+    ?? actor.classes?.samurai?.level
+    ?? items.find((i) => i.type === "class" && /\b(?:cavalier|samurai)\b/i.test(String(i.name ?? "")))?.system?.level
+    ?? actor.system?.details?.level?.value
+    ?? 5,
+  );
+  const clericOrWarpriestLevel = Number(
+    actor.classes?.cleric?.level
+    ?? actor.classes?.warpriest?.level
+    ?? actor.classes?.inquisitor?.level
+    ?? items.find((i) => i.type === "class" && /\b(?:cleric|warpriest|inquisitor|druid)\b/i.test(String(i.name ?? "")))?.system?.level
+    ?? actor.system?.details?.level?.value
+    ?? 8,
+  );
+  const wizardLevel = Number(
+    actor.classes?.wizard?.level
+    ?? items.find((i) => i.type === "class" && /\bwizard\b/i.test(String(i.name ?? "")))?.system?.level
+    ?? actor.system?.details?.level?.value
+    ?? 1,
+  );
+  const hasGreaterBanner = items.some((i) => !i?.system?.disabled && /\bgreater\s+banner\b/i.test(String(i?.name ?? "")));
+  const hasBannerOfAncientKings = items.some((i) => !i?.system?.disabled && /\bbanner\s+of\s+the\s+ancient\s+kings\b/i.test(String(i?.name ?? "")));
+  const activeModes = collectActiveActorModeToggles(actor);
+
+  // 0. Active Stance Dock / RollOption toggleable canonical auras
+  if (activeModes.has("self:mode:inspire-courage")) {
+    const bonus = resolveInspireCourageBonusForActor(actor, items, bardLevel);
+    pushSource(createBardicInspireCourage(tokenId, bonus), true);
+  }
+  if (activeModes.has("self:mode:inspire-greatness")) {
+    pushSource(createBardicInspireGreatness(tokenId), true);
+  }
+  if (activeModes.has("self:mode:inspire-heroics")) {
+    pushSource(createBardicInspireHeroics(tokenId), true);
+  }
+  if (activeModes.has("self:mode:dirge-of-doom")) {
+    pushSource(createBardicDirgeOfDoom(tokenId), true);
+  }
+  if (activeModes.has("self:mode:inspired-rage")) {
+    pushSource(createSkaldInspiredRage(tokenId, skaldLevel), true);
+  }
+  if (activeModes.has("self:mode:banner")) {
+    pushSource(createCavalierBanner(tokenId, bannerLevel, { greaterBanner: hasGreaterBanner }), true);
+  }
+  if (activeModes.has("self:mode:flagbearer")) {
+    pushSource(createFlagbearerAura(tokenId, { bonus: hasBannerOfAncientKings ? 2 : 1 }), true);
+  }
+  if (activeModes.has("self:mode:aura-of-justice")) {
+    pushSource(createPaladinAuraOfJustice(tokenId, { paladinChaMod: chaMod, paladinLevel }), true);
+  }
+  if (activeModes.has("self:ability:destructive-aura")) {
+    pushSource(createDestructiveAura(tokenId, clericOrWarpriestLevel), true);
+  }
+  if (activeModes.has("self:ability:deflection-aura")) {
+    pushSource(createDeflectionAura(tokenId), true);
+  }
+  if (activeModes.has("self:ability:aura-of-protection-domain-power") || activeModes.has("self:ability:aura-of-protection-blessing")) {
+    pushSource(createAuraOfProtection(tokenId, clericOrWarpriestLevel), true);
+  }
+  if (activeModes.has("self:ability:aura-of-heroism")) {
+    pushSource(createAuraOfHeroism(tokenId), true);
+  }
+  if (activeModes.has("self:ability:aura-of-menace")) {
+    const wisMod = Number(actor.system?.abilities?.wis?.mod ?? 0);
+    pushSource(createAuraOfMenace(tokenId, { saveDc: 10 + Math.floor(clericOrWarpriestLevel / 2) + wisMod }), true);
+  }
+  if (activeModes.has("self:ability:protective-ward")) {
+    pushSource(createProtectiveWardAura(tokenId, wizardLevel), true);
+  }
 
   // 1. Explicit PF1e-Next Rule Element `Aura` sources from Stage 4 or actor flags
   const stage4Auras = actor.pf1eNext?.stage4?.derived?.auras;
@@ -242,20 +437,6 @@ export function collectTokenAuraSources(tokenLike, actor) {
   }
 
   // 2. Canonical PF1e class features and active buffs on `actor.items`
-  const items = Array.from(actor.items ?? []);
-  const chaMod = Number(actor.system?.abilities?.cha?.mod ?? 0);
-  const paladinLevel = Number(
-    actor.classes?.paladin?.level
-    ?? items.find((i) => i.type === "class" && /paladin/i.test(String(i.name ?? "")))?.system?.level
-    ?? actor.system?.details?.level?.value
-    ?? 1,
-  );
-  const bardLevel = Number(
-    actor.classes?.bard?.level
-    ?? items.find((i) => i.type === "class" && /bard/i.test(String(i.name ?? "")))?.system?.level
-    ?? 1,
-  );
-
   for (const item of items) {
     if (!item) continue;
     const type = String(item.type ?? "");
@@ -296,6 +477,59 @@ export function collectTokenAuraSources(tokenLike, actor) {
     else if (name.includes("aura of cowardice")) {
       pushSource(createAntipaladinAuraOfCowardice(tokenId), true);
     }
+    else if (name.includes("aura of despair")) {
+      pushSource(createAntipaladinAuraOfDespair(tokenId), true);
+    }
+    else if (name.includes("draconic malice") && explicitlyActive) {
+      pushSource(createDraconicMaliceAura(tokenId), false);
+    }
+    else if (name.includes("holy aura") && explicitlyActive) {
+      pushSource(createHolyOrUnholyAura(tokenId, "holy"), false);
+    }
+    else if (name.includes("unholy aura") && explicitlyActive) {
+      pushSource(createHolyOrUnholyAura(tokenId, "unholy"), false);
+    }
+    else if (name === "bless" && explicitlyActive) {
+      pushSource(createBlessAura(tokenId), false);
+    }
+    else if (name === "prayer" && explicitlyActive) {
+      pushSource(createPrayerAura(tokenId), false);
+    }
+    else if (name.includes("aura of doom") && explicitlyActive) {
+      const explicitDc = Number(item.flags?.["pf1-next"]?.saveDc);
+      pushSource(createAuraOfDoom(tokenId, Number.isFinite(explicitDc) && explicitDc > 0 ? { saveDc: explicitDc } : {}), false);
+    }
+    else if (name.includes("destructive aura") && explicitlyActive) {
+      pushSource(createDestructiveAura(tokenId, clericOrWarpriestLevel), true);
+    }
+    else if (name.includes("deflection aura") && explicitlyActive) {
+      pushSource(createDeflectionAura(tokenId), true);
+    }
+    else if (name.includes("aura of protection") && explicitlyActive) {
+      pushSource(createAuraOfProtection(tokenId, clericOrWarpriestLevel), true);
+    }
+    else if (name.includes("aura of heroism") && explicitlyActive) {
+      pushSource(createAuraOfHeroism(tokenId), true);
+    }
+    else if (name.includes("aura of menace") && explicitlyActive) {
+      const explicitDc = Number(item.flags?.["pf1-next"]?.saveDc);
+      pushSource(createAuraOfMenace(tokenId, Number.isFinite(explicitDc) && explicitDc > 0 ? { saveDc: explicitDc } : {}), true);
+    }
+    else if (name.includes("protective ward") && explicitlyActive) {
+      pushSource(createProtectiveWardAura(tokenId, wizardLevel), true);
+    }
+    else if (name.includes("flagbearer") && explicitlyActive) {
+      pushSource(createFlagbearerAura(tokenId, { bonus: hasBannerOfAncientKings ? 2 : 1 }), true);
+    }
+    else if (name.includes("inspire greatness") && explicitlyActive) {
+      pushSource(createBardicInspireGreatness(tokenId), true);
+    }
+    else if (name.includes("inspire heroics") && explicitlyActive) {
+      pushSource(createBardicInspireHeroics(tokenId), true);
+    }
+    else if (name.includes("inspired rage") && explicitlyActive) {
+      pushSource(createSkaldInspiredRage(tokenId, skaldLevel), true);
+    }
     else if (name.includes("fear aura") && explicitlyActive) {
       const monsterHd = Number(actor.system?.attributes?.hd?.total ?? actor.system?.details?.level?.value ?? 1);
       const explicitDc = Number(item.flags?.["pf1-next"]?.saveDc);
@@ -315,24 +549,175 @@ export function collectTokenAuraSources(tokenLike, actor) {
       }), true);
     }
     else if (name.includes("inspire courage") && explicitlyActive) {
-      // CRB p. 37: explicit flags["pf1-next"].inspireBonus override (supports +5/+6 Master Performer);
-      // otherwise map item.system.level / bardLevel strictly through `1 + floor((lvl + 1) / 6)`.
-      const explicitOverride = Number(item.flags?.["pf1-next"]?.inspireBonus);
-      let bonus;
-      if (Number.isFinite(explicitOverride) && explicitOverride >= 1) {
-        bonus = Math.floor(explicitOverride);
-      }
-      else {
-        const rawLevel = Number(item.system?.level);
-        const effectiveLvl = Number.isFinite(rawLevel) && rawLevel >= 1
-          ? Math.floor(rawLevel)
-          : Math.max(1, Math.floor(bardLevel));
-        bonus = 1 + Math.floor((effectiveLvl + 1) / 6);
-      }
+      const bonus = resolveInspireCourageBonusForActor(actor, items, bardLevel, item);
       pushSource(createBardicInspireCourage(tokenId, bonus), true);
     }
     else if (name.includes("dirge of doom") && explicitlyActive) {
       pushSource(createBardicDirgeOfDoom(tokenId), true);
+    }
+  }
+
+  return sources;
+}
+
+/**
+ * Collects stationary placed canvas aura/effect `RegionDocument` sources from a Foundry scene.
+ * Any scene Region carrying `flags["pf1-next"].placedAura` (with `active !== false`) is turned
+ * into a `SpatialAuraSource` with `originOverride`, allowing placed toggleable or duration-tracked
+ * area effects to participate natively in `syncCanvasAuras()`.
+ *
+ * @param {any} scene
+ * @param {number} [gridSizePx=100]
+ * @param {number} [gridFeetPerSquare=5]
+ * @returns {import("../../combat-next/aura-manager.ts").SpatialAuraSource[]}
+ */
+export function collectSceneRegionAuraSources(scene, gridSizePx = 100, gridFeetPerSquare = 5) {
+  if (!scene?.regions) return [];
+  let rawRegions = [];
+  if (Array.isArray(scene.regions?.contents)) {
+    rawRegions = scene.regions.contents;
+  }
+  else if (Array.isArray(scene.regions)) {
+    rawRegions = scene.regions;
+  }
+  else if (scene.regions?.[Symbol.iterator]) {
+    rawRegions = Array.from(scene.regions);
+  }
+  const px = Number.isFinite(gridSizePx) && gridSizePx > 0 ? gridSizePx : 100;
+  const ftPerSq = Number.isFinite(gridFeetPerSquare) && gridFeetPerSquare > 0 ? gridFeetPerSquare : 5;
+  const sources = [];
+
+  for (const region of rawRegions) {
+    if (!region) continue;
+    const cfg = region.flags?.["pf1-next"]?.placedAura;
+    if (!cfg || typeof cfg !== "object" || cfg.active === false) continue;
+
+    const regionId = String(region.id ?? cfg.regionId ?? "").trim();
+    if (!regionId) continue;
+
+    const shapes = Array.isArray(region.shapes) ? region.shapes : [];
+    const s0 = shapes[0] ?? null;
+
+    let originPxX = Number(cfg.originPx?.x);
+    let originPxY = Number(cfg.originPx?.y);
+    if (!Number.isFinite(originPxX) || !Number.isFinite(originPxY)) {
+      if (s0 && typeof s0.x === "number" && typeof s0.y === "number") {
+        if (s0.type === "rectangle" && typeof s0.width === "number" && typeof s0.height === "number") {
+          originPxX = s0.x + s0.width / 2;
+          originPxY = s0.y + s0.height / 2;
+        }
+        else {
+          originPxX = s0.x;
+          originPxY = s0.y;
+        }
+      }
+      else {
+        originPxX = (Number(cfg.gridX ?? 0) + 0.5) * px;
+        originPxY = (Number(cfg.gridY ?? 0) + 0.5) * px;
+      }
+    }
+
+    const gridX = Number.isFinite(Number(cfg.gridX))
+      ? Math.round(Number(cfg.gridX))
+      : Math.floor(originPxX / px);
+    const gridY = Number.isFinite(Number(cfg.gridY))
+      ? Math.round(Number(cfg.gridY))
+      : Math.floor(originPxY / px);
+
+    let radiusFt = Number(cfg.radiusFt ?? cfg.rule?.radiusFt);
+    if ((!Number.isFinite(radiusFt) || radiusFt <= 0) && s0) {
+      const shapeRadiusPx = Number(s0.radius ?? s0.radiusX ?? s0.length ?? 0);
+      if (Number.isFinite(shapeRadiusPx) && shapeRadiusPx > 0) {
+        radiusFt = Math.round((shapeRadiusPx / px) * ftPerSq);
+      }
+    }
+    if (!Number.isFinite(radiusFt) || radiusFt <= 0) continue;
+
+    const rawLevels = region.levels ? Array.from(region.levels).filter(Boolean) : [];
+    const levelId = typeof cfg.levelId === "string" && cfg.levelId.trim()
+      ? cfg.levelId.trim()
+      : (rawLevels.length > 0 ? String(rawLevels[0]) : null);
+    let elevationFt = 0;
+    if (Number.isFinite(Number(cfg.elevationFt))) {
+      elevationFt = Number(cfg.elevationFt);
+    }
+    else if (Number.isFinite(Number(region.elevation?.bottom))) {
+      elevationFt = Number(region.elevation.bottom);
+    }
+    const disposition = mapFoundryDisposition(cfg.disposition);
+    const hidden = Boolean(cfg.hidden || region.visibility === 0 || disposition === "secret");
+
+    if (cfg.rule && typeof cfg.rule === "object" && cfg.rule.key === "Aura") {
+      sources.push({
+        id: String(cfg.id ?? cfg.rule.id ?? `aura:placed:${cfg.rule.slug ?? "zone"}:${regionId}`),
+        emitterTokenId: `region:${regionId}`,
+        originOverride: {
+          x: gridX,
+          y: gridY,
+          elevationFt,
+          levelId,
+          disposition,
+          ...(typeof cfg.faction === "string" && cfg.faction.trim() ? { faction: cfg.faction.trim() } : {}),
+          ...(Number.isFinite(Number(cfg.facingDeg)) ? { facingDeg: Number(cfg.facingDeg) } : {}),
+          hidden,
+          ...(cfg.secretHostile === undefined ? {} : { secretHostile: Boolean(cfg.secretHostile) }),
+          name: String(region.name ?? cfg.label ?? cfg.rule.label ?? "Placed Aura"),
+          originPx: { x: originPxX, y: originPxY },
+        },
+        rule: cfg.rule,
+        powerType: cfg.powerType ?? cfg.rule.powerType ?? (cfg.rule.suppressesMagic ? "spell" : "Su"),
+        resolvedRadiusFt: radiusFt,
+        ...(Array.isArray(cfg.appliedConditions) ? { appliedConditions: cfg.appliedConditions } : {}),
+        ...(Array.isArray(cfg.stripsImmunities) ? { stripsImmunities: cfg.stripsImmunities } : {}),
+        ...(Array.isArray(cfg.grantedImmunities) ? { grantedImmunities: cfg.grantedImmunities } : {}),
+        ...(cfg.allowFearEscalation === undefined ? {} : { allowFearEscalation: Boolean(cfg.allowFearEscalation) }),
+        ...(cfg.mindAffecting === undefined ? {} : { mindAffecting: Boolean(cfg.mindAffecting) }),
+        ...(cfg.requiresAudible === undefined ? {} : { requiresAudible: Boolean(cfg.requiresAudible) }),
+        ...(cfg.requiresVisual === undefined ? {} : { requiresVisual: Boolean(cfg.requiresVisual) }),
+        ...(Number.isFinite(Number(cfg.maxTargetHdExclusive)) ? { maxTargetHdExclusive: Number(cfg.maxTargetHdExclusive) } : {}),
+        ...(Number.isFinite(Number(cfg.coneAngleDeg)) ? { coneAngleDeg: Number(cfg.coneAngleDeg) } : {}),
+        showToPlayers: cfg.showToPlayers ?? (!hidden && cfg.rule.visual?.showToPlayers !== false),
+      });
+    }
+    else {
+      sources.push(createPlacedCanvasAura({
+        ...(cfg.id ? { id: String(cfg.id) } : {}),
+        regionId,
+        slug: String(cfg.slug ?? region.name ?? "placed-effect").trim().toLowerCase().replaceAll(/[^a-z0-9-]+/g, "-"),
+        label: String(cfg.label ?? region.name ?? "Placed Area Effect"),
+        origin: {
+          x: gridX,
+          y: gridY,
+          elevationFt,
+          levelId,
+          disposition,
+          ...(typeof cfg.faction === "string" && cfg.faction.trim() ? { faction: cfg.faction.trim() } : {}),
+          ...(Number.isFinite(Number(cfg.facingDeg)) ? { facingDeg: Number(cfg.facingDeg) } : {}),
+          hidden,
+          ...(cfg.secretHostile === undefined ? {} : { secretHostile: Boolean(cfg.secretHostile) }),
+          name: String(region.name ?? cfg.label ?? "Placed Area Effect"),
+          originPx: { x: originPxX, y: originPxY },
+        },
+        radiusFt,
+        shape: cfg.shape === "cone" ? "cone" : "emanation",
+        affects: cfg.affects ?? "all",
+        requiresLineOfEffect: cfg.requiresLineOfEffect !== false,
+        suppressesMagic: Boolean(cfg.suppressesMagic),
+        powerType: cfg.powerType ?? (cfg.suppressesMagic ? "spell" : "Su"),
+        ...(Array.isArray(cfg.inlineRules) ? { inlineRules: cfg.inlineRules } : {}),
+        ...(Array.isArray(cfg.appliedConditions) ? { appliedConditions: cfg.appliedConditions } : {}),
+        ...(Array.isArray(cfg.stripsImmunities) ? { stripsImmunities: cfg.stripsImmunities } : {}),
+        ...(Array.isArray(cfg.grantedImmunities) ? { grantedImmunities: cfg.grantedImmunities } : {}),
+        ...(cfg.allowFearEscalation === undefined ? {} : { allowFearEscalation: Boolean(cfg.allowFearEscalation) }),
+        ...(cfg.mindAffecting === undefined ? {} : { mindAffecting: Boolean(cfg.mindAffecting) }),
+        ...(cfg.requiresAudible === undefined ? {} : { requiresAudible: Boolean(cfg.requiresAudible) }),
+        ...(cfg.requiresVisual === undefined ? {} : { requiresVisual: Boolean(cfg.requiresVisual) }),
+        ...(Number.isFinite(Number(cfg.maxTargetHdExclusive)) ? { maxTargetHdExclusive: Number(cfg.maxTargetHdExclusive) } : {}),
+        ...(Number.isFinite(Number(cfg.coneAngleDeg)) ? { coneAngleDeg: Number(cfg.coneAngleDeg) } : {}),
+        showToPlayers: cfg.showToPlayers ?? !hidden,
+        ...(cfg.visual ? { visual: cfg.visual } : {}),
+        ...(cfg.sourceTag ? { sourceTag: String(cfg.sourceTag) } : {}),
+      }));
     }
   }
 
@@ -346,7 +731,7 @@ export function collectTokenAuraSources(tokenLike, actor) {
  * @param {Record<string, any>} [runtime]
  * @returns {((emitter: any, target: any, aura: any) => boolean) | undefined}
  */
-export function createFoundryAuraLoEPredicate(placeablesById, runtime = {}) {
+export function createFoundryAuraLoEPredicate(placeablesById, runtime = {}, placedOriginPxById = null) {
   const cfg = runtime.CONFIG ?? globalThis.CONFIG;
   const moveBackend = cfg?.Canvas?.polygonBackends?.move;
   if (typeof moveBackend?.testCollision !== "function") return;
@@ -359,6 +744,10 @@ export function createFoundryAuraLoEPredicate(placeablesById, runtime = {}) {
   const px = Number.isFinite(gridSizePx) && gridSizePx > 0 ? gridSizePx : 100;
 
   const getCenterPx = (spatialTok) => {
+    const explicitOriginPx = placedOriginPxById?.get?.(spatialTok.id);
+    if (explicitOriginPx && Number.isFinite(explicitOriginPx.x) && Number.isFinite(explicitOriginPx.y)) {
+      return explicitOriginPx;
+    }
     const placeable = placeablesById.get(spatialTok.id);
     if (placeable?.center && Number.isFinite(placeable.center.x) && Number.isFinite(placeable.center.y)) {
       return { x: placeable.center.x, y: placeable.center.y };
@@ -569,7 +958,27 @@ export async function syncCanvasAuras(runtime = {}) {
   }
 
   const emitterById = new Map(spatialTokens.map((t) => [t.id, t]));
-  const checkLineOfEffect = runtime.checkLineOfEffect ?? createFoundryAuraLoEPredicate(placeablesById, runtime);
+  const placedOriginPxById = new Map();
+  const regionAuras = collectSceneRegionAuraSources(canvasRef?.scene, gridSizePx, gridFeetPerSquare);
+  for (const regAura of regionAuras) {
+    allAuras.push(regAura);
+    if (regAura.originOverride) {
+      emitterById.set(regAura.emitterTokenId, {
+        id: regAura.emitterTokenId,
+        name: regAura.originOverride.name ?? regAura.rule.label ?? regAura.rule.slug,
+        x: regAura.originOverride.x,
+        y: regAura.originOverride.y,
+        elevationFt: regAura.originOverride.elevationFt ?? 0,
+        levelId: regAura.originOverride.levelId ?? null,
+        disposition: regAura.originOverride.disposition ?? "neutral",
+        hidden: Boolean(regAura.originOverride.hidden),
+      });
+      if (regAura.originOverride.originPx) {
+        placedOriginPxById.set(regAura.emitterTokenId, regAura.originOverride.originPx);
+      }
+    }
+  }
+  const checkLineOfEffect = runtime.checkLineOfEffect ?? createFoundryAuraLoEPredicate(placeablesById, runtime, placedOriginPxById);
   const manager = runtime.auraManager instanceof AuraManager ? runtime.auraManager : null;
   const evalOptions = {
     ...(Array.isArray(runtime.blockers) ? { blockers: runtime.blockers } : {}),
@@ -702,30 +1111,53 @@ export function registerCanvasAuraBridge(runtime = {}, options = {}) {
   const auraManager = new AuraManager();
 
   let timerId = null;
-  let syncing = false;
+  let activeSyncPromise = null;
   let resyncQueued = false;
   const hookRecords = [];
 
   const runSync = async () => {
-    if (syncing) {
+    if (activeSyncPromise) {
       resyncQueued = true;
+      await activeSyncPromise;
+      if (activeSyncPromise) return await activeSyncPromise;
       return null;
     }
-    syncing = true;
-    try {
-      return await syncCanvasAuras({ ...runtime, auraManager });
-    }
-    catch (err) {
-      console.error("pf1-next | Spatial canvas aura sync failed:", err);
-      return null;
-    }
-    finally {
-      syncing = false;
-      if (resyncQueued) {
-        resyncQueued = false;
-        scheduleSync();
+    const exec = (async () => {
+      try {
+        return await syncCanvasAuras({ ...runtime, auraManager });
       }
+      catch (err) {
+        console.error("pf1-next | Spatial canvas aura sync failed:", err);
+        return null;
+      }
+      finally {
+        activeSyncPromise = null;
+        if (resyncQueued) {
+          resyncQueued = false;
+          scheduleSync();
+        }
+      }
+    })();
+    activeSyncPromise = exec;
+    return await exec;
+  };
+
+  const flush = async () => {
+    if (timerId !== null) {
+      clearTimeout(timerId);
+      timerId = null;
     }
+    let lastResult = null;
+    if (activeSyncPromise) {
+      lastResult = await activeSyncPromise;
+    }
+    if (!activeSyncPromise) {
+      lastResult = await runSync();
+    }
+    while (activeSyncPromise) {
+      lastResult = await activeSyncPromise;
+    }
+    return lastResult;
   };
 
   const scheduleSync = () => {
@@ -770,12 +1202,37 @@ export function registerCanvasAuraBridge(runtime = {}, options = {}) {
   onHook("createWall", () => scheduleSync());
   onHook("updateWall", () => scheduleSync());
   onHook("deleteWall", () => scheduleSync());
+  onHook("createRegion", (region) => {
+    if (region?.flags?.["pf1-next"]?.placedAura) scheduleSync();
+  });
+  onHook("updateRegion", (region, change) => {
+    if (
+      region?.flags?.["pf1-next"]?.placedAura
+      || change?.flags?.["pf1-next"]?.placedAura !== undefined
+      || (change?.flags?.["pf1-next"] && "-=placedAura" in change.flags["pf1-next"])
+      || "shapes" in (change ?? {})
+      || "elevation" in (change ?? {})
+      || "levels" in (change ?? {})
+      || "visibility" in (change ?? {})
+    ) {
+      scheduleSync();
+    }
+  });
+  onHook("deleteRegion", (region) => {
+    if (region?.flags?.["pf1-next"]?.placedAura) scheduleSync();
+  });
   onHook("updateActor", (_actor, change, opts) => {
     if (opts?.pf1NextAuraSync) return;
+    const nextFlags = change?.flags?.["pf1-next"];
+    const legacyFlags = change?.flags?.pf1;
     if (
       change?.system?.attributes?.hp
-      || change?.flags?.["pf1-next"]?.emittedAuras
-      || change?.flags?.["pf1-next"]?.faction
+      || nextFlags?.emittedAuras !== undefined
+      || nextFlags?.faction !== undefined
+      || nextFlags?.activeStances !== undefined
+      || nextFlags?.rollOptions !== undefined
+      || (nextFlags && ("-=activeStances" in nextFlags || "-=rollOptions" in nextFlags || "-=emittedAuras" in nextFlags))
+      || legacyFlags?.rollOptions !== undefined
     ) {
       scheduleSync();
     }
@@ -816,7 +1273,402 @@ export function registerCanvasAuraBridge(runtime = {}, options = {}) {
 
   return {
     registered: hookRecords.length > 0,
-    flush: runSync,
+    flush,
     dispose,
+  };
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Live Foundry Placed Area-Effect Regions & Demoralize Execution            */
+/* -------------------------------------------------------------------------- */
+
+function buildDemoralizeTargetFromPlaceable(tokenLike, gridSizePx, sceneId, registry) {
+  const doc = tokenLike?.document ?? tokenLike;
+  const actor = tokenLike?.actor ?? doc?.actor ?? null;
+  const spatial = buildSpatialTokenFromPlaceable(tokenLike, gridSizePx);
+  const rawHd = Number(actor?.system?.attributes?.hd?.total ?? actor?.system?.details?.level?.value ?? spatial.hitDice ?? 1);
+  const hitDice = Number.isFinite(rawHd) && rawHd >= 0 ? Math.floor(rawHd) : 1;
+  const rawWisMod = Number(actor?.system?.abilities?.wis?.mod ?? 0);
+  const wisMod = Number.isFinite(rawWisMod) ? Math.trunc(rawWisMod) : 0;
+  const size = String(actor?.system?.traits?.size ?? "med");
+
+  const tokenState = typeof registry?.getTokenState === "function"
+    ? registry.getTokenState({ sceneId, tokenId: spatial.id })
+    : null;
+  const effectiveImmunities = Array.isArray(tokenState?.effectiveImmunities)
+    ? tokenState.effectiveImmunities
+    : undefined;
+  const fearImmunitySuppressed = Array.isArray(tokenState?.strippedImmunities)
+    && tokenState.strippedImmunities.some((s) => String(s).trim().toLowerCase() === "fear");
+
+  return {
+    token: spatial,
+    hitDice,
+    wisMod,
+    size,
+    ...(effectiveImmunities ? { effectiveImmunities } : {}),
+    fearImmunitySuppressed,
+  };
+}
+
+/**
+ * Places a Foundry v14 `RegionDocument` representing a stationary toggleable canvas aura or
+ * area-effect zone (e.g., placed fear/demoralize zone, consecrated ground, custom aura) and
+ * immediately triggers `syncCanvasAuras()`.
+ *
+ * @param {Record<string, any>} options
+ * @param {Record<string, any>} [runtime]
+ * @returns {Promise<{ created: boolean, region: any, payload: any, syncResult: any }>}
+ */
+export async function placeCanvasAuraRegion(options, runtime = {}) {
+  const gameRef = runtime.game ?? globalThis.game;
+  const canvasRef = runtime.canvas ?? globalThis.canvas;
+  const scene = options?.scene ?? canvasRef?.scene ?? null;
+  const gridSizePx = Number(scene?.grid?.size ?? canvasRef?.grid?.size ?? 100) || 100;
+  const gridFeetPerSquare = Number(scene?.grid?.distance ?? canvasRef?.dimensions?.distance ?? 5) || 5;
+
+  const payload = createPlacedAreaEffectRegionData({
+    ...options,
+    kind: options?.kind ?? "persistent-aura",
+    gridSizePx: options?.gridSizePx ?? gridSizePx,
+    gridFeetPerSquare: options?.gridFeetPerSquare ?? gridFeetPerSquare,
+    currentRound: options?.currentRound ?? Number(gameRef?.combat?.round ?? 0),
+    worldTimeSeconds: options?.worldTimeSeconds ?? Number(gameRef?.time?.worldTime ?? 0),
+  });
+
+  if (!scene || typeof scene.createEmbeddedDocuments !== "function") {
+    return { created: false, region: null, payload, syncResult: null };
+  }
+
+  const createdDocs = await scene.createEmbeddedDocuments("Region", [payload]);
+  const region = Array.isArray(createdDocs) ? createdDocs[0] ?? null : createdDocs ?? null;
+  const syncResult = payload.flags["pf1-next"].areaEffectKind === "persistent-aura"
+    ? await syncCanvasAuras({ ...runtime, canvas: runtime.canvas ?? { ...canvasRef, scene } })
+    : null;
+
+  return { created: Boolean(region), region, payload, syncResult };
+}
+
+/**
+ * Places a canonical preset stationary canvas zone (`guarded-hearth`, `consecrate`, `desecrate`,
+ * `silence`, `fog-cloud`, `obscuring-mist`, `stinking-cloud`, `deeper-darkness`, `demoralize-zone`)
+ * as a toggleable / duration-tracked Foundry v14 `RegionDocument` and syncs canvas auras.
+ *
+ * @param {import("../../combat-next/aura-manager.ts").PlacedZonePresetId} presetId
+ * @param {Record<string, any>} options
+ * @param {Record<string, any>} [runtime]
+ * @returns {Promise<{ created: boolean, region: any, payload: any, syncResult: any }>}
+ */
+export async function placePresetCanvasZone(presetId, options, runtime = {}) {
+  const scene = options?.scene ?? runtime.canvas?.scene ?? globalThis.canvas?.scene ?? null;
+  const gridSizePx = Number(options?.gridSizePx ?? scene?.grid?.size ?? 100) || 100;
+  const originPx = options?.originPx ?? { x: 50, y: 50 };
+  const presetSource = createPlacedZoneAuraFromPreset(presetId, {
+    regionId: "preview",
+    origin: {
+      x: Math.floor(Number(originPx.x) / gridSizePx),
+      y: Math.floor(Number(originPx.y) / gridSizePx),
+      elevationFt: Number(options?.elevationFt ?? 0),
+      levelId: options?.levelId ?? null,
+      disposition: options?.disposition ?? "friendly",
+      ...(options?.faction ? { faction: String(options.faction) } : {}),
+    },
+    ...(options?.radiusFt === undefined ? {} : { radiusFt: Number(options.radiusFt) }),
+    ...(options?.wisMod === undefined ? {} : { wisMod: Number(options.wisMod) }),
+    ...(options?.saveDc === undefined ? {} : { saveDc: Number(options.saveDc) }),
+    ...(options?.active === undefined ? {} : { active: Boolean(options.active) }),
+  });
+
+  const inlineRules = presetSource.rule.effects.flatMap((eff) => eff.inlineRules ?? []);
+  return await placeCanvasAuraRegion(
+    {
+      ...options,
+      kind: "persistent-aura",
+      name: options?.name ?? presetSource.rule.label ?? presetId,
+      slug: presetSource.rule.slug,
+      originPx,
+      radiusFt: Number(presetSource.resolvedRadiusFt ?? presetSource.rule.radiusFt ?? 20),
+      affects: presetSource.rule.affects,
+      requiresLineOfEffect: presetSource.rule.requiresLineOfEffect !== false,
+      suppressesMagic: Boolean(presetSource.rule.suppressesMagic),
+      powerType: presetSource.powerType,
+      ...(inlineRules.length > 0 ? { inlineRules } : {}),
+      ...(presetSource.appliedConditions ? { appliedConditions: presetSource.appliedConditions } : {}),
+      ...(presetSource.allowFearEscalation === undefined ? {} : { allowFearEscalation: presetSource.allowFearEscalation }),
+      ...(presetSource.mindAffecting === undefined ? {} : { mindAffecting: presetSource.mindAffecting }),
+      ...(presetSource.requiresAudible === undefined ? {} : { requiresAudible: presetSource.requiresAudible }),
+      ...(presetSource.requiresVisual === undefined ? {} : { requiresVisual: presetSource.requiresVisual }),
+    },
+    runtime,
+  );
+}
+
+/**
+ * Toggles a placed `RegionDocument` aura/effect zone on or off (`flags.pf1-next.placedAura.active`)
+ * and immediately re-runs `syncCanvasAuras()` for enter/exit symmetry.
+ *
+ * @param {any} regionDoc
+ * @param {boolean} [active]
+ * @param {Record<string, any>} [runtime]
+ * @returns {Promise<{ toggled: boolean, active: boolean, syncResult: any }>}
+ */
+export async function togglePlacedAuraRegion(regionDoc, active, runtime = {}) {
+  const cfg = regionDoc?.flags?.["pf1-next"]?.placedAura;
+  if (!regionDoc || !cfg || typeof regionDoc.update !== "function") {
+    return { toggled: false, active: false, syncResult: null };
+  }
+  const nextActive = active === undefined ? cfg.active === false : Boolean(active);
+  await regionDoc.update({ "flags.pf1-next.placedAura.active": nextActive });
+  const syncResult = await syncCanvasAuras(runtime);
+  return { toggled: true, active: nextActive, syncResult };
+}
+
+/**
+ * Executes a live Foundry single-target Demoralize or Area Demoralize (Dazzling Display /
+ * Dreadful Carnage / placed area effect) check against scene tokens, honoring:
+ * - Exact PF1e 1-2-1-2 distance, v14 scene level isolation, and Foundry wall LoE
+ * - `RegionDocumentPF.getTokensWithin()` when a `placedRegion` is supplied
+ * - Live `TokenSpatialRegistry` immunities & Antipaladin Aura of Cowardice fear-immunity stripping
+ * - Non-escalating `shaken` application (GM-authoritative when `applyConditions !== false`)
+ * - Privacy-safe player & GM chat card view models.
+ *
+ * @param {Record<string, any>} options
+ * @param {Record<string, any>} [runtime]
+ */
+export async function executeLiveDemoralize(options, runtime = {}) {
+  const gameRef = runtime.game ?? globalThis.game;
+  const canvasRef = runtime.canvas ?? globalThis.canvas;
+  const registry = runtime.registry ?? DEFAULT_TOKEN_SPATIAL_REGISTRY;
+  const scene = options?.scene ?? canvasRef?.scene ?? null;
+  const sceneId = String(runtime.sceneId ?? scene?.id ?? "default-scene");
+  const gridSizePx = Number(scene?.grid?.size ?? canvasRef?.grid?.size ?? 100) || 100;
+  const gridFeetPerSquare = Number(scene?.grid?.distance ?? canvasRef?.dimensions?.distance ?? 5) || 5;
+
+  const actorToken = options?.actorToken ?? null;
+  const actor = options?.actor ?? actorToken?.actor ?? actorToken?.document?.actor ?? null;
+  if (!actorToken && !actor) {
+    throw new Error("executeLiveDemoralize requires an actor or actorToken.");
+  }
+
+  const fallbackActorDisposition = (() => {
+    const rawDisp = actor?.token?.disposition ?? actor?.prototypeToken?.disposition;
+    if (rawDisp !== undefined && rawDisp !== null) return mapFoundryDisposition(rawDisp);
+    if (actor?.type === "npc" && actor?.hasPlayerOwner !== true) return "hostile";
+    return "friendly";
+  })();
+
+  const spatialActorToken = actorToken
+    ? buildSpatialTokenFromPlaceable(actorToken, gridSizePx)
+    : {
+        id: String(actor?.id ?? "actor"),
+        name: String(actor?.name ?? "Actor"),
+        x: 0,
+        y: 0,
+        elevationFt: 0,
+        levelId: null,
+        disposition: fallbackActorDisposition,
+      };
+  const actorSize = String(options?.actorSize ?? actor?.system?.traits?.size ?? "med");
+
+  const allPlaceables = Array.from(canvasRef?.tokens?.placeables ?? []);
+  const placeablesById = new Map();
+  for (const tok of allPlaceables) {
+    const id = String(tok?.document?.id ?? tok?.id ?? "");
+    if (id) placeablesById.set(id, tok);
+  }
+  if (actorToken) {
+    const id = String(actorToken?.document?.id ?? actorToken?.id ?? "");
+    if (id) placeablesById.set(id, actorToken);
+  }
+
+  const mode = options?.mode ?? (options?.placedRegion || options?.placedOriginPx || options?.areaMode ? "area-demoralize" : "demoralize");
+  const radiusFt = Number(options?.radiusFt ?? 30) || 30;
+  const shape = options?.shape === "cone" ? "cone" : "emanation";
+  const affects = options?.affects ?? "enemies";
+
+  // Resolve candidate tokens: explicit `targets`, placed `RegionDocumentPF.getTokensWithin`, or canvas placeables
+  let rawTargetTokens;
+  if (Array.isArray(options?.targets)) {
+    rawTargetTokens = options.targets;
+  }
+  else if (options?.placedRegion && typeof options.placedRegion.getTokensWithin === "function") {
+    rawTargetTokens = Array.from(options.placedRegion.getTokensWithin({
+      checkElevation: true,
+      checkLoE: options?.requiresLineOfEffect !== false,
+      radiusFt,
+      excludeHiddenForPlayers: false,
+    }));
+  }
+  else {
+    rawTargetTokens = allPlaceables;
+  }
+
+  for (const tok of rawTargetTokens) {
+    const id = String(tok?.document?.id ?? tok?.id ?? "");
+    if (id && !placeablesById.has(id)) placeablesById.set(id, tok);
+  }
+
+  let placedOrigin = options?.placedOrigin;
+  const placedOriginPxById = new Map();
+  if (!placedOrigin && options?.placedOriginPx) {
+    placedOrigin = {
+      x: Math.floor(Number(options.placedOriginPx.x) / gridSizePx),
+      y: Math.floor(Number(options.placedOriginPx.y) / gridSizePx),
+      elevationFt: Number(options?.elevationFt ?? spatialActorToken.elevationFt ?? 0),
+      levelId: options?.levelId === undefined ? spatialActorToken.levelId : options.levelId,
+      ...(Number.isFinite(Number(options?.facingDeg)) ? { facingDeg: Number(options.facingDeg) } : {}),
+    };
+    placedOriginPxById.set(`${spatialActorToken.id}:placed-origin`, {
+      x: Number(options.placedOriginPx.x),
+      y: Number(options.placedOriginPx.y),
+    });
+  }
+  else if (!placedOrigin && options?.placedRegion?.shapes?.[0]) {
+    const s0 = options.placedRegion.shapes[0];
+    if (typeof s0.x === "number" && typeof s0.y === "number") {
+      const ox = s0.type === "rectangle" && typeof s0.width === "number" ? s0.x + s0.width / 2 : s0.x;
+      const oy = s0.type === "rectangle" && typeof s0.height === "number" ? s0.y + s0.height / 2 : s0.y;
+      const rawLevels = options.placedRegion.levels ? Array.from(options.placedRegion.levels).filter(Boolean) : [];
+      placedOrigin = {
+        x: Math.floor(ox / gridSizePx),
+        y: Math.floor(oy / gridSizePx),
+        elevationFt: Number.isFinite(Number(options.placedRegion.elevation?.bottom))
+          ? Number(options.placedRegion.elevation.bottom)
+          : (spatialActorToken.elevationFt ?? 0),
+        levelId: rawLevels.length > 0 ? String(rawLevels[0]) : (spatialActorToken.levelId ?? null),
+      };
+      placedOriginPxById.set(`${spatialActorToken.id}:placed-origin`, { x: ox, y: oy });
+    }
+  }
+
+  const loePred = runtime.checkLineOfEffect
+    ?? createFoundryAuraLoEPredicate(placeablesById, runtime, placedOriginPxById);
+  const checkLineOfEffect = loePred ? (e, t) => loePred(e, t, { rule: { requiresLineOfEffect: true } }) : undefined;
+
+  const detectedMods = actor
+    ? detectActorDemoralizeModifiers(Array.from(actor.items ?? []), actor.flags)
+    : null;
+
+  const actorInput = {
+    token: spatialActorToken,
+    size: actorSize,
+    checkTotal: Number(options?.checkTotal ?? 0),
+    sizeModifierAlreadyApplied: Boolean(options?.sizeModifierAlreadyApplied),
+    bonusDurationRounds: Number(options?.bonusDurationRounds ?? detectedMods?.bonusDurationRounds ?? 0),
+    allowFearEscalation: options?.allowFearEscalation === undefined
+      ? Boolean(detectedMods?.allowFearEscalation)
+      : Boolean(options.allowFearEscalation),
+    ...(options?.nonlethalDamageDealt === undefined ? {} : { nonlethalDamageDealt: Number(options.nonlethalDamageDealt) }),
+    ...(options?.isCriticalHit === undefined ? {} : { isCriticalHit: Boolean(options.isCriticalHit) }),
+    ...(options?.frightenThresholdRounds === undefined
+      ? (detectedMods?.frightenThresholdRounds === null || detectedMods?.frightenThresholdRounds === undefined
+          ? {}
+          : { frightenThresholdRounds: detectedMods.frightenThresholdRounds })
+      : { frightenThresholdRounds: options.frightenThresholdRounds }),
+    ...(options?.conditionId ? { conditionId: options.conditionId } : {}),
+    ...(options?.label ? { label: String(options.label) } : {}),
+    mode,
+  };
+
+  const candidates = rawTargetTokens
+    .filter(Boolean)
+    .map((tok) => {
+      const targetInput = buildDemoralizeTargetFromPlaceable(tok, gridSizePx, sceneId, registry);
+      if (detectedMods?.hasDraconicMalice && !targetInput.fearImmunitySuppressed) {
+        return { ...targetInput, fearImmunitySuppressed: true };
+      }
+      return targetInput;
+    });
+
+  let result;
+  if (mode === "demoralize" && !placedOrigin && Array.isArray(options?.targets)) {
+    const outcomes = candidates.map((cand) => evaluateDemoralizeTarget(actorInput, cand, {
+      maxRangeFt: radiusFt,
+      gridFeetPerSquare,
+      requiresVisual: options?.requiresVisual ?? true,
+      requiresAudible: options?.requiresAudible ?? true,
+      requiresLineOfEffect: options?.requiresLineOfEffect ?? true,
+      ...(Array.isArray(runtime.blockers) ? { blockers: runtime.blockers } : {}),
+      ...(checkLineOfEffect ? { checkLineOfEffect } : {}),
+    }));
+    result = {
+      mode: "demoralize",
+      label: actorInput.label ?? "Demoralize (Intimidate)",
+      sourceId: `action:demoralize:${spatialActorToken.id}`,
+      emitterTokenId: spatialActorToken.id,
+      radiusFt,
+      shape: "emanation",
+      affects,
+      baseCheckTotal: Math.trunc(actorInput.checkTotal),
+      isPlacedOrigin: false,
+      targets: outcomes,
+      affectedTargets: outcomes.filter((o) => o.applied),
+      resistedTargets: outcomes.filter((o) => o.resisted),
+      skippedTargets: outcomes.filter((o) => o.skippedReason !== null),
+      citation: { book: "Core Rulebook", page: 99, originalBookVerified: false },
+    };
+  }
+  else {
+    result = evaluateAreaDemoralize(actorInput, candidates, {
+      radiusFt,
+      shape,
+      affects,
+      gridFeetPerSquare,
+      requiresVisual: options?.requiresVisual ?? true,
+      requiresAudible: options?.requiresAudible ?? true,
+      requiresLineOfEffect: options?.requiresLineOfEffect ?? true,
+      ...(Number.isFinite(Number(options?.coneAngleDeg)) ? { coneAngleDeg: Number(options.coneAngleDeg) } : {}),
+      ...(placedOrigin ? { placedOrigin } : {}),
+      ...(Array.isArray(runtime.blockers) ? { blockers: runtime.blockers } : {}),
+      ...(checkLineOfEffect ? { checkLineOfEffect } : {}),
+    });
+  }
+
+  const playerCard = buildDemoralizeChatCardViewModel(result, { viewer: "player" });
+  const gmCard = buildDemoralizeChatCardViewModel(result, { viewer: "gm" });
+
+  // GM-authoritative condition application (non-escalating shaken with rolled round duration)
+  const isActiveGM = Boolean(
+    gameRef?.user?.isActiveGM
+    ?? (gameRef?.user?.isGM && !runtime.requireExplicitActiveGM),
+  );
+  const appliedTokenIds = [];
+  if (options?.applyConditions !== false && (isActiveGM || typeof options?.applyCondition === "function")) {
+    for (const action of gmCard.gmApplyActions) {
+      const targetPlaceable = placeablesById.get(action.targetTokenId);
+      const targetActor = targetPlaceable?.actor ?? targetPlaceable?.document?.actor ?? null;
+      if (!targetActor) continue;
+
+      if (typeof options?.applyCondition === "function") {
+        await options.applyCondition(targetActor, action, targetPlaceable);
+        appliedTokenIds.push(action.targetTokenId);
+      }
+      else if (typeof targetActor.setCondition === "function") {
+        await targetActor.setCondition(action.conditionId, true, {
+          duration: { rounds: action.durationRounds },
+          allowFearEscalation: action.allowFearEscalation,
+          sourceId: action.sourceId,
+          flags: {
+            "pf1-next": {
+              allowFearEscalation: action.allowFearEscalation,
+              sourceId: action.sourceId,
+              demoralizeDurationRounds: action.durationRounds,
+            },
+          },
+        });
+        appliedTokenIds.push(action.targetTokenId);
+      }
+      else if (typeof targetActor.toggleStatusEffect === "function") {
+        await targetActor.toggleStatusEffect(action.conditionId, { active: true });
+        appliedTokenIds.push(action.targetTokenId);
+      }
+    }
+  }
+
+  return {
+    result,
+    playerCard,
+    gmCard,
+    appliedTokenIds,
   };
 }

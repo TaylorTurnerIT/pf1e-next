@@ -40,6 +40,8 @@ export * from "./sheets/strikes-part";
 export * from "./sheets/roll-options-dock";
 export * from "./sheets/npc-compact-sheet";
 export * from "./components/modifier-popover";
+export * from "./components/portal-tooltip";
+export * from "./components/tooltip-catalog";
 export * from "./apps/disbelief-tracker";
 export * from "./apps/metamagic-drawer";
 export * from "./apps/build-inspector";

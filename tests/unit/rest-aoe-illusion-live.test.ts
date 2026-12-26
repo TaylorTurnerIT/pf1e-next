@@ -794,6 +794,22 @@ describe("Stage 3 #10 & #12 — Smart Rest, AoE Aiming & GM Illusion Launcher", 
       const rai1Player = countVisibleAoETargets(rai1Tokens, { isGM: false, casterDisposition: 1, viewerLevelId: "lvl-0" });
       expect(rai1Player.visibleTokenIds).toEqual(["vis-ok"]);
       expect(rai1Player.foes).toBe(1);
+
+      // Secret (-2) caster treats Hostile (-1) as allies and Friendly (+1) as foes; Neutral (0) caster keeps Neutral tokens neutral
+      const mixedTokens = [
+        { id: "pc-1", visible: true, document: { id: "pc-1", disposition: 1, hidden: false, levelId: "lvl-0" } },
+        { id: "mob-1", visible: true, document: { id: "mob-1", disposition: -1, hidden: false, levelId: "lvl-0" } },
+        { id: "civ-1", visible: true, document: { id: "civ-1", disposition: 0, hidden: false, levelId: "lvl-0" } },
+      ];
+      const secretCasterSummary = countVisibleAoETargets(mixedTokens, { isGM: true, casterDisposition: -2, viewerLevelId: "lvl-0" });
+      expect(secretCasterSummary.foes).toBe(1);
+      expect(secretCasterSummary.allies).toBe(1);
+      expect(secretCasterSummary.neutral).toBe(1);
+
+      const neutralCasterSummary = countVisibleAoETargets(mixedTokens, { isGM: true, casterDisposition: 0, viewerLevelId: "lvl-0" });
+      expect(neutralCasterSummary.neutral).toBe(1);
+      expect(neutralCasterSummary.allies).toBe(0);
+      expect(neutralCasterSummary.foes).toBe(2);
     });
 
     it("enforces Selective Spell cap and blocks excluding hidden NPCs", () => {

@@ -575,7 +575,7 @@ function getUntypedAbilityMod(entry: NormalizedEntry): AbilityKey | null {
   if (entry.abilitySource === null) {
     return null;
   }
-  if (entry.abilityDerivation === "typedFromAbility") {
+  if (entry.abilityDerivation !== "untypedAbilityMod") {
     return null;
   }
   return entry.abilitySource;

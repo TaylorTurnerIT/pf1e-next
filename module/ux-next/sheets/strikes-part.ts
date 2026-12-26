@@ -26,6 +26,11 @@ import {
   type StrikeRollOptionsInput,
   type UnifiedStrikeViewModel,
 } from "../../combat-next/strike-factory";
+import {
+  getGripTooltipRef,
+  getManeuverTooltipRef,
+  getTraitTooltipRef,
+} from "../components/tooltip-catalog";
 
 export const STRIKES_NEXT_TEMPLATE = "systems/pf1-next/templates/actors/parts/strikes-next.hbs" as const;
 
@@ -88,6 +93,7 @@ const TRAIT_DISPLAY_LABELS: Readonly<Record<string, string>> = Object.freeze({
   chaotic: "Chaotic",
   epic: "Epic",
   ghostTouch: "Ghost Touch",
+  "brilliant-energy": "Brilliant Energy",
   reach: "Reach",
   finesse: "Finesse",
   "clustered-shots": "Clustered Shots",
@@ -118,6 +124,13 @@ export interface StrikeGripButtonView {
   readonly value: WeaponGrip;
   readonly label: string;
   readonly active: boolean;
+  readonly tooltipRef: string | null;
+}
+
+export interface StrikeInspectTraitView {
+  readonly key: string;
+  readonly label: string;
+  readonly tooltipRef: string | null;
 }
 
 export interface StrikeAttackChipView {
@@ -149,6 +162,7 @@ export interface StrikeInspectView {
   readonly critConfirmLabel: string | null;
   readonly reachOrRangeLabel: string | null;
   readonly traitLabels: readonly string[];
+  readonly traits: readonly StrikeInspectTraitView[];
   readonly hasTraits: boolean;
   readonly attackTotalLabel: string;
   readonly attackModifiers: readonly StrikeInspectModifierLine[];
@@ -191,6 +205,7 @@ export interface ManeuverChipView {
   readonly bonus: number;
   readonly formattedBonus: string;
   readonly ariaLabel: string;
+  readonly tooltipRef: string | null;
 }
 
 export interface CombinedRoutineBarView {
@@ -300,7 +315,12 @@ function buildInspectView(strike: UnifiedStrikeViewModel): StrikeInspectView {
     statusNotes.push("Broken (-2 attack/damage, 20/×2)");
   }
 
-  const traitLabels = strike.traits.map(formatTraitLabel);
+  const traits: StrikeInspectTraitView[] = strike.traits.map((traitKey) => ({
+    key: traitKey,
+    label: formatTraitLabel(traitKey),
+    tooltipRef: getTraitTooltipRef(traitKey),
+  }));
+  const traitLabels = traits.map((t) => t.label);
 
   return {
     critSummary: strike.critSummary,
@@ -309,7 +329,8 @@ function buildInspectView(strike: UnifiedStrikeViewModel): StrikeInspectView {
       : null,
     reachOrRangeLabel,
     traitLabels,
-    hasTraits: traitLabels.length > 0,
+    traits,
+    hasTraits: traits.length > 0,
     attackTotalLabel: formatSignedBonus(strike.breakdown.attackTotal),
     attackModifiers,
     hasDamageBreakdown: strike.damageParts.length > 0,
@@ -350,6 +371,7 @@ function toStrikeRowView(
       value: g,
       label: GRIP_SHORT_LABELS[g] ?? g,
       active: g === strike.grip,
+      tooltipRef: getGripTooltipRef(g),
     }))
     : [];
 
@@ -430,6 +452,7 @@ export function prepareStrikesContext(input: PrepareStrikesContextInput): Strike
         bonus,
         formattedBonus,
         ariaLabel: `${strike.label} combat maneuver (${formattedBonus})`,
+        tooltipRef: getManeuverTooltipRef(strike.maneuverId),
       });
     } else {
       strikeRows.push(toStrikeRowView(strike, inspectedStrikeId));

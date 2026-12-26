@@ -2895,7 +2895,21 @@ export class ActorPF extends foundry.documents.Actor {
       }
     }
 
-    const effectiveRollOptionToggles = this.flags?.["pf1-next"]?.rollOptions ?? this.flags?.pf1?.rollOptions ?? {};
+    const effectiveRollOptionToggles = (() => {
+      const merged = {};
+      const activeStances = this.flags?.["pf1-next"]?.activeStances;
+      if (Array.isArray(activeStances)) {
+        for (const opt of activeStances) {
+          const key = String(opt ?? "").trim();
+          if (key) merged[key] = true;
+        }
+      }
+      const explicitRollOptions = this.flags?.["pf1-next"]?.rollOptions ?? this.flags?.pf1?.rollOptions;
+      if (explicitRollOptions && typeof explicitRollOptions === "object") {
+        Object.assign(merged, explicitRollOptions);
+      }
+      return merged;
+    })();
     const primaryStoredChoices = this.flags?.["pf1-next"]?.choices ?? this.flags?.pf1?.choices ?? {};
     const effectiveStoredChoices = this.flags?.pf1?.choices && this.flags?.["pf1-next"]?.choices
       ? { ...this.flags.pf1.choices, ...primaryStoredChoices }

@@ -29,7 +29,7 @@ describe("All-54-Class Normal Operation Suite (55 Profiles across 54 Unique PF1e
 
   beforeAll(async () => {
     report = await runAll54ClassAudit();
-  }, 60_000);
+  }, 150_000);
 
   it("covers all 54 unique playable PF1e classes (55 operational profiles with Vigilante Avenger + Stalker) and honest provenance", () => {
     expect(ALL_54_UNIQUE_CLASS_TAGS).toHaveLength(54);

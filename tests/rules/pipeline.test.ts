@@ -1,5 +1,6 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
+import { assertFuzz } from "../fuzz/_fuzz-config";
 
 import {
   PF1_BONUS_TYPES,
@@ -603,7 +604,7 @@ describe("5-Stage Acyclic ActorPreparationPipeline", () => {
       sourceLabel: fc.constantFrom("Source A", "Source B", "Source C"),
     });
 
-    fc.assert(
+    assertFuzz(
       fc.property(fc.array(entryArb, { minLength: 2, maxLength: 18 }), (entries) => {
         const l1 = new RulesBonusLedger();
         l1.addAll(entries);
@@ -615,7 +616,7 @@ describe("5-Stage Acyclic ActorPreparationPipeline", () => {
 
         expect([...r1.totals.entries()]).toEqual([...r2.totals.entries()]);
       }),
-      { numRuns: 100 },
+      { baseRuns: 100, fileHint: "tests/rules/pipeline.test.ts" },
     );
   });
 });

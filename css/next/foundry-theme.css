@@ -200,6 +200,9 @@
     --pf1n-chat-dark-whisper-border: var(--pf1n-whisper-border);
     --pf1n-chat-dark-blind-bg: var(--pf1n-blind-bg);
     --pf1n-chat-dark-blind-border: var(--pf1n-blind-border);
+    --pf1n-chat-dark-shadow-floating: var(--pf1n-shadow-floating);
+    --pf1n-chat-dark-tooltip-bg: var(--pf1n-tooltip-bg);
+    --pf1n-chat-dark-tooltip-border: var(--pf1n-tooltip-border);
   }
 
   body.theme-dark #chat .chat-log,
@@ -268,6 +271,9 @@
     --pf1n-whisper-border: var(--pf1n-chat-dark-whisper-border);
     --pf1n-blind-bg: var(--pf1n-chat-dark-blind-bg);
     --pf1n-blind-border: var(--pf1n-chat-dark-blind-border);
+    --pf1n-shadow-floating: var(--pf1n-chat-dark-shadow-floating);
+    --pf1n-tooltip-bg: var(--pf1n-chat-dark-tooltip-bg);
+    --pf1n-tooltip-border: var(--pf1n-chat-dark-tooltip-border);
   }
 
   body.theme-dark #chat .chat-message,

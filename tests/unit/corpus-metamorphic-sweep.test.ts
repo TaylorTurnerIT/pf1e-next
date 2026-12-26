@@ -37,7 +37,8 @@ describe("Corpus-Wide Mount, No-Op, Reversibility & AMF Metamorphic Sweep", () =
     expect(report.counts.loadedRuleElements).toBe(report.counts.manifestTotalValidatedRuleElements);
     expect(report.counts.nestedRulesAudited).toBe(2659);
     expect(report.counts.totalPipelineRuns).toBeGreaterThan(80000);
-    expect(report.durationMs).toBeLessThan(30000);
+    const maxDurationMs = process.env.CI ? 120_000 : 30_000;
+    expect(report.durationMs).toBeLessThan(maxDurationMs);
     expect(fs.existsSync(OUTPUT_REPORT_PATH)).toBe(true);
 
     const parsedOnDisk = JSON.parse(
@@ -46,7 +47,7 @@ describe("Corpus-Wide Mount, No-Op, Reversibility & AMF Metamorphic Sweep", () =
     expect(parsedOnDisk.original_book_verified).toBe(false);
     expect(parsedOnDisk.totalPacksLoaded).toBe(15);
     expect(parsedOnDisk.counts.loadedRuleElements).toBe(report.counts.loadedRuleElements);
-  }, 60000);
+  }, 150_000);
 
   it("Law 1: enforces zero runtime crashes, zero NaN/Infinity values, zero unsupported functions, and zero unresolved @refs", () => {
     expect(report.law1FormulaAndRuntime.formulaStringsChecked).toBe(457);

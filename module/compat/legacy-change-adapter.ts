@@ -603,6 +603,10 @@ function detectAbilitySource(formula: string | number): AbilityKey | null {
   return ABILITY_SET.has(lowered) ? (lowered as AbilityKey) : null;
 }
 
+function ownLookup<V>(record: Readonly<Record<string, V>>, key: string): V | undefined {
+  return Object.hasOwn(record, key) ? record[key] : undefined;
+}
+
 /**
  * Normalizes a legacy `pf1` `buffTargets` / `contextNoteTargets` key into a
  * canonical PF1e-Next selector string.
@@ -613,7 +617,7 @@ export function normalizeLegacyTarget(rawTarget: string): NormalizedTargetResult
     return { selector: "legacy:unknown", mapped: false };
   }
 
-  const direct = LEGACY_TARGET_MAP[target];
+  const direct = ownLookup(LEGACY_TARGET_MAP, target);
   if (direct !== undefined) {
     return { selector: direct, mapped: true };
   }
@@ -642,7 +646,7 @@ export function normalizeLegacyTarget(rawTarget: string): NormalizedTargetResult
     const segments = rest.split(".").filter((seg) => seg.length > 0);
     if (segments.length > 0) {
       const first = segments[0]!;
-      const expandedFirst = LEGACY_SKILL_ABBREVIATIONS[first] ?? first;
+      const expandedFirst = ownLookup(LEGACY_SKILL_ABBREVIATIONS, first) ?? first;
       const expandedSegments = [
         ...expandedFirst.split("."),
         ...segments.slice(1),
@@ -652,7 +656,7 @@ export function normalizeLegacyTarget(rawTarget: string): NormalizedTargetResult
   }
 
   // Legacy bare 3-letter skill key
-  const legacySkill = LEGACY_SKILL_ABBREVIATIONS[target];
+  const legacySkill = ownLookup(LEGACY_SKILL_ABBREVIATIONS, target);
   if (legacySkill !== undefined) {
     const expanded = legacySkill
       .split(".")
@@ -807,14 +811,14 @@ function normalizeBypassTrait(raw: string): string | null {
     return null;
   }
   const lowered = trimmed.toLowerCase().replace(/\s+/g, " ");
-  return BYPASS_TRAIT_ALIASES[lowered] ?? trimmed;
+  return ownLookup(BYPASS_TRAIT_ALIASES, lowered) ?? trimmed;
 }
 
 function normalizeEnergyType(raw: string): string | null {
   const trimmed = raw.trim();
   if (!trimmed || trimmed === "-" || trimmed === "—") return null;
   const lowered = trimmed.toLowerCase().replace(/\s+/g, " ");
-  return ENERGY_TYPE_ALIASES[lowered] ?? lowered;
+  return ownLookup(ENERGY_TYPE_ALIASES, lowered) ?? lowered;
 }
 
 function isReadonlyArray(value: unknown): value is readonly unknown[] {
@@ -1117,7 +1121,7 @@ export class LegacyChangeAdapter {
         continue;
       }
 
-      const spec = CHANGE_FLAG_SPECS[flag];
+      const spec = ownLookup(CHANGE_FLAG_SPECS, flag);
       if (spec) {
         const rule: RollOptionRule = {
           key: "RollOption",

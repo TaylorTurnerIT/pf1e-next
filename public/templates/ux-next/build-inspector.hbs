@@ -16,7 +16,7 @@
         <span class="pf1-next-drawer-sep" aria-hidden="true">·</span>
         <span>{{inspectorRoleLabel}}</span>
         <span class="pf1-next-drawer-sep" aria-hidden="true">·</span>
-        <span>Defense Balance {{defenseBalanceScore}}/100</span>
+        <span tabindex="0" data-tt-ref="bldr:defense-balance">Defense Balance {{defenseBalanceScore}}/100</span>
       </p>
     </div>
     <button
@@ -196,9 +196,9 @@
               <th scope="col">Stat</th>
               <th scope="col" class="is-num">Current</th>
               <th scope="col">Band</th>
-              <th scope="col" class="is-num">Low-Op</th>
-              <th scope="col" class="is-num">Standard</th>
-              <th scope="col" class="is-num">High-Op</th>
+              <th scope="col" class="is-num"><span tabindex="0" data-tt-ref="insp:op-low">Low-Op</span></th>
+              <th scope="col" class="is-num"><span tabindex="0" data-tt-ref="insp:op-standard">Standard</span></th>
+              <th scope="col" class="is-num"><span tabindex="0" data-tt-ref="insp:op-high">High-Op</span></th>
             </tr>
           </thead>
           <tbody>

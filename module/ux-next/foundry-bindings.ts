@@ -202,6 +202,8 @@ import {
   sanitizeMovementCardStateForPublic,
   type MovementAooCardState,
 } from "./chat/movement-aoo-card";
+import { installLazyPortalTooltips } from "./components/portal-tooltip";
+import { registerDefaultTooltipDefinitions } from "./components/tooltip-catalog";
 
 export {
   ATTACK_NEXT_CARD_TEMPLATE,
@@ -2685,11 +2687,49 @@ export function registerPF1NextRuntime(
   };
   bindSystemSocket();
 
+  // Register static tooltip definitions immediately (pure in-memory) so early sheets resolve `data-tt-ref`.
+  registerDefaultTooltipDefinitions();
+
+  const installFoundryTooltips = (): void => {
+    installLazyPortalTooltips({
+      includeAllDataTooltip: false,
+      onFoundryTooltipDeactivate: () => {
+        const tooltipMgr = (runtime.game as { tooltip?: { deactivate?: () => void } } | undefined)?.tooltip;
+        try {
+          tooltipMgr?.deactivate?.();
+        } catch {
+          // Ignore host tooltip errors during teardown or headless mocks
+        }
+      },
+      localize: (text: string) => {
+        const i18n = (
+          runtime.game as {
+            i18n?: { has?: (key: string) => boolean; localize?: (key: string) => string };
+          } | undefined
+        )?.i18n;
+        if (!i18n || typeof i18n.localize !== "function") return text;
+        try {
+          if (typeof i18n.has === "function") {
+            return i18n.has(text) ? i18n.localize(text) : text;
+          }
+          return i18n.localize(text);
+        } catch {
+          return text;
+        }
+      },
+    });
+  };
+  if ((runtime.game as { ready?: boolean } | undefined)?.ready) {
+    installFoundryTooltips();
+  }
+
   // 4. Attach PF1e-Next cast/attack-time GM snapshot capture, per-viewer privacy hydration, & interactive chat-card delegation
   let registeredChatHook = false;
   if (typeof runtime.Hooks?.on === "function") {
     runtime.Hooks.on("ready", () => {
       bindSystemSocket();
+      registerDefaultTooltipDefinitions();
+      installFoundryTooltips();
       if (isActiveGmRuntime(runtime)) {
         void acquireGmWriterLease(runtime).then((lease) => {
           if (lease.acquired) {

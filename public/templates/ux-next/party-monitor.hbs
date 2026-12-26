@@ -116,7 +116,7 @@
                     {{#if hasConditions}}
                       <div class="pf1-pm-conditions" role="list" aria-label="{{name}} active conditions">
                         {{#each conditions}}
-                          <span class="pf1n-tag pf1n-tag--warn pf1-pm-cond-chip" role="listitem" data-condition-id="{{id}}">{{label}}</span>
+                          <span class="pf1n-tag pf1n-tag--warn pf1-pm-cond-chip" role="listitem" tabindex="0" data-condition-id="{{id}}" data-tt-ref="cond:{{#if (eq id "blind")}}blinded{{else if (eq id "deaf")}}deafened{{else if (eq id "flatfooted")}}flat-footed{{else if (eq id "flat_footed")}}flat-footed{{else if (eq id "sleep")}}unconscious{{else if (eq id "energydrain")}}energy-drained{{else if (eq id "energy_drained")}}energy-drained{{else if (eq id "energy-drain")}}energy-drained{{else}}{{id}}{{/if}}">{{label}}</span>
                         {{/each}}
                       </div>
                     {{/if}}
@@ -187,11 +187,11 @@
               <span class="pf1-pm-kpi-value">{{encounterTuner.winProbabilityPct}}%</span>
             </div>
             <div class="pf1n-card pf1-pm-kpi" role="listitem">
-              <span class="pf1-pm-kpi-label">TPK Risk</span>
+              <span class="pf1-pm-kpi-label">TPK Risk <button type="button" class="pf1n-detail-tip" data-tt-ref="gm:tpk-risk" aria-label="Total Party Kill risk"><span aria-hidden="true">i</span></button></span>
               <span class="pf1-pm-kpi-value">{{encounterTuner.tpkRiskPct}}%</span>
             </div>
             <div class="pf1n-card pf1-pm-kpi" role="listitem">
-              <span class="pf1-pm-kpi-label">PC Down</span>
+              <span class="pf1-pm-kpi-label">PC Down <button type="button" class="pf1n-detail-tip" data-tt-ref="gm:pc-down" aria-label="Player character down risk"><span aria-hidden="true">i</span></button></span>
               <span class="pf1-pm-kpi-value">{{encounterTuner.pcDownRiskPct}}%</span>
             </div>
             <div class="pf1n-card pf1-pm-kpi" role="listitem">
@@ -199,7 +199,7 @@
               <span class="pf1-pm-kpi-value">{{encounterTuner.expectedRounds}}</span>
             </div>
             <div class="pf1n-card pf1-pm-kpi{{#if encounterTuner.spotlightImbalanced}} is-flagged{{/if}}" role="listitem">
-              <span class="pf1-pm-kpi-label">Spotlight Gini</span>
+              <span class="pf1-pm-kpi-label">Spotlight Gini <button type="button" class="pf1n-detail-tip" data-tt-ref="gm:spotlight-gini" aria-label="Spotlight Gini inequality index"><span aria-hidden="true">i</span></button></span>
               <span class="pf1-pm-kpi-value">{{encounterTuner.spotlightGiniFormatted}}</span>
             </div>
           </div>
