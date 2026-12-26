@@ -153,12 +153,22 @@ export function buildTargetCombatProfile(
   isProne: boolean;
 } | null;
 
+export interface QuickTargetCandidate {
+  tokenId: string;
+  name: string;
+  distFt: number;
+  disposition: "friendly" | "hostile" | "neutral";
+  dispositionLabel: "Friendly" | "Hostile" | "Neutral";
+  incapacitated: boolean;
+}
+
 export interface LiveTacticalSituation {
   hasAttackerToken: boolean;
   hasTargetToken: boolean;
   autoTargeted?: boolean;
   autoTargetTiedCount?: number;
   noMeleeEnemyInReach?: boolean;
+  quickTargetCandidates?: QuickTargetCandidate[];
   attackerToken: unknown;
   targetToken: unknown;
   targetName: string | null;

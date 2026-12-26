@@ -1753,7 +1753,28 @@ export function selectSelectiveExcludedIds(
   }
 
   const excluded = new Set();
-  const allyDisposition = casterIsNpc ? "hostile" : "friendly";
+  let allyDisposition = casterIsNpc ? "hostile" : "friendly";
+  if (options?.casterDisposition !== undefined && options?.casterDisposition !== null) {
+    const rawDisp = options.casterDisposition;
+    if (typeof rawDisp === "string") {
+      switch (rawDisp.trim().toLowerCase()) {
+        case "friendly":
+          allyDisposition = "friendly";
+          break;
+        case "hostile":
+        case "secret":
+          allyDisposition = "hostile";
+          break;
+        case "neutral":
+          return [];
+      }
+    }
+    else if (typeof rawDisp === "number" && Number.isFinite(rawDisp)) {
+      if (rawDisp >= 1) allyDisposition = "friendly";
+      else if (rawDisp <= -1) allyDisposition = "hostile";
+      else return [];
+    }
+  }
   for (const t of targetInputs ?? []) {
     if (excluded.size >= cap) break;
     const id = String(t?.id ?? "");
@@ -3487,6 +3508,7 @@ export async function executeSpellCast({
     {
       isGM: resolvedIsGM,
       allowAutoFallback: !(callerHasExplicit || capture.hadExplicitSelectiveExclusions === true),
+      casterDisposition: casterToken?.document?.disposition ?? actor?.prototypeToken?.disposition,
     },
   );
 

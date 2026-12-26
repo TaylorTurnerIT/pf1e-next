@@ -2858,6 +2858,42 @@ function classifyTokenDisposition(doc) {
   return "neutral";
 }
 
+function isOpposingDispositionForAutoTarget(attackerDisp, candidateDisp) {
+  // Never auto-target SECRET (-2, e.g. Traps / secret-faction NPCs) or Neutral bystanders!
+  if (candidateDisp === "secret" || candidateDisp === "neutral") return false;
+  if (attackerDisp === "friendly") return candidateDisp === "hostile";
+  // Both Hostile (-1) and Secret (-2, e.g. ambush monsters/traps) oppose Friendly (+1) PCs.
+  if (attackerDisp === "hostile" || attackerDisp === "secret") return candidateDisp === "friendly";
+  // Neutral (0) attackers have no automatic opposing side and require explicit targeting.
+  return false;
+}
+
+function resolveActorTokenDisposition(actor, explicitDisposition = null) {
+  if (explicitDisposition !== null && explicitDisposition !== undefined) {
+    if (typeof explicitDisposition === "string") {
+      const normalized = explicitDisposition.trim().toLowerCase();
+      if (normalized === "friendly" || normalized === "hostile" || normalized === "neutral" || normalized === "secret") {
+        return normalized;
+      }
+    }
+    if (typeof explicitDisposition === "number" && Number.isFinite(explicitDisposition)) {
+      return classifyTokenDisposition({ disposition: explicitDisposition });
+    }
+  }
+  const tokenDoc = actor?.token ?? actor?.getActiveTokens?.()?.[0]?.document ?? null;
+  if (tokenDoc && tokenDoc.disposition !== undefined && tokenDoc.disposition !== null) {
+    return classifyTokenDisposition(tokenDoc);
+  }
+  const protoDisp = actor?.prototypeToken?.disposition;
+  if (protoDisp !== undefined && protoDisp !== null) {
+    return classifyTokenDisposition({ disposition: protoDisp });
+  }
+  if (actor?.type === "npc" && actor?.hasPlayerOwner !== true) {
+    return "hostile";
+  }
+  return "friendly";
+}
+
 /**
  * Zero-Wire-safe visibility guard for injecting target creature types/subtypes into
  * roll options for automatic `Bane` matching:
@@ -3102,11 +3138,7 @@ function isEnemyTokenEligibleForAutoTarget(candidate, attackerToken, attackerDis
   if (!isTokenVisiblyTargetable(candidate, attackerToken, isViewerGM)) return false;
   const doc = candidate.document ?? candidate;
   const candDisp = classifyTokenDisposition(doc);
-  // Never auto-target SECRET (-2, e.g. Traps / secret-faction NPCs) or Neutral bystanders!
-  if (candDisp === "secret" || candDisp === "neutral") return false;
-  return attackerDisposition === "hostile"
-    ? candDisp === "friendly"
-    : candDisp === "hostile";
+  return isOpposingDispositionForAutoTarget(attackerDisposition, candDisp);
 }
 
 /**
@@ -3173,6 +3205,7 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
   let attackerTacticalPre = null;
   if (!targetToken && attackerToken) {
     attackerTacticalPre = adaptFoundryTokenToTactical(attackerToken, gridSizePx, strike, activeStances);
+    const attackerExactDisp = classifyTokenDisposition(attackerToken.document ?? attackerToken);
     const firearmDecision = resolveFirearmRangeDecision({
       isFirearm: Boolean(strike?.isFirearm),
       firearmEra: strike?.firearmEra ?? null,
@@ -3187,7 +3220,7 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
       : Infinity;
 
     const candidates = placeables
-      .filter((t) => isEnemyTokenEligibleForAutoTarget(t, attackerToken, attackerTacticalPre.disposition, isViewerGM))
+      .filter((t) => isEnemyTokenEligibleForAutoTarget(t, attackerToken, attackerExactDisp, isViewerGM))
       .map((t) => {
         const candTact = adaptFoundryTokenToTactical(t, gridSizePx);
         const spatial = evaluateTokenSpatialRelation(attackerToken, t, attackerTacticalPre, candTact, {
@@ -3221,12 +3254,11 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
       }
     }
     else if (isMelee) {
-      // Melee attack with no explicit target AND no eligible hostile enemy within legal reach -> blocked!
+      // Melee attack with no explicit target AND no eligible opposing enemy within legal reach -> blocked!
       // Evaluate viewer diagnostics AND public-audience diagnostics independently so GM-visible invisible
       // tokens NEVER leak into persisted public banners or public Out-of-Reach distance tags!
-      const attackerDisp = attackerTacticalPre.disposition;
-      const sameSideLabel = attackerDisp === "hostile" ? "Hostile" : "Friendly";
-      const targetSideLabel = attackerDisp === "hostile" ? "Friendly" : "Hostile";
+      const attackerDisp = attackerExactDisp;
+      const isHostileOrSecretAttacker = attackerDisp === "hostile" || attackerDisp === "secret";
 
       const computeNoMeleeDiag = (viewerCanSeeInvisible, usePublicNames) => {
         const diagCandidates = viewerCanSeeInvisible === isViewerGM
@@ -3257,6 +3289,10 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
         let adjacentNeutral = null;
         let adjacentSameSide = null;
         let adjacentIncapacitated = null;
+        let adjacentAnyForNeutral = null;
+        let adjacentIncapacitatedAny = null;
+        const quickTargets = [];
+
         if (!deadZoneEnemy) {
           for (const t of placeables) {
             if (!t || t.id === attackerToken?.id) continue;
@@ -3276,18 +3312,54 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
             });
             if (!nSpatial.inReach) continue;
 
-            if (isTokenIncapacitated(t)) {
-              const isHostileSide = attackerDisp === "hostile" ? tDisp === "friendly" : tDisp === "hostile";
-              if (isHostileSide && !adjacentIncapacitated) {
+            const tokId = String(t.id ?? tDoc.id ?? "");
+            const dispLabel = tDisp === "friendly" ? "Friendly" : (tDisp === "hostile" ? "Hostile" : "Neutral");
+            const incapacitated = isTokenIncapacitated(t);
+            const safeViewerName = getViewerSafeTokenName(t, viewerCanSeeInvisible, "a creature");
+            const safePublicName = getViewerSafeTokenName(t, false, "a creature", { publicAudience: true });
+
+            if (!usePublicNames && tokId) {
+              quickTargets.push({
+                tokenId: tokId,
+                name: safeViewerName,
+                distFt: nSpatial.distanceFt,
+                disposition: tDisp,
+                dispositionLabel: dispLabel,
+                incapacitated,
+              });
+            }
+
+            if (incapacitated) {
+              if (!adjacentIncapacitatedAny) {
+                adjacentIncapacitatedAny = {
+                  name: safeViewerName,
+                  publicName: safePublicName,
+                  distFt: nSpatial.distanceFt,
+                };
+              }
+              if (isOpposingDispositionForAutoTarget(attackerDisp, tDisp) && !adjacentIncapacitated) {
                 adjacentIncapacitated = {
-                  name: getViewerSafeTokenName(t, viewerCanSeeInvisible, "a creature"),
-                  publicName: getViewerSafeTokenName(t, false, "a creature", { publicAudience: true }),
+                  name: safeViewerName,
+                  publicName: safePublicName,
                   distFt: nSpatial.distanceFt,
                 };
               }
               continue;
             }
             if (!isTokenVisiblyTargetable(t, attackerToken, viewerCanSeeInvisible)) continue;
+
+            if (attackerDisp === "neutral") {
+              if (!adjacentAnyForNeutral) {
+                adjacentAnyForNeutral = {
+                  name: safeViewerName,
+                  publicName: safePublicName,
+                  distFt: nSpatial.distanceFt,
+                  dispositionLabel: dispLabel,
+                };
+              }
+              continue;
+            }
+
             if (tDisp === "neutral" && !adjacentNeutral) {
               adjacentNeutral = {
                 name: getViewerSafeTokenName(t, viewerCanSeeInvisible, "a neutral creature"),
@@ -3295,8 +3367,8 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
                 distFt: nSpatial.distanceFt,
               };
             }
-            else if (tDisp === attackerDisp && !adjacentSameSide) {
-              const fallbackAlly = attackerDisp === "hostile" ? "a hostile ally" : "a friendly token";
+            else if ((tDisp === attackerDisp || (attackerDisp === "secret" && tDisp === "hostile")) && !adjacentSameSide) {
+              const fallbackAlly = isHostileOrSecretAttacker ? "a hostile creature" : "a friendly token";
               adjacentSameSide = {
                 name: getViewerSafeTokenName(t, viewerCanSeeInvisible, fallbackAlly),
                 publicName: getViewerSafeTokenName(t, false, fallbackAlly, { publicAudience: true }),
@@ -3306,10 +3378,25 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
           }
         }
 
+        quickTargets.sort((a, b) => (Number(a.incapacitated) - Number(b.incapacitated)) || (a.distFt - b.distFt) || a.tokenId.localeCompare(b.tokenId));
+
         let message;
         if (deadZoneEnemy) {
           const dzName = usePublicNames ? deadZoneEnemy.publicName : deadZoneEnemy.name;
           message = `No enemy in reach — ${dzName} is adjacent (${deadZoneEnemy.distFt} ft.), inside your reach weapon's dead zone (threatens ${deadZoneEnemy.spatial.minReachFt}–${effectiveReachFt} ft.). Move or switch weapon.`;
+        }
+        else if (attackerDisp === "neutral") {
+          if (adjacentAnyForNeutral) {
+            const aName = usePublicNames ? adjacentAnyForNeutral.publicName : adjacentAnyForNeutral.name;
+            message = `Attacker is marked Neutral (auto-targeting disabled) — ${aName} is within ${effectiveReachFt} ft. melee reach (${adjacentAnyForNeutral.distFt} ft.). Press T to target it or use Override.`;
+          }
+          else if (adjacentIncapacitatedAny) {
+            const iName = usePublicNames ? adjacentIncapacitatedAny.publicName : adjacentIncapacitatedAny.name;
+            message = `Attacker is marked Neutral (auto-targeting disabled) — ${iName} is adjacent (${adjacentIncapacitatedAny.distFt} ft.) but unconscious or defeated. Press T to target it or use Override.`;
+          }
+          else {
+            message = `Attacker is marked Neutral (auto-targeting disabled) and no visible creature is within ${effectiveReachFt} ft. melee reach. Move closer and press T to target a token.`;
+          }
         }
         else if (adjacentNeutral && nearestEnemy) {
           const nName = usePublicNames ? adjacentNeutral.publicName : adjacentNeutral.name;
@@ -3323,11 +3410,27 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
         else if (adjacentSameSide && nearestEnemy) {
           const fName = usePublicNames ? adjacentSameSide.publicName : adjacentSameSide.name;
           const hName = usePublicNames ? nearestEnemy.publicName : nearestEnemy.name;
-          message = `No opposing enemy within ${effectiveReachFt} ft. melee reach — ${fName} is adjacent (${adjacentSameSide.distFt} ft.) but marked ${sameSideLabel}, and nearest enemy is ${hName} (${nearestEnemy.distFt} ft. away). Press T to target it or set its token Disposition to ${targetSideLabel}.`;
+          if (attackerDisp === "friendly") {
+            message = `No opposing enemy within ${effectiveReachFt} ft. melee reach — ${fName} is adjacent (${adjacentSameSide.distFt} ft.) and also marked Friendly (same side), and nearest enemy is ${hName} (${nearestEnemy.distFt} ft. away). Press T to target it or set its token Disposition to Hostile.`;
+          }
+          else if (attackerDisp === "hostile") {
+            message = `No opposing enemy within ${effectiveReachFt} ft. melee reach — ${fName} is adjacent (${adjacentSameSide.distFt} ft.) and also marked Hostile (same side), and nearest enemy is ${hName} (${nearestEnemy.distFt} ft. away). Press T to target it or use Override.`;
+          }
+          else {
+            message = `No opposing enemy within ${effectiveReachFt} ft. melee reach — ${fName} is adjacent (${adjacentSameSide.distFt} ft.) and marked Hostile, and nearest enemy is ${hName} (${nearestEnemy.distFt} ft. away). Press T to target it or use Override.`;
+          }
         }
         else if (adjacentSameSide) {
           const fName = usePublicNames ? adjacentSameSide.publicName : adjacentSameSide.name;
-          message = `No opposing enemy within ${effectiveReachFt} ft. melee reach — ${fName} is adjacent (${adjacentSameSide.distFt} ft.) but marked ${sameSideLabel}. Press T to target it, or set its token Disposition to ${targetSideLabel} for auto-targeting.`;
+          if (attackerDisp === "friendly") {
+            message = `No opposing enemy within ${effectiveReachFt} ft. melee reach — ${fName} is adjacent (${adjacentSameSide.distFt} ft.) and also marked Friendly (same side). Press T to target it, or set its token Disposition to Hostile for auto-targeting.`;
+          }
+          else if (attackerDisp === "hostile") {
+            message = `No opposing enemy within ${effectiveReachFt} ft. melee reach — ${fName} is adjacent (${adjacentSameSide.distFt} ft.) and also marked Hostile (same side). Press T to target it or use Override.`;
+          }
+          else {
+            message = `No opposing enemy within ${effectiveReachFt} ft. melee reach — ${fName} is adjacent (${adjacentSameSide.distFt} ft.) and marked Hostile. Press T to target it or use Override.`;
+          }
         }
         else if (adjacentIncapacitated) {
           const iName = usePublicNames ? adjacentIncapacitated.publicName : adjacentIncapacitated.name;
@@ -3342,11 +3445,13 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
         }
 
         const distFt = nearestEnemy?.distFt
+          ?? adjacentAnyForNeutral?.distFt
           ?? adjacentNeutral?.distFt
           ?? adjacentSameSide?.distFt
           ?? adjacentIncapacitated?.distFt
+          ?? adjacentIncapacitatedAny?.distFt
           ?? null;
-        return { message, distFt };
+        return { message, distFt, quickTargets: quickTargets.slice(0, 3) };
       };
 
       const viewerDiag = computeNoMeleeDiag(isViewerGM, false);
@@ -3357,6 +3462,7 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
         autoTargeted: false,
         autoTargetTiedCount: 0,
         noMeleeEnemyInReach: true,
+        quickTargetCandidates: viewerDiag.quickTargets,
         attackerToken,
         targetToken: null,
         targetName: null,
@@ -3396,6 +3502,7 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
       autoTargeted: false,
       autoTargetTiedCount: 0,
       noMeleeEnemyInReach: false,
+      quickTargetCandidates: [],
       attackerToken,
       targetToken: null,
       targetName: null,
@@ -3437,6 +3544,7 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
       autoTargeted: false,
       autoTargetTiedCount: 0,
       noMeleeEnemyInReach: false,
+      quickTargetCandidates: [],
       attackerToken: null,
       targetToken,
       targetName,
@@ -3594,6 +3702,7 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
     autoTargeted,
     autoTargetTiedCount,
     noMeleeEnemyInReach: false,
+    quickTargetCandidates: [],
     attackerToken,
     targetToken,
     targetName,
@@ -6649,7 +6758,7 @@ export function evaluateActorClassAction(actor, actionKind, params = {}) {
         y: Number(params.actorY ?? 0),
         elevationFt: Number(params.actorElevationFt ?? 0),
         levelId: params.levelId ?? null,
-        disposition: params.actorDisposition ?? "friendly",
+        disposition: resolveActorTokenDisposition(actor, params.actorDisposition),
       };
       const actorSize = String(params.actorSize ?? sys.traits?.size ?? "med");
       const checkTotal = Number(

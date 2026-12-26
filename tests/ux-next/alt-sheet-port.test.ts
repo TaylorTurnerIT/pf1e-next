@@ -4723,7 +4723,7 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
     expect(sit.rangeMessage).toContain("No visible enemy within 5 ft. melee reach");
   });
 
-  it("reports Hostile/Friendly disposition labels accurately when a Hostile NPC stands beside another Hostile NPC", () => {
+  it("reports same-side Hostile diagnostics without suggesting Disposition to Friendly and exposes quickTargetCandidates", () => {
     const npcActor: any = {
       id: "act-gob1-r15",
       name: "Goblin 1",
@@ -4750,8 +4750,81 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
     });
     expect(sit.noMeleeEnemyInReach).toBe(true);
     expect(sit.rangeMessage).toContain("Goblin 2");
-    expect(sit.rangeMessage).toContain("marked Hostile");
-    expect(sit.rangeMessage).toContain("Disposition to Friendly");
+    expect(sit.rangeMessage).toContain("marked Hostile (same side)");
+    expect(sit.rangeMessage).not.toContain("Disposition to Friendly");
+    expect(sit.quickTargetCandidates).toEqual([
+      {
+        tokenId: "tok-g2",
+        name: "Goblin 2",
+        distFt: 5,
+        disposition: "hostile",
+        dispositionLabel: "Hostile",
+        incapacitated: false,
+      },
+    ]);
+  });
+
+  it("stops Neutral and Secret attackers from falling back to Friendly player disposition and enforces Zero-Wire on quickTargetCandidates", () => {
+    const makeNpc = (id: string, name: string): any => ({
+      id,
+      name,
+      type: "npc",
+      system: {
+        details: { level: { value: 4 } },
+        traits: { size: "med", reach: { total: { melee: 5 } } },
+        abilities: { str: { total: 14, mod: 2 }, dex: { total: 12, mod: 1 }, con: { total: 12, mod: 1 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+        attributes: { bab: { total: 4 }, ac: { normal: { total: 16 } } },
+      },
+      items: [
+        { id: "wpn-bite", name: "Bite", type: "weapon", system: { equipped: true, weaponSubtype: "light", held: "1h", enh: 0, isProficient: true, actions: { a: { actionType: "mwak", damage: { parts: [{ formula: "1d6", types: ["piercing"] }] } } } } },
+      ],
+    });
+
+    const neutralBeast = makeNpc("act-neut-beast", "Owlbear");
+    const neutralStrike = buildPipelineBundleFromActor(neutralBeast, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-bite")!;
+    const neutralTok = { id: "tok-neut", name: "Owlbear", x: 0, y: 0, actor: neutralBeast, document: { id: "tok-neut", width: 1, height: 1, disposition: 0, hidden: false } };
+    const hostileGob = { id: "tok-host", name: "Fire Giant", x: 100, y: 0, actor: { id: "act-fg", name: "Fire Giant", system: { attributes: { hp: { value: 50, max: 50 } } } }, document: { id: "tok-host", width: 1, height: 1, disposition: -1, hidden: false, displayName: 50 } };
+    const secretTrap = { id: "tok-sec", name: "Hidden Trap", x: 0, y: 100, actor: { id: "act-sec", name: "Hidden Trap", system: { attributes: { hp: { value: 10, max: 10 } } } }, document: { id: "tok-sec", width: 1, height: 1, disposition: -2, hidden: false, displayName: 50 } };
+    const invisFoe = { id: "tok-inv", name: "Invisible Stalker", x: 100, y: 100, actor: { id: "act-inv", name: "Invisible Stalker", statuses: new Set(["invisible"]), system: { attributes: { hp: { value: 20, max: 20 } } } }, document: { id: "tok-inv", width: 1, height: 1, disposition: -1, hidden: false, displayName: 50 } };
+
+    // Neutral attacker MUST NOT auto-target Hostile tokens as if it were a Friendly PC!
+    const neutPlayerSit = evaluateLiveTacticalSituation({
+      actor: neutralBeast,
+      strike: neutralStrike,
+      canvasObj: { grid: { size: 100, distance: 5 }, tokens: { controlled: [neutralTok], placeables: [neutralTok, hostileGob, secretTrap, invisFoe] } },
+      userObj: { targets: new Set(), isGM: false },
+    });
+    expect(neutPlayerSit.autoTargeted).toBe(false);
+    expect(neutPlayerSit.noMeleeEnemyInReach).toBe(true);
+    expect(neutPlayerSit.rangeMessage).toContain("marked Neutral (auto-targeting disabled)");
+    // Non-GM quickTargetCandidates excludes SECRET (-2) and invisible tokens
+    expect(neutPlayerSit.quickTargetCandidates?.map((c) => c.tokenId)).toEqual(["tok-host"]);
+
+    // Secret (-2) ambush monster MUST auto-target Friendly PCs (not Hostile monsters!)
+    const ambushNpc = makeNpc("act-ambush", "Shadow Demon");
+    const ambushStrike = buildPipelineBundleFromActor(ambushNpc, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-bite")!;
+    const ambushTok = { id: "tok-ambush", name: "Shadow Demon", x: 0, y: 0, actor: ambushNpc, document: { id: "tok-ambush", width: 1, height: 1, disposition: -2, hidden: false } };
+    const pcTok = { id: "tok-pc", name: "Kaelen", x: 100, y: 0, actor: { id: "act-pc", name: "Kaelen", type: "character", system: { attributes: { hp: { value: 80, max: 80 } } } }, document: { id: "tok-pc", width: 1, height: 1, disposition: 1, hidden: false, displayName: 50 } };
+
+    const ambushVsPc = evaluateLiveTacticalSituation({
+      actor: ambushNpc,
+      strike: ambushStrike,
+      canvasObj: { grid: { size: 100, distance: 5 }, tokens: { controlled: [ambushTok], placeables: [ambushTok, hostileGob, pcTok] } },
+      userObj: { targets: new Set(), isGM: true },
+    });
+    expect(ambushVsPc.autoTargeted).toBe(true);
+    expect(ambushVsPc.targetTokenId).toBe("tok-pc");
+
+    // Secret (-2) ambush monster with ONLY a Hostile monster adjacent does NOT auto-target it
+    const ambushVsHostileOnly = evaluateLiveTacticalSituation({
+      actor: ambushNpc,
+      strike: ambushStrike,
+      canvasObj: { grid: { size: 100, distance: 5 }, tokens: { controlled: [ambushTok], placeables: [ambushTok, hostileGob] } },
+      userObj: { targets: new Set(), isGM: true },
+    });
+    expect(ambushVsHostileOnly.autoTargeted).toBe(false);
+    expect(ambushVsHostileOnly.noMeleeEnemyInReach).toBe(true);
+    expect(ambushVsHostileOnly.rangeMessage).not.toContain("Disposition to Friendly");
   });
 
   it("publishes ammoCommitPending during ammo debit, clears it after debit succeeds, and writes Charge duration.start", async () => {

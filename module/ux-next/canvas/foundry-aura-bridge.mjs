@@ -1450,6 +1450,13 @@ export async function executeLiveDemoralize(options, runtime = {}) {
     throw new Error("executeLiveDemoralize requires an actor or actorToken.");
   }
 
+  const fallbackActorDisposition = (() => {
+    const rawDisp = actor?.token?.disposition ?? actor?.prototypeToken?.disposition;
+    if (rawDisp !== undefined && rawDisp !== null) return mapFoundryDisposition(rawDisp);
+    if (actor?.type === "npc" && actor?.hasPlayerOwner !== true) return "hostile";
+    return "friendly";
+  })();
+
   const spatialActorToken = actorToken
     ? buildSpatialTokenFromPlaceable(actorToken, gridSizePx)
     : {
@@ -1459,7 +1466,7 @@ export async function executeLiveDemoralize(options, runtime = {}) {
         y: 0,
         elevationFt: 0,
         levelId: null,
-        disposition: "friendly",
+        disposition: fallbackActorDisposition,
       };
   const actorSize = String(options?.actorSize ?? actor?.system?.traits?.size ?? "med");
 
