@@ -2568,11 +2568,16 @@ export function evaluateSpatialAuras(
   };
 
   // Pass 1: Identify all tokens covered by an active Antimagic Field (`suppressesMagic === true`)
+  const compareAuraSources = (a: SpatialAuraSource, b: SpatialAuraSource): number =>
+    a.id.localeCompare(b.id)
+    || a.emitterTokenId.localeCompare(b.emitterTokenId)
+    || a.rule.slug.localeCompare(b.rule.slug);
+
   const antimagicTokenIds = new Set<string>();
   const partialAmfTokenIds = new Set<string>();
   const activeAmfFields: Array<{ readonly emitter: SpatialToken; readonly radiusFt: number; readonly amf: SpatialAuraSource }> = [];
-  const amfSources = activeSources.filter((a) => a.rule.suppressesMagic === true);
-  const nonAmfSources = activeSources.filter((a) => a.rule.suppressesMagic !== true);
+  const amfSources = activeSources.filter((a) => a.rule.suppressesMagic === true).sort(compareAuraSources);
+  const nonAmfSources = activeSources.filter((a) => a.rule.suppressesMagic !== true).sort(compareAuraSources);
 
   interface MutableTokenBucket {
     readonly activeAuras: ActiveAuraApplication[];
@@ -2655,7 +2660,10 @@ export function evaluateSpatialAuras(
     const emitterInAmf = antimagicTokenIds.has(emitter.id)
       || (!tokenById.has(emitter.id) && activeAmfFields.some(({ emitter: amfEmitter, radiusFt: amfRadius, amf }) => (
         areTokensOnSameLevel(amfEmitter, emitter)
+        && auraAffectsTarget(amf.rule.affects, amfEmitter, emitter)
         && measurePF1eDistanceFt(amfEmitter, emitter, gridFeetPerSquare) <= amfRadius
+        && (amf.rule.shape !== "cone" || isTargetInsideAuraCone(amfEmitter, emitter, amf.coneAngleDeg ?? 90))
+        && doesAuraFullyEncompassTarget(amfEmitter, emitter, amfRadius, gridFeetPerSquare)
         && hasClearLoE(amfEmitter, emitter, amf).clear
       )));
 
@@ -2831,11 +2839,11 @@ export function evaluateSpatialAuras(
       suppressedAuras: Object.freeze(bucket.suppressedAuras),
       blockedByLineOfEffect: Object.freeze(bucket.blockedByLineOfEffect),
       activeRules: Object.freeze(filteredRules),
-      appliedConditions: Object.freeze(filteredConditions),
-      nonEscalatingConditions: Object.freeze(filteredNonEscalating),
-      grantedImmunities: Object.freeze([...grantedImmunitySet]),
-      strippedImmunities: Object.freeze([...strippedImmunitySet]),
-      effectiveImmunities: Object.freeze([...effectiveImmunitySet]),
+      appliedConditions: Object.freeze([...filteredConditions].sort((a, b) => a.localeCompare(b))),
+      nonEscalatingConditions: Object.freeze([...filteredNonEscalating].sort((a, b) => a.localeCompare(b))),
+      grantedImmunities: Object.freeze([...grantedImmunitySet].sort((a, b) => a.localeCompare(b))),
+      strippedImmunities: Object.freeze([...strippedImmunitySet].sort((a, b) => a.localeCompare(b))),
+      effectiveImmunities: Object.freeze([...effectiveImmunitySet].sort((a, b) => a.localeCompare(b))),
       pendingSaves: Object.freeze(filteredPendingSaves),
       inAntimagicField: antimagicTokenIds.has(token.id),
       partiallyOverlapsAntimagicField: !antimagicTokenIds.has(token.id) && partialAmfTokenIds.has(token.id),
@@ -3015,7 +3023,9 @@ export function areTokenSpatialStatesEquivalent(a: TokenAuraState, b: TokenAuraS
   if (!eqLists(sortCopy(a.strippedImmunities), sortCopy(b.strippedImmunities))) return false;
   if (!eqLists(sortCopy(a.effectiveImmunities), sortCopy(b.effectiveImmunities))) return false;
 
-  return JSON.stringify(a.activeRules) === JSON.stringify(b.activeRules);
+  const serializeRules = (rules: readonly PF1RuleElementSource[]): string[] =>
+    rules.map((r) => JSON.stringify(r)).sort((x, y) => x.localeCompare(y));
+  return eqLists(serializeRules(a.activeRules), serializeRules(b.activeRules));
 }
 
 let authoritativeSpatialWriterReady = false;

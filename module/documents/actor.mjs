@@ -2906,7 +2906,11 @@ export class ActorPF extends foundry.documents.Actor {
       }
       const explicitRollOptions = this.flags?.["pf1-next"]?.rollOptions ?? this.flags?.pf1?.rollOptions;
       if (explicitRollOptions && typeof explicitRollOptions === "object") {
-        Object.assign(merged, explicitRollOptions);
+        for (const [rawKey, val] of Object.entries(explicitRollOptions)) {
+          const key = String(rawKey ?? "").trim();
+          if (!key || val === undefined || val === null) continue;
+          merged[key] = val;
+        }
       }
       return merged;
     })();

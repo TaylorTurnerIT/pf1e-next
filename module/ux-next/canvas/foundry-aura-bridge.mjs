@@ -72,8 +72,12 @@ const CANONICAL_AURA_SLUG_ALIASES = Object.freeze({
   "bard-dirge-of-doom": "bard-dirge-of-doom",
   "inspired-rage": "skald-inspired-rage",
   "skald-inspired-rage": "skald-inspired-rage",
+  banner: "cavalier-banner",
+  "greater-banner": "cavalier-banner",
   "samurai-banner": "cavalier-banner",
   "cavalier-banner": "cavalier-banner",
+  "feat-flagbearer": "flagbearer",
+  flagbearer: "flagbearer",
   "aura-of-courage": "paladin-aura-of-courage",
   "paladin-aura-of-courage": "paladin-aura-of-courage",
   "aura-of-resolve": "paladin-aura-of-resolve",
@@ -87,6 +91,14 @@ const CANONICAL_AURA_SLUG_ALIASES = Object.freeze({
   "aura-of-protection-domain-power": "aura-of-protection",
   "aura-of-protection-blessing": "aura-of-protection",
   "aura-of-protection": "aura-of-protection",
+  "domain-destructive-aura": "destructive-aura",
+  "destructive-aura": "destructive-aura",
+  "subdomain-deflection-aura": "deflection-aura",
+  "deflection-aura": "deflection-aura",
+  "subdomain-aura-of-heroism": "aura-of-heroism",
+  "aura-of-heroism": "aura-of-heroism",
+  "wizard-protective-ward": "protective-ward",
+  "protective-ward": "protective-ward",
 });
 
 function canonicalizeAuraSlug(rawSlug) {
@@ -107,8 +119,8 @@ function collectActiveActorModeToggles(actor) {
   if (rollOptions && typeof rollOptions === "object") {
     for (const [key, val] of Object.entries(rollOptions)) {
       const normKey = String(key ?? "").trim();
-      if (!normKey) continue;
-      if (val === false) active.delete(normKey);
+      if (!normKey || val === undefined || val === null) continue;
+      if (val === false || val === "" || (Array.isArray(val) && val.length === 0)) active.delete(normKey);
       else if (val) active.add(normKey);
     }
   }
@@ -301,7 +313,7 @@ export function collectTokenAuraSources(tokenLike, actor) {
     const defaultShowToPlayers = !isSecretOrHidden && src.rule.visual?.showToPlayers !== false;
     sources.push({
       ...src,
-      showToPlayers: src.showToPlayers ?? defaultShowToPlayers,
+      showToPlayers: isSecretOrHidden ? false : (src.showToPlayers ?? defaultShowToPlayers),
     });
   };
 
@@ -521,6 +533,9 @@ export function collectTokenAuraSources(tokenLike, actor) {
     else if (name.includes("flagbearer") && explicitlyActive) {
       pushSource(createFlagbearerAura(tokenId, { bonus: hasBannerOfAncientKings ? 2 : 1 }), true);
     }
+    else if ((name === "banner" || name.includes("cavalier banner") || name.includes("samurai banner") || name.includes("greater banner")) && explicitlyActive) {
+      pushSource(createCavalierBanner(tokenId, bannerLevel, { greaterBanner: hasGreaterBanner || name.includes("greater banner") }), true);
+    }
     else if (name.includes("inspire greatness") && explicitlyActive) {
       pushSource(createBardicInspireGreatness(tokenId), true);
     }
@@ -676,7 +691,7 @@ export function collectSceneRegionAuraSources(scene, gridSizePx = 100, gridFeetP
         ...(cfg.requiresVisual === undefined ? {} : { requiresVisual: Boolean(cfg.requiresVisual) }),
         ...(Number.isFinite(Number(cfg.maxTargetHdExclusive)) ? { maxTargetHdExclusive: Number(cfg.maxTargetHdExclusive) } : {}),
         ...(Number.isFinite(Number(cfg.coneAngleDeg)) ? { coneAngleDeg: Number(cfg.coneAngleDeg) } : {}),
-        showToPlayers: cfg.showToPlayers ?? (!hidden && cfg.rule.visual?.showToPlayers !== false),
+        showToPlayers: hidden ? false : (cfg.showToPlayers ?? cfg.rule.visual?.showToPlayers !== false),
       });
     }
     else {
@@ -714,7 +729,7 @@ export function collectSceneRegionAuraSources(scene, gridSizePx = 100, gridFeetP
         ...(cfg.requiresVisual === undefined ? {} : { requiresVisual: Boolean(cfg.requiresVisual) }),
         ...(Number.isFinite(Number(cfg.maxTargetHdExclusive)) ? { maxTargetHdExclusive: Number(cfg.maxTargetHdExclusive) } : {}),
         ...(Number.isFinite(Number(cfg.coneAngleDeg)) ? { coneAngleDeg: Number(cfg.coneAngleDeg) } : {}),
-        showToPlayers: cfg.showToPlayers ?? !hidden,
+        showToPlayers: hidden ? false : (cfg.showToPlayers ?? true),
         ...(cfg.visual ? { visual: cfg.visual } : {}),
         ...(cfg.sourceTag ? { sourceTag: String(cfg.sourceTag) } : {}),
       }));
@@ -777,12 +792,16 @@ export function createFoundryAuraLoEPredicate(placeablesById, runtime = {}, plac
 }
 
 function sanitizeAuraRulesForActor(rules, emitterById, appList) {
-  const hiddenRuleIds = new Set();
+  const hiddenRuleRefs = new Set();
+  const hiddenRuleMetaByRef = new Map();
   for (const app of appList) {
     const emitter = emitterById.get(app.emitterTokenId);
     if (emitter?.hidden || emitter?.disposition === "secret") {
       for (const r of app.rules) {
-        if (r?.id) hiddenRuleIds.add(r.id);
+        if (r && typeof r === "object") {
+          hiddenRuleRefs.add(r);
+          hiddenRuleMetaByRef.set(r, app.emitterTokenId);
+        }
       }
     }
   }
@@ -791,9 +810,10 @@ function sanitizeAuraRulesForActor(rules, emitterById, appList) {
   let hiddenSourceGroupIdx = 0;
   return rules.map((rule) => {
     const cloned = structuredClone(rule);
-    if (cloned?.id && hiddenRuleIds.has(cloned.id)) {
+    if (hiddenRuleRefs.has(rule)) {
       hiddenRuleIdx += 1;
-      const origSource = String(cloned.sourceTag ?? cloned.id);
+      const emitterKey = hiddenRuleMetaByRef.get(rule) ?? "";
+      const origSource = `${emitterKey}::${String(cloned.sourceTag ?? cloned.id ?? hiddenRuleIdx)}`;
       let opaqueSource = hiddenSourceTagMap.get(origSource);
       if (!opaqueSource) {
         hiddenSourceGroupIdx += 1;
@@ -803,6 +823,12 @@ function sanitizeAuraRulesForActor(rules, emitterById, appList) {
       cloned.id = `aura:hidden:${hiddenRuleIdx}`;
       cloned.label = "Active Aura Effect";
       cloned.sourceTag = opaqueSource;
+      if (cloned.key === "RollOption" && typeof cloned.option === "string" && cloned.option !== "self:in-antimagic-field") {
+        cloned.option = `self:aura:hidden:${hiddenRuleIdx}`;
+      }
+      if ("citation" in cloned) {
+        delete cloned.citation;
+      }
     }
     return cloned;
   });
