@@ -938,7 +938,7 @@ export function registerSystemSettings() {
       initial: "disabled",
       required: true,
       blank: false,
-      choices: ABP_MODE_CHOICES,
+      choices: { ...ABP_MODE_CHOICES },
     }),
     config: false, // in rules config and abpConfigMenu
     onChange: (value) => {
@@ -958,7 +958,7 @@ export function registerSystemSettings() {
       initial: "pc",
       required: true,
       blank: false,
-      choices: ABP_SCOPE_CHOICES,
+      choices: { ...ABP_SCOPE_CHOICES },
     }),
     config: false, // in rules config and abpConfigMenu
     onChange: (value) => {

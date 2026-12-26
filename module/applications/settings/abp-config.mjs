@@ -285,7 +285,7 @@ export class AbpConfigModel extends foundry.abstract.DataModel {
         initial: "raw_unchained",
         required: true,
         blank: false,
-        choices: ABP_PRESET_CHOICES,
+        choices: { ...ABP_PRESET_CHOICES },
         label: "PF1.SETTINGS.Next.ABP.Preset.Label",
         hint: "PF1.SETTINGS.Next.ABP.Preset.Hint",
       }),
@@ -296,7 +296,7 @@ export class AbpConfigModel extends foundry.abstract.DataModel {
         initial: ABP_RAW_TWEAKS[key],
         required: true,
         blank: false,
-        choices: ABP_TWEAK_CHOICES[key],
+        choices: { ...ABP_TWEAK_CHOICES[key] },
         label: `PF1.SETTINGS.Next.ABP.Tweaks.${key}.Label`,
         hint: `PF1.SETTINGS.Next.ABP.Tweaks.${key}.Hint`,
       });
