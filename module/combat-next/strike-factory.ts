@@ -42,12 +42,18 @@ import type {
   StatReplacementRule,
 } from "../engine/types";
 import {
+  computeWeaponSpecialAbilityEquivalent,
   evaluateCriticalSpec,
   evaluateDamageDice,
   evaluateFlatModifier,
   evaluateStatReplacements,
   getEitrGtwfOffhandAttacks,
+  normalizeWeaponEnchantmentId,
+  resolveWeaponAttunementForItem,
   scaleDamageDieBySize,
+  type AbpPipelineSummary,
+  type AbpWeaponAttunementItemInput,
+  type AbpWeaponAttunementResolution,
   type FormulaRollData,
   type PipelineStage4State,
   type PreparedActorState,
@@ -661,6 +667,8 @@ export interface StrikeItemSystemFallback {
     };
   readonly alignments?: readonly string[] | Readonly<Record<string, boolean>>;
   readonly specialQualities?: readonly string[];
+  /** Optional explicit bonus equivalent of weapon special abilities (derived from enchantment IDs when omitted). */
+  readonly specialAbilityEquiv?: number;
   readonly baneMatched?: boolean;
   readonly baneType?: string;
   readonly mercifulActive?: boolean;
@@ -726,6 +734,8 @@ export interface StrikeItemInput {
     };
   readonly alignments?: readonly string[] | Readonly<Record<string, boolean>>;
   readonly specialQualities?: readonly string[];
+  /** Optional explicit bonus equivalent of weapon special abilities (derived from enchantment IDs when omitted). */
+  readonly specialAbilityEquiv?: number;
   readonly isComposite?: boolean;
   readonly compositeStrCap?: number | null;
   readonly isCrossbow?: boolean;
@@ -828,6 +838,8 @@ export interface StrikeActorState {
   }> | null;
   readonly shadowed?: readonly ShadowedModifierDiagnostic[];
   readonly preparedState?: PreparedActorState | PipelineStage4State;
+  /** Optional explicit ABP summary override (auto-read from `preparedState.stage4.abpSummary` when omitted). */
+  readonly abpSummary?: AbpPipelineSummary | null;
 }
 
 export interface StrikeRollOptions {
@@ -946,6 +958,7 @@ interface NormalizedActorContext {
   }> | null;
   readonly baseShadowed: readonly ShadowedModifierDiagnostic[];
   readonly stage4: PipelineStage4State | null;
+  readonly abpSummary: AbpPipelineSummary | null;
 }
 
 interface NormalizedStrikeItem {
@@ -978,6 +991,7 @@ interface NormalizedStrikeItem {
   readonly materials: readonly string[];
   readonly alignments: readonly string[];
   readonly specialQualities: readonly string[];
+  readonly specialAbilityEquiv: number;
   readonly isComposite: boolean;
   readonly compositeStrCap: number | null;
   readonly isCrossbow: boolean;
@@ -1389,6 +1403,22 @@ function normalizeStrikeItem(item: StrikeItemInput): NormalizedStrikeItem {
   const mercifulActive = item.mercifulActive ?? sys?.mercifulActive;
   const isMenacing = hasQualityMatch("menacing");
   const isBrilliantEnergy = hasQualityMatch("brilliant energy");
+  const rawExplicitSpecialEquiv = item.specialAbilityEquiv ?? sys?.specialAbilityEquiv;
+  const specialAbilityEquiv =
+    typeof rawExplicitSpecialEquiv === "number" && Number.isFinite(rawExplicitSpecialEquiv)
+      ? Math.max(0, Math.floor(rawExplicitSpecialEquiv))
+      : computeWeaponSpecialAbilityEquivalent([
+          ...specialQualities,
+          ...properties,
+          ...(keen ? ["keen"] : []),
+          ...(isSpeedWeapon ? ["speed"] : []),
+          ...(hasBane ? ["bane"] : []),
+          ...(isFurious ? ["furious"] : []),
+          ...(isVicious ? ["vicious"] : []),
+          ...(isMerciful ? ["merciful"] : []),
+          ...(isMenacing ? ["menacing"] : []),
+          ...(isBrilliantEnergy ? ["brilliantEnergy"] : []),
+        ]);
   const limbId = normalizeLimbId(item.limbId ?? (sysAny?.limbId as string | undefined) ?? null);
   const isComposite = Boolean(
     item.isComposite
@@ -1464,6 +1494,7 @@ function normalizeStrikeItem(item: StrikeItemInput): NormalizedStrikeItem {
     materials,
     alignments,
     specialQualities,
+    specialAbilityEquiv,
     isComposite,
     compositeStrCap: item.compositeStrCap ?? null,
     isCrossbow,
@@ -1702,6 +1733,7 @@ function normalizeActorState(
       occultHub,
       baseShadowed: direct?.shadowed ?? s3.shadowed,
       stage4,
+      abpSummary: direct?.abpSummary !== undefined ? (direct.abpSummary ?? null) : (stage4.abpSummary ?? null),
     };
   }
 
@@ -1757,6 +1789,7 @@ function normalizeActorState(
     occultHub: extractOccultHubState(actor, null),
     baseShadowed: actor.shadowed ?? [],
     stage4: null,
+    abpSummary: actor.abpSummary ?? null,
   };
 }
 
@@ -2152,6 +2185,107 @@ function isWeaponFinessable(item: NormalizedStrikeItem): boolean {
 function isWeaponAgile(item: NormalizedStrikeItem): boolean {
   return item.properties.has("agile")
     || item.specialQualities.some((q) => normalizeQualityKey(q) === "agile");
+}
+
+function isWeaponSpecialAbilityQuality(raw: string): boolean {
+  return normalizeWeaponEnchantmentId(raw) !== null || /^bane\s*(?::|\()/i.test(raw.trim());
+}
+
+function normalizeAbpToken(raw: string): string {
+  return raw.trim().toLowerCase().replace(/[\s_]+/g, "-");
+}
+
+function resolveNaturalAttackTypeForAbp(
+  item: NormalizedStrikeItem,
+  isUnarmed: boolean,
+  attunedNaturalTypes: readonly string[],
+): string | null {
+  if (isUnarmed) {
+    const normAttuned = attunedNaturalTypes.map(normalizeAbpToken);
+    for (const candidate of ["unarmed", "unarmed-strike"]) {
+      if (normAttuned.includes(candidate)) return candidate;
+    }
+    return "unarmed";
+  }
+  const cleaned = item.name
+    .trim()
+    .toLowerCase()
+    .replace(/^\d+\s+/, "")
+    .replace(/\s*\([^)]*\)\s*$/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  const singular = cleaned.endsWith("ves")
+    ? `${cleaned.slice(0, -3)}f`
+    : (cleaned.endsWith("s") && !cleaned.endsWith("ss") ? cleaned.slice(0, -1) : cleaned);
+  const candidates = [cleaned, singular, ...item.baseTypes.map((bt) => bt.trim().toLowerCase())].filter(Boolean);
+  const normAttuned = new Set(attunedNaturalTypes.map(normalizeAbpToken));
+  for (const c of candidates) {
+    const tok = normalizeAbpToken(c);
+    if (normAttuned.has(tok)) return tok;
+  }
+  return cleaned || null;
+}
+
+function resolveStrikeAbpWeaponAttunement(
+  actor: NormalizedActorContext,
+  item: NormalizedStrikeItem,
+  grip: WeaponGrip,
+  isNatural: boolean,
+  isUnarmed: boolean,
+): AbpWeaponAttunementResolution | null {
+  const abpSummary = actor.abpSummary;
+  if (!abpSummary || !abpSummary.enabled) return null;
+  const profile = abpSummary.profile;
+  if (!profile.enabled || !profile.weaponAttunement.enabled) return null;
+
+  const isUnarmedStrike = isUnarmed || item.baseTypes.includes("unarmed") || item.id === "unarmed-strike";
+  const selGroupNorm = profile.weaponAttunement.weaponTypeGroup
+    ? normalizeAbpToken(profile.weaponAttunement.weaponTypeGroup)
+    : "";
+  const baseNameForType = normalizeWeaponNameForDedup(
+    item.name.replace(/\s*\(off-hand\)\s*$/i, ""),
+  );
+  const candidateWeaponTypes = [...item.baseTypes, baseNameForType].filter(Boolean);
+  const candidateWeaponGroups = [
+    ...item.weaponGroups,
+    ...(item.properties.has("thr") || item.properties.has("thrown") ? ["thrown"] : []),
+    ...(item.properties.has("dbl") || item.properties.has("double") ? ["double"] : []),
+    ...(
+      /\bshield\b/i.test(item.name)
+      || item.baseTypes.some((bt) => /\bshield\b/i.test(bt))
+        ? ["close", "shield", "shield-bash"]
+        : []
+    ),
+  ].filter(Boolean);
+
+  const matchedWeaponType = selGroupNorm
+    ? (candidateWeaponTypes.find((t) => normalizeAbpToken(t) === selGroupNorm) ?? candidateWeaponTypes[0] ?? null)
+    : (candidateWeaponTypes[0] ?? null);
+  const matchedWeaponGroup = selGroupNorm
+    ? (candidateWeaponGroups.find((g) => normalizeAbpToken(g) === selGroupNorm) ?? candidateWeaponGroups[0] ?? null)
+    : (candidateWeaponGroups[0] ?? null);
+
+  const hand: AbpWeaponAttunementItemInput["hand"] =
+    isNatural ? "natural"
+    : grip === "offhand" ? "offhand"
+    : grip === "2h" ? "two-handed"
+    : "primary";
+
+  return resolveWeaponAttunementForItem(profile, {
+    itemId: item.id,
+    name: item.name,
+    isNaturalAttack: isNatural,
+    naturalAttackType: isNatural || isUnarmedStrike
+      ? resolveNaturalAttackTypeForAbp(item, isUnarmedStrike, profile.weaponAttunement.naturalTypes)
+      : null,
+    isUnarmedStrike,
+    weaponType: matchedWeaponType,
+    weaponGroup: matchedWeaponGroup,
+    itemEnhancement: item.enh,
+    specialAbilityEquiv: item.specialAbilityEquiv,
+    hand,
+    equipped: item.equipped,
+  });
 }
 
 function isBaneMatched(item: NormalizedStrikeItem, optionSet: ReadonlySet<string>): boolean {
@@ -2743,6 +2877,14 @@ function synthesizeWeaponLikeStrike(params: {
   const atkLedgerTarget = isRangedLike ? "ranged" : "melee";
   const dmgLedgerTarget = "damage";
 
+  const abpWeaponResolution = resolveStrikeAbpWeaponAttunement(actor, item, grip, isNatural, isUnarmed);
+  const abpSpecialSuppressed = abpWeaponResolution?.specialAbilitiesSuppressed === true;
+  const speedWeaponActive = !abpSpecialSuppressed && item.isSpeedWeapon;
+  const menacingActive = !abpSpecialSuppressed && item.isMenacing;
+  const viciousActive = !abpSpecialSuppressed && item.isVicious;
+  const keenActive = !abpSpecialSuppressed && item.keen;
+  const brilliantEnergyActive = !abpSpecialSuppressed && item.isBrilliantEnergy;
+
   const attackEntries: BonusLedgerEntry[] = [];
   const damageEntries: BonusLedgerEntry[] = [];
 
@@ -3088,7 +3230,7 @@ function synthesizeWeaponLikeStrike(params: {
       && isSlashing
       && (item.weaponSubtype === "light" || item.weaponSubtype === "1h")
       && (!actor.weaponChoices.slashingGrace || choiceMatchesWeapon(actor.weaponChoices.slashingGrace, item));
-    const agileEligible = isWeaponAgile(item) && (isWeaponFinessable(item) || isUnarmed);
+    const agileEligible = !abpSpecialSuppressed && isWeaponAgile(item) && (isWeaponFinessable(item) || isUnarmed);
 
     if (dervishDanceEligible || fencingGraceEligible || slashingGraceEligible) {
       dmgAbility = "dex";
@@ -3136,24 +3278,38 @@ function synthesizeWeaponLikeStrike(params: {
 
   // 5. Weapon Enhancement & Masterwork (enhancement stacks with neither masterwork nor Greater Magic Weapon)
   // Bane (+2 vs matching target) and Furious (+2 while raging) increase effective weapon enhancement (CRB p. 469 / UE p. 141).
-  const baneActive = isBaneMatched(item, flags.optionSet);
-  const furiousActive = item.isFurious && flags.raging;
+  const baneActive = !abpSpecialSuppressed && isBaneMatched(item, flags.optionSet);
+  const furiousActive = !abpSpecialSuppressed && item.isFurious && flags.raging;
   const situationalEnhBonus = (baneActive ? 2 : 0) + (furiousActive ? 2 : 0);
-  const mercifulActive = item.isMerciful
+  const mercifulActive = !abpSpecialSuppressed
+    && item.isMerciful
     && item.mercifulActive !== false
     && !hasAnyOption(flags.optionSet, ["weapon:merciful:off", "attack:merciful:off", "merciful:off"]);
-  const weaponOwnEffectiveEnh = item.enh + situationalEnhBonus;
+  const baseWeaponEnh = abpWeaponResolution
+    ? abpWeaponResolution.effectiveEnhancement
+    : item.enh;
+  const abpDrivesEnh = Boolean(
+    abpWeaponResolution
+    && abpWeaponResolution.applies
+    && abpWeaponResolution.abpFlatEnhancement > 0
+    && abpWeaponResolution.abpFlatEnhancement >= (abpWeaponResolution.itemEnhancementSuppressed ? 0 : item.enh),
+  );
+  const weaponOwnEffectiveEnh = baseWeaponEnh + situationalEnhBonus;
   const ammoEnh = item.ammo?.enh ?? 0;
   const effectiveEnh = Math.max(weaponOwnEffectiveEnh, ammoEnh);
   const enhLabelParts: string[] = [];
   if (weaponOwnEffectiveEnh >= ammoEnh) {
-    if (item.enh > 0) enhLabelParts.push(`+${item.enh}`);
+    if (baseWeaponEnh > 0) enhLabelParts.push(abpDrivesEnh ? `ABP +${baseWeaponEnh}` : `+${baseWeaponEnh}`);
     if (baneActive) enhLabelParts.push("Bane +2");
     if (furiousActive) enhLabelParts.push("Furious +2");
   }
-  const enhSourceLabel = situationalEnhBonus > 0 && weaponOwnEffectiveEnh >= ammoEnh
-    ? `Enhancement (+${effectiveEnh}, ${enhLabelParts.join(" + ")})`
-    : `Enhancement (+${effectiveEnh})`;
+  const enhSourceLabel = weaponOwnEffectiveEnh >= ammoEnh && abpDrivesEnh
+    ? (situationalEnhBonus > 0
+        ? `ABP Weapon Attunement (+${effectiveEnh}, ${enhLabelParts.join(" + ")})`
+        : `ABP Weapon Attunement (+${effectiveEnh})`)
+    : (situationalEnhBonus > 0 && weaponOwnEffectiveEnh >= ammoEnh
+        ? `Enhancement (+${effectiveEnh}, ${enhLabelParts.join(" + ")})`
+        : `Enhancement (+${effectiveEnh})`);
 
   if (effectiveEnh > 0) {
     attackEntries.push({
@@ -3531,13 +3687,13 @@ function synthesizeWeaponLikeStrike(params: {
     }
   }
   const weaponStackerBonus = Math.min(stackerAtk, stackerDmg);
-  const poolWithWeapon = Math.min(5, item.enh + weaponStackerBonus) + totalSituationalEnhBonus;
+  const poolWithWeapon = Math.min(5, baseWeaponEnh + weaponStackerBonus) + totalSituationalEnhBonus;
   const stackedWeaponEnh = weaponStackerBonus > 0
     ? Math.max(effectiveEnh + appliedInquisitorBaneEnh, poolWithWeapon)
-    : Math.max(effectiveEnh, item.enh + totalSituationalEnhBonus);
+    : Math.max(effectiveEnh, baseWeaponEnh + totalSituationalEnhBonus);
   const weaponTierEnh = weaponStackerBonus > 0
-    ? Math.max(item.enh + totalSituationalEnhBonus, poolWithWeapon)
-    : item.enh + totalSituationalEnhBonus;
+    ? Math.max(baseWeaponEnh + totalSituationalEnhBonus, poolWithWeapon)
+    : baseWeaponEnh + totalSituationalEnhBonus;
   if (weaponStackerBonus > 0 || appliedInquisitorBaneEnh > 0) {
     const ownEnhTag = `weapon:enh:${item.id}`;
     const ownMwTag = `weapon:masterwork:${item.id}`;
@@ -3548,8 +3704,8 @@ function synthesizeWeaponLikeStrike(params: {
           list.splice(idx, 1);
         }
       }
-      const baseWithPool = Math.min(5, item.enh + weaponStackerBonus);
-      const appliedPool = Math.max(0, Math.min(weaponStackerBonus, baseWithPool - item.enh));
+      const baseWithPool = Math.min(5, baseWeaponEnh + weaponStackerBonus);
+      const appliedPool = Math.max(0, Math.min(weaponStackerBonus, baseWithPool - baseWeaponEnh));
       // Prevent `formulaIncludesEnh` double-counting: when item's damage formula ALREADY includes `item.enh`,
       // emit only the incremental enhancement bonus above `item.enh` into `damageEntries`!
       const valueToEmit = isDamageList && item.formulaIncludesEnh
@@ -3558,7 +3714,9 @@ function synthesizeWeaponLikeStrike(params: {
       if (valueToEmit <= 0) return;
 
       const parts: string[] = [];
-      if (item.enh > 0 && !(isDamageList && item.formulaIncludesEnh)) parts.push(`Enhancement (+${item.enh})`);
+      if (baseWeaponEnh > 0 && !(isDamageList && item.formulaIncludesEnh)) {
+        parts.push(abpDrivesEnh ? `ABP Weapon Attunement (+${baseWeaponEnh})` : `Enhancement (+${baseWeaponEnh})`);
+      }
       if (appliedPool > 0) parts.push(`${stackerLabel} (+${appliedPool})`);
       if (baneActive || appliedInquisitorBaneEnh > 0) parts.push("Bane (+2)");
       if (furiousActive) parts.push("Furious (+2)");
@@ -3762,7 +3920,7 @@ function synthesizeWeaponLikeStrike(params: {
       sourceTag: "tactical:flanking",
       sourceLabel: "Flanking",
     }, ["flanking"]);
-    if (item.isMenacing) {
+    if (menacingActive) {
       addAtkIfAbsent({
         target: atkLedgerTarget,
         value: 2,
@@ -3903,7 +4061,7 @@ function synthesizeWeaponLikeStrike(params: {
     }
     // Formal Proof Parity (`CombatRules.lean:77-80` & `z3_legality_prover.py:7450`):
     // Haste grants at most 1 extra attack on PRIMARY natural attacks ONLY — NEVER on secondary natural attacks!
-    if (!isEffectiveSecondaryNatural && (flags.haste || item.isSpeedWeapon) && params.grantHasteExtraAttack !== false) {
+    if (!isEffectiveSecondaryNatural && (flags.haste || speedWeaponActive) && params.grantHasteExtraAttack !== false) {
       chips.push({
         index: chips.length,
         bonus: topAttackBonus,
@@ -3959,7 +4117,7 @@ function synthesizeWeaponLikeStrike(params: {
         });
       }
       const grantOffhandExtraAttack = (flags.haste && !params.hasPrimaryWeapon)
-        || (item.isSpeedWeapon && !flags.haste && !params.primaryHasSpeed);
+        || (speedWeaponActive && !flags.haste && !params.primaryHasSpeed);
       if (grantOffhandExtraAttack) {
         chips.splice(1, 0, {
           index: 1,
@@ -4080,7 +4238,7 @@ function synthesizeWeaponLikeStrike(params: {
     }
 
     // Haste and Speed never stack: grant at most 1 bonus attack at highest BAB
-    if ((flags.haste || item.isSpeedWeapon) && params.grantHasteExtraAttack !== false) {
+    if ((flags.haste || speedWeaponActive) && params.grantHasteExtraAttack !== false) {
       chips.push({
         index: chips.length,
         bonus: topAttackBonus,
@@ -4249,81 +4407,83 @@ function synthesizeWeaponLikeStrike(params: {
     });
   }
 
-  for (let i = 0; i < item.specialQualities.length; i += 1) {
-    const qual = normalizeQualityKey(item.specialQualities[i]!);
-    const burstSpec = BURST_QUALITY_DICE[qual];
-    if (burstSpec) {
-      const baseKey = burstSpec.baseLabel.toLowerCase();
-      if (!seenQualityLabels.has(baseKey)) {
+  if (!abpSpecialSuppressed) {
+    for (let i = 0; i < item.specialQualities.length; i += 1) {
+      const qual = normalizeQualityKey(item.specialQualities[i]!);
+      const burstSpec = BURST_QUALITY_DICE[qual];
+      if (burstSpec) {
+        const baseKey = burstSpec.baseLabel.toLowerCase();
+        if (!seenQualityLabels.has(baseKey)) {
+          damageParts.push({
+            formula: burstSpec.baseFormula,
+            dice: burstSpec.baseFormula,
+            flat: 0,
+            damageTypes: [burstSpec.damageType],
+            category: "elemental",
+            multiplyOnCrit: false,
+            label: burstSpec.baseLabel,
+          });
+          seenQualityLabels.add(baseKey);
+        }
+        const burstKey = burstSpec.burstLabel.toLowerCase();
+        if (!seenQualityLabels.has(burstKey)) {
+          damageParts.push({
+            formula: burstSpec.burstFormula,
+            dice: burstSpec.burstFormula,
+            flat: 0,
+            damageTypes: [burstSpec.damageType],
+            category: "crit-burst",
+            multiplyOnCrit: false,
+            scaleWithCritMultiplier: true,
+            label: burstSpec.burstLabel,
+          });
+          seenQualityLabels.add(burstKey);
+        }
+        continue;
+      }
+      const spec = ELEMENTAL_QUALITY_DICE[qual];
+      if (spec && !seenQualityLabels.has(spec.label.toLowerCase())) {
         damageParts.push({
-          formula: burstSpec.baseFormula,
-          dice: burstSpec.baseFormula,
+          formula: spec.formula,
+          dice: spec.formula,
           flat: 0,
-          damageTypes: [burstSpec.damageType],
+          damageTypes: [spec.damageType],
           category: "elemental",
           multiplyOnCrit: false,
-          label: burstSpec.baseLabel,
+          label: spec.label,
         });
-        seenQualityLabels.add(baseKey);
+        seenQualityLabels.add(spec.label.toLowerCase());
+        continue;
       }
-      const burstKey = burstSpec.burstLabel.toLowerCase();
-      if (!seenQualityLabels.has(burstKey)) {
-        damageParts.push({
-          formula: burstSpec.burstFormula,
-          dice: burstSpec.burstFormula,
-          flat: 0,
-          damageTypes: [burstSpec.damageType],
-          category: "crit-burst",
-          multiplyOnCrit: false,
-          scaleWithCritMultiplier: true,
-          label: burstSpec.burstLabel,
-        });
-        seenQualityLabels.add(burstKey);
-      }
-      continue;
-    }
-    const spec = ELEMENTAL_QUALITY_DICE[qual];
-    if (spec && !seenQualityLabels.has(spec.label.toLowerCase())) {
-      damageParts.push({
-        formula: spec.formula,
-        dice: spec.formula,
-        flat: 0,
-        damageTypes: [spec.damageType],
-        category: "elemental",
-        multiplyOnCrit: false,
-        label: spec.label,
-      });
-      seenQualityLabels.add(spec.label.toLowerCase());
-      continue;
-    }
-    const alignSpec = ALIGNMENT_QUALITY_DICE[qual];
-    if (alignSpec && !seenQualityLabels.has(alignSpec.label.toLowerCase())) {
-      // CRB p. 469: Holy/Unholy/Axiomatic/Anarchic deal +2d6 ONLY vs opposing alignment!
-      // Zero-leak safe: if target alignment is known in rollOptions and does NOT match, omit;
-      // otherwise emit with Stage-5 predicate `{ or: [target:alignment:<req>, { not: target:alignment:known }] }`.
-      let targetAlignmentKnown = flags.optionSet.has("target:alignment:known");
-      if (!targetAlignmentKnown) {
-        for (const opt of flags.optionSet) {
-          if (opt.toLowerCase().startsWith("target:alignment:")) {
-            targetAlignmentKnown = true;
-            break;
+      const alignSpec = ALIGNMENT_QUALITY_DICE[qual];
+      if (alignSpec && !seenQualityLabels.has(alignSpec.label.toLowerCase())) {
+        // CRB p. 469: Holy/Unholy/Axiomatic/Anarchic deal +2d6 ONLY vs opposing alignment!
+        // Zero-leak safe: if target alignment is known in rollOptions and does NOT match, omit;
+        // otherwise emit with Stage-5 predicate `{ or: [target:alignment:<req>, { not: target:alignment:known }] }`.
+        let targetAlignmentKnown = flags.optionSet.has("target:alignment:known");
+        if (!targetAlignmentKnown) {
+          for (const opt of flags.optionSet) {
+            if (opt.toLowerCase().startsWith("target:alignment:")) {
+              targetAlignmentKnown = true;
+              break;
+            }
           }
         }
-      }
-      const reqOpt = `target:alignment:${alignSpec.requiredTargetAlignment}`;
-      const matchesTargetAlign = !targetAlignmentKnown || flags.optionSet.has(reqOpt);
-      if (matchesTargetAlign) {
-        damageParts.push({
-          formula: alignSpec.formula,
-          dice: alignSpec.formula,
-          flat: 0,
-          damageTypes: [alignSpec.damageType],
-          category: "elemental",
-          multiplyOnCrit: false,
-          predicate: [{ or: [reqOpt, { not: "target:alignment:known" }] }],
-          label: alignSpec.label,
-        });
-        seenQualityLabels.add(alignSpec.label.toLowerCase());
+        const reqOpt = `target:alignment:${alignSpec.requiredTargetAlignment}`;
+        const matchesTargetAlign = !targetAlignmentKnown || flags.optionSet.has(reqOpt);
+        if (matchesTargetAlign) {
+          damageParts.push({
+            formula: alignSpec.formula,
+            dice: alignSpec.formula,
+            flat: 0,
+            damageTypes: [alignSpec.damageType],
+            category: "elemental",
+            multiplyOnCrit: false,
+            predicate: [{ or: [reqOpt, { not: "target:alignment:known" }] }],
+            label: alignSpec.label,
+          });
+          seenQualityLabels.add(alignSpec.label.toLowerCase());
+        }
       }
     }
   }
@@ -4341,7 +4501,7 @@ function synthesizeWeaponLikeStrike(params: {
     });
     seenQualityLabels.add("bane");
   }
-  if (item.isVicious && !seenQualityLabels.has("vicious")) {
+  if (viciousActive && !seenQualityLabels.has("vicious")) {
     damageParts.push({
       formula: "2d6",
       dice: "2d6",
@@ -4438,7 +4598,7 @@ function synthesizeWeaponLikeStrike(params: {
   // broken weapons clamp threat/mult to 20/x2 while preserving confirmBonus & onCritConditions per CRB p. 566!)
   const localCritRules: CriticalSpecRule[] = [...critSpecRules];
   const keenEligible = item.damageTypes.includes("piercing") || item.damageTypes.includes("slashing");
-  if (item.keen && keenEligible) {
+  if (keenActive && keenEligible) {
     localCritRules.push({
       key: "CriticalSpec",
       selector: "weapon-attack",
@@ -4573,6 +4733,9 @@ function synthesizeWeaponLikeStrike(params: {
 
   const extraClassBypassQualities = [...kiExtraQualities, ...smitingExtraQualities];
   const extraClassBypassAlignments = [...kiExtraAlignments, ...smitingExtraAlignments];
+  const effectiveItemSpecialQualities = abpSpecialSuppressed
+    ? item.specialQualities.filter((q) => !isWeaponSpecialAbilityQuality(q))
+    : item.specialQualities;
   const baseWeaponBypassSpec: StrikeWeaponBypassSpec = {
     damageTypes: item.damageTypes,
     enh: weaponTierEnh,
@@ -4586,14 +4749,14 @@ function synthesizeWeaponLikeStrike(params: {
       ? [...item.alignments, ...extraClassBypassAlignments]
       : item.alignments,
     specialQualities: extraClassBypassQualities.length > 0
-      ? [...item.specialQualities, ...extraClassBypassQualities]
-      : item.specialQualities,
+      ? [...effectiveItemSpecialQualities, ...extraClassBypassQualities]
+      : effectiveItemSpecialQualities,
     isNaturalAttack: isNatural,
     attackerDrTraits: actor.attackerDrTraits,
     attackerAlignmentSubtypes: actor.attackerAlignmentSubtypes,
     isMagical: weaponTierEnh >= 1 || isExternallyMagical || kiPoolActive || smitingActive,
     ...(grip === "ranged" ? { isProjectileLauncher: true } : {}),
-    ...(item.isBrilliantEnergy
+    ...(brilliantEnergyActive
       ? { ignoresArmorAndShieldAC: true, cannotHarmConstructsOrUndead: true }
       : {}),
   };
@@ -4617,7 +4780,7 @@ function synthesizeWeaponLikeStrike(params: {
   if (isRangedLike && flags.clusteredShots) traits.add("clustered-shots");
   if (manyshotActiveOnFirst) traits.add("manyshot");
   if (mercifulActive) traits.add("nonlethal");
-  if (item.isBrilliantEnergy) traits.add("brilliant-energy");
+  if (brilliantEnergyActive) traits.add("brilliant-energy");
   if (isUnarmed) {
     traits.add("unarmed");
     if (!actor.improvedUnarmedStrike) traits.add("nonlethal");
@@ -4733,10 +4896,10 @@ function synthesizeWeaponLikeStrike(params: {
     ...(bypassAllDrFromRules ? { ignoresDR: true } : {}),
     isActualAdamantine,
     ...(isActualAdamantine ? { ignoresHardnessBelow: 20 } : {}),
-    ...(item.isVicious ? { selfBacklashFormula: "1d6" } : {}),
+    ...(viciousActive ? { selfBacklashFormula: "1d6" } : {}),
     ...(mercifulActive ? { nonlethal: true } : {}),
-    ...(item.isSpeedWeapon ? { hasSpeedWeapon: true } : {}),
-    ...(item.isBrilliantEnergy
+    ...(speedWeaponActive ? { hasSpeedWeapon: true } : {}),
+    ...(brilliantEnergyActive
       ? { ignoresArmorAndShieldAC: true, cannotHarmConstructsOrUndead: true }
       : {}),
     weaponBypassSpec,

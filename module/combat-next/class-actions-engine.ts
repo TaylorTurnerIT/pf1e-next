@@ -20,6 +20,14 @@
 
 import type { SizeKey } from "../engine/types";
 import { normalizeClassTag } from "../engine/class-tags";
+import {
+  normalizeAbpConfig,
+  type AbpRulesConfig,
+} from "../rules/abp-engine";
+import {
+  WEAPON_ENCHANTMENTS,
+  normalizeWeaponEnchantmentId,
+} from "../rules/materials-and-enchantments";
 import { SIZE_RANK_ORDER } from "./universal-monster-rules";
 
 export const CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED = false as const;
@@ -1420,6 +1428,10 @@ export interface WeaponEnhancementBudgetInput {
   readonly maxNumericEnh?: number;
   readonly maxTotalBonus?: number;
   readonly minNumericEnhForProps?: number;
+  /** Optional ABP rules config (disabled / omitted preserves strict 1PP behavior). */
+  readonly abpConfig?: AbpRulesConfig | null;
+  /** Optional ABP Weapon Attunement bonus currently active on the target weapon. */
+  readonly abpWeaponAttunement?: number;
 }
 
 export interface WeaponEnhancementBudgetResult {
@@ -1432,14 +1444,40 @@ export interface WeaponEnhancementBudgetResult {
   readonly finalNumericEnh: number;
   readonly appliedProperties: readonly WeaponPropertyCostSpec[];
   readonly totalEquivalentBonus: number;
+  /** True when ABP `classFeatureCompensation === "convert_to_special_abilities"` is active. */
+  readonly abpCompensationApplied?: boolean;
+  /** Overlapping numeric enhancement points converted 1-for-1 into weapon special ability equivalents. */
+  readonly convertedSpecialAbilityPoints?: number;
+  /** Effective ABP Weapon Attunement baseline considered on the weapon. */
+  readonly abpWeaponAttunement?: number;
   readonly original_book_verified: false;
 }
 
+function resolveBudgetWeaponPropertySpec(rawKey: string): WeaponPropertyCostSpec | null {
+  const key = String(rawKey).trim().toLowerCase().replaceAll(/\s+/g, "-");
+  const arcaneSpec = ARCANE_POOL_WEAPON_PROPERTIES[key];
+  if (arcaneSpec) return arcaneSpec;
+
+  const enchantId = normalizeWeaponEnchantmentId(rawKey);
+  if (!enchantId) return null;
+  const def = WEAPON_ENCHANTMENTS[enchantId];
+  if (!def || def.equivalentBonus <= 0) return null;
+  return {
+    key: enchantId.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase(),
+    label: def.name,
+    bonusEquivalent: def.equivalentBonus,
+    minMagusLevel: 1,
+  };
+}
+
 /**
- * Evaluate Magus Arcane Pool / Divine Bond / Sacred Weapon enhancement budget (CRB p. 468, UM p. 10):
+ * Evaluate Magus Arcane Pool / Paladin Divine Bond / Warpriest Sacred Weapon / Occultist Legacy Weapon
+ * enhancement budget (CRB p. 468, UM p. 10, ACG p. 60, OA p. 59):
  * - Weapon must have >= +1 numeric enhancement before special properties can apply.
  * - Numeric enhancement caps at +5; total modified bonus equivalent caps at +10.
  * - Automatically converts overflow enhancement on a +4 weapon into selected properties without wasting points.
+ * - Under ABP `classFeatureCompensation === "convert_to_special_abilities"`, overlapping class enhancement
+ *   points convert 1-for-1 into weapon special ability equivalents within the +5 flat / +10 total caps.
  */
 export function evaluateWeaponEnhancementBudget(
   input: WeaponEnhancementBudgetInput,
@@ -1452,18 +1490,33 @@ export function evaluateWeaponEnhancementBudget(
   const budget = Math.max(0, Math.floor(Number(input.pointBudget) || 0));
   const classLvl = input.classLevel !== undefined ? Math.max(1, Math.floor(input.classLevel)) : 20;
 
+  const normAbp = input.abpConfig ? normalizeAbpConfig(input.abpConfig) : null;
+  const abpWeaponActive = Boolean(
+    normAbp
+    && normAbp.mode !== "disabled"
+    && normAbp.tweaks.specialAbilityTaxMode !== "no_weapon_armor_abp",
+  );
+  const abpAttune = abpWeaponActive
+    ? Math.max(0, Math.floor(Number(input.abpWeaponAttunement ?? 0) || 0))
+    : 0;
+  const abpCompensationActive = Boolean(
+    abpWeaponActive
+    && normAbp?.tweaks.classFeatureCompensation === "convert_to_special_abilities",
+  );
+
   const errors: string[] = [];
   const appliedProperties: WeaponPropertyCostSpec[] = [];
   let propCost = 0;
 
   for (const rawKey of input.selectedProperties ?? []) {
-    const key = String(rawKey).trim().toLowerCase().replaceAll(/\s+/g, "-");
-    const spec = ARCANE_POOL_WEAPON_PROPERTIES[key];
+    const spec = resolveBudgetWeaponPropertySpec(rawKey);
     if (!spec) {
       errors.push(`Unknown weapon property "${rawKey}".`);
       continue;
     }
-    if (classLvl < spec.minMagusLevel) {
+    const bypassLowLevelForAbpConversion =
+      abpCompensationActive && abpAttune > 0 && spec.bonusEquivalent === 1;
+    if (classLvl < spec.minMagusLevel && !bypassLowLevelForAbpConversion) {
       errors.push(`${spec.label} requires level ${spec.minMagusLevel}+ (current level ${classLvl}).`);
       continue;
     }
@@ -1473,17 +1526,38 @@ export function evaluateWeaponEnhancementBudget(
     }
   }
 
-  const maxAddableNumeric = Math.max(0, maxNumericEnh - baseEnh);
-  const desiredNumeric = input.allocatedNumericEnh !== undefined
-    ? Math.max(0, Math.floor(input.allocatedNumericEnh))
-    : Math.min(maxAddableNumeric, Math.max(0, budget - propCost));
+  const effectiveBaseEnh = abpCompensationActive
+    ? Math.max(baseEnh, Math.min(maxNumericEnh, abpAttune))
+    : baseEnh;
+  const abpNumericOverlap = Math.max(0, effectiveBaseEnh - baseEnh);
+  const rawMaxAddableNumeric = Math.max(0, maxNumericEnh - baseEnh);
+  const maxAddableNumeric = Math.max(0, maxNumericEnh - effectiveBaseEnh);
 
-  if (desiredNumeric > maxAddableNumeric) {
-    errors.push(`Numeric enhancement cannot exceed +${maxNumericEnh} (weapon already +${baseEnh}).`);
+  let addedNumericEnh = 0;
+  let overflowConvertedFromAbp = 0;
+
+  if (input.allocatedNumericEnh !== undefined) {
+    const requestedNumeric = Math.max(0, Math.floor(input.allocatedNumericEnh));
+    if (abpCompensationActive && abpNumericOverlap > 0) {
+      if (requestedNumeric > rawMaxAddableNumeric) {
+        errors.push(`Numeric enhancement cannot exceed +${maxNumericEnh} (weapon already +${baseEnh}).`);
+      }
+      addedNumericEnh = Math.min(requestedNumeric, maxAddableNumeric);
+      overflowConvertedFromAbp = Math.min(
+        Math.max(0, Math.min(requestedNumeric, rawMaxAddableNumeric) - maxAddableNumeric),
+        abpNumericOverlap,
+      );
+    } else {
+      if (requestedNumeric > maxAddableNumeric) {
+        errors.push(`Numeric enhancement cannot exceed +${maxNumericEnh} (weapon already +${effectiveBaseEnh}).`);
+      }
+      addedNumericEnh = Math.min(requestedNumeric, maxAddableNumeric);
+    }
+  } else {
+    addedNumericEnh = Math.min(maxAddableNumeric, Math.max(0, budget - propCost));
   }
 
-  const addedNumericEnh = Math.min(desiredNumeric, maxAddableNumeric);
-  const finalNumericEnh = baseEnh + addedNumericEnh;
+  const finalNumericEnh = effectiveBaseEnh + addedNumericEnh;
   const spentPoints = addedNumericEnh + propCost;
 
   if (spentPoints > budget) {
@@ -1498,6 +1572,10 @@ export function evaluateWeaponEnhancementBudget(
     errors.push(`Total modified weapon bonus (+${totalEquivalentBonus}) exceeds PF1e maximum of +${maxTotalBonus}.`);
   }
 
+  const convertedSpecialAbilityPoints = abpCompensationActive && abpNumericOverlap > 0
+    ? Math.min(budget, Math.max(overflowConvertedFromAbp, Math.min(propCost, abpNumericOverlap)))
+    : 0;
+
   return Object.freeze({
     valid: errors.length === 0,
     errors: Object.freeze(errors),
@@ -1508,6 +1586,13 @@ export function evaluateWeaponEnhancementBudget(
     finalNumericEnh,
     appliedProperties: Object.freeze(appliedProperties),
     totalEquivalentBonus,
+    ...(abpWeaponActive
+      ? {
+          abpCompensationApplied: abpCompensationActive && abpAttune > 0,
+          convertedSpecialAbilityPoints,
+          abpWeaponAttunement: abpAttune,
+        }
+      : {}),
     original_book_verified: CLASS_ACTIONS_ORIGINAL_BOOK_VERIFIED,
   });
 }
@@ -2964,6 +3049,8 @@ export function evaluateWarpriestSacredWeapon(input: {
   readonly baseSpecialEquivalent?: number;
   readonly allocatedNumericEnh?: number;
   readonly selectedProperties?: readonly string[];
+  readonly abpConfig?: AbpRulesConfig | null;
+  readonly abpWeaponAttunement?: number;
 }): WarpriestSacredWeaponResult {
   const lvl = Math.max(1, Math.floor(Number(input.warpriestLevel) || 1));
   const tierIdx = lvl >= 20 ? 4 : (lvl >= 15 ? 3 : (lvl >= 10 ? 2 : (lvl >= 5 ? 1 : 0)));
@@ -2979,6 +3066,8 @@ export function evaluateWarpriestSacredWeapon(input: {
     classLevel: lvl,
     ...(input.allocatedNumericEnh !== undefined ? { allocatedNumericEnh: input.allocatedNumericEnh } : {}),
     ...(input.selectedProperties ? { selectedProperties: input.selectedProperties } : {}),
+    ...(input.abpConfig !== undefined ? { abpConfig: input.abpConfig } : {}),
+    ...(input.abpWeaponAttunement !== undefined ? { abpWeaponAttunement: input.abpWeaponAttunement } : {}),
   });
 
   return Object.freeze({

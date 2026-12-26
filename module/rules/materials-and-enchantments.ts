@@ -12,6 +12,22 @@
  *   Negative `baseAcp` inputs throw a RangeError so sign mistakes fail loudly.
  */
 
+import {
+  computeAbpWblGp,
+  computeHybridItemAbpDiscountGp,
+  type AbpHybridItemDiscountInput,
+  type AbpHybridItemDiscountResult,
+  type AbpMode,
+  type AbpTweaksConfig,
+} from "./abp-engine";
+
+export {
+  computeAbpWblGp,
+  computeHybridItemAbpDiscountGp,
+  type AbpHybridItemDiscountInput,
+  type AbpHybridItemDiscountResult,
+};
+
 export type ArmorCategory = "light" | "medium" | "heavy";
 export type EquipmentKind = "weapon" | "armor" | "shield";
 export type MaterialCategory = "base" | "special" | "addon" | "primitive";
@@ -2414,6 +2430,28 @@ export function normalizeWeaponEnchantmentId(raw: unknown): WeaponEnchantmentId 
   return WEAPON_ENCHANT_ALIAS_MAP[key] ?? null;
 }
 
+/**
+ * Derive total weapon special-ability bonus equivalent from a list of raw quality /
+ * enchantment strings (including `bane:<type>` / `Bane (<type>)`), deduplicated by
+ * canonical `WeaponEnchantmentId`. Non-enchantment traits and flat-gp abilities add 0.
+ */
+export function computeWeaponSpecialAbilityEquivalent(qualities: readonly string[]): number {
+  const seen = new Set<WeaponEnchantmentId>();
+  let total = 0;
+  for (let i = 0; i < qualities.length; i += 1) {
+    const raw = qualities[i];
+    if (typeof raw !== "string") continue;
+    let id = normalizeWeaponEnchantmentId(raw);
+    if (id === null && /^bane\s*(?::|\()/i.test(raw.trim())) {
+      id = "bane";
+    }
+    if (id === null || seen.has(id)) continue;
+    seen.add(id);
+    total += WEAPON_ENCHANTMENTS[id].equivalentBonus;
+  }
+  return total;
+}
+
 export function normalizeArmorShieldEnchantmentId(raw: unknown): ArmorShieldEnchantmentId | null {
   if (typeof raw !== "string") return null;
   const key = compactKey(raw);
@@ -2433,6 +2471,10 @@ export interface EnchantmentBudgetInput {
   readonly isFinesseable?: boolean;
   readonly weaponHandedness?: "light" | "1h" | "2h";
   readonly armorCategory?: ArmorCategory;
+  /** Optional ABP mode (`"disabled"` or omitted preserves strict 1PP CRB pricing). */
+  readonly abpMode?: AbpMode;
+  /** Optional ABP special-ability tax mode (`"no_weapon_armor_abp"` preserves standard 1PP weapon/armor pricing). */
+  readonly specialAbilityTaxMode?: AbpTweaksConfig["specialAbilityTaxMode"];
 }
 
 export interface EnchantmentBudgetResult {
@@ -2457,6 +2499,9 @@ export interface EnchantmentBudgetResult {
 export function evaluateEnchantmentBudget(input: EnchantmentBudgetInput): EnchantmentBudgetResult {
   const errors: string[] = [];
   const basePriceGp = input.basePriceGp ?? 0;
+  const abpMode: AbpMode = input.abpMode ?? "disabled";
+  const abpWeaponArmorPricing =
+    abpMode !== "disabled" && input.specialAbilityTaxMode !== "no_weapon_armor_abp";
 
   if (!Number.isFinite(basePriceGp) || basePriceGp < 0) {
     errors.push(`basePriceGp must be a non-negative finite number (got ${String(basePriceGp)})`);
@@ -2467,7 +2512,13 @@ export function evaluateEnchantmentBudget(input: EnchantmentBudgetInput): Enchan
     errors.push(`baseEnhancement cannot exceed +5 (CRB p. 462, got +${input.baseEnhancement})`);
   }
 
-  if (input.specialAbilityIds.length > 0 && input.baseEnhancement < 1) {
+  if (abpWeaponArmorPricing) {
+    if (Number.isInteger(input.baseEnhancement) && input.baseEnhancement > 0) {
+      errors.push(
+        `Flat enhancement bonuses (+${input.baseEnhancement}) cannot be purchased under ABP unless no_weapon_armor_abp is active`,
+      );
+    }
+  } else if (input.specialAbilityIds.length > 0 && input.baseEnhancement < 1) {
     errors.push("Special abilities require a minimum +1 enhancement bonus (CRB pp. 462, 468)");
   }
 
@@ -2603,8 +2654,11 @@ export function evaluateEnchantmentBudget(input: EnchantmentBudgetInput): Enchan
     : 0;
 
   const bonusCostMultiplier = input.kind === "weapon" ? 2000 : 1000;
-  const enhancementCostGp = totalEffectiveBonus > 0
-    ? totalEffectiveBonus * totalEffectiveBonus * bonusCostMultiplier
+  const pricedBonusEquivalent = abpWeaponArmorPricing
+    ? specialBonusEquivalent
+    : totalEffectiveBonus;
+  const enhancementCostGp = pricedBonusEquivalent > 0
+    ? pricedBonusEquivalent * pricedBonusEquivalent * bonusCostMultiplier
     : 0;
 
   const materialSurchargeGp = input.kind === "weapon" && isEnchanted && mat
