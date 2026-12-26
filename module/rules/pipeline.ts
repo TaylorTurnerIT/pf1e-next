@@ -79,6 +79,21 @@ import {
 } from "./elements/flat-modifier";
 import { evaluateGrantItem, normalizeGrantUuid, type EvaluatedGrantedItem } from "./elements/grant-item";
 import { buildEitrSyntheticRules } from "./eitr-ruleset";
+import {
+  buildAbpSyntheticRules,
+  evaluateAbpProfile,
+  isBigSixBonusItem,
+  normalizeAbpConfig,
+  resolveArmorAttunementForSlot,
+  shouldApplyAbpToActor,
+  type AbpActorKind,
+  type AbpArmorAttunementResolution,
+  type AbpPipelineSummary,
+  type AbpResolvedProfile,
+  type AbpRulesConfig,
+  type AbpSuppressedItemDiagnostic,
+  type ActorAbpSelections,
+} from "./abp-engine";
 import { computeMythicPipelineModifiers, type MythicPathSlug } from "./mythic-and-tech-engine";
 import { normalizeClassTag } from "../engine/class-tags";
 import { getPrePolymorphSizeAdjustment } from "../engine/polymorph-engine";
@@ -139,6 +154,8 @@ export interface ActorEquipmentArmorInput {
   readonly kind: "armor" | "shield";
   readonly baseAC: number;
   readonly enhAC: number;
+  /** Optional total +X bonus equivalent of special abilities on this armor/shield (e.g., Fortification +1, Wild +3) for ABP `raw_subtract`. */
+  readonly specialAbilityEquiv?: number;
   readonly maxDex?: number | null;
   readonly isBroken?: boolean;
   readonly hasWildEnchant?: boolean;
@@ -276,11 +293,19 @@ export interface ActorPipelineInput {
   readonly mythicAbilityPicks?: readonly AbilityKey[];
   /** Optional base movement speeds in feet (default: land 30 for Med+/20 for Small-, others 0). */
   readonly speeds?: Partial<Record<"land" | "fly" | "swim" | "climb" | "burrow", number>>;
+  /** Optional Automatic Bonus Progression (ABP) world config & actor selections (zero effect when disabled or omitted). */
+  readonly abp?: {
+    readonly config: AbpRulesConfig;
+    readonly selections?: ActorAbpSelections;
+    readonly actorKind?: AbpActorKind;
+    readonly masterLevel?: number;
+  };
   /** Optional Subsystems Hub live state (also read from `flags["pf1-next"].subsystemsHub`). */
   readonly subsystemsHub?: SubsystemsHubPipelineState;
   readonly flags?: {
     readonly ["pf1-next"]?: {
       readonly subsystemsHub?: SubsystemsHubPipelineState;
+      readonly abp?: ActorAbpSelections;
     };
   };
 }
@@ -503,6 +528,8 @@ interface NormalizedActorBaseline {
   readonly casterLevel: number;
   readonly mythicTier: number;
   readonly baseSpeeds: Readonly<Record<"land" | "fly" | "swim" | "climb" | "burrow", number>>;
+  readonly abpProfile: AbpResolvedProfile | null;
+  readonly abpSuppressedBigSixItems: readonly AbpSuppressedItemDiagnostic[];
 }
 
 export interface PipelineStage2State {
@@ -550,6 +577,11 @@ export interface PipelineStage3State {
   readonly _rollData: FormulaRollData;
   readonly _stage3Context: RollContext;
   readonly _survivingEnvelopes: readonly RuleEnvelope[];
+  readonly _abpArmorResolution: AbpArmorAttunementResolution | null;
+  readonly _abpShieldResolution: AbpArmorAttunementResolution | null;
+  readonly _abpClothingResolution: AbpArmorAttunementResolution | null;
+  readonly _abpSuppressedBigSixItems: readonly AbpSuppressedItemDiagnostic[];
+  readonly _abpSuppressedSpecialAbilityItemIds: readonly string[];
 }
 
 export interface DerivedActorTotals extends Record<string, unknown> {
@@ -662,6 +694,8 @@ export interface PipelineStage4State {
   readonly stage: 4;
   readonly rollContext: RollContext;
   readonly derived: DerivedActorTotals;
+  /** Resolved Automatic Bonus Progression summary (strictly `null` when ABP is disabled or does not apply). */
+  readonly abpSummary?: AbpPipelineSummary | null;
   /** Internal immutable references for Stage 5 non-mutating roll-time evaluation. */
   readonly _stage1: PipelineStage1State;
   readonly _stage2: PipelineStage2State;
@@ -1222,6 +1256,96 @@ function selectBestArmorByKind(
   return best;
 }
 
+interface AbpEvaluatedArmorPick {
+  readonly item: ActorEquipmentArmorInput;
+  readonly base: number;
+  readonly itemEnh: number;
+  readonly abpEnh: number;
+  readonly total: number;
+  readonly abpResolution: AbpArmorAttunementResolution;
+}
+
+function selectBestArmorByKindWithAbp(
+  armors: readonly ActorEquipmentArmorInput[],
+  meldedItemIds: ReadonlySet<string>,
+  respectsWild: boolean,
+  kind: "armor" | "shield",
+  abpProfile: AbpResolvedProfile,
+  hasEquippedArmor: boolean,
+): {
+  best: AbpEvaluatedArmorPick | null;
+  meldedAttunedResolution: AbpArmorAttunementResolution | null;
+} {
+  let best: AbpEvaluatedArmorPick | null = null;
+  let meldedAttunedResolution: AbpArmorAttunementResolution | null = null;
+
+  for (let i = 0; i < armors.length; i += 1) {
+    const item = armors[i]!;
+    if (item.kind !== kind) continue;
+    if (item.equipped === false) continue;
+
+    const isMelded = meldedItemIds.has(item.id);
+    const resolution = resolveArmorAttunementForSlot(abpProfile, {
+      kind: item.kind,
+      itemId: item.id,
+      name: item.name,
+      itemEnhancement: item.enhAC,
+      ...(item.specialAbilityEquiv !== undefined ? { specialAbilityEquiv: item.specialAbilityEquiv } : {}),
+      equipped: true,
+      melded: isMelded,
+      ...(item.hasWildEnchant !== undefined ? { hasWildEnchant: item.hasWildEnchant } : {}),
+      respectsWild,
+      hasEquippedArmor,
+    });
+
+    if (isMelded && !(respectsWild && item.hasWildEnchant)) {
+      if (
+        !meldedAttunedResolution
+        && (item.id === abpProfile.armorAttunement.primaryItemId
+          || item.id === abpProfile.armorAttunement.secondaryItemId)
+      ) {
+        meldedAttunedResolution = resolution;
+      }
+      continue;
+    }
+
+    const effectiveItemEnh = resolution.itemEnhancementSuppressed ? 0 : Math.max(0, item.enhAC || 0);
+    const abpFlatEnh = resolution.applies ? resolution.abpFlatEnhancement : 0;
+    const winningEnh = Math.max(effectiveItemEnh, abpFlatEnh);
+
+    const contrib = computeEffectiveArmorContribution({
+      ...item,
+      enhAC: winningEnh,
+    });
+    if (contrib.total <= 0) continue;
+
+    // For broken armor, halve item and ABP enhancement contributions consistently with computeEffectiveArmorContribution
+    const finalItemEnh = item.isBroken
+      ? computeEffectiveArmorContribution({ ...item, enhAC: effectiveItemEnh }).enh
+      : effectiveItemEnh;
+    const finalAbpEnh = item.isBroken
+      ? computeEffectiveArmorContribution({ ...item, enhAC: abpFlatEnh }).enh
+      : abpFlatEnh;
+
+    if (
+      !best
+      || contrib.total > best.total
+      || (contrib.total === best.total && contrib.enh > Math.max(best.itemEnh, best.abpEnh))
+    ) {
+      best = {
+        item,
+        base: contrib.base,
+        itemEnh: finalItemEnh,
+        abpEnh: finalAbpEnh,
+        total: contrib.total,
+        abpResolution: resolution,
+      };
+    }
+  }
+
+  return { best, meldedAttunedResolution };
+}
+
 function isFlatModifierTargetingAbilitiesOnly(rule: FlatModifierRule): boolean {
   if (Array.isArray(rule.selector)) {
     return rule.selector.length > 0 && rule.selector.every((s) => ABILITY_TARGET_SET.has(s));
@@ -1436,6 +1560,28 @@ export function createActorPreparationPipeline(
         }
       }
 
+      // Evaluate Automatic Bonus Progression (ABP) profile (strictly null when disabled or omitted).
+      let abpProfile: AbpResolvedProfile | null = null;
+      const abpSuppressedBigSixItems: AbpSuppressedItemDiagnostic[] = [];
+      if (input.abp) {
+        const abpConfig = normalizeAbpConfig(input.abp.config);
+        const abpActorKind = input.abp.actorKind ?? "pc";
+        if (shouldApplyAbpToActor(abpConfig, abpActorKind)) {
+          const abpSelections = input.abp.selections ?? input.flags?.["pf1-next"]?.abp ?? null;
+          const evaluatedProfile = evaluateAbpProfile(level, abpConfig, abpSelections, {
+            actorKind: abpActorKind,
+            ...(input.abp.masterLevel !== undefined ? { masterLevel: input.abp.masterLevel } : {}),
+          });
+          if (evaluatedProfile.enabled) {
+            abpProfile = evaluatedProfile;
+          }
+        }
+      }
+      const suppressBigSixOnItems =
+        abpProfile !== null && abpProfile.tweaks.bigSixItemPolicy === "suppress_big_six_bonuses";
+      const includeWeaponArmorBigSix =
+        abpProfile !== null && abpProfile.tweaks.specialAbilityTaxMode !== "no_weapon_armor_abp";
+
       const ownedFeatIdsForEitr: string[] = [];
       if (input.items) {
         for (let i = 0; i < input.items.length; i += 1) {
@@ -1475,12 +1621,39 @@ export function createActorPreparationPipeline(
           }
 
           if (item.rules && item.rules.length > 0) {
+            let suppressedRuleIndexSet: ReadonlySet<number> | null = null;
+            if (
+              suppressBigSixOnItems
+              && item.powerType !== "spell"
+              && item.isSizeSpell !== true
+            ) {
+              const bigSixRes = isBigSixBonusItem({
+                id: item.id,
+                name: item.name,
+                ...(item.tag !== undefined ? { tag: item.tag } : {}),
+                ...(item.type !== undefined ? { type: item.type } : {}),
+                rules: item.rules,
+                includeWeaponArmorEnhancements: includeWeaponArmorBigSix,
+              });
+              if (bigSixRes.suppressedRuleIndices.length > 0) {
+                suppressedRuleIndexSet = new Set<number>(bigSixRes.suppressedRuleIndices);
+                abpSuppressedBigSixItems.push(Object.freeze({
+                  itemId: item.id,
+                  itemName: item.name,
+                  categories: bigSixRes.categories,
+                  suppressedRuleIds: bigSixRes.suppressedRuleIds,
+                  reason: "abp-suppress-big-six",
+                }));
+              }
+            }
+
             const itemTag = item.tag ?? item.id;
             const rawItemLevel = item.level ?? item.casterLevel ?? item.system?.level ?? item.system?.cl;
             const itemLevel = typeof rawItemLevel === "number" && Number.isFinite(rawItemLevel) ? rawItemLevel : undefined;
             const rawUsesVal = item.uses?.value ?? item.system?.uses?.value;
             const itemUsesValue = typeof rawUsesVal === "number" && Number.isFinite(rawUsesVal) ? rawUsesVal : undefined;
             for (let r = 0; r < item.rules.length; r += 1) {
+              if (suppressedRuleIndexSet?.has(r)) continue;
               const rule = item.rules[r]!;
               if (rule.ignored) continue;
               if (!matchesRulesetScope(rule.rulesetScope, input.rulesetVariant)) continue;
@@ -1630,6 +1803,37 @@ export function createActorPreparationPipeline(
               amfExempt: true,
             });
           }
+        }
+      }
+
+      // Wire Automatic Bonus Progression (ABP) synthetic FlatModifiers & RollOptions (strictly no-op when disabled!)
+      if (abpProfile?.enabled) {
+        activeOptions.add("self:ruleset:abp");
+        activeOptions.add(`self:abp:mode:${abpProfile.mode}`);
+        activeOptions.add(`self:abp:preset:${abpProfile.preset}`);
+        for (let g = 0; g < abpProfile.activeLegendaryGifts.length; g += 1) {
+          activeOptions.add(`self:abp:gift:${abpProfile.activeLegendaryGifts[g]!.giftId}`);
+        }
+        for (let im = 0; im < abpProfile.immunities.length; im += 1) {
+          activeOptions.add(`self:immunity:${abpProfile.immunities[im]!}`);
+        }
+        const abpSyntheticRules = buildAbpSyntheticRules(abpProfile, { actorLevel: level });
+        for (let a = 0; a < abpSyntheticRules.length; a += 1) {
+          const abpRule = abpSyntheticRules[a]!;
+          if (abpRule.id && seenRuleIds.has(abpRule.id)) continue;
+          if (abpRule.id) seenRuleIds.add(abpRule.id);
+          rawEnvelopes.push({
+            rule: abpRule,
+            itemId: null,
+            itemTag: abpRule.sourceTag ?? "abp",
+            itemName: abpRule.label ?? "Automatic Bonus Progression",
+            itemSourceUuid: null,
+            owningClassTag: null,
+            isSizeSpell: false,
+            powerType: "mundane",
+            abilityType: "ex",
+            amfExempt: true,
+          });
         }
       }
 
@@ -2264,6 +2468,8 @@ export function createActorPreparationPipeline(
         casterLevel,
         mythicTier,
         baseSpeeds,
+        abpProfile,
+        abpSuppressedBigSixItems: Object.freeze(abpSuppressedBigSixItems),
       });
 
       const activeRules = envelopes.map((e) => e.rule);
@@ -2772,46 +2978,179 @@ export function createActorPreparationPipeline(
       const unconditionalLedger = createLedger(ledgerOpts);
 
       // 3A. Equipped Armor & Shield (RE-025: single highest-total suit per slot, never max(base)+max(enh))
+      // Plus ABP Armor/Shield/Clothing Attunement when ABP is active.
+      let abpArmorResolution: AbpArmorAttunementResolution | null = null;
+      let abpShieldResolution: AbpArmorAttunementResolution | null = null;
+      let abpClothingResolution: AbpArmorAttunementResolution | null = null;
+      const abpStage3SuppressedBigSix: AbpSuppressedItemDiagnostic[] = [...baseline.abpSuppressedBigSixItems];
+      const abpSuppressedSpecialAbilityItemIds: string[] = [];
 
-      if (bestArmor) {
-        if (bestArmor.base > 0) {
-          unconditionalLedger.add({
-            target: "ac",
-            value: bestArmor.base,
-            bonusType: "armor",
-            sourceTag: `armor:${bestArmor.item.id}`,
-            sourceLabel: bestArmor.item.name,
-          });
-        }
-        if (bestArmor.enh > 0) {
-          unconditionalLedger.add({
-            target: "ac",
-            value: bestArmor.enh,
-            bonusType: "armorEnhancement",
-            sourceTag: `armor-enh:${bestArmor.item.id}`,
-            sourceLabel: `${bestArmor.item.name} (Enhancement)`,
-          });
-        }
-      }
+      if (baseline.abpProfile?.enabled) {
+        const abpProfile = baseline.abpProfile;
+        const armorPickRes = selectBestArmorByKindWithAbp(
+          baseline.equippedArmors,
+          stage2.meldedItemIds,
+          respectsWild,
+          "armor",
+          abpProfile,
+          true,
+        );
+        const hasActiveArmor = armorPickRes.best !== null;
+        const shieldPickRes = selectBestArmorByKindWithAbp(
+          baseline.equippedArmors,
+          stage2.meldedItemIds,
+          respectsWild,
+          "shield",
+          abpProfile,
+          hasActiveArmor,
+        );
 
-      if (bestShield) {
-        if (bestShield.base > 0) {
-          unconditionalLedger.add({
-            target: "ac",
-            value: bestShield.base,
-            bonusType: "shield",
-            sourceTag: `shield:${bestShield.item.id}`,
-            sourceLabel: bestShield.item.name,
+        const abpBestArmor = armorPickRes.best;
+        const abpBestShield = shieldPickRes.best;
+        abpArmorResolution = abpBestArmor?.abpResolution ?? armorPickRes.meldedAttunedResolution;
+        abpShieldResolution = abpBestShield?.abpResolution ?? shieldPickRes.meldedAttunedResolution;
+
+        if (abpBestArmor) {
+          if (abpBestArmor.base > 0) {
+            unconditionalLedger.add({
+              target: "ac",
+              value: abpBestArmor.base,
+              bonusType: "armor",
+              sourceTag: `armor:${abpBestArmor.item.id}`,
+              sourceLabel: abpBestArmor.item.name,
+            });
+          }
+          if (abpBestArmor.itemEnh > 0) {
+            unconditionalLedger.add({
+              target: "ac",
+              value: abpBestArmor.itemEnh,
+              bonusType: "armorEnhancement",
+              sourceTag: `armor-enh:${abpBestArmor.item.id}`,
+              sourceLabel: `${abpBestArmor.item.name} (Enhancement)`,
+            });
+          }
+          if (abpBestArmor.abpResolution.itemEnhancementSuppressed) {
+            abpStage3SuppressedBigSix.push(Object.freeze({
+              itemId: abpBestArmor.item.id,
+              itemName: abpBestArmor.item.name,
+              categories: Object.freeze(["magic_armor_enhancement"] as const),
+              suppressedRuleIds: Object.freeze([]),
+              reason: "abp-suppress-big-six",
+            }));
+          }
+          if (abpBestArmor.abpEnh > 0) {
+            unconditionalLedger.add({
+              target: "ac",
+              value: abpBestArmor.abpEnh,
+              bonusType: "armorEnhancement",
+              sourceTag: "abp:armor-attunement",
+              sourceLabel: abpBestArmor.abpResolution.label ?? `ABP Armor Attunement (+${abpBestArmor.abpEnh})`,
+            });
+          }
+          if (abpBestArmor.abpResolution.specialAbilitiesSuppressed) {
+            abpSuppressedSpecialAbilityItemIds.push(abpBestArmor.item.id);
+          }
+        } else if (abpProfile.armorAttunement.enabled && abpProfile.armorAttunement.attuneClothing) {
+          const clothingMelded = stage2.activePolymorph?.meldGearPolicy === "meld-all-non-constant";
+          const clothingRes = resolveArmorAttunementForSlot(abpProfile, {
+            kind: "clothing",
+            isUnarmored: true,
+            melded: clothingMelded,
           });
+          abpClothingResolution = clothingRes;
+          if (clothingRes.applies && clothingRes.abpFlatEnhancement > 0 && clothingRes.bonusType) {
+            unconditionalLedger.add({
+              target: "ac",
+              value: clothingRes.abpFlatEnhancement,
+              bonusType: clothingRes.bonusType,
+              sourceTag: "abp:armor-attunement:clothing",
+              sourceLabel: clothingRes.label ?? `ABP Armor Attunement (Clothing +${clothingRes.abpFlatEnhancement})`,
+            });
+          }
         }
-        if (bestShield.enh > 0) {
-          unconditionalLedger.add({
-            target: "ac",
-            value: bestShield.enh,
-            bonusType: "shieldEnhancement",
-            sourceTag: `shield-enh:${bestShield.item.id}`,
-            sourceLabel: `${bestShield.item.name} (Enhancement)`,
-          });
+
+        if (abpBestShield) {
+          if (abpBestShield.base > 0) {
+            unconditionalLedger.add({
+              target: "ac",
+              value: abpBestShield.base,
+              bonusType: "shield",
+              sourceTag: `shield:${abpBestShield.item.id}`,
+              sourceLabel: abpBestShield.item.name,
+            });
+          }
+          if (abpBestShield.itemEnh > 0) {
+            unconditionalLedger.add({
+              target: "ac",
+              value: abpBestShield.itemEnh,
+              bonusType: "shieldEnhancement",
+              sourceTag: `shield-enh:${abpBestShield.item.id}`,
+              sourceLabel: `${abpBestShield.item.name} (Enhancement)`,
+            });
+          }
+          if (abpBestShield.abpResolution.itemEnhancementSuppressed) {
+            abpStage3SuppressedBigSix.push(Object.freeze({
+              itemId: abpBestShield.item.id,
+              itemName: abpBestShield.item.name,
+              categories: Object.freeze(["magic_shield_enhancement"] as const),
+              suppressedRuleIds: Object.freeze([]),
+              reason: "abp-suppress-big-six",
+            }));
+          }
+          if (abpBestShield.abpEnh > 0) {
+            unconditionalLedger.add({
+              target: "ac",
+              value: abpBestShield.abpEnh,
+              bonusType: "shieldEnhancement",
+              sourceTag: "abp:shield-attunement",
+              sourceLabel: abpBestShield.abpResolution.label ?? `ABP Shield Attunement (+${abpBestShield.abpEnh})`,
+            });
+          }
+          if (abpBestShield.abpResolution.specialAbilitiesSuppressed) {
+            abpSuppressedSpecialAbilityItemIds.push(abpBestShield.item.id);
+          }
+        }
+      } else {
+        if (bestArmor) {
+          if (bestArmor.base > 0) {
+            unconditionalLedger.add({
+              target: "ac",
+              value: bestArmor.base,
+              bonusType: "armor",
+              sourceTag: `armor:${bestArmor.item.id}`,
+              sourceLabel: bestArmor.item.name,
+            });
+          }
+          if (bestArmor.enh > 0) {
+            unconditionalLedger.add({
+              target: "ac",
+              value: bestArmor.enh,
+              bonusType: "armorEnhancement",
+              sourceTag: `armor-enh:${bestArmor.item.id}`,
+              sourceLabel: `${bestArmor.item.name} (Enhancement)`,
+            });
+          }
+        }
+
+        if (bestShield) {
+          if (bestShield.base > 0) {
+            unconditionalLedger.add({
+              target: "ac",
+              value: bestShield.base,
+              bonusType: "shield",
+              sourceTag: `shield:${bestShield.item.id}`,
+              sourceLabel: bestShield.item.name,
+            });
+          }
+          if (bestShield.enh > 0) {
+            unconditionalLedger.add({
+              target: "ac",
+              value: bestShield.enh,
+              bonusType: "shieldEnhancement",
+              sourceTag: `shield-enh:${bestShield.item.id}`,
+              sourceLabel: `${bestShield.item.name} (Enhancement)`,
+            });
+          }
         }
       }
 
@@ -3076,6 +3415,11 @@ export function createActorPreparationPipeline(
         _rollData: rollData,
         _stage3Context: stage3Context,
         _survivingEnvelopes: stage2._survivingEnvelopes,
+        _abpArmorResolution: abpArmorResolution,
+        _abpShieldResolution: abpShieldResolution,
+        _abpClothingResolution: abpClothingResolution,
+        _abpSuppressedBigSixItems: Object.freeze(abpStage3SuppressedBigSix),
+        _abpSuppressedSpecialAbilityItemIds: Object.freeze(abpSuppressedSpecialAbilityItemIds),
       });
     },
 
@@ -3550,6 +3894,23 @@ export function createActorPreparationPipeline(
         }),
       });
 
+      const abpSummary: AbpPipelineSummary | null = baseline.abpProfile?.enabled
+        ? Object.freeze({
+            enabled: true,
+            mode: baseline.abpProfile.mode,
+            scope: baseline.abpProfile.scope,
+            preset: baseline.abpProfile.preset,
+            effectiveLevel: baseline.abpProfile.effectiveLevel,
+            profile: baseline.abpProfile,
+            armorResolution: stage3._abpArmorResolution,
+            shieldResolution: stage3._abpShieldResolution,
+            clothingResolution: stage3._abpClothingResolution,
+            suppressedBigSixItems: stage3._abpSuppressedBigSixItems,
+            suppressedSpecialAbilityItemIds: stage3._abpSuppressedSpecialAbilityItemIds,
+            original_book_verified: false,
+          })
+        : null;
+
       return Object.freeze({
         stage: 4 as const,
         rollContext: Object.freeze({
@@ -3557,6 +3918,7 @@ export function createActorPreparationPipeline(
           values: new Map(stage3._stage3Context.values),
         }),
         derived,
+        abpSummary,
         _stage1: stage1,
         _stage2: stage2,
         _stage3: stage3,
