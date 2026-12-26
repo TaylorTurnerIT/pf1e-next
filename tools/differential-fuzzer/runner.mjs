@@ -36,6 +36,7 @@ export const OVERLAP_FAMILIES = [
   "overlap_conditions_auras_illusions",
   "overlap_multiclass_companions",
   "overlap_all54_class_signatures",
+  "overlap_abp_attunement",
 ].join(",");
 
 let _tsOverlapHookRegistered = false;
@@ -87,12 +88,15 @@ async function loadOverlapCombatNextModules() {
       _tsOverlapHookRegistered = true;
     }
     const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-    const [hpAdjustment, hpStateMachine, classActions] = await Promise.all([
+    const [hpAdjustment, hpStateMachine, classActions, abpEngine, companionEngine, rulesPipeline] = await Promise.all([
       import(pathToFileURL(path.join(repoRoot, "module/combat-next/hp-adjustment.ts")).href),
       import(pathToFileURL(path.join(repoRoot, "module/combat-next/hp-state-machine.ts")).href),
       import(pathToFileURL(path.join(repoRoot, "module/combat-next/class-actions-engine.ts")).href),
+      import(pathToFileURL(path.join(repoRoot, "module/rules/abp-engine.ts")).href),
+      import(pathToFileURL(path.join(repoRoot, "module/rules/multibody-companion-engine.ts")).href),
+      import(pathToFileURL(path.join(repoRoot, "module/rules/pipeline.ts")).href),
     ]);
-    return { hpAdjustment, hpStateMachine, classActions };
+    return { hpAdjustment, hpStateMachine, classActions, abpEngine, companionEngine, rulesPipeline };
   })();
   return _overlapExtraModulesPromise;
 }
@@ -190,6 +194,9 @@ export async function runDifferentialCampaign(options = {}) {
       hpAdjustment: extraMods.hpAdjustment,
       hpStateMachine: extraMods.hpStateMachine,
       classActions: extraMods.classActions,
+      abpEngine: extraMods.abpEngine,
+      companionEngine: extraMods.companionEngine,
+      rulesPipeline: extraMods.rulesPipeline,
     };
   }
 

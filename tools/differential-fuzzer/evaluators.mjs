@@ -4745,6 +4745,211 @@ export function evaluateOverlapAll54ClassSignatures(record, pf1eNext) {
 }
 
 /**
+ * Evaluate `overlap_abp_attunement` against the real `module/rules/abp-engine.ts`,
+ * `module/rules/multibody-companion-engine.ts`, and `ActorPreparationPipeline`
+ * (`pf1eNext.rules`). Never duplicates ABP progression math by hand.
+ *
+ * @param {object} record - Overlap ABP attunement oracle record.
+ * @param {object} pf1eNext - Loaded `pf1eNext` namespace.
+ * @returns {object} Evaluation verdict.
+ */
+export function evaluateOverlapAbpAttunement(record, pf1eNext) {
+  const inp = record.input;
+  const exp = record.expected;
+  const abp = pf1eNext.abpEngine ?? pf1eNext.rules;
+  const companion = pf1eNext.companionEngine ?? pf1eNext.rules;
+  const pipelineMod = pf1eNext.rulesPipeline ?? pf1eNext.rules;
+  const mismatches = [];
+
+  const abpConfig = abp.normalizeAbpConfig({
+    mode: inp.mode,
+    scope: "pc_and_companions",
+    preset: "custom",
+    tweaks: {
+      specialAbilityTaxMode: inp.specialAbilityTaxMode,
+      weaponAttunementScope: inp.weaponScope,
+      armorShieldAttunementScope: inp.armorScope,
+      companionAbpMode: inp.companionAbpMode,
+      bigSixItemPolicy: inp.bigSixPolicy,
+    },
+  });
+
+  const legendaryGifts = [];
+  if (inp.isLegendaryWeapon) legendaryGifts.push({ giftId: "legendary_weapon" });
+  if (inp.isLegendaryArmor) legendaryGifts.push({ giftId: "legendary_armor" });
+
+  const selections = {
+    weaponAttunement: {
+      mode: inp.weaponSplit ? "split" : "single",
+      primaryItemId: "abp-wpn-primary",
+      secondaryItemId: "abp-wpn-secondary",
+    },
+    armorAttunement: {
+      mode: inp.armorSplit ? "split" : "single",
+      primaryItemId: "abp-arm-primary",
+      secondaryItemId: "abp-arm-secondary",
+    },
+    legendaryGifts,
+  };
+
+  // 1. Real ABP Table 5-2 profile resolution
+  const profile = abp.evaluateAbpProfile(inp.characterLevel, abpConfig, selections, {
+    actorKind: "pc",
+  });
+
+  // 2. Real Weapon & Armor Attunement resolution (secondary slot tests split cleanly including eff < 8)
+  const weaponRes = abp.resolveWeaponAttunementForItem(profile, {
+    itemId: inp.weaponSplit ? "abp-wpn-secondary" : "abp-wpn-primary",
+    name: "ABP Test Weapon",
+    itemEnhancement: 0,
+    specialAbilityEquiv: inp.weaponSpecialEquiv,
+    hand: inp.weaponSplit ? "offhand" : "primary",
+    equipped: true,
+  });
+
+  const armorRes = abp.resolveArmorAttunementForSlot(profile, {
+    kind: inp.armorSplit ? "shield" : "armor",
+    itemId: inp.armorSplit ? "abp-arm-secondary" : "abp-arm-primary",
+    name: inp.armorSplit ? "ABP Test Shield" : "ABP Test Armor",
+    itemEnhancement: 0,
+    specialAbilityEquiv: inp.armorSpecialEquiv,
+    equipped: true,
+  });
+
+  const resolveLegality = (res, specialEquiv) => {
+    if (inp.specialAbilityTaxMode === "no_weapon_armor_abp") return true;
+    if (inp.specialAbilityTaxMode === "raw_subtract") {
+      if (res.rawAttunementBonus === 0 && specialEquiv > 0) return false;
+      return !res.specialAbilitiesSuppressed;
+    }
+    return (res.effectiveEnhancement + specialEquiv) <= 10;
+  };
+
+  const weaponLegalUnderAbp = resolveLegality(weaponRes, inp.weaponSpecialEquiv);
+  const armorLegalUnderAbp = resolveLegality(armorRes, inp.armorSpecialEquiv);
+
+  // 3. Real ActorPreparationPipeline Big Six stacking vs suppression resolution
+  const items = [];
+  if (inp.cloakResistanceBonus > 0) {
+    items.push({
+      id: "abp-cloak",
+      name: `Cloak of Resistance +${inp.cloakResistanceBonus}`,
+      type: "equipment",
+      rules: [{
+        key: "FlatModifier",
+        id: "abp-item-cloak-res",
+        selector: "allsaves",
+        value: inp.cloakResistanceBonus,
+        bonusType: "resistance",
+        sourceTag: "item:cloak_of_resistance",
+        label: "Cloak of Resistance",
+      }],
+    });
+  }
+  if (inp.ringDeflectionBonus > 0) {
+    items.push({
+      id: "abp-ring",
+      name: `Ring of Protection +${inp.ringDeflectionBonus}`,
+      type: "equipment",
+      rules: [{
+        key: "FlatModifier",
+        id: "abp-item-ring-defl",
+        selector: "ac",
+        value: inp.ringDeflectionBonus,
+        bonusType: "deflection",
+        sourceTag: "item:ring_of_protection",
+        label: "Ring of Protection",
+      }],
+    });
+  }
+  if (inp.amuletNaturalArmorBonus > 0) {
+    items.push({
+      id: "abp-amulet",
+      name: `Amulet of Natural Armor +${inp.amuletNaturalArmorBonus}`,
+      type: "equipment",
+      rules: [{
+        key: "FlatModifier",
+        id: "abp-item-amulet-na",
+        selector: "ac",
+        value: inp.amuletNaturalArmorBonus,
+        bonusType: "naturalArmorEnhancement",
+        sourceTag: "item:amulet_of_natural_armor",
+        label: "Amulet of Natural Armor",
+      }],
+    });
+  }
+
+  const pipeline = pipelineMod.createActorPreparationPipeline();
+  const prepared = pipeline.prepare({
+    actorId: "abp-oracle-actor",
+    rulesetVariant: "paizo_1pp",
+    rules: [],
+    items,
+    baseRollContext: { options: new Set(), values: new Map() },
+    baseAbilities: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 },
+    level: inp.characterLevel,
+    bab: 0,
+    baseSaves: { fort: 0, ref: 0, will: 0 },
+    size: "med",
+    abp: {
+      config: abpConfig,
+      selections,
+      actorKind: "pc",
+    },
+  });
+
+  const effectiveResistanceBonus = prepared.stage4.derived.saves.fort;
+  const effectiveDeflectionBonus = prepared.stage4.derived.ac.touch - 10;
+  const effectiveNaturalArmorEnhancement = prepared.stage4.derived.ac.normal - prepared.stage4.derived.ac.touch;
+
+  // 4. Real Companion ABP resolution
+  const companionRes = companion.resolveCompanionAbp({
+    hasCompanion: inp.companionEdl > 0,
+    companionEdlOrHd: inp.companionEdl,
+    masterLevel: inp.characterLevel,
+    abpConfig,
+  });
+
+  // 5. Real ABP WBL cap computation
+  const abpAdjustedWblGp = abp.computeAbpWblGp(inp.characterLevel, abpConfig);
+
+  const checks = [
+    ["effectiveAbpLevel", profile.effectiveLevel, exp.effectiveAbpLevel],
+    ["resistance", profile.resistance, exp.resistance],
+    ["deflection", profile.deflection, exp.deflection],
+    ["toughening", profile.toughening, exp.toughening],
+    ["rawWeaponAttunement", weaponRes.rawAttunementBonus, exp.rawWeaponAttunement],
+    ["rawArmorAttunement", armorRes.rawAttunementBonus, exp.rawArmorAttunement],
+    ["effectiveWeaponEnhancement", weaponRes.effectiveEnhancement, exp.effectiveWeaponEnhancement],
+    ["effectiveArmorEnhancement", armorRes.effectiveEnhancement, exp.effectiveArmorEnhancement],
+    ["weaponLegalUnderAbp", weaponLegalUnderAbp, exp.weaponLegalUnderAbp],
+    ["armorLegalUnderAbp", armorLegalUnderAbp, exp.armorLegalUnderAbp],
+    ["physicalProwessMaxSingle", profile.tableRow.physicalProwessCap, exp.physicalProwessMaxSingle],
+    ["mentalProwessMaxSingle", profile.tableRow.mentalProwessCap, exp.mentalProwessMaxSingle],
+    ["legendaryGiftSlots", profile.tableRow.legendaryGiftsTotal, exp.legendaryGiftSlots],
+    ["effectiveResistanceBonus", effectiveResistanceBonus, exp.effectiveResistanceBonus],
+    ["effectiveDeflectionBonus", effectiveDeflectionBonus, exp.effectiveDeflectionBonus],
+    ["effectiveNaturalArmorEnhancement", effectiveNaturalArmorEnhancement, exp.effectiveNaturalArmorEnhancement],
+    ["companionEffectiveAbpLevel", companionRes.companionEffectiveAbpLevel, exp.companionEffectiveAbpLevel],
+    ["abpAdjustedWblGp", abpAdjustedWblGp, exp.abpAdjustedWblGp],
+  ];
+
+  for (const [field, actual, expected] of checks) {
+    if (actual !== expected) {
+      mismatches.push({
+        field,
+        expected,
+        actual,
+        triggeringRuleOrItem: `abp_${inp.mode}_${inp.specialAbilityTaxMode}_${field}`,
+        detail: `ABP attunement ${field} mismatch (L${inp.characterLevel}, mode=${inp.mode}, tax=${inp.specialAbilityTaxMode}, wSplit=${inp.weaponSplit}, aSplit=${inp.armorSplit}, comp=${inp.companionAbpMode}:${inp.companionEdl}).`,
+      });
+    }
+  }
+
+  return finalizeVerdict({ mismatches });
+}
+
+/**
  * Tier 1 entry point: evaluate any oracle NDJSON record against real `pf1e-next` engines.
  *
  * @param {object} record - Oracle NDJSON record.
@@ -4785,6 +4990,8 @@ export function evaluateCasePureTs(record, pf1eNext) {
       return evaluateOverlapMulticlassCompanions(record, pf1eNext);
     case "overlap_all54_class_signatures":
       return evaluateOverlapAll54ClassSignatures(record, pf1eNext);
+    case "overlap_abp_attunement":
+      return evaluateOverlapAbpAttunement(record, pf1eNext);
     default:
       return finalizeVerdict({
         gaps: [{

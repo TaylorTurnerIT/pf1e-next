@@ -64,6 +64,7 @@ export const OVERLAP_ORACLE_FAMILIES = [
   "overlap_conditions_auras_illusions",
   "overlap_multiclass_companions",
   "overlap_all54_class_signatures",
+  "overlap_abp_attunement",
 ] as const;
 
 export type OverlapOracleFamily = (typeof OVERLAP_ORACLE_FAMILIES)[number];
@@ -1182,6 +1183,59 @@ export interface OverlapAll54ClassSignaturesOracleRecord extends OracleRecordBas
   readonly expected: OverlapAll54ClassSignaturesExpected;
 }
 
+/* -------------------------------------------------------------------------- */
+/*  Wave C Overlap Family 17: overlap_abp_attunement                          */
+/* -------------------------------------------------------------------------- */
+
+export interface OverlapAbpAttunementInput {
+  readonly characterLevel: number;
+  readonly mode: "standard" | "no_magic_items";
+  readonly specialAbilityTaxMode: "raw_subtract" | "separate_budget" | "no_weapon_armor_abp";
+  readonly weaponScope: "raw_single_or_split" | "twf_full_parity";
+  readonly weaponSplit: boolean;
+  readonly weaponSpecialEquiv: number;
+  readonly armorScope: "raw_single_or_split" | "shield_full_parity";
+  readonly armorSplit: boolean;
+  readonly armorSpecialEquiv: number;
+  readonly isLegendaryWeapon: boolean;
+  readonly isLegendaryArmor: boolean;
+  readonly companionAbpMode: "none" | "edl_minus_4" | "shared_master_attunement" | "companion_items_allowed";
+  readonly companionEdl: number;
+  readonly bigSixPolicy: "stacking_only" | "suppress_big_six_bonuses";
+  readonly cloakResistanceBonus: number;
+  readonly ringDeflectionBonus: number;
+  readonly amuletNaturalArmorBonus: number;
+  readonly baseWblGp: number;
+}
+
+export interface OverlapAbpAttunementExpected {
+  readonly effectiveAbpLevel: number;
+  readonly resistance: number;
+  readonly deflection: number;
+  readonly toughening: number;
+  readonly rawWeaponAttunement: number;
+  readonly rawArmorAttunement: number;
+  readonly effectiveWeaponEnhancement: number;
+  readonly effectiveArmorEnhancement: number;
+  readonly weaponLegalUnderAbp: boolean;
+  readonly armorLegalUnderAbp: boolean;
+  readonly physicalProwessMaxSingle: number;
+  readonly mentalProwessMaxSingle: number;
+  readonly legendaryGiftSlots: number;
+  readonly effectiveResistanceBonus: number;
+  readonly effectiveDeflectionBonus: number;
+  readonly effectiveNaturalArmorEnhancement: number;
+  readonly companionEffectiveAbpLevel: number;
+  readonly abpAdjustedWblGp: number;
+  readonly original_book_verified: false;
+}
+
+export interface OverlapAbpAttunementOracleRecord extends OracleRecordBase {
+  readonly family: "overlap_abp_attunement";
+  readonly input: OverlapAbpAttunementInput;
+  readonly expected: OverlapAbpAttunementExpected;
+}
+
 export type OracleRecord =
   | LegalityOracleRecord
   | DerivedSheetOracleRecord
@@ -1198,7 +1252,8 @@ export type OracleRecord =
   | OverlapHpRegenBurnDeathOracleRecord
   | OverlapConditionsAurasIllusionsOracleRecord
   | OverlapMulticlassCompanionsOracleRecord
-  | OverlapAll54ClassSignaturesOracleRecord;
+  | OverlapAll54ClassSignaturesOracleRecord
+  | OverlapAbpAttunementOracleRecord;
 
 export function isLegalityRecord(record: OracleRecord): record is LegalityOracleRecord {
   return record.family === "legality";
@@ -1284,4 +1339,10 @@ export function isOverlapAll54ClassSignaturesRecord(
   record: OracleRecord,
 ): record is OverlapAll54ClassSignaturesOracleRecord {
   return record.family === "overlap_all54_class_signatures";
+}
+
+export function isOverlapAbpAttunementRecord(
+  record: OracleRecord,
+): record is OverlapAbpAttunementOracleRecord {
+  return record.family === "overlap_abp_attunement";
 }

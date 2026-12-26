@@ -129,7 +129,7 @@ describe("Wave 19A: Extended Differential Fuzzer Protocol & Pure-TS Evaluators",
       "polymorph_size_ladder",
       "kineticist_burn_overflow",
     ]);
-    expect(SUPPORTED_ORACLE_FAMILIES).toHaveLength(16);
+    expect(SUPPORTED_ORACLE_FAMILIES).toHaveLength(17);
   });
 
   it("distinguishes targetInvisible from targetHidden under See Invisibility in miss_chance_mirror_image", () => {

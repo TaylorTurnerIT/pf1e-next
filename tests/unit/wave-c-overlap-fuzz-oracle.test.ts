@@ -20,6 +20,7 @@ import {
   ORACLE_FAMILIES,
   OVERLAP_ORACLE_FAMILIES,
   SUPPORTED_ORACLE_FAMILIES,
+  isOverlapAbpAttunementRecord,
   isOverlapAll54ClassSignaturesRecord,
   isOverlapConditionsAurasIllusionsRecord,
   isOverlapFullAttackPrecisionDrRecord,
@@ -28,6 +29,7 @@ import {
   isOverlapMulticlassCompanionsRecord,
   isOverlapPolymorphSizeMartialRecord,
   isOverlapStackingStatReplaceRecord,
+  type OverlapAbpAttunementOracleRecord,
   type OverlapAll54ClassSignaturesOracleRecord,
   type OverlapConditionsAurasIllusionsOracleRecord,
   type OverlapFullAttackPrecisionDrOracleRecord,
@@ -49,7 +51,9 @@ const ORACLE_SCRIPT = path.join(TRACK_B_DIR, "pf1_sys/differential_fuzz_oracle.p
 const HAS_LOCAL_FOUNDRY = fs.existsSync(FOUNDRY_APP_DIR);
 const HAS_TRACK_B = fs.existsSync(PYTHON_BIN) && fs.existsSync(ORACLE_SCRIPT);
 const TRACK_B_SUPPORTS_OVERLAP =
-  HAS_TRACK_B && fs.readFileSync(ORACLE_SCRIPT, "utf8").includes("--overlap");
+  HAS_TRACK_B
+  && fs.readFileSync(ORACLE_SCRIPT, "utf8").includes("--overlap")
+  && fs.readFileSync(ORACLE_SCRIPT, "utf8").includes("overlap_abp_attunement");
 
 const PURE_TS_NS = {
   engine: pf1eNextEngine,
@@ -74,7 +78,7 @@ function baseRecord<F extends (typeof OVERLAP_ORACLE_FAMILIES)[number]>(family: 
 }
 
 describe("Wave C: Overlap Oracle Protocol & Backward Compatibility", () => {
-  it("preserves ORACLE_FAMILIES (4) and EXTENDED_ORACLE_FAMILIES (4) while exporting 8 OVERLAP_ORACLE_FAMILIES (16 total)", () => {
+  it("preserves ORACLE_FAMILIES (4) and EXTENDED_ORACLE_FAMILIES (4) while exporting 9 OVERLAP_ORACLE_FAMILIES (17 total)", () => {
     expect(ORACLE_FAMILIES).toEqual([
       "legality",
       "derived_sheet",
@@ -96,12 +100,13 @@ describe("Wave C: Overlap Oracle Protocol & Backward Compatibility", () => {
       "overlap_conditions_auras_illusions",
       "overlap_multiclass_companions",
       "overlap_all54_class_signatures",
+      "overlap_abp_attunement",
     ]);
-    expect(SUPPORTED_ORACLE_FAMILIES).toHaveLength(16);
+    expect(SUPPORTED_ORACLE_FAMILIES).toHaveLength(17);
   });
 });
 
-describe("Wave C: Real pf1e-next Pure-TS Evaluators for All 8 Overlap Families", () => {
+describe("Wave C: Real pf1e-next Pure-TS Evaluators for All 9 Overlap Families", () => {
   it("1) overlap_stacking_stat_replace: Drain-before-Penalty, Paralyzed Str/Dex=0 (-5), maxDex, Dex-denied, FAQ June 2013", () => {
     const paralyzedRec: OverlapStackingStatReplaceOracleRecord = {
       ...baseRecord("overlap_stacking_stat_replace", "ov_stack_1", "paralyzed_drain_pen"),
@@ -653,7 +658,202 @@ describe("Wave C: Real pf1e-next Pure-TS Evaluators for All 8 Overlap Families",
     }
   });
 
-  it("9) Wave D sealed cracks: Heighten+SP+reducer floor, CRB p.189 death-before-healing & Orc Ferocity, Undead PI fear, Boon+Prestige, Poly size combos, Iron Knight alias, mutable Movement AoO flags", () => {
+  it("9) overlap_abp_attunement: evaluates Table 5-2, raw_subtract vs separate_budget vs no_weapon_armor_abp, no_magic_items +2 shift, Legendary gifts, Big Six suppression, companions & WBL", () => {
+    // (a) Standard L9 raw_subtract: Flaming (+1) legal on single (+2 -> +1 flat); split armor (+1) vs +3 special illegal; stacking_only takes max(ABP, Big Six)
+    const stdL9Rec: OverlapAbpAttunementOracleRecord = {
+      ...baseRecord("overlap_abp_attunement", "ov_abp_1", "std_l9_raw_subtract_stacking"),
+      input: {
+        characterLevel: 9,
+        mode: "standard",
+        specialAbilityTaxMode: "raw_subtract",
+        weaponScope: "raw_single_or_split",
+        weaponSplit: false,
+        weaponSpecialEquiv: 1,
+        armorScope: "raw_single_or_split",
+        armorSplit: true,
+        armorSpecialEquiv: 3,
+        isLegendaryWeapon: true, // ignored at eff < 19
+        isLegendaryArmor: true,  // ignored at eff < 19
+        companionAbpMode: "edl_minus_4",
+        companionEdl: 9,
+        bigSixPolicy: "stacking_only",
+        cloakResistanceBonus: 4, // > ABP +2 -> wins at +4
+        ringDeflectionBonus: 1,  // == ABP +1 -> +1
+        amuletNaturalArmorBonus: 0, // < ABP +1 -> ABP +1 wins
+        baseWblGp: 46_000,
+      },
+      expected: {
+        effectiveAbpLevel: 9,
+        resistance: 2,
+        deflection: 1,
+        toughening: 1,
+        rawWeaponAttunement: 2,
+        rawArmorAttunement: 1,
+        effectiveWeaponEnhancement: 1,
+        effectiveArmorEnhancement: 0,
+        weaponLegalUnderAbp: true,
+        armorLegalUnderAbp: false,
+        physicalProwessMaxSingle: 2,
+        mentalProwessMaxSingle: 2,
+        legendaryGiftSlots: 0,
+        effectiveResistanceBonus: 4,
+        effectiveDeflectionBonus: 1,
+        effectiveNaturalArmorEnhancement: 1,
+        companionEffectiveAbpLevel: 5,
+        abpAdjustedWblGp: 23_000,
+        original_book_verified: false,
+      },
+    };
+    expect(isOverlapAbpAttunementRecord(stdL9Rec)).toBe(true);
+    const res1 = evaluateCasePureTs(stdL9Rec, PURE_TS_NS);
+    expect(res1.status, JSON.stringify(res1.mismatches)).toBe("MATCH");
+
+    // (b) no_magic_items L20 (+2 shift -> eff 22, 12 Legendary slots), separate_budget, TWF/Shield full parity, Legendary Weapon/Armor, suppress_big_six_bonuses, shared_master_attunement
+    const noMagicL20Rec: OverlapAbpAttunementOracleRecord = {
+      ...baseRecord("overlap_abp_attunement", "ov_abp_2", "no_magic_l20_legendary_suppress"),
+      input: {
+        characterLevel: 20,
+        mode: "no_magic_items",
+        specialAbilityTaxMode: "separate_budget",
+        weaponScope: "twf_full_parity",
+        weaponSplit: true,
+        weaponSpecialEquiv: 5,
+        armorScope: "shield_full_parity",
+        armorSplit: false,
+        armorSpecialEquiv: 4,
+        isLegendaryWeapon: true, // split +1 on parity single 5 -> 6, flat capped at 5
+        isLegendaryArmor: true,  // single +2 on 5 -> 7, flat capped at 5
+        companionAbpMode: "shared_master_attunement",
+        companionEdl: 20,
+        bigSixPolicy: "suppress_big_six_bonuses",
+        cloakResistanceBonus: 5,
+        ringDeflectionBonus: 5,
+        amuletNaturalArmorBonus: 5,
+        baseWblGp: 880_000,
+      },
+      expected: {
+        effectiveAbpLevel: 22,
+        resistance: 5,
+        deflection: 5,
+        toughening: 5,
+        rawWeaponAttunement: 6,
+        rawArmorAttunement: 7,
+        effectiveWeaponEnhancement: 5,
+        effectiveArmorEnhancement: 5,
+        weaponLegalUnderAbp: true,
+        armorLegalUnderAbp: true,
+        physicalProwessMaxSingle: 6,
+        mentalProwessMaxSingle: 6,
+        legendaryGiftSlots: 12,
+        effectiveResistanceBonus: 5,
+        effectiveDeflectionBonus: 5,
+        effectiveNaturalArmorEnhancement: 5,
+        companionEffectiveAbpLevel: 22,
+        abpAdjustedWblGp: 0,
+        original_book_verified: false,
+      },
+    };
+    const res2 = evaluateCasePureTs(noMagicL20Rec, PURE_TS_NS);
+    expect(res2.status, JSON.stringify(res2.mismatches)).toBe("MATCH");
+
+    // (c) Low-level split before L8 (eff=6 -> raw split=0, specialEquiv=1 illegal under raw_subtract), edl_minus_4 floored at 0 even under no_magic_items, Big Six suppressed
+    const preSplitRec: OverlapAbpAttunementOracleRecord = {
+      ...baseRecord("overlap_abp_attunement", "ov_abp_3", "pre_l8_split_and_edl_floor"),
+      input: {
+        characterLevel: 4,
+        mode: "no_magic_items", // eff = 6 (< 8)
+        specialAbilityTaxMode: "raw_subtract",
+        weaponScope: "twf_full_parity",
+        weaponSplit: true, // split not unlocked before eff 8 -> raw=0
+        weaponSpecialEquiv: 1,
+        armorScope: "raw_single_or_split",
+        armorSplit: false,
+        armorSpecialEquiv: 0,
+        isLegendaryWeapon: false,
+        isLegendaryArmor: false,
+        companionAbpMode: "edl_minus_4",
+        companionEdl: 4, // max(0, 4-4) = 0 -> stays 0 even under no_magic_items
+        bigSixPolicy: "suppress_big_six_bonuses",
+        cloakResistanceBonus: 5, // suppressed -> ABP +1 only!
+        ringDeflectionBonus: 4,  // suppressed -> ABP +1 only!
+        amuletNaturalArmorBonus: 3, // suppressed -> ABP 0 only!
+        baseWblGp: 6_000,
+      },
+      expected: {
+        effectiveAbpLevel: 6,
+        resistance: 1,
+        deflection: 1,
+        toughening: 0,
+        rawWeaponAttunement: 0,
+        rawArmorAttunement: 1,
+        effectiveWeaponEnhancement: 0,
+        effectiveArmorEnhancement: 1,
+        weaponLegalUnderAbp: false,
+        armorLegalUnderAbp: true,
+        physicalProwessMaxSingle: 0,
+        mentalProwessMaxSingle: 2,
+        legendaryGiftSlots: 0,
+        effectiveResistanceBonus: 1,
+        effectiveDeflectionBonus: 1,
+        effectiveNaturalArmorEnhancement: 0,
+        companionEffectiveAbpLevel: 0,
+        abpAdjustedWblGp: 0,
+        original_book_verified: false,
+      },
+    };
+    const res3 = evaluateCasePureTs(preSplitRec, PURE_TS_NS);
+    expect(res3.status, JSON.stringify(res3.mismatches)).toBe("MATCH");
+
+    // (d) Big-Four-Only (no_weapon_armor_abp) -> 75% WBL, raw=0, enh=0, legal=true, companion_items_allowed -> 0
+    const bigFourRec: OverlapAbpAttunementOracleRecord = {
+      ...baseRecord("overlap_abp_attunement", "ov_abp_4", "big_four_only_75pct_wbl"),
+      input: {
+        characterLevel: 10,
+        mode: "standard",
+        specialAbilityTaxMode: "no_weapon_armor_abp",
+        weaponScope: "raw_single_or_split",
+        weaponSplit: false,
+        weaponSpecialEquiv: 3,
+        armorScope: "raw_single_or_split",
+        armorSplit: false,
+        armorSpecialEquiv: 2,
+        isLegendaryWeapon: false,
+        isLegendaryArmor: false,
+        companionAbpMode: "companion_items_allowed",
+        companionEdl: 10,
+        bigSixPolicy: "stacking_only",
+        cloakResistanceBonus: 1,
+        ringDeflectionBonus: 3,
+        amuletNaturalArmorBonus: 2,
+        baseWblGp: 62_000,
+      },
+      expected: {
+        effectiveAbpLevel: 10,
+        resistance: 3,
+        deflection: 2,
+        toughening: 1,
+        rawWeaponAttunement: 0,
+        rawArmorAttunement: 0,
+        effectiveWeaponEnhancement: 0,
+        effectiveArmorEnhancement: 0,
+        weaponLegalUnderAbp: true,
+        armorLegalUnderAbp: true,
+        physicalProwessMaxSingle: 2,
+        mentalProwessMaxSingle: 2,
+        legendaryGiftSlots: 0,
+        effectiveResistanceBonus: 3,
+        effectiveDeflectionBonus: 3,
+        effectiveNaturalArmorEnhancement: 2,
+        companionEffectiveAbpLevel: 0,
+        abpAdjustedWblGp: 46_500,
+        original_book_verified: false,
+      },
+    };
+    const res4 = evaluateCasePureTs(bigFourRec, PURE_TS_NS);
+    expect(res4.status, JSON.stringify(res4.mismatches)).toBe("MATCH");
+  });
+
+  it("10) Wave D sealed cracks: Heighten+SP+reducer floor, CRB p.189 death-before-healing & Orc Ferocity, Undead PI fear, Boon+Prestige, Poly size combos, Iron Knight alias, mutable Movement AoO flags", () => {
     // (a) Iron Knight OGL alias -> hellknight
     expect(pf1eNextEngine.normalizeClassTag("Iron Knight")).toBe("hellknight");
     expect(pf1eNextEngine.normalizeClassTag("iron knight")).toBe("hellknight");
@@ -895,9 +1095,9 @@ describe("Wave C: Real pf1e-next Pure-TS Evaluators for All 8 Overlap Families",
 });
 
 describe.skipIf(!HAS_LOCAL_FOUNDRY || !TRACK_B_SUPPORTS_OVERLAP)(
-  "Wave C: Live Cross-Repo --overlap 160-Vector Oracle Integration",
+  "Wave C: Live Cross-Repo --overlap 180-Vector Oracle Integration",
   () => {
-    it("streams 160 live vectors across all 8 overlap families with 0 runtime errors and 0 divergences", async () => {
+    it("streams 180 live vectors across all 9 overlap families with 0 runtime errors and 0 divergences", async () => {
       const tmpOut = path.join(REPO_ROOT, "out/.tmp_wave_c_overlap_live.json");
       try {
         await execFileAsync(
@@ -907,7 +1107,7 @@ describe.skipIf(!HAS_LOCAL_FOUNDRY || !TRACK_B_SUPPORTS_OVERLAP)(
             "--seed",
             "20261225",
             "--count",
-            "160",
+            "180",
             "--workers",
             "2",
             "--overlap",
@@ -935,7 +1135,7 @@ describe.skipIf(!HAS_LOCAL_FOUNDRY || !TRACK_B_SUPPORTS_OVERLAP)(
 
         expect(report.original_book_verified).toBe(false);
         expect(report.config.overlap).toBe(true);
-        expect(report.summary.totalCases).toBe(160);
+        expect(report.summary.totalCases).toBe(180);
         expect(report.summary.workerErrorCount).toBe(0);
         expect(report.summary.uniqueRealDivergenceCount).toBe(0);
         expect(report.summary.uniqueUnimplementedGapCount).toBe(0);
