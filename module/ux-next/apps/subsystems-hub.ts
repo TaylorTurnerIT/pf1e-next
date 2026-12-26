@@ -25,6 +25,17 @@ import {
   type PaginationSlice,
 } from "../formatters";
 import {
+  DEFAULT_ABP_RULES_CONFIG,
+  computeAbpWblGp,
+  computeHybridItemAbpDiscountGp,
+  isBigSixBonusItem,
+  normalizeAbpConfig,
+  type AbpMode,
+  type AbpPresetId,
+  type AbpRulesConfig,
+} from "../../rules/abp-engine";
+import type { AbilityKey } from "../../engine/types";
+import {
   FAMILIAR_SPECIES_SLUGS,
   FAMILIAR_SPECIES_STATS,
   computeAnimalCompanionProfile,
@@ -100,6 +111,7 @@ import {
   type MythicSurgeDie,
   type MythicSurgeEvaluation,
   type RollTableEntry,
+  type RollTableResultEntry,
   type RolledLootOutcome,
   type TechChargeUsageResult,
 } from "../../rules/mythic-and-tech-engine";
@@ -381,12 +393,53 @@ export interface MythicTechHubState {
   readonly cybertechImplants: readonly CybertechImplantInput[];
 }
 
+export interface AbpLootPricingInput {
+  readonly name: string;
+  readonly kind?: "weapon" | "armor" | "shield" | "wondrous" | "other";
+  readonly basePriceGp: number;
+  readonly baseItemPriceGp?: number;
+  readonly masterworkCostGp?: number;
+  readonly flatAbilityCostGp?: number;
+  readonly materialSurchargeGp?: number;
+  readonly baseEnhancement?: number;
+  readonly specialAbilityEquivalent?: number;
+  readonly resistanceBonus?: number;
+  readonly deflectionBonus?: number;
+  readonly naturalArmorEnhancementBonus?: number;
+  readonly abilityEnhancementBonuses?: Partial<Record<AbilityKey, number>>;
+  readonly bigSixIsSecondaryPower?: boolean;
+}
+
+export interface AbpLootPricingResult {
+  readonly name: string;
+  readonly adjustmentKind: "unchanged" | "filtered_pure_big_six" | "hybrid_discounted" | "special_ability_only_repriced";
+  readonly originalPriceGp: number;
+  readonly adjustedPriceGp: number;
+  readonly discountGp: number;
+  readonly strippedComponents: readonly string[];
+  readonly strippedEnhancementBonus: number;
+  readonly specialAbilityEquivalent: number;
+  readonly original_book_verified: false;
+}
+
+export interface AbpLootOutcomeAdjustment {
+  readonly filteredPureBigSix: boolean;
+  readonly allEntriesFiltered: boolean;
+  readonly rerolledCount: number;
+  readonly filteredOutLabels: readonly string[];
+  readonly pricing: AbpLootPricingResult | null;
+  readonly note: string | null;
+  readonly original_book_verified: false;
+}
+
 export interface LootHubState {
   readonly searchQuery: string;
   readonly selectedTableId: string | null;
   readonly lastSeed: number | null;
   readonly lastOutcome: RolledLootOutcome | null;
   readonly page?: number;
+  readonly abpFilterEnabled?: boolean;
+  readonly lastAbpAdjustment?: AbpLootOutcomeAdjustment | null;
 }
 
 export interface SubsystemsHubState {
@@ -406,6 +459,8 @@ export interface SubsystemsHubOptions {
   readonly authorized?: boolean;
   readonly ueTables?: readonly RollTableEntry[];
   readonly tableLookup?: (idOrUuid: string) => RollTableEntry | null | undefined;
+  readonly abpConfig?: AbpRulesConfig | null;
+  readonly abpPartyLevel?: number;
 }
 
 export type SubsystemsHubAction =
@@ -530,6 +585,7 @@ export type SubsystemsHubAction =
     readonly type: "lootSetFilter";
     readonly query?: string;
     readonly tableId?: string | null;
+    readonly abpFilterEnabled?: boolean;
   }
   | {
     readonly type: "lootSetPage";
@@ -542,6 +598,9 @@ export type SubsystemsHubAction =
     readonly seed?: number;
     readonly rolledValue?: number;
     readonly rng?: () => number;
+    readonly abpFilter?: boolean;
+    readonly maxRerolls?: number;
+    readonly itemPricing?: AbpLootPricingInput;
   };
 
 export interface SubsystemsHubDispatchResult {
@@ -591,6 +650,379 @@ function createEmptyLootState(): LootHubState {
     lastSeed: null,
     lastOutcome: null,
   };
+}
+
+interface KnownHybridWondrousSpec {
+  readonly regex: RegExp;
+  readonly basePriceGp: number;
+  readonly resistanceBonus?: number;
+  readonly deflectionBonus?: number;
+  readonly naturalArmorEnhancementBonus?: number;
+  readonly abilityEnhancementBonuses?: Partial<Record<AbilityKey, number>>;
+  readonly bigSixIsSecondaryPower?: boolean;
+}
+
+const KNOWN_ABP_HYBRID_WONDROUS_ITEMS: readonly KnownHybridWondrousSpec[] = Object.freeze([
+  {
+    regex: /\bbelt\s+of\s+dwarvenkind\b/i,
+    basePriceGp: 14_900,
+    abilityEnhancementBonuses: { con: 2 },
+  },
+  {
+    regex: /\bheadband\s+of\s+ponderous\s+recollection\b/i,
+    basePriceGp: 5_100,
+    abilityEnhancementBonuses: { int: 2 },
+  },
+  {
+    regex: /\bheadband\s+of\s+seductive\s+thinking\b/i,
+    basePriceGp: 5_200,
+    abilityEnhancementBonuses: { cha: 2 },
+  },
+  {
+    regex: /\bcloak\s+of\s+the\s+hedge\s+wizard\b/i,
+    basePriceGp: 2_500,
+  },
+]);
+
+const KNOWN_WEAPON_SPECIAL_ABILITY_EQUIVS: Readonly<Record<string, number>> = Object.freeze({
+  flaming: 1,
+  frost: 1,
+  shock: 1,
+  corrosive: 1,
+  keen: 1,
+  bane: 1,
+  furious: 1,
+  ghost_touch: 1,
+  merciful: 1,
+  returning: 1,
+  seeking: 1,
+  throwing: 1,
+  vicious: 1,
+  defending: 1,
+  distance: 1,
+  flaming_burst: 2,
+  icy_burst: 2,
+  shocking_burst: 2,
+  corrosive_burst: 2,
+  holy: 2,
+  unholy: 2,
+  axiomatic: 2,
+  anarchic: 2,
+  disruption: 2,
+  wounding: 2,
+  speed: 3,
+  vorpal: 5,
+  brilliant_energy: 4,
+});
+
+const KNOWN_ARMOR_SPECIAL_ABILITY_EQUIVS: Readonly<Record<string, number>> = Object.freeze({
+  fortification: 1,
+  light_fortification: 1,
+  moderate_fortification: 3,
+  heavy_fortification: 5,
+  ghost_touch: 3,
+  invulnerability: 3,
+  wild: 3,
+  bashing: 1,
+  animated: 2,
+  arrow_deflection: 2,
+  brawling: 3,
+  spell_resistance: 2,
+});
+
+function isPureFlatEnhancementEquipmentName(name: string): boolean {
+  const clean = name.trim();
+  const enhMatch = /^\s*\+([1-5])\s+(.+)$/i.exec(clean);
+  if (!enhMatch) return false;
+  const rest = enhMatch[2]!.trim().toLowerCase();
+  const weaponArmorWords =
+    /\b(weapon|armor|shield|sword|longsword|greatsword|shortsword|rapier|scimitar|dagger|axe|greataxe|battleaxe|bow|longbow|shortbow|crossbow|mace|morningstar|flail|halberd|spear|lance|glaive|hammer|warhammer|falchion|kukri|katana|plate|mail|chainmail|chain\s+shirt|breastplate|leather|hide|buckler)\b/i;
+  if (!weaponArmorWords.test(rest)) return false;
+
+  const restToken = rest.replace(/[^a-z0-9]+/g, "_");
+  for (const key of Object.keys(KNOWN_WEAPON_SPECIAL_ABILITY_EQUIVS)) {
+    if (restToken.includes(key)) return false;
+  }
+  for (const key of Object.keys(KNOWN_ARMOR_SPECIAL_ABILITY_EQUIVS)) {
+    if (restToken.includes(key)) return false;
+  }
+  if (/\b(flaming|frost|shock|keen|holy|unholy|bane|vorpal|speed|ghost\s+touch|wild|fortification|animated|bashing|glamered|shadow|slick|spell\s+resistance|special\s+ability)\b/i.test(rest)) {
+    return false;
+  }
+  return true;
+}
+
+function isPureBigSixLootLabel(label: string, config: AbpRulesConfig): boolean {
+  const norm = normalizeAbpConfig(config);
+  if (norm.mode === "disabled") return false;
+  const includeWeaponArmor = norm.tweaks.specialAbilityTaxMode !== "no_weapon_armor_abp";
+  const check = isBigSixBonusItem({
+    name: label,
+    includeWeaponArmorEnhancements: includeWeaponArmor,
+  });
+  if (check.isPureBigSix) return true;
+  if (includeWeaponArmor && isPureFlatEnhancementEquipmentName(label)) {
+    return true;
+  }
+  return false;
+}
+
+function inferLootPricingFromLabel(
+  label: string,
+  tableName: string,
+): AbpLootPricingInput | null {
+  const clean = label.trim();
+  if (!clean) return null;
+
+  for (const spec of KNOWN_ABP_HYBRID_WONDROUS_ITEMS) {
+    if (spec.regex.test(clean)) {
+      return {
+        name: clean,
+        kind: "wondrous",
+        basePriceGp: spec.basePriceGp,
+        ...(spec.resistanceBonus !== undefined ? { resistanceBonus: spec.resistanceBonus } : {}),
+        ...(spec.deflectionBonus !== undefined ? { deflectionBonus: spec.deflectionBonus } : {}),
+        ...(spec.naturalArmorEnhancementBonus !== undefined
+          ? { naturalArmorEnhancementBonus: spec.naturalArmorEnhancementBonus }
+          : {}),
+        ...(spec.abilityEnhancementBonuses !== undefined
+          ? { abilityEnhancementBonuses: spec.abilityEnhancementBonuses }
+          : {}),
+        ...(spec.bigSixIsSecondaryPower !== undefined
+          ? { bigSixIsSecondaryPower: spec.bigSixIsSecondaryPower }
+          : {}),
+      };
+    }
+  }
+
+  const enhMatch = /^\s*\+([1-5])\s+(.+)$/i.exec(clean);
+  if (!enhMatch) return null;
+  const baseEnh = Number(enhMatch[1]);
+  const rest = enhMatch[2]!.trim();
+  const restToken = rest.toLowerCase().replace(/[^a-z0-9]+/g, "_");
+  const tableLower = tableName.toLowerCase();
+
+  const isArmorOrShield =
+    /\b(armor|shield|plate|mail|breastplate|chain\s+shirt|leather|buckler)\b/i.test(rest)
+    || /\b(armor|shield)\b/i.test(tableLower);
+  const kind: "weapon" | "armor" | "shield" = isArmorOrShield
+    ? (/\b(shield|buckler)\b/i.test(rest) ? "shield" : "armor")
+    : "weapon";
+
+  const abilityMap = kind === "weapon"
+    ? KNOWN_WEAPON_SPECIAL_ABILITY_EQUIVS
+    : KNOWN_ARMOR_SPECIAL_ABILITY_EQUIVS;
+  let specialEquiv = 0;
+  // Match longer keys first (e.g. flaming_burst before flaming)
+  const keys = Object.keys(abilityMap).sort((a, b) => b.length - a.length);
+  let scan = restToken;
+  for (const key of keys) {
+    if (scan.includes(key)) {
+      specialEquiv += abilityMap[key]!;
+      scan = scan.replace(key, "_");
+    }
+  }
+  if (specialEquiv <= 0) return null;
+
+  const mult = kind === "weapon" ? 2_000 : 1_000;
+  const masterworkCostGp = kind === "weapon" ? 300 : 150;
+  const totalEquiv = baseEnh + specialEquiv;
+  return {
+    name: clean,
+    kind,
+    basePriceGp: totalEquiv * totalEquiv * mult + masterworkCostGp,
+    baseItemPriceGp: 0,
+    masterworkCostGp,
+    baseEnhancement: baseEnh,
+    specialAbilityEquivalent: specialEquiv,
+  };
+}
+
+/**
+ * Evaluates ABP pricing adjustments for a GM UE Loot drop:
+ * - Pure Big Six items are flagged as `filtered_pure_big_six`.
+ * - Hybrid wondrous items strip Big Six components via `computeHybridItemAbpDiscountGp()`.
+ * - Magic weapons/armor/shields with special abilities are repriced to special-ability-only
+ *   prices when `specialAbilityTaxMode !== "no_weapon_armor_abp"`.
+ * - Strictly zero-impact (`unchanged`) when ABP is disabled.
+ */
+export function evaluateAbpLootItemPricing(
+  item: AbpLootPricingInput,
+  config: AbpRulesConfig,
+): AbpLootPricingResult {
+  const norm = normalizeAbpConfig(config);
+  const originalPriceGp = Math.max(0, Math.round(Number.isFinite(item.basePriceGp) ? item.basePriceGp : 0));
+
+  if (norm.mode === "disabled") {
+    return Object.freeze({
+      name: item.name,
+      adjustmentKind: "unchanged",
+      originalPriceGp,
+      adjustedPriceGp: originalPriceGp,
+      discountGp: 0,
+      strippedComponents: Object.freeze([]),
+      strippedEnhancementBonus: 0,
+      specialAbilityEquivalent: Math.max(0, Math.trunc(item.specialAbilityEquivalent ?? 0)),
+      original_book_verified: false,
+    });
+  }
+
+  const weaponArmorAbpActive = norm.tweaks.specialAbilityTaxMode !== "no_weapon_armor_abp";
+  const kind = item.kind ?? "other";
+  const baseEnh = Math.max(0, Math.trunc(item.baseEnhancement ?? 0));
+  const specialEquiv = Math.max(0, Math.trunc(item.specialAbilityEquivalent ?? 0));
+
+  // Magic weapon/armor/shield special-ability-only repricing
+  if (kind === "weapon" || kind === "armor" || kind === "shield") {
+    if (!weaponArmorAbpActive) {
+      return Object.freeze({
+        name: item.name,
+        adjustmentKind: "unchanged",
+        originalPriceGp,
+        adjustedPriceGp: originalPriceGp,
+        discountGp: 0,
+        strippedComponents: Object.freeze([]),
+        strippedEnhancementBonus: 0,
+        specialAbilityEquivalent: specialEquiv,
+        original_book_verified: false,
+      });
+    }
+    if (specialEquiv <= 0 && baseEnh > 0) {
+      return Object.freeze({
+        name: item.name,
+        adjustmentKind: "filtered_pure_big_six",
+        originalPriceGp,
+        adjustedPriceGp: 0,
+        discountGp: originalPriceGp,
+        strippedComponents: Object.freeze([`${kind} enhancement +${baseEnh}`]),
+        strippedEnhancementBonus: baseEnh,
+        specialAbilityEquivalent: 0,
+        original_book_verified: false,
+      });
+    }
+    if (specialEquiv > 0) {
+      const mult = kind === "weapon" ? 2_000 : 1_000;
+      const baseItemGp = Math.max(0, Math.round(item.baseItemPriceGp ?? 0));
+      const mwkGp = Math.max(0, Math.round(item.masterworkCostGp ?? (kind === "weapon" ? 300 : 150)));
+      const flatGp = Math.max(0, Math.round(item.flatAbilityCostGp ?? 0));
+      const matGp = Math.max(0, Math.round(item.materialSurchargeGp ?? 0));
+      const adjustedPriceGp =
+        specialEquiv * specialEquiv * mult + baseItemGp + mwkGp + flatGp + matGp;
+      const discountGp = Math.max(0, originalPriceGp - adjustedPriceGp);
+      return Object.freeze({
+        name: item.name,
+        adjustmentKind: "special_ability_only_repriced",
+        originalPriceGp,
+        adjustedPriceGp,
+        discountGp,
+        strippedComponents: baseEnh > 0
+          ? Object.freeze([`${kind} enhancement +${baseEnh}`])
+          : Object.freeze([]),
+        strippedEnhancementBonus: baseEnh,
+        specialAbilityEquivalent: specialEquiv,
+        original_book_verified: false,
+      });
+    }
+  }
+
+  // Hybrid wondrous item Big Six component discount
+  const hasHybridComponents =
+    (item.resistanceBonus ?? 0) > 0
+    || (item.deflectionBonus ?? 0) > 0
+    || (item.naturalArmorEnhancementBonus ?? 0) > 0
+    || Boolean(
+      item.abilityEnhancementBonuses
+      && Object.values(item.abilityEnhancementBonuses).some((v) => typeof v === "number" && v > 0),
+    );
+
+  if (hasHybridComponents) {
+    const discountRes = computeHybridItemAbpDiscountGp({
+      basePriceGp: originalPriceGp,
+      config: norm,
+      ...(item.resistanceBonus !== undefined ? { resistanceBonus: item.resistanceBonus } : {}),
+      ...(item.deflectionBonus !== undefined ? { deflectionBonus: item.deflectionBonus } : {}),
+      ...(item.naturalArmorEnhancementBonus !== undefined
+        ? { naturalArmorEnhancementBonus: item.naturalArmorEnhancementBonus }
+        : {}),
+      ...(item.abilityEnhancementBonuses !== undefined
+        ? { abilityEnhancementBonuses: item.abilityEnhancementBonuses }
+        : {}),
+      ...(item.bigSixIsSecondaryPower !== undefined
+        ? { bigSixIsSecondaryPower: item.bigSixIsSecondaryPower }
+        : {}),
+    });
+    return Object.freeze({
+      name: item.name,
+      adjustmentKind: discountRes.discountGp > 0 ? "hybrid_discounted" : "unchanged",
+      originalPriceGp: discountRes.basePriceGp,
+      adjustedPriceGp: discountRes.discountedPriceGp,
+      discountGp: discountRes.discountGp,
+      strippedComponents: discountRes.strippedComponents,
+      strippedEnhancementBonus: 0,
+      specialAbilityEquivalent: 0,
+      original_book_verified: false,
+    });
+  }
+
+  if (isPureBigSixLootLabel(item.name, norm)) {
+    return Object.freeze({
+      name: item.name,
+      adjustmentKind: "filtered_pure_big_six",
+      originalPriceGp,
+      adjustedPriceGp: 0,
+      discountGp: originalPriceGp,
+      strippedComponents: Object.freeze(["pure Big Six item"]),
+      strippedEnhancementBonus: 0,
+      specialAbilityEquivalent: 0,
+      original_book_verified: false,
+    });
+  }
+
+  return Object.freeze({
+    name: item.name,
+    adjustmentKind: "unchanged",
+    originalPriceGp,
+    adjustedPriceGp: originalPriceGp,
+    discountGp: 0,
+    strippedComponents: Object.freeze([]),
+    strippedEnhancementBonus: 0,
+    specialAbilityEquivalent: 0,
+    original_book_verified: false,
+  });
+}
+
+/**
+ * Partitions a RollTable's result rows into ABP-legal entries vs filtered pure Big Six entries.
+ * Returns all entries untouched when ABP is disabled.
+ */
+export function filterUeLootTableResultsForAbp(
+  table: RollTableEntry,
+  config: AbpRulesConfig,
+): {
+  readonly kept: readonly RollTableResultEntry[];
+  readonly filteredOut: readonly RollTableResultEntry[];
+} {
+  const norm = normalizeAbpConfig(config);
+  if (norm.mode === "disabled") {
+    return Object.freeze({
+      kept: Object.freeze([...table.results]),
+      filteredOut: Object.freeze([]),
+    });
+  }
+  const kept: RollTableResultEntry[] = [];
+  const filteredOut: RollTableResultEntry[] = [];
+  for (const row of table.results) {
+    const label = stripFoundryDocIds(row.name || row.text || "") || row.name || row.text || "";
+    if (isPureBigSixLootLabel(label, norm)) {
+      filteredOut.push(row);
+    } else {
+      kept.push(row);
+    }
+  }
+  return Object.freeze({
+    kept: Object.freeze(kept),
+    filteredOut: Object.freeze(filteredOut),
+  });
 }
 
 function abilityMod(score: number): number {
@@ -2308,6 +2740,8 @@ export function dispatchSubsystemsHubAction(
       if (!viewerIsGm) {
         return fail(state, "gm_only_loot_roller_denied");
       }
+      const normAbp = options.abpConfig ? normalizeAbpConfig(options.abpConfig) : null;
+      const abpActive = normAbp !== null && normAbp.mode !== "disabled";
       return succeed({
         ...state,
         loot: {
@@ -2318,6 +2752,9 @@ export function dispatchSubsystemsHubAction(
             action.tableId !== undefined
               ? (action.tableId ? String(action.tableId) : null)
               : state.loot.selectedTableId,
+          ...(abpActive && action.abpFilterEnabled !== undefined
+            ? { abpFilterEnabled: Boolean(action.abpFilterEnabled) }
+            : {}),
           page: 1,
         },
       });
@@ -2363,11 +2800,17 @@ export function dispatchSubsystemsHubAction(
           tables.find((t) => t.id === idOrUuid || t.uuid === idOrUuid || t.name === idOrUuid)
           ?? null);
 
+      const normAbp = options.abpConfig ? normalizeAbpConfig(options.abpConfig) : null;
+      const abpActive = normAbp !== null && normAbp.mode !== "disabled";
+      const abpFilterActive =
+        abpActive && (action.abpFilter ?? state.loot.abpFilterEnabled ?? true);
+
       const hasExplicitSeed = action.seed !== undefined;
       const seed = hasExplicitSeed
         ? toFiniteInt(action.seed, 1)
         : createLiveLootSeed(state.loot.lastSeed, action.rng);
-      const outcome =
+
+      let outcome =
         action.rolledValue !== undefined
           ? rollUltimateEquipmentTable(table, toFiniteInt(action.rolledValue, 1), {
               tableLookup: lookup,
@@ -2378,7 +2821,94 @@ export function dispatchSubsystemsHubAction(
         return fail(state, outcome.reason);
       }
 
+      let lastAbpAdjustment: AbpLootOutcomeAdjustment | null = null;
+
+      if (abpFilterActive && normAbp) {
+        const filteredOutLabels: string[] = [];
+        let rerolledCount = 0;
+        let allEntriesFiltered = false;
+        const maxRerolls = Math.max(0, Math.min(100, toFiniteInt(action.maxRerolls ?? 25, 25)));
+
+        let currentLabel = formatLootOutcomeLabel(outcome);
+        let isPureBigSixDrop = isPureBigSixLootLabel(currentLabel, normAbp);
+
+        if (isPureBigSixDrop && action.rolledValue === undefined && maxRerolls > 0) {
+          filteredOutLabels.push(currentLabel);
+          let resolvedNonBigSix = false;
+          for (let attempt = 1; attempt <= maxRerolls; attempt += 1) {
+            const nextSeed = ((seed + attempt * 7919) >>> 0) % 0x7ffffffe + 1;
+            const retry = rollUltimateEquipmentTableSeeded(table, nextSeed, {
+              tableLookup: lookup,
+            });
+            if (!retry.ok) break;
+            rerolledCount = attempt;
+            const retryLabel = formatLootOutcomeLabel(retry);
+            if (!isPureBigSixLootLabel(retryLabel, normAbp)) {
+              outcome = retry;
+              currentLabel = retryLabel;
+              isPureBigSixDrop = false;
+              resolvedNonBigSix = true;
+              break;
+            }
+            filteredOutLabels.push(retryLabel);
+          }
+          if (!resolvedNonBigSix) {
+            // Deterministic fallback: pick first non-Big-Six table row if any exists
+            const tablePartition = filterUeLootTableResultsForAbp(table, normAbp);
+            if (tablePartition.kept.length > 0) {
+              const fallbackRow = tablePartition.kept[0]!;
+              const fallbackRoll = rollUltimateEquipmentTable(table, fallbackRow.range[0], {
+                tableLookup: lookup,
+              });
+              if (fallbackRoll.ok) {
+                outcome = fallbackRoll;
+                currentLabel = formatLootOutcomeLabel(fallbackRoll);
+                isPureBigSixDrop = false;
+                rerolledCount += 1;
+              }
+            } else {
+              allEntriesFiltered = true;
+            }
+          }
+        } else if (isPureBigSixDrop) {
+          filteredOutLabels.push(currentLabel);
+        }
+
+        const pricingInput =
+          action.itemPricing
+          ?? (!isPureBigSixDrop ? inferLootPricingFromLabel(currentLabel, table.name) : null);
+        const pricing = pricingInput
+          ? evaluateAbpLootItemPricing(pricingInput, normAbp)
+          : null;
+
+        let note: string | null = null;
+        if (allEntriesFiltered) {
+          note = `Filtered pure Big Six drop (${currentLabel}); no non-Big-Six entries on table.`;
+        } else if (isPureBigSixDrop) {
+          note = `Pure Big Six item (${currentLabel}) filtered under ABP.`;
+        } else if (pricing && pricing.adjustmentKind === "hybrid_discounted") {
+          note = `ABP hybrid discount: ${pricing.originalPriceGp.toLocaleString("en-US")} gp -> ${pricing.adjustedPriceGp.toLocaleString("en-US")} gp (-${pricing.discountGp.toLocaleString("en-US")} gp).`;
+        } else if (pricing && pricing.adjustmentKind === "special_ability_only_repriced") {
+          note = `ABP special-ability-only price: ${pricing.adjustedPriceGp.toLocaleString("en-US")} gp (base +${pricing.strippedEnhancementBonus} stripped).`;
+        } else if (rerolledCount > 0) {
+          note = `Rerolled ${rerolledCount} pure Big Six result(s) under ABP.`;
+        }
+
+        lastAbpAdjustment = Object.freeze({
+          filteredPureBigSix: isPureBigSixDrop || filteredOutLabels.length > 0,
+          allEntriesFiltered,
+          rerolledCount,
+          filteredOutLabels: Object.freeze(filteredOutLabels),
+          pricing,
+          note,
+          original_book_verified: false,
+        });
+      }
+
       const label = formatLootOutcomeLabel(outcome);
+      const notice = lastAbpAdjustment?.note
+        ? `UE Roll (${table.name}): ${label} — ${lastAbpAdjustment.note}`
+        : `UE Roll (${table.name}): ${label}`;
       return succeed(
         {
           ...state,
@@ -2387,9 +2917,10 @@ export function dispatchSubsystemsHubAction(
             selectedTableId: table.id,
             lastSeed: action.rolledValue !== undefined ? state.loot.lastSeed : seed,
             lastOutcome: outcome,
+            ...(abpActive ? { lastAbpAdjustment } : {}),
           },
         },
-        `UE Roll (${table.name}): ${label}`,
+        notice,
         outcome,
       );
     }
@@ -2717,6 +3248,19 @@ export interface SubsystemsHubContext {
     readonly hasLastOutcome: boolean;
     readonly lastOutcomeLabel: string;
     readonly lastOutcomeChain: string;
+    readonly abp: {
+      readonly enabled: true;
+      readonly mode: AbpMode;
+      readonly preset: AbpPresetId;
+      readonly filterEnabled: boolean;
+      readonly weaponArmorAbpActive: boolean;
+      readonly partyLevel: number;
+      readonly wblTargetGp: number;
+      readonly wblStandardGp: number;
+      readonly wblPercent: number;
+      readonly wblLabel: string;
+      readonly lastAdjustment: AbpLootOutcomeAdjustment | null;
+    } | null;
   } | null;
   readonly original_book_verified: false;
 }
@@ -3195,6 +3739,38 @@ export function prepareSubsystemsHubContext(
     const pagedTables = paginateItems(mappedTables, state.loot.page ?? 1, UE_TABLE_PAGE_SIZE, "tables");
     const isTruncated = pagedTables.showPager;
     const lastOutcome = state.loot.lastOutcome;
+    const normAbp = options.abpConfig ? normalizeAbpConfig(options.abpConfig) : null;
+    const abpActive = normAbp !== null && normAbp.mode !== "disabled";
+    let lootAbp: NonNullable<SubsystemsHubContext["loot"]>["abp"] = null;
+    if (abpActive && normAbp) {
+      const partyLevel = Math.max(
+        1,
+        Math.min(20, toFiniteInt(options.abpPartyLevel ?? actor.totalCharacterLevel, 1)),
+      );
+      const wblTargetGp = computeAbpWblGp(partyLevel, normAbp);
+      const wblStandardGp = computeAbpWblGp(partyLevel, DEFAULT_ABP_RULES_CONFIG);
+      const weaponArmorAbpActive = normAbp.tweaks.specialAbilityTaxMode !== "no_weapon_armor_abp";
+      const wblPercent =
+        normAbp.mode === "no_magic_items"
+          ? 0
+          : weaponArmorAbpActive
+            ? 50
+            : 75;
+      const wblLabel = `Level ${partyLevel} ABP WBL Target: ${wblTargetGp.toLocaleString("en-US")} gp (${wblPercent}%)`;
+      lootAbp = Object.freeze({
+        enabled: true as const,
+        mode: normAbp.mode,
+        preset: normAbp.preset,
+        filterEnabled: state.loot.abpFilterEnabled ?? true,
+        weaponArmorAbpActive,
+        partyLevel,
+        wblTargetGp,
+        wblStandardGp,
+        wblPercent,
+        wblLabel,
+        lastAdjustment: state.loot.lastAbpAdjustment ?? null,
+      });
+    }
     loot = {
       totalTableCount: allTables.length,
       filteredTableCount: filtered.length,
@@ -3216,6 +3792,7 @@ export function prepareSubsystemsHubContext(
       hasLastOutcome: Boolean(lastOutcome),
       lastOutcomeLabel: formatLootOutcomeLabel(lastOutcome),
       lastOutcomeChain: formatLootOutcomeChain(lastOutcome, allTables, options.tableLookup),
+      abp: lootAbp,
     };
   }
 

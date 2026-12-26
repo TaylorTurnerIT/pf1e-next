@@ -53,6 +53,13 @@ import {
   type UuidRewriteRecord,
   type UuidRewriterOptions,
 } from "./uuid-rewriter";
+import {
+  isBigSixBonusItem,
+  normalizeAbpConfig,
+  shouldApplyAbpToActor,
+  type AbpActorKind,
+  type AbpRulesConfig,
+} from "../rules/abp-engine";
 
 export const LEGACY_BACKUP_NAMESPACE = "pf1-next" as const;
 export const LEGACY_SYSTEM_ID_VALUE = "pf1" as const;
@@ -180,6 +187,12 @@ export interface Pf1ImportOptions {
    * `dr`, `eres`, `dv`, `di`, `ci` fields intact alongside lifted `system.rules`.
    */
   readonly preserveLegacyFields?: boolean;
+  /**
+   * Optional target world ABP configuration. When enabled for the imported actor's
+   * kind, `previewImportMigration()` emits concise `"info"` alerts (`ABP_REDUNDANT_BIG_SIX`)
+   * for equipped or owned Big Six items without mutating `legacyBackup`.
+   */
+  readonly targetAbpConfig?: AbpRulesConfig | null;
 }
 
 export type MigrationAlertSeverity = "info" | "warning" | "error";
@@ -960,6 +973,16 @@ function evaluateActorMigrationPreview(
   const equippedShields: Array<{ name: string; tag: string; base: number; enh: number }> = [];
   const hasteItems = new Set<string>();
 
+  const normTargetAbp = options?.targetAbpConfig
+    ? normalizeAbpConfig(options.targetAbpConfig)
+    : null;
+  const rawActorType = typeof actor.type === "string" ? actor.type.toLowerCase() : "character";
+  const targetAbpActorKind: AbpActorKind = rawActorType === "npc" ? "npc" : "pc";
+  const abpTargetApplies =
+    normTargetAbp !== null && shouldApplyAbpToActor(normTargetAbp, targetAbpActorKind);
+  const abpIncludeWeaponArmor =
+    abpTargetApplies && normTargetAbp.tweaks.specialAbilityTaxMode !== "no_weapon_armor_abp";
+
   const pendingStage3Rules: Array<{
     readonly rule: FlatModifierRule;
     readonly legacyType: string;
@@ -1014,6 +1037,57 @@ function evaluateActorMigrationPreview(
     }
 
     const active = isActiveActorItem(item);
+
+    // Emit concise informational alerts for Big Six items when importing into an ABP-enabled world.
+    if (abpTargetApplies) {
+      const itemTypeStr = typeof item.type === "string" ? item.type.toLowerCase() : "";
+      const subTypeStr = typeof itemSys.subType === "string" ? itemSys.subType.toLowerCase() : "";
+      const armorRec = isPlainRecord(itemSys.armor) ? itemSys.armor : null;
+      const itemKind: "weapon" | "armor" | "shield" | "equipment" | "loot" | "other" =
+        itemTypeStr === "weapon"
+          ? "weapon"
+          : itemTypeStr === "equipment" && subTypeStr === "armor"
+            ? "armor"
+            : itemTypeStr === "equipment" && subTypeStr === "shield"
+              ? "shield"
+              : itemTypeStr === "equipment"
+                ? "equipment"
+                : itemTypeStr === "loot"
+                  ? "loot"
+                  : "other";
+      const weaponEnh = typeof itemSys.enh === "number" && Number.isFinite(itemSys.enh)
+        ? itemSys.enh
+        : undefined;
+      const armorEnh = armorRec && typeof armorRec.enh === "number" && Number.isFinite(armorRec.enh)
+        ? armorRec.enh
+        : undefined;
+      const bigSixRes = isBigSixBonusItem({
+        ...(typeof item._id === "string" ? { id: item._id } : {}),
+        name: itemName,
+        tag: itemTag,
+        ...(typeof item.type === "string" ? { type: item.type } : {}),
+        kind: itemKind,
+        ...(weaponEnh !== undefined ? { enh: weaponEnh } : {}),
+        ...(armorEnh !== undefined ? { enhAC: armorEnh } : {}),
+        rules: adapted.rules,
+        includeWeaponArmorEnhancements: abpIncludeWeaponArmor,
+      });
+      if (bigSixRes.isBigSix) {
+        const ownershipLabel = active ? "equipped" : "owned";
+        alerts.push({
+          code: "ABP_REDUNDANT_BIG_SIX",
+          severity: "info",
+          category: "shadowed-bonus",
+          title: `ABP redundant Big Six item: ${itemName}`,
+          message: bigSixRes.isPureBigSix
+            ? `"${itemName}" (${ownershipLabel}) grants flat bonuses already provided by Automatic Bonus Progression and will be shadowed or suppressed.`
+            : `"${itemName}" (${ownershipLabel}) includes flat bonuses shadowed by Automatic Bonus Progression; its non-Big-Six properties remain active.`,
+          itemNames: [itemName],
+          citation: createRuleCitation("Pathfinder Unchained", { page: 156 }),
+        });
+      }
+    }
+
     if (!active) continue;
 
     // Track equipped body slots for slot-conflict detection

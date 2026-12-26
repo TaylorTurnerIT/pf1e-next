@@ -14,6 +14,18 @@
 
 import type { AbilityKey } from "../../engine/types";
 import { formatSignedBonus } from "../../combat-next/strike-factory";
+import {
+  ABP_LEGENDARY_GIFTS,
+  normalizeAbpConfig,
+  type AbpMode,
+  type AbpPipelineSummary,
+  type AbpPresetId,
+  type AbpProwessRetrainingPolicy,
+  type AbpReattunementTime,
+  type AbpResolvedProfile,
+  type AbpRulesConfig,
+  type ActorAbpSelections,
+} from "../../rules/abp-engine";
 import type { StrikesPartContext } from "./strikes-part";
 import type { RollOptionsDockViewModel } from "./roll-options-dock";
 
@@ -154,6 +166,15 @@ export interface SheetSpellbookInput {
   readonly spells: readonly SheetSpellEntryInput[];
 }
 
+export interface SheetInventoryItemInput {
+  readonly id: string;
+  readonly name: string;
+  readonly kind: "weapon" | "armor" | "shield" | "equipment" | "consumable" | "loot" | "other";
+  readonly equipped?: boolean;
+  readonly quantity?: number;
+  readonly weight?: number;
+}
+
 export interface PrepareCharacterSheetInput {
   readonly name: string;
   readonly monogram?: string;
@@ -190,8 +211,11 @@ export interface PrepareCharacterSheetInput {
   readonly conditions?: readonly SheetConditionInput[];
   readonly buffs?: readonly SheetBuffInput[];
   readonly spellbooks?: readonly SheetSpellbookInput[];
+  readonly inventory?: readonly SheetInventoryItemInput[];
   readonly strikes?: StrikesPartContext | null;
   readonly stanceDock?: RollOptionsDockViewModel | null;
+  readonly abpSummary?: AbpPipelineSummary | null;
+  readonly abpConfig?: AbpRulesConfig | null;
   readonly uiState?: CharacterSheetUiState;
 }
 
@@ -286,6 +310,65 @@ export interface SheetSpellbookView {
   readonly neededConcentration: readonly NeededConcentrationRow[];
 }
 
+export interface SheetInventoryItemView {
+  readonly id: string;
+  readonly name: string;
+  readonly kind: SheetInventoryItemInput["kind"];
+  readonly equipped: boolean;
+  readonly quantity: number;
+  readonly weight: number;
+  readonly attunementEligible: boolean;
+  readonly attunementSlot: "primary" | "secondary" | null;
+  readonly showAttunementToggle: boolean;
+  readonly attunementAction: "toggleAbpAttunement" | null;
+  readonly attunementLabel: string | null;
+}
+
+export interface SheetAbpTierBonusRow {
+  readonly id: string;
+  readonly label: string;
+  readonly valueFormatted: string;
+}
+
+export interface SheetAbpRespecControl {
+  readonly allowed: boolean;
+  readonly policy: AbpProwessRetrainingPolicy;
+  readonly actionLabel: string | null;
+  readonly hint: string | null;
+}
+
+export interface SheetAbpClothingToggle {
+  readonly label: "Attune Clothing / Unarmored";
+  readonly active: boolean;
+  readonly bonusFormatted: string;
+  readonly action: "toggleAbpClothingAttunement";
+}
+
+export interface SheetAbpView {
+  readonly enabled: true;
+  readonly mode: AbpMode;
+  readonly preset: AbpPresetId;
+  readonly effectiveLevel: number;
+  readonly panelTitle: "Automatic Bonus Progression";
+  readonly defaultOpen: false;
+  readonly tierBonuses: readonly SheetAbpTierBonusRow[];
+  readonly unspentSlots: {
+    readonly mentalProwess: number;
+    readonly physicalProwess: number;
+    readonly unifiedProwess: number;
+    readonly legendaryGifts: number;
+    readonly intProwessSkills: number;
+    readonly hasAnyUnspent: boolean;
+    readonly items: readonly string[];
+  };
+  readonly respec: SheetAbpRespecControl;
+  readonly showInventoryAttunement: boolean;
+  readonly reattunementTime: AbpReattunementTime;
+  readonly hasPendingAttunement: boolean;
+  readonly attuneClothingToggle: SheetAbpClothingToggle | null;
+  readonly original_book_verified: false;
+}
+
 export interface CharacterSheetContext {
   readonly name: string;
   readonly monogram: string;
@@ -307,6 +390,8 @@ export interface CharacterSheetContext {
   readonly isCombatTab: boolean;
   readonly isBuffsTab: boolean;
   readonly isSpellsTab: boolean;
+  readonly isAttributesTab: boolean;
+  readonly isInventoryTab: boolean;
   readonly tabs: ReadonlyArray<{
     readonly id: CharacterSheetTabId;
     readonly label: string;
@@ -352,10 +437,362 @@ export interface CharacterSheetContext {
   readonly hasSpellbooks: boolean;
   readonly spellbooks: readonly SheetSpellbookView[];
   readonly activeSpellbook: SheetSpellbookView | null;
+  readonly inventory: readonly SheetInventoryItemView[];
+  readonly abp: SheetAbpView | null;
   readonly concentrationOpen: boolean;
   readonly inspectedStatKey: string | null;
   readonly strikes: StrikesPartContext | null;
   readonly stanceDock: RollOptionsDockViewModel | null;
+}
+
+/**
+ * Pure helper that cycles or toggles an item's ABP weapon/armor attunement slot.
+ * Respects unlocked split attunement and clears clothing attunement when physical armor is attuned.
+ */
+export function toggleItemAbpAttunement(
+  selections: ActorAbpSelections,
+  itemId: string,
+  kind: "weapon" | "armor" | "shield",
+  profile: AbpResolvedProfile,
+): ActorAbpSelections {
+  if (!profile.enabled) return selections;
+  if (kind === "weapon") {
+    if (!profile.weaponAttunement.enabled) return selections;
+    const cur = selections.weaponAttunement;
+    const primary = cur?.primaryItemId ?? null;
+    const secondary = cur?.secondaryItemId ?? null;
+    const canSplit = profile.weaponAttunement.splitBonus > 0;
+
+    if (primary === itemId) {
+      return Object.freeze({
+        ...selections,
+        weaponAttunement: Object.freeze({
+          mode: secondary ? "single" : "single",
+          primaryItemId: secondary,
+          secondaryItemId: null,
+          weaponTypeGroup: cur?.weaponTypeGroup ?? null,
+          naturalTypes: cur?.naturalTypes ?? Object.freeze([]),
+        }),
+      });
+    }
+    if (secondary === itemId) {
+      return Object.freeze({
+        ...selections,
+        weaponAttunement: Object.freeze({
+          mode: "single",
+          primaryItemId: primary,
+          secondaryItemId: null,
+          weaponTypeGroup: cur?.weaponTypeGroup ?? null,
+          naturalTypes: cur?.naturalTypes ?? Object.freeze([]),
+        }),
+      });
+    }
+    if (!primary) {
+      return Object.freeze({
+        ...selections,
+        weaponAttunement: Object.freeze({
+          mode: secondary ? "split" : "single",
+          primaryItemId: itemId,
+          secondaryItemId: secondary,
+          weaponTypeGroup: cur?.weaponTypeGroup ?? null,
+          naturalTypes: cur?.naturalTypes ?? Object.freeze([]),
+        }),
+      });
+    }
+    if (canSplit && !secondary) {
+      return Object.freeze({
+        ...selections,
+        weaponAttunement: Object.freeze({
+          mode: "split",
+          primaryItemId: primary,
+          secondaryItemId: itemId,
+          weaponTypeGroup: cur?.weaponTypeGroup ?? null,
+          naturalTypes: cur?.naturalTypes ?? Object.freeze([]),
+        }),
+      });
+    }
+    return Object.freeze({
+      ...selections,
+      weaponAttunement: Object.freeze({
+        mode: secondary ? "split" : "single",
+        primaryItemId: itemId,
+        secondaryItemId: secondary,
+        weaponTypeGroup: cur?.weaponTypeGroup ?? null,
+        naturalTypes: cur?.naturalTypes ?? Object.freeze([]),
+      }),
+    });
+  }
+
+  if (!profile.armorAttunement.enabled) return selections;
+  const cur = selections.armorAttunement;
+  const primary = cur?.primaryItemId ?? null;
+  const secondary = cur?.secondaryItemId ?? null;
+  const canSplit = profile.armorAttunement.splitBonus > 0;
+
+  if (primary === itemId) {
+    return Object.freeze({
+      ...selections,
+      armorAttunement: Object.freeze({
+        mode: "single",
+        primaryItemId: secondary,
+        secondaryItemId: null,
+        attuneClothing: false,
+      }),
+    });
+  }
+  if (secondary === itemId) {
+    return Object.freeze({
+      ...selections,
+      armorAttunement: Object.freeze({
+        mode: "single",
+        primaryItemId: primary,
+        secondaryItemId: null,
+        attuneClothing: false,
+      }),
+    });
+  }
+  if (!primary) {
+    return Object.freeze({
+      ...selections,
+      armorAttunement: Object.freeze({
+        mode: secondary ? "split" : "single",
+        primaryItemId: itemId,
+        secondaryItemId: secondary,
+        attuneClothing: false,
+      }),
+    });
+  }
+  if (canSplit && !secondary) {
+    return Object.freeze({
+      ...selections,
+      armorAttunement: Object.freeze({
+        mode: "split",
+        primaryItemId: primary,
+        secondaryItemId: itemId,
+        attuneClothing: false,
+      }),
+    });
+  }
+  return Object.freeze({
+    ...selections,
+    armorAttunement: Object.freeze({
+      mode: secondary ? "split" : "single",
+      primaryItemId: itemId,
+      secondaryItemId: secondary,
+      attuneClothing: false,
+    }),
+  });
+}
+
+/**
+ * Pure helper that toggles unarmored clothing ABP attunement.
+ */
+export function toggleClothingAbpAttunement(
+  selections: ActorAbpSelections,
+): ActorAbpSelections {
+  const cur = selections.armorAttunement;
+  const nextActive = !(cur?.attuneClothing === true);
+  return Object.freeze({
+    ...selections,
+    armorAttunement: Object.freeze({
+      mode: "single",
+      primaryItemId: nextActive ? null : (cur?.primaryItemId ?? null),
+      secondaryItemId: nextActive ? null : (cur?.secondaryItemId ?? null),
+      attuneClothing: nextActive,
+    }),
+  });
+}
+
+function buildAbpRespecControl(policy: AbpProwessRetrainingPolicy): SheetAbpRespecControl {
+  if (policy === "level_up_respec") {
+    return Object.freeze({
+      allowed: true,
+      policy,
+      actionLabel: "Respec Prowess / Gifts",
+      hint: "Level-up respec enabled",
+    });
+  }
+  if (policy === "downtime_retrain") {
+    return Object.freeze({
+      allowed: true,
+      policy,
+      actionLabel: "Retrain Prowess / Gifts (Downtime)",
+      hint: "Downtime retraining enabled",
+    });
+  }
+  return Object.freeze({
+    allowed: false,
+    policy: "raw_locked",
+    actionLabel: null,
+    hint: null,
+  });
+}
+
+function buildAbpTierBonuses(profile: AbpResolvedProfile): readonly SheetAbpTierBonusRow[] {
+  const rows: SheetAbpTierBonusRow[] = [];
+  if (profile.resistance > 0) {
+    rows.push(Object.freeze({
+      id: "resistance",
+      label: "Resistance",
+      valueFormatted: formatSignedBonus(profile.resistance),
+    }));
+  }
+  if (profile.deflection > 0) {
+    rows.push(Object.freeze({
+      id: "deflection",
+      label: "Deflection",
+      valueFormatted: formatSignedBonus(profile.deflection),
+    }));
+  }
+  if (profile.toughening > 0) {
+    rows.push(Object.freeze({
+      id: "toughening",
+      label: "Toughening",
+      valueFormatted: formatSignedBonus(profile.toughening),
+    }));
+  }
+  if (profile.armorAttunement.enabled && profile.armorAttunement.singleBonus > 0) {
+    const val =
+      profile.armorAttunement.splitBonus > 0
+        ? `${formatSignedBonus(profile.armorAttunement.singleBonus)} (${formatSignedBonus(profile.armorAttunement.splitBonus)}/${formatSignedBonus(profile.armorAttunement.splitBonus)} split)`
+        : formatSignedBonus(profile.armorAttunement.singleBonus);
+    rows.push(Object.freeze({
+      id: "armor-attunement",
+      label: "Armor Attunement",
+      valueFormatted: val,
+    }));
+  }
+  if (profile.weaponAttunement.enabled && profile.weaponAttunement.singleBonus > 0) {
+    const val =
+      profile.weaponAttunement.splitBonus > 0
+        ? `${formatSignedBonus(profile.weaponAttunement.singleBonus)} (${formatSignedBonus(profile.weaponAttunement.splitBonus)}/${formatSignedBonus(profile.weaponAttunement.splitBonus)} split)`
+        : formatSignedBonus(profile.weaponAttunement.singleBonus);
+    rows.push(Object.freeze({
+      id: "weapon-attunement",
+      label: "Weapon Attunement",
+      valueFormatted: val,
+    }));
+  }
+
+  const mentalParts: string[] = [];
+  for (const ab of ["int", "wis", "cha"] as const) {
+    const v = profile.prowessBonuses[ab];
+    if (v > 0) mentalParts.push(`${ab.toUpperCase()} ${formatSignedBonus(v)}`);
+  }
+  if (mentalParts.length > 0) {
+    rows.push(Object.freeze({
+      id: "mental-prowess",
+      label: "Mental Prowess",
+      valueFormatted: mentalParts.join(", "),
+    }));
+  }
+
+  const physicalParts: string[] = [];
+  for (const ab of ["str", "dex", "con"] as const) {
+    const v = profile.prowessBonuses[ab];
+    if (v > 0) physicalParts.push(`${ab.toUpperCase()} ${formatSignedBonus(v)}`);
+  }
+  if (physicalParts.length > 0) {
+    rows.push(Object.freeze({
+      id: "physical-prowess",
+      label: "Physical Prowess",
+      valueFormatted: physicalParts.join(", "),
+    }));
+  }
+
+  if (profile.activeLegendaryGifts.length > 0) {
+    const giftLabels = profile.activeLegendaryGifts.map((pick) => {
+      const def = ABP_LEGENDARY_GIFTS[pick.giftId];
+      const baseName = def?.name ?? pick.giftId;
+      return pick.target ? `${baseName} (${pick.target.toUpperCase()})` : baseName;
+    });
+    rows.push(Object.freeze({
+      id: "legendary-gifts",
+      label: "Legendary Gifts",
+      valueFormatted: giftLabels.join(", "),
+    }));
+  }
+
+  return Object.freeze(rows);
+}
+
+function buildAbpSheetView(
+  abpSummary: AbpPipelineSummary | null | undefined,
+  abpConfig: AbpRulesConfig | null | undefined,
+  rawInventory: readonly SheetInventoryItemInput[],
+): SheetAbpView | null {
+  if (!abpSummary || !abpSummary.enabled) return null;
+  const effectiveConfig = abpConfig ? normalizeAbpConfig(abpConfig) : null;
+  if (effectiveConfig && effectiveConfig.mode === "disabled") return null;
+
+  const profile = abpSummary.profile;
+  const tweaks = effectiveConfig ? effectiveConfig.tweaks : profile.tweaks;
+  const mode = effectiveConfig ? effectiveConfig.mode : profile.mode;
+  if (mode === "disabled") return null;
+
+  const weaponArmorAbpActive = tweaks.specialAbilityTaxMode !== "no_weapon_armor_abp";
+  const showInventoryAttunement =
+    weaponArmorAbpActive && tweaks.reattunementTime !== "instant_equipped";
+
+  const isWearingArmor =
+    rawInventory.some((it) => it.kind === "armor" && it.equipped === true)
+    || (
+      rawInventory.length === 0
+      && Boolean(abpSummary.armorResolution?.applies && abpSummary.armorResolution.slot !== "clothing")
+    );
+
+  const attuneClothingToggle: SheetAbpClothingToggle | null =
+    showInventoryAttunement && !isWearingArmor
+      ? Object.freeze({
+          label: "Attune Clothing / Unarmored" as const,
+          active: profile.armorAttunement.attuneClothing === true,
+          bonusFormatted: formatSignedBonus(profile.armorAttunement.primaryBonus),
+          action: "toggleAbpClothingAttunement" as const,
+        })
+      : null;
+
+  const unspentItems: string[] = [];
+  const u = profile.unspentSlots;
+  if (u.mentalProwess > 0) {
+    unspentItems.push(`${u.mentalProwess} Mental Prowess (+2)`);
+  }
+  if (u.physicalProwess > 0) {
+    unspentItems.push(`${u.physicalProwess} Physical Prowess (+2)`);
+  }
+  if (u.unifiedProwess > 0) {
+    unspentItems.push(`${u.unifiedProwess} Unified Prowess (+2)`);
+  }
+  if (u.legendaryGifts > 0) {
+    unspentItems.push(`${u.legendaryGifts} Legendary Gift${u.legendaryGifts === 1 ? "" : "s"}`);
+  }
+  if (u.intProwessSkills > 0) {
+    unspentItems.push(`${u.intProwessSkills} Int Prowess Skill${u.intProwessSkills === 1 ? "" : "s"}`);
+  }
+
+  return Object.freeze({
+    enabled: true as const,
+    mode,
+    preset: effectiveConfig ? effectiveConfig.preset : profile.preset,
+    effectiveLevel: abpSummary.effectiveLevel,
+    panelTitle: "Automatic Bonus Progression" as const,
+    defaultOpen: false as const,
+    tierBonuses: buildAbpTierBonuses(profile),
+    unspentSlots: Object.freeze({
+      mentalProwess: u.mentalProwess,
+      physicalProwess: u.physicalProwess,
+      unifiedProwess: u.unifiedProwess,
+      legendaryGifts: u.legendaryGifts,
+      intProwessSkills: u.intProwessSkills,
+      hasAnyUnspent: unspentItems.length > 0,
+      items: Object.freeze(unspentItems),
+    }),
+    respec: buildAbpRespecControl(tweaks.prowessRetrainingPolicy),
+    showInventoryAttunement,
+    reattunementTime: tweaks.reattunementTime,
+    hasPendingAttunement: Boolean(profile.pendingAttunement),
+    attuneClothingToggle,
+    original_book_verified: false as const,
+  });
 }
 
 function ordinalSpellLevel(level: number): string {
@@ -508,6 +945,49 @@ export function prepareCharacterSheetContext(
     }),
   );
 
+  const rawInventory = input.inventory ?? [];
+  const abp = buildAbpSheetView(input.abpSummary, input.abpConfig, rawInventory);
+  const abpProfile = abp ? input.abpSummary!.profile : null;
+  const showInventoryAttunement = Boolean(abp?.showInventoryAttunement);
+
+  const inventory: SheetInventoryItemView[] = rawInventory
+    .filter((it) => (query.length === 0 ? true : it.name.toLowerCase().includes(query)))
+    .map((it) => {
+      const eligible = it.kind === "weapon" || it.kind === "armor" || it.kind === "shield";
+      let attunementSlot: "primary" | "secondary" | null = null;
+      if (showInventoryAttunement && eligible && abpProfile) {
+        if (it.kind === "weapon") {
+          if (abpProfile.weaponAttunement.primaryItemId === it.id) {
+            attunementSlot = "primary";
+          } else if (abpProfile.weaponAttunement.secondaryItemId === it.id) {
+            attunementSlot = "secondary";
+          }
+        } else {
+          if (abpProfile.armorAttunement.primaryItemId === it.id) {
+            attunementSlot = "primary";
+          } else if (abpProfile.armorAttunement.secondaryItemId === it.id) {
+            attunementSlot = "secondary";
+          }
+        }
+      }
+      const showToggle = showInventoryAttunement && eligible;
+      return Object.freeze({
+        id: it.id,
+        name: it.name,
+        kind: it.kind,
+        equipped: Boolean(it.equipped),
+        quantity: typeof it.quantity === "number" && Number.isFinite(it.quantity) ? Math.max(0, Math.trunc(it.quantity)) : 1,
+        weight: typeof it.weight === "number" && Number.isFinite(it.weight) ? Math.max(0, it.weight) : 0,
+        attunementEligible: showInventoryAttunement && eligible,
+        attunementSlot,
+        showAttunementToggle: showToggle,
+        attunementAction: showToggle ? ("toggleAbpAttunement" as const) : null,
+        attunementLabel: showToggle
+          ? (attunementSlot === "primary" ? "Primary" : attunementSlot === "secondary" ? "Secondary" : "Attune")
+          : null,
+      });
+    });
+
   return Object.freeze({
     name: input.name,
     monogram: input.monogram ?? buildMonogram(input.name),
@@ -529,6 +1009,8 @@ export function prepareCharacterSheetContext(
     isCombatTab: ui.activeTab === "combat",
     isBuffsTab: ui.activeTab === "buffs",
     isSpellsTab: ui.activeTab === "spells",
+    isAttributesTab: ui.activeTab === "attributes",
+    isInventoryTab: ui.activeTab === "inventory",
     tabs: Object.freeze(visibleTabs),
     hp: Object.freeze({
       current: hpCurrent,
@@ -564,6 +1046,8 @@ export function prepareCharacterSheetContext(
     hasSpellbooks: spellbooks.length > 0,
     spellbooks: Object.freeze(spellbooks),
     activeSpellbook,
+    inventory: Object.freeze(inventory),
+    abp,
     concentrationOpen: ui.concentrationOpen,
     inspectedStatKey: ui.inspectedStatKey,
     strikes: input.strikes ?? null,

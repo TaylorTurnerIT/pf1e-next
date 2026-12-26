@@ -395,6 +395,135 @@
           {{/each}}
         {{/if}}
       {{/if}}
+
+      {{! ATTRIBUTES TAB: Core Abilities & Collapsed-by-Default ABP Progressive Disclosure }}
+      {{#if isAttributesTab}}
+        <section class="pf1ns-box pf1ns-attributes-abilities" aria-label="Attributes">
+          <h2 class="pf1ns-box-head">Ability Scores</h2>
+          <ul class="pf1ns-ability-list" role="list">
+            {{#each abilities}}
+              <li class="pf1ns-ability-row{{#if damaged}} is-damaged{{/if}}">
+                <button type="button" class="pf1ns-rollable-label" data-action="rollAbility" data-ability="{{key}}">
+                  {{labelShort}}
+                </button>
+                <button type="button" class="pf1ns-ability-vals" data-action="inspectStat" data-stat="ability.{{key}}">
+                  <span class="pf1ns-ability-score">{{total}}</span>
+                  <span class="pf1ns-ability-mod">{{modFormatted}}</span>
+                </button>
+              </li>
+            {{/each}}
+          </ul>
+        </section>
+
+        {{#if abp}}
+          <details class="pf1ns-box pf1ns-abp-panel" data-abp-disclosure="true">
+            <summary class="pf1ns-box-head pf1ns-box-head--split">
+              <span>{{abp.panelTitle}}</span>
+              <span class="pf1ns-muted">Effective Level {{abp.effectiveLevel}}</span>
+            </summary>
+            <div class="pf1ns-abp-body">
+              {{#if abp.tierBonuses.length}}
+                <ul class="pf1ns-abp-tier-list" role="list">
+                  {{#each abp.tierBonuses}}
+                    <li class="pf1ns-abp-tier-row" data-abp-tier="{{id}}">
+                      <span>{{label}}</span>
+                      <strong>{{valueFormatted}}</strong>
+                    </li>
+                  {{/each}}
+                </ul>
+              {{/if}}
+
+              {{#if abp.unspentSlots.hasAnyUnspent}}
+                <div class="pf1ns-abp-unspent">
+                  <h3 class="pf1ns-group-rule">Unspent Slots</h3>
+                  <ul class="pf1ns-abp-unspent-list" role="list">
+                    {{#each abp.unspentSlots.items}}
+                      <li>{{this}}</li>
+                    {{/each}}
+                  </ul>
+                </div>
+              {{/if}}
+
+              {{#if abp.respec.allowed}}
+                <div class="pf1ns-abp-respec">
+                  <button
+                    type="button"
+                    class="pf1ns-inline-btn"
+                    data-action="openCharacterBuilder"
+                    data-abp-respec="true"
+                    data-abp-retrain-policy="{{abp.respec.policy}}"
+                  >
+                    {{abp.respec.actionLabel}}
+                  </button>
+                </div>
+              {{/if}}
+            </div>
+          </details>
+        {{/if}}
+      {{/if}}
+
+      {{! INVENTORY TAB: Equipment Table & Quiet Opt-In ABP Attunement Controls }}
+      {{#if isInventoryTab}}
+        {{#if abp}}
+          {{#if abp.attuneClothingToggle}}
+            <div class="pf1ns-abp-clothing-row">
+              <button
+                type="button"
+                class="pf1ns-inline-btn{{#if abp.attuneClothingToggle.active}} is-active{{/if}}"
+                data-abp-action="{{abp.attuneClothingToggle.action}}"
+                aria-pressed="{{#if abp.attuneClothingToggle.active}}true{{else}}false{{/if}}"
+              >
+                {{abp.attuneClothingToggle.label}} ({{abp.attuneClothingToggle.bonusFormatted}})
+              </button>
+            </div>
+          {{/if}}
+        {{/if}}
+
+        <section class="pf1ns-box pf1ns-inventory-box" aria-label="Inventory">
+          <h2 class="pf1ns-box-head">Inventory</h2>
+          <table class="pf1ns-table">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col" class="is-num">Qty</th>
+                <th scope="col" class="is-num">Wt</th>
+                {{#if abp}}
+                  {{#if abp.showInventoryAttunement}}
+                    <th scope="col" class="is-center">Attunement</th>
+                  {{/if}}
+                {{/if}}
+              </tr>
+            </thead>
+            <tbody>
+              {{#each inventory}}
+                <tr class="pf1ns-inventory-row{{#if equipped}} is-equipped{{/if}}" data-item-id="{{id}}">
+                  <td>{{name}}</td>
+                  <td class="is-num">{{quantity}}</td>
+                  <td class="is-num">{{weight}}</td>
+                  {{#if ../abp}}
+                    {{#if ../abp.showInventoryAttunement}}
+                      <td class="is-center">
+                        {{#if showAttunementToggle}}
+                          <button
+                            type="button"
+                            class="pf1ns-inline-btn pf1ns-abp-attune-btn{{#if attunementSlot}} is-active{{/if}}"
+                            data-abp-action="{{attunementAction}}"
+                            data-item-id="{{id}}"
+                            data-attunement-slot="{{attunementSlot}}"
+                            aria-pressed="{{#if attunementSlot}}true{{else}}false{{/if}}"
+                          >
+                            {{attunementLabel}}
+                          </button>
+                        {{/if}}
+                      </td>
+                    {{/if}}
+                  {{/if}}
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </section>
+      {{/if}}
     </div>
   </div>
 </section>

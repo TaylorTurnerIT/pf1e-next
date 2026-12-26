@@ -22,6 +22,7 @@ import {
   type ResolvedModifier,
 } from "../../engine/bonus-ledger";
 import type { PF1BonusType, ShadowedModifierDiagnostic } from "../../engine/types";
+import type { AbpBigSixCategory, AbpPipelineSummary } from "../../rules/abp-engine";
 
 export const MODIFIER_POPOVER_TEMPLATE =
   "systems/pf1-next/templates/ux-next/modifier-popover.hbs" as const;
@@ -30,7 +31,8 @@ export type ModifierBreakdownRowKind = "bonus" | "penalty" | "shadowed" | "rejec
 
 export type ModifierBreakdownReasonCode =
   | ShadowedModifierDiagnostic["reason"]
-  | RejectedModifierDiagnostic["reason"];
+  | RejectedModifierDiagnostic["reason"]
+  | "abp-big-six-suppressed";
 
 export interface ModifierBreakdownRow {
   readonly id: string;
@@ -90,6 +92,7 @@ export interface BuildModifierBreakdownOptions {
   readonly signedTotal?: boolean;
   readonly includeInactive?: boolean;
   readonly resolveOptions?: BonusResolveOptions;
+  readonly abpSummary?: AbpPipelineSummary | null;
 }
 
 export type PopoverInteraction = "click" | "keyboard-inspect" | "hover";
@@ -233,17 +236,119 @@ export function formatTargetLabel(target: string): string {
     .join(" ");
 }
 
+const ABP_PHYSICAL_PROWESS_TAGS: ReadonlySet<string> = new Set([
+  "abp:prowess:str",
+  "abp:prowess:dex",
+  "abp:prowess:con",
+  "abp:physical-prowess",
+]);
+
+const ABP_MENTAL_PROWESS_TAGS: ReadonlySet<string> = new Set([
+  "abp:prowess:int",
+  "abp:prowess:wis",
+  "abp:prowess:cha",
+  "abp:mental-prowess",
+]);
+
+const ABP_SUPPRESSED_CATEGORY_MAP: Readonly<
+  Record<AbpBigSixCategory, { readonly targets: ReadonlySet<string>; readonly bonusType: PF1BonusType }>
+> = Object.freeze({
+  cloak_of_resistance: Object.freeze({
+    targets: new Set(["fort", "ref", "will", "allsaves"]),
+    bonusType: "resistance" as const,
+  }),
+  ring_of_protection: Object.freeze({
+    targets: new Set(["ac", "touch", "flatFooted", "cmd"]),
+    bonusType: "deflection" as const,
+  }),
+  amulet_of_natural_armor: Object.freeze({
+    targets: new Set(["ac", "flatFooted"]),
+    bonusType: "naturalArmorEnhancement" as const,
+  }),
+  ability_belt: Object.freeze({
+    targets: new Set(["str", "dex", "con"]),
+    bonusType: "enhancement" as const,
+  }),
+  ability_headband: Object.freeze({
+    targets: new Set(["int", "wis", "cha"]),
+    bonusType: "enhancement" as const,
+  }),
+  magic_weapon_enhancement: Object.freeze({
+    targets: new Set([
+      "attack",
+      "allattacks",
+      "melee",
+      "ranged",
+      "damage",
+      "melee-attack",
+      "ranged-attack",
+      "melee-damage",
+      "ranged-damage",
+    ]),
+    bonusType: "enhancement" as const,
+  }),
+  magic_armor_enhancement: Object.freeze({
+    targets: new Set(["ac", "flatFooted"]),
+    bonusType: "armorEnhancement" as const,
+  }),
+  magic_shield_enhancement: Object.freeze({
+    targets: new Set(["ac", "flatFooted"]),
+    bonusType: "shieldEnhancement" as const,
+  }),
+});
+
+/**
+ * Formats an `abp:*` modifier `sourceTag` into a crisp, zero-clutter label
+ * for the click-to-inspect Modifier Popover. Leaves non-ABP labels unchanged.
+ */
+export function formatAbpSourceLabel(sourceTag: string, fallbackLabel: string): string {
+  const norm = sourceTag.trim().toLowerCase();
+  if (!norm.startsWith("abp:")) {
+    return fallbackLabel;
+  }
+  if (norm === "abp:resistance") return "ABP Resistance";
+  if (norm === "abp:deflection") return "ABP Deflection";
+  if (norm === "abp:toughening") return "ABP Toughening";
+  if (ABP_PHYSICAL_PROWESS_TAGS.has(norm) || norm.startsWith("abp:physical-prowess:")) {
+    return "ABP Physical Prowess";
+  }
+  if (ABP_MENTAL_PROWESS_TAGS.has(norm) || norm.startsWith("abp:mental-prowess:")) {
+    return "ABP Mental Prowess";
+  }
+  if (norm === "abp:weapon-attunement" || norm.startsWith("abp:weapon-attunement:")) {
+    return "ABP Weapon Attunement";
+  }
+  if (
+    norm === "abp:armor-attunement"
+    || norm.startsWith("abp:armor-attunement:")
+    || norm === "abp:shield-attunement"
+    || norm.startsWith("abp:shield-attunement:")
+  ) {
+    return "ABP Armor Attunement";
+  }
+  if (
+    norm === "abp:legendary-ability"
+    || norm.startsWith("abp:legendary-ability:")
+    || norm === "abp:legendary_ability"
+    || norm.startsWith("abp:legendary_ability:")
+  ) {
+    return "ABP Legendary Ability";
+  }
+  return fallbackLabel.replace(/\s*\([+-]\d+\)\s*$/, "").trim() || fallbackLabel;
+}
+
 function formatShadowedReason(diag: ShadowedModifierDiagnostic): string {
   const typePhrase = BONUS_TYPE_REASON_PHRASES[diag.bonusType] ?? "typed";
+  const winnerLabel = formatAbpSourceLabel(diag.shadowedByTag, diag.shadowedByLabel);
   switch (diag.reason) {
     case "non-stacking-type":
-      return `Superseded by ${diag.shadowedByLabel} (${formatSignedNumber(diag.winningValue)} ${typePhrase})`;
+      return `Superseded by ${winnerLabel} (${formatSignedNumber(diag.winningValue)} ${typePhrase})`;
     case "same-source":
       return diag.lostValue < 0
-        ? `Superseded by ${diag.shadowedByLabel} (${formatSignedNumber(diag.winningValue)} same source)`
-        : `Same source as ${diag.shadowedByLabel} (${formatSignedNumber(diag.winningValue)})`;
+        ? `Superseded by ${winnerLabel} (${formatSignedNumber(diag.winningValue)} same source)`
+        : `Same source as ${winnerLabel} (${formatSignedNumber(diag.winningValue)})`;
     case "same-ability-untyped":
-      return `Does not stack with ${diag.shadowedByLabel} (same ability modifier)`;
+      return `Does not stack with ${winnerLabel} (same ability modifier)`;
     case "inherent-cap":
       return "Capped at +5 inherent bonus";
   }
@@ -329,7 +434,7 @@ function buildAppliedRow(mod: ResolvedModifier, index: number): ModifierBreakdow
   const isPenalty = mod.effectiveValue < 0;
   return Object.freeze({
     id: mod.id ?? `${isPenalty ? "penalty" : "bonus"}:${mod.sourceTag}:${index}`,
-    label: mod.sourceLabel,
+    label: formatAbpSourceLabel(mod.sourceTag, mod.sourceLabel),
     sourceTag: mod.sourceTag,
     bonusType: mod.bonusType,
     typeLabel: formatBonusTypeLabel(mod.bonusType),
@@ -388,7 +493,7 @@ export function buildModifierBreakdownView(
     const isFaqRejected = diag.reason === "same-ability-untyped";
     const row: ModifierBreakdownRow = Object.freeze({
       id: `${isFaqRejected ? "rejected" : "shadowed"}:${diag.sourceTag}:${i}`,
-      label: diag.sourceLabel,
+      label: formatAbpSourceLabel(diag.sourceTag, diag.sourceLabel),
       sourceTag: diag.sourceTag,
       bonusType: diag.bonusType,
       typeLabel: formatBonusTypeLabel(diag.bonusType),
@@ -415,7 +520,7 @@ export function buildModifierBreakdownView(
     rejected.push(
       Object.freeze({
         id: `rejected:${diag.sourceTag}:${i}`,
-        label: diag.sourceLabel,
+        label: formatAbpSourceLabel(diag.sourceTag, diag.sourceLabel),
         sourceTag: diag.sourceTag,
         bonusType: diag.bonusType,
         typeLabel: formatBonusTypeLabel(diag.bonusType),
@@ -427,6 +532,38 @@ export function buildModifierBreakdownView(
         reasonCode: diag.reason,
       }),
     );
+  }
+
+  if (options.abpSummary?.enabled && options.abpSummary.suppressedBigSixItems.length > 0) {
+    const existingLabels = new Set<string>([
+      ...shadowed.map((r) => r.label.toLowerCase()),
+      ...rejected.map((r) => r.label.toLowerCase()),
+    ]);
+    for (let i = 0; i < options.abpSummary.suppressedBigSixItems.length; i += 1) {
+      const sup = options.abpSummary.suppressedBigSixItems[i]!;
+      const matchingCat = sup.categories.find((cat) =>
+        ABP_SUPPRESSED_CATEGORY_MAP[cat]?.targets.has(resolvedTarget),
+      );
+      if (!matchingCat) continue;
+      if (existingLabels.has(sup.itemName.toLowerCase())) continue;
+      existingLabels.add(sup.itemName.toLowerCase());
+      const bonusType = ABP_SUPPRESSED_CATEGORY_MAP[matchingCat].bonusType;
+      rejected.push(
+        Object.freeze({
+          id: `abp-suppressed:${sup.itemId ?? i}:${resolvedTarget}`,
+          label: sup.itemName,
+          sourceTag: sup.itemId ? `item:${sup.itemId}` : `abp:suppressed:${i}`,
+          bonusType,
+          typeLabel: formatBonusTypeLabel(bonusType),
+          value: 0,
+          formattedValue: "—",
+          kind: "rejected",
+          muted: true,
+          reason: "Suppressed by Automatic Bonus Progression (Big Six item bonuses disabled)",
+          reasonCode: "abp-big-six-suppressed",
+        }),
+      );
+    }
   }
 
   const suppressed: readonly ModifierBreakdownRow[] = Object.freeze([
