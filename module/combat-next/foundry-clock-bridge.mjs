@@ -597,7 +597,7 @@ export async function expireCasterAnchoredEffects(casterActorUuid, {
   let expiredCount = 0;
 
   for (const actor of actors) {
-    const toDelete = [];
+    const toDelete = new Set();
     const buffsToDeactivate = new Set();
     for (const eff of collectApplicableEffects(actor)) {
       const nextFlags = eff?.flags?.["pf1-next"];
@@ -614,16 +614,19 @@ export async function expireCasterAnchoredEffects(casterActorUuid, {
       });
       if (!shouldExpire) continue;
       if (eff.parent && eff.parent !== actor && eff.parent.type === "buff" && eff.parent.id) {
-        buffsToDeactivate.add(eff.parent.id);
+        if (eff.parent.system?.active !== false) {
+          buffsToDeactivate.add(eff.parent.id);
+        }
       }
       else if (eff.id) {
-        toDelete.push(eff.id);
+        toDelete.add(eff.id);
       }
     }
-    if (toDelete.length > 0 && typeof actor.deleteEmbeddedDocuments === "function") {
+    const deleteIds = Array.from(toDelete);
+    if (deleteIds.length > 0 && typeof actor.deleteEmbeddedDocuments === "function") {
       try {
-        await actor.deleteEmbeddedDocuments("ActiveEffect", toDelete);
-        expiredCount += toDelete.length;
+        await actor.deleteEmbeddedDocuments("ActiveEffect", deleteIds);
+        expiredCount += deleteIds.length;
       }
       catch (err) {
         console.error(`PF1e-Next | Failed caster-turn-start expiry on ${actor.name}:`, err);
@@ -647,8 +650,9 @@ export async function expireCasterAnchoredEffects(casterActorUuid, {
 }
 
 /**
- * Auto-delete expired spell `RegionDocumentPF` documents across scenes during
- * `updateWorldTime`, combat turn starts, or combat end (strictly active GM only).
+ * Auto-delete expired spell `RegionDocumentPF` documents (including `spellRegion` and
+ * placed-aura `spellClock` documents) across scenes during `updateWorldTime`, combat turn
+ * starts, or combat end (strictly active GM only).
  */
 export async function expireSpellRegions({
   gameObj = defaultGame(),
@@ -657,9 +661,12 @@ export async function expireSpellRegions({
   activeCasterActorUuid = null,
   activeCombatantId = null,
   activeTokenId = null,
+  activeInitiative = null,
   round = null,
   event = "time",
   worldTime,
+  worldTimeDelta = null,
+  forceInCombat = false,
 } = {}) {
   if (!gameObj?.user?.isActiveGM) return 0;
 
@@ -681,71 +688,144 @@ export async function expireSpellRegions({
   const resolvedWorldTime = typeof worldTime === "number" && Number.isFinite(worldTime)
     ? worldTime
     : Number(gameObj?.time?.worldTime ?? 0);
+  const activeCombat = combat ?? (gameObj?.combat?.started ? gameObj.combat : null);
   const currentRound = typeof round === "number" && Number.isFinite(round)
     ? round
-    : Number(combat?.round ?? gameObj?.combat?.round ?? 0);
+    : Number(activeCombat?.round ?? gameObj?.combat?.round ?? 0);
+  let resolvedActiveInit = null;
+  if (typeof activeInitiative === "number" && Number.isFinite(activeInitiative)) {
+    resolvedActiveInit = activeInitiative;
+  }
+  else if (typeof activeCombat?.combatant?.initiative === "number" && Number.isFinite(activeCombat.combatant.initiative)) {
+    resolvedActiveInit = activeCombat.combatant.initiative;
+  }
+  const allowInCombatTimeJump = forceInCombat === true
+    || (typeof worldTimeDelta === "number" && Number.isFinite(worldTimeDelta) && worldTimeDelta > SECONDS_PER_ROUND);
   const activeSnapshot = {
     combatantId: activeCombatantId ?? null,
     tokenId: activeTokenId ?? null,
     actorUuid: activeCasterActorUuid ?? null,
   };
+  const matchRegionCaster = (flags, snapshot) => {
+    if (flags.casterAnchor) {
+      return matchAnchorIdentity(flags.casterAnchor, flags.casterActorUuid ?? null, snapshot);
+    }
+    if (typeof flags.casterCombatantId === "string" && flags.casterCombatantId.length > 0 && snapshot.combatantId) {
+      return snapshot.combatantId === flags.casterCombatantId;
+    }
+    if (typeof flags.casterTokenId === "string" && flags.casterTokenId.length > 0 && snapshot.tokenId) {
+      return snapshot.tokenId === flags.casterTokenId;
+    }
+    return matchAnchorIdentity(null, flags.casterActorUuid ?? null, snapshot);
+  };
+  const getCombatantList = (cmb) => (Array.isArray(cmb?.combatants?.contents)
+    ? cmb.combatants.contents
+    : Array.from(cmb?.combatants ?? []));
   let totalDeleted = 0;
 
   for (const scene of scenes) {
-    const toDelete = [];
+    const toDeleteSet = new Set();
     const fallbackDeleteRegions = [];
 
     for (const region of scene.regions) {
       const rawFlags = region?.flags?.["pf1-next"];
-      if (!rawFlags || (!rawFlags.spellRegion && rawFlags.duration === undefined)) continue;
-      const flags = rawFlags.spellRegion && typeof rawFlags.spellRegion === "object"
-        ? { ...rawFlags, ...rawFlags.spellRegion }
-        : rawFlags;
+      if (!rawFlags || (!rawFlags.spellRegion && !rawFlags.spellClock && rawFlags.duration === undefined)) continue;
+      const flags = {
+        ...rawFlags,
+        ...(rawFlags.spellRegion && typeof rawFlags.spellRegion === "object" ? rawFlags.spellRegion : {}),
+        ...(rawFlags.spellClock && typeof rawFlags.spellClock === "object" ? rawFlags.spellClock : {}),
+      };
 
       // Instantaneous spell regions that somehow survived cast cleanup are deleted immediately
       if (flags.isInstantaneous === true) {
-        if (region.id) toDelete.push(region.id);
+        if (region.id) toDeleteSet.add(region.id);
         fallbackDeleteRegions.push(region);
         continue;
       }
 
-      const expiresOnRound = typeof flags.expiresOnRound === "number" && Number.isFinite(flags.expiresOnRound)
-        ? flags.expiresOnRound
+      const rawExpiresOnRound = flags.expiresOnRound ?? flags.expiresAtRound;
+      const expiresOnRound = typeof rawExpiresOnRound === "number" && Number.isFinite(rawExpiresOnRound)
+        ? rawExpiresOnRound
         : null;
       const expiresAtWorldTime = typeof flags.expiresAtWorldTime === "number" && Number.isFinite(flags.expiresAtWorldTime)
         ? flags.expiresAtWorldTime
         : (typeof flags.created === "number" && typeof flags.duration === "number" && flags.duration > 0
             ? flags.created + flags.duration
             : null);
+      const originInitiative = typeof flags.originInitiative === "number" && Number.isFinite(flags.originInitiative)
+        ? flags.originInitiative
+        : null;
 
       let expired = false;
       const regionCombatId = flags.originCombatId ?? flags.combat ?? flags.combatId ?? null;
-      const runningOriginCombat = findRunningOriginCombat(regionCombatId, { combat, gameObj });
+      let runningOriginCombat = findRunningOriginCombat(regionCombatId, { combat, gameObj });
+      // Also check if a round-based `spellClock` without explicit `originCombatId` belongs to the active combat
+      if (!runningOriginCombat && !regionCombatId && expiresOnRound !== null && activeCombat?.started === true) {
+        const combatantList = getCombatantList(activeCombat);
+        const casterInActiveCombat = combatantList.some((c) => matchRegionCaster(flags, {
+          combatantId: c?.id ?? null,
+          tokenId: c?.tokenId ?? c?.token?.id ?? null,
+          actorUuid: c?.actor?.uuid ?? null,
+        }));
+        if (casterInActiveCombat) {
+          runningOriginCombat = activeCombat;
+        }
+      }
       // Also check if anchor combatant was removed from running origin combat -> allow world-time fallback!
       let anchorRemovedFromCombat = false;
       if (runningOriginCombat && flags.casterAnchor?.combatantId) {
-        const combatantList = Array.isArray(runningOriginCombat.combatants?.contents)
-          ? runningOriginCombat.combatants.contents
-          : Array.from(runningOriginCombat.combatants ?? []);
+        const combatantList = getCombatantList(runningOriginCombat);
         if (combatantList.length > 0 && !combatantList.some((c) => c?.id === flags.casterAnchor.combatantId)) {
           anchorRemovedFromCombat = true;
         }
       }
-      const deferWorldTime = Boolean(runningOriginCombat && !anchorRemovedFromCombat);
+      const deferWorldTime = Boolean(runningOriginCombat && !anchorRemovedFromCombat && !allowInCombatTimeJump);
 
       if (event === "turnStart") {
         const combatMatches = !regionCombatId || !combat?.id || combat.id === regionCombatId;
-        if (combatMatches && matchAnchorIdentity(flags.casterAnchor, flags.casterActorUuid ?? null, activeSnapshot)) {
-          if (expiresOnRound !== null && currentRound > 0 && currentRound >= expiresOnRound) {
-            expired = true;
+        if (combatMatches) {
+          if (expiresOnRound !== null && currentRound > 0) {
+            if (currentRound > expiresOnRound) {
+              // Catches Ready jumps or skipped caster turns across a round wrap
+              expired = true;
+            }
+            else if (currentRound === expiresOnRound) {
+              if (originInitiative !== null && resolvedActiveInit !== null) {
+                if (resolvedActiveInit < originInitiative) {
+                  // Originating initiative count crossed after caster Delayed
+                  expired = true;
+                }
+                else if (resolvedActiveInit === originInitiative) {
+                  if (matchRegionCaster(flags, activeSnapshot)) {
+                    expired = true;
+                  }
+                  else {
+                    const combatantList = getCombatantList(activeCombat);
+                    const casterCombatant = combatantList.find((c) => matchRegionCaster(flags, {
+                      combatantId: c?.id ?? null,
+                      tokenId: c?.tokenId ?? c?.token?.id ?? null,
+                      actorUuid: c?.actor?.uuid ?? null,
+                    }));
+                    if (casterCombatant && typeof casterCombatant.initiative === "number" && casterCombatant.initiative !== originInitiative) {
+                      expired = true;
+                    }
+                  }
+                }
+              }
+              else if (matchRegionCaster(flags, activeSnapshot)) {
+                expired = true;
+              }
+            }
           }
-          else if (expiresAtWorldTime !== null && resolvedWorldTime >= expiresAtWorldTime) {
+          else if (matchRegionCaster(flags, activeSnapshot) && expiresAtWorldTime !== null && resolvedWorldTime >= expiresAtWorldTime) {
             expired = true;
           }
         }
       }
       else if (event === "combatEnd") {
-        if (regionCombatId && combat?.id === regionCombatId && expiresAtWorldTime !== null && resolvedWorldTime >= expiresAtWorldTime) {
+        const matchesEndedCombat = (regionCombatId && combat?.id === regionCombatId)
+          || (!regionCombatId && expiresOnRound !== null);
+        if (matchesEndedCombat && expiresAtWorldTime !== null && resolvedWorldTime >= expiresAtWorldTime) {
           expired = true;
         }
       }
@@ -754,11 +834,12 @@ export async function expireSpellRegions({
       }
 
       if (expired) {
-        if (region.id) toDelete.push(region.id);
+        if (region.id) toDeleteSet.add(region.id);
         fallbackDeleteRegions.push(region);
       }
     }
 
+    const toDelete = Array.from(toDeleteSet);
     if (toDelete.length > 0 && typeof scene.deleteEmbeddedDocuments === "function") {
       try {
         await scene.deleteEmbeddedDocuments("Region", toDelete);
@@ -889,6 +970,7 @@ export async function processActorCombatTurnStart(actor, {
   activeCombatantId = null,
   activeTokenId = null,
   activeActorUuid = null,
+  activeInitiative = null,
   gameObj = defaultGame(),
   canvasObj = defaultCanvas(),
   ChatMessageClass = defaultChatMessage(),
@@ -902,9 +984,14 @@ export async function processActorCombatTurnStart(actor, {
   const resolvedCombatantId = activeCombatantId ?? combat?.combatant?.id ?? null;
   const resolvedTokenId = activeTokenId ?? combat?.combatant?.tokenId ?? combat?.combatant?.token?.id ?? null;
   const resolvedRound = typeof round === "number" && Number.isFinite(round) ? round : (combat?.round ?? null);
+  const resolvedInitiative = typeof activeInitiative === "number" && Number.isFinite(activeInitiative)
+    ? activeInitiative
+    : (typeof combat?.combatant?.initiative === "number" && Number.isFinite(combat.combatant.initiative)
+        ? combat.combatant.initiative
+        : null);
 
   // 1. Expire caster-turn-start effects & spell Regions anchored to this combatant
-  if (resolvedActorUuid || resolvedCombatantId || resolvedTokenId) {
+  if (resolvedActorUuid || resolvedCombatantId || resolvedTokenId || resolvedInitiative !== null) {
     await expireCasterAnchoredEffects(resolvedActorUuid, {
       gameObj,
       canvasObj,
@@ -912,6 +999,7 @@ export async function processActorCombatTurnStart(actor, {
       worldTime: resolvedWorldTime,
       activeCombatantId: resolvedCombatantId,
       activeTokenId: resolvedTokenId,
+      activeInitiative: resolvedInitiative,
       round: resolvedRound,
     });
     await expireSpellRegions({
@@ -921,6 +1009,7 @@ export async function processActorCombatTurnStart(actor, {
       activeCasterActorUuid: resolvedActorUuid,
       activeCombatantId: resolvedCombatantId,
       activeTokenId: resolvedTokenId,
+      activeInitiative: resolvedInitiative,
       round: resolvedRound,
       event: "turnStart",
       worldTime: resolvedWorldTime,
@@ -1436,44 +1525,146 @@ export async function processActorCombatTurnStart(actor, {
     }
   }
 
-  // 8C. Wave 12 Per-round Resource-Backed Stance Maintenance Tick (Rage, Bloodrage, Bardic Performance, Bane)
+  // 8C. Wave 12 Per-round Resource-Backed Stance Maintenance Tick (Rage, Bloodrage, Bardic Performance, Raging Song, Bane)
+  // Guarded by actor lock + durable `turnStartResolved["stance-resources"]` claim so re-running turn start
+  // on the same combat/round/turn is strictly idempotent (zero double-decrement or mid-turn re-tick).
   const activeStancesRaw = actor.flags?.["pf1-next"]?.activeStances;
-  if (Array.isArray(activeStancesRaw) && activeStancesRaw.length > 0) {
-    const poolItemsByTag = new Map();
-    const poolBalances = {};
-    const itemsArr = Array.from(actor.items ?? []);
-    for (const opt of activeStancesRaw) {
-      const tx = getCanonicalStanceResourceTransaction(opt);
-      if (!tx || tx.tickOnTurnStart <= 0) continue;
-      if (poolItemsByTag.has(tx.poolTag)) continue;
-      const matched = itemsArr.find((i) => {
-        if (!i || i.type === "spell" || i.type === "weapon" || i.system?.disabled) return false;
-        const maxVal = Number(i.system?.uses?.max ?? 0);
-        if (!Number.isFinite(maxVal) || maxVal <= 0) return false;
-        const tag = String(i.system?.tag ?? "").trim().toLowerCase().replaceAll("_", "-");
-        const nm = String(i.name ?? "").trim().toLowerCase();
-        return tag === tx.poolTag || nm.includes(tx.poolTag.replaceAll("-", " "));
-      });
-      if (matched) {
-        poolItemsByTag.set(tx.poolTag, matched);
-        poolBalances[tx.poolTag] = Number(matched.system?.uses?.value ?? 0);
+  const itemsArrForStances = Array.from(actor.items ?? []);
+  const findPoolItemForTag = (poolTag) => {
+    const isEligible = (i) => {
+      if (!i || i.type === "spell" || i.type === "weapon" || i.system?.disabled) return false;
+      const maxVal = Number(i.system?.uses?.max ?? 0);
+      return Number.isFinite(maxVal) && maxVal > 0;
+    };
+    // 1. Prefer exact normalized tag match
+    const byTag = itemsArrForStances.find((i) => {
+      if (!isEligible(i)) return false;
+      const tag = String(i.system?.tag ?? "").trim().toLowerCase().replaceAll(/[_\s]+/g, "-");
+      return tag === poolTag;
+    });
+    if (byTag) return byTag;
+    // 2. Fallback to word-boundary name match (avoids "Inspire Courage" / "Bloodrage" matching "rage")
+    const phrase = poolTag.replaceAll("-", " ").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const wordRe = new RegExp(`\\b${phrase}\\b`, "i");
+    return itemsArrForStances.find((i) => {
+      if (!isEligible(i)) return false;
+      const nm = String(i.name ?? "").trim().toLowerCase();
+      if (poolTag === "rage" && (nm.includes("inspired rage") || nm.includes("raging song") || nm.includes("bloodrage"))) {
+        return false;
       }
-    }
-    if (poolItemsByTag.size > 0) {
+      return wordRe.test(nm);
+    }) ?? null;
+  };
+  const hasAnyStanceTrackableState = (Array.isArray(activeStancesRaw) && activeStancesRaw.length > 0)
+    || itemsArrForStances.some((i) => {
+      if (!i || i.type === "spell" || i.type === "weapon" || i.system?.disabled) return false;
+      const maxVal = Number(i.system?.uses?.max ?? 0);
+      if (!Number.isFinite(maxVal) || maxVal <= 0) return false;
+      const tag = String(i.system?.tag ?? "").trim().toLowerCase().replaceAll(/[_\s]+/g, "-");
+      return tag === "rage"
+        || tag === "bloodrage"
+        || tag === "bardic-performance"
+        || tag === "raging-song"
+        || tag === "inquisitor-bane";
+    });
+  if (hasAnyStanceTrackableState) {
+    await withActorLock(getActorLockKey(actor), async () => {
+      if (isTurnStartKindResolved("stance-resources")) return;
+      const liveStances = Array.isArray(actor.flags?.["pf1-next"]?.activeStances)
+        ? actor.flags["pf1-next"].activeStances
+        : [];
+      const poolItemsByTag = new Map();
+      const poolBalances = {};
+      for (const opt of liveStances) {
+        const tx = getCanonicalStanceResourceTransaction(opt);
+        if (!tx || tx.tickOnTurnStart <= 0) continue;
+        if (poolItemsByTag.has(tx.poolTag)) continue;
+        const matched = findPoolItemForTag(tx.poolTag);
+        if (matched) {
+          poolItemsByTag.set(tx.poolTag, matched);
+          poolBalances[tx.poolTag] = Number(matched.system?.uses?.value ?? 0);
+        }
+      }
+
+      if (poolItemsByTag.size === 0) {
+        // Still claim this turn so activating a stance mid-turn and re-dispatching turnStart on the same round never ticks it!
+        if (typeof actor.update === "function") {
+          try {
+            await persistTurnStartClaim("stance-resources");
+          }
+          catch {
+            // Non-fatal
+          }
+        }
+        return;
+      }
+
       const modeTick = evaluateTurnStartModeTicks({
-        activeModes: activeStancesRaw,
+        activeModes: liveStances,
         pools: poolBalances,
       });
-      const itemUpdates = [];
+      const itemUpdatesById = new Map();
+      const pendingBeforeUses = {};
+      let stanceMutated = false;
+
       for (const entry of modeTick.entries) {
         const poolDoc = poolItemsByTag.get(entry.poolTag);
-        if (poolDoc && entry.debited > 0) {
-          if (poolDoc.id && !(poolDoc.id in itemUsesBefore)) {
-            itemUsesBefore[poolDoc.id] = Number(poolDoc.system?.uses?.value ?? 0);
+        if (poolDoc) {
+          const prevVal = Number(poolDoc.system?.uses?.value ?? 0);
+          if (entry.debited > 0 || prevVal !== entry.remainingAfter) {
+            if (poolDoc.id && !(poolDoc.id in pendingBeforeUses)) {
+              pendingBeforeUses[poolDoc.id] = prevVal;
+            }
+            if (poolDoc.id) {
+              itemUpdatesById.set(poolDoc.id, { _id: poolDoc.id, "system.uses.value": entry.remainingAfter });
+            }
+            stanceMutated = true;
           }
-          anyTickMutated = true;
-          itemUpdates.push({ _id: poolDoc.id, "system.uses.value": entry.remainingAfter });
         }
+      }
+
+      const extraFlagPatch = {};
+      if (modeTick.expiredModes.length > 0) {
+        const expiredSet = new Set(modeTick.expiredModes);
+        extraFlagPatch["flags.pf1-next.activeStances"] = liveStances.filter((s) => !expiredSet.has(s));
+        stanceMutated = true;
+      }
+      const rageContinued = modeTick.entries.some(
+        (e) => e.continued && (e.option === "self:mode:rage" || e.option === "self:mode:bloodrage"),
+      );
+      if (rageContinued) {
+        const prevRounds = Math.max(1, Number(actor.flags?.["pf1-next"]?.rageRoundsActive ?? 1) || 1);
+        extraFlagPatch["flags.pf1-next.rageRoundsActive"] = prevRounds + 1;
+      }
+
+      // Persist turn-start claim atomically with stance flag updates before debiting pool items (fail closed!)
+      if (typeof actor.update === "function") {
+        let claimed;
+        try {
+          claimed = await persistTurnStartClaim("stance-resources", extraFlagPatch);
+        }
+        catch {
+          claimed = false;
+        }
+        if (!claimed) return;
+      }
+
+      const itemUpdates = Array.from(itemUpdatesById.values());
+      if (itemUpdates.length > 0 && typeof actor.updateEmbeddedDocuments === "function") {
+        try {
+          await actor.updateEmbeddedDocuments("Item", itemUpdates);
+        }
+        catch {
+          // Non-fatal
+        }
+      }
+
+      for (const [id, prevVal] of Object.entries(pendingBeforeUses)) {
+        if (!(id in itemUsesBefore)) itemUsesBefore[id] = prevVal;
+      }
+      if (stanceMutated) anyTickMutated = true;
+
+      for (const entry of modeTick.entries) {
         events.push({
           kind: entry.expired ? "stance-resource-expired" : "stance-resource-tick",
           actorId: actor.id,
@@ -1488,38 +1679,7 @@ export async function processActorCombatTurnStart(actor, {
             : `${escapeTickHtml(entry.poolTag)}: -${entry.debited} round (${entry.remainingAfter} remaining).`,
         );
       }
-      if (itemUpdates.length > 0 && typeof actor.updateEmbeddedDocuments === "function") {
-        try {
-          await actor.updateEmbeddedDocuments("Item", itemUpdates);
-        }
-        catch {
-          // Non-fatal
-        }
-      }
-      if (modeTick.expiredModes.length > 0 && typeof actor.update === "function") {
-        const expiredSet = new Set(modeTick.expiredModes);
-        const remainingStances = activeStancesRaw.filter((s) => !expiredSet.has(s));
-        try {
-          await actor.update({ "flags.pf1-next.activeStances": remainingStances });
-        }
-        catch {
-          // Non-fatal
-        }
-      }
-      // Increment active Rage round counter when Rage / Bloodrage continued cleanly
-      const rageContinued = modeTick.entries.some(
-        (e) => e.continued && (e.option === "self:mode:rage" || e.option === "self:mode:bloodrage"),
-      );
-      if (rageContinued && typeof actor.update === "function") {
-        const prevRounds = Math.max(1, Number(actor.flags?.["pf1-next"]?.rageRoundsActive ?? 1) || 1);
-        try {
-          await actor.update({ "flags.pf1-next.rageRoundsActive": prevRounds + 1 });
-        }
-        catch {
-          // Non-fatal
-        }
-      }
-    }
+    });
   }
 
   // Capture Turn-Tick Undo Snapshot whenever a turn-start tick mutated HP, nonlethal, conditions, or stance round pools.
@@ -1623,7 +1783,7 @@ export async function processActorCombatTurnEnd(actor, {
   const resolvedActorUuid = activeActorUuid ?? actor.uuid ?? null;
 
   // Expire target-turn-end effects on this actor (including item-owned Buff trackers)
-  const toDelete = [];
+  const toDeleteSet = new Set();
   const buffsToDeactivate = new Set();
   for (const eff of collectApplicableEffects(actor)) {
     const shouldExpire = evaluateNextEffectTurnExpiry(eff, {
@@ -1637,12 +1797,15 @@ export async function processActorCombatTurnEnd(actor, {
     });
     if (!shouldExpire) continue;
     if (eff.parent && eff.parent !== actor && eff.parent.type === "buff" && eff.parent.id) {
-      buffsToDeactivate.add(eff.parent.id);
+      if (eff.parent.system?.active !== false) {
+        buffsToDeactivate.add(eff.parent.id);
+      }
     }
     else if (eff.id) {
-      toDelete.push(eff.id);
+      toDeleteSet.add(eff.id);
     }
   }
+  const toDelete = Array.from(toDeleteSet);
   if (toDelete.length > 0 && typeof actor.deleteEmbeddedDocuments === "function") {
     try {
       await actor.deleteEmbeddedDocuments("ActiveEffect", toDelete);
