@@ -1,43 +1,196 @@
-<section data-tooltip-class="pf1" class="standard-form">
-  <div class="form-group">
-    <label>{{localize "PF1.Name"}}</label>
-    <div class="form-fields">
-      <input type="text" name="name" placeholder="{{defaultName}}" value="{{name}}" autofocus>
-    </div>
+<section data-tooltip-class="pf1" class="standard-form pf1n-create">
+  {{!-- Item Name --}}
+  <div class="pf1n-auth-field">
+    <label for="pf1n-create-name">{{localize "PF1.Name"}}</label>
+    <input
+      id="pf1n-create-name"
+      type="text"
+      name="name"
+      placeholder="{{defaultName}}"
+      value="{{name}}"
+      autofocus
+    >
   </div>
 
-  <div class="form-group">
-    <label>{{localize "PF1.Type"}}</label>
-    <div class="form-fields">
-      <select name="type">
+  {{#if quickCreate.guided}}
+    {{!-- Step 1: Plain-English Category Grid --}}
+    {{#if quickCreate.showCategoryGrid}}
+      <div class="pf1n-auth-field">
+        <span class="pf1n-forge-tile-label">Category</span>
+        <div class="pf1n-create-cats" role="group" aria-label="Item Category">
+          {{#each quickCreate.categories}}
+            <button
+              type="button"
+              class="pf1n-create-cat"
+              data-action="selectCategory"
+              data-category-id="{{id}}"
+              aria-pressed="{{#if selected}}true{{else}}false{{/if}}"
+            >
+              <span class="pf1n-forge-opt-name">{{label}}</span>
+              <span class="pf1n-forge-opt-desc">{{description}}</span>
+            </button>
+          {{/each}}
+        </div>
+      </div>
+    {{/if}}
+
+    {{!-- Quick Setup Detail Row --}}
+    {{#if quickCreate.isWeaponChassis}}
+      <div class="pf1n-auth-field">
+        <label for="pf1n-create-weapon-chassis">Base Weapon Chassis</label>
+        <select id="pf1n-create-weapon-chassis" name="weaponChassisId">
+          <option value="">Custom / Blank Weapon</option>
+          {{#each quickCreate.weaponChassisOptions}}
+            <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+          {{/each}}
+        </select>
+      </div>
+    {{/if}}
+
+    {{#if quickCreate.isArmorChassis}}
+      <div class="pf1n-auth-field">
+        <label for="pf1n-create-armor-chassis">Base Armor / Shield Chassis</label>
+        <select id="pf1n-create-armor-chassis" name="armorChassisId">
+          <option value="">Custom / Blank Armor</option>
+          {{#each quickCreate.armorChassisOptions}}
+            <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+          {{/each}}
+        </select>
+      </div>
+    {{/if}}
+
+    {{#if quickCreate.isWondrousSlot}}
+      <div class="pf1n-auth-field">
+        <label for="pf1n-create-wondrous-slot">Wondrous Slot</label>
+        <select id="pf1n-create-wondrous-slot" name="wondrousSlot">
+          {{#each quickCreate.wondrousSlotOptions}}
+            <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+          {{/each}}
+        </select>
+      </div>
+    {{/if}}
+
+    {{#if quickCreate.isAbilityType}}
+      <div class="pf1n-auth-field">
+        <label for="pf1n-create-ability-type">Ability Type</label>
+        <select id="pf1n-create-ability-type" name="abilityType">
+          {{#each quickCreate.abilityTypeOptions}}
+            <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+          {{/each}}
+        </select>
+      </div>
+    {{/if}}
+
+    {{#if quickCreate.isBuffSubType}}
+      <div class="pf1n-auth-field">
+        <label for="pf1n-create-buff-subtype">Buff Kind</label>
+        <select id="pf1n-create-buff-subtype" name="buffSubType">
+          {{#each quickCreate.buffSubTypeOptions}}
+            <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+          {{/each}}
+        </select>
+      </div>
+    {{/if}}
+
+    {{#if quickCreate.isConsumableSubType}}
+      <div class="pf1n-auth-field">
+        <label for="pf1n-create-consumable-subtype">Consumable Kind</label>
+        <select id="pf1n-create-consumable-subtype" name="consumableSubType">
+          {{#each quickCreate.consumableSubTypeOptions}}
+            <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+          {{/each}}
+        </select>
+      </div>
+    {{/if}}
+
+    {{#if quickCreate.isOtherCategory}}
+      {{#if choices.otherTypes}}
+        <div class="pf1n-auth-field">
+          <label for="pf1n-create-other-type">{{localize "PF1.Type"}}</label>
+          <select id="pf1n-create-other-type" name="type">
+            {{selectOptions choices.otherTypes selected=type}}
+          </select>
+        </div>
+      {{/if}}
+
+      {{#if choices.subtypes}}
+        <div class="pf1n-auth-field">
+          <label for="pf1n-create-other-subtype">{{localize "PF1.Subtype"}}</label>
+          <select id="pf1n-create-other-subtype" name="system.subType">
+            {{selectOptions choices.subtypes selected=subtype}}
+          </select>
+        </div>
+      {{/if}}
+    {{/if}}
+
+    {{!-- Step 2: Starter Presets --}}
+    {{#if quickCreate.hasPresets}}
+      <div class="pf1n-auth-field">
+        <span class="pf1n-forge-tile-label">Starter Template</span>
+        <div class="pf1n-create-presets" role="group" aria-label="Starter Template">
+          {{#each quickCreate.presets}}
+            <button
+              type="button"
+              class="pf1n-create-preset"
+              data-action="selectPreset"
+              data-preset-id="{{id}}"
+              aria-pressed="{{#if selected}}true{{else}}false{{/if}}"
+            >
+              <span class="pf1n-forge-opt-name">{{label}}</span>
+              <span class="pf1n-forge-opt-desc">{{description}}</span>
+            </button>
+          {{/each}}
+        </div>
+      </div>
+    {{/if}}
+
+    {{#if quickCreate.showPresetAbilityPicker}}
+      <div class="pf1n-auth-field">
+        <label for="pf1n-create-preset-ability">Boosted Ability Score</label>
+        <select id="pf1n-create-preset-ability" name="presetAbility">
+          {{#each quickCreate.abilityScoreChoices}}
+            <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+          {{/each}}
+        </select>
+      </div>
+    {{/if}}
+  {{else}}
+    {{!-- Fallback for specialized caller types outside guided categories --}}
+    <div class="pf1n-auth-field">
+      <label for="pf1n-create-type">{{localize "PF1.Type"}}</label>
+      <select id="pf1n-create-type" name="type">
         {{selectOptions choices.types selected=type}}
       </select>
-
       {{#if typeHint}}
-      <p class="hint">{{localize typeHint}}</p>
+        <p class="pf1n-forge-impact">{{localize typeHint}}</p>
       {{/if}}
     </div>
-  </div>
 
-  {{#if choices.subtypes}}
-  <div class="form-group">
-    <label>{{localize "PF1.Subtype"}}</label>
-    <div class="form-fields">
-      <select name="system.subType">
-        {{selectOptions choices.subtypes selected=subtype}}
-      </select>
-    </div>
-  </div>
+    {{#if choices.subtypes}}
+      <div class="pf1n-auth-field">
+        <label for="pf1n-create-subtype">{{localize "PF1.Subtype"}}</label>
+        <select id="pf1n-create-subtype" name="system.subType">
+          {{selectOptions choices.subtypes selected=subtype}}
+        </select>
+      </div>
+    {{/if}}
   {{/if}}
 
   {{#if choices.folders}}
-  <div class="form-group">
-    <label>{{ localize "DOCUMENT.Folder" }}</label>
-    <div class="form-fields">
-      <select name="folder">
+    <div class="pf1n-auth-field">
+      <label for="pf1n-create-folder">{{localize "DOCUMENT.Folder"}}</label>
+      <select id="pf1n-create-folder" name="folder">
         {{selectOptions choices.folders selected=folder blank=""}}
       </select>
     </div>
-  </div>
   {{/if}}
+
+  {{!-- Destination Hint + Explicit Cancel & Create Buttons --}}
+  <footer class="pf1n-create-footer">
+    <span class="pf1n-forge-tile-sub">{{quickCreate.footerHint}}</span>
+    <div class="pf1n-create-actions">
+      <button type="button" class="pf1n-btn" data-action="cancelCreate">Cancel</button>
+      <button type="submit" class="pf1n-btn pf1n-btn-primary">{{quickCreate.submitLabel}}</button>
+    </div>
+  </footer>
 </section>
