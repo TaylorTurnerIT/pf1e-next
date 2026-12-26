@@ -2160,8 +2160,10 @@ describe("F11 — Spatial Auras, Placed Regions, Stance Dock & Two-Pass AMF Fuzz
             expect(proj2).toEqual(proj1);
 
             // Visible Paladin's rule MUST remain unredacted while hidden Paladin & hidden Region are redacted
+            // (and deduplicated to a single "aura:hidden" marker so hidden emitter count never leaks to players).
             expect(proj1.activeAuraIds).toContain("aura:paladin-courage:t-vis-pal");
-            expect(proj1.activeAuraIds.filter((id: string) => id === "aura:hidden")).toHaveLength(2);
+            expect(proj1.activeAuraIds.filter((id: string) => id === "aura:hidden")).toEqual(["aura:hidden"]);
+            expect(reg1.getTokenState({ sceneId: "scene-mix-priv", tokenId: "t-pc" })?.activeAuras).toHaveLength(3);
             expect(proj1.activeRules.some((r: any) => r.id === "aura:paladin-courage:ally-save")).toBe(true);
             expect(proj1.activeRules.some((r: any) => String(r.id).startsWith("aura:hidden:"))).toBe(true);
 

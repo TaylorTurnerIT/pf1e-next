@@ -42,7 +42,7 @@ import {
 } from "../../tools/corpus-audit/catalog-keyword-audit";
 import { assertFuzz } from "./_fuzz-config";
 
-const FILE_HINT = "tests/fuzz/F11-catalog-keyword-completeness.fuzz.test.ts";
+const FILE_HINT = "tests/fuzz/F15-catalog-keyword-completeness.fuzz.test.ts";
 
 describe("F11 — Catalog Keyword-to-Rule-Element Completeness Audit & Fuzz Latch", () => {
   let report: CatalogKeywordAuditReport;

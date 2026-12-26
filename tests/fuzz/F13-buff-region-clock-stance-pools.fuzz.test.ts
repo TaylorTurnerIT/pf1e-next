@@ -29,7 +29,7 @@ import {
 } from "../../module/ux-next/canvas/foundry-aura-bridge.mjs";
 import { assertAsyncFuzz, assertFuzz } from "./_fuzz-config";
 
-const FILE_HINT = "tests/fuzz/F11-buff-region-clock-stance-pools.fuzz.test.ts";
+const FILE_HINT = "tests/fuzz/F13-buff-region-clock-stance-pools.fuzz.test.ts";
 
 /* ========================================================================== */
 /*  Shared Helpers & Mock Builders                                            */

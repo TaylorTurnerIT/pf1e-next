@@ -47,7 +47,7 @@ import {
 import { SpecificityTier, createRuleCitation } from "../../module/engine/types";
 import { assertAsyncFuzz, assertFuzz } from "./_fuzz-config";
 
-const FILE_HINT = "tests/fuzz/F11-gm-privacy-redaction.fuzz.test.ts";
+const FILE_HINT = "tests/fuzz/F14-gm-privacy-redaction.fuzz.test.ts";
 
 /* -------------------------------------------------------------------------- */
 /*  Shared Canary Generators & Deterministic HTML/JSON Serializers            */

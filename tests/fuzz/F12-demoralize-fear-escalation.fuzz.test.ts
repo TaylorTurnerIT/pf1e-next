@@ -38,7 +38,7 @@ import {
 } from "../../module/ux-next/canvas/foundry-aura-bridge.mjs";
 import { assertAsyncFuzz, assertFuzz } from "./_fuzz-config";
 
-const FILE_HINT = "tests/fuzz/F11-demoralize-fear-escalation.fuzz.test.ts";
+const FILE_HINT = "tests/fuzz/F12-demoralize-fear-escalation.fuzz.test.ts";
 
 const CANONICAL_SIZES: readonly PF1SizeCategory[] = [
   "fine",
