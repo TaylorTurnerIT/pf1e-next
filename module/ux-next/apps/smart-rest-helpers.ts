@@ -25,11 +25,36 @@ import {
   type TimedBuff,
 } from "../../combat-next/buff-clock-manager";
 import { resolveSimpleBuffFormulaValue } from "../../combat-next/foundry-clock-bridge.mjs";
+import {
+  normalizeAbpConfig,
+  type AbpRulesConfig,
+  type AbpTweaksConfig,
+  type ActorAbpArmorAttunementSelection,
+  type ActorAbpPendingAttunement,
+  type ActorAbpWeaponAttunementSelection,
+} from "../../rules/abp-engine";
 
 export const REST_8H_DURATION_SECONDS = REST_8H_SECONDS;
 export const PF1_NEXT_FLAG_SCOPE = "pf1-next" as const;
 export const LAST_PREPARED_SPELLS_FLAG = "lastPreparedSpells" as const;
 export const SUBSYSTEMS_HUB_REST_FLAG = "subsystemsHub" as const;
+export const ABP_REST_FLAG = "abp" as const;
+export const ABP_FINALIZE_ATTUNEMENT_LABEL = "Finalize pending ABP attunement" as const;
+
+export type SmartRestAbpConfigInput = Partial<Omit<AbpRulesConfig, "tweaks">> & {
+  readonly tweaks?: Partial<AbpTweaksConfig>;
+};
+
+export interface AbpAttunementResetPlan {
+  readonly hasPendingAttunement: boolean;
+  readonly appliesOnThisRest: boolean;
+  readonly label: string | null;
+  readonly reattunementTime: AbpTweaksConfig["reattunementTime"] | null;
+  readonly pendingAttunement: ActorAbpPendingAttunement | null;
+  readonly nextArmorAttunement: Partial<ActorAbpArmorAttunementSelection> | null;
+  readonly nextWeaponAttunement: Partial<ActorAbpWeaponAttunementSelection> | null;
+  readonly flagPatch: Readonly<Record<string, unknown>>;
+}
 
 const UNSAFE_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 const NON_RECOVERABLE_CONSUMABLE_TYPES = new Set(["wand", "scroll", "staff", "potion"]);
@@ -118,6 +143,7 @@ export interface SmartRestSummary {
   readonly savedPreparationsCount: number;
   readonly hasSavedPreparations: boolean;
   readonly hasCurrentPreparations: boolean;
+  readonly abpAttunementReset: AbpAttunementResetPlan;
   readonly originalBookVerified: false;
 }
 
@@ -154,6 +180,7 @@ export interface RawRestRecoveryPlan {
   readonly extraBedRestHp: number;
   readonly extraBedRestAbilityDamage: number;
   readonly subsystemsHubReset: SubsystemsHubRestResetPlan;
+  readonly abpAttunementReset: AbpAttunementResetPlan;
 }
 
 export interface PreparedSpellEntry {
@@ -611,6 +638,166 @@ export function buildSubsystemsHubRestPatch(
   };
 }
 
+function sanitizePendingArmorPatch(
+  raw: Record<string, unknown> | null,
+): Partial<ActorAbpArmorAttunementSelection> | null {
+  if (!raw) return null;
+  const out: Record<string, unknown> = {};
+  if (raw.mode === "single" || raw.mode === "split") out.mode = raw.mode;
+  if (raw.primaryItemId === null || typeof raw.primaryItemId === "string") {
+    out.primaryItemId = raw.primaryItemId;
+  }
+  if (raw.secondaryItemId === null || typeof raw.secondaryItemId === "string") {
+    out.secondaryItemId = raw.secondaryItemId;
+  }
+  if (typeof raw.attuneClothing === "boolean") {
+    out.attuneClothing = raw.attuneClothing;
+  }
+  return Object.keys(out).length > 0 ? (out as Partial<ActorAbpArmorAttunementSelection>) : null;
+}
+
+function sanitizePendingWeaponPatch(
+  raw: Record<string, unknown> | null,
+): Partial<ActorAbpWeaponAttunementSelection> | null {
+  if (!raw) return null;
+  const out: Record<string, unknown> = {};
+  if (raw.mode === "single" || raw.mode === "split") out.mode = raw.mode;
+  if (raw.primaryItemId === null || typeof raw.primaryItemId === "string") {
+    out.primaryItemId = raw.primaryItemId;
+  }
+  if (raw.secondaryItemId === null || typeof raw.secondaryItemId === "string") {
+    out.secondaryItemId = raw.secondaryItemId;
+  }
+  if (raw.weaponTypeGroup === null || typeof raw.weaponTypeGroup === "string") {
+    out.weaponTypeGroup = raw.weaponTypeGroup;
+  }
+  if (Array.isArray(raw.naturalTypes)) {
+    out.naturalTypes = raw.naturalTypes
+      .map((entry) => String(entry ?? "").trim())
+      .filter((entry) => entry.length > 0);
+  }
+  return Object.keys(out).length > 0 ? (out as Partial<ActorAbpWeaponAttunementSelection>) : null;
+}
+
+/**
+ * Builds the Smart Rest re-attunement plan for Automatic Bonus Progression (ABP).
+ *
+ * Strictly zero UI noise when ABP is disabled, when `reattunementTime` is not
+ * `"raw_24h"` or `"rest_8h"`, or when no `flags["pf1-next"].abp.pendingAttunement`
+ * swap is queued (`hasPendingAttunement: false`, `label: null`, empty `flagPatch`).
+ */
+export function buildAbpAttunementRestPatch(
+  actorSnapshot: ActorSnapshotLike | null | undefined,
+  options: {
+    readonly hours?: number;
+    readonly abpConfig?: SmartRestAbpConfigInput | null;
+    readonly finalizeAbpAttunement?: boolean;
+  } = {},
+): AbpAttunementResetPlan {
+  const empty: AbpAttunementResetPlan = {
+    hasPendingAttunement: false,
+    appliesOnThisRest: false,
+    label: null,
+    reattunementTime: null,
+    pendingAttunement: null,
+    nextArmorAttunement: null,
+    nextWeaponAttunement: null,
+    flagPatch: {},
+  };
+
+  if (!options.abpConfig) return empty;
+  const norm = normalizeAbpConfig(options.abpConfig);
+  if (norm.mode === "disabled") return empty;
+
+  const reattunementTime = norm.tweaks.reattunementTime;
+  if (reattunementTime !== "raw_24h" && reattunementTime !== "rest_8h") {
+    return empty;
+  }
+
+  const nextFlags = asRecord(actorSnapshot?.flags?.[PF1_NEXT_FLAG_SCOPE]);
+  const abpFlag = asRecord(nextFlags?.[ABP_REST_FLAG]);
+  const rawPending = asRecord(abpFlag?.pendingAttunement);
+  if (!rawPending) return empty;
+
+  const pendingArmor = sanitizePendingArmorPatch(asRecord(rawPending.armorAttunement));
+  const pendingWeapon = sanitizePendingWeaponPatch(asRecord(rawPending.weaponAttunement));
+  if (!pendingArmor && !pendingWeapon) return empty;
+
+  const existingArmor = sanitizePendingArmorPatch(asRecord(abpFlag?.armorAttunement)) ?? {};
+  const existingWeapon = sanitizePendingWeaponPatch(asRecord(abpFlag?.weaponAttunement)) ?? {};
+
+  const nextArmorAttunement: Partial<ActorAbpArmorAttunementSelection> | null = pendingArmor
+    ? {
+        mode: pendingArmor.mode ?? existingArmor.mode ?? "single",
+        primaryItemId: pendingArmor.primaryItemId !== undefined
+          ? pendingArmor.primaryItemId
+          : (existingArmor.primaryItemId ?? null),
+        secondaryItemId: pendingArmor.secondaryItemId !== undefined
+          ? pendingArmor.secondaryItemId
+          : (existingArmor.secondaryItemId ?? null),
+        attuneClothing: pendingArmor.attuneClothing !== undefined
+          ? pendingArmor.attuneClothing
+          : (existingArmor.attuneClothing ?? false),
+      }
+    : null;
+
+  const nextWeaponAttunement: Partial<ActorAbpWeaponAttunementSelection> | null = pendingWeapon
+    ? {
+        mode: pendingWeapon.mode ?? existingWeapon.mode ?? "single",
+        primaryItemId: pendingWeapon.primaryItemId !== undefined
+          ? pendingWeapon.primaryItemId
+          : (existingWeapon.primaryItemId ?? null),
+        secondaryItemId: pendingWeapon.secondaryItemId !== undefined
+          ? pendingWeapon.secondaryItemId
+          : (existingWeapon.secondaryItemId ?? null),
+        ...(pendingWeapon.weaponTypeGroup !== undefined || existingWeapon.weaponTypeGroup !== undefined
+          ? {
+              weaponTypeGroup: pendingWeapon.weaponTypeGroup !== undefined
+                ? pendingWeapon.weaponTypeGroup
+                : (existingWeapon.weaponTypeGroup ?? null),
+            }
+          : {}),
+        naturalTypes: pendingWeapon.naturalTypes !== undefined
+          ? pendingWeapon.naturalTypes
+          : (existingWeapon.naturalTypes ?? []),
+      }
+    : null;
+
+  const queuedAt = asFiniteNumber(rawPending.queuedAt);
+  const pendingAttunement: ActorAbpPendingAttunement = {
+    ...(pendingArmor ? { armorAttunement: pendingArmor } : {}),
+    ...(pendingWeapon ? { weaponAttunement: pendingWeapon } : {}),
+    ...(queuedAt !== null ? { queuedAt } : {}),
+  };
+
+  const hours = Math.max(0, Math.floor(asFiniteNumber(options.hours) ?? 8));
+  const isFullRest = hours >= 8;
+  const shouldApply = isFullRest && options.finalizeAbpAttunement !== false;
+  const prefix = `flags.${PF1_NEXT_FLAG_SCOPE}.${ABP_REST_FLAG}`;
+  const flagPatch: Record<string, unknown> = {};
+
+  if (shouldApply) {
+    if (nextArmorAttunement) {
+      flagPatch[`${prefix}.armorAttunement`] = nextArmorAttunement;
+    }
+    if (nextWeaponAttunement) {
+      flagPatch[`${prefix}.weaponAttunement`] = nextWeaponAttunement;
+    }
+    flagPatch[`${prefix}.pendingAttunement`] = null;
+  }
+
+  return {
+    hasPendingAttunement: true,
+    appliesOnThisRest: shouldApply,
+    label: ABP_FINALIZE_ATTUNEMENT_LABEL,
+    reattunementTime,
+    pendingAttunement,
+    nextArmorAttunement,
+    nextWeaponAttunement,
+    flagPatch,
+  };
+}
+
 /**
  * Computes exact PF1e RAW rest recovery (CRB pp. 191, 218–220; OA p. 11):
  * - Strictly gates lethal HP, ability damage, Long-Term Care, daily spells/uses,
@@ -627,6 +814,8 @@ export function computeRawRestRecoveryPlan(
     readonly restoreDailyUses?: boolean;
     readonly longTermCare?: boolean;
     readonly keepYesterdaysPreparations?: boolean;
+    readonly abpConfig?: SmartRestAbpConfigInput | null;
+    readonly finalizeAbpAttunement?: boolean;
   } = {},
 ): RawRestRecoveryPlan {
   const hours = Math.max(0, Math.floor(asFiniteNumber(options.hours) ?? 8));
@@ -701,6 +890,11 @@ export function computeRawRestRecoveryPlan(
     restoreDailyUses: effectiveRestoreDailyUses,
     clearKineticistBurn,
   });
+  const abpAttunementReset = buildAbpAttunementRestPatch(actorSnapshot, {
+    hours,
+    abpConfig: options.abpConfig,
+    finalizeAbpAttunement: options.finalizeAbpAttunement,
+  });
 
   return {
     hours,
@@ -723,6 +917,7 @@ export function computeRawRestRecoveryPlan(
     extraBedRestHp,
     extraBedRestAbilityDamage,
     subsystemsHubReset,
+    abpAttunementReset,
   };
 }
 
@@ -1165,6 +1360,7 @@ export function buildSmartRestSummary(
   options: {
     readonly hours?: number;
     readonly currentWorldTimeSeconds?: number;
+    readonly abpConfig?: SmartRestAbpConfigInput | null;
   } = {},
 ): SmartRestSummary {
   const hours = Math.max(0, Math.floor(asFiniteNumber(options.hours) ?? 8));
@@ -1504,6 +1700,10 @@ export function buildSmartRestSummary(
     actorSnapshot?.flags?.[PF1_NEXT_FLAG_SCOPE]?.[LAST_PREPARED_SPELLS_FLAG],
   );
   const currentSnapshot = snapshotPreparedSpells(actorSnapshot);
+  const abpAttunementReset = buildAbpAttunementRestPatch(actorSnapshot, {
+    hours,
+    abpConfig: options.abpConfig,
+  });
 
   const recommendedRestoreHealth = nonLiving
     ? false
@@ -1549,6 +1749,7 @@ export function buildSmartRestSummary(
     savedPreparationsCount: savedSnapshot?.entries.length ?? 0,
     hasSavedPreparations: Boolean(savedSnapshot && savedSnapshot.entries.length > 0),
     hasCurrentPreparations: Boolean(currentSnapshot && currentSnapshot.entries.length > 0),
+    abpAttunementReset,
     originalBookVerified: false,
   };
 }

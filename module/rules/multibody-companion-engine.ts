@@ -23,7 +23,179 @@
  * Provenance: `original_book_verified: false`.
  */
 
+import { BonusLedger, type BonusLedgerEntry } from "../engine/bonus-ledger";
 import { normalizeClassTag } from "../engine/class-tags";
+import {
+  ABILITY_KEYS,
+  type AbilityKey,
+  type ShadowedModifierDiagnostic,
+} from "../engine/types";
+import {
+  evaluateAbpProfile,
+  normalizeAbpConfig,
+  shouldApplyAbpToActor,
+  type AbpResolvedProfile,
+  type AbpRulesConfig,
+  type AbpTweaksConfig,
+  type ActorAbpSelections,
+} from "./abp-engine";
+
+export type AbpConfigInput = Partial<Omit<AbpRulesConfig, "tweaks">> & {
+  readonly tweaks?: Partial<AbpTweaksConfig>;
+};
+
+export interface CompanionSharedMasterAttunementInfo {
+  readonly active: true;
+  readonly masterLevel: number;
+  readonly masterEffectiveAbpLevel: number;
+  readonly sharedWeaponSplitBonus: number;
+  readonly sharedArmorSplitBonus: number;
+  readonly weaponAttunementEnabled: boolean;
+  readonly armorAttunementEnabled: boolean;
+}
+
+export interface CompanionAbpResolution {
+  readonly mode: AbpTweaksConfig["companionAbpMode"];
+  readonly applied: boolean;
+  readonly companionEffectiveAbpLevel: number;
+  readonly abpProfile: AbpResolvedProfile | null;
+  readonly sharedMasterAttunement: CompanionSharedMasterAttunementInfo | null;
+  readonly companionBigSixItemsExempt: boolean;
+  readonly original_book_verified: false;
+}
+
+/**
+ * Resolve Automatic Bonus Progression (ABP) for an Animal Companion or Eidolon,
+ * honoring `abpMode`, `abpScope`, and all four `companionAbpMode` options:
+ * - `"none"`: no companion ABP (`abpProfile: null`).
+ * - `"edl_minus_4"`: evaluate companion ABP at `Math.max(0, edlOrMasterLevel - 4)`.
+ * - `"shared_master_attunement"`: expose shared split weapon/armor attunement from master's ABP tier.
+ * - `"companion_items_allowed"`: mark `companionBigSixItemsExempt: true` with no automatic ABP bloat.
+ */
+export function resolveCompanionAbp(params: {
+  readonly hasCompanion: boolean;
+  readonly companionEdlOrHd: number;
+  readonly masterLevel: number;
+  readonly abpConfig?: AbpConfigInput | null;
+  readonly companionAbpSelections?: ActorAbpSelections | null;
+}): CompanionAbpResolution {
+  if (!params.hasCompanion || !params.abpConfig) {
+    return Object.freeze({
+      mode: "none" as const,
+      applied: false,
+      companionEffectiveAbpLevel: 0,
+      abpProfile: null,
+      sharedMasterAttunement: null,
+      companionBigSixItemsExempt: false,
+      original_book_verified: false as const,
+    });
+  }
+
+  const norm = normalizeAbpConfig(params.abpConfig);
+  const compMode = norm.tweaks.companionAbpMode;
+  if (norm.mode === "disabled") {
+    return Object.freeze({
+      mode: compMode,
+      applied: false,
+      companionEffectiveAbpLevel: 0,
+      abpProfile: null,
+      sharedMasterAttunement: null,
+      companionBigSixItemsExempt: false,
+      original_book_verified: false as const,
+    });
+  }
+
+  if (compMode === "companion_items_allowed") {
+    return Object.freeze({
+      mode: compMode,
+      applied: false,
+      companionEffectiveAbpLevel: 0,
+      abpProfile: null,
+      sharedMasterAttunement: null,
+      companionBigSixItemsExempt: true,
+      original_book_verified: false as const,
+    });
+  }
+
+  if (compMode === "none") {
+    return Object.freeze({
+      mode: compMode,
+      applied: false,
+      companionEffectiveAbpLevel: 0,
+      abpProfile: null,
+      sharedMasterAttunement: null,
+      companionBigSixItemsExempt: false,
+      original_book_verified: false as const,
+    });
+  }
+
+  // Respect explicit `scope: "pc"` strictly; if a caller passes a partial config omitting `scope`
+  // alongside an active `companionAbpMode`, evaluate under `pc_and_companions`.
+  const effectiveConfig: AbpRulesConfig =
+    params.abpConfig.scope === undefined
+      ? normalizeAbpConfig({ ...norm, scope: "pc_and_companions" })
+      : norm;
+
+  if (!shouldApplyAbpToActor(effectiveConfig, "companion")) {
+    return Object.freeze({
+      mode: compMode,
+      applied: false,
+      companionEffectiveAbpLevel: 0,
+      abpProfile: null,
+      sharedMasterAttunement: null,
+      companionBigSixItemsExempt: false,
+      original_book_verified: false as const,
+    });
+  }
+
+  const safeCompLevel = Math.max(0, toFiniteInt(params.companionEdlOrHd, 0));
+  const safeMasterLevel = Math.max(0, toFiniteInt(params.masterLevel, 0));
+
+  if (compMode === "edl_minus_4") {
+    const profile = evaluateAbpProfile(
+      safeCompLevel,
+      effectiveConfig,
+      params.companionAbpSelections,
+      { actorKind: "companion", masterLevel: safeCompLevel },
+    );
+    return Object.freeze({
+      mode: compMode,
+      applied: profile.effectiveLevel > 0,
+      companionEffectiveAbpLevel: profile.effectiveLevel,
+      abpProfile: profile,
+      sharedMasterAttunement: null,
+      companionBigSixItemsExempt: false,
+      original_book_verified: false as const,
+    });
+  }
+
+  // `shared_master_attunement`
+  const profile = evaluateAbpProfile(
+    safeCompLevel,
+    effectiveConfig,
+    params.companionAbpSelections,
+    { actorKind: "companion", masterLevel: safeMasterLevel },
+  );
+  const sharedMasterAttunement: CompanionSharedMasterAttunementInfo = Object.freeze({
+    active: true as const,
+    masterLevel: safeMasterLevel,
+    masterEffectiveAbpLevel: profile.effectiveLevel,
+    sharedWeaponSplitBonus: profile.weaponAttunement.primaryBonus,
+    sharedArmorSplitBonus: profile.armorAttunement.primaryBonus,
+    weaponAttunementEnabled: profile.weaponAttunement.enabled,
+    armorAttunementEnabled: profile.armorAttunement.enabled,
+  });
+
+  return Object.freeze({
+    mode: compMode,
+    applied: profile.effectiveLevel > 0,
+    companionEffectiveAbpLevel: profile.effectiveLevel,
+    abpProfile: profile,
+    sharedMasterAttunement,
+    companionBigSixItemsExempt: false,
+    original_book_verified: false as const,
+  });
+}
 
 /* -------------------------------------------------------------------------- */
 /*  Shared Helpers & Canonical Normalizers                                    */
@@ -100,6 +272,10 @@ export interface AnimalCompanionInput {
   readonly rangerHuntersBondChoice?: "animal_companion" | "companions";
   readonly paladinBondChoice?: "mount" | "weapon";
   readonly antipaladinBondChoice?: "mount" | "weapon";
+  /** Optional Automatic Bonus Progression (ABP) world config & companion selections. */
+  readonly abpConfig?: AbpConfigInput | null;
+  readonly masterAbpLevel?: number;
+  readonly companionAbpSelections?: ActorAbpSelections | null;
 }
 
 export interface AnimalCompanionSpecialAbilities {
@@ -135,6 +311,9 @@ export interface AnimalCompanionProfile {
   readonly totalCharacterLevel: number;
   readonly table: AnimalCompanionTableRow | null;
   readonly animalFeatsOnly: boolean;
+  readonly abpProfile: AbpResolvedProfile | null;
+  readonly companionAbp: CompanionAbpResolution;
+  readonly companionBigSixItemsExempt: boolean;
   readonly unrecognizedClasses: readonly string[];
   readonly warnings: readonly string[];
   readonly original_book_verified: false;
@@ -268,6 +447,17 @@ export function computeAnimalCompanionProfile(
   const tableEdl = Math.min(20, effectiveDruidLevel);
   const table = tableEdl >= 1 ? getAnimalCompanionTableRow(tableEdl) : null;
   const companionInt = toFiniteInt(input.companionInt ?? 2, 2);
+  const masterAbpLevel =
+    input.masterAbpLevel !== undefined
+      ? Math.max(0, toFiniteInt(input.masterAbpLevel, 0))
+      : totalCharLevel;
+  const companionAbp = resolveCompanionAbp({
+    hasCompanion: table !== null,
+    companionEdlOrHd: tableEdl,
+    masterLevel: masterAbpLevel,
+    abpConfig: input.abpConfig,
+    companionAbpSelections: input.companionAbpSelections,
+  });
 
   return {
     hasCompanion: table !== null,
@@ -277,6 +467,9 @@ export function computeAnimalCompanionProfile(
     totalCharacterLevel: totalCharLevel,
     table,
     animalFeatsOnly: companionInt < 3,
+    abpProfile: companionAbp.abpProfile,
+    companionAbp,
+    companionBigSixItemsExempt: companionAbp.companionBigSixItemsExempt,
     unrecognizedClasses,
     warnings,
     original_book_verified: false,
@@ -1134,6 +1327,10 @@ export interface EidolonProfileInput {
   readonly lifeLinkTransferHp?: number;
   /** CRB p. 241 / APG p. 54: Eidolons wink out while inside an Antimagic Field. */
   readonly inAntimagicField?: boolean;
+  /** Optional Automatic Bonus Progression (ABP) world config & companion selections. */
+  readonly abpConfig?: AbpConfigInput | null;
+  readonly masterAbpLevel?: number;
+  readonly companionAbpSelections?: ActorAbpSelections | null;
 }
 
 export interface EidolonProfile {
@@ -1163,6 +1360,9 @@ export interface EidolonProfile {
   readonly canAttackThroughProtectionFromEvil: boolean;
   readonly lifeLinkAvailable: boolean;
   readonly lifeLinkMaxSafeTransfer: number;
+  readonly abpProfile: AbpResolvedProfile | null;
+  readonly companionAbp: CompanionAbpResolution;
+  readonly companionBigSixItemsExempt: boolean;
   readonly legal: boolean;
   readonly violations: readonly string[];
   readonly original_book_verified: false;
@@ -1187,6 +1387,13 @@ export function evaluateEidolonProfile(input: EidolonProfileInput): EidolonProfi
   const baseForm: EidolonBaseForm = input.baseForm ?? "biped";
 
   if (summonerLevel < 1) {
+    const emptyAbp = resolveCompanionAbp({
+      hasCompanion: false,
+      companionEdlOrHd: 0,
+      masterLevel: 0,
+      abpConfig: input.abpConfig,
+      companionAbpSelections: input.companionAbpSelections,
+    });
     return {
       hasEidolon: false,
       summonerLevel: 0,
@@ -1214,6 +1421,9 @@ export function evaluateEidolonProfile(input: EidolonProfileInput): EidolonProfi
       canAttackThroughProtectionFromEvil: true,
       lifeLinkAvailable: false,
       lifeLinkMaxSafeTransfer: 0,
+      abpProfile: emptyAbp.abpProfile,
+      companionAbp: emptyAbp,
+      companionBigSixItemsExempt: emptyAbp.companionBigSixItemsExempt,
       legal: true,
       violations: [],
       original_book_verified: false,
@@ -1307,6 +1517,22 @@ export function evaluateEidolonProfile(input: EidolonProfileInput): EidolonProfi
     }
   }
 
+  const eidolonAbpBaseLevel =
+    input.masterAbpLevel !== undefined
+      ? Math.max(0, toFiniteInt(input.masterAbpLevel, 0))
+      : effectiveEidolonLevel;
+  const masterAbpLevel =
+    input.masterAbpLevel !== undefined
+      ? Math.max(0, toFiniteInt(input.masterAbpLevel, 0))
+      : summonerLevel;
+  const companionAbp = resolveCompanionAbp({
+    hasCompanion: true,
+    companionEdlOrHd: eidolonAbpBaseLevel,
+    masterLevel: masterAbpLevel,
+    abpConfig: input.abpConfig,
+    companionAbpSelections: input.companionAbpSelections,
+  });
+
   return {
     hasEidolon: true,
     summonerLevel,
@@ -1335,6 +1561,9 @@ export function evaluateEidolonProfile(input: EidolonProfileInput): EidolonProfi
     canAttackThroughProtectionFromEvil: true,
     lifeLinkAvailable,
     lifeLinkMaxSafeTransfer,
+    abpProfile: companionAbp.abpProfile,
+    companionAbp,
+    companionBigSixItemsExempt: companionAbp.companionBigSixItemsExempt,
     legal: violations.length === 0,
     violations,
     original_book_verified: false,
@@ -1391,6 +1620,30 @@ export interface SynthesistFusedInput {
   readonly healingAttemptKind?: "none" | "cure_spell" | "rejuvenate_eidolon" | "life_link";
   /** CRB p. 241: Inside an Antimagic Field, the fused Eidolon winks out and physical stats revert to the Summoner. */
   readonly inAntimagicField?: boolean;
+  /** Optional Automatic Bonus Progression (ABP) world config, master level, and selections. */
+  readonly abpConfig?: AbpConfigInput | null;
+  readonly masterAbpLevel?: number;
+  readonly masterAbpSelections?: ActorAbpSelections | null;
+  readonly companionAbpSelections?: ActorAbpSelections | null;
+}
+
+export interface SynthesistFusedAbpSummary {
+  readonly enabled: boolean;
+  readonly masterAbpProfile: AbpResolvedProfile | null;
+  readonly eidolonAbpProfile: AbpResolvedProfile | null;
+  readonly companionBigSixItemsExempt: boolean;
+  readonly resistance: number;
+  readonly deflection: number;
+  readonly toughening: number;
+  readonly weaponAttunementPrimary: number;
+  readonly armorAttunementPrimary: number;
+  readonly prowessBonuses: Readonly<Record<AbilityKey, number>>;
+  readonly inherentBonuses: Readonly<Record<AbilityKey, number>>;
+  readonly fusedAbilitiesWithAbp: AbilityBlock;
+  readonly fusedSavesWithAbp: { readonly fort: number; readonly ref: number; readonly will: number } | null;
+  readonly shadowedBonuses: readonly ShadowedModifierDiagnostic[];
+  readonly doubleDipPrevented: boolean;
+  readonly original_book_verified: false;
 }
 
 export interface SynthesistFusedState {
@@ -1411,6 +1664,7 @@ export interface SynthesistFusedState {
   };
   readonly tempHpHealingAllowed: boolean;
   readonly tempHpHealingReason: string | null;
+  readonly fusedAbp: SynthesistFusedAbpSummary | null;
   readonly original_book_verified: false;
 }
 
@@ -1536,6 +1790,141 @@ export function evaluateSynthesistFusedState(
       }
     : null;
 
+  let fusedAbp: SynthesistFusedAbpSummary | null = null;
+  if (input.abpConfig) {
+    const normAbp = normalizeAbpConfig(input.abpConfig);
+    if (normAbp.mode !== "disabled") {
+      const masterLvl = Math.max(0, toFiniteInt(input.masterAbpLevel ?? 0, 0));
+      const masterAbpProfile =
+        masterLvl > 0
+          ? evaluateAbpProfile(masterLvl, normAbp, input.masterAbpSelections, { actorKind: "pc" })
+          : null;
+      const eidolonAbpRes = resolveCompanionAbp({
+        hasCompanion: fusedActive && masterLvl > 0,
+        companionEdlOrHd: masterLvl,
+        masterLevel: masterLvl,
+        abpConfig: input.abpConfig,
+        companionAbpSelections: input.companionAbpSelections,
+      });
+      const eidolonAbpProfile = fusedActive ? eidolonAbpRes.abpProfile : null;
+
+      // Resolve fused ABP bonuses through BonusLedger so master + eidolon typed bonuses
+      // strictly take non-stacking maxima per type (never double-dipping!).
+      const entries: BonusLedgerEntry[] = [];
+      const pushBonus = (
+        target: string,
+        bonusType: BonusLedgerEntry["bonusType"],
+        value: number,
+        sourceTag: string,
+        sourceLabel: string,
+      ): void => {
+        if (value > 0) {
+          entries.push({ target, bonusType, value, sourceTag, sourceLabel });
+        }
+      };
+
+      if (masterAbpProfile?.enabled) {
+        pushBonus("allsaves", "resistance", masterAbpProfile.resistance, "abp:master:resistance", "Master ABP Resistance");
+        pushBonus("ac", "deflection", masterAbpProfile.deflection, "abp:master:deflection", "Master ABP Deflection");
+        pushBonus("ac", "naturalArmorEnhancement", masterAbpProfile.toughening, "abp:master:toughening", "Master ABP Toughening");
+        pushBonus("attack", "enhancement", masterAbpProfile.weaponAttunement.primaryBonus, "abp:master:weapon", "Master ABP Weapon Attunement");
+        if (!input.wearsPhysicalArmorWhileFused) {
+          pushBonus("ac", "armorEnhancement", masterAbpProfile.armorAttunement.primaryBonus, "abp:master:armor", "Master ABP Armor Attunement");
+        }
+        // Master mental + physical ABP prowess & inherent bonuses
+        for (const ab of ABILITY_KEYS) {
+          pushBonus(ab, "enhancement", masterAbpProfile.prowessBonuses[ab], `abp:master:prowess:${ab}`, `Master ABP Prowess (${ab.toUpperCase()})`);
+          pushBonus(ab, "inherent", masterAbpProfile.inherentBonuses[ab], `abp:master:inherent:${ab}`, `Master ABP Legendary Ability (${ab.toUpperCase()})`);
+        }
+      }
+
+      if (fusedActive && eidolonAbpProfile?.enabled) {
+        pushBonus("allsaves", "resistance", eidolonAbpProfile.resistance, "abp:eidolon:resistance", "Eidolon ABP Resistance");
+        pushBonus("ac", "deflection", eidolonAbpProfile.deflection, "abp:eidolon:deflection", "Eidolon ABP Deflection");
+        pushBonus("ac", "naturalArmorEnhancement", eidolonAbpProfile.toughening, "abp:eidolon:toughening", "Eidolon ABP Toughening");
+        pushBonus("attack", "enhancement", eidolonAbpProfile.weaponAttunement.primaryBonus, "abp:eidolon:weapon", "Eidolon ABP Weapon Attunement");
+        if (!input.wearsPhysicalArmorWhileFused) {
+          pushBonus("ac", "armorEnhancement", eidolonAbpProfile.armorAttunement.primaryBonus, "abp:eidolon:armor", "Eidolon ABP Armor Attunement");
+        }
+        // UM p. 80: Eidolon contributes ONLY physical scores (str, dex, con) while fused;
+        // Eidolon mental ABP bonuses are intentionally excluded so master mental scores stay cleanly isolated.
+        for (const ab of ["str", "dex", "con"] as const) {
+          pushBonus(ab, "enhancement", eidolonAbpProfile.prowessBonuses[ab], `abp:eidolon:prowess:${ab}`, `Eidolon ABP Prowess (${ab.toUpperCase()})`);
+          pushBonus(ab, "inherent", eidolonAbpProfile.inherentBonuses[ab], `abp:eidolon:inherent:${ab}`, `Eidolon ABP Legendary Ability (${ab.toUpperCase()})`);
+        }
+      }
+
+      const ledger = new BonusLedger(entries);
+      const saveRes = ledger.resolve("fort");
+      const acRes = ledger.resolve("ac");
+      const atkRes = ledger.resolve("attack");
+
+      const shadowedMap = new Map<string, ShadowedModifierDiagnostic>();
+      const collectShadowed = (list: readonly ShadowedModifierDiagnostic[]): void => {
+        for (const s of list) {
+          const key = `${s.target}:${s.bonusType}:${s.sourceTag}`;
+          if (!shadowedMap.has(key)) shadowedMap.set(key, s);
+        }
+      };
+      collectShadowed(saveRes.shadowedModifiers);
+      collectShadowed(acRes.shadowedModifiers);
+      collectShadowed(atkRes.shadowedModifiers);
+
+      const prowessBonuses: Record<AbilityKey, number> = { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 };
+      const inherentBonuses: Record<AbilityKey, number> = { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 };
+      for (const ab of ABILITY_KEYS) {
+        const abRes = ledger.resolve(ab);
+        prowessBonuses[ab] = abRes.byType.enhancement ?? 0;
+        inherentBonuses[ab] = abRes.byType.inherent ?? 0;
+        collectShadowed(abRes.shadowedModifiers);
+      }
+
+      const resistance = saveRes.byType.resistance ?? 0;
+      const deflection = acRes.byType.deflection ?? 0;
+      const toughening = acRes.byType.naturalArmorEnhancement ?? 0;
+      const weaponAttunementPrimary = atkRes.byType.enhancement ?? 0;
+      const armorAttunementPrimary = input.wearsPhysicalArmorWhileFused
+        ? 0
+        : (acRes.byType.armorEnhancement ?? 0);
+
+      const fusedAbilitiesWithAbp: AbilityBlock = {
+        str: fusedAbilities.str + prowessBonuses.str + inherentBonuses.str,
+        dex: fusedAbilities.dex + prowessBonuses.dex + inherentBonuses.dex,
+        con: fusedAbilities.con + prowessBonuses.con + inherentBonuses.con,
+        int: fusedAbilities.int + prowessBonuses.int + inherentBonuses.int,
+        wis: fusedAbilities.wis + prowessBonuses.wis + inherentBonuses.wis,
+        cha: fusedAbilities.cha + prowessBonuses.cha + inherentBonuses.cha,
+      };
+      const fusedSavesWithAbp = input.summonerBaseSaves
+        ? {
+            fort: toFiniteInt(input.summonerBaseSaves.fort, 0) + Math.floor((fusedAbilitiesWithAbp.con - 10) / 2) + resistance,
+            ref: toFiniteInt(input.summonerBaseSaves.ref, 0) + Math.floor((fusedAbilitiesWithAbp.dex - 10) / 2) + resistance,
+            will: toFiniteInt(input.summonerBaseSaves.will, 0) + Math.floor((fusedAbilitiesWithAbp.wis - 10) / 2) + resistance,
+          }
+        : null;
+
+      const shadowedBonuses = Object.freeze([...shadowedMap.values()]);
+      fusedAbp = Object.freeze({
+        enabled: true,
+        masterAbpProfile,
+        eidolonAbpProfile,
+        companionBigSixItemsExempt: eidolonAbpRes.companionBigSixItemsExempt,
+        resistance,
+        deflection,
+        toughening,
+        weaponAttunementPrimary,
+        armorAttunementPrimary,
+        prowessBonuses: Object.freeze(prowessBonuses),
+        inherentBonuses: Object.freeze(inherentBonuses),
+        fusedAbilitiesWithAbp: Object.freeze(fusedAbilitiesWithAbp),
+        fusedSavesWithAbp,
+        shadowedBonuses,
+        doubleDipPrevented: shadowedBonuses.length > 0,
+        original_book_verified: false as const,
+      });
+    }
+  }
+
   return {
     legal: violations.length === 0,
     violations,
@@ -1554,6 +1943,7 @@ export function evaluateSynthesistFusedState(
     },
     tempHpHealingAllowed,
     tempHpHealingReason,
+    fusedAbp,
     original_book_verified: false,
   };
 }

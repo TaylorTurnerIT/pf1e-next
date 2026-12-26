@@ -17,8 +17,10 @@ import { BonusLedger } from "../../engine/bonus-ledger.ts";
 import { normalizeClassTag } from "../../engine/class-tags.ts";
 import { DEFAULT_TOKEN_SPATIAL_REGISTRY } from "../../combat-next/aura-manager.ts";
 import {
+  DEFAULT_ABP_RULES_CONFIG,
   DEFAULT_ACTOR_PREPARATION_PIPELINE,
   extractPipelineItemMetadata,
+  normalizeAbpConfig,
   scaleDamageDieBySize,
   stepDamageDie,
 } from "../../rules/index.ts";
@@ -2261,6 +2263,101 @@ export function resolveActiveRulesetVariant() {
 }
 
 /**
+ * Resolve the active Automatic Bonus Progression (ABP) world configuration from
+ * `game.settings.get("pf1-next", "abpMode" | "abpScope" | "abpConfig")`.
+ * Safely defaults to `"disabled"` when `game.settings` is absent in headless tests.
+ */
+export function resolveActiveAbpConfig() {
+  if (typeof game === "undefined" || typeof game.settings?.get !== "function") {
+    return DEFAULT_ABP_RULES_CONFIG;
+  }
+
+  const readSetting = (key) => {
+    try {
+      return game.settings.get("pf1-next", key);
+    }
+    catch {
+      return;
+    }
+  };
+
+  const rawMode = readSetting("abpMode");
+  const rawScope = readSetting("abpScope");
+  const rawConfig = readSetting("abpConfig");
+
+  const cfgObj = rawConfig && typeof rawConfig === "object"
+    ? (typeof rawConfig.toObject === "function" ? rawConfig.toObject() : rawConfig)
+    : null;
+  const nestedTweaks = rawConfig?.tweaks && typeof rawConfig.tweaks === "object"
+    ? rawConfig.tweaks
+    : (cfgObj?.tweaks && typeof cfgObj.tweaks === "object" ? cfgObj.tweaks : null);
+
+  const flatTweaks = {};
+  if (cfgObj) {
+    for (const [k, v] of Object.entries(cfgObj)) {
+      if (k !== "preset" && k !== "mode" && k !== "scope" && k !== "tweaks" && typeof v === "string") {
+        flatTweaks[k] = v;
+      }
+    }
+  }
+  const mergedTweaks = { ...flatTweaks, ...nestedTweaks };
+  const hasTweaks = Object.keys(mergedTweaks).length > 0;
+
+  return normalizeAbpConfig({
+    mode: typeof rawMode === "string" ? rawMode : (typeof cfgObj?.mode === "string" ? cfgObj.mode : "disabled"),
+    scope: typeof rawScope === "string" ? rawScope : (typeof cfgObj?.scope === "string" ? cfgObj.scope : "pc"),
+    preset: typeof cfgObj?.preset === "string" ? cfgObj.preset : "raw_unchained",
+    ...(hasTweaks ? { tweaks: mergedTweaks } : {}),
+  });
+}
+
+const COMPANION_SUBTYPE_PATTERN = /\b(?:companion|animal[_ -]?companion|eidolon|familiar|phantom|mount)\b/i;
+
+/**
+ * Classify a Foundry actor into canonical ABP `actorKind` (`"pc"` | `"companion"` | `"npc"`).
+ *
+ * @param actor
+ */
+export function resolveAbpActorKind(actor) {
+  const nextFlags = actor?.flags?.["pf1-next"];
+  const sys = actor?.system;
+  const flagKind = typeof nextFlags?.actorKind === "string" ? nextFlags.actorKind.trim().toLowerCase() : "";
+  const compType = typeof nextFlags?.companionType === "string" ? nextFlags.companionType.trim() : "";
+  const sysSubType = String(sys?.details?.subType ?? sys?.subType ?? "").trim();
+
+  if (
+    actor?.type === "companion"
+    || nextFlags?.isCompanion === true
+    || flagKind === "companion"
+    || compType.length > 0
+    || sys?.details?.companion === true
+    || COMPANION_SUBTYPE_PATTERN.test(sysSubType)
+  ) {
+    return "companion";
+  }
+  if (actor?.type === "npc" || flagKind === "npc") {
+    return "npc";
+  }
+  if (actor?.type === "character" || flagKind === "pc") {
+    return "pc";
+  }
+  return "pc";
+}
+
+function readActorAbpSelections(actor) {
+  let raw = actor?.flags?.["pf1-next"]?.abp;
+  if (raw === undefined && typeof actor?.getFlag === "function") {
+    try {
+      raw = actor.getFlag("pf1-next", "abp");
+    }
+    catch {
+      raw = undefined;
+    }
+  }
+  return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : undefined;
+}
+
+/**
  * Build complete PF1e-Next 5-stage pipeline input, reconciled `BonusLedger`, stance items,
  * and Unified Strikes from a Foundry actor.
  *
@@ -2461,6 +2558,15 @@ export function buildPipelineBundleFromActor(
   }
 
   const rulesetVariant = resolveActiveRulesetVariant();
+  const abpConfig = resolveActiveAbpConfig();
+  const abpActorKind = resolveAbpActorKind(actor);
+  const abpSelections = readActorAbpSelections(actor);
+  const rawMasterLevel = Number(
+    actor?.flags?.["pf1-next"]?.masterLevel ?? sys.details?.masterLevel,
+  );
+  const abpMasterLevel = abpActorKind === "companion" && Number.isFinite(rawMasterLevel) && rawMasterLevel > 0
+    ? Math.trunc(rawMasterLevel)
+    : undefined;
   const baseSize = normalizeSizeKey(sys.traits?.size);
   const stature = sys.traits?.stature === "long" ? "long" : "tall";
   const kiPoolRemaining = readActorKiPoolRemaining(items, actor);
@@ -2469,9 +2575,20 @@ export function buildPipelineBundleFromActor(
     baseRollValues.set("pool:ki:remaining", kiPoolRemaining);
   }
 
+  const effectiveAbpConfigForActor
+    = abpActorKind === "companion" && abpConfig.tweaks.companionAbpMode === "none"
+      ? DEFAULT_ABP_RULES_CONFIG
+      : abpConfig;
+
   const pipelineInput = {
     actorId: String(actor?.id ?? "actor"),
     rulesetVariant,
+    abp: {
+      config: effectiveAbpConfigForActor,
+      ...(abpSelections ? { selections: abpSelections } : {}),
+      actorKind: abpActorKind,
+      ...(abpMasterLevel === undefined ? {} : { masterLevel: abpMasterLevel }),
+    },
     rules,
     baseRollContext: {
       options: combinedOptions,
@@ -2613,6 +2730,9 @@ export function buildPipelineBundleFromActor(
 
   return {
     rulesetVariant,
+    abpConfig,
+    abpActorKind,
+    abpSummary: preparedActor.stage4.abpSummary ?? null,
     pipelineInput,
     preparedActor,
     bonusLedger,

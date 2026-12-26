@@ -30,6 +30,7 @@ import {
   type PrepareNpcCompactContextInput,
 } from "./sheets/npc-compact-sheet";
 import type { StrikeItemInput } from "../combat-next/strike-factory";
+import type { ActorAbpSelections } from "../rules/abp-engine";
 import {
   CHARACTER_SHEET_APP_CONFIG,
   CHARACTER_SHEET_TEMPLATE,
@@ -921,6 +922,77 @@ export interface SmartRestUndoSnapshot {
   >;
   readonly itemUses?: Readonly<Record<string, number>>;
   readonly subsystemsHub?: Record<string, unknown> | null;
+  readonly abp?: ActorAbpSelections | Record<string, unknown> | null;
+}
+
+const UNSAFE_ABP_FLAG_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
+function sanitizeAbpJsonValue(value: unknown): unknown {
+  if (value === null || typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
+    return value;
+  }
+  if (Array.isArray(value)) {
+    return value.map((item) => sanitizeAbpJsonValue(item));
+  }
+  if (typeof value === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+      if (UNSAFE_ABP_FLAG_KEYS.has(k) || v === undefined) continue;
+      out[k] = sanitizeAbpJsonValue(v);
+    }
+    return out;
+  }
+  return null;
+}
+
+function cloneSafeAbpFlagValue(value: unknown): ActorAbpSelections | Record<string, unknown> | null {
+  if (value === null || value === undefined || typeof value !== "object" || Array.isArray(value)) {
+    return null;
+  }
+  try {
+    const parsed = JSON.parse(JSON.stringify(value)) as unknown;
+    const sanitized = sanitizeAbpJsonValue(parsed);
+    return sanitized && typeof sanitized === "object" && !Array.isArray(sanitized)
+      ? (sanitized as ActorAbpSelections | Record<string, unknown>)
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Snapshot `flags["pf1-next"].abp` cleanly from an actor document (respecting Option A
+ * namespace freeze: reads strictly from `"pf1-next"`, never legacy `"pf1"`).
+ */
+export function snapshotActorAbpFlag(
+  actor: {
+    readonly flags?: Record<string, Record<string, unknown> | undefined>;
+    readonly getFlag?: (scope: string, key: string) => unknown;
+  } | null | undefined,
+): ActorAbpSelections | Record<string, unknown> | null {
+  if (!actor || typeof actor !== "object") return null;
+  let raw: unknown = actor.flags?.["pf1-next"]?.abp;
+  if (raw === undefined && typeof actor.getFlag === "function") {
+    try {
+      raw = actor.getFlag("pf1-next", "abp");
+    } catch {
+      raw = undefined;
+    }
+  }
+  return cloneSafeAbpFlagValue(raw);
+}
+
+/**
+ * Build a dot-path update patch to restore `flags["pf1-next"].abp` from a snapshot
+ * without touching any other flag keys or legacy `"pf1"` flags.
+ */
+export function buildActorAbpRestorePatch(
+  abpSnapshot: ActorAbpSelections | Record<string, unknown> | null | undefined,
+): Record<string, unknown> {
+  if (abpSnapshot === undefined) return {};
+  return {
+    "flags.pf1-next.abp": abpSnapshot === null ? null : cloneSafeAbpFlagValue(abpSnapshot),
+  };
 }
 
 export interface TurnTickUndoSnapshot {
@@ -1038,6 +1110,9 @@ export async function handleUndoSmartRestAction(
     }
     if (snapshot.subsystemsHub !== undefined) {
       patch["flags.pf1-next.subsystemsHub"] = snapshot.subsystemsHub;
+    }
+    if (snapshot.abp !== undefined) {
+      Object.assign(patch, buildActorAbpRestorePatch(snapshot.abp));
     }
 
     const itemUpdateMap = new Map<string, Record<string, unknown>>();
