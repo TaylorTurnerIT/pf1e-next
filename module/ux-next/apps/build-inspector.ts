@@ -27,6 +27,8 @@ import {
   TABLE_1_1_BY_CR,
   evaluateBuilderUpgrade,
   evaluateCharacterBenchpressing,
+  getBenchpressingSuggestedFixes,
+  type AbpBenchpressingOptions,
   type BenchpressingColor,
   type BenchpressingMetric,
   type BenchpressingRole,
@@ -39,7 +41,14 @@ import {
   type TargetBand,
 } from "../../engine/benchpressing-advisor";
 import { BonusLedger, type BonusResolution } from "../../engine/bonus-ledger";
-import type { PF1BonusType, ShadowedModifierDiagnostic } from "../../engine/types";
+import type { PF1BonusType, PF1RuleElementSource, ShadowedModifierDiagnostic } from "../../engine/types";
+import {
+  isBigSixBonusItem,
+  normalizeAbpConfig,
+  type AbpBigSixCategory,
+  type AbpBigSixCheckInput,
+  type AbpRulesConfig,
+} from "../../rules/abp-engine";
 import type {
   PipelineStage4State,
   PreparedActorState,
@@ -103,7 +112,8 @@ export type StackingAuditCategory =
   | "shadowed-bonus"
   | "faq-double-ability"
   | "same-source-stack"
-  | "inherent-cap";
+  | "inherent-cap"
+  | "abp-big-six";
 
 export interface BuildInspectorProvenance {
   readonly original_book_verified: false;
@@ -143,6 +153,12 @@ export interface PrepareBuildInspectorContextInput {
   readonly shadowedDiagnostics?: readonly ShadowedModifierDiagnostic[];
   /** Optional candidate feats/items evaluated against the Defense-Imbalance Linter. */
   readonly upgradeCandidates?: readonly BuilderUpgradeCandidate[];
+  /** Optional Automatic Bonus Progression flag (auto-detected from `preparedActor.stage4.abpSummary` if omitted). */
+  readonly abpEnabled?: boolean;
+  /** Optional Automatic Bonus Progression rules config. */
+  readonly abpConfig?: AbpRulesConfig | null;
+  /** Optional equipped item descriptors to audit for ABP-shadowed Big Six items. */
+  readonly equippedItems?: readonly AbpBigSixCheckInput[];
   /** Optional controller UI state (defaults to closed/opt-in). */
   readonly uiState?: BuildInspectorState;
 }
@@ -253,6 +269,8 @@ export interface BuildInspectorContext {
   readonly stackingIssueCount: number;
   readonly hasStackingIssues: boolean;
   readonly stackingAuditExpanded: boolean;
+  readonly abpEnabled: boolean;
+  readonly abpBigSixIssues: readonly StackingAuditIssueView[];
   readonly pipelineLegalityDiagnostics: readonly PipelineLegalityDiagnosticView[];
   readonly hasPipelineLegalityDiagnostics: boolean;
   readonly activeTab: BuildInspectorTabId;
@@ -389,43 +407,49 @@ const TARGET_DISPLAY_LABELS: Readonly<Record<string, string>> = Object.freeze({
   cha: "Charisma",
 });
 
-const CONCRETE_FIXES_BY_DEFENSE: Readonly<Record<BenchpressingMetric, readonly string[]>> = Object.freeze({
-  will: Object.freeze([
-    "Cloak of Resistance",
-    "Clear Spindle Ioun Stone (Wayfinder)",
-    "Amber Spindle Ioun Stone",
-    "Iron Will",
-  ]),
-  fort: Object.freeze([
-    "Cloak of Resistance",
-    "Amber Spindle Ioun Stone",
-    "Belt of Mighty Constitution",
-    "Great Fortitude",
-  ]),
-  ref: Object.freeze([
-    "Cloak of Resistance",
-    "Amber Spindle Ioun Stone",
-    "Belt of Incredible Dexterity",
-    "Lightning Reflexes",
-  ]),
-  ac: Object.freeze([
-    "Dusty Rose Prism Ioun Stone",
-    "Ring of Protection",
-    "Amulet of Natural Armor",
-  ]),
-  touch_ac: Object.freeze([
-    "Ring of Protection",
-    "Dusty Rose Prism Ioun Stone",
-    "Dodge",
-  ]),
-  hp: Object.freeze([
-    "Belt of Mighty Constitution",
-    "Toughness",
-  ]),
-  attack_bonus: Object.freeze(["Weapon Enhancement", "Belt of Physical Might"]),
-  edv: Object.freeze(["Weapon Enhancement", "Boots of Speed"]),
-  spell_dc: Object.freeze(["Primary Casting Headband", "Spell Focus"]),
-  initiative: Object.freeze(["Cracked Dusty Rose Prism Ioun Stone", "Improved Initiative"]),
+const ABP_BIG_SIX_CATEGORY_META: Readonly<
+  Record<AbpBigSixCategory, { readonly targetLabel: string; readonly bonusType: PF1BonusType; readonly shortLabel: string }>
+> = Object.freeze({
+  cloak_of_resistance: Object.freeze({
+    targetLabel: "All Saves",
+    bonusType: "resistance",
+    shortLabel: "resistance bonus",
+  }),
+  ring_of_protection: Object.freeze({
+    targetLabel: "Armor Class",
+    bonusType: "deflection",
+    shortLabel: "deflection bonus",
+  }),
+  amulet_of_natural_armor: Object.freeze({
+    targetLabel: "Armor Class",
+    bonusType: "naturalArmorEnhancement",
+    shortLabel: "natural armor enhancement",
+  }),
+  ability_belt: Object.freeze({
+    targetLabel: "Physical Ability",
+    bonusType: "enhancement",
+    shortLabel: "physical ability enhancement",
+  }),
+  ability_headband: Object.freeze({
+    targetLabel: "Mental Ability",
+    bonusType: "enhancement",
+    shortLabel: "mental ability enhancement",
+  }),
+  magic_weapon_enhancement: Object.freeze({
+    targetLabel: "Weapon Attack & Damage",
+    bonusType: "enhancement",
+    shortLabel: "weapon enhancement",
+  }),
+  magic_armor_enhancement: Object.freeze({
+    targetLabel: "Armor Class",
+    bonusType: "armorEnhancement",
+    shortLabel: "armor enhancement",
+  }),
+  magic_shield_enhancement: Object.freeze({
+    targetLabel: "Armor Class",
+    bonusType: "shieldEnhancement",
+    shortLabel: "shield enhancement",
+  }),
 });
 
 const CLASS_ROLE_HINTS: Readonly<Record<string, InspectorRoleId>> = Object.freeze({
@@ -707,8 +731,207 @@ function buildStackingAuditIssues(
   return Object.freeze(issues);
 }
 
+function buildAbpBigSixAuditIssues(
+  input: PrepareBuildInspectorContextInput,
+  abpConfig: AbpRulesConfig | null,
+  shadowedDiagnostics: readonly ShadowedModifierDiagnostic[],
+): {
+  readonly issues: readonly StackingAuditIssueView[];
+  readonly coveredSourceKeys: ReadonlySet<string>;
+} {
+  const includeWeaponArmor =
+    abpConfig?.tweaks.specialAbilityTaxMode !== "no_weapon_armor_abp";
+  const suppressedPolicy =
+    abpConfig?.tweaks.bigSixItemPolicy === "suppress_big_six_bonuses";
+
+  interface FlaggedBigSixRecord {
+    readonly key: string;
+    readonly itemName: string;
+    readonly categories: Set<AbpBigSixCategory>;
+    readonly isPureBigSix: boolean;
+    readonly suppressed: boolean;
+  }
+
+  const flagged = new Map<string, FlaggedBigSixRecord>();
+  const coveredSourceKeys = new Set<string>();
+
+  const registerBigSix = (
+    itemId: string | null | undefined,
+    itemName: string,
+    categories: readonly AbpBigSixCategory[],
+    isPureBigSix: boolean,
+    suppressed: boolean,
+  ): void => {
+    const cleanName = itemName.trim();
+    if (!cleanName || categories.length === 0) return;
+    const normName = cleanName.toLowerCase();
+    const key = itemId && itemId.trim().length > 0 ? `id:${itemId.trim().toLowerCase()}` : `name:${normName}`;
+    coveredSourceKeys.add(normName);
+    if (itemId && itemId.trim().length > 0) {
+      coveredSourceKeys.add(itemId.trim().toLowerCase());
+    }
+    const existing = flagged.get(key) ?? [...flagged.values()].find((r) => r.itemName.toLowerCase() === normName);
+    if (existing) {
+      for (const cat of categories) existing.categories.add(cat);
+      return;
+    }
+    flagged.set(key, {
+      key,
+      itemName: cleanName,
+      categories: new Set(categories),
+      isPureBigSix,
+      suppressed,
+    });
+  };
+
+  if (input.preparedActor) {
+    const stage4 = "stage4" in input.preparedActor ? input.preparedActor.stage4 : input.preparedActor;
+    const stage1 = "stage1" in input.preparedActor ? input.preparedActor.stage1 : input.preparedActor._stage1;
+
+    // 1. Items explicitly suppressed by pipeline Stage 1/3 under `suppress_big_six_bonuses`
+    for (const sup of stage4.abpSummary?.suppressedBigSixItems ?? []) {
+      registerBigSix(sup.itemId, sup.itemName, sup.categories, true, true);
+    }
+
+    // 2. Equipped armor/shield items with flat enhancement bonuses (unless `no_weapon_armor_abp`)
+    if (includeWeaponArmor) {
+      for (const armor of stage1._inputSnapshot.equippedArmors) {
+        if (armor.equipped === false) continue;
+        const check = isBigSixBonusItem({
+          id: armor.id,
+          name: armor.name,
+          kind: armor.kind,
+          enhAC: armor.enhAC,
+          includeWeaponArmorEnhancements: includeWeaponArmor,
+        });
+        if (check.isBigSix) {
+          registerBigSix(armor.id, armor.name, check.categories, check.isPureBigSix, suppressedPolicy);
+        }
+      }
+    }
+
+    // 3. Stage 1 non-spell/non-feat item envelopes (catches equipped Big Six items in `stacking_only` mode)
+    const envelopesByItem = new Map<
+      string,
+      { id: string | null; name: string; tag: string | null; rules: PF1RuleElementSource[] }
+    >();
+    for (const env of stage1._envelopes) {
+      if (env.powerType === "spell") continue;
+      const tagLower = (env.itemTag ?? "").toLowerCase();
+      if (
+        tagLower.startsWith("abp:")
+        || tagLower.startsWith("spell:")
+        || tagLower.startsWith("buff:")
+        || tagLower.startsWith("feat:")
+        || tagLower.startsWith("race:")
+        || tagLower.startsWith("class:")
+        || tagLower.startsWith("trait:")
+      ) {
+        continue;
+      }
+      if (!env.itemId && !env.itemName) continue;
+      const groupKey = env.itemId ?? env.itemName ?? "";
+      const bucket = envelopesByItem.get(groupKey);
+      if (bucket) {
+        bucket.rules.push(env.rule);
+      } else {
+        envelopesByItem.set(groupKey, {
+          id: env.itemId,
+          name: env.itemName ?? env.itemId ?? "Equipped Item",
+          tag: env.itemTag,
+          rules: [env.rule],
+        });
+      }
+    }
+    for (const bucket of envelopesByItem.values()) {
+      const check = isBigSixBonusItem({
+        ...(bucket.id ? { id: bucket.id } : {}),
+        name: bucket.name,
+        ...(bucket.tag ? { tag: bucket.tag } : {}),
+        rules: bucket.rules,
+        includeWeaponArmorEnhancements: includeWeaponArmor,
+      });
+      if (check.isBigSix) {
+        registerBigSix(bucket.id, bucket.name, check.categories, check.isPureBigSix, suppressedPolicy);
+      }
+    }
+  }
+
+  // 4. Caller-supplied equipped item descriptors (for standalone Inspector invocations)
+  for (const item of input.equippedItems ?? []) {
+    const check = isBigSixBonusItem({
+      ...item,
+      includeWeaponArmorEnhancements: item.includeWeaponArmorEnhancements ?? includeWeaponArmor,
+    });
+    if (check.isBigSix) {
+      registerBigSix(
+        item.id,
+        item.name ?? item.tag ?? item.id ?? "Big Six Item",
+        check.categories,
+        check.isPureBigSix,
+        suppressedPolicy,
+      );
+    }
+  }
+
+  // 5. Shadowed diagnostics explicitly beaten by an `abp:*` bonus source
+  for (const diag of shadowedDiagnostics) {
+    if (!diag.shadowedByTag.toLowerCase().startsWith("abp:")) continue;
+    const tagLower = diag.sourceTag.toLowerCase();
+    if (tagLower.startsWith("spell:") || tagLower.startsWith("buff:") || tagLower.startsWith("feat:")) {
+      continue;
+    }
+    const check = isBigSixBonusItem({
+      name: diag.sourceLabel,
+      tag: diag.sourceTag,
+      includeWeaponArmorEnhancements: includeWeaponArmor,
+    });
+    if (check.isBigSix) {
+      registerBigSix(diag.sourceTag, diag.sourceLabel, check.categories, check.isPureBigSix, false);
+      coveredSourceKeys.add(diag.sourceTag.toLowerCase());
+    }
+  }
+
+  const issues: StackingAuditIssueView[] = [];
+  let idx = 0;
+  for (const rec of flagged.values()) {
+    const cats = [...rec.categories];
+    const primaryCat = cats[0]!;
+    const meta = ABP_BIG_SIX_CATEGORY_META[primaryCat];
+    const detailList = cats.map((c) => ABP_BIG_SIX_CATEGORY_META[c].shortLabel).join(", ");
+    const verb = rec.suppressed ? "suppressed" : "shadowed";
+    const hybridHint = rec.isPureBigSix
+      ? "Consider replacing this item with non-Big-Six utility gear."
+      : "Its flat Big Six bonus overlaps ABP while its unique non-Big-Six effects remain active.";
+    issues.push(
+      Object.freeze({
+        id: `audit-abp-big-six-${idx}`,
+        category: "abp-big-six" as const,
+        tag: rec.suppressed ? "ABP Suppressed Big Six" : "ABP Shadowed Big Six",
+        targetLabel: meta.targetLabel,
+        targets: Object.freeze([meta.targetLabel.toLowerCase().replaceAll(/\s+/g, "-")]),
+        bonusType: meta.bonusType,
+        bonusTypeLabel: BONUS_TYPE_LABELS[meta.bonusType] ?? meta.bonusType,
+        shadowedLabel: rec.itemName,
+        shadowedValueLabel: "Big Six",
+        winnerLabel: "Automatic Bonus Progression",
+        winnerValueLabel: "ABP",
+        summary: `${rec.itemName} (${detailList}) is ${verb} by Automatic Bonus Progression. ${hybridHint}`,
+        errataCode: null,
+      }),
+    );
+    idx += 1;
+  }
+
+  return {
+    issues: Object.freeze(issues),
+    coveredSourceKeys,
+  };
+}
+
 function buildDefenseImbalanceNotices(
   evaluation: CharacterBenchpressingEvaluation,
+  abpOptions?: AbpBenchpressingOptions,
 ): readonly DefenseImbalanceNoticeView[] {
   if (evaluation.defenseImbalanceWarnings.length === 0) {
     return Object.freeze([]);
@@ -746,7 +969,10 @@ function buildDefenseImbalanceNotices(
         crTargetSummary = `Below CR ${evaluation.level} floor (Orange ${vulnGradeObj?.targets.orange ?? "—"})`;
       }
 
-      const suggestedFixes = CONCRETE_FIXES_BY_DEFENSE[vulnMetric] ?? Object.freeze(["Cloak of Resistance"]);
+      const suggestedFixes =
+        warning.suggestedFixes && warning.suggestedFixes.length > 0
+          ? warning.suggestedFixes
+          : getBenchpressingSuggestedFixes(vulnMetric, abpOptions);
       const orangeTarget = vulnGradeObj ? formatMetricValue(vulnMetric, vulnGradeObj.targets.orange) : "";
       const greenTarget = vulnGradeObj ? formatMetricValue(vulnMetric, vulnGradeObj.targets.green) : "";
 
@@ -996,11 +1222,38 @@ export function prepareBuildInspectorContext(
   const level = Math.max(1, Math.min(20, Math.trunc(safeLevel)));
   const crBench = EMPIRICAL_BENCHPRESSING_BY_CR[level]!;
 
+  // Resolve ABP context strictly (defaults to disabled -> zero ABP behavior or audit noise).
+  const preparedAbpSummary = input.preparedActor
+    ? ("stage4" in input.preparedActor
+        ? input.preparedActor.stage4.abpSummary
+        : input.preparedActor.abpSummary) ?? null
+    : null;
+  const effectiveAbpConfig: AbpRulesConfig | null = input.abpConfig
+    ? normalizeAbpConfig(input.abpConfig)
+    : preparedAbpSummary?.enabled
+      ? normalizeAbpConfig({
+          mode: preparedAbpSummary.mode,
+          scope: preparedAbpSummary.scope,
+          preset: preparedAbpSummary.preset,
+          tweaks: preparedAbpSummary.profile.tweaks,
+        })
+      : null;
+  const abpEnabled =
+    input.abpEnabled === false
+      ? false
+      : input.abpEnabled === true
+        || (effectiveAbpConfig !== null && effectiveAbpConfig.mode !== "disabled")
+        || preparedAbpSummary?.enabled === true;
+  const abpOptions: AbpBenchpressingOptions = abpEnabled
+    ? { abpEnabled: true, ...(effectiveAbpConfig ? { abpConfig: effectiveAbpConfig } : {}) }
+    : { abpEnabled: false };
+
   const evaluation = evaluateCharacterBenchpressing({
     name: input.name,
     level,
     role: engineRole,
     stats: mergedStats,
+    ...(abpEnabled ? abpOptions : {}),
     ...(input.missChancePct !== undefined ? { missChancePct: input.missChancePct } : {}),
     ...(input.isTouchAttacker !== undefined ? { isTouchAttacker: input.isTouchAttacker } : {}),
     ...(input.sustainablePeakRoundsPerDay !== undefined
@@ -1051,16 +1304,38 @@ export function prepareBuildInspectorContext(
     tableBandSummary = "Low-Op";
   }
 
-  const defenseImbalanceNotices = buildDefenseImbalanceNotices(evaluation);
+  const defenseImbalanceNotices = buildDefenseImbalanceNotices(evaluation, abpOptions);
   const hasDefenseImbalance = defenseImbalanceNotices.length > 0;
 
   const upgradeAdvice: readonly BuilderUpgradeAdvice[] = Object.freeze(
     (input.upgradeCandidates ?? []).map((candidate) =>
-      evaluateBuilderUpgrade(evaluation, candidate),
+      evaluateBuilderUpgrade(evaluation, candidate, abpEnabled ? abpOptions : undefined),
     ),
   );
 
-  const stackingIssues = buildStackingAuditIssues(collectShadowedDiagnostics(input));
+  const rawShadowedDiagnostics = collectShadowedDiagnostics(input);
+  let abpBigSixIssues: readonly StackingAuditIssueView[] = Object.freeze([]);
+  let filteredShadowedDiagnostics = rawShadowedDiagnostics;
+
+  if (abpEnabled) {
+    const abpAudit = buildAbpBigSixAuditIssues(input, effectiveAbpConfig, rawShadowedDiagnostics);
+    abpBigSixIssues = abpAudit.issues;
+    if (abpAudit.coveredSourceKeys.size > 0) {
+      filteredShadowedDiagnostics = rawShadowedDiagnostics.filter((diag) => {
+        if (!diag.shadowedByTag.toLowerCase().startsWith("abp:")) return true;
+        return (
+          !abpAudit.coveredSourceKeys.has(diag.sourceLabel.trim().toLowerCase())
+          && !abpAudit.coveredSourceKeys.has(diag.sourceTag.trim().toLowerCase())
+        );
+      });
+    }
+  }
+
+  const baseStackingIssues = buildStackingAuditIssues(filteredShadowedDiagnostics);
+  const stackingIssues: readonly StackingAuditIssueView[] =
+    abpBigSixIssues.length > 0
+      ? Object.freeze([...abpBigSixIssues, ...baseStackingIssues])
+      : baseStackingIssues;
   const hasStackingIssues = stackingIssues.length > 0;
   const pagedStackingIssues = paginateItems(stackingIssues, uiState.stackingPage ?? 1, 6, "issues");
   const activeTab: BuildInspectorTabId = uiState.activeTab ?? "benchmarks";
@@ -1160,6 +1435,8 @@ export function prepareBuildInspectorContext(
     stackingIssueCount: stackingIssues.length,
     hasStackingIssues,
     stackingAuditExpanded,
+    abpEnabled,
+    abpBigSixIssues,
     pipelineLegalityDiagnostics: Object.freeze(pipelineLegalityDiagnostics),
     hasPipelineLegalityDiagnostics: pipelineLegalityDiagnostics.length > 0,
     activeTab,

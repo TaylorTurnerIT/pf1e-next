@@ -38,6 +38,11 @@ import {
 import { normalizeClassTag } from "../../engine/class-tags";
 import { normalizeFeatId } from "../../engine/prerequisite-dag";
 import {
+  DEFAULT_ACTOR_ABP_SELECTIONS,
+  normalizeAbpConfig,
+  type ActorAbpSelections,
+} from "../../rules/abp-engine";
+import {
   getDefaultCompiledRuleIndex,
   type CompiledRuleIndex,
 } from "../../rules/compiled-index";
@@ -139,6 +144,9 @@ export interface BuilderCommitBackupSnapshot {
   readonly previousChoices: Readonly<Record<string, string>> | null;
   readonly hadPreviousBuildPlan: boolean;
   readonly previousBuildPlan: Readonly<Record<string, unknown>> | null;
+  readonly abpModified?: boolean;
+  readonly hadPreviousAbp?: boolean;
+  readonly previousAbp?: Readonly<Record<string, unknown>> | null;
   readonly hadPreviousBackup: boolean;
   readonly previousBackup: BuilderCommitBackupSnapshot | null;
   readonly previousArchetypeIds: readonly string[];
@@ -163,6 +171,7 @@ export interface BuilderCommitPlanSummary {
   readonly spellsSkipped: number;
   readonly skillsUpdated: number;
   readonly choicesPersisted: number;
+  readonly abpPersisted?: boolean;
   readonly archetypesPending: boolean;
 }
 
@@ -182,6 +191,8 @@ export interface BuilderCommitPlan {
   readonly spellbookPriorStates: readonly BuilderActorFieldPriorState[];
   readonly mergedChoices: Readonly<Record<string, string>>;
   readonly hasChoiceUpdates: boolean;
+  readonly abpActive: boolean;
+  readonly abpSelectionsToPersist: Readonly<Record<string, unknown>> | null;
   readonly primarySpellbook: string;
   readonly itemsToCreateRequests: readonly BuilderItemResolutionRequest[];
   readonly itemUpdates: readonly Record<string, unknown>[];
@@ -697,7 +708,44 @@ function serializeItemForBackup(item: LiveActorItemLike): Record<string, unknown
   };
 }
 
+function sanitizeAbpSelectionsForFlag(raw?: ActorAbpSelections | null): Record<string, unknown> {
+  const src = raw ?? DEFAULT_ACTOR_ABP_SELECTIONS;
+  const out: Record<string, unknown> = {
+    mentalProwess: Array.isArray(src.mentalProwess) ? [...src.mentalProwess] : [],
+    physicalProwess: Array.isArray(src.physicalProwess) ? [...src.physicalProwess] : [],
+    intProwessSkills: Array.isArray(src.intProwessSkills) ? [...src.intProwessSkills] : [],
+    armorAttunement: {
+      mode: src.armorAttunement?.mode === "split" ? "split" : "single",
+      primaryItemId: src.armorAttunement?.primaryItemId ?? null,
+      secondaryItemId: src.armorAttunement?.secondaryItemId ?? null,
+      attuneClothing: src.armorAttunement?.attuneClothing === true,
+    },
+    weaponAttunement: {
+      mode: src.weaponAttunement?.mode === "split" ? "split" : "single",
+      primaryItemId: src.weaponAttunement?.primaryItemId ?? null,
+      secondaryItemId: src.weaponAttunement?.secondaryItemId ?? null,
+      weaponTypeGroup: src.weaponAttunement?.weaponTypeGroup ?? null,
+      naturalTypes: Array.isArray(src.weaponAttunement?.naturalTypes)
+        ? [...src.weaponAttunement.naturalTypes]
+        : [],
+    },
+    legendaryGifts: Array.isArray(src.legendaryGifts)
+      ? src.legendaryGifts.map((g) => ({
+          giftId: g.giftId,
+          ...(g.target ? { target: g.target } : {}),
+        }))
+      : [],
+    pendingAttunement: src.pendingAttunement ? sanitizeValue(src.pendingAttunement) : null,
+  };
+  if (src.unifiedProwess && Object.keys(src.unifiedProwess).length > 0) {
+    out.unifiedProwess = sanitizeValue(src.unifiedProwess);
+  }
+  return sanitizeValue(out) as Record<string, unknown>;
+}
+
 function buildDefaultBuildPlan(state: CharacterBuilderState, finalized: FinalizedBuilderActorSpec): Record<string, unknown> {
+  const abpConfig = normalizeAbpConfig(state.abpConfig ?? finalized.abpConfig);
+  const abpActive = abpConfig.mode !== "disabled";
   return {
     name: finalized.name,
     rulesetVariant: finalized.rulesetVariant,
@@ -736,6 +784,12 @@ function buildDefaultBuildPlan(state: CharacterBuilderState, finalized: Finalize
     choiceSelections: sanitizeValue(state.choiceSelections) as Record<string, string>,
     skillRanks: sanitizeValue(state.skillRanks) as Record<string, number>,
     selectedSpellIds: [...state.selectedSpellIds],
+    ...(abpActive
+      ? {
+          abpConfig: sanitizeValue(abpConfig),
+          abpSelections: sanitizeAbpSelectionsForFlag(finalized.abpSelections ?? state.abpSelections),
+        }
+      : {}),
   };
 }
 
@@ -2028,6 +2082,12 @@ export function planBuilderActorCommit(
     }
   }
 
+  const abpConfig = normalizeAbpConfig(builderState.abpConfig ?? finalized.abpConfig);
+  const abpActive = abpConfig.mode !== "disabled";
+  const abpSelectionsToPersist = abpActive
+    ? sanitizeAbpSelectionsForFlag(finalized.abpSelections ?? builderState.abpSelections)
+    : null;
+
   return {
     valid: errors.length === 0,
     errors,
@@ -2044,6 +2104,8 @@ export function planBuilderActorCommit(
     spellbookPriorStates,
     mergedChoices,
     hasChoiceUpdates,
+    abpActive,
+    abpSelectionsToPersist,
     primarySpellbook,
     itemsToCreateRequests,
     itemUpdates,
@@ -2065,6 +2127,7 @@ export function planBuilderActorCommit(
       spellsSkipped,
       skillsUpdated: useEmbeddedSkills ? embeddedSkillsUpdatedCount : Object.keys(skillUpdates).length,
       choicesPersisted,
+      ...(abpActive ? { abpPersisted: true } : {}),
       archetypesPending: hasArchetypeWork,
     },
   };
@@ -2154,6 +2217,18 @@ function buildActorRestorePatch(
     );
   } else {
     patch["flags.pf1-next.-=buildPlan"] = null;
+  }
+  if (backup.abpModified) {
+    if (backup.hadPreviousAbp && backup.previousAbp) {
+      applyObjectFlagReplacement(
+        patch,
+        "flags.pf1-next.abp",
+        backup.previousAbp as Record<string, unknown>,
+        getActorFlag(currentActor, "pf1-next", "abp"),
+      );
+    } else {
+      patch["flags.pf1-next.-=abp"] = null;
+    }
   }
   if (backup.hadPreviousBackup && backup.previousBackup) {
     applyObjectFlagReplacement(
@@ -2317,6 +2392,7 @@ export async function applyBuilderCommitToLiveActor(
     };
     const prevChoicesInfo = extractExistingChoices(actor);
     const rawPrevPlan = getActorFlag(actor, "pf1-next", "buildPlan");
+    const rawPrevAbp = getActorFlag(actor, "pf1-next", "abp");
     const rawPrevBackup = getActorFlag(actor, "pf1-next", "lastBuilderCommitBackup");
     const rawPrevArchIds = getActorFlag(actor, "pf1-next", "activeArchetypeIds");
     const snapshotId = `bcommit-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -2342,6 +2418,13 @@ export async function applyBuilderCommitToLiveActor(
       previousChoices: prevChoicesInfo.hadPrevious ? { ...prevChoicesInfo.choices } : null,
       hadPreviousBuildPlan: isPlainObject(rawPrevPlan),
       previousBuildPlan: isPlainObject(rawPrevPlan) ? cloneRecord(rawPrevPlan) : null,
+      ...(plan.abpActive
+        ? {
+            abpModified: true,
+            hadPreviousAbp: isPlainObject(rawPrevAbp),
+            previousAbp: isPlainObject(rawPrevAbp) ? cloneRecord(rawPrevAbp) : null,
+          }
+        : {}),
       hadPreviousBackup: isPlainObject(rawPrevBackup),
       previousBackup: isPlainObject(rawPrevBackup)
         ? (cloneRecord(rawPrevBackup) as unknown as BuilderCommitBackupSnapshot)
@@ -2420,6 +2503,10 @@ export async function applyBuilderCommitToLiveActor(
           // ChoiceSets persisted strictly under flags["pf1-next"].choices (NEVER flags.pf1.choices!)
           if (plan.hasChoiceUpdates) {
             updateData["flags.pf1-next.choices"] = { ...plan.mergedChoices };
+          }
+          // Automatic Bonus Progression selections persisted strictly under flags["pf1-next"].abp (NEVER flags.pf1.*)
+          if (plan.abpActive && plan.abpSelectionsToPersist) {
+            updateData["flags.pf1-next.abp"] = cloneRecord(plan.abpSelectionsToPersist);
           }
           await actor.update(updateData);
           didActorUpdate = true;

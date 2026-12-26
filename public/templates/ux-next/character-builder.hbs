@@ -1000,6 +1000,146 @@
               {{/each}}
             </tbody>
           </table>
+
+          {{#if abpEnabled}}
+          {{#if abp.showProwessPicker}}
+          <section class="pf1n-card pf1b-abp-prowess" data-section="abp-prowess" aria-label="Automatic Bonus Progression Prowess">
+            <div class="pf1b-class-header">
+              <h4 class="pf1b-sub-heading">ABP Prowess</h4>
+              {{#if abp.canResetSelections}}
+              <button
+                type="button"
+                class="pf1n-btn pf1n-btn--ghost pf1n-btn--sm"
+                data-abp-action="resetAbpSelections"
+              >
+                Reset Prowess
+              </button>
+              {{/if}}
+            </div>
+
+            {{#if abp.isUnifiedProwessPool}}
+            <div class="pf1b-field" data-section="abp-unified-prowess">
+              <span class="pf1b-label">Unified Prowess Pool ({{abp.unifiedProwessUsed}} / {{abp.unifiedProwessSlots}} · max +{{abp.unifiedProwessCap}})</span>
+              <div class="pf1b-pill-row" role="group" aria-label="Unified Prowess">
+                {{#each abp.unifiedProwessOptions}}
+                <div class="pf1b-inline-stepper" data-abp-ability="{{key}}">
+                  <span class="pf1b-ab-short">{{shortLabel}}</span>
+                  <button
+                    type="button"
+                    class="pf1b-step-adj"
+                    data-abp-action="adjustAbpProwess"
+                    data-pool="unified"
+                    data-ability="{{key}}"
+                    data-delta="-2"
+                    aria-label="Decrease {{label}} Unified Prowess"
+                    {{#unless canRemove}}disabled{{/unless}}
+                  >
+                    −
+                  </button>
+                  <span class="pf1b-num-val">+{{bonus}}</span>
+                  <button
+                    type="button"
+                    class="pf1b-step-adj"
+                    data-abp-action="adjustAbpProwess"
+                    data-pool="unified"
+                    data-ability="{{key}}"
+                    data-delta="2"
+                    aria-label="Increase {{label}} Unified Prowess"
+                    {{#unless canAdd}}disabled{{/unless}}
+                  >
+                    +
+                  </button>
+                </div>
+                {{/each}}
+              </div>
+            </div>
+            {{else}}
+            {{#if abp.showMentalProwessPicker}}
+            <div class="pf1b-field" data-section="abp-mental-prowess">
+              <span class="pf1b-label">Mental Prowess ({{abp.mentalProwessUsed}} / {{abp.mentalProwessSlots}} · max +{{abp.mentalProwessCap}})</span>
+              <div class="pf1b-pill-row" role="group" aria-label="Mental Prowess">
+                {{#each abp.mentalProwessOptions}}
+                <div class="pf1b-inline-stepper" data-abp-ability="{{key}}">
+                  <span class="pf1b-ab-short">{{shortLabel}}</span>
+                  <button
+                    type="button"
+                    class="pf1b-step-adj"
+                    data-abp-action="adjustAbpProwess"
+                    data-pool="mental"
+                    data-ability="{{key}}"
+                    data-delta="-2"
+                    aria-label="Decrease {{label}} Mental Prowess"
+                    {{#unless canRemove}}disabled{{/unless}}
+                  >
+                    −
+                  </button>
+                  <span class="pf1b-num-val">+{{bonus}}</span>
+                  <button
+                    type="button"
+                    class="pf1b-step-adj"
+                    data-abp-action="adjustAbpProwess"
+                    data-pool="mental"
+                    data-ability="{{key}}"
+                    data-delta="2"
+                    aria-label="Increase {{label}} Mental Prowess"
+                    {{#unless canAdd}}disabled{{/unless}}
+                  >
+                    +
+                  </button>
+                </div>
+                {{/each}}
+              </div>
+            </div>
+            {{/if}}
+
+            {{#if abp.showPhysicalProwessPicker}}
+            <div class="pf1b-field" data-section="abp-physical-prowess">
+              <span class="pf1b-label">Physical Prowess ({{abp.physicalProwessUsed}} / {{abp.physicalProwessSlots}} · max +{{abp.physicalProwessCap}})</span>
+              <div class="pf1b-pill-row" role="group" aria-label="Physical Prowess">
+                {{#each abp.physicalProwessOptions}}
+                <div class="pf1b-inline-stepper" data-abp-ability="{{key}}">
+                  <span class="pf1b-ab-short">{{shortLabel}}</span>
+                  <button
+                    type="button"
+                    class="pf1b-step-adj"
+                    data-abp-action="adjustAbpProwess"
+                    data-pool="physical"
+                    data-ability="{{key}}"
+                    data-delta="-2"
+                    aria-label="Decrease {{label}} Physical Prowess"
+                    {{#unless canRemove}}disabled{{/unless}}
+                  >
+                    −
+                  </button>
+                  <span class="pf1b-num-val">+{{bonus}}</span>
+                  <button
+                    type="button"
+                    class="pf1b-step-adj"
+                    data-abp-action="adjustAbpProwess"
+                    data-pool="physical"
+                    data-ability="{{key}}"
+                    data-delta="2"
+                    aria-label="Increase {{label}} Physical Prowess"
+                    {{#unless canAdd}}disabled{{/unless}}
+                  >
+                    +
+                  </button>
+                </div>
+                {{/each}}
+              </div>
+            </div>
+            {{/if}}
+            {{/if}}
+
+            {{#if abp.showIntProwessSkillPicker}}
+            <div class="pf1b-field" data-section="abp-int-skills">
+              <span class="pf1b-label">Intelligence Prowess Tied Skills ({{abp.intProwessTiedSkills.length}} / {{abp.intProwessSkillSlotsTotal}})</span>
+              <span class="pf1b-muted">+{{abp.intProwessBonusRanksTotal}} retroactive skill ranks</span>
+            </div>
+            {{/if}}
+          </section>
+          {{/if}}
+          {{/if}}
         </div>
 
         <aside class="pf1n-card pf1b-col" aria-label="Derived Combat Summary">
@@ -1024,7 +1164,7 @@
         <div class="pf1b-class-header">
           <h3 class="pf1b-section-heading">All {{skillRows.length}} PF1e Skills (Dot = Class Skill)</h3>
           <span class="pf1n-tag{{#if skillsBudget.overBudget}} pf1n-tag--danger{{else}} pf1n-tag--neutral{{/if}}">
-            {{skillsBudget.spent}} / {{skillsBudget.total}} ranks (max {{skillsBudget.maxRankPerSkill}})
+            {{skillsBudget.spent}} / {{skillsBudget.total}} ranks (max {{skillsBudget.maxRankPerSkill}}){{#if abpEnabled}}{{#if abp.intProwessBonusRanksTotal}} · +{{abp.intProwessBonusRanksTotal}} ABP Int{{/if}}{{/if}}
           </span>
         </div>
 
@@ -1568,6 +1708,49 @@
               <li class="pf1b-feature-chip">Hamstring Combat Maneuver</li>
             </ul>
           </section>
+          {{/if}}
+
+          {{#if abpEnabled}}
+          <section class="pf1n-card" data-section="abp-wbl-guidance" aria-label="ABP Wealth Guidance">
+            <div class="pf1b-class-header">
+              <h4 class="pf1b-sub-heading">Automatic Bonus Progression (Effective Lv {{abp.effectiveLevel}})</h4>
+              <span class="pf1n-tag pf1n-tag--accent">{{abp.wblLabel}}: {{abp.wblFormatted}}</span>
+            </div>
+            <dl class="pf1n-kv">
+              <div><dt>Target WBL</dt><dd>{{abp.wblFormatted}} ({{abp.wblPct}}%)</dd></div>
+              <div><dt>Resistance / Deflection / Toughening</dt><dd>+{{abp.resistance}} / +{{abp.deflection}} / +{{abp.toughening}}</dd></div>
+            </dl>
+          </section>
+
+          {{#if abp.showLegendaryGiftsPicker}}
+          <section class="pf1n-card pf1b-abp-legendary" data-section="abp-legendary-gifts" aria-label="ABP Legendary Gifts">
+            <div class="pf1b-class-header">
+              <h4 class="pf1b-sub-heading">Legendary Gifts</h4>
+              <span class="pf1n-tag pf1n-tag--accent">{{abp.legendaryGiftsSpent}} / {{abp.legendaryGiftsBudget}} spent</span>
+            </div>
+            <ul class="pf1b-compact-grid-2" role="list">
+              {{#each abp.legendaryGiftOptions}}
+              <li class="pf1n-card pf1b-compact-card{{#if selectedCount}} pf1n-card--accent is-active{{/if}}" data-gift-id="{{giftId}}">
+                <div class="pf1b-item-row">
+                  <div class="pf1b-item-info">
+                    <span class="pf1b-item-name">{{name}}</span>
+                    <span class="pf1b-item-meta">Cost: {{cost}}{{#if selectedCount}} · Selected ×{{selectedCount}}{{/if}}{{#if immunitiesLabel}} · {{immunitiesLabel}}{{/if}}</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="pf1n-btn pf1n-btn--sm pf1b-btn{{#if selectedCount}} pf1b-btn--active{{/if}}"
+                    data-abp-action="toggleAbpLegendaryGift"
+                    data-gift-id="{{giftId}}"
+                    {{#unless selectable}}disabled{{/unless}}
+                  >
+                    {{#if repeatable}}Add{{else if selectedCount}}Selected{{else}}Pick{{/if}}
+                  </button>
+                </div>
+              </li>
+              {{/each}}
+            </ul>
+          </section>
+          {{/if}}
           {{/if}}
         </div>
       </div>

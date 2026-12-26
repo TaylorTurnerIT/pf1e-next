@@ -64,6 +64,28 @@ import {
   type SizeKey,
 } from "../../engine/types";
 import {
+  ABP_LEGENDARY_GIFTS,
+  CRB_WBL_GP_BY_LEVEL,
+  DEFAULT_ACTOR_ABP_SELECTIONS,
+  computeAbpWblGp,
+  evaluateAbpProfile,
+  normalizeAbpConfig,
+  validateActorAbpSelections,
+  type AbpIntProwessSkillRanks,
+  type AbpLegendaryGiftId,
+  type AbpLegendaryGiftPick,
+  type AbpMode,
+  type AbpPresetId,
+  type AbpProwessAllocationMode,
+  type AbpProwessRetrainingPolicy,
+  type AbpProwessTimingMode,
+  type AbpResolvedProfile,
+  type AbpRulesConfig,
+  type AbpTweaksConfig,
+  type AbpValidationResult,
+  type ActorAbpSelections,
+} from "../../rules/abp-engine";
+import {
   CompiledRuleIndex,
   getDefaultCompiledRuleIndex,
   toFeatDefinition,
@@ -3076,6 +3098,8 @@ export interface CharacterBuilderState {
   readonly statOverrides: Readonly<Partial<Record<BenchpressingMetric, number | null>>>;
   readonly missChancePct?: number;
   readonly sustainablePeakRoundsPerDay?: number;
+  readonly abpConfig?: AbpRulesConfig;
+  readonly abpSelections?: ActorAbpSelections;
   readonly warnings: readonly string[];
   readonly lastFeedback: BuilderFeedbackMessage | null;
 }
@@ -3120,6 +3144,8 @@ export interface CreateCharacterBuilderStateInput {
   readonly statOverrides?: Readonly<Partial<Record<BenchpressingMetric, number | null>>>;
   readonly missChancePct?: number;
   readonly sustainablePeakRoundsPerDay?: number;
+  readonly abpConfig?: AbpRulesConfig | null;
+  readonly abpSelections?: ActorAbpSelections | null;
   readonly warnings?: readonly string[];
   readonly index?: CompiledRuleIndex;
 }
@@ -3309,11 +3335,95 @@ export interface BuilderAbilityRowView {
   readonly base: number;
   readonly racial: number;
   readonly levelBonus: number;
+  readonly abpBonus?: number;
   readonly total: number;
   readonly modifier: number;
   readonly formattedModifier: string;
   readonly pointCost: number | null;
   readonly isFlexibleSelected: boolean;
+}
+
+export interface BuilderAbpProwessAbilityOption {
+  readonly key: AbilityKey;
+  readonly shortLabel: string;
+  readonly label: string;
+  readonly bonus: number;
+  readonly cap: number;
+  readonly canAdd: boolean;
+  readonly canRemove: boolean;
+}
+
+export interface BuilderAbpLegendaryGiftOption {
+  readonly giftId: AbpLegendaryGiftId;
+  readonly name: string;
+  readonly cost: number;
+  readonly repeatable: boolean;
+  readonly requiresTargetAbility: boolean;
+  readonly selectedCount: number;
+  readonly prerequisiteMet: boolean;
+  readonly affordable: boolean;
+  readonly selectable: boolean;
+  readonly immunitiesLabel: string | null;
+}
+
+export interface BuilderAbpView {
+  readonly enabled: true;
+  readonly mode: AbpMode;
+  readonly preset: AbpPresetId;
+  readonly effectiveLevel: number;
+  readonly rawLevel: number;
+  readonly profile: AbpResolvedProfile;
+  readonly resistance: number;
+  readonly deflection: number;
+  readonly toughening: number;
+  readonly weaponAttunementSingle: number;
+  readonly weaponAttunementSplit: number;
+  readonly armorAttunementSingle: number;
+  readonly armorAttunementSplit: number;
+  readonly prowessAllocationMode: AbpProwessAllocationMode;
+  readonly prowessTimingMode: AbpProwessTimingMode;
+  readonly isUnifiedProwessPool: boolean;
+  readonly prowessRetrainingPolicy: AbpProwessRetrainingPolicy;
+  readonly canResetSelections: boolean;
+  readonly showProwessPicker: boolean;
+  readonly showMentalProwessPicker: boolean;
+  readonly showPhysicalProwessPicker: boolean;
+  readonly mentalProwessSlots: number;
+  readonly mentalProwessCap: number;
+  readonly mentalProwessUsed: number;
+  readonly mentalProwessRemaining: number;
+  readonly physicalProwessSlots: number;
+  readonly physicalProwessCap: number;
+  readonly physicalProwessUsed: number;
+  readonly physicalProwessRemaining: number;
+  readonly unifiedProwessSlots: number;
+  readonly unifiedProwessCap: number;
+  readonly unifiedProwessUsed: number;
+  readonly unifiedProwessRemaining: number;
+  readonly mentalProwessOptions: readonly BuilderAbpProwessAbilityOption[];
+  readonly physicalProwessOptions: readonly BuilderAbpProwessAbilityOption[];
+  readonly unifiedProwessOptions: readonly BuilderAbpProwessAbilityOption[];
+  readonly intProwessSkillRanksMode: AbpIntProwessSkillRanks;
+  readonly intProwessBonusRanksPerLevel: number;
+  readonly intProwessBonusRanksTotal: number;
+  readonly showIntProwessSkillPicker: boolean;
+  readonly intProwessTiedSkills: readonly string[];
+  readonly intProwessSkillSlotsTotal: number;
+  readonly intProwessSkillSlotsRemaining: number;
+  readonly showLegendaryGiftsPicker: boolean;
+  readonly legendaryGiftsBudget: number;
+  readonly legendaryGiftsSpent: number;
+  readonly legendaryGiftsRemaining: number;
+  readonly legendaryGiftOptions: readonly BuilderAbpLegendaryGiftOption[];
+  readonly selectedLegendaryGifts: readonly AbpLegendaryGiftPick[];
+  readonly wblGp: number;
+  readonly wblCrbGp: number;
+  readonly wblPct: number;
+  readonly wblFormatted: string;
+  readonly wblLabel: string;
+  readonly validation: AbpValidationResult;
+  readonly hasValidationErrors: boolean;
+  readonly original_book_verified: false;
 }
 
 export interface BuilderSkillRowView {
@@ -3614,7 +3724,10 @@ export interface CharacterBuilderContext {
     readonly remaining: number;
     readonly maxRankPerSkill: number;
     readonly overBudget: boolean;
+    readonly abpIntBonusRanks?: number;
   };
+  readonly abpEnabled: boolean;
+  readonly abp: BuilderAbpView | null;
 
   // Step 4: Feats & Choices
   readonly featFilter: FeatBrowserFilterState;
@@ -3772,6 +3885,8 @@ export interface FinalizedBuilderActorSpec {
   readonly items: readonly ActorItemInput[];
   readonly pipelineInput: ActorPipelineInput;
   readonly benchpressing: CharacterBenchpressingEvaluation;
+  readonly abpConfig?: AbpRulesConfig;
+  readonly abpSelections?: ActorAbpSelections;
   readonly provenance: {
     readonly original_book_verified: false;
     readonly originalBookVerified: false;
@@ -4880,9 +4995,14 @@ function computeArchetypeDiffMatrix(
 interface BuilderDerivedMechanics {
   readonly level: number;
   readonly bab: number;
+  readonly preAbpAbilities: Readonly<Record<AbilityKey, number>>;
   readonly abilities: Readonly<Record<AbilityKey, number>>;
   readonly abilityMods: Readonly<Record<AbilityKey, number>>;
   readonly racialMods: Readonly<Record<AbilityKey, number>>;
+  readonly abpAbilityBonuses: Readonly<Record<AbilityKey, number>>;
+  readonly abpConfig: AbpRulesConfig;
+  readonly abpProfile: AbpResolvedProfile | null;
+  readonly abpIntBonusRanksTotal: number;
   readonly baseSaves: Readonly<Record<SaveKey, number>>;
   readonly saves: Readonly<Record<SaveKey, number>>;
   readonly hpMax: number;
@@ -5224,6 +5344,270 @@ function buildPrestigeAdvancementSummary(spec: PrestigeClassSpec, totalAdv: numb
   return `${modeLabel}: +${totalAdv} CL (${takenLvl} lvl)`;
 }
 
+const MENTAL_ABILITY_KEYS: readonly AbilityKey[] = Object.freeze(["int", "wis", "cha"]);
+const PHYSICAL_ABILITY_KEYS: readonly AbilityKey[] = Object.freeze(["str", "dex", "con"]);
+const LEGENDARY_GIFT_ORDER: readonly AbpLegendaryGiftId[] = Object.freeze([
+  "legendary_ability",
+  "legendary_armor",
+  "legendary_weapon",
+  "legendary_shieldmaster",
+  "legendary_twin_weapons",
+  "legendary_body",
+  "legendary_body_2",
+  "legendary_mind",
+  "legendary_mind_2",
+]);
+
+function sanitizeAbpSelections(raw?: ActorAbpSelections | null): ActorAbpSelections {
+  if (!raw || typeof raw !== "object") {
+    return DEFAULT_ACTOR_ABP_SELECTIONS;
+  }
+  const mentalProwess = Array.isArray(raw.mentalProwess)
+    ? raw.mentalProwess.filter((ab): ab is AbilityKey => ABILITY_KEYS.includes(ab))
+    : [];
+  const physicalProwess = Array.isArray(raw.physicalProwess)
+    ? raw.physicalProwess.filter((ab): ab is AbilityKey => ABILITY_KEYS.includes(ab))
+    : [];
+  let unifiedProwess: Partial<Record<AbilityKey, number>> | undefined;
+  if (raw.unifiedProwess && typeof raw.unifiedProwess === "object") {
+    const cleaned: Partial<Record<AbilityKey, number>> = {};
+    for (const ab of ABILITY_KEYS) {
+      const v = raw.unifiedProwess[ab];
+      if (typeof v === "number" && Number.isFinite(v) && v !== 0) {
+        cleaned[ab] = Math.trunc(v);
+      }
+    }
+    if (Object.keys(cleaned).length > 0) {
+      unifiedProwess = cleaned;
+    }
+  }
+  const intProwessSkills = Array.isArray(raw.intProwessSkills)
+    ? raw.intProwessSkills
+        .map((s) => String(s ?? "").trim())
+        .filter((s) => s.length > 0)
+    : [];
+  const legendaryGifts: AbpLegendaryGiftPick[] = Array.isArray(raw.legendaryGifts)
+    ? raw.legendaryGifts
+        .filter((g): g is AbpLegendaryGiftPick => Boolean(g && typeof g === "object" && typeof g.giftId === "string"))
+        .map((g) => ({
+          giftId: g.giftId,
+          ...(g.target && ABILITY_KEYS.includes(g.target) ? { target: g.target } : {}),
+        }))
+    : [];
+  const armorAttunement = raw.armorAttunement
+    ? {
+        mode: raw.armorAttunement.mode === "split" ? ("split" as const) : ("single" as const),
+        primaryItemId: raw.armorAttunement.primaryItemId ?? null,
+        secondaryItemId: raw.armorAttunement.secondaryItemId ?? null,
+        attuneClothing: raw.armorAttunement.attuneClothing === true,
+      }
+    : DEFAULT_ACTOR_ABP_SELECTIONS.armorAttunement;
+  const weaponAttunement = raw.weaponAttunement
+    ? {
+        mode: raw.weaponAttunement.mode === "split" ? ("split" as const) : ("single" as const),
+        primaryItemId: raw.weaponAttunement.primaryItemId ?? null,
+        secondaryItemId: raw.weaponAttunement.secondaryItemId ?? null,
+        weaponTypeGroup: raw.weaponAttunement.weaponTypeGroup ?? null,
+        naturalTypes: Array.isArray(raw.weaponAttunement.naturalTypes)
+          ? raw.weaponAttunement.naturalTypes.map((n) => String(n ?? "").trim()).filter(Boolean)
+          : [],
+      }
+    : DEFAULT_ACTOR_ABP_SELECTIONS.weaponAttunement;
+
+  return {
+    mentalProwess,
+    physicalProwess,
+    ...(unifiedProwess ? { unifiedProwess } : {}),
+    intProwessSkills,
+    armorAttunement,
+    weaponAttunement,
+    legendaryGifts,
+    pendingAttunement: raw.pendingAttunement ?? null,
+  };
+}
+
+function buildBuilderAbpView(
+  derived: BuilderDerivedMechanics,
+  state: CharacterBuilderState,
+): BuilderAbpView | null {
+  const profile = derived.abpProfile;
+  if (!profile || !profile.enabled) return null;
+
+  const config = derived.abpConfig;
+  const row = profile.tableRow;
+  const isUnified = config.tweaks.prowessAllocationMode === "unified_flexible_pool";
+  const mentalUsed = Math.max(0, row.mentalProwessSlots - profile.unspentSlots.mentalProwess);
+  const physicalUsed = Math.max(0, row.physicalProwessSlots - profile.unspentSlots.physicalProwess);
+  const unifiedTotalSlots = row.mentalProwessSlots + row.physicalProwessSlots;
+  const unifiedCap = Math.max(row.mentalProwessCap, row.physicalProwessCap);
+  const unifiedUsed = Math.max(0, unifiedTotalSlots - profile.unspentSlots.unifiedProwess);
+
+  const showMentalProwessPicker = !isUnified && row.mentalProwessSlots > 0;
+  const showPhysicalProwessPicker = !isUnified && row.physicalProwessSlots > 0;
+  const showProwessPicker = isUnified
+    ? unifiedTotalSlots > 0
+    : showMentalProwessPicker || showPhysicalProwessPicker;
+
+  const mentalProwessOptions: BuilderAbpProwessAbilityOption[] = MENTAL_ABILITY_KEYS.map((key) => {
+    const bonus = profile.prowessBonuses[key];
+    return {
+      key,
+      shortLabel: key.toUpperCase(),
+      label: ABILITY_LABELS[key],
+      bonus,
+      cap: row.mentalProwessCap,
+      canAdd: profile.unspentSlots.mentalProwess > 0 && bonus + 2 <= row.mentalProwessCap,
+      canRemove: bonus >= 2,
+    };
+  });
+
+  const physicalProwessOptions: BuilderAbpProwessAbilityOption[] = PHYSICAL_ABILITY_KEYS.map((key) => {
+    const bonus = profile.prowessBonuses[key];
+    return {
+      key,
+      shortLabel: key.toUpperCase(),
+      label: ABILITY_LABELS[key],
+      bonus,
+      cap: row.physicalProwessCap,
+      canAdd: profile.unspentSlots.physicalProwess > 0 && bonus + 2 <= row.physicalProwessCap,
+      canRemove: bonus >= 2,
+    };
+  });
+
+  const unifiedProwessOptions: BuilderAbpProwessAbilityOption[] = ABILITY_KEYS.map((key) => {
+    const bonus = profile.prowessBonuses[key];
+    return {
+      key,
+      shortLabel: key.toUpperCase(),
+      label: ABILITY_LABELS[key],
+      bonus,
+      cap: unifiedCap,
+      canAdd: profile.unspentSlots.unifiedProwess > 0 && bonus + 2 <= unifiedCap,
+      canRemove: bonus >= 2,
+    };
+  });
+
+  const intSlotsTotal = Math.floor(profile.prowessBonuses.int / 2);
+  const showIntProwessSkillPicker =
+    config.tweaks.intProwessSkillRanks === "headband_tied_skills" && intSlotsTotal > 0;
+
+  // Legendary Gifts picker ONLY when effective level >= 19
+  const showLegendaryGiftsPicker =
+    profile.effectiveLevel >= 19 && row.legendaryGiftsTotal > 0;
+  const legendaryGiftsSpent = Math.max(0, row.legendaryGiftsTotal - profile.unspentSlots.legendaryGifts);
+  const activeGiftCounts = new Map<AbpLegendaryGiftId, number>();
+  for (const g of profile.activeLegendaryGifts) {
+    activeGiftCounts.set(g.giftId, (activeGiftCounts.get(g.giftId) ?? 0) + 1);
+  }
+  const legendaryGiftOptions: BuilderAbpLegendaryGiftOption[] = LEGENDARY_GIFT_ORDER.map((giftId) => {
+    const def = ABP_LEGENDARY_GIFTS[giftId];
+    const selectedCount = activeGiftCounts.get(giftId) ?? 0;
+    const prerequisiteMet = !def.prerequisiteGiftId || (activeGiftCounts.get(def.prerequisiteGiftId) ?? 0) > 0;
+    const affordable = profile.unspentSlots.legendaryGifts >= def.cost;
+    const withinCap = def.repeatable || selectedCount === 0;
+    return {
+      giftId,
+      name: def.name,
+      cost: def.cost,
+      repeatable: def.repeatable,
+      requiresTargetAbility: def.requiresTargetAbility,
+      selectedCount,
+      prerequisiteMet,
+      affordable,
+      selectable: showLegendaryGiftsPicker && prerequisiteMet && affordable && withinCap,
+      immunitiesLabel: def.grantsImmunities.length > 0 ? def.grantsImmunities.join(", ") : null,
+    };
+  });
+
+  const wblGp = computeAbpWblGp(derived.level, config);
+  const clampedWblLvl = clampInt(derived.level, 1, 20);
+  const wblCrbGp = CRB_WBL_GP_BY_LEVEL[clampedWblLvl] ?? 0;
+  const wblPct =
+    config.mode === "no_magic_items"
+      ? 0
+      : config.tweaks.specialAbilityTaxMode === "no_weapon_armor_abp"
+        ? 75
+        : 50;
+  const wblFormatted = `${wblGp.toLocaleString("en-US")} gp`;
+  const wblLabel =
+    config.mode === "no_magic_items"
+      ? "0% ABP WBL (No Magic Items)"
+      : config.tweaks.specialAbilityTaxMode === "no_weapon_armor_abp"
+        ? "75% ABP WBL (Big Four Only)"
+        : "50% ABP WBL (Standard)";
+
+  const selections = state.abpSelections ?? DEFAULT_ACTOR_ABP_SELECTIONS;
+  const canResetSelections =
+    config.tweaks.prowessRetrainingPolicy !== "raw_locked"
+    && (
+      (selections.mentalProwess?.length ?? 0) > 0
+      || (selections.physicalProwess?.length ?? 0) > 0
+      || Object.keys(selections.unifiedProwess ?? {}).length > 0
+      || (selections.intProwessSkills?.length ?? 0) > 0
+      || (selections.legendaryGifts?.length ?? 0) > 0
+    );
+
+  return {
+    enabled: true,
+    mode: profile.mode,
+    preset: profile.preset,
+    effectiveLevel: profile.effectiveLevel,
+    rawLevel: profile.rawLevel,
+    profile,
+    resistance: profile.resistance,
+    deflection: profile.deflection,
+    toughening: profile.toughening,
+    weaponAttunementSingle: profile.weaponAttunement.singleBonus,
+    weaponAttunementSplit: profile.weaponAttunement.splitBonus,
+    armorAttunementSingle: profile.armorAttunement.singleBonus,
+    armorAttunementSplit: profile.armorAttunement.splitBonus,
+    prowessAllocationMode: config.tweaks.prowessAllocationMode,
+    prowessTimingMode: config.tweaks.prowessTimingMode,
+    isUnifiedProwessPool: isUnified,
+    prowessRetrainingPolicy: config.tweaks.prowessRetrainingPolicy,
+    canResetSelections,
+    showProwessPicker,
+    showMentalProwessPicker,
+    showPhysicalProwessPicker,
+    mentalProwessSlots: row.mentalProwessSlots,
+    mentalProwessCap: row.mentalProwessCap,
+    mentalProwessUsed: mentalUsed,
+    mentalProwessRemaining: profile.unspentSlots.mentalProwess,
+    physicalProwessSlots: row.physicalProwessSlots,
+    physicalProwessCap: row.physicalProwessCap,
+    physicalProwessUsed: physicalUsed,
+    physicalProwessRemaining: profile.unspentSlots.physicalProwess,
+    unifiedProwessSlots: unifiedTotalSlots,
+    unifiedProwessCap: unifiedCap,
+    unifiedProwessUsed: unifiedUsed,
+    unifiedProwessRemaining: profile.unspentSlots.unifiedProwess,
+    mentalProwessOptions,
+    physicalProwessOptions,
+    unifiedProwessOptions,
+    intProwessSkillRanksMode: config.tweaks.intProwessSkillRanks,
+    intProwessBonusRanksPerLevel: profile.intProwessBonusRanksPerLevel,
+    intProwessBonusRanksTotal: derived.abpIntBonusRanksTotal,
+    showIntProwessSkillPicker,
+    intProwessTiedSkills: profile.intProwessTiedSkills,
+    intProwessSkillSlotsTotal: intSlotsTotal,
+    intProwessSkillSlotsRemaining: profile.unspentSlots.intProwessSkills,
+    showLegendaryGiftsPicker,
+    legendaryGiftsBudget: row.legendaryGiftsTotal,
+    legendaryGiftsSpent,
+    legendaryGiftsRemaining: profile.unspentSlots.legendaryGifts,
+    legendaryGiftOptions,
+    selectedLegendaryGifts: profile.activeLegendaryGifts,
+    wblGp,
+    wblCrbGp,
+    wblPct,
+    wblFormatted,
+    wblLabel,
+    validation: profile.validation,
+    hasValidationErrors: !profile.validation.valid,
+    original_book_verified: false,
+  };
+}
+
 function computeDerivedMechanics(
   state: CharacterBuilderState,
   archInfo: ReturnType<typeof computeArchetypeDiffMatrix>,
@@ -5231,7 +5615,11 @@ function computeDerivedMechanics(
 ): BuilderDerivedMechanics {
   const race = resolveRaceDef(state.raceId);
   const replacedBaseRacialTraits = getReplacedBaseRacialTraits(state, race, index);
-  const { totals: abilities, mods: abilityMods, racial: racialMods } = getEffectiveAbilities(state);
+  const {
+    totals: preAbpAbilities,
+    mods: preAbpAbilityMods,
+    racial: racialMods,
+  } = getEffectiveAbilities(state);
   const baseLevel = computeTotalCharacterLevel(state.classLevels);
   const prestigeLevelsMap = sanitizePrestigeClassLevels(state.prestigeClassLevels);
   const prestigeTargetsMap = sanitizePrestigeCastingTargets(state.prestigeCastingTargets);
@@ -5251,6 +5639,38 @@ function computeDerivedMechanics(
   const prestigeLevelTotal = computeTotalPrestigeLevel(prestigeLevelsMap);
   const level = baseLevel + prestigeLevelTotal;
   const primaryClass = resolveClassDef(state.primaryClassTag);
+
+  // Automatic Bonus Progression evaluation (strictly null/no-op when disabled)
+  const abpConfig = normalizeAbpConfig(state.abpConfig);
+  const abpProfile: AbpResolvedProfile | null =
+    abpConfig.mode !== "disabled"
+      ? evaluateAbpProfile(level, abpConfig, state.abpSelections, { actorKind: "pc" })
+      : null;
+
+  const abpAbilityBonuses: Record<AbilityKey, number> = {
+    str: 0,
+    dex: 0,
+    con: 0,
+    int: 0,
+    wis: 0,
+    cha: 0,
+  };
+  const abilities: Record<AbilityKey, number> = { ...preAbpAbilities };
+  const abilityMods: Record<AbilityKey, number> = { ...preAbpAbilityMods };
+  if (abpProfile?.enabled) {
+    for (const key of ABILITY_KEYS) {
+      const abpBonus = abpProfile.prowessBonuses[key] + abpProfile.inherentBonuses[key];
+      abpAbilityBonuses[key] = abpBonus;
+      if (abpBonus !== 0) {
+        abilities[key] = preAbpAbilities[key] + abpBonus;
+        abilityMods[key] = abilityMod(abilities[key]);
+      }
+    }
+  }
+  // Permanent Int mod for base skill ranks excludes Prowess enhancement (handled separately by intProwessSkillRanks)
+  const skillBaseIntMod = abpProfile?.enabled
+    ? abilityMod(preAbpAbilities.int + abpProfile.inherentBonuses.int)
+    : abilityMods.int;
 
   let bab = 0;
   let baseFort = 0;
@@ -5332,7 +5752,7 @@ function computeDerivedMechanics(
       hpMax += clsLevel * Math.max(1, avgPerLevel + abilityMods.con);
     }
 
-    const perLevelSkills = Math.max(1, effectiveSkillsPerLevel + abilityMods.int);
+    const perLevelSkills = Math.max(1, effectiveSkillsPerLevel + skillBaseIntMod);
     skillRanksTotal += perLevelSkills * clsLevel;
 
     if (def.bonusFeatLevels) {
@@ -5439,7 +5859,7 @@ function computeDerivedMechanics(
     }
     const pAvgHp = Math.floor(spec.hitDie / 2) + 1;
     hpMax += pLvl * Math.max(1, pAvgHp + abilityMods.con);
-    skillRanksTotal += Math.max(1, spec.skillsPerLevel + abilityMods.int) * pLvl;
+    skillRanksTotal += Math.max(1, spec.skillsPerLevel + skillBaseIntMod) * pLvl;
     for (const bfLv of spec.bonusFeatLevels) {
       if (bfLv <= pLvl) bonusFeatCount += 1;
     }
@@ -5473,6 +5893,14 @@ function computeDerivedMechanics(
   // Optional Background Skills variant (Pathfinder Unchained p. 182: +2 ranks per level)
   if (state.useBackgroundSkills === true) {
     skillRanksTotal += level * 2;
+  }
+
+  // Retroactive ABP Intelligence Prowess skill ranks (`headband_tied_skills` or `free_permanent_ranks`)
+  const abpIntBonusRanksTotal = abpProfile?.enabled
+    ? abpProfile.intProwessBonusRanksPerLevel * level
+    : 0;
+  if (abpIntBonusRanksTotal > 0) {
+    skillRanksTotal += abpIntBonusRanksTotal;
   }
 
   const ownedFeatIds = state.selectedFeats.map((f) => normalizeFeatId(f.featId));
@@ -5518,17 +5946,21 @@ function computeDerivedMechanics(
     (ownedFeatSet.has("feat:spell_focus") ? 1 : 0) +
     (ownedFeatSet.has("feat:greater_spell_focus") ? 1 : 0);
 
+  const abpResistance = abpProfile?.enabled ? abpProfile.resistance : 0;
+  const abpDeflection = abpProfile?.enabled ? abpProfile.deflection : 0;
+  const abpToughening = abpProfile?.enabled ? abpProfile.toughening : 0;
+
   const finalHp = Math.max(1, hpMax + toughnessHp);
   const sizeAcMod = race.size === "sm" ? 1 : race.size === "lg" ? -1 : 0;
-  const acNormal = 10 + abilityMods.dex + sizeAcMod + dodgeAcBonus + shieldFocusAcBonus;
-  const acTouch = 10 + abilityMods.dex + sizeAcMod + dodgeAcBonus;
-  const acFlatFooted = 10 + sizeAcMod + shieldFocusAcBonus;
+  const acNormal = 10 + abilityMods.dex + sizeAcMod + dodgeAcBonus + shieldFocusAcBonus + abpDeflection + abpToughening;
+  const acTouch = 10 + abilityMods.dex + sizeAcMod + dodgeAcBonus + abpDeflection;
+  const acFlatFooted = 10 + sizeAcMod + shieldFocusAcBonus + abpDeflection + abpToughening;
 
   const baseSaves: Record<SaveKey, number> = { fort: baseFort, ref: baseRef, will: baseWill };
   const saves: Record<SaveKey, number> = {
-    fort: baseFort + abilityMods.con + fortBonus,
-    ref: baseRef + abilityMods.dex + refBonus,
-    will: baseWill + abilityMods.wis + willBonus,
+    fort: baseFort + abilityMods.con + fortBonus + abpResistance,
+    ref: baseRef + abilityMods.dex + refBonus + abpResistance,
+    will: baseWill + abilityMods.wis + willBonus + abpResistance,
   };
   const initiative = abilityMods.dex + initBonus;
   const attackAbilityMod =
@@ -5621,9 +6053,14 @@ function computeDerivedMechanics(
   return {
     level,
     bab,
+    preAbpAbilities,
     abilities,
     abilityMods,
     racialMods,
+    abpAbilityBonuses,
+    abpConfig,
+    abpProfile,
+    abpIntBonusRanksTotal,
     baseSaves,
     saves,
     hpMax: finalHp,
@@ -5854,6 +6291,9 @@ function evaluateBenchpressingForBuilder(
     level: derived.level,
     role: derived.role,
     stats: mergedStats,
+    ...(derived.abpProfile?.enabled
+      ? { abpEnabled: true, abpConfig: derived.abpConfig }
+      : {}),
     ...(state.missChancePct !== undefined ? { missChancePct: state.missChancePct } : {}),
     isTouchAttacker: derived.isTouchAttacker,
     ...(state.sustainablePeakRoundsPerDay !== undefined
@@ -5955,11 +6395,17 @@ function buildFeatRow(
   // 3. Evaluate Role-Aware Bench-Pressing & Defense-Imbalance Upgrade Advice
   const advice: BuilderUpgradeAdvice =
     improvesMetrics.length > 0
-      ? evaluateBuilderUpgrade(benchEval, {
-          id: normId,
-          name: node.name,
-          improvesMetrics,
-        })
+      ? evaluateBuilderUpgrade(
+          benchEval,
+          {
+            id: normId,
+            name: node.name,
+            improvesMetrics,
+          },
+          derived.abpProfile?.enabled
+            ? { abpEnabled: true, abpConfig: derived.abpConfig }
+            : undefined,
+        )
       : {
           candidateId: normId,
           candidateName: node.name,
@@ -6447,8 +6893,238 @@ export function createCharacterBuilderState(
     ...(input.sustainablePeakRoundsPerDay !== undefined
       ? { sustainablePeakRoundsPerDay: input.sustainablePeakRoundsPerDay }
       : {}),
+    ...(input.abpConfig ? { abpConfig: normalizeAbpConfig(input.abpConfig) } : {}),
+    ...(input.abpSelections ? { abpSelections: sanitizeAbpSelections(input.abpSelections) } : {}),
     warnings: [...(input.warnings ?? [])],
     lastFeedback: null,
+  };
+}
+
+function getBuilderTotalLevel(state: CharacterBuilderState): number {
+  return (
+    computeTotalCharacterLevel(state.classLevels)
+    + computeTotalPrestigeLevel(sanitizePrestigeClassLevels(state.prestigeClassLevels))
+  );
+}
+
+/**
+ * Updates the builder's Automatic Bonus Progression configuration (normalized).
+ */
+export function setAbpConfig(
+  state: CharacterBuilderState,
+  config:
+    | (Partial<Omit<AbpRulesConfig, "tweaks">> & { readonly tweaks?: Partial<AbpTweaksConfig> })
+    | null,
+): CharacterBuilderState {
+  const normalized = normalizeAbpConfig(config);
+  return {
+    ...state,
+    abpConfig: normalized,
+    lastFeedback: {
+      kind: "accepted",
+      code: normalized.mode === "disabled" ? "abp-disabled" : "abp-configured",
+      message:
+        normalized.mode === "disabled"
+          ? "Automatic Bonus Progression disabled."
+          : `Automatic Bonus Progression set to ${normalized.mode} (${normalized.preset}).`,
+      reasons: [],
+    },
+  };
+}
+
+/**
+ * Updates ABP Mental/Physical or Unified Prowess selections and validates against the active table row.
+ */
+export function setAbpProwessSelections(
+  state: CharacterBuilderState,
+  patch: {
+    readonly mentalProwess?: readonly AbilityKey[];
+    readonly physicalProwess?: readonly AbilityKey[];
+    readonly unifiedProwess?: Partial<Record<AbilityKey, number>>;
+  },
+): CharacterBuilderState {
+  const abpConfig = normalizeAbpConfig(state.abpConfig);
+  const prev = sanitizeAbpSelections(state.abpSelections);
+  const nextRaw: ActorAbpSelections = {
+    ...prev,
+    ...(patch.mentalProwess !== undefined ? { mentalProwess: [...patch.mentalProwess] } : {}),
+    ...(patch.physicalProwess !== undefined ? { physicalProwess: [...patch.physicalProwess] } : {}),
+    ...(patch.unifiedProwess !== undefined ? { unifiedProwess: { ...patch.unifiedProwess } } : {}),
+  };
+  const nextSelections = sanitizeAbpSelections(nextRaw);
+  const level = getBuilderTotalLevel(state);
+  const validation = validateActorAbpSelections(level, abpConfig, nextSelections, { actorKind: "pc" });
+  const errorMsgs = validation.diagnostics
+    .filter((d) => d.severity === "error")
+    .map((d) => d.message);
+
+  return {
+    ...state,
+    abpSelections: nextSelections,
+    lastFeedback: validation.valid
+      ? {
+          kind: "accepted",
+          code: "abp-prowess-updated",
+          message: "Updated ABP Prowess selections.",
+          reasons: [],
+        }
+      : {
+          kind: "blocked",
+          code: "abp-prowess-invalid",
+          message: "ABP Prowess selection violates budget or per-ability cap.",
+          reasons: errorMsgs,
+        },
+  };
+}
+
+/**
+ * Updates tied skills for `intProwessSkillRanks === "headband_tied_skills"`.
+ */
+export function setAbpIntProwessSkills(
+  state: CharacterBuilderState,
+  skills: readonly string[],
+): CharacterBuilderState {
+  const abpConfig = normalizeAbpConfig(state.abpConfig);
+  const prev = sanitizeAbpSelections(state.abpSelections);
+  const cleaned: string[] = [];
+  const seen = new Set<string>();
+  for (const raw of skills) {
+    const trimmed = String(raw ?? "").trim();
+    if (!trimmed) continue;
+    const low = trimmed.toLowerCase();
+    if (seen.has(low)) continue;
+    seen.add(low);
+    cleaned.push(trimmed);
+  }
+  const nextSelections: ActorAbpSelections = {
+    ...prev,
+    intProwessSkills: cleaned,
+  };
+  const level = getBuilderTotalLevel(state);
+  const validation = validateActorAbpSelections(level, abpConfig, nextSelections, { actorKind: "pc" });
+  const msgs = validation.diagnostics.map((d) => d.message);
+
+  return {
+    ...state,
+    abpSelections: nextSelections,
+    lastFeedback: {
+      kind: validation.valid && msgs.length === 0 ? "accepted" : "info",
+      code: "abp-int-skills-updated",
+      message: "Updated ABP Intelligence Prowess tied skills.",
+      reasons: msgs,
+    },
+  };
+}
+
+/**
+ * Updates ABP Legendary Gift selections (effective level >= 19, respecting 3/8/10/12 budget and per-gift caps).
+ */
+export function setAbpLegendaryGifts(
+  state: CharacterBuilderState,
+  gifts: readonly AbpLegendaryGiftPick[],
+): CharacterBuilderState {
+  const abpConfig = normalizeAbpConfig(state.abpConfig);
+  const prev = sanitizeAbpSelections(state.abpSelections);
+  const nextSelections = sanitizeAbpSelections({
+    ...prev,
+    legendaryGifts: gifts,
+  });
+  const level = getBuilderTotalLevel(state);
+  const validation = validateActorAbpSelections(level, abpConfig, nextSelections, { actorKind: "pc" });
+  const errorMsgs = validation.diagnostics
+    .filter((d) => d.severity === "error")
+    .map((d) => d.message);
+
+  return {
+    ...state,
+    abpSelections: nextSelections,
+    lastFeedback: validation.valid
+      ? {
+          kind: "accepted",
+          code: "abp-legendary-gifts-updated",
+          message: "Updated ABP Legendary Gifts.",
+          reasons: [],
+        }
+      : {
+          kind: "blocked",
+          code: "abp-legendary-gifts-invalid",
+          message: "ABP Legendary Gift selection violates budget, prerequisite, or cap.",
+          reasons: errorMsgs,
+        },
+  };
+}
+
+/**
+ * Resets ABP Prowess, tied Int skills, and Legendary Gift selections ONLY if permitted
+ * by `abpConfig.tweaks.prowessRetrainingPolicy`:
+ * - `"raw_locked"`: always blocked (returns state with existing selections preserved).
+ * - `"downtime_retrain"`: allowed for `"downtime"` or `"manual"`, blocked for `"level_up"`.
+ * - `"level_up_respec"`: allowed for `"level_up"`, `"downtime"`, and `"manual"`.
+ */
+export function resetAbpSelectionsIfAllowed(
+  state: CharacterBuilderState,
+  options?: { readonly reason?: "downtime" | "level_up" | "manual" },
+): CharacterBuilderState {
+  const abpConfig = normalizeAbpConfig(state.abpConfig);
+  if (abpConfig.mode === "disabled") {
+    return {
+      ...state,
+      lastFeedback: {
+        kind: "info",
+        code: "abp-disabled",
+        message: "Automatic Bonus Progression is disabled.",
+        reasons: [],
+      },
+    };
+  }
+
+  const policy = abpConfig.tweaks.prowessRetrainingPolicy;
+  const reason = options?.reason ?? "manual";
+
+  if (policy === "raw_locked") {
+    return {
+      ...state,
+      lastFeedback: {
+        kind: "blocked",
+        code: "abp-retrain-locked",
+        message: "ABP Prowess and Legendary Gift choices are permanently locked under RAW Unchained.",
+        reasons: ["prowessRetrainingPolicy is raw_locked"],
+      },
+    };
+  }
+
+  if (policy === "downtime_retrain" && reason === "level_up") {
+    return {
+      ...state,
+      lastFeedback: {
+        kind: "blocked",
+        code: "abp-retrain-downtime-only",
+        message: "ABP retraining requires downtime under the active retraining policy.",
+        reasons: ["prowessRetrainingPolicy is downtime_retrain (level-up respec disabled)"],
+      },
+    };
+  }
+
+  const prev = sanitizeAbpSelections(state.abpSelections);
+  const resetSelections: ActorAbpSelections = {
+    mentalProwess: [],
+    physicalProwess: [],
+    intProwessSkills: [],
+    armorAttunement: prev.armorAttunement ?? DEFAULT_ACTOR_ABP_SELECTIONS.armorAttunement,
+    weaponAttunement: prev.weaponAttunement ?? DEFAULT_ACTOR_ABP_SELECTIONS.weaponAttunement,
+    legendaryGifts: [],
+    pendingAttunement: prev.pendingAttunement ?? null,
+  };
+
+  return {
+    ...state,
+    abpSelections: resetSelections,
+    lastFeedback: {
+      kind: "accepted",
+      code: "abp-selections-reset",
+      message: "Cleared ABP Prowess and Legendary Gift selections.",
+      reasons: [],
+    },
   };
 }
 
@@ -7477,6 +8153,7 @@ export function prepareCharacterBuilderContext(
     const base = state.baseAbilities[key];
     const racial = derived.racialMods[key];
     const levelBonus = state.levelAbilityIncreases[key];
+    const abpBonus = derived.abpAbilityBonuses[key];
     const total = derived.abilities[key];
     const modifier = derived.abilityMods[key];
     const cost = POINT_BUY_COSTS[base] ?? null;
@@ -7492,6 +8169,7 @@ export function prepareCharacterBuilderContext(
       base,
       racial,
       levelBonus,
+      ...(derived.abpProfile?.enabled && abpBonus > 0 ? { abpBonus } : {}),
       total,
       modifier,
       formattedModifier: formatSigned(modifier),
@@ -7870,6 +8548,15 @@ export function prepareCharacterBuilderContext(
   if (archInfo.allConflicts.length > 0) {
     for (const c of archInfo.allConflicts) {
       blockingReasons.push(c.message);
+    }
+  }
+  const abpView = buildBuilderAbpView(derived, state);
+  const abpEnabled = abpView !== null;
+  if (abpView && abpView.hasValidationErrors) {
+    for (const diag of abpView.validation.diagnostics) {
+      if (diag.severity === "error") {
+        blockingReasons.push(diag.message);
+      }
     }
   }
   if (unresolvedChoiceSetCount > 0) {
@@ -8492,6 +9179,22 @@ export function prepareCharacterBuilderContext(
         stepLabel: "Fix in Step 4",
       };
     }
+    if (/Prowess/i.test(rawReason)) {
+      return {
+        message,
+        stepTarget: "abilities-skills",
+        stepNumber: 3,
+        stepLabel: "Fix in Step 3",
+      };
+    }
+    if (/Legendary Gift|Legendary Ability/i.test(rawReason)) {
+      return {
+        message,
+        stepTarget: "spells-summary",
+        stepNumber: 5,
+        stepLabel: "Fix in Step 5",
+      };
+    }
     return {
       message,
       stepTarget: null,
@@ -8772,7 +9475,12 @@ export function prepareCharacterBuilderContext(
       remaining: derived.skillRanksTotal - skillsSpent,
       maxRankPerSkill: derived.level,
       overBudget: skillsSpent > derived.skillRanksTotal,
+      ...(derived.abpIntBonusRanksTotal > 0
+        ? { abpIntBonusRanks: derived.abpIntBonusRanksTotal }
+        : {}),
     },
+    abpEnabled,
+    abp: abpView,
 
     featFilter: state.featFilter,
     featStatusFilterOptions: [
@@ -9211,13 +9919,18 @@ export function finalizeBuilderToActorSpec(
     };
   });
 
+  const abpActive = derived.abpConfig.mode !== "disabled";
+  const finalizedAbpSelections: ActorAbpSelections | undefined = abpActive
+    ? sanitizeAbpSelections(state.abpSelections)
+    : undefined;
+
   const pipelineInput: ActorPipelineInput = {
     actorId: state.id,
     rulesetVariant: state.rulesetVariant,
     rules: actorRules,
     baseRollContext: emptyRollContext(),
     items,
-    baseAbilities: { ...derived.abilities },
+    baseAbilities: { ...derived.preAbpAbilities },
     baseSize: race.size,
     level: derived.level,
     bab: derived.bab,
@@ -9226,6 +9939,15 @@ export function finalizeBuilderToActorSpec(
     baseClassFeatures: archInfo.baseFeatureDescriptors,
     storedChoices,
     knownSkills: Object.keys(state.skillRanks),
+    ...(abpActive && finalizedAbpSelections
+      ? {
+          abp: {
+            config: derived.abpConfig,
+            selections: finalizedAbpSelections,
+            actorKind: "pc" as const,
+          },
+        }
+      : {}),
   };
 
   // Deduplicate blocking reasons cleanly
@@ -9283,6 +10005,8 @@ export function finalizeBuilderToActorSpec(
     items,
     pipelineInput,
     benchpressing: ctx.benchpressing.evaluation,
+    ...(abpActive ? { abpConfig: derived.abpConfig } : {}),
+    ...(abpActive && finalizedAbpSelections ? { abpSelections: finalizedAbpSelections } : {}),
     provenance: {
       original_book_verified: DEFAULT_PROVENANCE.original_book_verified,
       originalBookVerified: DEFAULT_PROVENANCE.originalBookVerified,
@@ -9322,6 +10046,10 @@ export interface CharacterBuilderActionCallbacks {
   readonly onUnpickFeat?: (featId: string) => void;
   readonly onResolveChoiceSet?: (featId: string, value: string, flag?: string) => void;
   readonly onToggleSpell?: (spellId: string) => void;
+  readonly onAdjustAbpProwess?: (pool: "mental" | "physical" | "unified", ability: AbilityKey, delta: number) => void;
+  readonly onToggleAbpIntSkill?: (skillKey: string) => void;
+  readonly onToggleAbpLegendaryGift?: (giftId: AbpLegendaryGiftId, targetAbility?: AbilityKey | null) => void;
+  readonly onResetAbpSelections?: () => void;
   readonly onFinalize?: () => void;
   readonly onClose?: () => void;
 }
@@ -9423,6 +10151,35 @@ export function createCharacterBuilderActionHandlers(
     toggleSpell: (_event, target) => {
       const spellId = target.dataset?.spellId;
       if (spellId) callbacks.onToggleSpell?.(spellId);
+    },
+    adjustAbpProwess: (_event, target) => {
+      const pool = target.dataset?.pool;
+      const ab = target.dataset?.ability as AbilityKey | undefined;
+      const delta = Number(target.dataset?.delta ?? "0");
+      if (
+        (pool === "mental" || pool === "physical" || pool === "unified")
+        && ab
+        && ABILITY_KEYS.includes(ab)
+        && Number.isFinite(delta)
+        && delta !== 0
+      ) {
+        callbacks.onAdjustAbpProwess?.(pool, ab, Math.trunc(delta));
+      }
+    },
+    toggleAbpIntSkill: (_event, target) => {
+      const skillKey = target.dataset?.skill ?? target.value;
+      if (skillKey) callbacks.onToggleAbpIntSkill?.(skillKey);
+    },
+    toggleAbpLegendaryGift: (_event, target) => {
+      const giftId = target.dataset?.giftId as AbpLegendaryGiftId | undefined;
+      const rawTarget = target.dataset?.targetAbility as AbilityKey | undefined;
+      const targetAbility = rawTarget && ABILITY_KEYS.includes(rawTarget) ? rawTarget : null;
+      if (giftId && giftId in ABP_LEGENDARY_GIFTS) {
+        callbacks.onToggleAbpLegendaryGift?.(giftId, targetAbility);
+      }
+    },
+    resetAbpSelections: () => {
+      callbacks.onResetAbpSelections?.();
     },
     finalizeBuilder: () => {
       callbacks.onFinalize?.();

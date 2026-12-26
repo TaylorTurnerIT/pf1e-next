@@ -9,6 +9,8 @@
  * Provenance: original_book_verified: false.
  */
 
+import type { AbpRulesConfig } from "../rules/abp-engine";
+
 export const BENCHPRESSING_ROLES = [
   "frontliner",
   "tank",
@@ -457,7 +459,193 @@ export function d20HitProbEnemy(enemyAtk: number, pcAc: number): number {
 
 export type SpellDcTargetSave = "fort" | "ref" | "will";
 
-export interface CharacterBenchpressingInput {
+export interface AbpBenchpressingOptions {
+  /** When true, adapts defense/upgrade advice to Automatic Bonus Progression (no Big Six item advice). */
+  readonly abpEnabled?: boolean;
+  /** Optional ABP rules config (enables ABP when `mode !== "disabled"`, respects `no_weapon_armor_abp`). */
+  readonly abpConfig?: AbpRulesConfig | null;
+}
+
+const STANDARD_SUGGESTED_FIXES_BY_METRIC: Readonly<Record<BenchpressingMetric, readonly string[]>> = Object.freeze({
+  will: Object.freeze([
+    "Cloak of Resistance",
+    "Clear Spindle Ioun Stone (Wayfinder)",
+    "Amber Spindle Ioun Stone",
+    "Iron Will",
+  ]),
+  fort: Object.freeze([
+    "Cloak of Resistance",
+    "Amber Spindle Ioun Stone",
+    "Belt of Mighty Constitution",
+    "Great Fortitude",
+  ]),
+  ref: Object.freeze([
+    "Cloak of Resistance",
+    "Amber Spindle Ioun Stone",
+    "Belt of Incredible Dexterity",
+    "Lightning Reflexes",
+  ]),
+  ac: Object.freeze([
+    "Dusty Rose Prism Ioun Stone",
+    "Ring of Protection",
+    "Amulet of Natural Armor",
+  ]),
+  touch_ac: Object.freeze([
+    "Ring of Protection",
+    "Dusty Rose Prism Ioun Stone",
+    "Dodge",
+  ]),
+  hp: Object.freeze([
+    "Belt of Mighty Constitution",
+    "Toughness",
+  ]),
+  attack_bonus: Object.freeze(["Weapon Enhancement", "Belt of Physical Might"]),
+  edv: Object.freeze(["Weapon Enhancement", "Boots of Speed"]),
+  spell_dc: Object.freeze(["Primary Casting Headband", "Spell Focus"]),
+  initiative: Object.freeze(["Cracked Dusty Rose Prism Ioun Stone", "Improved Initiative"]),
+});
+
+const ABP_SUGGESTED_FIXES_BY_METRIC: Readonly<Record<BenchpressingMetric, readonly string[]>> = Object.freeze({
+  will: Object.freeze([
+    "Prowess reallocation (Wisdom)",
+    "Iron Will",
+    "Clear Spindle Ioun Stone (Wayfinder)",
+    "Luck/sacred/trait save items (e.g., Luckstone)",
+    "Legendary Mind / Legendary Ability",
+  ]),
+  fort: Object.freeze([
+    "Prowess reallocation (Constitution)",
+    "Great Fortitude",
+    "Luck/sacred/trait save items (e.g., Luckstone)",
+    "Legendary Body / Legendary Ability",
+  ]),
+  ref: Object.freeze([
+    "Prowess reallocation (Dexterity)",
+    "Lightning Reflexes",
+    "Luck/sacred/trait save items (e.g., Luckstone)",
+    "Legendary Ability",
+  ]),
+  ac: Object.freeze([
+    "Dusty Rose Prism Ioun Stone",
+    "Prowess reallocation (Dexterity)",
+    "Dodge / Shield Focus",
+    "Luck/sacred/trait AC items",
+    "Legendary Armor",
+  ]),
+  touch_ac: Object.freeze([
+    "Dusty Rose Prism Ioun Stone",
+    "Prowess reallocation (Dexterity)",
+    "Dodge",
+    "Luck/sacred/trait AC items",
+    "Legendary Ability",
+  ]),
+  hp: Object.freeze([
+    "Prowess reallocation (Constitution)",
+    "Toughness",
+    "Favored Class HP",
+    "Legendary Ability",
+  ]),
+  attack_bonus: Object.freeze([
+    "Prowess reallocation (Strength/Dexterity)",
+    "Weapon Focus",
+    "Luck/sacred/trait attack items",
+    "Legendary Weapon",
+  ]),
+  edv: Object.freeze([
+    "Boots of Speed",
+    "Prowess reallocation (Strength/Dexterity)",
+    "Weapon special abilities",
+    "Legendary Weapon",
+  ]),
+  spell_dc: Object.freeze([
+    "Prowess reallocation (Casting Ability)",
+    "Spell Focus",
+    "Legendary Ability",
+  ]),
+  initiative: Object.freeze([
+    "Cracked Dusty Rose Prism Ioun Stone",
+    "Improved Initiative",
+    "Prowess reallocation (Dexterity)",
+  ]),
+});
+
+const ABP_BIG_FOUR_ONLY_FIX_OVERRIDES: Readonly<Partial<Record<BenchpressingMetric, readonly string[]>>> = Object.freeze({
+  ac: Object.freeze([
+    "Magic armor/shield upgrades",
+    "Dusty Rose Prism Ioun Stone",
+    "Prowess reallocation (Dexterity)",
+    "Dodge / Shield Focus",
+    "Legendary Armor",
+  ]),
+  attack_bonus: Object.freeze([
+    "Weapon Enhancement",
+    "Prowess reallocation (Strength/Dexterity)",
+    "Weapon Focus",
+  ]),
+  edv: Object.freeze([
+    "Weapon Enhancement",
+    "Boots of Speed",
+    "Prowess reallocation (Strength/Dexterity)",
+  ]),
+});
+
+const REMOVED_BIG_SIX_NAME_PATTERNS: readonly RegExp[] = Object.freeze([
+  /\bcloak\s+of\s+resistance\b/i,
+  /\bring\s+of\s+protection\b/i,
+  /\bamulet\s+of\s+natural\s+armor\b/i,
+  /\bbelt\s+of\s+(giant\s+strength|incredible\s+dexterity|mighty\s+constitution|physical\s+might|physical\s+perfection)\b/i,
+  /\bheadband\s+of\s+(vast\s+intelligence|inspired\s+wisdom|alluring\s+charisma|mental\s+prowess|mental\s+superiority)\b/i,
+  /\bprimary\s+casting\s+headband\b/i,
+]);
+
+const REMOVED_WEAPON_ARMOR_ENH_PATTERNS: readonly RegExp[] = Object.freeze([
+  /\b(weapon|armor|shield)\s+enhancement\b/i,
+  /^\s*\+\d+\s+(weapon|armor|shield)\b/i,
+]);
+
+function resolveAbpBenchpressingContext(
+  abpEnabled?: boolean,
+  abpConfig?: AbpRulesConfig | null,
+): { readonly active: boolean; readonly noWeaponArmorAbp: boolean } {
+  if (abpEnabled === false) {
+    return { active: false, noWeaponArmorAbp: false };
+  }
+  const configActive = Boolean(abpConfig && abpConfig.mode !== "disabled");
+  const active = abpEnabled === true || configActive;
+  const noWeaponArmorAbp =
+    active && abpConfig?.tweaks?.specialAbilityTaxMode === "no_weapon_armor_abp";
+  return { active, noWeaponArmorAbp };
+}
+
+function isRemovedBigSixUpgradeName(name: string, noWeaponArmorAbp: boolean): boolean {
+  const probe = String(name ?? "").trim();
+  if (!probe) return false;
+  if (REMOVED_BIG_SIX_NAME_PATTERNS.some((re) => re.test(probe))) return true;
+  if (!noWeaponArmorAbp && REMOVED_WEAPON_ARMOR_ENH_PATTERNS.some((re) => re.test(probe))) {
+    return true;
+  }
+  return false;
+}
+
+/**
+ * Returns concrete suggested fixes for a weak defense or metric, adapting cleanly
+ * when Automatic Bonus Progression is active so removed Big Six items are never advised.
+ */
+export function getBenchpressingSuggestedFixes(
+  metric: BenchpressingMetric,
+  options?: AbpBenchpressingOptions,
+): readonly string[] {
+  const abpCtx = resolveAbpBenchpressingContext(options?.abpEnabled, options?.abpConfig);
+  if (!abpCtx.active) {
+    return STANDARD_SUGGESTED_FIXES_BY_METRIC[metric] ?? Object.freeze(["Cloak of Resistance"]);
+  }
+  if (abpCtx.noWeaponArmorAbp && ABP_BIG_FOUR_ONLY_FIX_OVERRIDES[metric]) {
+    return ABP_BIG_FOUR_ONLY_FIX_OVERRIDES[metric]!;
+  }
+  return ABP_SUGGESTED_FIXES_BY_METRIC[metric] ?? Object.freeze(["Prowess reallocation", "Luck/sacred/trait items"]);
+}
+
+export interface CharacterBenchpressingInput extends AbpBenchpressingOptions {
   readonly name: string;
   readonly level: number;
   readonly role: BenchpressingRole;
@@ -501,6 +689,7 @@ export interface DefenseImbalanceWarning {
   readonly failureProbability: number | null;
   readonly reason: string;
   readonly recommendation: string;
+  readonly suggestedFixes?: readonly string[];
 }
 
 export interface AttritionOverlay {
@@ -523,6 +712,8 @@ export interface CharacterBenchpressingEvaluation {
   readonly defenseImbalanceWarnings: readonly DefenseImbalanceWarning[];
   readonly defenseBalanceScore: number;
   readonly attritionOverlay: AttritionOverlay | null;
+  readonly abpEnabled?: boolean;
+  readonly abpConfig?: AbpRulesConfig;
   readonly originalBookVerified: false;
 }
 
@@ -541,6 +732,7 @@ export function evaluateCharacterBenchpressing(
   const relMap = ROLE_METRIC_MATRIX[role];
   const targets = crBench.calibratedTargets;
   const med = crBench.bestiaryMedians;
+  const abpCtx = resolveAbpBenchpressingContext(input.abpEnabled, input.abpConfig);
 
   // Miss chance / Mirror Image adds effective AC equivalence for DEFENSE_FLEX roles.
   // 20% miss ~ +3 AC, 50% miss ~ +7 AC (docs/BENCHPRESSING_BUILDER_SPEC.md Section 1.4).
@@ -695,6 +887,14 @@ export function evaluateCharacterBenchpressing(
         reason = `${wk.toUpperCase()} (${wkG.rawValue.toFixed(0)}, ${wkG.grade}) sits below the CR ${clampedCr} floor while ${overListStr} is over-invested.`;
       }
 
+      const suggestedFixes = getBenchpressingSuggestedFixes(wk, {
+        abpEnabled: abpCtx.active,
+        abpConfig: input.abpConfig ?? null,
+      });
+      const recommendation = abpCtx.active
+        ? `NOT RECOMMENDED to push ${overListStr} higher. Shift feats, Prowess, or utility gear from ${overListStr} into ${wk.toUpperCase()} (e.g., ${suggestedFixes.slice(0, 3).join(", ")}) until ${wk.toUpperCase()} reaches at least Orange (${wkG.targets.orange.toFixed(0)}) or Green (${wkG.targets.green.toFixed(0)}).`
+        : `NOT RECOMMENDED to push ${overListStr} higher. Reallocate WBL/feats from ${overListStr} into ${wk.toUpperCase()} (e.g., Cloak of Resistance +4/+5, Iron Will/Great Fortitude, Ring/Belt rebalance) until ${wk.toUpperCase()} reaches at least Orange (${wkG.targets.orange.toFixed(0)}) or Green (${wkG.targets.green.toFixed(0)}).`;
+
       defenseImbalanceWarnings.push({
         severity,
         overInvestedDefenses,
@@ -702,7 +902,8 @@ export function evaluateCharacterBenchpressing(
         abandonedGrade: wkG.grade,
         failureProbability: failProb,
         reason,
-        recommendation: `NOT RECOMMENDED to push ${overListStr} higher. Reallocate WBL/feats from ${overListStr} into ${wk.toUpperCase()} (e.g., Cloak of Resistance +4/+5, Iron Will/Great Fortitude, Ring/Belt rebalance) until ${wk.toUpperCase()} reaches at least Orange (${wkG.targets.orange.toFixed(0)}) or Green (${wkG.targets.green.toFixed(0)}).`,
+        recommendation,
+        suggestedFixes,
       });
     }
   }
@@ -769,6 +970,8 @@ export function evaluateCharacterBenchpressing(
     defenseImbalanceWarnings,
     defenseBalanceScore,
     attritionOverlay,
+    ...(abpCtx.active ? { abpEnabled: true } : {}),
+    ...(abpCtx.active && input.abpConfig ? { abpConfig: input.abpConfig } : {}),
     originalBookVerified: false,
   };
 }
@@ -800,12 +1003,41 @@ export interface BuilderUpgradeAdvice {
 export function evaluateBuilderUpgrade(
   evaluation: CharacterBenchpressingEvaluation,
   candidate: BuilderUpgradeCandidate,
+  options?: AbpBenchpressingOptions,
 ): BuilderUpgradeAdvice {
+  const abpCtx = resolveAbpBenchpressingContext(
+    options?.abpEnabled ?? evaluation.abpEnabled,
+    options?.abpConfig ?? evaluation.abpConfig,
+  );
   const overSet = new Set(evaluation.overInvestedDefenses);
   const weakSet = new Set(evaluation.weakDefenses);
 
   const patchesWeak = candidate.improvesMetrics.filter((m) => weakSet.has(m));
   const pushesOver = candidate.improvesMetrics.filter((m) => overSet.has(m));
+
+  // Under ABP, never recommend buying removed Big Six items whose flat bonuses are replaced by ABP.
+  if (abpCtx.active && isRemovedBigSixUpgradeName(candidate.name, abpCtx.noWeaponArmorAbp)) {
+    const primaryMetric = patchesWeak[0] ?? candidate.improvesMetrics[0] ?? "will";
+    const abpFixes = getBenchpressingSuggestedFixes(primaryMetric, {
+      abpEnabled: true,
+      abpConfig: options?.abpConfig ?? evaluation.abpConfig ?? null,
+    });
+    const fixText = abpFixes.slice(0, 3).join(", ");
+    if (evaluation.defenseImbalanceWarnings.length > 0 && pushesOver.length > 0) {
+      return {
+        candidateId: candidate.id,
+        candidateName: candidate.name,
+        badge: "NOT RECOMMENDED (Defense Imbalance)",
+        reason: `${candidate.name} is replaced under Automatic Bonus Progression and pushes an already-BLUE defense. Prefer ABP-legal options (${fixText}).`,
+      };
+    }
+    return {
+      candidateId: candidate.id,
+      candidateName: candidate.name,
+      badge: "DIMINISHING RETURNS",
+      reason: `${candidate.name} is replaced under Automatic Bonus Progression. Use ABP-legal fixes instead (${fixText}).`,
+    };
+  }
 
   // Promoting fixes for abandoned defenses takes priority if the option directly patches a hole.
   if (patchesWeak.length > 0) {
@@ -839,7 +1071,9 @@ export function evaluateBuilderUpgrade(
       candidateId: candidate.id,
       candidateName: candidate.name,
       badge: "DIMINISHING RETURNS",
-      reason: `${pushedStr} is already BLUE — diminishing returns reached; avoid spending additional feats or WBL here.`,
+      reason: abpCtx.active
+        ? `${pushedStr} is already BLUE — diminishing returns reached; avoid spending additional feats, Prowess, or reduced ABP WBL here.`
+        : `${pushedStr} is already BLUE — diminishing returns reached; avoid spending additional feats or WBL here.`,
     };
   }
 
@@ -872,7 +1106,8 @@ export class BenchpressingAdvisor {
   evaluateUpgrade(
     evaluation: CharacterBenchpressingEvaluation,
     candidate: BuilderUpgradeCandidate,
+    options?: AbpBenchpressingOptions,
   ): BuilderUpgradeAdvice {
-    return evaluateBuilderUpgrade(evaluation, candidate);
+    return evaluateBuilderUpgrade(evaluation, candidate, options);
   }
 }
