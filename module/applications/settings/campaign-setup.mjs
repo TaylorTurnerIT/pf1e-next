@@ -1,6 +1,48 @@
 import * as PF1CONST from "../../const.mjs";
+import { ABP_CAMPAIGN_SETUP_CHOICES, getAbpPresetConfig } from "./abp-config.mjs";
 
 const { api } = foundry.applications;
+
+/**
+ * Resolve a Campaign Setup quick ABP selection into world `abpMode`, `abpScope`, and `abpConfig` payloads.
+ *
+ * @param {string} selection
+ * @returns {{ abpMode: string, abpScope: string, abpConfig: Record<string, string> }}
+ */
+export function resolveCampaignSetupAbpSettings(selection) {
+  switch (selection) {
+    case "raw_unchained":
+      return {
+        abpMode: "standard",
+        abpScope: "pc",
+        abpConfig: getAbpPresetConfig("raw_unchained"),
+      };
+    case "community_recommended":
+      return {
+        abpMode: "standard",
+        abpScope: "pc",
+        abpConfig: getAbpPresetConfig("community_recommended"),
+      };
+    case "big_four_only":
+      return {
+        abpMode: "standard",
+        abpScope: "pc",
+        abpConfig: getAbpPresetConfig("big_four_only"),
+      };
+    case "no_magic_items":
+      return {
+        abpMode: "no_magic_items",
+        abpScope: "pc",
+        abpConfig: getAbpPresetConfig("raw_unchained"),
+      };
+    default:
+      return {
+        abpMode: "disabled",
+        abpScope: "pc",
+        abpConfig: getAbpPresetConfig("raw_unchained"),
+      };
+  }
+}
 
 /**
  * Campaign Setup
@@ -27,6 +69,7 @@ export class CampaignSetup extends api.HandlebarsApplicationMixin(api.Applicatio
       revisedActionEconomy: false,
       fractionalBaseBonuses: false,
       skills: "core",
+      abp: "disabled",
     },
     options: {
       obfuscateDCs: false,
@@ -137,6 +180,7 @@ export class CampaignSetup extends api.HandlebarsApplicationMixin(api.Applicatio
         value: id,
         label: preset.label,
       })),
+      abp: ABP_CAMPAIGN_SETUP_CHOICES,
     };
 
     delete context.choices.experience.custom; // Custom XP not available here
@@ -229,6 +273,11 @@ export class CampaignSetup extends api.HandlebarsApplicationMixin(api.Applicatio
     const pAE = game.settings.set(PF1CONST.SYSTEM_ID, "unchainedActionEconomy", formData.optional.revisedActionEconomy);
     const pFBB = game.settings.set(PF1CONST.SYSTEM_ID, "useFractionalBaseBonuses", formData.optional.fractionalBaseBonuses);
 
+    const abpSettings = resolveCampaignSetupAbpSettings(formData.optional?.abp ?? "disabled");
+    const pAbpMode = game.settings.set(PF1CONST.SYSTEM_ID, "abpMode", abpSettings.abpMode);
+    const pAbpScope = game.settings.set(PF1CONST.SYSTEM_ID, "abpScope", abpSettings.abpScope);
+    const pAbpConfig = game.settings.set(PF1CONST.SYSTEM_ID, "abpConfig", abpSettings.abpConfig);
+
     const skPreset = pf1.config.skillPresets[formData.optional.skills];
     const skillConfig = {
       packs: [...skPreset.packs],
@@ -244,7 +293,7 @@ export class CampaignSetup extends api.HandlebarsApplicationMixin(api.Applicatio
 
     const pCW = game.settings.set(PF1CONST.SYSTEM_ID, "coinWeight", formData.weightlessCurrency ? 0 : game.settings.settings.get(`${PF1CONST.SYSTEM_ID}.coinWeight`).default);
 
-    await Promise.all([pHP, pXP, pAE, pFBB, pSP, pU, pOIR, pODC, pCW]);
+    await Promise.all([pHP, pXP, pAE, pFBB, pAbpMode, pAbpScope, pAbpConfig, pSP, pU, pOIR, pODC, pCW]);
 
     await this._doEvent(this._onSave, { async: true, handlerArgs: [formData], eventName: "save" });
 

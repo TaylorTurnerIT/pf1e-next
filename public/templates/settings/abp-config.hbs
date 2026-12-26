@@ -1,0 +1,25 @@
+<section class="form-body abp-config-body">
+  <fieldset class="abp-core">
+    <legend>{{localize "PF1.SETTINGS.Next.ABP.ConfigMenu.Title"}}</legend>
+
+    {{formGroup modeField name="abpMode" value=mode localize=true blank=false classes="slim" rootId=@root.id}}
+
+    {{formGroup scopeField name="abpScope" value=scope localize=true blank=false classes="slim" rootId=@root.id disabled=isDisabled}}
+
+    {{formGroup fields.preset name="preset" value=preset localize=true blank=false classes="slim" rootId=@root.id disabled=isDisabled}}
+
+    <p class="hint">{{localize presetSummary}}</p>
+  </fieldset>
+
+  <details class="abp-community-tweaks" data-abp-tweaks {{#if tweaksExpanded}}open{{/if}}>
+    <summary>{{localize "PF1.SETTINGS.Next.ABP.CommunityTweaks.Summary"}}</summary>
+
+    <fieldset class="abp-tweaks-group" {{disabled isDisabled}}>
+      <p class="hint">{{localize "PF1.SETTINGS.Next.ABP.CommunityTweaks.Hint"}}</p>
+
+      {{#each tweakEntries}}
+        {{formGroup field name=key value=value localize=true blank=false classes="slim" rootId=@root.id disabled=@root.isDisabled}}
+      {{/each}}
+    </fieldset>
+  </details>
+</section>

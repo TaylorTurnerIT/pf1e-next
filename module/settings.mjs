@@ -1,5 +1,9 @@
 import * as PF1CONST from "./const.mjs";
 import {
+  AbpConfig,
+  AbpConfigModel,
+  ABP_MODE_CHOICES,
+  ABP_SCOPE_CHOICES,
   ExperienceConfig,
   ExperienceConfigModel,
   HealthConfig,
@@ -124,6 +128,16 @@ export function registerSystemSettings() {
     icon: "fa-solid fa-graduation-cap",
     type: RulesConfig,
     restricted: false, // Visible to normal users, not editable
+  });
+
+  // Automatic Bonus Progression configuration menu
+  game.settings.registerMenu(PF1CONST.SYSTEM_ID, "abpConfigMenu", {
+    name: "PF1.SETTINGS.Next.ABP.ConfigMenu.Title",
+    label: "PF1.SETTINGS.Next.ABP.ConfigMenu.Button",
+    hint: "PF1.SETTINGS.Next.ABP.ConfigMenu.Hint",
+    icon: "fa-solid fa-sliders",
+    type: AbpConfig,
+    restricted: true,
   });
 
   // Health configuration
@@ -902,6 +916,62 @@ export function registerSystemSettings() {
   });
 
   /**
+   * Automatic Bonus Progression mode (orthogonal to rulesetVariant; disabled by default)
+   */
+  game.settings.register(PF1CONST.SYSTEM_ID, "abpMode", {
+    name: "PF1.SETTINGS.Next.ABP.Mode.Label",
+    hint: "PF1.SETTINGS.Next.ABP.Mode.Hint",
+    scope: "world",
+    type: new fields.StringField({
+      initial: "disabled",
+      required: true,
+      blank: false,
+      choices: ABP_MODE_CHOICES,
+    }),
+    config: false, // in rules config and abpConfigMenu
+    onChange: (value) => {
+      pf1.settings.abpMode = value;
+      pf1.utils.refreshActors();
+    },
+  });
+
+  /**
+   * Automatic Bonus Progression actor scope (defaults to PCs to protect printed NPC statblocks)
+   */
+  game.settings.register(PF1CONST.SYSTEM_ID, "abpScope", {
+    name: "PF1.SETTINGS.Next.ABP.Scope.Label",
+    hint: "PF1.SETTINGS.Next.ABP.Scope.Hint",
+    scope: "world",
+    type: new fields.StringField({
+      initial: "pc",
+      required: true,
+      blank: false,
+      choices: ABP_SCOPE_CHOICES,
+    }),
+    config: false, // in rules config and abpConfigMenu
+    onChange: (value) => {
+      pf1.settings.abpScope = value;
+      pf1.utils.refreshActors();
+    },
+  });
+
+  /**
+   * Automatic Bonus Progression preset and modular community tweak overrides
+   */
+  game.settings.register(PF1CONST.SYSTEM_ID, "abpConfig", {
+    name: "PF1.SETTINGS.Next.ABP.Config.Label",
+    hint: "PF1.SETTINGS.Next.ABP.Config.Hint",
+    scope: "world",
+    default: new AbpConfigModel(),
+    type: AbpConfigModel,
+    config: false, // in abpConfigMenu
+    onChange: (value) => {
+      pf1.settings.abpConfig = value;
+      pf1.utils.refreshActors();
+    },
+  });
+
+  /**
    * Visibility of NPC DCs and AC on combat cards
    */
   game.settings.register(PF1CONST.SYSTEM_ID, "showNpcDcAndAc", {
@@ -1051,6 +1121,10 @@ export function registerSystemSettings() {
       eitr: game.settings.get(PF1CONST.SYSTEM_ID, "eitr"),
       // PF1e-Next ruleset variant
       rulesetVariant: game.settings.get(PF1CONST.SYSTEM_ID, "rulesetVariant"),
+      // PF1e-Next Automatic Bonus Progression
+      abpMode: game.settings.get(PF1CONST.SYSTEM_ID, "abpMode"),
+      abpScope: game.settings.get(PF1CONST.SYSTEM_ID, "abpScope"),
+      abpConfig: game.settings.get(PF1CONST.SYSTEM_ID, "abpConfig"),
       // PF1e-Next NPC DC & AC visibility
       showNpcDcAndAc: game.settings.get(PF1CONST.SYSTEM_ID, "showNpcDcAndAc"),
       // PF1e-Next auto-apply damage

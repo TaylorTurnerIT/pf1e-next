@@ -32,6 +32,11 @@
     {{formGroup fields.string name="optional.skills" options=choices.skillsets rootId=@root.id blank=false
       value=optional.skills label="PF1.Skill.Preset" localize=true classes="slim"}}
 
+    <!-- Automatic Bonus Progression -->
+    {{formGroup fields.string name="optional.abp" classes="slim" rootId=@root.id
+      value=config.optional.abp choices=choices.abp blank=false
+      label="PF1.SETTINGS.Next.ABP.CampaignSetup.Label" localize=true}}
+
 
     <!-- Revised Action Economy -->
     {{formGroup fields.boolean name="optional.revisedActionEconomy" classes="slim" rootId=@root.id

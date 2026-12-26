@@ -3706,6 +3706,181 @@
         "TacticalOverlays": {
           "Label": "Hover Tactical & Aura Overlays",
           "Hint": "Opt-in canvas reach and aura rings shown only while hovering a token (off by default)."
+        },
+        "ABP": {
+          "ConfigMenu": {
+            "Title": "Automatic Bonus Progression",
+            "Button": "Configure ABP",
+            "Hint": "Configure Pathfinder Unchained Automatic Bonus Progression mode, actor scope, presets, and optional community tweaks."
+          },
+          "Config": {
+            "Label": "Automatic Bonus Progression Configuration",
+            "Hint": "Active preset and optional community tweak overrides for Automatic Bonus Progression."
+          },
+          "Mode": {
+            "Label": "Automatic Bonus Progression",
+            "Hint": "Enable Pathfinder Unchained Automatic Bonus Progression. No Magic Items advances the progression table by +2 effective levels (up to level 22).",
+            "Choices": {
+              "disabled": "Disabled (Standard 1PP)",
+              "standard": "Standard (Pathfinder Unchained)",
+              "no_magic_items": "No Magic Items (+2 Effective Levels)"
+            }
+          },
+          "Scope": {
+            "Label": "ABP Actor Scope",
+            "Hint": "Choose which actors receive Automatic Bonus Progression. Excluding NPCs prevents double-counting printed statblocks.",
+            "Choices": {
+              "pc": "Player Characters Only",
+              "pc_and_companions": "PCs and Companions",
+              "all": "All Actors (PCs, Companions, and NPCs)"
+            }
+          },
+          "Preset": {
+            "Label": "ABP Rules Preset",
+            "Hint": "Select Pathfinder Unchained RAW, widely adopted community fixes, Big Four only, or a custom toggle combination.",
+            "Choices": {
+              "raw_unchained": "Pathfinder Unchained (RAW)",
+              "community_recommended": "Community Recommended",
+              "big_four_only": "Big Four Only (Keep 1PP Weapons & Armor)",
+              "custom": "Custom"
+            },
+            "Summaries": {
+              "raw_unchained": "Uses exact Pathfinder Unchained progression, split attunement rules, and special-ability enhancement tax.",
+              "community_recommended": "Removes the special-ability tax, unifies weapon and shield attunement, supports natural attacks, Mage Armor, Int skill ranks, level-up respec, companions, and class-feature conversion.",
+              "big_four_only": "Grants Resistance, Deflection, Toughening, and Prowess while keeping standard 1PP magic weapons and armor.",
+              "custom": "Uses your custom selection of individual community tweaks below."
+            }
+          },
+          "CommunityTweaks": {
+            "Summary": "Community Tweaks",
+            "Hint": "Optional modular fixes for common Pathfinder Unchained rough edges. Changing any toggle switches the preset to Custom unless it matches a built-in preset."
+          },
+          "CampaignSetup": {
+            "Label": "Automatic Bonus Progression",
+            "Choices": {
+              "disabled": "Disabled (Standard 1PP)",
+              "raw_unchained": "Standard ABP — Pathfinder Unchained (RAW)",
+              "community_recommended": "Standard ABP — Community Recommended",
+              "big_four_only": "Standard ABP — Big Four Only",
+              "no_magic_items": "No Magic Items ABP (+2 Effective Levels)"
+            }
+          },
+          "Tweaks": {
+            "specialAbilityTaxMode": {
+              "Label": "Special Ability Enhancement Tax",
+              "Hint": "Choose whether weapon and armor special abilities reduce ABP enhancement bonus, use a separate budget, or stay on standard 1PP gear.",
+              "Choices": {
+                "raw_subtract": "RAW: Subtract from Attunement",
+                "separate_budget": "Separate Budget (No Accuracy Tax)",
+                "no_weapon_armor_abp": "Keep 1PP Magic Weapons & Armor"
+              }
+            },
+            "naturalAttackAttunement": {
+              "Label": "Natural Attack & Unarmed Attunement",
+              "Hint": "Control how Weapon Attunement applies to natural attacks and Monk unarmed strikes.",
+              "Choices": {
+                "raw_none": "RAW: No Natural Attack Attunement",
+                "mark_seifter_split": "Single Type or Split Two Types",
+                "all_wielded_and_natural": "All Wielded, Unarmed, and Natural Attacks"
+              }
+            },
+            "weaponAttunementScope": {
+              "Label": "Weapon Attunement Scope",
+              "Hint": "Control how Weapon Attunement applies across dual-wielded, thrown, or backup weapons.",
+              "Choices": {
+                "raw_single_or_split": "RAW: One Weapon or Split Two",
+                "twf_full_parity": "Two-Weapon Fighting Full Parity (L8+)",
+                "weapon_type_group": "All Weapons of Attuned Type",
+                "all_wielded_unified": "All Wielded Weapons"
+              }
+            },
+            "armorShieldAttunementScope": {
+              "Label": "Armor & Shield Attunement Scope",
+              "Hint": "Choose whether attuning both armor and a shield splits the bonus at -1/-1 or grants full parity at level 8+.",
+              "Choices": {
+                "raw_single_or_split": "RAW: Armor Only or Split Armor & Shield",
+                "shield_full_parity": "Full Armor & Shield Parity (L8+)"
+              }
+            },
+            "reattunementTime": {
+              "Label": "Re-Attunement Time",
+              "Hint": "Set how long switching Weapon or Armor Attunement takes.",
+              "Choices": {
+                "raw_24h": "RAW: 24 Hours",
+                "rest_8h": "8-Hour Rest",
+                "short_10min": "10 Minutes",
+                "instant_equipped": "Instant on Equip"
+              }
+            },
+            "unarmoredArmorAttunement": {
+              "Label": "Unarmored & Clothing Attunement",
+              "Hint": "Choose whether clothing attunement grants a base armor bonus or an enhancement bonus that stacks with Mage Armor.",
+              "Choices": {
+                "raw_clothing_only": "RAW: Clothing Armor Bonus Only",
+                "stacks_with_mage_armor": "Enhancement Bonus (Stacks with Mage Armor)"
+              }
+            },
+            "intProwessSkillRanks": {
+              "Label": "Intelligence Prowess Skill Ranks",
+              "Hint": "Restore retroactive skill ranks normally granted by a Headband of Vast Intelligence.",
+              "Choices": {
+                "raw_no_extra_ranks": "RAW: No Extra Skill Ranks",
+                "headband_tied_skills": "Tied Skills (Headband Style)",
+                "free_permanent_ranks": "Free Retroactive Skill Ranks"
+              }
+            },
+            "prowessAllocationMode": {
+              "Label": "Prowess Pool Allocation",
+              "Hint": "Keep Mental and Physical Prowess separate or merge them into a unified flexible pool.",
+              "Choices": {
+                "raw_split_pools": "RAW: Separate Mental & Physical Pools",
+                "unified_flexible_pool": "Unified Flexible Pool"
+              }
+            },
+            "prowessTimingMode": {
+              "Label": "Prowess Milestone Timing",
+              "Hint": "Use standard Unchained Prowess levels (L6/L7) or smooth the initial +2 bonus earlier (L4/L5).",
+              "Choices": {
+                "raw_unchained": "RAW: Unchained Milestones (L6/L7)",
+                "smoothed_early": "Smoothed Early Curve (L4/L5)"
+              }
+            },
+            "prowessRetrainingPolicy": {
+              "Label": "Prowess & Gift Retraining",
+              "Hint": "Control whether Prowess and Legendary Gift choices are locked permanently or can be adjusted later.",
+              "Choices": {
+                "raw_locked": "RAW: Permanently Locked",
+                "downtime_retrain": "Downtime Retraining",
+                "level_up_respec": "Respec on Level-Up"
+              }
+            },
+            "companionAbpMode": {
+              "Label": "Companion & Eidolon ABP",
+              "Hint": "Choose how animal companions and eidolons scale when Big Six items are removed.",
+              "Choices": {
+                "none": "RAW: No Companion ABP",
+                "edl_minus_4": "Companion Track at Effective Level - 4",
+                "shared_master_attunement": "Shared Split Master Attunement",
+                "companion_items_allowed": "Allow Standard Big Six Items on Companions"
+              }
+            },
+            "classFeatureCompensation": {
+              "Label": "Class Feature Enhancement Compensation",
+              "Hint": "Choose whether class features like Arcane Pool or Divine Bond convert overlapping flat bonuses into special abilities.",
+              "Choices": {
+                "raw_no_change": "RAW: No Change",
+                "convert_to_special_abilities": "Convert Overlap to Special Abilities"
+              }
+            },
+            "bigSixItemPolicy": {
+              "Label": "Legacy Big Six Item Handling",
+              "Hint": "Choose whether flat bonuses on imported Cloaks, Rings, Amulets, Belts, and Headbands shadow via stacking or are suppressed outright.",
+              "Choices": {
+                "stacking_only": "Standard Bonus Stacking (Shadow Duplicates)",
+                "suppress_big_six_bonuses": "Suppress Flat Big Six Item Bonuses"
+              }
+            }
+          }
         }
       },
       "NoManeuvers": "No Maneuvers",
